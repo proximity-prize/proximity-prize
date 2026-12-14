@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalDegrees6407
+import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaTerminalSLowerLocal6407
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalOrderOne6407
 set_option Elab.async false
 

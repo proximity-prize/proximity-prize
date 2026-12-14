@@ -1,6 +1,6 @@
-import ProximityPrize.SubmissionBinaryLower.WeightedQuadratic6407
+import ProximityPrize.SubmissionBinaryLower.GroupOfWeightedQuadratic6407
 import ProximityPrize.SubmissionBinaryLower.ProfileSecant
-import ProximityPrize.SubmissionBinaryLower.Binary6407IntSmallCerts
+import ProximityPrize.SubmissionBinaryLower.GroupOfGridRouting6407
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6407TiltedT3

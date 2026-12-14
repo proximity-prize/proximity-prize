@@ -1,8 +1,8 @@
 import ProximityPrize.SubmissionBinaryLower.B6401Params
 import ProximityPrize.SubmissionBinaryLower.B6401ContactKerD
 import ProximityPrize.SubmissionBinaryLower.B6401QuotInterp
-import ProximityPrize.SubmissionBinaryLower.B6401ResultantOrd
-import ProximityPrize.SubmissionBinaryLower.B6401KerDOrders
+import ProximityPrize.SubmissionBinaryLower.GroupOfB6401KerDOrders
+import ProximityPrize.SubmissionBinaryLower.GroupOfB6401KerDOrders
 import Mathlib.RingTheory.Polynomial.Resultant.Basic
 import Mathlib.FieldTheory.SplittingField.Construction
 import Mathlib.Tactic

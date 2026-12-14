@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionBinaryLower.ExteriorSimpleRoots6407
+import ProximityPrize.SubmissionBinaryLower.GroupOfExteriorRootCount6407
 import Mathlib.RingTheory.EuclideanDomain
 set_option Elab.async false
 

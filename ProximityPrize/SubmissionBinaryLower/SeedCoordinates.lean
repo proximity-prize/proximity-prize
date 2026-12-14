@@ -1,5 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.B6401ResLineOrd
-import ProximityPrize.SubmissionBinaryLower.MixedDegree
+import ProximityPrize.SubmissionBinaryLower.GroupOfPrimaryContact
 import Mathlib.RingTheory.Polynomial.Basic
 set_option Elab.async false
 

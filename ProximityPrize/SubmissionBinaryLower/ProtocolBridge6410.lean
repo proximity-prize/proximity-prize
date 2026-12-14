@@ -2,9 +2,10 @@ import ProximityPrize.SubmissionBinaryLower.B6401ListAndMCA
 import ProximityPrize.SubmissionBinaryLower.Radius6410
 set_option Elab.async false
 
-/-! The final protocol bridge at the 64.37-bit radius `79,002,858 / 2^28`,
-following PR 694's scalar projection argument. The two hypotheses are the
-line exact-agreement bound and the scalar-list bound at `A = 1,479,863`. -/
+/-! A uniform extractor bound up to the next Hamming step.
+The projection follows PR 694 and the 64.46 proof of gunjoh001 (da3d43e5).
+Both terms are bounded at the same real radius, with no rounding of the
+rational input. Keep the exact numerator in the conclusion. -/
 namespace ProximityPrize.SubmissionBinaryLower.B6410Protocol
 open Polynomial MvPolynomial PolynomialDifferential ReedSolomon CoreDefinitions ProximityGap ToyProblem
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
@@ -16,10 +17,6 @@ set_option maxRecDepth 8192
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
 private abbrev A : ℕ := B6410Radius.agreement
-private abbrev radNum : ℕ := B6410Radius.numerator
-private abbrev radDen : ℕ := B6410Radius.denominator
-private noncomputable abbrev radius : ℝ≥0 := B6410Radius.radius
-
 def ScalarListBound (L : ℕ) : Prop :=
   ∀ (u : Idx → Fld) (T : Finset (Polynomial Fld)),
     (∀ p ∈ T, p.natDegree ≤ wY ∧
@@ -120,7 +117,8 @@ private lemma separate_polynomials {F ι α : Type*} [Field F] [Fintype F]
   exact Finset.mem_biUnion.mpr ⟨(c1, c2), Finset.mem_filter.mpr ⟨Finset.mem_product.mpr ⟨hc1, hc2⟩, hne⟩,
     Finset.mem_filter.mpr ⟨Finset.mem_univ _, heq⟩⟩
 
-theorem lambda_squaredCode_le_of_scalarList {L : ℕ} (hScalar : ScalarListBound L)
+theorem lambda_squaredCode_le_of_scalarList (radius : ℝ≥0)
+    (edge : (2097152 : ℝ) * (radius : ℝ) < 617931) {L : ℕ} (hScalar : ScalarListBound L)
     (hLsmall : (L + 1) * L < Fintype.card Fld) :
     Code.Lambda SquaredCode (radius : ℝ) ≤ (L : ℕ∞) := by
   classical
@@ -184,17 +182,12 @@ theorem lambda_squaredCode_le_of_scalarList {L : ℕ} (hScalar : ScalarListBound
       have hge_agree : A ≤ (Finset.univ.filter fun i : Idx => c i = received i).card := by
         have hsum := Code.agree_add_hammingDist (u := received) (v := c)
         rw [BinaryIRSProfile.card_index] at hsum
-        have hrad : ((radius : ℝ≥0) : ℝ) = (radNum : ℝ) / (radDen : ℝ) := by
-          simp [radius, B6410Radius.radius, claimedRadius, radNum, radDen]
-        rw [hrad] at hdist
-        have hd_le : (hammingDist received c : ℝ) ≤ (N : ℝ) * ((radNum : ℝ) / (radDen : ℝ)) := by
+        have hd_nat : hammingDist received c ≤ 617930 := by
           rw [div_le_iff₀ (by norm_num)] at hdist
-          rw [show ((2097152 : ℕ) : ℝ) = (N : ℝ) by norm_num [N], mul_comm] at hdist
-          exact hdist
-        have hd_nat : hammingDist received c ≤ 617289 := by
-          have : (N : ℝ) * ((radNum : ℝ) / (radDen : ℝ)) < 617290 := by
-            norm_num [N, radNum, radDen]
-          have : hammingDist received c < 617290 := by exact_mod_cast (lt_of_le_of_lt hd_le this)
+          have hd_le : (hammingDist received c : ℝ) ≤ (2097152 : ℝ) * (radius : ℝ) := by
+            push_cast at hdist
+            simpa only [mul_comm] using hdist
+          have : hammingDist received c < 617931 := by exact_mod_cast hd_le.trans_lt edge
           omega
         have hcard_ag : (Finset.univ.filter fun i : Idx => c i = received i).card =
             2097152 - hammingDist received c := by
@@ -217,19 +210,24 @@ theorem lambda_squaredCode_le_of_scalarList {L : ℕ} (hScalar : ScalarListBound
   have hle := hScalar u_w Qset hQok
   omega
 
-theorem protocolClaim6410_of_lineAndList {mcaCap listCap : ℕ}
-    (hpos : 0 < mcaCap + listCap)
+theorem uniformGamma (radius : ℝ≥0)
+    (edge : (2097152 : ℝ) * (radius : ℝ) < 617931)
+    {mcaCap listCap : ℕ}
     (hbudget : mcaCap + listCap ≤ 2 ^ 64)
     (hLine : LineExactAgreementBound BinaryIRSProfile.domain (wY + 1) A (mcaCap : ℝ))
     (hList : ScalarListBound listCap) :
-    ProtocolClaim 6438 radNum radDen where
-  admissible := B6410Radius.admissible
-  reduction := by
+    ToyProblem.certifiedGammaError BinaryIRSProfile.code radius ≤
+      ((mcaCap + listCap : ℕ) : ℝ≥0) / (2 ^ (192 : ℕ)) := by
     have hLsmall : (listCap + 1) * listCap < Fintype.card Fld := by
       rw [show Fintype.card Fld = 2 ^ (192 : ℕ) from BF64.card_ext3]
       have hle : listCap ≤ 2 ^ 64 := by omega
       nlinarith
-    have hthresh : A ≤ ⌈(Fintype.card Idx : ℝ) * (1 - (radius : ℝ))⌉₊ := B6410Radius.agreement_ge (Nat.le_ceil _)
+    have hthresh : A ≤ ⌈(Fintype.card Idx : ℝ) * (1 - (radius : ℝ))⌉₊  := by
+      rw [BinaryIRSProfile.card_index]
+      have h : (1479221 : ℝ) < (2097152 : ℝ) * (1 - (radius : ℝ)) := by linarith
+      have h' := h.trans_le (Nat.le_ceil _)
+      have h'' : 1479221 < ⌈(2097152 : ℝ) * (1 - (radius : ℝ))⌉₊ := by exact_mod_cast h'
+      simpa [A,B6410Radius.agreement] using Nat.succ_le_of_lt h'' 
     have hmca : mcaError (AffineLineGenerator Fld) BinaryIRSProfile.code (radius : ℝ) ≤
         (mcaCap : ENNReal) / (Fintype.card Fld : ENNReal) := by
       calc _ ≤ mcaError (AffineLineGenerator Fld) BinaryIRSProfile.baseCode (radius : ℝ) := by
@@ -245,13 +243,13 @@ theorem protocolClaim6410_of_lineAndList {mcaCap listCap : ℕ}
             rw [ENNReal.ofReal_div_of_pos (by exact_mod_cast Fintype.card_pos),
               ENNReal.ofReal_natCast, ENNReal.ofReal_natCast]
     have hLambdaNat : (Code.Lambda SquaredCode (radius : ℝ)).toNat ≤ listCap :=
-      ENat.toNat_le_of_le_natCast (lambda_squaredCode_le_of_scalarList hList hLsmall)
+      ENat.toNat_le_of_le_natCast (lambda_squaredCode_le_of_scalarList radius edge hList hLsmall)
     have hListE :
         ((Code.Lambda SquaredCode (radius : ℝ)).toNat : ENNReal) / (Fintype.card Fld : ENNReal) ≤
           (listCap : ENNReal) / (Fintype.card Fld : ENNReal) :=
       ENNReal.div_le_div_right (by exact_mod_cast hLambdaNat) _
     have hcert : ToyProblem.certifiedGammaError BinaryIRSProfile.code radius ≤
-        (1 : ℝ≥0) / 2 ^ (128 : ℕ) := by
+        ((mcaCap + listCap : ℕ) : ℝ≥0) / 2 ^ (192 : ℕ) := by
       rw [← ENNReal.coe_le_coe, coe_certifiedGammaError]
       push_cast
       calc mcaError (AffineLineGenerator Fld) BinaryIRSProfile.code (radius : ℝ) +
@@ -265,18 +263,10 @@ theorem protocolClaim6410_of_lineAndList {mcaCap listCap : ℕ}
               apply add_le_add hmca; simpa [SquaredCode] using hListE
         _ = ((mcaCap + listCap : ℕ) : ENNReal) / (Fintype.card Fld : ENNReal) := by
               rw [← ENNReal.add_div]; push_cast; rfl
-        _ ≤ (1 : ENNReal) / 2 ^ (128 : ℕ) := by
-              apply nat_div_le_inv_pow hpos
-              rw [show Fintype.card Fld = 2 ^ (192 : ℕ) from BF64.card_ext3]
-              calc (mcaCap + listCap) * 2 ^ 128 ≤ 2 ^ 64 * 2 ^ 128 := Nat.mul_le_mul_right _ hbudget
-                _ = 2 ^ 192 := by norm_num
-    have hred : ToyProblem.certifiedGammaError BinaryIRSProfile.code radius ≤ reductionTarget :=
-      hcert.trans (by norm_num [reductionTarget, ProximityGap.prizeThreshold, div_le_iff₀])
-    have hr : claimedRadius radNum radDen = radius := rfl
-    have hc : ReedSolomon.Interleaved.irsCode BinaryIRSProfile.domain
-        BinaryIRSProfile.totalDimension BinaryIRSProfile.interleaving = BinaryIRSProfile.code := rfl
-    rw [ToyProblem.Impl.IRS.certifiedGammaError, hr, hc]
-    exact hred
-  score := B6410Radius.score
+        _ = _ := by
+          rw [show Fintype.card Fld = 2 ^ (192 : ℕ) from BF64.card_ext3]
+          push_cast
+          norm_num
+    exact hcert
 
 end ProximityPrize.SubmissionBinaryLower.B6410Protocol

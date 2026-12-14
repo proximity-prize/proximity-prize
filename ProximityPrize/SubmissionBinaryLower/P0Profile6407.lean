@@ -1,5 +1,5 @@
-import ProximityPrize.SubmissionBinaryLower.P0Content6407
-import ProximityPrize.SubmissionBinaryLower.B6401FactorBound
+import ProximityPrize.SubmissionBinaryLower.GroupOfHighThreeProfile6407
+import ProximityPrize.SubmissionBinaryLower.GroupOfRegularExceptions
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6407P0Profile

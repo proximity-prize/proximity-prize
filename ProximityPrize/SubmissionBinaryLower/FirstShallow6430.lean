@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionWitness6430
 import ProximityPrize.SubmissionBinaryLower.FlatProjection6430
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.FirstDiscriminant6430
@@ -139,6 +140,76 @@ theorem first_shallow {D : KerD45Data} {s : KerD45Syzygy D}
     have final := general_ord_add_lower x (cmp ▸ un) (Or.inr oo1) (Or.inr oo2)
     rw [←cmp] at final
     clear * - lu final; omega
+
+theorem first_order_one46 {D : KerD45Data} {s : KerD45Syzygy D}
+    {p q : K[X]} {R T : E} (A : NativeAlphaData s p q R T)
+    (p0 : s.P0 ≠ 0) (bn : D.gj 1 ≠ 0) (qn : q ≠ 0) (r : K[X])
+    (p2 : p ^ 2 = (D.gj 2 * D.gj 0).derivative)
+    (q2 : q ^ 2 = (D.gj 2 * D.gj 1).derivative) (r2 : r ^ 2 = (D.gj 1 * D.gj 0).derivative)
+    (Rn : R≠0) (Tn : T≠0) (norm : (D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
+      (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
+    (cap : ∀ i,D.k i≤3) (x : L) :
+    let o := ord x (ext A.layer.next)
+    let a := ord x (ext (planeMap (D.gj 2)))
+    let k := ord x (ext (nativeDeterminantValue p q r)) - 4*alphaThreeCredit D x
+    let loss := -ord x (ext (nativeShiftedQuotient s q r))
+    orderOneCredit D x=1 → o=1 → k= -2 → loss=2 → 2≤a := by
+  let a := ext (planeMap (D.gj 2))
+  let f := ext A.layer.next
+  let k := ext (nativeDeterminantValue p q r)
+  let u := ext (nativeShiftedQuotient s q r)
+  let Q := ext (planeMap q)
+  let l := ext (planeMap (C (Ndom.coeff 1)))
+  let O := ext (rationalOdd (nativeBetaCoefficient D))
+  let t := ext T
+  let w := ext R
+  let c := alphaThreeCredit D x
+  have cnn : 0 ≤ c := by unfold c alphaThreeCredit; split <;> decide
+  have an : a ≠ 0 := (_root_.map_ne_zero ext).mpr (nz _ D.g2_ne_zero)
+  have fn : f ≠ 0 := (_root_.map_ne_zero ext).mpr A.layer.next_ne
+  have ln : l ≠ 0 := (_root_.map_ne_zero ext).mpr (nz _ (C_ne_zero.mpr locator_structure.2.1))
+  have kn : k ≠ 0 := (_root_.map_ne_zero ext).mpr (native_determinant_nonzero s p q r p2 q2 r2)
+  have un : u ≠ 0 := (_root_.map_ne_zero ext).mpr (native_shifted_quotient_nonzero s p0 q r q2 r2)
+  have qN : Q ≠ 0 := (_root_.map_ne_zero ext).mpr (nz _ qn)
+  have wn : w ≠ 0 := (_root_.map_ne_zero ext).mpr Rn
+  have tn : t ≠ 0 := (_root_.map_ne_zero ext).mpr Tn
+  have hq : Q = f * ext (planeMap A.G)^2 := by
+    have h : planeMap q = A.layer.next * (planeMap A.G)^2 := A.layer.wronskian
+    simpa only [Q,f,map_mul,map_pow] using congrArg ext h
+  have gn : ext (planeMap A.G) ≠ 0 := fun z => qN (by rw [hq,z,zero_pow (by decide),mul_zero])
+  have θ := congrArg (ord x) hq
+  rw [ord_mul x fn (pow_ne_zero _ gn),ord_pow x gn] at θ
+  have q0 : 0 ≤ ord x Q := by unfold Q; rw [extended_polynomial_order]; positivity
+  have qpos (h : ord x f= -1 ∨ ord x f=1) : 1≤ord x Q := by clear * - h θ q0; omega
+  have pol : k+Q*u=l*a^2*w^4 := by
+    have eq := native_shifted_main_polar_relation s p q r p2 q2 r2 R T norm
+    have rel : Q*u=k+l*a^2*w^4 := by
+      simpa only [Q,u,k,l,a,w,map_add,map_mul,map_pow] using congrArg ext eq
+    rw [rel,←add_assoc,CharTwo.add_self_eq_zero,zero_add]
+  have lc : ord x l=0 := extended_constant_order x _
+  have ordPol : ord x (k+Q*u)=2*ord x a+4*ord x w := by
+    rw [pol,ord_mul x (mul_ne_zero ln (pow_ne_zero _ an)) (pow_ne_zero _ wn),
+      ord_mul x ln (pow_ne_zero _ an),ord_pow x an,ord_pow x wn,lc]
+    simp
+  have qord := ord_mul x qN un
+  change orderOneCredit D x=1 → ord x f=1 → ord x k-4*c= -2 → -ord x u=2 → 2≤ord x a
+  intro b fo k2 lu
+  have ht := qpos (Or.inr fo)
+  have zc : c=0 := by
+    have mem : x ∈ orderOneSites D := by
+      by_contra h
+      rw [orderOneCredit,if_neg h] at b; omega
+    obtain ⟨j,hj,hx⟩ := Finset.mem_map.mp mem
+    have ix : x=jK (BinaryIRSProfile.domain j) := hx.symm
+    have one : D.k j=1 := (Finset.mem_filter.mp hj).2
+    exact (alphaThreeCredit_at D j x ix).trans (if_neg (by omega))
+  have an0 : 0≤ord x a := by unfold a;rw [extended_polynomial_order]; positivity
+  have oo := (ord_add_of_lt x kn (mul_ne_zero qN un) (by clear * - zc qord ht k2 lu;omega)).2
+  by_contra! low
+  have eq : ord x a=1 := by clear * - k2 zc low oo ordPol an0;omega
+  have wr : 0 ≤ ord x w := one_regular39 A qn r p2 q2 r2 Rn x b eq k2
+  clear * - k2 eq zc oo ordPol wr
+  omega
 
 end NativeGlobal311
 end ProximityPrize.SubmissionBinaryLower.FirstDiscriminant6430
