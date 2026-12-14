@@ -711,6 +711,7 @@ theorem section_capacity_6978 {w Γ s} (h : Messages6978 w Γ s) (d : ℕ)
     (hsection : ∀ i : K1.I, (∃ γ ∈ Γ, (s γ).eval (K1.node i) ≠ w i) →
       (Γ.filter fun γ => (s γ).eval (K1.node i) = w i).card ≤ d) :
     (179652 - 133458) * Γ.card ≤ (262144 - 179652) * d + (179652 - 133458) := by
+  apply Koala6978.Jet4.incidence79_to_78
   classical
   by_cases hm : Γ.card ≤ 1
   · omega
@@ -719,11 +720,11 @@ theorem section_capacity_6978 {w Γ s} (h : Messages6978 w Γ s) (d : ℕ)
   let nodes : Finset K1.I := Finset.univ \ common
   have common_le (γ : K1.K) (hγ : γ ∈ Γ) : common ⊆ hits γ := fun i hi =>
     Finset.mem_filter.mpr ⟨Finset.mem_univ _, (Finset.mem_filter.mp hi).2 γ hγ⟩
-  have hit_count (γ : K1.K) (hγ : γ ∈ Γ) : 179652 ≤ (hits γ).card := by
+  have hit_count (γ : K1.K) (hγ : γ ∈ Γ) : 179643 ≤ (hits γ).card := by
     obtain ⟨T, hT, ht⟩ := h.hits γ hγ
     exact hT.trans (Finset.card_le_card fun i hi => Finset.mem_filter.mpr ⟨Finset.mem_univ _, ht i hi⟩)
   have pair_count (a : K1.K) (ha : a ∈ Γ) (b : K1.K) (hb : b ∈ Γ) (hab : a ≠ b) :
-      (hits a ∩ hits b).card ≤ 133458 := by
+      (hits a ∩ hits b).card ≤ 133415 := by
     let P := s a - s b
     have hp : P ≠ 0 := sub_ne_zero.mpr fun eq => hab (h.distinct ha hb eq)
     have hroots : ((hits a ∩ hits b).image K1.node).val ⊆ P.roots := by
@@ -740,16 +741,16 @@ theorem section_capacity_6978 {w Γ s} (h : Messages6978 w Γ s) (d : ℕ)
       exact Multiset.card_le_card hsub
     exact (hcard_img.le.trans hle_roots).trans
       ((Polynomial.card_roots' P).trans
-        ((Polynomial.natDegree_sub_le _ _).trans (max_le (h.degree a ha) (h.degree b hb))))
+        ((Polynomial.natDegree_sub_le _ _).trans (max_le (h.degree79 a ha) (h.degree79 b hb))))
   obtain ⟨a, ha, b, hb, hab⟩ := Finset.one_lt_card.mp (by omega : 1 < Γ.card)
-  have hcommon : common.card ≤ 133458 :=
+  have hcommon : common.card ≤ 133415 :=
     (Finset.card_le_card (Finset.subset_inter (common_le a ha) (common_le b hb))).trans
       (pair_count a ha b hb hab)
-  let x := 179652 - common.card
-  let t := 133458 - common.card
-  have ht : t = x - 46194 := by dsimp [t, x]; omega
-  have hx : 46194 ≤ x := by dsimp [x]; omega
-  have hnodes : nodes.card = x + 82492 := by
+  let x := 179643 - common.card
+  let t := 133415 - common.card
+  have ht : t = x - 46228 := by dsimp [t, x]; omega
+  have hx : 46228 ≤ x := by dsimp [x]; omega
+  have hnodes : nodes.card = x + 82501 := by
     rw [Finset.card_sdiff_of_subset (Finset.subset_univ common), Finset.card_univ,
       ProximityPrize.Benchmark.IRSProfile.card_index]
     dsimp [x]
@@ -798,7 +799,7 @@ theorem section_capacity_6978 {w Γ s} (h : Messages6978 w Γ s) (d : ℕ)
     (fun γ hγ => ⟨into_nodes γ hγ, (hT γ hγ).2⟩) overlap occ_le
   rw [hnodes, ht] at sec
   rw [hnodes] at first
-  exact incidence_arithmetic_local 82492 _ _ 46194 _ (by omega) (by decide) hx (by decide) sec first
+  exact incidence_arithmetic_local 82501 _ _ 46228 _ (by omega) (by decide) hx (by decide) sec first
 
 /-! ### 5D Curve Counting Bound on `{f = 0}` (`curve_taylor_chart_bound_5D`) -/
 

@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionLower.Jet4_Case2C
 import ProximityPrize.SubmissionLower.Jet4_Subcase2bGeom
+import ProximityPrize.SubmissionLower.Jet4_Subcase2bRow4
 
 set_option autoImplicit false
 set_option Elab.async false
