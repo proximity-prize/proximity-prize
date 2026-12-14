@@ -13,12 +13,12 @@ set_option maxRecDepth 50000
 # Global `U_24000` Pool Bound for Operation Mog-6976 (`h ≤ 2350`, `Jet4_Subcase2bPool24k`)
 
 Combines:
-- `Jet4_Subcase2bCertCover24k` (`W_KILL = 535`, `capW8000 534 ≤ 27356`, `subcase2b_kill_nonpers_24k_6976`),
-- `Jet4_Subcase2bPers24` (Case A: `T1 = ∅`, `shift = 1`, `PERS_TARGET_24 = 27356`),
-- `Jet4_Subcase2bPers24B` (Case B: `T1 ≠ []`, mixed shift `s_1 = 60, Δ = 59, s_2 = 1`, `PERS_TARGET_24_B = 27356`),
+- `Jet4_Subcase2bCertCover24k` (`W_KILL = 535`, `capW8000 534 ≤ 27176`, `subcase2b_kill_nonpers_24k_6976`),
+- `Jet4_Subcase2bPers24` (Case A: `T1 = ∅`, `shift = 1`, `PERS_TARGET_24 = 27176`),
+- `Jet4_Subcase2bPers24B` (Case B: `T1 ≠ []`, mixed shift `s_1 = 34, Δ = 33, s_2 = 1`, `PERS_TARGET_24_B = 27176`),
 into the two final global pool bounds:
-1. `subcase2b_global_pool_bound_24k_caseA` (`T1 = ∅`, `≤ 27356 * CAP_UNIT`),
-2. `subcase2b_global_pool_bound_24k_caseB` (`T1 ≠ []`, ANY nonempty list `T1`, `≤ 27356 * CAP_UNIT`).
+1. `subcase2b_global_pool_bound_24k_caseA` (`T1 = ∅`, `≤ 27176 * CAP_UNIT`),
+2. `subcase2b_global_pool_bound_24k_caseB` (`T1 ≠ []`, ANY nonempty list `T1`, `≤ 27176 * CAP_UNIT`).
 -/
 
 namespace Koala6978.Jet4.Subcase2bPool24k
@@ -67,7 +67,7 @@ private instance instInfiniteGenericField24k : Infinite GenericField :=
   Infinite.of_injective (algebraMap (Polynomial Geom) GenericField)
     (IsFractionRing.injective (Polynomial Geom) GenericField)
 
-private theorem capW8000_534_le : capW8000 534 ≤ 27356 := by decide
+private theorem capW8000_534_le : capW8000 534 ≤ 27176 := by decide
 private theorem layerNeed24000_shift1_le_6976 :
     layerNeed24000 - 1 * symCount24000 ≤ NEED_SHIFT1_6976 := by decide
 
@@ -224,17 +224,19 @@ theorem branch1_kill_of_minW24k_shift1 {k ι : Type*} [Field k] [CharP k K1.p]
       hq0 hqmem.2
     omega
   -- The minimum weight forces the profile to vanish at 526. Use its
-  -- curvature on [0,766] to charge all preceding layers.
+  -- curvature on [0,12000] to charge the layers beginning at order three.
+  have hmid : f 471 ≤ 149975593464905 := (hcap 471 (by decide)).trans (by decide +kernel)
   have hz : f 526 ≤ 0 := (hcap 526 (by decide)).trans (by decide +kernel)
   have hzero : f 0 ≤ S4_24000 :=
     (Submodule.finrank_mono inf_le_left).trans (le_of_eq jetSubmodule24000_finrank)
   have hlt3 : ∑ r ∈ Finset.Icc 3 maxOrder24000, f r < NEED_EFF_SHIFT1 := by
-    refine Koala6977.Shadow.chain_sound (u := f) hc (fun {_ _} h => hanti _ _ h) hzero
-      (xs := [(526, 0)]) ?_ (by decide +kernel) maxOrder24000
+    refine Koala6977.Shadow.chain_from_three (u := f) hc (fun {_ _} h => hanti _ _ h) hzero
+      (xs := [(471, 149975593464905), (526, 0)]) ?_ (by decide +kernel) (by decide) maxOrder24000
     intro p hp
-    simp only [List.mem_singleton] at hp
-    subst p
-    exact hz
+    simp at hp
+    rcases hp with rfl | rfl
+    · exact hmid
+    · exact hz
   have h1 : f 1 ≤ S4_24000 := (Submodule.finrank_mono inf_le_left).trans (le_of_eq jetSubmodule24000_finrank)
   have h2 : f 2 ≤ S4_24000 := (Submodule.finrank_mono inf_le_left).trans (le_of_eq jetSubmodule24000_finrank)
   have hsp : Finset.Icc 1 maxOrder24000 = insert 1 (insert 2 (Finset.Icc 3 maxOrder24000)) := by
@@ -555,9 +557,9 @@ open scoped Classical in
 private theorem mixed_pool_24k_core
     {w : K1.I → K1.K} {Γ : Finset K1.K} {s : K1.K → Polynomial K1.K}
     (hm : Messages6977 w Γ s)
-    (E : Low6969Fat.FatEquations)
+    (E : Narrow6980.FatEquations)
     (hE : ∀ γ ∈ Γ, K1_13.atJet E.common (K1_13.extend (s γ)) = 0 ∨
-      K1_13.OrderAt E.residual (K1_13.extend (s γ)) 18873)
+      K1_13.OrderAt E.residual (K1_13.extend (s γ)) 13063)
     (T1 : Finset GenJets) (Γ₁ : GenJets → Finset K1.K)
     (hT1_irred : ∀ F ∈ T1, Irreducible F)
     (hT1_pers : ∀ F ∈ T1,
@@ -602,7 +604,7 @@ private theorem mixed_pool_24k_core
         1 ≤ sh.t ∧ sh.t ≤ 3 ∧ 3 * sh.t ≤ sh.j ∧ sh.j ≤ 10 ∧ 1 ≤ sh.b ∧ sh.b ≤ maxPersistentB sh.j) ∧
       (∀ R ∈ badR, capW8000 (linWeight 1 5 9 (shape4 R)) * CAP_UNIT <
         ∑ i ∈ T.filter (fun i => R ∈ P i), (Γ_of i).card) ∧
-      (∀ R ∈ badR, ∃ kf : Fin 4,
+      (∀ R ∈ badR, ∃ kf : Fin 9,
         ∑ i ∈ T.filter (fun i => R ∈ P i), (Γ_of i).card ≤
           totalPrice78 kf (shape4 R).b (shape4 R).j (shape4 R).t) ∧
       (∀ (W_cut : ℕ), 1 ≤ W_cut → W_cut ≤ 535 →
@@ -799,7 +801,7 @@ private theorem mixed_pool_24k_core
         T_good (Finset.filter_subset _ _) hno_bad_good hlayers_T2
         (W_cut - 1) (by omega) T_good Subset.rfl ⟨g, hg0, hgmem, by omega⟩
       exact absurd hle (not_le.mpr hgt)
-    have hbad_tp : ∀ R ∈ badR, ∃ kf : Fin 4,
+    have hbad_tp : ∀ R ∈ badR, ∃ kf : Fin 9,
         ∑ i ∈ T.filter (fun i => R ∈ P i), (Γ_of i).card ≤
           totalPrice78 kf (shape4 R).b (shape4 R).j (shape4 R).t := by
       intro R hR
@@ -926,15 +928,15 @@ private theorem mixed_r7_helper
     omega
 
 open scoped Classical in
-/-- **Case A (`T1 = ∅`, `shift = 1`) Global Pool Bound on `U_24000` (`≤ 27356 * CAP_UNIT`):**
-    Combines `subcase2b_nonpers_cap_24k_mixed` (`badR = [] → ≤ 27356 * CAP_UNIT`) and
-    `Jet4_Subcase2bPers24.pers_bad_total_mass_le_24_shift1` (`badR ≠ [] → ≤ 27356 * CAP_UNIT`). -/
+/-- **Case A (`T1 = ∅`, `shift = 1`) Global Pool Bound on `U_24000` (`≤ 27176 * CAP_UNIT`):**
+    Combines `subcase2b_nonpers_cap_24k_mixed` (`badR = [] → ≤ 27176 * CAP_UNIT`) and
+    `Jet4_Subcase2bPers24.pers_bad_total_mass_le_24_shift1` (`badR ≠ [] → ≤ 27176 * CAP_UNIT`). -/
 theorem subcase2b_global_pool_bound_24k_caseA
     {w : K1.I → K1.K} {Γ : Finset K1.K} {s : K1.K → Polynomial K1.K}
     (hm : Messages6977 w Γ s)
-    (E : Low6969Fat.FatEquations)
+    (E : Narrow6980.FatEquations)
     (hE : ∀ γ ∈ Γ, K1_13.atJet E.common (K1_13.extend (s γ)) = 0 ∨
-      K1_13.OrderAt E.residual (K1_13.extend (s γ)) 18873)
+      K1_13.OrderAt E.residual (K1_13.extend (s γ)) 13063)
     (T2 : Finset (Ideal GeoJets)) (Γ₂ : Ideal GeoJets → Finset K1.K)
     (hgood : ∀ ZP ∈ T2, GoodSurface2b hm ZP (Γ₂ ZP))
     (hcard2 : ∀ ZP ∈ T2, 2 ≤ (Γ₂ ZP).card)
@@ -950,7 +952,7 @@ theorem subcase2b_global_pool_bound_24k_caseA
       Module.finrank GenericField ↥(jetSubmodule24000 GenericField ⊓
         symPowSubmodule T2 (fun ZP => ZP.comap genToGeo)
           (fun ZP hZP => by haveI := (hgood ZP hZP).hZ_prime; exact Ideal.comap_isPrime genToGeo ZP) r)) :
-    (∑ ZP ∈ T2, (Γ₂ ZP).card) ≤ 27356 * CAP_UNIT := by
+    (∑ ZP ∈ T2, (Γ₂ ZP).card) ≤ 27176 * CAP_UNIT := by
   classical
   let T1 : Finset GenJets := ∅
   let Γ₁ : GenJets → Finset K1.K := fun _ => ∅
@@ -1036,14 +1038,15 @@ theorem subcase2b_global_pool_bound_24k_caseA
           exact hq (Sum.inr ZP) (Finset.mem_disjSum.mpr (Or.inr ⟨ZP, hZP, rfl⟩))
       rw [hsub_eq]
     have hgood_cap_ext : ∀ (W_cut : ℕ), 1 ≤ W_cut → W_cut ≤ PERS_W_KILL_24 →
-        capW8000 (W_cut - 1) * CAP_UNIT <
+        capW8000 (min (W_cut - 1) 534) * CAP_UNIT <
           ∑ i ∈ T.filter (fun i => ∀ R ∈ badR, R ∉ P i), (Γ_of i).card →
         ∀ g : GenJets, g ≠ 0 →
           (∀ i ∈ T.filter (fun i => ∀ R ∈ badR, R ∉ P i), g ∈ P i) →
           W_cut ≤ linWeight 1 5 9 (shape4 g) := by
       intro W_cut hW1 _ hgt g hg0 hgmem
       by_cases h535 : W_cut ≤ 535
-      · exact hgood_cap W_cut hW1 h535 hgt g hg0 hgmem
+      · rw [min_eq_left (by omega)] at hgt
+        exact hgood_cap W_cut hW1 h535 hgt g hg0 hgmem
       · exfalso
         have h534_lt : capW8000 534 * CAP_UNIT <
             ∑ i ∈ T.filter (fun i => ∀ R ∈ badR, R ∉ P i), (Γ_of i).card :=
@@ -1112,18 +1115,18 @@ theorem subcase2b_global_pool_bound_24k_caseA
         (hZ_ht := fun ZP hZ => (hgood ZP hZ).hZ_ht) _ (Finset.filter_subset _ _))
       hlayers_T
     rw [hsum_eq]
-    exact (hcov_sum.trans hpers).trans (Nat.mul_le_mul_right _ (by decide : PERS_TARGET_24 ≤ 27356))
+    exact (hcov_sum.trans hpers).trans (Nat.mul_le_mul_right _ (by decide : PERS_TARGET_24 ≤ 27176))
 
 open scoped Classical in
-/-- **Case B (`T1 ≠ []`, mixed shift `s_1 = 60, Δ = 59, s_2 = 1`) Global Pool Bound on `U_24000` (`≤ 27356 * CAP_UNIT`):**
+/-- **Case B (`T1 ≠ []`, mixed shift `s_1 = 34, Δ = 33, s_2 = 1`) Global Pool Bound on `U_24000` (`≤ 27176 * CAP_UNIT`):**
     Works for ANY nonempty pairwise non-associated persistent list `T1 : List GenJets`, calling
     `Jet4_Subcase2bPers24B.pers_bad_total_mass_le_24_mixed` directly for both `badR2 = []` and `badR2 ≠ []`! -/
 theorem subcase2b_global_pool_bound_24k_caseB
     {w : K1.I → K1.K} {Γ : Finset K1.K} {s : K1.K → Polynomial K1.K}
     (hm : Messages6977 w Γ s)
-    (E : Low6969Fat.FatEquations)
+    (E : Narrow6980.FatEquations)
     (hE : ∀ γ ∈ Γ, K1_13.atJet E.common (K1_13.extend (s γ)) = 0 ∨
-      K1_13.OrderAt E.residual (K1_13.extend (s γ)) 18873)
+      K1_13.OrderAt E.residual (K1_13.extend (s γ)) 13063)
     (T1 : List GenJets) (Γ₁ : GenJets → Finset K1.K)
     (hT1_ne : T1 ≠ [])
     (hT1_irred : ∀ F ∈ T1, Irreducible F)
@@ -1132,7 +1135,7 @@ theorem subcase2b_global_pool_bound_24k_caseB
       1 ≤ sh.t ∧ sh.t ≤ 3 ∧ 3 * sh.t ≤ sh.j ∧ sh.j ≤ 10 ∧ 1 ≤ sh.b ∧ sh.b ≤ maxPersistentB24B sh.j)
     (hT1_ub : ∀ F ∈ T1,
       (Γ₁ F).card ≤ capW8000 (linWeight 1 5 9 (shape4 F)) * CAP_UNIT ∨
-        ∃ kf : Fin 4, (Γ₁ F).card ≤ totalPrice78 kf (shape4 F).b (shape4 F).j (shape4 F).t)
+        ∃ kf : Fin 9, (Γ₁ F).card ≤ totalPrice78 kf (shape4 F).b (shape4 F).j (shape4 F).t)
     (T2 : Finset (Ideal GeoJets)) (Γ₂ : Ideal GeoJets → Finset K1.K)
     (hgood : ∀ ZP ∈ T2, GoodSurface2b hm ZP (Γ₂ ZP))
     (hcard2 : ∀ ZP ∈ T2, 2 ≤ (Γ₂ ZP).card)
@@ -1147,12 +1150,12 @@ theorem subcase2b_global_pool_bound_24k_caseB
           ∀ γ ∈ Γ₂ ZP, K1_13.OnFactor R_row (extend (s γ)))
     (V : ℕ → Submodule GenericField GenJets)
     (hV_jet : ∀ r ∈ Finset.Icc 1 (maxOrder24000 - 1), V r ≤ jetSubmodule24000 GenericField)
-    (hV_T1 : ∀ r ∈ Finset.Icc 1 (maxOrder24000 - 1), ∀ F ∈ T1, ∀ f ∈ V r, F ^ (r - 59) ∣ f)
+    (hV_T1 : ∀ r ∈ Finset.Icc 1 (maxOrder24000 - 1), ∀ F ∈ T1, ∀ f ∈ V r, F ^ (r - 18) ∣ f)
     (hV_T2 : ∀ r ∈ Finset.Icc 1 (maxOrder24000 - 1), V r ≤ symPowSubmodule T2 (fun ZP => ZP.comap genToGeo)
       (fun ZP hZP => by haveI := (hgood ZP hZP).hZ_prime; exact Ideal.comap_isPrime genToGeo ZP) r)
     (hlayers_mixed : NEED_SHIFT1_6976 ≤ ∑ r ∈ Finset.Icc 1 (maxOrder24000 - 1),
       Module.finrank GenericField ↥(V r)) :
-    (T1.map fun F => (Γ₁ F).card).sum + (∑ ZP ∈ T2, (Γ₂ ZP).card) ≤ 27356 * CAP_UNIT := by
+    (T1.map fun F => (Γ₁ F).card).sum + (∑ ZP ∈ T2, (Γ₂ ZP).card) ≤ 27176 * CAP_UNIT := by
   classical
   have hP2 : ∀ ZP ∈ T2, (ZP.comap genToGeo).IsPrime := fun ZP hZP => by
     haveI := (hgood ZP hZP).hZ_prime; exact Ideal.comap_isPrime genToGeo ZP
@@ -1241,7 +1244,7 @@ theorem subcase2b_global_pool_bound_24k_caseB
       (hbad2_gt : ∀ R ∈ badR2,
         capW8000 (linWeight 1 5 9 (shape4 R)) * CAP_UNIT <
           ∑ ZP ∈ T2.filter (fun ZP => R ∈ ZP.comap genToGeo), (Γ₂ ZP).card)
-      (hbad2_tp : ∀ R ∈ badR2, ∃ kf : Fin 4,
+      (hbad2_tp : ∀ R ∈ badR2, ∃ kf : Fin 9,
         ∑ ZP ∈ T2.filter (fun ZP => R ∈ ZP.comap genToGeo), (Γ₂ ZP).card ≤
           totalPrice78 kf (shape4 R).b (shape4 R).j (shape4 R).t)
       (hgood2_cap : ∀ (W_cut : ℕ), 1 ≤ W_cut → W_cut ≤ PERS_W_KILL_24_B →
@@ -1253,7 +1256,7 @@ theorem subcase2b_global_pool_bound_24k_caseB
       (T1.map fun F => (Γ₁ F).card).sum +
         (∑ ZP ∈ T2.filter (fun ZP => ∀ R ∈ badR2, R ∉ ZP.comap genToGeo), (Γ₂ ZP).card) +
         (badR2.map fun R => ∑ ZP ∈ T2.filter (fun ZP => R ∈ ZP.comap genToGeo), (Γ₂ ZP).card).sum ≤
-          27356 * CAP_UNIT := by
+          27176 * CAP_UNIT := by
     have hpers := pers_bad_total_mass_le_24_mixed T1 hT1_ne hT1_irred hT1_pw hT1_pers
       (fun F => (Γ₁ F).card) hT1_ub T2 (fun ZP => ZP.comap genToGeo) hP2 (fun ZP => (Γ₂ ZP).card)
       (fun ZP f => orderAtPrimeGen0 (ZP.comap genToGeo) f)
@@ -1274,7 +1277,7 @@ theorem subcase2b_global_pool_bound_24k_caseB
           g0_box g hg_irr hg_t1 hg_tlt hg_mem hbox hjb ht1' h3t f₁ f₂ hf₁ hf₂ hrel)
       hT1_not_T2 badR2 hbad2_irred hbad2_pw hbad2_pers hbad2_gt hbad2_tp hgood2_cap
       (hr7_of badR2) V hV_jet hV_T1 hV_T2 (layerNeed24000_shift1_le_6976.trans hlayers_mixed)
-    exact hpers.trans (Nat.mul_le_mul_right _ (by decide : PERS_TARGET_24_B ≤ 27356))
+    exact hpers.trans (Nat.mul_le_mul_right _ (by decide : PERS_TARGET_24_B ≤ 27176))
   rcases mixed_pool_24k_core hm E hE T1e Γ₁e (by simp [T1e]) (by simp [T1e]) (by simp [T1e])
       T2 Γ₂ hgood hcard2 hdisj_mix hbad_mix hlayers_T2 with hno_bad |
       ⟨badR2, _, hbad_irr, hbad_pw, hbad_pers, hbad_gt, hbad_tp, hgood_cap, hcov_sum⟩

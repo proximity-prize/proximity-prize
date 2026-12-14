@@ -1616,4 +1616,3 @@ theorem supply_gt_avoid2_160_222_64_1500 {h : ℕ} (hlo : 2295 ≤ h) (hhi : h �
 end ComputableMoments2
 
 end Koala6971.Order2
-

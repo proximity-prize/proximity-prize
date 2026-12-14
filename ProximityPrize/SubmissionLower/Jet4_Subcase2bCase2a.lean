@@ -1157,9 +1157,9 @@ private theorem indexDegree_mul_le {n : ℕ} (P Q : Row n) :
     (Finset.le_sup (f := fun s : Fin n →₀ ℕ => s.sum fun i c => i.val * c) ha)
     (Finset.le_sup (f := fun s : Fin n →₀ ℕ => s.sum fun i c => i.val * c) hb)
 
-/-- PR #714 `Bank4Data` at `h ≤ 2370` (`42.18` layers, `box = ⟨4024, 1679, 500⟩`, arbitrary shift `sh < 11662`). -/
+/-- PR #714 `Bank4Data` at `h ≤ 2370` (`42.18` layers, `box = ⟨4024, 1679, 500⟩`, arbitrary shift `sh < 11670`). -/
 noncomputable def bankPR_77 {w : K1.I → K1.K} {Γ : Finset K1.K} {s : K1.K → Polynomial K1.K}
-    (hm : Messages6977 w Γ s) (sh : ℕ) (hsh : sh < 11662) : Bank4Data Γ s := by
+    (hm : Messages6977 w Γ s) (sh : ℕ) (hsh : sh < 11670) : Bank4Data Γ s := by
   classical
   have hex := pr714_basis_layers_77 hm
   let d := Classical.choose hex
@@ -1167,13 +1167,13 @@ noncomputable def bankPR_77 {w : K1.I → K1.K} {Γ : Finset K1.K} {s : K1.K →
   let rg := Classical.choose h1
   let h2 := Classical.choose_spec h1
   let U : ℕ → Submodule GenericField GenJets := fun r =>
-    if r ∈ Finset.Icc 1 11662 then
+    if r ∈ Finset.Icc 1 11670 then
       Submodule.span GenericField (Set.range (fun i : Fin (d r) => toGen (rg r i)))
     else ⊥
   exact {
     box := ExpandedPrimary6970.primaryBox
     box_ch := by decide
-    maxOrder := 11662
+    maxOrder := 11670
     symCount := 427286700047
     layerNeed := pr714LayerNeed77
     cols := jetColumns
@@ -1398,8 +1398,6 @@ def check8K15Kill (sh W_lo : ℕ) : Bool :=
   let res := check8K15Loop W_lo 260 1 0
   res.2 && res.1 < layerNeed8000 - sh * symCount8000
 
-theorem checkPR15Kill_22 : checkPR15Kill 22 968 = true := by decide +kernel
-theorem check8K15Kill_6 : check8K15Kill 6 480 = true := by decide +kernel
 
 private theorem candPR15_spec (L num : ℕ) :
     let e := candPR15 L num
@@ -1503,7 +1501,7 @@ private theorem jetBoxSubmodule_mono_c {k : Type*} [Field k] {b1 j1 t1 b2 j2 t2 
     If every `ZP ∈ T` passes `bankPR_77 hm sh hsh` and `checkPR15Kill sh W_kill = true`,
     then `∃ g : GenJets, g ≠ 0 ∧ (∀ ZP ∈ T, g ∈ ZP.comap genToGeo) ∧ linWeight 1 5 0 (shape4 g) < W_kill`. -/
 theorem bankPR_minW15_exists {w : K1.I → K1.K} {Γ : Finset K1.K} {s : K1.K → Polynomial K1.K}
-    (hm : Messages6977 w Γ s) {sh W_kill : ℕ} (hsh : sh < 11662)
+    (hm : Messages6977 w Γ s) {sh W_kill : ℕ} (hsh : sh < 11670)
     (hchk : checkPR15Kill sh W_kill = true)
     (T : Finset (Ideal GeoJets))
     (hTp : ∀ ZP ∈ T, ZP.IsPrime) (hTht : ∀ ZP ∈ T, ZP.height ≤ 2)
@@ -1517,7 +1515,7 @@ theorem bankPR_minW15_exists {w : K1.I → K1.K} {Γ : Finset K1.K} {s : K1.K �
   have hP_prime : ∀ ZP ∈ T, (P_map ZP).IsPrime := fun ZP hZ => (hTp ZP hZ).comap genToGeo
   have hP_ht : ∀ ZP ∈ T, (P_map ZP).height ≤ 2 := fun ZP hZ => by
     rw [height_comap_genToGeo_eq (hTp ZP hZ)]; exact hTht ZP hZ
-  have hno_small (r' : ℕ) (hr' : 1 ≤ r') (hr_le : r' + sh ≤ 11662)
+  have hno_small (r' : ℕ) (hr' : 1 ≤ r') (hr_le : r' + sh ≤ 11670)
       (f : GenJets) (hf0 : f ≠ 0) (hfU : f ∈ B.U (r' + sh)) :
       (if r' == 1 then W_kill else (r' * W_kill + 1) / 2) ≤ linWeight 1 5 0 (shape4 f) := by
     have hf_sym : f ∈ symPowSubmodule T P_map hP_prime r' := fun ZP hZ => by
@@ -1544,9 +1542,9 @@ theorem bankPR_minW15_exists {w : K1.I → K1.K} {Γ : Finset K1.K} {s : K1.K �
   have : Module.Finite GenericField (jetBoxSubmodule GenericField 4024 1679 500) :=
     Module.Finite.of_injective (Submodule.inclusion (jetBoxSubmodule_le_jetSubmodule8000 4024 1679 500))
       (Submodule.inclusion_injective _)
-  have hU_le_box (r' : ℕ) (hr' : 1 ≤ r') (hr_le : r' + sh ≤ 11662) :
+  have hU_le_box (r' : ℕ) (hr' : 1 ≤ r') (hr_le : r' + sh ≤ 11670) :
       B.U (r' + sh) ≤ jetBoxSubmodule GenericField 4024 1679 500 := fun f hf => by
-    have hr_mem : r' + sh ∈ Finset.Icc 1 11662 := Finset.mem_Icc.mpr ⟨by omega, hr_le⟩
+    have hr_mem : r' + sh ∈ Finset.Icc 1 11670 := Finset.mem_Icc.mpr ⟨by omega, hr_le⟩
     rw [jetBoxSubmodule, MvPolynomial.mem_restrictSupport_iff]
     intro m hm
     have hcol := B.hsupp (r' + sh) hr_mem f hf hm
@@ -1564,9 +1562,9 @@ theorem bankPR_minW15_exists {w : K1.I → K1.K} {Γ : Finset K1.K} {s : K1.K �
       exact h123.trans ((by rw [ho]; exact hbox.2.1 : m.weight oldWeight ≤ 1679).trans (hc.trans hanti))
     exact ⟨⟨by rw [hg]; exact hbox.1.trans (by decide), by rw [ho]; exact hbox.2.1.trans (by decide),
       hbox.2.2.trans (by decide), hcap8⟩, hbox.1, hbox.2.1, hbox.2.2⟩
-  have hcap_r (r' : ℕ) (hr' : 1 ≤ r') (hr_le : r' + sh ≤ 11662) :
+  have hcap_r (r' : ℕ) (hr' : 1 ≤ r') (hr_le : r' + sh ≤ 11670) :
       B.d (r' + sh) ≤ wCapPR15 r' W_kill := by
-    have hr_mem : r' + sh ∈ Finset.Icc 1 11662 := Finset.mem_Icc.mpr ⟨by omega, hr_le⟩
+    have hr_mem : r' + sh ∈ Finset.Icc 1 11670 := Finset.mem_Icc.mpr ⟨by omega, hr_le⟩
     set L := if r' == 1 then W_kill else (r' * W_kill + 1) / 2
     unfold wCapPR15; dsimp only
     change B.d (r' + sh) ≤ if 12419 < L then 0 else min 427286700047 (430132548870 - (bestSubPR15 L).2.2.2)
@@ -1600,7 +1598,7 @@ theorem bankPR_minW15_exists {w : K1.I → K1.K} {Γ : Finset K1.K} {s : K1.K �
         change B.d (r' + sh) ≤ 430132548870 - e.2.2.2
         dsimp only [e] at hgr heCard ⊢; omega
   have hloop : ∀ fuel r0 acc, 1 ≤ r0 → (checkPR15Loop W_kill fuel r0 acc).2 = true →
-      acc + ∑ r' ∈ Finset.Icc r0 (11662 - sh), B.d (r' + sh) ≤
+      acc + ∑ r' ∈ Finset.Icc r0 (11670 - sh), B.d (r' + sh) ≤
         (checkPR15Loop W_kill fuel r0 acc).1 := by
     intro fuel; induction fuel with
     | zero => intro _ _ _ h; simp [checkPR15Loop] at h
@@ -1642,7 +1640,7 @@ theorem bankPR_minW15_exists {w : K1.I → K1.K} {Γ : Finset K1.K} {s : K1.K �
                   omega
               omega
           omega
-        have hz : ∑ r' ∈ Finset.Icc r0 (11662 - sh), B.d (r' + sh) = 0 := by
+        have hz : ∑ r' ∈ Finset.Icc r0 (11670 - sh), B.d (r' + sh) = 0 := by
           refine Finset.sum_eq_zero fun r' hr' => ?_
           have hr'1 := (Finset.mem_Icc.mp hr').1
           have hr'2 := (Finset.mem_Icc.mp hr').2
@@ -1661,34 +1659,34 @@ theorem bankPR_minW15_exists {w : K1.I → K1.K} {Γ : Finset K1.K} {s : K1.K �
           exact Nat.eq_zero_of_le_zero hcap
         rw [hz, add_zero]
       · have hrec := ih (r0 + 1) (acc + wCapPR15 r0 W_kill) (by omega) hstop
-        by_cases hle : r0 ≤ 11662 - sh
-        · have hsp : Finset.Icc r0 (11662 - sh) = insert r0 (Finset.Icc (r0 + 1) (11662 - sh)) := by
+        by_cases hle : r0 ≤ 11670 - sh
+        · have hsp : Finset.Icc r0 (11670 - sh) = insert r0 (Finset.Icc (r0 + 1) (11670 - sh)) := by
             ext x; simp only [Finset.mem_Icc, Finset.mem_insert]; omega
           rw [hsp, Finset.sum_insert (by simp)]
           have hc := hcap_r r0 hr0 (by omega); omega
-        · have he1 : Finset.Icc r0 (11662 - sh) = ∅ := Finset.Icc_eq_empty (by omega)
-          have he2 : Finset.Icc (r0 + 1) (11662 - sh) = ∅ := Finset.Icc_eq_empty (by omega)
+        · have he1 : Finset.Icc r0 (11670 - sh) = ∅ := Finset.Icc_eq_empty (by omega)
+          have he2 : Finset.Icc (r0 + 1) (11670 - sh) = ∅ := Finset.Icc_eq_empty (by omega)
           rw [he1, Finset.sum_empty]; rw [he2, Finset.sum_empty, add_zero] at hrec; omega
   unfold checkPR15Kill at hchk
   simp only [Bool.and_eq_true, decide_eq_true_eq] at hchk
   have hsum := hloop 120 1 0 le_rfl hchk.1
   rw [zero_add] at hsum
-  have hlt : ∑ r' ∈ Finset.Icc 1 (11662 - sh), B.d (r' + sh) < pr714LayerNeed77 - sh * 427286700047 :=
+  have hlt : ∑ r' ∈ Finset.Icc 1 (11670 - sh), B.d (r' + sh) < pr714LayerNeed77 - sh * 427286700047 :=
     hsum.trans_lt hchk.2
-  have hge : pr714LayerNeed77 - sh * 427286700047 ≤ ∑ r' ∈ Finset.Icc 1 (11662 - sh), B.d (r' + sh) := by
-    have hsp : Finset.Icc 1 11662 = Finset.Icc 1 sh ∪ Finset.Icc (sh + 1) 11662 := by
+  have hge : pr714LayerNeed77 - sh * 427286700047 ≤ ∑ r' ∈ Finset.Icc 1 (11670 - sh), B.d (r' + sh) := by
+    have hsp : Finset.Icc 1 11670 = Finset.Icc 1 sh ∪ Finset.Icc (sh + 1) 11670 := by
       ext r; simp only [Finset.mem_Icc, Finset.mem_union]; omega
-    have hdisj : Disjoint (Finset.Icc 1 sh) (Finset.Icc (sh + 1) 11662) :=
+    have hdisj : Disjoint (Finset.Icc 1 sh) (Finset.Icc (sh + 1) 11670) :=
       Finset.disjoint_left.mpr fun r h1 h2 => by simp only [Finset.mem_Icc] at h1 h2; omega
     have htot := B.hsum
-    change pr714LayerNeed77 ≤ ∑ r ∈ Finset.Icc 1 11662, B.d r at htot
+    change pr714LayerNeed77 ≤ ∑ r ∈ Finset.Icc 1 11670, B.d r at htot
     rw [hsp, Finset.sum_union hdisj] at htot
     have hhead : ∑ r ∈ Finset.Icc 1 sh, B.d r ≤ sh * 427286700047 := by
       calc ∑ r ∈ Finset.Icc 1 sh, B.d r ≤ ∑ _ ∈ Finset.Icc 1 sh, 427286700047 :=
             Finset.sum_le_sum fun r _ => B.hd_le r
         _ = sh * 427286700047 := by simp [Nat.card_Icc]
-    have hshift : ∑ r ∈ Finset.Icc (sh + 1) 11662, B.d r =
-        ∑ r' ∈ Finset.Icc 1 (11662 - sh), B.d (r' + sh) := by
+    have hshift : ∑ r ∈ Finset.Icc (sh + 1) 11670, B.d r =
+        ∑ r' ∈ Finset.Icc 1 (11670 - sh), B.d (r' + sh) := by
       refine Finset.sum_nbij (fun r => r - sh)
         (fun r hr => by simp only [Finset.mem_Icc] at hr ⊢; omega)
         (fun r₁ hr₁ r₂ hr₂ h => by
@@ -1945,9 +1943,6 @@ def check8K17Kill (sh W_lo : ℕ) : Bool :=
   let res := check8K17Loop W_lo 260 1 0
   res.2 && res.1 < layerNeed8000 - sh * symCount8000
 
-theorem checkPR17Kill_22 : checkPR17Kill 22 1224 = true := by decide +kernel
-theorem check8K17Kill_15 : check8K17Kill 15 662 = true := by decide +kernel
-theorem check8K17Kill_6 : check8K17Kill 6 610 = true := by decide +kernel
 
 private theorem candPR17_spec (L num : ℕ) :
     let e := candPR17 L num
@@ -2110,7 +2105,7 @@ private theorem shrunk_symPow_weight_lb {T : Finset (Ideal GeoJets)}
 
 /-- **`2 * W_S` Shrunken `U_PR` `W = (1, 7, 0)` Min-Weight Extraction (`shrunk_bankPR_minW17_exists`).** -/
 theorem shrunk_bankPR_minW17_exists {w : K1.I → K1.K} {Γ : Finset K1.K} {s : K1.K → Polynomial K1.K}
-    (hm : Messages6977 w Γ s) {sh W_kill : ℕ} (hsh : sh < 11662)
+    (hm : Messages6977 w Γ s) {sh W_kill : ℕ} (hsh : sh < 11670)
     (hchk : checkPR17Kill sh W_kill = true)
     (T : Finset (Ideal GeoJets))
     (hTp : ∀ ZP ∈ T, ZP.IsPrime) (hTht : ∀ ZP ∈ T, ZP.height ≤ 2)
@@ -2123,10 +2118,10 @@ theorem shrunk_bankPR_minW17_exists {w : K1.I → K1.K} {Γ : Finset K1.K} {s : 
   classical
   set B := bankPR_77 hm sh hsh
   by_contra hnone; push Not at hnone
-  have hno_small (r' : ℕ) (hr' : 1 ≤ r') (hr_le : r' + sh ≤ 11662)
+  have hno_small (r' : ℕ) (hr' : 1 ≤ r') (hr_le : r' + sh ≤ 11670)
       (f : GenJets) (hf0 : f ≠ 0) (hfU : f ∈ B.U (r' + sh)) :
       (r' * W_kill + 1) / 2 ≤ linWeight 1 7 0 (shape4 f) := by
-    have hr_mem : r' + sh ∈ Finset.Icc (sh + 1) 11662 := Finset.mem_Icc.mpr ⟨by omega, hr_le⟩
+    have hr_mem : r' + sh ∈ Finset.Icc (sh + 1) 11670 := Finset.mem_Icc.mpr ⟨by omega, hr_le⟩
     have hf_sym : f ∈ symPowSubmodule T (fun ZP => ZP.comap genToGeo)
         (fun ZP hZ => (hTp ZP hZ).comap genToGeo) r' := fun ZP hZ => by
       haveI : (ZP.comap genToGeo).IsPrime := (hTp ZP hZ).comap genToGeo
@@ -2142,9 +2137,9 @@ theorem shrunk_bankPR_minW17_exists {w : K1.I → K1.K} {Γ : Finset K1.K} {s : 
   have : Module.Finite GenericField (jetBoxSubmodule GenericField 4024 1679 500) :=
     Module.Finite.of_injective (Submodule.inclusion (jetBoxSubmodule_le_jetSubmodule8000 4024 1679 500))
       (Submodule.inclusion_injective _)
-  have hU_le_box (r' : ℕ) (hr' : 1 ≤ r') (hr_le : r' + sh ≤ 11662) :
+  have hU_le_box (r' : ℕ) (hr' : 1 ≤ r') (hr_le : r' + sh ≤ 11670) :
       B.U (r' + sh) ≤ jetBoxSubmodule GenericField 4024 1679 500 := fun f hf => by
-    have hr_mem : r' + sh ∈ Finset.Icc 1 11662 := Finset.mem_Icc.mpr ⟨by omega, hr_le⟩
+    have hr_mem : r' + sh ∈ Finset.Icc 1 11670 := Finset.mem_Icc.mpr ⟨by omega, hr_le⟩
     rw [jetBoxSubmodule, MvPolynomial.mem_restrictSupport_iff]
     intro m hm
     have hcol := B.hsupp (r' + sh) hr_mem f hf hm
@@ -2162,9 +2157,9 @@ theorem shrunk_bankPR_minW17_exists {w : K1.I → K1.K} {Γ : Finset K1.K} {s : 
       exact h123.trans ((by rw [ho]; exact hbox.2.1 : m.weight oldWeight ≤ 1679).trans (hc.trans hanti))
     exact ⟨⟨by rw [hg]; exact hbox.1.trans (by decide), by rw [ho]; exact hbox.2.1.trans (by decide),
       hbox.2.2.trans (by decide), hcap8⟩, hbox.1, hbox.2.1, hbox.2.2⟩
-  have hcap_r (r' : ℕ) (hr' : 1 ≤ r') (hr_le : r' + sh ≤ 11662) :
+  have hcap_r (r' : ℕ) (hr' : 1 ≤ r') (hr_le : r' + sh ≤ 11670) :
       B.d (r' + sh) ≤ wCapPR17 r' W_kill := by
-    have hr_mem : r' + sh ∈ Finset.Icc 1 11662 := Finset.mem_Icc.mpr ⟨by omega, hr_le⟩
+    have hr_mem : r' + sh ∈ Finset.Icc 1 11670 := Finset.mem_Icc.mpr ⟨by omega, hr_le⟩
     set L := (r' * W_kill + 1) / 2
     unfold wCapPR17; dsimp only
     change B.d (r' + sh) ≤ if 15777 < L then 0 else min 427286700047 (430132548870 - (bestSubPR17 L).2.2.2)
@@ -2198,7 +2193,7 @@ theorem shrunk_bankPR_minW17_exists {w : K1.I → K1.K} {Γ : Finset K1.K} {s : 
         change B.d (r' + sh) ≤ 430132548870 - e.2.2.2
         dsimp only [e] at hgr heCard ⊢; omega
   have hloop : ∀ fuel r0 acc, 1 ≤ r0 → (checkPR17Loop W_kill fuel r0 acc).2 = true →
-      acc + ∑ r' ∈ Finset.Icc r0 (11662 - sh), B.d (r' + sh) ≤
+      acc + ∑ r' ∈ Finset.Icc r0 (11670 - sh), B.d (r' + sh) ≤
         (checkPR17Loop W_kill fuel r0 acc).1 := by
     intro fuel; induction fuel with
     | zero => intro _ _ _ h; simp [checkPR17Loop] at h
@@ -2233,7 +2228,7 @@ theorem shrunk_bankPR_minW17_exists {w : K1.I → K1.K} {Γ : Finset K1.K} {s : 
                 have h4 := ambCount8000_mono (bestSubPR17_spec L0).1 (by omega : (bestSubPR17 L0).2.1 ≤ 1678) (bestSubPR17_spec L0).2.2.1
                 omega
             omega
-        have hz : ∑ r' ∈ Finset.Icc r0 (11662 - sh), B.d (r' + sh) = 0 := by
+        have hz : ∑ r' ∈ Finset.Icc r0 (11670 - sh), B.d (r' + sh) = 0 := by
           refine Finset.sum_eq_zero fun r' hr' => ?_
           have hr'1 := (Finset.mem_Icc.mp hr').1; have hr'2 := (Finset.mem_Icc.mp hr').2
           have hcap := hcap_r r' (by omega) (by omega)
@@ -2243,34 +2238,34 @@ theorem shrunk_bankPR_minW17_exists {w : K1.I → K1.K} {Γ : Finset K1.K} {s : 
           exact Nat.eq_zero_of_le_zero hcap
         rw [hz, add_zero]
       · have hrec := ih (r0 + 1) (acc + wCapPR17 r0 W_kill) (by omega) hstop
-        by_cases hle : r0 ≤ 11662 - sh
-        · have hsp : Finset.Icc r0 (11662 - sh) = insert r0 (Finset.Icc (r0 + 1) (11662 - sh)) := by
+        by_cases hle : r0 ≤ 11670 - sh
+        · have hsp : Finset.Icc r0 (11670 - sh) = insert r0 (Finset.Icc (r0 + 1) (11670 - sh)) := by
             ext x; simp only [Finset.mem_Icc, Finset.mem_insert]; omega
           rw [hsp, Finset.sum_insert (by simp)]
           have hc := hcap_r r0 hr0 (by omega); omega
-        · have he1 : Finset.Icc r0 (11662 - sh) = ∅ := Finset.Icc_eq_empty (by omega)
-          have he2 : Finset.Icc (r0 + 1) (11662 - sh) = ∅ := Finset.Icc_eq_empty (by omega)
+        · have he1 : Finset.Icc r0 (11670 - sh) = ∅ := Finset.Icc_eq_empty (by omega)
+          have he2 : Finset.Icc (r0 + 1) (11670 - sh) = ∅ := Finset.Icc_eq_empty (by omega)
           rw [he1, Finset.sum_empty]; rw [he2, Finset.sum_empty, add_zero] at hrec; omega
   unfold checkPR17Kill at hchk
   simp only [Bool.and_eq_true, decide_eq_true_eq] at hchk
   have hsum := hloop 120 1 0 le_rfl hchk.1
   rw [zero_add] at hsum
-  have hlt : ∑ r' ∈ Finset.Icc 1 (11662 - sh), B.d (r' + sh) < pr714LayerNeed77 - sh * 427286700047 :=
+  have hlt : ∑ r' ∈ Finset.Icc 1 (11670 - sh), B.d (r' + sh) < pr714LayerNeed77 - sh * 427286700047 :=
     hsum.trans_lt hchk.2
-  have hge : pr714LayerNeed77 - sh * 427286700047 ≤ ∑ r' ∈ Finset.Icc 1 (11662 - sh), B.d (r' + sh) := by
-    have hsp : Finset.Icc 1 11662 = Finset.Icc 1 sh ∪ Finset.Icc (sh + 1) 11662 := by
+  have hge : pr714LayerNeed77 - sh * 427286700047 ≤ ∑ r' ∈ Finset.Icc 1 (11670 - sh), B.d (r' + sh) := by
+    have hsp : Finset.Icc 1 11670 = Finset.Icc 1 sh ∪ Finset.Icc (sh + 1) 11670 := by
       ext r; simp only [Finset.mem_Icc, Finset.mem_union]; omega
-    have hdisj : Disjoint (Finset.Icc 1 sh) (Finset.Icc (sh + 1) 11662) :=
+    have hdisj : Disjoint (Finset.Icc 1 sh) (Finset.Icc (sh + 1) 11670) :=
       Finset.disjoint_left.mpr fun r h1 h2 => by simp only [Finset.mem_Icc] at h1 h2; omega
     have htot := B.hsum
-    change pr714LayerNeed77 ≤ ∑ r ∈ Finset.Icc 1 11662, B.d r at htot
+    change pr714LayerNeed77 ≤ ∑ r ∈ Finset.Icc 1 11670, B.d r at htot
     rw [hsp, Finset.sum_union hdisj] at htot
     have hhead : ∑ r ∈ Finset.Icc 1 sh, B.d r ≤ sh * 427286700047 := by
       calc ∑ r ∈ Finset.Icc 1 sh, B.d r ≤ ∑ _ ∈ Finset.Icc 1 sh, 427286700047 :=
             Finset.sum_le_sum fun r _ => B.hd_le r
         _ = sh * 427286700047 := by simp [Nat.card_Icc]
-    have hshift : ∑ r ∈ Finset.Icc (sh + 1) 11662, B.d r =
-        ∑ r' ∈ Finset.Icc 1 (11662 - sh), B.d (r' + sh) := by
+    have hshift : ∑ r ∈ Finset.Icc (sh + 1) 11670, B.d r =
+        ∑ r' ∈ Finset.Icc 1 (11670 - sh), B.d (r' + sh) := by
       refine Finset.sum_nbij (fun r => r - sh)
         (fun r hr => by simp only [Finset.mem_Icc] at hr ⊢; omega)
         (fun r₁ hr₁ r₂ hr₂ h => by

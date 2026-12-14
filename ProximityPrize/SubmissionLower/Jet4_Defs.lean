@@ -9,14 +9,14 @@ set_option maxRecDepth 12000
 # Shared Frozen Definitions for Operation Mog-6978 (`JetVariable 4`, `A = 179,652`, `h ≤ 2,387`)
 
 Defines the common vocabulary shared across Module Groups 1–4:
-- Target constants (`agreement6978 = 179652`, `heightCap6978 = 2387`, `bankDegree6978 = 133458`,
-  `taylorLength6978 = 133459`, `errors6978 = 82492`, `incidenceGap6978 = 46194`).
+- Target constants (`agreement6978 = 179613`, `heightCap6978 = 2369`, `bankDegree6978 = 133440`,
+  `taylorLength6978 = 133441`, `errors6978 = 82531`, `incidenceGap6978 = 46173`).
 - Order-4 jet polynomial rings `Row5 := K1_13.Row 5` and
   `GeoJets5 := MvPolynomial (Fin 5) K1_13_6.GenericField`.
 - `Shape5`, `shape5`, `InBox5`, `Box5Support`, `primaryBox5 := ⟨1350, 720, 180⟩`.
 - `toGenericField5`, `jetPoint5`, `evalGeneric5`, `shiftJetGeo5`, `OrderAtGeo5`,
   and `bank4ContactSpace`.
-- `Messages6978` and its constructor `messages6978_of_family` from `P1.FamilyAt 179652`.
+- `Messages6978` and its constructor `messages6978_of_family` from `P1.FamilyAt 179613`.
 - Characteristic instance `CharP K1_13_6.GenericField K1.p`.
 -/
 
@@ -30,14 +30,14 @@ open scoped BigOperators
 
 /-! ### Target `69.78` Constants -/
 
-abbrev agreement6978 : ℕ := 179652
+abbrev agreement6978 : ℕ := 179613
 abbrev blockLength6978 : ℕ := 262144
 abbrev codeDim6978 : ℕ := 131072
-abbrev heightCap6978 : ℕ := 2387
-abbrev bankDegree6978 : ℕ := 133458
-abbrev taylorLength6978 : ℕ := 133459
-abbrev errors6978 : ℕ := 82492
-abbrev incidenceGap6978 : ℕ := 46194
+abbrev heightCap6978 : ℕ := 2369
+abbrev bankDegree6978 : ℕ := 133440
+abbrev taylorLength6978 : ℕ := 133441
+abbrev errors6978 : ℕ := 82531
+abbrev incidenceGap6978 : ℕ := 46173
 abbrev countBudget6978 : ℕ := 277990000000000000
 
 /-! ### Order-4 Jet Rings and Generic-Point Evaluation -/
@@ -247,8 +247,8 @@ theorem bank4ContactSpace_antitone (Γ : Finset K1.K) (s : K1.K → Polynomial K
 
 structure Messages6978 (w : K1.I → K1.K) (Γ : Finset K1.K) (s : K1.K → Polynomial K1.K) : Prop where
   distinct : Set.InjOn s (Γ : Set K1.K)
-  degree : ∀ γ ∈ Γ, (s γ).natDegree ≤ 133458
-  hits : ∀ γ ∈ Γ, ∃ T : Finset K1.I, 179652 ≤ T.card ∧
+  degree : ∀ γ ∈ Γ, (s γ).natDegree ≤ 133440
+  hits : ∀ γ ∈ Γ, ∃ T : Finset K1.I, 179613 ≤ T.card ∧
     ∀ i ∈ T, (s γ).eval (K1.node i) = w i
 
 theorem Messages6978.mono {w Γ s} (h : Messages6978 w Γ s) {C : Finset K1.K} (sub : C ⊆ Γ) :
@@ -256,7 +256,7 @@ theorem Messages6978.mono {w Γ s} (h : Messages6978 w Γ s) {C : Finset K1.K} (
   ⟨h.distinct.mono sub, fun γ hγ => h.degree γ (sub hγ), fun γ hγ => h.hits γ (sub hγ)⟩
 
 theorem messages6978_of_family {cap u del Γ} (M : P1.ModelAt cap u del)
-    (F : P1.FamilyAt 179652 M Γ) (hi : M.overhead ≤ 2387) :
+    (F : P1.FamilyAt 179613 M Γ) (hi : M.overhead ≤ 2369) :
     Messages6978 M.word Γ F.scalar := by
   refine ⟨F.distinct, ?_, ?_⟩
   · intro γ hγ

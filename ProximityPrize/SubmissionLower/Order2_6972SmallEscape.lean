@@ -1879,4 +1879,3 @@ theorem degenerate_tight_of_jacDet_eq_zero_gen {G : Jet} {a s : ℕ}
 end
 
 end Koala6972.Order2Small
-

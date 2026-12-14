@@ -140,10 +140,10 @@ theorem curved_of_detect {ι : Type*} (T : Finset ι)
     (J : Finset (Fin n →₀ ℕ)) (hJ : ∀ x ∈ J, ∀ y, y ≤ x → y ∈ J)
     (V : ℕ → Submodule K (MvPolynomial (Fin n) K)) [∀ i, FiniteDimensional K (V i)]
     (hv : ∀ f r, f ∈ V r ↔ f.support ⊆ J ∧ ∀ i ∈ T, Sym (pr i) r f)
-    (detectPoint : ∀ i ∈ T, ∀ k < 766, ∀ x : MvPolynomial (Fin n) K,
+    (detectPoint : ∀ i ∈ T, ∀ k < 12000, ∀ x : MvPolynomial (Fin n) K,
       x.support ⊆ J → Sym (pr i) (k+1) x → Sym (pr i) (k+1) (dir a x) →
       Sym (pr i) (k+1) (dir b x) → Sym (pr i) (k+2) x) :
-    Koala6977.Shadow.Curved (fun r => (Module.finrank K (V r) : ℤ)) 0 766 := by
+    Koala6977.Shadow.Curved (fun r => (Module.finrank K (V r) : ℤ)) 0 12000 := by
   have ant : Antitone V := by
     intro i j hij x hx
     obtain ⟨hxJ, hxT⟩ := (hv x j).mp hx
@@ -169,8 +169,8 @@ theorem curved_symbolic {ι : Type*} (T : Finset ι)
     (hv : ∀ f r, f ∈ V r ↔ f.support ⊆ J ∧ ∀ i ∈ T, Sym (pr i) r f)
     (hs : ∀ i ∈ T, Algebra.FormallySmooth K (IsLocalRing.ResidueField (Localization.AtPrime (pr i))))
     (hd : ∀ i ∈ T, DetectFirst (pr i) a b)
-    (hp : 766 < p) :
-    Koala6977.Shadow.Curved (fun r => (Module.finrank K (V r) : ℤ)) 0 766 := by
+    (hp : 12000 < p) :
+    Koala6977.Shadow.Curved (fun r => (Module.finrank K (V r) : ℤ)) 0 12000 := by
   apply curved_of_detect (a := a) (b := b) T pr J hJ V hv
   intro t ht k hk x _ hx ha hb
   exact detect_smooth (hs t ht) (hd t ht) (p := p) (by omega) hx ha hb

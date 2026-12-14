@@ -4291,4 +4291,3 @@ theorem degenerate_tight_of_jacDet_eq_zero {G : Jet} {s : ℕ}
 end
 
 end Koala6971.Order2
-

@@ -92,7 +92,7 @@ private theorem bkk_4cut_gen_5D_bvp_core {w : K1.I → K1.K} {Γ : Finset K1.K} 
     let c1 : BJHCap := (q₁.b, q₁.j, 0)
     let c2 : BJHCap := (max bg' (jg' + 1), jg' + 1, 1)
     let c3p : BJHCap := (max (bf' - 1) 4, max (jf' - 2) 4, 0)
-    let c4B : BJHCap := bjhLiftedCap p_g 133437
+    let c4B : BJHCap := bjhLiftedCap p_g 133444
     Γ.card ≤
       (if noS2 then bvpTerm c0 c1 c2 c3_nk c4B (l₁ * lZ) else mainSharedCostBvp c0 c1 c2 c3_nk c4B l₁ lZ) +
       (if includeInv then bvpTerm c0 c1 c2 c3p c4B 1 else 0) +
@@ -110,7 +110,7 @@ private theorem bkk_4cut_gen_5D_bvp_core {w : K1.I → K1.K} {Γ : Finset K1.K} 
   let c1 : BJHCap := (q₁.b, q₁.j, 0)
   let c2 : BJHCap := (db, dj, 1)
   let c3p : BJHCap := (max (bf' - 1) 4, max (jf' - 2) 4, 0)
-  let c4B : BJHCap := bjhLiftedCap p_g 133437
+  let c4B : BJHCap := bjhLiftedCap p_g 133444
   let c4pt : BJHCap := (4, 4, 1)
   have hc2_pos : 0 < c2.1 ∧ 0 < c2.2.1 ∧ 0 < c2.2.2 :=
     ⟨by simp only [c2, db, bg']; omega, by simp only [c2, dj, jg']; omega, by simp only [c2]; omega⟩
@@ -120,8 +120,8 @@ private theorem bkk_4cut_gen_5D_bvp_core {w : K1.I → K1.K} {Γ : Finset K1.K} 
   have hch_c3p : Chamber3 c3p := ⟨by simp only [c3p]; omega, by simp only [c3p, bf', jf']; omega⟩
   have hch_c4B : Chamber3 c4B := by
     unfold c4B bjhLiftedCap Chamber3; dsimp only
-    have hmin : min (min (1 + 133437) ((2 + 133437 * p_g.t) / 2)) ((4 + 133437 * (p_g.j - 2)) / 4) ≤
-        (4 + 133437 * (p_g.j - 2)) / 4 := min_le_right _ _
+    have hmin : min (min (1 + 133444) ((2 + 133444 * p_g.t) / 2)) ((4 + 133444 * (p_g.j - 2)) / 4) ≤
+        (4 + 133444 * (p_g.j - 2)) / 4 := min_le_right _ _
     exact ⟨by omega, le_max_right _ _⟩
   have hch_c4pt : Chamber3 c4pt := ⟨by decide, by decide⟩
   have hcoords_of (c3 c4 : BJHCap) :
@@ -563,15 +563,15 @@ private theorem bkk_4cut_gen_5D_bvp_core {w : K1.I → K1.K} {Γ : Finset K1.K} 
         ((le_sup_left.trans (Ideal.mem_minimalPrimesFinset.mp hSf.1).1.2) (Ideal.mem_map_of_mem oldEmbedding hq))
       have h0 : evalAlg5 (extend (s γ)) (oldEmbedding q) = 0 := (Finset.mem_filter.mp hγ).2 h1'
       rwa [evalAlg5_oldEmbedding_5d] at h0
-    let persistent : Finset I := Finset.univ.filter fun i => bvpPoly 133422 (g_of T.1.1) 133437 (K1.node i) (w i) ∈ T.2.2
+    let persistent : Finset I := Finset.univ.filter fun i => bvpPoly 133441 (g_of T.1.1) 133444 (K1.node i) (w i) ∈ T.2.2
     have hnc : K1_13_5.NodeCapacity w Δ s d_nat := by
       refine ⟨persistent, fun i hi γ hγ => ?_, fun i hi => ?_⟩
-      · have hmem : bvpPoly 133422 (g_of T.1.1) 133437 (K1.node i) (w i) ∈ T.2.2 := (Finset.mem_filter.mp hi).2
+      · have hmem : bvpPoly 133441 (g_of T.1.1) 133444 (K1.node i) (w i) ∈ T.2.2 := (Finset.mem_filter.mp hi).2
         have hγf := Finset.mem_filter.mp hγ
-        have h0 : evalAlg5 (extend (s γ)) (bvpPoly 133422 (g_of T.1.1) 133437 (K1.node i) (w i)) = 0 := hγf.2 hmem
+        have h0 : evalAlg5 (extend (s γ)) (bvpPoly 133441 (g_of T.1.1) 133444 (K1.node i) (w i)) = 0 := hγf.2 hmem
         exact (evalAlg5_bvpPoly_iff ((hm.degree γ hγf.1).trans_lt (by norm_num [Koala6978.Jet4.Descent.bankDegree6977]))
           (hgon γ hγf.1 (hZM_of γ hγ)).1 (hgon γ hγf.1 (hZM_of γ hγ)).2 (K1.node i) (w i)).mp h0
-      · have hnot : bvpPoly 133422 (g_of T.1.1) 133437 (K1.node i) (w i) ∉ T.2.2 := fun hm' =>
+      · have hnot : bvpPoly 133441 (g_of T.1.1) 133444 (K1.node i) (w i) ∉ T.2.2 := fun hm' =>
           hi (Finset.mem_filter.mpr ⟨Finset.mem_univ i, hm'⟩)
         let U := (Δ.filter fun γ => (s γ).eval (K1.node i) = w i).image fun γ => jetPoint5Alg (extend (s γ))
         have hUcard : U.card = (Δ.filter fun γ => (s γ).eval (K1.node i) = w i).card :=
@@ -579,7 +579,7 @@ private theorem bkk_4cut_gen_5D_bvp_core {w : K1.I → K1.K} {Γ : Finset K1.K} 
             (fun γ hγ => (Finset.mem_filter.mp (Finset.mem_filter.mp hγ).1).1))
         have hpb := point_bound6_cut_5d (caps := ![c0, c1, c2, c3_out, c4B]) (hcoords_of c3_out c4B) hCp hCdim U
           (fun z hz => by obtain ⟨γ, hγ, rfl⟩ := Finset.mem_image.mp hz; exact (Finset.mem_filter.mp (Finset.mem_filter.mp hγ).1).2)
-          (bvpPoly 133422 (g_of T.1.1) 133437 (K1.node i) (w i)) (bvpPoly_allowed3 hp_g hpt_g hg_p (by omega) _ _) hnot
+          (bvpPoly 133441 (g_of T.1.1) 133444 (K1.node i) (w i)) (bvpPoly_allowed3 hp_g hpt_g hg_p (by omega) _ _) hnot
           (fun z hz => by
             obtain ⟨γ, hγ, rfl⟩ := Finset.mem_image.mp hz
             have hγf := Finset.mem_filter.mp hγ
@@ -1376,7 +1376,7 @@ theorem bkk_4cut_gen_5D_bvp {w : K1.I → K1.K} {Γ : Finset K1.K} {s : K1.K →
     let c1 : BJHCap := (q₁.b, q₁.j, 0)
     let c2 : BJHCap := (max bg' (jg' + 1), jg' + 1, 1)
     let c3p : BJHCap := (max (bf' - 1) 4, max (jf' - 2) 4, 0)
-    let c4B : BJHCap := bjhLiftedCap p_g 133437
+    let c4B : BJHCap := bjhLiftedCap p_g 133444
     Γ.card ≤
       (if noS2 then bvpTerm c0 c1 c2 c3_nk c4B (l₁ * lZ) else mainSharedCostBvp c0 c1 c2 c3_nk c4B l₁ lZ) +
       (if includeInv then bvpTerm c0 c1 c2 c3p c4B 1 else 0) +
@@ -1441,7 +1441,7 @@ theorem bkk_4cut_gen_5D_bvp_cov {w : K1.I → K1.K} {Γ : Finset K1.K} {s : K1.K
     let c1 : BJHCap := (q₁.b, q₁.j, 0)
     let c2 : BJHCap := (max bg' (jg' + 1), jg' + 1, 1)
     let c3p : BJHCap := (max (bf' - 1) 4, max (jf' - 2) 4, 0)
-    let c4B : BJHCap := bjhLiftedCap p_g 133437
+    let c4B : BJHCap := bjhLiftedCap p_g 133444
     Γ.card ≤
       (if noS2 then bvpTerm c0 c1 c2 c3_nk c4B (l₁ * lZ) else mainSharedCostBvp c0 c1 c2 c3_nk c4B l₁ lZ) +
       (if includeInv then bvpTerm c0 c1 c2 c3p c4B 1 else 0) +
@@ -1478,7 +1478,7 @@ theorem bkk_4cut_gen_5D_bvp_swap_cov {w : K1.I → K1.K} {Γ : Finset K1.K} {s :
     let c1 : BJHCap := (q₁.b, q₁.j, 0)
     let c2 : BJHCap := (max bf' (jf' + 1), jf' + 1, 1)
     let c3p : BJHCap := (max (bf' - 1) 4, max (jf' - 2) 4, 0)
-    let c4B : BJHCap := bjhLiftedCap p_f 133437
+    let c4B : BJHCap := bjhLiftedCap p_f 133444
     Γ.card ≤ bvpTerm c0 c1 c2 c1 c4B w_min + bvpTerm c0 c1 c2 c3p c4B 1 := by
   have h := bkk_4cut_gen_5D_bvp_core hm f hp_f hpt_f hf_box hon Q₁ hq₁_pos hq₁_ch hQ₁_box (l₁ := w_min) hw_min
     true false true (Or.inr ⟨rfl, hQ₁, hQ₁t, hproper₁, hf0⟩)
@@ -1538,7 +1538,7 @@ theorem bkk_4cut_gen_5D_bvp_swap {w : K1.I → K1.K} {Γ : Finset K1.K} {s : K1.
     let c1 : BJHCap := (q₁.b, q₁.j, 0)
     let c2 : BJHCap := (max bf' (jf' + 1), jf' + 1, 1)
     let c3p : BJHCap := (max (bf' - 1) 4, max (jf' - 2) 4, 0)
-    let c4B : BJHCap := bjhLiftedCap p_f 133437
+    let c4B : BJHCap := bjhLiftedCap p_f 133444
     Γ.card ≤ bvpTerm c0 c1 c2 c1 c4B 1 + bvpTerm c0 c1 c2 c3p c4B 1 :=
   bkk_4cut_gen_5D_bvp_swap_cov hm f hf0 hp_f hpt_f hf_box hon Q₁ hQ₁ hQ₁t hproper₁ hq₁_pos hq₁_ch hQ₁_box
     hQ₁on hprod_lt_p (w_min := 1) le_rfl S_keep
