@@ -18,7 +18,7 @@ Lifts the `Fin 4` Taylor chart value-cut construction (`PortLow6.exists_value_cu
   and `evalGeneric5 (extend S) D = 0 ↔ S.eval x = a` for all `S` of degree `< L ≤ K1.p`
   satisfying `atJet f (extend S) = 0` and `RegularAt5 f (extend S)`.
 - `section_capacity_6978`: sharp Johnson + first-moment incidence bound
-  `46194 * Γ.card ≤ 82492 * d + 46194`.
+  `46180 * Γ.card ≤ 82531 * d + 46180`.
 - `curve_taylor_chart_bound_5D`: combines `exists_value_cut_5`, `principalCut_sum_affineDegree_minimalPrimes_le`,
   `finite_zeroLocus_and_ncard_le_affineDegree`, and `section_capacity_6978`.
 -/
@@ -591,7 +591,7 @@ theorem exists_value_cut_5 {L : ℕ} (hL1 : 1 ≤ L) (hLp : L ≤ K1.p) (f : Row
   exact (polyToGeneric_injective.comp Polynomial.C_injective).eq_iff.trans
     K1_13.embed.injective.eq_iff
 
-/-! ### Self-Contained Incidence Bound (`46194 * Γ.card ≤ 82492 * d + 46194`) -/
+/-! ### Self-Contained Incidence Bound (`46180 * Γ.card ≤ 82531 * d + 46180`) -/
 
 private theorem occupancy_local {α ι : Type*} [DecidableEq α] [DecidableEq ι]
     (marks : Finset α) (nodes : Finset ι) (B : α → Finset ι) (x t cap : ℕ)
@@ -710,7 +710,7 @@ private theorem incidence_arithmetic_local (errors m x gap cap : ℕ)
 theorem section_capacity_6978 {w Γ s} (h : Messages6978 w Γ s) (d : ℕ)
     (hsection : ∀ i : K1.I, (∃ γ ∈ Γ, (s γ).eval (K1.node i) ≠ w i) →
       (Γ.filter fun γ => (s γ).eval (K1.node i) = w i).card ≤ d) :
-    (179652 - 133458) * Γ.card ≤ (262144 - 179652) * d + (179652 - 133458) := by
+    (179613 - 133433) * Γ.card ≤ (262144 - 179613) * d + (179613 - 133433) := by
   classical
   by_cases hm : Γ.card ≤ 1
   · omega
@@ -719,11 +719,11 @@ theorem section_capacity_6978 {w Γ s} (h : Messages6978 w Γ s) (d : ℕ)
   let nodes : Finset K1.I := Finset.univ \ common
   have common_le (γ : K1.K) (hγ : γ ∈ Γ) : common ⊆ hits γ := fun i hi =>
     Finset.mem_filter.mpr ⟨Finset.mem_univ _, (Finset.mem_filter.mp hi).2 γ hγ⟩
-  have hit_count (γ : K1.K) (hγ : γ ∈ Γ) : 179652 ≤ (hits γ).card := by
+  have hit_count (γ : K1.K) (hγ : γ ∈ Γ) : 179613 ≤ (hits γ).card := by
     obtain ⟨T, hT, ht⟩ := h.hits γ hγ
     exact hT.trans (Finset.card_le_card fun i hi => Finset.mem_filter.mpr ⟨Finset.mem_univ _, ht i hi⟩)
   have pair_count (a : K1.K) (ha : a ∈ Γ) (b : K1.K) (hb : b ∈ Γ) (hab : a ≠ b) :
-      (hits a ∩ hits b).card ≤ 133458 := by
+      (hits a ∩ hits b).card ≤ 133433 := by
     let P := s a - s b
     have hp : P ≠ 0 := sub_ne_zero.mpr fun eq => hab (h.distinct ha hb eq)
     have hroots : ((hits a ∩ hits b).image K1.node).val ⊆ P.roots := by
@@ -742,14 +742,14 @@ theorem section_capacity_6978 {w Γ s} (h : Messages6978 w Γ s) (d : ℕ)
       ((Polynomial.card_roots' P).trans
         ((Polynomial.natDegree_sub_le _ _).trans (max_le (h.degree a ha) (h.degree b hb))))
   obtain ⟨a, ha, b, hb, hab⟩ := Finset.one_lt_card.mp (by omega : 1 < Γ.card)
-  have hcommon : common.card ≤ 133458 :=
+  have hcommon : common.card ≤ 133433 :=
     (Finset.card_le_card (Finset.subset_inter (common_le a ha) (common_le b hb))).trans
       (pair_count a ha b hb hab)
-  let x := 179652 - common.card
-  let t := 133458 - common.card
-  have ht : t = x - 46194 := by dsimp [t, x]; omega
-  have hx : 46194 ≤ x := by dsimp [x]; omega
-  have hnodes : nodes.card = x + 82492 := by
+  let x := 179613 - common.card
+  let t := 133433 - common.card
+  have ht : t = x - 46180 := by dsimp [t, x]; omega
+  have hx : 46180 ≤ x := by dsimp [x]; omega
+  have hnodes : nodes.card = x + 82531 := by
     rw [Finset.card_sdiff_of_subset (Finset.subset_univ common), Finset.card_univ,
       ProximityPrize.Benchmark.IRSProfile.card_index]
     dsimp [x]
@@ -798,7 +798,7 @@ theorem section_capacity_6978 {w Γ s} (h : Messages6978 w Γ s) (d : ℕ)
     (fun γ hγ => ⟨into_nodes γ hγ, (hT γ hγ).2⟩) overlap occ_le
   rw [hnodes, ht] at sec
   rw [hnodes] at first
-  exact incidence_arithmetic_local 82492 _ _ 46194 _ (by omega) (by decide) hx (by decide) sec first
+  exact incidence_arithmetic_local 82531 _ _ 46180 _ (by omega) (by decide) hx (by decide) sec first
 
 /-! ### 5D Curve Counting Bound on `{f = 0}` (`curve_taylor_chart_bound_5D`) -/
 
@@ -864,9 +864,9 @@ theorem single_curve_taylor_chart_bound_5D {w Γ s} (hm : Messages6978 w Γ s)
     (P : Ideal GeoJets5) (hP : P.IsPrime)
     (hdim : (MvPolynomial.affineHilbertPolynomial P).natDegree ≤ 1)
     (hcov : ∀ γ ∈ Γ, jetPoint5 (K1_13.extend (s γ)) ∈ MvPolynomial.zeroLocus K1_13_6.GenericField P) :
-    (179652 - 133458) * Γ.card ≤
-      (262144 - 179652) * (2 * 133459 * f.totalDegree * (MvPolynomial.affineDegree P).ceil.toNat) +
-        (179652 - 133458) := by
+    (179613 - 133433) * Γ.card ≤
+      (262144 - 179613) * (2 * 133434 * f.totalDegree * (MvPolynomial.affineDegree P).ceil.toNat) +
+        (179613 - 133433) := by
   classical
   by_cases hΓ0 : Γ = ∅
   · subst hΓ0; simp
@@ -894,7 +894,7 @@ theorem single_curve_taylor_chart_bound_5D {w Γ s} (hm : Messages6978 w Γ s)
   have hceil : (MvPolynomial.affineDegree P).ceil.toNat = δ := by
     rw [hδ, rat_ceil_nat_toNat]
   rw [hceil]
-  apply section_capacity_6978 hm (2 * 133459 * f.totalDegree * δ)
+  apply section_capacity_6978 hm (2 * 133434 * f.totalDegree * δ)
   intro i ⟨γ₁, hγ₁, hmiss⟩
   by_cases hzero : (MvPolynomial.affineHilbertPolynomial P).natDegree = 0
   · have hbound := MvPolynomial.finite_zeroLocus_and_ncard_le_affineDegree
@@ -909,16 +909,16 @@ theorem single_curve_taylor_chart_bound_5D {w Γ s} (hm : Messages6978 w Γ s)
     have hΓle : Γ.card ≤ δ := by
       have hq : (Γ.card : ℚ) ≤ (δ : ℚ) := (Nat.cast_le.mpr hcard).trans (hδ ▸ hbound.2)
       exact_mod_cast hq
-    have hmul : δ ≤ 2 * 133459 * f.totalDegree * δ :=
+    have hmul : δ ≤ 2 * 133434 * f.totalDegree * δ :=
       Nat.le_mul_of_pos_left δ (by positivity)
     exact (Finset.card_filter_le _ _).trans (hΓle.trans hmul)
   · have hone : (MvPolynomial.affineHilbertPolynomial P).natDegree = 1 := by omega
-    obtain ⟨D, hDdeg, hDeval⟩ := exists_value_cut_5 (L := 133459) (by omega)
-      (by decide : 133459 ≤ K1.p) f hf_pos (K1.node i) (w i)
+    obtain ⟨D, hDdeg, hDeval⟩ := exists_value_cut_5 (L := 133434) (by omega)
+      (by decide : 133434 ≤ K1.p) f hf_pos (K1.node i) (w i)
     have hproper : D ∉ P := by
       intro hDP
       have h0 : evalGeneric5 (K1_13.extend (s γ₁)) D = 0 := hcov γ₁ hγ₁ D hDP
-      have hdeg1 : (s γ₁).natDegree < 133459 := Nat.lt_succ_of_le (hm.degree γ₁ hγ₁)
+      have hdeg1 : (s γ₁).natDegree < 133434 := Nat.lt_succ_of_le (hm.degree γ₁ hγ₁)
       exact hmiss ((hDeval (s γ₁) hdeg1 (hon γ₁ hγ₁) (hreg γ₁ hγ₁)).mp h0)
     let U := Γ.filter fun γ => (s γ).eval (K1.node i) = w i
     let Ps := (P ⊔ Ideal.span {D}).minimalPrimesFinset
@@ -927,7 +927,7 @@ theorem single_curve_taylor_chart_bound_5D {w Γ s} (hm : Messages6978 w Γ s)
     have hcover : U ⊆ Ps.biUnion part := by
       intro γ hγ
       obtain ⟨hγΓ, hv⟩ := Finset.mem_filter.mp hγ
-      have hdegγ : (s γ).natDegree < 133459 := Nat.lt_succ_of_le (hm.degree γ hγΓ)
+      have hdegγ : (s γ).natDegree < 133434 := Nat.lt_succ_of_le (hm.degree γ hγΓ)
       have hD0 : evalGeneric5 (K1_13.extend (s γ)) D = 0 :=
         (hDeval (s γ) hdegγ (hon γ hγΓ) (hreg γ hγΓ)).mpr hv
       have hp : jetPoint5 (K1_13.extend (s γ)) ∈
@@ -963,15 +963,15 @@ theorem single_curve_taylor_chart_bound_5D {w Γ s} (hm : Messages6978 w Γ s)
     have _ := hP
     have hbez := MvPolynomial.principalCut_sum_affineDegree_minimalPrimes_le
       (P := P) hproper hDdeg
-    have hU_rat : (U.card : ℚ) ≤ (2 * 133459 * f.totalDegree * δ : ℕ) := by
+    have hU_rat : (U.card : ℚ) ≤ (2 * 133434 * f.totalDegree * δ : ℕ) := by
       calc
         (U.card : ℚ)
           ≤ (∑ Q ∈ Ps, (part Q).card : ℕ) := by
             exact_mod_cast (Finset.card_le_card hcover).trans Finset.card_biUnion_le
         _ = ∑ Q ∈ Ps, ((part Q).card : ℚ) := by push_cast; rfl
         _ ≤ ∑ Q ∈ Ps, MvPolynomial.affineDegree Q := Finset.sum_le_sum hpart_le
-        _ ≤ ((2 * 133459 * f.totalDegree : ℕ) : ℚ) * MvPolynomial.affineDegree P := hbez
-        _ = (2 * 133459 * f.totalDegree * δ : ℕ) := by rw [hδ]; push_cast; ring
+        _ ≤ ((2 * 133434 * f.totalDegree : ℕ) : ℚ) * MvPolynomial.affineDegree P := hbez
+        _ = (2 * 133434 * f.totalDegree * δ : ℕ) := by rw [hδ]; push_cast; ring
     exact_mod_cast hU_rat
 
 /-- **1D Curve Family Counting Bound on `{f = 0} ⊂ 𝔸⁵`** intersected with one `L = 133,459`
@@ -982,9 +982,9 @@ theorem curve_taylor_chart_bound_5D {w Γ s} (hm : Messages6978 w Γ s)
     (C : Finset (Ideal GeoJets5))
     (hC : ∀ P ∈ C, P.IsPrime ∧ (MvPolynomial.affineHilbertPolynomial P).natDegree ≤ 1)
     (hcov : ∀ γ ∈ Γ, ∃ P ∈ C, jetPoint5 (K1_13.extend (s γ)) ∈ MvPolynomial.zeroLocus K1_13_6.GenericField P) :
-    (179652 - 133458) * Γ.card ≤
-      (262144 - 179652) * (2 * 133459 * f.totalDegree *
-        (∑ P ∈ C, MvPolynomial.affineDegree P).ceil.toNat) + (179652 - 133458) * C.card := by
+    (179613 - 133433) * Γ.card ≤
+      (262144 - 179613) * (2 * 133434 * f.totalDegree *
+        (∑ P ∈ C, MvPolynomial.affineDegree P).ceil.toNat) + (179613 - 133433) * C.card := by
   classical
   let part (P : Ideal GeoJets5) :=
     Γ.filter fun γ => jetPoint5 (K1_13.extend (s γ)) ∈ MvPolynomial.zeroLocus K1_13_6.GenericField P
@@ -1009,21 +1009,21 @@ theorem curve_taylor_chart_bound_5D {w Γ s} (hm : Messages6978 w Γ s)
       exact Finset.sum_congr rfl fun P _ => hδ P.1 P.2
     rw [h1, h2, rat_ceil_nat_toNat]
   calc
-    (179652 - 133458) * Γ.card
-      ≤ (179652 - 133458) * ∑ P ∈ C, (part P).card :=
+    (179613 - 133433) * Γ.card
+      ≤ (179613 - 133433) * ∑ P ∈ C, (part P).card :=
         Nat.mul_le_mul_left _ ((Finset.card_le_card hcover).trans Finset.card_biUnion_le)
-    _ = ∑ P ∈ C, (179652 - 133458) * (part P).card := Finset.mul_sum _ _ _
-    _ ≤ ∑ P ∈ C, ((262144 - 179652) *
-          (2 * 133459 * f.totalDegree * (MvPolynomial.affineDegree P).ceil.toNat) +
-          (179652 - 133458)) := by
+    _ = ∑ P ∈ C, (179613 - 133433) * (part P).card := Finset.mul_sum _ _ _
+    _ ≤ ∑ P ∈ C, ((262144 - 179613) *
+          (2 * 133434 * f.totalDegree * (MvPolynomial.affineDegree P).ceil.toNat) +
+          (179613 - 133433)) := by
         refine Finset.sum_le_sum fun P hP => ?_
         have hsub : part P ⊆ Γ := Finset.filter_subset _ _
         exact single_curve_taylor_chart_bound_5D (hm.mono hsub) f
           (fun γ hγ => hon γ (hsub hγ)) (fun γ hγ => hreg γ (hsub hγ))
           P (hC P hP).1 (hC P hP).2 (fun γ hγ => (Finset.mem_filter.mp hγ).2)
-    _ = (262144 - 179652) * (2 * 133459 * f.totalDegree *
+    _ = (262144 - 179613) * (2 * 133434 * f.totalDegree *
           ∑ P ∈ C, (MvPolynomial.affineDegree P).ceil.toNat) +
-        (179652 - 133458) * C.card := by
+        (179613 - 133433) * C.card := by
         rw [Finset.sum_add_distrib, Finset.sum_const, smul_eq_mul, mul_comm C.card,
           ← Finset.mul_sum, ← Finset.mul_sum]
     _ = _ := by rw [hsum_ceil]

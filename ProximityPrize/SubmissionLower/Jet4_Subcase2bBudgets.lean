@@ -366,7 +366,7 @@ theorem bjhMixFast_eq (c0 c1 c2 c3 c4 : BJHCap) :
 def cdivNat (a d : ℕ) : ℕ := (a + d - 1) / d
 
 def bvpTerm (c0 c1 c2 c3 c4 : BJHCap) (w : ℕ) : ℕ :=
-  cdivNat (82492 * bjhMixFast c0 c1 c2 c3 c4 + 46231 * bjhMixFast c0 c1 c2 c3 (4, 4, 1)) (13824 * w * 46231)
+  cdivNat (82531 * bjhMixFast c0 c1 c2 c3 c4 + 46180 * bjhMixFast c0 c1 c2 c3 (4, 4, 1)) (13824 * w * 46180)
 
 def enxTerm (c0 c1 c2 c3 c4 : BJHCap) (w : ℕ) : ℕ :=
   cdivNat (bjhMixFast c0 c1 c2 c3 c4) (13824 * w)
@@ -400,15 +400,15 @@ def pureSingCost (b1 j1 t1 : ℕ) (c0 c_cut : BJHCap) (l_cut multW : ℕ) : ℕ 
     let bf := c0.1; let jf := c0.2.1
     let c0_sep : BJHCap := (max (pb - 1) (max (pj - 3) 4), max (pj - 3) 4, 0)
     let c2_s : BJHCap := (max bf (jf + 2), jf + 2, 1)
-    let c4_s1 : BJHCap := if 2 ≤ pt then bjhLiftedCap ⟨max (pb - 1) (max (pj - 3) 4), max (pj - 3) 4, max 1 (pt - 1)⟩ 133437 else (4, 4, 1)
-    let c4_s2 : BJHCap := bjhLiftedCap ⟨max pb (pj + 1), pj + 1, 1⟩ 133437
+    let c4_s1 : BJHCap := if 2 ≤ pt then bjhLiftedCap ⟨max (pb - 1) (max (pj - 3) 4), max (pj - 3) 4, max 1 (pt - 1)⟩ 133455 else (4, 4, 1)
+    let c4_s2 : BJHCap := bjhLiftedCap ⟨max pb (pj + 1), pj + 1, 1⟩ 133455
     let c4_j : BJHCap := (max c4_s1.1 c4_s2.1, max c4_s1.2.1 c4_s2.2.1, max c4_s1.2.2 c4_s2.2.2)
     bvpTerm c0 c0_sep c2_s c_cut c4_j (multW * l_cut) +
     cdivNat (bjhMixFast c0 c0_sep c2_s c_cut c0) (13824 * multW * l_cut) +
     cdivNat (bjhMixFast c0 c0_sep c2_s c_cut c_cut) (13824 * multW)
 
 def c4ValCut5 (bf jf hf : ℕ) : BJHCap :=
-  let L := 133422
+  let L := 133434
   let J := max 4 (L * (2 * jf - 7))
   let B := max (1 + 2 * L * (bf - 1)) J
   let H := min (L * (2 * hf - 1)) (J / 4)
@@ -512,102 +512,13 @@ def case2aRegCost (b j h : ℕ) : ℕ :=
   let cPR : BJHCap := (4024, 1679, 0)
   let c8K : BJHCap := (10667, 4667, 0)
   let c4 := c4ValCut5 bf jf h
-  let setB := cdivNat (82492 * bjhMixFast c0 cPR c8K c8K c4 + 46231 * bjhMixFast c0 cPR c8K c8K (4, 4, 1))
-    (13824 * 43 * 48 * 48 * 46231)
+  let setB := cdivNat (82531 * bjhMixFast c0 cPR c8K c8K c4 + 46180 * bjhMixFast c0 cPR c8K c8K (4, 4, 1))
+    (13824 * 43 * 48 * 48 * 46180)
   let setA1 := cdivNat (bjhMixFast c0 cPR c8K c8K cPR) (13824 * 42)
   let setA2 := cdivNat (bjhMixFast c0 cPR c8K c8K c8K) (13824 * 43 * 47)
   let setA3 := cdivNat (bjhMixFast c0 cPR c8K c8K c8K) (13824 * 43 * 48 * 47)
   let singC := cdivNat (bjhMixFast c0 cPR c8K c8K c0) (13824 * 43 * 48 * 48)
   setB + setA1 + setA2 + setA3 + singC
-
-private theorem case2a_h1_ok :
-    (List.range 42).all (fun j =>
-      if 4 ≤ j then
-        decide (case2aRegCost 88 j 1 + 40000000000 * 7 * (j - 4) ≤
-          40000000000 * 1 + 2728000000000 * j)
-      else true) = true := by
-  decide +kernel
-
-private theorem case2a_h2_ok :
-    (List.range 42).all (fun j =>
-      if 8 ≤ j then
-        decide (case2aRegCost 88 j 2 + 40000000000 * 7 * (j - 8) ≤
-          40000000000 * 2 + 2728000000000 * j)
-      else true) = true := by
-  decide +kernel
-
-private theorem case2a_h3_ok :
-    (List.range 42).all (fun j =>
-      if 12 ≤ j then
-        decide (case2aRegCost 88 j 3 + 40000000000 * 7 * (j - 12) ≤
-          40000000000 * 3 + 2728000000000 * j)
-      else true) = true := by
-  decide +kernel
-
-private theorem case2a_h4_ok :
-    (List.range 42).all (fun j =>
-      if 16 ≤ j then
-        decide (case2aRegCost 88 j 4 + 40000000000 * 7 * (j - 16) ≤
-          40000000000 * 4 + 2728000000000 * j)
-      else true) = true := by
-  decide +kernel
-
-private theorem case2a_h5_ok :
-    (List.range 42).all (fun j =>
-      if 20 ≤ j then
-        decide (case2aRegCost 88 j 5 + 40000000000 * 7 * (j - 20) ≤
-          40000000000 * 5 + 2728000000000 * j)
-      else true) = true := by
-  decide +kernel
-
-private theorem case2a_h6_ok :
-    (List.range 42).all (fun j =>
-      if 24 ≤ j then
-        decide (case2aRegCost 88 j 6 + 40000000000 * 7 * (j - 24) ≤
-          40000000000 * 6 + 2728000000000 * j)
-      else true) = true := by
-  decide +kernel
-
-private theorem case2a_h7_ok :
-    (List.range 42).all (fun j =>
-      if 28 ≤ j then
-        decide (case2aRegCost 88 j 7 + 40000000000 * 7 * (j - 28) ≤
-          40000000000 * 7 + 2728000000000 * j)
-      else true) = true := by
-  decide +kernel
-
-private theorem case2a_h8_ok :
-    (List.range 42).all (fun j =>
-      if 32 ≤ j then
-        decide (case2aRegCost 88 j 8 + 40000000000 * 7 * (j - 32) ≤
-          40000000000 * 8 + 2728000000000 * j)
-      else true) = true := by
-  decide +kernel
-
-
-theorem case2a_and_lead_bound_chk :
-    ∀ h, 1 ≤ h → h ≤ 8 → ∀ j, 4 * h ≤ j → j ≤ 41 → ∀ b, h ≤ b → b ≤ 88 →
-      case2aRegCost 88 j h + 40000000000 * ((b - h) + 7 * (j - 4 * h)) ≤
-        40000000000 * b + 2728000000000 * j := by
-  intro h hh1 hh8 j hjlo hjhi b hblo hbhi
-  have h1 : h = 1 ∨ h = 2 ∨ h = 3 ∨ h = 4 ∨ h = 5 ∨ h = 6 ∨ h = 7 ∨ h = 8 := by omega
-  rcases h1 with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · have := List.all_eq_true.mp case2a_h1_ok j (List.mem_range.mpr (by omega))
-    simp only [hjlo, ↓reduceIte, decide_eq_true_eq] at this; omega
-  · have := List.all_eq_true.mp case2a_h2_ok j (List.mem_range.mpr (by omega))
-    simp only [hjlo, ↓reduceIte, decide_eq_true_eq] at this; omega
-  · have := List.all_eq_true.mp case2a_h3_ok j (List.mem_range.mpr (by omega))
-    simp only [hjlo, ↓reduceIte, decide_eq_true_eq] at this; omega
-  · have := List.all_eq_true.mp case2a_h4_ok j (List.mem_range.mpr (by omega))
-    simp only [hjlo, ↓reduceIte, decide_eq_true_eq] at this; omega
-  · have := List.all_eq_true.mp case2a_h5_ok j (List.mem_range.mpr (by omega))
-    simp only [hjlo, ↓reduceIte, decide_eq_true_eq] at this; omega
-  · have := List.all_eq_true.mp case2a_h6_ok j (List.mem_range.mpr (by omega))
-    simp only [hjlo, ↓reduceIte, decide_eq_true_eq] at this; omega
-  · have := List.all_eq_true.mp case2a_h7_ok j (List.mem_range.mpr (by omega))
-    simp only [hjlo, ↓reduceIte, decide_eq_true_eq] at this; omega
-  · have := List.all_eq_true.mp case2a_h8_ok j (List.mem_range.mpr (by omega))
-    simp only [hjlo, ↓reduceIte, decide_eq_true_eq] at this; omega
 
 theorem anchor66_total_bound :
     40000000000 * 88 + 2728000000000 * 41 ≤ 115400000000000 := by
@@ -635,7 +546,7 @@ def singNiKTerm (b1 j1 t1 : ℕ) (c0 : BJHCap) (kk : ℕ) : ℕ :=
   let c0k : BJHCap := (bfk, jfk, 0)
   let c2k : BJHCap := (max bfk (jfk + 1), jfk + 1, 1)
   let c3pk : BJHCap := (max (bfk - 1) 4, max (jfk - 2) 4, 0)
-  let c4bk : BJHCap := bjhLiftedCap ⟨pbk, jk, tk⟩ 133437
+  let c4bk : BJHCap := bjhLiftedCap ⟨pbk, jk, tk⟩ 133455
   bvpTerm c0k c0 c2k c0 c4bk 1 + bvpTerm c0k c0 c2k c3pk c4bk 1
 
 def foldIccSum (f : ℕ → ℕ) : ℕ → ℕ → ℕ
@@ -671,9 +582,9 @@ def rungNoAncLeafCost (b1 j1 t1 mode bk M we : ℕ) (c_out : BJHCap) (lZ_out : �
   let c3p : BJHCap := (max (bf - 1) 4, max (jf - 2) 4, 0)
   let c230 : BJHCap := (308, 129, 0)
   let cAnc : BJHCap := (88, 41, 0)
-  let c4b : BJHCap := bjhLiftedCap ⟨pb, pj, pt⟩ 133437
+  let c4b : BJHCap := bjhLiftedCap ⟨pb, pj, pt⟩ 133455
   let pbg := max pb (pj + 1); let pjg := pj + 1
-  let c4_s2 : BJHCap := bjhLiftedCap ⟨pbg, pjg, 1⟩ 133437
+  let c4_s2 : BJHCap := bjhLiftedCap ⟨pbg, pjg, 1⟩ 133455
   let c4_u : BJHCap := (max c4b.1 c4_s2.1, max c4b.2.1 c4_s2.2.1, max c4b.2.2 c4_s2.2.2)
   let c_sm := if useAnc then cAnc else c230
   let B_sm := if useAnc then 88 else 308
@@ -864,7 +775,7 @@ def g230StageCost (dvdAnc noS2 : Bool) (b1 j1 t1 bk l1 : ℕ) (c_out : BJHCap) (
   let c2 : BJHCap := (max bf (jf + 1), jf + 1, 1)
   let c3p : BJHCap := (max (bf - 1) 4, max (jf - 2) 4, 0)
   let cAnc : BJHCap := (88, 41, 0)
-  let c4b : BJHCap := bjhLiftedCap ⟨pb, pj, pt⟩ 133437
+  let c4b : BJHCap := bjhLiftedCap ⟨pb, pj, pt⟩ 133455
   let c4e : BJHCap := bjhLiftedCap ⟨pb, pj, pt⟩ 133669
   let c_in := bankCap bk
   let z1 := if !noS2 && 2 ≤ l1 then cdivNat (bjhMixFast c0 c_in c2 c_in c_in) (13824 * max 1 (l1 - 2)) else 0
@@ -1424,19 +1335,19 @@ def case2aRegCost60 (b j h : ℕ) : ℕ :=
   let cPR : BJHCap := (4024, 1679, 0)
   let c8K : BJHCap := (10667, 4667, 0)
   let c4 := c4ValCut5 bf jf h
-  let setB := cdivNat (82492 * bjhMixFast c0 cPR c8K c8K c4 + 46231 * bjhMixFast c0 cPR c8K c8K (4, 4, 1))
-    (13824 * 43 * 61 * 61 * 46231)
-  let setA1 := cdivNat (bjhMixFast c0 cPR c8K c8K cPR) (13824 * 42)
-  let setA2 := cdivNat (bjhMixFast c0 cPR c8K c8K c8K) (13824 * 43 * 60)
-  let setA3 := cdivNat (bjhMixFast c0 cPR c8K c8K c8K) (13824 * 43 * 61 * 60)
-  let singC := cdivNat (bjhMixFast c0 cPR c8K c8K c0) (13824 * 43 * 61 * 61)
+  let setB := cdivNat (82531 * bjhMixFast c0 cPR c8K c8K c4 + 46180 * bjhMixFast c0 cPR c8K c8K (4, 4, 1))
+    (13824 * 40 * 56 * 56 * 46180)
+  let setA1 := cdivNat (bjhMixFast c0 cPR c8K c8K cPR) (13824 * 39)
+  let setA2 := cdivNat (bjhMixFast c0 cPR c8K c8K c8K) (13824 * 40 * 55)
+  let setA3 := cdivNat (bjhMixFast c0 cPR c8K c8K c8K) (13824 * 40 * 56 * 55)
+  let singC := cdivNat (bjhMixFast c0 cPR c8K c8K c0) (13824 * 40 * 56 * 56)
   setB + setA1 + setA2 + setA3 + singC
 
 private theorem case2a60_h1_ok :
     (List.range 42).all (fun j =>
       if 4 ≤ j then
         decide (case2aRegCost60 88 j 1 + 30000000000 * 7 * (j - 4) ≤
-          30000000000 * 1 + 1860000000000 * j)
+          30000000000 * 1 + 2350000000000 * j)
       else true) = true := by
   decide +kernel
 
@@ -1444,7 +1355,7 @@ private theorem case2a60_h2_ok :
     (List.range 42).all (fun j =>
       if 8 ≤ j then
         decide (case2aRegCost60 88 j 2 + 30000000000 * 7 * (j - 8) ≤
-          30000000000 * 2 + 1860000000000 * j)
+          30000000000 * 2 + 2350000000000 * j)
       else true) = true := by
   decide +kernel
 
@@ -1452,7 +1363,7 @@ private theorem case2a60_h3_ok :
     (List.range 42).all (fun j =>
       if 12 ≤ j then
         decide (case2aRegCost60 88 j 3 + 30000000000 * 7 * (j - 12) ≤
-          30000000000 * 3 + 1860000000000 * j)
+          30000000000 * 3 + 2350000000000 * j)
       else true) = true := by
   decide +kernel
 
@@ -1460,7 +1371,7 @@ private theorem case2a60_h4_ok :
     (List.range 42).all (fun j =>
       if 16 ≤ j then
         decide (case2aRegCost60 88 j 4 + 30000000000 * 7 * (j - 16) ≤
-          30000000000 * 4 + 1860000000000 * j)
+          30000000000 * 4 + 2350000000000 * j)
       else true) = true := by
   decide +kernel
 
@@ -1468,7 +1379,7 @@ private theorem case2a60_h5_ok :
     (List.range 42).all (fun j =>
       if 20 ≤ j then
         decide (case2aRegCost60 88 j 5 + 30000000000 * 7 * (j - 20) ≤
-          30000000000 * 5 + 1860000000000 * j)
+          30000000000 * 5 + 2350000000000 * j)
       else true) = true := by
   decide +kernel
 
@@ -1476,7 +1387,7 @@ private theorem case2a60_h6_ok :
     (List.range 42).all (fun j =>
       if 24 ≤ j then
         decide (case2aRegCost60 88 j 6 + 30000000000 * 7 * (j - 24) ≤
-          30000000000 * 6 + 1860000000000 * j)
+          30000000000 * 6 + 2350000000000 * j)
       else true) = true := by
   decide +kernel
 
@@ -1484,7 +1395,7 @@ private theorem case2a60_h7_ok :
     (List.range 42).all (fun j =>
       if 28 ≤ j then
         decide (case2aRegCost60 88 j 7 + 30000000000 * 7 * (j - 28) ≤
-          30000000000 * 7 + 1860000000000 * j)
+          30000000000 * 7 + 2350000000000 * j)
       else true) = true := by
   decide +kernel
 
@@ -1492,14 +1403,14 @@ private theorem case2a60_h8_ok :
     (List.range 42).all (fun j =>
       if 32 ≤ j then
         decide (case2aRegCost60 88 j 8 + 30000000000 * 7 * (j - 32) ≤
-          30000000000 * 8 + 1860000000000 * j)
+          30000000000 * 8 + 2350000000000 * j)
       else true) = true := by
   decide +kernel
 
 theorem case2a60_and_lead_bound_chk :
     ∀ h, 1 ≤ h → h ≤ 8 → ∀ j, 4 * h ≤ j → j ≤ 41 → ∀ b, h ≤ b → b ≤ 88 →
       case2aRegCost60 88 j h + 30000000000 * ((b - h) + 7 * (j - 4 * h)) ≤
-        30000000000 * b + 1860000000000 * j := by
+        30000000000 * b + 2350000000000 * j := by
   intro h hh1 hh8 j hjlo hjhi b hblo hbhi
   have h1 : h = 1 ∨ h = 2 ∨ h = 3 ∨ h = 4 ∨ h = 5 ∨ h = 6 ∨ h = 7 ∨ h = 8 := by omega
   rcases h1 with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
@@ -1521,7 +1432,7 @@ theorem case2a60_and_lead_bound_chk :
     simp only [hjlo, ↓reduceIte, decide_eq_true_eq] at this; omega
 
 theorem anchor66_total_bound60 :
-    30000000000 * 88 + 1860000000000 * 41 ≤ 79000000000000 := by
+    30000000000 * 88 + 2350000000000 * 41 ≤ 104000000000000 := by
   decide
 
 /-! ### 100%-Sound ZERO-`cAnc` Rung Cost (`c_sm = c230`, `pureSingCost`, `singNiKCost`, `sh = 0` `Weff`) -/
@@ -1535,9 +1446,9 @@ def rungZeroAncLeafCost (b1 j1 t1 mode bk M we : ℕ) (c_out : BJHCap) (lZ_out :
   let c2_s : BJHCap := (max bf (jf + 2), jf + 2, 1)
   let c3p : BJHCap := (max (bf - 1) 4, max (jf - 2) 4, 0)
   let c230 : BJHCap := (308, 129, 0)
-  let c4b : BJHCap := bjhLiftedCap ⟨pb, pj, pt⟩ 133437
+  let c4b : BJHCap := bjhLiftedCap ⟨pb, pj, pt⟩ 133455
   let pbg := max pb (pj + 1); let pjg := pj + 1
-  let c4_s2 : BJHCap := bjhLiftedCap ⟨pbg, pjg, 1⟩ 133437
+  let c4_s2 : BJHCap := bjhLiftedCap ⟨pbg, pjg, 1⟩ 133455
   let c4_u : BJHCap := (max c4b.1 c4_s2.1, max c4b.2.1 c4_s2.2.1, max c4b.2.2 c4_s2.2.2)
   if mode == 0 then
     bvpTerm c0 c230 c2_s c_out c4_u lZ_out +
@@ -1696,9 +1607,9 @@ def g230DirectLeafCost (b1 j1 t1 mode bk M we : ℕ) : ℕ :=
   let c0 : BJHCap := (bf, jf, 0)
   let c2_s : BJHCap := (max bf (jf + 2), jf + 2, 1)
   let c24K : BJHCap := (32160, 13920, 0)
-  let c4b : BJHCap := bjhLiftedCap ⟨pb, pj, pt⟩ 133437
+  let c4b : BJHCap := bjhLiftedCap ⟨pb, pj, pt⟩ 133455
   let pbg := max pb (pj + 1); let pjg := pj + 1
-  let c4_s2 : BJHCap := bjhLiftedCap ⟨pbg, pjg, 1⟩ 133437
+  let c4_s2 : BJHCap := bjhLiftedCap ⟨pbg, pjg, 1⟩ 133455
   let c4_u : BJHCap := (max c4b.1 c4_s2.1, max c4b.2.1 c4_s2.2.1, max c4b.2.2 c4_s2.2.2)
   if mode == 0 then
     bvpTerm c0 c24K c2_s c24K c4_u (61 * 2) +
@@ -1898,14 +1809,14 @@ def g230To8k60LeafCost (b1 j1 t1 mode : ℕ) : ℕ :=
   let cPR : BJHCap := (4024, 1679, 0)
   let c8K : BJHCap := (10667, 4667, 0)
   let c1 : BJHCap := if mode == 0 then cPR else c8K
-  let c4b : BJHCap := bjhLiftedCap ⟨pb, pj, pt⟩ 133437
+  let c4b : BJHCap := bjhLiftedCap ⟨pb, pj, pt⟩ 133455
   let pbg := max pb (pj + 1); let pjg := pj + 1
-  let c4_s2 : BJHCap := bjhLiftedCap ⟨pbg, pjg, 1⟩ 133437
+  let c4_s2 : BJHCap := bjhLiftedCap ⟨pbg, pjg, 1⟩ 133455
   let c4_u : BJHCap := (max c4b.1 c4_s2.1, max c4b.2.1 c4_s2.2.1, max c4b.2.2 c4_s2.2.2)
-  bvpTerm c0 c1 c2_s c8K c4_u 61 +
-  cdivNat (bjhMixFast c0 c1 c2_s c8K c0) (13824 * 61) +
+  bvpTerm c0 c1 c2_s c8K c4_u 56 +
+  cdivNat (bjhMixFast c0 c1 c2_s c8K c0) (13824 * 56) +
   cdivNat (bjhMixFast c0 c1 c2_s c8K c8K) 13824 +
-  pureSingCost b1 j1 pt c0 c8K 61 1 +
+  pureSingCost b1 j1 pt c0 c8K 56 1 +
   b1
 
 def checkG230To8k60Leaf (rate : ℕ) (tb0 tb1 tj0 tj1 t0 tt1 mode : ℕ) : Bool :=

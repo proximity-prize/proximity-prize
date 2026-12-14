@@ -4,18 +4,16 @@ import ProximityPrize.SubmissionLower.Jet4_Subcase2bRow4
 
 set_option autoImplicit false
 set_option Elab.async false
-set_option maxHeartbeats 8000000
+set_option maxHeartbeats 20000000
 set_option maxRecDepth 25000
 
 /-!
 # Untapered 0-Pivot `m = 230` `Row 4` Bank (`Box₄(308, 129, 43)`) (`Jet4_Subcase2bBank230`)
 
-Provides the compact `Row 4` primary bank `U_230` for Operation Mog-6977 (`A = 179,662`, `D = 133,441`):
-- `m = 230`, `B = 308`, `J = 129`, `T = 43`, `cutoff230 = 230 * 179652 - 1 = 41,322,259`
-- `symCount230 = 16,136,054`, `maxOrder230 = 894`
-- `dim(Source230) ≥ 273,390,036,093,856`, per-node rank `≤ 1,040,991,925`
-- `sourceRank230 = 500,248,906,656`, `layerNeed230 = 10,544,360` (`< 10,822,276 = ker / 46234`)
-- Exports `bank230_77 : Bank4Data` with `TrueWeightLE ≤ 41,322,259` (zero pivots, zero taper).
+Provides the compact `Row 4` primary bank for `A = 179613`, `D = 133433`.
+The source has dimension at least 273215815266526. An explicit family of
+400 savings reduces the per-node upper bound to 1040361347, yielding
+source rank at least 491330318558 and retaining the layer need 10544360.
 -/
 
 namespace Koala6978.Jet4.Subcase2bBank230
@@ -45,10 +43,10 @@ abbrev m230 : ℕ := 230
 abbrev B230 : ℕ := 308
 abbrev J230 : ℕ := 129
 abbrev T230 : ℕ := 43
-abbrev cutoff230 : ℕ := 41319959
-abbrev maxOrder230 : ℕ := 894
+abbrev cutoff230 : ℕ := 41310989
+abbrev maxOrder230 : ℕ := 895
 abbrev symCount230 : ℕ := 16136054
-def sourceRank230 : ℕ := 500248906656
+def sourceRank230 : ℕ := 491330318558
 abbrev layerNeed230 : ℕ := 10544360
 def primaryBox230 : Shape := ⟨308, 129, 43⟩
 
@@ -116,9 +114,9 @@ private theorem symCount230_chk :
   decide +kernel
 
 private theorem dim230_chk :
-    (24 * 273390036093856 : ℤ) ≤
+    (24 * 273215815266526 : ℤ) ≤
       fsum (fun s =>
-        24 * ((230 * 179652 : ℤ) - 133421 * (s : ℤ)) * flayerCard5 s 129 0 + flayerIdx24 s 129 0) 0 309 := by
+        24 * ((230 * 179613 : ℤ) - 133433 * (s : ℤ)) * flayerCard5 s 129 0 + flayerIdx24 s 129 0) 0 309 := by
   decide +kernel
 
 private theorem rank230_chk :
@@ -135,16 +133,16 @@ private def SourceEligible230 (e : SourceExponent) : Prop :=
   e.weight jetDegreeWeight ≤ 308 ∧
   e.weight jetDerivativeWeight ≤ 129 ∧
   e.weight topWeight ≤ 43 ∧
-  e.weight (differentialWeight 133421) ≤ cutoff230
+  e.weight (differentialWeight 133433) ≤ cutoff230
 
 private def sourceExponents230 : Set SourceExponent := { e | SourceEligible230 e }
 
 private theorem sourceExponents230_finite : sourceExponents230.Finite := by
-  refine (Finsupp.finite_of_nat_weight_le (differentialWeight (d := 3) 133421)
+  refine (Finsupp.finite_of_nat_weight_le (differentialWeight (d := 3) 133433)
     ?_ cutoff230).subset (fun e he => he.2.2.2)
   intro v; cases v with
   | none => decide
-  | some j => exact (differentialWeight_some_pos_of_order_lt_degree (by decide : 3 < 133421) j).ne'
+  | some j => exact (differentialWeight_some_pos_of_order_lt_degree (by decide : 3 < 133433) j).ne'
 
 private abbrev Source230 : Submodule Geom SourcePolynomial :=
   restrictSupport Geom sourceExponents230
@@ -593,8 +591,488 @@ private theorem rankCharge230_le :
     push_cast; rfl
   omega
 
+
+/- A small subset of blocks has a stronger kernel bound after removing
+   powers of the first factor. Keep the original uniform bound elsewhere. -/
+open K1_13_2 (residualFlag factorFlag)
+
+private def tuned230 (i : BlockIndex230) (p : ℕ) : ℕ :=
+  let F := initialFlag230 i
+  (oldCount F - kernelLower { F with degree := F.degree - p }).toNat
+
+private def rank230 (i : BlockIndex230) := Module.finrank Geom (LinearMap.range (originBlock230 i))
+
+private theorem rank230_le (i : BlockIndex230) (p : ℕ) : rank230 i ≤ tuned230 i p := by
+  let F := initialFlag230 i
+  let A := activeFlag230 i
+  let power : Fin 11 → ℕ := fun j => if j = 0 then p else 0
+  have hres : residualFlag F power = { F with degree := F.degree - p } := by
+    simp [residualFlag, power, factorFlag]
+  have hOrigin := origin_block_rank230 i
+  change rank230 i ≤ Module.finrank Geom (LinearMap.range (flagContact A)) at hOrigin
+  have hCols := K1_13_2_2_3.proof K1_13_2_2_2.proof
+  have hRows := K1_13_2_2_4.proof K1_13_2_2_2.proof
+  have hKernel1 := lower_le_kernel (residualFlag F power)
+    (hCols (residualFlag F power)) (hRows (residualFlag F power))
+  obtain ⟨f, hf⟩ := K1_13_2_2_5.proof F power
+  have hInj := LinearMap.finrank_le_finrank_of_injective (f := f) hf
+  have hsub : LinearMap.range (flagContact A) ≤ LinearMap.range (flagContact F) := by
+    rintro _ ⟨u, rfl⟩
+    refine ⟨⟨u.1, fun e he => ?_⟩, rfl⟩
+    obtain ⟨h1, h2, h3, h4⟩ := u.2 he
+    exact ⟨h1, h2, h3.trans (min_le_left _ _), h4⟩
+  have hRank := Submodule.finrank_mono hsub
+  change Module.finrank Geom (LinearMap.range (flagContact A)) ≤
+    Module.finrank Geom (LinearMap.range (flagContact F)) at hRank
+  have hNullity := (flagContact F).finrank_range_add_finrank_ker
+  rw [finrank_oldSpace] at hNullity
+  have hFullCols := hCols F
+  change rank230 i ≤ (oldCount F - kernelLower { F with degree := F.degree - p }).toNat
+  rw [← hres]
+  omega
+
+private abbrev Saving230 := BlockIndex230 × ℕ × ℕ
+
+private def selected230 : List Saving230 :=
+  [((245, 21), 26, 644),
+   ((247, 20), 28, 784),
+   ((248, 20), 27, 712),
+   ((249, 19), 30, 948),
+   ((249, 20), 26, 644),
+   ((250, 19), 29, 864),
+   ((251, 18), 32, 1128),
+   ((251, 19), 28, 784),
+   ((252, 18), 31, 1036),
+   ((252, 19), 27, 712),
+   ((253, 17), 34, 1335),
+   ((253, 18), 30, 948),
+   ((253, 19), 26, 644),
+   ((254, 17), 33, 1229),
+   ((254, 18), 29, 864),
+   ((255, 16), 36, 1560),
+   ((255, 17), 32, 1128),
+   ((255, 18), 28, 784),
+   ((256, 16), 35, 1445),
+   ((256, 17), 31, 1036),
+   ((256, 18), 27, 712),
+   ((257, 15), 38, 1815),
+   ((257, 16), 34, 1335),
+   ((257, 17), 30, 948),
+   ((257, 18), 26, 644),
+   ((258, 15), 37, 1685),
+   ((258, 16), 33, 1229),
+   ((258, 17), 29, 864),
+   ((259, 14), 40, 2090),
+   ((259, 15), 36, 1560),
+   ((259, 16), 32, 1128),
+   ((259, 17), 28, 784),
+   ((260, 14), 39, 1950),
+   ((260, 15), 35, 1445),
+   ((260, 16), 31, 1036),
+   ((260, 17), 27, 712),
+   ((261, 13), 46, 2399),
+   ((261, 14), 38, 1815),
+   ((261, 15), 34, 1335),
+   ((261, 16), 30, 948),
+   ((261, 17), 26, 644),
+   ((262, 13), 41, 2241),
+   ((262, 14), 37, 1685),
+   ((262, 15), 33, 1229),
+   ((262, 16), 29, 864),
+   ((263, 12), 48, 2219),
+   ((263, 13), 40, 2090),
+   ((263, 14), 36, 1560),
+   ((263, 15), 32, 1128),
+   ((263, 16), 28, 784),
+   ((264, 12), 43, 2560),
+   ((264, 13), 39, 1950),
+   ((264, 14), 35, 1445),
+   ((264, 15), 31, 1036),
+   ((264, 16), 27, 712),
+   ((265, 11), 50, 2031),
+   ((265, 12), 42, 2398),
+   ((265, 13), 38, 1815),
+   ((265, 14), 34, 1335),
+   ((265, 15), 30, 948),
+   ((265, 16), 26, 644),
+   ((266, 11), 49, 2427),
+   ((266, 12), 41, 2241),
+   ((266, 13), 37, 1685),
+   ((266, 14), 33, 1229),
+   ((266, 15), 29, 864),
+   ((267, 10), 52, 1844),
+   ((267, 11), 44, 2728),
+   ((267, 12), 40, 2090),
+   ((267, 13), 36, 1560),
+   ((267, 14), 32, 1128),
+   ((267, 15), 28, 784),
+   ((268, 10), 51, 2205),
+   ((268, 11), 43, 2560),
+   ((268, 12), 39, 1950),
+   ((268, 13), 35, 1445),
+   ((268, 14), 31, 1036),
+   ((268, 15), 27, 712),
+   ((269, 9), 54, 1660),
+   ((269, 10), 46, 2568),
+   ((269, 11), 42, 2398),
+   ((269, 12), 38, 1815),
+   ((269, 13), 34, 1335),
+   ((269, 14), 30, 948),
+   ((269, 15), 26, 644),
+   ((270, 8), 61, 1216),
+   ((270, 9), 53, 1985),
+   ((270, 10), 45, 2908),
+   ((270, 11), 41, 2241),
+   ((270, 12), 37, 1685),
+   ((270, 13), 33, 1229),
+   ((270, 14), 29, 864),
+   ((271, 7), 64, 931),
+   ((271, 8), 56, 1480),
+   ((271, 9), 52, 2314),
+   ((271, 10), 44, 2728),
+   ((271, 11), 40, 2090),
+   ((271, 12), 36, 1560),
+   ((271, 13), 32, 1128),
+   ((271, 14), 28, 784),
+   ((272, 6), 67, 707),
+   ((272, 7), 63, 1104),
+   ((272, 8), 55, 1767),
+   ((272, 9), 47, 2643),
+   ((272, 10), 43, 2560),
+   ((272, 11), 39, 1950),
+   ((272, 12), 35, 1445),
+   ((272, 13), 31, 1036),
+   ((272, 14), 27, 712),
+   ((273, 6), 66, 843),
+   ((273, 7), 58, 1307),
+   ((273, 8), 54, 2061),
+   ((273, 9), 46, 2968),
+   ((273, 10), 42, 2398),
+   ((273, 11), 38, 1815),
+   ((273, 12), 34, 1335),
+   ((273, 13), 30, 948),
+   ((273, 14), 26, 644),
+   ((274, 6), 65, 989),
+   ((274, 7), 57, 1555),
+   ((274, 8), 49, 2357),
+   ((274, 9), 45, 2908),
+   ((274, 10), 41, 2241),
+   ((274, 11), 37, 1685),
+   ((274, 12), 33, 1229),
+   ((274, 13), 29, 864),
+   ((275, 5), 68, 731),
+   ((275, 6), 64, 1146),
+   ((275, 7), 56, 1812),
+   ((275, 8), 48, 2652),
+   ((275, 9), 44, 2728),
+   ((275, 10), 40, 2090),
+   ((275, 11), 36, 1560),
+   ((275, 12), 32, 1128),
+   ((275, 13), 28, 784),
+   ((276, 5), 66, 855),
+   ((276, 6), 59, 1349),
+   ((276, 7), 55, 2074),
+   ((276, 8), 47, 2942),
+   ((276, 9), 43, 2560),
+   ((276, 10), 39, 1950),
+   ((276, 11), 35, 1445),
+   ((276, 12), 31, 1036),
+   ((276, 13), 27, 712),
+   ((277, 5), 65, 988),
+   ((277, 6), 58, 1568),
+   ((277, 7), 50, 2337),
+   ((277, 8), 46, 3094),
+   ((277, 9), 42, 2398),
+   ((277, 10), 38, 1815),
+   ((277, 11), 34, 1335),
+   ((277, 12), 30, 948),
+   ((277, 13), 26, 644),
+   ((278, 4), 65, 727),
+   ((278, 5), 61, 1152),
+   ((278, 6), 57, 1794),
+   ((278, 7), 49, 2597),
+   ((278, 8), 45, 2908),
+   ((278, 9), 41, 2241),
+   ((278, 10), 37, 1685),
+   ((278, 11), 33, 1229),
+   ((278, 12), 29, 864),
+   ((279, 4), 64, 841),
+   ((279, 5), 60, 1331),
+   ((279, 6), 52, 2024),
+   ((279, 7), 48, 2853),
+   ((279, 8), 44, 2728),
+   ((279, 9), 40, 2090),
+   ((279, 10), 36, 1560),
+   ((279, 11), 32, 1128),
+   ((279, 12), 28, 784),
+   ((280, 4), 63, 965),
+   ((280, 5), 59, 1520),
+   ((280, 6), 51, 2253),
+   ((280, 7), 47, 3105),
+   ((280, 8), 43, 2560),
+   ((280, 9), 39, 1950),
+   ((280, 10), 35, 1445),
+   ((280, 11), 31, 1036),
+   ((280, 12), 27, 712),
+   ((281, 3), 66, 687),
+   ((281, 4), 62, 1103),
+   ((281, 5), 58, 1715),
+   ((281, 6), 50, 2479),
+   ((281, 7), 46, 3094),
+   ((281, 8), 42, 2398),
+   ((281, 9), 38, 1815),
+   ((281, 10), 34, 1335),
+   ((281, 11), 30, 948),
+   ((281, 12), 26, 644),
+   ((282, 3), 65, 783),
+   ((282, 4), 61, 1253),
+   ((282, 5), 53, 1912),
+   ((282, 6), 49, 2701),
+   ((282, 7), 45, 2908),
+   ((282, 8), 41, 2241),
+   ((282, 9), 37, 1685),
+   ((282, 10), 33, 1229),
+   ((282, 11), 29, 864),
+   ((283, 3), 64, 885),
+   ((283, 4), 60, 1412),
+   ((283, 5), 52, 2107),
+   ((283, 6), 48, 2920),
+   ((283, 7), 44, 2728),
+   ((283, 8), 40, 2090),
+   ((283, 9), 36, 1560),
+   ((283, 10), 32, 1128),
+   ((283, 11), 28, 784),
+   ((284, 3), 63, 996),
+   ((284, 4), 55, 1575),
+   ((284, 5), 51, 2299),
+   ((284, 6), 47, 3135),
+   ((284, 7), 43, 2560),
+   ((284, 8), 39, 1950),
+   ((284, 9), 35, 1445),
+   ((284, 10), 31, 1036),
+   ((284, 11), 27, 712),
+   ((285, 2), 66, 666),
+   ((285, 3), 62, 1117),
+   ((285, 4), 54, 1739),
+   ((285, 5), 50, 2488),
+   ((285, 6), 46, 3094),
+   ((285, 7), 42, 2398),
+   ((285, 8), 38, 1815),
+   ((285, 9), 34, 1335),
+   ((285, 10), 30, 948),
+   ((285, 11), 26, 644),
+   ((286, 2), 65, 746),
+   ((286, 3), 61, 1245),
+   ((286, 4), 53, 1900),
+   ((286, 5), 49, 2674),
+   ((286, 6), 45, 2908),
+   ((286, 7), 41, 2241),
+   ((286, 8), 37, 1685),
+   ((286, 9), 33, 1229),
+   ((286, 10), 29, 864),
+   ((287, 2), 64, 831),
+   ((287, 3), 56, 1376),
+   ((287, 4), 52, 2059),
+   ((287, 5), 48, 2857),
+   ((287, 6), 44, 2728),
+   ((287, 7), 40, 2090),
+   ((287, 8), 36, 1560),
+   ((287, 9), 32, 1128),
+   ((287, 10), 28, 784),
+   ((288, 2), 63, 922),
+   ((288, 3), 55, 1506),
+   ((288, 4), 51, 2215),
+   ((288, 5), 47, 3037),
+   ((288, 6), 43, 2560),
+   ((288, 7), 39, 1950),
+   ((288, 8), 35, 1445),
+   ((288, 9), 31, 1036),
+   ((288, 10), 27, 712),
+   ((289, 2), 58, 1019),
+   ((289, 3), 54, 1634),
+   ((289, 4), 50, 2369),
+   ((289, 5), 46, 3094),
+   ((289, 6), 42, 2398),
+   ((289, 7), 38, 1815),
+   ((289, 8), 34, 1335),
+   ((289, 9), 30, 948),
+   ((289, 10), 26, 644),
+   ((290, 2), 57, 1117),
+   ((290, 3), 53, 1760),
+   ((290, 4), 49, 2520),
+   ((290, 5), 45, 2908),
+   ((290, 6), 41, 2241),
+   ((290, 7), 37, 1685),
+   ((290, 8), 33, 1229),
+   ((290, 9), 29, 864),
+   ((291, 1), 64, 671),
+   ((291, 2), 56, 1214),
+   ((291, 3), 52, 1884),
+   ((291, 4), 48, 2669),
+   ((291, 5), 44, 2728),
+   ((291, 6), 40, 2090),
+   ((291, 7), 36, 1560),
+   ((291, 8), 32, 1128),
+   ((291, 9), 28, 784),
+   ((292, 1), 59, 736),
+   ((292, 2), 55, 1309),
+   ((292, 3), 51, 2006),
+   ((292, 4), 47, 2815),
+   ((292, 5), 43, 2560),
+   ((292, 6), 39, 1950),
+   ((292, 7), 35, 1445),
+   ((292, 8), 31, 1036),
+   ((292, 9), 27, 712),
+   ((293, 1), 58, 801),
+   ((293, 2), 54, 1403),
+   ((293, 3), 50, 2126),
+   ((293, 4), 46, 2959),
+   ((293, 5), 42, 2398),
+   ((293, 6), 38, 1815),
+   ((293, 7), 34, 1335),
+   ((293, 8), 30, 948),
+   ((293, 9), 26, 644),
+   ((294, 1), 57, 865),
+   ((294, 2), 53, 1495),
+   ((294, 3), 49, 2244),
+   ((294, 4), 45, 2908),
+   ((294, 5), 41, 2241),
+   ((294, 6), 37, 1685),
+   ((294, 7), 33, 1229),
+   ((294, 8), 29, 864),
+   ((295, 1), 56, 928),
+   ((295, 2), 52, 1586),
+   ((295, 3), 48, 2360),
+   ((295, 4), 44, 2728),
+   ((295, 5), 40, 2090),
+   ((295, 6), 36, 1560),
+   ((295, 7), 32, 1128),
+   ((295, 8), 28, 784),
+   ((296, 1), 55, 990),
+   ((296, 2), 51, 1675),
+   ((296, 3), 47, 2474),
+   ((296, 4), 43, 2560),
+   ((296, 5), 39, 1950),
+   ((296, 6), 35, 1445),
+   ((296, 7), 31, 1036),
+   ((296, 8), 27, 712),
+   ((297, 1), 54, 1051),
+   ((297, 2), 50, 1763),
+   ((297, 3), 46, 2586),
+   ((297, 4), 42, 2398),
+   ((297, 5), 38, 1815),
+   ((297, 6), 34, 1335),
+   ((297, 7), 30, 948),
+   ((297, 8), 26, 644),
+   ((298, 1), 53, 1111),
+   ((298, 2), 49, 1849),
+   ((298, 3), 45, 2696),
+   ((298, 4), 41, 2241),
+   ((298, 5), 37, 1685),
+   ((298, 6), 33, 1229),
+   ((298, 7), 29, 864),
+   ((299, 1), 52, 1170),
+   ((299, 2), 48, 1934),
+   ((299, 3), 44, 2728),
+   ((299, 4), 40, 2090),
+   ((299, 5), 36, 1560),
+   ((299, 6), 32, 1128),
+   ((299, 7), 28, 784),
+   ((300, 1), 51, 1228),
+   ((300, 2), 47, 2017),
+   ((300, 3), 43, 2560),
+   ((300, 4), 39, 1950),
+   ((300, 5), 35, 1445),
+   ((300, 6), 31, 1036),
+   ((300, 7), 27, 712),
+   ((301, 1), 50, 1285),
+   ((301, 2), 46, 2099),
+   ((301, 3), 42, 2398),
+   ((301, 4), 38, 1815),
+   ((301, 5), 34, 1335),
+   ((301, 6), 30, 948),
+   ((302, 1), 49, 1341),
+   ((302, 2), 45, 2179),
+   ((302, 3), 41, 2241),
+   ((302, 4), 37, 1685),
+   ((302, 5), 33, 1229),
+   ((302, 6), 29, 864),
+   ((303, 1), 48, 1396),
+   ((303, 2), 44, 2258),
+   ((303, 3), 40, 2090),
+   ((303, 4), 36, 1560),
+   ((303, 5), 32, 1128),
+   ((303, 6), 28, 784),
+   ((304, 0), 51, 668),
+   ((304, 1), 47, 1450),
+   ((304, 2), 43, 2335),
+   ((304, 3), 39, 1950),
+   ((304, 4), 35, 1445),
+   ((304, 5), 31, 1036),
+   ((304, 6), 27, 712),
+   ((305, 0), 50, 696),
+   ((305, 1), 46, 1503),
+   ((305, 2), 42, 2398),
+   ((305, 3), 38, 1815),
+   ((305, 4), 34, 1335),
+   ((305, 5), 30, 948),
+   ((306, 0), 49, 723),
+   ((306, 1), 45, 1555),
+   ((306, 2), 41, 2241),
+   ((306, 3), 37, 1685),
+   ((306, 4), 33, 1229),
+   ((306, 5), 29, 864),
+   ((307, 0), 48, 750),
+   ((307, 1), 44, 1606),
+   ((307, 2), 40, 2090),
+   ((307, 3), 36, 1560),
+   ((307, 4), 32, 1128),
+   ((307, 5), 28, 784),
+   ((308, 0), 47, 776),
+   ((308, 1), 43, 1656),
+   ((308, 2), 39, 1950),
+   ((308, 3), 35, 1445),
+   ((308, 4), 31, 1036),
+   ((308, 5), 27, 712)]
+
+private def savingOK230 (x : Saving230) : Bool :=
+  decide (tuned230 x.1 x.2.1 + x.2.2 ≤ bound230 x.1)
+
+private theorem selected230_nodup : (selected230.map Prod.fst).Nodup := by decide +kernel
+private theorem selected230_ok : selected230.all savingOK230 = true := by decide +kernel
+private theorem selected230_sum : (selected230.map (fun x => x.2.2)).sum = 630578 := by decide +kernel
+
+private def gain230 (i : BlockIndex230) := bound230 i - rank230 i
+
+private theorem sum_gain230 (xs : List Saving230) (h : xs.all savingOK230 = true) :
+    (xs.map (fun x => x.2.2)).sum ≤ ((xs.map Prod.fst).map gain230).sum := by
+  induction xs with
+  | nil => simp
+  | cons x xs ih =>
+    simp only [List.all_cons, Bool.and_eq_true] at h
+    simp only [List.map_cons, List.sum_cons]
+    refine Nat.add_le_add ?_ (ih h.2)
+    have hx : tuned230 x.1 x.2.1 + x.2.2 ≤ bound230 x.1 := of_decide_eq_true h.1
+    have := rank230_le x.1 x.2.1
+    unfold gain230
+    omega
+
+private theorem charge230 : ∑ i : BlockIndex230, rank230 i ≤ 1040361347 := by
+  have h := sum_gain230 selected230 selected230_ok
+  rw [selected230_sum, ← List.sum_toFinset gain230 selected230_nodup] at h
+  have h1 : 630578 ≤ ∑ i : BlockIndex230, gain230 i :=
+    h.trans (Finset.sum_le_sum_of_subset (Finset.subset_univ _))
+  have h2 : (∑ i : BlockIndex230, rank230 i) + (∑ i : BlockIndex230, gain230 i) ≤ 1040991925 := by
+    rw [← Finset.sum_add_distrib]
+    refine le_trans (Finset.sum_le_sum ?_) rankCharge230_le
+    intro i _
+    have hi : rank230 i ≤ bound230 i := origin_block_rank_bound230 i
+    unfold gain230
+    omega
+  omega
+
 private theorem local_rank230 (x y : Geom) :
-    Module.finrank Geom (LinearMap.range ((localConstraintAt 230 x y).domRestrict space230)) ≤ 1040991925 := by
+    Module.finrank Geom (LinearMap.range ((localConstraintAt 230 x y).domRestrict space230)) ≤ 1040361347 := by
   let ranges (i : BlockIndex230) : Submodule Geom Local := LinearMap.range (originBlock230 i)
   have hfin_i : ∀ i : BlockIndex230, Module.Finite Geom (ranges i) := fun i => by
     dsimp only [ranges]; infer_instance
@@ -623,8 +1101,8 @@ private theorem local_rank230 (x y : Geom) :
       let grade := e.weight jetDegreeWeight
       let idx := e.weight jetDerivativeWeight
       let i : BlockIndex230 := (⟨grade, by have := he'.1; omega⟩, ⟨e none + (129 - idx), by have := he'.2.1; omega⟩)
-      have hw := weight_le_add_mul_totalJetDegree 133421 e
-      change e.weight (differentialWeight 133421) ≤ e none + 133421 * grade at hw
+      have hw := weight_le_add_mul_totalJetDegree 133433 e
+      change e.weight (differentialWeight 133433) ≤ e none + 133433 * grade at hw
       have hi : e ∈ blockExponents230 i := by
         refine ⟨⟨he'.1, he'.2.1, he'.2.2, ?_⟩, hx, rfl, ?_⟩
         · have := he'.1; unfold cutoff230; omega
@@ -661,18 +1139,15 @@ private theorem local_rank230 (x y : Geom) :
   have _ := (hfin_sup Finset.univ).1
   have h1 := Submodule.finrank_mono hcover
   have h2 := (hfin_sup Finset.univ).2
-  have h3 : ∑ i : BlockIndex230, Module.finrank Geom (ranges i) ≤
-      ∑ i : BlockIndex230, bound230 i :=
-    Finset.sum_le_sum fun i _ => origin_block_rank_bound230 i
-  exact (h1.trans (h2.trans h3)).trans rankCharge230_le
+  exact h1.trans (h2.trans charge230)
 
-private theorem finrank_source230_ge : 273390036093856 ≤ Module.finrank Geom Source230 := by
-  -- Bijection from `eulerSpace5 230 179652 133421 308 129 0` into `Source230` (since `e (some 4) = 0`)!
+private theorem finrank_source230_ge : 273215815266526 ≤ Module.finrank Geom Source230 := by
+  -- Bijection from `eulerSpace5 230 179613 133433 308 129 0` into `Source230` (since `e (some 4) = 0`)!
   let drop4 (e : Option (Fin 5) →₀ ℕ) : SourceExponent :=
     Finsupp.equivFunOnFinite.symm (fun v => match v with
       | none => e none
       | some j => e (some j.castSucc))
-  have hdrop_mem {e : Option (Fin 5) →₀ ℕ} (he : EulerEligible5 230 179652 133421 308 129 0 e) :
+  have hdrop_mem {e : Option (Fin 5) →₀ ℕ} (he : EulerEligible5 230 179613 133433 308 129 0 e) :
       drop4 e ∈ sourceExponents230 := by
     have h4 : e (some 4) = 0 := by have := he.1.2.2; omega
     have hdeg : (drop4 e).weight jetDegreeWeight = e.weight (jetDegreeWeight (d := 4)) := by
@@ -685,11 +1160,11 @@ private theorem finrank_source230_ge : 273390036093856 ≤ Module.finrank Geom S
       have h1 : (drop4 e).weight topWeight = (drop4 e) (some 3) := by
         simp [Finsupp.weight_eq_sum, Fintype.sum_option, topWeight, Pi.single_apply, smul_eq_mul]
       rw [h1]; have hj := he.1.2.1; rw [← hidx, source_index230] at hj; omega
-    have hdw : (drop4 e).weight (differentialWeight 133421) = e.weight (differentialWeight (d := 4) 133421) := by
-      have h5 := differentialWeight5_add_idx (D := 133421) (by decide) e
-      have h4' : (drop4 e).weight (differentialWeight (d := 3) 133421) + (drop4 e).weight jetDerivativeWeight =
-          (drop4 e) none + 133421 * (drop4 e).weight jetDegreeWeight := by
-        have hdw3 : differentialWeight (d := 3) 133421 = fun v => v.elim 1 (fun i => 133421 - i.val) := by
+    have hdw : (drop4 e).weight (differentialWeight 133433) = e.weight (differentialWeight (d := 4) 133433) := by
+      have h5 := differentialWeight5_add_idx (D := 133433) (by decide) e
+      have h4' : (drop4 e).weight (differentialWeight (d := 3) 133433) + (drop4 e).weight jetDerivativeWeight =
+          (drop4 e) none + 133433 * (drop4 e).weight jetDegreeWeight := by
+        have hdw3 : differentialWeight (d := 3) 133433 = fun v => v.elim 1 (fun i => 133433 - i.val) := by
           ext v; cases v <;> simp [differentialWeight]
         rw [hdw3, source_grade230, source_index230]
         simp only [Finsupp.weight_eq_sum, Fintype.sum_option, Option.elim_none,
@@ -700,18 +1175,18 @@ private theorem finrank_source230_ge : 273390036093856 ≤ Module.finrank Geom S
         have h2 : ((2 : Fin 4) : ℕ) = 2 := rfl
         have h3 : ((3 : Fin 4) : ℕ) = 3 := rfl
         rw [h0, h1, h2, h3]
-        have h133 : (133421 - 0 = 133421) ∧ (133421 - 1 = 133420) ∧ (133421 - 2 = 133419) ∧ (133421 - 3 = 133418) := by
+        have h133 : (133433 - 0 = 133433) ∧ (133433 - 1 = 133432) ∧ (133433 - 2 = 133431) ∧ (133433 - 3 = 133430) := by
           omega
         rw [h133.1, h133.2.1, h133.2.2.1, h133.2.2.2]; ring
       have hnone : (drop4 e) none = e none := by simp [drop4]
       omega
     exact ⟨hdeg.symm ▸ he.1.1, hidx.symm ▸ he.1.2.1, htop, by unfold cutoff230; have := he.2; omega⟩
-  let E5 := restrictSupport Geom {e | EulerEligible5 230 179652 133421 308 129 0 e}
+  let E5 := restrictSupport Geom {e | EulerEligible5 230 179613 133433 308 129 0 e}
   let φ : E5 →ₗ[Geom] Source230 :=
-    (basisRestrictSupport Geom {e | EulerEligible5 230 179652 133421 308 129 0 e}).constr Geom fun e =>
+    (basisRestrictSupport Geom {e | EulerEligible5 230 179613 133433 308 129 0 e}).constr Geom fun e =>
       ⟨monomial (drop4 e.val) 1, (monomial_mem_restrictSupport Geom).mpr (Or.inl (hdrop_mem e.property))⟩
   have hφ_inj : Function.Injective φ := by
-    have hdrop_inj : Set.InjOn drop4 {e | EulerEligible5 230 179652 133421 308 129 0 e} := by
+    have hdrop_inj : Set.InjOn drop4 {e | EulerEligible5 230 179613 133433 308 129 0 e} := by
       intro a ha b hb heq
       have ha4 : a (some 4) = 0 := by have := ha.1.2.2; omega
       have hb4 : b (some 4) = 0 := by have := hb.1.2.2; omega
@@ -727,7 +1202,7 @@ private theorem finrank_source230_ge : 273390036093856 ≤ Module.finrank Geom S
     suffices h0 : ∀ z : E5, φ z = 0 → z = 0 by
       intro x y hxy; exact sub_eq_zero.mp (h0 (x - y) (by rw [map_sub, hxy, sub_self]))
     intro z hz
-    set B := basisRestrictSupport Geom {e | EulerEligible5 230 179652 133421 308 129 0 e}
+    set B := basisRestrictSupport Geom {e | EulerEligible5 230 179613 133433 308 129 0 e}
     have hrep : ∑ e ∈ (B.repr z).support, (B.repr z) e • B e = z := by
       have := B.linearCombination_repr z
       rwa [Finsupp.linearCombination_apply, Finsupp.sum] at this
@@ -750,14 +1225,14 @@ private theorem finrank_source230_ge : 273390036093856 ≤ Module.finrank Geom S
       · intro hne; exact (hne he).elim
     exact Finset.sum_eq_zero fun e he => by rw [hcoeff0 e he, zero_smul]
   have : Module.Finite Geom E5 :=
-    eulerSpace5_finite 230 179652 133421 308 129 0 (by decide)
-  have hle : Module.finrank Geom (eulerSpace5 230 179652 133421 308 129 0) ≤
+    eulerSpace5_finite 230 179613 133433 308 129 0 (by decide)
+  have hle : Module.finrank Geom (eulerSpace5 230 179613 133433 308 129 0) ≤
       Module.finrank Geom Source230 := LinearMap.finrank_le_finrank_of_injective hφ_inj
-  have hge := finrank_eulerSpace5_ge 230 179652 133421 308 129 0 (by decide)
+  have hge := finrank_eulerSpace5_ge 230 179613 133433 308 129 0 (by decide)
   have heq : fsum (fun s =>
-        24 * ((230 * 179652 : ℤ) - 133421 * (s : ℤ)) * flayerCard5 s 129 0 + flayerIdx24 s 129 0) 0 309 =
+        24 * ((230 * 179613 : ℤ) - 133433 * (s : ℤ)) * flayerCard5 s 129 0 + flayerIdx24 s 129 0) 0 309 =
       ∑ s ∈ range 309,
-        (24 * ((230 * 179652 : ℤ) - 133421 * (s : ℤ)) * layerCard5 s 129 0 + layerIdx24 s 129 0) := by
+        (24 * ((230 * 179613 : ℤ) - 133433 * (s : ℤ)) * layerCard5 s 129 0 + layerIdx24 s 129 0) := by
     rw [fsum_zero_eq_sum_range]; simp only [flayerCard5_eq, flayerIdx24_eq]
   have h2 := (heq ▸ dim230_chk).trans hge
   omega
@@ -802,8 +1277,8 @@ private theorem local_range_finite230 (x y : Geom) :
     refine Submodule.sum_mem _ fun e he => ?_
     by_cases hx : e none < 230
     · have he' := hR he
-      have hw := weight_le_add_mul_totalJetDegree 133421 e
-      change e.weight (differentialWeight 133421) ≤ e none + 133421 * e.weight jetDegreeWeight at hw
+      have hw := weight_le_add_mul_totalJetDegree 133433 e
+      change e.weight (differentialWeight 133433) ≤ e none + 133433 * e.weight jetDegreeWeight at hw
       exact ⟨⟨monomial e (R.coeff e), (monomial_mem_restrictSupport Geom).mpr
         (Or.inl ⟨he'.1, he'.2.1, he'.2.2, by have := he'.1; unfold cutoff230; omega⟩)⟩, rfl⟩
     · have h0 : localConstraintAt 230 0 0 (monomial e (R.coeff e)) = 0 := by
@@ -828,7 +1303,7 @@ private def wordMap230 (w : I → K) : Source230 →ₗ[Geom] (I → Local) :=
   LinearMap.pi fun i : I => nodeMap230 (embed (node i)) (embed (w i))
 
 private theorem node_rank230 (x y : Geom) :
-    Module.finrank Geom (LinearMap.range (nodeMap230 x y)) ≤ 1040991925 := by
+    Module.finrank Geom (LinearMap.range (nodeMap230 x y)) ≤ 1040361347 := by
   have _ : Module.Finite Geom (LinearMap.range ((localConstraintAt 230 x y).domRestrict space230)) :=
     local_range_finite230 x y
   have hsub : LinearMap.range (nodeMap230 x y) ≤
@@ -841,7 +1316,7 @@ private theorem sumConstant230 {ι : Type*} [Fintype ι] (c : ℕ) :
   rw [Finset.sum_const, Finset.card_univ, smul_eq_mul]
 
 private theorem word_rank230 (w : I → K) :
-    Module.finrank Geom (LinearMap.range (wordMap230 w)) ≤ 262144 * 1040991925 := by
+    Module.finrank Geom (LinearMap.range (wordMap230 w)) ≤ 262144 * 1040361347 := by
   let nmap (i : I) := nodeMap230 (embed (node i)) (embed (w i))
   let B (i : I) := LinearMap.range (nmap i)
   let f : Source230 →ₗ[Geom] (∀ i, B i) := LinearMap.pi fun i => (nmap i).rangeRestrict
@@ -851,10 +1326,10 @@ private theorem word_rank230 (w : I → K) :
   calc _ ≤ Module.finrank Geom (LinearMap.range g) := Submodule.finrank_mono (LinearMap.range_comp_le_range f g)
     _ ≤ Module.finrank Geom (∀ i, B i) := g.finrank_range_le
     _ = ∑ i, Module.finrank Geom (B i) := Module.finrank_pi_fintype Geom
-    _ ≤ ∑ _ : I, (1040991925 : ℕ) := Finset.sum_le_sum fun i _ => node_rank230 _ _
-    _ = 262144 * 1040991925 := by
+    _ ≤ ∑ _ : I, (1040361347 : ℕ) := Finset.sum_le_sum fun i _ => node_rank230 _ _
+    _ = 262144 * 1040361347 := by
         have hc : Fintype.card I = 262144 := Fintype.card_fin _
-        exact (sumConstant230 (ι := I) 1040991925).trans (congrArg (fun n : ℕ => n * 1040991925) hc)
+        exact (sumConstant230 (ι := I) 1040361347).trans (congrArg (fun n : ℕ => n * 1040361347) hc)
 
 private theorem row_bounds230 (Q : Source230) :
     let P : Row 4 := MvPolynomial.optionEquivRight Geom (Fin 4) Q.1
@@ -879,9 +1354,9 @@ private theorem row_bounds230 (Q : Source230) :
       simp
     have hT : (m.optionElim n).weight topWeight = m 3 := by
       simp [Finsupp.weight_eq_sum, Fintype.sum_option, topWeight, Pi.single_apply, smul_eq_mul]
-    have hW : (m.optionElim n).weight (differentialWeight 133421) =
+    have hW : (m.optionElim n).weight (differentialWeight 133433) =
         n + m.sum (fun i a => (bankDegree6977 - i.val) * a) := by
-      have hdw : differentialWeight (d := 3) 133421 = fun v => v.elim 1 (fun i => 133421 - i.val) := by
+      have hdw : differentialWeight (d := 3) 133433 = fun v => v.elim 1 (fun i => 133433 - i.val) := by
         ext v; cases v <;> simp [differentialWeight]
       rw [hdw, Finsupp.weight_eq_sum, Fintype.sum_option,
         Finsupp.sum_fintype _ _ (fun _ => Nat.mul_zero _)]
@@ -915,11 +1390,11 @@ theorem row4_230_primary_rank_77 (w : I → K) :
     toRow4.toLinearMap.comp (Source230.subtype.comp (LinearMap.ker (wordMap230 w)).subtype)
   have hinj : Function.Injective lift := fun a b hab =>
     Subtype.ext (Subtype.ext (toRow4.injective hab))
-  have hwr : Module.finrank Geom (LinearMap.range (wordMap230 w)) ≤ 262144 * 1040991925 := word_rank230 w
+  have hwr : Module.finrank Geom (LinearMap.range (wordMap230 w)) ≤ 262144 * 1040361347 := word_rank230 w
   have hdim := (wordMap230 w).finrank_range_add_finrank_ker
   have hsrc := finrank_source230_ge
   have hker : sourceRank230 ≤ Module.finrank Geom (LinearMap.ker (wordMap230 w)) := by
-    have hnum : 262144 * 1040991925 + sourceRank230 = 273390036093856 := by
+    have hnum : 262144 * 1040361347 + sourceRank230 = 273215815266526 := by
       unfold sourceRank230; rfl
     have hle : Module.finrank Geom (LinearMap.range (wordMap230 w)) + sourceRank230 ≤
         Module.finrank Geom (LinearMap.range (wordMap230 w)) +

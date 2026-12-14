@@ -5579,7 +5579,7 @@ open Koala6978.Jet4.Case2C (IsPersistentPR714 maxPersistentB totalPrice78 bucket
   continuedPrice78 highCurvePrice78 isolatedPrice78)
 open scoped BigOperators
 
-private theorem bucketBox78_props_2b (k : Fin 4) :
+private theorem bucketBox78_props_2b (k : Fin 9) :
     let db := (bucketBox78 k).1
     let pb := (bucketBox78 k).2
     K1_13_7_1.Chamber db ∧ K1_13_7_1.Chamber ⟨db.b, db.j + 1, 1⟩ ∧
@@ -5595,10 +5595,10 @@ theorem case2C_persistent_R_totalPrice78
     (R : K1_13.Row 4) (hR : Irreducible R) (ht : 0 < (K1_13.shape R).t)
     (hpers : IsPersistentPR714 R)
     (hon : ∀ γ ∈ Γ, K1_13.OnFactor R (K1_13.extend (s γ)))
-    (E : Low6969Fat.FatEquations)
+    (E : Narrow6980.FatEquations)
     (hE : ∀ γ ∈ Γ, K1_13.atJet E.common (K1_13.extend (s γ)) = 0 ∨
-      K1_13.OrderAt E.residual (K1_13.extend (s γ)) 18873) :
-    ∃ kf : Fin 4, Γ.card ≤ totalPrice78 kf (K1_13.shape R).b (K1_13.shape R).j (K1_13.shape R).t := by
+      K1_13.OrderAt E.residual (K1_13.extend (s γ)) 13370) :
+    ∃ kf : Fin 9, Γ.card ≤ totalPrice78 kf (K1_13.shape R).b (K1_13.shape R).j (K1_13.shape R).t := by
   classical
   obtain ⟨k, D, P, Q, hDne, hDcap, hPpb, hQpb, hPres, hQres, hPQ, hsplit⟩ := buy_divisors_78 E
   obtain ⟨R₃, hR₃cap, hstrata⟩ := residual_strata_78 P Q hPQ hPres hQres
