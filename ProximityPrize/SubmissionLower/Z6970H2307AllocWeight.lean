@@ -50,24 +50,24 @@ def Bank.availability (D : Bank Γ s) (f : Row 4) : ℕ := by
 theorem Bank.available (D : Bank Γ s) (f : Row 4) : D.Admissible f (D.availability f) := by
   classical
   exact Nat.find_spec (some_admissible D f)
-theorem Bank.extremal (D : Bank Γ s) (f : Row 4) (hp : 0 < D.availability f) :
-    ∃ T ≤ primaryCutoff, ∃ P, D.row T P ∧ D.availability f ≤ levelOrder T ∧
-      f^(levelOrder T - D.availability f) ∣ P ∧ ¬ f^(levelOrder T - D.availability f+1) ∣ P := by
-  classical
-  let l := D.availability f
-  have hbad : ¬ D.Admissible f (l-1) := Nat.find_min (some_admissible D f) (by
-    change l-1 < l
-    dsimp only [l]
-    omega)
-  dsimp only [Bank.Admissible] at hbad
-  push Not at hbad
-  obtain ⟨T,hT,P,hP,hn⟩ := hbad
-  have hl : l ≤ levelOrder T := by
-    by_contra! hh
-    have heq : levelOrder T-(l-1)=0 := by omega
-    exact hn (by rw [heq,pow_zero]; exact one_dvd P)
-  have heq : levelOrder T-(l-1)=levelOrder T-l+1 := by dsimp only [l] at *; omega
-  exact ⟨T,hT,P,hP,hl,D.available f T hT P hP,by rwa [heq] at hn⟩
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 end
 end Low6969RetainedCut
 end Merged_R6960Low6969RetainedBank

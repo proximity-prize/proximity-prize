@@ -181,11 +181,11 @@ theorem detect (hd : DetectFirst P a b) (hp : r+1 < p)
     Sym P (r+2) f :=
   hsmooth (detect_hasse hd hp hf ha hb)
 
-/-- Bridge when the first-order test returns symbolic order two directly. -/
-theorem detectFirst_of_sym_two
-    (hd : ∀ g : R, g ∈ P → dir a g ∈ P → dir b g ∈ P → Sym P 2 g) :
-    DetectFirst P a b :=
-  fun g hg ha hb i => sym_one.mp (pderiv_sym i (hd g hg ha hb))
+
+
+
+
+
 
 end
 end Koala6977.HigherDetect

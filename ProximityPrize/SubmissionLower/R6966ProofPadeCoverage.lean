@@ -155,7 +155,7 @@ theorem frame_exists (s : Finset K) (v : K→K) : Nonempty (Frame s v) := by
     · exact ⟨F.step x fresh l (Or.inl cmp)⟩
     · exact ⟨F.swap.step x fresh r (Or.inl (Nat.le_of_not_ge cmp))⟩
 
-#print axioms frame_exists
+
 
 def Row.graphDegree (F : Row K) := max (F.a.natDegree+1) F.b.natDegree
 def Row.primitive (F : Row K) : Prop := F.a≠0 ∧ IsCoprime F.a F.b
@@ -331,7 +331,7 @@ theorem interpolation_alternatives [Infinite K] (s : Finset K) (v : K→K) (enou
   refine ⟨F.l,by omega,by omega,⟨G,t,prim,sub,by omega,by omega,hits⟩,?_⟩
   simpa only [show s.card+1-F.l=F.r by omega] using F.full_graph sorted short
 
-#print axioms interpolation_alternatives
+
 end
 end Research6966.Pade
 
@@ -507,7 +507,7 @@ theorem global_of_local [DecidableEq K] (sheet:K→K→Prop) (e c limit:ℕ) (ga
   dsimp [m] at mv
   omega
 
-#print axioms global_of_local
+
 
 /-- Two global controls for the same sheets define the same rational graph. -/
 theorem unique_control (sheet : K→K→Prop) (e c : ℕ) (gap : 2*c<e)
@@ -552,7 +552,7 @@ theorem unique_monic_control (sheet : K→K→Prop) (e c : ℕ) (gap : 2*c<e)
   cases F
   simp [h,Row.scale]
 
-#print axioms unique_monic_control
+
 end
 end Research6966.Pade
 

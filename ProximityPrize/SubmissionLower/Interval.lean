@@ -15,7 +15,7 @@ theorem max_principle (h : ℕ → ℤ) (a b : ℕ) (ha : h a = 0) (hb : h b = 0
     (hconv : ∀ i, a < i → i < b →
       (i : ℤ) * (h i - h (i+1)) ≤ ((i : ℤ)+1) * (h (i-1) - h i)) :
     ∀ i, a ≤ i → i ≤ b → h i ≤ 0 := by
-  intro i hi hi' 
+  intro i hi hi'
   by_contra! pos
   let s := Icc a b
   have hmem : i ∈ s := mem_Icc.mpr ⟨hi,hi'⟩
@@ -101,15 +101,14 @@ theorem interval (u : ℕ → ℤ) (a l : ℕ) (hc : Curved u a (a+l)) :
   unfold D at hi
   linarith only [hi]
 
-theorem kill526 (u : ℕ → ℤ) (hc : Curved u 0 526)
-    (h0 : u 0 ≤ 1911342284634230) (h1 : u 526 = 0) :
-    ∑ i ∈ range 526, u i < 693715416538454622 := by
-  have h := interval u 0 526 hc
-  simp only [Nat.zero_add, t, cost, h1] at h
-  push_cast at h
-  linarith only [h,h0]
 
-#print axioms interval
-#print axioms kill526
+
+
+
+
+
+
+
+
+
 end Koala6977.Shadow
-

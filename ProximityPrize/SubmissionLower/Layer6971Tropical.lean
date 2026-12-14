@@ -196,13 +196,13 @@ theorem sum_trim (v : ℕ → ℕ) (n k cap : ℕ) (hk : k≤n)
   intro i _ hi
   exact hv i (by simpa using hi)
 
-private theorem f_sum : (∑ i : Fin 24400, f i.val) = 23206 := by
-  exact sum_trim _ _ 568 _ (by decide) (by intro i hi; unfold f slopeValue; omega) (by decide)
-private theorem g_sum : (∑ i : Fin 35200, g i.val) = 4778 := by
-  exact sum_trim _ _ 256 _ (by decide) (by intro i hi; unfold g slopeValue; omega) (by decide)
-private theorem row_sum : (∑ i : Fin (24400+35200), row i.val) = 48582 := by
-  exact sum_trim _ _ 824 _ (by decide)
-    (by intro i hi; unfold row slopeValue; omega) (by decide)
+
+
+
+
+
+
+
 
 def column {m n : ℕ} (j : Fin (m+n)) : ℕ :=
   j.addCases (fun i : Fin m => f i) (fun i : Fin n => g i)
@@ -228,46 +228,46 @@ theorem determinant {R : Type*} [CommRing R] {N D : ℕ}
     omega
   exact dvd_mul_of_dvd_right ((pow_dvd_pow _ (show D ≤ ∑ j, a j by omega)).trans hp) _
 
-theorem resultant_order {R : Type*} [CommRing R]
-    (F G : Polynomial (Polynomial R))
-    (hF : ∀ i l : ℕ, 6921*i+48661*l<3925818 → (F.coeff i).coeff l=0)
-    (hG : ∀ i l : ℕ, 6921*i+48661*l<1765862 → (G.coeff i).coeff l=0) :
-    (X : Polynomial R)^20598 ∣ resultant F G 24400 35200 := by
-  have hf : ∀ i, (X : Polynomial R)^(f i) ∣ F.coeff i := by
-    intro i
-    apply X_pow_dvd_iff.mpr
-    intro l hl
-    apply hF
-    unfold f slopeValue at hl
-    omega
-  have hg : ∀ i, (X : Polynomial R)^(g i) ∣ G.coeff i := by
-    intro i
-    apply X_pow_dvd_iff.mpr
-    intro l hl
-    apply hG
-    unfold g slopeValue at hl
-    omega
-  unfold resultant
-  apply determinant _ (fun i => row i.val) (column (m:=24400) (n:=35200))
-  · intro i j
-    induction j using Fin.addCases with
-    | left j =>
-      simp only [sylvester, Matrix.of_apply, column, Fin.addCases_left, Set.mem_Icc]
-      split_ifs with h
-      · have hr := row_le j.val (i.val-j.val)
-        rw [show j.val + (i.val - j.val) = i.val by omega] at hr
-        exact (pow_dvd_pow _ (show row i.val - f j.val ≤ g (i.val-j.val) by omega)).trans (hg _)
-      · exact dvd_zero _
-    | right j =>
-      simp only [sylvester, Matrix.of_apply, column, Fin.addCases_right, Set.mem_Icc]
-      split_ifs with h
-      · have hr := row_le (i.val-j.val) j.val
-        rw [Nat.sub_add_cancel h.1] at hr
-        exact (pow_dvd_pow _ (show row i.val - g j.val ≤ f (i.val-j.val) by omega)).trans (hf _)
-      · exact dvd_zero _
-  · rw [Fin.sum_univ_add, row_sum]
-    simp only [column, Fin.addCases_left, Fin.addCases_right, f_sum, g_sum]
-    decide
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 end Koala6971.DiscreteResultant
-#print axioms Koala6971.DiscreteResultant.resultant_order
+

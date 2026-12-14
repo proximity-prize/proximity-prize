@@ -253,6 +253,6 @@ theorem regularJets {T : Finset (Ideal GeoJets)}
     rw [jetSubmodule24000, MvPolynomial.mem_restrictSupport_iff]
     exact ⟨fun h m he => (hm m).mpr (h he), fun h m he => (hm m).mp (h he)⟩
 
-#print axioms regularJets
+
 end
 end Koala6977.JetShadow

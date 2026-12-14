@@ -476,8 +476,8 @@ abbrev anchorFee : ℕ := 71921995975571
 
 
 theorem rank_fee_exact : link + 0x7f000001 * heightCap = rankFee := by decide +kernel
-theorem anchor_fee_exact :
-    0x7f000001 * heightCap + 2 * heightCap + 262144 + 2 = anchorFee := by decide +kernel
+
+
 
 
 
@@ -614,18 +614,18 @@ theorem protocol_claim_of_scalar_cap (hlist : CJ0.ScalarList agreement listCap)
   reduction := gamma_error_le_of_scalar_cap hlist hscalar
   score := query_score
 
-/-- The list bound and the uniform bound on bad slopes suffice for the soundness claim. -/
-theorem of_bad_slopes (hlist : CJ0.ScalarList agreement listCap)
-    (bound : ∀ (u : Words) (Γ : Finset K),
-    (∀ γ ∈ Γ, Principal.BadSlope node (u 0) (u 1) k agreement γ) → Γ.card ≤ scalarCap) :
-    ProtocolClaim 6970 radiusNumerator radiusDenominator := by
-  apply protocol_claim_of_scalar_cap hlist
-  intro u Γ hΓ
-  apply bound u Γ
-  intro γ hγ
-  let : NeZero k := ⟨by decide⟩
-  exact Principal.isMCA_implies_badSlope node u k agreement radius
-    (fun _ h => agreement_of_threshold h) γ (hΓ γ hγ)
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 theorem bad_mark (u : Words) (γ : K)
@@ -1063,8 +1063,8 @@ def relation_of_two_active {u : Words} (hu : FrontRemainder u) (T : TwoActive u)
   exact (Nat.mul_le_mul_right p (show 2 * T.height + 2 ≤ 2 * heightCap + 2 by omega)).trans_lt
     (by decide)
 theorem rank_fee_exact : L + p * heightCap = rankFee := by decide
-theorem anchor_fee_exact : p * heightCap + 2 * heightCap + blockLength + 2 = anchorFee := by
-  decide
+
+
 theorem rank_exceptions (u : Words) (hu : FrontRemainder u) (Γ : Finset K) :
     (abnormalSlopes u Γ).card ≤ rankFee := by
   classical

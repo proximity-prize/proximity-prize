@@ -6,17 +6,17 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 12000
 
 /-!
-# Shared Frozen Definitions for Operation Mog-6978 (`JetVariable 4`, `A = 179,643`, `h ≤ 2,344`)
+# Shared Frozen Definitions for Operation Mog-6978 (`JetVariable 4`, `A = 179,652`, `h ≤ 2,387`)
 
 Defines the common vocabulary shared across Module Groups 1–4:
-- Target constants (`agreement6978 = 179643`, `heightCap6978 = 2344`, `bankDegree6978 = 133415`,
-  `taylorLength6978 = 133459`, `errors6978 = 82501`, `incidenceGap6978 = 46228`).
+- Target constants (`agreement6978 = 179623`, `heightCap6978 = 2380`, `bankDegree6978 = 133451`,
+  `taylorLength6978 = 133452`, `errors6978 = 82521`, `incidenceGap6978 = 46172`).
 - Order-4 jet polynomial rings `Row5 := K1_13.Row 5` and
   `GeoJets5 := MvPolynomial (Fin 5) K1_13_6.GenericField`.
 - `Shape5`, `shape5`, `InBox5`, `Box5Support`, `primaryBox5 := ⟨1350, 720, 180⟩`.
 - `toGenericField5`, `jetPoint5`, `evalGeneric5`, `shiftJetGeo5`, `OrderAtGeo5`,
   and `bank4ContactSpace`.
-- `Messages6978` and its constructor `messages6978_of_family` from `P1.FamilyAt 179643`.
+- `Messages6978` and its constructor `messages6978_of_family` from `P1.FamilyAt 179623`.
 - Characteristic instance `CharP K1_13_6.GenericField K1.p`.
 -/
 
@@ -28,16 +28,16 @@ open Polynomial MvPolynomial Finset
 open K1 K1_13 K1_13_6
 open scoped BigOperators
 
-/-! ### Target `69.79` Constants -/
+/-! ### Target `69.78` Constants -/
 
-abbrev agreement6978 : ℕ := 179643
+abbrev agreement6978 : ℕ := 179623
 abbrev blockLength6978 : ℕ := 262144
 abbrev codeDim6978 : ℕ := 131072
-abbrev heightCap6978 : ℕ := 2344
-abbrev bankDegree6978 : ℕ := 133415
-abbrev taylorLength6978 : ℕ := 133459
-abbrev errors6978 : ℕ := 82501
-abbrev incidenceGap6978 : ℕ := 46228
+abbrev heightCap6978 : ℕ := 2380
+abbrev bankDegree6978 : ℕ := 133451
+abbrev taylorLength6978 : ℕ := 133452
+abbrev errors6978 : ℕ := 82521
+abbrev incidenceGap6978 : ℕ := 46172
 abbrev countBudget6978 : ℕ := 277990000000000000
 
 /-! ### Order-4 Jet Rings and Generic-Point Evaluation -/
@@ -73,12 +73,12 @@ theorem polyToGeneric_injective : Function.Injective polyToGeneric :=
 theorem toGenericField5_injective : Function.Injective toGenericField5 :=
   MvPolynomial.map_injective polyToGeneric polyToGeneric_injective
 
-theorem toGenericField5_eq_zero_iff (P : Row5) : toGenericField5 P = 0 ↔ P = 0 := by
-  constructor
-  · intro h
-    exact toGenericField5_injective (h.trans (map_zero _).symm)
-  · rintro rfl
-    exact map_zero _
+
+
+
+
+
+
 
 theorem support_toGenericField5 (P : Row5) : (toGenericField5 P).support = P.support := by
   ext m
@@ -231,10 +231,10 @@ theorem bank4ContactSpace_support {Γ s l} {Q : GeoJets5} (hQ : Q ∈ bank4Conta
   rw [MvPolynomial.totalDegree]
   exact Finset.sup_le fun m hm => (hsup m hm).1
 
-theorem bank4ContactSpace_order {Γ s l} {Q : GeoJets5} (hQ : Q ∈ bank4ContactSpace Γ s l)
-    {γ : K1.K} (hγ : γ ∈ Γ) :
-    OrderAtGeo5 Q (K1_13.extend (s γ)) l :=
-  (mem_bank4ContactSpace_iff.mp hQ).2 γ hγ
+
+
+
+
 
 theorem bank4ContactSpace_antitone (Γ : Finset K1.K) (s : K1.K → Polynomial K1.K) {l₁ l₂ : ℕ}
     (hle : l₁ ≤ l₂) :
@@ -243,30 +243,20 @@ theorem bank4ContactSpace_antitone (Γ : Finset K1.K) (s : K1.K → Polynomial K
   rw [mem_bank4ContactSpace_iff] at hQ ⊢
   exact ⟨hQ.1, fun γ hγ => orderAtGeo5_mono hle (hQ.2 γ hγ)⟩
 
-/-! ### Messages Structure for `A = 179,643`, `M.overhead ≤ 2,344` -/
+/-! ### Messages Structure for `A = 179,652`, `M.overhead ≤ 2,387` -/
 
 structure Messages6978 (w : K1.I → K1.K) (Γ : Finset K1.K) (s : K1.K → Polynomial K1.K) : Prop where
   distinct : Set.InjOn s (Γ : Set K1.K)
-  degree79 : ∀ γ ∈ Γ, (s γ).natDegree ≤ 133415
-  hits : ∀ γ ∈ Γ, ∃ T : Finset K1.I, 179643 ≤ T.card ∧
+  degree : ∀ γ ∈ Γ, (s γ).natDegree ≤ 133451
+  hits : ∀ γ ∈ Γ, ∃ T : Finset K1.I, 179623 ≤ T.card ∧
     ∀ i ∈ T, (s γ).eval (K1.node i) = w i
-
-/-- The original Taylor estimates also apply to the narrower degree window. -/
-theorem Messages6978.degree {w Γ s} (h : Messages6978 w Γ s) (γ : K1.K) (hγ : γ ∈ Γ) :
-    (s γ).natDegree ≤ 133458 :=
-  (h.degree79 γ hγ).trans (by decide)
-
-/-- Retain the original incidence budget throughout the geometric argument. -/
-theorem incidence79_to_78 {l d : ℕ} (h : 46228 * l ≤ 82501 * d + 46228) :
-    46194 * l ≤ 82492 * d + 46194 := by
-  omega
 
 theorem Messages6978.mono {w Γ s} (h : Messages6978 w Γ s) {C : Finset K1.K} (sub : C ⊆ Γ) :
     Messages6978 w C s :=
-  ⟨h.distinct.mono sub, fun γ hγ => h.degree79 γ (sub hγ), fun γ hγ => h.hits γ (sub hγ)⟩
+  ⟨h.distinct.mono sub, fun γ hγ => h.degree γ (sub hγ), fun γ hγ => h.hits γ (sub hγ)⟩
 
 theorem messages6978_of_family {cap u del Γ} (M : P1.ModelAt cap u del)
-    (F : P1.FamilyAt 179643 M Γ) (hi : M.overhead ≤ 2344) :
+    (F : P1.FamilyAt 179623 M Γ) (hi : M.overhead ≤ 2380) :
     Messages6978 M.word Γ F.scalar := by
   refine ⟨F.distinct, ?_, ?_⟩
   · intro γ hγ

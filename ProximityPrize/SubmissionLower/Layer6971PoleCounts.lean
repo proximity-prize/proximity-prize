@@ -81,4 +81,4 @@ theorem simple_debit_eq (a : Shape) (u C : ℕ) :
     (Koala6971.PolePower.gradeLength a.b a.j u q-q)*count a.j a.t q*(C+1+(a.b-q))) (a.b+1)
 
 end Koala6971.TrimBank
-#print axioms Koala6971.TrimBank.simple_debit_eq
+

@@ -985,23 +985,23 @@ theorem chartDegree_bound :
     Polynomial.coeff_one]
 abbrev resultantBox : Shape := Low6966Fat.resultantBox
 open K1_13_7_5 K1_13_7_6
-theorem supported_resultant {P : Row 3} (hP : LowerCaps P resultantBox.b resultantBox.j) :
-    Supported resultantBox (liftRow P) := by
-  classical
-  intro m hm
-  change m ∈ (MvPolynomial.rename Fin.castSucc (genericRow P)).support at hm
-  rw [MvPolynomial.support_rename_of_injective (Fin.castSucc_injective 3), Finset.mem_image] at hm
-  obtain ⟨n, hn, rfl⟩ := hm
-  have hn' : n ∈ P.support := MvPolynomial.support_map_subset genericCoeff P hn
-  refine ⟨?_, ?_, ?_⟩
-  · rw [Finsupp.sum_mapDomain_index (fun _ => rfl) (fun _ _ _ => rfl)]
-    exact (MvPolynomial.le_totalDegree hn').trans hP.1
-  · rw [Finsupp.sum_mapDomain_index (fun _ => Nat.mul_zero _) (fun _ _ _ => Nat.mul_add ..)]
-    exact (Finset.le_sup (f := fun m : Fin 3 →₀ ℕ => m.sum (fun i a => i.val * a)) hn').trans hP.2
-  · have hlast : (3 : Fin 4) ∉ Set.range (@Fin.castSucc 3) := by
-      rintro ⟨i, hi⟩
-      exact Fin.castSucc_ne_last i hi
-    exact (Finsupp.mapDomain_of_notMem_range n _ hlast).le
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 end
 end Low6966FatChart
 end
@@ -1034,19 +1034,19 @@ structure Messages (w : I → K) (Γ : Finset K) (s : K → Polynomial K) : Prop
   hits : ∀ γ ∈ Γ, ∃ T : Finset I, agreement ≤ T.card ∧
     ∀ i ∈ T, (s γ).eval (node i) = w i
 
-theorem messages_of_family {cap u deleted Γ} (M : P1.ModelAt cap u deleted)
-    (F : P1.FamilyAt agreement M Γ) (hi : M.overhead ≤ 2307) :
-    Messages M.word Γ F.scalar := by
-  refine ⟨F.distinct, ?_, ?_⟩
-  · intro γ hγ
-    obtain hzero | h := (F.mark γ hγ).scalar_degree
-    · simp [hzero]
-    · change ((F.scalar γ).natDegree : ℤ) ≤ 131071 + M.overhead at h
-      change (F.scalar γ).natDegree ≤ 133378
-      omega
-  · intro γ hγ
-    let mark := F.mark γ hγ
-    exact ⟨mark.bad.support, mark.bad.agreement, mark.scalar_hits⟩
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1503,82 +1503,82 @@ private instance finiteBank (w : I → K) (T : ℕ) : Module.Finite Geom (bank w
   exact hzero (P - Q) hz
 private def bankEval (w : I → K) (x : Geom) (T : ℕ) : bank w T →ₗ[Geom] Symbol :=
   (symbolLinear x).comp (bank w T).subtype
-private theorem mul_cutoff_iff (w : I → K) (x : Geom) (hx : ∀ i : I, x ≠ embed (node i))
-    (T : ℕ) (P : Row 4) :
-    BankRow w (T + 1) (MvPolynomial.C (linearFactor x) * P) ↔ BankRow w T P := by
-  rw [bankRow_iff, bankRow_iff, support_linear_mul]
-  apply and_congr
-  · refine forall_congr' fun m => forall_congr' fun hm => ?_
-    rw [MvPolynomial.coeff_C_mul, natDegree_mul (linearFactor_ne x)
-      (MvPolynomial.mem_support_iff.mp hm), linearFactor_degree]
-    constructor <;> rintro ⟨hb, hj, ht, hw, hJets⟩ <;>
-      exact ⟨hb, hj, ht, by omega, hJets⟩
-  · simp only [Contact, atJet, map_mul, MvPolynomial.eval_C]
-    apply forall_congr'
-    intro i
-    apply forall_congr'
-    intro S
-    apply forall_congr'
-    intro hS
-    generalize (3000 : ℕ) = m
-    have hc : IsCoprime (linearFactor (embed (node i))) (linearFactor x) :=
-      isCoprime_X_sub_C_of_isUnit_sub (sub_ne_zero.mpr (hx i).symm).isUnit
-    have hd : IsCoprime (linearFactor (embed (node i)) ^ m) (linearFactor x) := hc.pow_left
-    exact hd.dvd_mul_left_iff
-private theorem zero_cutoff_kernel (w : I → K) (x : Geom) :
-    LinearMap.ker (bankEval w x 0) = ⊥ := by
-  apply LinearMap.ker_eq_bot'.mpr
-  intro P hP
-  change symbolAt x P.val = 0 at hP
-  obtain ⟨Q, hQ⟩ := divide_specialization P.val x hP
-  have hp : TrueWeightLE P.val 0 := P.property.2.1
-  apply Subtype.ext
-  change P.val = 0
-  rw [← hQ]
-  suffices Q = 0 by simp [this]
-  apply MvPolynomial.ext
-  intro m
-  change _ = 0
-  by_contra hnz
-  have hm : m ∈ P.val.support := by
-    rw [← hQ, support_linear_mul]
-    exact MvPolynomial.mem_support_iff.mpr hnz
-  have h := hp m hm
-  rw [← hQ, MvPolynomial.coeff_C_mul, natDegree_mul (linearFactor_ne x) hnz,
-    linearFactor_degree] at h
-  omega
-private theorem kernel_finrank (w : I → K) (x : Geom) (hx : ∀ i : I, x ≠ embed (node i))
-    (T : ℕ) : Module.finrank Geom (LinearMap.ker (bankEval w x (T + 1))) =
-      Module.finrank Geom (bank w T) := by
-  let L : bank w T →ₗ[Geom] (LinearMap.ker (bankEval w x (T + 1))) :=
-    LinearMap.codRestrict _ (LinearMap.codRestrict (bank w (T + 1))
-      ((LinearMap.mulLeft Geom (MvPolynomial.C (linearFactor x))).comp (bank w T).subtype)
-      (fun P => (mul_cutoff_iff w x hx T P.val).mpr P.property)) (fun P => by
-        rw [LinearMap.mem_ker]
-        simp only [bankEval, LinearMap.comp_apply, Submodule.subtype_apply,
-          LinearMap.codRestrict_apply, LinearMap.mulLeft_apply]
-        change symbolAt x (MvPolynomial.C (linearFactor x) * P.val) = 0
-        have h0 : symbolAt x (MvPolynomial.C (linearFactor x)) = 0 := by
-          simp only [symbolAt, linearFactor, MvPolynomial.map_C, Polynomial.coe_evalRingHom,
-            Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_C, sub_self, map_zero]
-        rw [RingHom.map_mul, h0, zero_mul])
-  have hL : Function.Bijective L := by
-    have hnz : (MvPolynomial.C (linearFactor x) : Row 4) ≠ 0 := by
-      simpa only [ne_eq, MvPolynomial.C_eq_zero] using linearFactor_ne x
-    constructor
-    · intro P Q h
-      apply Subtype.ext
-      have heq := congrArg (fun V : LinearMap.ker (bankEval w x (T + 1)) => V.val.val) h
-      change MvPolynomial.C (linearFactor x) * P.val = MvPolynomial.C (linearFactor x) * Q.val at heq
-      exact mul_left_cancel₀ hnz heq
-    · intro P
-      have h : symbolAt x P.val.val = 0 := LinearMap.mem_ker.mp P.property
-      obtain ⟨Q, hQ⟩ := divide_specialization P.val.val x h
-      have hmem : BankRow w (T + 1) (MvPolynomial.C (linearFactor x) * Q) := by
-        rw [hQ]
-        exact P.val.property
-      refine ⟨⟨Q, (mul_cutoff_iff w x hx T Q).mp hmem⟩, Subtype.ext (Subtype.ext hQ)⟩
-  exact (LinearEquiv.ofBijective L hL).finrank_eq.symm
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 end
 end Low6969OrderProof_3
 end
@@ -1589,10 +1589,10 @@ open P3 (K)
 open scoped Polynomial
 export Low6969OrderProof (BankRow requiredOrder)
 export Low6969OrderProof_1 (order_of_contact)
-theorem messages_of_family {cap u del Γ} (M : P1.ModelAt cap u del)
-    (F : P1.FamilyAt agreement M Γ) (hh : M.overhead ≤ 2307) :
-    Messages M.word Γ F.scalar :=
-  Research6969.Low6969Primary.messages_of_family M F hh
+
+
+
+
 
 
 
@@ -1643,14 +1643,14 @@ def combined {n : ℕ} (a : Fin n → Shape) (z : Finset (Fin n)) := P3_6_8.shap
 local notation "row!" h "," len "," nxt "," v "," z =>
   P3_6_8_1.extend (n := len) (N := nxt) (y := v) (total := z) h rfl rfl rfl
 
-private theorem zeroMass_upper {b j : ℕ} (hj : 0 < j) :
-    (∑ k ∈ Finset.range layerCount, K1_13.remaining ((k + 1) * b) ((k + 1) * j)) ≤
-      zeroMass b j := by
-  unfold zeroMass
-  simp only [symbol_count]
-  rw [K1_13_8.sum_range_min layerCount (1650 / j)
-    (fun k hk => K1_13_8.fastRemaining_zero (K1_13_8.index_over hj hk))]
-  exact Finset.sum_le_sum_of_subset (Finset.range_mono (min_le_right _ _))
+
+
+
+
+
+
+
+
 
 end Low6969Retained
 
@@ -1684,74 +1684,74 @@ def LowerRow (top : ℕ) (g : Row 3) : Prop :=
   g≠0 ∧ g.totalDegree≤143-top ∧ indexDegree g≤60-3*top ∧ TrueWeightLE g anchorCutoff
 def SmallFactor (f : Row 4) : Prop :=
   Irreducible f ∧ 0<(shape f).t ∧ InBox (shape f) (fullCap 16) ∧ TrueWeightLE f anchorCutoff
-theorem trueWeight_iff {n D : ℕ} (P : Row n) :
-    TrueWeightLE P D ↔
-      ((MvPolynomial.optionEquivRight Geom (Fin n)).symm P).weightedTotalDegree
-        (fun v => v.elim 1 (fun i => physicalDegree - i.val)) ≤ D := by
-  classical
-  rw [MvPolynomial.weightedTotalDegree, Finset.sup_le_iff]
-  constructor
-  · intro h u hu
-    have hc : (P.coeff u.some).coeff (u none) ≠ 0 := by
-      rw [← coeff_flatten, Finsupp.optionElim_some]
-      exact MvPolynomial.mem_support_iff.mp hu
-    have hm : u.some ∈ P.support :=
-      MvPolynomial.mem_support_iff.mpr (fun hz => hc (by simp [hz]))
-    have hi := Polynomial.le_natDegree_of_ne_zero hc
-    rw [← Finsupp.optionElim_some u, Finsupp.weight_optionElim, one_mul]
-    apply (Nat.add_le_add_right hi _).trans
-    simpa only [Finsupp.weight_apply, smul_eq_mul, Nat.mul_comm] using h _ hm
-  · intro h m hm
-    let d := (P.coeff m).natDegree
-    have hc : (P.coeff m).coeff d ≠ 0 :=
-      Polynomial.leadingCoeff_ne_zero.mpr (MvPolynomial.mem_support_iff.mp hm)
-    have hu : m.optionElim d ∈ ((MvPolynomial.optionEquivRight Geom (Fin n)).symm P).support :=
-      MvPolynomial.mem_support_iff.mpr (by rwa [coeff_flatten])
-    have hb := h _ hu
-    rw [Finsupp.weight_optionElim, one_mul] at hb
-    simpa only [Finsupp.weight_apply, smul_eq_mul, Nat.mul_comm] using hb
-theorem differentialWeight_eq : differentialWeight (d := 3) physicalDegree =
-    fun v => v.elim 1 (fun i => physicalDegree - i.val) := by
-  funext v
-  cases v <;> rfl
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 section FactorCover
 open MvPolynomial UniqueFactorizationMonoid
-theorem lower_of_anchor (P : Row 4) (hP : P ≠ 0)
-    (hbox : InBox (shape P) ⟨143, 60, 16⟩) (hw : TrueWeightLE P anchorCutoff) :
-    LowerRow (shape P).t (anchorLead P) := by
-  refine ⟨anchorLead_ne hP, ?_, ?_, ?_⟩
-  · have hb := (Euler50GeoLead.lead_degree P hP).trans hbox.1
-    change (anchorLead P).totalDegree + (shape P).t ≤ 143 at hb
-    change (anchorLead P).totalDegree ≤ 143 - (shape P).t
-    omega
-  · have hj := (Euler50GeoLead.lead_index P hP).trans hbox.2.1
-    change indexDegree (anchorLead P) + 3 * (shape P).t ≤ 60 at hj
-    change indexDegree (anchorLead P) ≤ 60 - 3 * (shape P).t
-    omega
-  · intro m hm
-    obtain ⟨u, hu, hc, h⟩ := anchorLead_term P m hm
-    have hle := h (fun i => physicalDegree - i.val)
-    rw [← hc]
-    apply (Nat.add_le_add_left _ _).trans (hw u hu)
-    simpa only [Finsupp.weight_apply, smul_eq_mul, Nat.mul_comm, Fin.val_castSucc] using hle
-theorem factor_small {P f : Row 4} (hP : P ≠ 0)
-    (hbox : InBox (shape P) ⟨143, 60, 16⟩) (hw : TrueWeightLE P anchorCutoff)
-    (hf : Irreducible f) (ht : 0 < (shape f).t) (hd : f ∣ P) : SmallFactor f := by
-  refine ⟨hf, ht, ⟨?_, ?_, ?_⟩, ?_⟩
-  · have h := weightedTotalDegree_le_of_dvd (1 : Fin 4 → ℕ) hd hP
-    rw [weightedTotalDegree_one, weightedTotalDegree_one] at h
-    exact h.trans hbox.1
-  · have h := weightedTotalDegree_le_of_dvd (fun i => i.val) hd hP
-    rw [← indexDegree_eq, ← indexDegree_eq] at h
-    exact h.trans hbox.2.1
-  · have h := weightedTotalDegree_le_of_dvd (Pi.single (3 : Fin 4) 1) hd hP
-    simp only [weightedTotalDegree_piSingle] at h
-    exact h.trans hbox.2.2
-  · let e := MvPolynomial.optionEquivRight Geom (Fin 4)
-    have hd' : e.symm f ∣ e.symm P := _root_.map_dvd e.symm hd
-    have hP' : e.symm P ≠ 0 := fun h => hP (e.symm.injective (h.trans (map_zero _).symm))
-    exact (trueWeight_iff f).mpr
-      ((weightedTotalDegree_le_of_dvd _ hd' hP').trans ((trueWeight_iff P).mp hw))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 end FactorCover
 
 

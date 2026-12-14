@@ -77,7 +77,7 @@ theorem polynomial_cokernel (A : Matrix ι ι (Polynomial k)) (nonzero : A.det�
     _ = (∏ i,a i).natDegree := (natDegree_prod _ _ (fun i _=>anz i)).symm
     _ = A.det.natDegree := (natDegree_eq_of_degree_eq (degree_eq_degree_of_associated asso)).symm
 
-#print axioms polynomial_cokernel
+
 end
 end Lower6960.LineEuler
 
@@ -147,7 +147,7 @@ theorem compare_lattices (F A B : Submodule k V) (inc : A≤B) (cover : F⊔B=�
   rw [exact_fg,←e.finrank_eq] at hf
   rw [LinearMap.range_eq_top.mpr g_surj,finrank_top] at hg
   exact ⟨inferInstance,inferInstance,by dsimp only [P,D] at *; omega⟩
-#print axioms compare_lattices
+
 end
 end Lower6960.LineEuler
 
@@ -304,9 +304,9 @@ theorem finite_inter_upper (N : ℕ) :
   change finrank k V=_
   rw [e'.finrank_eq,Module.finrank_pi_fintype]
   simp [Module.finrank_finsupp_self,card]
-#print axioms range_shiftVector
-#print axioms finite_sup_upper
-#print axioms finite_inter_upper
+
+
+
 end
 end Lower6960.LineEuler
 
@@ -400,8 +400,8 @@ theorem transition_degree (G : Matrix ι ι (Laurent k)) (unit : IsUnit G)
     exact Finset.mem_map.mpr ⟨_,natDegree_mem_support_of_nonzero nz,rfl⟩
   have deg := Finset.mem_singleton.mp (supp ▸ degreeMem)
   exact ⟨nz,d,by rw [hd,degree_C_mul_T _ _ cn],by change d=M-_; omega⟩
-#print axioms unit_monomial
-#print axioms transition_degree
+
+
 end
 end Lower6960.LineEuler
 
@@ -490,7 +490,7 @@ theorem euler_index (G : Matrix ι ι (Laurent k)) (unit : IsUnit G) :
   have eqZ := congrArg (fun n : ℕ=>(n:ℤ)) eq
   push_cast at eqZ
   omega
-#print axioms euler_index
+
 end
 end Lower6960.LineEuler
 
@@ -653,8 +653,8 @@ theorem normalized_euler (bf : Basis ι (Polynomial k) (chartOrder (k:=k) (E:=E)
       (finrank k (H0 (normalizedTransition bf bi)):ℤ)-(finrank k (H1 (normalizedTransition bf bi)):ℤ)=
         (Fintype.card ι:ℤ)+d :=
   euler_index _ (normalizedTransition_unit bf bi)
-#print axioms localBasis
-#print axioms normalized_euler
+
+
 end
 end Lower6960.LineEuler
 
@@ -830,19 +830,19 @@ theorem free_boundary_iff (v : M) :
   · rintro ⟨u,w,rfl⟩
     exact ⟨e (ff u),(free_finite_iff bf ff lf _).mpr ⟨u,rfl⟩,e (fi w),
       (free_infinity_iff bf bi ff fi lf li _).mpr ⟨w,rfl⟩,(e.map_add _ _).symm⟩
-theorem free_euler :
-    FiniteDimensional k (H0 (freeTransition bf bi ff fi lf li)) ∧
-    FiniteDimensional k (H1 (freeTransition bf bi ff fi lf li)) ∧
-    ∃ d : ℤ,(freeTransition bf bi ff fi lf li).det.degree=(d:WithBot ℤ) ∧
-      (finrank k (H0 (freeTransition bf bi ff fi lf li)):ℤ)-
-        (finrank k (H1 (freeTransition bf bi ff fi lf li)):ℤ)=(Fintype.card ι:ℤ)+d :=
-  euler_index _ (freeTransition_unit bf bi ff fi lf li)
+
+
+
+
+
+
+
 end Both
-#print axioms isChartLocalization_of_clearing
-#print axioms freeTransition_unit
-#print axioms free_global_iff
-#print axioms free_boundary_iff
-#print axioms free_euler
+
+
+
+
+
 end
 end Lower6960.LineEuler
 

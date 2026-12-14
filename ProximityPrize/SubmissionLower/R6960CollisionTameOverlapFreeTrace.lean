@@ -145,8 +145,8 @@ theorem overlap_transition_exponent (δfin δinf : (Polynomial (Polynomial k))) 
   rw [LaurentPolynomial.degree_C bn,degree_C_mul_T _ _ (mul_ne_zero (mul_ne_zero (pow_ne_zero 2 wn) an) scalar_ne)] at degree
   have z := WithBot.coe_inj.mp degree
   exact ⟨d,by rw [mon,degree_C_mul_T _ _ wn],by omega⟩
-#print axioms plane_overlap_unit
-#print axioms overlap_transition_exponent
+
+
 end Degree
 end
 end Lower6960.CollisionTame
@@ -235,7 +235,7 @@ theorem free_trace_transition (r0 : U→+*M) (r1 : V→+*M)
   rw [←detI,change,det_mul,det_mul,det_transpose,detF]
   ring
 end Both
-#print axioms free_trace_transition
+
 end
 end Lower6960.CollisionTame
 

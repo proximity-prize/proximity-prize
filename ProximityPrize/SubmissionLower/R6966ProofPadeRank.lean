@@ -113,8 +113,8 @@ theorem strip (A B : K[X]) (R:K[X][X]) (y v:K) (k:ℕ) (reg:A.eval y≠0)
       exact (co.symm.pow_left).dvd_of_dvd_mul_left ((dvd_add_left d).mp higher)
   exact fun j=>all (k-j) j rfl
 
-#print axioms origin_order
-#print axioms strip
+
+
 
 /-- At a point off the graph its constant Taylor coefficient is a unit
 modulo the ordinate factor. Division preserves the entire order. -/
@@ -150,7 +150,7 @@ theorem strip_off (A B:K[X]) (R:K[X][X]) (y v:K) (k:ℕ) (miss:A.eval y*v≠B.ev
     rw [shifted,coeff_add,coeff_C_mul,coeff_C_mul,coeff_X_mul] at left
     exact co.symm.pow_left.dvd_of_dvd_mul_left ((dvd_add_right prev).mp left)
 
-#print axioms strip_off
+
 end
 end Research6966.PadeJetOrder
 
@@ -336,8 +336,8 @@ theorem forced_power {G:Row K} (gp:G.primitive) (ys:Finset K) (v:K→K)
   obtain ⟨R,eq,_⟩:=powers t le_rfl
   exact ⟨R,eq⟩
 
-#print axioms bezout_sheet_order
-#print axioms forced_power
+
+
 
 /-- Number charged by the physical quotient receipt, using a rounded-up
 division only when a positive number of graph factors is forced. -/
@@ -387,7 +387,7 @@ theorem forced_layers {G:Row K} (gp:G.primitive) (ys:Finset K) (v:K→K)
   · intro i hi ib ij
     exact layers_force (by unfold Row.graphDegree;omega) many hi ib ij
 
-#print axioms forced_layers
+
 end
 end Research6966.Pade
 
@@ -507,8 +507,8 @@ private theorem restriction_eq (A B:K[X]) {Q:Plane K} {j:ℕ} (hj:Q.natDegree<j)
   rw [TerminalProjection.cleared,Q.sum_over_range' (fun _=>by simp) j hj]
   rfl
 
-#print axioms box_dimension
-#print axioms mem_box
+
+
 
 private theorem restriction_zero (G:Row K) (gp:G.primitive) {P:Plane K} {j:ℕ}
     (cap:P.natDegree<j) (dv:G.polynomial∣P) : restriction G.a G.b j P=0 := by
@@ -744,7 +744,7 @@ theorem gain_bound {G:Row K} (gp:G.primitive) (ys:Finset K) (v:K→K)
     change finrank K T+gain a ys.card k (b-a) (j-1)≤_ at previous
     omega
 
-#print axioms gain_bound
+
 end
 end Research6966.PadeRank
 

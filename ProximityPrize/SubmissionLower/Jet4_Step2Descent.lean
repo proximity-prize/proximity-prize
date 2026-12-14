@@ -2207,9 +2207,9 @@ theorem single_curve_taylor_chart_bound_5D_alg {w Γ s} (hm : Messages6978 w Γ 
     (P : Ideal GeoJets5Alg) (hP : P.IsPrime)
     (hdim : (MvPolynomial.affineHilbertPolynomial P).natDegree ≤ 1)
     (hcov : ∀ γ ∈ Γ, jetPoint5Alg (K1_13.extend (s γ)) ∈ MvPolynomial.zeroLocus K1_13_6.GeoField P) :
-    (179652 - 133458) * Γ.card ≤
-      (262144 - 179652) * (2 * 133459 * f.totalDegree *
-        (MvPolynomial.affineDegree P).ceil.toNat) + (179652 - 133458) := by
+    (179623 - 133451) * Γ.card ≤
+      (262144 - 179623) * (2 * 133452 * f.totalDegree *
+        (MvPolynomial.affineDegree P).ceil.toNat) + (179623 - 133451) := by
   classical
   by_cases hf0 : f.totalDegree = 0
   · -- If `f.totalDegree = 0`, `separant5 f = 0`, contradicting `hreg` if `Γ` is nonempty!
@@ -2221,14 +2221,14 @@ theorem single_curve_taylor_chart_bound_5D_alg {w Γ s} (hm : Messages6978 w Γ 
       have hsep0 : separant5 f = 0 := MvPolynomial.pderiv_eq_zero_of_degreeOf_eq_zero hdeg4
       exact hreg γ hγ (by simp [hsep0, K1_13.atJet])
   have hf1 : 1 ≤ f.totalDegree := Nat.pos_of_ne_zero hf0
-  have hcap := section_capacity_6978 hm (2 * 133459 * f.totalDegree * (MvPolynomial.affineDegree P).ceil.toNat)
+  have hcap := section_capacity_6978 hm (2 * 133452 * f.totalDegree * (MvPolynomial.affineDegree P).ceil.toNat)
   apply hcap
   intro i ⟨γ₀, hγ₀, hmiss⟩
   let Γ_i := Γ.filter fun γ => (s γ).eval (K1.node i) = w i
   have hsub : Γ_i ⊆ Γ := Finset.filter_subset _ _
-  obtain ⟨D, hDdeg, hDiff⟩ := exists_value_cut_5 (L := 133459) (by decide) (by decide) f hf1 (K1.node i) (w i)
+  obtain ⟨D, hDdeg, hDiff⟩ := exists_value_cut_5 (L := 133452) (by decide) (by decide) f hf1 (K1.node i) (w i)
   let Q : GeoJets5Alg := toAlg5 D
-  have hQdeg : Q.totalDegree ≤ 2 * 133459 * f.totalDegree := by
+  have hQdeg : Q.totalDegree ≤ 2 * 133452 * f.totalDegree := by
     rw [totalDegree_toAlg5]; exact hDdeg
   have hQnotP : Q ∉ P := by
     intro hQP
@@ -2253,12 +2253,12 @@ theorem single_curve_taylor_chart_bound_5D_alg {w Γ s} (hm : Messages6978 w Γ 
       exact_mod_cast Int.toNat_of_nonneg h2
     linarith
   have hbound_q : (Γ_i.card : ℚ) ≤
-      ((2 * 133459 * f.totalDegree * (MvPolynomial.affineDegree P).ceil.toNat : ℕ) : ℚ) := by
+      ((2 * 133452 * f.totalDegree * (MvPolynomial.affineDegree P).ceil.toNat : ℕ) : ℚ) := by
     calc
       (Γ_i.card : ℚ) ≤ MvPolynomial.affineDegree P * (Q.totalDegree : ℚ) := hcard_q
-      _ ≤ ((MvPolynomial.affineDegree P).ceil.toNat : ℚ) * ((2 * 133459 * f.totalDegree : ℕ) : ℚ) :=
+      _ ≤ ((MvPolynomial.affineDegree P).ceil.toNat : ℚ) * ((2 * 133452 * f.totalDegree : ℕ) : ℚ) :=
           mul_le_mul hle_ceil (by exact_mod_cast hQdeg) (Nat.cast_nonneg _) (Nat.cast_nonneg _)
-      _ = ((2 * 133459 * f.totalDegree * (MvPolynomial.affineDegree P).ceil.toNat : ℕ) : ℚ) := by
+      _ = ((2 * 133452 * f.totalDegree * (MvPolynomial.affineDegree P).ceil.toNat : ℕ) : ℚ) := by
           push_cast; ring
   exact_mod_cast hbound_q
 
@@ -2268,9 +2268,9 @@ theorem curve_taylor_chart_bound_5D_alg {w Γ s} (hm : Messages6978 w Γ s)
     (C : Finset (Ideal GeoJets5Alg))
     (hC : ∀ P ∈ C, P.IsPrime ∧ (MvPolynomial.affineHilbertPolynomial P).natDegree ≤ 1)
     (hcov : ∀ γ ∈ Γ, ∃ P ∈ C, jetPoint5Alg (K1_13.extend (s γ)) ∈ MvPolynomial.zeroLocus K1_13_6.GeoField P) :
-    (179652 - 133458) * Γ.card ≤
-      (262144 - 179652) * (2 * 133459 * f.totalDegree *
-        (∑ P ∈ C, (MvPolynomial.affineDegree P).ceil.toNat)) + (179652 - 133458) * C.card := by
+    (179623 - 133451) * Γ.card ≤
+      (262144 - 179623) * (2 * 133452 * f.totalDegree *
+        (∑ P ∈ C, (MvPolynomial.affineDegree P).ceil.toNat)) + (179623 - 133451) * C.card := by
   classical
   let part (P : Ideal GeoJets5Alg) :=
     Γ.filter fun γ => jetPoint5Alg (K1_13.extend (s γ)) ∈ MvPolynomial.zeroLocus K1_13_6.GeoField P
@@ -2279,21 +2279,21 @@ theorem curve_taylor_chart_bound_5D_alg {w Γ s} (hm : Messages6978 w Γ s)
     obtain ⟨P, hPC, hγP⟩ := hcov γ hγ
     exact Finset.mem_biUnion.mpr ⟨P, hPC, Finset.mem_filter.mpr ⟨hγ, hγP⟩⟩
   calc
-    (179652 - 133458) * Γ.card
-      ≤ (179652 - 133458) * ∑ P ∈ C, (part P).card :=
+    (179623 - 133451) * Γ.card
+      ≤ (179623 - 133451) * ∑ P ∈ C, (part P).card :=
         Nat.mul_le_mul_left _ ((Finset.card_le_card hcover).trans Finset.card_biUnion_le)
-    _ = ∑ P ∈ C, (179652 - 133458) * (part P).card := Finset.mul_sum _ _ _
-    _ ≤ ∑ P ∈ C, ((262144 - 179652) *
-          (2 * 133459 * f.totalDegree * (MvPolynomial.affineDegree P).ceil.toNat) +
-          (179652 - 133458)) := by
+    _ = ∑ P ∈ C, (179623 - 133451) * (part P).card := Finset.mul_sum _ _ _
+    _ ≤ ∑ P ∈ C, ((262144 - 179623) *
+          (2 * 133452 * f.totalDegree * (MvPolynomial.affineDegree P).ceil.toNat) +
+          (179623 - 133451)) := by
         refine Finset.sum_le_sum fun P hP => ?_
         have hsub : part P ⊆ Γ := Finset.filter_subset _ _
         exact single_curve_taylor_chart_bound_5D_alg (hm.mono hsub) f
           (fun γ hγ => hon γ (hsub hγ)) (fun γ hγ => hreg γ (hsub hγ))
           P (hC P hP).1 (hC P hP).2 (fun γ hγ => (Finset.mem_filter.mp hγ).2)
-    _ = (262144 - 179652) * (2 * 133459 * f.totalDegree *
+    _ = (262144 - 179623) * (2 * 133452 * f.totalDegree *
           ∑ P ∈ C, (MvPolynomial.affineDegree P).ceil.toNat) +
-        (179652 - 133458) * C.card := by
+        (179623 - 133451) * C.card := by
         rw [Finset.sum_add_distrib, Finset.sum_const, smul_eq_mul, mul_comm C.card,
           ← Finset.mul_sum, ← Finset.mul_sum]
 
@@ -2311,48 +2311,48 @@ open K1 K1_13 K1_13_6
 open Koala6978.Jet4 Koala6978.Jet4.AlgGeo
 open scoped BigOperators Pointwise
 
-/-- For any 1D prime `P ⊂ GeoJets5Alg` (`natDegree = 1`), `affineDegree P` is a positive integer
-    and `(affineDegree P).ceil.toNat = affineDegree P`. -/
-theorem affineDegree_curve_nat_ge_one {P : Ideal GeoJets5Alg} (hP : P.IsPrime)
-    (hdim : (MvPolynomial.affineHilbertPolynomial P).natDegree = 1) :
-    ∃ d : ℕ, 1 ≤ d ∧ MvPolynomial.affineDegree P = (d : ℚ) ∧
-      (MvPolynomial.affineDegree P).ceil.toNat = d := by
-  let H := MvPolynomial.affineHilbertPolynomial P
-  have hdeg1 : H.natDegree = 1 := hdim
-  obtain ⟨N₀, h₀⟩ := MvPolynomial.exists_eval_affineHilbertPolynomial P
-  have hN : H.eval (N₀ : ℚ) = (MvPolynomial.affineHilbertFunction P N₀ : ℚ) := h₀ N₀ le_rfl
-  have hN1 : H.eval ((N₀ + 1 : ℕ) : ℚ) = (MvPolynomial.affineHilbertFunction P (N₀ + 1) : ℚ) :=
-    h₀ (N₀ + 1) (Nat.le_succ N₀)
-  have hlin (x : ℚ) : H.eval x = H.coeff 1 * x + H.coeff 0 := by
-    rw [Polynomial.eval_eq_sum_range' (n := 2) (by omega)]
-    simp [Finset.sum_range_succ]; ring
-  have hdiff : H.coeff 1 =
-      (MvPolynomial.affineHilbertFunction P (N₀ + 1) : ℚ) -
-      (MvPolynomial.affineHilbertFunction P N₀ : ℚ) := by
-    have e1 := hlin (N₀ : ℚ)
-    have e2 := hlin ((N₀ + 1 : ℕ) : ℚ)
-    rw [hN] at e1; rw [hN1] at e2; push_cast at e2; linarith
-  have hpos : 0 < H.coeff 1 := by
-    have := MvPolynomial.leadingCoeff_affineHilbertPolynomial_pos hP.ne_top
-    simpa [H, Polynomial.leadingCoeff, hdeg1] using this
-  have hlt : MvPolynomial.affineHilbertFunction P N₀ < MvPolynomial.affineHilbertFunction P (N₀ + 1) := by
-    by_contra hge
-    have : (MvPolynomial.affineHilbertFunction P (N₀ + 1) : ℚ) ≤
-        (MvPolynomial.affineHilbertFunction P N₀ : ℚ) := by exact_mod_cast le_of_not_gt hge
-    linarith
-  let d := MvPolynomial.affineHilbertFunction P (N₀ + 1) - MvPolynomial.affineHilbertFunction P N₀
-  have hd1 : 1 ≤ d := by omega
-  have hc1 : H.coeff 1 = (d : ℚ) := by
-    rw [hdiff, Nat.cast_sub hlt.le]
-  have had : MvPolynomial.affineDegree P = (d : ℚ) := by
-    rw [MvPolynomial.affineDegree, hdeg1, Polynomial.leadingCoeff, hdeg1, hc1]
-    simp
-  refine ⟨d, hd1, had, ?_⟩
-  rw [had]
-  have hceil : ((d : ℚ)).ceil = (d : ℤ) := by
-    have : (d : ℚ) = ((d : ℤ) : ℚ) := by norm_cast
-    rw [this]; exact Rat.ceil_intCast (d : ℤ)
-  rw [hceil]; exact Int.toNat_natCast d
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /-- **Unmixedness of a 3-element regular sequence at a height-4 prime `C` in `GeoJets5Alg`:**
     Every associated prime `P` of `R / (a, b, c)` in `R = Localization.AtPrime C` has `P.height ≤ 3`. -/
@@ -2476,678 +2476,678 @@ theorem localize_filterMinimalPrimes_eq {I : Ideal GeoJets5Alg}
     exact hzero
   exact (P.primeCompl.mul_mem hcP t.2) hct_mem
 
-/-- Exact localization equality `(I₃)_C = (F, Q₁, Q₂, Q₃)_C` at any height-4 prime `C ∈ I₃.minimalPrimes`
-    avoiding all bad 3-folds `V ∉ V_good` and bad surfaces `S ∉ S_good`. -/
-theorem localize_I3_eq_span_four {F : GeoJets5Alg} (hFirr : Irreducible F)
-    {Q₁ Q₂ Q₃ : GeoJets5Alg} (hQ₁ : Q₁ ∉ Ideal.span ({F} : Set GeoJets5Alg))
-    (V_good : Finset (Ideal GeoJets5Alg))
-    (_hVsub : ∀ V ∈ V_good, V ∈ (Ideal.span ({F} : Set GeoJets5Alg) ⊔ Ideal.span {Q₁}).minimalPrimes)
-    (hQ₂ : ∀ V ∈ V_good, Q₂ ∉ V)
-    (S_good : Finset (Ideal GeoJets5Alg))
-    (_hSsub : ∀ S ∈ S_good,
-      S ∈ (filterMinimalPrimes (Ideal.span ({F} : Set GeoJets5Alg) ⊔ Ideal.span {Q₁}) V_good ⊔
-        Ideal.span {Q₂}).minimalPrimes)
-    (_hQ₃ : ∀ S ∈ S_good, Q₃ ∉ S)
-    {C : Ideal GeoJets5Alg} (hC : C.IsPrime) (hCht : C.height = 4)
-    (_hCmin : C ∈ (filterMinimalPrimes
-      (filterMinimalPrimes (Ideal.span ({F} : Set GeoJets5Alg) ⊔ Ideal.span {Q₁}) V_good ⊔
-        Ideal.span {Q₂}) S_good ⊔ Ideal.span {Q₃}).minimalPrimes)
-    (hC_V : ∀ V ∈ (Ideal.span ({F} : Set GeoJets5Alg) ⊔ Ideal.span {Q₁}).minimalPrimes, V ≤ C → V ∈ V_good)
-    (hC_S : ∀ S ∈ (filterMinimalPrimes (Ideal.span ({F} : Set GeoJets5Alg) ⊔ Ideal.span {Q₁}) V_good ⊔
-      Ideal.span {Q₂}).minimalPrimes, S ≤ C → S ∈ S_good) :
-    let I₁ := Ideal.span ({F} : Set GeoJets5Alg) ⊔ Ideal.span {Q₁}
-    let J₁ := filterMinimalPrimes I₁ V_good
-    let I₂ := J₁ ⊔ Ideal.span {Q₂}
-    let J₂ := filterMinimalPrimes I₂ S_good
-    let I₃ := J₂ ⊔ Ideal.span {Q₃}
-    I₃.map (algebraMap GeoJets5Alg (Localization.AtPrime C)) =
-      (Ideal.span (Set.range ![F, Q₁, Q₂, Q₃])).map (algebraMap GeoJets5Alg (Localization.AtPrime C)) := by
-  intro I₁ J₁ I₂ J₂ I₃
-  let R := Localization.AtPrime C
-  let φ := algebraMap GeoJets5Alg R
-  have hFprime : Prime F := UniqueFactorizationMonoid.irreducible_iff_prime.mp hFirr
-  have hFspan_prime : (Ideal.span ({F} : Set GeoJets5Alg)).IsPrime :=
-    (Ideal.span_singleton_prime hFirr.ne_zero).mpr hFprime
-  -- Step 1: `(φ F, φ Q₁)` is a regular sequence in `R`, so `(I₁)_C` is unmixed of height 2, hence `(J₁)_C = (I₁)_C`!
-  have hI₁_eq : I₁.map φ = span ({φ F, φ Q₁} : Set R) := by
-    rw [Ideal.map_sup, Ideal.map_span, Ideal.map_span, Set.image_singleton, Set.image_singleton,
-      ← Ideal.span_union, Set.singleton_union]
-  have hφF_reg : IsSMulRegular R (φ F) :=
-    (IsLeftCancelMulZero.mul_left_cancel_of_ne_zero (by
-      intro h0
-      exact hFirr.ne_zero (IsLocalization.injective (M := C.primeCompl) R (fun _ hs =>
-        mem_nonZeroDivisors_of_ne_zero fun h => hs (h ▸ C.zero_mem)) (h0.trans (map_zero φ).symm)))).isSMulRegular
-  have hφQ₁_reg : IsSMulRegular (QuotSMulTop (φ F) R) (φ Q₁) := by
-    have hpF : (φ F • (⊤ : Submodule R R) : Submodule R R) = span ({φ F} : Set R) := by
-      rw [← Submodule.ideal_span_singleton_smul, Ideal.smul_eq_mul, Ideal.mul_top]
-    apply ((Submodule.quotEquivOfEq _ _ hpF).isSMulRegular_congr (φ Q₁)).mpr
-    rw [isSMulRegular_quotient_iff_mem_of_smul_mem]
-    intro y hy
-    obtain ⟨⟨u, s⟩, hus⟩ := IsLocalization.surj C.primeCompl y
-    dsimp only at hus
-    change y * φ s.1 = φ u at hus
-    obtain ⟨w, hw⟩ := Ideal.mem_span_singleton.mp hy
-    obtain ⟨⟨v, t⟩, hvt⟩ := IsLocalization.surj C.primeCompl w
-    dsimp only at hvt
-    change w * φ t.1 = φ v at hvt
-    have hmul : φ (Q₁ * u * t.1) = φ (F * v * s.1) := by
-      rw [map_mul, map_mul, map_mul, map_mul, ← hus, ← hvt]
-      calc φ Q₁ * (y * φ s.1) * φ t.1 = (φ Q₁ • y) * φ s.1 * φ t.1 := by rw [smul_eq_mul]; ring
-        _ = (φ F * w) * φ s.1 * φ t.1 := by rw [hw]
-        _ = φ F * (w * φ t.1) * φ s.1 := by ring
-    obtain ⟨⟨c, hc⟩, hceq⟩ := IsLocalization.exists_of_eq (M := C.primeCompl) hmul
-    have hF_dvd : Q₁ * (c * u * t.1) ∈ Ideal.span ({F} : Set GeoJets5Alg) :=
-      Ideal.mem_span_singleton.mpr ⟨c * v * s.1, by linear_combination hceq⟩
-    have hmemF := (hFspan_prime.mem_or_mem hF_dvd).resolve_left hQ₁
-    obtain ⟨q, hq⟩ := Ideal.mem_span_singleton.mp hmemF
-    have hunit_all := (IsLocalization.map_units R (⟨c, hc⟩ : C.primeCompl)).mul
-      ((IsLocalization.map_units R s).mul (IsLocalization.map_units R t))
-    refine Ideal.mem_span_singleton.mpr ⟨φ q * ↑hunit_all.unit⁻¹, ?_⟩
-    have heq2 : φ c * (y * φ s.1) * φ t.1 = φ F * φ q := by
-      rw [hus, ← map_mul, ← map_mul, ← map_mul]; exact congrArg φ hq
-    apply hunit_all.mul_right_cancel
-    calc y * (φ c * (φ s.1 * φ t.1)) = φ c * (y * φ s.1) * φ t.1 := by ring
-      _ = φ F * φ q := heq2
-      _ = φ F * (φ q * ↑hunit_all.unit⁻¹) * (φ c * (φ s.1 * φ t.1)) := by
-          rw [mul_assoc, mul_assoc, hunit_all.val_inv_mul, mul_one]
-  have hI₁_ht_ge2 : ∀ P_loc : Ideal R, P_loc.IsPrime → I₁.map φ ≤ P_loc → 2 ≤ P_loc.height := by
-    intro P_loc hPp hle
-    let V := P_loc.comap φ
-    have hVprime : V.IsPrime := hPp.comap φ
-    have hVleC : V ≤ C := fun g hg => by
-      by_contra hgC
-      exact hPp.ne_top (Ideal.eq_top_of_isUnit_mem P_loc hg
-        (IsLocalization.map_units R (⟨g, hgC⟩ : C.primeCompl)))
-    have hI₁V : I₁ ≤ V := Ideal.le_comap_map.trans (Ideal.comap_mono hle)
-    have hF_lt_V : Ideal.span ({F} : Set GeoJets5Alg) < V :=
-      lt_of_le_of_ne (le_sup_left.trans hI₁V) fun heq =>
-        hQ₁ (heq ▸ hI₁V (Ideal.mem_sup_right (Ideal.subset_span (Set.mem_singleton Q₁))))
-    have hbot_lt_F : (⊥ : Ideal GeoJets5Alg) < Ideal.span ({F} : Set GeoJets5Alg) :=
-      bot_lt_iff_ne_bot.mpr fun h => hFirr.ne_zero (Ideal.mem_bot.mp (h ▸ Ideal.subset_span (Set.mem_singleton F)))
-    have h1 : (1 : ℕ∞) ≤ (Ideal.span ({F} : Set GeoJets5Alg)).height := by
-      simpa [Ideal.height_bot] using Ideal.height_add_one_le_of_lt_of_isPrime hbot_lt_F
-    have h2 : (2 : ℕ∞) ≤ V.height :=
-      (add_le_add_left h1 1).trans (Ideal.height_add_one_le_of_lt_of_isPrime hF_lt_V)
-    have hVP : V.height = P_loc.height := by
-      rw [← map_comap_loc C.primeCompl R P_loc]
-      exact (IsLocalization.height_map_of_disjoint C.primeCompl V
-        (Set.disjoint_left.mpr fun s hs hsV => hs (hVleC hsV))).symm
-    exact hVP ▸ h2
-  have hJ₁_loc : J₁.map φ = I₁.map φ := by
-    refine localize_filterMinimalPrimes_eq hC_V fun P_loc hPass => ?_
-    have hPprime : P_loc.IsPrime := hPass.1
-    have hPass' : P_loc ∈ associatedPrimes R (R ⧸ span ({φ F, φ Q₁} : Set R)) := by
-      rwa [← hI₁_eq]
-    have hht2 : P_loc.height ≤ 2 := unmixed_pair_atPrime hC hCht hφF_reg hφQ₁_reg hPass'
-    obtain ⟨_, x0, hx0⟩ := isAssociatedPrime_iff.mp hPass
-    have hI₁_le : I₁.map φ ≤ P_loc := by
-      intro z hz; rw [hx0, Submodule.mem_colon_singleton]
-      obtain ⟨u, rfl⟩ := Ideal.Quotient.mk_surjective x0
-      change Ideal.Quotient.mk (I₁.map φ) (z * u) = 0
-      exact Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mul_mem_right u _ hz)
-    refine ⟨⟨hPprime, hI₁_le⟩, fun Q hQ hQP => ?_⟩
-    have : Q.IsPrime := hQ.1
-    exact (Ideal.eq_of_le_of_height_le Q hQP (hht2.trans (hI₁_ht_ge2 Q hQ.1 hQ.2))).symm.le
-  -- Step 2: `(I₂)_C = (F, Q₁, Q₂)_C`, and `φ Q₂` is regular on `R / (φ F, φ Q₁)`!
-  have hI₂_eq : I₂.map φ = span ({φ F, φ Q₁, φ Q₂} : Set R) := by
-    change (J₁ ⊔ Ideal.span {Q₂}).map φ = _
-    rw [Ideal.map_sup, hJ₁_loc, hI₁_eq, Ideal.map_span, Set.image_singleton, ← Ideal.span_union]
-    congr 1; ext z
-    simp only [Set.mem_union, Set.mem_insert_iff, Set.mem_singleton_iff]
-    tauto
-  have hφQ₂_quot : IsSMulRegular (R ⧸ span ({φ F, φ Q₁} : Set R)) (φ Q₂) := by
-    by_contra hnot
-    have hmem_un : φ Q₂ ∈ ⋃ P_loc ∈ associatedPrimes R (R ⧸ span ({φ F, φ Q₁} : Set R)), (P_loc : Set R) := by
-      rw [biUnion_associatedPrimes_eq_compl_regular R (R ⧸ span ({φ F, φ Q₁} : Set R))]; exact hnot
-    simp only [Set.mem_iUnion, SetLike.mem_coe] at hmem_un
-    obtain ⟨P_loc, hPass', hQ₂P⟩ := hmem_un
-    have hPass : P_loc ∈ associatedPrimes R (R ⧸ I₁.map φ) := by rwa [hI₁_eq]
-    have hPprime : P_loc.IsPrime := hPass.1
-    have hht2 : P_loc.height ≤ 2 := unmixed_pair_atPrime hC hCht hφF_reg hφQ₁_reg hPass'
-    obtain ⟨_, x0, hx0⟩ := isAssociatedPrime_iff.mp hPass
-    have hI₁_le : I₁.map φ ≤ P_loc := by
-      intro z hz; rw [hx0, Submodule.mem_colon_singleton]
-      obtain ⟨u, rfl⟩ := Ideal.Quotient.mk_surjective x0
-      change Ideal.Quotient.mk (I₁.map φ) (z * u) = 0
-      exact Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mul_mem_right u _ hz)
-    have hPmin : P_loc ∈ (I₁.map φ).minimalPrimes :=
-      ⟨⟨hPprime, hI₁_le⟩, fun Q hQ hQP => by
-        have : Q.IsPrime := hQ.1
-        exact (Ideal.eq_of_le_of_height_le Q hQP (hht2.trans (hI₁_ht_ge2 Q hQ.1 hQ.2))).symm.le⟩
-    let V := P_loc.comap φ
-    have hVprime : V.IsPrime := hPprime.comap φ
-    have hVleC : V ≤ C := fun g hg => by
-      by_contra hgC
-      exact hPprime.ne_top (Ideal.eq_top_of_isUnit_mem P_loc hg
-        (IsLocalization.map_units R (⟨g, hgC⟩ : C.primeCompl)))
-    have hVmin : V ∈ I₁.minimalPrimes := by
-      refine ⟨⟨hVprime, Ideal.le_comap_map.trans (Ideal.comap_mono hI₁_le)⟩, fun W hW hWV => ?_⟩
-      have hWleC : W ≤ C := hWV.trans hVleC
-      have hWmap_p : (W.map φ).IsPrime := IsLocalization.isPrime_of_isPrime_disjoint C.primeCompl R W hW.1
-        (Set.disjoint_left.mpr fun s hs hsW => hs (hWleC hsW))
-      have hWmap_le : W.map φ ≤ P_loc := by
-        rw [← map_comap_loc C.primeCompl R P_loc]; exact Ideal.map_mono hWV
-      have hPleW : P_loc ≤ W.map φ := hPmin.2 ⟨hWmap_p, Ideal.map_mono hW.2⟩ hWmap_le
-      have hWcom : (W.map φ).comap φ = W := comap_map_of_isPrime_disjoint_loc C.primeCompl R hW.1
-        (Set.disjoint_left.mpr fun s hs hsW => hs (hWleC hsW))
-      exact hWcom ▸ Ideal.comap_mono hPleW
-    exact hQ₂ V (hC_V V hVmin hVleC) hQ₂P
-  have e2 : (R ⧸ span ({φ F, φ Q₁} : Set R)) ≃ₗ[R] QuotSMulTop (φ Q₁) (QuotSMulTop (φ F) R) := by
-    have hfirst : (Ideal.ofList [φ F, φ Q₁] • (⊤ : Submodule R R)) = span ({φ F, φ Q₁} : Set R) := by
-      rw [Ideal.smul_eq_mul, Ideal.mul_top, Ideal.ofList_cons, Ideal.ofList_singleton, Ideal.span_insert]
-    have hsecond : (Ideal.ofList [φ Q₁] • (⊤ : Submodule R (QuotSMulTop (φ F) R))) = φ Q₁ • ⊤ := by
-      rw [Ideal.ofList_singleton, Submodule.ideal_span_singleton_smul]
-    have e' := Submodule.quotOfListConsSMulTopEquivQuotSMulTopInner R (φ F) [φ Q₁]
-    rwa [hfirst, hsecond] at e'
-  have hφQ₂_reg : IsSMulRegular (QuotSMulTop (φ Q₁) (QuotSMulTop (φ F) R)) (φ Q₂) :=
-    (e2.isSMulRegular_congr (φ Q₂)).mp hφQ₂_quot
-  -- Step 3: Every prime containing `(I₂)_C` has height `≥ 3`, so by `unmixed_triple_atPrime`, `(I₂)_C` is unmixed, hence `(J₂)_C = (I₂)_C`!
-  have hI₂_ht_ge3 : ∀ P_loc : Ideal R, P_loc.IsPrime → I₂.map φ ≤ P_loc → 3 ≤ P_loc.height := by
-    intro P_loc hPp hle
-    have hI₁_le : I₁.map φ ≤ P_loc := (hJ₁_loc ▸ Ideal.map_mono (le_sup_left : J₁ ≤ I₂)).trans hle
-    obtain ⟨V_loc, hVmin, hVleP⟩ := Ideal.exists_minimalPrimes_le hI₁_le
-    have hVprime : V_loc.IsPrime := hVmin.1.1
-    let V := V_loc.comap φ
-    have hV_prime : V.IsPrime := hVprime.comap φ
-    have hVleC : V ≤ C := fun g hg => by
-      by_contra hgC
-      exact hVprime.ne_top (Ideal.eq_top_of_isUnit_mem V_loc hg
-        (IsLocalization.map_units R (⟨g, hgC⟩ : C.primeCompl)))
-    have hVmin_g : V ∈ I₁.minimalPrimes := by
-      refine ⟨⟨hV_prime, Ideal.le_comap_map.trans (Ideal.comap_mono hVmin.1.2)⟩, fun W hW hWV => ?_⟩
-      have hWleC : W ≤ C := hWV.trans hVleC
-      have hWmap_p : (W.map φ).IsPrime := IsLocalization.isPrime_of_isPrime_disjoint C.primeCompl R W hW.1
-        (Set.disjoint_left.mpr fun s hs hsW => hs (hWleC hsW))
-      have hWmap_le : W.map φ ≤ V_loc := by
-        rw [← map_comap_loc C.primeCompl R V_loc]; exact Ideal.map_mono hWV
-      have hVleW : V_loc ≤ W.map φ := hVmin.2 ⟨hWmap_p, Ideal.map_mono hW.2⟩ hWmap_le
-      have hWcom : (W.map φ).comap φ = W := comap_map_of_isPrime_disjoint_loc C.primeCompl R hW.1
-        (Set.disjoint_left.mpr fun s hs hsW => hs (hWleC hsW))
-      exact hWcom ▸ Ideal.comap_mono hVleW
-    have hVltP : V_loc < P_loc := lt_of_le_of_ne hVleP fun heq =>
-      hQ₂ V (hC_V V hVmin_g hVleC) (by
-        change φ Q₂ ∈ V_loc
-        rw [heq]
-        exact hle (Ideal.mem_map_of_mem φ (Ideal.mem_sup_right (Ideal.subset_span (Set.mem_singleton Q₂)))))
-    have hVht : 2 ≤ V_loc.height := hI₁_ht_ge2 V_loc hVprime hVmin.1.2
-    exact (add_le_add_left hVht 1).trans (Ideal.height_add_one_le_of_lt_of_isPrime hVltP)
-  have hJ₂_loc : J₂.map φ = I₂.map φ := by
-    refine localize_filterMinimalPrimes_eq hC_S fun P_loc hPass => ?_
-    have hPprime : P_loc.IsPrime := hPass.1
-    have hPass' : P_loc ∈ associatedPrimes R (R ⧸ span ({φ F, φ Q₁, φ Q₂} : Set R)) := by
-      rwa [← hI₂_eq]
-    have hht3 : P_loc.height ≤ 3 := unmixed_triple_atPrime hC hCht hφF_reg hφQ₁_reg hφQ₂_reg hPass'
-    obtain ⟨_, x0, hx0⟩ := isAssociatedPrime_iff.mp hPass
-    have hI₂_le : I₂.map φ ≤ P_loc := by
-      intro z hz; rw [hx0, Submodule.mem_colon_singleton]
-      obtain ⟨u, rfl⟩ := Ideal.Quotient.mk_surjective x0
-      change Ideal.Quotient.mk (I₂.map φ) (z * u) = 0
-      exact Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mul_mem_right u _ hz)
-    refine ⟨⟨hPprime, hI₂_le⟩, fun Q hQ hQP => ?_⟩
-    have : Q.IsPrime := hQ.1
-    exact (Ideal.eq_of_le_of_height_le Q hQP (hht3.trans (hI₂_ht_ge3 Q hQ.1 hQ.2))).symm.le
-  -- Step 4: `(I₃)_C = (J₂ ⊔ (Q₃))_C = (F, Q₁, Q₂, Q₃)_C`!
-  change (J₂ ⊔ Ideal.span {Q₃}).map φ = _
-  rw [Ideal.map_sup, hJ₂_loc, hI₂_eq, Ideal.map_span, Ideal.map_span, Set.image_singleton,
-    ← Ideal.span_union]
-  congr 1
-  ext z
-  constructor
-  · rintro ((rfl | rfl | rfl) | rfl)
-    · exact ⟨F, ⟨0, rfl⟩, rfl⟩
-    · exact ⟨Q₁, ⟨1, rfl⟩, rfl⟩
-    · exact ⟨Q₂, ⟨2, rfl⟩, rfl⟩
-    · exact ⟨Q₃, ⟨3, rfl⟩, rfl⟩
-  · rintro ⟨w, ⟨i, rfl⟩, rfl⟩
-    fin_cases i <;> simp [φ, R]
 
-/-- **Master Complete-Intersection 4-Cut Bound (`Jet4` Step 1 + Step 2 + Step 3 combined):**
-    Given a regular anchor factor `F ∣ row5ToAlg f`, three proper cuts `Q₁, Q₂, Q₃` with vanishing
-    orders `L₁, L₂, L₃ ≥ 1` on `Γ`, and filtered good 3-folds `V_good` and good surfaces `S_good`
-    such that every `γ ∈ Γ` avoids all bad 3-folds `V ∉ V_good` and all bad surfaces `S ∉ S_good`,
-    bounds `Γ.card` cleanly as `Set A` (0D Hasse cuts) `+ Set B` (1D Taylor chart with `L₁*L₂*L₃`
-    multiplicity deflation via `local_length_4_5D`)! -/
-theorem complete_intersection_4_bound
-    {w : K1.I → K1.K} {Γ : Finset K1.K} {s : K1.K → Polynomial K1.K}
-    (hm : Messages6978 w Γ s)
-    (f : Row5) (F : GeoJets5Alg) (hFirr : Irreducible F)
-    (hon_f : ∀ γ ∈ Γ, K1_13.atJet f (K1_13.extend (s γ)) = 0)
-    (hreg_f : ∀ γ ∈ Γ, RegularAt5 f (K1_13.extend (s γ)))
-    (hon_F : ∀ γ ∈ Γ, evalAlg5 (K1_13.extend (s γ)) F = 0)
-    (Q₁ Q₂ Q₃ : GeoJets5Alg) (hQ₁ : Q₁ ∉ Ideal.span ({F} : Set GeoJets5Alg))
-    (L₁ L₂ L₃ : ℕ) (hL₁ : 1 ≤ L₁) (hL₂ : 1 ≤ L₂) (hL₃ : 1 ≤ L₃)
-    (hord₁ : ∀ γ ∈ Γ, OrderAtAlg5 Q₁ (K1_13.extend (s γ)) L₁)
-    (hord₂ : ∀ γ ∈ Γ, OrderAtAlg5 Q₂ (K1_13.extend (s γ)) L₂)
-    (hord₃ : ∀ γ ∈ Γ, OrderAtAlg5 Q₃ (K1_13.extend (s γ)) L₃)
-    (V_good : Finset (Ideal GeoJets5Alg))
-    (hVsub : ∀ V ∈ V_good, V ∈ (Ideal.span ({F} : Set GeoJets5Alg) ⊔ Ideal.span {Q₁}).minimalPrimes)
-    (hQ₂ : ∀ V ∈ V_good, Q₂ ∉ V)
-    (S_good : Finset (Ideal GeoJets5Alg))
-    (hSsub : ∀ S ∈ S_good,
-      S ∈ (filterMinimalPrimes (Ideal.span ({F} : Set GeoJets5Alg) ⊔ Ideal.span {Q₁}) V_good ⊔
-        Ideal.span {Q₂}).minimalPrimes)
-    (hQ₃ : ∀ S ∈ S_good, Q₃ ∉ S)
-    (havoidV : ∀ γ ∈ Γ, ∀ V ∈ (Ideal.span ({F} : Set GeoJets5Alg) ⊔ Ideal.span {Q₁}).minimalPrimes,
-      V ∉ V_good → jetPoint5Alg (K1_13.extend (s γ)) ∉ MvPolynomial.zeroLocus K1_13_6.GeoField V)
-    (havoidS : ∀ γ ∈ Γ,
-      ∀ S ∈ (filterMinimalPrimes (Ideal.span ({F} : Set GeoJets5Alg) ⊔ Ideal.span {Q₁}) V_good ⊔
-        Ideal.span {Q₂}).minimalPrimes,
-      S ∉ S_good → jetPoint5Alg (K1_13.extend (s γ)) ∉ MvPolynomial.zeroLocus K1_13_6.GeoField S) :
-    let B := F.totalDegree * Q₁.totalDegree * Q₂.totalDegree * Q₃.totalDegree
-    let Mmax := max Q₁.totalDegree (max Q₂.totalDegree Q₃.totalDegree)
-    let D_B := B / (L₁ * L₂ * L₃)
-    Γ.card ≤ B * Mmax + (82492 * (2 * 133459 * f.totalDegree * D_B) + 46194 * D_B) / 46194 := by
-  classical
-  intro B Mmax D_B
-  let I₁ := Ideal.span ({F} : Set GeoJets5Alg) ⊔ Ideal.span {Q₁}
-  let J₁ := filterMinimalPrimes I₁ V_good
-  let I₂ := J₁ ⊔ Ideal.span {Q₂}
-  let J₂ := filterMinimalPrimes I₂ S_good
-  let I₃ := J₂ ⊔ Ideal.span {Q₃}
-  have hbez := bezout_4cut_filtered hFirr hQ₁ V_good hQ₂ S_good hQ₃
-  -- Every `γ ∈ Γ` lies on some minimal prime `C ∈ I₃.minimalPrimesFinset`!
-  have hord_eval {Q : GeoJets5Alg} {S : Polynomial K1_13.Geom} {L : ℕ}
-      (hord : OrderAtAlg5 Q S L) (α : Fin 5 →₀ ℕ) (hα : multiOrder α < L) :
-      evalAlg5 S (hasseDeriv α Q) = 0 := by
-    have h0 : (0 : Fin 5 →₀ ℕ) ∉ (shiftPoly (jetPoint5Alg S) (hasseDeriv α Q)).support := by
-      intro hm
-      rw [shiftPoly_hasseDeriv] at hm
-      have hma := mem_support_hasseDeriv hm
-      have hle := hord (0 + α) hma
-      rw [zero_add] at hle
-      omega
-    have hc0 : (shiftPoly (jetPoint5Alg S) (hasseDeriv α Q)).coeff 0 = 0 :=
-      MvPolynomial.notMem_support_iff.mp h0
-    have heval : evalAlg5 S (hasseDeriv α Q) = (shiftPoly (jetPoint5Alg S) (hasseDeriv α Q)).coeff 0 := by
-      rw [← MvPolynomial.constantCoeff_eq, ← MvPolynomial.eval_zero]
-      have hc : (MvPolynomial.eval (0 : Fin 5 → K1_13_6.GeoField)).comp
-          (shiftPoly (jetPoint5Alg S)).toRingHom = evalAlg5 S := by
-        apply MvPolynomial.ringHom_ext
-        · intro c; simp [shiftPoly, evalAlg5]
-        · intro i; simp [shiftPoly, evalAlg5]
-      exact (RingHom.congr_fun hc (hasseDeriv α Q)).symm
-    exact heval.trans hc0
-  have hγ_on_I₃ (γ : K1.K) (hγ : γ ∈ Γ) :
-      jetPoint5Alg (K1_13.extend (s γ)) ∈ MvPolynomial.zeroLocus K1_13_6.GeoField I₃ := by
-    let M_γ := RingHom.ker (evalAlg5 (K1_13.extend (s γ)))
-    have hMprime : M_γ.IsPrime := RingHom.ker_isPrime _
-    have hQ₁0 : evalAlg5 (K1_13.extend (s γ)) Q₁ = 0 := by
-      simpa [hasseDeriv_zero] using hord_eval (hord₁ γ hγ) 0 (by simp [multiOrder_zero]; omega)
-    have hQ₂0 : evalAlg5 (K1_13.extend (s γ)) Q₂ = 0 := by
-      simpa [hasseDeriv_zero] using hord_eval (hord₂ γ hγ) 0 (by simp [multiOrder_zero]; omega)
-    have hQ₃0 : evalAlg5 (K1_13.extend (s γ)) Q₃ = 0 := by
-      simpa [hasseDeriv_zero] using hord_eval (hord₃ γ hγ) 0 (by simp [multiOrder_zero]; omega)
-    have hI₁M : I₁ ≤ M_γ := sup_le
-      ((Ideal.span_singleton_le_iff_mem _).mpr (hon_F γ hγ))
-      ((Ideal.span_singleton_le_iff_mem _).mpr hQ₁0)
-    obtain ⟨V, hVmin, hVM⟩ := Ideal.exists_minimalPrimes_le hI₁M
-    have : V.IsPrime := hVmin.1.1
-    have hVgood : V ∈ V_good := by
-      by_contra hnot
-      exact havoidV γ hγ V hVmin hnot (fun g hg => hVM hg)
-    have hJ₁M : J₁ ≤ M_γ := by
-      intro g hg
-      have hgV : g ∈ (I₁.map (algebraMap GeoJets5Alg (Localization.AtPrime V))).comap
-          (algebraMap GeoJets5Alg (Localization.AtPrime V)) := by
-        simp only [J₁, filterMinimalPrimes, Ideal.mem_iInf] at hg
-        exact hg V hVgood hVmin.1.1
-      have hIV_le_V : (I₁.map (algebraMap GeoJets5Alg (Localization.AtPrime V))).comap
-          (algebraMap GeoJets5Alg (Localization.AtPrime V)) ≤ V := by
-        have hle_m : I₁.map (algebraMap GeoJets5Alg (Localization.AtPrime V)) ≤
-            maximalIdeal (Localization.AtPrime V) := by
-          rw [← Localization.AtPrime.map_eq_maximalIdeal]; exact Ideal.map_mono hVmin.1.2
-        exact (Ideal.comap_mono hle_m).trans (by rw [comap_maximalIdeal_atPrime])
-      exact hVM (hIV_le_V hgV)
-    have hI₂M : I₂ ≤ M_γ := sup_le hJ₁M ((Ideal.span_singleton_le_iff_mem _).mpr hQ₂0)
-    obtain ⟨S, hSmin, hSM⟩ := Ideal.exists_minimalPrimes_le hI₂M
-    have : S.IsPrime := hSmin.1.1
-    have hSgood : S ∈ S_good := by
-      by_contra hnot
-      exact havoidS γ hγ S hSmin hnot (fun g hg => hSM hg)
-    have hJ₂M : J₂ ≤ M_γ := by
-      intro g hg
-      have hgS : g ∈ (I₂.map (algebraMap GeoJets5Alg (Localization.AtPrime S))).comap
-          (algebraMap GeoJets5Alg (Localization.AtPrime S)) := by
-        simp only [J₂, filterMinimalPrimes, Ideal.mem_iInf] at hg
-        exact hg S hSgood hSmin.1.1
-      have hIS_le_S : (I₂.map (algebraMap GeoJets5Alg (Localization.AtPrime S))).comap
-          (algebraMap GeoJets5Alg (Localization.AtPrime S)) ≤ S := by
-        have hle_m : I₂.map (algebraMap GeoJets5Alg (Localization.AtPrime S)) ≤
-            maximalIdeal (Localization.AtPrime S) := by
-          rw [← Localization.AtPrime.map_eq_maximalIdeal]; exact Ideal.map_mono hSmin.1.2
-        exact (Ideal.comap_mono hle_m).trans (by rw [comap_maximalIdeal_atPrime])
-      exact hSM (hIS_le_S hgS)
-    have hI₃M : I₃ ≤ M_γ := sup_le hJ₂M ((Ideal.span_singleton_le_iff_mem _).mpr hQ₃0)
-    exact fun g hg => hI₃M hg
-  -- Active minimal primes `C_all ⊆ I₃.minimalPrimesFinset` that hit at least one `γ ∈ Γ`!
-  let hit (C : Ideal GeoJets5Alg) : Finset K1.K :=
-    Γ.filter fun γ => jetPoint5Alg (K1_13.extend (s γ)) ∈ MvPolynomial.zeroLocus K1_13_6.GeoField C
-  let C_all : Finset (Ideal GeoJets5Alg) :=
-    I₃.minimalPrimesFinset.filter fun C => (hit C).Nonempty
-  have hcover_all : Γ ⊆ C_all.biUnion hit := by
-    intro γ hγ
-    let M_γ := RingHom.ker (evalAlg5 (K1_13.extend (s γ)))
-    have : M_γ.IsPrime := RingHom.ker_isPrime _
-    have hI₃M : I₃ ≤ M_γ := fun g hg => hγ_on_I₃ γ hγ g hg
-    obtain ⟨C, hCmin, hCM⟩ := Ideal.exists_minimalPrimes_le hI₃M
-    have hγC : γ ∈ hit C := Finset.mem_filter.mpr ⟨hγ, fun g hg => hCM hg⟩
-    exact Finset.mem_biUnion.mpr ⟨C, Finset.mem_filter.mpr
-      ⟨Ideal.mem_minimalPrimesFinset.mpr hCmin, ⟨γ, hγC⟩⟩, hγC⟩
-  -- Every `C ∈ C_all` has `C.height = 4`, `(affineHilbertPolynomial C).natDegree = 1`, `cycleWeight I₃ C ≥ 1`,
-  -- AND avoids all `V ∉ V_good` and `S ∉ S_good`!
-  have hC_props (C : Ideal GeoJets5Alg) (hC : C ∈ C_all) :
-      C ∈ I₃.minimalPrimes ∧ C.height = 4 ∧ (MvPolynomial.affineHilbertPolynomial C).natDegree = 1 ∧
-      1 ≤ Koala6978.Jet4.AlgGeo.cycleWeight I₃ C ∧
-      (∀ V ∈ I₁.minimalPrimes, V ≤ C → V ∈ V_good) ∧
-      (∀ S ∈ I₂.minimalPrimes, S ≤ C → S ∈ S_good) := by
-    have hCf := Finset.mem_filter.mp hC
-    have hCmin := Ideal.mem_minimalPrimesFinset.mp hCf.1
-    have hCp : C.IsPrime := hCmin.1.1
-    obtain ⟨γ₀, hγ₀⟩ := hCf.2
-    have hγ₀f := Finset.mem_filter.mp hγ₀
-    have hCV : ∀ V ∈ I₁.minimalPrimes, V ≤ C → V ∈ V_good := by
-      intro V hVmin hVC
-      by_contra hnot
-      exact havoidV γ₀ hγ₀f.1 V hVmin hnot (fun g hg => hγ₀f.2 g (hVC hg))
-    have hCS : ∀ S ∈ I₂.minimalPrimes, S ≤ C → S ∈ S_good := by
-      intro S hSmin hSC
-      by_contra hnot
-      exact havoidS γ₀ hγ₀f.1 S hSmin hnot (fun g hg => hγ₀f.2 g (hSC hg))
-    have hFprime : Prime F := UniqueFactorizationMonoid.irreducible_iff_prime.mp hFirr
-    have hFsp : (Ideal.span ({F} : Set GeoJets5Alg)).IsPrime :=
-      (Ideal.span_singleton_prime hFirr.ne_zero).mpr hFprime
-    have hFdim : (MvPolynomial.affineHilbertPolynomial (Ideal.span ({F} : Set GeoJets5Alg))).natDegree = 4 := by
-      have hminF : Ideal.span ({F} : Set GeoJets5Alg) ∈ (Ideal.span ({F} : Set GeoJets5Alg)).minimalPrimes :=
-        ⟨⟨hFsp, le_rfl⟩, fun _ h _ => h.2⟩
-      have h1 := MvPolynomial.natDegree_affineHilbertPolynomial_add_one_of_mem_minimalPrimes_span_singleton
-        hFirr.ne_zero hminF
-      rw [Nat.card_fin] at h1; omega
-    have hJ₂C : J₂ ≤ C := le_sup_left.trans hCmin.1.2
-    have hI₂C : I₂ ≤ C := (le_filterMinimalPrimes I₂ S_good).trans hJ₂C
-    obtain ⟨S, hSmin, hSC⟩ := Ideal.exists_minimalPrimes_le hI₂C
-    have : S.IsPrime := hSmin.1.1
-    have hSgood : S ∈ S_good := hCS S hSmin hSC
-    have hS_dim : (MvPolynomial.affineHilbertPolynomial S).natDegree = 2 := by
-      have hI₁S : I₁ ≤ S := (le_filterMinimalPrimes I₁ V_good).trans (le_sup_left.trans hSmin.1.2)
-      obtain ⟨V, hVmin, hVS⟩ := Ideal.exists_minimalPrimes_le hI₁S
-      have : V.IsPrime := hVmin.1.1
-      have hVgood : V ∈ V_good := hCV V hVmin (hVS.trans hSC)
-      have hVdim : (MvPolynomial.affineHilbertPolynomial V).natDegree = 3 := by
-        have hdrop := MvPolynomial.principalCut_natDegree_affineHilbertPolynomial_add_one hQ₁ hVmin
-        omega
-      have hJ₁leV : J₁ ≤ V := by
-        intro g hg
-        simp only [J₁, filterMinimalPrimes, Ideal.mem_iInf] at hg
-        have hgV := hg V hVgood hVmin.1.1
-        have hle_m : I₁.map (algebraMap GeoJets5Alg (Localization.AtPrime V)) ≤
-            maximalIdeal (Localization.AtPrime V) := by
-          rw [← Localization.AtPrime.map_eq_maximalIdeal]; exact Ideal.map_mono hVmin.1.2
-        exact (comap_maximalIdeal_atPrime V) ▸ (Ideal.comap_mono hle_m hgV)
-      have hSminVQ₂ : S ∈ (V ⊔ Ideal.span {Q₂}).minimalPrimes := by
-        refine ⟨⟨hSmin.1.1, sup_le hVS (le_sup_right.trans hSmin.1.2)⟩, fun Q hQ hQS => ?_⟩
-        exact hSmin.2 ⟨hQ.1, sup_le (hJ₁leV.trans (le_sup_left.trans hQ.2)) (le_sup_right.trans hQ.2)⟩ hQS
-      have hdrop2 := MvPolynomial.principalCut_natDegree_affineHilbertPolynomial_add_one (hQ₂ V hVgood) hSminVQ₂
-      omega
-    have hJ₂leS : J₂ ≤ S := by
-      intro g hg
-      simp only [J₂, filterMinimalPrimes, Ideal.mem_iInf] at hg
-      have hgS := hg S hSgood hSmin.1.1
-      have hle_m : I₂.map (algebraMap GeoJets5Alg (Localization.AtPrime S)) ≤
-          maximalIdeal (Localization.AtPrime S) := by
-        rw [← Localization.AtPrime.map_eq_maximalIdeal]; exact Ideal.map_mono hSmin.1.2
-      exact (comap_maximalIdeal_atPrime S) ▸ (Ideal.comap_mono hle_m hgS)
-    have hCminSQ₃ : C ∈ (S ⊔ Ideal.span {Q₃}).minimalPrimes := by
-      refine ⟨⟨hCp, sup_le hSC (le_sup_right.trans hCmin.1.2)⟩, fun Q hQ hQC => ?_⟩
-      exact hCmin.2 ⟨hQ.1, sup_le (hJ₂leS.trans (le_sup_left.trans hQ.2)) (le_sup_right.trans hQ.2)⟩ hQC
-    have hCdim : (MvPolynomial.affineHilbertPolynomial C).natDegree = 1 := by
-      have hdrop3 := MvPolynomial.principalCut_natDegree_affineHilbertPolynomial_add_one (hQ₃ S hSgood) hCminSQ₃
-      omega
-    have hCht4 : C.height = 4 := by
-      have h5 := prime_natDegree_add_height_toNat_eq_five C
-      have hne := prime_height_ne_top_5D C
-      rw [← ENat.natCast_toNat hne]; exact_mod_cast (by omega : C.height.toNat = 4)
-    have hcw1 : 1 ≤ Koala6978.Jet4.AlgGeo.cycleWeight I₃ C := by
-      have hfin : Koala6978.Jet4.AlgGeo.cycleLength I₃ C ≠ ⊤ :=
-        (Koala6978.Jet4.AlgGeo.coefficient_budget_any 1 I₃ hbez.1).1 C hCmin
-      have hpos : (1 : ℕ∞) ≤ Koala6978.Jet4.AlgGeo.cycleLength I₃ C := by
-        unfold Koala6978.Jet4.AlgGeo.cycleLength
-        have hle_m : I₃.map (algebraMap GeoJets5Alg (Localization.AtPrime C)) ≤
-            maximalIdeal (Localization.AtPrime C) := by
-          rw [← Localization.AtPrime.map_eq_maximalIdeal]; exact Ideal.map_mono hCmin.1.2
-        have h1 : (1 : ℕ∞) = Module.length (Localization.AtPrime C)
-            (IsLocalRing.ResidueField (Localization.AtPrime C)) := by
-          rw [Module.length_eq_of_surjective IsLocalRing.residue_surjective, Module.length_eq_one]
-        rw [h1]
-        exact Module.length_le_of_surjective (Submodule.factor hle_m) (Submodule.factor_surjective hle_m)
-      unfold Koala6978.Jet4.AlgGeo.cycleWeight
-      rw [dite_eq_left hCp]
-      simpa using ENat.toNat_le_toNat hpos hfin
-    exact ⟨hCmin, hCht4, hCdim, hcw1, hCV, hCS⟩
-  -- Split `C_all` into `Set B` (all 3 `VanishesTo C Q_i L_i`) and `Set A` (at least one fails `VanishesTo`)!
-  let C_B := C_all.filter fun C => VanishesTo C Q₁ L₁ ∧ VanishesTo C Q₂ L₂ ∧ VanishesTo C Q₃ L₃
-  let C_A := C_all.filter fun C => ¬ (VanishesTo C Q₁ L₁ ∧ VanishesTo C Q₂ L₂ ∧ VanishesTo C Q₃ L₃)
-  let Γ_A := C_A.biUnion hit
-  let Γ_B := C_B.biUnion hit
-  have hcovAB : Γ ⊆ Γ_A ∪ Γ_B := by
-    intro γ hγ
-    obtain ⟨C, hCC, hγC⟩ := Finset.mem_biUnion.mp (hcover_all hγ)
-    by_cases hv : VanishesTo C Q₁ L₁ ∧ VanishesTo C Q₂ L₂ ∧ VanishesTo C Q₃ L₃
-    · exact Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨C, Finset.mem_filter.mpr ⟨hCC, hv⟩, hγC⟩)
-    · exact Finset.mem_union_left _ (Finset.mem_biUnion.mpr ⟨C, Finset.mem_filter.mpr ⟨hCC, hv⟩, hγC⟩)
-  -- Bound `Γ_A.card ≤ B * Mmax`!
-  have hΓA : Γ_A.card ≤ B * Mmax := by
-    have hpartA (C : Ideal GeoJets5Alg) (hC : C ∈ C_A) :
-        ((hit C).card : ℚ) ≤ (Koala6978.Jet4.AlgGeo.cycleWeight I₃ C : ℚ) *
-          (MvPolynomial.affineHilbertPolynomial C).coeff 1 * (Mmax : ℚ) := by
-      have hCf := Finset.mem_filter.mp hC
-      obtain ⟨hCmin, _, hCdim, hcw1, _, _⟩ := hC_props C hCf.1
-      have hCp : C.IsPrime := hCmin.1.1
-      have hsub : hit C ⊆ Γ := Finset.filter_subset _ _
-      -- Extract a proper Hasse derivative `Q_cut ∉ C` of one of `Q₁, Q₂, Q₃` vanishing on `hit C`!
-      have hex_cut : ∃ Q_cut : GeoJets5Alg, Q_cut ∉ C ∧ Q_cut.totalDegree ≤ Mmax ∧
-          ∀ γ ∈ hit C, evalAlg5 (K1_13.extend (s γ)) Q_cut = 0 := by
-        have hfail := hCf.2
-        by_cases h1 : VanishesTo C Q₁ L₁
-        · by_cases h2 : VanishesTo C Q₂ L₂
-          · have h3 : ¬ VanishesTo C Q₃ L₃ := fun h3 => hfail ⟨h1, h2, h3⟩
-            obtain ⟨α, hαlt, hαnot, _⟩ := exists_proper_hasse_cut hCp h3
-            exact ⟨hasseDeriv α Q₃, hαnot, (hasseDeriv_totalDegree_le α Q₃).trans
-              ((le_max_right _ _).trans (le_max_right _ _)),
-              fun γ hγ => hord_eval (hord₃ γ (hsub hγ)) α hαlt⟩
-          · obtain ⟨α, hαlt, hαnot, _⟩ := exists_proper_hasse_cut hCp h2
-            exact ⟨hasseDeriv α Q₂, hαnot, (hasseDeriv_totalDegree_le α Q₂).trans
-              ((le_max_left _ _).trans (le_max_right _ _)),
-              fun γ hγ => hord_eval (hord₂ γ (hsub hγ)) α hαlt⟩
-        · obtain ⟨α, hαlt, hαnot, _⟩ := exists_proper_hasse_cut hCp h1
-          exact ⟨hasseDeriv α Q₁, hαnot, (hasseDeriv_totalDegree_le α Q₁).trans (le_max_left _ _),
-            fun γ hγ => hord_eval (hord₁ γ (hsub hγ)) α hαlt⟩
-      obtain ⟨Q_cut, hQnot, hQdeg, hQon⟩ := hex_cut
-      have hzero := zeroDim_cut_card_le_alg5 (hm.mono hsub) hCp hCdim.le hQnot
-        (fun γ hγ => (Finset.mem_filter.mp hγ).2) hQon
-      have hc1_eq : (MvPolynomial.affineHilbertPolynomial C).coeff 1 = MvPolynomial.affineDegree C := by
-        rw [MvPolynomial.affineDegree, hCdim, Polynomial.leadingCoeff, hCdim]; simp
-      have hcw1q : (1 : ℚ) ≤ (Koala6978.Jet4.AlgGeo.cycleWeight I₃ C : ℚ) := by exact_mod_cast hcw1
-      calc ((hit C).card : ℚ)
-          ≤ MvPolynomial.affineDegree C * (Q_cut.totalDegree : ℚ) := hzero
-        _ ≤ MvPolynomial.affineDegree C * (Mmax : ℚ) :=
-            mul_le_mul_of_nonneg_left (by exact_mod_cast hQdeg) (MvPolynomial.affineDegree_nonneg C)
-        _ = 1 * (MvPolynomial.affineHilbertPolynomial C).coeff 1 * (Mmax : ℚ) := by rw [hc1_eq]; ring
-        _ ≤ (Koala6978.Jet4.AlgGeo.cycleWeight I₃ C : ℚ) *
-              (MvPolynomial.affineHilbertPolynomial C).coeff 1 * (Mmax : ℚ) := by
-            have hnn : 0 ≤ (MvPolynomial.affineHilbertPolynomial C).coeff 1 := by
-              rw [hc1_eq]; exact MvPolynomial.affineDegree_nonneg C
-            exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hcw1q hnn) (Nat.cast_nonneg _)
-    have hq : (Γ_A.card : ℚ) ≤ ((B * Mmax : ℕ) : ℚ) := by
-      calc (Γ_A.card : ℚ)
-          ≤ ((∑ C ∈ C_A, (hit C).card : ℕ) : ℚ) := by exact_mod_cast Finset.card_biUnion_le
-        _ = ∑ C ∈ C_A, ((hit C).card : ℚ) := by push_cast; rfl
-        _ ≤ ∑ C ∈ C_A, (Koala6978.Jet4.AlgGeo.cycleWeight I₃ C : ℚ) *
-              (MvPolynomial.affineHilbertPolynomial C).coeff 1 * (Mmax : ℚ) := Finset.sum_le_sum hpartA
-        _ = (∑ C ∈ C_A, (Koala6978.Jet4.AlgGeo.cycleWeight I₃ C : ℚ) *
-              (MvPolynomial.affineHilbertPolynomial C).coeff 1) * (Mmax : ℚ) := (Finset.sum_mul ..).symm
-        _ ≤ (∑ C ∈ I₃.minimalPrimesFinset, (Koala6978.Jet4.AlgGeo.cycleWeight I₃ C : ℚ) *
-              (MvPolynomial.affineHilbertPolynomial C).coeff 1) * (Mmax : ℚ) := by
-            refine mul_le_mul_of_nonneg_right (Finset.sum_le_sum_of_subset_of_nonneg ?_ ?_) (Nat.cast_nonneg _)
-            · intro C hC; exact (Finset.mem_filter.mp (Finset.mem_filter.mp hC).1).1
-            · intro C hC _
-              have hCm := Ideal.mem_minimalPrimesFinset.mp hC
-              have hc1_nn : 0 ≤ (MvPolynomial.affineHilbertPolynomial C).coeff 1 := by
-                have hle1 : (MvPolynomial.affineHilbertPolynomial C).natDegree ≤ 1 :=
-                  (MvPolynomial.natDegree_affineHilbertPolynomial_le_of_le hCm.1.2).trans hbez.1
-                by_cases hd1 : (MvPolynomial.affineHilbertPolynomial C).natDegree = 1
-                · have := MvPolynomial.leadingCoeff_affineHilbertPolynomial_pos hCm.1.1.ne_top
-                  simpa [Polynomial.leadingCoeff, hd1] using this.le
-                · rw [Polynomial.coeff_eq_zero_of_natDegree_lt (by omega)]
-              exact mul_nonneg (Nat.cast_nonneg _) hc1_nn
-        _ ≤ ((F.totalDegree : ℚ) * (Q₁.totalDegree : ℚ) * (Q₂.totalDegree : ℚ) * (Q₃.totalDegree : ℚ)) *
-              (Mmax : ℚ) := mul_le_mul_of_nonneg_right hbez.2 (Nat.cast_nonneg _)
-        _ = ((B * Mmax : ℕ) : ℚ) := by simp only [B]; push_cast; ring
-    exact_mod_cast hq
-  -- Bound `∑_{C ∈ C_B} deg(C) ≤ D_B = B / (L₁ * L₂ * L₃)` using `local_length_4_5D`!
-  have hsumB : (∑ C ∈ C_B, (MvPolynomial.affineDegree C).ceil.toNat) ≤ D_B ∧ C_B.card ≤ D_B := by
-    have hmult (C : Ideal GeoJets5Alg) (hC : C ∈ C_B) :
-        L₁ * L₂ * L₃ ≤ Koala6978.Jet4.AlgGeo.cycleWeight I₃ C ∧
-        1 ≤ (MvPolynomial.affineDegree C).ceil.toNat ∧
-        ((MvPolynomial.affineDegree C).ceil.toNat : ℚ) =
-          (MvPolynomial.affineHilbertPolynomial C).coeff 1 := by
-      have hCf := Finset.mem_filter.mp hC
-      obtain ⟨hCmin, hCht4, hCdim, _, hCV, hCS⟩ := hC_props C hCf.1
-      have hCp : C.IsPrime := hCmin.1.1
-      obtain ⟨hV₁, hV₂, hV₃⟩ := hCf.2
-      have hloc_eq := localize_I3_eq_span_four hFirr hQ₁ V_good hVsub hQ₂ S_good hSsub hQ₃
-        hCp hCht4 hCmin hCV hCS
-      let Fvec : Fin 4 → GeoJets5Alg := ![F, Q₁, Q₂, Q₃]
-      let avec : Fin 4 → ℕ := ![1, L₁, L₂, L₃]
-      have hminFvec : C ∈ (Ideal.span (Set.range Fvec)).minimalPrimes := by
-        -- Since `(I₃)_C = (span Fvec)_C`, `C` is minimal over `span Fvec`!
-        have hle_C : Ideal.span (Set.range Fvec) ≤ C := by
-          apply Ideal.span_le.mpr
-          rintro _ ⟨i, rfl⟩
-          have hmem_loc : algebraMap GeoJets5Alg (Localization.AtPrime C) (Fvec i) ∈
-              maximalIdeal (Localization.AtPrime C) := by
-            have h1 : algebraMap GeoJets5Alg (Localization.AtPrime C) (Fvec i) ∈
-                (Ideal.span (Set.range Fvec)).map (algebraMap GeoJets5Alg (Localization.AtPrime C)) :=
-              Ideal.mem_map_of_mem _ (Ideal.subset_span ⟨i, rfl⟩)
-            rw [← hloc_eq] at h1
-            have h2 : I₃.map (algebraMap GeoJets5Alg (Localization.AtPrime C)) ≤
-                maximalIdeal (Localization.AtPrime C) := by
-              rw [← Localization.AtPrime.map_eq_maximalIdeal]; exact Ideal.map_mono hCmin.1.2
-            exact h2 h1
-          exact (IsLocalization.AtPrime.to_map_mem_maximal_iff (Localization.AtPrime C) C _).mp hmem_loc
-        refine ⟨⟨hCp, hle_C⟩, fun Q hQ hQC => ?_⟩
-        -- Map `Q ≤ C` to `R_C`: `(I₃)_C = (span Fvec)_C ≤ Q_C ≤ m_C`, so since `C ∈ I₃.minimalPrimes`, `Q_C = m_C`, hence `Q = C`!
-        have hQmap_p : (Q.map (algebraMap GeoJets5Alg (Localization.AtPrime C))).IsPrime :=
-          IsLocalization.isPrime_of_isPrime_disjoint C.primeCompl _ Q hQ.1
-            (Set.disjoint_left.mpr fun s hs hsQ => hs (hQC hsQ))
-        have hQmap_ge : I₃.map (algebraMap GeoJets5Alg (Localization.AtPrime C)) ≤
-            Q.map (algebraMap GeoJets5Alg (Localization.AtPrime C)) := by
-          rw [hloc_eq]; exact Ideal.map_mono hQ.2
-        have hQcom : (Q.map (algebraMap GeoJets5Alg (Localization.AtPrime C))).comap
-            (algebraMap GeoJets5Alg (Localization.AtPrime C)) = Q :=
-          comap_map_of_isPrime_disjoint_loc C.primeCompl _ hQ.1
-            (Set.disjoint_left.mpr fun s hs hsQ => hs (hQC hsQ))
-        have hI₃leQ : I₃ ≤ Q := hQcom ▸ (Ideal.le_comap_map.trans (Ideal.comap_mono hQmap_ge))
-        exact hCmin.2 ⟨hQ.1, hI₃leQ⟩ hQC
-      have ha_pos : ∀ i : Fin 4, 0 < avec i := by intro i; fin_cases i <;> simp [avec] <;> omega
-      have hv_pow : ∀ i : Fin 4, algebraMap GeoJets5Alg (Localization.AtPrime C) (Fvec i) ∈
-          maximalIdeal (Localization.AtPrime C) ^ (avec i) := by
-        intro i; fin_cases i
-        · change algebraMap GeoJets5Alg (Localization.AtPrime C) F ∈
-            maximalIdeal (Localization.AtPrime C) ^ 1
-          rw [pow_one]
-          have hF_in_C : F ∈ C := (le_sup_left : Ideal.span ({F} : Set GeoJets5Alg) ≤ I₁).trans
-            ((le_filterMinimalPrimes I₁ V_good).trans ((le_sup_left : J₁ ≤ I₂).trans
-              ((le_filterMinimalPrimes I₂ S_good).trans (le_sup_left.trans hCmin.1.2))))
-            (Ideal.subset_span (Set.mem_singleton F))
-          exact (IsLocalization.AtPrime.to_map_mem_maximal_iff (Localization.AtPrime C) C F).mpr hF_in_C
-        · exact mem_maximalIdeal_pow_of_vanishesTo hV₁
-        · exact mem_maximalIdeal_pow_of_vanishesTo hV₂
-        · exact mem_maximalIdeal_pow_of_vanishesTo hV₃
-      have hlen4 := local_length_4_5D hCp hCht4 Fvec avec hminFvec ha_pos hv_pow
-      have hprod_eq : ∏ i : Fin 4, avec i = L₁ * L₂ * L₃ := by
-        simp [avec, Fin.prod_univ_four, mul_assoc]
-      rw [hprod_eq] at hlen4
-      have hcl_eq : Koala6978.Jet4.AlgGeo.cycleLength I₃ C =
-          Koala6978.Jet4.AlgGeo.cycleLength (Ideal.span (Set.range Fvec)) C := by
-        unfold Koala6978.Jet4.AlgGeo.cycleLength
-        rw [hloc_eq]
-      have hfin : Koala6978.Jet4.AlgGeo.cycleLength I₃ C ≠ ⊤ :=
-        (Koala6978.Jet4.AlgGeo.coefficient_budget_any 1 I₃ hbez.1).1 C hCmin
-      have hcw_ge : L₁ * L₂ * L₃ ≤ Koala6978.Jet4.AlgGeo.cycleWeight I₃ C := by
-        unfold Koala6978.Jet4.AlgGeo.cycleWeight
-        rw [dite_eq_left hCp]
-        have h1 : ((L₁ * L₂ * L₃ : ℕ) : ℕ∞) ≤ Koala6978.Jet4.AlgGeo.cycleLength I₃ C := hcl_eq ▸ hlen4
-        simpa using ENat.toNat_le_toNat h1 hfin
-      obtain ⟨d, hd1, had, hceil⟩ := affineDegree_curve_nat_ge_one hCp hCdim
-      have hc1_eq : (MvPolynomial.affineHilbertPolynomial C).coeff 1 = MvPolynomial.affineDegree C := by
-        rw [MvPolynomial.affineDegree, hCdim, Polynomial.leadingCoeff, hCdim]; simp
-      exact ⟨hcw_ge, hceil ▸ hd1, by rw [hceil, hc1_eq, had]⟩
-    have hmul_le : (L₁ * L₂ * L₃) * (∑ C ∈ C_B, (MvPolynomial.affineDegree C).ceil.toNat) ≤ B := by
-      have hq : (((L₁ * L₂ * L₃) * (∑ C ∈ C_B, (MvPolynomial.affineDegree C).ceil.toNat) : ℕ) : ℚ) ≤ (B : ℚ) := by
-        calc (((L₁ * L₂ * L₃) * (∑ C ∈ C_B, (MvPolynomial.affineDegree C).ceil.toNat) : ℕ) : ℚ)
-            = ∑ C ∈ C_B, ((L₁ * L₂ * L₃ : ℕ) : ℚ) * ((MvPolynomial.affineDegree C).ceil.toNat : ℚ) := by
-              push_cast; rw [Finset.mul_sum]
-          _ ≤ ∑ C ∈ C_B, (Koala6978.Jet4.AlgGeo.cycleWeight I₃ C : ℚ) *
-                (MvPolynomial.affineHilbertPolynomial C).coeff 1 := by
-              refine Finset.sum_le_sum fun C hC => ?_
-              obtain ⟨hcw, _, hdeg⟩ := hmult C hC
-              rw [hdeg]
-              have hnn : 0 ≤ (MvPolynomial.affineHilbertPolynomial C).coeff 1 := by
-                rw [← hdeg]; exact Nat.cast_nonneg _
-              exact mul_le_mul_of_nonneg_right (by exact_mod_cast hcw) hnn
-          _ ≤ ∑ C ∈ I₃.minimalPrimesFinset, (Koala6978.Jet4.AlgGeo.cycleWeight I₃ C : ℚ) *
-                (MvPolynomial.affineHilbertPolynomial C).coeff 1 := by
-              refine Finset.sum_le_sum_of_subset_of_nonneg ?_ ?_
-              · intro C hC; exact (Finset.mem_filter.mp (Finset.mem_filter.mp hC).1).1
-              · intro C hC _
-                have hCm := Ideal.mem_minimalPrimesFinset.mp hC
-                have hle1 : (MvPolynomial.affineHilbertPolynomial C).natDegree ≤ 1 :=
-                  (MvPolynomial.natDegree_affineHilbertPolynomial_le_of_le hCm.1.2).trans hbez.1
-                have hc1_nn : 0 ≤ (MvPolynomial.affineHilbertPolynomial C).coeff 1 := by
-                  by_cases hd1 : (MvPolynomial.affineHilbertPolynomial C).natDegree = 1
-                  · have := MvPolynomial.leadingCoeff_affineHilbertPolynomial_pos hCm.1.1.ne_top
-                    simpa [Polynomial.leadingCoeff, hd1] using this.le
-                  · rw [Polynomial.coeff_eq_zero_of_natDegree_lt (by omega)]
-                exact mul_nonneg (Nat.cast_nonneg _) hc1_nn
-          _ ≤ (F.totalDegree : ℚ) * (Q₁.totalDegree : ℚ) * (Q₂.totalDegree : ℚ) * (Q₃.totalDegree : ℚ) := hbez.2
-          _ = (B : ℚ) := by simp only [B]; push_cast; ring
-      exact_mod_cast hq
-    have hLpos : 0 < L₁ * L₂ * L₃ := by positivity
-    have hsum_le : (∑ C ∈ C_B, (MvPolynomial.affineDegree C).ceil.toNat) ≤ D_B :=
-      (Nat.le_div_iff_mul_le hLpos).mpr (by simpa [mul_comm] using hmul_le)
-    have hcard_le : C_B.card ≤ ∑ C ∈ C_B, (MvPolynomial.affineDegree C).ceil.toNat := by
-      calc C_B.card = ∑ _ ∈ C_B, 1 := by simp
-        _ ≤ ∑ C ∈ C_B, (MvPolynomial.affineDegree C).ceil.toNat :=
-            Finset.sum_le_sum fun C hC => (hmult C hC).2.1
-    exact ⟨hsum_le, hcard_le.trans hsum_le⟩
-  -- Bound `Γ_B.card` via `curve_taylor_chart_bound_5D_alg`!
-  have hΓB_sub : Γ_B ⊆ Γ := Finset.biUnion_subset.mpr fun C _ => Finset.filter_subset _ _
-  have hΓB_tay := curve_taylor_chart_bound_5D_alg (hm.mono hΓB_sub) f
-    (fun γ hγ => hon_f γ (hΓB_sub hγ)) (fun γ hγ => hreg_f γ (hΓB_sub hγ))
-    C_B (fun C hC => by
-      obtain ⟨hCm, _, hCd, _, _, _⟩ := hC_props C (Finset.mem_filter.mp hC).1
-      exact ⟨hCm.1.1, hCd.le⟩)
-    (fun γ hγ => by
-      obtain ⟨C, hCB, hγC⟩ := Finset.mem_biUnion.mp hγ
-      exact ⟨C, hCB, (Finset.mem_filter.mp hγC).2⟩)
-  have hΓB : Γ_B.card ≤ (82492 * (2 * 133459 * f.totalDegree * D_B) + 46194 * D_B) / 46194 := by
-    have h1 : 46194 * Γ_B.card ≤ 82492 * (2 * 133459 * f.totalDegree * D_B) + 46194 * D_B := by
-      have hmul1 := Nat.mul_le_mul_left (82492 * (2 * 133459 * f.totalDegree)) hsumB.1
-      have hmul2 := Nat.mul_le_mul_left 46194 hsumB.2
-      have h2 : 46194 * Γ_B.card ≤
-          82492 * (2 * 133459 * f.totalDegree * ∑ P ∈ C_B, (MvPolynomial.affineDegree P).ceil.toNat) +
-            46194 * C_B.card := hΓB_tay
-      calc 46194 * Γ_B.card
-          ≤ 82492 * (2 * 133459 * f.totalDegree * ∑ P ∈ C_B, (MvPolynomial.affineDegree P).ceil.toNat) +
-              46194 * C_B.card := h2
-        _ ≤ 82492 * (2 * 133459 * f.totalDegree * D_B) + 46194 * D_B := by
-              have ha : 82492 * (2 * 133459 * f.totalDegree * ∑ P ∈ C_B, (MvPolynomial.affineDegree P).ceil.toNat) ≤
-                  82492 * (2 * 133459 * f.totalDegree * D_B) := by
-                simpa [mul_assoc] using hmul1
-              omega
-    exact (Nat.le_div_iff_mul_le (by decide : 0 < 46194)).mpr (by simpa [mul_comm] using h1)
-  have htot := (Finset.card_le_card hcovAB).trans (Finset.card_union_le Γ_A Γ_B)
-  omega
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 end
 end UnmixedFilterAndCompleteIntersection

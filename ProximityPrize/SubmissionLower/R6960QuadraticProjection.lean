@@ -525,7 +525,7 @@ abbrev Ordinate := Polynomial (Bi K1_14.L)
 def xView : Ordinate →+* Ordinate := Bivariate.swap.toRingHom
 def zView : Ordinate →+* Ordinate :=
   Bivariate.swap.toRingHom.comp (mapRingHom Bivariate.swap.toRingHom)
-theorem xView_inj : Function.Injective xView := Bivariate.swap.injective
+
 theorem zView_inj : Function.Injective zView :=
   Bivariate.swap.injective.comp (Polynomial.map_injective _ Bivariate.swap.injective)
 private theorem inner_degree {R : Type} [CommRing R] (Q : Polynomial (Polynomial R)) (i : ℕ) :
@@ -829,88 +829,88 @@ theorem degree_two_count {A d w s T} (W : Word A d w s T)
   have eq:= natDegree_map_eq_of_injective (IsFractionRing.injective (Polynomial K1_14.L) (FractionRing (Polynomial K1_14.L))) q
   exact derivative_ne_zero_of_natDegree_pos_lt_char p (q.map ι)
     (eq ▸ pos) (eq ▸ (small.trans bound).trans_lt tame) (by rw [derivative_map,dzero,Polynomial.map_zero])
-private theorem low_factor {A d w s T} (W : Word A d w s T)
-    (φ : K →+* K1_14.L) (z : K→K1_14.L) (inj : Set.InjOn z (T:Set K)) {k : ℕ}
-    (hd : d<A) (scale : VoteScale A d k)
-    (F : Ordinate) (irr : Irreducible F) (deg : F.natDegree≤2) (tame : 2*(xView F).natDegree<p)
-    (marks : ∀ γ∈T,ordEval (z γ) ((s γ).map φ) F=0) :
-    T.card≤(max 8 k)*(zView F).natDegree+2*F.natDegree := by
-  have nz:=irr.ne_zero
-  by_cases zero : F.natDegree=0
-  · have cn : F.coeff 0≠0 := by simpa only [← coeff_natDegree,zero] using leadingCoeff_ne_zero.mpr nz
-    have hn:=leadingCoeff_ne_zero.mpr cn
-    let P:=(F.coeff 0).leadingCoeff
-    have dz : P.natDegree≤(zView F).natDegree := by
-      apply le_trans _ (coeff_caps F 0).2
-      simpa only [P,← coeff_natDegree] using coeff_height (F.coeff 0) (F.coeff 0).natDegree
-    have sub : T.image z ⊆ P.roots.toFinset := by
-      intro x hx
-      obtain ⟨γ,hγ,rfl⟩ := mem_image.mp hx
-      apply Multiset.mem_toFinset.mpr ((mem_roots hn).mpr ?_)
-      have m:=marks γ hγ
-      rw [eq_C_of_natDegree_eq_zero zero] at m
-      simp only [ordEval,coe_eval₂RingHom,eval₂_C,coe_mapRingHom] at m
-      have hc:=congrArg (fun b : (Polynomial K1_14.L) => b.coeff (F.coeff 0).natDegree) m
-      simpa only [coeff_map,coe_evalRingHom,coeff_natDegree,coeff_zero,P,IsRoot] using hc
-    have h:=(card_le_card sub).trans ((Multiset.toFinset_card_le ..).trans (card_roots' P))
-    rw [card_image_of_injOn inj] at h
-    have le:=Nat.mul_le_mul_right (zView F).natDegree (show 1≤max 8 k by omega)
-    exact (h.trans dz).trans (by omega)
-  by_cases two : F.natDegree=2
-  · have h:=degree_two_count W φ z inj hd scale F irr two tame marks; omega
-  have one : F.natDegree=1 := by omega
-  have h:=irreducible_linear_node W φ z inj hd scale F irr one marks
-  have c:=Nat.mul_le_mul_right (zView F).natDegree (le_max_right 8 k)
-  omega
-theorem projected_low_count {A d w s T} (W : Word A d w s T)
-    (φ : K →+* K1_14.L) (z : K→K1_14.L) (inj : Set.InjOn z (T:Set K)) {k : ℕ}
-    (hd : d<A) (scale : VoteScale A d k) (P : Ordinate) :
-    P≠0 → 2*(xView P).natDegree<p →
-    (∀ γ∈T,∃ f:Ordinate, Irreducible f ∧ f∣P ∧ f.natDegree≤2 ∧ ordEval (z γ) ((s γ).map φ) f=0) →
-    T.card≤(max 8 k)*(zView P).natDegree+2*P.natDegree := by
-  classical
-  induction P using WfDvdMonoid.induction_on_irreducible generalizing T with
-  | zero => simp
-  | unit P unit =>
-    intro _ _ cov
-    have emp : T=∅ := by
-      apply eq_empty_iff_forall_notMem.mpr
-      intro γ hγ; obtain ⟨f,irr,dv,_⟩:=cov γ hγ
-      exact irr.not_isUnit (isUnit_of_dvd_unit dv unit)
-    simp [emp]
-  | mul a q ha irr ih =>
-    intro _ tame cov
-    let U:=T.filter (fun γ => ∃ f:Ordinate, Irreducible f ∧ f∣a ∧
-      f.natDegree≤2 ∧ ordEval (z γ) ((s γ).map φ) f=0)
-    have usub : U⊆T := filter_subset _ _
-    have subword (V) (h : V⊆T) : Word A d w s V :=
-      ⟨W.distinct.mono h,fun γ hm => W.degree γ (h hm),fun γ hm => W.hits γ (h hm)⟩
-    have eqx : (xView (q*a)).natDegree=(xView q).natDegree+(xView a).natDegree := by
-      rw [map_mul,natDegree_mul ((map_ne_zero_iff _ xView_inj).mpr irr.ne_zero) ((map_ne_zero_iff _ xView_inj).mpr ha)]
-    rw [eqx] at tame
-    have reg := ih (subword U usub) (inj.mono usub) ha (by omega) (fun γ h => (mem_filter.mp h).2)
-    let V:=T \ U
-    have vsub : V⊆T := sdiff_subset
-    have rest (γ) (hγ : γ∈V) : q.natDegree≤2 ∧ ordEval (z γ) ((s γ).map φ) q=0 := by
-      have mem:=vsub hγ
-      obtain ⟨f,ir,dv,degree,zero⟩:=cov γ mem
-      have fp : Prime f := UniqueFactorizationMonoid.irreducible_iff_prime.mp ir
-      have fq : f∣q := (fp.dvd_mul.mp dv).resolve_right (fun fa =>
-        (mem_sdiff.mp hγ).2 (mem_filter.mpr ⟨mem, f,ir,fa,degree,zero⟩))
-      have assoc := ir.associated_of_dvd irr fq
-      refine ⟨(natDegree_le_of_dvd assoc.symm.dvd ir.ne_zero).trans degree,?_⟩
-      obtain ⟨b,hb⟩:=fq
-      rw [hb,map_mul,zero,zero_mul]
-    have rem : V.card≤(max 8 k)*(zView q).natDegree+2*q.natDegree := by
-      obtain em|⟨γ,hγ⟩ := V.eq_empty_or_nonempty
-      · simp [em]
-      exact low_factor (subword V vsub) φ z (inj.mono vsub) hd scale q irr (rest _ hγ).1
-        (by omega) (fun x hx => (rest x hx).2)
-    have sc:=card_sdiff_add_card_eq_card usub
-    change V.card+U.card=T.card at sc
-    rw [map_mul,natDegree_mul ((map_ne_zero_iff _ zView_inj).mpr irr.ne_zero) ((map_ne_zero_iff _ zView_inj).mpr ha),
-        natDegree_mul irr.ne_zero ha]
-    nlinarith only [sc,reg,rem]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 end CurvatureSquares
 end
-#print axioms CurvatureSquares.projected_low_count
+

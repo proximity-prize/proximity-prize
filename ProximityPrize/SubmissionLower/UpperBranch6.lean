@@ -107,65 +107,65 @@ theorem sum_range_guard {f : ℕ → ℤ} (L R : ℕ)
   intro a ha hnot
   simp only [mem_range, lt_min_iff] at ha hnot
   exact hz a (by omega) ha
-private theorem position_phases (s : Shape) (h E v q j : ℕ) (hh : h ≤ 131071)
-    (he : 0 < E) (hq : q ≤ s.B) (hj : j ≤ q) :
-    let c := fun a => slots s.U (a*v)
-    let x := s.m*P1.agreement+j-q*(131071-h)
-    let g := (q-j)/E
-    let f := fun d a => (c (a+d) : ℤ)*max 0 (width s h q j (j+a))
-    (↑((∑ a ∈ range g, (c a - c (a+1))*(x-2*h*(j+a))) + c g*(x-2*h*(j+g)) : ℕ) : ℤ) =
-      (∑ a ∈ range (orderEnd s E v), if j+E*(a+0) ≤ q then f 0 a else 0) -
-      (∑ a ∈ range (orderEnd s E v), if j+E*(a+1) ≤ q then f 1 a else 0) := by
-  dsimp only
-  let g := (q-j)/E
-  let f := fun d a => (slots s.U ((a+d)*v) : ℤ)*max 0 (width s h q j (j+a))
-  have step (a : ℕ) : slots s.U ((a+1)*v) ≤ slots s.U (a*v) :=
-    slots_anti _ (Nat.mul_le_mul_right v (by omega))
-  have hdiff :
-      (↑((∑ a ∈ range g, (slots s.U (a*v) - slots s.U ((a+1)*v)) *
-          (s.m*P1.agreement+j-q*(131071-h)-2*h*(j+a))) +
-        slots s.U (g*v)*(s.m*P1.agreement+j-q*(131071-h)-2*h*(j+g)) : ℕ) : ℤ) =
-      (∑ a ∈ range (g+1), f 0 a) - ∑ a ∈ range g, f 1 a := by
-    rw [sum_range_succ, Nat.cast_add, Nat.cast_sum]
-    rw [show (∑ a ∈ range g, f 0 a) + f 0 g - (∑ a ∈ range g, f 1 a) =
-        ((∑ a ∈ range g, f 0 a) - (∑ a ∈ range g, f 1 a)) + f 0 g by ring,
-      ← sum_sub_distrib]
-    simp only [Nat.cast_mul, width_cast s h _ _ _ hh, f, Nat.add_zero]
-    have hs (a : ℕ) :
-        (↑(slots s.U (a*v) - slots s.U ((a+1)*v) : ℕ) : ℤ) =
-          (slots s.U (a*v) : ℤ) - slots s.U ((a+1)*v) := Int.ofNat_sub (step a)
-    simp only [hs, sub_mul]
-  rw [hdiff]
-  have hz (d a : ℕ) (ha : orderEnd s E v ≤ a) (hg : a+d ≤ g) : f d a = 0 := by
-    have hcap : g ≤ s.B/E := Nat.div_le_div_right (by omega)
-    have hab : a < s.B/E+1 := by omega
-    unfold orderEnd at ha
-    split at ha
-    · omega
-    · rename_i hv
-      have hlarge : s.U/v < a+d := by omega
-      have hout : s.U < (a+d)*v := by
-        by_contra! hm
-        exact (Nat.not_le_of_lt hlarge) ((Nat.le_div_iff_mul_le (Nat.pos_of_ne_zero hv)).2 hm)
-      simp [f, slots, Nat.not_le_of_lt hout]
-  have hdiv (a d : ℕ) : j+E*(a+d) ≤ q ↔ a+d ≤ g := by
-    rw [Nat.le_div_iff_mul_le he, Nat.mul_comm (a+d) E]
-    omega
-  rw [sum_range_guard (g+1) _ (fun a ha hb => hz 0 a ha (by omega)),
-    sum_range_guard g _ (fun a ha hb => hz 1 a ha (by omega))]
-  have hzero (a : ℕ) : j+E*a ≤ q ↔ a ≤ g := by simpa using hdiv a 0
-  simp only [hzero, Nat.add_zero, Nat.lt_succ_iff, Nat.add_one_le_iff, f]
-private theorem phaseQ_expand (s : Shape) (h E v d q : ℕ) :
-    (∑ j ∈ range (min q s.J+1), ∑ a ∈ range (orderEnd s E v),
-      if j+E*(a+d) ≤ q then (slots s.U ((a+d)*v) : ℤ)*max 0 (width s h q j (j+a)) else 0) =
-    ∑ j ∈ range (s.J+1), ∑ a ∈ range (orderEnd s E v),
-      if j+E*(a+d) ≤ q then (slots s.U ((a+d)*v) : ℤ)*max 0 (width s h q j (j+a)) else 0 := by
-  apply sum_subset (range_mono (Nat.succ_le_succ (min_le_right _ _)))
-  intro j hj hnot
-  simp only [mem_range, Nat.lt_succ_iff, le_min_iff] at hj hnot
-  apply sum_eq_zero
-  intro a _
-  rw [ite_eq_right (by omega)]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 theorem diagonal (J R : ℕ) (f : ℕ → ℕ → ℤ) :
     (∑ j ∈ range (J+1), ∑ a ∈ range (R+1), f j a) =
       ∑ t ∈ range (J+R+1), ∑ a ∈ Ico (t-J) (min t R+1), f (t-a) a := by

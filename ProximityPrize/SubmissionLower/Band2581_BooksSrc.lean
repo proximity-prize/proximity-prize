@@ -28,32 +28,32 @@ private theorem bank_ok (m b j u N P : ℕ)
 private theorem bank_2000_2782_600 (u : ℕ) : P3_7_1.BankOK ⟨⟨2000,2782,600,u⟩,239647090278400,1641131699053⟩ :=
   bank_ok 2000 2782 600 u 239647090278400 1641131699053 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 
-private def req_src_0 : Request := ⟨⟨⟨2000,2782,600,24929⟩,239647090278400,1641131699053⟩,40,3,1,384953,35⟩
-def src_0 : Source 2601 2753 := .tri ⟨req_src_0, ⟨bank_2000_2782_600 24929, by unfold Research6966.TerminalBanks.inside; decide +kernel, by decide, rfl, by decide, by decide, by decide, by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩, ⟨[2753], Opt6972FastCover.triangleCover (by decide +kernel)⟩⟩
+private def req_src_0 : Request := ⟨⟨⟨2000,2782,600,24929⟩,239647090278400,1641131699053⟩,40,3,1,384815,35⟩
+def src_0 : Source 2645 2799 := .tri ⟨req_src_0, ⟨bank_2000_2782_600 24929, by unfold Research6966.TerminalBanks.inside; decide +kernel, by decide, rfl, by decide, by decide, by decide, by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩, ⟨[2799], Opt6972FastCover.triangleCover (by decide +kernel)⟩⟩
 
-theorem rp_0 : Cover (Positive (entry 33 1 9 49 128317 515820 15000)) 2753 2601 [2753] := ⟨by decide, by decide, by decide +kernel, rfl⟩
-theorem rp_1 : Cover (Positive (entry 41 1 9 39 128317 515820 15000)) 2753 2601 [2753] := ⟨by decide, by decide, by decide +kernel, rfl⟩
-theorem rp_2 : Cover (Positive (entry 45 1 9 37 128317 515820 15000)) 2753 2601 [2753] := ⟨by decide, by decide, by decide +kernel, rfl⟩
-theorem rp_3 : Cover (Positive (entry 33 2 8 47 256635 515820 15000)) 2753 2601 [2753] := ⟨by decide, by decide, by decide +kernel, rfl⟩
-theorem rp_4 : Cover (Positive (entry 41 2 8 35 256635 515820 15000)) 2753 2601 [2753] := ⟨by decide, by decide, by decide +kernel, rfl⟩
-theorem rp_5 : Cover (Positive (entry 45 2 8 33 256635 515820 15000)) 2753 2601 [2753] := ⟨by decide, by decide, by decide +kernel, rfl⟩
-theorem rp_6 : Cover (Positive (entry 33 3 7 43 384953 515820 15000)) 2753 2601 [2753] := ⟨by decide, by decide, by decide +kernel, rfl⟩
-theorem rp_7 : Cover (Positive (entry 41 3 7 1 384953 430820 100000)) 2753 2601 [2753] := ⟨by decide, by decide, by decide +kernel, rfl⟩
-theorem rp_8 : Cover (Positive (entry 45 3 7 1 384953 470820 60000)) 2753 2601 [2753] := ⟨by decide, by decide, by decide +kernel, rfl⟩
-theorem rp_9 : Cover (Positive (entry 33 4 6 1 513271 470820 60000)) 2753 2601 [2753] := ⟨by decide, by decide, by decide +kernel, rfl⟩
-theorem rp_10 : Cover (Positive (entry 41 4 6 1 513271 500820 30000)) 2753 2601 [2753] := ⟨by decide, by decide, by decide +kernel, rfl⟩
-theorem rp_11 : Cover (Positive (entry 45 4 6 1 513271 500820 30000)) 2753 2601 [2753] := ⟨by decide, by decide, by decide +kernel, rfl⟩
-theorem rp_12 : Cover (Positive (entry 50 1 11 35 128317 515820 15000)) 2753 2601 [2753] := ⟨by decide, by decide, by decide +kernel, rfl⟩
-theorem rp_13 : Cover (Positive (entry 64 1 11 29 128317 515820 15000)) 2753 2601 [2753] := ⟨by decide, by decide, by decide +kernel, rfl⟩
-theorem rp_14 : Cover (Positive (entry 101 1 11 25 128317 515820 15000)) 2753 2601 [2753] := ⟨by decide, by decide, by decide +kernel, rfl⟩
-theorem rp_15 : Cover (Positive (entry 161 1 11 23 128317 515820 15000)) 2753 2601 [2753] := ⟨by decide, by decide, by decide +kernel, rfl⟩
-theorem rp_16 : Cover (Positive (entry 50 2 10 31 256635 515820 15000)) 2753 2601 [2753] := ⟨by decide, by decide, by decide +kernel, rfl⟩
-theorem rp_17 : Cover (Positive (entry 64 2 10 1 256635 265410 265410)) 2753 2601 [2753] := ⟨by decide, by decide, by decide +kernel, rfl⟩
-theorem rp_18 : Cover (Positive (entry 101 2 10 1 256635 470820 60000)) 2753 2601 [2753] := ⟨by decide, by decide, by decide +kernel, rfl⟩
-theorem rp_19 : Cover (Positive (entry 161 2 10 1 256635 470820 60000)) 2753 2601 [2753] := ⟨by decide, by decide, by decide +kernel, rfl⟩
-theorem rp_20 : Cover (Positive (entry 50 3 9 1 384953 470820 60000)) 2753 2601 [2753] := ⟨by decide, by decide, by decide +kernel, rfl⟩
-theorem rp_21 : Cover (Positive (entry 64 3 9 1 384953 470820 60000)) 2753 2601 [2753] := ⟨by decide, by decide, by decide +kernel, rfl⟩
-theorem rp_22 : Cover (Positive (entry 101 3 9 1 384953 500820 30000)) 2753 2601 [2753] := ⟨by decide, by decide, by decide +kernel, rfl⟩
-theorem rp_23 : Cover (Positive (entry 161 3 9 1 384953 500820 30000)) 2753 2601 [2753] := ⟨by decide, by decide, by decide +kernel, rfl⟩
+theorem rp_0 : Cover (Positive (entry 33 1 9 49 128271 515820 15000)) 2799 2645 [2799] := ⟨by decide, by decide, by decide +kernel, rfl⟩
+theorem rp_1 : Cover (Positive (entry 41 1 9 39 128271 515820 15000)) 2799 2645 [2799] := ⟨by decide, by decide, by decide +kernel, rfl⟩
+theorem rp_2 : Cover (Positive (entry 45 1 9 37 128271 515820 15000)) 2799 2645 [2799] := ⟨by decide, by decide, by decide +kernel, rfl⟩
+theorem rp_3 : Cover (Positive (entry 33 2 8 47 256543 515820 15000)) 2799 2645 [2799] := ⟨by decide, by decide, by decide +kernel, rfl⟩
+theorem rp_4 : Cover (Positive (entry 41 2 8 35 256543 515820 15000)) 2799 2645 [2799] := ⟨by decide, by decide, by decide +kernel, rfl⟩
+theorem rp_5 : Cover (Positive (entry 45 2 8 33 256543 515820 15000)) 2799 2645 [2799] := ⟨by decide, by decide, by decide +kernel, rfl⟩
+theorem rp_6 : Cover (Positive (entry 33 3 7 43 384815 515820 15000)) 2799 2645 [2799] := ⟨by decide, by decide, by decide +kernel, rfl⟩
+theorem rp_7 : Cover (Positive (entry 41 3 7 1 384815 430820 100000)) 2799 2645 [2799] := ⟨by decide, by decide, by decide +kernel, rfl⟩
+theorem rp_8 : Cover (Positive (entry 45 3 7 1 384815 470820 60000)) 2799 2645 [2799] := ⟨by decide, by decide, by decide +kernel, rfl⟩
+theorem rp_9 : Cover (Positive (entry 33 4 6 1 513087 470820 60000)) 2799 2645 [2799] := ⟨by decide, by decide, by decide +kernel, rfl⟩
+theorem rp_10 : Cover (Positive (entry 41 4 6 1 513087 500820 30000)) 2799 2645 [2799] := ⟨by decide, by decide, by decide +kernel, rfl⟩
+theorem rp_11 : Cover (Positive (entry 45 4 6 1 513087 500820 30000)) 2799 2645 [2799] := ⟨by decide, by decide, by decide +kernel, rfl⟩
+theorem rp_12 : Cover (Positive (entry 50 1 11 35 128271 515820 15000)) 2799 2645 [2799] := ⟨by decide, by decide, by decide +kernel, rfl⟩
+theorem rp_13 : Cover (Positive (entry 64 1 11 29 128271 515820 15000)) 2799 2645 [2799] := ⟨by decide, by decide, by decide +kernel, rfl⟩
+theorem rp_14 : Cover (Positive (entry 101 1 11 25 128271 515820 15000)) 2799 2645 [2799] := ⟨by decide, by decide, by decide +kernel, rfl⟩
+theorem rp_15 : Cover (Positive (entry 161 1 11 23 128271 515820 15000)) 2799 2645 [2799] := ⟨by decide, by decide, by decide +kernel, rfl⟩
+theorem rp_16 : Cover (Positive (entry 50 2 10 31 256543 515820 15000)) 2799 2645 [2799] := ⟨by decide, by decide, by decide +kernel, rfl⟩
+theorem rp_17 : Cover (Positive (entry 64 2 10 1 256543 265410 265410)) 2799 2645 [2799] := ⟨by decide, by decide, by decide +kernel, rfl⟩
+theorem rp_18 : Cover (Positive (entry 101 2 10 1 256543 470820 60000)) 2799 2645 [2799] := ⟨by decide, by decide, by decide +kernel, rfl⟩
+theorem rp_19 : Cover (Positive (entry 161 2 10 1 256543 470820 60000)) 2799 2645 [2799] := ⟨by decide, by decide, by decide +kernel, rfl⟩
+theorem rp_20 : Cover (Positive (entry 50 3 9 1 384815 470820 60000)) 2799 2645 [2799] := ⟨by decide, by decide, by decide +kernel, rfl⟩
+theorem rp_21 : Cover (Positive (entry 64 3 9 1 384815 470820 60000)) 2799 2645 [2799] := ⟨by decide, by decide, by decide +kernel, rfl⟩
+theorem rp_22 : Cover (Positive (entry 101 3 9 1 384815 500820 30000)) 2799 2645 [2799] := ⟨by decide, by decide, by decide +kernel, rfl⟩
+theorem rp_23 : Cover (Positive (entry 161 3 9 1 384815 500820 30000)) 2799 2645 [2799] := ⟨by decide, by decide, by decide +kernel, rfl⟩
 
 end Koala6978.Band2581.BooksSrc

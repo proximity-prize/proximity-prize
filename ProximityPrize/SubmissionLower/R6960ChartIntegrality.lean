@@ -83,8 +83,8 @@ theorem cancel_on_normalization (K : Type*) [Field K] [Algebra A K] [IsFractionR
   have vi := integral_of_coprime_clearings K na nb cop v (aa ▸ u.property) (bb ▸ s.property)
   exact ⟨⟨v,vi⟩,Subtype.ext aa.symm⟩
 end
-#print axioms integral_of_coprime_clearings
-#print axioms cancel_on_normalization
+
+
 section Plane
 variable {k : Type*} [Field k]
 abbrev Plane (k : Type*) [Field k] := Polynomial (Polynomial k)
@@ -168,8 +168,8 @@ theorem finite_free [Algebra.IsSeparable (FractionRing (Plane k)) E] (z : k) :
     · exact Or.inr (torsion_free E z r zero u eq)
   exact ⟨fin,inferInstance⟩
 end Plane
-#print axioms torsion_free
-#print axioms finite_free
+
+
 end Lower6960.NormalizedFiber
 
 end
@@ -246,7 +246,7 @@ theorem integral_from_places (F : Type*) [Field F] [Algebra A F] [IsFractionRing
   have root : aeval x f=0 := minpoly.aeval F x
   rwa [←hg,aeval_map_algebraMap] at root
 
-#print axioms integral_from_places
+
 end Lower6960.ChartIntegrality
 
 end

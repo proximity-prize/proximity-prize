@@ -58,18 +58,18 @@ theorem axisRowMap_deg0_of_rect {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (wo
   (axisRowMap_caps ax P (u := U / 2) (J := P.natDegree)
     (fun j i => rectEvaluated_square_axis Crt word hP j i ax) le_rfl).1
 
-theorem axisRowMap_deg0_le_seedDegree (ax : Fin 2) (P : Jet) {u : ℕ}
-    (hP : ∀ j i, ((P.coeff j).coeff i).totalDegree ≤ u) :
-    (axisRowMap ax P).degreeOf 0 ≤ u :=
-  (axisRowMap_caps ax P (u := u) (J := P.natDegree)
-    (fun j i => (MvPolynomial.degreeOf_le_totalDegree _ ax).trans (hP j i)) le_rfl).1
 
-theorem axisRowMap_deg0_of_rowCaps (ax : Fin 2) {P : Jet} {s : Shape} (hP : RowCaps P s) :
-    (axisRowMap ax P).degreeOf 0 ≤ s.U := by
-  refine axisRowMap_deg0_le_seedDegree ax P fun j i => ?_
-  by_cases hz : (P.coeff j).coeff i = 0
-  · simp [hz]
-  · exact (hP j i hz).2.2
+
+
+
+
+
+
+
+
+
+
+
 
 theorem axisRowMap_deg1_of_rowCaps (ax : Fin 2) {P : Jet} {s : Shape} (hP : RowCaps P s) :
     (axisRowMap ax P).degreeOf 1 ≤ s.J := by
@@ -94,11 +94,11 @@ theorem axisRowMap_deg0_dvd {ax : Fin 2} {A B : Jet} {u : ℕ}
   rw [map_mul, MvPolynomial.degreeOf_mul_eq (axisRowMap_ne_zero hA) (axisRowMap_ne_zero hC)] at hu
   omega
 
-theorem axisRowMap_deg0_mul_le {ax : Fin 2} {A B : Jet} {uA uB : ℕ}
-    (hA : (axisRowMap ax A).degreeOf 0 ≤ uA) (hB : (axisRowMap ax B).degreeOf 0 ≤ uB) :
-    (axisRowMap ax (A * B)).degreeOf 0 ≤ uA + uB := by
-  rw [map_mul]
-  exact (MvPolynomial.degreeOf_mul_le 0 _ _).trans (Nat.add_le_add hA hB)
+
+
+
+
+
 
 theorem axisRowMap_deg0_pow {ax : Fin 2} {H : Jet} {u : ℕ}
     (hH : (axisRowMap ax H).degreeOf 0 ≤ u) (c : ℕ) :

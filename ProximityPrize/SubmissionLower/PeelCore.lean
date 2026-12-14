@@ -563,32 +563,32 @@ private theorem peelH_card_one (s A : ℕ) :
       omega
   rw [heq, Finset.card_image_of_injective _ (fun x y h => congrFun h 0), Finset.card_range]
 
-private theorem peelT_card_one (s B L : ℕ) :
-    (peelT 1 s B L).card = if L ≤ min s B then min s B + 1 - L else 0 := by
-  split_ifs with hL
-  · let g : ℕ → (Fin 1 → ℕ) := fun q _ => L + q
-    have heq : peelT 1 s B L = (Finset.range (min s B + 1 - L)).image g := by
-      ext v
-      rw [mem_peelT, Finset.mem_image]
-      simp only [vecW, vecU, vecV, Fin.sum_univ_one, Fin.val_zero, Nat.sub_zero, zero_add, one_mul,
-        Finset.mem_range]
-      constructor
-      · intro ⟨h1, h2, h3⟩
-        refine ⟨v 0 - L, by omega, ?_⟩
-        funext i; fin_cases i
-        change L + (v 0 - L) = v 0
-        omega
-      · rintro ⟨q, hq, rfl⟩
-        simp only [g]
-        omega
-    rw [heq, Finset.card_image_of_injective _ (fun x y h => by
-      have := congrFun h 0; dsimp only [g] at this; omega), Finset.card_range]
-  · rw [Finset.card_eq_zero, Finset.eq_empty_iff_forall_notMem]
-    intro v hv
-    rw [mem_peelT] at hv
-    simp only [vecW, vecU, vecV, Fin.sum_univ_one, Fin.val_zero, Nat.sub_zero, zero_add, one_mul]
-      at hv
-    omega
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 private theorem peelH_card_succ (d s A : ℕ) :
     (peelH (d + 1) s A).card =

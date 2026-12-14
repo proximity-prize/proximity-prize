@@ -1131,11 +1131,11 @@ theorem weight_room (b : Witness) {h : ℕ} (lo : firstHeight ≤ h) (hi : h ≤
   rw [Nat.mul_comm (h-firstHeight) b.B] at more
   omega
 
-theorem cutoff_order (b : Witness) {h : ℕ} (pos : 0 < b.top h) :
-    b.top h-1+2*h*b.reserve < b.shape.m*agreement := by
-  change 0 < b.m*agreement-2*h*b.reserve at pos
-  change b.m*agreement-2*h*b.reserve-1+2*h*b.reserve < b.m*agreement
-  omega
+
+
+
+
+
 
 structure Verified (b : Witness) : Prop where
   node_eq : P1_7_1.nodeRows b.shape = b.nodes

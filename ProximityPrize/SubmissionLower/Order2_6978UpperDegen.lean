@@ -469,16 +469,16 @@ private theorem supplies_from_nodes_scaled {F σ : Type*} [Field F] {d agreement
 
 /-- Point-count bound on regular marks lying on a `z`-independent order-2 hypersurface
 `Q₀(y₀, y₁, y₂) = 0` of total degree `≤ D₀`: `(T_reg.card : ℚ) ≤ D₀^3 * R^2`. -/
-private theorem regular_curve_card_le {u del} {M : P1.ModelAt 33929 u del} {Γ T : Finset K}
-    (F : P1.FamilyAt 179643 M Γ) (sub : T ⊆ Γ)
-    (hhi : M.overhead.toNat ≤ 2753)
+private theorem regular_curve_card_le {u del} {M : P1.ModelAt 33969 u del} {Γ T : Finset K}
+    (F : P1.FamilyAt 179623 M Γ) (sub : T ⊆ Γ)
+    (hhi : M.overhead.toNat ≤ 2799)
     {D₀ : ℕ} (hD₀ : 1 ≤ D₀) (Q₀ : MvPolynomial (Fin 3) FX)
     (hQ_ne : Q₀ ≠ 0) (hQ_tot : Q₀.totalDegree ≤ D₀)
     (hQ_on : ∀ γ ∈ T, MvPolynomial.aeval ![atX (F.scalar γ), atX (F.scalar γ).derivative,
       atX (hasse2 (F.scalar γ))] Q₀ = 0)
     (hS_ne : ∀ γ ∈ T, MvPolynomial.aeval ![atX (F.scalar γ), atX (F.scalar γ).derivative,
       atX (hasse2 (F.scalar γ))] (MvPolynomial.pderiv 2 Q₀) ≠ 0) :
-    (T.card : ℚ) ≤ ((D₀ ^ 3 : ℕ) : ℚ) * MarkedAdaptive.price (Fintype.card I) 133824 179643 ^ 2 := by
+    (T.card : ℚ) ≤ ((D₀ ^ 3 : ℕ) : ℚ) * MarkedAdaptive.price (Fintype.card I) 133870 179623 ^ 2 := by
   classical
   let encode (γ : K) : Fin 3 → FX :=
     ![atX (F.scalar γ), atX (F.scalar γ).derivative, atX (hasse2 (F.scalar γ))]
@@ -492,7 +492,7 @@ private theorem regular_curve_card_le {u del} {M : P1.ModelAt 33929 u del} {Γ T
   have hrec (x : Fin 3 → FX) (hx : x ∈ W) : back x ∈ T ∧ encode (back x) = x := by
     simp only [back, hx, ↓reduceDIte]; exact Classical.choose_spec (Finset.mem_image.mp hx)
   let words (x : Fin 3 → FX) : Polynomial K := F.scalar (back x)
-  have hdeg_mark (γ : K) (hγ : γ ∈ T) : (F.scalar γ).natDegree ≤ 133824 := by
+  have hdeg_mark (γ : K) (hγ : γ ∈ T) : (F.scalar γ).natDegree ≤ 133870 := by
     rcases (F.mark γ (sub hγ)).scalar_degree with h0 | hle
     · simp [h0]
     · change ((F.scalar γ).natDegree : ℤ) ≤ (131072 : ℤ) - 1 + M.overhead at hle
@@ -503,8 +503,8 @@ private theorem regular_curve_card_le {u del} {M : P1.ModelAt 33929 u del} {Γ T
         omega
       | negSucc n => rw [hm] at hle; omega
   have htests : AdaptiveIncidence.Tests (ι := I) W
-      ((D₀ : ℚ) * MarkedAdaptive.price (Fintype.card I) 133824 179643) := by
-    refine supplies_from_nodes_scaled (by decide : 0 < 133824) (by decide : 133824 < 179643)
+      ((D₀ : ℚ) * MarkedAdaptive.price (Fintype.card I) 133870 179623) := by
+    refine supplies_from_nodes_scaled (by decide : 0 < 133870) (by decide : 133870 < 179623)
       W words M.word ?_ ?_ ?_ ?_
     · intro x hx y hy heq
       have hEq : back x = back y := F.distinct (sub (hrec x hx).1) (sub (hrec y hy).1) heq
@@ -516,19 +516,19 @@ private theorem regular_curve_card_le {u del} {M : P1.ModelAt 33929 u del} {Γ T
       exact Finset.mem_filter.mpr ⟨Finset.mem_univ i, hmark.scalar_hits i hi⟩
     · intro sites t hshort ht i
       have htame : t < p := by
-        have : 133824 < p := by decide
+        have : 133870 < p := by decide
         omega
-      obtain ⟨cut, hcut_deg, hdetect⟩ := exists_test2 hD₀ Q₀ hQ_tot sites M.word 133824 t hshort htame i
+      obtain ⟨cut, hcut_deg, hdetect⟩ := exists_test2 hD₀ Q₀ hQ_tot sites M.word 133870 t hshort htame i
       refine ⟨cut, hcut_deg, fun x hx hcommon => ?_⟩
       have hxrec := hrec x hx
       have h1 := hdetect (F.scalar (back x)) (hdeg_mark _ hxrec.1) hcommon
         (hQ_on _ hxrec.1) (hS_ne _ hxrec.1)
       change MvPolynomial.aeval (encode (back x)) cut = 0 ↔ (words x).eval (node i) = M.word i at h1
       rwa [hxrec.2] at h1
-  have hprice_ge1 : (1 : ℚ) ≤ MarkedAdaptive.price (Fintype.card I) 133824 179643 := by
+  have hprice_ge1 : (1 : ℚ) ≤ MarkedAdaptive.price (Fintype.card I) 133870 179623 := by
     rw [MarkedAdaptive.price, show Fintype.card I = 262144 from Fintype.card_fin (2 ^ 18)]
     norm_num
-  have hR_ge1 : (1 : ℚ) ≤ (D₀ : ℚ) * MarkedAdaptive.price (Fintype.card I) 133824 179643 := by
+  have hR_ge1 : (1 : ℚ) ≤ (D₀ : ℚ) * MarkedAdaptive.price (Fintype.card I) 133870 179623 := by
     have hD1 : (1 : ℚ) ≤ (D₀ : ℚ) := by exact_mod_cast hD₀
     nlinarith
   have haff : MvPolynomial.affineDegree
@@ -943,9 +943,9 @@ private theorem weightedRow_eval_in_Kbar (A B : Eqn (Fin 1) FX) (u : Kbar) (S : 
   rw [hemb_eval, map_mul, map_pow, hemb_eval, hemb_alg] at hres
   exact hres
 
-private theorem phantom_oneSeed_card_le {u del} {M : P1.ModelAt 33929 u del} {Γ T : Finset K}
-    (F : P1.FamilyAt 179643 M Γ) (sub : T ⊆ Γ)
-    (hhi : M.overhead.toNat ≤ 2753)
+private theorem phantom_oneSeed_card_le {u del} {M : P1.ModelAt 33969 u del} {Γ T : Finset K}
+    (F : P1.FamilyAt 179623 M Γ) (sub : T ⊆ Γ)
+    (hhi : M.overhead.toNat ≤ 2799)
     {s : ℕ} (hs1 : 1 ≤ s) (A B : Eqn (Fin 1) FX)
     (hA_deg : A.natDegree ≤ 1) (hB_deg : B.natDegree ≤ 2)
     (hA_z : Research6966.NonlinearMarkDegrees.cap (fun _ => 1) s A)
@@ -956,7 +956,7 @@ private theorem phantom_oneSeed_card_le {u del} {M : P1.ModelAt 33929 u del} {Γ
         evalKbar u (F.scalar γ) B ∧
       evalKbar u (F.scalar γ) A ≠ 0) :
     (T.card : ℚ) ≤ ((2 * 1 * s : ℕ) : ℚ) *
-      MarkedAdaptive.price (Fintype.card I) 133824 179643 ^ 2 := by
+      MarkedAdaptive.price (Fintype.card I) 133870 179623 ^ 2 := by
   classical
   let σ := MvPolynomial.bidegreeExponents (Fin 1) 1 s
   let pickU (γ : K) : Kbar := if h : γ ∈ T then Classical.choose (hphantom γ h) else 0
@@ -985,7 +985,7 @@ private theorem phantom_oneSeed_card_le {u del} {M : P1.ModelAt 33929 u del} {Γ
   have hrec (x : σ → Kbar) (hx : x ∈ W) : back x ∈ T ∧ encode (back x) = x := by
     simp only [back, hx, ↓reduceDIte]; exact Classical.choose_spec (Finset.mem_image.mp hx)
   let words (x : σ → Kbar) : Polynomial K := F.scalar (back x)
-  have hdeg_mark (γ : K) (hγ : γ ∈ T) : (F.scalar γ).natDegree ≤ 133824 := by
+  have hdeg_mark (γ : K) (hγ : γ ∈ T) : (F.scalar γ).natDegree ≤ 133870 := by
     rcases (F.mark γ (sub hγ)).scalar_degree with h0 | hle
     · simp [h0]
     · change ((F.scalar γ).natDegree : ℤ) ≤ (131072 : ℤ) - 1 + M.overhead at hle
@@ -1073,9 +1073,9 @@ private theorem phantom_oneSeed_card_le {u del} {M : P1.ModelAt 33929 u del} {Γ
         intro R; exact RingHom.congr_fun hcomp R
       exact hQ_ev Q
   have htests : AdaptiveIncidence.Tests (ι := I) W
-      (MarkedAdaptive.price (Fintype.card I) 133824 179643) := by
-    have h1 := supplies_from_nodes_scaled (F := Kbar) (M := 1) (by decide : 0 < 133824)
-      (by decide : 133824 < 179643) W words M.word
+      (MarkedAdaptive.price (Fintype.card I) 133870 179623) := by
+    have h1 := supplies_from_nodes_scaled (F := Kbar) (M := 1) (by decide : 0 < 133870)
+      (by decide : 133870 < 179623) W words M.word
       (fun x hx y hy heq => by
         have hEq : back x = back y := F.distinct (sub (hrec x hx).1) (sub (hrec y hy).1) heq
         exact (hrec x hx).2.symm.trans ((congrArg encode hEq).trans (hrec y hy).2))
@@ -1085,9 +1085,9 @@ private theorem phantom_oneSeed_card_le {u del} {M : P1.ModelAt 33929 u del} {Γ
         refine hmark.bad.agreement.trans (Finset.card_le_card fun i hi => ?_)
         exact Finset.mem_filter.mpr ⟨Finset.mem_univ i, hmark.scalar_hits i hi⟩)
       (fun sites t hshort ht i => by
-        have hp133 : 133824 < p := by decide
+        have hp133 : 133870 < p := by decide
         have htame : t < p := by omega
-        obtain ⟨c0, v, interpolate⟩ := P1_7_3.interpolation_weights sites 133824 t hshort M.word (node i)
+        obtain ⟨c0, v, interpolate⟩ := P1_7_3.interpolation_weights sites 133870 t hshort M.word (node i)
         let weights (j : Fin (t + 1)) : FX := v j / (j.val.factorial : FX)
         let Q := Research6966.NonlinearMarkRows.weightedRow A B t (c0 - seedEmbedding (M.word i)) weights
         have hQ_ord : Q.natDegree ≤ (2 * t - 1) * 1 + 1 :=
@@ -1137,7 +1137,7 @@ private theorem phantom_oneSeed_card_le {u del} {M : P1.ModelAt 33929 u del} {Γ
       (MvPolynomial.natDegree_affineHilbertPolynomial_ker_bidegreeMap (σ := Fin 1) (k := Kbar)
         (by decide : 0 < 1) (by omega : 0 < s))
   haveI : J.IsPrime := RingHom.ker_isPrime _
-  have hprice_ge1 : (1 : ℚ) ≤ MarkedAdaptive.price (Fintype.card I) 133824 179643 := by
+  have hprice_ge1 : (1 : ℚ) ≤ MarkedAdaptive.price (Fintype.card I) 133870 179623 := by
     rw [MarkedAdaptive.price, show Fintype.card I = 262144 from Fintype.card_fin (2 ^ 18)]
     norm_num
   have haff : MvPolynomial.affineDegree J ≤ ((2 * 1 * s : ℕ) : ℚ) := by
@@ -1166,19 +1166,19 @@ private theorem phantom_oneSeed_card_le {u del} {M : P1.ModelAt 33929 u del} {Γ
 
 /-- **TIGHT CASE B MAIN THEOREM (`1 ≤ s ≤ 30`):**
 When `jacDet G = 0` for a prime linear seed `G` with `jetDegree G = 2`, `seedDegree G ≤ s`
-(`1 ≤ s ≤ 30`), and `M.overhead.toNat ≤ 2753`, the zero set `T ⊆ Γ` of `jetAt G` satisfies:
+(`1 ≤ s ≤ 30`), and `M.overhead.toNat ≤ 2799`, the zero set `T ⊆ Γ` of `jetAt G` satisfies:
 `T.card ≤ 9*(p+1)*s + 3*s + (16*s^3 + 14*s^2 + 2*s) * R^2`,
 dropping Case B from `75.5 Q` to `14.8 Q` at `s = 18` (and `26.8 Q` at `s = 22`). -/
-theorem caseB_zero_card_le_30 {u del} {M : P1.ModelAt 33929 u del} {Γ T : Finset K}
-    (F : P1.FamilyAt 179643 M Γ) (sub : T ⊆ Γ)
-    (hhi : M.overhead.toNat ≤ 2753)
+theorem caseB_zero_card_le_30 {u del} {M : P1.ModelAt 33969 u del} {Γ T : Finset K}
+    (F : P1.FamilyAt 179623 M Γ) (sub : T ⊆ Γ)
+    (hhi : M.overhead.toNat ≤ 2799)
     {G : Jet} {s : ℕ} (hs1 : 1 ≤ s) (hs30 : s ≤ 30)
     (hprime : Prime G) (hslope : G.natDegree = 1) (hjet : jetDegree G = 2)
     (hseed : seedDegree G ≤ s) (hjac : jacDet G = 0)
     (hzeros : ∀ γ ∈ T, jetAt G (M.label γ) (F.scalar γ) = 0) :
     (T.card : ℚ) ≤ ((9 * ((p + 1) * s) + 3 * s : ℕ) : ℚ) +
       (((16 * s ^ 3 + 14 * s ^ 2 + 2 * s : ℕ) : ℚ)) *
-        MarkedAdaptive.price (Fintype.card I) 133824 179643 ^ 2 := by
+        MarkedAdaptive.price (Fintype.card I) 133870 179623 ^ 2 := by
   classical
   have hs_bound : 4 * s ^ 2 + 2 * s < p := by
     change 4 * s ^ 2 + 2 * s < 2130706433; nlinarith
@@ -1190,7 +1190,7 @@ theorem caseB_zero_card_le_30 {u del} {M : P1.ModelAt 33929 u del} {Γ T : Finse
   have hG0_deg : (G.coeff 0).natDegree ≤ 2 := by
     apply Polynomial.natDegree_le_iff_coeff_eq_zero.mpr; intro k hk
     by_contra hne; have := (jetDegree_le G 2).mp (le_of_eq hjet) 0 k hne; omega
-  have hdeg_mark (γ : K) (hγ : γ ∈ T) : (F.scalar γ).natDegree ≤ 133824 := by
+  have hdeg_mark (γ : K) (hγ : γ ∈ T) : (F.scalar γ).natDegree ≤ 133870 := by
     rcases (F.mark γ (sub hγ)).scalar_degree with h0 | hle
     · simp [h0]
     · change ((F.scalar γ).natDegree : ℤ) ≤ (131072 : ℤ) - 1 + M.overhead at hle
@@ -1207,12 +1207,12 @@ theorem caseB_zero_card_le_30 {u del} {M : P1.ModelAt 33929 u del} {Γ T : Finse
     simpa only [Lower6960.Prefix6969Rescue.denominator, Lower6960.Prefix6969Rescue.numerator,
       NativeLostCurve.seed, NativeSurfaceCount.label] using
       Lower6960.Prefix6969Rescue.graph_law hslope (hzeros γ hγ)
-  have hR_ge1 : (1 : ℚ) ≤ MarkedAdaptive.price (Fintype.card I) 133824 179643 := by
+  have hR_ge1 : (1 : ℚ) ≤ MarkedAdaptive.price (Fintype.card I) 133870 179623 := by
     rw [MarkedAdaptive.price, show Fintype.card I = 262144 from Fintype.card_fin (2 ^ 18)]
     norm_num
-  have hR_sq : MarkedAdaptive.price (Fintype.card I) 133824 179643 ≤
-      MarkedAdaptive.price (Fintype.card I) 133824 179643 ^ 2 := by nlinarith
-  have hRnn : (0 : ℚ) ≤ MarkedAdaptive.price (Fintype.card I) 133824 179643 ^ 2 := sq_nonneg _
+  have hR_sq : MarkedAdaptive.price (Fintype.card I) 133870 179623 ≤
+      MarkedAdaptive.price (Fintype.card I) 133870 179623 ^ 2 := by nlinarith
+  have hRnn : (0 : ℚ) ≤ MarkedAdaptive.price (Fintype.card I) 133870 179623 ^ 2 := sq_nonneg _
   rcases degenerate_tight_of_jacDet_eq_zero hs1 hs_bound hprime hslope (le_of_eq hjet) hseed hjac with
     ⟨h0, h1⟩ | ⟨j, h0, h1⟩ | ⟨Q₀, hQ_ne, hQ_tot, hQ_d2_pos, hQ_d2_le, hQ_eval, hS_ne⟩ |
     ⟨c, m, n, U₀, hm1, hms, hn1, hns, hgC_deg, hgC'_deg, hRc_tot, hRc_d2, hRc_eval,
@@ -1228,13 +1228,13 @@ theorem caseB_zero_card_le_30 {u del} {M : P1.ModelAt 33929 u del} {Γ T : Finse
     have hbad : bad.card ≤ 1 :=
       (ZeroSeeds.roots F ((Finset.filter_subset _ T).trans sub) (G.coeff 1) hG1_ne h1
         (fun γ hγ => (Finset.mem_filter.mp hγ).2)).trans hG1_deg
-    have hgood : (good.card : ℚ) ≤ (1 : ℚ) * MarkedAdaptive.price (Fintype.card I) 133824 179643 := by
+    have hgood : (good.card : ℚ) ≤ (1 : ℚ) * MarkedAdaptive.price (Fintype.card I) 133870 179623 := by
       have hneg0 : (-G.coeff 0).natDegree ≤ 2 := by simpa using hG0_deg
       have hneg0_z : ∀ k, ((-G.coeff 0).coeff k).totalDegree = 0 := fun k => by
         rw [Polynomial.coeff_neg, MvPolynomial.totalDegree_neg]; exact h0 k
       simpa using ZeroSeeds.line F ((Finset.filter_subset _ T).trans sub)
-        (by decide : 0 < 1) (by decide : 0 < 133824) (by decide : 133824 < 179643)
-        (by decide : 133824 < p) (G.coeff 1) (-G.coeff 0) hG1_deg hneg0 h1 hneg0_z
+        (by decide : 0 < 1) (by decide : 0 < 133870) (by decide : 133870 < 179623)
+        (by decide : 133870 < p) (G.coeff 1) (-G.coeff 0) hG1_deg hneg0 h1 hneg0_z
         (fun γ hγ => hdeg_mark γ (Finset.mem_filter.mp hγ).1)
         (fun γ hγ => ⟨hlaw γ (Finset.mem_filter.mp hγ).1, (Finset.mem_filter.mp hγ).2⟩)
     have hlin : (1 : ℚ) ≤ ((9 * ((p + 1) * s) + 3 * s : ℕ) : ℚ) := by
@@ -1253,14 +1253,14 @@ theorem caseB_zero_card_le_30 {u del} {M : P1.ModelAt 33929 u del} {Γ T : Finse
       (T.card_filter_add_card_filter_not _).symm
     have hbad : (bad.card : ℚ) ≤ ((3 * ((p + 1) * s) : ℕ) : ℚ) +
         ((((2 * 1 + 2 * 0) * s ^ 2 + 2 * ((1 + 2 * 0) * s) * s : ℕ) : ℚ)) *
-          MarkedAdaptive.price (Fintype.card I) 133824 179643 ^ 2 := by
+          MarkedAdaptive.price (Fintype.card I) 133870 179623 ^ 2 := by
       refine separant_zero_card_le_30 F ((Finset.filter_subset _ T).trans sub) hhi hs1 hs30
         (by decide : 0 < 1 + 2 * 0) hprime hslope hjet hseed (1 : MvPolynomial (Fin 3) FX)
         (by simp) (by simp) (by simp [evalQ0])
         (fun γ hγ => hzeros γ (Finset.mem_filter.mp hγ).1)
         (fun γ hγ => Or.inl (Finset.mem_filter.mp hγ).2)
     have hgood : (good.card : ℚ) ≤ ((2 * 1 * s : ℕ) : ℚ) *
-        MarkedAdaptive.price (Fintype.card I) 133824 179643 ^ 2 := by
+        MarkedAdaptive.price (Fintype.card I) 133870 179623 ^ 2 := by
       let param (γ : K) (k : Fin 2) : FX :=
         if k = j then NativeSurfaceCount.label (M.label γ) j else 0
       have hfixed (γ : K) (k : Fin 2) : Differential.deriv (param γ k) = 0 := by
@@ -1307,12 +1307,12 @@ theorem caseB_zero_card_le_30 {u del} {M : P1.ModelAt 33929 u del} {Γ T : Finse
       have hH_on (γ : K) (_ : γ ∈ good) : evaluate (param γ) (atX (F.scalar γ)) H = 0 := by
         have hne_j : (1 - j : Fin 2) ≠ j := by fin_cases j <;> decide
         simp [H, evaluate, param, hne_j]
-      have hposI : 179643 ≤ Fintype.card I := by
+      have hposI : 179623 ≤ Fintype.card I := by
         rw [show Fintype.card I = 262144 from Fintype.card_fin (2 ^ 18)]; decide
       have hseed' := (seedDegree_le G s).mp hseed
       have hbound := OneSeed.native_at F ((Finset.filter_subset _ T).trans sub) param hfixed j
-        (by decide : 0 < 1) (by omega : 0 < s) (by decide : 0 < 133824)
-        (by decide : 133824 < 179643) hposI (by decide : 133824 < p)
+        (by decide : 0 < 1) (by omega : 0 < s) (by decide : 0 < 133870)
+        (by decide : 133870 < 179623) hposI (by decide : 133870 < p)
         (G.coeff 1) (-G.coeff 0) H hG1_deg (by simpa using hG0_deg) hsupp1 hsupp0
         (fun k => (MvPolynomial.degreeOf_le_totalDegree _ _).trans (hseed' 1 k))
         (fun k => by
@@ -1695,16 +1695,16 @@ theorem caseB_zero_card_le_30 {u del} {M : P1.ModelAt 33929 u del} {Γ T : Finse
     nlinarith
 
 /-- Backwards-compatible `1 ≤ s ≤ 18` wrapper for `caseB_zero_card_le_30`. -/
-theorem caseB_zero_card_le {u del} {M : P1.ModelAt 33929 u del} {Γ T : Finset K}
-    (F : P1.FamilyAt 179643 M Γ) (sub : T ⊆ Γ)
-    (hhi : M.overhead.toNat ≤ 2753)
+theorem caseB_zero_card_le {u del} {M : P1.ModelAt 33969 u del} {Γ T : Finset K}
+    (F : P1.FamilyAt 179623 M Γ) (sub : T ⊆ Γ)
+    (hhi : M.overhead.toNat ≤ 2799)
     {G : Jet} {s : ℕ} (hs1 : 1 ≤ s) (hs18 : s ≤ 18)
     (hprime : Prime G) (hslope : G.natDegree = 1) (hjet : jetDegree G = 2)
     (hseed : seedDegree G ≤ s) (hjac : jacDet G = 0)
     (hzeros : ∀ γ ∈ T, jetAt G (M.label γ) (F.scalar γ) = 0) :
     (T.card : ℚ) ≤ ((9 * ((p + 1) * s) + 3 * s : ℕ) : ℚ) +
       (((16 * s ^ 3 + 14 * s ^ 2 + 2 * s : ℕ) : ℚ)) *
-        MarkedAdaptive.price (Fintype.card I) 133824 179643 ^ 2 :=
+        MarkedAdaptive.price (Fintype.card I) 133870 179623 ^ 2 :=
   caseB_zero_card_le_30 F sub hhi hs1 (by omega) hprime hslope hjet hseed hjac hzeros
 
 end

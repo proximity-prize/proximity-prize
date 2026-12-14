@@ -8,7 +8,7 @@ set_option maxRecDepth 24000
 
 Pure `Init` (zero Mathlib import) kernel replay verifier and complete soundness proof
 for 6-tuple Shave-S2 books `(bf, bg, bmw, mWidY, boc, bsc)` and `I2Cert` witness trees
-(`.L w`, `.E ws`, `.S idx mask l r`). Shared across all near-band windows `[2314, 2448]`.
+(`.L w`, `.E ws`, `.S idx mask l r`). Shared across all near-band windows `[2325, 2428]`.
 -/
 
 namespace Koala6978.Band78.CaseI2Core
@@ -103,11 +103,11 @@ theorem fitsAnyBookS2_mono {books : List BookS2} {pc dc wc oC sC f e v f' e' v' 
 def pairEdge5B (a1 s1 a2 s2 : Nat) : Bool :=
   let asum := Nat.add a1 a2
   let ssum := Nat.add s1 s2
-  (Nat.ble 4 asum && Nat.ble 50 ssum) ||
-  (Nat.ble 5 asum && Nat.ble 45 ssum) ||
-  (Nat.ble 6 asum && Nat.ble 40 ssum) ||
-  (Nat.ble 7 asum && Nat.ble 21 ssum) ||
-  (Nat.ble 8 asum && Nat.ble 19 ssum) ||
+  (Nat.ble 4 asum && Nat.ble 20 ssum) ||
+  (Nat.ble 5 asum && Nat.ble 17 ssum) ||
+  (Nat.ble 6 asum && Nat.ble 14 ssum) ||
+  (Nat.ble 7 asum && Nat.ble 12 ssum) ||
+  (Nat.ble 8 asum && Nat.ble 10 ssum) ||
   (Nat.ble 9 asum && Nat.ble 2 ssum)
 
 theorem pairEdge5B_symm (a1 s1 a2 s2 : Nat) :
@@ -135,6 +135,42 @@ def boxAdjFastGo (cur : List (List FastIvl)) : Nat → List (List FastIvl) → L
 
 def boxAdjFast (cur : List (List FastIvl)) : List Nat :=
   boxAdjFastGo cur 0 cur
+
+def pairEdge5BD (a1 s1 a2 s2 : Nat) : Bool :=
+  let asum := Nat.add a1 a2
+  let ssum := Nat.add s1 s2
+  (Nat.ble 4 asum && Nat.ble 57 ssum) ||
+  (Nat.ble 5 asum && Nat.ble 49 ssum) ||
+  (Nat.ble 6 asum && Nat.ble 42 ssum) ||
+  (Nat.ble 7 asum && Nat.ble 35 ssum) ||
+  (Nat.ble 8 asum && Nat.ble 28 ssum) ||
+  (Nat.ble 9 asum && Nat.ble 22 ssum)
+
+theorem pairEdge5BD_symm (a1 s1 a2 s2 : Nat) :
+    pairEdge5BD a1 s1 a2 s2 = pairEdge5BD a2 s2 a1 s1 := by
+  unfold pairEdge5BD
+  simp only [Nat.add_eq]
+  rw [Nat.add_comm a1 a2, Nat.add_comm s1 s2]
+
+def allPairsEdge5D (s1 s2 : List FastIvl) : Bool :=
+  !s1.isEmpty && !s2.isEmpty &&
+  s1.all (fun x => s2.all (fun y => pairEdge5BD x.a x.slo y.a y.slo))
+
+def adjRowGoD (si : List FastIvl) (i : Nat) : Nat → List (List FastIvl) → Nat → Nat
+  | _, [], acc => acc
+  | j, sj :: rest, acc =>
+    let acc' :=
+      bif Nat.beq i j then acc
+      else bif allPairsEdge5D si sj then Nat.lor acc (Nat.shiftLeft 1 j)
+      else acc
+    adjRowGoD si i (Nat.add j 1) rest acc'
+
+def boxAdjFastDGo (cur : List (List FastIvl)) : Nat → List (List FastIvl) → List Nat
+  | _, [] => []
+  | i, si :: rest => adjRowGoD si i 0 cur 0 :: boxAdjFastDGo cur (Nat.add i 1) rest
+
+def boxAdjFastD (cur : List (List FastIvl)) : List Nat :=
+  boxAdjFastDGo cur 0 cur
 
 def isMisGo (mask : Nat) : Nat → List Nat → Bool
   | _, [] => true
@@ -277,7 +313,7 @@ def checkI2Cert (books : List BookS2) (bprofs : List FastProf) (part : List Nat)
     bif adj.any (fun a => !Nat.beq a 0) then
       let mis := allMis m adj
       let ups := cur.map boxSummary4
-      checkE5WitnessGoW books bprofs part ups mis mis ws
+      checkE5WitnessGoW books bprofs part ups (allMis m (boxAdjFastD cur)) mis ws
     else false
   | cur, .S idx mask l r =>
     let sp := splitByMask mask (cur.getD idx [])
@@ -799,6 +835,127 @@ private theorem boxAdjFast_symm (cur : List (List FastIvl))
   · have heq : i = j := Nat.beq_eq.mp h
     subst heq; rw [h]
 
+private theorem adjRowGoD_testBit (si : List FastIvl) (i j0 : Nat) (l : List (List FastIvl)) (acc k : Nat) :
+    (adjRowGoD si i j0 l acc).testBit k =
+      (acc.testBit k ||
+        if hk : j0 ≤ k ∧ k < j0 + l.length then
+          (!Nat.beq i k) && allPairsEdge5D si (l[k - j0]'(by omega))
+        else false) := by
+  induction l generalizing j0 acc with
+  | nil =>
+    simp only [adjRowGoD, List.length_nil, Nat.add_zero]
+    have hno : ¬ (j0 ≤ k ∧ k < j0) := by omega
+    simp only [hno, ↓reduceDIte, Bool.or_false]
+  | cons sj rest ih =>
+    simp only [adjRowGoD]
+    rw [ih]
+    by_cases hkj : k = j0
+    · subst hkj
+      have hnot : ¬ (k + 1 ≤ k ∧ k < k + 1 + rest.length) := by omega
+      have hin : k ≤ k ∧ k < k + (sj :: rest).length := by simp
+      simp only [Nat.add_eq, hnot, ↓reduceDIte, Bool.or_false, hin, Nat.sub_self, List.getElem_cons_zero]
+      cases hEq : Nat.beq i k
+      · cases hAll : allPairsEdge5D si sj
+        · simp
+        · simp only [Bool.cond_false, Bool.cond_true, Bool.not_false, Bool.true_and]
+          have hbit : (Nat.lor acc (Nat.shiftLeft 1 k)).testBit k = true := by
+            change (acc ||| (1 <<< k)).testBit k = true
+            rw [Nat.testBit_or, Nat.testBit_shiftLeft]
+            simp
+          rw [hbit]
+          simp
+      · simp
+    · have hnot1 : (Nat.shiftLeft 1 j0).testBit k = false := by
+        change (1 <<< j0).testBit k = false
+        rw [Nat.testBit_shiftLeft]
+        by_cases hlt : j0 ≤ k
+        · have hne : k - j0 ≠ 0 := by omega
+          have h1 : (1 : Nat).testBit (k - j0) = false := by
+            cases hm : k - j0 with
+            | zero => omega
+            | succ m => simp [Nat.testBit_succ]
+          simp [hlt, h1]
+        · simp [hlt]
+      have hacc' : (bif Nat.beq i j0 then acc else bif allPairsEdge5D si sj then Nat.lor acc (Nat.shiftLeft 1 j0) else acc).testBit k = acc.testBit k := by
+        cases Nat.beq i j0 <;> cases allPairsEdge5D si sj
+        · rfl
+        · change (acc ||| Nat.shiftLeft 1 j0).testBit k = acc.testBit k
+          rw [Nat.testBit_or, hnot1, Bool.or_false]
+        · rfl
+        · rfl
+      rw [hacc']
+      simp only [Nat.add_eq]
+      by_cases hin : j0 + 1 ≤ k ∧ k < j0 + 1 + rest.length
+      · have hin2 : j0 ≤ k ∧ k < j0 + (sj :: rest).length := by simp only [List.length_cons]; omega
+        simp only [hin, hin2, ↓reduceDIte]
+        have hidx : k - j0 = (k - (j0 + 1)) + 1 := by omega
+        simp [hidx]
+      · have hin2 : ¬ (j0 ≤ k ∧ k < j0 + (sj :: rest).length) := by simp only [List.length_cons]; omega
+        simp only [hin, hin2, ↓reduceDIte]
+
+private theorem boxAdjFastDGo_length (cur : List (List FastIvl)) (i : Nat) (l : List (List FastIvl)) :
+    (boxAdjFastDGo cur i l).length = l.length := by
+  induction l generalizing i with
+  | nil => rfl
+  | cons _ _ ih => simp [boxAdjFastDGo, ih]
+
+private theorem boxAdjFastDGo_getElem (cur : List (List FastIvl)) (i : Nat) (l : List (List FastIvl))
+    (k : Nat) (hk : k < l.length) :
+    (boxAdjFastDGo cur i l)[k]'(by rw [boxAdjFastDGo_length]; exact hk) =
+      adjRowGoD (l[k]'hk) (i + k) 0 cur 0 := by
+  induction l generalizing i k with
+  | nil => cases hk
+  | cons si rest ih =>
+    cases k with
+    | zero => simp [boxAdjFastDGo]
+    | succ k' =>
+      simp only [boxAdjFastDGo, List.getElem_cons_succ]
+      rw [ih (i + 1) k' (Nat.lt_of_succ_lt_succ hk)]
+      congr 1; omega
+
+theorem boxAdjFastD_testBit (cur : List (List FastIvl)) (i : Nat) (hi : i < cur.length) (j : Nat) :
+    ((boxAdjFastD cur)[i]'(by unfold boxAdjFastD; rw [boxAdjFastDGo_length]; exact hi)).testBit j =
+      if hj : j < cur.length then
+        (!Nat.beq i j) && allPairsEdge5D (cur[i]'hi) (cur[j]'hj)
+      else false := by
+  unfold boxAdjFastD
+  rw [boxAdjFastDGo_getElem cur 0 cur i hi]
+  simp only [Nat.zero_add]
+  rw [adjRowGoD_testBit]
+  simp only [Nat.zero_testBit, Bool.false_or, Nat.zero_le, true_and, Nat.zero_add, Nat.sub_zero]
+
+private theorem allPairsEdge5D_symm (s1 s2 : List FastIvl) :
+    allPairsEdge5D s1 s2 = allPairsEdge5D s2 s1 := by
+  by_cases h : allPairsEdge5D s1 s2 = true
+  · rw [h]; symm
+    unfold allPairsEdge5D at h ⊢
+    simp only [Bool.and_eq_true, Bool.not_eq_true', List.all_eq_true] at h ⊢
+    exact ⟨⟨h.1.2, h.1.1⟩, fun y hy x hx => by rw [pairEdge5BD_symm]; exact h.2 x hx y hy⟩
+  · have hf : allPairsEdge5D s1 s2 = false := Bool.eq_false_iff.mpr h
+    rw [hf]; symm
+    apply Bool.eq_false_iff.mpr
+    intro h2
+    unfold allPairsEdge5D at h2
+    simp only [Bool.and_eq_true, Bool.not_eq_true', List.all_eq_true] at h2
+    apply h
+    unfold allPairsEdge5D
+    simp only [Bool.and_eq_true, Bool.not_eq_true', List.all_eq_true]
+    exact ⟨⟨h2.1.2, h2.1.1⟩, fun x hx y hy => by rw [pairEdge5BD_symm]; exact h2.2 y hy x hx⟩
+
+private theorem boxAdjFastD_symm (cur : List (List FastIvl))
+    (i j : Nat) (hi : i < cur.length) (hj : j < cur.length) :
+    ((boxAdjFastD cur)[i]'(by unfold boxAdjFastD; rw [boxAdjFastDGo_length]; exact hi)).testBit j =
+    ((boxAdjFastD cur)[j]'(by unfold boxAdjFastD; rw [boxAdjFastDGo_length]; exact hj)).testBit i := by
+  rw [boxAdjFastD_testBit cur i hi j, boxAdjFastD_testBit cur j hj i]
+  simp only [hj, hi, ↓reduceDIte]
+  rw [allPairsEdge5D_symm]
+  cases h : Nat.beq i j
+  · have hne : i ≠ j := fun heq => by rw [Nat.beq_eq.mpr heq] at h; cases h
+    have h2 : Nat.beq j i = false := Bool.eq_false_iff.mpr fun hji => hne (Nat.beq_eq.mp hji).symm
+    rw [h2]
+  · have heq : i = j := Nat.beq_eq.mp h
+    subst heq; rw [h]
+
 private theorem isMisGo_iff (mask i0 : Nat) (l : List Nat) :
     isMisGo mask i0 l = true ↔
       ∀ k (hk : k < l.length),
@@ -1002,6 +1159,132 @@ theorem exists_mis_superset (cur : List (List FastIvl)) (bad : Nat)
   rw [mem_allMisGo_iff]
   exact ⟨Nat.zero_le _, by simpa using hlt, his⟩
 
+theorem exists_mis_supersetD (cur : List (List FastIvl)) (bad : Nat)
+    (hbound : ∀ j, cur.length ≤ j → bad.testBit j = false)
+    (hind : ∀ i (hi : i < cur.length), bad.testBit i = true →
+      Nat.land bad ((boxAdjFastD cur)[i]'(by unfold boxAdjFastD; rw [boxAdjFastDGo_length]; exact hi)) = 0) :
+    ∃ mis ∈ allMis cur.length (boxAdjFastD cur),
+      ∀ i, i < cur.length → bad.testBit i = true → mis.testBit i = true := by
+  let adj := boxAdjFastD cur
+  have hlen : adj.length = cur.length := boxAdjFastDGo_length cur 0 cur
+  have hsym : ∀ i j (hi : i < cur.length) (hj : j < cur.length),
+      (adj[i]'(hlen ▸ hi)).testBit j = (adj[j]'(hlen ▸ hj)).testBit i :=
+    boxAdjFastD_symm cur
+  have hirr : ∀ i (hi : i < cur.length), (adj[i]'(hlen ▸ hi)).testBit i = false := by
+    intro i hi
+    change ((boxAdjFastD cur)[i]'(by unfold boxAdjFastD; rw [boxAdjFastDGo_length]; exact hi)).testBit i = false
+    rw [boxAdjFastD_testBit cur i hi i]
+    simp [hi]
+  have hstep : ∀ k (hk : k ≤ cur.length) (mask : Nat),
+      (∀ j, cur.length ≤ j → mask.testBit j = false) →
+      (∀ i (hi : i < cur.length), mask.testBit i = true → Nat.land mask (adj[i]'(hlen ▸ hi)) = 0) →
+      (∀ i (hi : i < cur.length), k ≤ i → mask.testBit i = false → Nat.land mask (adj[i]'(hlen ▸ hi)) ≠ 0) →
+      ∃ mis,
+        (∀ j, cur.length ≤ j → mis.testBit j = false) ∧
+        (∀ i (hi : i < cur.length), mis.testBit i = true → Nat.land mis (adj[i]'(hlen ▸ hi)) = 0) ∧
+        (∀ i (hi : i < cur.length), mis.testBit i = false → Nat.land mis (adj[i]'(hlen ▸ hi)) ≠ 0) ∧
+        (∀ i, mask.testBit i = true → mis.testBit i = true) := by
+    intro k
+    induction k with
+    | zero =>
+      intro _ mask hb hindM hmaxM
+      exact ⟨mask, hb, hindM, fun i hi h0 => hmaxM i hi (Nat.zero_le i) h0, fun _ h => h⟩
+    | succ k' ih =>
+      intro hk mask hb hindM hmaxM
+      have hklt : k' < cur.length := Nat.lt_of_succ_le hk
+      by_cases hhit : Nat.land mask (adj[k']'(hlen ▸ hklt)) = 0
+      · let mask' := Nat.lor mask (Nat.shiftLeft 1 k')
+        have hbit : ∀ j, mask'.testBit j = (mask.testBit j || decide (j = k')) := by
+          intro j
+          change (mask ||| (1 <<< k')).testBit j = _
+          rw [Nat.testBit_or, Nat.testBit_shiftLeft]
+          by_cases hje : j = k'
+          · subst hje; simp
+          · have hf : (1 : Nat).testBit (j - k') = false ∨ ¬ k' ≤ j := by
+              by_cases hle : k' ≤ j
+              · left
+                cases hm : j - k' with
+                | zero => omega
+                | succ m => simp [Nat.testBit_succ]
+              · right; exact hle
+            rcases hf with hf | hf
+            · simp [hje, hf]
+            · simp [hje, hf]
+        have hb' : ∀ j, cur.length ≤ j → mask'.testBit j = false := by
+          intro j hj
+          rw [hbit, hb j hj]
+          have hne : j ≠ k' := by omega
+          simp [hne]
+        have hind' : ∀ i (hi : i < cur.length), mask'.testBit i = true →
+            Nat.land mask' (adj[i]'(hlen ▸ hi)) = 0 := by
+          intro i hi hmi
+          rw [land_eq_zero_iff_testBit]
+          intro j hmj
+          rw [hbit] at hmi hmj
+          simp only [Bool.or_eq_true, decide_eq_true_eq] at hmi hmj
+          rcases hmi with hmi | hik
+          · rcases hmj with hmj | hjk
+            · exact (land_eq_zero_iff_testBit _ _).mp (hindM i hi hmi) j hmj
+            · rw [hjk, hsym i k' hi hklt]
+              exact (land_eq_zero_iff_testBit _ _).mp hhit i hmi
+          · rcases hmj with hmj | hjk
+            · subst hik
+              exact (land_eq_zero_iff_testBit _ _).mp hhit j hmj
+            · subst hik; rw [hjk]; exact hirr i hi
+        have hmax' : ∀ i (hi : i < cur.length), k' ≤ i → mask'.testBit i = false →
+            Nat.land mask' (adj[i]'(hlen ▸ hi)) ≠ 0 := by
+          intro i hi hki hmi
+          rw [hbit] at hmi
+          simp only [Bool.or_eq_false_iff, decide_eq_false_iff_not] at hmi
+          have hgt : k' + 1 ≤ i := by omega
+          have hne := hmaxM i hi hgt hmi.1
+          intro hz
+          apply hne
+          rw [land_eq_zero_iff_testBit] at hz ⊢
+          intro j hmj
+          apply hz j
+          rw [hbit, hmj]; rfl
+        obtain ⟨mis, h1, h2, h3, h4⟩ := ih (Nat.le_of_lt hklt) mask' hb' hind' hmax'
+        refine ⟨mis, h1, h2, h3, fun i hi => h4 i (by rw [hbit, hi]; rfl)⟩
+      · have hmax' : ∀ i (hi : i < cur.length), k' ≤ i → mask.testBit i = false →
+            Nat.land mask (adj[i]'(hlen ▸ hi)) ≠ 0 := by
+          intro i hi hki hmi
+          by_cases heq : i = k'
+          · subst heq; exact hhit
+          · exact hmaxM i hi (by omega) hmi
+        exact ih (Nat.le_of_lt hklt) mask hb hindM hmax'
+  obtain ⟨mis, hb, hindM, hmaxM, hsub⟩ := hstep cur.length (Nat.le_refl _) bad hbound hind (fun i hi hge _ => by omega)
+  have hlt : mis < Nat.shiftLeft 1 cur.length := by
+    change mis < 1 <<< cur.length
+    rw [Nat.shiftLeft_eq, Nat.one_mul]
+    have hpow_bound : ∀ n x, (∀ j, n ≤ j → x.testBit j = false) → x < 2 ^ n := by
+      intro n
+      induction n with
+      | zero =>
+        intro x hx
+        have hx0 : x = 0 := Nat.eq_of_testBit_eq fun j => by
+          rw [hx j (Nat.zero_le _), Nat.zero_testBit]
+        subst hx0; decide
+      | succ n ih =>
+        intro x hx
+        have hdiv : x / 2 < 2 ^ n := ih (x / 2) fun j hj => by
+          rw [← Nat.testBit_succ]
+          exact hx (j + 1) (Nat.succ_le_succ hj)
+        have hmod : x % 2 < 2 := Nat.mod_lt x (by decide)
+        have h2 : 2 ^ (n + 1) = 2 * 2 ^ n := by rw [Nat.pow_succ, Nat.mul_comm]
+        omega
+    exact hpow_bound cur.length mis hb
+  have his : isMisGo mis 0 adj = true := by
+    rw [isMisGo_iff]
+    intro k hk
+    have hk' : k < cur.length := hlen ▸ hk
+    simp only [Nat.zero_add]
+    exact ⟨hindM k hk', hmaxM k hk'⟩
+  refine ⟨mis, ?_, fun i _ hbi => hsub i hbi⟩
+  unfold allMis
+  rw [mem_allMisGo_iff]
+  exact ⟨Nat.zero_le _, by simpa using hlt, his⟩
+
 /-! ### 6. Master Soundness Theorem for `checkI2Cert` -/
 
 theorem exists_prof_of_checkI2Cert {books : List BookS2} {bprofs : List FastProf}
@@ -1016,7 +1299,7 @@ theorem exists_prof_of_checkI2Cert {books : List BookS2} {bprofs : List FastProf
       pairEdge5B (xs[i]'hi).a (xs[i]'hi).slo (xs[j]'hj).a (xs[j]'hj).slo = true →
       ¬ (badW.testBit i = true ∧ badW.testBit j = true))
     (hDind : ∀ i j (hi : i < xs.length) (hj : j < xs.length), i ≠ j →
-      pairEdge5B (xs[i]'hi).a (xs[i]'hi).slo (xs[j]'hj).a (xs[j]'hj).slo = true →
+      pairEdge5BD (xs[i]'hi).a (xs[i]'hi).slo (xs[j]'hj).a (xs[j]'hj).slo = true →
       ¬ (badD.testBit i = true ∧ badD.testBit j = true)) :
     ∃ (pIdx : Nat) (hp : pIdx < bprofs.length) (fW5 fD5 cmask : Nat),
       (∀ i, i < xs.length → Nat.land (Nat.shiftRight fW5 i) 1 = 0 → badW.testBit i = false) ∧
@@ -1075,10 +1358,35 @@ theorem exists_prof_of_checkI2Cert {books : List BookS2} {bprofs : List FastProf
             have hpe := hall.2 (xs[i]'hi') (hmem i hi' hi) (xs[j]'hj') (hmem j hj' hj)
             exact hindB i j hi' hj' heq hpe ⟨hbi, hbj⟩
         · simp [hj]
+      have hind_ofD : ∀ bad,
+          (∀ i j (hi : i < xs.length) (hj : j < xs.length), i ≠ j →
+            pairEdge5BD (xs[i]'hi).a (xs[i]'hi).slo (xs[j]'hj).a (xs[j]'hj).slo = true →
+            ¬ (bad.testBit i = true ∧ bad.testBit j = true)) →
+          ∀ i (hi : i < cur.length), bad.testBit i = true →
+            Nat.land bad ((boxAdjFastD cur)[i]'(by unfold boxAdjFastD; rw [boxAdjFastDGo_length]; exact hi)) = 0 := by
+        intro bad hindB i hi hbi
+        rw [land_eq_zero_iff_testBit]
+        intro j hbj
+        rw [boxAdjFastD_testBit cur i hi j]
+        by_cases hj : j < cur.length
+        · simp only [hj, ↓reduceDIte]
+          by_cases heq : i = j
+          · subst heq; simp
+          · have hneq : Nat.beq i j = false := Bool.eq_false_iff.mpr fun h => heq (Nat.beq_eq.mp h)
+            simp only [hneq, Bool.not_false, Bool.true_and]
+            apply Bool.eq_false_iff.mpr
+            intro hall
+            unfold allPairsEdge5D at hall
+            simp only [Bool.and_eq_true, List.all_eq_true] at hall
+            have hi' : i < xs.length := by omega
+            have hj' : j < xs.length := by omega
+            have hpe := hall.2 (xs[i]'hi') (hmem i hi' hi) (xs[j]'hj') (hmem j hj' hj)
+            exact hindB i j hi' hj' heq hpe ⟨hbi, hbj⟩
+        · simp [hj]
       obtain ⟨fW5, hfW5, hWsub⟩ := exists_mis_superset cur badW
         (fun j hj => hWbound j (by omega)) (hind_of badW hWind)
-      obtain ⟨fD5, hfD5, hDsub⟩ := exists_mis_superset cur badD
-        (fun j hj => hDbound j (by omega)) (hind_of badD hDind)
+      obtain ⟨fD5, hfD5, hDsub⟩ := exists_mis_supersetD cur badD
+        (fun j hj => hDbound j (by omega)) (hind_ofD badD hDind)
       obtain ⟨w, hw⟩ := checkE5WitnessGoW_mem hchk fW5 hfW5 fD5 hfD5
       unfold checkWitness4 at hw
       cases hget : getFastProf (Nat.shiftRight w 5) bprofs with

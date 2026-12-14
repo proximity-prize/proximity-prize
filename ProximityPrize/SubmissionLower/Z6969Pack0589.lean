@@ -207,17 +207,17 @@ theorem vanishes {g h:Pade.Row SeedField} (a:Native g) (b:Native h)
   rw [determinant,map_sub,map_mul,map_mul,←left,←right]
   ring
 
-/-- When the determinant is identically zero, a regular mark on the second
-graph satisfies the original helper, even if its first denominator vanishes. -/
-theorem propagates {g h:Pade.Row SeedField} (a:Native g) (b:Native h)
-    (same:determinant a b=0) {K:Type*} [Field K] (ev:Equation→+*K) (v:K)
-    (regular:ev (den b)≠0) (law:ev (den b)*v=ev (rhs b)) :
-    ev (den a)*v=ev (rhs a) := by
-  have id:=congrArg ev same
-  rw [determinant,map_sub,map_zero,sub_eq_zero,map_mul,map_mul,←law] at id
-  apply mul_left_cancel₀ regular
-  calc ev (den b)*(ev (den a)*v)=ev (den a)*(ev (den b)*v) := by ring
-    _ = _ := id
+
+
+
+
+
+
+
+
+
+
+
 
 private theorem product_cap {w:Fin 2→ℕ} {v u:ℕ} {A B:Equation}
     (a:cap w v A) (b:cap w u B):cap w (v+u) (A*B) := by
@@ -274,55 +274,55 @@ theorem of_prime {H:Jet} (prime:Prime H) (slope:H.natDegree=1) :
   have gp:=(PhysicalHelperTariff.primitive prime slope)
   exact ⟨PhysicalHelperTariff.graphOf H,N,gp,rfl,(HelperWeightCap.native_degree N gp).symm⟩
 
-/-- A zero graph determinant identifies both primitive integer representatives
-up to a unit, and therefore identifies the two measured native degrees. -/
-theorem associated_of_zero {G H:Pade.Row SeedField} (A:Native G) (B:Native H)
-    (ga:G.primitive) (hb:H.primitive) (zero:GraphIntersection.determinant A B=0):
-    Associated A.poly B.poly := by
-  classical
-  let _:=UniqueFactorizationMonoid.strongNormalizationMonoid (α:=Equation)
-  let _:=UniqueFactorizationMonoid.toNormalizedGCDMonoid Equation
-  letI : UniqueFactorizationMonoid Jet:=Polynomial.uniqueFactorizationMonoid (D:=Equation)
-  have equal:den A*rhs B=den B*rhs A:=sub_eq_zero.mp zero
-  have cross:C (den B)*A.poly=C (den A)*B.poly:=by
-    rw [←NativeProjectedWitness.graph_eq A ga,←NativeProjectedWitness.graph_eq B hb]
-    have same:=congrArg (fun x:Equation=>C x:Equation→Jet) equal
-    simp only [map_mul] at same
-    linear_combination same
-  have ir:=NativeWitnessBank.irreducible A ga
-  have mult:A.poly∣C (den A)*B.poly:=cross ▸ dvd_mul_left A.poly _
-  have d:A.poly∣B.poly:=ir.prime.dvd_or_dvd mult |>.resolve_left (by
-    intro dv
-    have le:=natDegree_le_of_dvd dv (C_ne_zero.mpr (NativeGraphExceptional.den_ne A ga))
-    rw [NativeGraphMarks.slope_degree A ga,natDegree_C] at le
-    omega)
-  exact ir.associated_of_dvd (NativeWitnessBank.irreducible B hb) d
-
-theorem same_degrees {G H:Pade.Row SeedField} (A:Native G) (B:Native H)
-    (ga:G.primitive) (hb:H.primitive) (zero:GraphIntersection.determinant A B=0):
-    G.graphDegree=H.graphDegree ∧ seedDegree A.poly=seedDegree B.poly := by
-  have assoc:=associated_of_zero A B ga hb zero
-  have mono {x y:Jet} (nz:y≠0) (div:x∣y):jetDegree x≤jetDegree y ∧ seedDegree x≤seedDegree y:=by
-    obtain ⟨z,eq⟩:=div
-    have ne:x*z≠0:=eq ▸ nz
-    rw [eq,jetDegree_mul (left_ne_zero_of_mul ne) (right_ne_zero_of_mul ne),
-      seedDegree_mul (left_ne_zero_of_mul ne) (right_ne_zero_of_mul ne)]
-    omega
-  obtain ⟨y1,z1⟩:=mono B.primitive.ne_zero assoc.dvd
-  obtain ⟨y2,z2⟩:=mono A.primitive.ne_zero assoc.symm.dvd
-  rw [←HelperWeightCap.native_degree A ga,←HelperWeightCap.native_degree B hb]
-  exact ⟨Nat.le_antisymm y1 y2,Nat.le_antisymm z1 z2⟩
 
 
-theorem same_mark {G H:Pade.Row SeedField} (A:Native G) (B:Native H) (ga:G.primitive)
-    (hb:H.primitive) (zero:GraphIntersection.determinant A B=0)
-    {F:Type*} [Field F] (eval:Jet→+*F) : eval A.poly=0 ↔ eval B.poly=0 := by
-  have same:=associated_of_zero A B ga hb zero
-  constructor
-  · intro h
-    exact zero_dvd_iff.mp (h ▸ _root_.map_dvd eval same.dvd)
-  · intro h
-    exact zero_dvd_iff.mp (h ▸ _root_.map_dvd eval same.symm.dvd)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 end
 end Research6969.HelperGraph
@@ -350,8 +350,8 @@ open scoped Classical Differential
 set_option maxRecDepth 9000
 set_option maxHeartbeats 1600000
 
-theorem bounded {u del} {M:P1.ModelAt 33929 u del} {Γ:Finset K} (F:P1.FamilyAt 179643 M Γ)
-    (hi:M.overhead.toNat≤2753) (paid:Finset K) (A B:Finset Surface) (mainGeo:∀q∈A,Parent q) (rescueGeo:∀q∈B,Parent q)
+theorem bounded {u del} {M:P1.ModelAt 33969 u del} {Γ:Finset K} (F:P1.FamilyAt 179623 M Γ)
+    (hi:M.overhead.toNat≤2799) (paid:Finset K) (A B:Finset Surface) (mainGeo:∀q∈A,Parent q) (rescueGeo:∀q∈B,Parent q)
     (mainSources rescueSources:Finset (Ideal Ambient)) (ma:∀Q∈mainSources,Active Q) (ra:∀Q∈rescueSources,Active Q)
     (mo:∀q∈A,∃Q∈mainSources,q.asIdeal=Q.comap toJet) (ro:∀q∈B,∃Q∈rescueSources,q.asIdeal=Q.comap toJet)
     (m r:Book) (wm wr:Fin 4→ℕ) (m0:m.ordinateCredit=wm 0) (m12:m.seedCredit=wm 1+wm 2)
@@ -360,7 +360,7 @@ theorem bounded {u del} {M:P1.ModelAt 33929 u del} {Γ:Finset K} (F:P1.FamilyAt 
     (sizeM:mass mainSources 1≤m.seedMass) (sizeR:mass rescueSources 1≤r.seedMass)
     {G:Pade.Row SeedField} (N:Native G) (gp:G.primitive) (nonlinear:2≤G.graphDegree)
     {degree U limit:ℕ} (pos:0<U) (dp:0<degree) (phys:131071+M.overhead≤(degree:ℤ))
-    (gap:degree<179643) (tame:degree<p) (width:∀ j i,((N.poly.coeff j).coeff i).totalDegree≤U)
+    (gap:degree<179623) (tame:degree<p) (width:∀ j i,((N.poly.coeff j).coeff i).totalDegree≤U)
     (cover:∀ z∈Γ,z∈paid ∨ (∃q∈A,∀P∈q.asIdeal,jetAt P (M.label z) (F.scalar z)=0) ∨
       ((evaluate (label (M.label z)) (atX (F.scalar z)) (den N)*atX (F.scalar z).derivative=
         evaluate (label (M.label z)) (atX (F.scalar z)) (rhs N)) ∧
@@ -402,8 +402,8 @@ theorem bounded {u del} {M:P1.ModelAt 33929 u del} {Γ:Finset K} (F:P1.FamilyAt 
     (surviving:=S.card) card_le_card_sdiff_add_card _ count mainSeed (wcap.trans rescueSeed) fair
   omega
 
-theorem small {u del} {M:P1.ModelAt 33929 u del} {Γ:Finset K} (F:P1.FamilyAt 179643 M Γ)
-    (hi:M.overhead.toNat≤2753) (paid:Finset K) (A B:Finset Surface) (mainGeo:∀q∈A,Parent q) (rescueGeo:∀q∈B,Parent q)
+theorem small {u del} {M:P1.ModelAt 33969 u del} {Γ:Finset K} (F:P1.FamilyAt 179623 M Γ)
+    (hi:M.overhead.toNat≤2799) (paid:Finset K) (A B:Finset Surface) (mainGeo:∀q∈A,Parent q) (rescueGeo:∀q∈B,Parent q)
     (mainSources rescueSources:Finset (Ideal Ambient)) (ma:∀Q∈mainSources,Active Q) (ra:∀Q∈rescueSources,Active Q)
     (mo:∀q∈A,∃Q∈mainSources,q.asIdeal=Q.comap toJet) (ro:∀q∈B,∃Q∈rescueSources,q.asIdeal=Q.comap toJet)
     (m r:Book) (wm wr:Fin 4→ℕ) (m0:m.ordinateCredit=wm 0) (m12:m.seedCredit=wm 1+wm 2)
@@ -412,7 +412,7 @@ theorem small {u del} {M:P1.ModelAt 33929 u del} {Γ:Finset K} (F:P1.FamilyAt 17
     (sizeM:mass mainSources 1≤m.seedMass) (sizeR:mass rescueSources 1≤r.seedMass)
     {G:Pade.Row SeedField} (N:Native G) (gp:G.primitive) (nonlinear:2≤G.graphDegree)
     {degree U limit:ℕ} (pos:0<U) (dp:0<degree) (phys:131071+M.overhead≤(degree:ℤ))
-    (gap:degree<179643) (tame:degree<p) (width:∀ j i,((N.poly.coeff j).coeff i).totalDegree≤U)
+    (gap:degree<179623) (tame:degree<p) (width:∀ j i,((N.poly.coeff j).coeff i).totalDegree≤U)
     (cover:∀ z∈Γ,z∈paid ∨ (∃q∈A,∀P∈q.asIdeal,jetAt P (M.label z) (F.scalar z)=0) ∨
       ((evaluate (label (M.label z)) (atX (F.scalar z)) (den N)*atX (F.scalar z).derivative=
         evaluate (label (M.label z)) (atX (F.scalar z)) (rhs N)) ∧
@@ -463,7 +463,7 @@ theorem compensate (w c n v : ℕ) (cap : n ≤ v) :
 theorem graph_exit {u del} {M : Model u del} {Γ T : Finset K}
     (F : Family M Γ) (sub : T⊆Γ) {G : Jet} (prime : Prime G) (slope : G.natDegree=1)
     {a U d : ℕ} (low : 2≤K1_14_2_2_2_1.jetDegree G) (hp : 0<U) (caps : RowCaps G (graphShape a U))
-    (physical : 131071+M.overhead≤(d:ℤ)) (dp : 0<d) (gap : d<179643) (tame : d<p)
+    (physical : 131071+M.overhead≤(d:ℤ)) (dp : 0<d) (gap : d<179623) (tame : d<p)
     {S : Finset Surface} (geo : ∀q∈S,Parent q)
     (src : Finset (Ideal Ambient)) (active : ∀J∈src,Active J)
     (origin : ∀q∈S,∃J∈src,q.asIdeal=J.comap toJet)
@@ -485,7 +485,7 @@ theorem graph_exit {u del} {M : Model u del} {Γ T : Finset K}
     by_cases hz : (G.coeff j).coeff i = 0
     · simp [hz]
     · exact (caps j i hz).2.2
-  have fit : 179643≤Fintype.card I := by
+  have fit : 179623≤Fintype.card I := by
     rw [show Fintype.card I=262144 from Fintype.card_fin (2^18)]
     decide
   have counted := NativeSurfaceCount.regular_equation F sub proj.primitive.ne_zero
@@ -500,7 +500,7 @@ theorem graph_exit {u del} {M : Model u del} {Γ T : Finset K}
       NativeLostCurve.seed,NativeSurfaceCount.label] using reg γ mem)
   have rounded := NativeSurfaceCount.round_price (bad:=0) (marks:=T.card) (g:=f.natDegree)
     (v:=K1_14_4.seedDegree f) (r:=H.graphDegree-1) (u:=U) (n:=Fintype.card I)
-    (a:=179643) (d:=d) (by simpa using counted)
+    (a:=179623) (d:=d) (by simpa using counted)
   simp only [Nat.zero_add] at rounded
   change T.card≤f.natDegree*JointRouted.seedWeight d U^2+
     2*K1_14_4.seedDegree f*JointRouted.seedWeight d U*JointRouted.ordWeight d (H.graphDegree-1) at rounded
@@ -525,51 +525,51 @@ theorem graph_exit {u del} {M : Model u del} {Γ T : Finset K}
   simp only [Fin.sum_univ_four]
   omega
 
-theorem coefficient_mono : Monotone JointLedger.coefficient := by
-  intro j k le
-  unfold JointLedger.coefficient
-  apply Nat.mul_le_mul_right
-  apply Nat.sub_le_sub_right
-  exact Nat.add_le_add (Research6969.Near6969FactorPrice.rate_mono (max_le_max le_rfl le))
-    (Nat.mul_le_mul_left _ le)
 
-theorem marked_exit {u del} {M : Model u del} {Γ T : Finset K}
-    (F : Family M Γ) (sub : T⊆Γ) (hi : M.overhead.toNat≤2753)
-    {S : Finset Surface} (geo : ∀q∈S,Parent q)
-    (src : Finset (Ideal Ambient)) (active : ∀J∈src,Active J)
-    (origin : ∀q∈S,∃J∈src,q.asIdeal=J.comap toJet)
-    (on : ∀γ∈T,∃q∈S,OnSurface F q γ)
-    (credit : Fin 4→ℕ) {e v : ℕ} (ec : mass src 0 ≤ e) (vc : mass src 1 ≤ v)
-    (small : e<64) (char : (2*e-1)*v<p) :
-    T.card ≤ (∑k,credit k*mass src k)+
-      (JointLedger.coefficient e-credit 1)*v+2*e^2 := by
-  obtain ⟨f,proj⟩ := JointProjection.exists_product S geo
-  have measures := JointProjection.measures proj src active origin
-  have deg := measures.1.trans ec
-  have actual := JointMarked.owned_count F sub hi f proj.primitive proj.separable
-    (deg.trans_lt small) measures.2
-    ((Nat.mul_le_mul
-      (Nat.sub_le_sub_right (Nat.mul_le_mul_left 2 deg) 1) vc).trans_lt char) (by
-      intro γ mem
-      obtain ⟨q,hq,mark⟩ := on γ mem
-      simpa [jetAt,Polynomial.eval_map] using mark _ (proj.vanishes hq))
-  by_cases z : f.natDegree=0
-  · simp only [z, JointMarked.price, if_true] at actual
-    exact actual.trans (Nat.zero_le _)
-  rw [JointMarked.price, if_neg z] at actual
-  have lin : (Research6969.Near6969FactorPrice.rate (max 3 f.natDegree)+2*f.natDegree-1)*
-      (p*mass src 1) ≤ JointLedger.coefficient e * mass src 1 := by
-    rw [←Nat.mul_assoc]
-    exact Nat.mul_le_mul (coefficient_mono deg) le_rfl
-  have curve : (max 3 f.natDegree-1)*f.natDegree ≤ 2*e^2 := by
-    have ep : 1≤e := (Nat.pos_of_ne_zero z).trans_le deg
-    have b : max 3 f.natDegree-1 ≤ 2*e := by
-      have h : max 3 f.natDegree ≤ 2*e+1 := max_le (by omega) (by omega)
-      omega
-    simpa only [pow_two,Nat.mul_assoc] using Nat.mul_le_mul b deg
-  have pay := compensate (JointLedger.coefficient e) (credit 1) (mass src 1) v vc
-  simp only [Fin.sum_univ_four]
-  omega
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 end
 end Lower6960.Prefix6969Early
@@ -653,16 +653,16 @@ structure Packet {u del} {M : Model u del} {Γ} (F : Family M Γ)
   projected : Equation
   project : JointProjection.Product parents projected
   geo : ∀ q∈parents,Parent q
-  terminal : ∀ q∈parents,TerminalBanks.Pass Crt (word M) 179643 Research6969.SpreadCatalogue.shape q
+  terminal : ∀ q∈parents,TerminalBanks.Pass Crt (word M) 179623 Research6969.SpreadCatalogue.shape q
   degree_cap : projected.natDegree ≤ e
   seed_cap : K1_14_4.seedDegree projected ≤ v
   bill : paid.card+ord*projected.natDegree+seed*K1_14_4.seedDegree projected≤fee
   cover : ∀ z∈Γ,z∈paid ∨ ∃q∈parents,OnSurface F q z
 
-private theorem cap_nat {n k : ℕ} {q : ℚ}
-    (cap : (n : ℚ) ≤ q) (rounded : q < (k : ℚ)+1) : n ≤ k := by
-  apply Nat.le_of_lt_succ
-  exact_mod_cast cap.trans_lt rounded
+
+
+
+
 
 structure Exit where
   mDegree : ℕ
@@ -687,76 +687,76 @@ structure Exit.Valid (x : Exit) (main : Prefix6969Main.Plan)
   rWidth : rescue.history rp.stop 1 < (x.rWidth : ℚ)+1
   tame : x.marked=true → x.rDegree<64 ∧ (2*x.rDegree-1)*x.rWidth<p
 
-theorem settle {u del} {M : Model u del} {Γ} (F : Family M Γ)
-    {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    {main : Prefix6969Main.Plan} {mp : Pricing} {band : Band}
-    (mainValid : main.Valid) (mainPrice : mp.Valid main band)
-    {first extra a low floor : ℕ} {outer : P1_7.Bank}
-    (mainSource : main.Sources first band.last outer extra a low floor)
-    {rescue : Prefix6969Rescue.Plan} {rp : EarlyPrice}
-    (rescueSource : rescue.Sources first band.last) (rescuePrice : rp.Valid rescue band)
-    (x : Exit) (checks : x.Valid main rescue rp) (firstPositive : 0<first)
-    (lo : first ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ band.last)
-    (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
-    (residues : ∀ γ∈Γ, MarkResidues D (M.label γ) (F.scalar γ))
-    {G : Jet} (phys : HelperPhysicalModel.Model Crt G) (prime : Prime G)
-    (slope : G.natDegree = 1) (seeded : UsesSeed G) (caps : RowCaps G rescue.primeShape)
-    (known : PrefixRows.Common (evaluated Crt (word M) outer.shape
-      (HelperSource.cutoffCount outer.shape 179643 M.overhead.toNat 10-1)) G)
-    (nonlinear : 2 ≤ jetDegree G)
-    (mainDegree : a ≤ jetDegree G) (mainSeed : low ≤ seedDegree G)
-    (mainFloor : floor ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
-      (131071-M.overhead.toNat-1) phys.raw)
-    (rescueDegree : rescue.degree ≤ jetDegree G) (rescueSeed : rescue.seedFloor ≤ seedDegree G)
-    (rescueFloor : rescue.physicalFloor ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
-      (131071-M.overhead.toNat-1) phys.raw) :
-    Nonempty (Packet F Crt (mp.fee+rp.fee+x.extra band rp) (mp.retainedCredit 0)
-      (mp.retainedCredit 1+mp.retainedCredit 2) x.mDegree x.mWidth) := by
-  obtain ⟨R,J,Q,B,paid,A,S,_,pay,ms,rs,mg,mo,rg,covered⟩ :=
-    Prefix6969Pair.produce F Crt mainValid mainPrice mainSource rescueSource rescuePrice firstPositive
-      lo hi noPole residues phys prime slope seeded caps known mainDegree mainSeed mainFloor
-      rescueDegree rescueSeed rescueFloor
-  have ma (P) (mem : P∈J.final) : Active P := (J.kept_geom (mem_filter.mp mem).1).1
-  have ra (P) (mem : P∈B.final) : Active P :=
-    (Q.parent_geom (Prefix6969Rescue.Invoice.Book.final_initial B mem)).1
-  let T := Γ.filter (fun γ => jetAt G (M.label γ) (F.scalar γ)=0 ∧
-    Prefix6969Rescue.regular G (M.label γ) (F.scalar γ) ∧ ∃q∈S,OnSurface F q γ)
-  have tr : T⊆Γ := filter_subset _ _
-  have rgeo : ∀ q∈S,Parent q := fun q h => (rg q h).1
-  have rorigin : ∀ q∈S,∃P∈B.final,q.asIdeal=P.comap toJet := fun q h => (rg q h).2.2
-  have ton : ∀γ∈T,∃q∈S,OnSurface F q γ := fun _ h => (mem_filter.mp h).2.2.2
-  have rd := cap_nat (rs 0) checks.rDegree
-  have rw := cap_nat (rs 1) checks.rWidth
-  have hiAll : M.overhead.toNat≤2753 := hi.trans (by cases band <;> decide)
-  have exit : T.card ≤ Prefix6969Rescue.Invoice.charge B rp.credit+x.extra band rp := by
-    cases hm : x.marked
-    · have cc : RowCaps G (graphShape rp.degree rp.seed) := rescuePrice.graph_shape ▸ caps
-      have ph : 131071+M.overhead≤((131071+band.last:ℕ):ℤ) := by
-        push_cast
-        omega
-      simpa only [Exit.extra,hm,Bool.false_eq_true,ite_false,Prefix6969Rescue.Invoice.charge,add_assoc] using
-        graph_exit F tr prime slope nonlinear rescuePrice.seed_pos cc ph
-          (by cases band <;> decide) (by cases band <;> decide) (by cases band <;> decide)
-          rgeo B.final ra rorigin ton
-          (fun _ h => (mem_filter.mp h).2.1) (fun _ h => (mem_filter.mp h).2.2.1) rp.credit rd rw
-    · obtain ⟨small,char⟩ := checks.tame hm
-      simpa only [Exit.extra,hm,ite_true,Prefix6969Rescue.Invoice.charge,add_assoc] using
-        marked_exit F tr hiAll rgeo B.final ra rorigin ton rp.credit rd rw small char
-  obtain ⟨f,project⟩ := JointProjection.exists_product A (fun q h => (mg q h).1)
-  have measures := JointProjection.measures project J.final ma mo
-  have credit := JointProjection.credit project J.final ma mo mp.retainedCredit
-    (e:=f.natDegree) (v:=K1_14_4.seedDegree f) le_rfl le_rfl
-  change _ ≤ mp.charge J.final at credit
-  refine ⟨⟨paid∪T,A,f,project,fun q h=>(mg q h).1,fun q h=>(mg q h).2,
-    measures.1.trans (cap_nat (ms 0) checks.mDegree),
-    measures.2.trans (cap_nat (ms 1) checks.mWidth),?_,?_⟩⟩
-  · have union := card_union_le paid T
-    omega
-  · intro γ mem
-    rcases covered γ mem with taken|⟨_,q,hq,on⟩|resc
-    · exact Or.inl (mem_union_left _ taken)
-    · exact Or.inr ⟨q,hq,on⟩
-    · exact Or.inl (mem_union_right _ (mem_filter.mpr ⟨mem,resc⟩))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 end
 end Lower6960.Prefix6969Early
@@ -782,7 +782,7 @@ open Research6966
 baseline of every nontrivial exception at the near endpoint. -/
 theorem split {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2490 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2587)
+    (lo : 2522 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2587)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ∈Γ, MarkResidues D (M.label γ) (F.scalar γ)) :
     ∃ R : Prefix6969Wide.Rows F Crt, R.out.exception = 1 ∨
@@ -799,7 +799,7 @@ theorem split {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
   refine ⟨R, ?_⟩
   rcases R.out.kind with unit | common
   · exact Or.inl unit
-  have hiAll : M.overhead.toNat ≤ 33929 := hi.trans (by decide)
+  have hiAll : M.overhead.toNat ≤ 33969 := hi.trans (by decide)
   obtain ⟨line, jd, jmax, sd, smax, nonlinear⟩ :=
     Prefix6969Helper.helper_common_caps Crt (word M) lo hiAll
       common.1 common.2.2.1 common.2.1 common.2.2.2
@@ -840,7 +840,7 @@ open Research6969 _root_.Research6966 Research6966
 open scoped Classical BigOperators Differential
 
 abbrev affineFee : ℕ :=
-  p*61+(3*(133658*61)^2*(262144-133658)^3)/(179643-133658)^3
+  p*61+(3*(133658*61)^2*(262144-133658)^3)/(179623-133658)^3
 
 private theorem affine_roots {u deleted} {M : Model u deleted} {Γ T : Finset K}
     (F : Family M Γ) (sub : T⊆Γ) (hi : M.overhead.toNat≤2587)

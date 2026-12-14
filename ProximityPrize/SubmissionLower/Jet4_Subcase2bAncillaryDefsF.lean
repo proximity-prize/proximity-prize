@@ -91,8 +91,8 @@ def r1m0Tree : ShrunkM0Tree := (.splitJ 43 (.splitB 141 (.splitJ 23 (.splitB 71 
 def r2m0Tree : ShrunkM0Tree := (.splitJ 19 (.splitB 71 (.splitJ 11 (.splitB 36 (.splitJ 7 .leaf .leaf) .leaf) (.splitB 37 .leaf .leaf)) (.splitJ 11 .leaf (.splitB 106 .leaf .leaf))) (.splitB 72 (.splitJ 28 (.splitB 39 .leaf .leaf) (.splitB 40 .leaf (.splitJ 32 .leaf .leaf))) (.splitJ 28 (.splitB 107 (.splitJ 24 .leaf .leaf) (.splitJ 24 .leaf .leaf)) (.splitB 107 (.splitJ 32 .leaf (.splitB 90 .leaf .leaf)) (.splitJ 32 (.splitB 124 .leaf .leaf) (.splitB 124 (.splitJ 34 .leaf .leaf) (.splitJ 34 .leaf (.splitB 133 .leaf .leaf))))))))
 def r3m0Tree : ShrunkM0Tree := (.splitB 37 (.splitJ 8 (.splitB 19 .leaf .leaf) (.splitB 20 .leaf .leaf)) (.splitJ 8 (.splitB 55 .leaf .leaf) (.splitB 55 .leaf (.splitJ 11 .leaf .leaf))))
 
-theorem r1m0Tree_ok : checkShrunkM0Tree (10667, 4667, 0) 31 124 1 281 3 83 1 27 r1m0Tree = true := by decide +kernel
-theorem r2m0Tree_ok : checkShrunkM0Tree (32160, 13920, 0) 23 219 1 141 3 36 1 12 r2m0Tree = true := by decide +kernel
-theorem r3m0Tree_ok : checkShrunkM0Tree (32160, 13920, 0) 2 1273 1 73 3 13 1 4 r3m0Tree = true := by decide +kernel
+theorem r1m0Tree_ok : checkShrunkM0Tree (10667, 4667, 0) 26 180 1 281 3 83 1 27 r1m0Tree = true := by decide +kernel
+theorem r2m0Tree_ok : checkShrunkM0Tree (32160, 13920, 0) 8 765 1 141 3 36 1 12 r2m0Tree = true := by decide +kernel
+
 
 end Koala6978.Jet4.Subcase2bAncillaryDefs

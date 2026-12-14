@@ -19,18 +19,16 @@ open Koala6978.Band78.RescueCore (NormalPiece)
 open Koala6978.Band78.RescueSpecsCore (NormalSpec EarlySpec early_card_of_spec normal_piece_of_spec)
 open Koala6978.Band78A1.Helper5 (helperBank helperReserve helperCutoff helperSub)
 open Koala6978.Band78A1.PairBanks (bankWDeep bankDDeep resWDeep resDDeep)
-open Koala6978.Band78A1.RescueSrc (bankK3 resK3 numCls clsBank clsRes numSolo soloBank soloRes)
+open Koala6978.Band78A1.RescueSrc (numSolo soloBank soloRes)
 open scoped Classical
 
-abbrev envShape : Shape := ⟨2978, 4145, 900, 231000⟩
+abbrev envShape : Shape := ⟨2978, 4145, 900, 400000⟩
 
 inductive StageId where
   | h0 (k : Fin 5)
   | hR (k : Fin 5)
   | wd
   | dd
-  | k3
-  | cls (idx : Fin numCls)
   | solo (idx : Fin numSolo)
   deriving DecidableEq
 
@@ -39,8 +37,6 @@ def stageOfId : StageId → P1_7.Bank × ℕ
   | .hR k => (helperBank k, helperReserve k)
   | .wd => (bankWDeep, resWDeep)
   | .dd => (bankDDeep, resDDeep)
-  | .k3 => (bankK3, resK3)
-  | .cls idx => (clsBank idx, clsRes idx)
   | .solo idx => (soloBank idx, soloRes idx)
 
 structure EarlyEntry where
@@ -88,35 +84,35 @@ def NormalEntry.toSpec (e : NormalEntry) : NormalSpec :=
     eStop := e.eStop, vStop := e.vStop, τNum := e.τNum, τDen := e.τDen,
     scaleNum := e.scaleNum, scaleDen := e.scaleDen }
 
-def EarlyEntry.ok (e : EarlyEntry) : Bool := e.toSpec.ok 2345 2448
-def NormalEntry.ok (e : NormalEntry) : Bool := e.toSpec.ok 2345 2448 envShape
+def EarlyEntry.ok (e : EarlyEntry) : Bool := e.toSpec.ok 2356 2491
+def NormalEntry.ok (e : NormalEntry) : Bool := e.toSpec.ok 2356 2491 envShape
 
 theorem avoids_helper_res0 {h : ℕ} (hi : h ≤ 131070) {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
     (k : Fin 5) {G : Jet} (hav : ∃ Q ∈ helperSub Crt word k, ¬ G ∣ Q) :
-    ∃ Q ∈ evaluated Crt word (helperBank k).shape (Lower6960.HelperSource.cutoffCount (helperBank k).shape 179643 h 0 - 1), ¬ G ∣ Q := by
+    ∃ Q ∈ evaluated Crt word (helperBank k).shape (Lower6960.HelperSource.cutoffCount (helperBank k).shape 179623 h 0 - 1), ¬ G ∣ Q := by
   obtain ⟨Q, hQ, hnd⟩ := hav
   have hle1 : Q ∈ evaluated Crt word (helperBank k).shape (helperCutoff k h) :=
     KoalaRect.rectEvaluated_le Crt word _ _ _ hQ
-  have hcut : helperCutoff k h ≤ Lower6960.HelperSource.cutoffCount (helperBank k).shape 179643 h 0 - 1 := by
+  have hcut : helperCutoff k h ≤ Lower6960.HelperSource.cutoffCount (helperBank k).shape 179623 h 0 - 1 := by
     unfold helperCutoff Lower6960.HelperSource.cutoffCount; omega
   exact ⟨Q, evaluated_mono Crt word rfl rfl rfl le_rfl hcut hle1, hnd⟩
 
 theorem avoids_helper_resR {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
     (k : Fin 5) {G : Jet} (hav : ∃ Q ∈ helperSub Crt word k, ¬ G ∣ Q) :
-    ∃ Q ∈ evaluated Crt word (helperBank k).shape (Lower6960.HelperSource.cutoffCount (helperBank k).shape 179643 h (helperReserve k) - 1), ¬ G ∣ Q := by
+    ∃ Q ∈ evaluated Crt word (helperBank k).shape (Lower6960.HelperSource.cutoffCount (helperBank k).shape 179623 h (helperReserve k) - 1), ¬ G ∣ Q := by
   obtain ⟨Q, hQ, hnd⟩ := hav
   exact ⟨Q, KoalaRect.rectEvaluated_le Crt word _ _ _ hQ, hnd⟩
 
 theorem early_card_of_entry {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2345 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2448)
+    (lo : 2356 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2491)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (prime : Prime G) (slope : G.natDegree = 1)
     (e : EarlyEntry) (hok : e.ok = true)
     (hjd2 : 2 ≤ jetDegree G) (hjd : jetDegree G ≤ e.a) (hsd : seedDegree G ≤ e.s)
     (hrows : ∀ sid ∈ e.ids,
-      ∃ Q ∈ evaluated Crt (word M) (stageOfId sid).1.shape (Lower6960.HelperSource.cutoffCount (stageOfId sid).1.shape 179643 M.overhead.toNat (stageOfId sid).2 - 1), ¬ G ∣ Q) :
+      ∃ Q ∈ evaluated Crt (word M) (stageOfId sid).1.shape (Lower6960.HelperSource.cutoffCount (stageOfId sid).1.shape 179623 M.overhead.toNat (stageOfId sid).2 - 1), ¬ G ∣ Q) :
     (Γ.filter (fun γ => jetAt G (M.label γ) (F.scalar γ) = 0)).card ≤ e.totalCap := by
   refine early_card_of_spec (by decide) F Crt e.toSpec hok lo hi noPole residues prime slope hjd2 hjd hsd ?_
   intro st hst
@@ -125,14 +121,14 @@ theorem early_card_of_entry {u del} {M : Model u del} {Γ : Finset K} (F : Famil
 
 theorem normal_piece_of_entry {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2345 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2448)
+    (lo : 2356 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2491)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (prime : Prime G) (slope : G.natDegree = 1)
     (e : NormalEntry) (hok : e.ok = true)
     (hjd2 : 2 ≤ jetDegree G) (hjd : jetDegree G ≤ e.a) (hsd : seedDegree G ≤ e.s)
     (hrows : ∀ sid ∈ e.ids,
-      ∃ Q ∈ evaluated Crt (word M) (stageOfId sid).1.shape (Lower6960.HelperSource.cutoffCount (stageOfId sid).1.shape 179643 M.overhead.toNat (stageOfId sid).2 - 1), ¬ G ∣ Q) :
+      ∃ Q ∈ evaluated Crt (word M) (stageOfId sid).1.shape (Lower6960.HelperSource.cutoffCount (stageOfId sid).1.shape 179623 M.overhead.toNat (stageOfId sid).2 - 1), ¬ G ∣ Q) :
     Nonempty (NormalPiece F Crt envShape (Γ.filter (fun γ => jetAt G (M.label γ) (F.scalar γ) = 0)) e.fee e.eStop e.vStop) := by
   refine normal_piece_of_spec (by decide : envShape.J ≤ envShape.B) (by decide) F Crt e.toSpec hok lo hi noPole residues prime slope hjd hsd ?_
   intro st hst
