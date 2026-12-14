@@ -1,6 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralCompanion6407
 import ProximityPrize.SubmissionBinaryLower.NativePlaceNonzeroSquareMass6407
-import ProximityPrize.SubmissionBinaryLower.NativePlaceNonzeroSquareContacts6407
+import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceNonzeroSquareContacts6407
 set_option Elab.async false
 
 -- merged module NativePlaceGeneralPoleArithmetic6407
@@ -454,6 +454,102 @@ theorem general_pole_high (x : F) {a b p q r V M f O g R k U lam : E}
     omega
   exact general_pole_high_arithmetic m θ d h m0 q0 hb fast slow
 
+
+theorem general_pole_high_three (x : F) {a b p q r V M f O g R k U lam : E}
+    (an : a≠0) (bn : b≠0) (qn : q≠0) (Mn : M≠0) (gn : g≠0) (ln : lam≠0)
+    (kn : k≠0) (Un : U≠0) (gu : ord x g=0) (l0 : ord x lam=0)
+    (ds : rationalDerivative (q*O)≠0)
+    (line : q*V+p=M*a*(g*R)^2) (det : M^2*k=p^2+q*r)
+    (der : rationalDerivative k=rationalDerivative (q*O)*R^2)
+    (quot : M^2*U=r+q*V^2) (frep : f=a*b/M) (qf : q^2=lam*f+M*O^2)
+    (mO : ord x M=1) (a0 : 0≤ord x a) (b1 : 1≤ord x b)
+    (q0 : 1≤ord x q) (O0 : 1≤ord x O) (r2 : r=0 ∨ 2≤ord x r)
+    (pqr : V≠0 → ord x V≤0 →
+      (p=0 ∨ 7≤2*ord x p+ord x V) ∧ (5≤2*ord x q+ord x V) ∧
+      (r=0 ∨ 9≤2*ord x r+ord x V)) :
+    1≤ord x (rationalDerivative (q*O)*U) := by
+  let θ := ord x q
+  let d := ord x (rationalDerivative (q*O))
+  let h := ord x U
+  have On : O≠0 := fun z => ds (by rw [z,mul_zero,general_derivative_zero])
+  have qOn := mul_ne_zero qn On
+  have ordO := rational_derivative_lower_order x qOn ds
+  rw [ord_mul x qn On] at ordO
+  change θ+ord x O-(θ+ord x O)%2≤d at ordO
+  rw [ord_mul x ds Un]
+  change 1≤d+h
+  have n : r+q*V^2≠0 := quot ▸ mul_ne_zero (pow_ne_zero _ Mn) Un
+  have close : (V=0 ∨ 1≤ord x V) → 1≤d+h := by
+    intro e
+    have qV : q*V^2=0 ∨ 2≤ord x (q*V^2) := by
+      by_cases z : V=0
+      · exact Or.inl (by rw [z,zero_pow (by decide : (2:ℕ)≠0),mul_zero])
+      rw [ord_mul x qn (pow_ne_zero _ z),ord_pow x z]
+      exact Or.inr (by have h := e.resolve_left z; omega)
+    have o := general_ord_add_lower x n r2 qV
+    rw [min_self,←quot,ord_mul x (pow_ne_zero _ Mn) Un,ord_pow x Mn,mO] at o
+    have qz : 1≤θ := q0
+    change 2≤2+h at o
+    omega
+  by_cases z : V=0
+  · exact close (Or.inl z)
+  by_cases o : 1≤ord x V
+  · exact close (Or.inr o)
+  let m := -ord x V
+  have vo : ord x V= -m := by simp only [m,neg_neg]
+  have m0 : 0≤m := by unfold m; omega
+  obtain ⟨pp,qq,rr⟩ := pqr z (by omega)
+  rw [vo] at pp qq rr
+  change 5≤2*θ+ -m at qq
+  have qv : q*V^2=0 ∨ θ-2*m≤ord x (q*V^2) := by
+    rw [ord_mul x qn (pow_ne_zero _ z),ord_pow x z,vo]
+    exact Or.inr (by unfold θ; omega)
+  have h0 := general_ord_add_lower x n r2 qv
+  rw [←quot,ord_mul x (pow_ne_zero _ Mn) Un,ord_pow x Mn,mO] at h0
+  have hb : min 0 (θ-2*m-2)≤h := by
+    change min 2 (θ-2*m)≤2+h at h0
+    rcases le_total (2:ℤ) (θ-2*m) with p|p
+    · rw [min_eq_left p] at h0
+      rw [min_eq_left (by omega)]
+      omega
+    · rw [min_eq_right p] at h0
+      rw [min_eq_right (by omega)]
+      omega
+  have kmin (extra : ℤ)
+      (pPay : p=0 ∨ m+3+extra≤2*ord x p)
+      (rPay : r=0 ∨ m+3+extra≤θ+ord x r) :
+      m+1+extra≤ord x k := by
+    have a : p^2=0 ∨ m+3+extra≤ord x (p^2) := by
+      by_cases pz : p=0
+      · exact Or.inl (by rw [pz,zero_pow (by decide : (2:ℕ)≠0)])
+      rw [ord_pow x pz]
+      exact Or.inr (by simpa only [Nat.cast_ofNat] using pPay.resolve_left pz)
+    have b : q*r=0 ∨ m+3+extra≤ord x (q*r) := by
+      by_cases rz : r=0
+      · exact Or.inl (by rw [rz,mul_zero])
+      rw [ord_mul x qn rz]
+      exact Or.inr (rPay.resolve_left rz)
+    have e := general_ord_add_lower x (det ▸ mul_ne_zero (pow_ne_zero _ Mn) kn) a b
+    rw [min_self,←det,ord_mul x (pow_ne_zero _ Mn) kn,ord_pow x Mn,mO] at e
+    omega
+  have kd (Rn : R≠0) : m+4≤d+2*ord x R := by
+    have dz : rationalDerivative k≠0 := der.symm ▸ mul_ne_zero ds (pow_ne_zero _ Rn)
+    have e := kmin 4 (pp.imp_right (by omega)) (rr.imp_right (by omega))
+    have u := rational_derivative_lower_of_bound x kn dz (m+5) (by omega)
+    rw [der,ord_mul x ds (pow_ne_zero _ Rn),ord_pow x Rn] at u
+    change (m+5)-(m+5)%2≤d+2*ord x R at u
+    omega
+  by_cases small : θ≤m+1
+  · have dominates : p=0 ∨ ord x q+ord x V<ord x p := by
+      rw [vo]
+      change p=0 ∨ θ+ -m<ord x p
+      exact pp.imp_right (by omega)
+    obtain ⟨Rn,eq⟩ := general_ord_polar x qn z Mn an gn gu line dominates
+    rw [vo,mO] at eq
+    change θ + -m=1+ord x a+2*ord x R at eq
+    have k1 := kd Rn
+    omega
+  · omega
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 

@@ -1,14 +1,17 @@
--- This revision builds on gunjoh001, Yukon submission f38476ae-f27d-451a-92bd-030ce624df71.
--- Adapted from public Yukon PRs 779 (patternrecognition9-del) and 781 (RKursatV).
+-- Extends the 64.46 proof by gunjoh001 (Yukon da3d43e5), itself based on
+-- the public work of patternrecognition9-del and RKursatV.
 import ProximityPrize.Benchmark.BinaryTargetLower
-import ProximityPrize.SubmissionBinaryLower.ProtocolComplete6410
+import ProximityPrize.SubmissionBinaryLower.GroupOfProtocolComplete6410
 set_option Elab.async false
 
 namespace ProximityPrize.Benchmark.Binary
+open ProximityPrize.SubmissionBinaryLower
 
-/-- The binary 64.38-bit certificate at radius 79,013,116 / 2^28. -/
-theorem candidate : ProtocolClaim 6438 79013116 268435456 :=
-  ProximityPrize.SubmissionBinaryLower.B6410ProtocolComplete.protocol_6410
+/-- Greatest safe dyadic with denominator 2^40 below the next Hamming step. -/
+theorem candidate : ProtocolClaim 6446 323973808127 1099511627776 :=
+  B6410ProtocolComplete.interval _ _
+    (by norm_num [B6410Radius.radius, B6410Radius.numerator, B6410Radius.denominator, claimedRadius, div_le_div_iff₀])
+    (by norm_num [claimedRadius])
 
 end ProximityPrize.Benchmark.Binary
 

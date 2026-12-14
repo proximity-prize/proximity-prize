@@ -1,5 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralPoleContacts6407
-import ProximityPrize.SubmissionBinaryLower.NativePlaceBranch6407
+import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceBetaSource6407
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace

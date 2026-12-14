@@ -1,5 +1,5 @@
-import ProximityPrize.SubmissionBinaryLower.GradedShearLine6407
-import ProximityPrize.SubmissionBinaryLower.HomogeneousShearResultant6407
+import ProximityPrize.SubmissionBinaryLower.GroupOfGradedShearLine6407
+import ProximityPrize.SubmissionBinaryLower.GroupOfHomogeneousShearResultant6407
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6407GradedShear

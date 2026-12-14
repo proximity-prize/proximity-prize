@@ -1,5 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalResultantOrders6407
-import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalPlaneOrders6407
+import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaTerminalPowerOrders6407
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalSourceOrders6407
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalCost6407
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalSlopeOrders6407
@@ -340,7 +340,7 @@ theorem NativeAlphaData.TerminalData.point_rows {D : KerD45Data} {s : KerD45Syzy
     (q2 : q^2=(D.gj 2*D.gj 1).derivative) (r2 : r^2=(D.gj 1*D.gj 0).derivative)
     (Tn : T≠0) (norm : (D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<445000)
+    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<469000)
     (cap : ∀ i,D.k i≤3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x : L)
