@@ -1407,12 +1407,6 @@ theorem subspace_node_rank_le_5 (m B J T : ℕ) (hm : 0 < m) (a_cut : ℕ → �
     _ ≤ ∑ s ∈ Finset.range (B + 1), rowSum24 m J T (min s J) s (a_cut s) :=
         Finset.sum_le_sum fun s _ => rowSum24_ge m J T s (a_cut s) hm
 
-theorem node_rank_le_5 (m B J T : ℕ) (hm : 0 < m) (a_cut : ℕ → ℕ) (x y : K1_13.Geom) :
-    24 * (Module.finrank K1_13.Geom
-      (LinearMap.range ((localConstraintAt m x y).domRestrict (boxSpace5 B J T))) : ℤ) ≤
-      ∑ s ∈ Finset.range (B + 1), rowSum24 m J T (min s J) s (a_cut s) :=
-  subspace_node_rank_le_5 m B J T hm a_cut (boxSpace5 B J T) le_rfl x y
-
 /-! ### Exact `Box5` Moments (`layerCard5`, `layerIdx24`) & Euler Space Dimension Lower Bound -/
 
 /-- Exact number of 5-jet monomials of degree `s`, index `≤ J`, and `e 4 ≤ T`. -/
@@ -1591,18 +1585,6 @@ theorem mem_box5SymFinset (B J T : ℕ) (e : JetExp5) :
   constructor
   · rintro ⟨s, hs, rfl, hj, ht⟩; exact ⟨by omega, hj, ht⟩
   · rintro ⟨hb, hj, ht⟩; exact ⟨e.weight gradeWeight5, by omega, rfl, hj, ht⟩
-
-theorem box5SymFinset_card (B J T : ℕ) :
-    ((box5SymFinset B J T).card : ℤ) = ∑ s ∈ Finset.range (B + 1), layerCard5 s J T := by
-  have hdisj : Set.PairwiseDisjoint (↑(Finset.range (B + 1)) : Set ℕ) (fun s => layerColumns5 s J T) := by
-    intro s₁ _ s₂ _ hne
-    dsimp only [Function.onFun]
-    rw [Finset.disjoint_left]
-    intro e h1 h2
-    rw [mem_layerColumns5] at h1 h2
-    exact hne (h1.1.symm.trans h2.1)
-  rw [box5SymFinset, Finset.card_biUnion hdisj, Nat.cast_sum]
-  exact Finset.sum_congr rfl fun s _ => layerColumns5_card s J T
 
 /-- Untapered Euler polynomial space: `BoxEligible5 B J T` and `differentialWeight D < m * A`. -/
 def EulerEligible5 (m A D B J T : ℕ) (e : SourceExp5) : Prop :=
@@ -1976,107 +1958,6 @@ theorem flayerIdx24_eq (s J T : ℕ) : flayerIdx24 s J T = layerIdx24 s J T := b
     have hlt : J < 4 * k := by omega
     rw [if_pos hlt]
   rw [hhead, htail, add_zero]
-
-/-- Plateau constancy: for `s ≥ J` (and `T ≤ J`), `layerCard5 s J T` is independent of `s`. -/
-theorem layerCard5_plateau {s J T : ℕ} (hs : J ≤ s) :
-    layerCard5 s J T = layerCard5 J J T := by
-  rw [← flayerCard5_eq, ← flayerCard5_eq]
-  unfold flayerCard5
-  have hmin : min (min s T) (J / 4) = min (min J T) (J / 4) := by omega
-  rw [hmin, fsum_zero_eq_sum_range, fsum_zero_eq_sum_range]
-  apply Finset.sum_congr rfl
-  intro k hk
-  have hk' := Finset.mem_range.mp hk
-  simp only [fcum]
-  have h1 : ¬ ((s : ℤ) - k < 0 || (J : ℤ) - 4 * k < 0) = true := by simp; omega
-  have h2 : ¬ ((J : ℤ) - k < 0 || (J : ℤ) - 4 * k < 0) = true := by simp; omega
-  rw [if_neg h1, if_neg h2]
-  have hv1 : min ((J : ℤ) - 4 * k) (3 * ((s : ℤ) - k)) = (J : ℤ) - 4 * k := by omega
-  have hv2 : min ((J : ℤ) - 4 * k) (3 * ((J : ℤ) - k)) = (J : ℤ) - 4 * k := by omega
-  rw [hv1, hv2]
-  have hneg (z : ℤ) (hz : z < 0) : fden z = 0 := by
-    rcases z with n | m
-    · exact absurd hz (not_lt.mpr (Int.natCast_nonneg n))
-    · rfl
-  simp only [
-    hneg _ (by omega : (J : ℤ) - 4 * k - ((s : ℤ) - k) - 1 < 0),
-    hneg _ (by omega : (J : ℤ) - 4 * k - ((s : ℤ) - k) - 2 < 0),
-    hneg _ (by omega : (J : ℤ) - 4 * k - ((s : ℤ) - k) - 3 < 0),
-    hneg _ (by omega : (J : ℤ) - 4 * k - 2 * ((s : ℤ) - k) - 3 < 0),
-    hneg _ (by omega : (J : ℤ) - 4 * k - 2 * ((s : ℤ) - k) - 4 < 0),
-    hneg _ (by omega : (J : ℤ) - 4 * k - 2 * ((s : ℤ) - k) - 5 < 0),
-    hneg _ (by omega : (J : ℤ) - 4 * k - 3 * ((s : ℤ) - k) - 6 < 0),
-    hneg _ (by omega : (J : ℤ) - 4 * k - ((J : ℤ) - k) - 1 < 0),
-    hneg _ (by omega : (J : ℤ) - 4 * k - ((J : ℤ) - k) - 2 < 0),
-    hneg _ (by omega : (J : ℤ) - 4 * k - ((J : ℤ) - k) - 3 < 0),
-    hneg _ (by omega : (J : ℤ) - 4 * k - 2 * ((J : ℤ) - k) - 3 < 0),
-    hneg _ (by omega : (J : ℤ) - 4 * k - 2 * ((J : ℤ) - k) - 4 < 0),
-    hneg _ (by omega : (J : ℤ) - 4 * k - 2 * ((J : ℤ) - k) - 5 < 0),
-    hneg _ (by omega : (J : ℤ) - 4 * k - 3 * ((J : ℤ) - k) - 6 < 0)]
-
-/-- Plateau constancy: for `s ≥ J`, `layerIdx24 s J T` is independent of `s`. -/
-theorem layerIdx24_plateau {s J T : ℕ} (hs : J ≤ s) :
-    layerIdx24 s J T = layerIdx24 J J T := by
-  rw [← flayerIdx24_eq, ← flayerIdx24_eq]
-  unfold flayerIdx24
-  have hmin : min (min s T) (J / 4) = min (min J T) (J / 4) := by omega
-  rw [hmin, fsum_zero_eq_sum_range, fsum_zero_eq_sum_range]
-  apply Finset.sum_congr rfl
-  intro k hk
-  have hk' := Finset.mem_range.mp hk
-  have hneg_d (z : ℤ) (hz : z < 0) : fden z = 0 := by
-    rcases z with n | m
-    · exact absurd hz (not_lt.mpr (Int.natCast_nonneg n))
-    · rfl
-  have hneg_p (z : ℤ) (hz : z < 0) : fpre z = 0 := by
-    rcases z with n | m
-    · exact absurd hz (not_lt.mpr (Int.natCast_nonneg n))
-    · rfl
-  have hcum_eq : fcum (s - k : ℤ) (J - 4 * k : ℤ) = fcum (J - k : ℤ) (J - 4 * k : ℤ) := by
-    simp only [fcum]
-    have h1 : ¬ ((s : ℤ) - k < 0 || (J : ℤ) - 4 * k < 0) = true := by simp; omega
-    have h2 : ¬ ((J : ℤ) - k < 0 || (J : ℤ) - 4 * k < 0) = true := by simp; omega
-    rw [if_neg h1, if_neg h2]
-    have hv1 : min ((J : ℤ) - 4 * k) (3 * ((s : ℤ) - k)) = (J : ℤ) - 4 * k := by omega
-    have hv2 : min ((J : ℤ) - 4 * k) (3 * ((J : ℤ) - k)) = (J : ℤ) - 4 * k := by omega
-    rw [hv1, hv2]
-    simp only [
-      hneg_d _ (by omega : (J : ℤ) - 4 * k - ((s : ℤ) - k) - 1 < 0),
-      hneg_d _ (by omega : (J : ℤ) - 4 * k - ((s : ℤ) - k) - 2 < 0),
-      hneg_d _ (by omega : (J : ℤ) - 4 * k - ((s : ℤ) - k) - 3 < 0),
-      hneg_d _ (by omega : (J : ℤ) - 4 * k - 2 * ((s : ℤ) - k) - 3 < 0),
-      hneg_d _ (by omega : (J : ℤ) - 4 * k - 2 * ((s : ℤ) - k) - 4 < 0),
-      hneg_d _ (by omega : (J : ℤ) - 4 * k - 2 * ((s : ℤ) - k) - 5 < 0),
-      hneg_d _ (by omega : (J : ℤ) - 4 * k - 3 * ((s : ℤ) - k) - 6 < 0),
-      hneg_d _ (by omega : (J : ℤ) - 4 * k - ((J : ℤ) - k) - 1 < 0),
-      hneg_d _ (by omega : (J : ℤ) - 4 * k - ((J : ℤ) - k) - 2 < 0),
-      hneg_d _ (by omega : (J : ℤ) - 4 * k - ((J : ℤ) - k) - 3 < 0),
-      hneg_d _ (by omega : (J : ℤ) - 4 * k - 2 * ((J : ℤ) - k) - 3 < 0),
-      hneg_d _ (by omega : (J : ℤ) - 4 * k - 2 * ((J : ℤ) - k) - 4 < 0),
-      hneg_d _ (by omega : (J : ℤ) - 4 * k - 2 * ((J : ℤ) - k) - 5 < 0),
-      hneg_d _ (by omega : (J : ℤ) - 4 * k - 3 * ((J : ℤ) - k) - 6 < 0)]
-  have hpre_eq : fcumPrefix (s - k) (J - 4 * k) = fcumPrefix (J - k) (J - 4 * k) := by
-    unfold fcumPrefix fbase
-    dsimp only
-    have hu1 : min (J - 4 * k) (3 * (s - k) + 1) = J - 4 * k := by omega
-    have hu2 : min (J - 4 * k) (3 * (J - k) + 1) = J - 4 * k := by omega
-    simp only [hu1, hu2, Nat.sub_self, Nat.cast_zero, mul_zero, zero_mul, add_zero]
-    simp only [
-      hneg_p _ (by omega : ((J - 4 * k : ℕ) : ℤ) - (((s - k : ℕ) : ℤ) + 1) < 0),
-      hneg_p _ (by omega : ((J - 4 * k : ℕ) : ℤ) - (((s - k : ℕ) : ℤ) + 2) < 0),
-      hneg_p _ (by omega : ((J - 4 * k : ℕ) : ℤ) - (((s - k : ℕ) : ℤ) + 3) < 0),
-      hneg_p _ (by omega : ((J - 4 * k : ℕ) : ℤ) - (2 * ((s - k : ℕ) : ℤ) + 3) < 0),
-      hneg_p _ (by omega : ((J - 4 * k : ℕ) : ℤ) - (2 * ((s - k : ℕ) : ℤ) + 4) < 0),
-      hneg_p _ (by omega : ((J - 4 * k : ℕ) : ℤ) - (2 * ((s - k : ℕ) : ℤ) + 5) < 0),
-      hneg_p _ (by omega : ((J - 4 * k : ℕ) : ℤ) - (3 * ((s - k : ℕ) : ℤ) + 6) < 0),
-      hneg_p _ (by omega : ((J - 4 * k : ℕ) : ℤ) - (((J - k : ℕ) : ℤ) + 1) < 0),
-      hneg_p _ (by omega : ((J - 4 * k : ℕ) : ℤ) - (((J - k : ℕ) : ℤ) + 2) < 0),
-      hneg_p _ (by omega : ((J - 4 * k : ℕ) : ℤ) - (((J - k : ℕ) : ℤ) + 3) < 0),
-      hneg_p _ (by omega : ((J - 4 * k : ℕ) : ℤ) - (2 * ((J - k : ℕ) : ℤ) + 3) < 0),
-      hneg_p _ (by omega : ((J - 4 * k : ℕ) : ℤ) - (2 * ((J - k : ℕ) : ℤ) + 4) < 0),
-      hneg_p _ (by omega : ((J - 4 * k : ℕ) : ℤ) - (2 * ((J - k : ℕ) : ℤ) + 5) < 0),
-      hneg_p _ (by omega : ((J - 4 * k : ℕ) : ℤ) - (3 * ((J - k : ℕ) : ℤ) + 6) < 0)]
-  rw [hcum_eq, hpre_eq]
 
 /-- Fast pure-`Nat`-backed kernel version of `rowSum24` (zero `Finset.sum`, truncated `part2b`). -/
 def frowSum24 (m J T d s a_cut : ℕ) : ℤ :=

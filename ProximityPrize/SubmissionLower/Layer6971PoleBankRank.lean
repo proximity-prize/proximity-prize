@@ -60,4 +60,3 @@ theorem rank {Γ s} (P : PoleData Γ s) (L : ResidueChart P) (a : Shape)
 
 end
 end Koala6971.PoleRanks
-#print axioms Koala6971.PoleRanks.rank

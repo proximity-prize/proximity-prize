@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionLower.Rescue739Pure00
+import ProximityPrize.SubmissionLower.Fast017
 import ProximityPrize.SubmissionLower.Rescue739Pure01
 
 set_option autoImplicit false

@@ -6,7 +6,7 @@ set_option Elab.async false
 set_option maxRecDepth 18000
 set_option backward.isDefEq.respectTransparency false
 
-/-! Minimal standalone CRT pole chart for 69.79 (`A = 179,643`, `H = 33,929`)
+/-! Minimal standalone CRT pole chart for 69.82 (`A = 179,613`, `H = 33,989`)
 and any `(h, A)` anchored model/family. Imports only `ListProofA` and
 `Pack_K1_14_3_2_7Proof`, avoiding legacy Far/Middle packs. -/
 
@@ -18,8 +18,8 @@ open K1_14 (L liftPoly)
 open K1_14_1 (PoleData CRTLift MarkResidues nodeL)
 open scoped Polynomial
 
-abbrev Model (u : P1.Words) (deleted : Finset I) := P1.ModelAt 33929 u deleted
-abbrev Family {u deleted} (M : Model u deleted) (Γ : Finset K) := P1.FamilyAt 179643 M Γ
+abbrev Model (u : P1.Words) (deleted : Finset I) := P1.ModelAt 33989 u deleted
+abbrev Family {u deleted} (M : Model u deleted) (Γ : Finset K) := P1.FamilyAt 179613 M Γ
 
 private def AdjacentChart {h A : ℕ} {u del} (M : P1.ModelAt h u del) {Γ} (F : P1.FamilyAt A M Γ)
     (H : Polynomial L) : Prop :=
@@ -147,7 +147,6 @@ theorem of_family {h A : ℕ} {u del} (M : P1.ModelAt h u del) {Γ} (F : P1.Fami
   obtain ⟨D, _, regular, residues⟩ := chart_poles M F H chart
   exact ⟨D, P0_10_1.crt_lift D, regular, residues⟩
 
-#print axioms of_family
 
 end
 end Lower6960.Far6978PoleChart

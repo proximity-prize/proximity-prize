@@ -188,14 +188,6 @@ theorem availableMass_mono (hcount : ∀ b j, remaining b j = fastRemaining b j)
   exact Finset.sum_le_sum fun k _ => remaining_anti
     (Nat.add_le_add_left (Nat.mul_le_mul_right _ (by omega : k + 1 - L₂ ≤ k + 1 - L₁)) _)
     (Nat.add_le_add_left (Nat.mul_le_mul_right _ (by omega : k + 1 - L₂ ≤ k + 1 - L₁)) _)
-theorem ceilDiv_anti (a : ℕ) {l u : ℕ} (hl : 0 < l) (h : l ≤ u) :
-    ceilDiv a u ≤ ceilDiv a l := by
-  have hu : 0 < u := hl.trans_le h
-  have hceil (d q : ℕ) (hd : 0 < d) : ceilDiv a d ≤ q ↔ a ≤ q * d := by
-    rw [ceilDiv, ← Nat.lt_succ_iff, Nat.div_lt_iff_lt_mul hd, Nat.succ_mul]
-    omega
-  exact (hceil u _ hu).mpr <|
-    ((hceil l _ hl).mp le_rfl).trans (Nat.mul_le_mul_left _ h)
 end K1_13_8
 end
 section
@@ -2639,9 +2631,6 @@ private def stageCheck (i : Fin 4) : Prop :=
 private instance (i : Fin 4) : Decidable (stageCheck i) := by
   unfold stageCheck Certificate
   infer_instance
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 16000 in
-private theorem certificates : ∀ i : Fin 4, stageCheck i := by decide +kernel
 theorem fixed_of_no_seed (G : Jet) (hn : ¬ K1_14_2.UsesSeed G) :
     G ∈ Set.range fixedEmbedding := by
   let ev := MvPolynomial.eval (fun _ : Fin 2 => (0 : FX))

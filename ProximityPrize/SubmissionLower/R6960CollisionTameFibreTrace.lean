@@ -117,8 +117,5 @@ theorem fibre_trace_det_associated (δ : Plane k)
   have eq := congrArg Matrix.det (gram_reduces_on_fibre z b bf u g red gen one patch)
   have det : j D=(Algebra.traceMatrix (Polynomial k) b).det := (RingHom.map_det j _).trans eq
   exact ⟨b,det ▸ (dvd_dvd_iff_associated.mp ⟨rev,map_dvd j divides⟩)⟩
-#print axioms trace_reduces_on_fibre
-#print axioms gram_reduces_on_fibre
-#print axioms fibre_trace_det_associated
 end
 end Lower6960.CollisionTame

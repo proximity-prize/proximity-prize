@@ -8,7 +8,7 @@ set_option maxRecDepth 24000
 
 Pure `Init` (zero Mathlib import) kernel replay verifier and complete soundness proof
 for 6-tuple Shave-S2 books `(bf, bg, bmw, mWidY, boc, bsc)` and `I2Cert` witness trees
-(`.L w`, `.E ws`, `.S idx mask l r`). Shared across all near-band windows `[2314, 2448]`.
+(`.L w`, `.E ws`, `.S idx mask l r`). Shared across all near-band windows `[2325, 2428]`.
 -/
 
 namespace Koala6978.Band78.CaseI2Core
@@ -868,14 +868,6 @@ private theorem mem_allMisGo_iff (adj : List Nat) (n lo x : Nat) :
         have hne : x ≠ lo := by intro heq; subst heq; rw [h3] at hm; cases hm
         exact ⟨by omega, by omega, h3⟩
 
-/-- Greedy extension of an independent set `bad` to a maximal independent set in `allMis m adj`. -/
-def extendMis (adj : List Nat) : Nat → Nat → Nat
-  | 0, mask => mask
-  | k + 1, mask =>
-    let a := adj.getD k 0
-    let mask' := bif Nat.beq (Nat.land mask a) 0 then Nat.lor mask (Nat.shiftLeft 1 k) else mask
-    extendMis adj k mask'
-
 theorem exists_mis_superset (cur : List (List FastIvl)) (bad : Nat)
     (hbound : ∀ j, cur.length ≤ j → bad.testBit j = false)
     (hind : ∀ i (hi : i < cur.length), bad.testBit i = true →
@@ -1129,5 +1121,156 @@ theorem exists_prof_of_checkI2Cert {books : List BookS2} {bprofs : List FastProf
         List.set_eq_of_length_le (Nat.le_of_not_lt hidx)
       rw [hset] at hchk
       exact ihl hchk.1 hlen hmem
+
+/-! ### 5. Frontier-based adjacency (same values, fewer kernel steps)
+
+`allPairsEdge5` tests a predicate that is monotone in all four
+arguments over every pair of intervals. Only the Pareto-minimal `(a, slo)`
+points of each list matter, so `checkI2CertF` evaluates the predicate on those
+points only. `checkI2CertF_eq` shows it computes exactly `checkI2Cert`. -/
+
+def frIns (acc : List (Nat × Nat)) (a s : Nat) : List (Nat × Nat) :=
+  bif acc.any (fun p => Nat.ble p.1 a && Nat.ble p.2 s) then acc else (a, s) :: acc
+
+def frontier : List FastIvl → List (Nat × Nat) → List (Nat × Nat)
+  | [], acc => acc
+  | x :: rest, acc => frontier rest (frIns acc x.a x.slo)
+
+def frPairs (E : Nat → Nat → Nat → Nat → Bool) (f1 f2 : List (Nat × Nat)) : Bool :=
+  f1.all (fun p => f2.all (fun q => E p.1 p.2 q.1 q.2))
+
+def apF (E : Nat → Nat → Nat → Nat → Bool) (s1 s2 : List FastIvl) : Bool :=
+  !s1.isEmpty && !s2.isEmpty && frPairs E (frontier s1 []) (frontier s2 [])
+
+def adjRowGoF (E : Nat → Nat → Nat → Nat → Bool) (si : List FastIvl) (i : Nat) :
+    Nat → List (List FastIvl) → Nat → Nat
+  | _, [], acc => acc
+  | j, sj :: rest, acc =>
+    let acc' :=
+      bif Nat.beq i j then acc
+      else bif apF E si sj then Nat.lor acc (Nat.shiftLeft 1 j)
+      else acc
+    adjRowGoF E si i (Nat.add j 1) rest acc'
+
+def adjGoF (E : Nat → Nat → Nat → Nat → Bool) (cur : List (List FastIvl)) :
+    Nat → List (List FastIvl) → List Nat
+  | _, [] => []
+  | i, si :: rest => adjRowGoF E si i 0 cur 0 :: adjGoF E cur (Nat.add i 1) rest
+
+def boxAdjF (cur : List (List FastIvl)) : List Nat := adjGoF pairEdge5B cur 0 cur
+
+def checkI2CertF (books : List BookS2) (bprofs : List FastProf) (part : List Nat) :
+    List (List FastIvl) → I2Cert → Bool
+  | cur, .L w =>
+    checkWitness books bprofs part (cur.map boxSummaryBP00) w
+  | cur, .E ws =>
+    let m := cur.length
+    let adj := boxAdjF cur
+    bif adj.any (fun a => !Nat.beq a 0) then
+      let mis := allMis m adj
+      let ups := cur.map boxSummary4
+      checkE5WitnessGoW books bprofs part ups mis mis ws
+    else false
+  | cur, .S idx mask l r =>
+    let sp := splitByMask mask (cur.getD idx [])
+    checkI2CertF books bprofs part (cur.set idx sp.1) l &&
+    checkI2CertF books bprofs part (cur.set idx sp.2) r
+
+private theorem frontier_sub : ∀ (l : List FastIvl) (acc : List (Nat × Nat)) (p : Nat × Nat),
+    p ∈ frontier l acc → p ∈ acc ∨ ∃ x ∈ l, p = (x.a, x.slo)
+  | [], _, _, h => Or.inl h
+  | x :: rest, acc, p, h => by
+    rcases frontier_sub rest _ p h with h1 | ⟨y, hy, rfl⟩
+    · unfold frIns at h1
+      cases hb : acc.any (fun q => Nat.ble q.1 x.a && Nat.ble q.2 x.slo) <;>
+        simp only [hb, cond_true, cond_false, List.mem_cons] at h1
+      · rcases h1 with rfl | h1
+        · exact Or.inr ⟨x, by simp, rfl⟩
+        · exact Or.inl h1
+      · exact Or.inl h1
+    · exact Or.inr ⟨y, by simp [hy], rfl⟩
+
+private theorem frontier_acc : ∀ (l : List FastIvl) (acc : List (Nat × Nat)) (q : Nat × Nat),
+    q ∈ acc → ∃ p ∈ frontier l acc, p.1 ≤ q.1 ∧ p.2 ≤ q.2
+  | [], _, q, hq => ⟨q, hq, Nat.le_refl _, Nat.le_refl _⟩
+  | x :: rest, acc, q, hq => by
+    have h : q ∈ frIns acc x.a x.slo := by
+      unfold frIns
+      cases acc.any (fun q => Nat.ble q.1 x.a && Nat.ble q.2 x.slo) <;> simp [hq]
+    exact frontier_acc rest _ q h
+
+private theorem frontier_cover : ∀ (l : List FastIvl) (acc : List (Nat × Nat)) (x : FastIvl),
+    x ∈ l → ∃ p ∈ frontier l acc, p.1 ≤ x.a ∧ p.2 ≤ x.slo
+  | [], _, _, hx => absurd hx (by simp)
+  | y :: rest, acc, x, hx => by
+    rcases List.mem_cons.mp hx with rfl | hx
+    · have h : ∃ q ∈ frIns acc x.a x.slo, q.1 ≤ x.a ∧ q.2 ≤ x.slo := by
+        unfold frIns
+        cases hb : acc.any (fun q => Nat.ble q.1 x.a && Nat.ble q.2 x.slo)
+        · exact ⟨(x.a, x.slo), by simp, Nat.le_refl _, Nat.le_refl _⟩
+        · obtain ⟨q, hq, hq2⟩ := List.any_eq_true.mp hb
+          simp only [Bool.and_eq_true, Nat.ble_eq] at hq2
+          exact ⟨q, by simpa using hq, hq2⟩
+      obtain ⟨q, hq, h1, h2⟩ := h
+      obtain ⟨p, hp, h3, h4⟩ := frontier_acc rest _ q hq
+      exact ⟨p, hp, Nat.le_trans h3 h1, Nat.le_trans h4 h2⟩
+    · exact frontier_cover rest _ x hx
+
+private theorem frPairs_eq (E : Nat → Nat → Nat → Nat → Bool)
+    (hE : ∀ a1 s1 a2 s2 a1' s1' a2' s2' : Nat, a1 ≤ a1' → s1 ≤ s1' → a2 ≤ a2' → s2 ≤ s2' →
+      E a1 s1 a2 s2 = true → E a1' s1' a2' s2' = true)
+    (s1 s2 : List FastIvl) :
+    frPairs E (frontier s1 []) (frontier s2 []) =
+      s1.all (fun x => s2.all (fun y => E x.a x.slo y.a y.slo)) := by
+  apply Bool.eq_iff_iff.mpr
+  simp only [frPairs, List.all_eq_true]
+  constructor
+  · intro h x hx y hy
+    obtain ⟨p, hp, h1, h2⟩ := frontier_cover s1 [] x hx
+    obtain ⟨q, hq, h3, h4⟩ := frontier_cover s2 [] y hy
+    exact hE _ _ _ _ _ _ _ _ h1 h2 h3 h4 (h p hp q hq)
+  · intro h p hp q hq
+    rcases frontier_sub s1 [] p hp with h0 | ⟨x, hx, rfl⟩
+    · simp at h0
+    rcases frontier_sub s2 [] q hq with h0 | ⟨y, hy, rfl⟩
+    · simp at h0
+    exact h x hx y hy
+
+private theorem pairEdge5B_mono : ∀ a1 s1 a2 s2 a1' s1' a2' s2' : Nat,
+    a1 ≤ a1' → s1 ≤ s1' → a2 ≤ a2' → s2 ≤ s2' →
+    pairEdge5B a1 s1 a2 s2 = true → pairEdge5B a1' s1' a2' s2' = true := by
+  intro a1 s1 a2 s2 a1' s1' a2' s2' h1 h2 h3 h4 h
+  unfold pairEdge5B at h ⊢
+  simp only [Bool.or_eq_true, Bool.and_eq_true, Nat.ble_eq, Nat.add_eq] at h ⊢
+  omega
+
+private theorem apF_5B (s1 s2 : List FastIvl) : apF pairEdge5B s1 s2 = allPairsEdge5 s1 s2 := by
+  unfold apF allPairsEdge5; rw [frPairs_eq _ pairEdge5B_mono]
+
+private theorem adjRowGoF_5B (si : List FastIvl) (i : Nat) :
+    ∀ (j : Nat) (l : List (List FastIvl)) (acc : Nat),
+      adjRowGoF pairEdge5B si i j l acc = adjRowGo si i j l acc
+  | _, [], _ => by simp only [adjRowGoF, adjRowGo]
+  | j, sj :: rest, acc => by
+    simp only [adjRowGoF, adjRowGo, apF_5B]
+    exact adjRowGoF_5B si i _ rest _
+
+private theorem adjGoF_5B (cur : List (List FastIvl)) :
+    ∀ (i : Nat) (l : List (List FastIvl)), adjGoF pairEdge5B cur i l = boxAdjFastGo cur i l
+  | _, [] => by simp only [adjGoF, boxAdjFastGo]
+  | i, si :: rest => by
+    simp only [adjGoF, boxAdjFastGo, adjRowGoF_5B, adjGoF_5B cur _ rest]
+
+theorem boxAdjF_eq (cur : List (List FastIvl)) : boxAdjF cur = boxAdjFast cur := by
+  unfold boxAdjF boxAdjFast; exact adjGoF_5B cur 0 cur
+
+theorem checkI2CertF_eq (books : List BookS2) (bprofs : List FastProf) (part : List Nat) :
+    ∀ (cur : List (List FastIvl)) (c : I2Cert),
+      checkI2CertF books bprofs part cur c = checkI2Cert books bprofs part cur c
+  | cur, .L w => by simp only [checkI2CertF, checkI2Cert]
+  | cur, .E ws => by simp only [checkI2CertF, checkI2Cert, boxAdjF_eq]
+  | cur, .S idx mask l r => by
+    simp only [checkI2CertF, checkI2Cert, checkI2CertF_eq books bprofs part _ l,
+      checkI2CertF_eq books bprofs part _ r]
 
 end Koala6978.Band78.CaseI2Core

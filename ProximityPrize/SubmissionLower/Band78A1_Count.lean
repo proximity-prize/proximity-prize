@@ -11,9 +11,9 @@ open K1 (K I)
 open K1_14_1 (poleProduct nodeL)
 open Polynomial
 
-theorem count_window {u del} (M : P1.ModelAt 33929 u del) (Γ : Finset K)
-    (F : P1.FamilyAt 179643 M Γ) (lo : 2345 ≤ M.overhead) (hi : M.overhead ≤ 2448) :
-    Γ.card ≤ 274800565113948169 := by
+theorem count_window {u del} (M : P1.ModelAt 33989 u del) (Γ : Finset K)
+    (F : P1.FamilyAt 179613 M Γ) (lo : 2370 ≤ M.overhead) (hi : M.overhead ≤ 2426) :
+    Γ.card ≤ 274794713974911639 := by
   obtain ⟨D, ⟨Crt⟩, safe, res⟩ := _root_.Lower6960.Far6978PoleChart.of_family M F
   have nodes : ∀ i : I, (poleProduct D).eval (algebraMap K K1_14.L (K1.node i)) ≠ 0 := by
     intro i
@@ -22,8 +22,8 @@ theorem count_window {u del} (M : P1.ModelAt 33929 u del) (Γ : Finset K)
     exact mul_ne_zero (safe 0 i) (safe 1 i)
   exact NearModel.count F Crt (by omega) (by omega) safe nodes res
 
-theorem count {u del} (M : P1.ModelAt 33929 u del) (Γ : Finset K)
-    (F : P1.FamilyAt 179643 M Γ) (lo : 2345 ≤ M.overhead) (hi : M.overhead ≤ 2448) :
+theorem count {u del} (M : P1.ModelAt 33989 u del) (Γ : Finset K)
+    (F : P1.FamilyAt 179613 M Γ) (lo : 2370 ≤ M.overhead) (hi : M.overhead ≤ 2426) :
     Γ.card ≤ 274906505968848007 :=
   (count_window M Γ F lo hi).trans (by decide)
 

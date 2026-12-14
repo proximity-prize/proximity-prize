@@ -1106,37 +1106,6 @@ theorem cover_height {b : Witness} {endpoints : List ℕ} {lo h : ℕ}
     · exact ih tail (by omega)
 
 
-theorem weight_room (b : Witness) {h : ℕ} (lo : firstHeight ≤ h) (hi : h ≤ lastHeight)
-    (hs : 2*b.reserve ≤ b.B) (hw : b.B*(131071-firstHeight) ≤ b.top firstHeight) :
-    b.B*(131071-h) ≤ b.top h := by
-  have delta : 131071-firstHeight = (131071-h)+(h-firstHeight) := by
-    have last : lastHeight ≤ 131071 := by decide
-    omega
-  have res : 2*h*b.reserve = 2*firstHeight*b.reserve+(h-firstHeight)*(2*b.reserve) := by
-    conv_lhs => rw [show h = firstHeight+(h-firstHeight) by omega]
-    ring
-  have more := Nat.mul_le_mul_left (h-firstHeight) hs
-  have pre : b.B*(131071-firstHeight)+2*firstHeight*b.reserve ≤ b.m*agreement := by
-    change b.B*(131071-firstHeight) ≤ b.m*agreement-2*firstHeight*b.reserve at hw
-    by_cases nz : b.B*(131071-firstHeight) = 0
-    · have bp : 0 < 131071-firstHeight := by decide
-      have bz : b.B = 0 := (Nat.mul_eq_zero.mp nz).resolve_right bp.ne'
-      have : b.reserve=0 := by omega
-      rw [this, Nat.mul_zero, Nat.add_zero, nz]
-      exact Nat.zero_le _
-    · omega
-  change b.B*(131071-h) ≤ b.m*agreement-2*h*b.reserve
-  rw [res]
-  rw [delta, Nat.mul_add] at pre
-  rw [Nat.mul_comm (h-firstHeight) b.B] at more
-  omega
-
-theorem cutoff_order (b : Witness) {h : ℕ} (pos : 0 < b.top h) :
-    b.top h-1+2*h*b.reserve < b.shape.m*agreement := by
-  change 0 < b.m*agreement-2*h*b.reserve at pos
-  change b.m*agreement-2*h*b.reserve-1+2*h*b.reserve < b.m*agreement
-  omega
-
 structure Verified (b : Witness) : Prop where
   node_eq : P1_7_1.nodeRows b.shape = b.nodes
   pole_ge : P1_7_1.groupedPoleMoment b.B b.J ≤ b.pole
@@ -1656,10 +1625,6 @@ structure Checked (q : Request) : Prop where
   narrow : q.bank.shape.J<131071-(firstHeight+1)
   positive : 0<value q firstHeight
   increases : value q firstHeight≤value q (firstHeight+1)
-
-theorem Checked.window {q : Request} (cert : Checked q) {h : ℕ} (lo : firstHeight≤h) (hi : h≤heightCap) :
-    WidthGuard q.bank agreement h q.reserve :=
-  Lower6960.HelperSource.width_at_height _ _ _ _ _ lo (hi.trans (by decide)) cert.reserve_fit cert.width
 
 theorem Checked.gain {q : Request} (cert : Checked q) {h : ℕ} (lo : firstHeight≤h) (hi : h≤heightCap) :
     P1_7.debit h q.bank<Lower6960.HelperSource.gain q.bank.shape agreement h q.reserve q.slope q.excess q.seed := by

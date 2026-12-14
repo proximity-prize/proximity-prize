@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionLower.Band2429_Wide
-import ProximityPrize.SubmissionLower.Band2429_Pencil
+import ProximityPrize.SubmissionLower.R6960HelperPrefix
+import ProximityPrize.SubmissionLower.R6960PrefixReceipt
 import ProximityPrize.SubmissionLower.Band2429_HelperForbid
 import ProximityPrize.SubmissionLower.Band2429_ExactRank
 import ProximityPrize.SubmissionLower.R6970Height2313Main
@@ -15,7 +16,7 @@ set_option backward.isDefEq.respectTransparency false
 
 Parameterizes `Koala6978.Band2429.Wide` over ANY 5-helper shape profile `prof : Profile`
 (combining raw `H_k`, shrunk `H_k`, neighbor-killed `H_k`, and pencil-killed `H_k`),
-priced with `Band.middle` (`M.overhead ≤ 2753`) and `Koala6978.Band2429.ExactRank.bound`!
+priced with `Band.middle` (`M.overhead ≤ 2821`) and `Koala6978.Band2429.ExactRank.bound`!
 -/
 
 namespace Koala6978.Band2429.WideShrink
@@ -61,7 +62,7 @@ open P1_7_4_3 (mix)
 open Research6970.Height2313.Lower6960.Prefix6969Rates (curveMarks mem_curveMarks)
 open scoped Classical BigOperators
 
-/-- A 5-helper `Wide5` profile on `[2449, 2600]` (fixed 21 free banks from `WideData`,
+/-- A 5-helper `Wide5` profile on `[2507, 2662]` (fixed 21 free banks from `WideData`,
 variable 5 helper shapes, history table, rates, retained credits, and exact-rank bill). -/
 structure Profile where
   helperShape : Fin 5 → Shape
@@ -460,17 +461,13 @@ structure HelperSlot {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
   contact : ∀ γ ∈ Γ, ∀ H ∈ V,
     Native (RingHom.ker (jetMarkHom (M.label γ) (F.scalar γ))) (r + 1) H
 
-theorem native_mono {J : Ideal Ambient} {r₁ r₂ : ℕ} {P : Jet}
-    (hle : r₁ ≤ r₂) (h : Native J r₂ P) : Native J r₁ P :=
-  fun w hw => h w (hw.trans_le hle)
-
 /-- Slot constructor 2: shrunk helper `bankAt k U` for a known common prime `G`,
 retaining `out.exception = G`. -/
 theorem HelperSlot.ofShrunk {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D}
     (P : Fin 21 → Jet) (nz : ∀ i, P i ≠ 0) (pcaps : ∀ i, RowCaps (P i) (freeShape i))
     (k : Fin 5) (U : ℕ) (hU : U ≤ (helperBank k).shape.U) {G : Jet}
-    (lo : 2449 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2600)
+    (lo : 2507 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2662)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     (hshr : Common (evaluated Crt (word M) (Helper5.bankAt k U).shape
@@ -493,45 +490,10 @@ theorem HelperSlot.ofShrunk {u deleted} {M : Model u deleted} {Γ} {F : Family M
   refine ⟨⟨V, out, ?_⟩, hout⟩
   intro γ hγ H hH
   have hfit : helperCutoff k M.overhead.toNat + 2 * M.overhead.toNat * helperReserve k <
-      s.m * 179643 := by
+      s.m * 179613 := by
     rw [hm]
     exact helper_cutoff_fit k lo (hi.trans (by decide))
   exact contact_at_mark F Crt noPole residues hH hfit γ hγ
-
-/-- Slot constructor 3: universal pencil annihilator (`out.exception = 1`, ZERO points stripped!)
-combining `H_k` with ANY avoiding `Q ∈ evaluated Crt (word M) sQ cutQ` (`¬ G ∣ Q`) whose
-reserve is at least `helperReserve k`. -/
-theorem HelperSlot.ofPencil {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
-    {D : PoleData M.overhead.toNat} {Crt : CRTLift D}
-    (P : Fin 21 → Jet) (nz : ∀ i, P i ≠ 0) (pcaps : ∀ i, RowCaps (P i) (freeShape i))
-    (k : Fin 5) {G Q : Jet} {sQ : Shape} {cutQ rQ : ℕ}
-    (lo : 2449 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2600)
-    (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
-    (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
-    (known : Common (evaluated Crt (word M) (helperBank k).shape (helperCutoff k M.overhead.toNat)) G)
-    (hQmem : Q ∈ evaluated Crt (word M) sQ cutQ)
-    (hQavoid : ¬ G ∣ Q)
-    (hrQ : helperReserve k ≤ rQ)
-    (hQfit : cutQ + 2 * M.overhead.toNat * rQ < sQ.m * 179643) :
-    ∃ sl : HelperSlot F P (Koala6978.Band2429.Pencil.maxShape (helperBank k).shape sQ) (helperReserve k),
-      sl.out.exception = 1 := by
-  have hiAll : M.overhead.toNat ≤ 33929 := hi.trans (by decide)
-  let V := evaluated Crt (word M) (helperBank k).shape (helperCutoff k M.overhead.toNat)
-  obtain ⟨out, hout⟩ := Koala6978.Band2429.Pencil.prepare_pencil P freeShape copies V
-    (helperBank k).shape sQ known
-    (fun _ _ c₁ c₂ cop => helper_not_two k Crt (word M) lo hiAll c₁.1 c₂.1 cop
-      c₁.2.1 c₂.2.1 c₁.2.2.1 c₂.2.2.1 c₁.2.2.2 c₂.2.2.2)
-    hQavoid nz pcaps
-    (helper_nonzero k Crt (word M) lo hiAll)
-    (fun _ hH => evaluated_shape Crt (word M) hH)
-    (evaluated_shape Crt (word M) hQmem)
-  refine ⟨⟨V ⊔ Submodule.span FX {Q}, out, ?_⟩, hout⟩
-  intro γ hγ
-  apply Koala6978.Band2429.Pencil.native_of_mem_sup
-  · intro H hH
-    exact contact_at_mark F Crt noPole residues hH (helper_cutoff_fit k lo hiAll) γ hγ
-  · exact native_mono (Nat.add_le_add_right hrQ 1)
-      (contact_at_mark F Crt noPole residues hQmem hQfit γ hγ)
 
 /-! ### Parametric Multi-Helper `Rows` Structure -/
 
@@ -578,7 +540,7 @@ def Rows.ofSlots (prof : Profile) (valid : prof.Valid)
 /-- Free-bank contact directly from `WideData.free_rows`. -/
 theorem free_rows_with_contact {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2449 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2600)
+    (lo : 2507 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2662)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ)) :
     ∃ P : Fin 21 → Jet,
@@ -586,7 +548,7 @@ theorem free_rows_with_contact {u deleted} {M : Model u deleted} {Γ} (F : Famil
       (∀ i, RowCaps (P i) (freeShape i)) ∧
       (∀ i γ, γ ∈ Γ →
         Native (RingHom.ker (jetMarkHom (M.label γ) (F.scalar γ))) (reserve i + 1) (P i)) := by
-  have hi2580 : M.overhead.toNat ≤ 2600 := hi.trans (by decide)
+  have hi2580 : M.overhead.toNat ≤ 2662 := hi.trans (by decide)
   choose P inside nz using Koala6978.Band2429.Wide.free_rows Crt (word M) lo hi2580
   refine ⟨P, nz, fun i => evaluated_shape Crt (word M) (inside i), fun i γ mem => ?_⟩
   exact contact_at_mark F Crt noPole residues (inside i) (cutoff_fit lo hi2580 i) γ mem
@@ -597,13 +559,13 @@ theorem HelperSlot.ofRawUnit {u deleted} {M : Model u deleted} {Γ} {F : Family 
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D}
     (P : Fin 21 → Jet) (nz : ∀ i, P i ≠ 0) (pcaps : ∀ i, RowCaps (P i) (freeShape i))
     (k : Fin 5)
-    (lo : 2449 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2600)
+    (lo : 2507 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2662)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     (hno : ∀ Q : Jet, ¬ Common (evaluated Crt (word M) (helperBank k).shape
         (helperCutoff k M.overhead.toNat)) Q) :
     ∃ sl : HelperSlot F P (helperBank k).shape (helperReserve k), sl.out.exception = 1 := by
-  have hiAll : M.overhead.toNat ≤ 33929 := hi.trans (by decide)
+  have hiAll : M.overhead.toNat ≤ 33989 := hi.trans (by decide)
   let V := evaluated Crt (word M) (helperBank k).shape (helperCutoff k M.overhead.toNat)
   have havoid : ∀ i H, Irreducible H → H ∣ P i → 0 < H.natDegree → K1_14_2.UsesSeed H →
       ∃ R ∈ V, ¬ H ∣ R := by
@@ -624,13 +586,13 @@ theorem HelperSlot.ofRawKnown {u deleted} {M : Model u deleted} {Γ} {F : Family
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D}
     (P : Fin 21 → Jet) (nz : ∀ i, P i ≠ 0) (pcaps : ∀ i, RowCaps (P i) (freeShape i))
     (k : Fin 5) {G : Jet}
-    (lo : 2449 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2600)
+    (lo : 2507 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2662)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     (known : Common (evaluated Crt (word M) (helperBank k).shape
         (helperCutoff k M.overhead.toNat)) G) :
     ∃ sl : HelperSlot F P (helperBank k).shape (helperReserve k), sl.out.exception = G := by
-  have hiAll : M.overhead.toNat ≤ 33929 := hi.trans (by decide)
+  have hiAll : M.overhead.toNat ≤ 33989 := hi.trans (by decide)
   let V := evaluated Crt (word M) (helperBank k).shape (helperCutoff k M.overhead.toNat)
   obtain ⟨out, hout⟩ := Prefix6969KnownHelper.prepare_known P freeShape copies V
     (helperBank k).shape known nz pcaps
@@ -640,26 +602,6 @@ theorem HelperSlot.ofRawKnown {u deleted} {M : Model u deleted} {Γ} {F : Family
       c₁.2.1 c₂.2.1 c₁.2.2.1 c₂.2.2.1 c₁.2.2.2 c₂.2.2.2)
   exact ⟨⟨V, out, fun γ hγ _ hH => contact_at_mark F Crt noPole residues hH
     (helper_cutoff_fit k lo hiAll) γ hγ⟩, hout⟩
-
-
-/-- Slot constructor 4: neighbor kill (`H_k ← H_{k'}` with `helperReserve k ≤ helperReserve k'`),
-when `Common V_k G` and `¬ Common V_{k'} G` (so `∃ Q ∈ V_{k'}, ¬ G ∣ Q`), producing `out.exception = 1`
-with shape `maxShape (helperBank k).shape (helperBank k').shape`! -/
-theorem HelperSlot.ofNeighbor {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
-    {D : PoleData M.overhead.toNat} {Crt : CRTLift D}
-    (P : Fin 21 → Jet) (nz : ∀ i, P i ≠ 0) (pcaps : ∀ i, RowCaps (P i) (freeShape i))
-    (k k' : Fin 5) (hr : helperReserve k ≤ helperReserve k') {G : Jet}
-    (lo : 2449 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2600)
-    (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
-    (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
-    (known : Common (evaluated Crt (word M) (helperBank k).shape (helperCutoff k M.overhead.toNat)) G)
-    (havoid : ∃ Q ∈ evaluated Crt (word M) (helperBank k').shape (helperCutoff k' M.overhead.toNat),
-      ¬ G ∣ Q) :
-    ∃ sl : HelperSlot F P (Koala6978.Band2429.Pencil.maxShape (helperBank k).shape (helperBank k').shape)
-        (helperReserve k), sl.out.exception = 1 := by
-  obtain ⟨Q, hQmem, hQav⟩ := havoid
-  exact HelperSlot.ofPencil P nz pcaps k lo hi noPole residues known hQmem hQav hr
-    (helper_cutoff_fit k' lo (hi.trans (by decide)))
 
 
 def Rows.marks {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
@@ -1087,7 +1029,7 @@ theorem Initial.marked_cutter {u deleted} {M : Model u deleted} {Γ} {F : Family
     apply zero_of_contact (r:=0)
     exact contact_at_mark R.family Crt noPole
       (fun δ hd=>residues δ (mem_filter.mp hd).1) inside
-      (by simpa only [Nat.mul_zero,Nat.add_zero] using Nat.sub_lt (Nat.mul_pos sm (by decide : 0<179643)) (by decide : 0<1)) γ hγ
+      (by simpa only [Nat.mul_zero,Nat.add_zero] using Nat.sub_lt (Nat.mul_pos sm (by decide : 0<179613)) (by decide : 0<1)) γ hγ
 
 theorem Initial.cutCover {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} {R : Rows prof F Crt} (ini : Initial R)
@@ -1161,14 +1103,6 @@ theorem Initial.terminal_surfaces_with_origins {u deleted} {M : Model u deleted}
     intro P mem
     rw [←K1_14_2.eval_toJet]
     exact RingHom.mem_ker.mp (on mem)
-
-theorem Initial.terminal_surfaces {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
-    {D : PoleData M.overhead.toNat} {Crt : CRTLift D} {R : Rows prof F Crt} (ini : Initial R) :
-    ∃ S : Finset Surface,(∀ q∈S,Parent q ∧ SurfacePass Crt (word M) q) ∧
-      ∀ γ∈R.marks,(∃ J∈ini.final,OnMark R.family J γ) → ∃ q∈S,OnSurface F q γ := by
-  obtain ⟨S,geom,_,marks⟩:=ini.terminal_surfaces_with_origins
-  exact ⟨S,geom,marks⟩
-
 
 theorem Initial.cap_initial {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} {R : Rows prof F Crt} (ini : Initial R)
@@ -1539,58 +1473,6 @@ theorem Rows.main_prefix {prof : Profile} {u deleted} {M : Model u deleted} {Γ}
         · have mark : γ ∈ (range 21).biUnion (fun i => curveMarks R.family (C.cover i)) :=
             mem_biUnion.mpr ⟨i, mem_range.mpr hi', mem_curveMarks (F := R.family) hγ hQ hmark⟩
           exact Or.inl (mem_union_left _ (mem_union_left _ (mem_union_left _ (mem_union_right _ mark))))
-
-/-- Combine `R.main_prefix` with ANY cardinality bound `zeroCap` on the union of the 5 helper
-zero-loci `Γ \ R.marks` directly into a `Prefix6969Early.Packet`. -/
-theorem packet_of_profile {prof : Profile} {u del} {M : Model u del} {Γ} {F : Family M Γ}
-    {D : PoleData M.overhead.toNat} {Crt : CRTLift D}
-    (R : Rows prof F Crt) (hi : M.overhead.toNat ≤ Band.middle.last)
-    (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
-    (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
-    (zeroCap : ℕ)
-    (hZero : (Γ.filter (fun γ => ∃ k : Fin 5,
-      jetAt (R.slot k).out.exception (M.label γ) (F.scalar γ) = 0)).card ≤ zeroCap) :
-    Nonempty (Prefix6969Early.Packet F Crt (prof.prefixCap + zeroCap)
-      (prof.retainedCredit 0) (prof.retainedCredit 1 + prof.retainedCredit 2)
-      prof.degCap prof.widCap) := by
-  obtain ⟨J, C, A, count, ms, mg, mo, covered⟩ := R.main_prefix hi noPole residues
-  let T := Γ.filter (fun γ => ∃ k : Fin 5,
-    jetAt (R.slot k).out.exception (M.label γ) (F.scalar γ) = 0)
-  have ma (P) (mem : P ∈ J.final) : Active P := (J.kept_geom (mem_filter.mp mem).1).1
-  obtain ⟨f, project⟩ := JointProjection.exists_product A (fun q h => (mg q h).1)
-  have measures := JointProjection.measures project J.final ma mo
-  have credit := JointProjection.credit project J.final ma mo prof.retainedCredit
-    (e := f.natDegree) (v := K1_14_4.seedDegree f) le_rfl le_rfl
-  change prof.retainedCredit 0 * f.natDegree +
-    (prof.retainedCredit 1 + prof.retainedCredit 2) * K1_14_4.seedDegree f ≤
-      prof.retainedCharge J.final at credit
-  have md : mass J.final 0 ≤ prof.degCap := by
-    have hq : (mass J.final 0 : ℚ) < ((prof.degCap + 1 : ℕ) : ℚ) := by
-      have := (ms 0).trans_lt R.valid.deg_bound
-      push_cast; exact this
-    have hn : mass J.final 0 < prof.degCap + 1 := by exact_mod_cast hq
-    omega
-  have mv : mass J.final 1 ≤ prof.widCap := by
-    have hq : (mass J.final 1 : ℚ) < ((prof.widCap + 1 : ℕ) : ℚ) := by
-      have := (ms 1).trans_lt R.valid.wid_bound
-      push_cast; exact this
-    have hn : mass J.final 1 < prof.widCap + 1 := by exact_mod_cast hq
-    omega
-  refine ⟨⟨C.paid ∪ T, A, f, project, fun q h => (mg q h).1, fun q h => (mg q h).2,
-    measures.1.trans md, measures.2.trans mv, ?_, ?_⟩⟩
-  · have union := card_union_le C.paid T
-    have hT : T.card ≤ zeroCap := hZero
-    change (C.paid ∪ T).card + prof.retainedCredit 0 * f.natDegree +
-      (prof.retainedCredit 1 + prof.retainedCredit 2) * K1_14_4.seedDegree f ≤
-        prof.prefixCap + zeroCap
-    omega
-  · intro γ mem
-    by_cases hall : ∀ k : Fin 5, jetAt (R.slot k).out.exception (M.label γ) (F.scalar γ) ≠ 0
-    · rcases covered γ (mem_filter.mpr ⟨mem, hall⟩) with paid | surface
-      · exact Or.inl (mem_union_left _ paid)
-      · exact Or.inr surface
-    · push Not at hall
-      exact Or.inl (mem_union_right _ (mem_filter.mpr ⟨mem, hall⟩))
 
 /-- General packet repricing (supports both increasing AND decreasing credit rates safely!). -/
 theorem reprice_packet {u del} {M : Model u del} {Γ} {F : Family M Γ}

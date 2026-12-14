@@ -1,0 +1,437 @@
+import ProximityPrize.SubmissionLower.Band78D_Helper5
+import ProximityPrize.SubmissionLower.Band78_RectHelper
+import ProximityPrize.SubmissionLower.Z6969Pack0642
+
+set_option Elab.async false
+set_option autoImplicit true
+set_option maxHeartbeats 8000000
+set_option maxRecDepth 30000
+
+namespace Koala6978.Band78D.HelperForbid
+noncomputable section
+
+open Polynomial Finset
+open K1_14 (Jet L Shape)
+open K1_14_1 (PoleData CRTLift)
+open K1_14_2 (UsesSeed)
+open K1_14_2_2_2_1 (jetDegree seedDegree)
+open _root_.Lower6960 _root_.Research6969 Research6966
+open PhysicalWindow PhysicalWindow.Compact
+open Koala6978.ShaveS2Core (squareBox)
+open Koala6978.RectHelper
+  (virtReq subRectReq rect_avoiding_of_virt_tri_cover rect_avoiding_of_subrect_cover
+   rect_shrunk_of_virt_tri_cover rectEvaluated_square_mono)
+open Koala6978.Band78D.Helper5
+  (bankAt helperBank helperReserve helperU helperCutoff bankAt_ok helper_bank_ok
+   auxBank1At aux1U aux1Reserve auxBank1 aux1Cutoff auxBank1At_ok helperSub)
+open scoped Classical
+
+def affineCap (k : Fin 5) : ℕ :=
+  match k.val with
+  | 0 => 66
+  | 1 => 66
+  | 2 => 66
+  | 3 => 66
+  | 4 => 66
+  | _ => 0
+
+def forbidCutoff (k : Fin 5) (a : ℕ) : ℕ :=
+  match k.val, a with
+  | 0, 1 => 67
+  | 0, 2 => 63
+  | 0, 3 => 61
+  | 0, 4 => 59
+  | 0, 5 => 45
+  | 0, 6 => 26
+  | 0, 7 => 3
+  | 1, 1 => 67
+  | 1, 2 => 65
+  | 1, 3 => 61
+  | 1, 4 => 59
+  | 1, 5 => 46
+  | 1, 6 => 27
+  | 1, 7 => 3
+  | 2, 1 => 67
+  | 2, 2 => 65
+  | 2, 3 => 63
+  | 2, 4 => 59
+  | 2, 5 => 47
+  | 2, 6 => 28
+  | 2, 7 => 3
+  | 3, 1 => 67
+  | 3, 2 => 65
+  | 3, 3 => 63
+  | 3, 4 => 59
+  | 3, 5 => 47
+  | 3, 6 => 28
+  | 3, 7 => 3
+  | 4, 1 => 67
+  | 4, 2 => 65
+  | 4, 3 => 63
+  | 4, 4 => 59
+  | 4, 5 => 47
+  | 4, 6 => 28
+  | 4, 7 => 4
+  | _, _ => 0
+
+def naU : Fin 5 → ℕ := ![6952, 8366, 11204, 20676, 61460]
+def hvyU : Fin 5 → ℕ := ![5688, 6842, 9164, 16934, 50414]
+def dpU : Fin 5 → ℕ := ![4856, 5838, 7818, 14462, 43126]
+def IsHeavy (a s : ℕ) : Prop :=
+  (2 ≤ a ∧ 15 ≤ s) ∨ (3 ≤ a ∧ 11 ≤ s) ∨ (4 ≤ a ∧ 10 ≤ s) ∨ (5 ≤ a ∧ 8 ≤ s) ∨ (6 ≤ a ∧ 7 ≤ s) ∨ 7 ≤ a
+
+def IsDeep (a s : ℕ) : Prop :=
+  (2 ≤ a ∧ 25 ≤ s) ∨ (3 ≤ a ∧ 20 ≤ s) ∨ (4 ≤ a ∧ 16 ≤ s) ∨ (5 ≤ a ∧ 10 ≤ s) ∨ (6 ≤ a ∧ 9 ≤ s) ∨ 7 ≤ a
+
+private def reqF_0_1 : Request := ⟨helperBank 0, helperReserve 0, 1, 1, 128564, 67⟩
+private theorem covF_0_1 : Cover (Rectangle (subRectReq reqF_0_1 977) 977) 2506 2427 [2475, 2506] := rectangleCover (by decide +kernel)
+private def reqF_0_2 : Request := ⟨helperBank 0, helperReserve 0, 2, 1, 257129, 63⟩
+private theorem covF_0_2 : Cover (Rectangle (subRectReq reqF_0_2 1221) 1221) 2506 2427 [2459, 2506] := rectangleCover (by decide +kernel)
+private def reqF_0_3 : Request := ⟨helperBank 0, helperReserve 0, 3, 1, 385694, 61⟩
+private theorem covF_0_3 : Cover (Rectangle (subRectReq reqF_0_3 1221) 1221) 2506 2427 [2468, 2506] := rectangleCover (by decide +kernel)
+private def reqF_0_4 : Request := ⟨helperBank 0, helperReserve 0, 4, 1, 514259, 59⟩
+private theorem covF_0_4 : Cover (Triangular (virtReq reqF_0_4)) 2506 2427 [2466, 2506] := triangleCover (by decide +kernel)
+private def reqF_0_5 : Request := ⟨helperBank 0, helperReserve 0, 5, 1, 642824, 45⟩
+private theorem covF_0_5 : Cover (Triangular (virtReq reqF_0_5)) 2506 2427 [2460, 2506] := triangleCover (by decide +kernel)
+private def reqF_0_6 : Request := ⟨helperBank 0, helperReserve 0, 6, 1, 771389, 26⟩
+private theorem covF_0_6 : Cover (Triangular (virtReq reqF_0_6)) 2506 2427 [2454, 2506] := triangleCover (by decide +kernel)
+private def reqF_0_7 : Request := ⟨helperBank 0, helperReserve 0, 7, 1, 899954, 3⟩
+private theorem covF_0_7 : Cover (Triangular (virtReq reqF_0_7)) 2506 2427 [2458, 2506] := triangleCover (by decide +kernel)
+private def reqF_1_1 : Request := ⟨helperBank 1, helperReserve 1, 1, 1, 128564, 67⟩
+private theorem covF_1_1 : Cover (Rectangle (subRectReq reqF_1_1 1182) 1182) 2506 2427 [2467, 2506] := rectangleCover (by decide +kernel)
+private def reqF_1_2 : Request := ⟨helperBank 1, helperReserve 1, 2, 1, 257129, 65⟩
+private theorem covF_1_2 : Cover (Rectangle (subRectReq reqF_1_2 1182) 1182) 2506 2427 [2466, 2506] := rectangleCover (by decide +kernel)
+private def reqF_1_3 : Request := ⟨helperBank 1, helperReserve 1, 3, 1, 385694, 61⟩
+private theorem covF_1_3 : Cover (Rectangle (subRectReq reqF_1_3 1477) 1477) 2506 2427 [2451, 2506] := rectangleCover (by decide +kernel)
+private def reqF_1_4 : Request := ⟨helperBank 1, helperReserve 1, 4, 1, 514259, 59⟩
+private theorem covF_1_4 : Cover (Rectangle (subRectReq reqF_1_4 1477) 1477) 2506 2427 [2464, 2506] := rectangleCover (by decide +kernel)
+private def reqF_1_5 : Request := ⟨helperBank 1, helperReserve 1, 5, 1, 642824, 46⟩
+private theorem covF_1_5 : Cover (Triangular (virtReq reqF_1_5)) 2506 2427 [2449, 2506] := triangleCover (by decide +kernel)
+private def reqF_1_6 : Request := ⟨helperBank 1, helperReserve 1, 6, 1, 771389, 27⟩
+private theorem covF_1_6 : Cover (Triangular (virtReq reqF_1_6)) 2506 2427 [2450, 2506] := triangleCover (by decide +kernel)
+private def reqF_1_7 : Request := ⟨helperBank 1, helperReserve 1, 7, 1, 899954, 3⟩
+private theorem covF_1_7 : Cover (Triangular (virtReq reqF_1_7)) 2506 2427 [2452, 2506] := triangleCover (by decide +kernel)
+private def reqF_2_1 : Request := ⟨helperBank 2, helperReserve 2, 1, 1, 128564, 67⟩
+private theorem covF_2_1 : Cover (Rectangle (subRectReq reqF_2_1 1586) 1586) 2506 2427 [2458, 2506] := rectangleCover (by decide +kernel)
+private def reqF_2_2 : Request := ⟨helperBank 2, helperReserve 2, 2, 1, 257129, 65⟩
+private theorem covF_2_2 : Cover (Rectangle (subRectReq reqF_2_2 1586) 1586) 2506 2427 [2457, 2506] := rectangleCover (by decide +kernel)
+private def reqF_2_3 : Request := ⟨helperBank 2, helperReserve 2, 3, 1, 385694, 63⟩
+private theorem covF_2_3 : Cover (Rectangle (subRectReq reqF_2_3 1586) 1586) 2506 2427 [2458, 2506] := rectangleCover (by decide +kernel)
+private def reqF_2_4 : Request := ⟨helperBank 2, helperReserve 2, 4, 1, 514259, 59⟩
+private theorem covF_2_4 : Cover (Rectangle (subRectReq reqF_2_4 1982) 1982) 2506 2427 [2453, 2506] := rectangleCover (by decide +kernel)
+private def reqF_2_5 : Request := ⟨helperBank 2, helperReserve 2, 5, 1, 642824, 47⟩
+private theorem covF_2_5 : Cover (Triangular (virtReq reqF_2_5)) 2506 2427 [2447, 2506] := triangleCover (by decide +kernel)
+private def reqF_2_6 : Request := ⟨helperBank 2, helperReserve 2, 6, 1, 771389, 28⟩
+private theorem covF_2_6 : Cover (Triangular (virtReq reqF_2_6)) 2506 2427 [2450, 2506] := triangleCover (by decide +kernel)
+private def reqF_2_7 : Request := ⟨helperBank 2, helperReserve 2, 7, 1, 899954, 3⟩
+private theorem covF_2_7 : Cover (Triangular (virtReq reqF_2_7)) 2506 2427 [2447, 2506] := triangleCover (by decide +kernel)
+private def reqF_3_1 : Request := ⟨helperBank 3, helperReserve 3, 1, 1, 128564, 67⟩
+private theorem covF_3_1 : Cover (Rectangle (subRectReq reqF_3_1 2923) 2923) 2506 2427 [2444, 2504, 2506] := rectangleCover (by decide +kernel)
+private def reqF_3_2 : Request := ⟨helperBank 3, helperReserve 3, 2, 1, 257129, 65⟩
+private theorem covF_3_2 : Cover (Rectangle (subRectReq reqF_3_2 2923) 2923) 2506 2427 [2444, 2503, 2506] := rectangleCover (by decide +kernel)
+private def reqF_3_3 : Request := ⟨helperBank 3, helperReserve 3, 3, 1, 385694, 63⟩
+private theorem covF_3_3 : Cover (Rectangle (subRectReq reqF_3_3 2923) 2923) 2506 2427 [2444, 2504, 2506] := rectangleCover (by decide +kernel)
+private def reqF_3_4 : Request := ⟨helperBank 3, helperReserve 3, 4, 1, 514259, 59⟩
+private theorem covF_3_4 : Cover (Rectangle (subRectReq reqF_3_4 3654) 3654) 2506 2427 [2440, 2486, 2506] := rectangleCover (by decide +kernel)
+private def reqF_3_5 : Request := ⟨helperBank 3, helperReserve 3, 5, 1, 642824, 47⟩
+private theorem covF_3_5 : Cover (Triangular (virtReq reqF_3_5)) 2506 2427 [2436, 2469, 2506] := triangleCover (by decide +kernel)
+private def reqF_3_6 : Request := ⟨helperBank 3, helperReserve 3, 6, 1, 771389, 28⟩
+private theorem covF_3_6 : Cover (Triangular (virtReq reqF_3_6)) 2506 2427 [2438, 2477, 2506] := triangleCover (by decide +kernel)
+private def reqF_3_7 : Request := ⟨helperBank 3, helperReserve 3, 7, 1, 899954, 3⟩
+private theorem covF_3_7 : Cover (Triangular (virtReq reqF_3_7)) 2506 2427 [2434, 2461, 2506] := triangleCover (by decide +kernel)
+private def reqF_4_1 : Request := ⟨helperBank 4, helperReserve 4, 1, 1, 128564, 67⟩
+private theorem covF_4_1 : Cover (Rectangle (subRectReq reqF_4_1 8661) 8661) 2506 2427 [2435, 2463, 2506] := rectangleCover (by decide +kernel)
+private def reqF_4_2 : Request := ⟨helperBank 4, helperReserve 4, 2, 1, 257129, 65⟩
+private theorem covF_4_2 : Cover (Rectangle (subRectReq reqF_4_2 8661) 8661) 2506 2427 [2434, 2459, 2506] := rectangleCover (by decide +kernel)
+private def reqF_4_3 : Request := ⟨helperBank 4, helperReserve 4, 3, 1, 385694, 63⟩
+private theorem covF_4_3 : Cover (Rectangle (subRectReq reqF_4_3 8661) 8661) 2506 2427 [2434, 2459, 2506] := rectangleCover (by decide +kernel)
+private def reqF_4_4 : Request := ⟨helperBank 4, helperReserve 4, 4, 1, 514259, 59⟩
+private theorem covF_4_4 : Cover (Rectangle (subRectReq reqF_4_4 10827) 10827) 2506 2427 [2434, 2459, 2506] := rectangleCover (by decide +kernel)
+private def reqF_4_5 : Request := ⟨helperBank 4, helperReserve 4, 5, 1, 642824, 47⟩
+private theorem covF_4_5 : Cover (Triangular (virtReq reqF_4_5)) 2506 2427 [2435, 2462, 2506] := triangleCover (by decide +kernel)
+private def reqF_4_6 : Request := ⟨helperBank 4, helperReserve 4, 6, 1, 771389, 28⟩
+private theorem covF_4_6 : Cover (Triangular (virtReq reqF_4_6)) 2506 2427 [2434, 2458, 2506] := triangleCover (by decide +kernel)
+private def reqF_4_7 : Request := ⟨helperBank 4, helperReserve 4, 7, 1, 899954, 4⟩
+private theorem covF_4_7 : Cover (Triangular (virtReq reqF_4_7)) 2506 2427 [2434, 2458, 2506] := triangleCover (by decide +kernel)
+
+theorem forbid_a1_k {h : ℕ} (lo : 2427 ≤ h) (hi : h ≤ 2506)
+    {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
+    {G : Jet} (M : HelperPhysicalModel.Model Crt G) (k : Fin 5)
+    (com : PrefixRows.Common (helperSub Crt word k) G)
+    (hjd : 1 ≤ jetDegree G)
+    (hwt : 128564 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) M.raw) :
+    seedDegree G ≤ affineCap k := by
+  by_contra! hgt
+  have hsd : forbidCutoff k 1 ≤ seedDegree G := by fin_cases k <;> simp [forbidCutoff, affineCap] at hgt ⊢ <;> omega
+  have hex : ∃ Q ∈ helperSub Crt word k, ¬ G ∣ Q := by
+    fin_cases k
+    · exact rect_avoiding_of_subrect_cover reqF_0_1 977 2427 2506 _ (by decide) (helper_bank_ok 0) rfl (by decide) (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) covF_0_1 lo hi Crt word M com.1 com.2.1 com.2.2.1 hjd hwt hsd
+    · exact rect_avoiding_of_subrect_cover reqF_1_1 1182 2427 2506 _ (by decide) (helper_bank_ok 1) rfl (by decide) (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) covF_1_1 lo hi Crt word M com.1 com.2.1 com.2.2.1 hjd hwt hsd
+    · exact rect_avoiding_of_subrect_cover reqF_2_1 1586 2427 2506 _ (by decide) (helper_bank_ok 2) rfl (by decide) (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) covF_2_1 lo hi Crt word M com.1 com.2.1 com.2.2.1 hjd hwt hsd
+    · exact rect_avoiding_of_subrect_cover reqF_3_1 2923 2427 2506 _ (by decide) (helper_bank_ok 3) rfl (by decide) (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) covF_3_1 lo hi Crt word M com.1 com.2.1 com.2.2.1 hjd hwt hsd
+    · exact rect_avoiding_of_subrect_cover reqF_4_1 8661 2427 2506 _ (by decide) (helper_bank_ok 4) rfl (by decide) (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) covF_4_1 lo hi Crt word M com.1 com.2.1 com.2.2.1 hjd hwt hsd
+  obtain ⟨Q, hQ, hnd⟩ := hex
+  exact hnd (com.2.2.2 Q hQ)
+
+theorem forbid_helper {h : ℕ} (lo : 2427 ≤ h) (hi : h ≤ 2506)
+    {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
+    {G : Jet} (M : HelperPhysicalModel.Model Crt G) (k : Fin 5)
+    (com : PrefixRows.Common (helperSub Crt word k) G)
+    (ha2 : 2 ≤ jetDegree G) (ha7 : jetDegree G ≤ 7)
+    (hwt : jetDegree G * 128565 - 1 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) M.raw) :
+    seedDegree G < forbidCutoff k (jetDegree G) := by
+  by_contra! hge
+  have hex : ∃ Q ∈ helperSub Crt word k, ¬ G ∣ Q := by
+    have hcases : jetDegree G = 2 ∨ jetDegree G = 3 ∨ jetDegree G = 4 ∨ jetDegree G = 5 ∨ jetDegree G = 6 ∨ jetDegree G = 7 := by omega
+    rcases hcases with ha | ha | ha | ha | ha | ha <;> fin_cases k
+    · exact rect_avoiding_of_subrect_cover reqF_0_2 1221 2427 2506 _ (by decide) (helper_bank_ok 0) rfl (by decide) (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) covF_0_2 lo hi Crt word M com.1 com.2.1 com.2.2.1 (by rw [ha]; decide) (by rw [ha] at hwt; exact hwt) (by rw [ha] at hge; exact hge)
+    · exact rect_avoiding_of_subrect_cover reqF_1_2 1182 2427 2506 _ (by decide) (helper_bank_ok 1) rfl (by decide) (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) covF_1_2 lo hi Crt word M com.1 com.2.1 com.2.2.1 (by rw [ha]; decide) (by rw [ha] at hwt; exact hwt) (by rw [ha] at hge; exact hge)
+    · exact rect_avoiding_of_subrect_cover reqF_2_2 1586 2427 2506 _ (by decide) (helper_bank_ok 2) rfl (by decide) (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) covF_2_2 lo hi Crt word M com.1 com.2.1 com.2.2.1 (by rw [ha]; decide) (by rw [ha] at hwt; exact hwt) (by rw [ha] at hge; exact hge)
+    · exact rect_avoiding_of_subrect_cover reqF_3_2 2923 2427 2506 _ (by decide) (helper_bank_ok 3) rfl (by decide) (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) covF_3_2 lo hi Crt word M com.1 com.2.1 com.2.2.1 (by rw [ha]; decide) (by rw [ha] at hwt; exact hwt) (by rw [ha] at hge; exact hge)
+    · exact rect_avoiding_of_subrect_cover reqF_4_2 8661 2427 2506 _ (by decide) (helper_bank_ok 4) rfl (by decide) (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) covF_4_2 lo hi Crt word M com.1 com.2.1 com.2.2.1 (by rw [ha]; decide) (by rw [ha] at hwt; exact hwt) (by rw [ha] at hge; exact hge)
+    · exact rect_avoiding_of_subrect_cover reqF_0_3 1221 2427 2506 _ (by decide) (helper_bank_ok 0) rfl (by decide) (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) covF_0_3 lo hi Crt word M com.1 com.2.1 com.2.2.1 (by rw [ha]; decide) (by rw [ha] at hwt; exact hwt) (by rw [ha] at hge; exact hge)
+    · exact rect_avoiding_of_subrect_cover reqF_1_3 1477 2427 2506 _ (by decide) (helper_bank_ok 1) rfl (by decide) (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) covF_1_3 lo hi Crt word M com.1 com.2.1 com.2.2.1 (by rw [ha]; decide) (by rw [ha] at hwt; exact hwt) (by rw [ha] at hge; exact hge)
+    · exact rect_avoiding_of_subrect_cover reqF_2_3 1586 2427 2506 _ (by decide) (helper_bank_ok 2) rfl (by decide) (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) covF_2_3 lo hi Crt word M com.1 com.2.1 com.2.2.1 (by rw [ha]; decide) (by rw [ha] at hwt; exact hwt) (by rw [ha] at hge; exact hge)
+    · exact rect_avoiding_of_subrect_cover reqF_3_3 2923 2427 2506 _ (by decide) (helper_bank_ok 3) rfl (by decide) (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) covF_3_3 lo hi Crt word M com.1 com.2.1 com.2.2.1 (by rw [ha]; decide) (by rw [ha] at hwt; exact hwt) (by rw [ha] at hge; exact hge)
+    · exact rect_avoiding_of_subrect_cover reqF_4_3 8661 2427 2506 _ (by decide) (helper_bank_ok 4) rfl (by decide) (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) covF_4_3 lo hi Crt word M com.1 com.2.1 com.2.2.1 (by rw [ha]; decide) (by rw [ha] at hwt; exact hwt) (by rw [ha] at hge; exact hge)
+    · exact rect_avoiding_of_virt_tri_cover reqF_0_4 2427 2506 _ (by decide) (helper_bank_ok 0) rfl (by decide) (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) covF_0_4 lo hi Crt word M com.1 com.2.1 com.2.2.1 (by rw [ha]; decide) (by rw [ha] at hwt; exact hwt) (by rw [ha] at hge; exact hge)
+    · exact rect_avoiding_of_subrect_cover reqF_1_4 1477 2427 2506 _ (by decide) (helper_bank_ok 1) rfl (by decide) (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) covF_1_4 lo hi Crt word M com.1 com.2.1 com.2.2.1 (by rw [ha]; decide) (by rw [ha] at hwt; exact hwt) (by rw [ha] at hge; exact hge)
+    · exact rect_avoiding_of_subrect_cover reqF_2_4 1982 2427 2506 _ (by decide) (helper_bank_ok 2) rfl (by decide) (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) covF_2_4 lo hi Crt word M com.1 com.2.1 com.2.2.1 (by rw [ha]; decide) (by rw [ha] at hwt; exact hwt) (by rw [ha] at hge; exact hge)
+    · exact rect_avoiding_of_subrect_cover reqF_3_4 3654 2427 2506 _ (by decide) (helper_bank_ok 3) rfl (by decide) (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) covF_3_4 lo hi Crt word M com.1 com.2.1 com.2.2.1 (by rw [ha]; decide) (by rw [ha] at hwt; exact hwt) (by rw [ha] at hge; exact hge)
+    · exact rect_avoiding_of_subrect_cover reqF_4_4 10827 2427 2506 _ (by decide) (helper_bank_ok 4) rfl (by decide) (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) covF_4_4 lo hi Crt word M com.1 com.2.1 com.2.2.1 (by rw [ha]; decide) (by rw [ha] at hwt; exact hwt) (by rw [ha] at hge; exact hge)
+    · exact rect_avoiding_of_virt_tri_cover reqF_0_5 2427 2506 _ (by decide) (helper_bank_ok 0) rfl (by decide) (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) covF_0_5 lo hi Crt word M com.1 com.2.1 com.2.2.1 (by rw [ha]; decide) (by rw [ha] at hwt; exact hwt) (by rw [ha] at hge; exact hge)
+    · exact rect_avoiding_of_virt_tri_cover reqF_1_5 2427 2506 _ (by decide) (helper_bank_ok 1) rfl (by decide) (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) covF_1_5 lo hi Crt word M com.1 com.2.1 com.2.2.1 (by rw [ha]; decide) (by rw [ha] at hwt; exact hwt) (by rw [ha] at hge; exact hge)
+    · exact rect_avoiding_of_virt_tri_cover reqF_2_5 2427 2506 _ (by decide) (helper_bank_ok 2) rfl (by decide) (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) covF_2_5 lo hi Crt word M com.1 com.2.1 com.2.2.1 (by rw [ha]; decide) (by rw [ha] at hwt; exact hwt) (by rw [ha] at hge; exact hge)
+    · exact rect_avoiding_of_virt_tri_cover reqF_3_5 2427 2506 _ (by decide) (helper_bank_ok 3) rfl (by decide) (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) covF_3_5 lo hi Crt word M com.1 com.2.1 com.2.2.1 (by rw [ha]; decide) (by rw [ha] at hwt; exact hwt) (by rw [ha] at hge; exact hge)
+    · exact rect_avoiding_of_virt_tri_cover reqF_4_5 2427 2506 _ (by decide) (helper_bank_ok 4) rfl (by decide) (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) covF_4_5 lo hi Crt word M com.1 com.2.1 com.2.2.1 (by rw [ha]; decide) (by rw [ha] at hwt; exact hwt) (by rw [ha] at hge; exact hge)
+    · exact rect_avoiding_of_virt_tri_cover reqF_0_6 2427 2506 _ (by decide) (helper_bank_ok 0) rfl (by decide) (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) covF_0_6 lo hi Crt word M com.1 com.2.1 com.2.2.1 (by rw [ha]; decide) (by rw [ha] at hwt; exact hwt) (by rw [ha] at hge; exact hge)
+    · exact rect_avoiding_of_virt_tri_cover reqF_1_6 2427 2506 _ (by decide) (helper_bank_ok 1) rfl (by decide) (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) covF_1_6 lo hi Crt word M com.1 com.2.1 com.2.2.1 (by rw [ha]; decide) (by rw [ha] at hwt; exact hwt) (by rw [ha] at hge; exact hge)
+    · exact rect_avoiding_of_virt_tri_cover reqF_2_6 2427 2506 _ (by decide) (helper_bank_ok 2) rfl (by decide) (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) covF_2_6 lo hi Crt word M com.1 com.2.1 com.2.2.1 (by rw [ha]; decide) (by rw [ha] at hwt; exact hwt) (by rw [ha] at hge; exact hge)
+    · exact rect_avoiding_of_virt_tri_cover reqF_3_6 2427 2506 _ (by decide) (helper_bank_ok 3) rfl (by decide) (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) covF_3_6 lo hi Crt word M com.1 com.2.1 com.2.2.1 (by rw [ha]; decide) (by rw [ha] at hwt; exact hwt) (by rw [ha] at hge; exact hge)
+    · exact rect_avoiding_of_virt_tri_cover reqF_4_6 2427 2506 _ (by decide) (helper_bank_ok 4) rfl (by decide) (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) covF_4_6 lo hi Crt word M com.1 com.2.1 com.2.2.1 (by rw [ha]; decide) (by rw [ha] at hwt; exact hwt) (by rw [ha] at hge; exact hge)
+    · exact rect_avoiding_of_virt_tri_cover reqF_0_7 2427 2506 _ (by decide) (helper_bank_ok 0) rfl (by decide) (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) covF_0_7 lo hi Crt word M com.1 com.2.1 com.2.2.1 (by rw [ha]; decide) (by rw [ha] at hwt; exact hwt) (by rw [ha] at hge; exact hge)
+    · exact rect_avoiding_of_virt_tri_cover reqF_1_7 2427 2506 _ (by decide) (helper_bank_ok 1) rfl (by decide) (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) covF_1_7 lo hi Crt word M com.1 com.2.1 com.2.2.1 (by rw [ha]; decide) (by rw [ha] at hwt; exact hwt) (by rw [ha] at hge; exact hge)
+    · exact rect_avoiding_of_virt_tri_cover reqF_2_7 2427 2506 _ (by decide) (helper_bank_ok 2) rfl (by decide) (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) covF_2_7 lo hi Crt word M com.1 com.2.1 com.2.2.1 (by rw [ha]; decide) (by rw [ha] at hwt; exact hwt) (by rw [ha] at hge; exact hge)
+    · exact rect_avoiding_of_virt_tri_cover reqF_3_7 2427 2506 _ (by decide) (helper_bank_ok 3) rfl (by decide) (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) covF_3_7 lo hi Crt word M com.1 com.2.1 com.2.2.1 (by rw [ha]; decide) (by rw [ha] at hwt; exact hwt) (by rw [ha] at hge; exact hge)
+    · exact rect_avoiding_of_virt_tri_cover reqF_4_7 2427 2506 _ (by decide) (helper_bank_ok 4) rfl (by decide) (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) covF_4_7 lo hi Crt word M com.1 com.2.1 com.2.2.1 (by rw [ha]; decide) (by rw [ha] at hwt; exact hwt) (by rw [ha] at hge; exact hge)
+  obtain ⟨Q, hQ, hnd⟩ := hex
+  exact hnd (com.2.2.2 Q hQ)
+
+-- Shrunk helper covers (77 virt_tri certs across na, hvy, dp, aux1_hvy, aux1_dp)
+private theorem shrink_bank_rect (big small : P1_7.Bank) (r deg wt sd : ℕ) (ends : List ℕ)
+    (hUeven : small.shape.U % 2 = 0) (hsmallOk : P3_7_1.BankOK small)
+    (hm : small.shape.m = big.shape.m) (hB : small.shape.B = big.shape.B)
+    (hJeq : small.shape.J = big.shape.J) (hu : small.shape.U ≤ big.shape.U)
+    (hJ : small.shape.J < 131071 - 2506) (hU : small.shape.U < K1.p)
+    (hres : 2 * r ≤ small.shape.B)
+    (hw : Lower6960.HelperSource.WidthGuard small 179613 2427 r)
+    (hcov : Cover (Triangular (virtReq ⟨small, r, deg + 1, 2, wt + 128564, sd + 1⟩)) 2506 2427 ends)
+    {h : ℕ} (lo : 2427 ≤ h) (hi : h ≤ 2506)
+    {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
+    {G : Jet} (phys : HelperPhysicalModel.Model Crt G)
+    (common : PrefixRows.Common (KoalaRect.rectEvaluated Crt word big.shape (Lower6960.HelperSource.cutoffCount big.shape 179613 h r - 1) (squareBox big.shape.U)) G)
+    (jd : deg ≤ jetDegree G)
+    (wd : wt ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw)
+    (ud : sd ≤ seedDegree G) :
+    PrefixRows.Common (KoalaRect.rectEvaluated Crt word small.shape (Lower6960.HelperSource.cutoffCount big.shape 179613 h r - 1) (squareBox small.shape.U)) G ∧
+    (∃ H ∈ KoalaRect.rectEvaluated Crt word small.shape (Lower6960.HelperSource.cutoffCount big.shape 179613 h r - 1) (squareBox small.shape.U), H ≠ 0) ∧
+    (∀ Q₁ Q₂,
+      PrefixRows.Common (KoalaRect.rectEvaluated Crt word small.shape (Lower6960.HelperSource.cutoffCount big.shape 179613 h r - 1) (squareBox small.shape.U)) Q₁ →
+      PrefixRows.Common (KoalaRect.rectEvaluated Crt word small.shape (Lower6960.HelperSource.cutoffCount big.shape 179613 h r - 1) (squareBox small.shape.U)) Q₂ →
+      IsRelPrime Q₁ Q₂ → False) := by
+  have hcut : Lower6960.HelperSource.cutoffCount small.shape 179613 h r - 1 =
+      Lower6960.HelperSource.cutoffCount big.shape 179613 h r - 1 := by
+    simp only [Lower6960.HelperSource.cutoffCount, hm]
+  have hsub : KoalaRect.rectEvaluated Crt word small.shape (Lower6960.HelperSource.cutoffCount big.shape 179613 h r - 1) (squareBox small.shape.U) ≤
+      KoalaRect.rectEvaluated Crt word big.shape (Lower6960.HelperSource.cutoffCount big.shape 179613 h r - 1) (squareBox big.shape.U) := by
+    cases hs : small.shape; cases hb : big.shape
+    simp only [hs, hb] at hm hB hJeq hu ⊢
+    subst hm hB hJeq
+    exact rectEvaluated_square_mono Crt word hu
+  have hcom : PrefixRows.Common (KoalaRect.rectEvaluated Crt word small.shape (Lower6960.HelperSource.cutoffCount big.shape 179613 h r - 1) (squareBox small.shape.U)) G :=
+    ⟨common.1, common.2.1, common.2.2.1, fun Q hQ => common.2.2.2 Q (hsub hQ)⟩
+  have hres2 := rect_shrunk_of_virt_tri_cover small r deg wt sd 128564 2427 2506 ends hUeven hsmallOk hJ hU (by decide) (by decide) hres hw hcov lo hi Crt word phys (by simpa only [hcut] using hcom) jd wd ud (by omega)
+  refine ⟨hcom, ?_, ?_⟩
+  · simpa only [hcut] using hres2.1
+  · intro Q₁ Q₂ hQ₁ hQ₂ hcop
+    exact hres2.2 Q₁ Q₂ (by simpa only [hcut] using hQ₁) (by simpa only [hcut] using hQ₂) hcop
+
+private theorem cov_na_0 : Cover (Triangular (virtReq ⟨bankAt 0 (naU 0), helperReserve 0, 3, 2, 385693, 2⟩)) 2506 2427 [2427, 2431, 2447, 2506] := triangleCover (by decide +kernel)
+private theorem cov_na_1 : Cover (Triangular (virtReq ⟨bankAt 1 (naU 1), helperReserve 1, 3, 2, 385693, 2⟩)) 2506 2427 [2427, 2430, 2442, 2488, 2506] := triangleCover (by decide +kernel)
+private theorem cov_na_2 : Cover (Triangular (virtReq ⟨bankAt 2 (naU 2), helperReserve 2, 3, 2, 385693, 2⟩)) 2506 2427 [2427, 2430, 2441, 2480, 2506] := triangleCover (by decide +kernel)
+private theorem cov_na_3 : Cover (Triangular (virtReq ⟨bankAt 3 (naU 3), helperReserve 3, 3, 2, 385693, 2⟩)) 2506 2427 [2427, 2430, 2440, 2473, 2506] := triangleCover (by decide +kernel)
+private theorem cov_na_4 : Cover (Triangular (virtReq ⟨bankAt 4 (naU 4), helperReserve 4, 3, 2, 385693, 2⟩)) 2506 2427 [2427, 2430, 2439, 2466, 2506] := triangleCover (by decide +kernel)
+theorem shr_na (k : Fin 5) {h : ℕ} (lo : 2427 ≤ h) (hi : h ≤ 2506)
+    {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
+    {G : Jet} (phys : HelperPhysicalModel.Model Crt G)
+    (common : PrefixRows.Common (helperSub Crt word k) G)
+    (jd : 2 ≤ jetDegree G) (ud : 1 ≤ seedDegree G)
+    (wd : 2 * 128565 - 1 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw) :
+    PrefixRows.Common (KoalaRect.rectEvaluated Crt word (bankAt k (naU k)).shape (helperCutoff k h) (squareBox (naU k))) G ∧
+    (∃ H ∈ KoalaRect.rectEvaluated Crt word (bankAt k (naU k)).shape (helperCutoff k h) (squareBox (naU k)), H ≠ 0) ∧
+    (∀ Q₁ Q₂,
+      PrefixRows.Common (KoalaRect.rectEvaluated Crt word (bankAt k (naU k)).shape (helperCutoff k h) (squareBox (naU k))) Q₁ →
+      PrefixRows.Common (KoalaRect.rectEvaluated Crt word (bankAt k (naU k)).shape (helperCutoff k h) (squareBox (naU k))) Q₂ →
+      IsRelPrime Q₁ Q₂ → False) := by
+  fin_cases k
+  · exact shrink_bank_rect (helperBank 0) (bankAt 0 (naU 0)) (helperReserve 0) 2 257129 1 _ (by decide) (bankAt_ok 0 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_na_0 lo hi Crt word phys common jd wd ud
+  · exact shrink_bank_rect (helperBank 1) (bankAt 1 (naU 1)) (helperReserve 1) 2 257129 1 _ (by decide) (bankAt_ok 1 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_na_1 lo hi Crt word phys common jd wd ud
+  · exact shrink_bank_rect (helperBank 2) (bankAt 2 (naU 2)) (helperReserve 2) 2 257129 1 _ (by decide) (bankAt_ok 2 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_na_2 lo hi Crt word phys common jd wd ud
+  · exact shrink_bank_rect (helperBank 3) (bankAt 3 (naU 3)) (helperReserve 3) 2 257129 1 _ (by decide) (bankAt_ok 3 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_na_3 lo hi Crt word phys common jd wd ud
+  · exact shrink_bank_rect (helperBank 4) (bankAt 4 (naU 4)) (helperReserve 4) 2 257129 1 _ (by decide) (bankAt_ok 4 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_na_4 lo hi Crt word phys common jd wd ud
+private theorem cov_hvy_0_2 : Cover (Triangular (virtReq ⟨bankAt 0 (hvyU 0), helperReserve 0, 3, 2, 385693, 16⟩)) 2506 2427 [2427, 2431, 2447, 2506] := triangleCover (by decide +kernel)
+private theorem cov_hvy_0_3 : Cover (Triangular (virtReq ⟨bankAt 0 (hvyU 0), helperReserve 0, 4, 2, 514258, 12⟩)) 2506 2427 [2464, 2506] := triangleCover (by decide +kernel)
+private theorem cov_hvy_0_4 : Cover (Triangular (virtReq ⟨bankAt 0 (hvyU 0), helperReserve 0, 5, 2, 642823, 11⟩)) 2506 2427 [2506] := triangleCover (by decide +kernel)
+private theorem cov_hvy_0_5 : Cover (Triangular (virtReq ⟨bankAt 0 (hvyU 0), helperReserve 0, 6, 2, 771388, 9⟩)) 2506 2427 [2506] := triangleCover (by decide +kernel)
+private theorem cov_hvy_0_6 : Cover (Triangular (virtReq ⟨bankAt 0 (hvyU 0), helperReserve 0, 7, 2, 899953, 8⟩)) 2506 2427 [2506] := triangleCover (by decide +kernel)
+private theorem cov_hvy_0_7 : Cover (Triangular (virtReq ⟨bankAt 0 (hvyU 0), helperReserve 0, 8, 2, 1028518, 2⟩)) 2506 2427 [2506] := triangleCover (by decide +kernel)
+private theorem cov_hvy_1_2 : Cover (Triangular (virtReq ⟨bankAt 1 (hvyU 1), helperReserve 1, 3, 2, 385693, 16⟩)) 2506 2427 [2427, 2430, 2442, 2488, 2506] := triangleCover (by decide +kernel)
+private theorem cov_hvy_1_3 : Cover (Triangular (virtReq ⟨bankAt 1 (hvyU 1), helperReserve 1, 4, 2, 514258, 12⟩)) 2506 2427 [2463, 2506] := triangleCover (by decide +kernel)
+private theorem cov_hvy_1_4 : Cover (Triangular (virtReq ⟨bankAt 1 (hvyU 1), helperReserve 1, 5, 2, 642823, 11⟩)) 2506 2427 [2506] := triangleCover (by decide +kernel)
+private theorem cov_hvy_1_5 : Cover (Triangular (virtReq ⟨bankAt 1 (hvyU 1), helperReserve 1, 6, 2, 771388, 9⟩)) 2506 2427 [2506] := triangleCover (by decide +kernel)
+private theorem cov_hvy_1_6 : Cover (Triangular (virtReq ⟨bankAt 1 (hvyU 1), helperReserve 1, 7, 2, 899953, 8⟩)) 2506 2427 [2506] := triangleCover (by decide +kernel)
+private theorem cov_hvy_1_7 : Cover (Triangular (virtReq ⟨bankAt 1 (hvyU 1), helperReserve 1, 8, 2, 1028518, 2⟩)) 2506 2427 [2506] := triangleCover (by decide +kernel)
+private theorem cov_hvy_2_2 : Cover (Triangular (virtReq ⟨bankAt 2 (hvyU 2), helperReserve 2, 3, 2, 385693, 16⟩)) 2506 2427 [2427, 2430, 2441, 2480, 2506] := triangleCover (by decide +kernel)
+private theorem cov_hvy_2_3 : Cover (Triangular (virtReq ⟨bankAt 2 (hvyU 2), helperReserve 2, 4, 2, 514258, 12⟩)) 2506 2427 [2461, 2506] := triangleCover (by decide +kernel)
+private theorem cov_hvy_2_4 : Cover (Triangular (virtReq ⟨bankAt 2 (hvyU 2), helperReserve 2, 5, 2, 642823, 11⟩)) 2506 2427 [2506] := triangleCover (by decide +kernel)
+private theorem cov_hvy_2_5 : Cover (Triangular (virtReq ⟨bankAt 2 (hvyU 2), helperReserve 2, 6, 2, 771388, 9⟩)) 2506 2427 [2506] := triangleCover (by decide +kernel)
+private theorem cov_hvy_2_6 : Cover (Triangular (virtReq ⟨bankAt 2 (hvyU 2), helperReserve 2, 7, 2, 899953, 8⟩)) 2506 2427 [2506] := triangleCover (by decide +kernel)
+private theorem cov_hvy_2_7 : Cover (Triangular (virtReq ⟨bankAt 2 (hvyU 2), helperReserve 2, 8, 2, 1028518, 2⟩)) 2506 2427 [2506] := triangleCover (by decide +kernel)
+private theorem cov_hvy_3_2 : Cover (Triangular (virtReq ⟨bankAt 3 (hvyU 3), helperReserve 3, 3, 2, 385693, 16⟩)) 2506 2427 [2427, 2430, 2440, 2473, 2506] := triangleCover (by decide +kernel)
+private theorem cov_hvy_3_3 : Cover (Triangular (virtReq ⟨bankAt 3 (hvyU 3), helperReserve 3, 4, 2, 514258, 12⟩)) 2506 2427 [2458, 2506] := triangleCover (by decide +kernel)
+private theorem cov_hvy_3_4 : Cover (Triangular (virtReq ⟨bankAt 3 (hvyU 3), helperReserve 3, 5, 2, 642823, 11⟩)) 2506 2427 [2506] := triangleCover (by decide +kernel)
+private theorem cov_hvy_3_5 : Cover (Triangular (virtReq ⟨bankAt 3 (hvyU 3), helperReserve 3, 6, 2, 771388, 9⟩)) 2506 2427 [2506] := triangleCover (by decide +kernel)
+private theorem cov_hvy_3_6 : Cover (Triangular (virtReq ⟨bankAt 3 (hvyU 3), helperReserve 3, 7, 2, 899953, 8⟩)) 2506 2427 [2506] := triangleCover (by decide +kernel)
+private theorem cov_hvy_3_7 : Cover (Triangular (virtReq ⟨bankAt 3 (hvyU 3), helperReserve 3, 8, 2, 1028518, 2⟩)) 2506 2427 [2506] := triangleCover (by decide +kernel)
+private theorem cov_hvy_4_2 : Cover (Triangular (virtReq ⟨bankAt 4 (hvyU 4), helperReserve 4, 3, 2, 385693, 16⟩)) 2506 2427 [2427, 2430, 2439, 2466, 2506] := triangleCover (by decide +kernel)
+private theorem cov_hvy_4_3 : Cover (Triangular (virtReq ⟨bankAt 4 (hvyU 4), helperReserve 4, 4, 2, 514258, 12⟩)) 2506 2427 [2455, 2506] := triangleCover (by decide +kernel)
+private theorem cov_hvy_4_4 : Cover (Triangular (virtReq ⟨bankAt 4 (hvyU 4), helperReserve 4, 5, 2, 642823, 11⟩)) 2506 2427 [2506] := triangleCover (by decide +kernel)
+private theorem cov_hvy_4_5 : Cover (Triangular (virtReq ⟨bankAt 4 (hvyU 4), helperReserve 4, 6, 2, 771388, 9⟩)) 2506 2427 [2506] := triangleCover (by decide +kernel)
+private theorem cov_hvy_4_6 : Cover (Triangular (virtReq ⟨bankAt 4 (hvyU 4), helperReserve 4, 7, 2, 899953, 8⟩)) 2506 2427 [2506] := triangleCover (by decide +kernel)
+private theorem cov_hvy_4_7 : Cover (Triangular (virtReq ⟨bankAt 4 (hvyU 4), helperReserve 4, 8, 2, 1028518, 2⟩)) 2506 2427 [2506] := triangleCover (by decide +kernel)
+theorem shr_heavy (k : Fin 5) {h : ℕ} (lo : 2427 ≤ h) (hi : h ≤ 2506)
+    {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
+    {G : Jet} (phys : HelperPhysicalModel.Model Crt G)
+    (common : PrefixRows.Common (helperSub Crt word k) G)
+    (us : 1 ≤ seedDegree G)
+    (hwt : jetDegree G * 128565 - 1 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw)
+    (hpred : IsHeavy (jetDegree G) (seedDegree G)) :
+    PrefixRows.Common (KoalaRect.rectEvaluated Crt word (bankAt k (hvyU k)).shape (helperCutoff k h) (squareBox (hvyU k))) G ∧
+    (∃ H ∈ KoalaRect.rectEvaluated Crt word (bankAt k (hvyU k)).shape (helperCutoff k h) (squareBox (hvyU k)), H ≠ 0) ∧
+    (∀ Q₁ Q₂,
+      PrefixRows.Common (KoalaRect.rectEvaluated Crt word (bankAt k (hvyU k)).shape (helperCutoff k h) (squareBox (hvyU k))) Q₁ →
+      PrefixRows.Common (KoalaRect.rectEvaluated Crt word (bankAt k (hvyU k)).shape (helperCutoff k h) (squareBox (hvyU k))) Q₂ →
+      IsRelPrime Q₁ Q₂ → False) := by
+  have wstep (d : ℕ) (hd : d ≤ jetDegree G) :
+      d * 128565 - 1 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw :=
+    (Nat.sub_le_sub_right (Nat.mul_le_mul_right 128565 hd) 1).trans hwt
+  rcases hpred with ⟨ha, hs⟩ | ⟨ha, hs⟩ | ⟨ha, hs⟩ | ⟨ha, hs⟩ | ⟨ha, hs⟩ | ha <;> fin_cases k
+  · exact shrink_bank_rect (helperBank 0) (bankAt 0 (hvyU 0)) (helperReserve 0) 2 257129 15 _ (by decide) (bankAt_ok 0 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_hvy_0_2 lo hi Crt word phys common ha (wstep 2 ha) hs
+  · exact shrink_bank_rect (helperBank 1) (bankAt 1 (hvyU 1)) (helperReserve 1) 2 257129 15 _ (by decide) (bankAt_ok 1 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_hvy_1_2 lo hi Crt word phys common ha (wstep 2 ha) hs
+  · exact shrink_bank_rect (helperBank 2) (bankAt 2 (hvyU 2)) (helperReserve 2) 2 257129 15 _ (by decide) (bankAt_ok 2 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_hvy_2_2 lo hi Crt word phys common ha (wstep 2 ha) hs
+  · exact shrink_bank_rect (helperBank 3) (bankAt 3 (hvyU 3)) (helperReserve 3) 2 257129 15 _ (by decide) (bankAt_ok 3 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_hvy_3_2 lo hi Crt word phys common ha (wstep 2 ha) hs
+  · exact shrink_bank_rect (helperBank 4) (bankAt 4 (hvyU 4)) (helperReserve 4) 2 257129 15 _ (by decide) (bankAt_ok 4 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_hvy_4_2 lo hi Crt word phys common ha (wstep 2 ha) hs
+  · exact shrink_bank_rect (helperBank 0) (bankAt 0 (hvyU 0)) (helperReserve 0) 3 385694 11 _ (by decide) (bankAt_ok 0 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_hvy_0_3 lo hi Crt word phys common ha (wstep 3 ha) hs
+  · exact shrink_bank_rect (helperBank 1) (bankAt 1 (hvyU 1)) (helperReserve 1) 3 385694 11 _ (by decide) (bankAt_ok 1 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_hvy_1_3 lo hi Crt word phys common ha (wstep 3 ha) hs
+  · exact shrink_bank_rect (helperBank 2) (bankAt 2 (hvyU 2)) (helperReserve 2) 3 385694 11 _ (by decide) (bankAt_ok 2 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_hvy_2_3 lo hi Crt word phys common ha (wstep 3 ha) hs
+  · exact shrink_bank_rect (helperBank 3) (bankAt 3 (hvyU 3)) (helperReserve 3) 3 385694 11 _ (by decide) (bankAt_ok 3 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_hvy_3_3 lo hi Crt word phys common ha (wstep 3 ha) hs
+  · exact shrink_bank_rect (helperBank 4) (bankAt 4 (hvyU 4)) (helperReserve 4) 3 385694 11 _ (by decide) (bankAt_ok 4 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_hvy_4_3 lo hi Crt word phys common ha (wstep 3 ha) hs
+  · exact shrink_bank_rect (helperBank 0) (bankAt 0 (hvyU 0)) (helperReserve 0) 4 514259 10 _ (by decide) (bankAt_ok 0 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_hvy_0_4 lo hi Crt word phys common ha (wstep 4 ha) hs
+  · exact shrink_bank_rect (helperBank 1) (bankAt 1 (hvyU 1)) (helperReserve 1) 4 514259 10 _ (by decide) (bankAt_ok 1 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_hvy_1_4 lo hi Crt word phys common ha (wstep 4 ha) hs
+  · exact shrink_bank_rect (helperBank 2) (bankAt 2 (hvyU 2)) (helperReserve 2) 4 514259 10 _ (by decide) (bankAt_ok 2 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_hvy_2_4 lo hi Crt word phys common ha (wstep 4 ha) hs
+  · exact shrink_bank_rect (helperBank 3) (bankAt 3 (hvyU 3)) (helperReserve 3) 4 514259 10 _ (by decide) (bankAt_ok 3 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_hvy_3_4 lo hi Crt word phys common ha (wstep 4 ha) hs
+  · exact shrink_bank_rect (helperBank 4) (bankAt 4 (hvyU 4)) (helperReserve 4) 4 514259 10 _ (by decide) (bankAt_ok 4 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_hvy_4_4 lo hi Crt word phys common ha (wstep 4 ha) hs
+  · exact shrink_bank_rect (helperBank 0) (bankAt 0 (hvyU 0)) (helperReserve 0) 5 642824 8 _ (by decide) (bankAt_ok 0 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_hvy_0_5 lo hi Crt word phys common ha (wstep 5 ha) hs
+  · exact shrink_bank_rect (helperBank 1) (bankAt 1 (hvyU 1)) (helperReserve 1) 5 642824 8 _ (by decide) (bankAt_ok 1 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_hvy_1_5 lo hi Crt word phys common ha (wstep 5 ha) hs
+  · exact shrink_bank_rect (helperBank 2) (bankAt 2 (hvyU 2)) (helperReserve 2) 5 642824 8 _ (by decide) (bankAt_ok 2 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_hvy_2_5 lo hi Crt word phys common ha (wstep 5 ha) hs
+  · exact shrink_bank_rect (helperBank 3) (bankAt 3 (hvyU 3)) (helperReserve 3) 5 642824 8 _ (by decide) (bankAt_ok 3 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_hvy_3_5 lo hi Crt word phys common ha (wstep 5 ha) hs
+  · exact shrink_bank_rect (helperBank 4) (bankAt 4 (hvyU 4)) (helperReserve 4) 5 642824 8 _ (by decide) (bankAt_ok 4 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_hvy_4_5 lo hi Crt word phys common ha (wstep 5 ha) hs
+  · exact shrink_bank_rect (helperBank 0) (bankAt 0 (hvyU 0)) (helperReserve 0) 6 771389 7 _ (by decide) (bankAt_ok 0 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_hvy_0_6 lo hi Crt word phys common ha (wstep 6 ha) hs
+  · exact shrink_bank_rect (helperBank 1) (bankAt 1 (hvyU 1)) (helperReserve 1) 6 771389 7 _ (by decide) (bankAt_ok 1 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_hvy_1_6 lo hi Crt word phys common ha (wstep 6 ha) hs
+  · exact shrink_bank_rect (helperBank 2) (bankAt 2 (hvyU 2)) (helperReserve 2) 6 771389 7 _ (by decide) (bankAt_ok 2 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_hvy_2_6 lo hi Crt word phys common ha (wstep 6 ha) hs
+  · exact shrink_bank_rect (helperBank 3) (bankAt 3 (hvyU 3)) (helperReserve 3) 6 771389 7 _ (by decide) (bankAt_ok 3 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_hvy_3_6 lo hi Crt word phys common ha (wstep 6 ha) hs
+  · exact shrink_bank_rect (helperBank 4) (bankAt 4 (hvyU 4)) (helperReserve 4) 6 771389 7 _ (by decide) (bankAt_ok 4 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_hvy_4_6 lo hi Crt word phys common ha (wstep 6 ha) hs
+  · exact shrink_bank_rect (helperBank 0) (bankAt 0 (hvyU 0)) (helperReserve 0) 7 899954 1 _ (by decide) (bankAt_ok 0 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_hvy_0_7 lo hi Crt word phys common ha (wstep 7 ha) us
+  · exact shrink_bank_rect (helperBank 1) (bankAt 1 (hvyU 1)) (helperReserve 1) 7 899954 1 _ (by decide) (bankAt_ok 1 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_hvy_1_7 lo hi Crt word phys common ha (wstep 7 ha) us
+  · exact shrink_bank_rect (helperBank 2) (bankAt 2 (hvyU 2)) (helperReserve 2) 7 899954 1 _ (by decide) (bankAt_ok 2 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_hvy_2_7 lo hi Crt word phys common ha (wstep 7 ha) us
+  · exact shrink_bank_rect (helperBank 3) (bankAt 3 (hvyU 3)) (helperReserve 3) 7 899954 1 _ (by decide) (bankAt_ok 3 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_hvy_3_7 lo hi Crt word phys common ha (wstep 7 ha) us
+  · exact shrink_bank_rect (helperBank 4) (bankAt 4 (hvyU 4)) (helperReserve 4) 7 899954 1 _ (by decide) (bankAt_ok 4 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_hvy_4_7 lo hi Crt word phys common ha (wstep 7 ha) us
+private theorem cov_dp_0_2 : Cover (Triangular (virtReq ⟨bankAt 0 (dpU 0), helperReserve 0, 3, 2, 385693, 26⟩)) 2506 2427 [2427, 2431, 2447, 2506] := triangleCover (by decide +kernel)
+private theorem cov_dp_0_3 : Cover (Triangular (virtReq ⟨bankAt 0 (dpU 0), helperReserve 0, 4, 2, 514258, 21⟩)) 2506 2427 [2441, 2502, 2506] := triangleCover (by decide +kernel)
+private theorem cov_dp_0_4 : Cover (Triangular (virtReq ⟨bankAt 0 (dpU 0), helperReserve 0, 5, 2, 642823, 17⟩)) 2506 2427 [2471, 2506] := triangleCover (by decide +kernel)
+private theorem cov_dp_0_5 : Cover (Triangular (virtReq ⟨bankAt 0 (dpU 0), helperReserve 0, 6, 2, 771388, 11⟩)) 2506 2427 [2489, 2506] := triangleCover (by decide +kernel)
+private theorem cov_dp_0_6 : Cover (Triangular (virtReq ⟨bankAt 0 (dpU 0), helperReserve 0, 7, 2, 899953, 10⟩)) 2506 2427 [2506] := triangleCover (by decide +kernel)
+private theorem cov_dp_0_7 : Cover (Triangular (virtReq ⟨bankAt 0 (dpU 0), helperReserve 0, 8, 2, 1028518, 2⟩)) 2506 2427 [2506] := triangleCover (by decide +kernel)
+private theorem cov_dp_1_2 : Cover (Triangular (virtReq ⟨bankAt 1 (dpU 1), helperReserve 1, 3, 2, 385693, 26⟩)) 2506 2427 [2427, 2430, 2442, 2488, 2506] := triangleCover (by decide +kernel)
+private theorem cov_dp_1_3 : Cover (Triangular (virtReq ⟨bankAt 1 (dpU 1), helperReserve 1, 4, 2, 514258, 21⟩)) 2506 2427 [2442, 2506] := triangleCover (by decide +kernel)
+private theorem cov_dp_1_4 : Cover (Triangular (virtReq ⟨bankAt 1 (dpU 1), helperReserve 1, 5, 2, 642823, 17⟩)) 2506 2427 [2472, 2506] := triangleCover (by decide +kernel)
+private theorem cov_dp_1_5 : Cover (Triangular (virtReq ⟨bankAt 1 (dpU 1), helperReserve 1, 6, 2, 771388, 11⟩)) 2506 2427 [2491, 2506] := triangleCover (by decide +kernel)
+private theorem cov_dp_1_6 : Cover (Triangular (virtReq ⟨bankAt 1 (dpU 1), helperReserve 1, 7, 2, 899953, 10⟩)) 2506 2427 [2506] := triangleCover (by decide +kernel)
+private theorem cov_dp_1_7 : Cover (Triangular (virtReq ⟨bankAt 1 (dpU 1), helperReserve 1, 8, 2, 1028518, 2⟩)) 2506 2427 [2506] := triangleCover (by decide +kernel)
+private theorem cov_dp_2_2 : Cover (Triangular (virtReq ⟨bankAt 2 (dpU 2), helperReserve 2, 3, 2, 385693, 26⟩)) 2506 2427 [2427, 2430, 2441, 2480, 2506] := triangleCover (by decide +kernel)
+private theorem cov_dp_2_3 : Cover (Triangular (virtReq ⟨bankAt 2 (dpU 2), helperReserve 2, 4, 2, 514258, 21⟩)) 2506 2427 [2441, 2496, 2506] := triangleCover (by decide +kernel)
+private theorem cov_dp_2_4 : Cover (Triangular (virtReq ⟨bankAt 2 (dpU 2), helperReserve 2, 5, 2, 642823, 17⟩)) 2506 2427 [2470, 2506] := triangleCover (by decide +kernel)
+private theorem cov_dp_2_5 : Cover (Triangular (virtReq ⟨bankAt 2 (dpU 2), helperReserve 2, 6, 2, 771388, 11⟩)) 2506 2427 [2488, 2506] := triangleCover (by decide +kernel)
+private theorem cov_dp_2_6 : Cover (Triangular (virtReq ⟨bankAt 2 (dpU 2), helperReserve 2, 7, 2, 899953, 10⟩)) 2506 2427 [2506] := triangleCover (by decide +kernel)
+private theorem cov_dp_2_7 : Cover (Triangular (virtReq ⟨bankAt 2 (dpU 2), helperReserve 2, 8, 2, 1028518, 2⟩)) 2506 2427 [2506] := triangleCover (by decide +kernel)
+private theorem cov_dp_3_2 : Cover (Triangular (virtReq ⟨bankAt 3 (dpU 3), helperReserve 3, 3, 2, 385693, 26⟩)) 2506 2427 [2427, 2430, 2440, 2473, 2506] := triangleCover (by decide +kernel)
+private theorem cov_dp_3_3 : Cover (Triangular (virtReq ⟨bankAt 3 (dpU 3), helperReserve 3, 4, 2, 514258, 21⟩)) 2506 2427 [2440, 2486, 2506] := triangleCover (by decide +kernel)
+private theorem cov_dp_3_4 : Cover (Triangular (virtReq ⟨bankAt 3 (dpU 3), helperReserve 3, 5, 2, 642823, 17⟩)) 2506 2427 [2466, 2506] := triangleCover (by decide +kernel)
+private theorem cov_dp_3_5 : Cover (Triangular (virtReq ⟨bankAt 3 (dpU 3), helperReserve 3, 6, 2, 771388, 11⟩)) 2506 2427 [2483, 2506] := triangleCover (by decide +kernel)
+private theorem cov_dp_3_6 : Cover (Triangular (virtReq ⟨bankAt 3 (dpU 3), helperReserve 3, 7, 2, 899953, 10⟩)) 2506 2427 [2506] := triangleCover (by decide +kernel)
+private theorem cov_dp_3_7 : Cover (Triangular (virtReq ⟨bankAt 3 (dpU 3), helperReserve 3, 8, 2, 1028518, 2⟩)) 2506 2427 [2506] := triangleCover (by decide +kernel)
+private theorem cov_dp_4_2 : Cover (Triangular (virtReq ⟨bankAt 4 (dpU 4), helperReserve 4, 3, 2, 385693, 26⟩)) 2506 2427 [2427, 2430, 2439, 2467, 2506] := triangleCover (by decide +kernel)
+private theorem cov_dp_4_3 : Cover (Triangular (virtReq ⟨bankAt 4 (dpU 4), helperReserve 4, 4, 2, 514258, 21⟩)) 2506 2427 [2439, 2479, 2506] := triangleCover (by decide +kernel)
+private theorem cov_dp_4_4 : Cover (Triangular (virtReq ⟨bankAt 4 (dpU 4), helperReserve 4, 5, 2, 642823, 17⟩)) 2506 2427 [2462, 2506] := triangleCover (by decide +kernel)
+private theorem cov_dp_4_5 : Cover (Triangular (virtReq ⟨bankAt 4 (dpU 4), helperReserve 4, 6, 2, 771388, 11⟩)) 2506 2427 [2477, 2506] := triangleCover (by decide +kernel)
+private theorem cov_dp_4_6 : Cover (Triangular (virtReq ⟨bankAt 4 (dpU 4), helperReserve 4, 7, 2, 899953, 10⟩)) 2506 2427 [2506] := triangleCover (by decide +kernel)
+private theorem cov_dp_4_7 : Cover (Triangular (virtReq ⟨bankAt 4 (dpU 4), helperReserve 4, 8, 2, 1028518, 2⟩)) 2506 2427 [2506] := triangleCover (by decide +kernel)
+theorem shr_deep (k : Fin 5) {h : ℕ} (lo : 2427 ≤ h) (hi : h ≤ 2506)
+    {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
+    {G : Jet} (phys : HelperPhysicalModel.Model Crt G)
+    (common : PrefixRows.Common (helperSub Crt word k) G)
+    (us : 1 ≤ seedDegree G)
+    (hwt : jetDegree G * 128565 - 1 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw)
+    (hpred : IsDeep (jetDegree G) (seedDegree G)) :
+    PrefixRows.Common (KoalaRect.rectEvaluated Crt word (bankAt k (dpU k)).shape (helperCutoff k h) (squareBox (dpU k))) G ∧
+    (∃ H ∈ KoalaRect.rectEvaluated Crt word (bankAt k (dpU k)).shape (helperCutoff k h) (squareBox (dpU k)), H ≠ 0) ∧
+    (∀ Q₁ Q₂,
+      PrefixRows.Common (KoalaRect.rectEvaluated Crt word (bankAt k (dpU k)).shape (helperCutoff k h) (squareBox (dpU k))) Q₁ →
+      PrefixRows.Common (KoalaRect.rectEvaluated Crt word (bankAt k (dpU k)).shape (helperCutoff k h) (squareBox (dpU k))) Q₂ →
+      IsRelPrime Q₁ Q₂ → False) := by
+  have wstep (d : ℕ) (hd : d ≤ jetDegree G) :
+      d * 128565 - 1 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw :=
+    (Nat.sub_le_sub_right (Nat.mul_le_mul_right 128565 hd) 1).trans hwt
+  rcases hpred with ⟨ha, hs⟩ | ⟨ha, hs⟩ | ⟨ha, hs⟩ | ⟨ha, hs⟩ | ⟨ha, hs⟩ | ha <;> fin_cases k
+  · exact shrink_bank_rect (helperBank 0) (bankAt 0 (dpU 0)) (helperReserve 0) 2 257129 25 _ (by decide) (bankAt_ok 0 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_dp_0_2 lo hi Crt word phys common ha (wstep 2 ha) hs
+  · exact shrink_bank_rect (helperBank 1) (bankAt 1 (dpU 1)) (helperReserve 1) 2 257129 25 _ (by decide) (bankAt_ok 1 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_dp_1_2 lo hi Crt word phys common ha (wstep 2 ha) hs
+  · exact shrink_bank_rect (helperBank 2) (bankAt 2 (dpU 2)) (helperReserve 2) 2 257129 25 _ (by decide) (bankAt_ok 2 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_dp_2_2 lo hi Crt word phys common ha (wstep 2 ha) hs
+  · exact shrink_bank_rect (helperBank 3) (bankAt 3 (dpU 3)) (helperReserve 3) 2 257129 25 _ (by decide) (bankAt_ok 3 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_dp_3_2 lo hi Crt word phys common ha (wstep 2 ha) hs
+  · exact shrink_bank_rect (helperBank 4) (bankAt 4 (dpU 4)) (helperReserve 4) 2 257129 25 _ (by decide) (bankAt_ok 4 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_dp_4_2 lo hi Crt word phys common ha (wstep 2 ha) hs
+  · exact shrink_bank_rect (helperBank 0) (bankAt 0 (dpU 0)) (helperReserve 0) 3 385694 20 _ (by decide) (bankAt_ok 0 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_dp_0_3 lo hi Crt word phys common ha (wstep 3 ha) hs
+  · exact shrink_bank_rect (helperBank 1) (bankAt 1 (dpU 1)) (helperReserve 1) 3 385694 20 _ (by decide) (bankAt_ok 1 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_dp_1_3 lo hi Crt word phys common ha (wstep 3 ha) hs
+  · exact shrink_bank_rect (helperBank 2) (bankAt 2 (dpU 2)) (helperReserve 2) 3 385694 20 _ (by decide) (bankAt_ok 2 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_dp_2_3 lo hi Crt word phys common ha (wstep 3 ha) hs
+  · exact shrink_bank_rect (helperBank 3) (bankAt 3 (dpU 3)) (helperReserve 3) 3 385694 20 _ (by decide) (bankAt_ok 3 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_dp_3_3 lo hi Crt word phys common ha (wstep 3 ha) hs
+  · exact shrink_bank_rect (helperBank 4) (bankAt 4 (dpU 4)) (helperReserve 4) 3 385694 20 _ (by decide) (bankAt_ok 4 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_dp_4_3 lo hi Crt word phys common ha (wstep 3 ha) hs
+  · exact shrink_bank_rect (helperBank 0) (bankAt 0 (dpU 0)) (helperReserve 0) 4 514259 16 _ (by decide) (bankAt_ok 0 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_dp_0_4 lo hi Crt word phys common ha (wstep 4 ha) hs
+  · exact shrink_bank_rect (helperBank 1) (bankAt 1 (dpU 1)) (helperReserve 1) 4 514259 16 _ (by decide) (bankAt_ok 1 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_dp_1_4 lo hi Crt word phys common ha (wstep 4 ha) hs
+  · exact shrink_bank_rect (helperBank 2) (bankAt 2 (dpU 2)) (helperReserve 2) 4 514259 16 _ (by decide) (bankAt_ok 2 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_dp_2_4 lo hi Crt word phys common ha (wstep 4 ha) hs
+  · exact shrink_bank_rect (helperBank 3) (bankAt 3 (dpU 3)) (helperReserve 3) 4 514259 16 _ (by decide) (bankAt_ok 3 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_dp_3_4 lo hi Crt word phys common ha (wstep 4 ha) hs
+  · exact shrink_bank_rect (helperBank 4) (bankAt 4 (dpU 4)) (helperReserve 4) 4 514259 16 _ (by decide) (bankAt_ok 4 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_dp_4_4 lo hi Crt word phys common ha (wstep 4 ha) hs
+  · exact shrink_bank_rect (helperBank 0) (bankAt 0 (dpU 0)) (helperReserve 0) 5 642824 10 _ (by decide) (bankAt_ok 0 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_dp_0_5 lo hi Crt word phys common ha (wstep 5 ha) hs
+  · exact shrink_bank_rect (helperBank 1) (bankAt 1 (dpU 1)) (helperReserve 1) 5 642824 10 _ (by decide) (bankAt_ok 1 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_dp_1_5 lo hi Crt word phys common ha (wstep 5 ha) hs
+  · exact shrink_bank_rect (helperBank 2) (bankAt 2 (dpU 2)) (helperReserve 2) 5 642824 10 _ (by decide) (bankAt_ok 2 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_dp_2_5 lo hi Crt word phys common ha (wstep 5 ha) hs
+  · exact shrink_bank_rect (helperBank 3) (bankAt 3 (dpU 3)) (helperReserve 3) 5 642824 10 _ (by decide) (bankAt_ok 3 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_dp_3_5 lo hi Crt word phys common ha (wstep 5 ha) hs
+  · exact shrink_bank_rect (helperBank 4) (bankAt 4 (dpU 4)) (helperReserve 4) 5 642824 10 _ (by decide) (bankAt_ok 4 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_dp_4_5 lo hi Crt word phys common ha (wstep 5 ha) hs
+  · exact shrink_bank_rect (helperBank 0) (bankAt 0 (dpU 0)) (helperReserve 0) 6 771389 9 _ (by decide) (bankAt_ok 0 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_dp_0_6 lo hi Crt word phys common ha (wstep 6 ha) hs
+  · exact shrink_bank_rect (helperBank 1) (bankAt 1 (dpU 1)) (helperReserve 1) 6 771389 9 _ (by decide) (bankAt_ok 1 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_dp_1_6 lo hi Crt word phys common ha (wstep 6 ha) hs
+  · exact shrink_bank_rect (helperBank 2) (bankAt 2 (dpU 2)) (helperReserve 2) 6 771389 9 _ (by decide) (bankAt_ok 2 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_dp_2_6 lo hi Crt word phys common ha (wstep 6 ha) hs
+  · exact shrink_bank_rect (helperBank 3) (bankAt 3 (dpU 3)) (helperReserve 3) 6 771389 9 _ (by decide) (bankAt_ok 3 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_dp_3_6 lo hi Crt word phys common ha (wstep 6 ha) hs
+  · exact shrink_bank_rect (helperBank 4) (bankAt 4 (dpU 4)) (helperReserve 4) 6 771389 9 _ (by decide) (bankAt_ok 4 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_dp_4_6 lo hi Crt word phys common ha (wstep 6 ha) hs
+  · exact shrink_bank_rect (helperBank 0) (bankAt 0 (dpU 0)) (helperReserve 0) 7 899954 1 _ (by decide) (bankAt_ok 0 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_dp_0_7 lo hi Crt word phys common ha (wstep 7 ha) us
+  · exact shrink_bank_rect (helperBank 1) (bankAt 1 (dpU 1)) (helperReserve 1) 7 899954 1 _ (by decide) (bankAt_ok 1 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_dp_1_7 lo hi Crt word phys common ha (wstep 7 ha) us
+  · exact shrink_bank_rect (helperBank 2) (bankAt 2 (dpU 2)) (helperReserve 2) 7 899954 1 _ (by decide) (bankAt_ok 2 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_dp_2_7 lo hi Crt word phys common ha (wstep 7 ha) us
+  · exact shrink_bank_rect (helperBank 3) (bankAt 3 (dpU 3)) (helperReserve 3) 7 899954 1 _ (by decide) (bankAt_ok 3 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_dp_3_7 lo hi Crt word phys common ha (wstep 7 ha) us
+  · exact shrink_bank_rect (helperBank 4) (bankAt 4 (dpU 4)) (helperReserve 4) 7 899954 1 _ (by decide) (bankAt_ok 4 _) rfl rfl rfl (by decide) (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_dp_4_7 lo hi Crt word phys common ha (wstep 7 ha) us
+end
+end Koala6978.Band78D.HelperForbid

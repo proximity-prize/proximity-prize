@@ -51,10 +51,6 @@ theorem multiOrder_add {n : ℕ} (α β : Fin n →₀ ℕ) :
   simp only [multiOrder]
   rw [Finsupp.sum_add_index'] <;> simp
 
-theorem multiOrder_eq_sum_univ {n : ℕ} (α : Fin n →₀ ℕ) :
-    multiOrder α = ∑ i : Fin n, α i := by
-  simp [multiOrder, Finsupp.sum_fintype]
-
 /-- The formal Taylor shift `f(y) ↦ f(y + t)` as an `R`-algebra homomorphism
 `R[y₀..y_{n-1}] →ₐ[R] (R[y₀..y_{n-1}])[t₀..t_{n-1}]`. -/
 def taylorAlgHom (n : ℕ) (R : Type*) [CommSemiring R] :
@@ -78,15 +74,6 @@ theorem taylorAlgHom_apply_coeff {n : ℕ} {R : Type*} [CommSemiring R]
     (α : Fin n →₀ ℕ) (P : MvPolynomial (Fin n) R) :
     (taylorAlgHom n R P).coeff α = hasseDeriv α P :=
   rfl
-
-theorem hasseDeriv_C {n : ℕ} {R : Type*} [CommSemiring R] (α : Fin n →₀ ℕ) (r : R) :
-    hasseDeriv α (MvPolynomial.C r) = if α = 0 then MvPolynomial.C r else 0 := by
-  simp only [hasseDeriv, LinearMap.coe_mk, AddHom.coe_mk, taylorAlgHom, MvPolynomial.aeval_C]
-  change (MvPolynomial.C (MvPolynomial.C r)).coeff α = _
-  rw [MvPolynomial.coeff_C]
-  by_cases h : α = 0
-  · subst h; simp
-  · simp [h, Ne.symm h]
 
 theorem hasseDeriv_zero {n : ℕ} {R : Type*} [CommSemiring R] (P : MvPolynomial (Fin n) R) :
     hasseDeriv 0 P = P := by
@@ -303,39 +290,6 @@ theorem shiftJetGeo5_eq_shiftPoly (Q : GeoJets5) (S : Polynomial K1_13.Geom) :
     shiftJetGeo5 Q S = shiftPoly (jetPoint5 S) Q :=
   rfl
 
-theorem orderAtGeo5_hasseDeriv {Q : GeoJets5} {S : Polynomial K1_13.Geom} {r : ℕ}
-    (hQ : OrderAtGeo5 Q S r) (α : Fin 5 →₀ ℕ) :
-    OrderAtGeo5 (hasseDeriv α Q) S (r - multiOrder α) := by
-  intro m hm
-  rw [shiftJetGeo5_eq_shiftPoly, shiftPoly_hasseDeriv] at hm
-  have hma := mem_support_hasseDeriv hm
-  have hle : r ≤ multiOrder (m + α) := hQ (m + α) hma
-  rw [multiOrder_add] at hle
-  change r - multiOrder α ≤ multiOrder m
-  omega
-
-theorem evalGeneric5_hasseDeriv_eq_zero {Q : GeoJets5} {S : Polynomial K1_13.Geom} {r : ℕ}
-    (hQ : OrderAtGeo5 Q S r) {α : Fin 5 →₀ ℕ} (hα : multiOrder α < r) :
-    evalGeneric5 S (hasseDeriv α Q) = 0 := by
-  have hord := orderAtGeo5_hasseDeriv hQ α
-  have h0 : (0 : Fin 5 →₀ ℕ) ∉ (shiftJetGeo5 (hasseDeriv α Q) S).support := by
-    intro hm
-    have hle := hord 0 hm
-    change r - multiOrder α ≤ multiOrder (0 : Fin 5 →₀ ℕ) at hle
-    rw [multiOrder_zero] at hle
-    omega
-  have hcoeff0 : (shiftJetGeo5 (hasseDeriv α Q) S).coeff 0 = 0 :=
-    MvPolynomial.notMem_support_iff.mp h0
-  have heval : evalGeneric5 S (hasseDeriv α Q) = (shiftJetGeo5 (hasseDeriv α Q) S).coeff 0 := by
-    rw [← MvPolynomial.constantCoeff_eq, ← MvPolynomial.eval_zero, shiftJetGeo5_eq_shiftPoly]
-    have hc : (MvPolynomial.eval (0 : Fin 5 → K1_13_6.GenericField)).comp
-        (shiftPoly (jetPoint5 S)).toRingHom = evalGeneric5 S := by
-      apply MvPolynomial.ringHom_ext
-      · intro c; simp [shiftPoly, evalGeneric5]
-      · intro i; simp [shiftPoly, evalGeneric5]
-    exact (RingHom.congr_fun hc (hasseDeriv α Q)).symm
-  rw [heval, hcoeff0]
-
 theorem orderAt_hasseDeriv {n : ℕ} {P : K1_13.Row n} {S : Polynomial K1_13.Geom} {r : ℕ}
     (hP : K1_13.OrderAt P S r) (α : Fin n →₀ ℕ) :
     K1_13.OrderAt (hasseDeriv α P) S (r - multiOrder α) := by
@@ -427,18 +381,6 @@ theorem exists_minimal_proper_hasse_cut {n : ℕ} {k : Type*} [CommSemiring k]
     change β.sum (fun _ c => c) < Nat.find hex
     rwa [← hαs]
   exact Nat.find_min hex hlt ⟨β, rfl, hlt.trans hsr, hβmem⟩
-
-/-- Combined Lemma 1.4 for `GeoJets5`: produces `D^α Q ∉ P` preserving `OrderAtGeo5 ≥ r - |α|`. -/
-theorem exists_proper_hasse_cut_order5
-    {P : Ideal GeoJets5} (_hP : P.IsPrime) {Q : GeoJets5} {r : ℕ}
-    (hnot : ¬ VanishesTo P Q r) :
-    ∃ (α : Fin 5 →₀ ℕ), multiOrder α < r ∧
-      hasseDeriv α Q ∉ P ∧
-      (hasseDeriv α Q).totalDegree ≤ Q.totalDegree - multiOrder α ∧
-      ∀ S : Polynomial K1_13.Geom, OrderAtGeo5 Q S r →
-        OrderAtGeo5 (hasseDeriv α Q) S (r - multiOrder α) := by
-  obtain ⟨α, hα, hmem, _, hdeg⟩ := exists_minimal_proper_hasse_cut hnot
-  exact ⟨α, hα, hmem, hdeg, fun S hS => orderAtGeo5_hasseDeriv hS α⟩
 
 /-! ### Local Vanishing (`m_P^r`) from Hasse Vanishing over Perfect Fields -/
 
@@ -596,75 +538,6 @@ theorem coeffDerivRow_X {n : ℕ} (i : Fin n) :
   rw [coeff_coeffDerivRow, MvPolynomial.coeff_X, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
   split_ifs <;> simp
 
-/-- Char-`p`-safe total `x`-derivative `D_x : Row n → Row (n + 1)`:
-`D_x(P) = ∂_x P + ∑_{i : Fin n} (i + 1) * (∂_{y_i} P) * y_{i+1}`. -/
-def totalDeriv {n : ℕ} (P : K1_13.Row n) : K1_13.Row (n + 1) :=
-  liftRow (coeffDerivRow P) +
-    ∑ i : Fin n,
-      MvPolynomial.C ((i.val + 1 : ℕ) : Polynomial K1_13.Geom) *
-        liftRow (MvPolynomial.pderiv i P) * MvPolynomial.X i.succ
-
-theorem totalDeriv_add {n : ℕ} (P Q : K1_13.Row n) :
-    totalDeriv (P + Q) = totalDeriv P + totalDeriv Q := by
-  unfold totalDeriv
-  rw [coeffDerivRow_add, map_add]
-  have hsum :
-      (∑ i : Fin n,
-        MvPolynomial.C ((i.val + 1 : ℕ) : Polynomial K1_13.Geom) *
-          liftRow (MvPolynomial.pderiv i (P + Q)) * MvPolynomial.X i.succ) =
-      (∑ i : Fin n,
-        MvPolynomial.C ((i.val + 1 : ℕ) : Polynomial K1_13.Geom) *
-          liftRow (MvPolynomial.pderiv i P) * MvPolynomial.X i.succ) +
-      (∑ i : Fin n,
-        MvPolynomial.C ((i.val + 1 : ℕ) : Polynomial K1_13.Geom) *
-          liftRow (MvPolynomial.pderiv i Q) * MvPolynomial.X i.succ) := by
-    rw [← Finset.sum_add_distrib]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    rw [map_add, map_add]
-    ring
-  rw [hsum]
-  ring
-
-theorem totalDeriv_mul {n : ℕ} (P Q : K1_13.Row n) :
-    totalDeriv (P * Q) = totalDeriv P * liftRow Q + liftRow P * totalDeriv Q := by
-  unfold totalDeriv
-  rw [coeffDerivRow_mul, map_add, map_mul, map_mul]
-  have hsum :
-      (∑ i : Fin n,
-        MvPolynomial.C ((i.val + 1 : ℕ) : Polynomial K1_13.Geom) *
-          liftRow (MvPolynomial.pderiv i (P * Q)) * MvPolynomial.X i.succ) =
-      (∑ i : Fin n,
-        MvPolynomial.C ((i.val + 1 : ℕ) : Polynomial K1_13.Geom) *
-          liftRow (MvPolynomial.pderiv i P) * MvPolynomial.X i.succ) * liftRow Q +
-      liftRow P * (∑ i : Fin n,
-        MvPolynomial.C ((i.val + 1 : ℕ) : Polynomial K1_13.Geom) *
-          liftRow (MvPolynomial.pderiv i Q) * MvPolynomial.X i.succ) := by
-    rw [Finset.sum_mul, Finset.mul_sum, ← Finset.sum_add_distrib]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    rw [Derivation.leibniz, smul_eq_mul, smul_eq_mul, map_add, map_mul, map_mul]
-    ring
-  rw [hsum]
-  ring
-
-theorem totalDeriv_C {n : ℕ} (c : Polynomial K1_13.Geom) :
-    totalDeriv (MvPolynomial.C c : K1_13.Row n) = MvPolynomial.C c.derivative := by
-  unfold totalDeriv
-  rw [coeffDerivRow_C, liftRow]
-  simp only [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, MvPolynomial.rename_C,
-    MvPolynomial.pderiv_C, map_zero, mul_zero, zero_mul, Finset.sum_const_zero, add_zero]
-
-theorem totalDeriv_X {n : ℕ} (i : Fin n) :
-    totalDeriv (MvPolynomial.X i : K1_13.Row n) =
-      MvPolynomial.C ((i.val + 1 : ℕ) : Polynomial K1_13.Geom) * MvPolynomial.X i.succ := by
-  classical
-  unfold totalDeriv
-  rw [coeffDerivRow_X, map_zero, zero_add]
-  rw [Finset.sum_eq_single i]
-  · simp [liftRow]
-  · intro j _ hji
-    simp [MvPolynomial.pderiv_X, hji]
-  · intro h; exact absurd (Finset.mem_univ i) h
-
 /-- Derivative of a univariate Hasse derivative: `(S^{[k]})' = (k + 1) * S^{[k+1]}` in all chars. -/
 theorem derivative_hasseDeriv_poly (k : ℕ) (S : Polynomial K1_13.Geom) :
     (Polynomial.hasseDeriv k S).derivative =
@@ -686,50 +559,6 @@ theorem derivative_hasseDeriv_poly (k : ℕ) (S : Polynomial K1_13.Geom) :
   have hidx : m + 1 + k = m + (k + 1) := by omega
   rw [mul_right_comm, hcast, mul_assoc, hidx]
 
-theorem atJet_liftRow {n : ℕ} (P : K1_13.Row n) (S : Polynomial K1_13.Geom) :
-    K1_13.atJet (liftRow P) S = K1_13.atJet P S := by
-  unfold K1_13.atJet liftRow
-  change MvPolynomial.eval (K1_13.jet S) (MvPolynomial.rename Fin.castSucc P) = _
-  rw [MvPolynomial.eval_rename]
-  rfl
-
-/-- Evaluation of `D_x(P)` at the `(n+1)`-jet equals the `x`-derivative of `P` at the `n`-jet. -/
-theorem totalDeriv_jet {n : ℕ} (P : K1_13.Row n) (S : Polynomial K1_13.Geom) :
-    K1_13.atJet (totalDeriv P) S = (K1_13.atJet P S).derivative := by
-  induction P using MvPolynomial.induction_on with
-  | C c =>
-    rw [totalDeriv_C]
-    simp [K1_13.atJet]
-  | add P Q ihP ihQ =>
-    rw [totalDeriv_add]
-    simp only [K1_13.atJet, map_add] at ihP ihQ ⊢
-    rw [ihP, ihQ]
-  | mul_X P i ih =>
-    rw [totalDeriv_mul, totalDeriv_X]
-    change MvPolynomial.eval (K1_13.jet S)
-      (totalDeriv P * liftRow (MvPolynomial.X i) +
-        liftRow P * (MvPolynomial.C ((i.val + 1 : ℕ) : Polynomial K1_13.Geom) *
-          MvPolynomial.X i.succ)) =
-      (MvPolynomial.eval (K1_13.jet S) (P * MvPolynomial.X i)).derivative
-    simp only [map_add, map_mul, Polynomial.derivative_mul]
-    rw [show MvPolynomial.eval (K1_13.jet S) (totalDeriv P) = (K1_13.atJet P S).derivative from ih]
-    rw [show MvPolynomial.eval (K1_13.jet S) (liftRow P) = K1_13.atJet P S from atJet_liftRow P S]
-    have hXi : MvPolynomial.eval (K1_13.jet S) (liftRow (MvPolynomial.X i)) = K1_13.jet S i := by
-      have h1 := atJet_liftRow (MvPolynomial.X i) S
-      simpa [K1_13.atJet] using h1
-    rw [hXi]
-    simp only [MvPolynomial.eval_C, MvPolynomial.eval_X]
-    change (K1_13.atJet P S).derivative * K1_13.jet S i +
-        K1_13.atJet P S * (((i.val + 1 : ℕ) : Polynomial K1_13.Geom) *
-          Polynomial.hasseDeriv (i.val + 1) S) =
-      (K1_13.atJet P S).derivative * K1_13.jet S i +
-        K1_13.atJet P S * (Polynomial.hasseDeriv i.val S).derivative
-    rw [derivative_hasseDeriv_poly]
-
-theorem totalDeriv_atJet_eq_zero {n : ℕ} {P : K1_13.Row n} {S : Polynomial K1_13.Geom}
-    (h : K1_13.atJet P S = 0) : K1_13.atJet (totalDeriv P) S = 0 := by
-  rw [totalDeriv_jet, h, Polynomial.derivative_zero]
-
 theorem totalDegree_coeffDerivRow_le {n : ℕ} (P : K1_13.Row n) :
     (coeffDerivRow P).totalDegree ≤ P.totalDegree := by
   rw [MvPolynomial.totalDegree]
@@ -740,46 +569,6 @@ theorem totalDegree_coeffDerivRow_le {n : ℕ} (P : K1_13.Row n) :
     have hz : P.coeff m = 0 := MvPolynomial.notMem_support_iff.mp h
     exact (MvPolynomial.mem_support_iff.mp hm) (by rw [coeff_coeffDerivRow, hz, derivative_zero])
   exact Finset.le_sup (f := fun s => s.sum fun _ e => e) hmP
-
-theorem totalDegree_totalDeriv_le {n : ℕ} (P : K1_13.Row n) :
-    (totalDeriv P).totalDegree ≤ P.totalDegree := by
-  classical
-  unfold totalDeriv
-  refine (MvPolynomial.totalDegree_add _ _).trans (max_le ?_ ?_)
-  · exact (MvPolynomial.totalDegree_rename_le Fin.castSucc (coeffDerivRow P)).trans
-      (totalDegree_coeffDerivRow_le P)
-  · refine MvPolynomial.totalDegree_finsetSum_le fun i _ => ?_
-    have hmul := MvPolynomial.totalDegree_mul
-      (MvPolynomial.C ((i.val + 1 : ℕ) : Polynomial K1_13.Geom) *
-        liftRow (MvPolynomial.pderiv i P))
-      (MvPolynomial.X i.succ)
-    by_cases hp : MvPolynomial.pderiv i P = 0
-    · simp [hp]
-    · have hle : (MvPolynomial.pderiv i P).totalDegree + 1 ≤ P.totalDegree := by
-        rw [MvPolynomial.totalDegree]
-        have hne : (MvPolynomial.pderiv i P).support.Nonempty :=
-          MvPolynomial.support_nonempty.mpr hp
-        obtain ⟨m, hm, hsup⟩ := Finset.exists_mem_eq_sup _ hne (fun s => s.sum fun _ e => e)
-        rw [hsup]
-        have hm' : m + Finsupp.single i 1 ∈ P.support := by
-          rw [MvPolynomial.mem_support_iff] at hm ⊢
-          rw [MvPolynomial.coeff_pderiv] at hm
-          intro hc
-          exact hm (by rw [hc, zero_mul])
-        have hleP : (m + Finsupp.single i 1).sum (fun _ e => e) ≤ P.totalDegree :=
-          Finset.le_sup (f := fun s => s.sum fun _ e => e) hm'
-        have hadd : (m + Finsupp.single i 1).sum (fun _ e => e) =
-            m.sum (fun _ e => e) + 1 := by
-          rw [← multiOrder, multiOrder_add]
-          simp [multiOrder]
-        omega
-      have hC : (MvPolynomial.C ((i.val + 1 : ℕ) : Polynomial K1_13.Geom) *
-          liftRow (MvPolynomial.pderiv i P)).totalDegree ≤ (MvPolynomial.pderiv i P).totalDegree := by
-        refine (MvPolynomial.totalDegree_mul _ _).trans ?_
-        rw [MvPolynomial.totalDegree_C, zero_add]
-        exact MvPolynomial.totalDegree_rename_le Fin.castSucc (MvPolynomial.pderiv i P)
-      rw [MvPolynomial.totalDegree_X] at hmul
-      omega
 
 /-! ### Contraction Preserves Height and Jet Marks (`Step 2C` / `Step 3B`) -/
 
@@ -872,44 +661,6 @@ theorem comap_map_rename_castSucc {n : ℕ} {k : Type*} [CommRing k]
     rw [hleft, hmap] at hmem
     exact hmem
   · exact Ideal.le_comap_map
-
-/-- Contraction `P ∩ k[y₀..y_{n-1}]` preserves primality, never increases ideal height,
-and preserves vanishing at every `(n+1)`-jet point projected to its first `n` coordinates. -/
-theorem contraction_preserves_height_and_marks {n : ℕ} {k : Type*} [CommRing k]
-    (P : Ideal (MvPolynomial (Fin (n + 1)) k)) [P.IsPrime] :
-    let ι : MvPolynomial (Fin n) k →+* MvPolynomial (Fin (n + 1)) k :=
-      (MvPolynomial.rename Fin.castSucc).toRingHom
-    let I := P.comap ι
-    I.IsPrime ∧
-      I.height ≤ P.height ∧
-      ∀ (x : Fin (n + 1) → k),
-        (∀ g ∈ P, MvPolynomial.eval x g = 0) →
-        (∀ f ∈ I, MvPolynomial.eval (fun i => x i.castSucc) f = 0) := by
-  intro ι I
-  have hI : I.IsPrime := Ideal.IsPrime.comap ι
-  refine ⟨hI, ?_, ?_⟩
-  · rw [PrimeSpectrum.height_eq_orderHeight ⟨I, hI⟩,
-      PrimeSpectrum.height_eq_orderHeight ⟨P, ‹P.IsPrime›⟩]
-    let f : PrimeSpectrum (MvPolynomial (Fin n) k) →
-        PrimeSpectrum (MvPolynomial (Fin (n + 1)) k) :=
-      fun Q => ⟨Q.asIdeal.map ι, @map_rename_castSucc_isPrime n k _ Q.asIdeal Q.isPrime⟩
-    have hf_strict : StrictMono f := by
-      intro Q₁ Q₂ hlt
-      change Q₁.asIdeal.map ι < Q₂.asIdeal.map ι
-      refine lt_of_le_of_ne (Ideal.map_mono hlt.le) fun heq => hlt.ne ?_
-      apply PrimeSpectrum.ext
-      have hc := congrArg (Ideal.comap ι) heq
-      dsimp only [ι] at hc
-      simpa only [comap_map_rename_castSucc] using hc
-    have htop : f ⟨I, hI⟩ ≤ ⟨P, ‹P.IsPrime›⟩ := by
-      change I.map ι ≤ P
-      exact Ideal.map_le_iff_le_comap.mpr le_rfl
-    exact (Order.height_le_height_apply_of_strictMono f hf_strict ⟨I, hI⟩).trans
-      (Order.height_mono htop)
-  · intro x hx f hf
-    have h1 := hx (ι f) hf
-    change MvPolynomial.eval x (MvPolynomial.rename Fin.castSucc f) = 0 at h1
-    rwa [MvPolynomial.eval_rename] at h1
 
 end
 

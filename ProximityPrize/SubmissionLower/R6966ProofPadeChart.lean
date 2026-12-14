@@ -96,7 +96,6 @@ theorem descend_control [IsGalois K E] (sheet:E→E→Prop) (e c:ℕ) (gap:2*c<e
   rw [←Row.degree_map (algebraMap K E) H,actual]
   exact Row.degree_scale F tn
 
-#print axioms descend_control
 end
 end Research6966.Pade
 
@@ -361,7 +360,6 @@ theorem slots_times_rank (r : ℕ) :
     rw [Nat.add_mul,one_mul] at rest
     omega
 
-#print axioms slots_times_rank
 end Research6966.BoundaryRank
 
 end ZMerged_R6966ProofBoundaryRank

@@ -19,22 +19,6 @@ export Koala6978.Jet4.Subcase2bTables24k_G (globalOwnW24k globalOwnW24k_valid)
 def t34Top32_24k (i : ℕ) : ℕ :=
   (bif Nat.ble i 15 then (bif Nat.ble i 7 then (bif Nat.ble i 3 then (bif Nat.ble i 1 then (bif Nat.ble i 0 then 85 else 86) else (bif Nat.ble i 2 then 98 else 87)) else (bif Nat.ble i 5 then (bif Nat.ble i 4 then 99 else 73) else (bif Nat.ble i 6 then 90 else 74))) else (bif Nat.ble i 11 then (bif Nat.ble i 9 then (bif Nat.ble i 8 then 72 else 84) else (bif Nat.ble i 10 then 77 else 88)) else (bif Nat.ble i 13 then (bif Nat.ble i 12 then 100 else 71) else (bif Nat.ble i 14 then 97 else 75)))) else (bif Nat.ble i 23 then (bif Nat.ble i 19 then (bif Nat.ble i 17 then (bif Nat.ble i 16 then 70 else 103) else (bif Nat.ble i 18 then 58 else 83)) else (bif Nat.ble i 21 then (bif Nat.ble i 20 then 101 else 59) else (bif Nat.ble i 22 then 89 else 111))) else (bif Nat.ble i 27 then (bif Nat.ble i 25 then (bif Nat.ble i 24 then 57 else 60) else (bif Nat.ble i 26 then 76 else 112)) else (bif Nat.ble i 29 then (bif Nat.ble i 28 then 64 else 110) else (bif Nat.ble i 30 then 61 else 69)))))
 
-def unpA14 (a : ℕ) : Array ℕ :=
-  let a0 := Nat.mod a 1073741824; let r0 := Nat.div a 1073741824
-  let a1 := Nat.mod r0 1073741824; let r1 := Nat.div r0 1073741824
-  let a2 := Nat.mod r1 1073741824; let r2 := Nat.div r1 1073741824
-  let a3 := Nat.mod r2 1073741824; let r3 := Nat.div r2 1073741824
-  let a4 := Nat.mod r3 1073741824; let r4 := Nat.div r3 1073741824
-  let a5 := Nat.mod r4 1073741824; let r5 := Nat.div r4 1073741824
-  let a6 := Nat.mod r5 1073741824; let r6 := Nat.div r5 1073741824
-  let a7 := Nat.mod r6 1073741824; let r7 := Nat.div r6 1073741824
-  let a8 := Nat.mod r7 1073741824; let r8 := Nat.div r7 1073741824
-  let a9 := Nat.mod r8 1073741824; let r9 := Nat.div r8 1073741824
-  let a10 := Nat.mod r9 1073741824; let r10 := Nat.div r9 1073741824
-  let a11 := Nat.mod r10 1073741824; let r11 := Nat.div r10 1073741824
-  let a12 := Nat.mod r11 1073741824; let a13 := Nat.div r11 1073741824
-  #[a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13]
-
 def mA (b0 b1 j0 j1 t0 t1 ex g00 g01 g02 g11 g12 g22 : ℕ) (a : Array ℕ) : TileCert :=
   ⟨b0, b1, j0, j1, t0, t1, ex, ⟨g00, g01, g02, g11, g12, g22⟩, a, true, #[]⟩
 def mB (b0 b1 j0 j1 t0 t1 ex g00 g01 g02 g11 g12 g22 : ℕ) (a : Array ℕ) (bps : Array (ℕ × ℕ × ℤ × ℤ × List ℕ)) : TileCert :=
@@ -45,6 +29,7 @@ def pS (r Nr subi : ℕ) : ℕ × ℕ × ℤ × ℤ × List ℕ :=
   (r, Nr, -1, (subi : ℤ), [])
 def pZ (r : ℕ) : ℕ × ℕ × ℤ × ℤ × List ℕ := (r, 0, -1, -1, [])
 def pW (r n : ℕ) : ℕ × ℕ × ℤ × ℤ × List ℕ := (r, n, -1, -1, [])
+def pA (r n : ℕ) : ℕ × ℕ × ℤ × ℤ × List ℕ := (r, n, -1, -2, [])
 
 def checkTileWrap24k (t : TileCert) : Bool :=
   let W_lo := min (t.b_lo + 5 * t.j_lo + 9 * t.t_lo) W_CAP_EFF_MAX
@@ -80,6 +65,7 @@ def checkBp24k (tile : TileCert) (bp : ℕ × ℕ × ℤ × ℤ × List ℕ) : B
       | (B2b, B2j, B2t, card2) =>
         (subi.toNat < b2Size24k) && (S4_24000 - card2 ≤ Nr) &&
         !(canFitFast24kP tile.b_lo tile.j_lo tile.t_lo W_cap MA_u tile.ex_num wG a14 B2b B2j B2t (Nat.mul 4 r) r)
+    else if subi == -2 then aCap80 tile (1920 * MA_u * CAP_UNIT) wG r ≤ Nr
     else if Nr == 0 then
       !(canFitFast24kP tile.b_lo tile.j_lo tile.t_lo W_cap MA_u tile.ex_num wG a14 B_MAX24000 J_MAX24000 T_MAX24000 (Nat.mul 4 r) r)
     else wCapCountN24kF wSubTree24k r W_raw ≤ Nr
@@ -98,7 +84,7 @@ def checkTileHead24k (tile : TileCert) : Bool :=
   (mkBAGram g0).beq G && !tile.isTypeA &&
   checkExNumNFast W_hi tile.t_lo MA_u g0 G tile.ex_num &&
   checkAlphaAllN24kFast W_cap MA_u g0 G globalOwnW24k[W_lo - 1]! tile.alpha_N &&
-  decide (Koala6977.Shadow.bill 0 S4_24000 ys < NEED_EFF_SHIFT1)
+  decide (Koala6977.Shadow.bill 3 S4_24000 ys < NEED_EFF_SHIFT1)
 
 theorem checkTileWrap24k_of_split (tile : TileCert)
     (hHead : checkTileHead24k tile = true)

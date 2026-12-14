@@ -1128,9 +1128,6 @@ set_option maxHeartbeats 1200000
 abbrev helperBank := HelperSource.helperBank
 def helperCutoff (h : ℕ) : ℕ := cutoffCount helperBank.shape agreement h 10-1
 
-theorem helper_width {h : ℕ} (lo : 2535≤h) (hi : h≤33735) : WidthGuard helperBank agreement h 10 :=
-  (helper_checked .twoSlopes).window lo hi
-
 theorem helper_avoids {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
     (lo : 2535≤h) (hi : h≤33735) (test : HelperTest) {G : Jet} (irr : Irreducible G)
     (seeded : UsesSeed G) (slope : test.slope≤G.natDegree) (seed : test.seed≤seedDegree G)
@@ -1245,7 +1242,7 @@ end Z6969Source0577
 namespace Research6969.TransitionArithmetic
 open _root_.Research6966.FarSourceArithmetic (Request fastPhase fastPhase_eq)
 open _root_.Lower6960.HelperSource (gain surplus gain_eq_compressed)
-abbrev agreement : ℕ := 179643
+abbrev agreement : ℕ := 179613
 def value (q:Request) (h:ℕ) : ℤ :=
   (fastPhase q.bank.shape agreement h q.reserve q.slope q.excess q.seed 0-
     fastPhase q.bank.shape agreement h q.reserve q.slope q.excess q.seed 1:ℕ) -
@@ -1285,8 +1282,8 @@ open scoped Classical
 open K1_14_2_2_3 (shiftedWord)
 open P0_10R_1 (seed_projection section_bound component_height)
 open P1_7_4_1 (irreducible_cut)
-abbrev Model (u : P1.Words) (deleted : Finset I) := P1.ModelAt 33929 u deleted
-abbrev Family {u deleted} (M : Model u deleted) (Γ : Finset K) := P1.FamilyAt 179643 M Γ
+abbrev Model (u : P1.Words) (deleted : Finset I) := P1.ModelAt 33989 u deleted
+abbrev Family {u deleted} (M : Model u deleted) (Γ : Finset K) := P1.FamilyAt 179613 M Γ
 def word {u deleted} (M : Model u deleted) : I→L := fun i => algebraMap K L (M.word i)
 def OnMark {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     (A : Ideal Ambient) (γ : K) : Prop := OnJet A (M.label γ) (F.scalar γ)
@@ -1305,7 +1302,7 @@ theorem contact_at_mark {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     (noPole : ∀ j i,(D.block j).eval (nodeL i)≠0)
     (residues : ∀ γ∈Γ,MarkResidues D (M.label γ) (F.scalar γ))
     {s : Shape} {W r : ℕ} {P : Jet} (inside : P∈evaluated Crt (word M) s W)
-    (width : W+2*M.overhead.toNat*r<s.m*179643)
+    (width : W+2*M.overhead.toNat*r<s.m*179613)
     (γ : K) (hγ : γ∈Γ) :
     Native (RingHom.ker (jetMarkHom (M.label γ) (F.scalar γ))) (r+1) P := by
   let B := F.mark γ hγ
@@ -1588,17 +1585,17 @@ open scoped Classical
 open HighCore82258_3 (envelope_caps)
 open K1_14_2_2_7 (seed_value_eq)
 def terminalShape : Shape := ⟨4500,6286,1329,748778⟩
-def terminalCutoff : ℕ := terminalShape.m*179643-1
+def terminalCutoff : ℕ := terminalShape.m*179613-1
 def TerminalFits (s : Shape) : Prop :=
   0<s.m ∧ s.B≤terminalShape.B ∧ s.J≤terminalShape.J ∧ s.U≤terminalShape.U
 def TerminalPass {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I→L) (J : Ideal Ambient) : Prop :=
-  ∀ s, TerminalFits s → ∀ P∈evaluated Crt w s (s.m*179643-1),toJet P∈J
+  ∀ s, TerminalFits s → ∀ P∈evaluated Crt w s (s.m*179613-1),toJet P∈J
 
 /-- A parent that fails any terminal bank provides a proper row inside
 the single envelope used by the geometric cut bill. -/
 theorem terminal_failure {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I→L)
     {J : Ideal Ambient} (failed : ¬ TerminalPass Crt w J) :
-    ∃ (s : Shape) (P : Jet), 0<s.m ∧ P∈evaluated Crt w s (s.m*179643-1) ∧
+    ∃ (s : Shape) (P : Jet), 0<s.m ∧ P∈evaluated Crt w s (s.m*179613-1) ∧
       RowCaps P terminalShape ∧ toJet P∉J := by
   classical
   unfold TerminalPass at failed
@@ -1678,7 +1675,7 @@ theorem Run.marked_cutter {u deleted} {M : Model u deleted} {Γ} {F : Family M �
     intro γ hγ
     apply zero_of_contact (r:=0)
     exact contact_at_mark F Crt noPole residues inside
-      (by simpa only [Nat.mul_zero,Nat.add_zero] using Nat.sub_lt (Nat.mul_pos sm (by decide : 0<179643)) (by decide : 0<1)) γ hγ
+      (by simpa only [Nat.mul_zero,Nat.add_zero] using Nat.sub_lt (Nat.mul_pos sm (by decide : 0<179613)) (by decide : 0<1)) γ hγ
 private theorem mark_on_cut {J : Ideal Ambient} {P : Jet} {z : K} {S : (Polynomial K)}
     (on : OnJet J z S) (zero : jetAt P z S=0) :
     ∃ Q∈cutComponents J P,OnJet Q z S := by
@@ -1769,7 +1766,7 @@ def OnSurface {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     (q : Surface) (γ : K) : Prop :=
   ∀ P∈q.asIdeal,jetAt P (M.label γ) (F.scalar γ)=0
 def SurfacePass {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I→L) (q : Surface) : Prop :=
-  ∀ s, TerminalFits s → ∀ P∈evaluated Crt w s (s.m*179643-1),P∈q.asIdeal
+  ∀ s, TerminalFits s → ∀ P∈evaluated Crt w s (s.m*179613-1),P∈q.asIdeal
 
 theorem SurfacePass.original {h : ℕ} {D : PoleData h} {Crt : CRTLift D} {w : I→L}
     {q : Surface} (pass : SurfacePass Crt w q) :
@@ -1798,12 +1795,6 @@ theorem Run.terminal_surfaces_with_origins {u deleted} {M : Model u deleted} {Γ
     rw [←eval_toJet]
     exact RingHom.mem_ker.mp (on mem)
 
-theorem Run.terminal_surfaces {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
-    {D : PoleData M.overhead.toNat} {Crt : CRTLift D} {G : Jet} (R : Run F Crt G) :
-    ∃ S : Finset Surface,(∀ q∈S,Parent q ∧ SurfacePass Crt (word M) q) ∧
-      ∀ γ∈Γ,(∃ J∈R.final,OnMark F J γ) → ∃ q∈S,OnSurface F q γ := by
-  obtain ⟨S,geom,_,marks⟩:=R.terminal_surfaces_with_origins
-  exact ⟨S,geom,marks⟩
 end Lower6960.Far6969RescueGeometry
 
 end
@@ -1887,43 +1878,18 @@ theorem Initial.seed_count {u deleted} {M : Model u deleted} {Γ} {F : Family M 
   have bound := K1_14_3.seed_count (T := ini.seedMarks) (label_injective M).injOn ini.seeds
     (ini.seed_degree.trans_lt (initial_small rect 2)) (fun _ hγ => (mem_filter.mp hγ).2)
   exact bound.trans (Nat.add_le_add (Nat.mul_le_mul_left _ ini.seed_degree) ini.seed_points)
-theorem Initial.ordinate_count {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
-    {G Q₀ : Jet} {rect : Fin 4} (ini : Initial F G Q₀ rect) :
-    ini.ordinateMarks.card ≤ initialCap rect 0 := by
-  refine (card_le_card_of_injOn (fun γ=>atX (F.scalar γ)) (fun _ hγ=>(mem_filter.mp hγ).2) ?_).trans ini.ordinate_card
-  intro γ hγ δ hδ eq
-  exact F.distinct (mem_filter.mp hγ).1 (mem_filter.mp hδ).1 (K1_14_3.scalar_atX_injective eq)
 structure CutBooks {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} {G : Jet} (R : Run F Crt G) where
   cover : ℕ→CutCover
   cost : ∀ i<17,∀ fee,(cover i).cost fee ≤ dot (weight (cutShape R.rect i) fee) (mass (R.lost i))
   covers : ∀ i<17,∀ γ∈Γ,(∃ J∈R.lost i,OnMark F J γ) →
     γ∈(cover i).direct ∨ ∃ Q∈(cover i).curves,OnMark F Q γ
-theorem Run.cutBooks {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
-    {D : PoleData M.overhead.toNat} {Crt : CRTLift D} {G : Jet} (R : Run F Crt G)
-    (noPole : ∀ j i,(D.block j).eval (nodeL i)≠0)
-    (residues : ∀ γ∈Γ,MarkResidues D (M.label γ) (F.scalar γ)) : Nonempty (CutBooks R) := by
-  have pick (i : ℕ) : ∃ C : CutCover,i<17 →
-      (∀ fee,C.cost fee ≤ dot (weight (cutShape R.rect i) fee) (mass (R.lost i))) ∧
-      ∀ γ∈Γ,(∃ J∈R.lost i,OnMark F J γ) → γ∈C.direct ∨ ∃ Q∈C.curves,OnMark F Q γ := by
-    by_cases hi : i<17
-    · obtain ⟨C,cap,cover⟩ := R.cutCover noPole residues hi
-      exact ⟨C,fun _=>⟨cap,cover⟩⟩
-    · exact ⟨emptyCut,fun h=>(hi h).elim⟩
-  choose C hC using pick
-  exact ⟨⟨C,fun i h=>(hC i h).1,fun i h=>(hC i h).2⟩⟩
 theorem CutBooks.costQ {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} {G : Jet} {R : Run F Crt G}
     (C : CutBooks R) {i : ℕ} (hi : i<17) (fee : Fin 3) :
     ((C.cover i).cost fee : ℚ)≤dotQ (cutWeight R.rect fee i) (massQ (R.lost i)) := by
   have bound := (Nat.cast_le (α:=ℚ)).mpr (C.cost i hi fee)
   simpa only [cutWeight,dotQ,dot,massQ,Nat.cast_sum,Nat.cast_mul] using bound
-theorem CutBooks.seed_bill {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
-    {D : PoleData M.overhead.toNat} {Crt : CRTLift D} {G : Jet} {R : Run F Crt G}
-    (C : CutBooks R) : (∑ i∈range 17,((C.cover i).cost 0 : ℚ))≤seedLimit R.rect :=
-  (sum_le_sum fun _ h=>C.costQ (mem_range.mp h) 0).trans
-    (bill_bound 17 _ _ R.live R.lost (fun _ hi=>R.next_sub hi) (fun _ _=>subset_rfl)
-      (fun _ hi=>R.live_history hi))
 def CutBooks.pointMarks {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} {G : Jet} {R : Run F Crt G}
     (C : CutBooks R) : Finset K := (range 17).biUnion fun i=>(C.cover i).direct
@@ -2024,7 +1990,7 @@ open K1_14_2_5 (clear_equation factor_cover)
 open K1_14_3_6 (power totalCap topCap)
 open scoped Classical BigOperators
 
-private abbrev agreement : ℕ := 179643
+private abbrev agreement : ℕ := 179613
 private abbrev blockLength : ℕ := 262144
 abbrev endpointDegree : ℕ := 133658
 
@@ -2124,7 +2090,7 @@ private theorem rho_at_endpoint {d : ℕ} (hl : 131071 ≤ d) (hh : d ≤ 133658
     have hp : (0 : ℚ) < ((agreement - d : ℕ) : ℚ) := by exact_mod_cast Nat.sub_pos_of_lt hdA
     apply (div_le_iff₀ hp).mpr
     rw [Nat.cast_sub hdN, Nat.cast_sub hdA.le]
-    change (262144 : ℚ) - d ≤ 17 * ((179643 : ℚ) - d)
+    change (262144 : ℚ) - d ≤ 17 * ((179613 : ℚ) - d)
     have hQ : (d : ℚ) ≤ 133658 := by exact_mod_cast hh
     linarith only [hQ]
   have hDensity : 1 ≤ density := by
@@ -2717,7 +2683,7 @@ structure Request where
   weight : ℕ
   seed : ℕ
 
-abbrev agreement : ℕ := 179643
+abbrev agreement : ℕ := 179613
 abbrev Request.shape (b:Request) := b.bank.shape
 abbrev Request.top (b:Request) (h:ℕ) := cutoff b.shape agreement h b.reserve
 abbrev Request.limit (b:Request) (width:ℕ) := slotLimit b.shape width b.seed
@@ -2804,394 +2770,28 @@ section Merged_Z6969Pack0558
 section Z6969Source0587
 set_option autoImplicit true
 namespace Research6969.TransitionBanks
-abbrev bank0 (u : ℕ) : P1_7.Bank := ⟨⟨102,141,31,u⟩,33533460480,11621252⟩
-abbrev bank1 (u : ℕ) : P1_7.Bank := ⟨⟨104,144,32,u⟩,35837181952,12729182⟩
 abbrev bank2 (u : ℕ) : P1_7.Bank := ⟨⟨106,147,32,u⟩,37385666560,13594640⟩
-abbrev bank3 (u : ℕ) : P1_7.Bank := ⟨⟨107,148,33,u⟩,39047397376,14217978⟩
-abbrev bank4 (u : ℕ) : P1_7.Bank := ⟨⟨108,150,33,u⟩,39862927360,14840297⟩
-abbrev bank5 (u : ℕ) : P1_7.Bank := ⟨⟨109,151,33,u⟩,40687370240,15158299⟩
-abbrev bank6 (u : ℕ) : P1_7.Bank := ⟨⟨111,154,34,u⟩,43306188800,16508386⟩
-abbrev bank7 (u : ℕ) : P1_7.Bank := ⟨⟨113,157,35,u⟩,46031437824,17945628⟩
 abbrev bank8 (u : ℕ) : P1_7.Bank := ⟨⟨114,158,35,u⟩,46942126080,18313194⟩
-abbrev bank9 (u : ℕ) : P1_7.Bank := ⟨⟨117,162,36,u⟩,50775982080,20261980⟩
-abbrev bank10 (u : ℕ) : P1_7.Bank := ⟨⟨119,165,36,u⟩,52725547008,21484793⟩
-abbrev bank11 (u : ℕ) : P1_7.Bank := ⟨⟨119,165,37,u⟩,53801910272,21934618⟩
-abbrev bank12 (u : ℕ) : P1_7.Bank := ⟨⟨120,166,37,u⟩,54812999680,22362213⟩
-abbrev bank13 (u : ℕ) : P1_7.Bank := ⟨⟨121,168,37,u⟩,55834050560,23234370⟩
 abbrev bank14 (u : ℕ) : P1_7.Bank := ⟨⟨124,172,38,u⟩,60131901440,25559185⟩
-abbrev bank15 (u : ℕ) : P1_7.Bank := ⟨⟨126,175,38,u⟩,62309531648,27010804⟩
-abbrev bank16 (u : ℕ) : P1_7.Bank := ⟨⟨126,175,39,u⟩,63517491200,27547813⟩
-abbrev bank17 (u : ℕ) : P1_7.Bank := ⟨⟨127,176,39,u⟩,64644710400,28054113⟩
-abbrev bank18 (u : ℕ) : P1_7.Bank := ⟨⟨130,180,40,u⟩,69377720320,30727249⟩
-abbrev bank19 (u : ℕ) : P1_7.Bank := ⟨⟨133,184,41,u⟩,74336174080,33586892⟩
-abbrev bank20 (u : ℕ) : P1_7.Bank := ⟨⟨134,186,41,u⟩,75585814528,34768135⟩
 abbrev bank21 (u : ℕ) : P1_7.Bank := ⟨⟨135,187,41,u⟩,76846465024,35369225⟩
-abbrev bank22 (u : ℕ) : P1_7.Bank := ⟨⟨135,187,42,u⟩,78229012480,36021740⟩
-abbrev bank23 (u : ℕ) : P1_7.Bank := ⟨⟨137,190,42,u⟩,80832888832,37902732⟩
-abbrev bank24 (u : ℕ) : P1_7.Bank := ⟨⟨140,194,43,u⟩,86317203456,41244492⟩
-abbrev bank25 (u : ℕ) : P1_7.Bank := ⟨⟨143,198,44,u⟩,92044001280,44802338⟩
-abbrev bank26 (u : ℕ) : P1_7.Bank := ⟨⟨145,201,44,u⟩,94934138880,47009993⟩
-abbrev bank27 (u : ℕ) : P1_7.Bank := ⟨⟨148,205,45,u⟩,101033181184,50931776⟩
-abbrev bank28 (u : ℕ) : P1_7.Bank := ⟨⟨148,205,46,u⟩,102693601280,51790020⟩
-abbrev bank29 (u : ℕ) : P1_7.Bank := ⟨⟨150,208,46,u⟩,105810755584,54254747⟩
-abbrev bank30 (u : ℕ) : P1_7.Bank := ⟨⟨151,209,47,u⟩,109114818560,56002200⟩
-abbrev bank31 (u : ℕ) : P1_7.Bank := ⟨⟨153,212,47,u⟩,112361209856,58616088⟩
 abbrev bank32 (u : ℕ) : P1_7.Bank := ⟨⟨155,215,47,u⟩,115657932800,61311840⟩
-abbrev bank33 (u : ℕ) : P1_7.Bank := ⟨⟨156,216,48,u⟩,119176429568,63235028⟩
-abbrev bank34 (u : ℕ) : P1_7.Bank := ⟨⟨159,220,49,u⟩,126261657600,68121522⟩
-abbrev bank35 (u : ℕ) : P1_7.Bank := ⟨⟨163,226,50,u⟩,135467106304,75401397⟩
-abbrev bank36 (u : ℕ) : P1_7.Bank := ⟨⟨164,227,50,u⟩,137325445120,76474675⟩
-abbrev bank37 (u : ℕ) : P1_7.Bank := ⟨⟨164,227,51,u⟩,139361517568,77637159⟩
-abbrev bank38 (u : ℕ) : P1_7.Bank := ⟨⟨166,230,51,u⟩,143178334208,80971087⟩
-abbrev bank39 (u : ℕ) : P1_7.Bank := ⟨⟨168,233,52,u⟩,149189820416,85660533⟩
-abbrev bank40 (u : ℕ) : P1_7.Bank := ⟨⟨171,237,53,u⟩,157407510528,91783289⟩
 abbrev bank41 (u : ℕ) : P1_7.Bank := ⟨⟨174,241,53,u⟩,163628974080,96837455⟩
 abbrev bank42 (u : ℕ) : P1_7.Bank := ⟨⟨174,241,54,u⟩,165921423360,98228328⟩
-abbrev bank43 (u : ℕ) : P1_7.Bank := ⟨⟨176,244,54,u⟩,170203545600,102199273⟩
-abbrev bank44 (u : ℕ) : P1_7.Bank := ⟨⟨178,247,55,u⟩,176946151424,107778015⟩
-abbrev bank45 (u : ℕ) : P1_7.Bank := ⟨⟨183,254,57,u⟩,193292926976,121131076⟩
-abbrev bank46 (u : ℕ) : P1_7.Bank := ⟨⟨189,262,58,u⟩,210421678080,135575420⟩
-abbrev bank47 (u : ℕ) : P1_7.Bank := ⟨⟨190,263,59,u⟩,215642275840,139044661⟩
 abbrev bank48 (u : ℕ) : P1_7.Bank := ⟨⟨192,266,59,u⟩,220738355200,144192301⟩
-abbrev bank49 (u : ℕ) : P1_7.Bank := ⟨⟨193,268,59,u⟩,223309987840,147695211⟩
-abbrev bank50 (u : ℕ) : P1_7.Bank := ⟨⟨193,268,60,u⟩,226125676544,149605064⟩
-abbrev bank51 (u : ℕ) : P1_7.Bank := ⟨⟨194,269,59,u⟩,225897349120,149468191⟩
-abbrev bank52 (u : ℕ) : P1_7.Bank := ⟨⟨204,283,63,u⟩,265373614080,184912224⟩
-abbrev bank53 (u : ℕ) : P1_7.Bank := ⟨⟨205,284,64,u⟩,271454044160,189280842⟩
-abbrev bank54 (u : ℕ) : P1_7.Bank := ⟨⟨212,294,65,u⟩,295979712512,214017359⟩
-abbrev bank55 (u : ℕ) : P1_7.Bank := ⟨⟨215,298,67,u⟩,312397004800,228740750⟩
-abbrev bank56 (u : ℕ) : P1_7.Bank := ⟨⟨222,308,69,u⟩,343008870400,260075583⟩
-abbrev bank57 (u : ℕ) : P1_7.Bank := ⟨⟨224,311,70,u⟩,353725317120,271261163⟩
-abbrev bank58 (u : ℕ) : P1_7.Bank := ⟨⟨225,312,70,u⟩,357261639680,274069426⟩
-abbrev bank59 (u : ℕ) : P1_7.Bank := ⟨⟨225,314,68,u⟩,349597597696,273591980⟩
-abbrev bank60 (u : ℕ) : P1_7.Bank := ⟨⟨225,314,69,u⟩,353440890880,276676118⟩
 abbrev bank61 (u : ℕ) : P1_7.Bank := ⟨⟨227,315,71,u⟩,368270376960,285699863⟩
-abbrev bank62 (u : ℕ) : P1_7.Bank := ⟨⟨237,328,74,u⟩,418217984000,335760609⟩
-abbrev bank63 (u : ℕ) : P1_7.Bank := ⟨⟨239,332,74,u⟩,426141286400,349077659⟩
-abbrev bank64 (u : ℕ) : P1_7.Bank := ⟨⟨243,337,74,u⟩,442223820800,366224034⟩
-abbrev bank65 (u : ℕ) : P1_7.Bank := ⟨⟨252,350,78,u⟩,498909577216,430562752⟩
-abbrev bank66 (u : ℕ) : P1_7.Bank := ⟨⟨256,355,79,u⟩,521718988800,455042366⟩
-abbrev bank67 (u : ℕ) : P1_7.Bank := ⟨⟨256,355,80,u⟩,526651490304,459454565⟩
-abbrev bank68 (u : ℕ) : P1_7.Bank := ⟨⟨259,359,80,u⟩,540538306560,476279615⟩
-abbrev bank69 (u : ℕ) : P1_7.Bank := ⟨⟨260,360,82,u⟩,555371724800,489737381⟩
-abbrev bank70 (u : ℕ) : P1_7.Bank := ⟨⟨260,361,79,u⟩,540090040320,480182166⟩
-abbrev bank71 (u : ℕ) : P1_7.Bank := ⟨⟨262,363,82,u⟩,564966981632,502963348⟩
-abbrev bank72 (u : ℕ) : P1_7.Bank := ⟨⟨266,369,83,u⟩,589745881088,535097333⟩
 abbrev bank73 (u : ℕ) : P1_7.Bank := ⟨⟨269,373,83,u⟩,604708536320,553942033⟩
 abbrev bank74 (u : ℕ) : P1_7.Bank := ⟨⟨269,373,84,u⟩,610154577920,559058208⟩
-abbrev bank75 (u : ℕ) : P1_7.Bank := ⟨⟨272,377,84,u⟩,625462476800,578534598⟩
-abbrev bank76 (u : ℕ) : P1_7.Bank := ⟨⟨272,377,85,u⟩,631028580352,583814440⟩
-abbrev bank77 (u : ℕ) : P1_7.Bank := ⟨⟨275,382,83,u⟩,635228389376,597984703⟩
-abbrev bank78 (u : ℕ) : P1_7.Bank := ⟨⟨275,383,83,u⟩,635228389376,603020643⟩
-abbrev bank79 (u : ℕ) : P1_7.Bank := ⟨⟨275,383,84,u⟩,640970915840,608607683⟩
-abbrev bank80 (u : ℕ) : P1_7.Bank := ⟨⟨275,383,87,u⟩,658033868800,625236061⟩
-abbrev bank81 (u : ℕ) : P1_7.Bank := ⟨⟨276,383,83,u⟩,640392101888,603020643⟩
-abbrev bank82 (u : ℕ) : P1_7.Bank := ⟨⟨277,384,86,u⟩,663023779840,624925184⟩
-abbrev bank83 (u : ℕ) : P1_7.Bank := ⟨⟨281,390,87,u⟩,690560696320,662678389⟩
-abbrev bank84 (u : ℕ) : P1_7.Bank := ⟨⟨282,391,87,u⟩,696062574592,668148909⟩
 abbrev bank85 (u : ℕ) : P1_7.Bank := ⟨⟨285,395,89,u⟩,724956610560,702503867⟩
-abbrev bank86 (u : ℕ) : P1_7.Bank := ⟨⟨287,398,89,u⟩,736375603200,719781707⟩
-abbrev bank87 (u : ℕ) : P1_7.Bank := ⟨⟨287,398,90,u⟩,742561677312,725984075⟩
-abbrev bank88 (u : ℕ) : P1_7.Bank := ⟨⟨295,409,92,u⟩,802732113920,805907535⟩
-abbrev bank89 (u : ℕ) : P1_7.Bank := ⟨⟨296,411,92,u⟩,808826961920,818632570⟩
-abbrev bank90 (u : ℕ) : P1_7.Bank := ⟨⟨300,416,94,u⟩,846999060480,865230227⟩
-abbrev bank91 (u : ℕ) : P1_7.Bank := ⟨⟨302,419,95,u⟩,866513846272,892659430⟩
-abbrev bank92 (u : ℕ) : P1_7.Bank := ⟨⟨310,430,95,u⟩,918657433600,970134630⟩
-abbrev bank93 (u : ℕ) : P1_7.Bank := ⟨⟨313,433,97,u⟩,953437126656,1008070710⟩
-abbrev bank94 (u : ℕ) : P1_7.Bank := ⟨⟨313,434,97,u⟩,953437126656,1015567563⟩
-abbrev bank95 (u : ℕ) : P1_7.Bank := ⟨⟨313,434,98,u⟩,960795770880,1023606650⟩
-abbrev bank96 (u : ℕ) : P1_7.Bank := ⟨⟨314,435,98,u⟩,967673118720,1031203184⟩
-abbrev bank97 (u : ℕ) : P1_7.Bank := ⟨⟨316,438,99,u⟩,989003776000,1062483026⟩
-abbrev bank98 (u : ℕ) : P1_7.Bank := ⟨⟨319,442,100,u⟩,1017758351360,1102455756⟩
-abbrev bank99 (u : ℕ) : P1_7.Bank := ⟨⟨322,446,101,u⟩,1047064739840,1143545315⟩
-abbrev bank100 (u : ℕ) : P1_7.Bank := ⟨⟨325,453,98,u⟩,1045036793856,1174588250⟩
-abbrev bank101 (u : ℕ) : P1_7.Bank := ⟨⟨325,453,100,u⟩,1061047500800,1193036697⟩
-abbrev bank102 (u : ℕ) : P1_7.Bank := ⟨⟨325,453,102,u⟩,1076928184320,1211360939⟩
-abbrev bank103 (u : ℕ) : P1_7.Bank := ⟨⟨330,458,103,u⟩,1122512142336,1264296353⟩
-abbrev bank104 (u : ℕ) : P1_7.Bank := ⟨⟨332,460,104,u⟩,1146054246400,1291682639⟩
-abbrev bank105 (u : ℕ) : P1_7.Bank := ⟨⟨342,474,107,u⟩,1251092201472,1453763546⟩
-abbrev bank106 (u : ℕ) : P1_7.Bank := ⟨⟨344,477,107,u⟩,1267512901632,1483537364⟩
-abbrev bank107 (u : ℕ) : P1_7.Bank := ⟨⟨348,482,108,u⟩,1309818224640,1545109193⟩
-abbrev bank108 (u : ℕ) : P1_7.Bank := ⟨⟨348,483,108,u⟩,1309818224640,1555432583⟩
-abbrev bank109 (u : ℕ) : P1_7.Bank := ⟨⟨349,484,109,u⟩,1327400222720,1576951631⟩
-abbrev bank110 (u : ℕ) : P1_7.Bank := ⟨⟨354,491,109,u⟩,1370293534720,1651411016⟩
-abbrev bank111 (u : ℕ) : P1_7.Bank := ⟨⟨357,495,111,u⟩,1415598571520,1718934918⟩
-abbrev bank112 (u : ℕ) : P1_7.Bank := ⟨⟨365,506,113,u⟩,1507599056896,1870272531⟩
-abbrev bank113 (u : ℕ) : P1_7.Bank := ⟨⟨365,506,114,u⟩,1517607976960,1883005203⟩
-abbrev bank114 (u : ℕ) : P1_7.Bank := ⟨⟨367,509,114,u⟩,1536268697600,1919120263⟩
-abbrev bank115 (u : ℕ) : P1_7.Bank := ⟨⟨368,510,115,u⟩,1555815727104,1944295055⟩
 abbrev bank116 (u : ℕ) : P1_7.Bank := ⟨⟨378,524,118,u⟩,1684225392640,2163592004⟩
 abbrev bank117 (u : ℕ) : P1_7.Bank := ⟨⟨380,526,119,u⟩,1715056148480,2204525073⟩
-abbrev bank118 (u : ℕ) : P1_7.Bank := ⟨⟨380,527,118,u⟩,1704221474816,2203657519⟩
-abbrev bank119 (u : ℕ) : P1_7.Bank := ⟨⟨382,529,120,u⟩,1746249449472,2259708309⟩
-abbrev bank120 (u : ℕ) : P1_7.Bank := ⟨⟨384,532,120,u⟩,1766771916800,2301165208⟩
-abbrev bank121 (u : ℕ) : P1_7.Bank := ⟨⟨386,535,121,u⟩,1798595411968,2358160566⟩
-abbrev bank122 (u : ℕ) : P1_7.Bank := ⟨⟨387,535,123,u⟩,1831412432896,2388083183⟩
-abbrev bank123 (u : ℕ) : P1_7.Bank := ⟨⟨387,536,120,u⟩,1797793513472,2357242900⟩
-abbrev bank124 (u : ℕ) : P1_7.Bank := ⟨⟨387,537,123,u⟩,1831412432896,2416913989⟩
-abbrev bank125 (u : ℕ) : P1_7.Bank := ⟨⟨388,538,122,u⟩,1830787219456,2416196542⟩
-abbrev bank126 (u : ℕ) : P1_7.Bank := ⟨⟨390,541,122,u⟩,1851971338240,2459779870⟩
-abbrev bank127 (u : ℕ) : P1_7.Bank := ⟨⟨391,542,122,u⟩,1862611763200,2474425808⟩
-abbrev bank128 (u : ℕ) : P1_7.Bank := ⟨⟨391,542,123,u⟩,1874060115968,2490027179⟩
-abbrev bank129 (u : ℕ) : P1_7.Bank := ⟨⟨392,544,123,u⟩,1884803301376,2519689529⟩
-abbrev bank130 (u : ℕ) : P1_7.Bank := ⟨⟨395,547,124,u⟩,1928921088000,2580674858⟩
-abbrev bank131 (u : ℕ) : P1_7.Bank := ⟨⟨397,550,124,u⟩,1950842880000,2626456108⟩
 abbrev bank132 (u : ℕ) : P1_7.Bank := ⟨⟨399,553,124,u⟩,1972895744000,2672787483⟩
-abbrev bank133 (u : ℕ) : P1_7.Bank := ⟨⟨400,558,120,u⟩,1935519252480,2682384904⟩
-abbrev bank134 (u : ℕ) : P1_7.Bank := ⟨⟨400,558,123,u⟩,1971918995456,2734096379⟩
-abbrev bank135 (u : ℕ) : P1_7.Bank := ⟨⟨400,558,126,u⟩,2007957766144,2785382344⟩
-abbrev bank136 (u : ℕ) : P1_7.Bank := ⟨⟨409,566,127,u⟩,2123022467072,2933627832⟩
-abbrev bank137 (u : ℕ) : P1_7.Bank := ⟨⟨411,570,128,u⟩,2159008022528,3018995326⟩
-abbrev bank138 (u : ℕ) : P1_7.Bank := ⟨⟨416,577,130,u⟩,2244209803264,3177562648⟩
-abbrev bank139 (u : ℕ) : P1_7.Bank := ⟨⟨455,630,142,u⟩,2930701762560,4512018338⟩
-abbrev bank140 (u : ℕ) : P1_7.Bank := ⟨⟨455,631,142,u⟩,2930701762560,4535089958⟩
-abbrev bank141 (u : ℕ) : P1_7.Bank := ⟨⟨470,655,141,u⟩,3134317133824,5085275599⟩
-abbrev bank142 (u : ℕ) : P1_7.Bank := ⟨⟨470,655,144,u⟩,3184589537280,5168862572⟩
-abbrev bank143 (u : ℕ) : P1_7.Bank := ⟨⟨470,655,148,u⟩,3250957582336,5279398867⟩
-abbrev bank144 (u : ℕ) : P1_7.Bank := ⟨⟨480,665,149,u⟩,3425114521600,5571898574⟩
-abbrev bank145 (u : ℕ) : P1_7.Bank := ⟨⟨483,670,149,u⟩,3473185177600,5707728199⟩
-abbrev bank146 (u : ℕ) : P1_7.Bank := ⟨⟨506,701,157,u⟩,4009024552960,6873381450⟩
-abbrev bank147 (u : ℕ) : P1_7.Bank := ⟨⟨534,740,166,u⟩,4716471779328,8540674317⟩
 abbrev bank148 (u : ℕ) : P1_7.Bank := ⟨⟨534,741,166,u⟩,4716471779328,8577852024⟩
-abbrev bank149 (u : ℕ) : P1_7.Bank := ⟨⟨542,751,169,u⟩,4942312243200,9080555850⟩
-abbrev bank150 (u : ℕ) : P1_7.Bank := ⟨⟨544,755,169,u⟩,4983222435840,9237048500⟩
-abbrev bank151 (u : ℕ) : P1_7.Bank := ⟨⟨552,765,172,u⟩,5217441021952,9768274947⟩
-abbrev bank152 (u : ℕ) : P1_7.Bank := ⟨⟨555,769,173,u⟩,5304235851776,9978111377⟩
-abbrev bank153 (u : ℕ) : P1_7.Bank := ⟨⟨555,769,174,u⟩,5327303475200,10022613078⟩
 abbrev bank154 (u : ℕ) : P1_7.Bank := ⟨⟨556,772,170,u⟩,5255817068544,9968090926⟩
-abbrev bank155 (u : ℕ) : P1_7.Bank := ⟨⟨560,781,169,u⟩,5316921262080,10299257375⟩
-abbrev bank156 (u : ℕ) : P1_7.Bank := ⟨⟨560,781,172,u⟩,5388141854720,10440670587⟩
-abbrev bank157 (u : ℕ) : P1_7.Bank := ⟨⟨560,781,176,u⟩,5482316038144,10627925923⟩
-abbrev bank158 (u : ℕ) : P1_7.Bank := ⟨⟨563,780,179,u⟩,5619261112320,10723114255⟩
-abbrev bank159 (u : ℕ) : P1_7.Bank := ⟨⟨563,781,175,u⟩,5524531707904,10581248240⟩
-abbrev bank160 (u : ℕ) : P1_7.Bank := ⟨⟨568,786,178,u⟩,5707573493760,10943454095⟩
-abbrev bank161 (u : ℕ) : P1_7.Bank := ⟨⟨568,787,177,u⟩,5683410108416,10940615189⟩
-abbrev bank162 (u : ℕ) : P1_7.Bank := ⟨⟨570,789,179,u⟩,5776980049920,11126431075⟩
-abbrev bank163 (u : ℕ) : P1_7.Bank := ⟨⟨570,792,174,u⟩,5654852403200,11019070253⟩
-abbrev bank164 (u : ℕ) : P1_7.Bank := ⟨⟨580,804,181,u⟩,6056834760704,11923349975⟩
-abbrev bank165 (u : ℕ) : P1_7.Bank := ⟨⟨580,804,182,u⟩,6082014740480,11974188965⟩
-abbrev bank166 (u : ℕ) : P1_7.Bank := ⟨⟨590,818,185,u⟩,6397599416320,12818954657⟩
-abbrev bank167 (u : ℕ) : P1_7.Bank := ⟨⟨594,823,185,u⟩,6495116984320,13072778317⟩
-abbrev bank168 (u : ℕ) : P1_7.Bank := ⟨⟨594,824,185,u⟩,6495116984320,13123950482⟩
 abbrev bank169 (u : ℕ) : P1_7.Bank := ⟨⟨626,867,191,u⟩,7482311180288,15843358730⟩
-abbrev bank170 (u : ℕ) : P1_7.Bank := ⟨⟨626,870,191,u⟩,7482311180288,16020316298⟩
-abbrev bank171 (u : ℕ) : P1_7.Bank := ⟨⟨627,869,188,u⟩,7419528216576,15766391116⟩
-abbrev bank172 (u : ℕ) : P1_7.Bank := ⟨⟨627,869,199,u⟩,7745044480000,16475620761⟩
 abbrev bank173 (u : ℕ) : P1_7.Bank := ⟨⟨630,872,192,u⟩,7619678044160,16204478458⟩
-abbrev bank174 (u : ℕ) : P1_7.Bank := ⟨⟨630,876,192,u⟩,7619678044160,16444710190⟩
-abbrev bank175 (u : ℕ) : P1_7.Bank := ⟨⟨634,878,193,u⟩,7758708736000,16632572003⟩
-abbrev bank176 (u : ℕ) : P1_7.Bank := ⟨⟨636,882,194,u⟩,7844154572800,16945191716⟩
-abbrev bank177 (u : ℕ) : P1_7.Bank := ⟨⟨638,885,194,u⟩,7899413217280,17131221716⟩
-abbrev bank178 (u : ℕ) : P1_7.Bank := ⟨⟨640,888,195,u⟩,7985899765760,17387809020⟩
 abbrev bank179 (u : ℕ) : P1_7.Bank := ⟨⟨642,891,195,u⟩,8041801449472,17577396586⟩
-abbrev bank180 (u : ℕ) : P1_7.Bank := ⟨⟨646,896,197,u⟩,8217479086080,18038668599⟩
-abbrev bank181 (u : ℕ) : P1_7.Bank := ⟨⟨646,897,197,u⟩,8217479086080,18103487397⟩
-abbrev bank182 (u : ℕ) : P1_7.Bank := ⟨⟨650,900,198,u⟩,8363671289856,18370859424⟩
-abbrev bank183 (u : ℕ) : P1_7.Bank := ⟨⟨650,903,198,u⟩,8363671289856,18568500055⟩
-abbrev bank184 (u : ℕ) : P1_7.Bank := ⟨⟨654,906,199,u⟩,8511579750400,18841034461⟩
-abbrev bank185 (u : ℕ) : P1_7.Bank := ⟨⟨656,908,200,u⟩,8602464026624,19048970063⟩
-abbrev bank186 (u : ℕ) : P1_7.Bank := ⟨⟨656,910,200,u⟩,8602464026624,19184229663⟩
-abbrev bank187 (u : ℕ) : P1_7.Bank := ⟨⟨662,918,206,u⟩,8977766154240,20188806092⟩
-abbrev bank188 (u : ℕ) : P1_7.Bank := ⟨⟨664,920,202,u⟩,8905622290432,20024299600⟩
-abbrev bank189 (u : ℕ) : P1_7.Bank := ⟨⟨666,924,203,u⟩,8999288700928,20383503144⟩
-abbrev bank190 (u : ℕ) : P1_7.Bank := ⟨⟨668,927,203,u⟩,9059825090560,20597080434⟩
-abbrev bank191 (u : ℕ) : P1_7.Bank := ⟨⟨670,930,204,u⟩,9154580971520,20891646965⟩
-abbrev bank192 (u : ℕ) : P1_7.Bank := ⟨⟨690,962,208,u⟩,9921631092736,23645774460⟩
-abbrev bank193 (u : ℕ) : P1_7.Bank := ⟨⟨690,962,212,u⟩,10065769922560,23997864317⟩
-abbrev bank194 (u : ℕ) : P1_7.Bank := ⟨⟨690,962,217,u⟩,10244384358400,24434817260⟩
-abbrev bank195 (u : ℕ) : P1_7.Bank := ⟨⟨690,963,208,u⟩,9921631092736,23724874690⟩
-abbrev bank196 (u : ℕ) : P1_7.Bank := ⟨⟨690,963,212,u⟩,10065769922560,24078187611⟩
-abbrev bank197 (u : ℕ) : P1_7.Bank := ⟨⟨690,963,217,u⟩,10244384358400,24516657294⟩
 abbrev bank198 (u : ℕ) : P1_7.Bank := ⟨⟨777,1079,242,u⟩,14510937341952,38464827595⟩
-abbrev bank199 (u : ℕ) : P1_7.Bank := ⟨⟨820,1139,255,u⟩,17030719733760,47675541672⟩
-abbrev bank200 (u : ℕ) : P1_7.Bank := ⟨⟨825,1150,248,u⟩,16903818182656,48121815022⟩
-abbrev bank201 (u : ℕ) : P1_7.Bank := ⟨⟨825,1150,253,u⟩,17161575202816,48873782027⟩
-abbrev bank202 (u : ℕ) : P1_7.Bank := ⟨⟨825,1150,260,u⟩,17518948515840,49918096074⟩
-abbrev bank203 (u : ℕ) : P1_7.Bank := ⟨⟨825,1151,248,u⟩,16903818182656,48256472894⟩
-abbrev bank204 (u : ℕ) : P1_7.Bank := ⟨⟨825,1151,253,u⟩,17161575202816,49010625289⟩
-abbrev bank205 (u : ℕ) : P1_7.Bank := ⟨⟨825,1151,260,u⟩,17518948515840,50057971890⟩
-abbrev bank206 (u : ℕ) : P1_7.Bank := ⟨⟨865,1201,269,u⟩,19985667194880,58933082332⟩
 abbrev bank207 (u : ℕ) : P1_7.Bank := ⟨⟨877,1217,272,u⟩,20785262231552,62028176139⟩
-abbrev bank208 (u : ℕ) : P1_7.Bank := ⟨⟨886,1229,274,u⟩,21383938048000,64382650838⟩
-abbrev bank209 (u : ℕ) : P1_7.Bank := ⟨⟨886,1229,276,u⟩,21501770989568,64746366769⟩
-abbrev bank210 (u : ℕ) : P1_7.Bank := ⟨⟨901,1250,280,u⟩,22569516007424,69141668633⟩
-abbrev bank211 (u : ℕ) : P1_7.Bank := ⟨⟨912,1267,284,u⟩,23441086873600,73012155113⟩
-abbrev bank212 (u : ℕ) : P1_7.Bank := ⟨⟨919,1275,287,u⟩,24035953999872,75115353358⟩
-abbrev bank213 (u : ℕ) : P1_7.Bank := ⟨⟨928,1288,286,u⟩,24501513093120,77398939333⟩
-abbrev bank214 (u : ℕ) : P1_7.Bank := ⟨⟨949,1317,296,u⟩,26438419611648,85393696802⟩
-abbrev bank215 (u : ℕ) : P1_7.Bank := ⟨⟨962,1337,299,u⟩,27464892416000,90341964896⟩
-abbrev bank216 (u : ℕ) : P1_7.Bank := ⟨⟨967,1342,302,u⟩,27995979907072,92143933560⟩
-abbrev bank217 (u : ℕ) : P1_7.Bank := ⟨⟨1000,1393,307,u⟩,30557599170560,105228376929⟩
-abbrev bank218 (u : ℕ) : P1_7.Bank := ⟨⟨1000,1394,307,u⟩,30557599170560,105471636407⟩
-abbrev bank219 (u : ℕ) : P1_7.Bank := ⟨⟨1000,1394,315,u⟩,31157463285760,107596110457⟩
-abbrev bank220 (u : ℕ) : P1_7.Bank := ⟨⟨1000,1395,296,u⟩,29722184515584,102755930405⟩
-abbrev bank221 (u : ℕ) : P1_7.Bank := ⟨⟨1000,1395,301,u⟩,30103476895744,104105680031⟩
-abbrev bank222 (u : ℕ) : P1_7.Bank := ⟨⟨1000,1395,307,u⟩,30557599170560,105715278267⟩
-abbrev bank223 (u : ℕ) : P1_7.Bank := ⟨⟨1000,1395,315,u⟩,31157463285760,107844841957⟩
-abbrev bank224 (u : ℕ) : P1_7.Bank := ⟨⟨1200,1673,368,u⟩,52718727069696,218387554859⟩
-abbrev bank225 (u : ℕ) : P1_7.Bank := ⟨⟨1200,1673,378,u⟩,53798525730816,222977190790⟩
-abbrev bank226 (u : ℕ) : P1_7.Bank := ⟨⟨1200,1674,355,u⟩,51296765214720,212765123946⟩
-abbrev bank227 (u : ℕ) : P1_7.Bank := ⟨⟨1200,1674,361,u⟩,51955677528064,215563369662⟩
-abbrev bank228 (u : ℕ) : P1_7.Bank := ⟨⟨1200,1674,368,u⟩,52718727069696,218807905514⟩
-abbrev bank229 (u : ℕ) : P1_7.Bank := ⟨⟨1200,1674,378,u⟩,53798525730816,223406703910⟩
-abbrev bank230 (u : ℕ) : P1_7.Bank := ⟨⟨1258,1749,391,u⟩,61347730554880,264101254943⟩
-abbrev bank231 (u : ℕ) : P1_7.Bank := ⟨⟨1450,2021,445,u⟩,92998964346880,465028319332⟩
-abbrev bank232 (u : ℕ) : P1_7.Bank := ⟨⟨1450,2022,436,u⟩,91566841790464,458421718666⟩
-abbrev bank233 (u : ℕ) : P1_7.Bank := ⟨⟨1450,2022,445,u⟩,92998964346880,465769321795⟩
-abbrev bank234 (u : ℕ) : P1_7.Bank := ⟨⟨1450,2022,457,u⟩,94890063298560,475487789910⟩
-abbrev bank235 (u : ℕ) : P1_7.Bank := ⟨⟨1450,2023,429,u⟩,90444517867520,453391020534⟩
-abbrev bank236 (u : ℕ) : P1_7.Bank := ⟨⟨1450,2023,436,u⟩,91566841790464,459151377566⟩
-abbrev bank237 (u : ℕ) : P1_7.Bank := ⟨⟨1450,2023,445,u⟩,92998964346880,466511127281⟩
-abbrev bank238 (u : ℕ) : P1_7.Bank := ⟨⟨1450,2023,457,u⟩,94890063298560,476245648464⟩
-abbrev bank239 (u : ℕ) : P1_7.Bank := ⟨⟨1750,2439,537,u⟩,163381988556800,985665319192⟩
-abbrev bank240 (u : ℕ) : P1_7.Bank := ⟨⟨1750,2440,537,u⟩,163381988556800,986966790957⟩
-abbrev bank241 (u : ℕ) : P1_7.Bank := ⟨⟨1750,2441,527,u⟩,161065121873920,973912060302⟩
-abbrev bank242 (u : ℕ) : P1_7.Bank := ⟨⟨1750,2441,537,u⟩,163381988556800,988269431527⟩
-abbrev bank243 (u : ℕ) : P1_7.Bank := ⟨⟨1750,2441,551,u⟩,166595992223744,1008217465165⟩
-abbrev bank244 (u : ℕ) : P1_7.Bank := ⟨⟨1750,2442,518,u⟩,158964379549696,962176592398⟩
-abbrev bank245 (u : ℕ) : P1_7.Bank := ⟨⟨1750,2442,527,u⟩,161065121873920,975196209190⟩
-abbrev bank246 (u : ℕ) : P1_7.Bank := ⟨⟨1750,2442,537,u⟩,163381988556800,989573241440⟩
-abbrev bank247 (u : ℕ) : P1_7.Bank := ⟨⟨2100,2928,645,u⟩,282396798484480,2046887686018⟩
-abbrev bank248 (u : ℕ) : P1_7.Bank := ⟨⟨2100,2928,662,u⟩,288013660979200,2088662039796⟩
-abbrev bank249 (u : ℕ) : P1_7.Bank := ⟨⟨2100,2929,645,u⟩,282396798484480,2049139102608⟩
-abbrev bank250 (u : ℕ) : P1_7.Bank := ⟨⟨2100,2929,662,u⟩,288013660979200,2090961110089⟩
-abbrev bank251 (u : ℕ) : P1_7.Bank := ⟨⟨2100,2930,622,u⟩,274699477319680,1994139134137⟩
-abbrev bank252 (u : ℕ) : P1_7.Bank := ⟨⟨2100,2930,632,u⟩,278060332482560,2019119590628⟩
-abbrev bank253 (u : ℕ) : P1_7.Bank := ⟨⟨2100,2930,645,u⟩,282396798484480,2051392203643⟩
-abbrev bank254 (u : ℕ) : P1_7.Bank := ⟨⟨2100,2930,662,u⟩,288013660979200,2093261903519⟩
-abbrev bank255 (u : ℕ) : P1_7.Bank := ⟨⟨2100,2931,632,u⟩,278060332482560,2021337557218⟩
-abbrev bank256 (u : ℕ) : P1_7.Bank := ⟨⟨2387,3322,747,u⟩,420533089861632,3445098204118⟩
-abbrev bank257 (u : ℕ) : P1_7.Bank := ⟨⟨2546,3544,792,u⟩,507920948920320,4440399084942⟩
-abbrev bank258 (u : ℕ) : P1_7.Bank := ⟨⟨2600,3623,798,u⟩,535425056505856,4795161706555⟩
-abbrev bank259 (u : ℕ) : P1_7.Bank := ⟨⟨2600,3623,819,u⟩,546063062138880,4892906717079⟩
-abbrev bank260 (u : ℕ) : P1_7.Bank := ⟨⟨2600,3624,798,u⟩,535425056505856,4799424311630⟩
-abbrev bank261 (u : ℕ) : P1_7.Bank := ⟨⟨2600,3625,783,u⟩,527755772952576,4733203574232⟩
-abbrev bank262 (u : ℕ) : P1_7.Bank := ⟨⟨2600,3625,798,u⟩,535425056505856,4803689494279⟩
-abbrev bank263 (u : ℕ) : P1_7.Bank := ⟨⟨2600,3625,819,u⟩,546063062138880,4901614794409⟩
-abbrev bank264 (u : ℕ) : P1_7.Bank := ⟨⟨2600,3626,798,u⟩,535425056505856,4807957255301⟩
-abbrev bank265 (u : ℕ) : P1_7.Bank := ⟨⟨2600,3626,819,u⟩,546063062138880,4905972788959⟩
-abbrev bank266 (u : ℕ) : P1_7.Bank := ⟨⟨2600,3627,783,u⟩,527755772952576,4741611634368⟩
-abbrev bank267 (u : ℕ) : P1_7.Bank := ⟨⟨2600,3627,798,u⟩,535425056505856,4812227595495⟩
-abbrev bank268 (u : ℕ) : P1_7.Bank := ⟨⟨2600,3627,819,u⟩,546063062138880,4910333421859⟩
-abbrev bank269 (u : ℕ) : P1_7.Bank := ⟨⟨2600,3628,770,u⟩,521059839508480,4684185417862⟩
-abbrev bank270 (u : ℕ) : P1_7.Bank := ⟨⟨2600,3628,783,u⟩,527755772952576,4745819470168⟩
-abbrev bank271 (u : ℕ) : P1_7.Bank := ⟨⟨2600,3628,798,u⟩,535425056505856,4816500515660⟩
-abbrev bank272 (u : ℕ) : P1_7.Bank := ⟨⟨2652,3691,830,u⟩,576642060910592,5249056297887⟩
-abbrev bank273 (u : ℕ) : P1_7.Bank := ⟨⟨2705,3767,814,u⟩,593924919132160,5520825894692⟩
-abbrev bank274 (u : ℕ) : P1_7.Bank := ⟨⟨2717,3782,845,u⟩,617112204214272,5756976302970⟩
-abbrev bank275 (u : ℕ) : P1_7.Bank := ⟨⟨2767,3852,861,u⟩,652050240634880,6196939591060⟩
-abbrev bank276 (u : ℕ) : P1_7.Bank := ⟨⟨2767,3852,866,u⟩,654914606858240,6224865038545⟩
-abbrev bank277 (u : ℕ) : P1_7.Bank := ⟨⟨2811,3913,874,u⟩,683226234880000,6594957993633⟩
-abbrev bank278 (u : ℕ) : P1_7.Bank := ⟨⟨2811,3913,880,u⟩,686774022569984,6630087774248⟩
-abbrev bank279 (u : ℕ) : P1_7.Bank := ⟨⟨2817,3923,851,u⟩,672733997301760,6512804695549⟩
-abbrev bank280 (u : ℕ) : P1_7.Bank := ⟨⟨2864,3987,891,u⟩,722903184703488,7110809743963⟩
-abbrev bank281 (u : ℕ) : P1_7.Bank := ⟨⟨2864,3989,885,u⟩,719210963271680,7085003902524⟩
-abbrev bank282 (u : ℕ) : P1_7.Bank := ⟨⟨2867,3991,892,u⟩,725217086799872,7140033494115⟩
-abbrev bank283 (u : ℕ) : P1_7.Bank := ⟨⟨2899,4037,875,u⟩,732681548595200,7298293490304⟩
-abbrev bank284 (u : ℕ) : P1_7.Bank := ⟨⟨2899,4038,864,u⟩,725650419220480,7232363502162⟩
-abbrev bank285 (u : ℕ) : P1_7.Bank := ⟨⟨2899,4038,875,u⟩,732681548595200,7304113170170⟩
-abbrev bank286 (u : ℕ) : P1_7.Bank := ⟨⟨2917,4063,890,u⟩,752568113037312,7550005185904⟩
-abbrev bank287 (u : ℕ) : P1_7.Bank := ⟨⟨2917,4063,892,u⟩,753852707766272,7563211302447⟩
-abbrev bank288 (u : ℕ) : P1_7.Bank := ⟨⟨2917,4063,893,u⟩,754494559748096,7569810562400⟩
-abbrev bank289 (u : ℕ) : P1_7.Bank := ⟨⟨2917,4064,890,u⟩,752568113037312,7555988947369⟩
-abbrev bank290 (u : ℕ) : P1_7.Bank := ⟨⟨2956,4117,893,u⟩,777257512337408,7898464820375⟩
-abbrev bank291 (u : ℕ) : P1_7.Bank := ⟨⟨2967,4133,896,u⟩,785746572083200,8018620391390⟩
-abbrev bank292 (u : ℕ) : P1_7.Bank := ⟨⟨2970,4137,897,u⟩,788194070364160,8050621479572⟩
-abbrev bank293 (u : ℕ) : P1_7.Bank := ⟨⟨3013,4182,898,u⟩,814632873492480,8343071159337⟩
-abbrev bank294 (u : ℕ) : P1_7.Bank := ⟨⟨3200,4459,1008,u⟩,1017717693874176,11221829825062⟩
-abbrev bank295 (u : ℕ) : P1_7.Bank := ⟨⟨3200,4461,982,u⟩,997767489781760,11012145571636⟩
-abbrev bank296 (u : ℕ) : P1_7.Bank := ⟨⟨3200,4462,982,u⟩,997767489781760,11020095796464⟩
-abbrev bank297 (u : ℕ) : P1_7.Bank := ⟨⟨3200,4463,982,u⟩,997767489781760,11028049925768⟩
-abbrev bank298 (u : ℕ) : P1_7.Bank := ⟨⟨3200,4463,1008,u⟩,1017717693874176,11254299374432⟩
-abbrev bank299 (u : ℕ) : P1_7.Bank := ⟨⟨3200,4464,963,u⟩,983050615259136,10869251283552⟩
-abbrev bank300 (u : ℕ) : P1_7.Bank := ⟨⟨3200,4464,982,u⟩,997767489781760,11036007960531⟩
-abbrev bank301 (u : ℕ) : P1_7.Bank := ⟨⟨3200,4464,1008,u⟩,1017717693874176,11262426748352⟩
-abbrev bank302 (u : ℕ) : P1_7.Bank := ⟨⟨3200,4465,947,u⟩,970564165959680,10735676910569⟩
-abbrev bank303 (u : ℕ) : P1_7.Bank := ⟨⟨3200,4465,963,u⟩,983050615259136,10877088344236⟩
-abbrev bank304 (u : ℕ) : P1_7.Bank := ⟨⟨3200,4465,982,u⟩,997767489781760,11043969901736⟩
-abbrev bank305 (u : ℕ) : P1_7.Bank := ⟨⟨3950,5504,1244,u⟩,1913299978158080,26038250013848⟩
-abbrev bank306 (u : ℕ) : P1_7.Bank := ⟨⟨3950,5507,1213,u⟩,1877062482395136,25577387039299⟩
-abbrev bank307 (u : ℕ) : P1_7.Bank := ⟨⟨3950,5507,1244,u⟩,1913299978158080,26084011577468⟩
-abbrev bank308 (u : ℕ) : P1_7.Bank := ⟨⟨3950,5509,1213,u⟩,1877062482395136,25607310424524⟩
-abbrev bank309 (u : ℕ) : P1_7.Bank := ⟨⟨3950,5510,1189,u⟩,1848744952463360,25226292539926⟩
-abbrev bank310 (u : ℕ) : P1_7.Bank := ⟨⟨3950,5510,1213,u⟩,1877062482395136,25622281045803⟩
-abbrev bank311 (u : ℕ) : P1_7.Bank := ⟨⟨3950,5510,1244,u⟩,1913299978158080,26129827888718⟩
-abbrev bank312 (u : ℕ) : P1_7.Bank := ⟨⟨3950,5511,1189,u⟩,1848744952463360,25241028863276⟩
-abbrev bank313 (u : ℕ) : P1_7.Bank := ⟨⟨3950,5511,1213,u⟩,1877062482395136,25637257621145⟩
-abbrev bank314 (u : ℕ) : P1_7.Bank := ⟨⟨3950,5512,1169,u⟩,1824966114017280,24923274283249⟩
-abbrev bank315 (u : ℕ) : P1_7.Bank := ⟨⟨3950,5512,1189,u⟩,1848744952463360,25255771038451⟩
-abbrev bank316 (u : ℕ) : P1_7.Bank := ⟨⟨3950,5512,1213,u⟩,1877062482395136,25652240151764⟩
-abbrev bank317 (u : ℕ) : P1_7.Bank := ⟨⟨4800,6690,1474,u⟩,3367547627110400,55703383755931⟩
-abbrev bank318 (u : ℕ) : P1_7.Bank := ⟨⟨4800,6690,1512,u⟩,3433136573644800,56816483122989⟩
-abbrev bank319 (u : ℕ) : P1_7.Bank := ⟨⟨4800,6692,1474,u⟩,3367547627110400,55757027345056⟩
-abbrev bank320 (u : ℕ) : P1_7.Bank := ⟨⟨4800,6692,1512,u⟩,3433136573644800,56871238465897⟩
-abbrev bank321 (u : ℕ) : P1_7.Bank := ⟨⟨4800,6694,1445,u⟩,3317023033262080,54952917346103⟩
-abbrev bank322 (u : ℕ) : P1_7.Bank := ⟨⟨4800,6694,1474,u⟩,3367547627110400,55810706074581⟩
-abbrev bank323 (u : ℕ) : P1_7.Bank := ⟨⟨4800,6694,1512,u⟩,3433136573644800,56926029739529⟩
-abbrev bank324 (u : ℕ) : P1_7.Bank := ⟨⟨4800,6695,1474,u⟩,3367547627110400,55837558620681⟩
-abbrev bank325 (u : ℕ) : P1_7.Bank := ⟨⟨4800,6695,1512,u⟩,3433136573644800,56953438854149⟩
-abbrev bank326 (u : ℕ) : P1_7.Bank := ⟨⟨4800,6696,1474,u⟩,3367547627110400,55864419956306⟩
-abbrev bank327 (u : ℕ) : P1_7.Bank := ⟨⟨4800,6696,1512,u⟩,3433136573644800,56980856955989⟩
-abbrev bank328 (u : ℕ) : P1_7.Bank := ⟨⟨4800,6697,1445,u⟩,3317023033262080,55032215749682⟩
-abbrev bank329 (u : ℕ) : P1_7.Bank := ⟨⟨4800,6697,1474,u⟩,3367547627110400,55891290082931⟩
-abbrev bank330 (u : ℕ) : P1_7.Bank := ⟨⟨4800,6697,1512,u⟩,3433136573644800,57008284046562⟩
-abbrev bank331 (u : ℕ) : P1_7.Bank := ⟨⟨4800,6698,1421,u⟩,3274891856707584,54342858960622⟩
-abbrev bank332 (u : ℕ) : P1_7.Bank := ⟨⟨4800,6698,1445,u⟩,3317023033262080,55058665830093⟩
-abbrev bank333 (u : ℕ) : P1_7.Bank := ⟨⟨4800,6698,1474,u⟩,3367547627110400,55918169002031⟩
-abbrev bank334 (u : ℕ) : P1_7.Bank := ⟨⟨5620,7835,1720,u⟩,5390441861611520,104477286568219⟩
-abbrev bank335 (u : ℕ) : P1_7.Bank := ⟨⟨5700,7946,1796,u⟩,5749327563587584,113058766636997⟩
-abbrev bank336 (u : ℕ) : P1_7.Bank := ⟨⟨5700,7948,1750,u⟩,5637370734182400,110890906752819⟩
-abbrev bank337 (u : ℕ) : P1_7.Bank := ⟨⟨5700,7948,1796,u⟩,5749327563587584,113150499898987⟩
-abbrev bank338 (u : ℕ) : P1_7.Bank := ⟨⟨5700,7950,1750,u⟩,5637370734182400,110980791054694⟩
-abbrev bank339 (u : ℕ) : P1_7.Bank := ⟨⟨5700,7950,1796,u⟩,5749327563587584,113242283843565⟩
-abbrev bank340 (u : ℕ) : P1_7.Bank := ⟨⟨5700,7951,1750,u⟩,5637370734182400,111025751789870⟩
-abbrev bank341 (u : ℕ) : P1_7.Bank := ⟨⟨5700,7951,1796,u⟩,5749327563587584,113288194826317⟩
-abbrev bank342 (u : ℕ) : P1_7.Bank := ⟨⟨5700,7952,1716,u⟩,5553838907981824,109384694947514⟩
-abbrev bank343 (u : ℕ) : P1_7.Bank := ⟨⟨5700,7952,1750,u⟩,5637370734182400,111070724916873⟩
-abbrev bank344 (u : ℕ) : P1_7.Bank := ⟨⟨5700,7952,1796,u⟩,5749327563587584,113334118485107⟩
-abbrev bank345 (u : ℕ) : P1_7.Bank := ⟨⟨5700,7953,1716,u⟩,5553838907981824,109428971647179⟩
-abbrev bank346 (u : ℕ) : P1_7.Bank := ⟨⟨5700,7953,1750,u⟩,5637370734182400,111115710437454⟩
-abbrev bank347 (u : ℕ) : P1_7.Bank := ⟨⟨5700,7954,1716,u⟩,5553838907981824,109473260530676⟩
-abbrev bank348 (u : ℕ) : P1_7.Bank := ⟨⟨5700,7954,1750,u⟩,5637370734182400,111160708353364⟩
-abbrev bank349 (u : ℕ) : P1_7.Bank := ⟨⟨6900,9621,2118,u⟩,9997036108906496,238016971510476⟩
-abbrev bank350 (u : ℕ) : P1_7.Bank := ⟨⟨6900,9621,2174,u⟩,10196763128627200,242895948111878⟩
-abbrev bank351 (u : ℕ) : P1_7.Bank := ⟨⟨6900,9623,2118,u⟩,9997036108906496,238176347849000⟩
-abbrev bank352 (u : ℕ) : P1_7.Bank := ⟨⟨6900,9623,2174,u⟩,10196763128627200,243058712908678⟩
-abbrev bank353 (u : ℕ) : P1_7.Bank := ⟨⟨6900,9625,2118,u⟩,9997036108906496,238335796784464⟩
-abbrev bank354 (u : ℕ) : P1_7.Bank := ⟨⟨6900,9625,2174,u⟩,10196763128627200,243221551977378⟩
-abbrev bank355 (u : ℕ) : P1_7.Bank := ⟨⟨6900,9626,2077,u⟩,9849424459857920,234809190715807⟩
-abbrev bank356 (u : ℕ) : P1_7.Bank := ⟨⟨6900,9626,2118,u⟩,9997036108906496,238415548481346⟩
-abbrev bank357 (u : ℕ) : P1_7.Bank := ⟨⟨6900,9627,2118,u⟩,9997036108906496,238495318333820⟩
-abbrev bank358 (u : ℕ) : P1_7.Bank := ⟨⟨6900,9628,2042,u⟩,9722458861731840,231866079487253⟩
-abbrev bank359 (u : ℕ) : P1_7.Bank := ⟨⟨6900,9628,2077,u⟩,9849424459857920,234966243278304⟩
-abbrev bank360 (u : ℕ) : P1_7.Bank := ⟨⟨6900,9628,2118,u⟩,9997036108906496,238575106344005⟩
-abbrev bank361 (u : ℕ) : P1_7.Bank := ⟨⟨6900,9629,2077,u⟩,9849424459857920,235044796335102⟩
-abbrev bank362 (u : ℕ) : P1_7.Bank := ⟨⟨8300,11575,2548,u⟩,17399709518790656,498569901356632⟩
-abbrev bank363 (u : ℕ) : P1_7.Bank := ⟨⟨8300,11575,2615,u⟩,17745461310914560,508734991702659⟩
-abbrev bank364 (u : ℕ) : P1_7.Bank := ⟨⟨8300,11577,2498,u⟩,17139238515245056,491197457313663⟩
-abbrev bank365 (u : ℕ) : P1_7.Bank := ⟨⟨8300,11577,2548,u⟩,17399709518790656,498847383098023⟩
-abbrev bank366 (u : ℕ) : P1_7.Bank := ⟨⟨8300,11577,2615,u⟩,17745461310914560,509018341309343⟩
-abbrev bank367 (u : ℕ) : P1_7.Bank := ⟨⟨8300,11579,2498,u⟩,17139238515245056,491470625461013⟩
-abbrev bank368 (u : ℕ) : P1_7.Bank := ⟨⟨8300,11579,2548,u⟩,17399709518790656,499124969898998⟩
-abbrev bank369 (u : ℕ) : P1_7.Bank := ⟨⟨8300,11579,2615,u⟩,17745461310914560,509301798386539⟩
-abbrev bank370 (u : ℕ) : P1_7.Bank := ⟨⟨8300,11580,2548,u⟩,17399709518790656,499263802703202⟩
-abbrev bank371 (u : ℕ) : P1_7.Bank := ⟨⟨8300,11581,2498,u⟩,17139238515245056,491743896877039⟩
-abbrev bank372 (u : ℕ) : P1_7.Bank := ⟨⟨8300,11581,2548,u⟩,17399709518790656,499402661779949⟩
-abbrev bank373 (u : ℕ) : P1_7.Bank := ⟨⟨8300,11582,2498,u⟩,17139238515245056,491880571317053⟩
-abbrev bank374 (u : ℕ) : P1_7.Bank := ⟨⟨8300,11582,2548,u⟩,17399709518790656,499541547131788⟩
-abbrev bank375 (u : ℕ) : P1_7.Bank := ⟨⟨10000,13948,3070,u⟩,30428373265940480,1050983571587703⟩
-abbrev bank376 (u : ℕ) : P1_7.Bank := ⟨⟨10000,13948,3150,u⟩,31027650042265600,1072221490229155⟩
-abbrev bank377 (u : ℕ) : P1_7.Bank := ⟨⟨10000,13950,3070,u⟩,30428373265940480,1051468979452278⟩
-abbrev bank378 (u : ℕ) : P1_7.Bank := ⟨⟨10000,13950,3150,u⟩,31027650042265600,1072717072025530⟩
-abbrev bank379 (u : ℕ) : P1_7.Bank := ⟨⟨10000,13952,3010,u⟩,29974681586237440,1035886358306578⟩
-abbrev bank380 (u : ℕ) : P1_7.Bank := ⟨⟨10000,13952,3070,u⟩,30428373265940480,1051954539834997⟩
-abbrev bank381 (u : ℕ) : P1_7.Bank := ⟨⟨10000,13952,3150,u⟩,31027650042265600,1073212809809009⟩
-abbrev bank382 (u : ℕ) : P1_7.Bank := ⟨⟨10000,13953,3010,u⟩,29974681586237440,1036125345444439⟩
-abbrev bank383 (u : ℕ) : P1_7.Bank := ⟨⟨10000,13953,3070,u⟩,30428373265940480,1052197377228338⟩
-abbrev bank384 (u : ℕ) : P1_7.Bank := ⟨⟨10000,13954,3010,u⟩,29974681586237440,1036364370066239⟩
-abbrev bank385 (u : ℕ) : P1_7.Bank := ⟨⟨10000,13954,3070,u⟩,30428373265940480,1052440252760428⟩
-abbrev bank386 (u : ℕ) : P1_7.Bank := ⟨⟨10000,13955,3010,u⟩,29974681586237440,1036603432174989⟩
-abbrev bank387 (u : ℕ) : P1_7.Bank := ⟨⟨10000,13955,3070,u⟩,30428373265940480,1052683166434338⟩
 end Research6969.TransitionBanks
 end Z6969Source0587
 

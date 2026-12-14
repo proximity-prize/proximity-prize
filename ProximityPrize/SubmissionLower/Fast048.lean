@@ -260,27 +260,6 @@ private theorem mem_properComponents {n : ℕ} {f : Fin n → Row 3} {i : Fin n}
       exact ⟨hw, hP'⟩
   · rintro ⟨hw, hP⟩
     exact ⟨i, by simpa only [hw, ite_false] using Finset.mem_image.mpr ⟨P, hP, rfl⟩⟩
-private theorem exists_properComponent {n : ℕ} {f : Fin n → Row 3}
-    (T : ∀ i, LiftedChart (f i)) {i : Fin n} {S : (Polynomial Geom)}
-    (hS : S.natDegree ≤ 133671) (hr : RegularAt 2 (f i) S) (hw : ¬ Whole (f i)) :
-    ∃ P, (i, P) ∈ properComponents f ∧ jetPoint S ∈ regularLocus (f i) P := by
-  have hzero : jetPoint S ∈ MvPolynomial.zeroLocus GeometricX (oldCutIdeal (f i)) := by
-    apply MvPolynomial.mem_zeroLocus_iff_le_ker_aeval.mpr
-    apply Ideal.span_le.mpr
-    intro g hg
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hg
-    change g ∈ RingHom.ker (MvPolynomial.aeval (jetPoint S))
-    rw [RingHom.mem_ker]
-    change MvPolynomial.eval (jetPoint S) g = 0
-    rcases hg with rfl | rfl
-    · rw [eval_genericRow_at_point, hr.1, map_zero]
-    · rw [eval_genericRow_at_point, (T i).actual S hS hr |>.1, map_zero]
-  have hsep : MvPolynomial.eval (jetPoint S) (genericRow (separant (f i))) ≠ 0 := by
-    rw [eval_genericRow_at_point]
-    exact fun h => hr.2 ((map_eq_zero_iff genericCoeff genericCoeff_injective).mp h)
-  obtain ⟨P, hP, hy⟩ := MvPolynomial.exists_retainedMinimalPrime_of_mem_zeroLocus
-    (oldCutIdeal (f i)) (genericRow (separant (f i))) (jetPoint S) hzero hsep
-  exact ⟨P, mem_properComponents.mpr ⟨hw, hP⟩, ⟨hy, hsep⟩⟩
 end
 end K1_13_5_4
 end

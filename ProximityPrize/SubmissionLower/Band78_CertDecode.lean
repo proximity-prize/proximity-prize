@@ -78,18 +78,4 @@ def decodeCert (mTab eTab : RTree Nat) (words : List Nat) : I2Cert :=
   | c :: _ => c
   | [] => I2Cert.L 0
 
-def splitIn (cur : List (List FastIvl)) (idx mask : Nat) : List (List FastIvl) :=
-  cur.set idx (splitByMask mask (cur.getD idx [])).1
-
-def splitOut (cur : List (List FastIvl)) (idx mask : Nat) : List (List FastIvl) :=
-  cur.set idx (splitByMask mask (cur.getD idx [])).2
-
-theorem checkI2Cert_S {books : List BookS2} {bprofs : List FastProf} {part : List Nat}
-    {cur : List (List FastIvl)} {idx mask : Nat} {l r : I2Cert}
-    (hl : checkI2Cert books bprofs part (splitIn cur idx mask) l = true)
-    (hr : checkI2Cert books bprofs part (splitOut cur idx mask) r = true) :
-    checkI2Cert books bprofs part cur (I2Cert.S idx mask l r) = true := by
-  simp only [checkI2Cert, splitIn, splitOut] at hl hr ⊢
-  simp only [hl, hr, Bool.and_self]
-
 end Koala6978.Band78.CertDecode

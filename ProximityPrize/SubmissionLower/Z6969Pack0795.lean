@@ -466,8 +466,6 @@ theorem threshold {s:ℕ} (h:(262144:ℝ)*(1-((claimedRadius p q:ℝ≥0):ℝ))�
   exact (show 179729<s by exact_mod_cast strict.trans_le h)
 
 theorem field_budget : (scalarCap+listCap)*2^128≤(0x7f000001:ℕ)^6 := by decide +kernel
-theorem reduced : Nat.Coprime p q := by decide +kernel
-
 abbrev errors : ℕ := 262144 - agreement
 abbrev link : ℕ := agreement - 131072
 abbrev heightCap : ℕ := errors + 1 - link - 2
@@ -476,11 +474,6 @@ abbrev anchorFee : ℕ := 71921995975571
 
 
 theorem rank_fee_exact : link + 0x7f000001 * heightCap = rankFee := by decide +kernel
-theorem anchor_fee_exact :
-    0x7f000001 * heightCap + 2 * heightCap + 262144 + 2 = anchorFee := by decide +kernel
-
-
-
 end Research6969.Profile
 end Z6969Source2214
 
@@ -614,20 +607,6 @@ theorem protocol_claim_of_scalar_cap (hlist : CJ0.ScalarList agreement listCap)
   reduction := gamma_error_le_of_scalar_cap hlist hscalar
   score := query_score
 
-/-- The list bound and the uniform bound on bad slopes suffice for the soundness claim. -/
-theorem of_bad_slopes (hlist : CJ0.ScalarList agreement listCap)
-    (bound : ∀ (u : Words) (Γ : Finset K),
-    (∀ γ ∈ Γ, Principal.BadSlope node (u 0) (u 1) k agreement γ) → Γ.card ≤ scalarCap) :
-    ProtocolClaim 6970 radiusNumerator radiusDenominator := by
-  apply protocol_claim_of_scalar_cap hlist
-  intro u Γ hΓ
-  apply bound u Γ
-  intro γ hγ
-  let : NeZero k := ⟨by decide⟩
-  exact Principal.isMCA_implies_badSlope node u k agreement radius
-    (fun _ h => agreement_of_threshold h) γ (hΓ γ hγ)
-
-
 theorem bad_mark (u : Words) (γ : K)
     (hγ : IsMCA (AffineLineGenerator K) IRSProfile.baseCode γ u radius) :
     Nonempty (P1.BadMarkAt agreement u γ) := by
@@ -681,7 +660,6 @@ abbrev L : ℕ := agreement - k
 abbrev heightCap : ℕ := t + 1 - L - 2
 abbrev rankFee : ℕ := 71921995694573
 abbrev anchorFee : ℕ := 71921995975571
-abbrev budget : ℕ := 274980728111395087
 def queryRadius : ℝ≥0 := claimedRadius radiusNumerator radiusDenominator
 def radius : ℝ := queryRadius
 def BadFamily (u : Words) (Γ : Finset K) : Prop :=
@@ -797,14 +775,12 @@ def Nonparallel {u T R D} (B : RankThree u T R D) : Prop :=
 def UnitNorm {u T R D} (B : RankThree u T R D) : Prop :=
   sixNorm B.a = sixNorm B.b
 abbrev ModelAt := P1.ModelAt
-abbrev MarkAt := @P1.MarkAt
 abbrev FamilyAt := @P1.FamilyAt
 abbrev ModelAt.overhead := @P1.ModelAt.overhead
 abbrev ModelAt.label := @P1.ModelAt.label
 abbrev ModelAt.amplitude := @P1.ModelAt.amplitude
 abbrev ModelAt.decoder := @P1.ModelAt.decoder
 abbrev AnchorModel := ModelAt heightCap
-abbrev AnchorMark {u deleted} (M : AnchorModel u deleted) := MarkAt (A := agreement) M
 abbrev AnchoredFamily {u deleted} (M : AnchorModel u deleted) := FamilyAt agreement M
 abbrev AnchorModel.overhead {u deleted} (M : AnchorModel u deleted) := ModelAt.overhead M
 abbrev AnchorModel.label {u deleted} (M : AnchorModel u deleted) := ModelAt.label M
@@ -1063,8 +1039,6 @@ def relation_of_two_active {u : Words} (hu : FrontRemainder u) (T : TwoActive u)
   exact (Nat.mul_le_mul_right p (show 2 * T.height + 2 ≤ 2 * heightCap + 2 by omega)).trans_lt
     (by decide)
 theorem rank_fee_exact : L + p * heightCap = rankFee := by decide
-theorem anchor_fee_exact : p * heightCap + 2 * heightCap + blockLength + 2 = anchorFee := by
-  decide
 theorem rank_exceptions (u : Words) (hu : FrontRemainder u) (Γ : Finset K) :
     (abnormalSlopes u Γ).card ≤ rankFee := by
   classical
@@ -2178,8 +2152,6 @@ namespace Research6969.ProfileBanks
 open scoped BigOperators
 
 abbrev sourceCutoff := 4 * Profile.agreement - 1
-abbrev weightedCutoff := sourceCutoff
-
 namespace RankThree
 
 open P0 (blockLength k)
@@ -2292,87 +2264,10 @@ open P0 (blockLength)
 open P2_4At6970 (Bank)
 abbrev heightCap := Profile.heightCap
 
-def originalFloor : Bank → ℕ
-  | .w12 | .w21 | .w22 | .w22Swapped => 24329
-  | _ => 32439
-
 open K1_11 (V J)
 open P0_7 (countRow gradeRow count grade contactRow V_affine rational_fee)
 open P1_4 (dims_5_16_10 dims_4_15_8 jets_4_16_10 jets_3_15_8 dims_5_8_7 dims_4_7_4 jets_4_8_7 jets_3_7_4 dims_5_10_16 dims_4_8_15 jets_4_10_16 jets_3_8_15 dims_5_11_10 dims_4_9_8 jets_4_11_10 jets_3_9_8 dims_5_8_6 dims_4_6_3 jets_4_8_6 jets_3_6_3 dims_5_7_8 dims_4_4_7 jets_4_7_8 jets_3_4_7 dims_5_6_8 dims_4_3_6 jets_4_6_8 jets_3_3_6 dims_4_3_5 jets_3_3_5)
 open P2_4At6970 (dims_5_10_11 jets_4_10_11 dims_4_8_9 jets_3_8_9 dims_4_5_3 jets_3_5_3)
-private theorem surplus_of_stats (h H e N lo s t ds dt c g c' g' j : ℕ)
-    (hlo : lo ≤ h) (hmax : h ≤ 33755) (hH : H + e = h) (hN : N + e = 262144)
-    (hc : count 5 s t = c) (hg : grade 5 s t = g)
-    (hc' : count 4 (s-ds) (t-dt) = c') (hg' : grade 4 (s-ds) (t-dt) = g')
-    (hj : J 4 s t - J 3 (s-ds) (t-dt) = j) (hgain : c' ≤ j)
-    (hmargin : 262144 * j + (587849 - lo) * c' + 131071 * g <
-      718920 * c + 131071 * g') :
-    N * (J 4 s t - J 3 (s-ds) (t-dt)) + V (718919 - 131071 - H) 131071 4 (s-ds) (t-dt)
-      < V 718919 131071 5 s t := by
-  have hv := V_affine 718919 131071 5 s t (by decide)
-  have hv' := V_affine (718919 - 131071 - H) 131071 4 (s-ds) (t-dt) (by omega)
-  rw [hc, hg] at hv
-  rw [hc', hg'] at hv'
-  have hw : 718919 - 131071 - H + 1 ≤ (587849 - lo) + e := by omega
-  have hm : N * j + (718919 - 131071 - H + 1) * c' ≤
-      262144 * j + (587849 - lo) * c' := by
-    calc
-      _ ≤ N * j + ((587849 - lo) + e) * c' :=
-        Nat.add_le_add_left (Nat.mul_le_mul_right _ hw) _
-      _ = N * j + e * c' + (587849 - lo) * c' := by ring
-      _ ≤ N * j + e * j + (587849 - lo) * c' :=
-        Nat.add_le_add_right (Nat.add_le_add_left (Nat.mul_le_mul_left _ hgain) _) _
-      _ = _ := by rw [← Nat.add_mul, hN]
-  rw [hj]
-  omega
-theorem rank_four_bank_surplus (b : Bank) (h H e N : ℕ) (hlo : originalFloor b ≤ h)
-    (hmax : h ≤ heightCap) (hH : H + e = h) (hN : N + e = blockLength) :
-    N * (J 4 b.s b.t - J 3 (b.s - b.dS) (b.t - b.dT)) +
-      V (weightedCutoff - 131071 - H) 131071 4 (b.s - b.dS) (b.t - b.dT) <
-      V weightedCutoff 131071 5 b.s b.t := by
-  cases b with
-  | w12 =>
-    exact surplus_of_stats h H e N 24329 16 11 1 2 3304 10374 1895 4764 2180
-      hlo hmax hH hN (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-      (by decide +kernel) (by decide) (by decide)
-  | w13 =>
-    exact surplus_of_stats h H e N 32439 8 7 1 3 952 2814 355 809 855
-      hlo hmax hH hN dims_5_8_7.1 dims_5_8_7.2 dims_4_7_4.1 dims_4_7_4.2
-      (by rw [jets_4_8_7, jets_3_7_4]) (by decide) (by decide)
-  | w21 =>
-    exact surplus_of_stats h H e N 24329 11 16 2 1 3304 10374 1895 4764 2180
-      hlo hmax hH hN (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-      (by decide +kernel) (by decide) (by decide)
-  | w22 =>
-    exact surplus_of_stats h H e N 24329 11 10 2 2 2002 6174 985 2419 1495
-      hlo hmax hH hN dims_5_11_10.1 dims_5_11_10.2 dims_4_9_8.1 dims_4_9_8.2
-      (by rw [jets_4_11_10, jets_3_9_8]) (by decide) (by decide)
-  | w22Swapped =>
-    exact surplus_of_stats h H e N 24329 10 11 2 2 2002 6174 985 2419 1495
-      hlo hmax hH hN dims_5_10_11.1 dims_5_10_11.2 dims_4_8_9.1 dims_4_8_9.2
-      (by rw [jets_4_10_11, jets_3_8_9]) (by decide) (by decide)
-  | w23 =>
-    exact surplus_of_stats h H e N 32439 8 6 2 3 798 2324 215 459 800
-      hlo hmax hH hN dims_5_8_6.1 dims_5_8_6.2 dims_4_6_3.1 dims_4_6_3.2
-      (by rw [jets_4_8_6, jets_3_6_3]) (by decide) (by decide)
-  | w31 =>
-    exact surplus_of_stats h H e N 32439 7 8 3 1 952 2814 355 809 855
-      hlo hmax hH hN dims_5_7_8.1 dims_5_7_8.2 dims_4_4_7.1 dims_4_4_7.2
-      (by rw [jets_4_7_8, jets_3_4_7]) (by decide) (by decide)
-  | w32 =>
-    exact surplus_of_stats h H e N 32439 6 8 3 2 798 2324 215 459 800
-      hlo hmax hH hN dims_5_6_8.1 dims_5_6_8.2 dims_4_3_6.1 dims_4_3_6.2
-      (by rw [jets_4_6_8, jets_3_3_6]) (by decide) (by decide)
-  | w33 =>
-    exact surplus_of_stats h H e N 32439 6 8 3 3 798 2324 175 364 835
-      hlo hmax hH hN dims_5_6_8.1 dims_5_6_8.2 dims_4_3_5.1 dims_4_3_5.2
-      (by rw [jets_4_6_8, jets_3_3_5]) (by decide) (by decide)
-  | w33Swapped =>
-    exact surplus_of_stats h H e N 32439 8 6 3 3 798 2324 175 364 835
-      hlo hmax hH hN dims_5_8_6.1 dims_5_8_6.2 dims_4_5_3.1 dims_4_5_3.2
-      (by rw [jets_4_8_6, jets_3_5_3]) (by decide) (by decide)
-def chartRate (b : Bank) : ℚ := (131073 / 48659 : ℚ) * b.M
-def chartFee (b : Bank) : ℚ := b.E * chartRate b ^ 2
 abbrev tariff : ℕ := 250000000000000000
 private theorem priced (E M zeroFee cap : ℕ)
     (h : zeroFee * 48659^2 + 5 * E * (131073*M)^2 ≤ cap * 48659^2)
@@ -2380,30 +2275,6 @@ private theorem priced (E M zeroFee cap : ℕ)
     (zeroFee : ℚ) + 5 * ((E : ℚ) * ((131073 / 48659 : ℚ) * M)^2) ≤ tariff :=
   (rational_fee E M zeroFee cap 131073 48659 (by decide) h).trans (by exact_mod_cast hc)
 local notation "fee!" e "," m "," z "," c => priced e m z c (by decide) (by decide)
-theorem bank_fee (b : Bank) : (b.zeroFee : ℚ) + 5 * chartFee b ≤ tariff := by
-  cases b with
-  | w12 => exact fee! 37, 9437077, 0x7f0000025, 250000000000000000
-  | w21 => exact fee! 37, 9437077, 0x7f0000025, 250000000000000000
-  | w22Swapped => exact fee! 36, 9174936, 0x7f0000024, 250000000000000000
-  | w13 => exact fee! 30, 7602090, 0x86f00001e, 250000000000000000
-  | w31 => exact fee! 30, 7602090, 0x3f800001e, 250000000000000000
-  | w23 => exact fee! 34, 8650654, 0x7f0000022, 250000000000000000
-  | w32 => exact fee! 34, 8650654, 0x673000022, 250000000000000000
-  | w33 => exact fee! 39, 9961359, 0x8ee000027, 250000000000000000
-  | w22 => exact fee! 36, 9174936, 0x771000024, 250000000000000000
-  | w33Swapped => exact fee! 39, 9961359, 0x7f0000027, 250000000000000000
-
-theorem bank_rate_ge (b : Bank) : (262144 : ℚ) ≤ chartRate b := by
-  have hm : (262144 : ℕ) ≤ b.M := by cases b <;> decide
-  have hr : (1 : ℚ) ≤ 131073 / 48659 := by
-    apply (le_div_iff₀ (by positivity : (0 : ℚ) < 48659)).mpr
-    rw [one_mul]
-    exact_mod_cast (show (48659 : ℕ) ≤ 131073 by decide)
-  exact (by exact_mod_cast hm : (262144 : ℚ) ≤ b.M).trans
-    (by simpa only [one_mul, chartRate] using
-      mul_le_mul_of_nonneg_right hr (by positivity : (0 : ℚ) ≤ b.M))
-
-
 end RankFour
 end Research6969.ProfileBanks
 end Z6969Source2221

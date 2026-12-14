@@ -45,7 +45,4 @@ theorem tightest_B (u : ℕ → ℤ)
   push_cast at f g
   rw [show (750:ℕ) = 442+308 by decide, sum_range_add]
   linarith only [f,g,h0,h1]
-#print axioms curved_of_shadow
-#print axioms tightest_B
 end Koala6977.Shadow
-

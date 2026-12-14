@@ -66,7 +66,7 @@ def bankAt (k : Fin 5) (u : ℕ) : Bank :=
 def helperBank (k : Fin 5) : Bank := bankAt k (helperU k)
 
 def helperCutoff (k : Fin 5) (h : ℕ) : ℕ :=
-  cutoffCount (helperBank k).shape 179643 h (helperReserve k) - 1
+  cutoffCount (helperBank k).shape 179613 h (helperReserve k) - 1
 
 
 private theorem bank_ok_fast (m b j u N P : ℕ)
@@ -95,62 +95,62 @@ theorem helper_bank_ok (k : Fin 5) : P3_7_1.BankOK (helperBank k) :=
 private def helperReq (k : Fin 5) (t : HelperTest) : Request :=
   ⟨bankAt k (testCap k t), helperReserve k, t.slope, t.excess, t.seed⟩
 
-private theorem req_val_eq (k : Fin 5) (t : HelperTest) (h : ℕ) (hi : h ≤ 2755) :
+private theorem req_val_eq (k : Fin 5) (t : HelperTest) (h : ℕ) (hi : h ≤ 2823) :
     value (helperReq k t) h =
-      surplus (bankAt k (testCap k t)) 179643 h (helperReserve k) t.slope t.excess t.seed :=
+      surplus (bankAt k (testCap k t)) 179613 h (helperReserve k) t.slope t.excess t.seed :=
   value_eq (helperReq k t) h (by fin_cases k <;> cases t <;> decide)
     (by
       have hJ : (helperReq k t).bank.shape.J ≤ 645 := by fin_cases k <;> cases t <;> decide
       omega)
 
-private theorem v_0_two_0 : value (helperReq 0 .twoSlopes) 2601 = 117425459774028 := _root_.ZVol.value_ofFast _ 179643 2601 117425459774028 (by decide +kernel)
-private theorem v_0_two_1 : value (helperReq 0 .twoSlopes) 2602 = 155990628859576 := _root_.ZVol.value_ofFast _ 179643 2602 155990628859576 (by decide +kernel)
-private theorem v_0_seed_0 : value (helperReq 0 .seedBoundary) 2601 = 6992204689108884 := _root_.ZVol.value_ofFast _ 179643 2601 6992204689108884 (by decide +kernel)
-private theorem v_0_seed_1 : value (helperReq 0 .seedBoundary) 2602 = 7033412987463688 := _root_.ZVol.value_ofFast _ 179643 2602 7033412987463688 (by decide +kernel)
-private theorem v_0_mix_0 : value (helperReq 0 .mixedBoundary) 2601 = 7766653594093338 := _root_.ZVol.value_ofFast _ 179643 2601 7766653594093338 (by decide +kernel)
-private theorem v_0_mix_1 : value (helperReq 0 .mixedBoundary) 2602 = 7808159642892196 := _root_.ZVol.value_ofFast _ 179643 2602 7808159642892196 (by decide +kernel)
-private theorem v_0_jet_0 : value (helperReq 0 .jetBoundary) 2601 = 2487129274879572 := _root_.ZVol.value_ofFast _ 179643 2601 2487129274879572 (by decide +kernel)
-private theorem v_0_jet_1 : value (helperReq 0 .jetBoundary) 2602 = 2526605518096264 := _root_.ZVol.value_ofFast _ 179643 2602 2526605518096264 (by decide +kernel)
-private theorem v_1_two_0 : value (helperReq 1 .twoSlopes) 2601 = 247540910578137 := _root_.ZVol.value_ofFast _ 179643 2601 247540910578137 (by decide +kernel)
-private theorem v_1_two_1 : value (helperReq 1 .twoSlopes) 2602 = 338462908802749 := _root_.ZVol.value_ofFast _ 179643 2602 338462908802749 (by decide +kernel)
-private theorem v_1_seed_0 : value (helperReq 1 .seedBoundary) 2601 = 16159598694899955 := _root_.ZVol.value_ofFast _ 179643 2601 16159598694899955 (by decide +kernel)
-private theorem v_1_seed_1 : value (helperReq 1 .seedBoundary) 2602 = 16256638362399585 := _root_.ZVol.value_ofFast _ 179643 2602 16256638362399585 (by decide +kernel)
-private theorem v_1_mix_0 : value (helperReq 1 .mixedBoundary) 2601 = 18112566514825665 := _root_.ZVol.value_ofFast _ 179643 2601 18112566514825665 (by decide +kernel)
-private theorem v_1_mix_1 : value (helperReq 1 .mixedBoundary) 2602 = 18210357035005005 := _root_.ZVol.value_ofFast _ 179643 2602 18210357035005005 (by decide +kernel)
-private theorem v_1_jet_0 : value (helperReq 1 .jetBoundary) 2601 = 6474730399317909 := _root_.ZVol.value_ofFast _ 179643 2601 6474730399317909 (by decide +kernel)
-private theorem v_1_jet_1 : value (helperReq 1 .jetBoundary) 2602 = 6568046549595093 := _root_.ZVol.value_ofFast _ 179643 2602 6568046549595093 (by decide +kernel)
-private theorem v_2_two_0 : value (helperReq 2 .twoSlopes) 2601 = 812867794327998 := _root_.ZVol.value_ofFast _ 179643 2601 812867794327998 (by decide +kernel)
-private theorem v_2_two_1 : value (helperReq 2 .twoSlopes) 2602 = 1178597166508696 := _root_.ZVol.value_ofFast _ 179643 2602 1178597166508696 (by decide +kernel)
-private theorem v_2_seed_0 : value (helperReq 2 .seedBoundary) 2601 = 63438900064445934 := _root_.ZVol.value_ofFast _ 179643 2601 63438900064445934 (by decide +kernel)
-private theorem v_2_seed_1 : value (helperReq 2 .seedBoundary) 2602 = 63828707111470968 := _root_.ZVol.value_ofFast _ 179643 2602 63828707111470968 (by decide +kernel)
-private theorem v_2_mix_0 : value (helperReq 2 .mixedBoundary) 2601 = 71609614627261608 := _root_.ZVol.value_ofFast _ 179643 2601 71609614627261608 (by decide +kernel)
-private theorem v_2_mix_1 : value (helperReq 2 .mixedBoundary) 2602 = 72002563048589916 := _root_.ZVol.value_ofFast _ 179643 2602 72002563048589916 (by decide +kernel)
-private theorem v_2_jet_0 : value (helperReq 2 .jetBoundary) 2601 = 25200127303728552 := _root_.ZVol.value_ofFast _ 179643 2601 25200127303728552 (by decide +kernel)
-private theorem v_2_jet_1 : value (helperReq 2 .jetBoundary) 2602 = 25575232784909404 := _root_.ZVol.value_ofFast _ 179643 2602 25575232784909404 (by decide +kernel)
-private theorem v_3_two_0 : value (helperReq 3 .twoSlopes) 2601 = 12831631801028256 := _root_.ZVol.value_ofFast _ 179643 2601 12831631801028256 (by decide +kernel)
-private theorem v_3_two_1 : value (helperReq 3 .twoSlopes) 2602 = 21157855677866672 := _root_.ZVol.value_ofFast _ 179643 2602 21157855677866672 (by decide +kernel)
-private theorem v_3_seed_0 : value (helperReq 3 .seedBoundary) 2601 = 1431506782431415866 := _root_.ZVol.value_ofFast _ 179643 2601 1431506782431415866 (by decide +kernel)
-private theorem v_3_seed_1 : value (helperReq 3 .seedBoundary) 2602 = 1440378440814455892 := _root_.ZVol.value_ofFast _ 179643 2602 1440378440814455892 (by decide +kernel)
-private theorem v_3_mix_0 : value (helperReq 3 .mixedBoundary) 2601 = 1631912923828372314 := _root_.ZVol.value_ofFast _ 179643 2601 1631912923828372314 (by decide +kernel)
-private theorem v_3_mix_1 : value (helperReq 3 .mixedBoundary) 2602 = 1640861631862083988 := _root_.ZVol.value_ofFast _ 179643 2602 1640861631862083988 (by decide +kernel)
-private theorem v_3_jet_0 : value (helperReq 3 .jetBoundary) 2601 = 616981304513095050 := _root_.ZVol.value_ofFast _ 179643 2601 616981304513095050 (by decide +kernel)
-private theorem v_3_jet_1 : value (helperReq 3 .jetBoundary) 2602 = 625539804311775860 := _root_.ZVol.value_ofFast _ 179643 2602 625539804311775860 (by decide +kernel)
-private theorem v_4_two_0 : value (helperReq 4 .twoSlopes) 2601 = 671132903125327484 := _root_.ZVol.value_ofFast _ 179643 2601 671132903125327484 (by decide +kernel)
-private theorem v_4_two_1 : value (helperReq 4 .twoSlopes) 2602 = 1237377398922343001 := _root_.ZVol.value_ofFast _ 179643 2602 1237377398922343001 (by decide +kernel)
-private theorem v_4_seed_0 : value (helperReq 4 .seedBoundary) 2601 = 92058866265334729833 := _root_.ZVol.value_ofFast _ 179643 2601 92058866265334729833 (by decide +kernel)
-private theorem v_4_seed_1 : value (helperReq 4 .seedBoundary) 2602 = 92660633590870537442 := _root_.ZVol.value_ofFast _ 179643 2602 92660633590870537442 (by decide +kernel)
-private theorem v_4_mix_0 : value (helperReq 4 .mixedBoundary) 2601 = 105881692326353285178 := _root_.ZVol.value_ofFast _ 179643 2601 105881692326353285178 (by decide +kernel)
-private theorem v_4_mix_1 : value (helperReq 4 .mixedBoundary) 2602 = 106489483815254421884 := _root_.ZVol.value_ofFast _ 179643 2602 106489483815254421884 (by decide +kernel)
-private theorem v_4_jet_0 : value (helperReq 4 .jetBoundary) 2601 = 35813896760352896814 := _root_.ZVol.value_ofFast _ 179643 2601 35813896760352896814 (by decide +kernel)
-private theorem v_4_jet_1 : value (helperReq 4 .jetBoundary) 2602 = 36394749458186751556 := _root_.ZVol.value_ofFast _ 179643 2602 36394749458186751556 (by decide +kernel)
+private theorem v_0_two_0 : value (helperReq 0 .twoSlopes) 2663 = 317433387511604 := _root_.ZVol.value_ofFast _ 179613 2663 317433387511604 (by decide +kernel)
+private theorem v_0_two_1 : value (helperReq 0 .twoSlopes) 2664 = 355998556597152 := _root_.ZVol.value_ofFast _ 179613 2664 355998556597152 (by decide +kernel)
+private theorem v_0_seed_0 : value (helperReq 0 .seedBoundary) 2663 = 7356086631540332 := _root_.ZVol.value_ofFast _ 179613 2663 7356086631540332 (by decide +kernel)
+private theorem v_0_seed_1 : value (helperReq 0 .seedBoundary) 2664 = 7397294929895136 := _root_.ZVol.value_ofFast _ 179613 2664 7397294929895136 (by decide +kernel)
+private theorem v_0_mix_0 : value (helperReq 0 .mixedBoundary) 2663 = 8148996064056134 := _root_.ZVol.value_ofFast _ 179613 2663 8148996064056134 (by decide +kernel)
+private theorem v_0_mix_1 : value (helperReq 0 .mixedBoundary) 2664 = 8190502112854992 := _root_.ZVol.value_ofFast _ 179613 2664 8190502112854992 (by decide +kernel)
+private theorem v_0_jet_0 : value (helperReq 0 .jetBoundary) 2663 = 2743623798748076 := _root_.ZVol.value_ofFast _ 179613 2663 2743623798748076 (by decide +kernel)
+private theorem v_0_jet_1 : value (helperReq 0 .jetBoundary) 2664 = 2783100041964768 := _root_.ZVol.value_ofFast _ 179613 2664 2783100041964768 (by decide +kernel)
+private theorem v_1_two_0 : value (helperReq 1 .twoSlopes) 2663 = 623849011232831 := _root_.ZVol.value_ofFast _ 179613 2663 623849011232831 (by decide +kernel)
+private theorem v_1_two_1 : value (helperReq 1 .twoSlopes) 2664 = 714771009457443 := _root_.ZVol.value_ofFast _ 179613 2664 714771009457443 (by decide +kernel)
+private theorem v_1_seed_0 : value (helperReq 1 .seedBoundary) 2663 = 16915202290605765 := _root_.ZVol.value_ofFast _ 179613 2663 16915202290605765 (by decide +kernel)
+private theorem v_1_seed_1 : value (helperReq 1 .seedBoundary) 2664 = 17012241958105395 := _root_.ZVol.value_ofFast _ 179613 2664 17012241958105395 (by decide +kernel)
+private theorem v_1_mix_0 : value (helperReq 1 .mixedBoundary) 2663 = 18914722976673495 := _root_.ZVol.value_ofFast _ 179613 2663 18914722976673495 (by decide +kernel)
+private theorem v_1_mix_1 : value (helperReq 1 .mixedBoundary) 2664 = 19012513496852835 := _root_.ZVol.value_ofFast _ 179613 2664 19012513496852835 (by decide +kernel)
+private theorem v_1_jet_0 : value (helperReq 1 .jetBoundary) 2663 = 6999475927232067 := _root_.ZVol.value_ofFast _ 179613 2663 6999475927232067 (by decide +kernel)
+private theorem v_1_jet_1 : value (helperReq 1 .jetBoundary) 2664 = 7092792077509251 := _root_.ZVol.value_ofFast _ 179613 2664 7092792077509251 (by decide +kernel)
+private theorem v_2_two_0 : value (helperReq 2 .twoSlopes) 2663 = 1797479933626274 := _root_.ZVol.value_ofFast _ 179613 2663 1797479933626274 (by decide +kernel)
+private theorem v_2_two_1 : value (helperReq 2 .twoSlopes) 2664 = 2163209305806972 := _root_.ZVol.value_ofFast _ 179613 2664 2163209305806972 (by decide +kernel)
+private theorem v_2_seed_0 : value (helperReq 2 .seedBoundary) 2663 = 65916328044093042 := _root_.ZVol.value_ofFast _ 179613 2663 65916328044093042 (by decide +kernel)
+private theorem v_2_seed_1 : value (helperReq 2 .seedBoundary) 2664 = 66306135091118076 := _root_.ZVol.value_ofFast _ 179613 2664 66306135091118076 (by decide +kernel)
+private theorem v_2_mix_0 : value (helperReq 2 .mixedBoundary) 2663 = 74281807813711704 := _root_.ZVol.value_ofFast _ 179613 2663 74281807813711704 (by decide +kernel)
+private theorem v_2_mix_1 : value (helperReq 2 .mixedBoundary) 2664 = 74674756235040012 := _root_.ZVol.value_ofFast _ 179613 2664 74674756235040012 (by decide +kernel)
+private theorem v_2_jet_0 : value (helperReq 2 .jetBoundary) 2663 = 26766058201036376 := _root_.ZVol.value_ofFast _ 179613 2663 26766058201036376 (by decide +kernel)
+private theorem v_2_jet_1 : value (helperReq 2 .jetBoundary) 2664 = 27141163682217228 := _root_.ZVol.value_ofFast _ 179613 2664 27141163682217228 (by decide +kernel)
+private theorem v_3_two_0 : value (helperReq 3 .twoSlopes) 2663 = 16622228034621748 := _root_.ZVol.value_ofFast _ 179613 2663 16622228034621748 (by decide +kernel)
+private theorem v_3_two_1 : value (helperReq 3 .twoSlopes) 2664 = 24948451911460164 := _root_.ZVol.value_ofFast _ 179613 2664 24948451911460164 (by decide +kernel)
+private theorem v_3_seed_0 : value (helperReq 3 .seedBoundary) 2663 = 1469114318049509178 := _root_.ZVol.value_ofFast _ 179613 2663 1469114318049509178 (by decide +kernel)
+private theorem v_3_seed_1 : value (helperReq 3 .seedBoundary) 2664 = 1477985976432549204 := _root_.ZVol.value_ofFast _ 179613 2664 1477985976432549204 (by decide +kernel)
+private theorem v_3_mix_0 : value (helperReq 3 .mixedBoundary) 2663 = 1674297537788107802 := _root_.ZVol.value_ofFast _ 179613 2663 1674297537788107802 (by decide +kernel)
+private theorem v_3_mix_1 : value (helperReq 3 .mixedBoundary) 2664 = 1683246245821819476 := _root_.ZVol.value_ofFast _ 179613 2664 1683246245821819476 (by decide +kernel)
+private theorem v_3_jet_0 : value (helperReq 3 .jetBoundary) 2663 = 635173007900916970 := _root_.ZVol.value_ofFast _ 179613 2663 635173007900916970 (by decide +kernel)
+private theorem v_3_jet_1 : value (helperReq 3 .jetBoundary) 2664 = 643731507699597780 := _root_.ZVol.value_ofFast _ 179613 2664 643731507699597780 (by decide +kernel)
+private theorem v_4_two_0 : value (helperReq 4 .twoSlopes) 2663 = 237264319699055411 := _root_.ZVol.value_ofFast _ 179613 2663 237264319699055411 (by decide +kernel)
+private theorem v_4_two_1 : value (helperReq 4 .twoSlopes) 2664 = 803679001715679857 := _root_.ZVol.value_ofFast _ 179613 2664 803679001715679857 (by decide +kernel)
+private theorem v_4_seed_0 : value (helperReq 4 .seedBoundary) 2663 = 93816517089874669650 := _root_.ZVol.value_ofFast _ 179613 2663 93816517089874669650 (by decide +kernel)
+private theorem v_4_seed_1 : value (helperReq 4 .seedBoundary) 2664 = 94418399812550105970 := _root_.ZVol.value_ofFast _ 179613 2664 94418399812550105970 (by decide +kernel)
+private theorem v_4_mix_0 : value (helperReq 4 .mixedBoundary) 2663 = 107992092930571499950 := _root_.ZVol.value_ofFast _ 179613 2663 107992092930571499950 (by decide +kernel)
+private theorem v_4_mix_1 : value (helperReq 4 .mixedBoundary) 2664 = 108599884419472636656 := _root_.ZVol.value_ofFast _ 179613 2664 108599884419472636656 (by decide +kernel)
+private theorem v_4_jet_0 : value (helperReq 4 .jetBoundary) 2663 = 36254092318399629818 := _root_.ZVol.value_ofFast _ 179613 2663 36254092318399629818 (by decide +kernel)
+private theorem v_4_jet_1 : value (helperReq 4 .jetBoundary) 2664 = 36834945016233484560 := _root_.ZVol.value_ofFast _ 179613 2664 36834945016233484560 (by decide +kernel)
 
-private theorem pos_mono_of {r : Request} {a b : ℤ} (h1 : value r 2601 = a) (h2 : value r 2602 = b)
-    (ha : 0 < a) (hab : a ≤ b) : 0 < value r 2601 ∧ value r 2601 ≤ value r 2602 := by
+private theorem pos_mono_of {r : Request} {a b : ℤ} (h1 : value r 2663 = a) (h2 : value r 2664 = b)
+    (ha : 0 < a) (hab : a ≤ b) : 0 < value r 2663 ∧ value r 2663 ≤ value r 2664 := by
   rw [h1, h2]; exact ⟨ha, hab⟩
 
 private theorem vals_ok (k : Fin 5) (t : HelperTest) :
-    0 < value (helperReq k t) 2601 ∧
-    value (helperReq k t) 2601 ≤ value (helperReq k t) 2602 := by
+    0 < value (helperReq k t) 2663 ∧
+    value (helperReq k t) 2663 ≤ value (helperReq k t) 2664 := by
   fin_cases k <;> cases t
   · exact pos_mono_of v_0_two_0 v_0_two_1 (by decide) (by decide)
   · exact pos_mono_of v_0_seed_0 v_0_seed_1 (by decide) (by decide)
@@ -173,33 +173,33 @@ private theorem vals_ok (k : Fin 5) (t : HelperTest) :
   · exact pos_mono_of v_4_mix_0 v_4_mix_1 (by decide) (by decide)
   · exact pos_mono_of v_4_jet_0 v_4_jet_1 (by decide) (by decide)
 
-theorem helper_surplus (k : Fin 5) (t : HelperTest) {h : ℕ} (lo : 2601 ≤ h) (hi : h ≤ 33929) :
+theorem helper_surplus (k : Fin 5) (t : HelperTest) {h : ℕ} (lo : 2663 ≤ h) (hi : h ≤ 33989) :
     debit h (bankAt k (testCap k t)) <
-      gain (bankAt k (testCap k t)).shape 179643 h (helperReserve k) t.slope t.excess t.seed := by
+      gain (bankAt k (testCap k t)).shape 179613 h (helperReserve k) t.slope t.excess t.seed := by
   have hv := vals_ok k t
-  rw [req_val_eq k t 2601 (by decide), req_val_eq k t 2602 (by decide)] at hv
-  exact surplus_positive _ _ 2601 _ _ _ _ _ lo (by
+  rw [req_val_eq k t 2663 (by decide), req_val_eq k t 2664 (by decide)] at hv
+  exact surplus_positive _ _ 2663 _ _ _ _ _ lo (by
     have hJ : (bankAt k (testCap k t)).shape.J ≤ 645 := by fin_cases k <;> cases t <;> decide
     omega) hv.1 hv.2
 
-theorem helper_test_width (k : Fin 5) (t : HelperTest) {h : ℕ} (lo : 2601 ≤ h) (hi : h ≤ 33929) :
-    WidthGuard (bankAt k (testCap k t)) 179643 h (helperReserve k) := by
-  have w0 : WidthGuard (bankAt k (testCap k t)) 179643 2601 (helperReserve k) := by
+theorem helper_test_width (k : Fin 5) (t : HelperTest) {h : ℕ} (lo : 2663 ≤ h) (hi : h ≤ 33989) :
+    WidthGuard (bankAt k (testCap k t)) 179613 h (helperReserve k) := by
+  have w0 : WidthGuard (bankAt k (testCap k t)) 179613 2663 (helperReserve k) := by
     fin_cases k <;> cases t <;> unfold WidthGuard <;> decide +kernel
   have rfit : 2 * helperReserve k ≤ (bankAt k (testCap k t)).shape.B := by
     fin_cases k <;> cases t <;> decide
-  exact width_at_height _ _ 2601 h _ lo (by omega) rfit w0
+  exact width_at_height _ _ 2663 h _ lo (by omega) rfit w0
 
-theorem helper_width (k : Fin 5) {h : ℕ} (lo : 2601 ≤ h) (hi : h ≤ 33929) :
-    WidthGuard (helperBank k) 179643 h (helperReserve k) := by
-  have w0 : WidthGuard (helperBank k) 179643 2601 (helperReserve k) := by
+theorem helper_width (k : Fin 5) {h : ℕ} (lo : 2663 ≤ h) (hi : h ≤ 33989) :
+    WidthGuard (helperBank k) 179613 h (helperReserve k) := by
+  have w0 : WidthGuard (helperBank k) 179613 2663 (helperReserve k) := by
     fin_cases k <;> unfold WidthGuard <;> decide +kernel
   have rfit : 2 * helperReserve k ≤ (helperBank k).shape.B := by fin_cases k <;> decide
-  exact width_at_height _ _ 2601 h _ lo (by omega) rfit w0
+  exact width_at_height _ _ 2663 h _ lo (by omega) rfit w0
 
-theorem helper_cutoff_fit (k : Fin 5) {h : ℕ} (lo : 2601 ≤ h) (hi : h ≤ 33929) :
-    helperCutoff k h + 2 * h * helperReserve k < (helperBank k).shape.m * 179643 :=
-  FreeSource.buffered_fit (helperBank k) 179643 h (helperReserve k) (helper_width k lo hi)
+theorem helper_cutoff_fit (k : Fin 5) {h : ℕ} (lo : 2663 ≤ h) (hi : h ≤ 33989) :
+    helperCutoff k h + 2 * h * helperReserve k < (helperBank k).shape.m * 179613 :=
+  FreeSource.buffered_fit (helperBank k) 179613 h (helperReserve k) (helper_width k lo hi)
 
 end Computable
 
@@ -213,11 +213,11 @@ open _root_.Lower6960 _root_.Research6969 Research6966
 open Lower6960.HelperSource (crt_avoiding_row crt_supply nonzero_of_supply cutoffCount)
 
 theorem helper_avoids (k : Fin 5) {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 2601 ≤ h) (hi : h ≤ 33929) (t : HelperTest) {G : Jet} (irr : Irreducible G)
+    (lo : 2663 ≤ h) (hi : h ≤ 33989) (t : HelperTest) {G : Jet} (irr : Irreducible G)
     (seeded : UsesSeed G) (slope : t.slope ≤ G.natDegree) (seed : t.seed ≤ seedDegree G)
     (excess : G.natDegree + t.excess ≤ jetDegree G) :
     ∃ Q ∈ evaluated Crt word (helperBank k).shape (helperCutoff k h), ¬ G ∣ Q := by
-  obtain ⟨Q, inside, avoids⟩ := crt_avoiding_row Crt word (bankAt k (testCap k t)) 179643
+  obtain ⟨Q, inside, avoids⟩ := crt_avoiding_row Crt word (bankAt k (testCap k t)) 179613
     (helperReserve k) t.slope t.excess t.seed (by omega) (by omega) (by cases t <;> decide)
     (bankAt_ok k (testCap k t)).nodes (bankAt_ok k (testCap k t)).moment.1
     (bankAt_ok k (testCap k t)).moment.2 (by fin_cases k <;> cases t <;> decide)
@@ -229,9 +229,9 @@ theorem helper_avoids (k : Fin 5) {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (
     (by fin_cases k <;> cases t <;> rfl) inside, avoids⟩
 
 theorem helper_nonzero (k : Fin 5) {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 2601 ≤ h) (hi : h ≤ 33929) :
+    (lo : 2663 ≤ h) (hi : h ≤ 33989) :
     ∃ P ∈ evaluated Crt word (helperBank k).shape (helperCutoff k h), P ≠ 0 := by
-  have sup := crt_supply Crt word (helperBank k) 179643 (helperReserve k) 2 0 1
+  have sup := crt_supply Crt word (helperBank k) 179613 (helperReserve k) 2 0 1
     (by omega) (by omega) (by decide) (helper_bank_ok k).nodes (helper_bank_ok k).moment.1
     (helper_bank_ok k).moment.2 (helper_width k lo hi)
     (by
@@ -247,7 +247,7 @@ private theorem shape_lower_bound {G : Jet} (nz : G ≠ 0) : G.natDegree ≤ jet
   omega
 
 theorem helper_common_caps (k : Fin 5) {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 2601 ≤ h) (hi : h ≤ 33929) {G : Jet} (irr : Irreducible G)
+    (lo : 2663 ≤ h) (hi : h ≤ 33989) {G : Jet} (irr : Irreducible G)
     (seeded : UsesSeed G) (slope : 0 < G.natDegree)
     (common : ∀ Q ∈ evaluated Crt word (helperBank k).shape (helperCutoff k h), G ∣ Q) :
     G.natDegree = 1 ∧ 1 ≤ jetDegree G ∧ jetDegree G ≤ 7 ∧
@@ -274,12 +274,12 @@ theorem helper_common_caps (k : Fin 5) {h : ℕ} {D : PoleData h} (Crt : CRTLift
       (by change 57 ≤ seedDegree G; omega) (by simpa [HelperTest.excess] using jb)
 
 theorem helper_not_two (k : Fin 5) {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 2601 ≤ h) (hi : h ≤ 33929) {G H : Jet} (g : Irreducible G) (i : Irreducible H)
+    (lo : 2663 ≤ h) (hi : h ≤ 33989) {G H : Jet} (g : Irreducible G) (i : Irreducible H)
     (cop : IsRelPrime G H) (gs : 0 < G.natDegree) (hs : 0 < H.natDegree)
     (gu : UsesSeed G) (hu : UsesSeed H)
     (allG : ∀ Q ∈ evaluated Crt word (helperBank k).shape (helperCutoff k h), G ∣ Q)
     (allH : ∀ Q ∈ evaluated Crt word (helperBank k).shape (helperCutoff k h), H ∣ Q) : False := by
-  have supply := crt_supply Crt word (helperBank k) 179643 (helperReserve k) 2 0 1
+  have supply := crt_supply Crt word (helperBank k) 179613 (helperReserve k) 2 0 1
     (by omega) (by omega) (by decide) (helper_bank_ok k).nodes (helper_bank_ok k).moment.1
     (helper_bank_ok k).moment.2 (helper_width k lo hi)
     (by
@@ -292,7 +292,7 @@ theorem helper_not_two (k : Fin 5) {h : ℕ} {D : PoleData h} (Crt : CRTLift D) 
     · exact (evaluated_shape Crt word hP j i zero).2.2
   have hUsmall : (helperBank k).shape.U < K1.p := by fin_cases k <;> decide
   exact HelperPrefix.not_two_common (helperBank k).shape h
-    (cutoffCount (helperBank k).shape 179643 h (helperReserve k))
+    (cutoffCount (helperBank k).shape 179613 h (helperReserve k))
     (by omega) (evaluated Crt word (helperBank k).shape) G H P g i cop gs hs gu hu np hP
     hUsmall hpc (fun _ _ _ hR => evaluated_shape Crt word hR)
     (fun W _ R hR hnR => P0_10_1.leading_bound (by omega) (by omega) Crt word (helperBank k).shape W R hR hnR)

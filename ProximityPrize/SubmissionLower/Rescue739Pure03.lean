@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionLower.Rescue739Pure00
+import ProximityPrize.SubmissionLower.Fast017
 
 set_option autoImplicit false
 set_option Elab.async false

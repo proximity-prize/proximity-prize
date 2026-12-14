@@ -240,15 +240,6 @@ theorem largest_checked : Checked largestBank 103 1 1 := by
     (by decide) (by decide) (by unfold WidthGuard; decide +kernel)
     (by decide) (by decide) largest_checked_2359_0 largest_checked_2359_1 largest_checked_2360_0 largest_checked_2360_1 (by decide +kernel) (by decide +kernel)
 
-/-- The last stage of the high-jet rectangle, with no numerical premises. -/
-theorem largest_avoids {h : ℕ} {D : K1_14_1.PoleData h} (Crt : K1_14_1.CRTLift D)
-    (word : K1.I → K1_14.L) (lo : 2359≤h) (hi : h≤33579) {G : K1_14.Jet}
-    (irr : Irreducible G) (seeded : K1_14_2.UsesSeed G)
-    (slope : 1≤G.natDegree) (seed : 1≤K1_14_2_2_2_1.seedDegree G)
-    (excess : G.natDegree+1≤K1_14_2_2_2_1.jetDegree G) :
-    ∃ Q ∈ K1_14_1.evaluated Crt word largestBank.shape (buffered largestBank h 103), ¬ G∣Q :=
-  largest_checked.avoids Crt word lo hi irr seeded slope seed excess
-
 end Lower6960.RescueSource
 
 end Merged_R6960RescueSourceLargest

@@ -60,7 +60,6 @@ theorem degree_budget {ι : Type*} (sites : Finset ι) (w : ι → ℕ)
 
 end R6970LayerMass
 
-#print axioms R6970LayerMass.degree_budget
 
 end ZMerged_R6970LayerMass
 
@@ -216,9 +215,6 @@ theorem with_seed (f : ℕ → ℕ → ℕ → ℕ) :
 
 end R6970FatMoments2297
 
-#print axioms R6970FatMoments2297.total_room
-#print axioms R6970FatMoments2297.index_room
-#print axioms R6970FatMoments2297.seed_room
 
 end Merged_R6970FatMoments2297
 
@@ -237,29 +233,6 @@ open K1_13_7_1 (weight_const_mul_le top_le_index)
 open K1_13_7_2_2 (stride topLinear denominator numerator hasseNumerator raw raw_bound sep_pow_bound)
 open K1_13_1 (indexDegree_eq)
 local notation "W" => MvPolynomial.weightedTotalDegree
-
-/-- The weighted recurrence for the concrete numerator, at any positive Taylor length. -/
-private theorem numerator_degree {n : ℕ} (w : Fin 4 → ℕ) (Δ : ℕ)
-    (shift : ∀ i : Fin 3, w i.succ ≤ w i.castSucc + Δ)
-    {g : Row 4} {B : ℕ} (room : w 3 ≤ B) (bound : W w g ≤ B) (i : Fin n) :
-    W w (numerator g i) ≤ w 0 + n * (stride (topLinear g) * (B - w 3) + Δ) := by
-  classical
-  apply mem_restrictWeightedDegree_iff_weightedTotalDegree_le.mp
-  apply Submodule.sum_mem
-  intro j _
-  apply mem_restrictWeightedDegree_iff_weightedTotalDegree_le.mpr
-  apply (weight_const_mul_le _ _ _).trans
-  unfold hasseNumerator
-  apply (weight_const_mul_le _ _ _).trans
-  apply (weightedTotalDegree_mul_le _ _ _).trans
-  let k := stride (topLinear g)
-  calc
-    _ ≤ k * (n-j.val) * (B-w 3) + (w 0 + j.val * (k * (B-w 3) + Δ)) :=
-      Nat.add_le_add (sep_pow_bound g w _ bound) (raw_bound _ w Δ shift room bound _)
-    _ = w 0 + (n-j.val+j.val) * (k * (B-w 3)) + j.val * Δ := by ring
-    _ ≤ _ := by
-      rw [Nat.sub_add_cancel j.isLt.le, Nat.mul_add, ← Nat.add_assoc]
-      exact Nat.add_le_add_left (Nat.mul_le_mul_right Δ j.isLt.le) _
 
 private abbrev L : ℕ := 133379
 def box : Shape := ⟨11*L,11*L,3*L⟩
@@ -287,22 +260,6 @@ private theorem support {g Q : Row 4} (shape_g : shape g = ⟨3,8,2⟩)
   · simpa only [weightedTotalDegree_one] using total.trans (by decide : (1:Fin 4→ℕ) 0 + L*(2*(3-(1:Fin 4→ℕ) 3)+0) ≤ box.b)
   · rw [indexDegree_eq]; exact idx.trans (by decide)
   · simpa only [w, weightedTotalDegree_piSingle] using top.trans (by decide : w 0 + L*(2*(2-w 3)+1) ≤ box.t)
-
-/-- These are the denominator, every numerator, and the test of the actual recovery chart. -/
-theorem recovery_support (g : Row 4) (h : shape g = ⟨3,8,2⟩) :
-    InBox (shape (denominator g 133379)) box ∧
-    (∀ i : Fin 133379, InBox (shape (numerator g i)) box) ∧
-    InBox (shape (raw (topLinear g) g 133379)) box := by
-  refine ⟨support h ?_, fun i => support h ?_, support h ?_⟩
-  · intro w Δ B _ _ hb
-    apply (sep_pow_bound g w (stride (topLinear g)*L) hb).trans
-    rw [Nat.mul_comm (stride (topLinear g)) L, Nat.mul_assoc]
-    exact Nat.le_add_left_of_le (Nat.mul_le_mul_left L (Nat.le_add_right _ _))
-  · intro w Δ B shift room bound
-    exact numerator_degree w Δ shift room bound i
-  · intro w Δ B shift room bound
-    exact raw_bound _ w Δ shift room bound _
-
 
 open K1_13_7_2 (evalTrajectory)
 
@@ -346,44 +303,11 @@ open K1_13_7_2_2 (stride topLinear denominator numerator hasseNumerator raw raw_
 open K1_13_1 (indexDegree_eq)
 local notation "W" => MvPolynomial.weightedTotalDegree
 
-private theorem numerator_degree {n : ℕ} (w : Fin 4 → ℕ) (Δ : ℕ)
-    (shift : ∀ i : Fin 3, w i.succ ≤ w i.castSucc + Δ)
-    {g : Row 4} {B : ℕ} (room : w 3 ≤ B) (bound : W w g ≤ B) (i : Fin n) :
-    W w (numerator g i) ≤ w 0 + n * (stride (topLinear g) * (B - w 3) + Δ) := by
-  classical
-  apply mem_restrictWeightedDegree_iff_weightedTotalDegree_le.mp
-  apply Submodule.sum_mem
-  intro j _
-  apply mem_restrictWeightedDegree_iff_weightedTotalDegree_le.mpr
-  apply (weight_const_mul_le _ _ _).trans
-  unfold hasseNumerator
-  apply (weight_const_mul_le _ _ _).trans
-  apply (weightedTotalDegree_mul_le _ _ _).trans
-  let k := stride (topLinear g)
-  calc
-    _ ≤ k * (n-j.val) * (B-w 3) + (w 0 + j.val * (k * (B-w 3) + Δ)) :=
-      Nat.add_le_add (sep_pow_bound g w _ bound) (raw_bound _ w Δ shift room bound _)
-    _ = w 0 + (n-j.val+j.val) * (k * (B-w 3)) + j.val * Δ := by ring
-    _ ≤ _ := by
-      rw [Nat.sub_add_cancel j.isLt.le, Nat.mul_add, ← Nat.add_assoc]
-      exact Nat.add_le_add_left (Nat.mul_le_mul_right Δ j.isLt.le) _
-
 def indexBound (x : Shape) (L : ℕ) : ℕ := L * (2 * (x.j - 3) + 1)
 
 def box (x : Shape) (L : ℕ) : Shape :=
   let j := indexBound x L
   ⟨max (1 + L * (2 * (x.b - 1))) j, j, min (3 * L) (j / 3)⟩
-
-theorem box_chamber_pos (x : Shape) (L : ℕ) (hj : 6 ≤ x.j) (hL : 0 < L) :
-    K1_13_7_1.Chamber (box x L) ∧ 0 < (box x L).t := by
-  have hindex : 3 ≤ indexBound x L := by
-    unfold indexBound
-    have hs : 3 ≤ 2 * (x.j - 3) + 1 := by omega
-    exact (by omega : 3 ≤ L * 3).trans (Nat.mul_le_mul_left L hs)
-  unfold box
-  refine ⟨⟨le_max_right _ _, ?_⟩, ?_⟩
-  · exact (Nat.mul_le_mul_left 3 (min_le_right _ _)).trans (Nat.mul_div_le _ _)
-  · exact lt_min (by omega) (by omega)
 
 private theorem support {g Q : Row 4} {L : ℕ} (ht : (shape g).t = 2)
     (recurrence : ∀ (w : Fin 4 → ℕ) (Δ B : ℕ),
@@ -424,21 +348,6 @@ private theorem support {g Q : Row 4} {L : ℕ} (ht : (shape g).t = 2)
   have htidx : Q.degreeOf 3 ≤ indexBound (shape g) L / 3 :=
     (Nat.le_div_iff_mul_le (by decide)).mpr (by omega)
   exact ⟨hb.trans (le_max_left _ _), hj, le_min ht' htidx⟩
-
-/-- The quadratic recovery chart keeps the actual total degree of its input. -/
-theorem recovery_support (g : Row 4) {L : ℕ} (ht : (shape g).t = 2) :
-    InBox (shape (denominator g L)) (box (shape g) L) ∧
-    (∀ i : Fin L, InBox (shape (numerator g i)) (box (shape g) L)) ∧
-    InBox (shape (raw (topLinear g) g L)) (box (shape g) L) := by
-  refine ⟨support ht ?_, fun i => support ht ?_, support ht ?_⟩
-  · intro w Δ B _ _ hb
-    apply (sep_pow_bound g w (stride (topLinear g)*L) hb).trans
-    rw [Nat.mul_comm (stride (topLinear g)) L, Nat.mul_assoc]
-    exact Nat.le_add_left_of_le (Nat.mul_le_mul_left L (Nat.le_add_right _ _))
-  · intro w Δ B shift room bound
-    exact numerator_degree w Δ shift room bound i
-  · intro w Δ B shift room bound
-    exact raw_bound _ w Δ shift room bound _
 
 end
 end MiddleActualDegree6970
@@ -524,18 +433,6 @@ def fatPrice (x : Shape) : ℕ :=
 open K1_13 (Row shape)
 open K1_13_7_2_2 (topLinear denominator numerator raw)
 
-theorem quadratic_divisor_chart (g : Row 4) (h : (shape g).t = 2) :
-    InBox (shape (denominator g length)) (divisorChart (shape g)) ∧
-    (∀ i : Fin length, InBox (shape (numerator g i)) (divisorChart (shape g))) ∧
-    InBox (shape (raw (topLinear g) g length)) (divisorChart (shape g)) := by
-  simpa only [divisorChart, if_pos h] using MiddleActualDegree6970.recovery_support g (L := length) h
-
-theorem quadratic_chart_chamber (f : Row 4) (h : (shape f).t = 2) :
-    K1_13_7_1.Chamber (divisorChart (shape f)) ∧ 0 < (divisorChart (shape f)).t := by
-  have hj := (K1_13_1.index_bounds f).1
-  simpa only [divisorChart, if_pos h] using
-    MiddleActualDegree6970.box_chamber_pos (shape f) length (by omega) (Nat.succ_pos _)
-
 end Research6969.Low6969CubicTariff
 end Z6969Source2274
 
@@ -568,10 +465,6 @@ abbrev commonBox := Low6969Fat.commonBox
 abbrev resultantBox := Low6969Fat.resultantBox
 abbrev fatPrice := Low6969CubicTariff.fatPrice
 
-def linearChart (p : Shape) : Shape :=
-  let index := 3 + taylorLength * (p.j - 2)
-  ⟨max (1 + taylorLength * (p.b - 1)) index, index, min (taylorLength + 1) (index / 3)⟩
-
 theorem Messages.mono {w Γ s Δ} (h : Messages w Γ s) (hΔ : Δ ⊆ Γ) :
     Messages w Δ s :=
   ⟨h.distinct.mono hΔ, fun γ mem => h.degree γ (hΔ mem), fun γ mem => h.hits γ (hΔ mem)⟩
@@ -596,10 +489,7 @@ open K1_13 (atJet extend)
 
 abbrev LowerRow := LowProfile6969.LowerRow
 
-def lowerWidth (top : ℕ) : ℕ := 143 - top
 def lowerIndex (top : ℕ) : ℕ := 60 - 3 * top
-def lowerTop (top : ℕ) : ℕ := lowerIndex top / 2
-
 def lowerCap : ℕ → ℕ
   | 0 => 32366760449246328
   | 1 => 29327847625153443
@@ -3073,173 +2963,7 @@ noncomputable section
 open K1 K1_13 K1_13_4_5
 open K1_13_4 hiding firstOrder secondOrder firstCut secondCut mixedWeight Necessary MixedOrder PairOrders CommonPair
 open scoped Polynomial BigOperators
-private theorem mixedWeight_pos {a : SeedVar →₀ ℕ} (ha : a ≠ 0) : 0 < mixedWeight a := by
-  by_contra! h
-  change 6921 * a none + 48661 * a.some.degree ≤ 0 at h
-  have hn : a none = 0 := by omega
-  have hd : a.some.degree = 0 := by omega
-  have hs := (Finsupp.degree_eq_zero_iff _).mp hd
-  apply ha
-  ext i
-  cases i with
-  | none => simpa using hn
-  | some i => simpa using DFunLike.congr_fun hs i
-private theorem order_cancel_coeff (A B : GenericRow) (d : ℕ) (hA : A.coeff 0 ≠ 0)
-    (hAB : ∀ a, mixedWeight a < d → (A * B).coeff a = 0) :
-    ∀ a, mixedWeight a < d → B.coeff a = 0 := by
-  classical
-  suffices h : ∀ n a, mixedWeight a = n → n < d → B.coeff a = 0 by
-    exact fun a ha => h _ a rfl ha
-  intro n
-  induction n using Nat.strong_induction_on with
-  | ind n ih =>
-    intro a ha hd
-    have hab := hAB a (ha.symm ▸ hd)
-    rw [MvPolynomial.coeff_mul, Finset.sum_eq_single_of_mem (0, a) (by simp)] at hab
-    · exact (mul_eq_zero.mp hab).resolve_left hA
-    · intro b hb hbne
-      have hs := Finset.HasAntidiagonal.mem_antidiagonal.mp hb
-      have hb₁ : b.1 ≠ 0 := by
-        intro hz
-        apply hbne
-        exact Prod.ext hz (by simpa [hz] using hs)
-      have hw := mixedWeight_add b.1 b.2
-      rw [hs, ha] at hw
-      have hpos := mixedWeight_pos hb₁
-      rw [ih (mixedWeight b.2) (by omega) b.2 rfl (by omega), mul_zero]
-private theorem translated_const (F : GenericRow) (z : GenericX) (y : Fin 3 → GenericX) :
-    (translate (atPoint z y) F).coeff 0 = MvPolynomial.eval (atPoint z y) F := by
-  let e : GenericRow →+* GenericX := MvPolynomial.eval (fun _ => 0)
-  have he : e.comp (K1_13_4.translate (atPoint z y)) = MvPolynomial.eval (atPoint z y) := by
-    apply MvPolynomial.ringHom_ext
-    · intro x
-      simp [e, K1_13_4.translate]
-    · intro i
-      simp [e, K1_13_4.translate]
-  rw [← MvPolynomial.constantCoeff_eq, ← MvPolynomial.eval_zero']
-  exact DFunLike.congr_fun he F
-private theorem mixedOrder_cancel (A B : GenericRow) (z : GenericX) (y : Fin 3 → GenericX) (d : ℕ)
-    (hA : MvPolynomial.eval (atPoint z y) A ≠ 0) (h : MixedOrder (A * B) z y d) :
-    MixedOrder B z y d := by
-  intro a ha
-  by_contra! hlt
-  refine (MvPolynomial.mem_support_iff.mp ha) (order_cancel_coeff
-    (translate (atPoint z y) A) (translate (atPoint z y) B) d ?_ ?_ a hlt)
-  · rwa [translated_const]
-  · intro b hb
-    rw [← map_mul]
-    by_contra hne
-    exact (Nat.not_lt_of_ge (h b (MvPolynomial.mem_support_iff.mpr hne))) hb
 open P3_6_4 (moving_lower total_prod index_prod eval_prod_factor_ne_zero)
-theorem eliminate_common (Γ : Finset K) (z : K → Geom) (S : K → (Polynomial Geom))
-    (hzinj : Function.Injective z) {F G : GenericRow} (D : CommonPair F G)
-    (hOrders : ∀ γ ∈ Γ, PairOrders F G (inclConst (z γ)) (trajectory (S γ))) :
-      ∃ (book : Finset K) (Q : Lower), book.card ≤ 59600 ∧ Q ≠ 0 ∧
-        Q.totalDegree ≤ 682 ∧ lowerIndex Q ≤ 239 ∧
-        ∀ γ ∈ Γ, γ ∉ book → MvPolynomial.eval (trajectory (S γ)) Q = 0 ∨
-          PairOrders D.left D.right (inclConst (z γ)) (trajectory (S γ)) := by
-  classical
-  have fix_ne (f : GenericRow) (hf : f ∈ D.fixed) : f ≠ 0 :=
-    (D.fixed_kind f hf).1.ne_zero
-  have mov_ne (f : GenericRow) (hf : f ∈ D.moving) : f ≠ 0 :=
-    (D.moving_kind f hf).1.ne_zero
-  have mov_total : (∑ f ∈ D.moving, jetTotal f) ≤ 7 := by
-    simpa only [jetTotal, MvPolynomial.weightedTotalDegree_prod _ _ _ mov_ne]
-      using D.moving_total
-  have mov_index : (∑ f ∈ D.moving, jetIndex f) ≤ 2 := by
-    simpa only [jetIndex, MvPolynomial.weightedTotalDegree_prod _ _ _ mov_ne]
-      using D.moving_index
-  have mov_seed : (∑ f ∈ D.moving, seedDegree f) ≤ 45 := by
-    simpa only [seedDegree, MvPolynomial.degreeOf_prod_eq _ _ mov_ne] using D.moving_seed
-  have seed_le (f : GenericRow) (hf : f ∈ D.moving) : seedDegree f ≤ 45 :=
-    (Finset.single_le_sum (fun _ _ => Nat.zero_le _) hf).trans mov_seed
-  choose! q qn qt qi qe using
-    (fun f hf => fixed_lower f (fix_ne f hf) (D.fixed_kind f hf).2.2)
-  have exists_moving (f : GenericRow) (hf : f ∈ D.moving) :=
-    moving_lower f (D.moving_kind f hf).1 (D.moving_kind f hf).2.1
-      ((Finset.single_le_sum (fun _ _ => Nat.zero_le _) hf).trans (mov_total.trans (by decide)))
-      (D.moving_kind f hf).2.2.1 (D.moving_kind f hf).2.2.2
-  choose! r rn rt ri re using exists_moving
-  let P : Lower := ∏ f ∈ D.fixed, q f
-  let R : Lower := ∏ f ∈ D.moving, r f
-  have Pn : P ≠ 0 := Finset.prod_ne_zero_iff.mpr qn
-  have Rn : R ≠ 0 := Finset.prod_ne_zero_iff.mpr rn
-  have Pt : P.totalDegree ≤ 52 := by
-    change (∏ f ∈ D.fixed, q f).totalDegree ≤ 52
-    rw [total_prod _ _ qn]
-    calc
-      _ = ∑ f ∈ D.fixed, jetTotal f := Finset.sum_congr rfl qt
-      _ ≤ _ := by
-        simpa only [jetTotal, MvPolynomial.weightedTotalDegree_prod _ _ _ fix_ne]
-          using D.fixed_total
-  have Pi : lowerIndex P ≤ 14 := by
-    change lowerIndex (∏ f ∈ D.fixed, q f) ≤ 14
-    rw [index_prod _ _ qn]
-    calc
-      _ = ∑ f ∈ D.fixed, jetIndex f := Finset.sum_congr rfl qi
-      _ ≤ _ := by
-        simpa only [jetIndex, MvPolynomial.weightedTotalDegree_prod _ _ _ fix_ne]
-          using D.fixed_index
-  have Rt : R.totalDegree ≤ 2 * 45 * 7 := by
-    change (∏ f ∈ D.moving, r f).totalDegree ≤ 2 * 45 * 7
-    rw [total_prod _ _ rn]
-    calc
-      _ ≤ ∑ f ∈ D.moving, (2 * 45) * jetTotal f :=
-        Finset.sum_le_sum fun f hf => (rt f hf).trans
-          (Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ (seed_le f hf)))
-      _ ≤ _ := by rw [← Finset.mul_sum]; exact Nat.mul_le_mul_left _ mov_total
-  have Ri : lowerIndex R ≤ (2 * 2 + 1) * 45 := by
-    change lowerIndex (∏ f ∈ D.moving, r f) ≤ (2 * 2 + 1) * 45
-    rw [index_prod _ _ rn]
-    calc
-      _ ≤ ∑ f ∈ D.moving, ((2 * 45) * jetIndex f + seedDegree f) := by
-        apply Finset.sum_le_sum
-        intro f hf
-        refine (ri f hf).trans ?_
-        rw [Nat.add_mul, one_mul, Nat.mul_right_comm 2]
-        exact Nat.add_le_add_right
-          (Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ (seed_le f hf))) _
-      _ ≤ _ := by
-        rw [Finset.sum_add_distrib, ← Finset.mul_sum]
-        have hh := Nat.mul_le_mul_left (2 * 45) mov_index
-        omega
-  let book := seedBook Γ z D.pure
-  have hbook : book.card ≤ 59600 :=
-    (count_seed_roots Γ z hzinj D.pure D.pure_ne).trans D.pure_degree
-  refine ⟨book, P * R, hbook, mul_ne_zero Pn Rn, ?_, ?_, ?_⟩
-  · simp only [← MvPolynomial.weightedTotalDegree_one] at Pt Rt ⊢
-    rw [MvPolynomial.weightedTotalDegree_mul _ _ _ Pn Rn]
-    exact (Nat.add_le_add Pt Rt).trans (show 52 + 2 * 45 * 7 ≤ 682 by decide)
-  · simp only [lowerIndex_eq_weighted] at Pi Ri ⊢
-    rw [MvPolynomial.weightedTotalDegree_mul _ _ _ Pn Rn]
-    exact (Nat.add_le_add Pi Ri).trans (show 14 + (2 * 2 + 1) * 45 ≤ 239 by decide)
-  · intro γ hγ hnot
-    let a := inclConst (z γ)
-    let y := trajectory (S γ)
-    change MvPolynomial.eval y (P * R) = 0 ∨ PairOrders D.left D.right a y
-    by_cases hn : MvPolynomial.eval y (P * R) = 0
-    · exact Or.inl hn
-    rw [map_mul] at hn
-    have hfixed (f : GenericRow) (hf : f ∈ D.fixed) :
-        MvPolynomial.eval (atPoint a y) f ≠ 0 := by
-      rw [qe f hf]
-      exact eval_prod_factor_ne_zero (left_ne_zero_of_mul hn) hf
-    have hmoving (f : GenericRow) (hf : f ∈ D.moving) :
-        MvPolynomial.eval (atPoint a y) f ≠ 0 := by
-      intro h0
-      exact (eval_prod_factor_ne_zero (right_ne_zero_of_mul hn) hf) (re f hf _ _ h0)
-    have hp : D.pure.eval a ≠ 0 := fun he => hnot (mem_seedBook.mpr ⟨hγ, he⟩)
-    let A := pureSeed D.pure * (∏ f ∈ D.fixed, f ^ D.exponent f) *
-      (∏ f ∈ D.moving, f ^ D.exponent f)
-    have hA : MvPolynomial.eval (atPoint a y) A ≠ 0 := by
-      simp only [A, map_mul, map_prod, map_pow, pure_eval]
-      exact mul_ne_zero (mul_ne_zero hp (Finset.prod_ne_zero_iff.mpr
-        fun f hf => pow_ne_zero _ (hfixed f hf))) (Finset.prod_ne_zero_iff.mpr
-        fun f hf => pow_ne_zero _ (hmoving f hf))
-    refine Or.inr ⟨mixedOrder_cancel A D.left a y _ hA ?_,
-      mixedOrder_cancel A D.right a y _ hA ?_⟩
-    · simpa only [A, ← D.left_eq] using (hOrders γ hγ).1
-    · simpa only [A, ← D.right_eq] using (hOrders γ hγ).2
 end
 end Low6969Fat
 end
@@ -3251,130 +2975,6 @@ open scoped Polynomial BigOperators
 open P3_6_4 (resultant_taylor_formal)
 private def weight (d i : ℕ) : ℕ := d - 6921 * i
 private def power (w : ℕ) : ℕ := (48660 + w) / 48661
-private theorem coefficient_bound {k : Type*} [CommRing k]
-    (P : (Polynomial (Polynomial k))) (d e i j : ℕ) (hij : j ≤ i)
-    (hP : ∀ i l : ℕ, 6921 * i + 48661 * l < d → (P.coeff i).coeff l = 0) :
-    (Polynomial.X : (Polynomial k)) ^ power (weight (d + e) i - weight e j) ∣ P.coeff (i - j) := by
-  have hweight : weight (d + e) i ≤ weight e j + weight d (i - j) := by
-    unfold weight
-    omega
-  apply X_pow_dvd_iff.mpr
-  intro l hl
-  apply hP
-  unfold power at hl
-  have hsmall : 48661 * l < weight (d + e) i - weight e j := by omega
-  unfold weight at hweight hsmall
-  omega
-private def columnWeight {m n : ℕ} (j : Fin (m + n)) : ℕ :=
-  j.addCases (fun j : Fin m => weight firstOrder j) (fun j : Fin n => weight secondOrder j)
-private theorem sylvester_entry {k : Type*} [CommRing k]
-    (F G : (Polynomial (Polynomial k))) (m n : ℕ)
-    (hF : ∀ i l : ℕ, 6921 * i + 48661 * l < firstOrder → (F.coeff i).coeff l = 0)
-    (hG : ∀ i l : ℕ, 6921 * i + 48661 * l < secondOrder → (G.coeff i).coeff l = 0)
-    (i j : Fin (m + n)) :
-    (Polynomial.X : (Polynomial k)) ^ power (weight (firstOrder + secondOrder) i - columnWeight j) ∣
-      sylvester F G m n i j := by
-  induction j using Fin.addCases with
-  | left j =>
-    simp only [sylvester, Matrix.of_apply, Fin.addCases_left, columnWeight, Set.mem_Icc]
-    split_ifs with h
-    · simpa only [add_comm secondOrder firstOrder] using
-        coefficient_bound G secondOrder firstOrder i j h.1 hG
-    · exact dvd_zero _
-  | right j =>
-    simp only [sylvester, Matrix.of_apply, Fin.addCases_right, columnWeight, Set.mem_Icc]
-    split_ifs with h
-    · exact coefficient_bound F firstOrder secondOrder i j h.1 hF
-    · exact dvd_zero _
-private theorem det_bound {k : Type*} [CommRing k] {N D : ℕ}
-    (M : Matrix (Fin N) (Fin N) (Polynomial k)) (row col : Fin N → ℕ)
-    (hM : ∀ i j, (Polynomial.X : (Polynomial k)) ^ power (row i - col j) ∣ M i j)
-    (hbudget : (∑ j, col j) + 48661 * D ≤ (∑ i, row i) + 48660) :
-    (Polynomial.X : (Polynomial k)) ^ D ∣ M.det := by
-  classical
-  rw [Matrix.det_apply']
-  apply Finset.dvd_sum
-  intro σ _
-  let a : Fin N → ℕ := fun j => power (row (σ j) - col j)
-  have hprod : (Polynomial.X : (Polynomial k)) ^ (∑ j, a j) ∣ ∏ j, M (σ j) j := by
-    rw [← Finset.prod_pow_eq_pow_sum]
-    exact Finset.prod_dvd_prod_of_dvd _ _ (fun j _ => hM (σ j) j)
-  have hsum : (∑ i, row i) ≤ (∑ j, col j) + 48661 * (∑ j, a j) := by
-    rw [← Equiv.sum_comp σ row, Finset.mul_sum, ← Finset.sum_add_distrib]
-    apply Finset.sum_le_sum
-    intro j _
-    dsimp only [a, power]
-    omega
-  have hD : D ≤ ∑ j, a j := by omega
-  exact dvd_mul_of_dvd_right ((pow_dvd_pow _ hD).trans hprod) _
-private theorem sum_weight {d t N : ℕ} (ht : t ≤ N) (hend : d ≤ 6921 * t)
-    (hbefore : ∀ i < t, 6921 * i ≤ d) :
-    (∑ i : Fin N, weight d i) = t * d - 6921 * (t * (t - 1) / 2) := by
-  rw [Fin.sum_univ_eq_sum_range]
-  have htrim : (∑ i ∈ Finset.range t, weight d i) = ∑ i ∈ Finset.range N, weight d i := by
-    apply Finset.sum_subset (Finset.range_mono ht)
-    intro i _ hi
-    simp only [Finset.mem_range, not_lt] at hi
-    unfold weight
-    omega
-  rw [← htrim]
-  have hsum : (∑ i ∈ Finset.range t, weight d i) + 6921 * (∑ i ∈ Finset.range t, i) =
-      t * d := by
-    rw [Finset.mul_sum, ← Finset.sum_add_distrib]
-    calc
-      _ = ∑ _i ∈ Finset.range t, d := by
-        apply Finset.sum_congr rfl
-        intro i hi
-        have h := hbefore i (Finset.mem_range.mp hi)
-        unfold weight
-        omega
-      _ = _ := by simp [Nat.mul_comm]
-  rw [Finset.sum_range_id] at hsum
-  omega
-private theorem benchmark_budget :
-    (∑ j : Fin (24400 + 35200), columnWeight (m := 24400) (n := 35200) j) + 48661 * 21437 ≤
-      (∑ i : Fin (24400 + 35200), weight (firstOrder + secondOrder) i) + 48660 := by
-  have hF : (∑ i : Fin 24400, weight firstOrder i) = 1143957325 := by
-    rw [sum_weight (t := 575) (by decide) (by decide)
-      (by intro i hi; simp only [firstOrder]; omega)]
-    decide
-  have hG : (∑ i : Fin 35200, weight secondOrder i) = 239122493 := by
-    rw [sum_weight (t := 263) (by decide) (by decide)
-      (by intro i hi; simp only [secondOrder]; omega)]
-    decide
-  have hFG : (∑ i : Fin (24400 + 35200), weight (firstOrder + secondOrder) i) =
-      2426213574 := by
-    rw [sum_weight (t := 837) (by decide) (by decide)
-      (by intro i hi; simp only [firstOrder, secondOrder]; omega)]
-    decide
-  rw [Fin.sum_univ_add, hFG]
-  simp only [columnWeight, Fin.addCases_left, Fin.addCases_right, hF, hG]
-  decide
-private theorem resultant_bound
-    (F G : (Polynomial (Polynomial GenericX))) (z : GenericX) {m n D : ℕ} (hF : F.natDegree ≤ m) (hG : G.natDegree ≤ n)
-    (hFO : ∀ i l : ℕ, 6921 * i + 48661 * l < firstOrder →
-      ((F.taylor (C z)).coeff i).coeff l = 0)
-    (hGO : ∀ i l : ℕ, 6921 * i + 48661 * l < secondOrder →
-      ((G.taylor (C z)).coeff i).coeff l = 0)
-    (hbudget : (∑ j : Fin (m + n), columnWeight (m := m) (n := n) j) + 48661 * D ≤
-      (∑ i : Fin (m + n), weight (firstOrder + secondOrder) i) + 48660) :
-    (Polynomial.X : (Polynomial GenericX)) ^ D ∣ resultant F G m n := by
-  rw [← resultant_taylor_formal F G (C z) hF hG]
-  unfold resultant
-  exact det_bound
-    (sylvester (F.taylor (C z)) (G.taylor (C z)) m n)
-    (fun i => weight (firstOrder + secondOrder) i)
-    (columnWeight (m := m) (n := n))
-    (sylvester_entry _ _ m n hFO hGO) hbudget
-theorem line_resultant_order (F G : (Polynomial (Polynomial GenericX))) (z : GenericX)
-    (hF : F.natDegree ≤ 24400) (hG : G.natDegree ≤ 35200)
-    (hFO : ∀ i j, 6921 * i + 48661 * j < firstOrder →
-      ((F.taylor (Polynomial.C z)).coeff i).coeff j = 0)
-    (hGO : ∀ i j, 6921 * i + 48661 * j < secondOrder →
-      ((G.taylor (Polynomial.C z)).coeff i).coeff j = 0) :
-    (Polynomial.X : (Polynomial GenericX)) ^ 21437 ∣ Polynomial.resultant F G 24400 35200 := by
-  exact resultant_bound F G z (m := 24400) (n := 35200) (D := 21437)
-    hF hG hFO hGO benchmark_budget
 end Low6969Fat
 end
 section
@@ -3384,87 +2984,8 @@ open K1_13 Polynomial
 open K1_13_4 hiding firstOrder secondOrder firstCut secondCut mixedWeight Necessary MixedOrder PairOrders CommonPair
 open scoped BigOperators
 set_option maxRecDepth 4000
-private def ray (v : Fin 3 → GenericX) : Lower →+* (Polynomial GenericX) :=
-  MvPolynomial.eval₂Hom C (fun i => C (v i) * Polynomial.X)
-private theorem ray_monomial (v : Fin 3 → GenericX) (a : Fin 3 →₀ ℕ) (c : GenericX) :
-    ray v (MvPolynomial.monomial a c) =
-      monomial a.degree (MvPolynomial.eval v (MvPolynomial.monomial a c)) := by
-  rw [← C_mul_X_pow_eq_monomial]
-  simp only [ray, MvPolynomial.eval₂Hom_monomial, MvPolynomial.eval_monomial, mul_pow,
-    Finsupp.prod]
-  rw [Finset.prod_mul_distrib, Finset.prod_pow_eq_pow_sum, Finsupp.degree_apply, ← mul_assoc]
-  simp only [map_mul, map_prod, map_pow]
-private theorem ray_coeff (v : Fin 3 → GenericX) (Q : Lower) (j : ℕ) :
-    (ray v Q).coeff j = MvPolynomial.eval v (MvPolynomial.homogeneousComponent j Q) := by
-  classical
-  induction Q using MvPolynomial.induction_on' with
-  | monomial a c =>
-    rw [ray_monomial, coeff_monomial,
-      MvPolynomial.homogeneousComponent_of_mem (MvPolynomial.isHomogeneous_monomial c rfl)]
-    by_cases h : a.degree = j
-    · simp [h]
-    · simp [h, Ne.symm h]
-  | add Q R hQ hR =>
-    rw [map_add, coeff_add, hQ, hR, map_add, map_add]
-private theorem line_translation (F : GenericRow) (z : GenericX) (y v : Fin 3 → GenericX) :
-    ((asSeedPoly F).map ((ray v).comp (K1_13_4.translate y))).comp (Polynomial.X + C (C z)) =
-      (asSeedPoly (K1_13_4.translate (atPoint z y) F)).map (ray v) := by
-  let e := (MvPolynomial.optionEquivLeft GenericX (Fin 3)).toRingHom
-  let left := (compRingHom (Polynomial.X + C (C z))).comp ((mapRingHom ((ray v).comp (K1_13_4.translate y))).comp e)
-  let right := (mapRingHom (ray v)).comp (e.comp (K1_13_4.translate (atPoint z y)))
-  have he : left = right := by
-    apply MvPolynomial.ringHom_ext
-    · intro r
-      simp [left, right, e, K1_13_4.translate, ray]
-    · intro i
-      cases i <;>
-        simp [left, right, e, K1_13_4.translate, ray, atPoint]
-  exact DFunLike.congr_fun he F
-private theorem line_order (F : GenericRow) (z : GenericX) (y v : Fin 3 → GenericX)
-    (d : ℕ) (hF : MixedOrder F z y d) :
-    ∀ i j, 6921 * i + 48661 * j < d →
-      ((((asSeedPoly F).map ((ray v).comp (K1_13_4.translate y))).taylor (C z)).coeff i).coeff j = 0 := by
-  intro i j h
-  change ((((asSeedPoly F).map ((ray v).comp (K1_13_4.translate y))).comp
-    (Polynomial.X + C (C z))).coeff i).coeff j = 0
-  rw [line_translation, coeff_map, ray_coeff]
-  suffices hc : MvPolynomial.homogeneousComponent j
-      ((asSeedPoly (K1_13_4.translate (atPoint z y) F)).coeff i) = 0 by
-    rw [hc, map_zero]
-  apply MvPolynomial.homogeneousComponent_eq_zero'
-  intro a ha hj
-  have hmem : a.optionElim i ∈ (K1_13_4.translate (atPoint z y) F).support := by
-    rw [← MvPolynomial.mem_support_coeff_optionEquivLeft]
-    exact ha
-  have hb := hF _ hmem
-  have hweight : mixedWeight (a.optionElim i) = 6921 * i + 48661 * j := by
-    change 6921 * a.optionElim i none + 48661 * (a.optionElim i).some.degree = _
-    rw [Finsupp.optionElim_apply_none, Finsupp.some_optionElim, hj]
-  rw [hweight] at hb
-  exact (Nat.not_lt_of_ge hb) h
-private theorem order_of_rays (Q : Lower) (y : Fin 3 → GenericX) (d : ℕ)
-    (h : ∀ v, Polynomial.X ^ d ∣ ray v (K1_13_4.translate y Q)) :
-    LowerOrder Q y d := by
-  let _ : Infinite GenericX := Infinite.of_injective inclConst inclConst.injective
-  intro a ha
-  change d ≤ a.degree
-  by_contra! ha'
-  have hm : MvPolynomial.homogeneousComponent a.degree (K1_13_4.translate y Q) = 0 := by
-    apply MvPolynomial.funext
-    intro v
-    rw [map_zero, ← ray_coeff]
-    exact (X_pow_dvd_iff (n := d) (f := ray v (K1_13_4.translate y Q))).mp (h v) a.degree ha'
-  have hc := congrArg (fun P : Lower => P.coeff a) hm
-  simp [MvPolynomial.coeff_homogeneousComponent] at hc
-  exact (MvPolynomial.mem_support_iff.mp ha) hc
 def seedResultant27 (F G : GenericRow) : Lower :=
   Polynomial.resultant (asSeedPoly F) (asSeedPoly G) 24400 35200
-private theorem line_resultant (F G : GenericRow) (y v : Fin 3 → GenericX) :
-    resultant ((asSeedPoly F).map ((ray v).comp (K1_13_4.translate y)))
-      ((asSeedPoly G).map ((ray v).comp (K1_13_4.translate y))) 24400 35200 =
-        ray v (K1_13_4.translate y (seedResultant27 F G)) := by
-  unfold seedResultant27
-  rw [resultant_map_map, RingHom.comp_apply]
 theorem mixedOrder_pad {F : GenericRow} {z : GenericX} {y : Fin 3 → GenericX}
     {d : ℕ} (a : (Polynomial Geom)) (h : MixedOrder F z y d) :
     MixedOrder (pad F a) z y d := by
@@ -3473,15 +2994,6 @@ theorem mixedOrder_pad {F : GenericRow} {z : GenericX} {y : Fin 3 → GenericX}
   rw [pad, map_mul] at hm
   obtain ⟨u, hu, v, _, rfl⟩ := Finset.mem_add.mp (MvPolynomial.support_mul _ _ hm)
   exact (h u hu).trans (by rw [mixedWeight_add]; exact Nat.le_add_right _ _)
-theorem resultant_order (F G : GenericRow) (z : GenericX)
-    (y : Fin 3 → GenericX) (hF : (asSeedPoly F).natDegree ≤ 24400)
-    (hG : (asSeedPoly G).natDegree ≤ 35200) (h : PairOrders F G z y) :
-    LowerOrder (seedResultant27 F G) y 21437 := by
-  apply order_of_rays
-  intro v
-  rw [← line_resultant F G y v]
-  exact line_resultant_order _ _ z (natDegree_map_le.trans hF) (natDegree_map_le.trans hG)
-    (line_order F z y v _ h.1) (line_order G z y v _ h.2)
 end
 end Low6969Fat
 end
@@ -3512,73 +3024,6 @@ structure PaddedPair27 (F G : GenericRow) where
   total : (seedResultant27 (pad F a) (pad G b)).totalDegree ≤ 405380800
   index : lowerIndex (seedResultant27 (pad F a) (pad G b)) ≤ 137080000
   keeps_order : ∀ z y, PairOrders F G z y → PairOrders (pad F a) (pad G b) z y
-private theorem pad_degree27 {cap : ℕ} (F : GenericRow) (hF : F ≠ 0)
-    (hcap : seedDegree F ≤ cap) (a : Geom) :
-    (asSeedPoly (pad F (((Polynomial.X : (Polynomial Geom)) - C a) ^
-      (cap - (asSeedPoly F).natDegree)))).natDegree = cap := by
-  have hcap' : (asSeedPoly F).natDegree ≤ cap := by
-    simpa only [asSeedPoly, MvPolynomial.natDegree_optionEquivLeft, seedDegree] using hcap
-  rw [K1_13_4_6.asSeedPoly_pad, Polynomial.map_pow, Polynomial.map_sub, Polynomial.map_X, Polynomial.map_C,
-    natDegree_mul (asSeedPoly_ne_zero hF) (pow_ne_zero _ (X_sub_C_ne_zero _)),
-    natDegree_pow, natDegree_X_sub_C, mul_one, Nat.add_sub_of_le hcap']
-theorem padding_exists27 {F G : GenericRow} (hF : F ≠ 0) (hG : G ≠ 0)
-    (hfg : IsRelPrime F G) (hf : seedDegree F ≤ 24400) (hg : seedDegree G ≤ 35200) :
-    ∃ a b : (Polynomial Geom), (asSeedPoly (pad F a)).natDegree = 24400 ∧
-      (asSeedPoly (pad G b)).natDegree = 35200 ∧ seedResultant27 (pad F a) (pad G b) ≠ 0 := by
-  classical
-  let f := (asSeedPoly F).map toFiber
-  let g := (asSeedPoly G).map toFiber
-  have hf0 : f ≠ 0 := (Polynomial.map_ne_zero_iff toFiber_injective).mpr (asSeedPoly_ne_zero hF)
-  have hg0 : g ≠ 0 := (Polynomial.map_ne_zero_iff toFiber_injective).mpr (asSeedPoly_ne_zero hG)
-  have hcop : IsCoprime f g := by
-    apply coprime_in_fiber (asSeedPoly_ne_zero hF)
-    intro d hdf hdg
-    let e := MvPolynomial.optionEquivLeft GenericX (Fin 3)
-    have hu : IsUnit (e.symm d) :=
-      hfg (by simpa [e, asSeedPoly] using map_dvd e.symm.toRingHom hdf)
-        (by simpa [e, asSeedPoly] using map_dvd e.symm.toRingHom hdg)
-    have he := hu.map e.toRingHom
-    change IsUnit (e (e.symm d)) at he
-    rwa [e.apply_symm_apply] at he
-  obtain ⟨a, ha, _⟩ := exists_constant_nonroot g hg0 ∅
-  obtain ⟨b, hb, hba⟩ := exists_constant_nonroot f hf0 {toFiber (embedConstant a)}
-  let p := ((Polynomial.X : (Polynomial Geom)) - C a) ^ (24400 - (asSeedPoly F).natDegree)
-  let q := ((Polynomial.X : (Polynomial Geom)) - C b) ^ (35200 - (asSeedPoly G).natDegree)
-  have hp : (asSeedPoly (pad F p)).natDegree = 24400 := pad_degree27 F hF hf a
-  have hq : (asSeedPoly (pad G q)).natDegree = 35200 := pad_degree27 G hG hg b
-  refine ⟨p, q, hp, hq, ?_⟩
-  have hab : toFiber (embedConstant a) ≠ toFiber (embedConstant b) := by
-    simpa using (Finset.notMem_singleton.mp hba).symm
-  have hpad : IsCoprime ((asSeedPoly (pad F p)).map toFiber)
-      ((asSeedPoly (pad G q)).map toFiber) := by
-    simp only [K1_13_4_6.asSeedPoly_pad, Polynomial.map_mul, p, q, Polynomial.map_pow, Polynomial.map_sub,
-      Polynomial.map_X, Polynomial.map_C]
-    exact (hcop.mul_right (coprime_linear f hb).symm.pow_right).mul_left
-      ((coprime_linear g ha).pow_left.mul_right
-        (isCoprime_X_sub_C_of_isUnit_sub (sub_ne_zero.mpr hab).isUnit).pow)
-  have hn := resultant_ne_zero _ _ hpad
-  rw [natDegree_map_eq_of_injective toFiber_injective,
-    natDegree_map_eq_of_injective toFiber_injective, hp, hq, resultant_map_map] at hn
-  intro hz
-  exact hn ((congrArg toFiber hz).trans (map_zero _))
-
-theorem padded27 {F G : GenericRow} (hF : F ≠ 0) (hG : G ≠ 0) (hp : IsRelPrime F G)
-    (hf : Low6969Fat.Caps27 firstBox F) (hg : Low6969Fat.Caps27 secondBox G) :
-    Nonempty (PaddedPair27 F G) := by
-  obtain ⟨a, b, ha, hb, hn⟩ := padding_exists27 hF hG hp (hf.2.trans (by decide)) (hg.2.trans (by decide))
-  refine ⟨⟨a, b, ha, hb, hn, ?_, ?_, ?_⟩⟩
-  · have h := deg_resultant (1 : Fin 3 → ℕ) (asSeedPoly (pad F a)) (asSeedPoly (pad G b))
-      24400 35200 6789 6820 (fun i => (deg_pad_coeff _ F a i).trans hf.1.1)
-      (fun i => (deg_pad_coeff _ G b i).trans hg.1.1)
-    simpa only [MvPolynomial.weightedTotalDegree_one, seedResultant27,
-      ← Nat.mul_add, Nat.add_comm 6820 6789] using h.trans_eq (by norm_num)
-  · have h := deg_resultant Fin.val (asSeedPoly (pad F a)) (asSeedPoly (pad G b))
-      24400 35200 2300 2300 (fun i => (deg_pad_coeff _ F a i).trans hf.1.2.1)
-      (fun i => (deg_pad_coeff _ G b i).trans hg.1.2.1)
-    simpa only [MvPolynomial.weightedTotalDegree, Finsupp.weight_apply, Nat.nsmul_eq_mul,
-      Nat.mul_comm, lowerIndex, seedResultant27, ← Nat.mul_add] using h.trans_eq (by norm_num)
-  · intro z y h
-    exact ⟨mixedOrder_pad a h.1, mixedOrder_pad b h.2⟩
 end
 end Low6969Fat
 end
@@ -3604,53 +3049,6 @@ open K1_13_4 hiding firstOrder secondOrder firstCut secondCut mixedWeight Necess
 open P0_9_4 (clear_denominators)
 open scoped Polynomial BigOperators
 open P3_6_4 (eval_cleared order_cleared)
-set_option maxRecDepth 2400 in
-/-- Fat equations through height 2,292 at 179,740 agreements. -/
-theorem fat_equations (h2 : c2) : Equations := by
-  have h1 := Low6969FatBanks.proof
-  have h3 := Low6969FatContacts.proof
-  intro w Γ s _ hhits P hheight
-  have hw : Messages w Γ s := ⟨hhits⟩
-  obtain ⟨L⟩ := K1_13_4_1.proof Γ s P
-  obtain ⟨⟨F, neF, hF⟩, rank2⟩ := h1 w Γ s P L hheight
-  obtain ⟨vanishes1, vanishes2⟩ := h3 w Γ s hw P L hheight
-  obtain ⟨G, hG, ⟨D⟩⟩ := h2 w Γ s P L F neF ⟨hF.1.1, hF.2⟩ rank2
-  have hOrders : ∀ γ ∈ Γ, PairOrders (toGeneric F) (toGeneric G)
-      (inclConst (P.z γ)) (trajectory (extend (s γ))) := fun γ hγ =>
-    ⟨vanishes1 F hF γ hγ, vanishes2 G hG γ hγ⟩
-  obtain ⟨book, Q, hcard, hQ, htQ, hiQ, hcover⟩ :=
-    eliminate_common Γ P.z (fun γ => extend (s γ)) P.injective D hOrders
-  obtain ⟨J⟩ := padded27 D.left_ne D.right_ne D.proper D.left_caps D.right_caps
-  let R := seedResultant27 (pad D.left J.a) (pad D.right J.b)
-  obtain ⟨_, Q', _, suppQ, mapQ⟩ := clear_denominators Q
-  obtain ⟨_, R', _, suppR, mapR⟩ := clear_denominators R
-  have neQ : Q' ≠ 0 := by
-    intro h
-    rw [h, MvPolynomial.support_zero, eq_comm, MvPolynomial.support_eq_empty] at suppQ
-    exact hQ suppQ
-  have neR : R' ≠ 0 := by
-    intro h
-    rw [h, MvPolynomial.support_zero, eq_comm, MvPolynomial.support_eq_empty] at suppR
-    exact J.nonzero suppR
-  have totalQ : Q'.totalDegree ≤ 682 := by
-    simpa only [MvPolynomial.totalDegree, suppQ] using htQ
-  have indexQ : indexDegree Q' ≤ 239 := by
-    simpa only [K1_13.indexDegree, lowerIndex, suppQ] using hiQ
-  have totalR : R'.totalDegree ≤ 405380800 := by
-    have htR : R.totalDegree ≤ 405380800 := J.total
-    simpa only [MvPolynomial.totalDegree, suppR] using htR
-  have indexR : indexDegree R' ≤ 137080000 := by
-    have hiR : lowerIndex R ≤ 137080000 := J.index
-    simpa only [K1_13.indexDegree, lowerIndex, suppR] using hiR
-  refine ⟨book, ⟨Q', R', neQ, neR, totalQ, indexQ, totalR, indexR⟩, hcard, ?_⟩
-  intro γ hγ hb
-  rcases hcover γ hγ hb with he | ho
-  · exact Or.inl (eval_cleared mapQ _ he)
-  · refine Or.inr (order_cleared mapR _ ?_)
-    have hres : LowerOrder R (trajectory (extend (s γ))) 21437 :=
-      resultant_order (pad D.left J.a) (pad D.right J.b) (inclConst (P.z γ)) _
-        J.degree_left.le J.degree_right.le ⟨mixedOrder_pad J.a ho.1, mixedOrder_pad J.b ho.2⟩
-    exact hres
 end
 end Low6969Fat
 end
@@ -3659,19 +3057,6 @@ end
 namespace LowProfile6969
 open K1_13 (extend)
 open Low6969Fat (Holds)
-
-/-- The actual low family supplies common and resultant equations with the
-revised resultant order. -/
-theorem fat_of_family (h2 : Low6969Fat.c2) {cap u del Γ} (M : P1.ModelAt cap u del)
-    (F : P1.FamilyAt 179730 M Γ) (lo : 1 ≤ M.overhead) (hi : M.overhead ≤ 2307) :
-    ∃ (book : Finset P1.K) (E : Low6969Fat.FatEquations), book.card≤59600 ∧
-      ∀ γ∈Γ,γ∉book → Holds E (extend (F.scalar γ)) := by
-  have marks := Research6969.Low6969Primary.messages_of_family M F hi
-  have deg := marks.degree
-  have hits := marks.hits
-  obtain ⟨pole,hpole⟩ := ModelExactPole6966.exists_pole M F lo (hi.trans (by decide))
-  have small : pole.H.natDegree≤2307 := by rw [hpole]; omega
-  exact Low6969Fat.fat_equations h2 M.word Γ F.scalar deg hits pole small
 
 end LowProfile6969
 
@@ -3783,7 +3168,6 @@ def primaryBox : Shape := ⟨4024, 1679, 500⟩
 abbrev primaryCutoff := LowProfile6969.primaryCutoff
 abbrev layerWidth := LowProfile6969.layerWidth
 abbrev layerNeed : ℕ := 21230822871131
-abbrev symbolCount : ℕ := 427286700047
 abbrev remaining := Final50Price.remaining
 def ProperCut (f : K1_13.Row 4) (Γ : Finset P3.K)
     (s : P3.K → Polynomial P3.K) (l : ℕ) : Prop :=
@@ -3792,8 +3176,6 @@ def ProperCut (f : K1_13.Row 4) (Γ : Finset P3.K)
     ∀ γ∈Γ, K1_13.OrderAt Q (extend (s γ)) l
 abbrev ActiveFits := Final50Price.ActiveFits
 abbrev Fits := @LowProfile6969.Fits
-abbrev fullCap := LowProfile6969.fullCap
-
 set_option autoImplicit true
 
 def surfaceNumerator32 (p q : Shape) : ℕ :=
@@ -3911,23 +3293,6 @@ section
 namespace Low6969Monotone
 open K1_13 (Shape InBox chart liftedChart mixed32 ceilDiv)
 open K1_13_8_2 (Chamber mixed_mono)
-theorem box_refl (x : Shape) : InBox x x := ⟨le_rfl, le_rfl, le_rfl⟩
-theorem normalize_mono {x y : Shape} (h : InBox x y) :
-    InBox x.chamber y.chamber := ⟨max_le_max h.1 h.2.1, h.2.1, h.2.2⟩
-theorem normalize_chamber (x : Shape) (h : 3 * x.t ≤ x.j) :
-    Chamber x.chamber := ⟨le_max_right _ _, h⟩
-theorem plus_mono {x y u v : Shape} (h : InBox x y) (h' : InBox u v) :
-    InBox (x.plus u) (y.plus v) :=
-  ⟨Nat.add_le_add h.1 h'.1, Nat.add_le_add h.2.1 h'.2.1, Nat.add_le_add h.2.2 h'.2.2⟩
-theorem plus_chamber {x y : Shape} (hx : Chamber x) (hy : Chamber y) :
-    Chamber (x.plus y) := by
-  exact ⟨Nat.add_le_add hx.1 hy.1, by simp only [Shape.plus, Nat.mul_add]; exact Nat.add_le_add hx.2 hy.2⟩
-theorem scale_mono {x y : Shape} (h : InBox x y) (k : ℕ) :
-    InBox (x.scale k) (y.scale k) :=
-  ⟨Nat.mul_le_mul_left k h.1, Nat.mul_le_mul_left k h.2.1, Nat.mul_le_mul_left k h.2.2⟩
-theorem scale_chamber {x : Shape} (hx : Chamber x) (k : ℕ) :
-    Chamber (x.scale k) :=
-  ⟨Nat.mul_le_mul_left k hx.1, by simpa [Shape.scale, Nat.mul_left_comm 3 k] using Nat.mul_le_mul_left k hx.2⟩
 private theorem min_fits_index (a i : ℕ) : 3 * min a (i / 3) ≤ i := by
   have h := min_le_right a (i / 3)
   omega
@@ -3935,108 +3300,16 @@ theorem chart_chamber (L : ℕ) (x : Shape) : Chamber (chart L x) :=
   ⟨le_max_right _ _, min_fits_index _ _⟩
 private theorem lifted_chamber (L : ℕ) (x : Shape) : Chamber (liftedChart L x) :=
   ⟨le_max_right _ _, min_fits_index _ _⟩
-theorem chart_mono (L : ℕ) {x y : Shape} (h : InBox x y) :
-    InBox (chart L x) (chart L y) := by
-  obtain ⟨hb, hj, ht⟩ := h
-  refine ⟨?_, ?_, ?_⟩ <;> dsimp [chart] <;> gcongr
-private theorem lifted_mono (L : ℕ) {x y : Shape} (h : InBox x y) :
-    InBox (liftedChart L x) (liftedChart L y) := by
-  obtain ⟨hb, hj, ht⟩ := h
-  refine ⟨?_, ?_, ?_⟩ <;> dsimp [liftedChart] <;> gcongr
 private def graphShape (p : Shape) : Shape :=
   ⟨max p.b (p.j + 1), p.j + 1, min (p.t + 1) ((p.j + 1) / 3)⟩
 private theorem graph_chamber (x : Shape) : Chamber (graphShape x) :=
   ⟨le_max_right _ _, min_fits_index _ _⟩
-private theorem graph_mono {x y : Shape} (h : InBox x y) :
-    InBox (graphShape x) (graphShape y) := by
-  obtain ⟨hb, hj, ht⟩ := h
-  refine ⟨?_, ?_, ?_⟩ <;> dsimp [graphShape] <;> gcongr
-private theorem surface_mono {p p' q : Shape} (hp : InBox p p') (hp' : Chamber p') (hq : Chamber q) :
-    Low6969Prices.surfaceNumerator32 p q ≤ Low6969Prices.surfaceNumerator32 p' q := by
-  let L := Low6969Prices.taylorLength
-  have hchart : mixed32 p q (chart (L+1) p) (chart (L+2) p) ≤
-      mixed32 p' q (chart (L+1) p') (chart (L+2) p') :=
-    mixed_mono hp (box_refl q) (chart_mono _ hp) (chart_mono _ hp) hp' hq
-      (chart_chamber _ _) hq (chart_chamber _ _) (chart_chamber _ _)
-  have hlift : mixed32 p q (liftedChart (L+1) p) (liftedChart (L+2) p) ≤
-      mixed32 p' q (liftedChart (L+1) p') (liftedChart (L+2) p') :=
-    mixed_mono hp (box_refl q) (lifted_mono _ hp) (lifted_mono _ hp) hp' hq
-      (lifted_chamber _ _) hq (lifted_chamber _ _) (lifted_chamber _ _)
-  have hgraph (M : ℕ) :
-      mixed32 p q (graphShape p) (liftedChart M p) ≤ mixed32 p' q (graphShape p') (liftedChart M p') :=
-    mixed_mono hp (box_refl q) (graph_mono hp) (lifted_mono _ hp) hp' hq
-      (graph_chamber _) hq (graph_chamber _) (lifted_chamber _ _)
-  exact min_le_min hchart (Nat.add_le_add (Nat.add_le_add hlift (Nat.mul_le_mul_left _ (hgraph _)))
-    (Nat.mul_le_mul_left _ (hgraph _)))
-theorem ceil_mono {a b : ℕ} (h : a ≤ b) (l : ℕ) : ceilDiv a l ≤ ceilDiv b l :=
-  Nat.div_le_div_right (Nat.sub_le_sub_right (Nat.add_le_add_right h l) 1)
-theorem physical_mono {x y : Shape} (h : InBox x y) (hx : 3 * x.t ≤ x.j)
-    (hy : 3 * y.t ≤ y.j) (l : ℕ) : Low6969Prices.physicalPriceOld x l ≤ Low6969Prices.physicalPriceOld y l := by
-  let p := x.chamber
-  let p' := y.chamber
-  let q : Shape := Low6969Prices.primaryBox
-  let L := Low6969Prices.taylorLength
-  let A := q.plus (p.scale 4)
-  let A' := q.plus (p'.scale 4)
-  have hp := normalize_mono h
-  have hpc : Chamber p := normalize_chamber x hx
-  have hp'c : Chamber p' := normalize_chamber y hy
-  have hqc : Chamber q := ⟨by decide, by decide⟩
-  have ha : InBox A A' := plus_mono (box_refl q) (scale_mono hp 4)
-  have hac : Chamber A := plus_chamber hqc (scale_chamber hpc 4)
-  have ha'c : Chamber A' := plus_chamber hqc (scale_chamber hp'c 4)
-  have hs := surface_mono hp hp'c hqc
-  have hb := (chart_mono (L+1) hp).1
-  have hmain : (Low6969Prices.errors + 2*Low6969Prices.incidenceGap) * x.b * q.b * (chart (L+1) p).b ≤
-      (Low6969Prices.errors + 2*Low6969Prices.incidenceGap) * y.b * q.b * (chart (L+1) p').b := by
-    have := h.1
-    gcongr
-  have hcurve := mixed_mono hp (box_refl q) ha (chart_mono L hp) hp'c hqc ha'c hqc hac (chart_chamber L p)
-  have hpoint := mixed_mono hp (box_refl q) ha hp hp'c hqc ha'c hqc hac hpc
-  have hcurve' := mixed_mono hp hp hp (chart_mono L hp) hp'c hp'c hp'c hpc hpc (chart_chamber L p)
-  have hpoint' := mixed_mono hp hp hp hp hp'c hp'c hp'c hpc hpc hpc
-  have htc := Nat.mul_le_mul_left 2 h.2.2
-  have hc := Nat.add_le_add hcurve (Nat.mul_le_mul htc hcurve')
-  have hn := Nat.add_le_add hpoint (Nat.mul_le_mul htc hpoint')
-  have hgeom := Nat.add_le_add (Nat.mul_le_mul_left Low6969Prices.errors hc) (Nat.mul_le_mul_left (2*Low6969Prices.incidenceGap) hn)
-  have hraw := Nat.mul_le_mul_right q.b (Nat.mul_le_mul_left (2*Low6969Prices.physicalDegree) h.1)
-  exact Nat.add_le_add
-    (Nat.add_le_add (ceil_mono (Nat.add_le_add (ceil_mono hs _) (ceil_mono hmain _)) l) hraw)
-    (ceil_mono hgeom _)
 end Low6969Monotone
 end
 
 namespace Low6969Monotone
 open K1_13 (Shape)
 open Low6969Prices (physicalPrice physicalPriceOld physicalPriceTilted physicalPriceActive physicalPriceWith)
-
-theorem physicalPrice_le_old (x : Shape) (l K : ℕ) : physicalPrice x l K ≤ physicalPriceOld x l := by
-  unfold physicalPrice
-  split
-  · split
-    · exact (min_le_left _ _).trans (min_le_left _ _)
-    · exact min_le_left _ _
-  · exact le_rfl
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 end Low6969Monotone
 
@@ -4098,113 +3371,6 @@ def RateFits (f : Shape) (u : Rate) : Prop :=
 instance (f : Shape) (u : Rate) : Decidable (RateFits f u) := by
   unfold RateFits
   infer_instance
-private theorem expression_line (w f : Shape) (r a : ℕ) (u t : Bool)
-    (hb : a*f.b ≤ r*slope.b) (hj : a*f.j ≤ r*slope.j) (ht : a*f.t ≤ r*slope.t) :
-    expression w (deficit r a f) u t + a*expression w f u t = r*expression w slope u t := by
-  have b := Nat.sub_add_cancel hb
-  have j := Nat.sub_add_cancel hj
-  have h := Nat.sub_add_cancel ht
-  cases u <;> cases t <;> simp only [expression, deficit, Bool.false_eq_true, ↓reduceIte, ite_true]
-  all_goals
-    rw [mul_add, mul_add]
-    simp only [mul_assoc, ← mul_add, ← add_assoc] <;> ring_nf at b j h ⊢
-    <;> nlinarith only [congrArg (fun z => w.b*z) b, congrArg (fun z => w.b*z) j,
-      congrArg (fun z => w.j*z) j, congrArg (fun z => w.t*z) j, congrArg (fun z => w.t*z) h]
-private theorem affine_of_endpoints (p q s x y W r a : ℕ)
-    (hp : 0 < p) (hb : a*q ≤ r*p)
-    (h₀ : x ≤ W) (h₁ : (q : ℤ)*x-p*y ≤ (q-(s:ℤ)*p)*W) :
-    (r : ℤ)*x-a*y ≤ (r-(s:ℤ)*a)*W := by
-  have hq : (0 : ℤ) < p := by exact_mod_cast hp
-  have hr : (a : ℤ)*q ≤ (r : ℤ)*p := by exact_mod_cast hb
-  have hzero : (0 : ℤ) ≤ (W : ℤ)-x := sub_nonneg.mpr (by exact_mod_cast h₀)
-  have hA := mul_nonneg (sub_nonneg.mpr hr) hzero
-  have hB := mul_nonneg (Int.natCast_nonneg a)
-    (show 0 ≤ (p : ℤ)*((y:ℤ)-s*W)-q*((x:ℤ)-W) by linarith)
-  apply sub_nonneg.mp
-  refine nonneg_of_mul_nonneg_left ?_ hq
-  have ident : (p : ℤ)*(((r:ℤ)-s*a)*W-((r:ℤ)*x-a*y)) =
-      ((r:ℤ)*p-a*q)*((W:ℤ)-x)+a*(p*((y:ℤ)-s*W)-q*((x:ℤ)-W)) := by ring
-  rw [mul_comm, ident]
-  exact add_nonneg hA hB
-private theorem pivot_pos (i : Fin 3) : 0 < coord slope i := by fin_cases i <;> decide
-theorem rate_bound {f : Shape} {u : Rate} (hu : RateFits f u) (r a : ℕ)
-    (hfit : ∀ i, a*coord f i ≤ r*coord slope i) (chooseWidth : Bool) :
-    expression (weights u.kind f) (deficit r a f) chooseWidth u.topIndex ≤
-      (3*surfaceScale u.kind*u.amount)*(r-u.split*a) := by
-  let p := coord slope u.pivot
-  let q := coord f u.pivot
-  let W := 3*surfaceScale u.kind*u.amount
-  let w := weights u.kind f
-  obtain ⟨_,hs,hpos,hcoord,h₀,h₁⟩ := hu
-  have hp : 0 < p := pivot_pos u.pivot
-  have hfitPivot : a*q ≤ r*p := hfit u.pivot
-  have har : u.split*a ≤ r := by
-    by_contra! hbad
-    have hleft := Nat.mul_lt_mul_of_pos_right hbad hp
-    have hright := Nat.mul_le_mul_left a (Nat.le_of_lt hpos)
-    exact (not_lt_of_ge (hfitPivot.trans' (by
-      simpa only [mul_left_comm, mul_assoc, mul_comm] using hright : u.split*a*p ≤ a*q))) hleft
-  have f0 := expression_line w f q p chooseWidth u.topIndex
-    (hcoord 0) (hcoord 1) (hcoord 2)
-  have f1 := expression_line w f r a chooseWidth u.topIndex
-    (hfit 0) (hfit 1) (hfit 2)
-  have hend : ((q : ℤ)*expression w slope chooseWidth u.topIndex -
-      p*expression w f chooseWidth u.topIndex) ≤ (q-(u.split:ℤ)*p)*W := by
-    have hnum : expression w (deficit q p f) chooseWidth u.topIndex ≤ W*(q-u.split*p) := h₁ chooseWidth
-    have hnum' : (expression w (deficit q p f) chooseWidth u.topIndex : ℤ) ≤
-        (W:ℤ)*(q-(u.split:ℤ)*p) := by
-      have hh : (expression w (deficit q p f) chooseWidth u.topIndex : ℤ) ≤ (W:ℤ) * ((q-u.split*p : ℕ) : ℤ) := by exact_mod_cast hnum
-      change u.split*p < q at hpos
-      rwa [Int.ofNat_sub (Nat.le_of_lt hpos)] at hh
-    have hline : (expression w (deficit q p f) chooseWidth u.topIndex : ℤ) +
-        p*expression w f chooseWidth u.topIndex = q*expression w slope chooseWidth u.topIndex := by
-      exact_mod_cast f0
-    nlinarith
-  have haff := affine_of_endpoints p q u.split _ _ W r a hp hfitPivot (h₀ chooseWidth) hend
-  have hline : (expression w (deficit r a f) chooseWidth u.topIndex : ℤ) +
-      a*expression w f chooseWidth u.topIndex = r*expression w slope chooseWidth u.topIndex := by
-    exact_mod_cast f1
-  have hgoal : (expression w (deficit r a f) chooseWidth u.topIndex : ℤ) ≤
-      (W:ℤ)*(r-(u.split:ℤ)*a) := by nlinarith
-  rw [← Nat.cast_mul, ← Nat.cast_sub har, ← Nat.cast_mul] at hgoal
-  exact_mod_cast hgoal
-
-
-
-
-
-
-
-
-
-
-
-theorem chamber_bound {f : Shape} {u : Rate} (hu : RateFits f u) (r a : ℕ)
-    (hfit : ∀ i, a*coord f i ≤ r*coord slope i) (g : Shape)
-    (hg : K1_13.InBox g (deficit r a f)) (hgt : 3*g.t ≤ g.j) :
-    3*((weights u.kind f).b*g.chamber.b + (weights u.kind f).j*g.j + (weights u.kind f).t*g.t) ≤
-      (3*surfaceScale u.kind*u.amount)*(r-u.split*a) := by
-  let w := weights u.kind f
-  let d := deficit r a f
-  have hgB : g.b ≤ d.b := hg.1
-  have hgJ : g.j ≤ d.j := hg.2.1
-  have hgT : g.t ≤ d.t := hg.2.2
-  have hTop : 3*g.t ≤ (if u.topIndex then d.j else 3*d.t) := by
-    split
-    · exact hgt.trans hgJ
-    · exact Nat.mul_le_mul_left _ hgT
-  have component (i : Bool)
-      (hB : max g.b g.j ≤ (if i then d.j else d.b)) :
-      3*(w.b*g.chamber.b + w.j*g.j + w.t*g.t) ≤ expression w d i u.topIndex := by
-    change 3*(w.b*max g.b g.j + w.j*g.j + w.t*g.t) ≤ _
-    unfold expression
-    calc
-      _ = 3*w.b*max g.b g.j + 3*w.j*g.j + w.t*(3*g.t) := by ring
-      _ ≤ _ := Nat.add_le_add (Nat.add_le_add
-        (Nat.mul_le_mul_left _ hB) (Nat.mul_le_mul_left _ hgJ)) (Nat.mul_le_mul_left _ hTop)
-  rcases le_total d.b d.j with h | h
-  · exact (component true (max_le (hgB.trans h) hgJ)).trans (rate_bound hu r a hfit true)
-  · exact (component false (max_le hgB (hgJ.trans h))).trans (rate_bound hu r a hfit false)
 def additiveBase (x : Shape) (l : ℕ) : ℕ :=
   let p := x.chamber
   let q := primaryBox
@@ -4221,11 +3387,6 @@ def nonsharedFee (x : Shape) (l : ℕ) : ℕ :=
 def price (x : Shape) (l K : ℕ) (u : Rate) : ℕ :=
   ceilDiv (physicalPrice x l K + u.split*additiveBase x l + u.split*u.amount + 1)
     (u.split+1) + nonsharedFee x l
-def cShared : Prop :=
-  ∀ w Γ s, Messages w Γ s → ∀ f, SmallFactor f → ∀ K, ActiveFits f K →
-    (∀ γ ∈ Γ, OnFactor f (extend (s γ))) →
-    ∀ l, 0 < l → ProperCut f Γ s l → ∀ u, RateFits (shape f) u →
-      Γ.card ≤ price (shape f) l K u
 end Low6969SharedPrice
 
 end Merged_R6960Low6969SharedPrice
@@ -4240,46 +3401,6 @@ open K1_13 (Shape chart difference volume32)
 open K1_13_8 (Valid)
 open Low6969Prices (taylorLength)
 open K1_13_8_2 (signedMixed signed_rotate signed_nonneg)
-theorem surface_eq_weights_of_signed (kind : Surface) (f : Shape) (b j t : ℤ)
-    (hb : 0 ≤ b) (hj : 0 ≤ j) (ht : 0 ≤ t)
-    (h : ∀ q : Shape, (surface kind f q : ℤ) = b*q.b + j*q.j + t*q.t) (q : Shape) :
-    surface kind f q = (weights kind f).b*q.b + (weights kind f).j*q.j +
-      (weights kind f).t*q.t := by
-  have hn (u : Shape) : surface kind f u = b.toNat*u.b + j.toNat*u.j + t.toNat*u.t := by
-    apply Int.ofNat.inj
-    change (surface kind f u : ℤ) = ((b.toNat*u.b + j.toNat*u.j + t.toNat*u.t : ℕ) : ℤ)
-    rw [h u]
-    push_cast
-    rw [Int.toNat_of_nonneg hb, Int.toNat_of_nonneg hj, Int.toNat_of_nonneg ht]
-  have hw : weights kind f = ⟨b.toNat,j.toNat,t.toNat⟩ := by
-    unfold weights
-    simp only [hn ⟨1,0,0⟩, hn ⟨1,1,0⟩, hn ⟨3,3,1⟩, Nat.mul_one, Nat.mul_zero,
-      Nat.add_zero, Nat.add_sub_cancel_left]
-    congr 1
-    omega
-  rw [hw]
-  exact hn q
-private theorem signed_four_linear (q p r s : Shape) :
-    signedMixed q p r s = signedMixed ⟨1,0,0⟩ p r s*q.b +
-      signedMixed ⟨0,1,0⟩ p r s*q.j + signedMixed ⟨0,0,1⟩ p r s*q.t := by
-  simp only [signedMixed, difference, volume32, Shape.plus, Nat.cast_add, Nat.cast_zero,
-    Nat.cast_one]
-  ring
-theorem surface_ordinary_eq_weights {f : Shape} (hf : Valid f) (q : Shape) :
-    surface .ordinary f q = (weights .ordinary f).b*q.b + (weights .ordinary f).j*q.j +
-      (weights .ordinary f).t*q.t := by
-  let p := f.chamber
-  let r := chart (taylorLength+1) p
-  let s := chart (taylorLength+2) p
-  have hp : K1_13_8_2.Chamber p := ⟨le_max_right _ _,hf.2.1⟩
-  have hr : K1_13_8_2.Chamber r := K1_13_7_1.chart_chamber _ _
-  have hs : K1_13_8_2.Chamber s := K1_13_7_1.chart_chamber _ _
-  have hnonneg (u : Shape) : 0 ≤ signedMixed u r s p := signed_nonneg u r s p hr hs hp
-  refine surface_eq_weights_of_signed .ordinary f _ _ _ (hnonneg ⟨1,0,0⟩)
-    (hnonneg ⟨0,1,0⟩) (hnonneg ⟨0,0,1⟩) (fun u => ?_) q
-  change (↑(signedMixed p u r s).toNat : ℤ) = _
-  rw [signed_rotate, Int.toNat_of_nonneg (hnonneg u)]
-  exact signed_four_linear u r s p
 end Low6969SharedPrice
 
 end Merged_R6960Low6969SurfaceLinearFour
@@ -4291,15 +3412,6 @@ end Z6969Source2284
 namespace Low6969SharedThirdCut
 open K1_13 (Shape chart)
 open Low6969Prices (taylorLength primaryBox)
-
-def preciseFee (x : Shape) (l : ℕ) : ℕ :=
-  min (Low6969SharedPrice.nonsharedFee x l)
-    (K1_13.ceilDiv
-      ((Low6969Prices.errors * (chart (taylorLength+2) x.chamber).b +
-        Low6969Prices.incidenceGap) * (x.b * primaryBox.b * primaryBox.b))
-      (Low6969Prices.incidenceGap * l))
-
-
 
 end Low6969SharedThirdCut
 

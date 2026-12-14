@@ -73,42 +73,6 @@ open K1_13 (Geom)
 open PolynomialDifferential ReedSolomon.HiddenDerivative MvPolynomial
 open scoped BigOperators
 open K1_13_1_1 (exponent_le_of_mem_translation_monomial)
-private def truncateX : DifferentialPolynomial Geom 3 →ₗ[Geom] DifferentialPolynomial Geom 3 :=
-  filterSupport (fun u => u none < 90)
-private theorem origin_monomial_zero (u : JetVariable 3 →₀ ℕ) (a : Geom)
-    (hu : 90 ≤ u none) :
-    localConstraintAt 90 0 0 (monomial u a) = 0 := by
-  have hm : (MvPolynomial.X none ^ u none * monomial (u.erase none) a :
-      DifferentialPolynomial Geom 3) = monomial u a := by
-    rw [MvPolynomial.X_pow_eq_monomial, monomial_mul_monomial, one_mul, Finsupp.single_add_erase]
-  rw [← hm]
-  apply (satisfiesLocalConstraints_iff_coeff_eq_zero 90 0 0 _).mpr
-  intro e he
-  rw [map_mul, map_pow, unscaledLocalSubstitution, bind₁_X_right]
-  simp only [unscaledLocalImage, C_0, zero_add, MvPolynomial.X_pow_eq_monomial]
-  rw [coeff_monomial_mul', ite_eq_right]
-  rw [Finsupp.single_le_iff]
-  rw [localContactOrder_eq] at he
-  change u none ≤ e (localT 3) → False
-  omega
-private theorem origin_truncateX (Q : DifferentialPolynomial Geom 3) :
-    localConstraintAt 90 0 0 (truncateX Q) = localConstraintAt 90 0 0 Q := by
-  rw [Q.as_sum]
-  simp only [map_sum]
-  apply Finset.sum_congr rfl
-  intro u _
-  have hfilter : truncateX (monomial u (Q.coeff u)) =
-      if u none < 90 then monomial u (Q.coeff u) else 0 := by
-    ext v
-    rw [truncateX, coeff_filterSupport]
-    by_cases h : u = v
-    · subst v
-      by_cases hx : u none < 90 <;> simp [hx]
-    · by_cases hx : u none < 90 <;> simp [hx, coeff_monomial, h]
-  rw [hfilter]
-  split
-  · rfl
-  · rw [map_zero, origin_monomial_zero _ _ (by omega)]
 end
 end P0_9_1
 end
@@ -120,10 +84,6 @@ open K1_13 (Geom)
 open PolynomialDifferential
 open scoped BigOperators
 private abbrev Exponent := JetVariable 3 →₀ ℕ
-private def gradeCeiling (a b c : ℕ) : ℕ :=
-  min 120 (113 + 2 * (48 - (a + b + c)))
-private def gradeSlots (a b c : ℕ) : ℕ :=
-  gradeCeiling a b c + 1 - (a + b + c)
 private noncomputable def exponent (x v a b c : ℕ) : Exponent :=
   (Finsupp.equivFunOnFinite.symm ![v, a, b, c]).optionElim x
 @[simp] private theorem exponent_none (x v a b c : ℕ) : exponent x v a b c none = x := by
@@ -131,9 +91,6 @@ private noncomputable def exponent (x v a b c : ℕ) : Exponent :=
 @[simp] private theorem exponent_some (x v a b c : ℕ) (i : Fin 4) :
     exponent x v a b c (some i) = ![v, a, b, c] i := by
   simp [exponent]
-private theorem jet_weight (m : Fin 4 →₀ ℕ) (w : Fin 4 → ℕ) :
-    m.weight w = m 0 * w 0 + m 1 * w 1 + m 2 * w 2 + m 3 * w 3 := by
-  simp [Finsupp.weight_apply, Finsupp.sum_fintype, Fin.sum_univ_succ, smul_eq_mul, add_assoc]
 private def sumRange (f : ℕ → ℕ) : ℕ → ℕ
   | 0 => 0
   | n + 1 => sumRange f n + f n

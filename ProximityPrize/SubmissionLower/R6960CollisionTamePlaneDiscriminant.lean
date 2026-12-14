@@ -252,10 +252,6 @@ theorem scalar_fibre_ranked_lifts (z : k) :
         (∑ i,t i • u i)=g • x := by
   obtain ⟨_,_,u,g,_,_,one,clear⟩ := scalar_fibre_frames (E:=E) z
   exact ⟨u,g,one,clear⟩
-#print axioms lift_fibre_frame
-#print axioms scalar_fibre_frame
-#print axioms scalar_fibre_away_basis
-#print axioms scalar_fibre_ranked_lifts
 end Actual
 end
 end Lower6960.CollisionTame
@@ -389,8 +385,6 @@ theorem plane_discriminant_principal :
     (normalizationDiscriminant (A:=Plane k) (E:=E) (FractionRing (Plane k))).IsPrincipal :=
   plane_form_principal (integralTraceForm (A:=Plane k) (E:=E) (FractionRing (Plane k)))
 end Plane
-#print axioms normalizationDiscriminant_ne_bot
-#print axioms plane_discriminant_principal
 end
 end Lower6960.CollisionTame
 

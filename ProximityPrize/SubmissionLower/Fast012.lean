@@ -3007,16 +3007,6 @@ namespace Sol1.C42
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 open scoped BigOperators
-def rowCount (s : ℕ) (g : ℤ) : ℕ :=
-  let L : ℤ := 48 - g - s
-  let lo : ℤ := max 0 (-g)
-  let hi : ℤ := min 21 (47 - g)
-  if 0 < L ∧ lo ≤ hi then
-    ∑ b ∈ Finset.range (min s ((L - 1) / 2).toNat + 1),
-      (((min ((s : ℤ) - b - 1) (L - 1 - 2 * b)) - max 0 (lo - s + b) + 1).toNat +
-        if 2 * (b : ℤ) + ((s : ℤ) - b) < L ∧
-          2 * ((lo + 1) / 2) ≤ min hi (2 * ((s : ℤ) - b)) then 1 else 0)
-  else 0
 end Sol1.C42
 end
 section
@@ -4440,7 +4430,6 @@ set_option maxHeartbeats 0
 set_option maxRecDepth 4000
 def jetWeight (a b n : ℕ) : Option (Fin n) → ℕ :=
   fun i => i.elim 0 (fun j => a + b * j.val)
-def coeffWeight (a b n : ℕ) : Fin n → ℕ := fun j => a + b * j.val
 variable {F : Type*}
 section Semiring
 variable [CommSemiring F]

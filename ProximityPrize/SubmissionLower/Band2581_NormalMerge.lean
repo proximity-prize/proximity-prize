@@ -105,36 +105,10 @@ def mono {u del} {M : Model u del} {Γ : Finset K} {F : Family M Γ}
   origin := P.origin
   cover := fun γ hγ => P.cover γ (hsub hγ)
 
-/-- Disjoint/overlapping union of two `NormalPiece`s (all 3 budgets add cleanly!). -/
-def union {u del} {M : Model u del} {Γ : Finset K} {F : Family M Γ}
-    {D : PoleData M.overhead.toNat} {Crt : CRTLift D}
-    {T₁ T₂ : Finset K} {f₁ e₁ v₁ f₂ e₂ v₂ : ℕ}
-    (P₁ : NormalPiece F Crt T₁ f₁ e₁ v₁) (P₂ : NormalPiece F Crt T₂ f₂ e₂ v₂) :
-    NormalPiece F Crt (T₁ ∪ T₂) (f₁ + f₂) (e₁ + e₂) (v₁ + v₂) where
-  paid := P₁.paid ∪ P₂.paid
-  surfaces := P₁.surfaces ∪ P₂.surfaces
-  src := P₁.src ∪ P₂.src
-  paid_le := (card_union_le _ _).trans (Nat.add_le_add P₁.paid_le P₂.paid_le)
-  active := fun J hJ => (mem_union.mp hJ).elim (P₁.active J) (P₂.active J)
-  mass0 := (sum_union_le (fun I => sectionDegree I 0) P₁.src P₂.src).trans
-    (Nat.add_le_add P₁.mass0 P₂.mass0)
-  mass1 := (sum_union_le (fun I => sectionDegree I 1) P₁.src P₂.src).trans
-    (Nat.add_le_add P₁.mass1 P₂.mass1)
-  geo := fun q hq => (mem_union.mp hq).elim (P₁.geo q) (P₂.geo q)
-  terminal := fun q hq => (mem_union.mp hq).elim (P₁.terminal q) (P₂.terminal q)
-  origin := fun q hq => (mem_union.mp hq).elim
-    (fun h => let ⟨J, hJ, ho⟩ := P₁.origin q h; ⟨J, mem_union_left _ hJ, ho⟩)
-    (fun h => let ⟨J, hJ, ho⟩ := P₂.origin q h; ⟨J, mem_union_right _ hJ, ho⟩)
-  cover := fun γ hγ => (mem_union.mp hγ).elim
-    (fun h => (P₁.cover γ h).elim (fun hp => Or.inl (mem_union_left _ hp))
-      (fun ⟨q, hq, hon⟩ => Or.inr ⟨q, mem_union_left _ hq, hon⟩))
-    (fun h => (P₂.cover γ h).elim (fun hp => Or.inl (mem_union_right _ hp))
-      (fun ⟨q, hq, hon⟩ => Or.inr ⟨q, mem_union_right _ hq, hon⟩))
-
 end NormalPiece
 
 /-- Build a `NormalPiece` for `T(G)` directly from `MiddleInvoice.normal_event` on ANY `RPlan`
-and ANY `a ≥ 2, s ≥ 1` (`Band.middle`, `M.overhead ≤ 2753`)! -/
+and ANY `a ≥ 2, s ≥ 1` (`Band.middle`, `M.overhead ≤ 2821`)! -/
 theorem normal_piece_of_rows {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
     (plan : RPlan) (a s fee eStop vStop : ℕ) (τ scale : ℚ)
@@ -150,13 +124,13 @@ theorem normal_piece_of_rows {u del} {M : Model u del} {Γ : Finset K} (F : Fami
         plan plan.count plan.normalShape a s τ scale k)
     (heStop : plan.history (plan.count - 1) 0 < (eStop + 1 : ℚ))
     (hvStop : plan.history (plan.count - 1) 1 < (vStop + 1 : ℚ))
-    (hi : M.overhead.toNat ≤ 2753)
+    (hi : M.overhead.toNat ≤ 2821)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (prime : Prime G) (slope : G.natDegree = 1)
     (hjd : jetDegree G ≤ a) (hsd : seedDegree G ≤ s)
     (wide : ∀ i : Fin plan.count,
-      HelperSource.WidthGuard (plan.bank i) 179643 M.overhead.toNat (plan.reserve i))
+      HelperSource.WidthGuard (plan.bank i) 179613 M.overhead.toNat (plan.reserve i))
     (rows : ∀ i : Fin plan.count,
       ∃ Q ∈ evaluated Crt (word M) (plan.bank i).shape (plan.cutoff M.overhead.toNat i), ¬ G ∣ Q) :
     Nonempty (NormalPiece F Crt
@@ -172,7 +146,7 @@ theorem normal_piece_of_rows {u del} {M : Model u del} {Γ : Finset K} (F : Fami
     graphShape_caps slope hjd hsd
   have planCaps : RowCaps G plan.primeShape := hshape.symm ▸ geomCaps
   obtain ⟨R⟩ := run_of_rows FT Crt plan noPole hsubRes prime.irreducible planCaps wide rows
-  have hiNear : M.overhead.toNat ≤ 2753 := hi
+  have hiNear : M.overhead.toNat ≤ 2821 := hi
   obtain ⟨event⟩ := Research6970.Height2313.Lower6960.Prefix6969Rescue.MiddleInvoice.normal_event
     R ha hs prime slope geomCaps hchar hiNear hroots ht0 ht1 hrank (fun _ => 0)
     noPole hsubRes hfee hcredit
@@ -221,7 +195,7 @@ with ANY `NormalPiece` covering the helper zero-locus `Γ \ R.marks` directly in
 `Prefix6969Early.Packet`! -/
 theorem packet_of_profile_and_piece {prof : Profile} {u del} {M : Model u del} {Γ : Finset K}
     {F : Family M Γ} {D : PoleData M.overhead.toNat} {Crt : CRTLift D}
-    (R : Rows prof F Crt) (hi : M.overhead.toNat ≤ 2753)
+    (R : Rows prof F Crt) (hi : M.overhead.toNat ≤ 2821)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {feeP eP vP : ℕ}

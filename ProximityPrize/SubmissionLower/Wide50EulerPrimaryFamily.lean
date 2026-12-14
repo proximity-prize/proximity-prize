@@ -118,54 +118,6 @@ theorem cumulative_prefix (d n : ℕ) :
         sub_zero, add_zero]
   | succ n ih => rw [sum_range_succ, mul_add, ih, cumPrefix_succ d n]
 
-/-- Weighted-index sum of the retained jets, scaled by 24. -/
-def indexMoment (d : ℕ) : ℤ :=
-  24 * 1650 * cumulative d 1650 - cumPrefix d 1650
-
-private theorem count_range_ge (v j : ℕ) :
-    (∑ u ∈ range j, if v ≤ u then (1 : ℕ) else 0) = j-v := by
-  have hset : (range j).filter (fun u => v ≤ u) = Ico v j := by
-    ext x
-    simp [and_comm]
-  rw [← sum_filter, ← card_eq_sum_ones, hset, Nat.card_Ico]
-
-theorem indexMoment_eq (hc : CumulativeCount) (d : ℕ) :
-    indexMoment d = 24 * ∑ e ∈ cumulativeColumns d 1650, (e.weight oldWeight : ℤ) := by
-  let F := cumulativeColumns d 1650
-  have hfilter (u : ℕ) (hu : u < 1650) :
-      cumulativeColumns d u = F.filter (fun m => m.weight oldWeight ≤ u) := by
-    ext m
-    simp only [F, mem_filter, K1_13_2_2.mem_cumulativeColumns]
-    change ((m.weight K1_13_2_2.gradeWeight : ℤ) = d ∧ (m.weight oldWeight : ℤ) ≤ u) ↔
-      (((m.weight K1_13_2_2.gradeWeight : ℤ) = d ∧ (m.weight oldWeight : ℤ) ≤ 1650) ∧
-        m.weight oldWeight ≤ u)
-    omega
-  have hswap : (∑ u ∈ range 1650, (cumulativeColumns d u).card) =
-      ∑ e ∈ F, (1650 - e.weight oldWeight) := by
-    calc
-      _ = ∑ u ∈ range 1650, ∑ e ∈ F, if e.weight oldWeight ≤ u then 1 else 0 := by
-        apply sum_congr rfl
-        intro u hu
-        rw [hfilter u (mem_range.mp hu), card_eq_sum_ones, sum_filter]
-      _ = _ := by
-        rw [sum_comm]
-        exact sum_congr rfl fun e _ => count_range_ge _ _
-  have hcast : (∑ u ∈ range 1650, cumulative d (u : ℤ)) =
-      ∑ e ∈ F, (1650 - (e.weight oldWeight : ℤ)) := by
-    have hu (u : ℕ) := hc (d : ℤ) (u : ℤ)
-    simp_rw [← hu]
-    rw [← Nat.cast_sum, hswap, Nat.cast_sum]
-    apply sum_congr rfl
-    intro e he
-    have h := (K1_13_2_2.mem_cumulativeColumns.mp he).2
-    rw [Nat.cast_sub (by exact_mod_cast h), Nat.cast_ofNat]
-  unfold indexMoment
-  rw [← cumulative_prefix, hcast, ← hc d 1650]
-  have hF : (cumulativeColumns d 1650).card = F.card := rfl
-  rw [hF, sum_sub_distrib]
-  simp only [sum_const, nsmul_eq_mul]
-  ring
-
 open TaperNormalize (differentiated Eligible)
 open K1_13 (Geom)
 open K1_13_2 (SourceExponent SourcePolynomial)
@@ -174,10 +126,6 @@ open PolynomialDifferential ReedSolomon.HiddenDerivative Finsupp
 def gradeCap (q : ℕ) : ℕ := min q (cap q)
 
 def sourceCount : ℤ := ∑ q ∈ range 4013, cumulative (gradeCap q) 1650
-
-def sourceDegree : ℤ := ∑ q ∈ range 4013, (q : ℤ) * cumulative (gradeCap q) 1650
-
-def sourceIndex24 : ℤ := ∑ q ∈ range 4013, indexMoment (gradeCap q)
 
 end TaperMoments
 
@@ -436,44 +384,6 @@ theorem card_columns (A D : ℕ) (hA : 0 < A) (hD : 3 < D) :
     (columns A D hD).card = (tuples A D).card := by
   exact Finset.card_bij' (fun e _ => decode e) (fun u _ => encode u)
     (decode_mem A D hA hD) (encode_mem A D hA hD) (encode_decode A D hA hD) (decode_encode A D)
-
-
-private theorem scaled_grade_columns (hc : CumulativeCount) (A D q : ℕ)
-    (hb : D*q ≤ 3000*A) :
-    24 * (∑ e ∈ cumulativeColumns (gradeCap q) 1650, (width A D q e : ℤ)) =
-      (24 * (3000*(A : ℤ) - (D : ℤ)*q)) * cumulative (gradeCap q) 1650 +
-        indexMoment (gradeCap q) := by
-  let d := gradeCap q
-  have hwidth (e : JetExp) :
-      (width A D q e : ℤ) = ((3000 : ℤ)*A - D*q) + e.weight oldWeight := by
-    have hsub : D*q ≤ 3000*A + e.weight oldWeight := by omega
-    simp only [width, Nat.cast_sub hsub, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat]
-    ring
-  simp_rw [hwidth]
-  rw [Finset.sum_add_distrib, mul_add]
-  rw [indexMoment_eq hc, ← hc (gradeCap q : ℤ) 1650]
-  simp only [Finset.sum_const, nsmul_eq_mul]
-  ring
-
-theorem scaled_columns (A D : ℕ) (hA : 0<A) (hD : 3<D) (hb : D*4012 ≤ 3000*A) :
-    24 * ((columns A D hD).card : ℤ) =
-      24*(3000*(A : ℤ))*sourceCount - (24*(D : ℤ))*sourceDegree + sourceIndex24 := by
-  rw [card_columns A D hA hD]
-  simp only [tuples, card_sigma, card_range, Nat.cast_sum]
-  rw [mul_sum]
-  have hsum : (∑ q ∈ range 4013,
-      24 * (∑ e ∈ cumulativeColumns (gradeCap q) 1650, (width A D q e : ℤ))) =
-      ∑ q ∈ range 4013,
-        (24*(3000*(A : ℤ))*cumulative (gradeCap q) 1650 -
-          (24*(D : ℤ))*((q : ℤ)*cumulative (gradeCap q) 1650) + indexMoment (gradeCap q)) := by
-    apply sum_congr rfl
-    intro q hq
-    have hq' : q ≤ 4012 := by have := mem_range.mp hq; omega
-    rw [scaled_grade_columns K1_13_2_2_2.proof A D q
-      ((Nat.mul_le_mul_left D hq').trans hb)]
-    ring
-  rw [hsum, sum_add_distrib, sum_sub_distrib]
-  simp only [sourceCount, sourceDegree, sourceIndex24, mul_sum]
 
 
 def jetExponents : Set JetExp :=
@@ -736,14 +646,6 @@ private theorem moments_split (lo a b : ℕ) :
   | zero => simp [moments, combine]
   | succ b ih => rw [Nat.add_succ, moments, moments, ih, Nat.add_assoc]
                  simp only [combine, Int.add_assoc]
-private theorem moments_eq (n : ℕ) :
-    moments 0 n =
-      (∑ q ∈ range n, cumulative (gradeCap q) 1650,
-       ∑ q ∈ range n, (q : ℤ)*cumulative (gradeCap q) 1650,
-       ∑ q ∈ range n, cumPrefix (gradeCap q) 1650) := by
-  induction n with
-  | zero => simp [moments]
-  | succ n ih => simp only [moments, ih, sum_range_succ, oneRow, combine, Nat.zero_add, fastCount_eq, fastPrefix_eq]
 private theorem plateau_count : cumulative ((1650 : ℕ) : ℤ) 1650 = 125576826 := by decide +kernel
 private theorem plateau_prefix : cumPrefix 1650 1650 = 1244339514000 := by decide +kernel
 private theorem plateau_row (q : ℕ) (lo : 1650 ≤ q) (hi : q < 3514) :
@@ -961,31 +863,6 @@ private theorem checked : moments 0 4013 = (406807694511, 962164450311967, 42353
   have tail0 : moments 0 4013 = (406807694511, 962164450311967, 4235319990139464) :=
     join 0 64 3949 64 4013 (766480, 38630592, 28961906688) (406806928031, 962164411681375, 4235291028232776) (406807694511, 962164450311967, 4235319990139464) (by decide) (by decide) (by decide) chunk0 tail64
   exact tail0
-theorem sourceCount_eq : sourceCount = 406807694511 := by
-  have e := (moments_eq 4013).symm.trans checked
-  have h := Prod.mk.inj e
-  rw [sourceCount]; exact h.1
-theorem sourceDegree_eq : sourceDegree = 962164450311967 := by
-  have e := (moments_eq 4013).symm.trans checked
-  have h := Prod.mk.inj (Prod.mk.inj e).2
-  rw [sourceDegree]; exact h.1
-theorem sourceIndex24_eq : sourceIndex24 = 11874264712496136 := by
-  have hp := congrArg (fun x : Moments => x.2.2) ((moments_eq 4013).symm.trans checked)
-  change (∑ q ∈ range 4013, cumPrefix (gradeCap q) 1650) = 4235319990139464 at hp
-  unfold sourceIndex24
-  simp only [indexMoment, sum_sub_distrib, ← mul_sum]
-  change (24 * 1650) * sourceCount - (∑ q ∈ range 4013, cumPrefix (gradeCap q) 1650) = _
-  rw [sourceCount_eq, hp]
-  decide
-def compactCount (A D : ℕ) : ℕ :=
-  3000*A*406807694511 + 494761029687339 - D*962164450311967
-theorem exact_columns (A D : ℕ) (hA : 0<A) (hD : 3<D) (hBudget : D*4012 ≤ 3000*A) :
-    (columns A D hD).card = compactCount A D := by
-  have h := scaled_columns A D hA hD hBudget
-  rw [sourceCount_eq, sourceDegree_eq, sourceIndex24_eq] at h
-  unfold compactCount
-  push_cast at h
-  omega
 end TaperColumns
 
 end Merged_PrimaryTaperColumnData
@@ -1116,23 +993,6 @@ theorem local_range_finite (x y : Geom) :
 
 
 
-
-theorem symbol_rank {n : ℕ} (x : Geom) (e : Fin n → Row 4)
-    (he : ∀ i, JetsBounded (e i))
-    (hli : LinearIndependent Geom (fun i => K1_13_3.symbolAt x (e i))) :
-    n ≤ 406807694511 := by
-  let V := MvPolynomial.restrictSupport Geom jetExponents
-  let v : Fin n → V := fun i =>
-    ⟨K1_13_3.symbolAt x (e i), fun m hm => he i m (MvPolynomial.support_map_subset _ _ hm)⟩
-  letI : Module.Finite Geom V := MvPolynomial.restrictSupport_finite jetExponents_finite
-  have hv : LinearIndependent Geom v := LinearIndependent.of_comp V.subtype hli
-  have hd : Module.finrank Geom V = jetColumns.card := by
-    change Module.finrank Geom (MvPolynomial.restrictSupport Geom jetExponents) = _
-    rw [← jetExponents_finite.coe_toFinset]
-    exact MvPolynomial.finrank_restrictSupport_finset (K := Geom) jetColumns
-  have hn : jetColumns.card = 406807694511 := by
-    exact_mod_cast jet_card_eq.trans sourceCount_eq
-  simpa only [Fintype.card_fin, hd, hn] using hv.fintype_card_le_finrank
 
 end
 end PrimaryTaper

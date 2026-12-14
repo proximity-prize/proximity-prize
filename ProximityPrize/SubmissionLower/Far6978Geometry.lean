@@ -113,7 +113,7 @@ structure Rows {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
 
 theorem rows {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2754≤M.overhead.toNat) (hi : M.overhead.toNat≤33929)
+    (lo : 2822≤M.overhead.toNat) (hi : M.overhead.toNat≤33989)
     (noPole : ∀ j i,(D.block j).eval (nodeL i)≠0)
     (residues : ∀ γ∈Γ,MarkResidues D (M.label γ) (F.scalar γ)) :
     Nonempty (Rows F Crt) := by
@@ -136,8 +136,8 @@ theorem rows {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     · exact contact_at_mark F Crt noPole residues (inside i) (Far6978FreeSource.cutoff_fit lo hi i) γ mem
     · intro H hm
       have wh := Far6978HelperSource.helper_width lo hi
-      have width : helperCutoff M.overhead.toNat+2*M.overhead.toNat*10 < helperBank.shape.m*179643 :=
-        FreeSource.buffered_fit helperBank 179643 _ 10 wh
+      have width : helperCutoff M.overhead.toNat+2*M.overhead.toNat*10 < helperBank.shape.m*179613 :=
+        FreeSource.buffered_fit helperBank 179613 _ 10 wh
       exact contact_at_mark F Crt noPole residues hm width γ mem
   · intro i
     exact Classical.choice (K1_14_2_2_1.proof _ _ (out.free_ne i) (out.free_caps i))
@@ -629,7 +629,7 @@ theorem Initial.marked_cutter {u deleted} {M : Model u deleted} {Γ} {F : Family
     apply zero_of_contact (r:=0)
     exact contact_at_mark R.family Crt noPole
       (fun δ hd=>residues δ (mem_filter.mp hd).1) inside
-      (by simpa only [Nat.mul_zero,Nat.add_zero] using Nat.sub_lt (Nat.mul_pos sm (by decide : 0<179643)) (by decide : 0<1)) γ hγ
+      (by simpa only [Nat.mul_zero,Nat.add_zero] using Nat.sub_lt (Nat.mul_pos sm (by decide : 0<179613)) (by decide : 0<1)) γ hγ
 
 theorem Initial.cutCover {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} {R : Rows F Crt} (ini : Initial R)
@@ -842,7 +842,7 @@ theorem Initial.content_count {u deleted} {M : Model u deleted} {Γ} {F : Family
     |>.trans (Nat.mul_le_mul_left _ ini.content_cap)
 
 theorem Rows.fixed_count {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
-    {D : PoleData M.overhead.toNat} {Crt : CRTLift D} (R : Rows F Crt) (hi : M.overhead.toNat≤33929) :
+    {D : PoleData M.overhead.toNat} {Crt : CRTLift D} (R : Rows F Crt) (hi : M.overhead.toNat≤33989) :
     R.fixedMarks.card≤fixedLimit := by
   calc
     _ ≤ ∑ i : Fin 17, (R.fixedMarksOf (R.fixedFree i).equation ∪ R.fixedMarksOf (R.fixedMoving i).equation).card :=
@@ -980,7 +980,7 @@ def degreeRates : List ℕ :=
   [250703355, 257411712, 209004978, 192250090, 151344180, 146945269, 129133574, 108902784, 133169153, 98027804, 88312895, 79543745, 90425937, 122251912, 122558590, 140293703, 218921550]
 
 def heightRates : List ℕ :=
-  [1784384, 1741932, 2208346, 2429410, 3147569, 3238040, 3721108, 4473105, 3611659, 4994846, 5566977, 6206496, 5435170, 3959069, 3948465, 3418435, 2107491]
+  [1785329, 1742855, 2209516, 2430696, 3149236, 3239754, 3723078, 4475474, 3613571, 4997491, 5569925, 6209783, 5438048, 3961166, 3950556, 3420245, 2108607]
 
 def degreeRate (i : ℕ) : ℕ := degreeRates.getD i 0
 
@@ -1093,24 +1093,24 @@ def mainFee : ℕ := lossLimit.ceil.toNat+pointLimit.ceil.toNat+initialSeedLimit
 
 private def mainLossRunTable : List Mass := [
   ![0, 0, 0, 0],
-  ![0, (195587680402929195064 : ℚ) / 876837483, (3137613969589152 : ℚ) / 59881, 0],
-  ![1849187946480, (195587680402929195064 : ℚ) / 876837483, (3137613969589152 : ℚ) / 59881, 158810176],
-  ![1898668787712, (195587680402929195064 : ℚ) / 876837483, (3137613969589152 : ℚ) / 59881, 158810176],
-  ![1898668787712, (195587680402929195064 : ℚ) / 876837483, (3137613969589152 : ℚ) / 59881, 196542794],
-  ![1898668787712, (195587680402929195064 : ℚ) / 876837483, (3137613969589152 : ℚ) / 59881, 216217490],
-  ![1898668787712, (195587680402929195064 : ℚ) / 876837483, (3137613969589152 : ℚ) / 59881, 280133641],
-  ![1898668787712, (195587680402929195064 : ℚ) / 876837483, (3137613969589152 : ℚ) / 59881, 288185560],
-  ![1898668787712, (195587680402929195064 : ℚ) / 876837483, (3137613969589152 : ℚ) / 59881, 331178612],
-  ![1898668787712, (195587680402929195064 : ℚ) / 876837483, (3137613969589152 : ℚ) / 59881, 796212690],
-  ![1898668787712, (195587680402929195064 : ℚ) / 876837483, (3137613969589152 : ℚ) / 59881, 796212690],
-  ![1898668787712, (195587680402929195064 : ℚ) / 876837483, (3137613969589152 : ℚ) / 59881, 889082588],
-  ![1954187740560, (195587680402929195064 : ℚ) / 876837483, (3137613969589152 : ℚ) / 59881, 1486382859],
-  ![1954187740560, (195587680402929195064 : ℚ) / 876837483, (3137613969589152 : ℚ) / 59881, 1657134432],
-  ![3334908556560, 344678439115, (3137613969589152 : ℚ) / 59881, 2418650650],
-  ![6312110720384, 477403170104, 76162941176, 2466499987],
-  ![6327945118880, 477540476350, 76354001570, 2466499987],
-  ![10348063533280, 699680678170, 124861395670, 3042407150],
-  ![163923640365900, 2663237019348, 290946739950, 3042407150]
+  ![0, (46299102169880404484 : ℚ) / 207453015, (149464519261152 : ℚ) / 2851, 0],
+  ![1849187946480, (46299102169880404484 : ℚ) / 207453015, (149464519261152 : ℚ) / 2851, 158894281],
+  ![1898668787712, (46299102169880404484 : ℚ) / 207453015, (149464519261152 : ℚ) / 2851, 158894281],
+  ![1898668787712, (46299102169880404484 : ℚ) / 207453015, (149464519261152 : ℚ) / 2851, 196646924],
+  ![1898668787712, (46299102169880404484 : ℚ) / 207453015, (149464519261152 : ℚ) / 2851, 216331944],
+  ![1898668787712, (46299102169880404484 : ℚ) / 207453015, (149464519261152 : ℚ) / 2851, 280282004],
+  ![1898668787712, (46299102169880404484 : ℚ) / 207453015, (149464519261152 : ℚ) / 2851, 288338106],
+  ![1898668787712, (46299102169880404484 : ℚ) / 207453015, (149464519261152 : ℚ) / 2851, 331353942],
+  ![1898668787712, (46299102169880404484 : ℚ) / 207453015, (149464519261152 : ℚ) / 2851, 796634372],
+  ![1898668787712, (46299102169880404484 : ℚ) / 207453015, (149464519261152 : ℚ) / 2851, 796634372],
+  ![1898668787712, (46299102169880404484 : ℚ) / 207453015, (149464519261152 : ℚ) / 2851, 889553398],
+  ![1954187740560, (46299102169880404484 : ℚ) / 207453015, (149464519261152 : ℚ) / 2851, 1487169975],
+  ![1954187740560, (46299102169880404484 : ℚ) / 207453015, (149464519261152 : ℚ) / 2851, 1658012061],
+  ![3334908556560, 344784579755, (149464519261152 : ℚ) / 2851, 2419931360],
+  ![6312110720384, 477511442408, 76162941176, 2467806418],
+  ![6327945118880, 477648438862, 76354001570, 2467806418],
+  ![10348063533280, 699814183770, 124861395670, 3044018050],
+  ![163923640365900, 2664072655596, 290946739950, 3044018050]
 ]
 
 private def mainPointRunTable : List Mass := [
@@ -1217,7 +1217,7 @@ def Initial.rankMarks {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} {R : Rows F Crt} (ini : Initial R) : Finset K :=
   R.marks.filter (fun γ=>∃ J∈ini.rankExit,OnMark R.family J γ)
 theorem Initial.rank_count {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
-    {D : PoleData M.overhead.toNat} {Crt : CRTLift D} {R : Rows F Crt} (ini : Initial R) (hi : M.overhead.toNat≤33929) :
+    {D : PoleData M.overhead.toNat} {Crt : CRTLift D} {R : Rows F Crt} (ini : Initial R) (hi : M.overhead.toNat≤33989) :
     (ini.rankMarks.card : ℚ)≤dotQ rankWeight (massQ ini.rankExit)+rankRound := by
   let S := ini.rankExit
   let B := max 2 (mass S 2)
@@ -1268,7 +1268,7 @@ private theorem card_round {a : ℕ} {q : ℚ} (bound : (a : ℚ)≤q) : a≤q.c
   exact_mod_cast bound.trans (Rat.le_ceil.trans ceil_cast)
 theorem CutBooks.curve_bin_count {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} {R : Rows F Crt} {ini : Initial R}
-    (C : CutBooks ini) (hiM : M.overhead.toNat≤33929) {i : ℕ} (hi : i<17) :
+    (C : CutBooks ini) (hiM : M.overhead.toNat≤33989) {i : ℕ} (hi : i<17) :
     ((curveMarks R.family (C.cover i)).card : ℚ)≤
       dotQ (lossWeight i) (massQ (ini.lost i))+((C.cover i).cost 0 : ℚ) := by
   have global : ((C.cover i).cost 0 : ℚ)≤seedLimit :=
@@ -1295,7 +1295,7 @@ def CutBooks.lossMarks {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     Finset K := ini.rankMarks ∪ (range 17).biUnion (fun i=>curveMarks R.family (C.cover i))
 theorem CutBooks.loss_count {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} {R : Rows F Crt} {ini : Initial R}
-    (C : CutBooks ini) (hi : M.overhead.toNat≤33929) : C.lossMarks.card ≤ (lossLimit).ceil.toNat := by
+    (C : CutBooks ini) (hi : M.overhead.toNat≤33989) : C.lossMarks.card ≤ (lossLimit).ceil.toNat := by
   apply card_round
   have cum : (C.lossMarks.card : ℚ) ≤ (ini.rankMarks.card : ℚ) +
       ∑ i∈range 17,((curveMarks R.family (C.cover i)).card : ℚ) := by
@@ -1326,7 +1326,7 @@ def CutBooks.paid {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
   (C.lossMarks ∪ C.pointMarks) ∪ (ini.seedMarks ∪ ini.ordinateMarks) ∪ (R.fixedMarks ∪ ini.contentMarks)
 theorem CutBooks.paid_count {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} {R : Rows F Crt} {ini : Initial R}
-    (C : CutBooks ini) (hi : M.overhead.toNat≤33929) : C.paid.card≤mainFee := by
+    (C : CutBooks ini) (hi : M.overhead.toNat≤33989) : C.paid.card≤mainFee := by
   have combined := card_union_le
     ((C.lossMarks ∪ C.pointMarks) ∪ (ini.seedMarks ∪ ini.ordinateMarks)) (R.fixedMarks ∪ ini.contentMarks)
   have left := card_union_le (C.lossMarks ∪ C.pointMarks) (ini.seedMarks ∪ ini.ordinateMarks)
@@ -1343,7 +1343,7 @@ theorem CutBooks.paid_count {u deleted} {M : Model u deleted} {Γ} {F : Family M
   omega
 theorem Rows.main_prefix {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} (R : Rows F Crt)
-    (hi : M.overhead.toNat≤33929) (noPole : ∀ j i,(D.block j).eval (nodeL i)≠0)
+    (hi : M.overhead.toNat≤33989) (noPole : ∀ j i,(D.block j).eval (nodeL i)≠0)
     (residues : ∀ γ∈Γ,MarkResidues D (M.label γ) (F.scalar γ)) :
     ∃ (paid : Finset K) (S : Finset Surface),
       paid.card≤123650000000000000 ∧ (∀ q∈S,Parent q ∧ SurfacePass Crt (word M) q) ∧
@@ -1389,7 +1389,7 @@ open scoped Classical
 def prefixCap : ℕ := 244700000000000000
 theorem Rows.combined_prefix {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} (R : Rows F Crt)
-    (lo : 2754≤M.overhead.toNat) (hi : M.overhead.toNat≤33929)
+    (lo : 2822≤M.overhead.toNat) (hi : M.overhead.toNat≤33989)
     (noPole : ∀ j i,(D.block j).eval (nodeL i)≠0)
     (residues : ∀ γ∈Γ,MarkResidues D (M.label γ) (F.scalar γ)) :
     ∃ (paid : Finset K) (S : Finset Surface),paid.card≤prefixCap ∧
@@ -1421,7 +1421,7 @@ theorem Rows.combined_prefix {u deleted} {M : Model u deleted} {Γ} {F : Family 
           (cover γ (mem_filter.mpr ⟨hγ,e⟩))
 theorem combined_prefix {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2754≤M.overhead.toNat) (hi : M.overhead.toNat≤33929)
+    (lo : 2822≤M.overhead.toNat) (hi : M.overhead.toNat≤33989)
     (noPole : ∀ j i,(D.block j).eval (nodeL i)≠0)
     (residues : ∀ γ∈Γ,MarkResidues D (M.label γ) (F.scalar γ)) :
     ∃ (paid : Finset K) (S : Finset Surface),paid.card≤prefixCap ∧
@@ -1459,18 +1459,18 @@ set_option maxHeartbeats 1500000
 set_option maxRecDepth 10000
 
 private theorem reject {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : K1.I→L)
-    (lo : 2754≤h) (hi : h≤33929) {S : Finset Surface}
+    (lo : 2822≤h) (hi : h≤33989) {S : Finset Surface}
     (parents : ∀ q∈S, Parent q ∧ SurfacePass Crt w q)
     {f : Equation} (product : ProjectedProduct S f) (e : ℕ)
     (ep : 0<e) (en : e≤f.natDegree) (U d : Fin 2→ℕ)
     (box : U 0+U 1≤terminalShape.U)
     (gain : rectDebit h terminalBank.nodeRows terminalBank.poleMoment U <
-      rectGain 179643 h terminalShape e U d)
+      rectGain 179613 h terminalShape e U d)
     (slots : ∀ r,rectSlots U (axisDegree f) r≤rectSlots U d r) : False := by
-  have width : terminalShape.B*(131071-h)≤terminalShape.m*179643 :=
+  have width : terminalShape.B*(131071-h)≤terminalShape.m*179613 :=
     (Nat.mul_le_mul_left _ (Nat.sub_le_sub_left lo 131071)).trans (by decide +kernel)
   exact (not_le_of_gt gain) (KoalaRect.rectLoss (h:=h) (by omega) (by omega)
-    (lt_of_le_of_lt hi (by decide)) Crt w 179643 terminalShape U d (by decide) (by decide)
+    (lt_of_le_of_lt hi (by decide)) Crt w 179613 terminalShape U d (by decide) (by decide)
     box bank_checked.moment.2 width bank_checked.nodes.le bank_checked.moment.1 ep
     (fun q hq=>(parents q hq).1) (fun q hq=>(parents q hq).2.original)
     product.primitive.ne_zero en product slots)
@@ -1482,7 +1482,7 @@ private theorem one_sided (i : Fin 49) : (witness i.val).order 0=0 := by
   fin_cases i <;> decide +kernel
 
 theorem degrees {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : K1.I→L)
-    (lo : 2754≤h) (hi : h≤33929) {S : Finset Surface}
+    (lo : 2822≤h) (hi : h≤33989) {S : Finset Surface}
     (parents : ∀ q∈S, Parent q ∧ SurfacePass Crt w q) {f : Equation} (product : ProjectedProduct S f) :
     f.natDegree<48 ∧ ∀ j : Fin 2, axisDegree f j<(witness f.natDegree).order 1 := by
   have rule (i : Fin 49) (ip : 0 < i.val) (e : i.val≤f.natDegree) :
@@ -1523,13 +1523,13 @@ theorem degrees {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : K1.I→L)
     rw [z0,Nat.mul_zero,Nat.sub_zero]; exact Nat.sub_le _ _
 
 /-- The unchanged far-bank producer and its far-band terminal price
-give the count for the actual family at every height 2754 through 33929. -/
-theorem count {u deleted} (M : P1.ModelAt 33929 u deleted) {Γ : Finset K} (F : P1.FamilyAt 179643 M Γ)
-    (lo : 2754≤M.overhead) (hi : M.overhead≤33929) :
+give the count for the actual family at every height 2822 through 33989. -/
+theorem count {u deleted} (M : P1.ModelAt 33989 u deleted) {Γ : Finset K} (F : P1.FamilyAt 179613 M Γ)
+    (lo : 2822≤M.overhead) (hi : M.overhead≤33989) :
     Γ.card≤272000000000000000 := by
   classical
-  have hlo : 2754≤M.overhead.toNat := by omega
-  have hhi : M.overhead.toNat≤33929 := by omega
+  have hlo : 2822≤M.overhead.toNat := by omega
+  have hhi : M.overhead.toNat≤33989 := by omega
   obtain ⟨D,⟨Crt⟩,regular,residues⟩ := Far6978PoleChart.of_family M F
   obtain ⟨paid,S,fee,geom,prod,cover⟩ := Far6978MainGeometry.combined_prefix F Crt hlo hhi regular residues
   by_cases surfaces : S.Nonempty
@@ -1537,7 +1537,7 @@ theorem count {u deleted} (M : P1.ModelAt 33929 u deleted) {Γ : Finset K} (F : 
     obtain ⟨grade,axes⟩ := degrees Crt (word M) hlo hhi geom project
     let T := Γ\paid
     have sub : T⊆Γ := sdiff_subset
-    have words : RetainedShortening.Word 179643 165000 M.word F.scalar T := by
+    have words : RetainedShortening.Word 179613 165060 M.word F.scalar T := by
       refine ⟨F.distinct.mono sub,?_,?_⟩
       · intro γ hγ
         rcases (F.mark γ (sub hγ)).scalar_degree with zero|degree
@@ -1568,4 +1568,3 @@ end Research6978.Far6978TerminalCount
 end Z6978FarGeo2
 
 
-#print axioms Research6978.Far6978TerminalCount.count

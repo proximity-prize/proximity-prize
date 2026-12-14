@@ -2,7 +2,6 @@ import ProximityPrize.SubmissionLower.Band2429_WideProfile
 import ProximityPrize.SubmissionLower.Band2429_RescueSpecs
 import ProximityPrize.SubmissionLower.Band2429_PairBanks
 import ProximityPrize.SubmissionLower.Order2_6978Upper
-import ProximityPrize.SubmissionLower.Z6970PlateauFastPath
 
 set_option Elab.async false
 set_option autoImplicit true
@@ -10,9 +9,9 @@ set_option maxHeartbeats 12000000
 set_option maxRecDepth 30000
 
 /-!
-# Complete 3-Profile / 9-Book Closure on `[2449, 2600]` (`Band2429_NearModel`)
+# Complete 3-Profile / 9-Book Closure on `[2507, 2662]` (`Band2429_NearModel`)
 
-Closes ALL 152 heights `2449 ≤ M.overhead ≤ 2600` (`A = 179,643`, `H = 33,929`) using:
+Closes ALL 152 heights `2507 ≤ M.overhead ≤ 2662` (`A = 179,662`, `H = 33,911`) using:
 - 3 profiles (`p0_raw`, `p1_t234`, `p2_tAll`) with pure `T1` (`a ≥ 2, s ≥ 1`) helper shrinking
 - 9 merge books (`Band2429_Books`)
 - Pure-`Nat` `QPos` single-pass `earlyHalfFastOk` + `normalHalfFastOk` + `NormalPiece` merging!
@@ -58,71 +57,71 @@ def smaxMask (smask a : ℕ) : ℕ :=
   min (c 0) (min (c 1) (min (c 2) (min (c 3) (c 4))))
 
 def boxE : ℕ → ℕ → ℕ
-  |  1, 0 => 21489235822755846 |  1, 1 => 13746464250589285 |  1, 2 => 13878491003130283 |  1, 3 => 13797195158740108
-  |  2, 0 => 21426648405934204 |  2, 1 => 13873853774341830 |  2, 2 => 13823404673296398 |  2, 3 => 13737292167332300
-  |  3, 0 => 21735787641439575 |  3, 1 => 13854955871378323 |  3, 2 => 13721692883318411 |  3, 3 => 13707392200361661
-  |  4, 0 => 21427751728377697 |  4, 1 => 13874830760358774 |  4, 2 => 13824063237545229 |  4, 3 => 13738340036079414
-  |  5, 0 => 21516375906358834 |  5, 1 => 13775702039153020 |  5, 2 => 13900491262228384 |  5, 3 => 13822417962825461
-  |  6, 0 => 21547570109800707 |  6, 1 => 13805357520929862 |  6, 2 => 13561332164230320 |  6, 3 => 13849614295962672
-  |  7, 0 => 21695535301937843 |  7, 1 => 13343896567587713 |  7, 2 => 13547004194143820 |  7, 3 => 13881555875621524
-  |  8, 0 => 21445828026084865 |  8, 1 => 13894111769794014 |  8, 2 => 13842862620341199 |  8, 3 => 13754284077762824
-  |  9, 0 => 21532865913228032 |  9, 1 => 13788878431131307 |  9, 2 => 13917976838328620 |  9, 3 => 13836855393994704
-  | 10, 0 => 21471864787244360 | 10, 1 => 13916202961642758 | 10, 2 => 13864246071974975 | 10, 3 => 13778459013101064
-  | 11, 0 => 21776447763111623 | 11, 1 => 13889919279637904 | 11, 2 => 13753374534621295 | 11, 3 => 13744030314465846
-  | 12, 0 => 21565550164599597 | 12, 1 => 13811393299646723 | 12, 2 => 13575750891449622 | 12, 3 => 13863809425828918
-  | 13, 0 => 21649348128624704 | 13, 1 => 13777354382250886 | 13, 2 => 13644706426760180 | 13, 3 => 13823037121831687
-  | 14, 0 => 21796194043080765 | 14, 1 => 13678132780993227 | 14, 2 => 13786267551741849 | 14, 3 => 13537684873369723
-  | 15, 0 => 26565931933774427 | 15, 1 => 23102288931668146 | 15, 2 => 20897022179864845 | 15, 3 => 20800380604039082
-  | 16, 0 => 21338237660190968 | 16, 1 => 13752399144180951 | 16, 2 => 13880124978605912 | 16, 3 => 13806727058742696
-  | 17, 0 => 21417621649170364 | 17, 1 => 13851019375088558 | 17, 2 => 13815722712920769 | 17, 3 => 13890804985488743
-  | 18, 0 => 21360162366425160 | 18, 1 => 13780228862861088 | 18, 2 => 13904440850461268 | 18, 3 => 13830901994080936
-  | 19, 0 => 21636646036651592 | 19, 1 => 13941501260458203 | 19, 2 => 13828869297756367 | 19, 3 => 13797450721303907
-  | 20, 0 => 21360991872999758 | 20, 1 => 13781636932744686 | 20, 2 => 13905726349950945 | 20, 3 => 13831949862828049
-  | 21, 0 => 21440375861979155 | 21, 1 => 13749570277616720 | 21, 2 => 13835224053680587 | 21, 3 => 13785339994929451
-  | 22, 0 => 21461740413845542 | 22, 1 => 13773248898727039 | 22, 2 => 13852631085139925 | 22, 3 => 13815309181095379
-  | 23, 0 => 21583037974312372 | 23, 1 => 13421222672432253 | 23, 2 => 13484888862463190 | 23, 3 => 13686408586760592
-  | 24, 0 => 22902471675864498 | 24, 1 => 13888047563623366 | 24, 2 => 13835992351553335 | 24, 3 => 13835520662675019
-  | 25, 0 => 22996228465204220 | 25, 1 => 13975967349155142 | 25, 2 => 13903291859880718 | 25, 3 => 13525588301015513
-  | 26, 0 => 22926787547719854 | 26, 1 => 13913408067837265 | 26, 2 => 13854602165543075 | 26, 3 => 13858251797073702
-  | 27, 0 => 23245977547019298 | 27, 1 => 13846679028714561 | 27, 2 => 13837694951868319 | 27, 3 => 13767722336969381
-  | 28, 0 => 44310175012330497 | 28, 1 => 13758913693765714 | 28, 2 => 13719806221380694 | 28, 3 => 13887527743196549
-  | 29, 0 => 44381065196923112 | 29, 1 => 13829826566407447 | 29, 2 => 13779247705259172 | 29, 3 => 13775134527466258
-  | 30, 0 => 80674585375485828 | 30, 1 => 13546726611213263 | 30, 2 => 15847054626263410 | 30, 3 => 13826930915198545
-  | 31, 0 => 85494566417388665 | 31, 1 => 0 | 31, 2 => 0 | 31, 3 => 0
+  |  1, 0 => 21596652528931830 |  1, 1 => 13879241911881357 |  1, 2 => 13958762714867120 |  1, 3 => 13899143797116362
+  |  2, 0 => 21510138122397662 |  2, 1 => 13945293929521472 |  2, 2 => 13891623648742096 |  2, 3 => 13816538964308137
+  |  3, 0 => 21919807917272602 |  3, 1 => 13999597376151231 |  3, 2 => 13853842621307603 |  3, 3 => 13859951013596081
+  |  4, 0 => 21511527294895835 |  4, 1 => 13946184767083098 |  4, 2 => 13892489739625416 |  4, 3 => 13817841995985745
+  |  5, 0 => 21629234445417129 |  5, 1 => 13912570322888255 |  5, 2 => 13987083098537581 |  5, 3 => 13929129749238777
+  |  6, 0 => 21655263900142156 |  6, 1 => 13922373139480746 |  6, 2 => 13643582769271192 |  6, 3 => 13950028471662837
+  |  7, 0 => 21874346664293468 |  7, 1 => 13794785384683009 |  7, 2 => 13630253385337106 |  7, 3 => 13945041800501864
+  |  8, 0 => 21526009537081286 |  8, 1 => 13959156382063956 |  8, 2 => 13905002600956960 |  8, 3 => 13831186103543967
+  |  9, 0 => 21643716687602581 |  9, 1 => 13927480961395163 |  9, 2 => 13999595959869125 |  9, 3 => 13942473856796999
+  | 10, 0 => 21557202281068413 | 10, 1 => 13987634662049131 | 10, 2 => 13932456893744100 | 10, 3 => 13859869023988773
+  | 11, 0 => 21966872075943353 | 11, 1 => 13900560164882242 | 11, 2 => 13890772137832854 | 11, 3 => 13908190063109887
+  | 12, 0 => 21654947459419131 | 12, 1 => 13923355525274895 | 12, 2 => 13642963411332745 | 12, 3 => 13949894469778201
+  | 13, 0 => 21772654609940426 | 13, 1 => 13876080545481792 | 13, 2 => 13735848926419225 | 13, 3 => 13925672780730265
+  | 14, 0 => 21907493875212107 | 14, 1 => 13774734107442048 | 14, 2 => 13898161011915558 | 14, 3 => 13675886911578031
+  | 15, 0 => 27291379009323421 | 15, 1 => 23124831681726377 | 15, 2 => 20982352653784467 | 15, 3 => 21293276906929918
+  | 16, 0 => 21397064885555360 | 16, 1 => 13847461986251777 | 16, 2 => 13963689697536111 | 16, 3 => 13881447182654003
+  | 17, 0 => 21495742294838630 | 17, 1 => 13983826395647632 | 17, 2 => 13886429567548179 | 17, 3 => 13992734935907036
+  | 18, 0 => 21423808939665648 | 18, 1 => 13879137692484570 | 18, 2 => 13990790183017963 | 18, 3 => 13910130103098810
+  | 19, 0 => 21769370820348418 | 19, 1 => 13948724771026860 | 19, 2 => 13944581979061323 | 19, 3 => 13964535497362356
+  | 20, 0 => 21424883234467438 | 20, 1 => 13880790397258675 | 20, 2 => 13992257544482929 | 20, 3 => 13911433134776418
+  | 21, 0 => 21523560643750708 | 21, 1 => 13840312621508967 | 21, 2 => 13909805428440936 | 21, 3 => 13884920667260239
+  | 22, 0 => 21547988385896750 | 22, 1 => 13864738960558497 | 22, 2 => 13925871068367912 | 22, 3 => 13922086171306486
+  | 23, 0 => 21991974221298419 | 23, 1 => 13874406170169817 | 23, 2 => 13843418605445619 | 23, 3 => 13921740581889721
+  | 24, 0 => 22970396358241514 | 24, 1 => 13973858861288700 | 24, 2 => 13887026039715110 | 24, 3 => 13903801315280499
+  | 25, 0 => 23095710530000129 | 25, 1 => 13994880900185536 | 25, 2 => 13970588364828731 | 25, 3 => 13645051521305723
+  | 26, 0 => 22997496843723366 | 26, 1 => 13914202464057517 | 26, 2 => 13910515167238530 | 26, 3 => 13931655391758318
+  | 27, 0 => 23424344620321633 | 27, 1 => 13984843323360800 | 27, 2 => 13951586990743599 | 27, 3 => 13970687434889482
+  | 28, 0 => 44339653168382208 | 28, 1 => 13829092866113182 | 28, 2 => 13773711241644611 | 28, 3 => 13970656835041217
+  | 29, 0 => 44426879399578986 | 29, 1 => 13924856653509281 | 29, 2 => 13852717711566187 | 29, 3 => 13874067269900570
+  | 30, 0 => 80973374794959893 | 30, 1 => 13655842839971436 | 30, 2 => 15979422342514282 | 30, 3 => 13917435198915644
+  | 31, 0 => 85927442913866852 | 31, 1 => 0 | 31, 2 => 0 | 31, 3 => 0
   | _, _ => 0
 
 def boxNLo : ℕ → ℕ → ℕ × ℕ × ℕ
-  |  1, 0 => (13847448958132576, 102, 1252) |  1, 1 => (10459335847806044, 72, 953) |  1, 2 => (9384080220566154, 52, 1252) |  1, 3 => (8666585281636264, 52, 953)
-  |  2, 0 => (13764832505231406, 102, 1274) |  2, 1 => (10376719162109514, 72, 968) |  2, 2 => (9376894723592060, 52, 1274) |  2, 3 => (8647724538904763, 52, 968)
-  |  3, 0 => (14183109020049857, 102, 1252) |  3, 1 => (10794996336644365, 72, 953) |  3, 2 => (9773716734663235, 52, 1252) |  3, 3 => (9056221795733346, 52, 953)
-  |  4, 0 => (13766567992480562, 102, 1274) |  4, 1 => (10378454649358670, 72, 968) |  4, 2 => (9380404267744335, 52, 1274) |  4, 3 => (8651234083057039, 52, 968)
-  |  5, 0 => (13886636649214453, 102, 1252) |  5, 1 => (10498523538887921, 72, 953) |  5, 2 => (9431044378800900, 52, 1252) |  5, 3 => (8713549439871011, 52, 953)
-  |  6, 0 => (13939146915537176, 102, 1274) |  6, 1 => (10551033572415284, 72, 968) |  6, 2 => (9599030603367418, 52, 1274) |  6, 3 => (8869860418680122, 52, 968)
-  |  7, 0 => (16222109379700233, 102, 1252) |  7, 1 => (12897644861700803, 72, 953) |  7, 2 => (12141216175174761, 52, 1252) |  7, 3 => (11423721236244872, 52, 953)
-  |  8, 0 => (13792199234334576, 102, 1274) |  8, 1 => (10404085891212684, 72, 968) |  8, 2 => (9417681527140609, 52, 1274) |  8, 3 => (8688511342453313, 52, 968)
-  |  9, 0 => (13910108667893118, 102, 1252) |  9, 1 => (10521995557566586, 72, 953) |  9, 2 => (9466851028235330, 52, 1252) |  9, 3 => (8749356089305441, 52, 953)
-  | 10, 0 => (13829651438167297, 102, 1274) | 10, 1 => (10441538095045405, 72, 968) | 10, 2 => (9463965901363185, 52, 1274) | 10, 3 => (8734795716675889, 52, 968)
-  | 11, 0 => (14241726075845456, 102, 1252) | 11, 1 => (10853613392439964, 72, 953) | 11, 2 => (9851893903012397, 52, 1252) | 11, 3 => (9134398964082507, 52, 953)
-  | 12, 0 => (13964249578694543, 102, 1274) | 12, 1 => (10576136235572651, 72, 968) | 12, 2 => (9645751496399496, 52, 1274) | 12, 3 => (8916581311712200, 52, 968)
-  | 13, 0 => (14077743030538060, 102, 1252) | 13, 1 => (10689629920211528, 72, 953) | 13, 2 => (9683306114141246, 52, 1252) | 13, 3 => (8965811175211356, 52, 953)
-  | 14, 0 => (14594766101232989, 102, 1274) | 14, 1 => (11220549945775294, 72, 968) | 14, 2 => (10481390164708755, 52, 1274) | 14, 3 => (9752219980021459, 52, 968)
-  | 15, 0 => (31943526979029471, 102, 1252) | 15, 1 => (29158749607291968, 72, 953) | 15, 2 => (28588133066409756, 52, 1252) | 15, 3 => (27810038776281665, 52, 953)
-  | 16, 0 => (16749429999091646, 126, 1549) | 16, 1 => (10484792049461263, 72, 968) | 16, 2 => (10275473719487076, 52, 1379) | 16, 3 => (8864747108604070, 52, 968)
-  | 17, 0 => (16869498655825537, 126, 1523) | 17, 1 => (10604860938990515, 72, 953) | 17, 2 => (10220972912620365, 52, 1367) | 17, 3 => (8848803667644977, 52, 953)
-  | 18, 0 => (16786882202924367, 126, 1549) | 18, 1 => (10522244253293985, 72, 968) | 18, 2 => (10229481156876430, 52, 1379) | 18, 3 => (8835085677656388, 52, 968)
-  | 19, 0 => (17205158717742819, 126, 1523) | 19, 1 => (10940521427828836, 72, 953) | 19, 2 => (10610609426717447, 52, 1367) | 19, 3 => (9238440181742059, 52, 953)
-  | 20, 0 => (16788617690173523, 126, 1549) | 20, 1 => (10523979740543141, 72, 968) | 20, 2 => (10232990701028705, 52, 1379) | 20, 3 => (8838595221808664, 52, 968)
-  | 21, 0 => (16908686346907415, 126, 1523) | 21, 1 => (10644048630072392, 72, 953) | 21, 2 => (10267937070855112, 52, 1367) | 21, 3 => (8895767825879724, 52, 953)
-  | 22, 0 => (16961196613230138, 126, 1549) | 22, 1 => (10696558663599755, 72, 968) | 22, 2 => (10451617036651788, 52, 1379) | 22, 3 => (9057221557431747, 52, 968)
-  | 23, 0 => (19242204160389112, 126, 1523) | 23, 1 => (13077952819658764, 72, 953) | 23, 2 => (12976198439178221, 52, 1367) | 23, 3 => (11604029194202833, 52, 953)
-  | 24, 0 => (26504057384098319, 202, 2466) | 24, 1 => (11035106039705469, 72, 968) | 24, 2 => (11668386077220906, 52, 1379) | 24, 3 => (9495855275898170, 52, 968)
-  | 25, 0 => (26621966817656861, 202, 2423) | 25, 1 => (11153015706059371, 72, 953) | 25, 2 => (11687957340774612, 52, 1367) | 25, 3 => (9534780771278537, 52, 953)
-  | 26, 0 => (26541509587931040, 202, 2466) | 26, 1 => (11072558243538191, 72, 968) | 26, 2 => (11714670451443482, 52, 1379) | 26, 3 => (9542139650120746, 52, 968)
-  | 27, 0 => (26953584225609199, 202, 2423) | 27, 1 => (11484633540932749, 72, 953) | 27, 2 => (12073000215551679, 52, 1367) | 27, 3 => (9919823646055604, 52, 953)
-  | 28, 0 => (40176577896981086, 244, 2958) | 28, 1 => (12461625101154062, 72, 968) | 28, 2 => (14738631354494391, 52, 1379) | 28, 3 => (10993295135400227, 52, 968)
-  | 29, 0 => (40176577896981086, 244, 2956) | 29, 1 => (12460232821703481, 72, 953) | 29, 2 => (14682009325411265, 52, 1367) | 29, 3 => (10986304039362809, 52, 953)
-  | 30, 0 => (40176577896981086, 212, 2958) | 30, 1 => (17692416481453913, 72, 968) | 30, 2 => (25444558488714242, 52, 1379) | 30, 3 => (16298498398282846, 52, 968)
-  | 31, 0 => (40176577896981086, 212, 2940) | 31, 1 => (0, 0, 0) | 31, 2 => (0, 0, 0) | 31, 3 => (0, 0, 0)
+  |  1, 0 => (14027955799738219, 102, 1252) |  1, 1 => (10639848620080472, 72, 953) |  1, 2 => (9597519021893035, 52, 1252) |  1, 3 => (8880076623279819, 52, 953)
+  |  2, 0 => (13905046488764066, 102, 1274) |  2, 1 => (10516939076310959, 72, 968) |  2, 2 => (9553357921505637, 52, 1274) |  2, 3 => (8824241430318589, 52, 968)
+  |  3, 0 => (14485391731791697, 102, 1252) |  3, 1 => (11097284979054990, 72, 953) |  3, 2 => (10129027471240998, 52, 1252) |  3, 3 => (9411585072627782, 52, 953)
+  |  4, 0 => (13907199117084508, 102, 1274) |  4, 1 => (10519091704631401, 72, 968) |  4, 2 => (9555830057932975, 52, 1274) |  4, 3 => (8826713566745927, 52, 968)
+  |  5, 0 => (14074560184968262, 102, 1252) |  5, 1 => (10686453005310515, 72, 953) |  5, 2 => (9656204245071517, 52, 1252) |  5, 3 => (8938761846458301, 52, 953)
+  |  6, 0 => (14112248420338962, 102, 1274) |  6, 1 => (10724141007885856, 72, 968) |  6, 2 => (9822613273688850, 52, 1274) |  6, 3 => (9093496782501802, 52, 968)
+  |  7, 0 => (17237457705130015, 102, 1252) |  7, 1 => (14101883408218895, 72, 953) |  7, 2 => (13345359686450180, 52, 1252) |  7, 3 => (12627917287836965, 52, 953)
+  |  8, 0 => (13927928193390968, 102, 1274) |  8, 1 => (10539820780937861, 72, 968) |  8, 2 => (9582521793498836, 52, 1274) |  8, 3 => (8853405302311788, 52, 968)
+  |  9, 0 => (14095289261274722, 102, 1252) |  9, 1 => (10707182081616975, 72, 953) |  9, 2 => (9682163222922101, 52, 1252) |  9, 3 => (8964720824308885, 52, 953)
+  | 10, 0 => (13972379950300569, 102, 1274) | 10, 1 => (10584272537847462, 72, 968) | 10, 2 => (9640411737576043, 52, 1274) | 10, 3 => (8911295246388995, 52, 968)
+  | 11, 0 => (14552725193328200, 102, 1252) | 11, 1 => (11164618440591493, 72, 953) | 11, 2 => (10213671672270064, 52, 1252) | 11, 3 => (9496229273656849, 52, 953)
+  | 12, 0 => (14112537814868543, 102, 1274) | 12, 1 => (10724430402415436, 72, 968) | 12, 2 => (9821124377387908, 52, 1274) | 12, 3 => (9092007886200860, 52, 968)
+  | 13, 0 => (14279898882752297, 102, 1252) | 13, 1 => (10891791703094550, 72, 953) | 13, 2 => (9914161968462986, 52, 1252) | 13, 3 => (9196719569849770, 52, 953)
+  | 14, 0 => (14793185410310270, 102, 1274) | 14, 1 => (11444053981702534, 72, 968) | 14, 2 => (10704796894611481, 52, 1274) | 14, 3 => (9975680403424433, 52, 968)
+  | 15, 0 => (39032060001085189, 102, 1252) | 15, 1 => (36303321697254516, 72, 953) | 15, 2 => (35732604876139971, 52, 1252) | 15, 3 => (34954563143166914, 52, 953)
+  | 16, 0 => (16882589546650337, 126, 1549) | 16, 1 => (10617983347762896, 72, 968) | 16, 2 => (10444705023708749, 52, 1379) | 16, 3 => (9034081005849238, 52, 968)
+  | 17, 0 => (17049950614534091, 126, 1523) | 17, 1 => (10785344648442011, 72, 953) | 17, 2 => (10434329492767503, 52, 1367) | 17, 3 => (9062258676672660, 52, 953)
+  | 18, 0 => (16927041303559938, 126, 1549) | 18, 1 => (10662435104672498, 72, 968) | 18, 2 => (10405860178505248, 52, 1379) | 18, 3 => (9011565210237228, 52, 968)
+  | 19, 0 => (17507386546587569, 126, 1523) | 19, 1 => (11242781007416528, 72, 953) | 19, 2 => (10965837942115466, 52, 1367) | 19, 3 => (9593767126020624, 52, 953)
+  | 20, 0 => (16929193931880380, 126, 1549) | 20, 1 => (10664587732992939, 72, 968) | 20, 2 => (10408332314932587, 52, 1379) | 20, 3 => (9014037346664566, 52, 968)
+  | 21, 0 => (17096554999764134, 126, 1523) | 21, 1 => (10831949033672054, 72, 953) | 21, 2 => (10493014715945985, 52, 1367) | 21, 3 => (9120943899851143, 52, 953)
+  | 22, 0 => (17134243235134835, 126, 1549) | 22, 1 => (10869637036247394, 72, 968) | 22, 2 => (10675115530688461, 52, 1379) | 22, 3 => (9280820562420441, 52, 968)
+  | 23, 0 => (20259452519925887, 126, 1523) | 23, 1 => (14284065461611736, 72, 953) | 23, 2 => (14182170157324648, 52, 1367) | 23, 3 => (12810099341229806, 52, 953)
+  | 24, 0 => (26639549792205490, 202, 2466) | 24, 1 => (11170714908369194, 72, 968) | 24, 2 => (11832865414006754, 52, 1379) | 24, 3 => (9660588258406515, 52, 968)
+  | 25, 0 => (26806910860089244, 202, 2423) | 25, 1 => (11338076209048308, 72, 953) | 25, 2 => (11902916863982218, 52, 1367) | 25, 3 => (9749988902804784, 52, 953)
+  | 26, 0 => (26684001549115091, 202, 2466) | 26, 1 => (11215166665278795, 72, 968) | 26, 2 => (11890755358083960, 52, 1379) | 26, 3 => (9718478202483721, 52, 968)
+  | 27, 0 => (27264346792142722, 202, 2423) | 27, 1 => (11795512568022826, 72, 953) | 27, 2 => (12434425313330182, 52, 1367) | 27, 3 => (10281497352152748, 52, 953)
+  | 28, 0 => (43452662339840848, 244, 2964) | 28, 1 => (12636681211942570, 72, 968) | 28, 2 => (14913076727320899, 52, 1379) | 28, 3 => (11168307633664469, 52, 968)
+  | 29, 0 => (42920938703057588, 244, 2956) | 29, 1 => (12690780853599228, 72, 953) | 29, 2 => (14911958814682372, 52, 1367) | 29, 3 => (11216809576332557, 52, 953)
+  | 30, 0 => (47815898978596080, 212, 2958) | 30, 1 => (17914630082948079, 72, 968) | 30, 2 => (25665070065713075, 52, 1379) | 30, 3 => (16524058590991804, 52, 968)
+  | 31, 0 => (47815898978596080, 212, 2940) | 31, 1 => (0, 0, 0) | 31, 2 => (0, 0, 0) | 31, 3 => (0, 0, 0)
   | _, _ => (0, 0, 0)
 
 def boxNHi : ℕ → ℕ → ℕ × ℕ × ℕ
@@ -153,10 +152,10 @@ def boxNHi : ℕ → ℕ → ℕ × ℕ × ℕ
   | 25, 0 => (0, 0, 0) | 25, 1 => (0, 0, 0) | 25, 2 => (0, 0, 0) | 25, 3 => (0, 0, 0)
   | 26, 0 => (0, 0, 0) | 26, 1 => (0, 0, 0) | 26, 2 => (0, 0, 0) | 26, 3 => (0, 0, 0)
   | 27, 0 => (0, 0, 0) | 27, 1 => (0, 0, 0) | 27, 2 => (0, 0, 0) | 27, 3 => (0, 0, 0)
-  | 28, 0 => (33496846286090278, 244, 4349) | 28, 1 => (0, 0, 0) | 28, 2 => (0, 0, 0) | 28, 3 => (0, 0, 0)
-  | 29, 0 => (33575786031090323, 244, 4274) | 29, 1 => (0, 0, 0) | 29, 2 => (0, 0, 0) | 29, 3 => (0, 0, 0)
-  | 30, 0 => (45316297397811923, 212, 4012) | 30, 1 => (0, 0, 0) | 30, 2 => (0, 0, 0) | 30, 3 => (0, 0, 0)
-  | 31, 0 => (44244078644038570, 212, 4012) | 31, 1 => (0, 0, 0) | 31, 2 => (0, 0, 0) | 31, 3 => (0, 0, 0)
+  | 28, 0 => (33583598572175404, 244, 4349) | 28, 1 => (0, 0, 0) | 28, 2 => (0, 0, 0) | 28, 3 => (0, 0, 0)
+  | 29, 0 => (33691232745960297, 244, 4274) | 29, 1 => (0, 0, 0) | 29, 2 => (0, 0, 0) | 29, 3 => (0, 0, 0)
+  | 30, 0 => (48837123593071488, 212, 4033) | 30, 1 => (0, 0, 0) | 30, 2 => (0, 0, 0) | 30, 3 => (0, 0, 0)
+  | 31, 0 => (48428987748103632, 212, 4033) | 31, 1 => (0, 0, 0) | 31, 2 => (0, 0, 0) | 31, 3 => (0, 0, 0)
   | _, _ => (0, 0, 0)
 
 def helperPairStages (amask pm : ℕ) : List (P1_7.Bank × ℕ) :=
@@ -218,10 +217,66 @@ private def checkOneBox (smask pm : ℕ) : Bool :=
 private def checkBoxesForPM (pm : ℕ) : Bool :=
   (List.range 31).all (fun i => checkOneBox (i + 1) pm)
 
-private theorem boxes_pm0_ok : checkBoxesForPM 0 = true := by decide +kernel
-private theorem boxes_pm1_ok : checkBoxesForPM 1 = true := by decide +kernel
-private theorem boxes_pm2_ok : checkBoxesForPM 2 = true := by decide +kernel
-private theorem boxes_pm3_ok : checkBoxesForPM 3 = true := by decide +kernel
+/-- `checkOneAS` with the normal-half helper test first (it decides almost every box). -/
+def checkOneASR (smask pm a s : ℕ) : Bool :=
+  let capE := boxE smask pm
+  let (effL, eL, vL) := boxNLo smask pm
+  let (effH, eH, vH) := boxNHi smask pm
+  let amask := 31 ^^^ smask
+  let hp := helperPairStages amask pm
+  let hpLen := Nat.ble 2 hp.length
+  let hpE := hpLen && earlyHalfFastOk hp a s capE
+  let hpNL := hpLen && Nat.blt 0 effL && normalHalfFastOk hp a s baseOC baseSC effL eL vL
+  let hpNH := hpLen && Nat.blt 0 effH && normalHalfFastOk hp a s baseOC baseSC effH eH vH
+  let solo := soloStages a s
+  let soloOk :=
+    if a == 2 && Nat.ble s 30 then
+      Nat.ble (seedCap s) capE ||
+      (Nat.ble 30 s && (
+        (Nat.ble lowFee capE && earlyHalfFastOk solo 2 s capE) ||
+        (Nat.blt 0 effL && Nat.ble lowFee effL && normalHalfFastOk solo 2 s baseOC baseSC effL eL vL) ||
+        (Nat.blt 0 effH && Nat.ble lowFee effH && normalHalfFastOk solo 2 s baseOC baseSC effH eH vH)))
+    else if a == 2 then
+      (Nat.ble lowFee capE && earlyHalfFastOk solo 2 s capE) ||
+      (Nat.blt 0 effL && Nat.ble lowFee effL && normalHalfFastOk solo 2 s baseOC baseSC effL eL vL) ||
+      (Nat.blt 0 effH && Nat.ble lowFee effH && normalHalfFastOk solo 2 s baseOC baseSC effH eH vH)
+    else
+      earlyHalfFastOk solo a s capE ||
+      (Nat.blt 0 effL && normalHalfFastOk solo a s baseOC baseSC effL eL vL) ||
+      (Nat.blt 0 effH && normalHalfFastOk solo a s baseOC baseSC effH eH vH)
+  hpNL || hpE || hpNH || soloOk
+
+theorem checkOneASR_eq (smask pm a s : ℕ) : checkOneASR smask pm a s = checkOneAS smask pm a s := by
+  unfold checkOneASR checkOneAS
+  simp only [Bool.or_comm, Bool.or_left_comm]
+
+private def checkRangeSR (smask pm a : ℕ) : ℕ → Bool
+  | 0 => true
+  | s + 1 => checkOneASR smask pm a (s + 1) && checkRangeSR smask pm a s
+
+private theorem checkRangeSR_eq (smask pm a : ℕ) :
+    ∀ n, checkRangeSR smask pm a n = checkRangeS smask pm a n
+  | 0 => by simp only [checkRangeSR, checkRangeS]
+  | n + 1 => by simp only [checkRangeSR, checkRangeS, checkOneASR_eq, checkRangeSR_eq smask pm a n]
+
+private def checkOneBoxR (smask pm : ℕ) : Bool :=
+  if smask == 31 && pm != 0 then true
+  else [2, 3, 4, 5, 6, 7].all (fun a => checkRangeSR smask pm a (smaxMask smask a))
+
+private def checkBoxesForPMR (pm : ℕ) : Bool :=
+  (List.range 31).all (fun i => checkOneBoxR (i + 1) pm)
+
+private theorem checkBoxesForPMR_eq (pm : ℕ) : checkBoxesForPMR pm = checkBoxesForPM pm := by
+  simp only [checkBoxesForPMR, checkBoxesForPM, checkOneBoxR, checkOneBox, checkRangeSR_eq]
+
+private theorem boxes_pm0_ok : checkBoxesForPM 0 = true := by
+  rw [← checkBoxesForPMR_eq]; decide +kernel
+private theorem boxes_pm1_ok : checkBoxesForPM 1 = true := by
+  rw [← checkBoxesForPMR_eq]; decide +kernel
+private theorem boxes_pm2_ok : checkBoxesForPM 2 = true := by
+  rw [← checkBoxesForPMR_eq]; decide +kernel
+private theorem boxes_pm3_ok : checkBoxesForPM 3 = true := by
+  rw [← checkBoxesForPMR_eq]; decide +kernel
 
 private theorem checkOneAS_of_boxes {smask pm a s : ℕ}
     (hsm1 : 1 ≤ smask) (hsm31 : smask ≤ 31) (hpm : pm ≤ 3)
@@ -467,7 +522,7 @@ private inductive HelperKind {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word 
       (jd2 : 2 ≤ jetDegree G) (jd7 : jetDegree G ≤ 7)
       (sd1 : 1 ≤ seedDegree G) (sd56 : seedDegree G ≤ 56)
       (sdLt : seedDegree G < forbidCutoff k (jetDegree G))
-      (wtConst : jetDegree G * 128471 - 1 ≤
+      (wtConst : jetDegree G * 128409 - 1 ≤
         RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw)
 
 private def HelperKind.ex {h : ℕ} {D : PoleData h} {Crt : CRTLift D} {word : K1.I → L} {k : Fin 5} :
@@ -481,12 +536,12 @@ private def HelperKind.isNonaff {h : ℕ} {D : PoleData h} {Crt : CRTLift D} {wo
   | .nonaff .. => True
   | _ => False
 
-private def classifyHelper {h : ℕ} (lo : 2449 ≤ h) (hi : h ≤ 2600) {D : PoleData h}
+private def classifyHelper {h : ℕ} (lo : 2507 ≤ h) (hi : h ≤ 2662) {D : PoleData h}
     (Crt : CRTLift D) (word : K1.I → L) (k : Fin 5) : HelperKind Crt word k :=
   if hex : ∃ G : Jet, Common (evaluated Crt word (helperBank k).shape (helperCutoff k h)) G then
     let G := Classical.choose hex
     let com := Classical.choose_spec hex
-    have hiAll : h ≤ 33929 := hi.trans (by decide)
+    have hiAll : h ≤ 33989 := hi.trans (by decide)
     have hcaps := helper_common_caps k Crt word lo hiAll com.1 com.2.2.1 com.2.1 com.2.2.2
     have hprime : Prime G := Prefix6969MiddleTransfer.prime_of_irred com.1
     if hjd1 : jetDegree G = 1 then
@@ -495,12 +550,12 @@ private def classifyHelper {h : ℕ} (lo : 2449 ≤ h) (hi : h ≤ 2600) {D : Po
       have h1 : 1 ≤ jetDegree G := hcaps.2.1
       let phys : HelperPhysicalModel.Model Crt G :=
         Classical.choice (HelperPhysicalModel.exists_model Crt com.1 com.2.1)
-      have hwt : jetDegree G * 128471 - 1 ≤
+      have hwt : jetDegree G * 128409 - 1 ≤
           RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw := by
         have h1' := HelperWeightCap.weight_lower phys com.1.ne_zero (131071 - h) (by omega)
         rw [hcaps.1] at h1'
-        have h2 : 128471 * jetDegree G ≤ (131071 - h) * jetDegree G := Nat.mul_le_mul_right _ (by omega)
-        have h3 : jetDegree G * 128471 = 128471 * jetDegree G := Nat.mul_comm _ _
+        have h2 : 128409 * jetDegree G ≤ (131071 - h) * jetDegree G := Nat.mul_le_mul_right _ (by omega)
+        have h3 : jetDegree G * 128409 = 128409 * jetDegree G := Nat.mul_comm _ _
         omega
       .nonaff G phys com hprime hcaps.1 (by omega) hcaps.2.2.1 hcaps.2.2.2.1 hcaps.2.2.2.2
         (seed_lt_forbidCutoff k lo hi Crt word phys com.1 hcaps.1 com.2.2.1 (by omega) hcaps.2.2.1 com.2.2.2) hwt
@@ -522,13 +577,13 @@ private theorem isRelPrime_of_not_associated {G₁ G₂ : Jet}
     · exact p1.not_isUnit h1u
     · exact hna ⟨hq2u.unit, hq2.symm⟩
 
-private theorem avoids_helper_of_not_associated {h : ℕ} (lo : 2449 ≤ h) (hi : h ≤ 2600)
+private theorem avoids_helper_of_not_associated {h : ℕ} (lo : 2507 ≤ h) (hi : h ≤ 2662)
     {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L) (k : Fin 5)
     (hk : HelperKind Crt word k) {G : Jet} (primeG : Prime G) (slG : G.natDegree = 1)
     (usG : UsesSeed G) (hna : ¬ Associated G hk.ex) :
     ∃ Q ∈ evaluated Crt word (helperBank k).shape (helperCutoff k h), ¬ G ∣ Q := by
   by_contra hall; push Not at hall
-  have hiAll : h ≤ 33929 := hi.trans (by decide)
+  have hiAll : h ≤ 33989 := hi.trans (by decide)
   cases hk with
   | unit hno => exact hno G ⟨primeG.irreducible, by omega, usG, hall⟩
   | aff H com primeH _ _ _ =>
@@ -551,22 +606,22 @@ private theorem exists_atMostOne_fail {α : Type*} (P : α → Prop)
       exact hne ((List.Nodup.getElem_inj_iff hnd).mp heq)
     exact (hpair _ _ hne_val).resolve_right hi0
 
-private theorem avoids_solo {h : ℕ} (lo : 2449 ≤ h) (hi : h ≤ 2600)
+private theorem avoids_solo {h : ℕ} (lo : 2507 ≤ h) (hi : h ≤ 2662)
     {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G)
     (irr : Irreducible G) (sl : G.natDegree = 1) (us : UsesSeed G)
     (ha2 : 2 ≤ jetDegree G) (hs1 : 1 ≤ seedDegree G)
-    (hwt : jetDegree G * 128471 - 1 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw)
+    (hwt : jetDegree G * 128409 - 1 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw)
     (hquad : jetDegree G = 2 → lowThresh ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw)
     (h2s : jetDegree G = 2 → 30 ≤ seedDegree G) :
     ∀ st ∈ soloStages (jetDegree G) (seedDegree G),
-      ∃ Q ∈ evaluated Crt word st.1.shape (HelperSource.cutoffCount st.1.shape 179643 h st.2 - 1), ¬ G ∣ Q := by
+      ∃ Q ∈ evaluated Crt word st.1.shape (HelperSource.cutoffCount st.1.shape 179613 h st.2 - 1), ¬ G ∣ Q := by
   intro st hst
   set a := jetDegree G; set s := seedDegree G
   unfold soloStages at hst
   by_cases ha2e : a = 2
   · simp only [ha2e, beq_self_eq_true, ↓reduceIte] at hst
-    have hw2 : 299103 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw := hquad ha2e
+    have hw2 : 298959 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw := hquad ha2e
     by_cases hs31 : 31 ≤ s
     · simp only [hs31, ↓reduceIte] at hst
       simp only [stages_a2_31, List.mem_cons, List.not_mem_nil, or_false] at hst
@@ -592,7 +647,7 @@ private theorem avoids_solo {h : ℕ} (lo : 2449 ≤ h) (hi : h ≤ 2600)
     by_cases ha3e : a = 3
     · simp only [ha3e, beq_self_eq_true, ↓reduceIte] at hst
       have ha : 3 ≤ a := by omega
-      have hw3 : 385412 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw := by omega
+      have hw3 : 385226 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw := by omega
       by_cases hs26 : 26 ≤ s
       · simp only [hs26, ↓reduceIte] at hst
         simp only [stages_a3_26, List.mem_cons, List.not_mem_nil, or_false] at hst
@@ -749,7 +804,7 @@ private theorem avoids_solo {h : ℕ} (lo : 2449 ≤ h) (hi : h ≤ 2600)
       by_cases ha4e : a = 4
       · simp only [ha4e, beq_self_eq_true, ↓reduceIte] at hst
         have ha : 4 ≤ a := by omega
-        have hw4 : 513883 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw := by omega
+        have hw4 : 513635 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw := by omega
         by_cases hs12 : 12 ≤ s
         · simp only [hs12, ↓reduceIte] at hst
           simp only [stages_a4_12, List.mem_cons, List.not_mem_nil, or_false] at hst
@@ -772,7 +827,7 @@ private theorem avoids_solo {h : ℕ} (lo : 2449 ≤ h) (hi : h ≤ 2600)
       · have ha4b : (a == 4) = false := beq_false_of_ne ha4e
         simp only [ha4b, Bool.false_eq_true, ↓reduceIte] at hst
         have ha : 5 ≤ a := by omega
-        have hw5 : 642354 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw := by omega
+        have hw5 : 642044 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw := by omega
         simp only [stages_a5_1, List.mem_cons, List.not_mem_nil, or_false] at hst
         rcases hst with rfl | rfl | rfl | rfl | rfl | rfl
         · exact avoids_a5_1_s0 lo hi Crt word phys irr sl us ha hw5 hs1
@@ -784,14 +839,14 @@ private theorem avoids_solo {h : ℕ} (lo : 2449 ≤ h) (hi : h ≤ 2600)
 
 private theorem prime_boxPiece {u del} {M : Model u del} {Γ : Finset K}
     (F : Family M Γ) {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2449 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2600)
+    (lo : 2507 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2662)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G)
     (prime : Prime G) (sl : G.natDegree = 1) (us : UsesSeed G)
     (jd2 : 2 ≤ jetDegree G) (jd7 : jetDegree G ≤ 7)
     (sd1 : 1 ≤ seedDegree G) (sd56 : seedDegree G ≤ 56)
-    (wtConst : jetDegree G * 128471 - 1 ≤
+    (wtConst : jetDegree G * 128409 - 1 ≤
       RawPhysicalDegree.weight (131071 - M.overhead.toNat) (131071 - M.overhead.toNat - 1) phys.raw)
     (smask pm : ℕ) (hsm1 : 1 ≤ smask) (hsm31 : smask ≤ 31) (hpm : pm ≤ 3)
     (h31 : smask = 31 → pm = 0)
@@ -809,7 +864,7 @@ private theorem prime_boxPiece {u del} {M : Model u del} {Γ : Finset K}
   dsimp only at hchk
   have hrows_hp : ∀ st ∈ helperPairStages (31 ^^^ smask) pm,
       ∃ Q ∈ evaluated Crt (word M) st.1.shape
-        (HelperSource.cutoffCount st.1.shape 179643 M.overhead.toNat st.2 - 1), ¬ G ∣ Q := by
+        (HelperSource.cutoffCount st.1.shape 179613 M.overhead.toNat st.2 - 1), ¬ G ∣ Q := by
     intro st hst
     unfold helperPairStages at hst
     simp only [List.mem_append] at hst
@@ -818,7 +873,7 @@ private theorem prime_boxPiece {u del} {M : Model u del} {Γ : Finset K}
           (fun k => ((31 ^^^ smask) &&& (1 <<< k.val)) != 0)).map
           (fun k => (helperBank k, helperReserve k)),
           ∃ Q ∈ evaluated Crt (word M) st'.1.shape
-            (HelperSource.cutoffCount st'.1.shape 179643 M.overhead.toNat st'.2 - 1), ¬ G ∣ Q := by
+            (HelperSource.cutoffCount st'.1.shape 179613 M.overhead.toNat st'.2 - 1), ¬ G ∣ Q := by
         intro st' hst'
         obtain ⟨k, hk, rfl⟩ := List.mem_map.mp hst'
         exact havH k (List.mem_filter.mp hk).2
@@ -847,7 +902,7 @@ private theorem prime_boxPiece {u del} {M : Model u del} {Γ : Finset K}
   have ofEarly : ∀ (stages : List (P1_7.Bank × ℕ)),
       earlyHalfFastOk stages a s (boxE smask pm) = true →
       (∀ st ∈ stages, ∃ Q ∈ evaluated Crt (word M) st.1.shape
-        (HelperSource.cutoffCount st.1.shape 179643 M.overhead.toNat st.2 - 1), ¬ G ∣ Q) →
+        (HelperSource.cutoffCount st.1.shape 179613 M.overhead.toNat st.2 - 1), ¬ G ∣ Q) →
       BoxPiece F Crt (zeroSet F G) smask pm := by
     intro stages hok hr
     obtain ⟨hspOk, hle⟩ := earlyHalfFastOk_spec stages a s (boxE smask pm) hok
@@ -856,7 +911,7 @@ private theorem prime_boxPiece {u del} {M : Model u del} {Γ : Finset K}
       0 < (boxNLo smask pm).1 →
       normalHalfFastOk stages a s baseOC baseSC (boxNLo smask pm).1 (boxNLo smask pm).2.1 (boxNLo smask pm).2.2 = true →
       (∀ st ∈ stages, ∃ Q ∈ evaluated Crt (word M) st.1.shape
-        (HelperSource.cutoffCount st.1.shape 179643 M.overhead.toNat st.2 - 1), ¬ G ∣ Q) →
+        (HelperSource.cutoffCount st.1.shape 179613 M.overhead.toNat st.2 - 1), ¬ G ∣ Q) →
       BoxPiece F Crt (zeroSet F G) smask pm := by
     intro stages hpos hok hr
     obtain ⟨hspOk, heff, he, hv⟩ := normalHalfFastOk_spec stages a s baseOC baseSC _ _ _ hok
@@ -866,7 +921,7 @@ private theorem prime_boxPiece {u del} {M : Model u del} {Γ : Finset K}
       0 < (boxNHi smask pm).1 →
       normalHalfFastOk stages a s baseOC baseSC (boxNHi smask pm).1 (boxNHi smask pm).2.1 (boxNHi smask pm).2.2 = true →
       (∀ st ∈ stages, ∃ Q ∈ evaluated Crt (word M) st.1.shape
-        (HelperSource.cutoffCount st.1.shape 179643 M.overhead.toNat st.2 - 1), ¬ G ∣ Q) →
+        (HelperSource.cutoffCount st.1.shape 179613 M.overhead.toNat st.2 - 1), ¬ G ∣ Q) →
       BoxPiece F Crt (zeroSet F G) smask pm := by
     intro stages hpos hok hr
     obtain ⟨hspOk, heff, he, hv⟩ := normalHalfFastOk_spec stages a s baseOC baseSC _ _ _ hok
@@ -907,7 +962,7 @@ private theorem prime_boxPiece {u del} {M : Model u del} {Γ : Finset K}
           have hseq : soloStages (jetDegree G) (seedDegree G) = soloStages 2 s :=
             congrArg (fun x => soloStages x s) ha2
           have hrows2 : ∀ st ∈ soloStages 2 s, ∃ Q ∈ evaluated Crt (word M) st.1.shape
-              (HelperSource.cutoffCount st.1.shape 179643 M.overhead.toNat st.2 - 1), ¬ G ∣ Q :=
+              (HelperSource.cutoffCount st.1.shape 179613 M.overhead.toNat st.2 - 1), ¬ G ∣ Q :=
             fun st hst => hrows st (hseq.symm ▸ hst)
           rcases hq with (⟨_, hokE⟩ | ⟨⟨hposL, _⟩, hokL⟩) | ⟨⟨hposH, _⟩, hokH⟩
           · exact ofEarly (soloStages 2 s) (by rw [ha2]; exact hokE) hrows2
@@ -939,7 +994,7 @@ private theorem prime_boxPiece {u del} {M : Model u del} {Γ : Finset K}
       · exact ofNormL _ hposL hokL hrows
       · exact ofNormH _ hposH hokH hrows
 
-/-! ### 4. Main Unconditional Count Theorem on `[2449, 2600]` -/
+/-! ### 4. Main Unconditional Count Theorem on `[2507, 2662]` -/
 
 private theorem mkRGS5 (na : Fin 5 → Prop) (eqv : Fin 5 → Fin 5 → Prop)
     (hrefl : ∀ i, eqv i i) (hsym : ∀ i j, eqv i j → eqv j i)
@@ -1162,16 +1217,16 @@ private theorem rgs_has_class (r : Fin 5 → Fin 6) (hr : isRGS (r 0) (r 1) (r 2
   · exact ⟨3, h⟩
   · exact ⟨4, h⟩
 
-/-- **UNCONDITIONAL `[2449, 2600]` COUNT THEOREM (`Band2429.NearModel.count`)**:
-Closes all 152 heights `2449 ≤ M.overhead ≤ 2600` (`A = 179,643`, `H = 33,929`) with
+/-- **UNCONDITIONAL `[2507, 2662]` COUNT THEOREM (`Band2429.NearModel.count`)**:
+Closes all 152 heights `2507 ≤ M.overhead ≤ 2662` (`A = 179,662`, `H = 33,911`) with
 `Γ.card ≤ 274,798,000,000,000,000`! -/
 theorem count {u del} {M : Model u del} {Γ : Finset K}
     (F : Family M Γ) {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2449 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2600)
+    (lo : 2507 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2662)
     (noPoleBlock : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (noPoleProd : ∀ i : I, (poleProduct D).eval (algebraMap K L (K1.node i)) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ)) :
-    Γ.card ≤ 274798000000000000 := by
+    Γ.card ≤ 274794858862949083 := by
   -- Step 1: Classify all 5 helper banks and build canonical RGS partition `r : Fin 5 → Fin 6`!
   let hk : ∀ k : Fin 5, HelperKind Crt (word M) k :=
     fun k => classifyHelper lo hi Crt (word M) k
@@ -1299,7 +1354,7 @@ theorem count {u del} {M : Model u del} {Γ : Finset K}
       fitsAnyBook (prof.prefixCap + f + (baseOC + dOC) * e + (baseSC + dSC) * v)
         (prof.degCap + e) (prof.widCap + v) = true →
       Nonempty (NormalPiece F Crt E f e v) →
-      Γ.card ≤ 274798000000000000 := by
+      Γ.card ≤ 274794858862949083 := by
     intro f e v hfit ⟨PE⟩
     rw [← hprof_OC, ← hprof_SC] at hfit
     exact count_of_fitsAnyBook R lo hi noPoleBlock noPoleProd residues PE hprof_OC_ge hprof_SC_ge hfit

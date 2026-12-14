@@ -2407,14 +2407,6 @@ private theorem eval_hasse_of_taylor_eq_sum {R : Type} [CommRing R] {M : ℕ}
     (h : taylor x U = ∑ i : Fin M, monomial i.val (a i)) (i : Fin M) :
     (hasseDeriv i.val U).eval x = a i := by
   rw [← taylor_coeff, h, coeff_jetSum, dite_eq_left i.isLt]
-theorem mapped_chartPolynomial_degree {R : Type} [CommRing R] {f : Row 4} {P : Ideal GeoJets}
-    (φ : ChartRing f P →+* R) : ((chartPolynomial f P).map φ).natDegree < taylorLength := by
-  rw [chartPolynomial, Polynomial.map_taylor, natDegree_taylor, Polynomial.map_sum]
-  simp only [map_monomial]
-  apply Nat.lt_of_le_of_lt (natDegree_sum_le_of_forall_le _ _ (n := 133671) ?_)
-    (by decide : 133671 < taylorLength)
-  intro i _
-  exact (natDegree_monomial_le _).trans (Nat.le_of_lt_succ i.isLt)
 private theorem taylor_mapped_chartPolynomial {R : Type} [CommRing R]
     {f : Row 4} {P : Ideal GeoJets} (φ : ChartRing f P →+* R) :
     taylor (φ (chartCenter f P)) ((chartPolynomial f P).map φ) =
@@ -2818,120 +2810,6 @@ set_option backward.isDefEq.respectTransparency false
 namespace K1_13_7_2_4_2
 noncomputable section
 open Polynomial K1_13 K1_13_6 K1_13_7_2_4
-theorem onChart_zero {f : Row 4} {P : Ideal GeoJets} {Q : Row 4}
-    (hQ : toGeneric Q ∈ P) : onChart f P Q = 0 :=
-  Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mem_map_of_mem _ hQ)
-private theorem coefficientDerivative_C (c : (Polynomial Geom)) :
-    coefficientDerivative (MvPolynomial.C c) = MvPolynomial.C (derivative c) := by
-  classical
-  ext m
-  rw [coefficientDerivative, MvPolynomial.coeff_sum]
-  simp only [MvPolynomial.coeff_monomial, Finset.sum_ite_eq', MvPolynomial.coeff_C]
-  split_ifs <;> simp_all [MvPolynomial.mem_support_iff, MvPolynomial.coeff_C]
-private theorem coefficientDerivative_X (i : Fin 4) :
-    coefficientDerivative (MvPolynomial.X i) = 0 := by
-  classical
-  simp [coefficientDerivative, MvPolynomial.support_X]
-private theorem derivation_of_partial {f : Row 4} {P : Ideal GeoJets}
-    {δ : Derivation Geom (ChartRing f P) (ChartRing f P)} (hδ : FollowsFlow f P δ)
-    {Q : Row 4} (hQ : separant Q = 0) :
-    δ (onChart f P Q) = onChart f P (partialFlow Q) := by
-  rw [hδ, flowNumerator, hQ, mul_zero, sub_zero, map_mul, ← mul_assoc,
-    mul_comm (inverseSeparant f P), separant_mul_inverse, one_mul]
-theorem chartCenter_deriv {f : Row 4} {P : Ideal GeoJets}
-    {δ : Derivation Geom (ChartRing f P) (ChartRing f P)} (hδ : FollowsFlow f P δ) :
-    δ (chartCenter f P) = 1 := by
-  rw [chartCenter, derivation_of_partial hδ (by simp [separant])]
-  simp [partialFlow, coefficientDerivative_C]
-theorem chartConstants_deriv {f : Row 4} {P : Ideal GeoJets}
-    {δ : Derivation Geom (ChartRing f P) (ChartRing f P)} (hδ : FollowsFlow f P δ) (a : Geom) :
-    δ (chartConstants f P a) = 0 := by
-  change δ (onChart f P (MvPolynomial.C (C a))) = 0
-  rw [derivation_of_partial hδ (by simp [separant])]
-  simp [partialFlow, coefficientDerivative_C]
-private theorem chart_shift {f : Row 4} {P : Ideal GeoJets}
-    {δ : Derivation Geom (ChartRing f P) (ChartRing f P)} (hδ : FollowsFlow f P δ)
-    (i : Fin 3) :
-    δ (onChart f P (MvPolynomial.X i.castSucc)) =
-      (↑(i.val + 1) : ChartRing f P) * onChart f P (MvPolynomial.X i.succ) := by
-  have hc (a : ℕ) : MvPolynomial.C (C (a : Geom)) = (a : Row 4) := by simp
-  rw [derivation_of_partial hδ (by
-    rw [separant, show (3 : Fin 4) = Fin.last 3 by decide]
-    exact MvPolynomial.pderiv_X_of_ne (Fin.castSucc_ne_last i))]
-  fin_cases i <;>
-    norm_num [partialFlow, coefficientDerivative_X, Fin.sum_univ_three, MvPolynomial.pderiv_X,
-      Pi.single_apply, Fin.castSucc, Fin.succ, hc] <;> rw [map_ofNat]
-private theorem flow_image {f : Row 4} {P : Ideal GeoJets}
-    {δ : Derivation Geom (ChartRing f P) (ChartRing f P)} (hδ : FollowsFlow f P δ)
-    (Q : Row 4) :
-    onChart f P (flowNumerator f Q) = onChart f P (separant f) * δ (onChart f P Q) := by
-  rw [hδ, ← mul_assoc, separant_mul_inverse, one_mul]
-set_option linter.overlappingInstances false in
-private theorem cleared_rule {R k : Type*} [CommRing R] [CommRing k] [Algebra k R] [Module k R]
-    (δ : Derivation k R R) (s v : R) (a : ℕ) :
-    s * (s * δ (s ^ a * v)) - (a : R) * (s * δ s) * (s ^ a * v) =
-      s ^ (a + 2) * δ v := by
-  cases a with
-  | zero => simp [pow_two, mul_assoc]
-  | succ a =>
-    rw [δ.leibniz, δ.leibniz_pow, Nat.succ_sub_one, pow_add s (a+1) 2, pow_succ' s a]
-    simp only [smul_eq_mul, nsmul_eq_mul]
-    ring
-private theorem chart_iterate {f : Row 4} {P : Ideal GeoJets}
-    {δ : Derivation Geom (ChartRing f P) (ChartRing f P)} (hδ : FollowsFlow f P δ)
-    (n : ℕ) :
-    onChart f P (jetNumerator f n) =
-      onChart f P (separant f) ^ (2*n) * (δ^[n]) (onChart f P (MvPolynomial.X 0)) := by
-  induction n with
-  | zero => simp [jetNumerator]
-  | succ n ih =>
-    simp only [jetNumerator, clearedStep, map_sub, map_mul, map_natCast, flow_image hδ]
-    rw [ih, show 2*(n+1) = 2*n+2 by omega, Function.iterate_succ_apply']
-    exact cleared_rule (k := Geom) (R := ChartRing f P) δ _ _ (2*n)
-theorem chart_factorial_unit (f : Row 4) (P : Ideal GeoJets) {n : ℕ}
-    (hn : n < K1.p) : IsUnit (↑n.factorial : ChartRing f P) := by
-  rw [← map_natCast (chartConstants f P)]
-  exact (K1_13_7_1.factorial_cast_ne_zero hn).isUnit.map (chartConstants f P)
-private theorem chart_iterate_small {f : Row 4} {P : Ideal GeoJets}
-    {δ : Derivation Geom (ChartRing f P) (ChartRing f P)} (hδ : FollowsFlow f P δ)
-    {n : ℕ} (hn : n < 4) :
-    (δ^[n]) (onChart f P (MvPolynomial.X 0)) =
-      (↑n.factorial : ChartRing f P) * onChart f P (MvPolynomial.X ⟨n, hn⟩) := by
-  induction n with
-  | zero => simp
-  | succ n ih =>
-    have hn' : n < 3 := by omega
-    rw [Function.iterate_succ_apply', ih (by omega), δ.leibniz, δ.map_natCast]
-    simp only [smul_eq_mul, mul_zero, add_zero]
-    rw [show (⟨n, by omega⟩ : Fin 4) = (⟨n, hn'⟩ : Fin 3).castSucc by rfl,
-      chart_shift hδ, Nat.factorial_succ, Nat.cast_mul]
-    rw [show (⟨n, hn'⟩ : Fin 3).succ = (⟨n+1, hn⟩ : Fin 4) by exact Fin.ext rfl]
-    change _ * ((↑(n+1) : ChartRing f P) * _) = (↑(n+1) : ChartRing f P) * _ * _
-    ring
-private theorem chart_iterate_jet {f : Row 4} {P : Ideal GeoJets}
-    {δ : Derivation Geom (ChartRing f P) (ChartRing f P)} (hδ : FollowsFlow f P δ)
-    (i : Fin taylorLength) :
-    (δ^[i.val]) (onChart f P (MvPolynomial.X 0)) =
-      (↑i.val.factorial : ChartRing f P) * chartJet f P i := by
-  rw [chartJet]
-  split_ifs with hi
-  · exact chart_iterate_small hδ hi
-  · rw [chart_iterate hδ]
-    have hmul : inverseSeparant f P * onChart f P (separant f) = 1 := by
-      rw [mul_comm, separant_mul_inverse]
-    have hc : (↑i.val.factorial : ChartRing f P) *
-        chartConstants f P (↑i.val.factorial : Geom)⁻¹ = 1 := by
-      rw [← map_natCast (chartConstants f P), ← map_mul,
-        mul_inv_cancel₀ (K1_13_7_1.factorial_cast_ne_zero
-          (i.isLt.trans (by decide : taylorLength < K1.p))), map_one]
-    have hpow : inverseSeparant f P ^ (2*i.val) * onChart f P (separant f) ^ (2*i.val) = 1 := by
-      rw [← mul_pow, hmul, one_pow]
-    symm
-    calc
-      _ = ((↑i.val.factorial : ChartRing f P) * chartConstants f P (↑i.val.factorial : Geom)⁻¹) *
-          (inverseSeparant f P ^ (2*i.val) * onChart f P (separant f) ^ (2*i.val)) *
-          (δ^[i.val]) (onChart f P (MvPolynomial.X 0)) := by ring
-      _ = _ := by rw [hc, hpow, mul_one, one_mul]
 private theorem coeff_jet_sum {R : Type*} [CommRing R] {M : ℕ} (a : Fin M → R) (i : Fin M) :
     (∑ j : Fin M, monomial j.val (a j)).coeff i.val = a i := by
   classical
@@ -2945,49 +2823,6 @@ private theorem eval_hasse_of_taylor_eq_sum {R : Type*} [CommRing R] {M : ℕ}
     (h : taylor x U = ∑ i : Fin M, monomial i.val (a i)) (i : Fin M) :
     (hasseDeriv i.val U).eval x = a i := by
   rw [← taylor_coeff, h, coeff_jet_sum]
-private theorem eval_hasse_chartJet {f : Row 4} {P : Ideal GeoJets} (i : Fin taylorLength) :
-    (hasseDeriv i.val (chartPolynomial f P)).eval (chartCenter f P) = chartJet f P i := by
-  refine eval_hasse_of_taylor_eq_sum ?_ i
-  rw [chartPolynomial, taylor_taylor, add_neg_cancel, taylor_zero]
-theorem chartPolynomial_degree (f : Row 4) (P : Ideal GeoJets) :
-    (chartPolynomial f P).natDegree < taylorLength := by
-  simpa only [Polynomial.map_id] using mapped_chartPolynomial_degree
-    (RingHom.id (ChartRing f P))
-private theorem terminated_iterate {f : Row 4} {P : Ideal GeoJets}
-    {δ : Derivation Geom (ChartRing f P) (ChartRing f P)} (hδ : FollowsFlow f P δ)
-    (hmem : toGeneric (membershipTest f) ∈ P) :
-    (δ^[taylorLength]) (onChart f P (MvPolynomial.X 0)) = 0 := by
-  have h := onChart_zero (f := f) hmem
-  rw [membershipTest, chart_iterate hδ, ← mul_zero (onChart f P (separant f) ^ (2*taylorLength))]
-    at h
-  exact ((IsUnit.of_mul_eq_one _ (separant_mul_inverse f P)).pow _).mul_left_cancel h
-theorem chartTaylor_shift {f : Row 4} {P : Ideal GeoJets}
-    {δ : Derivation Geom (ChartRing f P) (ChartRing f P)} (hδ : FollowsFlow f P δ)
-    (hmem : toGeneric (membershipTest f) ∈ P) (n : ℕ) :
-    δ ((hasseDeriv n (chartPolynomial f P)).eval (chartCenter f P)) =
-      (↑(n + 1) : ChartRing f P) *
-        (hasseDeriv (n+1) (chartPolynomial f P)).eval (chartCenter f P) := by
-  let U := chartPolynomial f P
-  let x := chartCenter f P
-  let y := onChart f P (MvPolynomial.X 0)
-  have hdeg : U.natDegree < taylorLength := chartPolynomial_degree f P
-  change δ ((hasseDeriv n U).eval x) = (↑(n+1) : ChartRing f P) * (hasseDeriv (n+1) U).eval x
-  by_cases hn : n < taylorLength
-  · have hit (i : ℕ) (hi : i ≤ taylorLength) :
-        (δ^[i]) y = (↑i.factorial : ChartRing f P) * (hasseDeriv i U).eval x := by
-      rcases lt_or_eq_of_le hi with hi | rfl
-      · rw [eval_hasse_chartJet (⟨i, hi⟩ : Fin taylorLength)]
-        exact chart_iterate_jet hδ ⟨i, hi⟩
-      · rw [hasseDeriv_eq_zero_of_lt_natDegree U _ hdeg, eval_zero, mul_zero]
-        exact terminated_iterate hδ hmem
-    have h := hit (n+1) (by omega)
-    rw [Function.iterate_succ_apply', hit n hn.le, δ.leibniz, δ.map_natCast,
-      Nat.factorial_succ, Nat.cast_mul] at h
-    simp only [smul_eq_mul, mul_zero, add_zero, mul_assoc] at h
-    rw [mul_left_comm (↑(n+1) : ChartRing f P)] at h
-    exact (chart_factorial_unit f P (hn.trans (by decide : taylorLength < K1.p))).mul_left_cancel h
-  · rw [hasseDeriv_eq_zero_of_lt_natDegree U n (by omega),
-      hasseDeriv_eq_zero_of_lt_natDegree U (n+1) (by omega), eval_zero, map_zero, mul_zero]
 end
 end K1_13_7_2_4_2
 end

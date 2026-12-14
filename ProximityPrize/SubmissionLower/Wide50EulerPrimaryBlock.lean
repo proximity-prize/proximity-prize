@@ -308,14 +308,6 @@ theorem chooseMin_at (f g : Line) (x : ℤ) :
   split <;> simp [min_def, *]
 
 
-def ReceiptTree.receipt (b : BandCuts) : ReceiptTree (Line × Line) → Span → ℤ
-  | .leaf pair, s => s.charge b pair.1 pair.2
-  | .fork cond yes no, s =>
-    if s.hi ≤ s.lo then 0 else
-      let parts := s.split cond
-      yes.receipt b parts.1 + no.receipt b parts.2
-
-
 end KoalaLinearWindow
 
 end Merged_KoalaLinearWindow
@@ -329,63 +321,6 @@ namespace Low48PrimaryPivot
 open K1_13_2_3 KoalaLinearWindow KoalaPiecewiseTriangle Finset
 open scoped BigOperators
 open Low48PrimaryPivot (contactExpr contactExpr_eq)
-theorem contact_ge_iff (p : Triple) (q : ℤ) (h : p.index ≤ 1650) :
-    q ≤ (p.contact : ℤ) ↔
-      (p.f : ℤ) ≤ 1650-q ∧
-      (p.c : ℤ)+3*(p.f : ℤ) ≥ 3*q-9900+5*(p.index : ℤ) ∧
-      (p.c : ℤ)+2*(p.f : ℤ) ≥ q-4950+3*(p.index : ℤ) ∧
-      (p.c : ℤ)+(p.f : ℤ) ≥ 2*q-4950+2*(p.index : ℤ) := by
-  rcases p with ⟨b,c,f⟩
-  let r := b%3
-  let t := b/3
-  have hr : r < 3 := Nat.mod_lt _ (by decide)
-  have hbt : 3*t+r = b := by dsimp [r,t]; omega
-  have he := contactExpr_eq c f r t hr (by rwa [hbt])
-  rw [hbt] at he
-  rw [← he]
-  simp only [contactExpr, Expr.at, Expr.const, Line.at, zero_mul, add_zero, le_min_iff]
-  simp only [Triple.index, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat] at *
-  have hbt' : (b : ℤ) = 3*(t : ℤ)+(r : ℤ) := by omega
-  omega
-def sectionWidth (j f : ℕ) : ℤ := ((j : ℤ)-3*(f : ℤ))/2+1
-def sectionFloor (j f : ℕ) (q : ℤ) : ℤ :=
-  max 0 (max
-    (3*q-9900+5*(j : ℤ)-3*(f : ℤ))
-    (max (q-4950+3*(j : ℤ)-2*(f : ℤ)) (2*q-4950+2*(j : ℤ)-(f : ℤ))))
-theorem section_count (j f : ℕ) (q : ℤ) (hf : (f : ℤ) ≤ 1650-q) (hj : j ≤ 1650)
-    (h : 3*f ≤ j) :
-    (((Ico (0 : ℤ) (sectionWidth j f)).filter fun c =>
-        q ≤ (((Triple.mk (j-2*c.toNat-3*f) c.toNat f).contact) : ℤ)).card : ℤ) =
-      max 0 (sectionWidth j f-sectionFloor j f q) := by
-  have hset : ((Ico (0 : ℤ) (sectionWidth j f)).filter fun c =>
-        q ≤ (((Triple.mk (j-2*c.toNat-3*f) c.toNat f).contact) : ℤ)) =
-      Ico (sectionFloor j f q) (sectionWidth j f) := by
-    ext c
-    simp only [mem_filter,mem_Ico,sectionFloor,max_le_iff]
-    constructor
-    · rintro ⟨⟨hc,hu⟩,hq⟩
-      have hidx : (Triple.mk (j-2*c.toNat-3*f) c.toNat f).index = j := by
-        simp only [Triple.index]
-        dsimp [sectionWidth] at hu
-        omega
-      have hh : (Triple.mk (j-2*c.toNat-3*f) c.toNat f).index ≤ 1650 := by rw [hidx]; exact hj
-      rw [contact_ge_iff _ _ hh,hidx] at hq
-      dsimp only at hq
-      simp only [Int.toNat_of_nonneg hc] at hq
-      omega
-    · rintro ⟨⟨hc,h₁,h₂,h₃⟩,hu⟩
-      refine ⟨⟨hc,hu⟩,?_⟩
-      have hidx : (Triple.mk (j-2*c.toNat-3*f) c.toNat f).index = j := by
-        simp only [Triple.index]
-        dsimp [sectionWidth] at hu
-        omega
-      have hh : (Triple.mk (j-2*c.toNat-3*f) c.toNat f).index ≤ 1650 := by rw [hidx]; exact hj
-      rw [contact_ge_iff _ _ hh,hidx]
-      dsimp only
-      simp only [Int.toNat_of_nonneg hc]
-      omega
-  rw [hset,Int.card_Ico]
-  omega
 end Low48PrimaryPivot
 
 end Merged_Low48PrimaryPivotThreshold
@@ -400,92 +335,6 @@ set_option maxHeartbeats 1500000
 namespace KoalaLinearWindow
 open Finset KoalaPiecewiseTriangle
 open scoped BigOperators
-
-def Span.sumLine (s : Span) (f : Line) : ℤ :=
-  if s.lo < s.hi then (s.hi-s.lo)*(2*f.a+f.d*(s.lo+s.hi-1))/2 else 0
-
-private theorem twice_sum_line (a d : ℤ) (n : ℕ) :
-    2*(∑ i ∈ range n, (a+d*(i : ℤ))) =
-      (n : ℤ)*(2*a+d*((n : ℤ)-1)) := by
-  induction n with
-  | zero => simp
-  | succ n ih =>
-    rw [sum_range_succ, mul_add, ih]
-    simp only [Nat.cast_succ]
-    ring
-
-theorem Span.sumLine_eq (s : Span) (f : Line) :
-    s.sumLine f = ∑ x ∈ s.finset, f.at x := by
-  unfold sumLine
-  rw [s.sum_eq_range]
-  by_cases hs : s.lo < s.hi
-  · rw [ite_eq_left hs]
-    have h (i : ℕ) : f.at (s.lo+(i : ℤ)) = (f.a+f.d*s.lo)+f.d*(i : ℤ) := by
-      simp [Line.at]
-      ring
-    simp_rw [h]
-    have he := twice_sum_line (f.a+f.d*s.lo) f.d s.size
-    have hn : (s.size : ℤ) = s.hi-s.lo := by unfold size; omega
-    rw [hn] at he
-    rw [← Int.mul_ediv_cancel_left (∑ i ∈ range s.size, (f.a+f.d*s.lo+f.d*(i : ℤ)))
-      (by decide : (2 : ℤ) ≠ 0),he]
-    congr 1
-    ring
-  · rw [ite_eq_right hs]
-    have h : s.size = 0 := by unfold size; omega
-    simp [h]
-
-def ReceiptTree.sumPositive : ReceiptTree Line → Span → ℤ
-  | .leaf f, s => (s.keep f).sumLine f
-  | .fork cond yes no, s =>
-    if s.hi ≤ s.lo then 0 else
-      let pair := s.split cond
-      yes.sumPositive pair.1 + no.sumPositive pair.2
-
-theorem ReceiptTree.sumPositive_eq (t : ReceiptTree Line) (s : Span) :
-    t.sumPositive s = ∑ x ∈ s.finset, max 0 ((t.eval x).at x) := by
-  induction t generalizing s with
-  | leaf f =>
-    rw [ReceiptTree.sumPositive,Span.sumLine_eq,split_sum s f]
-    have eq (x : ℤ) : (ReceiptTree.leaf f).eval x = f := rfl
-    simp only [eq]
-    have hpos : (∑ x ∈ (s.split f).1.finset, max 0 (f.at x)) =
-          ∑ x ∈ (s.keep f).finset, f.at x := by
-      apply sum_congr rfl
-      intro x hx
-      rw [max_eq_right (((mem_keep s f x).mp hx).2)]
-    have hneg : (∑ x ∈ (s.split f).2.finset, max 0 (f.at x)) = 0 := by
-      apply sum_eq_zero
-      intro x hx
-      rw [Span.split,mem_keep] at hx
-      simp only [Line.at,neg_mul] at hx
-      change max 0 (f.a+f.d*x) = 0
-      rw [max_eq_left (by omega)]
-    rw [hpos,hneg,add_zero]
-  | fork cond yes no ihy ihn =>
-    rw [ReceiptTree.sumPositive]
-    split
-    · rename_i h
-      have hz : s.finset = ∅ := by
-        apply Finset.eq_empty_iff_forall_notMem.mpr
-        intro x hx
-        have hx' := mem_Ico.mp hx
-        omega
-      simp [hz]
-    dsimp only
-    rw [ihy,ihn,split_sum s cond]
-    congr 1
-    · apply sum_congr rfl
-      intro x hx
-      rw [Span.split,mem_keep] at hx
-      simp [ReceiptTree.eval,hx.2]
-    · apply sum_congr rfl
-      intro x hx
-      rw [Span.split,mem_keep] at hx
-      have hh : ¬0 ≤ cond.at x := by
-        simp only [Line.at,neg_mul] at hx ⊢
-        omega
-      simp [ReceiptTree.eval,hh]
 
 end KoalaLinearWindow
 
@@ -514,29 +363,6 @@ theorem countTree_at (j q r x : ℤ) :
   simp only [widthLine,Line.at]
   omega
 
-def uncharged (j q : ℤ) : ℤ :=
-  let fmax := min (j/3) (1650-q)
-  let c0 := (countTree j q 0).sumPositive (paritySpan fmax 0)
-  let c1 := (countTree j q 1).sumPositive (paritySpan fmax 1)
-  c0+c1
-
-def totalAtIndex (j : ℤ) : ℤ :=
-  let s0 := paritySpan (j/3) 0
-  let s1 := paritySpan (j/3) 1
-  s0.sumLine (widthLine j 0) + s1.sumLine (widthLine j 1)
-
-def binWeight (w : Window) (j q : ℤ) : ℤ :=
-  max 0 (min (min (j+1) (1651-(w.offsetLo : ℤ))) (q+(w.gradeHi : ℤ)-3000) -
-    max (1650-(w.offsetHi : ℤ)) (q+(w.gradeLo : ℤ)-3000))
-
-def binAt (w : Window) (j : ℕ) : ℤ :=
-  let total := totalAtIndex j
-  let q0 := w.diagonalHi
-  ((List.range (w.diagonalHi+1-w.diagonalLo)).map fun i : ℕ =>
-    let q : ℤ := 4650-(q0 : ℤ)+(i : ℤ)
-    let volume := binWeight w j q
-    if volume = 0 then 0 else volume*(total-uncharged j q)).sum
-
 end Low48PrimaryPivot
 
 end Merged_Low48PrimaryPivotSectionSum
@@ -552,53 +378,6 @@ namespace Low48PrimaryPivot
 open Finset KoalaLinearWindow KoalaPiecewiseTriangle
 open scoped BigOperators
 open Low48PrimaryPivot (paritySpan widthLine countTree countTree_at)
-
-private theorem sum_by_parity (m : ℤ) (f : ℤ → ℤ) :
-    (∑ a ∈ Ico (0:ℤ) (m+1), f a) =
-      (∑ u ∈ (paritySpan m 0).finset, f (2*u)) +
-        ∑ u ∈ (paritySpan m 1).finset, f (2*u+1) := by
-  let idx (r : ℤ) := (paritySpan m r).finset
-  have htwo : Ico (0:ℤ) 2 = {0,1} := by decide
-  have hsum : (∑ r ∈ Ico (0:ℤ) 2, ∑ u ∈ idx r, f (2*u+r)) =
-      (∑ u ∈ idx 0, f (2*u)) + (∑ u ∈ idx 1, f (2*u+1)) := by
-    rw [htwo]
-    simp
-  rw [← hsum, Finset.sum_sigma']
-  refine sum_bij (fun a _ => (⟨a%2,a/2⟩ : Sigma (fun _ : ℤ => ℤ))) ?_ ?_ ?_ ?_
-  · intro a ha
-    simp only [mem_sigma,mem_Ico,idx,Span.finset,paritySpan] at ha ⊢
-    omega
-  · intro a _ b _ he
-    have hmod := congrArg Sigma.fst he
-    have hdiv := congrArg (fun p : Sigma (fun _ : ℤ => ℤ) => p.snd) he
-    change a%2 = b%2 at hmod
-    change a/2 = b/2 at hdiv
-    omega
-  · rintro ⟨r,u⟩ hx
-    simp only [mem_sigma,mem_Ico,idx,Span.finset,paritySpan] at hx
-    refine ⟨2*u+r,mem_Ico.mpr (by omega),?_⟩
-    have hm : (2*u+r)%2 = r := by omega
-    have hd : (2*u+r)/2 = u := by omega
-    simp [hm,hd]
-  · intro a _
-    change f a = f (2*(a/2)+a%2)
-    congr 1
-    omega
-
-theorem totalAtIndex_eq (j : ℤ) :
-    totalAtIndex j = ∑ f ∈ Ico (0:ℤ) (j/3+1), ((j-3*f)/2+1) := by
-  rw [sum_by_parity]
-  unfold totalAtIndex
-  simp only [Span.sumLine_eq,widthLine,Line.at]
-  congr 1 <;> apply sum_congr rfl <;> intro u _ <;> omega
-
-theorem uncharged_eq (j q : ℤ) :
-    uncharged j q = ∑ f ∈ Ico (0:ℤ) (min (j/3) (1650-q)+1),
-      max 0 ((j-3*f)/2+1 -
-        max 0 (max (3*q-9900+5*j-3*f)
-          (max (q-4950+3*j-2*f) (2*q-4950+2*j-f)))) := by
-  rw [sum_by_parity]
-  simp only [uncharged,ReceiptTree.sumPositive_eq,countTree_at,add_zero]
 
 end Low48PrimaryPivot
 
@@ -617,26 +396,6 @@ namespace Wide50EulerPrimary
 open K1_13_2 K1_13_2_3
 open scoped BigOperators
 
-private def reduceFlag (F : Flag) (a b : ℕ) : Flag :=
-  ⟨F.degree - a - b, F.lower - 3*b, F.upper - 3*b,
-    F.cap - b, F.order - 2*b⟩
-
-private theorem residual_eq (F : Flag) (a b : ℕ) :
-    residualFlag F (Powers.expand ⟨a,b,0⟩) = reduceFlag F a b := by
-  simp [residualFlag, reduceFlag, factorFlag, Powers.expand, Fin.sum_univ_succ, sub_sub]
-  constructor <;> ring
-
-/-- Two residual factors give a direct arithmetic formula for one compact block. -/
-def twoFactorBound (k : ℕ) (i : BlockIndex) (a b : ℕ) : ℕ :=
-  let F := TaperNormalize.initialFlag k i
-  if F.order ≤ 0 then 0 else
-    let active := oldCount (TaperNormalize.activeFlag k i)
-    let lower := max 0 (max (kernelLower F) (kernelLower (reduceFlag F a b)))
-    (min active (oldCount F - lower)).toNat
-
-theorem twoFactorBound_eq (k : ℕ) (i : BlockIndex) (a b : ℕ) :
-    twoFactorBound k i a b = TaperNormalize.bound k i (Powers.expand ⟨a,b,0⟩) := by
-  simp only [twoFactorBound, TaperNormalize.bound, residual_eq]
 def denN (u : ℕ) : ℕ :=
   let q := u / 6
   let r := u % 6
@@ -737,17 +496,6 @@ def kernelLowerI (F : Flag) : ℤ :=
 theorem kernelLower_eq : kernelLower = kernelLowerI := by
   funext F
   simp only [kernelLower, kernelLowerI, oldCount_eq, targetCount_eq]
-
-def twoFactorBoundI (k : ℕ) (i : BlockIndex) (a b : ℕ) : ℕ :=
-  let F := TaperNormalize.initialFlag k i
-  if F.order ≤ 0 then 0 else
-    let active := oldCountI (TaperNormalize.activeFlag k i)
-    let lower := max 0 (max (kernelLowerI F) (kernelLowerI (reduceFlag F a b)))
-    (min active (oldCountI F - lower)).toNat
-
-theorem twoFactorBoundI_eq (k : ℕ) (i : BlockIndex) (a b : ℕ) :
-    twoFactorBoundI k i a b = twoFactorBound k i a b := by
-  simp only [twoFactorBoundI, twoFactorBound, oldCount_eq, kernelLower_eq]
 
 end Wide50EulerPrimary
 

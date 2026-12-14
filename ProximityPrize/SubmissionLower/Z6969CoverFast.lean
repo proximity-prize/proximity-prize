@@ -162,54 +162,21 @@ def TFD (m B J U rows pole reserve jet slope weight seed lo hi : ℕ) : Bool :=
   Nat.blt
     (Nat.add (Nat.add (Nat.mul (triF U) rows) (Nat.mul (Nat.mul hi (Nat.mul 2 (Nat.add U 1))) pole))
       (lp (termD U seed B J lo hi jet slope weight
-          (Nat.sub (Nat.mul m 179643) (Nat.mul (Nat.mul 2 lo) reserve)) (Nat.sub 131071 hi))
+          (Nat.sub (Nat.mul m 179613) (Nat.mul (Nat.mul 2 lo) reserve)) (Nat.sub 131071 hi))
         (capL (limF J U seed) B J jet slope)))
     (Nat.mul (triF U)
-      (volA (Nat.sub (Nat.mul m 179643) (Nat.mul (Nat.mul 2 hi) reserve)) B J (Nat.sub 131071 lo)))
+      (volA (Nat.sub (Nat.mul m 179613) (Nat.mul (Nat.mul 2 hi) reserve)) B J (Nat.sub 131071 lo)))
 
 theorem TFD_eq (m B J U rows pole reserve jet slope weight seed lo hi : ℕ) (hw : hi < 131071) :
     TFD m B J U rows pole reserve jet slope weight seed lo hi =
       TFB m B J U rows pole reserve jet slope weight seed lo hi := by
   unfold TFD TFB
   have : termD U seed B J lo hi jet slope weight
-          (Nat.sub (Nat.mul m 179643) (Nat.mul (Nat.mul 2 lo) reserve)) (Nat.sub 131071 hi) =
+          (Nat.sub (Nat.mul m 179613) (Nat.mul (Nat.mul 2 lo) reserve)) (Nat.sub 131071 hi) =
       termB U seed B J lo hi jet slope weight
-          (Nat.sub (Nat.mul m 179643) (Nat.mul (Nat.mul 2 lo) reserve)) (Nat.sub 131071 hi) :=
+          (Nat.sub (Nat.mul m 179613) (Nat.mul (Nat.mul 2 lo) reserve)) (Nat.sub 131071 hi) :=
     funext fun k => termD_eq _ _ _ _ _ _ _ _ _ _ _ k (by simp only [Nat.sub_eq]; omega)
   rw [this]
 
-
-open Research6969.PhysicalWindow in
-theorem triangular_of_fastD (b : Request) (lo hi : ℕ) (hh : hi < 131071)
-    (h : TFD b.shape.m b.shape.B b.shape.J b.shape.U b.bank.nodeRows b.bank.poleMoment
-      b.reserve b.jet b.slope b.weight b.seed lo hi = true) : Triangular b lo hi := by
-  rw [TFD_eq _ _ _ _ _ _ _ _ _ _ _ _ _ hh] at h
-  exact triangular_of_fast b lo hi h
-
-open Research6969.PhysicalWindow in
-def triCheckD (b : Request) (lo hi : ℕ) : Bool :=
-  TFD b.shape.m b.shape.B b.shape.J b.shape.U b.bank.nodeRows b.bank.poleMoment
-    b.reserve b.jet b.slope b.weight b.seed lo hi
-
-open Research6969.PhysicalWindow in
-theorem check_congr (t1 t2 : ℕ → ℕ → Bool) (last : ℕ) (h : ∀ lo hi, hi ≤ last → t1 lo hi = t2 lo hi)
-    (ends : List ℕ) : ∀ first, Compact.check t1 last first ends = Compact.check t2 last first ends := by
-  induction ends with
-  | nil => intro first; rfl
-  | cons hi ends ih =>
-    intro first
-    simp only [Compact.check]
-    by_cases hc : first ≤ hi ∧ hi ≤ last
-    · rw [h first hi hc.2, ih]
-    · simp [hc]
-
-open Research6969.PhysicalWindow in
-theorem triangleCover2 {b : Request} {last first : ℕ} {ends : List ℕ} (hl : last < 131071)
-    (h : Compact.check (triCheckD b) last first ends = true) : Cover (Triangular b) last first ends := by
-  have e := check_congr (triCheckD b) (Compact.triCheck b) last (fun lo hi hh => by
-    unfold triCheckD Compact.triCheck
-    exact TFD_eq _ _ _ _ _ _ _ _ _ _ _ _ _ (by omega)) ends first
-  rw [e] at h
-  exact Compact.triangleCover h
 
 end ZCover

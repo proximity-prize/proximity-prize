@@ -20,14 +20,6 @@ def Good (a : Shape) (u : ℕ) (tests : ∀ q : Fin (a.b+1), Type) : Prop :=
 def testDebit (a : Shape) (C : ℕ) (tests : ∀ q : Fin (a.b+1), Type)
     [∀ q, Fintype (tests q)] : ℕ := ∑ q, Fintype.card (tests q) * (C+1+(a.b-q.val))
 
-theorem index_good (a : Shape) (u : ℕ) :
-    Good a u (fun q => K1_13_4_2_3_1.IndexedTests a u q.val) :=
-  fun α => K1_13_4_2_3_1.indexed_tests a α u
-
-theorem layer_good (a : Shape) (u : ℕ) (cut : ℕ → ℕ) (hc : ∀ q, cut q ≤ q) :
-    Good a u (fun q => K1_13_4_2_3_1.LayerTests a (a.b+a.j-u) q.val (cut q.val)) :=
-  fun α => K1_13_4_2_3_1.layer_tests a α (a.b+a.j-u) (Nat.sub_le _ _) cut hc
-
 private theorem coeff_test_zero_iff27 {a : Shape} {q C : ℕ} {α : Geom}
     {F : PhysicalRow} {G : RawRow} {D : (Polynomial Geom)} (hD : D ≠ 0)
     (w : JetCoeff a q → Geom) (p : PhysicalRow →ₗ[Geom] (JetCoeff a q → (Polynomial Geom)))
@@ -139,4 +131,3 @@ theorem separable_bound {Γ s} (P : PoleData Γ s) (L : ResidueChart P) (a : Sha
   exact (codim_antitone V hsub).trans hdim
 end
 end Koala6971.PoleRanks
-#print axioms Koala6971.PoleRanks.separable_bound

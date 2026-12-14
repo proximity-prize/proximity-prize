@@ -1510,36 +1510,6 @@ end
 
 section ComputableMoments2
 
-private def sumPow2B (f : ℕ → ℕ) (a : ℕ) : ℕ → ℕ
-  | 0 => f a
-  | d + 1 => sumPow2B f a d + sumPow2B f (a + 2 ^ d) d
-
-private theorem sumPow2B_eq (f : ℕ → ℕ) (d : ℕ) : ∀ a,
-    sumPow2B f a d = ∑ j ∈ Finset.range (2 ^ d), f (a + j) := by
-  induction d with
-  | zero => intro a; simp [sumPow2B]
-  | succ d ih =>
-    intro a
-    rw [sumPow2B, ih a, ih (a + 2 ^ d), pow_succ, mul_two, Finset.sum_range_add]
-    congr 1; apply Finset.sum_congr rfl; intro j _; rw [Nat.add_assoc]
-
-private def sum223 (f : ℕ → ℕ) : ℕ :=
-  sumPow2B f 0 7 + sumPow2B f 128 6 + sumPow2B f 192 4 +
-    sumPow2B f 208 3 + sumPow2B f 216 2 + sumPow2B f 220 1 + sumPow2B f 222 0
-
-private theorem sum223_eq (f : ℕ → ℕ) :
-    sum223 f = ∑ q ∈ Finset.range 223, f q := by
-  unfold sum223
-  rw [sumPow2B_eq, sumPow2B_eq, sumPow2B_eq, sumPow2B_eq, sumPow2B_eq, sumPow2B_eq, sumPow2B_eq]
-  change (∑ j ∈ Finset.range 128, f (0 + j)) + (∑ j ∈ Finset.range 64, f (128 + j)) +
-      (∑ j ∈ Finset.range 16, f (192 + j)) + (∑ j ∈ Finset.range 8, f (208 + j)) +
-      (∑ j ∈ Finset.range 4, f (216 + j)) + (∑ j ∈ Finset.range 2, f (220 + j)) +
-      (∑ j ∈ Finset.range 1, f (222 + j)) =
-    ∑ q ∈ Finset.range (128 + (64 + (16 + (8 + (4 + (2 + 1)))))), f q
-  rw [Finset.sum_range_add, Finset.sum_range_add, Finset.sum_range_add,
-    Finset.sum_range_add, Finset.sum_range_add, Finset.sum_range_add]
-  simp only [Nat.zero_add, ← Nat.add_assoc]
-
 private def sumRangeFast (f : ℕ → ℕ) : ℕ → ℕ
   | 0 => 0
   | n + 1 => sumRangeFast f n + f n
@@ -1550,70 +1520,6 @@ private theorem sumRangeFast_eq (f : ℕ → ℕ) (n : ℕ) :
   | zero => rfl
   | succ n ih => rw [sumRangeFast, ih, Finset.sum_range_succ]
 
-private theorem sumSlots2_222_64 : sumSlots2 222 64 = 207999 := by
-  have h1 : sumSlots2 222 64 =
-      sum223 (fun q => sumRangeFast (fun r => slotCount2 q r) (min 64 (2 * q) + 1)) := by
-    rw [sum223_eq]; unfold sumSlots2
-    apply Finset.sum_congr rfl; intro q _; rw [sumRangeFast_eq]
-  rw [h1]; decide +kernel
-
-private theorem sumOrd2_222_64 : sumOrd2 222 64 = 8643536 := by
-  have h1 : sumOrd2 222 64 =
-      sum223 (fun q => sumRangeFast (fun r => slotCount2 q r * r) (min 64 (2 * q) + 1)) := by
-    rw [sum223_eq]; unfold sumOrd2
-    apply Finset.sum_congr rfl; intro q _; rw [sumRangeFast_eq]
-  rw [h1]; decide +kernel
-
-private theorem sumDeg2_222_64 : sumDeg2 222 64 = 26317137 := by
-  have h1 : sumDeg2 222 64 =
-      sum223 (fun q => sumRangeFast (fun r => slotCount2 q r * q) (min 64 (2 * q) + 1)) := by
-    rw [sum223_eq]; unfold sumDeg2
-    apply Finset.sum_congr rfl; intro q _; rw [sumRangeFast_eq]
-  rw [h1]; decide +kernel
-
-private theorem poleMoment2_222_64 : poleMoment2 222 64 = 3818079375 := by
-  have h1 : poleMoment2 222 64 =
-      sum223 (fun q => (222 + 64 - q) * (222 - q) *
-        sumRangeFast (fun r => slotCount2 q r) (min 64 (2 * q) + 1)) := by
-    rw [sum223_eq]; unfold poleMoment2 gradeCount2
-    apply Finset.sum_congr rfl; intro q _; rw [sumRangeFast_eq]
-  rw [h1]; decide +kernel
-
-private theorem sumJetBC2_222_64 : sumJetBC2 222 64 = 6458496 := by
-  rw [sumJetBC2_eq_formula]
-  have h1 : sumJetBC2Formula 222 64 =
-      sum223 (fun q => sumRangeFast (fun e2 =>
-        sumRangeFast (fun e1 => e1 + e2) (min (q - e2) (64 - 2 * e2) + 1)) (min q 32 + 1)) := by
-    rw [sum223_eq]; unfold sumJetBC2Formula
-    apply Finset.sum_congr rfl; intro q _
-    rw [sumRangeFast_eq]
-    apply Finset.sum_congr rfl; intro e2 _; rw [sumRangeFast_eq]
-  rw [h1]; decide +kernel
-
-/-- Concrete supply-exceeds-avoidance theorem for `(m = 160, B = 222, J = 64, U = 1500)`
-uniformly across ALL heights `2295 ≤ h ≤ 2329` (`W = 160 * 179720 - 1 = 28755199`). -/
-theorem supply_gt_avoid2_160_222_64_1500 {h : ℕ} (hlo : 2295 ≤ h) (hhi : h ≤ 2329)
-    {D : K1_14_1.PoleData h} (Crt : K1_14_1.CRTLift D) (word : K1.I → K1_14.L) :
-    3 * h * K1_14.triangle 1500 * sumJetBC2 222 64 <
-      ∑ k ∈ Finset.range 28755200, Module.finrank K1_14.FX (evaluated2 Crt word 160 222 64 1500 k) := by
-  have hw : rawWidthCond2 h 222 64 28755199 := by
-    intro q hq r _
-    have hmul : q * (131071 - h) ≤ 222 * (131071 - 2295) := Nat.mul_le_mul hq (by omega)
-    omega
-  have hge := evaluated2_sum_ge (hpos := by omega) (hchar := by change h < 2130706433; omega)
-    (hhi := by omega) Crt word (m := 160) (U := 1500) hw
-  have hvol := rawSlotVolume2_eq hw
-  rw [sumSlots2_222_64, sumOrd2_222_64, sumDeg2_222_64] at hvol
-  unfold rawVolume2 at hge
-  rw [nodeRank2_160_222_64, poleMoment2_222_64] at hge
-  rw [sumJetBC2_222_64]
-  have hcardI : Fintype.card K1.I = 262144 := Fintype.card_fin (2^18)
-  have htri : K1_14.triangle 1500 = 1127251 := by unfold K1_14.triangle; norm_num
-  rw [hcardI, show (28755199 + 1 : ℕ) = 28755200 from rfl] at hge
-  rw [htri] at hge ⊢
-  omega
-
 end ComputableMoments2
 
 end Koala6971.Order2
-

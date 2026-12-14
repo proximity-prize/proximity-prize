@@ -69,8 +69,6 @@ theorem degree_bounds {σ k : Type*} [Field k] (δ : MvPolynomial σ k → MvPol
       · apply (totalDegree_mul _ _).trans;rw [Nat.succ_mul];omega
     exact ⟨step _ _ ih.1 ih.1 B hb,step _ _ ih.2 ih.1 C hc⟩
 
-#print axioms cleared_derivatives
-#print axioms degree_bounds
 
 /-- Put every Taylor coefficient over the same denominator. The weights are
 the scalar evaluation weights at a physical coordinate. -/
@@ -125,8 +123,5 @@ theorem evaluation_from_derivatives {k : Type*} [Field k] (p : k[X]) (x t : k)
         i.factorial • (hasseDeriv i p).eval x from map_nsmul (evalRingHom x) _ _,nsmul_eq_mul]
       field_simp [fac i le]
 
-#print axioms common_denominator
-#print axioms response_degree
-#print axioms evaluation_from_derivatives
 
 end Research6966.AffineODE

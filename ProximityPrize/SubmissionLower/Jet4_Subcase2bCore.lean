@@ -55,75 +55,6 @@ section SubspaceAvoidance
 open MvPolynomial Finset UniqueFactorizationMonoid
 open scoped BigOperators
 
-/-- **Finite-field subspace covering avoidance:**
-Over a finite field `k`, a `k`-vector space `V` cannot be covered by fewer than `Fintype.card k`
-proper `k`-subspaces. -/
-theorem exists_notMem_biUnion_proper_submodules_fin {k V ι : Type*} [Field k] [Fintype k]
-    [AddCommGroup V] [Module k V] [DecidableEq ι]
-    (S : Finset ι) (U : ι → Submodule k V)
-    (hcard : S.card < Fintype.card k) (hprop : ∀ i ∈ S, U i ≠ ⊤) :
-    ∃ v : V, ∀ i ∈ S, v ∉ U i := by
-  classical
-  by_contra hcov
-  push Not at hcov
-  let P : ℕ → Prop := fun m => ∃ T : Finset ι, T ⊆ S ∧ T.card = m ∧ ∀ v : V, ∃ i ∈ T, v ∈ U i
-  have hex : ∃ m, P m := ⟨S.card, S, Subset.rfl, rfl, hcov⟩
-  let m₀ := Nat.find hex
-  obtain ⟨T, hTS, hTcard, hTcov⟩ := Nat.find_spec hex
-  have hTne : T.Nonempty := by
-    obtain ⟨i, hi, _⟩ := hTcov 0
-    exact ⟨i, hi⟩
-  obtain ⟨i₀, hi₀⟩ := hTne
-  have hmin : ¬ ∀ v : V, ∃ j ∈ T.erase i₀, v ∈ U j := by
-    intro hsmall
-    have hlt : (T.erase i₀).card < m₀ := by
-      rw [Finset.card_erase_of_mem hi₀]
-      change T.card - 1 < Nat.find hex
-      rw [← hTcard]
-      exact Nat.sub_lt (Finset.card_pos.mpr ⟨i₀, hi₀⟩) Nat.one_pos
-    exact Nat.find_min hex hlt
-      ⟨T.erase i₀, (Finset.erase_subset i₀ T).trans hTS, rfl, hsmall⟩
-  push Not at hmin
-  obtain ⟨u, hu⟩ := hmin
-  have hui₀ : u ∈ U i₀ := by
-    obtain ⟨j, hjT, hjU⟩ := hTcov u
-    by_cases hji : j = i₀
-    · rwa [← hji]
-    · exact (hu j (Finset.mem_erase.mpr ⟨hji, hjT⟩) hjU).elim
-  have hneTop : U i₀ ≠ ⊤ := hprop i₀ (hTS hi₀)
-  obtain ⟨w, hw⟩ : ∃ w : V, w ∉ U i₀ := by
-    by_contra hall
-    push Not at hall
-    exact hneTop (eq_top_iff.mpr fun x _ => hall x)
-  have hline : ∀ t : k, ∃ j : ↥(T.erase i₀), w + t • u ∈ U j.val := by
-    intro t
-    obtain ⟨j, hjT, hjU⟩ := hTcov (w + t • u)
-    have hji : j ≠ i₀ := by
-      intro hEq
-      subst hEq
-      have htu : t • u ∈ U j := (U j).smul_mem t hui₀
-      have hsub := (U j).sub_mem hjU htu
-      rw [add_sub_cancel_right] at hsub
-      exact hw hsub
-    exact ⟨⟨j, Finset.mem_erase.mpr ⟨hji, hjT⟩⟩, hjU⟩
-  choose g hg using hline
-  have hcard_lt : Fintype.card ↥(T.erase i₀) < Fintype.card k := by
-    rw [Fintype.card_coe, Finset.card_erase_of_mem hi₀]
-    exact (Nat.sub_le T.card 1).trans_lt ((Finset.card_le_card hTS).trans_lt hcard)
-  obtain ⟨t₁, t₂, hne, heq⟩ := Fintype.exists_ne_map_eq_of_card_lt g hcard_lt
-  have h1 : w + t₁ • u ∈ U (g t₁).val := hg t₁
-  have h2 : w + t₂ • u ∈ U (g t₁).val := heq ▸ hg t₂
-  have hdiff : (t₁ - t₂) • u ∈ U (g t₁).val := by
-    have hsub := (U (g t₁).val).sub_mem h1 h2
-    have hEq : (w + t₁ • u) - (w + t₂ • u) = (t₁ - t₂) • u := by
-      rw [sub_smul]; abel
-    rwa [hEq] at hsub
-  have hunit : t₁ - t₂ ≠ 0 := sub_ne_zero.mpr hne
-  have hu_mem : u ∈ U (g t₁).val := by
-    have hsm := (U (g t₁).val).smul_mem (t₁ - t₂)⁻¹ hdiff
-    rwa [smul_smul, inv_mul_cancel₀ hunit, one_smul] at hsm
-  exact hu (g t₁).val (g t₁).property hu_mem
-
 /-- **Infinite-field subspace covering avoidance:**
 Over an infinite field `k`, a `k`-vector space `V` cannot be covered by any finite family
 of proper `k`-subspaces. -/
@@ -134,18 +65,6 @@ theorem exists_notMem_biUnion_proper_submodules_infinite {k V ι : Type*} [Field
   obtain ⟨v, hv⟩ := Submodule.exists_forall_notMem_of_forall_ne_top
     (fun i : ↥S => U i.val) (fun i => hprop i.val i.property)
   exact ⟨v, fun i hi => hv ⟨i, hi⟩⟩
-
-/-- Cardinality lower bound `K1.p ≤ Fintype.card K1.K` (`2,130,706,433 ≤ |K1.K|`). -/
-theorem k1_p_le_card_K : K1.p ≤ Fintype.card K1.K := by
-  have _ : Fact (Nat.Prime K1.p) := ⟨Koala6978.Jet4.AlgGeo.k1_p_prime⟩
-  have hinj : Function.Injective (ZMod.castHom (dvd_refl K1.p) K1.K) :=
-    RingHom.injective _
-  have hle := Fintype.card_le_of_injective _ hinj
-  rwa [ZMod.card K1.p] at hle
-
-/-- Explicit bound `15000 < Fintype.card K1.K` (with huge margin: `K1.p = 2,130,706,433`). -/
-theorem card_K_gt_15000 : 15000 < Fintype.card K1.K :=
-  (by decide : 15000 < K1.p).trans_le k1_p_le_card_K
 
 /-- No irreducible polynomial divides every element of the submodule `W`. -/
 def HasNoCommonDivisor {n : ℕ} {k : Type*} [Field k]
@@ -262,40 +181,6 @@ theorem one_le_totalDegree_of_irreducible {n : ℕ} {k : Type*} [Field k]
   have hc : p.coeff 0 ≠ 0 := fun hz => hp.ne_zero (by rw [hC, hz, map_zero])
   exact hp.not_isUnit (hC ▸ (isUnit_iff_ne_zero.mpr hc).map MvPolynomial.C)
 
-/-- A nonzero polynomial `f` has at most `f.totalDegree` irreducible factors (counting multiplicity). -/
-theorem card_normalizedFactors_le_totalDegree {n : ℕ} {k : Type*} [Field k]
-    [NormalizationMonoid (MvPolynomial (Fin n) k)]
-    {f : MvPolynomial (Fin n) k} (hf : f ≠ 0) :
-    (normalizedFactors f).card ≤ f.totalDegree := by
-  classical
-  have hprod : Associated (normalizedFactors f).prod f := prod_normalizedFactors hf
-  obtain ⟨u, hu⟩ := hprod
-  have hu0 : (u : MvPolynomial (Fin n) k) ≠ 0 := u.isUnit.ne_zero
-  have hp0 : (normalizedFactors f).prod ≠ 0 := fun hz => hf (by rw [← hu, hz, zero_mul])
-  have hdeg_eq : f.totalDegree = (normalizedFactors f).prod.totalDegree +
-      (u : MvPolynomial (Fin n) k).totalDegree := by
-    conv_lhs => rw [← hu]
-    rw [totalDegree_mul_eq hp0 hu0]
-  have hms : ∀ (M : Multiset (MvPolynomial (Fin n) k)),
-      (∀ p ∈ M, Irreducible p) → M.card ≤ M.prod.totalDegree := by
-    intro M
-    induction M using Multiset.induction_on with
-    | empty => intro _; simp
-    | cons p M ih =>
-      intro hM
-      have hp : Irreducible p := hM p (Multiset.mem_cons_self p M)
-      have hM' : ∀ q ∈ M, Irreducible q := fun q hq => hM q (Multiset.mem_cons_of_mem hq)
-      have hM0 : M.prod ≠ 0 := by
-        intro hz
-        rw [Multiset.prod_eq_zero_iff] at hz
-        exact (hM' 0 hz).ne_zero rfl
-      rw [Multiset.card_cons, Multiset.prod_cons, totalDegree_mul_eq hp.ne_zero hM0]
-      have h1 := one_le_totalDegree_of_irreducible hp
-      have h2 := ih hM'
-      omega
-  have hle := hms (normalizedFactors f) (fun p hp => irreducible_of_normalized_factor p hp)
-  omega
-
 /-- Coprimality criterion in a UFD: if no irreducible factor of `f₁` divides `f₂`, then
 `IsRelPrime f₁ f₂`. -/
 theorem isRelPrime_of_forall_normalizedFactors_not_dvd {n : ℕ} {k : Type*} [Field k]
@@ -309,44 +194,6 @@ theorem isRelPrime_of_forall_normalizedFactors_not_dvd {n : ℕ} {k : Type*} [Fi
   obtain ⟨p, hp_irr, hpd⟩ := WfDvdMonoid.exists_irreducible_factor hnu hd0
   obtain ⟨q, hq_mem, hqp⟩ := exists_mem_normalizedFactors_of_dvd hf₁ hp_irr (hpd.trans hd₁)
   exact hndvd q hq_mem (hqp.symm.dvd.trans (hpd.trans hd₂))
-
-/-- **Coprime-partner extraction (finite field `k`):**
-If `W : Submodule k (MvPolynomial (Fin n) k)` has no common irreducible divisor, and `f₁ ∈ W`
-is nonzero with `f₁.totalDegree < Fintype.card k`, then `∃ f₂ ∈ W, f₂ ≠ 0 ∧ IsRelPrime f₁ f₂`. -/
-theorem exists_coprime_in_submodule_fin {n : ℕ} {k : Type*} [Field k] [Fintype k]
-    {W : Submodule k (MvPolynomial (Fin n) k)} (hncd : HasNoCommonDivisor W)
-    {f₁ : MvPolynomial (Fin n) k} (hf₁W : f₁ ∈ W) (hf₁ : f₁ ≠ 0)
-    (hdeg : f₁.totalDegree < Fintype.card k) :
-    ∃ f₂ ∈ W, f₂ ≠ 0 ∧ IsRelPrime f₁ f₂ := by
-  classical
-  let _ : StrongNormalizationMonoid (MvPolynomial (Fin n) k) :=
-    UniqueFactorizationMonoid.strongNormalizationMonoid
-  let S : Finset (MvPolynomial (Fin n) k) := (normalizedFactors f₁).toFinset
-  by_cases hS : S = ∅
-  · refine ⟨f₁, hf₁W, hf₁, isRelPrime_of_forall_normalizedFactors_not_dvd hf₁ ?_⟩
-    intro p hp
-    have : p ∈ S := Multiset.mem_toFinset.mpr hp
-    rw [hS] at this
-    exact (Finset.notMem_empty p this).elim
-  · let U (p : MvPolynomial (Fin n) k) : Submodule k W :=
-      Submodule.comap W.subtype ((Ideal.span {p}).restrictScalars k)
-    have hcard : S.card < Fintype.card k :=
-      (Multiset.toFinset_card_le _).trans_lt ((card_normalizedFactors_le_totalDegree hf₁).trans_lt hdeg)
-    have hprop : ∀ p ∈ S, U p ≠ ⊤ := by
-      intro p hp htop
-      have hirr : Irreducible p := irreducible_of_normalized_factor p (Multiset.mem_toFinset.mp hp)
-      obtain ⟨g, hgW, hndvd⟩ := hncd p hirr
-      have hmem : (⟨g, hgW⟩ : W) ∈ U p := by rw [htop]; trivial
-      exact hndvd (Ideal.mem_span_singleton.mp hmem)
-    obtain ⟨⟨f₂, hf₂W⟩, hf₂⟩ := exists_notMem_biUnion_proper_submodules_fin S U hcard hprop
-    have hndvd : ∀ p ∈ normalizedFactors f₁, ¬ p ∣ f₂ := by
-      intro p hp hdvd
-      exact hf₂ p (Multiset.mem_toFinset.mpr hp) (Ideal.mem_span_singleton.mpr hdvd)
-    have hf₂0 : f₂ ≠ 0 := by
-      obtain ⟨p, hp⟩ := Finset.nonempty_iff_ne_empty.mpr hS
-      intro hz
-      exact hndvd p (Multiset.mem_toFinset.mp hp) (hz ▸ dvd_zero p)
-    exact ⟨f₂, hf₂W, hf₂0, isRelPrime_of_forall_normalizedFactors_not_dvd hf₁ hndvd⟩
 
 /-- **Coprime-partner extraction (infinite field `k`, e.g., `K1_13_6.GenericField`):**
 If `W : Submodule k (MvPolynomial (Fin n) k)` has no common irreducible divisor, and `f₁ ∈ W`
@@ -382,14 +229,6 @@ theorem exists_coprime_in_submodule_infinite {n : ℕ} {k : Type*} [Field k] [In
       intro hz
       exact hndvd p (Multiset.mem_toFinset.mp hp) (hz ▸ dvd_zero p)
     exact ⟨f₂, hf₂W, hf₂0, isRelPrime_of_forall_normalizedFactors_not_dvd hf₁ hndvd⟩
-
-/-- Specialized `Row4K := MvPolynomial (Fin 4) K1.K` coprime-partner corollary for `deg f₁ ≤ 15,000`. -/
-abbrev Row4K := MvPolynomial (Fin 4) K1.K
-
-theorem exists_coprime_row4K {W : Submodule K1.K Row4K} (hncd : HasNoCommonDivisor W)
-    {f₁ : Row4K} (hf₁W : f₁ ∈ W) (hf₁ : f₁ ≠ 0) (hdeg : f₁.totalDegree ≤ 15000) :
-    ∃ f₂ ∈ W, f₂ ≠ 0 ∧ IsRelPrime f₁ f₂ :=
-  exists_coprime_in_submodule_fin hncd hf₁W hf₁ (hdeg.trans_lt card_K_gt_15000)
 
 end SubspaceAvoidance
 
@@ -595,52 +434,6 @@ theorem quotientSubmodule_le_linearBox_sub {n m : ℕ} {k : Type*} [Field k]
   · have hm := (mem_linearBoxSubmodule_iff.mp (hW₂ hq)) r
     have hadd := weightedTotalDegree_mul_eq (w r) hh hq0
     omega
-
-/-- **Combined Sub-Box Grassmann + UFD GCD Splitting + Coprime Pair (finite field `k`):**
-Given finite-dimensional `B₀`, `W ≤ B₀`, `B₂ ≤ B₀` with `finrank W + finrank B₂ ≥ finrank B₀ + 2`,
-let `W₂ := W ⊓ B₂`. Then:
-1. `2 ≤ finrank W₂`, and there exists `h ≠ 0` dividing all of `W₂` such that
-   `W'₂ := quotientSubmodule W₂ h` satisfies `2 ≤ finrank W'₂` and `HasNoCommonDivisor W'₂`.
-2. For any finite-dimensional `B₂'` with `W'₂ ≤ B₂'` and any `B₁ ≤ B₂'` with
-   `finrank B₁ + finrank W'₂ ≥ finrank B₂' + 1`, if every `f ∈ B₁` has `f.totalDegree < Fintype.card k`,
-   then `∃ f'₁ ∈ W'₂ ⊓ B₁, ∃ f'₂ ∈ W'₂, f'₁ ≠ 0 ∧ f'₂ ≠ 0 ∧ IsRelPrime f'₁ f'₂`! -/
-theorem subbox_grassmann_gcd_split_fin {n : ℕ} {k : Type*} [Field k] [Fintype k]
-    {B₀ W B₂ : Submodule k (MvPolynomial (Fin n) k)} [Module.Finite k B₀]
-    (hW : W ≤ B₀) (hB₂ : B₂ ≤ B₀)
-    (hdim : Module.finrank k B₀ + 2 ≤ Module.finrank k W + Module.finrank k B₂) :
-    ∃ h : MvPolynomial (Fin n) k, h ≠ 0 ∧ (∀ f ∈ W ⊓ B₂, h ∣ f) ∧
-      2 ≤ Module.finrank k (quotientSubmodule (W ⊓ B₂) h) ∧
-      HasNoCommonDivisor (quotientSubmodule (W ⊓ B₂) h) ∧
-      ∀ {B₂' B₁ : Submodule k (MvPolynomial (Fin n) k)} [Module.Finite k B₂'],
-        quotientSubmodule (W ⊓ B₂) h ≤ B₂' → B₁ ≤ B₂' →
-        Module.finrank k B₂' + 1 ≤ Module.finrank k B₁ +
-          Module.finrank k (quotientSubmodule (W ⊓ B₂) h) →
-        (∀ f ∈ B₁, f.totalDegree < Fintype.card k) →
-        ∃ f'₁ ∈ quotientSubmodule (W ⊓ B₂) h ⊓ B₁,
-          ∃ f'₂ ∈ quotientSubmodule (W ⊓ B₂) h,
-            f'₁ ≠ 0 ∧ f'₂ ≠ 0 ∧ IsRelPrime f'₁ f'₂ := by
-  have hW₂_rank : 2 ≤ Module.finrank k ↥(W ⊓ B₂) := by
-    have hg := grassmann_inf_finrank hW hB₂
-    omega
-  have hW₂_ne : ∃ f ∈ W ⊓ B₂, f ≠ 0 := by
-    have hpos : 0 < Module.finrank k ↥(W ⊓ B₂) := by omega
-    have _ : Nontrivial ↥(W ⊓ B₂) := Module.nontrivial_of_finrank_pos hpos
-    obtain ⟨⟨f, hf⟩, hf0⟩ := exists_ne (0 : ↥(W ⊓ B₂))
-    exact ⟨f, hf, fun hz => hf0 (Subtype.ext hz)⟩
-  obtain ⟨h, hh0, hdvd, hrank, hncd⟩ := exists_gcd_quotient_submodule (W ⊓ B₂) hW₂_ne
-  refine ⟨h, hh0, hdvd, hrank ▸ hW₂_rank, hncd, ?_⟩
-  intro B₂' B₁ _ hW'le hB₁le hdim₁ hdegB₁
-  have hinf_rank : 1 ≤ Module.finrank k ↥(quotientSubmodule (W ⊓ B₂) h ⊓ B₁) := by
-    have hg := grassmann_inf_finrank hW'le hB₁le
-    omega
-  have hinf_pos : 0 < Module.finrank k ↥(quotientSubmodule (W ⊓ B₂) h ⊓ B₁) := by omega
-  have _ : Nontrivial ↥(quotientSubmodule (W ⊓ B₂) h ⊓ B₁) :=
-    Module.nontrivial_of_finrank_pos hinf_pos
-  obtain ⟨⟨f'₁, hf'₁⟩, hf'₁_ne⟩ := exists_ne (0 : ↥(quotientSubmodule (W ⊓ B₂) h ⊓ B₁))
-  have hf'₁0 : f'₁ ≠ 0 := fun hz => hf'₁_ne (Subtype.ext hz)
-  obtain ⟨f'₂, hf'₂W, hf'₂0, hcop⟩ :=
-    exists_coprime_in_submodule_fin hncd hf'₁.1 hf'₁0 (hdegB₁ f'₁ hf'₁.2)
-  exact ⟨f'₁, hf'₁, f'₂, hf'₂W, hf'₁0, hf'₂0, hcop⟩
 
 /-- **Combined Sub-Box Grassmann + UFD GCD Splitting + Coprime Pair (infinite field `k`):**
 Same as `subbox_grassmann_gcd_split_fin` over any infinite field `k` (e.g., `K1_13_6.GenericField`),
@@ -1561,143 +1354,9 @@ theorem nat_weighted_cauchy_schwarz {α : Type*} (T : Finset α) (a m : α → �
     rw [h1, h2, h3]; ring
   linarith
 
-/-- Head mass `M(T_{≤ j}) := ∑_{P ∈ T, k P ≤ j} m P`. -/
-def headMass {α : Type*} (T : Finset α) (k m : α → ℕ) (j : ℕ) : ℕ := by
-  classical
-  exact ∑ P ∈ T.filter (fun P => k P ≤ j), m P
-
-/-- Tail mass `M(T_{≥ j}) := ∑_{P ∈ T, k P ≥ j} m P`. -/
-def tailMass {α : Type*} (T : Finset α) (k m : α → ℕ) (j : ℕ) : ℕ := by
-  classical
-  exact ∑ P ∈ T.filter (fun P => j ≤ k P), m P
-
-theorem headMass_add_tailMass {α : Type*} (T : Finset α) (k m : α → ℕ) (j : ℕ) :
-    headMass T k m j + tailMass T k m (j + 1) = ∑ P ∈ T, m P := by
-  classical
-  unfold headMass tailMass
-  have hcomp : T.filter (fun P => j + 1 ≤ k P) = T.filter (fun P => ¬ (k P ≤ j)) := by
-    ext P; simp only [Finset.mem_filter]; constructor <;> rintro ⟨h1, h2⟩ <;> exact ⟨h1, by omega⟩
-  rw [hcomp, Finset.sum_filter_add_sum_filter_not]
-
-theorem headMass_mono {α : Type*} (T : Finset α) (k m : α → ℕ) {j₁ j₂ : ℕ} (h : j₁ ≤ j₂) :
-    headMass T k m j₁ ≤ headMass T k m j₂ := by
-  classical
-  unfold headMass
-  exact Finset.sum_le_sum_of_subset fun P hP => by
-    obtain ⟨hPT, hk⟩ := Finset.mem_filter.mp hP
-    exact Finset.mem_filter.mpr ⟨hPT, hk.trans h⟩
-
-theorem tailMass_antitone {α : Type*} (T : Finset α) (k m : α → ℕ) {j₁ j₂ : ℕ} (h : j₁ ≤ j₂) :
-    tailMass T k m j₂ ≤ tailMass T k m j₁ := by
-  classical
-  unfold tailMass
-  exact Finset.sum_le_sum_of_subset fun P hP => by
-    obtain ⟨hPT, hk⟩ := Finset.mem_filter.mp hP
-    exact Finset.mem_filter.mpr ⟨hPT, h.trans hk⟩
-
-private theorem tsub_eq_sum_range (r k : ℕ) :
-    r - k = ∑ j ∈ Finset.range r, if k ≤ j then 1 else 0 := by
-  induction r with
-  | zero => simp
-  | succ r ih =>
-    rw [Finset.sum_range_succ, ← ih]
-    split_ifs with hk <;> omega
-
-private theorem tsub_sq_eq_sum_range (r k : ℕ) :
-    (r - k) ^ 2 = ∑ j ∈ Finset.range r, if k ≤ j then 2 * (r - 1 - j) + 1 else 0 := by
-  induction r with
-  | zero => simp
-  | succ r ih =>
-    by_cases hkr : k ≤ r
-    · have h1 : (r + 1 - k) ^ 2 = (r - k) ^ 2 + 2 * (r - k) + 1 := by
-        have : r + 1 - k = (r - k) + 1 := by omega
-        rw [this]; ring
-      rw [h1, ih, tsub_eq_sum_range r k, Finset.sum_range_succ, ite_eq_left hkr,
-        Nat.add_sub_cancel, Nat.sub_self, Nat.mul_zero, zero_add]
-      rw [Finset.mul_sum, ← Finset.sum_add_distrib]
-      congr 1
-      refine Finset.sum_congr rfl fun j hj => ?_
-      have hjr : j < r := Finset.mem_range.mp hj
-      split_ifs with hk <;> omega
-    · have h0 : r + 1 - k = 0 := by omega
-      rw [h0, zero_pow (by decide)]
-      symm
-      refine Finset.sum_eq_zero fun j hj => ?_
-      have hjr : j < r + 1 := Finset.mem_range.mp hj
-      rw [ite_eq_right (by omega)]
-
-private theorem sum_range_odd_desc (r : ℕ) :
-    (∑ j ∈ Finset.range r, (2 * (r - 1 - j) + 1)) = r ^ 2 := by
-  have h := tsub_sq_eq_sum_range r 0
-  simp only [Nat.sub_zero, Nat.zero_le, ↓reduceIte] at h
-  exact h.symm
-
-/-- **Linear Abel / level-set identity (head mass form):**
-`∑_{P ∈ T} (r - k P) * m P = ∑_{j < r} headMass T k m j`. -/
-theorem sum_tsub_mul_eq_sum_headMass {α : Type*} (T : Finset α) (k m : α → ℕ) (r : ℕ) :
-    (∑ P ∈ T, (r - k P) * m P) = ∑ j ∈ Finset.range r, headMass T k m j := by
-  classical
-  calc
-    (∑ P ∈ T, (r - k P) * m P)
-      = ∑ P ∈ T, (∑ j ∈ Finset.range r, if k P ≤ j then 1 else 0) * m P :=
-          Finset.sum_congr rfl fun P _ => by rw [tsub_eq_sum_range]
-    _ = ∑ P ∈ T, ∑ j ∈ Finset.range r, if k P ≤ j then m P else 0 := by
-          refine Finset.sum_congr rfl fun P _ => ?_
-          rw [Finset.sum_mul]
-          exact Finset.sum_congr rfl fun j _ => by split_ifs <;> simp
-    _ = ∑ j ∈ Finset.range r, ∑ P ∈ T, if k P ≤ j then m P else 0 := Finset.sum_comm
-    _ = ∑ j ∈ Finset.range r, headMass T k m j :=
-          Finset.sum_congr rfl fun j _ => by rw [headMass, Finset.sum_filter]
-
-/-- **Linear Abel / level-set identity (tail mass form):**
-`∑_{P ∈ T} (r - k P) * m P + ∑_{j < r} tailMass T k m (j + 1) = r * ∑_{P ∈ T} m P`. -/
-theorem sum_tsub_mul_add_tailMass {α : Type*} (T : Finset α) (k m : α → ℕ) (r : ℕ) :
-    (∑ P ∈ T, (r - k P) * m P) + (∑ j ∈ Finset.range r, tailMass T k m (j + 1)) =
-      r * ∑ P ∈ T, m P := by
-  rw [sum_tsub_mul_eq_sum_headMass, ← Finset.sum_add_distrib]
-  simp_rw [headMass_add_tailMass]
-  simp
-
-/-- **Quadratic Abel / level-set identity (head mass form):**
-`∑_{P ∈ T} (r - k P)^2 * m P = ∑_{j < r} (2 * (r - 1 - j) + 1) * headMass T k m j`. -/
-theorem sum_tsub_sq_mul_eq_sum_headMass {α : Type*} (T : Finset α) (k m : α → ℕ) (r : ℕ) :
-    (∑ P ∈ T, (r - k P) ^ 2 * m P) =
-      ∑ j ∈ Finset.range r, (2 * (r - 1 - j) + 1) * headMass T k m j := by
-  classical
-  calc
-    (∑ P ∈ T, (r - k P) ^ 2 * m P)
-      = ∑ P ∈ T, (∑ j ∈ Finset.range r, if k P ≤ j then 2 * (r - 1 - j) + 1 else 0) * m P :=
-          Finset.sum_congr rfl fun P _ => by rw [tsub_sq_eq_sum_range]
-    _ = ∑ P ∈ T, ∑ j ∈ Finset.range r, if k P ≤ j then (2 * (r - 1 - j) + 1) * m P else 0 := by
-          refine Finset.sum_congr rfl fun P _ => ?_
-          rw [Finset.sum_mul]
-          exact Finset.sum_congr rfl fun j _ => by split_ifs <;> simp
-    _ = ∑ j ∈ Finset.range r, ∑ P ∈ T, if k P ≤ j then (2 * (r - 1 - j) + 1) * m P else 0 :=
-          Finset.sum_comm
-    _ = ∑ j ∈ Finset.range r, (2 * (r - 1 - j) + 1) * headMass T k m j := by
-          refine Finset.sum_congr rfl fun j _ => ?_
-          rw [headMass, Finset.mul_sum, Finset.sum_filter]
-
-/-- **Quadratic Abel / level-set identity (tail mass form):**
-`∑_{P ∈ T} (r - k P)^2 * m P + ∑_{j < r} (2 * (r - 1 - j) + 1) * tailMass T k m (j + 1) = r^2 * ∑_{P ∈ T} m P`. -/
-theorem sum_tsub_sq_mul_add_tailMass {α : Type*} (T : Finset α) (k m : α → ℕ) (r : ℕ) :
-    (∑ P ∈ T, (r - k P) ^ 2 * m P) +
-      (∑ j ∈ Finset.range r, (2 * (r - 1 - j) + 1) * tailMass T k m (j + 1)) =
-      r ^ 2 * ∑ P ∈ T, m P := by
-  rw [sum_tsub_sq_mul_eq_sum_headMass, ← Finset.sum_add_distrib]
-  have hterm : ∀ j ∈ Finset.range r,
-      (2 * (r - 1 - j) + 1) * headMass T k m j +
-        (2 * (r - 1 - j) + 1) * tailMass T k m (j + 1) =
-      (2 * (r - 1 - j) + 1) * ∑ P ∈ T, m P := fun j _ => by
-    rw [← Nat.mul_add, headMass_add_tailMass]
-  rw [Finset.sum_congr rfl hterm, ← Finset.sum_mul, sum_range_odd_desc]
-
 /-- Greedy allocation filling prefix capacities `u 0, u 1, ...` up to total budget `S`. -/
 def greedyAlloc (u : ℕ → ℕ) (S : ℕ) (j : ℕ) : ℕ :=
   min (u j) (S - ∑ i ∈ Finset.range j, u i)
-
-theorem greedyAlloc_le_cap (u : ℕ → ℕ) (S j : ℕ) : greedyAlloc u S j ≤ u j :=
-  min_le_left _ _
 
 theorem sum_greedyAlloc_eq (u : ℕ → ℕ) (S r : ℕ) :
     (∑ j ∈ Finset.range r, greedyAlloc u S j) = min S (∑ j ∈ Finset.range r, u j) := by
@@ -1794,20 +1453,6 @@ theorem greedy_weighted_sum_le (r : ℕ) (w u x : ℕ → ℕ) (S : ℕ)
       rw [← Finset.sum_sub_distrib]
       exact Finset.sum_congr rfl fun j _ => by ring
     linarith
-
-/-- **Pure-`ℕ` `greedy_sum_sq` Bound:**
-For any finite set `T`, orders `k : α → ℕ`, masses `m : α → ℕ`, head-mass upper bounds
-`∀ j < r, headMass T k m j ≤ u j`, and linear budget `∑_{P ∈ T} (r - k P) * m P ≤ S`:
-`∑_{P ∈ T} (r - k P)^2 * m P ≤ ∑_{j < r} (2 * (r - 1 - j) + 1) * greedyAlloc u S j`. -/
-theorem greedy_sum_sq_le {α : Type*} (T : Finset α) (k m : α → ℕ) (r : ℕ) (u : ℕ → ℕ) (S : ℕ)
-    (hhead : ∀ j < r, headMass T k m j ≤ u j)
-    (hsum : (∑ P ∈ T, (r - k P) * m P) ≤ S) :
-    (∑ P ∈ T, (r - k P) ^ 2 * m P) ≤
-      ∑ j ∈ Finset.range r, (2 * (r - 1 - j) + 1) * greedyAlloc u S j := by
-  rw [sum_tsub_sq_mul_eq_sum_headMass]
-  rw [sum_tsub_mul_eq_sum_headMass] at hsum
-  exact greedy_weighted_sum_le r (fun j => 2 * (r - 1 - j) + 1) u (headMass T k m) S
-    (fun j₁ j₂ h12 h2r => by omega) hhead hsum
 
 end MultiPrimeCauchyGreedy
 

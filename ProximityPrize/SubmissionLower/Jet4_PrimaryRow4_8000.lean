@@ -45,8 +45,8 @@ open scoped BigOperators
 abbrev symCount8000 : ℕ := 23913097986534
 abbrev cutoff8000 : ℕ := 8000 * agreement6977 - 1
 abbrev layerWidth8000 : ℕ := agreement6977 - bankDegree6977 + 3
-abbrev maxOrder8000 : ℕ := 31095
-abbrev layerNeed8000 : ℕ := 2873793114165312
+abbrev maxOrder8000 : ℕ := 31118
+abbrev layerNeed8000 : ℕ := 2677058291250845
 
 def primaryBox8000 : Shape := ⟨10667, 4667, 1390⟩
 
@@ -59,20 +59,6 @@ def Contact8000 (w : I → K) (P : Row 4) : Prop :=
   ∀ i : I, ∀ S : Polynomial Geom,
     S.eval (embed (node i)) = embed (w i) →
       (Polynomial.X - Polynomial.C (embed (node i))) ^ 8000 ∣ atJet P S
-
-/-- Downward closure of `jetExponents8000` under monomial subtraction (`x + y ∈ box → y ∈ box`). -/
-theorem jetExponents8000_downward {x y : JetExp} (h : x + y ∈ jetExponents8000) :
-    y ∈ jetExponents8000 := by
-  obtain ⟨h1, h2, h3, h4⟩ := h
-  change (x + y).weight gradeWeight ≤ 10667 at h1
-  change (x + y).weight oldWeight ≤ 4667 at h2
-  change (x + y) 3 ≤ 1390 at h3
-  change (x + y) 1 + (x + y) 2 + (x + y) 3 ≤ cap8000 ((x + y).weight gradeWeight) at h4
-  rw [map_add] at h1 h2 h4
-  simp only [Finsupp.add_apply] at h3 h4
-  have hanti : cap8000 (x.weight gradeWeight + y.weight gradeWeight) ≤ cap8000 (y.weight gradeWeight) :=
-    cap8000_antitone (Nat.le_add_left _ _)
-  exact ⟨by omega, by omega, by omega, by omega⟩
 
 /-! ### Global Rank Budget & Primary Kernel Family -/
 
@@ -213,8 +199,8 @@ private theorem local_range_finite8000 (x y : Geom) :
     refine Submodule.sum_mem _ fun e he => ?_
     by_cases hx : e none < 8000
     · obtain ⟨hg, hj, ht, _⟩ := hR he
-      have hw := weight_le_add_mul_totalJetDegree 133415 e
-      change e.weight (differentialWeight 133415) ≤ e none + 133415 * e.weight jetDegreeWeight at hw
+      have hw := weight_le_add_mul_totalJetDegree 133433 e
+      change e.weight (differentialWeight 133433) ≤ e none + 133433 * e.weight jetDegreeWeight at hw
       have hOld : SourceEligible8000 e := ⟨hg, hj, ht, by omega⟩
       have hMono : monomial e (R.coeff e) ∈ SourceSpace8000 :=
         (MvPolynomial.monomial_mem_restrictSupport Geom).mpr (Or.inl hOld)
@@ -255,7 +241,7 @@ private theorem word_rank8000 (A D : ℕ) (hD : 3 < D) (w : I → K) :
       exact (sumConstant8000 (ι := I) rankCharge8000).trans
         (congrArg (fun n : ℕ => n * rankCharge8000) hc)
 
-def sourceRank8000 : ℕ := 133144116132140609239
+def sourceRank8000 : ℕ := 123615843656798985064
 
 def BankRow8000 (w : I → K) (T : ℕ) (P : Row 4) : Prop :=
   InBox (shape P) primaryBox8000 ∧ TrueWeightLE8000 bankDegree6977 P T ∧
@@ -270,13 +256,13 @@ theorem row4_8000_primary_rank_77 (w : I → K) :
   have hinj : Function.Injective lift := by
     intro a b hab; apply Subtype.ext; apply Subtype.ext; exact toRow.injective hab
   have hdim := (wordMap8000 agreement6977 bankDegree6977 w).finrank_range_add_finrank_ker
-  have hcols := finrank_source8000_6977
+  have hcols := exact_finrank8000 179613 133440 (by decide) (by decide) (by decide)
   have hr := word_rank8000 agreement6977 bankDegree6977 (by decide) w
   have hrc := rankCharge8000_le
   have hker : sourceRank8000 ≤ Module.finrank Geom (LinearMap.ker (wordMap8000 agreement6977 bankDegree6977 w)) := by
     unfold sourceRank8000
     change _ ≤ _ at hr
-    change Module.finrank Geom (Source8000 agreement6977 bankDegree6977) = 14145581781235432222423 at hcols
+    change Module.finrank Geom (Source8000 agreement6977 bankDegree6977) = 14136053508760090598248 at hcols
     omega
   refine map_independent_family (V := LinearMap.ker (wordMap8000 agreement6977 bankDegree6977 w))
     (W := Row 4) (n := sourceRank8000) lift hinj (BankRow8000 w cutoff8000) ?_ hker
@@ -757,9 +743,9 @@ private theorem linearIndependent_generic_of_symbolAt8000 {r : ℕ} (x : Geom) (
   exact hqi0 (Fintype.linearIndependent_iff.mp hli (fun i => (q i).eval x) hsym0 i₀)
 
 /-- Frozen `m_p = 8000` `Row 4` Generic-Field layer filtration at `69.77`:
-    gives `d : ℕ → ℕ` with `layerNeed8000 = 2,873,793,114,165,312 ≤ ∑ r ∈ Icc 1 31095, d r`
+    gives `d : ℕ → ℕ` with `layerNeed8000 = 2,873,793,114,165,312 ≤ ∑ r ∈ Icc 1 31118, d r`
     (`L_4 = 120.176529` layers), `∀ r, d r ≤ symCount8000 = 23,913,097,986,534`,
-    and for each `r ∈ Icc 1 31095`, a `GenericField`-subspace `U r ⊆ restrictSupport GenericField jetColumns8000`
+    and for each `r ∈ Icc 1 31118`, a `GenericField`-subspace `U r ⊆ restrictSupport GenericField jetColumns8000`
     of dimension `d r` whose nonzero elements clear denominators to `Row 4` polynomials of `OrderAt ≥ r`. -/
 theorem row4_8000_generic_layers_77 {w : I → K} {Γ : Finset K} {s : K → Polynomial K}
     (hm : Messages6977 w Γ s) :
@@ -976,6 +962,97 @@ theorem row4_8000_generic_layers_77 {w : I → K} {Γ : Finset K} {s : K → Pol
         Nat.mul_div_cancel _ (by decide : 0 < layerWidth8000), Nat.div_eq_of_lt hu₀_lt, add_zero]
       have hr1 := (Finset.mem_Icc.mp hr).1; omega
     rwa [hreq] at hord
+
+/-! ### `h ≤ 2354` (`D = 133,425`) Export (`row4_8000_generic_layers_77_2354`) -/
+
+abbrev bankDegree6977_2354 : ℕ := 133440
+def BankRow8000_2354 (w : I → K) (T : ℕ) (P : Row 4) : Prop :=
+  InBox (shape P) primaryBox8000 ∧ TrueWeightLE8000 bankDegree6977_2354 P T ∧
+    JetsBounded8000 P ∧ Contact8000 w P
+
+private def bankSub8000_2354 (w : I → K) (T : ℕ) : Submodule Geom (Row 4) where
+  carrier := { P | BankRow8000_2354 w T P }
+  zero_mem' := by
+    refine ⟨⟨by simp [shape], by simp [shape, K1_13.indexDegree], by simp [shape]⟩,
+      fun m hm => by simp at hm, fun m hm => by simp at hm,
+      fun i S _ => by simp [atJet]⟩
+  add_mem' := by
+    intro P Q hP hQ
+    refine ⟨⟨?_, ?_, ?_⟩, ?_, ?_, ?_⟩
+    · exact (MvPolynomial.totalDegree_add P Q).trans (max_le hP.1.1 hQ.1.1)
+    · exact Finset.sup_le fun m hm =>
+        (Finset.mem_union.mp (MvPolynomial.support_add hm)).elim
+          (fun hp => (Finset.le_sup (f := fun m : JetExp => m.sum (fun i a => i.val * a)) hp).trans hP.1.2.1)
+          (fun hq => (Finset.le_sup (f := fun m : JetExp => m.sum (fun i a => i.val * a)) hq).trans hQ.1.2.1)
+    · exact (MvPolynomial.degreeOf_add_le 3 P Q).trans (max_le hP.1.2.2 hQ.1.2.2)
+    · intro m hm
+      change (P.coeff m + Q.coeff m).natDegree + _ ≤ T
+      have hsub : (P + Q).support ⊆ P.support ∪ Q.support := MvPolynomial.support_add
+      have hdeg := Polynomial.natDegree_add_le (P.coeff m) (Q.coeff m)
+      have hP' : (P.coeff m).natDegree + m.sum (fun i a => (bankDegree6977_2354 - i.val) * a) ≤ T := by
+        by_cases hp : m ∈ P.support
+        · exact hP.2.1 m hp
+        · rw [MvPolynomial.notMem_support_iff.mp hp, Polynomial.natDegree_zero, zero_add]
+          rcases Finset.mem_union.mp (hsub hm) with h1 | h2
+          · exact (hp h1).elim
+          · exact (Nat.le_add_left _ _).trans (hQ.2.1 m h2)
+      have hQ' : (Q.coeff m).natDegree + m.sum (fun i a => (bankDegree6977_2354 - i.val) * a) ≤ T := by
+        by_cases hq : m ∈ Q.support
+        · exact hQ.2.1 m hq
+        · rw [MvPolynomial.notMem_support_iff.mp hq, Polynomial.natDegree_zero, zero_add]
+          rcases Finset.mem_union.mp (hsub hm) with h1 | h2
+          · exact (Nat.le_add_left _ _).trans (hP.2.1 m h1)
+          · exact (hq h2).elim
+      omega
+    · intro m hm
+      exact (Finset.mem_union.mp (MvPolynomial.support_add hm)).elim (hP.2.2.1 m) (hQ.2.2.1 m)
+    · intro i S hS; rw [atJet, map_add]; exact dvd_add (hP.2.2.2 i S hS) (hQ.2.2.2 i S hS)
+  smul_mem' := by
+    intro c P hP
+    refine ⟨⟨?_, ?_, ?_⟩, ?_, ?_, ?_⟩
+    · exact (MvPolynomial.totalDegree_smul_le c P).trans hP.1.1
+    · exact Finset.sup_le fun m hm =>
+        (Finset.le_sup (f := fun m : JetExp => m.sum (fun i a => i.val * a)) (MvPolynomial.support_smul hm)).trans hP.1.2.1
+    · exact MvPolynomial.degreeOf_le_iff.mpr fun m hm =>
+        (MvPolynomial.le_degreeOf_of_mem_support 3 (MvPolynomial.support_smul hm)).trans hP.1.2.2
+    · intro m hm
+      have hmP : m ∈ P.support := MvPolynomial.support_smul hm
+      rw [MvPolynomial.coeff_smul]
+      exact (Nat.add_le_add_right (Polynomial.natDegree_smul_le c (P.coeff m)) _).trans (hP.2.1 m hmP)
+    · intro m hm; exact hP.2.2.1 m (MvPolynomial.support_smul hm)
+    · intro i S hS
+      have hsmul : c • P = MvPolynomial.C (Polynomial.C c) * P := by
+        ext m; simp [MvPolynomial.coeff_C_mul, Polynomial.smul_eq_C_mul]
+      rw [atJet, hsmul, map_mul, MvPolynomial.eval_C]
+      exact dvd_mul_of_dvd_right (hP.2.2.2 i S hS) _
+
+private instance bankSub8000_2354_finite (w : I → K) (T : ℕ) : Module.Finite Geom (bankSub8000_2354 w T) := by
+  let idx := (Fin 4 → Fin 10668) × Fin (T + 1)
+  let phi : bankSub8000_2354 w T →ₗ[Geom] (idx → Geom) :=
+    { toFun := fun P p => (P.val.coeff (Finsupp.equivFunOnFinite.symm (fun i => (p.1 i).val))).coeff p.2.val
+      map_add' := fun P Q => by ext p; simp
+      map_smul' := fun c P => by ext p; simp }
+  apply Module.Finite.of_injective phi
+  intro P Q hPQ
+  have hz : phi (P - Q) = 0 := by
+    ext p; have hp := congrFun hPQ p
+    change ((P.val - Q.val).coeff _).coeff _ = 0
+    rw [MvPolynomial.coeff_sub, Polynomial.coeff_sub, sub_eq_zero]; exact hp
+  apply Subtype.ext; apply sub_eq_zero.mp; apply MvPolynomial.ext; intro m
+  change ((P - Q).val).coeff m = 0
+  by_contra hnz
+  have hm := MvPolynomial.mem_support_iff.mpr hnz
+  have hT : (((P - Q).val).coeff m).natDegree ≤ T := (Nat.le_add_right _ _).trans ((P - Q).property.2.1 m hm)
+  let u : Fin 4 → Fin 10668 := fun i => ⟨m i, Nat.lt_succ_of_le <|
+    (MvPolynomial.le_degreeOf_of_mem_support i hm).trans <|
+      (((P - Q).val).degreeOf_le_totalDegree i).trans (P - Q).property.1.1⟩
+  apply hnz; ext k; rw [Polynomial.coeff_zero]
+  by_cases hk : k < T + 1
+  · have hval := congrFun hz (u, ⟨k, hk⟩)
+    change (((P - Q).val).coeff (Finsupp.equivFunOnFinite.symm (fun i => (u i).val))).coeff k = 0 at hval
+    have hum : (fun i => (u i).val) = Finsupp.equivFunOnFinite m := rfl
+    rw [hum, Finsupp.equivFunOnFinite.symm_apply_apply m] at hval; exact hval
+  · exact Polynomial.coeff_eq_zero_of_natDegree_lt (by omega)
 
 end
 

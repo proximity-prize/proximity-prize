@@ -4303,10 +4303,6 @@ theorem lift_value_order :
     restrictWeightedOrder_anti _ (Nat.le_add_right 1 (targetOrder j)) (lift_order j)
   simpa only [valueForm, map_add, map_sub, liftJets_X] using
     (add_mem (sub_mem (add_mem (h 0) (h 1)) (h 2)) (h 3))
-private def postprocess (s : ℕ) (g : ℤ) : Form →ₗ[Geom] Local :=
-  (projectLowContact 138).comp
-    ((LinearMap.mulLeft Geom (T ^ (g + 48).toNat *
-      (liftJets valueForm) ^ (s - residualDegree s))).comp liftJets.toLinearMap)
 theorem project_monomial (cut : ℕ) (e : LocalVariable 3 →₀ ℕ) (a : Geom) :
     projectLowContact cut (monomial e a) =
       if localContactOrder 3 e < cut then monomial e a else 0 := by

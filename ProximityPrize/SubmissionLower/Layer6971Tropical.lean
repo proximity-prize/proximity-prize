@@ -270,4 +270,3 @@ theorem resultant_order {R : Type*} [CommRing R]
     decide
 
 end Koala6971.DiscreteResultant
-#print axioms Koala6971.DiscreteResultant.resultant_order

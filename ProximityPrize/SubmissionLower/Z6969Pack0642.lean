@@ -77,7 +77,7 @@ def termG (sl : ℕ → ℕ) (B J reserve lo hi a b wt c w k : ℕ) : ℕ :=
 
 def boundG (sl : ℕ → ℕ) (m B J reserve lo hi a b wt limit : ℕ) : ℕ :=
   let w := Nat.sub 131071 hi
-  let c := Nat.sub (Nat.mul m 179643) (Nat.mul (Nat.mul 2 lo) reserve)
+  let c := Nat.sub (Nat.mul m 179613) (Nat.mul (Nat.mul 2 lo) reserve)
   Nat.rec (motive := fun _ => ℕ) 0 (fun k acc => Nat.add acc (termG sl B J reserve lo hi a b wt c w k)) limit
 
 def limF (J U seed : ℕ) : ℕ := cond (Nat.beq seed 0) J (mn J (Nat.div U seed))
@@ -141,7 +141,7 @@ def TF (m B J U rows pole reserve jet slope weight seed lo hi : ℕ) : Bool :=
     (Nat.add (Nat.add (Nat.mul (triF U) rows) (Nat.mul (Nat.mul hi (Nat.mul 2 (Nat.add U 1))) pole))
       (boundG (slotT U seed) m B J reserve lo hi jet slope weight (limF J U seed)))
     (Nat.mul (triF U)
-      (volF (Nat.sub (Nat.mul m 179643) (Nat.mul (Nat.mul 2 hi) reserve)) B J (Nat.sub 131071 lo)))
+      (volF (Nat.sub (Nat.mul m 179613) (Nat.mul (Nat.mul 2 hi) reserve)) B J (Nat.sub 131071 lo)))
 
 /-- Rectangle certificate; `v` is the width. -/
 def RF (m B J U v rows pole reserve jet slope weight seed lo hi : ℕ) : Bool :=
@@ -150,7 +150,7 @@ def RF (m B J U v rows pole reserve jet slope weight seed lo hi : ℕ) : Bool :=
         (Nat.mul (Nat.mul hi (Nat.add (Nat.add (Nat.sub U v) v) 2)) pole))
       (boundG (slotR U v seed) m B J reserve lo hi jet slope weight (limF J v seed)))
     (Nat.mul (Nat.mul (Nat.add (Nat.sub U v) 1) (Nat.add v 1))
-      (volF (Nat.sub (Nat.mul m 179643) (Nat.mul (Nat.mul 2 hi) reserve)) B J (Nat.sub 131071 lo)))
+      (volF (Nat.sub (Nat.mul m 179613) (Nat.mul (Nat.mul 2 hi) reserve)) B J (Nat.sub 131071 lo)))
 
 /-! CUT3: branch-free evaluator.  `mn x y = x - (x - y)` and `ble`-flags written as `1 - (a - b)`
 avoid `cond` unfolding in the kernel; the slot test and the activity flags are removed by capping the loop
@@ -232,10 +232,10 @@ def TFB (m B J U rows pole reserve jet slope weight seed lo hi : ℕ) : Bool :=
   Nat.blt
     (Nat.add (Nat.add (Nat.mul (triF U) rows) (Nat.mul (Nat.mul hi (Nat.mul 2 (Nat.add U 1))) pole))
       (lp (termB U seed B J lo hi jet slope weight
-          (Nat.sub (Nat.mul m 179643) (Nat.mul (Nat.mul 2 lo) reserve)) (Nat.sub 131071 hi))
+          (Nat.sub (Nat.mul m 179613) (Nat.mul (Nat.mul 2 lo) reserve)) (Nat.sub 131071 hi))
         (capL (limF J U seed) B J jet slope)))
     (Nat.mul (triF U)
-      (volA (Nat.sub (Nat.mul m 179643) (Nat.mul (Nat.mul 2 hi) reserve)) B J (Nat.sub 131071 lo)))
+      (volA (Nat.sub (Nat.mul m 179613) (Nat.mul (Nat.mul 2 hi) reserve)) B J (Nat.sub 131071 lo)))
 
 theorem capL_le (limit B J a b : ℕ) : capL limit B J a b ≤ limit := by
   unfold capL; rw [mn_eq, mn_eq]
@@ -314,7 +314,7 @@ theorem TFB_eq (m B J U rows pole reserve jet slope weight seed lo hi : ℕ) :
     TFB m B J U rows pole reserve jet slope weight seed lo hi =
       TF m B J U rows pole reserve jet slope weight seed lo hi := by
   have key : lp (termB U seed B J lo hi jet slope weight
-          (Nat.sub (Nat.mul m 179643) (Nat.mul (Nat.mul 2 lo) reserve)) (Nat.sub 131071 hi))
+          (Nat.sub (Nat.mul m 179613) (Nat.mul (Nat.mul 2 lo) reserve)) (Nat.sub 131071 hi))
         (capL (limF J U seed) B J jet slope) =
       boundG (slotT U seed) m B J reserve lo hi jet slope weight (limF J U seed) := by
     unfold boundG
@@ -1168,85 +1168,6 @@ set_option Elab.async false
 section Z6969Source0881
 set_option autoImplicit true
 namespace Research6969.TerminalAuxBanks
-abbrev bank0 (u : ℕ) : P1_7.Bank := ⟨⟨720,1001,215,u⟩,11188961280000,27567674131⟩
-abbrev bank1 (u : ℕ) : P1_7.Bank := ⟨⟨1000,1391,298,u⟩,29875017875456,102347572200⟩
-abbrev bank2 (u : ℕ) : P1_7.Bank := ⟨⟨1000,1391,305,u⟩,30406634373120,104212783664⟩
-abbrev bank3 (u : ℕ) : P1_7.Bank := ⟨⟨1200,1669,366,u⟩,52501327642624,215795999824⟩
-abbrev bank4 (u : ℕ) : P1_7.Bank := ⟨⟨1200,1670,378,u⟩,53798525730816,221692026804⟩
-abbrev bank5 (u : ℕ) : P1_7.Bank := ⟨⟨1450,2018,432,u⟩,90926432911360,452250342305⟩
-abbrev bank6 (u : ℕ) : P1_7.Bank := ⟨⟨1450,2020,442,u⟩,92522927882240,461852681878⟩
-abbrev bank7 (u : ℕ) : P1_7.Bank := ⟨⟨1450,2020,457,u⟩,94890063298560,473974537987⟩
-abbrev bank8 (u : ℕ) : P1_7.Bank := ⟨⟨1750,2435,522,u⟩,159899889172480,959076692411⟩
-abbrev bank9 (u : ℕ) : P1_7.Bank := ⟨⟨1750,2437,551,u⟩,166595992223744,1002904994165⟩
-abbrev bank10 (u : ℕ) : P1_7.Bank := ⟨⟨1750,2438,534,u⟩,162688810352640,980085107193⟩
-abbrev bank11 (u : ℕ) : P1_7.Bank := ⟨⟨1750,2438,551,u⟩,166595992223744,1004231319985⟩
-abbrev bank12 (u : ℕ) : P1_7.Bank := ⟨⟨1750,2439,551,u⟩,166595992223744,1005558840057⟩
-abbrev bank13 (u : ℕ) : P1_7.Bank := ⟨⟨1750,2440,534,u⟩,162688810352640,982675143308⟩
-abbrev bank14 (u : ℕ) : P1_7.Bank := ⟨⟨2000,2782,596,u⟩,238428431581184,1632591172707⟩
-abbrev bank15 (u : ℕ) : P1_7.Bank := ⟨⟨2000,2782,610,u⟩,242679148707840,1662397981334⟩
-abbrev bank16 (u : ℕ) : P1_7.Bank := ⟨⟨2000,2784,610,u⟩,242679148707840,1666247886835⟩
-abbrev bank17 (u : ℕ) : P1_7.Bank := ⟨⟨2000,2787,610,u⟩,242679148707840,1672034111214⟩
-abbrev bank18 (u : ℕ) : P1_7.Bank := ⟨⟨2000,2787,630,u⟩,248682526801920,1714466862180⟩
-abbrev bank19 (u : ℕ) : P1_7.Bank := ⟨⟨2000,2788,630,u⟩,248682526801920,1716449496361⟩
-abbrev bank20 (u : ℕ) : P1_7.Bank := ⟨⟨2000,2789,610,u⟩,242679148707840,1675899178680⟩
-abbrev bank21 (u : ℕ) : P1_7.Bank := ⟨⟨2000,2789,630,u⟩,248682526801920,1718433691636⟩
-abbrev bank22 (u : ℕ) : P1_7.Bank := ⟨⟨2000,2790,630,u⟩,248682526801920,1720419448636⟩
-abbrev bank23 (u : ℕ) : P1_7.Bank := ⟨⟨2300,3201,702,u⟩,369170633195520,2912992731804⟩
-abbrev bank24 (u : ℕ) : P1_7.Bank := ⟨⟨2300,3203,702,u⟩,369170633195520,2918855628076⟩
-abbrev bank25 (u : ℕ) : P1_7.Bank := ⟨⟨2300,3203,724,u⟩,377903408742400,2989680899568⟩
-abbrev bank26 (u : ℕ) : P1_7.Bank := ⟨⟨2300,3204,702,u⟩,369170633195520,2921790084349⟩
-abbrev bank27 (u : ℕ) : P1_7.Bank := ⟨⟨2300,3204,724,u⟩,377903408742400,2992689220368⟩
-abbrev bank28 (u : ℕ) : P1_7.Bank := ⟨⟨2300,3206,702,u⟩,369170633195520,2927665016684⟩
-abbrev bank29 (u : ℕ) : P1_7.Bank := ⟨⟨2300,3206,724,u⟩,377903408742400,2998712046218⟩
-abbrev bank30 (u : ℕ) : P1_7.Bank := ⟨⟨2300,3207,685,u⟩,362345092874240,2875125099115⟩
-abbrev bank31 (u : ℕ) : P1_7.Bank := ⟨⟨2300,3207,702,u⟩,369170633195520,2930605494152⟩
-abbrev bank32 (u : ℕ) : P1_7.Bank := ⟨⟨2300,3207,724,u⟩,377903408742400,3001726552718⟩
-abbrev bank33 (u : ℕ) : P1_7.Bank := ⟨⟨2300,3208,702,u⟩,369170633195520,2933547980091⟩
-abbrev bank34 (u : ℕ) : P1_7.Bank := ⟨⟨2300,3208,724,u⟩,377903408742400,3004743122568⟩
-abbrev bank35 (u : ℕ) : P1_7.Bank := ⟨⟨2300,3209,685,u⟩,362345092874240,2880896350916⟩
-abbrev bank36 (u : ℕ) : P1_7.Bank := ⟨⟨2300,3209,702,u⟩,369170633195520,2936492475204⟩
-abbrev bank37 (u : ℕ) : P1_7.Bank := ⟨⟨2300,3209,724,u⟩,377903408742400,3007761756493⟩
-abbrev bank38 (u : ℕ) : P1_7.Bank := ⟨⟨2600,3620,775,u⟩,523640687820800,4674619806217⟩
-abbrev bank39 (u : ℕ) : P1_7.Bank := ⟨⟨2600,3623,775,u⟩,523640687820800,4687093383477⟩
-abbrev bank40 (u : ℕ) : P1_7.Bank := ⟨⟨2600,3623,793,u⟩,532875289296896,4771760428124⟩
-abbrev bank41 (u : ℕ) : P1_7.Bank := ⟨⟨2600,3624,754,u⟩,512754163384320,4591524798476⟩
-abbrev bank42 (u : ℕ) : P1_7.Bank := ⟨⟨2600,3624,775,u⟩,523640687820800,4691256264577⟩
-abbrev bank43 (u : ℕ) : P1_7.Bank := ⟨⟨2600,3624,793,u⟩,532875289296896,4776001446129⟩
-abbrev bank44 (u : ℕ) : P1_7.Bank := ⟨⟨2600,3624,819,u⟩,546063062138880,4897259437389⟩
-abbrev bank45 (u : ℕ) : P1_7.Bank := ⟨⟨2600,3625,775,u⟩,523640687820800,4695421657977⟩
-abbrev bank46 (u : ℕ) : P1_7.Bank := ⟨⟨2600,3625,793,u⟩,532875289296896,4780245027563⟩
-abbrev bank47 (u : ℕ) : P1_7.Bank := ⟨⟨2600,3626,775,u⟩,523640687820800,4699589564453⟩
-abbrev bank48 (u : ℕ) : P1_7.Bank := ⟨⟨2600,3626,793,u⟩,532875289296896,4784491173220⟩
-abbrev bank49 (u : ℕ) : P1_7.Bank := ⟨⟨2600,3627,754,u⟩,512754163384320,4603752129931⟩
-abbrev bank50 (u : ℕ) : P1_7.Bank := ⟨⟨2600,3627,775,u⟩,523640687820800,4703759984781⟩
-abbrev bank51 (u : ℕ) : P1_7.Bank := ⟨⟨2600,3627,793,u⟩,532875289296896,4788739883894⟩
-abbrev bank52 (u : ℕ) : P1_7.Bank := ⟨⟨2600,3628,775,u⟩,523640687820800,4707932919737⟩
-abbrev bank53 (u : ℕ) : P1_7.Bank := ⟨⟨2600,3628,793,u⟩,532875289296896,4792991160379⟩
-abbrev bank54 (u : ℕ) : P1_7.Bank := ⟨⟨2600,3628,819,u⟩,546063062138880,4914696693929⟩
-abbrev bank55 (u : ℕ) : P1_7.Bank := ⟨⟨2730,3798,830,u⟩,615323551662080,5755034811151⟩
-abbrev bank56 (u : ℕ) : P1_7.Bank := ⟨⟨2800,3896,812,u⟩,640331821875200,6140432144913⟩
-abbrev bank57 (u : ℕ) : P1_7.Bank := ⟨⟨2800,3896,854,u⟩,665461916958720,6387110095257⟩
-abbrev bank58 (u : ℕ) : P1_7.Bank := ⟨⟨2800,3896,882,u⟩,681932636815360,6549254417644⟩
-abbrev bank59 (u : ℕ) : P1_7.Bank := ⟨⟨2800,3901,854,u⟩,665461916958720,6413535689982⟩
-abbrev bank60 (u : ℕ) : P1_7.Bank := ⟨⟨2800,3901,882,u⟩,681932636815360,6576375970149⟩
-abbrev bank61 (u : ℕ) : P1_7.Bank := ⟨⟨2800,3902,834,u⟩,653560508579840,6301295063987⟩
-abbrev bank62 (u : ℕ) : P1_7.Bank := ⟨⟨2800,3902,854,u⟩,665461916958720,6418829718882⟩
-abbrev bank63 (u : ℕ) : P1_7.Bank := ⟨⟨2800,3902,882,u⟩,681932636815360,6581809445307⟩
-abbrev bank64 (u : ℕ) : P1_7.Bank := ⟨⟨2800,3903,854,u⟩,665461916958720,6424126719762⟩
-abbrev bank65 (u : ℕ) : P1_7.Bank := ⟨⟨2800,3903,882,u⟩,681932636815360,6587245977411⟩
-abbrev bank66 (u : ℕ) : P1_7.Bank := ⟨⟨2800,3905,854,u⟩,665461916958720,6434729640882⟩
-abbrev bank67 (u : ℕ) : P1_7.Bank := ⟨⟨2800,3905,882,u⟩,681932636815360,6598128215989⟩
-abbrev bank68 (u : ℕ) : P1_7.Bank := ⟨⟨2800,3906,834,u⟩,653560508579840,6322097677837⟩
-abbrev bank69 (u : ℕ) : P1_7.Bank := ⟨⟨2800,3906,854,u⟩,665461916958720,6440035562832⟩
-abbrev bank70 (u : ℕ) : P1_7.Bank := ⟨⟨2800,3906,882,u⟩,681932636815360,6603573924229⟩
-abbrev bank71 (u : ℕ) : P1_7.Bank := ⟨⟨2800,3907,834,u⟩,653560508579840,6327305614587⟩
-abbrev bank72 (u : ℕ) : P1_7.Bank := ⟨⟨2800,3907,854,u⟩,665461916958720,6445344460182⟩
-abbrev bank73 (u : ℕ) : P1_7.Bank := ⟨⟨3000,4175,870,u⟩,787488727367680,8095188217725⟩
-abbrev bank74 (u : ℕ) : P1_7.Bank := ⟨⟨3000,4175,894,u⟩,804053213511680,8269353083383⟩
-abbrev bank75 (u : ℕ) : P1_7.Bank := ⟨⟨3000,4178,894,u⟩,804053213511680,8288484232853⟩
-abbrev bank76 (u : ℕ) : P1_7.Bank := ⟨⟨3000,4180,894,u⟩,804053213511680,8301255031708⟩
-abbrev bank77 (u : ℕ) : P1_7.Bank := ⟨⟨3000,4183,894,u⟩,804053213511680,8320436296703⟩
-abbrev bank78 (u : ℕ) : P1_7.Bank := ⟨⟨3000,4184,894,u⟩,804053213511680,8326836739738⟩
 end Research6969.TerminalAuxBanks
 end Z6969Source0881
 
@@ -1258,50 +1179,10 @@ open Research6966.HelperWindowMoments (Block packedBlock Checked grouped_from_bl
 set_option maxRecDepth 12000
 set_option maxHeartbeats 0
 
-theorem moment1001_215 : P1_7_1.groupedPoleMoment 1001 215 ≤ 27567674131 :=
-  _root_.PoleAffine6970.certified 1001 215 27567674131 (by decide) (by decide +kernel)
-
-theorem moment1391_298 : P1_7_1.groupedPoleMoment 1391 298 ≤ 102347572200 :=
-  _root_.PoleAffine6970.certified 1391 298 102347572200 (by decide) (by decide +kernel)
-
-theorem moment1391_305 : P1_7_1.groupedPoleMoment 1391 305 ≤ 104212783664 :=
-  _root_.PoleAffine6970.certified 1391 305 104212783664 (by decide) (by decide +kernel)
-
-theorem moment1669_366 : P1_7_1.groupedPoleMoment 1669 366 ≤ 215795999824 :=
-  _root_.PoleAffine6970.certified 1669 366 215795999824 (by decide) (by decide +kernel)
-
 end Research6969.PackedRanks.TerminalRanks0To3
 
 namespace Research6969.PackedRanks.TerminalRanks0To3
 open Research6969.TerminalAuxBanks
-theorem rank0 (u:ℕ) : P3_7_1.BankOK (bank0 u) := by
-  have hn:=P1_7_1_2.six_nodeRows (bank0 u).shape (by change 2*215≤720;decide) (by change 720+215≤1001+1;decide)
-  have plain:262144*P1_7_1_2.sixPerNode (720-2*215) 215=6*11188961280000:=by decide
-  change 6*P1_7_1.nodeRows (bank0 u).shape=_ at hn
-  change 6*P1_7_1.nodeRows (bank0 u).shape=262144*P1_7_1_2.sixPerNode (720-2*215) 215 at hn
-  rw [plain] at hn
-  exact ⟨by change P1_7_1.nodeRows (bank0 u).shape=11188961280000; omega, moment1001_215,by change 1001<K1.p;decide⟩
-theorem rank1 (u:ℕ) : P3_7_1.BankOK (bank1 u) := by
-  have hn:=P1_7_1_2.six_nodeRows (bank1 u).shape (by change 2*298≤1000;decide) (by change 1000+298≤1391+1;decide)
-  have plain:262144*P1_7_1_2.sixPerNode (1000-2*298) 298=6*29875017875456:=by decide
-  change 6*P1_7_1.nodeRows (bank1 u).shape=_ at hn
-  change 6*P1_7_1.nodeRows (bank1 u).shape=262144*P1_7_1_2.sixPerNode (1000-2*298) 298 at hn
-  rw [plain] at hn
-  exact ⟨by change P1_7_1.nodeRows (bank1 u).shape=29875017875456; omega, moment1391_298,by change 1391<K1.p;decide⟩
-theorem rank2 (u:ℕ) : P3_7_1.BankOK (bank2 u) := by
-  have hn:=P1_7_1_2.six_nodeRows (bank2 u).shape (by change 2*305≤1000;decide) (by change 1000+305≤1391+1;decide)
-  have plain:262144*P1_7_1_2.sixPerNode (1000-2*305) 305=6*30406634373120:=by decide
-  change 6*P1_7_1.nodeRows (bank2 u).shape=_ at hn
-  change 6*P1_7_1.nodeRows (bank2 u).shape=262144*P1_7_1_2.sixPerNode (1000-2*305) 305 at hn
-  rw [plain] at hn
-  exact ⟨by change P1_7_1.nodeRows (bank2 u).shape=30406634373120; omega, moment1391_305,by change 1391<K1.p;decide⟩
-theorem rank3 (u:ℕ) : P3_7_1.BankOK (bank3 u) := by
-  have hn:=P1_7_1_2.six_nodeRows (bank3 u).shape (by change 2*366≤1200;decide) (by change 1200+366≤1669+1;decide)
-  have plain:262144*P1_7_1_2.sixPerNode (1200-2*366) 366=6*52501327642624:=by decide
-  change 6*P1_7_1.nodeRows (bank3 u).shape=_ at hn
-  change 6*P1_7_1.nodeRows (bank3 u).shape=262144*P1_7_1_2.sixPerNode (1200-2*366) 366 at hn
-  rw [plain] at hn
-  exact ⟨by change P1_7_1.nodeRows (bank3 u).shape=52501327642624; omega, moment1669_366,by change 1669<K1.p;decide⟩
 end Research6969.PackedRanks.TerminalRanks0To3
 end Z6969Source0882
 
@@ -1313,50 +1194,10 @@ open Research6966.HelperWindowMoments (Block packedBlock Checked grouped_from_bl
 set_option maxRecDepth 12000
 set_option maxHeartbeats 0
 
-theorem moment2784_610 : P1_7_1.groupedPoleMoment 2784 610 ≤ 1666247886835 :=
-  _root_.PoleAffine6970.certified 2784 610 1666247886835 (by decide) (by decide +kernel)
-
-theorem moment2787_610 : P1_7_1.groupedPoleMoment 2787 610 ≤ 1672034111214 :=
-  _root_.PoleAffine6970.certified 2787 610 1672034111214 (by decide) (by decide +kernel)
-
-theorem moment2787_630 : P1_7_1.groupedPoleMoment 2787 630 ≤ 1714466862180 :=
-  _root_.PoleAffine6970.certified 2787 630 1714466862180 (by decide) (by decide +kernel)
-
-theorem moment2788_630 : P1_7_1.groupedPoleMoment 2788 630 ≤ 1716449496361 :=
-  _root_.PoleAffine6970.certified 2788 630 1716449496361 (by decide) (by decide +kernel)
-
 end Research6969.PackedRanks.TerminalRanks16To19
 
 namespace Research6969.PackedRanks.TerminalRanks16To19
 open Research6969.TerminalAuxBanks
-theorem rank16 (u:ℕ) : P3_7_1.BankOK (bank16 u) := by
-  have hn:=P1_7_1_2.six_nodeRows (bank16 u).shape (by change 2*610≤2000;decide) (by change 2000+610≤2784+1;decide)
-  have plain:262144*P1_7_1_2.sixPerNode (2000-2*610) 610=6*242679148707840:=by decide
-  change 6*P1_7_1.nodeRows (bank16 u).shape=_ at hn
-  change 6*P1_7_1.nodeRows (bank16 u).shape=262144*P1_7_1_2.sixPerNode (2000-2*610) 610 at hn
-  rw [plain] at hn
-  exact ⟨by change P1_7_1.nodeRows (bank16 u).shape=242679148707840; omega, moment2784_610,by change 2784<K1.p;decide⟩
-theorem rank17 (u:ℕ) : P3_7_1.BankOK (bank17 u) := by
-  have hn:=P1_7_1_2.six_nodeRows (bank17 u).shape (by change 2*610≤2000;decide) (by change 2000+610≤2787+1;decide)
-  have plain:262144*P1_7_1_2.sixPerNode (2000-2*610) 610=6*242679148707840:=by decide
-  change 6*P1_7_1.nodeRows (bank17 u).shape=_ at hn
-  change 6*P1_7_1.nodeRows (bank17 u).shape=262144*P1_7_1_2.sixPerNode (2000-2*610) 610 at hn
-  rw [plain] at hn
-  exact ⟨by change P1_7_1.nodeRows (bank17 u).shape=242679148707840; omega, moment2787_610,by change 2787<K1.p;decide⟩
-theorem rank18 (u:ℕ) : P3_7_1.BankOK (bank18 u) := by
-  have hn:=P1_7_1_2.six_nodeRows (bank18 u).shape (by change 2*630≤2000;decide) (by change 2000+630≤2787+1;decide)
-  have plain:262144*P1_7_1_2.sixPerNode (2000-2*630) 630=6*248682526801920:=by decide
-  change 6*P1_7_1.nodeRows (bank18 u).shape=_ at hn
-  change 6*P1_7_1.nodeRows (bank18 u).shape=262144*P1_7_1_2.sixPerNode (2000-2*630) 630 at hn
-  rw [plain] at hn
-  exact ⟨by change P1_7_1.nodeRows (bank18 u).shape=248682526801920; omega, moment2787_630,by change 2787<K1.p;decide⟩
-theorem rank19 (u:ℕ) : P3_7_1.BankOK (bank19 u) := by
-  have hn:=P1_7_1_2.six_nodeRows (bank19 u).shape (by change 2*630≤2000;decide) (by change 2000+630≤2788+1;decide)
-  have plain:262144*P1_7_1_2.sixPerNode (2000-2*630) 630=6*248682526801920:=by decide
-  change 6*P1_7_1.nodeRows (bank19 u).shape=_ at hn
-  change 6*P1_7_1.nodeRows (bank19 u).shape=262144*P1_7_1_2.sixPerNode (2000-2*630) 630 at hn
-  rw [plain] at hn
-  exact ⟨by change P1_7_1.nodeRows (bank19 u).shape=248682526801920; omega, moment2788_630,by change 2788<K1.p;decide⟩
 end Research6969.PackedRanks.TerminalRanks16To19
 end Z6969Source0883
 

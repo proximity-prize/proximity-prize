@@ -118,9 +118,6 @@ theorem restriction_order (A B:K[X]) (Q:K[X][X]) (y v:K) (J k:ℕ)
     rw [wz,mul_zero] at res
     exact Ideal.mem_span_singleton.mp (Ideal.Quotient.eq_zero_iff_mem.mp res)
 
-#print axioms map_cleared
-#print axioms nonzero_of_avoids
-#print axioms restriction_order
 
 /-- One avoiding row bounds the entire on-graph ordinate product, including
 its order. A different row is allowed for each seed axis. -/
@@ -185,8 +182,5 @@ theorem ordinate_width {F:Type*} [CommRing F] [Nontrivial F] (A B : F[X]) (Q : F
       rw [Nat.add_assoc,ident,←Nat.add_assoc]
       exact Nat.add_le_add_right (coeff i hi) _
 
-#print axioms all_sheets
-#print axioms seed_width
-#print axioms ordinate_width
 end
 end Research6966.TerminalProjection

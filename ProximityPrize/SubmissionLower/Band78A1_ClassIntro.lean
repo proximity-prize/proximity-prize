@@ -111,11 +111,6 @@ def unionAll : List ClassCover → Finset (Ideal Ambient)
   | [] => ∅
   | c :: cs => c.1 ∪ unionAll cs
 
-/-- Disjointified classes of a finset `E` of surfaces along a class list. -/
-def classExits (E : Finset (Ideal Ambient)) : List ClassCover → List (Finset (Ideal Ambient))
-  | [] => []
-  | c :: cs => (E ∩ c.1) :: classExits (E \ c.1) cs
-
 def classData (E : Finset (Ideal Ambient)) : List ClassCover → List ClassData
   | [] => []
   | c :: cs => (c.2, mass (E ∩ c.1) 1, mass (E ∩ c.1) 2) :: classData (E \ c.1) cs
@@ -125,152 +120,11 @@ def classTotal (t : Shape) : List (Fin 25) → List ClassData → Fin 4 → ℕ
   | i :: is, c :: cl, k => classMass (freeShape i) c.1 k + classTotal t is cl k
   | _, _, _ => 0
 
-def feeOf (c : ClassData) : ℕ :=
-  Band.near.fixedFee (c.2.2 + 2) (min (c.2.1 + 1) (c.2.2 + 2))
-def feeSum (cl : List ClassData) : ℕ := (cl.map feeOf).sum
-def exitX (cl : List ClassData) : ℕ := (cl.map fun c => c.2.1).sum
-def exitY (cl : List ClassData) : ℕ := (cl.map fun c => c.2.2).sum
-
-/-- Stage caps after the rank exit when the cover has class total `tot` and the rank exit has total
-ordinate / mixed mass `x`, `y`. -/
-def capsAfter (prof : Profile) (tot : Fin 4 → ℕ) (x y i : ℕ) (k : Fin 4) : ℚ :=
-  if k = 1 then min (prof.history i k) (tot k - x : ℕ)
-  else if k = 2 then min (prof.history i k) (tot k - y : ℕ)
-  else min (prof.history i k) (tot k : ℕ)
-
-def cellLoss (prof : Profile) (tot : Fin 4 → ℕ) (cl : List ClassData) : ℕ :=
-  ((feeSum cl : ℚ) + weightedBill 25 prof.chargedWeight (capsAfter prof tot (exitX cl) (exitY cl)) +
-    prof.seedLimit).ceil.toNat
-
-/-- The class-split loss cell: replaces `Profile.Pointwise`. -/
-def ClassPointwise (prof : Profile) (newLoss : ℕ) : Prop :=
-  ∀ (total : Fin 3 → ℕ) (cl : List ClassData), (∀ j, total j ≤ degreeVector (freeShape 0) j) →
-    Cell (prof.movingShape 0) introIndices total cl →
-    cellLoss prof (classTotal (prof.movingShape 0) introIndices cl) cl ≤ newLoss
-
 def totalFee (prof : Profile) (newLoss : ℕ) : ℕ :=
   newLoss + prof.pointLimit.ceil.toNat + prof.initialSeedLimit +
     prof.initialCap 0 + prof.fixedLimit + contentLimit
 
 /-! ### Theorem A -/
-
-theorem intro_classes (prof : Profile)
-    (hmov0 : ODEGuard (prof.movingShape 0).B (prof.movingShape 0).J)
-    {P Q : Jet} (hQ : Q ≠ 0) (hnc : NoMovingCommon P Q)
-    (hQc : RowCaps Q (prof.movingShape 0)) (later : Fin 25 → Jet)
-    (rows : ∀ i, later i ≠ 0 ∧ RowCaps (later i) (freeShape i)) :
-    ∀ (is : List (Fin 25)),
-    ∀ (D : Finset Jet) (cap : Fin 3 → ℕ), IntroFactors P D → (∀ j, factorMass D j ≤ cap j) →
-    ∃ cs : List ClassCover, Split (prof.movingShape 0) is (fun j => factorMass D j) cs ∧
-      (∀ k old, mass (unionAll cs) k ≤ prof.introAccount k is cap old + weightedDegree old D) ∧
-      ∀ z R, (∀ i ∈ is, ∀ j a, a ≤ reserve i →
-        jetAt (seedHasse j a (later i)) z R = 0) →
-        jetAt Q z R = 0 → (∃ f ∈ D, jetAt f z R = 0) → ∃ I ∈ unionAll cs, OnJet I z R := by
-  classical
-  intro is
-  induction is with
-  | nil =>
-    intro D cap hD hcap
-    let t := prof.movingShape 0
-    have gt := hmov0
-    obtain ⟨S, hG, hS, hC⟩ := collect D
-      (fun f k => factorTariff t k f + ordinaryBudget (factorDegree f 2) (factorDegree f 0) k)
-      (fun f z R => jetAt f z R = 0 ∧ jetAt Q z R = 0)
-      (terminal_piece hD hnc hQc gt.jb gt.small hQ)
-    have hU : unionAll [(S, fun j => factorMass D j)] = S := by simp [unionAll]
-    refine ⟨[(S, fun j => factorMass D j)], Split.nil _ S hG ?_, ?_, ?_⟩
-    · intro k
-      calc
-        _ ≤ ∑ f ∈ D, (factorTariff t k f +
-            ordinaryBudget (factorDegree f 2) (factorDegree f 0) k) := hS k
-        _ = (∑ f ∈ D, factorTariff t k f) +
-            ∑ f ∈ D, ordinaryBudget (factorDegree f 2) (factorDegree f 0) k :=
-          Finset.sum_add_distrib
-        _ ≤ _ := Nat.add_le_add (tariff_sum t k D).le
-          (ordinary_charge D (fun j => factorMass D j) (fun _ => le_rfl) k)
-    · intro k old
-      rw [hU]
-      have hstep := tariff_step (Finset.empty_subset D) cap old t k hcap
-      simp only [Finset.sdiff_empty, weightedDegree, factorMass, Finset.sum_empty,
-        mul_zero, Finset.sum_const_zero, Nat.add_zero] at hstep
-      have hsum := Nat.add_le_add hstep (ordinary_charge D cap hcap k)
-      calc
-        _ ≤ ∑ f ∈ D, (factorTariff t k f +
-            ordinaryBudget (factorDegree f 2) (factorDegree f 0) k) := hS k
-        _ ≤ (weightedDegree old D + introJump cap old t k) +
-            ordinaryBudget (cap 2) (cap 0) k := by
-          rw [Finset.sum_add_distrib]
-          exact hsum
-        _ = _ := by
-          simp only [Profile.introAccount]
-          ac_rfl
-    · intro z R _ hq ⟨f, hf, hz⟩
-      rw [hU]
-      exact hC f hf z R ⟨hz, hq⟩
-  | cons i is ih =>
-    intro D cap hD hcap
-    let s := freeShape i
-    let r := reserve i
-    let T := D.filter fun f => ∀ j a, a ≤ r → f ∣ seedHasse j a (later i)
-    have hT : T ⊆ D := Finset.filter_subset _ _
-    have gt := free_ode_guard i
-    obtain ⟨hrow, hc⟩ := rows i
-    have hTret (j : Fin 3) : factorMass T j ≤ degreeVector s j / (r+1) :=
-      retained_mass (hD.mono hT) hrow hc (free_seed_small i) r
-        (fun f hf => (Finset.mem_filter.mp hf).2) j
-    have hTcap (j : Fin 3) :
-        factorMass T j ≤ min (cap j) (degreeVector s j / (r+1)) :=
-      le_min ((factorMass_mono hT j).trans (hcap j)) (hTret j)
-    obtain ⟨cs, hSplit, hLaterCap, hLater⟩ :=
-      ih T _ (hD.mono hT) hTcap
-    obtain ⟨discard, hDiscardGeom, hDiscardCap, hDiscard⟩ :=
-      collect (D \ T) (fun f k => factorTariff s k f)
-        (fun f z R => jetAt f z R = 0 ∧
-          ∀ j a, a ≤ r → jetAt (seedHasse j a (later i)) z R = 0) (by
-        intro f hf
-        obtain ⟨hfD, hfT⟩ := Finset.mem_sdiff.mp hf
-        have hn : ¬ ∀ j a, a ≤ r → f ∣ seedHasse j a (later i) :=
-          fun hall => hfT (Finset.mem_filter.mpr ⟨hfD, hall⟩)
-        push Not at hn
-        obtain ⟨j, a, ha, hd⟩ := hn
-        have hirr := (hD.factors f hfD).1
-        obtain ⟨S, hG, hF, hC⟩ := proper_cover (irreducible_cut hirr hd)
-          (own_J_le_B hirr.ne_zero) gt.jb (own_caps f) (P1_7_4_1_2.proof s (later i) hc j a)
-        exact ⟨S, hG, fun k => (hF k).trans_eq (residual_tariff f s gt.jb k),
-          fun z R hr => hC z R hr.1 (hr.2 j a ha)⟩)
-    refine ⟨(discard, fun j => factorMass (D \ T) j) :: cs,
-      Split.cons i is _ _ (fun j => factorMass T j) discard cs ?_ hTret hDiscardGeom ?_ hSplit,
-      ?_, ?_⟩
-    · intro j
-      exact Finset.sum_sdiff hT
-    · intro k
-      exact (hDiscardCap k).trans (tariff_sum s k (D \ T)).le
-    · intro k old
-      let w := fun j => max (old j) (introWeight s k j)
-      let newCap := fun j => min (cap j) (degreeVector s j / (r+1))
-      have hstep := tariff_step hT cap old s k hcap
-      show mass (discard ∪ unionAll cs) k ≤ _
-      calc
-        _ ≤ mass discard k + mass (unionAll cs) k := sum_union_le (fun I => sectionDegree I k) _ _
-        _ ≤ (∑ f ∈ D \ T, factorTariff s k f) +
-            (prof.introAccount k is newCap w + weightedDegree w T) :=
-          Nat.add_le_add (hDiscardCap k) (hLaterCap k w)
-        _ = prof.introAccount k is newCap w +
-            ((∑ f ∈ D \ T, factorTariff s k f) + weightedDegree w T) := by ac_rfl
-        _ ≤ prof.introAccount k is newCap w + (weightedDegree old D + introJump cap old s k) :=
-          Nat.add_le_add_left hstep _
-        _ = _ := by
-          change _ = (introJump cap old s k + prof.introAccount k is newCap w) + weightedDegree old D
-          ac_rfl
-    · intro z R hder hq ⟨f, hf, hz⟩
-      show ∃ I ∈ discard ∪ unionAll cs, OnJet I z R
-      by_cases h : f ∈ T
-      · obtain ⟨I, hI, hMark⟩ := hLater z R
-          (fun l hl => hder l (List.mem_cons_of_mem _ hl)) hq ⟨f, h, hz⟩
-        exact ⟨I, Finset.mem_union_right _ hI, hMark⟩
-      · obtain ⟨I, hI, hMark⟩ := hDiscard f (Finset.mem_sdiff.mpr ⟨hf, h⟩) z R
-          ⟨hz, hder i (List.mem_cons_self ..)⟩
-        exact ⟨I, Finset.mem_union_left _ hI, hMark⟩
 
 /-! ### Bookkeeping of a split -/
 
@@ -284,107 +138,8 @@ theorem split_geom {t : Shape} {is : List (Fin 25)} {total : Fin 3 → ℕ} {cs 
     intro I hI
     exact (Finset.mem_union.mp hI).elim (geom I) (ih I)
 
-theorem cell_of_split {t : Shape} {is : List (Fin 25)} {total : Fin 3 → ℕ} {cs : List ClassCover}
-    (h : Split t is total cs) :
-    ∀ E : Finset (Ideal Ambient), (∀ J ∈ E, Active J) → Cell t is total (classData E cs) := by
-  induction h with
-  | nil total S geom fit =>
-    intro E act
-    exact Cell.nil total _ _
-      (_root_.Research6969.MixedSectionCredit.mass_le _ (fun I h => act I (Finset.mem_inter.mp h).1))
-      ((mass_mono Finset.inter_subset_right 1).trans (fit 1))
-      ((mass_mono Finset.inter_subset_right 2).trans (fit 2))
-  | cons i is total d rest S cs sum cap geom fit tail ih =>
-    intro E act
-    exact Cell.cons i is total d rest _ _ _ sum cap
-      (_root_.Research6969.MixedSectionCredit.mass_le _ (fun I h => act I (Finset.mem_inter.mp h).1))
-      ((mass_mono Finset.inter_subset_right 1).trans (fit 1))
-      ((mass_mono Finset.inter_subset_right 2).trans (fit 2))
-      (ih (E \ S) (fun J h => act J (Finset.mem_sdiff.mp h).1))
-
-theorem mass_union_le_total {t : Shape} {is : List (Fin 25)} {total : Fin 3 → ℕ}
-    {cs : List ClassCover} (h : Split t is total cs) :
-    ∀ (E : Finset (Ideal Ambient)) (k : Fin 4),
-      mass (unionAll cs) k ≤ classTotal t is (classData E cs) k := by
-  induction h with
-  | nil total S geom fit =>
-    intro E k
-    simpa [unionAll, classData, classTotal] using fit k
-  | cons i is total d rest S cs sum cap geom fit tail ih =>
-    intro E k
-    show mass (S ∪ unionAll cs) k ≤ classMass (freeShape i) d k + classTotal t is (classData (E \ S) cs) k
-    exact (sum_union_le (fun I => sectionDegree I k) _ _).trans (Nat.add_le_add (fit k) (ih _ k))
-
-theorem sum_exits : ∀ (cs : List ClassCover) (E : Finset (Ideal Ambient)), E ⊆ unionAll cs →
-    exitX (classData E cs) = mass E 1 ∧ exitY (classData E cs) = mass E 2 := by
-  intro cs
-  induction cs with
-  | nil =>
-    intro E h
-    have : E = ∅ := Finset.subset_empty.mp h
-    subst this
-    simp [classData, exitX, exitY, mass]
-  | cons c cs ih =>
-    intro E h
-    have hsub : E \ c.1 ⊆ unionAll cs := by
-      intro J hJ
-      obtain ⟨a, b⟩ := Finset.mem_sdiff.mp hJ
-      exact (Finset.mem_union.mp (h a)).resolve_left b
-    obtain ⟨hx, hy⟩ := ih _ hsub
-    constructor
-    · show mass (E ∩ c.1) 1 + exitX (classData (E \ c.1) cs) = mass E 1
-      rw [hx]
-      have h := Finset.sum_sdiff (f := fun I => sectionDegree I 1)
-        (Finset.inter_subset_left : E ∩ c.1 ⊆ E)
-      rw [Finset.sdiff_inter_self_left] at h
-      rw [Nat.add_comm]
-      exact h
-    · show mass (E ∩ c.1) 2 + exitY (classData (E \ c.1) cs) = mass E 2
-      rw [hy]
-      have h := Finset.sum_sdiff (f := fun I => sectionDegree I 2)
-        (Finset.inter_subset_left : E ∩ c.1 ⊆ E)
-      rw [Finset.sdiff_inter_self_left] at h
-      rw [Nat.add_comm]
-      exact h
-
-theorem exits_sub : ∀ (cs : List ClassCover) (E : Finset (Ideal Ambient)),
-    ∀ E' ∈ classExits E cs, E' ⊆ E := by
-  intro cs
-  induction cs with
-  | nil => intro E E' h; simp [classExits] at h
-  | cons c cs ih =>
-    intro E E' h
-    rcases List.mem_cons.mp h with rfl | h
-    · exact Finset.inter_subset_left
-    · exact (ih _ E' h).trans Finset.sdiff_subset
-
-theorem exits_cover : ∀ (cs : List ClassCover) (E : Finset (Ideal Ambient)) (J : Ideal Ambient),
-    J ∈ E → J ∈ unionAll cs → ∃ E' ∈ classExits E cs, J ∈ E' := by
-  intro cs
-  induction cs with
-  | nil => intro E J _ h; simp [unionAll] at h
-  | cons c cs ih =>
-    intro E J hE hU
-    by_cases hc : J ∈ c.1
-    · exact ⟨E ∩ c.1, List.mem_cons_self .., Finset.mem_inter.mpr ⟨hE, hc⟩⟩
-    · obtain ⟨E', hE', hJ⟩ := ih (E \ c.1) J (Finset.mem_sdiff.mpr ⟨hE, hc⟩)
-        ((Finset.mem_union.mp hU).resolve_left hc)
-      exact ⟨E', List.mem_cons_of_mem _ hE', hJ⟩
-
 def exitFee (E : Finset (Ideal Ambient)) : ℕ :=
   Band.near.fixedFee (mass E 2 + 2) (min (mass E 1 + 1) (mass E 2 + 2))
-
-theorem fee_exits : ∀ (cs : List ClassCover) (E : Finset (Ideal Ambient)),
-    ((classExits E cs).map exitFee).sum = feeSum (classData E cs) := by
-  intro cs
-  induction cs with
-  | nil => intro E; rfl
-  | cons c cs ih =>
-    intro E
-    show exitFee (E ∩ c.1) + ((classExits (E \ c.1) cs).map exitFee).sum =
-      feeOf (c.2, mass (E ∩ c.1) 1, mass (E ∩ c.1) 2) + feeSum (classData (E \ c.1) cs)
-    rw [ih]
-    rfl
 
 /-! ### Theorem B: per-class rank fee -/
 
@@ -418,43 +173,6 @@ theorem rank_one {u deleted} {M : Model u deleted} {Γ : Finset K} (F : Family M
     ⟨by dsimp [B]; omega, by dsimp [J, B]; omega, min_le_right _ _, small⟩
   exact Band.near.fixed_count F hi guard Eq ocaps sub roots
 
-theorem rank_split {u deleted} {M : Model u deleted} {Γ : Finset K} (F : Family M Γ)
-    (hi : M.overhead.toNat ≤ Band.near.last) :
-    ∀ (Es : List (Finset (Ideal Ambient))),
-    (∀ E ∈ Es, ∀ J ∈ E, Active J ∧ ¬ dual J) → (∀ E ∈ Es, mass E 2 + 2 < K1.p) →
-    ∀ T : Finset K, T ⊆ Γ → (∀ γ ∈ T, ∃ E ∈ Es, ∃ J ∈ E, OnMark F J γ) →
-    T.card ≤ (Es.map exitFee).sum := by
-  intro Es
-  induction Es with
-  | nil =>
-    intro _ _ T _ on
-    have : T = ∅ := by
-      apply Finset.eq_empty_of_forall_notMem
-      intro γ hγ
-      obtain ⟨E, hE, _⟩ := on γ hγ
-      simp at hE
-    simp [this]
-  | cons E Es ih =>
-    intro geom small T sub on
-    let T₁ := T.filter (fun γ => ∃ J ∈ E, OnMark F J γ)
-    let T₂ := T.filter (fun γ => ¬ ∃ J ∈ E, OnMark F J γ)
-    have h₁ : T₁.card ≤ exitFee E :=
-      rank_one F hi E (geom E (List.mem_cons_self ..)) (small E (List.mem_cons_self ..)) T₁
-        ((Finset.filter_subset _ _).trans sub) (fun γ hγ => (Finset.mem_filter.mp hγ).2)
-    have h₂ : T₂.card ≤ (Es.map exitFee).sum := by
-      apply ih (fun E' h => geom E' (List.mem_cons_of_mem _ h))
-        (fun E' h => small E' (List.mem_cons_of_mem _ h)) T₂ ((Finset.filter_subset _ _).trans sub)
-      intro γ hγ
-      obtain ⟨hT, hn⟩ := Finset.mem_filter.mp hγ
-      obtain ⟨E', hE', J, hJ, onJ⟩ := on γ hT
-      rcases List.mem_cons.mp hE' with rfl | hE'
-      · exact (hn ⟨J, hJ, onJ⟩).elim
-      · exact ⟨E', hE', J, hJ, onJ⟩
-    have hsplit : T₁.card + T₂.card = T.card :=
-      Finset.card_filter_add_card_filter_not (s := T) (fun γ => ∃ J ∈ E, OnMark F J γ)
-    simp only [List.map_cons, List.sum_cons]
-    omega
-
 /-! ### The initial cover with its classes -/
 
 theorem fixed_of_not_clean {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
@@ -472,113 +190,6 @@ theorem fixed_of_not_clean {u deleted} {M : Model u deleted} {Γ} {F : Family M 
     apply absent (R.mem_fixed_moving mark i ?_)
     simpa only [K1_14_2_2.eval_fixed] using RingHom.mem_ker.mp (on h)
 
-theorem sections_split {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
-    {D : PoleData M.overhead.toNat} {Crt : CRTLift D} (R : Rows prof F Crt) :
-    ∃ (total : Fin 3 → ℕ) (cs : List ClassCover),
-      (∀ j, total j ≤ degreeVector (freeShape 0) j) ∧
-      Split (prof.movingShape 0) introIndices total cs ∧ Fits (unionAll cs) prof.initialCap ∧
-      ∃ content : Seeds, content≠0 ∧ content.totalDegree≤(freeShape 0).U ∧
-      ∀ γ∈R.marks,γ∈R.fixedMarks ∨ graphEval (M.label γ) content=0 ∨
-        ∃ J∈unionAll cs,OnMark R.family J γ := by
-  obtain ⟨a⟩ := strip (((R.slot (helperIdx 0)).out).free_ne 0) (((R.slot (helperIdx 0)).out).free_caps 0) (R.fixedFree 0)
-  obtain ⟨A,hA,hcap,hroot⟩ := initial_factors a
-  obtain ⟨cs,split,fit,cover⟩ := intro_classes prof (R.valid.moving_ode_guard 0) (pow_ne_zero _ ((R.slot (helperIdx 0)).out).helper_ne)
-    (((R.slot (helperIdx 0)).out).no_moving 0) (((R.slot (helperIdx 0)).out).moving_caps 0) (fun i => ((R.slot (helperIdx i)).out).free i)
-    (fun i=>⟨((R.slot (helperIdx i)).out).free_ne i,((R.slot (helperIdx i)).out).free_caps i⟩) introIndices A _ hA hcap
-  refine ⟨_,cs,hcap,split,?_,a.content,a.content_ne,a.content_le,?_⟩
-  · intro k
-    simpa only [Profile.initialCap,weightedDegree,zero_mul,Finset.sum_const_zero,Nat.add_zero] using fit k (fun _=>0)
-  · intro γ hγ
-    obtain ⟨p,q⟩ := R.main_contact 0 γ hγ
-    rcases a.covers _ _ (zero_of_contact p) with hs | hf | hp
-    · exact Or.inr (Or.inl hs)
-    · exact Or.inl (R.mem_fixed_free hγ 0 hf)
-    · exact Or.inr (Or.inr (cover _ _ (fun i _ j r hr=>R.intro_tests i j r hr γ hγ)
-        (zero_of_contact q) (hroot _ _ hp)))
-
-/-- `Rows.initial_cover` (forked): the shipped `Initial` built from any section cover `S`, remembering
-that its rank exit and its parents are surfaces of `S`. -/
-theorem initial_of_sections {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
-    {D : PoleData M.overhead.toNat} {Crt : CRTLift D} (R : Rows prof F Crt)
-    (S : Finset (Ideal Ambient)) (geom : SectionGeometry S) (fit : Fits S prof.initialCap)
-    (content : Seeds) (cn : content≠0) (cc : content.totalDegree≤(freeShape 0).U)
-    (cover : ∀ γ∈R.marks,γ∈R.fixedMarks ∨ graphEval (M.label γ) content=0 ∨
-      ∃ J∈S,OnMark R.family J γ) :
-    ∃ ini : Initial R, ini.rankExit ∪ ini.parents ⊆ S := by
-  let noSeeds := S.filter (fun J=>sectionDegree J 0=0)
-  let constY := S.filter (fun J=>0<sectionDegree J 0 ∧
-    ¬Function.Injective ((Ideal.Quotient.mk J).comp ordinateIncl))
-  let active := S.filter (fun J=>0<sectionDegree J 0 ∧
-    Function.Injective ((Ideal.Quotient.mk J).comp ordinateIncl))
-  let rank := active.filter (fun J=>R.Clean J ∧ ¬dual J)
-  let parents := active.filter (fun J=>R.Clean J ∧ dual J)
-  have geomActive (J : Ideal Ambient) (mem : J∈active) : Active J ∧ J.height=2 := by
-    obtain ⟨hin,seedPos,ord⟩ := mem_filter.mp mem
-    obtain ⟨prime,dim,height,finite⟩ := geom J hin
-    have small (k : Fin 4) := (length_le_mass hin k).trans_lt ((fit k).trans_lt (R.valid.initial_small k))
-    exact ⟨⟨prime,dim,finite.seeds,finite.ordinate,finite.mixed,finite.jets,
-      ⟨seedPos,small 0⟩,small 2,small 3,ord⟩,height⟩
-  have seed_exists (J : Ideal Ambient) (mem : J∈noSeeds) :
-      ∃ C : SeedCover,C.curve.totalDegree≤sectionDegree J 2 ∧ C.points.card≤sectionDegree J 3 ∧
-        ∀ z T,OnJet J z T → C.Covers z := by
-    obtain ⟨hin,zero⟩ := mem_filter.mp mem
-    obtain ⟨prime,dim,_,finite⟩ := geom J hin
-    exact seed_projection J prime dim finite zero
-  let seedImage (J : Ideal Ambient) : SeedCover :=
-    if mem : J∈noSeeds then Classical.choose (seed_exists J mem) else ⟨1,one_ne_zero,∅⟩
-  have seed_spec (J : Ideal Ambient) (mem : J∈noSeeds) :
-      (seedImage J).curve.totalDegree≤sectionDegree J 2 ∧
-        (seedImage J).points.card≤sectionDegree J 3 ∧
-        ∀ z T,OnJet J z T → (seedImage J).Covers z := by
-    simpa only [seedImage,dite_eq_left mem] using Classical.choose_spec (seed_exists J mem)
-  let onY (J : Ideal Ambient) :=
-    (R.marks.filter (OnMark R.family J)).image fun γ=>atX (R.family.scalar γ)
-  have ordinate_bound (J : Ideal Ambient) (mem : J∈constY) : (onY J).card≤sectionDegree J 0 := by
-    obtain ⟨hin,seedPos,ord⟩ := mem_filter.mp mem
-    apply le_trans (b:=1) _ seedPos
-    apply card_le_one.mpr
-    intro y hy z hz
-    obtain ⟨γ,hγ,rfl⟩ := mem_image.mp hy
-    obtain ⟨δ,hδ,rfl⟩ := mem_image.mp hz
-    exact ordinate_eq (geom J hin).1 ord (mem_filter.mp hγ).2 (mem_filter.mp hδ).2
-  refine ⟨⟨joinCovers noSeeds seedImage,?_,?_,constY.biUnion onY,?_,content,cn,cc,
-    rank,parents,?_,?_,?_,?_,?_⟩,?_⟩
-  · exact (joinCovers_degree _ _).trans ((sum_le_sum fun J mem=>(seed_spec J mem).1).trans
-      ((K1_14_2_2.mass_mono (filter_subset _ _) 2).trans (fit 2)))
-  · exact (joinCovers_points _ _).trans ((sum_le_sum fun J mem=>(seed_spec J mem).2.1).trans
-      ((K1_14_2_2.mass_mono (filter_subset _ _) 3).trans (fit 3)))
-  · exact card_biUnion_le.trans ((sum_le_sum ordinate_bound).trans
-      ((K1_14_2_2.mass_mono (filter_subset _ _) 0).trans (fit 0)))
-  · apply K1_14_2_2.fits_mono _ fit
-    exact union_subset ((filter_subset _ _).trans (filter_subset _ _))
-      ((filter_subset _ _).trans (filter_subset _ _))
-  · exact disjoint_left.mpr fun _ a b=>(mem_filter.mp a).2.2 (mem_filter.mp b).2.2
-  · intro J mem
-    exact ⟨(geomActive J (mem_filter.mp mem).1).1,(mem_filter.mp mem).2.2⟩
-  · intro J mem
-    obtain ⟨hin,c,d⟩ := mem_filter.mp mem
-    obtain ⟨act,ht⟩ := geomActive J hin
-    exact ⟨act,d,ht,c⟩
-  · intro γ hγ
-    rcases cover γ hγ with fixed | seed | ⟨J,hin,on⟩
-    · exact Or.inl fixed
-    · exact Or.inr (Or.inl seed)
-    · by_cases z : sectionDegree J 0=0
-      · have mem : J∈noSeeds := mem_filter.mpr ⟨hin,z⟩
-        exact Or.inr (Or.inr (Or.inl (joinCovers_covers mem ((seed_spec J mem).2.2 _ _ on))))
-      · by_cases ord : Function.Injective ((Ideal.Quotient.mk J).comp ordinateIncl)
-        · have mem : J∈active := mem_filter.mpr ⟨hin,Nat.pos_of_ne_zero z,ord⟩
-          by_cases clean : R.Clean J
-          · by_cases d : dual J
-            · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨J,mem_filter.mpr ⟨mem,clean,d⟩,on⟩))))
-            · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨J,mem_filter.mpr ⟨mem,clean,d⟩,on⟩))))
-          · exact Or.inl (fixed_of_not_clean R hγ on clean)
-        · have mem : J∈constY := mem_filter.mpr ⟨hin,Nat.pos_of_ne_zero z,ord⟩
-          exact Or.inr (Or.inr (Or.inr (Or.inl (mem_biUnion.mpr ⟨J,mem,
-            mem_image.mpr ⟨γ,mem_filter.mpr ⟨hγ,on⟩,rfl⟩⟩))))
-  · exact union_subset ((filter_subset _ _).trans (filter_subset _ _))
-      ((filter_subset _ _).trans (filter_subset _ _))
-
 structure InitialC {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} (R : Rows prof F Crt) where
   ini : Initial R
@@ -587,13 +198,6 @@ structure InitialC {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
   cs : List ClassCover
   split : Split (prof.movingShape 0) introIndices total cs
   sub : ini.rankExit ∪ ini.parents ⊆ unionAll cs
-
-theorem initial_split {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
-    {D : PoleData M.overhead.toNat} {Crt : CRTLift D} (R : Rows prof F Crt) :
-    Nonempty (InitialC R) := by
-  obtain ⟨total, cs, le, split, fit, content, cn, cc, cover⟩ := sections_split R
-  obtain ⟨ini, sub⟩ := initial_of_sections R (unionAll cs) (split_geom split) fit content cn cc cover
-  exact ⟨⟨ini, total, le, cs, split, sub⟩⟩
 
 /-- The class data seen by the loss cell. -/
 def InitialC.data {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
@@ -605,73 +209,6 @@ def InitialC.tot {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     Fin 4 → ℕ := classTotal (prof.movingShape 0) introIndices iC.data
 
 /-! ### Theorem C: the loss count with the class-split cell -/
-
-theorem cap_after_split {prof : Profile} {u deleted} {M : Model u deleted} {Γ}
-    {F : Family M Γ} {D : PoleData M.overhead.toNat} {Crt : CRTLift D}
-    {R : Rows prof F Crt} (iC : InitialC R) {i : ℕ} (hi : i < 25) (k : Fin 4) :
-    massQ (iC.ini.live i) k ≤ capsAfter prof iC.tot (exitX iC.data) (exitY iC.data) i k := by
-  have subset : iC.ini.live i ⊆ iC.ini.parents := by
-    rw [Initial.live, ite_eq_left hi]
-    exact filter_subset _ _
-  have main := iC.ini.cap_live hi k
-  obtain ⟨hx, hy⟩ := sum_exits iC.cs iC.ini.rankExit (subset_union_left.trans iC.sub)
-  have tot : mass iC.ini.rankExit k + mass iC.ini.parents k ≤ iC.tot k := by
-    have h : mass (iC.ini.rankExit ∪ iC.ini.parents) k =
-        mass iC.ini.rankExit k + mass iC.ini.parents k := Finset.sum_union iC.ini.disjoint
-    rw [← h]
-    exact (mass_mono iC.sub k).trans (mass_union_le_total iC.split _ k)
-  have m := mass_mono subset k
-  unfold capsAfter
-  split
-  · rename_i hk; subst k
-    refine le_min main ?_
-    change (mass (iC.ini.live i) 1 : ℚ) ≤ _
-    rw [show exitX iC.data = mass iC.ini.rankExit 1 from hx]
-    exact_mod_cast (show mass (iC.ini.live i) 1 ≤ iC.tot 1 - mass iC.ini.rankExit 1 by omega)
-  · split
-    · rename_i hk; subst k
-      refine le_min main ?_
-      change (mass (iC.ini.live i) 2 : ℚ) ≤ _
-      rw [show exitY iC.data = mass iC.ini.rankExit 2 from hy]
-      exact_mod_cast (show mass (iC.ini.live i) 2 ≤ iC.tot 2 - mass iC.ini.rankExit 2 by omega)
-    · refine le_min main ?_
-      change (mass (iC.ini.live i) k : ℚ) ≤ _
-      exact_mod_cast (show mass (iC.ini.live i) k ≤ iC.tot k by omega)
-
-theorem card_round {a : ℕ} {q : ℚ} (bound : (a : ℚ) ≤ q) : a ≤ q.ceil.toNat := by
-  have ceil_cast : (q.ceil : ℚ) ≤ (q.ceil.toNat : ℚ) := by exact_mod_cast Int.self_le_toNat q.ceil
-  exact_mod_cast bound.trans (Rat.le_ceil.trans ceil_cast)
-
-theorem retained_running (prof : Profile) (k : Fin 4) :
-    (prof.retainedCredit k : ℚ) ≤ running prof.chargedWeight 25 k := by
-  calc
-    (prof.retainedCredit k : ℚ) ≤ prof.chargedWeight 24 k := by
-      unfold Profile.chargedWeight
-      rw [ite_eq_left (by decide : 24 + 1 = 25)]
-      exact le_max_right _ _
-    _ ≤ running prof.chargedWeight 25 k := by
-      rw [show (25 : ℕ) = 24 + 1 by decide, running]
-      exact le_max_right _ _
-
-theorem rank_fee_split {prof : Profile} {u deleted} {M : Model u deleted} {Γ}
-    {F : Family M Γ} {D : PoleData M.overhead.toNat} {Crt : CRTLift D}
-    {R : Rows prof F Crt} (iC : InitialC R) (hi : M.overhead.toNat ≤ Band.near.last) :
-    iC.ini.rankMarks.card ≤ feeSum iC.data := by
-  have hsubE : iC.ini.rankExit ⊆ unionAll iC.cs := subset_union_left.trans iC.sub
-  have h := rank_split R.family hi (classExits iC.ini.rankExit iC.cs)
-    (fun E hE J hJ => iC.ini.rank_geom J (exits_sub _ _ E hE hJ))
-    (fun E hE => by
-      have a := mass_mono (exits_sub _ _ E hE) 2
-      have b := (mass_mono (subset_union_left : iC.ini.rankExit ⊆ iC.ini.rankExit ∪ iC.ini.parents) 2).trans
-        (iC.ini.fits 2)
-      have c := R.valid.rank_guard
-      omega)
-    iC.ini.rankMarks (filter_subset _ _)
-    (fun γ hγ => by
-      obtain ⟨J, hJ, on⟩ := (mem_filter.mp hγ).2
-      obtain ⟨E', hE', hJ'⟩ := exits_cover iC.cs _ J hJ (hsubE hJ)
-      exact ⟨E', hE', J, hJ', on⟩)
-  rwa [fee_exits] at h
 
 end
 end C10

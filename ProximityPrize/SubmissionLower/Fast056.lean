@@ -2098,12 +2098,6 @@ def tripleIdeal (P Q R : Row 3) : Ideal Lower :=
 def localColength (q : PrimeSpectrum Lower) (J : Ideal Lower) : ℕ∞ :=
   let A := Localization.AtPrime q.asIdeal
   Module.length A (A ⧸ J.map (algebraMap Lower A))
-def HighCurve (P Q : Row 3) (y : LowerPoint) : Prop :=
-  ∃ q : PrimeSpectrum Lower,
-    q.asIdeal ∈ (pairIdeal P Q).minimalPrimes ∧ q.asIdeal.height = 2 ∧
-      q.asIdeal ≤ pointIdeal y ∧
-      293711590 ≤ localColength q (pairIdeal P Q) ∧
-      localColength q (pairIdeal P Q) < ⊤
 def IsolatedFat (P Q R : Row 3) (y : LowerPoint) : Prop :=
   ∃ q : PrimeSpectrum Lower,
     q.asIdeal = pointIdeal y ∧ q.asIdeal ∈ (tripleIdeal P Q R).minimalPrimes ∧
