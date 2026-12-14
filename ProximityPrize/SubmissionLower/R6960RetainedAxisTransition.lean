@@ -1,8 +1,5 @@
-import Mathlib.RingTheory.TensorProduct.Quotient
-import Mathlib.RingTheory.TensorProduct.Maps
-import Mathlib.RingTheory.Ideal.Quotient.Operations
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.R6960RetainedSurfaceClass
-import Mathlib.RingTheory.Polynomial.Ideal
 import ProximityPrize.SubmissionLower.R6960LineEulerFree
 
 section ZMerged_R6960RetainedCrossingComparison

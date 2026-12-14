@@ -1,7 +1,3 @@
-import ArkLib.Data.CodingTheory.ListDecodability.AgreementRadius
-import Mathlib.RingTheory.Etale.Weakly
-import Mathlib.RingTheory.Flat.TorsionFree
-import Mathlib.RingTheory.TotallySplit
 import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.DdBD
 set_option Elab.async false

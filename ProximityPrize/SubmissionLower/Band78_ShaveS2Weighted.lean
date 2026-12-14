@@ -1,3 +1,4 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.Band78_ShaveS2Core
 import ProximityPrize.SubmissionLower.Fast074
 import ProximityPrize.SubmissionLower.HighCore82258PrefixProcess

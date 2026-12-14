@@ -1,6 +1,5 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.R6960ChartGlobalTests
-import Mathlib.LinearAlgebra.TensorProduct.Basis
-import Mathlib.RingTheory.TensorProduct.Basic
 import ProximityPrize.SubmissionLower.R6960RetainedCrossingLift
 
 set_option Elab.async false

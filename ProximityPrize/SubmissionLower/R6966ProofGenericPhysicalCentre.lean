@@ -1,9 +1,5 @@
-import Mathlib.RingTheory.Derivation.MapCoeffs
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Algebra.MvPolynomial.Degrees
-import Mathlib.Tactic
-import Mathlib.Algebra.TrivSqZeroExt.Basic
-import Mathlib.RingTheory.Localization.FractionRing
+import ProximityPrize.SubmissionLower.Dual68
+import ProximityPrize.Benchmark.TargetLower
 
 section ZMerged_R6966ProofQuadraticWeight
 set_option Elab.async false

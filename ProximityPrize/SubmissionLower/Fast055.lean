@@ -1,28 +1,10 @@
-import ArkLib.Data.CodingTheory.ReedSolomon.MutualCorrelatedAgreement.Johnson.Agreement
-import ArkLib.Data.Finset.PairwiseIntersection
-import Mathlib.Algebra.AffineMonoid.Basic
-import Mathlib.Algebra.Order.Monoid.Prod
-import Mathlib.Algebra.Polynomial.Basis
-import Mathlib.Algebra.Ring.IsFormallyReal
-import Mathlib.Analysis.BoxIntegral.UnitPartition
-import Mathlib.Analysis.Convex.Intrinsic
-import Mathlib.Analysis.Convex.Measure
-import Mathlib.Analysis.Convex.Visible
-import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.Combinatorics.Nullstellensatz
-import Mathlib.Combinatorics.Pigeonhole
-import Mathlib.Data.Finsupp.Interval
-import Mathlib.Data.Set.Card.Arithmetic
-import Mathlib.Data.Sym.NatCard
-import Mathlib.LinearAlgebra.TensorProduct.Free
-import Mathlib.RingTheory.Finiteness.Descent
-import Mathlib.RingTheory.Flat.Equalizer
-import Mathlib.RingTheory.Ideal.IsPrincipalPowQuotient
-import Mathlib.RingTheory.KrullDimension.LocalRing
-import Mathlib.RingTheory.RingHom.Unramified
-import Mathlib.RingTheory.Spectrum.Prime.Homeomorph
-import Mathlib.Topology.Algebra.MvPolynomial
+import ProximityPrize.SubmissionLower.LocalSub68
+import ProximityPrize.SubmissionLower.TensorPi68
+import ProximityPrize.SubmissionLower.Descend68
+import ProximityPrize.SubmissionLower.Dual68
+import ProximityPrize.SubmissionLower.BiHilbert68
+import ProximityPrize.SubmissionLower.FlatKernel68
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.Pack_K1_14_3_2_7Proof
 import ProximityPrize.SubmissionLower.SoloK1_13_1_1ArithmeticLogic
 set_option Elab.async false
@@ -438,6 +420,8 @@ theorem strict_of_boundaryRegular {n : ℕ} {J : Ideal (SourceRing n)} {q : Slic
     · exact (Finset.le_sup (f := fun m => m none) hm).trans (Nat.le_add_left _ _)
     · exact (Finset.le_sup (f := fun m => m.some.degree) hm).trans (Nat.le_add_left _ _)
   exact shrink_v s (shrink_u s r (mem_quotientBidegreeLE.mpr ⟨p, hpbox, hp⟩))
+set_option synthInstance.maxHeartbeats 100000 in
+set_option maxHeartbeats 900000 in
 theorem finrank_box_step {n : ℕ} (J : Ideal (SourceRing n)) (q : SliceAmbient n)
     (u v u' v' : ℕ) [Module.Finite (SliceField n) (SectionRing J q)]
     (h : ∀ x : ExtendedRing J, cutClass J q * x ∈ box J u' v' → x ∈ box J u v) :

@@ -1,3 +1,4 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.R6960CollisionMarkedAxisField
 import ProximityPrize.SubmissionLower.R6960MarkedTranslatedEquation
 import ProximityPrize.SubmissionLower.RingHomShortcuts

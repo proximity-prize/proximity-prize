@@ -1,3 +1,4 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.Fast065
 import ProximityPrize.SubmissionLower.ListProofA
 
@@ -1990,10 +1991,7 @@ theorem cleared2_mem_poleSpace2 {h B J : ℕ} {D : PoleData h} (Crt : CRTLift D)
       have hmul2 : PowerSeries.C (Polynomial.C (K1_14_1.seedInField (otherBlock i) (Crt.denominator (otherBlock i)))⁻¹) *
           PowerSeries.C (Polynomial.C (K1_14_1.seedInField (otherBlock i) (Crt.denominator (otherBlock i)))) = 1 := by
         rw [← map_mul, ← map_mul, inv_mul_cancel₀ hne0, map_one, map_one]
-      have hCne : PowerSeries.C (Polynomial.C (K1_14_1.seedInField (otherBlock i) (Crt.denominator (otherBlock i)))) ≠
-          (0 : PowerSeries Ab) := fun hz =>
-        hne0 (Polynomial.C_eq_zero.mp (by simpa using congrArg PowerSeries.constantCoeff hz))
-      exact mul_right_cancel₀ hCne (hmul.trans hmul2.symm)
+      exact left_inv_eq_right_inv hmul ((mul_comm _ _).trans hmul2)
     rw [map_mul, map_pow, hshiftAb_C, hshiftAb_X, hf, map_mul, hden_fix,
       hshiftField_other (otherBlock i) hne f, ← map_mul, ← map_mul, ← map_pow, ← map_mul]
   have hother0 : shiftAb otherTerm = PowerSeries.C otherTerm := by

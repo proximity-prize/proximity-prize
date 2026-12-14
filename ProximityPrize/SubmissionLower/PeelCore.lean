@@ -1,8 +1,4 @@
-import Mathlib.LinearAlgebra.Matrix.Rank
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Tactic
+import ProximityPrize.Benchmark.TargetLower
 
 /-!
 # Recursive Finite-Difference Kronecker-Pascal Peeling Core (`PeelCore.lean`)

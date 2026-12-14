@@ -1,3 +1,5 @@
+import ProximityPrize.SubmissionLower.SeriesCoe68
+import ProximityPrize.SubmissionLower.MonicDegree68
 import ProximityPrize.SubmissionLower.Fast061
 set_option Elab.async false
 set_option autoImplicit true

@@ -1,5 +1,5 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.R6960RetainedCompressionPureNodes
-import ArkLib.Data.Polynomial.ResultantDegree
 
 set_option Elab.async false
 set_option maxRecDepth 15000

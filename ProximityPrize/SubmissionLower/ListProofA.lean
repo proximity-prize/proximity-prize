@@ -1,3 +1,12 @@
+import ProximityPrize.SubmissionLower.MulVec75
+import ProximityPrize.SubmissionLower.Multi75
+import ProximityPrize.SubmissionLower.Roots75
+import ProximityPrize.SubmissionLower.Shift75
+import ProximityPrize.SubmissionLower.Rank75
+import ProximityPrize.SubmissionLower.SupportedRows75
+import ProximityPrize.SubmissionLower.Rows75
+import ProximityPrize.SubmissionLower.Deg75
+import ProximityPrize.SubmissionLower.Jet75
 import ProximityPrize.SubmissionLower.Fast068
 import ProximityPrize.SubmissionLower.Fast074
 
@@ -1862,7 +1871,6 @@ theorem initialSep_eval (G : Equation) (f : (Polynomial K)) :
       centerMap (differentialSpecialization (separant G (Fin.last 2)) f) := by
   have he : initialSep G = initial (separant G (Fin.last 2)) := by
     rw [initialSep, initialJetSeparant, initial, lifted, lifted, map_separant]
-    rfl
   rw [he, initial_eval]
 end
 end CJ0_3

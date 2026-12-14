@@ -1,40 +1,5 @@
-import ArkLib.Data.MvPolynomial.WeightedOrder
-import ArkLib.Data.Polynomial.SpecializationAvoidance
-import ArkLib.ToMathlib.LinearAlgebra.Matrix.Rank
-import ArkLib.ToMathlib.RingTheory.MvPolynomial.AffineHilbertBidegree
-import ArkLib.ToMathlib.RingTheory.MvPolynomial.AffineHilbertCappedDegree
-import ArkLib.ToMathlib.RingTheory.Nullstellensatz.AgreementIncidence
-import Mathlib.Algebra.MvPolynomial.Funext
-import Mathlib.Algebra.MvPolynomial.SchwartzZippel
-import Mathlib.Data.Matrix.ColumnRowPartitioned
-import Mathlib.FieldTheory.PurelyInseparable.Exponent
-import Mathlib.LinearAlgebra.Lagrange
-import Mathlib.NumberTheory.FLT.MasonStothers
-import Mathlib.RingTheory.DedekindDomain.AdicValuation
-import Mathlib.RingTheory.Depth.Rees
-import Mathlib.RingTheory.Ideal.HasGoingUp
-import Mathlib.RingTheory.LocalRing.Length
-import Mathlib.RingTheory.LocalRing.Quotient
-import Mathlib.RingTheory.Polynomial.Resultant.Basic
-import Mathlib.RingTheory.RegularLocalRing.Polynomial
-import Mathlib.RingTheory.Smooth.Field
-import ArkLib.ToMathlib.RingTheory.MvPolynomial.StandardMonomials
-import Mathlib.Algebra.Module.SnakeLemma
-import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
-import Mathlib.LinearAlgebra.Dimension.Localization
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.RingTheory.Flat.Localization
-import Mathlib.RingTheory.Ideal.AssociatedPrime.Finiteness
-import Mathlib.RingTheory.Ideal.Quotient.PowTransition
-import Mathlib.RingTheory.Length
-import Mathlib.RingTheory.Localization.LocalizationLocalization
-import Mathlib.RingTheory.Localization.Submodule
-import Mathlib.RingTheory.MvPolynomial.Ideal
-import Mathlib.RingTheory.MvPolynomial.Localization
-import Mathlib.RingTheory.Nakayama
-import Mathlib.RingTheory.Polynomial.Quotient
-import Mathlib.RingTheory.Polynomial.Radical
-import Mathlib.RingTheory.Polynomial.UniqueFactorization
+import ProximityPrize.SubmissionLower.Fast012
+import ProximityPrize.Benchmark.TargetLower
 set_option Elab.async false
 set_option maxHeartbeats 3000000
 open _root_ renaming AddCommGroup→Bf,AdjoinRoot→qJ,Algebra→n5,Algebra.FiniteType→xu,Algebra.FormallySmooth→FK,Algebra.IsAlgebraic→JW,Algebra.IsPushout→X8,Algebra.TensorProduct.includeRight→Wl,Algebra.TensorProduct.rightAlgebra→Np,Algebra.algebraMap→aU,Algebra.algebraMapSubmonoid→HZ,Algebra.linearMap→ IU,Algebra.lmul→ Iw,Algebra.smul_def→vi,Algebra.trdeg→J4,Cardinal.toNat_add→NY,Classical.propDecidable→KI,CommRing→lz,DecidableEq→ ox,ExpChar→t3,FaithfulSMul→Kl,Field→cy,Fin.prod_univ_succ→Qx,Fin.sum_univ_eq_sum_range→Vl,Fin.sum_univ_succ→Pc,Finite.of_injective→Un,FiniteDimensional→RJ,Finset→nI,Finset.card_filter_add_card_filter_not→WW,Finset.card_image_of_injective→Vq,Finset.card_univ→zk,Finset.mem_filter→Ee,Finset.mem_univ→u5,Finset.mul_sum→sI,Finset.sum_add_distrib→VO,Finset.sum_apply→yQ,Finset.sum_comm→zS,Finset.sum_congr→pC,Finset.sum_const→GR,Finset.sum_const_zero→SW,Finset.sum_eq_single_of_mem→Xp,Finset.sum_eq_zero→S2,Finset.sum_le_sum→G9,Finset.sum_mul→yL,Finset.univ→vj,Finsupp.prod_fintype→Nr,Finsupp.sum_fintype→N0,Finsupp.weight_apply→Pj
@@ -57,7 +22,7 @@ end baC
 end
 section
 namespace bjD
-open Ideal IsLocalRing RingTheory.Sequence CategoryTheory Abelian
+open Ideal IsLocalRing RingTheory.Sequence CategoryTheory
 open scoped Pointwise
 universe u v
 section Local
@@ -73,7 +38,7 @@ open Polynomial Finset Matrix
 open scoped BigOperators
 variable {F ι:Type*} [cy F] [lJ ι] [ox ι]
 def mL (x :ι→F) (S:nI ι) :(Polynomial F) :=
- ∏ i∈S,(X - C (x i))
+ ∏ i∈S,(Polynomial.X - C (x i))
 theorem S8 (x :ι→F) (S:nI ι) : (mL x S).Monic :=
  Polynomial.monic_prod_of_monic S _ (fun _ _=>monic_X_sub_C _)
 theorem ZQ (x :ι→F) (S:nI ι) :

@@ -7,7 +7,7 @@ set_option maxHeartbeats 0
 set_option maxRecDepth 20000
 
 /-!
-# `Band2429_OrdCore` - Parametric Ordinary-Claim Engine for `[2449, 2753]`
+# `Band2429_OrdCore` - Parametric Ordinary-Claim Engine for `[2512, 2799]`
 
 Supports BOTH triangular (`Research6969.OrdinaryBounds.Source`) and oriented rectangular
 (`Band2429_BankRealAxis.BankRealAxis.avoiding`) avoiding sources, plus oriented rectangular
@@ -99,20 +99,20 @@ private theorem rect_bounds {row : Request} {short first last h u : ℕ} {ends :
     (lower : 2 * row.seed - 1 ≤ seedDegree N.poly)
     (uhi : ∀ j, SeedBound (N.poly.coeff j) u)
     (geo : ∀ q ∈ S, Parent q)
-    (pass : ∀ q ∈ S, TerminalBanks.Pass Crt word 179643 SpreadCatalogue.shape q) :
+    (pass : ∀ q ∈ S, TerminalBanks.Pass Crt word 179613 SpreadCatalogue.shape q) :
     (row.reserve + 1) * H.natDegree ≤ row.shape.B + (G.graphDegree - 1) * row.shape.J ∧
     (row.reserve + 1) * K1_14_4.seedDegree H ≤ row.shape.U + row.shape.J * u := by
   obtain ⟨l, r, lh, hr, rlast, ok⟩ := PhysicalWindow.covered cert lo hi
   have narrow_r : row.shape.J < 131071 - r := fits.narrow.trans_le (Nat.sub_le_sub_left rlast _)
   have hpos := PhysicalWindow.rectangle_positive row short hp lh hr narrow_r
     (fits.slope ▸ Nat.zero_lt_one) ok
-  have hw := Lower6960.HelperSource.width_at_height row.bank 179643 first h row.reserve lo (by omega)
+  have hw := Lower6960.HelperSource.width_at_height row.bank 179613 first h row.reserve lo (by omega)
     fits.push fits.wide
   change row.shape.B * (131071 - h) < row.top h at hw
   have nz_h : 0 < row.top h := (Nat.zero_le _).trans_lt hw
-  have cut : row.top h - 1 + 2 * h * row.reserve < row.shape.m * 179643 := by
-    change 0 < row.shape.m * 179643 - 2 * h * row.reserve at nz_h
-    change row.shape.m * 179643 - 2 * h * row.reserve - 1 + 2 * h * row.reserve < row.shape.m * 179643
+  have cut : row.top h - 1 + 2 * h * row.reserve < row.shape.m * 179613 := by
+    change 0 < row.shape.m * 179613 - 2 * h * row.reserve at nz_h
+    change row.shape.m * 179613 - 2 * h * row.reserve - 1 + 2 * h * row.reserve < row.shape.m * 179613
     omega
   have half : row.seed ≤ ((2 * row.seed - 1) + 1) / 2 := by omega
   have sum_mono :
@@ -195,7 +195,7 @@ theorem sound {first last : ℕ} (ts : List (Source first last)) {a lo wt h : �
     {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L) (hp : 0 < h) (hl : h ≤ 131070)
     (earlier : first ≤ h) (later : h ≤ last)
     {S : Finset Surface} (geo : ∀ q ∈ S, Parent q)
-    (pass : ∀ q ∈ S, TerminalBanks.Pass Crt word 179643 SpreadCatalogue.shape q)
+    (pass : ∀ q ∈ S, TerminalBanks.Pass Crt word 179613 SpreadCatalogue.shape q)
     {G : Pade.Row SeedField} (N : Native G) (gp : G.primitive) (deg : G.graphDegree = a)
     {H : Equation} (on : NativeWitnessBank.witnessed N S H) (low : lo ≤ seedDegree N.poly)
     (up : ∀ v, high = some v → seedDegree N.poly ≤ v)
@@ -267,7 +267,7 @@ set_option maxRecDepth 14000
 set_option maxHeartbeats 0
 
 abbrev Method := Research6969.OrdinaryCell.Method
-abbrev target : ℕ := 274798000000000000
+abbrev target : ℕ := 274793500000000000
 
 def prices (b : Book) (cap : ℕ) : Bool :=
   GradeTable.first (fun e => decide (b.fee + JointLedger.markedDebit b e ≤ target + b.ordinateCredit * e)) (cap + 1)
@@ -316,7 +316,7 @@ instance {l h} (b : Row l h) (m : Book) (G : ℕ) : Decidable (b.check m G) := b
 theorem proves {first last} (b : Row first last) {m : Book} {GCap : ℕ} (ok : b.check m GCap)
     {u del} {M : Model u del} {Γ} (F : Family M Γ) {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
     (P : Prefix6969Early.Packet F Crt m.fee m.ordinateCredit m.seedCredit GCap m.seedMass)
-    (start : 0 < first) (stop : last ≤ 2753) (lo : first ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ last)
+    (start : 0 < first) (stop : last ≤ 2799) (lo : first ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ last)
     (pr : ProjectedProduct P.parents P.projected) (e : b.lowerGrade ≤ P.projected.natDegree)
     (E : P.projected.natDegree ≤ b.upperGrade)
     {G : Pade.Row SeedField} (N : Native G) (gp : G.primitive) (a : G.graphDegree = b.graph)
@@ -333,7 +333,7 @@ theorem proves {first last} (b : Row first last) {m : Book} {GCap : ℕ} (ok : b
   obtain ⟨S⟩ := OffFirst.parts F P.parents N.poly (Or.inl pr) (Or.inl seen.1) off (OrdinaryGeometry.remaining_marks P)
   let d := 131071 + last
   let c := b.cap m
-  have safe : M.overhead.toNat ≤ 2753 := hi.trans stop
+  have safe : M.overhead.toNat ≤ 2799 := hi.trans stop
   have age : 0 < M.overhead.toNat := by omega
   have gcop : ∀ q ∈ NearBook.owning N.poly P.parents, Parent q := fun q h => P.geo q (mem_filter.mp h).1
   have passes := fun q (h : q ∈ NearBook.owning N.poly P.parents) => P.terminal q (mem_filter.mp h).1
@@ -350,7 +350,7 @@ theorem proves {first last} (b : Row first last) {m : Book} {GCap : ℕ} (ok : b
   rw [a] at offBound
   have endD : 131071 + M.overhead ≤ (d : ℤ) := by dsimp [d]; omega
   have dp : 0 < d := by dsimp [d]; omega
-  have gap : d < 179643 := by dsimp [d]; omega
+  have gap : d < 179613 := by dsimp [d]; omega
   have tame : d < p := by change 131071 + last < 2130706433; omega
   have within : S.onLabels ⊆ Γ := S.onSub.trans sdiff_subset
   have laws := OrdinaryGeometry.laws P N S gp
@@ -464,8 +464,8 @@ structure Context (first last : ℕ) (m : Book) (g : ℕ) where
   physical : HelperPhysicalModel.Model crt native.poly
   content : ℕ
   control : Pade.Controls (graph.map (algebraMap SeedField Pade.Native.Sep)) (Pade.Native.sheets packet.parents) content
-  starts : 2449 ≤ first
-  stops : last ≤ 2753
+  starts : 2512 ≤ first
+  stops : last ≤ 2799
   lowHeight : first ≤ model.overhead.toNat
   highHeight : model.overhead.toNat ≤ last
   nodes : ∀ i : I, (poleProduct poles).eval (algebraMap K L (K1.node i)) ≠ 0
@@ -550,7 +550,7 @@ theorem power_rect {first last m g} (r : Region) (wt long short : ℕ) {ends : L
   obtain ⟨lo, _, ct, a, seed, _⟩ := h
   have weights : wt ≤ actualWeight x := floor.trans (a ▸ base x)
   have eq : r.content - r.graph + r.graph = x.content := (Nat.sub_add_cancel fits).trans ct.symm
-  exact (Koala6978.Band2429.RectPower.prohibit_on cert x.starts x.stops within large many x.crt
+  exact (Koala6978.Band2429.RectPower.prohibit_on cert (le_trans (by decide : 2511 ≤ 2512) x.starts) x.stops within large many x.crt
     (word x.model) x.lowHeight x.highHeight x.packet.parents x.nonempty x.packet.geo x.packet.terminal
     x.projected lo x.native x.primitive a x.physical weights seed (eq ▸ x.control)).elim
 
@@ -621,7 +621,7 @@ def Catalogue (first last : ℕ) (m : Book) (g : ℕ) : Prop :=
   ∀ (b : Fin 5) (a : ℕ), 0 < a → a ≤ maxGraph b →
     Tail first last m g (grade b) (upper g b) (content b) a 0
 
-private theorem small_ord {u del} {M : Model u del} {Γ} (F : Family M Γ) (hi : M.overhead.toNat ≤ 2753)
+private theorem small_ord {u del} {M : Model u del} {Γ} (F : Family M Γ) (hi : M.overhead.toNat ≤ 2799)
     (paid : Finset K) {parents : Finset K1_14_3.Surface} {f : K1_14.Equation} (pr : JointProjection.Product parents f)
     (cover : ∀ z ∈ Γ, z ∈ paid ∨ ∃ q ∈ parents, Lower6960.Far6969RescueGeometry.OnSurface F q z)
     (m : Book) (bill : paid.card + m.ordinateCredit * f.natDegree + m.seedCredit * K1_14_4.seedDegree f ≤ m.fee)
@@ -644,7 +644,7 @@ private theorem small_ord {u del} {M : Model u del} {Γ} (F : Family M Γ) (hi :
   omega
 
 theorem count {first last : ℕ} {m : Book} {g : ℕ}
-    (hloBand : 2449 ≤ first) (hhiBand : last ≤ 2753)
+    (hloBand : 2512 ≤ first) (hhiBand : last ≤ 2799)
     (valid : Catalogue first last m g)
     (small : Koala6978.Band2429.OrdinaryCell.prices m 22 = true) (char : 43 * m.seedMass < p)
     {u del} {M : Model u del} {Γ} (F : Family M Γ) {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
@@ -652,8 +652,8 @@ theorem count {first last : ℕ} {m : Book} {g : ℕ}
     (lo : first ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ last)
     (noPole : ∀ i : I, (poleProduct D).eval (algebraMap K L (K1.node i)) ≠ 0)
     (res : ∀ z ∈ Γ, MarkResidues D (M.label z) (F.scalar z)) : Γ.card ≤ OrdinaryCell.target := by
-  have hiAll : M.overhead.toNat ≤ 2753 := by omega
-  have loAll : 2449 ≤ M.overhead.toNat := by omega
+  have hiAll : M.overhead.toNat ≤ 2799 := by omega
+  have loAll : 2512 ≤ M.overhead.toNat := by omega
   by_cases tiny : P.projected.natDegree ≤ 22
   · exact small_ord F hiAll P.paid P.project P.cover m P.bill P.seed_cap tiny
       (by decide) char (fun i => of_decide_eq_true (GradeTable.entry small i.isLt))
@@ -670,7 +670,7 @@ theorem count {first last : ℕ} {m : Book} {g : ℕ}
     simp only [natDegree_one] at zero; omega
   obtain ⟨G, gp, cap, ctrl⟩ :=
     Koala6978.Band2429.Classification.graph_above_twenty_two Crt (Far6969RescueGeometry.word M)
-      loAll hiAll P.parents nonempty P.geo P.terminal project large
+      loAll (le_trans hiAll (by decide : 2799 ≤ 2821)) P.parents nonempty P.geo P.terminal project large
   obtain ⟨N⟩ := PadeNativeQuotient.exists_native gp
   obtain ⟨physical⟩ := HelperPhysicalModel.exists_model Crt (NativeWitnessBank.irreducible N gp)
     (by rw [NativeGraphMarks.slope_degree N gp]; decide)

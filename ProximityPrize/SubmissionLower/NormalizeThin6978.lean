@@ -1,3 +1,4 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.DirectionThin6978
 set_option Elab.async false
 set_option autoImplicit true

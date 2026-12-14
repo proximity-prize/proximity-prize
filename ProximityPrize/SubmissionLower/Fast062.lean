@@ -1,3 +1,5 @@
+import ProximityPrize.SubmissionLower.UnitDeg68
+import ProximityPrize.SubmissionLower.TwoMono68
 import ProximityPrize.SubmissionLower.Fast055
 import ProximityPrize.SubmissionLower.RingHomShortcuts
 import ProximityPrize.SubmissionLower.Fast056
@@ -143,12 +145,12 @@ theorem moving_count (C : Seeds) (hC : Irreducible C)
       have hcases := hirrB.isUnit_or_isUnit (show B = MvPolynomial.map constantCoefficients u *
           MvPolynomial.map constantCoefficients v by simp [B, huv])
       refine hcases.imp (fun hu => ?_) (fun hv => ?_)
-      · rw [isUnit_iff_totalDegree_of_isReduced] at hu
+      · have hu := MvPolynomial.unit_degree62 hu
         rw [constant_map_degree] at hu
         rw [totalDegree_eq_zero_iff_eq_C.mp hu.2]
         refine (isUnit_iff_ne_zero.mpr fun hz => hu.1.ne_zero ?_).map MvPolynomial.C
         simp [coeff_map, hz]
-      · rw [isUnit_iff_totalDegree_of_isReduced] at hv
+      · have hv := MvPolynomial.unit_degree62 hv
         rw [constant_map_degree] at hv
         rw [totalDegree_eq_zero_iff_eq_C.mp hv.2]
         refine (isUnit_iff_ne_zero.mpr fun hz => hv.1.ne_zero ?_).map MvPolynomial.C
@@ -1807,7 +1809,7 @@ theorem proof : K1_14_2_2_2_6.c1 := by
   rw [restriction_map, he, Algebra.smul_def, IsScalarTower.algebraMap_apply Params SectionField,
     Polynomial.algebraMap_eq] at hdiv
   have hdunit : IsUnit (algebraMap Params SectionField d) := isUnit_iff_ne_zero.mpr (by
-    simpa using (IsFractionRing.injective Params SectionField).ne
+    simpa only [map_zero] using (IsFractionRing.injective Params SectionField).ne
       (mem_nonZeroDivisors_iff_ne_zero.mp hd))
   exact Ideal.Quotient.eq_zero_iff_mem.mpr
     (Ideal.mem_span_singleton.mpr ((hdunit.map Polynomial.C).dvd_mul_left.mp hdiv))
@@ -2478,10 +2480,6 @@ private theorem affine_dimension (k A : Type) [Field k] [CommRing A] [IsDomain A
   · let : Algebra.IsAlgebraic R A := Algebra.IsAlgebraic.of_finite R A
     simpa [R, trdeg_eq_zero (R := R) (A := A), Cardinal.mk_fin] using
       (trdeg_add_eq (A := A) k R).symm
-private theorem trdeg_seedField : Algebra.trdeg FX SeedField = 2 := by
-  let : Algebra.IsAlgebraic Seeds SeedField := IsLocalization.isAlgebraic SeedField Seeds⁰
-  simpa [Seeds, trdeg_eq_zero (R := Seeds) (A := SeedField), Cardinal.mk_fin] using
-    (trdeg_add_eq (A := SeedField) FX Seeds).symm
 private theorem regular_denominators {I : Ideal Ambient} [I.IsPrime] (hI : Active I) :
     seedDenominators I ≤ (Polynomial (CoordinateRing I))⁰ :=
   map_le_nonZeroDivisors_of_injective (parameterMap I 0 1) (parameter_injective_of_active hI) le_rfl
@@ -2516,6 +2514,14 @@ private theorem trdeg_polynomial (k R : Type) [Field k] [CommRing R] [IsDomain R
   let : FaithfulSMul R (Polynomial R) := (faithfulSMul_iff_algebraMap_injective R (Polynomial R)).mpr
     Polynomial.C_injective
   simpa only [Polynomial.trdeg_of_isDomain] using (trdeg_add_eq (A := (Polynomial R)) k R).symm
+set_option maxHeartbeats 1500000 in
+private theorem trdeg_seedField : Algebra.trdeg FX SeedField = 2 := by
+  letI : FaithfulSMul FX Seeds := (faithfulSMul_iff_algebraMap_injective FX Seeds).mpr (algebraMap FX Seeds).injective
+  have eq := trdeg_of_localization FX Seeds SeedField Seeds⁰ le_rfl
+    (IsScalarTower.algebraMap_apply FX Seeds SeedField)
+  rw [eq]
+  change Algebra.trdeg FX (MvPolynomial (Fin 2) FX) = 2
+  simp [MvPolynomial.trdeg_of_isDomain]
 private theorem trdeg_section_over_constants {I : Ideal Ambient} [I.IsPrime]
     [IsDomain (JetSeedSection I)] (hI : Active I) :
     Algebra.trdeg FX (JetSeedSection I) = Algebra.trdeg FX (CoordinateRing I) + 1 := by
@@ -2547,6 +2553,7 @@ theorem proof : K1_14_2_2_7_2.c1 := by
     norm_num
   let : FaithfulSMul SeedField S :=
     (faithfulSMul_iff_algebraMap_injective SeedField S).mpr (algebraMap SeedField S).injective
+  letI : FaithfulSMul FX SeedField := (faithfulSMul_iff_algebraMap_injective FX SeedField).mpr (algebraMap FX SeedField).injective
   have htower := trdeg_add_eq (A := S) FX SeedField
   rw [trdeg_seedField, htotal] at htower
   have hrel : Algebra.trdeg SeedField S = 1 := by

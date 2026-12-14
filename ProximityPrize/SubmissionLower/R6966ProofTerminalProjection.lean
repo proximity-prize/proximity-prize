@@ -1,7 +1,4 @@
-import Mathlib.RingTheory.Polynomial.GaussLemma
-import Mathlib.RingTheory.Ideal.Quotient.Operations
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Tactic
+import ProximityPrize.Benchmark.TargetLower
 
 set_option Elab.async false
 
@@ -32,8 +29,8 @@ private abbrev R := K[X]
 /-- Avoiding the primitive graph makes the cleared projection nonzero. -/
 theorem integral_nonzero_of_avoids {S:Type*} [CommRing S] [IsDomain S] [NormalizedGCDMonoid S]
     (A B:S) (Q:S[X]) (J:ℕ)
-    (cap:Q.natDegree≤J) (nz:A≠0) (prim:(C A*X-C B).IsPrimitive)
-    (avoid:¬ C A*X-C B ∣ Q) : cleared A B Q J ≠ 0 := by
+    (cap:Q.natDegree≤J) (nz:A≠0) (prim:(C A*Polynomial.X-C B).IsPrimitive)
+    (avoid:¬ C A*Polynomial.X-C B ∣ Q) : cleared A B Q J ≠ 0 := by
   let F:=FractionRing S
   let f:=algebraMap S F
   have an : f A≠0 := (map_ne_zero_iff _ (IsFractionRing.injective _ F)).mpr nz
@@ -52,27 +49,27 @@ theorem integral_nonzero_of_avoids {S:Type*} [CommRing S] [IsDomain S] [Normaliz
   rw [fac,Polynomial.map_sub,Polynomial.map_mul,map_C,map_X,map_C]
   have one : C (f A) * C (f A)⁻¹ = (1:F[X]) := by rw [←C_mul,mul_inv_cancel₀ an,C_1]
   have point : C (f B)*C (f A)⁻¹ = (C v:F[X]) := by rw [←C_mul];rfl
-  linear_combination -(X*H)*one + H*point
+  linear_combination -(Polynomial.X*H)*one + H*point
 
 theorem nonzero_of_avoids (A B:K[X]) (Q:K[X][X]) (J:ℕ)
-    (cap:Q.natDegree≤J) (nz:A≠0) (prim:(C A*X-C B).IsPrimitive)
-    (avoid:¬ C A*X-C B ∣ Q) : cleared A B Q J ≠ 0 := by
+    (cap:Q.natDegree≤J) (nz:A≠0) (prim:(C A*Polynomial.X-C B).IsPrimitive)
+    (avoid:¬ C A*Polynomial.X-C B ∣ Q) : cleared A B Q J ≠ 0 := by
   classical
   exact integral_nonzero_of_avoids A B Q J cap nz prim avoid
 
 def fibrePoint (y v:K) : Ideal K[X][X] :=
-  Ideal.span {C (X-C y), X-C (C v)}
+  Ideal.span {C (Polynomial.X-C y), Polynomial.X-C (C v)}
 
 /-- Restriction along the graph preserves every order at a smooth graph
-point. The quotient modulo (X-y)^k handles all powers at once. -/
+point. The quotient modulo (Polynomial.X-y)^k handles all powers at once. -/
 theorem restriction_order (A B:K[X]) (Q:K[X][X]) (y v:K) (J k:ℕ)
     (cap:Q.natDegree≤J) (regular:A.eval y≠0) (onGraph:A.eval y*v=B.eval y)
-    (order:Q∈(fibrePoint y v)^k) : (X-C y)^k ∣ cleared A B Q J := by
+    (order:Q∈(fibrePoint y v)^k) : (Polynomial.X-C y)^k ∣ cleared A B Q J := by
   classical
   cases k with
   | zero => simp
   | succ k =>
-    let p:K[X]:=X-C y
+    let p:K[X]:=Polynomial.X-C y
     have atY : p ∣ A-C (A.eval y) := by apply dvd_iff_isRoot.mpr; simp [IsRoot]
     obtain ⟨d,hd⟩:=atY
     have cop : IsCoprime A p := by
@@ -92,8 +89,8 @@ theorem restriction_order (A B:K[X]) (Q:K[X][X]) (y v:K) (J k:ℕ)
       intro F hF
       rcases hF with hF|hF
       · subst F;simp [ev,p]
-      · have F_eq:F=X-C (C v):=Set.mem_singleton_iff.mp hF
-        subst F;change (X-C (C v)).eval W∈Ideal.span {p}
+      · have F_eq:F=Polynomial.X-C (C v):=Set.mem_singleton_iff.mp hF
+        subst F;change (Polynomial.X-C (C v)).eval W∈Ideal.span {p}
         rw [eval_sub,eval_X,eval_C,Ideal.mem_span_singleton]
         apply dvd_iff_isRoot.mpr;simp [IsRoot,value]
     have orderW : Q.eval W ∈ Ideal.span {p^(k+1)} := by
@@ -128,7 +125,7 @@ theorem all_sheets (A B : K[X]) (Q : K[X][X]) (ys : Finset K) (v : K → K) (J k
     (cap : Q.natDegree ≤ J)
     (sheets : ∀ y ∈ ys, A.eval y ≠ 0 ∧ A.eval y*v y = B.eval y ∧
       Q ∈ (fibrePoint y (v y))^k) :
-    (∏ y ∈ ys, (X-C y : K[X]))^k ∣ cleared A B Q J := by
+    (∏ y ∈ ys, (Polynomial.X-C y : K[X]))^k ∣ cleared A B Q J := by
   classical
   rw [← Finset.prod_pow]
   apply Finset.prod_dvd_of_coprime

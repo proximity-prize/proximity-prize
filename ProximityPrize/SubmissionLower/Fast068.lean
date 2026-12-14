@@ -565,6 +565,7 @@ private theorem conjugate_dvd {W T : (Polynomial K)} (h : W ∣ T) (ht : T.map t
   | succ n ih =>
     rw [conjugate, ← ht]
     exact Polynomial.map_dvd twist ih
+set_option maxHeartbeats 3200000 in
 theorem invariant_multiple (W : (Polynomial K)) (hu : ∀ i, W.eval (node i) ≠ 0) :
     ∃ L C₀ : (Polynomial K), L = W * C₀ ∧ L.map twist = L ∧ (∀ i, L.eval (node i) ≠ 0) ∧
       ∀ N : (Polynomial K), (W*N).map twist = W*N → ∃ S : (Polynomial K), S.map twist = S ∧ N = C₀*S := by
@@ -575,7 +576,9 @@ theorem invariant_multiple (W : (Polynomial K)) (hu : ∀ i, W.eval (node i) ≠
   have hdiv (j : Fin 6) : f j ∣ L :=
     dvd_normalize_iff.mpr (Finset.dvd_lcm (Finset.mem_univ j))
   have hnode (i : I) : L.eval (node i) ≠ 0 := by
-    apply eval_unit_of_dvd (normalize_dvd_iff.mpr (Finset.lcm_dvd_prod Finset.univ f))
+    have hprod : rawL ∣ ∏ j : Fin 6, f j :=
+      Finset.lcm_dvd fun j hj => Finset.dvd_prod_of_mem f hj
+    apply eval_unit_of_dvd (normalize_dvd_iff.mpr hprod)
     rw [eval_prod]
     exact Finset.prod_ne_zero_iff.mpr (fun j _ => conjugate_nodes hu j.val i)
   have hne : L ≠ 0 := fun h => hnode 0 (by rw [h, eval_zero])

@@ -1,12 +1,6 @@
+import ProximityPrize.SubmissionLower.Disc79
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.R6960MarkedScalarPlace
-import Mathlib.RingTheory.Discriminant
-import Mathlib.RingTheory.Derivation.MapCoeffs
-import Mathlib.RingTheory.Polynomial.Resultant.Basic
-import Mathlib.Algebra.Polynomial.Reverse
-import Mathlib.Algebra.Polynomial.Taylor
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.FieldTheory.RatFunc.AsPolynomial
 import ProximityPrize.SubmissionLower.HighCore82258Source
 set_option Elab.async false
 

@@ -1,23 +1,7 @@
-import Mathlib.Algebra.AffineMonoid.UniqueSums
-import Mathlib.RingTheory.GradedAlgebra.Radical
-import Mathlib.RingTheory.Polynomial.UniversalFactorizationRing
-import Mathlib.RingTheory.PowerSeries.Inverse
-import Mathlib.RingTheory.Regular.Flat
+import ProximityPrize.SubmissionLower.BezoutFlat68
+import ProximityPrize.SubmissionLower.RegularFlat68
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.Fast017
-import Mathlib.Algebra.DualNumber
-import Mathlib.Algebra.GroupWithZero.Submonoid.CancelMulZero
-import Mathlib.Algebra.Module.LocalizedModule.Exact
-import Mathlib.Algebra.Module.StablyFree.Basic
-import Mathlib.Data.ENat.BigOperators
-import Mathlib.GroupTheory.CosetCover
-import Mathlib.NumberTheory.FunctionField
-import Mathlib.RingTheory.OrderOfVanishing.Basic
-import Mathlib.RingTheory.RamificationInertia.Basic
-import Mathlib.RingTheory.RingHom.Surjective
-import Mathlib.RingTheory.Valuation.AlgebraInstances
-import Mathlib.RingTheory.Valuation.Discrete.RankOne
-import Mathlib.RingTheory.Valuation.LocalSubring
-import Mathlib.Algebra.Polynomial.Degree.IsMonicOfDegree
 
 set_option Elab.async false
 
@@ -312,8 +296,11 @@ theorem proper_generic (f g : Row 4) (hf : Irreducible f) (hg : ¬ f ∣ g) :
   let _ : Algebra (Polynomial Geom) GeoField := genericCoeffs.toAlgebra
   let _ : Module.IsTorsionFree (Polynomial Geom) GeoField :=
     Module.isTorsionFree_iff_algebraMap_injective.mpr genericCoeffs_injective
-  have hflat : Module.Flat (Row 4) GeoJets :=
-    Module.Flat.of_linearEquiv (Algebra.IsPushout.equiv (Polynomial Geom) (Row 4) GeoField GeoJets).symm.toLinearEquiv
+  have hflat : Module.Flat (Row 4) GeoJets := by
+    letI : Module.Flat (Polynomial Geom) GeoField :=
+      Module.Flat.flat_iff_torsion_eq_bot_of_isBezout.mpr
+        (Submodule.isTorsionFree_iff_torsion_eq_bot.mp inferInstance)
+    exact Module.Flat.of_linearEquiv (Algebra.IsPushout.equiv (Polynomial Geom) (Row 4) GeoField GeoJets).symm.toLinearEquiv
   have h := hreg.of_flat (S := GeoJets)
   change IsWeaklyRegular GeoJets [toGeneric f, toGeneric g] at h
   rw [isWeaklyRegular_cons_iff, isWeaklyRegular_singleton_iff] at h

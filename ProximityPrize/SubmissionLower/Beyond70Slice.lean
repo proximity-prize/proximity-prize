@@ -1,5 +1,6 @@
+import ProximityPrize.SubmissionLower.PrimeFactorial68
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.Pack_K1_14_3_2_7Proof
-import Mathlib.Data.Nat.Prime.Factorial
 set_option Elab.async false
 
 -- merged module Beyond70Binomial

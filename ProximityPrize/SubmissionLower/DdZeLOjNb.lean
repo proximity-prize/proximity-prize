@@ -1,3 +1,4 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.DdA3
 import ProximityPrize.SubmissionLower.DdZqZuDUb
 set_option Elab.async false

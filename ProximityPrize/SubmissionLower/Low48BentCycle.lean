@@ -1,5 +1,5 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.Low48BentSupport
-import Mathlib.Tactic.ClearExcept
 import ProximityPrize.SubmissionLower.Fast077
 
 section ZMerged_Low49ActiveSplit

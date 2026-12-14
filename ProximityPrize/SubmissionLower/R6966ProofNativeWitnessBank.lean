@@ -1,3 +1,4 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.R6966ProofHelperWeightCap
 import ProximityPrize.SubmissionLower.Z6969Pack0096
 

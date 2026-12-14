@@ -3,8 +3,6 @@ import ProximityPrize.SubmissionLower.Low48BentSupport
 import ProximityPrize.SubmissionLower.Low48PrimaryPivotRect
 import ProximityPrize.SubmissionLower.AnchorNinth82190
 import ProximityPrize.SubmissionLower.Fast068
-import Mathlib.Data.Int.Interval
-import Mathlib.Algebra.BigOperators.Intervals
 set_option Elab.async false
 
 -- merged module Z6970H2307PriceDefs

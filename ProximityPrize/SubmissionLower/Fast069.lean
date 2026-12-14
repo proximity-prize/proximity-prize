@@ -1,3 +1,5 @@
+import ProximityPrize.SubmissionLower.DualIdeal69
+import ProximityPrize.SubmissionLower.SepEtale69
 import ProximityPrize.SubmissionLower.Fast062
 import ProximityPrize.SubmissionLower.Fast063
 import ProximityPrize.SubmissionLower.Fast064

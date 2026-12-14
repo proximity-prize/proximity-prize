@@ -1,3 +1,4 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.R6966ProofNearTerminalGeometry
 import ProximityPrize.SubmissionLower.Z6969Pack0589
 import ProximityPrize.SubmissionLower.R6966ProofPadeCutoff
@@ -50,7 +51,7 @@ def run {first last:ℕ} (a l wt:ℕ) (high:Option ℕ):List (Source first last)
 
 theorem sound {first last:ℕ} (ts:List (Source first last)) {a lo wt h:ℕ} {high:Option ℕ} {D:PoleData h}
     (Crt:CRTLift D) (word:K1.I→L) (hp:0<h) (hl:h≤131070) (earlier:first≤h) (later:h≤last)
-    {S:Finset Surface} (geo:∀q∈S,Parent q) (pass:∀q∈S,TerminalBanks.Pass Crt word 179643 SpreadCatalogue.shape q)
+    {S:Finset Surface} (geo:∀q∈S,Parent q) (pass:∀q∈S,TerminalBanks.Pass Crt word 179613 SpreadCatalogue.shape q)
     {G:Pade.Row SeedField} (N:Native G) (gp:G.primitive) (deg:G.graphDegree=a)
     {H:Equation} (on:NativeWitnessBank.witnessed N S H) (low:lo≤seedDegree N.poly)
     (up:∀v,high=some v→seedDegree N.poly≤v)
@@ -240,7 +241,7 @@ open scoped Classical
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 12000
 
-def fee (d w:ℕ):ℕ:=p*w+(3*(d*w)^2*(262144-d)^3)/(179643-d)^3
+def fee (d w:ℕ):ℕ:=p*w+(3*(d*w)^2*(262144-d)^3)/(179613-d)^3
 
 private theorem debit_mono (b:Book):Monotone (markedDebit b):=by
   intro i j le
@@ -252,7 +253,7 @@ private theorem debit_mono (b:Book):Monotone (markedDebit b):=by
       (Nat.mul_le_mul (Nat.sub_le_sub_right (max_le_max_left 3 le) _) le)
 
 private theorem off_bound {u del} {M:Model u del} {Γ S:Finset K} (F:Family M Γ) (sub:S⊆Γ)
-    (hi:M.overhead.toNat≤2753) (b:Book) (weights:Fin 4→ℕ) (wc:b.seedCredit=weights 1+weights 2)
+    (hi:M.overhead.toNat≤2799) (b:Book) (weights:Fin 4→ℕ) (wc:b.seedCredit=weights 1+weights 2)
     (parents:Finset Surface) {f:Equation} (project:JointProjection.Product parents f) {off:ℕ}
     (degree:f.natDegree≤off) (small:off<64) (safe:(2*off-1)*b.seedMass<p)
     (sources:Finset (Ideal Ambient)) (active:∀J∈sources,Active J)

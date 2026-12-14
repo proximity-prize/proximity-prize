@@ -1,5 +1,5 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.R6960CollisionTamePlaneDiscriminant
-import Mathlib.RingTheory.Localization.Integral
 import ProximityPrize.SubmissionLower.R6960CollisionTameBranch
 
 set_option Elab.async false

@@ -1,6 +1,5 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.SymbolicEulerRank
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.LinearAlgebra.Matrix.Block
 
 /-!
 # Characteristic-Free Block-Lower-Triangular Pascal Rank Lower Bound (`PascalRankLB.lean`)
@@ -342,7 +341,7 @@ theorem backShift_tail_le {D' : ℕ} {K : Type*} [Field K]
             add_comm (Finsupp.single (0 : Fin (D' + 2)) 1) e_rem]
         · apply Finset.sum_congr rfl; intro j _
           set Cj := MvPolynomial.C (backShiftCoeff (R := K) j.val)
-          set Xj : JetPoly (D' + 1) K := MvPolynomial.X j.succ
+          set jetVar : JetPoly (D' + 1) K := MvPolynomial.X j.succ
           have hC : C0 * Cj =
               MvPolynomial.C (Polynomial.monomial (u0 + (j.val + 1)) (c * (-1 : K) ^ j.val)) := by
             dsimp only [C0, Cj]
@@ -350,15 +349,15 @@ theorem backShift_tail_le {D' : ℕ} {K : Type*} [Field K]
             unfold backShiftCoeff
             rw [show (-1 : Polynomial K) ^ j.val = Polynomial.C ((-1 : K) ^ j.val) by simp [map_pow],
               Polynomial.C_mul_X_pow_eq_monomial, Polynomial.monomial_mul_monomial]
-          have hX : Xj * M0 =
+          have hX : jetVar * M0 =
               MvPolynomial.monomial (e_rem + Finsupp.single j.succ 1) 1 := by
-            dsimp only [Xj, M0]
+            dsimp only [jetVar, M0]
             rw [MvPolynomial.X, MvPolynomial.monomial_mul_monomial, one_mul,
               add_comm (Finsupp.single j.succ 1) e_rem]
-          have hrearr : C0 * (P0 * (Cj * Xj)) * M0 = (C0 * Cj) * P0 * (Xj * M0) := by
-            rw [← mul_assoc P0 Cj Xj, mul_comm P0 Cj, mul_assoc Cj P0 Xj,
-              ← mul_assoc C0 Cj (P0 * Xj), ← mul_assoc (C0 * Cj) P0 Xj, mul_assoc ((C0 * Cj) * P0) Xj M0]
-          change C0 * (P0 * (Cj * Xj)) * M0 = _
+          have hrearr : C0 * (P0 * (Cj * jetVar)) * M0 = (C0 * Cj) * P0 * (jetVar * M0) := by
+            rw [← mul_assoc P0 Cj jetVar, mul_comm P0 Cj, mul_assoc Cj P0 jetVar,
+              ← mul_assoc C0 Cj (P0 * jetVar), ← mul_assoc (C0 * Cj) P0 jetVar, mul_assoc ((C0 * Cj) * P0) jetVar M0]
+          change C0 * (P0 * (Cj * jetVar)) * M0 = _
           rw [hrearr, hC, hX]
       rw [hsplit, jetCoeff_add] at h
       by_cases h0 : jetCoeff

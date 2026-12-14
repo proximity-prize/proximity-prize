@@ -1,7 +1,4 @@
-import Mathlib.Algebra.Polynomial.Reverse
-import Mathlib.Algebra.Polynomial.FieldDivision
-import Mathlib.RingTheory.Polynomial.Basic
-import Mathlib.RingTheory.PrincipalIdealDomain
+import ProximityPrize.Benchmark.TargetLower
 set_option Elab.async false
 set_option maxRecDepth 18000
 set_option maxHeartbeats 1500000
@@ -31,22 +28,22 @@ theorem boundary_clearings (φ : Bi→+*V) (a : (Polynomial k)→+*V)
   simp only [Algebra.smul_def,map_add,map_mul,scalars,hu,hv]
   calc _ = a (x*Polynomial.X^n+y*D)*w := by rw [map_add,map_mul,map_mul]; ring
        _ = w := by rw [xy,map_one,one_mul]
-theorem marked_multiple_two_charts (ι : k→+*V) (X : Vˣ)
+theorem marked_multiple_two_charts (ι : k→+*V) (unitX : Vˣ)
     (φf : Bf→+*V) (φi : Bi→+*V)
-    (scalars : ∀ f,φi (algebraMap (Polynomial k) Bi f)=f.eval₂ ι (↑X⁻¹))
-    (common : ∀ u : Bf,∃ n : ℕ,∃ v : Bi,φi v=((↑X⁻¹:V)^n)*φf u)
+    (scalars : ∀ f,φi (algebraMap (Polynomial k) Bi f)=f.eval₂ ι (↑unitX⁻¹))
+    (common : ∀ u : Bf,∃ n : ℕ,∃ v : Bi,φi v=((↑unitX⁻¹:V)^n)*φf u)
     (η : V) (D : (Polynomial k)) (unit : D.eval 0≠0)
-    (clears : ∃ v : Bi,φi v=D.eval₂ ι (↑X⁻¹)*η)
+    (clears : ∃ v : Bi,φi v=D.eval₂ ι (↑unitX⁻¹)*η)
     (h : (Polynomial k)) (a : ℕ) (deg : h.natDegree≤a)
-    (finite : ∃ u : Bf,φf u=h.eval₂ ι (X:V)*η) :
-    ∃ (u : Bf) (v : Bi),φf u=h.eval₂ ι (X:V)*η ∧
-      φi v=((↑X⁻¹:V)^a)*φf u := by
+    (finite : ∃ u : Bf,φf u=h.eval₂ ι (unitX:V)*η) :
+    ∃ (u : Bf) (v : Bi),φf u=h.eval₂ ι (unitX:V)*η ∧
+      φi v=((↑unitX⁻¹:V)^a)*φf u := by
   obtain ⟨u,hu⟩ := finite
   obtain ⟨n,y,hy⟩ := common u
   obtain ⟨z,hz⟩ := clears
-  let w : V := ((↑X⁻¹:V)^a)*φf u
-  let j := eval₂RingHom ι (↑X⁻¹:V)
-  have jX : j Polynomial.X=(↑X⁻¹:V) := eval₂_X ι (↑X⁻¹:V)
+  let w : V := ((↑unitX⁻¹:V)^a)*φf u
+  let j := eval₂RingHom ι (↑unitX⁻¹:V)
+  have jX : j Polynomial.X=(↑unitX⁻¹:V) := eval₂_X ι (↑unitX⁻¹:V)
   have power_clear : ∃ v : Bi,φi v=j (Polynomial.X^n)*w := by
     refine ⟨((Polynomial.X:(Polynomial k))^a) • y,?_⟩
     rw [Algebra.smul_def,map_mul,scalars,hy]
@@ -54,15 +51,15 @@ theorem marked_multiple_two_charts (ι : k→+*V) (X : Vˣ)
     rw [map_pow,map_pow,jX]
     unfold w
     ring
-  let : Invertible (X:V) := invertibleOfLeftInverse (X:V) (↑X⁻¹:V) X.inv_mul
-  have h_reflect : (h.reflect a).eval₂ ι (↑X⁻¹:V)=(↑X⁻¹:V)^a*h.eval₂ ι (X:V) := by
-    have eq := eval₂_reflect_mul_pow ι (X:V) a h deg
-    change (h.reflect a).eval₂ ι (↑X⁻¹:V)*(X:V)^a=h.eval₂ ι (X:V) at eq
+  let : Invertible (unitX:V) := invertibleOfLeftInverse (unitX:V) (↑unitX⁻¹:V) unitX.inv_mul
+  have h_reflect : (h.reflect a).eval₂ ι (↑unitX⁻¹:V)=(↑unitX⁻¹:V)^a*h.eval₂ ι (unitX:V) := by
+    have eq := eval₂_reflect_mul_pow ι (unitX:V) a h deg
+    change (h.reflect a).eval₂ ι (↑unitX⁻¹:V)*(unitX:V)^a=h.eval₂ ι (unitX:V) at eq
     rw [←eq,mul_left_comm,←mul_pow,Units.inv_mul,one_pow,mul_one]
   have det_clear : ∃ v : Bi,φi v=j D*w := by
     refine ⟨(h.reflect a) • z,?_⟩
     rw [Algebra.smul_def,map_mul,scalars,hz,h_reflect]
-    change _ = D.eval₂ ι (↑X⁻¹:V)*w
+    change _ = D.eval₂ ι (↑unitX⁻¹:V)*w
     unfold w
     rw [hu]
     ring

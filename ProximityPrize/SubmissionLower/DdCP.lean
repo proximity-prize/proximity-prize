@@ -1,10 +1,4 @@
-import Mathlib.Algebra.Azumaya.Basic
-import Mathlib.Algebra.GCDMonoid.FinsetLemmas
-import Mathlib.Analysis.CStarAlgebra.CStarMatrix
-import Mathlib.Data.NNRat.Floor
-import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
-import Mathlib.RingTheory.LocalProperties.Reduced
-import Mathlib.RingTheory.MvPolynomial.IrreducibleQuadratic
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.DdAD
 set_option Elab.async false
 

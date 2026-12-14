@@ -1,6 +1,4 @@
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.RingTheory.Polynomial.Content
-import Mathlib.Tactic
+import ProximityPrize.Benchmark.TargetLower
 
 set_option Elab.async false
 
@@ -23,7 +21,7 @@ def Row.fits (F : Row K) (d : ℕ) : Prop :=
 
 def Row.err (F : Row K) (v : K→K) (x : K) := F.a.eval x * v x - F.b.eval x
 def Row.det (F G : Row K) := F.a*G.b-G.a*F.b
-def nodes (s : Finset K) : K[X] := ∏ y∈s,(X-C y)
+def nodes (s : Finset K) : K[X] := ∏ y∈s,(Polynomial.X-C y)
 
 /-- Divide-and-cancel interpolation. The two shifted degree caps always
 sum to one plus the number of processed ordinates. -/
@@ -58,7 +56,7 @@ private def Frame.swap {s : Finset K} {v : K→K} (F : Frame s v) : Frame s v wh
     unfold Row.det;ring
 
 private def shift (F : Row K) (x : K) : Row K :=
-  ⟨(X-C x)*F.a,(X-C x)*F.b⟩
+  ⟨(Polynomial.X-C x)*F.a,(Polynomial.X-C x)*F.b⟩
 private def cancel (F G : Row K) (t : K) : Row K :=
   ⟨G.a-C t*F.a,G.b-C t*F.b⟩
 
@@ -115,9 +113,9 @@ private def Frame.step [DecidableEq K] {s : Finset K} {v : K→K}
     rcases mem_insert.mp hy with rfl|mem
     · simp [t,active]
     · simp [F.lhit _ mem,F.rhit _ mem]
-  · rw [show nodes (insert x s)=(X-C x)*nodes s by simp [nodes,fresh]]
+  · rw [show nodes (insert x s)=(Polynomial.X-C x)*nodes s by simp [nodes,fresh]]
     calc
-      _=(X-C x)*F.left.det F.right := by simp only [shift,cancel,Row.det];ring
+      _=(Polynomial.X-C x)*F.left.det F.right := by simp only [shift,cancel,Row.det];ring
       _=_ := by rw [F.det_eq];ring
 
 /-- Two actual slope-linear interpolation rows for every finite set of
@@ -176,7 +174,7 @@ private theorem nodes_ne (s : Finset K) : nodes s ≠ 0 := by
 private theorem nodes_degree (s : Finset K) : (nodes s).natDegree=s.card := by
   classical
   unfold nodes
-  rw [natDegree_prod s (fun x=>X-C x) (fun x _=>X_sub_C_ne_zero x)]
+  rw [natDegree_prod s (fun x=>Polynomial.X-C x) (fun x _=>X_sub_C_ne_zero x)]
   simp
 
 private theorem zero_count [DecidableEq K] (s : Finset K) (p : K[X]) (nz : p≠0) :
@@ -245,14 +243,14 @@ private theorem Frame.slope_pair {s : Finset K} {v : K→K} (F : Frame s v)
   by_contra! both
   have lb : F.left.b.eval x=0 := by simpa [Row.err,both.1] using F.lhit x hx
   have rb : F.right.b.eval x=0 := by simpa [Row.err,both.2] using F.rhit x hx
-  have rem : nodes s=nodes (s.erase x)*(X-C x) :=
-    (s.prod_erase_mul (fun y=>(X-C y : K[X])) hx).symm
+  have rem : nodes s=nodes (s.erase x)*(Polynomial.X-C x) :=
+    (s.prod_erase_mul (fun y=>(Polynomial.X-C y : K[X])) hx).symm
   have identity:=congrArg (fun p:K[X]=>p.derivative.eval x) F.det_eq
   simp [Row.det,rem,derivative_mul,derivative_sub,both.1,both.2,lb,rb,
     F.scalar_ne,eval_nodes_ne (notMem_erase x s)] at identity
 
-private theorem coprime_at {p : K[X]} {x:K} (h:p.eval x≠0) : IsCoprime p (X-C x) := by
-  have div : X-C x ∣ p-C (p.eval x) := by apply dvd_iff_isRoot.mpr;simp [IsRoot]
+private theorem coprime_at {p : K[X]} {x:K} (h:p.eval x≠0) : IsCoprime p (Polynomial.X-C x) := by
+  have div : Polynomial.X-C x ∣ p-C (p.eval x) := by apply dvd_iff_isRoot.mpr;simp [IsRoot]
   obtain ⟨d,hd⟩ := div
   refine ⟨C (p.eval x)⁻¹,-C (p.eval x)⁻¹*d,?_⟩
   have inv : C (p.eval x)⁻¹*C (p.eval x)=(1:K[X]) := by rw [←C_mul,inv_mul_cancel₀ h,C_1]

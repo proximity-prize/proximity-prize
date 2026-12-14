@@ -1,5 +1,4 @@
 import ProximityPrize.SubmissionLower.A6966FinalAnchorSpace
-import Mathlib.Algebra.BigOperators.Intervals
 import ProximityPrize.SubmissionLower.A6966FinalRankBlocks
 import ProximityPrize.SubmissionLower.Fast075
 

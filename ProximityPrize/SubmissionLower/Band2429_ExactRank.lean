@@ -1,4 +1,4 @@
-import Mathlib.Tactic
+import ProximityPrize.Benchmark.TargetLower
 
 set_option autoImplicit false
 set_option Elab.async false

@@ -1,3 +1,4 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.DdZqZuDUb
 set_option Elab.async false
 set_option synthInstance.maxHeartbeats 400000

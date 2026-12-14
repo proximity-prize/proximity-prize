@@ -1,7 +1,6 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.R6960CollisionMarkedAxisField
 import ProximityPrize.SubmissionLower.R6960ChartIntegrality
-import Mathlib.Algebra.Polynomial.Reverse
-import Mathlib.Algebra.Squarefree.Basic
 
 set_option Elab.async false
 

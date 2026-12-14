@@ -1,13 +1,7 @@
-import ArkLib.Data.CodingTheory.HiddenDerivative.Interpolation.Local.GradedRank
-import ArkLib.Data.CodingTheory.ProximityGenerator.AffineGenerator
-import ArkLib.Data.CodingTheory.ProximityGenerator.Interleaving
-import ArkLib.Data.CodingTheory.ReedSolomon.Interleaved
-import ArkLib.Data.CodingTheory.ReedSolomon.ListDecodability.Capacity.CurveCertificate
-import ArkLib.Data.MvPolynomial.RadicalSplit.Separable
-import ArkLib.Data.MvPolynomial.WeightedDegree.Products
-import ArkLib.Data.Polynomial.Differential.OrderZeroPresentation
-import ArkLib.Data.Polynomial.ResultantDegree
-import Mathlib.Data.Int.Star
+import ProximityPrize.SubmissionLower.PrimeFactorial68
+import ProximityPrize.SubmissionLower.HighCore82258PrefixProcess
+import ProximityPrize.SubmissionLower.Rat77
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.DdBC
 set_option Elab.async false
 set_option synthInstance.maxHeartbeats 400000
@@ -124,7 +118,7 @@ end ana
 end
 section
 namespace bzO
-open Ideal IsLocalRing RingTheory.Sequence CategoryTheory Abelian
+open Ideal IsLocalRing RingTheory.Sequence CategoryTheory
 open scoped Pointwise
 universe u
 variable {R:Type u} [za6 R] [IsNoetherianRing R] [znQ R]
@@ -524,7 +518,7 @@ theorem fTG {r :ℕ} (a b V:ℕ) (center :F)
     rw [zm0]
     split_ifs with hl
     · have he :2*(l-r)-1=0:= by omega
-      rw [he,X,weightedTotalDegree_monomial _ _ 1 one_ne_zero]
+      rw [he,MvPolynomial.X,weightedTotalDegree_monomial _ _ 1 one_ne_zero]
       simp [zTy,U6]
     · have hlr :r<l:= by omega
       have hden : ∀ m∈((zpj F (Fin l)
@@ -557,8 +551,8 @@ theorem fTG {r :ℕ} (a b V:ℕ) (center :F)
           ((zpj F (Fin l) (zgz l center Q)).coeff (l-r)))
       have hc: (-C ((l.choose r :F)⁻¹) :z3y (Fin (r+1)) F).weightedTotalDegree
           (U6 a b (r+1))=0:= by
-        rw [← map_neg C]
-        exact weightedTotalDegree_C _ _
+        rw [← map_neg (MvPolynomial.C : F →+* MvPolynomial (Fin (r+1)) F)]
+        exact MvPolynomial.weightedTotalDegree_C _ (-(l.choose r : F)⁻¹)
       rw [hc,zOP] at hm
       apply hm.trans (hd.trans ?_)
       have he :2*(l-r)-1=(2*(l-r)-2)+1 := by omega
@@ -711,10 +705,13 @@ theorem map_resultant_eq_zero_of_common_root
 theorem c1j {E :Type*} [zrb E] [CharP E 2130706433]
   (r :ℕ) (_hr :r≤2) (i:ℕ) (hri:r< i) (hi:i<131073) :
   (i.choose r :E)≠0:= by
- have h:=natCast_choose_ne_zero_of_ringChar (D:=131072) (s :=r)
-  (Or.inr (by rw [ringChar.eq E 2130706433]; norm_num)) (i - r)
-  (by omega)
- simpa only [zxt (Nat.le_of_lt hri)] using h
+ intro h
+ have hd := (CharP.cast_eq_zero_iff E 2130706433 _).mp h
+ have hf : 2130706433 ∣ i.factorial := by
+   rw [← Nat.choose_mul_factorial_mul_factorial hri.le]
+   exact dvd_mul_of_dvd_left (dvd_mul_of_dvd_left hd _) _
+ have : 2130706433 ≤ i := KoalaBear.is_prime.dvd_factorial.mp hf
+ omega
 end yP.bQq
 end
 section

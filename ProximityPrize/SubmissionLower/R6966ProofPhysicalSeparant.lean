@@ -1,3 +1,4 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.R6966ProofPhysicalChartAtMark
 import ProximityPrize.SubmissionLower.R6966ProofNativeGraphMarks
 set_option Elab.async false

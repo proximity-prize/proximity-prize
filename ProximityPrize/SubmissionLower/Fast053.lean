@@ -1,3 +1,10 @@
+import ProximityPrize.SubmissionLower.ENatSum68
+import ProximityPrize.SubmissionLower.SumRam68
+import ProximityPrize.SubmissionLower.ExtendVal68
+import ProximityPrize.SubmissionLower.AdjSwap68
+import ProximityPrize.SubmissionLower.GradeRad68
+import ProximityPrize.SubmissionLower.OrdRing68
+import ProximityPrize.SubmissionLower.Avoid68
 import ProximityPrize.SubmissionLower.Fast050
 import ProximityPrize.SubmissionLower.SoloK1_13_1_1ArithmeticLogic
 set_option Elab.async false
@@ -970,7 +977,7 @@ theorem valueReduction_of_geometric [Finite σ] [IsAlgClosed K] (I : Ideal (MvPo
     rw [aeval_X, hfree x (zeroLocus_anti_mono (le_sup_left : boundaryIdeal I ≤ J) hx)
       (hx l (Ideal.mem_sup_right (Ideal.mem_span_singleton_self l)))]
     rfl
-  obtain ⟨N, hN⟩ := Ideal.exists_pow_le_of_le_radical_of_fg hrad (idealOfVars_fg σ k)
+  obtain ⟨N, hN⟩ := Ideal.exists_pow_le_of_le_radical_of_fg hrad (Submodule.fg_span (Set.finite_range _))
   refine ⟨N, fun n hn z hz => ?_⟩
   obtain ⟨p, hp, rfl⟩ := mem_quotientDegreeLE.mp hz
   have hm : homogeneousComponent (n + 1) p ∈ J := by
@@ -1421,6 +1428,11 @@ private theorem normalization_dedekind {x : L} (hx : Transcendental k x)
     { (inferInstance : IsNoetherianRing B),
       Ring.DimensionLEOne.of_isIntegral A B,
       integralClosure.isIntegrallyClosedOfFiniteExtension K with }
+private theorem rank_one_of_surj53 (F E : Type) [Field F] [CommRing E] [Nontrivial E]
+    [Algebra F E] (hs : Function.Surjective (algebraMap F E)) : Module.finrank F E = 1 := by
+  exact (Algebra.finrank_eq_one_iff_bijective_algebraMap).mpr ⟨RingHom.injective _, hs⟩
+set_option synthInstance.maxHeartbeats 150000 in
+set_option maxHeartbeats 2000000 in
 private theorem sum_origin_indices [IsAlgClosed k] {x : L} (hx : Transcendental k x)
     [Module.Finite (IntermediateField.adjoin k {x}) L]
     [Module.Finite (ParameterRing k L x) (Normalization k L x)] :
@@ -1457,8 +1469,9 @@ private theorem sum_origin_indices [IsAlgClosed k] {x : L} (hx : Transcendental 
       obtain ⟨z, hz⟩ := (IsAlgClosed.algebraMap_bijective_of_isIntegral
         (k := k) (K := B ⧸ P.val)).surjective y
       exact ⟨algebraMap k (A ⧸ p) z, (IsScalarTower.algebraMap_apply _ _ _ _).symm.trans hz⟩
-    rw [Ideal.inertiaDeg_eq_of_isMaximal p P.val, Algebra.finrank_eq_one_iff_bijective_algebraMap]
-    exact ⟨RingHom.injective _, hsurj⟩
+    rw [Ideal.inertiaDeg_eq_of_isMaximal p P.val]
+    change Module.finrank (A ⧸ p) (B ⧸ P.val) = 1
+    exact rank_one_of_surj53 (A ⧸ p) (B ⧸ P.val) hsurj
   have hrank : Module.finrank A B = Module.finrank K L := by
     have : IsLocalization (Algebra.algebraMapSubmonoid B (nonZeroDivisors A)) L :=
       IsIntegralClosure.isLocalization A K L B
@@ -1728,20 +1741,7 @@ open scoped WithZero
 variable {k L σ : Type} [Field k] [Field L] [Algebra k L] [Fintype σ]
 theorem finite_of_transcendental (h : CurveField k L) {z : L} (hz : Transcendental k z) :
     Module.Finite (IntermediateField.adjoin k {z}) L := by
-  obtain ⟨t, ht, hfin⟩ := h
-  let E := IntermediateField.adjoin k {t}
-  let e : RatFunc k ≃ₐ[k] E := RatFunc.algEquivOfTranscendental t ht
-  let g : RatFunc k →ₐ[k] L := E.val.comp e.toAlgHom
-  let : Algebra (RatFunc k) L := g.toRingHom.toAlgebra
-  have : IsScalarTower k (RatFunc k) L := IsScalarTower.of_algebraMap_eq
-    fun x => (g.commutes x).symm
-  have : Module.Finite E L := hfin
-  have : FunctionField k L :=
-    ((Module.finBasis E L).mapCoeffs e.symm fun c x => by
-      rw [Algebra.smul_def, Algebra.smul_def]
-      change (e (e.symm c) : L) * x = (c : L) * x
-      rw [e.apply_symm_apply]).finiteDimensional_of_finite
-  exact FunctionField.finiteDimensional_of_adjoin_transcendental hz
+  exact K1_13_6_3_5_3_2.finite_parameter h hz
 theorem finiteSupport_tuplePole (h : PrincipalDivisors k L) (r : σ → L) :
     (fun v : CurvePlace k L => tuplePole v.value r).HasFiniteSupport := by
   have hf : (⋃ j : σ, Function.support (fun v : CurvePlace k L =>
@@ -1869,12 +1869,8 @@ theorem exists_linearValue_preserving [IsAlgClosed k] (h : PrincipalDivisors k L
     have hm : (Pi.single j (1 : k)) ∈ cancellation v.val r := by rw [ht]; trivial
     change v.val.value (linearValue (Pi.single j (1 : k)) r) < maxValue v.val r at hm
     simp [hj, linearValue] at hm
-  have hcover : (⋃ v : s, (cancellation v.val r : Set (σ → k))) ≠ Set.univ := by
-    intro he
-    obtain ⟨v, hv⟩ := Subspace.exists_eq_top_of_iUnion_eq_univ he
-    exact hproper v hv
-  obtain ⟨a, ha⟩ := Set.nonempty_compl.2 hcover
-  simp only [Set.mem_compl_iff, Set.mem_iUnion, not_exists] at ha
+  obtain ⟨a, havoids⟩ := avoid_finite_subspaces68 (fun v : s => cancellation v.val r) hproper Finset.univ
+  have ha (v : s) : a ∉ cancellation v.val r := havoids v (Finset.mem_univ _)
   refine ⟨a, ?_, ?_⟩
   · intro v
     by_cases hv : v ∈ s

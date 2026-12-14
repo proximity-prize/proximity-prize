@@ -1,6 +1,5 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.R6960QuadraticProjection
-import Mathlib.RingTheory.AdjoinRoot
-import ArkLib.Data.Polynomial.FractionFieldResultant
 
 set_option Elab.async false
 

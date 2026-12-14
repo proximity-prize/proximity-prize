@@ -443,4 +443,19 @@ abbrev bankR_190000_264290_58520 (u : ℕ) : P1_7.Bank := ⟨⟨190000, 264290, 
 theorem bankR_190000_264290_58520_ok (u : ℕ) : P3_7_1.BankOK (bankR_190000_264290_58520 u) :=
   bank_ok_fast 190000 264290 58520 u 209131147834850017280 136033913110988926157 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 
+abbrev bankR_787_1093_240 (u : ℕ) : P1_7.Bank := ⟨⟨787, 1093, 240, u⟩, 14838817882112, 39836793979⟩
+theorem bankR_787_1093_240_ok (u : ℕ) : P3_7_1.BankOK (bankR_787_1093_240 u) := bank_ok_fast 787 1093 240 u 14838817882112 39836793979 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+
+abbrev bankR_2719_3778_835 (u : ℕ) : P1_7.Bank := ⟨⟨2719, 3778, 835, u⟩, 612575839518720, 5684545152884⟩
+theorem bankR_2719_3778_835_ok (u : ℕ) : P3_7_1.BankOK (bankR_2719_3778_835 u) := bank_ok_fast 2719 3778 835 u 612575839518720 5684545152884 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+
+abbrev bankR_2134_2965_661 (u : ℕ) : P1_7.Bank := ⟨⟨2134, 2965, 661, u⟩, 298228810252288, 2172328489006⟩
+theorem bankR_2134_2965_661_ok (u : ℕ) : P3_7_1.BankOK (bankR_2134_2965_661 u) := bank_ok_fast 2134 2965 661 u 298228810252288 2172328489006 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+
+abbrev bankR_913_1269_278 (u : ℕ) : P1_7.Bank := ⟨⟨913, 1269, 278, u⟩, 23122024857600, 72178423604⟩
+theorem bankR_913_1269_278_ok (u : ℕ) : P3_7_1.BankOK (bankR_913_1269_278 u) := bank_ok_fast 913 1269 278 u 23122024857600 72178423604 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+
+abbrev bankR_2727_3791_824 (u : ℕ) : P1_7.Bank := ⟨⟨2727, 3791, 824, u⟩, 610433105920000, 5688718041093⟩
+theorem bankR_2727_3791_824_ok (u : ℕ) : P3_7_1.BankOK (bankR_2727_3791_824 u) := bank_ok_fast 2727 3791 824 u 610433105920000 5688718041093 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+
 end Koala6978.Band78A1.Banks

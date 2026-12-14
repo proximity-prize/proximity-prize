@@ -1,5 +1,4 @@
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.Tactic.Ring
+import ProximityPrize.Benchmark.TargetLower
 
 /-!
 For two commuting contractions on a decreasing filtration, the dimensions
@@ -13,18 +12,18 @@ variable {K E : Type*} [Field K] [AddCommGroup E] [Module K E]
 open Module
 
 /-- A map that detects the lower piece induces an injection of subquotients. -/
-theorem step_le (f : E →ₗ[K] E) (U X T Y : Submodule K E)
-    [FiniteDimensional K X] [FiniteDimensional K Y]
-    (hUX : U ≤ X) (hTY : T ≤ Y)
-    (hxy : ∀ x ∈ X, f x ∈ Y) (hu : ∀ x ∈ X, f x ∈ T → x ∈ U) :
-    finrank K X - finrank K U ≤ finrank K Y - finrank K T := by
-  let g : X →ₗ[K] E ⧸ T := (T.mkQ.comp f).domRestrict X
-  let p : Y →ₗ[K] E ⧸ T := T.mkQ.domRestrict Y
+theorem step_le (f : E →ₗ[K] E) (U upperX T upperY : Submodule K E)
+    [FiniteDimensional K upperX] [FiniteDimensional K upperY]
+    (hUX : U ≤ upperX) (hTY : T ≤ upperY)
+    (hxy : ∀ x ∈ upperX, f x ∈ upperY) (hu : ∀ x ∈ upperX, f x ∈ T → x ∈ U) :
+    finrank K upperX - finrank K U ≤ finrank K upperY - finrank K T := by
+  let g : upperX →ₗ[K] E ⧸ T := (T.mkQ.comp f).domRestrict upperX
+  let p : upperY →ₗ[K] E ⧸ T := T.mkQ.domRestrict upperY
   have hr : LinearMap.range g ≤ LinearMap.range p := by
     rintro _ ⟨x, rfl⟩
     exact ⟨⟨f x, hxy x x.property⟩, rfl⟩
   let i : LinearMap.ker g →ₗ[K] U :=
-    (X.subtype.comp (LinearMap.ker g).subtype).codRestrict U (by
+    (upperX.subtype.comp (LinearMap.ker g).subtype).codRestrict U (by
       intro x
       apply hu x.val x.val.property
       exact (Submodule.Quotient.mk_eq_zero T).mp x.property)

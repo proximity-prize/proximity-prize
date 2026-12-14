@@ -1,3 +1,4 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.ScalarSource6978
 import ProximityPrize.SubmissionLower.KListCore6978
 

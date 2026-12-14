@@ -1,7 +1,4 @@
-import Mathlib.Algebra.MvPolynomial.Degrees
-import Mathlib.RingTheory.Derivation.Basic
-import Mathlib.Algebra.Polynomial.Taylor
-import Mathlib.Tactic
+import ProximityPrize.Benchmark.TargetLower
 
 set_option Elab.async false
 
@@ -52,12 +49,12 @@ theorem degree_bounds {σ k : Type*} [Field k] (δ : MvPolynomial σ k → MvPol
   induction n with
   | zero => simp [pair]
   | succ n ih =>
-    have step (X Y : MvPolynomial σ k) (hx : X.totalDegree ≤ n*u)
-        (hy : Y.totalDegree ≤ n*u) (T : MvPolynomial σ k) (ht : T.totalDegree ≤ u) :
-        (A*δ X - n*δ A*X + T*Y).totalDegree ≤ (n+1)*u := by
+    have step (stepX stepY : MvPolynomial σ k) (hx : stepX.totalDegree ≤ n*u)
+        (hy : stepY.totalDegree ≤ n*u) (T : MvPolynomial σ k) (ht : T.totalDegree ≤ u) :
+        (A*δ stepX - n*δ A*stepX + T*stepY).totalDegree ≤ (n+1)*u := by
       apply (totalDegree_add _ _).trans; apply max_le
       · apply (totalDegree_sub _ _).trans; apply max_le
-        · apply (totalDegree_mul _ _).trans;rw [Nat.succ_mul];have := keeps X;omega
+        · apply (totalDegree_mul _ _).trans;rw [Nat.succ_mul];have := keeps stepX;omega
         · apply (totalDegree_mul _ _).trans
           have hnum : ((n : MvPolynomial σ k) * δ A).totalDegree ≤ u := by
             apply (totalDegree_mul _ _).trans

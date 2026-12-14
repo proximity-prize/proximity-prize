@@ -1,7 +1,6 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.R6966ProofPadeNativeQuotient
-import Mathlib.RingTheory.Localization.Away.Basic
 import ProximityPrize.SubmissionLower.R6966ProofFixedNodeRows
-import Mathlib.Algebra.MvPolynomial.Equiv
 
 section ZMerged_R6966ProofGlobalPrimitive
 set_option Elab.async false

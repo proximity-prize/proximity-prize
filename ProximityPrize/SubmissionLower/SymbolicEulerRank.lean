@@ -1,11 +1,4 @@
-import Mathlib.Algebra.Polynomial.Div
-import Mathlib.Algebra.Polynomial.HasseDeriv
-import Mathlib.Algebra.Polynomial.Taylor
-import Mathlib.Algebra.MvPolynomial.CommRing
-import Mathlib.LinearAlgebra.Dimension.DivisionRing
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.Data.Nat.Choose.Sum
-import Mathlib.Tactic
+import ProximityPrize.Benchmark.TargetLower
 
 /-!
 # General Order-`D` Symbolic Euler-Block Rank Bound (`SymbolicEulerRank.lean`)

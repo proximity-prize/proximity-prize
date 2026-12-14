@@ -1,3 +1,4 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.Band78A1_DegreeIntro
 import ProximityPrize.SubmissionLower.Band78A1_RootCut
 

@@ -1,18 +1,6 @@
-import Mathlib.LinearAlgebra.FreeModule.Finite.Quotient
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.LinearAlgebra.Matrix.Nondegenerate
-import Mathlib.RingTheory.AdjoinRoot
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.Quotient.Basic
-import Mathlib.Algebra.Polynomial.Laurent
-import Mathlib.Algebra.MonoidAlgebra.Module
-import Mathlib.Data.Int.Interval
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-import Mathlib.Algebra.Polynomial.FieldDivision
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.RingTheory.Localization.Integral
-import Mathlib.RingTheory.Localization.Module
+import ProximityPrize.SubmissionLower.Sum78
+import ProximityPrize.SubmissionLower.SubPi68
+import ProximityPrize.Benchmark.TargetLower
 
 section ZMerged_R6960LineEulerPolynomial
 set_option Elab.async false

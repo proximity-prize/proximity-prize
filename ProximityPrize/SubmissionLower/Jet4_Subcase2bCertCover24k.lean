@@ -49,7 +49,7 @@ theorem branch1_kill_535 : checkBranch1Kill24kV4 wSubTree24k 535 = true := by de
 def isPersPR714Shape (b j t : ℕ) : Bool :=
   (1 ≤ t && t ≤ 3 && 3 * t ≤ j && j ≤ 10) &&
   let maxB := match j with
-    | 3 => 38 | 4 => 35 | 5 => 32 | 6 => 29 | 7 => 25 | 8 => 21 | 9 => 15 | 10 => 7 | _ => 0
+    | 3 => 38 | 4 => 35 | 5 => 32 | 6 => 30 | 7 => 27 | 8 => 23 | 9 => 18 | 10 => 10 | _ => 0
   b ≤ maxB
 
 def allTileBoxesList : List (ℕ × ℕ × ℕ × ℕ × ℕ × ℕ) :=

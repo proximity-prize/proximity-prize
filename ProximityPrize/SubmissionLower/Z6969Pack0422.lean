@@ -1,3 +1,4 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.R6960RetainedCompressionPureNodes
 import ProximityPrize.SubmissionLower.R6966ProofFarChart
 import ProximityPrize.SubmissionLower.R6960RetainedSurfaceClass
@@ -121,7 +122,7 @@ theorem relation_space_gt {F : Type*} [Field F] {α : Type*} [Finite α]
     simp [HeightCompression.Coeffs,Module.finrank_pi_fintype,(degreeLTEquiv F _).finrank_eq]
   rw [dim]
   omega
-def TameBand (e d : ℕ) : Prop := (e < 48 ∧ d ≤ 164670) ∨ (e < 64 ∧ d ≤ 133824)
+def TameBand (e d : ℕ) : Prop := (e < 48 ∧ d ≤ 164670) ∨ (e < 64 ∧ d ≤ 133870)
 theorem TameBand.lt_64 {e d : ℕ} (h : TameBand e d) : e < 64 := by unfold TameBand at h; omega
 theorem TameBand.lt_p {e d : ℕ} (h : TameBand e d) : e < K1.p := h.lt_64.trans (by decide)
 theorem TameBand.mono_left {e n d : ℕ} (h : e ≤ n) (hn : TameBand n d) : TameBand e d := by
@@ -134,7 +135,7 @@ theorem tame_resultant_bound {e d : ℕ} (he : 2 ≤ e) (ht : TameBand e d) :
       2 * ((2*i.val - 1) * heightCap i.val 164670 - 164670 * i.val^2) + 2 * (i.val - 1) < K1.p := by
     decide +kernel
   have h64 : ∀ i : Fin 64, 2 ≤ i.val →
-      2 * ((2*i.val - 1) * heightCap i.val 133824 - 133824 * i.val^2) + 2 * (i.val - 1) < K1.p := by
+      2 * ((2*i.val - 1) * heightCap i.val 133870 - 133870 * i.val^2) + 2 * (i.val - 1) < K1.p := by
     decide +kernel
   have hfactor (e' d' : ℕ) :
       (2*e' - 1) * heightCap e' d' - d' * e'^2 = ((2*e' - 1) * ((3*e' + 1) / 2) - e'^2) * d' := by
@@ -154,7 +155,7 @@ theorem tame_resultant_bound {e d : ℕ} (he : 2 ≤ e) (ht : TameBand e d) :
 theorem tame_vertical_bound {e d : ℕ} (ht : TameBand e d) :
     2 * ((e - 1) * heightCap e d) < K1.p := by
   have h48 : ∀ i : Fin 48, 2 * ((i.val - 1) * heightCap i.val 164670) < K1.p := by decide +kernel
-  have h64 : ∀ i : Fin 64, 2 * ((i.val - 1) * heightCap i.val 133824) < K1.p := by decide +kernel
+  have h64 : ∀ i : Fin 64, 2 * ((i.val - 1) * heightCap i.val 133870) < K1.p := by decide +kernel
   rcases ht with ⟨hl, hd⟩ | ⟨hl, hd⟩
   · have h := h48 ⟨e, hl⟩
     dsimp only at h
@@ -955,7 +956,7 @@ theorem descend_near6969 (degD : ℕ) (f : Curve (Polynomial L)) (ir : Irreducib
     simpa only [frame,Bool.false_eq_true,ite_false,one_pow,one_mul,map_one] using h (false,false)
   have infinity_high : IsIntegral (Infinity Scalar) (Xval^(a*p)*(u (true,false)^p-c)) := by
     apply integral_of_inclusion (true,false)
-      (ValuationSubring.algebraMap_injective _ ChartField) infinity_inclusion
+      (fun _ _ h => Subtype.ext h) infinity_inclusion
     simpa only [frame,ite_true,Bool.false_eq_true,ite_false,one_pow,mul_one,map_pow] using h (true,false)
   have inv_coord : IsIntegral (Infinity Scalar) (Xval⁻¹) := by
     let t := MonicChart.inftyRingEval Scalar (Polynomial.X (R:=Scalar))

@@ -1,17 +1,7 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.Final50Price
-import Mathlib.FieldTheory.KummerPolynomial
-import Mathlib.Algebra.Polynomial.Lifts
-import Mathlib.Algebra.Polynomial.Expand
 import ProximityPrize.SubmissionLower.R6960QuadraticProjection
-import Mathlib.FieldTheory.Perfect
-import Mathlib.RingTheory.Localization.NumDen
-import Mathlib.Algebra.TrivSqZeroExt.Basic
-import Mathlib.RingTheory.Etale.Field
 import ProximityPrize.SubmissionLower.R6960MonicChartActual
-import Mathlib.RingTheory.Localization.Integral
-import Mathlib.Data.Finsupp.Basic
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Data.Finset.Union
 import ProximityPrize.SubmissionLower.R6960RetainedCompressionDiscriminant
 
 section ZMerged_R6960MonicChartFrobenius
@@ -555,7 +545,7 @@ theorem infinity_derivation [DecidableEq ChartField] (D : Derivation ℤ ChartFi
       rcases on_X with eq|eq
       · exact ⟨-(g (Polynomial.X : (Polynomial Scalar)))^2,by rw [map_neg,map_pow,Xmap,eq,mul_one]⟩
       · exact ⟨0,by rw [eq,mul_zero,map_zero]⟩
-  apply derivation_restrict j (ValuationSubring.algebraMap_injective _ ChartField) D
+  apply derivation_restrict j (fun _ _ h => Subtype.ext h) D
   intro v
   obtain ⟨p,q,qnz,eq⟩ := infinity_ratio v
   change j v=j (g p)/j (g q) at eq

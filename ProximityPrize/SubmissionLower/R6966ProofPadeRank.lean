@@ -1,10 +1,22 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.R6966ProofTerminalProjection
-import Mathlib.Algebra.Polynomial.Taylor
 import ProximityPrize.SubmissionLower.R6966ProofPadeCoverage
-import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
-import Mathlib.Algebra.MvPolynomial.Equiv
-import Mathlib.RingTheory.Polynomial.Resultant.Basic
-import Mathlib.Tactic
+
+/-
+Copyright (c) 2025 Bolton Bailey. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Antoine Chambert-Loir, Bolton Bailey
+-/
+-- Adapted from Mathlib/Algebra/MvPolynomial/NoZeroDivisors.lean.
+namespace MvPolynomial
+variable {σ R : Type*} [CommSemiring R] [NoZeroDivisors R]
+theorem totalDegree_mul_of_isDomain {f g : MvPolynomial σ R}
+    (hf : f ≠ 0) (hg : g ≠ 0) :
+    totalDegree (f * g) = totalDegree f + totalDegree g := by
+  cases exists_wellFoundedGT σ
+  simp [← degree_degLexDegree, MonomialOrder.degree_mul hf hg]
+
+end MvPolynomial
 
 section ZMerged_R6966ProofPadeJetOrder
 set_option Elab.async false
@@ -18,11 +30,11 @@ variable {R : Type*} [CommRing R]
 /-- Powers of the ideal (p,V) have explicit divisibility conditions on
 every slope coefficient, including those above the requested precision. -/
 theorem origin_order (p:R) (Q:R[X]) (k:ℕ) :
-    Q ∈ (Ideal.span ({C p,X}:Set R[X]))^k ↔ ∀ j,p^(k-j)∣Q.coeff j := by
+    Q ∈ (Ideal.span ({C p,Polynomial.X}:Set R[X]))^k ↔ ∀ j,p^(k-j)∣Q.coeff j := by
   classical
   let I : Ideal R[X] := Ideal.span {C p}
-  let J : Ideal R[X] := Ideal.span {X}
-  have span : Ideal.span ({C p,X}:Set R[X])=I⊔J := by
+  let J : Ideal R[X] := Ideal.span {Polynomial.X}
+  have span : Ideal.span ({C p,Polynomial.X}:Set R[X])=I⊔J := by
     rw [←Ideal.span_union,Set.singleton_union]
   constructor
   · intro contact j
@@ -41,20 +53,20 @@ theorem origin_order (p:R) (Q:R[X]) (k:ℕ) :
     rw [span] at contact
     obtain ⟨a,ha,b,hb,ab⟩:= Submodule.mem_sup.mp (q contact)
     obtain ⟨u,hu⟩ : C (p^(k-j))∣a := Ideal.mem_span_singleton.mp (by simpa [I,Ideal.span_singleton_pow] using ha)
-    obtain ⟨v,hv⟩ : X^(j+1)∣b := Ideal.mem_span_singleton.mp (by simpa [J,Ideal.span_singleton_pow] using hb)
+    obtain ⟨v,hv⟩ : Polynomial.X^(j+1)∣b := Ideal.mem_span_singleton.mp (by simpa [J,Ideal.span_singleton_pow] using hb)
     rw [←ab,hu,hv,coeff_add,coeff_C_mul,coeff_X_pow_mul']
     simp
   · intro coeff
-    let H:=Ideal.span ({C p,X}:Set R[X])
+    let H:=Ideal.span ({C p,Polynomial.X}:Set R[X])
     have pin:C p∈H := Ideal.subset_span (by simp)
-    have xin:(X:R[X])∈H := Ideal.subset_span (by simp)
+    have xin:(Polynomial.X:R[X])∈H := Ideal.subset_span (by simp)
     rw [Q.as_sum_support_C_mul_X_pow]
     apply Ideal.sum_mem
     intro j hj
     obtain ⟨u,hu⟩ := coeff j
     have part:=Ideal.mul_mem_mul (Ideal.pow_mem_pow pin (k-j)) (Ideal.pow_mem_pow xin j)
     rw [←pow_add] at part
-    have paid : C p^(k-j)*X^j∈H^k := Ideal.pow_le_pow_right (by omega) part
+    have paid : C p^(k-j)*Polynomial.X^j∈H^k := Ideal.pow_le_pow_right (by omega) part
     rw [hu,map_mul,C_pow]
     simpa only [mul_assoc,mul_left_comm,mul_comm] using (H^k).mul_mem_left (C u) paid
 
@@ -62,16 +74,16 @@ variable {K : Type*} [Field K]
 
 private theorem translate_ideal (y v:K) :
     (TerminalProjection.fibrePoint y v).map (taylorEquiv (C v)).toRingEquiv =
-      Ideal.span ({C (X-C y),X}:Set K[X][X]) := by
+      Ideal.span ({C (Polynomial.X-C y),Polynomial.X}:Set K[X][X]) := by
   rw [TerminalProjection.fibrePoint,Ideal.map_span]
   congr 1
   have hc (p:K[X]) : (taylorEquiv (C v)) (C p)=C p := taylor_C _ _
-  have hx : (taylorEquiv (C v)) X = X+C (C v) := taylor_X _
+  have hx : (taylorEquiv (C v)) Polynomial.X = Polynomial.X+C (C v) := taylor_X _
   simp [Set.image_insert_eq,Set.image_singleton,hc,hx]
 
 theorem point_order_iff (Q:K[X][X]) (y v:K) (k:ℕ) :
     Q∈(TerminalProjection.fibrePoint y v)^k ↔
-      ∀ j,(X-C y)^(k-j)∣(taylor (C v) Q).coeff j := by
+      ∀ j,(Polynomial.X-C y)^(k-j)∣(taylor (C v) Q).coeff j := by
   rw [←origin_order]
   have eq := Ideal.map_pow (taylorEquiv (C v)).toRingEquiv (TerminalProjection.fibrePoint y v) k
   rw [translate_ideal] at eq
@@ -82,10 +94,10 @@ theorem point_order_iff (Q:K[X][X]) (y v:K) (k:ℕ) :
 the graph removes at most one order of contact. -/
 theorem strip (A B : K[X]) (R:K[X][X]) (y v:K) (k:ℕ) (reg:A.eval y≠0)
     (onG:A.eval y*v=B.eval y)
-    (order:(C A*X-C B)*R∈(TerminalProjection.fibrePoint y v)^(k+1)) :
+    (order:(C A*Polynomial.X-C B)*R∈(TerminalProjection.fibrePoint y v)^(k+1)) :
     R∈(TerminalProjection.fibrePoint y v)^k := by
   classical
-  let p : K[X]:=X-C y
+  let p : K[X]:=Polynomial.X-C y
   let D := A*C v-B
   have divD:p∣D := by apply dvd_iff_isRoot.mpr;simp [D,IsRoot,onG]
   have co:IsCoprime A p := by
@@ -94,7 +106,7 @@ theorem strip (A B : K[X]) (R:K[X][X]) (y v:K) (k:ℕ) (reg:A.eval y≠0)
     have inv:C (A.eval y)⁻¹*C (A.eval y)=(1:K[X]) := by rw [←C_mul,inv_mul_cancel₀ reg,C_1]
     linear_combination C (A.eval y)⁻¹*hq+inv
   let S:=taylor (C v) R
-  have shifted : taylor (C v) ((C A*X-C B)*R) = C A*(X*S)+C D*S := by
+  have shifted : taylor (C v) ((C A*Polynomial.X-C B)*R) = C A*(Polynomial.X*S)+C D*S := by
     simp only [taylor_mul,map_sub,taylor_C,taylor_X,S,D,map_mul]
     ring
   have known := (point_order_iff _ y v (k+1)).mp order
@@ -119,10 +131,10 @@ theorem strip (A B : K[X]) (R:K[X][X]) (y v:K) (k:ℕ) (reg:A.eval y≠0)
 /-- At a point off the graph its constant Taylor coefficient is a unit
 modulo the ordinate factor. Division preserves the entire order. -/
 theorem strip_off (A B:K[X]) (R:K[X][X]) (y v:K) (k:ℕ) (miss:A.eval y*v≠B.eval y)
-    (order:(C A*X-C B)*R∈(TerminalProjection.fibrePoint y v)^k) :
+    (order:(C A*Polynomial.X-C B)*R∈(TerminalProjection.fibrePoint y v)^k) :
     R∈(TerminalProjection.fibrePoint y v)^k := by
   classical
-  let p:K[X]:=X-C y
+  let p:K[X]:=Polynomial.X-C y
   let D:=A*C v-B
   have nz:D.eval y≠0:=by simpa only [D,eval_sub,eval_mul,eval_C,sub_ne_zero] using miss
   have co:IsCoprime D p := by
@@ -131,7 +143,7 @@ theorem strip_off (A B:K[X]) (R:K[X][X]) (y v:K) (k:ℕ) (miss:A.eval y*v≠B.ev
     have inv:C (D.eval y)⁻¹*C (D.eval y)=(1:K[X]) := by rw [←C_mul,inv_mul_cancel₀ nz,C_1]
     linear_combination C (D.eval y)⁻¹*hq+inv
   let S:=taylor (C v) R
-  have shifted : taylor (C v) ((C A*X-C B)*R)=C A*(X*S)+C D*S := by
+  have shifted : taylor (C v) ((C A*Polynomial.X-C B)*R)=C A*(Polynomial.X*S)+C D*S := by
     simp only [taylor_mul,map_sub,taylor_C,taylor_X,S,D,map_mul]
     ring
   have known:=(point_order_iff _ y v k).mp order
@@ -202,7 +214,7 @@ theorem totalJet_le (P:K[X][X]) (b:ℕ) :
     apply (add d).le.trans
     exact bound _ _ (coeff_vars P d ▸ MvPolynomial.mem_support_iff.mp hd)
 
-def Row.polynomial (G:Row K) : K[X][X] := C G.a*X-C G.b
+def Row.polynomial (G:Row K) : K[X][X] := C G.a*Polynomial.X-C G.b
 
 theorem Row.slope_degree {G:Row K} (p:G.primitive) : G.polynomial.natDegree=1 := by
   unfold Row.polynomial
@@ -250,8 +262,8 @@ theorem Row.total_polynomial {G:Row K} (p:G.primitive) : totalJet G.polynomial=G
       apply (by simpa using h : ((G.polynomial.coeff 0).coeff G.b.natDegree≠0) → G.b.natDegree≤_)
       simp [Row.polynomial,leadingCoeff_ne_zero.mpr zero]
 
-private theorem roots_degree (ys:Finset K) : (∏ y∈ys,(X-C y : K[X])).natDegree=ys.card := by
-  rw [natDegree_prod ys (fun y=>X-C y) (fun y _=>X_sub_C_ne_zero y)]
+private theorem roots_degree (ys:Finset K) : (∏ y∈ys,(Polynomial.X-C y : K[X])).natDegree=ys.card := by
+  rw [natDegree_prod ys (fun y=>Polynomial.X-C y) (fun y _=>X_sub_C_ne_zero y)]
   simp
 
 /-- A nonmultiplicative row has enough room for every vanishing order on
@@ -620,7 +632,7 @@ private theorem restricted_range {G:Row K} (gp:G.primitive) (ys:Finset K) (v:K�
     finrank K ((restriction G.a G.b (min b j)).domRestrict V).range ≤ imageAllowance b j G.graphDegree ys.card k := by
   classical
   let p:V→ₗ[K] K[X]:=(restriction G.a G.b (min b j)).comp V.subtype
-  let d:K[X]:=(∏ y∈ys,(X-C y))^k
+  let d:K[X]:=(∏ y∈ys,(Polynomial.X-C y))^k
   have nz:d≠0:=pow_ne_zero _ (prod_ne_zero_iff.mpr (fun y _=>X_sub_C_ne_zero y))
   have dn:d.natDegree=ys.card*k := by
     dsimp [d];rw [natDegree_pow,natDegree_prod _ _ (fun y _=>X_sub_C_ne_zero y)]

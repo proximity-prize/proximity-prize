@@ -37,11 +37,11 @@ private theorem root_at_node {P : Ordinate} {z : L} {S : (Polynomial K)}
     (p:=specialize P z) (x:=liftPoly S)
   rw [commute,coe_evalRingHom,value] at eq
   exact eq.trans (h.trans eval_zero)
-theorem pure_node_price_6978 {w s T} (W : Word 179643 165000 w s T)
+theorem pure_node_price_6978 {w s T} (W : Word 179613 165060 w s T)
     (z : K → L) (inj : Set.InjOn z (T:Set K)) (P : Ordinate) (irr : Irreducible P)
     (pos : 0<P.natDegree) (pure : PureNodes w P)
     (marks : ∀ γ∈T, MarkedFiber P (z γ) (liftPoly (s γ))) :
-    T.card≤18*(zView P).natDegree+1 := by
+    T.card≤19*(zView P).natDegree+1 := by
   classical
   apply CurvatureVotes.minority_count W (by decide) (Or.inl (by decide))
   intro i

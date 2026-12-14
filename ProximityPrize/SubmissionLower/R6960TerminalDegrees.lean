@@ -1,4 +1,4 @@
-import Mathlib.Data.Nat.Basic
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.HighCore82258Source
 import ProximityPrize.SubmissionLower.UpperBranch6
 import ProximityPrize.SubmissionLower.R6960RescueGeometryBills

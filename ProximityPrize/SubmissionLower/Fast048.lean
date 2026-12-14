@@ -1,28 +1,16 @@
-import ArkLib.Data.CodingTheory.ReedSolomon.MutualCorrelatedAgreement.Johnson.Agreement
-import ArkLib.Data.Finset.PairwiseIntersection
-import Mathlib.Algebra.AffineMonoid.Basic
-import Mathlib.Algebra.Order.Monoid.Prod
-import Mathlib.Algebra.Polynomial.Basis
-import Mathlib.Algebra.Ring.IsFormallyReal
-import Mathlib.Analysis.BoxIntegral.UnitPartition
-import Mathlib.Analysis.Convex.Intrinsic
-import Mathlib.Analysis.Convex.Measure
-import Mathlib.Analysis.Convex.Visible
-import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.Combinatorics.Nullstellensatz
-import Mathlib.Combinatorics.Pigeonhole
-import Mathlib.Data.Finsupp.Interval
-import Mathlib.Data.Set.Card.Arithmetic
-import Mathlib.Data.Sym.NatCard
-import Mathlib.LinearAlgebra.TensorProduct.Free
-import Mathlib.RingTheory.Finiteness.Descent
-import Mathlib.RingTheory.Flat.Equalizer
-import Mathlib.RingTheory.Ideal.IsPrincipalPowQuotient
-import Mathlib.RingTheory.KrullDimension.LocalRing
-import Mathlib.RingTheory.RingHom.Unramified
-import Mathlib.RingTheory.Spectrum.Prime.Homeomorph
-import Mathlib.Topology.Algebra.MvPolynomial
+import ProximityPrize.SubmissionLower.EtaleField68
+import ProximityPrize.SubmissionLower.EtaleDiff68
+import ProximityPrize.SubmissionLower.UnramSep68
+import ProximityPrize.SubmissionLower.UnramFin68
+import ProximityPrize.SubmissionLower.JetMap68
+import ProximityPrize.SubmissionLower.CoeffBack68
+import ProximityPrize.SubmissionLower.SepGen68
+import ProximityPrize.SubmissionLower.Dual68
+import ProximityPrize.SubmissionLower.BaseLength68
+import ProximityPrize.SubmissionLower.NullPrime68
+import ProximityPrize.SubmissionLower.PrimeFactorial68
+import ProximityPrize.SubmissionLower.Interval68
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.Pack_K1_14_3_2_7Proof
 set_option Elab.async false
 set_option autoImplicit true
@@ -4023,7 +4011,8 @@ theorem model_saturate (A : Supports) (k : ℕ) (b : (j : Fin 4) → ↥(A j))
     congr 1
     apply Set.image_congr
     intro i _
-    simp [hincl, modelEquation, z]
+    set_option synthInstance.maxHeartbeats 150000 in
+      simp [hincl, modelEquation, z]
   have hmem := Ideal.mem_map_of_mem incl hu
   rw [hJ] at hmem
   change E (incl (C a ^ n * u)) = 0 at hmem
@@ -4494,7 +4483,8 @@ private theorem differential_finrank {k K : Type} [Field k] [Field K] [Algebra k
   have : Algebra.FormallyEtale P E := Algebra.FormallyEtale.of_isLocalization
     (nonZeroDivisors P)
   have : Algebra.IsSeparable E K := hsep
-  have : Algebra.FormallyEtale E K := Algebra.FormallyEtale.of_isSeparable E K
+  have : EssFiniteType E K := EssFiniteType.of_comp k E K
+  have : Algebra.FormallyEtale E K := Algebra.FormallyEtale.of_isSeparable_aux E K
   have : Algebra.FormallyEtale P K := Algebra.FormallyEtale.comp P E K
   let b := ((mvPolynomialBasis k s).baseChange K).map
     (tensorKaehlerEquivOfFormallyEtale k P K)
@@ -4503,7 +4493,7 @@ private theorem separates_over_intermediate {k E K : Type} [Field k] [Field E] [
     [Algebra k E] [Algebra k K] [Algebra E K] [IsScalarTower k E K] [EssFiniteType E K]
     (z : E) (hd : Module.finrank K Ω[K⁄k] = 1)
     (hu : D k K (algebraMap E K z) ≠ 0) : Algebra.IsSeparable E K := by
-  apply (Algebra.FormallyUnramified.iff_isSeparable (K := E) K).mp
+  suffices h : Algebra.FormallyUnramified E K from Algebra.FormallyUnramified.isSeparable E K
   constructor
   let m := KaehlerDifferential.map k E K K
   have hm : m (D k K (algebraMap E K z)) = 0 := by

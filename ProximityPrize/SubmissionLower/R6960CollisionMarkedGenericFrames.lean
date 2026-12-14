@@ -1,6 +1,6 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.R6960CollisionTameBranchFrame
 import ProximityPrize.SubmissionLower.R6960CollisionTameLineDegree
-import Mathlib.RingTheory.Localization.Algebra
 import ProximityPrize.SubmissionLower.R6960CollisionMarkedPlaneOverlap
 
 set_option Elab.async false

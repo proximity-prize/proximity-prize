@@ -1,12 +1,7 @@
+import ProximityPrize.SubmissionLower.AgreementMem68
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.PortFoundation
-import Mathlib.Algebra.MvPolynomial.Coeff
 import ProximityPrize.SubmissionLower.Fast029
-import Mathlib.Algebra.TrivSqZeroExt.Ideal
-import Mathlib.LinearAlgebra.FreeModule.Norm
-import Mathlib.NumberTheory.RatFunc.Ostrowski
-import Mathlib.RingTheory.Artinian.Algebra
-import Mathlib.RingTheory.DedekindDomain.Factorization
-import Mathlib.RingTheory.Localization.NormTrace
 set_option Elab.async false
 
 -- merged module Fast042

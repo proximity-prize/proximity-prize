@@ -1,6 +1,4 @@
-import Mathlib.Algebra.Polynomial.HasseDeriv
-import Mathlib.Algebra.MvPolynomial.Eval
-import Mathlib.Tactic
+import ProximityPrize.Benchmark.TargetLower
 set_option Elab.async false
 
 open scoped BigOperators Polynomial
@@ -57,7 +55,7 @@ private theorem signedChoose_eq {D i k : ℕ} (h : k ≤ D) :
 /-- Euler-adjusted Hasse jet, using physical degree cap `D`. -/
 noncomputable def euler (D i : ℕ) (f : (Polynomial R)) : (Polynomial R) :=
   ∑ r ∈ Finset.range (i+1),
-    C ((-1 : R) ^ r * (D-r).choose (i-r)) * (X^r * hasseDeriv r f)
+    C ((-1 : R) ^ r * (D-r).choose (i-r)) * (Polynomial.X^r * hasseDeriv r f)
 
 
 theorem coeff_euler {D i k : ℕ} (f : (Polynomial R)) (hk : k ≤ D) :

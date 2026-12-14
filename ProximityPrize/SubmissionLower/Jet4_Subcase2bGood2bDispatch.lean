@@ -270,7 +270,7 @@ theorem g230_bvp_good2b_bound_76 {w : I → K} {Γ Γ_F : Finset K} {s : K → P
   let c0 : BJHCap := (bf, jf, 0)
   let c2 : BJHCap := (max bf (jf + 1), jf + 1, 1)
   let c3p : BJHCap := (max (bf - 1) 4, max (jf - 2) 4, 0)
-  let c4b : BJHCap := bjhLiftedCap ⟨pb, j1, t1⟩ 133437
+  let c4b : BJHCap := bjhLiftedCap ⟨pb, j1, t1⟩ 133442
   let p_f : Shape := ⟨pb, j1, t1⟩
   have hp_f : K1_13_7_1.Chamber p_f := ⟨le_max_right _ _, h3t1⟩
   have hF_pf : InBox (shape F) p_f := ⟨hF_box.1.trans (le_max_left _ _), hF_box.2.1, hF_box.2.2⟩
@@ -722,7 +722,7 @@ theorem g230_enx_good2b_bound_76 {w : I → K} {Γ Γ_F : Finset K} {s : K → P
   let c2 : BJHCap := (max bf (jf + 1), jf + 1, 1)
   let c3p : BJHCap := (max (bf - 1) 4, max (jf - 2) 4, 0)
   let c4E : BJHCap := bjhLiftedCap ⟨pb, j1, t1⟩ 133669
-  let c4b : BJHCap := bjhLiftedCap ⟨pb, j1, t1⟩ 133437
+  let c4b : BJHCap := bjhLiftedCap ⟨pb, j1, t1⟩ 133442
   let p_f : Shape := ⟨pb, j1, t1⟩
   have hp_f : K1_13_7_1.Chamber p_f := ⟨le_max_right _ _, h3t1⟩
   have hF_pf : InBox (shape F) p_f := ⟨hF_box.1.trans (le_max_left _ _), hF_box.2.1, hF_box.2.2⟩
@@ -1057,7 +1057,7 @@ theorem g230_dispatch_pr0_good2b {w : I → K} {Γ Γ_F : Finset K} {s : K → P
     ∃ (Γ_keep : Finset K) (S_keep : Finset (Ideal GeoJets)) (Γ₂ : Ideal GeoJets → Finset K),
       Γ_keep ⊆ Γ_F ∧
       S_keep.card ≤ (shape F).b * (shape F).b + (shape F).b * 32160 ∧
-      (Γ_F \ Γ_keep).card ≤ 560000000000 * ((shape F).b + 7 * (shape F).j) ∧
+      (Γ_F \ Γ_keep).card ≤ 675000000000 * ((shape F).b + 7 * (shape F).j) ∧
       (S_keep : Set (Ideal GeoJets)).PairwiseDisjoint Γ₂ ∧
       Γ_keep = S_keep.biUnion Γ₂ ∧
       ∀ W ∈ S_keep, W.IsPrime ∧ W.height = 2 ∧ IsGeoKeptSurface B_24K1 W ∧ toGeneric F ∈ W ∧
@@ -1131,7 +1131,7 @@ theorem g230_dispatch_k200_good2b {w : I → K} {Γ Γ_F : Finset K} {s : K → 
     (B_PR0 B_24K60 B_24K1 : Bank4Data Γ s)
     (hPR_box : B_PR0.box = ⟨4024, 1679, 500⟩) (hPR_sym : B_PR0.symCount = 427286700047)
     (hPR_need : B_PR0.layerNeed = pr714LayerNeed77) (hPR_sh : B_PR0.shift = 0)
-    (h60_box : B_24K60.box = ⟨32160, 13920, 4320⟩) (h60_sh : B_24K60.shift = 60)
+    (h60_box : B_24K60.box = ⟨32160, 13920, 4320⟩) (h60_sh : B_24K60.shift = 34)
     (h1_box : B_24K1.box = ⟨32160, 13920, 4320⟩) (h1_sym : B_24K1.symCount = symCount24000)
     (h1_need : B_24K1.layerNeed = layerNeed24000_6976) (h1_sh : B_24K1.shift = 1)
     (h60_same_U : ∀ r, B_24K1.U r = B_24K60.U r) (h60_same_max : B_24K1.maxOrder = B_24K60.maxOrder)
@@ -1156,7 +1156,7 @@ theorem g230_dispatch_k200_good2b {w : I → K} {Γ Γ_F : Finset K} {s : K → 
     ∃ (Γ_keep : Finset K) (S_keep : Finset (Ideal GeoJets)) (Γ₂ : Ideal GeoJets → Finset K),
       Γ_keep ⊆ Γ_F ∧
       S_keep.card ≤ (shape F).b * (shape F).b + (shape F).b * 32160 ∧
-      (Γ_F \ Γ_keep).card ≤ 1430000000000 * ((shape F).b + 7 * (shape F).j) ∧
+      (Γ_F \ Γ_keep).card ≤ 2850000000000 * ((shape F).b + 7 * (shape F).j) ∧
       (S_keep : Set (Ideal GeoJets)).PairwiseDisjoint Γ₂ ∧
       Γ_keep = S_keep.biUnion Γ₂ ∧
       ∀ W ∈ S_keep, W.IsPrime ∧ W.height = 2 ∧ IsGeoKeptSurface B_24K1 W ∧ toGeneric F ∈ W ∧
@@ -1186,7 +1186,7 @@ theorem g230_dispatch_k200_good2b {w : I → K} {Γ Γ_F : Finset K} {s : K → 
   have hrel₁ := isRelPrime_toGeneric_core hF hprop₁
   obtain ⟨Γ_keep, S_keep, Γ₂, hksub, hSc, hcard, hdisj, hcov, hSspec⟩ :=
     g230_bvp_good2b_bound_76 hm hsub B_24K1 h1_box h1_sh
-      (c1 := (32160, 13920, 0)) (l1 := 61) (deg_cont := 32160) (extraSingCost := 0)
+      (c1 := (32160, 13920, 0)) (l1 := 35) (deg_cont := 32160) (extraSingCost := 0)
       (addQ230Hi := false) (addDim2 := true) (keepSepPred := fun _ => True)
       rfl (by decide) ⟨by decide, by decide⟩ (by decide) (by decide)
       hF hprop₁ hprop₁ hQ₁box.1 hQ₁box.2.1 (fun γ hγ hs => hQ₁ord γ (hsub hγ) hs)
@@ -1232,8 +1232,8 @@ theorem m0_dispatch_R3_good2b {w : I → K} {Γ Γ_F : Finset K} {s : K → Poly
     (hPR_box : B_PR0.box = ⟨4024, 1679, 500⟩) (hPR_sym : B_PR0.symCount = 427286700047)
     (hPR_need : B_PR0.layerNeed = pr714LayerNeed77) (hPR_sh : B_PR0.shift = 0)
     (h30_box : B_8K30.box = ⟨10667, 4667, 1390⟩) (h30_sym : B_8K30.symCount = symCount8000)
-    (h30_need : B_8K30.layerNeed = layerNeed8000) (h30_sh : B_8K30.shift = 30)
-    (h60_box : B_24K60.box = ⟨32160, 13920, 4320⟩) (h60_sh : B_24K60.shift = 60)
+    (h30_need : B_8K30.layerNeed = layerNeed8000) (h30_sh : B_8K30.shift = 25)
+    (h60_box : B_24K60.box = ⟨32160, 13920, 4320⟩) (h60_sh : B_24K60.shift = 34)
     (h1_box : B_24K1.box = ⟨32160, 13920, 4320⟩) (h1_sym : B_24K1.symCount = symCount24000)
     (h1_need : B_24K1.layerNeed = layerNeed24000_6976) (h1_sh : B_24K1.shift = 1)
     (BadPairs_sep : Finset (Row 4 × Row 4))
@@ -1273,7 +1273,7 @@ theorem m0_dispatch_R3_good2b {w : I → K} {Γ Γ_F : Finset K} {s : K → Poly
       Γ_keep ⊆ Γ_F ∧
       S_keep.card ≤ (shape F).b * (shape F).b + (shape F).b * 32160 ∧
       (Γ_F \ Γ_keep).card ≤
-        (if IsKeptFactor B_8K30 (toGen F) then 1470000000000 else 1180000000000) *
+        (if IsKeptFactor B_8K30 (toGen F) then 2800000000000 else 1300000000000) *
           ((shape F).b + 7 * (shape F).j) ∧
       (S_keep : Set (Ideal GeoJets)).PairwiseDisjoint Γ₂ ∧
       Γ_keep = S_keep.biUnion Γ₂ ∧
@@ -1326,12 +1326,12 @@ theorem m0_dispatch_R3_good2b {w : I → K} {Γ Γ_F : Finset K} {s : K → Poly
     let SPR := (intersectionIdeal F (separant F)).minimalPrimesFinset.filter fun W => ¬ IsGeoKeptSurface B_PR0 W
     let Γ_30 := Γ_x.filter fun γ => ∃ W ∈ S30, W ≤ markIdeal (extend (s γ))
     let Γ_PR := Γ_x \ Γ_30
-    have h30_c : Γ_30.card ≤ pureSingCost T.b1 T.j1 T.t1 (max (max T.b1 T.j1) (max (T.j1 + 1) 5), max T.j1 4, 0) (10667, 4667, 0) 31 1 :=
+    have h30_c : Γ_30.card ≤ pureSingCost T.b1 T.j1 T.t1 (max (max T.b1 T.j1) (max (T.j1 + 1) 5), max T.j1 4, 0) (10667, 4667, 0) 26 1 :=
       pure_sing_bound_77 hm ((Finset.filter_subset _ _).trans (hx_sub.trans hsub))
         hF hFb_box ht1 hTj1_lt hTb1_ge hTj1_ge hTok.1.1.2.2.1 hTok.1.1.2.2.2
         (fun γ hγ => hon γ (hx_sub (Finset.filter_subset _ _ hγ)))
         (fun γ hγ => hx_sep γ (Finset.filter_subset _ _ hγ))
-        ⟨by decide, by decide⟩ rfl (l_cut := 31) (multW := 1) (by decide) le_rfl
+        ⟨by decide, by decide⟩ rfl (l_cut := 26) (multW := 1) (by decide) le_rfl
         S30 (Finset.filter_subset _ _)
         (fun γ hγ => (Finset.mem_filter.mp hγ).2)
         (fun W hWin _ => by
@@ -1379,7 +1379,7 @@ theorem m0_dispatch_R3_good2b {w : I → K} {Γ Γ_F : Finset K} {s : K → Poly
     rcases hQ230_sep with hQ230_on | hsep_bp
     · obtain ⟨Γ_keep, S_keep, Γ₂, hksub, hSc, hcard, hdisj, hcov, hSspec⟩ :=
         g230_bvp_good2b_bound_76 hm hsub B_24K1 h1_box h1_sh
-          (c1 := (32160, 13920, 0)) (l1 := 61) (deg_cont := 308) (extraSingCost := m0SepExtra T.b1 T.j1 T.t1)
+          (c1 := (32160, 13920, 0)) (l1 := 35) (deg_cont := 308) (extraSingCost := m0SepExtra T.b1 T.j1 T.t1)
           (addQ230Hi := true) (addDim2 := false) (keepSepPred := fun W => IsGeoKeptSurface B_8K30 W ∧ IsGeoKeptSurface B_PR0 W)
           rfl (by decide) ⟨by decide, by decide⟩ (by decide) (by decide)
           hF hprop₁ hndvd_Q230 hQ₁b hQ₁j (fun γ hγ hs => hQ₁ord γ (hsub hγ) hs)
@@ -1399,7 +1399,7 @@ theorem m0_dispatch_R3_good2b {w : I → K} {Γ Γ_F : Finset K} {s : K → Poly
       exact ⟨Γ_keep, S_keep, Γ₂, hksub, hSc, hcard.trans (hTok.2.trans (Nat.mul_le_mul_left _ (by omega))), hdisj, hcov, hSspec⟩
     · obtain ⟨Γ_keep, S_keep, Γ₂, hksub, hSc, hcard, hdisj, hcov, hSspec⟩ :=
         g230_bvp_good2b_bound_76 hm hsub B_24K1 h1_box h1_sh
-          (c1 := (32160, 13920, 0)) (l1 := 61) (deg_cont := 308) (extraSingCost := 0)
+          (c1 := (32160, 13920, 0)) (l1 := 35) (deg_cont := 308) (extraSingCost := 0)
           (addQ230Hi := false) (addDim2 := false) (keepSepPred := fun _ => True)
           rfl (by decide) ⟨by decide, by decide⟩ (by decide) (by decide)
           hF hprop₁ hndvd_Q230 hQ₁b hQ₁j (fun γ hγ hs => hQ₁ord γ (hsub hγ) hs)
@@ -1432,7 +1432,7 @@ theorem m0_dispatch_R3_good2b {w : I → K} {Γ Γ_F : Finset K} {s : K → Poly
     rcases hQ230_sep with hQ230_on | hsep_bp
     · obtain ⟨Γ_keep, S_keep, Γ₂, hksub, hSc, hcard, hdisj, hcov, hSspec⟩ :=
         g230_bvp_good2b_bound_76 hm hsub B_24K1 h1_box h1_sh
-          (c1 := (10667, 4667, 0)) (l1 := 31) (deg_cont := 308) (extraSingCost := m0SepExtra T.b1 T.j1 T.t1)
+          (c1 := (10667, 4667, 0)) (l1 := 26) (deg_cont := 308) (extraSingCost := m0SepExtra T.b1 T.j1 T.t1)
           (addQ230Hi := true) (addDim2 := false) (keepSepPred := fun W => IsGeoKeptSurface B_8K30 W ∧ IsGeoKeptSurface B_PR0 W)
           rfl (by decide) ⟨by decide, by decide⟩ (by decide) (by decide)
           hF hprop₁ hndvd_Q230 hQ₁b hQ₁j (fun γ hγ hs => hQ₁ord γ (hsub hγ) hs)
@@ -1453,7 +1453,7 @@ theorem m0_dispatch_R3_good2b {w : I → K} {Γ Γ_F : Finset K} {s : K → Poly
         hcard.trans (hTok.1.2.trans (Nat.mul_le_mul_left _ (by omega))), hdisj, hcov, hSspec⟩
     · obtain ⟨Γ_keep, S_keep, Γ₂, hksub, hSc, hcard, hdisj, hcov, hSspec⟩ :=
         g230_bvp_good2b_bound_76 hm hsub B_24K1 h1_box h1_sh
-          (c1 := (10667, 4667, 0)) (l1 := 31) (deg_cont := 308) (extraSingCost := 0)
+          (c1 := (10667, 4667, 0)) (l1 := 26) (deg_cont := 308) (extraSingCost := 0)
           (addQ230Hi := false) (addDim2 := false) (keepSepPred := fun _ => True)
           rfl (by decide) ⟨by decide, by decide⟩ (by decide) (by decide)
           hF hprop₁ hndvd_Q230 hQ₁b hQ₁j (fun γ hγ hs => hQ₁ord γ (hsub hγ) hs)
@@ -1567,7 +1567,7 @@ theorem g230_dispatch_pnp_R3_good2b {w : I → K} {Γ Γ_F : Finset K} {s : K �
     (hPR_need : B_PR0.layerNeed = pr714LayerNeed77) (hPR_sh : B_PR0.shift = 0)
     (h0_box : B_24K0.box = ⟨32160, 13920, 4320⟩) (h0_sym : B_24K0.symCount = symCount24000)
     (h0_need : B_24K0.layerNeed = layerNeed24000_6976) (h0_sh : B_24K0.shift = 0)
-    (h60_box : B_24K60.box = ⟨32160, 13920, 4320⟩) (h60_sh : B_24K60.shift = 60)
+    (h60_box : B_24K60.box = ⟨32160, 13920, 4320⟩) (h60_sh : B_24K60.shift = 34)
     (h1_box : B_24K1.box = ⟨32160, 13920, 4320⟩) (h1_sh : B_24K1.shift = 1)
     (BadPairs : Finset (Row 4 × Row 4))
     (hBad : ∀ pq ∈ BadPairs, ∃ b_a j_a t_a : ℕ,
@@ -1586,7 +1586,7 @@ theorem g230_dispatch_pnp_R3_good2b {w : I → K} {Γ Γ_F : Finset K} {s : K �
     ∃ (Γ_keep : Finset K) (S_keep : Finset (Ideal GeoJets)) (Γ₂ : Ideal GeoJets → Finset K),
       Γ_keep ⊆ Γ_F ∧
       S_keep.card ≤ (shape F).b * (shape F).b + (shape F).b * 32160 ∧
-      (Γ_F \ Γ_keep).card ≤ 1470000000000 * ((shape F).b + 7 * (shape F).j) ∧
+      (Γ_F \ Γ_keep).card ≤ 2800000000000 * ((shape F).b + 7 * (shape F).j) ∧
       (S_keep : Set (Ideal GeoJets)).PairwiseDisjoint Γ₂ ∧
       Γ_keep = S_keep.biUnion Γ₂ ∧
       ∀ W ∈ S_keep, W.IsPrime ∧ W.height = 2 ∧ IsGeoKeptSurface B_24K1 W ∧ toGeneric F ∈ W ∧
@@ -1621,7 +1621,7 @@ theorem g230_dispatch_pnp_R3_good2b {w : I → K} {Γ Γ_F : Finset K} {s : K �
     rw [h60_box] at hQb hQj; dsimp only at hQb hQj; rw [h60_sh] at hQord
     exact g230_tile_dispatch_good2b hm hsub B_24K1 h1_box h1_sh BadPairs hBad hnot_g2
       hF hprop₁ hprop_pr hFsep_pair hQPR_pair hQPR_box hQPR_ord
-      (c1 := (32160, 13920, 0)) (l1 := 61) (useEnx := false)
+      (c1 := (32160, 13920, 0)) (l1 := 35) (useEnx := false)
       rfl (by decide) ⟨by decide, by decide⟩ (by decide) (by decide) ⟨by decide, by decide⟩ (by decide) (by decide)
       hQb hQj (fun γ hγ hs => hQord γ (hsub hγ) hs) hFb ht1 (by omega) (by omega) hTs.2.2.1 hTs.2.2.2.1 hon
       (hT2.2.trans (Nat.mul_le_mul_left _ hw))
@@ -1630,7 +1630,7 @@ theorem g230_dispatch_pnp_R3_good2b {w : I → K} {Γ Γ_F : Finset K} {s : K �
     rw [h60_box] at hQb hQj; dsimp only at hQb hQj; rw [h60_sh] at hQord
     exact g230_tile_dispatch_good2b hm hsub B_24K1 h1_box h1_sh BadPairs hBad hnot_g2
       hF hprop₁ hprop_pr hFsep_pair hQPR_pair hQPR_box hQPR_ord
-      (c1 := (32160, 13920, 0)) (l1 := 61) (useEnx := true)
+      (c1 := (32160, 13920, 0)) (l1 := 35) (useEnx := true)
       rfl (by decide) ⟨by decide, by decide⟩ (by decide) (by decide) ⟨by decide, by decide⟩ (by decide) (by decide)
       hQb hQj (fun γ hγ hs => hQord γ (hsub hγ) hs) hFb ht1 (by omega) (by omega) hTs.2.2.1 hTs.2.2.2.1 hon
       (hT2.2.trans (Nat.mul_le_mul_left _ hw))
@@ -1684,10 +1684,10 @@ theorem g230_dispatch_p30_R3_np_good2b {w : I → K} {Γ Γ_F : Finset K} {s : K
     (hPR_box : B_PR0.box = ⟨4024, 1679, 500⟩) (hPR_sym : B_PR0.symCount = 427286700047)
     (hPR_need : B_PR0.layerNeed = pr714LayerNeed77) (hPR_sh : B_PR0.shift = 0)
     (h30_box : B_8K30.box = ⟨10667, 4667, 1390⟩) (h30_sym : B_8K30.symCount = symCount8000)
-    (h30_need : B_8K30.layerNeed = layerNeed8000) (h30_sh : B_8K30.shift = 30)
+    (h30_need : B_8K30.layerNeed = layerNeed8000) (h30_sh : B_8K30.shift = 25)
     (h0_box : B_24K0.box = ⟨32160, 13920, 4320⟩) (h0_sym : B_24K0.symCount = symCount24000)
     (h0_need : B_24K0.layerNeed = layerNeed24000_6976) (h0_sh : B_24K0.shift = 0)
-    (h22_box : B_24K22.box = ⟨32160, 13920, 4320⟩) (h22_sh : B_24K22.shift = 22)
+    (h22_box : B_24K22.box = ⟨32160, 13920, 4320⟩) (h22_sh : B_24K22.shift = 7)
     (h1_box : B_24K1.box = ⟨32160, 13920, 4320⟩) (h1_sh : B_24K1.shift = 1)
     (BadPairs : Finset (Row 4 × Row 4))
     (hBad : ∀ pq ∈ BadPairs, ∃ b_a j_a t_a : ℕ,
@@ -1706,7 +1706,7 @@ theorem g230_dispatch_p30_R3_np_good2b {w : I → K} {Γ Γ_F : Finset K} {s : K
     ∃ (Γ_keep : Finset K) (S_keep : Finset (Ideal GeoJets)) (Γ₂ : Ideal GeoJets → Finset K),
       Γ_keep ⊆ Γ_F ∧
       S_keep.card ≤ (shape F).b * (shape F).b + (shape F).b * 32160 ∧
-      (Γ_F \ Γ_keep).card ≤ 1335000000000 * ((shape F).b + 7 * (shape F).j) ∧
+      (Γ_F \ Γ_keep).card ≤ 4800000000000 * ((shape F).b + 7 * (shape F).j) ∧
       (S_keep : Set (Ideal GeoJets)).PairwiseDisjoint Γ₂ ∧
       Γ_keep = S_keep.biUnion Γ₂ ∧
       ∀ W ∈ S_keep, W.IsPrime ∧ W.height = 2 ∧ IsGeoKeptSurface B_24K1 W ∧ toGeneric F ∈ W ∧
@@ -1738,7 +1738,7 @@ theorem g230_dispatch_p30_R3_np_good2b {w : I → K} {Γ Γ_F : Finset K} {s : K
   unfold tileCovers at hTb; simp only [decide_eq_true_eq] at hTb
   have hTok := List.all_eq_true.mp p30npGood2bTiles_ok T hTm
   unfold checkP30npGood2bTile at hTok; rw [Bool.and_eq_true] at hTok
-  have hTs : T.b1 ≤ 44 ∧ T.j1 ≤ 13 ∧ 1 ≤ T.t1 ∧ 3 * T.t1 ≤ T.j1 ∧ 1 ≤ T.l1 ∧ T.l1 ≤ 400 := by
+  have hTs : T.b1 ≤ 45 ∧ T.j1 ≤ 14 ∧ 1 ≤ T.t1 ∧ 3 * T.t1 ≤ T.j1 ∧ 1 ≤ T.l1 ∧ T.l1 ≤ 400 := by
     simpa only [decide_eq_true_eq] using hTok.1
   have hT2 := hTok.2
   have hw : T.b0 + 7 * T.j0 ≤ (shape F).b + 7 * (shape F).j := by omega
@@ -1749,7 +1749,7 @@ theorem g230_dispatch_p30_R3_np_good2b {w : I → K} {Γ Γ_F : Finset K} {s : K
     rw [h22_box] at hQb hQj; dsimp only at hQb hQj; rw [h22_sh] at hQord
     exact g230_tile_dispatch_good2b hm hsub B_24K1 h1_box h1_sh BadPairs hBad hnot_g2
       hF hprop₁ hprop_pr hFsep_pair hQPR_pair hQPR_box hQPR_ord
-      (c1 := (32160, 13920, 0)) (l1 := 23) (useEnx := false)
+      (c1 := (32160, 13920, 0)) (l1 := 8) (useEnx := false)
       rfl (by decide) ⟨by decide, by decide⟩ (by decide) (by decide) ⟨by decide, by decide⟩ (by decide) (by decide)
       hQb hQj (fun γ hγ hs => hQord γ (hsub hγ) hs) hFb ht1 (by omega) (by omega) hTs.2.2.1 hTs.2.2.2.1 hon
       (hT2.2.trans (Nat.mul_le_mul_left _ hw))
@@ -1758,7 +1758,7 @@ theorem g230_dispatch_p30_R3_np_good2b {w : I → K} {Γ Γ_F : Finset K} {s : K
     rw [h22_box] at hQb hQj; dsimp only at hQb hQj; rw [h22_sh] at hQord
     exact g230_tile_dispatch_good2b hm hsub B_24K1 h1_box h1_sh BadPairs hBad hnot_g2
       hF hprop₁ hprop_pr hFsep_pair hQPR_pair hQPR_box hQPR_ord
-      (c1 := (32160, 13920, 0)) (l1 := 23) (useEnx := true)
+      (c1 := (32160, 13920, 0)) (l1 := 8) (useEnx := true)
       rfl (by decide) ⟨by decide, by decide⟩ (by decide) (by decide) ⟨by decide, by decide⟩ (by decide) (by decide)
       hQb hQj (fun γ hγ hs => hQord γ (hsub hγ) hs) hFb ht1 (by omega) (by omega) hTs.2.2.1 hTs.2.2.2.1 hon
       (hT2.2.trans (Nat.mul_le_mul_left _ hw))
@@ -1811,7 +1811,7 @@ theorem g230_dispatch_not30_R3_good2b {w : I → K} {Γ Γ_F : Finset K} {s : K 
     (h230_need : B_230.layerNeed = 10544360) (h230_sh : B_230.shift = 0)
     (h80_box : B_8K0.box = ⟨10667, 4667, 1390⟩) (h80_sym : B_8K0.symCount = symCount8000)
     (h80_need : B_8K0.layerNeed = layerNeed8000) (h80_sh : B_8K0.shift = 0)
-    (h30_box : B_8K30.box = ⟨10667, 4667, 1390⟩) (h30_sh : B_8K30.shift = 30)
+    (h30_box : B_8K30.box = ⟨10667, 4667, 1390⟩) (h30_sh : B_8K30.shift = 25)
     (h1_box : B_24K1.box = ⟨32160, 13920, 4320⟩) (h1_sh : B_24K1.shift = 1)
     (BadPairs : Finset (Row 4 × Row 4))
     (hBad : ∀ pq ∈ BadPairs, ∃ b_a j_a t_a : ℕ,
@@ -1829,7 +1829,7 @@ theorem g230_dispatch_not30_R3_good2b {w : I → K} {Γ Γ_F : Finset K} {s : K 
     ∃ (Γ_keep : Finset K) (S_keep : Finset (Ideal GeoJets)) (Γ₂ : Ideal GeoJets → Finset K),
       Γ_keep ⊆ Γ_F ∧
       S_keep.card ≤ (shape F).b * (shape F).b + (shape F).b * 32160 ∧
-      (Γ_F \ Γ_keep).card ≤ 1180000000000 * ((shape F).b + 7 * (shape F).j) ∧
+      (Γ_F \ Γ_keep).card ≤ 1300000000000 * ((shape F).b + 7 * (shape F).j) ∧
       (S_keep : Set (Ideal GeoJets)).PairwiseDisjoint Γ₂ ∧
       Γ_keep = S_keep.biUnion Γ₂ ∧
       ∀ W ∈ S_keep, W.IsPrime ∧ W.height = 2 ∧ IsGeoKeptSurface B_24K1 W ∧ toGeneric F ∈ W ∧
@@ -1863,7 +1863,7 @@ theorem g230_dispatch_not30_R3_good2b {w : I → K} {Γ Γ_F : Finset K} {s : K 
     rw [h30_box] at hQb hQj; dsimp only at hQb hQj; rw [h30_sh] at hQord
     exact g230_tile_dispatch_good2b hm hsub B_24K1 h1_box h1_sh BadPairs hBad hnot_g2
       hF hprop₁ hprop_pr hFsep_pair hQPR_pair hQPR_box hQPR_ord
-      (c1 := (10667, 4667, 0)) (l1 := 31) (useEnx := false)
+      (c1 := (10667, 4667, 0)) (l1 := 26) (useEnx := false)
       rfl (by decide) ⟨by decide, by decide⟩ (by decide) (by decide) ⟨by decide, by decide⟩ (by decide) (by decide)
       hQb hQj (fun γ hγ hs => hQord γ (hsub hγ) hs) hFb ht1 hTs.1 (by omega) hTs.2.2.1 hTs.2.2.2.1 hon
       (hT2.2.trans (Nat.mul_le_mul_left _ hw))
@@ -1872,7 +1872,7 @@ theorem g230_dispatch_not30_R3_good2b {w : I → K} {Γ Γ_F : Finset K} {s : K 
     rw [h30_box] at hQb hQj; dsimp only at hQb hQj; rw [h30_sh] at hQord
     exact g230_tile_dispatch_good2b hm hsub B_24K1 h1_box h1_sh BadPairs hBad hnot_g2
       hF hprop₁ hprop_pr hFsep_pair hQPR_pair hQPR_box hQPR_ord
-      (c1 := (10667, 4667, 0)) (l1 := 31) (useEnx := true)
+      (c1 := (10667, 4667, 0)) (l1 := 26) (useEnx := true)
       rfl (by decide) ⟨by decide, by decide⟩ (by decide) (by decide) ⟨by decide, by decide⟩ (by decide) (by decide)
       hQb hQj (fun γ hγ hs => hQord γ (hsub hγ) hs) hFb ht1 hTs.1 (by omega) hTs.2.2.1 hTs.2.2.2.1 hon
       (hT2.2.trans (Nat.mul_le_mul_left _ hw))

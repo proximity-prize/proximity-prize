@@ -1,3 +1,4 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.Z6969Pack0096
 import ProximityPrize.SubmissionLower.R6966ProofNearBook
 import ProximityPrize.SubmissionLower.R6966ProofNativeSeedDegree

@@ -1,6 +1,5 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.Fast012
-import ArkLib.Data.Polynomial.ResultantDegree
-import ArkLib.Data.Polynomial.ResultantSpecialization
 set_option Elab.async false
 set_option maxHeartbeats 800000
 noncomputable section
@@ -105,14 +104,14 @@ theorem two_probes {F : Type*} [Field F] (p : ℕ) (hp : 0<p) (e a b : ℕ)
 #print axioms pull_root
 theorem mixed_stress {F : Type*} [Field F] (h₃ h₂ s : (Polynomial F)) (v w : F)
     (d₃ : h₃.natDegree=28000) (d₂ : h₂.natDegree=234144) (hs : s.natDegree≤133606)
-    (root : s^2*(s-h₃)+h₃^3*h₂^2*(s-C v-X*C w)=0) : s=0 ∧ v=0 ∧ w=0 := by
+    (root : s^2*(s-h₃)+h₃^3*h₂^2*(s-C v-Polynomial.X*C w)=0) : s=0 ∧ v=0 ∧ w=0 := by
   have nz₃ : h₃≠0 := by intro h; simp [h] at d₃
   have nz₂ : h₂≠0 := by intro h; simp [h] at d₂
   have nc := mul_ne_zero (pow_ne_zero 3 nz₃) (pow_ne_zero 2 nz₂)
   have degree : (h₃^3*h₂^2).natDegree=552288 := by
     rw [natDegree_mul (pow_ne_zero 3 nz₃) (pow_ne_zero 2 nz₂),natDegree_pow,natDegree_pow,d₃,d₂]
   have dvd : h₃^3*h₂^2 ∣ s^2*(s-h₃) :=
-    ⟨-(s-C v-X*C w),by linear_combination root⟩
+    ⟨-(s-C v-Polynomial.X*C w),by linear_combination root⟩
   have upper : (s^2*(s-h₃)).natDegree≤400818 := by
     apply natDegree_mul_le.trans
     rw [natDegree_pow]
@@ -124,7 +123,7 @@ theorem mixed_stress {F : Type*} [Field F] (h₃ h₂ s : (Polynomial F)) (v w :
     omega
   rw [zero,zero_add] at root
   have low := (mul_eq_zero.mp root).resolve_left nc
-  have affine : s=C v+X*C w := by linear_combination low
+  have affine : s=C v+Polynomial.X*C w := by linear_combination low
   have slope : s.natDegree≤1 := by
     rw [affine]
     exact (natDegree_add_le ..).trans (max_le (by simp) ((natDegree_mul_C_le ..).trans natDegree_X_le))

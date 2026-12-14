@@ -1,3 +1,4 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.R6960CollisionTameOverlapFreeTrace
 import ProximityPrize.SubmissionLower.R6960CollisionTameBranchFrame
 import ProximityPrize.SubmissionLower.R6960CollisionMarkedAxisIndex

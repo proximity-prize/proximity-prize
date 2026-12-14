@@ -1,3 +1,4 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.Z6969PoleFast
 import ProximityPrize.SubmissionLower.Z6969Pack0642
 import ProximityPrize.SubmissionLower.Z6969Pack0640
@@ -22,8 +23,8 @@ set_option autoImplicit true
 namespace Research6969.FastHeight
 open JointRouted (seedWeight ordWeight)
 
-def side (d u:ℕ):ℕ:=FastCell.ceilRatio (2*262144*d*u) 179643+4
-def ordinate (d r:ℕ):ℕ:=FastCell.ceilRatio (2*262144*d*r*(179643-d)+(262144-d)*179643) (179643*(179643-d))+4
+def side (d u:ℕ):ℕ:=FastCell.ceilRatio (2*262144*d*u) 179613+4
+def ordinate (d r:ℕ):ℕ:=FastCell.ceilRatio (2*262144*d*r*(179613-d)+(262144-d)*179613) (179613*(179613-d))+4
 
 theorem side_eq (d u:ℕ):seedWeight d u=side d u:=by
   unfold seedWeight side MarkedAdaptive.price
@@ -32,12 +33,12 @@ theorem side_eq (d u:ℕ):seedWeight d u=side d u:=by
   push_cast
   ring
 
-theorem ordinate_eq (d r:ℕ) (gap:d<179643):ordWeight d r=ordinate d r:=by
+theorem ordinate_eq (d r:ℕ) (gap:d<179613):ordWeight d r=ordinate d r:=by
   unfold ordWeight ordinate MarkedAdaptive.price
   rw [show Fintype.card K1.I=262144 from Fintype.card_fin (2^18),FastCell.ratio]
   congr 2
-  have pos:0<179643-d:=by omega
-  have nz:((179643-d:ℕ):ℚ)≠0:=by exact_mod_cast pos.ne'
+  have pos:0<179613-d:=by omega
+  have nz:((179613-d:ℕ):ℚ)≠0:=by exact_mod_cast pos.ne'
   push_cast
   field_simp [nz]
   <;> ring
@@ -117,7 +118,7 @@ theorem native_prime {G:Pade.Row SeedField} (N:Native G) (gp:G.primitive):Prime 
 theorem Row.proves {first last} (b:Row first last) {m:Book} {GCap:ℕ} (ok:b.check m GCap)
     {u del} {M:Model u del} {Γ} (F:Family M Γ) {D:PoleData M.overhead.toNat} (Crt:CRTLift D)
     (P:Prefix6969Early.Packet F Crt m.fee m.ordinateCredit m.seedCredit GCap m.seedMass)
-    (start:2490≤first) (stop:last≤2753) (lo:first≤M.overhead.toNat) (hi:M.overhead.toNat≤last)
+    (start:2490≤first) (stop:last≤2799) (lo:first≤M.overhead.toNat) (hi:M.overhead.toNat≤last)
     (pr:ProjectedProduct P.parents P.projected) (e:b.lowerGrade≤P.projected.natDegree) (E:P.projected.natDegree≤b.upperGrade)
     {G:Pade.Row SeedField} (N:Native G) (gp:G.primitive) (a:G.graphDegree=b.graph)
     (ctrl:Pade.Controls (G.map (algebraMap SeedField Pade.Native.Sep)) (Pade.Native.sheets P.parents) b.content)
@@ -133,7 +134,7 @@ theorem Row.proves {first last} (b:Row first last) {m:Book} {GCap:ℕ} (ok:b.che
   obtain ⟨S⟩:=OffFirst.parts F P.parents N.poly (Or.inl pr) (Or.inl seen.1) off (OrdinaryGeometry.remaining_marks P)
   let d:=131071+last
   let c:=b.cap m
-  have safe:M.overhead.toNat≤2753:=hi.trans stop
+  have safe:M.overhead.toNat≤2799:=hi.trans stop
   have age:0<M.overhead.toNat:=by omega
   have gcop:∀q∈NearBook.owning N.poly P.parents,Parent q:=fun q h=>P.geo q (mem_filter.mp h).1
   have passes:=fun q (h:q∈NearBook.owning N.poly P.parents)=>P.terminal q (mem_filter.mp h).1
@@ -149,7 +150,7 @@ theorem Row.proves {first last} (b:Row first last) {m:Book} {GCap:ℕ} (ok:b.che
   rw [a] at offBound
   have endD:131071+M.overhead≤(d:ℤ):=by dsimp [d];omega
   have dp:0<d:=by dsimp [d];omega
-  have gap:d<179643:=by dsimp [d];omega
+  have gap:d<179613:=by dsimp [d];omega
   have tame:d<p:=by change 131071+last<2130706433;omega
   have within:S.onLabels⊆Γ:=S.onSub.trans sdiff_subset
   have laws:=OrdinaryGeometry.laws P N S gp
@@ -252,7 +253,7 @@ structure Case where
   hits:ℕ
   weight:ℕ
   seed:ℕ
-abbrev A:ℕ:=179643
+abbrev A:ℕ:=179613
 abbrev side:ℕ:=265410
 abbrev box : Fin 2→ℕ:=fun _=>side
 abbrev Case.shape (b:Case):=b.bank.shape
@@ -390,7 +391,7 @@ def entry (e a off lower wt:ℕ):Case:=
   e,a,e-off,wt,lower⟩
 
 theorem prohibit_on {firstHeight lastHeight e a off lower wt:ℕ} {ends:List ℕ}
-    (checked:PhysicalWindow.Cover (Positive (entry e a off lower wt)) lastHeight firstHeight ends) (start:2490≤firstHeight) (finish:lastHeight≤2753)
+    (checked:PhysicalWindow.Cover (Positive (entry e a off lower wt)) lastHeight firstHeight ends) (start:2490≤firstHeight) (finish:lastHeight≤2799)
     (ep:0<e) (many:2*a-1<e-off) {h} {D:PoleData h} (Crt:CRTLift D) (word:I→L)
     (lo:firstHeight≤h) (hi:h≤lastHeight) (S:Finset Surface) (has:S.Nonempty) (geo:∀q∈S,Parent q)
     (pass:∀q∈S,TerminalBanks.Pass Crt word A Research6969.SpreadCatalogue.shape q)
@@ -426,14 +427,14 @@ theorem prohibit_on {firstHeight lastHeight e a off lower wt:ℕ} {ends:List ℕ
     by change 4184<K1.p;decide⟩
   obtain ⟨l,r,first,lh,hr,rhi,pos⟩:=PhysicalWindow.covered_from checked lo hi
   have wide : b.shape.B*(131071-l)≤b.N := by
-    change 4184*(131071-l)≤3000*179643
+    change 4184*(131071-l)≤3000*179613
     exact (Nat.mul_le_mul_left 4184 (Nat.sub_le_sub_left (start.trans first) _)).trans (by decide)
   have narrow:b.shape.J<131071-r:=by change 900<131071-r;omega
   have fits:TerminalBanks.inside b.shape Research6969.SpreadCatalogue.shape:=by
     change 0<3000 ∧ 4184≤4184 ∧ 900≤900 ∧ 530820≤530820
     decide
-  refine PowerExclusion.excluded b (by omega) lh hr (by omega) narrow wide (by change 3000*179643<K1.p;decide)
-    (by change 0<3000*179643;decide) rank (by change 265410+265410≤530820;decide)
+  refine PowerExclusion.excluded b (by omega) lh hr (by omega) narrow wide (by change 3000*179613<K1.p;decide)
+    (by change 0<3000*179613;decide) rank (by change 265410+265410≤530820;decide)
     ep pos Crt word fits geo pass whole degree gp grade native physical weight seed pts velocity n many ?_
   intro y hy
   obtain ⟨z,hz,rfl⟩:=mem_image.mp hy
@@ -506,7 +507,7 @@ structure Context (first last:ℕ) (m:Book) (g:ℕ) where
   content:ℕ
   control:Pade.Controls (graph.map (algebraMap SeedField Pade.Native.Sep)) (Pade.Native.sheets packet.parents) content
   starts:2490≤first
-  stops:last≤2753
+  stops:last≤2799
   lowHeight:first≤model.overhead.toNat
   highHeight:model.overhead.toNat≤last
   nodes:∀i:I,(poleProduct poles).eval (algebraMap K L (K1.node i))≠0

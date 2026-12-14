@@ -1,6 +1,4 @@
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Data.Set.Finite.Lattice
-import Mathlib.Tactic.Ring
+import ProximityPrize.Benchmark.TargetLower
 
 namespace Koala6977.Shadow
 

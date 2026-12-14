@@ -1,3 +1,11 @@
+import ProximityPrize.SubmissionLower.ChartEval77
+import ProximityPrize.SubmissionLower.Zero77
+import ProximityPrize.SubmissionLower.Deg77
+import ProximityPrize.SubmissionLower.Deriv77
+import ProximityPrize.SubmissionLower.Jet77
+import ProximityPrize.SubmissionLower.Residual77
+import ProximityPrize.SubmissionLower.SupportWeightOffset77
+import ProximityPrize.SubmissionLower.ClearedSubstitution77
 import ProximityPrize.SubmissionLower.Fast076
 import ProximityPrize.SubmissionLower.ListProofA
 import ProximityPrize.SubmissionLower.PortHighFinish
@@ -597,8 +605,7 @@ private theorem positive_total {g : InitialRing 1} (hg : Irreducible g) :
   by_contra! h
   have hc := MvPolynomial.totalDegree_eq_zero_iff_eq_C.mp (Nat.lt_one_iff.mp h)
   have hcoef : g.coeff 0 ≠ 0 := fun hz => hg.ne_zero (by rw [hc, hz, map_zero])
-  exact hg.not_isUnit (MvPolynomial.isUnit_iff_eq_C_of_isReduced.mpr
-    ⟨g.coeff 0, isUnit_iff_ne_zero.mpr hcoef, hc⟩)
+  exact hg.not_isUnit (hc.symm ▸ (isUnit_iff_ne_zero.mpr hcoef).map MvPolynomial.C)
 theorem proof : CJ0.c6 := by
   classical
   intro s hs Q hQ

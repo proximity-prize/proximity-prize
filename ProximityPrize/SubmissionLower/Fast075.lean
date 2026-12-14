@@ -1,3 +1,11 @@
+import ProximityPrize.SubmissionLower.EtaleBase75
+import ProximityPrize.SubmissionLower.Val75
+import ProximityPrize.SubmissionLower.Vars75
+import ProximityPrize.SubmissionLower.Etale75
+import ProximityPrize.SubmissionLower.Equiv75
+import ProximityPrize.SubmissionLower.Prime75
+import ProximityPrize.SubmissionLower.Joint75
+import ProximityPrize.SubmissionLower.Fiber75
 import ProximityPrize.SubmissionLower.Fast074
 import ProximityPrize.SubmissionLower.ListProofA
 import ProximityPrize.SubmissionLower.Fast068
@@ -909,14 +917,7 @@ private abbrev FiveVariables (L : Type) [Field L] := MvPolynomial (Fin 5) L
 private theorem variable_cancel {d : ℕ} {s : Set (Fin d)} {i : Fin d} (hi : i ∉ s)
     (p : MvPolynomial (Fin d) L) (hp : MvPolynomial.X i * p ∈ span (MvPolynomial.X '' s)) :
     p ∈ span (MvPolynomial.X '' s) := by
-  rw [mem_ideal_span_X_image] at hp ⊢
-  intro m hm
-  have hcoeff := coeff_X_mul m i p
-  have hmem : Finsupp.single i 1 + m ∈ (MvPolynomial.X i * p).support :=
-    mem_support_iff.mpr (hcoeff.trans_ne (mem_support_iff.mp hm))
-  obtain ⟨j, hj, hne⟩ := hp _ hmem
-  have hij : i ≠ j := fun e => hi (e.symm ▸ hj)
-  exact ⟨j, hj, by simpa [Finsupp.add_apply, Finsupp.single_apply, hij] using hne⟩
+  exact MvPolynomial.cancel_X70 hi p hp
 private theorem ofList_take_variables {d n : ℕ} (hn : n ≤ d) :
     Ideal.ofList ((List.ofFn (MvPolynomial.X : Fin d → MvPolynomial (Fin d) L)).take n) =
       span (MvPolynomial.X '' {j : Fin d | j.val < n}) := by
@@ -4029,7 +4030,7 @@ private theorem exists_vertex_power_annihilates [Finite σ]
       simpa only [Submodule.annihilator_top] using hPK.annihilator_le
     by_contra hi
     exact hAvoid P hPQ ⟨i, hi⟩ (hle hℓ)
-  obtain ⟨t, ht⟩ := Ideal.exists_pow_le_of_le_radical_of_fg hrad (idealOfVars_fg σ k)
+  obtain ⟨t, ht⟩ := Ideal.exists_pow_le_of_le_radical_of_fg hrad (fg_idealOfVars σ k)
   refine ⟨t, fun a ha g hg ↦ ?_⟩
   have hgK : Ideal.Quotient.mk B g ∈ K := by
     change Ideal.Quotient.mk B (ℓ * g) = 0

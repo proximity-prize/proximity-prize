@@ -1,5 +1,4 @@
-import Mathlib.RingTheory.Polynomial.Resultant.Basic
-import Mathlib.Tactic
+import ProximityPrize.Benchmark.TargetLower
 
 set_option Elab.async false
 namespace Koala6971.DiscreteResultant
@@ -209,15 +208,15 @@ def column {m n : ℕ} (j : Fin (m+n)) : ℕ :=
 
 theorem determinant {R : Type*} [CommRing R] {N D : ℕ}
     (M : Matrix (Fin N) (Fin N) (Polynomial R)) (r c : Fin N → ℕ)
-    (hm : ∀ i j, (X : Polynomial R)^(r i-c j) ∣ M i j)
+    (hm : ∀ i j, (Polynomial.X : Polynomial R)^(r i-c j) ∣ M i j)
     (hb : (∑ i, c i) + D ≤ ∑ i, r i) :
-    (X : Polynomial R)^D ∣ M.det := by
+    (Polynomial.X : Polynomial R)^D ∣ M.det := by
   classical
   rw [Matrix.det_apply']
   apply Finset.dvd_sum
   intro σ _
   let a (j : Fin N) := r (σ j)-c j
-  have hp : (X : Polynomial R)^(∑ j, a j) ∣ ∏ j, M (σ j) j := by
+  have hp : (Polynomial.X : Polynomial R)^(∑ j, a j) ∣ ∏ j, M (σ j) j := by
     rw [← Finset.prod_pow_eq_pow_sum]
     exact Finset.prod_dvd_prod_of_dvd _ _ (fun j _ => hm (σ j) j)
   have hs : (∑ i, r i) ≤ (∑ j, c j) + ∑ j, a j := by
@@ -232,15 +231,15 @@ theorem resultant_order {R : Type*} [CommRing R]
     (F G : Polynomial (Polynomial R))
     (hF : ∀ i l : ℕ, 6921*i+48661*l<3925818 → (F.coeff i).coeff l=0)
     (hG : ∀ i l : ℕ, 6921*i+48661*l<1765862 → (G.coeff i).coeff l=0) :
-    (X : Polynomial R)^20598 ∣ resultant F G 24400 35200 := by
-  have hf : ∀ i, (X : Polynomial R)^(f i) ∣ F.coeff i := by
+    (Polynomial.X : Polynomial R)^20598 ∣ resultant F G 24400 35200 := by
+  have hf : ∀ i, (Polynomial.X : Polynomial R)^(f i) ∣ F.coeff i := by
     intro i
     apply X_pow_dvd_iff.mpr
     intro l hl
     apply hF
     unfold f slopeValue at hl
     omega
-  have hg : ∀ i, (X : Polynomial R)^(g i) ∣ G.coeff i := by
+  have hg : ∀ i, (Polynomial.X : Polynomial R)^(g i) ∣ G.coeff i := by
     intro i
     apply X_pow_dvd_iff.mpr
     intro l hl

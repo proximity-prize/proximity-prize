@@ -1,15 +1,5 @@
-import ArkLib.ToMathlib.RingTheory.MvPolynomial.AffineHilbertComap
-import ArkLib.ToMathlib.RingTheory.MvPolynomial.MonomialMap
-import Mathlib.RingTheory.Derivation.Basic
-import Mathlib.RingTheory.Polynomial.DegreeLT
-import ArkLib.Data.Polynomial.ResultantDegree
-import Mathlib.Tactic
-import ArkLib.Data.MvPolynomial.WeightAtMost
-import Mathlib.LinearAlgebra.Matrix.Rank
-import ArkLib.ToMathlib.MvPolynomial.OptionWeightedDegree
-import ArkLib.Data.MvPolynomial.WeightedDegree.Products
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.R6960MarkedEvaluationLedger
-import ArkLib.Data.Polynomial.ResultantSpecialization
 
 set_option Elab.async false
 

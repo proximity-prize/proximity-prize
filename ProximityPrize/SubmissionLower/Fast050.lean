@@ -1,3 +1,8 @@
+import ProximityPrize.SubmissionLower.Homogeneous68
+import ProximityPrize.SubmissionLower.Translate68
+import ProximityPrize.SubmissionLower.SupportApply68
+import ProximityPrize.SubmissionLower.SeriesUnit68
+import ProximityPrize.SubmissionLower.Shift68
 import ProximityPrize.SubmissionLower.Fast048
 set_option Elab.async false
 set_option autoImplicit true

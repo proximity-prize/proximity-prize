@@ -1,11 +1,7 @@
+import ProximityPrize.SubmissionLower.Descent77
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.R6966ProofPadeCoverage
-import Mathlib.FieldTheory.Galois.Infinite
-import Mathlib.FieldTheory.IsSepClosed
-import Mathlib.RingTheory.Polynomial.GaussLemma
 import ProximityPrize.SubmissionLower.PortHighFinish
-import Mathlib.FieldTheory.Minpoly.IsConjRoot
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.Tactic
 import ProximityPrize.SubmissionLower.R6966ProofPadeRank
 import ProximityPrize.SubmissionLower.R6966ProofTerminalBanks
 
@@ -63,7 +59,7 @@ private theorem polynomial_descent [IsGalois K E] (p:E[X])
   apply (mem_lifts p).mp
   apply (lifts_iff_coeff_lifts p).mpr
   intro j
-  apply (InfiniteGalois.mem_range_algebraMap_iff_fixed (k:=K) _).mpr
+  apply Descent77.fixed (k:=K)
   intro σ
   change σ.toRingHom (p.coeff j)=p.coeff j
   rw [←coeff_map]
@@ -248,8 +244,7 @@ theorem projected_sheets (parents:Finset Surface) (nonempty:parents.Nonempty)
     obtain ⟨p,hp,hz⟩:=root
     obtain ⟨q,rfl⟩:=pre hp
     rw [mf] at hz
-    have conj := (isConjRoot_iff_aeval_eq_zero (Algebra.IsIntegral.isIntegral (R:=SeedField) (y q))).mpr hz
-    obtain ⟨σ,actual⟩:=conj.symm.exists_algEquiv
+    obtain ⟨σ,actual⟩ := Descent77.conjugate hz
     exact ⟨σ (v q),actual ▸ stable parents σ (witnessed q).1⟩
   let slope (x:Sep):=if hx:x∈s then Classical.choose (each x hx) else 0
   exact ⟨f,s,slope,pf,cs.trans deg,fun x hx=>by simpa [slope,hx] using Classical.choose_spec (each x hx)⟩

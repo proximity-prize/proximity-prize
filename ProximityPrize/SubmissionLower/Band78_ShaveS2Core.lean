@@ -1,3 +1,5 @@
+import ProximityPrize.SubmissionLower.SquareBase68
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.Fast068
 import ProximityPrize.SubmissionLower.Z6969Pack0096
 import ProximityPrize.SubmissionLower.R6966ProofNearBook
@@ -14,7 +16,7 @@ set_option backward.isDefEq.respectTransparency false
 # Centered Fixed-Square (`![U / 2, U / 2]`) Vertical-Slice Bezout & Vertex-Cut Ledger
 
 Provides the complete, self-contained algebraic foundation for centered fixed-square
-seed bounding on `A = 179,643`, `H = 33,929`, `M.overhead <= 2753`:
+seed bounding on `A = 179,652`, `H = 33,911`, `M.overhead <= 2799`:
 
 1. **Fixed-Square Geometry (`SquareGeometry`)**:
    Exact pole-to-volume identity, 2D AM-GM seed-slot survival, and axis/total-degree caps
@@ -25,7 +27,7 @@ seed bounding on `A = 179,643`, `H = 33,929`, `M.overhead <= 2753`:
    bound for `ProjectedProduct parents H`, plus the `1/2` fixed-square `Slice .jets` colength
    bound.
 3. **Single-Axis Marked Tariff (`OwnedCountS2`)**:
-   Specializes `Research6969.NearMarked.count64` at `A = 179,643` with `NativeMarkedTariff.width`
+   Specializes `Research6969.NearMarked.count64` at `A = 179,652` with `NativeMarkedTariff.width`
    axis-degree bounds (`x + p * y`), proving `owned_count_s2_6978`, `marked_fee_s2`, and
    `marked_debit_s2_bound`.
 4. **Sound Ordinary Ledger & Vertex-Cut Surface Bound (`OrdinaryLedgerS2`)**:
@@ -50,32 +52,6 @@ open K1_14_3 (Surface ProjectedProduct)
 section SquareGeometry
 
 def squareSide (U : ℕ) : ℕ := U / 2
-
-def squareBox (U : ℕ) : Fin 2 → ℕ := ![U / 2, U / 2]
-
-@[simp] theorem squareBox_zero (U : ℕ) : squareBox U 0 = U / 2 := rfl
-@[simp] theorem squareBox_one (U : ℕ) : squareBox U 1 = U / 2 := rfl
-
-theorem squareBox_sum_le (U : ℕ) : squareBox U 0 + squareBox U 1 ≤ U := by
-  simp only [squareBox_zero, squareBox_one]
-  omega
-
-theorem square_area_eq (U : ℕ) : KoalaRect.area (squareBox U) = (U / 2 + 1) ^ 2 := by
-  simp [KoalaRect.area, squareBox, pow_two]
-
-theorem square_pole_ratio_mul_eq (u : ℕ) :
-    (2 * (u + 1)) * (2 * u + 2) = 4 * (u + 1) ^ 2 := by
-  ring
-
-theorem nat_amgm_two (a b : ℕ) : 4 * (a * b) ≤ (a + b) ^ 2 := by
-  zify
-  nlinarith [sq_nonneg ((a : ℤ) - (b : ℤ))]
-
-theorem square_slot_survival_nat (u a b S : ℕ)
-    (ha : a ≤ u + 1) (hb : b ≤ u + 1) (hS : S ≤ a + b) :
-    4 * ((u + 1 - a) * (u + 1 - b)) ≤ (2 * (u + 1) - S) ^ 2 := by
-  have hsum : (u + 1 - a) + (u + 1 - b) ≤ 2 * (u + 1) - S := by omega
-  exact (nat_amgm_two (u + 1 - a) (u + 1 - b)).trans (Nat.pow_le_pow_left hsum 2)
 
 theorem rectEvaluated_square_axis {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : I → K1_14.L)
     {s : K1_14.Shape} {W U : ℕ} {P : Jet}
@@ -978,7 +954,7 @@ theorem projected_axisDegree_le (ax : Fin 2) {parents : Finset Surface} {H : Equ
 end
 end AxisSliceBezout
 
-/-! ## Section 3: Single-Axis `NearMarked.count64` Price and `markedDebitS2` (`A = 179,643`) -/
+/-! ## Section 3: Single-Axis `NearMarked.count64` Price and `markedDebitS2` (`A = 179,652`) -/
 section OwnedCountS2
 open _root_.Research6966 _root_.Research6969
 
@@ -1011,8 +987,8 @@ def priceS2Axis (e x y : ℕ) : ℕ :=
 
 def priceS2 (e v vy : ℕ) : ℕ := priceS2Axis e v vy
 
-theorem owned_count_s2_axis_6978 {u del} {M : P1.ModelAt 33929 u del} {Γ S : Finset K}
-    (F : P1.FamilyAt 179643 M Γ) (sub : S ⊆ Γ) (hi : M.overhead.toNat ≤ 2753) (f : Equation)
+theorem owned_count_s2_axis_6978 {u del} {M : P1.ModelAt 33989 u del} {Γ S : Finset K}
+    (F : P1.FamilyAt 179613 M Γ) (sub : S ⊆ Γ) (hi : M.overhead.toNat ≤ 2799) (f : Equation)
     (prim : f.IsPrimitive) (sep : (f.map (algebraMap Seeds SeedField)).Separable)
     (grade : f.natDegree < 64) {v x y : ℕ}
     (cap : K1_14_4.seedDegree f ≤ v)
@@ -1038,8 +1014,8 @@ theorem owned_count_s2_axis_6978 {u del} {M : P1.ModelAt 33929 u del} {Γ S : Fi
     rw [priceS2Axis, ite_eq_right_iff.mpr (fun h => (hz h).elim), coeffP_pos_eq hz]
     exact hc.trans (Nat.add_le_add_right (Nat.mul_le_mul_left _ (min_le_right _ _)) _)
 
-theorem owned_count_s2_6978 {u del} {M : P1.ModelAt 33929 u del} {Γ S : Finset K}
-    (F : P1.FamilyAt 179643 M Γ) (sub : S ⊆ Γ) (hi : M.overhead.toNat ≤ 2753) (f : Equation)
+theorem owned_count_s2_6978 {u del} {M : P1.ModelAt 33989 u del} {Γ S : Finset K}
+    (F : P1.FamilyAt 179613 M Γ) (sub : S ⊆ Γ) (hi : M.overhead.toNat ≤ 2799) (f : Equation)
     (prim : f.IsPrimitive) (sep : (f.map (algebraMap Seeds SeedField)).Separable)
     (grade : f.natDegree < 64) {v vy : ℕ}
     (cap : K1_14_4.seedDegree f ≤ v) (capY : KoalaRect.axisDegree f 1 ≤ vy)

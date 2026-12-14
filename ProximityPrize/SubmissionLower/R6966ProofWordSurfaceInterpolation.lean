@@ -1,10 +1,6 @@
-import ArkLib.Data.MvPolynomial.WeightedOrder
-import ArkLib.Data.MvPolynomial.WeightAtMost
-import ArkLib.Data.Finset.WeightedSimplex
-import Mathlib.RingTheory.Ideal.Quotient.Operations
-import Mathlib.RingTheory.Nilpotent.Basic
-import Mathlib.Tactic
-
+import ProximityPrize.SubmissionLower.WeightedOrder68
+import ProximityPrize.SubmissionLower.WeightedWeight68
+import ProximityPrize.SubmissionLower.WeightedSimplex68
 set_option Elab.async false
 
 -- merged module R6966ProofWordSurfaceJets
@@ -158,7 +154,7 @@ open Finset Module MvPolynomial WordSurfaceJets
 variable {σ K ι:Type*} [Fintype σ] [DecidableEq σ] [Field K]
 noncomputable section
 
-def shift (p:σ→K) : Pol σ K →ₐ[K] Pol σ K := bind₁ (fun i=>X i+C (p i))
+def shift (p:σ→K) : Pol σ K →ₐ[K] Pol σ K := bind₁ (fun i=>MvPolynomial.X i+C (p i))
 
 theorem shift_inverse (p:σ→K) (Q:Pol σ K) : shift p (shift (-p) Q)=Q := by
   have id:(shift p).comp (shift (-p))=AlgHom.id K (Pol σ K) := by

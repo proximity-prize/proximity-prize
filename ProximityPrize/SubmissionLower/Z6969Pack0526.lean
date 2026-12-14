@@ -1,3 +1,4 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.R6966ProofNonlinearMarkDegrees
 import ProximityPrize.SubmissionLower.FrontBranch3
 

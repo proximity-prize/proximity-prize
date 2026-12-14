@@ -741,7 +741,7 @@ private theorem shifted_origin5 (m B J T s a : ℕ) (p : BlockSpace5 m B J T s a
     apply (basisRestrictSupport K1_13.Geom (blockExponents5 m B J T s a)).ext
     intro e
     have he1 : (basisRestrictSupport K1_13.Geom (blockExponents5 m B J T s a) e : SourcePoly5) =
-        monomial e.val 1 := coe_basisRestrictSupport_apply _ _
+        monomial e.val 1 := coe_basisRestrictSupport_apply _ _ _
     have he2 : (encode5 m B J T s a (basisRestrictSupport K1_13.Geom (blockExponents5 m B J T s a) e) : JetPoly5) =
         monomial (stripped5 J s e.val) 1 := by
       exact congrArg Subtype.val

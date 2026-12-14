@@ -1,9 +1,5 @@
+import ProximityPrize.SubmissionLower.RegPoly68
 import ProximityPrize.SubmissionLower.Jet4_HasseOrder
-import Mathlib.RingTheory.RegularLocalRing.Polynomial
-import Mathlib.RingTheory.Ideal.Cotangent
-import Mathlib.RingTheory.Nakayama
-import Mathlib.Algebra.CharP.Frobenius
-import Mathlib.LinearAlgebra.Dimension.Free
 
 set_option autoImplicit false
 set_option Elab.async false

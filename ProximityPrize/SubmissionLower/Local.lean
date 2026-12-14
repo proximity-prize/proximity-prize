@@ -1,12 +1,5 @@
-import Mathlib.RingTheory.RegularLocalRing.Polynomial
-import Mathlib.RingTheory.Ideal.Cotangent
-import Mathlib.RingTheory.Derivation.Basic
-import Mathlib.RingTheory.Localization.Integer
-import Mathlib.Algebra.MvPolynomial.PDeriv
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.LinearCombination
+import ProximityPrize.SubmissionLower.RegPoly68
+import ProximityPrize.Benchmark.TargetLower
 
 namespace Koala6977.Shadow
 
@@ -207,4 +200,3 @@ end Directions
 
 end
 end Koala6977.Shadow
-

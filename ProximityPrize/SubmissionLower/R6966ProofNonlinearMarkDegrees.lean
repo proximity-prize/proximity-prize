@@ -1,7 +1,7 @@
+import ProximityPrize.SubmissionLower.WeightedWeight68
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.R6966ProofGenericPhysicalCentre
 import ProximityPrize.SubmissionLower.R6966ProofAffineODE
-import ArkLib.Data.MvPolynomial.WeightAtMost
-import Mathlib.Algebra.MvPolynomial.Polynomial
 set_option Elab.async false
 
 -- merged module R6966ProofNonlinearMarkRows

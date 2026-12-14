@@ -1,6 +1,5 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.PortHighFinish
-import Mathlib.RingTheory.Localization.Away.Basic
-import Mathlib.RingTheory.TensorProduct.Quotient
 import ProximityPrize.SubmissionLower.Z6969Pack0534
 import ProximityPrize.SubmissionLower.Fast056
 
