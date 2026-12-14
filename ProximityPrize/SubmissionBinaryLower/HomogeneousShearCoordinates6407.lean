@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionBinaryLower.GradedShearLine6407
+import ProximityPrize.SubmissionBinaryLower.GroupOfGradedShearLine6407
 set_option Elab.async false
 
 -- merged module HomogeneousShearBounds6407

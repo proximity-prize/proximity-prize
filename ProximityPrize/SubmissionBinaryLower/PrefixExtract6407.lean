@@ -1,5 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.PrefixBranch6407
-import ProximityPrize.SubmissionBinaryLower.PrefixForestResultant6407
+import ProximityPrize.SubmissionBinaryLower.GroupOfPrefixForestResultant6407
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix

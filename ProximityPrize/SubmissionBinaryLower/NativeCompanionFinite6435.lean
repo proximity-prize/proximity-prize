@@ -41,7 +41,7 @@ theorem total {D : KerD45Data} {s : KerD45Syzygy D}
     (Rn : R≠0) (Tn : T≠0) (Φn : A.secondPhi B≠0)
     (norm : (D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<445000)
+    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<469000)
     (cap : ∀ i,D.k i≤3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (Pn : A.P≠0) :
@@ -54,9 +54,11 @@ theorem total {D : KerD45Data} {s : KerD45Syzygy D}
     let o := spatialDegree A.layer.next
     let b : ℤ := D.n1
     let z : ℤ := (B6407ScaledShearPullback.denominator (D.gj 2)).natDegree
-    ∃ t : Case, 0 ≤ score t k l pole a d o z i b (spatialDegree A.P)
+    ∃ t : Case, (t=.logarithm → rationalDerivative (ext R*ext T)=0) ∧ 0 ≤ score t k l pole a d o z i b (spatialDegree A.P)
+      (t.cap (NativeAlphaData.bound4 D s-2097152)) ∧
+      0 ≤ scoreB t k l pole a d o z i b (spatialDegree A.P)
       (t.cap (NativeAlphaData.bound4 D s-2097152)) := by
-  obtain ⟨t,v,vn,bound,vpoint⟩ := normalized35 A p0 qn r p2 q2 r2 Rn Tn norm
+  obtain ⟨t,v,vn,prod,bound,vpoint⟩ := normalized35 A p0 qn r p2 q2 r2 Rn Tn norm
   let k := nativeDeterminantValue p q r
   let u := nativeShiftedQuotient s q r
   let a := planeMap (D.gj 2)
@@ -121,25 +123,33 @@ theorem total {D : KerD45Data} {s : KerD45Syzygy D}
   have vs : (∑ x∈set,val x)=spatialDegree k-4*(D.n3:ℤ) := by
     dsimp only [val]
     rw [Finset.sum_sub_distrib,← Finset.mul_sum,ks,three]
-  refine ⟨t,?_⟩
+  refine ⟨t,prod,?_⟩
   have ps := sum_extension A.P Pn _ cp
   have dv : (∑ x∈set,ord x v) = spatialDegree v :=
     sum_ord_eq_intDegree v set (Finset.subset_union_left.trans cv) (Finset.subset_union_right.trans cv)
   have row (x : L) (_ : x∈set) :
       0 ≤ score t (val x) (-ord x (ext u)) (pole x) (ord x (ext a)) (ord x (ext B.next))
         (ord x (ext A.layer.next)) (odd x) (squarePolarAllowance D x) (b x)
+        (ord x (ext A.P)) (ord x v) ∧
+      0 ≤ scoreB t (val x) (-ord x (ext u)) (pole x) (ord x (ext a)) (ord x (ext B.next))
+        (ord x (ext A.layer.next)) (odd x) (squarePolarAllowance D x) (b x)
         (ord x (ext A.P)) (ord x v) := by
     obtain ⟨ke,pt⟩ := vpoint x
     rw [pn]
     exact point x t _ ke pt
-  have total := Finset.sum_nonneg row
+  have total := Finset.sum_nonneg (fun x hx => (row x hx).1)
+  have totalB := Finset.sum_nonneg (fun x hx => (row x hx).2)
   change 0 ≤ score t (spatialDegree k-4*(D.n3:ℤ)) (-spatialDegree u) (A.secondPhiPoleDegree B)
+    (D.gj 2).natDegree (spatialDegree B.next) (spatialDegree A.layer.next) z
+    ((D.n0+D.n1:ℕ):ℤ) (D.n1:ℤ) (spatialDegree A.P)
+    (t.cap (NativeAlphaData.bound4 D s-2097152)) ∧
+      0 ≤ scoreB t (spatialDegree k-4*(D.n3:ℤ)) (-spatialDegree u) (A.secondPhiPoleDegree B)
     (D.gj 2).natDegree (spatialDegree B.next) (spatialDegree A.layer.next) z
     ((D.n0+D.n1:ℕ):ℤ) (D.n1:ℤ) (spatialDegree A.P)
     (t.cap (NativeAlphaData.bound4 D s-2097152))
   cases t <;>
-    simp only [score,Finset.sum_add_distrib,Finset.sum_sub_distrib,Finset.sum_neg_distrib,
-      ← Finset.mul_sum,vs,us,zs,asum',fs,ls,osum,bs,ps,dv] at total ⊢ <;>
-    linarith only [total,slots,bound]
+    simp only [score,scoreB,Finset.sum_add_distrib,Finset.sum_sub_distrib,Finset.sum_neg_distrib,
+      ← Finset.mul_sum,vs,us,zs,asum',fs,ls,osum,bs,ps,dv] at total totalB ⊢ <;>
+    constructor <;> linarith only [total,totalB,slots,bound]
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion35

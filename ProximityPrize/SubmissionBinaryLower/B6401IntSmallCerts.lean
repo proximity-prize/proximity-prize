@@ -1,5 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.B6401IntFarkas
-import ProximityPrize.SubmissionBinaryLower.B6401ResultantOrd
+import ProximityPrize.SubmissionBinaryLower.GroupOfB6401KerDOrders
 import Mathlib.Tactic
 
 set_option Elab.async false

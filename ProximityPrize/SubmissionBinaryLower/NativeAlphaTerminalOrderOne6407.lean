@@ -1,5 +1,5 @@
-import ProximityPrize.SubmissionBinaryLower.NativeAlphaSecondPlaneGeometry6407
-import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalSLowerLocal6407
+import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaCompanion6407
+import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaTerminalSLowerLocal6407
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace

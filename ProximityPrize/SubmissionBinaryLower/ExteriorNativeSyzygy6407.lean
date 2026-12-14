@@ -1,6 +1,6 @@
-import ProximityPrize.SubmissionBinaryLower.ExteriorRootCount6407
-import ProximityPrize.SubmissionBinaryLower.HardScalarResidual6407
-import ProximityPrize.SubmissionBinaryLower.MixedRegularTests6407
+import ProximityPrize.SubmissionBinaryLower.GroupOfExteriorRootCount6407
+import ProximityPrize.SubmissionBinaryLower.GroupOfHardScalarResidual6407
+import ProximityPrize.SubmissionBinaryLower.GroupOfPrefixFiniteChart6407
 import ProximityPrize.SubmissionBinaryLower.Binary6407Table4Common
 set_option Elab.async false
 
@@ -127,7 +127,7 @@ theorem p_zero_impossible (D : KerD45Data) (wf : D.W_F=5510000) (uniform : ∀ i
   have a2 : D.a2=D.Az.card := by simp [KerD45Data.a2,uniform]
   have a3 : D.a3=0 := by simp [KerD45Data.a3,uniform]
   rw [a1,a2,a3,wf] at h2a_le
-  have ha : 1479863≤D.Az.card := le_trans (by decide : 1479863 ≤ B6407HybridP64.A) D.hAz_card
+  have ha : 1479222≤D.Az.card := le_trans (by decide : 1479222 ≤ B6407HybridP64.A) D.hAz_card
   norm_num [wY] at h2a_le
   omega
 

@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.NativeCases6430
+import ProximityPrize.SubmissionBinaryLower.GroupOfBinary6410CertsT3Part2
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativeLabelAssembly
@@ -37,12 +38,12 @@ private theorem pure_resultant {D : KerD45Data} {s : KerD45Syzygy D} {p q r : K[
 private theorem pure_arithmetic (k a t n m v z : ℤ) (hn : 0 ≤ n) (hm : 0 ≤ m) (hv : 0 ≤ v)
     (resultant : 10*k-2*a ≤ 8*t-2097176) (lower : -n ≤ k)
     (finite : 3*a ≤ 10*k+9*(n+m)+4*n-27*v) (den : z ≤ k + 2*n + m) :
-    261054000000 < 1000000*t+2075927*n+1037751*m-1036757*v-143887*z := by
+    261607000000 < 1000000*t+1957222*n+978339*m-981694*v-164275*z := by
   linarith
 
 theorem pure_pricing6430 : PureSquarePricing := by
   intro u₀ u₁ q hq f window geom gate plane S P Az native gap z hz d low s p0 bn flat den red stable
-  apply payment_of_square_beta6430 hq window plane native gap d low den red stable
+  apply payment_of_square_beta6430 hq window (Nat.le_of_lt_succ geom.plane6408) native gap d low den red stable
   obtain ⟨p,Q,r,data,qn,_,p2,q2,r2,_,finite⟩ :=
     low_representative_pure_square_rows d low geom s p0 bn flat
   have lower := data.root_degree_lower6430 bn qn p2 q2 r2 low.orderCap d.primitiveFibre
