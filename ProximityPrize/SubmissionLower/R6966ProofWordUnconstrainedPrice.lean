@@ -1,5 +1,6 @@
+import ProximityPrize.SubmissionLower.Bidegree68
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.R6966ProofWordSurfacePrice
-import ArkLib.ToMathlib.RingTheory.MvPolynomial.Bidegree
 
 set_option Elab.async false
 
@@ -116,20 +117,20 @@ theorem affine (p:ι→Option (Fin 2)→K) (rows:I→Pol (Option (Fin 2)) K) (y 
     (shared:∀ x z,x≠z → ((hits (p x) rows)∩(hits (p z) rows)).card≤d) :
     Fintype.card ι*(A-d)^3≤3*((Fintype.card I-A)*y+(A-d))*((Fintype.card I-A)*s+(A-d))^2 := by
   let k:=A-d
-  let Y:=(Fintype.card I-A)*y+k
+  let ordY:=(Fintype.card I-A)*y+k
   let S:=(Fintype.card I-A)*s+k
   have kp:0<k:=by dsimp [k];omega
-  have ky:k≤Y:=Nat.le_add_left _ _
+  have ky:k≤ordY:=Nat.le_add_left _ _
   have ks:k≤S:=Nat.le_add_left _ _
   obtain ⟨own,other⟩:=separator_orders p rows A d enough shared
-  have onto:=interpolate_on p k (restrictBidegree (Fin 2) K (Y-1) (S-1)) (separator p rows 1) (by
+  have onto:=interpolate_on p k (restrictBidegree (Fin 2) K (ordY-1) (S-1)) (separator p rows 1) (by
     intro x Q
     apply bidegree.mpr
     have first:=mul_mem_restrictWeightAtMost (sep_weight p rows A y ordinate (fun i=>(bidegree.mp (height i)).1) enough x)
       (low_shift (-(p x)) k kp Q ordinate (fun q=>by cases q <;> simp [ordinate]))
     have second:=mul_mem_restrictWeightAtMost (sep_weight p rows A s seed (fun i=>(bidegree.mp (height i)).2) enough x)
       (low_shift (-(p x)) k kp Q seed (fun q=>by cases q <;> simp [seed]))
-    exact ⟨restrictWeightAtMost_mono _ (by dsimp only [Y];omega) first,
+    exact ⟨restrictWeightAtMost_mono _ (by dsimp only [ordY];omega) first,
       restrictWeightAtMost_mono _ (by dsimp only [S];omega) second⟩) own other
   have dim:=LinearMap.finrank_le_finrank_of_surjective onto
   rw [Module.finrank_pi_fintype,Finset.sum_const,Finset.card_univ,smul_eq_mul,finrank_restrictBidegree] at dim
@@ -138,14 +139,14 @@ theorem affine (p:ι→Option (Fin 2)→K) (rows:I→Pol (Option (Fin 2)) K) (y 
     rw [Nat.sub_add_cancel kp,Fintype.card_option,Fintype.card_fin] at v
     rwa [show k-1+(2+1)=k+2 by omega] at v
   rw [localDim,Nat.card_fin,Nat.sub_add_cancel (kp.trans_le ky),show S-1+2=S+1 by omega] at dim
-  have base:Fintype.card ι*(k*(k+1)*(k+2))≤3*Y*(S*(S+1)) := by
+  have base:Fintype.card ι*(k*(k+1)*(k+2))≤3*ordY*(S*(S+1)) := by
     nlinarith only [Nat.mul_le_mul_right 6 dim,congrArg (Fintype.card ι*·) (choose3 k),
-      congrArg ((3*Y)*·) (choose2 S)]
+      congrArg ((3*ordY)*·) (choose2 S)]
   have cross:k*(S+1)≤S*(k+1):=by nlinarith only [ks]
   have ck:k^2*(S+1)≤S*(k+1)*(k+2):=by
     nlinarith only [Nat.mul_le_mul_left k cross,Nat.zero_le (S*(k+1))]
-  have scaled:((k+1)*(k+2))*(Fintype.card ι*k^3)≤((k+1)*(k+2))*(3*Y*S^2):=by
-    nlinarith only [Nat.mul_le_mul_right (k^2) base,Nat.mul_le_mul_left (3*Y*S) ck]
+  have scaled:((k+1)*(k+2))*(Fintype.card ι*k^3)≤((k+1)*(k+2))*(3*ordY*S^2):=by
+    nlinarith only [Nat.mul_le_mul_right (k^2) base,Nat.mul_le_mul_left (3*ordY*S) ck]
   exact Nat.le_of_mul_le_mul_left scaled (by positivity)
 
 

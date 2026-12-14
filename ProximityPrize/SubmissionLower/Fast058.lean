@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.Cubic68
 import ProximityPrize.SubmissionLower.Fast052
 import ProximityPrize.SubmissionLower.RingHomShortcuts
 import ProximityPrize.SubmissionLower.Fast053
@@ -987,12 +988,7 @@ private theorem volume_cap2 {B J : ℝ} (hJ : 0 ≤ J) (hB : J ≤ B) :
       rw [hset, measure_empty, indicator_of_notMem hx]
   rw [volume_snoc_interval hm hJ (by fun_prop) (fun x hx => sub_nonneg.mpr (hx.2.trans hB)) hs]
   congr 1
-  have hd (x : ℝ) : HasDerivAt (fun x : ℝ => B * x - x ^ 2 / 2) (B - x) x := by
-    convert ((hasDerivAt_id' x).const_mul B).sub (((hasDerivAt_id' x).pow 2).div_const 2)
-      using 1
-    simp
-  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (fun x _ => hd x)
-    ((show Continuous (fun x : ℝ => B - x) by fun_prop).intervalIntegrable _ _)]
+  rw [CapIntegral68.cubic (fun x => B - x) J 0 0 (-1) B (by intro x; ring)]
   ring
 private theorem volume_cap3 {B J : ℝ} (hJ : 0 ≤ J) (hB : J ≤ B) :
     volume (cap3 B J) = ENNReal.ofReal (J ^ 2 * (2 * B - J) / 8) := by
@@ -1045,16 +1041,8 @@ private theorem volume_cap3 {B J : ℝ} (hJ : 0 ≤ J) (hB : J ≤ B) :
     exact mul_nonneg (by linarith) (by linarith)
   rw [volume_snoc_interval hm (by linarith) (by fun_prop) hn hs]
   congr 1
-  have hd (r : ℝ) :
-      HasDerivAt (fun r : ℝ => -(B - J / 2) * (J - 2 * r)^2 / 4)
-        ((J - 2 * r) * (B - J / 2)) r := by
-    have hl := ((hasDerivAt_id' r).const_mul 2).const_sub J
-    convert ((hl.pow 2).const_mul (-(B - J / 2))).div_const 4
-      using 1
-    simp
-    ring
-  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (fun r _ => hd r)
-    ((show Continuous (fun r : ℝ => (J - 2 * r) * (B - J / 2)) by fun_prop).intervalIntegrable _ _)]
+  rw [CapIntegral68.cubic (fun r => (J - 2*r) * (B - J/2)) (J/2) 0 0
+    (-2 * (B-J/2)) (J*(B-J/2)) (by intro x; ring)]
   ring
 theorem cap_volume32 (p : Shape) (hp : Chamber p) :
     32 * (volume (cap p)).toReal = (volume32 p : ℝ) := by
@@ -1108,21 +1096,13 @@ theorem cap_volume32 (p : Shape) (hp : Chamber p) :
     have hss := hsi.1
     exact div_nonneg (mul_nonneg (sq_nonneg _) (by linarith)) (by norm_num)
   rw [volume_snoc_interval hm ht (by fun_prop) hn hs]
-  let A : ℝ → ℝ := fun s =>
-    -(2 * b - 2 * j / 3) * (j - 3 * s)^3 / 72 + (j - 3 * s)^4 / 288
-  have hd (s : ℝ) : HasDerivAt A ((j - 3 * s)^2 * (2 * b - j + s) / 8) s := by
-    have hl := ((hasDerivAt_id' s).const_mul 3).const_sub j
-    dsimp [A]
-    convert (((hl.pow 3).const_mul (-(2 * b - 2 * j / 3))).div_const 72).add
-      ((hl.pow 4).div_const 288) using 1
-    simp
-    ring
   have hnn : 0 ≤ ∫ s in (0 : ℝ)..t, (j - 3 * s)^2 * (2 * b - j + s) / 8 :=
     intervalIntegral.integral_nonneg ht hn
-  rw [ENNReal.toReal_ofReal hnn, intervalIntegral.integral_eq_sub_of_hasDerivAt (fun s _ => hd s)
-    ((show Continuous (fun s : ℝ => (j - 3 * s)^2 * (2 * b - j + s) / 8)
-      by fun_prop).intervalIntegrable _ _)]
-  simp only [A, b, j, t, volume32, Int.cast_natCast, Int.cast_add, Int.cast_sub,
+  rw [ENNReal.toReal_ofReal hnn, CapIntegral68.cubic
+    (fun s => (j - 3 * s)^2 * (2 * b - j + s) / 8) t
+    (9/8) ((9*(2*b-j)-6*j)/8) ((j^2-6*j*(2*b-j))/8) (j^2*(2*b-j)/8)
+    (by intro x; ring)]
+  simp only [b, j, t, volume32, Int.cast_natCast, Int.cast_add, Int.cast_sub,
     Int.cast_mul, Int.cast_pow, Int.cast_ofNat]
   ring
 end K1_13_6_1_4_3

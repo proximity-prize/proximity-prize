@@ -1,3 +1,4 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.Wide50EulerPrimaryFamily
 import ProximityPrize.SubmissionLower.Final50Price
 import ProximityPrize.SubmissionLower.HighCore82258Source

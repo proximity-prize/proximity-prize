@@ -1,5 +1,5 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.R6966ProofNearBook
-import Mathlib.Tactic
 import ProximityPrize.SubmissionLower.R6966ProofSpreadInterval
 import ProximityPrize.SubmissionLower.R6960RescueSourceReceipt2
 import ProximityPrize.SubmissionLower.Z6969Pack0642

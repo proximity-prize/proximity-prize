@@ -1,3 +1,6 @@
+import ProximityPrize.SubmissionLower.SymCount68
+import ProximityPrize.SubmissionLower.Cubic68
+import ProximityPrize.SubmissionLower.Dual68
 import ProximityPrize.SubmissionLower.Fast058
 import ProximityPrize.SubmissionLower.Fast061
 import ProximityPrize.SubmissionLower.Fast062
@@ -2718,7 +2721,7 @@ private theorem flow_constant (f : Row 4) (a : Geom) :
     rw [MvPolynomial.coeff_C]
     split <;> simp
   simp [flowNumerator, partialFlow, separant, h]
-private def rowDual (f : Row 4) (P : Ideal GeoJets) : Row 4 →+* DualNumber (ChartRing f P) where
+private def rowDual (f : Row 4) (P : Ideal GeoJets) : Row 4 →+* TrivSqZeroExt (ChartRing f P) (ChartRing f P) where
   toFun Q := (onChart f P Q, inverseSeparant f P * onChart f P (flowNumerator f Q))
   map_zero' := by
     apply TrivSqZeroExt.ext
@@ -2754,7 +2757,7 @@ private theorem onChart_eq_zero {f : Row 4} {P : Ideal GeoJets} {Q : Row 4}
   Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mem_map_of_mem (localRowsMap f) h)
 theorem proof : K1_13_7_2_4.c1 := by
   intro f P _hp _hs hinv
-  let _ : CommRing (DualNumber (ChartRing f P)) := inferInstance
+  let _ : CommRing (TrivSqZeroExt (ChartRing f P) (ChartRing f P)) := inferInstance
   have hzero (Q : Row 4) (hQ : Q ∈ contraction P) : rowDual f P Q = 0 := by
     apply TrivSqZeroExt.ext
     · exact onChart_eq_zero hQ
@@ -2764,7 +2767,7 @@ theorem proof : K1_13_7_2_4.c1 := by
     apply TrivSqZeroExt.isUnit_iff_isUnit_fst.mpr
     change IsUnit (onChart f P (separant f))
     exact isUnit_iff_exists_inv.mpr ⟨inverseSeparant f P, separant_mul_inverse f P⟩
-  let e : ChartRing f P →+* DualNumber (ChartRing f P) :=
+  let e : ChartRing f P →+* TrivSqZeroExt (ChartRing f P) (ChartRing f P) :=
     chartLift (f := f) (P := P) (rowDual f P) hzero hunit
   have he (Q : Row 4) : e (onChart f P Q) = rowDual f P Q :=
     chartLift_onChart _ _ _ Q
@@ -5153,18 +5156,7 @@ private theorem volume_by_last {n : ℕ} {S : Set (Fin (n + 1) → ℝ)}
 private theorem integral_cubic (a b c d t : ℝ) :
     (∫ x in (0 : ℝ)..t, a + b * x + c * x ^ 2 + d * x ^ 3) =
       a * t + b * t ^ 2 / 2 + c * t ^ 3 / 3 + d * t ^ 4 / 4 := by
-  have hcont : Continuous (fun x : ℝ => a + b * x + c * x ^ 2 + d * x ^ 3) := by
-    fun_prop
-  have hD (x : ℝ) :
-      HasDerivAt (fun x => a * x + b * x ^ 2 / 2 + c * x ^ 3 / 3 + d * x ^ 4 / 4)
-        (a + b * x + c * x ^ 2 + d * x ^ 3) x := by
-    have hx := hasDerivAt_id' x
-    convert (((hx.const_mul a).add (((hx.pow 2).const_mul b).div_const 2)).add
-      (((hx.pow 3).const_mul c).div_const 3)).add (((hx.pow 4).const_mul d).div_const 4)
-      using 1
-    ring
-  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (fun x _ => hD x)
-    (hcont.intervalIntegrable _ _)]
+  rw [CapIntegral68.cubic (fun x => a + b*x + c*x^2 + d*x^3) t d c b a (by intro x; ring)]
   ring
 private theorem integral_affine (a b t : ℝ) :
     (∫ x in (0 : ℝ)..t, a + b * x) = a * t + b * t ^ 2 / 2 := by

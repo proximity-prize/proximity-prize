@@ -1,15 +1,7 @@
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.LinearAlgebra.Matrix.Rank
-import Mathlib.Algebra.BigOperators.Associated
-import Mathlib.RingTheory.Artinian.Module
-import Mathlib.RingTheory.Trace.Basic
-import Mathlib.LinearAlgebra.Projection
-import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
-import Mathlib.RingTheory.Ideal.Quotient.Operations
-import Mathlib.RingTheory.DedekindDomain.PID
-import Mathlib.RingTheory.Trace.Quotient
-import Mathlib.RingTheory.DiscreteValuationRing.TFAE
+import ProximityPrize.SubmissionLower.Trace78
+import ProximityPrize.SubmissionLower.PID78
+import ProximityPrize.SubmissionLower.Basis78
+import ProximityPrize.Benchmark.TargetLower
 
 section ZMerged_R6960CollisionTameSmith
 set_option Elab.async false

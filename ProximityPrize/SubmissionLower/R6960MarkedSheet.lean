@@ -1,6 +1,5 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.R6960QuadraticProjection
-import Mathlib.RingTheory.EuclideanDomain
-import Mathlib.GroupTheory.GroupAction.Basic
 
 set_option Elab.async false
 

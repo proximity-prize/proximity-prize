@@ -1,3 +1,4 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.FrontBranch3
 import ProximityPrize.SubmissionLower.R6960Front6960Rank2
 import ProximityPrize.SubmissionLower.R6960Low6960SurfaceLinearFour
@@ -13,9 +14,7 @@ import ProximityPrize.SubmissionLower.Final50Price
 import ProximityPrize.SubmissionLower.HighCore82258PrefixProcess
 import ProximityPrize.SubmissionLower.Low48BentCycle
 import ProximityPrize.SubmissionLower.Low48BentCycleCap
-import Mathlib.Algebra.MvPolynomial.Coeff
 import ProximityPrize.SubmissionLower.Wide50EulerPrimaryFamily
-import Mathlib.RingTheory.Localization.Integer
 import ProximityPrize.SubmissionLower.Shared50ShapeRankBase
 import ProximityPrize.SubmissionLower.ListProofA
 import ProximityPrize.SubmissionLower.Pack_K1_14_3_2_7Proof
@@ -24,12 +23,7 @@ import ProximityPrize.SubmissionLower.R6960Front6960Rank4
 import ProximityPrize.SubmissionLower.HighCore82258Source
 import ProximityPrize.SubmissionLower.R6960RetainedCompressionPureNodes
 import ProximityPrize.SubmissionLower.R6960RetainedCompressionDiscriminant
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.RingTheory.Localization.NumDen
-import Mathlib.RingTheory.Polynomial.GaussLemma
-import Mathlib.RingTheory.AdjoinRoot
 import ProximityPrize.SubmissionLower.R6960ChartIntegrality
-import Mathlib.LinearAlgebra.Basis.SMul
 
 section ZMerged_R6960Front6960Rank3
 set_option Elab.async false

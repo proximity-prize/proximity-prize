@@ -1,8 +1,4 @@
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic
 import ProximityPrize.SubmissionLower.Fast074
-import Mathlib.Algebra.BigOperators.Intervals
 import ProximityPrize.SubmissionLower.Z6969Pack0832
 import ProximityPrize.SubmissionLower.HighCore82258PrefixProcess
 import ProximityPrize.SubmissionLower.FrontBranch3

@@ -276,7 +276,7 @@ theorem height_comap3_ge_two_of_coeff3 {W : Ideal GeoJets} (hWp : W.IsPrime)
   have hdm := MvPolynomial.degreeOf_mul_eq (n := (3 : Fin 4)) hgen_irr.ne_zero hR0
   rw [← hR, hdeg0] at hdm
   have hft : (toGen f).degreeOf 3 = (shape f).t :=
-    MvPolynomial.degreeOf_map_of_injective (IsFractionRing.injective (Polynomial Geom) GenericField) f 3
+    MvPolynomial.degreeOf_injective103 (IsFractionRing.injective (Polynomial Geom) GenericField) f 3
   omega
 
 /-- If `W` is a height-2 prime containing irreducible `f` (`1 ≤ (shape f).t`) AND some `g : Row 4`
@@ -324,7 +324,7 @@ theorem cyl_not_bound_77 {w_msg : I → K} {Γ Γ_cyl : Finset K} {s : K → Pol
     let c0 : BJHCap := (bf, jf, 0)
     let c0_sep : BJHCap := (max (pb - 1) (max (j1 - 3) 4), max (j1 - 3) 4, 0)
     let c2_s : BJHCap := (max bf (jf + 2), jf + 2, 1)
-    let c4_s2 : BJHCap := bjhLiftedCap ⟨max pb (j1 + 1), j1 + 1, 1⟩ 133437
+    let c4_s2 : BJHCap := bjhLiftedCap ⟨max pb (j1 + 1), j1 + 1, 1⟩ 133442
     Γ_cyl.card ≤ bvpTerm c0 c0_sep c2_s c2_s c4_s2 1 + cdivNat (bjhMixFast c0 c0_sep c2_s c2_s c0) 13824 := by
   classical
   dsimp only
@@ -333,14 +333,14 @@ theorem cyl_not_bound_77 {w_msg : I → K} {Γ Γ_cyl : Finset K} {s : K → Pol
   let c0_sep : BJHCap := (max (pb - 1) (max (j1 - 3) 4), max (j1 - 3) 4, 0)
   let c2_s : BJHCap := (max bf (jf + 2), jf + 2, 1)
   let p_s2 : Shape := ⟨max pb (j1 + 1), j1 + 1, 1⟩
-  let c4_s2_b : BJHCap := bjhLiftedCap p_s2 133437
+  let c4_s2_b : BJHCap := bjhLiftedCap p_s2 133442
   have hch0 : Chamber3 c0 := ⟨by dsimp only [c0, jf]; omega, by dsimp only [c0, bf, jf, pb]; omega⟩
   have hch_sep : Chamber3 c0_sep := ⟨by dsimp only [c0_sep]; omega, by dsimp only [c0_sep]; omega⟩
   have hch2 : Chamber3 c2_s := ⟨by dsimp only [c2_s, jf]; omega, by dsimp only [c2_s, bf, jf]; omega⟩
   have hp_s2 : K1_13_7_1.Chamber p_s2 := ⟨by dsimp only [p_s2]; omega, by dsimp only [p_s2]; omega⟩
   have hch4 : Chamber3 c4_s2_b := by
     unfold c4_s2_b bjhLiftedCap Chamber3; dsimp only
-    have hmin := min_le_right (min (1 + 133437) ((2 + 133437 * p_s2.t) / 2)) ((4 + 133437 * (p_s2.j - 2)) / 4)
+    have hmin := min_le_right (min (1 + 133442) ((2 + 133442 * p_s2.t) / 2)) ((4 + 133442 * (p_s2.j - 2)) / 4)
     exact ⟨by omega, le_max_right _ _⟩
   have hc2_coords : 4 ≤ c2_s.2.1 ∧ 1 ≤ c2_s.2.2 ∧ c2_s.2.1 ≤ c2_s.1 := by dsimp only [c2_s, bf, jf]; omega
   have hf_all : ∀ m ∈ (oldEmbedding (toGeneric f)).support, Allowed3 c0 m :=
@@ -605,7 +605,7 @@ theorem cyl_not_bound_77 {w_msg : I → K} {Γ Γ_cyl : Finset K} {s : K → Pol
               (Ideal.mem_minimalPrimesFinset.mp hC4m).le (Ideal.mem_sup_right (Ideal.mem_span_singleton_self _)),
               hsepC,
               flow_allowed3_of_box hlf_box (by dsimp only [c2_s, bf, jf, p_s2, pb]; omega) (by dsimp only [c2_s, jf, p_s2]; omega),
-              fun x y => bvpPoly_allowed3_mono hp_s2 le_rfl hlf_box (by omega : 133442 ≤ 133437 + 5) le_rfl le_rfl le_rfl x y,
+              fun x y => bvpPoly_allowed3_mono hp_s2 le_rfl hlf_box (by omega : 133439 ≤ 133442 + 5) le_rfl le_rfl le_rfl x y,
               row4_allowed3_of_box (by
                 have hs := shape_separant_le hlf_box
                 exact ⟨hs.1.trans (by simp [c0, bf, p_s2, pb]; omega), hs.2.1.trans (by simp [c0, jf, p_s2]; omega), hs.2.2⟩),
@@ -667,8 +667,8 @@ theorem pure_sing_bound_77 {w_msg : I → K} {Γ Γ_sing : Finset K} {s : K → 
     let c2_s : BJHCap := (max bf (jf + 2), jf + 2, 1)
     let p_s1 : Shape := ⟨max (pb - 1) (max (j1 - 3) 4), max (j1 - 3) 4, max 1 (t1 - 1)⟩
     let p_s2 : Shape := ⟨max pb (j1 + 1), j1 + 1, 1⟩
-    let c4_s1 : BJHCap := if 2 ≤ t1 then bjhLiftedCap p_s1 133437 else (4, 4, 1)
-    let c4_s2 : BJHCap := bjhLiftedCap p_s2 133437
+    let c4_s1 : BJHCap := if 2 ≤ t1 then bjhLiftedCap p_s1 133442 else (4, 4, 1)
+    let c4_s2 : BJHCap := bjhLiftedCap p_s2 133442
     let c4_j : BJHCap := (max c4_s1.1 c4_s2.1, max c4_s1.2.1 c4_s2.2.1, max c4_s1.2.2 c4_s2.2.2)
     have hch0 : Chamber3 c0 := ⟨by dsimp only [c0, jf]; omega, by dsimp only [c0, bf, jf, pb]; omega⟩
     have hch_sep : Chamber3 c0_sep := ⟨by dsimp only [c0_sep]; omega, by dsimp only [c0_sep]; omega⟩
@@ -678,12 +678,12 @@ theorem pure_sing_bound_77 {w_msg : I → K} {Γ Γ_sing : Finset K} {s : K → 
     have hch_s1 : Chamber3 c4_s1 := by
       unfold c4_s1; split_ifs
       · unfold bjhLiftedCap Chamber3; dsimp only
-        have hmin := min_le_right (min (1 + 133437) ((2 + 133437 * p_s1.t) / 2)) ((4 + 133437 * (p_s1.j - 2)) / 4)
+        have hmin := min_le_right (min (1 + 133442) ((2 + 133442 * p_s1.t) / 2)) ((4 + 133442 * (p_s1.j - 2)) / 4)
         exact ⟨by omega, le_max_right _ _⟩
       · exact ⟨by decide, by decide⟩
     have hch_s2 : Chamber3 c4_s2 := by
       unfold c4_s2 bjhLiftedCap Chamber3; dsimp only
-      have hmin := min_le_right (min (1 + 133437) ((2 + 133437 * p_s2.t) / 2)) ((4 + 133437 * (p_s2.j - 2)) / 4)
+      have hmin := min_le_right (min (1 + 133442) ((2 + 133442 * p_s2.t) / 2)) ((4 + 133442 * (p_s2.j - 2)) / 4)
       exact ⟨by omega, le_max_right _ _⟩
     have hch4 : Chamber3 c4_j := ⟨by
       have h1 := hch_s1.1; have h2 := hch_s2.1; dsimp only [c4_j]; omega, by
@@ -734,9 +734,9 @@ theorem pure_sing_bound_77 {w_msg : I → K} {Γ Γ_sing : Finset K} {s : K → 
                 have h1 := shape_iter_separant_le hf_box k
                 exact ⟨h1.1.trans (by dsimp only [p_s1, pb]; omega), h1.2.1.trans (by dsimp only [p_s1]; omega),
                   h1.2.2.trans (by dsimp only [p_s1]; omega)⟩
-              have hbvp_s1 : ∀ x y m, m ∈ (bvpPoly 133442 (separant^[k] f) 133437 x y).support → Allowed3 c4_j m := by
-                have hc4_eq : c4_s1 = bjhLiftedCap p_s1 133437 := if_pos ht1_2
-                exact fun x y => bvpPoly_allowed3_mono hp_s1 (by dsimp only [p_s1]; omega) hg_box (by omega : 133442 ≤ 133437 + 5)
+              have hbvp_s1 : ∀ x y m, m ∈ (bvpPoly 133439 (separant^[k] f) 133442 x y).support → Allowed3 c4_j m := by
+                have hc4_eq : c4_s1 = bjhLiftedCap p_s1 133442 := if_pos ht1_2
+                exact fun x y => bvpPoly_allowed3_mono hp_s1 (by dsimp only [p_s1]; omega) hg_box (by omega : 133439 ≤ 133442 + 5)
                   (hc4_eq ▸ le_max_left _ _) (hc4_eq ▸ le_max_left _ _) (hc4_eq ▸ le_max_left _ _) x y
               have hsep_s1 : ∀ m ∈ (oldEmbedding (toGeneric (separant (separant^[k] f)))).support, Allowed3 c0 m := by
                 have hs := shape_separant_le hg_box
@@ -752,8 +752,8 @@ theorem pure_sing_bound_77 {w_msg : I → K} {Γ Γ_sing : Finset K} {s : K → 
                 have h1 := shape_lowerFlow_le hb1 (by omega : 2 ≤ j1) hqb hqj
                 exact ⟨h1.1.trans (by dsimp only [p_s2, pb]; omega), h1.2.1, h1.2.2⟩
               by_cases hlfC : toGeneric (lowerFlow q_C) ∈ C4
-              · have hbvp_s2 : ∀ x y m, m ∈ (bvpPoly 133442 (lowerFlow q_C) 133437 x y).support → Allowed3 c4_j m :=
-                  fun x y => bvpPoly_allowed3_mono hp_s2 le_rfl hlf_box (by omega : 133442 ≤ 133437 + 5)
+              · have hbvp_s2 : ∀ x y m, m ∈ (bvpPoly 133439 (lowerFlow q_C) 133442 x y).support → Allowed3 c4_j m :=
+                  fun x y => bvpPoly_allowed3_mono hp_s2 le_rfl hlf_box (by omega : 133439 ≤ 133442 + 5)
                     (le_max_right _ _) (le_max_right _ _) (le_max_right _ _) x y
                 have hsep_s2 : ∀ m ∈ (oldEmbedding (toGeneric (separant (lowerFlow q_C)))).support, Allowed3 c0 m := by
                   have hs := shape_separant_le hlf_box
@@ -770,9 +770,9 @@ theorem pure_sing_bound_77 {w_msg : I → K} {Γ Γ_sing : Finset K} {s : K → 
                 have h0 := row4_allowed3_of_box hlf_box m hm
                 have hc4s2_ge : p_s2.b ≤ c4_s2.1 ∧ p_s2.j ≤ c4_s2.2.1 := by
                   unfold c4_s2 bjhLiftedCap; dsimp only
-                  have hJ : p_s2.j ≤ 4 + 133437 * (p_s2.j - 2) := by dsimp only [p_s2]; omega
-                  have hB : p_s2.b ≤ max (1 + 133437 * (p_s2.b - 1)) (4 + 133437 * (p_s2.j - 2)) :=
-                    (by dsimp only [p_s2]; omega : p_s2.b ≤ 1 + 133437 * (p_s2.b - 1)).trans (le_max_left _ _)
+                  have hJ : p_s2.j ≤ 4 + 133442 * (p_s2.j - 2) := by dsimp only [p_s2]; omega
+                  have hB : p_s2.b ≤ max (1 + 133442 * (p_s2.b - 1)) (4 + 133442 * (p_s2.j - 2)) :=
+                    (by dsimp only [p_s2]; omega : p_s2.b ≤ 1 + 133442 * (p_s2.b - 1)).trans (le_max_left _ _)
                   exact ⟨hB, hJ⟩
                 exact allowed3_mono (hc4s2_ge.1.trans (le_max_right _ _)) (hc4s2_ge.2.trans (le_max_right _ _)) (Nat.zero_le _) h0
           · -- `¬ VanishesTo C4 Q_W l_cut` ⇒ `∃ β, multiOrder β < l_cut ∧ hasseDeriv β (toGeneric Q_W) ∉ C4`! Branch 5 (`hasZero`)!
@@ -923,7 +923,7 @@ theorem canonFactors_spec {g : Row 4} (hg0 : g ≠ 0) :
         have hmt := hmul.2.2; rw [h1, h1t] at hmt
         change (shape4 (↑u : GenJets)).t = 0; omega
       apply hpd_zero_of_deg0
-      unfold genToGeo; rw [MvPolynomial.degreeOf_map_of_injective (algebraMap GenericField GeoField).injective]; exact ht0
+      unfold genToGeo; rw [MvPolynomial.degreeOf_injective103 (algebraMap GenericField GeoField).injective]; exact ht0
     obtain ⟨u, hu⟩ := UniqueFactorizationMonoid.factors_prod hgk0
     have hprod_W : genToGeo (UniqueFactorizationMonoid.factors (toGen g)).prod ∈ W := by
       have heq : (UniqueFactorizationMonoid.factors (toGen g)).prod = (↑u⁻¹ : GenJets) * toGen g := by
@@ -971,7 +971,7 @@ theorem canonFactors_spec {g : Row 4} (hg0 : g ≠ 0) :
     have hq_t1 : 1 ≤ (shape4 q).t := by
       by_contra h0; push_neg at h0
       have hdeg0 : (genToGeo q).degreeOf 3 = 0 := by
-        unfold genToGeo; rw [MvPolynomial.degreeOf_map_of_injective (algebraMap GenericField GeoField).injective]
+        unfold genToGeo; rw [MvPolynomial.degreeOf_injective103 (algebraMap GenericField GeoField).injective]
         change (shape4 q).t = 0; omega
       exact hqpd (hpd_zero_of_deg0 _ hdeg0 ▸ W.zero_mem)
     have hq_facs : q ∈ facs := Finset.mem_filter.mpr ⟨Multiset.mem_toFinset.mpr hq_in_m, hq_t1⟩
@@ -1379,7 +1379,7 @@ theorem sing_ni_k_step_77 {w_msg : I → K} {Γ Γ_k : Finset K} {s : K → Poly
     let c1 : BJHCap := (q₁.b, q₁.j, 0)
     let c2k : BJHCap := (max bfk (jfk + 1), jfk + 1, 1)
     let c3pk : BJHCap := (max (bfk - 1) 4, max (jfk - 2) 4, 0)
-    let c4bk : BJHCap := bjhLiftedCap ⟨pbk, jk, tk⟩ 133437
+    let c4bk : BJHCap := bjhLiftedCap ⟨pbk, jk, tk⟩ 133442
     Γ_k.card ≤ bvpTerm c0k c1 c2k c1 c4bk 1 + bvpTerm c0k c1 c2k c3pk c4bk 1 := by
   classical
   dsimp only
@@ -1461,7 +1461,7 @@ theorem sing_ni_k_bound_77 {w_msg : I → K} {Γ Γ_ni : Finset K} {s : K → Po
       have hle : max (max 1 (b1 - k)) (max 3 (j1 - 3 * k)) ≤ pb := by
         have hj3 : 3 ≤ j1 := by
           have h3 := Koala6978.Jet4.Subcase2bSound.shape4_three_t_le_j (toGen f)
-          have ht_eq : (shape4 (toGen f)).t = (shape f).t := MvPolynomial.degreeOf_map_of_injective (IsFractionRing.injective (Polynomial Geom) GenericField) f 3
+          have ht_eq : (shape4 (toGen f)).t = (shape f).t := MvPolynomial.degreeOf_injective103 (IsFractionRing.injective (Polynomial Geom) GenericField) f 3
           have hj_eq : (shape4 (toGen f)).j = (shape f).j := by
             have hsupp : (toGen f).support = f.support :=
               MvPolynomial.support_map_of_injective _ (IsFractionRing.injective (Polynomial Geom) GenericField)
@@ -1508,7 +1508,7 @@ theorem sing_ni_k_step_77_cov {w_msg : I → K} {Γ Γ_k : Finset K} {s : K → 
     let c1 : BJHCap := (q₁.b, q₁.j, 0)
     let c2k : BJHCap := (max bfk (jfk + 1), jfk + 1, 1)
     let c3pk : BJHCap := (max (bfk - 1) 4, max (jfk - 2) 4, 0)
-    let c4bk : BJHCap := bjhLiftedCap ⟨pbk, jk, tk⟩ 133437
+    let c4bk : BJHCap := bjhLiftedCap ⟨pbk, jk, tk⟩ 133442
     Γ_k.card ≤ bvpTerm c0k c1 c2k c1 c4bk 1 + bvpTerm c0k c1 c2k c3pk c4bk 1 := by
   classical
   dsimp only
@@ -1596,7 +1596,7 @@ theorem sing_ni_k_bound_77_cov {w_msg : I → K} {Γ Γ_ni : Finset K} {s : K �
       have hle : max (max 1 (b1 - k)) (max 3 (j1 - 3 * k)) ≤ pb := by
         have hj3 : 3 ≤ j1 := by
           have h3 := Koala6978.Jet4.Subcase2bSound.shape4_three_t_le_j (toGen f)
-          have ht_eq : (shape4 (toGen f)).t = (shape f).t := MvPolynomial.degreeOf_map_of_injective (IsFractionRing.injective (Polynomial Geom) GenericField) f 3
+          have ht_eq : (shape4 (toGen f)).t = (shape f).t := MvPolynomial.degreeOf_injective103 (IsFractionRing.injective (Polynomial Geom) GenericField) f 3
           have hj_eq : (shape4 (toGen f)).j = (shape f).j := by
             have hsupp : (toGen f).support = f.support :=
               MvPolynomial.support_map_of_injective _ (IsFractionRing.injective (Polynomial Geom) GenericField)

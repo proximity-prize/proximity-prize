@@ -1,11 +1,9 @@
+import ProximityPrize.SubmissionLower.Norm78
+import ProximityPrize.SubmissionLower.FactorVal78
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.R6960MarkedSheet
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.FieldTheory.RatFunc.Valuation
-import Mathlib.RingTheory.Norm.Transitivity
 import ProximityPrize.SubmissionLower.R6960MarkedEvaluationLedger
-import Mathlib.FieldTheory.Galois.Basic
 import ProximityPrize.SubmissionLower.R6960CollisionTameBranch
-import Mathlib.RingTheory.Valuation.LocalSubring
 
 set_option Elab.async false
 

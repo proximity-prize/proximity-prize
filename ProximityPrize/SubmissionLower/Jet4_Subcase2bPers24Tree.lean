@@ -1,18 +1,5 @@
 import ProximityPrize.SubmissionLower.Jet4_Subcase2bPers24Defs
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bPers24Mrl_0
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bPers24Mrl_1
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bPers24Mrl_2
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bPers24Mrl_3
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bPers24Mrl_4
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bPers24Mrl_5
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bPers24Mrl_6
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bPers24Mrl_7
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bPers24Mrl_8
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bPers24Mrl_9
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bPers24Mrl_10
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bPers24Mrl_11
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bPers24Mrl_12
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bPers24Mrl_13
+import ProximityPrize.SubmissionLower.Jet4_Subcase2bPers24Mrl_Group0
 
 set_option autoImplicit false
 set_option Elab.async false
@@ -35,7 +22,7 @@ export Koala6978.Jet4.Subcase2bPers24Defs (PersTree checkPersTree checkPersTree_
 
 /-- Upgraded per-step bound adding `eV` into `c2`'s total linear weight (`Lw_tot = eV + Lw`). -/
 def cellStepCostR2 (a0 a1 a2 a3 : ℕ) (r0 r1 r2 r3 : List (ℕ × ℕ)) (W_need r : ℕ) : ℕ :=
-  let eV0 := if a0 == 0 then 0 else (a0 * evalBucketRVGo r false 0 r0) / 1000000
+  let eV0 := max (if a0 == 0 then 0 else (a0 * evalBucketRVGo r false 0 r0) / 1000000) ((r - 14) * Knapsack81.minWeight a0)
   let eV1 := if a1 == 0 then 0 else (a1 * evalBucketRVGo r false 0 r1) / 1000000
   let eV2 := if a2 == 0 then 0 else (a2 * evalBucketRVGo r false 0 r2) / 1000000
   let eV3 := if a3 == 0 then 0 else (a3 * evalBucketRVGo r false 0 r3) / 1000000
@@ -55,7 +42,7 @@ def cellStepCost2 (a0 a1 a2 a3 ci0 ci1 ci2 ci3 W_need r : ℕ) : ℕ :=
   cellStepCostR2 a0 a1 a2 a3 (mrlEnvGet 0 ci0) (mrlEnvGet 1 ci1) (mrlEnvGet 2 ci2) (mrlEnvGet 3 ci3) W_need r
 
 def cellStepCostR2Fast (a0 a1 a2 a3 : ℕ) (r0 r1 r2 r3 : List (ℕ × ℕ)) (W_need r : ℕ) : ℕ :=
-  let eV0 := bif Nat.beq a0 0 then 0 else Nat.div (Nat.mul a0 (evalBucketRVGoFast r false 0 r0)) 1000000
+  let eV0 := max (bif Nat.beq a0 0 then 0 else Nat.div (Nat.mul a0 (evalBucketRVGoFast r false 0 r0)) 1000000) ((r - 14) * Knapsack81.minWeight a0)
   let eV1 := bif Nat.beq a1 0 then 0 else Nat.div (Nat.mul a1 (evalBucketRVGoFast r false 0 r1)) 1000000
   let eV2 := bif Nat.beq a2 0 then 0 else Nat.div (Nat.mul a2 (evalBucketRVGoFast r false 0 r2)) 1000000
   let eV3 := bif Nat.beq a3 0 then 0 else Nat.div (Nat.mul a3 (evalBucketRVGoFast r false 0 r3)) 1000000
@@ -130,7 +117,7 @@ def checkPersLeaf2 (target wKill need : ℕ) (a0 b0 a1 b1 a2 b2 a3 b3 ci0 ci1 ci
   (ci0 < 32) && (ci1 < 32) && (ci2 < 32) && (ci3 < 32) &&
   (b0 == 0 || 1 <= ci0) && (b1 == 0 || 1 <= ci1) && (b2 == 0 || 1 <= ci2) && (b3 == 0 || 1 <= ci3) &&
   (ub0 <= persCaps[ci0]!) && (ub1 <= persCaps[ci1]!) && (ub2 <= persCaps[ci2]!) && (ub3 <= persCaps[ci3]!) &&
-  (W_need == 0 || (W_need <= wKill && sumUb < target && capW8000 (W_need - 1) <= target - sumUb)) &&
+  (W_need == 0 || (W_need <= wKill && sumUb < target && capW8000 (min (W_need - 1) 534) <= target - sumUb)) &&
   let r0 := mrlEnvGet 0 ci0; let r1 := mrlEnvGet 1 ci1; let r2 := mrlEnvGet 2 ci2; let r3 := mrlEnvGet 3 ci3
   (checkPersLeafGoR2Step 8 need a0 a1 a2 a3 r0 r1 r2 r3 W_need 6 0 250 ||
    checkPersLeafGoR2Step 2 need a0 a1 a2 a3 r0 r1 r2 r3 W_need 6 0 900 ||
@@ -403,8 +390,8 @@ private theorem mem_symPow_of_mul_not_mem {k ι : Type*} [Field k]
 private theorem persData_lookup {b j t : ℕ}
     (ht1 : 1 ≤ t) (ht3 : t ≤ 3) (h3tj : 3 * t ≤ j) (hj10 : j ≤ 10)
     (hb1 : 1 ≤ b) (hbmax : b ≤ maxPersistentB j) (h2bt : j ≤ 2 * b + t) :
-    ∃ idx < 289, persData24[idx]!.1 = b ∧ persData24[idx]!.2.1 = j ∧ persData24[idx]!.2.2.1 = t := by
-  have hsz : persData24.size = 289 := persData_sz
+    ∃ idx < 317, persData24[idx]!.1 = b ∧ persData24[idx]!.2.1 = j ∧ persData24[idx]!.2.2.1 = t := by
+  have hsz : persData24.size = 317 := persData_sz
   have hcov := List.all_eq_true.mp persData_cov_chk (t - 1) (List.mem_range.mpr (by omega))
   dsimp only at hcov
   rw [show t - 1 + 1 = t by omega] at hcov
@@ -421,7 +408,7 @@ private theorem persData_lookup {b j t : ℕ}
   · exact he_eq.1.2
   · exact he_eq.2
 
-private theorem persData_props {idx : ℕ} (hidx : idx < 289) :
+private theorem persData_props {idx : ℕ} (hidx : idx < 317) :
     let e := persData24[idx]!
     let b := e.1; let j := e.2.1; let t := e.2.2.1
     let tp := e.2.2.2.1; let ba8 := e.2.2.2.2.1; let bas := e.2.2.2.2.2
@@ -429,14 +416,14 @@ private theorem persData_props {idx : ℕ} (hidx : idx < 289) :
     let cR := chShape ⟨b, j, t⟩
     let cw := capW8000 (b + 5 * j + 9 * t) * CAP_UNIT
     (1 ≤ t ∧ t ≤ 3 ∧ 3 * t ≤ j ∧ j ≤ 10 ∧ 1 ≤ b ∧ b ≤ maxPersistentB j) ∧
-    (∀ k : Fin 4, totalPrice78 k b j t ≤ tp) ∧
+    (∀ k : Fin 9, totalPrice78 k b j t ≤ tp) ∧
     tp ≤ 27500 * CAP_UNIT ∧
     B_A g0 cR ⟨B_MAX24000, J_MAX24000, T_MAX24000⟩ / 1920 = ba8 ∧
     B_A g0 cR cR / 3840 = bas ∧
     bas < cw ∧
     25 ≤ capW8000 (b + 5 * j + 9 * t) ∧
     ba8 / (cw + 1 - bas) ≤ 289 := by
-  have hsz : persData24.size = 289 := persData_sz
+  have hsz : persData24.size = 317 := persData_sz
   have hi : idx < persData24.size := by omega
   have hm := List.all_eq_true.mp persData_entries_chk persData24[idx] (Array.getElem_mem_toList hi)
   rw [← getElem!_pos persData24 idx hi] at hm
@@ -455,7 +442,12 @@ private theorem persData_props {idx : ℕ} (hidx : idx < 289) :
   · exact hm.1.1.1.1.1.1.1.1.1.2
   · exact hm.1.1.1.1.1.1.1.1.2
   · exact hm.1.1.1.1.1.1.1.2
-  · exact hm.1.1.1.1.1.1.2
+  · exact hm.1.1.1.1.1.1.2.1.1.1.1.1
+  · exact hm.1.1.1.1.1.1.2.1.1.1.1.2
+  · exact hm.1.1.1.1.1.1.2.1.1.1.2
+  · exact hm.1.1.1.1.1.1.2.1.1.2
+  · exact hm.1.1.1.1.1.1.2.1.2
+  · exact hm.1.1.1.1.1.1.2.2
 
 private theorem wSubPers_props (wi : ℕ) (hwi : wi < PERS24_NW) :
     wSubPers24Get wi = wSubPers24[wi]! ∧
@@ -559,7 +551,7 @@ private theorem evalBucketRV_le (bk ci r L rat : ℕ)
   exact envDomPair_sound hdom
 
 private theorem minRatioOne_sound {bk ci idx L : ℕ}
-    (hbk : bk < 4) (hci : 1 ≤ ci) (hci32 : ci < 32) (hidx : idx < 289)
+    (hbk : bk < 4) (hci : 1 ≤ ci) (hci32 : ci < 32) (hidx : idx < 317)
     (hLlo : persLlo[bk]! ≤ L) (hLhi : L ≤ persLhi[bk]!)
     {m m1 : ℕ}
     (hm_gt : capW8000 (persData24[idx]!.1 + 5 * persData24[idx]!.2.1 + 9 * persData24[idx]!.2.2.1) * CAP_UNIT < m)
@@ -577,7 +569,7 @@ private theorem minRatioOne_sound {bk ci idx L : ℕ}
   rw [ite_eq_right (fun h => absurd h hci0)] at hchk
   dsimp only at hchk
   have hp := persData_props hidx
-  have hsz : persData24.size = 289 := persData_sz
+  have hsz : persData24.size = 317 := persData_sz
   have hi : idx < persData24.size := by omega
   have he := List.all_eq_true.mp hchk persData24[idx] (Array.getElem_mem_toList hi)
   rw [← getElem!_pos persData24 idx hi] at he
@@ -866,10 +858,10 @@ theorem pers_bad_total_mass_le_24_generic {k ι : Type*} [Field k] [CharP k K1.p
       1 ≤ s.t ∧ s.t ≤ 3 ∧ 3 * s.t ≤ s.j ∧ s.j ≤ 10 ∧ 1 ≤ s.b ∧ s.b ≤ maxPersistentB s.j)
     (hbad_gt : ∀ R ∈ badR,
       capW8000 (linWeight 1 5 9 (shape4 R)) * CAP_UNIT < ∑ i ∈ T.filter (fun i => R ∈ P i), w i)
-    (hbad_tp : ∀ R ∈ badR, ∃ kf : Fin 4,
+    (hbad_tp : ∀ R ∈ badR, ∃ kf : Fin 9,
       ∑ i ∈ T.filter (fun i => R ∈ P i), w i ≤ totalPrice78 kf (shape4 R).b (shape4 R).j (shape4 R).t)
     (hgood_cap : ∀ (W_cut : ℕ), 1 ≤ W_cut → W_cut ≤ wKill →
-      capW8000 (W_cut - 1) * CAP_UNIT < ∑ i ∈ T.filter (fun i => ∀ R ∈ badR, R ∉ P i), w i →
+      capW8000 (min (W_cut - 1) 534) * CAP_UNIT < ∑ i ∈ T.filter (fun i => ∀ R ∈ badR, R ∉ P i), w i →
       ∀ g : MvPolynomial (Fin 4) k, g ≠ 0 →
         (∀ i ∈ T.filter (fun i => ∀ R ∈ badR, R ∉ P i), g ∈ P i) →
         W_cut ≤ linWeight 1 5 9 (shape4 g))
@@ -896,14 +888,14 @@ theorem pers_bad_total_mass_le_24_generic {k ι : Type*} [Field k] [CharP k K1.p
   let mR (R : MvPolynomial (Fin 4) k) : ℕ := ∑ i ∈ TR R, w i
   let m1R (R : MvPolynomial (Fin 4) k) : ℕ := ∑ i ∈ TR1 R, w i
   have hR_idx (R : MvPolynomial (Fin 4) k) (hR : R ∈ badR) :
-      ∃ idx < 289, persData24[idx]!.1 = (shape4 R).b ∧ persData24[idx]!.2.1 = (shape4 R).j ∧
+      ∃ idx < 317, persData24[idx]!.1 = (shape4 R).b ∧ persData24[idx]!.2.1 = (shape4 R).j ∧
         persData24[idx]!.2.2.1 = (shape4 R).t := by
     obtain ⟨ht1, ht3, h3tj, hj10, hb1, hbmax⟩ := hbad_pers R hR
     exact persData_lookup ht1 ht3 h3tj hj10 hb1 hbmax (shape4_j_le_two_b_add_t R)
   let idxOf (R : MvPolynomial (Fin 4) k) : ℕ :=
     if hR : R ∈ badR then Classical.choose (hR_idx R hR) else 0
   have hidx_spec (R : MvPolynomial (Fin 4) k) (hR : R ∈ badR) :
-      idxOf R < 289 ∧ persData24[idxOf R]!.1 = (shape4 R).b ∧
+      idxOf R < 317 ∧ persData24[idxOf R]!.1 = (shape4 R).b ∧
       persData24[idxOf R]!.2.1 = (shape4 R).j ∧ persData24[idxOf R]!.2.2.1 = (shape4 R).t := by
     simp only [idxOf, hR, dite_true]; exact Classical.choose_spec (hR_idx R hR)
   let LR (R : MvPolynomial (Fin 4) k) : ℕ := persData24[idxOf R]!.2.2.2.2.1 / m1R R
@@ -1440,10 +1432,10 @@ theorem pers_bad_total_mass_le_24_generic {k ι : Type*} [Field k] [CharP k K1.p
           have h2 := hMB_le_ub 2 b2 hq2.2 hz2 (by omega)
           have h3 := hMB_le_ub 3 b3 hq3.2 hz3 (by omega)
           dsimp only [sumUb]; linarith
-        have hmGood_gt : capW8000 (W_need - 1) * CAP_UNIT < mGood := by
+        have hmGood_gt : capW8000 (min (W_need - 1) 534) * CAP_UNIT < mGood := by
           have htot : target * CAP_UNIT < mGood + (MB 0 + MB 1 + MB 2 + MB 3) := by
             rw [hMB_sum]; exact hgt_tot
-          have h1 : capW8000 (W_need - 1) * CAP_UNIT ≤ (target - sumUb) * CAP_UNIT :=
+          have h1 : capW8000 (min (W_need - 1) 534) * CAP_UNIT ≤ (target - sumUb) * CAP_UNIT :=
             Nat.mul_le_mul_right _ hcap_le
           have h2 : (target - sumUb) * CAP_UNIT + sumUb * CAP_UNIT = target * CAP_UNIT := by
             rw [← add_mul, Nat.sub_add_cancel (by omega)]
@@ -1528,14 +1520,32 @@ theorem pers_bad_total_mass_le_24_generic {k ι : Type*} [Field k] [CharP k K1.p
             rcases this with h | h | h | h <;> simp [h] <;> omega
         unfold cellStepCost2 cellStepCostR2
         dsimp only
-        set eV := (if a0 == 0 then 0 else (a0 * evalBucketRV 0 ci0 r) / 1000000) +
+        set eV := max (if a0 == 0 then 0 else (a0 * evalBucketRV 0 ci0 r) / 1000000) ((r - 14) * Knapsack81.minWeight a0) +
                   (if a1 == 0 then 0 else (a1 * evalBucketRV 1 ci1 r) / 1000000) +
                   (if a2 == 0 then 0 else (a2 * evalBucketRV 2 ci2 r) / 1000000) +
                   (if a3 == 0 then 0 else (a3 * evalBucketRV 3 ci3 r) / 1000000)
+        have hkn : (r - 14) * Knapsack81.minWeight a0 ≤
+            ((B 0).map fun R => (r - LR R) * ((shape4 R).b + 5 * (shape4 R).j)).sum := by
+          refine Knapsack81.weighted_lower (fun R => (shape4 R).b + 5 * (shape4 R).j)
+            mR LR (B 0) a0 r ?_ ?_ ?_
+          · intro R hR
+            have hmem : R ∈ badR := (List.mem_filter.mp hR).1
+            obtain ⟨hi,hb,hj,_⟩ := hidx_spec R hmem
+            have hprice := knapsack_entry hi
+            rw [hb, hj] at hprice
+            exact (hR_props R hmem).2.2.1.trans hprice
+          · intro R hR
+            have hmem : R ∈ badR := (List.mem_filter.mp hR).1
+            have hz : bkOf R = 0 := by simpa using (List.mem_filter.mp hR).2
+            have hhi := (hR_props R hmem).2.2.2.2.2.1
+            rw [hz] at hhi
+            exact hhi
+          · have hdiv : a0 ≤ MB 0 / CAP_UNIT := hq0.1.trans (min_le_left _ _)
+            exact (Nat.le_div_iff_mul_le (by decide : 0 < CAP_UNIT)).mp hdiv
         have heV_le : eV ≤ (shape4 H).b + 5 * (shape4 H).j := by
           rw [hVH_eq, ← hVH_split]
           exact Nat.add_le_add (Nat.add_le_add (Nat.add_le_add
-            (hbk_V_lb 0 a0 b0 ci0 (by omega) hq0.1 hq0.2 hz0 hci0_lt hci0_ge hub0 r)
+            (max_le (hbk_V_lb 0 a0 b0 ci0 (by omega) hq0.1 hq0.2 hz0 hci0_lt hci0_ge hub0 r) hkn)
             (hbk_V_lb 1 a1 b1 ci1 (by omega) hq1.1 hq1.2 hz1 hci1_lt hci1_ge hub1 r))
             (hbk_V_lb 2 a2 b2 ci2 (by omega) hq2.1 hq2.2 hz2 hci2_lt hci2_ge hub2 r))
             (hbk_V_lb 3 a3 b3 ci3 (by omega) hq3.1 hq3.2 hz3 hci3_lt hci3_ge hub3 r)

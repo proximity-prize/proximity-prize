@@ -380,7 +380,7 @@ def needL24K (b j t : ℕ) : ℕ :=
   else if t = 1 ∧ 5 ≤ j then 182
   else 289
 
-def pow24K (b j t : ℕ) : ℕ := 365 - needL24K b j t
+def pow24K (b j t : ℕ) : ℕ := 341 - needL24K b j t
 
 /-! ### 2. `pers_ba_24k_le` via pure-`ℕ` `baFastN` split by `t ∈ {1, 2, 3}` -/
 

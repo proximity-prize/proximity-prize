@@ -1,11 +1,8 @@
+import ProximityPrize.SubmissionLower.IntTr78
+import ProximityPrize.SubmissionLower.NullRad68
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.R6960ChartIntegrality
-import Mathlib.RingTheory.Nakayama
-import Mathlib.RingTheory.Localization.Module
-import Mathlib.RingTheory.UniqueFactorizationDomain.Multiplicity
 import ProximityPrize.SubmissionLower.R6960CollisionTameDiscriminant
-import Mathlib.RingTheory.IntegralClosure.IntegralRestrict
-import Mathlib.RingTheory.Nullstellensatz
-import Mathlib.Algebra.Polynomial.Bivariate
 
 set_option Elab.async false
 

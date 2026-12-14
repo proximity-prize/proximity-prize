@@ -1,3 +1,6 @@
+import ProximityPrize.SubmissionLower.PowQuot68
+import ProximityPrize.SubmissionLower.PowerBasis64
+import ProximityPrize.SubmissionLower.SumX68
 import ProximityPrize.SubmissionLower.Fast053
 import ProximityPrize.SubmissionLower.RingHomShortcuts
 import ProximityPrize.SubmissionLower.Fast055
@@ -5179,7 +5182,7 @@ private theorem mulPiece_eventually_surjective [Finite σ] {I : Ideal (MvPolynom
     apply Ideal.span_le.mpr
     rintro _ ⟨j, rfl⟩
     exact hrad j
-  obtain ⟨N, hN⟩ := Ideal.exists_pow_le_of_le_radical_of_fg hvars (idealOfVars_fg σ k)
+  obtain ⟨N, hN⟩ := Ideal.exists_pow_le_of_le_radical_of_fg hvars (Submodule.fg_span (Set.finite_range _))
   refine ⟨N, fun n hn z => ?_⟩
   obtain ⟨p, hp, hpz⟩ := mem_piece.mp z.property
   have hpJ : p ∈ J := hN ((mem_pow_idealOfVars_iff N p).mpr fun d hd => by

@@ -1,3 +1,5 @@
+import ProximityPrize.SubmissionLower.ValInf79
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.R6960CollisionMarkedAxisField
 import ProximityPrize.SubmissionLower.R6960CollisionMarkedMonicFibre
 import ProximityPrize.SubmissionLower.R6960CollisionTameFibreTrace
@@ -6,13 +8,9 @@ import ProximityPrize.SubmissionLower.R6960MarkedWordResidues
 import ProximityPrize.SubmissionLower.R6960CollisionMarkedPlaneOverlap
 import ProximityPrize.SubmissionLower.R6960MarkedActualCount
 import ProximityPrize.SubmissionLower.R6960CollisionMarkedGenericFrames
-import Mathlib.Algebra.Polynomial.Reverse
-import Mathlib.Algebra.Polynomial.Div
-import Mathlib.RingTheory.Valuation.LocalSubring
 import ProximityPrize.SubmissionLower.Final50Price
 import ProximityPrize.SubmissionLower.R6960LineEulerFree
 import ProximityPrize.SubmissionLower.R6960MarkedNativeNorm
-import Mathlib.Algebra.Polynomial.Basis
 import ProximityPrize.SubmissionLower.R6960MonicChartActual
 import ProximityPrize.SubmissionLower.R6960ChartGlobalTests
 import ProximityPrize.SubmissionLower.R6960MarkedEvaluationLedger

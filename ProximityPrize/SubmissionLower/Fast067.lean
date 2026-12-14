@@ -1,3 +1,10 @@
+import ProximityPrize.SubmissionLower.DedekindFlat67
+import ProximityPrize.SubmissionLower.Generators67
+import ProximityPrize.SubmissionLower.GeneralParameters68
+import ProximityPrize.SubmissionLower.RegLoc67
+import ProximityPrize.SubmissionLower.HomFlat67
+import ProximityPrize.SubmissionLower.Cells67
+import ProximityPrize.SubmissionLower.Cubic68
 import ProximityPrize.SubmissionLower.Fast061
 import ProximityPrize.SubmissionLower.Fast062
 import ProximityPrize.SubmissionLower.Fast063
@@ -1588,173 +1595,12 @@ end
 section
 set_option autoImplicit false
 namespace K1_13_6_1_4_3_3_1_2
-open CategoryTheory Abelian Ideal IsLocalRing RingTheory.Sequence
+open Ideal IsLocalRing RingTheory.Sequence
 open scoped Pointwise
-universe u
-variable {R : Type u} [CommRing R] [IsNoetherianRing R]
-private theorem exists_regular_add {M : Type u} [AddCommGroup M] [Module R M]
-    [Module.Finite R M] (a : R) (J : Ideal R)
-    (h : ∀ p ∈ associatedPrimes R M, ¬ span {a} ⊔ J ≤ p) :
-    ∃ b ∈ J, IsSMulRegular M (a + b) := by
-  classical
-  let S := (associatedPrimes.finite R M).toFinset
-  let T := S.filter (fun p => Maximal (· ∈ S) p)
-  let G := T.filter (fun p => a ∉ p)
-  let B := T.filter (fun p => a ∈ p)
-  let K := J ⊓ G.inf id
-  have hS (p : Ideal R) : p ∈ S ↔ p ∈ associatedPrimes R M :=
-    Set.Finite.mem_toFinset _
-  have hT {p : Ideal R} (hp : p ∈ T) : Maximal (· ∈ S) p :=
-    (Finset.mem_filter.mp hp).2
-  have hprime {p : Ideal R} (hp : p ∈ T) : p.IsPrime :=
-    (hS p |>.mp (hT hp).1).isPrime
-  have hK {p : Ideal R} (hp : p ∈ B) : ¬ K ≤ p := by
-    obtain ⟨hpT, hpa⟩ := Finset.mem_filter.mp hp
-    intro hle
-    rcases (hprime hpT).inf_le.mp hle with hJ | hG
-    · exact h p ((hS p).mp (hT hpT).1)
-        (sup_le ((span_singleton_le_iff_mem p).mpr hpa) hJ)
-    · obtain ⟨q, hqG, hqp⟩ := (hprime hpT).inf_le'.mp hG
-      obtain ⟨hqT, hqa⟩ := Finset.mem_filter.mp hqG
-      have hEq : p = q := le_antisymm ((hT hqT).2 (hT hpT).1 hqp) hqp
-      exact hqa (hEq ▸ hpa)
-  have hb : ∃ b ∈ K, ∀ p ∈ B, b ∉ p := by
-    by_contra! hh
-    have hin : ((K : Set R) ⊆ ⋃ p ∈ (↑B : Set (Ideal R)), (p : Set R)) := by
-      intro b hb
-      obtain ⟨p, hp, hbp⟩ := hh b hb
-      exact Set.mem_iUnion₂_of_mem hp hbp
-    obtain ⟨p, hp, hle⟩ :=
-      (Ideal.subset_union_prime (f := id) ⊤ ⊤
-        (fun p hp _ _ => hprime (Finset.mem_filter.mp hp).1)).mp hin
-    exact hK hp hle
-  obtain ⟨b, hbK, hbB⟩ := hb
-  refine ⟨b, (inf_le_left : K ≤ J) hbK, ?_⟩
-  have havoid : a + b ∉ ⋃ p ∈ associatedPrimes R M, (p : Set R) := by
-    intro ha
-    obtain ⟨p, hp, hap⟩ := Set.mem_iUnion₂.mp ha
-    obtain ⟨q, hpq, hq⟩ := S.exists_le_maximal ((hS p).mpr hp)
-    have hqT : q ∈ T := Finset.mem_filter.mpr ⟨hq.1, hq⟩
-    have haq := hpq hap
-    by_cases ham : a ∈ q
-    · exact hbB q (Finset.mem_filter.mpr ⟨hqT, ham⟩) (add_sub_cancel_left a b ▸ q.sub_mem haq ham)
-    · have hqG : q ∈ G := Finset.mem_filter.mpr ⟨hqT, ham⟩
-      have hbq : b ∈ q := ((inf_le_right : K ≤ G.inf id).trans (Finset.inf_le hqG)) hbK
-      exact ham (add_sub_cancel_right a b ▸ q.sub_mem haq hbq)
-  rwa [biUnion_associatedPrimes_eq_compl_regular, Set.mem_compl_iff, Set.mem_ofPred_eq, not_not]
-    at havoid
-omit [IsNoetherianRing R] in
-private theorem ext_after_regular (N M : ModuleCat.{u} R) {a : R} (ha : IsSMulRegular M a)
-    {n : ℕ} (h : ∀ i < n + 1, Subsingleton (Ext N M i)) :
-    ∀ i < n, Subsingleton (Ext N (ModuleCat.of R (QuotSMulTop a M)) i) := by
-  intro i hi
-  have h₀ := AddCommGrpCat.isZero_of_iff_subsingleton.mpr (h i (by omega))
-  have h₁ := AddCommGrpCat.isZero_of_iff_subsingleton.mpr (h (i + 1) (by omega))
-  exact AddCommGrpCat.subsingleton_of_isZero <| ShortComplex.Exact.isZero_of_both_zeros
-    (Ext.covariant_sequence_exact₃' N ha.smulShortComplex_shortExact i (i + 1) rfl)
-    (h₀.eq_zero_of_src _) (h₁.eq_zero_of_tgt _)
-omit [IsNoetherianRing R] in
-private theorem regular_mod_tail_congr {M : Type u} [AddCommGroup M] [Module R M]
-    (J : Ideal R) {a b : R} (hb : b ∈ J) :
-    IsSMulRegular (M ⧸ (J • ⊤ : Submodule R M)) (a + b) →
-      IsSMulRegular (M ⧸ (J • ⊤ : Submodule R M)) a := by
-  let Q := J • (⊤ : Submodule R M)
-  have hzero (x : M ⧸ Q) : b • x = 0 := by
-    induction x using Submodule.Quotient.induction_on with
-    | _ x =>
-      change (Submodule.Quotient.mk (b • x) : M ⧸ Q) = 0
-      exact (Submodule.Quotient.mk_eq_zero Q).mpr (Submodule.smul_mem_smul hb Submodule.mem_top)
-  intro h x y hxy
-  exact h (by simpa only [add_smul, hzero, add_zero] using hxy)
-variable [IsLocalRing R]
-private abbrev residue (R : Type u) [CommRing R] [IsLocalRing R] : ModuleCat.{u} R :=
-  ModuleCat.of R (R ⧸ maximalIdeal R)
-private theorem parameters_weaklyRegular (rs : List R) (M : ModuleCat.{u} R)
-    [Module.Finite R M]
-    (hmem : ∀ r ∈ rs, r ∈ maximalIdeal R)
-    (hrad : maximalIdeal R ≤ (ofList rs ⊔ Module.annihilator R M).radical)
-    (hExt : ∀ i < rs.length, Subsingleton (Ext (residue R) M i)) :
-    IsWeaklyRegular M rs := by
-  induction rs generalizing M with
-  | nil => exact IsWeaklyRegular.nil R M
-  | cons a rs ih =>
-    let J := ofList rs
-    have ha : a ∈ maximalIdeal R := hmem a List.mem_cons_self
-    have htail (r : R) (hr : r ∈ rs) : r ∈ maximalIdeal R :=
-      hmem r (List.mem_cons_of_mem _ hr)
-    have hHom : Subsingleton (residue R →ₗ[R] M) :=
-      (Ext.addEquiv₀.trans ModuleCat.homAddEquiv).subsingleton_congr.mp (hExt 0 (by simp))
-    obtain ⟨r, hr, hrReg⟩ := IsSMulRegular.subsingleton_linearMap_iff.mp hHom
-    have hrm : r ∈ maximalIdeal R := by
-      change r ∈ Module.annihilator R (R ⧸ maximalIdeal R) at hr
-      rwa [Ideal.annihilator_quotient] at hr
-    have hnot (p : Ideal R) (hp : p ∈ associatedPrimes R M) : ¬ span {a} ⊔ J ≤ p := by
-      intro h
-      have hle : ofList (a :: rs) ⊔ Module.annihilator R M ≤ p :=
-        sup_le (ofList_cons a rs ▸ h)
-          (Submodule.annihilator_top (R := R) (M := M) ▸ hp.annihilator_le)
-      have hpr : p.IsPrime := hp.isPrime
-      have hmr := hrad.trans (hpr.radical_le_iff.mpr hle) hrm
-      have hbad : r ∈ ⋃ q ∈ associatedPrimes R M, (q : Set R) :=
-        Set.mem_iUnion₂_of_mem hp hmr
-      rw [biUnion_associatedPrimes_eq_compl_regular] at hbad
-      exact hbad hrReg
-    obtain ⟨b, hb, hab⟩ := exists_regular_add a J hnot
-    have habm : a + b ∈ maximalIdeal R := (maximalIdeal R).add_mem ha (span_le.mpr (fun r hr => htail r hr) hb)
-    let Q := (a + b) • (⊤ : Submodule R M)
-    let M' := ModuleCat.of R (M ⧸ Q)
-    have hAnn : Module.annihilator R M ≤ Module.annihilator R M' :=
-      Q.mkQ.annihilator_le_of_surjective Q.mkQ_surjective
-    have habAnn : a + b ∈ Module.annihilator R M' := by
-      rw [Module.mem_annihilator]
-      intro y
-      obtain ⟨x, rfl⟩ := Q.mkQ_surjective y
-      rw [← map_smul]
-      exact (Submodule.Quotient.mk_eq_zero Q).mpr
-        ((Submodule.mem_smul_pointwise_iff_exists _ _ _).mpr ⟨x, Submodule.mem_top, rfl⟩)
-    have hrad' : maximalIdeal R ≤ (J ⊔ Module.annihilator R M').radical := by
-      apply hrad.trans (Ideal.radical_mono ?_)
-      rw [ofList_cons]
-      refine sup_le (sup_le ((span_singleton_le_iff_mem _).mpr ?_) le_sup_left)
-        (hAnn.trans le_sup_right)
-      have he : a = (a + b) - b := (add_sub_cancel_right a b).symm
-      rw [he]
-      exact (J ⊔ Module.annihilator R M').sub_mem
-        ((le_sup_right : Module.annihilator R M' ≤ J ⊔ Module.annihilator R M') habAnn)
-        ((le_sup_left : J ≤ J ⊔ Module.annihilator R M') hb)
-    have hExt' : ∀ i < rs.length, Subsingleton (Ext (residue R) M' i) :=
-      ext_after_regular (residue R) M hab (by simpa only [List.length_cons] using hExt)
-    have hreg : IsWeaklyRegular M ((a + b) :: rs) :=
-      IsWeaklyRegular.cons hab (ih M' htail hrad' hExt')
-    have hreg' : IsWeaklyRegular M (rs ++ [a + b]) :=
-      IsLocalRing.isWeaklyRegular_of_perm_of_subset_maximalIdeal hreg
-        (List.perm_append_singleton _ _).symm (by simpa using ⟨habm, htail⟩)
-    rw [isWeaklyRegular_append_iff, isWeaklyRegular_singleton_iff] at hreg'
-    have hreg'' : IsWeaklyRegular M (rs ++ [a]) :=
-      (isWeaklyRegular_append_iff M rs [a]).mpr
-        ⟨hreg'.1, (isWeaklyRegular_singleton_iff _ _).mpr
-          (regular_mod_tail_congr J hb hreg'.2)⟩
-    apply IsLocalRing.isWeaklyRegular_of_perm_of_subset_maximalIdeal hreg''
-      (List.perm_append_singleton _ _)
-    intro z hz
-    rcases List.mem_append.mp hz with hz | hz
-    · exact htail z hz
-    · obtain rfl := List.mem_singleton.mp hz
-      exact ha
 theorem proof : K1_13_6_1_4_3_3_1.c2 := by
   classical
   intro R _ _ _ f href hrad i x hx
   obtain ⟨s, hlen, hs, hreg⟩ := href
-  let M := ModuleCat.of R R
-  have hSupp : Module.support R (residue R) ⊆ PrimeSpectrum.zeroLocus (maximalIdeal R) := by
-    rw [Module.support_eq_zeroLocus, Ideal.annihilator_quotient]
-  have hlt : maximalIdeal R • (⊤ : Submodule R M) < ⊤ := by
-    change maximalIdeal R • (⊤ : Ideal R) < ⊤
-    rw [Ideal.smul_eq_mul, Ideal.mul_top]
-    exact (maximalIdeal.isMaximal R).ne_top.lt_top
-  have hExt : ∀ j < 4, Subsingleton (Ext (residue R) M j) := by
-    rw [← hlen]
-    exact ModuleCat.subsingleton_ext_of_exists_isRegular _ _ hSupp _ hlt s hs hreg
   let rs : List R := List.ofFn (f ∘ i.succAbove)
   have hother : ofList rs = K1_13_6_1_4_3_3_1.otherIdeal f i := by
     unfold K1_13_6_1_4_3_3_1.otherIdeal
@@ -1781,9 +1627,8 @@ theorem proof : K1_13_6_1_4_3_3_1.c2 := by
   have hmem (r : R) (hr : r ∈ rs ++ [f i]) : r ∈ maximalIdeal R := by
     have hfull : r ∈ (ofList (rs ++ [f i])).radical := Ideal.le_radical (subset_span hr)
     rwa [hall, hrad] at hfull
-  have hparam := parameters_weaklyRegular (rs ++ [f i]) M hmem
-    (by rw [hall, ← hrad]; exact Ideal.radical_mono le_sup_left)
-    (by simpa only [rs, List.length_append, List.length_ofFn, List.length_singleton] using hExt)
+  have hparam := K1_13_7_5_3_3_2_2.weaklyRegular_of_parameters s (rs ++ [f i])
+    (by simpa [rs] using hlen) hs hreg (by rw [hall, hrad])
   rw [isWeaklyRegular_append_iff, isWeaklyRegular_singleton_iff] at hparam
   have he : (ofList rs • (⊤ : Submodule R R)) = K1_13_6_1_4_3_3_1.otherIdeal f i := by
     rw [Ideal.smul_eq_mul, Ideal.mul_top, hother]
@@ -1983,158 +1828,8 @@ end
 section
 set_option autoImplicit false
 namespace K1_13_6_1_4_3_3_2_2
-open Ideal IsLocalRing RingTheory.Sequence CategoryTheory Abelian
+open Ideal IsLocalRing RingTheory.Sequence
 open scoped Pointwise
-universe u v
-section Local
-variable {k : Type v} [Field k] [Infinite k]
-variable {R : Type u} [CommRing R] [IsNoetherianRing R] [IsLocalRing R] [Algebra k R]
-include k in
-omit [IsLocalRing R] in
-private theorem regular_add_mem {M : Type u} [AddCommGroup M] [Module R M] [Module.Finite R M]
-    (a : R) (J : Ideal R)
-    (h : ∀ P ∈ associatedPrimes R M, a ∈ P → ¬ J ≤ P) :
-    ∃ b ∈ J, IsSMulRegular M (a + b) := by
-  classical
-  let A := {P ∈ associatedPrimes R M | a ∈ P}
-  have hA : A.Finite := (associatedPrimes.finite R M).subset fun _ hP => hP.1
-  have hav : ¬ ((J : Set R) ⊆ ⋃ P ∈ A, (P : Set R)) := by
-    intro hall
-    obtain ⟨P, hP, hJP⟩ :=
-      (J.subset_union_prime_finite hA (f := id) ⊥ ⊥
-        (fun P hP _ _ => (show IsAssociatedPrime P M from hP.1).isPrime)).mp hall
-    exact h P hP.1 hP.2 hJP
-  obtain ⟨b, hb, hbA⟩ := Set.not_subset.mp hav
-  have hb' (P : Ideal R) (hP : P ∈ associatedPrimes R M) (haP : a ∈ P) :
-      b ∉ P := fun hbP => hbA (Set.mem_iUnion₂.mpr ⟨P, ⟨hP, haP⟩, hbP⟩)
-  let bad (P : Ideal R) := {t : k | a + algebraMap k R t * b ∈ P}
-  have hbad (P : Ideal R) (hP : P ∈ associatedPrimes R M) : (bad P).Finite := by
-    apply Set.Subsingleton.finite
-    intro s hs t ht
-    by_contra hst
-    have hp : P.IsPrime := (show IsAssociatedPrime P M from hP).isPrime
-    have hd : algebraMap k R (s - t) * b ∈ P := by
-      rw [map_sub, sub_mul]
-      simpa only [add_sub_add_left_eq_sub] using P.sub_mem hs ht
-    have hbP : b ∈ P := (hp.mem_or_mem hd).resolve_left fun hz =>
-      hp.ne_top (P.eq_top_of_isUnit_mem hz ((isUnit_iff_ne_zero.mpr (sub_ne_zero.mpr hst)).map
-        (algebraMap k R)))
-    have haP : a ∈ P := by
-      simpa only [add_sub_cancel_right] using P.sub_mem hs (P.mul_mem_left (algebraMap k R s) hbP)
-    exact hb' P hP haP hbP
-  have hfinite := (associatedPrimes.finite R M).biUnion hbad
-  obtain ⟨t, ht⟩ := hfinite.exists_notMem
-  refine ⟨algebraMap k R t * b, J.mul_mem_left _ hb, ?_⟩
-  by_contra hreg
-  have hh : a + algebraMap k R t * b ∈ ⋃ P ∈ associatedPrimes R M, (P : Set R) := by
-    rwa [biUnion_associatedPrimes_eq_compl_regular R M]
-  obtain ⟨P, hP, hhP⟩ := Set.mem_iUnion₂.mp hh
-  exact ht (Set.mem_iUnion₂.mpr ⟨P, hP, hhP⟩)
-private abbrev TestModule (I : Ideal R) := ModuleCat.of R (R ⧸ I)
-omit [IsNoetherianRing R] [IsLocalRing R] in
-private theorem ext_after_regular (N M : ModuleCat.{u} R) {a : R}
-    (ha : IsSMulRegular M a) {n : ℕ} (h : ∀ i < n + 1, Subsingleton (Ext N M i)) :
-    ∀ i < n, Subsingleton (Ext N (ModuleCat.of R (QuotSMulTop a M)) i) := by
-  intro i hi
-  have h₀ := AddCommGrpCat.isZero_of_iff_subsingleton.mpr (h i (by omega))
-  have h₁ := AddCommGrpCat.isZero_of_iff_subsingleton.mpr (h (i + 1) (by omega))
-  exact AddCommGrpCat.subsingleton_of_isZero <| ShortComplex.Exact.isZero_of_both_zeros
-    (Ext.covariant_sequence_exact₃' N ha.smulShortComplex_shortExact i (i + 1) rfl)
-    (h₀.eq_zero_of_src _) (h₁.eq_zero_of_tgt _)
-include k in
-private theorem weaklyRegular_of_ext (I : Ideal R) (rs : List R) (M : ModuleCat.{u} R) [Module.Finite R M]
-    (hm : ∀ a ∈ rs, a ∈ maximalIdeal R)
-    (hI : I ≤ Ideal.ofList rs ⊔ Module.annihilator R M)
-    (hext : ∀ i < rs.length, Subsingleton (Ext (TestModule I) M i)) :
-    IsWeaklyRegular M rs := by
-  induction rs generalizing M with
-  | nil => exact IsWeaklyRegular.nil R M
-  | cons a rs ih =>
-    have hHom : Subsingleton (TestModule I →ₗ[R] M) :=
-      (Ext.addEquiv₀.trans ModuleCat.homAddEquiv).subsingleton_congr.mp
-        (hext 0 (by simp))
-    obtain ⟨r, hr, hreg⟩ := IsSMulRegular.subsingleton_linearMap_iff.mp hHom
-    have hAnn : Module.annihilator R (TestModule I) = I := Ideal.annihilator_quotient
-    have hrI : r ∈ I := hAnn ▸ hr
-    let J := Ideal.ofList rs
-    have hJm : J ≤ maximalIdeal R := Ideal.span_le.mpr
-      (fun z hz => hm z (List.mem_cons_of_mem _ hz))
-    obtain ⟨b, hb, hab⟩ := regular_add_mem (k := k) (M := M) a J (by
-      intro P hP haP hJP
-      have hassoc : IsAssociatedPrime P M := hP
-      have hle : Ideal.ofList (a :: rs) ⊔ Module.annihilator R M ≤ P := by
-        rw [Ideal.ofList_cons]
-        exact sup_le (sup_le ((Ideal.span_singleton_le_iff_mem P).mpr haP) hJP)
-          (by simpa only [Submodule.annihilator_top] using hassoc.annihilator_le)
-      have hrP := hle (hI hrI)
-      have hru : r ∈ ⋃ P ∈ associatedPrimes R M, (P : Set R) :=
-        Set.mem_iUnion₂.mpr ⟨P, hP, hrP⟩
-      rw [biUnion_associatedPrimes_eq_compl_regular R M] at hru
-      exact hru hreg)
-    let M' := ModuleCat.of R (QuotSMulTop (a + b) M)
-    have habann : a + b ∈ Module.annihilator R M' := QuotSMulTop.mem_annihilator M (a + b)
-    have hann : Module.annihilator R M ≤ Module.annihilator R M' :=
-      (Submodule.mkQ _).annihilator_le_of_surjective (Submodule.mkQ_surjective _)
-    have hle : Ideal.ofList (a :: rs) ⊔ Module.annihilator R M ≤
-        J ⊔ Module.annihilator R M' := by
-      rw [Ideal.ofList_cons]
-      refine sup_le (sup_le ((Ideal.span_singleton_le_iff_mem _).mpr ?_) le_sup_left)
-        (hann.trans le_sup_right)
-      have hsum : a + b ∈ J ⊔ Module.annihilator R M' := Ideal.mem_sup_right habann
-      have hb' : b ∈ J ⊔ Module.annihilator R M' := Ideal.mem_sup_left hb
-      simpa only [add_sub_cancel_right] using (J ⊔ Module.annihilator R M').sub_mem hsum hb'
-    have htail := ih M' (fun z hz => hm z (List.mem_cons_of_mem _ hz))
-      (hI.trans hle) (ext_after_regular _ M hab hext)
-    have hcons : IsWeaklyRegular M ((a + b) :: rs) := IsWeaklyRegular.cons hab htail
-    have happ : IsWeaklyRegular M (rs ++ [a + b]) :=
-      IsLocalRing.isWeaklyRegular_of_perm_of_subset_maximalIdeal hcons
-        (show List.Perm ([a + b] ++ rs) (rs ++ [a + b]) from List.perm_append_comm) (by
-        intro z hz
-        rcases List.mem_cons.mp hz with rfl | hz
-        · exact Ideal.add_mem _ (hm a List.mem_cons_self) (hJm hb)
-        · exact hm z (List.mem_cons_of_mem _ hz))
-    obtain ⟨hrs, hlast⟩ := (isWeaklyRegular_append_iff M rs [a + b]).mp happ
-    let T : Submodule R M := J • ⊤
-    have hlast' : IsSMulRegular (M ⧸ T) (a + b) := (isWeaklyRegular_singleton_iff _ _).mp hlast
-    have ha : IsSMulRegular (M ⧸ T) a := by
-      rw [isSMulRegular_quotient_iff_mem_of_smul_mem] at hlast' ⊢
-      intro x hx
-      apply hlast'
-      have hbT : b • x ∈ T := by
-        apply (Submodule.smul_mono_left ((Ideal.span_singleton_le_iff_mem J).mpr hb) :
-          Ideal.span {b} • (⊤ : Submodule R M) ≤ T)
-        rw [Submodule.ideal_span_singleton_smul]
-        exact Submodule.smul_mem_pointwise_smul x b ⊤ trivial
-      rw [add_smul]
-      exact T.add_mem hx hbT
-    have hnew : IsWeaklyRegular M (rs ++ [a]) :=
-      (isWeaklyRegular_append_iff M rs [a]).mpr
-        ⟨hrs, (isWeaklyRegular_singleton_iff _ _).mpr ha⟩
-    have hp : List.Perm (a :: rs) (rs ++ [a]) :=
-      show List.Perm ([a] ++ rs) (rs ++ [a]) from List.perm_append_comm
-    exact IsLocalRing.isWeaklyRegular_of_perm_of_subset_maximalIdeal hnew hp.symm
-      (fun z hz => hm z (hp.mem_iff.mpr hz))
-include k in
-private theorem weaklyRegular_of_generators (ref rs : List R) (hlen : ref.length = rs.length)
-    (hI : Ideal.ofList rs ≤ maximalIdeal R)
-    (hmem : ∀ a ∈ ref, a ∈ Ideal.ofList rs) (href : IsWeaklyRegular R ref) :
-    IsWeaklyRegular R rs := by
-  let I := Ideal.ofList rs
-  let N := TestModule I
-  have hAnn : Module.annihilator R N = I := Ideal.annihilator_quotient
-  have hSupp : Module.support R N ⊆ PrimeSpectrum.zeroLocus I := by
-    rw [Module.support_eq_zeroLocus, hAnn]
-  have hlt : I • (⊤ : Submodule R R) < ⊤ := by
-    change I • (⊤ : Ideal R) < ⊤
-    rw [Ideal.smul_eq_mul, Ideal.mul_top]
-    exact lt_of_le_of_lt hI (IsLocalRing.maximalIdeal.isMaximal R).ne_top.lt_top
-  have hreg : IsRegular R ref :=
-    IsRegular.of_isWeaklyRegular_of_mem_maximalIdeal R (fun a ha => hI (hmem a ha)) href
-  have hext := ModuleCat.subsingleton_ext_of_exists_isRegular I N hSupp
-    (ModuleCat.of R R) hlt ref hmem hreg
-  exact weaklyRegular_of_ext (k := k) I rs (ModuleCat.of R R)
-    (fun a ha => hI (Ideal.subset_span ha)) le_sup_left (fun i hi => hext i (hlen ▸ hi))
-end Local
 theorem proof : K1_13_6_1_4_3_3_2.c2 := by
   intro L R _ _ _ _ _ _ u t
   dsimp only
@@ -2145,7 +1840,7 @@ theorem proof : K1_13_6_1_4_3_3_2.c2 := by
   have hfull : Ideal.ofList (front ++ [t]) =
       Ideal.span (Set.range u) ⊔ Ideal.span {t} := by
     rw [Ideal.ofList_append, Ideal.ofList_singleton, hfront]
-  have hparams := weaklyRegular_of_generators (k := L) ref (front ++ [t])
+  have hparams := Generators67.generators ref (front ++ [t])
     (by simpa [front] using hlen) (hfull.symm ▸ hI) (hfull.symm ▸ hmem) href
   have hlast := ((isWeaklyRegular_append_iff R front [t]).mp hparams).2
   have hc := (isWeaklyRegular_singleton_iff _ _).mp hlast
@@ -4309,26 +4004,6 @@ private theorem padded_mono (s offset : Shape) : Monotone (padded s offset) := b
   intro r r' hr x hx
   obtain ⟨hx, hb, hj, ht⟩ := hx
   exact ⟨hx, hb.trans (by gcongr), hj.trans (by gcongr), ht.trans (by gcongr)⟩
-private def grid (n : ℕ) : Set RealPoint :=
-  (n : ℝ)⁻¹ • (Submodule.span ℤ (Set.range (Pi.basisFun ℝ (Fin 4))) : Set RealPoint)
-private theorem grid_finite {E : Set RealPoint} (hs : Bornology.IsBounded E) {n : ℕ} (hn : 0 < n) :
-    (E ∩ grid n).Finite := by
-  let L := Submodule.span ℤ (Set.range (Pi.basisFun ℝ (Fin 4)))
-  have hn0 : (n : ℝ) ≠ 0 := by positivity
-  let e : ↑(E ∩ grid n) ≃ ↑((n : ℝ) • E ∩ (L : Set RealPoint)) :=
-    Equiv.subtypeEquiv (Equiv.smulRight hn0) (fun x => by
-      change (x ∈ E ∧ x ∈ (n : ℝ)⁻¹ • (L : Set RealPoint)) ↔
-        ((n : ℝ) • x ∈ (n : ℝ) • E ∧ (n : ℝ) • x ∈ (L : Set RealPoint))
-      rw [Set.smul_mem_smul_set_iff₀ hn0, ← Set.mem_inv_smul_set_iff₀ hn0])
-  let : Finite ↑((n : ℝ) • E ∩ (L : Set RealPoint)) := (ZSpan.setFinite_inter _ (hs.smul₀ _)).to_subtype
-  let := Finite.of_equiv _ e.symm
-  exact Set.toFinite _
-private theorem realCap_grid (b j t : ℝ) :
-    Tendsto (fun n : ℕ => ((realCap b j t ∩ grid n).ncard : ℝ) / (n : ℝ)^4)
-      atTop (𝓝 (volume (realCap b j t)).toReal) := by
-  simpa only [grid, Nat.card_coe_set_eq, Fintype.card_fin, measureReal_def] using
-    tendsto_card_div_pow_atTop_volume (realCap b j t) (realCap_compact b j t).isBounded
-      (realCap_closed b j t).measurableSet ((realCap_convex b j t).addHaar_frontier volume)
 private theorem div_mem_padded (s offset : Shape) {n : ℕ} (hn : 0 < n) (e : Exponent) :
     (fun i => (e i : ℝ) / (n : ℝ)) ∈ padded s offset (n : ℝ)⁻¹ ↔
       e ∈ lattice ((s.scale n).plus offset) := by
@@ -4345,42 +4020,6 @@ private theorem div_mem_padded (s offset : Shape) {n : ℕ} (hn : 0 < n) (e : Ex
   · intro ⟨hb, hj, ht⟩
     exact ⟨fun _ => by positivity, by exact_mod_cast hb, by exact_mod_cast hj,
       by exact_mod_cast ht⟩
-private theorem count_grid (s offset : Shape) {n : ℕ} (hn : 0 < n) :
-    (lattice ((s.scale n).plus offset)).ncard =
-      (padded s offset (n : ℝ)⁻¹ ∩ grid n).ncard := by
-  classical
-  let : NeZero n := ⟨hn.ne'⟩
-  have hn' : (0 : ℝ) < n := by exact_mod_cast hn
-  let f (e : lattice ((s.scale n).plus offset)) : ↑(padded s offset (n : ℝ)⁻¹ ∩ grid n) :=
-    ⟨fun i => (e.val i : ℝ) / (n : ℝ),
-     (div_mem_padded s offset hn e.val).mpr e.property,
-     BoxIntegral.unitPartition.mem_smul_span_iff.mpr (fun i => ⟨(e.val i : ℤ), by
-       simp [mul_comm (n : ℝ), hn'.ne']⟩)⟩
-  have hi : Function.Injective f := by
-    intro e e' he
-    apply Subtype.ext
-    ext i
-    have hv : (e.val i : ℝ) / (n : ℝ) = (e'.val i : ℝ) / (n : ℝ) :=
-      congrFun (congrArg Subtype.val he) i
-    exact_mod_cast (div_left_inj' hn'.ne').mp hv
-  have hs : Function.Surjective f := by
-    intro x
-    have hx := x.property.1
-    have hx' : ∀ i : Fin 4, 0 ≤ x.val i := hx.1
-    have hgrid := BoxIntegral.unitPartition.mem_smul_span_iff.mp x.property.2
-    choose a ha using hgrid
-    let e : Exponent := Finsupp.equivFunOnFinite.symm (fun i => (a i).toNat)
-    have he (i : Fin 4) : (e i : ℝ) / (n : ℝ) = x.val i := by
-      have hz : (a i : ℝ) = (n : ℝ) * x.val i := ha i
-      have haz : 0 ≤ a i := by exact_mod_cast (hz.symm ▸ mul_nonneg hn'.le (hx' i))
-      have hr : (e i : ℝ) = (a i : ℝ) := by
-        change ((a i).toNat : ℝ) = (a i : ℝ)
-        exact_mod_cast Int.toNat_of_nonneg haz
-      rw [hr, hz, mul_comm (n : ℝ), mul_div_cancel_right₀ _ hn'.ne']
-    have hfun : (fun i => (e i : ℝ) / (n : ℝ)) = x.val := funext he
-    have hem := (div_mem_padded s offset hn e).mp (hfun.symm ▸ hx)
-    exact ⟨⟨e, hem⟩, Subtype.ext hfun⟩
-  exact Nat.card_congr (Equiv.ofBijective f ⟨hi, hs⟩)
 private theorem padded_limit (s offset : Shape) :
     Tendsto (fun m : ℕ => (volume (padded s offset ((m : ℝ) + 1)⁻¹)).toReal)
       atTop (𝓝 (volume (cap s)).toReal) := by
@@ -4418,32 +4057,48 @@ private theorem padded_limit (s offset : Shape) :
 private theorem lattice_limit (s offset : Shape) :
     Tendsto (fun n : ℕ => ((lattice ((s.scale n).plus offset)).ncard : ℝ) / (n : ℝ)^4)
       atTop (𝓝 (volume (cap s)).toReal) := by
-  let E := padded s offset
-  have hpad : E 0 = cap s := by simp only [E, padded, realCap, cap, zero_mul, add_zero]
-  have h (r : ℝ) : Tendsto (fun n : ℕ => ((E r ∩ grid n).ncard : ℝ) / (n : ℝ)^4)
-      atTop (𝓝 (volume (E r)).toReal) := realCap_grid _ _ _
+  let big : Shape := ⟨offset.b + 4, offset.j + 6, offset.t + 1⟩
+  let S := fun n => lattice ((s.scale n).plus offset)
+  have bounds (n : ℕ) (hn : 0 < n) :
+      cap s ⊆ Cells67.region n (S n) ∧ Cells67.region n (S n) ⊆ padded s big (n:ℝ)⁻¹ := by
+    have hn' : 0 < (n:ℝ) := by positivity
+    constructor
+    · intro x hx
+      let e : Exponent := Finsupp.equivFunOnFinite.symm (fun i => ⌊x i * n⌋₊)
+      have hi (i) : (e i : ℝ) / n ≤ x i :=
+        (div_le_iff₀ hn').mpr (Nat.floor_le (mul_nonneg (hx.1 i) hn'.le))
+      have he : e ∈ S n := by
+        apply (div_mem_padded s offset hn e).mp
+        apply padded_mono s offset (show 0 ≤ (n:ℝ)⁻¹ by positivity)
+        simp only [padded,realCap,zero_mul,add_zero,Set.mem_setOf_eq]
+        exact ⟨fun _ => by positivity, by linarith [hi 0, hi 1, hi 2, hi 3, hx.2.1],
+          by linarith [hi 1, hi 2, hi 3, hx.2.2.1], (hi 3).trans hx.2.2.2⟩
+      exact Set.mem_iUnion.mpr ⟨⟨e,he⟩,fun i _ =>
+        ⟨hi i,(lt_div_iff₀ hn').mpr (Nat.lt_floor_add_one _)⟩⟩
+    · intro x hx
+      obtain ⟨⟨e,he⟩,hc⟩ := Set.mem_iUnion.mp hx
+      have hi (i) : x i < (e i : ℝ)/n + (n:ℝ)⁻¹ := by
+        rw [← one_div, ← add_div]
+        exact (hc i (Set.mem_univ _)).2
+      obtain ⟨_,hb,hj,ht⟩ := (div_mem_padded s offset hn e).mpr he
+      simp only [padded,big,realCap,Set.mem_setOf_eq,Nat.cast_add,Nat.cast_ofNat,Nat.cast_one]
+      exact ⟨fun i => le_trans (by positivity : 0 ≤ (e i : ℝ)/n) (hc i (Set.mem_univ _)).1,
+        by linarith [hi 0,hi 1,hi 2,hi 3], by linarith [hi 1,hi 2,hi 3], by linarith [hi 3]⟩
   apply tendsto_order.mpr
   constructor
   · intro a ha
-    have hlow := (tendsto_order.mp (h 0)).1 a (by simpa only [hpad] using ha)
-    filter_upwards [hlow, eventually_gt_atTop 0] with n hn hn'
-    rw [count_grid s offset hn']
-    refine hn.trans_le (div_le_div_of_nonneg_right ?_ (by positivity))
-    exact_mod_cast Set.ncard_le_ncard
-      (Set.inter_subset_inter_left _ (padded_mono s offset (by positivity : 0 ≤ (n : ℝ)⁻¹)))
-      (grid_finite (realCap_compact _ _ _).isBounded hn')
+    filter_upwards [eventually_gt_atTop 0] with n hn
+    rw [← Cells67.value n (S n) hn (lattice_finite _)]
+    exact ha.trans_le (measureReal_mono (bounds n hn).1 (measure_ne_top_of_subset
+      (bounds n hn).2 (realCap_compact _ _ _).measure_ne_top))
   · intro a ha
-    obtain ⟨m, hm⟩ := ((tendsto_order.mp (padded_limit s offset)).2 a ha).exists
-    have hhigh := (tendsto_order.mp (h ((m : ℝ)+1)⁻¹)).2 a hm
-    filter_upwards [hhigh, eventually_ge_atTop (m + 1)] with n hn hn'
-    have hn0 : 0 < n := by omega
-    rw [count_grid s offset hn0]
-    refine (div_le_div_of_nonneg_right ?_ (by positivity)).trans_lt hn
-    have hge : ((m : ℝ) + 1) ≤ n := by exact_mod_cast hn'
-    exact_mod_cast Set.ncard_le_ncard
-      (Set.inter_subset_inter_left _ (padded_mono s offset
-        (inv_anti₀ (by positivity) hge)))
-      (grid_finite (realCap_compact _ _ _).isBounded hn0)
+    obtain ⟨m, hm⟩ := ((tendsto_order.mp (padded_limit s big)).2 a ha).exists
+    filter_upwards [eventually_ge_atTop (m+1)] with n hn
+    have hn' : 0 < n := by omega
+    have hg : (m:ℝ)+1 ≤ n := by exact_mod_cast hn
+    rw [← Cells67.value n (S n) hn' (lattice_finite _)]
+    exact lt_of_le_of_lt (measureReal_mono (Set.Subset.trans (bounds n hn').2
+      (padded_mono s big (inv_anti₀ (by positivity) hg))) (realCap_compact _ _ _).measure_ne_top) hm
 theorem lattice_asymptotic (s offset : Shape) :
     Tendsto (fun m : ℕ => ((lattice ((s.scale (2 * m)).plus offset)).ncard : ℝ) /
       (2 * (m : ℝ))^4) atTop (𝓝 (volume (cap s)).toReal) := by
@@ -5017,7 +4672,7 @@ private theorem integral_affine (a b d : ℝ) (hd : 0 ≤ d) :
       intervalIntegral.integral_add hconst hlin
     _ = _ := by
       rw [intervalIntegral.integral_const, intervalIntegral.integral_const_mul b (fun x => x),
-        integral_id, smul_eq_mul]
+        CapIntegral68.cubic (fun x => x) d 0 0 1 0 (by intro x; ring), smul_eq_mul]
       ring
 private def strip (A U : ℝ) : Set (ℝ × ℝ) :=
   {v | 0 ≤ v.1 ∧ 0 ≤ v.2 ∧ v.1 ≤ U ∧ v.2 + v.1 ≤ A}
@@ -5149,23 +4804,10 @@ theorem proof : K1_13_7_1_1.c2 := by
   let A := 8 * b * j ^ 2 - 4 * j ^ 3
   let B := -24 * b * j + 14 * j ^ 2
   let C := 24 * b - 20 * j
-  let F := fun s : ℝ => A * s + B * s ^ 2 + C * s ^ 3 + 9 * s ^ 4
-  have hF (s : ℝ) :
-      HasDerivAt F (32 * ((j - 3 * s) ^ 2 * (2 * b - j + s) / 8)) s := by
-    have hid := hasDerivAt_id s
-    have h := (((hid.const_mul A).add ((hid.pow 2).const_mul B)).add
-      ((hid.pow 3).const_mul C)).add ((hid.pow 4).const_mul (9 : ℝ))
-    convert h using 1
-    · funext y
-      rfl
-    · norm_num [A, B, C]
-      ring
-  have hc : Continuous (fun s : ℝ => 32 * ((j - 3 * s) ^ 2 * (2 * b - j + s) / 8)) := by
-    fun_prop
-  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (fun s _ => hF s)
-    (hc.intervalIntegrable _ _)]
+  rw [CapIntegral68.cubic (fun s => 32 * ((j - 3*s)^2 * (2*b-j+s)/8)) t
+    36 (3*C) (2*B) A (by intro x; dsimp [A,B,C]; ring)]
   push_cast [volume32]
-  dsimp [F, A, B, C, b, j, t]
+  dsimp [A, B, C, b, j, t]
   ring
 end K1_13_7_1_1_2
 end

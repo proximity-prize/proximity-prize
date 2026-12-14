@@ -1,9 +1,17 @@
+import ProximityPrize.SubmissionLower.PrimeFactorial68
 import ProximityPrize.SubmissionLower.Jet4_Subcase2b5D
 import ProximityPrize.SubmissionLower.Jet4_Subcase2b5DCutA
 import ProximityPrize.SubmissionLower.Jet4_Subcase2b5DCutB
 import ProximityPrize.SubmissionLower.Jet4_Subcase2b5DCut
 import ProximityPrize.SubmissionLower.Jet4_Subcase2bBudgets
 import ProximityPrize.SubmissionLower.Jet4_Subcase2bBank230
+
+theorem MvPolynomial.degreeOf_injective103 {R S σ : Type*} [CommSemiring R] [CommSemiring S]
+    {f : R →+* S} (hf : Function.Injective f) (p : MvPolynomial σ R) (n : σ) :
+    (MvPolynomial.map f p).degreeOf n = p.degreeOf n := by
+  classical
+  rw [MvPolynomial.degreeOf_def, MvPolynomial.degreeOf_def, MvPolynomial.degrees_map_of_injective p hf]
+
 
 set_option autoImplicit false
 set_option Elab.async false
@@ -1550,7 +1558,7 @@ theorem toGen_irreducible_of_irred {f : Row 4} (hf : Irreducible f) (ht1 : 1 ≤
     rw [hv] at hmul
     have h1t : (shape4 (1 : GenJets)).t = 0 := by simp [shape4]
     have hft : (shape4 (toGen f)).t = (shape f).t :=
-      MvPolynomial.degreeOf_map_of_injective (IsFractionRing.injective (Polynomial Geom) GenericField) f 3
+      MvPolynomial.degreeOf_injective103 (IsFractionRing.injective (Polynomial Geom) GenericField) f 3
     omega
   refine ⟨hnot_u, fun A B hab => ?_⟩
   by_cases hA0 : A = 0
@@ -2434,7 +2442,7 @@ theorem sing_prime_dichotomy {w : I → K} {Γ : Finset K} {s : K → Polynomial
                   (fun h0 => hR0 (e'.injective (by simpa using h0)))]
                 exact Nat.le_add_right _ _
               have hbdeg : (baseCh D).degreeOf i ≤ D.degreeOf i := by
-                rw [MvPolynomial.degreeOf_map_of_injective (algebraMap GenericField GeoField).injective]
+                rw [MvPolynomial.degreeOf_injective103 (algebraMap GenericField GeoField).injective]
               omega
             have hp0 := hdeg_dvd D0 hD0_ne 0 hD0_deg hp_dvd_D0
             have hp1 := hdeg_dvd D1 hD1_ne 1 hD1_deg hp_dvd_D1
@@ -2521,7 +2529,7 @@ theorem sing_prime_dichotomy {w : I → K} {Γ : Finset K} {s : K → Polynomial
             rw [← hR] at hsh
             have hft : (shape4 (toGen f)).t = (shape f).t := by
               change (MvPolynomial.map (algebraMap (Polynomial Geom) GenericField) f).degreeOf 3 = f.degreeOf 3
-              exact MvPolynomial.degreeOf_map_of_injective (IsFractionRing.injective (Polynomial Geom) GenericField) f 3
+              exact MvPolynomial.degreeOf_injective103 (IsFractionRing.injective (Polynomial Geom) GenericField) f 3
             have : (shape4 (toGen f)).t = 0 := by have := hsh.2.2; omega
             omega
         -- Now build `v ∈ Q` coprime to `u0` via prime avoidance over the infinite field `GeoField`!

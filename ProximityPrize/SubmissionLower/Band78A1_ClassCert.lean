@@ -1,3 +1,4 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.Band78A1_ClassIntro
 import ProximityPrize.SubmissionLower.Band78_SuperstrikeCore
 
@@ -253,11 +254,11 @@ end Grid
 
 /-! ## Part 2: the near-band constants as naturals -/
 
-def P4 : ℕ := 4 * 262144 * 133519 * 46124
-def P2 : ℕ := 2 * 262144 * 133519 * 46124
-def Qn : ℕ := 128625 * 179643
-def Dn : ℕ := 179643 * 46124
-def K0n : ℕ := 1559000
+def P4 : ℕ := 4 * 262144 * 133582 * 46031
+def P2 : ℕ := 2 * 262144 * 133582 * 46031
+def Qn : ℕ := 128562 * 179613
+def Dn : ℕ := 179613 * 46031
+def K0n : ℕ := 1559708
 
 /-- `4λ = P4/Dn`, `μ = Qn/Dn` on the near band. -/
 def lamQ : ℚ := (P4 : ℚ) / (4 * Dn)

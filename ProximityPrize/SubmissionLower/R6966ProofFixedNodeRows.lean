@@ -1,3 +1,4 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.R6966ProofGenericPhysicalCentre
 import ProximityPrize.SubmissionLower.R6966ProofWordUnconstrainedPrice
 import ProximityPrize.SubmissionLower.R6966ProofAffineODE

@@ -1,3 +1,4 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.R6960RescueSourceReceipt2
 import ProximityPrize.SubmissionLower.R6966ProofNativeWitnessBank
 import ProximityPrize.SubmissionLower.R6966ProofPadeCutoff

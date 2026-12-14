@@ -1,3 +1,4 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.R6966ProofNativeGraphExceptional
 import ProximityPrize.SubmissionLower.R6966ProofPadeRawField
 import ProximityPrize.SubmissionLower.HighCore82258Source

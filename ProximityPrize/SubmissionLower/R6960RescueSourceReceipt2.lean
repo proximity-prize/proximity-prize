@@ -1,8 +1,8 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.R6966ProofPadeNativeQuotient
 import ProximityPrize.SubmissionLower.R6966ProofPadeResidualBank
 import ProximityPrize.SubmissionLower.R6966ProofWordSurfaceInterpolation
 import ProximityPrize.SubmissionLower.MiscMomFast
-import ArkLib.ToMathlib.MvPolynomial.SupportWeight
 import ProximityPrize.SubmissionLower.HighCore82258PrefixProcess
 import ProximityPrize.SubmissionLower.HighCore82258Source
 
@@ -21,14 +21,15 @@ set_option maxSynthPendingDepth 18
 set_option maxHeartbeats 800000
 set_option backward.isDefEq.respectTransparency false
 
-private theorem read_positions (P:Finset (ℕ×ℕ)) (V:Submodule FX Jet)
-    (slots:Submodule FX Seeds) [FiniteDimensional FX slots]
+private theorem read_positions {F77 R77 : Type*} [Field F77] [CommRing R77] [Algebra F77 R77]
+    (P:Finset (ℕ×ℕ)) (V:Submodule F77 (Polynomial (Polynomial R77)))
+    (slots:Submodule F77 R77) [FiniteDimensional F77 slots]
     (fits:∀ Q∈V,∀ j i,(Q.coeff j).coeff i∈slots)
     (lead:∀ Q∈V,Q≠0 → (Q.natDegree,Q.leadingCoeff.natDegree)∈P) :
-    finrank FX V≤P.card*finrank FX slots := by
-  let coord (t:P):↥V→ₗ[FX]Seeds:=(((lcoeff Seeds t.val.2).restrictScalars FX).comp
-    ((lcoeff Equation t.val.1).restrictScalars FX)).comp V.subtype
-  let read:↥V→ₗ[FX](P→slots):=LinearMap.pi (fun t=>(coord t).codRestrict _ (fun Q=>fits Q.val Q.property ..))
+    finrank F77 V≤P.card*finrank F77 slots := by
+  let coord (t:P):↥V→ₗ[F77]R77:=(((lcoeff R77 t.val.2).restrictScalars F77).comp
+    ((lcoeff (Polynomial R77) t.val.1).restrictScalars F77)).comp V.subtype
+  let read:↥V→ₗ[F77](P→slots):=LinearMap.pi (fun t=>(coord t).codRestrict _ (fun Q=>fits Q.val Q.property ..))
   have inj:Function.Injective read:=by
     apply LinearMap.ker_eq_bot.mp
     apply le_antisymm _ bot_le

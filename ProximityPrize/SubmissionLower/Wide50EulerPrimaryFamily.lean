@@ -1,7 +1,7 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.Low48PrimaryPivotRect
 import ProximityPrize.SubmissionLower.HighCore82258Source
 import ProximityPrize.SubmissionLower.Wide50EulerPrimaryBlock
-import Mathlib.Algebra.BigOperators.Intervals
 
 set_option Elab.async false
 

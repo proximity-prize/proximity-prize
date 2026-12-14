@@ -1,15 +1,11 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.R6960ChartIntegrality
-import Mathlib.RingTheory.Polynomial.Quotient
-import Mathlib.RingTheory.TensorProduct.Quotient
-import Mathlib.RingTheory.TensorProduct.Maps
 import ProximityPrize.SubmissionLower.R6960CollisionMarkedMonicFibre
 import ProximityPrize.SubmissionLower.Final50Price
 import ProximityPrize.SubmissionLower.R6960MarkedRoot
 import ProximityPrize.SubmissionLower.R6960MarkedEvaluationLedger
-import Mathlib.LinearAlgebra.Basis.SMul
 import ProximityPrize.SubmissionLower.R6960ChartGlobalTests
 import ProximityPrize.SubmissionLower.R6960RetainedAxisTransition
-import Mathlib.FieldTheory.Minpoly.IsIntegrallyClosed
 
 set_option Elab.async false
 

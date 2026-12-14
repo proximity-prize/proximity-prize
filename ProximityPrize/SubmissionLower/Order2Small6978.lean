@@ -1,3 +1,4 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.Order2PeelBridge
 import ProximityPrize.SubmissionLower.Order2JacobianEscape
 

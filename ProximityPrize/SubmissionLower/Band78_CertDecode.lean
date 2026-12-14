@@ -1,3 +1,4 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.Band78_CaseI2Core
 
 set_option autoImplicit false

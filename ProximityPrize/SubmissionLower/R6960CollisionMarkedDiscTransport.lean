@@ -1,5 +1,5 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.R6960CollisionTamePlaneDiscriminant
-import Mathlib.RingTheory.Trace.Basic
 
 set_option Elab.async false
 set_option maxRecDepth 18000

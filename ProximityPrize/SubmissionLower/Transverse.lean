@@ -1,6 +1,5 @@
 import ProximityPrize.SubmissionLower.Directions
 import ProximityPrize.SubmissionLower.Local
-import Mathlib.Algebra.MvPolynomial.Variables
 
 namespace Koala6977.Shadow
 

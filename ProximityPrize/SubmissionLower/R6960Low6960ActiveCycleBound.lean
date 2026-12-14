@@ -1,3 +1,4 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.Low48BentCycle
 import ProximityPrize.SubmissionLower.R6960Low6960GeometryCut
 

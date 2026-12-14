@@ -1,3 +1,6 @@
+import ProximityPrize.SubmissionLower.ClosedVal68
+import ProximityPrize.SubmissionLower.RamMult68
+import ProximityPrize.SubmissionLower.BiHilbert68
 import ProximityPrize.SubmissionLower.Fast051
 import ProximityPrize.SubmissionLower.RingHomShortcuts
 import ProximityPrize.SubmissionLower.Fast052

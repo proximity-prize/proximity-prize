@@ -1,5 +1,4 @@
 import ProximityPrize.SubmissionLower.Jet4_PrimaryRow4_8000_Rank
-import ProximityPrize.SubmissionLower.Jet4_PrimaryRow4_8000_Plateau
 
 set_option autoImplicit false
 set_option Elab.async false

@@ -1,10 +1,11 @@
+import ProximityPrize.SubmissionLower.Origin78
+import ProximityPrize.SubmissionLower.Wgt78
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.AnchorNinth82190
 import ProximityPrize.SubmissionLower.Fast075
 import ProximityPrize.SubmissionLower.Fast063
-import Mathlib.Algebra.BigOperators.Intervals
 import ProximityPrize.SubmissionLower.Low50Euler2367JetDegree
 import ProximityPrize.SubmissionLower.Fast068
-import Mathlib.Data.Int.Interval
 set_option Elab.async false
 
 -- merged module R6960Low6960AnchorColumns

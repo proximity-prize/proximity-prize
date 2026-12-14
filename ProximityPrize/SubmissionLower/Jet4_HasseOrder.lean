@@ -1,10 +1,5 @@
+import ProximityPrize.SubmissionLower.SmoothField68
 import ProximityPrize.SubmissionLower.Jet4_Defs
-import Mathlib.RingTheory.Smooth.StandardSmoothOfFree
-import Mathlib.RingTheory.Smooth.Field
-import Mathlib.RingTheory.Localization.AtPrime.Basic
-import Mathlib.RingTheory.Ideal.Height
-import Mathlib.RingTheory.MvPolynomial.Basic
-import Mathlib.Algebra.Polynomial.HasseDeriv
 
 set_option autoImplicit false
 set_option Elab.async false

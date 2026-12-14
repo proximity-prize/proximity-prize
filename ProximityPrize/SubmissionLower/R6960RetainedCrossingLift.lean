@@ -1,8 +1,6 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.Final50Price
-import Mathlib.LinearAlgebra.Projection
-import Mathlib.LinearAlgebra.Matrix.ToLin
 import ProximityPrize.SubmissionLower.R6960ChartGlobalTests
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 import ProximityPrize.SubmissionLower.R6960ChartIntegrality
 
 section ZMerged_R6960ChartImage

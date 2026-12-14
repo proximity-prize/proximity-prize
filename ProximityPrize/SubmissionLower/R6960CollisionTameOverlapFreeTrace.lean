@@ -1,5 +1,5 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.R6960CollisionTameLineDegree
-import Mathlib.Algebra.Polynomial.FieldDivision
 import ProximityPrize.SubmissionLower.R6960LineEulerFree
 
 set_option Elab.async false
@@ -213,25 +213,25 @@ theorem free_trace_transition (r0 : U→+*M) (r1 : V→+*M)
       (freeTransition bf bi ff fi lf li).det^2*(Algebra.traceMatrix (Polynomial k) bf).det.toLaurent := by
   let G := freeTransition bf bi ff fi lf li
   let tr := Algebra.traceForm (Laurent k) M
-  let X := Algebra.traceMatrix (Polynomial k) bf
-  let Y := Algebra.traceMatrix (Polynomial k) bi
+  let traceX := Algebra.traceMatrix (Polynomial k) bf
+  let traceY := Algebra.traceMatrix (Polynomial k) bi
   let D := Algebra.traceMatrix (Laurent k) (localFreeBasis false bf ff lf)
   let N := Algebra.traceMatrix (Laurent k) (localFreeBasis true bi fi li)
   have change : N=G.transpose*D*G := by
     change tupleGram tr (localFreeBasis true bi fi li)=G.transpose*tupleGram tr (localFreeBasis false bf ff lf)*G
     rw [←tupleGram_change]
     exact congrArg (tupleGram tr) (funext fun i=>(free_expansion bf bi ff fi lf li i).symm)
-  have detF : D.det=X.det.toLaurent := by
+  have detF : D.det=traceX.det.toLaurent := by
     have eq := congrArg Matrix.det (free_trace_matrix_on_torus false bf ff lf r0 h0)
-    have det : (X.map (chartEmbedding false (k:=k))).det=chartEmbedding false X.det :=
-      ((chartEmbedding false (k:=k)).toRingHom.map_det X).symm
+    have det : (traceX.map (chartEmbedding false (k:=k))).det=chartEmbedding false traceX.det :=
+      ((chartEmbedding false (k:=k)).toRingHom.map_det traceX).symm
     exact eq.symm.trans det
-  have detI : N.det=invert Y.det.toLaurent := by
+  have detI : N.det=invert traceY.det.toLaurent := by
     have eq := congrArg Matrix.det (free_trace_matrix_on_torus true bi fi li r1 h1)
-    have det : (Y.map (chartEmbedding true (k:=k))).det=chartEmbedding true Y.det :=
-      ((chartEmbedding true (k:=k)).toRingHom.map_det Y).symm
+    have det : (traceY.map (chartEmbedding true (k:=k))).det=chartEmbedding true traceY.det :=
+      ((chartEmbedding true (k:=k)).toRingHom.map_det traceY).symm
     exact eq.symm.trans det
-  change invert Y.det.toLaurent=G.det^2*X.det.toLaurent
+  change invert traceY.det.toLaurent=G.det^2*traceX.det.toLaurent
   rw [←detI,change,det_mul,det_mul,det_transpose,detF]
   ring
 end Both

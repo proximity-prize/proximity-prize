@@ -1,3 +1,4 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.Order2BankCore
 import ProximityPrize.SubmissionLower.Fast050
 import ProximityPrize.SubmissionLower.Fast075

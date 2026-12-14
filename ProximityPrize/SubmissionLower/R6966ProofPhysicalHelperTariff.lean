@@ -1,8 +1,9 @@
+import ProximityPrize.SubmissionLower.UnitDeg68
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.R6966ProofPhysicalChartAtMark
 import ProximityPrize.SubmissionLower.R6966ProofNativeWitnessBank
 import ProximityPrize.SubmissionLower.R6966ProofFixedNodeRows
 import ProximityPrize.SubmissionLower.R6966ProofNativeGraphExceptional
-import Mathlib.Algebra.MvPolynomial.Nilpotent
 import ProximityPrize.SubmissionLower.R6966ProofPhysicalSeparant
 
 section ZMerged_R6966ProofFixedNodeTariff
@@ -323,7 +324,7 @@ theorem coefficient_height {h} {D:PoleData h} {Crt:CRTLift D} {N:Jet} {M:HelperP
   rw [←PhysicalPrimitiveCoeffs.transpose_agrees] at co
   change T.totalDegree≤_
   rw [←deg,show MvPolynomial.map (algebraMap L[X] FX) T=_ from co]
-  exact (MvPolynomial.totalDegree_mul ..).trans (by rw [(MvPolynomial.isUnit_iff_totalDegree_of_isReduced.mp unit).2,zero_add])
+  exact (MvPolynomial.totalDegree_mul ..).trans (by rw [(MvPolynomial.unit_degree62 unit).2,zero_add])
 
 end
 end Research6966.PhysicalOriginal

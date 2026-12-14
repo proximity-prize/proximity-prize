@@ -1,6 +1,6 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.R6960CollisionTameDiscriminant
 import ProximityPrize.SubmissionLower.R6960LineEulerFree
-import Mathlib.RingTheory.Trace.Basic
 set_option Elab.async false
 set_option maxRecDepth 18000
 set_option maxHeartbeats 5200000
@@ -54,8 +54,8 @@ theorem normalized_trace_transition
     invert ((Algebra.traceMatrix (Polynomial k) bi).det.toLaurent)=
       (normalizedTransition bf bi).det^2*(Algebra.traceMatrix (Polynomial k) bf).det.toLaurent := by
   let G := normalizedTransition bf bi
-  let X := Algebra.traceMatrix (Polynomial k) bf
-  let Z := Algebra.traceMatrix (Polynomial k) bi
+  let traceX := Algebra.traceMatrix (Polynomial k) bf
+  let traceZ := Algebra.traceMatrix (Polynomial k) bi
   let M := (Algebra.traceMatrix (Laurent k) (localBasis false bf))
   let N := (Algebra.traceMatrix (Laurent k) (localBasis true bi))
   have change : N=G.transpose*M*G := by
@@ -63,17 +63,17 @@ theorem normalized_trace_transition
     change tupleGram tr (localBasis true bi)=G.transpose*tupleGram tr (localBasis false bf)*G
     rw [←tupleGram_change]
     exact congrArg (tupleGram tr) (funext fun i=>(transition_expansion bf bi i).symm)
-  have finDet : M.det=X.det.toLaurent := by
+  have finDet : M.det=traceX.det.toLaurent := by
     have h := congrArg Matrix.det (trace_matrix_on_torus false bf)
-    have det : (X.map (chartEmbedding false (k:=k))).det=chartEmbedding false X.det :=
-      ((chartEmbedding false (k:=k)).toRingHom.map_det X).symm
+    have det : (traceX.map (chartEmbedding false (k:=k))).det=chartEmbedding false traceX.det :=
+      ((chartEmbedding false (k:=k)).toRingHom.map_det traceX).symm
     exact h.symm.trans det
-  have infDet : N.det=infinityEmbedding Z.det := by
+  have infDet : N.det=infinityEmbedding traceZ.det := by
     have h := congrArg Matrix.det (trace_matrix_on_torus true bi)
-    have det : (Z.map (chartEmbedding true (k:=k))).det=chartEmbedding true Z.det :=
-      ((chartEmbedding true (k:=k)).toRingHom.map_det Z).symm
+    have det : (traceZ.map (chartEmbedding true (k:=k))).det=chartEmbedding true traceZ.det :=
+      ((chartEmbedding true (k:=k)).toRingHom.map_det traceZ).symm
     exact h.symm.trans det
-  change infinityEmbedding Z.det=G.det^2*X.det.toLaurent
+  change infinityEmbedding traceZ.det=G.det^2*traceX.det.toLaurent
   rw [←infDet,change,det_mul,det_mul,det_transpose,finDet]
   ring
 theorem normalized_line_discriminant_degree
@@ -83,23 +83,23 @@ theorem normalized_line_discriminant_degree
     ∃ d : ℤ,(normalizedTransition bf bi).det.degree=(d:WithBot ℤ) ∧
       ((Algebra.traceMatrix (Polynomial k) bf).det.natDegree:ℤ)≤-2*d := by
   let G := normalizedTransition bf bi
-  let X := Algebra.traceMatrix (Polynomial k) bf
-  let Z := Algebra.traceMatrix (Polynomial k) bi
+  let traceX := Algebra.traceMatrix (Polynomial k) bf
+  let traceZ := Algebra.traceMatrix (Polynomial k) bi
   obtain ⟨c,d,cn,dc⟩ := unit_monomial G.det ((Matrix.isUnit_iff_isUnit_det G).mp (normalizedTransition_unit bf bi))
   have h := normalized_trace_transition bf bi
-  change infinityEmbedding Z.det=G.det^2*X.det.toLaurent at h
+  change infinityEmbedding traceZ.det=G.det^2*traceX.det.toLaurent at h
   rw [dc] at h
-  have product : infinityEmbedding Z.det=LaurentPolynomial.C (c^2)*(T (d+d)*X.det.toLaurent) := by
+  have product : infinityEmbedding traceZ.det=LaurentPolynomial.C (c^2)*(T (d+d)*traceX.det.toLaurent) := by
     rw [T_add,map_pow,h,pow_two]
     ring
   refine ⟨d,by rw [dc,degree_C_mul_T _ _ cn],?_⟩
-  let n : ℤ := X.det.natDegree
-  have alive : (X.det.toLaurent).coeff n≠0 := Finsupp.mem_support_iff.mp (by
+  let n : ℤ := traceX.det.natDegree
+  have alive : (traceX.det.toLaurent).coeff n≠0 := Finsupp.mem_support_iff.mp (by
     rw [support_coeff_toLaurent]
     exact Finset.mem_map.mpr ⟨_,natDegree_mem_support_of_nonzero nonzero,rfl⟩)
-  have supported : infinityEmbedding Z.det∈AddMonoidAlgebra.supported k k (Set.Iic ((0:ℕ):ℤ)) := by
+  have supported : infinityEmbedding traceZ.det∈AddMonoidAlgebra.supported k k (Set.Iic ((0:ℕ):ℤ)) := by
     rw [←range_shiftPolynomial 0]
-    exact ⟨Z.det,by rw [shiftPolynomial_apply,Nat.cast_zero,T_zero,one_mul]⟩
+    exact ⟨traceZ.det,by rw [shiftPolynomial_apply,Nat.cast_zero,T_zero,one_mul]⟩
   by_contra bad
   have neg : ¬ n+(d+d)∈Set.Iic ((0:ℕ):ℤ) := by
     change ¬n+(d+d)≤0

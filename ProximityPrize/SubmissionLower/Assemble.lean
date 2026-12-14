@@ -37,9 +37,9 @@ private theorem pair_of_cases (P : Ideal R) [P.IsPrime] (h : PrimeCases P) :
   rcases h with ⟨hs, F, G, hf, hg, hm⟩ | ⟨F, hf, hall, j, hj⟩ | hz
   · exact ⟨F, G, Or.inl ⟨hs, hf, hg⟩, hm⟩
   · obtain ⟨l, hl⟩ := exists_ne j
-    refine ⟨F, X l, Or.inr (Or.inl ⟨hf, hall⟩), j, l, ?_⟩
+    refine ⟨F, MvPolynomial.X l, Or.inr (Or.inl ⟨hf, hall⟩), j, l, ?_⟩
     rwa [pderiv_X_self, pderiv_X_of_ne hl, mul_one, mul_zero, sub_zero]
-  · refine ⟨X 0, X 1, Or.inr (Or.inr hz), 0, 1, ?_⟩
+  · refine ⟨MvPolynomial.X 0, MvPolynomial.X 1, Or.inr (Or.inr hz), 0, 1, ?_⟩
     rw [pderiv_X_self, pderiv_X_self, pderiv_X_of_ne (by decide : (0 : Fin 4) ≠ 1),
       one_mul, zero_mul, sub_zero]
     exact P.one_notMem
@@ -110,7 +110,7 @@ theorem curved_of_cases [Infinite K] {ι : Type*} (T : Finset ι)
     (hv : ∀ f r, f ∈ V r ↔ f.support ⊆ J ∧ ∀ i ∈ T, Sym (pr i) r f)
     (hheight : ∀ i ∈ T, (pr i).height = 2)
     (hcases : ∀ i ∈ T, PrimeCases (pr i)) (hp : 32160 < p) :
-    Curved (fun r => (Module.finrank K (V r) : ℤ)) 0 766 := by
+    Curved (fun r => (Module.finrank K (V r) : ℤ)) 0 12000 := by
   obtain ⟨a, b, hab⟩ := choose_pair T pr hcases
   apply curved_of_detect (a := a) (b := b) T pr J hJ V hv
   intro i hi j hj x hxJ hx ha hb
@@ -127,7 +127,7 @@ theorem curved_of_cases_on [Infinite K] {ι : Type*} (T : Finset ι)
       ∀ i (hi : i ∈ T), @Sym K _ 4 (pr i) (hP i hi) r f)
     (hheight : ∀ i ∈ T, (pr i).height = 2)
     (hcases : ∀ i (hi : i ∈ T), @PrimeCases K _ (pr i) (hP i hi)) (hp : 32160 < p) :
-    Curved (fun r => (Module.finrank K (V r) : ℤ)) 0 766 := by
+    Curved (fun r => (Module.finrank K (V r) : ℤ)) 0 12000 := by
   classical
   let q : T → Ideal R := fun i => pr i.val
   have hq (i : T) : (q i).IsPrime := hP i i.property

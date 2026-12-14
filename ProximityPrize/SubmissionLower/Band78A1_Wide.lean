@@ -1,3 +1,4 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.Band78A1_WideData
 import ProximityPrize.SubmissionLower.Band78_ShaveS2Weighted
 import ProximityPrize.SubmissionLower.Band78_RescueCore
@@ -33,7 +34,7 @@ private theorem free_rect_row {first r : ℕ} {b : P1_7.Bank}
     {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
     (hh : 0 < h) (lo : first ≤ h) (hi : h ≤ 131070) :
     ∃ P ∈ KoalaRect.rectEvaluated Crt word b.shape
-        (Lower6960.HelperSource.cutoffCount b.shape 179643 h r - 1) (squareBox b.shape.U), P ≠ 0 := by
+        (Lower6960.HelperSource.cutoffCount b.shape 179613 h r - 1) (squareBox b.shape.U), P ≠ 0 := by
   have width := Lower6960.HelperSource.width_at_height _ _ _ _ _ lo (by omega) cert.reserve_fit cert.width
   have before := cert.narrow.trans_le (Nat.sub_le_sub_left (Nat.le_succ first) _)
   have pos := cert.positive
@@ -41,9 +42,9 @@ private theorem free_rect_row {first r : ℕ} {b : P1_7.Bank}
   rw [Research6969.TransitionArithmetic.value_eq _ _ (Nat.succ_pos _) before] at pos
   rw [Research6969.TransitionArithmetic.value_eq _ _ (Nat.succ_pos _) before,
       Research6969.TransitionArithmetic.value_eq _ _ (Nat.succ_pos _) cert.narrow] at grow
-  have gain := Lower6960.HelperSource.surplus_positive b 179643 first h r (b.shape.J + 1) 0 0 lo hi pos grow
+  have gain := Lower6960.HelperSource.surplus_positive b 179613 first h r (b.shape.J + 1) 0 0 lo hi pos grow
   rw [Lower6960.FreeSource.gain_eq_raw _ _ _ _ (by omega)] at gain
-  let N := Lower6960.HelperSource.cutoffCount b.shape 179643 h r
+  let N := Lower6960.HelperSource.cutoffCount b.shape 179613 h r
   have hw : b.shape.B * (131071 - h) < N := width
   have hs : N - 1 + 1 = N := by omega
   have hraw : K1_14_1.rawWidthCond h b.shape (N - 1) := by
@@ -58,41 +59,41 @@ private theorem free_rect_row {first r : ℕ} {b : P1_7.Bank}
     cert.rank.nodes.le cert.rank.moment.1 gain
 
 theorem free_rect_rows {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 2345 ≤ h) (hi : h ≤ 2448) (i : Fin count) :
+    (lo : firstHeight ≤ h) (hi : h ≤ lastHeight) (i : Fin count) :
     ∃ P ∈ KoalaRect.rectEvaluated Crt word (freeShape i) (cutoff h i) (squareBox (freeShape i).U), P ≠ 0 :=
-  free_rect_row (free_checked i) (free_U_even i) Crt word ((by decide : 0 < 2345).trans_le lo) lo (hi.trans (by decide))
+  free_rect_row (free_checked i) (free_U_even i) Crt word ((by decide : 0 < firstHeight).trans_le lo) lo (hi.trans (by decide))
 
 def TerminalFits (s : Shape) : Prop :=
   0 < s.m ∧ s.B ≤ terminalShape.B ∧ s.J ≤ terminalShape.J ∧ s.U ≤ terminalShape.U
 abbrev TerminalPass {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I → L) (J : Ideal Ambient) : Prop :=
   Koala6978.Band78.RescueCore.TerminalPass terminalShape Crt w J
 abbrev SurfacePass {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I → L) (q : Surface) : Prop :=
-  TerminalBanks.Pass Crt w 179643 terminalShape q
+  TerminalBanks.Pass Crt w 179613 terminalShape q
 
 theorem terminal_failure {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I → L)
     {J : Ideal Ambient} (failed : ¬ TerminalPass Crt w J) :
-    ∃ (s : Shape) (P : Jet), 0 < s.m ∧ P ∈ evaluated Crt w s (s.m * 179643 - 1) ∧
+    ∃ (s : Shape) (P : Jet), 0 < s.m ∧ P ∈ evaluated Crt w s (s.m * 179613 - 1) ∧
       RowCaps P terminalShape ∧ toJet P ∉ J :=
   Koala6978.Band78.RescueCore.terminal_failure Crt w failed
 
 def affineCap (k : Fin 5) : ℕ :=
   match k with
   | ⟨0, _⟩ => 70
-  | ⟨1, _⟩ => 70
-  | ⟨2, _⟩ => 72
-  | ⟨3, _⟩ => 70
+  | ⟨1, _⟩ => 72
+  | ⟨2, _⟩ => 74
+  | ⟨3, _⟩ => 72
   | ⟨4, _⟩ => 74
 
 def affineFeeOf (k : Fin 5) : ℕ :=
   match k with
-  | ⟨0, _⟩ => 2338267290202652
-  | ⟨1, _⟩ => 2338267290202652
-  | ⟨2, _⟩ => 2473786962165320
-  | ⟨3, _⟩ => 2338267290202652
-  | ⟨4, _⟩ => 2613123969411306
+  | ⟨0, _⟩ => 2479398759235015
+  | ⟨1, _⟩ => 2619051863063914
+  | ⟨2, _⟩ => 2762530962356184
+  | ⟨3, _⟩ => 2619051863063914
+  | ⟨4, _⟩ => 2762530962356184
 
 theorem affine_roots_k (k : Fin 5) {u deleted} {M : Model u deleted} {Γ T : Finset K}
-    (F : Family M Γ) (sub : T ⊆ Γ) (hi : M.overhead.toNat ≤ 2448)
+    (F : Family M Γ) (sub : T ⊆ Γ) (hi : M.overhead.toNat ≤ 2511)
     {G : Jet} (prime : Prime G) (slope : G.natDegree = 1) (affine : jetDegree G = 1)
     (width : seedDegree G ≤ affineCap k) (roots : ∀ γ ∈ T, jetAt G (M.label γ) (F.scalar γ) = 0) :
     T.card ≤ affineFeeOf k := by
@@ -111,9 +112,9 @@ theorem affine_roots_k (k : Fin 5) {u deleted} {M : Model u deleted} {Γ T : Fin
     intro m hm
     rw [← Finsupp.degree_eq_weight_one]
     exact (MvPolynomial.le_totalDegree hm).trans ((K1_14_2_2_2_1.seedDegree_le G (affineCap k)).mp width j i)
-  have hle := price_floor_tight F sub N gp (deg.trans affine) (affineCap k) cap (by fin_cases k <;> decide) 133519
+  have hle := price_floor_tight F sub N gp (deg.trans affine) (affineCap k) cap (by fin_cases k <;> decide) 133582
     (by omega) (by decide) (by decide) (by decide) own
-  have hfee : tightAffineFee 179643 133519 (affineCap k) ≤ affineFeeOf k := by fin_cases k <;> decide +kernel
+  have hfee : tightAffineFee 179613 133582 (affineCap k) ≤ affineFeeOf k := by fin_cases k <;> decide +kernel
   exact hle.trans hfee
 
 end

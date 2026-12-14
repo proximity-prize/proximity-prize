@@ -9,9 +9,9 @@ set_option maxRecDepth 30000
 /-!
 # `Anchor66` (`m = 66` Row-5 Anchor) Bound for Operation Mog-6976 (`Jet4_Subcase2bAncAnchor`)
 
-Factors `P_anc : Row 5` from `anchor66_exists_xdeg` (`B ≤ 88, J ≤ 41, H ≤ 8`) in `GeoJets5`:
+Factors `P_anc : Row 5` from `anchor66_exists_xdeg` (`B ≤ 90, J ≤ 43, H ≤ 8`) in `GeoJets5`:
 - `h ≥ 1` factors `f`:
-  - Regular marks (`atJet (leadRow4 f) ≠ 0`): `case2a_factor_bound_77` (`≤ case2aRegCost60 88 j_f h_f`),
+  - Regular marks (`atJet (leadRow4 f) ≠ 0`): `case2a_factor_bound_77` (`≤ case2aRegCost60 90 j_f h_f`),
   - Lead marks (`atJet (leadRow4 f) = 0`): factor `leadRow4 f` (`b ≤ b_f - h_f, j ≤ j_f - 4*h_f`) in `GenJets`.
 - `h = 0` factors `f`: lower directly to `Row 4`.
 - Every resulting `Row 4` factor `F`:
@@ -42,13 +42,106 @@ open Koala6978.Jet4.Subcase2b (GenJets genToGeo toGen toGen_injective shape4_toG
 open Koala6978.Jet4.Subcase2bRow4 (Bank4Data IsKeptFactor genToGeo_toGen)
 open Koala6978.Jet4.Subcase2bCase2aCut (IsGeoKeptSurface leadRow4 leadRow4_ne_zero leadRow4_bounds
   case2a_factor_bound_77 anchor66_exists_xdeg)
-open Koala6978.Jet4.Subcase2bBudgets (case2aRegCost60 case2a60_and_lead_bound_chk anchor66_total_bound60)
+open Koala6978.Jet4.Subcase2bBudgets (case2aRegCost60)
 open Koala6978.Jet4.Subcase2bAncLeadDefs (isPers24BShape2b)
 open Koala6978.Jet4.Subcase2bAncRow3 (row2_factor_bound_30 row3_oneshot_bound_77)
 open Koala6978.Jet4.Subcase2bAncillaryDefs (row3_anchor66_ok_a row3_anchor66_ok_b row3_anchor66_ok_c)
 open Koala6978.Jet4.Subcase2bAncillaryCore2 (anchor66_row4_ng_bound_76 anchor66_row4_g230_pers_bound_76
   anchor66_row4_g230_np_bound_76)
 open scoped BigOperators Classical
+
+private theorem case2a60w_h1_ok :
+    (List.range 44).all (fun j =>
+      if 4 ≤ j then
+        decide (case2aRegCost60 90 j 1 + 30000000000 * 7 * (j - 4) ≤
+          30000000000 * 1 + 2350000000000 * j)
+      else true) = true := by
+  decide +kernel
+
+private theorem case2a60w_h2_ok :
+    (List.range 44).all (fun j =>
+      if 8 ≤ j then
+        decide (case2aRegCost60 90 j 2 + 30000000000 * 7 * (j - 8) ≤
+          30000000000 * 2 + 2350000000000 * j)
+      else true) = true := by
+  decide +kernel
+
+private theorem case2a60w_h3_ok :
+    (List.range 44).all (fun j =>
+      if 12 ≤ j then
+        decide (case2aRegCost60 90 j 3 + 30000000000 * 7 * (j - 12) ≤
+          30000000000 * 3 + 2350000000000 * j)
+      else true) = true := by
+  decide +kernel
+
+private theorem case2a60w_h4_ok :
+    (List.range 44).all (fun j =>
+      if 16 ≤ j then
+        decide (case2aRegCost60 90 j 4 + 30000000000 * 7 * (j - 16) ≤
+          30000000000 * 4 + 2350000000000 * j)
+      else true) = true := by
+  decide +kernel
+
+private theorem case2a60w_h5_ok :
+    (List.range 44).all (fun j =>
+      if 20 ≤ j then
+        decide (case2aRegCost60 90 j 5 + 30000000000 * 7 * (j - 20) ≤
+          30000000000 * 5 + 2350000000000 * j)
+      else true) = true := by
+  decide +kernel
+
+private theorem case2a60w_h6_ok :
+    (List.range 44).all (fun j =>
+      if 24 ≤ j then
+        decide (case2aRegCost60 90 j 6 + 30000000000 * 7 * (j - 24) ≤
+          30000000000 * 6 + 2350000000000 * j)
+      else true) = true := by
+  decide +kernel
+
+private theorem case2a60w_h7_ok :
+    (List.range 44).all (fun j =>
+      if 28 ≤ j then
+        decide (case2aRegCost60 90 j 7 + 30000000000 * 7 * (j - 28) ≤
+          30000000000 * 7 + 2350000000000 * j)
+      else true) = true := by
+  decide +kernel
+
+private theorem case2a60w_h8_ok :
+    (List.range 44).all (fun j =>
+      if 32 ≤ j then
+        decide (case2aRegCost60 90 j 8 + 30000000000 * 7 * (j - 32) ≤
+          30000000000 * 8 + 2350000000000 * j)
+      else true) = true := by
+  decide +kernel
+
+private theorem case2a60w_and_lead_bound_chk :
+    ∀ h, 1 ≤ h → h ≤ 8 → ∀ j, 4 * h ≤ j → j ≤ 43 → ∀ b, h ≤ b → b ≤ 90 →
+      case2aRegCost60 90 j h + 30000000000 * ((b - h) + 7 * (j - 4 * h)) ≤
+        30000000000 * b + 2350000000000 * j := by
+  intro h hh1 hh8 j hjlo hjhi b hblo hbhi
+  have h1 : h = 1 ∨ h = 2 ∨ h = 3 ∨ h = 4 ∨ h = 5 ∨ h = 6 ∨ h = 7 ∨ h = 8 := by omega
+  rcases h1 with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · have := List.all_eq_true.mp case2a60w_h1_ok j (List.mem_range.mpr (by omega))
+    simp only [hjlo, ↓reduceIte, decide_eq_true_eq] at this; omega
+  · have := List.all_eq_true.mp case2a60w_h2_ok j (List.mem_range.mpr (by omega))
+    simp only [hjlo, ↓reduceIte, decide_eq_true_eq] at this; omega
+  · have := List.all_eq_true.mp case2a60w_h3_ok j (List.mem_range.mpr (by omega))
+    simp only [hjlo, ↓reduceIte, decide_eq_true_eq] at this; omega
+  · have := List.all_eq_true.mp case2a60w_h4_ok j (List.mem_range.mpr (by omega))
+    simp only [hjlo, ↓reduceIte, decide_eq_true_eq] at this; omega
+  · have := List.all_eq_true.mp case2a60w_h5_ok j (List.mem_range.mpr (by omega))
+    simp only [hjlo, ↓reduceIte, decide_eq_true_eq] at this; omega
+  · have := List.all_eq_true.mp case2a60w_h6_ok j (List.mem_range.mpr (by omega))
+    simp only [hjlo, ↓reduceIte, decide_eq_true_eq] at this; omega
+  · have := List.all_eq_true.mp case2a60w_h7_ok j (List.mem_range.mpr (by omega))
+    simp only [hjlo, ↓reduceIte, decide_eq_true_eq] at this; omega
+  · have := List.all_eq_true.mp case2a60w_h8_ok j (List.mem_range.mpr (by omega))
+    simp only [hjlo, ↓reduceIte, decide_eq_true_eq] at this; omega
+
+private theorem anchor66_total_bound60w :
+    30000000000 * 90 + 2350000000000 * 43 ≤ 104000000000000 := by
+  decide
+
 
 /-! ### Section 1: `GeoJets5` Clearing Denominators & Additive Degree/Index Lemmas -/
 
@@ -338,10 +431,10 @@ theorem anchor66_bound_76 {w : I → K} {Γ Γ_in : Finset K} {s : K → Polynom
     (h230_need : B_230.layerNeed = 10544360) (h230_sh : B_230.shift = 0)
     (hPR_box : B_PR0.box = ⟨4024, 1679, 500⟩) (hPR_sym : B_PR0.symCount = 427286700047)
     (hPR_need : B_PR0.layerNeed = pr714LayerNeed77) (hPR_sh : B_PR0.shift = 0)
-    (h60_box : B_8K60.box = ⟨10667, 4667, 1390⟩) (h60_sh : B_8K60.shift = 60)
-    (Q_PR43 : Row 4) (hQPR0 : Q_PR43 ≠ 0)
-    (hQPRbox : InBox (shape Q_PR43) ExpandedPrimary6970.primaryBox)
-    (hQPRord : ∀ γ ∈ Γ, OrderAt Q_PR43 (extend (s γ)) 43)
+    (h60_box : B_8K60.box = ⟨10667, 4667, 1390⟩) (h60_sh : B_8K60.shift = 55)
+    (Q_PR41 : Row 4) (hQPR0 : Q_PR41 ≠ 0)
+    (hQPRbox : InBox (shape Q_PR41) ExpandedPrimary6970.primaryBox)
+    (hQPRord : ∀ γ ∈ Γ, OrderAt Q_PR41 (extend (s γ)) 40)
     (G230_p G230_np : Finset (Row 4))
     (hGp_pw : ∀ G₁ ∈ G230_p, ∀ G₂ ∈ G230_p, G₁ ≠ G₂ → ¬ Associated (toGen G₁) (toGen G₂))
     (hGnp_pw : ∀ G₁ ∈ G230_np, ∀ G₂ ∈ G230_np, G₁ ≠ G₂ → ¬ Associated (toGen G₁) (toGen G₂))
@@ -358,11 +451,11 @@ theorem anchor66_bound_76 {w : I → K} {Γ Γ_in : Finset K} {s : K → Polynom
       ∀ γ ∈ Γ_in, genToGeo F_gen ∉ markIdeal (extend (s γ)))
     (havoid_T60 : ∀ ZP : Ideal GeoJets, ZP.IsPrime → ZP.height ≤ 2 → IsGeoKeptSurface B_8K60 ZP →
       ∀ γ ∈ Γ_in, ¬ ZP ≤ markIdeal (extend (s γ))) :
-    Γ_in.card ≤ 79750000000000 +
-      26000000000 * (∑ G ∈ G230_p, ((shape G).b + 7 * (shape G).j)) +
-      125000000000 * (∑ G ∈ G230_np, ((shape G).b + 7 * (shape G).j)) := by
+    Γ_in.card ≤ 110000000000000 +
+      45000000000 * (∑ G ∈ G230_p, ((shape G).b + 7 * (shape G).j)) +
+      180000000000 * (∑ G ∈ G230_np, ((shape G).b + 7 * (shape G).j)) := by
   classical
-  -- Step 1: Obtain `P_anc : Row 5` (`B ≤ 88, J ≤ 41, H ≤ 8`) vanishing on all `γ ∈ Γ`.
+  -- Step 1: Obtain `P_anc : Row 5` (`B ≤ 90, J ≤ 43, H ≤ 8`) vanishing on all `γ ∈ Γ`.
   obtain ⟨P_anc, hP0, hPb88, hPj41, hPh8, _, hPon⟩ := anchor66_exists_xdeg hm
   have hPg0 : toGenericField5 P_anc ≠ 0 := fun h => hP0 (toGenericField5_injective (h.trans (map_zero _).symm))
   -- Step 2: Factor `toGenericField5 P_anc` in UFD `GeoJets5` and clear denominators to `fs5 : List (Row 5)`.
@@ -421,12 +514,12 @@ theorem anchor66_bound_76 {w : I → K} {Γ Γ_in : Finset K} {s : K → Polynom
   obtain ⟨hgs5_ne0, hgs5_b, hgs5_j, hgs5_h⟩ := hprod_sum5 gs5 hgs5_irr
   have hsh5_eq := hdeg_ass5 hgs5_ne0 hPg0 hgs5_prod
   rw [totalDegree_toGenericField5, idxDeg5_toGenericField5, degreeOf4_toGenericField5] at hsh5_eq
-  have hfs5_sum_b : (fs5.map fun f => f.totalDegree).sum ≤ 88 := by
+  have hfs5_sum_b : (fs5.map fun f => f.totalDegree).sum ≤ 90 := by
     dsimp only [fs5]; rw [List.map_map]
     have heq : (gs5.map ((fun f : Row 5 => f.totalDegree) ∘ mk5)) = gs5.map (fun g => g.totalDegree) :=
       List.map_congr_left fun g hg => (hmk5_spec g (hgs5_irr g hg)).2.2.1
     rw [heq, hgs5_b, hsh5_eq.1]; exact hPb88
-  have hfs5_sum_j : (fs5.map fun f => indexDegree f).sum ≤ 41 := by
+  have hfs5_sum_j : (fs5.map fun f => indexDegree f).sum ≤ 43 := by
     dsimp only [fs5]; rw [List.map_map]
     have heq : (gs5.map ((fun f : Row 5 => indexDegree f) ∘ mk5)) = gs5.map idxDeg5 :=
       List.map_congr_left fun g hg => (hmk5_spec g (hgs5_irr g hg)).2.2.2.1
@@ -483,7 +576,7 @@ theorem anchor66_bound_76 {w : I → K} {Γ Γ_in : Finset K} {s : K → Polynom
   choose r4Of hr4Of_spec using hrow4_of_f
   let Row4Facs : List (Row 4) := (fs5.map r4Of).flatten
   have hRow4_spec : ∀ F ∈ Row4Facs, Irreducible F ∧ Irreducible (toGen F) ∧ 1 ≤ (shape F).b ∧
-      (shape F).b ≤ 88 ∧ (shape F).j ≤ 41 := by
+      (shape F).b ≤ 90 ∧ (shape F).j ≤ 43 := by
     intro F hF
     obtain ⟨ls, hls, hFls⟩ := List.mem_flatten.mp hF
     obtain ⟨f, hf, rfl⟩ := List.mem_map.mp hls
@@ -493,8 +586,8 @@ theorem anchor66_bound_76 {w : I → K} {Γ Γ_in : Finset K} {s : K → Polynom
       List.le_sum_of_mem (List.mem_map_of_mem hFls)
     have hFj_le : (shape F).j ≤ (r4Of f |>.map fun x => (shape x).j).sum :=
       List.le_sum_of_mem (List.mem_map_of_mem hFls)
-    have hfb_le : f.totalDegree ≤ 88 := (List.le_sum_of_mem (List.mem_map_of_mem hf)).trans hfs5_sum_b
-    have hfj_le : indexDegree f ≤ 41 := (List.le_sum_of_mem (List.mem_map_of_mem hf)).trans hfs5_sum_j
+    have hfb_le : f.totalDegree ≤ 90 := (List.le_sum_of_mem (List.mem_map_of_mem hf)).trans hfs5_sum_b
+    have hfj_le : indexDegree f ≤ 43 := (List.le_sum_of_mem (List.mem_map_of_mem hf)).trans hfs5_sum_j
     exact ⟨hF1.1, hF1.2.1, hF1.2.2, (hFb_le.trans hsp.2.1).trans (by omega), (hFj_le.trans hsp.2.2.1).trans (by omega)⟩
   -- Step 4: Partition `Row4Facs` into `NonG`, `InG_p`, `InG_np` and collect `Used_p ⊆ G230_p`, `Used_np ⊆ G230_np`!
   let w17 (F : Row 4) : ℕ := (shape F).b + 7 * (shape F).j
@@ -700,14 +793,14 @@ theorem anchor66_bound_76 {w : I → K} {Γ Γ_in : Finset K} {s : K → Polynom
     omega
   -- 6a: `Γ_reg5 f` via `case2a_factor_bound_77`!
   have hreg5_bound : ∀ f ∈ fs5, (Γ_reg5 f).card ≤
-      if 1 ≤ f.degreeOf 4 then case2aRegCost60 88 (indexDegree f) (f.degreeOf 4) else 0 := by
+      if 1 ≤ f.degreeOf 4 then case2aRegCost60 90 (indexDegree f) (f.degreeOf 4) else 0 := by
     intro f hf
     dsimp only [Γ_reg5]
     split_ifs with hh1
     · have hf_sub : (Γ_in.filter fun γ => atJet f (extend (s γ)) = 0 ∧ atJet (leadRow4 f) (extend (s γ)) ≠ 0) ⊆ Γ_in :=
         Finset.filter_subset _ _
-      have hfb : f.totalDegree ≤ 88 := (List.le_sum_of_mem (List.mem_map_of_mem hf)).trans hfs5_sum_b
-      have hfj : indexDegree f ≤ 41 := (List.le_sum_of_mem (List.mem_map_of_mem hf)).trans hfs5_sum_j
+      have hfb : f.totalDegree ≤ 90 := (List.le_sum_of_mem (List.mem_map_of_mem hf)).trans hfs5_sum_b
+      have hfj : indexDegree f ≤ 43 := (List.le_sum_of_mem (List.mem_map_of_mem hf)).trans hfs5_sum_j
       have hfh : f.degreeOf 4 ≤ 8 := (List.le_sum_of_mem (List.mem_map_of_mem hf)).trans hfs5_sum_h
       let B_sub : Bank4Data (Γ_in.filter fun γ => atJet f (extend (s γ)) = 0 ∧ atJet (leadRow4 f) (extend (s γ)) ≠ 0) s :=
         { box := B_8K60.box, box_ch := B_8K60.box_ch, cols := B_8K60.cols, maxOrder := B_8K60.maxOrder,
@@ -719,7 +812,7 @@ theorem anchor66_bound_76 {w : I → K} {Γ Γ_in : Finset K} {s : K → Polynom
             obtain ⟨Q, hQ0, hQs, hQc, hQo⟩ := B_8K60.hclear r hr P hPU hP0
             exact ⟨Q, hQ0, hQs, hQc, fun γ hγ => hQo γ (hsub (hf_sub hγ))⟩ }
       exact case2a_factor_bound_77 (hm.mono (hf_sub.trans hsub)) B_sub h60_box h60_sh
-        Q_PR43 hQPR0 hQPRbox (fun γ hγ => hQPRord γ (hsub (hf_sub hγ)))
+        Q_PR41 hQPR0 hQPRbox (fun γ hγ => hQPRord γ (hsub (hf_sub hγ)))
         f (hfs5_irr f hf) hh1 (by omega) hfb le_rfl (h4h_of_f f hf)
         (fun γ hγ => (Finset.mem_filter.mp hγ).2.1)
         (fun γ hγ => (Finset.mem_filter.mp hγ).2.2)
@@ -727,7 +820,7 @@ theorem anchor66_bound_76 {w : I → K} {Γ Γ_in : Finset K} {s : K → Polynom
         (fun ZP hZp hZht hgeo γ hγ => havoid_T60 ZP hZp hZht hgeo γ (hf_sub hγ))
     · simp
   -- 6b: `NonG` factors (`≤ 32 B * w17 F`)!
-  have hNonG_bound : ∀ F ∈ NonG, (Γ_on F).card ≤ 32000000000 * w17 F := by
+  have hNonG_bound : ∀ F ∈ NonG, (Γ_on F).card ≤ 45000000000 * w17 F := by
     intro F hF
     have hFrow := List.mem_of_mem_filter hF
     have hFsp := hRow4_spec F hFrow
@@ -750,12 +843,12 @@ theorem anchor66_bound_76 {w : I → K} {Γ Γ_in : Finset K} {s : K → Polynom
           have h3v : (3 : Fin 4).val = 3 := rfl
           rw [h0v, h1v, h2v, h3v] at hle
           change 0 * m 0 + 1 * m 1 + 2 * m 2 + 3 * m 3 ≤ (shape F).j at hle; omega
-        have hrun : ∀ j1 : ℕ, (shape F).j ≤ j1 → j1 ≤ 41 → 2 ≤ j1 →
-            (Γ_on F).card ≤ Koala6978.Jet4.Subcase2bAncAuxDefs.row3OneShotCost 88 j1 (10667, 4667, 0) 61 := fun j1 hj1 hj1_41 hj1_2 => by
+        have hrun : ∀ j1 : ℕ, (shape F).j ≤ j1 → j1 ≤ 43 → 2 ≤ j1 →
+            (Γ_on F).card ≤ Koala6978.Jet4.Subcase2bAncAuxDefs.row3OneShotCost 90 j1 (10667, 4667, 0) 56 := fun j1 hj1 hj1_41 hj1_2 => by
           obtain ⟨Γ_k, hks, hcard, hcov⟩ := row3_oneshot_bound_77 hm hΓF_sub B_8K60 B_8K60
             (c_out := (10667, 4667, 0)) ⟨by decide, by decide⟩ rfl
             (by rw [h60_box]) (by rw [h60_box]) (by rw [h60_box]) (by rw [h60_box])
-            (lZ := 61) (by decide) (by rw [h60_sh]) (by rw [h60_sh])
+            (lZ := 56) (by decide) (by rw [h60_sh]) (by rw [h60_sh])
             hFsp.1 hFsp.2.1 ht0 (by omega) hFsp.2.2.2.1 hj1 (by decide) (by omega) hj1_2 hΓF_on
           have hemp : Γ_k = ∅ := by
             rw [Finset.eq_empty_iff_forall_notMem]; intro γ hγ
@@ -768,14 +861,14 @@ theorem anchor66_bound_76 {w : I → K} {Γ Γ_in : Finset K} {s : K → Polynom
           · exact (hrun 5 hj5 (by decide) (by decide)).trans (row3_anchor66_ok_a.trans (Nat.mul_le_mul_left _ (by omega)))
           · by_cases hj15 : (shape F).j ≤ 15
             · exact (hrun 15 hj15 (by decide) (by decide)).trans (row3_anchor66_ok_b.trans (Nat.mul_le_mul_left _ (by omega)))
-            · exact (hrun 41 hFsp.2.2.2.2 (by decide) (by decide)).trans (row3_anchor66_ok_c.trans (Nat.mul_le_mul_left _ (by omega)))
+            · exact (hrun 43 hFsp.2.2.2.2 (by decide) (by decide)).trans (row3_anchor66_ok_c.trans (Nat.mul_le_mul_left _ (by omega)))
         exact h30.trans (Nat.mul_le_mul_right _ (by decide))
     · have hnot230 : ¬ IsKeptFactor B_230 (toGen F) := hFcond.resolve_left ht0
       exact anchor66_row4_ng_bound_76 hm hΓF_sub B_230 B_8K60 h230_box h230_sh h60_box h60_sh
         hFsp.1 hFsp.2.1 hnot230 (by omega) hFsp.2.2.2.1 hFsp.2.2.2.2 hΓF_on
         (fun γ hγ W hWp hWht hW60 => havoid_T60 W hWp (le_of_eq hWht) hW60 γ (Finset.filter_subset _ _ hγ))
   -- 6c: `Used_p` factors (`≤ 56 B * w17 G`)!
-  have hUsed_p_bound : ∀ G ∈ Used_p, (Γ_on G).card ≤ 56000000000 * w17 G := by
+  have hUsed_p_bound : ∀ G ∈ Used_p, (Γ_on G).card ≤ 75000000000 * w17 G := by
     intro G hG
     have hGm := Finset.mem_filter.mp hG
     have hGsp := hGp_spec G hGm.1
@@ -792,14 +885,14 @@ theorem anchor66_bound_76 {w : I → K} {Γ Γ_in : Finset K} {s : K → Polynom
         (fun γ hγ W hWp hWht hW60 => havoid_T60 W hWp (le_of_eq hWht) hW60 γ (Finset.filter_subset _ _ hγ))
     · rw [Finset.not_nonempty_iff_eq_empty.mp hne, Finset.card_empty]; exact Nat.zero_le _
   -- 6d: `Used_np` factors (`≤ 155 B * w17 G`)!
-  have hUsed_np_bound : ∀ G ∈ Used_np, (Γ_on G).card ≤ 155000000000 * w17 G := by
+  have hUsed_np_bound : ∀ G ∈ Used_np, (Γ_on G).card ≤ 210000000000 * w17 G := by
     intro G hG
     have hGm := Finset.mem_filter.mp hG
     have hGsp := hGnp_spec G hGm.1
     obtain ⟨F, hFin, hass⟩ := hGm.2
     have hFsp := hRow4_spec F (List.mem_of_mem_filter hFin)
     have hsh := shape_eq_of_associated_toGen hFsp.1.ne_zero hGsp.1.ne_zero hass
-    have hGb88 : (shape G).b ≤ 88 := hsh ▸ hFsp.2.2.2.1
+    have hGb88 : (shape G).b ≤ 90 := hsh ▸ hFsp.2.2.2.1
     by_cases hne : (Γ_on G).Nonempty
     · obtain ⟨γ₀, hγ₀⟩ := hne
       have hnotPR : ¬ IsKeptFactor B_PR0 (toGen G) := fun hkPR => by
@@ -812,12 +905,12 @@ theorem anchor66_bound_76 {w : I → K} {Γ Γ_in : Finset K} {s : K → Polynom
         (fun γ hγ => (Finset.mem_filter.mp hγ).2)
         (fun γ hγ W hWp hWht hW60 => havoid_T60 W hWp (le_of_eq hWht) hW60 γ (Finset.filter_subset _ _ hγ))
     · rw [Finset.not_nonempty_iff_eq_empty.mp hne, Finset.card_empty]; exact Nat.zero_le _
-  -- Step 7: Combine ALL 4 sums via `case2a60_and_lead_bound_chk` + `anchor66_total_bound60`!
+  -- Step 7: Combine ALL 4 sums via `case2a60w_and_lead_bound_chk` + `anchor66_total_bound60w`!
   have h1_card : (fs5.toFinset.biUnion Γ_reg5).card ≤
-      (fs5.map fun f => if 1 ≤ f.degreeOf 4 then case2aRegCost60 88 (indexDegree f) (f.degreeOf 4) else 0).sum := by
+      (fs5.map fun f => if 1 ≤ f.degreeOf 4 then case2aRegCost60 90 (indexDegree f) (f.degreeOf 4) else 0).sum := by
     have htoFin : ∀ ls : List (Row 5), (∑ f ∈ ls.toFinset,
-        (if 1 ≤ f.degreeOf 4 then case2aRegCost60 88 (indexDegree f) (f.degreeOf 4) else 0)) ≤
-        (ls.map fun f => if 1 ≤ f.degreeOf 4 then case2aRegCost60 88 (indexDegree f) (f.degreeOf 4) else 0).sum := by
+        (if 1 ≤ f.degreeOf 4 then case2aRegCost60 90 (indexDegree f) (f.degreeOf 4) else 0)) ≤
+        (ls.map fun f => if 1 ≤ f.degreeOf 4 then case2aRegCost60 90 (indexDegree f) (f.degreeOf 4) else 0).sum := by
       intro ls; induction ls with
       | nil => simp
       | cons a tl ih =>
@@ -827,10 +920,10 @@ theorem anchor66_bound_76 {w : I → K} {Γ Γ_in : Finset K} {s : K → Polynom
         · rw [Finset.sum_insert ha]; omega
     calc (fs5.toFinset.biUnion Γ_reg5).card
         ≤ ∑ f ∈ fs5.toFinset, (Γ_reg5 f).card := Finset.card_biUnion_le
-      _ ≤ ∑ f ∈ fs5.toFinset, (if 1 ≤ f.degreeOf 4 then case2aRegCost60 88 (indexDegree f) (f.degreeOf 4) else 0) :=
+      _ ≤ ∑ f ∈ fs5.toFinset, (if 1 ≤ f.degreeOf 4 then case2aRegCost60 90 (indexDegree f) (f.degreeOf 4) else 0) :=
             Finset.sum_le_sum fun f hf => hreg5_bound f (List.mem_toFinset.mp hf)
       _ ≤ _ := htoFin fs5
-  have h2_card : (NonG.toFinset.biUnion Γ_on).card ≤ 32000000000 * (NonG.map w17).sum := by
+  have h2_card : (NonG.toFinset.biUnion Γ_on).card ≤ 45000000000 * (NonG.map w17).sum := by
     have htoFin : ∀ ls : List (Row 4), (∑ F ∈ ls.toFinset, w17 F) ≤ (ls.map w17).sum := by
       intro ls; induction ls with
       | nil => simp
@@ -841,20 +934,20 @@ theorem anchor66_bound_76 {w : I → K} {Γ Γ_in : Finset K} {s : K → Polynom
         · rw [Finset.sum_insert ha]; omega
     calc (NonG.toFinset.biUnion Γ_on).card
         ≤ ∑ F ∈ NonG.toFinset, (Γ_on F).card := Finset.card_biUnion_le
-      _ ≤ ∑ F ∈ NonG.toFinset, 32000000000 * w17 F :=
+      _ ≤ ∑ F ∈ NonG.toFinset, 45000000000 * w17 F :=
             Finset.sum_le_sum fun F hF => hNonG_bound F (List.mem_toFinset.mp hF)
-      _ = 32000000000 * ∑ F ∈ NonG.toFinset, w17 F := (Finset.mul_sum _ _ _).symm
-      _ ≤ 32000000000 * (NonG.map w17).sum := Nat.mul_le_mul_left _ (htoFin NonG)
-  have h3_card : (Used_p.biUnion Γ_on).card ≤ 56000000000 * ∑ G ∈ Used_p, w17 G := by
+      _ = 45000000000 * ∑ F ∈ NonG.toFinset, w17 F := (Finset.mul_sum _ _ _).symm
+      _ ≤ 45000000000 * (NonG.map w17).sum := Nat.mul_le_mul_left _ (htoFin NonG)
+  have h3_card : (Used_p.biUnion Γ_on).card ≤ 75000000000 * ∑ G ∈ Used_p, w17 G := by
     calc (Used_p.biUnion Γ_on).card
         ≤ ∑ G ∈ Used_p, (Γ_on G).card := Finset.card_biUnion_le
-      _ ≤ ∑ G ∈ Used_p, 56000000000 * w17 G := Finset.sum_le_sum hUsed_p_bound
-      _ = 56000000000 * ∑ G ∈ Used_p, w17 G := (Finset.mul_sum _ _ _).symm
-  have h4_card : (Used_np.biUnion Γ_on).card ≤ 155000000000 * ∑ G ∈ Used_np, w17 G := by
+      _ ≤ ∑ G ∈ Used_p, 75000000000 * w17 G := Finset.sum_le_sum hUsed_p_bound
+      _ = 75000000000 * ∑ G ∈ Used_p, w17 G := (Finset.mul_sum _ _ _).symm
+  have h4_card : (Used_np.biUnion Γ_on).card ≤ 210000000000 * ∑ G ∈ Used_np, w17 G := by
     calc (Used_np.biUnion Γ_on).card
         ≤ ∑ G ∈ Used_np, (Γ_on G).card := Finset.card_biUnion_le
-      _ ≤ ∑ G ∈ Used_np, 155000000000 * w17 G := Finset.sum_le_sum hUsed_np_bound
-      _ = 155000000000 * ∑ G ∈ Used_np, w17 G := (Finset.mul_sum _ _ _).symm
+      _ ≤ ∑ G ∈ Used_np, 210000000000 * w17 G := Finset.sum_le_sum hUsed_np_bound
+      _ = 210000000000 * ∑ G ∈ Used_np, w17 G := (Finset.mul_sum _ _ _).symm
   -- Base `case2a + 30 B * W17(Row4Facs) ≤ 79.000 T`!
   have hRow4_w17_eq : (Row4Facs.map w17).sum = (fs5.map fun f => ((r4Of f).map w17).sum).sum := by
     dsimp only [Row4Facs]; rw [List.map_flatten, List.sum_flatten, List.map_map, List.map_map]; rfl
@@ -866,28 +959,28 @@ theorem anchor66_bound_76 {w : I → K} {Γ Γ_in : Finset K} {s : K → Polynom
       simp only [List.map_cons, List.sum_cons, ih]
       dsimp only [w17]; ring
   have hbase_per : ∀ f ∈ fs5,
-      (if 1 ≤ f.degreeOf 4 then case2aRegCost60 88 (indexDegree f) (f.degreeOf 4) else 0) +
+      (if 1 ≤ f.degreeOf 4 then case2aRegCost60 90 (indexDegree f) (f.degreeOf 4) else 0) +
       30000000000 * ((r4Of f).map w17).sum ≤
-      30000000000 * f.totalDegree + 1860000000000 * indexDegree f := by
+      30000000000 * f.totalDegree + 2350000000000 * indexDegree f := by
     intro f hf
     have hsp := hr4Of_spec f hf
-    have hfb : f.totalDegree ≤ 88 := (List.le_sum_of_mem (List.mem_map_of_mem hf)).trans hfs5_sum_b
-    have hfj : indexDegree f ≤ 41 := (List.le_sum_of_mem (List.mem_map_of_mem hf)).trans hfs5_sum_j
+    have hfb : f.totalDegree ≤ 90 := (List.le_sum_of_mem (List.mem_map_of_mem hf)).trans hfs5_sum_b
+    have hfj : indexDegree f ≤ 43 := (List.le_sum_of_mem (List.mem_map_of_mem hf)).trans hfs5_sum_j
     have hfh : f.degreeOf 4 ≤ 8 := (List.le_sum_of_mem (List.mem_map_of_mem hf)).trans hfs5_sum_h
     have hw_r4 : ((r4Of f).map w17).sum ≤ (f.totalDegree - f.degreeOf 4) + 7 * (indexDegree f - 4 * f.degreeOf 4) := by
       rw [hw17_split]; omega
     split_ifs with hh1
     · have hbh : f.degreeOf 4 ≤ f.totalDegree := f.degreeOf_le_totalDegree 4
-      have hchk := case2a60_and_lead_bound_chk (f.degreeOf 4) hh1 hfh (indexDegree f) (h4h_of_f f hf) hfj f.totalDegree hbh hfb
+      have hchk := case2a60w_and_lead_bound_chk (f.degreeOf 4) hh1 hfh (indexDegree f) (h4h_of_f f hf) hfj f.totalDegree hbh hfb
       exact (Nat.add_le_add_left (Nat.mul_le_mul_left _ hw_r4) _).trans hchk
     · omega
-  have hbase_sum : (fs5.map fun f => if 1 ≤ f.degreeOf 4 then case2aRegCost60 88 (indexDegree f) (f.degreeOf 4) else 0).sum +
-      30000000000 * (Row4Facs.map w17).sum ≤ 79000000000000 := by
+  have hbase_sum : (fs5.map fun f => if 1 ≤ f.degreeOf 4 then case2aRegCost60 90 (indexDegree f) (f.degreeOf 4) else 0).sum +
+      30000000000 * (Row4Facs.map w17).sum ≤ 104000000000000 := by
     rw [hRow4_w17_eq]
     have haux : ∀ ls : List (Row 5), (∀ f ∈ ls, f ∈ fs5) →
-        (ls.map fun f => if 1 ≤ f.degreeOf 4 then case2aRegCost60 88 (indexDegree f) (f.degreeOf 4) else 0).sum +
+        (ls.map fun f => if 1 ≤ f.degreeOf 4 then case2aRegCost60 90 (indexDegree f) (f.degreeOf 4) else 0).sum +
         30000000000 * (ls.map fun f => ((r4Of f).map w17).sum).sum ≤
-        30000000000 * (ls.map fun f => f.totalDegree).sum + 1860000000000 * (ls.map fun f => indexDegree f).sum := by
+        30000000000 * (ls.map fun f => f.totalDegree).sum + 2350000000000 * (ls.map fun f => indexDegree f).sum := by
       intro ls; induction ls with
       | nil => intro _; simp
       | cons a tl ih =>
@@ -897,11 +990,11 @@ theorem anchor66_bound_76 {w : I → K} {Γ Γ_in : Finset K} {s : K → Polynom
         simp only [List.map_cons, List.sum_cons] at h2 ⊢
         omega
     have h1 := haux fs5 (fun _ h => h)
-    have h2 : 30000000000 * (fs5.map fun f => f.totalDegree).sum + 1860000000000 * (fs5.map fun f => indexDegree f).sum ≤
-        30000000000 * 88 + 1860000000000 * 41 :=
+    have h2 : 30000000000 * (fs5.map fun f => f.totalDegree).sum + 2350000000000 * (fs5.map fun f => indexDegree f).sum ≤
+        30000000000 * 90 + 2350000000000 * 43 :=
       Nat.add_le_add (Nat.mul_le_mul_left _ hfs5_sum_b) (Nat.mul_le_mul_left _ hfs5_sum_j)
-    exact (h1.trans h2).trans anchor66_total_bound60
-  have hRow4_w17_375 : (Row4Facs.map w17).sum ≤ 375 := by
+    exact (h1.trans h2).trans anchor66_total_bound60w
+  have hRow4_w17_391 : (Row4Facs.map w17).sum ≤ 391 := by
     rw [hRow4_w17_eq]
     have haux : ∀ ls : List (Row 5), (∀ f ∈ ls, f ∈ fs5) →
         (ls.map fun f => ((r4Of f).map w17).sum).sum ≤
@@ -916,7 +1009,7 @@ theorem anchor66_bound_76 {w : I → K} {Γ Γ_in : Finset K} {s : K → Polynom
         have h2 := ih (fun x hx => hmem x (List.mem_cons_of_mem _ hx))
         simp only [List.map_cons, List.sum_cons] at h2 ⊢; omega
     exact (haux fs5 (fun _ h => h)).trans (by omega)
-  have hNonG_375 : (NonG.map w17).sum ≤ 375 := by omega
+  have hNonG_391 : (NonG.map w17).sum ≤ 391 := by omega
   have hUp_sub : ∑ G ∈ Used_p, w17 G ≤ ∑ G ∈ G230_p, w17 G :=
     Finset.sum_le_sum_of_subset (Finset.filter_subset _ _)
   have hUnp_sub : ∑ G ∈ Used_np, w17 G ≤ ∑ G ∈ G230_np, w17 G :=
@@ -924,7 +1017,7 @@ theorem anchor66_bound_76 {w : I → K} {Γ Γ_in : Finset K} {s : K → Polynom
   have htot1 := (Finset.card_le_card hcov_in).trans (Finset.card_union_le _ _)
   have htot2 := Finset.card_union_le (fs5.toFinset.biUnion Γ_reg5 ∪ NonG.toFinset.biUnion Γ_on) (Used_p.biUnion Γ_on)
   have htot3 := Finset.card_union_le (fs5.toFinset.biUnion Γ_reg5) (NonG.toFinset.biUnion Γ_on)
-  change Γ_in.card ≤ 79750000000000 + 26000000000 * (∑ G ∈ G230_p, w17 G) + 125000000000 * (∑ G ∈ G230_np, w17 G)
+  change Γ_in.card ≤ 110000000000000 + 45000000000 * (∑ G ∈ G230_p, w17 G) + 180000000000 * (∑ G ∈ G230_np, w17 G)
   omega
 
 end

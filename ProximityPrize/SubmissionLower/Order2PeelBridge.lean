@@ -1,3 +1,4 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.ExactPeelRankD2
 import ProximityPrize.SubmissionLower.Order2BankExists
 

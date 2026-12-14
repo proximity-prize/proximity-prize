@@ -1,3 +1,9 @@
+import ProximityPrize.SubmissionLower.Image71
+import ProximityPrize.SubmissionLower.HomUnram71
+import ProximityPrize.SubmissionLower.ContEval71
+import ProximityPrize.SubmissionLower.DiffSpan71
+import ProximityPrize.SubmissionLower.FlatLocal70
+import ProximityPrize.SubmissionLower.SepEtale69
 import ProximityPrize.SubmissionLower.Fast064
 import ProximityPrize.SubmissionLower.Fast065
 import ProximityPrize.SubmissionLower.Fast066

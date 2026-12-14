@@ -1,6 +1,6 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.R6966ProofPadeNativeQuotient
 import ProximityPrize.SubmissionLower.PortHighFinish
-import Mathlib.Algebra.Polynomial.Degree.SmallDegree
 
 set_option Elab.async false
 

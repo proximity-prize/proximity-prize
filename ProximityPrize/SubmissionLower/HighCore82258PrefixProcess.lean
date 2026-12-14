@@ -1,6 +1,7 @@
+import ProximityPrize.SubmissionLower.OptDiff77
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.PortLow6
 import ProximityPrize.SubmissionLower.HighCore82258Source
-import Mathlib.Algebra.Order.Sub.Prod
 import ProximityPrize.SubmissionLower.FrontBranch3
 import ProximityPrize.SubmissionLower.HighCore82258Pairs
 import ProximityPrize.SubmissionLower.UpperBranch6

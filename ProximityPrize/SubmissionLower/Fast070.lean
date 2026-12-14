@@ -1,3 +1,12 @@
+import ProximityPrize.SubmissionLower.FlatLocal70
+import ProximityPrize.SubmissionLower.SpanX70
+import ProximityPrize.SubmissionLower.UnitDeg68
+import ProximityPrize.SubmissionLower.Scale70
+import ProximityPrize.SubmissionLower.Locus70
+import ProximityPrize.SubmissionLower.MapRad70
+import ProximityPrize.SubmissionLower.FlatMap70
+import ProximityPrize.SubmissionLower.RegLoc67
+import ProximityPrize.SubmissionLower.Cubic68
 import ProximityPrize.SubmissionLower.Fast063
 import ProximityPrize.SubmissionLower.Fast064
 import ProximityPrize.SubmissionLower.Fast065
@@ -556,7 +565,7 @@ theorem proof : K1_13_5_5_2_1.c6 := by
   obtain ⟨u, hu⟩ := hassoc
   have hdeg : q.totalDegree = p.totalDegree := by
     rw [← hu, totalDegree_mul_of_isDomain hp (Units.ne_zero u),
-      (isUnit_iff_totalDegree_of_isReduced.mp u.isUnit).2, add_zero]
+      (MvPolynomial.unit_degree62 u.isUnit).2, add_zero]
   have hrank : pairRank (conePairMap d M) = pairRank (conePairMap d L) := by
     rw [pairRank_factor, pairRank_factor]
     simp only [jetPairMap]
@@ -1066,7 +1075,7 @@ private theorem mixedVolume4_double (B : Fin 4 → Set RealJets) :
   rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro T _
-  rw [double_sum, Measure.addHaar_smul_of_nonneg _ (by norm_num : (0 : ℝ) ≤ 2),
+  rw [double_sum, Measure.addHaar_smul_of_nonneg (by norm_num : (0 : ℝ) ≤ 2),
     Module.finrank_fintype_fun_eq_card, Fintype.card_fin, ENNReal.toReal_mul]
   norm_num
   ring
@@ -1834,14 +1843,7 @@ private theorem variable_cancel {k : Type} [Field k] {s : Set (Fin 4)} {i : Fin 
     (hi : i ∉ s) (p : Affine k)
     (hp : MvPolynomial.X i * p ∈ span (MvPolynomial.X '' s)) :
     p ∈ span (MvPolynomial.X '' s) := by
-  rw [mem_ideal_span_X_image] at hp ⊢
-  intro m hm
-  have hcoeff := coeff_X_mul m i p
-  have hmem : Finsupp.single i 1 + m ∈ (MvPolynomial.X i * p).support :=
-    mem_support_iff.mpr (hcoeff.trans_ne (mem_support_iff.mp hm))
-  obtain ⟨j, hj, hne⟩ := hp _ hmem
-  have hij : i ≠ j := fun e => hi (e.symm ▸ hj)
-  exact ⟨j, hj, by simpa [Finsupp.add_apply, Finsupp.single_apply, hij] using hne⟩
+  exact MvPolynomial.cancel_X70 hi p hp
 private noncomputable abbrev coord (k : Type) [Field k] : Fin 4 → Affine k :=
   MvPolynomial.X
 private theorem variables_weaklyRegular (k : Type) [Field k] :
@@ -2088,14 +2090,7 @@ open scoped Pointwise
 private noncomputable abbrev coord : Fin 4 → Jets := MvPolynomial.X
 private theorem variable_cancel {s : Set (Fin 4)} {i : Fin 4} (hi : i ∉ s)
     (p : Jets) (hp : coord i * p ∈ span (coord '' s)) : p ∈ span (coord '' s) := by
-  rw [mem_ideal_span_X_image] at hp ⊢
-  intro m hm
-  have hcoeff := coeff_X_mul m i p
-  have hmem : Finsupp.single i 1 + m ∈ (coord i * p).support :=
-    mem_support_iff.mpr (hcoeff.trans_ne (mem_support_iff.mp hm))
-  obtain ⟨j, hj, hne⟩ := hp _ hmem
-  have hij : i ≠ j := fun e => hi (e.symm ▸ hj)
-  exact ⟨j, hj, by simpa [Finsupp.add_apply, Finsupp.single_apply, hij] using hne⟩
+  exact MvPolynomial.cancel_X70 hi p hp
 private theorem variables_weaklyRegular : IsWeaklyRegular Jets (List.ofFn coord) := by
   classical
   refine ⟨?_⟩
@@ -3073,87 +3068,6 @@ abbrev length : ℕ := K1_14_2.endpointDegree + 1
 abbrev power : ℕ := 2 * length - 5
 def chartTotal (B : ℕ) : ℕ := 1 + power * (B - 1)
 def chartTop (B J : ℕ) : ℕ := min (chartTotal B) (power * (J - 1) + (length - 1))
-private theorem exponent_sufficient : TaylorExponentSufficient 1 length power :=
-  taylorExponentSufficient_firstOrder_tight 134625
-private theorem specialization_flatten (f : Row 2) (S : (Polynomial Geom)) :
-    differentialSpecialization (flatten f) S = atJet f S := by
-  let x : Option (Fin 2) → (Polynomial Geom) := fun
-    | none => Polynomial.X
-    | some i => jet S i
-  have h := MvPolynomial.aeval_optionEquivRight_symm (R := Geom) x f
-  have hx : x none = Polynomial.X := rfl
-  have hj : (fun j => x (some j)) = jet S := rfl
-  rw [hx, hj, Polynomial.aeval_X_left] at h
-  rw [show (AlgHom.id Geom (Polynomial Geom)).toRingHom = RingHom.id ((Polynomial Geom)) from rfl,
-    MvPolynomial.map_id, MvPolynomial.aeval_eq_eval] at h
-  unfold flatten at *
-  unfold atJet differentialSpecialization
-  refine (AlgHom.congr_fun ?_ _).trans h
-  apply MvPolynomial.algHom_ext
-  intro v
-  rw [differentialSpecializationHom, MvPolynomial.aeval_X, MvPolynomial.aeval_X]
-  cases v <;> rfl
-private theorem chart_cut_agreement {f : Row 2} {S : (Polynomial Geom)} (hS : RegularAt 1 f S)
-    (hD : S.natDegree ≤ 134625) (x y : Geom) :
-    MvPolynomial.aeval (marked S)
-      (taylorAgreementEquation center (K1_13_5_3.chart f) length power (constants x) (constants y))
-      = 0 ↔ S.eval x = y := by
-  have hsol : differentialSpecialization (K1_13_5_3.chart f) (S.map constants) = 0 := by
-    rw [K1_13_5_3.chart, ← map_differentialSpecialization, specialization_flatten, hS.1, Polynomial.map_zero]
-  have hsf : differentialSpecialization (PolynomialDifferential.separant (flatten f) 1) S ≠ 0 := by
-    change differentialSpecialization
-      (MvPolynomial.pderiv (some 1) ((MvPolynomial.optionEquivRight Geom (Fin 2)).symm f)) S ≠ 0
-    rw [← MvPolynomial.optionEquivRight_symm_pderiv]
-    exact (specialization_flatten (MvPolynomial.pderiv 1 f) S).substr hS.2
-  have eval_at_center (P : (Polynomial Geom)) : (P.map constants).eval center = toCenter P := by
-    have h := marked_apply P 0
-    change (hasseDeriv 0 (P.map constants)).eval center = toCenter (hasseDeriv 0 P) at h
-    simpa only [Polynomial.hasseDeriv_zero'] using h
-  have hsep : jetEvaluation (PolynomialDifferential.separant (K1_13_5_3.chart f) (Fin.last 1))
-      center (marked S) ≠ 0 := by
-    change jetEvaluation (PolynomialDifferential.separant (K1_13_5_3.chart f) 1) center (marked S) ≠ 0
-    rw [marked, ← eval_differentialSpecialization, K1_13_5_3.chart, ← map_separant,
-      ← map_differentialSpecialization, eval_at_center]
-    exact fun he => hsf (toCenter_inj (he.trans (map_zero _).symm))
-  have hdeg : (S.map constants).degree < (length : WithBot ℕ) := by
-    have hb : (S.map constants).natDegree ≤ 134625 := Polynomial.natDegree_map_le.trans hD
-    exact Polynomial.degree_le_natDegree.trans_lt (by exact_mod_cast Nat.lt_succ_of_le hb)
-  have hcharG : CharP Geom K1.p := charP_of_injective_ringHom embed.injective K1.p
-  have : CharP CenterField K1.p := charP_of_injective_ringHom constants.injective K1.p
-  have hpiv : ∀ i : ℕ, 1 < i → i < length → (i.choose 1 : CenterField) ≠ 0 := by
-    intro i hi ht
-    rw [Nat.choose_one_right]
-    intro hz
-    have hp := Nat.le_of_dvd (by omega : 0 < i)
-      ((CharP.cast_eq_zero_iff CenterField K1.p i).mp hz)
-    change 2130706433 ≤ i at hp
-    change i < 134626 at ht
-    omega
-  rw [taylorAgreementEquation_eq_zero_iff center (K1_13_5_3.chart f) exponent_sufficient (marked S)
-      (by rwa [aeval_initialJetSeparant]) (constants x) (constants y)]
-  rw [marked, rationalTaylorPolynomial_polynomialJet center (K1_13_5_3.chart f) (S.map constants)
-    hsol hsep hdeg hpiv, Polynomial.eval_map_apply, constants.injective.eq_iff]
-private def nodeCut (w : I → K) (f : Row 2) (i : I) : MvPolynomial (Fin 2) CenterField :=
-  taylorAgreementEquation center (K1_13_5_3.chart f) length power
-    (constants (embed (node i))) (constants (embed (w i)))
-private theorem nodeCut_capped (w : I → K) (f : Row 2) {B J : ℕ}
-    (hB : f.totalDegree ≤ B) (hJ : f.degreeOf 1 ≤ J) (hJpos : 0 < J) (i : I) :
-    nodeCut w f i ∈ MvPolynomial.restrictCappedDegree (Fin 2) CenterField 1
-      (chartTotal B) (chartTop B J) := by
-  have ht : (nodeCut w f i).totalDegree ≤ chartTotal B := by
-    refine (totalDegree_taylorAgreementEquation_le center (K1_13_5_3.chart f)
-      exponent_sufficient _ _).trans ?_
-    exact Nat.add_le_add_left (Nat.mul_le_mul_left power
-      (Nat.sub_le_sub_right ((chart_degree f).trans hB) 1)) 1
-  refine mem_capped _ ht (le_min ((MvPolynomial.degreeOf_le_totalDegree _ _).trans ht) ?_)
-  exact degreeOf_taylorAgreementEquation_firstOrder_le center (K1_13_5_3.chart f) J
-    length power exponent_sufficient ((chart_top f).trans hJ) _ _
-private theorem nodeCut_vanishes {w : I → K} {f : Row 2} {S : (Polynomial K)}
-    (hreg : RegularAt 1 f (extend S)) (hD : S.natDegree ≤ 134625) (i : I) :
-    MvPolynomial.aeval (marked (extend S)) (nodeCut w f i) = 0 ↔
-      S.eval (node i) = w i := by
-  rw [nodeCut, chart_cut_agreement hreg (Polynomial.natDegree_map_le.trans hD),
-    Polynomial.eval_map_apply, embed.injective.eq_iff]
 end
 end K1_14_2_5
 end
@@ -3888,7 +3802,7 @@ private theorem lintegral_affine {a b d : ℝ} (hd : 0 ≤ d)
     intervalIntegral.integral_add
       (show IntervalIntegrable (fun _ : ℝ => a) volume 0 d from intervalIntegrable_const)
       ((show Continuous (fun x : ℝ => b * x) by fun_prop).intervalIntegrable 0 d),
-    intervalIntegral.integral_const, intervalIntegral.integral_const_mul, integral_id]
+    intervalIntegral.integral_const, intervalIntegral.integral_const_mul, CapIntegral68.cubic (fun x => x) d 0 0 1 0 (by intro x; ring)]
   simp only [sub_zero, smul_eq_mul, zero_pow (by decide : (2 : ℕ) ≠ 0)]
   ring
 private abbrev splitLast {n : ℕ} : (Fin (n + 1) → ℝ) ≃ᵐ ℝ × (Fin n → ℝ) :=
@@ -4053,12 +3967,11 @@ theorem shiftedCap_tendsto (P : Set ExponentSpace) (s : Shape) (h : ℕ)
   have hcj : 2 * c ≤ j := by
     change 2 * (s.t : ℝ) ≤ (s.j : ℝ)
     exact_mod_cast hs.2
-  have hline (a m : ℝ) : HasDerivAt (fun t : ℝ => a + t * m) m 0 := by
-    simpa using ((hasDerivAt_id' (0 : ℝ)).mul_const m).const_add a
+  have hline (a m : ℝ) : Continuous (fun t : ℝ => a + t * m) := by fun_prop
   have hpositive : ∀ᶠ t : ℝ in 𝓝[Set.Ioi 0] (0 : ℝ), 0 < c + t * U :=
     (Filter.Tendsto.eventually
       (show Filter.Tendsto (fun t : ℝ => c + t * U) (𝓝 0) (𝓝 c) by
-        simpa [ContinuousAt] using (hline c U).continuousAt) (Ioi_mem_nhds hc)).filter_mono nhdsWithin_le_nhds
+        simpa using (hline c U).tendsto 0) (Ioi_mem_nhds hc)).filter_mono nhdsWithin_le_nhds
   have hchamber : ∀ᶠ t : ℝ in 𝓝[Set.Ioi 0] (0 : ℝ), j + t * J < b + t * B :=
     ((hline j J).continuousAt.eventually_lt (hline b B).continuousAt (by simpa using hj)).filter_mono
       nhdsWithin_le_nhds
@@ -4076,7 +3989,7 @@ theorem shiftedCap_tendsto (P : Set ExponentSpace) (s : Shape) (h : ℕ)
         simp [U, heq, min_eq_right hJT]
     · have hnear : ∀ᶠ t : ℝ in 𝓝 (0 : ℝ), c + t * T < (j + t * J) / 2 :=
         (hline c T).continuousAt.eventually_lt
-          ((hline j J).div_const 2).continuousAt (by
+          (show Continuous (fun t : ℝ => (j+t*J)/2) by fun_prop).continuousAt (by
             simp only [zero_mul, add_zero]
             linarith [lt_of_le_of_ne hcj heq])
       filter_upwards [hnear.filter_mono (nhdsWithin_le_nhds
@@ -4088,32 +4001,34 @@ theorem shiftedCap_tendsto (P : Set ExponentSpace) (s : Shape) (h : ℕ)
     by_cases heq : 2 * c = j
     · rw [show j - 2 * c = 0 by linarith, zero_mul, zero_mul]
     · simp [U, heq]
-  have hf : HasDerivAt f ((h : ℝ) * (c * (j - c) * B +
-      c * (b - j + c / 2) * J + (j - 2 * c) * (b - j / 2) * T)) 0 := by
-    convert ((((hline c U).const_mul (h : ℝ)).mul
-      ((hline j J).sub (hline c U))).mul
-      ((hline b B).sub ((hline j J).div_const 2))) using 1
-    simp only [Pi.mul_apply, Pi.sub_apply, zero_mul, add_zero]
-    calc
-      _ = (h : ℝ) * (c * (j - c) * B + c * (b - j + c / 2) * J +
-          (b - j / 2) * ((j - 2 * c) * T)) := by ring
-      _ = _ := by rw [← hcoef]; ring
-  have hlim := hf.tendsto_slope_zero_right
+  let g := fun t : ℝ => (h : ℝ) * (U * ((j+t*J)-(c+t*U)) * ((b+t*B)-(j+t*J)/2)
+    + c*(J-U)*((b+t*B)-(j+t*J)/2) + c*(j-c)*(B-J/2))
+  have hg : Continuous g := by unfold g; fun_prop
+  have hlim : Filter.Tendsto g (𝓝[Set.Ioi 0] (0 : ℝ))
+      (𝓝 ((h : ℝ) * (c * (j - c) * B +
+      c * (b - j + c / 2) * J + (j - 2 * c) * (b - j / 2) * T))) := by
+    have eq : g 0 = (h : ℝ) * (c * (j - c) * B +
+      c * (b - j + c / 2) * J + (j - 2 * c) * (b - j / 2) * T) := by
+      unfold g
+      linear_combination (h : ℝ) * (b - j/2) * hcoef
+    rw [← eq]
+    exact (hg.tendsto 0).mono_left nhdsWithin_le_nhds
   have hbase : (volume (capBody s h)).toReal = f 0 := by
     change (volume (realCap b j c h)).toReal = _
     rw [realCap_volume hc.le hj.le hcj (by positivity)]
     simp [f]
   apply hlim.congr'
-  filter_upwards [hpositive, hchamber, heff] with t hp hb he
+  filter_upwards [hpositive, hchamber, heff, eventually_mem_nhdsWithin] with t hp hb he ht
   have hclip : 2 * (c + t * U) ≤ j + t * J := by
     rw [← he]
     linarith [min_le_right (c + t * T) ((j + t * J) / 2)]
-  change t⁻¹ • (f (0 + t) - f 0) =
+  change g t =
     ((volume (realCap (b + t * B) (j + t * J) (c + t * T) h)).toReal -
       (volume (capBody s h)).toReal) / t
-  rw [realCap_clip, he, realCap_volume hp.le hb.le hclip (by positivity), hbase,
-    zero_add, smul_eq_mul, div_eq_mul_inv]
-  exact mul_comm _ _
+  rw [realCap_clip, he, realCap_volume hp.le hb.le hclip (by positivity), hbase]
+  apply (eq_div_iff (ne_of_gt (show 0 < t from ht))).mpr
+  unfold g f
+  ring
 private def normals : Matrix (Fin 6) (Fin 4) ℝ :=
   ![![1,1,1,0], ![0,1,2,0], ![0,0,1,0], ![-1,0,0,0], ![0,-1,0,0], ![0,0,-1,0]]
 def form (i : Fin 6) : ExponentSpace →ₗ[ℝ] ℝ :=
@@ -4201,7 +4116,7 @@ theorem volume_slabRegion (a : Fin 6 → ℝ) {R e : ℝ} (hR : 0 ≤ R) (he : 0
     volume (slabRegion a R e p) ≤ ENNReal.ofReal (|(slabMatrix p).det⁻¹| * 4 * R^2 * e^2) := by
   unfold slabRegion
   split_ifs with hp
-  · rw [Measure.addHaar_preimage_linearMap volume (by rw [LinearMap.det_toLin']; exact slabMatrix_invertible p hp),
+  · rw [Measure.addHaar_preimage_linearMap (by rw [LinearMap.det_toLin']; exact slabMatrix_invertible p hp),
       LinearMap.det_toLin', Real.volume_Icc_pi, Fin.prod_univ_four]
     have hwidth (w : ℝ) : w + e - (w - e) = 2 * e := by ring
     simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
@@ -4576,7 +4491,7 @@ theorem tendsto_diagonal {B D : Set Exponent} (hB : B.Finite) (hD : D.Finite)
         rw [heq]
         exact hcoord j
     have hvol : (volume (scale n • K)).toReal = (scale n)^4 * (volume K).toReal := by
-      rw [Measure.addHaar_smul_of_nonneg volume (by positivity : 0 ≤ scale n),
+      rw [Measure.addHaar_smul_of_nonneg (by positivity : 0 ≤ scale n),
         Module.finrank_pi, Fintype.card_fin, ENNReal.toReal_mul, ENNReal.toReal_ofReal (by positivity)]
     have hbounded : Bornology.IsBounded (Metric.cthickening ((1 + R) / n) K) :=
       hK.isBounded.cthickening

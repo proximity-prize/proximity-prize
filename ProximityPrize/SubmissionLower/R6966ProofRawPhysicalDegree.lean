@@ -1,6 +1,6 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.R6966ProofPadeChart
 import ProximityPrize.SubmissionLower.ListProofA
-import Mathlib.Tactic
 set_option Elab.async false
 
 -- merged module R6966ProofPadeFiltered

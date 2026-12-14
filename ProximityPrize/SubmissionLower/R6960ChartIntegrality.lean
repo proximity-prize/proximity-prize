@@ -1,11 +1,4 @@
-import Mathlib.FieldTheory.Minpoly.IsIntegrallyClosed
-import Mathlib.RingTheory.DedekindDomain.IntegralClosure
-import Mathlib.Algebra.Polynomial.Lifts
-import Mathlib.RingTheory.Polynomial.UniqueFactorization
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.RingTheory.Finiteness.Cardinality
-import Mathlib.RingTheory.Ideal.Quotient.Basic
-import Mathlib.RingTheory.Localization.NumDen
+import ProximityPrize.Benchmark.TargetLower
 
 set_option Elab.async false
 

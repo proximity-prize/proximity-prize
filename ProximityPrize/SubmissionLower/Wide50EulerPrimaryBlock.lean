@@ -1,8 +1,4 @@
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Tactic.Linarith
-import Mathlib.Algebra.Order.Ring.Int
-import Mathlib.Data.Int.Interval
-import Mathlib.Tactic.Ring
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.Low48PrimaryPivotRect
 set_option Elab.async false
 

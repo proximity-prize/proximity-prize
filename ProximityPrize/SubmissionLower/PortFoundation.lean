@@ -1,4 +1,6 @@
-import Mathlib.Algebra.AffineMonoid.UniqueSums
+import ProximityPrize.SubmissionLower.Close68
+import ProximityPrize.SubmissionLower.LocalMatrix68
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.Fast017
 import ProximityPrize.SubmissionLower.Fast015
 set_option Elab.async false

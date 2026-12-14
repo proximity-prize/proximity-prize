@@ -10,7 +10,7 @@ set_option maxRecDepth 25000
 # Pure-`ℕ`/`ℤ` Certificate Base for `m = 24000`, `s = 2`, `h ≤ 2370` `Subcase 2b` (`Jet4_Subcase2bCertBase24k`)
 
 Imports `Jet4_PrimaryRow4_24000` (`B_MAX = 32160, J_MAX = 13920, T_MAX = 4320`, `Q0 = 28800`,
-`symCount24000 = 1911342284634230`, `layerNeed24000 = 699449443392357312`) and frozen
+`symCount24000 = 1911342284634230`, `layerNeed24000 = 653626019431431391`) and frozen
 `Jet4_Subcase2bCertBase` (`capW8000`, `capInv8000`, `B_A`, `checkCopos3`, `canFitN`, `TileCert`, etc.).
 
 Provides:
@@ -19,7 +19,7 @@ Provides:
 3. `greedySq4M_blk` + `greedySq4M_blk_le` (5-block O(1) greedy LP lower bound).
 4. `decodeStr91` compact printable-ASCII certificate stream decoder.
 5. `wCapCountN24k`, `checkHStream24k`, `checkTypeAN24k`, `checkTypeBN24k`, `checkTileCert24k`, `checkBranch1Kill24k`
-   (all summing `r ≥ 3` against `NEED_EFF_2370 = 691804074253820392`, ZERO `tag 36`!).
+   (all summing `r ≥ 3` against `NEED_EFF_2370 = 645980650292894471`, ZERO `tag 36`!).
 -/
 
 namespace Koala6978.Jet4.Subcase2bCertBase24k
@@ -37,9 +37,9 @@ open scoped BigOperators
 /-! ## Section 1: Locked `m = 24000, s = 2, h ≤ 2370` Constants -/
 
 abbrev S4_24000 : ℕ := 1911342284634230
-abbrev NEED_24000_2370 : ℕ := 699449443392357312
-abbrev NEED_SHIFT2_2370 : ℕ := 695626758823088852
-abbrev NEED_EFF_2370 : ℕ := 691804074253820392
+abbrev NEED_24000_2370 : ℕ := 653626019431431391
+abbrev NEED_SHIFT2_2370 : ℕ := 649803334862162931
+abbrev NEED_EFF_2370 : ℕ := 645980650292894471
 abbrev B_MAX24000 : ℕ := 32160
 abbrev J_MAX24000 : ℕ := 13920
 abbrev T_MAX24000 : ℕ := 4320

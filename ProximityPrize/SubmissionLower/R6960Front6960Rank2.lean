@@ -1,8 +1,7 @@
+import ProximityPrize.SubmissionLower.UfdLoc68
+import ProximityPrize.SubmissionLower.Agree79
 import ProximityPrize.SubmissionLower.Fast063
-import Mathlib.GroupTheory.MonoidLocalization.UniqueFactorization
-import Mathlib.RingTheory.RegularLocalRing.Polynomial
 import ProximityPrize.SubmissionLower.R6960Low6960Retained
-import Mathlib.RingTheory.Localization.Integer
 import ProximityPrize.SubmissionLower.R6960Low6960SurfaceLinearFour
 import ProximityPrize.SubmissionLower.Shared50ShapeRankBase
 import ProximityPrize.SubmissionLower.Wide50EulerPrimaryFamily
@@ -20,7 +19,6 @@ import ProximityPrize.SubmissionLower.FrontBranch3
 import ProximityPrize.SubmissionLower.HighCore82258Source
 import ProximityPrize.SubmissionLower.Fast066
 import ProximityPrize.Benchmark.TargetLower
-import Mathlib.Tactic
 set_option Elab.async false
 
 -- merged module R6960Low6960SharedTallyNew
@@ -308,6 +306,7 @@ theorem cycleLength_ge_product {f Q : Row 4} {P : Ideal GeoJets} [P.IsPrime] {a 
     rw [intersectionIdeal, Ideal.map_span, Set.image_insert_eq, Set.image_singleton]
   change ((a*b : ℕ) : ℕ∞) ≤ Module.length L (L ⧸ (intersectionIdeal f Q).map φ)
   rw [hmap]
+  letI : UniqueFactorizationMonoid L := UniqueFactorizationMonoid.of_isLocalization P.primeCompl L
   exact length_ge_product hm2 hf hQ
 
 theorem cycleLength_ge_product_of_minimal {f Q : Row 4} {P : Ideal GeoJets} {a b : ℕ}

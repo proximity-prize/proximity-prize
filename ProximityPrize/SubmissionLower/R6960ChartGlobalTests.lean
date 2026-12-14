@@ -1,8 +1,7 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.R6960ChartIntegrality
 import ProximityPrize.SubmissionLower.R6966ProofFarChart
-import Mathlib.Algebra.Field.Subfield.Basic
 import ProximityPrize.SubmissionLower.R6960MarkedScalarPlace
-import Mathlib.RingTheory.Localization.Integral
 set_option Elab.async false
 
 -- merged module R6960MarkedMatrixNorm

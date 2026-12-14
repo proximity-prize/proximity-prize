@@ -1,3 +1,4 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.R6966ProofOdeSurfaceBridge
 import ProximityPrize.SubmissionLower.R6966ProofWordUnconstrainedPrice
 import ProximityPrize.SubmissionLower.R6966ProofNativeGraphExceptional

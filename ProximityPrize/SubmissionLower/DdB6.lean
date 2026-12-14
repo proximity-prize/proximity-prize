@@ -1,57 +1,6 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.DdA3
-import ArkLib.Data.CodingTheory.ReedSolomon.MutualCorrelatedAgreement.Johnson.Agreement
-import ArkLib.Data.Finset.PairwiseIntersection
-import Mathlib.Algebra.AffineMonoid.Basic
-import Mathlib.Algebra.Order.Monoid.Prod
-import Mathlib.Algebra.Polynomial.Basis
-import Mathlib.Algebra.Ring.IsFormallyReal
-import Mathlib.Analysis.BoxIntegral.UnitPartition
-import Mathlib.Analysis.Convex.Intrinsic
-import Mathlib.Analysis.Convex.Measure
-import Mathlib.Analysis.Convex.Visible
-import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.Combinatorics.Nullstellensatz
-import Mathlib.Combinatorics.Pigeonhole
-import Mathlib.Data.Finsupp.Interval
-import Mathlib.Data.Set.Card.Arithmetic
-import Mathlib.Data.Sym.NatCard
-import Mathlib.LinearAlgebra.TensorProduct.Free
-import Mathlib.RingTheory.Finiteness.Descent
-import Mathlib.RingTheory.Flat.Equalizer
-import Mathlib.RingTheory.Ideal.IsPrincipalPowQuotient
-import Mathlib.RingTheory.KrullDimension.LocalRing
-import Mathlib.RingTheory.RingHom.Unramified
-import Mathlib.RingTheory.Spectrum.Prime.Homeomorph
-import Mathlib.Topology.Algebra.MvPolynomial
-import Mathlib.Algebra.Polynomial.Degree.IsMonicOfDegree
-import Mathlib.Algebra.AffineMonoid.UniqueSums
-import Mathlib.Algebra.DualNumber
-import Mathlib.Algebra.GroupWithZero.Submonoid.CancelMulZero
-import Mathlib.Algebra.Module.LocalizedModule.Exact
-import Mathlib.Algebra.Module.StablyFree.Basic
-import Mathlib.Data.ENat.BigOperators
-import Mathlib.GroupTheory.CosetCover
-import Mathlib.NumberTheory.FunctionField
-import Mathlib.RingTheory.GradedAlgebra.Radical
-import Mathlib.RingTheory.OrderOfVanishing.Basic
-import Mathlib.RingTheory.Polynomial.UniversalFactorizationRing
-import Mathlib.RingTheory.PowerSeries.Inverse
-import Mathlib.RingTheory.RamificationInertia.Basic
-import Mathlib.RingTheory.Regular.Flat
-import Mathlib.RingTheory.RingHom.Surjective
-import Mathlib.RingTheory.Valuation.AlgebraInstances
-import Mathlib.RingTheory.Valuation.Discrete.RankOne
-import Mathlib.RingTheory.Valuation.LocalSubring
 import ProximityPrize.SubmissionLower.DdCP
-import ArkLib.ToMathlib.LinearAlgebra.FiniteDimensional
-import Mathlib.Algebra.TrivSqZeroExt.Ideal
-import Mathlib.LinearAlgebra.FreeModule.Norm
-import Mathlib.NumberTheory.RatFunc.Ostrowski
-import Mathlib.RingTheory.Artinian.Algebra
-import Mathlib.RingTheory.DedekindDomain.Factorization
-import Mathlib.RingTheory.Localization.NormTrace
-import Mathlib.Algebra.MvPolynomial.Coeff
 import ProximityPrize.SubmissionLower.DdAA
 import ProximityPrize.SubmissionLower.DdZ3EWiUc
 import ProximityPrize.SubmissionLower.DdBG
@@ -644,8 +593,9 @@ private theorem eNe {g:BL 1} (hg:oz g) :
  by_contra! h
  have hc:=MvPolynomial.totalDegree_eq_zero_iff_eq_C.mp (Nat.lt_one_iff.mp h)
  have hcoef :g.coeff 0≠0:= fun hz=>hg.ne_zero (by rw [hc,hz,ox])
- exact hg.not_isUnit (MvPolynomial.isUnit_iff_eq_C_of_isReduced.mpr
-  ⟨g.coeff 0,isUnit_iff_ne_zero.mpr hcoef,hc⟩)
+ apply hg.not_isUnit
+ rw [hc]
+ exact (isUnit_iff_ne_zero.mpr hcoef).map MvPolynomial.C
 theorem proof :i4.c6:= by
   classical
   intro s hs Q hQ

@@ -5,6 +5,17 @@ import ProximityPrize.SubmissionLower.Jet4_PrimaryRow4_8000
 import ProximityPrize.SubmissionLower.Jet4_Subcase2bCore
 import ProximityPrize.SubmissionLower.Jet4_Subcase2bCertBase
 import ProximityPrize.SubmissionLower.Jet4_Subcase2bSound
+import ProximityPrize.SubmissionLower.UnitDeg68
+
+theorem MvPolynomial.unitCoeffs100 {σ R : Type*} [CommRing R] [IsDomain R]
+    {f : MvPolynomial σ R} (h : IsUnit f) :
+    IsUnit (f.coeff 0) ∧ ∀ m : σ →₀ ℕ, m ≠ 0 → f.coeff m = 0 := by
+  classical
+  refine ⟨(MvPolynomial.unit_degree62 h).1, ?_⟩
+  intro m hm
+  rw [MvPolynomial.totalDegree_eq_zero_iff_eq_C.mp (MvPolynomial.unit_degree62 h).2,
+    MvPolynomial.coeff_C, if_neg (Ne.symm hm)]
+
 
 set_option autoImplicit false
 set_option Elab.async false
@@ -1246,7 +1257,7 @@ theorem orderAtPrimeMV_row3_le_one {F : MvPolynomial (Fin 4) kF} {P : Ideal (MvP
       have hmul : q = incl3 a * incl3 b := by rw [← hq_eq, hab, map_mul]
       rcases hq.isUnit_or_isUnit hmul with ha | hb
       · left
-        have hia := MvPolynomial.isUnit_iff.mp ha
+        have hia := MvPolynomial.unitCoeffs100 ha
         have ha_eq : a = MvPolynomial.C (a.coeff 0) := by
           ext m; by_cases hm : m = 0
           · subst hm; simp
@@ -1256,13 +1267,13 @@ theorem orderAtPrimeMV_row3_le_one {F : MvPolynomial (Fin 4) kF} {P : Ideal (MvP
             have hnil := hia.2 (m.mapDomain Fin.castSucc) hm'
             have hc_eq : (incl3 a).coeff (m.mapDomain Fin.castSucc) = a.coeff m :=
               MvPolynomial.coeff_rename_mapDomain Fin.castSucc (Fin.castSucc_injective 3) a m
-            rw [hc_eq] at hnil; exact hnil.eq_zero
+            rw [hc_eq] at hnil; exact hnil
         have h0_eq : (incl3 a).coeff 0 = a.coeff 0 := by
           have := MvPolynomial.coeff_rename_mapDomain Fin.castSucc (Fin.castSucc_injective 3) a 0
           simpa using this
         rw [ha_eq]; exact (h0_eq ▸ hia.1).map MvPolynomial.C
       · right
-        have hib := MvPolynomial.isUnit_iff.mp hb
+        have hib := MvPolynomial.unitCoeffs100 hb
         have hb_eq : b = MvPolynomial.C (b.coeff 0) := by
           ext m; by_cases hm : m = 0
           · subst hm; simp
@@ -1272,7 +1283,7 @@ theorem orderAtPrimeMV_row3_le_one {F : MvPolynomial (Fin 4) kF} {P : Ideal (MvP
             have hnil := hib.2 (m.mapDomain Fin.castSucc) hm'
             have hc_eq : (incl3 b).coeff (m.mapDomain Fin.castSucc) = b.coeff m :=
               MvPolynomial.coeff_rename_mapDomain Fin.castSucc (Fin.castSucc_injective 3) b m
-            rw [hc_eq] at hnil; exact hnil.eq_zero
+            rw [hc_eq] at hnil; exact hnil
         have h0_eq : (incl3 b).coeff 0 = b.coeff 0 := by
           have := MvPolynomial.coeff_rename_mapDomain Fin.castSucc (Fin.castSucc_injective 3) b 0
           simpa using this
@@ -1836,11 +1847,11 @@ theorem clearDenom_irred_genToRow4 {f : GenJets} (hf : Irreducible f) :
   -- Helper: if `toGen A` is a unit in `GenJets`, then `A = MvPolynomial.C (A.coeff 0)`!
   have hconst_of_unit : ∀ A : Row 4, IsUnit (toGen A) → A = MvPolynomial.C (A.coeff 0) := by
     intro A hu
-    have hia := MvPolynomial.isUnit_iff.mp hu
+    have hia := MvPolynomial.unitCoeffs100 hu
     apply MvPolynomial.ext; intro m; by_cases hm : m = 0
     · subst hm; simp
     · rw [MvPolynomial.coeff_C, if_neg (Ne.symm hm)]
-      have h0 : (toGen A).coeff m = 0 := (hia.2 m hm).eq_zero
+      have h0 : (toGen A).coeff m = 0 := hia.2 m hm
       rw [toGen, MvPolynomial.coeff_map] at h0
       exact IsFractionRing.injective (Polynomial Geom) GenericField (h0.trans (map_zero _).symm)
   have hFirred : Irreducible F := by
@@ -5579,7 +5590,7 @@ open Koala6978.Jet4.Case2C (IsPersistentPR714 maxPersistentB totalPrice78 bucket
   continuedPrice78 highCurvePrice78 isolatedPrice78)
 open scoped BigOperators
 
-private theorem bucketBox78_props_2b (k : Fin 4) :
+private theorem bucketBox78_props_2b (k : Fin 9) :
     let db := (bucketBox78 k).1
     let pb := (bucketBox78 k).2
     K1_13_7_1.Chamber db ∧ K1_13_7_1.Chamber ⟨db.b, db.j + 1, 1⟩ ∧
@@ -5595,10 +5606,10 @@ theorem case2C_persistent_R_totalPrice78
     (R : K1_13.Row 4) (hR : Irreducible R) (ht : 0 < (K1_13.shape R).t)
     (hpers : IsPersistentPR714 R)
     (hon : ∀ γ ∈ Γ, K1_13.OnFactor R (K1_13.extend (s γ)))
-    (E : Low6969Fat.FatEquations)
+    (E : Narrow6980.FatEquations)
     (hE : ∀ γ ∈ Γ, K1_13.atJet E.common (K1_13.extend (s γ)) = 0 ∨
-      K1_13.OrderAt E.residual (K1_13.extend (s γ)) 18873) :
-    ∃ kf : Fin 4, Γ.card ≤ totalPrice78 kf (K1_13.shape R).b (K1_13.shape R).j (K1_13.shape R).t := by
+      K1_13.OrderAt E.residual (K1_13.extend (s γ)) 13372) :
+    ∃ kf : Fin 9, Γ.card ≤ totalPrice78 kf (K1_13.shape R).b (K1_13.shape R).j (K1_13.shape R).t := by
   classical
   obtain ⟨k, D, P, Q, hDne, hDcap, hPpb, hQpb, hPres, hQres, hPQ, hsplit⟩ := buy_divisors_78 E
   obtain ⟨R₃, hR₃cap, hstrata⟩ := residual_strata_78 P Q hPQ hPres hQres

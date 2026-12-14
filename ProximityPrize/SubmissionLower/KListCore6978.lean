@@ -1,3 +1,4 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.KListTariff6978
 set_option linter.constructorNameAsVariable false
 set_option maxRecDepth 24000
@@ -320,8 +321,8 @@ private theorem ceY {s :Source} (hs :Rz s) {w:Node→K} {T:zJe (Polynomial K)}
   exact hcast.trans (z3b (zBI _ hF.count) _)
 private theorem tariff_shape {a :Jn} (ha :Allocation a) :Rz (tariffShape a) := by
   obtain ⟨hB,hJ,_,_,hc,_,_⟩:=ha
-  have hbound:max 2 (max a.B a.J)≤90:= by omega
-  have hchar :max N (90*(90-1))<p:= by decide
+  have hbound:max 2 (max a.B a.J)≤105:= by omega
+  have hchar :max N (105*(105-1))<p:= by decide
   refine ⟨Nat.zero_lt_one,?_,?_,?_,?_,?_,?_⟩
   · change 0< max 1 a.C
     omega
@@ -389,7 +390,13 @@ theorem scalar_list_of_interpolation
   classical
   intro w
   have hfin: (close A w).Finite :=
-    ReedSolomon.closePolynomialSet_finite node w (show k≤A from agreement_ok.gt_degree)
+    by
+      let S := Polynomial.degreeLT i4.K k
+      letI : Finite S := Finite.of_injective
+        (Polynomial.degreeLTEquiv i4.K k) (Polynomial.degreeLTEquiv i4.K k).injective
+      apply (Set.finite_range (fun f : S => (f : Polynomial i4.K))).subset
+      intro f hf
+      exact ⟨⟨f, Polynomial.mem_degreeLT.mpr hf.1⟩, rfl⟩
   obtain ⟨Q,hQ,hroot⟩:=small_equation w
   obtain ⟨d⟩ := companion_exists w Q hQ hroot
   obtain ⟨F,hF⟩:=factor_charts hQ d

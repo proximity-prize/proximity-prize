@@ -1,5 +1,4 @@
 import ProximityPrize.SubmissionLower.Layer6971PoleBankRank
-import Mathlib.Algebra.BigOperators.Intervals
 
 set_option Elab.async false
 namespace Koala6971.TrimBank

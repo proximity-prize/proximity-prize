@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.UnitDeg68
 import ProximityPrize.SubmissionLower.Z6970ExpandedRankBudget
 import ProximityPrize.SubmissionLower.Z6969Pack0836
 import ProximityPrize.SubmissionLower.HighCore82258PrefixProcess
@@ -6,7 +7,6 @@ import ProximityPrize.SubmissionLower.Low48BentCyclePrice
 import ProximityPrize.SubmissionLower.Low48BentSupport
 import ProximityPrize.SubmissionLower.Low48BentCycleCap
 import ProximityPrize.SubmissionLower.R6960Low6960ActiveCyclePrice
-import Mathlib.Algebra.MvPolynomial.Coeff
 
 set_option Elab.async false
 set_option maxRecDepth 50000
@@ -3398,7 +3398,7 @@ private theorem intersection_hilbert {f Q : Row 4} (hf : Irreducible f)
   have hF : F ≠ ⊤ := by
     intro ht
     have hg : IsUnit (toGeneric f) := Ideal.span_singleton_eq_top.mp ht
-    have hdeg := (MvPolynomial.isUnit_iff_totalDegree_of_isReduced.mp hg).2
+    have hdeg := (MvPolynomial.unit_degree62 hg).2
     have ht : (shape f).t ≤ f.totalDegree := degreeOf_le_totalDegree _ _
     rw [totalDegree_toGeneric] at hdeg
     omega
@@ -4498,37 +4498,22 @@ private theorem active_diagonal {p : Shape} {K : ℕ} (t : Grade)
       exact point_scale _ _ (h i) _
     _ = _ := points_sum _ _ _ (fun i _ => fits_scale (h i) _)
 
+set_option maxHeartbeats 2600000 in
 private theorem fifth_difference (v : Fin 5 → ℚ) :
     (∑ J ∈ (Finset.univ : Finset (Fin 5)).powerset, (-1 : ℚ) ^ (5 - J.card) *
       (∑ i, (positiveDiagonal J i : ℚ) * v i)^5) = 120 * ∏ i, v i := by
-  let f : Form := (∑ i : Fin 5, C (v i) * MvPolynomial.X i)^5
-  have hlin : (∑ i : Fin 5, (C (v i) * MvPolynomial.X i : Form)).IsHomogeneous 1 := by
-    change _ ∈ homogeneousSubmodule (Fin 5) ℚ 1
-    apply Submodule.sum_mem
-    intro i _
-    exact (isHomogeneous_X ℚ i).C_mul _
-  have hf : f.IsHomogeneous 5 := by
-    simpa only [Nat.mul_one] using hlin.pow 5
-  have hsum := cube_extract (Finset.univ : Finset (Fin 5)) f
-  simp only [Finset.card_univ, Fintype.card_fin] at hsum
-  simp_rw [line_coeff, homogeneousComponent_eq_self hf] at hsum
-  have he (J : Finset (Fin 5)) :
-      eval (fun i => (positiveDiagonal J i : ℚ)) f = (∑ i, (positiveDiagonal J i : ℚ) * v i)^5 := by
-    simp [f, mul_comm]
-  simp_rw [he] at hsum
-  rw [hsum]
-  unfold f
-  simp only [← smul_eq_C_mul]
-  rw [coeff_linearCombination_X_pow_of_fintype]
-  have hu (i : Fin 5) : squarefree Finset.univ i = 1 := by simp [squarefree_apply]
-  have hd : (squarefree (Finset.univ : Finset (Fin 5))).degree = 5 := by
-    simp [K1_13_6_2_4_1.squarefree_degree]
-  have hh : (squarefree (Finset.univ : Finset (Fin 5))).support = Finset.univ := by
-    ext i
-    simp [Finsupp.mem_support_iff, hu]
-  have hsum' : (squarefree (Finset.univ : Finset (Fin 5))).sum (fun _ m => m) = 5 := hd
-  simp [hsum', Finsupp.multinomial_eq, Finsupp.prod, hh, hu, Nat.multinomial,
-    Finset.sum_const, Nat.factorial]
+  have hu : (Finset.univ : Finset (Fin 5)) = (insert 0 (insert 1 (insert 2 (insert 3 (insert 4 ∅))))) := by decide
+  rw [show (Finset.univ : Finset (Fin 5)).powerset = ((insert 0 (insert 1 (insert 2 (insert 3 (insert 4 ∅))))) : Finset (Fin 5)).powerset by rw [hu]]
+  simp only [
+    Finset.sum_powerset_insert (a := (0 : Fin 5)) (s := (insert 1 (insert 2 (insert 3 (insert 4 ∅))))) (by decide),
+    Finset.sum_powerset_insert (a := (1 : Fin 5)) (s := (insert 2 (insert 3 (insert 4 ∅)))) (by decide),
+    Finset.sum_powerset_insert (a := (2 : Fin 5)) (s := (insert 3 (insert 4 ∅))) (by decide),
+    Finset.sum_powerset_insert (a := (3 : Fin 5)) (s := (insert 4 ∅)) (by decide),
+    Finset.sum_powerset_insert (a := (4 : Fin 5)) (s := ∅) (by decide),
+    Finset.powerset_empty, Finset.sum_singleton]
+  norm_num [Fin.sum_univ_succ, Fin.prod_univ_succ, positiveDiagonal,
+    Finset.card_insert_of_notMem, Finset.mem_insert]
+  ring
 
 private theorem clips_prod (p : Shape) (K : ℕ) (ht : 3 ≤ p.t)
     (h : ∀ i, Fits (caps p i) (clips p K i)) :

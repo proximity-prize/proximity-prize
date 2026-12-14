@@ -1,5 +1,5 @@
-import ProximityPrize.SubmissionLower.MasterBridge6978
-import ProximityPrize.SubmissionLower.Jet4_LayerHull2387
+import ProximityPrize.SubmissionLower.Cover6982
+import ProximityPrize.SubmissionLower.Join2367
 import ProximityPrize.SubmissionLower.Jet4_Subcase2bMain
 
 set_option autoImplicit false
@@ -8,17 +8,7 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 12000
 
 /-!
-# Low-Height Window `1 ≤ M.overhead ≤ 2344` (`Low6978Below2324`)
-
-Assembles the complete low-height window (`1 ≤ M.overhead ≤ 2344`, `A = 179,643`, `D = 133,415`,
-budget `lowBudget78 = 274,798,067,926,008,693`) from:
-1. Self-contained exact pole-trimming helper `exists_pole_78` (`1 ≤ M.overhead ≤ 2344`),
-2. `Koala6978.Jet4.Case2C.layer_equations_2387` (`P.H.natDegree ≤ 2344 → Equations P 18873`),
-3. `Koala6978.Jet4.Subcase2bMain.jet4_descent_bound_2350` (`Γ.card ≤ 274,798,000,000,000,000`).
-
-Exports:
-- `Koala6978.LowBelow2324.below_2324` (polymorphic in `{cap}`),
-- `Koala6978.LowBelow2324.lowWindow2324 : Koala6978.Closing.WindowBound 1 2344 Koala6978.Closing.lowBudget78`.
+Low-height window of 69.82 at agreement 179613 and 1 ≤ h ≤ 2367.
 -/
 
 namespace Koala6978.LowBelow2324
@@ -33,7 +23,7 @@ open Koala6978.Jet4.Subcase2bMain (jet4_descent_bound_2350)
 open scoped Polynomial
 
 /-- A common shift by a multiple of the pole preserves all labeled residues. -/
-private theorem exists_shifted_78 {cap u del Γ A n} (M : P1.ModelAt cap u del)
+private theorem exists_shifted_77 {cap u del Γ A n} (M : P1.ModelAt cap u del)
     (F : P1.FamilyAt A M Γ)
     (T : Polynomial K) (multiple : M.E ∣ T) (positive : 1 ≤ n) (small : n ≤ 2600)
     (available : n ≤ M.E.natDegree) (degree : ∀ γ ∈ Γ, (F.scalar γ - T).natDegree ≤ 131071 + n) :
@@ -80,8 +70,8 @@ private theorem exists_shifted_78 {cap u del Γ A n} (M : P1.ModelAt cap u del)
   · exact hd
 
 /-- Trim the pole to `M.overhead.toNat` without changing any marked residue. -/
-private theorem exists_pole_78 {cap u del Γ A} (M : P1.ModelAt cap u del) (F : P1.FamilyAt A M Γ)
-    (lo : 1 ≤ M.overhead) (hi : M.overhead ≤ 2344) :
+private theorem exists_pole_77 {cap u del Γ A} (M : P1.ModelAt cap u del) (F : P1.FamilyAt A M Γ)
+    (lo : 1 ≤ M.overhead) (hi : M.overhead ≤ 2367) :
     ∃ P : K1_13.PoleData Γ F.scalar, P.H.natDegree = M.overhead.toNat := by
   have hmax : M.overhead.toNat ≤ (extend M.E).natDegree := by
     rw [Polynomial.natDegree_map]
@@ -99,36 +89,34 @@ private theorem exists_pole_78 {cap u del Γ A} (M : P1.ModelAt cap u del) (F : 
     ∃ P : K1_13.PoleData Γ s, P.H.natDegree = M.overhead.toNat
   have eq : (fun γ => F.scalar γ - 0) = F.scalar := funext fun γ => sub_zero _
   apply (congrArg HasPole eq).mp
-  exact exists_shifted_78 M F 0 (dvd_zero _) (by omega : 1 ≤ M.overhead.toNat)
+  exact exists_shifted_77 M F 0 (dvd_zero _) (by omega : 1 ≤ M.overhead.toNat)
     (by omega) (by simpa only [extend, natDegree_map] using hmax) degree
 
-/-- Low-height window bound `1 ≤ M.overhead ≤ 2344` (polymorphic in `{cap}`). -/
+/-- Low-height window bound `1 ≤ M.overhead ≤ 2367` (polymorphic in `{cap}`). -/
 theorem below_2324 {cap u del} (M : P1.ModelAt cap u del) (Γ : Finset P3.K)
-    (F : P1.FamilyAt 179643 M Γ) (lo : 1 ≤ M.overhead) (hi : M.overhead ≤ 2344) :
+    (F : P1.FamilyAt 179613 M Γ) (lo : 1 ≤ M.overhead) (hi : M.overhead ≤ 2367) :
     Γ.card ≤ Koala6978.Closing.lowBudget78 := by
   classical
-  have hdeg2324 : ∀ γ ∈ Γ, (F.scalar γ).natDegree ≤ Koala6978.Jet4.Row4Bank24000_6976.bankDegree6976_2350 := by
+  have hdeg2370 : ∀ γ ∈ Γ, (F.scalar γ).natDegree ≤ Koala6978.Jet4.Row4Bank24000_6976.bankDegree6976_2350 := by
     intro γ hγ
     rcases (F.mark γ hγ).scalar_degree with h0 | hdeg
     · simp [h0]
     · change ((F.scalar γ).natDegree : ℤ) ≤ 131071 + M.overhead at hdeg
-      change (F.scalar γ).natDegree ≤ 133415
+      change (F.scalar γ).natDegree ≤ 133438
       omega
-  have hhits78 : ∀ γ ∈ Γ, ∃ H : Finset I,
+  have hhits77 : ∀ γ ∈ Γ, ∃ H : Finset I,
       Koala6978.Jet4.Row4Bank24000_6976.agreement6976 ≤ H.card ∧
       ∀ j ∈ H, (F.scalar γ).eval (node j) = M.word j := fun γ hγ =>
     ⟨(F.mark γ hγ).bad.support, (F.mark γ hγ).bad.agreement, (F.mark γ hγ).scalar_hits⟩
   have hm : Messages6977 M.word Γ F.scalar := {
     distinct := F.distinct
-    degree := fun γ hγ => (hdeg2324 γ hγ).trans le_rfl
-    hits := fun γ hγ =>
-      ⟨(F.mark γ hγ).bad.support, le_rfl.trans (F.mark γ hγ).bad.agreement,
-        (F.mark γ hγ).scalar_hits⟩
+    degree := fun γ hγ => (hdeg2370 γ hγ).trans (by decide : 133438 ≤ 133438)
+    hits := hhits77
   }
-  obtain ⟨P, hPdeg⟩ := exists_pole_78 M F lo hi
-  have hP2387 : P.H.natDegree ≤ 2344 := by omega
+  obtain ⟨P, hPdeg⟩ := exists_pole_77 M F lo hi
+  have hP2387 : P.H.natDegree ≤ 2367 := by omega
   obtain ⟨book, E, hbook, hE⟩ :=
-    Koala6978.Jet4.Case2C.layer_equations_2387 hm.to6978 P hP2387
+    Koala6978.Jet4.Case2C.layer_equations_6982 (w := M.word) hhits77 P hP2387
   let Γ' := Γ \ book
   have hsub : Γ' ⊆ Γ := Finset.sdiff_subset
   have hcov : Γ ⊆ Γ' ∪ book := by
@@ -137,17 +125,19 @@ theorem below_2324 {cap u del} (M : P1.ModelAt cap u del) (Γ : Finset P3.K)
     · exact Finset.mem_union_right _ hb
     · exact Finset.mem_union_left _ (Finset.mem_sdiff.mpr ⟨hγ, hb⟩)
   have hmain := jet4_descent_bound_2350 (hm.mono hsub)
-    (fun γ hγ => hhits78 γ (hsub hγ))
-    (fun γ hγ => hdeg2324 γ (hsub hγ))
+    (fun γ hγ => hhits77 γ (hsub hγ))
+    (fun γ hγ => hdeg2370 γ (hsub hγ))
     E (fun γ hγ => hE γ (Finset.mem_sdiff.mp hγ).1 (Finset.mem_sdiff.mp hγ).2)
   have hcard : Γ.card ≤ Γ'.card + book.card :=
     (Finset.card_le_card hcov).trans (Finset.card_union_le Γ' book)
-  unfold Koala6978.Closing.lowBudget78
+  change Γ.card ≤ 274791169342365826
   omega
 
-/-- Direct `Koala6978.Closing.WindowBound 1 2344 Koala6978.Closing.lowBudget78` witness for `MasterBridge6978`. -/
-theorem lowWindow2324 : Koala6978.Closing.WindowBound 1 2344 Koala6978.Closing.lowBudget78 :=
+/-- Low window for the 69.82 closing theorem. -/
+theorem lowWindow2367 : Koala6978.Closing.WindowBound 1 2367 Koala6978.Closing.lowBudget78 :=
   fun _ _ M Γ F hlo hhi => below_2324 M Γ F hlo hhi
 
 end
 end Koala6978.LowBelow2324
+
+#print axioms Koala6978.LowBelow2324.lowWindow2367

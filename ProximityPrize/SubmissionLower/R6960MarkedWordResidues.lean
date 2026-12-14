@@ -1,10 +1,9 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.R6960RetainedPairedResidues
 import ProximityPrize.SubmissionLower.R6960CollisionTameBranch
 import ProximityPrize.SubmissionLower.R6960RetainedAxisTransition
 import ProximityPrize.SubmissionLower.R6960RetainedSurfaceClass
 import ProximityPrize.SubmissionLower.R6960LineEulerFree
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.Projection
 set_option Elab.async false
 
 -- merged module R6960RetainedGlobalEvaluation

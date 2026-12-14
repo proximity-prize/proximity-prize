@@ -1,3 +1,13 @@
+import ProximityPrize.SubmissionLower.SmithNorm68
+import ProximityPrize.SubmissionLower.IdealPi68
+import ProximityPrize.SubmissionLower.PolyIntegral68
+import ProximityPrize.SubmissionLower.UnramSep68
+import ProximityPrize.SubmissionLower.EtaleField68
+import ProximityPrize.SubmissionLower.NormLoc68
+import ProximityPrize.SubmissionLower.CardDim68
+import ProximityPrize.SubmissionLower.CountNorm68
+import ProximityPrize.SubmissionLower.Ost68
+import ProximityPrize.SubmissionLower.ValIntegral68
 import ProximityPrize.SubmissionLower.Fast049
 set_option Elab.async false
 set_option autoImplicit true
@@ -2521,6 +2531,8 @@ namespace K1_14_2_2_7_1
 noncomputable section
 open K1_14 K1_14_2 K1_14_2_2_7 Polynomial
 open scoped Polynomial
+set_option synthInstance.maxHeartbeats 150000 in
+set_option maxHeartbeats 2500000 in
 private theorem trdeg_le_one {A : Type} [CommRing A] [IsDomain A] [Algebra FX A]
     [Algebra.FiniteType FX A] (hdim : ringKrullDim A = 1) :
     Algebra.trdeg FX A ≤ 1 := by
@@ -2550,6 +2562,7 @@ private theorem trdeg_le_one {A : Type} [CommRing A] [IsDomain A] [Algebra FX A]
     Order.le_krullDim_iff.mpr ⟨L, hL.trans hlen⟩
   rw [hdim] at hle
   have hd : d ≤ 1 := by exact_mod_cast hle
+  letI : FaithfulSMul FX B := (faithfulSMul_iff_algebraMap_injective FX B).mpr (algebraMap FX B).injective
   have ht := trdeg_add_eq FX B (A := A)
   rw [trdeg_eq_zero (R := B) (A := A), add_zero] at ht
   rw [← ht]
@@ -2664,6 +2677,8 @@ private theorem parameters_injective {A : Type} [CommRing A] [Algebra FX A] {a b
       m (Polynomial.eval (MvPolynomial.C c) (e p)) at h
     exact h.symm.trans (by rw [hp, Polynomial.eval_zero])
   exact e.injective (hz.trans (map_zero e).symm)
+set_option synthInstance.maxHeartbeats 150000 in
+set_option maxHeartbeats 2500000 in
 private theorem parameters_algebraic {A : Type} [CommRing A] [IsDomain A] [Algebra FX A]
     [Algebra.FiniteType FX A] (hdim : ringKrullDim A = 1) (a b : A) :
     letI : Algebra Seeds (Polynomial A) := (parameters a b).toRingHom.toAlgebra
@@ -2674,6 +2689,8 @@ private theorem parameters_algebraic {A : Type} [CommRing A] [IsDomain A] [Algeb
   by_cases hf : Function.Injective f
   · let : FaithfulSMul Seeds (Polynomial A) := (faithfulSMul_iff_algebraMap_injective Seeds (Polynomial A)).mpr hf
     let : IsScalarTower FX Seeds (Polynomial A) := IsScalarTower.of_algHom f
+    letI : FaithfulSMul FX Seeds := (faithfulSMul_iff_algebraMap_injective FX Seeds).mpr (algebraMap FX Seeds).injective
+    letI : FaithfulSMul FX A := (faithfulSMul_iff_algebraMap_injective FX A).mpr (algebraMap FX A).injective
     have ht := trdeg_add_eq FX Seeds (A := (Polynomial A))
     have hA := trdeg_add_eq FX A (A := (Polynomial A))
     have he : Algebra.trdeg FX Seeds = 2 := by
@@ -3191,7 +3208,7 @@ private theorem quotient_norm {F R B : Type} [Field F]
     Module.Finite.equiv ((I.quotientEquivPiSpan b hI).restrictScalars F).symm
   refine ⟨hfin, ?_⟩
   have hsum : Module.finrank F (B ⧸ I) = ∑ i, Module.finrank F (R ⧸ Ideal.span {s i}) :=
-    Ideal.finrank_quotient_eq_sum F b (hI := hI)
+    by rw [LinearEquiv.finrank_eq ((I.quotientEquivPiSpan b hI).restrictScalars F), Module.finrank_pi_fintype]
   rw [hsum, Nat.cast_sum]
   simp_rw [(hbase _ (hs _)).2]
   rw [← degree_prod d hd Finset.univ s (fun i _ => hs i)]
@@ -4712,10 +4729,16 @@ private theorem trdeg_section_over_constants (I : Ideal Ambient) (hp : I.IsPrime
     (hAlg := sectionAlgebra I) (denominators.map (beforeEval I))
     (hLoc := localization_of_section I) (section_algebraMap I)
   exact hloc.trans (trdeg_polynomial FX (CoordinateRing I))
+set_option synthInstance.maxHeartbeats 150000 in
+set_option maxHeartbeats 2500000 in
 private theorem trdeg_seedField : Algebra.trdeg FX SeedField = 2 := by
-  let : Algebra.IsAlgebraic Seeds SeedField := IsLocalization.isAlgebraic SeedField Seeds⁰
-  simpa [Seeds, trdeg_eq_zero (R := Seeds) (A := SeedField), Cardinal.mk_fin] using
-    (trdeg_add_eq (A := SeedField) FX Seeds).symm
+  letI : FaithfulSMul FX Seeds := (faithfulSMul_iff_algebraMap_injective FX Seeds).mpr (algebraMap FX Seeds).injective
+  have eq := trdeg_of_localization FX Seeds SeedField Seeds⁰
+    (IsScalarTower.algebraMap_apply FX Seeds SeedField)
+  rw [eq]
+  change Algebra.trdeg FX (MvPolynomial (Fin 2) FX) = 2
+  simp [MvPolynomial.trdeg_of_isDomain]
+set_option maxHeartbeats 1500000 in
 theorem proof : K1_14_2_2_7_3.c1 := by
   intro I hp hdim hdom
   change ringKrullDim (SectionRing I) = 1
@@ -4731,6 +4754,7 @@ theorem proof : K1_14_2_2_7_3.c1 := by
   let : FaithfulSMul SeedField (SectionRing I) :=
     (faithfulSMul_iff_algebraMap_injective SeedField (SectionRing I)).mpr
       (algebraMap SeedField (SectionRing I)).injective
+  letI : FaithfulSMul FX SeedField := (faithfulSMul_iff_algebraMap_injective FX SeedField).mpr (algebraMap FX SeedField).injective
   have htower := trdeg_add_eq (A := SectionRing I) FX SeedField
   rw [trdeg_seedField, htotal] at htower
   have hrel : Algebra.trdeg SeedField (SectionRing I) = 1 := by
@@ -5250,6 +5274,8 @@ open K1_14_2_2_7_2 Polynomial
 open scoped BigOperators IntermediateField.algebraAdjoinAdjoin nonZeroDivisors
 noncomputable section
 variable {k A : Type} [Field k] [CommRing A] [IsDomain A] [Algebra k A]
+set_option synthInstance.maxHeartbeats 150000 in
+set_option maxHeartbeats 2500000 in
 private theorem trdeg_le_one [Algebra.FiniteType k A] (hdim : ringKrullDim A = 1) :
     Algebra.trdeg k (FractionRing A) ≤ 1 := by
   obtain ⟨n, g, hg, hint⟩ := exists_integral_inj_algHom_of_fg k A
@@ -6225,7 +6251,7 @@ theorem proof : K1_14_2_2_3.c1 := by
     ((algebraMap FX SeedField).comp seedEmbedding).injective p
   let : Algebra.IsSeparable SeedField (FibreRing ⧸ J) := separable_of_small_rank hsize
   let : Algebra.FormallyEtale SeedField (FibreRing ⧸ J) :=
-    Algebra.FormallyEtale.of_isSeparable SeedField (FibreRing ⧸ J)
+    Algebra.FormallyEtale.of_isSeparable_aux SeedField (FibreRing ⧸ J)
   exact contact_of_formallySmooth J f r hr hf
 end
 end K1_14_2_2_3_1
@@ -6653,6 +6679,8 @@ private theorem ordinate_injective {I : Ideal Ambient} [I.IsPrime] (hI : Active 
   have h' := congrArg (jetToParent I) h
   simp only [RingHom.comp_apply, jetToParent_jetMap, jetPlane_C, parentMap] at h'
   exact IsFractionRing.injective (CoordinateRing I) (ParentField I) h'
+set_option synthInstance.maxHeartbeats 150000 in
+set_option maxHeartbeats 2500000 in
 private theorem jet_trdeg {I : Ideal Ambient} [I.IsPrime] (hI : Active I)
     {G : ODE} (hG : G ≠ 0) (hGI : G ∈ I.comap jetPlaneIncl) :
     Algebra.trdeg FX (JetField I) = 1 := by
@@ -6685,6 +6713,7 @@ private theorem jet_trdeg {I : Ideal Ambient} [I.IsPrime] (hI : Active I)
     obtain ⟨g, rfl⟩ := Ideal.Quotient.mk_surjective g
     rw [div_eq_mul_inv]
     exact (hpoly f).mul (hpoly g).inv
+  letI : FaithfulSMul FX (Polynomial FX) := (faithfulSMul_iff_algebraMap_injective FX (Polynomial FX)).mpr (algebraMap FX (Polynomial FX)).injective
   rw [← trdeg_add_eq FX ((Polynomial FX)),
     Polynomial.trdeg_of_isDomain, trdeg_eq_zero (R := (Polynomial FX)), add_zero]
 private theorem jetBase_toParent (I : Ideal Ambient) [I.IsPrime] (a : FX) :

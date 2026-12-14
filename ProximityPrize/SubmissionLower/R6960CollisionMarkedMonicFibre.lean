@@ -1,8 +1,6 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.R6960RetainedPairedResidues
 import ProximityPrize.SubmissionLower.R6960CollisionTameBranch
-import Mathlib.RingTheory.Discriminant
-import Mathlib.RingTheory.AdjoinRoot
-import Mathlib.LinearAlgebra.Matrix.BilinearForm
 
 set_option Elab.async false
 

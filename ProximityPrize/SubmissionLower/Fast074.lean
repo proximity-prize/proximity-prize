@@ -1,3 +1,17 @@
+import ProximityPrize.SubmissionLower.PairQuot74
+import ProximityPrize.SubmissionLower.Frontier74
+import ProximityPrize.SubmissionLower.Taylor74
+import ProximityPrize.SubmissionLower.TaylorLift74
+import ProximityPrize.SubmissionLower.Card74
+import ProximityPrize.SubmissionLower.NatSym74
+import ProximityPrize.SubmissionLower.Val74
+import ProximityPrize.SubmissionLower.LocalSurj74
+import ProximityPrize.SubmissionLower.Order74
+import ProximityPrize.SubmissionLower.NullAffine74
+import ProximityPrize.SubmissionLower.Interior74
+import ProximityPrize.SubmissionLower.SymCount68
+import ProximityPrize.SubmissionLower.SpanX70
+import ProximityPrize.SubmissionLower.UfdLoc68
 import ProximityPrize.SubmissionLower.Fast068
 import ProximityPrize.SubmissionLower.Fast069
 import ProximityPrize.SubmissionLower.Fast070
@@ -1076,7 +1090,7 @@ theorem face_span_lt {α : Type} {v : α → ExponentSpace} {S T : Finset α}
   exact (exposed_lt hg ha hbT).ne (sub_eq_zero.mp heq)
 private theorem exists_boundary_on_ray {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Set E} (hH : IsCompact H) {c x : E} (hx : x ∈ H) (hne : x ≠ c) :
-    ∃ y ∈ H, y ∉ interior H ∧ Wbtw ℝ c x y := by
+    ∃ y ∈ H, y ∉ interior H ∧ x ∈ segment ℝ c y := by
   obtain ⟨R, hR⟩ := (hH.image (continuous_id.sub continuous_const : Continuous (fun z : E => z - c))).isBounded.exists_norm_le
   have hn : 0 < ‖x - c‖ := norm_pos_iff.mpr (sub_ne_zero.mpr hne)
   let t := max 1 (R / ‖x - c‖ + 1)
@@ -1090,16 +1104,29 @@ private theorem exists_boundary_on_ray {E : Type} [NormedAddCommGroup E] [Normed
     have hmul := (div_lt_iff₀ hn).mp hlt
     exact (not_le_of_gt hmul) (by
       simpa [p, norm_smul, Real.norm_eq_abs, abs_of_nonneg (zero_le_one.trans ht)] using hnorm)
-  have hcx : Wbtw ℝ c x p := by
-    simpa [p, vadd_eq_add] using
-      (wbtw_smul_vadd_smul_vadd_of_nonneg_of_le c (x - c) zero_le_one ht)
-  obtain ⟨y, hy, hpyx, hv⟩ := hH.isClosed.exists_wbtw_isVisible hx p
-  refine ⟨y, hy, fun hyi => hp ((hv.eq_of_mem_interior hyi).symm ▸ hy), ?_⟩
-  exact hcx.trans_right_left hpyx.symm
+  let f : ℝ → E := fun u => u • (x - c) + c
+  have hf : Continuous f := by unfold f; fun_prop
+  let D := Set.Icc 1 t ∩ f ⁻¹' H
+  have hD : IsCompact D := isCompact_Icc.inter_right (hH.isClosed.preimage hf)
+  have h1 : (1 : ℝ) ∈ D := ⟨⟨le_rfl,ht⟩, by change f 1 ∈ H; simpa [f] using hx⟩
+  obtain ⟨r, ⟨⟨hr,hrt⟩,hrH⟩,hm⟩ := hD.exists_isMaxOn ⟨1,h1⟩ continuousOn_id
+  have hlt : r < t := hrt.lt_of_ne (by rintro rfl; exact hp hrH)
+  refine ⟨f r, hrH, ?_, ?_⟩
+  · intro hi
+    have hu : (f ⁻¹' interior H ∩ Set.Iio t) ∈ nhdsWithin r (Set.Ioi r) :=
+      nhdsWithin_le_nhds (IsOpen.mem_nhds ((isOpen_interior.preimage hf).inter isOpen_Iio) ⟨hi,hlt⟩)
+    obtain ⟨z, ⟨hz,hzt⟩,hrz⟩ := Filter.nonempty_of_mem (Filter.inter_mem hu self_mem_nhdsWithin)
+    exact (not_le_of_gt (show r < z from hrz)) (hm (show z ∈ D from
+      ⟨⟨hr.trans (le_of_lt hrz),le_of_lt hzt⟩,(show f z ∈ H from interior_subset hz)⟩))
+  · have hr0 := zero_lt_one.trans_le hr
+    refine ⟨1-r⁻¹,r⁻¹,sub_nonneg.mpr (inv_le_one_of_one_le₀ hr),inv_nonneg.mpr hr0.le,
+      sub_add_cancel _ _,?_⟩
+    simp only [f, smul_add, smul_smul, inv_mul_cancel₀ hr0.ne', sub_smul, one_smul]
+    abel
 private theorem relative_support {α : Type} {v : α → ExponentSpace} {S : Finset α}
     (hS : S.Nonempty) {x : ExponentSpace} (hx : x ∈ faceHull v S) (hne : x ≠ faceCenter v S) :
     ∃ (y : ExponentSpace) (g : ExponentSpace →ₗ[ℝ] ℝ),
-      y ∈ faceHull v S ∧ Wbtw ℝ (faceCenter v S) x y ∧
+      y ∈ faceHull v S ∧ x ∈ segment ℝ (faceCenter v S) y ∧
       (∀ a ∈ S, g (v a) ≤ g y) ∧ ∃ a ∈ S, g (v a) < g y := by
   let H := faceHull v S
   let A := affineSpan ℝ H
@@ -1154,7 +1181,11 @@ private theorem relative_support {α : Type} {v : α → ExponentSpace} {S : Fin
     have he := add_le_add (hmax _ haC) (le_refl (g x))
     rw [← hg' (e.symm aA), ← hg' z, hmap] at he
     exact he
-  refine ⟨y, g, hz, by simpa only [hmap] using hbtw.map u, hle, ?_⟩
+  refine ⟨y, g, hz, by
+    rw [segment_eq_image_lineMap] at hbtw ⊢
+    obtain ⟨r,hr,he⟩ := hbtw
+    refine ⟨r,hr,?_⟩
+    simpa only [AffineMap.apply_lineMap,hmap] using congrArg u he, hle, ?_⟩
   by_contra! hn
   obtain ⟨a, ha⟩ := hS
   have hker := direction_le_ker ha (g := g) (fun b hb =>
@@ -1245,7 +1276,7 @@ theorem cone_to_proper_face {α : Type} [Fintype α] {v : α → ExponentSpace}
     {S : Finset α} (hS : IsFaceLabels v S) {x : ExponentSpace} (hx : x ∈ faceHull v S)
     (hne : x ≠ faceCenter v S) :
     ∃ (T : Finset α) (y : ExponentSpace), T < S ∧ IsFaceLabels v T ∧
-      y ∈ faceHull v T ∧ Wbtw ℝ (faceCenter v S) x y := by
+      y ∈ faceHull v T ∧ x ∈ segment ℝ (faceCenter v S) y := by
   classical
   obtain ⟨y, g, hy, hbtw, hle, a, ha, halt⟩ := relative_support hS.1 hx hne
   let T := S.filter (fun b => g (v b) = g y)
@@ -1308,7 +1339,7 @@ private theorem cover_from_face {α : Type} [Fintype α] (v : α → ExponentSpa
         apply convexHull_mono
         rintro _ ⟨i, rfl⟩
         exact ⟨i.castSucc, congrArg (faceCenter v) (hG i)⟩
-      exact (convex_convexHull ℝ _).mem_of_wbtw hbtw hcy (hsub hyF)
+      exact (convex_convexHull ℝ _).segment_subset hcy (hsub hyF) hbtw
 private theorem flag_subset_hull {α : Type} [Fintype α] (v : α → ExponentSpace)
     {F : Fin 5 → Finset α} (hF : F ∈ flags v) :
     flagSimplex v F ⊆ convexHull ℝ (Set.range v) := by
@@ -2811,7 +2842,11 @@ private theorem interior_weights {α : Type} [Fintype α] {v : α → ExponentSp
     ∃ w : Fin 5 → ℝ, (∀ i, 0 < w i) ∧ (∑ i, w i) = 1 ∧
       ∑ i, w i • faceCenter v (F i) = x := by
   have hi := flag_affineIndependent v F hF
-  have htop := hi.affineSpan_eq_top_iff_card_eq_finrank_add_one.mpr (by simp)
+  have htop : affineSpan ℝ (Set.range (fun i => faceCenter v (F i))) = ⊤ := by
+    apply (AffineSubspace.direction_eq_top_iff_of_nonempty
+      ⟨_, subset_affineSpan ℝ _ (Set.mem_range_self (0 : Fin 5))⟩).mp
+    rw [direction_affineSpan]
+    exact hi.vectorSpan_eq_top_of_card_eq_finrank_add_one (by simp)
   let b : AffineBasis (Fin 5) ℝ ExponentSpace :=
     ⟨fun i => faceCenter v (F i), hi, htop⟩
   change x ∈ interior (convexHull ℝ (Set.range b)) at hx
@@ -2836,8 +2871,8 @@ theorem proof : K1_13_5_4_2_5_2_1.c2 := by
     by_cases h : x ∈ interior (flagSimplex v F)
     · exact Or.inr ((mem_frontier_iff_notMem_interior hx.2).mpr (hinterior h))
     · exact Or.inl ((mem_frontier_iff_notMem_interior hx.1).mpr h)
-  · exact measure_union_null ((convex_convexHull ℝ _).addHaar_frontier volume)
-      ((convex_convexHull ℝ _).addHaar_frontier volume)
+  · exact measure_union_null ((convex_convexHull ℝ _).addHaar_frontier)
+      ((convex_convexHull ℝ _).addHaar_frontier)
 end K1_13_5_4_2_5_2_1_2
 end
 section
@@ -6206,19 +6241,11 @@ section
 namespace K1_13_7_4_2_1
 open K1_13_7 K1_13_7_4_2
 open Ideal IsLocalRing MvPolynomial RingTheory.Sequence
-open CategoryTheory Abelian
 open scoped Pointwise
 private noncomputable abbrev coord : Fin 3 → Lower := MvPolynomial.X
 private theorem variable_cancel {s : Set (Fin 3)} {i : Fin 3} (hi : i ∉ s)
     (p : Lower) (hp : coord i * p ∈ span (coord '' s)) : p ∈ span (coord '' s) := by
-  rw [mem_ideal_span_X_image] at hp ⊢
-  intro m hm
-  have hcoeff := coeff_X_mul m i p
-  have hmem : Finsupp.single i 1 + m ∈ (coord i * p).support :=
-    mem_support_iff.mpr (hcoeff.trans_ne (mem_support_iff.mp hm))
-  obtain ⟨j, hj, hne⟩ := hp _ hmem
-  have hji : i ≠ j := fun e => hi (e.symm ▸ hj)
-  exact ⟨j, hj, by simpa [Finsupp.add_apply, Finsupp.single_apply, hji] using hne⟩
+  exact MvPolynomial.cancel_X70 hi p hp
 private theorem variables_weaklyRegular :
     IsWeaklyRegular Lower ([coord 0, coord 1, coord 2] : List Lower) := by
   classical
@@ -6298,40 +6325,17 @@ theorem exists_regular_three (q : PrimeSpectrum Lower) (hh : q.asIdeal.height = 
   obtain ⟨w, hw, rfl⟩ := List.mem_map.mp hx
   exact (IsLocalization.AtPrime.to_map_mem_maximal_iff (Local q) q.asIdeal w).mpr (hm w hw)
 universe u
-private theorem ext_after_regular {R : Type u} [CommRing R] (N M : ModuleCat.{u} R)
-    {a : R} (ha : IsSMulRegular M a) {n : ℕ}
-    (h : ∀ i < n + 1, Subsingleton (Ext N M i)) :
-    ∀ i < n, Subsingleton (Ext N (ModuleCat.of R (QuotSMulTop a M)) i) := by
-  intro i hi
-  have h₀ := AddCommGrpCat.isZero_of_iff_subsingleton.mpr (h i (by omega))
-  have h₁ := AddCommGrpCat.isZero_of_iff_subsingleton.mpr (h (i + 1) (by omega))
-  exact AddCommGrpCat.subsingleton_of_isZero <| ShortComplex.Exact.isZero_of_both_zeros
-    (Ext.covariant_sequence_exact₃' N ha.smulShortComplex_shortExact i (i + 1) rfl)
-    (h₀.eq_zero_of_src _) (h₁.eq_zero_of_tgt _)
 theorem regular_on_pair_quotient {R : Type u} [CommRing R] [IsNoetherianRing R] [IsLocalRing R]
     {a b : R} (ha : IsSMulRegular R a) (hb : IsSMulRegular (QuotSMulTop a R) b)
     (rs : List R) (hlen : rs.length = 3) (hmem : ∀ x ∈ rs, x ∈ maximalIdeal R)
     (hreg : IsRegular R rs) :
     ∃ r ∈ maximalIdeal R, IsSMulRegular (R ⧸ span ({a, b} : Set R)) r := by
-  let N := ModuleCat.of R (R ⧸ maximalIdeal R)
-  let M := ModuleCat.of R R
-  let M₁ := ModuleCat.of R (QuotSMulTop a R)
-  let M₂ := ModuleCat.of R (QuotSMulTop b (QuotSMulTop a R))
-  have hAnn : Module.annihilator R N = maximalIdeal R := Ideal.annihilator_quotient
-  have hSupp : Module.support R N ⊆ PrimeSpectrum.zeroLocus (maximalIdeal R) := by
-    rw [Module.support_eq_zeroLocus, hAnn]
-  have hlt : maximalIdeal R • (⊤ : Submodule R M) < ⊤ := by
-    change maximalIdeal R • (⊤ : Ideal R) < ⊤
-    rw [Ideal.smul_eq_mul, Ideal.mul_top]
-    exact (IsLocalRing.maximalIdeal.isMaximal R).ne_top.lt_top
-  have h₀ : ∀ i < 3, Subsingleton (Ext N M i) := by
-    rw [← hlen]
-    exact ModuleCat.subsingleton_ext_of_exists_isRegular _ N hSupp M hlt rs hmem hreg
-  have h₁ : ∀ i < 2, Subsingleton (Ext N M₁ i) := ext_after_regular N M ha h₀
-  have h₂ : ∀ i < 1, Subsingleton (Ext N M₂ i) := ext_after_regular N M₁ hb h₁
-  have hHom : Subsingleton (N →ₗ[R] M₂) :=
-    (Ext.addEquiv₀.trans ModuleCat.homAddEquiv).subsingleton_congr.mp (h₂ 0 (by decide))
-  obtain ⟨r, hr, hreg₂⟩ := IsSMulRegular.subsingleton_linearMap_iff.mp hHom
+  by_cases hI : span ({a,b} : Set R) = ⊤
+  · rw [hI]
+    exact ⟨0,Ideal.zero_mem _,fun _ _ _ => Subsingleton.elim _ _⟩
+  have hle := IsLocalRing.le_maximalIdeal hI
+  obtain ⟨r,hr,hreg₂⟩ := Quotient74.afterPair ha hb
+    (hle (Ideal.subset_span (by simp))) (hle (Ideal.subset_span (by simp))) rs hlen hmem hreg
   have e : (R ⧸ span ({a, b} : Set R)) ≃ₗ[R] QuotSMulTop b (QuotSMulTop a R) := by
     have hfirst : (Ideal.ofList [a, b] • (⊤ : Submodule R R)) = span ({a, b} : Set R) := by
       rw [Ideal.smul_eq_mul, Ideal.mul_top, Ideal.ofList_cons, Ideal.ofList_singleton,
@@ -6340,7 +6344,7 @@ theorem regular_on_pair_quotient {R : Type u} [CommRing R] [IsNoetherianRing R] 
       rw [Ideal.ofList_singleton, Submodule.ideal_span_singleton_smul]
     have e' := Submodule.quotOfListConsSMulTopEquivQuotSMulTopInner R a [b]
     rwa [hfirst, hsecond] at e'
-  exact ⟨r, hAnn ▸ hr, (e.isSMulRegular_congr r).mpr hreg₂⟩
+  exact ⟨r, hr, (e.isSMulRegular_congr r).mpr hreg₂⟩
 end K1_13_7_4_2_1
 end
 section
@@ -6463,6 +6467,8 @@ private theorem indexed_cancel {R : Type*} [CommRing R] [IsLocalRing R] {n : ℕ
 theorem proof : K1_13_7_4_2.c1 := by
   classical
   intro n hn q hh f hf i x hx
+  let : UniqueFactorizationMonoid (Local q) :=
+    UniqueFactorizationMonoid.of_isLocalization q.asIdeal.primeCompl (Local q)
   have hheight : (maximalIdeal (Local q)).height = n := by
     apply WithBot.coe_inj.mp
     rw [IsLocalRing.maximalIdeal_height_eq_ringKrullDim,
@@ -8566,7 +8572,7 @@ private theorem cellSlice_ncard (s : σ → Fin 5) (u : Cell b) (t : Grade)
   classical
   rw [← Nat.card_coe_set_eq, Nat.card_congr (cellEquiv s u t ht),
     Nat.card_eq_fintype_card, Fintype.card_pi]
-  simp only [Fintype.card_coe, Finset.card_finsuppAntidiag_nat_eq_multichoose]
+  simp only [Fintype.card_coe, Finset.card_finsuppAntidiag_nat_eq_choose, Nat.multichoose_eq]
 noncomputable def cellForm (s : σ → Fin 5) (u : Cell b) : Form :=
   ∏ j : Fin 5, if (free s u j).card = 0 then 0
     else slotForm j ((free s u j).card - 1) (offset s u j)

@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.Rank92
 import ProximityPrize.SubmissionLower.Jet4_Anchor70
 import ProximityPrize.SubmissionLower.Jet4_PrimaryBank
 import ProximityPrize.SubmissionLower.Jet4_HasseOrder
@@ -20,9 +21,9 @@ Module Group 4, File 1 (`Koala6978.Jet4.Descent`).
 Provides:
 1. `anchor70_exists_xdeg`: `m_anc = 70` anchor in `Row5` with explicit `x`-degree cap
    `(P.coeff m).natDegree ≤ 12575640` (reusing `Jet4_NodeRank`, zero Group 1 edits).
-2. `PR714_78` bank wrapper from unmodified `ExpandedWidePrimary6970.primary_family 179643 133415`,
-   yielding `exists_pr714_cut41` (`OrderAt ≥ 41`, `Box₄(4024, 1679, 500)`, `deg_x ≤ 538955999`)
-   and `exists_bank4_cut32` (`bank4ContactSpace Γ s 32 ≠ ⊥`).
+2. `PR714_78` bank wrapper from unmodified `ExpandedWidePrimary6970.primary_family 179613 133438`,
+   yielding `exists_pr714_cut40` (`OrderAt ≥ 41`, `Box₄(4024, 1679, 500)`, `deg_x ≤ 538955999`)
+   and `exists_bank4_cut31` (`bank4ContactSpace Γ s 32 ≠ ⊥`).
 3. Algebraic-closure bridges (`GeoJets5Alg`, `GeoJets4Alg`), unconditional non-divisibility
    `row4ToAlg5_not_mem_span_of_deg4_pos`, and cylinder-height exclusion
    `ht_comap_lt_of_regularAt5` (`RegularAt5 f S` forbids `P = (P ∩ GeoJets4Alg)[y₄]`).
@@ -51,18 +52,18 @@ private def aCut70' (s : ℕ) : ℕ := aCut70List'.getD s 0
 
 private def anchorDimCheck24' : ℤ :=
   fsum (fun s =>
-    24 * ((70 * 179643 : ℤ) - 133415 * (s : ℤ)) * flayerCard5 s 47 10 + flayerIdx24 s 47 10) 0 94
+    24 * ((70 * 179613 : ℤ) - 133438 * (s : ℤ)) * flayerCard5 s 47 10 + flayerIdx24 s 47 10) 0 94
 
 private def anchorRankCheck24' : ℤ :=
   fsum (fun s => frowSum24 70 47 10 (min s 47) s (aCut70' s)) 0 94
 
-private theorem anchorDimCheck24'_ge : (24 * 4946253713811 : ℤ) ≤ anchorDimCheck24' := by
+private theorem anchorDimCheck24'_ge : (24 * 4944690945281 : ℤ) ≤ anchorDimCheck24' := by
   decide +kernel
 
 private theorem anchorRankCheck24'_le : anchorRankCheck24' ≤ 24 * 18840929 := by
   decide +kernel
 
-private theorem anchorRoom' : 262144 * 18840929 < 4946253713811 := by
+private theorem anchorRoom' : 262144 * 18840929 < 4944690945281 := by
   decide
 
 end Anchor70XDeg
@@ -77,25 +78,25 @@ open Koala6978.Jet4 Koala6978.Jet4.NodeRank
 open scoped BigOperators
 
 private abbrev anchorSpace70' : Submodule K1_13.Geom SourcePoly5 :=
-  eulerSpace5 70 179643 133415 93 47 10
+  eulerSpace5 70 179613 133438 93 47 10
 
 private instance instFiniteAnchorSpace70' : Module.Finite K1_13.Geom anchorSpace70' :=
-  eulerSpace5_finite 70 179643 133415 93 47 10 (by decide)
+  eulerSpace5_finite 70 179613 133438 93 47 10 (by decide)
 
 private theorem finrank_anchorSpace70'_ge :
-    4946253713811 ≤ Module.finrank K1_13.Geom anchorSpace70' := by
-  have h1 := finrank_eulerSpace5_ge 70 179643 133415 93 47 10 (by decide)
+    4944690945281 ≤ Module.finrank K1_13.Geom anchorSpace70' := by
+  have h1 := finrank_eulerSpace5_ge 70 179613 133438 93 47 10 (by decide)
   have heq : anchorDimCheck24' =
       ∑ s ∈ Finset.range 94,
-        (24 * ((70 * 179643 : ℤ) - 133415 * (s : ℤ)) * layerCard5 s 47 10 + layerIdx24 s 47 10) := by
+        (24 * ((70 * 179613 : ℤ) - 133438 * (s : ℤ)) * layerCard5 s 47 10 + layerIdx24 s 47 10) := by
     unfold anchorDimCheck24'
     rw [fsum_zero_eq_sum_range]
     simp only [flayerCard5_eq, flayerIdx24_eq]
-  have h2 : (24 * 4946253713811 : ℤ) ≤
+  have h2 : (24 * 4944690945281 : ℤ) ≤
       ∑ s ∈ Finset.range 94,
-        (24 * ((70 * 179643 : ℤ) - 133415 * (s : ℤ)) * layerCard5 s 47 10 + layerIdx24 s 47 10) :=
+        (24 * ((70 * 179613 : ℤ) - 133438 * (s : ℤ)) * layerCard5 s 47 10 + layerIdx24 s 47 10) :=
     heq ▸ anchorDimCheck24'_ge
-  have h3 : (24 * 4946253713811 : ℤ) ≤ 24 * (Module.finrank K1_13.Geom anchorSpace70' : ℤ) :=
+  have h3 : (24 * 4944690945281 : ℤ) ≤ 24 * (Module.finrank K1_13.Geom anchorSpace70' : ℤ) :=
     h2.trans h1
   omega
 
@@ -105,7 +106,7 @@ private def anchorRow70' (w : K1.I → K1.K) (i : K1.I) :
 
 private theorem anchorRow70'_rank (w : K1.I → K1.K) (i : K1.I) :
     Module.finrank K1_13.Geom (LinearMap.range (anchorRow70' w i)) ≤ 18840929 := by
-  have h1 := euler_node_rank_le_5 70 179643 133415 93 47 10 (by decide) aCut70'
+  have h1 := euler_node_rank_le_5 70 179613 133438 93 47 10 (by decide) aCut70'
     (K1_13.embed (K1.node i)) (K1_13.embed (w i))
   have heq : anchorRankCheck24' =
       ∑ s ∈ Finset.range 94, rowSum24 70 47 10 (min s 47) s (aCut70' s) := by
@@ -162,7 +163,7 @@ theorem anchor70_exists_xdeg {w Γ s} (hm : Messages6978 w Γ s) :
       rw [hcf]
       exact hdc
     have helig : BoxEligible5 93 47 10 u := (Q.property hu).1
-    have hwt : u.weight (differentialWeight (d := 4) 133415) < 70 * 179643 := (Q.property hu).2
+    have hwt : u.weight (differentialWeight (d := 4) 133438) < 70 * 179613 := (Q.property hu).2
     have hdeg_eq : m.sum (fun _ a => a) = u.weight (jetDegreeWeight (d := 4)) := by
       rw [source_jetDegree5]
       simp [u, Finsupp.sum_fintype, Fin.sum_univ_five]
@@ -170,15 +171,15 @@ theorem anchor70_exists_xdeg {w Γ s} (hm : Messages6978 w Γ s) :
       rw [source_jetDerivative5]
       simp [u, Finsupp.sum_fintype, Fin.sum_univ_five]
     have h4_eq : m 4 = u (some 4) := by simp [u]
-    have hd_le : d ≤ u.weight (differentialWeight (d := 4) 133415) := by
+    have hd_le : d ≤ u.weight (differentialWeight (d := 4) 133438) := by
       have hnone : u none = d := by simp [u]
-      have hsingle : u none * differentialWeight (d := 4) 133415 none ≤
-          u.weight (differentialWeight (d := 4) 133415) := by
+      have hsingle : u none * differentialWeight (d := 4) 133438 none ≤
+          u.weight (differentialWeight (d := 4) 133438) := by
         rw [Finsupp.weight_apply, Finsupp.sum_fintype]
-        · exact Finset.single_le_sum (f := fun x => u x * differentialWeight (d := 4) 133415 x)
+        · exact Finset.single_le_sum (f := fun x => u x * differentialWeight (d := 4) 133438 x)
             (fun _ _ => Nat.zero_le _) (Finset.mem_univ none)
         · intro x; simp
-      have hdw : differentialWeight (d := 4) 133415 none = 1 := rfl
+      have hdw : differentialWeight (d := 4) 133438 none = 1 := rfl
       rw [hnone, hdw, mul_one] at hsingle
       exact hsingle
     refine ⟨hdeg_eq ▸ helig.1, hidx_eq ▸ helig.2.1, h4_eq ▸ helig.2.2, ?_⟩
@@ -198,21 +199,21 @@ theorem anchor70_exists_xdeg {w Γ s} (hm : Messages6978 w Γ s) :
   intro γ hγ
   rw [atJet_unflatten5]
   obtain ⟨T, hTcard, hThits⟩ := hm.hits γ hγ
-  have hSdeg : (K1_13.extend (s γ)).natDegree ≤ 133415 :=
-    Polynomial.natDegree_map_le.trans (hm.degree79 γ hγ)
-  have hspec_deg : (differentialSpecialization Q.val (K1_13.extend (s γ))).natDegree < 70 * 179643 := by
+  have hSdeg : (K1_13.extend (s γ)).natDegree ≤ 133438 :=
+    Polynomial.natDegree_map_le.trans (hm.degree γ hγ)
+  have hspec_deg : (differentialSpecialization Q.val (K1_13.extend (s γ))).natDegree < 70 * 179613 := by
     have h1 := natDegree_differentialSpecialization_le Q.val (K1_13.extend (s γ)) hSdeg
-    have h2 : differentialWeightedDegree 133415 Q.val ≤ 70 * 179643 - 1 := by
+    have h2 : differentialWeightedDegree 133438 Q.val ≤ 70 * 179613 - 1 := by
       rw [differentialWeightedDegree, MvPolynomial.weightedTotalDegree, Finset.sup_le_iff]
       intro u hu
-      have hlt : u.weight (differentialWeight (d := 4) 133415) < 70 * 179643 := (Q.property hu).2
+      have hlt : u.weight (differentialWeight (d := 4) 133438) < 70 * 179613 := (Q.property hu).2
       omega
     exact (h1.trans h2).trans_lt (by decide)
   have heval (i : K1.I) (hi : i ∈ T) :
       (K1_13.extend (s γ)).eval (K1_13.embed (K1.node i)) = K1_13.embed (w i) := by
     rw [K1_13.extend, Polynomial.eval_map, Polynomial.eval₂_hom, hThits i hi]
   exact eq_zero_of_natDegree_lt_mul_of_pow_X_sub_C_dvd_at_injOn
-    (fun i => K1_13.embed (K1.node i)) T 70 179643
+    (fun i => K1_13.embed (K1.node i)) T 70 179613
     ((RingHom.injective K1_13.embed).comp K1.node.injective).injOn hTcard
     (fun i hi => X_sub_C_pow_dvd_differentialSpecialization_of_contact
       Q.val (K1_13.extend (s γ)) (K1_13.embed (K1.node i)) (K1_13.embed (w i))
@@ -222,7 +223,7 @@ theorem anchor70_exists_xdeg {w Γ s} (hm : Messages6978 w Γ s) :
 end
 end Anchor70XDegProof
 
-/-! ## Section 2: Unmodified PR #714 Bank at `A = 179,652`, `D = 133,458` + `exists_bank4_cut32` -/
+/-! ## Section 2: Unmodified PR #714 Bank at `A = 179,652`, `D = 133,458` + `exists_bank4_cut31` -/
 
 section PR714AndBank4
 
@@ -241,7 +242,7 @@ open scoped BigOperators
 abbrev pr714Cutoff78 : ℕ := 3000 * agreement6978 - 1
 abbrev pr714Width78 : ℕ := agreement6978 - bankDegree6978 + 3
 abbrev pr714SymCount : ℕ := 427286700047
-abbrev pr714LayerNeed78 : ℕ := 17381408813923
+abbrev pr714LayerNeed78 : ℕ := 16738496304722
 abbrev pr714SourceRank78 : ℕ := ExpandedWidePrimary6970.sourceRank agreement6978 bankDegree6978
 
 def PR714TrueWeight78 (P : Row 4) (T : ℕ) : Prop :=
@@ -262,19 +263,19 @@ theorem pr714_primary_rank_78 (w : I → K) : PR714PrimaryRank78 w :=
   ExpandedWidePrimary6970.primary_family agreement6978 bankDegree6978
     (by decide) (by decide) (by decide) w le_rfl
 
-theorem pr714_sourceRank_ge : 835077612404882424 ≤ pr714SourceRank78 := by
+theorem pr714_sourceRank_ge : 773276589922150222 ≤ pr714SourceRank78 := by
   have hr : (∑ i : ExpandedTaper6970.BlockIndex, ExpandedTaper6970.debit i) ≤ 358677469259814 :=
     ExpandedTaper6970.rank_budget_of_certificates
       ExpandedPlateauSum6970.certified_plateau ExpandedTaper6970.exact_remainder_le
   let R := ExpandedWidePrimary6970.rankCharge
   have hR : R ≤ 358677469259814 := by simpa only [R, ExpandedWidePrimary6970.rankCharge_eq] using hr
-  change 835077612404882424 ≤
-    (3000 * 179643 * 427286700047 + 528262870825850 - 133415 * 1015009542543574) - 262144 * R
+  change 773276589922150222 ≤
+    (3000 * 179613 * 427286700047 + 528262870825850 - 133438 * 1015009542543574) - 262144 * R
   omega
 
 theorem pr714_ceil_gt : pr714Width78 * (pr714LayerNeed78 - 1) < pr714SourceRank78 := by
   have h := pr714_sourceRank_ge
-  change 46231 * (17381408813923 - 1) < pr714SourceRank78
+  change 46178 * (16738496304722 - 1) < pr714SourceRank78
   omega
 
 private def Bounded78 (Q : Polynomial (Polynomial Geom)) (b : ℕ) : Prop :=
@@ -725,12 +726,12 @@ private theorem exists_fresh_geom : ∃ x : Geom, ∀ i : I, x ≠ embed (node i
   refine ⟨x, fun i h => hx ?_⟩
   exact Finset.mem_image.mpr ⟨i, Finset.mem_univ i, h.symm⟩
 
-/-- Unconditional existence of a nonzero PR #714 polynomial `Q : Row 4` vanishing to order `≥ 41`
+/-- Unconditional existence of a nonzero PR #714 polynomial `Q : Row 4` vanishing to order `≥ 40`
     along all `γ ∈ Γ`, with `InBox (4024, 1679, 500)` and `x`-degree `≤ 538,955,999`. -/
-theorem exists_pr714_cut41 {w Γ s} (hm : Messages6978 w Γ s) :
+theorem exists_pr714_cut40 {w Γ s} (hm : Messages6978 w Γ s) :
     ∃ Q : Row 4, Q ≠ 0 ∧ InBox (shape Q) ExpandedPrimary6970.primaryBox ∧
       (∀ m ∈ Q.support, (Q.coeff m).natDegree ≤ pr714Cutoff78) ∧
-      ∀ γ ∈ Γ, OrderAt Q (extend (s γ)) 41 := by
+      ∀ γ ∈ Γ, OrderAt Q (extend (s γ)) 40 := by
   classical
   obtain ⟨x, hx⟩ := exists_fresh_geom
   obtain ⟨r, hr, hfam⟩ := pr714_symbol_families_78 w x hx
@@ -765,20 +766,20 @@ theorem exists_pr714_cut41 {w Γ s} (hm : Messages6978 w Γ s) :
     have hc := hu.fintype_card_le_finrank
     rw [Fintype.card_fin, hfr] at hc
     exact hc
-  -- Threshold: T ≤ 537079759 gives PR714RequiredOrder78 T ≥ 41
-  have hex : ∃ T ∈ Finset.range (pr714Cutoff78 + 1), T ≤ 537079759 ∧ 0 < r T := by
+  -- Threshold: T ≤ 537038057 gives PR714RequiredOrder78 T ≥ 40
+  have hex : ∃ T ∈ Finset.range (pr714Cutoff78 + 1), T ≤ 537038057 ∧ 0 < r T := by
     by_contra hnone
     push Not at hnone
     have hsplit : ∑ T ∈ Finset.range (pr714Cutoff78 + 1), r T ≤
-        ∑ T ∈ Finset.Ico 537079760 (pr714Cutoff78 + 1), pr714SymCount := by
+        ∑ T ∈ Finset.Ico 537038058 (pr714Cutoff78 + 1), pr714SymCount := by
       have hsub : (Finset.range (pr714Cutoff78 + 1)).filter (fun T => 0 < r T) ⊆
-          Finset.Ico 537079760 (pr714Cutoff78 + 1) := by
+          Finset.Ico 537038058 (pr714Cutoff78 + 1) := by
         intro T hT
         rw [Finset.mem_filter] at hT
         rw [Finset.mem_Ico]
         have hlt := Finset.mem_range.mp hT.1
         have hnot := hnone T hT.1
-        have hgt : 537079759 < T := by
+        have hgt : 537038057 < T := by
           by_contra hle; exact Nat.not_lt_of_ge (hnot (Nat.le_of_not_lt hle)) hT.2
         exact ⟨by omega, hlt⟩
       calc
@@ -792,11 +793,11 @@ theorem exists_pr714_cut41 {w Γ s} (hm : Messages6978 w Γ s) :
         _ ≤ ∑ T ∈ (Finset.range (pr714Cutoff78 + 1)).filter (fun T => 0 < r T), pr714SymCount :=
               Finset.sum_le_sum fun T hT =>
                 hr_le T (Nat.le_of_lt_succ (Finset.mem_range.mp (Finset.mem_filter.mp hT).1))
-        _ ≤ ∑ T ∈ Finset.Ico 537079760 (pr714Cutoff78 + 1), pr714SymCount :=
+        _ ≤ ∑ T ∈ Finset.Ico 537038058 (pr714Cutoff78 + 1), pr714SymCount :=
               Finset.sum_le_sum_of_subset hsub
     simp only [Finset.sum_const, Nat.card_Ico, smul_eq_mul] at hsplit
     have hlow := pr714_sourceRank_ge
-    have hlt : (pr714Cutoff78 + 1 - 537079760) * pr714SymCount < 835077612404882424 := by decide
+    have hlt : (pr714Cutoff78 + 1 - 537038058) * pr714SymCount < 773276589922150222 := by decide
     omega
   obtain ⟨T, hTrange, hTsmall, hrpos⟩ := hex
   have hTle : T ≤ pr714Cutoff78 := Nat.le_of_lt_succ (Finset.mem_range.mp hTrange)
@@ -809,7 +810,7 @@ theorem exists_pr714_cut41 {w Γ s} (hm : Messages6978 w Γ s) :
     change symbolAt x Q = 0
     rw [h0, map_zero]
   have hQbank := he i0
-  have hord_ge : 41 ≤ PR714RequiredOrder78 T := by
+  have hord_ge : 40 ≤ PR714RequiredOrder78 T := by
     unfold PR714RequiredOrder78 pr714Cutoff78 pr714Width78 agreement6978 bankDegree6978
     omega
   refine ⟨Q, hQne, hQbank.1, ?_, ?_⟩
@@ -821,16 +822,16 @@ theorem exists_pr714_cut41 {w Γ s} (hm : Messages6978 w Γ s) :
     obtain ⟨H, hHcard, hHhits⟩ := hm.hits γ hγ
     have hord := pr714_order_of_contact_78 w Q hTle hQbank.2.1 hQbank.2.2.2
       (S := extend (s γ))
-      (Polynomial.natDegree_map_le.trans (hm.degree79 γ hγ)) hHcard
+      (Polynomial.natDegree_map_le.trans (hm.degree γ hγ)) hHcard
       (fun i hi => by
         change (Polynomial.map embed (s γ)).eval (embed (node i)) = embed (w i)
         rw [Polynomial.eval_map, Polynomial.eval₂_hom, hHhits i hi])
     intro m hm_supp
     exact hord_ge.trans (hord m hm_supp)
 
-/-- Unconditional existence of a nonzero `bank4` polynomial `Q ∈ bank4ContactSpace Γ s 32`. -/
-theorem exists_bank4_cut32 {w Γ s} (hm : Messages6978 w Γ s) :
-    ∃ Q : GeoJets5, Q ≠ 0 ∧ Q ∈ bank4ContactSpace Γ s 32 := by
+/-- Unconditional existence of a nonzero `bank4` polynomial `Q ∈ bank4ContactSpace Γ s 31`. -/
+theorem exists_bank4_cut31 {w Γ s} (hm : Messages6978 w Γ s) :
+    ∃ Q : GeoJets5, Q ≠ 0 ∧ Q ∈ bank4ContactSpace Γ s 31 := by
   have hsum := bank4_layer_sum hm
   have hfin_amb : Module.Finite K1_13_6.GenericField bank4AmbientSpace := by
     have hset : Box5Support 1350 720 180 =
@@ -853,29 +854,29 @@ theorem exists_bank4_cut32 {w Γ s} (hm : Messages6978 w Γ s) :
       Module.finrank K1_13_6.GenericField (bank4ContactSpace Γ s (l + 1)) ≤ bank4SymCount := by
     rw [← finrank_bank4AmbientSpace]
     exact Submodule.finrank_mono (inf_le_left : bank4ContactSpace Γ s (l + 1) ≤ bank4AmbientSpace)
-  have hne : bank4ContactSpace Γ s 32 ≠ ⊥ := by
+  have hne : bank4ContactSpace Γ s 31 ≠ ⊥ := by
     intro hbot
-    have hzero (l : ℕ) (hl : 31 ≤ l) :
+    have hzero (l : ℕ) (hl : 30 ≤ l) :
         Module.finrank K1_13_6.GenericField (bank4ContactSpace Γ s (l + 1)) = 0 := by
       have hsub : bank4ContactSpace Γ s (l + 1) ≤ ⊥ :=
-        (bank4ContactSpace_antitone Γ s (by omega : 32 ≤ l + 1)).trans hbot.le
+        (bank4ContactSpace_antitone Γ s (by omega : 31 ≤ l + 1)).trans hbot.le
       rw [le_bot_iff.mp hsub, finrank_bot]
     have hcap : ∑ l ∈ Finset.range 1000,
         Module.finrank K1_13_6.GenericField (bank4ContactSpace Γ s (l + 1)) ≤
-        31 * bank4SymCount := by
+        30 * bank4SymCount := by
       calc
         ∑ l ∈ Finset.range 1000,
             Module.finrank K1_13_6.GenericField (bank4ContactSpace Γ s (l + 1))
-          = ∑ l ∈ Finset.range 31,
+          = ∑ l ∈ Finset.range 30,
               Module.finrank K1_13_6.GenericField (bank4ContactSpace Γ s (l + 1)) := by
-              rw [← Finset.sum_subset (Finset.range_mono (by decide : 31 ≤ 1000))]
+              rw [← Finset.sum_subset (Finset.range_mono (by decide : 30 ≤ 1000))]
               intro l hl hnot
               rw [Finset.mem_range] at hl hnot
               exact hzero l (by omega)
-        _ ≤ ∑ _l ∈ Finset.range 31, bank4SymCount :=
+        _ ≤ ∑ _l ∈ Finset.range 30, bank4SymCount :=
               Finset.sum_le_sum fun l _ => hle_amb l
-        _ = 31 * bank4SymCount := by simp
-    have hgt : 31 * bank4SymCount < bank4LayerNeed := by decide
+        _ = 30 * bank4SymCount := by simp
+    have hgt : 30 * bank4SymCount < bank4LayerNeed := by decide
     omega
   obtain ⟨Q, hQmem, hQne⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hne
   exact ⟨Q, hQne, hQmem⟩

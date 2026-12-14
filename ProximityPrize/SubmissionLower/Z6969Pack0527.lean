@@ -1,5 +1,5 @@
-import ArkLib.ToMathlib.RingTheory.MvPolynomial.Bidegree
-import Mathlib.Tactic
+import ProximityPrize.SubmissionLower.Bidegree68
+import ProximityPrize.Benchmark.TargetLower
 
 set_option Elab.async false
 
@@ -47,26 +47,26 @@ private theorem lift_monomial (k y x z:ℕ) (hy:y≤a*k) (hz:x+z≤b*k) :
     exact ⟨1,by simp,by simp [zero]⟩
   | succ k ih =>
     rw [Nat.mul_succ] at hy hz
-    let Y:=min y a
-    let X₀:=min x b
-    let Z:=min z (b-X₀)
-    have yp : y-Y≤a*k := by dsimp [Y];omega
-    have rest : (x-X₀)+(z-Z)≤b*k := by dsimp [X₀,Z] at *;omega
-    obtain ⟨Q,bound,eq⟩:=ih (y-Y) (x-X₀) (z-Z) yp rest
-    have fits : triple Y X₀ Z ∈ bidegreeExponents (Fin 2) a b := by
+    let ordY:=min y a
+    let ordX0:=min x b
+    let ordZ:=min z (b-ordX0)
+    have yp : y-ordY≤a*k := by dsimp [ordY];omega
+    have rest : (x-ordX0)+(z-ordZ)≤b*k := by dsimp [ordX0,ordZ] at *;omega
+    obtain ⟨Q,bound,eq⟩:=ih (y-ordY) (x-ordX0) (z-ordZ) yp rest
+    have fits : triple ordY ordX0 ordZ ∈ bidegreeExponents (Fin 2) a b := by
       rw [mem_bidegreeExponents,degree_pair]
       simp only [Finsupp.some_apply,triple_none,triple_zero,triple_one]
-      dsimp [Y,Z,X₀];omega
+      dsimp [ordY,ordZ,ordX0];omega
     let slot : bidegreeExponents (Fin 2) a b := ⟨_,fits⟩
-    have add : triple Y X₀ Z+triple (y-Y) (x-X₀) (z-Z)=triple y x z := by
+    have add : triple ordY ordX0 ordZ+triple (y-ordY) (x-ordX0) (z-ordZ)=triple y x z := by
       ext i
       cases i with
-      | none => simp only [Finsupp.add_apply,triple_none];dsimp [Y];omega
+      | none => simp only [Finsupp.add_apply,triple_none];dsimp [ordY];omega
       | some i =>
         fin_cases i
-        · simp only [Finsupp.add_apply,Fin.zero_eta,triple_zero];dsimp [X₀];omega
-        · simp only [Finsupp.add_apply,Fin.mk_one,triple_one];dsimp [Z];omega
-    refine ⟨X slot*Q,(totalDegree_mul _ _).trans ?_,?_⟩
+        · simp only [Finsupp.add_apply,Fin.zero_eta,triple_zero];dsimp [ordX0];omega
+        · simp only [Finsupp.add_apply,Fin.mk_one,triple_one];dsimp [ordZ];omega
+    refine ⟨MvPolynomial.X slot*Q,(totalDegree_mul _ _).trans ?_,?_⟩
     · rw [totalDegree_X];omega
     · rw [map_mul,bidegreeMap_X,eq,monomial_mul_monomial,one_mul]
       exact congrArg (fun m=>monomial m (1:F)) add

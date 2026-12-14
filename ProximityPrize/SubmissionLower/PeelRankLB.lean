@@ -1,3 +1,4 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.SymbolicEulerRank
 import ProximityPrize.SubmissionLower.PascalRankLB
 import ProximityPrize.SubmissionLower.PeelCore

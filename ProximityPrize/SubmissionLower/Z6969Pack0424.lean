@@ -1,3 +1,4 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.Z6969Pack0422
 import ProximityPrize.SubmissionLower.R6966ProofFarChart
 import ProximityPrize.SubmissionLower.R6960RetainedSurfaceClass
@@ -30,8 +31,8 @@ open scoped Polynomial
 set_option maxRecDepth 15000
 set_option maxHeartbeats 2500000
 
-abbrev agreement : ℕ := 179643
-abbrev wordDegree : ℕ := 133824
+abbrev agreement : ℕ := 179613
+abbrev wordDegree : ℕ := 133870
 abbrev rate := MarkedEvaluation.rate
 
 private theorem node_coefficient_6971 (P : Ordinate) (i : I) (j : ℕ) :
@@ -56,7 +57,7 @@ private theorem root_at_node_6971 {P : Ordinate} {z : L} {S : (Polynomial K)}
   rw [commute,coe_evalRingHom,value] at eq
   exact eq.trans (h.trans eval_zero)
 
-private theorem pure_node_price_6971 {w s T} (W : Word 179643 133824 w s T)
+private theorem pure_node_price_6971 {w s T} (W : Word 179613 133870 w s T)
     (z : K → L) (inj : Set.InjOn z (T:Set K)) (P : Ordinate) (irr : Irreducible P)
     (pos : 0<P.natDegree) (pure : RetainedCompression.PureNodes w P)
     (marks : ∀ γ∈T, MarkedFiber P (z γ) (liftPoly (s γ))) :
@@ -457,7 +458,7 @@ theorem descend_6969 (f : Curve (Polynomial L)) (ir : Irreducible f) (lo : 3≤f
     simpa only [frame,Bool.false_eq_true,ite_false,one_pow,one_mul,map_one] using h (false,false)
   have infinity_high : IsIntegral (Infinity Scalar) (Xval^(a*p)*(u (true,false)^p-c)) := by
     apply integral_of_inclusion (true,false)
-      (ValuationSubring.algebraMap_injective _ ChartField) infinity_inclusion
+      (fun _ _ h => Subtype.ext h) infinity_inclusion
     simpa only [frame,ite_true,Bool.false_eq_true,ite_false,one_pow,mul_one,map_pow] using h (true,false)
   have inv_coord : IsIntegral (Infinity Scalar) (Xval⁻¹) := by
     let t := MonicChart.inftyRingEval Scalar (Polynomial.X (R:=Scalar))

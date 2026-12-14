@@ -1,5 +1,5 @@
+import ProximityPrize.SubmissionLower.FieldLength68
 import ProximityPrize.SubmissionLower.HigherDetect
-import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
 
 set_option autoImplicit false
 set_option Elab.async false

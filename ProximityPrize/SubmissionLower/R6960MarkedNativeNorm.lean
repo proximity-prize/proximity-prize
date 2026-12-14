@@ -1,3 +1,4 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.R6960MarkedWordResidues
 import ProximityPrize.SubmissionLower.R6960MarkedScalarPlace
 import ProximityPrize.SubmissionLower.R6960ChartGlobalTests

@@ -1,4 +1,4 @@
-import Mathlib.Algebra.Ring.Equiv
+import ProximityPrize.Benchmark.TargetLower
 set_option Elab.async false
 
 /-! On Lean 4.36 Mathlib the generic search for `AddMonoidHomClass` / `MonoidHomClass` on ring

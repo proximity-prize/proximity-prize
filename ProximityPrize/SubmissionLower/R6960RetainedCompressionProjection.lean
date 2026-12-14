@@ -1,18 +1,8 @@
-import Mathlib.Algebra.Polynomial.Div
-import Mathlib.Tactic
-import Mathlib.Algebra.Polynomial.Taylor
-import ArkLib.ToMathlib.RingTheory.MvPolynomial.AffineHilbertComap
-import ArkLib.ToMathlib.RingTheory.MvPolynomial.MonomialMap
-import Mathlib.RingTheory.Derivation.Basic
-import Mathlib.RingTheory.Polynomial.DegreeLT
-import ArkLib.Data.Polynomial.ResultantDegree
-import ArkLib.Data.MvPolynomial.WeightAtMost
-import Mathlib.LinearAlgebra.Matrix.Rank
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.R6960QuadraticProjection
 import ProximityPrize.SubmissionLower.R6960TerminalDegrees
 import ProximityPrize.SubmissionLower.R6960MarkedRoot
 import ProximityPrize.SubmissionLower.R6960ThirdPole
-import Mathlib.RingTheory.Localization.Integer
 
 set_option Elab.async false
 

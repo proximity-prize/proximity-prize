@@ -1,7 +1,4 @@
-import Mathlib.Algebra.MvPolynomial.PDeriv
-import Mathlib.RingTheory.Localization.AtPrime.Basic
-import Mathlib.Algebra.CharP.Basic
-import Mathlib.Tactic.Ring
+import ProximityPrize.Benchmark.TargetLower
 
 set_option autoImplicit false
 set_option Elab.async false
@@ -24,7 +21,7 @@ def dir (a : Fin n → K) (f : R) : R :=
   ∑ i : Fin n, a i • pderiv i f
 
 def shift : R →ₐ[K] MvPolynomial (Fin n) R :=
-  MvPolynomial.aeval fun i => C (X i) + X i
+  MvPolynomial.aeval fun i => C (MvPolynomial.X i) + MvPolynomial.X i
 
 def H (α : Fin n →₀ ℕ) (f : R) : R := (shift f).coeff α
 
@@ -82,7 +79,7 @@ theorem dir_pderiv (a : Fin n → K) (i : Fin n) :
 
 theorem shift_pderiv (i : Fin n) (g : R) :
     shift (pderiv i g) = pderiv i (shift g) := by
-  have hx (j : Fin n) : shift (pderiv i (X j : R)) = pderiv i (shift (X j : R)) := by
+  have hx (j : Fin n) : shift (pderiv i (MvPolynomial.X j : R)) = pderiv i (shift (MvPolynomial.X j : R)) := by
     by_cases h : j = i
     · subst j; simp [shift]
     · rw [pderiv_X_of_ne h, map_zero]

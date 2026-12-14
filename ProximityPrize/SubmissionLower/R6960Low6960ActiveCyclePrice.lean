@@ -1,6 +1,6 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.Low48BentCycle
 import ProximityPrize.SubmissionLower.Low48BentCyclePrice
-import Mathlib.Algebra.MvPolynomial.Coeff
 
 set_option Elab.async false
 

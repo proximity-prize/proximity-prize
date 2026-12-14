@@ -1,3 +1,4 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.R6960HelperPrefix
 import ProximityPrize.SubmissionLower.R6960PrefixReceipt
 import ProximityPrize.SubmissionLower.Band78_ShaveS2Weighted
@@ -10,7 +11,7 @@ set_option maxHeartbeats 1000000
 /-!
 # Universal Pencil Annihilator and Axis-Degree Closure (`Band78_Pencil`)
 
-Shared across all near-band windows `[2314, 2448]` at `A = 179643`.
+Shared across all near-band windows `[2368, 2511]` at `A = 179613`.
 Given an `FX`-submodule `V : Submodule FX Jet` with unique common prime `G` and any nonzero
 `Q : Jet` avoiding `G`, builds a `Prepared` object on `W := V ⊔ Submodule.span FX {Q}` with
 `out.exception = 1`, `RowCaps` bounded by `maxShape sV sQ`, contact transfer, and

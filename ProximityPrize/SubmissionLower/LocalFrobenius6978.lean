@@ -1,3 +1,4 @@
+import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.PortFoundation
 set_option Elab.async false
 set_option autoImplicit true
@@ -57,7 +58,7 @@ theorem invariant_multiple (W : (Polynomial K)) (hu : ∀ i, W.eval (node i) ≠
   have hdiv (j : Fin 6) : f j ∣ L :=
     dvd_normalize_iff.mpr (Finset.dvd_lcm (Finset.mem_univ j))
   have hnode (i : I) : L.eval (node i) ≠ 0 := by
-    apply eval_unit_of_dvd (normalize_dvd_iff.mpr (Finset.lcm_dvd_prod Finset.univ f))
+    apply eval_unit_of_dvd (normalize_dvd_iff.mpr (show Finset.univ.lcm f ∣ ∏ j, f j from Finset.lcm_dvd (fun j hj => Finset.dvd_prod_of_mem f hj)))
     rw [eval_prod]
     exact Finset.prod_ne_zero_iff.mpr (fun j _ => conjugate_nodes hu j.val i)
   have hne : L ≠ 0 := fun h => hnode 0 (by rw [h, eval_zero])

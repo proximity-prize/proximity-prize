@@ -1,8 +1,4 @@
 import ProximityPrize.SubmissionLower.Jet4_HasseOrder
-import ArkLib.ToMathlib.RingTheory.MvPolynomial.AffineHilbertPurity
-import Mathlib.RingTheory.Length
-import Mathlib.RingTheory.Ideal.AssociatedPrime.Basic
-import Mathlib.RingTheory.Nakayama
 
 set_option autoImplicit false
 set_option Elab.async false
