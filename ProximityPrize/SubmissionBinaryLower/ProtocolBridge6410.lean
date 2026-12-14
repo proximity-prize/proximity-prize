@@ -2,9 +2,9 @@ import ProximityPrize.SubmissionBinaryLower.B6401ListAndMCA
 import ProximityPrize.SubmissionBinaryLower.Radius6410
 set_option Elab.async false
 
-/-! The final protocol bridge at the 64.37-bit radius `79,002,858 / 2^28`,
+/-! The final protocol bridge at the 64.42-bit radius `79,054,142 / 2^28`,
 following PR 694's scalar projection argument. The two hypotheses are the
-line exact-agreement bound and the scalar-list bound at `A = 1,479,863`. -/
+line exact-agreement bound and the scalar-list bound at `A = 1,479,542`. -/
 namespace ProximityPrize.SubmissionBinaryLower.B6410Protocol
 open Polynomial MvPolynomial PolynomialDifferential ReedSolomon CoreDefinitions ProximityGap ToyProblem
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
@@ -191,10 +191,10 @@ theorem lambda_squaredCode_le_of_scalarList {L : ℕ} (hScalar : ScalarListBound
           rw [div_le_iff₀ (by norm_num)] at hdist
           rw [show ((2097152 : ℕ) : ℝ) = (N : ℝ) by norm_num [N], mul_comm] at hdist
           exact hdist
-        have hd_nat : hammingDist received c ≤ 617289 := by
-          have : (N : ℝ) * ((radNum : ℝ) / (radDen : ℝ)) < 617290 := by
+        have hd_nat : hammingDist received c ≤ 617610 := by
+          have : (N : ℝ) * ((radNum : ℝ) / (radDen : ℝ)) < 617611 := by
             norm_num [N, radNum, radDen]
-          have : hammingDist received c < 617290 := by exact_mod_cast (lt_of_le_of_lt hd_le this)
+          have : hammingDist received c < 617611 := by exact_mod_cast (lt_of_le_of_lt hd_le this)
           omega
         have hcard_ag : (Finset.univ.filter fun i : Idx => c i = received i).card =
             2097152 - hammingDist received c := by
@@ -222,7 +222,7 @@ theorem protocolClaim6410_of_lineAndList {mcaCap listCap : ℕ}
     (hbudget : mcaCap + listCap ≤ 2 ^ 64)
     (hLine : LineExactAgreementBound BinaryIRSProfile.domain (wY + 1) A (mcaCap : ℝ))
     (hList : ScalarListBound listCap) :
-    ProtocolClaim 6438 radNum radDen where
+    ProtocolClaim 6442 radNum radDen where
   admissible := B6410Radius.admissible
   reduction := by
     have hLsmall : (listCap + 1) * listCap < Fintype.card Fld := by

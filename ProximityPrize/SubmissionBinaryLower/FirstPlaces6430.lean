@@ -1,3 +1,5 @@
+import ProximityPrize.SubmissionBinaryLower.FirstOrder41
+import ProximityPrize.SubmissionBinaryLower.FirstScalar41
 import ProximityPrize.SubmissionBinaryLower.FirstScalarTen6434
 import ProximityPrize.SubmissionBinaryLower.FirstScalar6430
 import ProximityPrize.SubmissionBinaryLower.FirstShallow6430
@@ -51,16 +53,16 @@ theorem first_places6430 {D : KerD45Data} {s : KerD45Syzygy D}
     (Cn : A.discriminant ≠ 0) (cap : ∀ i, D.k i ≤ 3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0) (x : L) :
-    -3 * ord x (ext (nativeShiftedQuotient s q r))+2*ord x (ext A.layer.next)+
-      2 * (ord x (ext (planeMap (D.gj 2)))%2) ≤
-      3 * ord x (ext (nativeDeterminantValue p q r)) +
-        6 * ord x (ext A.discriminant) + 16 * squarePolarAllowance D x -
-        12 * alphaThreeCredit D x + 2 * ord x (ext (planeMap (D.gj 2))) ∧
     -4 * ord x (ext (nativeShiftedQuotient s q r))+ord x (ext A.layer.next)+
       ord x (ext (planeMap (D.gj 2)))%2 ≤
       4 * ord x (ext (nativeDeterminantValue p q r)) + 2 * ord x (ext A.P) +
         4 * ord x (ext A.discriminant) + 17 * squarePolarAllowance D x -
-        16 * alphaThreeCredit D x + ord x (ext (planeMap (D.gj 2))) := by
+        16 * alphaThreeCredit D x + ord x (ext (planeMap (D.gj 2))) ∧
+    -5 * ord x (ext (nativeShiftedQuotient s q r))+2*ord x (ext A.layer.next)+(
+      ord x (ext (planeMap (D.gj 2)))%2) ≤
+      5 * ord x (ext (nativeDeterminantValue p q r)) + 2 * ord x (ext A.P) +
+        6 * ord x (ext A.discriminant) + 22 * squarePolarAllowance D x -
+        20 * alphaThreeCredit D x + ord x (ext (planeMap (D.gj 2))) := by
   let a := ext (planeMap (D.gj 2))
   let b := ext (planeMap (D.gj 1))
   let M := ext (planeMap Ndom)
@@ -136,9 +138,9 @@ theorem first_places6430 {D : KerD45Data} {s : KerD45Syzygy D}
   let shiftedV (y : K) := ext (planeValue s + planeMap (C y))
   let shiftedP (y : K) := ext (planeMap (p + q * C y))
   let shiftedR (y : K) := ext (planeMap (r + q * (C y) ^ 2))
-  change -3 * ord x u + 2 * ord x f₁ + 2 * (ord x a%2) ≤
-        3 * ord x k + 6 * ord x C₀ + 16 * i₀ - 12 * c₀ + 2 * ord x a ∧
-        -4 * ord x u + ord x f₁ + ord x a%2 ≤ 4 * ord x k + 2 * ord x P + 4 * ord x C₀ + 17 * i₀ - 16 * c₀ + ord x a
+  change -4 * ord x u + ord x f₁ + ord x a%2 ≤
+        4 * ord x k + 2 * ord x P + 4 * ord x C₀ + 17 * i₀ - 16 * c₀ + ord x a ∧
+        -5 * ord x u + 2 * ord x f₁ + (ord x a%2) ≤ 5 * ord x k + 2 * ord x P + 6 * ord x C₀ + 22 * i₀ - 20 * c₀ + ord x a
   have row (e m : ℤ) (y : K) (me : ord x M = e) (sh : i₀ ≤ e) (site : i₀ = 0 ∨ i₀ = 1)
       (bH : -i₀ ≤ ord x b - e)
       (m0 : 0 ≤ m) (mC : m ≤ 2 * ord x Q₀) (kC : 2 * ((m + 1) / 2) - 2 * i₀ + 4 * c₀ ≤ ord x k)
@@ -147,9 +149,9 @@ theorem first_places6430 {D : KerD45Data} {s : KerD45Syzygy D}
         (shiftedP y = 0 ∨ (m + 1) / 2 + (e - i₀) ≤ ord x (shiftedP y)))
       (ad : rationalDerivative (a * shiftedV y) = 0 ∨ 0 ≤ ord x (rationalDerivative (a * shiftedV y)))
       (bd : rationalDerivative (b * shiftedV y) = 0 ∨ 2 * (e - i₀) ≤ ord x (rationalDerivative (b * shiftedV y))) :
-      -3 * ord x u + 2 * ord x f₁ + 2 * (ord x a%2) ≤
-        3 * ord x k + 6 * ord x C₀ + 16 * i₀ - 12 * c₀ + 2 * ord x a ∧
-        -4 * ord x u + ord x f₁ + ord x a%2 ≤ 4 * ord x k + 2 * ord x P + 4 * ord x C₀ + 17 * i₀ - 16 * c₀ + ord x a := by
+      -4 * ord x u + ord x f₁ + ord x a%2 ≤
+        4 * ord x k + 2 * ord x P + 4 * ord x C₀ + 17 * i₀ - 16 * c₀ + ord x a ∧
+        -5 * ord x u + 2 * ord x f₁ + (ord x a%2) ≤ 5 * ord x k + 2 * ord x P + 6 * ord x C₀ + 22 * i₀ - 20 * c₀ + ord x a := by
     let h := ord x b - e
     have ha : ord x a + h = 2 * ord x f₁ + ord x Y₀ := by
       unfold h; rw [me] at abOrd; linarith only [abOrd]
@@ -181,19 +183,20 @@ theorem first_places6430 {D : KerD45Data} {s : KerD45Syzygy D}
     have hC : 2 * ((m + 1) / 2) - 2 * i₀ ≤ ord x k - 4 * c₀ := by linarith only [kC]
     rw [θ] at mC uC
     have shal := first_shallow A p0 bn qn r p2 q2 r2 Rn Tn norm cap x
-    have H := first_disc6438 i₀ (ord x f₁) (ord x g) (ord x a) h (ord x Y₀) m
-      (ord x k - 4 * c₀) (ord x P) (ord x Q) (ord x C₀) (-ord x u) (ord x r₀)
-      site ⟨fo, g0, a0, bH, ha, Ylo, Yhi⟩ ⟨m0, mC, hC, uC⟩ ⟨pc, yp, yq, cp, cq⟩ oddMin payoff shal.1 shal.2
     have H₂ := first_four6436 i₀ (ord x f₁) (ord x g) (ord x a) h (ord x Y₀) m
       (ord x k - 4 * c₀) (ord x P) (ord x Q) (ord x C₀) (-ord x u) (ord x r₀)
       site ⟨fo, g0, a0, bH, ha, Ylo, Yhi⟩ ⟨m0, mC, hC, uC⟩ ⟨pc, yp, yq, cp, cq⟩ oddMin payoff shal.1 shal.2
+    have limit := A.first_min41 x fN gN mN YN pn Qn
+    have H₅ := first_six6441 i₀ (ord x f₁) (ord x g) (ord x a) h (ord x Y₀) m
+      (ord x k - 4 * c₀) (ord x P) (ord x Q) (ord x C₀) (-ord x u) (ord x r₀)
+      site ⟨fo, g0, a0, bH, ha, Ylo, Yhi⟩ ⟨m0, mC, hC, uC⟩ ⟨pc, yp, yq, cp, cq⟩ limit payoff shal.1 shal.2
     constructor
-    · linarith only [H]
     · linarith only [H₂]
+    · linarith only [H₅]
   have off (e : ℤ) (me : ord x M = e) (low : i₀ = e) (site : e = 0 ∨ e = 1) (credit : c₀ = 0) :
-      -3 * ord x u + 2 * ord x f₁ + 2 * (ord x a%2) ≤
-        3 * ord x k + 6 * ord x C₀ + 16 * i₀ - 12 * c₀ + 2 * ord x a ∧
-        -4 * ord x u + ord x f₁ + ord x a%2 ≤ 4 * ord x k + 2 * ord x P + 4 * ord x C₀ + 17 * i₀ - 16 * c₀ + ord x a := by
+      -4 * ord x u + ord x f₁ + ord x a%2 ≤
+        4 * ord x k + 2 * ord x P + 4 * ord x C₀ + 17 * i₀ - 16 * c₀ + ord x a ∧
+        -5 * ord x u + 2 * ord x f₁ + (ord x a%2) ≤ 5 * ord x k + 2 * ord x P + 6 * ord x C₀ + 22 * i₀ - 20 * c₀ + ord x a := by
     have Pv : 0 ≤ ord x (P₀ ^ 2 * v) := polynomial_product_regular s 2 0 p p2 x
     have Qv : 0 ≤ ord x (Q₀ ^ 2 * v) := polynomial_product_regular s 2 1 q q2 x
     have Bv : 0 ≤ ord x (B₀ ^ 2 * v) := polynomial_product_regular s 1 0 r r2 x

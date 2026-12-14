@@ -9,7 +9,7 @@ set_option maxRecDepth 6500
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b : ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
 
-theorem shortBound (p : Rows) (bs : 0≤b ∧ b≤i)
+theorem shortBound41 (p : Rows) (bs : 0≤b ∧ b≤i)
     (g0 : 0≤g) (gg : g=G) (yy : y=j)
     (at_node : e=1 → y=(if 0<g then 1 else 0) ∧ j=(if 0<G then 1 else 0))
     (rel : l≤2*Z-o) (par : l%2=y) (z0 : 0≤Z)
@@ -133,7 +133,7 @@ theorem rowQuotient (p : Rows) (bs : 0≤b ∧ b≤i)
     (ke : k%2=0) (v : ℤ) (prod : (R+T)%2=0) (gd : g-zd-(g-zd)%2 ≤ v) :
     0 ≤ 8*k-12*Z+3*a+6*d+o-2*(a%2)+31*i-4*b+8*zd+4*v := by
 
-  have sharp := shortBound p bs g0 gg yy at_node rel par z0 boost tiny ke v prod gd
+  have sharp := shortBound41 p bs g0 gg yy at_node rel par z0 boost tiny ke v prod gd
   subst G j
   have hm := p.plane
   have hu := p.plane_upper
@@ -248,7 +248,7 @@ theorem cutQuotient37 (p : Rows) (bs : 0 ≤ b ∧ b ≤ i)
     (tiny : i=0 → m=0 → a=3 → h=1 → Z=1 → 2 ≤ k)
     (ke : k%2=0) (v : ℤ) (prod : (R+T)%2=0) (gd : g-zd-(g-zd)%2  ≤  v) :
     0 ≤ 37*k-6*l-38*Z+7*a+14*d-a%2+124*i-4*b+4*zd+2*v := by
-  have sharp := shortBound p bs g0 gg yy at_node rel par z0 boost tiny ke v prod gd
+  have sharp := shortBound41 p bs g0 gg yy at_node rel par z0 boost tiny ke v prod gd
   subst G j
   have hm := p.plane
   have hu := p.plane_upper

@@ -1,0 +1,75 @@
+import ProximityPrize.SubmissionBinaryLower.AlphaWallScore6438
+
+namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
+
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxHeartbeats 3500000
+set_option maxRecDepth 5000
+
+variable {K r w G e v i a H c L X V b z : ℤ}
+
+theorem Point6435.near38_special_e (q : Point6435 K r w e v i a H G c L X)
+    (range : Window6438.special.bound H) (b0 : 0 ≤ b) (bi : b ≤ i) (so : 4*v-3*i+b ≤ 2*K-w)
+    (src : i=1 → e=1) (hz : 0 ≤ z)
+    (hG : G = H ∨ (G = 2*H ∧ c = G) ∨ (3*H ≤ G ∧ 2*G ≤ 3*c))
+    (hkw : K = r-w) (hs3 : 3*w ≤ 2*r+3*i-4*v) (hv3 : v=1 → 2 ≤ r)
+    (hL0 : 0 ≤ L) (hX0 : -H ≤ X)
+    (hN : ∃ M : ℤ, (4*(a+2*G-w-r) ≤ M ∨ 4*G-2*(r+i) ≤ M) ∧
+      M-H ≤ L ∧ M-2*H ≤ X ∧ (4*G-H < M → 4*G ≤ L) ∧ (G≠H → -2*H ≤ V) ∧
+      (G=H → ((M ≤ H ∧ -4*H ≤ V) ∨
+          (M ≤ 2*H ∧ 2*H ≤ L ∧ 0 ≤ X ∧ -2*H ≤ V) ∨
+          (M ≤ 3*H ∧ 2*H ≤ L ∧ H ≤ X ∧ -2*H ≤ V) ∨
+          (4*H ≤ L ∧ 3*H ≤ X ∧ 4*H ≤ V))))
+    (hV : -4*H ≤ V) :
+    0 ≤ Window6438.special.score38 .e K r w G e c L X V z v i b e := by
+  rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
+  simp only [Window6438.bound, Window6438.score38] at range ⊢
+
+  obtain ⟨M,hM,hML,hMX,hhi,hV0,hV1⟩ := hN
+  have hre : e ≤ r := by omega
+  have hir : i ≤ r := by omega
+  have hrv : 2*v ≤ r := by omega
+  have civ : i ≤ 1 := by omega
+  have cv : v ≤ 1 := by omega
+  have hw1 : r=1 → w ≤ i := by omega
+  have hf : 0 ≤ 1677*K+1534*r-909*w-3211*e-3785*v+8524*i-4267*b+5222*e := by
+    clear * - hkw he hi hv hr hs3 b0 bi hp hre hrv hw1
+    by_cases sm : r ≤ 1
+    · by_cases rr : r=1
+      · have := hw1 rr
+        omega
+      omega
+    by_cases odd : e=1
+    · have ge : 3≤r := by omega
+      linarith only [ge,odd,hkw,hs3,b0,bi,hi,hv.1,hv.2]
+    have even : e=0 := by omega
+    linarith only [sm,even,hkw,hs3,b0,bi,hi,hv.1,hv.2]
+  rcases hG with h|h|h
+  · have hd := hV1 h
+    rcases hd with u|u|u|u
+    · rcases hM with hm|hm <;>
+        linarith only [hm,u.1,u.2,hL0,hX0,h,ha,hkw,hs3,hc,hH,hz,bi,b0,hi,hv.1,hv.2,he.1,he.2,hV,range]
+    · rcases hM with hm|hm <;>
+        linarith only [hm,u.1,u.2.1,u.2.2.1,u.2.2.2,h,ha,hkw,hs3,hc,hH,hz,bi,b0,hi,hv.1,hv.2,he.1,he.2,hV,range]
+    · rcases hM with hm|hm <;>
+        linarith only [hm,u.1,u.2.1,u.2.2.1,u.2.2.2,h,ha,hkw,hs3,hc,hH,hz,bi,b0,hi,hv.1,hv.2,he.1,he.2,hV,range]
+    · linarith only [hf,h,hc,hz,u.1,u.2.1,u.2.2,hH]
+  · have vm := hV0 (by omega)
+    rcases hM with hm|hm <;> by_cases big : 4*G-H < M
+    · have hh := hhi big
+      linarith only [h.1,h.2,ha,hkw,hs3,hH,hz,hML,hMX,hX0,hL0,vm,hV,bi,b0,hi,hv.1,hv.2,he.1,he.2,hr,hf,hm,hre,hrv,hir,range,hh,big]
+    · linarith only [h.1,h.2,ha,hkw,hs3,hH,hz,hML,hMX,hX0,hL0,vm,hV,bi,b0,hi,hv.1,hv.2,he.1,he.2,hr,hf,hm,hre,hrv,hir,range,big]
+    · have hh := hhi big
+      linarith only [h.1,h.2,ha,hkw,hs3,hH,hz,hML,hMX,hX0,hL0,vm,hV,bi,b0,hi,hv.1,hv.2,he.1,he.2,hr,hf,hm,hre,hrv,hir,range,hh,big]
+    · linarith only [h.1,h.2,ha,hkw,hs3,hH,hz,hML,hMX,hX0,hL0,vm,hV,bi,b0,hi,hv.1,hv.2,he.1,he.2,hr,hf,hm,hre,hrv,hir,range,big]
+  · have vm := hV0 (by omega)
+    rcases hM with hm|hm <;> by_cases big : 4*G-H < M
+    · have hh := hhi big
+      linarith only [h.1,h.2,ha,hkw,hs3,hH,hz,hML,hMX,hX0,hL0,vm,hV,bi,b0,hi,hv.1,hv.2,he.1,he.2,hr,hf,hm,hre,hrv,hir,range,hh,big]
+    · linarith only [h.1,h.2,ha,hkw,hs3,hH,hz,hML,hMX,hX0,hL0,vm,hV,bi,b0,hi,hv.1,hv.2,he.1,he.2,hr,hf,hm,hre,hrv,hir,range,big]
+    · have hh := hhi big
+      linarith only [h.1,h.2,ha,hkw,hs3,hH,hz,hML,hMX,hX0,hL0,vm,hV,bi,b0,hi,hv.1,hv.2,he.1,he.2,hr,hf,hm,hre,hrv,hir,range,hh,big]
+    · linarith only [h.1,h.2,ha,hkw,hs3,hH,hz,hML,hMX,hX0,hL0,vm,hV,bi,b0,hi,hv.1,hv.2,he.1,he.2,hr,hf,hm,hre,hrv,hir,range,big]
+
+end ProximityPrize.SubmissionBinaryLower.B6430Wall1R

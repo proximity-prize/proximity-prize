@@ -20,31 +20,33 @@ theorem companion_projection6430
     (plane : 2*(a+r+fo-j-y) ≤ t-2 ∨ 4*(a+r+fo-j-y) ≤ 2*(a+t-o)-c-7)
     (m26 : 524288+4*v ≤ r+k+3*p)
     (m29 : 1048576+o-e+2*Z+j-2*d ≤ 3*k+10*p-12*v+a-z)
-    (den : fo ≤ d+2*u)
-    (firstBudget : 4*y+2*j ≤ a+h)
-    (eCap : 2*e ≤ 2*o+a+h+b)
+    (den : fo ≤ d+2*u) (ru : 4*r ≤ b)
     (branch :
       (fo = d+2*y ∧ 2*(524288+j+y)-e ≤ 2*Z ∧
        3*(1048576+o-e)+18*Z+max (4*n₁) (n₁+3*z) ≤ 18*k+4*a+6*d+60*p-72*v ∧
        0 ≤ 15*(k-4*v)-20*Z+3*a+6*d+2*j-z+50*p-2*n₁ ∧
-       0 ≤ 9*(k-4*v)-12*Z+2*a+6*d+30*p-2*n₁ ∧
-       a+h+2*d = 3*j ∧
-        ((0 ≤ 33*(k-4*v)-(1048576+o-e)-42*Z+8*a+13*d-3*z+105*p+(E+v) ∧
-          0 ≤ 9*(k-4*v)-12*Z+2*a+4*d+28*p ∧
-          0 ≤ 3*(k-4*v)-4*Z+2*a+4*d-4*z+12*p ∧
-          0 ≤ 21*(k-4*v)-28*Z+10*a+12*d-16*z+76*p+8*(E+v)) ∨
-         (0 ≤ 234*(k-4*v)-260*Z+72*a+104*d-36*z+780*p-36*n₁+13*(b-2097152) ∧
-          0 ≤ 6*(k-4*v)-4*Z+2*a-2*z+20*p+(b-2097152)) ∨
-         (0 ≤ 109*(k-4*v)-6*(1048576+o-e)-146*Z+34*a+68*d+9*j-19*z+403*p-40*n₁+76*y+38*(u-y) ∧
-          0 ≤ (k-4*v)-2*Z+a+2*d-z+6*p-2*n₁+4*y+2*(u-y) ∧
-          0 ≤ 2*(k-4*v)-8*(1048576+o-e)+12*Z+a+4*d-8*j+z+12*p-4*n₁+8*y+4*(u-y)) ∨
-         (0 ≤ 109*(k-4*v)-6*(1048576+o-e)-146*Z+34*a+68*d+9*j-19*z+403*p-40*n₁+76*y+38*(u-y) ∧
-          0 ≤ (k-4*v)-2*Z+a+2*d-z+6*p-2*n₁+4*y+2*(u-y) ∧
-          0 ≤ 14*(k-4*v)-6*(1048576+o-e)-8*Z+3*a+4*d-2*j-z+50*p-4*n₁) ∨
-         0 ≤ k-4*v-(1048576+o-e)+d+5*p-n₁+y+0))) :
-    278374*1000000 ≤ 1000000*t+2503246*n₀+1251537*n₁-1061813*v-56084*z ∨
-    275525*1000000 ≤ 1000000*t+2486891*n₀+1243347*n₁-1104111*v-63522*z ∨
-    279152*1000000 ≤ 1000000*t+2562169*n₀+1281003*n₁-1132148*v-57519*z+27691*E := by
+       z ≤ j-d+p ∧
+       (((0≤13*(k-4*v)-17*Z+5*a+5*d-5*z+44*p-4*n₁+r ∧ 0≤28*(k-4*v)-37*Z+7*a+12*d-3*z+90*p-4*n₁+r+2*(E+v) ∨
+          0≤5*(k-4*v)-7*Z+2*a+3*d-2*z+18*p-n₁+2*y+(u-y+3) ∧ 0≤8*(k-4*v)-11*Z+2*a+5*d+29*p-4*n₁+2*y+(u-y+3) ∨
+          0≤13*(k-4*v)-17*Z+5*a+5*d-5*z+44*p-4*n₁+r ∧ 0≤4*(4*(k-4*v)-2*(1048576+o-e)+a+13*p+y)+(b+4*r-4194304)) ∨
+         0≤42*(k-4*v)-48*Z+12*a+16*d-5*z+136*p-3*n₁+(b+4*r-4194304) ∧ 0≤9*(k-4*v)-4*Z+3*a+2*d-z+34*p-6*n₁+(b+4*r-4194304)) ∨
+        0≤24*(k-4*v)-24*Z+6*a+8*d-z+80*p-5*n₁+b+4*r-4194304 ∧ 0≤6*(k-4*v)+3*a-z+20*p-2*n₁+(b+4*r-4194304) ∨
+         0 ≤ 109*(k-4*v)-6*(1048576+o-e)-146*Z+34*a+68*d+9*j-19*z+403*p-40*n₁+76*y+38*(u-y) ∧ 0≤k-4*v-2*Z+a+2*d-z+6*p-2*n₁+4*y+2*(u-y) ∨
+         0 ≤ k-4*v-(1048576+o-e)+d+5*p-n₁+y+0)) ∨
+      (2*P+j+1 ≤ a+h ∧
+       2*(1048576+o-e)+2*Z ≤ 4*k+P+d+14*p-16*v ∧ d ≤ fo ∧
+       0 ≤ 6*(k-4*v)-4*(1048576+o-e)-2*Z+a+11*d-4*j-z+28*p-6*n₁+3*P ∧
+       (4*(u+y)≤a+h-2*j+2*(fo-d) ∨ 2*d+4*(u+y)≤2*P) ∧
+       (2*(P+r) ≤ 2*y+t-4 ∨ 4*(P+r) ≤ 4*y+2*(h+t-o)-c-7) ∧
+       (2097152-b-2*(fo-d) ≤ 4*Z ∨ 524288-r-u ≤ Z) ∧
+       0≤5*(k-4*v)-2*(1048576+o-e)-4*Z+2*d+18*p+2*P)) :
+    281129*1000000 ≤ 1000000*t+2501797*n₀+1250812*n₁-1061749*v-56232*z ∨
+    278117*1000000 ≤ 1000000*t+2486883*n₀+1243340*n₁-1104113*v-63521*z ∨
+    271757*1000000 ≤ 1000000*t+2358636*n₀+1179185*n₁-1110476*v-85757*z+136*E ∨
+    274280*1000000 ≤ 1000000*t+2428972*n₀+1214369*n₁-1130926*v-76245*z+144*E ∨
+    279636*1000000 ≤ 1000000*t+2509181*n₀+1254479*n₁-1106501*v-59673*z+36027*E ∨
+    277568*1000000 ≤ 1000000*t+2486266*n₀+1243011*n₁-1120518*v-65614*z+29605*E ∨
+    281148*1000000 ≤ 1000000*t+2548255*n₀+1274037*n₁-1122039*v-57958*z+168*E := by
   have splitC : 2*e-2*o-2*t+7-c ≤ 0 ∨ (e ≤ 2*o+2*c-2 ∧ e ≤ 2*a+4*r) := by
     rcases comp with h1|h2
     · left; linarith only [h1,m10]
@@ -66,30 +68,69 @@ theorem companion_projection6430
     rcases plane with w|w
     · linarith only [w,m12]
     · linarith only [w,m8]
-  rcases branch with ⟨m16,m17,gain,m20,aux36,hEq,rows⟩
+  rcases branch with ⟨m16,m17,gain,m20,jd,rows⟩ | ⟨m27,m28,df,m30,cross38,first,poles,p7b⟩
   · have m18 : 3*(1048576+o-e)+18*Z+4*n₁ ≤ 18*k+4*a+6*d+60*p-72*v := by
       linarith only [gain,le_max_left (4*n₁) (n₁+3*z)]
     have m19 : 3*(1048576+o-e)+18*Z+(n₁+3*z) ≤ 18*k+4*a+6*d+60*p-72*v := by
       linarith only [gain,le_max_right (4*n₁) (n₁+3*z)]
-    rcases rows with ⟨row,aux38,even38B,exceptional⟩ | ⟨row,row38⟩ | ⟨row,qf3,qf2⟩ | ⟨row,qf3,qlog⟩ | row
-    · right; right
+    rcases rows with (more|⟨row,extra⟩)|⟨row,extra⟩|⟨row,extra⟩|row
+    · rcases more with ⟨aux40,extra⟩|⟨fresh,extra⟩|⟨aux40,extra⟩
+      · by_cases good2 : 271757*1000000 ≤ 1000000*t+2358636*n₀+1179185*n₁-1110476*v-85757*z+136*E
+        · right; right; left; exact good2
+        have op2 := lt_of_not_ge good2
+        right; right; right; right; right; left
+        rcases comp with c0|c2
+        · have cc : 2*e-2*o-2*t+7-c ≤ 0 := by linarith only [c0,m10]
+          linarith only [n0,nv,parts,m8,m10,m11,m13,m14,m15,m29,fu,m17,ee,ru,aux40,extra,c0,op2]
+        rcases pol with p0|p2
+        · have cc : 2*e-2*o-2*t+7-c ≤ 0 := by linarith only [p0,m11,c2]
+          linarith only [n0,nv,parts,m8,m10,m11,m13,m14,m15,m29,fu,ss,m16,m17,cc,ee,aux40,extra,c2,op2]
+        · linarith only [n0,nv,parts,m8,m11,m12,m13,m29,ss,m16,m17,c2,p2,ee,aux40,extra,op2]
+      · by_cases good3 : 274280*1000000 ≤ 1000000*t+2428972*n₀+1214369*n₁-1130926*v-76245*z+144*E
+        · right; right; right; left; exact good3
+        have op3 := lt_of_not_ge good3
+        right; right; right; right; right; left
+        rcases splitC with cc|⟨c2,p2⟩
+        · linarith only [n0,nv,parts,m6,m8,m11,m12,m13,m14,m15,den,fu,m16,m17,cc,ee,extra,fresh,op3]
+        · linarith only [n0,nv,parts,y0,m8,m10,m11,m12,m13,m15,ss,m16,m17,c2,p2,ee,extra,fresh,op3]
+      · by_cases good2 : 271757*1000000 ≤ 1000000*t+2358636*n₀+1179185*n₁-1110476*v-85757*z+136*E
+        · right; right; left; exact good2
+        have op2 := lt_of_not_ge good2
+        right; right; right; left
+        rcases splitC with cc|⟨c2,p2⟩
+        · linarith only [n0,nv,parts,m8,m10,m11,m13,m14,m15,m29,fu,ss,m16,m17,cc,ee,ru,aux40,extra,op2]
+        · linarith only [n0,nv,parts,m8,m11,m12,m13,m29,fu,ss,m16,m17,c2,p2,ee,aux40,extra,op2]
+    · right; right; right; right; left
       rcases splitC with cc|⟨c2,p2⟩
-      · linarith only [zt,n0,nv,parts,y0,m8,m9,m10,m11,m12,m13,m14,m15,m29,fu,m17,hEq,eCap,row,aux36,aux38,even38B,exceptional,cc,ee]
-      · linarith only [zt,n0,nv,parts,y0,m8,m9,m10,m11,m12,m13,m29,ss,m16,m17,hEq,eCap,row,aux36,aux38,even38B,exceptional,c2,p2,ee]
-    · right; right
+      · linarith only [zt,n0,nv,parts,m6,y0,m11,m13,m14,m15,m29,fu,ss,m18,m16,m17,cc,ee,ru,extra]
+      · linarith only [zt,n0,nv,parts,m6,y0,m11,m12,m13,m15,fu,ss,m18,m16,m17,row,c2,ee,ru,extra]
+    · right; right; right; right; right; left
       rcases splitC with cc|⟨c2,p2⟩
-      · linarith only [ee,n0,nv,parts,m6,y0,m8,m11,m13,m14,m15,m26,fu,ss,m16,m17,m18,cc,row,row38,m9,m10,m12,m19,m20,m29,hEq,firstBudget,eCap,aux36,zt]
-      · linarith only [ee,zt,n0,nv,parts,y0,m11,m13,m29,fu,ss,m16,m17,aux36,c2,p2,row,row38,m6,m8,m9,m10,m12,m14,m15,m18,m19,m20,m26,hEq,firstBudget,eCap]
+      · linarith only [n0,nv,parts,y0,m8,m11,m13,m14,m15,m29,fu,ss,m18,m16,m17,row,cc,ee,ru,extra]
+      · linarith only [n0,nv,parts,y0,m8,m11,m12,m13,m29,fu,ss,m16,m17,row,c2,ee,ru,jd,extra]
+    · right; right; left
+      rcases splitC with cc|⟨c2,p2⟩
+      · linarith only [nz,n0,nv,parts,m8,m10,m11,m12,m14,m15,den,fu,m16,m17,row,cc,ee,extra]
+      · linarith only [nz,n0,nv,parts,m8,m11,m12,m13,m15,ss,m16,m17,row,c2,p2,ee,extra]
     · right; left
       rcases splitC with cc|⟨c2,p2⟩
-      · linarith only [n0,n1,nv,parts,m8,m10,m11,m14,m15,den,fu,m16,cc,row,qf3,qf2]
-      · linarith only [n0,n1,nv,parts,m8,m11,m12,m13,m15,ss,m16,c2,p2,row,qf3,qf2]
-    · right; left
-      rcases splitC with cc|⟨c2,p2⟩
-      · linarith only [n0,n1,nv,parts,m8,m10,m11,m12,m13,m14,m15,fu,cc,qf3,qlog]
-      · linarith only [n0,n1,nv,parts,m8,m11,m12,m13,m15,m26,ss,m16,m17,c2,p2,qf3,qlog]
-    · left
-      rcases splitC with cc|⟨c2,p2⟩
-      · linarith only [n0,n1,nv,parts,m6,m8,m10,m11,m12,m14,m15,m29,den,fu,m16,m17,row,cc]
+      · linarith only [n0,n1,nv,parts,m6,y0,m10,m11,m12,m13,m15,row,cc,jd]
       · linarith only [n0,n1,nv,parts,m6,y0,m11,m12,m15,m26,m29,ss,m16,m17,row,c2,p2]
+  · have bb : 4*(P+r-y-t)+2*o+c+11 ≤ 0 := by
+      rcases first with w|w
+      · linarith only [w,m12]
+      · linarith only [w,m9]
+    right; left
+    rcases splitC with cc|⟨c2,p2⟩
+    · linarith only [zt,n0,nv,parts,m6,m8,m9,m10,m11,m14,m15,m29,fu,m27,cc,p7b]
+    · rcases splitF with fa|f2
+      · rcases cross38 with nb|pb
+        · linarith only [zt,n0,nv,parts,m9,m11,m13,m14,m15,m29,fu,ss,bb,df,c2,p2,fa,nb,p7b]
+        · linarith only [zt,n0,nv,parts,m8,m9,m10,m11,m14,m15,m29,ss,bb,m27,df,c2,p2,fa,pb,p7b]
+      · rcases poles with poleA|poleB
+        · linarith only [zt,n0,nv,parts,m10,m11,m13,m29,ss,bb,df,c2,p2,f2,poleA,p7b]
+        · rcases cross38 with nb|pb
+          · linarith only [zt,n0,nv,parts,m9,m10,m11,m14,m15,m29,ss,bb,m27,df,c2,p2,f2,poleB,nb,p7b]
+          · linarith only [zt,n0,nv,parts,m10,m11,m29,ss,bb,df,c2,poleB,pb,p7b]
+
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

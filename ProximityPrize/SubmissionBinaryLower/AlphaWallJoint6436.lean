@@ -39,43 +39,41 @@ theorem extended_constant_zero_6436 (x : L) (P : K[X]) (d : P.natDegree=0) :
   rw [Finset.sum_singleton,d] at h
   omega
 
-theorem joint_sites_6438 (J Y₂ : K[X]) (j : ℕ) (Jn : J ≠ 0) (Ys : Y₂.Separable)
-    (unique : ∀ x y : L, (Y₂.map jK).eval x = 0 → (Y₂.map jK).eval y = 0 →
-      (J.map jK).eval x = 0 → (J.map jK).eval y = 0 → x = y)
+theorem joint_sites_6436 (J Y₂ : K[X]) (j : ℕ) (Jn : J ≠ 0) (Ys : Y₂.Separable)
+    (cut : ∃ c : K, J - C c * Y₂ ≠ 0 ∧ (J - C c * Y₂).natDegree ≤ 512)
     (sites : Finset L) :
     (∑ x ∈ sites, if 0 < ord x (ext (planeMap (J ^ (2^j)))) then
-      ord x (ext (planeMap Y₂)) else 0) ≤ (1:ℤ) := by
-  let f (x : L) : ℤ := if 0 < ord x (ext (planeMap (J ^ (2^j)))) then
-      ord x (ext (planeMap Y₂)) else 0
-  change (∑ x ∈ sites, f x) ≤ 1
-  have roots (x : L) (hx : f x ≠ 0) :
-      (Y₂.map jK).eval x = 0 ∧ (J.map jK).eval x = 0 := by
-    unfold f at hx
-    rw [extended_polynomial_order,extended_polynomial_order] at hx
-    split at hx
+      ord x (ext (planeMap Y₂)) else 0) ≤ (512:ℤ) := by
+  obtain ⟨c,hn,hd⟩ := cut
+  let U := (J - C c * Y₂).map jK
+  have um : U ≠ 0 := (Polynomial.map_ne_zero_iff (jK).injective).mpr hn
+  apply le_trans (b := ∑ x ∈ sites, ((U.rootMultiplicity x):ℤ))
+  · apply Finset.sum_le_sum
+    intro x _
+    rw [extended_polynomial_order,extended_polynomial_order]
+    split
     · next pos =>
         have pos' : 0 < ((J ^ (2^j)).map jK).rootMultiplicity x := by omega
         have hr : (((J ^ (2^j)).map jK).eval x) = 0 :=
           (rootMultiplicity_pos ((Polynomial.map_ne_zero_iff (jK).injective).mpr
             (pow_ne_zero _ Jn))).mp pos'
         rw [Polynomial.map_pow,eval_pow] at hr
-        refine ⟨(rootMultiplicity_pos (Ys.map (f:=jK)).ne_zero).mp (by omega),?_⟩
-        by_contra ne
-        exact (pow_ne_zero _ ne) hr
-    · contradiction
-  by_cases h : ∃ x ∈ sites, f x ≠ 0
-  · obtain ⟨x,hx,hn⟩ := h
-    rw [Finset.sum_eq_single_of_mem x hx]
-    · unfold f
-      rw [extended_polynomial_order,extended_polynomial_order]
-      have yp := rootMultiplicity_le_one_of_separable (Ys.map (f:=jK)) x
-      split <;> omega
-    · intro y _ ne
-      by_contra hy
-      exact ne (unique y x (roots y hy).1 (roots x hn).1 (roots y hy).2 (roots x hn).2)
-  · push Not at h
-    rw [Finset.sum_eq_zero h]
-    decide
+        have jz : (J.map jK).eval x = 0 := by
+          by_contra ne
+          exact (pow_ne_zero _ ne) hr
+        by_cases hy : 0 < (Y₂.map jK).rootMultiplicity x
+        · have yz : (Y₂.map jK).eval x = 0 :=
+            (rootMultiplicity_pos (Ys.map (f:=jK)).ne_zero).mp hy
+          have uz : U.eval x = 0 := by
+            simp only [U,Polynomial.map_sub,Polynomial.map_mul,eval_sub,eval_mul,jz,yz,
+              mul_zero,sub_zero]
+          have up := (rootMultiplicity_pos um).mpr (show U.IsRoot x from uz)
+          have yp := rootMultiplicity_le_one_of_separable (Ys.map (f:=jK)) x
+          omega
+        omega
+    · omega
+  · exact_mod_cast (sum_rootMultiplicity_le_natDegree (W := U) sites).trans
+      (natDegree_map_le.trans hd)
 
 end GlobalBridge
 

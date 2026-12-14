@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalSFinite6407
 import ProximityPrize.SubmissionBinaryLower.AlphaWallGlobal6435
 import ProximityPrize.SubmissionBinaryLower.AlphaWallPoint6434
 
@@ -21,8 +22,8 @@ def Wall1RowI6434 (degR zDen degK degU degY nLow nThree : ℚ) : Prop :=
   524288 + zDen + 2 * degY ≤ degK / 2 + degU + degR + 2 * nThree + 2 * nLow
 
 def Wall1RowII6434 (degR zDen degK degU degY nLow nThree : ℚ) : Prop :=
-  9 * 524288 - 3 * degR + 5 * zDen ≤
-    2 * degK + 12 * degU - 6 * degY + 10 * nLow - 18 * nThree
+  20 * 524288 - 2 * degR + 8 * zDen ≤
+    6 * degK + 23 * degU - 11 * degY + 42 * nLow - 44 * nThree
 
 section GlobalBridge
 
@@ -47,7 +48,7 @@ theorem native_terminal_wall1_mass_global_6435
     (q2 : q ^ 2 = (D.gj 2 * D.gj 1).derivative) (r2 : r ^ 2 = (D.gj 1 * D.gj 0).derivative)
     (Tn : T ≠ 0) (norm : (D.f1.map planeMap).eval (planeValue s) / planeMap (D.gj 2) =
       (planeMap Ndom) ^ 3 * R ^ 4 + (planeMap Ndom) ^ 4 * T ^ 4)
-    (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 445000)
+    (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 457000)
     (cap : ∀ i, D.k i ≤ 3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0)
@@ -134,7 +135,7 @@ theorem native_terminal_wall1_I_global_6434
     (q2 : q ^ 2 = (D.gj 2 * D.gj 1).derivative) (r2 : r ^ 2 = (D.gj 1 * D.gj 0).derivative)
     (Tn : T ≠ 0) (norm : (D.f1.map planeMap).eval (planeValue s) / planeMap (D.gj 2) =
       (planeMap Ndom) ^ 3 * R ^ 4 + (planeMap Ndom) ^ 4 * T ^ 4)
-    (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 445000)
+    (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 457000)
     (cap : ∀ i, D.k i ≤ 3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0)
@@ -164,7 +165,7 @@ theorem native_terminal_wall1_II_global_6434
     (q2 : q ^ 2 = (D.gj 2 * D.gj 1).derivative) (r2 : r ^ 2 = (D.gj 1 * D.gj 0).derivative)
     (Tn : T ≠ 0) (norm : (D.f1.map planeMap).eval (planeValue s) / planeMap (D.gj 2) =
       (planeMap Ndom) ^ 3 * R ^ 4 + (planeMap Ndom) ^ 4 * T ^ 4)
-    (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 445000)
+    (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 457000)
     (cap : ∀ i, D.k i ≤ 3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0)
@@ -216,10 +217,10 @@ theorem native_terminal_wall1_II_global_6434
   have hsub_th : alphaThreeSites D ⊆ sites := by intro x hx; simp [sites, hx]
   have hHpos : (0 : ℤ) < H := by dsimp only [H]; positivity
   have hpoint : ∀ x ∈ sites,
-      18 * alphaThreeCredit D x - 10 * squarePolarAllowance D x ≤
-        4 * ord x kV + 12 * (2 * ord x dV + ord x yV) -
-        3 * (ord x gV - ord x rV) - 6 * ord x gV - 7 * ord x yV +
-        4 * terminalDerivativeCharge j J x + H * ord x log := by
+      44 * alphaThreeCredit D x - 42 * squarePolarAllowance D x ≤
+        12 * ord x kV + 23 * (2 * ord x dV + ord x yV) -
+        2 * (ord x gV - ord x rV) - 18 * ord x gV - 14 * ord x yV +
+        12 * terminalDerivativeCharge j J x + 3 * (H * ord x log) := by
     intro x _
     obtain ⟨kind, atSite⟩ := exists_terminalSiteAt D cap x
     obtain ⟨m, pr⟩ := data.point_rows p0 bn qn p2 q2 r2 Tn norm width cap primitive x atSite
@@ -310,8 +311,10 @@ theorem native_terminal_wall1_II_global_6434
           rw [← hord_root x]; exact hb0
         have h6 := (hasse_zero_R_simple_J_near x hJnL hEnL hPn hQn hcopPQ hWn hRz hJ1 hE0 hb0').2 (by exact_mod_cast hν4)
         rw [hord_log x, hb0, abs_zero, sub_zero]; nlinarith only [h6, hHpos]
+    have hs := data.S_order_lower_basic A B p0 bn qn p2 q2 r2 Tn norm cap primitive x
+    rw [hδ_eq,hv_eq] at hs
     exact local_wall1_II_6434 pr j level (ord x root) (H * ord x log)
-      (terminalDerivativeCharge j J x) hGdiv hzdiv hc_eq hb_eq hΛ_lo hΛ_ev hno23 hnear
+      (terminalDerivativeCharge j J x) hs hGdiv hzdiv hc_eq hb_eq hΛ_lo hΛ_ev hno23 hnear
   have hsum := Finset.sum_le_sum hpoint
   simp only [Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.mul_sum,
     terminal_sum_degree gV sites hsub_g, terminal_sum_degree rV sites hsub_r,
@@ -324,11 +327,11 @@ theorem native_terminal_wall1_II_global_6434
   have hlog_le0 : H * spatialDegree log ≤ 0 := by nlinarith only [hlog_deg, hHpos]
   obtain ⟨hdG, hdK, hdY, hdR, hdD⟩ := wall1_global_degrees data bn qn q2 width
   have hInt :
-      9 * 524288 - 3 * spatialDegree R + 5 * (B.den.natDegree : ℤ) ≤
-        2 * spatialDegree (nativeDeterminantValue p q r) +
-        12 * (spatialDegree A.P + spatialDegree B.next + ((alphaY (C A.eta) B.num B.den).natDegree : ℤ)) -
-        6 * ((alphaY (C A.eta) B.num B.den).natDegree : ℤ) +
-        10 * ((D.n0 + D.n1 : ℕ) : ℤ) - 18 * (D.n3 : ℤ) := by
+      20 * 524288 - 2 * spatialDegree R + 8 * (B.den.natDegree : ℤ) ≤
+        6 * spatialDegree (nativeDeterminantValue p q r) +
+        23 * (spatialDegree A.P + spatialDegree B.next + ((alphaY (C A.eta) B.num B.den).natDegree : ℤ)) -
+        11 * ((alphaY (C A.eta) B.num B.den).natDegree : ℤ) +
+        42 * ((D.n0 + D.n1 : ℕ) : ℤ) - 44 * (D.n3 : ℤ) := by
     rw [hth_sum, hdG, hdY, hdR] at hsum
     linarith only [hsum, hlow_sum, hc_cap, hlog_le0, hdK, hdD]
   have hQ := Int.cast_le (R := ℚ).mpr hInt

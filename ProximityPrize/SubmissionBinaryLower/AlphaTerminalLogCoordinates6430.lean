@@ -76,7 +76,7 @@ variable {B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
 theorem native_terminal_high_degrees (data : A.TerminalData B r)
     (bn : D.gj 1≠0) (qn : q≠0) (p0 : s.P0≠0)
     (q2 : q^2=(D.gj 2*D.gj 1).derivative) (r2 : r^2=(D.gj 1*D.gj 0).derivative)
-    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<445000) :
+    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<457000) :
     TerminalHighDegrees (terminalCoordinates A B r)
       (spatialDegree (planeMap (A.secondG B))) (spatialDegree (A.terminalD B))
       (spatialDegree A.terminalK) (spatialDegree (terminalCost s p q r))

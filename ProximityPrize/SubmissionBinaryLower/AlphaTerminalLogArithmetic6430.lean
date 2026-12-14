@@ -4,6 +4,8 @@ import Mathlib.Tactic.Ring
 
 -- site data common to all G. i = lowAllowance, b = orderOneCredit.
 namespace AstraLog6430
+set_option maxHeartbeats 3200000
+set_option maxRecDepth 6000
 structure Site (i b v K r e w : ℤ) : Prop where
   ii : 0 ≤ i
   bi : b ≤ i
@@ -17,114 +19,117 @@ structure Site (i b v K r e w : ℤ) : Prop where
   k : -i ≤ K
   so : 4*v-3*i+b ≤ 2*K-w
 
-def gain (i b v K r e w G L : ℤ) : ℤ :=
-  8*(K+r)-4*w-3*e-5*G+5*L-18*v+25*i-4*b
-variable {i b v K r e w G L a : ℤ}
+/-- The order of the logarithmic root is chosen once for the entire curve.
+A separable ratio has charge at least −1. At all greater depths the order
+K−r+w, after subtracting the even second denominator, is even. -/
+def gain (l : ℕ) (i b v K r e w G L : ℤ) : ℤ :=
+  if l=0 then 56*K+50*r-28*w-18*e-32*G+32*L-126*v+250*i-130*b
+  else 21*K+16*r-9*w-6*e-12*G+12*L-43*v+61*i-12*b
+variable {i b v K r e w G L a : ℤ} {l : ℕ}
 
 theorem zero (s : Site i b v K r e w)
     (upper : w ≤ r+i) (neg : w < 0 → -w ≤ K)
     (three : v=1 → 2 ≤ r ∧ w ≤ 0 ∧ (w<0 → 1-w ≤ K))
-    (log : -(K-r+w) ≤ L ∨ K-r+w ≤ L) :
-    0 ≤ gain i b v K r e w 0 L := by
+    (log : -(K-r+w) ≤ L ∨ K-r+w ≤ L)
+    (sep : l=0 → -1≤L) (par : l≠0 → (K-r+w)%2=0) :
+    0 ≤ gain l i b v K r e w 0 L := by
   rcases s with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k,so⟩
+  have iu : i≤1 := by omega
   unfold gain
-  by_cases hv : v=1
-  · obtain ⟨_,_,_⟩ := three hv
-    by_cases hw : w<0 <;> omega
-  · by_cases hw : w<0 <;> omega
+  split
+  · by_cases hv : v=1 <;> by_cases hw : w<0 <;> interval_cases i <;> interval_cases e <;> by_cases hw0 : K≤0 <;> omega
+  · by_cases hv : v=1 <;> by_cases hw : w<0 <;> interval_cases i <;> interval_cases e <;> by_cases hw0 : K≤0 <;> omega
 
 theorem far (s : Site i b v K r e w) (g8 : 8 ≤ G)
-    (far : G ≤ r) (log : -G ≤ 4*L) :
-    0 ≤ gain i b v K r e w G L := by
+    (far : G ≤ r) (log : -G ≤ 4*L) (gdiv : 8 ∣ G) :
+    0 ≤ gain l i b v K r e w G L := by
+  rcases s with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k,so⟩
+  have iu : i≤1 := by omega
   unfold gain
-  linarith only [s.ii,s.vn,s.iv,s.eu,s.k,s.so,g8,far,log]
+  split <;> omega
 
 theorem near (s : Site i b v K r e w) (three : v=1 → 2 ≤ r)
     (unit : K=r-w) (log : G-L ≤ r+i) :
-    0 ≤ gain i b v K r e w G L := by
+    0 ≤ gain l i b v K r e w G L := by
   rcases s with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k,so⟩
+  have iu : i≤1 := by omega
   unfold gain
-  by_cases hv : v=1 <;> omega
+  split <;> by_cases hv : v=1 <;> interval_cases i <;> interval_cases e <;> by_cases hr : r≤1 <;> omega
 
--- In the main case D=3*r-2*G.
--- badLog is a disjunction obtained from 2h | H, H | G and ord f odd.
--- At G=8h, K-r+w=h*(odd integer) and 3 does not divide G.
 theorem mainCase (s : Site i b v K r e w) (g8 : 8 ≤ G)
     (an : 0 ≤ a) (three : v=1 → a=1)
     (we : w=2*G+a-r) (wu : w≤2*r+i-4*v) (pay : 5*w≤4*G+4*r-2*e+5*i+2)
-    (badLog : 16*L < -G →
+    (badLog : 24*L < -G →
         (8*L = -G ∧ G%3 ≠ 0 ∧ (8*(K-r+w) ≤ 9*G ∨ 11*G ≤ 8*(K-r+w))) ∨
-        (L = -2 ∧ (G=8 ∨ G=16 ∨ G=24) ∧ (K-r+w)%4 = 2)) :
-    0 ≤ gain i b v K r e w G L := by
+        (16*L = -G ∧ G%3 ≠ 0 ∧ (16*(K-r+w) ≤ 21*G ∨ 23*G ≤ 16*(K-r+w))) ∨
+        (L = -2 ∧ (G=8 ∨ G=16 ∨ G=24 ∨ G=32 ∨ G=40) ∧ (K-r+w)%4 = 2))
+    (sep : l=0 → -1≤L) (gdiv : 8 ∣ G) :
+    0 ≤ gain l i b v K r e w G L := by
   let D := 3*r-2*G
   have dl : a-i+4*v ≤ D := by dsimp [D]; omega
   have au : 5*a ≤ 3*D-2*e+5*i+2 := by dsimp [D]; omega
   have pe : (D-e)%2=0 := by have := s.er; dsimp [D]; omega
   rcases s with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k,so⟩
-  have core : G+8*D-9*e+15*L-6*v+39*i ≤ 3*gain i b v K r e w G L := by
-    unfold gain
-    dsimp [D]
-    linarith only [we,so]
-  by_cases hn : 16*L < -G
-  · rcases badLog hn with ⟨lg,m3,low|high⟩ | ⟨lg,gs,km⟩
-    · unfold gain
-      dsimp [D] at dl au pe
-      omega
-    · have high' : G+224*D-288*a-72*e-432*v+600*i-96*b ≤ 24*gain i b v K r e w G L := by
-        unfold gain
-        dsimp [D]
-        linarith only [lg,we,high]
-      by_cases hv : v=1
-      · have a1 := three hv
-        linarith only [high',dl,hv,a1,ii,bi,g8,eu]
-      have v0 : v=0 := by omega
-      by_cases hi : i=1
-      · linarith only [high',au,dl,an,hi,v0,bi,g8,en,eu]
-      have i0 : i=0 := by omega
-      by_cases large : 3≤D
-      · linarith only [high',au,i0,v0,bi,g8,large,en]
-      have dn : D≠0 := by dsimp [D]; omega
-      have sm : (D=1 ∧ a=0) ∨ (D=2 ∧ a≤1) := by omega
-      rcases sm with ⟨de,ae⟩|⟨de,ae⟩ <;>
-        linarith only [high',de,ae,i0,v0,bi,g8,eu]
-    · by_cases hi : i=1
-      · linarith only [core,dl,an,hi,lg,g8,eu,vn]
-      by_cases hv : v=1
-      · have a1 := three hv
-        linarith only [core,dl,ii,lg,g8,eu,hv,a1]
-      have i0 : i=0 := by omega
-      have v0 : v=0 := by omega
-      by_cases large : 4≤D
-      · linarith only [core,lg,i0,v0,g8,eu,large]
-      have sm : (G=8 ∧ D=2) ∨ (G=16 ∧ D=1) ∨ (G=24 ∧ D=0) ∨ (G=24 ∧ D=3) := by
-        dsimp [D] at *
-        omega
-      rcases sm with ⟨ge,de⟩|⟨ge,de⟩|⟨ge,de⟩|⟨ge,de⟩
-      · have r6 : r=6 := by dsimp [D] at de; omega
-        have ax : a=0 ∨ a=1 := by omega
-        subst r G
-        rcases ax with rfl|rfl <;> unfold gain <;> omega
-      · have a0 : a=0 := by omega
-        subst a G
-        unfold gain
-        dsimp [D] at de
-        omega
-      · have a0 : a=0 := by omega
-        subst a G
-        unfold gain
-        dsimp [D] at de
-        omega
-      · linarith only [core,lg,i0,v0,ge,de,eu]
-  · by_cases hi : i=1
-    · linarith only [core,hn,dl,an,hi,g8,eu,vn]
-    by_cases hv : v=1
-    · linarith only [core,hn,dl,an,hv,g8,eu,ii]
-    have i0 : i=0 := by omega
-    have v0 : v=0 := by omega
-    have de : e ≤ D := by omega
-    by_contra bad
-    have neg : gain i b v K r e w G L ≤ -1 := by omega
-    linarith only [core,hn,de,i0,v0,g8,eu,neg]
+  have iu : i≤1 := by omega
+  unfold gain
+  split
+  · dsimp [D] at dl au pe
+    have gg : G=8 ∨ G=16 ∨ G=24 ∨ 32≤G := by omega
+    rcases gg with g|g|g|g <;> interval_cases i <;> interval_cases e <;> by_cases h11 : r=11 <;> omega
+  · let row := 21*K+16*r-9*w-6*e-12*G+12*L-43*v+61*i-12*b
+    have core : 4*G+9*a+29*D-36*e+72*L-6*v+177*i-9*b ≤ 6*row := by
+      unfold row D
+      linarith only [so,we]
+    change 0 ≤ row
+    by_cases hn : 24*L < -G
+    · rcases badLog hn with ⟨lg,m3,low|high⟩ | ⟨lg,m3,low|high⟩ | ⟨lg,gs,km⟩
+      · unfold row D at *
+        interval_cases i <;> interval_cases e <;> omega
+      · have hb : G+536*D-720*a-144*e-1032*v+1464*i-288*b ≤ 24*row := by
+          unfold row D
+          linarith only [lg,high,we]
+        have hz : v=1 ∨ v=0 := by omega
+        rcases hz with h|h
+        · have := three h
+          clear * - hb h this dl eu iv bn bi ii g8
+          omega
+        · clear * - hb h dl au eu en iv bn bi ii g8 an pe
+          clear_value D row
+          by_cases h3 : 3≤D
+          · omega
+          by_cases hi : i=1
+          · omega
+          have hd : D=0 ∨ D=1 ∨ D=2 := by omega
+          rcases hd with hd|hd|hd <;> omega
+      · have hl : G+72*a+96*v-72*i+24*b≤40*D := by
+          unfold D
+          linarith only [so,we,low]
+        have hb : 9*D+45*a-36*e+42*v+141*i+3*b ≤ 6*row := by
+          linarith only [core,lg,hl]
+        by_cases ok : 0 ≤ row
+        · exact ok
+        have small : D=1 ∨ D=3 := by clear * - hb ok dl pe an ii vn bn eu en; clear_value D row; interval_cases e <;> omega
+        rcases small with small|small
+        · have heq : i=0 ∧ v=0 ∧ a=0 := by clear * - hb ok small an ii vn bn eu; omega
+          have gg : G=16 := by clear * - small heq hl bn lg g8; dsimp [D] at small; omega
+          unfold row D at *
+          omega
+        · unfold D at small
+          omega
+      · unfold row D at *
+        interval_cases i <;> interval_cases e <;> omega
+      · by_cases ok : 0≤row
+        · exact ok
+        have bound : -1≤D ∧ D≤5 := by
+          clear * - core lg dl ok eu ii vn iv g8 bi an
+          omega
+        have amax : a≤4 := by clear * - bound au en ii iu; omega
+        have ds : D= -1 ∨ D=0 ∨ D=1 ∨ D=2 ∨ D=3 ∨ D=4 ∨ D=5 := by omega
+        rcases gs with g|g|g|g|g <;> rcases ds with h|h|h|h|h|h|h <;>
+          unfold row D at * <;> first | omega | interval_cases i <;> omega | interval_cases i <;> interval_cases a <;> omega
+    · clear * - hn g8 dl pe core ii iv vn eu en bi an iu
+      clear_value D row
+      interval_cases i <;> interval_cases e <;> by_cases hw0 : K≤0 <;> omega
 
 -- Residual III at G=8. The fourth-power congruence is essential.
 theorem fourthEight (s : Site i b v K r e w) (an : 0≤a) (three : v=1 → a=1)
@@ -157,9 +162,10 @@ theorem pow_two_mod_three (j : ℕ) : ((2 : ℤ)^j) % 3 ≠ 0 := by
 theorem bad_log_of_powers (j l : ℕ) (G h u d : ℤ)
     (j3 : 3 ≤ j) (hl : l + 3 ≤ j ∨ (j = 3 ∧ l = 1))
     (he : h = (2 : ℤ)^l) (hg : (2 : ℤ)^j ∣ G) (g8 : 8 ≤ G)
-    (dl : -(u % 2) ≤ d) (bad : 16 * (h * d) < -G) :
+    (dl : -(u % 2) ≤ d) (bad : 24 * (h * d) < -G) :
     (8*(h*d) = -G ∧ G%3 ≠ 0 ∧ (8*(h*u) ≤ 9*G ∨ 11*G ≤ 8*(h*u))) ∨
-      (h*d = -2 ∧ (G=8 ∨ G=16 ∨ G=24) ∧ (h*u)%4 = 2) := by
+      (16*(h*d) = -G ∧ G%3 ≠ 0 ∧ (16*(h*u) ≤ 21*G ∨ 23*G ≤ 16*(h*u))) ∨
+      (h*d = -2 ∧ (G=8 ∨ G=16 ∨ G=24 ∨ G=32 ∨ G=40) ∧ (h*u)%4 = 2) := by
   have hp : 0 < h := by rw [he]; positivity
   have dn : d < 0 := by
     by_contra! d0
@@ -176,35 +182,43 @@ theorem bad_log_of_powers (j l : ℕ) (G h u d : ℤ)
       norm_num
       <;> ring
     rw [size] at hq
-    have qeq : (2 : ℤ)^k * q = 1 := by
+    have qeq : (2 : ℤ)^k * q = 1 ∨ (2 : ℤ)^k * q = 2 := by
       have eq : G = (8*h)*((2 : ℤ)^k*q) := by rw [hq]; ring
       have lo : 1 ≤ (2 : ℤ)^k*q := by
         by_contra! hn
         rw [eq] at g8
         have hh := mul_nonpos_of_nonneg_of_nonpos (show 0 ≤ 8*h by positivity) (show (2 : ℤ)^k*q ≤ 0 by omega)
         omega
-      have hi : (2 : ℤ)^k*q < 2 := by
+      have hi : (2 : ℤ)^k*q < 3 := by
         by_contra! hn
         have hh := mul_le_mul_of_nonneg_left hn (show 0 ≤ 8*h by positivity)
         omega
       omega
-    have gEq : G=8*h := by calc
-      G = (8*h)*((2 : ℤ)^k*q) := by rw [hq]; ring
-      _ = 8*h := by rw [qeq, mul_one]
-    have gmod : G % 3 ≠ 0 := by
-      rw [gEq, he, show (8 : ℤ)=2^3 by decide, ← pow_add]
-      exact pow_two_mod_three _
-    refine Or.inl ⟨by omega, gmod, ?_⟩
-    rw [gEq]
-    have hu : u ≤ 9 ∨ 11 ≤ u := by omega
-    rcases hu with hu | hu
-    · left
-      nlinarith only [mul_le_mul_of_nonneg_left hu hp.le]
-    · right
-      nlinarith only [mul_le_mul_of_nonneg_left hu hp.le]
+    have branches : G=8*h ∨ G=16*h := by
+      have eq : G = (8*h)*((2 : ℤ)^k*q) := by rw [hq]; ring
+      rcases qeq with hx|hx <;> rw [hx] at eq <;> omega
+    rcases branches with gEq|gEq
+    · have gmod : G % 3 ≠ 0 := by
+        rw [gEq, he, show (8 : ℤ)=2^3 by decide, ← pow_add]
+        exact pow_two_mod_three _
+      refine Or.inl ⟨by omega, gmod, ?_⟩
+      rw [gEq]
+      have hu : u ≤ 9 ∨ 11 ≤ u := by omega
+      rcases hu with hu | hu
+      · left; nlinarith only [mul_le_mul_of_nonneg_left hu hp.le]
+      · right; nlinarith only [mul_le_mul_of_nonneg_left hu hp.le]
+    · have gmod : G % 3 ≠ 0 := by
+        rw [gEq, he, show (16 : ℤ)=2^4 by decide, ← pow_add]
+        exact pow_two_mod_three _
+      refine Or.inr (Or.inl ⟨by omega, gmod, ?_⟩)
+      rw [gEq]
+      have hu : u ≤ 21 ∨ 23 ≤ u := by omega
+      rcases hu with hu | hu
+      · left; nlinarith only [mul_le_mul_of_nonneg_left hu hp.le]
+      · right; nlinarith only [mul_le_mul_of_nonneg_left hu hp.le]
   · norm_num at he hg
     subst h
-    exact Or.inr (by omega)
+    exact Or.inr (Or.inr (by omega))
 
 /-- Round the near-place error order down to an even integer before scaling. -/
 theorem near_log_bound {h t C G a w r i d1 L : ℤ}

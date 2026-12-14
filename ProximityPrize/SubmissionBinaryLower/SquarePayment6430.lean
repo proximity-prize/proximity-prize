@@ -23,14 +23,14 @@ set_option maxRecDepth 5700
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 
-open BetaDirect6430.Payer4dvdH
+open BetaDirect6430.UnifiedPayer42
 
 private theorem square_pass (q : ℕ) (hq : q = 1 ∨ q = 2)
     {t n₀ n₁ n₃ E f tau : ℤ}
     (ht0 : 0 ≤ t) (hthi : t ≤ 357126)
     (hn0 : 0 ≤ n₀) (hn1 : 0 ≤ n₁) (hn3 : 0 ≤ n₃) (hE : 0 ≤ E) (htau0 : 0 ≤ tau)
-    (h01 : n₀ + n₁ ≤ 222450) (hEn3 : E + n₃ ≤ 146934) (htau_le : tau ≤ t)
-    (hineq : 261054000000 < 1000000*t+2075927*n₀+1037751*n₁-1036757*n₃-143887*tau) :
+    (h01 : t + 2*(n₀ + n₁) ≤ 456999) (hEn3 : E + n₃ ≤ 161895) (htau_le : tau ≤ t)
+    (hineq : 260245299464 < 1000000*t+1967524*n₀+983506*n₁-989055*n₃-164466*tau) :
     AffinePass q t n₀ n₁ n₃ E f tau := by
   by_contra hfail
   rw [affine_failure q hq] at hfail
@@ -50,7 +50,7 @@ variable {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
 variable {S : Finset K} {P : K→K[X]} {Az : K→Finset I} {z : K}
 
 theorem payment_of_square_beta6430 (hq : q=1 ∨ q=2) (window : ResidualWindow f)
-    (plane : f.WF - 5242874 + 2*(count f.k 0 + count f.k 1) ≤ 444900)
+    (plane : f.WF - 5242874 + 2*(count f.k 0 + count f.k 1) ≤ 456999)
     (native : ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
     (gap : ∀ z∈S,G_val f.WF f.k (Az z)<60001)
     (d : NativeAt f z (P z) (Az z)) (low : LowRepresentative d)

@@ -25,7 +25,7 @@ theorem native_representative_beta_gates {u₀ u₁ : I→K} {q : ℕ} {f : Mode
     {z : K} {P : K[X]} {Az : Finset I} (native : NativeAt f z P Az)
     (low : GeometricRepresentative native) (geometry : B6407SmallGateOrdinary.Geometry f) :
     7*native.D.W_F+2097152+8<8*(native.D.n2+2*native.D.n3)+23*wY ∧
-      native.D.W_F+1-5*wY+2*(native.D.n0+native.D.n1)<445000 := by
+      native.D.W_F+1-5*wY+2*(native.D.n0+native.D.n1)<457000 := by
   have cap (i : I) : f.k i≤3 := native.orders ▸ low.orderCap i
   have hs := B6407GateOrdinary.same_counts native cap
   constructor

@@ -237,7 +237,7 @@ def checkSideP64 (d m B W_Phi DeltaMax q₀ : ℕ) (w : CapWitness) : Bool :=
   (2 * N_eff ≤ w.M0 * (w.h0 + 1)) &&
   ((2 * w.h0 - 1) * tDen + tNum * psi0 ≤ w.Cd * tDen) &&
   (208984 ≤ w.Cd) &&
-  (2 * N_eff * N * 6 + N * w.M0 ≤ w.Cd * w.M0) &&
+  (2 * N_eff * N * 4 + N * w.M0 ≤ w.Cd * w.M0) &&
   (16 * N_eff * N + N * 10000 ^ 2 ≤ w.Cd * 10000 ^ 2) &&
   (q₀ * (w.q_aux + M_W) ≤ w.Ch) &&
   (174467966062 ≤ w.Ch * (w.h0 + 1)) &&
@@ -342,10 +342,10 @@ private lemma checkSideP64_card_le
           (1 + (2 * (wY : ℚ) - 1) * (2 * (w.h0 : ℚ) - 1) + 2 * ((w.h0 - (2 * wY + 1) : ℕ) : ℚ))) / (tDen : ℚ) by
       rw [add_div, mul_div_cancel_right₀ _ hne, mul_div_right_comm]]
     rw [div_le_iff₀ htDenQ]; linarith
-  have hCd_c7Q : ((2 * N_eff * N * 6 : ℕ) : ℚ) / (w.M0 : ℚ) + (N : ℚ) ≤ (w.Cd : ℚ) := by
-    have hQ : ((2 * N_eff * N * 6 + N * w.M0 : ℕ) : ℚ) ≤ (w.Cd : ℚ) * (w.M0 : ℚ) := by exact_mod_cast hCd_c7
-    rw [show ((2 * N_eff * N * 6 : ℕ) : ℚ) / (w.M0 : ℚ) + (N : ℚ) =
-        (((2 * N_eff * N * 6 : ℕ) : ℚ) + (N : ℚ) * (w.M0 : ℚ)) / (w.M0 : ℚ) by
+  have hCd_c7Q : ((2 * N_eff * N * 4 : ℕ) : ℚ) / (w.M0 : ℚ) + (N : ℚ) ≤ (w.Cd : ℚ) := by
+    have hQ : ((2 * N_eff * N * 4 + N * w.M0 : ℕ) : ℚ) ≤ (w.Cd : ℚ) * (w.M0 : ℚ) := by exact_mod_cast hCd_c7
+    rw [show ((2 * N_eff * N * 4 : ℕ) : ℚ) / (w.M0 : ℚ) + (N : ℚ) =
+        (((2 * N_eff * N * 4 : ℕ) : ℚ) + (N : ℚ) * (w.M0 : ℚ)) / (w.M0 : ℚ) by
       rw [add_div, mul_div_cancel_right₀ _ hM0Q.ne']]
     rw [div_le_iff₀ hM0Q]; push_cast at hQ ⊢; linarith
   have hCd_c6Q : ((16 * N_eff * N : ℕ) : ℚ) / (10000 ^ 2 : ℚ) + (N : ℚ) ≤ (w.Cd : ℚ) := by
@@ -367,7 +367,7 @@ private lemma checkSideP64_card_le
     rw [div_le_iff₀ (by norm_num)]; exact_mod_cast hCh_c6
   have hp64 := hybrid_p64_card_le u₀ u₁ q₀ hq₀ Φ B H W_Phi m DeltaMax hΦ hB hH hWΦ hFΦ' hFaux'
     S P Az hP hcurve hcard hmatch hbad hΦgap
-    22 33 252 174467966062 cert220000_6407 count220000_6407 (by norm_num)
+    24 36 610 174467966062 cert220000_6407 count220000_6407 (by norm_num)
     w.h0 w.q_aux w.slack w.P0 w.M0 N_eff hh0 hqaux hM0pos hBmul hC0h h4Bq hslack hP0Z hM0Z hNeffZ hMh
     (w.Cd : ℚ) (w.Ch : ℚ) hCd_arkQ (by exact_mod_cast hCd_light) hCd_c7Q hCd_c6Q
     (by exact_mod_cast hCh_aux) hCh_lightQ hCh_arkQ hCh_c7Q hCh_c6Q
@@ -669,7 +669,7 @@ def allowance (m B W D q H cap : ℕ) (c : CapWitness) : Bool :=
     checkSideP64 1 m B W D q c &&
     decide ((c.Cd+mb+B+1)*H+(c.Cd+mb+B)*q*B+c.Ch*B≤cap)
   else
-    let den := 1479863-1048575
+    let den := 1479542-1048575
     let num := 2097152-1048575
     let psi := 1+(2*1048575-1)*(2*B-1)+2*(B-(2*1048575+1))
     decide (1≤B ∧ (((2*B-1)*den+num*psi)*H+num*q*B+q*(2097152-1048575-1)*B*den ≤ cap*den))

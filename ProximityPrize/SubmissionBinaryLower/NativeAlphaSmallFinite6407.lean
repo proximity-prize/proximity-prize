@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.AlphaDiscBreakerHasse2Local6430
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaSmallNative6407
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaSecondInfinity6407
 set_option Elab.async false
@@ -8,7 +9,7 @@ open Polynomial B6401Params B6407Table4Common B6407TerminalResultant
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 set_option autoImplicit false
-set_option maxHeartbeats 750000
+set_option maxHeartbeats 1200000
 set_option maxRecDepth 5200
 
 local notation "K" => BinaryIRSProfile.Field
@@ -49,15 +50,16 @@ theorem native_alpha_small_power_finite {D : KerD45Data} {s : KerD45Syzygy D}
     (Rn : R≠0) (Tn : T≠0) (Φzero : A.secondPhi B=0)
     (normal : (D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<445000)
+    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<457000)
     (cap : ∀ i,D.k i≤3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
     (j : ℕ) (js : j≤2) (a e : K[X]) (an : a≠0) (en : e≠0) (df : (a*e).derivative≠0)
     (gd : A.secondG B=a^(2^j)) (ed : B.den=e^(2^j)) :
-    4*((ratModel (ext (nativeShiftedQuotient s q r))).denom.natDegree:ℤ)≤
-      4*spatialDegree (nativeDeterminantValue p q r)+2*spatialDegree A.P+
-        spatialDegree A.layer.next+20*((D.n0+D.n1:ℕ):ℤ)-4*(D.n1:ℤ)-16*(D.n3:ℤ) := by
+    8*((ratModel (ext (nativeShiftedQuotient s q r))).denom.natDegree:ℤ) +
+      ((alphaY (C A.eta) B.num B.den).natDegree : ℤ) ≤
+      2*(4*spatialDegree (nativeDeterminantValue p q r)+2*spatialDegree A.P+
+        spatialDegree A.layer.next+20*((D.n0+D.n1:ℕ):ℤ)-4*(D.n1:ℤ)-16*(D.n3:ℤ))+4*(B.den.natDegree:ℤ) := by
   let u := nativeShiftedQuotient s q r
   let k := nativeDeterminantValue p q r
   let f₂ := B.next
@@ -81,11 +83,11 @@ theorem native_alpha_small_power_finite {D : KerD45Data} {s : KerD45Syzygy D}
       Finset.filter_mem_eq_inter, Finset.inter_eq_right.mpr st, alphaThreeSites_card D cap]
   rw [sum_poles _ _ zp,sum_extended k kn sites sk,sum_extended A.P pn sites sp,
     sum_extended f₂ B.next_ne sites sf,h3sum,sum_one_credit D sites so] at sum
-  have ep := A.second_ratio_even_root_cap B j a e an en df gd ed sites
-  have em : 2*((2^j:ℕ):ℤ)*(∑ x∈sites,
-      (ord x (ext (planeMap a))-ord x (ext (planeMap a))%2))≤
+  have ep := B6430Wall1Hasse2.second_ratio_even_root_cap_tight A B j a e an en df gd ed sites
+  have em : 4*((2^j:ℕ):ℤ)*(∑ x∈sites,
+      (ord x (ext (planeMap a))-ord x (ext (planeMap a))%2))≤4*(B.den.natDegree:ℤ)+
         (alphaY (C A.eta) B.num B.den).natDegree := by
-    simpa only [extended_polynomial_order] using ep
+    simpa only [extended_polynomial_order, terminalDerivativeCharge, ← Finset.mul_sum, mul_assoc] using ep
   rw [Finset.sum_sub_distrib] at em
   have low := sum_allowance_le D sites
   have deg := A.second_layer_degree_eq B
@@ -102,16 +104,17 @@ theorem native_alpha_small_power_degree {D : KerD45Data} {s : KerD45Syzygy D}
     (Rn : R≠0) (Tn : T≠0) (Φzero : A.secondPhi B=0)
     (normal : (D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<445000)
+    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<457000)
     (cap : ∀ i,D.k i≤3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
     (j : ℕ) (js : j≤2) (a e : K[X]) (an : a≠0) (en : e≠0) (df : (a*e).derivative≠0)
     (gd : A.secondG B=a^(2^j)) (ed : B.den=e^(2^j)) :
-    4*(1048576+spatialDegree (rationalOdd (nativeBetaCoefficient D))-
-       spatialDegree (planeMap q*nativeShiftedQuotient s q r))≤
-      4*spatialDegree (nativeDeterminantValue p q r)+2*spatialDegree A.P+
-        spatialDegree A.layer.next+20*((D.n0+D.n1:ℕ):ℤ)-4*(D.n1:ℤ)-16*(D.n3:ℤ) := by
+    8*(1048576+spatialDegree (rationalOdd (nativeBetaCoefficient D))-
+       spatialDegree (planeMap q*nativeShiftedQuotient s q r)) +
+      ((alphaY (C A.eta) B.num B.den).natDegree : ℤ) ≤
+      2*(4*spatialDegree (nativeDeterminantValue p q r)+2*spatialDegree A.P+
+        spatialDegree A.layer.next+20*((D.n0+D.n1:ℕ):ℤ)-4*(D.n1:ℤ)-16*(D.n3:ℤ))+4*(B.den.natDegree:ℤ) := by
   have places := native_alpha_small_power_finite A B p0 bn qn r p2 q2 r2 Rn Tn Φzero normal width
     cap primitive j js a e an en df gd ed
   let u := nativeShiftedQuotient s q r
@@ -125,8 +128,8 @@ theorem native_alpha_small_power_degree {D : KerD45Data} {s : KerD45Syzygy D}
     rw [←spatialDegree_extend jK u un]
     change -(↑((ratModel (ext u)).num.natDegree)-↑((ratModel (ext u)).denom.natDegree):ℤ)≤_
     omega
-  change 4*(1048576+spatialDegree (rationalOdd (nativeBetaCoefficient D))-
-    (1048576+spatialDegree (rationalOdd (nativeBetaCoefficient D))+spatialDegree u))≤_
+  change 8*(1048576+spatialDegree (rationalOdd (nativeBetaCoefficient D))-
+    (1048576+spatialDegree (rationalOdd (nativeBetaCoefficient D))+spatialDegree u))+((alphaY (C A.eta) B.num B.den).natDegree : ℤ)≤_
   linarith only [places,low]
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

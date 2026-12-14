@@ -73,7 +73,7 @@ theorem normalized35
     (Rn : R≠0) (Tn : T≠0)
     (norm : (D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    : ∃ (t : Case) (v : G), v≠0 ∧
+    : ∃ (t : Case) (v : G), v≠0 ∧ (t=.logarithm → ∂ (ext R*ext T)=0) ∧
       deg v ≤ t.cap (NativeAlphaData.bound4 D s-2097152) ∧
       ∀ x : L,
         let k := ord x (ext (nativeDeterminantValue p q r))-4*alphaThreeCredit D x
@@ -150,10 +150,10 @@ theorem normalized35
       rw [map_div₀,map_mul,ord_div x (mul_ne_zero (ne _ (nz _ qn)) (ne _ Tn)) (ne _ an),
         ord_mul x (ne _ (nz _ qn)) (ne _ Tn)]
     by_cases flat : ∂ (ext u)=0
-    · refine ⟨.flat,1,one_ne_zero,by simp [Case.cap,spatialDegree],fun x => ⟨ke x,rt x,?_⟩⟩
+    · refine ⟨.flat,1,one_ne_zero,(by intro hx; cases hx),by simp [Case.cap,spatialDegree],fun x => ⟨ke x,rt x,?_⟩⟩
       rw [←uo x]
       exact Companion32.flat_order (ne _ uu) flat x
-    refine ⟨.logarithm,∂ (ext u)/ext u,div_ne_zero flat (ne _ uu),?_,?_⟩
+    refine ⟨.logarithm,∂ (ext u)/ext u,div_ne_zero flat (ne _ uu),fun _ => prod,?_,?_⟩
     · rw [spatialDegree_div flat (ne _ uu)]
       change _ ≤ (0:ℤ)
       have c := rational_derivative_spatial_degree_le _ flat
@@ -188,7 +188,7 @@ theorem normalized35
       omega
   · have cap := Companion32.product_degree (ext R) (ext T) (ext (planeMap A.nu))
       _ (ne _ Tn) (Companion32.ext_deriv (Companion32.nu_low A)) tl rl prod
-    refine ⟨.product,∂ (ext R*ext T),prod,by change _ ≤ (NativeAlphaData.bound4 D s-2097152)/2; omega,?_⟩
+    refine ⟨.product,∂ (ext R*ext T),prod,(by intro hx; cases hx),by change _ ≤ (NativeAlphaData.bound4 D s-2097152)/2; omega,?_⟩
     intro x
     have h := rational_derivative_lower_order x (mul_ne_zero (ne _ Rn) (ne _ Tn)) prod
     rw [ord_mul x (ne _ Rn) (ne _ Tn)] at h

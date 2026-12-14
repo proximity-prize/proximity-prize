@@ -36,7 +36,7 @@ structure NativeInputs (A : NativeAlphaData s p q R T) (r : K[X]) : Prop where
   Tn : T ≠ 0
   norm : (D.f1.map planeMap).eval (planeValue s) / planeMap (D.gj 2) =
     (planeMap Ndom)^3 * R^4 + (planeMap Ndom)^4 * T^4
-  width : D.W_F + 1 - 5*wY + 2*(D.n0+D.n1) < 445000
+  width : D.W_F + 1 - 5*wY + 2*(D.n0+D.n1) < 457000
   cap : ∀ i, D.k i ≤ 3
   primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0 ∨
     D.f1.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0
@@ -158,7 +158,7 @@ theorem pointwise_gain (data : A.TerminalData B r) (input : NativeInputs A r)
     (J e : K[X]) (Jn : J ≠ 0) (en : e ≠ 0)
     (gPow : A.secondG B = J^(2^j)) (dPow : B.den = e^(2^j))
     (f : EL) (df : rationalDerivative f ≠ 0) (hf : rho data = f^(2^l)) (x : L) :
-    0 ≤ AstraLog6430.gain (squarePolarAllowance D x) (orderOneCredit D x) (alphaThreeCredit D x)
+    0 ≤ AstraLog6430.gain l (squarePolarAllowance D x) (orderOneCredit D x) (alphaThreeCredit D x)
       (ord x (ext A.terminalK)) (2*ord x (ext (A.terminalD B))+ord x (ext (A.terminalY B)))
       (ord x (ext (A.terminalY B))) (ord x (ext (planeMap (A.secondG B)))-ord x (ext R))
       (ord x (ext (planeMap (A.secondG B)))) (((2^l : ℕ) : ℤ)*ord x (rationalDerivative f/f)) := by
@@ -198,16 +198,29 @@ theorem pointwise_gain (data : A.TerminalData B r) (input : NativeInputs A r)
     rw [hH, show (8:ℤ)=2^3 by decide]
     exact pow_dvd_pow _ j3
   have hg8 : 8 ≤ H := Int.le_of_dvd (by dsimp [H]; positivity) H8
+  have g8div := H8.trans gdiv
+  have sep (hl0 : l=0) : -1 ≤ h*d := by
+    rw [he,hl0,pow_zero,one_mul]
+    omega
+  have par (hl0 : l≠0) : (Kx-rX+w)%2=0 := by
+    have div : (2:ℤ) ∣ h := by
+      rw [he]
+      exact dvd_pow_self _ hl0
+    have hprod : (2:ℤ) ∣ h*ord x f := dvd_mul_of_dvd_left div _
+    rw [hord] at hprod
+    have zd2 : (2:ℤ) ∣ n.secondDenominator := dvd_trans (by decide : (2:ℤ) ∣ 8) (H8.trans zdiv)
+    clear * - hprod zd2
+    omega
   have sI := arithmetic_site data input atSite pr
   have hS := sI.so
   rw [ai, av]
-  change 0 ≤ AstraLog6430.gain kind.lowAllowance (orderOneCredit D x) kind.threeCredit Kx rX
+  change 0 ≤ AstraLog6430.gain l kind.lowAllowance (orderOneCredit D x) kind.threeCredit Kx rX
     n.finalSource w n.secondNumerator (h*d)
   by_cases g0 : n.secondNumerator = 0
   · obtain ⟨_, _, _, hw, hneg, hthree⟩ := wall1_caseA_bounds pr g0
     rw [g0]
     exact AstraLog6430.zero sI hw hneg hthree
-      (AstraLog6430.away_log_bound hh (h2.trans zdiv) (by linarith only [hord]) lo)
+      (AstraLog6430.away_log_bound hh (h2.trans zdiv) (by linarith only [hord]) lo) sep par
   have gpos : 0 < n.secondNumerator := lt_of_le_of_ne pr.second_numerator_nonneg (Ne.symm g0)
   have G8 := hg8.trans (Int.le_of_dvd gpos gdiv)
   have hz : n.secondDenominator = 0 := by
@@ -221,11 +234,11 @@ theorem pointwise_gain (data : A.TerminalData B r) (input : NativeInputs A r)
   have hLo : -h ≤ h*d := by
     simpa only [mul_neg_one] using mul_le_mul_of_nonneg_left d1 hh.le
   by_cases far : n.secondNumerator ≤ rX
-  · exact AstraLog6430.far sI G8 far (by linarith only [hLo, hG4])
+  · exact AstraLog6430.far sI G8 far (by linarith only [hLo, hG4]) g8div
   have near (hC : n.crossPolynomial < n.secondNumerator)
       (hF : 0 < n.leading+2*n.secondNumerator-w-rX)
       (wBound : Kx = rX-w → w-n.secondNumerator+h ≤ kind.lowAllowance) :
-      0 ≤ AstraLog6430.gain kind.lowAllowance (orderOneCredit D x) kind.threeCredit Kx rX
+      0 ≤ AstraLog6430.gain l kind.lowAllowance (orderOneCredit D x) kind.threeCredit Kx rX
         n.finalSource w n.secondNumerator (h*d) := by
     obtain ⟨_, _, _, hLS, hthree⟩ := wall1_caseB_lt pr gpos hC
     obtain ⟨unit, h1, hn⟩ := rho_near data x df hf pr hz hF hLS
@@ -250,8 +263,8 @@ theorem pointwise_gain (data : A.TerminalData B r) (input : NativeInputs A r)
       linarith only [hS, hK, sI.vn, sI.bn, G8, le_of_not_ge far, hG4]
   · obtain ⟨hC, _, _, _, main | corner⟩ := wall1_caseC_dichotomy pr G8 (lt_of_not_ge hwr)
     · obtain ⟨we, _, wu, _, pay, _⟩ := main
-      apply AstraLog6430.mainCase sI G8 pr.leading_nonneg (fun v => ((wall1_basic pr).2.2.2.2.2.2.2.2.1 v).2.1)
-        we wu pay
+      refine AstraLog6430.mainCase sI G8 pr.leading_nonneg (fun v => ((wall1_basic pr).2.2.2.2.2.2.2.2.1 v).2.1)
+        we wu pay ?_ sep g8div
       intro bad
       have bad' := AstraLog6430.bad_log_of_powers j l n.secondNumerator h (ord x f) d
         j3 hl he gdivInt G8 lo bad
