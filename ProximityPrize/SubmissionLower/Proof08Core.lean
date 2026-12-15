@@ -330,16 +330,13 @@ theorem certify {b j e p q r:ℕ}
   rw [show Part41.prefixMass d 0 = 0 by simp [Part41.prefixMass]] at a
   omega
 
-theorem row30:RowCheck 30 6 12 760 843 1072:=by unfold RowCheck; decide
-theorem row31:RowCheck 31 6 13 729 729 1037:=by unfold RowCheck; decide
-theorem row19:RowCheck 19 9 12 1546 1546 1546:=by unfold RowCheck; decide
-theorem row04:RowCheck 4 12 15 1160 1160 1160:=by unfold RowCheck; decide
+theorem row35:RowCheck 35 6 15 628 704 918:=by unfold RowCheck; decide
+
+
 
 /-- A small table of sufficient delays, extended by dominance in b and j. -/
 def corner (b j:ℕ):ℕ:=
-  if 4 ≤ b ∧ 12 ≤ j then 15 else
-  if 31 ≤ b ∧ 6 ≤ j then 13 else
-  if (30 ≤ b ∧ 6 ≤ j) ∨ (19 ≤ b ∧ 9 ≤ j) then 12 else 0
+  if 35 ≤ b ∧ 6 ≤ j then 15 else 0
 
 /-- The bound holds for every length, including a truncated family of layers. -/
 theorem corner_le {b j n d:ℕ}
@@ -352,20 +349,9 @@ theorem corner_le {b j n d:ℕ}
       (Nat.mul_le_mul_right supportSize (by omega:d ≤ e-1)) _))
   unfold corner
   split
-  · rename_i h4
-    exact force 15 (certify row04 (by intros; omega) (by intros; omega)
-      (early_caps h4.1 h4.2) n)
-  split
-  · rename_i h31
-    exact force 13 (certify row31 (by intros; omega) (by intros; omega)
-      (early_caps h31.1 h31.2) n)
-  split
-  · rename_i hc
-    rcases hc with h30 | h19
-    · exact force 12 (certify row30 (by intros; omega) (by intros; omega)
-        (early_caps h30.1 h30.2) n)
-    · exact force 12 (certify row19 (by intros; omega) (by intros; omega)
-        (early_caps h19.1 h19.2) n)
+  · rename_i h35
+    exact force 15 (certify row35 (by intros; omega) (by intros; omega)
+      (early_caps h35.1 h35.2) n)
   · exact Nat.zero_le _
 
 end Summation
@@ -383,17 +369,17 @@ theorem allowance_iff (x:ℕ):10*131^3*x ≤ 81*101794^5 ↔ x ≤ allowance:=by
 /-- Exact ceiling with the cutoff for factors outside the early product.
 The floor in allowance is exact since the left side of (6.1) is integral. -/
 def delay (n v:ℕ):ℕ:=
-  max 11 ((n*mass + v*(mass-10*supportSize) - (allowance+1)) / (n*supportSize) + 1)
+  max 14 ((n*mass + v*(mass-14*supportSize) - (allowance+1)) / (n*supportSize) + 1)
 
 theorem delay_iff {n v k:ℕ} (hn:0 < n) :
-    delay n v ≤ k ↔ 11 ≤ k ∧
-      n*mass + v*(mass-10*supportSize) ≤ allowance + k*(n*supportSize):=by
+    delay n v ≤ k ↔ 14 ≤ k ∧
+      n*mass + v*(mass-14*supportSize) ≤ allowance + k*(n*supportSize):=by
   have hs:=Nat.mul_pos hn (show 0 < supportSize by decide)
   unfold delay
   rw [max_le_iff]
   apply and_congr_right
   intro hk
-  change (n*mass + v*(mass-10*supportSize) - (allowance+1)) / (n*supportSize) < k ↔ _
+  change (n*mass + v*(mass-14*supportSize) - (allowance+1)) / (n*supportSize) < k ↔ _
   rw [Nat.div_lt_iff_lt_mul hs]
   have:=Nat.mul_pos (by omega:0 < k) hs
   omega
@@ -406,9 +392,9 @@ private theorem mass_split (n k:ℕ) :
 
 /-- For a legal early weight, inversion agrees in both directions with the
 truncated charge, even when k is so large that the charge on n vanishes. -/
-theorem delay_exact {n v k:ℕ} (hn:0 < n) (hv:v ≤ 63) :
-    delay n v ≤ k ↔ 11 ≤ k ∧ 10*131^3*
-      (n*(mass-k*supportSize) + v*(mass-10*supportSize)) ≤ 81*101794^5:=by
+theorem delay_exact {n v k:ℕ} (hn:0 < n) (hv:v ≤ 70) :
+    delay n v ≤ k ↔ 14 ≤ k ∧ 10*131^3*
+      (n*(mass-k*supportSize) + v*(mass-14*supportSize)) ≤ 81*101794^5:=by
   rw [delay_iff hn,allowance_iff]
   apply and_congr_right
   intro _
@@ -431,11 +417,11 @@ theorem delay_exact {n v k:ℕ} (hn:0 < n) (hv:v ≤ 63) :
 including a sublist with early weight rounded down to 0 or 22. -/
 theorem delay_of_budget {α:Type*} [DecidableEq α] {s:Finset α} {a:α}
     {ν e:α → ℕ} (ha:a ∉ s) (hb:Part28.DelayBudget (insert a s) ν e)
-    (he: ∀ i ∈ s,e i ≤ 10) (hl:11 ≤ e a) (hn:0 < ν a)
+    (he: ∀ i ∈ s,e i ≤ 14) (hl:14 ≤ e a) (hn:0 < ν a)
     {v:ℕ} (hv:v ≤ ∑ i ∈ s,ν i) :
     delay (ν a) v ≤ e a:=by
   refine (delay_iff hn).mpr ⟨hl,?_⟩
-  have h:ν a * (mass-e a*supportSize) + v*(mass-10*supportSize) ≤ allowance:=by
+  have h:ν a * (mass-e a*supportSize) + v*(mass-14*supportSize) ≤ allowance:=by
     rw [← allowance_iff]
     by_contra hbad
     have hh:=Part28.delay_test s a ha ν e hb he v (e a+1) hv
@@ -448,13 +434,9 @@ theorem delay_of_budget {α:Type*} [DecidableEq α] {s:Finset α} {a:α}
 
 /-- The full case uses v=0, the divided case v=22. The prefix case can
 use its exact v and omit the corner term when computing its residual box. -/
-def certifiedDelay (b j v:ℕ):ℕ:=max (delay (b+5*j) v) (corner b j)
+def floor85 (j:ℕ):ℕ:=if 12 ≤ j then 15 else 14
 
-theorem delay_table :
-    certifiedDelay 30 6 0 = 12 ∧ certifiedDelay 31 6 0 = 13 ∧
-    certifiedDelay 32 6 0 = 13 ∧ certifiedDelay 33 6 0 = 13 ∧
-    certifiedDelay 34 6 0 = 13 ∧ certifiedDelay 19 9 0 = 12 ∧
-    certifiedDelay 4 12 0 = 15:=by decide
+def certifiedDelay (b j v:ℕ):ℕ:=max (delay (b+5*j) v) (max (corner b j) (floor85 j))
 
 end Inversion
 
@@ -788,16 +770,16 @@ variable {F:Type} [Field F] {U:Rows F} {f E:Jets F}
 
 /-- All the factors that must disappear before retention, up to associates. -/
 def Complete (U:Rows F) (E:Jets F):Prop:=
-  ∀ f:Jets F,Irreducible f → 0 < (shape4 f).t → ByDelay U f 10 → f ∣ E
+  ∀ f:Jets F,Irreducible f → 0 < (shape4 f).t → ByDelay U f (floor85 (shape4 f).j - 1) → f ∣ E
 
 structure EarlySet (U:Rows F) (s:Finset (Jets F)):Prop where
   irr: ∀ f ∈ s,Irreducible f
   top: ∀ f ∈ s,0 < (shape4 f).t
   rel: ∀ f ∈ s,∀ g ∈ s,f ≠ g → IsRelPrime f g
-  early: ∀ f ∈ s,ByDelay U f 10
+  early: ∀ f ∈ s,ByDelay U f 14
 
 theorem EarlySet.product {s:Finset (Jets F)} (hs:EarlySet U s) :
-    ByDelay U (∏ g ∈ s,g) 10:=by
+    ByDelay U (∏ g ∈ s,g) 14:=by
   intro i W hW
   rw [← Finset.prod_pow]
   apply Finset.prod_dvd_of_isRelPrime
@@ -805,9 +787,9 @@ theorem EarlySet.product {s:Finset (Jets F)} (hs:EarlySet U s) :
   · exact fun f hf => hs.early f hf i W hW
 
 theorem EarlySet.weight {s:Finset (Jets F)} (hs:EarlySet U s) (hu:Source U) :
-    (∑ f ∈ s,Part42.weight f) ≤ 63:=
-  Part28.early_weight s Part42.weight (fun _ => 10)
-    (delay_budget hu s id (fun _ => 10) (fun f hf => (hs.irr f hf).ne_zero)
+    (∑ f ∈ s,Part42.weight f) ≤ 70:=
+  Part28.early_weight s Part42.weight (fun _ => 14)
+    (delay_budget hu s id (fun _ => 14) (fun f hf => (hs.irr f hf).ne_zero)
       hs.rel hs.early) (fun _ _ => le_rfl)
 
 theorem EarlySet.weight_eq {s:Finset (Jets F)} (hs:EarlySet U s) :
@@ -821,11 +803,11 @@ theorem positive_weight (ht:0 < (shape4 f).t):0 < Part42.weight f:=by
   omega
 
 /-- No enumeration of the prime factors of a deep generator is needed.
-Maximize the integral weight, which is at most 63 by the budget. -/
+Maximize the integral weight, which is at most 70 by the budget. -/
 theorem early_product_exists (hu:Source U) :
     ∃ s:Finset (Jets F),EarlySet U s ∧ Complete U (∏ g ∈ s,g):=by
   classical
-  let A:= (range 64).filter fun n =>
+  let A:= (range 71).filter fun n =>
     ∃ s:Finset (Jets F),EarlySet U s ∧ (∑ g ∈ s,Part42.weight g) = n
   have mem {s:Finset (Jets F)} (hs:EarlySet U s) :
       (∑ g ∈ s,Part42.weight g) ∈ A:=
@@ -860,7 +842,7 @@ theorem early_product_exists (hu:Source U) :
         · exact hs.rel _ hg' _ hh' hne
     · intro g hg
       rcases mem_insert.mp hg with rfl | hg'
-      · exact hd
+      · exact hd.mono (by unfold floor85; split <;> decide)
       · exact hs.early g hg'
   have hle: (∑ g ∈ insert f s,Part42.weight g) ≤ n:=hmax _ (mem hw)
   rw [sum_insert hnew,heq] at hle
@@ -868,21 +850,21 @@ theorem early_product_exists (hu:Source U) :
   omega
 
 /-- A single early divisor also satisfies the sharp weight limit. -/
-theorem early_weight (hu:Source U) (hE:E ≠ 0) (he:ByDelay U E 10) :
-    Part42.weight E ≤ 63:=by
-  have h:=delay_budget hu ({()}:Finset Unit) (fun _ => E) (fun _ => 10)
+theorem early_weight (hu:Source U) (hE:E ≠ 0) (he:ByDelay U E 14) :
+    Part42.weight E ≤ 70:=by
+  have h:=delay_budget hu ({()}:Finset Unit) (fun _ => E) (fun _ => 14)
     (fun _ _ => hE) (by simp) (fun _ _ => he)
-  simpa using Part28.early_weight {()} (fun _ => Part42.weight E) (fun _ => 10)
+  simpa using Part28.early_weight {()} (fun _ => Part42.weight E) (fun _ => 14)
     h (fun _ _ => le_rfl)
 
 /-- Two slots suffice for the candidate and the entire early product.
 The latter is not required to be irreducible. -/
 theorem base_of_rows (hu:Source U) (hf:f ≠ 0) (hn:0 < Part42.weight f)
-    (hE:E ≠ 0) (he:ByDelay U E 10) (hrel:IsRelPrime f E)
-    {d v:ℕ} (hd:ByDelay U f d) (hl:11 ≤ d) (hv:v ≤ Part42.weight E) :
+    (hE:E ≠ 0) (he:ByDelay U E 14) (hrel:IsRelPrime f E)
+    {d v:ℕ} (hd:ByDelay U f d) (hl:14 ≤ d) (hv:v ≤ Part42.weight E) :
     delay (Part42.weight f) v ≤ d:=by
   let g:Bool → Jets F:=fun t => if t then f else E
-  let a:Bool → ℕ:=fun t => if t then d else 10
+  let a:Bool → ℕ:=fun t => if t then d else 14
   have h:=delay_budget hu (insert true {false}) g a
     (by intro t _; cases t; exact hE; exact hf)
     (by
@@ -899,19 +881,19 @@ theorem base_of_rows (hu:Source U) (hf:f ≠ 0) (hn:0 < Part42.weight f)
 /-- Universal delay test at a retained factor. In particular this answers
 the comparison to any actual delay defined by minimality on generators. -/
 theorem retained_delay (hu:Source U) (hi:Irreducible f) (ht:0 < (shape4 f).t)
-    (hE:E ≠ 0) (he:ByDelay U E 10) (hcomp:Complete U E) (hmiss: ¬ f ∣ E)
+    (hE:E ≠ 0) (he:ByDelay U E 14) (hcomp:Complete U E) (hmiss: ¬ f ∣ E)
     {d v:ℕ} (hd:ByDelay U f d) (hv:v ≤ Part42.weight E) :
     certifiedDelay (shape4 f).b (shape4 f).j v ≤ d:=by
-  have hl:11 ≤ d:=by
+  have hl:floor85 (shape4 f).j ≤ d:=by
     by_contra hn
     exact hmiss (hcomp f hi ht (hd.mono (by omega)))
   exact max_le (base_of_rows hu hi.ne_zero (positive_weight ht) hE he
-    (hi.isRelPrime_iff_not_dvd.mpr hmiss) hd hl hv) (corner_of_rows hu hi.ne_zero ht hd)
+    (hi.isRelPrime_iff_not_dvd.mpr hmiss) hd (le_trans (by unfold floor85; split <;> decide) hl) hv) (max_le (corner_of_rows hu hi.ne_zero ht hd) hl)
 
 /-- All three choices of early mass in §9. The prefix uses the unmodified
 integer inverse, so its residual slot agrees exactly with the prefix price. -/
 theorem three_modes (hu:Source U) (hi:Irreducible f) (ht:0 < (shape4 f).t)
-    (hE:E ≠ 0) (he:ByDelay U E 10) (hcomp:Complete U E) (hmiss: ¬ f ∣ E)
+    (hE:E ≠ 0) (he:ByDelay U E 14) (hcomp:Complete U E) (hmiss: ¬ f ∣ E)
     {d:ℕ} (hd:ByDelay U f d) :
     certifiedDelay (shape4 f).b (shape4 f).j 0 ≤ d ∧
     (InBox ⟨2,4,1⟩ (shape4 E) → certifiedDelay (shape4 f).b (shape4 f).j 22 ≤ d) ∧
@@ -945,10 +927,10 @@ original generator. This preserves any physical weight bound on generators. -/
 theorem attaining_generator (hu:Source U) {G:ℕ → Set (Jets F)}
     (span: ∀ i,U i = Submodule.span F (G i))
     (hi:Irreducible f) (ht:0 < (shape4 f).t)
-    (hE:E ≠ 0) (he:ByDelay U E 10) (hc:Complete U E) (hm: ¬ f ∣ E)
+    (hE:E ≠ 0) (he:ByDelay U E 14) (hc:Complete U E) (hm: ¬ f ∣ E)
     (hv:v ≤ Part42.weight E) (hlo:10 < e)
     (hup:e ≤ certifiedDelay (shape4 f).b (shape4 f).j v) :
-    ∃ l,∃ W ∈ G l,∃ a,a+e ≤ l ∧ f^a ∣ W ∧ ¬ f^(a+1) ∣ W ∧ E^(e-10) ∣ W:=by
+    ∃ l,∃ W ∈ G l,∃ a,a+e ≤ l ∧ f^a ∣ W ∧ ¬ f^(a+1) ∣ W ∧ E^(e-14) ∣ W:=by
   have hn: ¬ ByDelay U f (e-1):=by
     intro hd
     have:=hup.trans (retained_delay hu hi ht hE he hc hm hd hv)
@@ -965,24 +947,24 @@ theorem attaining_generator (hu:Source U) {G:ℕ → Set (Jets F)}
     rw [span l]
     exact Submodule.subset_span hW
   exact ⟨l,W,hW,a,by omega,hd,hnd,
-    (pow_dvd_pow E (by omega:e-10 ≤ l-10)).trans (he l W hw)⟩
+    (pow_dvd_pow E (by omega:e-14 ≤ l-14)).trans (he l W hw)⟩
 
 theorem attaining (hu:Source U) (hi:Irreducible f) (ht:0 < (shape4 f).t)
-    (hE:E ≠ 0) (he:ByDelay U E 10) (hc:Complete U E) (hm: ¬ f ∣ E)
+    (hE:E ≠ 0) (he:ByDelay U E 14) (hc:Complete U E) (hm: ¬ f ∣ E)
     (hv:v ≤ Part42.weight E) (hlo:10 < e)
     (hup:e ≤ certifiedDelay (shape4 f).b (shape4 f).j v) :
-    ∃ l,∃ W ∈ U l,∃ a,a+e ≤ l ∧ f^a ∣ W ∧ ¬ f^(a+1) ∣ W ∧ E^(e-10) ∣ W:=by
+    ∃ l,∃ W ∈ U l,∃ a,a+e ≤ l ∧ f^a ∣ W ∧ ¬ f^(a+1) ∣ W ∧ E^(e-14) ∣ W:=by
   exact attaining_generator hu (G:=fun i => (U i:Set (Jets F)))
     (fun i => by simp) hi ht hE he hc hm hv hlo hup
 
 /-- The prefix residual slot is genuine even at the largest certified delay.
 In particular no negative cap has been hidden by truncated subtraction. -/
 theorem residual_nonnegative (hu:Source U) (hi:Irreducible f) (ht:0 < (shape4 f).t)
-    (hE:E ≠ 0) (he:ByDelay U E 10) (hc:Complete U E) (hm: ¬ f ∣ E)
+    (hE:E ≠ 0) (he:ByDelay U E 14) (hc:Complete U E) (hm: ¬ f ∣ E)
     (hv:v ≤ Part42.weight E) (hlo:10 < e)
     (hup:e ≤ certifiedDelay (shape4 f).b (shape4 f).j v) :
-    (e-10)*(shape4 E).b ≤ 32160 ∧ (e-10)*(shape4 E).j ≤ 13920 ∧
-      (e-10)*(shape4 E).t ≤ 4320:=by
+    (e-14)*(shape4 E).b ≤ 32160 ∧ (e-14)*(shape4 E).j ≤ 13920 ∧
+      (e-14)*(shape4 E).t ≤ 4320:=by
   obtain ⟨l,W,hW,a,_,_,hn,g,hg⟩:=attaining hu hi ht hE he hc hm hv hlo hup
   have hgn:g ≠ 0:=by
     intro hz
@@ -991,7 +973,7 @@ theorem residual_nonnegative (hu:Source U) (hi:Irreducible f) (ht:0 < (shape4 f)
     exact dvd_zero _
   have hbox:InBox (Part42.caps W) Part41.bank:=hu.box l W hW
   rw [hg,Part42.caps_mul (pow_ne_zero _ hE) hgn,Part42.caps_pow hE] at hbox
-  change InBox (((shape4 E).scale (e-10)).plus (shape4 g)) Part41.bank at hbox
+  change InBox (((shape4 E).scale (e-14)).plus (shape4 g)) Part41.bank at hbox
   simp only [InBox,Part41.bank,K1_13.Shape.scale,K1_13.Shape.plus] at hbox
   omega
 
@@ -1001,7 +983,7 @@ variable {ι:Type*} {D:Part41.Surfaces F ι}
 structure Retained (U:Rows F) (E:Jets F) (D:Part41.Surfaces F ι):Prop where
   source:Source U
   ne:E ≠ 0
-  early:ByDelay U E 10
+  early:ByDelay U E 14
   complete:Complete U E
   avoids: ∀ i ∈ D.T,E ∉ D.P i
   orders: ∀ l,∀ W ∈ U l,Part41.OnAll D (l-3) W
@@ -1018,7 +1000,7 @@ theorem Retained.direct (R:Retained U E D)
     (hup:e ≤ certifiedDelay (shape4 f).b (shape4 f).j v)
     {u cost:ℕ}
     (hcost:u * B_A (Part41.chart (shape4 f)) (Part41.ch (shape4 f))
-      (Part41.clip (Part41.residual (shape4 E) (e-10))) ≤ (e-3)*cost) :
+      (Part41.clip (Part41.residual (shape4 E) (e-14))) ≤ (e-3)*cost) :
     Part41.DirectInput D u f cost:=by
   by_cases h: ∀ i ∈ D.T,f ∉ D.P i
   · exact Or.inl h
@@ -1039,7 +1021,7 @@ theorem Retained.companion (R:Retained U E D)
     (hm: ¬ f ∣ E) (hv:v ≤ Part42.weight E) (hlo:10 < e)
     (hup:e ≤ certifiedDelay (shape4 f).b (shape4 f).j v) :
     ∃ Q:Jets F,Q ≠ 0 ∧ IsRelPrime f Q ∧
-      InBox (shape4 Q) (Part41.residual (shape4 E) (e-10)) ∧ Part41.OnAll D (e-3) Q:=by
+      InBox (shape4 Q) (Part41.residual (shape4 E) (e-14)) ∧ Part41.OnAll D (e-3) Q:=by
   obtain ⟨l,W,hW,a,hl,hd,hn,hdiv⟩:=
     attaining R.source hi ht R.ne R.early R.complete hm hv hlo hup
   exact Part41.derivative_companion D hi ht hp (R.source.box l W hW)
@@ -1055,7 +1037,7 @@ theorem Retained.padded_price (R:Retained U E D) (mix:Part41.MixedPairs D)
     (hup:e ≤ certifiedDelay (shape4 f).b (shape4 f).j v)
     {s q:Shape} (hs:InBox (shape4 f) s) (hq:InBox q (shape4 E)) :
     1920 * (e-3) * Part41.mass D D.T f ≤
-      B_A (Part41.chart s) (Part41.ch s) (Part41.clip (Part41.residual q (e-10))):=by
+      B_A (Part41.chart s) (Part41.ch s) (Part41.clip (Part41.residual q (e-14))):=by
   by_cases hout: ∀ i ∈ D.T,f ∉ D.P i
   · have hz:Part41.mass D D.T f = 0:=by
       apply Finset.sum_eq_zero
@@ -1071,7 +1053,7 @@ theorem Retained.padded_price (R:Retained U E D) (mix:Part41.MixedPairs D)
     exact ⟨le_max_right _ _,ht.trans_le hs.2.2,le_max_right _ _,f,hi,ht,hp,
       ⟨hs.1.trans (le_max_left _ _),hs.2.1.trans (le_max_left _ _),hs.2.2⟩,
       fun _ hx => ((Part41.mem_through D).mp hx).2⟩
-  have hbox' :InBox (shape4 Q) (Part41.residual q (e-10)):=by
+  have hbox' :InBox (shape4 Q) (Part41.residual q (e-14)):=by
     exact ⟨hbox.1.trans (Nat.sub_le_sub_left (Nat.mul_le_mul_left _ hq.1) _),
       hbox.2.1.trans (Nat.sub_le_sub_left (Nat.mul_le_mul_left _ hq.2.1) _),
       hbox.2.2.trans (Nat.sub_le_sub_left (Nat.mul_le_mul_left _ hq.2.2) _)⟩
@@ -1082,7 +1064,7 @@ theorem Retained.padded_price (R:Retained U E D) (mix:Part41.MixedPairs D)
   · unfold Part41.clip
     refine ⟨le_max_right _ _,?_⟩
     dsimp only
-    have h:=min_le_right (Part41.residual q (e-10)).t ((Part41.residual q (e-10)).j / 3)
+    have h:=min_le_right (Part41.residual q (e-14)).t ((Part41.residual q (e-14)).j / 3)
     omega
   · exact ⟨max_le_max hs.1 hs.2.1,hs.2.1,hs.2.2⟩
 

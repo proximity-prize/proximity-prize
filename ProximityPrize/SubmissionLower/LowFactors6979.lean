@@ -32,12 +32,12 @@ section Exhaustion
 /-- Maximality is expressed by divisibility so that any choice of
 representatives for the associated irreducibles works. -/
 def Head.Full (H:Head w):Prop:=
-  ∀ f:Jets,Irreducible f → 0 < (shape4 f).t → delay w f ≤ 10 → f ∣ H.product
+  ∀ f:Jets,Irreducible f → 0 < (shape4 f).t → delay w f ≤ (if 12 ≤ (shape4 f).j then 14 else 13) → f ∣ H.product
 
 theorem Head.Full.delay_of_incidence {H:Head w} (h:H.Full)
     {P:Surface} (ha:H.product ∉ P) {f:Jets} (hf:Irreducible f)
     (ht:0 < (shape4 f).t) (hm:f ∈ P):10 < delay w f:=
-  lt_of_not_ge fun hd => ha (P.mem_of_dvd (h f hf ht hd) hm)
+  lt_of_not_ge fun hd => ha (P.mem_of_dvd (h f hf ht (by split <;> omega)) hm)
 
 private theorem rel_insert {H:Head w} {f:Jets} (hf:Irreducible f)
     (hd: ¬ f ∣ H.product) :
@@ -54,7 +54,7 @@ private theorem rel_insert {H:Head w} {f:Jets} (hf:Irreducible f)
     · exact (h _ hxm).symm
     · exact H.rel _ hxm _ hy hne
 
-theorem early_top {f:Jets} (hd:delay w f ≤ 10): (shape4 f).t < K1.p:=by
+theorem early_top {f:Jets} (hd:delay w f ≤ 14): (shape4 f).t < K1.p:=by
   obtain ⟨W,hn,hW,hu⟩:=Part21.deep_generator w
   have hn' :Part21.generic W ≠ 0:=by
     intro hz
@@ -62,8 +62,8 @@ theorem early_top {f:Jets} (hd:delay w f ≤ 10): (shape4 f).t < K1.p:=by
     rw [hz,MvPolynomial.support_zero] at hs
     exact hn (MvPolynomial.support_eq_empty.mp hs.symm)
   have hv:f ∣ Part21.generic W:=
-    (dvd_pow_self f (by omega:333-delay w f ≠ 0)).trans (delay_spec w f 333 W hW)
-  have hb: (Part21.generic W).totalDegree ≤ 32160:= (bank_box 333 hu).1
+    (dvd_pow_self f (by omega:307-delay w f ≠ 0)).trans (delay_spec w f 307 W hW)
+  have hb: (Part21.generic W).totalDegree ≤ 32160:= (bank_box 307 hu).1
   exact ((f.degreeOf_le_totalDegree 3).trans
     ((MvPolynomial.totalDegree_le_of_dvd_of_isDomain hv hn').trans hb)).trans_lt (by decide)
 
@@ -80,6 +80,7 @@ theorem full_head (w:Word): ∃ H:Head w,H.Full:=by
         top:=by simp
         rel:=by simp
         early:=by intro r W _; simp
+        selected:=by simp
       }
       exact ⟨H,Nat.zero_le _⟩
     | succ n ih =>
@@ -87,7 +88,8 @@ theorem full_head (w:Word): ∃ H:Head w,H.Full:=by
       have hm: ¬ H.Full:=fun h => hnone ⟨H,h⟩
       unfold Head.Full at hm
       push Not at hm
-      obtain ⟨f,hf,ht,hd,hnf⟩:=hm
+      obtain ⟨f,hf,ht,hs,hnf⟩:=hm
+      have hd:delay w f ≤ 14:=hs.trans (by split <;> decide)
       have hnot:f ∉ H.factors:=fun h => hnf (dvd_prod_of_mem (fun x:Jets => x) h)
       have rel:=rel_insert (H:=H) hf hnf
       have hE:Early w (∏ g ∈ insert f H.factors,g):=by
@@ -96,7 +98,7 @@ theorem full_head (w:Word): ∃ H:Head w,H.Full:=by
         intro g hg
         rcases mem_insert.mp hg with hgf | hg
         · subst g
-          exact (pow_dvd_pow _ (by omega:r-10 ≤ r-delay w f)).trans (delay_spec w f r W hW)
+          exact (pow_dvd_pow _ (by omega:r-14 ≤ r-delay w f)).trans (delay_spec w f r W hW)
         · have h:g ∣ H.product:=dvd_prod_of_mem (fun x:Jets => x) hg
           exact (pow_dvd_pow_of_dvd h _).trans (H.early r W hW)
       let J:Head w:= {
@@ -113,6 +115,11 @@ theorem full_head (w:Word): ∃ H:Head w,H.Full:=by
           · exact H.top g hg
         rel:=rel
         early:=hE
+        selected:=by
+          intro g hg r W hW
+          rcases mem_insert.mp hg with rfl | hg
+          · exact (pow_dvd_pow _ (Nat.sub_le_sub_left hs _)).trans (delay_spec w g r W hW)
+          · exact H.selected g hg r W hW
       }
       refine ⟨J,?_⟩
       change n+1 ≤ ∑ g ∈ insert f H.factors,ν g
@@ -121,8 +128,8 @@ theorem full_head (w:Word): ∃ H:Head w,H.Full:=by
         (lt_of_lt_of_le ht (show (shape4 f).t ≤ (shape4 f).b from
           f.degreeOf_le_totalDegree 3)).trans_le (Nat.le_add_right _ _)
       omega
-  obtain ⟨H,h⟩:=grow 64
-  exact (by decide: ¬ (64:ℕ) ≤ 63) (h.trans H.weight_le)
+  obtain ⟨H,h⟩:=grow 71
+  exact (by decide: ¬ (71:ℕ) ≤ 70) (h.trans H.weight_le)
 
 /-- Numerical lower bound on the delay in the presence of the entire
 early product. It uses the same mass, even for prefix pricing. -/
@@ -130,7 +137,7 @@ theorem Head.delay_test (H:Head w) {f:Jets} (hf:Irreducible f)
     (hd: ¬ f ∣ H.product) {v k:ℕ} (hv:v ≤ ν H.product)
     (ht:81 * 101794^5 < scale *
       (ν f * (Part28.mass - (k-1)*Part28.supportSize) +
-        v * (Part28.mass - 10*Part28.supportSize))) :
+        v * (Part28.mass - 14*Part28.supportSize))) :
     k ≤ delay w f:=by
   have hnot:f ∉ H.factors:=fun h => hd (dvd_prod_of_mem (fun x:Jets => x) h)
   have hn: ∀ g ∈ insert f H.factors,g ≠ 0:=by
@@ -149,10 +156,10 @@ theorem Head.delay_test (H:Head w) {f:Jets} (hf:Irreducible f)
 are exclusion by the early product, (6.1), and the individual box test.
 The last alternative also covers the exceptional small shapes. -/
 def DelayCheck (H:Head w) (f:Jets) (e:ℕ):Prop:=
-  e = 11 ∨
+  e ≤ (if 12 ≤ (shape4 f).j then 15 else 14) ∨
   (81 * 101794^5 < scale *
     (ν f * (Part28.mass - (e-1)*Part28.supportSize) +
-     ν H.product * (Part28.mass - 10*Part28.supportSize))) ∨
+     ν H.product * (Part28.mass - 14*Part28.supportSize))) ∨
   (e-1 ≤ Part21.layers ∧
     (e-1) * Part28.supportSize +
       (∑ i ∈ range (Part21.layers-(e-1)),
@@ -162,15 +169,17 @@ theorem Small.of_test {H:Head w} (hH:H.Full) (ha: ∀ P ∈ T,H.product ∉ P)
     {f:Jets} (hi:Irreducible f) (ht:0 < (shape4 f).t) (hp: (shape4 f).t < K1.p)
     {e u cost:ℕ} (he:10 < e) (test:DelayCheck H f e)
     (hprice:u * B_A (Part41.chart (shape4 f)) (Part41.ch (shape4 f))
-      (Part41.clip (Part41.residual (shape4 H.product) (e-10))) ≤ (e-3)*cost) :
+      (Part41.clip (Part41.residual (shape4 H.product) (e-14))) ≤ (e-3)*cost) :
     Small H T u f cost:=by
   by_cases h: ∀ P ∈ T,f ∉ P
   · exact Or.inl h
   push Not at h
   obtain ⟨P,hP,hm⟩:=h
-  refine Or.inr (Or.inr ⟨hi,ht,hp,e,he,?_,hprice⟩)
-  rcases test with rfl | hmass | ⟨hle,hbox⟩
-  · exact hH.delay_of_incidence (ha P hP) hi ht hm
+  refine Or.inr (Or.inr ⟨hi,ht,hp,Or.inl ⟨e,he,?_,hprice⟩⟩)
+  rcases test with hfloor | hmass | ⟨hle,hbox⟩
+  · have hh:(if 12 ≤ (shape4 f).j then 15 else 14) = (if 12 ≤ (shape4 f).j then 14 else 13)+1:=by split <;> decide
+    rw [hh] at hfloor
+    exact hfloor.trans (Nat.succ_le_of_lt (lt_of_not_ge fun hd => ha P hP (P.mem_of_dvd (hH f hi ht hd) hm)))
   · exact H.delay_test hi (fun h => ha P hP (P.mem_of_dvd h hm)) le_rfl hmass
   · have:=delay_box (w:=w) hi.ne_zero ht hle hbox
     omega
@@ -282,9 +291,9 @@ structure LocalPayments (Γ:Finset K) (s:Messages) (H:Head w) (S:Finset Jets) wh
   base:Jets → ℕ
   extra:Jets → ℕ
   base_rate: ∀ f ∈ S,121 * base f ≤
-    1890838075846440 * ((shape4 f).b + 4*(shape4 f).j)
+    1975000000000000 * ((shape4 f).b + 5*(shape4 f).j)
   extra_rate: ∀ f ∈ S,delay w f ≤ 89 →
-    63 * extra f ≤ 1236256091752390 * ν f
+    63 * extra f ≤ 480500000000000 * ν f
   deleted:Jets → Finset K
   del_cost: ∀ f ∈ S,(deleted f).card ≤
     base f + if delay w f ≤ 89 then extra f else 0
@@ -333,7 +342,7 @@ theorem LocalPayments.settle (D:LocalPayments Γ s H S)
     (hp:Point Γ s R) (hs:RadicalFactors (Part21.generic R) S)
     (hc: ∀ a ∈ Γ,∃ f ∈ S,f ∈ mark s a)
     (pay: (D.assemble hs hc).Payable) :
-    Γ.card ≤ 266104228462741979 ∧ Γ.card ≤ 272222213754976429:=
+    Γ.card ≤ 274749167923939446 ∧ Γ.card ≤ 274749167923939446:=
   (D.assemble hs hc).settle hp pay
 
 end LocalPayments

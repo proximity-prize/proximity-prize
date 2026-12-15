@@ -452,7 +452,7 @@ private def c_64_3_3 : I2Cert := (E [43,43,35])
 private theorem ok_64_3_3 : checkEntry [1, 4, 8, 16] 3 3 c_64_3_3 = true := by rw [checkEntryF_eq]; decide +kernel
 private def c_64_4_0 : I2Cert := (S 2 336271 (S 2 275 (S 0 341 (L 38) (E [39,39])) (S 0 341 (L 38) (E [39,39]))) (E [15,39]))
 private theorem ok_64_4_0 : checkEntry [1, 4, 8, 16] 4 0 c_64_4_0 = true := by rw [checkEntryF_eq]; decide +kernel
-private def c_64_4_4 : I2Cert := (S 2 264706145 (S 2 14666 (S 2 104 (E [15,44]) (S 0 341 (L 38) (S 3 341 (L 38) (E [46,15,45])))) (S 0 341 (L 38) (S 3 341 (L 38) (E [46,47,39])))) (S 0 341 (E [14,38]) (S 3 341 (E [46,38]) (E [46,46,39]))))
+private def c_64_4_4 : I2Cert := (S 2 264706145 (S 2 14666 (S 2 104 (E [15,44]) (S 0 341 (L 38) (S 3 341 (L 38) (E [46,15,45])))) (S 0 341 (E [46,36]) (S 3 341 (E [39,36]) (E [46,47,39])))) (S 0 341 (E [14,38]) (S 3 341 (E [46,38]) (E [46,46,39]))))
 private theorem ok_64_4_4 : checkEntry [1, 4, 8, 16] 4 4 c_64_4_4 = true := by rw [checkEntryF_eq]; decide +kernel
 private def c_64_5_0 : I2Cert := (S 0 336271 (E [39,39]) (S 2 336271 (E [15,39]) (E [47,47,45])))
 private theorem ok_64_5_0 : checkEntry [1, 4, 8, 16] 5 0 c_64_5_0 = true := by rw [checkEntryF_eq]; decide +kernel
@@ -524,11 +524,11 @@ private def c_64_11_11 : I2Cert := (S 3 17591767073024 (E [43,43,43,43]) (E [47,
 private theorem ok_64_11_11 : checkEntry [1, 4, 8, 16] 11 11 c_64_11_11 = true := by rw [checkEntryF_eq]; decide +kernel
 private def c_64_12_0 : I2Cert := (E [46,44])
 private theorem ok_64_12_0 : checkEntry [1, 4, 8, 16] 12 0 c_64_12_0 = true := by rw [checkEntryF_eq]; decide +kernel
-private def c_64_12_4 : I2Cert := (S 3 2690591 (S 2 264706145 (S 3 1063 (S 2 14666 (E [15,46]) (S 0 341 (E [15,44]) (E [14,15,45]))) (S 2 14666 (S 0 7 (E [46,44]) (E [46,47,45])) (S 0 341 (L 44) (E [14,15,45])))) (S 3 1063 (S 0 341 (E [15,15,14,46]) (E [14,14,15,15,15,45])) (E [15,15,14,46]))) (E [46,47,46]))
+private def c_64_12_4 : I2Cert := (S 3 2690591 (S 2 264706145 (S 3 1063 (S 2 14666 (S 0 7 (E [46,46]) (E [46,47,45])) (S 0 341 (E [15,44]) (E [14,15,45]))) (S 2 14666 (S 0 7 (E [46,44]) (E [46,47,45])) (S 0 341 (L 44) (E [14,15,45])))) (S 3 1063 (S 0 341 (E [15,15,14,46]) (E [14,14,15,15,15,45])) (S 0 7 (E [47,46,44,46]) (E [47,46,47,47,47,45])))) (E [46,47,46]))
 private theorem ok_64_12_4 : checkEntry [1, 4, 8, 16] 12 4 c_64_12_4 = true := by rw [checkEntryF_eq]; decide +kernel
 private def c_64_12_8 : I2Cert := (E [46,47])
 private theorem ok_64_12_8 : checkEntry [1, 4, 8, 16] 12 8 c_64_12_8 = true := by rw [checkEntryF_eq]; decide +kernel
-private def c_64_12_12 : I2Cert := (S 1 255 (E [46,14,46]) (E [44,46,46]))
+private def c_64_12_12 : I2Cert := (S 1 255 (S 0 15 (E [46,46,46]) (E [45,45,46])) (E [44,46,46]))
 private theorem ok_64_12_12 : checkEntry [1, 4, 8, 16] 12 12 c_64_12_12 = true := by rw [checkEntryF_eq]; decide +kernel
 private def c_64_13_0 : I2Cert := (E [13,13,45])
 private theorem ok_64_13_0 : checkEntry [1, 4, 8, 16] 13 0 c_64_13_0 = true := by rw [checkEntryF_eq]; decide +kernel
@@ -675,7 +675,7 @@ private theorem ok_64_15_6 : checkEntry [1, 4, 8, 16] 15 6 c_64_15_6 = true := b
 private def bp_64_15_7 := fastProfs (nonaffMask [1, 4, 8, 16]) (slotsMaskOf [1, 4, 8, 16] 15) (slotsMaskOf [1, 4, 8, 16] 7)
 private def cur_64_15_7_0 := partCur [1, 4, 8, 16] 15 7
 private def cur_64_15_7_2 := splitIn cur_64_15_7_0 3 2690591
-private def sub_64_15_7_3 : I2Cert := (S 0 66263137 (S 2 264706145 (S 1 264706145 (E [39,39,39,39]) (E [15,47,47,47,15,47,15,39])) (E [15,39,15,39,47,47,15,39])) (S 0 15 (E [47,47,47,39,47,39,47,39]) (E [47,47,47,39,47,39,47,39])))
+private def sub_64_15_7_3 : I2Cert := (S 0 66263137 (S 2 264706145 (S 1 264706145 (S 0 4904 (E [39,47,47,39]) (E [47,47,47,47,47,47,39,39])) (E [15,47,47,47,15,47,15,39])) (E [15,39,15,39,47,47,15,39])) (S 0 15 (E [47,47,47,39,47,39,47,39]) (E [47,47,47,39,47,39,47,39])))
 private theorem ok_sub_64_15_7_3 : checkI2Cert booksS2 bp_64_15_7 [1, 4, 8, 16] cur_64_15_7_2 sub_64_15_7_3 = true := by rw [← checkI2CertF_eq]; decide +kernel
 private def cur_64_15_7_5 := splitOut cur_64_15_7_0 3 2690591
 private def cur_64_15_7_6 := splitIn cur_64_15_7_5 0 66263137
@@ -699,7 +699,7 @@ private def sub_64_15_7_23 : I2Cert := (E [47,15,15,15,15,47,15,15,15,15,47,15,1
 private theorem ok_sub_64_15_7_23 : checkI2Cert booksS2 bp_64_15_7 [1, 4, 8, 16] cur_64_15_7_22 sub_64_15_7_23 = true := by rw [← checkI2CertF_eq]; decide +kernel
 private def cur_64_15_7_25 := splitOut cur_64_15_7_21 3 1329
 private def cur_64_15_7_26 := splitIn cur_64_15_7_25 3 11
-private def sub_64_15_7_27 : I2Cert := (E [47,15,15,15,15,47,15,15,15,15,47,15,15,15,15,39])
+private def sub_64_15_7_27 : I2Cert := (E [47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47])
 private theorem ok_sub_64_15_7_27 : checkI2Cert booksS2 bp_64_15_7 [1, 4, 8, 16] cur_64_15_7_26 sub_64_15_7_27 = true := by rw [← checkI2CertF_eq]; decide +kernel
 private def cur_64_15_7_29 := splitOut cur_64_15_7_25 3 11
 private def cur_64_15_7_30 := splitIn cur_64_15_7_29 0 4505

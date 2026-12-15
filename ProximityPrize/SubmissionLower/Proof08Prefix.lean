@@ -55,7 +55,7 @@ private theorem plain (b j i:ℕ) :
 /-- Only the endpoints 0 and n need polynomial evaluation. -/
 theorem short_rect {b j n:ℕ}
     (hc:n*b ≤ 32160 ∧ n*j ≤ 13920 ∧
-      51840*(10*supportSize) + rectSum 32160 b j 0 n < 51840*mass)
+      51840*(14*supportSize) + rectSum 32160 b j 0 n < 51840*mass)
     (hxy: ∀ i ≤ n,13920-i*j ≤ 32160-i*b) :
     prefixBound b j n < Part27.mass:=by
   obtain ⟨hb,hj,hs⟩:=hc
@@ -64,7 +64,7 @@ theorem short_rect {b j n:ℕ}
       (Nat.mul_le_mul_left 864 (plain b j i)) _).trans (rectangle_raw hx hy h))
     32160 b 0 n (Nat.zero_le _) hb hj (fun i _ hi => ⟨le_rfl,hxy i hi⟩)
   rw [show Part41.prefixMass (layerBound b j) 0 = 0 by simp [Part41.prefixMass]] at h
-  change 10*supportSize + Part41.prefixMass (layerBound b j) n < mass
+  change 14*supportSize + Part41.prefixMass (layerBound b j) n < mass
   omega
 
 private def debitAt (b j i:ℕ):=
@@ -225,7 +225,7 @@ private theorem projected_saving {b j : ℕ} (h : b ≤ 29 ∧ 6 ≤ j ∧ j ≤
 
 theorem projected_rect {b j n:ℕ}
     (hc:b ≤ 29 ∧ 6 ≤ j ∧ j ≤ 10 ∧ 400 ≤ n ∧ n*b ≤ 32160 ∧ n*j ≤ 13920 ∧
-      51840*(10*supportSize) + rectSum 32160 b j 0 n < 51840*(mass+1311000000000000))
+      51840*(14*supportSize) + rectSum 32160 b j 0 n < 51840*(mass+1311000000000000))
     (hxy: ∀ i ≤ n,13920-i*j ≤ 32160-i*b)
     (ha : ∀ i ≤ 400, Active b j i) :
     prefixBound b j n < Part27.mass:=by
@@ -237,12 +237,12 @@ theorem projected_rect {b j n:ℕ}
   rw [show Part41.prefixMass (enlarged b j 400) 0 = 0 by simp [Part41.prefixMass]] at h
   have hd:=debit_paid (b:=b) (j:=j) hk
   have he:=projected_saving (b:=b) (j:=j) ⟨hb,hj,hj'⟩
-  change 10*supportSize + Part41.prefixMass (layerBound b j) n < mass
+  change 14*supportSize + Part41.prefixMass (layerBound b j) n < mass
   omega
 
-private theorem projected_short {b j n:ℕ} (p k:ℕ)
+theorem projected_short {b j n:ℕ} (p k:ℕ)
     (hc:j ≤ b ∧ p ≤ n ∧ k ≤ n ∧ p*b ≤ 32160 ∧ n*j ≤ 13920 ∧
-      51840*(10*supportSize) + rectSum 32160 b j 0 p + rectSum 13920 j j p n +
+      51840*(14*supportSize) + rectSum 32160 b j 0 p + rectSum 13920 j j p n +
         minusSum b j k < 51840*mass + plusSum b j k)
     (h₁: ∀ i ≤ p,13920-i*j ≤ 32160-i*b)
     (h₂: ∀ i,p < i → i ≤ n → 32160-i*b ≤ 13920-i*j)
@@ -261,63 +261,8 @@ private theorem projected_short {b j n:ℕ} (p k:ℕ)
   rw [show Part41.prefixMass (enlarged b j k) 0 = 0 by simp [Part41.prefixMass]] at hL
   have he:=debit_sum hj ha
   have hd:=debit_paid (b:=b) (j:=j) hk
-  change 10*supportSize + Part41.prefixMass (layerBound b j) n < mass
+  change 14*supportSize + Part41.prefixMass (layerBound b j) n < mass
   omega
-
-theorem exhausted23:prefixBound 23 8 1339 < Part27.mass:=
-  projected_short 1216 1216 (by decide) (by intros; omega) (by intros; omega)
-    (by intro i hi; norm_num [Active,Part27.lastDebit] <;> omega)
-
-theorem exhausted18:prefixBound 18 9 1264 < Part27.mass:=
-  projected_short 1264 1158 (by decide) (by intros; omega) (by intros; omega)
-    (by intro i hi; norm_num [Active,Part27.lastDebit] <;> omega)
-
-theorem exhausted11:prefixBound 11 10 1158 < Part27.mass:=
-  projected_short 1158 1069 (by decide) (by intros; omega) (by intros; omega)
-    (by intro i hi; norm_num [Active,Part27.lastDebit] <;> omega)
-
-theorem exhausted12:prefixBound 12 10 1158 < Part27.mass:=
-  projected_short 1158 1069 (by decide) (by intros; omega) (by intros; omega)
-    (by intro i hi; norm_num [Active,Part27.lastDebit] <;> omega)
-
-/-- At (4,11) drop the growing part of the triangle's width.
-This dispenses with a sharp unprojected count at the last boundary. -/
-private theorem rect_inversion {a b c d e f g x y:ℕ}
-    (hu:51840 * a ≤ 51840 * 0 + b)
-    (he:51840 * c + d = e)
-    (hm:c ≤ f)
-    (hd:g + f ≤ a)
-    (hs:51840*x + b + d < 51840*y + e):x + g < y:=by omega
-
-private theorem convert_prefix (b j n:ℕ)
-    (h:10*supportSize + Part41.prefixMass (layerBound b j) n < mass) :
-    prefixBound b j n < Part27.mass:=h
-
-theorem exhausted04:prefixBound 4 11 1069 < Part27.mass:=by
-  have ha: ∀ i ≤ 993,Active 4 11 i:=by
-    intro i hi
-    norm_num [Active,Part27.lastDebit] <;> omega
-  have ha' : ∀ i ≤ 993,Active 11 11 i:=by
-    intro i hi
-    norm_num [Active,Part27.lastDebit] <;> omega
-  have hr (i «X» «Y» :ℕ) (hx:32160-i*4 ≤ «X») (hy:13920-i*11 ≤ «Y») (hxy: «Y» ≤ «X») :
-      864*enlarged 4 11 993 i + («Y»+6)^3*(11*«Y») ≤ («Y»+6)^3*(24*«X»+30):=
-    (Nat.add_le_add_right (Nat.mul_le_mul_left 864 (enlarged_le ha i)) _).trans
-      (rectangle_raw hx hy hxy)
-  have hu:=rect_segment (b:=4) (j:=11) (d:=enlarged 4 11 993) hr 32160 4 0 1069
-    (by decide) (by decide) (by decide) (by intros; omega)
-  rw [show Part41.prefixMass (enlarged 4 11 993) 0 = 0 by simp [Part41.prefixMass]] at hu
-  have he:=debit_sum (b:=11) (j:=11) le_rfl ha'
-  have hm:Part41.prefixMass (debitAt 11 11) 993 ≤ Part41.prefixMass (debitAt 4 11) 993:=by
-    unfold Part41.prefixMass
-    apply sum_le_sum
-    intro i hi
-    unfold debitAt
-    exact Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (by omega))
-  have hd:=debit_paid (b:=4) (j:=11) (k:=993) (n:=1069) (by decide)
-  have hs:51840*(10*supportSize) + rectSum 32160 4 11 0 1069 + minusSum 11 11 993 <
-      51840*mass + plusSum 11 11 993:=by decide
-  exact convert_prefix 4 11 1069 (rect_inversion hu he hm hd hs)
 
 end
 end Koala6979.Proof08

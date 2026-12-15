@@ -26,97 +26,26 @@ variable {z root «X» v:Shape} {m n u p d cap:ℕ}
   {w:Word} {Γ:Finset K} {s:Messages} {hm:Part19.Messages6979 w Γ s}
   {H:Head w} {f W G:Jets}
 
-def Last (b j n:ℕ):Prop:=
-  (b = 23 ∧ j = 8 ∧ n = 1339) ∨ (b = 18 ∧ j = 9 ∧ n = 1264) ∨
-  (b = 11 ∧ j = 10 ∧ n = 1158) ∨ (b = 12 ∧ j = 10 ∧ n = 1158) ∨
-  (b = 4 ∧ j = 11 ∧ n = 1069)
-
-def Schedule (z:Shape) (cap:ℕ):Prop:=
-  dot (raiseIndex vFull 315) (clip bank) < 1920*315*495*(cap+1) ∨
-  (InBox ⟨2,4,1⟩ z ∧
-    dot (raiseIndex vDiv 300) (clip (Part41.residual z 484)) < 1920*300*484*(cap+1)) ∨
-  (1 ≤ z.t ∧ ∃ n,Part27.prefixBound z.b z.j n < Part27.mass ∧
-    (PrefixTest z (Part27.rootBox z.b z.j n) cap ∨ Last z.b z.j n))
-
-theorem schedule (hz:z.b+5*z.j ≤ 63)
-    (ht:3 ≤ z.j → Part28.third z.b z.j ≤ z.t)
-    (hr:Route z.b z.j cap):Schedule z cap:=by
-  have pos (hj:3 ≤ z.j):1 ≤ z.t:= (le_max_left _ _).trans (ht hj)
-  rcases hr with h | ⟨hb,hj,h⟩ | ⟨hj,n,l,tab,h⟩ | ⟨hj,h⟩
-  · left
-    rw [mul_comm _ (cap+1),← Nat.div_lt_iff_lt_mul (by decide:0 < 1920*315*495)]
-    exact Nat.lt_succ_of_le h
-  · have h₁:=pos (by omega)
-    refine Or.inr (Or.inl ⟨⟨hb,hj,h₁⟩,?_⟩)
-    have he:InBox (Part41.residual z 484) (Part41.residual ⟨z.b,z.j,1⟩ 484):=
-      ⟨le_refl _,le_refl _,Nat.sub_le_sub_left (Nat.mul_le_mul_left _ h₁) _⟩
-    have hc:=clip_mono he
-    have hmono (v:Shape):dot v (clip (Part41.residual z 484)) ≤
-        dot v (clip (Part41.residual ⟨z.b,z.j,1⟩ 484)):=
-      Nat.add_le_add (Nat.add_le_add (Nat.mul_le_mul_left v.b hc.1)
-        (Nat.mul_le_mul_left v.j hc.2.1)) (Nat.mul_le_mul_left v.t hc.2.2)
-    rw [mul_comm _ (cap+1),← Nat.div_lt_iff_lt_mul (by decide:0 < 1920*300*484)]
-    exact Nat.lt_succ_of_le ((Nat.div_le_div_right (hmono _)).trans h)
-  · exact Or.inr (Or.inr ⟨pos hj,n,tab.short,
-      Or.inl (prefix_test tab rfl rfl (ht hj) hz h)⟩)
-  · refine Or.inr (Or.inr ⟨pos hj,?_⟩)
-    rcases h with ⟨b,j⟩ | ⟨b,j⟩ | ⟨b,j⟩ | ⟨b,j⟩ | ⟨b,j⟩ <;> rw [b,j]
-    · exact ⟨1339,Proof08.exhausted23,Or.inr (by unfold Last; decide)⟩
-    · exact ⟨1264,Proof08.exhausted18,Or.inr (by unfold Last; decide)⟩
-    · exact ⟨1158,Proof08.exhausted11,Or.inr (by unfold Last; decide)⟩
-    · exact ⟨1158,Proof08.exhausted12,Or.inr (by unfold Last; decide)⟩
-    · exact ⟨1069,Proof08.exhausted04,Or.inr (by unfold Last; decide)⟩
-
-/-- The retained strategy reserves the original ledger price. The early-fibre
-surcharge is accounted for separately in Merge03. -/
 def charge (H:Head w):=price (shape4 H.product).b (shape4 H.product).j
 
-theorem head_schedule (H:Head w) :
-    Schedule (shape4 H.product) (Part27.combinedBudget - charge H):=
-  schedule (head_weight H) (head_third H) (head_route H)
-
-/-- Specialize the row test to the actual remaining number of layers. -/
-theorem delay_test (H:Head w) (f:Jets) (ht:0 < (shape4 f).t)
-    {e:ℕ} (he:10 < e)
-    (h:e ≤ Proof08.certifiedDelay (shape4 f).b (shape4 f).j (ν H.product)) :
-    DelayCheck H f e:=by
-  have hn:0 < (shape4 f).b + 5*(shape4 f).j:=by
-    have:= (Proof07.index_range f).2
-    omega
-  by_cases eq:e = 11
-  · exact Or.inl eq
-  right
-  unfold Proof08.certifiedDelay at h
-  rcases le_max_iff.mp h with hh | hh
-  · left
-    by_contra! bad
-    have fail:Proof08.delay ((shape4 f).b+5*(shape4 f).j) (ν H.product) ≤ e-1:=
-      (Proof08.delay_exact hn (head_weight H)).mpr ⟨by omega,bad⟩
-    omega
-  · right
-    have hc:Proof08.corner (shape4 f).b (shape4 f).j ≤ 15:=by
-      unfold Proof08.corner
-      split_ifs <;> omega
-    refine ⟨le_trans (by omega:e-1 ≤ 15) (by decide),?_⟩
-    by_contra! bad
-    have fail:=Proof08.corner_le (b:= (shape4 f).b) (j:= (shape4 f).j)
-      (d:=e-1) (n:=Part21.layers-(e-1)) bad
-    omega
-
-theorem delay_cutoff (full:H.Full) (hi:Irreducible f) (ht:0 < (shape4 f).t)
-    (hn: ¬ f ∣ H.product) :
-    Proof08.certifiedDelay (shape4 f).b (shape4 f).j (ν H.product) ≤ delay w f:=by
-  have he:10 < Proof08.certifiedDelay (shape4 f).b (shape4 f).j (ν H.product):=by
-    unfold Proof08.certifiedDelay Proof08.delay
-    exact lt_of_lt_of_le (by decide:10 < 11)
-      (le_trans (le_max_left 11 _) (le_max_left _ _))
-  rcases delay_test H f ht he le_rfl with h | h | ⟨hl,h⟩
-  · rw [h]
-    change 10 < delay w f
-    exact lt_of_not_ge fun hd => hn (full f hi ht hd)
-  · exact H.delay_test hi hn le_rfl h
-  · have hd:=delay_box (w:=w) hi.ne_zero ht hl h
-    omega
+theorem delay_cutoff (full : H.Full) (hi : Irreducible f)
+    (ht : 0 < (shape4 f).t) (hnot : ¬ f ∣ H.product)
+    :
+    Proof08.certifiedDelay (shape4 f).b (shape4 f).j (ν H.product) ≤ delay w f := by
+  have he : Proof08.ByDelay (Part21.U w) H.product 14 :=
+    fun i _ hx => H.early.span i hx
+  have hc : Proof08.Complete (Part21.U w) H.product := by
+    intro g hg hgt hd
+    apply full g hg hgt
+    have e:Proof08.floor85 (shape4 g).j - 1 =
+        (if 12 ≤ (shape4 g).j then 14 else 13):=by
+      unfold Proof08.floor85
+      split <;> decide
+    rw [←e]
+    exact Nat.find_min' (delay_exists w g)
+      (fun i W hW => hd i _ (Part21.generator_mem hW))
+  exact Proof08.retained_delay (source w) hi ht H.ne he hc hnot
+    (fun i _ hx => (delay_spec w f).span i hx) le_rfl
 
 theorem small (D:Proof07.Retained hm) (full:H.Full)
     (avoid: ∀ P ∈ D.T,H.product ∉ P) (hi:Irreducible f) (hp: (shape4 f).b < K1.p)
@@ -127,11 +56,13 @@ theorem small (D:Proof07.Retained hm) (full:H.Full)
     · obtain ⟨g,_,ht,hb,hreg⟩:=D.lower_lift hi hz hp meet
       exact Or.inr (Or.inl ⟨hz,⟨g,ht,hb,hreg⟩,(rate meet).1 hz⟩)
     have ht:=Nat.pos_of_ne_zero hz
-    obtain ⟨e,he,hcut,hpay⟩:= (rate meet).2 ht
+    rcases (rate meet).2 ht with ⟨e,he,hcut,hpay⟩ | hesc
+    case inr =>
+      exact Or.inr (Or.inr ⟨hi,ht,(f.degreeOf_le_totalDegree 3).trans_lt hp,Or.inr ⟨hp,hesc⟩⟩)
     obtain ⟨P,hP,hf⟩:=meet
     have hd:=delay_cutoff full hi ht (fun dvd => avoid P hP (P.mem_of_dvd dvd hf))
     exact Or.inr (Or.inr ⟨hi,ht,(f.degreeOf_le_totalDegree 3).trans_lt hp,
-      e,he,hcut.trans hd,hpay⟩)
+      Or.inl ⟨e,he,hcut.trans hd,hpay⟩⟩)
   exact Or.inl fun P hP hf => meet ⟨P,hP,hf⟩
 
 private theorem eligible (D:Proof07.Retained hm) (hi:Irreducible f)
@@ -212,7 +143,7 @@ private theorem enumerate (A:Finset Jets) :
 theorem prices (D:Proof07.Retained hm) (full:H.Full)
     (branches: ∀ P ∈ D.T,Branch w P) (avoid: ∀ P ∈ D.T,H.product ∉ P)
     (pack:Packing root v)
-    (rate: ∀ x,Eligible bank x → x.b+5*x.j < m →
+    (rate: ∀ x,Eligible bank x → ¬ Dual84.Large m x.b x.j →
       Direct (shape4 H.product) x u (smallCost p v x))
     (budget:dot v (clip «X») < 1920*u*d*(cap+1))
     (gap:p = 13920 ∨ (p = 32160 ∧ «X» = bank)) (hx:InBox «X» bank)
@@ -250,50 +181,96 @@ theorem prices (D:Proof07.Retained hm) (full:H.Full)
     rw [← im,sum_image inj] at hs
     exact ((Nat.add_le_add_right hs _).trans (bill sp hn hw gap v)).trans_lt budget
 
+open K1_13 (Geom embed)
+open K1_13_6 (GenericField)
+open Koala6978.Jet4.Row4Bank24000 (jetColumns24000)
+open Proof07.Retained (Fees85)
+
+local instance:Fact (Nat.Prime K1.p):= ⟨Koala6978.Jet4.AlgGeo.k1_p_prime⟩
+local instance:CharP Geom K1.p:=charP_of_injective_ringHom embed.injective K1.p
+local instance:CharP (Polynomial Geom) K1.p:=
+  charP_of_injective_ringHom (Polynomial.C_injective (R:=Geom)) K1.p
+local instance:CharP GenericField K1.p:=
+  charP_of_injective_ringHom (IsFractionRing.injective (Polynomial Geom) GenericField) K1.p
+
+private theorem broad85 (D:Proof07.Retained hm) (full:H.Full)
+    (branches:∀ P ∈ D.T,Branch w P) (avoid:∀ P ∈ D.T,H.product ∉ P)
+    (hn:W ≠ 0) (hw:InBox (shape4 W) «X») (ho:Part41.OnAll D.data d W)
+    (hx:InBox «X» bank) (gap:32160*«X».j ≤ 13920*«X».b)
+    (fee:∀ u v, Fees85 u v → dot v (clip «X») < 1920*u*d*(cap+1)) :
+    (∑ P ∈ D.T,(D.bin P).card) ≤ cap:=by
+  have source85:D.Source85 jetColumns24000:=
+    ⟨columns_down,columns_box,columns_card,cases_on branches,
+      retained_supply (fun P => (D.bin P).card) branches⟩
+  rw [← D.paid_card]
+  obtain ⟨big,k,a,sp⟩:=Proof05.split_at 350 hn
+  refine D.panel85 source85 fee (Or.inr ⟨rfl,gap⟩) hx hn hw ho sp ?_
+  intro i hi
+  have hd:a i ∣ W:=by
+    rw [sp.eq]
+    exact (dvd_prod_of_mem a hi).trans (dvd_mul_left _ _)
+  have hb:=Proof05.box_trans (Proof05.box_trans (Proof05.box_dvd hn hd) hw) hx
+  obtain ⟨hir,hlt⟩:=sp.small i hi
+  have hs:=small D full avoid hir (hb.1.trans_lt (by decide:bank.b < K1.p))
+    (fun h => full_item (head_weight H) (eligible D hir hb h) hlt)
+  have hc:=Part41.direct_price D.data D.mixed hir.ne_zero
+    (hs.input branches avoid)
+  rw [mul_one] at hc
+  exact hc
+
+private theorem wideGood85 (z:Shape) :
+    InBox (box85 z 0) (wide85 z) ∧ InBox (wide85 z) bank ∧
+    32160*(wide85 z).j ≤ 13920*(wide85 z).b:=by
+  simp only [InBox,wide85,box85,Part41.residual,bank]
+  omega
+
 theorem strategy_at (D:Proof07.Retained hm) (full:H.Full)
     (branches: ∀ P ∈ D.T,Branch w P) (avoid: ∀ P ∈ D.T,H.product ∉ P) :
     ∀ cap,Part27.combinedBudget - charge H ≤ cap →
       Strategy H branches (fun P => (D.bin P).card) cap:=by
   intro cap hc
-  have hr:Route (shape4 H.product).b (shape4 H.product).j cap:=by
-    rcases head_route H with h | ⟨b,j,h⟩ | ⟨j,n,l,t,h⟩ | h
-    · exact Or.inl (h.trans hc)
-    · exact Or.inr (Or.inl ⟨b,j,h.trans hc⟩)
-    · exact Or.inr (Or.inr (Or.inl ⟨j,n,l,t,h.trans hc⟩))
-    · exact Or.inr (Or.inr (Or.inr h))
-  rcases schedule (head_weight H) (head_third H) hr with h | ⟨hb,h⟩ | ⟨ht,k,hk,route⟩
-  · left
-    intro W G hn hw _ hg hg' hon
-    exact prices D full branches avoid (raise_pack full_pack 315)
-      (fun _ => full_item (head_weight H)) h (Or.inr ⟨rfl,rfl⟩)
-      ⟨le_refl _,le_refl _,le_refl _⟩ (by decide) (by decide) hn hw hg hg' hon
-  · refine Or.inr (Or.inl ⟨hb,?_⟩)
-    intro W G hn hw _ hg hg' hon
-    exact prices D full branches avoid (raise_pack divided_pack 300)
-      (fun _ => divided_item (head_weight H) hb) h (Or.inl rfl)
-      ⟨Nat.sub_le _ _,Nat.sub_le _ _,Nat.sub_le _ _⟩ (by decide) (by decide) hn hw hg hg' hon
-  · refine Or.inr (Or.inr ⟨ht,D.free,k,hk,?_⟩)
-    rcases route with test | endpt
-    · exact Or.inl (cut D full avoid test)
-    by_cases newcase : (shape4 H.product).b = 4 ∧ (shape4 H.product).j = 11 ∧ k = 1069
-    · have he : D.T = ∅ := by
-        have hs:=shape_eq H.product
-        rw [hs.2.2] at ht
-        rw [hs.1,hs.2.1] at hk newcase
-        let L:=prefixLayers H.early H.ne ht branches avoid
-        apply L.no_retention hk _ D.free
-        unfold Head.product at newcase
-        rw [newcase.1,newcase.2.1,newcase.2.2]
-        decide
-      left
-      refine ⟨fun _ => 0, fun f _ _ _ => ⟨Or.inl ?_,by simp⟩⟩
-      intro P hP
-      rw [he] at hP
-      exact False.elim (Finset.notMem_empty P hP)
-    · right
-      unfold Last at endpt
-      dsimp only
-      tauto
+  left
+  intro W G hn hw ho _ _ _
+  right
+  refine le_trans ?_ hc
+  rcases D.T.eq_empty_or_nonempty with he | ne
+  · rw [he,sum_empty]
+    exact Nat.zero_le _
+  have pos (hj:3 ≤ (shape4 H.product).j):1 ≤ (shape4 H.product).t:=
+    (le_max_left _ _).trans (head_third H hj)
+  have hr:=head_route H
+  cases hr with
+  | initial h =>
+    exact le_trans (broad85 D full branches avoid hn hw ho ⟨le_rfl,le_rfl,le_rfl⟩
+      (by decide) Proof07.Retained.full_fee85) h
+  | panel hj fee =>
+    obtain ⟨V,_,hv,hvB,hvo,_⟩:=flex85 D branches avoid ne (pos hj) 0 (Or.inl rfl)
+    obtain ⟨sub,bank',gap⟩:=wideGood85 (shape4 H.product)
+    exact broad85 D full branches avoid hv (Proof05.box_trans hvB sub) hvo bank' gap fee
+  | packing hb hj hv n short s v pack ok bound hp ht fee =>
+    have hpos:=pos (by omega)
+    obtain ⟨V,F,hv0,hvB,hvo,hf,hfB,hon⟩:=flex85 D branches avoid ne hpos n short
+    have hcut:InBox ⟨6,5,1⟩ (shape4 H.product):=⟨hb,hj,hpos⟩
+    have old:InBox (box85 (shape4 H.product) n) bank:=
+      ⟨Nat.sub_le _ _,Nat.sub_le _ _,Nat.sub_le _ _⟩
+    have paid:=prices D full branches avoid (raise_pack pack 293)
+      (fun _ => boosted_item (head_weight H) hcut hv ok) fee (Or.inl rfl)
+      old hp ht hv0 hvB hf (Proof05.box_trans hfB bound) hon
+    exact paid.bound avoid D.mixed (k:=399) (Or.inr ⟨rfl,rfl,rfl⟩)
+      hv0 (Proof05.box_trans hvB old) hvo
+  | crossed hj n l tab h =>
+    have paid:=cut D full avoid
+      (prefix_test tab rfl rfl (head_third H hj) (head_weight H) h)
+    exact Strategy.bound (Or.inr (Or.inr ⟨pos hj,D.free,n,tab.short,Or.inl paid⟩)
+      : Strategy H branches (fun P => (D.bin P).card) _) avoid D.mixed
+  | exhausted hj n short stop =>
+    have ht:=pos hj
+    have hs:=shape_eq H.product
+    rw [hs.2.2] at ht
+    rw [hs.1,hs.2.1] at short stop
+    let L:=prefixLayers H.early H.ne ht branches avoid
+    have he:=L.no_retention short stop D.free
+    exact False.elim (ne.ne_empty he)
 
 theorem strategy (D:Proof07.Retained hm) (full:H.Full)
     (branches: ∀ P ∈ D.T,Branch w P) (avoid: ∀ P ∈ D.T,H.product ∉ P) :
@@ -302,7 +279,7 @@ theorem strategy (D:Proof07.Retained hm) (full:H.Full)
 
 theorem accounting (D:Proof07.Retained hm) (full:H.Full)
     (branches: ∀ P ∈ D.T,Branch w P) (avoid: ∀ P ∈ D.T,H.product ∉ P) :
-    charge H + D.paid.card ≤ 251220020465988654:=by
+    charge H + D.paid.card ≤ 256600000000000000:=by
   have hs:= (strategy D full branches avoid).bound avoid D.mixed
   have hf:charge H ≤ Part27.combinedBudget:=head_fee H
   rw [D.paid_card]
@@ -375,17 +352,17 @@ theorem settle (msg:Part19.Messages6979 w Γ s) (full:H.Full)
     (hf:L.price (shape4 H.product).b (shape4 H.product).j ≤ charge H)
     (inc: ∀ f ∈ S,∀ a ∈ (L.assemble hs hc).live,f ∈ mark s a →
       ∀ P ∈ L.primes f,Witness s a P → L.allowed f a P → AtPrime s a P) :
-    Γ.card ≤ 266104228462741979 ∧ Γ.card ≤ 272222213754976429:=
+    Γ.card ≤ 274749167923939446 ∧ Γ.card ≤ 274749167923939446:=
   L.settle hp hs hc (payable msg full L hs hc hf inc)
 
-theorem family {u:P1.Words} {del:Finset P1.I} (M:P1.ModelAt 34007 u del)
-    (F:P1.FamilyAt 179604 M Γ) (lo:1 ≤ M.overhead) (hi:M.overhead ≤ 2380) :
+theorem family {u:P1.Words} {del:Finset P1.I} (M:P1.ModelAt 34047 u del)
+    (F:P1.FamilyAt 179584 M Γ) (lo:1 ≤ M.overhead) (hi:M.overhead ≤ 2418) :
     ∃ (msg:Part19.Messages6979 M.word Γ F.scalar) (H:Head M.word),
-      H.Full ∧ charge H ≤ 251220020465988654 ∧
+      H.Full ∧ charge H ≤ 256600000000000000 ∧
       (∀ D:Proof07.Retained msg,∀ hb: (∀ P ∈ D.T,Branch M.word P),
         (∀ P ∈ D.T,H.product ∉ P) →
-        Strategy H hb (fun P => (D.bin P).card) (251220020465988654 - charge H) ∧
-        charge H + D.paid.card ≤ 251220020465988654) ∧
+        Strategy H hb (fun P => (D.bin P).card) (256600000000000000 - charge H) ∧
+        charge H + D.paid.card ≤ 256600000000000000) ∧
       ∃ R,Point Γ F.scalar R ∧ ∃ S,RadicalFactors (Part21.generic R) S ∧
         ∀ a ∈ Γ,∃ g ∈ S,g ∈ mark F.scalar a:=by
   have good:=Part21.good_of_family F hi

@@ -199,8 +199,8 @@ structure Valid:Prop where
   test:c.weightTest
 
 theorem charge {w:Word} {s:Scalar} {Γ:Finset K} (hm:Messages6979 w Γ s)
-    (h:c.Valid) (hb:c.b ≤ 311) :
-    (c.paid Γ s).card ≤ 5339223267840 * c.b:=by
+    (h:c.Valid) (hb:c.b ≤ 338) :
+    (c.paid Γ s).card ≤ 5803503552000 * c.b:=by
   have hp:c.b * 32160 < K1.p:= (Nat.mul_le_mul_right _ hb).trans_lt (by decide)
   have hu:=continued_marks_of_integration_79 hm c.F c.Q h.ir h.top h.deg h.proper h.bank
     hp h.pos (by
@@ -213,7 +213,7 @@ theorem charge {w:Word} {s:Scalar} {Γ:Finset K} (hm:Messages6979 w Γ s)
     (c.paid Γ s) (filter_subset _ _) (fun _ ha => (mem_filter.mp ha).2)
   refine Nat.le_of_mul_le_mul_left ?_ h.pos
   refine hu.trans ?_
-  have h₁:1 + 2*taylorLength*(c.b-1) ≤ c.l*(1 + 2*taylorLength*310):=by
+  have h₁:1 + 2*taylorLength*(c.b-1) ≤ c.l*(1 + 2*taylorLength*337):=by
     have:=h.pos
     unfold taylorLength
     omega
@@ -231,19 +231,19 @@ def continuations (Γ:Finset K) (s:Scalar) (A:Finset ι) (c:ι → Cut):Finset K
   A.biUnion fun i => (c i).paid Γ s
 
 theorem continued_payment (hm:Messages6979 w Γ s) (A:Finset ι) (c:ι → Cut)
-    (h: ∀ i ∈ A,(c i).Valid) (budget: (∑ i ∈ A,(c i).b) ≤ 311) :
-    continuations Γ s A c ⊆ Γ ∧ (continuations Γ s A c).card ≤ 1660498436298240:=by
+    (h: ∀ i ∈ A,(c i).Valid) (budget: (∑ i ∈ A,(c i).b) ≤ 338) :
+    continuations Γ s A c ⊆ Γ ∧ (continuations Γ s A c).card ≤ 1961584200576000:=by
   constructor
   · intro a ha
     obtain ⟨i,_,h'⟩:=mem_biUnion.mp ha
     exact (mem_filter.mp h').1
   refine card_biUnion_le.trans ?_
   calc
-    _ ≤ ∑ i ∈ A,5339223267840 * (c i).b:=
+    _ ≤ ∑ i ∈ A,5803503552000 * (c i).b:=
       sum_le_sum fun i hi => (c i).charge hm (h i hi)
         ((single_le_sum (f:=fun j => (c j).b) (fun _ _ => Nat.zero_le _) hi).trans budget)
-    _ = 5339223267840 * ∑ i ∈ A,(c i).b:= (mul_sum _ _ _).symm
-    _ ≤ 1660498436298240:=Nat.mul_le_mul_left _ budget
+    _ = 5803503552000 * ∑ i ∈ A,(c i).b:= (mul_sum _ _ _).symm
+    _ ≤ 1961584200576000:=Nat.mul_le_mul_left _ budget
 
 /-- In the assignment input it suffices to find an invariant regular
 branch. There is no extra exclusion test for the labels left over. -/

@@ -19,16 +19,16 @@ theorem excluded_le_of_overhead {p H n w e s f u z book : ℕ}
   rw [Nat.add_mul, one_mul] at hbook
   omega
 
-/-- For 179604 agreements (`H = 34007`), every positive-overhead model has the smaller reserve. -/
+/-- For 179584 agreements (`H = 34047`), every positive-overhead model has the smaller reserve. -/
 theorem excluded_179652 {w e s f u z book : ℕ}
-    (hw : 1 ≤ w) (he : e + s ≤ 34007) (hu : u + s + z ≤ 34007)
+    (hw : 1 ≤ w) (he : e + s ≤ 34047) (hu : u + s + z ≤ 34047)
     (ho : (w : ℤ) ≤ (e : ℤ) - f - s)
     (hb : book ≤ (2130706433 + 1) * s + u + 262144 + 1) :
-    book ≤ 36228401776451 := by
+    book ≤ 36271015905151 := by
   exact excluded_le_of_overhead (f := f) he hu (w := 1) (by omega) hb
 
 theorem positive_anchor_saving :
-    72458933997191 - 36228401776451 = 36230532220740 := by decide
+    72544162254591 - 36271015905151 = 36273146349440 := by decide
 
 /-- The anchored model bounds the amplitude degree twice when its overhead is positive. -/
 theorem twice_amplitude_le {H w : ℕ} {u : Words} {D : Finset I}
@@ -47,54 +47,54 @@ theorem book_cap_model {H w : ℕ} {u : Words} {D : Finset I}
     book.card ≤ 2130706433 * ((H - w) / 2) + H + 262144 + 1 :=
   excluded_le_of_overhead (f := M.factor.natDegree) M.height_bound hh hw hb
 
-theorem book_cap_179652 {u : Words} {D : Finset I} (M : ModelAt 34007 u D)
+theorem book_cap_179652 {u : Words} {D : Finset I} (M : ModelAt 34047 u D)
     (book : Finset K) (du : ℕ) (hw : 1 ≤ M.overhead)
-    (hh : du + amplitudeDegree M.A₀ M.A₁ + D.card ≤ 34007)
+    (hh : du + amplitudeDegree M.A₀ M.A₁ + D.card ≤ 34047)
     (hb : book.card ≤ (2130706433 + 1) * amplitudeDegree M.A₀ M.A₁ + du + 262144 + 1) :
-    book.card ≤ 36228401776451 :=
+    book.card ≤ 36271015905151 :=
   book_cap_model (w := 1) M book du hw hh hb
 
-theorem book_cap_179652_2388 {u : Words} {D : Finset I} (M : ModelAt 34007 u D)
+theorem book_cap_179652_2388 {u : Words} {D : Finset I} (M : ModelAt 34047 u D)
     (book : Finset K) (du : ℕ) (hw : 2388 ≤ M.overhead)
-    (hh : du + amplitudeDegree M.A₀ M.A₁ + D.card ≤ 34007)
+    (hh : du + amplitudeDegree M.A₀ M.A₁ + D.card ≤ 34047)
     (hb : book.card ≤ (2130706433 + 1) * amplitudeDegree M.A₀ M.A₁ + du + 262144 + 1) :
-    book.card ≤ 33684338295449 :=
+    book.card ≤ 33726952424149 :=
   book_cap_model (w := 2388) M book du hw hh hb
 
-theorem book_cap_179652_2429 {u : Words} {D : Finset I} (M : ModelAt 34007 u D)
+theorem book_cap_179652_2429 {u : Words} {D : Finset I} (M : ModelAt 34047 u D)
     (book : Finset K) (du : ℕ) (hw : 2429 ≤ M.overhead)
-    (hh : du + amplitudeDegree M.A₀ M.A₁ + D.card ≤ 34007)
+    (hh : du + amplitudeDegree M.A₀ M.A₁ + D.card ≤ 34047)
     (hb : book.card ≤ (2130706433 + 1) * amplitudeDegree M.A₀ M.A₁ + du + 262144 + 1) :
-    book.card ≤ 33641724166789 :=
+    book.card ≤ 33684338295489 :=
   book_cap_model (w := 2429) M book du hw hh hb
 
-theorem book_cap_179652_2581 {u : Words} {D : Finset I} (M : ModelAt 34007 u D)
+theorem book_cap_179652_2581 {u : Words} {D : Finset I} (M : ModelAt 34047 u D)
     (book : Finset K) (du : ℕ) (hw : 2581 ≤ M.overhead)
-    (hh : du + amplitudeDegree M.A₀ M.A₁ + D.card ≤ 34007)
+    (hh : du + amplitudeDegree M.A₀ M.A₁ + D.card ≤ 34047)
     (hb : book.card ≤ (2130706433 + 1) * amplitudeDegree M.A₀ M.A₁ + du + 262144 + 1) :
-    book.card ≤ 33479790477881 :=
+    book.card ≤ 33522404606581 :=
   book_cap_model (w := 2581) M book du hw hh hb
 
-theorem book_cap_179652_2734 {u : Words} {D : Finset I} (M : ModelAt 34007 u D)
+theorem book_cap_179652_2734 {u : Words} {D : Finset I} (M : ModelAt 34047 u D)
     (book : Finset K) (du : ℕ) (hw : 2734 ≤ M.overhead)
-    (hh : du + amplitudeDegree M.A₀ M.A₁ + D.card ≤ 34007)
+    (hh : du + amplitudeDegree M.A₀ M.A₁ + D.card ≤ 34047)
     (hb : book.card ≤ (2130706433 + 1) * amplitudeDegree M.A₀ M.A₁ + du + 262144 + 1) :
-    book.card ≤ 33315726082540 :=
+    book.card ≤ 33358340211240 :=
   book_cap_model (w := 2734) M book du hw hh hb
 
 theorem m_cap_1_budget :
-    274785725623059106 + 36228401776451 + 72458933715563 = 274894412958551120 := by decide
+    274782681705465956 + 36271015905151 + 72544161972863 = 274891496883343970 := by decide
 
 theorem m_cap_2388_budget :
-    274788269686540108 + 33684338295449 + 72458933715563 = 274894412958551120 := by decide
+    274785225768946958 + 33726952424149 + 72544161972863 = 274891496883343970 := by decide
 
 theorem m_cap_2429_budget :
-    274788312300668768 + 33641724166789 + 72458933715563 = 274894412958551120 := by decide
+    274785268383075618 + 33684338295489 + 72544161972863 = 274891496883343970 := by decide
 
 theorem m_cap_2581_budget :
-    274788474234357676 + 33479790477881 + 72458933715563 = 274894412958551120 := by decide
+    274785430316764526 + 33522404606581 + 72544161972863 = 274891496883343970 := by decide
 
 theorem m_cap_2734_budget :
-    274788638298753017 + 33315726082540 + 72458933715563 = 274894412958551120 := by decide
+    274785594381159867 + 33358340211240 + 72544161972863 = 274891496883343970 := by decide
 
 end KoalaAnchor6978

@@ -466,7 +466,7 @@ end Simplex
 
 section Prefix
 abbrev supportSize:ℕ:=1911342284634230
-abbrev mass:ℕ:=635206124966207077
+abbrev mass:ℕ:=586102793702348689
 
 def third (b j:ℕ):=max 1 (j - 2*b)
 
@@ -501,10 +501,10 @@ def earlyLayer (b j i:ℕ):ℕ:=
 /-- The necessary test (6.2) before selecting any surviving prime.
     The layer spaces are already divided by the relevant subproduct. -/
 theorem early_test {K:Type*} [Field K] (b j n:ℕ) (U:ℕ → Submodule K (Row K))
-    (ha:mass ≤ 10*supportSize + ∑ i ∈ Icc 1 n,Module.finrank K (U i))
+    (ha:mass ≤ 14*supportSize + ∑ i ∈ Icc 1 n,Module.finrank K (U i))
     (hbox: ∀ i ∈ Icc 1 n,∀ f ∈ U i,∀ m ∈ f.support,Residual b j i m)
     (hcap: ∀ i ∈ Icc 1 n,Module.finrank K (U i) ≤ supportSize) :
-    mass ≤ 10*supportSize + ∑ i ∈ Icc 1 n,earlyLayer b j i:=by
+    mass ≤ 14*supportSize + ∑ i ∈ Icc 1 n,earlyLayer b j i:=by
   refine ha.trans (Nat.add_le_add_left (sum_le_sum ?_) _)
   intro i hi
   unfold earlyLayer
@@ -528,9 +528,9 @@ theorem early_test {K:Type*} [Field K] (b j n:ℕ) (U:ℕ → Submodule K (Row K
 /-- A strict deficit before k forces a positive layer at k or later.
     Taking k = n+1 also rules out the case with no crossing. -/
 theorem prefix_deficit (a c:ℕ → ℕ) {n k:ℕ}
-    (ha:mass ≤ 10*supportSize + ∑ i ∈ Icc 1 n,a i)
+    (ha:mass ≤ 14*supportSize + ∑ i ∈ Icc 1 n,a i)
     (hc: ∀ i ∈ Icc 1 n,a i ≤ c i)
-    (hpre:10*supportSize + (∑ i ∈ Ico 1 k,c i) < mass) :
+    (hpre:14*supportSize + (∑ i ∈ Ico 1 k,c i) < mass) :
     ∃ i ∈ Icc 1 n,k ≤ i ∧ 0 < a i:=by
   by_contra hn
   let t:= (Icc 1 n).filter (fun i => i < k)
@@ -559,13 +559,13 @@ theorem prefix_witness (T:Finset (Ideal (Row K))) (E:Row K)
     (hprime: ∀ Q ∈ T,Q.IsPrime) (hunit: ∀ Q ∈ T,E ∉ Q)
     (hsurv: ∃ P ∈ T,FreeBelow P 2130706433)
     (b j n k:ℕ) (U:ℕ → Submodule K (Row K)) (raw:ℕ → ℕ)
-    (ha:mass ≤ 10*supportSize + ∑ i ∈ Icc 1 n,Module.finrank K (U i))
+    (ha:mass ≤ 14*supportSize + ∑ i ∈ Icc 1 n,Module.finrank K (U i))
     (hbox: ∀ i ∈ Icc 1 n,∀ f ∈ U i,∀ m ∈ f.support,Residual b j i m)
     (hord: ∀ i ∈ Icc 1 n,∀ f ∈ U i,∀ Q ∈ T,AtLeast Q (i+7) (E^i*f))
     (hcap: ∀ i ∈ Icc 1 n,Module.finrank K (U i) ≤ supportSize)
     (hraw: ∀ i ∈ Icc 1 n,
       rectCount (32160-i*b) (13920-i*j) (4320-i*third b j) ≤ raw i)
-    (hpre:10*supportSize + (∑ i ∈ Ico 1 k,layerBound b j i (raw i)) < mass) :
+    (hpre:14*supportSize + (∑ i ∈ Ico 1 k,layerBound b j i (raw i)) < mass) :
     ∃ i ∈ Icc 1 n,k ≤ i ∧ ∃ f ∈ U i,f ≠ 0 ∧
       (∀ m ∈ f.support,Residual b j k m) ∧ (∀ Q ∈ T,AtLeast Q (k+7) f):=by
   classical
@@ -608,16 +608,16 @@ end Prefix
 section Rates
 
 /-- The stable graph prices fit the 3801 and 4601 divisors. The last
-    two inequalities pay the stable direct and lower charts at q₀ = 100.
-    All fractions are cleared using A = 179643 and D = 133499. -/
+    two inequalities pay the stable direct and lower charts at q₀ = 95.
+    All fractions are cleared using A = 179597 and D = 133499. -/
 theorem low_rates :
-    let a:ℕ:=179643
+    let a:ℕ:=179597
     let d:ℕ:=133500
     let l:=262144*d
     let s:=262144-(d-1)
     let t:=a-(d-1)
     3801*s^2*d*a^2 ≤ l^2*t^2 ∧ 4601*s*a ≤ l*t ∧
-    4*4*s^2*133672*a ≤ 2*l*100*t^2 ∧ 4*s^2*133672*a ≤ l*100*t^2:=by
+    4*4*s^2*133672*a ≤ 2*l*95*t^2 ∧ 4*s^2*133672*a ≤ l*95*t^2:=by
   decide
 
 /-- With q₀=q/h, these are the regular-pair rate comparisons after
@@ -686,9 +686,9 @@ theorem delay_weight (s:Finset α) (ν e:α → ℕ) (h:DelayBudget s ν e)
   exact ht.not_ge ((Nat.mul_le_mul_left (10 * 131^3) hsum).trans h)
 
 theorem early_weight (s:Finset α) (ν e:α → ℕ) (h:DelayBudget s ν e)
-    (he: ∀ a ∈ s,e a ≤ 10): (∑ a ∈ s,ν a) ≤ 63:=by
-  have hw:=delay_weight s ν e h 10 63 (by decide)
-  have heq: (∑ a ∈ s,if e a ≤ 10 then ν a else 0) = ∑ a ∈ s,ν a:=
+    (he: ∀ a ∈ s,e a ≤ 14): (∑ a ∈ s,ν a) ≤ 70:=by
+  have hw:=delay_weight s ν e h 14 70 (by decide)
+  have heq: (∑ a ∈ s,if e a ≤ 14 then ν a else 0) = ∑ a ∈ s,ν a:=
     sum_congr rfl fun a ha => ite_eq_left (he a ha)
   exact heq ▸ hw
 
@@ -696,9 +696,9 @@ theorem early_weight (s:Finset α) (ν e:α → ℕ) (h:DelayBudget s ν e)
     with no early mass, with 22, or with the full weight of E*. -/
 theorem delay_test [DecidableEq α] (s:Finset α) (a:α) (ha:a ∉ s)
     (ν e:α → ℕ) (h:DelayBudget (insert a s) ν e)
-    (he: ∀ i ∈ s,e i ≤ 10) (v k:ℕ) (hv:v ≤ ∑ i ∈ s,ν i)
+    (he: ∀ i ∈ s,e i ≤ 14) (v k:ℕ) (hv:v ≤ ∑ i ∈ s,ν i)
     (ht:81 * 101794^5 < 10 * 131^3 *
-      (ν a * (mass - (k-1)*supportSize) + v * (mass - 10*supportSize))) :
+      (ν a * (mass - (k-1)*supportSize) + v * (mass - 14*supportSize))) :
     k ≤ e a:=by
   by_contra hn
   unfold DelayBudget at h
@@ -714,18 +714,18 @@ theorem delay_test [DecidableEq α] (s:Finset α) (a:α) (ha:a ∉ s)
 
 /-- Separate integer subtotals preserve both floors in the deletion dual. -/
 theorem deletion_bound (s:Finset α) (b j e base fee:α → ℕ)
-    (hb: ∑ a ∈ s,b a ≤ 311) (hj: ∑ a ∈ s,j a ≤ 134)
+    (hb: ∑ a ∈ s,b a ≤ 338) (hj: ∑ a ∈ s,j a ≤ 146)
     (hdelay:DelayBudget s (fun a => b a + 5*j a) e)
-    (hbase: ∀ a ∈ s,121 * base a ≤ 1890838075846440 * (b a + 4*j a))
-    (hextra: ∀ a ∈ s,63 * (fee a - base a) ≤ 1236256091752390 * (b a + 5*j a))
+    (hbase: ∀ a ∈ s,121 * base a ≤ 1975000000000000 * (b a + 5*j a))
+    (hextra: ∀ a ∈ s,63 * (fee a - base a) ≤ 480500000000000 * (b a + 5*j a))
     (hhigh: ∀ a ∈ s,90 ≤ e a → fee a ≤ base a) :
-    (∑ a ∈ s,fee a) ≤ 14884207986594933:=by
-  have hw:=delay_weight s (fun a => b a + 5*j a) e hdelay 89 84 (by decide)
+    (∑ a ∈ s,fee a) ≤ 18149167912895184:=by
+  have hw:=delay_weight s (fun a => b a + 5*j a) e hdelay 89 94 (by decide)
   have h₁: (∑ a ∈ s,121 * base a) ≤
-      ∑ a ∈ s,1890838075846440 * (b a + 4*j a):=sum_le_sum hbase
+      ∑ a ∈ s,1975000000000000 * (b a + 5*j a):=sum_le_sum hbase
   rw [← mul_sum,← mul_sum,sum_add_distrib,← mul_sum] at h₁
   have h₂:63 * (∑ a ∈ s,(fee a - base a)) ≤
-      1236256091752390 * (∑ a ∈ s,if e a ≤ 89 then b a + 5*j a else 0):=by
+      480500000000000 * (∑ a ∈ s,if e a ≤ 89 then b a + 5*j a else 0):=by
     rw [mul_sum,mul_sum]
     apply sum_le_sum
     intro a ha
@@ -736,8 +736,8 @@ theorem deletion_bound (s:Finset α) (b j e base fee:α → ℕ)
   have h₃: (∑ a ∈ s,fee a) ≤ (∑ a ∈ s,base a) + ∑ a ∈ s,(fee a - base a):=by
     rw [← sum_add_distrib]
     exact sum_le_sum fun a _ => by omega
-  have h₄: (∑ a ∈ s,base a) ≤ 13235866530925080:=by omega
-  have h₅: (∑ a ∈ s,(fee a - base a)) ≤ 1648341455669853:=by omega
+  have h₄: (∑ a ∈ s,base a) ≤ 17432231404958677:=by omega
+  have h₅: (∑ a ∈ s,(fee a - base a)) ≤ 716936507936507:=by omega
   omega
 
 /-- The head table need only dominate single factors and binary splits on
@@ -874,12 +874,12 @@ theorem merge_regular (s:Finset α) (U:Submodule k W) (d:α → W →ₗ[k] V)
     d a test the separant at the actual marks. -/
 theorem assign_regular [Nonempty β] (Γ:Finset α) (S:Finset β)
     (onPrime:α → β → Prop) (U:β → Submodule k W) (d:α → W →ₗ[k] V)
-    (hsize:S.card ≤ 311 * (32160+312))
+    (hsize:S.card ≤ 338 * (32160+339))
     (h: ∀ a ∈ Γ,∃ q ∈ S,onPrime a q ∧ ∃ w ∈ U q,d a w ≠ 0) :
     ∃ T ⊆ S,∃ (A:β → Finset α) (chart:β → W),
       Groups Γ T onPrime A ∧
       (∀ q ∈ T,chart q ∈ U q ∧ ∀ a ∈ A q,d a (chart q) ≠ 0) ∧
-      Γ.card ≤ 10098792 + ∑ q ∈ T,(A q).card:=by
+      Γ.card ≤ 10984662 + ∑ q ∈ T,(A q).card:=by
   classical
   obtain ⟨T,hT,A,⟨hg,hd⟩,hs⟩:=assign Γ S
     (fun a q => onPrime a q ∧ ∃ w ∈ U q,d a w ≠ 0) h
@@ -933,13 +933,13 @@ theorem low_window [DecidableEq α] (Γ seed live:Finset α)
     (hE: ∀ a ∈ early,(E a).card ≤ he a)
     (hD: ∀ a ∈ del,(D a).card ≤ hd a)
     (hhead: (∑ a ∈ early,he a) ≤ headFee)
-    (hdel: (∑ a ∈ del,hd a) ≤ 14884207986594933)
-    (hlive:live.card ≤ 311 * (32160 + 312) + retained)
-    (hsplit:headFee + retained ≤ 251220020465988654) :
-    Γ.card ≤ 266104228462741979 ∧ Γ.card ≤ 272222213754976429:=by
+    (hdel: (∑ a ∈ del,hd a) ≤ 18149167912895184)
+    (hlive:live.card ≤ 338 * (32160 + 339) + retained)
+    (hsplit:headFee + retained ≤ 256600000000000000) :
+    Γ.card ≤ 274749167923939446 ∧ Γ.card ≤ 274749167923939446:=by
   have h₁: (early.biUnion E).card ≤ headFee:=
     card_biUnion_le.trans ((sum_le_sum hE).trans hhead)
-  have h₂: (del.biUnion D).card ≤ 14884207986594933:=
+  have h₂: (del.biUnion D).card ≤ 18149167912895184:=
     card_biUnion_le.trans ((sum_le_sum hD).trans hdel)
   have h₃:=card_le_card cover
   have h₄:=card_union_le seed (early.biUnion E)

@@ -49,183 +49,183 @@ private theorem node_cap_0 : P1_7_1.nodeRows spShape_0 ≤ nodes_0 := by
 private theorem pole_cap_0 : P1_7_1.groupedPoleMoment spShape_0.B spShape_0.J ≤ moment_0 :=
   _root_.ZPoleFast.certified_of_fast 3722 806 5270646682993 (by decide) (by decide +kernel)
 
-private theorem pos_0_lo1 : KoalaRect.rectDebit 2380 nodes_0 moment_0 box + KoalaRect.area box * (2 * 2380) * 805588742
-    < KoalaRect.area box * HelperWindowPrefix.volume (spShape_0.m * 179604) spShape_0.B spShape_0.J (131071 - 2380) := by decide +kernel
-private theorem pos_0_hi1 : KoalaRect.rectDebit 2382 nodes_0 moment_0 box + KoalaRect.area box * (2 * 2382) * 805588742
-    < KoalaRect.area box * HelperWindowPrefix.volume (spShape_0.m * 179604) spShape_0.B spShape_0.J (131071 - 2382) := by decide +kernel
+private theorem pos_0_lo1 : KoalaRect.rectDebit 2419 nodes_0 moment_0 box + KoalaRect.area box * (2 * 2419) * 807073362
+    < KoalaRect.area box * HelperWindowPrefix.volume (spShape_0.m * 179584) spShape_0.B spShape_0.J (131071 - 2419) := by decide +kernel
+private theorem pos_0_hi1 : KoalaRect.rectDebit 2421 nodes_0 moment_0 box + KoalaRect.area box * (2 * 2421) * 807073362
+    < KoalaRect.area box * HelperWindowPrefix.volume (spShape_0.m * 179584) spShape_0.B spShape_0.J (131071 - 2421) := by decide +kernel
 
-private theorem from_fee_0 {h : ℕ} (lower : 2380 ≤ h) (upper : h ≤ 2382) (e a n : ℕ)
+private theorem from_fee_0 {h : ℕ} (lower : 2419 ≤ h) (upper : h ≤ 2421) (e a n : ℕ)
     (ep : 0 < e) (ap : 0 < a)
-    (full : 2 * 131071 * SpreadInterval.maxOrder spShape_0 e < spShape_0.m * 179604)
-    (cost : (Nat.ble (ZSpreadFast.costSumF spShape_0.m spShape_0.B spShape_0.J 179604 e a n 2380 2382) 805588742) = true) :
-    PadeCutoff.excluded 179604 h e a n spShape_0 box nodes_0 moment_0 := by
+    (full : 2 * 131071 * SpreadInterval.maxOrder spShape_0 e < spShape_0.m * 179584)
+    (cost : (Nat.ble (ZSpreadFast.costSumF spShape_0.m spShape_0.B spShape_0.J 179584 e a n 2419 2421) 807073362) = true) :
+    PadeCutoff.excluded 179584 h e a n spShape_0 box nodes_0 moment_0 := by
   exact excluded_of_bound (by decide) lower upper (by decide) (by decide) ep ap (by decide) full cost pos_0_lo1 pos_0_hi1
 
-private theorem pos_1_lo1 : KoalaRect.rectDebit 2383 nodes_0 moment_0 box + KoalaRect.area box * (2 * 2383) * 808012107
-    < KoalaRect.area box * HelperWindowPrefix.volume (spShape_0.m * 179604) spShape_0.B spShape_0.J (131071 - 2383) := by decide +kernel
-private theorem pos_1_hi1 : KoalaRect.rectDebit 2489 nodes_0 moment_0 box + KoalaRect.area box * (2 * 2489) * 808012107
-    < KoalaRect.area box * HelperWindowPrefix.volume (spShape_0.m * 179604) spShape_0.B spShape_0.J (131071 - 2489) := by decide +kernel
+private theorem pos_1_lo1 : KoalaRect.rectDebit 2422 nodes_0 moment_0 box + KoalaRect.area box * (2 * 2422) * 809455866
+    < KoalaRect.area box * HelperWindowPrefix.volume (spShape_0.m * 179584) spShape_0.B spShape_0.J (131071 - 2422) := by decide +kernel
+private theorem pos_1_hi1 : KoalaRect.rectDebit 2519 nodes_0 moment_0 box + KoalaRect.area box * (2 * 2519) * 809455866
+    < KoalaRect.area box * HelperWindowPrefix.volume (spShape_0.m * 179584) spShape_0.B spShape_0.J (131071 - 2519) := by decide +kernel
 
-private theorem from_fee_1 {h : ℕ} (lower : 2383 ≤ h) (upper : h ≤ 2489) (e a n : ℕ)
+private theorem from_fee_1 {h : ℕ} (lower : 2422 ≤ h) (upper : h ≤ 2519) (e a n : ℕ)
     (ep : 0 < e) (ap : 0 < a)
-    (full : 2 * 131071 * SpreadInterval.maxOrder spShape_0 e < spShape_0.m * 179604)
-    (cost : (Nat.ble (ZSpreadFast.costSumF spShape_0.m spShape_0.B spShape_0.J 179604 e a n 2383 2489) 808012107) = true) :
-    PadeCutoff.excluded 179604 h e a n spShape_0 box nodes_0 moment_0 := by
+    (full : 2 * 131071 * SpreadInterval.maxOrder spShape_0 e < spShape_0.m * 179584)
+    (cost : (Nat.ble (ZSpreadFast.costSumF spShape_0.m spShape_0.B spShape_0.J 179584 e a n 2422 2519) 809455866) = true) :
+    PadeCutoff.excluded 179584 h e a n spShape_0 box nodes_0 moment_0 := by
   exact excluded_of_bound (by decide) lower upper (by decide) (by decide) ep ap (by decide) full cost pos_1_lo1 pos_1_hi1
 
-theorem classify_band_0 {h : ℕ} (lower : 2380 ≤ h) (upper : h ≤ 2489) (e c amax : ℕ)
+theorem classify_band_0 {h : ℕ} (lower : 2419 ≤ h) (upper : h ≤ 2519) (e c amax : ℕ)
     (large : 2 ≤ e) (gap : 2 * c < e)
-    (left : ∀ a, amax < a → a ≤ c → PadeCutoff.excluded 179604 h e a (e - c + a) spShape_0 box nodes_0 moment_0)
-    (right : ∀ a, e + 1 - (e + 1) / 2 ≤ a → a ≤ e - c → PadeCutoff.excluded 179604 h e a e spShape_0 box nodes_0 moment_0)
+    (left : ∀ a, amax < a → a ≤ c → PadeCutoff.excluded 179584 h e a (e - c + a) spShape_0 box nodes_0 moment_0)
+    (right : ∀ a, e + 1 - (e + 1) / 2 ≤ a → a ≤ e - c → PadeCutoff.excluded 179584 h e a e spShape_0 box nodes_0 moment_0)
     {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L) (S : Finset Surface) (live : S.Nonempty)
     (geo : ∀ q ∈ S, Parent q)
-    (pass : ∀ q ∈ S, TerminalBanks.Pass Crt word 179604 shape q)
+    (pass : ∀ q ∈ S, TerminalBanks.Pass Crt word 179584 shape q)
     {f : Equation} (whole : ProjectedProduct S f) (deg : e ≤ f.natDegree) :
     ∃ G : Pade.Row SeedField, G.primitive ∧ G.graphDegree ≤ amax ∧
       Pade.Controls (G.map (algebraMap SeedField Pade.Native.Sep)) (Pade.Native.sheets S) c := by
   have fits : TerminalBanks.inside spShape_0 shape := by unfold TerminalBanks.inside; decide
-  have width : spShape_0.B * (131071 - h) ≤ spShape_0.m * 179604 :=
+  have width : spShape_0.B * (131071 - h) ≤ spShape_0.m * 179584 :=
     (Nat.mul_le_mul_left _ (Nat.sub_le_sub_left lower 131071)).trans (by decide)
   obtain ⟨g, proof, small | graph⟩ :=
-    PadeCutoff.counted_packet (A:=179604) (e:=e) (c:=c) (amax:=amax)
+    PadeCutoff.counted_packet (A:=179584) (e:=e) (c:=c) (amax:=amax)
       (by omega) (by omega) (by change h < 2130706433; omega) Crt word box fits (by decide) (by decide)
       (by decide) (by decide) width node_cap_0 pole_cap_0 S live geo pass large gap left right
   · exact (Nat.not_lt_of_ge (deg.trans_eq (Research6966.NearTerminal.same_degree whole proof)) small).elim
   · exact graph
 
-private theorem case58_6_44 {h : ℕ} (lower : 2380 ≤ h) (upper : h ≤ 2489) :
-    PadeCutoff.excluded 179604 h 58 6 44 spShape_0 box nodes_0 moment_0 := by
-  by_cases h0 : h ≤ 2382
+private theorem case58_6_44 {h : ℕ} (lower : 2419 ≤ h) (upper : h ≤ 2519) :
+    PadeCutoff.excluded 179584 h 58 6 44 spShape_0 box nodes_0 moment_0 := by
+  by_cases h0 : h ≤ 2421
   · exact from_fee_0 lower h0 _ _ _ (by decide) (by decide) (by decide) (by decide +kernel)
   · exact from_fee_1 (by omega) upper _ _ _ (by decide) (by decide) (by decide) (by decide +kernel)
-private theorem case58_7_45 {h : ℕ} (lower : 2380 ≤ h) (upper : h ≤ 2489) :
-    PadeCutoff.excluded 179604 h 58 7 45 spShape_0 box nodes_0 moment_0 := by
-  by_cases h0 : h ≤ 2382
+private theorem case58_7_45 {h : ℕ} (lower : 2419 ≤ h) (upper : h ≤ 2519) :
+    PadeCutoff.excluded 179584 h 58 7 45 spShape_0 box nodes_0 moment_0 := by
+  by_cases h0 : h ≤ 2421
   · exact from_fee_0 lower h0 _ _ _ (by decide) (by decide) (by decide) (by decide +kernel)
   · exact from_fee_1 (by omega) upper _ _ _ (by decide) (by decide) (by decide) (by decide +kernel)
-private theorem case58_8_46 {h : ℕ} (lower : 2380 ≤ h) (upper : h ≤ 2489) :
-    PadeCutoff.excluded 179604 h 58 8 46 spShape_0 box nodes_0 moment_0 := by
-  by_cases h0 : h ≤ 2382
+private theorem case58_8_46 {h : ℕ} (lower : 2419 ≤ h) (upper : h ≤ 2519) :
+    PadeCutoff.excluded 179584 h 58 8 46 spShape_0 box nodes_0 moment_0 := by
+  by_cases h0 : h ≤ 2421
   · exact from_fee_0 lower h0 _ _ _ (by decide) (by decide) (by decide) (by decide +kernel)
   · exact from_fee_1 (by omega) upper _ _ _ (by decide) (by decide) (by decide) (by decide +kernel)
-private theorem case58_9_47 {h : ℕ} (lower : 2380 ≤ h) (upper : h ≤ 2489) :
-    PadeCutoff.excluded 179604 h 58 9 47 spShape_0 box nodes_0 moment_0 := by
-  by_cases h0 : h ≤ 2382
+private theorem case58_9_47 {h : ℕ} (lower : 2419 ≤ h) (upper : h ≤ 2519) :
+    PadeCutoff.excluded 179584 h 58 9 47 spShape_0 box nodes_0 moment_0 := by
+  by_cases h0 : h ≤ 2421
   · exact from_fee_0 lower h0 _ _ _ (by decide) (by decide) (by decide) (by decide +kernel)
   · exact from_fee_1 (by omega) upper _ _ _ (by decide) (by decide) (by decide) (by decide +kernel)
-private theorem case58_10_48 {h : ℕ} (lower : 2380 ≤ h) (upper : h ≤ 2489) :
-    PadeCutoff.excluded 179604 h 58 10 48 spShape_0 box nodes_0 moment_0 := by
-  by_cases h0 : h ≤ 2382
+private theorem case58_10_48 {h : ℕ} (lower : 2419 ≤ h) (upper : h ≤ 2519) :
+    PadeCutoff.excluded 179584 h 58 10 48 spShape_0 box nodes_0 moment_0 := by
+  by_cases h0 : h ≤ 2421
   · exact from_fee_0 lower h0 _ _ _ (by decide) (by decide) (by decide) (by decide +kernel)
   · exact from_fee_1 (by omega) upper _ _ _ (by decide) (by decide) (by decide) (by decide +kernel)
-private theorem case58_11_49 {h : ℕ} (lower : 2380 ≤ h) (upper : h ≤ 2489) :
-    PadeCutoff.excluded 179604 h 58 11 49 spShape_0 box nodes_0 moment_0 := by
-  by_cases h0 : h ≤ 2382
+private theorem case58_11_49 {h : ℕ} (lower : 2419 ≤ h) (upper : h ≤ 2519) :
+    PadeCutoff.excluded 179584 h 58 11 49 spShape_0 box nodes_0 moment_0 := by
+  by_cases h0 : h ≤ 2421
   · exact from_fee_0 lower h0 _ _ _ (by decide) (by decide) (by decide) (by decide +kernel)
   · exact from_fee_1 (by omega) upper _ _ _ (by decide) (by decide) (by decide) (by decide +kernel)
-private theorem case58_12_50 {h : ℕ} (lower : 2380 ≤ h) (upper : h ≤ 2489) :
-    PadeCutoff.excluded 179604 h 58 12 50 spShape_0 box nodes_0 moment_0 := by
-  by_cases h0 : h ≤ 2382
+private theorem case58_12_50 {h : ℕ} (lower : 2419 ≤ h) (upper : h ≤ 2519) :
+    PadeCutoff.excluded 179584 h 58 12 50 spShape_0 box nodes_0 moment_0 := by
+  by_cases h0 : h ≤ 2421
   · exact from_fee_0 lower h0 _ _ _ (by decide) (by decide) (by decide) (by decide +kernel)
   · exact from_fee_1 (by omega) upper _ _ _ (by decide) (by decide) (by decide) (by decide +kernel)
-private theorem case58_13_51 {h : ℕ} (lower : 2380 ≤ h) (upper : h ≤ 2489) :
-    PadeCutoff.excluded 179604 h 58 13 51 spShape_0 box nodes_0 moment_0 := by
-  by_cases h0 : h ≤ 2382
+private theorem case58_13_51 {h : ℕ} (lower : 2419 ≤ h) (upper : h ≤ 2519) :
+    PadeCutoff.excluded 179584 h 58 13 51 spShape_0 box nodes_0 moment_0 := by
+  by_cases h0 : h ≤ 2421
   · exact from_fee_0 lower h0 _ _ _ (by decide) (by decide) (by decide) (by decide +kernel)
   · exact from_fee_1 (by omega) upper _ _ _ (by decide) (by decide) (by decide) (by decide +kernel)
-private theorem case58_14_52 {h : ℕ} (lower : 2380 ≤ h) (upper : h ≤ 2489) :
-    PadeCutoff.excluded 179604 h 58 14 52 spShape_0 box nodes_0 moment_0 := by
-  by_cases h0 : h ≤ 2382
+private theorem case58_14_52 {h : ℕ} (lower : 2419 ≤ h) (upper : h ≤ 2519) :
+    PadeCutoff.excluded 179584 h 58 14 52 spShape_0 box nodes_0 moment_0 := by
+  by_cases h0 : h ≤ 2421
   · exact from_fee_0 lower h0 _ _ _ (by decide) (by decide) (by decide) (by decide +kernel)
   · exact from_fee_1 (by omega) upper _ _ _ (by decide) (by decide) (by decide) (by decide +kernel)
-private theorem case58_15_53 {h : ℕ} (lower : 2380 ≤ h) (upper : h ≤ 2489) :
-    PadeCutoff.excluded 179604 h 58 15 53 spShape_0 box nodes_0 moment_0 := by
-  by_cases h0 : h ≤ 2382
+private theorem case58_15_53 {h : ℕ} (lower : 2419 ≤ h) (upper : h ≤ 2519) :
+    PadeCutoff.excluded 179584 h 58 15 53 spShape_0 box nodes_0 moment_0 := by
+  by_cases h0 : h ≤ 2421
   · exact from_fee_0 lower h0 _ _ _ (by decide) (by decide) (by decide) (by decide +kernel)
   · exact from_fee_1 (by omega) upper _ _ _ (by decide) (by decide) (by decide) (by decide +kernel)
-private theorem case58_16_54 {h : ℕ} (lower : 2380 ≤ h) (upper : h ≤ 2489) :
-    PadeCutoff.excluded 179604 h 58 16 54 spShape_0 box nodes_0 moment_0 := by
-  by_cases h0 : h ≤ 2382
+private theorem case58_16_54 {h : ℕ} (lower : 2419 ≤ h) (upper : h ≤ 2519) :
+    PadeCutoff.excluded 179584 h 58 16 54 spShape_0 box nodes_0 moment_0 := by
+  by_cases h0 : h ≤ 2421
   · exact from_fee_0 lower h0 _ _ _ (by decide) (by decide) (by decide) (by decide +kernel)
   · exact from_fee_1 (by omega) upper _ _ _ (by decide) (by decide) (by decide) (by decide +kernel)
-private theorem case58_17_55 {h : ℕ} (lower : 2380 ≤ h) (upper : h ≤ 2489) :
-    PadeCutoff.excluded 179604 h 58 17 55 spShape_0 box nodes_0 moment_0 := by
-  by_cases h0 : h ≤ 2382
+private theorem case58_17_55 {h : ℕ} (lower : 2419 ≤ h) (upper : h ≤ 2519) :
+    PadeCutoff.excluded 179584 h 58 17 55 spShape_0 box nodes_0 moment_0 := by
+  by_cases h0 : h ≤ 2421
   · exact from_fee_0 lower h0 _ _ _ (by decide) (by decide) (by decide) (by decide +kernel)
   · exact from_fee_1 (by omega) upper _ _ _ (by decide) (by decide) (by decide) (by decide +kernel)
-private theorem case58_18_56 {h : ℕ} (lower : 2380 ≤ h) (upper : h ≤ 2489) :
-    PadeCutoff.excluded 179604 h 58 18 56 spShape_0 box nodes_0 moment_0 := by
-  by_cases h0 : h ≤ 2382
+private theorem case58_18_56 {h : ℕ} (lower : 2419 ≤ h) (upper : h ≤ 2519) :
+    PadeCutoff.excluded 179584 h 58 18 56 spShape_0 box nodes_0 moment_0 := by
+  by_cases h0 : h ≤ 2421
   · exact from_fee_0 lower h0 _ _ _ (by decide) (by decide) (by decide) (by decide +kernel)
   · exact from_fee_1 (by omega) upper _ _ _ (by decide) (by decide) (by decide) (by decide +kernel)
-private theorem case58_19_57 {h : ℕ} (lower : 2380 ≤ h) (upper : h ≤ 2489) :
-    PadeCutoff.excluded 179604 h 58 19 57 spShape_0 box nodes_0 moment_0 := by
-  by_cases h0 : h ≤ 2382
+private theorem case58_19_57 {h : ℕ} (lower : 2419 ≤ h) (upper : h ≤ 2519) :
+    PadeCutoff.excluded 179584 h 58 19 57 spShape_0 box nodes_0 moment_0 := by
+  by_cases h0 : h ≤ 2421
   · exact from_fee_0 lower h0 _ _ _ (by decide) (by decide) (by decide) (by decide +kernel)
   · exact from_fee_1 (by omega) upper _ _ _ (by decide) (by decide) (by decide) (by decide +kernel)
-private theorem case58_20_58 {h : ℕ} (lower : 2380 ≤ h) (upper : h ≤ 2489) :
-    PadeCutoff.excluded 179604 h 58 20 58 spShape_0 box nodes_0 moment_0 := by
-  by_cases h0 : h ≤ 2382
+private theorem case58_20_58 {h : ℕ} (lower : 2419 ≤ h) (upper : h ≤ 2519) :
+    PadeCutoff.excluded 179584 h 58 20 58 spShape_0 box nodes_0 moment_0 := by
+  by_cases h0 : h ≤ 2421
   · exact from_fee_0 lower h0 _ _ _ (by decide) (by decide) (by decide) (by decide +kernel)
   · exact from_fee_1 (by omega) upper _ _ _ (by decide) (by decide) (by decide) (by decide +kernel)
-private theorem case58_29_58 {h : ℕ} (lower : 2380 ≤ h) (upper : h ≤ 2489) :
-    PadeCutoff.excluded 179604 h 58 29 58 spShape_0 box nodes_0 moment_0 := by
-  by_cases h0 : h ≤ 2382
+private theorem case58_29_58 {h : ℕ} (lower : 2419 ≤ h) (upper : h ≤ 2519) :
+    PadeCutoff.excluded 179584 h 58 29 58 spShape_0 box nodes_0 moment_0 := by
+  by_cases h0 : h ≤ 2421
   · exact from_fee_0 lower h0 _ _ _ (by decide) (by decide) (by decide) (by decide +kernel)
   · exact from_fee_1 (by omega) upper _ _ _ (by decide) (by decide) (by decide) (by decide +kernel)
-private theorem case58_30_58 {h : ℕ} (lower : 2380 ≤ h) (upper : h ≤ 2489) :
-    PadeCutoff.excluded 179604 h 58 30 58 spShape_0 box nodes_0 moment_0 := by
-  by_cases h0 : h ≤ 2382
+private theorem case58_30_58 {h : ℕ} (lower : 2419 ≤ h) (upper : h ≤ 2519) :
+    PadeCutoff.excluded 179584 h 58 30 58 spShape_0 box nodes_0 moment_0 := by
+  by_cases h0 : h ≤ 2421
   · exact from_fee_0 lower h0 _ _ _ (by decide) (by decide) (by decide) (by decide +kernel)
   · exact from_fee_1 (by omega) upper _ _ _ (by decide) (by decide) (by decide) (by decide +kernel)
-private theorem case58_31_58 {h : ℕ} (lower : 2380 ≤ h) (upper : h ≤ 2489) :
-    PadeCutoff.excluded 179604 h 58 31 58 spShape_0 box nodes_0 moment_0 := by
-  by_cases h0 : h ≤ 2382
+private theorem case58_31_58 {h : ℕ} (lower : 2419 ≤ h) (upper : h ≤ 2519) :
+    PadeCutoff.excluded 179584 h 58 31 58 spShape_0 box nodes_0 moment_0 := by
+  by_cases h0 : h ≤ 2421
   · exact from_fee_0 lower h0 _ _ _ (by decide) (by decide) (by decide) (by decide +kernel)
   · exact from_fee_1 (by omega) upper _ _ _ (by decide) (by decide) (by decide) (by decide +kernel)
-private theorem case58_32_58 {h : ℕ} (lower : 2380 ≤ h) (upper : h ≤ 2489) :
-    PadeCutoff.excluded 179604 h 58 32 58 spShape_0 box nodes_0 moment_0 := by
-  by_cases h0 : h ≤ 2382
+private theorem case58_32_58 {h : ℕ} (lower : 2419 ≤ h) (upper : h ≤ 2519) :
+    PadeCutoff.excluded 179584 h 58 32 58 spShape_0 box nodes_0 moment_0 := by
+  by_cases h0 : h ≤ 2421
   · exact from_fee_0 lower h0 _ _ _ (by decide) (by decide) (by decide) (by decide +kernel)
   · exact from_fee_1 (by omega) upper _ _ _ (by decide) (by decide) (by decide) (by decide +kernel)
-private theorem case58_33_58 {h : ℕ} (lower : 2380 ≤ h) (upper : h ≤ 2489) :
-    PadeCutoff.excluded 179604 h 58 33 58 spShape_0 box nodes_0 moment_0 := by
-  by_cases h0 : h ≤ 2382
+private theorem case58_33_58 {h : ℕ} (lower : 2419 ≤ h) (upper : h ≤ 2519) :
+    PadeCutoff.excluded 179584 h 58 33 58 spShape_0 box nodes_0 moment_0 := by
+  by_cases h0 : h ≤ 2421
   · exact from_fee_0 lower h0 _ _ _ (by decide) (by decide) (by decide) (by decide +kernel)
   · exact from_fee_1 (by omega) upper _ _ _ (by decide) (by decide) (by decide) (by decide +kernel)
-private theorem case58_34_58 {h : ℕ} (lower : 2380 ≤ h) (upper : h ≤ 2489) :
-    PadeCutoff.excluded 179604 h 58 34 58 spShape_0 box nodes_0 moment_0 := by
-  by_cases h0 : h ≤ 2382
+private theorem case58_34_58 {h : ℕ} (lower : 2419 ≤ h) (upper : h ≤ 2519) :
+    PadeCutoff.excluded 179584 h 58 34 58 spShape_0 box nodes_0 moment_0 := by
+  by_cases h0 : h ≤ 2421
   · exact from_fee_0 lower h0 _ _ _ (by decide) (by decide) (by decide) (by decide +kernel)
   · exact from_fee_1 (by omega) upper _ _ _ (by decide) (by decide) (by decide) (by decide +kernel)
-private theorem case58_35_58 {h : ℕ} (lower : 2380 ≤ h) (upper : h ≤ 2489) :
-    PadeCutoff.excluded 179604 h 58 35 58 spShape_0 box nodes_0 moment_0 := by
-  by_cases h0 : h ≤ 2382
+private theorem case58_35_58 {h : ℕ} (lower : 2419 ≤ h) (upper : h ≤ 2519) :
+    PadeCutoff.excluded 179584 h 58 35 58 spShape_0 box nodes_0 moment_0 := by
+  by_cases h0 : h ≤ 2421
   · exact from_fee_0 lower h0 _ _ _ (by decide) (by decide) (by decide) (by decide +kernel)
   · exact from_fee_1 (by omega) upper _ _ _ (by decide) (by decide) (by decide) (by decide +kernel)
-private theorem case58_36_58 {h : ℕ} (lower : 2380 ≤ h) (upper : h ≤ 2489) :
-    PadeCutoff.excluded 179604 h 58 36 58 spShape_0 box nodes_0 moment_0 := by
-  by_cases h0 : h ≤ 2382
+private theorem case58_36_58 {h : ℕ} (lower : 2419 ≤ h) (upper : h ≤ 2519) :
+    PadeCutoff.excluded 179584 h 58 36 58 spShape_0 box nodes_0 moment_0 := by
+  by_cases h0 : h ≤ 2421
   · exact from_fee_0 lower h0 _ _ _ (by decide) (by decide) (by decide) (by decide +kernel)
   · exact from_fee_1 (by omega) upper _ _ _ (by decide) (by decide) (by decide) (by decide +kernel)
-private theorem case58_37_58 {h : ℕ} (lower : 2380 ≤ h) (upper : h ≤ 2489) :
-    PadeCutoff.excluded 179604 h 58 37 58 spShape_0 box nodes_0 moment_0 := by
-  by_cases h0 : h ≤ 2382
+private theorem case58_37_58 {h : ℕ} (lower : 2419 ≤ h) (upper : h ≤ 2519) :
+    PadeCutoff.excluded 179584 h 58 37 58 spShape_0 box nodes_0 moment_0 := by
+  by_cases h0 : h ≤ 2421
   · exact from_fee_0 lower h0 _ _ _ (by decide) (by decide) (by decide) (by decide +kernel)
   · exact from_fee_1 (by omega) upper _ _ _ (by decide) (by decide) (by decide) (by decide +kernel)
-private theorem case58_38_58 {h : ℕ} (lower : 2380 ≤ h) (upper : h ≤ 2489) :
-    PadeCutoff.excluded 179604 h 58 38 58 spShape_0 box nodes_0 moment_0 := by
-  by_cases h0 : h ≤ 2382
+private theorem case58_38_58 {h : ℕ} (lower : 2419 ≤ h) (upper : h ≤ 2519) :
+    PadeCutoff.excluded 179584 h 58 38 58 spShape_0 box nodes_0 moment_0 := by
+  by_cases h0 : h ≤ 2421
   · exact from_fee_0 lower h0 _ _ _ (by decide) (by decide) (by decide) (by decide +kernel)
   · exact from_fee_1 (by omega) upper _ _ _ (by decide) (by decide) (by decide) (by decide +kernel)
-theorem classify58 {h : ℕ} (lower : 2380 ≤ h) (upper : h ≤ 2489)
+theorem classify58 {h : ℕ} (lower : 2419 ≤ h) (upper : h ≤ 2519)
     {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L) (S : Finset Surface) (live : S.Nonempty)
-    (geo : ∀ q ∈ S, Parent q) (pass : ∀ q ∈ S, TerminalBanks.Pass Crt word 179604 shape q)
+    (geo : ∀ q ∈ S, Parent q) (pass : ∀ q ∈ S, TerminalBanks.Pass Crt word 179584 shape q)
     {f : Equation} (whole : ProjectedProduct S f) (deg : 58 ≤ f.natDegree) :
     ∃ G : Pade.Row SeedField, G.primitive ∧ G.graphDegree ≤ 5 ∧
       Pade.Controls (G.map (algebraMap SeedField Pade.Native.Sep)) (Pade.Native.sheets S) 20 := by
   have left (a : ℕ) (lo : 5 < a) (hi : a ≤ 20) :
-      PadeCutoff.excluded 179604 h 58 a (58 - 20 + a) spShape_0 box nodes_0 moment_0 := by
+      PadeCutoff.excluded 179584 h 58 a (58 - 20 + a) spShape_0 box nodes_0 moment_0 := by
     interval_cases a
     · exact case58_6_44 lower upper
     · exact case58_7_45 lower upper
@@ -243,7 +243,7 @@ theorem classify58 {h : ℕ} (lower : 2380 ≤ h) (upper : h ≤ 2489)
     · exact case58_19_57 lower upper
     · exact case58_20_58 lower upper
   have right (a : ℕ) (lo : 29 ≤ a) (hi : a ≤ 38) :
-      PadeCutoff.excluded 179604 h 58 a 58 spShape_0 box nodes_0 moment_0 := by
+      PadeCutoff.excluded 179584 h 58 a 58 spShape_0 box nodes_0 moment_0 := by
     interval_cases a
     · exact case58_29_58 lower upper
     · exact case58_30_58 lower upper

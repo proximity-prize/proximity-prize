@@ -9,7 +9,7 @@ set_option maxRecDepth 24000
 /-!
 # Axis-Bounded Packet Structure and Repricing (`Band78_PacketS2`)
 
-Shared across all near-band windows `[2397, 2489]` at `A = 179604`.
+Shared across all near-band windows `[2397, 2519]` at `A = 179584`.
 Exports:
 1. `PacketS2`: extends the ordinary projected packet with explicit per-axis seed bounds
    `∀ ax : Fin 2, KoalaRect.axisDegree projected ax ≤ axisCap`.
@@ -43,7 +43,7 @@ structure Packet {u deleted} {M : Model u deleted} {Γ : Finset K} (F : Family M
   projected : Equation
   project : JointProjection.Product parents projected
   geo : ∀ q ∈ parents, Parent q
-  terminal : ∀ q ∈ parents, TerminalBanks.Pass Crt (word M) 179604 terminalShape q
+  terminal : ∀ q ∈ parents, TerminalBanks.Pass Crt (word M) 179584 terminalShape q
   degree_cap : projected.natDegree ≤ degreeCap
   seed_cap : K1_14_4.seedDegree projected ≤ seedCap
   axis_cap : ∀ ax : Fin 2, KoalaRect.axisDegree projected ax ≤ axisCap

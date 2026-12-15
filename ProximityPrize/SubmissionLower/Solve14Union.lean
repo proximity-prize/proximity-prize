@@ -41,7 +41,7 @@ variable {Γ Δ E:Labels} {w:I → K} {s:Scalar}
 
 def genericUnion (w:I → K) (Γ E:Labels) (s:Scalar):Labels:=
   (Γ \ E).filter fun a =>
-    ∃ f:Four,Irreducible f ∧ 0 < (shape4 f).t ∧ delay w f ≤ 10 ∧ f ∈ mark s a
+    ∃ f:Four,Irreducible f ∧ 0 < (shape4 f).t ∧ delay w f ≤ (if 12 ≤ (shape4 f).j then 14 else 13) ∧ f ∈ mark s a
 
 private theorem product_mem_iff (S:Finset Four) (P:Ideal Four) (hp:P.IsPrime) :
     (∏ f ∈ S,f) ∈ P ↔ ∃ f ∈ S,f ∈ P:=by
@@ -81,7 +81,7 @@ theorem generic_eq (full:H.Full) (Γ E:Labels) (s:Scalar) :
       ((mark s a).mem_of_dvd (full f hi ht hd) hm)
     exact ⟨g,hg,mem_filter.mpr ⟨ha,h⟩⟩
   · rintro ⟨f,hf,ha⟩
-    exact ⟨(mem_filter.mp ha).1,f,H.irr f hf,(H.top f hf).1,H.delay_bound f hf,
+    exact ⟨(mem_filter.mp ha).1,f,H.irr f hf,(H.top f hf).1,(Nat.find_min' (Join03.delay_exists w f) (H.selected f hf)),
       (mem_filter.mp ha).2⟩
 
 def regular (Γ E:Labels) (s:Scalar) (f:Four):=
@@ -230,28 +230,28 @@ theorem Pair.early_geometry (A:Pair Γ E s) (hf:f ∈ H.factors)
     Geometry F A.u hb hj:=by
   obtain ⟨W,hn,hW,_⟩:=Part21.deep_generator w
   have hd:f ∣ H.product:=dvd_prod_of_mem (fun g:Four => g) hf
-  have hp:f^323 ∣ Part21.generic W:=
-    (pow_dvd_pow_of_dvd hd 323).trans (H.early 333 W hW)
+  have hp:f^293 ∣ Part21.generic W:=
+    (pow_dvd_pow_of_dvd hd 293).trans (H.early 307 W hW)
   have ht:0 < F.degreeOf 3:=by
     change 0 < (shape F).t
     rw [h.shape_eq]
     exact (H.top f hf).1
   have dv:rowMap F ∣ Part21.generic W:=
-    h.dvd.trans ((dvd_pow_self f (by decide:323 ≠ 0)).trans hp)
+    h.dvd.trans ((dvd_pow_self f (by decide:293 ≠ 0)).trans hp)
   have hbox:=Join03.columns_fits
-    (Part21.support_spanAt (w:=w) (t:=Part21.limit 333) (Part21.generator_mem hW))
+    (Part21.support_spanAt (w:=w) (t:=Part21.limit 307) (Part21.generator_mem hW))
   have hgeo:=A.geometry h.irr ht (Proof05.row_nonzero hn) dv hbox
     (by rw [row_deg h]; exact hb) (by rw [row_idx h]; exact hj)
   exact hgeo.reindex (row_deg h) (row_idx h) hb hj
 
 theorem physical (hf:f ∈ H.factors) (h:Represents f F) :
-    (shape4 f).b ≤ 99 ∧ TrueWeightLE F 26600622 ∧ TrueWeightLE F (K1.p-1):=by
+    (shape4 f).b ≤ 109 ∧ TrueWeightLE F 29300067 ∧ TrueWeightLE F (K1.p-1):=by
   obtain ⟨W,hn,hW,_⟩:=Part21.deep_generator w
-  have hd:f ^ 323 ∣ Part21.generic W:=
-    (pow_dvd_pow_of_dvd (dvd_prod_of_mem (fun g:Four => g) hf) 323).trans
-      (H.early 333 W hW)
+  have hd:f ^ 293 ∣ Part21.generic W:=
+    (pow_dvd_pow_of_dvd (dvd_prod_of_mem (fun g:Four => g) hf) 293).trans
+      (H.early 307 W hW)
   obtain ⟨_,hb,hl,hp⟩:=h.early_weight (H.top f hf).1 hn hd
-    (Part21.generator_weight (r:=333) hW) (Part21.generator_shape hW).1
+    (Part21.generator_weight (r:=307) hW) (Part21.generator_shape hW).1
   rw [h.shape_eq] at hb
   exact ⟨hb,hl,hp⟩
 

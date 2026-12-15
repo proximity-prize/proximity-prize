@@ -311,7 +311,7 @@ private theorem lead_flip (v a b c:Caps 3) {r:ℝ} (h:TripleLead v a b c five.vo
 /-- The triple calculation with the original order of the two graph
 slots in the price. The order is exchanged only in the rank comparison. -/
 theorem graph_triple_upper {b j:ℕ} (hb:2 ≤ b) (hj:3 ≤ j)
-    (hj' :j ≤ 3*b) (hb' :b ≤ 267052780)
+    (hj' :j ≤ 3*b) (hb' :b ≤ 178369099)
     {f a c u:Jets k 4} (hf:Prime f) (hc:c ∉ Ideal.span {f})
     (hu:u ∉ Ideal.span {f})
     (hF:up f ∈ five.box k (firstCap b j))

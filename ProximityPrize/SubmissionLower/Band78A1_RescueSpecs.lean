@@ -79,7 +79,7 @@ def booksS2 : List BookS2 := [
 
 theorem packet_split_s2 {prof : Profile} {u del} {M : Model u del} {Γ : Finset K}
     {F : Family M Γ} {D : PoleData M.overhead.toNat} {Crt : CRTLift D}
-    (R : Rows prof F Crt) (hi : M.overhead.toNat ≤ 2489)
+    (R : Rows prof F Crt) (hi : M.overhead.toNat ≤ 2519)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {rc : Fin 4 → ℕ} {newLoss newPrefix : ℕ} (cell : Early80.Cert prof rc newLoss)
@@ -122,13 +122,13 @@ theorem packet_split_s2 {prof : Profile} {u del} {M : Model u del} {Γ : Finset 
 
 theorem count_of_fitsAnyBookS2 {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2380 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2489)
+    (lo : 2419 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2519)
     (noPole : ∀ i : I, (poleProduct D).eval (algebraMap K L (K1.node i)) ≠ 0)
     (res : ∀ z ∈ Γ, MarkResidues D (M.label z) (F.scalar z))
     {pc dc wc oC sC fP eP vP : ℕ}
     (hP : Nonempty (Packet F Crt terminalShape (pc + fP + oC * eP + sC * vP) oC sC (dc + eP) (wc + vP) (wc / 2 + vP)))
     (hfit : fitsAnyBookS2 booksS2 pc dc wc oC sC fP eP vP = true) :
-    Γ.card ≤ 274788260000000000 := by
+    Γ.card ≤ 274785257000000000 := by
   obtain ⟨P⟩ := hP
   unfold fitsAnyBookS2 booksS2 at hfit
   rw [List.any_eq_true] at hfit

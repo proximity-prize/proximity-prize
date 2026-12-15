@@ -88,7 +88,7 @@ theorem cone_sites (hm:Messages6979 w A s) (hb:0 < b)
   have step:=principalCut_natDegree_affineHilbertPolynomial_add_one proper hQ
   exact double_sites (hm.mono sub) fit (reg.mono sub) ne onQ hQ.isPrime (by omega)
 
-theorem pre_open (hi:Irreducible f) (box:InBox (shape4 f) ⟨311,134,41⟩)
+theorem pre_open (hi:Irreducible f) (box:InBox (shape4 f) ⟨338,146,45⟩)
     (ht:0 < (shape4 f).t) (hP: (Ideal.span {f,pderiv 3 f}).IsMinimalPrime P)
     (ne: (earlyPiece Γ seed s f P).Nonempty) :
     ∃ g,Pre f g P ∧ (shape4 g).j ≤ (shape4 f).j ∧ g ∈ P ∧

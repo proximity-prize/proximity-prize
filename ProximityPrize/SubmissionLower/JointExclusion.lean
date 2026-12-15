@@ -101,12 +101,12 @@ structure Profile where
   cut : ℕ
   rank : ℕ
   positive : 0 < 3*height
-  top : (3*height)*84671188218888125 < rank
-  fixB : 48651*(29701*21445461275685) < rank*53
-  fixJ : 48651*(29701*6053692758425) < rank*15
-  moveB : (3*height)*(29701*21445461275685) < rank*8
-  moveJ : (3*height)*(29701*6053692758425) < rank*3
-  moveS : (3*height)*3313659043557289350 < rank*46
+  top : (3*height)*54156843732223125 < rank
+  fixB : 48651*(19101*21445461275685) < rank*53
+  fixJ : 48651*(19101*6053692758425) < rank*15
+  moveB : (3*height)*(19101*21445461275685) < rank*8
+  moveJ : (3*height)*(19101*6053692758425) < rank*3
+  moveS : (3*height)*1370470749681553050 < rank*46
 variable (cfg : Profile)
 open K1_13_4_4_1 (Exponent polePower weight bank mem_bank boundary below_boundary independent_generic)
 open Low6969FatFactors (seedSpace mem_seedSpace factor_pair27)
@@ -286,7 +286,7 @@ theorem axis_resource {Γ s} {w : I → K} {P : PoleData Γ s} {L : ResidueChart
       axis_rank hD (hb t ht) (hdvd t ht) v V hcap
   exact R6970LayerMass.degree_budget axisBox (axisWeight v) V d (V/d) e cfg.rank fits
 private theorem mixedHasse_seed27 (a : SeedVar →₀ ℕ) (F : PhysicalRow)
-    (hs : seedDegree F ≤ 29700) : seedDegree (mixedHasse a F) ≤ 29700 := by
+    (hs : seedDegree F ≤ 19100) : seedDegree (mixedHasse a F) ≤ 19100 := by
   classical
   simpa only [seedDegree, MvPolynomial.weightedTotalDegree_piSingle] using
     (K1_13_4_4.mixedHasse_weightedDegree_le (Pi.single (none : SeedVar) 1) a F).trans
@@ -372,7 +372,7 @@ private theorem mixed_bound {Γ s} {w : I → K} {P : PoleData Γ s}
     (hdvd : ∀ t ≤ cfg.cut, layerSpan w P L t ≤ multiples (D ^ layerPower cfg (3*cfg.height) t))
     (b j u : ℕ) (hp : 0 < u)
     (hB : 2*b+j ≤ 2*jetTotal D) (hJ : j ≤ jetIndex D) (hU : u ≤ seedDegree D) :
-    84671188218888125 < ∑ k ∈ Finset.range (29700/u), mixedCost b j u (1+k) := by
+    54156843732223125 < ∑ k ∈ Finset.range (19100/u), mixedCost b j u (1+k) := by
   have cmp (t : ℕ) (ht : t ≤ cfg.cut) :
       r t ≤ mixedCost b j u (1 + (cfg.cut-t)/(3*cfg.height)) := by
     let n := layerPower cfg (3*cfg.height) t
@@ -386,10 +386,10 @@ private theorem mixed_bound {Γ s} {w : I → K} {P : PoleData Γ s}
     · have hh := Nat.mul_le_mul_left n hJ
       dsimp only [n] at *
       omega
-  have ht (k : ℕ) (hk : 29700/u ≤ k) : mixedCost b j u (1+k) = 0 := by
-    have H := (Nat.div_lt_iff_lt_mul hp).mp (show 29700/u < 1+k by omega)
-    simp [mixedCost, jointSlots, show 29701-(1+k)*u = 0 by omega]
-  have fit := cutoff_sum_le (W := cfg.cut) (n := 29700/u) cfg.positive
+  have ht (k : ℕ) (hk : 19100/u ≤ k) : mixedCost b j u (1+k) = 0 := by
+    have H := (Nat.div_lt_iff_lt_mul hp).mp (show 19100/u < 1+k by omega)
+    simp [mixedCost, jointSlots, show 19101-(1+k)*u = 0 by omega]
+  have fit := cutoff_sum_le (W := cfg.cut) (n := 19100/u) cfg.positive
     r (fun k => mixedCost b j u (1+k)) cmp ht
   exact Nat.lt_of_mul_lt_mul_left (cfg.top.trans_le (hr.trans fit))
 
@@ -397,49 +397,49 @@ private theorem mixed_bound {Γ s} {w : I → K} {P : PoleData Γ s}
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 6000000 in
 private theorem topSum :
-    (∑ k ∈ Finset.range 1150, mixedCost 0 2 1 (1+k)) ≤ 84671188218888125 := by
+    (∑ k ∈ Finset.range 1150, mixedCost 0 2 1 (1+k)) ≤ 54156843732223125 := by
   rw [← Contact83TaperBudget.sumRange_eq]
   decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 6000000 in
 private theorem test_4_0 :
-    (∑ k ∈ Finset.range (29700/35), mixedCost 4 0 35 (1+k)) ≤ 84671188218888125 := by
+    (∑ k ∈ Finset.range (19100/35), mixedCost 4 0 35 (1+k)) ≤ 54156843732223125 := by
   rw [← Contact83TaperBudget.sumRange_eq]
   decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 6000000 in
 private theorem test_5_0 :
-    (∑ k ∈ Finset.range (29700/28), mixedCost 5 0 28 (1+k)) ≤ 84671188218888125 := by
+    (∑ k ∈ Finset.range (19100/28), mixedCost 5 0 28 (1+k)) ≤ 54156843732223125 := by
   rw [← Contact83TaperBudget.sumRange_eq]
   decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 6000000 in
 private theorem test_6_0 :
-    (∑ k ∈ Finset.range (29700/23), mixedCost 6 0 23 (1+k)) ≤ 84671188218888125 := by
+    (∑ k ∈ Finset.range (19100/23), mixedCost 6 0 23 (1+k)) ≤ 54156843732223125 := by
   rw [← Contact83TaperBudget.sumRange_eq]
   decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 6000000 in
 private theorem test_7_0 :
-    (∑ k ∈ Finset.range (29700/20), mixedCost 7 0 20 (1+k)) ≤ 84671188218888125 := by
+    (∑ k ∈ Finset.range (19100/20), mixedCost 7 0 20 (1+k)) ≤ 54156843732223125 := by
   rw [← Contact83TaperBudget.sumRange_eq]
   decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 6000000 in
 private theorem test_0_1 :
-    (∑ k ∈ Finset.range (29700/30), mixedCost 0 1 30 (1+k)) ≤ 84671188218888125 := by
+    (∑ k ∈ Finset.range (19100/30), mixedCost 0 1 30 (1+k)) ≤ 54156843732223125 := by
   rw [← Contact83TaperBudget.sumRange_eq]
   decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 6000000 in
 private theorem test_0_2 :
-    (∑ k ∈ Finset.range (29700/18), mixedCost 0 2 18 (1+k)) ≤ 84671188218888125 := by
+    (∑ k ∈ Finset.range (19100/18), mixedCost 0 2 18 (1+k)) ≤ 54156843732223125 := by
   rw [← Contact83TaperBudget.sumRange_eq]
   decide +kernel
 
@@ -543,21 +543,21 @@ private theorem product_bounds {Γ s} {w : I → K} {P : PoleData Γ s}
 private theorem total_room :
     (∑ x ∈ Low6969FatQuotient.axisBox,
       (6820 - Low6969FatQuotient.axisWeight Low6969FatQuotient.totalAxis x)) =
-      29701 * 21445461275685 := by
+      19101 * 21445461275685 := by
   rw [Low6969FatQuotient.sum_axisBox]
   simp only [Low6969FatQuotient.total_axisWeight, R6970FatMoments2297.with_seed,
     R6970FatMoments2297.total_room]
 private theorem index_room :
     (∑ x ∈ Low6969FatQuotient.axisBox,
       (2300 - Low6969FatQuotient.axisWeight Low6969FatQuotient.indexAxis x)) =
-      29701 * 6053692758425 := by
+      19101 * 6053692758425 := by
   rw [Low6969FatQuotient.sum_axisBox]
   simp only [Low6969FatQuotient.index_axisWeight, R6970FatMoments2297.with_seed,
     R6970FatMoments2297.index_room]
 private theorem seed_room :
     (∑ x ∈ Low6969FatQuotient.axisBox,
-      (29700 - Low6969FatQuotient.axisWeight Low6969FatQuotient.seedAxis x)) =
-      3313659043557289350 := by
+      (19100 - Low6969FatQuotient.axisWeight Low6969FatQuotient.seedAxis x)) =
+      1370470749681553050 := by
   rw [Low6969FatQuotient.sum_axisBox]
   simpa only [Low6969FatQuotient.seed_axisWeight, R6970FatMoments.sumJets]
     using R6970FatMoments2297.seed_room
@@ -588,7 +588,7 @@ theorem select (w : I → K) (Γ : Finset K) (s : K → Polynomial K)
   have hjcap (R : GenericRow) (h : Caps27 secondBox R) :
       R.weightedTotalDegree Low6969FatQuotient.indexAxis ≤ 2300 := h.1.2.1
   have hscap (R : GenericRow) (h : Caps27 secondBox R) :
-      R.weightedTotalDegree Low6969FatQuotient.seedAxis ≤ 29700 := by
+      R.weightedTotalDegree Low6969FatQuotient.seedAxis ≤ 19100 := by
     rw [Low6969FatQuotient.seedAxis, MvPolynomial.weightedTotalDegree_piSingle]
     exact h.2
   refine ⟨G, hG, factor_pair27 _ _ (toGeneric_ne_zero hF) (toGeneric_ne_zero hGne)
@@ -598,8 +598,8 @@ theorem select (w : I → K) (Γ : Finset K) (s : K → Polynomial K)
     have hji := hbound false A hA hcomm _ _ hjcap
     rw [total_room] at hbt
     rw [index_room] at hji
-    change cfg.rank * jetTotal (factorProduct A) ≤ 48651 * (29701 * 21445461275685) at hbt
-    change cfg.rank * jetIndex (factorProduct A) ≤ 48651 * (29701 * 6053692758425) at hji
+    change cfg.rank * jetTotal (factorProduct A) ≤ 48651 * (19101 * 21445461275685) at hbt
+    change cfg.rank * jetIndex (factorProduct A) ≤ 48651 * (19101 * 6053692758425) at hji
     have ht := Nat.lt_of_mul_lt_mul_left (hbt.trans_lt cfg.fixB)
     have hj := Nat.lt_of_mul_lt_mul_left (hji.trans_lt cfg.fixJ)
     exact ⟨by omega, by omega⟩
@@ -610,9 +610,9 @@ theorem select (w : I → K) (Γ : Finset K) (s : K → Polynomial K)
     rw [total_room] at hbt
     rw [index_room] at hji
     rw [seed_room, Low6969FatQuotient.seedAxis, MvPolynomial.weightedTotalDegree_piSingle] at hse
-    change cfg.rank * jetTotal (factorProduct A) ≤ (3*cfg.height) * (29701 * 21445461275685) at hbt
-    change cfg.rank * jetIndex (factorProduct A) ≤ (3*cfg.height) * (29701 * 6053692758425) at hji
-    change cfg.rank * seedDegree (factorProduct A) ≤ (3*cfg.height) * 3313659043557289350 at hse
+    change cfg.rank * jetTotal (factorProduct A) ≤ (3*cfg.height) * (19101 * 21445461275685) at hbt
+    change cfg.rank * jetIndex (factorProduct A) ≤ (3*cfg.height) * (19101 * 6053692758425) at hji
+    change cfg.rank * seedDegree (factorProduct A) ≤ (3*cfg.height) * 1370470749681553050 at hse
     have ht := Nat.lt_of_mul_lt_mul_left (hbt.trans_lt cfg.moveB)
     have hj := Nat.lt_of_mul_lt_mul_left (hji.trans_lt cfg.moveJ)
     have hs := Nat.lt_of_mul_lt_mul_left (hse.trans_lt cfg.moveS)

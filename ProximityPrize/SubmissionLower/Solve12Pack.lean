@@ -20,6 +20,8 @@ open Proof07.Retained (vFull vDiv)
 open Proof08 (naturalCost naturalCost_eq)
 open Koala6978.Jet4.Subcase2bCore (B_A)
 
+def vBoost:Shape:= ⟨621036475957734912000,3473110605799250380800,28528229308916275200⟩
+
 namespace Packs
 
 def Ray (a:Shape):Prop:=a = ⟨1,0,0⟩ ∨ a = ⟨1,1,0⟩ ∨ a = ⟨3,3,1⟩
@@ -113,69 +115,100 @@ theorem pair (h:Front r v t b i j) (g:Back r t u 2 k)
     _ = y.j*((r.j-x.j)*rate t a):=mul_left_comm _ _ _
     _ ≤ _:=Nat.mul_le_mul_left _ (by omega)
 
-def rootF:Shape:= ⟨129,56,17⟩
-def rootD:Shape:= ⟨128,49,15⟩
-
-def tFa:Shape:= ⟨6446967820480750934,70054292238772377600,218223225715067366400⟩
-theorem fFa:Front rootF vFull tFa 90 2 54:=
-  (Front.join 29
-    (Front.join 8
+def rootF:Shape:= ⟨141,61,18⟩
+def tFa:Shape:= ⟨7163232505033175040,76529319753260052480,238279600146166963200⟩
+theorem fFa:Front rootF vFull tFa 90 2 59:=
+  (Front.join 30
+    (Front.join 16
+    (Front.join 9
+    (Front.join 5
     (front (by unfold Three; decide +kernel))
-    (Front.join 17
+    (front (by unfold Three; decide +kernel)))
+    (front (by unfold Three; decide +kernel)))
+    (Front.join 23
     (front (by unfold Three; decide +kernel))
     (front (by unfold Three; decide +kernel))))
-    (Front.join 41
+    (Front.join 45
     (front (by unfold Three; decide +kernel))
-    (Front.join 50
+    (Front.join 52
     (front (by unfold Three; decide +kernel))
-    (front (by unfold Three; decide +kernel)))))
-theorem gFa:Back rootF tFa 128 2 28:=
-  (Back.join 14
-    (Back.join 8
+    (Front.join 56
+    (front (by unfold Three; decide +kernel))
+    (front (by unfold Three; decide +kernel))))))
+theorem gFa:Back rootF tFa 140 2 30:=
+  (Back.join 16
+    (Back.join 9
     (Back.join 5
     (back (by unfold Three; decide +kernel))
-    (back (by unfold Three; decide +kernel)))
+    (Back.join 7
+    (back (by unfold Three; decide +kernel))
+    (Back.join 8
+    (back (by unfold Three; decide +kernel))
+    (back (by unfold Three; decide +kernel)))))
+    (Back.join 13
     (Back.join 11
     (back (by unfold Three; decide +kernel))
+    (back (by unfold Three; decide +kernel)))
     (back (by unfold Three; decide +kernel))))
+    (Back.join 23
     (Back.join 20
-    (Back.join 17
     (back (by unfold Three; decide +kernel))
     (back (by unfold Three; decide +kernel)))
-    (Back.join 23
+    (Back.join 27
+    (Back.join 25
     (back (by unfold Three; decide +kernel))
     (Back.join 26
     (back (by unfold Three; decide +kernel))
+    (back (by unfold Three; decide +kernel))))
+    (Back.join 29
+    (back (by unfold Three; decide +kernel))
     (back (by unfold Three; decide +kernel))))))
-
-def tFb:Shape:= ⟨8514652781061277013,35606805332740707669,111615107326646718464⟩
-theorem fFb:Front rootF vFull tFb 128 2 54:=
-  (Front.join 44
-    (Front.join 29
+def tFb:Shape:= ⟨7163232505033175040,33749188350987233280,101704510575363271680⟩
+theorem fFb:Front rootF vFull tFb 140 2 59:=
+  (Front.join 30
     (front (by unfold Three; decide +kernel))
-    (front (by unfold Three; decide +kernel)))
-    (Front.join 50
+    (Front.join 45
     (front (by unfold Three; decide +kernel))
-    (front (by unfold Three; decide +kernel))))
-theorem gFb:Back rootF tFb 38 2 28:=
-  (Back.join 11
+    (Front.join 52
+    (front (by unfold Three; decide +kernel))
+    (Front.join 56
+    (front (by unfold Three; decide +kernel))
+    (front (by unfold Three; decide +kernel))))))
+theorem gFb:Back rootF tFb 50 2 30:=
+  (Back.join 16
+    (Back.join 9
     (Back.join 5
     (back (by unfold Three; decide +kernel))
-    (back (by unfold Three; decide +kernel)))
-    (Back.join 20
+    (Back.join 7
     (back (by unfold Three; decide +kernel))
     (back (by unfold Three; decide +kernel))))
+    (Back.join 13
+    (back (by unfold Three; decide +kernel))
+    (back (by unfold Three; decide +kernel))))
+    (Back.join 23
+    (Back.join 20
+    (back (by unfold Three; decide +kernel))
+    (back (by unfold Three; decide +kernel)))
+    (Back.join 27
+    (Back.join 25
+    (back (by unfold Three; decide +kernel))
+    (Back.join 26
+    (back (by unfold Three; decide +kernel))
+    (back (by unfold Three; decide +kernel))))
+    (Back.join 29
+    (back (by unfold Three; decide +kernel))
+    (back (by unfold Three; decide +kernel))))))
 
 theorem checkF (ha:Ray a):PairCheck rootF vFull a:=by
   intro x hx
   constructor
-  · have test:Three (fun z => bound rootF 129 56 z ≤ dot vFull z):=by
+  · have test:Three (fun z => bound rootF 141 61 z ≤ dot vFull z):=by
       unfold Three
       decide +kernel
     exact (below hx hx.1.1 hx.1.2.1 ha).trans (test.atRay ha)
   intro y hy hb hj hle
-  change x.b + y.b ≤ 129 at hb
-  change x.j + y.j ≤ 56 at hj
+  change x.b + y.b ≤ 141 at hb
+  change x.j + y.j ≤ 61 at hj
   have hx1:=hx.2.1
   have hx2:=hx.2.2.1
   have hy1:=hy.2.1
@@ -184,94 +217,232 @@ theorem checkF (ha:Ray a):PairCheck rootF vFull a:=by
   · exact pair fFa gFa hx hy ha (by omega) (by omega) (by omega) (by omega) (by omega)
   · exact pair fFb gFb hx hy ha (by omega) (by omega) (by omega) (by omega) (by omega)
 
-def tDal:Shape:= ⟨5730710763630451200,69515009437857868800,216551861179142400000⟩
-theorem fDal:Front rootD vDiv tDal 90 2 43:=
-  (Front.join 17
+def rootD:Shape:= ⟨144,57,17⟩
+def tDa:Shape:= ⟨6446967820480750934,78143534252490009600,243293693753941862400⟩
+theorem fDa:Front rootD vDiv tDa 90 2 55:=
+  (Front.join 28
+    (Front.join 15
+    (Front.join 8
     (Front.join 5
     (front (by unfold Three; decide +kernel))
-    (Front.join 11
+    (front (by unfold Three; decide +kernel)))
+    (front (by unfold Three; decide +kernel)))
+    (Front.join 22
     (front (by unfold Three; decide +kernel))
     (front (by unfold Three; decide +kernel))))
-    (Front.join 26
+    (Front.join 42
     (front (by unfold Three; decide +kernel))
-    (Front.join 35
+    (Front.join 49
     (front (by unfold Three; decide +kernel))
     (front (by unfold Three; decide +kernel)))))
-theorem gDal:Back rootD tDal 127 2 24:=
-  (Back.join 14
+theorem gDa:Back rootD tDa 143 2 28:=
+  (Back.join 15
     (Back.join 8
     (Back.join 5
     (back (by unfold Three; decide +kernel))
     (back (by unfold Three; decide +kernel)))
-    (Back.join 11
+    (Back.join 12
+    (Back.join 10
     (back (by unfold Three; decide +kernel))
-    (back (by unfold Three; decide +kernel))))
-    (Back.join 20
+    (back (by unfold Three; decide +kernel)))
+    (Back.join 14
+    (back (by unfold Three; decide +kernel))
+    (back (by unfold Three; decide +kernel)))))
+    (Back.join 22
+    (Back.join 19
     (Back.join 17
     (back (by unfold Three; decide +kernel))
     (back (by unfold Three; decide +kernel)))
+    (Back.join 21
+    (Back.join 20
+    (back (by unfold Three; decide +kernel))
+    (back (by unfold Three; decide +kernel)))
+    (back (by unfold Three; decide +kernel))))
+    (Back.join 25
+    (Back.join 24
     (Back.join 23
     (back (by unfold Three; decide +kernel))
-    (back (by unfold Three; decide +kernel)))))
-
-def tDah:Shape:= ⟨979771007352268800,69515009437857868800,216551861179142400000⟩
-theorem fDah:Front rootD vDiv tDah 90 44 47:=
-  (front (by unfold Three; decide +kernel))
-theorem gDah:Back rootD tDah 127 2 5:=
-  (back (by unfold Three; decide +kernel))
-
-def tDbl:Shape:= ⟨7720924457940998154,36989972375824284891,112281564831375939840⟩
-theorem fDbl:Front rootD vDiv tDbl 127 2 43:=
-  (Front.join 26
+    (back (by unfold Three; decide +kernel)))
+    (back (by unfold Three; decide +kernel)))
+    (Back.join 27
+    (Back.join 26
+    (back (by unfold Three; decide +kernel))
+    (back (by unfold Three; decide +kernel)))
+    (back (by unfold Three; decide +kernel))))))
+def tDb:Shape:= ⟨6446967820480750934,34097381628645307734,102829135937763584000⟩
+theorem fDb:Front rootD vDiv tDb 143 2 55:=
+  (Front.join 28
     (front (by unfold Three; decide +kernel))
-    (Front.join 38
+    (Front.join 42
     (front (by unfold Three; decide +kernel))
-    (front (by unfold Three; decide +kernel))))
-theorem gDbl:Back rootD tDbl 37 2 24:=
-  (Back.join 11
+    (Front.join 49
+    (front (by unfold Three; decide +kernel))
+    (Front.join 52
+    (front (by unfold Three; decide +kernel))
+    (front (by unfold Three; decide +kernel))))))
+theorem gDb:Back rootD tDb 53 2 28:=
+  (Back.join 15
+    (Back.join 8
     (Back.join 5
     (back (by unfold Three; decide +kernel))
     (back (by unfold Three; decide +kernel)))
-    (Back.join 20
+    (Back.join 12
+    (Back.join 10
     (back (by unfold Three; decide +kernel))
-    (back (by unfold Three; decide +kernel))))
-
-def tDbh:Shape:= ⟨979771007352268800,20979557355552076800,66129052945895424000⟩
-theorem fDbh:Front rootD vDiv tDbh 127 44 47:=
-  (front (by unfold Three; decide +kernel))
-theorem gDbh:Back rootD tDbh 37 2 5:=
-  (back (by unfold Three; decide +kernel))
+    (back (by unfold Three; decide +kernel)))
+    (Back.join 14
+    (back (by unfold Three; decide +kernel))
+    (back (by unfold Three; decide +kernel)))))
+    (Back.join 22
+    (Back.join 19
+    (Back.join 17
+    (back (by unfold Three; decide +kernel))
+    (back (by unfold Three; decide +kernel)))
+    (back (by unfold Three; decide +kernel)))
+    (Back.join 25
+    (Back.join 24
+    (Back.join 23
+    (back (by unfold Three; decide +kernel))
+    (back (by unfold Three; decide +kernel)))
+    (back (by unfold Three; decide +kernel)))
+    (Back.join 27
+    (Back.join 26
+    (back (by unfold Three; decide +kernel))
+    (back (by unfold Three; decide +kernel)))
+    (back (by unfold Three; decide +kernel))))))
 
 theorem checkD (ha:Ray a):PairCheck rootD vDiv a:=by
   intro x hx
   constructor
-  · have test:Three (fun z => bound rootD 128 49 z ≤ dot vDiv z):=by
+  · have test:Three (fun z => bound rootD 144 57 z ≤ dot vDiv z):=by
       unfold Three
       decide +kernel
     exact (below hx hx.1.1 hx.1.2.1 ha).trans (test.atRay ha)
   intro y hy hb hj hle
-  change x.b + y.b ≤ 128 at hb
-  change x.j + y.j ≤ 49 at hj
+  change x.b + y.b ≤ 144 at hb
+  change x.j + y.j ≤ 57 at hj
   have hx1:=hx.2.1
   have hx2:=hx.2.2.1
   have hy1:=hy.2.1
   have hy2:=hy.2.2.1
   by_cases h:x.b ≤ 90
-  · by_cases h' :x.j ≤ 43
-    · exact pair fDal gDal hx hy ha (by omega) (by omega) (by omega) (by omega) (by omega)
-    · exact pair fDah gDah hx hy ha (by omega) (by omega) (by omega) (by omega) (by omega)
-  · by_cases h' :x.j ≤ 43
-    · exact pair fDbl gDbl hx hy ha (by omega) (by omega) (by omega) (by omega) (by omega)
-    · exact pair fDbh gDbh hx hy ha (by omega) (by omega) (by omega) (by omega) (by omega)
+  · exact pair fDa gDa hx hy ha (by omega) (by omega) (by omega) (by omega) (by omega)
+  · exact pair fDb gDb hx hy ha (by omega) (by omega) (by omega) (by omega) (by omega)
+
+def rootB:Shape:= ⟨132,51,17⟩
+def tBa:Shape:= ⟨5730710763630451200,71672140641515904000,223237319322842265600⟩
+theorem fBa:Front rootB vBoost tBa 90 2 49:=
+  (Front.join 25
+    (Front.join 13
+    (Front.join 7
+    (front (by unfold Three; decide +kernel))
+    (front (by unfold Three; decide +kernel)))
+    (front (by unfold Three; decide +kernel)))
+    (Front.join 37
+    (front (by unfold Three; decide +kernel))
+    (Front.join 43
+    (front (by unfold Three; decide +kernel))
+    (front (by unfold Three; decide +kernel)))))
+theorem gBa:Back rootB tBa 131 2 25:=
+  (Back.join 13
+    (Back.join 7
+    (Back.join 4
+    (back (by unfold Three; decide +kernel))
+    (Back.join 6
+    (Back.join 5
+    (back (by unfold Three; decide +kernel))
+    (back (by unfold Three; decide +kernel)))
+    (back (by unfold Three; decide +kernel))))
+    (Back.join 10
+    (Back.join 9
+    (Back.join 8
+    (back (by unfold Three; decide +kernel))
+    (back (by unfold Three; decide +kernel)))
+    (back (by unfold Three; decide +kernel)))
+    (back (by unfold Three; decide +kernel))))
+    (Back.join 19
+    (Back.join 16
+    (back (by unfold Three; decide +kernel))
+    (Back.join 18
+    (Back.join 17
+    (back (by unfold Three; decide +kernel))
+    (back (by unfold Three; decide +kernel)))
+    (back (by unfold Three; decide +kernel))))
+    (Back.join 22
+    (Back.join 21
+    (Back.join 20
+    (back (by unfold Three; decide +kernel))
+    (back (by unfold Three; decide +kernel)))
+    (back (by unfold Three; decide +kernel)))
+    (Back.join 24
+    (Back.join 23
+    (back (by unfold Three; decide +kernel))
+    (back (by unfold Three; decide +kernel)))
+    (back (by unfold Three; decide +kernel))))))
+def tBb:Shape:= ⟨5730710763630451200,27317180300172787200,82465090000488057600⟩
+theorem fBb:Front rootB vBoost tBb 131 2 49:=
+  (Front.join 25
+    (front (by unfold Three; decide +kernel))
+    (Front.join 37
+    (front (by unfold Three; decide +kernel))
+    (Front.join 43
+    (front (by unfold Three; decide +kernel))
+    (front (by unfold Three; decide +kernel)))))
+theorem gBb:Back rootB tBb 41 2 25:=
+  (Back.join 13
+    (Back.join 7
+    (Back.join 4
+    (back (by unfold Three; decide +kernel))
+    (back (by unfold Three; decide +kernel)))
+    (Back.join 10
+    (back (by unfold Three; decide +kernel))
+    (back (by unfold Three; decide +kernel))))
+    (Back.join 19
+    (Back.join 16
+    (back (by unfold Three; decide +kernel))
+    (back (by unfold Three; decide +kernel)))
+    (Back.join 22
+    (Back.join 21
+    (Back.join 20
+    (back (by unfold Three; decide +kernel))
+    (back (by unfold Three; decide +kernel)))
+    (back (by unfold Three; decide +kernel)))
+    (Back.join 24
+    (Back.join 23
+    (back (by unfold Three; decide +kernel))
+    (back (by unfold Three; decide +kernel)))
+    (back (by unfold Three; decide +kernel))))))
+
+theorem checkB (ha:Ray a):PairCheck rootB vBoost a:=by
+  intro x hx
+  constructor
+  · have test:Three (fun z => bound rootB 132 51 z ≤ dot vBoost z):=by
+      unfold Three
+      decide +kernel
+    exact (below hx hx.1.1 hx.1.2.1 ha).trans (test.atRay ha)
+  intro y hy hb hj hle
+  change x.b + y.b ≤ 132 at hb
+  change x.j + y.j ≤ 51 at hj
+  have hx1:=hx.2.1
+  have hx2:=hx.2.2.1
+  have hy1:=hy.2.1
+  have hy2:=hy.2.2.1
+  by_cases h:x.b ≤ 90
+  · exact pair fBa gBa hx hy ha (by omega) (by omega) (by omega) (by omega) (by omega)
+  · exact pair fBb gBb hx hy ha (by omega) (by omega) (by omega) (by omega) (by omega)
 
 end Packs
+open Packs in
+theorem boosted_pack:Packing ⟨132,51,17⟩ vBoost:=
+  ⟨checkB (Or.inl rfl),checkB (Or.inr (Or.inl rfl)),checkB (Or.inr (Or.inr rfl))⟩
+
 
 open Packs in
-theorem full_pack:Packing ⟨129,56,17⟩ vFull:=
+theorem full_pack:Packing ⟨141,61,18⟩ vFull:=
   ⟨checkF (Or.inl rfl),checkF (Or.inr (Or.inl rfl)),checkF (Or.inr (Or.inr rfl))⟩
 
 open Packs in
-theorem divided_pack:Packing ⟨128,49,15⟩ vDiv:=
+theorem divided_pack:Packing ⟨144,57,17⟩ vDiv:=
   ⟨checkD (Or.inl rfl),checkD (Or.inr (Or.inl rfl)),checkD (Or.inr (Or.inr rfl))⟩
 
 end

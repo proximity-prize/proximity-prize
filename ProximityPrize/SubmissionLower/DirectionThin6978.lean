@@ -3,8 +3,8 @@ import ProximityPrize.SubmissionLower.LocalFrobenius6978
 
 namespace Koala6978Front
 export P0 (K I Words node p blockLength k twist amplitudeDegree)
-abbrev agreement : ℕ := 179604
-abbrev heightCap : ℕ := 34007
+abbrev agreement : ℕ := 179584
+abbrev heightCap : ℕ := 34047
 abbrev BadMark := P1.BadMarkAt agreement
 abbrev AnchorModel := P1.ModelAt heightCap
 abbrev AnchorMark {u deleted} (M : AnchorModel u deleted) := P1.MarkAt (A := agreement) M
@@ -459,7 +459,7 @@ theorem fixed_numerator (O : Offset F anchor) (W : (Polynomial K)) (hW : F.den =
     have hheight := F.height
     change F.U.natDegree + F.s + deleted.card ≤ heightCap at hheight
     have hmargin : k + heightCap ≤ agreement := by
-      change 165079 ≤ 179604
+      change 165119 ≤ 179584
       decide
     have hdeg : diff.natDegree ≤ max (l.natDegree + a.natDegree + P.natDegree)
         (r.natDegree + a.natDegree + P.natDegree) := by
@@ -515,10 +515,10 @@ theorem offset_of_anchor {u deleted} (F : Direction u deleted) (H : CrossLift F)
     change 0 < 131072
     decide
   have hagMargin : k + heightCap ≤ agreement := by
-    change 165079 ≤ 179604
+    change 165119 ≤ 179584
     decide
   have hdetMargin : k + 2 * heightCap ≤ blockLength := by
-    change 199086 ≤ 262144
+    change 199166 ≤ 262144
     decide
   have hpos : 0 < d := by dsimp only [d]; omega
   have hA1 : (F.A 1).natDegree ≤ F.s := le_max_right _ _

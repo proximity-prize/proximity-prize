@@ -62,7 +62,7 @@ def Restored (w:Word) {Γ:Finset K} {s:Messages} (P:PoleData Γ s):Prop:=
   ∀ γ ∈ Γ,∃ T R:Polynomial Geom,T.natDegree ≤ 131071 ∧
     R.natDegree < P.H.natDegree ∧ extend (s γ) = P.H * T + R ∧
     P.H ∣ Part20.multiplier P γ * R + Polynomial.C (P.z γ) * P.q ∧
-    ∃ B:Finset I,179604 ≤ B.card ∧ ∀ i ∈ B,∀ U:Polynomial Geom,
+    ∃ B:Finset I,179584 ≤ B.card ∧ ∀ i ∈ B,∀ U:Polynomial Geom,
       U.eval (embed (node i)) = 0 →
       (P.H * (T + U) + R).eval (embed (node i)) = embed (w i)
 
@@ -135,15 +135,15 @@ theorem source_mass (w:Word) :
   exact Part21.layer_mass w
 
 theorem shifted_mass_fixed (w:Word) :
-    Part27.mass ≤ 10*Part27.sourceSize + ∑ i ∈ range 93380,dim w (10+i+1):=by
+    Part27.mass ≤ 14*Part27.sourceSize + ∑ i ∈ range 93483,dim w (14+i+1):=by
   have h:=source_mass w
   unfold Part41.prefixMass at h
-  rw [show Part21.layers = 10+93380 by rfl,sum_range_add] at h
+  rw [show Part21.layers = 14+93483 by rfl,sum_range_add] at h
   refine h.trans (Nat.add_le_add_right ?_ _)
   calc
-    _ ≤ ∑ _i ∈ range 10,Part27.sourceSize:=
+    _ ≤ ∑ _i ∈ range 14,Part27.sourceSize:=
       sum_le_sum fun i _ => Part21.dim_le w (i+1)
-    _ = 10*Part27.sourceSize:=by rw [sum_const,card_range,smul_eq_mul]
+    _ = 14*Part27.sourceSize:=by rw [sum_const,card_range,smul_eq_mul]
 
 /-- A retention test on bounded generators suffices. This extends it to
 the full rational span and does not attach physical weights to that span. -/
@@ -213,11 +213,11 @@ theorem Retains.span {P:Surface} (hr:Retains w P) (hp:P.IsPrime)
 
 /-- The product of the early factors is required only on physical generators. -/
 def Early (w:Word) (E:Jets):Prop:=
-  ∀ r:ℕ,∀ W ∈ Part21.bank w (Part21.limit r),E^(r-10) ∣ Part21.generic W
+  ∀ r:ℕ,∀ W ∈ Part21.bank w (Part21.limit r),E^(r-14) ∣ Part21.generic W
 
 theorem Early.span {E:Jets} (h:Early w E) (r:ℕ) {Q:Jets}
-    (hq:Q ∈ Part21.U w r):E^(r-10) ∣ Q:=by
-  let V:Ideal Jets:=Ideal.span {E^(r-10)}
+    (hq:Q ∈ Part21.U w r):E^(r-14) ∣ Q:=by
+  let V:Ideal Jets:=Ideal.span {E^(r-14)}
   have hle:Part21.U w r ≤ V.restrictScalars GenericField:=by
     unfold Part21.U Part21.spanAt
     apply Submodule.span_le.mpr
@@ -230,25 +230,26 @@ variable {T:Finset Surface} {E:Jets}
 def prefixLayers (hE:Early w E) (hn:E ≠ 0) (ht:1 ≤ Part27.wd Part27.topExp E)
     (hb: ∀ P ∈ T,Branch w P) (ha: ∀ P ∈ T,E ∉ P) :
     Part27.Layers E (Part27.wd Part27.grade E) (Part27.wd Part27.idx E) T where
-  row k:=Part21.U w (10+k+1)
+  row k:=Part21.U w (14+k+1)
   nested:=by
     intro i j hij
-    exact Part21.nested w (show 10+i+1 ≤ 10+j+1 by omega)
+    exact Part21.nested w (show 14+i+1 ≤ 14+j+1 by omega)
   size k:=Part21.dim_le w _
-  supply:= ⟨93380,shifted_mass_fixed w⟩
+  supply:= ⟨93483,shifted_mass_fixed w⟩
   divisible:=by
     intro k W hW
-    simpa only [show 10+k+1-10 = k+1 by omega] using hE.span (10+k+1) hW
+    simpa only [show 14+k+1-14 = k+1 by omega] using hE.span (14+k+1) hW
   debit:=by
     intro k Q hQ hne
     exact Part27.debit_of_product hn hne ht (i:=k+1)
-      (columns_fits (Part21.support_spanAt (w:=w) (t:=Part21.limit (10+k+1)) hQ))
+      (columns_fits (Part21.support_spanAt (w:=w) (t:=Part21.limit (14+k+1)) hQ))
   prime P hP:= (hb P hP).prime
   avoids:=ha
   orders:=by
     intro P hP k W hW
-    have h:= (hb P hP).retains.span (hb P hP).prime (10+k+1) hW
-    rwa [show 10+k+1-3 = k+1+7 by omega] at h
+    have h:= (hb P hP).retains.span (hb P hP).prime (14+k+1) hW
+    obtain ⟨s,hs,hm⟩:=h
+    exact ⟨s,hs,Ideal.pow_le_pow_right (by omega:k+1+7 ≤ 14+k+1-3) hm⟩
 
 /-- Native orders count repeated factors. The index is the ideal itself,
 even if several geometric branches or chart witnesses occurred earlier. -/
@@ -302,7 +303,7 @@ theorem cases_on (hb: ∀ P ∈ T,Branch w P) (P:Surface) (hP:P ∈ T) :
 
 theorem full_blocks (wt:Surface → ℕ) (hb: ∀ P ∈ T,Branch w P) :
     ∃ W G:Jets,W ≠ 0 ∧ InBox (shape4 W) Part41.bank ∧
-      Part41.OnAll (data wt hb) 495 W ∧ G ≠ 0 ∧ InBox (shape4 G) ⟨129,56,17⟩ ∧
+      Part41.OnAll (data wt hb) 456 W ∧ G ≠ 0 ∧ InBox (shape4 G) ⟨141,61,18⟩ ∧
       ∀ P ∈ T,G ∈ P:=
   Part41.full_equation_and_block (data wt hb) columns_down columns_box columns_card
     (fun P hP => (hb P hP).height) (cases_on hb) (retained_supply wt hb)
@@ -405,7 +406,7 @@ theorem test_step {P:Surface} [P.IsPrime] {f g x:Jets} {a b:Fin 4 → GenericFie
 
 theorem mixed_losses (S:Finset Surface) (hp: ∀ P ∈ S,P.IsPrime)
     (test: ∀ P (hP:P ∈ S),@Testable P (hp P hP)) :
-    Part41.Losses (Part41.ranks (native S wt hp) jetColumns24000) 484:=by
+    Part41.Losses (Part41.ranks (native S wt hp) jetColumns24000) 439:=by
   let D:=native S wt hp
   let V:=Part41.layer D jetColumns24000
   letI: ∀ r,Module.Finite GenericField (V r):=Part41.layer_finite D jetColumns24000
@@ -443,6 +444,8 @@ structure Head (w:Word) where
   top: ∀ f ∈ factors,0 < (shape4 f).t ∧ (shape4 f).t < K1.p
   rel: ∀ f ∈ factors,∀ g ∈ factors,f ≠ g → IsRelPrime f g
   early:Early w (∏ f ∈ factors,f)
+  selected: ∀ f ∈ factors,∀ r:ℕ,∀ W ∈ Part21.bank w (Part21.limit r),
+    f ^ (r - (if 12 ≤ (shape4 f).j then 14 else 13)) ∣ Part21.generic W
 
 def Head.product (H:Head w):Jets:= ∏ f ∈ H.factors,f
 
@@ -466,10 +469,10 @@ private theorem principal_extract (f:Jets) (hf:Irreducible f)
 /-- Augment by the principal primes, use shift ten on the original
 contact bank, and then remove the entire early power. -/
 theorem divided_blocks (wt:Surface → ℕ) (hb: ∀ P ∈ T,Branch w P)
-    (H:Head w) (hshape:InBox ⟨2,4,1⟩ (shape4 H.product))
+    (H:Head w) (hshape:InBox ⟨1,3,1⟩ (shape4 H.product))
     (ha: ∀ P ∈ T,H.product ∉ P) :
-    ∃ R G:Jets,R ≠ 0 ∧ InBox (shape4 R) (Part41.residual (shape4 H.product) 484) ∧
-      Part41.OnAll (data wt hb) 484 R ∧ G ≠ 0 ∧ InBox (shape4 G) ⟨128,49,15⟩ ∧
+    ∃ R G:Jets,R ≠ 0 ∧ InBox (shape4 R) (Part41.residual (shape4 H.product) 439) ∧
+      Part41.OnAll (data wt hb) 439 R ∧ G ≠ 0 ∧ InBox (shape4 G) ⟨144,57,17⟩ ∧
       ∀ P ∈ T,G ∈ P:=by
   let S:=T ∪ H.factors.image principal
   have hp (P:Surface) (hP:P ∈ S):P.IsPrime:=by
@@ -485,29 +488,29 @@ theorem divided_blocks (wt:Surface → ℕ) (hb: ∀ P ∈ T,Branch w P)
     exact principal_test (H.irr f hf) (H.top f hf).1 (H.top f hf).2
   let D:=native S wt hp
   have input (i:ℕ) (W:Jets) (hW:W ∈ Part21.U w i) :
-      W.support ⊆ jetColumns24000 ∧ Part41.OnAll D (i-10) W:=by
+      W.support ⊆ jetColumns24000 ∧ Part41.OnAll D (i-14) W:=by
     refine ⟨Part21.support_spanAt (t:=Part21.limit i) hW,?_⟩
     intro P hP
     letI:P.IsPrime:=hp P hP
     rcases mem_union.mp hP with ht | hi
     · have hm:= (sym_iff (P:=P) (f:=W) (r:=i-3)).mpr
         ((hb P ht).retains.span (hb P ht).prime i hW)
-      exact Ideal.pow_le_pow_right (by omega:i-10 ≤ i-3) hm
+      exact Ideal.pow_le_pow_right (by omega:i-14 ≤ i-3) hm
     obtain ⟨f,hf,rfl⟩:=mem_image.mp hi
     have hdiv:f ∣ H.product:=dvd_prod_of_mem (fun x:Jets => x) hf
-    exact (mem_maxPow_span_irred_iff (H.irr f hf) (i-10) W).mpr
+    exact (mem_maxPow_span_irred_iff (H.irr f hf) (i-14) W).mpr
       ((pow_dvd_pow_of_dvd hdiv _).trans (H.early.span i hW))
-  have hs:=Part41.supply_from_rows D columns_card (Part21.U w) 10 input
+  have hs:=Part41.supply_from_rows D columns_card (Part21.U w) 14 input
     ⟨Part21.layers,source_mass w⟩
   obtain ⟨W,hn,hbox,hw⟩:=Part41.simultaneous_equation D columns_box columns_card
     (Or.inr ⟨rfl,rfl⟩) (mixed_losses (wt:=wt) S hp test) hs
-  have hd:H.product ^ 484 ∣ W:=by
+  have hd:H.product ^ 439 ∣ W:=by
     refine prod_power_dvd H.factors H.rel ?_
     intro f hf
     have hP:principal f ∈ S:=mem_union_right _ (mem_image.mpr ⟨f,hf,rfl⟩)
     letI: (principal f).IsPrime:=hp _ hP
-    exact principal_extract f (H.irr f hf) 484 W (hw (principal f) hP)
-  have hkeep:Part41.OnAll (data wt hb) 484 W:=
+    exact principal_extract f (H.irr f hf) 439 W (hw (principal f) hP)
+  have hkeep:Part41.OnAll (data wt hb) 439 W:=
     fun P hP => hw P (mem_union_left _ hP)
   obtain ⟨R,G,_,hr,hrb,hro,hg,hgb,hgi⟩:=
     Part41.divided_equation_and_block (data wt hb) (fun P hP => (hb P hP).height)
