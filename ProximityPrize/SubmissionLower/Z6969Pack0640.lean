@@ -50,7 +50,7 @@ def run {first last:ℕ} (a l wt:ℕ) (high:Option ℕ):List (Source first last)
 
 theorem sound {first last:ℕ} (ts:List (Source first last)) {a lo wt h:ℕ} {high:Option ℕ} {D:PoleData h}
     (Crt:CRTLift D) (word:K1.I→L) (hp:0<h) (hl:h≤131070) (earlier:first≤h) (later:h≤last)
-    {S:Finset Surface} (geo:∀q∈S,Parent q) (pass:∀q∈S,TerminalBanks.Pass Crt word 179643 SpreadCatalogue.shape q)
+    {S:Finset Surface} (geo:∀q∈S,Parent q) (pass:∀q∈S,TerminalBanks.Pass Crt word 179623 SpreadCatalogue.shape q)
     {G:Pade.Row SeedField} (N:Native G) (gp:G.primitive) (deg:G.graphDegree=a)
     {H:Equation} (on:NativeWitnessBank.witnessed N S H) (low:lo≤seedDegree N.poly)
     (up:∀v,high=some v→seedDegree N.poly≤v)
@@ -240,35 +240,35 @@ open scoped Classical
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 12000
 
-def fee (d w:ℕ):ℕ:=p*w+(3*(d*w)^2*(262144-d)^3)/(179643-d)^3
+def fee (d w:ℕ):ℕ:=p*w+(3*(d*w)^2*(262144-d)^3)/(179623-d)^3
 
-private theorem debit_mono (b:Book):Monotone (markedDebit b):=by
-  intro i j le
-  by_cases zero:i=0
-  · simp [zero,markedDebit]
-  · have jn:j≠0:=by omega
-    simp only [markedDebit,ite_eq_right zero,ite_eq_right jn]
-    exact Nat.add_le_add (Nat.mul_le_mul_right _ (Nat.sub_le_sub_right (GraphLedger.coefficient_mono le) _))
-      (Nat.mul_le_mul (Nat.sub_le_sub_right (max_le_max_left 3 le) _) le)
 
-private theorem off_bound {u del} {M:Model u del} {Γ S:Finset K} (F:Family M Γ) (sub:S⊆Γ)
-    (hi:M.overhead.toNat≤2753) (b:Book) (weights:Fin 4→ℕ) (wc:b.seedCredit=weights 1+weights 2)
-    (parents:Finset Surface) {f:Equation} (project:JointProjection.Product parents f) {off:ℕ}
-    (degree:f.natDegree≤off) (small:off<64) (safe:(2*off-1)*b.seedMass<p)
-    (sources:Finset (Ideal Ambient)) (active:∀J∈sources,Active J)
-    (origins:∀q∈parents,∃J∈sources,q.asIdeal=J.comap K1_14_2.toJet) (cap:mass sources 1≤b.seedMass)
-    (marks:∀z∈S,∃q∈parents,OnSurface F q z) :
-    S.card≤(∑k,weights k*mass sources k)+markedDebit b off := by
-  let v:=K1_14_4.seedDegree f
-  have fit:=((JointProjection.measures project sources active origins).2).trans cap
-  have price:=JointMarked.owned_count F sub hi f project.primitive project.separable (degree.trans_lt small)
-    (le_rfl:K1_14_4.seedDegree f≤v) ((Nat.mul_le_mul (Nat.sub_le_sub_right (Nat.mul_le_mul_left 2 degree) _) fit).trans_lt safe)
-    (by intro z hz;obtain ⟨q,hq,on⟩:=marks z hz
-        have h:=on (C f) (project.vanishes hq)
-        simpa [K1_14.jetAt,Polynomial.eval_map] using h)
-  have credit:=JointProjection.credit project sources active origins weights (Nat.zero_le _) (le_rfl : v≤_)
-  simp only [Nat.mul_zero,Nat.zero_add,←wc] at credit
-  exact price.trans ((JointLedger.marked_le b f.natDegree v fit).trans (Nat.add_le_add credit (debit_mono b degree)))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 end
 end Research6969.WholeAffine

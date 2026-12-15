@@ -44,33 +44,33 @@ theorem cleared_derivatives (δ : R → R) (D : S →+ S) (f : R →+* S)
     linear_combination f A * diff + f (pair δ A B C n).1 * ode
       - (D^[n] y) * power - (n:S) * f (δ A) * ih
 
-open MvPolynomial in
-theorem degree_bounds {σ k : Type*} [Field k] (δ : MvPolynomial σ k → MvPolynomial σ k)
-    (keeps : ∀ p, (δ p).totalDegree ≤ p.totalDegree) (A B C : MvPolynomial σ k)
-    (u : ℕ) (ha : A.totalDegree ≤ u) (hb : B.totalDegree ≤ u) (hc : C.totalDegree ≤ u) (n : ℕ) :
-    (pair δ A B C n).1.totalDegree ≤ n*u ∧ (pair δ A B C n).2.totalDegree ≤ n*u := by
-  induction n with
-  | zero => simp [pair]
-  | succ n ih =>
-    have step (X Y : MvPolynomial σ k) (hx : X.totalDegree ≤ n*u)
-        (hy : Y.totalDegree ≤ n*u) (T : MvPolynomial σ k) (ht : T.totalDegree ≤ u) :
-        (A*δ X - n*δ A*X + T*Y).totalDegree ≤ (n+1)*u := by
-      apply (totalDegree_add _ _).trans; apply max_le
-      · apply (totalDegree_sub _ _).trans; apply max_le
-        · apply (totalDegree_mul _ _).trans;rw [Nat.succ_mul];have := keeps X;omega
-        · apply (totalDegree_mul _ _).trans
-          have hnum : ((n : MvPolynomial σ k) * δ A).totalDegree ≤ u := by
-            apply (totalDegree_mul _ _).trans
-            have hz : (n : MvPolynomial σ k).totalDegree=0 := by
-              rw [← map_natCast (MvPolynomial.C : k →+* MvPolynomial σ k), totalDegree_C]
-            have := keeps A
-            omega
-          rw [Nat.succ_mul];omega
-      · apply (totalDegree_mul _ _).trans;rw [Nat.succ_mul];omega
-    exact ⟨step _ _ ih.1 ih.1 B hb,step _ _ ih.2 ih.1 C hc⟩
 
-#print axioms cleared_derivatives
-#print axioms degree_bounds
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /-- Put every Taylor coefficient over the same denominator. The weights are
 the scalar evaluation weights at a physical coordinate. -/
@@ -89,23 +89,23 @@ theorem common_denominator (A : R) (f : R →+* S) (y : S)
   conv_lhs => rw [←Nat.sub_add_cancel le,pow_add]
   linear_combination f (weights i)*f A^(d-i)*entry i le
 
-open MvPolynomial in
-theorem response_degree {σ k : Type*} [Field k] (A : MvPolynomial σ k) (u d : ℕ)
-    (weights p : ℕ → MvPolynomial σ k) (hA : A.totalDegree≤u)
-    (hw : ∀ i : ℕ, (weights i).totalDegree = 0) (hp : ∀ i : ℕ, (p i).totalDegree ≤ i * u) :
-    (response d weights A p).totalDegree ≤ d * u := by
-  unfold response
-  apply Finset.sum_induction _ (fun q:MvPolynomial σ k=>q.totalDegree≤d*u)
-  · exact fun v w hv hw'=>(totalDegree_add _ _).trans (max_le hv hw')
-  · simp
-  · intro i hi
-    have le : i≤d := Nat.le_of_lt_succ (Finset.mem_range.mp hi)
-    apply (totalDegree_mul _ _).trans
-    have lhs: (weights i * A^(d-i)).totalDegree≤(d-i)*u := by
-      apply (totalDegree_mul _ _).trans
-      rw [hw,zero_add]
-      exact (totalDegree_pow _ _).trans (Nat.mul_le_mul_left _ hA)
-    exact (Nat.add_le_add lhs (hp i)).trans_eq (by rw [←Nat.add_mul,Nat.sub_add_cancel le])
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 open Polynomial in
 theorem evaluation_from_derivatives {k : Type*} [Field k] (p : k[X]) (x t : k)
@@ -125,8 +125,8 @@ theorem evaluation_from_derivatives {k : Type*} [Field k] (p : k[X]) (x t : k)
         i.factorial • (hasseDeriv i p).eval x from map_nsmul (evalRingHom x) _ _,nsmul_eq_mul]
       field_simp [fac i le]
 
-#print axioms common_denominator
-#print axioms response_degree
-#print axioms evaluation_from_derivatives
+
+
+
 
 end Research6966.AffineODE

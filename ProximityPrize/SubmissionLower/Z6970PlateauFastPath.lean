@@ -4,7 +4,6 @@ import ProximityPrize.SubmissionLower.Wide50EulerPrimaryFamily
 import ProximityPrize.SubmissionLower.Z6970ExpandedPivotContact
 import ProximityPrize.SubmissionLower.Low48PrimaryPivotRect
 import ProximityPrize.SubmissionLower.Z6970H2307SlopeShape
-import ProximityPrize.SubmissionLower.Jet4_PrimaryRow4_24000_Rem
 
 section ZMerged_Z6970ExpandedRankRegion
 set_option Elab.async false
@@ -629,10 +628,10 @@ def sumAltF (q lo : ℕ) : ℕ → ℕ
   | 0 => 0
   | n+1 => Nat.add (sumAltF q lo n) (altF q (Nat.add lo n))
 
-theorem sumAltF_eq (q lo n : ℕ) : sumAltF q lo n = TaperBudget.sumRange (fun j => alternateFee q (lo+j)) n := by
-  induction n with
-  | zero => rfl
-  | succ n ih => simp only [sumAltF, TaperBudget.sumRange, ih, altF_eq, Nat.add_eq]
+
+
+
+
 
 
 open TaperMoments (denPrefix basePrefix cumPrefix)
@@ -6250,10 +6249,10 @@ namespace ExpandedOrderH2307
 open ExpandedTaper6970
 open scoped BigOperators
 
-theorem hceil_of_plateau
-    (hp : (∑ z : ExpandedPivotOpt6970.Column, triangle z) ≤ 277161303086208) :
-    layerWidth * (21230822871131 - 1) < sourceRank :=
-  certified_hceil (rank_budget_of_certificates hp exact_remainder_le)
+
+
+
+
 
 end ExpandedOrderH2307
 
@@ -7954,12 +7953,12 @@ private theorem IsAff.mul_const {f1 : ℕ → ℕ} {L : ℕ} (k : ℕ) (h1 : IsA
   rcases h1 with ⟨a1, d1, h1⟩
   exact ⟨k * a1, k * d1, fun q hq => by push_cast; rw [h1 q hq]; ring⟩
 
-private theorem IsAff.div_pos_step (x0 k d L : ℕ) (hd : 0 < d) :
-    IsAff (fun q => (x0 + k * d * q) / d) L := by
-  refine ⟨(x0 / d : ℕ), (k : ℤ), fun q _ => ?_⟩
-  have heq : (x0 + k * d * q) / d = x0 / d + k * q := by
-    rw [show k * d * q = (k * q) * d by ring, Nat.add_mul_div_right _ _ hd]
-  dsimp only; rw [heq]; push_cast; ring
+
+
+
+
+
+
 
 private theorem IsAff.div_neg_step (x0 k d L : ℕ) (hd : 0 < d)
     (hle : ∀ q, q < L → k * d * q ≤ x0) :
@@ -8181,18 +8180,18 @@ private theorem kStopHit_skip {lo b0 b1 dm acc : ℕ}
   unfold kStopHit
   rw [cond_ble', if_pos (by simp only [nadd', nmul']; omega)]
 
-private theorem kStopHit0_win {b0 b1 dm acc : ℕ} (hdm : 0 < dm)
-    (h1 : b1 < b0) (h2 : b0 ≤ b1 + dm * acc) :
-    kStopHit0 b0 b1 dm acc = kCeil (b0 - b1) dm := by
-  have hc := ceil_bounds (b0 - b1) dm hdm
-  have hle : kCeil (b0 - b1) dm ≤ acc := by
-    have hlt : dm * kCeil (b0 - b1) dm < dm * (acc + 1) := by
-      have hm : dm * (acc + 1) = dm * acc + dm := by ring
-      omega
-    have := Nat.lt_of_mul_lt_mul_left hlt; omega
-  unfold kStopHit0 kMin
-  rw [cond_ble', if_neg (by omega), cond_ble', if_pos (by simp only [nsub']; exact hle)]
-  rfl
+
+
+
+
+
+
+
+
+
+
+
+
 
 private theorem kStopHit0_lose {b0 b1 dm acc : ℕ} (hdm : 0 < dm)
     (h1 : b1 < b0) (h2 : b1 + dm * acc < b0 + dm) :
@@ -8251,13 +8250,13 @@ private theorem le_kStopHit {t lo b0 b1 dm acc : ℕ} (hdm : 0 < dm)
   rw [cond_ble', if_neg (by simp only [nadd', nmul']; omega), cond_ble']
   split_ifs <;> simp only [nsub'] at * <;> omega
 
-private theorem kStopHit_le_acc {lo b0 b1 dm acc : ℕ} (hlo : lo ≤ acc) :
-    kStopHit lo b0 b1 dm acc ≤ acc := by
-  unfold kStopHit kMin
-  rw [cond_ble']
-  split_ifs
-  · exact hlo
-  · rw [cond_ble']; split_ifs <;> omega
+
+
+
+
+
+
+
 
 private theorem kStopHit_eq_lo_of_acc (lo b0 b1 dm : ℕ) (hdm : 0 < dm) :
     kStopHit lo b0 b1 dm lo = lo := by

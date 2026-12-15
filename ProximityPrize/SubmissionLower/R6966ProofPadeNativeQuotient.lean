@@ -478,13 +478,13 @@ theorem Native.divides {G:Pade.Row SeedField} (N:Native G) {P:Jet} {t:ℕ}
   rw [N.eq,mul_pow]
   exact (associated_unit_mul_left _ _ (unit.pow t)).dvd.trans fieldPower
 
-theorem Native.remaining_axis {G:Pade.Row SeedField} (N:Native G) {P Q:Jet} (qn:Q≠0) (t:ℕ)
-    (eq:P=N.poly^t*Q) (U:Fin 2→ℕ) (bound:∀ j i z,((P.coeff j).coeff i).degreeOf z≤U z) :
-    ∀ j i z,((Q.coeff j).coeff i).degreeOf z≤U z-t*axis N.poly z := by
-  intro j i z
-  have cap:axis P z≤U z:=(axis_le ..).mpr (fun j i=>bound j i z)
-  rw [eq,axis_mul (pow_ne_zero _ N.primitive.ne_zero) qn,axis_pow N.primitive.ne_zero] at cap
-  exact (axis_le ..).mp (by omega : axis Q z≤U z-t*axis N.poly z) j i
+
+
+
+
+
+
+
 
 private theorem strip_any (G:Pade.Row SeedClosure) (gp:G.primitive) (R:SeedClosure[X][X]) (y v:SeedClosure)
     (k:ℕ) (h:G.polynomial*R∈(K1_14_3.fibrePoint y v)^(k+1)) : R∈(K1_14_3.fibrePoint y v)^k := by

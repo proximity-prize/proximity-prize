@@ -68,6 +68,6 @@ theorem marked_multiple_two_charts (ι : k→+*V) (X : Vˣ)
     ring
   obtain ⟨v,hv⟩ := boundary_clearings φi j scalars w n D unit power_clear det_clear
   exact ⟨u,v,hu,hv⟩
-#print axioms marked_multiple_two_charts
+
 end
 end Lower6960.CollisionMarked

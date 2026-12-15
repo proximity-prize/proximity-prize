@@ -107,14 +107,14 @@ theorem regular_cut_count {u₀ deleted} {M : Model u₀ deleted} {Γ T : Finset
     (caps : RowCaps G (graphShape a u))
     (roots : ∀ z∈T, jetAt G (M.label z) (F.scalar z) = 0)
     (good : ∀ z∈T, regular G (M.label z) (F.scalar z))
-    (dp : 0 < d) (gap : d < 179643) (deg : ∀ z∈T, (F.scalar z).natDegree ≤ d) :
+    (dp : 0 < d) (gap : d < 179623) (deg : ∀ z∈T, (F.scalar z).natDegree ≤ d) :
     (T.card : ℚ) ≤ ((u * C.cost 0 + (a-1) * C.cost 1 : ℕ) : ℚ) *
-      MarkedAdaptive.price 262144 d 179643 := by
+      MarkedAdaptive.price 262144 d 179623 := by
   have bcap : cap (fun _ => 1) u (numerator G) := by
     intro i
     rw [show numerator G = -G.coeff 0 from rfl, coeff_neg]
     exact Submodule.neg_mem _ (coefficient_cap caps 0 i)
-  have possible : 179643 ≤ Fintype.card I := by
+  have possible : 179623 ≤ Fintype.card I := by
     rw [IRSProfile.card_index]
     decide
   have tame : d < p := gap.trans (by decide)
@@ -199,7 +199,7 @@ private theorem ceil_up (q : ℚ) : q ≤ (q.ceil.toNat : ℚ) := by
 private theorem card_round {a : ℕ} {q : ℚ} (bound : (a : ℚ) ≤ q) : a ≤ q.ceil.toNat := by
   exact_mod_cast bound.trans (ceil_up q)
 
-def incidence : ℚ := MarkedAdaptive.price 262144 endpointDegree 179643
+def incidence : ℚ := MarkedAdaptive.price 262144 endpointDegree 179623
 def seedRate (u : ℕ) : ℕ := (incidence * u).ceil.toNat + 4
 def ordRate (a : ℕ) : ℕ := (incidence * (a - 1 : ℕ) + mu).ceil.toNat + 4
 
@@ -399,8 +399,8 @@ def lossLimit (a u : ℕ) (τ scale : ℚ) : ℚ :=
 def fee (a u : ℕ) (τ scale : ℚ) : ℕ :=
   eventFee plan B.steps B.shape B.capacity a u τ scale
 
-theorem eventFee_eq (a u : ℕ) (τ scale : ℚ) :
-    fee B a u τ scale = eventFee plan B.steps B.shape B.capacity a u τ scale := rfl
+
+
 
 theorem eventRunning_eq (a u : ℕ) (τ scale : ℚ) :
     P1_7_4.running (beforeCuts (rankWeight plan τ scale) (lossWeight B a u)) (B.steps+1) =
@@ -588,7 +588,7 @@ private theorem ceil_up (q : ℚ) : q ≤ (q.ceil.toNat : ℚ) := by
 private theorem card_round {a : ℕ} {q : ℚ} (bound : (a : ℚ) ≤ q) : a ≤ q.ceil.toNat := by
   exact_mod_cast bound.trans (ceil_up q)
 
-def incidence : ℚ := MarkedAdaptive.price 262144 endpointDegree 179643
+def incidence : ℚ := MarkedAdaptive.price 262144 endpointDegree 179623
 def seedRate (u : ℕ) : ℕ := (incidence * u).ceil.toNat + 4
 def ordRate (a : ℕ) : ℕ := (incidence * (a - 1 : ℕ) + mu).ceil.toNat + 4
 
@@ -633,7 +633,7 @@ theorem ordinate_count : (ordinateMarks R).card ≤ plan.initialCap 0 := by
   intro γ hγ δ hδ same
   exact F.distinct (mem_filter.mp hγ).1 (mem_filter.mp hδ).1 (scalar_atX_injective same)
 
-theorem rank_count (hi : M.overhead.toNat ≤ 2753) {τ scale : ℚ} (htau : 0 ≤ τ) (htau' : τ ≤ 1)
+theorem rank_count (hi : M.overhead.toNat ≤ 2799) {τ scale : ℚ} (htau : 0 ≤ τ) (htau' : τ ≤ 1)
     (small : rankB plan < p) :
     ((rankMarks R).card : ℚ) ≤ dotQ (rankWeight plan τ scale) (massQ R.initial.rankExit) +
       rankRound plan τ scale := by
@@ -729,7 +729,7 @@ def lossWeight (a u : ℕ) (i : ℕ) : Mass :=
 
 theorem curve_count {a u : ℕ} (ha : 2 ≤ a) (hu : 0 < u)
     (slope : G.natDegree = 1) (caps : RowCaps G (graphShape a u))
-    (hiM : M.overhead.toNat ≤ 2753)
+    (hiM : M.overhead.toNat ≤ 2799)
     (roots : ∀ γ∈Γ, jetAt G (M.label γ) (F.scalar γ) = 0)
     {i : ℕ} (hi : i < B.steps) :
     ((regularCutMarks B i).card : ℚ) ≤ dotQ (lossWeight B a u i) (massQ (B.lost i)) := by
@@ -788,8 +788,8 @@ def lossLimit (a u : ℕ) (τ scale : ℚ) : ℚ :=
 def fee (a u : ℕ) (τ scale : ℚ) : ℕ :=
   eventFee plan B.steps B.shape B.capacity a u τ scale
 
-theorem eventFee_eq (a u : ℕ) (τ scale : ℚ) :
-    fee B a u τ scale = eventFee plan B.steps B.shape B.capacity a u τ scale := rfl
+
+
 
 theorem eventRunning_eq (a u : ℕ) (τ scale : ℚ) :
     P1_7_4.running (beforeCuts (rankWeight plan τ scale) (lossWeight B a u)) (B.steps+1) =
@@ -799,7 +799,7 @@ def charge (credit : Fin 4 → ℕ) : ℕ := ∑ k, credit k * mass B.final k
 
 theorem paid_count {a u : ℕ} (ha : 2 ≤ a) (hu : 0 < u)
     (prime : Prime G) (slope : G.natDegree = 1) (caps : RowCaps G (graphShape a u))
-    (small : (2*a-1)*u < p) (hiM : M.overhead.toNat ≤ 2753)
+    (small : (2*a-1)*u < p) (hiM : M.overhead.toNat ≤ 2799)
     (roots : ∀ γ∈Γ, jetAt G (M.label γ) (F.scalar γ) = 0)
     {τ scale : ℚ} (htau : 0 ≤ τ) (htau' : τ ≤ 1) (rankSmall : rankB plan < p)
     (credit : Fin 4 → ℕ) (retained : ∀ k, (credit k : ℚ) ≤
@@ -898,7 +898,7 @@ structure Event (R : Run F Crt G plan) (survivors : Finset (Ideal Ambient))
 variable (R : Run F Crt G plan) {a u : ℕ}
 variable (ha : 2 ≤ a) (hu : 0 < u)
 variable (prime : Prime G) (slope : G.natDegree = 1) (caps : RowCaps G (graphShape a u))
-variable (small : (2*a-1)*u < p) (hi : M.overhead.toNat ≤ 2753)
+variable (small : (2*a-1)*u < p) (hi : M.overhead.toNat ≤ 2799)
 variable (roots : ∀ γ∈Γ, jetAt G (M.label γ) (F.scalar γ) = 0)
 variable {τ scale : ℚ} (t0 : 0 ≤ τ) (t1 : τ ≤ 1) (rankSmall : rankB plan < p)
 variable {bound : ℕ} (credit : Fin 4 → ℕ)
@@ -1007,18 +1007,18 @@ theorem Book.surfaces (B : Book R) :
     rw [← K1_14_2.eval_toJet]
     exact RingHom.mem_ker.mp (on mem)
 
-theorem Book.terminal_parent (B : Book R) (final : B.final = R.terminal)
-    {q : Surface} {J : Ideal K1_14_2.Ambient} (mem : J∈B.final)
-    (origin : q.asIdeal = J.comap toJet) :
-    Prefix6969Wide.SurfacePass Crt (word M) q ∧ G∈q.asIdeal := by
-  have pass := (mem_filter.mp (final ▸ mem)).2
-  have zero := (R.parent_geom (Book.final_initial B mem)).2.2.2.1
-  refine ⟨?_, ?_⟩
-  · intro s fit P inside
-    rw [origin]
-    exact pass s fit P inside
-  · rw [origin]
-    exact zero
+
+
+
+
+
+
+
+
+
+
+
+
 
 theorem Run.mass_terminal (R : Run F Crt G plan) (k : Fin 4) :
     massQ R.terminal k ≤ plan.history (plan.count - 1) k := by
@@ -1087,57 +1087,57 @@ structure Valid (x : EarlyPrice) (plan : Plan) (band : Band) : Prop where
 
 end EarlyPrice
 
-/-- The same early rescue producer supplies a full-credit invoice at either height band. -/
-theorem early_prefix {u del} {M : Model u del} {Γ} (F : Family M Γ)
-    {D : PoleData M.overhead.toNat} {Crt : CRTLift D}
-    {plan : Plan} {first : ℕ} {band : Band} {x : EarlyPrice}
-    (S : plan.Sources first band.last) (cert : x.Valid plan band)
-    (lo : first ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ band.last)
-    (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
-    (residues : ∀ γ∈Γ, MarkResidues D (M.label γ) (F.scalar γ))
-    {G : Jet} (phys : HelperPhysicalModel.Model Crt G) (prime : Prime G)
-    (slope : G.natDegree = 1) (seeded : UsesSeed G) (caps : RowCaps G plan.primeShape)
-    (degree : plan.degree ≤ jetDegree G) (seed : plan.seedFloor ≤ seedDegree G)
-    (physical : plan.physicalFloor ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
-      (131071-M.overhead.toNat-1) phys.raw)
-    (roots : ∀ γ∈Γ, jetAt G (M.label γ) (F.scalar γ) = 0) :
-    ∃ (R : Run F Crt G plan) (B : Book R) (Q : Finset Surface),
-      B.final = R.live x.stop ∧
-      (Invoice.paid B).card + Invoice.charge B x.credit ≤ x.fee ∧
-      (∀ k, massQ B.final k ≤ plan.history x.stop k) ∧
-      (∀ q∈Q, Parent q ∧ G∈q.asIdeal ∧ ∃ J∈B.final, q.asIdeal=J.comap toJet) ∧
-      ∀ γ∈Γ, γ∈Invoice.paid B ∨
-        (regular G (M.label γ) (F.scalar γ) ∧ ∃ q∈Q, OnSurface F q γ) := by
-  obtain ⟨R⟩ := S.run F Crt lo hi noPole residues phys prime
-    (le_of_eq (cert.slope_floor.trans slope.symm)) seeded caps degree seed physical
-  have geomCaps : RowCaps G (graphShape x.degree x.seed) := cert.graph_shape ▸ caps
-  have bill : ∃ B : Book R, B.final = R.live x.stop ∧
-      (Invoice.paid B).card + Invoice.charge B x.credit ≤ x.fee := by
-    cases band
-    · obtain ⟨event⟩ := Invoice.early_event R cert.degree_min cert.seed_pos prime slope geomCaps
-        cert.char hi roots cert.tau_nonneg cert.tau_le_one cert.rank_small x.credit cert.fits
-        cert.exact_fee cert.retained
-      exact ⟨event.book, event.final, event.count⟩
-    · obtain ⟨event⟩ := MiddleInvoice.early_event R cert.degree_min cert.seed_pos prime slope geomCaps
-        cert.char hi roots cert.tau_nonneg cert.tau_le_one cert.rank_small x.credit cert.fits
-        cert.exact_fee cert.retained
-      exact ⟨event.book, event.final, event.count⟩
-  obtain ⟨B, bend, count⟩ := bill
-  obtain ⟨surfaces, geom, marked⟩ := Invoice.Book.surfaces B
-  refine ⟨R, B, surfaces, bend, count, ?_, ?_, ?_⟩
-  · intro k
-    rw [bend]
-    exact R.live_mass _ cert.fits k
-  · intro q mem
-    obtain ⟨parent, J, live, origin⟩ := geom q mem
-    have inIdeal : G∈q.asIdeal := by
-      rw [origin]
-      exact (R.parent_geom (Invoice.Book.final_initial B live)).2.2.2.1
-    exact ⟨parent, inIdeal, J, live, origin⟩
-  · intro γ mem
-    rcases Invoice.Book.paid_or_regular B mem (roots γ mem) with paid | ⟨reg, survivor⟩
-    · exact Or.inl paid
-    · exact Or.inr ⟨reg, marked γ mem survivor⟩
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 end
 end Lower6960.Prefix6969Rescue
@@ -1175,66 +1175,66 @@ def zeros_family {u del} {M : Model u del} {Γ} (F : Family M Γ) (G : Jet) :
     Family M (zeros F G) :=
   ⟨F.scalar, fun γ hγ => F.mark γ (mem_filter.mp hγ).1, F.distinct.mono (filter_subset _ _)⟩
 
-/-- One paired production theorem for every saved early rescue event. -/
-theorem produce {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
-    {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    {first extra a low floor : ℕ} {outer : P1_7.Bank} {band : Band}
-    {main : Prefix6969Main.Plan} {mp : Prefix6969Main.Pricing}
-    (mainValid : main.Valid) (mainPrice : mp.Valid main band)
-    (mainSource : main.Sources first band.last outer extra a low floor)
-    {rescue : Prefix6969Rescue.Plan} {rp : Prefix6969Rescue.EarlyPrice}
-    (rescueSource : rescue.Sources first band.last) (rescuePrice : rp.Valid rescue band)
-    (firstPos : 0 < first)
-    (lo : first ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ band.last)
-    (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
-    (residues : ∀ γ∈Γ, MarkResidues D (M.label γ) (F.scalar γ))
-    {G : Jet} (phys : HelperPhysicalModel.Model Crt G) (prime : Prime G)
-    (slope : G.natDegree = 1) (seeded : UsesSeed G)
-    (caps : RowCaps G rescue.primeShape)
-    (known : Common (evaluated Crt (word M) outer.shape
-      (HelperSource.cutoffCount outer.shape 179643 M.overhead.toNat 10-1)) G)
-    (mainDegree : a ≤ jetDegree G) (mainSeed : low ≤ seedDegree G)
-    (mainFloor : floor ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
-      (131071-M.overhead.toNat-1) phys.raw)
-    (rescueDegree : rescue.degree ≤ jetDegree G) (rescueSeed : rescue.seedFloor ≤ seedDegree G)
-    (rescueFloor : rescue.physicalFloor ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
-      (131071-M.overhead.toNat-1) phys.raw) :
-    ∃ (R : Prefix6969Main.Rows main F Crt) (I : Prefix6969Main.Initial R)
-      (Q : Prefix6969Rescue.Run (zeros_family F G) Crt G rescue)
-      (B : Prefix6969Rescue.Book Q) (paid : Finset K) (A S : Finset Surface),
-      B.final=Q.live rp.stop ∧
-      paid.card + mp.charge I.final + Prefix6969Rescue.Invoice.charge B rp.credit ≤ mp.fee+rp.fee ∧
-      (∀ k, massQ I.final k ≤ main.history main.last k) ∧
-      (∀ k, massQ B.final k ≤ rescue.history rp.stop k) ∧
-      (∀ q∈A, Parent q ∧ Prefix6969Main.SurfacePass Crt (word M) q) ∧
-      (∀ q∈A, ∃ J∈I.final, q.asIdeal=J.comap toJet) ∧
-      (∀ q∈S, Parent q ∧ G∈q.asIdeal ∧ ∃ J∈B.final, q.asIdeal=J.comap toJet) ∧
-      ∀ γ∈Γ, γ∈paid ∨ (jetAt G (M.label γ) (F.scalar γ) ≠ 0 ∧ ∃ q∈A, OnSurface F q γ) ∨
-        (jetAt G (M.label γ) (F.scalar γ) = 0 ∧ Prefix6969Rescue.regular G (M.label γ) (F.scalar γ) ∧
-          ∃ q∈S, OnSurface F q γ) := by
-  obtain ⟨R, I, C, A, identity, mainCount, mainMass, mainGeom, mainOrigin, mainCover⟩ :=
-    Prefix6969Main.main_prefix F Crt main mainValid band mp mainPrice mainSource firstPos lo hi
-      noPole residues phys known mainDegree mainSeed mainFloor
-  have subRes : ∀ γ∈zeros F G, MarkResidues D (M.label γ) ((zeros_family F G).scalar γ) :=
-    fun γ hγ => residues γ (mem_filter.mp hγ).1
-  have roots : ∀ γ∈zeros F G, jetAt G (M.label γ) ((zeros_family F G).scalar γ) = 0 :=
-    fun γ hγ => (mem_filter.mp hγ).2
-  obtain ⟨Q, B, S, bend, rescueCount, rescueMass, rescueGeom, rescueCover⟩ :=
-    Prefix6969Rescue.early_prefix (zeros_family F G) (Crt := Crt) rescueSource rescuePrice lo hi noPole subRes
-      phys prime slope seeded caps rescueDegree rescueSeed rescueFloor roots
-  refine ⟨R, I, Q, B, C.paid ∪ Prefix6969Rescue.Invoice.paid B, A, S, bend,
-    ?_, mainMass, rescueMass, mainGeom, mainOrigin, rescueGeom, ?_⟩
-  · have union := card_union_le C.paid (Prefix6969Rescue.Invoice.paid B)
-    omega
-  · intro γ hγ
-    by_cases root : jetAt G (M.label γ) (F.scalar γ) = 0
-    · rcases rescueCover γ (mem_filter.mpr ⟨hγ, root⟩) with paid | ⟨reg, on⟩
-      · exact Or.inl (mem_union_right _ paid)
-      · exact Or.inr (Or.inr ⟨root, reg, on⟩)
-    · have inMain : γ∈R.marks := mem_filter.mpr ⟨hγ, by simpa only [identity] using root⟩
-      rcases mainCover γ inMain with paid | on
-      · exact Or.inl (mem_union_left _ paid)
-      · exact Or.inr (Or.inl ⟨root, on⟩)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 end
 end Lower6960.Prefix6969Pair

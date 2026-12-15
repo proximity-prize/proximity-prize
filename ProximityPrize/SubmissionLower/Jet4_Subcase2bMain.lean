@@ -36,17 +36,17 @@ theorem jet4_descent_bound_2350
     (hm : Messages6977 w Γ s)
     (hhits : ∀ γ ∈ Γ, ∃ H : Finset I, agreement6976 ≤ H.card ∧ ∀ j ∈ H, (s γ).eval (node j) = w j)
     (hdeg : ∀ γ ∈ Γ, (s γ).natDegree ≤ bankDegree6976_2350)
-    (E : Low6969Fat.FatEquations)
+    (E : Narrow6980.FatEquations)
     (hE : ∀ γ ∈ Γ, K1_13.atJet E.common (K1_13.extend (s γ)) = 0 ∨
-      K1_13.OrderAt E.residual (K1_13.extend (s γ)) 18873) :
-    Γ.card ≤ 274798000000000000 := by
+      K1_13.OrderAt E.residual (K1_13.extend (s γ)) 13370) :
+    Γ.card ≤ 274784000000000000 := by
   classical
   obtain ⟨Γ_anc, T1, Γ₁, T2, Γ₂, V, hAnc_card, hcov,
     hT1_irred, hT1_pw, hT1_pers, hT1_ub,
     hgood, hcard2, hT1_not_T2, hdisj2, hbad2_pers_on,
     hV_jet, hV_T1, hV_T2, hlayers_mixed⟩ :=
     ancillary_bound_76 hm hhits hdeg E hE
-  have hpool : (T1.map fun F => (Γ₁ F).card).sum + (∑ ZP ∈ T2, (Γ₂ ZP).card) ≤ 27356 * CAP_UNIT := by
+  have hpool : (T1.map fun F => (Γ₁ F).card).sum + (∑ ZP ∈ T2, (Γ₂ ZP).card) ≤ 27176 * CAP_UNIT := by
     by_cases hT1_e : T1 = []
     · subst hT1_e
       simp only [List.map_nil, List.sum_nil, zero_add]
@@ -85,7 +85,7 @@ theorem jet4_descent_bound_2350
       _ ≤ (Γ_anc ∪ T1.toFinset.biUnion Γ₁).card + (T2.biUnion Γ₂).card := Finset.card_union_le _ _
       _ ≤ Γ_anc.card + (T1.toFinset.biUnion Γ₁).card + (T2.biUnion Γ₂).card :=
           Nat.add_le_add_right (Finset.card_union_le _ _) _
-  have hcap_eq : 27356 * CAP_UNIT = 273560000000000000 := by unfold CAP_UNIT; norm_num
+  have hcap_eq : 27176 * CAP_UNIT = 271760000000000000 := by unfold CAP_UNIT; norm_num
   omega
 
 end

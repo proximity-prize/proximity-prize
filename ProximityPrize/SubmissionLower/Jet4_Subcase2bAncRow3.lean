@@ -51,7 +51,7 @@ open Koala6978.Jet4.Subcase2bSing (shape_separant_le shape_lowerFlow_le row4_all
   coeff3 coeff2)
 open Koala6978.Jet4.Subcase2bSingRung (not_isGeoKeptSurface_cut_rung)
 open Koala6978.Jet4.Subcase2bAncAuxDefs (row3OneShotCost row2ElimCost row3R3Cost
-  row3R1_tile row3R2_tile row3R3_tile row2_max_le)
+  row3R1_tile row3R2_tile row2_max_le)
 open Koala6978.Jet4.Subcase2bAncAux (cutCycle_length_le_of_irred_toGen isKeptSurface_of_geoKept_of_box)
 open scoped BigOperators Classical
 
@@ -252,22 +252,22 @@ private theorem row2_card_le_row2ElimCost {B J : ℕ} (hB2 : 2 ≤ B) (hBp : B <
     by_cases hJ0 : J = 0
     · subst hJ0; rfl
     · rw [max_eq_left (by omega : 1 ≤ J)]; rfl
-  have hgap : incidenceGap6977 = 46228 := by decide
-  have herr : errors6977 = 82501 := by decide
+  have hgap : incidenceGap6977 = 46172 := by decide
+  have herr : errors6977 = 82521 := by decide
   rw [hgap, herr, hmb] at h1
   unfold row2ElimCost cdivNat; dsimp only
   rw [max_eq_right hB2]
   omega
 
 /-- Handles ANY irreducible `Row 4` factor `F` with `(shape F).t = 0` and `F.degreeOf 2 = 0`
-    (`Row 1` or `Row 2`, `(shape F).b + 7 * (shape F).j ≤ 1143`) at `≤ 124 B * ((shape F).b + 7 * (shape F).j)`! -/
+    (`Row 1` or `Row 2`, `(shape F).b + 7 * (shape F).j ≤ 1220`) at `≤ 124 B * ((shape F).b + 7 * (shape F).j)`! -/
 theorem row2_factor_bound_77 {w_msg : I → K} {Γ Γ_F : Finset K} {s : K → Polynomial K}
     (hm : Messages6977 w_msg Γ s) (hsub : Γ_F ⊆ Γ)
     {F : Row 4} (hF : Irreducible F) (hF_gen : Irreducible (toGen F))
     (ht0 : (shape F).t = 0) (hd2 : F.degreeOf 2 = 0)
-    (hw : (shape F).b + 7 * (shape F).j ≤ 1143)
+    (hw : (shape F).b + 7 * (shape F).j ≤ 1220)
     (hon : ∀ γ ∈ Γ_F, atJet F (extend (s γ)) = 0) :
-    Γ_F.card ≤ 124000000000 * ((shape F).b + 7 * (shape F).j) := by
+    Γ_F.card ≤ 180000000000 * ((shape F).b + 7 * (shape F).j) := by
   have hFb1 : 1 ≤ (shape F).b := by
     by_contra h0; push Not at h0
     have htd : (toGen F).totalDegree = 0 := by
@@ -307,21 +307,21 @@ theorem row2_factor_bound_77 {w_msg : I → K} {Γ Γ_F : Finset K} {s : K → P
         rw [Finsupp.sum_fintype _ _ (fun _ => Nat.mul_zero _), Fin.sum_univ_two] at hle
         dsimp only [Fin.val_zero, Fin.val_one] at hle; omega
       omega
-    have hcard := row2_card_le_row2ElimCost (B := 1143) (J := 163) (by decide) (by decide)
+    have hcard := row2_card_le_row2ElimCost (B := 1220) (J := 174) (by decide) (by decide)
       (hm.mono hsub) f2 hf2_ne (by omega) (by omega) hf2_on
     have hle := hcard.trans row2_max_le
     have h8 : 8 ≤ (shape F).b + 7 * (shape F).j := by omega
     exact hle.trans (Nat.mul_le_mul_left _ h8)
 
-private theorem row2_max_le_88 : row2ElimCost 88 41 ≤ 30000000000 * 8 := by decide
+private theorem row2_max_le_90 : row2ElimCost 90 43 ≤ 30000000000 * 8 := by decide
 
 /-- Handles ANY irreducible `Row 4` factor `F` with `(shape F).t = 0`, `F.degreeOf 2 = 0`,
-    `(shape F).b ≤ 88`, `(shape F).j ≤ 41` at `≤ 30 B * ((shape F).b + 7 * (shape F).j)`! -/
+    `(shape F).b ≤ 90`, `(shape F).j ≤ 43` at `≤ 30 B * ((shape F).b + 7 * (shape F).j)`! -/
 theorem row2_factor_bound_30 {w_msg : I → K} {Γ Γ_F : Finset K} {s : K → Polynomial K}
     (hm : Messages6977 w_msg Γ s) (hsub : Γ_F ⊆ Γ)
     {F : Row 4} (hF : Irreducible F) (hF_gen : Irreducible (toGen F))
     (ht0 : (shape F).t = 0) (hd2 : F.degreeOf 2 = 0)
-    (hb88 : (shape F).b ≤ 88) (hj41 : (shape F).j ≤ 41)
+    (hb90 : (shape F).b ≤ 90) (hj43 : (shape F).j ≤ 43)
     (hon : ∀ γ ∈ Γ_F, atJet F (extend (s γ)) = 0) :
     Γ_F.card ≤ 30000000000 * ((shape F).b + 7 * (shape F).j) := by
   have hFb1 : 1 ≤ (shape F).b := by
@@ -358,9 +358,9 @@ theorem row2_factor_bound_30 {w_msg : I → K} {Γ Γ_F : Finset K} {s : K → P
         rw [Finsupp.sum_fintype _ _ (fun _ => Nat.mul_zero _), Fin.sum_univ_two] at hle
         dsimp only [Fin.val_zero, Fin.val_one] at hle; omega
       omega
-    have hcard := row2_card_le_row2ElimCost (B := 88) (J := 41) (by decide) (by decide)
+    have hcard := row2_card_le_row2ElimCost (B := 90) (J := 43) (by decide) (by decide)
       (hm.mono hsub) f2 hf2_ne (by omega) (by omega) hf2_on
-    exact (hcard.trans row2_max_le_88).trans (Nat.mul_le_mul_left _ (by omega))
+    exact (hcard.trans row2_max_le_90).trans (Nat.mul_le_mul_left _ (by omega))
 
 /-! ### Section 2: `row3_sing_dichotomy` (`Row 3` Analogue of `sing_prime_dichotomy`) -/
 
@@ -689,7 +689,7 @@ private theorem bezout_mvpoly_fin2 {F : Type*} [Field F]
 private theorem row3_sing_dichotomy {w_msg : I → K} {Γ : Finset K} {s : K → Polynomial K}
     (hm : Messages6977 w_msg Γ s)
     {f3 : Row 3} (hF_irr : Irreducible (liftLower f3)) (hF_gen : Irreducible (toGen (liftLower f3)))
-    (hd2 : 1 ≤ f3.degreeOf 2) (hb : f3.totalDegree ≤ 1143) (hj : indexDegree f3 ≤ 163)
+    (hd2 : 1 ≤ f3.degreeOf 2) (hb : f3.totalDegree ≤ 1220) (hj : indexDegree f3 ≤ 174)
     (P : Ideal GeoJets) (hPp : P.IsPrime)
     (hhit : ∃ γ₀ ∈ Γ, P ≤ markIdeal (extend (s γ₀)))
     (hfP : toGeneric (liftLower f3) ∈ P) (hpdP : toGeneric (liftLower (MvPolynomial.pderiv (2 : Fin 3) f3)) ∈ P) :
@@ -702,7 +702,7 @@ private theorem row3_sing_dichotomy {w_msg : I → K} {Γ : Finset K} {s : K →
       toGeneric (liftLower q_C) ∈ P ∧ toGeneric (separant (lowerFlow q_C)) ∉ P
   · exact Or.inr hq
   · left
-    have hK1p : 1143 < K1.p := by decide
+    have hK1p : 1220 < K1.p := by decide
     have hd2_le : f3.degreeOf 2 ≤ f3.totalDegree := by
       rw [MvPolynomial.degreeOf_eq_sup]; refine Finset.sup_le fun u hu => ?_
       have h1 := Finset.le_sup (f := fun s : Fin 3 →₀ ℕ => s.sum fun _ c => c) hu
@@ -1110,7 +1110,7 @@ theorem row3_oneshot_bound_77 {w_msg : I → K} {Γ Γ_F : Finset K} {s : K → 
     {F : Row 4} (hF : Irreducible F) (hF_gen : Irreducible (toGen F))
     (ht0 : (shape F).t = 0) (hd2 : 1 ≤ F.degreeOf 2)
     {b1 j1 : ℕ} (hb : (shape F).b ≤ b1) (hj : (shape F).j ≤ j1)
-    (hb_cap : b1 ≤ 1143) (hj_cap : j1 ≤ 163) (hj2 : 2 ≤ j1)
+    (hb_cap : b1 ≤ 1220) (hj_cap : j1 ≤ 174) (hj2 : 2 ≤ j1)
     (hon : ∀ γ ∈ Γ_F, atJet F (extend (s γ)) = 0) :
     ∃ Γ_keep : Finset K, Γ_keep ⊆ Γ_F ∧
       (Γ_F \ Γ_keep).card ≤ row3OneShotCost b1 j1 c_out lZ ∧
@@ -1137,16 +1137,16 @@ theorem row3_oneshot_bound_77 {w_msg : I → K} {Γ Γ_F : Finset K} {s : K → 
   have hpf_t1 : (shape (partialFlow F)).t = 1 := by
     have hle1 : (shape (partialFlow F)).t ≤ 1 := hpf_box.2.2
     have hpd_ne : MvPolynomial.pderiv (2 : Fin 3) f3 ≠ 0 := by
-      have hK1p : 163 < K1.p := by decide
+      have hK1p : 174 < K1.p := by decide
       obtain ⟨m, hm, hm_eq⟩ := Finset.exists_mem_eq_sup f3.support
         (MvPolynomial.support_nonempty.mpr (fun h0 => hF.ne_zero (by rw [← hF_eq, h0]; exact map_zero _)))
         (fun u : Fin 3 →₀ ℕ => u 2)
       rw [← MvPolynomial.degreeOf_eq_sup] at hm_eq
-      have hm2_le : m 2 ≤ 163 := by
+      have hm2_le : m 2 ≤ 174 := by
         have h1 := Finset.le_sup (f := fun s : Fin 3 →₀ ℕ => s.sum fun i c => i.val * c) hm
         rw [Finsupp.sum_fintype _ _ (fun _ => Nat.mul_zero _), Fin.sum_univ_three] at h1
         simp only [Fin.val_zero, Fin.val_one, Fin.val_two, zero_mul, one_mul, zero_add] at h1
-        have hidx : indexDegree f3 ≤ 163 := by omega
+        have hidx : indexDegree f3 ≤ 174 := by omega
         change m 1 + 2 * m 2 ≤ indexDegree f3 at h1
         omega
       intro h0
@@ -1265,7 +1265,7 @@ theorem row3_oneshot_bound_77 {w_msg : I → K} {Γ Γ_F : Finset K} {s : K → 
   let c0 : BJHCap := (max b1 (max j1 5), max j1 4, 0)
   let c1 : BJHCap := (max pb 5, max (j1 + 1) 4, 0)
   let c2 : BJHCap := (max pb (max (j1 + 2) 5), max (j1 + 2) 4, 1)
-  let c4b : BJHCap := bjhLiftedCap ⟨pb, j1 + 1, 1⟩ 133437
+  let c4b : BJHCap := bjhLiftedCap ⟨pb, j1 + 1, 1⟩ 133455
   have hch0 : Chamber3 c0 := ⟨by dsimp only [c0]; omega, by dsimp only [c0]; omega⟩
   have hch1 : Chamber3 c1 := ⟨by dsimp only [c1]; omega, by dsimp only [c1, pb]; omega⟩
   have hch2 : Chamber3 c2 := ⟨by dsimp only [c2]; omega, by dsimp only [c2, pb]; omega⟩
@@ -1363,9 +1363,9 @@ theorem row3_oneshot_bound_77 {w_msg : I → K} {Γ Γ_F : Finset K} {s : K → 
         refine ⟨lZ, hlZ, hcl_C4, Or.inl ⟨by simp, ?_⟩⟩
         by_cases hsepC : toGeneric (separant (partialFlow F)) ∉ C4
         · right; left
-          have hbvp_all (x y : K) : ∀ m ∈ (Koala6978.Jet4.Subcase2bRoute.bvpPoly 133442 (partialFlow F) 133437 x y).support,
+          have hbvp_all (x y : K) : ∀ m ∈ (Koala6978.Jet4.Subcase2bRoute.bvpPoly 133452 (partialFlow F) 133455 x y).support,
               Allowed3 c4b m :=
-            Koala6978.Jet4.Subcase2bRoute.bvpPoly_allowed3 hp_pf le_rfl hpf_box (by decide : 133442 ≤ 133437 + 5) x y
+            Koala6978.Jet4.Subcase2bRoute.bvpPoly_allowed3 hp_pf le_rfl hpf_box (by decide : 133452 ≤ 133455 + 5) x y
           have hsep_all : ∀ m ∈ (oldEmbedding (toGeneric (separant (partialFlow F)))).support, Allowed3 c0 m := by
             rw [hpf_eq]
             exact row4_allowed3_of_box (hsep_box_row3 f3 (by omega) (by omega))
@@ -1387,9 +1387,9 @@ theorem row3_oneshot_bound_77 {w_msg : I → K} {Γ Γ_F : Finset K} {s : K → 
               exact ⟨h1.1.trans (le_max_left _ _), h1.2.1, h1.2.2⟩
             by_cases hlfC : toGeneric (lowerFlow q_C) ∈ C4
             · right; left
-              have hbvp_all (x y : K) : ∀ m ∈ (Koala6978.Jet4.Subcase2bRoute.bvpPoly 133442 (lowerFlow q_C) 133437 x y).support,
+              have hbvp_all (x y : K) : ∀ m ∈ (Koala6978.Jet4.Subcase2bRoute.bvpPoly 133452 (lowerFlow q_C) 133455 x y).support,
                   Allowed3 c4b m :=
-                Koala6978.Jet4.Subcase2bRoute.bvpPoly_allowed3 hp_pf le_rfl hlf_box (by decide : 133442 ≤ 133437 + 5) x y
+                Koala6978.Jet4.Subcase2bRoute.bvpPoly_allowed3 hp_pf le_rfl hlf_box (by decide : 133452 ≤ 133455 + 5) x y
               have hsep_all : ∀ m ∈ (oldEmbedding (toGeneric (separant (lowerFlow q_C)))).support, Allowed3 c0 m :=
                 row4_allowed3_of_box (hsep_box_row3 q_C (hqb.trans (by omega)) (hqj.trans (by omega)))
               exact ⟨rfl, lowerFlow q_C, hlfC, hsep_lf_not,
@@ -1444,17 +1444,17 @@ theorem row3_oneshot_bound_77 {w_msg : I → K} {Γ Γ_F : Finset K} {s : K → 
     exact ⟨W, hWm.isPrime, (cutCycle_length_le_of_irred_toGen hF hF_gen hproper hWm).1,
       hWf.2.1, hWf.2.2, hWle⟩
 
-/-- `R1` (`8K@60 → 8K@30`) `Row 3` handler: `≤ 124 B * ((shape F).b + 7 * (shape F).j)`. -/
+/-- `R1` (`8K@60 → 8K@25`) `Row 3` handler: `≤ 124 B * ((shape F).b + 7 * (shape F).j)`. -/
 theorem row3_R1_bound_77 {w_msg : I → K} {Γ Γ_F : Finset K} {s : K → Polynomial K}
     (hm : Messages6977 w_msg Γ s) (hsub : Γ_F ⊆ Γ)
     (B_8K30 : Bank4Data Γ s)
-    (h30_b : B_8K30.box.b = 10667) (h30_j : B_8K30.box.j = 4667) (h30_sh : B_8K30.shift = 30)
+    (h30_b : B_8K30.box.b = 10667) (h30_j : B_8K30.box.j = 4667) (h30_sh : B_8K30.shift = 25)
     {F : Row 4} (hF : Irreducible F) (hF_gen : Irreducible (toGen F))
     (ht0 : (shape F).t = 0) (hd2 : 1 ≤ F.degreeOf 2)
-    (hw : (shape F).b + 7 * (shape F).j ≤ 1143)
+    (hw : (shape F).b + 7 * (shape F).j ≤ 1220)
     (hon : ∀ γ ∈ Γ_F, atJet F (extend (s γ)) = 0) :
     ∃ Γ_keep : Finset K, Γ_keep ⊆ Γ_F ∧
-      (Γ_F \ Γ_keep).card ≤ 124000000000 * ((shape F).b + 7 * (shape F).j) ∧
+      (Γ_F \ Γ_keep).card ≤ 180000000000 * ((shape F).b + 7 * (shape F).j) ∧
       ∀ γ ∈ Γ_keep, ∃ W : Ideal GeoJets, W.IsPrime ∧ W.height = 2 ∧
         IsGeoKeptSurface B_8K30 W ∧ W ≤ markIdeal (extend (s γ)) := by
   have hj2 : 2 ≤ (shape F).j := by
@@ -1474,23 +1474,23 @@ theorem row3_R1_bound_77 {w_msg : I → K} {Γ Γ_F : Finset K} {s : K → Polyn
   obtain ⟨b1, j1, hb, hj, hb_cap, hj_cap, hrate⟩ := row3R1_tile hj2 hj2b hw
   obtain ⟨Γ_keep, hsubK, hcard, hcov⟩ := row3_oneshot_bound_77 hm hsub B_8K30 B_8K30
     (c_out := (10667, 4667, 0)) ⟨by decide, by decide⟩ rfl h30_b h30_j (by rw [h30_b]) (by rw [h30_j])
-    (lZ := 31) (by decide) (by omega) (by omega) hF hF_gen ht0 hd2 hb hj hb_cap hj_cap (by omega) hon
+    (lZ := 26) (by decide) (by omega) (by omega) hF hF_gen ht0 hd2 hb hj hb_cap hj_cap (by omega) hon
   exact ⟨Γ_keep, hsubK, hcard.trans hrate, fun γ hγ => by
     obtain ⟨W, h1, h2, h3, _, h4⟩ := hcov γ hγ; exact ⟨W, h1, h2, h3, h4⟩⟩
 
-/-- `R2` (`8K@30 → 24K@22`) `Row 3` handler: `≤ 219 B * ((shape F).b + 7 * (shape F).j)`,
+/-- `R2` (`8K@25 → 24K@7`) `Row 3` handler: `≤ 219 B * ((shape F).b + 7 * (shape F).j)`,
     AND every kept surface `W` satisfies BOTH `IsGeoKeptSurface B_24K22 W` AND `IsGeoKeptSurface B_8K30 W`! -/
 theorem row3_R2_bound_77 {w_msg : I → K} {Γ Γ_F : Finset K} {s : K → Polynomial K}
     (hm : Messages6977 w_msg Γ s) (hsub : Γ_F ⊆ Γ)
     (B_24K22 B_8K30 : Bank4Data Γ s)
-    (h22_b : B_24K22.box.b = 32160) (h22_j : B_24K22.box.j = 13920) (h22_sh : B_24K22.shift = 22)
-    (h30_b : B_8K30.box.b = 10667) (h30_j : B_8K30.box.j = 4667) (h30_sh : B_8K30.shift = 30)
+    (h22_b : B_24K22.box.b = 32160) (h22_j : B_24K22.box.j = 13920) (h22_sh : B_24K22.shift = 7)
+    (h30_b : B_8K30.box.b = 10667) (h30_j : B_8K30.box.j = 4667) (h30_sh : B_8K30.shift = 25)
     {F : Row 4} (hF : Irreducible F) (hF_gen : Irreducible (toGen F))
     (ht0 : (shape F).t = 0) (hd2 : 1 ≤ F.degreeOf 2)
-    (hw : (shape F).b + 7 * (shape F).j ≤ 766)
+    (hw : (shape F).b + 7 * (shape F).j ≤ 800)
     (hon : ∀ γ ∈ Γ_F, atJet F (extend (s γ)) = 0) :
     ∃ Γ_keep : Finset K, Γ_keep ⊆ Γ_F ∧
-      (Γ_F \ Γ_keep).card ≤ 219000000000 * ((shape F).b + 7 * (shape F).j) ∧
+      (Γ_F \ Γ_keep).card ≤ 765000000000 * ((shape F).b + 7 * (shape F).j) ∧
       ∀ γ ∈ Γ_keep, ∃ W : Ideal GeoJets, W.IsPrime ∧ W.height = 2 ∧
         IsGeoKeptSurface B_24K22 W ∧ IsGeoKeptSurface B_8K30 W ∧ W ≤ markIdeal (extend (s γ)) := by
   have hj2 : 2 ≤ (shape F).j := by
@@ -1507,10 +1507,10 @@ theorem row3_R2_bound_77 {w_msg : I → K} {Γ Γ_F : Finset K} {s : K → Polyn
   obtain ⟨b1, j1, hb, hj, hb_cap, hj_cap, hrate⟩ := row3R2_tile hj2 hj2b hw
   obtain ⟨Γ_keep, hsubK, hcard, hcov⟩ := row3_oneshot_bound_77 hm hsub B_24K22 B_8K30
     (c_out := (32160, 13920, 0)) ⟨by decide, by decide⟩ rfl h22_b h22_j (by rw [h30_b]; decide) (by rw [h30_j]; decide)
-    (lZ := 23) (by decide) (by omega) (by omega) hF hF_gen ht0 hd2 hb hj (by omega) (by omega) (by omega) hon
+    (lZ := 8) (by decide) (by omega) (by omega) hF hF_gen ht0 hd2 hb hj (by omega) (by omega) (by omega) hon
   exact ⟨Γ_keep, hsubK, hcard.trans hrate, hcov⟩
 
-/-! ### Section 4: `R3` (`24K@22 → 24K@1`) `Row 3` Handler (`row3_R3_bound_77`) -/
+/-! ### Section 4: `R3` (`24K@7 → 24K@1`) `Row 3` Handler (`row3_R3_bound_77`) -/
 
 /-- Extracts the unique irreducible `t = 1` factor `H` of `partialFlow F` for a `Row 3` polynomial `F`,
     with `partialFlow F = C * H`, `(shape C).t = 0`, `C * separant H = 3 * liftLower (pderiv 2 f3)`. -/
@@ -1648,12 +1648,12 @@ private theorem exists_t1_factor_partialFlow {F : Row 4} {b1 j1 : ℕ}
     exact (mul_eq_zero.mp hpfS).resolve_left hC_ne
   exact ⟨hHS, hsepH_ne⟩
 
-/-- `R3` (`24K@22 → 24K@1`) `Row 3` handler: `≤ 1,180 B * ((shape F).b + 7 * (shape F).j)`
+/-- `R3` (`24K@7 → 24K@1`) `Row 3` handler: `≤ 1,180 B * ((shape F).b + 7 * (shape F).j)`
     (`W ≤ 580`), exporting `H` (`InBox ⟨580, 83, 1⟩`) with full `GoodSurface2b` invariants on `S_keep`! -/
 theorem row3_R3_bound_77 {w_msg : I → K} {Γ Γ_F : Finset K} {s : K → Polynomial K}
     (hm : Messages6977 w_msg Γ s) (hsub : Γ_F ⊆ Γ)
     (B_8K30 B_PR0 B_24K1 : Bank4Data Γ s)
-    (h30_b : B_8K30.box.b = 10667) (h30_j : B_8K30.box.j = 4667) (h30_sh : B_8K30.shift = 30)
+    (h30_b : B_8K30.box.b = 10667) (h30_j : B_8K30.box.j = 4667) (h30_sh : B_8K30.shift = 25)
     (h30_need : B_8K30.shift * B_8K30.symCount < B_8K30.layerNeed)
     (hPR_b : B_PR0.box.b = 4024) (hPR_j : B_PR0.box.j = 1679) (hPR_sh : B_PR0.shift = 0)
     (hPR_need : B_PR0.shift * B_PR0.symCount < B_PR0.layerNeed)
@@ -1678,7 +1678,7 @@ theorem row3_R3_bound_77 {w_msg : I → K} {Γ Γ_F : Finset K} {s : K → Polyn
     ∃ (Γ_keep : Finset K) (S_keep : Finset (Ideal GeoJets)) (H : Row 4),
       Γ_keep ⊆ Γ_F ∧
       S_keep.card ≤ 360000 ∧
-      (Γ_F \ Γ_keep).card ≤ 1180000000000 * ((shape F).b + 7 * (shape F).j) ∧
+      (Γ_F \ Γ_keep).card ≤ 1300000000000 * ((shape F).b + 7 * (shape F).j) ∧
       Irreducible H ∧ 1 ≤ (shape H).t ∧ ¬ H ∣ F ∧ InBox (shape H) ⟨580, 83, 1⟩ ∧
       (∀ W ∈ S_keep, W.IsPrime ∧ W.height = 2 ∧ IsGeoKeptSurface B_24K1 W ∧
         toGeneric F ∈ W ∧ (intersectionIdeal H F).IsMinimalPrime W) ∧
@@ -1867,7 +1867,7 @@ theorem row3_R3_bound_77 {w_msg : I → K} {Γ Γ_F : Finset K} {s : K → Polyn
   let c0 : BJHCap := (bf, jf, 0)
   let c1 : BJHCap := (max b1 (max j1 4), max j1 4, 0)
   let c2 : BJHCap := (max bf (jf + 1), jf + 1, 1)
-  let c4b : BJHCap := bjhLiftedCap ⟨pb, j1 + 1, 1⟩ 133437
+  let c4b : BJHCap := bjhLiftedCap ⟨pb, j1 + 1, 1⟩ 133455
   let c4E : BJHCap := bjhLiftedCap ⟨pb, j1 + 1, 1⟩ 133669
   have hch0 : Chamber3 c0 := ⟨by dsimp only [c0, jf]; omega, by dsimp only [c0, bf, jf, pb]; omega⟩
   have hch1 : Chamber3 c1 := ⟨by dsimp only [c1]; omega, by dsimp only [c1]; omega⟩
@@ -1918,7 +1918,7 @@ theorem row3_R3_bound_77 {w_msg : I → K} {Γ Γ_F : Finset K} {s : K → Polyn
             hWleC4 (hWm.le (Ideal.subset_span (Or.inl rfl))), hsep_notC4,
             flow_allowed3_of_box hH_box (by omega) (by omega),
             fun x y => Koala6978.Jet4.Subcase2bRoute.bvpPoly_allowed3 hp_H le_rfl hH_box
-              (by decide : 133442 ≤ 133437 + 5) x y,
+              (by decide : 133452 ≤ 133455 + 5) x y,
             row4_allowed3_of_box (⟨(shape_separant_le hH_box).1.trans (by dsimp only [bf, pb]; omega),
               (shape_separant_le hH_box).2.1.trans (by dsimp only [jf]; omega), (shape_separant_le hH_box).2.2⟩ :
               InBox (shape (separant H)) ⟨bf, jf, 0⟩),
@@ -1975,14 +1975,14 @@ theorem row3_R3_bound_77 {w_msg : I → K} {Γ Γ_F : Finset K} {s : K → Polyn
       (fun W hW => ⟨Q_230, hQ230_box.1, hQ230_box.2.1, (Finset.mem_filter.mp hW).2,
         fun γ hγ _ => orderAt_one_of_atJet_eq_zero (hQ230_on γ (hsub (Finset.mem_sdiff.mp (Finset.mem_filter.mp hγ).1).1))⟩)
     simpa only [Bool.false_eq_true, ↓reduceIte, add_zero] using h
-  have hcard_8k : Γ_8k.card ≤ bvpTerm c0 c1 c2 (10667, 4667, 0) c4b 31 +
+  have hcard_8k : Γ_8k.card ≤ bvpTerm c0 c1 c2 (10667, 4667, 0) c4b 26 +
       cdivNat (bjhMixFast c0 c1 c2 (10667, 4667, 0) (10667, 4667, 0)) 13824 := by
     have h := hbvp_sub Γ_8k (Finset.filter_subset _ _) S_8k (Finset.filter_subset _ _)
-      (fun γ hγ => (Finset.mem_filter.mp hγ).2) (10667, 4667, 0) ⟨by decide, by decide⟩ rfl (l_s := 31) (by decide) true (by decide)
+      (fun γ hγ => (Finset.mem_filter.mp hγ).2) (10667, 4667, 0) ⟨by decide, by decide⟩ rfl (l_s := 26) (by decide) true (by decide)
       (fun W hW => by
         obtain ⟨Q_Z, hQb, hQnot, hQord⟩ := not_isGeoKeptSurface_cut_rung B_8K30 (Finset.mem_filter.mp hW).2.2
         exact ⟨Q_Z, hQb.1.trans (le_of_eq h30_b), hQb.2.1.trans (le_of_eq h30_j), hQnot,
-          fun γ hγ _ => by rw [show (31 : ℕ) = B_8K30.shift + 1 from by rw [h30_sh]]; exact hQord γ (hsub (Finset.mem_sdiff.mp (Finset.mem_filter.mp hγ).1).1)⟩)
+          fun γ hγ _ => by rw [show (26 : ℕ) = B_8K30.shift + 1 from by rw [h30_sh]]; exact hQord γ (hsub (Finset.mem_sdiff.mp (Finset.mem_filter.mp hγ).1).1)⟩)
     simpa only [↓reduceIte] using h
   have hcard_pr : Γ_pr.card ≤ bvpTerm c0 c1 c2 (4024, 1679, 0) c4b 1 := by
     have h := hbvp_sub Γ_pr (Finset.filter_subset _ _) S_pr (Finset.filter_subset _ _)
@@ -2165,22 +2165,22 @@ theorem row3_R3_bound_77 {w_msg : I → K} {Γ Γ_F : Finset K} {s : K → Polyn
   · have hsum_le : (Γ_F \ Γ_keep).card ≤ row3R3Cost b1 j1 := by
       unfold row3R3Cost; dsimp only
       have ha1 : (Γ_q230 ∪ Γ_8k).card ≤ bvpTerm c0 c1 c2 (308, 129, 0) c4b 1 +
-          (bvpTerm c0 c1 c2 (10667, 4667, 0) c4b 31 + cdivNat (bjhMixFast c0 c1 c2 (10667, 4667, 0) (10667, 4667, 0)) 13824) :=
+          (bvpTerm c0 c1 c2 (10667, 4667, 0) c4b 26 + cdivNat (bjhMixFast c0 c1 c2 (10667, 4667, 0) (10667, 4667, 0)) 13824) :=
         htot5.trans (Nat.add_le_add hcard_q230 hcard_8k)
       have ha2 : (Γ_q230 ∪ Γ_8k ∪ Γ_pr).card ≤
           bvpTerm c0 c1 c2 (308, 129, 0) c4b 1 +
-          (bvpTerm c0 c1 c2 (10667, 4667, 0) c4b 31 + cdivNat (bjhMixFast c0 c1 c2 (10667, 4667, 0) (10667, 4667, 0)) 13824) +
+          (bvpTerm c0 c1 c2 (10667, 4667, 0) c4b 26 + cdivNat (bjhMixFast c0 c1 c2 (10667, 4667, 0) (10667, 4667, 0)) 13824) +
           bvpTerm c0 c1 c2 (4024, 1679, 0) c4b 1 :=
         htot4.trans (Nat.add_le_add ha1 hcard_pr)
       have ha3 : (Γ_q230 ∪ Γ_8k ∪ Γ_pr ∪ Γ_cont).card ≤
           bvpTerm c0 c1 c2 (308, 129, 0) c4b 1 +
-          (bvpTerm c0 c1 c2 (10667, 4667, 0) c4b 31 + cdivNat (bjhMixFast c0 c1 c2 (10667, 4667, 0) (10667, 4667, 0)) 13824) +
+          (bvpTerm c0 c1 c2 (10667, 4667, 0) c4b 26 + cdivNat (bjhMixFast c0 c1 c2 (10667, 4667, 0) (10667, 4667, 0)) 13824) +
           bvpTerm c0 c1 c2 (4024, 1679, 0) c4b 1 +
           (2 * (1 + 2 * 133672 * (bf - 1)) * (bf * bf) + 2 * 133671 * (bf * bf)) :=
         htot3.trans (Nat.add_le_add ha2 hcard_cont)
       have ha4 : (Γ_q230 ∪ Γ_8k ∪ Γ_pr ∪ Γ_cont ∪ Γ_enx).card ≤
           bvpTerm c0 c1 c2 (308, 129, 0) c4b 1 +
-          (bvpTerm c0 c1 c2 (10667, 4667, 0) c4b 31 + cdivNat (bjhMixFast c0 c1 c2 (10667, 4667, 0) (10667, 4667, 0)) 13824) +
+          (bvpTerm c0 c1 c2 (10667, 4667, 0) c4b 26 + cdivNat (bjhMixFast c0 c1 c2 (10667, 4667, 0) (10667, 4667, 0)) 13824) +
           bvpTerm c0 c1 c2 (4024, 1679, 0) c4b 1 +
           (2 * (1 + 2 * 133672 * (bf - 1)) * (bf * bf) + 2 * 133671 * (bf * bf)) +
           (enxTerm c0 c1 c2 (32160, 13920, 0) c4E 2 +

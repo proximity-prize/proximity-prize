@@ -472,112 +472,112 @@ theorem fixed_of_not_clean {u deleted} {M : Model u deleted} {Γ} {F : Family M 
     apply absent (R.mem_fixed_moving mark i ?_)
     simpa only [K1_14_2_2.eval_fixed] using RingHom.mem_ker.mp (on h)
 
-theorem sections_split {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
-    {D : PoleData M.overhead.toNat} {Crt : CRTLift D} (R : Rows prof F Crt) :
-    ∃ (total : Fin 3 → ℕ) (cs : List ClassCover),
-      (∀ j, total j ≤ degreeVector (freeShape 0) j) ∧
-      Split (prof.movingShape 0) introIndices total cs ∧ Fits (unionAll cs) prof.initialCap ∧
-      ∃ content : Seeds, content≠0 ∧ content.totalDegree≤(freeShape 0).U ∧
-      ∀ γ∈R.marks,γ∈R.fixedMarks ∨ graphEval (M.label γ) content=0 ∨
-        ∃ J∈unionAll cs,OnMark R.family J γ := by
-  obtain ⟨a⟩ := strip (((R.slot (helperIdx 0)).out).free_ne 0) (((R.slot (helperIdx 0)).out).free_caps 0) (R.fixedFree 0)
-  obtain ⟨A,hA,hcap,hroot⟩ := initial_factors a
-  obtain ⟨cs,split,fit,cover⟩ := intro_classes prof (R.valid.moving_ode_guard 0) (pow_ne_zero _ ((R.slot (helperIdx 0)).out).helper_ne)
-    (((R.slot (helperIdx 0)).out).no_moving 0) (((R.slot (helperIdx 0)).out).moving_caps 0) (fun i => ((R.slot (helperIdx i)).out).free i)
-    (fun i=>⟨((R.slot (helperIdx i)).out).free_ne i,((R.slot (helperIdx i)).out).free_caps i⟩) introIndices A _ hA hcap
-  refine ⟨_,cs,hcap,split,?_,a.content,a.content_ne,a.content_le,?_⟩
-  · intro k
-    simpa only [Profile.initialCap,weightedDegree,zero_mul,Finset.sum_const_zero,Nat.add_zero] using fit k (fun _=>0)
-  · intro γ hγ
-    obtain ⟨p,q⟩ := R.main_contact 0 γ hγ
-    rcases a.covers _ _ (zero_of_contact p) with hs | hf | hp
-    · exact Or.inr (Or.inl hs)
-    · exact Or.inl (R.mem_fixed_free hγ 0 hf)
-    · exact Or.inr (Or.inr (cover _ _ (fun i _ j r hr=>R.intro_tests i j r hr γ hγ)
-        (zero_of_contact q) (hroot _ _ hp)))
 
-/-- `Rows.initial_cover` (forked): the shipped `Initial` built from any section cover `S`, remembering
-that its rank exit and its parents are surfaces of `S`. -/
-theorem initial_of_sections {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
-    {D : PoleData M.overhead.toNat} {Crt : CRTLift D} (R : Rows prof F Crt)
-    (S : Finset (Ideal Ambient)) (geom : SectionGeometry S) (fit : Fits S prof.initialCap)
-    (content : Seeds) (cn : content≠0) (cc : content.totalDegree≤(freeShape 0).U)
-    (cover : ∀ γ∈R.marks,γ∈R.fixedMarks ∨ graphEval (M.label γ) content=0 ∨
-      ∃ J∈S,OnMark R.family J γ) :
-    ∃ ini : Initial R, ini.rankExit ∪ ini.parents ⊆ S := by
-  let noSeeds := S.filter (fun J=>sectionDegree J 0=0)
-  let constY := S.filter (fun J=>0<sectionDegree J 0 ∧
-    ¬Function.Injective ((Ideal.Quotient.mk J).comp ordinateIncl))
-  let active := S.filter (fun J=>0<sectionDegree J 0 ∧
-    Function.Injective ((Ideal.Quotient.mk J).comp ordinateIncl))
-  let rank := active.filter (fun J=>R.Clean J ∧ ¬dual J)
-  let parents := active.filter (fun J=>R.Clean J ∧ dual J)
-  have geomActive (J : Ideal Ambient) (mem : J∈active) : Active J ∧ J.height=2 := by
-    obtain ⟨hin,seedPos,ord⟩ := mem_filter.mp mem
-    obtain ⟨prime,dim,height,finite⟩ := geom J hin
-    have small (k : Fin 4) := (length_le_mass hin k).trans_lt ((fit k).trans_lt (R.valid.initial_small k))
-    exact ⟨⟨prime,dim,finite.seeds,finite.ordinate,finite.mixed,finite.jets,
-      ⟨seedPos,small 0⟩,small 2,small 3,ord⟩,height⟩
-  have seed_exists (J : Ideal Ambient) (mem : J∈noSeeds) :
-      ∃ C : SeedCover,C.curve.totalDegree≤sectionDegree J 2 ∧ C.points.card≤sectionDegree J 3 ∧
-        ∀ z T,OnJet J z T → C.Covers z := by
-    obtain ⟨hin,zero⟩ := mem_filter.mp mem
-    obtain ⟨prime,dim,_,finite⟩ := geom J hin
-    exact seed_projection J prime dim finite zero
-  let seedImage (J : Ideal Ambient) : SeedCover :=
-    if mem : J∈noSeeds then Classical.choose (seed_exists J mem) else ⟨1,one_ne_zero,∅⟩
-  have seed_spec (J : Ideal Ambient) (mem : J∈noSeeds) :
-      (seedImage J).curve.totalDegree≤sectionDegree J 2 ∧
-        (seedImage J).points.card≤sectionDegree J 3 ∧
-        ∀ z T,OnJet J z T → (seedImage J).Covers z := by
-    simpa only [seedImage,dite_eq_left mem] using Classical.choose_spec (seed_exists J mem)
-  let onY (J : Ideal Ambient) :=
-    (R.marks.filter (OnMark R.family J)).image fun γ=>atX (R.family.scalar γ)
-  have ordinate_bound (J : Ideal Ambient) (mem : J∈constY) : (onY J).card≤sectionDegree J 0 := by
-    obtain ⟨hin,seedPos,ord⟩ := mem_filter.mp mem
-    apply le_trans (b:=1) _ seedPos
-    apply card_le_one.mpr
-    intro y hy z hz
-    obtain ⟨γ,hγ,rfl⟩ := mem_image.mp hy
-    obtain ⟨δ,hδ,rfl⟩ := mem_image.mp hz
-    exact ordinate_eq (geom J hin).1 ord (mem_filter.mp hγ).2 (mem_filter.mp hδ).2
-  refine ⟨⟨joinCovers noSeeds seedImage,?_,?_,constY.biUnion onY,?_,content,cn,cc,
-    rank,parents,?_,?_,?_,?_,?_⟩,?_⟩
-  · exact (joinCovers_degree _ _).trans ((sum_le_sum fun J mem=>(seed_spec J mem).1).trans
-      ((K1_14_2_2.mass_mono (filter_subset _ _) 2).trans (fit 2)))
-  · exact (joinCovers_points _ _).trans ((sum_le_sum fun J mem=>(seed_spec J mem).2.1).trans
-      ((K1_14_2_2.mass_mono (filter_subset _ _) 3).trans (fit 3)))
-  · exact card_biUnion_le.trans ((sum_le_sum ordinate_bound).trans
-      ((K1_14_2_2.mass_mono (filter_subset _ _) 0).trans (fit 0)))
-  · apply K1_14_2_2.fits_mono _ fit
-    exact union_subset ((filter_subset _ _).trans (filter_subset _ _))
-      ((filter_subset _ _).trans (filter_subset _ _))
-  · exact disjoint_left.mpr fun _ a b=>(mem_filter.mp a).2.2 (mem_filter.mp b).2.2
-  · intro J mem
-    exact ⟨(geomActive J (mem_filter.mp mem).1).1,(mem_filter.mp mem).2.2⟩
-  · intro J mem
-    obtain ⟨hin,c,d⟩ := mem_filter.mp mem
-    obtain ⟨act,ht⟩ := geomActive J hin
-    exact ⟨act,d,ht,c⟩
-  · intro γ hγ
-    rcases cover γ hγ with fixed | seed | ⟨J,hin,on⟩
-    · exact Or.inl fixed
-    · exact Or.inr (Or.inl seed)
-    · by_cases z : sectionDegree J 0=0
-      · have mem : J∈noSeeds := mem_filter.mpr ⟨hin,z⟩
-        exact Or.inr (Or.inr (Or.inl (joinCovers_covers mem ((seed_spec J mem).2.2 _ _ on))))
-      · by_cases ord : Function.Injective ((Ideal.Quotient.mk J).comp ordinateIncl)
-        · have mem : J∈active := mem_filter.mpr ⟨hin,Nat.pos_of_ne_zero z,ord⟩
-          by_cases clean : R.Clean J
-          · by_cases d : dual J
-            · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨J,mem_filter.mpr ⟨mem,clean,d⟩,on⟩))))
-            · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨J,mem_filter.mpr ⟨mem,clean,d⟩,on⟩))))
-          · exact Or.inl (fixed_of_not_clean R hγ on clean)
-        · have mem : J∈constY := mem_filter.mpr ⟨hin,Nat.pos_of_ne_zero z,ord⟩
-          exact Or.inr (Or.inr (Or.inr (Or.inl (mem_biUnion.mpr ⟨J,mem,
-            mem_image.mpr ⟨γ,mem_filter.mpr ⟨hγ,on⟩,rfl⟩⟩))))
-  · exact union_subset ((filter_subset _ _).trans (filter_subset _ _))
-      ((filter_subset _ _).trans (filter_subset _ _))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 structure InitialC {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} (R : Rows prof F Crt) where
@@ -588,12 +588,12 @@ structure InitialC {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
   split : Split (prof.movingShape 0) introIndices total cs
   sub : ini.rankExit ∪ ini.parents ⊆ unionAll cs
 
-theorem initial_split {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
-    {D : PoleData M.overhead.toNat} {Crt : CRTLift D} (R : Rows prof F Crt) :
-    Nonempty (InitialC R) := by
-  obtain ⟨total, cs, le, split, fit, content, cn, cc, cover⟩ := sections_split R
-  obtain ⟨ini, sub⟩ := initial_of_sections R (unionAll cs) (split_geom split) fit content cn cc cover
-  exact ⟨⟨ini, total, le, cs, split, sub⟩⟩
+
+
+
+
+
+
 
 /-- The class data seen by the loss cell. -/
 def InitialC.data {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}

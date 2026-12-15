@@ -274,71 +274,71 @@ theorem sumJetBC2_93_25 : sumJetBC2 93 25 = 179907 := by
 
 /-! #### Supply > Avoidance Theorems on `[2256, 2645]` via `ExactPeelRankD2` -/
 
-/-- **Optimal Compact Bank `(60, 82, 23, U = 1,040)` Supply > Avoidance across ALL `2256 ≤ h ≤ 2645` (`A = 179,691`, `W = 10,781,459`).** -/
-theorem supply_gt_avoid2_60_6974 {h : ℕ} (hlo : 2256 ≤ h) (hhi : h ≤ 2645)
-    {D : K1_14_1.PoleData h} (Crt : K1_14_1.CRTLift D) (word : K1.I → K1_14.L) :
-    3 * h * K1_14.triangle 1040 * sumJetBC2 82 23 <
-      ∑ k ∈ Finset.range 10781460, Module.finrank K1_14.FX (evaluated2 Crt word 60 82 23 1040 k) := by
-  have hw : rawWidthCond2 h 82 23 10781459 := by
-    intro q hq r _
-    have hmul : q * (131071 - h) ≤ 82 * (131071 - 2256) := Nat.mul_le_mul hq (by omega)
-    omega
-  have hge := evaluated2_sum_ge_peel (hpos := by omega) (hchar := by change h < 2130706433; omega)
-    (hhi := by omega) Crt word (m := 60) (U := 1040) hw
-  have hvol := rawSlotVolume2_eq hw
-  rw [sumSlots2_82_23, sumOrd2_82_23, sumDeg2_82_23] at hvol
-  unfold rawVolume2 at hge
-  rw [peelLB_60_82_23, poleMoment2_82_23] at hge
-  rw [sumJetBC2_82_23]
-  have hcardI : Fintype.card K1.I = 262144 := Fintype.card_fin (2 ^ 18)
-  have htri : K1_14.triangle 1040 = 542361 := by unfold K1_14.triangle; norm_num
-  rw [hcardI, show (10781459 + 1 : ℕ) = 10781460 from rfl] at hge
-  rw [htri] at hge ⊢
-  omega
 
-/-- **Upper-Band Sharpened Bank `(60, 82, 23, U = 1,034)` Supply > Avoidance across `2291 ≤ h ≤ 2645` (`A = 179,691`).** -/
-theorem supply_gt_avoid2_60_6974U {h : ℕ} (hlo : 2291 ≤ h) (hhi : h ≤ 2645)
-    {D : K1_14_1.PoleData h} (Crt : K1_14_1.CRTLift D) (word : K1.I → K1_14.L) :
-    3 * h * K1_14.triangle 1034 * sumJetBC2 82 23 <
-      ∑ k ∈ Finset.range 10781460, Module.finrank K1_14.FX (evaluated2 Crt word 60 82 23 1034 k) := by
-  have hw : rawWidthCond2 h 82 23 10781459 := by
-    intro q hq r _
-    have hmul : q * (131071 - h) ≤ 82 * (131071 - 2291) := Nat.mul_le_mul hq (by omega)
-    omega
-  have hge := evaluated2_sum_ge_peel (hpos := by omega) (hchar := by change h < 2130706433; omega)
-    (hhi := by omega) Crt word (m := 60) (U := 1034) hw
-  have hvol := rawSlotVolume2_eq hw
-  rw [sumSlots2_82_23, sumOrd2_82_23, sumDeg2_82_23] at hvol
-  unfold rawVolume2 at hge
-  rw [peelLB_60_82_23, poleMoment2_82_23] at hge
-  rw [sumJetBC2_82_23]
-  have hcardI : Fintype.card K1.I = 262144 := Fintype.card_fin (2 ^ 18)
-  have htri : K1_14.triangle 1034 = 536130 := by unfold K1_14.triangle; norm_num
-  rw [hcardI, show (10781459 + 1 : ℕ) = 10781460 from rfl] at hge
-  rw [htri] at hge ⊢
-  omega
 
-/-- **Drop-In Bank `(78, 107, 29, U = 851)` Supply > Avoidance across ALL `2256 ≤ h ≤ 2645` (`A = 179,691`, `W = 14,015,897`).** -/
-theorem supply_gt_avoid2_78_6974 {h : ℕ} (hlo : 2256 ≤ h) (hhi : h ≤ 2645)
-    {D : K1_14_1.PoleData h} (Crt : K1_14_1.CRTLift D) (word : K1.I → K1_14.L) :
-    3 * h * K1_14.triangle 851 * sumJetBC2 107 29 <
-      ∑ k ∈ Finset.range 14015898, Module.finrank K1_14.FX (evaluated2 Crt word 78 107 29 851 k) := by
-  have hw : rawWidthCond2 h 107 29 14015897 := by
-    intro q hq r _
-    have hmul : q * (131071 - h) ≤ 107 * (131071 - 2256) := Nat.mul_le_mul hq (by omega)
-    omega
-  have hge := evaluated2_sum_ge_peel (hpos := by omega) (hchar := by change h < 2130706433; omega)
-    (hhi := by omega) Crt word (m := 78) (U := 851) hw
-  have hvol := rawSlotVolume2_eq hw
-  rw [sumSlots2_107_29, sumOrd2_107_29, sumDeg2_107_29] at hvol
-  unfold rawVolume2 at hge
-  rw [peelLB_78_107_29, poleMoment2_107_29] at hge
-  rw [sumJetBC2_107_29]
-  have hcardI : Fintype.card K1.I = 262144 := Fintype.card_fin (2 ^ 18)
-  have htri : K1_14.triangle 851 = 363378 := by unfold K1_14.triangle; norm_num
-  rw [hcardI, show (14015897 + 1 : ℕ) = 14015898 from rfl] at hge
-  rw [htri] at hge ⊢
-  omega
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 end ComputableMoments6974
 

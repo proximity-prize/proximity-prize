@@ -163,46 +163,46 @@ theorem scalar_fibre_frame (z : k) :
   obtain ⟨u,g,f,h1,h2,h3,h4,h5⟩ := lift_fibre_frame (M:=M) (N:=Fiber E z) a an j onto jker (quotientMap E z).toAddMonoidHom
     redon redker sc b
   exact ⟨_,b,u,g,f,h1,h2,h3,h4,h5⟩
-theorem scalar_fibre_away_basis (z : k) :
-    ∃ (g : Plane k) (n : ℕ) (u : Fin n→Order k E)
-      (b : Basis (Fin n) (Localization.Away g) (LocalizedModule.Away g (Order k E))),
-      g.eval (C z)=1 ∧
-      ∀ i,b i=LocalizedModule.mkLinearMap (Submonoid.powers g) (Order k E) (u i) := by
-  classical
-  let : Module (Polynomial k) (Fiber E z) := Module.compHom (Fiber E z) (baseMap E z)
-  obtain ⟨n,_,u,g,f,_,sum,inj,one,clear⟩ := scalar_fibre_frame (E:=E) z
-  let A := Plane k
-  let B := Order k E
-  let S := Submonoid.powers g
-  let j := LocalizedModule.mkLinearMap S B
-  have gn : g≠0 := by
-    intro zero
-    rw [zero,eval_zero] at one
-    exact zero_ne_one one
-  have baseInj : Function.Injective (algebraMap A E) := by
-    rw [IsScalarTower.algebraMap_eq A (FractionRing A) E]
-    exact (algebraMap (FractionRing A) E).injective.comp (IsFractionRing.injective A _)
-  have jinj : Function.Injective j := by
-    apply (IsLocalizedModule.injective_iff_isRegular S j).mpr
-    rintro ⟨_,m,rfl⟩ x y same
-    apply Subtype.ext
-    have mne : algebraMap A E (g^m)≠0 := (map_ne_zero_iff _ baseInj).mpr (pow_ne_zero _ gn)
-    simp only [Submonoid.smul_def] at same
-    have eq := congrArg Subtype.val same
-    simp only [Algebra.smul_def] at eq
-    change algebraMap A E (g^m)*(x:E)=algebraMap A E (g^m)*(y:E) at eq
-    exact mul_left_cancel₀ mne eq
-  obtain ⟨b,hb⟩ := localized_fibre_frame (A:=A) (R:=Localization S) (M:=Order k E)
-    (P:=LocalizedModule S (Order k E)) (ι:=Fin n) S j jinj f inj ⟨g,⟨1,pow_one g⟩⟩ clear
-  refine ⟨g,n,u,b,one,fun i=>?_⟩
-  rw [hb]
-  congr 1
-  rw [sum,Finset.sum_eq_single i]
-  · simp
-  · intro l _ neq
-    simp [Ne.symm neq]
-    exact zero_smul (Plane k) (u l)
-  · simp
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 theorem scalar_fibre_frames (z : k) :
     let A := Plane k
     let F := FractionRing A
@@ -252,10 +252,10 @@ theorem scalar_fibre_ranked_lifts (z : k) :
         (∑ i,t i • u i)=g • x := by
   obtain ⟨_,_,u,g,_,_,one,clear⟩ := scalar_fibre_frames (E:=E) z
   exact ⟨u,g,one,clear⟩
-#print axioms lift_fibre_frame
-#print axioms scalar_fibre_frame
-#print axioms scalar_fibre_away_basis
-#print axioms scalar_fibre_ranked_lifts
+
+
+
+
 end Actual
 end
 end Lower6960.CollisionTame
@@ -389,8 +389,8 @@ theorem plane_discriminant_principal :
     (normalizationDiscriminant (A:=Plane k) (E:=E) (FractionRing (Plane k))).IsPrincipal :=
   plane_form_principal (integralTraceForm (A:=Plane k) (E:=E) (FractionRing (Plane k)))
 end Plane
-#print axioms normalizationDiscriminant_ne_bot
-#print axioms plane_discriminant_principal
+
+
 end
 end Lower6960.CollisionTame
 

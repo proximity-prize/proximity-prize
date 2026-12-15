@@ -77,7 +77,7 @@ def termG (sl : ℕ → ℕ) (B J reserve lo hi a b wt c w k : ℕ) : ℕ :=
 
 def boundG (sl : ℕ → ℕ) (m B J reserve lo hi a b wt limit : ℕ) : ℕ :=
   let w := Nat.sub 131071 hi
-  let c := Nat.sub (Nat.mul m 179643) (Nat.mul (Nat.mul 2 lo) reserve)
+  let c := Nat.sub (Nat.mul m 179623) (Nat.mul (Nat.mul 2 lo) reserve)
   Nat.rec (motive := fun _ => ℕ) 0 (fun k acc => Nat.add acc (termG sl B J reserve lo hi a b wt c w k)) limit
 
 def limF (J U seed : ℕ) : ℕ := cond (Nat.beq seed 0) J (mn J (Nat.div U seed))
@@ -141,7 +141,7 @@ def TF (m B J U rows pole reserve jet slope weight seed lo hi : ℕ) : Bool :=
     (Nat.add (Nat.add (Nat.mul (triF U) rows) (Nat.mul (Nat.mul hi (Nat.mul 2 (Nat.add U 1))) pole))
       (boundG (slotT U seed) m B J reserve lo hi jet slope weight (limF J U seed)))
     (Nat.mul (triF U)
-      (volF (Nat.sub (Nat.mul m 179643) (Nat.mul (Nat.mul 2 hi) reserve)) B J (Nat.sub 131071 lo)))
+      (volF (Nat.sub (Nat.mul m 179623) (Nat.mul (Nat.mul 2 hi) reserve)) B J (Nat.sub 131071 lo)))
 
 /-- Rectangle certificate; `v` is the width. -/
 def RF (m B J U v rows pole reserve jet slope weight seed lo hi : ℕ) : Bool :=
@@ -150,7 +150,7 @@ def RF (m B J U v rows pole reserve jet slope weight seed lo hi : ℕ) : Bool :=
         (Nat.mul (Nat.mul hi (Nat.add (Nat.add (Nat.sub U v) v) 2)) pole))
       (boundG (slotR U v seed) m B J reserve lo hi jet slope weight (limF J v seed)))
     (Nat.mul (Nat.mul (Nat.add (Nat.sub U v) 1) (Nat.add v 1))
-      (volF (Nat.sub (Nat.mul m 179643) (Nat.mul (Nat.mul 2 hi) reserve)) B J (Nat.sub 131071 lo)))
+      (volF (Nat.sub (Nat.mul m 179623) (Nat.mul (Nat.mul 2 hi) reserve)) B J (Nat.sub 131071 lo)))
 
 /-! CUT3: branch-free evaluator.  `mn x y = x - (x - y)` and `ble`-flags written as `1 - (a - b)`
 avoid `cond` unfolding in the kernel; the slot test and the activity flags are removed by capping the loop
@@ -232,10 +232,10 @@ def TFB (m B J U rows pole reserve jet slope weight seed lo hi : ℕ) : Bool :=
   Nat.blt
     (Nat.add (Nat.add (Nat.mul (triF U) rows) (Nat.mul (Nat.mul hi (Nat.mul 2 (Nat.add U 1))) pole))
       (lp (termB U seed B J lo hi jet slope weight
-          (Nat.sub (Nat.mul m 179643) (Nat.mul (Nat.mul 2 lo) reserve)) (Nat.sub 131071 hi))
+          (Nat.sub (Nat.mul m 179623) (Nat.mul (Nat.mul 2 lo) reserve)) (Nat.sub 131071 hi))
         (capL (limF J U seed) B J jet slope)))
     (Nat.mul (triF U)
-      (volA (Nat.sub (Nat.mul m 179643) (Nat.mul (Nat.mul 2 hi) reserve)) B J (Nat.sub 131071 lo)))
+      (volA (Nat.sub (Nat.mul m 179623) (Nat.mul (Nat.mul 2 hi) reserve)) B J (Nat.sub 131071 lo)))
 
 theorem capL_le (limit B J a b : ℕ) : capL limit B J a b ≤ limit := by
   unfold capL; rw [mn_eq, mn_eq]
@@ -314,7 +314,7 @@ theorem TFB_eq (m B J U rows pole reserve jet slope weight seed lo hi : ℕ) :
     TFB m B J U rows pole reserve jet slope weight seed lo hi =
       TF m B J U rows pole reserve jet slope weight seed lo hi := by
   have key : lp (termB U seed B J lo hi jet slope weight
-          (Nat.sub (Nat.mul m 179643) (Nat.mul (Nat.mul 2 lo) reserve)) (Nat.sub 131071 hi))
+          (Nat.sub (Nat.mul m 179623) (Nat.mul (Nat.mul 2 lo) reserve)) (Nat.sub 131071 hi))
         (capL (limF J U seed) B J jet slope) =
       boundG (slotT U seed) m B J reserve lo hi jet slope weight (limF J U seed) := by
     unfold boundG
@@ -1258,50 +1258,50 @@ open Research6966.HelperWindowMoments (Block packedBlock Checked grouped_from_bl
 set_option maxRecDepth 12000
 set_option maxHeartbeats 0
 
-theorem moment1001_215 : P1_7_1.groupedPoleMoment 1001 215 ≤ 27567674131 :=
-  _root_.PoleAffine6970.certified 1001 215 27567674131 (by decide) (by decide +kernel)
 
-theorem moment1391_298 : P1_7_1.groupedPoleMoment 1391 298 ≤ 102347572200 :=
-  _root_.PoleAffine6970.certified 1391 298 102347572200 (by decide) (by decide +kernel)
 
-theorem moment1391_305 : P1_7_1.groupedPoleMoment 1391 305 ≤ 104212783664 :=
-  _root_.PoleAffine6970.certified 1391 305 104212783664 (by decide) (by decide +kernel)
 
-theorem moment1669_366 : P1_7_1.groupedPoleMoment 1669 366 ≤ 215795999824 :=
-  _root_.PoleAffine6970.certified 1669 366 215795999824 (by decide) (by decide +kernel)
+
+
+
+
+
+
+
+
 
 end Research6969.PackedRanks.TerminalRanks0To3
 
 namespace Research6969.PackedRanks.TerminalRanks0To3
 open Research6969.TerminalAuxBanks
-theorem rank0 (u:ℕ) : P3_7_1.BankOK (bank0 u) := by
-  have hn:=P1_7_1_2.six_nodeRows (bank0 u).shape (by change 2*215≤720;decide) (by change 720+215≤1001+1;decide)
-  have plain:262144*P1_7_1_2.sixPerNode (720-2*215) 215=6*11188961280000:=by decide
-  change 6*P1_7_1.nodeRows (bank0 u).shape=_ at hn
-  change 6*P1_7_1.nodeRows (bank0 u).shape=262144*P1_7_1_2.sixPerNode (720-2*215) 215 at hn
-  rw [plain] at hn
-  exact ⟨by change P1_7_1.nodeRows (bank0 u).shape=11188961280000; omega, moment1001_215,by change 1001<K1.p;decide⟩
-theorem rank1 (u:ℕ) : P3_7_1.BankOK (bank1 u) := by
-  have hn:=P1_7_1_2.six_nodeRows (bank1 u).shape (by change 2*298≤1000;decide) (by change 1000+298≤1391+1;decide)
-  have plain:262144*P1_7_1_2.sixPerNode (1000-2*298) 298=6*29875017875456:=by decide
-  change 6*P1_7_1.nodeRows (bank1 u).shape=_ at hn
-  change 6*P1_7_1.nodeRows (bank1 u).shape=262144*P1_7_1_2.sixPerNode (1000-2*298) 298 at hn
-  rw [plain] at hn
-  exact ⟨by change P1_7_1.nodeRows (bank1 u).shape=29875017875456; omega, moment1391_298,by change 1391<K1.p;decide⟩
-theorem rank2 (u:ℕ) : P3_7_1.BankOK (bank2 u) := by
-  have hn:=P1_7_1_2.six_nodeRows (bank2 u).shape (by change 2*305≤1000;decide) (by change 1000+305≤1391+1;decide)
-  have plain:262144*P1_7_1_2.sixPerNode (1000-2*305) 305=6*30406634373120:=by decide
-  change 6*P1_7_1.nodeRows (bank2 u).shape=_ at hn
-  change 6*P1_7_1.nodeRows (bank2 u).shape=262144*P1_7_1_2.sixPerNode (1000-2*305) 305 at hn
-  rw [plain] at hn
-  exact ⟨by change P1_7_1.nodeRows (bank2 u).shape=30406634373120; omega, moment1391_305,by change 1391<K1.p;decide⟩
-theorem rank3 (u:ℕ) : P3_7_1.BankOK (bank3 u) := by
-  have hn:=P1_7_1_2.six_nodeRows (bank3 u).shape (by change 2*366≤1200;decide) (by change 1200+366≤1669+1;decide)
-  have plain:262144*P1_7_1_2.sixPerNode (1200-2*366) 366=6*52501327642624:=by decide
-  change 6*P1_7_1.nodeRows (bank3 u).shape=_ at hn
-  change 6*P1_7_1.nodeRows (bank3 u).shape=262144*P1_7_1_2.sixPerNode (1200-2*366) 366 at hn
-  rw [plain] at hn
-  exact ⟨by change P1_7_1.nodeRows (bank3 u).shape=52501327642624; omega, moment1669_366,by change 1669<K1.p;decide⟩
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 end Research6969.PackedRanks.TerminalRanks0To3
 end Z6969Source0882
 
@@ -1313,50 +1313,50 @@ open Research6966.HelperWindowMoments (Block packedBlock Checked grouped_from_bl
 set_option maxRecDepth 12000
 set_option maxHeartbeats 0
 
-theorem moment2784_610 : P1_7_1.groupedPoleMoment 2784 610 ≤ 1666247886835 :=
-  _root_.PoleAffine6970.certified 2784 610 1666247886835 (by decide) (by decide +kernel)
 
-theorem moment2787_610 : P1_7_1.groupedPoleMoment 2787 610 ≤ 1672034111214 :=
-  _root_.PoleAffine6970.certified 2787 610 1672034111214 (by decide) (by decide +kernel)
 
-theorem moment2787_630 : P1_7_1.groupedPoleMoment 2787 630 ≤ 1714466862180 :=
-  _root_.PoleAffine6970.certified 2787 630 1714466862180 (by decide) (by decide +kernel)
 
-theorem moment2788_630 : P1_7_1.groupedPoleMoment 2788 630 ≤ 1716449496361 :=
-  _root_.PoleAffine6970.certified 2788 630 1716449496361 (by decide) (by decide +kernel)
+
+
+
+
+
+
+
+
 
 end Research6969.PackedRanks.TerminalRanks16To19
 
 namespace Research6969.PackedRanks.TerminalRanks16To19
 open Research6969.TerminalAuxBanks
-theorem rank16 (u:ℕ) : P3_7_1.BankOK (bank16 u) := by
-  have hn:=P1_7_1_2.six_nodeRows (bank16 u).shape (by change 2*610≤2000;decide) (by change 2000+610≤2784+1;decide)
-  have plain:262144*P1_7_1_2.sixPerNode (2000-2*610) 610=6*242679148707840:=by decide
-  change 6*P1_7_1.nodeRows (bank16 u).shape=_ at hn
-  change 6*P1_7_1.nodeRows (bank16 u).shape=262144*P1_7_1_2.sixPerNode (2000-2*610) 610 at hn
-  rw [plain] at hn
-  exact ⟨by change P1_7_1.nodeRows (bank16 u).shape=242679148707840; omega, moment2784_610,by change 2784<K1.p;decide⟩
-theorem rank17 (u:ℕ) : P3_7_1.BankOK (bank17 u) := by
-  have hn:=P1_7_1_2.six_nodeRows (bank17 u).shape (by change 2*610≤2000;decide) (by change 2000+610≤2787+1;decide)
-  have plain:262144*P1_7_1_2.sixPerNode (2000-2*610) 610=6*242679148707840:=by decide
-  change 6*P1_7_1.nodeRows (bank17 u).shape=_ at hn
-  change 6*P1_7_1.nodeRows (bank17 u).shape=262144*P1_7_1_2.sixPerNode (2000-2*610) 610 at hn
-  rw [plain] at hn
-  exact ⟨by change P1_7_1.nodeRows (bank17 u).shape=242679148707840; omega, moment2787_610,by change 2787<K1.p;decide⟩
-theorem rank18 (u:ℕ) : P3_7_1.BankOK (bank18 u) := by
-  have hn:=P1_7_1_2.six_nodeRows (bank18 u).shape (by change 2*630≤2000;decide) (by change 2000+630≤2787+1;decide)
-  have plain:262144*P1_7_1_2.sixPerNode (2000-2*630) 630=6*248682526801920:=by decide
-  change 6*P1_7_1.nodeRows (bank18 u).shape=_ at hn
-  change 6*P1_7_1.nodeRows (bank18 u).shape=262144*P1_7_1_2.sixPerNode (2000-2*630) 630 at hn
-  rw [plain] at hn
-  exact ⟨by change P1_7_1.nodeRows (bank18 u).shape=248682526801920; omega, moment2787_630,by change 2787<K1.p;decide⟩
-theorem rank19 (u:ℕ) : P3_7_1.BankOK (bank19 u) := by
-  have hn:=P1_7_1_2.six_nodeRows (bank19 u).shape (by change 2*630≤2000;decide) (by change 2000+630≤2788+1;decide)
-  have plain:262144*P1_7_1_2.sixPerNode (2000-2*630) 630=6*248682526801920:=by decide
-  change 6*P1_7_1.nodeRows (bank19 u).shape=_ at hn
-  change 6*P1_7_1.nodeRows (bank19 u).shape=262144*P1_7_1_2.sixPerNode (2000-2*630) 630 at hn
-  rw [plain] at hn
-  exact ⟨by change P1_7_1.nodeRows (bank19 u).shape=248682526801920; omega, moment2788_630,by change 2788<K1.p;decide⟩
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 end Research6969.PackedRanks.TerminalRanks16To19
 end Z6969Source0883
 

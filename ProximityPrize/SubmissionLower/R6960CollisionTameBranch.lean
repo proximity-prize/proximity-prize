@@ -159,7 +159,7 @@ theorem matrix_order_corank (π : A) (pir : Irreducible π) (M : Matrix ι ι A)
   have product := Associated.prod Finset.univ _ _ (fun i _=>entries i)
   rw [Finset.prod_pow_eq_pow_sum,count_zeros,←rr] at product
   exact product
-#print axioms matrix_order_corank
+
 end
 end Lower6960.CollisionTame
 
@@ -246,8 +246,8 @@ theorem radical_specialization {B : Type*} [CommRing B] [Algebra K B] [FiniteDim
   have both := g.finrank_range_add_finrank_ker
   change Module.finrank K U≤_+Module.finrank K V
   omega
-#print axioms trace_radical
-#print axioms radical_specialization
+
+
 end Lower6960.TraceSpecialization
 
 end
@@ -297,7 +297,7 @@ theorem no_second_layer (π : A) (πn : π≠0) (bn : algebraMap A B π≠0)
   have multiple := deep (m*s)
   rw [←mul_assoc,eq,mul_assoc,←Algebra.smul_def,map_smul,smul_eq_mul,pow_two] at multiple
   exact (mul_dvd_mul_iff_left πn).mp multiple
-#print axioms no_second_layer
+
 end Lower6960.TameTrace
 
 end
@@ -432,8 +432,8 @@ theorem normalized_trace_order (p : ℕ) [CharP (ResidueField A) p] (small : fin
     (trace_one_layer π pir.ne_zero bn base red Ideal.Quotient.mk_surjective kerA kerB comp p dim b)
   have eq := (IsDiscreteValuationRing.addVal_eq_iff_associated _ _).mpr smith
   rwa [AddValuation.map_pow,IsDiscreteValuationRing.addVal_uniformizer pir,nsmul_eq_mul,mul_one] at eq
-#print axioms normalization_pid
-#print axioms normalized_trace_order
+
+
 end Normalization
 end
 end Lower6960.CollisionTame
@@ -581,11 +581,11 @@ theorem trace_order_from_local_matrix [IsNoetherianRing R] [DecompositionMonoid 
   have ord := normalized_trace_order p small b (j q) (branch_uniformizer P q pir.ne_zero span)
   rw [←det,branch_order P q pir span,mapped] at ord
   exact ord
-#print axioms principal_prime_dvr
-#print axioms branchResidue_injective
-#print axioms branchFraction_isFractionRing
-#print axioms branch_order
-#print axioms trace_order_from_local_matrix
+
+
+
+
+
 end
 end Lower6960.CollisionTame
 

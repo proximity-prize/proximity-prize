@@ -3128,347 +3128,347 @@ theorem wCapCountN24kF_eq (wSubF : ℕ → ℕ × ℕ × ℕ × ℕ) (r W_lo : �
   · rw [ite_eq_right h1, ite_eq_right h1]
     rw [wSubGet_mkWSubTable wSubF (min_le_right _ _)]
 
-theorem typeALoop24kF_eq (wSubF : ℕ → ℕ × ℕ × ℕ × ℕ) (tile : TileCert) (W_lo MA1920 : ℕ)
-    (wG0 : ℕ × ℕ × ℕ) : ∀ fuel r tot,
-    typeALoop24kF wSubF tile W_lo MA1920 wG0 fuel r tot =
-      typeALoop24k (mkWSubTable wSubF) tile W_lo MA1920 wG0 fuel r tot
-  | 0, _, _ => rfl
-  | fuel + 1, r, tot => by
-    unfold typeALoop24kF typeALoop24k
-    rw [wCapCountN24kF_eq]
-    dsimp only
-    by_cases hwc : (wCapCountN24k (mkWSubTable wSubF) r W_lo == 0) = true
-    · rw [ite_eq_left hwc, ite_eq_left hwc]
-    · rw [ite_eq_right hwc, ite_eq_right hwc]
-      cases typeAE0Find24k tile.b_lo tile.j_lo tile.t_lo MA1920 tile.ex_num wG0 tile.alpha_N r (r + 1) 0 with
-      | none => rfl
-      | some e0 =>
-        dsimp only
-        set c0 := if e0 == 0 then S4_24000 else min S4_24000 (ambCount24000_ub4_shift (B_MAX24000 - e0 * tile.b_lo)
-          (J_MAX24000 - e0 * tile.j_lo) (T_MAX24000 - e0 * tile.t_lo) (e0 * tile.b_lo))
-        by_cases hc0 : (min (wCapCountN24k (mkWSubTable wSubF) r W_lo) c0 == 0) = true
-        · rw [ite_eq_left hc0, ite_eq_left hc0]
-        · rw [ite_eq_right hc0, ite_eq_right hc0]
-          exact typeALoop24kF_eq wSubF tile W_lo MA1920 wG0 fuel (r + 1) _
 
-private theorem checkBranch1Kill24kLoopF_eq (wSubF : ℕ → ℕ × ℕ × ℕ × ℕ) (CW_kill : ℕ) : ∀ fuel r tot,
-    checkBranch1Kill24kLoopF wSubF CW_kill fuel r tot =
-      checkBranch1Kill24kLoop (mkWSubTable wSubF) CW_kill fuel r tot
-  | 0, _, _ => rfl
-  | fuel + 1, r, tot => by
-    unfold checkBranch1Kill24kLoopF checkBranch1Kill24kLoop
-    rw [wCapCountN24kF_eq]; dsimp only
-    split_ifs; rfl; exact checkBranch1Kill24kLoopF_eq wSubF CW_kill fuel (r + 1) _
 
-theorem branch1_kill_sound24kF {k ι : Type*} [Field k] [CharP k K1.p] [Infinite k]
-    (ctx : Subcase2bCtx k ι) {wSubF : ℕ → ℕ × ℕ × ℕ × ℕ} (hwSub : WSubValid24kF wSubF)
-    {CW_kill : ℕ} (hCW : CW_kill ≤ ctx.CW) (hchk : checkBranch1Kill24kF wSubF CW_kill = true) :
-    ∑ r ∈ Finset.Icc 3 maxOrder24000,
-      Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule ctx.T ctx.P ctx.hP r) < NEED_EFF_2370 := by
-  have heq : checkBranch1Kill24kF wSubF CW_kill = checkBranch1Kill24k (mkWSubTable wSubF) CW_kill := by
-    unfold checkBranch1Kill24kF checkBranch1Kill24k; rw [checkBranch1Kill24kLoopF_eq]
-  rw [heq] at hchk
-  exact branch1_kill_sound24k ctx (mkWSubTable_valid hwSub) hCW hchk
 
-theorem typeBLoop24kF_sound {k ι : Type*} [Field k] [CharP k K1.p] [Infinite k]
-    (ctx : Subcase2bCtx k ι) {wSubF : ℕ → ℕ × ℕ × ℕ × ℕ} (hwSub : WSubValid24kF wSubF)
-    {W_lo : ℕ} (hWlo : W_lo ≤ ctx.CW) {bps : List (ℕ × ℕ × ℤ × ℤ × List ℕ)}
-    (hbps : ∀ bp ∈ bps, Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule ctx.T ctx.P ctx.hP bp.1) ≤ bp.2.1) :
-    ∀ fuel r0 cur acc, 1 ≤ r0 →
-      (∀ r ≥ r0, Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule ctx.T ctx.P ctx.hP r) ≤ cur) →
-      (typeBLoop24kF wSubF bps W_lo fuel r0 cur acc).2 = true →
-      acc + ∑ r ∈ Finset.Icc r0 maxOrder24000,
-        Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule ctx.T ctx.P ctx.hP r) ≤
-        (typeBLoop24kF wSubF bps W_lo fuel r0 cur acc).1 := by
-  have hcur_step : ∀ r0 cur,
-      (∀ r ≥ r0, Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule ctx.T ctx.P ctx.hP r) ≤ cur) →
-      ∀ r ≥ r0, Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule ctx.T ctx.P ctx.hP r) ≤ bpsMinAt r0 bps cur := by
-    intro r0 cur hcur r hr
-    have hfold : ∀ (l : List (ℕ × ℕ × ℤ × ℤ × List ℕ)) (acc : ℕ),
-        Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule ctx.T ctx.P ctx.hP r) ≤ acc →
-        (∀ bp ∈ l, Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule ctx.T ctx.P ctx.hP bp.1) ≤ bp.2.1) →
-        Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule ctx.T ctx.P ctx.hP r) ≤
-          bpsMinAt r0 l acc := by
-      intro l; induction l with
-      | nil => intro acc h _; exact h
-      | cons bp t ih =>
-        intro acc h hl; unfold bpsMinAt
-        refine ih _ ?_ (fun x hx => hl x (List.mem_cons_of_mem _ hx))
-        by_cases heq : (bp.1 == r0) = true
-        · rw [ite_eq_left heq]
-          have : Module.Finite k (jetSubmodule24000 k) := jetSubmodule24000_finite
-          have hr_eq : bp.1 = r0 := beq_iff_eq.mp heq
-          have hmono : Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule ctx.T ctx.P ctx.hP r) ≤
-              Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule ctx.T ctx.P ctx.hP bp.1) :=
-            Submodule.finrank_mono (inf_le_inf_left _ (ctx.symPowSubmodule_antitone (by omega)))
-          exact le_min h (hmono.trans (hl bp (List.mem_cons_self ..)))
-        · rw [ite_eq_right heq]; exact h
-    exact hfold bps cur (hcur r hr) hbps
-  intro fuel; induction fuel with
-  | zero =>
-    intro r0 cur acc _ hcur hstop
-    simp only [typeBLoop24kF, beq_iff_eq] at hstop ⊢
-    have hz : ∑ r ∈ Finset.Icc r0 maxOrder24000,
-        Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule ctx.T ctx.P ctx.hP r) = 0 :=
-      Finset.sum_eq_zero fun r hr => by have := hcur r (Finset.mem_Icc.mp hr).1; omega
-    rw [hz, add_zero]
-  | succ m ih =>
-    intro r0 cur acc hr0 hcur hstop
-    unfold typeBLoop24kF at hstop ⊢; dsimp only at hstop ⊢
-    have hwc : Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule ctx.T ctx.P ctx.hP r0) ≤
-        wCapCountN24kF wSubF r0 W_lo := by
-      rw [wCapCountN24kF_eq]; exact wCapCountN24k_sound ctx (mkWSubTable_valid hwSub) hr0 hWlo
-    have hcur' := hcur_step r0 cur hcur
-    have hr0_le : Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule ctx.T ctx.P ctx.hP r0) ≤
-        min (bpsMinAt r0 bps cur) (wCapCountN24kF wSubF r0 W_lo) := le_min (hcur' r0 le_rfl) hwc
-    split_ifs at hstop ⊢ with hc0
-    · have h0 : min (bpsMinAt r0 bps cur) (wCapCountN24kF wSubF r0 W_lo) = 0 := beq_iff_eq.mp hc0
-      have hz : ∑ r ∈ Finset.Icc r0 maxOrder24000,
-          Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule ctx.T ctx.P ctx.hP r) = 0 :=
-        Finset.sum_eq_zero fun r hr => by
-          have : Module.Finite k (jetSubmodule24000 k) := jetSubmodule24000_finite
-          have hmono : Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule ctx.T ctx.P ctx.hP r) ≤
-              Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule ctx.T ctx.P ctx.hP r0) :=
-            Submodule.finrank_mono (inf_le_inf_left _ (ctx.symPowSubmodule_antitone (Finset.mem_Icc.mp hr).1))
-          omega
-      rw [hz, add_zero]
-    · have hrec := ih (r0 + 1) (bpsMinAt r0 bps cur)
-        (acc + min (bpsMinAt r0 bps cur) (wCapCountN24kF wSubF r0 W_lo)) (by omega)
-        (fun r hr => hcur' r (by omega)) hstop
-      by_cases hleM : r0 ≤ maxOrder24000
-      · have hsplit : Finset.Icc r0 maxOrder24000 = insert r0 (Finset.Icc (r0 + 1) maxOrder24000) := by
-          ext r; simp only [Finset.mem_Icc, Finset.mem_insert]; omega
-        rw [hsplit, Finset.sum_insert (by simp)]; omega
-      · have h1 : Finset.Icc r0 maxOrder24000 = ∅ := Finset.Icc_eq_empty (by omega)
-        have h2 : Finset.Icc (r0 + 1) maxOrder24000 = ∅ := Finset.Icc_eq_empty (by omega)
-        rw [h1, Finset.sum_empty]; rw [h2, Finset.sum_empty, add_zero] at hrec; omega
 
-theorem checkTileCert24kF_sound {k ι : Type*} [Field k] [CharP k K1.p] [Infinite k]
-    (ctx : Subcase2bCtx k ι)
-    {wSubF : ℕ → ℕ × ℕ × ℕ × ℕ} {b2F : ℕ → ℕ × ℕ × ℕ × ℕ} {b2Size : ℕ}
-    {gOwnRow : Array ℕ} {tile : TileCert}
-    (hwSub : WSubValid24kF wSubF) (hb2Tab : B2TabValid24kF b2F b2Size)
-    (hb2_bounds : ∀ i < b2Size,
-      (b2F i).1 ≤ B_MAX24000 ∧ (b2F i).2.1 ≤ J_MAX24000 ∧ (b2F i).2.2.1 ≤ T_MAX24000)
-    (hblo : tile.b_lo ≤ (shape4 ctx.g0).b) (hbhi : (shape4 ctx.g0).b ≤ tile.b_hi)
-    (hjlo : tile.j_lo ≤ (shape4 ctx.g0).j) (hjhi : (shape4 ctx.g0).j ≤ tile.j_hi)
-    (htlo : tile.t_lo ≤ (shape4 ctx.g0).t) (hthi : (shape4 ctx.g0).t ≤ tile.t_hi)
-    (hblo_pos : 1 ≤ tile.b_lo) (hjlo_pos : 1 ≤ tile.j_lo)
-    (hgOwn : GOwnRowValid24k ctx.T ctx.w ctx.vP (min (tile.b_lo + 5 * tile.j_lo + 9 * tile.t_lo) W_MAX) gOwnRow)
-    (hM : capW8000 (min (tile.b_lo + 5 * tile.j_lo + 9 * tile.t_lo) W_MAX) * CAP_UNIT ≤ ctx.M)
-    (hchk : checkTileCert24kF wSubF b2F b2Size gOwnRow tile = true) :
-    ∑ r ∈ Finset.Icc 3 maxOrder24000,
-      Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule ctx.T ctx.P ctx.hP r) < NEED_EFF_2370 := by
-  by_cases htypeA : tile.isTypeA = true
-  · -- Type A delegates in 2 lines to `checkTileCert24k_sound`!
-    have heq : checkTileCert24kF wSubF b2F b2Size gOwnRow tile =
-        checkTileCert24k (mkWSubTable wSubF) #[] gOwnRow tile := by
-      unfold checkTileCert24kF checkTileCert24k
-      simp only [htypeA, ↓reduceIte]
-      unfold checkTypeAN24kF checkTypeAN24k
-      simp only [typeALoop24kF_eq]
-    rw [heq] at hchk
-    exact checkTileCert24k_sound ctx (mkWSubTable_valid hwSub)
-      (fun _ h => absurd h (by simp)) (fun _ h => absurd h (by simp))
-      hblo hbhi hjlo hjhi htlo hthi hblo_pos hjlo_pos hgOwn hM hchk
-  · -- Type B: unpack header + apply `checkHStream24kV2_sound`, `canFitN_eq_false_of_canFitN24k`, `typeBLoop24kF_sound`!
-    unfold checkTileCert24kF at hchk; dsimp only at hchk
-    have hvalid : ¬ (tile.b_hi < tile.b_lo || tile.j_hi < tile.j_lo || tile.t_hi < tile.t_lo ||
-        tile.t_lo == 0 || tile.t_hi > 22) = true := by
-      intro h; rw [ite_eq_left h] at hchk; simp at hchk
-    rw [ite_eq_right hvalid] at hchk
-    simp only [Bool.or_eq_true, decide_eq_true_eq, beq_iff_eq, not_or, not_lt] at hvalid
-    have htlo_pos : 1 ≤ tile.t_lo := by omega
-    have hthi22 : tile.t_hi ≤ 22 := by omega
-    set W_lo := min (tile.b_lo + 5 * tile.j_lo + 9 * tile.t_lo) W_MAX
-    set W_hi := tile.b_hi + 5 * tile.j_hi + 9 * tile.t_hi
-    set g0B := g0Box tile.b_hi tile.j_hi tile.t_hi
-    have hWlo_pos : 1 ≤ W_lo := by dsimp [W_lo, W_MAX]; omega
-    have hWlo_le : W_lo ≤ ctx.CW := by
-      have : tile.b_lo + 5 * tile.j_lo + 9 * tile.t_lo ≤ ctx.CW := by unfold Subcase2bCtx.CW linWeight; omega
-      exact (min_le_left _ _).trans this
-    have hWhi_ge : ctx.CW ≤ W_hi := by unfold Subcase2bCtx.CW linWeight; omega
-    have hgram_ok : ¬ ((!(mkBAGram g0B).beq tile.gram) = true) := by
-      intro h; rw [ite_eq_left h] at hchk; simp at hchk
-    rw [ite_eq_right hgram_ok] at hchk
-    have hGeq : tile.gram = mkBAGram g0B := by
-      have h1 : (mkBAGram g0B).beq tile.gram = true := by
-        cases hb : (mkBAGram g0B).beq tile.gram
-        · exfalso; exact hgram_ok (by simp [hb])
-        · rfl
-      exact ((BAGram.beq_iff _ _).mp h1).symm
-    rw [hGeq] at hchk
-    simp only [Bool.and_eq_true] at hchk
-    obtain ⟨⟨hex_chk, halpha_chk⟩, hmain_chk⟩ := hchk
-    have hex := ctx.checkExNumN_sound htlo_pos htlo hbhi hjhi hthi hthi22 hWlo_pos hWlo_le hWhi_ge hM hex_chk
-    have halpha : ∀ f : MvPolynomial (Fin 4) k, f ≠ 0 → ¬ (ctx.g0 ∣ f) → (shape4 f).t ≤ 4320 →
-        ∀ kIdx < 14, SCALE_A * (∑ i ∈ ctx.T, ctx.vP i f * ctx.w i) ≤
-          tile.alpha_N[kIdx]! * slopeVal kIdx (shape4 f).b (shape4 f).j (shape4 f).t * ctx.M :=
-      fun f hf0 hndiv hft =>
-        checkAlphaAllN_sound24k ctx (by omega) hWlo_pos hbhi hjhi hthi hM hgOwn halpha_chk hf0 hndiv hft
-    rw [ite_eq_right htypeA] at hmain_chk
-    unfold checkTypeBN24kF at hmain_chk; dsimp only at hmain_chk
-    split_ifs at hmain_chk with hbps_neg
-    have hbps_ok : (tile.bps.toList.all fun bp =>
-        let r := bp.1; let Nr := bp.2.1; let b2i := bp.2.2.1; let subi := bp.2.2.2.1; let ws := bp.2.2.2.2
-        (3 ≤ r) &&
-        if 0 ≤ b2i then
-          let box := b2F b2i.toNat
-          let dim2 := box.2.2.2 + Nr - S4_24000
-          let W_r_need := (r * W_lo + 1) / 2
-          (b2i.toNat < b2Size) && (S4_24000 + 2 ≤ box.2.2.2 + Nr) &&
-          match checkHStream24kV2 tile.b_lo tile.j_lo tile.t_lo W_lo (capW8000 W_lo) tile.ex_num (mkBAGram g0B)
-            (baLinWeights (mkBAGram g0B) g0B.b g0B.j g0B.t) tile.alpha_N
-            r dim2 box.2.2.2 box.1 box.2.1 box.2.2.1 W_r_need
-            0 (4 * r) 0 box.1 0 box.2.1 0 box.2.2.1 ws.length ws with
-          | some [] => true
-          | _ => false
-        else if 0 ≤ subi then
-          let box := b2F subi.toNat
-          (subi.toNat < b2Size) && (S4_24000 - box.2.2.2 ≤ Nr) &&
-          !(canFitN24k tile.b_lo tile.j_lo tile.t_lo W_lo (capW8000 W_lo) tile.ex_num
-            (baLinWeights (mkBAGram g0B) g0B.b g0B.j g0B.t) tile.alpha_N box.1 box.2.1 box.2.2.1 (4 * r) r)
-        else if Nr == 0 then
-          !(canFitN24k tile.b_lo tile.j_lo tile.t_lo W_lo (capW8000 W_lo) tile.ex_num
-            (baLinWeights (mkBAGram g0B) g0B.b g0B.j g0B.t) tile.alpha_N B_MAX24000 J_MAX24000 T_MAX24000 (4 * r) r)
-        else wCapCountN24kF wSubF r W_lo ≤ Nr) = true :=
-      Bool.eq_true_of_not_eq_false fun hf => hbps_neg (congrArg (!·) hf)
-    simp only [Bool.and_eq_true, decide_eq_true_eq] at hmain_chk
-    have hbps_sound : ∀ bp ∈ tile.bps.toList,
-        Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule ctx.T ctx.P ctx.hP bp.1) ≤ bp.2.1 := by
-      intro bp hbp
-      have hok := List.all_eq_true.mp hbps_ok bp hbp
-      dsimp only at hok; simp only [Bool.and_eq_true, decide_eq_true_eq] at hok
-      obtain ⟨hr1, hbranch⟩ := hok
-      set r := bp.1; set Nr := bp.2.1; set b2i := bp.2.2.1; set subi := bp.2.2.2.1; set ws := bp.2.2.2.2
-      by_cases hb2i : 0 ≤ b2i
-      · rw [ite_eq_left hb2i] at hbranch
-        simp only [Bool.and_eq_true, decide_eq_true_eq] at hbranch
-        obtain ⟨⟨hb2_lt, hdim_ge2⟩, hstream⟩ := hbranch
-        set box := b2F b2i.toNat
-        have hbox_card : box.2.2.2 = ambCount24000 box.1 box.2.1 box.2.2.1 := hb2Tab b2i.toNat hb2_lt
-        have ⟨hB2b, hB2j, hB2t⟩ := hb2_bounds b2i.toNat hb2_lt
-        by_contra hgt; push Not at hgt
-        set W := jetSubmodule24000 k ⊓ symPowSubmodule ctx.T ctx.P ctx.hP r
-        set B2 := jetBoxSubmodule24k k box.1 box.2.1 box.2.2.1
-        set W2 := W ⊓ B2
-        have : Module.Finite k (jetSubmodule24000 k) := jetSubmodule24000_finite
-        have hgr := grassmann_inf_finrank (B₀ := jetSubmodule24000 k) (W := W) (B₂ := B2)
-          inf_le_left (jetBoxSubmodule24k_le_jetSubmodule24000 _ _ _)
-        rw [jetSubmodule24000_finrank, jetBoxSubmodule24k_finrank, ← hbox_card] at hgr
-        set dim2 := box.2.2.2 + Nr - S4_24000
-        have hW2_dim : dim2 ≤ Module.finrank k W2 := by
-          have hW_gt : Nr < Module.finrank k W := hgt
-          have hgr' : Module.finrank k W + box.2.2.2 ≤ S4_24000 + Module.finrank k W2 := hgr
-          omega
-        have hW2_nz : ∃ f ∈ W2, f ≠ 0 := by
-          have hne_bot : W2 ≠ ⊥ := by intro hb; rw [hb, finrank_bot] at hW2_dim; omega
-          by_contra hno; push Not at hno; exact hne_bot (eq_bot_iff.mpr hno)
-        obtain ⟨h, hh0, _, hU_dim_eq, hU_cop⟩ := exists_gcd_quotient_submodule W2 hW2_nz
-        set U := quotientSubmodule W2 h
-        have hU_dim : dim2 ≤ Module.finrank k U := by rw [hU_dim_eq]; exact hW2_dim
-        have hU_mem : ∀ q ∈ U, h * q ∈ B2 ∧ h * q ∈ symPowSubmodule ctx.T ctx.P ctx.hP r := fun q hqU => ⟨hqU.2, hqU.1.2⟩
-        have hU_coprime : ∀ q ∈ U, q ≠ 0 → ∃ q' ∈ U, q' ≠ 0 ∧ IsRelPrime q q' := fun q hqU hq0 =>
-          exists_coprime_in_submodule_infinite hU_cop hqU hq0
-        have hU_ne_bot : U ≠ ⊥ := by intro hb; rw [hb, finrank_bot] at hU_dim; omega
-        obtain ⟨q0, hq0U, hq0_ne⟩ : ∃ q ∈ U, q ≠ 0 := by
-          by_contra hno; push Not at hno; exact hU_ne_bot (eq_bot_iff.mpr hno)
-        have hhq0 := mem_box4Submodule_iff.mp (jetBoxSubmodule24k_le_box4 _ _ _ (hU_mem q0 hq0U).1)
-        have hsm0 := shape4_mul_eq hh0 hq0_ne
-        have hh_le_b : (shape4 h).b ≤ box.1 := by have := hsm0.1; omega
-        have hh_le_j : (shape4 h).j ≤ box.2.1 := by have := hsm0.2.1; omega
-        have hh_le_t : (shape4 h).t ≤ box.2.2.1 := by have := hsm0.2.2; omega
-        have hs_ub : 4 * (∑ i ∈ ctx.T, min (ctx.vP i h) r * ctx.w i) ≤ 4 * r * ctx.M := by
-          have h1 : ∑ i ∈ ctx.T, min (ctx.vP i h) r * ctx.w i ≤ r * ctx.M := by
-            dsimp only [Subcase2bCtx.M, Subcase2bCtx.mass]; rw [Finset.mul_sum]
-            exact Finset.sum_le_sum fun i _ => Nat.mul_le_mul_right _ (min_le_right _ _)
-          calc 4 * (∑ i ∈ ctx.T, min (ctx.vP i h) r * ctx.w i) ≤ 4 * (r * ctx.M) := Nat.mul_le_mul_left 4 h1
-            _ = 4 * r * ctx.M := by ring
-        cases hres : checkHStream24kV2 tile.b_lo tile.j_lo tile.t_lo W_lo (capW8000 W_lo) tile.ex_num
-          (mkBAGram g0B) (baLinWeights (mkBAGram g0B) g0B.b g0B.j g0B.t) tile.alpha_N
-          r dim2 box.2.2.2 box.1 box.2.1 box.2.2.1 ((r * W_lo + 1) / 2)
-          0 (4 * r) 0 box.1 0 box.2.1 0 box.2.2.1 ws.length ws with
-        | none => rw [hres] at hstream; cases hstream
-        | some rest =>
-          exact checkHStream24kV2_sound ctx hblo_pos hjlo_pos htlo_pos hWlo_pos
-            hblo hjlo htlo hbhi hjhi hthi hWlo_le hM hex halpha hr1 (by omega)
-            hbox_card hB2b hB2j hB2t hh0 hU_dim hU_mem hU_coprime
-            ws.length 0 (4 * r) 0 box.1 0 box.2.1 0 box.2.2.1 ws rest hres
-            (by simp) hs_ub (Nat.zero_le _) hh_le_b (Nat.zero_le _) hh_le_j (Nat.zero_le _) hh_le_t le_rfl
-      rw [ite_eq_right hb2i] at hbranch
-      by_cases hsubi : 0 ≤ subi
-      · rw [ite_eq_left hsubi] at hbranch
-        simp only [Bool.and_eq_true, decide_eq_true_eq, Bool.not_eq_true'] at hbranch
-        obtain ⟨⟨hsub_lt, hNr_ge⟩, hcf24⟩ := hbranch
-        have hcf := canFitN_eq_false_of_canFitN24k hcf24
-        set box := b2F subi.toNat
-        have hbox_card : box.2.2.2 = ambCount24000 box.1 box.2.1 box.2.2.1 := hb2Tab subi.toNat hsub_lt
-        have ⟨_, _, hB2t⟩ := hb2_bounds subi.toNat hsub_lt
-        have hdisj : (jetSubmodule24000 k ⊓ symPowSubmodule ctx.T ctx.P ctx.hP r) ⊓
-            jetBoxSubmodule24k k box.1 box.2.1 box.2.2.1 = ⊥ := by
-          rw [eq_bot_iff]; intro f ⟨⟨_, hfr⟩, hfb⟩; by_contra hf0
-          have hbox_f := mem_box4Submodule_iff.mp (jetBoxSubmodule24k_le_box4 _ _ _ hfb)
-          have hlt := canFitN_sound24k ctx hblo_pos hjlo_pos htlo_pos hWlo_pos
-            hblo hjlo htlo hbhi hjhi hthi hWlo_le hM (by omega) hex halpha hcf hf0 hbox_f.1 hbox_f.2.1 hbox_f.2.2
-          have hge : 4 * r * ctx.M ≤ 4 * (∑ i ∈ ctx.T, min (ctx.vP i f) r * ctx.w i) := by
-            have h1 : r * ctx.M ≤ ∑ i ∈ ctx.T, min (ctx.vP i f) r * ctx.w i := by
-              dsimp only [Subcase2bCtx.M, Subcase2bCtx.mass]; rw [Finset.mul_sum]
-              exact Finset.sum_le_sum fun i hi => by rw [min_eq_right (ctx.vP_ge_of_mem_symPow i hi r f hf0 (hfr i hi))]
-            calc 4 * r * ctx.M = 4 * (r * ctx.M) := by ring
-              _ ≤ 4 * (∑ i ∈ ctx.T, min (ctx.vP i f) r * ctx.w i) := Nat.mul_le_mul_left 4 h1
-          omega
-        have : Module.Finite k (jetSubmodule24000 k) := jetSubmodule24000_finite
-        have hgr := grassmann_inf_finrank (B₀ := jetSubmodule24000 k)
-          (W := jetSubmodule24000 k ⊓ symPowSubmodule ctx.T ctx.P ctx.hP r)
-          (B₂ := jetBoxSubmodule24k k box.1 box.2.1 box.2.2.1)
-          inf_le_left (jetBoxSubmodule24k_le_jetSubmodule24000 _ _ _)
-        rw [hdisj, finrank_bot, add_zero, jetSubmodule24000_finrank, jetBoxSubmodule24k_finrank, ← hbox_card] at hgr
-        omega
-      rw [ite_eq_right hsubi] at hbranch
-      by_cases hNr0 : (Nr == 0) = true
-      · rw [ite_eq_left hNr0] at hbranch
-        have hcf24 : canFitN24k tile.b_lo tile.j_lo tile.t_lo W_lo (capW8000 W_lo) tile.ex_num
-            (baLinWeights (mkBAGram g0B) g0B.b g0B.j g0B.t) tile.alpha_N
-            B_MAX24000 J_MAX24000 T_MAX24000 (4 * r) r = false := by simpa [Bool.not_eq_true'] using hbranch
-        have hcf := canFitN_eq_false_of_canFitN24k hcf24
-        have hbot : jetSubmodule24000 k ⊓ symPowSubmodule ctx.T ctx.P ctx.hP r = ⊥ := by
-          rw [eq_bot_iff]; intro f ⟨hfB, hfr⟩; by_contra hf0
-          have hfb : (shape4 f).b ≤ B_MAX24000 := by
-            simp only [shape4, MvPolynomial.totalDegree]
-            refine Finset.sup_le fun m hm => ?_
-            have := ((MvPolynomial.mem_restrictSupport_iff k).mp hfB hm).1
-            have hg : m.sum (fun _ e => e) = m.weight gradeWeight := by
-              simp [Finsupp.weight_apply, Finsupp.sum_fintype, gradeWeight, Fin.sum_univ_four]
-            rw [hg]; exact this
-          have hfj : (shape4 f).j ≤ J_MAX24000 := by
-            simp only [shape4, MvPolynomial.weightedTotalDegree]
-            refine Finset.sup_le fun m hm => ?_
-            have := ((MvPolynomial.mem_restrictSupport_iff k).mp hfB hm).2.1
-            have ho : Finsupp.weight (fun i : Fin 4 => i.val) m = m.weight oldWeight := by
-              simp [Finsupp.weight_apply, Finsupp.sum_fintype, oldWeight, Fin.sum_univ_four]
-            rw [ho]; exact this
-          have hft : (shape4 f).t ≤ T_MAX24000 := by
-            simp only [shape4, MvPolynomial.degreeOf_eq_sup]
-            exact Finset.sup_le fun m hm => ((MvPolynomial.mem_restrictSupport_iff k).mp hfB hm).2.2.1
-          have hlt := canFitN_sound24k ctx hblo_pos hjlo_pos htlo_pos hWlo_pos
-            hblo hjlo htlo hbhi hjhi hthi hWlo_le hM (by decide) hex halpha hcf hf0 hfb hfj hft
-          have hge : 4 * r * ctx.M ≤ 4 * (∑ i ∈ ctx.T, min (ctx.vP i f) r * ctx.w i) := by
-            have h1 : r * ctx.M ≤ ∑ i ∈ ctx.T, min (ctx.vP i f) r * ctx.w i := by
-              dsimp only [Subcase2bCtx.M, Subcase2bCtx.mass]; rw [Finset.mul_sum]
-              exact Finset.sum_le_sum fun i hi => by rw [min_eq_right (ctx.vP_ge_of_mem_symPow i hi r f hf0 (hfr i hi))]
-            calc 4 * r * ctx.M = 4 * (r * ctx.M) := by ring
-              _ ≤ 4 * (∑ i ∈ ctx.T, min (ctx.vP i f) r * ctx.w i) := Nat.mul_le_mul_left 4 h1
-          omega
-        rw [hbot, finrank_bot]; exact Nat.zero_le _
-      · rw [ite_eq_right hNr0] at hbranch
-        rw [wCapCountN24kF_eq] at hbranch
-        exact (wCapCountN24k_sound ctx (mkWSubTable_valid hwSub) (by omega) hWlo_le).trans (of_decide_eq_true hbranch)
-    have hS4_all : ∀ r ≥ 3, Module.finrank k ↥(jetSubmodule24000 k ⊓ symPowSubmodule ctx.T ctx.P ctx.hP r) ≤ S4_24000 := by
-      intro r _
-      have : Module.Finite k (jetSubmodule24000 k) := jetSubmodule24000_finite
-      rw [← jetSubmodule24000_finrank (k := k)]; exact Submodule.finrank_mono inf_le_left
-    have hsum := typeBLoop24kF_sound ctx hwSub hWlo_le hbps_sound 1500 3 S4_24000 0 (by omega) hS4_all hmain_chk.1
-    rw [zero_add] at hsum; exact hsum.trans_lt hmain_chk.2
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /-! ## Section 7: Zero-Allocation Pure-`Nat` Stream Decoder (`dn1` / `dn`) -/
 

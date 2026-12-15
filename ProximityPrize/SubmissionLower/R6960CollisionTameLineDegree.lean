@@ -76,40 +76,40 @@ theorem normalized_trace_transition
   change infinityEmbedding Z.det=G.det^2*X.det.toLaurent
   rw [←infDet,change,det_mul,det_mul,det_transpose,finDet]
   ring
-theorem normalized_line_discriminant_degree
-    (bf : Basis ι (Polynomial k) (chartOrder (k:=k) (E:=E) false))
-    (bi : Basis ι (Polynomial k) (chartOrder (k:=k) (E:=E) true))
-    (nonzero : (Algebra.traceMatrix (Polynomial k) bf).det≠0) :
-    ∃ d : ℤ,(normalizedTransition bf bi).det.degree=(d:WithBot ℤ) ∧
-      ((Algebra.traceMatrix (Polynomial k) bf).det.natDegree:ℤ)≤-2*d := by
-  let G := normalizedTransition bf bi
-  let X := Algebra.traceMatrix (Polynomial k) bf
-  let Z := Algebra.traceMatrix (Polynomial k) bi
-  obtain ⟨c,d,cn,dc⟩ := unit_monomial G.det ((Matrix.isUnit_iff_isUnit_det G).mp (normalizedTransition_unit bf bi))
-  have h := normalized_trace_transition bf bi
-  change infinityEmbedding Z.det=G.det^2*X.det.toLaurent at h
-  rw [dc] at h
-  have product : infinityEmbedding Z.det=LaurentPolynomial.C (c^2)*(T (d+d)*X.det.toLaurent) := by
-    rw [T_add,map_pow,h,pow_two]
-    ring
-  refine ⟨d,by rw [dc,degree_C_mul_T _ _ cn],?_⟩
-  let n : ℤ := X.det.natDegree
-  have alive : (X.det.toLaurent).coeff n≠0 := Finsupp.mem_support_iff.mp (by
-    rw [support_coeff_toLaurent]
-    exact Finset.mem_map.mpr ⟨_,natDegree_mem_support_of_nonzero nonzero,rfl⟩)
-  have supported : infinityEmbedding Z.det∈AddMonoidAlgebra.supported k k (Set.Iic ((0:ℕ):ℤ)) := by
-    rw [←range_shiftPolynomial 0]
-    exact ⟨Z.det,by rw [shiftPolynomial_apply,Nat.cast_zero,T_zero,one_mul]⟩
-  by_contra bad
-  have neg : ¬ n+(d+d)∈Set.Iic ((0:ℕ):ℤ) := by
-    change ¬n+(d+d)≤0
-    change ¬n≤-2*d at bad
-    omega
-  have z := AddMonoidAlgebra.mem_supported'.mp supported _ neg
-  rw [product,←single_eq_C,AddMonoidAlgebra.coeff_single_zero_mul,coeff_shift,add_sub_cancel_right] at z
-  exact mul_ne_zero (pow_ne_zero 2 cn) alive z
-#print axioms trace_matrix_on_torus
-#print axioms normalized_trace_transition
-#print axioms normalized_line_discriminant_degree
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 end
 end Lower6960.CollisionTame

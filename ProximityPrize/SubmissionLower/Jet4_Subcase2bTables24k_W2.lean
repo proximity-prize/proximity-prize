@@ -88,11 +88,11 @@ private theorem nmin_eq (a b : ℕ) : nmin a b = min a b := by
   · have := ble_false_lt h; simp [min_eq_right (le_of_lt this)]
   · have := Nat.le_of_ble_eq_true h; simp [min_eq_left this]
 
-private theorem nmax_eq (a b : ℕ) : nmax a b = max a b := by
-  unfold nmax
-  cases h : Nat.ble a b
-  · have := ble_false_lt h; simp [max_eq_left (le_of_lt this)]
-  · have := Nat.le_of_ble_eq_true h; simp [max_eq_right this]
+
+
+
+
+
 
 @[inline] private def denomNatFast (u : ℕ) : ℕ :=
   Nat.div (Nat.add (Nat.mul u (Nat.add (Nat.mul u (Nat.add (Nat.mul 2 u) 21)) 66)) 72) 72

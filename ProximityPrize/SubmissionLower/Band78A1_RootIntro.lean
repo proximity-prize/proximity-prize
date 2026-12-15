@@ -86,8 +86,8 @@ theorem cutWeightE_le (prof : Profile) (fee : Fin 3) (i : ℕ) (k : Fin 4) :
     cutWeightE prof fee i k ≤ prof.cutWeight fee i k :=
   (Nat.cast_le (α := ℚ)).mpr (weightE_le prof i fee k)
 
-theorem cutWeightE_nonneg (prof : Profile) (fee : Fin 3) (i : ℕ) (k : Fin 4) :
-    (0 : ℚ) ≤ cutWeightE prof fee i k := Nat.cast_nonneg _
+
+
 
 def lossWeightE (prof : Profile) (i : ℕ) : Mass :=
   fun k => (prof.degreeRate i : ℚ) * cutWeightE prof 0 i k +
@@ -370,68 +370,68 @@ theorem loss_count_root {prof : Profile} {u deleted} {M : Model u deleted} {Γ} 
     linarith only [cum, cuts, bill, billS, hret, hseed, hrankQ]
   exact hcard.trans hcell
 
-theorem paid_count_root {prof : Profile} {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
-    {D : PoleData M.overhead.toNat} {Crt : CRTLift D} {R : Rows prof F Crt} (iC : InitialC R)
-    (P : CutPartsE iC.ini) (t : Tier) (rc : Fin 4 → ℕ) {i1 : Fin 25} {is : List (Fin 25)} (tv : TierValidE prof t i1 is)
-    (hi : M.overhead.toNat ≤ Band.near.last)
-    {newLoss newPrefix : ℕ} (cell : RootPointwise prof t rc i1 newLoss)
-    (fee : totalFee prof newLoss ≤ newPrefix) :
-    P.books.paid.card + chargeE rc iC.ini.final ≤ newPrefix := by
-  have combined := card_union_le
-    ((P.books.lossMarks ∪ P.books.pointMarks) ∪ (iC.ini.seedMarks ∪ iC.ini.ordinateMarks))
-    (R.fixedMarks ∪ iC.ini.contentMarks)
-  have left := card_union_le (P.books.lossMarks ∪ P.books.pointMarks) (iC.ini.seedMarks ∪ iC.ini.ordinateMarks)
-  have cuts := card_union_le P.books.lossMarks P.books.pointMarks
-  have low := card_union_le iC.ini.seedMarks iC.ini.ordinateMarks
-  have fixed := card_union_le R.fixedMarks iC.ini.contentMarks
-  have loss := loss_count_root iC P t rc tv hi cell
-  have points := card_round P.books.point_bill
-  have seeds : iC.ini.seedMarks.card ≤ prof.initialSeedLimit := iC.ini.seed_count
-  have ordinates : iC.ini.ordinateMarks.card ≤ prof.initialCap 0 := iC.ini.ordinary_count
-  have content : iC.ini.contentMarks.card ≤ contentLimit := iC.ini.content_count
-  have fixedCard := R.fixed_count hi
-  unfold totalFee at fee
-  unfold CutBooks.paid at *
-  linarith only [combined, left, cuts, low, fixed, loss, points, seeds, ordinates, content, fixedCard, fee]
 
-/-- `Rows.main_prefix` with the degree-split loss cell. -/
-theorem main_prefix_root {prof : Profile} {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
-    {D : PoleData M.overhead.toNat} {Crt : CRTLift D} (R : Rows prof F Crt)
-    (t : Tier) (rc : Fin 4 → ℕ) {i1 : Fin 25} {is : List (Fin 25)} (tv : TierValidE prof t i1 is)
-    (hi : M.overhead.toNat ≤ Band.near.last) (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
-    (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
-    {newLoss newPrefix : ℕ} (cell : RootPointwise prof t rc i1 newLoss)
-    (fee : totalFee prof newLoss ≤ newPrefix) :
-    ∃ (ini : Initial R) (C : CutBooks ini) (S : Finset Surface),
-      C.paid.card + chargeE rc ini.final ≤ newPrefix ∧
-      (∀ k, massQ ini.final k ≤ prof.history 24 k) ∧
-      (∀ q ∈ S, Parent q ∧ SurfacePass Crt (word M) q) ∧
-      (∀ q ∈ S, ∃ J ∈ ini.final, q.asIdeal = J.comap K1_14_2.toJet) ∧
-      ∀ γ ∈ R.marks, γ ∈ C.paid ∨ ∃ q ∈ S, OnSurface F q γ := by
-  obtain ⟨iC⟩ := initial_split R
-  let ini := iC.ini
-  obtain ⟨P⟩ := cutPartsE ini noPole residues
-  let C := P.books
-  obtain ⟨S, geom, origin, surface⟩ := ini.terminal_surfaces_with_origins
-  refine ⟨ini, C, S, paid_count_root iC P t rc tv hi cell fee, ?_, geom, origin, ?_⟩
-  · intro k
-    exact (massQ_mono (filter_subset _ _) k).trans (ini.cap_kept (by decide) k)
-  · intro γ hγ
-    rcases ini.covers γ hγ with fixed | content | seed | ord | rank | ⟨J, mem, on⟩
-    · exact Or.inl (mem_union_right _ (mem_union_left _ fixed))
-    · exact Or.inl (mem_union_right _ (mem_union_right _ (mem_filter.mpr ⟨hγ, content⟩)))
-    · exact Or.inl (mem_union_left _ (mem_union_right _ (mem_union_left _ (mem_filter.mpr ⟨hγ, seed⟩))))
-    · exact Or.inl (mem_union_left _ (mem_union_right _ (mem_union_right _ (mem_filter.mpr ⟨hγ, ord⟩))))
-    · exact Or.inl (mem_union_left _ (mem_union_left _ (mem_union_left _
-        (mem_union_left _ (mem_filter.mpr ⟨hγ, rank⟩)))))
-    · rcases ini.retained_or_lost mem with final | ⟨i, hi', lost⟩
-      · exact Or.inr (surface γ hγ ⟨J, final, on⟩)
-      · rcases C.covers i hi' γ hγ ⟨J, lost, on⟩ with point | ⟨Q, hQ, hmark⟩
-        · have mark : γ ∈ C.pointMarks := mem_biUnion.mpr ⟨i, mem_range.mpr hi', point⟩
-          exact Or.inl (mem_union_left _ (mem_union_left _ (mem_union_right _ mark)))
-        · have mark : γ ∈ (range 25).biUnion (fun i => curveMarks R.family (C.cover i)) :=
-            mem_biUnion.mpr ⟨i, mem_range.mpr hi', mem_curveMarks (F := R.family) hγ hQ hmark⟩
-          exact Or.inl (mem_union_left _ (mem_union_left _ (mem_union_left _ (mem_union_right _ mark))))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 end

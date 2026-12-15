@@ -404,36 +404,36 @@ open scoped BigOperators
 def Span.sumLine (s : Span) (f : Line) : ℤ :=
   if s.lo < s.hi then (s.hi-s.lo)*(2*f.a+f.d*(s.lo+s.hi-1))/2 else 0
 
-private theorem twice_sum_line (a d : ℤ) (n : ℕ) :
-    2*(∑ i ∈ range n, (a+d*(i : ℤ))) =
-      (n : ℤ)*(2*a+d*((n : ℤ)-1)) := by
-  induction n with
-  | zero => simp
-  | succ n ih =>
-    rw [sum_range_succ, mul_add, ih]
-    simp only [Nat.cast_succ]
-    ring
 
-theorem Span.sumLine_eq (s : Span) (f : Line) :
-    s.sumLine f = ∑ x ∈ s.finset, f.at x := by
-  unfold sumLine
-  rw [s.sum_eq_range]
-  by_cases hs : s.lo < s.hi
-  · rw [ite_eq_left hs]
-    have h (i : ℕ) : f.at (s.lo+(i : ℤ)) = (f.a+f.d*s.lo)+f.d*(i : ℤ) := by
-      simp [Line.at]
-      ring
-    simp_rw [h]
-    have he := twice_sum_line (f.a+f.d*s.lo) f.d s.size
-    have hn : (s.size : ℤ) = s.hi-s.lo := by unfold size; omega
-    rw [hn] at he
-    rw [← Int.mul_ediv_cancel_left (∑ i ∈ range s.size, (f.a+f.d*s.lo+f.d*(i : ℤ)))
-      (by decide : (2 : ℤ) ≠ 0),he]
-    congr 1
-    ring
-  · rw [ite_eq_right hs]
-    have h : s.size = 0 := by unfold size; omega
-    simp [h]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 def ReceiptTree.sumPositive : ReceiptTree Line → Span → ℤ
   | .leaf f, s => (s.keep f).sumLine f
@@ -442,50 +442,50 @@ def ReceiptTree.sumPositive : ReceiptTree Line → Span → ℤ
       let pair := s.split cond
       yes.sumPositive pair.1 + no.sumPositive pair.2
 
-theorem ReceiptTree.sumPositive_eq (t : ReceiptTree Line) (s : Span) :
-    t.sumPositive s = ∑ x ∈ s.finset, max 0 ((t.eval x).at x) := by
-  induction t generalizing s with
-  | leaf f =>
-    rw [ReceiptTree.sumPositive,Span.sumLine_eq,split_sum s f]
-    have eq (x : ℤ) : (ReceiptTree.leaf f).eval x = f := rfl
-    simp only [eq]
-    have hpos : (∑ x ∈ (s.split f).1.finset, max 0 (f.at x)) =
-          ∑ x ∈ (s.keep f).finset, f.at x := by
-      apply sum_congr rfl
-      intro x hx
-      rw [max_eq_right (((mem_keep s f x).mp hx).2)]
-    have hneg : (∑ x ∈ (s.split f).2.finset, max 0 (f.at x)) = 0 := by
-      apply sum_eq_zero
-      intro x hx
-      rw [Span.split,mem_keep] at hx
-      simp only [Line.at,neg_mul] at hx
-      change max 0 (f.a+f.d*x) = 0
-      rw [max_eq_left (by omega)]
-    rw [hpos,hneg,add_zero]
-  | fork cond yes no ihy ihn =>
-    rw [ReceiptTree.sumPositive]
-    split
-    · rename_i h
-      have hz : s.finset = ∅ := by
-        apply Finset.eq_empty_iff_forall_notMem.mpr
-        intro x hx
-        have hx' := mem_Ico.mp hx
-        omega
-      simp [hz]
-    dsimp only
-    rw [ihy,ihn,split_sum s cond]
-    congr 1
-    · apply sum_congr rfl
-      intro x hx
-      rw [Span.split,mem_keep] at hx
-      simp [ReceiptTree.eval,hx.2]
-    · apply sum_congr rfl
-      intro x hx
-      rw [Span.split,mem_keep] at hx
-      have hh : ¬0 ≤ cond.at x := by
-        simp only [Line.at,neg_mul] at hx ⊢
-        omega
-      simp [ReceiptTree.eval,hh]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 end KoalaLinearWindow
 
@@ -553,52 +553,52 @@ open Finset KoalaLinearWindow KoalaPiecewiseTriangle
 open scoped BigOperators
 open Low48PrimaryPivot (paritySpan widthLine countTree countTree_at)
 
-private theorem sum_by_parity (m : ℤ) (f : ℤ → ℤ) :
-    (∑ a ∈ Ico (0:ℤ) (m+1), f a) =
-      (∑ u ∈ (paritySpan m 0).finset, f (2*u)) +
-        ∑ u ∈ (paritySpan m 1).finset, f (2*u+1) := by
-  let idx (r : ℤ) := (paritySpan m r).finset
-  have htwo : Ico (0:ℤ) 2 = {0,1} := by decide
-  have hsum : (∑ r ∈ Ico (0:ℤ) 2, ∑ u ∈ idx r, f (2*u+r)) =
-      (∑ u ∈ idx 0, f (2*u)) + (∑ u ∈ idx 1, f (2*u+1)) := by
-    rw [htwo]
-    simp
-  rw [← hsum, Finset.sum_sigma']
-  refine sum_bij (fun a _ => (⟨a%2,a/2⟩ : Sigma (fun _ : ℤ => ℤ))) ?_ ?_ ?_ ?_
-  · intro a ha
-    simp only [mem_sigma,mem_Ico,idx,Span.finset,paritySpan] at ha ⊢
-    omega
-  · intro a _ b _ he
-    have hmod := congrArg Sigma.fst he
-    have hdiv := congrArg (fun p : Sigma (fun _ : ℤ => ℤ) => p.snd) he
-    change a%2 = b%2 at hmod
-    change a/2 = b/2 at hdiv
-    omega
-  · rintro ⟨r,u⟩ hx
-    simp only [mem_sigma,mem_Ico,idx,Span.finset,paritySpan] at hx
-    refine ⟨2*u+r,mem_Ico.mpr (by omega),?_⟩
-    have hm : (2*u+r)%2 = r := by omega
-    have hd : (2*u+r)/2 = u := by omega
-    simp [hm,hd]
-  · intro a _
-    change f a = f (2*(a/2)+a%2)
-    congr 1
-    omega
 
-theorem totalAtIndex_eq (j : ℤ) :
-    totalAtIndex j = ∑ f ∈ Ico (0:ℤ) (j/3+1), ((j-3*f)/2+1) := by
-  rw [sum_by_parity]
-  unfold totalAtIndex
-  simp only [Span.sumLine_eq,widthLine,Line.at]
-  congr 1 <;> apply sum_congr rfl <;> intro u _ <;> omega
 
-theorem uncharged_eq (j q : ℤ) :
-    uncharged j q = ∑ f ∈ Ico (0:ℤ) (min (j/3) (1650-q)+1),
-      max 0 ((j-3*f)/2+1 -
-        max 0 (max (3*q-9900+5*j-3*f)
-          (max (q-4950+3*j-2*f) (2*q-4950+2*j-f)))) := by
-  rw [sum_by_parity]
-  simp only [uncharged,ReceiptTree.sumPositive_eq,countTree_at,add_zero]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 end Low48PrimaryPivot
 
@@ -634,9 +634,9 @@ def twoFactorBound (k : ℕ) (i : BlockIndex) (a b : ℕ) : ℕ :=
     let lower := max 0 (max (kernelLower F) (kernelLower (reduceFlag F a b)))
     (min active (oldCount F - lower)).toNat
 
-theorem twoFactorBound_eq (k : ℕ) (i : BlockIndex) (a b : ℕ) :
-    twoFactorBound k i a b = TaperNormalize.bound k i (Powers.expand ⟨a,b,0⟩) := by
-  simp only [twoFactorBound, TaperNormalize.bound, residual_eq]
+
+
+
 def denN (u : ℕ) : ℕ :=
   let q := u / 6
   let r := u % 6
@@ -745,9 +745,9 @@ def twoFactorBoundI (k : ℕ) (i : BlockIndex) (a b : ℕ) : ℕ :=
     let lower := max 0 (max (kernelLowerI F) (kernelLowerI (reduceFlag F a b)))
     (min active (oldCountI F - lower)).toNat
 
-theorem twoFactorBoundI_eq (k : ℕ) (i : BlockIndex) (a b : ℕ) :
-    twoFactorBoundI k i a b = twoFactorBound k i a b := by
-  simp only [twoFactorBoundI, twoFactorBound, oldCount_eq, kernelLower_eq]
+
+
+
 
 end Wide50EulerPrimary
 

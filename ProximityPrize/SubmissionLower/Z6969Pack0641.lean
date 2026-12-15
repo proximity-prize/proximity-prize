@@ -22,8 +22,8 @@ set_option autoImplicit true
 namespace Research6969.FastHeight
 open JointRouted (seedWeight ordWeight)
 
-def side (d u:ℕ):ℕ:=FastCell.ceilRatio (2*262144*d*u) 179643+4
-def ordinate (d r:ℕ):ℕ:=FastCell.ceilRatio (2*262144*d*r*(179643-d)+(262144-d)*179643) (179643*(179643-d))+4
+def side (d u:ℕ):ℕ:=FastCell.ceilRatio (2*262144*d*u) 179623+4
+def ordinate (d r:ℕ):ℕ:=FastCell.ceilRatio (2*262144*d*r*(179623-d)+(262144-d)*179623) (179623*(179623-d))+4
 
 theorem side_eq (d u:ℕ):seedWeight d u=side d u:=by
   unfold seedWeight side MarkedAdaptive.price
@@ -32,12 +32,12 @@ theorem side_eq (d u:ℕ):seedWeight d u=side d u:=by
   push_cast
   ring
 
-theorem ordinate_eq (d r:ℕ) (gap:d<179643):ordWeight d r=ordinate d r:=by
+theorem ordinate_eq (d r:ℕ) (gap:d<179623):ordWeight d r=ordinate d r:=by
   unfold ordWeight ordinate MarkedAdaptive.price
   rw [show Fintype.card K1.I=262144 from Fintype.card_fin (2^18),FastCell.ratio]
   congr 2
-  have pos:0<179643-d:=by omega
-  have nz:((179643-d:ℕ):ℚ)≠0:=by exact_mod_cast pos.ne'
+  have pos:0<179623-d:=by omega
+  have nz:((179623-d:ℕ):ℚ)≠0:=by exact_mod_cast pos.ne'
   push_cast
   field_simp [nz]
   <;> ring
@@ -117,7 +117,7 @@ theorem native_prime {G:Pade.Row SeedField} (N:Native G) (gp:G.primitive):Prime 
 theorem Row.proves {first last} (b:Row first last) {m:Book} {GCap:ℕ} (ok:b.check m GCap)
     {u del} {M:Model u del} {Γ} (F:Family M Γ) {D:PoleData M.overhead.toNat} (Crt:CRTLift D)
     (P:Prefix6969Early.Packet F Crt m.fee m.ordinateCredit m.seedCredit GCap m.seedMass)
-    (start:2490≤first) (stop:last≤2753) (lo:first≤M.overhead.toNat) (hi:M.overhead.toNat≤last)
+    (start:2490≤first) (stop:last≤2799) (lo:first≤M.overhead.toNat) (hi:M.overhead.toNat≤last)
     (pr:ProjectedProduct P.parents P.projected) (e:b.lowerGrade≤P.projected.natDegree) (E:P.projected.natDegree≤b.upperGrade)
     {G:Pade.Row SeedField} (N:Native G) (gp:G.primitive) (a:G.graphDegree=b.graph)
     (ctrl:Pade.Controls (G.map (algebraMap SeedField Pade.Native.Sep)) (Pade.Native.sheets P.parents) b.content)
@@ -133,7 +133,7 @@ theorem Row.proves {first last} (b:Row first last) {m:Book} {GCap:ℕ} (ok:b.che
   obtain ⟨S⟩:=OffFirst.parts F P.parents N.poly (Or.inl pr) (Or.inl seen.1) off (OrdinaryGeometry.remaining_marks P)
   let d:=131071+last
   let c:=b.cap m
-  have safe:M.overhead.toNat≤2753:=hi.trans stop
+  have safe:M.overhead.toNat≤2799:=hi.trans stop
   have age:0<M.overhead.toNat:=by omega
   have gcop:∀q∈NearBook.owning N.poly P.parents,Parent q:=fun q h=>P.geo q (mem_filter.mp h).1
   have passes:=fun q (h:q∈NearBook.owning N.poly P.parents)=>P.terminal q (mem_filter.mp h).1
@@ -149,7 +149,7 @@ theorem Row.proves {first last} (b:Row first last) {m:Book} {GCap:ℕ} (ok:b.che
   rw [a] at offBound
   have endD:131071+M.overhead≤(d:ℤ):=by dsimp [d];omega
   have dp:0<d:=by dsimp [d];omega
-  have gap:d<179643:=by dsimp [d];omega
+  have gap:d<179623:=by dsimp [d];omega
   have tame:d<p:=by change 131071+last<2130706433;omega
   have within:S.onLabels⊆Γ:=S.onSub.trans sdiff_subset
   have laws:=OrdinaryGeometry.laws P N S gp
@@ -252,7 +252,7 @@ structure Case where
   hits:ℕ
   weight:ℕ
   seed:ℕ
-abbrev A:ℕ:=179643
+abbrev A:ℕ:=179623
 abbrev side:ℕ:=265410
 abbrev box : Fin 2→ℕ:=fun _=>side
 abbrev Case.shape (b:Case):=b.bank.shape
@@ -390,7 +390,7 @@ def entry (e a off lower wt:ℕ):Case:=
   e,a,e-off,wt,lower⟩
 
 theorem prohibit_on {firstHeight lastHeight e a off lower wt:ℕ} {ends:List ℕ}
-    (checked:PhysicalWindow.Cover (Positive (entry e a off lower wt)) lastHeight firstHeight ends) (start:2490≤firstHeight) (finish:lastHeight≤2753)
+    (checked:PhysicalWindow.Cover (Positive (entry e a off lower wt)) lastHeight firstHeight ends) (start:2490≤firstHeight) (finish:lastHeight≤2799)
     (ep:0<e) (many:2*a-1<e-off) {h} {D:PoleData h} (Crt:CRTLift D) (word:I→L)
     (lo:firstHeight≤h) (hi:h≤lastHeight) (S:Finset Surface) (has:S.Nonempty) (geo:∀q∈S,Parent q)
     (pass:∀q∈S,TerminalBanks.Pass Crt word A Research6969.SpreadCatalogue.shape q)
@@ -426,14 +426,14 @@ theorem prohibit_on {firstHeight lastHeight e a off lower wt:ℕ} {ends:List ℕ
     by change 4184<K1.p;decide⟩
   obtain ⟨l,r,first,lh,hr,rhi,pos⟩:=PhysicalWindow.covered_from checked lo hi
   have wide : b.shape.B*(131071-l)≤b.N := by
-    change 4184*(131071-l)≤3000*179643
+    change 4184*(131071-l)≤3000*179623
     exact (Nat.mul_le_mul_left 4184 (Nat.sub_le_sub_left (start.trans first) _)).trans (by decide)
   have narrow:b.shape.J<131071-r:=by change 900<131071-r;omega
   have fits:TerminalBanks.inside b.shape Research6969.SpreadCatalogue.shape:=by
     change 0<3000 ∧ 4184≤4184 ∧ 900≤900 ∧ 530820≤530820
     decide
-  refine PowerExclusion.excluded b (by omega) lh hr (by omega) narrow wide (by change 3000*179643<K1.p;decide)
-    (by change 0<3000*179643;decide) rank (by change 265410+265410≤530820;decide)
+  refine PowerExclusion.excluded b (by omega) lh hr (by omega) narrow wide (by change 3000*179623<K1.p;decide)
+    (by change 0<3000*179623;decide) rank (by change 265410+265410≤530820;decide)
     ep pos Crt word fits geo pass whole degree gp grade native physical weight seed pts velocity n many ?_
   intro y hy
   obtain ⟨z,hz,rfl⟩:=mem_image.mp hy
@@ -451,18 +451,18 @@ theorem prohibit_on {firstHeight lastHeight e a off lower wt:ℕ} {ends:List ℕ
   simp only [Pade.Row.err,Pade.Row.map,map_sub,map_mul,map_zero] at law
   rwa [lifted,lifted] at law
 
-theorem prohibit {e a off lower wt:ℕ} {ends:List ℕ}
-    (checked:PhysicalWindow.Cover (Positive (entry e a off lower wt)) 2587 2490 ends)
-    (ep:0<e) (many:2*a-1<e-off) {h} {D:PoleData h} (Crt:CRTLift D) (word:I→L)
-    (lo:2490≤h) (hi:h≤2587) (S:Finset Surface) (has:S.Nonempty) (geo:∀q∈S,Parent q)
-    (pass:∀q∈S,TerminalBanks.Pass Crt word A Research6969.SpreadCatalogue.shape q)
-    {f:Equation} (whole:ProjectedProduct S f) (degree:e≤f.natDegree)
-    {G:Pade.Row SeedField} (native:PadeNativeQuotient.Native G) (gp:G.primitive) (grade:G.graphDegree=a)
-    (physical:HelperPhysicalModel.Model Crt native.poly)
-    (weight:wt≤RawPhysicalDegree.weight (131071-h) (131071-h-1) physical.raw)
-    (seed:lower≤K1_14_2_2_2_1.seedDegree native.poly)
-    (control:Pade.Controls (G.map (algebraMap SeedField Pade.Native.Sep)) (Pade.Native.sheets S) (off+a)) : False :=
-  prohibit_on checked (by decide) (by decide) ep many Crt word lo hi S has geo pass whole degree native gp grade physical weight seed control
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 end
@@ -506,7 +506,7 @@ structure Context (first last:ℕ) (m:Book) (g:ℕ) where
   content:ℕ
   control:Pade.Controls (graph.map (algebraMap SeedField Pade.Native.Sep)) (Pade.Native.sheets packet.parents) content
   starts:2490≤first
-  stops:last≤2753
+  stops:last≤2799
   lowHeight:first≤model.overhead.toNat
   highHeight:model.overhead.toNat≤last
   nodes:∀i:I,(poleProduct poles).eval (algebraMap K L (K1.node i))≠0
@@ -629,50 +629,50 @@ open Research6966.HelperWindowMoments (Block packedBlock Checked grouped_from_bl
 set_option maxRecDepth 12000
 set_option maxHeartbeats 0
 
-theorem moment1001_220 : P1_7_1.groupedPoleMoment 1001 220 ≤ 28064233768 :=
-  _root_.ZPoleFast.certified_of_fast 1001 220 28064233768 (by decide) (by decide +kernel)
 
-theorem moment1669_378 : P1_7_1.groupedPoleMoment 1669 378 ≤ 221264762670 :=
-  _root_.ZPoleFast.certified_of_fast 1669 378 221264762670 (by decide) (by decide +kernel)
 
-theorem moment2020_432 : P1_7_1.groupedPoleMoment 2020 432 ≤ 453693330393 :=
-  _root_.ZPoleFast.certified_of_fast 2020 432 453693330393 (by decide) (by decide +kernel)
 
-theorem moment3621_793 : P1_7_1.groupedPoleMoment 3621 793 ≤ 4763286079225 :=
-  _root_.ZPoleFast.certified_of_fast 3621 793 4763286079225 (by decide) (by decide +kernel)
+
+
+
+
+
+
+
+
 
 end Research6969.PackedRanks.OrdRanks0To3
 
 namespace Research6969.PackedRanks.OrdRanks0To3
 open Research6969.OrdAuxBanks
-theorem rank0 (u:ℕ) : P3_7_1.BankOK (bank0 u) := by
-  have hn:=P1_7_1_2.six_nodeRows (bank0 u).shape (by change 2*220≤720;decide) (by change 720+220≤1001+1;decide)
-  have plain:262144*P1_7_1_2.sixPerNode (720-2*220) 220=6*11385734430720:=by decide
-  change 6*P1_7_1.nodeRows (bank0 u).shape=_ at hn
-  change 6*P1_7_1.nodeRows (bank0 u).shape=262144*P1_7_1_2.sixPerNode (720-2*220) 220 at hn
-  rw [plain] at hn
-  exact ⟨by change P1_7_1.nodeRows (bank0 u).shape=11385734430720; omega, moment1001_220,by change 1001<K1.p;decide⟩
-theorem rank1 (u:ℕ) : P3_7_1.BankOK (bank1 u) := by
-  have hn:=P1_7_1_2.six_nodeRows (bank1 u).shape (by change 2*378≤1200;decide) (by change 1200+378≤1669+1;decide)
-  have plain:262144*P1_7_1_2.sixPerNode (1200-2*378) 378=6*53798525730816:=by decide
-  change 6*P1_7_1.nodeRows (bank1 u).shape=_ at hn
-  change 6*P1_7_1.nodeRows (bank1 u).shape=262144*P1_7_1_2.sixPerNode (1200-2*378) 378 at hn
-  rw [plain] at hn
-  exact ⟨by change P1_7_1.nodeRows (bank1 u).shape=53798525730816; omega, moment1669_378,by change 1669<K1.p;decide⟩
-theorem rank2 (u:ℕ) : P3_7_1.BankOK (bank2 u) := by
-  have hn:=P1_7_1_2.six_nodeRows (bank2 u).shape (by change 2*432≤1450;decide) (by change 1450+432≤2020+1;decide)
-  have plain:262144*P1_7_1_2.sixPerNode (1450-2*432) 432=6*90926432911360:=by decide
-  change 6*P1_7_1.nodeRows (bank2 u).shape=_ at hn
-  change 6*P1_7_1.nodeRows (bank2 u).shape=262144*P1_7_1_2.sixPerNode (1450-2*432) 432 at hn
-  rw [plain] at hn
-  exact ⟨by change P1_7_1.nodeRows (bank2 u).shape=90926432911360; omega, moment2020_432,by change 2020<K1.p;decide⟩
-theorem rank3 (u:ℕ) : P3_7_1.BankOK (bank3 u) := by
-  have hn:=P1_7_1_2.six_nodeRows (bank3 u).shape (by change 2*793≤2600;decide) (by change 2600+793≤3621+1;decide)
-  have plain:262144*P1_7_1_2.sixPerNode (2600-2*793) 793=6*532875289296896:=by decide
-  change 6*P1_7_1.nodeRows (bank3 u).shape=_ at hn
-  change 6*P1_7_1.nodeRows (bank3 u).shape=262144*P1_7_1_2.sixPerNode (2600-2*793) 793 at hn
-  rw [plain] at hn
-  exact ⟨by change P1_7_1.nodeRows (bank3 u).shape=532875289296896; omega, moment3621_793,by change 3621<K1.p;decide⟩
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 end Research6969.PackedRanks.OrdRanks0To3
 end Z6969Source0876
 
@@ -684,29 +684,29 @@ open Research6966.HelperWindowMoments (Block packedBlock Checked grouped_from_bl
 set_option maxRecDepth 12000
 set_option maxHeartbeats 0
 
-theorem moment3621_819 : P1_7_1.groupedPoleMoment 3621 819 ≤ 4884209183309 :=
-  _root_.ZPoleFast.certified_of_fast 3621 819 4884209183309 (by decide) (by decide +kernel)
 
-theorem moment3901_834 : P1_7_1.groupedPoleMoment 3901 834 ≤ 6296101689637 :=
-  _root_.ZPoleFast.certified_of_fast 3901 834 6296101689637 (by decide) (by decide +kernel)
+
+
+
+
 
 end Research6969.PackedRanks.OrdRanks4To5
 
 namespace Research6969.PackedRanks.OrdRanks4To5
 open Research6969.OrdAuxBanks
-theorem rank4 (u:ℕ) : P3_7_1.BankOK (bank4 u) := by
-  have hn:=P1_7_1_2.six_nodeRows (bank4 u).shape (by change 2*819≤2600;decide) (by change 2600+819≤3621+1;decide)
-  have plain:262144*P1_7_1_2.sixPerNode (2600-2*819) 819=6*546063062138880:=by decide
-  change 6*P1_7_1.nodeRows (bank4 u).shape=_ at hn
-  change 6*P1_7_1.nodeRows (bank4 u).shape=262144*P1_7_1_2.sixPerNode (2600-2*819) 819 at hn
-  rw [plain] at hn
-  exact ⟨by change P1_7_1.nodeRows (bank4 u).shape=546063062138880; omega, moment3621_819,by change 3621<K1.p;decide⟩
-theorem rank5 (u:ℕ) : P3_7_1.BankOK (bank5 u) := by
-  have hn:=P1_7_1_2.six_nodeRows (bank5 u).shape (by change 2*834≤2800;decide) (by change 2800+834≤3901+1;decide)
-  have plain:262144*P1_7_1_2.sixPerNode (2800-2*834) 834=6*653560508579840:=by decide
-  change 6*P1_7_1.nodeRows (bank5 u).shape=_ at hn
-  change 6*P1_7_1.nodeRows (bank5 u).shape=262144*P1_7_1_2.sixPerNode (2800-2*834) 834 at hn
-  rw [plain] at hn
-  exact ⟨by change P1_7_1.nodeRows (bank5 u).shape=653560508579840; omega, moment3901_834,by change 3901<K1.p;decide⟩
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 end Research6969.PackedRanks.OrdRanks4To5
 end Z6969Source0877

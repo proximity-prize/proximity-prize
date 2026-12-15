@@ -805,27 +805,27 @@ theorem symbolic_power_subset_power {n : ℕ} {k : Type*} [Field k] [PerfectFiel
 theorem k1_p_prime : Nat.Prime K1.p :=
   (CharP.char_is_prime_or_zero K1.K K1.p).resolve_right (by decide)
 
-/-- Specialized Hochster–Huneke for `GeoJets5Alg = MvPolynomial (Fin 5) K1_13_6.GeoField`
-in characteristic `K1.p`. -/
-theorem symbolic_power_subset_power_5D_alg
-    {P : Ideal GeoJets5Alg} (hP : P.IsPrime) (h r : ℕ)
-    (hh : 1 ≤ h) (hht : P.height ≤ h) :
-    {f : GeoJets5Alg |
-      ∀ α : Fin 5 →₀ ℕ, α.sum (fun _ c => c) < h * r → hasseDeriv α f ∈ P} ⊆
-      ((P ^ r : Ideal GeoJets5Alg) : Set GeoJets5Alg) := by
-  have _ : Fact (Nat.Prime K1.p) := ⟨k1_p_prime⟩
-  exact symbolic_power_subset_power K1.p hP h r hh hht
 
-/-- Specialized local Hochster–Huneke for `GeoJets5 = MvPolynomial (Fin 5) K1_13_6.GenericField`
-in characteristic `K1.p`. -/
-theorem symbolic_power_subset_power_5D_local
-    {P : Ideal GeoJets5} (hP : P.IsPrime) (h r : ℕ)
-    (hh : 1 ≤ h) (hht : P.height ≤ h) {f : GeoJets5}
-    (hf : algebraMap GeoJets5 (Localization.AtPrime P) f ∈
-      IsLocalRing.maximalIdeal (Localization.AtPrime P) ^ (h * r)) :
-    f ∈ P ^ r := by
-  have _ : Fact (Nat.Prime K1.p) := ⟨k1_p_prime⟩
-  exact symbolic_power_subset_power_local K1.p hh hht hf
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 end
 

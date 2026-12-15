@@ -240,14 +240,14 @@ theorem largest_checked : Checked largestBank 103 1 1 := by
     (by decide) (by decide) (by unfold WidthGuard; decide +kernel)
     (by decide) (by decide) largest_checked_2359_0 largest_checked_2359_1 largest_checked_2360_0 largest_checked_2360_1 (by decide +kernel) (by decide +kernel)
 
-/-- The last stage of the high-jet rectangle, with no numerical premises. -/
-theorem largest_avoids {h : ℕ} {D : K1_14_1.PoleData h} (Crt : K1_14_1.CRTLift D)
-    (word : K1.I → K1_14.L) (lo : 2359≤h) (hi : h≤33579) {G : K1_14.Jet}
-    (irr : Irreducible G) (seeded : K1_14_2.UsesSeed G)
-    (slope : 1≤G.natDegree) (seed : 1≤K1_14_2_2_2_1.seedDegree G)
-    (excess : G.natDegree+1≤K1_14_2_2_2_1.jetDegree G) :
-    ∃ Q ∈ K1_14_1.evaluated Crt word largestBank.shape (buffered largestBank h 103), ¬ G∣Q :=
-  largest_checked.avoids Crt word lo hi irr seeded slope seed excess
+
+
+
+
+
+
+
+
 
 end Lower6960.RescueSource
 
@@ -1804,33 +1804,33 @@ theorem Run.joint_bill {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
   (le_add_of_nonneg_right (P1_7_4.final_credit_nonneg 18 (beforeCuts rank cut) R.final)).trans
     (R.joint_bill_with_final rank cut)
 
-theorem inventory {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
-    {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2359≤M.overhead.toNat) (hi : M.overhead.toNat≤33579)
-    (noPole : ∀ j i,(D.block j).eval (nodeL i)≠0)
-    (residues : ∀ γ∈Γ,MarkResidues D (M.label γ) (F.scalar γ))
-    {G : Jet} (common : PrefixRows.Common
-      (K1_14_1.evaluated Crt (word M) HelperSource.helperBank.shape (HelperSource.helperCutoff M.overhead.toNat)) G) :
-    ∃ (R : Run F Crt G) (C : CutBooks R) (S : Finset Surface),
-      (∀ q∈S,Parent q ∧ SurfacePass Crt (word M) q) ∧
-      ∀ γ∈Γ,jetAt G (M.label γ) (F.scalar γ)=0 →
-        γ∈R.initial.seedMarks ∨ γ∈R.initial.ordinateMarks ∨
-        (∃ J∈R.initial.rankExit,OnMark F J γ) ∨ γ∈C.pointMarks ∨
-        (∃ i<17,∃ Q∈(C.cover i).curves,OnMark F Q γ) ∨ ∃ q∈S,OnSurface F q γ := by
-  obtain ⟨R⟩ := prepare F Crt lo hi noPole residues common
-  obtain ⟨C⟩ := R.cutBooks noPole residues
-  obtain ⟨S,geom,pass⟩ := R.terminal_surfaces
-  refine ⟨R,C,S,geom,?_⟩
-  intro γ hγ zero
-  rcases R.initial.covers γ hγ zero with seed | ordinate | rank | ⟨J,mem,on⟩
-  · exact Or.inl (mem_filter.mpr ⟨hγ,seed⟩)
-  · exact Or.inr (Or.inl (mem_filter.mpr ⟨hγ,ordinate⟩))
-  · exact Or.inr (Or.inr (Or.inl rank))
-  · rcases R.retained_or_lost mem with final | ⟨i,hi,lost⟩
-    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (pass γ hγ ⟨J,final,on⟩)))))
-    · rcases C.covers i hi γ hγ ⟨J,lost,on⟩ with point | curve
-      · exact Or.inr (Or.inr (Or.inr (Or.inl (mem_biUnion.mpr ⟨i,mem_range.mpr hi,point⟩))))
-      · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨i,hi,curve⟩))))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 end Lower6960.RescueGeometry
 
 end

@@ -48,17 +48,17 @@ def fourSurface (p q : Shape) :=
 
 def chamberHull (x : Shape) : Shape := ⟨max x.b x.j,x.j,min x.t (x.j/3)⟩
 
-theorem hull_includes {Q : Row 4} {x : Shape} (hb : InBox (shape Q) x) :
-    InBox (shape Q) (chamberHull x) := by
-  have h := (K1_13_7_1.shape_chamber Q).2
-  change 3*(shape Q).t ≤ (shape Q).j at h
-  exact ⟨hb.1.trans (le_max_left _ _),hb.2.1, le_min hb.2.2 (by have := hb.2.1; omega)⟩
 
-theorem hull_valid (x : Shape) : Low48BentLattice.Chamber (chamberHull x,0) := by
-  refine ⟨le_max_right _ _,?_,Nat.zero_le _⟩
-  change 3*min x.t (x.j/3) ≤ x.j
-  have := min_le_right x.t (x.j/3)
-  omega
+
+
+
+
+
+
+
+
+
+
 
 def contractedPrice (x h : Shape) (l active : ℕ) : ℕ :=
   let q := chamberHull (residualBox h l)
