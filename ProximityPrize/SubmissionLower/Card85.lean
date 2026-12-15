@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.Fee86
 import ProximityPrize.SubmissionLower.Average85
 -- Layer6971PoleAmbient
 set_option autoImplicit false
@@ -572,7 +573,7 @@ theorem saved (a : Shape) (T q C : ℕ) (hJ : a.j = 2300) (hC : a.b ≤ C) (hq :
 
 open Koala6985.Mean
 def tailRebate (a:Shape) (T q z:ℕ) :=
-  if a.j ≤ q ∧ z=0 then floorSaving (min a.j (T-q)) q a.j else 0
+  if z=0 then floorSaving (min a.j (T-q)) q a.j else 0
 
 private theorem tail_sum (a:Shape) (T q z:ℕ) (hT:a.j ≤ 2*a.t) :
     tailRebate a T q z ≤ ∑ ix : Stored a T q (gate a T q z) z, discount ix:=by
@@ -580,7 +581,7 @@ private theorem tail_sum (a:Shape) (T q z:ℕ) (hT:a.j ≤ 2*a.t) :
   unfold tailRebate
   split
   · rename_i h
-    obtain ⟨hq,rfl⟩:=h
+    subst z
     rw [show gate a T q 0=0 by simp [gate]]
     unfold Stored
     rw [Fintype.sum_sum_type]
@@ -594,13 +595,13 @@ private theorem tail_sum (a:Shape) (T q z:ℕ) (hT:a.j ≤ 2*a.t) :
         ∑ s ∈ range (v-2*x.1.val-x.2.val),excess v q a.j x.1.val x.2.val s:=by
       simp only [discount,and_self,ite_true]
       rw [Fin.sum_univ_eq_sum_range
-        (fun s => q + min a.j (T-q) + x.1.val - (2*a.j+s))]
+        (fun s => Koala6986.Promote.gain (min a.j (T-q)) q a.j s)]
       rw [show T-(q+weight (exponent a q x)-0+Koala6984.Shift.count a T q) =
           v-2*x.1.val-x.2.val from by
           simp [weight,exponent,Koala6984.Shift.count,v]; omega]
       rfl
     simp_rw [r]
-    refine (saving v q a.j n (by unfold v n;omega)).trans ?_
+    refine (saving v q a.j n (by unfold v n;omega) (min_le_left ..)).trans ?_
     unfold Slot
     rw [Fintype.sum_sigma]
     unfold n
@@ -609,6 +610,8 @@ private theorem tail_sum (a:Shape) (T q z:ℕ) (hT:a.j ≤ 2*a.t) :
       unfold Koala6985.Mean.slice
       rw [Fin.sum_univ_eq_sum_range
         (fun j => ∑ s ∈ range (v-2*m.val-j),excess v q a.j m.val j s)]
+      refine le_trans (sum_le_sum (g:=fun j => ∑ s ∈ range (v-2*m.val-j),
+        excess v q a.j m.val j s) (fun j _ => sum_le_sum_of_subset (range_mono (by omega)))) ?_
       apply sum_le_sum_of_subset
       apply range_mono
       unfold v
@@ -634,11 +637,16 @@ private theorem cap_row (a:Shape) (T q C z:ℕ) (hT:a.j ≤ 2*a.t) (hC:a.b ≤ C
     have h := x.1.1.isLt
     simp only [Nat.lt_succ_iff,le_min_iff] at h
     simp only [discount]
-    split <;> omega
+    split
+    · have hv:=min_le_left a.j (T-q)
+      unfold Koala6986.Promote.gain Koala6986.Promote.credit
+      generalize min a.j (T-q) = v at hv ⊢
+      omega
+    · omega
 
 def debitRow (a : Shape) (T C z q : ℕ) :=
   charge a T q (gate a T q z)*(C+1+(a.b-q)) - base a q z * (a.b-q) -
-    Koala6984.Shift.count a T q * rebate a q - tailRebate a T q z
+    Koala6984.Shift.count a T q * rebate a q - tailRebate a T q z + Koala6986.Promote.fee a T q z
 def cost (a : Shape) (u C z : ℕ) := sumN (debitRow a (a.b+a.j-u) C z) (a.b+1)
 theorem debit (a : Shape) (u C z : ℕ) (hu : u+a.j≤a.b) (hJ : a.j = 2300) (hC : a.b ≤ C) (hT : a.j ≤ 2*a.t) :
     Koala6971.PoleRanks.testDebit a u C z
@@ -654,6 +662,7 @@ theorem debit (a : Shape) (u C z : ℕ) (hu : u+a.j≤a.b) (hJ : a.j = 2300) (hC
     mul_add (Fintype.card (Free a q.val z)) (C+1),
     ← saved a _ q.val C hJ hC (Nat.le_of_lt_succ q.isLt)]
   have h := cap_row a (a.b+a.j-u) q.val C z hT hC (Nat.le_of_lt_succ q.isLt)
+  have hmore := Koala6986.Promote.charge a (a.b+a.j-u) q.val z
   omega
 end Koala6971.LayerCard
 end

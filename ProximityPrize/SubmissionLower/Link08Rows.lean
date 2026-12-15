@@ -1,7 +1,7 @@
 import ProximityPrize.SubmissionLower.MidGlue
 
 /-!
-Nine seed intervals for the first exceptional divisor at heights 2520 through 2886.
+Nine seed intervals for the first exceptional divisor at heights 2540 through 2911.
 There are two quadratic intervals, three cubic intervals and one for each
 degree from four through seven. Each pair of avoiding banks charges the loss
 at the lower seed endpoint. The first bank has reserve zero. The order of
@@ -116,14 +116,14 @@ theorem t23:Avoid 4 23 (withSeeds r1400 35000) 11:=by
   intro h lo hi
   norm_num [withSeeds,r1400,WidthGuard,cutoffCount,debit,triangle,fullVolume] <;> omega
 
-theorem q20:Avoid 5 20 (withSeeds r600 10039) 0:=by
-  refine avoid_of_loss 330107825463620 (withSeeds_ok ok600 _) (by decide)
+theorem q20:Avoid 5 19 (withSeeds r600 10039) 0:=by
+  refine avoid_of_loss 333072768900326 (withSeeds_ok ok600 _) (by decide)
     (by decide +kernel) ?_
   intro h lo hi
   norm_num [withSeeds,r600,WidthGuard,cutoffCount,debit,triangle,fullVolume] <;> omega
 
-theorem t20:Avoid 5 20 (withSeeds r800 24800) 10:=by
-  refine avoid_of_loss 5187736692066936 (withSeeds_ok ok800 _) (by decide)
+theorem t20:Avoid 5 19 (withSeeds r800 24800) 10:=by
+  refine avoid_of_loss 5212491311829186 (withSeeds_ok ok800 _) (by decide)
     (by decide +kernel) ?_
   intro h lo hi
   norm_num [withSeeds,r800,WidthGuard,cutoffCount,debit,triangle,fullVolume] <;> omega

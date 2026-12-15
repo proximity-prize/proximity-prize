@@ -29,7 +29,7 @@ open Koala6978.Band78.CaseI2Core (fitsAnyBookS2)
 open Koala6978.Band78A1.WideData (terminalShape)
 open Koala6978.Band78A1.WideShrink (Profile Rows)
 open Koala6978.Band78A1.WideProfiles
-open Koala6978.Band78A1.RescueSpecs (booksS2 packet_split_s2 count_of_fitsAnyBookS2)
+open Koala6978.Band78A1.RescueSpecs (booksS2 packet_split_s2)
 open Koala6978.Band78A1.RescueTables (ProfId profParams)
 open _root_.Band78A1
 open scoped Classical
@@ -748,7 +748,7 @@ theorem profValid : ∀ pid : ProfId, (profOf pid).Valid
   | .pk2_8_8_8_0 => WideProfiles.pk2_8_8_8_0_valid
 theorem split_cert (pid : ProfId) {u del} {M : Model u del} {Γ : Finset K}
     {F : Family M Γ} {D : PoleData M.overhead.toNat} {Crt : CRTLift D}
-    (R : Rows (profOf pid) F Crt) (hi : M.overhead.toNat ≤ 2519)
+    (R : Rows (profOf pid) F Crt) (hi : M.overhead.toNat ≤ 2539)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {feeP eP vP : ℕ}
@@ -1113,20 +1113,5 @@ theorem split_cert (pid : ProfId) {u del} {M : Model u del} {Γ : Finset K}
   · exact packet_split_s2 R hi noPole residues Early80.pk2_5_4_0_0_v.cert Early80.pk2_5_4_0_0_v.total P
   · exact packet_split_s2 R hi noPole residues Early80.pk2_5_5_0_0_v.cert Early80.pk2_5_5_0_0_v.total P
   · exact packet_split_s2 R hi noPole residues Early80.pk2_8_8_8_0_v.cert Early80.pk2_8_8_8_0_v.total P
-theorem count_of_fitsAnyBookS2_pid (pid : ProfId) {u del} {M : Model u del} {Γ : Finset K}
-    {F : Family M Γ} {D : PoleData M.overhead.toNat} {Crt : CRTLift D}
-    (R : Rows (profOf pid) F Crt) (lo : 2419 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2519)
-    (noPoleBlock : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
-    (noPoleProd : ∀ i : I, (poleProduct D).eval (algebraMap K L (K1.node i)) ≠ 0)
-    (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
-    {feeP eP vP : ℕ}
-    (P : NormalPiece F Crt terminalShape
-      (Γ.filter (fun γ => ∃ k : Fin 5,
-        jetAt (R.slot k).out.exception (M.label γ) (F.scalar γ) = 0)) feeP eP vP)
-    (hfit : let (pc, dc, wc, oC, sC) := profParams pid
-      fitsAnyBookS2 booksS2 pc dc wc oC sC feeP eP vP = true) :
-    Γ.card ≤ 274785257000000000 :=
-  count_of_fitsAnyBookS2 F Crt lo hi noPoleProd residues (split_cert pid R hi noPoleBlock residues P) hfit
-
 end
 end Koala6978.Band78A1.ProfBridge

@@ -30,12 +30,12 @@ theorem flow_degree (h:F.totalDegree ≤ b): (partialFlow F).totalDegree ≤ b:=
   exact (Koala6978.Jet4.Subcase2bAncAux.partialFlow_xdeg_props h
     (le_refl (K1_13.indexDegree F)) h').1
 
-private theorem scalar_ne {n:ℕ} (hn:0 < n) (h:n ≤ 338): (n:Geom) ≠ 0:=by
+private theorem scalar_ne {n:ℕ} (hn:0 < n) (h:n ≤ 342): (n:Geom) ≠ 0:=by
   intro e
-  exact (not_le_of_gt (h.trans_lt (by decide:338 < K1.p)))
+  exact (not_le_of_gt (h.trans_lt (by decide:342 < K1.p)))
     (Nat.le_of_dvd hn ((CharP.cast_eq_zero_iff Geom K1.p n).mp e))
 
-theorem missing_var {i:Fin 4} (h:F.totalDegree ≤ 338) (hz:pderiv i F = 0) :
+theorem missing_var {i:Fin 4} (h:F.totalDegree ≤ 342) (hz:pderiv i F = 0) :
     F.degreeOf i = 0:=by
   by_contra ne
   have n:=scalar_ne (Nat.pos_of_ne_zero ne) ((F.degreeOf_le_totalDegree i).trans h)
@@ -78,7 +78,7 @@ theorem flow_pull (i:Fin 3) (h:F.degreeOf i.succ = 0)
   rw [commute_flow i h,map_mul] at hm
   exact (P.unit_mul_mem_iff_mem (hu.map nativeRow)).mp hm
 
-theorem flow_zero (i:Fin 3) (h:F.totalDegree ≤ 338)
+theorem flow_zero (i:Fin 3) (h:F.totalDegree ≤ 342)
     (hn:F.degreeOf i.succ = 0) (hz:F.degreeOf i.castSucc = 0) :
     (partialFlow F).degreeOf i.succ = 0:=by
   apply missing_var (flow_degree h)
@@ -88,7 +88,7 @@ def allMarks (P:Ideal NativeJets) (x:NativeJets):Prop:=
   ∀ S:Polynomial Geom,P ≤ nativeMark S → x ∈ nativeMark S
 
 theorem chart_or_section (hp:P.IsPrime) (hf:nativeRow F ∈ P) (hn:F ≠ 0)
-    (hd:F.totalDegree ≤ b) (cap:b ≤ 338) :
+    (hd:F.totalDegree ≤ b) (cap:b ≤ 342) :
     (∃ x:NativeJets,(shape4 x).b ≤ b ∧ x ∉ P ∧ allMarks P x) ∨
     ∃ x:NativeJets,(shape4 x).b ≤ b ∧ x ∈ P ∧ pderiv 3 x ∉ P:=by
   let E (n:ℕ):= ∃ L:Row 4,nativeRow L ∈ P ∧ L ≠ 0 ∧ L.totalDegree = n

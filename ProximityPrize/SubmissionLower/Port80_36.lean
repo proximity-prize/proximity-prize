@@ -507,17 +507,17 @@ theorem separation_rank {ι:Type*} [Fintype ι] {b s k:ℕ} {A:Equation}
 
 
 /-- Looking only at sites missed by x is essential. On that set every
-other scalar has at least 45627 hits, even if it shares 133957 with x. -/
+other scalar has at least 45592 hits, even if it shares 133982 with x. -/
 private theorem shrink {ι:Type*} (hits:ι → Finset I) (x:ι) (S:Finset ι)
-    (hn:S.Nonempty) (enough:179584 ≤ (hits x).card)
-    (different: ∀ y ∈ S,45627 ≤ (hits y \ hits x).card) :
-    ∃ i ∉ hits x,82560 * (S.filter (fun y => i ∉ hits y)).card ≤ 36933 * S.card:=by
+    (hn:S.Nonempty) (enough:179574 ≤ (hits x).card)
+    (different: ∀ y ∈ S,45592 ≤ (hits y \ hits x).card) :
+    ∃ i ∉ hits x,82570 * (S.filter (fun y => i ∉ hits y)).card ≤ 36978 * S.card:=by
   let M:= (hits x)ᶜ
-  have size:M.card ≤ 82560:=by
+  have size:M.card ≤ 82570:=by
     dsimp only [M]
     rw [card_compl,show Fintype.card I = 262144 from Fintype.card_fin (2^18)]
     omega
-  have lower (y) (hy:y ∈ S):45627 ≤ (M.filter (fun i => i ∈ hits y)).card:=by
+  have lower (y) (hy:y ∈ S):45592 ≤ (M.filter (fun i => i ∈ hits y)).card:=by
     apply (different y hy).trans
     apply card_le_card
     intro i hi
@@ -525,20 +525,20 @@ private theorem shrink {ι:Type*} (hits:ι → Finset I) (x:ι) (S:Finset ι)
   have nonempty:M.Nonempty:=by
     obtain ⟨y,hy⟩:=hn
     apply card_pos.mp
-    exact lt_of_lt_of_le (by decide:0 < 45627)
+    exact lt_of_lt_of_le (by decide:0 < 45592)
       ((lower y hy).trans (card_le_card (filter_subset _ _)))
   let vote (i:I):= (S.filter (fun y => i ∈ hits y)).card
-  have total:S.card * 45627 ≤ ∑ i ∈ M,vote i:=by
+  have total:S.card * 45592 ≤ ∑ i ∈ M,vote i:=by
     calc
-      _ = ∑ _y ∈ S,45627:=by simp
+      _ = ∑ _y ∈ S,45592:=by simp
       _ ≤ ∑ y ∈ S,(M.filter (fun i => i ∈ hits y)).card:=sum_le_sum lower
       _ = _:=by simp only [vote,card_filter]; rw [sum_comm]
-  have popular: ∃ i ∈ M,S.card * 45627 ≤ 82560 * vote i:=by
+  have popular: ∃ i ∈ M,S.card * 45592 ≤ 82570 * vote i:=by
     by_contra! h
     have bad:=Finset.sum_lt_sum_of_nonempty nonempty h
     rw [← Finset.mul_sum,Finset.sum_const,smul_eq_mul] at bad
     exact (not_lt_of_ge ((Nat.mul_le_mul_right _ size).trans
-      (Nat.mul_le_mul_left 82560 total))) bad
+      (Nat.mul_le_mul_left 82570 total))) bad
   obtain ⟨i,hi,large⟩:=popular
   refine ⟨i,mem_compl.mp hi,?_⟩
   have split:=S.card_filter_add_card_filter_not (fun y => i ∈ hits y)
@@ -546,14 +546,14 @@ private theorem shrink {ι:Type*} (hits:ι → Finset I) (x:ι) (S:Finset ι)
   omega
 
 private theorem isolate {ι:Type*} (hits:ι → Finset I)
-    (x:ι) (enough:179584 ≤ (hits x).card) (ev:ι → Equation →+* FX)
+    (x:ι) (enough:179574 ≤ (hits x).card) (ev:ι → Equation →+* FX)
     {D:Diff} {A:Equation} {b s k:ℕ} (test:I → Equation)
     (box: ∀ i,Box b s (test i)) (flat: ∀ i,FlatRow D A k (test i))
     (detect: ∀ y i,ev y (test i) = 0 ↔ i ∈ hits y)
     (pad:Equation) (padBox:Box b s pad) (padFlat:FlatRow D A k pad)
     (unit:ev x pad ≠ 0)
-    (n:ℕ) (S:Finset ι) (different: ∀ y ∈ S,45627 ≤ (hits y \ hits x).card)
-    (small:S.card * 36933^n < 82560^n) :
+    (n:ℕ) (S:Finset ι) (different: ∀ y ∈ S,45592 ≤ (hits y \ hits x).card)
+    (small:S.card * 36978^n < 82570^n) :
     ∃ Q,Box (n*b) (n*s) Q ∧ FlatRow D A (n*k) Q ∧
       ev x Q ≠ 0 ∧ ∀ y ∈ S,ev y Q = 0:=by
   induction n generalizing S with
@@ -566,7 +566,7 @@ private theorem isolate {ι:Type*} (hits:ι → Finset I)
   | succ n ih =>
     have chooseStep :
         ∃ (P:Equation) (T:Finset ι),Box b s P ∧ FlatRow D A k P ∧ ev x P ≠ 0 ∧
-          T ⊆ S ∧ 82560 * T.card ≤ 36933 * S.card ∧
+          T ⊆ S ∧ 82570 * T.card ≤ 36978 * S.card ∧
           ∀ y ∈ S,y ∉ T → ev y P = 0:=by
       rcases S.eq_empty_or_nonempty with rfl | hs
       · exact ⟨pad,∅,padBox,padFlat,unit,Subset.rfl,by simp,by simp⟩
@@ -575,13 +575,13 @@ private theorem isolate {ι:Type*} (hits:ι → Finset I)
         fun h => hi ((detect x i).mp h),filter_subset _ _,hsize,fun y hy h =>
           (detect y i).mpr (by by_contra no; exact h (mem_filter.mpr ⟨hy,no⟩))⟩
     obtain ⟨P,T,bp,fp,up,sub,scale,rest⟩:=chooseStep
-    have tin:T.card * 36933^n < 82560^n:=by
+    have tin:T.card * 36978^n < 82570^n:=by
       exact Nat.lt_of_mul_lt_mul_left (calc
-        82560 * (T.card * 36933^n) = (82560 * T.card) * 36933^n:=by ring
-        _ ≤ (36933 * S.card) * 36933^n:=Nat.mul_le_mul_right _ scale
-        _ = S.card * 36933^(n+1):=by ring
-        _ < 82560^(n+1):=small
-        _ = 82560 * 82560^n:=pow_succ' _ _)
+        82570 * (T.card * 36978^n) = (82570 * T.card) * 36978^n:=by ring
+        _ ≤ (36978 * S.card) * 36978^n:=Nat.mul_le_mul_right _ scale
+        _ = S.card * 36978^(n+1):=by ring
+        _ < 82570^(n+1):=small
+        _ = 82570 * 82570^n:=pow_succ' _ _)
     obtain ⟨Q,bq,fq,uq,kill⟩:=ih T (fun y hy => different y (sub hy)) tin
     rw [Nat.succ_mul,Nat.succ_mul,Nat.succ_mul]
     refine ⟨Q*P,bq.mul bp,fq.mul fp,by rw [map_mul]; exact mul_ne_zero uq up,?_⟩
@@ -592,15 +592,15 @@ private theorem isolate {ι:Type*} (hits:ι → Finset I)
     · rw [rest y hy mem,mul_zero]
 
 def regularFee (r s:ℕ):ℕ:=
-  (49*(267913*r+1)+1) * (2*(49*(267913*s))+1)
+  (49*(267963*r+1)+1) * (2*(49*(267963*s))+1)
 
 theorem price_room {r s:ℕ} (hr:r ≤ 6) (hs:s ≤ 55) :
-    49*(267913*s) < p ∧ regularFee r s * 36933^49 < 82560^49:=by
+    49*(267963*s) < p ∧ regularFee r s * 36978^49 < 82570^49:=by
   have cap:regularFee r s ≤ regularFee 6 55:=by
     unfold regularFee
     exact Nat.mul_le_mul (by omega) (by omega)
   constructor
-  · exact lt_of_le_of_lt (show 49*(267913*s) ≤ 49*(267913*55) by omega) (by decide)
+  · exact lt_of_le_of_lt (show 49*(267963*s) ≤ 49*(267963*55) by omega) (by decide)
   · exact lt_of_le_of_lt (Nat.mul_le_mul_right _ cap) (by decide)
 
 /-- A finite substitute for a Hilbert polynomial estimate. It suffices
@@ -608,14 +608,14 @@ to separate a subset of size one greater than the proposed bound. -/
 theorem finite_count {r s:ℕ} (hr:r ≤ 6) (hs:s ≤ 55)
     (T:Finset K) (hits:K → Finset I) (ev:K → Equation →+* FX)
     (sc: ∀ x a,ev x (scalarC a) = a)
-    (enough: ∀ x ∈ T,179584 ≤ (hits x).card)
-    (different: ∀ x ∈ T,∀ y ∈ T,y ≠ x → 45627 ≤ (hits y \ hits x).card)
+    (enough: ∀ x ∈ T,179574 ≤ (hits x).card)
+    (different: ∀ x ∈ T,∀ y ∈ T,y ≠ x → 45592 ≤ (hits y \ hits x).card)
     {A:Equation} (ha:A ≠ 0) (D:Diff) (j:Fin 2) (hj:D (seedX j) ≠ 0)
     (const: ∀ a,D (scalarC a) = 0)
-    (test:I → Equation) (box: ∀ i,Box (267913*r+1) (267913*s) (test i))
-    (flat: ∀ i,FlatRow D A 267913 (test i))
+    (test:I → Equation) (box: ∀ i,Box (267963*r+1) (267963*s) (test i))
+    (flat: ∀ i,FlatRow D A 267963 (test i))
     (detect: ∀ x ∈ T,∀ i,ev x (test i) = 0 ↔ i ∈ hits x)
-    (pad:Equation) (pb:Box (267913*r+1) (267913*s) pad) (pf:FlatRow D A 267913 pad)
+    (pad:Equation) (pb:Box (267963*r+1) (267963*s) pad) (pf:FlatRow D A 267963 pad)
     (unit: ∀ x ∈ T,ev x pad ≠ 0):T.card ≤ regularFee r s:=by
   by_contra! h
   obtain ⟨U,sub,size⟩:=Finset.exists_subset_card_eq (Nat.succ_le_of_lt h)
@@ -623,8 +623,8 @@ theorem finite_count {r s:ℕ} (hr:r ≤ 6) (hs:s ≤ 55)
   let H (x:U):=hits x.val
   let E (x:U):=ev x.val
   obtain ⟨tame,small⟩:=price_room hr hs
-  have sep (x:U): ∃ Q,Box (49*(267913*r+1)) (49*(267913*s)) Q ∧
-      FlatRow D A (49*267913) Q ∧ E x Q ≠ 0 ∧ ∀ y ∈ (univ.erase x),E y Q = 0:=by
+  have sep (x:U): ∃ Q,Box (49*(267963*r+1)) (49*(267963*s)) Q ∧
+      FlatRow D A (49*267963) Q ∧ E x Q ≠ 0 ∧ ∀ y ∈ (univ.erase x),E y Q = 0:=by
     apply isolate H x (enough _ (orig x)) E test box flat (fun y => detect _ (orig y))
       pad pb pf (unit _ (orig x)) 49
     · intro y hy
@@ -692,7 +692,7 @@ private theorem fixed_seeds (t:K) (j:Fin 2) :
 private abbrev centre:FX:=algebraMap (Polynomial L) FX Polynomial.X
 private abbrev embed (x:K):FX:=algebraMap L FX (algebraMap K L x)
 private def siteTest (A B:Equation) (word:I → K) (i:I):Equation:=
-  NonlinearMarkRows.node A B 133957 centre (embed (K1.node i)) (embed (word i))
+  NonlinearMarkRows.node A B 133982 centre (embed (K1.node i)) (embed (word i))
 
 private theorem eval_lift (S:Polynomial K) (x z:K) :
     ((liftPoly S).map (algebraMap L FX)).eval (embed x) = embed z ↔ S.eval x = z:=by
@@ -717,35 +717,35 @@ private theorem detects_order {t:K} {S:Polynomial K} {A B:Equation}
   exact h.trans (eval_lift S x z)
 
 private theorem detects {t:K} {S:Polynomial K} {A B:Equation}
-    (deg:S.natDegree ≤ 133957)
+    (deg:S.natDegree ≤ 133982)
     (law:markEval t S A * atX S.derivative = markEval t S B)
     (unit:markEval t S A ≠ 0) (word:I → K) (i:I) :
     markEval t S (siteTest A B word i) = 0 ↔ S.eval (K1.node i) = word i:=
-  detects_order 133957 (by decide) deg law unit (K1.node i) (word i)
+  detects_order 133982 (by decide) deg law unit (K1.node i) (word i)
 
 section Family
 
-variable {u:P1.Words} {del:Finset I} {M:P1.ModelAt 34047 u del}
-  {Γ T:Finset K} (F:P1.FamilyAt 179584 M Γ)
+variable {u:P1.Words} {del:Finset I} {M:P1.ModelAt 34067 u del}
+  {Γ T:Finset K} (F:P1.FamilyAt 179574 M Γ)
 
 def evAt (x:K):=markEval (M.label x) (F.scalar x)
 def hitSet (x:K):=univ.filter (fun i:I => (F.scalar x).eval (K1.node i) = M.word i)
 
-private theorem many (x:K) (hx:x ∈ Γ):179584 ≤ (hitSet F x).card:=by
+private theorem many (x:K) (hx:x ∈ Γ):179574 ≤ (hitSet F x).card:=by
   let mark:=F.mark x hx
   refine mark.bad.agreement.trans (card_le_card ?_)
   exact fun i hi => mem_filter.mpr ⟨mem_univ _,mark.scalar_hits i hi⟩
 
-private theorem degree (height:M.overhead ≤ 2886) (x:K) (hx:x ∈ Γ) :
-    (F.scalar x).natDegree ≤ 133957:=by
+private theorem degree (height:M.overhead ≤ 2911) (x:K) (hx:x ∈ Γ) :
+    (F.scalar x).natDegree ≤ 133982:=by
   rcases (F.mark x hx).scalar_degree with zero | bound
   · simp [zero]
   · change ((F.scalar x).natDegree:ℤ) ≤ 131071 + M.overhead at bound
     omega
 
-private theorem many_private (height:M.overhead ≤ 2886)
+private theorem many_private (height:M.overhead ≤ 2911)
     (x:K) (hx:x ∈ Γ) (y:K) (hy:y ∈ Γ) (ne:y ≠ x) :
-    45627 ≤ (hitSet F y \ hitSet F x).card:=by
+    45592 ≤ (hitSet F y \ hitSet F x).card:=by
   have nz:F.scalar y - F.scalar x ≠ 0:=sub_ne_zero.mpr fun h => ne (F.distinct hy hx h)
   have bound:=FrobeniusLocator.Strata.root_nodes_card_le K1.node
     ProximityPrize.Benchmark.IRSProfile.domain.injective _ nz (hitSet F y ∩ hitSet F x) (by
@@ -761,7 +761,7 @@ private theorem many_private (height:M.overhead ≤ 2886)
 
 /-- For the regular part only a nonzero denominator and the differential
 law are needed. The parameters may be chosen on any incident subset. -/
-theorem regular_count (sub:T ⊆ Γ) (height:M.overhead ≤ 2886)
+theorem regular_count (sub:T ⊆ Γ) (height:M.overhead ≤ 2911)
     {r s:ℕ} (rp:1 ≤ r) (hr:r ≤ 6) (hs:s ≤ 55)
     {A B:Equation} (a:Box r s A) (b:Box (r+1) s B)
     (ha:A ≠ 0) (hj:jacNum A B = 0)
@@ -769,15 +769,15 @@ theorem regular_count (sub:T ⊆ Γ) (height:M.overhead ≤ 2886)
     (unit: ∀ x ∈ T,evAt F x A ≠ 0) :
     T.card ≤ regularFee r s:=by
   obtain ⟨D,j,nz,const,rows⟩:=jacobian_rows ha hj
-  have pad:=a.pow 267913
+  have pad:=a.pow 267963
   refine finite_count hr hs T (hitSet F) (evAt F)
     (fun x c => by simp [evAt,markEval,evaluate,scalarC])
     (fun x hx => many F x (sub hx))
     (fun x hx y hy => many_private F height x (sub hx) y (sub hy))
     ha D j nz const (siteTest A B M.word)
-    (fun i => test_box rp a b 133957 centre (embed (K1.node i)) (embed (M.word i)))
-    (fun i => rows 133957 centre (embed (K1.node i)) (embed (M.word i))) ?_
-    (A^267913) ⟨pad.1.trans (Nat.le_succ _),pad.2⟩ (flat_pow D A _) ?_
+    (fun i => test_box rp a b 133982 centre (embed (K1.node i)) (embed (M.word i)))
+    (fun i => rows 133982 centre (embed (K1.node i)) (embed (M.word i))) ?_
+    (A^267963) ⟨pad.1.trans (Nat.le_succ _),pad.2⟩ (flat_pow D A _) ?_
   · intro x hx i
     exact (detects (degree F height x (sub hx)) (law x hx) (unit x hx) M.word i).trans
       (by simp [hitSet])
@@ -903,12 +903,12 @@ theorem singular_count {r s:ℕ} (hr:r ≤ 6) (hs:s ≤ 55)
 
 
 section Graph
-variable {u:P1.Words} {del:Finset I} {M:P1.ModelAt 34047 u del}
-  {Γ T:Finset K} (F:P1.FamilyAt 179584 M Γ)
+variable {u:P1.Words} {del:Finset I} {M:P1.ModelAt 34067 u del}
+  {Γ T:Finset K} (F:P1.FamilyAt 179574 M Γ)
 
 /-- Native graph version, usable directly with the differential law on
 owners. The same label and scalar are used at good and bad marks. -/
-theorem graph_count (sub:T ⊆ Γ) (height:M.overhead ≤ 2886)
+theorem graph_count (sub:T ⊆ Γ) (height:M.overhead ≤ 2911)
     {r s:ℕ} (rp:1 ≤ r) (hr:r ≤ 6) (hs:s ≤ 55)
     {A B:Equation} (a:Box r s A) (b:Box (r+1) s B)
     (ha:A ≠ 0) (cop:IsRelPrime A B) (hj:jacNum A B = 0)
@@ -933,7 +933,7 @@ theorem graph_count (sub:T ⊆ Γ) (height:M.overhead ≤ 2886)
   exact Nat.add_le_add sing good
 
 /-- Coefficient form of the two public bounds jetDegree_le and seedDegree_le. -/
-theorem incident_count (sub:T ⊆ Γ) (height:M.overhead ≤ 2886)
+theorem incident_count (sub:T ⊆ Γ) (height:M.overhead ≤ 2911)
     {G:Jet} {a s:ℕ} (ha:2 ≤ a) (hi:a ≤ 7) (hs:s ≤ 55)
     (prime:Prime G) (slope:G.natDegree = 1)
     (jet: ∀ j i,(G.coeff j).coeff i ≠ 0 → i+j ≤ a)
@@ -964,14 +964,14 @@ theorem incident_count (sub:T ⊆ Γ) (height:M.overhead ≤ 2886)
 end Graph
 
 def orderTwoCoeff (r s:ℕ):ℕ:=
-  (82+34*r)*s^2 + 2*(1344+34*s)*r*s
+  (82+34*r)*s^2 + 2*(1379+34*s)*r*s
 
 private theorem fits {r s:ℕ} (rp:1 ≤ r) (sp:1 ≤ s) :
-    regularFee r s * 179584^2 ≤ orderTwoCoeff r s * (2*262144*133957)^2:=by
-  have bound:regularFee r s ≤ 344676283383825 * (r*s):=by
+    regularFee r s * 179574^2 ≤ orderTwoCoeff r s * (2*262144*133982)^2:=by
+  have bound:regularFee r s ≤ 344804947458875 * (r*s):=by
     unfold regularFee
     calc
-      _ ≤ ((49*(267913+1)+1)*r) * ((2*(49*267913)+1)*s):=
+      _ ≤ ((49*(267963+1)+1)*r) * ((2*(49*267963)+1)*s):=
         Nat.mul_le_mul (by omega) (by omega)
       _ = _:=by ring
   have low:2304 * (r*s) ≤ orderTwoCoeff r s:=by
@@ -980,17 +980,17 @@ private theorem fits {r s:ℕ} (rp:1 ≤ r) (sp:1 ≤ s) :
     rw [← mul_assoc]
     exact Nat.mul_le_mul_right s (Nat.mul_le_mul_right r (by omega))
   calc
-    _ ≤ (344676283383825 * (r*s)) * 179584^2:=Nat.mul_le_mul_right _ bound
-    _ = (344676283383825 * 179584^2) * (r*s):=by ring
-    _ ≤ (2304 * (2*262144*133957)^2) * (r*s):=Nat.mul_le_mul_right _ (by decide)
-    _ = 2304 * (r*s) * (2*262144*133957)^2:=by ring
+    _ ≤ (344804947458875 * (r*s)) * 179574^2:=Nat.mul_le_mul_right _ bound
+    _ = (344804947458875 * 179574^2) * (r*s):=by ring
+    _ ≤ (2304 * (2*262144*133982)^2) * (r*s):=Nat.mul_le_mul_right _ (by decide)
+    _ = 2304 * (r*s) * (2*262144*133982)^2:=by ring
     _ ≤ _:=Nat.mul_le_mul_right _ low
 
 /-- Price (J) for every actual incident subset, in the zero case.
 Only the upper endpoint of the signed overhead interval is needed. -/
-theorem zero_jacobian {u:P1.Words} {del:Finset I} {M:P1.ModelAt 34047 u del}
-    {Γ T:Finset K} (F:P1.FamilyAt 179584 M Γ)
-    (sub:T ⊆ Γ) (height:M.overhead ≤ 2886)
+theorem zero_jacobian {u:P1.Words} {del:Finset I} {M:P1.ModelAt 34067 u del}
+    {Γ T:Finset K} (F:P1.FamilyAt 179574 M Γ)
+    (sub:T ⊆ Γ) (height:M.overhead ≤ 2911)
     {G:Jet} {a s:ℕ} (ha:2 ≤ a) (hi:a ≤ 7) (sp:1 ≤ s) (hs:s ≤ 55)
     (prime:Prime G) (slope:G.natDegree = 1)
     (jet: ∀ j i,(G.coeff j).coeff i ≠ 0 → i+j ≤ a)
@@ -998,7 +998,7 @@ theorem zero_jacobian {u:P1.Words} {del:Finset I} {M:P1.ModelAt 34047 u del}
     (zero:jacNum (G.coeff 1) (-G.coeff 0) = 0)
     (on: ∀ x ∈ T,jetAt G (M.label x) (F.scalar x) = 0) :
     (T.card:ℚ) ≤ (((2*a-1)*((p+1)*s):ℕ):ℚ) +
-      (orderTwoCoeff (a-1) s:ℚ) * (2*(Fintype.card I:ℚ)*133957/179584)^2:=by
+      (orderTwoCoeff (a-1) s:ℚ) * (2*(Fintype.card I:ℚ)*133982/179574)^2:=by
   have total:=incident_count F sub height ha hi hs prime slope jet seed zero on
   unfold singularFee at total
   rw [show 2*(a-1)+1 = 2*a-1 by omega] at total

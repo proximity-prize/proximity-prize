@@ -1,0 +1,150 @@
+import ProximityPrize.SubmissionLower.Lift86
+
+/-! Promotion of translated coefficients at the pole. Additional equations
+are concentrated close to the weight boundary, so each low surplus row
+has a uniform denominator factor after the layer transformation. -/
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxHeartbeats 1500000
+namespace Koala6986.Promote
+open K1_13 K1_13_4 K1_13_4_2 K1_13_4_2_3 K1_13_4_2_3_1
+open K1_13_4_2_3_2 (seedMap cleared map_cleared)
+open Koala6984 Koala6984.Shift
+open scoped Polynomial BigOperators
+noncomputable section
+
+def credit (J a : ℕ) := a+3*min J a/4-J
+def gain (v q J s:ℕ) := credit J (q+v-(J+s))
+def delta (J T q:ℕ) := 3*min J q/4+min J (T-q)-J
+def surplus {a:Shape} (T:ℕ) {q:ℕ} (x:JetCoeff a q) :=
+  x.1.val - (weight (exponent a q x.2)+count a T q)
+def initial (a:Shape) (_T q:ℕ) (x:JetCoeff a q) :=
+  q-x.2.1.val-x.2.2.val
+def Req (a:Shape) (T q z:ℕ) (x:JetCoeff a q) :=
+  if z=0 ∧ weight (exponent a q x.2)+count a T q ≤ x.1.val
+    then (delta a.j T q-surplus T x) - (a.j-(x.2.1.val+x.2.2.val))
+    else 0
+abbrev More (a:Shape) (T q z:ℕ) := Σ x:JetCoeff a q, Fin (Req a T q z x)
+
+def Entitled (a:Shape) (T q z l:ℕ) (x:JetCoeff a q) : Prop :=
+  l ≤ q ∧ (l = 0 ∨ (z = 0 ∧
+    l ≤ credit a.j (T+weight (exponent a q x.2)-(a.j+x.1.val))))
+
+private theorem expense {l T q J w ix f j:ℕ}
+    (ht:w+(T-q-J) ≤ ix) (hf:f+j≤J)
+    (hg:l≤credit J (T+w-(J+ix))) :
+    l≤q-f-j+(delta J T q-(ix-(w+(T-q-J)))-(J-(f+j))) := by
+  let a:=T+w-(J+ix)
+  have ha:a ≤ q := by unfold a;omega
+  have hh : min J a ≤ min J q := min_le_min le_rfl ha
+  change l ≤ credit J a at hg
+  unfold credit at hg
+  unfold delta
+  have hm : 3*min J a/4 ≤ 3*min J q/4 := Nat.div_le_div_right (Nat.mul_le_mul_left 3 hh)
+  unfold a at *
+  omega
+
+def Rule (D:Polynomial Geom) (w:ℕ) (e:ℕ → Polynomial Geom →ₗ[Geom] Geom) : Prop :=
+  ∀ (P:Polynomial Geom) (l u:ℕ), l≤u → u≤w →
+    Fractional.Bundle D l (w-l) P → (∀ k,l≤k → k<u → e k P=0) →
+    Fractional.Bundle D u (w-u) P
+
+theorem residual {a : Shape} {α : Geom} {N D : Polynomial Geom} {T C z l : ℕ}
+    (ht : T ≤ a.b+a.j) {F : PhysicalRow}
+    (hN : Polynomial.X ∣ N) (hnz : N ≠ 0) (hD : D.eval 0 ≠ 0)
+    (hN1 : N.natDegree ≤ 1) (hD1 : D.natDegree ≤ 1)
+    (hF : Caps a F) (hs : seedDegree F ≤ C)
+    (hf : ∀ q : Fin (a.b+1), ∀ x : Stored a T q.val C, test a α N D T ht q C x F = 0)
+    (hfree : ∀ q:Fin (a.b+1),∀ x:JetCoeff a q.val,
+      x.1.val < weight (exponent a q.val x.2) - z →
+      localCoeff a α q.val x (centered (seedMap N / seedMap D) F) = 0)
+    {e:ℕ → Polynomial Geom →ₗ[Geom] Geom} (heq:Rule D (C+a.b) e)
+    (hxt:∀ q:Fin (a.b+1),∀ x:JetCoeff a q.val,∀ k:Fin (Req a T q.val z x),
+      e (initial a T q.val x + k.val) (N^q.val * cleared a α N D q F x) = 0)
+    (q : Fin (a.b+1)) (x : JetCoeff a q.val) (he : Entitled a T q.val z l x) :
+    Fractional.Bundle D l (C+a.b-l) (N^q.val * cleared a α N D q F x) := by
+  rcases he.2 with h|⟨hz,hg⟩
+  · exact Shift.residual ht hN hnz hD hN1 hD1 hF hs hf q x (hfree q x) ⟨he.1,Or.inl h⟩
+  clear he
+  induction q using WellFounded.induction (measure (fun i:Fin (a.b+1) => i.val)).wf with
+  | h q ih =>
+  have hq := q.isLt
+  by_cases hu : x.1.val < weight (exponent a q.val x.2) + count a T q.val
+  · have hm : localCoeff a α q.val x (centered (seedMap N / seedMap D) F) = 0 := by
+      by_cases hw : x.1.val < weight (exponent a q.val x.2)
+      · exact hfree q x (by omega)
+      have hr := transport ht hN hnz hD hN1 hD1 hF hs hf q x.2
+        (x.1.val - weight (exponent a q.val x.2)) (by omega) (by have := x.1.isLt; omega)
+      have ex : (⟨weight (exponent a q.val x.2) + (x.1.val - weight (exponent a q.val x.2)),
+          by have := x.1.isLt; omega⟩ : Fin (a.b+a.j)) = x.1 := Fin.ext (by simp; omega)
+      rw [ex] at hr
+      exact hr
+    have hd : seedMap D ≠ 0 :=
+      (map_ne_zero_iff _ (IsFractionRing.injective (Polynomial Geom) GenericSeed)).2
+      (by intro h; simp [h] at hD)
+    have h := map_cleared (α:=α) (N:=N) hd hF q x
+    rw [hm,mul_zero] at h
+    have h' : cleared a α N D q F x = 0 :=
+      (map_eq_zero_iff _ (IsFractionRing.injective (Polynomial Geom) GenericSeed)).mp h
+    rw [h',mul_zero]
+    exact Fractional.Bundle.zero ..
+  have h₁:=x.2.1.isLt
+  have h₂:=x.2.2.isLt
+  simp only [Nat.lt_succ_iff,le_min_iff] at h₁ h₂
+  have hl : l ≤ q.val := by
+    have h0 : T+weight (exponent a q.val x.2)-(a.j+x.1.val) ≤ q.val := by
+      unfold count at hu
+      omega
+    unfold credit at hg
+    have hle:=min_le_left a.j (T+weight (exponent a q.val x.2)-(a.j+x.1.val))
+    omega
+  have hle : l ≤ initial a T q.val x + Req a T q.val z x := by
+    rw [Req, if_pos ⟨hz,le_of_not_gt hu⟩]
+    exact expense (le_of_not_gt hu) (by omega) hg
+  apply heq _ (min l (initial a T q.val x)) _ (min_le_left ..) (by omega)
+  · obtain ⟨ix,s⟩:=x
+    simp only at h₁ h₂ hg
+    let d:=s.1.val+s.2.val
+    let n:=q.val-s.1.val-s.2.val
+    have pe : d+n=q.val := by unfold d n; omega
+    rw [Shift.as_eqn]
+    have hn : n ≤ a.b-s.1.val-s.2.val:=by unfold n;omega
+    have pack : Fractional.Bundle D (min l n) (C+(a.b-s.1.val-s.2.val)+d-min l n)
+        (N^(d+n) * eqn a α N D F s.2.val s.1.val ix.val n):=by
+      unfold eqn
+      apply Fractional.step hN1 hD1 _ _ hn (min_le_right ..)
+      · intro k hk
+        let q' : Fin (a.b+1) := ⟨d+k, by omega⟩
+        let s' : Slot a q'.val := ⟨⟨s.1.val, by simp only [Nat.lt_succ_iff,le_min_iff,q',d]; omega⟩,
+          ⟨s.2.val,by simp only [Nat.lt_succ_iff,le_min_iff,q',d]; omega⟩⟩
+        have hw' : weight (exponent a q'.val s') = weight (exponent a q.val s) := by
+          simp [weight,exponent,s']
+        have hk' : q'.val-s'.1.val-s'.2.val = k := by
+          change d+k-s.1.val-s.2.val = k
+          unfold d
+          omega
+        have hprev:=ih q' (show q'.val < q.val from by simp [q'];omega) (ix,s')
+          (by simp only [hw']; exact hg)
+        rw [Shift.as_eqn,hk'] at hprev
+        rw [show C+(a.b-s.1.val-s.2.val)+d=C+a.b by unfold d;omega]
+        exact Koala6986.Lift.lower hD1 (min_le_left ..) (by omega) hprev
+      · intro m hm
+        obtain ⟨hm,hx,hy⟩ := Finset.mem_filter.mp hm
+        have hb := (K1_13_4_2_3_2.support_bounds hF hm).1
+        unfold zeroth
+        unfold K1_13_4_2_3_2.grade at hb
+        omega
+      · intro m hm
+        obtain ⟨hm,_,_⟩ := Finset.mem_filter.mp hm
+        unfold Shift.coeff
+        exact (Polynomial.natDegree_C_mul_le _ _).trans ((Polynomial.natDegree_X_pow_le _).trans
+          ((MvPolynomial.monomial_le_degreeOf _ hm).trans hs))
+    rw [pe,show C+(a.b-s.1.val-s.2.val)+d=C+a.b by unfold d;omega] at pack
+    exact pack
+  · intro k hk hk'
+    have h:=hxt q x ⟨k-initial a T q.val x,by omega⟩
+    simp only [Nat.add_sub_of_le (show initial a T q.val x ≤ k by omega)] at h
+    exact h
+
+end
+end Koala6986.Promote

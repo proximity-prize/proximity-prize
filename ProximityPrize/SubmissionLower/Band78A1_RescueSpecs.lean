@@ -1,7 +1,3 @@
-import ProximityPrize.SubmissionLower.Mid80_Collection3
-import ProximityPrize.SubmissionLower.Mid80_Collection2
-import ProximityPrize.SubmissionLower.Mid80_Collection1
-import ProximityPrize.SubmissionLower.Mid80_Collection0
 import ProximityPrize.SubmissionLower.Band78_NormalMergeS2
 import ProximityPrize.SubmissionLower.Band78_CaseI2Core
 import ProximityPrize.SubmissionLower.Pay80
@@ -29,7 +25,6 @@ open Koala6978.Band78.NormalMergeS2 (merge_packet_s2)
 open Koala6978.Band78.CaseI2Core (BookS2 fitsBookS2 fitsAnyBookS2)
 open Koala6978.Band78A1.WideData (terminalShape)
 open Koala6978.Band78A1.WideShrink (Profile Rows)
-open Koala6978.Mid80.Books
 open _root_.Band78A1
 open scoped Classical
 
@@ -40,7 +35,7 @@ def booksS2 : List BookS2 := [
   ⟨134538088950018832,900,10921,7280,5000000000000,1490000000000⟩,
   ⟨142937763266636931,900,9991,6350,5000000000000,1490000000000⟩,
   ⟨132872542306137652,900,11041,7400,5000000000000,1490000000000⟩,
-  ⟨140936963170195663,900,10521,6880,5000000000000,1490000000000⟩,
+  ⟨140932120000000000,900,10521,6880,5000000000000,1490000000000⟩,
   ⟨128084287806339956,900,11241,7600,5000000000000,1490000000000⟩,
   ⟨124250635790453910,900,11441,7800,5000000000000,1490000000000⟩,
   ⟨137681793927740259,900,10761,7120,5000000000000,1490000000000⟩,
@@ -79,7 +74,7 @@ def booksS2 : List BookS2 := [
 
 theorem packet_split_s2 {prof : Profile} {u del} {M : Model u del} {Γ : Finset K}
     {F : Family M Γ} {D : PoleData M.overhead.toNat} {Crt : CRTLift D}
-    (R : Rows prof F Crt) (hi : M.overhead.toNat ≤ 2519)
+    (R : Rows prof F Crt) (hi : M.overhead.toNat ≤ 2539)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {rc : Fin 4 → ℕ} {newLoss newPrefix : ℕ} (cell : Early80.Cert prof rc newLoss)
@@ -119,67 +114,6 @@ theorem packet_split_s2 {prof : Profile} {u del} {M : Model u del} {Γ : Finset 
     rw [Rows.marks, mem_filter]
     refine ⟨hz, fun k hk => hnotT (mem_filter.mpr ⟨hz, ⟨k, hk⟩⟩)⟩
   exact hcov z hrm
-
-theorem count_of_fitsAnyBookS2 {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
-    {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2419 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2519)
-    (noPole : ∀ i : I, (poleProduct D).eval (algebraMap K L (K1.node i)) ≠ 0)
-    (res : ∀ z ∈ Γ, MarkResidues D (M.label z) (F.scalar z))
-    {pc dc wc oC sC fP eP vP : ℕ}
-    (hP : Nonempty (Packet F Crt terminalShape (pc + fP + oC * eP + sC * vP) oC sC (dc + eP) (wc + vP) (wc / 2 + vP)))
-    (hfit : fitsAnyBookS2 booksS2 pc dc wc oC sC fP eP vP = true) :
-    Γ.card ≤ 274785257000000000 := by
-  obtain ⟨P⟩ := hP
-  unfold fitsAnyBookS2 booksS2 at hfit
-  rw [List.any_eq_true] at hfit
-  obtain ⟨bk, hmem, hbk⟩ := hfit
-  unfold fitsBookS2 at hbk
-  simp only [Bool.and_eq_true, Nat.ble_eq, Nat.add_eq, Nat.mul_eq, Nat.sub_eq] at hbk
-  obtain ⟨⟨⟨hbg, hbmw⟩, hax⟩, hbf⟩ := hbk
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hmem
-  rcases hmem with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact count_29 F Crt (reprice P hbg hbmw hax (by dsimp only [book_29] at hbf ⊢; omega)) lo hi noPole res
-  · exact count_16 F Crt (reprice P hbg hbmw hax (by dsimp only [book_16] at hbf ⊢; omega)) lo hi noPole res
-  · exact count_33 F Crt (reprice P hbg hbmw hax (by dsimp only [book_33] at hbf ⊢; omega)) lo hi noPole res
-  · exact count_23 F Crt (reprice P hbg hbmw hax (by dsimp only [book_23] at hbf ⊢; omega)) lo hi noPole res
-  · exact count_7 F Crt (reprice P hbg hbmw hax (by dsimp only [book_7] at hbf ⊢; omega)) lo hi noPole res
-  · exact count_26 F Crt (reprice P hbg hbmw hax (by dsimp only [book_26] at hbf ⊢; omega)) lo hi noPole res
-  · exact count_9 F Crt (reprice P hbg hbmw hax (by dsimp only [book_9] at hbf ⊢; omega)) lo hi noPole res
-  · exact count_31 F Crt (reprice P hbg hbmw hax (by dsimp only [book_31] at hbf ⊢; omega)) lo hi noPole res
-  · exact count_14 F Crt (reprice P hbg hbmw hax (by dsimp only [book_14] at hbf ⊢; omega)) lo hi noPole res
-  · exact count_19 F Crt (reprice P hbg hbmw hax (by dsimp only [book_19] at hbf ⊢; omega)) lo hi noPole res
-  · exact count_6 F Crt (reprice P hbg hbmw hax (by dsimp only [book_6] at hbf ⊢; omega)) lo hi noPole res
-  · exact count_34 F Crt (reprice P hbg hbmw hax (by dsimp only [book_34] at hbf ⊢; omega)) lo hi noPole res
-  · exact count_8 F Crt (reprice P hbg hbmw hax (by dsimp only [book_8] at hbf ⊢; omega)) lo hi noPole res
-  · exact count_32 F Crt (reprice P hbg hbmw hax (by dsimp only [book_32] at hbf ⊢; omega)) lo hi noPole res
-  · exact count_5 F Crt (reprice P hbg hbmw hax (by dsimp only [book_5] at hbf ⊢; omega)) lo hi noPole res
-  · exact count_28 F Crt (reprice P hbg hbmw hax (by dsimp only [book_28] at hbf ⊢; omega)) lo hi noPole res
-  · exact count_21 F Crt (reprice P hbg hbmw hax (by dsimp only [book_21] at hbf ⊢; omega)) lo hi noPole res
-  · exact count_35 F Crt (reprice P hbg hbmw hax (by dsimp only [book_35] at hbf ⊢; omega)) lo hi noPole res
-  · exact count_38 F Crt (reprice P hbg hbmw hax (by dsimp only [book_38] at hbf ⊢; omega)) lo hi noPole res
-  · exact count_30 F Crt (reprice P hbg hbmw hax (by dsimp only [book_30] at hbf ⊢; omega)) lo hi noPole res
-  · exact count_24 F Crt (reprice P hbg hbmw hax (by dsimp only [book_24] at hbf ⊢; omega)) lo hi noPole res
-  · exact count_4 F Crt (reprice P hbg hbmw hax (by dsimp only [book_4] at hbf ⊢; omega)) lo hi noPole res
-  · exact count_10 F Crt (reprice P hbg hbmw hax (by dsimp only [book_10] at hbf ⊢; omega)) lo hi noPole res
-  · exact count_27 F Crt (reprice P hbg hbmw hax (by dsimp only [book_27] at hbf ⊢; omega)) lo hi noPole res
-  · exact count_37 F Crt (reprice P hbg hbmw hax (by dsimp only [book_37] at hbf ⊢; omega)) lo hi noPole res
-  · exact count_22 F Crt (reprice P hbg hbmw hax (by dsimp only [book_22] at hbf ⊢; omega)) lo hi noPole res
-  · exact count_2 F Crt (reprice P hbg hbmw hax (by dsimp only [book_2] at hbf ⊢; omega)) lo hi noPole res
-  · exact count_12 F Crt (reprice P hbg hbmw hax (by dsimp only [book_12] at hbf ⊢; omega)) lo hi noPole res
-  · exact count_20 F Crt (reprice P hbg hbmw hax (by dsimp only [book_20] at hbf ⊢; omega)) lo hi noPole res
-  · exact count_15 F Crt (reprice P hbg hbmw hax (by dsimp only [book_15] at hbf ⊢; omega)) lo hi noPole res
-  · exact count_25 F Crt (reprice P hbg hbmw hax (by dsimp only [book_25] at hbf ⊢; omega)) lo hi noPole res
-  · exact count_3 F Crt (reprice P hbg hbmw hax (by dsimp only [book_3] at hbf ⊢; omega)) lo hi noPole res
-  · exact count_11 F Crt (reprice P hbg hbmw hax (by dsimp only [book_11] at hbf ⊢; omega)) lo hi noPole res
-  · exact count_17 F Crt (reprice P hbg hbmw hax (by dsimp only [book_17] at hbf ⊢; omega)) lo hi noPole res
-  · exact count_0 F Crt (reprice P hbg hbmw hax (by dsimp only [book_0] at hbf ⊢; omega)) lo hi noPole res
-  · exact count_13 F Crt (reprice P hbg hbmw hax (by dsimp only [book_13] at hbf ⊢; omega)) lo hi noPole res
-  · exact count_18 F Crt (reprice P hbg hbmw hax (by dsimp only [book_18] at hbf ⊢; omega)) lo hi noPole res
-  · exact count_39 F Crt (reprice P hbg hbmw hax (by dsimp only [book_39] at hbf ⊢; omega)) lo hi noPole res
-  · exact count_44 F Crt (reprice P hbg hbmw hax (by dsimp only [book_44] at hbf ⊢; omega)) lo hi noPole res
-  · exact count_42 F Crt (reprice P hbg hbmw hax (by dsimp only [book_42] at hbf ⊢; omega)) lo hi noPole res
-  · exact count_1 F Crt (reprice P hbg hbmw hax (by dsimp only [book_1] at hbf ⊢; omega)) lo hi noPole res
-  · exact count_40 F Crt (reprice P hbg hbmw hax (by dsimp only [book_40] at hbf ⊢; omega)) lo hi noPole res
 
 end
 end Koala6978.Band78A1.RescueSpecs

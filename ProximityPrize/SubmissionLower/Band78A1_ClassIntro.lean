@@ -461,16 +461,7 @@ theorem fixed_of_not_clean {u deleted} {M : Model u deleted} {Γ} {F : Family M 
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} (R : Rows prof F Crt)
     {J : Ideal Ambient} {γ : K} (mark : γ∈R.marks) (on : OnMark R.family J γ)
     (bad : ¬R.Clean J) : γ∈R.fixedMarks := by
-  by_contra absent
-  apply bad
-  intro i
-  constructor
-  · intro h
-    apply absent (R.mem_fixed_free mark i ?_)
-    simpa only [K1_14_2_2.eval_fixed] using RingHom.mem_ker.mp (on h)
-  · intro h
-    apply absent (R.mem_fixed_moving mark i ?_)
-    simpa only [K1_14_2_2.eval_fixed] using RingHom.mem_ker.mp (on h)
+  exact R.fixed_of_not_clean mark on bad
 
 theorem sections_split {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} (R : Rows prof F Crt) :

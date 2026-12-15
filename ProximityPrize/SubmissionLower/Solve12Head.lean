@@ -2,7 +2,7 @@ import ProximityPrize.SubmissionLower.HeadLedger85
 import ProximityPrize.SubmissionLower.Proof04
 
 /-!
-Head prices at order 13072. Each of the three volume formulae
+Head prices at order 12673. Each of the three volume formulae
 is converted to an integer numerator over the same denominator.
 -/
 set_option autoImplicit false
@@ -138,19 +138,19 @@ theorem Y_eq (b j:ℕ):Proof04.Y b j = (y b j:ℝ)/864:=
 theorem Z_eq (b j:ℕ):Proof04.Z b j = (z b j:ℝ)/34560:=
   Represents.last_eq (rep5 (graphDirection b j) (firstCap b j) (graphCap b j))
 
-theorem R_eq (b j:ℕ):Proof04.R₀ b j = (r b j:ℝ)/34560/13072:=by
+theorem R_eq (b j:ℕ):Proof04.R₀ b j = (r b j:ℝ)/34560/12673:=by
   unfold Proof04.R₀ Proof04.pol5Third
   rw [Represents.last_eq (repThird (graphDirection b j) (firstCap b j) (graphCap b j) lowerCap)] <;> rfl
 
-def denominator:ℤ:=33596813509445034712813188529914624
+def denominator:ℤ:=9418870960347289050399709832976
 def common (b j:ℕ):ℤ:=
-  13093366016205420785395476255196167930624*((b:ℤ)^2-1)*(b:ℤ)^2 + 4429450170376644123287577324234473472000000*y b j
+  3671196984503054585881892736014984976*((b:ℤ)^2-1)*(b:ℤ)^2 + 1242115042569067313116588070141952000000*y b j
 def first (b j:ℕ):ℤ:=
-  common b j + 376547153978698557513766541208439869531250*z b j
+  common b j + 105723211471170871579442218291801743225*z b j
 def second (b j:ℕ):ℤ:=
-  common b j + 2051089447220650371609944557954007040000000*z b j + 1448889444082226446190885377739230875*r b j
+  common b j + 575143395933827159945645354721280000000*z b j + 418985131126006321175489089139625*r b j
 def third (b j:ℕ):ℤ:=
-  common b j + 138604354066830270812600659554923821200000*z b j
+  common b j + 38857748373391081545945886243230675000*z b j
 
 def surcharge (_ : ℕ) : ℕ := 0
 
@@ -182,8 +182,8 @@ theorem numerator {b j:ℕ} (h:State b j) (hb:2 ≤ b) :
   rw [if_pos (And.intro hb hi)] at htest
   exact of_decide_eq_true htest
 
-def lam:ℝ:=262144*133500/179597
-def rho:ℝ:= (262144-133499:ℝ)/(179597-133499)
+def lam:ℝ:=262144*133500/179574
+def rho:ℝ:= (262144-133499:ℝ)/(179574-133499)
 def edge (b:ℕ):= ((b:ℝ)^2-1)*((b:ℝ)^2*(2*lam+1))
 def singular (b j:ℕ):=3*lam^2*Proof04.Y b j
 def g₁ (b j:ℕ):=Proof04.Z b j*rho^3*(133500:ℝ)^2

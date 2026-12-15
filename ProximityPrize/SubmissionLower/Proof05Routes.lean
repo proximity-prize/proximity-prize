@@ -22,16 +22,16 @@ open Part25 (NativeJets Assigned nativeRow)
 open Koala6978.Jet4.Subcase2bCore
 open scoped Classical
 
-def FitsPoint (R:Row 4):=InBox (shape R) ⟨338,146,45⟩
+def FitsPoint (R:Row 4):=InBox (shape R) ⟨342,148,45⟩
 
 /-- A chart witness, before taking the common combination in Part28. -/
 def Regular (P:Surface) (S:Polynomial Geom):Prop:=
-  Assigned P S ∧ ∃ L:Row 4,nativeRow L ∈ P ∧ InBox (shape L) ⟨338,147,45⟩ ∧
+  Assigned P S ∧ ∃ L:Row 4,nativeRow L ∈ P ∧ InBox (shape L) ⟨342,149,45⟩ ∧
     atJet (separant L) S ≠ 0
 
 theorem Regular.native {P:Surface} {S:Polynomial Geom} (h:Regular P S) :
     ∃ f ∈ (P.restrictScalars K1_13_6.GenericField ⊓
-        Box4Submodule K1_13_6.GenericField 338 147 45),
+        Box4Submodule K1_13_6.GenericField 342 149 45),
       pderiv 3 f ∉ Part25.nativeMark S:=by
   obtain ⟨_,L,hl,hb,hs⟩:=h
   refine ⟨nativeRow L,⟨hl,mem_box4Submodule_iff.mpr ?_⟩,?_⟩
@@ -58,12 +58,12 @@ theorem lower_flow_at (ht: (shape R).t = 0) {S:Polynomial Geom}
   exact h
 
 theorem lower_flow_box (ht: (shape R).t = 0) (hb:FitsPoint R) :
-    InBox (shape (partialFlow R)) ⟨(shape R).b,147,1⟩:=by
+    InBox (shape (partialFlow R)) ⟨(shape R).b,149,1⟩:=by
   have hw: ∀ m ∈ R.support,(R.coeff m).natDegree ≤
       R.support.sup (fun x => (R.coeff x).natDegree):=
     fun _ hm => Finset.le_sup (f:=fun x => (R.coeff x).natDegree) hm
   have h:=Koala6978.Jet4.Subcase2bAncAux.partialFlow_xdeg_props
-    (P:=R) (B:= (shape R).b) (J:=146) le_rfl hb.2.1 hw
+    (P:=R) (B:= (shape R).b) (J:=148) le_rfl hb.2.1 hw
   refine ⟨h.1,h.2.1,?_⟩
   let w:Fin 4 → ℕ:=Pi.single 3 1
   have ha:R.weightedTotalDegree w ≤ 0:=by
@@ -144,7 +144,7 @@ def Predecessor (R:Row 4) (P:Surface) (S:Polynomial Geom):Prop:=
 theorem predecessor_regular {P:Surface} {S:Polynomial Geom} (hb:FitsPoint R)
     (ha:Assigned P S) (h:Predecessor R P S):Regular P S:=by
   obtain ⟨k,_,hm,hs⟩:=h
-  have hc:=Koala6978.Jet4.Subcase2bSing.shape_iter_separant_le (b:=338) (j:=146)
+  have hc:=Koala6978.Jet4.Subcase2bSing.shape_iter_separant_le (b:=342) (j:=148)
     (t:=45) hb k
   exact ⟨ha,_,hm,⟨hc.1.trans (Nat.sub_le _ _),
     (hc.2.1.trans (Nat.sub_le _ _)).trans (by decide),hc.2.2.trans (Nat.sub_le _ _)⟩,hs⟩

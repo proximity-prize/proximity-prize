@@ -155,7 +155,7 @@ free row or of the ROOT helper row. -/
 theorem failed_cut_root {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} (R : Rows prof F Crt)
     (i : Fin 25) {J : Ideal Ambient} (active : Active J) (dualJ : dual J) (fail : ¬ R.Passes i J) :
-    ∃ C : Jet, (RowCaps C (freeShape i) ∨ RowCaps C (prof.helperShape (helperIdx i))) ∧ toJet C ∉ J ∧
+    ∃ C : Jet, ((RowCaps C (freeShape i) ∨ RowCaps C (prof.helperShape (helperIdx i))) ∨ (i = 24 ∧ RowCaps C Profile.auxShape)) ∧ toJet C ∉ J ∧
       ∀ γ ∈ R.marks, OnMark R.family J γ → jetAt C (M.label γ) (R.family.scalar γ) = 0 := by
   rcases order_or_root_cut active dualJ (Nat.lt_of_succ_lt (reserve_small i)) (copies_fit i)
     (((R.slot (helperIdx i)).out).free_caps i)
@@ -163,8 +163,28 @@ theorem failed_cut_root {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
       (((R.slot (helperIdx i)).out).moving_caps i))
     (((R.slot (helperIdx i)).out).free_ne i)
     (free_ode_guard i).jpos with passes | ⟨C, cap, proper, zero⟩
-  · exact (fail passes).elim
-  · refine ⟨C, cap, proper, ?_⟩
+  · by_cases hx : i = 24
+    · subst i
+      by_cases good : ∀ ax, R.AuxPass ax J
+      · exact (fail ⟨passes, fun _ => good⟩).elim
+      push Not at good
+      obtain ⟨ax,hax⟩ := good
+      rcases order_or_root_cut active dualJ (by decide : 242 < K1.p)
+        (by decide : 242+1 ≤ 3 * (helperReserve 4 + 1))
+        ((R.slot 4).full.free_caps (.inr ax))
+        (root_caps (R.slot 4).out.helper_ne (copies_pos 24) ((R.slot 4).out.moving_caps 24))
+        ((R.slot 4).full.free_ne (.inr ax)) (by decide : 0 < (809:ℕ))
+        with passAx | ⟨C,cap,proper,zero⟩
+      · exact (hax passAx).elim
+      · refine ⟨C,?_,proper,?_⟩
+        · rcases cap with a|b
+          · exact Or.inr ⟨rfl,a⟩
+          · exact Or.inl (Or.inr b)
+        · intro γ hγ on
+          exact zero _ _ on (R.auxContact ax γ (mem_filter.mp hγ).1 (mem_filter.mp hγ).2)
+            ((R.slot 4).contact γ (mem_filter.mp hγ).1 _ (R.slot 4).out.helper_mem)
+    · exact (fail ⟨passes, fun h => (hx h).elim⟩).elim
+  · refine ⟨C, Or.inl cap, proper, ?_⟩
     intro γ hγ on
     exact zero _ _ on (R.main_contact i γ hγ).1
       ((R.slot (helperIdx i)).contact γ (mem_filter.mp hγ).1 _ ((R.slot (helperIdx i)).out).helper_mem)
@@ -195,8 +215,18 @@ theorem marked_cutter_root {u deleted} {M : Model u deleted} {Γ} {F : Family M 
     obtain ⟨C, cap, proper, zero⟩ := failed_cut_root R j geom.1 geom.2.1 hf
     refine ⟨C, ?_, proper, zero⟩
     rw [cutShapeE, dite_eq_left hn]
-    exact envelope_caps (s := rootStage prof j) (free_ode_guard j).jb
-      (Nat.le_of_mul_le_mul_left (R.valid.moving_ode_guard j).jb (copies_pos j)) cap
+    rcases cap with cap | ⟨eq,haux⟩
+    · exact envelope_caps (s:=rootStage prof j) (free_ode_guard j).jb
+        (Nat.le_of_mul_le_mul_left (R.valid.moving_ode_guard j).jb (copies_pos j)) cap
+    · change RowCaps C (HighCore82258_3.envelope (rootStage prof j))
+      rw [eq]
+      apply aux_envelope _ _ _ haux
+      · change 4095 ≤ max (3033 - 671) ((prof.helperShape 4).B - (prof.helperShape 4).J) +
+          max 671 (prof.helperShape 4).J
+        rw [R.valid.aux_fit.1,R.valid.aux_fit.2]; decide
+      · change 900 ≤ max 671 (prof.helperShape 4).J
+        rw [R.valid.aux_fit.2]; decide
+      · exact le_max_left _ _
   · have eq : i = 24 := by omega
     subst i
     have hf : ¬ TerminalPass Crt (word M) J := fun p =>
@@ -208,7 +238,7 @@ theorem marked_cutter_root {u deleted} {M : Model u deleted} {Γ} {F : Family M 
     exact contact_at_mark R.family Crt noPole
       (fun δ hd => residues δ (mem_filter.mp hd).1) inside
       (by simpa only [Nat.mul_zero, Nat.add_zero] using
-        Nat.sub_lt (Nat.mul_pos sm (by decide : 0 < 179584)) (by decide : 0 < 1)) γ hγ
+        Nat.sub_lt (Nat.mul_pos sm (by decide : 0 < 179574)) (by decide : 0 < 1)) γ hγ
 
 end
 

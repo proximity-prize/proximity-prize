@@ -193,7 +193,7 @@ theorem component_data (hp: (Ideal.span {g,q}).IsMinimalPrime P)
 native list. The Hasse tests will be enforced jointly across all lists. -/
 theorem pair_list (Γ:Finset K) (s:Messages) (w:Word)
     (hg:Irreducible g) (hq: ¬ g ∣ q)
-    (hb:InBox (shape4 g) ⟨338,147,45⟩) (hd:q.totalDegree ≤ 32160) :
+    (hb:InBox (shape4 g) ⟨342,149,45⟩) (hd:q.totalDegree ≤ 32160) :
     ∃ T:Finset Surface,T.card ≤ (shape4 g).b * 32160 ∧
       (∀ P ∈ T,(Ideal.span {g,q}).IsMinimalPrime P ∧ (Tested w P → Branch w P)) ∧
       ∀ a ∈ Γ,g ∈ mark s a → q ∈ mark s a → pderiv 3 g ∉ mark s a →
@@ -201,7 +201,7 @@ theorem pair_list (Γ:Finset K) (s:Messages) (w:Word)
   let T:= (Ideal.span {g,q}).minimalPrimesFinset
   have ht: ∀ P ∈ T,(Ideal.span {g,q}).IsMinimalPrime P:=
     fun _ h => Ideal.mem_minimalPrimesFinset.mp h
-  have hdeg:g.totalDegree ≤ 338:=hb.1
+  have hdeg:g.totalDegree ≤ 342:=hb.1
   have small:=Part26.length_guard (Nat.mul_le_mul hdeg hd)
   refine ⟨T,?_,?_,?_⟩
   · exact (pair_count hg hq T ht).trans (Nat.mul_le_mul_left _ hd)
@@ -272,7 +272,7 @@ theorem delay_companion (good:Part21.Good w Γ s) (hg:Irreducible g)
 /-- The early product removes the small-delay cases. A single regular
 incidence outside it supplies the nondivisibility used for every mark. -/
 theorem factor_list (good:Part21.Good w Γ s) {H:Head w} (full:H.Full)
-    (hg:Irreducible g) (hb:InBox (shape4 g) ⟨338,147,45⟩) :
+    (hg:Irreducible g) (hb:InBox (shape4 g) ⟨342,149,45⟩) :
     ∃ T:Finset Surface,T.card ≤ (shape4 g).b * 32160 ∧
       (∀ P ∈ T,Tested w P → Branch w P) ∧
       (T.Nonempty → ∃ q:Jets,¬ g ∣ q ∧ InBox (shape4 q) Part41.bank ∧
@@ -314,7 +314,7 @@ theorem regular_cover (good:Part21.Good w Γ s) {H:Head w} (full:H.Full)
     (fac:RadicalFactors (Part21.generic R) S) :
     ∃ T:Jets → Finset Surface,
       (∀ g ∈ S,(T g).card ≤ (shape4 g).b * 32160) ∧
-      (S.biUnion T).card ≤ 338 * 32160 ∧
+      (S.biUnion T).card ≤ 342 * 32160 ∧
       (∀ g ∈ S,(T g).Nonempty → ∃ q:Jets,¬ g ∣ q ∧ InBox (shape4 q) Part41.bank ∧
         (∀ a ∈ Γ,q ∈ mark s a ^ delay w g) ∧
         ∀ P ∈ T g,(Ideal.span {g,q}).IsMinimalPrime P ∧ pderiv 3 g ∉ P) ∧
@@ -329,7 +329,7 @@ theorem regular_cover (good:Part21.Good w Γ s) {H:Head w} (full:H.Full)
     rw [hz,MvPolynomial.support_zero] at hs
     exact pt.1 (MvPolynomial.support_eq_empty.mp hs.symm)
   have hsub {f:Jets} (hd:f ∣ Part21.generic R) :
-      InBox (shape4 f) ⟨338,146,45⟩:=by
+      InBox (shape4 f) ⟨342,148,45⟩:=by
     obtain ⟨y,hy⟩:=hd
     have hn:f * y ≠ 0:=by rwa [← hy]
     have hm:=shape4_mul_eq (left_ne_zero_of_mul hn) (right_ne_zero_of_mul hn)
@@ -347,14 +347,14 @@ theorem regular_cover (good:Part21.Good w Γ s) {H:Head w} (full:H.Full)
     by_cases h:g ∈ S
     · have hb:=hsub ((dvd_prod_of_mem (fun f:Jets => f) h).trans fac.2.2.1)
       obtain ⟨C,hc⟩:=factor_list good full (fac.1 g h)
-        ⟨hb.1,hb.2.1.trans (by decide:146 ≤ 147),hb.2.2⟩
+        ⟨hb.1,hb.2.1.trans (by decide:148 ≤ 149),hb.2.2⟩
       exact ⟨C,fun _ => hc⟩
     · exact ⟨∅,fun hg => (h hg).elim⟩
   choose T ht using lists
   obtain ⟨Q,hQ,hn,test⟩:=common_cut good (S.biUnion T)
   refine ⟨T,fun g hg => (ht g hg).1,?_,fun g hg => (ht g hg).2.2.1,fun g hg => (ht g hg).2.2.2,
     Q,hQ,hn,cut_box hQ,cut_mark hQ,?_⟩
-  · have hsum: (∑ f ∈ S,(shape4 f).b) ≤ 338:=by
+  · have hsum: (∑ f ∈ S,(shape4 f).b) ≤ 342:=by
       have he:=Join03.shape_product S (fun f => f) (fun f hf => (fac.1 f hf).ne_zero)
       exact he.1.ge.trans (hsub fac.2.2.1).1
     refine card_biUnion_le.trans ((sum_le_sum (fun g hg => (ht g hg).1)).trans ?_)
@@ -367,20 +367,20 @@ theorem regular_cover (good:Part21.Good w Γ s) {H:Head w} (full:H.Full)
 /-- Family-level output at the low-window parameters. Each regular mark
 off the head has a native witness, and failure of retention forces the
 same order-four equation to be proper at that witness. -/
-theorem regular_family {u:P1.Words} {del:Finset P1.I} {M:P1.ModelAt 34047 u del}
-    (F:P1.FamilyAt 179584 M Γ) (hi:M.overhead ≤ 2418) :
+theorem regular_family {u:P1.Words} {del:Finset P1.I} {M:P1.ModelAt 34067 u del}
+    (F:P1.FamilyAt 179574 M Γ) (hi:M.overhead ≤ 2415) :
     ∃ R:Row 4,Point Γ F.scalar R ∧
     ∃ H:Head M.word,H.Full ∧
     ∃ S,RadicalFactors (Part21.generic R) S ∧
       (∀ a ∈ Γ,∃ g ∈ S,g ∈ mark F.scalar a) ∧
     ∃ T:Jets → Finset Surface,
       (∀ g ∈ S,(T g).card ≤ (shape4 g).b * 32160) ∧
-      (S.biUnion T).card ≤ 338 * 32160 ∧
+      (S.biUnion T).card ≤ 342 * 32160 ∧
       (∀ g ∈ S,(T g).Nonempty → ∃ q:Jets,¬ g ∣ q ∧ InBox (shape4 q) Part41.bank ∧
         (∀ a ∈ Γ,q ∈ mark F.scalar a ^ delay M.word g) ∧
         ∀ P ∈ T g,(Ideal.span {g,q}).IsMinimalPrime P ∧ pderiv 3 g ∉ P) ∧
     ∃ Q ∈ cutRows Γ F.scalar,Q ≠ 0 ∧ InBox (shape4 (Part21.generic Q)) Part41.bank ∧
-      K1_13.TrueWeightLE Q 4315730825 ∧
+      K1_13.TrueWeightLE Q 4315587326 ∧
       (∀ a ∈ Γ,Part21.generic Q ∈ mark F.scalar a ^ 4) ∧
       ∀ g ∈ S,∀ a ∈ Γ,H.product ∉ mark F.scalar a → g ∈ mark F.scalar a →
         pderiv 3 g ∉ mark F.scalar a → ∃ P ∈ T g,Witness F.scalar a P ∧

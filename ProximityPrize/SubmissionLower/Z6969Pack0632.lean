@@ -42,7 +42,7 @@ section Merged_Z6969Pack0629
 -- Source: Research6969.TransitionClassification
 section Z6969Source0632TC
 namespace Research6969.TransitionClassification
-abbrev agreement : ℕ := 179584
+abbrev agreement : ℕ := 179574
 end Research6969.TransitionClassification
 end Z6969Source0632TC
 

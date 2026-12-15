@@ -340,7 +340,7 @@ theorem continued_marks_of_integration_79 {w Γ s} (hm : Koala6979.Part19.Messag
   have hmc := hm.mono hΓc_sub
   obtain ⟨hloc, hwt_sum⟩ := Koala6978.Jet4.Descent.cutCycle_bounds_77 hF hFt hQ1
   have hdegΓ : ∀ γ ∈ Γc, (s γ).natDegree < K1_13.taylorLength := fun γ hγ =>
-    (hmc.degree γ hγ).trans_lt (by decide : 133489 < K1_13.taylorLength)
+    (hmc.degree γ hγ).trans_lt (by decide : 133486 < K1_13.taylorLength)
   have hinjPt : Set.InjOn (K1_13_6_3.markPoint s) (Γc : Set K1.K) :=
     P0_9_6_3.markPoint_inj hmc.distinct hdegΓ
   have hmemDeg : (toGeneric (K1_13_6.membershipTest F)).totalDegree ≤

@@ -184,7 +184,7 @@ theorem prices (D:Proof07.Retained hm) (full:H.Full)
 open K1_13 (Geom embed)
 open K1_13_6 (GenericField)
 open Koala6978.Jet4.Row4Bank24000 (jetColumns24000)
-open Proof07.Retained (Fees85)
+open Proof07.Retained (Allow86)
 
 local instance:Fact (Nat.Prime K1.p):= ⟨Koala6978.Jet4.AlgGeo.k1_p_prime⟩
 local instance:CharP Geom K1.p:=charP_of_injective_ringHom embed.injective K1.p
@@ -193,36 +193,26 @@ local instance:CharP (Polynomial Geom) K1.p:=
 local instance:CharP GenericField K1.p:=
   charP_of_injective_ringHom (IsFractionRing.injective (Polynomial Geom) GenericField) K1.p
 
-private theorem broad85 (D:Proof07.Retained hm) (full:H.Full)
+
+private theorem broad86 (D:Proof07.Retained hm) (full:H.Full)
     (branches:∀ P ∈ D.T,Branch w P) (avoid:∀ P ∈ D.T,H.product ∉ P)
-    (hn:W ≠ 0) (hw:InBox (shape4 W) «X») (ho:Part41.OnAll D.data d W)
-    (hx:InBox «X» bank) (gap:32160*«X».j ≤ 13920*«X».b)
-    (fee:∀ u v, Fees85 u v → dot v (clip «X») < 1920*u*d*(cap+1)) :
+    (hn:W ≠ 0) (hw:InBox (shape4 W) bank) (ho:Part41.OnAll D.data d W)
+    (hf:Join03.Forced86 (fun P => (D.bin P).card) branches W)
+    (bill:Allow86 (shape4 W) d cap) :
     (∑ P ∈ D.T,(D.bin P).card) ≤ cap:=by
-  have source85:D.Source85 jetColumns24000:=
+  have src:D.Source86 jetColumns24000:=
     ⟨columns_down,columns_box,columns_card,cases_on branches,
       retained_supply (fun P => (D.bin P).card) branches⟩
   rw [← D.paid_card]
-  obtain ⟨big,k,a,sp⟩:=Proof05.split_at 350 hn
-  refine D.panel85 source85 fee (Or.inr ⟨rfl,gap⟩) hx hn hw ho sp ?_
-  intro i hi
-  have hd:a i ∣ W:=by
-    rw [sp.eq]
-    exact (dvd_prod_of_mem a hi).trans (dvd_mul_left _ _)
-  have hb:=Proof05.box_trans (Proof05.box_trans (Proof05.box_dvd hn hd) hw) hx
-  obtain ⟨hir,hlt⟩:=sp.small i hi
+  refine Proof07.Retained.settle86 src (W:=W) (r:=d) ⟨hn,ho,hw,?_,bill,hf⟩
+  intro f hir hd hlt
+  have hb:=Proof05.box_trans (Proof05.box_dvd hn hd) hw
   have hs:=small D full avoid hir (hb.1.trans_lt (by decide:bank.b < K1.p))
-    (fun h => full_item (head_weight H) (eligible D hir hb h) hlt)
+    (fun h => medium86 (head_weight H) (eligible D hir hb h) hlt)
   have hc:=Part41.direct_price D.data D.mixed hir.ne_zero
     (hs.input branches avoid)
   rw [mul_one] at hc
   exact hc
-
-private theorem wideGood85 (z:Shape) :
-    InBox (box85 z 0) (wide85 z) ∧ InBox (wide85 z) bank ∧
-    32160*(wide85 z).j ≤ 13920*(wide85 z).b:=by
-  simp only [InBox,wide85,box85,Part41.residual,bank]
-  omega
 
 theorem strategy_at (D:Proof07.Retained hm) (full:H.Full)
     (branches: ∀ P ∈ D.T,Branch w P) (avoid: ∀ P ∈ D.T,H.product ∉ P) :
@@ -241,22 +231,44 @@ theorem strategy_at (D:Proof07.Retained hm) (full:H.Full)
   have hr:=head_route H
   cases hr with
   | initial h =>
-    exact le_trans (broad85 D full branches avoid hn hw ho ⟨le_rfl,le_rfl,le_rfl⟩
-      (by decide) Proof07.Retained.full_fee85) h
+    obtain ⟨V,hv,hB,hO,hF⟩:=initial86 (fun P => (D.bin P).card) branches
+    have base:Allow86 bank 450 255890000000000000:=by unfold Allow86; decide
+    exact broad86 D full branches avoid hv hB hO hF (base.mono hB h)
   | panel hj fee =>
-    obtain ⟨V,_,hv,hvB,hvo,_⟩:=flex85 D branches avoid ne (pos hj) 0 (Or.inl rfl)
-    obtain ⟨sub,bank',gap⟩:=wideGood85 (shape4 H.product)
-    exact broad85 D full branches avoid hv (Proof05.box_trans hvB sub) hvo bank' gap fee
+    have hpos:=pos hj
+    have hs:InBox ⟨1,3,1⟩ (shape4 H.product):=by
+      have := Proof07.index_range H.product
+      unfold InBox
+      dsimp
+      omega
+    obtain ⟨V,hv,hB,hO,hF⟩:=divided86 (fun P => (D.bin P).card) branches H hs avoid
+      ((head_weight H).trans_lt (by decide :71 < 335))
+    have hs':InBox (shape4 V) (box85 (shape4 H.product) 0):=
+      ⟨hB.1,hB.2.1,hB.2.2.trans (Nat.sub_le_sub_left (Nat.mul_le_mul_left 434 hpos) 4320)⟩
+    exact broad86 D full branches avoid hv
+      (Proof05.box_trans hs' ⟨Nat.sub_le _ _,Nat.sub_le _ _,Nat.sub_le _ _⟩)
+      hO hF (fee.mono hs' le_rfl)
   | packing hb hj hv n short s v pack ok bound hp ht fee =>
     have hpos:=pos (by omega)
     obtain ⟨V,F,hv0,hvB,hvo,hf,hfB,hon⟩:=flex85 D branches avoid ne hpos n short
-    have hcut:InBox ⟨6,5,1⟩ (shape4 H.product):=⟨hb,hj,hpos⟩
+    have hcut:InBox ⟨5,5,1⟩ (shape4 H.product):=⟨hb,hj,hpos⟩
+    have old:InBox (box85 (shape4 H.product) n) bank:=
+      ⟨Nat.sub_le _ _,Nat.sub_le _ _,Nat.sub_le _ _⟩
+    have paid:=prices D full branches avoid (raise_pack pack 288)
+      (fun _ => boosted_item (head_weight H) hcut hv ok) fee (Or.inl rfl)
+      old hp ht hv0 hvB hf (Proof05.box_trans hfB bound) hon
+    exact paid.bound avoid D.mixed (k:=393) (Or.inr ⟨rfl,rfl,rfl⟩)
+      hv0 (Proof05.box_trans hvB old) hvo
+  | strong hb hj hv n short s v pack ok bound hp ht fee =>
+    have hpos:=pos (by omega)
+    obtain ⟨V,F,hv0,hvB,hvo,hf,hfB,hon⟩:=flex85 D branches avoid ne hpos n short
+    have hcut:InBox ⟨5,5,1⟩ (shape4 H.product):=⟨hb,hj,hpos⟩
     have old:InBox (box85 (shape4 H.product) n) bank:=
       ⟨Nat.sub_le _ _,Nat.sub_le _ _,Nat.sub_le _ _⟩
     have paid:=prices D full branches avoid (raise_pack pack 293)
-      (fun _ => boosted_item (head_weight H) hcut hv ok) fee (Or.inl rfl)
+      (fun _ => booster_item (head_weight H) hcut hv ok) fee (Or.inl rfl)
       old hp ht hv0 hvB hf (Proof05.box_trans hfB bound) hon
-    exact paid.bound avoid D.mixed (k:=399) (Or.inr ⟨rfl,rfl,rfl⟩)
+    exact paid.bound86 avoid D.mixed
       hv0 (Proof05.box_trans hvB old) hvo
   | crossed hj n l tab h =>
     have paid:=cut D full avoid
@@ -279,7 +291,7 @@ theorem strategy (D:Proof07.Retained hm) (full:H.Full)
 
 theorem accounting (D:Proof07.Retained hm) (full:H.Full)
     (branches: ∀ P ∈ D.T,Branch w P) (avoid: ∀ P ∈ D.T,H.product ∉ P) :
-    charge H + D.paid.card ≤ 256600000000000000:=by
+    charge H + D.paid.card ≤ 255890000000000000:=by
   have hs:= (strategy D full branches avoid).bound avoid D.mixed
   have hf:charge H ≤ Part27.combinedBudget:=head_fee H
   rw [D.paid_card]
@@ -352,17 +364,17 @@ theorem settle (msg:Part19.Messages6979 w Γ s) (full:H.Full)
     (hf:L.price (shape4 H.product).b (shape4 H.product).j ≤ charge H)
     (inc: ∀ f ∈ S,∀ a ∈ (L.assemble hs hc).live,f ∈ mark s a →
       ∀ P ∈ L.primes f,Witness s a P → L.allowed f a P → AtPrime s a P) :
-    Γ.card ≤ 274749167923939446 ∧ Γ.card ≤ 274749167923939446:=
+    Γ.card ≤ 274751108865957207 ∧ Γ.card ≤ 274751108865957207:=
   L.settle hp hs hc (payable msg full L hs hc hf inc)
 
-theorem family {u:P1.Words} {del:Finset P1.I} (M:P1.ModelAt 34047 u del)
-    (F:P1.FamilyAt 179584 M Γ) (lo:1 ≤ M.overhead) (hi:M.overhead ≤ 2418) :
+theorem family {u:P1.Words} {del:Finset P1.I} (M:P1.ModelAt 34067 u del)
+    (F:P1.FamilyAt 179574 M Γ) (lo:1 ≤ M.overhead) (hi:M.overhead ≤ 2415) :
     ∃ (msg:Part19.Messages6979 M.word Γ F.scalar) (H:Head M.word),
-      H.Full ∧ charge H ≤ 256600000000000000 ∧
+      H.Full ∧ charge H ≤ 255890000000000000 ∧
       (∀ D:Proof07.Retained msg,∀ hb: (∀ P ∈ D.T,Branch M.word P),
         (∀ P ∈ D.T,H.product ∉ P) →
-        Strategy H hb (fun P => (D.bin P).card) (256600000000000000 - charge H) ∧
-        charge H + D.paid.card ≤ 256600000000000000) ∧
+        Strategy H hb (fun P => (D.bin P).card) (255890000000000000 - charge H) ∧
+        charge H + D.paid.card ≤ 255890000000000000) ∧
       ∃ R,Point Γ F.scalar R ∧ ∃ S,RadicalFactors (Part21.generic R) S ∧
         ∀ a ∈ Γ,∃ g ∈ S,g ∈ mark F.scalar a:=by
   have good:=Part21.good_of_family F hi

@@ -37,7 +37,7 @@ set_option maxRecDepth 12000
 theorem layer_physical {Γ s} (b : Bank) (w : I → K) (P : PoleData Γ s) (L : ResidueChart P)
     (W : Window b P.H.natDegree) (u t n z : ℕ) (hu : u≤b.box.b+b.box.j)
     (huFull : u+b.box.j ≤ b.box.b)
-    (hC : W.seed=11800 ∨ W.seed=19100)
+    (hC : W.seed=10900 ∨ W.seed=17700)
     (cut : P0_9_4_1.cut b+(b.box.b+b.box.j)*P.H.natDegree-W.loss ≤
       t+(b.box.b+b.box.j-u)*P.H.natDegree)
     (enough : n + 262144*((W.seed+1)*b.nodeRank) + P.H.natDegree*LayerCard.cost b.box u W.seed z ≤

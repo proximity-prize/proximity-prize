@@ -17,7 +17,7 @@ open Finset
 open scoped BigOperators
 
 def fullSource : CJ0.Source := ⟨77, 105, 32, 14, CJ0.fullBox 105 32 14⟩
-def cut (q : ℕ) := 32
+def cut (q : ℕ) := min 32 (79 - q / 2)
 def source : CJ0.Source := {fullSource with
   E := fullSource.E.filter fun j => j.b + j.c ≤ cut j.q}
 
@@ -292,7 +292,7 @@ theorem native_shape : ShapeOK source := by
     unfold cut at *
     omega
 
-private def runLength (c b : ℕ) := 105 - (b + c) + 1
+private def runLength (c b : ℕ) := min 105 (159 - 2 * (b + c)) + 1 - (b + c)
 private def bRange (c : ℕ) := range (32 - 2*c + 1)
 private theorem explicit_box : source.E = (range 15).sigma fun c =>
       (bRange c).sigma fun b => range (runLength c b) := by
@@ -317,11 +317,11 @@ private theorem box_total : (∑ j ∈ source.E, j.q) = ∑ c ∈ range 15, tota
 private theorem box_index : (∑ j ∈ source.E, j.v) = ∑ c ∈ range 15, indexRow c := by
   simp only [explicit_box, sum_sigma, indexRow, bRange, runLength, Jet.v, Jet.b, Jet.c,
     sum_const, card_range, smul_eq_mul]
-private theorem row0 : countRow 0 = 2970 ∧ totalRow 0 = 178189 ∧ indexRow 0 = 44528 := by decide +kernel
-private theorem row1 : countRow 1 = 2790 ∧ totalRow 1 = 167555 ∧ indexRow 1 = 44950 := by decide +kernel
-private theorem row2 : countRow 2 = 2610 ∧ totalRow 2 = 156890 ∧ indexRow 2 = 44950 := by decide +kernel
-private theorem row3 : countRow 3 = 2430 ∧ totalRow 3 = 146196 ∧ indexRow 3 = 44532 := by decide +kernel
-private theorem row4 : countRow 4 = 2250 ∧ totalRow 4 = 135475 ∧ indexRow 4 = 43700 := by decide +kernel
+private theorem row0 : countRow 0 = 2940 ∧ totalRow 0 = 175134 ∧ indexRow 0 = 43608 := by decide +kernel
+private theorem row1 : countRow 1 = 2770 ∧ totalRow 1 = 165505 ∧ indexRow 1 = 44330 := by decide +kernel
+private theorem row2 : countRow 2 = 2598 ∧ totalRow 2 = 155652 ∧ indexRow 2 = 44574 := by decide +kernel
+private theorem row3 : countRow 3 = 2424 ∧ totalRow 3 = 145573 ∧ indexRow 3 = 44342 := by decide +kernel
+private theorem row4 : countRow 4 = 2248 ∧ totalRow 4 = 135266 ∧ indexRow 4 = 43636 := by decide +kernel
 private theorem row5 : countRow 5 = 2070 ∧ totalRow 5 = 124729 ∧ indexRow 5 = 42458 := by decide +kernel
 private theorem row6 : countRow 6 = 1890 ∧ totalRow 6 = 113960 ∧ indexRow 6 = 40810 := by decide +kernel
 private theorem row7 : countRow 7 = 1710 ∧ totalRow 7 = 103170 ∧ indexRow 7 = 38760 := by decide +kernel
@@ -335,7 +335,7 @@ private theorem row14 : countRow 14 = 450 ∧ totalRow 14 = 27220 ∧ indexRow 1
 private theorem sum_rows (f : ℕ → ℕ) : (∑ i ∈ range 15, f i) =
     f 0 + f 1 + f 2 + f 3 + f 4 + f 5 + f 6 + f 7 + f 8 + f 9 + f 10 + f 11 + f 12 + f 13 + f 14 := by
   simp only [sum_range_succ, sum_range_zero, zero_add]
-theorem moments : source.E.card = 25650 ∧ (∑ j ∈ source.E, j.q) = 1544890 ∧ (∑ j ∈ source.E, j.v) = 525680 := by
+theorem moments : source.E.card = 25580 ∧ (∑ j ∈ source.E, j.q) = 1537715 ∧ (∑ j ∈ source.E, j.v) = 523510 := by
   refine ⟨?_, ?_, ?_⟩
   · rw [box_count, sum_rows, row0.1, row1.1, row2.1, row3.1, row4.1, row5.1, row6.1, row7.1, row8.1, row9.1, row10.1, row11.1, row12.1, row13.1, row14.1]
   · rw [box_total, sum_rows, row0.2.1, row1.2.1, row2.2.1, row3.2.1, row4.2.1, row5.2.1, row6.2.1, row7.2.1, row8.2.1, row9.2.1, row10.2.1, row11.2.1, row12.2.1, row13.2.1, row14.2.1]

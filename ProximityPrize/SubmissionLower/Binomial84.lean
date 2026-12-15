@@ -217,6 +217,56 @@ theorem common {B a l C : ℕ} {N D : F[X]} {s : Finset ι} {n : ι → ℕ} {f 
     rw [← eq,add_sub_cancel_left,← mul_assoc,← mul_pow,neg_one_mul,neg_neg,one_pow,one_mul] at top
     exact top
 
+theorem step {B a l C d : ℕ} {N D : F[X]} {s : Finset ι} {n : ι → ℕ} {f : ι → F[X]}
+    (hN1 : N.natDegree ≤ 1) (hD1 : D.natDegree ≤ 1)
+    (hn : ∀ i ∈ s, n i ≤ B) (hf : ∀ i ∈ s, (f i).natDegree ≤ C)
+    (ha : a ≤ B) (hl : l ≤ a)
+    (ih : ∀ k<a,Bundle D l (C+B+d-l) (N^(d+k) * cleared B N D s n f k)) :
+    Bundle D l (C+B+d-l) (N^(d+a) * cleared B N D s n f a) := by
+    let V := fun i => (Nat.choose (B-n i) a : F[X]) * f i * N^(n i) * D^(B-n i-a)
+    have hV : (∑ i ∈ s,V i).natDegree ≤ C+(B-a):=by
+      apply natDegree_sum_le_of_forall_le
+      intro i hi
+      unfold V
+      by_cases h : a ≤ B-n i
+      · have h₀ : (N^(n i)).natDegree ≤ n i := natDegree_pow_le.trans (by simpa using Nat.mul_le_mul_left (n i) hN1)
+        have h₁ : (D^(B-n i-a)).natDegree ≤ B-n i-a := natDegree_pow_le.trans (by simpa using Nat.mul_le_mul_left (B-n i-a) hD1)
+        have h₂ : ((Nat.choose (B-n i) a : F[X]) * f i).natDegree ≤ C :=
+          natDegree_mul_le.trans (by rw [natDegree_natCast,zero_add]; exact hf i hi)
+        refine natDegree_mul_le.trans ((Nat.add_le_add (natDegree_mul_le.trans (Nat.add_le_add h₂ h₀)) h₁).trans ?_)
+        have := hn i hi
+        omega
+      · rw [Nat.choose_eq_zero_of_lt (by omega : B-n i < a)]
+        simp
+    have right : Bundle D l (C+B-l) ((∑ i ∈ s,V i) * D^a):=by
+      refine ⟨(∑ i ∈ s,V i) * D^(a-l),?_,?_⟩
+      · rw [mul_assoc,← pow_add,Nat.sub_add_cancel hl]
+      · have hdp : (D^(a-l)).natDegree ≤ a-l := natDegree_pow_le.trans
+          (by simpa using Nat.mul_le_mul_left (a-l) hD1)
+        exact natDegree_mul_le.trans ((Nat.add_le_add hV hdp).trans (by omega))
+    have hp : (N^d).natDegree ≤ d :=
+      natDegree_pow_le.trans (by simpa using Nat.mul_le_mul_left d hN1)
+    have lifted : Bundle D l (C+B+d-l) (N^d*((∑ i ∈ s,V i) * D^a)) :=
+      right.enlarge _ hp (by omega)
+    let g := fun k => (-1:F[X])^k * (Nat.choose (B-k) (a-k):F[X]) *
+      N^k * cleared B N D s n f k
+    have prev : Bundle D l (C+B+d-l) (N^d*(∑ k ∈ range a,g k)):=by
+      rw [mul_sum]
+      apply Bundle.sum
+      intro k hk
+      unfold g
+      rw [mul_assoc, mul_left_comm,←mul_assoc (N^d) (N^k),←pow_add]
+      exact (ih k (mem_range.mp hk)).scalar _
+        (Nat.eq_zero_of_le_zero (natDegree_mul_le.trans (by simp)))
+    have eq := reverse_sum B a N D s n f hn
+    rw [sum_range_succ,Nat.sub_self,Nat.choose_zero_right,Nat.cast_one,mul_one,mul_assoc] at eq
+    have top := (lifted.diff prev).scalar ((-1:F[X])^a) (by simp)
+    change (∑ k ∈ range a,g k) + (-1:F[X])^a *
+      (N^a * cleared B N D s n f a) = (∑ i ∈ s,V i) * D^a at eq
+    rw [← eq, mul_add, add_sub_cancel_left, mul_left_comm (N^d) ((-1:F[X])^a),
+       ← mul_assoc,← mul_pow,neg_one_mul,neg_neg,one_pow,one_mul,←mul_assoc,←pow_add] at top
+    exact top
+
 theorem Bundle.finish {N D p:F[X]} {q l C t:ℕ}
     (h:Bundle D l (C-l) (N^q*p))
     (hN : X ∣ N) (hnz : N ≠ 0) (hD : D.eval 0 ≠ 0)

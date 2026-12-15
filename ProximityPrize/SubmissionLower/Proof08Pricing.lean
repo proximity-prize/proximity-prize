@@ -116,13 +116,16 @@ structure Plan where
   limit:ℕ
 
 def full:Plan:=
-  ⟨349,69,23,349,0,⟨0,0,0⟩,1,32160,2045295675469287659,11084160280294008399,0⟩
+  ⟨334,66,22,334,0,⟨0,0,0⟩,1,4663200,1860000000000000000,10449999999999998080,0⟩
 
 def divided:Plan:=
-  ⟨312,62,20,312,16,⟨0,0,0⟩,293,13920,695901692145312460800,3983174634819695155200,0⟩
+  ⟨334,66,22,334,0,⟨0,0,0⟩,1,0,0,15042999999999998080,0⟩
 
 def boosted:Plan:=
-  ⟨312,62,20,312,42,⟨6,5,1⟩,293,13920,732500000000000000000,2732634828381900674063,0⟩
+  ⟨312,62,20,312,42,⟨5,5,1⟩,288,13920,720000000000000000000,2800000000000000000000,0⟩
+
+def booster:Plan:=
+  ⟨325,65,21,325,42,⟨5,5,1⟩,293,13920,750000000000000000000,3050000000000000000000,0⟩
 
 def pref (b j «X» «Y» «Z» limit:ℕ):Plan:=
   ⟨«X»,«Y»,«Z»,«X»+5*«Y»,b+5*j,⟨b,j,Part28.third b j⟩,0,0,0,0,limit⟩
@@ -154,7 +157,7 @@ def cap (p:Plan) (x y:ℕ):Shape:= ⟨x,y,min p.«Z» (y/3)⟩
 /-- Certificate at the exact shape. The chart can be enlarged at will. -/
 def Paid (p:Plan) (x y:ℕ):Prop:=
   ∃ (e:ℕ) (s:Shape),10 < e ∧ (e ≤ certifiedDelay x y p.v ∨
-      (313 ≤ x+5*y ∧ e = 296 ∧ p.cut = ⟨0,0,0⟩)) ∧
+      (300 ≤ x+5*y ∧ e = 286 ∧ p.cut = ⟨0,0,0⟩)) ∧
     InBox (cap p x y) s ∧ Allows p x y (fee p s e)
 
 /-- A closed rectangle intersected with the three oblique shape constraints. -/
@@ -173,7 +176,7 @@ private theorem corner_mono {a i x y:ℕ} (hx:a ≤ x) (hy:i ≤ y) :
   split_ifs <;> omega
 
 private theorem delay_cut {a i x y v e:ℕ} (hx:a ≤ x) (hy:i ≤ y)
-    (hn:0 < x+5*y) (hv:v ≤ 70)
+    (hn:0 < x+5*y) (hv:v ≤ 71)
     (he:e ≤ floor85 i ∨ e ≤ corner a i ∨
       allowance < (a+5*i)*(mass-(e-1)*supportSize)+v*(mass-14*supportSize)) :
     e ≤ certifiedDelay x y v:=by
@@ -192,7 +195,7 @@ private theorem delay_cut {a i x y v e:ℕ} (hx:a ≤ x) (hy:i ≤ y)
 /-- The lower corner pays for the delay and gives the smaller quota.
 The upper corner provides the enlarged equations and common chart. -/
 theorem tile {p:Plan} {a i b j:ℕ} (e:ℕ)
-    (h:0 < a ∧ p.v ≤ 70 ∧ 10 < e ∧ (e ≤ floor85 i ∨ e ≤ corner a i ∨
+    (h:0 < a ∧ p.v ≤ 71 ∧ 10 < e ∧ (e ≤ floor85 i ∨ e ≤ corner a i ∨
       allowance < (a+5*i)*(mass-(e-1)*supportSize)+p.v*(mass-14*supportSize)))
     (hf:Allows p a i (fee p (cap p b j) e)):Covers p a i b j:=by
   intro x y hx hy hb hj _ _ _ _
@@ -201,12 +204,12 @@ theorem tile {p:Plan} {a i b j:ℕ} (e:ℕ)
   exact ⟨hb,hj,min_le_min le_rfl (Nat.div_le_div_right hj)⟩
 
 theorem EscapeTile {p:Plan} {a i b j:ℕ}
-    (h:313 ≤ a+5*i ∧ p.cut.b = 0 ∧ p.cut.j = 0 ∧ p.cut.t = 0)
-    (hf:Allows p a i (fee p (cap p b j) 296)):Covers p a i b j:=by
+    (h:300 ≤ a+5*i ∧ p.cut.b = 0 ∧ p.cut.j = 0 ∧ p.cut.t = 0)
+    (hf:Allows p a i (fee p (cap p b j) 286)):Covers p a i b j:=by
   intro x y hx hy hb hj _ _ _ _
   obtain ⟨ha,hb',hj',ht'⟩:=h
   have eq:p.cut = ⟨0,0,0⟩:=by cases heq:p.cut; rw [heq] at hb' hj' ht'; simp_all
-  refine ⟨296,cap p b j,by decide,Or.inr ⟨by omega,rfl,eq⟩,?_,hf.mono hx hy le_rfl⟩
+  refine ⟨286,cap p b j,by decide,Or.inr ⟨by omega,rfl,eq⟩,?_,hf.mono hx hy le_rfl⟩
   exact ⟨hb,hj,min_le_min le_rfl (Nat.div_le_div_right hj)⟩
 
 theorem empty_tile {p:Plan} {a i b j:ℕ}

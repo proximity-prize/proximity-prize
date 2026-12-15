@@ -131,7 +131,7 @@ theorem stable_count (hm:Messages6979 w L s)
     (hu:Upper (chartSlices GenericField hb hj) P d B)
     (hp:P.IsPrime) (hg:graph F ≤ P) (ho:openCoord F ∉ P)
     (st:Solve14.Stable (Solve14.vector F) P) (hx:Solve14.testRow F 0 ∈ P)
-    (light:TrueWeightLE F 29300067) (minP:MinimalTail F P)
+    (light:TrueWeightLE F 29770787) (minP:MinimalTail F P)
     (hd:dimension P = d) (small:d = 1 ∨ d = 2)
     (inc: ∀ a ∈ L,P ≤ point s a) (reg: ∀ a ∈ L,openCoord F ∉ point s a) :
     (L.card:ℝ) ≤ rate d * delta (chartSlices GenericField hb hj) P d:=by

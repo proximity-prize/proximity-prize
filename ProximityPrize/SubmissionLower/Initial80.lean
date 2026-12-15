@@ -223,7 +223,7 @@ theorem point_bound (Xr : Root R) {I} (h : I ∈ batch Xr) : ∀ k, sectionDegre
   have live := Xr.live m.1
   exact sys.point (r:=9) (e:=7) (by decide) h live.1
     (free_nz R 14) (free_cap R 14) (by decide) (free_seed_small 14)
-    (R.fixedFree 14) (live.2 14).1 (free_nz R 19) (free_cap R 19)
+    (R.fixedFree 14) (live.2.1 14).1 (free_nz R 19) (free_cap R 19)
     (by decide) (free_seed_small 19) (by decide) (m.2.2 14 (by decide)) (m.2.2 19 (by decide))
     ⟨0,58,13,544⟩ (by decide) (by intro j;fin_cases j <;> decide +kernel)
 
@@ -266,7 +266,7 @@ theorem mini_bound (Xr : Root R) {I} (h : I ∈ miniBatch Xr) : ∀ k, sectionDe
   have live := Xr.live m.1
   exact sys.point (r:=5) (e:=4) (by decide) h live.1
     (free_nz R 4) (free_cap R 4) (by decide) (free_seed_small 4)
-    (R.fixedFree 4) (live.2 4).1 (free_nz R 14) (free_cap R 14)
+    (R.fixedFree 4) (live.2.1 4).1 (free_nz R 14) (free_cap R 14)
     (by decide) (free_seed_small 14) (by decide) (m.2.2 4 (by decide)) (m.2.2 14 (by decide))
     ⟨0,68,15,639⟩ (by decide) (by intro j;fin_cases j <;> decide +kernel)
 

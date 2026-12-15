@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.Oct86Cover
 import ProximityPrize.SubmissionLower.Opt6972FastCover
 import ProximityPrize.SubmissionLower.Band78A1_HelperForbid
 import ProximityPrize.SubmissionLower.Band78A1_PairBanks
@@ -5,7 +6,7 @@ import ProximityPrize.SubmissionLower.Band78A1_PairBanks
 set_option Elab.async false
 set_option autoImplicit true
 set_option maxRecDepth 30000
-set_option maxHeartbeats 8000000
+set_option maxHeartbeats 42000000
 
 namespace Koala6978.Band78A1.RescueSrc
 noncomputable section
@@ -31,135 +32,22 @@ private theorem bank_ok (m b j u N P : ℕ)
   exact ⟨by change P1_7_1.nodeRows ⟨m, b, j, u⟩ = N; omega,
     ZPoleFast.certified_of_fast b j P jb pole, small⟩
 
-private theorem avoiding_of_tri_cover (req : Request) (ends : List ℕ)
-    (hr : P3_7_1.BankOK req.bank) (hsl : req.slope = 1)
-    (hJ : req.shape.J < 131071 - 2519) (hU : req.shape.U < K1.p)
-    (hres : 2 * req.reserve ≤ req.shape.B)
-    (hw : Lower6960.HelperSource.WidthGuard req.bank 179584 2419 req.reserve)
-    (hcov : Cover (Triangular req) 2519 2419 ends)
-    {h : ℕ} (lo : 2419 ≤ h) (hi : h ≤ 2519)
-    {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    {G : Jet} (M : HelperPhysicalModel.Model Crt G)
-    (irr : Irreducible G) (sl : 0 < G.natDegree) (us : UsesSeed G)
-    (hdeg : req.jet ≤ jetDegree G)
-    (hwt : req.weight ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) M.raw)
-    (hseed : req.seed ≤ seedDegree G) :
-    ∃ Q ∈ evaluated Crt word req.shape (req.top h - 1), ¬ G ∣ Q := by
-  obtain ⟨a, b, ha, hb, _, htri⟩ := covered hcov lo hi
-  have hp : 0 < h := by omega
-  have hl : h ≤ 131070 := by omega
-  have hwide := Lower6960.HelperSource.width_at_height req.bank 179584 2419 h req.reserve
-    lo (hi.trans (by decide)) hres hw
-  have hnz : 0 < req.top h := (Nat.zero_le _).trans_lt hwide
-  have hpos := triangle_positive req hp ha hb (hJ.trans_le (by omega)) (by omega) htri
-  by_contra all
-  push Not at all
-  exact HelperAvoidance.triangle_contradiction hp hl Crt word req.bank M irr.ne_zero
-    hdeg (hsl ▸ sl) hwt hseed hr.moment.2 hnz hwide.le hr.nodes hr.moment.1 hpos fun W hW P hP => by
-      apply RectangularHelperShift.common_power hp hW Crt word req.shape _ irr sl us hU _ P hP
-      rw [RectangularHelperShift.all_axes]; exact all
-
-private theorem avoiding_of_rect_cover (req : Request) (sh : ℕ) (ends : List ℕ)
-    (hsh : sh ≤ req.shape.U)
-    (hr : P3_7_1.BankOK req.bank) (hsl : req.slope = 1)
-    (hJ : req.shape.J < 131071 - 2519) (hU : req.shape.U < K1.p)
-    (hres : 2 * req.reserve ≤ req.shape.B)
-    (hw : Lower6960.HelperSource.WidthGuard req.bank 179584 2419 req.reserve)
-    (hcov : Cover (Rectangle req sh) 2519 2419 ends)
-    {h : ℕ} (lo : 2419 ≤ h) (hi : h ≤ 2519)
-    {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    {G : Jet} (M : HelperPhysicalModel.Model Crt G)
-    (irr : Irreducible G) (sl : 0 < G.natDegree) (us : UsesSeed G)
-    (hdeg : req.jet ≤ jetDegree G)
-    (hwt : req.weight ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) M.raw)
-    (hseed : 2 * req.seed - 1 ≤ seedDegree G) :
-    ∃ Q ∈ evaluated Crt word req.shape (req.top h - 1), ¬ G ∣ Q := by
-  obtain ⟨a, b, ha, hb, _, hrect⟩ := covered hcov lo hi
-  have hp : 0 < h := by omega
-  have hl : h ≤ 131070 := by omega
-  have hwide := Lower6960.HelperSource.width_at_height req.bank 179584 2419 h req.reserve
-    lo (hi.trans (by decide)) hres hw
-  have hnz : 0 < req.top h := (Nat.zero_le _).trans_lt hwide
-  have hpos := rectangle_positive req sh hp ha hb (hJ.trans_le (by omega)) (by omega) hrect
-  have haxSum := hseed.trans (Koala6978.RectHelper.seedDegree_le_axis_sum G)
-  have hsum : HelperWindowIntervals.box req.shape.U sh 0 + HelperWindowIntervals.box req.shape.U sh 1 ≤ req.shape.U := by
-    simp [HelperWindowIntervals.box]; omega
-  by_cases h1 : req.seed ≤ PadeNativeQuotient.axis G 1
-  · have hlow : ∀ z : Fin 2, HelperWindowIntervals.axis req.seed z ≤ PadeNativeQuotient.axis G z := by
-      intro z; fin_cases z
-      · simp [HelperWindowIntervals.axis]
-      · simpa [HelperWindowIntervals.axis] using h1
-    obtain ⟨Q, hQ, hnd⟩ := HelperAvoidance.rect_avoiding hp hl Crt word req.shape
-      (HelperWindowIntervals.box req.shape.U sh) (HelperWindowIntervals.axis req.seed)
-      M irr sl us hU hdeg (by omega) hwt hlow hsum hr.moment.2 hnz hwide.le hr.nodes.le hr.moment.1 hpos
-    exact ⟨Q, KoalaRect.rectEvaluated_le Crt word _ _ _ hQ, hnd⟩
-  · have h0 : req.seed ≤ PadeNativeQuotient.axis G 0 := by omega
-    have hlow : ∀ z : Fin 2, Koala6978.RectHelper.swapBox (HelperWindowIntervals.axis req.seed) z ≤ PadeNativeQuotient.axis G z := by
-      intro z; fin_cases z
-      · simpa [Koala6978.RectHelper.swapBox, HelperWindowIntervals.axis] using h0
-      · simp [Koala6978.RectHelper.swapBox, HelperWindowIntervals.axis]
-    have hsum' : Koala6978.RectHelper.swapBox (HelperWindowIntervals.box req.shape.U sh) 0 +
-        Koala6978.RectHelper.swapBox (HelperWindowIntervals.box req.shape.U sh) 1 ≤ req.shape.U := by
-      simp [Koala6978.RectHelper.swapBox, HelperWindowIntervals.box]; omega
-    have hpos' : KoalaRect.rectDebit h req.bank.nodeRows req.bank.poleMoment
-          (Koala6978.RectHelper.swapBox (HelperWindowIntervals.box req.shape.U sh)) +
-        ∑ W ∈ range (req.top h),
-          HelperAvoidance.debitAt req.shape h (req.top h) W req.jet req.slope req.weight
-            (HelperAvoidance.rectSlots (Koala6978.RectHelper.swapBox (HelperWindowIntervals.box req.shape.U sh))
-              (Koala6978.RectHelper.swapBox (HelperWindowIntervals.axis req.seed))) <
-        KoalaRect.area (Koala6978.RectHelper.swapBox (HelperWindowIntervals.box req.shape.U sh)) *
-          K1_14.shapeSum req.shape (fun q j => req.top h + j - q * (131071 - h)) := by
-      have hA : KoalaRect.area (Koala6978.RectHelper.swapBox (HelperWindowIntervals.box req.shape.U sh)) =
-          KoalaRect.area (HelperWindowIntervals.box req.shape.U sh) := by
-        simp [KoalaRect.area, Koala6978.RectHelper.swapBox]; ring
-      have hD : KoalaRect.rectDebit h req.bank.nodeRows req.bank.poleMoment
-          (Koala6978.RectHelper.swapBox (HelperWindowIntervals.box req.shape.U sh)) =
-          KoalaRect.rectDebit h req.bank.nodeRows req.bank.poleMoment (HelperWindowIntervals.box req.shape.U sh) := by
-        unfold KoalaRect.rectDebit
-        rw [hA]
-        have hs1 : Koala6978.RectHelper.swapBox (HelperWindowIntervals.box req.shape.U sh) 0 +
-            Koala6978.RectHelper.swapBox (HelperWindowIntervals.box req.shape.U sh) 1 =
-            HelperWindowIntervals.box req.shape.U sh 0 + HelperWindowIntervals.box req.shape.U sh 1 := by
-          simp [Koala6978.RectHelper.swapBox]; ring
-        rw [hs1]
-      have hS : ∀ W, HelperAvoidance.debitAt req.shape h (req.top h) W req.jet req.slope req.weight
-          (HelperAvoidance.rectSlots (Koala6978.RectHelper.swapBox (HelperWindowIntervals.box req.shape.U sh))
-            (Koala6978.RectHelper.swapBox (HelperWindowIntervals.axis req.seed))) =
-          HelperAvoidance.debitAt req.shape h (req.top h) W req.jet req.slope req.weight
-            (HelperAvoidance.rectSlots (HelperWindowIntervals.box req.shape.U sh) (HelperWindowIntervals.axis req.seed)) := by
-        intro W; congr 1; funext k; unfold HelperAvoidance.rectSlots
-        have hiff : (∀ z : Fin 2, k * Koala6978.RectHelper.swapBox (HelperWindowIntervals.axis req.seed) z ≤ Koala6978.RectHelper.swapBox (HelperWindowIntervals.box req.shape.U sh) z) ↔
-            (∀ z : Fin 2, k * HelperWindowIntervals.axis req.seed z ≤ HelperWindowIntervals.box req.shape.U sh z) := by
-          constructor <;> intro h z <;> fin_cases z
-          · simpa [Koala6978.RectHelper.swapBox] using h 1
-          · simpa [Koala6978.RectHelper.swapBox] using h 0
-          · simpa [Koala6978.RectHelper.swapBox] using h 1
-          · simpa [Koala6978.RectHelper.swapBox] using h 0
-        simp only [hiff]
-        split_ifs
-        · simp only [KoalaRect.area, Koala6978.RectHelper.swapBox, Matrix.cons_val_zero, Matrix.cons_val_one]; ring
-        · rfl
-      rw [hD, hA]; simp_rw [hS]; exact hpos
-    obtain ⟨Q, hQ, hnd⟩ := HelperAvoidance.rect_avoiding hp hl Crt word req.shape
-      (Koala6978.RectHelper.swapBox (HelperWindowIntervals.box req.shape.U sh))
-      (Koala6978.RectHelper.swapBox (HelperWindowIntervals.axis req.seed))
-      M irr sl us hU hdeg (by omega) hwt hlow hsum' hr.moment.2 hnz hwide.le hr.nodes.le hr.moment.1 hpos'
-    exact ⟨Q, KoalaRect.rectEvaluated_le Crt word _ _ _ hQ, hnd⟩
-
 private abbrev AvS (b : P1_7.Bank) (r a wt sd : ℕ) : Prop :=
-  ∀ {h : ℕ}, 2419 ≤ h → h ≤ 2519 → ∀ {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
+  ∀ {h : ℕ}, 2416 ≤ h → h ≤ 2539 → ∀ {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
     {G : Jet} (M : HelperPhysicalModel.Model Crt G), Irreducible G → 0 < G.natDegree → UsesSeed G →
     a ≤ jetDegree G → wt ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) M.raw → sd ≤ seedDegree G →
-    ∃ Q ∈ evaluated Crt word b.shape (Lower6960.HelperSource.cutoffCount b.shape 179584 h r - 1), ¬ G ∣ Q
+    ∃ Q ∈ evaluated Crt word b.shape (Lower6960.HelperSource.cutoffCount b.shape 179574 h r - 1), ¬ G ∣ Q
 
-private theorem mkAv (b : P1_7.Bank) (r a wt sd : ℕ) (ends : List ℕ) (hb : P3_7_1.BankOK b)
-    (hJ : b.shape.J < 131071 - 2519 := by decide) (hU : b.shape.U < K1.p := by decide)
+private theorem mkOct (b : P1_7.Bank) (r a wt sd x y : ℕ) (ends : List ℕ) (hb : P3_7_1.BankOK b)
+    (xy : x ≤ y := by decide) (yu : y ≤ b.shape.U := by decide)
+    (hJ : b.shape.J < 131071 - 2539 := by decide) (hU : b.shape.U < K1.p := by decide)
     (hres : 2 * r ≤ b.shape.B := by decide)
-    (hw : Lower6960.HelperSource.WidthGuard b 179584 2419 r := by unfold Lower6960.HelperSource.WidthGuard; decide +kernel)
-    (hcov : Cover (Triangular ⟨b, r, a, 1, wt, sd⟩) 2519 2419 ends := by exact _root_.Opt6972FastCover.triangleCover (by decide +kernel)) :
+    (hw : Lower6960.HelperSource.WidthGuard b 179574 2416 r := by unfold Lower6960.HelperSource.WidthGuard; decide +kernel)
+    (hcov : Cover (Oct86.Check ⟨b, r, a, 1, wt, sd⟩ x y) 2539 2416 ends := by exact Oct86.cover (by decide +kernel)) :
     AvS b r a wt sd :=
   fun {_} lo hi {_} Crt word {_} M irr sl us hd hwt hs =>
-    avoiding_of_tri_cover ⟨b, r, a, 1, wt, sd⟩ ends hb rfl hJ hU hres hw hcov lo hi Crt word M irr sl us hd hwt hs
+    Oct86.avoiding ⟨b, r, a, 1, wt, sd⟩ x y 2416 2539 ends xy yu hcov hb hJ hU hres hw
+      (by decide : 0 < (1:ℕ)) lo hi (by omega) (by omega) Crt word M irr sl us hd sl hwt hs
 
 abbrev sb82_0 (u : ℕ) : P1_7.Bank := ⟨⟨398, 552, 124, u⟩, 1961852928000, 2657282358⟩
 theorem sb82_0_ok (u : ℕ) : P3_7_1.BankOK (sb82_0 u) := bank_ok 398 552 124 u 1961852928000 2657282358 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
@@ -189,12 +77,12 @@ abbrev sb82_12 (u : ℕ) : P1_7.Bank := ⟨⟨502, 697, 157, u⟩, 3938446999552
 theorem sb82_12_ok (u : ℕ) : P3_7_1.BankOK (sb82_12 u) := bank_ok 502 697 157 u 3938446999552 6748035468 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_13 (u : ℕ) : P1_7.Bank := ⟨⟨502, 697, 157, u⟩, 3938446999552, 6748035468⟩
 theorem sb82_13_ok (u : ℕ) : P3_7_1.BankOK (sb82_13 u) := bank_ok 502 697 157 u 3938446999552 6748035468 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_14 (u : ℕ) : P1_7.Bank := ⟨⟨611, 849, 189, u⟩, 7031055974400, 14689415835⟩
-theorem sb82_14_ok (u : ℕ) : P3_7_1.BankOK (sb82_14 u) := bank_ok 611 849 189 u 7031055974400 14689415835 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_15 (u : ℕ) : P1_7.Bank := ⟨⟨611, 849, 189, u⟩, 7031055974400, 14689415835⟩
-theorem sb82_15_ok (u : ℕ) : P3_7_1.BankOK (sb82_15 u) := bank_ok 611 849 189 u 7031055974400 14689415835 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_16 (u : ℕ) : P1_7.Bank := ⟨⟨611, 849, 189, u⟩, 7031055974400, 14689415835⟩
-theorem sb82_16_ok (u : ℕ) : P3_7_1.BankOK (sb82_16 u) := bank_ok 611 849 189 u 7031055974400 14689415835 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_14 (u : ℕ) : P1_7.Bank := ⟨⟨764, 1061, 238, u⟩, 13798254837760, 35970656626⟩
+theorem sb82_14_ok (u : ℕ) : P3_7_1.BankOK (sb82_14 u) := bank_ok 764 1061 238 u 13798254837760 35970656626 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_15 (u : ℕ) : P1_7.Bank := ⟨⟨718, 997, 224, u⟩, 11470169702400, 28094381002⟩
+theorem sb82_15_ok (u : ℕ) : P3_7_1.BankOK (sb82_15 u) := bank_ok 718 997 224 u 11470169702400 28094381002 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_16 (u : ℕ) : P1_7.Bank := ⟨⟨749, 1040, 233, u⟩, 12989206364160, 33179620348⟩
+theorem sb82_16_ok (u : ℕ) : P3_7_1.BankOK (sb82_16 u) := bank_ok 749 1040 233 u 12989206364160 33179620348 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_17 (u : ℕ) : P1_7.Bank := ⟨⟨606, 842, 189, u⟩, 6902926540800, 14303350750⟩
 theorem sb82_17_ok (u : ℕ) : P3_7_1.BankOK (sb82_17 u) := bank_ok 606 842 189 u 6902926540800 14303350750 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_18 (u : ℕ) : P1_7.Bank := ⟨⟨606, 842, 189, u⟩, 6902926540800, 14303350750⟩
@@ -205,8 +93,8 @@ abbrev sb82_20 (u : ℕ) : P1_7.Bank := ⟨⟨597, 829, 186, u⟩, 6595520757760
 theorem sb82_20_ok (u : ℕ) : P3_7_1.BankOK (sb82_20 u) := bank_ok 597 829 186 u 6595520757760 13437747931 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_21 (u : ℕ) : P1_7.Bank := ⟨⟨605, 840, 187, u⟩, 6822502072320, 14078056027⟩
 theorem sb82_21_ok (u : ℕ) : P3_7_1.BankOK (sb82_21 u) := bank_ok 605 840 187 u 6822502072320 14078056027 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_22 (u : ℕ) : P1_7.Bank := ⟨⟨612, 850, 189, u⟩, 7056831283200, 14745140650⟩
-theorem sb82_22_ok (u : ℕ) : P3_7_1.BankOK (sb82_22 u) := bank_ok 612 850 189 u 7056831283200 14745140650 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_22 (u : ℕ) : P1_7.Bank := ⟨⟨719, 998, 224, u⟩, 11505972019200, 28185165727⟩
+theorem sb82_22_ok (u : ℕ) : P3_7_1.BankOK (sb82_22 u) := bank_ok 719 998 224 u 11505972019200 28185165727 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_23 (u : ℕ) : P1_7.Bank := ⟨⟨607, 843, 189, u⟩, 6928452812800, 14358074740⟩
 theorem sb82_23_ok (u : ℕ) : P3_7_1.BankOK (sb82_23 u) := bank_ok 607 843 189 u 6928452812800 14358074740 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_24 (u : ℕ) : P1_7.Bank := ⟨⟨600, 833, 188, u⟩, 6723913383936, 13760725006⟩
@@ -215,8 +103,8 @@ abbrev sb82_25 (u : ℕ) : P1_7.Bank := ⟨⟨600, 833, 188, u⟩, 6723913383936
 theorem sb82_25_ok (u : ℕ) : P3_7_1.BankOK (sb82_25 u) := bank_ok 600 833 188 u 6723913383936 13760725006 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_26 (u : ℕ) : P1_7.Bank := ⟨⟨604, 839, 188, u⟩, 6824688353280, 14082177151⟩
 theorem sb82_26_ok (u : ℕ) : P3_7_1.BankOK (sb82_26 u) := bank_ok 604 839 188 u 6824688353280 14082177151 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_27 (u : ℕ) : P1_7.Bank := ⟨⟨604, 839, 188, u⟩, 6824688353280, 14082177151⟩
-theorem sb82_27_ok (u : ℕ) : P3_7_1.BankOK (sb82_27 u) := bank_ok 604 839 188 u 6824688353280 14082177151 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_27 (u : ℕ) : P1_7.Bank := ⟨⟨695, 964, 217, u⟩, 10411397611520, 24598683827⟩
+theorem sb82_27_ok (u : ℕ) : P3_7_1.BankOK (sb82_27 u) := bank_ok 695 964 217 u 10411397611520 24598683827 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_28 (u : ℕ) : P1_7.Bank := ⟨⟨604, 839, 188, u⟩, 6824688353280, 14082177151⟩
 theorem sb82_28_ok (u : ℕ) : P3_7_1.BankOK (sb82_28 u) := bank_ok 604 839 188 u 6824688353280 14082177151 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_29 (u : ℕ) : P1_7.Bank := ⟨⟨750, 1041, 233, u⟩, 13028066328576, 33282397750⟩
@@ -235,20 +123,20 @@ abbrev sb82_35 (u : ℕ) : P1_7.Bank := ⟨⟨750, 1041, 235, u⟩, 131123406438
 theorem sb82_35_ok (u : ℕ) : P3_7_1.BankOK (sb82_35 u) := bank_ok 750 1041 235 u 13112340643840 33503202962 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_36 (u : ℕ) : P1_7.Bank := ⟨⟨940, 1308, 294, u⟩, 25747926548480, 83091864645⟩
 theorem sb82_36_ok (u : ℕ) : P3_7_1.BankOK (sb82_36 u) := bank_ok 940 1308 294 u 25747926548480 83091864645 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_37 (u : ℕ) : P1_7.Bank := ⟨⟨981, 1367, 301, u⟩, 28839211696128, 97532583893⟩
-theorem sb82_37_ok (u : ℕ) : P3_7_1.BankOK (sb82_37 u) := bank_ok 981 1367 301 u 28839211696128 97532583893 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_37 (u : ℕ) : P1_7.Bank := ⟨⟨1408, 1954, 437, u⟩, 85886636916736, 411363039831⟩
+theorem sb82_37_ok (u : ℕ) : P3_7_1.BankOK (sb82_37 u) := bank_ok 1408 1954 437 u 85886636916736 411363039831 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_38 (u : ℕ) : P1_7.Bank := ⟨⟨934, 1299, 292, u⟩, 25250769928192, 80836883857⟩
 theorem sb82_38_ok (u : ℕ) : P3_7_1.BankOK (sb82_38 u) := bank_ok 934 1299 292 u 25250769928192 80836883857 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_39 (u : ℕ) : P1_7.Bank := ⟨⟨964, 1342, 299, u⟩, 27592923545600, 91433951646⟩
-theorem sb82_39_ok (u : ℕ) : P3_7_1.BankOK (sb82_39 u) := bank_ok 964 1342 299 u 27592923545600 91433951646 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_40 (u : ℕ) : P1_7.Bank := ⟨⟨946, 1316, 293, u⟩, 26050325905408, 84515449056⟩
-theorem sb82_40_ok (u : ℕ) : P3_7_1.BankOK (sb82_40 u) := bank_ok 946 1316 293 u 26050325905408 84515449056 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_41 (u : ℕ) : P1_7.Bank := ⟨⟨953, 1326, 295, u⟩, 26620465250304, 87057787741⟩
-theorem sb82_41_ok (u : ℕ) : P3_7_1.BankOK (sb82_41 u) := bank_ok 953 1326 295 u 26620465250304 87057787741 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_42 (u : ℕ) : P1_7.Bank := ⟨⟨953, 1326, 295, u⟩, 26620465250304, 87057787741⟩
-theorem sb82_42_ok (u : ℕ) : P3_7_1.BankOK (sb82_42 u) := bank_ok 953 1326 295 u 26620465250304 87057787741 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_43 (u : ℕ) : P1_7.Bank := ⟨⟨953, 1326, 295, u⟩, 26620465250304, 87057787741⟩
-theorem sb82_43_ok (u : ℕ) : P3_7_1.BankOK (sb82_43 u) := bank_ok 953 1326 295 u 26620465250304 87057787741 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_39 (u : ℕ) : P1_7.Bank := ⟨⟨1176, 1633, 365, u⟩, 50075955625984, 200742793817⟩
+theorem sb82_39_ok (u : ℕ) : P3_7_1.BankOK (sb82_39 u) := bank_ok 1176 1633 365 u 50075955625984 200742793817 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_40 (u : ℕ) : P1_7.Bank := ⟨⟨1090, 1513, 340, u⟩, 40036934615040, 148605250899⟩
+theorem sb82_40_ok (u : ℕ) : P3_7_1.BankOK (sb82_40 u) := bank_ok 1090 1513 340 u 40036934615040 148605250899 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_41 (u : ℕ) : P1_7.Bank := ⟨⟨1170, 1624, 363, u⟩, 49300246102016, 196364211766⟩
+theorem sb82_41_ok (u : ℕ) : P3_7_1.BankOK (sb82_41 u) := bank_ok 1170 1624 363 u 49300246102016 196364211766 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_42 (u : ℕ) : P1_7.Bank := ⟨⟨1170, 1624, 363, u⟩, 49300246102016, 196364211766⟩
+theorem sb82_42_ok (u : ℕ) : P3_7_1.BankOK (sb82_42 u) := bank_ok 1170 1624 363 u 49300246102016 196364211766 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_43 (u : ℕ) : P1_7.Bank := ⟨⟨1193, 1657, 369, u⟩, 52139804590080, 212182773078⟩
+theorem sb82_43_ok (u : ℕ) : P3_7_1.BankOK (sb82_43 u) := bank_ok 1193 1657 369 u 52139804590080 212182773078 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_44 (u : ℕ) : P1_7.Bank := ⟨⟨925, 1284, 289, u⟩, 24517093621760, 77249955616⟩
 theorem sb82_44_ok (u : ℕ) : P3_7_1.BankOK (sb82_44 u) := bank_ok 925 1284 289 u 24517093621760 77249955616 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_45 (u : ℕ) : P1_7.Bank := ⟨⟨934, 1299, 292, u⟩, 25250769928192, 80836883857⟩
@@ -265,96 +153,96 @@ abbrev sb82_50 (u : ℕ) : P1_7.Bank := ⟨⟨941, 1309, 294, u⟩, 258093285376
 theorem sb82_50_ok (u : ℕ) : P3_7_1.BankOK (sb82_50 u) := bank_ok 941 1309 294 u 25809328537600 83296545380 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_51 (u : ℕ) : P1_7.Bank := ⟨⟨925, 1284, 290, u⟩, 24581089525760, 77456779878⟩
 theorem sb82_51_ok (u : ℕ) : P3_7_1.BankOK (sb82_51 u) := bank_ok 925 1284 290 u 24581089525760 77456779878 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_52 (u : ℕ) : P1_7.Bank := ⟨⟨941, 1309, 294, u⟩, 25809328537600, 83296545380⟩
-theorem sb82_52_ok (u : ℕ) : P3_7_1.BankOK (sb82_52 u) := bank_ok 941 1309 294 u 25809328537600 83296545380 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_53 (u : ℕ) : P1_7.Bank := ⟨⟨941, 1309, 294, u⟩, 25809328537600, 83296545380⟩
-theorem sb82_53_ok (u : ℕ) : P3_7_1.BankOK (sb82_53 u) := bank_ok 941 1309 294 u 25809328537600 83296545380 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_54 (u : ℕ) : P1_7.Bank := ⟨⟨941, 1309, 294, u⟩, 25809328537600, 83296545380⟩
-theorem sb82_54_ok (u : ℕ) : P3_7_1.BankOK (sb82_54 u) := bank_ok 941 1309 294 u 25809328537600 83296545380 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_55 (u : ℕ) : P1_7.Bank := ⟨⟨946, 1316, 296, u⟩, 26251563368448, 85185131027⟩
-theorem sb82_55_ok (u : ℕ) : P3_7_1.BankOK (sb82_55 u) := bank_ok 946 1316 296 u 26251563368448 85185131027 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_56 (u : ℕ) : P1_7.Bank := ⟨⟨946, 1316, 296, u⟩, 26251563368448, 85185131027⟩
-theorem sb82_56_ok (u : ℕ) : P3_7_1.BankOK (sb82_56 u) := bank_ok 946 1316 296 u 26251563368448 85185131027 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_57 (u : ℕ) : P1_7.Bank := ⟨⟨946, 1316, 296, u⟩, 26251563368448, 85185131027⟩
-theorem sb82_57_ok (u : ℕ) : P3_7_1.BankOK (sb82_57 u) := bank_ok 946 1316 296 u 26251563368448 85185131027 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_58 (u : ℕ) : P1_7.Bank := ⟨⟨1221, 1700, 378, u⟩, 55930830716928, 234772834699⟩
-theorem sb82_58_ok (u : ℕ) : P3_7_1.BankOK (sb82_58 u) := bank_ok 1221 1700 378 u 55930830716928 234772834699 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_52 (u : ℕ) : P1_7.Bank := ⟨⟨1108, 1538, 347, u⟩, 42177678278656, 159150414829⟩
+theorem sb82_52_ok (u : ℕ) : P3_7_1.BankOK (sb82_52 u) := bank_ok 1108 1538 347 u 42177678278656 159150414829 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_53 (u : ℕ) : P1_7.Bank := ⟨⟨1085, 1505, 340, u⟩, 39626629447680, 146089959879⟩
+theorem sb82_53_ok (u : ℕ) : P3_7_1.BankOK (sb82_53 u) := bank_ok 1085 1505 340 u 39626629447680 146089959879 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_54 (u : ℕ) : P1_7.Bank := ⟨⟨1085, 1505, 340, u⟩, 39626629447680, 146089959879⟩
+theorem sb82_54_ok (u : ℕ) : P3_7_1.BankOK (sb82_54 u) := bank_ok 1085 1505 340 u 39626629447680 146089959879 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_55 (u : ℕ) : P1_7.Bank := ⟨⟨1138, 1579, 356, u⟩, 45653925560320, 176690814213⟩
+theorem sb82_55_ok (u : ℕ) : P3_7_1.BankOK (sb82_55 u) := bank_ok 1138 1579 356 u 45653925560320 176690814213 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_56 (u : ℕ) : P1_7.Bank := ⟨⟨853, 1184, 267, u⟩, 19261209706496, 55965539320⟩
+theorem sb82_56_ok (u : ℕ) : P3_7_1.BankOK (sb82_56 u) := bank_ok 853 1184 267 u 19261209706496 55965539320 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_57 (u : ℕ) : P1_7.Bank := ⟨⟨1208, 1677, 378, u⟩, 54605666058240, 224698623950⟩
+theorem sb82_57_ok (u : ℕ) : P3_7_1.BankOK (sb82_57 u) := bank_ok 1208 1677 378 u 54605666058240 224698623950 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_58 (u : ℕ) : P1_7.Bank := ⟨⟨1499, 2082, 464, u⟩, 103408197959680, 528636743097⟩
+theorem sb82_58_ok (u : ℕ) : P3_7_1.BankOK (sb82_58 u) := bank_ok 1499 2082 464 u 103408197959680 528636743097 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_59 (u : ℕ) : P1_7.Bank := ⟨⟨1150, 1596, 361, u⟩, 47234595160064, 184876651925⟩
 theorem sb82_59_ok (u : ℕ) : P3_7_1.BankOK (sb82_59 u) := bank_ok 1150 1596 361 u 47234595160064 184876651925 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_60 (u : ℕ) : P1_7.Bank := ⟨⟨1150, 1596, 361, u⟩, 47234595160064, 184876651925⟩
 theorem sb82_60_ok (u : ℕ) : P3_7_1.BankOK (sb82_60 u) := bank_ok 1150 1596 361 u 47234595160064 184876651925 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_61 (u : ℕ) : P1_7.Bank := ⟨⟨1400, 1942, 437, u⟩, 84797233561600, 403283052789⟩
 theorem sb82_61_ok (u : ℕ) : P3_7_1.BankOK (sb82_61 u) := bank_ok 1400 1942 437 u 84797233561600 403283052789 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_62 (u : ℕ) : P1_7.Bank := ⟨⟨1458, 2030, 451, u⟩, 95112079605760, 476661141892⟩
-theorem sb82_62_ok (u : ℕ) : P3_7_1.BankOK (sb82_62 u) := bank_ok 1458 2030 451 u 95112079605760 476661141892 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_63 (u : ℕ) : P1_7.Bank := ⟨⟨1458, 2030, 451, u⟩, 95112079605760, 476661141892⟩
-theorem sb82_63_ok (u : ℕ) : P3_7_1.BankOK (sb82_63 u) := bank_ok 1458 2030 451 u 95112079605760 476661141892 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_62 (u : ℕ) : P1_7.Bank := ⟨⟨1170, 1624, 363, u⟩, 49300246102016, 196364211766⟩
+theorem sb82_62_ok (u : ℕ) : P3_7_1.BankOK (sb82_62 u) := bank_ok 1170 1624 363 u 49300246102016 196364211766 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_63 (u : ℕ) : P1_7.Bank := ⟨⟨1718, 2385, 533, u⟩, 155881464135680, 911802166166⟩
+theorem sb82_63_ok (u : ℕ) : P3_7_1.BankOK (sb82_63 u) := bank_ok 1718 2385 533 u 155881464135680 911802166166 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_64 (u : ℕ) : P1_7.Bank := ⟨⟨1430, 1991, 448, u⟩, 90609976344576, 445484772669⟩
 theorem sb82_64_ok (u : ℕ) : P3_7_1.BankOK (sb82_64 u) := bank_ok 1430 1991 448 u 90609976344576 445484772669 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_65 (u : ℕ) : P1_7.Bank := ⟨⟨1430, 1991, 449, u⟩, 90762726604800, 446255382532⟩
 theorem sb82_65_ok (u : ℕ) : P3_7_1.BankOK (sb82_65 u) := bank_ok 1430 1991 449 u 90762726604800 446255382532 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_66 (u : ℕ) : P1_7.Bank := ⟨⟨1430, 1991, 449, u⟩, 90762726604800, 446255382532⟩
 theorem sb82_66_ok (u : ℕ) : P3_7_1.BankOK (sb82_66 u) := bank_ok 1430 1991 449 u 90762726604800 446255382532 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_67 (u : ℕ) : P1_7.Bank := ⟨⟨1514, 2109, 468, u⟩, 106429647421440, 554712899994⟩
-theorem sb82_67_ok (u : ℕ) : P3_7_1.BankOK (sb82_67 u) := bank_ok 1514 2109 468 u 106429647421440 554712899994 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_68 (u : ℕ) : P1_7.Bank := ⟨⟨1486, 2070, 460, u⟩, 100747793137664, 515413347667⟩
-theorem sb82_68_ok (u : ℕ) : P3_7_1.BankOK (sb82_68 u) := bank_ok 1486 2070 460 u 100747793137664 515413347667 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_69 (u : ℕ) : P1_7.Bank := ⟨⟨1514, 2109, 468, u⟩, 106429647421440, 554712899994⟩
-theorem sb82_69_ok (u : ℕ) : P3_7_1.BankOK (sb82_69 u) := bank_ok 1514 2109 468 u 106429647421440 554712899994 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_70 (u : ℕ) : P1_7.Bank := ⟨⟨1514, 2109, 464, u⟩, 105739477319680, 551025534732⟩
-theorem sb82_70_ok (u : ℕ) : P3_7_1.BankOK (sb82_70 u) := bank_ok 1514 2109 464 u 105739477319680 551025534732 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_71 (u : ℕ) : P1_7.Bank := ⟨⟨1514, 2109, 464, u⟩, 105739477319680, 551025534732⟩
-theorem sb82_71_ok (u : ℕ) : P3_7_1.BankOK (sb82_71 u) := bank_ok 1514 2109 464 u 105739477319680 551025534732 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_72 (u : ℕ) : P1_7.Bank := ⟨⟨1514, 2109, 464, u⟩, 105739477319680, 551025534732⟩
-theorem sb82_72_ok (u : ℕ) : P3_7_1.BankOK (sb82_72 u) := bank_ok 1514 2109 464 u 105739477319680 551025534732 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_73 (u : ℕ) : P1_7.Bank := ⟨⟨1514, 2109, 464, u⟩, 105739477319680, 551025534732⟩
-theorem sb82_73_ok (u : ℕ) : P3_7_1.BankOK (sb82_73 u) := bank_ok 1514 2109 464 u 105739477319680 551025534732 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_74 (u : ℕ) : P1_7.Bank := ⟨⟨1514, 2109, 464, u⟩, 105739477319680, 551025534732⟩
-theorem sb82_74_ok (u : ℕ) : P3_7_1.BankOK (sb82_74 u) := bank_ok 1514 2109 464 u 105739477319680 551025534732 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_75 (u : ℕ) : P1_7.Bank := ⟨⟨1458, 2031, 457, u⟩, 96067630923776, 482338159572⟩
-theorem sb82_75_ok (u : ℕ) : P3_7_1.BankOK (sb82_75 u) := bank_ok 1458 2031 457 u 96067630923776 482338159572 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_76 (u : ℕ) : P1_7.Bank := ⟨⟨1400, 1943, 433, u⟩, 84209337368576, 401081274913⟩
-theorem sb82_76_ok (u : ℕ) : P3_7_1.BankOK (sb82_76 u) := bank_ok 1400 1943 433 u 84209337368576 401081274913 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_77 (u : ℕ) : P1_7.Bank := ⟨⟨1486, 2070, 460, u⟩, 100747793137664, 515413347667⟩
-theorem sb82_77_ok (u : ℕ) : P3_7_1.BankOK (sb82_77 u) := bank_ok 1486 2070 460 u 100747793137664 515413347667 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_67 (u : ℕ) : P1_7.Bank := ⟨⟨1708, 2372, 526, u⟩, 152323375759360, 886745495877⟩
+theorem sb82_67_ok (u : ℕ) : P3_7_1.BankOK (sb82_67 u) := bank_ok 1708 2372 526 u 152323375759360 886745495877 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_68 (u : ℕ) : P1_7.Bank := ⟨⟨2012, 2794, 622, u⟩, 249613530693632, 1711318552877⟩
+theorem sb82_68_ok (u : ℕ) : P3_7_1.BankOK (sb82_68 u) := bank_ok 2012 2794 622 u 249613530693632 1711318552877 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_69 (u : ℕ) : P1_7.Bank := ⟨⟨1784, 2478, 549, u⟩, 173457742233600, 1055284218219⟩
+theorem sb82_69_ok (u : ℕ) : P3_7_1.BankOK (sb82_69 u) := bank_ok 1784 2478 549 u 173457742233600 1055284218219 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_70 (u : ℕ) : P1_7.Bank := ⟨⟨2277, 3163, 702, u⟩, 360956214116352, 2803114523556⟩
+theorem sb82_70_ok (u : ℕ) : P3_7_1.BankOK (sb82_70 u) := bank_ok 2277 3163 702 u 360956214116352 2803114523556 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_71 (u : ℕ) : P1_7.Bank := ⟨⟨1821, 2530, 560, u⟩, 184369327898624, 1145783930966⟩
+theorem sb82_71_ok (u : ℕ) : P3_7_1.BankOK (sb82_71 u) := bank_ok 1821 2530 560 u 184369327898624 1145783930966 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_72 (u : ℕ) : P1_7.Bank := ⟨⟨2125, 2952, 654, u⟩, 293044500561920, 2124162294747⟩
+theorem sb82_72_ok (u : ℕ) : P3_7_1.BankOK (sb82_72 u) := bank_ok 2125 2952 654 u 293044500561920 2124162294747 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_73 (u : ℕ) : P1_7.Bank := ⟨⟨2277, 3163, 701, u⟩, 360566182379520, 2800010431917⟩
+theorem sb82_73_ok (u : ℕ) : P3_7_1.BankOK (sb82_73 u) := bank_ok 2277 3163 701 u 360566182379520 2800010431917 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_74 (u : ℕ) : P1_7.Bank := ⟨⟨2429, 3374, 747, u⟩, 437292364726272, 3621821236890⟩
+theorem sb82_74_ok (u : ℕ) : P3_7_1.BankOK (sb82_74 u) := bank_ok 2429 3374 747 u 437292364726272 3621821236890 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_75 (u : ℕ) : P1_7.Bank := ⟨⟨1463, 2031, 457, u⟩, 96807512702976, 482338159572⟩
+theorem sb82_75_ok (u : ℕ) : P3_7_1.BankOK (sb82_75 u) := bank_ok 1463 2031 457 u 96807512702976 482338159572 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_76 (u : ℕ) : P1_7.Bank := ⟨⟨1644, 2283, 508, u⟩, 136195992453120, 763093931878⟩
+theorem sb82_76_ok (u : ℕ) : P3_7_1.BankOK (sb82_76 u) := bank_ok 1644 2283 508 u 136195992453120 763093931878 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_77 (u : ℕ) : P1_7.Bank := ⟨⟨1749, 2428, 543, u⟩, 164552738078720, 979845204470⟩
+theorem sb82_77_ok (u : ℕ) : P3_7_1.BankOK (sb82_77 u) := bank_ok 1749 2428 543 u 164552738078720 979845204470 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_78 (u : ℕ) : P1_7.Bank := ⟨⟨1400, 1943, 440, u⟩, 85236708802560, 406099590988⟩
 theorem sb82_78_ok (u : ℕ) : P3_7_1.BankOK (sb82_78 u) := bank_ok 1400 1943 440 u 85236708802560 406099590988 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_79 (u : ℕ) : P1_7.Bank := ⟨⟨1400, 1943, 440, u⟩, 85236708802560, 406099590988⟩
-theorem sb82_79_ok (u : ℕ) : P3_7_1.BankOK (sb82_79 u) := bank_ok 1400 1943 440 u 85236708802560 406099590988 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_80 (u : ℕ) : P1_7.Bank := ⟨⟨1400, 1943, 438, u⟩, 84943862235136, 404668562780⟩
-theorem sb82_80_ok (u : ℕ) : P3_7_1.BankOK (sb82_80 u) := bank_ok 1400 1943 438 u 84943862235136 404668562780 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_81 (u : ℕ) : P1_7.Bank := ⟨⟨1400, 1943, 440, u⟩, 85236708802560, 406099590988⟩
-theorem sb82_81_ok (u : ℕ) : P3_7_1.BankOK (sb82_81 u) := bank_ok 1400 1943 440 u 85236708802560 406099590988 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_82 (u : ℕ) : P1_7.Bank := ⟨⟨1400, 1943, 440, u⟩, 85236708802560, 406099590988⟩
-theorem sb82_82_ok (u : ℕ) : P3_7_1.BankOK (sb82_82 u) := bank_ok 1400 1943 440 u 85236708802560 406099590988 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_83 (u : ℕ) : P1_7.Bank := ⟨⟨1400, 1943, 440, u⟩, 85236708802560, 406099590988⟩
-theorem sb82_83_ok (u : ℕ) : P3_7_1.BankOK (sb82_83 u) := bank_ok 1400 1943 440 u 85236708802560 406099590988 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_84 (u : ℕ) : P1_7.Bank := ⟨⟨1458, 2031, 457, u⟩, 96067630923776, 482338159572⟩
-theorem sb82_84_ok (u : ℕ) : P3_7_1.BankOK (sb82_84 u) := bank_ok 1458 2031 457 u 96067630923776 482338159572 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_85 (u : ℕ) : P1_7.Bank := ⟨⟨1400, 1943, 438, u⟩, 84943862235136, 404668562780⟩
-theorem sb82_85_ok (u : ℕ) : P3_7_1.BankOK (sb82_85 u) := bank_ok 1400 1943 438 u 84943862235136 404668562780 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_86 (u : ℕ) : P1_7.Bank := ⟨⟨1400, 1943, 438, u⟩, 84943862235136, 404668562780⟩
-theorem sb82_86_ok (u : ℕ) : P3_7_1.BankOK (sb82_86 u) := bank_ok 1400 1943 438 u 84943862235136 404668562780 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_87 (u : ℕ) : P1_7.Bank := ⟨⟨1700, 2360, 534, u⟩, 152461294960640, 882656914708⟩
-theorem sb82_87_ok (u : ℕ) : P3_7_1.BankOK (sb82_87 u) := bank_ok 1700 2360 534 u 152461294960640 882656914708 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_88 (u : ℕ) : P1_7.Bank := ⟨⟨1700, 2360, 534, u⟩, 152461294960640, 882656914708⟩
-theorem sb82_88_ok (u : ℕ) : P3_7_1.BankOK (sb82_88 u) := bank_ok 1700 2360 534 u 152461294960640 882656914708 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_79 (u : ℕ) : P1_7.Bank := ⟨⟨1575, 2185, 494, u⟩, 121132500910080, 648331526829⟩
+theorem sb82_79_ok (u : ℕ) : P3_7_1.BankOK (sb82_79 u) := bank_ok 1575 2185 494 u 121132500910080 648331526829 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_80 (u : ℕ) : P1_7.Bank := ⟨⟨1540, 2137, 482, u⟩, 113061568184320, 592169005150⟩
+theorem sb82_80_ok (u : ℕ) : P3_7_1.BankOK (sb82_80 u) := bank_ok 1540 2137 482 u 113061568184320 592169005150 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_81 (u : ℕ) : P1_7.Bank := ⟨⟨1575, 2185, 494, u⟩, 121132500910080, 648331526829⟩
+theorem sb82_81_ok (u : ℕ) : P3_7_1.BankOK (sb82_81 u) := bank_ok 1575 2185 494 u 121132500910080 648331526829 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_82 (u : ℕ) : P1_7.Bank := ⟨⟨1645, 2283, 516, u⟩, 138003604045824, 772400439895⟩
+theorem sb82_82_ok (u : ℕ) : P3_7_1.BankOK (sb82_82 u) := bank_ok 1645 2283 516 u 138003604045824 772400439895 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_83 (u : ℕ) : P1_7.Bank := ⟨⟨1785, 2477, 560, u⟩, 176303522447360, 1070265569905⟩
+theorem sb82_83_ok (u : ℕ) : P3_7_1.BankOK (sb82_83 u) := bank_ok 1785 2477 560 u 176303522447360 1070265569905 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_84 (u : ℕ) : P1_7.Bank := ⟨⟨1866, 2589, 585, u⟩, 201280245202944, 1276639979577⟩
+theorem sb82_84_ok (u : ℕ) : P3_7_1.BankOK (sb82_84 u) := bank_ok 1866 2589 585 u 201280245202944 1276639979577 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_85 (u : ℕ) : P1_7.Bank := ⟨⟨1960, 2720, 614, u⟩, 233094254428160, 1553889361263⟩
+theorem sb82_85_ok (u : ℕ) : P3_7_1.BankOK (sb82_85 u) := bank_ok 1960 2720 614 u 233094254428160 1553889361263 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_86 (u : ℕ) : P1_7.Bank := ⟨⟨2100, 2914, 659, u⟩, 287026789744640, 2049426928419⟩
+theorem sb82_86_ok (u : ℕ) : P3_7_1.BankOK (sb82_86 u) := bank_ok 2100 2914 659 u 287026789744640 2049426928419 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_87 (u : ℕ) : P1_7.Bank := ⟨⟨2211, 3068, 692, u⟩, 334282618306560, 2512729708955⟩
+theorem sb82_87_ok (u : ℕ) : P3_7_1.BankOK (sb82_87 u) := bank_ok 2211 3068 692 u 334282618306560 2512729708955 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_88 (u : ℕ) : P1_7.Bank := ⟨⟨2296, 3186, 720, u⟩, 374858274832384, 2926257501061⟩
+theorem sb82_88_ok (u : ℕ) : P3_7_1.BankOK (sb82_88 u) := bank_ok 2296 3186 720 u 374858274832384 2926257501061 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_89 (u : ℕ) : P1_7.Bank := ⟨⟨2050, 2844, 643, u⟩, 266926432976896, 1859234324436⟩
 theorem sb82_89_ok (u : ℕ) : P3_7_1.BankOK (sb82_89 u) := bank_ok 2050 2844 643 u 266926432976896 1859234324436 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_90 (u : ℕ) : P1_7.Bank := ⟨⟨2093, 2915, 656, u⟩, 283905369047040, 2044445545831⟩
 theorem sb82_90_ok (u : ℕ) : P3_7_1.BankOK (sb82_90 u) := bank_ok 2093 2915 656 u 283905369047040 2044445545831 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_91 (u : ℕ) : P1_7.Bank := ⟨⟨2175, 3031, 674, u⟩, 315844145971200, 2367485063945⟩
-theorem sb82_91_ok (u : ℕ) : P3_7_1.BankOK (sb82_91 u) := bank_ok 2175 3031 674 u 315844145971200 2367485063945 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_92 (u : ℕ) : P1_7.Bank := ⟨⟨2134, 2973, 661, u⟩, 298228810252288, 2191260541098⟩
-theorem sb82_92_ok (u : ℕ) : P3_7_1.BankOK (sb82_92 u) := bank_ok 2134 2973 661 u 298228810252288 2191260541098 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_93 (u : ℕ) : P1_7.Bank := ⟨⟨2050, 2845, 643, u⟩, 266926432976896, 1861341293440⟩
-theorem sb82_93_ok (u : ℕ) : P3_7_1.BankOK (sb82_93 u) := bank_ok 2050 2845 643 u 266926432976896 1861341293440 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_94 (u : ℕ) : P1_7.Bank := ⟨⟨2216, 3089, 679, u⟩, 331184943923200, 2530975897935⟩
-theorem sb82_94_ok (u : ℕ) : P3_7_1.BankOK (sb82_94 u) := bank_ok 2216 3089 679 u 331184943923200 2530975897935 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_95 (u : ℕ) : P1_7.Bank := ⟨⟨2216, 3089, 686, u⟩, 333771206033408, 2551241600421⟩
-theorem sb82_95_ok (u : ℕ) : P3_7_1.BankOK (sb82_95 u) := bank_ok 2216 3089 686 u 333771206033408 2551241600421 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_96 (u : ℕ) : P1_7.Bank := ⟨⟨2050, 2846, 643, u⟩, 266926432976896, 1863449888222⟩
-theorem sb82_96_ok (u : ℕ) : P3_7_1.BankOK (sb82_96 u) := bank_ok 2050 2846 643 u 266926432976896 1863449888222 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_91 (u : ℕ) : P1_7.Bank := ⟨⟨2975, 4130, 924, u⟩, 809189716787200, 8193774087992⟩
+theorem sb82_91_ok (u : ℕ) : P3_7_1.BankOK (sb82_91 u) := bank_ok 2975 4130 924 u 809189716787200 8193774087992 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_92 (u : ℕ) : P1_7.Bank := ⟨⟨2408, 3344, 746, u⟩, 428434418565120, 3515471801174⟩
+theorem sb82_92_ok (u : ℕ) : P3_7_1.BankOK (sb82_92 u) := bank_ok 2408 3344 746 u 428434418565120 3515471801174 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_93 (u : ℕ) : P1_7.Bank := ⟨⟨2357, 3271, 738, u⟩, 405046951673856, 3246915194669⟩
+theorem sb82_93_ok (u : ℕ) : P3_7_1.BankOK (sb82_93 u) := bank_ok 2357 3271 738 u 405046951673856 3246915194669 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_94 (u : ℕ) : P1_7.Bank := ⟨⟨2891, 4015, 894, u⟩, 740145142169600, 7291934752983⟩
+theorem sb82_94_ok (u : ℕ) : P3_7_1.BankOK (sb82_94 u) := bank_ok 2891 4015 894 u 740145142169600 7291934752983 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_95 (u : ℕ) : P1_7.Bank := ⟨⟨2725, 3784, 843, u⟩, 620076383338496, 5756180846696⟩
+theorem sb82_95_ok (u : ℕ) : P3_7_1.BankOK (sb82_95 u) := bank_ok 2725 3784 843 u 620076383338496 5756180846696 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_96 (u : ℕ) : P1_7.Bank := ⟨⟨1948, 2703, 611, u⟩, 229057639219200, 1517046384212⟩
+theorem sb82_96_ok (u : ℕ) : P3_7_1.BankOK (sb82_96 u) := bank_ok 1948 2703 611 u 229057639219200 1517046384212 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_97 (u : ℕ) : P1_7.Bank := ⟨⟨2450, 3399, 765, u⟩, 453924150312960, 3778203526021⟩
 theorem sb82_97_ok (u : ℕ) : P3_7_1.BankOK (sb82_97 u) := bank_ok 2450 3399 765 u 453924150312960 3778203526021 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_98 (u : ℕ) : P1_7.Bank := ⟨⟨2950, 4092, 908, u⟩, 783588649598976, 7846189894033⟩
@@ -363,18 +251,18 @@ abbrev sb82_99 (u : ℕ) : P1_7.Bank := ⟨⟨3034, 4228, 944, u⟩, 85942362046
 theorem sb82_99_ok (u : ℕ) : P3_7_1.BankOK (sb82_99 u) := bank_ok 3034 4228 944 u 859423620464640 8984957588292 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_100 (u : ℕ) : P1_7.Bank := ⟨⟨2950, 4092, 921, u⟩, 792076684099584, 7933316644747⟩
 theorem sb82_100_ok (u : ℕ) : P3_7_1.BankOK (sb82_100 u) := bank_ok 2950 4092 921 u 792076684099584 7933316644747 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_101 (u : ℕ) : P1_7.Bank := ⟨⟨3034, 4228, 944, u⟩, 859423620464640, 8984957588292⟩
-theorem sb82_101_ok (u : ℕ) : P3_7_1.BankOK (sb82_101 u) := bank_ok 3034 4228 944 u 859423620464640 8984957588292 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_101 (u : ℕ) : P1_7.Bank := ⟨⟨3036, 4215, 944, u⟩, 860693712076800, 8896269978372⟩
+theorem sb82_101_ok (u : ℕ) : P3_7_1.BankOK (sb82_101 u) := bank_ok 3036 4215 944 u 860693712076800 8896269978372 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_102 (u : ℕ) : P1_7.Bank := ⟨⟨2950, 4092, 921, u⟩, 792076684099584, 7933316644747⟩
 theorem sb82_102_ok (u : ℕ) : P3_7_1.BankOK (sb82_102 u) := bank_ok 2950 4092 921 u 792076684099584 7933316644747 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_103 (u : ℕ) : P1_7.Bank := ⟨⟨3034, 4228, 944, u⟩, 859423620464640, 8984957588292⟩
-theorem sb82_103_ok (u : ℕ) : P3_7_1.BankOK (sb82_103 u) := bank_ok 3034 4228 944 u 859423620464640 8984957588292 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_103 (u : ℕ) : P1_7.Bank := ⟨⟨3032, 4209, 944, u⟩, 858154519756800, 8855539031577⟩
+theorem sb82_103_ok (u : ℕ) : P3_7_1.BankOK (sb82_103 u) := bank_ok 3032 4209 944 u 858154519756800 8855539031577 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_104 (u : ℕ) : P1_7.Bank := ⟨⟨3034, 4228, 944, u⟩, 859423620464640, 8984957588292⟩
 theorem sb82_104_ok (u : ℕ) : P3_7_1.BankOK (sb82_104 u) := bank_ok 3034 4228 944 u 859423620464640 8984957588292 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_105 (u : ℕ) : P1_7.Bank := ⟨⟨2950, 4092, 929, u⟩, 797275640299520, 7986725719167⟩
 theorem sb82_105_ok (u : ℕ) : P3_7_1.BankOK (sb82_105 u) := bank_ok 2950 4092 929 u 797275640299520 7986725719167 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_106 (u : ℕ) : P1_7.Bank := ⟨⟨3129, 4362, 973, u⟩, 942254459453440, 10171244739139⟩
-theorem sb82_106_ok (u : ℕ) : P3_7_1.BankOK (sb82_106 u) := bank_ok 3129 4362 973 u 942254459453440 10171244739139 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_106 (u : ℕ) : P1_7.Bank := ⟨⟨6130, 8511, 1904, u⟩, 7073518047723520, 147614572397329⟩
+theorem sb82_106_ok (u : ℕ) : P3_7_1.BankOK (sb82_106 u) := bank_ok 6130 8511 1904 u 7073518047723520 147614572397329 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_107 (u : ℕ) : P1_7.Bank := ⟨⟨3600, 4995, 1124, u⟩, 1439144804352000, 17604476542607⟩
 theorem sb82_107_ok (u : ℕ) : P3_7_1.BankOK (sb82_107 u) := bank_ok 3600 4995 1124 u 1439144804352000 17604476542607 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_108 (u : ℕ) : P1_7.Bank := ⟨⟨3600, 4996, 1124, u⟩, 1439144804352000, 17615834617607⟩
@@ -385,8 +273,8 @@ abbrev sb82_110 (u : ℕ) : P1_7.Bank := ⟨⟨4422, 6163, 1375, u⟩, 265827703
 theorem sb82_110_ok (u : ℕ) : P3_7_1.BankOK (sb82_110 u) := bank_ok 4422 6163 1375 u 2658277032722432 40515678654738 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_111 (u : ℕ) : P1_7.Bank := ⟨⟨4422, 6163, 1375, u⟩, 2658277032722432, 40515678654738⟩
 theorem sb82_111_ok (u : ℕ) : P3_7_1.BankOK (sb82_111 u) := bank_ok 4422 6163 1375 u 2658277032722432 40515678654738 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_112 (u : ℕ) : P1_7.Bank := ⟨⟨4422, 6163, 1375, u⟩, 2658277032722432, 40515678654738⟩
-theorem sb82_112_ok (u : ℕ) : P3_7_1.BankOK (sb82_112 u) := bank_ok 4422 6163 1375 u 2658277032722432 40515678654738 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_112 (u : ℕ) : P1_7.Bank := ⟨⟨4419, 6135, 1375, u⟩, 2654236898754560, 39925663222578⟩
+theorem sb82_112_ok (u : ℕ) : P3_7_1.BankOK (sb82_112 u) := bank_ok 4419 6135 1375 u 2654236898754560 39925663222578 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_113 (u : ℕ) : P1_7.Bank := ⟨⟨4300, 5965, 1342, u⟩, 2451176550563840, 35787962913783⟩
 theorem sb82_113_ok (u : ℕ) : P3_7_1.BankOK (sb82_113 u) := bank_ok 4300 5965 1342 u 2451176550563840 35787962913783 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_114 (u : ℕ) : P1_7.Bank := ⟨⟨4422, 6163, 1375, u⟩, 2658277032722432, 40515678654738⟩
@@ -399,8 +287,8 @@ abbrev sb82_117 (u : ℕ) : P1_7.Bank := ⟨⟨4422, 6164, 1387, u⟩, 267582646
 theorem sb82_117_ok (u : ℕ) : P3_7_1.BankOK (sb82_117 u) := bank_ok 4422 6164 1387 u 2675826464653312 40811444930940 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_118 (u : ℕ) : P1_7.Bank := ⟨⟨4300, 5966, 1342, u⟩, 2451176550563840, 35807297977343⟩
 theorem sb82_118_ok (u : ℕ) : P3_7_1.BankOK (sb82_118 u) := bank_ok 4300 5966 1342 u 2451176550563840 35807297977343 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_119 (u : ℕ) : P1_7.Bank := ⟨⟨4300, 5966, 1342, u⟩, 2451176550563840, 35807297977343⟩
-theorem sb82_119_ok (u : ℕ) : P3_7_1.BankOK (sb82_119 u) := bank_ok 4300 5966 1342 u 2451176550563840 35807297977343 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_119 (u : ℕ) : P1_7.Bank := ⟨⟨4406, 6115, 1377, u⟩, 2639670942105600, 39552439600879⟩
+theorem sb82_119_ok (u : ℕ) : P3_7_1.BankOK (sb82_119 u) := bank_ok 4406 6115 1377 u 2639670942105600 39552439600879 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_120 (u : ℕ) : P1_7.Bank := ⟨⟨4300, 5966, 1342, u⟩, 2451176550563840, 35807297977343⟩
 theorem sb82_120_ok (u : ℕ) : P3_7_1.BankOK (sb82_120 u) := bank_ok 4300 5966 1342 u 2451176550563840 35807297977343 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_121 (u : ℕ) : P1_7.Bank := ⟨⟨4300, 5966, 1354, u⟩, 2467745301790720, 36055554329411⟩
@@ -409,8 +297,8 @@ abbrev sb82_122 (u : ℕ) : P1_7.Bank := ⟨⟨4300, 5966, 1354, u⟩, 246774530
 theorem sb82_122_ok (u : ℕ) : P3_7_1.BankOK (sb82_122 u) := bank_ok 4300 5966 1354 u 2467745301790720 36055554329411 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_123 (u : ℕ) : P1_7.Bank := ⟨⟨4300, 5967, 1343, u⟩, 2452559595831296, 35847368425310⟩
 theorem sb82_123_ok (u : ℕ) : P3_7_1.BankOK (sb82_123 u) := bank_ok 4300 5967 1343 u 2452559595831296 35847368425310 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_124 (u : ℕ) : P1_7.Bank := ⟨⟨4473, 6237, 1392, u⟩, 2752995684253696, 42507872365018⟩
-theorem sb82_124_ok (u : ℕ) : P3_7_1.BankOK (sb82_124 u) := bank_ok 4473 6237 1392 u 2752995684253696 42507872365018 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_124 (u : ℕ) : P1_7.Bank := ⟨⟨4717, 6548, 1467, u⟩, 3226812701212672, 51791920747259⟩
+theorem sb82_124_ok (u : ℕ) : P3_7_1.BankOK (sb82_124 u) := bank_ok 4717 6548 1467 u 3226812701212672 51791920747259 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_125 (u : ℕ) : P1_7.Bank := ⟨⟨4300, 5967, 1354, u⟩, 2467745301790720, 36075035435411⟩
 theorem sb82_125_ok (u : ℕ) : P3_7_1.BankOK (sb82_125 u) := bank_ok 4300 5967 1354 u 2467745301790720 36075035435411 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_126 (u : ℕ) : P1_7.Bank := ⟨⟨4300, 5968, 1343, u⟩, 2452559595831296, 35866729315390⟩
@@ -437,40 +325,40 @@ abbrev sb82_136 (u : ℕ) : P1_7.Bank := ⟨⟨6600, 9157, 2060, u⟩, 886066750
 theorem sb82_136_ok (u : ℕ) : P3_7_1.BankOK (sb82_136 u) := bank_ok 6600 9157 2060 u 8860667506851840 198644294525331 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_137 (u : ℕ) : P1_7.Bank := ⟨⟨6600, 9157, 2060, u⟩, 8860667506851840, 198644294525331⟩
 theorem sb82_137_ok (u : ℕ) : P3_7_1.BankOK (sb82_137 u) := bank_ok 6600 9157 2060 u 8860667506851840 198644294525331 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_138 (u : ℕ) : P1_7.Bank := ⟨⟨6786, 9461, 2113, u⟩, 9613500721922048, 225086678791140⟩
-theorem sb82_138_ok (u : ℕ) : P3_7_1.BankOK (sb82_138 u) := bank_ok 6786 9461 2113 u 9613500721922048 225086678791140 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_138 (u : ℕ) : P1_7.Bank := ⟨⟨6986, 9697, 2182, u⟩, 10513149436887040, 249845321468785⟩
+theorem sb82_138_ok (u : ℕ) : P3_7_1.BankOK (sb82_138 u) := bank_ok 6986 9697 2182 u 10513149436887040 249845321468785 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_139 (u : ℕ) : P1_7.Bank := ⟨⟨6600, 9157, 2060, u⟩, 8860667506851840, 198644294525331⟩
 theorem sb82_139_ok (u : ℕ) : P3_7_1.BankOK (sb82_139 u) := bank_ok 6600 9157 2060 u 8860667506851840 198644294525331 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_140 (u : ℕ) : P1_7.Bank := ⟨⟨6600, 9157, 2060, u⟩, 8860667506851840, 198644294525331⟩
 theorem sb82_140_ok (u : ℕ) : P3_7_1.BankOK (sb82_140 u) := bank_ok 6600 9157 2060 u 8860667506851840 198644294525331 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_141 (u : ℕ) : P1_7.Bank := ⟨⟨6600, 9157, 2060, u⟩, 8860667506851840, 198644294525331⟩
-theorem sb82_141_ok (u : ℕ) : P3_7_1.BankOK (sb82_141 u) := bank_ok 6600 9157 2060 u 8860667506851840 198644294525331 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_141 (u : ℕ) : P1_7.Bank := ⟨⟨7092, 9843, 2215, u⟩, 10998486072819712, 265245803798615⟩
+theorem sb82_141_ok (u : ℕ) : P3_7_1.BankOK (sb82_141 u) := bank_ok 7092 9843 2215 u 10998486072819712 265245803798615 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_142 (u : ℕ) : P1_7.Bank := ⟨⟨6600, 9157, 2080, u⟩, 8925705451601920, 200139838937506⟩
 theorem sb82_142_ok (u : ℕ) : P3_7_1.BankOK (sb82_142 u) := bank_ok 6600 9157 2080 u 8925705451601920 200139838937506 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_143 (u : ℕ) : P1_7.Bank := ⟨⟨6600, 9158, 2061, u⟩, 8863925542846464, 198789127168421⟩
 theorem sb82_143_ok (u : ℕ) : P3_7_1.BankOK (sb82_143 u) := bank_ok 6600 9158 2061 u 8863925542846464 198789127168421 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_144 (u : ℕ) : P1_7.Bank := ⟨⟨6600, 9158, 2061, u⟩, 8863925542846464, 198789127168421⟩
 theorem sb82_144_ok (u : ℕ) : P3_7_1.BankOK (sb82_144 u) := bank_ok 6600 9158 2061 u 8863925542846464 198789127168421 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_145 (u : ℕ) : P1_7.Bank := ⟨⟨6865, 9572, 2137, u⟩, 9950982803292160, 235767038211871⟩
-theorem sb82_145_ok (u : ℕ) : P3_7_1.BankOK (sb82_145 u) := bank_ok 6865 9572 2137 u 9950982803292160 235767038211871 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_145 (u : ℕ) : P1_7.Bank := ⟨⟨6880, 9554, 2137, u⟩, 9999780991467520, 234341626484848⟩
+theorem sb82_145_ok (u : ℕ) : P3_7_1.BankOK (sb82_145 u) := bank_ok 6880 9554 2137 u 9999780991467520 234341626484848 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_146 (u : ℕ) : P1_7.Bank := ⟨⟨6600, 9158, 2080, u⟩, 8925705451601920, 200210295814407⟩
 theorem sb82_146_ok (u : ℕ) : P3_7_1.BankOK (sb82_146 u) := bank_ok 6600 9158 2080 u 8925705451601920 200210295814407 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_147 (u : ℕ) : P1_7.Bank := ⟨⟨6865, 9573, 2137, u⟩, 9950982803292160, 235846400372065⟩
-theorem sb82_147_ok (u : ℕ) : P3_7_1.BankOK (sb82_147 u) := bank_ok 6865 9573 2137 u 9950982803292160 235846400372065 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_148 (u : ℕ) : P1_7.Bank := ⟨⟨6865, 9573, 2137, u⟩, 9950982803292160, 235846400372065⟩
-theorem sb82_148_ok (u : ℕ) : P3_7_1.BankOK (sb82_148 u) := bank_ok 6865 9573 2137 u 9950982803292160 235846400372065 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_147 (u : ℕ) : P1_7.Bank := ⟨⟨7240, 10051, 2252, u⟩, 11665180110356480, 287410033560189⟩
+theorem sb82_147_ok (u : ℕ) : P3_7_1.BankOK (sb82_147 u) := bank_ok 7240 10051 2252 u 11665180110356480 287410033560189 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_148 (u : ℕ) : P1_7.Bank := ⟨⟨7584, 10530, 2356, u⟩, 13394881319272448, 345848741044535⟩
+theorem sb82_148_ok (u : ℕ) : P3_7_1.BankOK (sb82_148 u) := bank_ok 7584 10530 2356 u 13394881319272448 345848741044535 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_149 (u : ℕ) : P1_7.Bank := ⟨⟨6600, 9159, 2070, u⟩, 8893218709831680, 199533064238846⟩
 theorem sb82_149_ok (u : ℕ) : P3_7_1.BankOK (sb82_149 u) := bank_ok 6600 9159 2070 u 8893218709831680 199533064238846 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_150 (u : ℕ) : P1_7.Bank := ⟨⟨6600, 9159, 2080, u⟩, 8925705451601920, 200280769586947⟩
 theorem sb82_150_ok (u : ℕ) : P3_7_1.BankOK (sb82_150 u) := bank_ok 6600 9159 2080 u 8925705451601920 200280769586947 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_151 (u : ℕ) : P1_7.Bank := ⟨⟨6600, 9160, 2061, u⟩, 8863925542846464, 198929055254454⟩
-theorem sb82_151_ok (u : ℕ) : P3_7_1.BankOK (sb82_151 u) := bank_ok 6600 9160 2061 u 8863925542846464 198929055254454 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_151 (u : ℕ) : P1_7.Bank := ⟨⟨6929, 9618, 2162, u⟩, 10250075581448192, 241611163031707⟩
+theorem sb82_151_ok (u : ℕ) : P3_7_1.BankOK (sb82_151 u) := bank_ok 6929 9618 2162 u 10250075581448192 241611163031707 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_152 (u : ℕ) : P1_7.Bank := ⟨⟨6600, 9160, 2080, u⟩, 8925705451601920, 200351260257207⟩
 theorem sb82_152_ok (u : ℕ) : P3_7_1.BankOK (sb82_152 u) := bank_ok 6600 9160 2080 u 8925705451601920 200351260257207 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_153 (u : ℕ) : P1_7.Bank := ⟨⟨6600, 9160, 2070, u⟩, 8893218709831680, 199603282374021⟩
 theorem sb82_153_ok (u : ℕ) : P3_7_1.BankOK (sb82_153 u) := bank_ok 6600 9160 2070 u 8893218709831680 199603282374021 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_154 (u : ℕ) : P1_7.Bank := ⟨⟨8430, 11753, 2624, u⟩, 18422609379328000, 535806051580681⟩
-theorem sb82_154_ok (u : ℕ) : P3_7_1.BankOK (sb82_154 u) := bank_ok 8430 11753 2624 u 18422609379328000 535806051580681 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_154 (u : ℕ) : P1_7.Bank := ⟨⟨8427, 11699, 2624, u⟩, 18407917158400000, 527914576694806⟩
+theorem sb82_154_ok (u : ℕ) : P3_7_1.BankOK (sb82_154 u) := bank_ok 8427 11699 2624 u 18407917158400000 527914576694806 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_155 (u : ℕ) : P1_7.Bank := ⟨⟨8200, 11376, 2560, u⟩, 16993942676439040, 473206708621324⟩
 theorem sb82_155_ok (u : ℕ) : P3_7_1.BankOK (sb82_155 u) := bank_ok 8200 11376 2560 u 16993942676439040 473206708621324 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_156 (u : ℕ) : P1_7.Bank := ⟨⟨8200, 11377, 2560, u⟩, 16993942676439040, 473340767119157⟩
@@ -479,8 +367,8 @@ abbrev sb82_157 (u : ℕ) : P1_7.Bank := ⟨⟨8200, 11378, 2526, u⟩, 16822486
 theorem sb82_157_ok (u : ℕ) : P3_7_1.BankOK (sb82_157 u) := bank_ok 8200 11378 2526 u 16822486289874944 468578970104624 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_158 (u : ℕ) : P1_7.Bank := ⟨⟨8200, 11380, 2560, u⟩, 16993942676439040, 473743097788768⟩
 theorem sb82_158_ok (u : ℕ) : P3_7_1.BankOK (sb82_158 u) := bank_ok 8200 11380 2560 u 16993942676439040 473743097788768 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_159 (u : ℕ) : P1_7.Bank := ⟨⟨8693, 12124, 2706, u⟩, 20201645076643840, 606573442659153⟩
-theorem sb82_159_ok (u : ℕ) : P3_7_1.BankOK (sb82_159 u) := bank_ok 8693 12124 2706 u 20201645076643840 606573442659153 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_159 (u : ℕ) : P1_7.Bank := ⟨⟨8708, 12091, 2706, u⟩, 20279859812761600, 601270122899206⟩
+theorem sb82_159_ok (u : ℕ) : P3_7_1.BankOK (sb82_159 u) := bank_ok 8708 12091 2706 u 20279859812761600 601270122899206 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_160 (u : ℕ) : P1_7.Bank := ⟨⟨10000, 13873, 3080, u⟩, 30503631422750720, 1035508032565737⟩
 theorem sb82_160_ok (u : ℕ) : P3_7_1.BankOK (sb82_160 u) := bank_ok 10000 13873 3080 u 30503631422750720 1035508032565737 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_161 (u : ℕ) : P1_7.Bank := ⟨⟨10000, 13873, 3121, u⟩, 30811143369129984, 1046209216293632⟩
@@ -491,12 +379,12 @@ abbrev sb82_163 (u : ℕ) : P1_7.Bank := ⟨⟨10000, 13873, 3121, u⟩, 3081114
 theorem sb82_163_ok (u : ℕ) : P3_7_1.BankOK (sb82_163 u) := bank_ok 10000 13873 3121 u 30811143369129984 1046209216293632 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_164 (u : ℕ) : P1_7.Bank := ⟨⟨10000, 13874, 3122, u⟩, 30818622831329280, 1046712725439335⟩
 theorem sb82_164_ok (u : ℕ) : P3_7_1.BankOK (sb82_164 u) := bank_ok 10000 13874 3122 u 30818622831329280 1046712725439335 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_165 (u : ℕ) : P1_7.Bank := ⟨⟨10280, 14334, 3225, u⟩, 33603171009167360, 1192417954937336⟩
-theorem sb82_165_ok (u : ℕ) : P3_7_1.BankOK (sb82_165 u) := bank_ok 10280 14334 3225 u 33603171009167360 1192417954937336 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_165 (u : ℕ) : P1_7.Bank := ⟨⟨10327, 14334, 3225, u⟩, 33948630300229632, 1192417954937336⟩
+theorem sb82_165_ok (u : ℕ) : P3_7_1.BankOK (sb82_165 u) := bank_ok 10327 14334 3225 u 33948630300229632 1192417954937336 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_166 (u : ℕ) : P1_7.Bank := ⟨⟨10000, 13874, 3122, u⟩, 30818622831329280, 1046712725439335⟩
 theorem sb82_166_ok (u : ℕ) : P3_7_1.BankOK (sb82_166 u) := bank_ok 10000 13874 3122 u 30818622831329280 1046712725439335 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_167 (u : ℕ) : P1_7.Bank := ⟨⟨10280, 14334, 3225, u⟩, 33603171009167360, 1192417954937336⟩
-theorem sb82_167_ok (u : ℕ) : P3_7_1.BankOK (sb82_167 u) := bank_ok 10280 14334 3225 u 33603171009167360 1192417954937336 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_167 (u : ℕ) : P1_7.Bank := ⟨⟨10327, 14334, 3225, u⟩, 33948630300229632, 1192417954937336⟩
+theorem sb82_167_ok (u : ℕ) : P3_7_1.BankOK (sb82_167 u) := bank_ok 10327 14334 3225 u 33948630300229632 1192417954937336 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_168 (u : ℕ) : P1_7.Bank := ⟨⟨10401, 14503, 3239, u⟩, 34609820545843200, 1242490666822435⟩
 theorem sb82_168_ok (u : ℕ) : P3_7_1.BankOK (sb82_168 u) := bank_ok 10401 14503 3239 u 34609820545843200 1242490666822435 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_169 (u : ℕ) : P1_7.Bank := ⟨⟨10000, 13875, 3122, u⟩, 30818622831329280, 1046955867718205⟩
@@ -505,48 +393,48 @@ abbrev sb82_170 (u : ℕ) : P1_7.Bank := ⟨⟨10000, 13875, 3122, u⟩, 3081862
 theorem sb82_170_ok (u : ℕ) : P3_7_1.BankOK (sb82_170 u) := bank_ok 10000 13875 3122 u 30818622831329280 1046955867718205 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_171 (u : ℕ) : P1_7.Bank := ⟨⟨10000, 13875, 3122, u⟩, 30818622831329280, 1046955867718205⟩
 theorem sb82_171_ok (u : ℕ) : P3_7_1.BankOK (sb82_171 u) := bank_ok 10000 13875 3122 u 30818622831329280 1046955867718205 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_172 (u : ℕ) : P1_7.Bank := ⟨⟨10000, 13875, 3122, u⟩, 30818622831329280, 1046955867718205⟩
-theorem sb82_172_ok (u : ℕ) : P3_7_1.BankOK (sb82_172 u) := bank_ok 10000 13875 3122 u 30818622831329280 1046955867718205 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_172 (u : ℕ) : P1_7.Bank := ⟨⟨10746, 14915, 3357, u⟩, 38260041311846400, 1398205283103847⟩
+theorem sb82_172_ok (u : ℕ) : P3_7_1.BankOK (sb82_172 u) := bank_ok 10746 14915 3357 u 38260041311846400 1398205283103847 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_173 (u : ℕ) : P1_7.Bank := ⟨⟨10000, 13875, 3152, u⟩, 31042551330897920, 1054758690689878⟩
 theorem sb82_173_ok (u : ℕ) : P3_7_1.BankOK (sb82_173 u) := bank_ok 10000 13875 3152 u 31042551330897920 1054758690689878 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_174 (u : ℕ) : P1_7.Bank := ⟨⟨10401, 14504, 3239, u⟩, 34609820545843200, 1242766710325855⟩
 theorem sb82_174_ok (u : ℕ) : P3_7_1.BankOK (sb82_174 u) := bank_ok 10401 14504 3239 u 34609820545843200 1242766710325855 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_175 (u : ℕ) : P1_7.Bank := ⟨⟨10000, 13876, 3152, u⟩, 31042551330897920, 1055003749028208⟩
 theorem sb82_175_ok (u : ℕ) : P3_7_1.BankOK (sb82_175 u) := bank_ok 10000 13876 3152 u 31042551330897920 1055003749028208 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_176 (u : ℕ) : P1_7.Bank := ⟨⟨10401, 14505, 3239, u⟩, 34609820545843200, 1243042795578295⟩
-theorem sb82_176_ok (u : ℕ) : P3_7_1.BankOK (sb82_176 u) := bank_ok 10401 14505 3239 u 34609820545843200 1243042795578295 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_176 (u : ℕ) : P1_7.Bank := ⟨⟨10970, 15230, 3412, u⟩, 40567609870254080, 1514619949453381⟩
+theorem sb82_176_ok (u : ℕ) : P3_7_1.BankOK (sb82_176 u) := bank_ok 10970 15230 3412 u 40567609870254080 1514619949453381 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_177 (u : ℕ) : P1_7.Bank := ⟨⟨10000, 13877, 3136, u⟩, 30923232183844864, 1051088485317615⟩
 theorem sb82_177_ok (u : ℕ) : P3_7_1.BankOK (sb82_177 u) := bank_ok 10000 13877 3136 u 30923232183844864 1051088485317615 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_178 (u : ℕ) : P1_7.Bank := ⟨⟨10000, 13877, 3152, u⟩, 31042551330897920, 1055248846151591⟩
 theorem sb82_178_ok (u : ℕ) : P3_7_1.BankOK (sb82_178 u) := bank_ok 10000 13877 3152 u 31042551330897920 1055248846151591 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_179 (u : ℕ) : P1_7.Bank := ⟨⟨10000, 13878, 3114, u⟩, 30758759527874560, 1045598979620962⟩
-theorem sb82_179_ok (u : ℕ) : P3_7_1.BankOK (sb82_179 u) := bank_ok 10000 13878 3114 u 30758759527874560 1045598979620962 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_180 (u : ℕ) : P1_7.Bank := ⟨⟨10000, 13878, 3114, u⟩, 30758759527874560, 1045598979620962⟩
-theorem sb82_180_ok (u : ℕ) : P3_7_1.BankOK (sb82_180 u) := bank_ok 10000 13878 3114 u 30758759527874560 1045598979620962 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_179 (u : ℕ) : P1_7.Bank := ⟨⟨10245, 14224, 3184, u⟩, 33025528046551040, 1151674234773232⟩
+theorem sb82_179_ok (u : ℕ) : P3_7_1.BankOK (sb82_179 u) := bank_ok 10245 14224 3184 u 33025528046551040 1151674234773232 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_180 (u : ℕ) : P1_7.Bank := ⟨⟨10745, 14918, 3339, u⟩, 38096507539292160, 1393278475594048⟩
+theorem sb82_180_ok (u : ℕ) : P3_7_1.BankOK (sb82_180 u) := bank_ok 10745 14918 3339 u 38096507539292160 1393278475594048 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_181 (u : ℕ) : P1_7.Bank := ⟨⟨10000, 13878, 3152, u⟩, 31042551330897920, 1055493982063180⟩
 theorem sb82_181_ok (u : ℕ) : P3_7_1.BankOK (sb82_181 u) := bank_ok 10000 13878 3152 u 31042551330897920 1055493982063180 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_182 (u : ℕ) : P1_7.Bank := ⟨⟨10000, 13878, 3136, u⟩, 30923232183844864, 1051332620350620⟩
 theorem sb82_182_ok (u : ℕ) : P3_7_1.BankOK (sb82_182 u) := bank_ok 10000 13878 3136 u 30923232183844864 1051332620350620 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_183 (u : ℕ) : P1_7.Bank := ⟨⟨10000, 13879, 3136, u⟩, 30923232183844864, 1051576794003232⟩
 theorem sb82_183_ok (u : ℕ) : P3_7_1.BankOK (sb82_183 u) := bank_ok 10000 13879 3136 u 30923232183844864 1051576794003232 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_184 (u : ℕ) : P1_7.Bank := ⟨⟨10000, 13879, 3136, u⟩, 30923232183844864, 1051576794003232⟩
-theorem sb82_184_ok (u : ℕ) : P3_7_1.BankOK (sb82_184 u) := bank_ok 10000 13879 3136 u 30923232183844864 1051576794003232 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_185 (u : ℕ) : P1_7.Bank := ⟨⟨10000, 13879, 3136, u⟩, 30923232183844864, 1051576794003232⟩
-theorem sb82_185_ok (u : ℕ) : P3_7_1.BankOK (sb82_185 u) := bank_ok 10000 13879 3136 u 30923232183844864 1051576794003232 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_186 (u : ℕ) : P1_7.Bank := ⟨⟨10000, 13880, 3081, u⟩, 30511151694741504, 1037454103171114⟩
-theorem sb82_186_ok (u : ℕ) : P3_7_1.BankOK (sb82_186 u) := bank_ok 10000 13880 3081 u 30511151694741504 1037454103171114 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_187 (u : ℕ) : P1_7.Bank := ⟨⟨11000, 15345, 3407, u⟩, 40771298378383360, 1550007713485628⟩
-theorem sb82_187_ok (u : ℕ) : P3_7_1.BankOK (sb82_187 u) := bank_ok 11000 15345 3407 u 40771298378383360 1550007713485628 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_188 (u : ℕ) : P1_7.Bank := ⟨⟨11000, 15345, 3384, u⟩, 40562187609047040, 1541856396861649⟩
-theorem sb82_188_ok (u : ℕ) : P3_7_1.BankOK (sb82_188 u) := bank_ok 11000 15345 3384 u 40562187609047040 1541856396861649 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_189 (u : ℕ) : P1_7.Bank := ⟨⟨11200, 15624, 3445, u⟩, 42809837196410880, 1656873275564308⟩
-theorem sb82_189_ok (u : ℕ) : P3_7_1.BankOK (sb82_189 u) := bank_ok 11200 15624 3445 u 42809837196410880 1656873275564308 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_190 (u : ℕ) : P1_7.Bank := ⟨⟨10801, 15066, 3345, u⟩, 38595432888664064, 1440313387292443⟩
-theorem sb82_190_ok (u : ℕ) : P3_7_1.BankOK (sb82_190 u) := bank_ok 10801 15066 3345 u 38595432888664064 1440313387292443 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_191 (u : ℕ) : P1_7.Bank := ⟨⟨10000, 13880, 3136, u⟩, 30923232183844864, 1051821006278588⟩
-theorem sb82_191_ok (u : ℕ) : P3_7_1.BankOK (sb82_191 u) := bank_ok 10000 13880 3136 u 30923232183844864 1051821006278588 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_192 (u : ℕ) : P1_7.Bank := ⟨⟨10000, 13880, 3136, u⟩, 30923232183844864, 1051821006278588⟩
-theorem sb82_192_ok (u : ℕ) : P3_7_1.BankOK (sb82_192 u) := bank_ok 10000 13880 3136 u 30923232183844864 1051821006278588 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_184 (u : ℕ) : P1_7.Bank := ⟨⟨11252, 15613, 3532, u⟩, 44082443349655552, 1685489328621690⟩
+theorem sb82_184_ok (u : ℕ) : P3_7_1.BankOK (sb82_184 u) := bank_ok 11252 15613 3532 u 44082443349655552 1685489328621690 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_185 (u : ℕ) : P1_7.Bank := ⟨⟨12001, 16654, 3764, u⟩, 53449784931123200, 2180355519384912⟩
+theorem sb82_185_ok (u : ℕ) : P3_7_1.BankOK (sb82_185 u) := bank_ok 12001 16654 3764 u 53449784931123200 2180355519384912 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_186 (u : ℕ) : P1_7.Bank := ⟨⟨12243, 17003, 3782, u⟩, 56098562101477376, 2339703003148708⟩
+theorem sb82_186_ok (u : ℕ) : P3_7_1.BankOK (sb82_186 u) := bank_ok 12243 17003 3782 u 56098562101477376 2339703003148708 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_187 (u : ℕ) : P1_7.Bank := ⟨⟨13258, 18414, 4090, u⟩, 71164400358129664, 3214783759503685⟩
+theorem sb82_187_ok (u : ℕ) : P3_7_1.BankOK (sb82_187 u) := bank_ok 13258 18414 4090 u 71164400358129664 3214783759503685 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_188 (u : ℕ) : P1_7.Bank := ⟨⟨13809, 19181, 4253, u⟩, 80309796206018560, 3779652608200855⟩
+theorem sb82_188_ok (u : ℕ) : P3_7_1.BankOK (sb82_188 u) := bank_ok 13809 19181 4253 u 80309796206018560 3779652608200855 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_189 (u : ℕ) : P1_7.Bank := ⟨⟨12653, 17577, 3890, u⟩, 61700069589254144, 2661493758107472⟩
+theorem sb82_189_ok (u : ℕ) : P3_7_1.BankOK (sb82_189 u) := bank_ok 12653 17577 3890 u 61700069589254144 2661493758107472 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_190 (u : ℕ) : P1_7.Bank := ⟨⟨15123, 21000, 4685, u⟩, 105952158261182464, 5456347581902974⟩
+theorem sb82_190_ok (u : ℕ) : P3_7_1.BankOK (sb82_190 u) := bank_ok 15123 21000 4685 u 105952158261182464 5456347581902974 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_191 (u : ℕ) : P1_7.Bank := ⟨⟨10753, 14921, 3375, u⟩, 38471427753508864, 1405845315245590⟩
+theorem sb82_191_ok (u : ℕ) : P3_7_1.BankOK (sb82_191 u) := bank_ok 10753 14921 3375 u 38471427753508864 1405845315245590 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_192 (u : ℕ) : P1_7.Bank := ⟨⟨12003, 16656, 3763, u⟩, 53459006358814720, 2180749547262263⟩
+theorem sb82_192_ok (u : ℕ) : P3_7_1.BankOK (sb82_192 u) := bank_ok 12003 16656 3763 u 53459006358814720 2180749547262263 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_193 (u : ℕ) : P1_7.Bank := ⟨⟨17000, 23584, 5306, u⟩, 151352528795336704, 8736160479486876⟩
 theorem sb82_193_ok (u : ℕ) : P3_7_1.BankOK (sb82_193 u) := bank_ok 17000 23584 5306 u 151352528795336704 8736160479486876 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_194 (u : ℕ) : P1_7.Bank := ⟨⟨17000, 23588, 5307, u⟩, 151374143550914560, 8742216383821827⟩
@@ -555,28 +443,28 @@ abbrev sb82_195 (u : ℕ) : P1_7.Bank := ⟨⟨17000, 23589, 5360, u⟩, 1525173
 theorem sb82_195_ok (u : ℕ) : P3_7_1.BankOK (sb82_195 u) := bank_ok 17000 23589 5360 u 152517343408291840 8811141263620214 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_196 (u : ℕ) : P1_7.Bank := ⟨⟨17000, 23591, 5360, u⟩, 152517343408291840, 8813549666356495⟩
 theorem sb82_196_ok (u : ℕ) : P3_7_1.BankOK (sb82_196 u) := bank_ok 17000 23591 5360 u 152517343408291840 8813549666356495 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_197 (u : ℕ) : P1_7.Bank := ⟨⟨17000, 23592, 5295, u⟩, 151114655863930880, 8731621330921736⟩
-theorem sb82_197_ok (u : ℕ) : P3_7_1.BankOK (sb82_197 u) := bank_ok 17000 23592 5295 u 151114655863930880 8731621330921736 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_197 (u : ℕ) : P1_7.Bank := ⟨⟨17417, 24181, 5415, u⟩, 162284334179418112, 9619881916244057⟩
+theorem sb82_197_ok (u : ℕ) : P3_7_1.BankOK (sb82_197 u) := bank_ok 17417 24181 5415 u 162284334179418112 9619881916244057 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_198 (u : ℕ) : P1_7.Bank := ⟨⟨17000, 23592, 5333, u⟩, 151935541229387776, 8780263707012362⟩
 theorem sb82_198_ok (u : ℕ) : P3_7_1.BankOK (sb82_198 u) := bank_ok 17000 23592 5333 u 151935541229387776 8780263707012362 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_199 (u : ℕ) : P1_7.Bank := ⟨⟨17000, 23593, 5308, u⟩, 151395756632702976, 8749470507289357⟩
-theorem sb82_199_ok (u : ℕ) : P3_7_1.BankOK (sb82_199 u) := bank_ok 17000 23593 5308 u 151395756632702976 8749470507289357 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_199 (u : ℕ) : P1_7.Bank := ⟨⟨19122, 26542, 5969, u⟩, 215410795800166400, 14009641519496580⟩
+theorem sb82_199_ok (u : ℕ) : P3_7_1.BankOK (sb82_199 u) := bank_ok 19122 26542 5969 u 215410795800166400 14009641519496580 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_200 (u : ℕ) : P1_7.Bank := ⟨⟨17000, 23593, 5308, u⟩, 151395756632702976, 8749470507289357⟩
 theorem sb82_200_ok (u : ℕ) : P3_7_1.BankOK (sb82_200 u) := bank_ok 17000 23593 5308 u 151395756632702976 8749470507289357 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_201 (u : ℕ) : P1_7.Bank := ⟨⟨17000, 23593, 5333, u⟩, 151935541229387776, 8781463307992632⟩
 theorem sb82_201_ok (u : ℕ) : P3_7_1.BankOK (sb82_201 u) := bank_ok 17000 23593 5333 u 151935541229387776 8781463307992632 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev sb82_202 (u : ℕ) : P1_7.Bank := ⟨⟨17000, 23593, 5333, u⟩, 151935541229387776, 8781463307992632⟩
 theorem sb82_202_ok (u : ℕ) : P3_7_1.BankOK (sb82_202 u) := bank_ok 17000 23593 5333 u 151935541229387776 8781463307992632 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_203 (u : ℕ) : P1_7.Bank := ⟨⟨17000, 23594, 5333, u⟩, 151935541229387776, 8782663020600187⟩
-theorem sb82_203_ok (u : ℕ) : P3_7_1.BankOK (sb82_203 u) := bank_ok 17000 23594 5333 u 151935541229387776 8782663020600187 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_204 (u : ℕ) : P1_7.Bank := ⟨⟨17000, 23596, 5333, u⟩, 151935541229387776, 8785062780718488⟩
-theorem sb82_204_ok (u : ℕ) : P3_7_1.BankOK (sb82_204 u) := bank_ok 17000 23596 5333 u 151935541229387776 8785062780718488 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_205 (u : ℕ) : P1_7.Bank := ⟨⟨17000, 23596, 5333, u⟩, 151935541229387776, 8785062780718488⟩
-theorem sb82_205_ok (u : ℕ) : P3_7_1.BankOK (sb82_205 u) := bank_ok 17000 23596 5333 u 151935541229387776 8785062780718488 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_206 (u : ℕ) : P1_7.Bank := ⟨⟨17000, 23598, 5310, u⟩, 151438977777008640, 8758010657563615⟩
-theorem sb82_206_ok (u : ℕ) : P3_7_1.BankOK (sb82_206 u) := bank_ok 17000 23598 5310 u 151438977777008640 8758010657563615 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev sb82_207 (u : ℕ) : P1_7.Bank := ⟨⟨17000, 23598, 5333, u⟩, 151935541229387776, 8787462987409937⟩
-theorem sb82_207_ok (u : ℕ) : P3_7_1.BankOK (sb82_207 u) := bank_ok 17000 23598 5333 u 151935541229387776 8787462987409937 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_203 (u : ℕ) : P1_7.Bank := ⟨⟨19128, 26543, 6004, u⟩, 216519084220088320, 14075118355117545⟩
+theorem sb82_203_ok (u : ℕ) : P3_7_1.BankOK (sb82_203 u) := bank_ok 19128 26543 6004 u 216519084220088320 14075118355117545 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_204 (u : ℕ) : P1_7.Bank := ⟨⟨19129, 26545, 5999, u⟩, 216407919296512000, 14069431608964120⟩
+theorem sb82_204_ok (u : ℕ) : P3_7_1.BankOK (sb82_204 u) := bank_ok 19129 26545 5999 u 216407919296512000 14069431608964120 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_205 (u : ℕ) : P1_7.Bank := ⟨⟨19130, 26545, 6006, u⟩, 216624473693487104, 14082178421396191⟩
+theorem sb82_205_ok (u : ℕ) : P3_7_1.BankOK (sb82_205 u) := bank_ok 19130 26545 6006 u 216624473693487104 14082178421396191 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_206 (u : ℕ) : P1_7.Bank := ⟨⟨19130, 26547, 5997, u⟩, 216378649758924800, 14069204729191235⟩
+theorem sb82_206_ok (u : ℕ) : P3_7_1.BankOK (sb82_206 u) := bank_ok 19130 26547 5997 u 216378649758924800 14069204729191235 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev sb82_207 (u : ℕ) : P1_7.Bank := ⟨⟨19131, 26547, 6006, u⟩, 216649870439088128, 14085598536616883⟩
+theorem sb82_207_ok (u : ℕ) : P3_7_1.BankOK (sb82_207 u) := bank_ok 19131 26547 6006 u 216649870439088128 14085598536616883 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev numSolo : ℕ := 208
 def soloBank (idx : Fin numSolo) : P1_7.Bank :=
   match idx.val with
@@ -594,20 +482,20 @@ def soloBank (idx : Fin numSolo) : P1_7.Bank :=
   | 11 => sb82_11 9114
   | 12 => sb82_12 10398
   | 13 => sb82_13 13093
-  | 14 => sb82_14 20447
-  | 15 => sb82_15 23298
-  | 16 => sb82_16 28528
+  | 14 => sb82_14 15018
+  | 15 => sb82_15 18750
+  | 16 => sb82_16 22869
   | 17 => sb82_17 12414
   | 18 => sb82_18 15290
   | 19 => sb82_19 20617
   | 20 => sb82_20 7250
   | 21 => sb82_21 9729
-  | 22 => sb82_22 18173
+  | 22 => sb82_22 11857
   | 23 => sb82_23 9316
   | 24 => sb82_24 15658
   | 25 => sb82_25 16215
   | 26 => sb82_26 19949
-  | 27 => sb82_27 20847
+  | 27 => sb82_27 12351
   | 28 => sb82_28 21343
   | 29 => sb82_29 16570
   | 30 => sb82_30 19827
@@ -617,13 +505,13 @@ def soloBank (idx : Fin numSolo) : P1_7.Bank :=
   | 34 => sb82_34 21429
   | 35 => sb82_35 22243
   | 36 => sb82_36 32069
-  | 37 => sb82_37 34325
+  | 37 => sb82_37 22806
   | 38 => sb82_38 18756
-  | 39 => sb82_39 22119
-  | 40 => sb82_40 21970
-  | 41 => sb82_41 34514
-  | 42 => sb82_42 41871
-  | 43 => sb82_43 53420
+  | 39 => sb82_39 18933
+  | 40 => sb82_40 16394
+  | 41 => sb82_41 28573
+  | 42 => sb82_42 35020
+  | 43 => sb82_43 44514
   | 44 => sb82_44 12674
   | 45 => sb82_45 19256
   | 46 => sb82_46 22796
@@ -632,51 +520,51 @@ def soloBank (idx : Fin numSolo) : P1_7.Bank :=
   | 49 => sb82_49 24673
   | 50 => sb82_50 25304
   | 51 => sb82_51 25613
-  | 52 => sb82_52 31124
-  | 53 => sb82_53 31409
-  | 54 => sb82_54 32666
-  | 55 => sb82_55 36944
-  | 56 => sb82_56 37905
-  | 57 => sb82_57 49953
-  | 58 => sb82_58 30094
+  | 52 => sb82_52 19481
+  | 53 => sb82_53 21999
+  | 54 => sb82_54 21024
+  | 55 => sb82_55 22826
+  | 56 => sb82_56 192905
+  | 57 => sb82_57 27785
+  | 58 => sb82_58 32757
   | 59 => sb82_59 31310
   | 60 => sb82_60 32691
   | 61 => sb82_61 19414
-  | 62 => sb82_62 62015
-  | 63 => sb82_63 73461
+  | 62 => sb82_62 131276
+  | 63 => sb82_63 66495
   | 64 => sb82_64 30779
   | 65 => sb82_65 35152
   | 66 => sb82_66 36576
-  | 67 => sb82_67 43019
-  | 68 => sb82_68 50130
-  | 69 => sb82_69 51620
-  | 70 => sb82_70 64620
-  | 71 => sb82_71 70284
-  | 72 => sb82_72 82338
-  | 73 => sb82_73 101361
-  | 74 => sb82_74 112598
+  | 67 => sb82_67 52701
+  | 68 => sb82_68 47613
+  | 69 => sb82_69 63765
+  | 70 => sb82_70 58933
+  | 71 => sb82_71 81806
+  | 72 => sb82_72 80020
+  | 73 => sb82_73 93445
+  | 74 => sb82_74 105630
   | 75 => sb82_75 23026
-  | 76 => sb82_76 35042
-  | 77 => sb82_77 38195
+  | 76 => sb82_76 41877
+  | 77 => sb82_77 28701
   | 78 => sb82_78 40551
-  | 79 => sb82_79 42128
-  | 80 => sb82_80 44257
-  | 81 => sb82_81 47121
-  | 82 => sb82_82 48876
-  | 83 => sb82_83 60934
-  | 84 => sb82_84 68243
-  | 85 => sb82_85 76572
-  | 86 => sb82_86 87750
-  | 87 => sb82_87 72785
-  | 88 => sb82_88 81237
+  | 79 => sb82_79 33806
+  | 80 => sb82_80 41451
+  | 81 => sb82_81 46746
+  | 82 => sb82_82 37758
+  | 83 => sb82_83 46750
+  | 84 => sb82_84 45631
+  | 85 => sb82_85 54894
+  | 86 => sb82_86 59366
+  | 87 => sb82_87 72574
+  | 88 => sb82_88 86181
   | 89 => sb82_89 36344
   | 90 => sb82_90 41057
-  | 91 => sb82_91 51903
-  | 92 => sb82_92 97292
-  | 93 => sb82_93 67592
-  | 94 => sb82_94 77284
-  | 95 => sb82_95 59099
-  | 96 => sb82_96 89725
+  | 91 => sb82_91 51164
+  | 92 => sb82_92 92992
+  | 93 => sb82_93 52110
+  | 94 => sb82_94 71709
+  | 95 => sb82_95 64696
+  | 96 => sb82_96 239161
   | 97 => sb82_97 29454
   | 98 => sb82_98 29936
   | 99 => sb82_99 47690
@@ -686,7 +574,7 @@ def soloBank (idx : Fin numSolo) : P1_7.Bank :=
   | 103 => sb82_103 64648
   | 104 => sb82_104 86599
   | 105 => sb82_105 63900
-  | 106 => sb82_106 62848
+  | 106 => sb82_106 114217
   | 107 => sb82_107 41628
   | 108 => sb82_108 36216
   | 109 => sb82_109 74342
@@ -699,12 +587,12 @@ def soloBank (idx : Fin numSolo) : P1_7.Bank :=
   | 116 => sb82_116 43277
   | 117 => sb82_117 67177
   | 118 => sb82_118 81069
-  | 119 => sb82_119 92493
+  | 119 => sb82_119 91507
   | 120 => sb82_120 124850
   | 121 => sb82_121 90403
   | 122 => sb82_122 92676
   | 123 => sb82_123 76389
-  | 124 => sb82_124 122296
+  | 124 => sb82_124 119453
   | 125 => sb82_125 87508
   | 126 => sb82_126 61699
   | 127 => sb82_127 121601
@@ -718,20 +606,20 @@ def soloBank (idx : Fin numSolo) : P1_7.Bank :=
   | 135 => sb82_135 113938
   | 136 => sb82_136 121879
   | 137 => sb82_137 150405
-  | 138 => sb82_138 160517
+  | 138 => sb82_138 156517
   | 139 => sb82_139 172561
   | 140 => sb82_140 171341
-  | 141 => sb82_141 210670
+  | 141 => sb82_141 203720
   | 142 => sb82_142 143086
   | 143 => sb82_143 101878
   | 144 => sb82_144 126709
   | 145 => sb82_145 132044
   | 146 => sb82_146 153681
-  | 147 => sb82_147 204493
-  | 148 => sb82_148 258568
+  | 147 => sb82_147 201678
+  | 148 => sb82_148 253305
   | 149 => sb82_149 138515
   | 150 => sb82_150 141024
-  | 151 => sb82_151 102930
+  | 151 => sb82_151 96661
   | 152 => sb82_152 142770
   | 153 => sb82_153 183777
   | 154 => sb82_154 151510
@@ -752,42 +640,42 @@ def soloBank (idx : Fin numSolo) : P1_7.Bank :=
   | 169 => sb82_169 201526
   | 170 => sb82_170 222648
   | 171 => sb82_171 248670
-  | 172 => sb82_172 303388
+  | 172 => sb82_172 293877
   | 173 => sb82_173 233485
   | 174 => sb82_174 184815
   | 175 => sb82_175 212569
-  | 176 => sb82_176 293186
+  | 176 => sb82_176 288321
   | 177 => sb82_177 245873
   | 178 => sb82_178 251974
-  | 179 => sb82_179 288966
-  | 180 => sb82_180 366682
+  | 179 => sb82_179 295702
+  | 180 => sb82_180 369830
   | 181 => sb82_181 249395
   | 182 => sb82_182 262441
   | 183 => sb82_183 281208
-  | 184 => sb82_184 293153
-  | 185 => sb82_185 337619
-  | 186 => sb82_186 281414
-  | 187 => sb82_187 342709
-  | 188 => sb82_188 411769
-  | 189 => sb82_189 479167
-  | 190 => sb82_190 265737
-  | 191 => sb82_191 284788
-  | 192 => sb82_192 356856
+  | 184 => sb82_184 245815
+  | 185 => sb82_185 281281
+  | 186 => sb82_186 341997
+  | 187 => sb82_187 418098
+  | 188 => sb82_188 505931
+  | 189 => sb82_189 572657
+  | 190 => sb82_190 324398
+  | 191 => sb82_191 271748
+  | 192 => sb82_192 315568
   | 193 => sb82_193 428936
   | 194 => sb82_194 173254
   | 195 => sb82_195 348004
   | 196 => sb82_196 406673
-  | 197 => sb82_197 476677
+  | 197 => sb82_197 485174
   | 198 => sb82_198 405888
-  | 199 => sb82_199 300199
+  | 199 => sb82_199 252500
   | 200 => sb82_200 194170
   | 201 => sb82_201 413080
   | 202 => sb82_202 425415
-  | 203 => sb82_203 469646
-  | 204 => sb82_204 567050
-  | 205 => sb82_205 606664
-  | 206 => sb82_206 718316
-  | _ => sb82_207 791800
+  | 203 => sb82_203 391187
+  | 204 => sb82_204 552107
+  | 205 => sb82_205 642837
+  | 206 => sb82_206 862695
+  | _ => sb82_207 1139184
 def soloRes (idx : Fin numSolo) : ℕ :=
   match idx.val with
   | 0 => 0
@@ -827,7 +715,7 @@ def soloRes (idx : Fin numSolo) : ℕ :=
   | 34 => 0
   | 35 => 0
   | 36 => 18
-  | 37 => 1
+  | 37 => 2
   | 38 => 15
   | 39 => 0
   | 40 => 9
@@ -867,7 +755,7 @@ def soloRes (idx : Fin numSolo) : ℕ :=
   | 74 => 3
   | 75 => 7
   | 76 => 0
-  | 77 => 6
+  | 77 => 5
   | 78 => 9
   | 79 => 9
   | 80 => 0
@@ -881,7 +769,7 @@ def soloRes (idx : Fin numSolo) : ℕ :=
   | 88 => 0
   | 89 => 45
   | 90 => 45
-  | 91 => 13
+  | 91 => 16
   | 92 => 25
   | 93 => 15
   | 94 => 9
@@ -896,7 +784,7 @@ def soloRes (idx : Fin numSolo) : ℕ :=
   | 103 => 60
   | 104 => 60
   | 105 => 60
-  | 106 => 21
+  | 106 => 45
   | 107 => 79
   | 108 => 45
   | 109 => 104
@@ -980,7 +868,7 @@ def soloRes (idx : Fin numSolo) : ℕ :=
   | 187 => 69
   | 188 => 69
   | 189 => 60
-  | 190 => 79
+  | 190 => 90
   | 191 => 79
   | 192 => 69
   | 193 => 452
@@ -1015,35 +903,35 @@ def soloReq (idx : Fin numSolo) : ℕ × ℕ × ℕ :=
   | 12 => (3,49,0)
   | 13 => (2,49,0)
   | 14 => (6,27,0)
-  | 15 => (6,17,0)
+  | 15 => (6,18,0)
   | 16 => (6,9,0)
   | 17 => (3,61,0)
   | 18 => (4,54,0)
-  | 19 => (3,53,0)
+  | 19 => (3,56,0)
   | 20 => (5,53,0)
   | 21 => (5,45,0)
-  | 22 => (5,35,0)
+  | 22 => (5,36,0)
   | 23 => (5,35,0)
   | 24 => (3,43,0)
   | 25 => (2,45,0)
-  | 26 => (3,49,0)
-  | 27 => (2,49,0)
-  | 28 => (2,53,0)
-  | 29 => (5,23,0)
-  | 30 => (5,19,0)
-  | 31 => (5,13,0)
+  | 26 => (3,50,0)
+  | 27 => (2,50,0)
+  | 28 => (2,56,0)
+  | 29 => (5,24,0)
+  | 30 => (5,20,0)
+  | 31 => (5,14,0)
   | 32 => (4,46,0)
   | 33 => (2,43,0)
   | 34 => (3,39,0)
   | 35 => (2,41,0)
   | 36 => (7,1,0)
   | 37 => (4,32,0)
-  | 38 => (6,37,0)
+  | 38 => (6,38,0)
   | 39 => (4,32,0)
-  | 40 => (5,35,0)
-  | 41 => (5,23,0)
-  | 42 => (5,19,0)
-  | 43 => (5,13,0)
+  | 40 => (5,36,0)
+  | 41 => (5,24,0)
+  | 42 => (5,20,0)
+  | 43 => (5,14,0)
   | 44 => (4,36,0)
   | 45 => (2,61,0)
   | 46 => (4,46,0)
@@ -1054,16 +942,16 @@ def soloReq (idx : Fin numSolo) : ℕ × ℕ × ℕ :=
   | 51 => (2,39,0)
   | 52 => (3,43,0)
   | 53 => (2,43,0)
-  | 54 => (2,45,0)
-  | 55 => (3,39,0)
+  | 54 => (2,46,0)
+  | 55 => (3,40,0)
   | 56 => (4,36,0)
-  | 57 => (3,37,0)
+  | 57 => (3,38,0)
   | 58 => (4,28,0)
   | 59 => (3,35,0)
   | 60 => (2,37,0)
   | 61 => (5,45,0)
-  | 62 => (5,13,0)
-  | 63 => (5,13,0)
+  | 62 => (5,14,0)
+  | 63 => (5,14,0)
   | 64 => (2,53,0)
   | 65 => (2,49,0)
   | 66 => (3,49,0)
@@ -1071,10 +959,10 @@ def soloReq (idx : Fin numSolo) : ℕ × ℕ × ℕ :=
   | 68 => (4,28,0)
   | 69 => (4,22,0)
   | 70 => (4,26,0)
-  | 71 => (4,18,0)
+  | 71 => (4,19,0)
   | 72 => (4,24,0)
   | 73 => (4,22,0)
-  | 74 => (4,18,0)
+  | 74 => (4,19,0)
   | 75 => (4,36,0)
   | 76 => (4,26,0)
   | 77 => (4,32,0)
@@ -1082,7 +970,7 @@ def soloReq (idx : Fin numSolo) : ℕ × ℕ × ℕ :=
   | 79 => (2,41,0)
   | 80 => (3,33,0)
   | 81 => (2,35,0)
-  | 82 => (2,39,0)
+  | 82 => (2,40,0)
   | 83 => (2,37,0)
   | 84 => (3,35,0)
   | 85 => (3,33,0)
@@ -1092,9 +980,9 @@ def soloReq (idx : Fin numSolo) : ℕ × ℕ × ℕ :=
   | 89 => (3,61,0)
   | 90 => (2,61,0)
   | 91 => (4,32,0)
-  | 92 => (5,13,0)
-  | 93 => (3,37,0)
-  | 94 => (4,26,0)
+  | 92 => (5,14,0)
+  | 93 => (3,38,0)
+  | 94 => (4,27,0)
   | 95 => (4,28,0)
   | 96 => (2,35,0)
   | 97 => (5,53,0)
@@ -1104,17 +992,17 @@ def soloReq (idx : Fin numSolo) : ℕ × ℕ × ℕ :=
   | 101 => (6,37,0)
   | 102 => (2,61,0)
   | 103 => (6,27,0)
-  | 104 => (6,17,0)
+  | 104 => (6,18,0)
   | 105 => (3,53,0)
   | 106 => (4,32,0)
   | 107 => (5,53,0)
   | 108 => (4,46,0)
   | 109 => (3,61,0)
   | 110 => (6,39,0)
-  | 111 => (6,45,0)
+  | 111 => (6,46,0)
   | 112 => (6,37,0)
   | 113 => (2,61,0)
-  | 114 => (6,35,0)
+  | 114 => (6,36,0)
   | 115 => (7,1,0)
   | 116 => (4,54,0)
   | 117 => (5,45,0)
@@ -1123,8 +1011,8 @@ def soloReq (idx : Fin numSolo) : ℕ × ℕ × ℕ :=
   | 120 => (6,9,0)
   | 121 => (3,53,0)
   | 122 => (3,49,0)
-  | 123 => (5,35,0)
-  | 124 => (5,23,0)
+  | 123 => (5,36,0)
+  | 124 => (5,24,0)
   | 125 => (2,49,0)
   | 126 => (4,36,0)
   | 127 => (3,37,0)
@@ -1139,16 +1027,16 @@ def soloReq (idx : Fin numSolo) : ℕ × ℕ × ℕ :=
   | 136 => (3,53,0)
   | 137 => (7,9,0)
   | 138 => (6,27,0)
-  | 139 => (6,17,0)
+  | 139 => (6,18,0)
   | 140 => (7,1,0)
   | 141 => (6,9,0)
   | 142 => (2,53,0)
   | 143 => (5,39,0)
   | 144 => (3,49,0)
-  | 145 => (5,35,0)
+  | 145 => (5,36,0)
   | 146 => (2,49,0)
-  | 147 => (5,19,0)
-  | 148 => (5,13,0)
+  | 147 => (5,20,0)
+  | 148 => (5,14,0)
   | 149 => (3,43,0)
   | 150 => (2,45,0)
   | 151 => (4,36,0)
@@ -1168,443 +1056,253 @@ def soloReq (idx : Fin numSolo) : ℕ × ℕ × ℕ :=
   | 165 => (5,45,0)
   | 166 => (6,35,0)
   | 167 => (6,27,0)
-  | 168 => (5,39,0)
+  | 168 => (5,40,0)
   | 169 => (2,53,0)
   | 170 => (6,21,0)
-  | 171 => (6,17,0)
+  | 171 => (6,18,0)
   | 172 => (6,9,0)
   | 173 => (3,49,0)
-  | 174 => (5,35,0)
+  | 174 => (5,36,0)
   | 175 => (2,49,0)
-  | 176 => (5,23,0)
+  | 176 => (5,24,0)
   | 177 => (3,43,0)
   | 178 => (2,45,0)
-  | 179 => (5,19,0)
-  | 180 => (5,13,0)
+  | 179 => (5,20,0)
+  | 180 => (5,14,0)
   | 181 => (2,43,0)
   | 182 => (2,41,0)
-  | 183 => (3,37,0)
-  | 184 => (2,39,0)
+  | 183 => (3,38,0)
+  | 184 => (2,40,0)
   | 185 => (3,35,0)
   | 186 => (4,26,0)
   | 187 => (4,24,0)
   | 188 => (4,22,0)
-  | 189 => (4,18,0)
+  | 189 => (4,19,0)
   | 190 => (4,28,0)
   | 191 => (2,37,0)
-  | 192 => (3,33,0)
+  | 192 => (3,34,0)
   | 193 => (7,9,0)
   | 194 => (4,54,0)
   | 195 => (2,49,0)
   | 196 => (2,45,0)
-  | 197 => (5,19,0)
+  | 197 => (5,20,0)
   | 198 => (2,43,0)
   | 199 => (4,36,0)
   | 200 => (4,40,0)
   | 201 => (3,39,0)
   | 202 => (2,41,0)
-  | 203 => (2,39,0)
+  | 203 => (2,40,0)
   | 204 => (3,33,0)
   | 205 => (2,35,0)
   | 206 => (3,31,0)
   | _ => (2,33,0)
-theorem av_solo_0 : AvS (sb82_0 4890) 0 5 642759 53 := mkAv _ _ _ _ _ [2419, 2427, 2460, 2519] (sb82_0_ok 4890)
-private def reqSolo1 : Request := ⟨sb82_1 6450,0,3,1,385655,31⟩
-theorem av_solo_1 : AvS (sb82_1 6450) 0 3 385655 61 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo1 1409 [2420, 2432, 2480, 2519] (by decide) (sb82_1_ok 6450) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo1; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 61 ≤ _; omega)
-theorem av_solo_2 : AvS (sb82_2 7046) 0 6 771311 37 := mkAv _ _ _ _ _ [2419, 2422, 2438, 2503, 2519] (sb82_2_ok 7046)
-private def reqSolo3 : Request := ⟨sb82_3 7188,0,2,1,257103,31⟩
-theorem av_solo_3 : AvS (sb82_3 7188) 0 2 257103 61 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo3 1323 [2420, 2432, 2480, 2519] (by decide) (sb82_3_ok 7188) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo3; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 61 ≤ _; omega)
-theorem av_solo_4 : AvS (sb82_4 10567) 0 7 899863 1 := mkAv _ _ _ _ _ [2419, 2422, 2438, 2502, 2519] (sb82_4_ok 10567)
-theorem av_solo_5 : AvS (sb82_5 4971) 0 4 514207 54 := mkAv _ _ _ _ _ [2419, 2426, 2453, 2519] (sb82_5_ok 4971)
-theorem av_solo_6 : AvS (sb82_6 6008) 0 5 642759 45 := mkAv _ _ _ _ _ [2419, 2421, 2433, 2479, 2519] (sb82_6_ok 6008)
-theorem av_solo_7 : AvS (sb82_7 8768) 0 6 771311 27 := mkAv _ _ _ _ _ [2419, 2421, 2433, 2479, 2519] (sb82_7_ok 8768)
-theorem av_solo_8 : AvS (sb82_8 11658) 0 6 771311 17 := mkAv _ _ _ _ _ [2419, 2421, 2433, 2479, 2519] (sb82_8_ok 11658)
-theorem av_solo_9 : AvS (sb82_9 14213) 0 6 771311 9 := mkAv _ _ _ _ _ [2419, 2421, 2433, 2479, 2519] (sb82_9_ok 14213)
-private def reqSolo10 : Request := ⟨sb82_10 7992,0,3,1,385655,27⟩
-theorem av_solo_10 : AvS (sb82_10 7992) 0 3 385655 53 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo10 1662 [2419, 2421, 2433, 2479, 2519] (by decide) (sb82_10_ok 7992) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo10; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 53 ≤ _; omega)
-private def reqSolo11 : Request := ⟨sb82_11 9114,0,2,1,257103,27⟩
-theorem av_solo_11 : AvS (sb82_11 9114) 0 2 257103 53 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo11 1662 [2419, 2421, 2433, 2479, 2519] (by decide) (sb82_11_ok 9114) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo11; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 53 ≤ _; omega)
-private def reqSolo12 : Request := ⟨sb82_12 10398,0,3,1,385655,25⟩
-theorem av_solo_12 : AvS (sb82_12 10398) 0 3 385655 49 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo12 1662 [2419, 2421, 2433, 2479, 2519] (by decide) (sb82_12_ok 10398) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo12; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 49 ≤ _; omega)
-private def reqSolo13 : Request := ⟨sb82_13 13093,0,2,1,257103,25⟩
-theorem av_solo_13 : AvS (sb82_13 13093) 0 2 257103 49 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo13 1560 [2419, 2421, 2433, 2479, 2519] (by decide) (sb82_13_ok 13093) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo13; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 49 ≤ _; omega)
-theorem av_solo_14 : AvS (sb82_14 20447) 7 6 771311 27 := mkAv _ _ _ _ _ [2419, 2421, 2432, 2473, 2519] (sb82_14_ok 20447)
-theorem av_solo_15 : AvS (sb82_15 23298) 6 6 771311 17 := mkAv _ _ _ _ _ [2419, 2421, 2432, 2473, 2519] (sb82_15_ok 23298)
-theorem av_solo_16 : AvS (sb82_16 28528) 6 6 771311 9 := mkAv _ _ _ _ _ [2419, 2421, 2432, 2473, 2519] (sb82_16_ok 28528)
-private def reqSolo17 : Request := ⟨sb82_17 12414,7,3,1,385655,31⟩
-theorem av_solo_17 : AvS (sb82_17 12414) 7 3 385655 61 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo17 2160 [2419, 2421, 2432, 2473, 2519] (by decide) (sb82_17_ok 12414) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo17; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 61 ≤ _; omega)
-private def reqSolo18 : Request := ⟨sb82_18 15290,6,4,1,514207,27⟩
-theorem av_solo_18 : AvS (sb82_18 15290) 6 4 514207 54 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo18 2162 [2419, 2421, 2432, 2473, 2519] (by decide) (sb82_18_ok 15290) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo18; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 53 ≤ _; omega)
-private def reqSolo19 : Request := ⟨sb82_19 20617,6,3,1,385655,27⟩
-theorem av_solo_19 : AvS (sb82_19 20617) 6 3 385655 53 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo19 2122 [2419, 2421, 2432, 2473, 2519] (by decide) (sb82_19_ok 20617) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo19; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 53 ≤ _; omega)
-theorem av_solo_20 : AvS (sb82_20 7250) 5 5 642759 53 := mkAv _ _ _ _ _ [2419, 2422, 2437, 2492, 2519] (sb82_20_ok 7250)
-theorem av_solo_21 : AvS (sb82_21 9729) 4 5 642759 45 := mkAv _ _ _ _ _ [2419, 2421, 2432, 2473, 2519] (sb82_21_ok 9729)
-theorem av_solo_22 : AvS (sb82_22 18173) 3 5 642759 35 := mkAv _ _ _ _ _ [2419, 2421, 2432, 2473, 2519] (sb82_22_ok 18173)
-theorem av_solo_23 : AvS (sb82_23 9316) 0 5 642759 35 := mkAv _ _ _ _ _ [2419, 2421, 2432, 2473, 2519] (sb82_23_ok 9316)
-private def reqSolo24 : Request := ⟨sb82_24 15658,0,3,1,385655,22⟩
-theorem av_solo_24 : AvS (sb82_24 15658) 0 3 385655 43 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo24 1927 [2419, 2421, 2433, 2477, 2519] (by decide) (sb82_24_ok 15658) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo24; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 43 ≤ _; omega)
-private def reqSolo25 : Request := ⟨sb82_25 16215,0,2,1,257103,23⟩
-theorem av_solo_25 : AvS (sb82_25 16215) 0 2 257103 45 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo25 1927 [2419, 2421, 2432, 2473, 2519] (by decide) (sb82_25_ok 16215) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo25; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 45 ≤ _; omega)
-private def reqSolo26 : Request := ⟨sb82_26 19949,4,3,1,385655,25⟩
-theorem av_solo_26 : AvS (sb82_26 19949) 4 3 385655 49 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo26 2057 [2419, 2421, 2433, 2477, 2519] (by decide) (sb82_26_ok 19949) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo26; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 49 ≤ _; omega)
-private def reqSolo27 : Request := ⟨sb82_27 20847,3,2,1,257103,25⟩
-theorem av_solo_27 : AvS (sb82_27 20847) 3 2 257103 49 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo27 1900 [2419, 2422, 2436, 2488, 2519] (by decide) (sb82_27_ok 20847) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo27; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 49 ≤ _; omega)
-private def reqSolo28 : Request := ⟨sb82_28 21343,5,2,1,257103,27⟩
-theorem av_solo_28 : AvS (sb82_28 21343) 5 2 257103 53 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo28 1968 [2419, 2422, 2436, 2488, 2519] (by decide) (sb82_28_ok 21343) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo28; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 53 ≤ _; omega)
-theorem av_solo_29 : AvS (sb82_29 16570) 0 5 642759 23 := mkAv _ _ _ _ _ [2419, 2421, 2432, 2471, 2519] (sb82_29_ok 16570)
-theorem av_solo_30 : AvS (sb82_30 19827) 0 5 642759 19 := mkAv _ _ _ _ _ [2419, 2421, 2432, 2471, 2519] (sb82_30_ok 19827)
-theorem av_solo_31 : AvS (sb82_31 25058) 0 5 642759 13 := mkAv _ _ _ _ _ [2419, 2421, 2432, 2471, 2519] (sb82_31_ok 25058)
-theorem av_solo_32 : AvS (sb82_32 7002) 0 4 514207 46 := mkAv _ _ _ _ _ [2419, 2422, 2436, 2486, 2519] (sb82_32_ok 7002)
-private def reqSolo33 : Request := ⟨sb82_33 16518,0,2,1,257103,22⟩
-theorem av_solo_33 : AvS (sb82_33 16518) 0 2 257103 43 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo33 2328 [2419, 2421, 2432, 2471, 2519] (by decide) (sb82_33_ok 16518) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo33; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 43 ≤ _; omega)
-private def reqSolo34 : Request := ⟨sb82_34 21429,0,3,1,385655,20⟩
-theorem av_solo_34 : AvS (sb82_34 21429) 0 3 385655 39 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo34 2480 [2419, 2421, 2432, 2471, 2519] (by decide) (sb82_34_ok 21429) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo34; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 39 ≤ _; omega)
-private def reqSolo35 : Request := ⟨sb82_35 22243,0,2,1,257103,21⟩
-theorem av_solo_35 : AvS (sb82_35 22243) 0 2 257103 41 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo35 2328 [2419, 2421, 2432, 2471, 2519] (by decide) (sb82_35_ok 22243) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo35; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 41 ≤ _; omega)
-theorem av_solo_36 : AvS (sb82_36 32069) 18 7 899863 1 := mkAv _ _ _ _ _ [2419, 2421, 2431, 2466, 2519] (sb82_36_ok 32069)
-theorem av_solo_37 : AvS (sb82_37 34325) 1 4 514207 32 := mkAv _ _ _ _ _ [2419, 2421, 2432, 2470, 2519] (sb82_37_ok 34325)
-theorem av_solo_38 : AvS (sb82_38 18756) 15 6 771311 37 := mkAv _ _ _ _ _ [2419, 2421, 2431, 2466, 2519] (sb82_38_ok 18756)
-theorem av_solo_39 : AvS (sb82_39 22119) 0 4 514207 32 := mkAv _ _ _ _ _ [2419, 2421, 2431, 2466, 2519] (sb82_39_ok 22119)
-theorem av_solo_40 : AvS (sb82_40 21970) 9 5 642759 35 := mkAv _ _ _ _ _ [2419, 2421, 2431, 2466, 2519] (sb82_40_ok 21970)
-theorem av_solo_41 : AvS (sb82_41 34514) 7 5 642759 23 := mkAv _ _ _ _ _ [2419, 2421, 2431, 2466, 2519] (sb82_41_ok 34514)
-theorem av_solo_42 : AvS (sb82_42 41871) 7 5 642759 19 := mkAv _ _ _ _ _ [2419, 2421, 2431, 2466, 2519] (sb82_42_ok 41871)
-theorem av_solo_43 : AvS (sb82_43 53420) 7 5 642759 13 := mkAv _ _ _ _ _ [2419, 2421, 2431, 2466, 2519] (sb82_43_ok 53420)
-theorem av_solo_44 : AvS (sb82_44 12674) 0 4 514207 36 := mkAv _ _ _ _ _ [2419, 2421, 2431, 2466, 2519] (sb82_44_ok 12674)
-private def reqSolo45 : Request := ⟨sb82_45 19256,15,2,1,257103,31⟩
-theorem av_solo_45 : AvS (sb82_45 19256) 15 2 257103 61 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo45 3269 [2419, 2421, 2431, 2466, 2519] (by decide) (sb82_45_ok 19256) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo45; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 61 ≤ _; omega)
-private def reqSolo46 : Request := ⟨sb82_46 22796,9,4,1,514207,23⟩
-theorem av_solo_46 : AvS (sb82_46 22796) 9 4 514207 46 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo46 3262 [2419, 2421, 2431, 2466, 2519] (by decide) (sb82_46_ok 22796) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo46; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 45 ≤ _; omega)
-private def reqSolo47 : Request := ⟨sb82_47 23272,13,3,1,385655,27⟩
-theorem av_solo_47 : AvS (sb82_47 23272) 13 3 385655 53 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo47 3197 [2419, 2421, 2431, 2466, 2519] (by decide) (sb82_47_ok 23272) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo47; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 53 ≤ _; omega)
-private def reqSolo48 : Request := ⟨sb82_48 24255,15,4,1,514207,27⟩
-theorem av_solo_48 : AvS (sb82_48 24255) 15 4 514207 54 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo48 3458 [2419, 2421, 2431, 2466, 2519] (by decide) (sb82_48_ok 24255) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo48; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 53 ≤ _; omega)
-private def reqSolo49 : Request := ⟨sb82_49 24673,0,3,1,385655,19⟩
-theorem av_solo_49 : AvS (sb82_49 24673) 0 3 385655 37 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo49 2972 [2419, 2421, 2431, 2466, 2519] (by decide) (sb82_49_ok 24673) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo49; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 37 ≤ _; omega)
-private def reqSolo50 : Request := ⟨sb82_50 25304,9,2,1,257103,25⟩
-theorem av_solo_50 : AvS (sb82_50 25304) 9 2 257103 49 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo50 3062 [2419, 2421, 2431, 2466, 2519] (by decide) (sb82_50_ok 25304) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo50; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 49 ≤ _; omega)
-private def reqSolo51 : Request := ⟨sb82_51 25613,0,2,1,257103,20⟩
-theorem av_solo_51 : AvS (sb82_51 25613) 0 2 257103 39 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo51 2790 [2419, 2421, 2431, 2466, 2519] (by decide) (sb82_51_ok 25613) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo51; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 39 ≤ _; omega)
-private def reqSolo52 : Request := ⟨sb82_52 31124,7,3,1,385655,22⟩
-theorem av_solo_52 : AvS (sb82_52 31124) 7 3 385655 43 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo52 3072 [2419, 2421, 2431, 2466, 2519] (by decide) (sb82_52_ok 31124) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo52; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 43 ≤ _; omega)
-private def reqSolo53 : Request := ⟨sb82_53 31409,5,2,1,257103,22⟩
-theorem av_solo_53 : AvS (sb82_53 31409) 5 2 257103 43 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo53 2937 [2419, 2421, 2431, 2466, 2519] (by decide) (sb82_53_ok 31409) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo53; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 43 ≤ _; omega)
-private def reqSolo54 : Request := ⟨sb82_54 32666,7,2,1,257103,23⟩
-theorem av_solo_54 : AvS (sb82_54 32666) 7 2 257103 45 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo54 2998 [2419, 2421, 2431, 2466, 2519] (by decide) (sb82_54_ok 32666) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo54; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 45 ≤ _; omega)
-private def reqSolo55 : Request := ⟨sb82_55 36944,4,3,1,385655,20⟩
-theorem av_solo_55 : AvS (sb82_55 36944) 4 3 385655 39 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo55 2904 [2419, 2421, 2431, 2466, 2519] (by decide) (sb82_55_ok 36944) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo55; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 39 ≤ _; omega)
-private def reqSolo56 : Request := ⟨sb82_56 37905,3,4,1,514207,18⟩
-theorem av_solo_56 : AvS (sb82_56 37905) 3 4 514207 36 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo56 3263 [2419, 2421, 2431, 2466, 2519] (by decide) (sb82_56_ok 37905) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo56; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 35 ≤ _; omega)
-private def reqSolo57 : Request := ⟨sb82_57 49953,3,3,1,385655,19⟩
-theorem av_solo_57 : AvS (sb82_57 49953) 3 3 385655 37 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo57 3063 [2419, 2421, 2431, 2466, 2519] (by decide) (sb82_57_ok 49953) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo57; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 37 ≤ _; omega)
-theorem av_solo_58 : AvS (sb82_58 30094) 0 4 514207 28 := mkAv _ _ _ _ _ [2419, 2421, 2431, 2465, 2519] (sb82_58_ok 30094)
-private def reqSolo59 : Request := ⟨sb82_59 31310,0,3,1,385655,18⟩
-theorem av_solo_59 : AvS (sb82_59 31310) 0 3 385655 35 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo59 3623 [2419, 2421, 2431, 2465, 2519] (by decide) (sb82_59_ok 31310) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo59; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 35 ≤ _; omega)
-private def reqSolo60 : Request := ⟨sb82_60 32691,0,2,1,257103,19⟩
-theorem av_solo_60 : AvS (sb82_60 32691) 0 2 257103 37 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo60 3401 [2419, 2421, 2431, 2465, 2519] (by decide) (sb82_60_ok 32691) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo60; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 37 ≤ _; omega)
-theorem av_solo_61 : AvS (sb82_61 19414) 21 5 642759 45 := mkAv _ _ _ _ _ [2419, 2421, 2431, 2465, 2519] (sb82_61_ok 19414)
-theorem av_solo_62 : AvS (sb82_62 62015) 13 5 642759 13 := mkAv _ _ _ _ _ [2419, 2421, 2431, 2465, 2519] (sb82_62_ok 62015)
-theorem av_solo_63 : AvS (sb82_63 73461) 15 5 642759 13 := mkAv _ _ _ _ _ [2419, 2421, 2431, 2465, 2519] (sb82_63_ok 73461)
-private def reqSolo64 : Request := ⟨sb82_64 30779,21,2,1,257103,27⟩
-theorem av_solo_64 : AvS (sb82_64 30779) 21 2 257103 53 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo64 4677 [2419, 2421, 2431, 2465, 2519] (by decide) (sb82_64_ok 30779) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo64; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 53 ≤ _; omega)
-private def reqSolo65 : Request := ⟨sb82_65 35152,18,2,1,257103,25⟩
-theorem av_solo_65 : AvS (sb82_65 35152) 18 2 257103 49 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo65 4579 [2419, 2421, 2431, 2465, 2519] (by decide) (sb82_65_ok 35152) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo65; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 49 ≤ _; omega)
-private def reqSolo66 : Request := ⟨sb82_66 36576,21,3,1,385655,25⟩
-theorem av_solo_66 : AvS (sb82_66 36576) 21 3 385655 49 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo66 4677 [2419, 2421, 2431, 2465, 2519] (by decide) (sb82_66_ok 36576) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo66; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 49 ≤ _; omega)
-theorem av_solo_67 : AvS (sb82_67 43019) 0 4 514207 24 := mkAv _ _ _ _ _ [2419, 2421, 2431, 2464, 2519] (sb82_67_ok 43019)
-theorem av_solo_68 : AvS (sb82_68 50130) 4 4 514207 28 := mkAv _ _ _ _ _ [2419, 2421, 2431, 2464, 2519] (sb82_68_ok 50130)
-theorem av_solo_69 : AvS (sb82_69 51620) 0 4 514207 22 := mkAv _ _ _ _ _ [2419, 2421, 2431, 2464, 2519] (sb82_69_ok 51620)
-theorem av_solo_70 : AvS (sb82_70 64620) 4 4 514207 26 := mkAv _ _ _ _ _ [2419, 2421, 2431, 2465, 2519] (sb82_70_ok 64620)
-theorem av_solo_71 : AvS (sb82_71 70284) 0 4 514207 18 := mkAv _ _ _ _ _ [2419, 2421, 2431, 2465, 2519] (sb82_71_ok 70284)
-theorem av_solo_72 : AvS (sb82_72 82338) 4 4 514207 24 := mkAv _ _ _ _ _ [2419, 2421, 2431, 2464, 2519] (sb82_72_ok 82338)
-theorem av_solo_73 : AvS (sb82_73 101361) 4 4 514207 22 := mkAv _ _ _ _ _ [2419, 2421, 2431, 2464, 2519] (sb82_73_ok 101361)
-theorem av_solo_74 : AvS (sb82_74 112598) 3 4 514207 18 := mkAv _ _ _ _ _ [2419, 2421, 2431, 2464, 2519] (sb82_74_ok 112598)
-theorem av_solo_75 : AvS (sb82_75 23026) 7 4 514207 36 := mkAv _ _ _ _ _ [2419, 2421, 2431, 2465, 2519] (sb82_75_ok 23026)
-theorem av_solo_76 : AvS (sb82_76 35042) 0 4 514207 26 := mkAv _ _ _ _ _ [2419, 2421, 2431, 2465, 2519] (sb82_76_ok 35042)
-theorem av_solo_77 : AvS (sb82_77 38195) 6 4 514207 32 := mkAv _ _ _ _ _ [2419, 2421, 2431, 2464, 2519] (sb82_77_ok 38195)
-private def reqSolo78 : Request := ⟨sb82_78 40551,9,3,1,385655,20⟩
-theorem av_solo_78 : AvS (sb82_78 40551) 9 3 385655 39 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo78 4599 [2419, 2421, 2431, 2465, 2519] (by decide) (sb82_78_ok 40551) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo78; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 39 ≤ _; omega)
-private def reqSolo79 : Request := ⟨sb82_79 42128,9,2,1,257103,21⟩
-theorem av_solo_79 : AvS (sb82_79 42128) 9 2 257103 41 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo79 4318 [2419, 2421, 2431, 2465, 2519] (by decide) (sb82_79_ok 42128) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo79; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 41 ≤ _; omega)
-private def reqSolo80 : Request := ⟨sb82_80 44257,0,3,1,385655,17⟩
-theorem av_solo_80 : AvS (sb82_80 44257) 0 3 385655 33 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo80 4341 [2419, 2421, 2431, 2465, 2519] (by decide) (sb82_80_ok 44257) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo80; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 33 ≤ _; omega)
-private def reqSolo81 : Request := ⟨sb82_81 47121,0,2,1,257103,18⟩
-theorem av_solo_81 : AvS (sb82_81 47121) 0 2 257103 35 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo81 4076 [2419, 2421, 2431, 2465, 2519] (by decide) (sb82_81_ok 47121) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo81; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 35 ≤ _; omega)
-private def reqSolo82 : Request := ⟨sb82_82 48876,7,2,1,257103,20⟩
-theorem av_solo_82 : AvS (sb82_82 48876) 7 2 257103 39 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo82 4263 [2419, 2421, 2431, 2465, 2519] (by decide) (sb82_82_ok 48876) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo82; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 39 ≤ _; omega)
-private def reqSolo83 : Request := ⟨sb82_83 60934,5,2,1,257103,19⟩
-theorem av_solo_83 : AvS (sb82_83 60934) 5 2 257103 37 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo83 4196 [2419, 2421, 2431, 2465, 2519] (by decide) (sb82_83_ok 60934) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo83; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 37 ≤ _; omega)
-private def reqSolo84 : Request := ⟨sb82_84 68243,6,3,1,385655,18⟩
-theorem av_solo_84 : AvS (sb82_84 68243) 6 3 385655 35 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo84 4683 [2419, 2421, 2431, 2465, 2519] (by decide) (sb82_84_ok 68243) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo84; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 35 ≤ _; omega)
-private def reqSolo85 : Request := ⟨sb82_85 76572,3,3,1,385655,17⟩
-theorem av_solo_85 : AvS (sb82_85 76572) 3 3 385655 33 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo85 4420 [2419, 2421, 2431, 2465, 2519] (by decide) (sb82_85_ok 76572) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo85; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 33 ≤ _; omega)
-private def reqSolo86 : Request := ⟨sb82_86 87750,3,2,1,257103,18⟩
-theorem av_solo_86 : AvS (sb82_86 87750) 3 2 257103 35 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo86 4150 [2419, 2421, 2431, 2465, 2519] (by decide) (sb82_86_ok 87750) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo86; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 35 ≤ _; omega)
-private def reqSolo87 : Request := ⟨sb82_87 72785,0,3,1,385655,16⟩
-theorem av_solo_87 : AvS (sb82_87 72785) 0 3 385655 31 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo87 5209 [2419, 2421, 2431, 2464, 2519] (by decide) (sb82_87_ok 72785) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo87; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 31 ≤ _; omega)
-private def reqSolo88 : Request := ⟨sb82_88 81237,0,2,1,257103,17⟩
-theorem av_solo_88 : AvS (sb82_88 81237) 0 2 257103 33 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo88 4891 [2419, 2421, 2431, 2464, 2519] (by decide) (sb82_88_ok 81237) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo88; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 33 ≤ _; omega)
-private def reqSolo89 : Request := ⟨sb82_89 36344,45,3,1,385655,31⟩
-theorem av_solo_89 : AvS (sb82_89 36344) 45 3 385655 61 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo89 7168 [2419, 2421, 2431, 2464, 2519] (by decide) (sb82_89_ok 36344) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo89; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 61 ≤ _; omega)
-private def reqSolo90 : Request := ⟨sb82_90 41057,45,2,1,257103,31⟩
-theorem av_solo_90 : AvS (sb82_90 41057) 45 2 257103 61 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo90 7168 [2419, 2421, 2431, 2464, 2519] (by decide) (sb82_90_ok 41057) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo90; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 61 ≤ _; omega)
-theorem av_solo_91 : AvS (sb82_91 51903) 13 4 514207 32 := mkAv _ _ _ _ _ [2419, 2421, 2431, 2464, 2519] (sb82_91_ok 51903)
-theorem av_solo_92 : AvS (sb82_92 97292) 25 5 642759 13 := mkAv _ _ _ _ _ [2419, 2421, 2431, 2464, 2519] (sb82_92_ok 97292)
-private def reqSolo93 : Request := ⟨sb82_93 67592,15,3,1,385655,19⟩
-theorem av_solo_93 : AvS (sb82_93 67592) 15 3 385655 37 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo93 6488 [2419, 2421, 2431, 2464, 2519] (by decide) (sb82_93_ok 67592) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo93; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 37 ≤ _; omega)
-theorem av_solo_94 : AvS (sb82_94 77284) 9 4 514207 26 := mkAv _ _ _ _ _ [2419, 2421, 2431, 2464, 2519] (sb82_94_ok 77284)
-theorem av_solo_95 : AvS (sb82_95 59099) 9 4 514207 28 := mkAv _ _ _ _ _ [2419, 2421, 2431, 2463, 2519] (sb82_95_ok 59099)
-private def reqSolo96 : Request := ⟨sb82_96 89725,7,2,1,257103,18⟩
-theorem av_solo_96 : AvS (sb82_96 89725) 7 2 257103 35 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo96 6016 [2419, 2421, 2431, 2464, 2519] (by decide) (sb82_96_ok 89725) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo96; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 35 ≤ _; omega)
-theorem av_solo_97 : AvS (sb82_97 29454) 52 5 642759 53 := mkAv _ _ _ _ _ [2419, 2421, 2431, 2463, 2519] (sb82_97_ok 29454)
-theorem av_solo_98 : AvS (sb82_98 29936) 69 4 514207 66 := mkAv _ _ _ _ _ [2419, 2421, 2431, 2463, 2519] (sb82_98_ok 29936)
-theorem av_solo_99 : AvS (sb82_99 47690) 60 5 642759 45 := mkAv _ _ _ _ _ [2419, 2421, 2431, 2463, 2519] (sb82_99_ok 47690)
-private def reqSolo100 : Request := ⟨sb82_100 52208,69,3,1,385655,31⟩
-theorem av_solo_100 : AvS (sb82_100 52208) 69 3 385655 61 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo100 10317 [2419, 2421, 2431, 2463, 2519] (by decide) (sb82_100_ok 52208) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo100; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 61 ≤ _; omega)
-theorem av_solo_101 : AvS (sb82_101 57458) 69 6 771311 37 := mkAv _ _ _ _ _ [2419, 2421, 2431, 2463, 2519] (sb82_101_ok 57458)
-private def reqSolo102 : Request := ⟨sb82_102 59446,69,2,1,257103,31⟩
-theorem av_solo_102 : AvS (sb82_102 59446) 69 2 257103 61 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo102 10317 [2419, 2421, 2431, 2463, 2519] (by decide) (sb82_102_ok 59446) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo102; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 61 ≤ _; omega)
-theorem av_solo_103 : AvS (sb82_103 64648) 60 6 771311 27 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2460, 2519] (sb82_103_ok 64648)
-theorem av_solo_104 : AvS (sb82_104 86599) 60 6 771311 17 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2460, 2519] (sb82_104_ok 86599)
-private def reqSolo105 : Request := ⟨sb82_105 63900,60,3,1,385655,27⟩
-theorem av_solo_105 : AvS (sb82_105 63900) 60 3 385655 53 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo105 9967 [2419, 2421, 2431, 2463, 2519] (by decide) (sb82_105_ok 63900) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo105; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 53 ≤ _; omega)
-theorem av_solo_106 : AvS (sb82_106 62848) 21 4 514207 32 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2460, 2519] (sb82_106_ok 62848)
-theorem av_solo_107 : AvS (sb82_107 41628) 79 5 642759 53 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2460, 2519] (sb82_107_ok 41628)
-theorem av_solo_108 : AvS (sb82_108 36216) 45 4 514207 46 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2460, 2519] (sb82_108_ok 36216)
-private def reqSolo109 : Request := ⟨sb82_109 74342,104,3,1,385655,31⟩
-theorem av_solo_109 : AvS (sb82_109 74342) 104 3 385655 61 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo109 14968 [2419, 2421, 2430, 2459, 2519] (by decide) (sb82_109_ok 74342) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo109; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 61 ≤ _; omega)
-theorem av_solo_110 : AvS (sb82_110 76170) 104 6 771311 39 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2459, 2519] (sb82_110_ok 76170)
-theorem av_solo_111 : AvS (sb82_111 80222) 119 6 771311 45 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2459, 2519] (sb82_111_ok 80222)
-theorem av_solo_112 : AvS (sb82_112 82017) 104 6 771311 37 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2459, 2519] (sb82_112_ok 82017)
-private def reqSolo113 : Request := ⟨sb82_113 84171,104,2,1,257103,31⟩
-theorem av_solo_113 : AvS (sb82_113 84171) 104 2 257103 61 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo113 14968 [2419, 2421, 2430, 2459, 2519] (by decide) (sb82_113_ok 84171) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo113; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 61 ≤ _; omega)
-theorem av_solo_114 : AvS (sb82_114 88322) 104 6 771311 35 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2459, 2519] (sb82_114_ok 88322)
-theorem av_solo_115 : AvS (sb82_115 119635) 104 7 899863 1 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2459, 2519] (sb82_115_ok 119635)
-theorem av_solo_116 : AvS (sb82_116 43277) 79 4 514207 54 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2459, 2519] (sb82_116_ok 43277)
-theorem av_solo_117 : AvS (sb82_117 67177) 91 5 642759 45 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2459, 2519] (sb82_117_ok 67177)
-private def reqSolo118 : Request := ⟨sb82_118 81069,79,2,1,257103,27⟩
-theorem av_solo_118 : AvS (sb82_118 81069) 79 2 257103 53 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo118 14119 [2419, 2421, 2430, 2459, 2519] (by decide) (sb82_118_ok 81069) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo118; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 53 ≤ _; omega)
-theorem av_solo_119 : AvS (sb82_119 92493) 91 6 771311 27 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2459, 2519] (sb82_119_ok 92493)
-theorem av_solo_120 : AvS (sb82_120 124850) 79 6 771311 9 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2459, 2519] (sb82_120_ok 124850)
-private def reqSolo121 : Request := ⟨sb82_121 90403,91,3,1,385655,27⟩
-theorem av_solo_121 : AvS (sb82_121 90403) 91 3 385655 53 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo121 14479 [2419, 2421, 2430, 2459, 2519] (by decide) (sb82_121_ok 90403) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo121; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 53 ≤ _; omega)
-private def reqSolo122 : Request := ⟨sb82_122 92676,79,3,1,385655,25⟩
-theorem av_solo_122 : AvS (sb82_122 92676) 79 3 385655 49 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo122 14081 [2419, 2421, 2430, 2459, 2519] (by decide) (sb82_122_ok 92676) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo122; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 49 ≤ _; omega)
-theorem av_solo_123 : AvS (sb82_123 76389) 69 5 642759 35 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2459, 2519] (sb82_123_ok 76389)
-theorem av_solo_124 : AvS (sb82_124 122296) 60 5 642759 23 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2459, 2519] (sb82_124_ok 122296)
-private def reqSolo125 : Request := ⟨sb82_125 87508,69,2,1,257103,25⟩
-theorem av_solo_125 : AvS (sb82_125 87508) 69 2 257103 49 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo125 13772 [2419, 2421, 2430, 2459, 2519] (by decide) (sb82_125_ok 87508) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo125; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 49 ≤ _; omega)
-theorem av_solo_126 : AvS (sb82_126 61699) 39 4 514207 36 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2459, 2519] (sb82_126_ok 61699)
-private def reqSolo127 : Request := ⟨sb82_127 121601,39,3,1,385655,19⟩
-theorem av_solo_127 : AvS (sb82_127 121601) 39 3 385655 37 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo127 13749 [2419, 2421, 2430, 2459, 2519] (by decide) (sb82_127_ok 121601) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo127; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 37 ≤ _; omega)
-theorem av_solo_128 : AvS (sb82_128 55301) 136 4 514207 66 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2459, 2519] (sb82_128_ok 55301)
-theorem av_solo_129 : AvS (sb82_129 108159) 178 6 771311 45 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2459, 2519] (sb82_129_ok 108159)
-private def reqSolo130 : Request := ⟨sb82_130 136268,178,3,1,385655,31⟩
-theorem av_solo_130 : AvS (sb82_130 136268) 178 3 385655 61 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo130 23441 [2419, 2421, 2430, 2459, 2519] (by decide) (sb82_130_ok 136268) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo130; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 61 ≤ _; omega)
-theorem av_solo_131 : AvS (sb82_131 78285) 156 5 642759 53 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2459, 2519] (sb82_131_ok 78285)
-theorem av_solo_132 : AvS (sb82_132 90302) 136 5 642759 45 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2459, 2519] (sb82_132_ok 90302)
-theorem av_solo_133 : AvS (sb82_133 105661) 156 6 771311 39 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2459, 2519] (sb82_133_ok 105661)
-theorem av_solo_134 : AvS (sb82_134 113557) 156 6 771311 37 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2459, 2519] (sb82_134_ok 113557)
-private def reqSolo135 : Request := ⟨sb82_135 113938,156,2,1,257103,31⟩
-theorem av_solo_135 : AvS (sb82_135 113938) 156 2 257103 61 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo135 22398 [2419, 2421, 2430, 2459, 2519] (by decide) (sb82_135_ok 113938) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo135; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 61 ≤ _; omega)
-private def reqSolo136 : Request := ⟨sb82_136 121879,136,3,1,385655,27⟩
-theorem av_solo_136 : AvS (sb82_136 121879) 136 3 385655 53 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo136 21958 [2419, 2421, 2430, 2459, 2519] (by decide) (sb82_136_ok 121879) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo136; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 53 ≤ _; omega)
-theorem av_solo_137 : AvS (sb82_137 150405) 156 7 899863 9 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2459, 2519] (sb82_137_ok 150405)
-theorem av_solo_138 : AvS (sb82_138 160517) 156 6 771311 27 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2459, 2519] (sb82_138_ok 160517)
-theorem av_solo_139 : AvS (sb82_139 172561) 136 6 771311 17 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2459, 2519] (sb82_139_ok 172561)
-theorem av_solo_140 : AvS (sb82_140 171341) 156 7 899863 1 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2459, 2519] (sb82_140_ok 171341)
-theorem av_solo_141 : AvS (sb82_141 210670) 136 6 771311 9 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2459, 2519] (sb82_141_ok 210670)
-private def reqSolo142 : Request := ⟨sb82_142 143086,136,2,1,257103,27⟩
-theorem av_solo_142 : AvS (sb82_142 143086) 136 2 257103 53 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo142 21898 [2419, 2421, 2430, 2459, 2519] (by decide) (sb82_142_ok 143086) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo142; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 53 ≤ _; omega)
-theorem av_solo_143 : AvS (sb82_143 101878) 119 5 642759 39 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2459, 2519] (sb82_143_ok 101878)
-private def reqSolo144 : Request := ⟨sb82_144 126709,119,3,1,385655,25⟩
-theorem av_solo_144 : AvS (sb82_144 126709) 119 3 385655 49 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo144 21412 [2419, 2421, 2430, 2459, 2519] (by decide) (sb82_144_ok 126709) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo144; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 49 ≤ _; omega)
-theorem av_solo_145 : AvS (sb82_145 132044) 119 5 642759 35 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2459, 2519] (sb82_145_ok 132044)
-private def reqSolo146 : Request := ⟨sb82_146 153681,119,2,1,257103,25⟩
-theorem av_solo_146 : AvS (sb82_146 153681) 119 2 257103 49 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo146 21254 [2419, 2421, 2430, 2459, 2519] (by decide) (sb82_146_ok 153681) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo146; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 49 ≤ _; omega)
-theorem av_solo_147 : AvS (sb82_147 204493) 91 5 642759 19 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2459, 2519] (sb82_147_ok 204493)
-theorem av_solo_148 : AvS (sb82_148 258568) 91 5 642759 13 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2459, 2519] (sb82_148_ok 258568)
-private def reqSolo149 : Request := ⟨sb82_149 138515,91,3,1,385655,22⟩
-theorem av_solo_149 : AvS (sb82_149 138515) 91 3 385655 43 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo149 21849 [2419, 2421, 2430, 2459, 2519] (by decide) (sb82_149_ok 138515) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo149; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 43 ≤ _; omega)
-private def reqSolo150 : Request := ⟨sb82_150 141024,91,2,1,257103,23⟩
-theorem av_solo_150 : AvS (sb82_150 141024) 91 2 257103 45 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo150 20515 [2419, 2421, 2430, 2459, 2519] (by decide) (sb82_150_ok 141024) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo150; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 45 ≤ _; omega)
-theorem av_solo_151 : AvS (sb82_151 102930) 69 4 514207 36 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2459, 2519] (sb82_151_ok 102930)
-private def reqSolo152 : Request := ⟨sb82_152 142770,79,2,1,257103,22⟩
-theorem av_solo_152 : AvS (sb82_152 142770) 79 2 257103 43 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo152 19938 [2419, 2421, 2430, 2459, 2519] (by decide) (sb82_152_ok 142770) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo152; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 43 ≤ _; omega)
-private def reqSolo153 : Request := ⟨sb82_153 183777,79,3,1,385655,20⟩
-theorem av_solo_153 : AvS (sb82_153 183777) 79 3 385655 39 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo153 21489 [2419, 2421, 2430, 2459, 2519] (by decide) (sb82_153_ok 183777) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo153; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 39 ≤ _; omega)
-theorem av_solo_154 : AvS (sb82_154 151510) 204 6 771311 37 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2459, 2519] (sb82_154_ok 151510)
-private def reqSolo155 : Request := ⟨sb82_155 153796,204,2,1,257103,31⟩
-theorem av_solo_155 : AvS (sb82_155 153796) 204 2 257103 61 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo155 28387 [2419, 2421, 2430, 2459, 2519] (by decide) (sb82_155_ok 153796) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo155; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 61 ≤ _; omega)
-private def reqSolo156 : Request := ⟨sb82_156 163358,178,3,1,385655,27⟩
-theorem av_solo_156 : AvS (sb82_156 163358) 178 3 385655 53 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo156 27488 [2419, 2421, 2430, 2459, 2519] (by decide) (sb82_156_ok 163358) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo156; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 53 ≤ _; omega)
-theorem av_solo_157 : AvS (sb82_157 82374) 156 4 514207 54 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2459, 2519] (sb82_157_ok 82374)
-theorem av_solo_158 : AvS (sb82_158 84308) 119 4 514207 46 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2459, 2519] (sb82_158_ok 84308)
-theorem av_solo_159 : AvS (sb82_159 135663) 91 4 514207 36 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2459, 2519] (sb82_159_ok 135663)
-theorem av_solo_160 : AvS (sb82_160 105020) 266 4 514207 66 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2459, 2519] (sb82_160_ok 105020)
-private def reqSolo161 : Request := ⟨sb82_161 189465,266,3,1,385655,31⟩
-theorem av_solo_161 : AvS (sb82_161 189465) 266 3 385655 61 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo161 35165 [2419, 2421, 2430, 2459, 2519] (by decide) (sb82_161_ok 189465) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo161; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 61 ≤ _; omega)
-theorem av_solo_162 : AvS (sb82_162 258311) 266 7 899863 9 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2459, 2519] (sb82_162_ok 258311)
-theorem av_solo_163 : AvS (sb82_163 294361) 266 7 899863 1 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2459, 2519] (sb82_163_ok 294361)
-theorem av_solo_164 : AvS (sb82_164 161802) 233 6 771311 37 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2459, 2519] (sb82_164_ok 161802)
-theorem av_solo_165 : AvS (sb82_165 173210) 233 5 642759 45 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2459, 2519] (sb82_165_ok 173210)
-theorem av_solo_166 : AvS (sb82_166 173535) 233 6 771311 35 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2459, 2519] (sb82_166_ok 173535)
-theorem av_solo_167 : AvS (sb82_167 227409) 233 6 771311 27 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2459, 2519] (sb82_167_ok 227409)
-theorem av_solo_168 : AvS (sb82_168 186991) 204 5 642759 39 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2459, 2519] (sb82_168_ok 186991)
-private def reqSolo169 : Request := ⟨sb82_169 201526,204,2,1,257103,27⟩
-theorem av_solo_169 : AvS (sb82_169 201526) 204 2 257103 53 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo169 33013 [2419, 2421, 2430, 2459, 2519] (by decide) (sb82_169_ok 201526) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo169; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 53 ≤ _; omega)
-theorem av_solo_170 : AvS (sb82_170 222648) 204 6 771311 21 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2459, 2519] (sb82_170_ok 222648)
-theorem av_solo_171 : AvS (sb82_171 248670) 204 6 771311 17 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2459, 2519] (sb82_171_ok 248670)
-theorem av_solo_172 : AvS (sb82_172 303388) 204 6 771311 9 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2459, 2519] (sb82_172_ok 303388)
-private def reqSolo173 : Request := ⟨sb82_173 233485,204,3,1,385655,25⟩
-theorem av_solo_173 : AvS (sb82_173 233485) 204 3 385655 49 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo173 32922 [2419, 2421, 2430, 2459, 2519] (by decide) (sb82_173_ok 233485) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo173; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 49 ≤ _; omega)
-theorem av_solo_174 : AvS (sb82_174 184815) 178 5 642759 35 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2459, 2519] (sb82_174_ok 184815)
-private def reqSolo175 : Request := ⟨sb82_175 212569,178,2,1,257103,25⟩
-theorem av_solo_175 : AvS (sb82_175 212569) 178 2 257103 49 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo175 32102 [2419, 2421, 2430, 2459, 2519] (by decide) (sb82_175_ok 212569) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo175; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 49 ≤ _; omega)
-theorem av_solo_176 : AvS (sb82_176 293186) 156 5 642759 23 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2459, 2519] (sb82_176_ok 293186)
-private def reqSolo177 : Request := ⟨sb82_177 245873,156,3,1,385655,22⟩
-theorem av_solo_177 : AvS (sb82_177 245873) 156 3 385655 43 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo177 33488 [2419, 2421, 2430, 2459, 2519] (by decide) (sb82_177_ok 245873) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo177; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 43 ≤ _; omega)
-private def reqSolo178 : Request := ⟨sb82_178 251974,156,2,1,257103,23⟩
-theorem av_solo_178 : AvS (sb82_178 251974) 156 2 257103 45 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo178 31444 [2419, 2421, 2430, 2459, 2519] (by decide) (sb82_178_ok 251974) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo178; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 45 ≤ _; omega)
-theorem av_solo_179 : AvS (sb82_179 288966) 136 5 642759 19 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2459, 2519] (sb82_179_ok 288966)
-theorem av_solo_180 : AvS (sb82_180 366682) 136 5 642759 13 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2459, 2519] (sb82_180_ok 366682)
-private def reqSolo181 : Request := ⟨sb82_181 249395,136,2,1,257103,22⟩
-theorem av_solo_181 : AvS (sb82_181 249395) 136 2 257103 43 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo181 30866 [2419, 2421, 2430, 2459, 2519] (by decide) (sb82_181_ok 249395) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo181; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 43 ≤ _; omega)
-private def reqSolo182 : Request := ⟨sb82_182 262441,119,2,1,257103,21⟩
-theorem av_solo_182 : AvS (sb82_182 262441) 119 2 257103 41 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo182 30387 [2419, 2421, 2430, 2459, 2519] (by decide) (sb82_182_ok 262441) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo182; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 41 ≤ _; omega)
-private def reqSolo183 : Request := ⟨sb82_183 281208,104,3,1,385655,19⟩
-theorem av_solo_183 : AvS (sb82_183 281208) 104 3 385655 37 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo183 31931 [2419, 2421, 2430, 2459, 2519] (by decide) (sb82_183_ok 281208) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo183; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 37 ≤ _; omega)
-private def reqSolo184 : Request := ⟨sb82_184 293153,104,2,1,257103,20⟩
-theorem av_solo_184 : AvS (sb82_184 293153) 104 2 257103 39 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo184 29982 [2419, 2421, 2430, 2459, 2519] (by decide) (sb82_184_ok 293153) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo184; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 39 ≤ _; omega)
-private def reqSolo185 : Request := ⟨sb82_185 337619,91,3,1,385655,18⟩
-theorem av_solo_185 : AvS (sb82_185 337619) 91 3 385655 35 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo185 31561 [2419, 2421, 2430, 2459, 2519] (by decide) (sb82_185_ok 337619) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo185; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 35 ≤ _; omega)
-theorem av_solo_186 : AvS (sb82_186 281414) 69 4 514207 26 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2459, 2519] (sb82_186_ok 281414)
-theorem av_solo_187 : AvS (sb82_187 342709) 69 4 514207 24 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2459, 2519] (sb82_187_ok 342709)
-theorem av_solo_188 : AvS (sb82_188 411769) 69 4 514207 22 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2459, 2519] (sb82_188_ok 411769)
-theorem av_solo_189 : AvS (sb82_189 479167) 60 4 514207 18 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2459, 2519] (sb82_189_ok 479167)
-theorem av_solo_190 : AvS (sb82_190 265737) 79 4 514207 28 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2459, 2519] (sb82_190_ok 265737)
-private def reqSolo191 : Request := ⟨sb82_191 284788,79,2,1,257103,19⟩
-theorem av_solo_191 : AvS (sb82_191 284788) 79 2 257103 37 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo191 29330 [2419, 2421, 2430, 2459, 2519] (by decide) (sb82_191_ok 284788) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo191; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 37 ≤ _; omega)
-private def reqSolo192 : Request := ⟨sb82_192 356856,69,3,1,385655,17⟩
-theorem av_solo_192 : AvS (sb82_192 356856) 69 3 385655 33 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo192 30963 [2419, 2421, 2430, 2459, 2519] (by decide) (sb82_192_ok 356856) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo192; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 33 ≤ _; omega)
-theorem av_solo_193 : AvS (sb82_193 428936) 452 7 899863 9 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2459, 2519] (sb82_193_ok 428936)
-theorem av_solo_194 : AvS (sb82_194 173254) 347 4 514207 54 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2459, 2519] (sb82_194_ok 173254)
-private def reqSolo195 : Request := ⟨sb82_195 348004,304,2,1,257103,25⟩
-theorem av_solo_195 : AvS (sb82_195 348004) 304 2 257103 49 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo195 54375 [2419, 2421, 2430, 2459, 2519] (by decide) (sb82_195_ok 348004) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo195; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 49 ≤ _; omega)
-private def reqSolo196 : Request := ⟨sb82_196 406673,266,2,1,257103,23⟩
-theorem av_solo_196 : AvS (sb82_196 406673) 266 2 257103 45 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo196 53239 [2419, 2421, 2430, 2459, 2519] (by decide) (sb82_196_ok 406673) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo196; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 45 ≤ _; omega)
-theorem av_solo_197 : AvS (sb82_197 476677) 233 5 642759 19 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2459, 2519] (sb82_197_ok 476677)
-private def reqSolo198 : Request := ⟨sb82_198 405888,233,2,1,257103,22⟩
-theorem av_solo_198 : AvS (sb82_198 405888) 233 2 257103 43 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo198 52294 [2419, 2421, 2430, 2459, 2519] (by decide) (sb82_198_ok 405888) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo198; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 43 ≤ _; omega)
-theorem av_solo_199 : AvS (sb82_199 300199) 204 4 514207 36 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2459, 2519] (sb82_199_ok 300199)
-theorem av_solo_200 : AvS (sb82_200 194170) 204 4 514207 40 := mkAv _ _ _ _ _ [2419, 2421, 2430, 2459, 2519] (sb82_200_ok 194170)
-private def reqSolo201 : Request := ⟨sb82_201 413080,204,3,1,385655,20⟩
-theorem av_solo_201 : AvS (sb82_201 413080) 204 3 385655 39 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo201 54833 [2419, 2421, 2430, 2459, 2519] (by decide) (sb82_201_ok 413080) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo201; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 39 ≤ _; omega)
-private def reqSolo202 : Request := ⟨sb82_202 425415,204,2,1,257103,21⟩
-theorem av_solo_202 : AvS (sb82_202 425415) 204 2 257103 41 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo202 51486 [2419, 2421, 2430, 2459, 2519] (by decide) (sb82_202_ok 425415) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo202; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 41 ≤ _; omega)
-private def reqSolo203 : Request := ⟨sb82_203 469646,178,2,1,257103,20⟩
-theorem av_solo_203 : AvS (sb82_203 469646) 178 2 257103 39 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo203 50785 [2419, 2421, 2430, 2459, 2519] (by decide) (sb82_203_ok 469646) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo203; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 39 ≤ _; omega)
-private def reqSolo204 : Request := ⟨sb82_204 567050,119,3,1,385655,17⟩
-theorem av_solo_204 : AvS (sb82_204 567050) 119 3 385655 33 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo204 52461 [2419, 2421, 2430, 2459, 2519] (by decide) (sb82_204_ok 567050) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo204; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 33 ≤ _; omega)
-private def reqSolo205 : Request := ⟨sb82_205 606664,119,2,1,257103,18⟩
-theorem av_solo_205 : AvS (sb82_205 606664) 119 2 257103 35 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo205 49259 [2419, 2421, 2430, 2459, 2519] (by decide) (sb82_205_ok 606664) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo205; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 35 ≤ _; omega)
-private def reqSolo206 : Request := ⟨sb82_206 718316,91,3,1,385655,16⟩
-theorem av_solo_206 : AvS (sb82_206 718316) 91 3 385655 31 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo206 55228 [2419, 2421, 2430, 2459, 2519] (by decide) (sb82_206_ok 718316) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo206; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 31 ≤ _; omega)
-private def reqSolo207 : Request := ⟨sb82_207 791800,91,2,1,257103,17⟩
-theorem av_solo_207 : AvS (sb82_207 791800) 91 2 257103 33 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo207 48576 [2419, 2421, 2430, 2459, 2519] (by decide) (sb82_207_ok 791800) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo207; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 33 ≤ _; omega)
+theorem av_solo_0 : AvS (sb82_0 4890) 0 5 642659 53 := mkOct _ _ _ _ _ 3866 3911 [2467, 2539] (sb82_0_ok 4890)
+theorem av_solo_1 : AvS (sb82_1 6450) 0 3 385595 61 := mkOct _ _ _ _ _ 1673 5513 [2498, 2539] (sb82_1_ok 6450)
+theorem av_solo_2 : AvS (sb82_2 7046) 0 6 771191 37 := mkOct _ _ _ _ _ 5190 5441 [2429, 2487, 2539] (sb82_2_ok 7046)
+theorem av_solo_3 : AvS (sb82_3 7188) 0 2 257063 61 := mkOct _ _ _ _ _ 1549 6257 [2475, 2539] (sb82_3_ok 7188)
+theorem av_solo_4 : AvS (sb82_4 10567) 0 7 899723 1 := mkOct _ _ _ _ _ 7424 7520 [2449, 2539] (sb82_4_ok 10567)
+theorem av_solo_5 : AvS (sb82_5 4971) 0 4 514127 54 := mkOct _ _ _ _ _ 3859 3859 [2498, 2539] (sb82_5_ok 4971)
+theorem av_solo_6 : AvS (sb82_6 6008) 0 5 642659 45 := mkOct _ _ _ _ _ 4725 4799 [2461, 2539] (sb82_6_ok 6008)
+theorem av_solo_7 : AvS (sb82_7 8768) 0 6 771191 27 := mkOct _ _ _ _ _ 6246 6450 [2436, 2518, 2539] (sb82_7_ok 8768)
+theorem av_solo_8 : AvS (sb82_8 11658) 0 6 771191 17 := mkOct _ _ _ _ _ 8187 8387 [2430, 2488, 2539] (sb82_8_ok 11658)
+theorem av_solo_9 : AvS (sb82_9 14213) 0 6 771191 9 := mkOct _ _ _ _ _ 9960 10159 [2429, 2483, 2539] (sb82_9_ok 14213)
+theorem av_solo_10 : AvS (sb82_10 7992) 0 3 385595 53 := mkOct _ _ _ _ _ 2024 6859 [2490, 2539] (sb82_10_ok 7992)
+theorem av_solo_11 : AvS (sb82_11 9114) 0 2 257063 53 := mkOct _ _ _ _ _ 1835 7987 [2465, 2539] (sb82_11_ok 9114)
+theorem av_solo_12 : AvS (sb82_12 10398) 0 3 385595 49 := mkOct _ _ _ _ _ 1899 9225 [2452, 2539] (sb82_12_ok 10398)
+theorem av_solo_13 : AvS (sb82_13 13093) 0 2 257063 49 := mkOct _ _ _ _ _ 1724 11916 [2429, 2483, 2539] (sb82_13_ok 13093)
+theorem av_solo_14 : AvS (sb82_14 15018) 7 6 771191 27 := mkOct _ _ _ _ _ 10669 11020 [2416, 2419, 2430, 2470, 2539] (sb82_14_ok 15018)
+theorem av_solo_15 : AvS (sb82_15 18750) 6 6 771191 18 := mkOct _ _ _ _ _ 13331 13331 [2416, 2419, 2430, 2471, 2539] (sb82_15_ok 18750)
+theorem av_solo_16 : AvS (sb82_16 22869) 6 6 771191 9 := mkOct _ _ _ _ _ 16025 16345 [2416, 2419, 2430, 2470, 2539] (sb82_16_ok 22869)
+theorem av_solo_17 : AvS (sb82_17 12414) 7 3 385595 61 := mkOct _ _ _ _ _ 2448 10912 [2451, 2539] (sb82_17_ok 12414)
+theorem av_solo_18 : AvS (sb82_18 15290) 6 4 514127 54 := mkOct _ _ _ _ _ 2483 13713 [2437, 2521, 2539] (sb82_18_ok 15290)
+theorem av_solo_19 : AvS (sb82_19 20617) 6 3 385595 56 := mkOct _ _ _ _ _ 2267 19016 [2448, 2539] (sb82_19_ok 20617)
+theorem av_solo_20 : AvS (sb82_20 7250) 5 5 642659 53 := mkOct _ _ _ _ _ 5718 5784 [2459, 2539] (sb82_20_ok 7250)
+theorem av_solo_21 : AvS (sb82_21 9729) 4 5 642659 45 := mkOct _ _ _ _ _ 8018 8148 [2421, 2443, 2527, 2539] (sb82_21_ok 9729)
+theorem av_solo_22 : AvS (sb82_22 11857) 3 5 642659 36 := mkOct _ _ _ _ _ 9616 9616 [2416, 2419, 2430, 2471, 2539] (sb82_22_ok 11857)
+theorem av_solo_23 : AvS (sb82_23 9316) 0 5 642659 35 := mkOct _ _ _ _ _ 7269 7589 [2427, 2472, 2539] (sb82_23_ok 9316)
+theorem av_solo_24 : AvS (sb82_24 15658) 0 3 385595 43 := mkOct _ _ _ _ _ 2133 14244 [2429, 2482, 2539] (sb82_24_ok 15658)
+theorem av_solo_25 : AvS (sb82_25 16215) 0 2 257063 45 := mkOct _ _ _ _ _ 2000 14837 [2424, 2458, 2539] (sb82_25_ok 16215)
+theorem av_solo_26 : AvS (sb82_26 19949) 4 3 385595 50 := mkOct _ _ _ _ _ 2174 18411 [2416, 2420, 2435, 2491, 2539] (sb82_26_ok 19949)
+theorem av_solo_27 : AvS (sb82_27 12351) 3 2 257063 50 := mkOct _ _ _ _ _ 2499 10826 [2416, 2419, 2430, 2471, 2539] (sb82_27_ok 12351)
+theorem av_solo_28 : AvS (sb82_28 21343) 5 2 257063 56 := mkOct _ _ _ _ _ 2127 19798 [2446, 2539] (sb82_28_ok 21343)
+theorem av_solo_29 : AvS (sb82_29 16570) 0 5 642659 24 := mkOct _ _ _ _ _ 12037 12037 [2423, 2453, 2539] (sb82_29_ok 16570)
+theorem av_solo_30 : AvS (sb82_30 19827) 0 5 642659 20 := mkOct _ _ _ _ _ 14205 14205 [2420, 2438, 2504, 2539] (sb82_30_ok 19827)
+theorem av_solo_31 : AvS (sb82_31 25058) 0 5 642659 14 := mkOct _ _ _ _ _ 17789 17789 [2417, 2424, 2449, 2539] (sb82_31_ok 25058)
+theorem av_solo_32 : AvS (sb82_32 7002) 0 4 514127 46 := mkOct _ _ _ _ _ 5411 5411 [2498, 2539] (sb82_32_ok 7002)
+theorem av_solo_33 : AvS (sb82_33 16518) 0 2 257063 43 := mkOct _ _ _ _ _ 2507 14876 [2436, 2514, 2539] (sb82_33_ok 16518)
+theorem av_solo_34 : AvS (sb82_34 21429) 0 3 385595 39 := mkOct _ _ _ _ _ 2579 19674 [2421, 2443, 2524, 2539] (sb82_34_ok 21429)
+theorem av_solo_35 : AvS (sb82_35 22243) 0 2 257063 41 := mkOct _ _ _ _ _ 2414 20542 [2416, 2420, 2434, 2485, 2539] (sb82_35_ok 22243)
+theorem av_solo_36 : AvS (sb82_36 32069) 18 7 899723 1 := mkOct _ _ _ _ _ 22530 22822 [2422, 2447, 2536, 2539] (sb82_36_ok 32069)
+theorem av_solo_37 : AvS (sb82_37 22806) 2 4 514127 32 := mkOct _ _ _ _ _ 19203 19203 [2416, 2419, 2429, 2464, 2539] (sb82_37_ok 22806)
+theorem av_solo_38 : AvS (sb82_38 18756) 15 6 771191 38 := mkOct _ _ _ _ _ 14145 14145 [2420, 2438, 2502, 2539] (sb82_38_ok 18756)
+theorem av_solo_39 : AvS (sb82_39 18933) 0 4 514127 32 := mkOct _ _ _ _ _ 15925 15925 [2416, 2419, 2430, 2468, 2539] (sb82_39_ok 18933)
+theorem av_solo_40 : AvS (sb82_40 16394) 9 5 642659 36 := mkOct _ _ _ _ _ 13182 13182 [2416, 2419, 2430, 2468, 2539] (sb82_40_ok 16394)
+theorem av_solo_41 : AvS (sb82_41 28573) 7 5 642659 24 := mkOct _ _ _ _ _ 20704 20704 [2416, 2419, 2430, 2468, 2539] (sb82_41_ok 28573)
+theorem av_solo_42 : AvS (sb82_42 35020) 7 5 642659 20 := mkOct _ _ _ _ _ 25048 25048 [2416, 2419, 2430, 2468, 2539] (sb82_42_ok 35020)
+theorem av_solo_43 : AvS (sb82_43 44514) 7 5 642659 14 := mkOct _ _ _ _ _ 31586 31586 [2416, 2419, 2430, 2468, 2539] (sb82_43_ok 44514)
+theorem av_solo_44 : AvS (sb82_44 12674) 0 4 514127 36 := mkOct _ _ _ _ _ 10510 10510 [2427, 2470, 2539] (sb82_44_ok 12674)
+theorem av_solo_45 : AvS (sb82_45 19256) 15 2 257063 61 := mkOct _ _ _ _ _ 3564 17008 [2443, 2539] (sb82_45_ok 19256)
+theorem av_solo_46 : AvS (sb82_46 22796) 9 4 514127 46 := mkOct _ _ _ _ _ 3794 20437 [2438, 2521, 2539] (sb82_46_ok 22796)
+theorem av_solo_47 : AvS (sb82_47 23272) 13 3 385595 53 := mkOct _ _ _ _ _ 3536 20956 [2428, 2475, 2539] (sb82_47_ok 23272)
+theorem av_solo_48 : AvS (sb82_48 24255) 15 4 514127 54 := mkOct _ _ _ _ _ 3833 21805 [2431, 2488, 2539] (sb82_48_ok 24255)
+theorem av_solo_49 : AvS (sb82_49 24673) 0 3 385595 37 := mkOct _ _ _ _ _ 3172 22556 [2424, 2456, 2539] (sb82_49_ok 24673)
+theorem av_solo_50 : AvS (sb82_50 25304) 9 2 257063 49 := mkOct _ _ _ _ _ 3249 23083 [2421, 2442, 2517, 2539] (sb82_50_ok 25304)
+theorem av_solo_51 : AvS (sb82_51 25613) 0 2 257063 39 := mkOct _ _ _ _ _ 2939 23566 [2418, 2429, 2468, 2539] (sb82_51_ok 25613)
+theorem av_solo_52 : AvS (sb82_52 19481) 7 3 385595 43 := mkOct _ _ _ _ _ 4135 17056 [2416, 2419, 2430, 2468, 2539] (sb82_52_ok 19481)
+theorem av_solo_53 : AvS (sb82_53 21999) 5 2 257063 43 := mkOct _ _ _ _ _ 3651 19661 [2416, 2419, 2430, 2468, 2539] (sb82_53_ok 21999)
+theorem av_solo_54 : AvS (sb82_54 21024) 7 2 257063 46 := mkOct _ _ _ _ _ 3748 18663 [2416, 2419, 2430, 2468, 2539] (sb82_54_ok 21024)
+theorem av_solo_55 : AvS (sb82_55 22826) 4 3 385595 40 := mkOct _ _ _ _ _ 4099 20306 [2416, 2419, 2430, 2468, 2539] (sb82_55_ok 22826)
+theorem av_solo_56 : AvS (sb82_56 192905) 3 4 514127 36 := mkOct _ _ _ _ _ 3113 190218 [2416, 2419, 2430, 2470, 2539] (sb82_56_ok 192905)
+theorem av_solo_57 : AvS (sb82_57 27785) 3 3 385595 38 := mkOct _ _ _ _ _ 4236 25069 [2416, 2419, 2430, 2468, 2539] (sb82_57_ok 27785)
+theorem av_solo_58 : AvS (sb82_58 32757) 0 4 514127 28 := mkOct _ _ _ _ _ 26858 26858 [2416, 2419, 2429, 2464, 2539] (sb82_58_ok 32757)
+theorem av_solo_59 : AvS (sb82_59 31310) 0 3 385595 35 := mkOct _ _ _ _ _ 3905 28698 [2422, 2446, 2530, 2539] (sb82_59_ok 31310)
+theorem av_solo_60 : AvS (sb82_60 32691) 0 2 257063 37 := mkOct _ _ _ _ _ 3590 30173 [2416, 2419, 2430, 2468, 2539] (sb82_60_ok 32691)
+theorem av_solo_61 : AvS (sb82_61 19414) 21 5 642659 45 := mkOct _ _ _ _ _ 15629 15883 [2430, 2482, 2539] (sb82_61_ok 19414)
+theorem av_solo_62 : AvS (sb82_62 131276) 13 5 642659 14 := mkOct _ _ _ _ _ 92936 92936 [2416, 2419, 2430, 2468, 2539] (sb82_62_ok 131276)
+theorem av_solo_63 : AvS (sb82_63 66495) 15 5 642659 14 := mkOct _ _ _ _ _ 47179 47179 [2416, 2419, 2429, 2463, 2539] (sb82_63_ok 66495)
+theorem av_solo_64 : AvS (sb82_64 30779) 21 2 257063 53 := mkOct _ _ _ _ _ 5156 27453 [2435, 2504, 2539] (sb82_64_ok 30779)
+theorem av_solo_65 : AvS (sb82_65 35152) 18 2 257063 49 := mkOct _ _ _ _ _ 4949 31827 [2425, 2459, 2539] (sb82_65_ok 35152)
+theorem av_solo_66 : AvS (sb82_66 36576) 21 3 385595 49 := mkOct _ _ _ _ _ 5274 33096 [2425, 2459, 2539] (sb82_66_ok 36576)
+theorem av_solo_67 : AvS (sb82_67 52701) 0 4 514127 24 := mkOct _ _ _ _ _ 39003 39003 [2416, 2419, 2429, 2463, 2539] (sb82_67_ok 52701)
+theorem av_solo_68 : AvS (sb82_68 47613) 4 4 514127 28 := mkOct _ _ _ _ _ 38745 38745 [2416, 2419, 2429, 2463, 2539] (sb82_68_ok 47613)
+theorem av_solo_69 : AvS (sb82_69 63765) 0 4 514127 22 := mkOct _ _ _ _ _ 46327 46327 [2416, 2419, 2429, 2463, 2539] (sb82_69_ok 63765)
+theorem av_solo_70 : AvS (sb82_70 58933) 4 4 514127 26 := mkOct _ _ _ _ _ 45133 45133 [2416, 2419, 2429, 2463, 2539] (sb82_70_ok 58933)
+theorem av_solo_71 : AvS (sb82_71 81806) 0 4 514127 19 := mkOct _ _ _ _ _ 56552 60528 [2416, 2419, 2429, 2463, 2539] (sb82_71_ok 81806)
+theorem av_solo_72 : AvS (sb82_72 80020) 4 4 514127 24 := mkOct _ _ _ _ _ 58781 58781 [2416, 2419, 2429, 2463, 2539] (sb82_72_ok 80020)
+theorem av_solo_73 : AvS (sb82_73 93445) 4 4 514127 22 := mkOct _ _ _ _ _ 67672 67672 [2416, 2419, 2429, 2463, 2539] (sb82_73_ok 93445)
+theorem av_solo_74 : AvS (sb82_74 105630) 3 4 514127 19 := mkOct _ _ _ _ _ 73053 78184 [2416, 2419, 2429, 2463, 2539] (sb82_74_ok 105630)
+theorem av_solo_75 : AvS (sb82_75 23026) 7 4 514127 36 := mkOct _ _ _ _ _ 19542 19542 [2417, 2424, 2448, 2531, 2539] (sb82_75_ok 23026)
+theorem av_solo_76 : AvS (sb82_76 41877) 0 4 514127 26 := mkOct _ _ _ _ _ 32154 32154 [2416, 2419, 2429, 2463, 2539] (sb82_76_ok 41877)
+theorem av_solo_77 : AvS (sb82_77 28701) 5 4 514127 32 := mkOct _ _ _ _ _ 24209 24209 [2416, 2419, 2429, 2463, 2539] (sb82_77_ok 28701)
+theorem av_solo_78 : AvS (sb82_78 40551) 9 3 385595 39 := mkOct _ _ _ _ _ 4799 37272 [2417, 2424, 2448, 2530, 2539] (sb82_78_ok 40551)
+theorem av_solo_79 : AvS (sb82_79 33806) 9 2 257063 41 := mkOct _ _ _ _ _ 5186 30422 [2416, 2419, 2429, 2463, 2539] (sb82_79_ok 33806)
+theorem av_solo_80 : AvS (sb82_80 41451) 0 3 385595 33 := mkOct _ _ _ _ _ 5235 37989 [2416, 2419, 2429, 2463, 2539] (sb82_80_ok 41451)
+theorem av_solo_81 : AvS (sb82_81 46746) 0 2 257063 35 := mkOct _ _ _ _ _ 4841 43325 [2416, 2419, 2429, 2463, 2539] (sb82_81_ok 46746)
+theorem av_solo_82 : AvS (sb82_82 37758) 7 2 257063 40 := mkOct _ _ _ _ _ 5319 34209 [2416, 2419, 2429, 2463, 2539] (sb82_82_ok 37758)
+theorem av_solo_83 : AvS (sb82_83 46750) 5 2 257063 37 := mkOct _ _ _ _ _ 5604 42891 [2416, 2419, 2429, 2463, 2539] (sb82_83_ok 46750)
+theorem av_solo_84 : AvS (sb82_84 45631) 6 3 385595 35 := mkOct _ _ _ _ _ 6407 41468 [2416, 2419, 2429, 2463, 2539] (sb82_84_ok 45631)
+theorem av_solo_85 : AvS (sb82_85 54894) 3 3 385595 33 := mkOct _ _ _ _ _ 6629 50461 [2416, 2419, 2429, 2463, 2539] (sb82_85_ok 54894)
+theorem av_solo_86 : AvS (sb82_86 59366) 3 2 257063 35 := mkOct _ _ _ _ _ 6461 54838 [2416, 2419, 2429, 2463, 2539] (sb82_86_ok 59366)
+theorem av_solo_87 : AvS (sb82_87 72574) 0 3 385595 31 := mkOct _ _ _ _ _ 7391 67488 [2416, 2419, 2429, 2463, 2539] (sb82_87_ok 72574)
+theorem av_solo_88 : AvS (sb82_88 86181) 0 2 257063 33 := mkOct _ _ _ _ _ 6867 81101 [2416, 2419, 2429, 2463, 2539] (sb82_88_ok 86181)
+theorem av_solo_89 : AvS (sb82_89 36344) 45 3 385595 61 := mkOct _ _ _ _ _ 8493 31429 [2457, 2539] (sb82_89_ok 36344)
+theorem av_solo_90 : AvS (sb82_90 41057) 45 2 257063 61 := mkOct _ _ _ _ _ 8090 36063 [2443, 2539] (sb82_90_ok 41057)
+theorem av_solo_91 : AvS (sb82_91 51164) 16 4 514127 32 := mkOct _ _ _ _ _ 43442 43442 [2416, 2419, 2429, 2462, 2539] (sb82_91_ok 51164)
+theorem av_solo_92 : AvS (sb82_92 92992) 25 5 642659 14 := mkOct _ _ _ _ _ 65978 65978 [2416, 2419, 2429, 2463, 2539] (sb82_92_ok 92992)
+theorem av_solo_93 : AvS (sb82_93 52110) 15 3 385595 38 := mkOct _ _ _ _ _ 8321 46851 [2416, 2419, 2429, 2463, 2539] (sb82_93_ok 52110)
+theorem av_solo_94 : AvS (sb82_94 71709) 9 4 514127 27 := mkOct _ _ _ _ _ 51784 60606 [2416, 2419, 2429, 2462, 2539] (sb82_94_ok 71709)
+theorem av_solo_95 : AvS (sb82_95 64696) 9 4 514127 28 := mkOct _ _ _ _ _ 52661 52661 [2416, 2419, 2429, 2462, 2539] (sb82_95_ok 64696)
+theorem av_solo_96 : AvS (sb82_96 239161) 7 2 257063 35 := mkOct _ _ _ _ _ 5741 234246 [2416, 2419, 2429, 2463, 2539] (sb82_96_ok 239161)
+theorem av_solo_97 : AvS (sb82_97 29454) 52 5 642659 53 := mkOct _ _ _ _ _ 23198 23466 [2448, 2539] (sb82_97_ok 29454)
+theorem av_solo_98 : AvS (sb82_98 29936) 69 4 514127 66 := mkOct _ _ _ _ _ 23043 23043 [2479, 2539] (sb82_98_ok 29936)
+theorem av_solo_99 : AvS (sb82_99 47690) 60 5 642659 45 := mkOct _ _ _ _ _ 39102 39748 [2417, 2423, 2443, 2510, 2539] (sb82_99_ok 47690)
+theorem av_solo_100 : AvS (sb82_100 52208) 69 3 385595 61 := mkOct _ _ _ _ _ 12213 45133 [2456, 2539] (sb82_100_ok 52208)
+theorem av_solo_101 : AvS (sb82_101 57458) 69 6 771191 37 := mkOct _ _ _ _ _ 42130 44193 [2416, 2419, 2429, 2462, 2539] (sb82_101_ok 57458)
+theorem av_solo_102 : AvS (sb82_102 59446) 69 2 257063 61 := mkOct _ _ _ _ _ 11283 52394 [2439, 2519, 2539] (sb82_102_ok 59446)
+theorem av_solo_103 : AvS (sb82_103 64648) 60 6 771191 27 := mkOct _ _ _ _ _ 45851 47365 [2418, 2428, 2461, 2539] (sb82_103_ok 64648)
+theorem av_solo_104 : AvS (sb82_104 86599) 60 6 771191 18 := mkOct _ _ _ _ _ 61535 61535 [2417, 2424, 2447, 2523, 2539] (sb82_104_ok 86599)
+theorem av_solo_105 : AvS (sb82_105 63900) 60 3 385595 53 := mkOct _ _ _ _ _ 11231 56821 [2434, 2497, 2539] (sb82_105_ok 63900)
+theorem av_solo_106 : AvS (sb82_106 114217) 45 4 514127 32 := mkOct _ _ _ _ _ 98038 98038 [2416, 2419, 2429, 2461, 2539] (sb82_106_ok 114217)
+theorem av_solo_107 : AvS (sb82_107 41628) 79 5 642659 53 := mkOct _ _ _ _ _ 32564 32937 [2453, 2539] (sb82_107_ok 41628)
+theorem av_solo_108 : AvS (sb82_108 36216) 45 4 514127 46 := mkOct _ _ _ _ _ 28342 28342 [2470, 2539] (sb82_108_ok 36216)
+theorem av_solo_109 : AvS (sb82_109 74342) 104 3 385595 61 := mkOct _ _ _ _ _ 17917 64081 [2458, 2539] (sb82_109_ok 74342)
+theorem av_solo_110 : AvS (sb82_110 76170) 104 6 771191 39 := mkOct _ _ _ _ _ 56746 59539 [2417, 2423, 2443, 2509, 2539] (sb82_110_ok 76170)
+theorem av_solo_111 : AvS (sb82_111 80222) 119 6 771191 46 := mkOct _ _ _ _ _ 64443 64443 [2419, 2432, 2475, 2539] (sb82_111_ok 80222)
+theorem av_solo_112 : AvS (sb82_112 82017) 104 6 771191 37 := mkOct _ _ _ _ _ 60202 63140 [2417, 2424, 2447, 2522, 2539] (sb82_112_ok 82017)
+theorem av_solo_113 : AvS (sb82_113 84171) 104 2 257063 61 := mkOct _ _ _ _ _ 16522 73951 [2441, 2527, 2539] (sb82_113_ok 84171)
+theorem av_solo_114 : AvS (sb82_114 88322) 104 6 771191 36 := mkOct _ _ _ _ _ 65742 65742 [2418, 2428, 2461, 2539] (sb82_114_ok 88322)
+theorem av_solo_115 : AvS (sb82_115 119635) 104 7 899723 1 := mkOct _ _ _ _ _ 84047 85139 [2427, 2467, 2539] (sb82_115_ok 119635)
+theorem av_solo_116 : AvS (sb82_116 43277) 79 4 514127 54 := mkOct _ _ _ _ _ 33637 33637 [2473, 2539] (sb82_116_ok 43277)
+theorem av_solo_117 : AvS (sb82_117 67177) 91 5 642659 45 := mkOct _ _ _ _ _ 54815 55716 [2419, 2432, 2475, 2539] (sb82_117_ok 67177)
+theorem av_solo_118 : AvS (sb82_118 81069) 79 2 257063 53 := mkOct _ _ _ _ _ 15740 71350 [2443, 2537, 2539] (sb82_118_ok 81069)
+theorem av_solo_119 : AvS (sb82_119 91507) 91 6 771191 27 := mkOct _ _ _ _ _ 64935 67084 [2416, 2419, 2429, 2462, 2539] (sb82_119_ok 91507)
+theorem av_solo_120 : AvS (sb82_120 124850) 79 6 771191 9 := mkOct _ _ _ _ _ 87489 89237 [2416, 2419, 2429, 2462, 2539] (sb82_120_ok 124850)
+theorem av_solo_121 : AvS (sb82_121 90403) 91 3 385595 53 := mkOct _ _ _ _ _ 16469 80142 [2436, 2506, 2539] (sb82_121_ok 90403)
+theorem av_solo_122 : AvS (sb82_122 92676) 79 3 385595 49 := mkOct _ _ _ _ _ 16024 82578 [2434, 2497, 2539] (sb82_122_ok 92676)
+theorem av_solo_123 : AvS (sb82_123 76389) 69 5 642659 36 := mkOct _ _ _ _ _ 62358 62358 [2419, 2432, 2475, 2539] (sb82_123_ok 76389)
+theorem av_solo_124 : AvS (sb82_124 119453) 60 5 642659 24 := mkOct _ _ _ _ _ 86490 86490 [2416, 2419, 2429, 2462, 2539] (sb82_124_ok 119453)
+theorem av_solo_125 : AvS (sb82_125 87508) 69 2 257063 49 := mkOct _ _ _ _ _ 15074 77887 [2436, 2505, 2539] (sb82_125_ok 87508)
+theorem av_solo_126 : AvS (sb82_126 61699) 39 4 514127 36 := mkOct _ _ _ _ _ 51561 51561 [2418, 2428, 2460, 2539] (sb82_126_ok 61699)
+theorem av_solo_127 : AvS (sb82_127 121601) 39 3 385595 37 := mkOct _ _ _ _ _ 14686 111664 [2416, 2419, 2429, 2462, 2539] (sb82_127_ok 121601)
+theorem av_solo_128 : AvS (sb82_128 55301) 136 4 514127 66 := mkOct _ _ _ _ _ 42634 42634 [2476, 2539] (sb82_128_ok 55301)
+theorem av_solo_129 : AvS (sb82_129 108159) 178 6 771191 45 := mkOct _ _ _ _ _ 84246 86778 [2420, 2436, 2489, 2539] (sb82_129_ok 108159)
+theorem av_solo_130 : AvS (sb82_130 136268) 178 3 385595 61 := mkOct _ _ _ _ _ 27434 119582 [2441, 2527, 2539] (sb82_130_ok 136268)
+theorem av_solo_131 : AvS (sb82_131 78285) 156 5 642659 53 := mkOct _ _ _ _ _ 61509 62219 [2448, 2539] (sb82_131_ok 78285)
+theorem av_solo_132 : AvS (sb82_132 90302) 136 5 642659 45 := mkOct _ _ _ _ _ 72525 73707 [2428, 2471, 2539] (sb82_132_ok 90302)
+theorem av_solo_133 : AvS (sb82_133 105661) 156 6 771191 39 := mkOct _ _ _ _ _ 79236 82825 [2420, 2437, 2492, 2539] (sb82_133_ok 105661)
+theorem av_solo_134 : AvS (sb82_134 113557) 156 6 771191 37 := mkOct _ _ _ _ _ 83721 87742 [2416, 2419, 2429, 2462, 2539] (sb82_134_ok 113557)
+theorem av_solo_135 : AvS (sb82_135 113938) 156 2 257063 61 := mkOct _ _ _ _ _ 25884 98654 [2454, 2539] (sb82_135_ok 113938)
+theorem av_solo_136 : AvS (sb82_136 121879) 136 3 385595 53 := mkOct _ _ _ _ _ 25865 106505 [2449, 2539] (sb82_136_ok 121879)
+theorem av_solo_137 : AvS (sb82_137 150405) 156 7 899723 9 := mkOct _ _ _ _ _ 105652 107216 [2431, 2484, 2539] (sb82_137_ok 150405)
+theorem av_solo_138 : AvS (sb82_138 156517) 156 6 771191 27 := mkOct _ _ _ _ _ 110904 114590 [2416, 2419, 2429, 2461, 2539] (sb82_138_ok 156517)
+theorem av_solo_139 : AvS (sb82_139 172561) 136 6 771191 18 := mkOct _ _ _ _ _ 122681 122681 [2419, 2432, 2475, 2539] (sb82_139_ok 172561)
+theorem av_solo_140 : AvS (sb82_140 171341) 156 7 899723 1 := mkOct _ _ _ _ _ 120372 121935 [2431, 2484, 2539] (sb82_140_ok 171341)
+theorem av_solo_141 : AvS (sb82_141 203720) 136 6 771191 9 := mkOct _ _ _ _ _ 142758 145611 [2416, 2419, 2429, 2461, 2539] (sb82_141_ok 203720)
+theorem av_solo_142 : AvS (sb82_142 143086) 136 2 257063 53 := mkOct _ _ _ _ _ 23651 127791 [2430, 2479, 2539] (sb82_142_ok 143086)
+theorem av_solo_143 : AvS (sb82_143 101878) 119 5 642659 39 := mkOct _ _ _ _ _ 81909 84143 [2416, 2419, 2429, 2462, 2539] (sb82_143_ok 101878)
+theorem av_solo_144 : AvS (sb82_144 126709) 119 3 385595 49 := mkOct _ _ _ _ _ 25099 111526 [2444, 2539] (sb82_144_ok 126709)
+theorem av_solo_145 : AvS (sb82_145 132044) 119 5 642659 36 := mkOct _ _ _ _ _ 108165 108165 [2419, 2432, 2474, 2539] (sb82_145_ok 132044)
+theorem av_solo_146 : AvS (sb82_146 153681) 119 2 257063 49 := mkOct _ _ _ _ _ 22824 138550 [2424, 2454, 2539] (sb82_146_ok 153681)
+theorem av_solo_147 : AvS (sb82_147 201678) 91 5 642659 20 := mkOct _ _ _ _ _ 144370 144370 [2416, 2419, 2429, 2461, 2539] (sb82_147_ok 201678)
+theorem av_solo_148 : AvS (sb82_148 253305) 91 5 642659 14 := mkOct _ _ _ _ _ 179816 179816 [2416, 2419, 2429, 2461, 2539] (sb82_148_ok 253305)
+theorem av_solo_149 : AvS (sb82_149 138515) 91 3 385595 43 := mkOct _ _ _ _ _ 23891 123565 [2436, 2505, 2539] (sb82_149_ok 138515)
+theorem av_solo_150 : AvS (sb82_150 141024) 91 2 257063 45 := mkOct _ _ _ _ _ 22355 126491 [2431, 2483, 2539] (sb82_150_ok 141024)
+theorem av_solo_151 : AvS (sb82_151 96661) 69 4 514127 36 := mkOct _ _ _ _ _ 80375 80375 [2416, 2419, 2429, 2461, 2539] (sb82_151_ok 96661)
+theorem av_solo_152 : AvS (sb82_152 142770) 79 2 257063 43 := mkOct _ _ _ _ _ 21999 128391 [2429, 2476, 2539] (sb82_152_ok 142770)
+theorem av_solo_153 : AvS (sb82_153 183777) 79 3 385595 39 := mkOct _ _ _ _ _ 22759 168405 [2416, 2419, 2429, 2462, 2539] (sb82_153_ok 183777)
+theorem av_solo_154 : AvS (sb82_154 151510) 204 6 771191 37 := mkOct _ _ _ _ _ 111408 116811 [2419, 2432, 2475, 2539] (sb82_154_ok 151510)
+theorem av_solo_155 : AvS (sb82_155 153796) 204 2 257063 61 := mkOct _ _ _ _ _ 31712 134475 [2444, 2539] (sb82_155_ok 153796)
+theorem av_solo_156 : AvS (sb82_156 163358) 178 3 385595 53 := mkOct _ _ _ _ _ 31724 143961 [2440, 2523, 2539] (sb82_156_ok 163358)
+theorem av_solo_157 : AvS (sb82_157 82374) 156 4 514127 54 := mkOct _ _ _ _ _ 63962 63962 [2473, 2539] (sb82_157_ok 82374)
+theorem av_solo_158 : AvS (sb82_158 84308) 119 4 514127 46 := mkOct _ _ _ _ _ 66232 66232 [2464, 2539] (sb82_158_ok 84308)
+theorem av_solo_159 : AvS (sb82_159 135663) 91 4 514127 36 := mkOct _ _ _ _ _ 114822 114822 [2417, 2424, 2447, 2522, 2539] (sb82_159_ok 135663)
+theorem av_solo_160 : AvS (sb82_160 105020) 266 4 514127 66 := mkOct _ _ _ _ _ 81319 81319 [2470, 2539] (sb82_160_ok 105020)
+theorem av_solo_161 : AvS (sb82_161 189465) 266 3 385595 61 := mkOct _ _ _ _ _ 40919 165130 [2446, 2539] (sb82_161_ok 189465)
+theorem av_solo_162 : AvS (sb82_162 258311) 266 7 899723 9 := mkOct _ _ _ _ _ 181433 184119 [2424, 2453, 2539] (sb82_162_ok 258311)
+theorem av_solo_163 : AvS (sb82_163 294361) 266 7 899723 1 := mkOct _ _ _ _ _ 206798 209483 [2423, 2450, 2538, 2539] (sb82_163_ok 294361)
+theorem av_solo_164 : AvS (sb82_164 161802) 233 6 771191 37 := mkOct _ _ _ _ _ 119718 125257 [2420, 2436, 2489, 2539] (sb82_164_ok 161802)
+theorem av_solo_165 : AvS (sb82_165 173210) 233 5 642659 45 := mkOct _ _ _ _ _ 143946 146204 [2417, 2423, 2443, 2508, 2539] (sb82_165_ok 173210)
+theorem av_solo_166 : AvS (sb82_166 173535) 233 6 771191 35 := mkOct _ _ _ _ _ 126638 132237 [2416, 2420, 2433, 2475, 2539] (sb82_166_ok 173535)
+theorem av_solo_167 : AvS (sb82_167 227409) 233 6 771191 27 := mkOct _ _ _ _ _ 161189 166538 [2417, 2423, 2443, 2508, 2539] (sb82_167_ok 227409)
+theorem av_solo_168 : AvS (sb82_168 186991) 204 5 642659 40 := mkOct _ _ _ _ _ 155885 155885 [2417, 2424, 2447, 2521, 2539] (sb82_168_ok 186991)
+theorem av_solo_169 : AvS (sb82_169 201526) 204 2 257063 53 := mkOct _ _ _ _ _ 36260 178627 [2436, 2505, 2539] (sb82_169_ok 201526)
+theorem av_solo_170 : AvS (sb82_170 222648) 204 6 771191 21 := mkOct _ _ _ _ _ 156762 161046 [2416, 2419, 2429, 2461, 2539] (sb82_170_ok 222648)
+theorem av_solo_171 : AvS (sb82_171 248670) 204 6 771191 18 := mkOct _ _ _ _ _ 176839 176839 [2422, 2444, 2516, 2539] (sb82_171_ok 248670)
+theorem av_solo_172 : AvS (sb82_172 293877) 204 6 771191 9 := mkOct _ _ _ _ _ 205947 210061 [2416, 2419, 2429, 2461, 2539] (sb82_172_ok 293877)
+theorem av_solo_173 : AvS (sb82_173 233485) 204 3 385595 49 := mkOct _ _ _ _ _ 36899 209655 [2426, 2462, 2539] (sb82_173_ok 233485)
+theorem av_solo_174 : AvS (sb82_174 184815) 178 5 642659 36 := mkOct _ _ _ _ _ 150105 150105 [2420, 2436, 2488, 2539] (sb82_174_ok 184815)
+theorem av_solo_175 : AvS (sb82_175 212569) 178 2 257063 49 := mkOct _ _ _ _ _ 34899 190017 [2431, 2483, 2539] (sb82_175_ok 212569)
+theorem av_solo_176 : AvS (sb82_176 288321) 156 5 642659 24 := mkOct _ _ _ _ _ 208588 208588 [2416, 2419, 2429, 2461, 2539] (sb82_176_ok 288321)
+theorem av_solo_177 : AvS (sb82_177 245873) 156 3 385595 43 := mkOct _ _ _ _ _ 35551 222561 [2423, 2450, 2538, 2539] (sb82_177_ok 245873)
+theorem av_solo_178 : AvS (sb82_178 251974) 156 2 257063 45 := mkOct _ _ _ _ _ 33372 229315 [2419, 2432, 2474, 2539] (sb82_178_ok 251974)
+theorem av_solo_179 : AvS (sb82_179 295702) 136 5 642659 20 := mkOct _ _ _ _ _ 211584 211584 [2416, 2419, 2429, 2461, 2539] (sb82_179_ok 295702)
+theorem av_solo_180 : AvS (sb82_180 369830) 136 5 642659 14 := mkOct _ _ _ _ _ 262506 262506 [2416, 2419, 2429, 2461, 2539] (sb82_180_ok 369830)
+theorem av_solo_181 : AvS (sb82_181 249395) 136 2 257063 43 := mkOct _ _ _ _ _ 32911 227069 [2419, 2432, 2475, 2539] (sb82_181_ok 249395)
+theorem av_solo_182 : AvS (sb82_182 262441) 119 2 257063 41 := mkOct _ _ _ _ _ 32360 240201 [2416, 2419, 2429, 2462, 2539] (sb82_182_ok 262441)
+theorem av_solo_183 : AvS (sb82_183 281208) 104 3 385595 38 := mkOct _ _ _ _ _ 34313 257989 [2418, 2428, 2460, 2539] (sb82_183_ok 281208)
+theorem av_solo_184 : AvS (sb82_184 245815) 104 2 257063 40 := mkOct _ _ _ _ _ 36579 221753 [2416, 2419, 2429, 2461, 2539] (sb82_184_ok 245815)
+theorem av_solo_185 : AvS (sb82_185 281281) 91 3 385595 35 := mkOct _ _ _ _ _ 41453 254701 [2416, 2419, 2429, 2461, 2539] (sb82_185_ok 281281)
+theorem av_solo_186 : AvS (sb82_186 341997) 69 4 514127 26 := mkOct _ _ _ _ _ 260944 260944 [2416, 2419, 2429, 2461, 2539] (sb82_186_ok 341997)
+theorem av_solo_187 : AvS (sb82_187 418098) 69 4 514127 24 := mkOct _ _ _ _ _ 309198 309198 [2416, 2419, 2429, 2461, 2539] (sb82_187_ok 418098)
+theorem av_solo_188 : AvS (sb82_188 505931) 69 4 514127 22 := mkOct _ _ _ _ _ 367332 367332 [2416, 2419, 2429, 2461, 2539] (sb82_188_ok 505931)
+theorem av_solo_189 : AvS (sb82_189 572657) 60 4 514127 19 := mkOct _ _ _ _ _ 395859 423609 [2416, 2419, 2429, 2461, 2539] (sb82_189_ok 572657)
+theorem av_solo_190 : AvS (sb82_190 324398) 90 4 514127 28 := mkOct _ _ _ _ _ 266192 266192 [2416, 2419, 2429, 2461, 2539] (sb82_190_ok 324398)
+theorem av_solo_191 : AvS (sb82_191 271748) 79 2 257063 37 := mkOct _ _ _ _ _ 33857 248639 [2416, 2419, 2429, 2461, 2539] (sb82_191_ok 271748)
+theorem av_solo_192 : AvS (sb82_192 315568) 69 3 385595 34 := mkOct _ _ _ _ _ 41088 288509 [2416, 2419, 2429, 2461, 2539] (sb82_192_ok 315568)
+theorem av_solo_193 : AvS (sb82_193 428936) 452 7 899723 9 := mkOct _ _ _ _ _ 301281 305743 [2425, 2457, 2539] (sb82_193_ok 428936)
+theorem av_solo_194 : AvS (sb82_194 173254) 347 4 514127 54 := mkOct _ _ _ _ _ 134961 134961 [2469, 2539] (sb82_194_ok 173254)
+theorem av_solo_195 : AvS (sb82_195 348004) 304 2 257063 49 := mkOct _ _ _ _ _ 59574 309938 [2434, 2496, 2539] (sb82_195_ok 348004)
+theorem av_solo_196 : AvS (sb82_196 406673) 266 2 257063 45 := mkOct _ _ _ _ _ 56947 368491 [2422, 2445, 2519, 2539] (sb82_196_ok 406673)
+theorem av_solo_197 : AvS (sb82_197 485174) 233 5 642659 20 := mkOct _ _ _ _ _ 347302 347302 [2416, 2419, 2429, 2461, 2539] (sb82_197_ok 485174)
+theorem av_solo_198 : AvS (sb82_198 405888) 233 2 257063 43 := mkOct _ _ _ _ _ 56231 368168 [2422, 2445, 2519, 2539] (sb82_198_ok 405888)
+theorem av_solo_199 : AvS (sb82_199 252500) 204 4 514127 36 := mkOct _ _ _ _ _ 207997 207997 [2416, 2419, 2429, 2461, 2539] (sb82_199_ok 252500)
+theorem av_solo_200 : AvS (sb82_200 194170) 204 4 514127 40 := mkOct _ _ _ _ _ 156044 156044 [2444, 2539] (sb82_200_ok 194170)
+theorem av_solo_201 : AvS (sb82_201 413080) 204 3 385595 39 := mkOct _ _ _ _ _ 59339 374387 [2424, 2453, 2539] (sb82_201_ok 413080)
+theorem av_solo_202 : AvS (sb82_202 425415) 204 2 257063 41 := mkOct _ _ _ _ _ 55187 387902 [2419, 2432, 2474, 2539] (sb82_202_ok 425415)
+theorem av_solo_203 : AvS (sb82_203 391187) 178 2 257063 40 := mkOct _ _ _ _ _ 62639 350750 [2416, 2419, 2429, 2461, 2539] (sb82_203_ok 391187)
+theorem av_solo_204 : AvS (sb82_204 552107) 119 3 385595 33 := mkOct _ _ _ _ _ 64514 508651 [2416, 2419, 2429, 2461, 2539] (sb82_204_ok 552107)
+theorem av_solo_205 : AvS (sb82_205 642837) 119 2 257063 35 := mkOct _ _ _ _ _ 58301 600542 [2416, 2419, 2429, 2461, 2539] (sb82_205_ok 642837)
+theorem av_solo_206 : AvS (sb82_206 862695) 91 3 385595 31 := mkOct _ _ _ _ _ 62671 816731 [2416, 2419, 2429, 2461, 2539] (sb82_206_ok 862695)
+theorem av_solo_207 : AvS (sb82_207 1139184) 91 2 257063 33 := mkOct _ _ _ _ _ 56320 1094530 [2416, 2419, 2429, 2461, 2539] (sb82_207_ok 1139184)
 end
 end Koala6978.Band78A1.RescueSrc

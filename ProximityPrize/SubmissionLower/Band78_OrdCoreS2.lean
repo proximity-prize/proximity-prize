@@ -1,3 +1,6 @@
+import ProximityPrize.SubmissionLower.Leaf86Volume
+import ProximityPrize.SubmissionLower.Leaf86Select
+import ProximityPrize.SubmissionLower.Oct86Cover
 import ProximityPrize.SubmissionLower.Band78_PacketS2
 import ProximityPrize.SubmissionLower.NativeAffineShave6978
 import ProximityPrize.SubmissionLower.Band2429_BankRealAxis
@@ -11,7 +14,7 @@ set_option maxRecDepth 24000
 /-!
 # Shared Parametric Shave-S2 Ordinary-Claim Engine (`Band78_OrdCoreS2`)
 
-Shared across all near-band windows `[2397, 2519]` at `A = 179584`.
+Shared across all near-band windows `[2397, 2539]` at `A = 179574`.
 Parameterizes over `(env : Shape)`, `(first last : ℕ)`, `(target : ℕ)`, and `(mWidY : ℕ)`.
 Exports:
 1. `OrdinaryBoundsS2`: unified triangular + oriented-rectangular avoiding sources for any `env`.
@@ -45,17 +48,23 @@ inductive Source (env : Shape) (first last : ℕ) where
   | tri (row : Request)
       (fits : TerminalWitness.Fits row first last env)
       (cover : ∃ ends, Cover (Triangular row) last first ends)
+  | oct (row : Request) (x y : ℕ)
+      (fits : TerminalWitness.Fits row first last env)
+      (xy : x ≤ y) (yu : y ≤ row.shape.U)
+      (cover : ∃ ends, Cover (Oct86.Check row x y) last first ends)
   | rect (row : Request) (short : ℕ)
       (fits : TerminalWitness.Fits row first last env)
       (shortLe : short ≤ row.shape.U)
       (cover : ∃ ends, Cover (Rectangle row short) last first ends)
 
 def Source.req {env first last} : Source env first last → Request
+  | .oct r _ _ _ _ _ _ => r
   | .tri r _ _ => r
   | .rect r _ _ _ _ => r
 
 /-- Effective seed lower bound on `seedDegree G`: `row.seed` for `.tri`, `2 * row.seed - 1` for `.rect`. -/
 def Source.seedFloor {env first last} : Source env first last → ℕ
+  | .oct r _ _ _ _ _ _ => r.seed
   | .tri r _ _ => r.seed
   | .rect r _ _ _ _ => 2 * r.seed - 1
 
@@ -93,6 +102,75 @@ private theorem rectSlots_mono_seed (long short s1 s2 : ℕ) (h : s1 ≤ s2) (k 
     exact Nat.mul_le_mul_left _ (Nat.add_le_add_right (Nat.sub_le_sub_left (Nat.mul_le_mul_left k h) _) _)
   · exact Nat.zero_le _
 
+private theorem oct_bounds {env : Shape} {row : Request} {x y first last h u : ℕ} {ends : List ℕ}
+    (fits : TerminalWitness.Fits row first last env)
+    (xy : x ≤ y) (yu : y ≤ row.shape.U)
+    (cert : Cover (Oct86.Check row x y) last first ends)
+    (lo : first ≤ h) (hi : h ≤ last) (hp : 0 < h) (hl : h ≤ 131070)
+    {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
+    {G : Pade.Row SeedField} (N : Native G) (gp : G.primitive)
+    (phys : HelperPhysicalModel.Model Crt N.poly)
+    {S : Finset Surface} {H : Equation} (chosen : NativeWitnessBank.witnessed N S H)
+    (deg : G.graphDegree = row.jet) (seeded : K1_14_2.UsesSeed N.poly)
+    (physical : row.weight ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw)
+    (lower : row.seed ≤ seedDegree N.poly)
+    (uhi : ∀ j, SeedBound (N.poly.coeff j) u)
+    (geo : ∀ q ∈ S, Parent q)
+    (pass : ∀ q ∈ S, TerminalBanks.Pass Crt word 179574 env q) :
+    (row.reserve + 1) * H.natDegree ≤ row.shape.B + (G.graphDegree - 1) * row.shape.J ∧
+    (row.reserve + 1) * K1_14_4.seedDegree H ≤ row.shape.U + row.shape.J * u := by
+  have hw := Lower6960.HelperSource.width_at_height row.bank 179574 first h row.reserve lo (by omega)
+    fits.push fits.wide
+  change row.shape.B * (131071 - h) < row.top h at hw
+  have nz_h : 0 < row.top h := (Nat.zero_le _).trans_lt hw
+  have cut : row.top h - 1 + 2 * h * row.reserve < row.shape.m * 179574 := by
+    change 0 < row.shape.m * 179574 - 2 * h * row.reserve at nz_h
+    change row.shape.m * 179574 - 2 * h * row.reserve - 1 + 2 * h * row.reserve < row.shape.m * 179574
+    omega
+  have nd := NativeGraphMarks.slope_degree N gp
+  have aCap : row.jet ≤ K1_14_2_2_2_1.jetDegree N.poly := by
+    rw [← deg]; exact (HelperWeightCap.native_degree N gp).ge
+  have bCap : row.slope ≤ N.poly.natDegree := by rw [fits.slope, nd]
+  obtain ⟨Q, mem, avoid⟩ := Oct86.avoiding row x y first last ends xy yu cert fits.rank fits.narrow
+    fits.seedChar fits.push fits.wide (by rw [fits.slope];decide) lo hi hp hl Crt word phys
+    (NativeWitnessBank.irreducible N gp) (by omega) seeded aCap bCap physical lower
+  have qn : Q ≠ 0 := fun eq => avoid (eq ▸ dvd_zero _)
+  have coeff (j i : ℕ) (nz : (Q.coeff j).coeff i ≠ 0) := evaluated_shape Crt word mem j i nz
+  have cap : Q.natDegree ≤ row.shape.J := by
+    have z : (Q.coeff Q.natDegree).coeff Q.leadingCoeff.natDegree ≠ 0 := by
+      rw [Polynomial.coeff_natDegree, Polynomial.coeff_natDegree]
+      exact leadingCoeff_ne_zero.mpr (leadingCoeff_ne_zero.mpr qn)
+    exact (coeff _ _ z).2.1
+  have qs (j : ℕ) : SeedBound (Q.coeff j) row.shape.U := by
+    intro i
+    by_cases nz : (Q.coeff j).coeff i = 0
+    · simp [nz]
+    · exact (coeff j i nz).2.2
+  have joint (j:ℕ) (h: j ∈ Q.support) : (Q.coeff j).natDegree + j ≤ row.shape.B := by
+    have t:(Q.coeff j).coeff (Q.coeff j).natDegree≠0:=by
+      rw [coeff_natDegree]
+      exact leadingCoeff_ne_zero.mpr (mem_support_iff.mp h)
+    exact (coeff _ _ t).1
+  have div := chosen.2 Q row.shape.J (row.reserve + 1) cap (fun q hq =>
+    TerminalBanks.retained_order Crt word (geo q hq) (pass q hq) fits.shape fits.order cut mem)
+  have gr := NativeProjectedWitness.avoiding_widths N gp chosen.1.primitive.ne_zero Q (row.reserve+1)
+    row.shape.J row.shape.B (fun _=>row.shape.U) (fun _=>u) avoid cap joint
+    (fun j i _=>(MvPolynomial.degreeOf_le_totalDegree _ _).trans (qs j i))
+    (fun j i _=>(MvPolynomial.degreeOf_le_totalDegree _ _).trans (uhi j i)) div
+  refine ⟨gr.1, ?_⟩
+  let _ := UniqueFactorizationMonoid.strongNormalizationMonoid (α := Equation)
+  let _ := UniqueFactorizationMonoid.toNormalizedGCDMonoid Equation
+  have eq := NativeProjectedWitness.graph_eq N gp
+  have nz := TerminalProjection.integral_nonzero_of_avoids (NativeGraphExceptional.den N) (NativeGraphExceptional.rhs N) Q
+    row.shape.J cap (NativeGraphExceptional.den_ne N gp) (eq ▸ N.primitive) (eq ▸ avoid)
+  have le := MvPolynomial.totalDegree_le_of_dvd_of_isDomain (map_dvd seedView div)
+    ((map_ne_zero_iff _ seedView.injective).mpr nz)
+  change K1_14_4.seedDegree (H ^ (row.reserve + 1)) ≤
+    K1_14_4.seedDegree (TerminalProjection.cleared _ _ Q _) at le
+  rw [seedDegree_pow chosen.1.primitive.ne_zero] at le
+  exact le.trans (TotalSeedWitness.cleared_bound (NativeGraphExceptional.den N) (NativeGraphExceptional.rhs N) Q _ _ _
+    (uhi 1) (fun i => by simpa [NativeGraphExceptional.rhs, Polynomial.coeff_neg] using uhi 0 i) cap qs)
+
 private theorem rect_bounds {env : Shape} {row : Request} {short first last h u : ℕ} {ends : List ℕ}
     (fits : TerminalWitness.Fits row first last env)
     (shortLe : short ≤ row.shape.U)
@@ -107,20 +185,20 @@ private theorem rect_bounds {env : Shape} {row : Request} {short first last h u 
     (lower : 2 * row.seed - 1 ≤ seedDegree N.poly)
     (uhi : ∀ j, SeedBound (N.poly.coeff j) u)
     (geo : ∀ q ∈ S, Parent q)
-    (pass : ∀ q ∈ S, TerminalBanks.Pass Crt word 179584 env q) :
+    (pass : ∀ q ∈ S, TerminalBanks.Pass Crt word 179574 env q) :
     (row.reserve + 1) * H.natDegree ≤ row.shape.B + (G.graphDegree - 1) * row.shape.J ∧
     (row.reserve + 1) * K1_14_4.seedDegree H ≤ row.shape.U + row.shape.J * u := by
   obtain ⟨l, r, lh, hr, rlast, ok⟩ := PhysicalWindow.covered cert lo hi
   have narrow_r : row.shape.J < 131071 - r := fits.narrow.trans_le (Nat.sub_le_sub_left rlast _)
   have hpos := PhysicalWindow.rectangle_positive row short hp lh hr narrow_r
     (fits.slope ▸ Nat.zero_lt_one) ok
-  have hw := Lower6960.HelperSource.width_at_height row.bank 179584 first h row.reserve lo (by omega)
+  have hw := Lower6960.HelperSource.width_at_height row.bank 179574 first h row.reserve lo (by omega)
     fits.push fits.wide
   change row.shape.B * (131071 - h) < row.top h at hw
   have nz_h : 0 < row.top h := (Nat.zero_le _).trans_lt hw
-  have cut : row.top h - 1 + 2 * h * row.reserve < row.shape.m * 179584 := by
-    change 0 < row.shape.m * 179584 - 2 * h * row.reserve at nz_h
-    change row.shape.m * 179584 - 2 * h * row.reserve - 1 + 2 * h * row.reserve < row.shape.m * 179584
+  have cut : row.top h - 1 + 2 * h * row.reserve < row.shape.m * 179574 := by
+    change 0 < row.shape.m * 179574 - 2 * h * row.reserve at nz_h
+    change row.shape.m * 179574 - 2 * h * row.reserve - 1 + 2 * h * row.reserve < row.shape.m * 179574
     omega
   have half : row.seed ≤ ((2 * row.seed - 1) + 1) / 2 := by omega
   have sum_mono :
@@ -203,7 +281,7 @@ theorem sound {env : Shape} {first last : ℕ} (ts : List (Source env first last
     {high : Option ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
     (hp : 0 < h) (hl : h ≤ 131070) (earlier : first ≤ h) (later : h ≤ last)
     {S : Finset Surface} (geo : ∀ q ∈ S, Parent q)
-    (pass : ∀ q ∈ S, TerminalBanks.Pass Crt word 179584 env q)
+    (pass : ∀ q ∈ S, TerminalBanks.Pass Crt word 179574 env q)
     {G : Pade.Row SeedField} (N : Native G) (gp : G.primitive) (deg : G.graphDegree = a)
     {H : Equation} (on : NativeWitnessBank.witnessed N S H) (low : lo ≤ seedDegree N.poly)
     (up : ∀ v, high = some v → seedDegree N.poly ≤ v)
@@ -228,6 +306,15 @@ theorem sound {env : Shape} {first last : ℕ} (ts : List (Source env first last
         dsimp only [Source.req] at same weight ⊢
         obtain ⟨ends, cert⟩ := cov
         obtain ⟨g, sd⟩ := TerminalWitness.triangular fits cert earlier later hp hl Crt word N gp phys on
+          (deg.trans same.symm) use (weight.trans physical) lower
+          (fun j i => (K1_14_2_2_2_1.seedDegree_le ..).mp cap j i) geo pass
+        rw [deg] at g
+        exact ⟨(Nat.le_div_iff_mul_le (Nat.succ_pos _)).mpr (by simpa only [Nat.mul_comm H.natDegree] using g),
+          (Nat.le_div_iff_mul_le (Nat.succ_pos _)).mpr (by simpa only [Nat.mul_comm (K1_14_4.seedDegree H)] using sd)⟩
+      | oct row x y fits xy yu cov =>
+        dsimp only [Source.req] at same weight ⊢
+        obtain ⟨ends, cert⟩ := cov
+        obtain ⟨g, sd⟩ := oct_bounds fits xy yu cert earlier later hp hl Crt word N gp phys on
           (deg.trans same.symm) use (weight.trans physical) lower
           (fun j i => (K1_14_2_2_2_1.seedDegree_le ..).mp cap j i) geo pass
         rw [deg] at g
@@ -266,7 +353,8 @@ open K1_14_1 (PoleData CRTLift)
 open K1_14_3 (Surface Parent SeedField SeedClosure ProjectedProduct)
 open _root_.Research6966
 open _root_.Research6969
-open Koala6978.Band2429.RectPower (Case Positive excluded)
+open Koala6978.Band2429.RectPower (Case)
+open _root_.Research6966.Leaf86 (Positive excluded)
 open scoped Classical
 
 def entryOfBank (bk : P1_7.Bank) (e a off lower wt long short : ℕ) : Case :=
@@ -282,14 +370,14 @@ theorem prohibit_on_bank_env {env : Shape} {bk : P1_7.Bank}
     (startPos : 0 < firstHeight) (finishHi : lastHeight ≤ 131070)
     (within : long + short ≤ bk.shape.U)
     (ep : 0 < e) (many : 2 * a - 1 < e - off)
-    (hwide0 : bk.shape.B * (131071 - firstHeight) ≤ bk.shape.m * 179584)
+    (hwide0 : bk.shape.B * (131071 - firstHeight) ≤ bk.shape.m * 179574)
     (hJsmall : bk.shape.J < 131071 - lastHeight)
-    (hNsmall : bk.shape.m * 179584 < K1.p)
-    (hNpos : 0 < bk.shape.m * 179584)
+    (hNsmall : bk.shape.m * 179574 < K1.p)
+    (hNpos : 0 < bk.shape.m * 179574)
     {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : I → L)
     (lo : firstHeight ≤ h) (hi : h ≤ lastHeight) (S : Finset Surface) (has : S.Nonempty)
     (geo : ∀ q ∈ S, Parent q)
-    (pass : ∀ q ∈ S, TerminalBanks.Pass Crt word 179584 env q)
+    (pass : ∀ q ∈ S, TerminalBanks.Pass Crt word 179574 env q)
     {f : Equation} (whole : ProjectedProduct S f) (degree : e ≤ f.natDegree)
     {G : Pade.Row SeedField} (native : PadeNativeQuotient.Native G) (gp : G.primitive)
     (grade : G.graphDegree = a)
@@ -299,50 +387,17 @@ theorem prohibit_on_bank_env {env : Shape} {bk : P1_7.Bank}
     (control : Pade.Controls (G.map (algebraMap SeedField Pade.Native.Sep)) (Pade.Native.sheets S) (off + a)) :
     False := by
   classical
-  obtain ⟨f', T, v, pr, size, sheets⟩ := Pade.Native.projected_sheets S has geo
-  let on := T.filter (fun y => (G.map (algebraMap SeedField Pade.Native.Sep)).err v y = 0)
-  let away := T \ on
-  have miss := control away v (by
-    intro y hy
-    obtain ⟨mem, bad⟩ := mem_sdiff.mp hy
-    exact ⟨sheets y mem, fun zero => bad (mem_filter.mpr ⟨mem, zero⟩)⟩)
-  rw [Pade.Row.degree_map, grade] at miss
-  have total : on.card + away.card = T.card := by
-    rw [Nat.add_comm]
-    exact card_sdiff_add_card_eq_card (filter_subset _ _)
-  have sz : e ≤ T.card := degree.trans_eq ((NearTerminal.same_degree whole pr).trans size.symm)
-  obtain ⟨kept, sub, keepSize⟩ := exists_subset_card_eq (show e - off ≤ on.card by omega)
-  let emb : Pade.Native.Sep →+* SeedClosure := (separableClosure SeedField SeedClosure).val.toRingHom
-  let pts := kept.image emb
-  let velocity (z : SeedClosure) := if H : ∃ y ∈ kept, emb y = z then emb (v H.choose) else 0
-  have atPoint y (hy : y ∈ kept) : velocity (emb y) = emb (v y) := by
-    have H : ∃ z ∈ kept, emb z = emb y := ⟨y, hy, rfl⟩
-    simp only [velocity, dite_eq_left H, emb.injective H.choose_spec.2]
-  have n : pts.card = e - off := (card_image_of_injective _ emb.injective).trans keepSize
+  obtain ⟨n, low, high, take⟩ := Leaf86Select.select S has geo whole degree grade control
   let b := entryOfBank bk e a off lower wt long short
   obtain ⟨l, r, first, lh, hr, rhi, pos⟩ := PhysicalWindow.covered_from checked lo hi
   have wide : b.shape.B * (131071 - l) ≤ b.N :=
     (Nat.mul_le_mul_left bk.shape.B (Nat.sub_le_sub_left first _)).trans hwide0
   have narrow : b.shape.J < 131071 - r := hJsmall.trans_le (Nat.sub_le_sub_left rhi _)
-  refine excluded b (by omega) lh hr (by omega) narrow wide hNsmall hNpos
-    rank within ep pos Crt word fits geo pass whole degree gp grade native
-    physical weight seed pts velocity n many ?_
-  intro y hy
-  obtain ⟨z, hz, rfl⟩ := mem_image.mp hy
-  obtain ⟨tz, ok⟩ := mem_filter.mp (sub hz)
-  rw [atPoint z hz]
-  refine ⟨(Pade.Native.sheets_iff S z (v z)).mp (sheets z tz), ?_⟩
-  change (G.a.map (algebraMap SeedField SeedClosure)).eval (emb z) * velocity (emb z) -
-    (G.b.map (algebraMap SeedField SeedClosure)).eval (emb z) = 0
-  rw [atPoint z hz]
-  have lifted (Q : Polynomial SeedField) :
-      emb ((Q.map (algebraMap SeedField Pade.Native.Sep)).eval z) =
-        (Q.map (algebraMap SeedField SeedClosure)).eval (emb z) := by
-    rw [eval_map, eval_map]
-    exact (Polynomial.aeval_algHom_apply (separableClosure SeedField SeedClosure).val z Q).symm
-  have law := congrArg emb ok
-  simp only [Pade.Row.err, Pade.Row.map, map_sub, map_mul, map_zero] at law
-  rwa [lifted, lifted] at law
+  obtain ⟨x,y,hits,xn,yn,good⟩:=pos n low high
+  obtain ⟨s,o,v,sn,on,dis,hit,away⟩:=take x y xn yn
+  exact excluded b (by omega) lh hr (by omega) narrow wide hNsmall hNpos
+    rank within ep good Crt word fits geo pass whole degree gp grade native
+    physical weight seed s o v sn on dis (many.trans_le hits) hit away
 
 end
 end Koala6978.Band78.RectPowerS2
@@ -400,7 +455,7 @@ def Row.check {env l h} (target : ℕ) (b : Row env l h) (m : Book) (mWidY G : �
       dueS2_marked m mWidY G b.off b.lowerGrade c.grade c.seed c.grade (c.grade ^ 2 : ℕ) ≤ target
   | .affine => b.graph = 1 ∧ b.upperSeed.isSome = true ∧ max 1 b.width < p ∧
       dueS2_zero_seed m mWidY G b.off b.lowerGrade c.grade true
-        (Koala6978.NativeAffineShave.tightAffineFee 179584 (131071 + h) (max 1 b.width)) 0 ≤ target
+        (Koala6978.NativeAffineShave.tightAffineFee 179574 (131071 + h) (max 1 b.width)) 0 ≤ target
   | .surface => 2 ≤ b.graph ∧ b.upperSeed.isSome = true ∧ (2 * b.graph - 1) * b.width < p ∧
       dueS2_surface_vc m mWidY G b.off b.lowerGrade c.grade c.seed
         b.bad (b.x ^ 2 : ℕ) (2 * b.x * b.y : ℕ) ≤ target
@@ -560,7 +615,7 @@ theorem proves {env : Shape} {first last target : ℕ} (b : Row env first last)
     {m : Book} {mWidY GCap : ℕ} (ok : b.check target m mWidY GCap)
     {u del} {M : Model u del} {Γ} (F : Family M Γ) {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
     (P : Packet F Crt env m.fee m.ordinateCredit m.seedCredit GCap m.seedMass mWidY)
-    (start : 0 < first) (stop : last ≤ 2519) (lo : first ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ last)
+    (start : 0 < first) (stop : last ≤ 2539) (lo : first ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ last)
     (pr : ProjectedProduct P.parents P.projected) (e : b.lowerGrade ≤ P.projected.natDegree)
     (E : P.projected.natDegree ≤ b.upperGrade)
     {G : Pade.Row SeedField} (N : Native G) (gp : G.primitive) (a : G.graphDegree = b.graph)
@@ -594,7 +649,7 @@ theorem proves {env : Shape} {first last target : ℕ} (b : Row env first last)
   rw [a] at offBound
   have endD : 131071 + M.overhead ≤ (d : ℤ) := by dsimp [d]; omega
   have dp : 0 < d := by dsimp [d]; omega
-  have gap : d < 179584 := by dsimp [d]; omega
+  have gap : d < 179574 := by dsimp [d]; omega
   have tame : d < p := by change 131071 + last < 2130706433; omega
   have within : S.onLabels ⊆ Γ := S.onSub.trans sdiff_subset
   have hlaws := laws P N S gp
@@ -650,9 +705,9 @@ theorem proves {env : Shape} {first last target : ℕ} (b : Row env first last)
       rw [← Finsupp.degree_eq_weight_one]; exact (MvPolynomial.le_totalDegree hv).trans (cap j i)
     have all := Koala6978.NativeAffineShave.price_floor_tight F within N gp (a.trans lin) _ bound char d endD tame gap (by decide) cover
     have hres := invoice_zero_seed P N S safe gc off offBound offSmall offChar e yg true
-      (Koala6978.NativeAffineShave.tightAffineFee 179584 d (max 1 b.width)) 0 (by
+      (Koala6978.NativeAffineShave.tightAffineFee 179574 d (max 1 b.width)) 0 (by
         have hpos : (0 : ℤ) ≤ (GCap : ℤ) ^ 2 := sq_nonneg _
-        have hallZ : (S.onLabels.card : ℤ) ≤ (Koala6978.NativeAffineShave.tightAffineFee 179584 d (max 1 b.width) : ℤ) := by
+        have hallZ : (S.onLabels.card : ℤ) ≤ (Koala6978.NativeAffineShave.tightAffineFee 179574 d (max 1 b.width) : ℤ) := by
           exact_mod_cast all
         linarith)
     exact_mod_cast hres.trans paid
@@ -746,7 +801,7 @@ structure Context (env : Shape) (first last : ℕ) (m : Book) (mWidY g : ℕ) wh
   content : ℕ
   control : Pade.Controls (graph.map (algebraMap SeedField Pade.Native.Sep)) (Pade.Native.sheets packet.parents) content
   starts : 0 < first
-  stops : last ≤ 2519
+  stops : last ≤ 2539
   lowHeight : first ≤ model.overhead.toNat
   highHeight : model.overhead.toNat ≤ last
   nodes : ∀ i : I, (poleProduct poles).eval (algebraMap K L (K1.node i)) ≠ 0
@@ -867,15 +922,15 @@ theorem power_rect_bank {env first last target m mWidY g} (r : Region) (bk : P1_
     (wt long short : ℕ) {ends : List ℕ}
     (floor : wt ≤ baseline last r.graph)
     (within : long + short ≤ bk.shape.U)
-    (cert : PhysicalWindow.Cover (Koala6978.Band2429.RectPower.Positive
+    (cert : PhysicalWindow.Cover (_root_.Research6966.Leaf86.Positive
       (Koala6978.Band78.RectPowerS2.entryOfBank bk r.gradeLo r.graph (r.content - r.graph) r.lowSeed wt long short))
       last first ends)
     (large : 0 < r.gradeLo) (many : 2 * r.graph - 1 < r.gradeLo - (r.content - r.graph))
     (fits : r.graph ≤ r.content)
-    (hwide0 : bk.shape.B * (131071 - first) ≤ bk.shape.m * 179584)
+    (hwide0 : bk.shape.B * (131071 - first) ≤ bk.shape.m * 179574)
     (hJsmall : bk.shape.J < 131071 - last)
-    (hNsmall : bk.shape.m * 179584 < K1.p)
-    (hNpos : 0 < bk.shape.m * 179584) :
+    (hNsmall : bk.shape.m * 179574 < K1.p)
+    (hNpos : 0 < bk.shape.m * 179574) :
     Done env first last target m mWidY g r := by
   intro x h
   obtain ⟨lo, _, ct, a, seed, _⟩ := h

@@ -36,21 +36,21 @@ abbrev zeroSet {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ) (G : 
 
 theorem envShape_eq : envShape = terminalShape := rfl
 
-theorem avoids_stageAllowedTight {h : ℕ} (lo : 2419 ≤ h) (hi : h ≤ 2519)
+theorem avoids_stageAllowedTight {h : ℕ} (lo : 2416 ≤ h) (hi : h ≤ 2539)
     {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G)
     (prime : Prime G) (slope : G.natDegree = 1)
     (jd2 : 2 ≤ jetDegree G) (jd7 : jetDegree G ≤ 7) (sd1 : 1 ≤ seedDegree G)
-    (wtConst : jetDegree G * 128552 - 1 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw)
+    (wtConst : jetDegree G * 128532 - 1 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw)
     (amask : ℕ) (useWD useDD allowS2 : Bool)
     (a slo : ℕ) (ha : jetDegree G = a) (hslo : slo ≤ seedDegree G)
     (hH : ∀ k : Fin 5, ((amask >>> k.val) &&& 1) = 1 → ∃ Q ∈ helperSub Crt word k, ¬ G ∣ Q)
     (hWD : useWD = true →
       ∃ Q ∈ evaluated Crt word PairBanks.bankWDeep.shape
-        (Lower6960.HelperSource.cutoffCount PairBanks.bankWDeep.shape 179584 h PairBanks.resWDeep - 1), ¬ G ∣ Q)
+        (Lower6960.HelperSource.cutoffCount PairBanks.bankWDeep.shape 179574 h PairBanks.resWDeep - 1), ¬ G ∣ Q)
     (hDD : useDD = true →
       ∃ Q ∈ evaluated Crt word PairBanks.bankDDeep.shape
-        (Lower6960.HelperSource.cutoffCount PairBanks.bankDDeep.shape 179584 h PairBanks.resDDeep - 1), ¬ G ∣ Q)
+        (Lower6960.HelperSource.cutoffCount PairBanks.bankDDeep.shape 179574 h PairBanks.resDDeep - 1), ¬ G ∣ Q)
     (hS2_31 : allowS2 = true → a = 2 → slo = 31 →
       288872 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw)
     (hS2_36 : allowS2 = true → a = 2 → slo = 36 →
@@ -59,7 +59,7 @@ theorem avoids_stageAllowedTight {h : ℕ} (lo : 2419 ≤ h) (hi : h ≤ 2519)
       285817 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw)
     {sid : StageId} (hal : stageAllowedTight amask useWD useDD a slo allowS2 sid = true) :
     ∃ Q ∈ evaluated Crt word (stageOfId sid).1.shape
-      (Lower6960.HelperSource.cutoffCount (stageOfId sid).1.shape 179584 h (stageOfId sid).2 - 1), ¬ G ∣ Q := by
+      (Lower6960.HelperSource.cutoffCount (stageOfId sid).1.shape 179574 h (stageOfId sid).2 - 1), ¬ G ∣ Q := by
   have hirr : Irreducible G := prime.irreducible
   have hsl : 0 < G.natDegree := by omega
   have hus : UsesSeed G := by
@@ -68,8 +68,8 @@ theorem avoids_stageAllowedTight {h : ℕ} (lo : 2419 ≤ h) (hi : h ≤ 2519)
       Nat.le_zero.mp ((K1_14_2_2_2_1.seedDegree_le G 0).2 fun j' i' => by
         by_contra hpos; exact hno ⟨j', i', by omega⟩)
     omega
-  have hw_of (d : ℕ) (hd : d ≤ jetDegree G) : d * 128552 - 1 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw :=
-    (Nat.sub_le_sub_right (Nat.mul_le_mul_right 128552 hd) 1).trans wtConst
+  have hw_of (d : ℕ) (hd : d ≤ jetDegree G) : d * 128532 - 1 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw :=
+    (Nat.sub_le_sub_right (Nat.mul_le_mul_right 128532 hd) 1).trans wtConst
   cases sid with
   | h0 k => exact avoids_helper_res0 (hi.trans (by decide)) Crt word k (hH k (by simpa [stageAllowedTight] using hal))
   | hR k => exact avoids_helper_resR Crt word k (hH k (by simpa [stageAllowedTight] using hal))
@@ -256,9 +256,9 @@ theorem avoids_stageAllowedTight {h : ℕ} (lo : 2419 ≤ h) (hi : h ≤ 2519)
                   ·
                     have hne : n = 15 := by omega
                     subst hne
-                    have hal' : 6 ≤ a ∧ 17 ≤ slo := by
+                    have hal' : 6 ≤ a ∧ 18 ≤ slo := by
                       dsimp only [stageAllowedTight] at hal
-                      rw [show soloRule ⟨15, hn⟩ = (6, 17, 0) from rfl] at hal
+                      rw [show soloRule ⟨15, hn⟩ = (6, 18, 0) from rfl] at hal
                       simpa only [beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] using hal
                     have hjd' : 6 ≤ jetDegree G := ha ▸ hal'.1
                     exact RescueSrc.av_solo_15 lo hi Crt word phys hirr hsl hus hjd' (hw_of 6 hjd') (Nat.le_trans hal'.2 hslo)
@@ -300,9 +300,9 @@ theorem avoids_stageAllowedTight {h : ℕ} (lo : 2419 ≤ h) (hi : h ≤ 2519)
                 ·
                   have hne : n = 19 := by omega
                   subst hne
-                  have hal' : 3 ≤ a ∧ 53 ≤ slo := by
+                  have hal' : 3 ≤ a ∧ 56 ≤ slo := by
                     dsimp only [stageAllowedTight] at hal
-                    rw [show soloRule ⟨19, hn⟩ = (3, 53, 0) from rfl] at hal
+                    rw [show soloRule ⟨19, hn⟩ = (3, 56, 0) from rfl] at hal
                     simpa only [beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] using hal
                   have hjd' : 3 ≤ jetDegree G := ha ▸ hal'.1
                   exact RescueSrc.av_solo_19 lo hi Crt word phys hirr hsl hus hjd' (hw_of 3 hjd') (Nat.le_trans hal'.2 hslo)
@@ -333,9 +333,9 @@ theorem avoids_stageAllowedTight {h : ℕ} (lo : 2419 ≤ h) (hi : h ≤ 2519)
                   ·
                     have hne : n = 22 := by omega
                     subst hne
-                    have hal' : 5 ≤ a ∧ 35 ≤ slo := by
+                    have hal' : 5 ≤ a ∧ 36 ≤ slo := by
                       dsimp only [stageAllowedTight] at hal
-                      rw [show soloRule ⟨22, hn⟩ = (5, 35, 0) from rfl] at hal
+                      rw [show soloRule ⟨22, hn⟩ = (5, 36, 0) from rfl] at hal
                       simpa only [beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] using hal
                     have hjd' : 5 ≤ jetDegree G := ha ▸ hal'.1
                     exact RescueSrc.av_solo_22 lo hi Crt word phys hirr hsl hus hjd' (hw_of 5 hjd') (Nat.le_trans hal'.2 hslo)
@@ -379,9 +379,9 @@ theorem avoids_stageAllowedTight {h : ℕ} (lo : 2419 ≤ h) (hi : h ≤ 2519)
                 ·
                   have hne : n = 26 := by omega
                   subst hne
-                  have hal' : 3 ≤ a ∧ 49 ≤ slo := by
+                  have hal' : 3 ≤ a ∧ 50 ≤ slo := by
                     dsimp only [stageAllowedTight] at hal
-                    rw [show soloRule ⟨26, hn⟩ = (3, 49, 0) from rfl] at hal
+                    rw [show soloRule ⟨26, hn⟩ = (3, 50, 0) from rfl] at hal
                     simpa only [beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] using hal
                   have hjd' : 3 ≤ jetDegree G := ha ▸ hal'.1
                   exact RescueSrc.av_solo_26 lo hi Crt word phys hirr hsl hus hjd' (hw_of 3 hjd') (Nat.le_trans hal'.2 hslo)
@@ -390,18 +390,18 @@ theorem avoids_stageAllowedTight {h : ℕ} (lo : 2419 ≤ h) (hi : h ≤ 2519)
                   ·
                     have hne : n = 27 := by omega
                     subst hne
-                    have hal' : 2 ≤ a ∧ 49 ≤ slo := by
+                    have hal' : 2 ≤ a ∧ 50 ≤ slo := by
                       dsimp only [stageAllowedTight] at hal
-                      rw [show soloRule ⟨27, hn⟩ = (2, 49, 0) from rfl] at hal
+                      rw [show soloRule ⟨27, hn⟩ = (2, 50, 0) from rfl] at hal
                       simpa only [beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] using hal
                     have hjd' : 2 ≤ jetDegree G := ha ▸ hal'.1
                     exact RescueSrc.av_solo_27 lo hi Crt word phys hirr hsl hus hjd' (hw_of 2 hjd') (Nat.le_trans hal'.2 hslo)
                   ·
                     have hne : n = 28 := by omega
                     subst hne
-                    have hal' : 2 ≤ a ∧ 53 ≤ slo := by
+                    have hal' : 2 ≤ a ∧ 56 ≤ slo := by
                       dsimp only [stageAllowedTight] at hal
-                      rw [show soloRule ⟨28, hn⟩ = (2, 53, 0) from rfl] at hal
+                      rw [show soloRule ⟨28, hn⟩ = (2, 56, 0) from rfl] at hal
                       simpa only [beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] using hal
                     have hjd' : 2 ≤ jetDegree G := ha ▸ hal'.1
                     exact RescueSrc.av_solo_28 lo hi Crt word phys hirr hsl hus hjd' (hw_of 2 hjd') (Nat.le_trans hal'.2 hslo)
@@ -410,9 +410,9 @@ theorem avoids_stageAllowedTight {h : ℕ} (lo : 2419 ≤ h) (hi : h ≤ 2519)
                 ·
                   have hne : n = 29 := by omega
                   subst hne
-                  have hal' : 5 ≤ a ∧ 23 ≤ slo := by
+                  have hal' : 5 ≤ a ∧ 24 ≤ slo := by
                     dsimp only [stageAllowedTight] at hal
-                    rw [show soloRule ⟨29, hn⟩ = (5, 23, 0) from rfl] at hal
+                    rw [show soloRule ⟨29, hn⟩ = (5, 24, 0) from rfl] at hal
                     simpa only [beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] using hal
                   have hjd' : 5 ≤ jetDegree G := ha ▸ hal'.1
                   exact RescueSrc.av_solo_29 lo hi Crt word phys hirr hsl hus hjd' (hw_of 5 hjd') (Nat.le_trans hal'.2 hslo)
@@ -421,18 +421,18 @@ theorem avoids_stageAllowedTight {h : ℕ} (lo : 2419 ≤ h) (hi : h ≤ 2519)
                   ·
                     have hne : n = 30 := by omega
                     subst hne
-                    have hal' : 5 ≤ a ∧ 19 ≤ slo := by
+                    have hal' : 5 ≤ a ∧ 20 ≤ slo := by
                       dsimp only [stageAllowedTight] at hal
-                      rw [show soloRule ⟨30, hn⟩ = (5, 19, 0) from rfl] at hal
+                      rw [show soloRule ⟨30, hn⟩ = (5, 20, 0) from rfl] at hal
                       simpa only [beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] using hal
                     have hjd' : 5 ≤ jetDegree G := ha ▸ hal'.1
                     exact RescueSrc.av_solo_30 lo hi Crt word phys hirr hsl hus hjd' (hw_of 5 hjd') (Nat.le_trans hal'.2 hslo)
                   ·
                     have hne : n = 31 := by omega
                     subst hne
-                    have hal' : 5 ≤ a ∧ 13 ≤ slo := by
+                    have hal' : 5 ≤ a ∧ 14 ≤ slo := by
                       dsimp only [stageAllowedTight] at hal
-                      rw [show soloRule ⟨31, hn⟩ = (5, 13, 0) from rfl] at hal
+                      rw [show soloRule ⟨31, hn⟩ = (5, 14, 0) from rfl] at hal
                       simpa only [beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] using hal
                     have hjd' : 5 ≤ jetDegree G := ha ▸ hal'.1
                     exact RescueSrc.av_solo_31 lo hi Crt word phys hirr hsl hus hjd' (hw_of 5 hjd') (Nat.le_trans hal'.2 hslo)
@@ -505,9 +505,9 @@ theorem avoids_stageAllowedTight {h : ℕ} (lo : 2419 ≤ h) (hi : h ≤ 2519)
                   ·
                     have hne : n = 38 := by omega
                     subst hne
-                    have hal' : 6 ≤ a ∧ 37 ≤ slo := by
+                    have hal' : 6 ≤ a ∧ 38 ≤ slo := by
                       dsimp only [stageAllowedTight] at hal
-                      rw [show soloRule ⟨38, hn⟩ = (6, 37, 0) from rfl] at hal
+                      rw [show soloRule ⟨38, hn⟩ = (6, 38, 0) from rfl] at hal
                       simpa only [beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] using hal
                     have hjd' : 6 ≤ jetDegree G := ha ▸ hal'.1
                     exact RescueSrc.av_solo_38 lo hi Crt word phys hirr hsl hus hjd' (hw_of 6 hjd') (Nat.le_trans hal'.2 hslo)
@@ -531,18 +531,18 @@ theorem avoids_stageAllowedTight {h : ℕ} (lo : 2419 ≤ h) (hi : h ≤ 2519)
                   ·
                     have hne : n = 40 := by omega
                     subst hne
-                    have hal' : 5 ≤ a ∧ 35 ≤ slo := by
+                    have hal' : 5 ≤ a ∧ 36 ≤ slo := by
                       dsimp only [stageAllowedTight] at hal
-                      rw [show soloRule ⟨40, hn⟩ = (5, 35, 0) from rfl] at hal
+                      rw [show soloRule ⟨40, hn⟩ = (5, 36, 0) from rfl] at hal
                       simpa only [beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] using hal
                     have hjd' : 5 ≤ jetDegree G := ha ▸ hal'.1
                     exact RescueSrc.av_solo_40 lo hi Crt word phys hirr hsl hus hjd' (hw_of 5 hjd') (Nat.le_trans hal'.2 hslo)
                   ·
                     have hne : n = 41 := by omega
                     subst hne
-                    have hal' : 5 ≤ a ∧ 23 ≤ slo := by
+                    have hal' : 5 ≤ a ∧ 24 ≤ slo := by
                       dsimp only [stageAllowedTight] at hal
-                      rw [show soloRule ⟨41, hn⟩ = (5, 23, 0) from rfl] at hal
+                      rw [show soloRule ⟨41, hn⟩ = (5, 24, 0) from rfl] at hal
                       simpa only [beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] using hal
                     have hjd' : 5 ≤ jetDegree G := ha ▸ hal'.1
                     exact RescueSrc.av_solo_41 lo hi Crt word phys hirr hsl hus hjd' (hw_of 5 hjd') (Nat.le_trans hal'.2 hslo)
@@ -551,9 +551,9 @@ theorem avoids_stageAllowedTight {h : ℕ} (lo : 2419 ≤ h) (hi : h ≤ 2519)
                 ·
                   have hne : n = 42 := by omega
                   subst hne
-                  have hal' : 5 ≤ a ∧ 19 ≤ slo := by
+                  have hal' : 5 ≤ a ∧ 20 ≤ slo := by
                     dsimp only [stageAllowedTight] at hal
-                    rw [show soloRule ⟨42, hn⟩ = (5, 19, 0) from rfl] at hal
+                    rw [show soloRule ⟨42, hn⟩ = (5, 20, 0) from rfl] at hal
                     simpa only [beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] using hal
                   have hjd' : 5 ≤ jetDegree G := ha ▸ hal'.1
                   exact RescueSrc.av_solo_42 lo hi Crt word phys hirr hsl hus hjd' (hw_of 5 hjd') (Nat.le_trans hal'.2 hslo)
@@ -562,9 +562,9 @@ theorem avoids_stageAllowedTight {h : ℕ} (lo : 2419 ≤ h) (hi : h ≤ 2519)
                   ·
                     have hne : n = 43 := by omega
                     subst hne
-                    have hal' : 5 ≤ a ∧ 13 ≤ slo := by
+                    have hal' : 5 ≤ a ∧ 14 ≤ slo := by
                       dsimp only [stageAllowedTight] at hal
-                      rw [show soloRule ⟨43, hn⟩ = (5, 13, 0) from rfl] at hal
+                      rw [show soloRule ⟨43, hn⟩ = (5, 14, 0) from rfl] at hal
                       simpa only [beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] using hal
                     have hjd' : 5 ≤ jetDegree G := ha ▸ hal'.1
                     exact RescueSrc.av_solo_43 lo hi Crt word phys hirr hsl hus hjd' (hw_of 5 hjd') (Nat.le_trans hal'.2 hslo)
@@ -685,9 +685,9 @@ theorem avoids_stageAllowedTight {h : ℕ} (lo : 2419 ≤ h) (hi : h ≤ 2519)
                   ·
                     have hne : n = 54 := by omega
                     subst hne
-                    have hal' : 2 ≤ a ∧ 45 ≤ slo := by
+                    have hal' : 2 ≤ a ∧ 46 ≤ slo := by
                       dsimp only [stageAllowedTight] at hal
-                      rw [show soloRule ⟨54, hn⟩ = (2, 45, 0) from rfl] at hal
+                      rw [show soloRule ⟨54, hn⟩ = (2, 46, 0) from rfl] at hal
                       simpa only [beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] using hal
                     have hjd' : 2 ≤ jetDegree G := ha ▸ hal'.1
                     exact RescueSrc.av_solo_54 lo hi Crt word phys hirr hsl hus hjd' (hw_of 2 hjd') (Nat.le_trans hal'.2 hslo)
@@ -696,9 +696,9 @@ theorem avoids_stageAllowedTight {h : ℕ} (lo : 2419 ≤ h) (hi : h ≤ 2519)
                 ·
                   have hne : n = 55 := by omega
                   subst hne
-                  have hal' : 3 ≤ a ∧ 39 ≤ slo := by
+                  have hal' : 3 ≤ a ∧ 40 ≤ slo := by
                     dsimp only [stageAllowedTight] at hal
-                    rw [show soloRule ⟨55, hn⟩ = (3, 39, 0) from rfl] at hal
+                    rw [show soloRule ⟨55, hn⟩ = (3, 40, 0) from rfl] at hal
                     simpa only [beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] using hal
                   have hjd' : 3 ≤ jetDegree G := ha ▸ hal'.1
                   exact RescueSrc.av_solo_55 lo hi Crt word phys hirr hsl hus hjd' (hw_of 3 hjd') (Nat.le_trans hal'.2 hslo)
@@ -716,9 +716,9 @@ theorem avoids_stageAllowedTight {h : ℕ} (lo : 2419 ≤ h) (hi : h ≤ 2519)
                   ·
                     have hne : n = 57 := by omega
                     subst hne
-                    have hal' : 3 ≤ a ∧ 37 ≤ slo := by
+                    have hal' : 3 ≤ a ∧ 38 ≤ slo := by
                       dsimp only [stageAllowedTight] at hal
-                      rw [show soloRule ⟨57, hn⟩ = (3, 37, 0) from rfl] at hal
+                      rw [show soloRule ⟨57, hn⟩ = (3, 38, 0) from rfl] at hal
                       simpa only [beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] using hal
                     have hjd' : 3 ≤ jetDegree G := ha ▸ hal'.1
                     exact RescueSrc.av_solo_57 lo hi Crt word phys hirr hsl hus hjd' (hw_of 3 hjd') (Nat.le_trans hal'.2 hslo)
@@ -771,9 +771,9 @@ theorem avoids_stageAllowedTight {h : ℕ} (lo : 2419 ≤ h) (hi : h ≤ 2519)
                   ·
                     have hne : n = 62 := by omega
                     subst hne
-                    have hal' : 5 ≤ a ∧ 13 ≤ slo := by
+                    have hal' : 5 ≤ a ∧ 14 ≤ slo := by
                       dsimp only [stageAllowedTight] at hal
-                      rw [show soloRule ⟨62, hn⟩ = (5, 13, 0) from rfl] at hal
+                      rw [show soloRule ⟨62, hn⟩ = (5, 14, 0) from rfl] at hal
                       simpa only [beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] using hal
                     have hjd' : 5 ≤ jetDegree G := ha ▸ hal'.1
                     exact RescueSrc.av_solo_62 lo hi Crt word phys hirr hsl hus hjd' (hw_of 5 hjd') (Nat.le_trans hal'.2 hslo)
@@ -782,9 +782,9 @@ theorem avoids_stageAllowedTight {h : ℕ} (lo : 2419 ≤ h) (hi : h ≤ 2519)
                   ·
                     have hne : n = 63 := by omega
                     subst hne
-                    have hal' : 5 ≤ a ∧ 13 ≤ slo := by
+                    have hal' : 5 ≤ a ∧ 14 ≤ slo := by
                       dsimp only [stageAllowedTight] at hal
-                      rw [show soloRule ⟨63, hn⟩ = (5, 13, 0) from rfl] at hal
+                      rw [show soloRule ⟨63, hn⟩ = (5, 14, 0) from rfl] at hal
                       simpa only [beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] using hal
                     have hjd' : 5 ≤ jetDegree G := ha ▸ hal'.1
                     exact RescueSrc.av_solo_63 lo hi Crt word phys hirr hsl hus hjd' (hw_of 5 hjd') (Nat.le_trans hal'.2 hslo)
@@ -870,9 +870,9 @@ theorem avoids_stageAllowedTight {h : ℕ} (lo : 2419 ≤ h) (hi : h ≤ 2519)
                 ·
                   have hne : n = 71 := by omega
                   subst hne
-                  have hal' : 4 ≤ a ∧ 18 ≤ slo := by
+                  have hal' : 4 ≤ a ∧ 19 ≤ slo := by
                     dsimp only [stageAllowedTight] at hal
-                    rw [show soloRule ⟨71, hn⟩ = (4, 18, 0) from rfl] at hal
+                    rw [show soloRule ⟨71, hn⟩ = (4, 19, 0) from rfl] at hal
                     simpa only [beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] using hal
                   have hjd' : 4 ≤ jetDegree G := ha ▸ hal'.1
                   exact RescueSrc.av_solo_71 lo hi Crt word phys hirr hsl hus hjd' (hw_of 4 hjd') (Nat.le_trans hal'.2 hslo)
@@ -903,9 +903,9 @@ theorem avoids_stageAllowedTight {h : ℕ} (lo : 2419 ≤ h) (hi : h ≤ 2519)
                   ·
                     have hne : n = 74 := by omega
                     subst hne
-                    have hal' : 4 ≤ a ∧ 18 ≤ slo := by
+                    have hal' : 4 ≤ a ∧ 19 ≤ slo := by
                       dsimp only [stageAllowedTight] at hal
-                      rw [show soloRule ⟨74, hn⟩ = (4, 18, 0) from rfl] at hal
+                      rw [show soloRule ⟨74, hn⟩ = (4, 19, 0) from rfl] at hal
                       simpa only [beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] using hal
                     have hjd' : 4 ≤ jetDegree G := ha ▸ hal'.1
                     exact RescueSrc.av_solo_74 lo hi Crt word phys hirr hsl hus hjd' (hw_of 4 hjd') (Nat.le_trans hal'.2 hslo)
@@ -991,9 +991,9 @@ theorem avoids_stageAllowedTight {h : ℕ} (lo : 2419 ≤ h) (hi : h ≤ 2519)
                   ·
                     have hne : n = 82 := by omega
                     subst hne
-                    have hal' : 2 ≤ a ∧ 39 ≤ slo := by
+                    have hal' : 2 ≤ a ∧ 40 ≤ slo := by
                       dsimp only [stageAllowedTight] at hal
-                      rw [show soloRule ⟨82, hn⟩ = (2, 39, 0) from rfl] at hal
+                      rw [show soloRule ⟨82, hn⟩ = (2, 40, 0) from rfl] at hal
                       simpa only [beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] using hal
                     have hjd' : 2 ≤ jetDegree G := ha ▸ hal'.1
                     exact RescueSrc.av_solo_82 lo hi Crt word phys hirr hsl hus hjd' (hw_of 2 hjd') (Nat.le_trans hal'.2 hslo)
@@ -1101,18 +1101,18 @@ theorem avoids_stageAllowedTight {h : ℕ} (lo : 2419 ≤ h) (hi : h ≤ 2519)
                   ·
                     have hne : n = 92 := by omega
                     subst hne
-                    have hal' : 5 ≤ a ∧ 13 ≤ slo := by
+                    have hal' : 5 ≤ a ∧ 14 ≤ slo := by
                       dsimp only [stageAllowedTight] at hal
-                      rw [show soloRule ⟨92, hn⟩ = (5, 13, 0) from rfl] at hal
+                      rw [show soloRule ⟨92, hn⟩ = (5, 14, 0) from rfl] at hal
                       simpa only [beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] using hal
                     have hjd' : 5 ≤ jetDegree G := ha ▸ hal'.1
                     exact RescueSrc.av_solo_92 lo hi Crt word phys hirr hsl hus hjd' (hw_of 5 hjd') (Nat.le_trans hal'.2 hslo)
                   ·
                     have hne : n = 93 := by omega
                     subst hne
-                    have hal' : 3 ≤ a ∧ 37 ≤ slo := by
+                    have hal' : 3 ≤ a ∧ 38 ≤ slo := by
                       dsimp only [stageAllowedTight] at hal
-                      rw [show soloRule ⟨93, hn⟩ = (3, 37, 0) from rfl] at hal
+                      rw [show soloRule ⟨93, hn⟩ = (3, 38, 0) from rfl] at hal
                       simpa only [beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] using hal
                     have hjd' : 3 ≤ jetDegree G := ha ▸ hal'.1
                     exact RescueSrc.av_solo_93 lo hi Crt word phys hirr hsl hus hjd' (hw_of 3 hjd') (Nat.le_trans hal'.2 hslo)
@@ -1121,9 +1121,9 @@ theorem avoids_stageAllowedTight {h : ℕ} (lo : 2419 ≤ h) (hi : h ≤ 2519)
                 ·
                   have hne : n = 94 := by omega
                   subst hne
-                  have hal' : 4 ≤ a ∧ 26 ≤ slo := by
+                  have hal' : 4 ≤ a ∧ 27 ≤ slo := by
                     dsimp only [stageAllowedTight] at hal
-                    rw [show soloRule ⟨94, hn⟩ = (4, 26, 0) from rfl] at hal
+                    rw [show soloRule ⟨94, hn⟩ = (4, 27, 0) from rfl] at hal
                     simpa only [beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] using hal
                   have hjd' : 4 ≤ jetDegree G := ha ▸ hal'.1
                   exact RescueSrc.av_solo_94 lo hi Crt word phys hirr hsl hus hjd' (hw_of 4 hjd') (Nat.le_trans hal'.2 hslo)
@@ -1237,9 +1237,9 @@ theorem avoids_stageAllowedTight {h : ℕ} (lo : 2419 ≤ h) (hi : h ≤ 2519)
                 ·
                   have hne : n = 104 := by omega
                   subst hne
-                  have hal' : 6 ≤ a ∧ 17 ≤ slo := by
+                  have hal' : 6 ≤ a ∧ 18 ≤ slo := by
                     dsimp only [stageAllowedTight] at hal
-                    rw [show soloRule ⟨104, hn⟩ = (6, 17, 0) from rfl] at hal
+                    rw [show soloRule ⟨104, hn⟩ = (6, 18, 0) from rfl] at hal
                     simpa only [beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] using hal
                   have hjd' : 6 ≤ jetDegree G := ha ▸ hal'.1
                   exact RescueSrc.av_solo_104 lo hi Crt word phys hirr hsl hus hjd' (hw_of 6 hjd') (Nat.le_trans hal'.2 hslo)
@@ -1312,9 +1312,9 @@ theorem avoids_stageAllowedTight {h : ℕ} (lo : 2419 ≤ h) (hi : h ≤ 2519)
                   ·
                     have hne : n = 111 := by omega
                     subst hne
-                    have hal' : 6 ≤ a ∧ 45 ≤ slo := by
+                    have hal' : 6 ≤ a ∧ 46 ≤ slo := by
                       dsimp only [stageAllowedTight] at hal
-                      rw [show soloRule ⟨111, hn⟩ = (6, 45, 0) from rfl] at hal
+                      rw [show soloRule ⟨111, hn⟩ = (6, 46, 0) from rfl] at hal
                       simpa only [beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] using hal
                     have hjd' : 6 ≤ jetDegree G := ha ▸ hal'.1
                     exact RescueSrc.av_solo_111 lo hi Crt word phys hirr hsl hus hjd' (hw_of 6 hjd') (Nat.le_trans hal'.2 hslo)
@@ -1343,9 +1343,9 @@ theorem avoids_stageAllowedTight {h : ℕ} (lo : 2419 ≤ h) (hi : h ≤ 2519)
                   ·
                     have hne : n = 114 := by omega
                     subst hne
-                    have hal' : 6 ≤ a ∧ 35 ≤ slo := by
+                    have hal' : 6 ≤ a ∧ 36 ≤ slo := by
                       dsimp only [stageAllowedTight] at hal
-                      rw [show soloRule ⟨114, hn⟩ = (6, 35, 0) from rfl] at hal
+                      rw [show soloRule ⟨114, hn⟩ = (6, 36, 0) from rfl] at hal
                       simpa only [beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] using hal
                     have hjd' : 6 ≤ jetDegree G := ha ▸ hal'.1
                     exact RescueSrc.av_solo_114 lo hi Crt word phys hirr hsl hus hjd' (hw_of 6 hjd') (Nat.le_trans hal'.2 hslo)
@@ -1442,9 +1442,9 @@ theorem avoids_stageAllowedTight {h : ℕ} (lo : 2419 ≤ h) (hi : h ≤ 2519)
                 ·
                   have hne : n = 123 := by omega
                   subst hne
-                  have hal' : 5 ≤ a ∧ 35 ≤ slo := by
+                  have hal' : 5 ≤ a ∧ 36 ≤ slo := by
                     dsimp only [stageAllowedTight] at hal
-                    rw [show soloRule ⟨123, hn⟩ = (5, 35, 0) from rfl] at hal
+                    rw [show soloRule ⟨123, hn⟩ = (5, 36, 0) from rfl] at hal
                     simpa only [beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] using hal
                   have hjd' : 5 ≤ jetDegree G := ha ▸ hal'.1
                   exact RescueSrc.av_solo_123 lo hi Crt word phys hirr hsl hus hjd' (hw_of 5 hjd') (Nat.le_trans hal'.2 hslo)
@@ -1453,9 +1453,9 @@ theorem avoids_stageAllowedTight {h : ℕ} (lo : 2419 ≤ h) (hi : h ≤ 2519)
                   ·
                     have hne : n = 124 := by omega
                     subst hne
-                    have hal' : 5 ≤ a ∧ 23 ≤ slo := by
+                    have hal' : 5 ≤ a ∧ 24 ≤ slo := by
                       dsimp only [stageAllowedTight] at hal
-                      rw [show soloRule ⟨124, hn⟩ = (5, 23, 0) from rfl] at hal
+                      rw [show soloRule ⟨124, hn⟩ = (5, 24, 0) from rfl] at hal
                       simpa only [beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] using hal
                     have hjd' : 5 ≤ jetDegree G := ha ▸ hal'.1
                     exact RescueSrc.av_solo_124 lo hi Crt word phys hirr hsl hus hjd' (hw_of 5 hjd') (Nat.le_trans hal'.2 hslo)
@@ -1618,9 +1618,9 @@ theorem avoids_stageAllowedTight {h : ℕ} (lo : 2419 ≤ h) (hi : h ≤ 2519)
                   ·
                     have hne : n = 139 := by omega
                     subst hne
-                    have hal' : 6 ≤ a ∧ 17 ≤ slo := by
+                    have hal' : 6 ≤ a ∧ 18 ≤ slo := by
                       dsimp only [stageAllowedTight] at hal
-                      rw [show soloRule ⟨139, hn⟩ = (6, 17, 0) from rfl] at hal
+                      rw [show soloRule ⟨139, hn⟩ = (6, 18, 0) from rfl] at hal
                       simpa only [beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] using hal
                     have hjd' : 6 ≤ jetDegree G := ha ▸ hal'.1
                     exact RescueSrc.av_solo_139 lo hi Crt word phys hirr hsl hus hjd' (hw_of 6 hjd') (Nat.le_trans hal'.2 hslo)
@@ -1682,9 +1682,9 @@ theorem avoids_stageAllowedTight {h : ℕ} (lo : 2419 ≤ h) (hi : h ≤ 2519)
                   ·
                     have hne : n = 145 := by omega
                     subst hne
-                    have hal' : 5 ≤ a ∧ 35 ≤ slo := by
+                    have hal' : 5 ≤ a ∧ 36 ≤ slo := by
                       dsimp only [stageAllowedTight] at hal
-                      rw [show soloRule ⟨145, hn⟩ = (5, 35, 0) from rfl] at hal
+                      rw [show soloRule ⟨145, hn⟩ = (5, 36, 0) from rfl] at hal
                       simpa only [beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] using hal
                     have hjd' : 5 ≤ jetDegree G := ha ▸ hal'.1
                     exact RescueSrc.av_solo_145 lo hi Crt word phys hirr hsl hus hjd' (hw_of 5 hjd') (Nat.le_trans hal'.2 hslo)
@@ -1704,18 +1704,18 @@ theorem avoids_stageAllowedTight {h : ℕ} (lo : 2419 ≤ h) (hi : h ≤ 2519)
                   ·
                     have hne : n = 147 := by omega
                     subst hne
-                    have hal' : 5 ≤ a ∧ 19 ≤ slo := by
+                    have hal' : 5 ≤ a ∧ 20 ≤ slo := by
                       dsimp only [stageAllowedTight] at hal
-                      rw [show soloRule ⟨147, hn⟩ = (5, 19, 0) from rfl] at hal
+                      rw [show soloRule ⟨147, hn⟩ = (5, 20, 0) from rfl] at hal
                       simpa only [beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] using hal
                     have hjd' : 5 ≤ jetDegree G := ha ▸ hal'.1
                     exact RescueSrc.av_solo_147 lo hi Crt word phys hirr hsl hus hjd' (hw_of 5 hjd') (Nat.le_trans hal'.2 hslo)
                   ·
                     have hne : n = 148 := by omega
                     subst hne
-                    have hal' : 5 ≤ a ∧ 13 ≤ slo := by
+                    have hal' : 5 ≤ a ∧ 14 ≤ slo := by
                       dsimp only [stageAllowedTight] at hal
-                      rw [show soloRule ⟨148, hn⟩ = (5, 13, 0) from rfl] at hal
+                      rw [show soloRule ⟨148, hn⟩ = (5, 14, 0) from rfl] at hal
                       simpa only [beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] using hal
                     have hjd' : 5 ≤ jetDegree G := ha ▸ hal'.1
                     exact RescueSrc.av_solo_148 lo hi Crt word phys hirr hsl hus hjd' (hw_of 5 hjd') (Nat.le_trans hal'.2 hslo)
@@ -1933,9 +1933,9 @@ theorem avoids_stageAllowedTight {h : ℕ} (lo : 2419 ≤ h) (hi : h ≤ 2519)
                   ·
                     have hne : n = 168 := by omega
                     subst hne
-                    have hal' : 5 ≤ a ∧ 39 ≤ slo := by
+                    have hal' : 5 ≤ a ∧ 40 ≤ slo := by
                       dsimp only [stageAllowedTight] at hal
-                      rw [show soloRule ⟨168, hn⟩ = (5, 39, 0) from rfl] at hal
+                      rw [show soloRule ⟨168, hn⟩ = (5, 40, 0) from rfl] at hal
                       simpa only [beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] using hal
                     have hjd' : 5 ≤ jetDegree G := ha ▸ hal'.1
                     exact RescueSrc.av_solo_168 lo hi Crt word phys hirr hsl hus hjd' (hw_of 5 hjd') (Nat.le_trans hal'.2 hslo)
@@ -1968,9 +1968,9 @@ theorem avoids_stageAllowedTight {h : ℕ} (lo : 2419 ≤ h) (hi : h ≤ 2519)
                   ·
                     have hne : n = 171 := by omega
                     subst hne
-                    have hal' : 6 ≤ a ∧ 17 ≤ slo := by
+                    have hal' : 6 ≤ a ∧ 18 ≤ slo := by
                       dsimp only [stageAllowedTight] at hal
-                      rw [show soloRule ⟨171, hn⟩ = (6, 17, 0) from rfl] at hal
+                      rw [show soloRule ⟨171, hn⟩ = (6, 18, 0) from rfl] at hal
                       simpa only [beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] using hal
                     have hjd' : 6 ≤ jetDegree G := ha ▸ hal'.1
                     exact RescueSrc.av_solo_171 lo hi Crt word phys hirr hsl hus hjd' (hw_of 6 hjd') (Nat.le_trans hal'.2 hslo)
@@ -1999,9 +1999,9 @@ theorem avoids_stageAllowedTight {h : ℕ} (lo : 2419 ≤ h) (hi : h ≤ 2519)
                   ·
                     have hne : n = 174 := by omega
                     subst hne
-                    have hal' : 5 ≤ a ∧ 35 ≤ slo := by
+                    have hal' : 5 ≤ a ∧ 36 ≤ slo := by
                       dsimp only [stageAllowedTight] at hal
-                      rw [show soloRule ⟨174, hn⟩ = (5, 35, 0) from rfl] at hal
+                      rw [show soloRule ⟨174, hn⟩ = (5, 36, 0) from rfl] at hal
                       simpa only [beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] using hal
                     have hjd' : 5 ≤ jetDegree G := ha ▸ hal'.1
                     exact RescueSrc.av_solo_174 lo hi Crt word phys hirr hsl hus hjd' (hw_of 5 hjd') (Nat.le_trans hal'.2 hslo)
@@ -2023,9 +2023,9 @@ theorem avoids_stageAllowedTight {h : ℕ} (lo : 2419 ≤ h) (hi : h ≤ 2519)
                   ·
                     have hne : n = 176 := by omega
                     subst hne
-                    have hal' : 5 ≤ a ∧ 23 ≤ slo := by
+                    have hal' : 5 ≤ a ∧ 24 ≤ slo := by
                       dsimp only [stageAllowedTight] at hal
-                      rw [show soloRule ⟨176, hn⟩ = (5, 23, 0) from rfl] at hal
+                      rw [show soloRule ⟨176, hn⟩ = (5, 24, 0) from rfl] at hal
                       simpa only [beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] using hal
                     have hjd' : 5 ≤ jetDegree G := ha ▸ hal'.1
                     exact RescueSrc.av_solo_176 lo hi Crt word phys hirr hsl hus hjd' (hw_of 5 hjd') (Nat.le_trans hal'.2 hslo)
@@ -2054,9 +2054,9 @@ theorem avoids_stageAllowedTight {h : ℕ} (lo : 2419 ≤ h) (hi : h ≤ 2519)
                   ·
                     have hne : n = 179 := by omega
                     subst hne
-                    have hal' : 5 ≤ a ∧ 19 ≤ slo := by
+                    have hal' : 5 ≤ a ∧ 20 ≤ slo := by
                       dsimp only [stageAllowedTight] at hal
-                      rw [show soloRule ⟨179, hn⟩ = (5, 19, 0) from rfl] at hal
+                      rw [show soloRule ⟨179, hn⟩ = (5, 20, 0) from rfl] at hal
                       simpa only [beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] using hal
                     have hjd' : 5 ≤ jetDegree G := ha ▸ hal'.1
                     exact RescueSrc.av_solo_179 lo hi Crt word phys hirr hsl hus hjd' (hw_of 5 hjd') (Nat.le_trans hal'.2 hslo)
@@ -2065,9 +2065,9 @@ theorem avoids_stageAllowedTight {h : ℕ} (lo : 2419 ≤ h) (hi : h ≤ 2519)
                   ·
                     have hne : n = 180 := by omega
                     subst hne
-                    have hal' : 5 ≤ a ∧ 13 ≤ slo := by
+                    have hal' : 5 ≤ a ∧ 14 ≤ slo := by
                       dsimp only [stageAllowedTight] at hal
-                      rw [show soloRule ⟨180, hn⟩ = (5, 13, 0) from rfl] at hal
+                      rw [show soloRule ⟨180, hn⟩ = (5, 14, 0) from rfl] at hal
                       simpa only [beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] using hal
                     have hjd' : 5 ≤ jetDegree G := ha ▸ hal'.1
                     exact RescueSrc.av_solo_180 lo hi Crt word phys hirr hsl hus hjd' (hw_of 5 hjd') (Nat.le_trans hal'.2 hslo)
@@ -2102,18 +2102,18 @@ theorem avoids_stageAllowedTight {h : ℕ} (lo : 2419 ≤ h) (hi : h ≤ 2519)
                   ·
                     have hne : n = 183 := by omega
                     subst hne
-                    have hal' : 3 ≤ a ∧ 37 ≤ slo := by
+                    have hal' : 3 ≤ a ∧ 38 ≤ slo := by
                       dsimp only [stageAllowedTight] at hal
-                      rw [show soloRule ⟨183, hn⟩ = (3, 37, 0) from rfl] at hal
+                      rw [show soloRule ⟨183, hn⟩ = (3, 38, 0) from rfl] at hal
                       simpa only [beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] using hal
                     have hjd' : 3 ≤ jetDegree G := ha ▸ hal'.1
                     exact RescueSrc.av_solo_183 lo hi Crt word phys hirr hsl hus hjd' (hw_of 3 hjd') (Nat.le_trans hal'.2 hslo)
                   ·
                     have hne : n = 184 := by omega
                     subst hne
-                    have hal' : 2 ≤ a ∧ 39 ≤ slo := by
+                    have hal' : 2 ≤ a ∧ 40 ≤ slo := by
                       dsimp only [stageAllowedTight] at hal
-                      rw [show soloRule ⟨184, hn⟩ = (2, 39, 0) from rfl] at hal
+                      rw [show soloRule ⟨184, hn⟩ = (2, 40, 0) from rfl] at hal
                       simpa only [beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] using hal
                     have hjd' : 2 ≤ jetDegree G := ha ▸ hal'.1
                     exact RescueSrc.av_solo_184 lo hi Crt word phys hirr hsl hus hjd' (hw_of 2 hjd') (Nat.le_trans hal'.2 hslo)
@@ -2166,9 +2166,9 @@ theorem avoids_stageAllowedTight {h : ℕ} (lo : 2419 ≤ h) (hi : h ≤ 2519)
                   ·
                     have hne : n = 189 := by omega
                     subst hne
-                    have hal' : 4 ≤ a ∧ 18 ≤ slo := by
+                    have hal' : 4 ≤ a ∧ 19 ≤ slo := by
                       dsimp only [stageAllowedTight] at hal
-                      rw [show soloRule ⟨189, hn⟩ = (4, 18, 0) from rfl] at hal
+                      rw [show soloRule ⟨189, hn⟩ = (4, 19, 0) from rfl] at hal
                       simpa only [beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] using hal
                     have hjd' : 4 ≤ jetDegree G := ha ▸ hal'.1
                     exact RescueSrc.av_solo_189 lo hi Crt word phys hirr hsl hus hjd' (hw_of 4 hjd') (Nat.le_trans hal'.2 hslo)
@@ -2197,9 +2197,9 @@ theorem avoids_stageAllowedTight {h : ℕ} (lo : 2419 ≤ h) (hi : h ≤ 2519)
                   ·
                     have hne : n = 192 := by omega
                     subst hne
-                    have hal' : 3 ≤ a ∧ 33 ≤ slo := by
+                    have hal' : 3 ≤ a ∧ 34 ≤ slo := by
                       dsimp only [stageAllowedTight] at hal
-                      rw [show soloRule ⟨192, hn⟩ = (3, 33, 0) from rfl] at hal
+                      rw [show soloRule ⟨192, hn⟩ = (3, 34, 0) from rfl] at hal
                       simpa only [beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] using hal
                     have hjd' : 3 ≤ jetDegree G := ha ▸ hal'.1
                     exact RescueSrc.av_solo_192 lo hi Crt word phys hirr hsl hus hjd' (hw_of 3 hjd') (Nat.le_trans hal'.2 hslo)
@@ -2252,9 +2252,9 @@ theorem avoids_stageAllowedTight {h : ℕ} (lo : 2419 ≤ h) (hi : h ≤ 2519)
                   ·
                     have hne : n = 197 := by omega
                     subst hne
-                    have hal' : 5 ≤ a ∧ 19 ≤ slo := by
+                    have hal' : 5 ≤ a ∧ 20 ≤ slo := by
                       dsimp only [stageAllowedTight] at hal
-                      rw [show soloRule ⟨197, hn⟩ = (5, 19, 0) from rfl] at hal
+                      rw [show soloRule ⟨197, hn⟩ = (5, 20, 0) from rfl] at hal
                       simpa only [beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] using hal
                     have hjd' : 5 ≤ jetDegree G := ha ▸ hal'.1
                     exact RescueSrc.av_solo_197 lo hi Crt word phys hirr hsl hus hjd' (hw_of 5 hjd') (Nat.le_trans hal'.2 hslo)
@@ -2316,9 +2316,9 @@ theorem avoids_stageAllowedTight {h : ℕ} (lo : 2419 ≤ h) (hi : h ≤ 2519)
                   ·
                     have hne : n = 203 := by omega
                     subst hne
-                    have hal' : 2 ≤ a ∧ 39 ≤ slo := by
+                    have hal' : 2 ≤ a ∧ 40 ≤ slo := by
                       dsimp only [stageAllowedTight] at hal
-                      rw [show soloRule ⟨203, hn⟩ = (2, 39, 0) from rfl] at hal
+                      rw [show soloRule ⟨203, hn⟩ = (2, 40, 0) from rfl] at hal
                       simpa only [beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] using hal
                     have hjd' : 2 ≤ jetDegree G := ha ▸ hal'.1
                     exact RescueSrc.av_solo_203 lo hi Crt word phys hirr hsl hus hjd' (hw_of 2 hjd') (Nat.le_trans hal'.2 hslo)
@@ -2367,23 +2367,23 @@ theorem avoids_stageAllowedTight {h : ℕ} (lo : 2419 ≤ h) (hi : h ≤ 2519)
 
 theorem piece_of_entryOk {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2419 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2519)
+    (lo : 2416 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2539)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G)
     (prime : Prime G) (slope : G.natDegree = 1)
     (jd2 : 2 ≤ jetDegree G) (jd7 : jetDegree G ≤ 7) (sd1 : 1 ≤ seedDegree G)
-    (wtConst : jetDegree G * 128552 - 1 ≤ RawPhysicalDegree.weight (131071 - M.overhead.toNat) (131071 - M.overhead.toNat - 1) phys.raw)
+    (wtConst : jetDegree G * 128532 - 1 ≤ RawPhysicalDegree.weight (131071 - M.overhead.toNat) (131071 - M.overhead.toNat - 1) phys.raw)
     {amask : ℕ} {useWD useDD allowS2 : Bool} {a slo shi k idx f e v : ℕ}
     (hok : entryOk amask useWD useDD allowS2 a slo shi k idx f e v = true)
     (ha : jetDegree G = a) (hslo : slo ≤ seedDegree G) (hshi : seedDegree G ≤ shi)
     (hH : ∀ j : Fin 5, ((amask >>> j.val) &&& 1) = 1 → ∃ Q ∈ helperSub Crt (word M) j, ¬ G ∣ Q)
     (hWD : useWD = true →
       ∃ Q ∈ evaluated Crt (word M) PairBanks.bankWDeep.shape
-        (Lower6960.HelperSource.cutoffCount PairBanks.bankWDeep.shape 179584 M.overhead.toNat PairBanks.resWDeep - 1), ¬ G ∣ Q)
+        (Lower6960.HelperSource.cutoffCount PairBanks.bankWDeep.shape 179574 M.overhead.toNat PairBanks.resWDeep - 1), ¬ G ∣ Q)
     (hDD : useDD = true →
       ∃ Q ∈ evaluated Crt (word M) PairBanks.bankDDeep.shape
-        (Lower6960.HelperSource.cutoffCount PairBanks.bankDDeep.shape 179584 M.overhead.toNat PairBanks.resDDeep - 1), ¬ G ∣ Q)
+        (Lower6960.HelperSource.cutoffCount PairBanks.bankDDeep.shape 179574 M.overhead.toNat PairBanks.resDDeep - 1), ¬ G ∣ Q)
     (hS2_31 : allowS2 = true → a = 2 → slo = 31 →
       288872 ≤ RawPhysicalDegree.weight (131071 - M.overhead.toNat) (131071 - M.overhead.toNat - 1) phys.raw)
     (hS2_36 : allowS2 = true → a = 2 → slo = 36 →
@@ -2424,7 +2424,7 @@ theorem piece_of_entryOk {u del} {M : Model u del} {Γ : Finset K} (F : Family M
 
 theorem piece_of_lowWeight {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2419 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2519)
+    (lo : 2416 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2539)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G)
@@ -2449,13 +2449,13 @@ theorem heavyMinOf_le_iff {a s : ℕ} (ha2 : 2 ≤ a) (ha7 : a ≤ 7) (hs1 : 1 �
 
 theorem piece_of_choiceRec_direct {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2419 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2519)
+    (lo : 2416 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2539)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G)
     (prime : Prime G) (slope : G.natDegree = 1)
     (jd2 : 2 ≤ jetDegree G) (jd7 : jetDegree G ≤ 7) (sd1 : 1 ≤ seedDegree G)
-    (wtConst : jetDegree G * 128552 - 1 ≤ RawPhysicalDegree.weight (131071 - M.overhead.toNat) (131071 - M.overhead.toNat - 1) phys.raw)
+    (wtConst : jetDegree G * 128532 - 1 ≤ RawPhysicalDegree.weight (131071 - M.overhead.toNat) (131071 - M.overhead.toNat - 1) phys.raw)
     {amask : ℕ} {useWD useDD allowS2 : Bool} {iv : ChoiceRec}
     (hok : choiceRecOk amask useWD useDD allowS2 iv = true)
     (hnlw : iv.isLW = false)
@@ -2463,10 +2463,10 @@ theorem piece_of_choiceRec_direct {u del} {M : Model u del} {Γ : Finset K} (F :
     (hH : ∀ j : Fin 5, ((amask >>> j.val) &&& 1) = 1 → ∃ Q ∈ helperSub Crt (word M) j, ¬ G ∣ Q)
     (hWD : useWD = true →
       ∃ Q ∈ evaluated Crt (word M) PairBanks.bankWDeep.shape
-        (Lower6960.HelperSource.cutoffCount PairBanks.bankWDeep.shape 179584 M.overhead.toNat PairBanks.resWDeep - 1), ¬ G ∣ Q)
+        (Lower6960.HelperSource.cutoffCount PairBanks.bankWDeep.shape 179574 M.overhead.toNat PairBanks.resWDeep - 1), ¬ G ∣ Q)
     (hDD : useDD = true →
       ∃ Q ∈ evaluated Crt (word M) PairBanks.bankDDeep.shape
-        (Lower6960.HelperSource.cutoffCount PairBanks.bankDDeep.shape 179584 M.overhead.toNat PairBanks.resDDeep - 1), ¬ G ∣ Q)
+        (Lower6960.HelperSource.cutoffCount PairBanks.bankDDeep.shape 179574 M.overhead.toNat PairBanks.resDDeep - 1), ¬ G ∣ Q)
     (hS2_31 : allowS2 = true → iv.a = 2 → iv.slo = 31 →
       288872 ≤ RawPhysicalDegree.weight (131071 - M.overhead.toNat) (131071 - M.overhead.toNat - 1) phys.raw)
     (hS2_36 : allowS2 = true → iv.a = 2 → iv.slo = 36 →
@@ -2487,13 +2487,13 @@ theorem piece_of_choiceRec_direct {u del} {M : Model u del} {Γ : Finset K} (F :
 
 private theorem piece_of_ivls_aux {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2419 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2519)
+    (lo : 2416 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2539)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G)
     (prime : Prime G) (slope : G.natDegree = 1)
     (jd2 : 2 ≤ jetDegree G) (jd7 : jetDegree G ≤ 7) (sd1 : 1 ≤ seedDegree G)
-    (wtConst : jetDegree G * 128552 - 1 ≤ RawPhysicalDegree.weight (131071 - M.overhead.toNat) (131071 - M.overhead.toNat - 1) phys.raw)
+    (wtConst : jetDegree G * 128532 - 1 ≤ RawPhysicalDegree.weight (131071 - M.overhead.toNat) (131071 - M.overhead.toNat - 1) phys.raw)
     {amask : ℕ} {useWD useDD : Bool} {ivls : List ChoiceRec}
     (hall : ∀ iv ∈ ivls, choiceRecOk amask useWD useDD (ivls.any (fun lw => lw.isLW && lw.a == iv.a && lw.slo == iv.slo && lw.shi == iv.shi)) iv = true)
     {iv : ChoiceRec} (hmem : iv ∈ ivls) (hnlw : iv.isLW = false)
@@ -2501,10 +2501,10 @@ private theorem piece_of_ivls_aux {u del} {M : Model u del} {Γ : Finset K} (F :
     (hH : ∀ j : Fin 5, ((amask >>> j.val) &&& 1) = 1 → ∃ Q ∈ helperSub Crt (word M) j, ¬ G ∣ Q)
     (hWD : useWD = true →
       ∃ Q ∈ evaluated Crt (word M) PairBanks.bankWDeep.shape
-        (Lower6960.HelperSource.cutoffCount PairBanks.bankWDeep.shape 179584 M.overhead.toNat PairBanks.resWDeep - 1), ¬ G ∣ Q)
+        (Lower6960.HelperSource.cutoffCount PairBanks.bankWDeep.shape 179574 M.overhead.toNat PairBanks.resWDeep - 1), ¬ G ∣ Q)
     (hDD : useDD = true →
       ∃ Q ∈ evaluated Crt (word M) PairBanks.bankDDeep.shape
-        (Lower6960.HelperSource.cutoffCount PairBanks.bankDDeep.shape 179584 M.overhead.toNat PairBanks.resDDeep - 1), ¬ G ∣ Q) :
+        (Lower6960.HelperSource.cutoffCount PairBanks.bankDDeep.shape 179574 M.overhead.toNat PairBanks.resDDeep - 1), ¬ G ∣ Q) :
     ∃ iv' ∈ ivls, iv'.a = jetDegree G ∧ iv'.slo ≤ seedDegree G ∧ seedDegree G ≤ iv'.shi ∧
       (iv'.isLW = false → iv' = iv) ∧
       Nonempty (NormalPiece F Crt terminalShape (zeroSet F G) iv'.f1 iv'.e1 iv'.v1) ∧
@@ -2551,13 +2551,13 @@ private theorem piece_of_ivls_aux {u del} {M : Model u del} {Γ : Finset K} (F :
 
 theorem choiceRec_of_light {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2419 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2519)
+    (lo : 2416 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2539)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G)
     (prime : Prime G) (slope : G.natDegree = 1)
     (jd2 : 2 ≤ jetDegree G) (jd7 : jetDegree G ≤ 7) (sd1 : 1 ≤ seedDegree G)
-    (wtConst : jetDegree G * 128552 - 1 ≤ RawPhysicalDegree.weight (131071 - M.overhead.toNat) (131071 - M.overhead.toNat - 1) phys.raw)
+    (wtConst : jetDegree G * 128532 - 1 ≤ RawPhysicalDegree.weight (131071 - M.overhead.toNat) (131071 - M.overhead.toNat - 1) phys.raw)
     (hNotHvy : ¬ IsHeavy (jetDegree G) (seedDegree G))
     (amask : ℕ) (h1 : 1 ≤ amask) (h30 : amask ≤ 30)
     (hsmax : seedDegree G ≤ smaxMask (31 - amask) (jetDegree G))
@@ -2593,13 +2593,13 @@ theorem choiceRec_of_light {u del} {M : Model u del} {Γ : Finset K} (F : Family
 
 theorem choiceRec_of_heavy {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2419 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2519)
+    (lo : 2416 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2539)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G)
     (prime : Prime G) (slope : G.natDegree = 1)
     (jd2 : 2 ≤ jetDegree G) (jd7 : jetDegree G ≤ 7) (sd1 : 1 ≤ seedDegree G)
-    (wtConst : jetDegree G * 128552 - 1 ≤ RawPhysicalDegree.weight (131071 - M.overhead.toNat) (131071 - M.overhead.toNat - 1) phys.raw)
+    (wtConst : jetDegree G * 128532 - 1 ≤ RawPhysicalDegree.weight (131071 - M.overhead.toNat) (131071 - M.overhead.toNat - 1) phys.raw)
     (hHvy : IsHeavy (jetDegree G) (seedDegree G))
     (amask : ℕ) (h1 : 1 ≤ amask) (h30 : amask ≤ 30)
     (hsmax : seedDegree G ≤ smaxMask (31 - amask) (jetDegree G))

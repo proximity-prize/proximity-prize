@@ -1436,7 +1436,7 @@ native component, the correct multiplicity and a native direction. -/
 theorem low_pair_data {P:Ideal NativeJets} {B:Ideal GeoJets} {g q:NativeJets}
     (hb: (Ideal.span {extendJets g,extendJets q}).IsMinimalPrime B)
     (over:B.comap extendJets = P) (hrel:IsRelPrime g q) (hs:pderiv 3 g ∉ P)
-    (hg:g.totalDegree ≤ 338) (hq:q.totalDegree ≤ 32160) :
+    (hg:g.totalDegree ≤ 342) (hq:q.totalDegree ≤ 32160) :
     ∃ (hp: (Ideal.span {g,q}).IsMinimalPrime P) (n:ℕ) (i:Fin 4),
       pairLength P hp.isPrime g q = (n:ℕ∞) ∧
       cycleLength (Ideal.span {extendJets g,extendJets q}) B hb.isPrime = (n:ℕ∞) ∧
@@ -1469,7 +1469,7 @@ theorem low_split {P:Ideal NativeJets} {B W:Ideal GeoJets} {g q:NativeJets}
     (hb: (Ideal.span {extendJets g,extendJets q}).IsMinimalPrime B)
     (hw:W.IsPrime) (over:B.comap extendJets = P) (over' :W.comap extendJets = P)
     (hne:B ≠ W) (hrel:IsRelPrime g q) (hs:pderiv 3 g ∉ P)
-    (hg:g.totalDegree ≤ 338) (hq:q.totalDegree ≤ 32160) :
+    (hg:g.totalDegree ≤ 342) (hq:q.totalDegree ≤ 32160) :
     ∃ (hp: (Ideal.span {g,q}).IsMinimalPrime P) (n:ℕ) (i:Fin 4),
       pairLength P hp.isPrime g q = (n:ℕ∞) ∧
       cycleLength (Ideal.span {extendJets g,extendJets q}) B hb.isPrime = (n:ℕ∞) ∧
@@ -1498,7 +1498,7 @@ at every regular mark assigned to the contraction. -/
 theorem low_dichotomy {P:Ideal NativeJets} {B:Ideal GeoJets} {g q:NativeJets}
     (hb: (Ideal.span {extendJets g,extendJets q}).IsMinimalPrime B)
     (over:B.comap extendJets = P) (hrel:IsRelPrime g q) (hs:pderiv 3 g ∉ P)
-    (hg:g.totalDegree ≤ 338) (hq:q.totalDegree ≤ 32160) :
+    (hg:g.totalDegree ≤ 342) (hq:q.totalDegree ≤ 32160) :
     ∃ (hp: (Ideal.span {g,q}).IsMinimalPrime P) (n:ℕ) (i:Fin 4),
       pairLength P hp.isPrime g q = (n:ℕ∞) ∧
       cycleLength (Ideal.span {extendJets g,extendJets q}) B hb.isPrime = (n:ℕ∞) ∧
@@ -1576,7 +1576,7 @@ theorem physical_split {P:Ideal NativeJets} [P.IsPrime] {B C:Ideal GeoJets}
     (hc: (intersectionIdeal f Q).IsMinimalPrime C)
     (hB:B.comap Part25.base = P) (hC:C.comap Part25.base = P) (hne:B ≠ C)
     (hirr:Irreducible f) (hnd: ¬ f ∣ Q)
-    (hf:f.totalDegree ≤ 338) (hq:Q.totalDegree ≤ 32160)
+    (hf:f.totalDegree ≤ 342) (hq:Q.totalDegree ≤ 32160)
     (hneΓ:Γ.Nonempty) (hm: ∀ γ ∈ Γ,Part25.Assigned P (extend (s γ)))
     (hreg: ∀ γ ∈ Γ,atJet (separant f) (extend (s γ)) ≠ 0) :
     ∃ (n:ℕ) (i:Fin 4),

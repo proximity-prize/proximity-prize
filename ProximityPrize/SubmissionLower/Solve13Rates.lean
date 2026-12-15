@@ -33,9 +33,9 @@ variable {w:Word} {Γ Δ L:Finset K} {s:Messages} {P:Surface}
 
 theorem regular_payment (hm:Messages6979 w Γ s)
     (r:Ready F Q) (hpair:Proof06.RegularPair (toGen F) (toGen Q) Γ s e)
-    (hb:0 < b) (hc:b ≤ 338) (hj:3 ≤ j)
+    (hb:0 < b) (hc:b ≤ 342) (hj:3 ≤ j)
     (hdeg: (shape4 (toGen F)).b = b) (hidx: (shape4 (toGen F)).j = j)
-    (box:InBox (shape4 (toGen F)) ⟨338,146,45⟩) (he:11 ≤ e)
+    (box:InBox (shape4 (toGen F)) ⟨342,148,45⟩) (he:11 ≤ e)
     (sub:Δ ⊆ Γ) (reg: ∀ a ∈ Δ,toGen F ∈ point s a ∧ pderiv 3 (toGen F) ∉ point s a) :
     ((unpaid w s Δ (components (toGen F) (toGen Q))).card:ℝ) ≤
       directRate b j e * regSize b j:=by
@@ -68,7 +68,7 @@ theorem regular_payment (hm:Messages6979 w Γ s)
     unfold directRate Proof06.mult
     push_cast
     ring
-  · have box' :InBox (shape F) ⟨338,147,45⟩:=by
+  · have box' :InBox (shape F) ⟨342,149,45⟩:=by
       rw [← shape4_toGen]
       exact ⟨box.1,box.2.1.trans (by decide),box.2.2⟩
     have h:=stable_bin (hm.mono (hl.trans sub)) hb (show 3 ≤ j+1 by omega)
@@ -106,10 +106,10 @@ chart on the whole bin. We keep the pair (F, separant F) for the
 coefficient image, even when the chart itself has higher derivative index. -/
 theorem singular_payment (hm:Messages6979 w Γ s) (sub:Δ ⊆ Γ)
     (ir:Irreducible F) (light:TrueWeightLE F 2130706432)
-    (hb:0 < b) (hc:b ≤ 338) (hj:3 ≤ j)
+    (hb:0 < b) (hc:b ≤ 342) (hj:3 ≤ j)
     (hg:Irreducible (toGen F)) (ht:0 < (shape4 (toGen F)).t)
     (deg: (shape4 (toGen F)).b = b) (idx: (shape4 (toGen F)).j = j)
-    (box:InBox (shape4 (toGen F)) ⟨338,146,45⟩)
+    (box:InBox (shape4 (toGen F)) ⟨342,148,45⟩)
     (here: ∀ a ∈ Δ,toGen F ∈ point s a) :
     ((unpaid w s (core s Δ (toGen F)) (components (toGen F) (pderiv 3 (toGen F)))).card:ℝ)
       ≤ singRate b j * singSize b j:=by
@@ -161,7 +161,7 @@ theorem singular_payment (hm:Messages6979 w Γ s) (sub:Δ ⊆ Γ)
   have bounds:InBox (shape H) (shape4 (toGen F)):=by
     rw [shape4_toGen]
     exact derivative_box F n
-  have box' :InBox (shape H) ⟨338,147,45⟩:=
+  have box' :InBox (shape H) ⟨342,149,45⟩:=
     Proof05.box_trans bounds ⟨box.1,box.2.1.trans (by decide),box.2.2⟩
   have h:=stable_bin (hm.mono hsub) hb (show 3 ≤ j+1 by omega)
     up r hp' (trueWeight_iter_separant light n) hh (Or.inl hq) box'

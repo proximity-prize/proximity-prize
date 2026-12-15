@@ -10,7 +10,7 @@ set_option maxHeartbeats 1000000
 /-!
 # Universal Pencil Annihilator and Axis-Degree Closure (`Band78_Pencil`)
 
-Shared across all near-band windows `[2397, 2519]` at `A = 179584`.
+Shared across all near-band windows `[2397, 2539]` at `A = 179574`.
 Given an `FX`-submodule `V : Submodule FX Jet` with unique common prime `G` and any nonzero
 `Q : Jet` avoiding `G`, builds a `Prepared` object on `W := V ⊔ Submodule.span FX {Q}` with
 `out.exception = 1`, `RowCaps` bounded by `maxShape sV sQ`, contact transfer, and

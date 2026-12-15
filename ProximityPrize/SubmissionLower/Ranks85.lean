@@ -15,7 +15,7 @@ open Koala6985.Raw
 open K1_13_4_2_3_1 (weight)
 def Good (a : Shape) (u z : ℕ) (tests : ∀ q : Fin (a.b+1), Type) (disc:∀ q, tests q → ℕ) : Prop :=
   ∀ α : Geom, ∃ w : ∀ q : Fin (a.b+1), tests q → JetCoeff a q.val → Geom,
-    (∀ q i d,w q i d ≠ 0 → Koala6984.Shift.Eligible a (a.b+a.j-u) q.val z (disc q i) d) ∧
+    (∀ q i d,w q i d ≠ 0 → Koala6986.Promote.Entitled a (a.b+a.j-u) q.val z (disc q i) d) ∧
     ∀ G : RawRow, (∀ e ∈ G.support, admissible a e) →
       (∀ (q : Fin (a.b+1)) (s : Slot a q.val) (i : ℕ)
           (_ : i < K1_13_4_2_3_1.weight (exponent a q.val s) - thresh a q.val z)
@@ -28,7 +28,7 @@ def Good (a : Shape) (u z : ℕ) (tests : ∀ q : Fin (a.b+1), Type) (disc:∀ q
       (∀ (q : Fin (a.b+1)) (i : tests q), dot a α q.val (w q i) G = 0) →
       (MvPolynomial.C (localPole α) : RawRow)^(a.b+a.j-u) ∣ canonical (localPole α) G
 def testDebit (a : Shape) (u C z : ℕ) (tests : ∀ q : Fin (a.b+1), Type)
-    [∀ q, Fintype (tests q)] (disc:∀ q, tests q → ℕ) : ℕ := ∑ q, (Fintype.card (Σ x:tests q, Fin (C+1+(a.b-q.val)-disc q x)) + Fintype.card (Free a q.val z) * (C+1) + Fintype.card (Koala6984.Shift.Stored a (a.b+a.j-u) q.val C))
+    [∀ q, Fintype (tests q)] (disc:∀ q, tests q → ℕ) : ℕ := ∑ q, (Fintype.card (Σ x:tests q, Fin (C+1+(a.b-q.val)-disc q x)) + Fintype.card (Free a q.val z) * (C+1) + (Fintype.card (Koala6984.Shift.Stored a (a.b+a.j-u) q.val C) + Fintype.card (Koala6986.Promote.More a (a.b+a.j-u) q.val z)))
 private theorem coeff_test_zero_iff27 {a : Shape} {q C : ℕ} {α : Geom}
     {F : PhysicalRow} {G : RawRow} {D : (Polynomial Geom)} (hD : D ≠ 0)
     (w : JetCoeff a q → Geom) (p : PhysicalRow →ₗ[Geom] (JetCoeff a q → (Polynomial Geom)))
@@ -66,16 +66,19 @@ private theorem residual_test {a : Shape} {α : Geom} {N D : Polynomial Geom} {T
     (hf : ∀ q : Fin (a.b+1), ∀ x : Koala6984.Shift.Stored a T q.val C,
       Koala6984.Shift.test a α N D T ht q C x F = 0)
     (q : Fin (a.b+1))
-    (hfree : ∀ x:JetCoeff a q.val, x.1.val < weight (exponent a q.val x.2) - z →
+    (hfree : ∀ q:Fin (a.b+1), ∀ x:JetCoeff a q.val, x.1.val < weight (exponent a q.val x.2) - z →
       localCoeff a α q.val x (centered (algebraMap (Polynomial Geom) GenericSeed N /
         algebraMap (Polynomial Geom) GenericSeed D) F) = 0)
     (w : JetCoeff a q.val → Geom)
-    (he : ∀ x,w x ≠ 0 → Koala6984.Shift.Eligible a T q.val z l x)
+    (he : ∀ x,w x ≠ 0 → Koala6986.Promote.Entitled a T q.val z l x)
     (p : PhysicalRow →ₗ[Geom] (JetCoeff a q.val → Polynomial Geom))
     (hp : ∀ x, algebraMap (Polynomial Geom) GenericSeed (p F x) =
         (algebraMap (Polynomial Geom) GenericSeed D)^(a.b-q.val) *
           localCoeff a α q.val x (centered (algebraMap (Polynomial Geom) GenericSeed N /
             algebraMap (Polynomial Geom) GenericSeed D) F))
+    {e:ℕ → Polynomial Geom →ₗ[Geom] Geom} (heq:Koala6986.Promote.Rule D (C+a.b) e)
+    (hxt:∀ q:Fin (a.b+1), ∀ y:Koala6986.Promote.More a T q.val z,
+      e (Koala6986.Promote.initial a T q.val y.1 + y.2.val) (N^q.val * K1_13_4_2_3_2.cleared a α N D q F y.1) = 0)
     (hzero : ∀ k : Fin (C+1+(a.b-q.val)-l), (clearedTest w p F).coeff k.val = 0) :
     clearedTest w p F = 0 := by
   by_cases hw : ∀ x,w x = 0
@@ -90,13 +93,14 @@ private theorem residual_test {a : Shape} {α : Geom} {N D : Polynomial Geom} {T
     by_cases hw : w x = 0
     · simp only [hw,zero_smul,mul_zero]
       exact Koala6984.Fractional.Bundle.zero ..
-    have hv := Koala6984.Shift.residual ht hN hnz hD hN1 hD1 hF hs hf q x (hfree x) (he x hw)
     have hd : K1_13_4_2_3_2.seedMap D ≠ 0 :=
       (map_ne_zero_iff _ (IsFractionRing.injective (Polynomial Geom) GenericSeed)).2
       (by intro h; simp [h] at hD)
     have hp' : p F x = K1_13_4_2_3_2.cleared a α N D q F x:=
       IsFractionRing.injective (Polynomial Geom) GenericSeed
         ((hp x).trans (K1_13_4_2_3_2.map_cleared hd hF q x).symm)
+    have hv := Koala6986.Promote.residual ht hN hnz hD hN1 hD1 hF hs hf hfree heq
+      (fun q x k => hxt q ⟨x,k⟩) q x (he x hw)
     rw [hp',Polynomial.smul_eq_C_mul,mul_left_comm]
     exact hv.scalar _ (Polynomial.natDegree_C _)
   exact hb.finish (t:=C+1+(a.b-q.val)-l) hN hnz hD (by omega) (fun k hk => hzero ⟨k,hk⟩)
@@ -113,12 +117,17 @@ private theorem simple_bound {Γ s} (P : PoleData Γ s) (L : ResidueChart P) (a 
   obtain ⟨w,hdisc,hw⟩ := test α
   obtain ⟨p,hp⟩ := clear α N D hD hn hd
   let W := poleCondition P L (shorter a u) (localPole α)
-  let E := ∀ q : Fin (a.b+1), (((Σ x:tests q, Fin (C+1+(a.b-q.val)-disc q x)) ⊕ (Free a q.val z × Fin (C+1))) ⊕ Koala6984.Shift.Stored a (a.b+a.j-u) q.val C) → Geom
+  obtain ⟨eqs,heqs⟩ := Koala6986.Lift.equations D hD hd (C+a.b)
+  let E := ∀ q : Fin (a.b+1), (((Σ x:tests q, Fin (C+1+(a.b-q.val)-disc q x)) ⊕ (Free a q.val z × Fin (C+1))) ⊕ (Koala6984.Shift.Stored a (a.b+a.j-u) q.val C ⊕ Koala6986.Promote.More a (a.b+a.j-u) q.val z)) → Geom
   let f : V →ₗ[Geom] E := LinearMap.pi fun q => LinearMap.pi fun ix =>
     match ix with
     | .inl (.inl y) => (Polynomial.lcoeff Geom y.2.val).comp ((clearedTest (w q y.1) (p q)).comp V.subtype)
     | .inl (.inr y) => (rawTest a α q.val z C y.1 y.2).comp V.subtype
-    | .inr y => (Koala6984.Shift.test a α N D (a.b+a.j-u) (Nat.sub_le ..) q C y).comp V.subtype
+    | .inr (.inr y) =>
+      (eqs (Koala6986.Promote.initial a (a.b+a.j-u) q.val y.1 + y.2.val)).comp
+        ((LinearMap.mulLeft Geom (N^q.val)).comp
+          ((LinearMap.proj y.1).comp ((p q).comp V.subtype)))
+    | .inr (.inl y) => (Koala6984.Shift.test a α N D (a.b+a.j-u) (Nat.sub_le ..) q C y).comp V.subtype
   have hker : LinearMap.ker f ≤ W.comap V.subtype := by
     intro F hf
     obtain ⟨hc, hrow⟩ := hp F.val F.property
@@ -133,14 +142,22 @@ private theorem simple_bound {Γ s} (P : PoleData Γ s) (L : ResidueChart P) (a 
     · obtain ⟨hb,hs⟩ := box F.val F.property
       apply Koala6984.Shift.transport (Nat.sub_le ..) hx hnz h0 hn hd hb hs
       intro q x
-      exact congrFun (congrFun (LinearMap.mem_ker.mp hf) q) (.inr x)
+      exact congrFun (congrFun (LinearMap.mem_ker.mp hf) q) (.inr (.inl x))
     intro q ix
     apply (coeff_test_zero_iff27 hD (w q ix) (p q) (hrow q)).mp
     have hr' := residual_test (T:=a.b+a.j-u) (C:=C) (α:=α)
       (Nat.sub_le ..) hx hnz h0 hn hd hb hs'
-      (fun i y => congrFun (congrFun (LinearMap.mem_ker.mp hf) i) (.inr y))
-      q (fun x he => hr q x.2 x.1.val he x.1.isLt) (w q ix) (hdisc q ix) (p q)
-      (fun c => (hrow q c).2)
+      (fun i y => congrFun (congrFun (LinearMap.mem_ker.mp hf) i) (.inr (.inl y)))
+      q (fun q x he => hr q x.2 x.1.val he x.1.isLt) (w q ix) (hdisc q ix) (p q)
+      (fun c => (hrow q c).2) heqs
+      (fun j y => by
+        have hp' : p j F.val y.1 = K1_13_4_2_3_2.cleared a α N D j F.val y.1:=
+          IsFractionRing.injective (Polynomial Geom) GenericSeed
+            ((hrow j y.1).2.trans (K1_13_4_2_3_2.map_cleared
+              ((map_ne_zero_iff _ (IsFractionRing.injective (Polynomial Geom) GenericSeed)).2 hD)
+              hb j y.1).symm)
+        rw [←hp']
+        exact congrFun (congrFun (LinearMap.mem_ker.mp hf) j) (.inr (.inr y)))
       (fun k => congrFun (congrFun (LinearMap.mem_ker.mp hf) q) (.inl (.inl ⟨ix,k⟩)))
     intro k
     rw [hr',Polynomial.coeff_zero]

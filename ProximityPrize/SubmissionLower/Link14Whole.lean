@@ -67,9 +67,9 @@ theorem native_lower {b j d:ℕ} {hb:2 ≤ b} {hj:3 ≤ j} {B:ℝ}
 theorem degree_mark (hm:Messages6979 w Δ s) (ha:a ∈ Δ) :
     (extend (s a)).natDegree < 133500:=by
   rw [extend,Polynomial.natDegree_map]
-  have hd: (s a).natDegree < 133490:=Nat.lt_succ_of_le (hm.degree a ha)
+  have hd: (s a).natDegree < 133487:=Nat.lt_succ_of_le (hm.degree a ha)
   -- The cleared expansion in Link14Read still covers all degrees below 133500.
-  exact lt_trans hd (by decide: (133490:ℕ) < 133500)
+  exact lt_trans hd (by decide: (133487:ℕ) < 133500)
 
 theorem value_poly {z:CoeffVec} {x y:K}
     (h:MvPolynomial.eval z (valueCut x y) = 0): (poly z).eval (embed x) = embed y:=by
@@ -188,7 +188,7 @@ theorem site_pay (hm:Messages6979 w Δ s) (geo:Geometry F u hb hj)
   exact pay.trans (mul_le_mul_of_nonneg_left (le_mul_of_one_le_left ub.delta_nonneg hw) pos)
 
 theorem whole_graph (hm:Messages6979 w Δ s) (geo:Geometry F u hb hj)
-    (inc: ∀ a ∈ Δ,Through s F u a) (light:TrueWeightLE F 29300067)
+    (inc: ∀ a ∈ Δ,Through s F u a) (light:TrueWeightLE F 29770787)
     (hx:Solve14.testRow F 0 ∈ graph F) :
     (Δ.card:ℝ) ≤ Crit01.earlyRegularCost (deg (rowMap F)) (idx (rowMap F)):=by
   have z:=geo.graphUpper.delta_nonneg.trans geo.graphUpper.delta_le
@@ -218,7 +218,7 @@ theorem whole_graph (hm:Messages6979 w Δ s) (geo:Geometry F u hb hj)
   linarith only [z,r]
 
 theorem regular (hm:Messages6979 w Δ s) (geo:Geometry F u hb hj)
-    (inc: ∀ a ∈ Δ,Through s F u a) (light:TrueWeightLE F 29300067) :
+    (inc: ∀ a ∈ Δ,Through s F u a) (light:TrueWeightLE F 29770787) :
     (Δ.card:ℝ) ≤ Crit01.earlyRegularCost (deg (rowMap F)) (idx (rowMap F)):=by
   by_cases hx:Solve14.testRow F 0 ∈ graph F
   · exact whole_graph hm geo inc light hx

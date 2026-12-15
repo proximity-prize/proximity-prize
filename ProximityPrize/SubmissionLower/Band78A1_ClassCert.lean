@@ -253,11 +253,11 @@ end Grid
 
 /-! ## Part 2: the near-band constants as naturals -/
 
-def P4 : ℕ := 4 * 262144 * 133590 * 45994
-def P2 : ℕ := 2 * 262144 * 133590 * 45994
-def Qn : ℕ := 128554 * 179584
-def Dn : ℕ := 179584 * 45994
-def K0n : ℕ := 1560053
+def P4 : ℕ := 4 * 262144 * 133610 * 45964
+def P2 : ℕ := 2 * 262144 * 133610 * 45964
+def Qn : ℕ := 128534 * 179574
+def Dn : ℕ := 179574 * 45964
+def K0n : ℕ := 1560373
 
 /-- `4λ = P4/Dn`, `μ = Qn/Dn` on the near band. -/
 def lamQ : ℚ := (P4 : ℚ) / (4 * Dn)

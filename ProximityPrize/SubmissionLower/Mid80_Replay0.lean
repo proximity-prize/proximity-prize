@@ -31,7 +31,7 @@ def certList_4 : List (Nat × Nat × I2Cert) := [(0,0,(L 35)),(1,0,(L 3)),(1,1,(
 theorem part_4_ok : checkPartCerts [20, 8] certList_4 = true := by rw [checkPartCertsF_eq]; decide +kernel
 def certList_5 : List (Nat × Nat × I2Cert) := [(0,0,(L 66)),(1,0,(L 1)),(1,1,(L 1)),(2,0,(L 2)),(2,2,(L 35)),(3,0,(E [99,131])),(3,1,(E [3,35])),(3,2,(L 35)),(3,3,(E [99,131]))]
 theorem part_5_ok : checkPartCerts [4, 24] certList_5 = true := by rw [checkPartCertsF_eq]; decide +kernel
-def certList_6 : List (Nat × Nat × I2Cert) := [(0,0,(L 67)),(1,0,(L 35)),(1,1,(L 3)),(2,0,(L 3)),(2,2,(E [7,35])),(3,0,(L 3)),(3,1,(L 3)),(3,2,(L 3)),(3,3,(L 35)),(4,0,(L 37)),(4,4,(E [7,7])),(5,0,(L 37)),(5,1,(L 5)),(5,4,(L 5)),(5,5,(L 37)),(6,0,(L 6)),(6,2,(E [7,38])),(6,4,(E [7,7])),(6,6,(E [7,7,39])),(7,0,(E [103,103,103])),(7,1,(E [39,39,39])),(7,2,(E [7,7,39])),(7,3,(S 2 2690591 (E [39,39,39]) (S 1 264706145 (E [39,39,39]) (E [7,39,7,7,7,39])))),(7,4,(E [7,7,39])),(7,5,(E [39,39,39])),(7,6,(E [7,7,39])),(7,7,(S 2 17591767073024 (E [135,135,135]) (E [135,103,135,103,103,135])))]
+def certList_6 : List (Nat × Nat × I2Cert) := [(0,0,(L 67)),(1,0,(L 35)),(1,1,(L 3)),(2,0,(L 3)),(2,2,(E [7,35])),(3,0,(L 3)),(3,1,(L 3)),(3,2,(L 3)),(3,3,(L 35)),(4,0,(L 37)),(4,4,(E [7,7])),(5,0,(L 37)),(5,1,(L 5)),(5,4,(L 5)),(5,5,(L 37)),(6,0,(L 6)),(6,2,(S 0 7 (E [39,38]) (E [39,39,39]))),(6,4,(E [7,7])),(6,6,(E [7,7,39])),(7,0,(E [103,103,103])),(7,1,(E [39,39,39])),(7,2,(E [7,7,39])),(7,3,(S 2 2690591 (E [39,39,39]) (S 1 264706145 (E [39,39,39]) (E [7,39,7,7,7,39])))),(7,4,(E [7,7,39])),(7,5,(E [39,39,39])),(7,6,(E [7,7,39])),(7,7,(S 2 17591767073024 (E [135,135,135]) (E [135,103,135,103,103,135])))]
 theorem part_6_ok : checkPartCerts [4, 8, 16] certList_6 = true := by rw [checkPartCertsF_eq]; decide +kernel
 def certList_7 : List (Nat × Nat × I2Cert) := [(0,0,(L 33)),(1,0,(L 1)),(1,1,(L 3)),(2,0,(L 3)),(2,2,(L 3)),(3,0,(L 35)),(3,1,(L 3)),(3,2,(L 3)),(3,3,(L 35))]
 theorem part_7_ok : checkPartCerts [2, 16] certList_7 = true := by rw [checkPartCertsF_eq]; decide +kernel
@@ -43,7 +43,7 @@ def certList_10 : List (Nat × Nat × I2Cert) := [(0,0,(L 35)),(1,0,(L 3)),(1,1,
 theorem part_10_ok : checkPartCerts [18, 8] certList_10 = true := by rw [checkPartCertsF_eq]; decide +kernel
 def certList_11 : List (Nat × Nat × I2Cert) := [(0,0,(L 33)),(1,0,(L 1)),(1,1,(L 1)),(2,0,(L 35)),(2,2,(L 2)),(3,0,(L 99)),(3,1,(L 35)),(3,2,(L 3)),(3,3,(E [35,99]))]
 theorem part_11_ok : checkPartCerts [2, 24] certList_11 = true := by rw [checkPartCertsF_eq]; decide +kernel
-def certList_12 : List (Nat × Nat × I2Cert) := [(0,0,(S 1 341 (L 37) (S 2 341 (L 35) (E [39,35])))),(1,0,(L 1)),(1,1,(E [7,35])),(2,0,(L 35)),(2,2,(E [7,3])),(3,0,(L 35)),(3,1,(L 3)),(3,2,(E [7,3])),(3,3,(E [71,71,35])),(4,0,(S 2 2690591 (L 37) (E [7,7]))),(4,4,(E [7,7])),(5,0,(E [7,37])),(5,1,(E [7,37])),(5,4,(E [39,7])),(5,5,(E [39,39,39])),(6,0,(E [7,39])),(6,2,(S 0 682 (E [6,6,6]) (E [6,6]))),(6,4,(E [39,7])),(6,6,(E [7,7,7])),(7,0,(E [71,71,71])),(7,1,(E [7,7,7])),(7,2,(E [7,7,7])),(7,3,(E [39,39,39])),(7,4,(E [7,7,39])),(7,5,(E [39,39,39])),(7,6,(E [7,7,7])),(7,7,(S 2 17591767073024 (E [167,167,167]) (E [103,103,103,103,103,135])))]
+def certList_12 : List (Nat × Nat × I2Cert) := [(0,0,(S 1 341 (L 37) (S 2 341 (L 35) (E [39,35])))),(1,0,(L 1)),(1,1,(E [7,35])),(2,0,(L 35)),(2,2,(S 0 63 (E [7,3]) (S 0 3 (E [7,3]) (E [7,2])))),(3,0,(L 35)),(3,1,(L 3)),(3,2,(E [7,3])),(3,3,(E [71,71,35])),(4,0,(S 2 2690591 (L 37) (E [7,7]))),(4,4,(E [7,7])),(5,0,(E [7,37])),(5,1,(E [7,37])),(5,4,(E [39,7])),(5,5,(E [39,39,39])),(6,0,(E [7,39])),(6,2,(S 0 682 (E [6,6,6]) (E [6,6]))),(6,4,(E [39,7])),(6,6,(E [7,7,7])),(7,0,(E [71,71,71])),(7,1,(E [7,7,7])),(7,2,(E [7,7,7])),(7,3,(E [39,39,39])),(7,4,(E [7,7,39])),(7,5,(E [39,39,39])),(7,6,(E [7,7,7])),(7,7,(S 2 17591767073024 (E [167,167,167]) (E [103,103,103,103,103,135])))]
 theorem part_12_ok : checkPartCerts [2, 8, 16] certList_12 = true := by rw [checkPartCertsF_eq]; decide +kernel
 def certList_13 : List (Nat × Nat × I2Cert) := [(0,0,(L 35)),(1,0,(L 3)),(1,1,(L 3)),(2,0,(L 3)),(2,2,(L 3)),(3,0,(L 35)),(3,1,(L 3)),(3,2,(L 3)),(3,3,(L 35))]
 theorem part_13_ok : checkPartCerts [6, 16] certList_13 = true := by rw [checkPartCertsF_eq]; decide +kernel
@@ -83,7 +83,7 @@ def certList_30 : List (Nat × Nat × I2Cert) := [(0,0,(L 71)),(1,0,(L 7)),(1,1,
 theorem part_30_ok : checkPartCerts [2, 12, 16] certList_30 = true := by rw [checkPartCertsF_eq]; decide +kernel
 def certList_31 : List (Nat × Nat × I2Cert) := [(0,0,(L 71)),(1,0,(L 39)),(1,1,(L 39)),(2,0,(L 39)),(2,2,(L 7)),(3,0,(L 39)),(3,1,(L 7)),(3,2,(L 7)),(3,3,(L 39)),(4,0,(L 39)),(4,4,(L 7)),(5,0,(L 39)),(5,1,(L 7)),(5,4,(L 7)),(5,5,(L 39)),(6,0,(L 39)),(6,2,(L 7)),(6,4,(L 7)),(6,6,(L 7)),(7,0,(L 71)),(7,1,(L 39)),(7,2,(L 39)),(7,3,(L 39)),(7,4,(L 39)),(7,5,(L 39)),(7,6,(L 39)),(7,7,(L 103))]
 theorem part_31_ok : checkPartCerts [2, 4, 8] certList_31 = true := by rw [checkPartCertsF_eq]; decide +kernel
-def certList_32 : List (Nat × Nat × I2Cert) := [(0,0,(L 38)),(1,0,(L 5)),(1,1,(L 5)),(2,0,(L 6)),(2,2,(L 38)),(3,0,(L 35)),(3,1,(L 3)),(3,2,(L 3)),(3,3,(L 35)),(4,0,(L 6)),(4,4,(L 6)),(5,0,(L 37)),(5,1,(L 5)),(5,4,(L 5)),(5,5,(L 5)),(6,0,(L 6)),(6,2,(L 6)),(6,4,(L 6)),(6,6,(L 38)),(7,0,(E [71,71,71])),(7,1,(E [7,7,7])),(7,2,(E [39,7,7])),(7,3,(E [7,7,7])),(7,4,(E [7,7,7])),(7,5,(E [7,7,7])),(7,6,(S 0 168143 (E [39,7,7]) (S 2 264706145 (E [39,7,7]) (E [7,7,7,7,7,7])))),(7,7,(E [327,199,199]))]
+def certList_32 : List (Nat × Nat × I2Cert) := [(0,0,(L 38)),(1,0,(L 5)),(1,1,(L 5)),(2,0,(L 6)),(2,2,(L 38)),(3,0,(L 35)),(3,1,(L 3)),(3,2,(L 3)),(3,3,(L 35)),(4,0,(L 6)),(4,4,(L 6)),(5,0,(L 37)),(5,1,(L 5)),(5,4,(L 5)),(5,5,(E [7,7,7])),(6,0,(L 6)),(6,2,(L 6)),(6,4,(L 6)),(6,6,(L 38)),(7,0,(E [71,71,71])),(7,1,(E [7,7,7])),(7,2,(E [39,7,7])),(7,3,(E [7,7,7])),(7,4,(E [7,7,7])),(7,5,(E [7,7,7])),(7,6,(S 0 168143 (E [39,7,7]) (S 2 264706145 (E [39,7,7]) (E [7,7,7,7,7,7])))),(7,7,(E [327,199,199]))]
 theorem part_32_ok : checkPartCerts [18, 4, 8] certList_32 = true := by rw [checkPartCertsF_eq]; decide +kernel
 def certList_33 : List (Nat × Nat × I2Cert) := [(0,0,(L 71)),(1,0,(L 7)),(1,1,(L 7)),(2,0,(L 39)),(2,2,(L 39)),(3,0,(L 71)),(3,1,(L 7)),(3,2,(L 7)),(3,3,(L 71)),(4,0,(L 39)),(4,4,(L 39)),(5,0,(L 39)),(5,1,(L 7)),(5,4,(L 7)),(5,5,(L 39)),(6,0,(L 39)),(6,2,(L 7)),(6,4,(L 7)),(6,6,(L 39)),(7,0,(L 135)),(7,1,(L 71)),(7,2,(L 39)),(7,3,(L 39)),(7,4,(L 39)),(7,5,(L 39)),(7,6,(L 71)),(7,7,(L 359))]
 theorem part_33_ok : checkPartCerts [2, 20, 8] certList_33 = true := by rw [checkPartCertsF_eq]; decide +kernel
@@ -181,7 +181,7 @@ private def c_35_11_11 : I2Cert := (L 75)
 private theorem ok_35_11_11 : checkEntry [2, 4, 8, 16] 11 11 c_35_11_11 = true := by rw [checkEntryF_eq]; decide +kernel
 private def c_35_12_0 : I2Cert := (L 45)
 private theorem ok_35_12_0 : checkEntry [2, 4, 8, 16] 12 0 c_35_12_0 = true := by rw [checkEntryF_eq]; decide +kernel
-private def c_35_12_4 : I2Cert := (E [15,45])
+private def c_35_12_4 : I2Cert := (S 1 7 (E [46,44]) (E [46,46,46]))
 private theorem ok_35_12_4 : checkEntry [2, 4, 8, 16] 12 4 c_35_12_4 = true := by rw [checkEntryF_eq]; decide +kernel
 private def c_35_12_8 : I2Cert := (E [47,47])
 private theorem ok_35_12_8 : checkEntry [2, 4, 8, 16] 12 8 c_35_12_8 = true := by rw [checkEntryF_eq]; decide +kernel
@@ -191,9 +191,9 @@ private def c_35_13_0 : I2Cert := (L 77)
 private theorem ok_35_13_0 : checkEntry [2, 4, 8, 16] 13 0 c_35_13_0 = true := by rw [checkEntryF_eq]; decide +kernel
 private def c_35_13_1 : I2Cert := (L 13)
 private theorem ok_35_13_1 : checkEntry [2, 4, 8, 16] 13 1 c_35_13_1 = true := by rw [checkEntryF_eq]; decide +kernel
-private def c_35_13_4 : I2Cert := (E [47,47,45])
+private def c_35_13_4 : I2Cert := (S 1 7 (E [46,46,44]) (E [46,46,46,46]))
 private theorem ok_35_13_4 : checkEntry [2, 4, 8, 16] 13 4 c_35_13_4 = true := by rw [checkEntryF_eq]; decide +kernel
-private def c_35_13_5 : I2Cert := (E [47,47,45])
+private def c_35_13_5 : I2Cert := (S 1 7 (E [46,46,44]) (E [46,46,46,46]))
 private theorem ok_35_13_5 : checkEntry [2, 4, 8, 16] 13 5 c_35_13_5 = true := by rw [checkEntryF_eq]; decide +kernel
 private def c_35_13_8 : I2Cert := (E [47,47,47])
 private theorem ok_35_13_8 : checkEntry [2, 4, 8, 16] 13 8 c_35_13_8 = true := by rw [checkEntryF_eq]; decide +kernel
@@ -524,11 +524,11 @@ private def c_64_11_11 : I2Cert := (S 3 17591767073024 (E [43,43,43,43]) (E [47,
 private theorem ok_64_11_11 : checkEntry [1, 4, 8, 16] 11 11 c_64_11_11 = true := by rw [checkEntryF_eq]; decide +kernel
 private def c_64_12_0 : I2Cert := (E [46,44])
 private theorem ok_64_12_0 : checkEntry [1, 4, 8, 16] 12 0 c_64_12_0 = true := by rw [checkEntryF_eq]; decide +kernel
-private def c_64_12_4 : I2Cert := (S 3 2690591 (S 2 264706145 (S 3 1063 (S 2 14666 (S 0 7 (E [46,46]) (E [46,47,45])) (S 0 341 (E [15,44]) (E [14,15,45]))) (S 2 14666 (S 0 7 (E [46,44]) (E [46,47,45])) (S 0 341 (L 44) (E [14,15,45])))) (S 3 1063 (S 0 341 (E [15,15,14,46]) (E [14,14,15,15,15,45])) (S 0 7 (E [47,46,44,46]) (E [47,46,47,47,47,45])))) (E [46,47,46]))
+private def c_64_12_4 : I2Cert := (S 3 2690591 (S 2 264706145 (S 3 1063 (S 2 14666 (S 0 7 (E [46,46]) (E [46,47,45])) (S 0 341 (E [15,44]) (E [14,15,45]))) (S 2 14666 (S 0 7 (E [46,44]) (E [46,47,45])) (S 0 341 (E [46,44]) (E [14,15,45])))) (S 3 1063 (S 0 341 (E [15,15,14,46]) (E [14,14,15,15,15,45])) (S 0 7 (E [47,46,44,46]) (E [47,46,47,47,47,45])))) (E [46,47,46]))
 private theorem ok_64_12_4 : checkEntry [1, 4, 8, 16] 12 4 c_64_12_4 = true := by rw [checkEntryF_eq]; decide +kernel
 private def c_64_12_8 : I2Cert := (E [46,47])
 private theorem ok_64_12_8 : checkEntry [1, 4, 8, 16] 12 8 c_64_12_8 = true := by rw [checkEntryF_eq]; decide +kernel
-private def c_64_12_12 : I2Cert := (S 1 255 (S 0 15 (E [46,46,46]) (E [45,45,46])) (E [44,46,46]))
+private def c_64_12_12 : I2Cert := (S 1 255 (S 1 15 (E [46,45,45]) (S 0 63 (E [46,46,45]) (E [46,45,47,45]))) (E [44,46,46]))
 private theorem ok_64_12_12 : checkEntry [1, 4, 8, 16] 12 12 c_64_12_12 = true := by rw [checkEntryF_eq]; decide +kernel
 private def c_64_13_0 : I2Cert := (E [13,13,45])
 private theorem ok_64_13_0 : checkEntry [1, 4, 8, 16] 13 0 c_64_13_0 = true := by rw [checkEntryF_eq]; decide +kernel
@@ -782,7 +782,7 @@ private def c_72_3_1 : I2Cert := (S 0 8793950782968 (L 3) (S 0 4078092 (L 3) (S 
 private theorem ok_72_3_1 : checkEntry [15, 16] 3 1 c_72_3_1 = true := by rw [checkEntryF_eq]; decide +kernel
 private def c_72_3_2 : I2Cert := (L 2)
 private theorem ok_72_3_2 : checkEntry [15, 16] 3 2 c_72_3_2 = true := by rw [checkEntryF_eq]; decide +kernel
-private def c_72_3_3 : I2Cert := (S 0 8793950782968 (L 3) (S 0 4078092 (L 3) (S 1 17591767073024 (S 0 1187 (L 3) (S 1 4190224 (S 0 56 (L 3) (L 2)) (S 0 56 (L 3) (S 0 1 (L 2) (S 1 1812 (S 1 17 (S 1 2 (L 2) (L 2)) (S 1 1 (S 0 1 (L 2) (L 3)) (L 2))) (S 1 49 (S 1 4 (L 2) (S 1 1 (L 2) (L 2))) (S 1 4 (S 0 1 (L 2) (L 3)) (S 1 2 (S 0 1 (L 2) (L 3)) (L 2))))))))) (S 0 1187 (L 3) (S 0 56 (L 3) (S 1 1622983 (S 0 1 (L 2) (S 1 1585 (S 1 3 (S 0 1 (L 2) (L 3)) (S 1 4 (S 0 1 (L 2) (L 3)) (S 1 2 (S 0 1 (L 2) (L 3)) (L 2)))) (S 1 49 (S 1 1 (L 2) (S 1 1 (S 0 1 (L 2) (L 3)) (S 0 1 (L 2) (L 3)))) (S 1 2 (S 0 1 (L 2) (L 3)) (S 1 1 (L 2) (S 0 1 (L 2) (L 3))))))) (S 0 1 (L 2) (S 1 1609 (S 1 12 (S 1 2 (S 0 1 (L 2) (L 3)) (S 0 1 (L 2) (L 3))) (S 1 4 (S 0 1 (L 2) (L 3)) (S 1 1 (L 2) (S 0 1 (L 2) (L 3))))) (S 1 21 (S 1 4 (S 0 1 (L 2) (L 3)) (S 1 2 (S 0 1 (L 2) (L 3)) (S 0 1 (L 2) (L 3)))) (S 1 1 (S 0 1 (L 2) (L 3)) (S 1 2 (S 0 1 (L 2) (L 3)) (S 0 1 (L 2) (L 3)))))))))))))
+private def c_72_3_3 : I2Cert := (S 0 8793950782968 (L 3) (S 0 4078092 (L 3) (S 1 17591767073024 (S 0 1187 (L 3) (S 1 4190224 (S 0 56 (L 3) (S 0 3 (L 2) (L 3))) (S 0 56 (L 3) (S 0 1 (L 2) (S 1 1812 (S 1 17 (S 1 2 (L 2) (L 2)) (S 1 1 (S 0 1 (L 2) (L 3)) (S 0 1 (L 2) (L 3)))) (S 1 49 (S 1 4 (L 2) (S 1 1 (L 2) (L 2))) (S 1 4 (S 0 1 (L 2) (L 3)) (S 1 2 (S 0 1 (L 2) (L 3)) (L 2))))))))) (S 0 1187 (L 3) (S 0 56 (L 3) (S 1 1622983 (S 0 1 (L 2) (S 1 1585 (S 1 3 (S 0 1 (L 2) (L 3)) (S 1 4 (S 0 1 (L 2) (L 3)) (S 1 2 (S 0 1 (L 2) (L 3)) (S 0 1 (L 2) (L 3))))) (S 1 49 (S 1 1 (L 2) (S 1 1 (S 0 1 (L 2) (L 3)) (S 0 1 (L 2) (L 3)))) (S 1 2 (S 0 1 (L 2) (L 3)) (S 1 1 (L 2) (S 0 1 (L 2) (L 3))))))) (S 0 1 (L 2) (S 1 1609 (S 1 12 (S 1 2 (S 0 1 (L 2) (L 3)) (S 0 1 (L 2) (L 3))) (S 1 4 (S 0 1 (L 2) (L 3)) (S 1 1 (S 0 1 (L 2) (L 3)) (S 0 1 (L 2) (L 3))))) (S 1 21 (S 1 4 (S 0 1 (L 2) (L 3)) (S 1 2 (S 0 1 (L 2) (L 3)) (S 0 1 (L 2) (L 3)))) (S 1 1 (S 0 1 (L 2) (L 3)) (S 1 2 (S 0 1 (L 2) (L 3)) (S 0 1 (L 2) (L 3)))))))))))))
 private theorem ok_72_3_3 : checkEntry [15, 16] 3 3 c_72_3_3 = true := by rw [checkEntryF_eq]; decide +kernel
 def certList_72 : List (Nat × Nat × I2Cert) := [(0,0,c_72_0_0),(1,0,c_72_1_0),(1,1,c_72_1_1),(2,0,c_72_2_0),(2,2,c_72_2_2),(3,0,c_72_3_0),(3,1,c_72_3_1),(3,2,c_72_3_2),(3,3,c_72_3_3)]
 theorem part_72_ok : checkPartCerts [15, 16] certList_72 = true := checkPartCerts_of_all [15, 16] certList_72 (by decide +kernel) (A ok_72_0_0 (A ok_72_1_0 (A ok_72_1_1 (A ok_72_2_0 (A ok_72_2_2 (A ok_72_3_0 (A ok_72_3_1 (A ok_72_3_2 (A ok_72_3_3 rfl)))))))))
