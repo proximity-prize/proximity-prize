@@ -72,11 +72,11 @@ theorem cofactor_moments : affineMoments 1048575 2413 21469 23883 = ![51817845, 
   decide +kernel
 
 def priceWitness (q : ℕ) : CapWitness :=
-  ⟨true, 687, 21062116967, 100, 173, 430474, 7010981344, 21062242507 * q, 0, 0⟩
+  ⟨true, 699, 21067988992, 100, 170, 430396, 7134875085, 21068114567 * q, 0, 0⟩
 
 theorem priced (q : ℕ) (hq : q = 1 ∨ q = 2) :
-    Binary6407NativeCaps.allowance 7318 31129 32909631677 147606534 q (804180974 * q)
-      (5639097693209152716 * q) (priceWitness q) = true := by
+    Binary6407NativeCaps.allowance 7318 31129 32918739457 150027932 q (790215974 * q)
+      (5639094031198729384 * q) (priceWitness q) = true := by
   rcases hq with rfl | rfl <;> decide +kernel
 
 theorem local_7318_2414 : rankKerD 7318 2414 = 110334967674 ∧ localMoment 7318 2414 = 632266288299057 :=
@@ -121,72 +121,72 @@ open scoped Classical BigOperators
 
 set_option autoImplicit false
 set_option maxHeartbeats 2800000
-set_option maxRecDepth 10094
+set_option maxRecDepth 6880
 
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 
-private theorem sourcePrefix2683 : affineMoments 1048575 2682 14793 2683 = ![3600586, 6437847768, 0, 6750563004406716, 13580445124115210913, 0, 0, 0] :=
+private theorem sourcePrefix2699 : affineMoments 1048575 2698 10259 2699 = ![3643650, 6553711800, 0, 6872055073829100, 13907321455661641125, 0, 0, 0] :=
   earlyVectorReceipt _ _ _ _ (by decide) (by decide) (by decide) _ (by decide +kernel)
 
-private theorem sourcePrefix14793 : affineMoments 1048575 2682 14793 14793 = ![36085661, 290276193608, 0, 304376312939218896, 3030370125446318762658, 0, 0, 0] := by
-  apply extendPairReceipt 1048575 2682 14793 2683 6055 0 2682 0 2683 0 0 (by decide) _ _ sourcePrefix2683
+private theorem sourcePrefix10259 : affineMoments 1048575 2698 10259 10259 = ![24044310, 138719389500, 0, 145457653052715480, 1013618146563358412985, 0, 0, 0] := by
+  apply extendPairReceipt 1048575 2698 10259 2699 3780 0 2698 0 2699 0 0 (by decide) _ _ sourcePrefix2699
   · intro j hj; constructor <;> simp only [diagonalWidth, diagonalTop, cut] <;> (try split_ifs) <;> omega
   · intro j hj; constructor <;> simp only [diagonalWidth, diagonalTop, cut] <;> (try split_ifs) <;> omega
   · decide +kernel
 
-private theorem sourcePrefix14794 : affineMoments 1048575 2682 14793 14794 = ![36088343, 290315868434, 0, 304417914966296625, 3030985544232879607755, 0, 0, 0] := by
-  rw [show (14794 : ℕ) = 14793 + 1 by decide, momentsNext, sourcePrefix14793]
+private theorem sourcePrefix10260 : affineMoments 1048575 2698 10259 10260 = ![24047008, 138747068282, 0, 145486676327912877, 1013915896343608508808, 0, 0, 0] := by
+  rw [show (10260 : ℕ) = 10259 + 1 by decide, momentsNext, sourcePrefix10259]
   decide +kernel
 
-theorem source_moments : affineMoments 1048575 2682 14793 17476 = ![39684905, 346736934362, 3217124262, 363579627741095922, 3960591969959112638943, 54427208648627030667, 51905886674268, 4314967466502] := by
-  apply extendPairReceipt 1048575 2682 14793 14794 1341 1 2682 2 2680 2 (-2) (by decide) _ _ sourcePrefix14794
+theorem source_moments : affineMoments 1048575 2698 10259 12958 = ![27686610, 179360779950, 3275034750, 188073192493754730, 1490675077001930418810, 39864111312950340075, 38017421681400, 4418840181150] := by
+  apply extendPairReceipt 1048575 2698 10259 10260 1349 1 2698 2 2696 2 (-2) (by decide) _ _ sourcePrefix10260
   · intro j hj; constructor <;> simp only [diagonalWidth, diagonalTop, cut] <;> (try split_ifs) <;> omega
   · intro j hj; constructor <;> simp only [diagonalWidth, diagonalTop, cut] <;> (try split_ifs) <;> omega
   · decide +kernel
 
-private theorem cofactorPrefix2682 : affineMoments 1048575 2681 14789 2682 = ![3597903, 6430651962, 0, 6743017665728169, 13560208525779347859, 0, 0, 0] :=
+private theorem cofactorPrefix2698 : affineMoments 1048575 2697 10255 2698 = ![3640951, 6546429898, 0, 6864419457080401, 13886720561673651223, 0, 0, 0] :=
   earlyVectorReceipt _ _ _ _ (by decide) (by decide) (by decide) _ (by decide +kernel)
 
-private theorem cofactorPrefix14790 : affineMoments 1048575 2681 14789 14790 = ![36065505, 290051392260, 0, 304140591908998425, 3027400082492825040435, 0, 0, 0] := by
-  apply extendPairReceipt 1048575 2681 14789 2682 6054 0 2681 0 2682 0 0 (by decide) _ _ cofactorPrefix2682
+private theorem cofactorPrefix10256 : affineMoments 1048575 2697 10255 10256 = ![24028656, 138587403220, 0, 145319255570472340, 1012354930463897464150, 0, 0, 0] := by
+  apply extendPairReceipt 1048575 2697 10255 2698 3779 0 2697 0 2698 0 0 (by decide) _ _ cofactorPrefix2698
   · intro j hj; constructor <;> simp only [diagonalWidth, diagonalTop, cut] <;> (try split_ifs) <;> omega
   · intro j hj; constructor <;> simp only [diagonalWidth, diagonalTop, cut] <;> (try split_ifs) <;> omega
   · decide +kernel
 
-private theorem cofactorPrefix17470 : affineMoments 1048575 2681 14789 17470 = ![39659385, 346414811280, 3213527700, 363241857584433405, 3955799899381858581225, 54351198815025621570, 51833397969840, 4308536814540] := by
-  apply extendPairReceipt 1048575 2681 14789 14790 1340 1 2680 2 2680 2 (-2) (by decide) _ _ cofactorPrefix14790
+private theorem cofactorPrefix12952 : affineMoments 1048575 2697 10255 12952 = ![27665560, 179155248888, 3271395148, 187857677802642048, 1488390823739017142560, 39804373284219322870, 37960450993992, 4412293751252] := by
+  apply extendPairReceipt 1048575 2697 10255 10256 1348 1 2696 2 2696 2 (-2) (by decide) _ _ cofactorPrefix10256
   · intro j hj; constructor <;> simp only [diagonalWidth, diagonalTop, cut] <;> (try split_ifs) <;> omega
   · intro j hj; constructor <;> simp only [diagonalWidth, diagonalTop, cut] <;> (try split_ifs) <;> omega
   · decide +kernel
 
-theorem cofactor_moments : affineMoments 1048575 2681 14789 17471 = ![39659385, 346414811280, 3213527700, 363241857584433405, 3955799899381858581225, 54351198815025621570, 51833397969840, 4308536814540] := by
-  rw [show (17471 : ℕ) = 17470 + 1 by decide, momentsNext, cofactorPrefix17470]
+theorem cofactor_moments : affineMoments 1048575 2697 10255 12953 = ![27665560, 179155248888, 3271395148, 187857677802642048, 1488390823739017142560, 39804373284219322870, 37960450993992, 4412293751252] := by
+  rw [show (12953 : ℕ) = 12952 + 1 by decide, momentsNext, cofactorPrefix12952]
   decide +kernel
 
 def priceWitness (q : ℕ) : CapWitness :=
-  ⟨true, 763, 17485046744, 100, 157, 430490, 7787142424, 17485150963 * q, 0, 0⟩
+  ⟨true, 780, 14426728039, 100, 154, 430412, 7962255016, 14426814029 * q, 0, 0⟩
 
 theorem priced (q : ℕ) (hq : q = 1 ∨ q = 2) :
-    Binary6407NativeCaps.allowance 5047 25521 27320468165 163954534 q (724059962 * q)
-      (5639096965384181897 * q) (priceWitness q) = true := by
+    Binary6407NativeCaps.allowance 3440 21051 22541952887 167635932 q (708159618 * q)
+      (5639094587916760230 * q) (priceWitness q) = true := by
   rcases hq with rfl | rfl <;> decide +kernel
 
-theorem local_5047_2682 : rankKerD 5047 2682 = 53399448760 ∧ localMoment 5047 2682 = 232077401759791 :=
+theorem local_3440_2698 : rankKerD 3440 2698 = 22690595949 ∧ localMoment 3440 2698 = 75451609174506 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-theorem local_5047_2681 : rankKerD 5047 2681 = 53383912337 ∧ localMoment 5047 2681 = 231988471003793 :=
+theorem local_3440_2697 : rankKerD 3440 2697 = 22684401776 ∧ localMoment 3440 2697 = 75421191929650 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-theorem local_5048_2682 : rankKerD 5048 2682 = 53422933377 ∧ localMoment 5048 2682 = 232214090836134 :=
+theorem local_3441_2698 : rankKerD 3441 2698 = 22705526075 ∧ localMoment 3441 2698 = 75515497320337 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-theorem local_5046_2681 : rankKerD 5046 2681 = 53360440497 ∧ localMoment 5046 2681 = 231851887018766 :=
+theorem local_3439_2697 : rankKerD 3439 2697 = 22669481229 ∧ localMoment 3439 2697 = 75357364578197 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-theorem local_6144_2682 : rankKerD 6144 2682 = 82387275549 ∧ localMoment 6144 2682 = 416941354710502 :=
+theorem local_4546_2698 : rankKerD 4546 2698 = 42501233110 ∧ localMoment 4546 2698 = 171235436302082 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-theorem local_6142_2681 : rankKerD 6142 2681 = 82303698917 ∧ localMoment 6142 2681 = 416378739340558 :=
+theorem local_4544_2697 : rankKerD 4544 2697 = 42447419864 ∧ localMoment 4544 2697 = 170946625778162 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-theorem local_6481_2682 : rankKerD 6481 2682 = 92588717803 ∧ localMoment 6481 2682 = 489004439449413 :=
+theorem local_3994_2698 : rankKerD 3994 2698 = 31788603610 ∧ localMoment 3994 2698 = 116839346428130 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-theorem local_6478_2681 : rankKerD 6478 2681 = 92467023725 ∧ localMoment 6478 2681 = 488144237733902 :=
+theorem local_3991_2697 : rankKerD 3991 2697 = 31726073193 ∧ localMoment 3991 2697 = 116535590391853 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
 
 end ProximityPrize.SubmissionBinaryLower.B6438LowerCrossShear
@@ -258,11 +258,11 @@ theorem cofactor_moments : affineMoments 1048575 2681 16433 19115 = ![44067771, 
   decide +kernel
 
 def priceWitness (q : ℕ) : CapWitness :=
-  ⟨true, 763, 18626568520, 100, 157, 430490, 7787142424, 18626679543 * q, 0, 0⟩
+  ⟨true, 776, 18632105001, 100, 155, 430411, 7921396748, 18632216057 * q, 0, 0⟩
 
 theorem priced (q : ℕ) (hq : q = 1 ∨ q = 2) :
-    Binary6407NativeCaps.allowance 5640 27165 29104086077 163954534 q (724049962 * q)
-      (5639097767153597281 * q) (priceWitness q) = true := by
+    Binary6407NativeCaps.allowance 5640 27165 29112693497 166643932 q (711777962 * q)
+      (5639095349504952430 * q) (priceWitness q) = true := by
   rcases hq with rfl | rfl <;> decide +kernel
 
 theorem local_5640_2682 : rankKerD 5640 2682 = 68267534361 ∧ localMoment 5640 2682 = 323012538013990 :=
@@ -273,9 +273,9 @@ theorem local_5641_2682 : rankKerD 5641 2682 = 68294200423 ∧ localMoment 5641 
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
 theorem local_5639_2681 : rankKerD 5639 2681 = 68220598281 ∧ localMoment 5639 2681 = 322719138831809 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-theorem local_6729_2682 : rankKerD 6729 2682 = 100485187719 ∧ localMoment 6729 2682 = 547057449427357 :=
+theorem local_6732_2682 : rankKerD 6732 2682 = 100582729455 ∧ localMoment 6732 2682 = 547786557776646 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-theorem local_6727_2681 : rankKerD 6727 2681 = 100389374057 ∧ localMoment 6727 2681 = 546365565946753 :=
+theorem local_6730_2681 : rankKerD 6730 2681 = 100486851275 ∧ localMoment 6730 2681 = 547093969406510 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
 theorem local_7323_2682 : rankKerD 7323 2682 = 120740153802 ∧ localMoment 7323 2682 = 704469130417459 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
@@ -307,72 +307,72 @@ open scoped Classical BigOperators
 
 set_option autoImplicit false
 set_option maxHeartbeats 2800000
-set_option maxRecDepth 15126
+set_option maxRecDepth 16072
 
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 
-private theorem sourcePrefix2615 : affineMoments 1048575 2614 21767 2615 = ![3420420, 5960651920, 0, 6250187606688040, 12255055349813574430, 0, 0, 0] :=
+private theorem sourcePrefix2729 : affineMoments 1048575 2728 23003 2729 = ![3725085, 6774687920, 0, 7103764998370040, 14536079127914694350, 0, 0, 0] :=
   earlyVectorReceipt _ _ _ _ (by decide) (by decide) (by decide) _ (by decide +kernel)
 
-private theorem sourcePrefix21767 : affineMoments 1048575 2614 21767 21767 = ![53493324, 616374392920, 0, 646314710642993344, 9419866563227896447510, 0, 0, 0] := by
-  apply extendPairReceipt 1048575 2614 21767 2615 9576 0 2614 0 2615 0 0 (by decide) _ _ sourcePrefix2615
+private theorem sourcePrefix23003 : affineMoments 1048575 2728 23003 23003 = ![59042694, 718463391578, 0, 753362671997165582, 11602359326898338930558, 0, 0, 0] := by
+  apply extendPairReceipt 1048575 2728 23003 2729 10137 0 2728 0 2729 0 0 (by decide) _ _ sourcePrefix2729
   · intro j hj; constructor <;> simp only [diagonalWidth, diagonalTop, cut] <;> (try split_ifs) <;> omega
   · intro j hj; constructor <;> simp only [diagonalWidth, diagonalTop, cut] <;> (try split_ifs) <;> omega
   · decide +kernel
 
-private theorem sourcePrefix21768 : affineMoments 1048575 2614 21767 21768 = ![53495938, 616431291858, 0, 646374373443491503, 9421165243406339874463, 0, 0, 0] := by
-  rw [show (21768 : ℕ) = 21767 + 1 by decide, momentsNext, sourcePrefix21767]
+private theorem sourcePrefix23004 : affineMoments 1048575 2728 23003 23004 = ![59045422, 718526143762, 0, 753428472364783754, 11603872932754659741074, 0, 0, 0] := by
+  rw [show (23004 : ℕ) = 23003 + 1 by decide, momentsNext, sourcePrefix23003]
   decide +kernel
 
-theorem source_moments : affineMoments 1048575 2614 21767 24382 = ![56912436, 693776820228, 2978616404, 727476954900246636, 11258592994917297941388, 72067860941769086914, 68729339132608, 3893795866740] := by
-  apply extendPairReceipt 1048575 2614 21767 21768 1307 1 2614 2 2612 2 (-2) (by decide) _ _ sourcePrefix21768
+theorem source_moments : affineMoments 1048575 2728 23003 25732 = ![62766414, 807505604838, 3385482100, 846730103995305882, 13836592435657098869388, 86502070505538617930, 82494888235760, 4618643489460] := by
+  apply extendPairReceipt 1048575 2728 23003 23004 1364 1 2728 2 2726 2 (-2) (by decide) _ _ sourcePrefix23004
   · intro j hj; constructor <;> simp only [diagonalWidth, diagonalTop, cut] <;> (try split_ifs) <;> omega
   · intro j hj; constructor <;> simp only [diagonalWidth, diagonalTop, cut] <;> (try split_ifs) <;> omega
   · decide +kernel
 
-private theorem cofactorPrefix2614 : affineMoments 1048575 2613 21763 2614 = ![3417805, 5953816310, 0, 6243019960350095, 12236319122286186200, 0, 0, 0] :=
+private theorem cofactorPrefix2728 : affineMoments 1048575 2727 22999 2728 = ![3722356, 6767243208, 0, 7095958663206996, 14514783445589910318, 0, 0, 0] :=
   earlyVectorReceipt _ _ _ _ (by decide) (by decide) (by decide) _ (by decide +kernel)
 
-private theorem cofactorPrefix21764 : affineMoments 1048575 2613 21763 21764 = ![53466330, 615970268060, 0, 645890955478218170, 9412373728285407629225, 0, 0, 0] := by
-  apply extendPairReceipt 1048575 2613 21763 2614 9575 0 2613 0 2614 0 0 (by decide) _ _ cofactorPrefix2614
+private theorem cofactorPrefix23000 : affineMoments 1048575 2727 22999 23000 = ![59014236, 718014346656, 0, 752891814784535652, 11593573162282810728438, 0, 0, 0] := by
+  apply extendPairReceipt 1048575 2727 22999 2728 10136 0 2727 0 2728 0 0 (by decide) _ _ cofactorPrefix2728
   · intro j hj; constructor <;> simp only [diagonalWidth, diagonalTop, cut] <;> (try split_ifs) <;> omega
   · intro j hj; constructor <;> simp only [diagonalWidth, diagonalTop, cut] <;> (try split_ifs) <;> omega
   · decide +kernel
 
-private theorem cofactorPrefix24376 : affineMoments 1048575 2613 21763 24376 = ![56880214, 693241825458, 2975199906, 726915972829840092, 11247692340670835879648, 71971159762080361937, 68637117604708, 3887842050430] := by
-  apply extendPairReceipt 1048575 2613 21763 21764 1306 1 2612 2 2612 2 (-2) (by decide) _ _ cofactorPrefix21764
+private theorem cofactorPrefix25726 : affineMoments 1048575 2727 22999 25726 = ![62732500, 806912461500, 3381761108, 846108148797279000, 13823846666968415740500, 86391038726520751410, 82388999969144, 4611876246252] := by
+  apply extendPairReceipt 1048575 2727 22999 23000 1363 1 2726 2 2726 2 (-2) (by decide) _ _ cofactorPrefix23000
   · intro j hj; constructor <;> simp only [diagonalWidth, diagonalTop, cut] <;> (try split_ifs) <;> omega
   · intro j hj; constructor <;> simp only [diagonalWidth, diagonalTop, cut] <;> (try split_ifs) <;> omega
   · decide +kernel
 
-theorem cofactor_moments : affineMoments 1048575 2613 21763 24377 = ![56880214, 693241825458, 2975199906, 726915972829840092, 11247692340670835879648, 71971159762080361937, 68637117604708, 3887842050430] := by
-  rw [show (24377 : ℕ) = 24376 + 1 by decide, momentsNext, cofactorPrefix24376]
+theorem cofactor_moments : affineMoments 1048575 2727 22999 25727 = ![62732500, 806912461500, 3381761108, 846108148797279000, 13823846666968415740500, 86391038726520751410, 82388999969144, 4611876246252] := by
+  rw [show (25727 : ℕ) = 25726 + 1 by decide, momentsNext, cofactorPrefix25726]
   decide +kernel
 
 def priceWitness (q : ℕ) : CapWitness :=
-  ⟨true, 744, 22107337524, 100, 161, 430486, 7593102154, 22107469294 * q, 0, 0⟩
+  ⟨true, 789, 23290970112, 100, 152, 430414, 8054186119, 23291108937 * q, 0, 0⟩
 
 theorem priced (q : ℕ) (hq : q = 1 ∨ q = 2) :
-    Binary6407NativeCaps.allowance 7563 32223 34542915953 159806534 q (742518174 * q)
-      (5639095161707089095 * q) (priceWitness q) = true := by
+    Binary6407NativeCaps.allowance 8036 33915 36392307559 169495932 q (699997848 * q)
+      (5639096950560034620 * q) (priceWitness q) = true := by
   rcases hq with rfl | rfl <;> decide +kernel
 
-theorem local_7563_2614 : rankKerD 7563 2614 = 126694526854 ∧ localMoment 7563 2614 = 755984240541542 :=
+theorem local_8036_2728 : rankKerD 8036 2728 = 149691847150 ∧ localMoment 8036 2728 = 946293427401722 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-theorem local_7563_2613 : rankKerD 7563 2613 = 126653674813 ∧ localMoment 7563 2613 = 755692850082240 :=
+theorem local_8036_2727 : rankKerD 8036 2727 = 149645464398 ∧ localMoment 8036 2727 = 945944063482458 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-theorem local_7564_2614 : rankKerD 7564 2614 = 126730661205 ∧ localMoment 7564 2614 = 756283376915175 :=
+theorem local_8037_2728 : rankKerD 8037 2728 = 149731982703 ∧ localMoment 8037 2728 = 946645873280802 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-theorem local_7562_2613 : rankKerD 7562 2613 = 126617558203 ∧ localMoment 7562 2613 = 755393907187887 :=
+theorem local_8035_2727 : rankKerD 8035 2727 = 149605347646 ∧ localMoment 8035 2727 = 945591834449530 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-theorem local_8602_2614 : rankKerD 8602 2614 = 167057808732 ∧ localMoment 8602 2614 = 1111392567562083 :=
+theorem local_9091_2728 : rankKerD 9091 2728 = 195068865710 ∧ localMoment 9091 2728 = 1369022384023642 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-theorem local_8600_2613 : rankKerD 8600 2613 = 166919786464 ∧ localMoment 8600 2613 = 1110191873857451 :=
+theorem local_9089_2727 : rankKerD 9089 2727 = 194915552859 ∧ localMoment 9089 2727 = 1367616607756842 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-theorem local_9753_2614 : rankKerD 9753 2614 = 218362433239 ∧ localMoment 9753 2614 = 1618984832832212 :=
+theorem local_9568_2728 : rankKerD 9568 2728 = 217579189268 ∧ localMoment 9568 2728 = 1595636557268950 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-theorem local_9750_2613 : rankKerD 9750 2613 = 218146706089 ∧ localMoment 9750 2613 = 1616872213031751 :=
+theorem local_9565_2727 : rankKerD 9565 2727 = 217364609881 ∧ localMoment 9565 2727 = 1593551503909570 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
 
 end ProximityPrize.SubmissionBinaryLower.B6439Fourth3
@@ -444,11 +444,11 @@ theorem cofactor_moments : affineMoments 1048575 2631 18503 21135 = ![48693276, 
   decide +kernel
 
 def priceWitness (q : ℕ) : CapWitness :=
-  ⟨true, 749, 19871941264, 100, 160, 430487, 7644165383, 19872059710 * q, 0, 0⟩
+  ⟨true, 761, 19877645517, 100, 158, 430408, 7768178242, 19877763997 * q, 0, 0⟩
 
 theorem priced (q : ℕ) (hq : q = 1 ∨ q = 2) :
-    Binary6407NativeCaps.allowance 6369 29035 31050127507 160904534 q (737580912 * q)
-      (5639098192457718970 * q) (priceWitness q) = true := by
+    Binary6407NativeCaps.allowance 6369 29035 31058876241 163543932 q (725805912 * q)
+      (5639099465714288686 * q) (priceWitness q) = true := by
   rcases hq with rfl | rfl <;> decide +kernel
 
 theorem local_6369_2632 : rankKerD 6369 2632 = 87771986449 ∧ localMoment 6369 2632 = 455429851191602 :=
@@ -459,9 +459,9 @@ theorem local_6370_2632 : rankKerD 6370 2632 = 87802059471 ∧ localMoment 6370 
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
 theorem local_6368_2631 : rankKerD 6368 2631 = 87714659080 ∧ localMoment 6368 2631 = 455041104516182 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-theorem local_7444_2632 : rankKerD 7444 2632 = 123139837974 ∧ localMoment 7444 2632 = 725953210631202 :=
+theorem local_7447_2632 : rankKerD 7447 2632 = 123247052460 ∧ localMoment 7447 2632 = 726828824285466 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-theorem local_7442_2631 : rankKerD 7442 2631 = 123029122117 ∧ localMoment 7442 2631 = 725092029859708 :=
+theorem local_7445_2631 : rankKerD 7445 2631 = 123136268245 ∧ localMoment 7445 2631 = 725966840728410 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
 theorem local_8198_2632 : rankKerD 8198 2632 = 151577075777 ∧ localMoment 8198 2632 = 968969397823084 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
@@ -537,11 +537,11 @@ theorem cofactor_moments : affineMoments 1048575 2409 20795 23205 = ![50107962, 
   decide +kernel
 
 def priceWitness (q : ℕ) : CapWitness :=
-  ⟨true, 686, 20879580857, 100, 173, 430474, 7000768698, 20879705309 * q, 0, 0⟩
+  ⟨true, 698, 20885452882, 100, 171, 430395, 7124660518, 20885577369 * q, 0, 0⟩
 
 theorem priced (q : ℕ) (hq : q = 1 ∨ q = 2) :
-    Binary6407NativeCaps.allowance 7227 30439 32624418927 147362534 q (805357810 * q)
-      (5639097148882764122 * q) (priceWitness q) = true := by
+    Binary6407NativeCaps.allowance 7227 30439 32633582233 149779932 q (791352810 * q)
+      (5639095331478985357 * q) (priceWitness q) = true := by
   rcases hq with rfl | rfl <;> decide +kernel
 
 theorem local_7227_2410 : rankKerD 7227 2410 = 107253342218 ∧ localMoment 7227 2410 = 608008131738007 :=
@@ -552,9 +552,9 @@ theorem local_7228_2410 : rankKerD 7228 2410 = 107285283151 ∧ localMoment 7228
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
 theorem local_7226_2409 : rankKerD 7226 2409 = 107183695619 ∧ localMoment 7226 2409 = 607502480261930 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-theorem local_8189_2410 : rankKerD 8189 2410 = 140208983625 ∧ localMoment 8189 2410 = 883915548489285 :=
+theorem local_8191_2410 : rankKerD 8191 2410 = 140282145916 ∧ localMoment 8191 2410 = 884562302055995 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-theorem local_8187_2409 : rankKerD 8187 2409 = 140085633287 ∧ localMoment 8187 2409 = 882900927816993 :=
+theorem local_8189_2409 : rankKerD 8189 2409 = 140158748360 ∧ localMoment 8189 2409 = 883547097372155 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
 theorem local_9460_2410 : rankKerD 9460 2410 = 190591512595 ∧ localMoment 9460 2410 = 1361902877560610 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
@@ -586,77 +586,77 @@ open scoped Classical BigOperators
 
 set_option autoImplicit false
 set_option maxHeartbeats 2800000
-set_option maxRecDepth 11408
+set_option maxRecDepth 13162
 
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 
-private theorem sourcePrefix2223 : affineMoments 1048575 2222 16471 2223 = ![2471976, 3661820448, 0, 3839691545351376, 6399805883214405948, 0, 0, 0] :=
+private theorem sourcePrefix2201 : affineMoments 1048575 2200 18867 2201 = ![2423301, 3554174800, 0, 3726817063822600, 6150179859573245650, 0, 0, 0] :=
   earlyVectorReceipt _ _ _ _ (by decide) (by decide) (by decide) _ (by decide +kernel)
 
-private theorem sourcePrefix16471 : affineMoments 1048575 2222 16471 16471 = ![34138156, 299629775380, 0, 314184254714962060, 3468757696823993328040, 0, 0, 0] := by
-  apply extendPairReceipt 1048575 2222 16471 2223 7124 0 2222 0 2223 0 0 (by decide) _ _ sourcePrefix2223
+private theorem sourcePrefix18867 : affineMoments 1048575 2200 18867 18867 = ![39096834, 389854838822, 0, 408791995508971250, 5162993944896398364050, 0, 0, 0] := by
+  apply extendPairReceipt 1048575 2200 18867 2201 8333 0 2200 0 2201 0 0 (by decide) _ _ sourcePrefix2201
   · intro j hj; constructor <;> simp only [diagonalWidth, diagonalTop, cut] <;> (try split_ifs) <;> omega
   · intro j hj; constructor <;> simp only [diagonalWidth, diagonalTop, cut] <;> (try split_ifs) <;> omega
   · decide +kernel
 
-private theorem sourcePrefix16472 : affineMoments 1048575 2222 16471 16472 = ![34140378, 299666373942, 0, 314222631049643679, 3469389793432534274589, 0, 0, 0] := by
-  rw [show (16472 : ℕ) = 16471 + 1 by decide, momentsNext, sourcePrefix16471]
+private theorem sourcePrefix18868 : affineMoments 1048575 2200 18867 18868 = ![39099034, 389896346222, 0, 408835519128507350, 5163815105026185962750, 0, 0, 0] := by
+  rw [show (18868 : ℕ) = 18867 + 1 by decide, momentsNext, sourcePrefix18867]
   decide +kernel
 
-theorem source_moments : affineMoments 1048575 2222 16471 18694 = ![36609020, 342157051116, 1829674792, 358777289210488676, 4236982012254804467028, 33732444254992246852, 32169799302784, 2033225803752] := by
-  apply extendPairReceipt 1048575 2222 16471 16472 1111 1 2222 2 2220 2 (-2) (by decide) _ _ sourcePrefix16472
+theorem source_moments : affineMoments 1048575 2200 18867 21068 = ![41519034, 437330362522, 1775876300, 458573639220946150, 6139406018319883270500, 37181801509654468150, 35459365748400, 1953907596300] := by
+  apply extendPairReceipt 1048575 2200 18867 18868 1100 1 2200 2 2198 2 (-2) (by decide) _ _ sourcePrefix18868
   · intro j hj; constructor <;> simp only [diagonalWidth, diagonalTop, cut] <;> (try split_ifs) <;> omega
   · intro j hj; constructor <;> simp only [diagonalWidth, diagonalTop, cut] <;> (try split_ifs) <;> omega
   · decide +kernel
 
-private theorem cofactorPrefix2222 : affineMoments 1048575 2221 16467 2222 = ![2469753, 3656880942, 0, 3834512105317179, 6388297167458420214, 0, 0, 0] :=
+private theorem cofactorPrefix2200 : affineMoments 1048575 2199 18863 2200 = ![2421100, 3549332600, 0, 3721739656378700, 6139009563196665650, 0, 0, 0] :=
   earlyVectorReceipt _ _ _ _ (by decide) (by decide) (by decide) _ (by decide +kernel)
 
-private theorem cofactorPrefix16468 : affineMoments 1048575 2221 16467 16468 = ![34117242, 299386845464, 0, 313929524517346886, 3465304420157315710659, 0, 0, 0] := by
-  apply extendPairReceipt 1048575 2221 16467 2222 7123 0 2221 0 2222 0 0 (by decide) _ _ cofactorPrefix2222
+private theorem cofactorPrefix18864 : affineMoments 1048575 2199 18863 18864 = ![39073568, 389554803508, 0, 408477386023507268, 5158188051832641227558, 0, 0, 0] := by
+  apply extendPairReceipt 1048575 2199 18863 2200 8332 0 2199 0 2200 0 0 (by decide) _ _ cofactorPrefix2200
   · intro j hj; constructor <;> simp only [diagonalWidth, diagonalTop, cut] <;> (try split_ifs) <;> omega
   · intro j hj; constructor <;> simp only [diagonalWidth, diagonalTop, cut] <;> (try split_ifs) <;> omega
   · decide +kernel
 
-private theorem cofactorPrefix18688 : affineMoments 1048575 2221 16467 18688 = ![36583662, 341828589754, 1827206150, 358432872884287756, 4231819367500945943704, 33678309785214926755, 32118172594860, 2029568922810] := by
-  apply extendPairReceipt 1048575 2221 16467 16468 1110 1 2220 2 2220 2 (-2) (by decide) _ _ cofactorPrefix16468
+private theorem cofactorPrefix21062 : affineMoments 1048575 2199 18863 21062 = ![41491368, 436935221208, 1773456300, 458159303968789968, 6132460835416145420808, 37122765381636623150, 35403064450600, 1950358263700] := by
+  apply extendPairReceipt 1048575 2199 18863 18864 1099 1 2198 2 2198 2 (-2) (by decide) _ _ cofactorPrefix18864
   · intro j hj; constructor <;> simp only [diagonalWidth, diagonalTop, cut] <;> (try split_ifs) <;> omega
   · intro j hj; constructor <;> simp only [diagonalWidth, diagonalTop, cut] <;> (try split_ifs) <;> omega
   · decide +kernel
 
-theorem cofactor_moments : affineMoments 1048575 2221 16467 18689 = ![36583662, 341828589754, 1827206150, 358432872884287756, 4231819367500945943704, 33678309785214926755, 32118172594860, 2029568922810] := by
-  rw [show (18689 : ℕ) = 18688 + 1 by decide, momentsNext, cofactorPrefix18688]
+theorem cofactor_moments : affineMoments 1048575 2199 18863 21063 = ![41491368, 436935221208, 1773456300, 458159303968789968, 6132460835416145420808, 37122765381636623150, 35403064450600, 1950358263700] := by
+  rw [show (21063 : ℕ) = 21062 + 1 by decide, momentsNext, cofactorPrefix21062]
   decide +kernel
 
 def priceWitness (q : ℕ) : CapWitness :=
-  ⟨true, 1098, 17483536794, 100, 113, 430534, 11208378767, 17483641004 * q, 0, 0⟩
+  ⟨true, 1185, 19100021556, 100, 106, 430460, 12099154670, 19100135401 * q, 0, 0⟩
 
 theorem priced (q : ℕ) (hq : q = 1 ∨ q = 2) :
-    Binary6407NativeCaps.allowance 5704 25359 27318035719 236014190 q (503043102 * q)
-      (5639090406852454434 * q) (priceWitness q) = true := by
+    Binary6407NativeCaps.allowance 6581 27667 29843968441 254817628 q (465996200 * q)
+      (5639089238626111461 * q) (priceWitness q) = true := by
   rcases hq with rfl | rfl <;> decide +kernel
 
-theorem local_5704_2222 : rankKerD 5704 2222 = 60064053059 ∧ localMoment 5704 2222 = 276001236159917 :=
+theorem local_6581_2200 : rankKerD 6581 2200 = 81158577671 ∧ localMoment 6581 2200 = 419115766857070 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-theorem local_5704_2221 : rankKerD 5704 2221 = 60041718496 ∧ localMoment 5704 2221 = 275875675414049 :=
+theorem local_6581_2199 : rankKerD 6581 2199 = 81127320829 ∧ localMoment 6581 2199 = 418923966655230 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-theorem local_5705_2222 : rankKerD 5705 2222 = 60086942031 ∧ localMoment 5705 2222 = 276145884797070 :=
+theorem local_6582_2200 : rankKerD 6582 2200 = 81185123953 ∧ localMoment 6582 2200 = 419306403619112 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-theorem local_5703_2221 : rankKerD 5703 2221 = 60018843155 ∧ localMoment 5703 2221 = 275731142547502 :=
+theorem local_6580_2199 : rankKerD 6580 2199 = 81100789910 ∧ localMoment 6580 2199 = 418733474427310 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-theorem local_6565_2222 : rankKerD 6565 2222 = 81417130301 ∧ localMoment 6565 2222 = 420263255961250 :=
+theorem local_7410_2200 : rankKerD 7410 2200 = 104675895055 ∧ localMoment 7410 2200 = 597869962419380 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-theorem local_6563_2221 : rankKerD 6563 2221 = 81332747325 ∧ localMoment 6563 2221 = 419689916479722 :=
+theorem local_7408_2199 : rankKerD 7408 2199 = 104574511664 ∧ localMoment 7408 2199 = 597113971936882 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-theorem local_7561_2222 : rankKerD 7561 2222 = 110228924783 ∧ localMoment 7561 2222 = 641487863458638 :=
+theorem local_8486_2200 : rankKerD 8486 2200 = 139710722441 ∧ localMoment 8486 2200 = 897472803678040 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-theorem local_7558_2221 : rankKerD 7558 2221 = 110092716865 ∧ localMoment 7558 2221 = 640436145245237 :=
+theorem local_8483_2199 : rankKerD 8483 2199 = 139550232214 ∧ localMoment 8483 2199 = 896113599496982 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
 
-theorem local_5989_2222 : rankKerD 5989 2222 = 66767299229 ∧ localMoment 5989 2222 = 319312572036322 :=
+theorem local_6910_2200 : rankKerD 6910 2200 = 90129764805 ∧ localMoment 6910 2200 = 485012956052880 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-theorem local_5987_2221 : rankKerD 5987 2221 = 66693986397 ∧ localMoment 5987 2221 = 318848900678058 :=
+theorem local_6908_2199 : rankKerD 6908 2199 = 90038840914 ∧ localMoment 6908 2199 = 484371237985382 :=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
 
 end ProximityPrize.SubmissionBinaryLower.B6443XX
@@ -778,26 +778,26 @@ noncomputable def missDepth {u₀ u₁ : I → K} {q : ℕ} (f : Model u₀ u₁
   (if i ∈ regular f then 1110 else 0) + (if i ∈ excTwo f then 1 else 0)
 
 def affineWeight (n₀ n₁ n₃ E : ℤ) : ℤ :=
-  (26305570631 : ℤ) - 2220 * (n₀ + n₁) + 2208 * n₃ - 2218 * E
+  (26304385115 : ℤ) - 2220 * (n₀ + n₁) + 2208 * n₃ - 2218 * E
 
 def localCost (q T H m k : ℕ) : ℤ :=
   (rankKerD m 2414 : ℤ) * (T + 1) - q * (localMoment m 2414) -
     ((rankKerD (m - k) 2413 : ℤ) * ((T : ℤ) - H + 1) - q * (localMoment (m - k) 2413))
 
 def sourcePart (q h : ℕ) (W tau : ℤ) : ℤ :=
-  let T : ℤ := 804082000 * q
+  let T : ℤ := 790117000 * q
   (W + 1) * ((T + 1) * 51848973 - q * 619245244098 - h * 2346012104) -
     (T + 1) * 649325019261309498 + q * 9870684310385120200653 + h * 55792721842495199364 -
     tau * ((T + 1) * 2346012104 - q * 53208140657232 - h * 2832222748040)
 
 def cofactorPart (q H h : ℕ) (W WF tau : ℤ) : ℤ :=
-  let T : ℤ := 804082000 * q
+  let T : ℤ := 790117000 * q
   (W - WF + 2) * ((T - H + 1) * 51817845 - q * 618743930000 - h * 2343098406) -
     (T - H + 1) * 648799353894471785 + q * 9860714372869857423395 + h * 55712372335136344887 -
     tau * ((T - H + 1) * 2343098406 - q * 53131513315944 - h * 2827533637530)
 
 def groupedDebt (q H : ℕ) (n₀ n₁ n₃ nᵣ nₑ : ℤ) : ℤ :=
-  let T : ℕ := 804082000 * q
+  let T : ℕ := 790117000 * q
   n₀ * localCost q T H 7318 0 +
   n₁ * localCost q T H 7318 1 +
   nₑ * localCost q T H 7319 2 +
@@ -821,9 +821,9 @@ def AffinePassH41 (q : ℕ) (t n₀ n₁ n₃ E tau : ℤ) : Prop :=
 attribute [local irreducible] rankKerD localMoment in
 theorem cross_pass (q : ℕ) (hq : q = 1 ∨ q = 2) (t n₀ n₁ n₃ E tau : ℤ)
     (hn0 : 0 ≤ n₀) (hn1 : 0 ≤ n₁) (hv : 0 ≤ n₃) (he : 0 ≤ E) (hz : 0 ≤ tau)
-    (plane : t + 2 * (n₀ + n₁) ≤ 464599) (ec : E + 3*n₃ ≤ 176267)
-    (middle38 : 1000*t+1360*(n₀+n₁) ≤ 305600000+1051*n₃) (upper : t ≤ 362126) (ht : tau ≤ t)
-    (row : 283936 * 1000000 ≤ 1000000*t + 2501795*n₀ + 1250810*n₁ - 1061750*n₃ - 56231*tau) :
+    (plane : t + 2 * (n₀ + n₁) ≤ 467199) (ec : E + 3*n₃ ≤ 179966)
+    (middle38 : 1000*t+1360*(n₀+n₁) ≤ 306700000+1051*n₃) (upper : t ≤ 364126) (ht : tau ≤ t)
+    (row : 284650 * 1000000 ≤ 1000000*t + 2501795*n₀ + 1250811*n₁ - 1061750*n₃ - 56231*tau) :
     AffinePassH41 q t n₀ n₁ n₃ E tau := by
   refine ⟨?_,?_,?_,?_,?_⟩
   · unfold affineWeight
@@ -869,9 +869,9 @@ theorem raw_margin_positive_H41 (q H h : ℕ) (hq : q = 1 ∨ q = 2)
   · have ap := mul_nonneg a p0.le; have bp := mul_nonneg b p1.le; have cp := mul_pos e p2; omega
 
 private theorem weight_affine (nr n₀ n₁ n₃ E : ℕ) (part : n₀ + n₁ + n₃ + nr + E = 2097152) :
-    ((2 * (7318 * 1479222 + 1110 * nr + 2214 * n₃ + 1 * E) - 1 : ℕ) : ℤ) =
+    ((2 * (7318 * 1479141 + 1110 * nr + 2214 * n₃ + 1 * E) - 1 : ℕ) : ℤ) =
       affineWeight n₀ n₁ n₃ E := by
-  have pos : 1 ≤ 2 * (7318 * 1479222 + 1110 * nr + 2214 * n₃ + 1 * E) := by omega
+  have pos : 1 ≤ 2 * (7318 * 1479141 + 1110 * nr + 2214 * n₃ + 1 * E) := by omega
   zify [pos]; unfold affineWeight; omega
 
 private theorem uniform_load {u₀ u₁ : I → K} {q : ℕ} (f : Model u₀ u₁ q)
@@ -893,9 +893,9 @@ private theorem uniform_load {u₀ u₁ : I → K} {q : ℕ} (f : Model u₀ u�
   have hsum (S : Finset I) (c : ℕ) : (∑ i : I, if i ∈ S then c else 0) = S.card * c := by
     rw [Finset.sum_ite_mem, Finset.univ_inter, Finset.sum_const, smul_eq_mul]
   simp only [split, Finset.sum_add_distrib, hsum]
-  unfold weight; have hA : A = 1479222 := rfl; rw [hA] at many ⊢
-  exact (fun a r t e (ha : 1479222 ≤ a) =>
-    (by omega : 2 * (7318 * 1479222 + 1110 * r + 2214 * t + 1 * e) - 1 <
+  unfold weight; have hA : A = 1479141 := rfl; rw [hA] at many ⊢
+  exact (fun a r t e (ha : 1479141 ≤ a) =>
+    (by omega : 2 * (7318 * 1479141 + 1110 * r + 2214 * t + 1 * e) - 1 <
       a * (2 * 7318) + r * (2 * 1110) + t * (2 * 2214) + e * (2 * 1)))
     Az.card (regular f).card (three f).card (excTwo f).card many
 
@@ -904,33 +904,33 @@ private theorem order_at (k r t e l : ℕ) (hk : k ≤ 3)
     (2 * 7318 : ℤ) + 2 * (t : ℤ) + 2 * (e : ℤ) + 2414 * (2 * (k : ℤ) - 1) ≤ (l : ℤ) := by
   interval_cases k <;> simp [resultantOrder] at eq <;> omega
 
-private theorem cleaned_weight_numeric (w wf nr nt ne : ℕ) (h1 : wf ≤ 5605000) (h2 : ne + 3 * nt ≤ 176267)
-    (h3 : w + 2 * 1110 * nr ≤ 2 * (7318 * 1479222 + 1110 * nr + 2214 * nt + 1 * ne) - 1 + 2414 * (wf - 1048574)) :
-    w ≤ 32909631677 := by
+private theorem cleaned_weight_numeric (w wf nr nt ne : ℕ) (h1 : wf ≤ 5607000) (h2 : ne + 3 * nt ≤ 179966)
+    (h3 : w + 2 * 1110 * nr ≤ 2 * (7318 * 1479141 + 1110 * nr + 2214 * nt + 1 * ne) - 1 + 2414 * (wf - 1048574)) :
+    w ≤ 32918739457 := by
   have h4 := Nat.sub_le_sub_right h1 1048574
   have h5 := h3.trans (Nat.add_le_add (Nat.sub_le _ _) (Nat.mul_le_mul_left _ h4))
   norm_num at h5
   linarith only [h2,h5,Nat.zero_le ne]
 
 private theorem cleaned_weight {u₀ u₁ : I → K} {q : ℕ} {f : Model u₀ u₁ q} {Q : BiPoly (Polynomial K)}
-    (hi : f.WF ≤ 5605000) (charge : (excTwo f).card + 3 * (three f).card ≤ 176267)
+    (hi : f.WF ≤ 5607000) (charge : (excTwo f).card + 3 * (three f).card ≤ 179966)
     (wt : weightedSupportDegree Q wY + 2 * 1110 * (regular f).card ≤ weight f + 2414 * (f.WF - (wY - 1))) :
-    weightedSupportDegree Q wY ≤ 32909631677 := by
+    weightedSupportDegree Q wY ≤ 32918739457 := by
   have hw : (wY - 1 : ℕ) = 1048574 := by decide
   rw [hw] at wt
   unfold weight at wt
-  have hA : A = 1479222 := rfl
+  have hA : A = 1479141 := rfl
   rw [hA] at wt
   exact cleaned_weight_numeric _ _ _ _ _ hi charge wt
 
 private theorem cleaned_deficit {u₀ u₁ : I → K} {q : ℕ} {f : Model u₀ u₁ q} {Q : BiPoly (Polynomial K)}
-    {Az : Finset I} (kcap : ∀ i, f.k i ≤ 3) (forced : three f ⊆ Az) (hexc : (excTwo f).card ≤ 176267)
+    {Az : Finset I} (kcap : ∀ i, f.k i ≤ 3) (forced : three f ⊆ Az) (hexc : (excTwo f).card ≤ 179966)
     (wt : weightedSupportDegree Q wY + 2 * 1110 * (regular f).card ≤ weight f + 2414 * (f.WF - (wY - 1)))
     (ordQ : ∀ i, resultantOrder (primaryDepth f i) (f.k i) 2414 ≤ lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) + (if i ∈ regular f then 2220 else 0))
-    (gapHi : G_val f.WF f.k Az < 61001) :
+    (gapHi : G_val f.WF f.k Az < 62001) :
     (weightedSupportDegree Q wY : ℤ) -
       (∑ i ∈ Az, (lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) : ℤ)) +
-      2 * (7318 : ℤ) * ((Az.card : ℤ) - (A : ℤ)) ≤ 147606534 := by
+      2 * (7318 : ℤ) * ((Az.card : ℤ) - (A : ℤ)) ≤ 150027932 := by
   classical
   have site (i : I) :
       (14636 : ℤ) + (if i ∈ three f then (4428 : ℤ) else 0) + (if i ∈ excTwo f then (2 : ℤ) else 0) + 2414 * (2 * (f.k i : ℤ) - 1) ≤
@@ -953,17 +953,17 @@ private theorem cleaned_deficit {u₀ u₁ : I → K} {q : ℕ} {f : Model u₀ 
   have hw : (wY - 1 : ℕ) = 1048574 := by decide
   rw [hw] at cg
   have wI : (weightedSupportDegree Q wY : ℤ) + 2220 * ((regular f).card : ℤ) ≤
-      2 * (7318 * 1479222 + 1110 * ((regular f).card : ℤ) + 2214 * ((three f).card : ℤ) + 1 * ((excTwo f).card : ℤ)) - 1 + 2414 * ((f.WF : ℤ) - 1048574) := by
+      2 * (7318 * 1479141 + 1110 * ((regular f).card : ℤ) + 2214 * ((three f).card : ℤ) + 1 * ((excTwo f).card : ℤ)) - 1 + 2414 * ((f.WF : ℤ) - 1048574) := by
     have h := Int.ofNat_le.mpr wt; have hwf := f.lower; rw [hw] at h hwf
-    have hpos : 1 ≤ 2 * (7318 * 1479222 + 1110 * (regular f).card + 2214 * (three f).card + 1 * (excTwo f).card) :=
-      (fun r t e => (by omega : 1 ≤ 2 * (7318 * 1479222 + 1110 * r + 2214 * t + 1 * e))) _ _ _
-    have hW : (weight f : ℤ) = 2 * (7318 * 1479222 + 1110 * ((regular f).card : ℤ) + 2214 * ((three f).card : ℤ) + 1 * ((excTwo f).card : ℤ)) - 1 := by
-      unfold weight; have hA : A = 1479222 := rfl; rw [hA]; zify [hpos]
+    have hpos : 1 ≤ 2 * (7318 * 1479141 + 1110 * (regular f).card + 2214 * (three f).card + 1 * (excTwo f).card) :=
+      (fun r t e => (by omega : 1 ≤ 2 * (7318 * 1479141 + 1110 * r + 2214 * t + 1 * e))) _ _ _
+    have hW : (weight f : ℤ) = 2 * (7318 * 1479141 + 1110 * ((regular f).card : ℤ) + 2214 * ((three f).card : ℤ) + 1 * ((excTwo f).card : ℤ)) - 1 := by
+      unfold weight; have hA : A = 1479141 := rfl; rw [hA]; zify [hpos]
     push_cast [Nat.cast_sub hwf] at h; linarith only [h, hW]
-  have hG : (f.WF : ℤ) - 1048574 - (∑ i ∈ Az, (2 * (f.k i : ℤ) - 1)) ≤ 61000 := by omega
-  have hEC : ((excTwo f).card : ℤ) ≤ 176267 := by exact_mod_cast hexc
+  have hG : (f.WF : ℤ) - 1048574 - (∑ i ∈ Az, (2 * (f.k i : ℤ) - 1)) ≤ 62000 := by omega
+  have hEC : ((excTwo f).card : ℤ) ≤ 179966 := by exact_mod_cast hexc
   have hFitExc : (0 : ℤ) ≤ ((Az ∩ excTwo f).card : ℤ) := by positivity
-  change _ - _ + 2 * (7318 : ℤ) * ((Az.card : ℤ) - (1479222 : ℕ)) ≤ (147606534 : ℕ)
+  change _ - _ + 2 * (7318 : ℤ) * ((Az.card : ℤ) - (1479141 : ℕ)) ≤ (150027932 : ℕ)
   push_cast at sumL hG ⊢; linarith only [wI, sumL, hG, hEC, hFitExc]
 
 private theorem local_cost_grouped {u₀ u₁ : I → K} {q : ℕ}
@@ -1072,33 +1072,33 @@ private theorem three_mem {u₀ u₁ : I → K} {q : ℕ} (f : Model u₀ u₁ q
 
 attribute [local irreducible] excTwo regular three count exceptionalCount
 
-private theorem hT_aux {q H : ℕ} (hq : q = 1 ∨ q = 2) (hH : H ≤ 41 * q) : H ≤ 804082000 * q := by
+private theorem hT_aux {q H : ℕ} (hq : q = 1 ∨ q = 2) (hH : H ≤ 41 * q) : H ≤ 790117000 * q := by
   rcases hq with rfl | rfl <;> omega
 
-private theorem wf_le_weight_aux {wf r t e : ℕ} (h : wf ≤ 5605000) :
-    wf ≤ 2 * (7318 * 1479222 + 1110 * r + 2214 * t + 1 * e) - 1 := by omega
+private theorem wf_le_weight_aux {wf r t e : ℕ} (h : wf ≤ 5607000) :
+    wf ≤ 2 * (7318 * 1479141 + 1110 * r + 2214 * t + 1 * e) - 1 := by omega
 
 private theorem sr_bound_aux {q H h : ℕ} (hq : q = 1 ∨ q = 2) (hH : H ≤ 41 * q) (hseed : h + 5 * q ≤ H) :
-    q * (21473 + 2414) + h * 2414 ≤ 804082000 * q + 1 := by
+    q * (21473 + 2414) + h * 2414 ≤ 790117000 * q + 1 := by
   rcases hq with rfl | rfl <;> omega
 
 private theorem cr_bound_aux {q H h : ℕ} (hq : q = 1 ∨ q = 2) (hH : H ≤ 41 * q) (hseed : h + 5 * q ≤ H) :
-    q * (21473 + 2414 - 5) + h * 2413 ≤ 804082000 * q - H + 1 := by
+    q * (21473 + 2414 - 5) + h * 2413 ≤ 790117000 * q - H + 1 := by
   rcases hq with rfl | rfl <;> omega
 
 private theorem nr_eq_aux {a b d r e : ℕ} (h : a + b + d + r + e = 2097152) :
     (r : ℤ) = 2097152 - (a : ℤ) - (b : ℤ) - (d : ℤ) - (e : ℤ) := by omega
 
 private theorem r1_bound_aux {q pd : ℕ} (hq : q = 1 ∨ q = 2) (hd : pd ≤ 10643) :
-    q * (2414 + 2 * pd) ≤ 804082000 * q + 1 := by
+    q * (2414 + 2 * pd) ≤ 790117000 * q + 1 := by
   rcases hq with rfl | rfl <;> omega
 
 private theorem r2_bound_aux {q H pd k : ℕ} (hq : q = 1 ∨ q = 2) (hH : H ≤ 41 * q) (hd : pd ≤ 10643) :
-    q * (2413 + 2 * (pd - k)) ≤ 804082000 * q - H + 1 := by
+    q * (2413 + 2 * (pd - k)) ≤ 790117000 * q - H + 1 := by
   rcases hq with rfl | rfl <;> omega
 
 private theorem upper_bound_aux {q H d : ℕ} (hq : q = 1 ∨ q = 2) (hH : H ≤ 41 * q)
-    (h1 : d ≤ 804082000 * q + 2414 * H) : d ≤ 804180974 * q := by
+    (h1 : d ≤ 790117000 * q + 2414 * H) : d ≤ 790215974 * q := by
   rcases hq with rfl | rfl <;> omega
 
 private theorem card_tests_congr {a b : ℕ} (h : a = b) (s v J T : ℕ) :
@@ -1111,35 +1111,35 @@ private theorem card_graded_congr {W₁ W₂ : ℕ} (h : W₁ = W₂) (w s q T J
 
 theorem payment_of_affine_H41 {u₀ u₁ : I → K} {q : ℕ} (hq : q = 1 ∨ q = 2)
     (f : Model u₀ u₁ q) (window : ResidualWindow f)
-    (kcap : ∀ i, f.k i ≤ 3) (hi : f.WF ≤ 5605000) (n3 : (three f).card ≤ 58755)
+    (kcap : ∀ i, f.k i ≤ 3) (hi : f.WF ≤ 5607000) (n3 : (three f).card ≤ 59988)
     (d : K[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) d)
     (S : Finset K) (P : K → K[X]) (Az : K → Finset I)
     (native : ∀ z ∈ S, Nonempty (NativeAt f z (P z) (Az z)))
-    (gap : ∀ z ∈ S, G_val f.WF f.k (Az z) < 61001)
+    (gap : ∀ z ∈ S, G_val f.WF f.k (Az z) < 62001)
     (pass : AffinePassH41 q ((f.WF : ℤ) - 5242874) (count f.k 0) (count f.k 1) (count f.k 3) (exceptionalCount f) d.natDegree) :
-    FamilyPayment u₀ u₁ q S P Az (5639097693209152716 * q + 2097152 * (41 * q)) := by
+    FamilyPayment u₀ u₁ q S P Az (5639094031198729384 * q + 2097152 * (41 * q)) := by
   classical
   let H := mixed q f.F
   let h := seedDegree d
-  let T := 804082000 * q
+  let T := 790117000 * q
   have height : H ≤ 41 * q := window.height
   have hT : H ≤ T := hT_aux hq height
   have hseed : h + 5 * q ≤ H :=
     (factor_shear_of_reduction f.F q wY f.slope f.invariant (f.degree 0) f.quartic d red).2.2
   have hlo : 5 * q ≤ H := Nat.le_trans (Nat.le_add_left _ _) hseed
-  have hexc : (excTwo f).card ≤ 176267 := by
+  have hexc : (excTwo f).card ≤ 179966 := by
     have hc := window.charge
     unfold B6407LabelAlphabet.charge at hc
     rw [excTwo_eq_exceptions]
     exact Nat.lt_succ_iff.mp (Nat.lt_of_le_of_lt (Nat.le_add_right _ _) hc)
   obtain ⟨part, h3⟩ := partition_counts f kcap
   have hW_eq : (weight f : ℤ) = affineWeight (count f.k 0) (count f.k 1) (count f.k 3) (exceptionalCount f) := by
-    unfold weight; have hA : A = 1479222 := rfl
+    unfold weight; have hA : A = 1479141 := rfl
     rw [hA, h3, excTwo_card_eq]; exact weight_affine (regular f).card _ _ _ _ part
   have roomS : 1048575 * (21473 + 2414) + 2414 * d.natDegree ≤ weight f := by
     have := pass.1; rw [← hW_eq] at this; exact_mod_cast this
   have hWF_le : f.WF ≤ weight f := by
-    unfold weight; have hA : A = 1479222 := rfl; rw [hA]
+    unfold weight; have hA : A = 1479141 := rfl; rw [hA]
     exact wf_le_weight_aux hi
   have roomC : 1048575 * (21473 + 2414 - 5) + 2413 * d.natDegree ≤ weight f - f.WF := by
     have := pass.2.1; rw [← hW_eq] at this
@@ -1244,16 +1244,16 @@ theorem payment_of_affine_H41 {u₀ u₁ : I → K} {q : ℕ} (hq : q = 1 ∨ q 
     have := Finset.card_le_univ (regular f); rw [BinaryLargeGap.index_card] at this; exact this
   rw [Fintype.card_fin] at ec
   have exc : E.card ≤ 2097152 * (41 * q) := ec.trans (Nat.mul_le_mul rcard height)
-  have upper : ∀ j a, ((Q.coeff j).coeff a).natDegree ≤ 804180974 * q := fun j a =>
+  have upper : ∀ j a, ((Q.coeff j).coeff a).natDegree ≤ 790215974 * q := fun j a =>
     upper_bound_aux hq height (sc j a)
-  have hcharge : (excTwo f).card + 3 * (three f).card ≤ 176267 := by
+  have hcharge : (excTwo f).card + 3 * (three f).card ≤ 179966 := by
     rw [excTwo_eq_exceptions,h3]
     have he : count f.k 3 = (B6407LabelAlphabet.forced f).card := by unfold count B6407LabelAlphabet.forced; rfl
     rw [he]
     have ch := window.charge
     unfold B6407LabelAlphabet.charge at ch
     omega
-  have qw : weightedSupportDegree Q wY ≤ 32909631677 := cleaned_weight hi hcharge wt
+  have qw : weightedSupportDegree Q wY ≤ 32918739457 := cleaned_weight hi hcharge wt
   have forced (z : K) (hz : z ∈ S) : three f ⊆ Az z := by
     obtain ⟨dz⟩ := native z hz; intro i hi'; rw [← dz.fitSet]; apply dz.forcedFits i; rw [dz.orders]; exact three_mem f hi'
   have roots : ∀ z ∈ S \ E, BCHKSSubstitutionVanish.triEval Q z (P z) = 0 := by
@@ -1269,12 +1269,12 @@ theorem payment_of_affine_H41 {u₀ u₁ : I → K} {q : ℕ} (hq : q = 1 ∨ q 
   have deficit (z : K) (hz : z ∈ S \ E) :
       (weightedSupportDegree Q wY : ℤ) -
         (∑ i ∈ Az z, (lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) : ℤ)) +
-        2 * (7318 : ℤ) * ((Az z).card - (A : ℤ)) ≤ 147606534 := by
+        2 * (7318 : ℤ) * ((Az z).card - (A : ℤ)) ≤ 150027932 := by
     have hzS := (Finset.mem_sdiff.mp hz).1
     exact cleaned_deficit kcap (forced z hzS) hexc wt ordQ (gap z hzS)
-  let cost := 5639097693209152716 * q
+  let cost := 5639094031198729384 * q
   have ticket : SliceTicket u₀ u₁ q (S \ E) P Az cost :=
-    SliceTicket.lineOrder Q 7318 31129 (804180974 * q) 32909631677 147606534
+    SliceTicket.lineOrder Q 7318 31129 (790215974 * q) 32918739457 150027932
       (priceWitness q) (priced q hq) proper qcap upper qw roots deficit
   refine ⟨E, 1, fun _ => S \ E, fun _ => cost, fun _ => Finset.sdiff_subset, ?_, fun _ => ticket, ?_⟩
   · intro z hz

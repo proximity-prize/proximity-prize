@@ -2142,10 +2142,10 @@ local notation (priority := high) "X" => Polynomial.X
 structure ResidualWindow {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) : Prop where
   lower : 5242874≤f.WF
   upper : f.WF<5872020
-  weightCap : f.WF≤5605000
+  weightCap : f.WF≤5607000
   seed : wYZ q f.F≤1902
   height : mixed q f.F ≤ 41 * q
-  charge : B6407LabelAlphabet.charge f<176268
+  charge : B6407LabelAlphabet.charge f<179967
 
 theorem gap_native (D : KerD45Data) :
     G_val D.W_F D.k D.Az=(D.W_F:ℤ)-1048574-(D.a1+3*D.a2+5*D.a3:ℕ)+(D.a0:ℤ) := by
@@ -2154,8 +2154,8 @@ theorem gap_native (D : KerD45Data) :
   rfl
 
 private theorem weight_from_shell (D : KerD45Data) (few : D.Az.card≤1482999)
-    (gap : G_val D.W_F D.k D.Az<61001) :
-    D.W_F≤5558571+2*D.n3 := by
+    (gap : G_val D.W_F D.k D.Az<62001) :
+    D.W_F≤5559571+2*D.n3 := by
   have a := D.a_sum_eq_card
   have b := D.a_le_n.2.2.2
   rw [gap_native] at gap
@@ -2179,20 +2179,20 @@ structure LowRepresentative {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q
     {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az) : Prop where
   shell : d.D.Az.card≤1482999
   gapLo : 0≤G_val d.D.W_F d.D.k d.D.Az
-  gapHi : G_val d.D.W_F d.D.k d.D.Az≤61000
+  gapHi : G_val d.D.W_F d.D.k d.D.Az≤62000
   density : 2*(d.D.W_F:ℤ)-6*wY+2<B6407Density.density d.D.k d.D.Az
   orderCap : ∀ i,d.D.k i≤3
-  weightHi : d.D.W_F≤5558571+2*d.D.n3
-  n3Cap : d.D.n3≤58755
-  degreeHi : d.D.W_F≤5605000
+  weightHi : d.D.W_F≤5559571+2*d.D.n3
+  n3Cap : d.D.n3≤59988
+  degreeHi : d.D.W_F≤5607000
 
 theorem make_low_representative {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
     {z : K} {P : K[X]} {Az : Finset I} (window : ResidualWindow f) (d : NativeAt f z P Az)
-    (low : Az.card<1483000) (gap : G_val f.WF f.k Az<61001)
+    (low : Az.card<1483000) (gap : G_val f.WF f.k Az<62001)
     (dense : 2*(f.WF:ℤ)-6*wY+2<B6407Density.density f.k Az) :
     LowRepresentative d := by
   have low' : d.D.Az.card≤1482999 := by rw [d.fitSet]; omega
-  have gp : G_val d.D.W_F d.D.k d.D.Az<61001 := by rw [d.weight,d.orders,d.fitSet]; exact gap
+  have gp : G_val d.D.W_F d.D.k d.D.Az<62001 := by rw [d.weight,d.orders,d.fitSet]; exact gap
   have dense' : 2*(d.D.W_F:ℤ)-6*wY+2<B6407Density.density d.D.k d.D.Az := by
     rw [d.weight,d.orders,d.fitSet]
     exact dense
@@ -2206,12 +2206,12 @@ theorem make_low_representative {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u�
     simp only [Finset.mem_filter,Finset.mem_univ,true_and,←d.orders]
     have cap := kcap i
     omega
-  have n3cap : d.D.n3≤58755 := by
+  have n3cap : d.D.n3≤59988 := by
     have a := window.charge
     unfold B6407LabelAlphabet.charge at a
     omega
   have hi := weight_from_shell d.D low' gp
-  have degHi : d.D.W_F≤5605000 := d.weight.symm ▸ window.weightCap
+  have degHi : d.D.W_F≤5607000 := d.weight.symm ▸ window.weightCap
   exact ⟨low',nonnegative_gap d.D,by omega,dense',kcap,hi,n3cap,degHi⟩
 
 /-- The determinant and first-component inequalities supply a genuine native
@@ -2344,7 +2344,7 @@ local notation "I" => BinaryIRSProfile.Index
 structure GeometricRepresentative {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
     {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az) : Prop where
   gapLo : 0≤G_val d.D.W_F d.D.k d.D.Az
-  degreeHi : d.D.W_F≤5605000
+  degreeHi : d.D.W_F≤5607000
   orderCap : ∀ i,d.D.k i≤3
 
 instance {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q} {z : K} {P : K[X]} {Az : Finset I}

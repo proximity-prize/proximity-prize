@@ -1,5 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfZ45Trace
 import ProximityPrize.SubmissionBinaryLower.Z45JetBound
+import ProximityPrize.SubmissionBinaryLower.Z45OuterExteriorJetCap1_6430
+import ProximityPrize.SubmissionBinaryLower.Z45SimpleExteriorJetCap1_6430
 import ProximityPrize.SubmissionBinaryLower.GroupOfZ45BigExteriorMoments6430
 import ProximityPrize.SubmissionBinaryLower.GroupOfZ45BigExteriorJetCap1_6430
 import ProximityPrize.SubmissionBinaryLower.GroupOfZeroMiddleHybridProfile6407
@@ -32,7 +34,7 @@ theorem jet_limit {F : Type} [Field F] [CharP F 2] [IsAlgClosed F]
     (η : BF64 →+* F) (R : Finset F) (ex v off : ℕ)
     (split : M=linear η low5+(linear η high5)^(2^7))
     (deg : M.natDegree=2097152) (small : s.card+h ≤200000)
-    (hmax : h≤46000) (tmax : 8*t+7*s.card≤2097176+h)
+    (hmax : h≤54000) (tmax : 8*t+7*s.card≤2097176+h)
     (charge : s.card+ex+16*v+4*off ≤ (s.filter fun x => H.rootMultiplicity x=0).card+h)
     (extra : s.card+2*ex+16*v+4*off ≤ R.card+h)
     (hit : ∀ x∈R, M.eval x=0 ∧ (H*z43_poly s).eval x=0 ∧ (H*z43_poly s).derivative.eval x≠0)
@@ -42,8 +44,8 @@ theorem jet_limit {F : Type} [Field F] [CharP F 2] [IsAlgClosed F]
       z43clean (a.rootMultiplicity x) ((M*(H*z43_poly s)).derivative.rootMultiplicity x))
     (other : ∀ x ∉ s, H.rootMultiplicity x = 0 →
       z43other (a.rootMultiplicity x) ((M*(H*z43_poly s)).derivative.rootMultiplicity x)) :
-    (h≤11000 → 2*s.card+3*ex+32*v+8*off ≤ 23000+3*h) ∧
-    1000*s.card+971*ex+15536*v+3884*off ≤ 16514000+1016*h := by
+    (2*s.card+2*ex+16*v+4*off ≤ 23000+2*h) ∨
+    1000*s.card+971*ex+15536*v+3884*off ≤ 14990000+1000*h := by
   let clean := s.filter fun x => H.rootMultiplicity x = 0
   let B := H * z43_poly s
   let J := (M*B).derivative
@@ -90,7 +92,7 @@ theorem jet_limit {F : Type} [Field F] [CharP F 2] [IsAlgClosed F]
 
   change s.card+ex+16*v+4*off ≤ clean.card+h at charge
   by_cases emp : clean.card=0
-  · constructor <;> omega
+  · omega
   have cc : clean.card ≤ s.card := Finset.card_filter_le _ _
   obtain ⟨x,hx⟩ := Finset.card_pos.mp (Nat.pos_of_ne_zero emp)
   have db : B.derivative ≠ 0 := fun z => (good x hx).2 (by rw [z,eval_zero])
@@ -100,12 +102,12 @@ theorem jet_limit {F : Type} [Field F] [CharP F 2] [IsAlgClosed F]
   have ce (x : F) (hx : x∈clean) := (Finset.mem_filter.mp hx).2
   rcases probe a J B.derivative H clean (s.card+h) jn dep cap good ce rest unit with lose|little|high|bounded
   · omega
-  · constructor <;> omega
-  · have cut := finish_jet η M B J B.derivative μ split deg jn mn nn h s R bd small eq high.2 hit first
+  · omega
+  · have cut := finish_jet η M B J B.derivative μ split deg jn mn nn h s R bd small (twice_der47 B) eq high.2 hit first
     obtain ⟨hi,_⟩ := high
-    constructor <;> omega
+    omega
   obtain ⟨a0,b0⟩ := bounded
-  constructor <;> omega
+  omega
 
 end
 end ProximityPrize.SubmissionBinaryLower.B6445Zero
@@ -332,10 +334,10 @@ theorem z45_global {D : KerD45Data} (S : KerD45Syzygy D)
     (outside : Finset L) (common : ∀ x ∈ outside, (∀ i:I,ι (BinaryIRSProfile.domain i)≠x) ∧
       ((D.gj 2).map ι).eval x=0 ∧ ((D.gj 0).map ι).eval x=0)
     (h : ℕ) (upper : 8*(D.W_F-5242874) + 12*D.n0 + 7*D.n1 ≤ h + 2097176)
-    (hi : h≤46000) (low : D.n1+h≤200000)
+    (hi : h≤54000) (low : D.n1+h≤200000)
     (room : 12*(D.W_F-5242874)+58*D.n1+70*h < 4*2097152) :
-    (h≤11000 → 2*D.n1+3*nativeExceptional D+32*D.n3+8*outside.card ≤ 23000+3*h) ∧
-    1000*D.n1+971*nativeExceptional D+15536*D.n3+3884*outside.card ≤ 16514000+1016*h := by
+    (2*D.n1+2*nativeExceptional D+16*D.n3+4*outside.card ≤ 23000+2*h) ∨
+    1000*D.n1+971*nativeExceptional D+15536*D.n3+3884*outside.card ≤ 14990000+1000*h := by
   obtain ⟨H,hn,eq⟩ := z43_construct S mid cap R T normal
   have deg : H.natDegree ≤ h := by
     have d := z43_factor_deg D hn eq
@@ -413,7 +415,7 @@ variable {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
 variable {S : Finset K} {P : K→K[X]} {Az : K→Finset I} {z : K}
 
 theorem window_charge6430 (window : ResidualWindow f) :
-    exceptionalCount f + 3 * (three f).card ≤ 176267 := by
+    exceptionalCount f + 3 * (three f).card ≤ 179966 := by
   let B := Finset.univ.filter (fun i : I => f.k i = 2)
   have eq := Finset.card_filter_add_card_filter_not (s := B) (B6407LabelFibre.exceptional f)
   have e : B.filter (B6407LabelFibre.exceptional f) = B6407LabelAlphabet.exceptions f := by
@@ -425,14 +427,14 @@ theorem window_charge6430 (window : ResidualWindow f) :
   rw [e,r] at eq
   have he : exceptionalCount f = B.card - (regular f).card := rfl
   have h := window.charge
-  change (B6407LabelAlphabet.exceptions f).card + 3 * (three f).card < 176268 at h
+  change (B6407LabelAlphabet.exceptions f).card + 3 * (three f).card < 179967 at h
   omega
 
 theorem payment_of_zero_middle6430 (hq : q=1 ∨ q=2) (window : ResidualWindow f)
     (geom : Geometry f) (derivativeGate : B6407SmallGateOrdinary.DerivativeGate f)
     (plane : f.WF - 5242874 + 2*(count f.k 0 + count f.k 1) ≤ 468999)
     (native : ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
-    (gap : ∀ z∈S,G_val f.WF f.k (Az z)<61001)
+    (gap : ∀ z∈S,G_val f.WF f.k (Az z)<62001)
     (hz : z∈S) (d : NativeAt f z (P z) (Az z)) (low : LowRepresentative d)
     (s : KerD45Syzygy d.D) (mid : d.D.gj 1=0) (clean : MiddleStable f z)
     (R T : E) (normal : (d.D.f1.map planeMap).eval (planeValue s)/planeMap (d.D.gj 2) =
@@ -457,27 +459,15 @@ theorem payment_of_zero_middle6430 (hq : q=1 ∨ q=2) (window : ResidualWindow f
     have ne := B6407H16Total.exceptional_eq_native d
     have basic := B6430ZeroMiddleDirect.zero_middle_direct_row s mid low.orderCap R T normal
     let h := 8*(d.D.W_F-5242874)+12*d.D.n0+7*d.D.n1-2097176
-    by_cases small : 20*h+160*d.D.n0+7*d.D.n1 ≤ 920000
-    · have hcap : d.D.n3 ≤ 2875 := by omega
-      have dims := geom.short39
-      have nn3' := counts.2.2.2
-      have room : 12*(d.D.W_F-5242874)+58*d.D.n1+70*h < 4*2097152 := by omega
-      have band : ∀ outside : Finset (AlgebraicClosure K),
-      (∀ x ∈ outside, (∀ i:I,B6407ExteriorNative.ι (BinaryIRSProfile.domain i)≠x) ∧
-        ((d.D.gj 2).map B6407ExteriorNative.ι).eval x=0 ∧ ((d.D.gj 0).map B6407ExteriorNative.ι).eval x=0) →
-      20*(8*(((d.D.W_F:ℤ) - 5242874))+12*(d.D.n0:ℤ)+7*(d.D.n1:ℤ)-2097176)+160*(d.D.n0:ℤ)+7*(d.D.n1:ℤ) ≤ 920000 ∧ 1000*(d.D.n1:ℤ)+971*((B6407H16Total.nativeExceptional d.D):ℤ)+15536*(d.D.n3:ℤ)+3884*(outside.card:ℤ) ≤ 16514000+1016*(8*(((d.D.W_F:ℤ) - 5242874))+12*(d.D.n0:ℤ)+7*(d.D.n1:ℤ)-2097176) := by
-        intro outside common
-        have bound := B6445Zero.z45_global s mid low.orderCap R T normal outside common h (by omega)
-          (by omega) (by omega) room
-        have extra := bound.2
-        constructor <;> omega
+    by_cases outer : 3500000 ≤ 50*h+400*d.D.n0+33*d.D.n1
+    · have band : 3500000 ≤ 50*(8*(((d.D.W_F:ℤ) - 5242874))+12*(d.D.n0:ℤ)+7*(d.D.n1:ℤ)-2097176)+400*(d.D.n0:ℤ)+33*(d.D.n1:ℤ) := by omega
       obtain ⟨Q,F,qn,qd,exc,seed,wt,van,deficit⟩ :=
-        B6445Small.native_jetcap1_certificate_6430 hq f window.lower
-          (by omega) (by have := window.height; omega)
+        B6445Outer.native_jetcap1_certificate_6430 hq f window.lower
+          window.weightCap (by have := window.height; omega)
           (by omega) derivativeGate (by omega) (by omega) geom S P Az native agreement gap hz d low s mid clean
           R T normal band den red stable large
       have ticket : SliceTicket u₀ u₁ q (S \ F) P Az (5620000000000000000*q) :=
-        SliceTicket.lineOrder Q 1881 14262 (612326838*q) 15044000000 156522000 (B6445Small.jetcap1Witness q)
+        SliceTicket.lineOrder Q 2193 14032 (477716096*q) 15042000000 200736292 (B6445Outer.jetcap1Witness q)
           (by rcases hq with rfl | rfl <;> decide +kernel) qn qd seed wt
           (fun z hz => van z (Finset.mem_sdiff.mp hz).1 (Finset.mem_sdiff.mp hz).2)
           (fun z hz => deficit z (Finset.mem_sdiff.mp hz).1)
@@ -489,14 +479,72 @@ theorem payment_of_zero_middle6430 (hq : q=1 ∨ q=2) (window : ResidualWindow f
       · rw [Fin.sum_univ_one]
         unfold coreBudget6430 escapeReserve denominatorReserve
         omega
-    · have band : 920000 ≤ 20*(8*(((d.D.W_F:ℤ) - 5242874))+12*(d.D.n0:ℤ)+7*(d.D.n1:ℤ)-2097176)+160*(d.D.n0:ℤ)+7*(d.D.n1:ℤ) := by omega
+    by_cases big : 1080000 ≤ 20*h+160*d.D.n0+7*d.D.n1
+    · have band : 1080000 ≤ 20*(8*(((d.D.W_F:ℤ) - 5242874))+12*(d.D.n0:ℤ)+7*(d.D.n1:ℤ)-2097176)+160*(d.D.n0:ℤ)+7*(d.D.n1:ℤ) := by omega
       obtain ⟨Q,F,qn,qd,exc,seed,wt,van,deficit⟩ :=
         B6445Big.native_jetcap1_certificate_6430 hq f window.lower
           window.weightCap (by have := window.height; omega)
           (by omega) derivativeGate (by omega) (by omega) geom S P Az native agreement gap hz d low s mid clean
           R T normal band den red stable large
       have ticket : SliceTicket u₀ u₁ q (S \ F) P Az (5620000000000000000*q) :=
-        SliceTicket.lineOrder Q 2089 13596 (473774702*q) 14574000000 202448824 (B6445Big.jetcap1Witness q)
+        SliceTicket.lineOrder Q 2086 13578 (462974620*q) 14562000000 207142708 (B6445Big.jetcap1Witness q)
+          (by rcases hq with rfl | rfl <;> decide +kernel) qn qd seed wt
+          (fun z hz => van z (Finset.mem_sdiff.mp hz).1 (Finset.mem_sdiff.mp hz).2)
+          (fun z hz => deficit z (Finset.mem_sdiff.mp hz).1)
+      refine ⟨F,1,fun _ => S \ F,fun _ => 5620000000000000000*q,fun _ => Finset.sdiff_subset,?_,fun _ => ticket,?_⟩
+      · intro v hv
+        by_cases he : v ∈ F
+        · exact Finset.mem_union_left _ he
+        · exact Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨0,Finset.mem_univ _,Finset.mem_sdiff.mpr ⟨hv,he⟩⟩)
+      · rw [Fin.sum_univ_one]
+        unfold coreBudget6430 escapeReserve denominatorReserve
+        omega
+    have room : 12*(d.D.W_F-5242874)+58*d.D.n1+70*h < 4*2097152 := by omega
+    have bounds (outside : Finset (AlgebraicClosure K))
+        (common : ∀ x ∈ outside, (∀ i:I,B6407ExteriorNative.ι (BinaryIRSProfile.domain i)≠x) ∧
+         ((d.D.gj 2).map B6407ExteriorNative.ι).eval x=0 ∧ ((d.D.gj 0).map B6407ExteriorNative.ι).eval x=0) :=
+      B6445Zero.z45_global s mid low.orderCap R T normal outside common h (by omega)
+        (by omega) (by omega) room
+    by_cases simple : ∀ outside : Finset (AlgebraicClosure K),
+      (∀ x ∈ outside, (∀ i:I,B6407ExteriorNative.ι (BinaryIRSProfile.domain i)≠x) ∧
+        ((d.D.gj 2).map B6407ExteriorNative.ι).eval x=0 ∧ ((d.D.gj 0).map B6407ExteriorNative.ι).eval x=0) →
+      20*(8*(((d.D.W_F:ℤ) - 5242874))+12*(d.D.n0:ℤ)+7*(d.D.n1:ℤ)-2097176)+160*(d.D.n0:ℤ)+7*(d.D.n1:ℤ) ≤ 1080000 ∧ 2*(d.D.n1:ℤ)+2*((B6407H16Total.nativeExceptional d.D):ℤ)+16*(d.D.n3:ℤ)+4*(outside.card:ℤ) ≤ 23000+2*(8*(((d.D.W_F:ℤ) - 5242874))+12*(d.D.n0:ℤ)+7*(d.D.n1:ℤ)-2097176)
+    · have band := simple
+      obtain ⟨Q,F,qn,qd,exc,seed,wt,van,deficit⟩ :=
+        B6445Simple.native_jetcap1_certificate_6430 hq f window.lower
+          (by omega) (by have := window.height; omega)
+          (by omega) derivativeGate (by omega) (by omega) geom S P Az native agreement gap hz d low s mid clean
+          R T normal band den red stable large
+      have ticket : SliceTicket u₀ u₁ q (S \ F) P Az (5620000000000000000*q) :=
+        SliceTicket.lineOrder Q 1989 14666 (620217740*q) 15463000000 154496000 (B6445Simple.jetcap1Witness q)
+          (by rcases hq with rfl | rfl <;> decide +kernel) qn qd seed wt
+          (fun z hz => van z (Finset.mem_sdiff.mp hz).1 (Finset.mem_sdiff.mp hz).2)
+          (fun z hz => deficit z (Finset.mem_sdiff.mp hz).1)
+      refine ⟨F,1,fun _ => S \ F,fun _ => 5620000000000000000*q,fun _ => Finset.sdiff_subset,?_,fun _ => ticket,?_⟩
+      · intro v hv
+        by_cases he : v ∈ F
+        · exact Finset.mem_union_left _ he
+        · exact Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨0,Finset.mem_univ _,Finset.mem_sdiff.mpr ⟨hv,he⟩⟩)
+      · rw [Fin.sum_univ_one]
+        unfold coreBudget6430 escapeReserve denominatorReserve
+        omega
+    · have band : ∀ outside : Finset (AlgebraicClosure K),
+      (∀ x ∈ outside, (∀ i:I,B6407ExteriorNative.ι (BinaryIRSProfile.domain i)≠x) ∧
+        ((d.D.gj 2).map B6407ExteriorNative.ι).eval x=0 ∧ ((d.D.gj 0).map B6407ExteriorNative.ι).eval x=0) →
+      20*(8*(((d.D.W_F:ℤ) - 5242874))+12*(d.D.n0:ℤ)+7*(d.D.n1:ℤ)-2097176)+160*(d.D.n0:ℤ)+7*(d.D.n1:ℤ) ≤ 1080000 ∧ 1000*(d.D.n1:ℤ)+971*((B6407H16Total.nativeExceptional d.D):ℤ)+15536*(d.D.n3:ℤ)+3884*(outside.card:ℤ) ≤ 14990000+1000*(8*(((d.D.W_F:ℤ) - 5242874))+12*(d.D.n0:ℤ)+7*(d.D.n1:ℤ)-2097176) := by
+        intro outside common
+        push Not at simple
+        obtain ⟨w,hw,fail⟩ := simple
+        have both := bounds outside common
+        have bad := bounds w hw
+        by_cases le : outside.card ≤ w.card <;> omega
+      obtain ⟨Q,F,qn,qd,exc,seed,wt,van,deficit⟩ :=
+        B6445Small.native_jetcap1_certificate_6430 hq f window.lower
+          (by omega) (by have := window.height; omega)
+          (by omega) derivativeGate (by omega) (by omega) geom S P Az native agreement gap hz d low s mid clean
+          R T normal band den red stable large
+      have ticket : SliceTicket u₀ u₁ q (S \ F) P Az (5620000000000000000*q) :=
+        SliceTicket.lineOrder Q 1855 14078 (595955772*q) 14856000000 160808000 (B6445Small.jetcap1Witness q)
           (by rcases hq with rfl | rfl <;> decide +kernel) qn qd seed wt
           (fun z hz => van z (Finset.mem_sdiff.mp hz).1 (Finset.mem_sdiff.mp hz).2)
           (fun z hz => deficit z (Finset.mem_sdiff.mp hz).1)

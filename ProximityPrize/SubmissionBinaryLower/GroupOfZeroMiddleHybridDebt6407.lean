@@ -1601,9 +1601,9 @@ theorem native_exterior_package_jetcap1 {u₀ u₁ : I → K} {q : ℕ} (hq : q 
   have dmax := d.D.natDegree_gj_le 2
   change (d.D.gj 2).natDegree ≤ d.D.W_F + 1 - 5242875 at dmax
   rw [d.weight] at dmax
-  have dr : r.natDegree ≤ 362126 := by omega
-  have cm : r.natDegree * mixed q f.F ≤ 362126 * (41 * q) := Nat.mul_le_mul dr ht
-  have reserve : 362126 * (41 * q) ≤ 10000000000000000 * q := by
+  have dr : r.natDegree ≤ 364126 := by omega
+  have cm : r.natDegree * mixed q f.F ≤ 364126 * (41 * q) := Nat.mul_le_mul dr ht
+  have reserve : 364126 * (41 * q) ≤ 10000000000000000 * q := by
     rw [← Nat.mul_assoc]; exact Nat.mul_le_mul_right q (by decide)
   refine ⟨r, mon.ne_zero, ?_, count, bad, price.trans (cm.trans reserve), units, ?_⟩
   · intro i zeros
@@ -1646,7 +1646,7 @@ local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
 
 noncomputable def spatialCap12 {u₀ u₁ : I→K} {q : ℕ} (p : Plan) (f : Model u₀ u₁ q) : ℕ :=
-  2*(p.base*1479222+(∑ i,missed p f i)+(p.b+p.boost)*(three f).card)-1
+  2*(p.base*1479141+(∑ i,missed p f i)+(p.b+p.boost)*(three f).card)-1
 
 
 def NativeExteriorSurplus641112 {u₀ u₁ : I→K} {q : ℕ} (p : Plan) (f : Model u₀ u₁ q) (d : K[X][X]) (rho : K[X]) : Prop :=

@@ -248,7 +248,8 @@ theorem pointwise_gain (data : A.TerminalData B r) (input : NativeInputs A r)
   have d1 : -1 ≤ d := by omega
   have hLo : -h ≤ h*d := by
     simpa only [mul_neg_one] using mul_le_mul_of_nonneg_left d1 hh.le
-  by_cases far : n.secondNumerator ≤ rX
+  by_cases far : n.secondNumerator ≤ rX ∧
+      (l≠0 → j≠3 → 5*n.secondNumerator≤4*rX ∨ 2*n.secondNumerator≤w+rX)
   · have wu : w ≤ 2*rX+kind.lowAllowance := by
       by_cases wr : w ≤ rX
       · have := sI.ii
@@ -261,7 +262,13 @@ theorem pointwise_gain (data : A.TerminalData B r) (input : NativeInputs A r)
       · obtain ⟨one,_, eq,_⟩ := corner
         unfold w rX at *
         omega
-    exact AstraLog6430.far sI G8 far (by linarith only [hLo, hG4]) g8div wu sep depth j16
+    exact AstraLog6430.far sI G8 far.1 (by linarith only [hLo, hG4]) g8div wu sep depth j16 far.2
+  have far0 : 4*rX<5*n.secondNumerator := by
+    by_contra! h
+    exact far ⟨by omega, fun _ _ => Or.inl h⟩
+  have far1 (hwr : w≤rX) : w+rX<2*n.secondNumerator := by
+    by_contra! h
+    exact far ⟨by omega, fun _ _ => Or.inr h⟩
   have near (hC : n.crossPolynomial < n.secondNumerator)
       (hF : 0 < n.leading+2*n.secondNumerator-w-rX)
       (wBound : Kx = rX-w → w-n.secondNumerator+h ≤ kind.lowAllowance) :
@@ -278,16 +285,26 @@ theorem pointwise_gain (data : A.TerminalData B r) (input : NativeInputs A r)
     have hlog' := mul_le_mul_of_nonneg_left hlog hh.le
     exact AstraLog6430.near sI hthree hK
       (AstraLog6430.near_log_bound hh (h2.trans gdiv) hc pr.cross_polynomial_nonneg
-        pr.first_denominator_nonneg pr.leading_nonneg (wBound hK) hlog' hn) G8 g8div ve
+        pr.first_denominator_nonneg pr.leading_nonneg (wBound hK) hlog' hn) G8 g8div ve j16
   by_cases hwr : w ≤ rX
   · have hC : n.crossPolynomial < n.secondNumerator := by
       by_contra! hc
       have hb := (wall1_caseB_ge pr gpos hc).2.1
-      linarith only [hb, le_of_not_ge far, sI.iv, sI.vn, G8]
+      linarith only [hb, far0, sI.iv, sI.vn, G8]
     apply near hC
-    · linarith only [pr.leading_nonneg, hwr, lt_of_not_ge far]
+    · linarith only [pr.leading_nonneg, far1 hwr]
     · intro hK
-      linarith only [hS, hK, sI.vn, sI.bn, G8, le_of_not_ge far, hG4]
+      by_cases fr : rX<n.secondNumerator
+      · linarith only [hS, hK, sI.vn, sI.bn, G8, fr, hG4]
+      · have hv : l≠0 ∧ j≠3 := by
+          by_contra! hh
+          exact far ⟨by omega, fun h₁ h₂ => False.elim (h₂ (hh h₁))⟩
+        have h8 : 8*h ≤ n.secondNumerator := by
+          have hd : 8*h ∣ n.secondNumerator := by
+            rw [he, show (8:ℤ)*2^l=2^(l+3) by rw [pow_add]; ring]
+            exact dvd_trans (pow_dvd_pow _ (show l+3≤j by omega)) gdivInt
+          exact Int.le_of_dvd gpos hd
+        linarith only [hS, hK, sI.vn, sI.bn, far0, h8, G8]
   · obtain ⟨hC, _, _, _, main | corner⟩ := wall1_caseC_dichotomy pr G8 (lt_of_not_ge hwr)
     · obtain ⟨we, _, wu, _, pay, _⟩ := main
       refine AstraLog6430.mainCase sI G8 pr.leading_nonneg (fun v => ((wall1_basic pr).2.2.2.2.2.2.2.2.1 v).2.1)
@@ -589,11 +606,11 @@ theorem derivative_global (data : A.TerminalData B r) (input : NativeInputs A r)
         terminal_sum_degree g sites sg, terminal_sum_degree rv sites sr, terminal_sum_degree k sites sk,
         terminal_sum_degree d sites sd, terminal_sum_degree y sites sy, terminal_sum_degree log sites sl,
         sum_three_credit D input.cap sites sv, sum_one_credit D sites sb] at sum
-      have iSum : 24*(524288 + (B.den.natDegree:ℤ))-12*spatialDegree R-
-          12*spatialDegree (nativeDeterminantValue p q r)-
-          16*(spatialDegree A.P+spatialDegree B.next+(alphaY (C A.eta) B.num B.den).natDegree)+
-          3*(alphaY (C A.eta) B.num B.den).natDegree-80*(D.n0:ℤ)-56*(D.n1:ℤ)+36*(D.n3:ℤ)-
-          4*(B.den.natDegree:ℤ) ≤ 0 := by
+      have iSum : 604*(524288 + (B.den.natDegree:ℤ))-304*spatialDegree R-
+          303*spatialDegree (nativeDeterminantValue p q r)-
+          404*(spatialDegree A.P+spatialDegree B.next+(alphaY (C A.eta) B.num B.den).natDegree)+
+          83*(alphaY (C A.eta) B.num B.den).natDegree-2010*(D.n0:ℤ)-1410*(D.n1:ℤ)+910*(D.n3:ℤ)-
+          100*(B.den.natDegree:ℤ) ≤ 0 := by
         push_cast at av
         linarith only [sum, av, lh, hg, hk, hy, hr, hd, hcharge]
       have qSum := Int.cast_le (R := ℚ).mpr iSum
@@ -611,10 +628,10 @@ theorem derivative_global (data : A.TerminalData B r) (input : NativeInputs A r)
         terminal_sum_degree g sites sg, terminal_sum_degree rv sites sr, terminal_sum_degree k sites sk,
         terminal_sum_degree d sites sd, terminal_sum_degree y sites sy, terminal_sum_degree log sites sl,
         sum_three_credit D input.cap sites sv] at sum
-      have iSum : 8*(524288 + (B.den.natDegree:ℤ))-2*spatialDegree R-
-          3*spatialDegree (nativeDeterminantValue p q r)-
-          8*(spatialDegree A.P+spatialDegree B.next+(alphaY (C A.eta) B.num B.den).natDegree)+
-          4*(alphaY (C A.eta) B.num B.den).natDegree-14*(D.n0:ℤ)-14*(D.n1:ℤ)+18*(D.n3:ℤ) ≤ 0 := by
+      have iSum : 59*(524288 + (B.den.natDegree:ℤ))-10*spatialDegree R-
+          25*spatialDegree (nativeDeterminantValue p q r)-
+          50*(spatialDegree A.P+spatialDegree B.next+(alphaY (C A.eta) B.num B.den).natDegree)+
+          22*(alphaY (C A.eta) B.num B.den).natDegree-125*(D.n0:ℤ)-125*(D.n1:ℤ)+120*(D.n3:ℤ) ≤ 0 := by
         push_cast at av
         linarith only [sum, av, lh, hg, hk, hy, hr, hd]
       have qSum := Int.cast_le (R := ℚ).mpr iSum
@@ -1386,7 +1403,16 @@ set_option maxRecDepth 4000
 
 def Wall1RowIII6438 (degR zDen degK degU degY nLow nThree nOne : ℚ) : Prop :=
   10 * 524288 - 10 * degR + (15/2 : ℚ) * zDen ≤
-    5 * degK + (15 / 2 : ℚ) * degU - (15 / 8 : ℚ) * degY + 25 * nLow - 22 * nThree - 2 * nOne
+    5 * degK + (15 / 2 : ℚ) * degU - (15 / 8 : ℚ) * degY + 25 * nLow - 25 * nThree - 5 * nOne
+
+/-- The order on the right is a multiple of ten. Both the single-node
+and triple-node savings can be rounded before summing over the curve. -/
+private theorem third_round47 (i b v K d e w c : ℤ)
+    (bi : b ≤ i) (iv : i+v ≤ 1) (ev : 2 ∣ c)
+    (row : 44*v-50*i+4*b ≤ 20*K+15*(2*d+e)-20*w-5*e+5*c) :
+    50*v-50*i+10*b ≤ 20*K+15*(2*d+e)-20*w-5*e+5*c := by
+  obtain ⟨k,rfl⟩ := ev
+  omega
 
 section GlobalBridge
 
@@ -1457,7 +1483,7 @@ theorem native_terminal_wall1_III_global_6438
   have hsub_th : alphaThreeSites D ⊆ sites := by intro x hx; simp [sites, hx]
   have hsub_o : orderOneSites D ⊆ sites := by intro x hx; simp [sites, hx]
   have hpoint : ∀ x ∈ sites,
-      44 * alphaThreeCredit D x - 50 * squarePolarAllowance D x + 4 * orderOneCredit D x ≤
+      50 * alphaThreeCredit D x - 50 * squarePolarAllowance D x + 10 * orderOneCredit D x ≤
         20 * ord x kV + 15 * (2 * ord x dV + ord x yV) -
         20 * (ord x gV - ord x rV) - 5 * ord x yV +
         5 * terminalDerivativeCharge j J x := by
@@ -1485,6 +1511,11 @@ theorem native_terminal_wall1_III_global_6438
     have hb_eq := wall1_local_b_eq data j level e en dPow C₄ root cPow ratioPow rn x m pr
     have st := AlphaTerminalLog6430.arithmetic_site data
       ⟨p0,bn,qn,p2,q2,r2,Tn,norm,width,cap,primitive⟩ atSite pr
+    have hc2 : 2 ∣ terminalDerivativeCharge j J x := by
+      have hh : 2 ∣ H := dvd_trans (by decide : (2:ℤ) ∣ 16) (H_properties j level).2.1
+      rw [hc_eq]
+      exact dvd_sub (dvd_trans hh hGdiv) (dvd_mul_of_dvd_left hh _)
+    apply third_round47 _ _ _ _ _ _ _ _ st.bi st.iv hc2
     exact local_wall1_III_6438 pr j level (ord x root) (terminalDerivativeCharge j J x)
       (orderOneCredit D x) st.bn st.bi st.so hGdiv hzdiv hc_eq hb_eq (hb_even_all x)
   have hsum := Finset.sum_le_sum hpoint
@@ -1501,7 +1532,7 @@ theorem native_terminal_wall1_III_global_6438
         40 * spatialDegree (nativeDeterminantValue p q r) +
         60 * (spatialDegree A.P + spatialDegree B.next + ((alphaY (C A.eta) B.num B.den).natDegree : ℤ)) -
         15 * ((alphaY (C A.eta) B.num B.den).natDegree : ℤ) +
-        200 * ((D.n0 + D.n1 : ℕ) : ℤ) - 176 * (D.n3 : ℤ) - 16 * (D.n1 : ℤ) := by
+        200 * ((D.n0 + D.n1 : ℕ) : ℤ) - 200 * (D.n3 : ℤ) - 40 * (D.n1 : ℤ) := by
     rw [sum_one_credit D sites hsub_o, hth_sum, hdG, hdY, hdR] at hsum
     linarith only [hsum, hlow_sum, hc_cap, hdK, hdD]
   have hQ := Int.cast_le (R := ℚ).mpr hInt

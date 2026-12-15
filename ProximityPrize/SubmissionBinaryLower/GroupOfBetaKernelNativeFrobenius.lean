@@ -1766,15 +1766,20 @@ local notation "E" => FractionRing Fld[X]
 local notation "jK" => algebraMap Fld L
 
 def jointIndicator42 (k : ℕ) : ℤ :=
-  if k = 0 then 7828888 else if k = 1 then 3913356 else if k = 3 then -4000000 else 0
+  if k = 0 then 7662000 else if k = 1 then 3826800 else if k = 3 then -4000000 else 0
 
-def small42 (h a H ρ τ y : ℤ) := 455000*betaD a ρ τ+360000*H+
-   387000*y-360000*τ+450000*max 0 (τ-h)
-def constant8 (a H ρ τ y : ℤ) := 490000*betaD a ρ τ+80000*H+466230*y-71810*τ+130980*max 0 (τ-8)
-def active8 (a H ρ τ y φ : ℤ) := 494840*betaD a ρ τ+41280*H+488625*y-33090*τ+41365*max 0 (τ-8)+27215*φ
-def constant16 (a H ρ τ y : ℤ) := 499930*betaD a ρ τ+560*H+498975*y+7630*τ
-def active16 (a H ρ τ y φ : ℤ) := 498080*betaD a ρ τ+15360*H+495825*y-7170*τ+12420*max 0 (τ-16)+10260*φ
-def active32 (a H ρ τ y φ : ℤ) := 499080*betaD a ρ τ+7360*H+498975*y+830*τ+7850*φ
+def penalty47 (k : ℕ) (a : ℤ) := if k=2 ∧ 1≤a then (6200:ℤ) else 0
+
+def smallFour47 (h a H ρ τ y : ℤ) := 445420*betaD a ρ τ+436640*H+
+   365770*y-418840*τ+528000*max 0 (τ-h)
+def smallTwo47 (h a H ρ τ y : ℤ) := 439150*betaD a ρ τ+486800*H+
+   351210*y-469000*τ+586250*max 0 (τ-h)
+def small42 (h a H ρ τ y : ℤ) := if h=4 then smallFour47 h a H ρ τ y else smallTwo47 h a H ρ τ y
+def constant8 (a H ρ τ y : ℤ) := 480650*betaD a ρ τ+154800*H+452550*y-137000*τ+180900*max 0 (τ-8)
+def active8 (a H ρ τ y φ : ℤ) := 495150*betaD a ρ τ+38800*H+491150*y-21000*τ+26250*max 0 (τ-8)+20850*φ
+def constant16 (a H ρ τ y : ℤ) := 499550*betaD a ρ τ+3600*H+497750*y+14200*τ
+def active16 (a H ρ τ y φ : ℤ) := 498450*betaD a ρ τ+12400*H+497750*y+5400*τ+6650*φ
+def active32 (a H ρ τ y _φ : ℤ) := 499200*betaD a ρ τ+6400*H+497750*y+11400*τ
 
 theorem k2_order42 {a H ρ τ y θ γ m : ℤ}
     (B : BetaNodeOrders 2 a H ρ τ y θ γ m)
@@ -1832,32 +1837,83 @@ private theorem excess42 {a ρ τ h : ℤ} (ha : 0≤a) (ht : 0≤τ)
   unfold betaD at hard
   rcases level with h|h|h <;> subst h <;> omega
 
-theorem small_node42 {k : ℕ} {a H ρ τ y θ γ m h : ℤ}
+theorem zero_two47 {a H ρ τ y θ γ m : ℤ} (B : BetaNodeOrders 2 a H ρ τ y θ γ m)
+    (hard : betaD a ρ τ = 0) (nt : ¬ 0<τ) : a=0 := by
+  have ha := B.leading_nonnegative
+  have ht := B.numerator_order
+  have hp := B.off_numerator_pole
+  norm_num [betaNodePoleAllowance] at hp
+  unfold betaD at hard
+  by_contra n
+  have h := hp (by omega) (by omega)
+  omega
+
+private theorem k2_mid47 {a H ρ τ y θ γ m : ℤ} (B : BetaNodeOrders 2 a H ρ τ y θ γ m)
+    (hD : betaD a ρ τ=4) (ht : τ=4) (odd : a%2=1) : 1≤H := by
+  have ha := B.leading_nonnegative
+  have hw := B.wronskian_order
+  have hc := B.middle_wronskian_contact
+  have hy : y=1 := B.source_order.trans (ite_eq_left (by omega))
+  have hm := B.third_term_alternative
+  norm_num [betaContactConstant,betaWronskianConstant] at hc hm
+  unfold betaD at hD
+  have hi := B.middle_high (by decide)
+  have neg : ρ≤-1 := by
+    by_contra! h
+    have low : 0≤ρ := by omega
+    have hi : ρ≤1 := by omega
+    interval_cases ρ <;> omega
+  rcases hm with h|h|h <;> omega
+
+theorem small_node_four47 {k : ℕ} {a H ρ τ y θ γ m h : ℤ}
     (B : BetaNodeOrders k a H ρ τ y θ γ m) (hk : k≤3)
-    (level : h=1 ∨ h=2 ∨ h=4) (hd : h ∣ τ)
+    (level : h=1 ∨ h=2 ∨ h=4) (hd : h ∣ τ) (spec : h=4)
     (hL : 0 ≤ betaNodeL k a ρ τ)
     (h0 : k = 0 → 1 ≤ betaNodeL k a ρ τ)
     (h3 : k = 3 → 6 ≤ betaNodeL k a ρ τ)
     (ho : τ = 0 → a % 2 = 1 → 1 ≤ betaNodeL k a ρ τ)
     (one : k=1 → betaD a ρ τ= -8 → a+1≤H) :
-    657100*(a%2)≤small42 h a H ρ τ y+jointIndicator42 k := by
+    700400*(a%2)+penalty47 k a≤smallFour47 h a H ρ τ y+jointIndicator42 k := by
   have ha := B.leading_nonnegative
   have ht := B.numerator_order
   have hy := B.source_order
   have hh := B.middle_lower
   have hh4 : h≤4 := by omega
   have lo : 0≤y := by split_ifs at hy <;> omega
-  unfold small42 betaNodeL at *
-  interval_cases k <;> norm_num [jointIndicator42,betaNodeIndicator] at hL h0 h3 ho ⊢
-  · clear * - h0 hh hh4 hy; unfold betaD at *; split_ifs at hy <;> omega
+  have ba : a%2=1 → 0<τ → 0≤H := by
+    intro odd pos
+    rw [ite_eq_left pos] at hy
+    have wr := B.wronskian_order
+    omega
+  have lg : τ=0 ∨ (0<τ ∧ τ≤4) ∨ (5≤τ ∧ (h≤2 ∨ 8≤τ)) := by
+    rcases level with h|h|h <;> subst h <;> omega
+  unfold smallFour47 betaNodeL at *
+  interval_cases k <;> norm_num [jointIndicator42,betaNodeIndicator,penalty47] at hL h0 h3 ho ⊢
+  · clear * - h0 hh hh4 hy ht hd level ba lg; unfold betaD at *
+    by_cases odd : a%2=1
+    · by_cases pos : 0<τ
+      · have bl := ba odd pos
+        rw [ite_eq_left pos] at hy
+        omega
+      omega
+    split_ifs at hy <;> omega
   · by_cases hard : betaD a ρ τ= -8
     · obtain ⟨pos,_⟩ := k1_limit42 B hard
       have ex := excess42 ha ht level hd (Or.inr hard)
       have := one rfl hard
       rw [ite_eq_left pos] at hy
       unfold betaD at *
+      by_cases sm : a≤8
+      · interval_cases a <;> rcases level with h|h|h <;> subst h <;> omega
       omega
-    · clear * - hard hL hh hh4 hy; unfold betaD at *; split_ifs at hy <;> omega
+    · clear * - hard hL hh hh4 hy ht hd level ba lg; unfold betaD at *
+      by_cases odd : a%2=1
+      · by_cases pos : 0<τ
+        · have bl := ba odd pos
+          rw [ite_eq_left pos] at hy
+          omega
+        omega
+      split_ifs at hy <;> omega
   · have hi := B.middle_high (by decide)
     by_cases hard : betaD a ρ τ=0
     · by_cases pos : 0<τ
@@ -1868,20 +1924,32 @@ theorem small_node42 {k : ℕ} {a H ρ τ y θ γ m h : ℤ}
         by_cases rr : 0<ρ
         · rcases level with h|h|h <;> subst h <;> omega
         omega
+      have az := zero_two47 B hard pos
       omega
-    · clear * - hard hL hi hh4 hy; unfold betaD at *; split_ifs at hy <;> omega
+    · by_cases mid : τ=4 ∧ betaD a ρ τ=4 ∧ a%2=1
+      · have bump := k2_mid47 B mid.2.1 mid.1 mid.2.2
+        rw [ite_eq_left (by omega)] at hy
+        unfold betaD at *
+        split_ifs <;> omega
+      clear * - hard hL hi hh4 hy mid ht hd level; unfold betaD at *
+      rcases level with h|h|h <;> subst h <;> split_ifs at hy ⊢ <;> omega
   · clear * - h3 hh hh4 lo; unfold betaD at *; omega
 
-theorem small_ext42 {a H ρ τ y θ γ m h : ℤ}
+theorem small_ext_four47 {a H ρ τ y θ γ m h : ℤ}
     (B : BetaExteriorOrders a H ρ τ y θ γ m) (level : h=1 ∨ h=2 ∨ h=4) (hd : h ∣ τ)
     (hD : 0 ≤ betaD a ρ τ) (ho : τ = 0 → a % 2 = 1 → 1 ≤ betaD a ρ τ)
     (he : 0<τ→betaD a ρ τ=0→a%2=1→ρ≤-2) :
-    657100*(a%2)≤small42 h a H ρ τ y := by
+    700400*(a%2)≤smallFour47 h a H ρ τ y := by
   have ha := B.leading_nonnegative
   have ht := B.numerator_nonnegative
   have hy := B.source_order
   have hh := B.middle_nonnegative
-  unfold small42
+  have bo : a%2=1→0<τ→1≤H := by
+    intro odd pos
+    have hw := B.wronskian_order
+    have sy := B.source_unit_at_denominator_root pos
+    omega
+  unfold smallFour47
   by_cases hard : betaD a ρ τ=0
   · by_cases pos : 0<τ
     · have hmid := (ext_order42 B hard pos).1
@@ -1896,7 +1964,143 @@ theorem small_ext42 {a H ρ τ y θ γ m h : ℤ}
     have hw := B.wronskian_order
     have hc := B.middle_wronskian_contact
     rcases B.minimum_alternative with h|h|h <;> omega
+  by_cases odd : a%2=1
+  · by_cases pos : 0<τ
+    · have low := bo odd pos
+      rcases level with h|h|h <;> subst h <;> omega
+    omega
   rcases level with h|h|h <;> subst h <;> omega
+
+theorem small_node_two47 {k : ℕ} {a H ρ τ y θ γ m h : ℤ}
+    (B : BetaNodeOrders k a H ρ τ y θ γ m) (hk : k≤3)
+    (level : h=1 ∨ h=2 ∨ h=4) (hd : h ∣ τ) (spec : h≠4)
+    (hL : 0 ≤ betaNodeL k a ρ τ)
+    (h0 : k = 0 → 1 ≤ betaNodeL k a ρ τ)
+    (h3 : k = 3 → 6 ≤ betaNodeL k a ρ τ)
+    (ho : τ = 0 → a % 2 = 1 → 1 ≤ betaNodeL k a ρ τ)
+    (one : k=1 → betaD a ρ τ= -8 → a+1≤H) :
+    700400*(a%2)+penalty47 k a≤smallTwo47 h a H ρ τ y+jointIndicator42 k := by
+  have ha := B.leading_nonnegative
+  have ht := B.numerator_order
+  have hy := B.source_order
+  have hh := B.middle_lower
+  have hh4 : h≤2 := by omega
+  have lo : 0≤y := by split_ifs at hy <;> omega
+  have ba : a%2=1 → 0<τ → 0≤H := by
+    intro odd pos
+    rw [ite_eq_left pos] at hy
+    have wr := B.wronskian_order
+    omega
+  have lg : τ=0 ∨ (0<τ ∧ τ≤4) ∨ (5≤τ ∧ (h≤2 ∨ 8≤τ)) := by
+    rcases level with h|h|h <;> subst h <;> omega
+  unfold smallTwo47 betaNodeL at *
+  interval_cases k <;> norm_num [jointIndicator42,betaNodeIndicator,penalty47] at hL h0 h3 ho ⊢
+  · clear * - h0 hh hh4 hy ht hd level ba lg; unfold betaD at *
+    by_cases odd : a%2=1
+    · by_cases pos : 0<τ
+      · have bl := ba odd pos
+        rw [ite_eq_left pos] at hy
+        omega
+      omega
+    split_ifs at hy <;> omega
+  · by_cases hard : betaD a ρ τ= -8
+    · obtain ⟨pos,_⟩ := k1_limit42 B hard
+      have ex := excess42 ha ht level hd (Or.inr hard)
+      have := one rfl hard
+      rw [ite_eq_left pos] at hy
+      unfold betaD at *
+      by_cases sm : a≤8
+      · interval_cases a <;> rcases level with h|h|h <;> subst h <;> omega
+      omega
+    · clear * - hard hL hh hh4 hy ht hd level ba lg; unfold betaD at *
+      by_cases odd : a%2=1
+      · by_cases pos : 0<τ
+        · have bl := ba odd pos
+          rw [ite_eq_left pos] at hy
+          omega
+        omega
+      split_ifs at hy <;> omega
+  · have hi := B.middle_high (by decide)
+    by_cases hard : betaD a ρ τ=0
+    · by_cases pos : 0<τ
+      · have ex := excess42 ha ht level hd (Or.inl hard)
+        have hmid := (k2_order42 B hard pos).1
+        rw [ite_eq_left pos] at hy
+        unfold betaD at *
+        by_cases rr : 0<ρ
+        · rcases level with h|h|h <;> subst h <;> omega
+        omega
+      have az := zero_two47 B hard pos
+      omega
+    · by_cases mid : τ=4 ∧ betaD a ρ τ=4 ∧ a%2=1
+      · have bump := k2_mid47 B mid.2.1 mid.1 mid.2.2
+        rw [ite_eq_left (by omega)] at hy
+        unfold betaD at *
+        split_ifs <;> omega
+      clear * - hard hL hi hh4 hy mid ht hd level; unfold betaD at *
+      rcases level with h|h|h <;> subst h <;> split_ifs at hy ⊢ <;> omega
+  · clear * - h3 hh hh4 lo; unfold betaD at *; omega
+
+theorem small_ext_two47 {a H ρ τ y θ γ m h : ℤ}
+    (B : BetaExteriorOrders a H ρ τ y θ γ m) (level : h=1 ∨ h=2 ∨ h=4) (hd : h ∣ τ) (spec : h≠4)
+    (hD : 0 ≤ betaD a ρ τ) (ho : τ = 0 → a % 2 = 1 → 1 ≤ betaD a ρ τ)
+    (he : 0<τ→betaD a ρ τ=0→a%2=1→ρ≤-2) :
+    700400*(a%2)≤smallTwo47 h a H ρ τ y := by
+  have ha := B.leading_nonnegative
+  have ht := B.numerator_nonnegative
+  have hy := B.source_order
+  have hh := B.middle_nonnegative
+  have bo : a%2=1→0<τ→1≤H := by
+    intro odd pos
+    have hw := B.wronskian_order
+    have sy := B.source_unit_at_denominator_root pos
+    omega
+  unfold smallTwo47
+  by_cases hard : betaD a ρ τ=0
+  · by_cases pos : 0<τ
+    · have hmid := (ext_order42 B hard pos).1
+      have ex := excess42 ha ht level hd (Or.inl hard)
+      have heq := he pos hard
+      unfold betaD at *
+      omega
+    omega
+  unfold betaD at *
+  by_cases mid : τ=4 ∧ 8*a+20*ρ-8*τ=4 ∧ a%2=1
+  · have sy := B.source_unit_at_denominator_root (by omega)
+    have hw := B.wronskian_order
+    have hc := B.middle_wronskian_contact
+    rcases B.minimum_alternative with h|h|h <;> omega
+  by_cases odd : a%2=1
+  · by_cases pos : 0<τ
+    · have low := bo odd pos
+      rcases level with h|h|h <;> subst h <;> omega
+    omega
+  rcases level with h|h|h <;> subst h <;> omega
+
+
+theorem small_node42 {k : ℕ} {a H ρ τ y θ γ m h : ℤ}
+    (B : BetaNodeOrders k a H ρ τ y θ γ m) (hk : k≤3)
+    (level : h=1 ∨ h=2 ∨ h=4) (hd : h ∣ τ)
+    (hL : 0 ≤ betaNodeL k a ρ τ)
+    (h0 : k = 0 → 1 ≤ betaNodeL k a ρ τ)
+    (h3 : k = 3 → 6 ≤ betaNodeL k a ρ τ)
+    (ho : τ = 0 → a % 2 = 1 → 1 ≤ betaNodeL k a ρ τ)
+    (one : k=1 → betaD a ρ τ= -8 → a+1≤H) :
+    700400*(a%2)+penalty47 k a≤small42 h a H ρ τ y+jointIndicator42 k := by
+  unfold small42
+  split
+  · exact small_node_four47 B hk level hd (by assumption) hL h0 h3 ho one
+  · exact small_node_two47 B hk level hd (by assumption) hL h0 h3 ho one
+
+theorem small_ext42 {a H ρ τ y θ γ m h : ℤ}
+    (B : BetaExteriorOrders a H ρ τ y θ γ m) (level : h=1 ∨ h=2 ∨ h=4) (hd : h ∣ τ)
+    (hD : 0 ≤ betaD a ρ τ) (ho : τ = 0 → a % 2 = 1 → 1 ≤ betaD a ρ τ)
+    (he : 0<τ→betaD a ρ τ=0→a%2=1→ρ≤-2) :
+    700400*(a%2)≤small42 h a H ρ τ y := by
+  unfold small42
+  split
+  · exact small_ext_four47 B level hd hD ho he
+  · exact small_ext_two47 B level hd (by assumption) hD ho he
 
 theorem ext_odd45 {a H ρ τ y θ γ m : ℤ}
     (B : BetaExteriorOrders a H ρ τ y θ γ m) (hard : betaD a ρ τ=0)
@@ -1949,27 +2153,27 @@ theorem node32 {k : ℕ} {a H ρ τ y θ γ m bonus : ℤ}
     (ho : τ = 0 → a % 2 = 1 → 1 ≤ betaNodeL k a ρ τ)
     (one : k=1 → betaD a ρ τ= -8 → a+1≤H)
     (credit : ℤ) (nc : 0 ≤ credit)
-    (gain : ((k=1 ∧ 2≤a) ∨ (k=2 ∧ 1≤a)) → 1≤H → 8≤τ → 132000≤credit)
+    (gain : ((k=1 ∧ 2≤a) ∨ (k=2 ∧ 1≤a)) → 1≤H → 8≤τ → 124000≤credit)
     (more : bonus=constant16 a H ρ τ y ∨
       ∃ φ : ℤ, bonus=active32 a H ρ τ y φ ∧ -((a+y+ρ)%2)≤φ ∧
        (y=1→a≤τ→0≤ρ→2*ρ≤τ→8≤τ→m≤2*τ-ρ-1→4*τ-2*ρ-a-6≤4*φ)) :
-    657100*(a%2)≤bonus+jointIndicator42 k+credit := by
+    700400*(a%2)+penalty47 k a≤bonus+jointIndicator42 k+credit := by
   have ha := B.leading_nonnegative
   have ht := B.numerator_order
   have hy := B.source_order
   have hh := B.middle_lower
   have lo : 0≤y := by split_ifs at hy <;> omega
-  have soft : 499930*betaD a ρ τ-560≤bonus ∨ 499080*betaD a ρ τ-15210≤bonus := by
+  have soft : 499550*betaD a ρ τ-3600≤bonus ∨ 499200*betaD a ρ τ-6400≤bonus := by
     unfold constant16 active32 at more
     rcases more with eq|⟨φ,eq,low,_⟩ <;> omega
   unfold betaNodeL at *
-  interval_cases k <;> norm_num [jointIndicator42,betaNodeIndicator] at hL h0 h3 ho ⊢
+  interval_cases k <;> norm_num [jointIndicator42,betaNodeIndicator,penalty47] at hL h0 h3 ho ⊢
   · clear * - nc soft h0; unfold betaD at *; omega
   · by_cases hard : betaD a ρ τ= -8
     · obtain ⟨pos,lim⟩ := k1_limit42 B hard
       have hmid := one rfl hard
       rw [ite_eq_left pos] at hy
-      have pay : 2≤a → 132000≤credit := fun a2 => gain (Or.inl ⟨rfl,a2⟩) (by omega) (by omega)
+      have pay : 2≤a → 124000≤credit := fun a2 => gain (Or.inl ⟨rfl,a2⟩) (by omega) (by omega)
       clear * - nc pay hard pos lim hmid hy hd more ha
       unfold constant16 active32 betaD at *
       rcases more with eq|⟨φ,eq,low,extra⟩
@@ -1994,7 +2198,7 @@ theorem node32 {k : ℕ} {a H ρ τ y θ γ m bonus : ℤ}
     · by_cases pos : 0<τ
       · obtain ⟨hmid,lim⟩ := k2_order42 B hard pos
         rw [ite_eq_left pos] at hy
-        have pay : 1≤a → 132000≤credit := fun a2 => gain (Or.inr ⟨rfl,a2⟩) (by omega) (by omega)
+        have pay : 1≤a → 124000≤credit := fun a2 => gain (Or.inr ⟨rfl,a2⟩) (by omega) (by omega)
         clear * - nc pay hard pos lim hmid hy hd more ha
         unfold constant16 active32 betaD at *
         rcases more with eq|⟨φ,eq,low,extra⟩
@@ -2008,7 +2212,8 @@ theorem node32 {k : ℕ} {a H ρ τ y θ γ m bonus : ℤ}
         have ht16 : 32≤τ := by omega
         by_cases odd : a%2=1 <;> omega
       rw [ite_eq_right pos] at hy
-      clear * - nc pos hard hy ht hh2 ho more ha
+      have az := zero_two47 B hard pos
+      clear * - nc pos hard hy ht hh2 ho more ha az
       unfold constant16 active32 betaD at *
       rcases more with eq|⟨φ,eq,low,_⟩ <;> omega
     · clear * - nc hard hL soft; unfold betaD at *; omega
@@ -2020,7 +2225,7 @@ theorem ext32 {a H ρ τ y θ γ m bonus : ℤ}
     (he : 0<τ→betaD a ρ τ=0→a%2=1→ρ≤-2)
     (more : (bonus=constant16 a H ρ τ y ∧ (a+y+ρ)%2=0) ∨
       ∃ φ : ℤ, bonus=active32 a H ρ τ y φ ∧ -((a+y+ρ)%2)≤φ) :
-    657100*(a%2)≤bonus := by
+    700400*(a%2)≤bonus := by
   have ha := B.leading_nonnegative
   have ht := B.numerator_nonnegative
   have hy := B.source_order
@@ -2079,27 +2284,27 @@ theorem node8 {k : ℕ} {a H ρ τ y θ γ m bonus : ℤ}
     (ho : τ = 0 → a % 2 = 1 → 1 ≤ betaNodeL k a ρ τ)
     (one : k=1 → betaD a ρ τ= -8 → a+1≤H)
     (credit : ℤ) (nc : 0 ≤ credit)
-    (gain : ((k=1 ∧ 2≤a) ∨ (k=2 ∧ 1≤a)) → 1≤H → 8≤τ → 132000≤credit)
-    (more : (bonus=constant8 a H ρ τ y ∧ (a+y+ρ)%2=0 ∧ (k=2→a=3→ρ=2→τ=8→8≤H)) ∨
+    (gain : ((k=1 ∧ 2≤a) ∨ (k=2 ∧ 1≤a)) → 1≤H → 8≤τ → 124000≤credit)
+    (more : (bonus=constant8 a H ρ τ y ∧ (a+y+ρ)%2=0 ∧ (k=2→2≤ρ→8*a+20*ρ-8*τ=0→a+5≤H)) ∨
       ∃ φ : ℤ, bonus=active8 a H ρ τ y φ ∧ -((a+y+ρ)%2)≤φ ∧
        (y=1→a≤τ→0≤ρ→2*ρ≤τ→8≤τ→m≤2*τ-ρ-1→4*τ-2*ρ-a-6≤4*φ)) :
-    657100*(a%2)≤bonus+jointIndicator42 k+credit := by
+    700400*(a%2)+penalty47 k a≤bonus+jointIndicator42 k+credit := by
   have ha := B.leading_nonnegative
   have ht := B.numerator_order
   have hy := B.source_order
   have hh := B.middle_lower
   have lo : 0≤y := by split_ifs at hy <;> omega
-  have soft : 490000*betaD a ρ τ-655000≤bonus ∨ 494840*betaD a ρ τ-340000≤bonus := by
+  have soft : 480650*betaD a ρ τ-800000≤bonus ∨ 495150*betaD a ρ τ-230000≤bonus := by
     unfold constant8 active8 at more
     rcases more with ⟨eq,_⟩|⟨φ,eq,low,_⟩ <;> omega
   unfold betaNodeL at *
-  interval_cases k <;> norm_num [jointIndicator42,betaNodeIndicator] at hL h0 h3 ho ⊢
+  interval_cases k <;> norm_num [jointIndicator42,betaNodeIndicator,penalty47] at hL h0 h3 ho ⊢
   · clear * - nc soft h0; unfold betaD at *; omega
   · by_cases hard : betaD a ρ τ= -8
     · obtain ⟨pos,lim⟩ := k1_limit42 B hard
       have hmid := one rfl hard
       rw [ite_eq_left pos] at hy
-      have pay : 2≤a → 132000≤credit := fun a2 => gain (Or.inl ⟨rfl,a2⟩) (by omega) (by omega)
+      have pay : 2≤a → 124000≤credit := fun a2 => gain (Or.inl ⟨rfl,a2⟩) (by omega) (by omega)
       clear * - nc hard pos lim hmid hy hd more ha pay
       unfold constant8 active8 betaD at *
       rcases more with ⟨eq,even,deep⟩|⟨φ,eq,low,extra⟩
@@ -2122,11 +2327,12 @@ theorem node8 {k : ℕ} {a H ρ τ y θ γ m bonus : ℤ}
       · obtain ⟨hmid,lim⟩ := k2_order42 B hard pos
         rw [ite_eq_left pos] at hy
         clear * - nc hard pos lim hmid hy hd more ha gain
-        have pay : 1≤a → 132000≤credit := fun a2 => gain (Or.inr ⟨rfl,a2⟩) (by omega) (by omega)
+        have pay : 1≤a → 124000≤credit := fun a2 => gain (Or.inr ⟨rfl,a2⟩) (by omega) (by omega)
         unfold constant8 active8 betaD at *
         rcases more with ⟨eq,even,deep⟩|⟨φ,eq,low,extra⟩
-        · by_cases lev : τ=8
-          · have hh := deep rfl
+        · have dh := deep rfl
+          by_cases lev : τ=8
+          · have hh := dh
             by_cases p : a≤6
             · interval_cases a <;> omega
             omega
@@ -2140,10 +2346,11 @@ theorem node8 {k : ℕ} {a H ρ τ y θ γ m bonus : ℤ}
           omega
         by_cases odd : a%2=1 <;> omega
       rw [ite_eq_right pos] at hy
-      clear * - nc pos hard hy ht hh2 ho more ha
+      have az := zero_two47 B hard pos
+      clear * - nc pos hard hy ht hh2 ho more ha az
       unfold constant8 active8 betaD at *
       rcases more with ⟨eq,_⟩|⟨φ,eq,low,_⟩ <;> omega
-    · have extra : 490000*betaD a ρ τ-655000≤bonus ∨ 494840*betaD a ρ τ-340000≤bonus := by
+    · have extra : 480650*betaD a ρ τ-800000≤bonus ∨ 495150*betaD a ρ τ-230000≤bonus := by
         unfold constant8 active8 at more
         rcases more with ⟨eq,_⟩|⟨φ,eq,low,_⟩ <;> omega
       clear * - nc hard hL extra; unfold betaD at *; omega
@@ -2155,7 +2362,7 @@ theorem ext8 {a H ρ τ y θ γ m bonus : ℤ}
     (he : 0<τ→betaD a ρ τ=0→a%2=1→ρ≤-2)
     (more : (bonus=constant8 a H ρ τ y ∧ (a+y+ρ)%2=0) ∨
       ∃ φ : ℤ, bonus=active8 a H ρ τ y φ ∧ -((a+y+ρ)%2)≤φ) :
-    657100*(a%2)≤bonus := by
+    700400*(a%2)≤bonus := by
   have ha := B.leading_nonnegative
   have ht := B.numerator_nonnegative
   have hy := B.source_order
@@ -2217,27 +2424,27 @@ theorem node16 {k : ℕ} {a H ρ τ y θ γ m bonus : ℤ}
     (ho : τ = 0 → a % 2 = 1 → 1 ≤ betaNodeL k a ρ τ)
     (one : k=1 → betaD a ρ τ= -8 → a+1≤H)
     (credit : ℤ) (nc : 0 ≤ credit)
-    (gain : ((k=1 ∧ 2≤a) ∨ (k=2 ∧ 1≤a)) → 1≤H → 8≤τ → 132000≤credit)
+    (gain : ((k=1 ∧ 2≤a) ∨ (k=2 ∧ 1≤a)) → 1≤H → 8≤τ → 124000≤credit)
     (more : bonus=constant16 a H ρ τ y ∨
       ∃ φ : ℤ, bonus=active16 a H ρ τ y φ ∧ -((a+y+ρ)%2)≤φ ∧
        (y=1→a≤τ→0≤ρ→2*ρ≤τ→8≤τ→m≤2*τ-ρ-1→4*τ-2*ρ-a-6≤4*φ)) :
-    657100*(a%2)≤bonus+jointIndicator42 k+credit := by
+    700400*(a%2)+penalty47 k a≤bonus+jointIndicator42 k+credit := by
   have ha := B.leading_nonnegative
   have ht := B.numerator_order
   have hy := B.source_order
   have hh := B.middle_lower
   have lo : 0≤y := by split_ifs at hy <;> omega
-  have soft : 499930*betaD a ρ τ-560≤bonus ∨ 498080*betaD a ρ τ-141000≤bonus := by
+  have soft : 499550*betaD a ρ τ-3600≤bonus ∨ 498450*betaD a ρ τ-19050≤bonus := by
     unfold constant16 active16 at more
     rcases more with eq|⟨φ,eq,low,_⟩ <;> omega
   unfold betaNodeL at *
-  interval_cases k <;> norm_num [jointIndicator42,betaNodeIndicator] at hL h0 h3 ho ⊢
+  interval_cases k <;> norm_num [jointIndicator42,betaNodeIndicator,penalty47] at hL h0 h3 ho ⊢
   · clear * - nc soft h0; unfold betaD at *; omega
   · by_cases hard : betaD a ρ τ= -8
     · obtain ⟨pos,lim⟩ := k1_limit42 B hard
       have hmid := one rfl hard
       rw [ite_eq_left pos] at hy
-      have pay : 2≤a → 132000≤credit := fun a2 => gain (Or.inl ⟨rfl,a2⟩) (by omega) (by omega)
+      have pay : 2≤a → 124000≤credit := fun a2 => gain (Or.inl ⟨rfl,a2⟩) (by omega) (by omega)
       clear * - nc pay hard pos lim hmid hy hd more ha
       unfold constant16 active16 betaD at *
       rcases more with eq|⟨φ,eq,low,extra⟩
@@ -2265,7 +2472,7 @@ theorem node16 {k : ℕ} {a H ρ τ y θ γ m bonus : ℤ}
     · by_cases pos : 0<τ
       · obtain ⟨hmid,lim⟩ := k2_order42 B hard pos
         rw [ite_eq_left pos] at hy
-        have pay : 1≤a → 132000≤credit := fun a2 => gain (Or.inr ⟨rfl,a2⟩) (by omega) (by omega)
+        have pay : 1≤a → 124000≤credit := fun a2 => gain (Or.inr ⟨rfl,a2⟩) (by omega) (by omega)
         clear * - nc pay hard pos lim hmid hy hd more ha
         unfold constant16 active16 betaD at *
         rcases more with eq|⟨φ,eq,low,extra⟩
@@ -2284,7 +2491,8 @@ theorem node16 {k : ℕ} {a H ρ τ y θ γ m bonus : ℤ}
           rcases cases with rfl|rfl|rfl <;> omega
         omega
       rw [ite_eq_right pos] at hy
-      clear * - nc pos hard hy ht hh2 ho more ha
+      have az := zero_two47 B hard pos
+      clear * - nc pos hard hy ht hh2 ho more ha az
       unfold constant16 active16 betaD at *
       rcases more with eq|⟨φ,eq,low,_⟩ <;> omega
     · clear * - nc hard hL soft; unfold betaD at *; omega
@@ -2296,7 +2504,7 @@ theorem ext16 {a H ρ τ y θ γ m bonus : ℤ}
     (he : 0<τ→betaD a ρ τ=0→a%2=1→ρ≤-2)
     (more : (bonus=constant16 a H ρ τ y ∧ (a+y+ρ)%2=0) ∨
       ∃ φ : ℤ, bonus=active16 a H ρ τ y φ ∧ -((a+y+ρ)%2)≤φ ∧ (a=6→ρ=4→τ=16→3≤φ)) :
-    657100*(a%2)≤bonus := by
+    700400*(a%2)≤bonus := by
   have ha := B.leading_nonnegative
   have ht := B.numerator_nonnegative
   have hy := B.source_order

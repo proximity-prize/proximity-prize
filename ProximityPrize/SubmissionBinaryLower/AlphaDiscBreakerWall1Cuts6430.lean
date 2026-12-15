@@ -359,7 +359,7 @@ theorem native_terminal_wall1_complete_global_6436
     Wall1RowII6434 degR zDen degK degU degY nLow nThree ∨
     (Wall1RowIII6438 degR zDen degK degU degY nLow nThree ((D.n1 : ℤ) : ℚ) ∧
       Wall1RowLossEven72_6430 degR zDen degK degU degY nLow nThree ∧
-      Wall1RowMass6435 degR zDen degK degU degY nLow nThree) := by
+      Wall1RowMass6435 degR zDen degK degU degY nLow nThree ∧ rationalDerivative root = 0) := by
   by_cases hdr : rationalDerivative root = 0
   · exact Or.inr (Or.inr ⟨
       native_terminal_wall1_III_global_6438 data p0 bn qn p2 q2 r2 Tn norm
@@ -367,7 +367,7 @@ theorem native_terminal_wall1_complete_global_6436
       native_terminal_wall1_lossEven72_global_6430 data p0 bn qn p2 q2 r2 Tn norm
         width cap primitive j level J e Jn en df gPow dPow C₄ root cPow ratioPow hdr,
       native_terminal_wall1_mass_global_6435 data p0 bn qn p2 q2 r2 Tn norm
-        width cap primitive j level J e Jn en df gPow dPow C₄ root cPow ratioPow⟩)
+        width cap primitive j level J e Jn en df gPow dPow C₄ root cPow ratioPow, hdr⟩)
   · by_cases hR : hasseR (J.map jK) (e.map jK) (ratModel root).num (ratModel root).denom = 0
     · exact Or.inr (Or.inl (native_terminal_wall1_II_global_6434 data p0 bn qn p2 q2 r2 Tn norm
         width cap primitive j level J e Jn en df gPow dPow C₄ root cPow ratioPow hdr hR))

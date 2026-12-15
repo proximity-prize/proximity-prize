@@ -4,7 +4,7 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceOddLocal6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfHighThreeProfile6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceBetaSource6407
 import ProximityPrize.SubmissionBinaryLower.NativePlaceBetaValue6407
-import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceNormalize6407
+import ProximityPrize.SubmissionBinaryLower.NativePlaceNormalize6407
 
 -- Source unit NativePlaceContent6407.lean
 section UnitOfNativePlaceContent6407
@@ -306,7 +306,7 @@ local notation "E" => FractionRing K[X]
 
 /-- The actual zero-P₀ fourth-power companion equation. -/
 theorem native_zero_P0_companion {D : KerD45Data} (S : KerD45Syzygy D) (p0 : S.P0=0)
-    (gate : 7*D.W_F+2097152+8 < 8*(D.n2+2*D.n3)+3*D.n3+23*wY)
+    (gate : FourthForm47 D)
     (p q r : K[X])
     (pd : p^2=(D.gj 2*D.gj 0).derivative) (qd : q^2=(D.gj 2*D.gj 1).derivative)
     (rd : r^2=(D.gj 1*D.gj 0).derivative) :
@@ -331,7 +331,7 @@ theorem native_zero_P0_companion {D : KerD45Data} (S : KerD45Syzygy D) (p0 : S.P
     have h := locator_degree
     rw [z,natDegree_zero] at h
     omega)
-  obtain ⟨R,T,form⟩ := native_fourth_normal_form_of_profile S gate
+  obtain ⟨R,T,form⟩ := native_fourth_normal_form_of_47 S gate (Or.inl p0)
   obtain ⟨gamma,gamma4,line⟩ := native_normalized_plane_fourth S p q pd qd R T form
   let rootK := a*(planeMap (C gamma)*R)^2
   have line' : planeMap q*v+planeMap p=M*rootK := by
@@ -383,7 +383,7 @@ theorem native_zero_P0_companion {D : KerD45Data} (S : KerD45Syzygy D) (p0 : S.P
 
 /-- The native beta quartic identity from the actual plane and determinant. -/
 theorem native_beta_quartic_value {D : KerD45Data} (S : KerD45Syzygy D) (p0 : S.P0=0)
-    (gate : 7*D.W_F+2097152+8 < 8*(D.n2+2*D.n3)+3*D.n3+23*wY)
+    (gate : FourthForm47 D)
     (p q r d e Mn : K[X]) (qn : q≠0) (dn : d≠0) (en : e≠0)
     (pd : p^2=(D.gj 2*D.gj 0).derivative) (qd : q^2=(D.gj 2*D.gj 1).derivative)
     (rd : r^2=(D.gj 1*D.gj 0).derivative) (source : Mn=Ndom*e^8+d^8)
@@ -517,7 +517,7 @@ theorem NativeFlatBetaData.degree_rootK_Q2 {D : KerD45Data} {S : KerD45Syzygy D}
 squarefree source, with no chosen ratio in the hypotheses. -/
 theorem native_zero_P0_beta_split {D : KerD45Data} (S : KerD45Syzygy D)
     (p0 : S.P0=0) (bn : D.gj 1≠0)
-    (highGate : 7*D.W_F+2097152+8 < 8*(D.n2+2*D.n3)+3*D.n3+23*wY)
+    (highGate : FourthForm47 D)
     (widthGate : D.W_F+1-5*wY+2*(D.n0+D.n1)<469000)
     (p q r : K[X]) (pd : p^2=(D.gj 2*D.gj 0).derivative) (qd : q^2=(D.gj 2*D.gj 1).derivative)
     (rd : r^2=(D.gj 1*D.gj 0).derivative) :
@@ -555,7 +555,7 @@ theorem native_zero_P0_beta_split {D : KerD45Data} (S : KerD45Syzygy D)
 This rules out a nonzero derivative of `q*O` without any place estimates. -/
 theorem native_zero_P0_beta_trichotomy {D : KerD45Data} (S : KerD45Syzygy D)
     (p0 : S.P0=0) (bn : D.gj 1≠0)
-    (highGate : 7*D.W_F+2097152+8 < 8*(D.n2+2*D.n3)+3*D.n3+23*wY)
+    (highGate : FourthForm47 D)
     (widthGate : D.W_F+1-5*wY+2*(D.n0+D.n1)<469000)
     (p q r : K[X]) (pd : p^2=(D.gj 2*D.gj 0).derivative) (qd : q^2=(D.gj 2*D.gj 1).derivative)
     (rd : r^2=(D.gj 1*D.gj 0).derivative) :
@@ -623,7 +623,7 @@ local notation (priority := high) "X" => Polynomial.X
 companion vanishes. The remaining component is nonzero and gives the pure
 quartic value at the genuine rational plane. -/
 theorem native_zero_P0_square_normal_form {D : KerD45Data} (S : KerD45Syzygy D) (p0 : S.P0=0)
-    (gate : 7*D.W_F+2097152+8<8*(D.n2+2*D.n3)+3*D.n3+23*wY)
+    (gate : FourthForm47 D)
     (p q r : K[X]) (qn : q≠0)
     (p2 : p^2=(D.gj 2*D.gj 0).derivative) (q2 : q^2=(D.gj 2*D.gj 1).derivative)
     (r2 : r^2=(D.gj 1*D.gj 0).derivative)

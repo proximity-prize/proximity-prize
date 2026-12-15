@@ -47,16 +47,16 @@ private theorem sum_extension (u : E) (un : u≠0) (s : Finset L) (h : support (
 
 
 def BetaObjective (D : KerD45Data) : Prop :=
-    261607000000 < 1000000*((D.W_F:ℤ)-5242874)+1957222*(D.n0:ℤ)+978339*(D.n1:ℤ)-
-      981694*(D.n3:ℤ)-164275*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)
+    261244000000 < 1000000*((D.W_F:ℤ)-5242874)+1915500*(D.n0:ℤ)+956700*(D.n1:ℤ)-
+      964400*(D.n3:ℤ)-175100*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)
 
 private theorem project (t k e l n m v z : ℤ) (hn : 0≤n) (hm : 0≤m) (hv : 0≤v)
     (hw : t+2*(n+m)<469000) (hz : z≤t) (hl : l=n+m) (first : 6*v≤k+e+4*l)
     (second : 5*v+z≤k+e+5*l) (upper : k+e≤4*t-1048576)
-    (third : 6*v≤e+2*t+2*l) (noCross : 1000000*t+2501795*n+1250810*m-1061750*v-56231*z < 283936*1000000)
-    (noLead : 1000000*t+2486880*n+1243338*m-1104114*v-63521*z < 280716*1000000)
+    (third : 6*v≤e+2*t+2*l) (odd : 5*v+z≤e+2*t+3*l) (noCross : 1000000*t+2501795*n+1250811*m-1061750*v-56231*z < 284650*1000000)
+    (noLead : 1000000*t+2486881*n+1243338*m-1104114*v-63521*z < 281376*1000000)
     (cap : k+e≤6*t+2*l-2097152 ∨ e≤2*t-1048576) :
-    261607000000 < 1000000*t+1957222*n+978339*m-981694*v-164275*z := by
+    261244000000 < 1000000*t+1915500*n+956700*m-964400*v-175100*z := by
   rcases cap with c|c <;> linarith
 
 private theorem upper {D : KerD45Data} (S : KerD45Syzygy D)
@@ -141,14 +141,17 @@ theorem nonzero_square_objective {D : KerD45Data} {s : KerD45Syzygy D} {p q r : 
   have row (x : L) := square_places d p0 bn qn p2 q2 r2 cap primitive x
   have h := Finset.sum_le_sum (s:=set) (fun x _ => (row x).1)
   have h₂ := Finset.sum_le_sum (s:=set) (fun x _ => (row x).2.1)
-  have h₃ := Finset.sum_le_sum (s:=set) (fun x _ => (row x).2.2)
+  have h₃ := Finset.sum_le_sum (s:=set) (fun x _ => (row x).2.2.1)
+  have h₄ := Finset.sum_le_sum (s:=set) (fun x _ => (row x).2.2.2)
   change (∑ x∈set, 6*alphaThreeCredit D x) ≤
     ∑ x∈set, (ord x (ext k)+ord x (ext u)+ord x (ext Q)+4*squarePolarAllowance D x) at h
   change (∑ x∈set, (5*alphaThreeCredit D x+odd x)) ≤
     ∑ x∈set, (ord x (ext k)+ord x (ext u)+ord x (ext Q)+5*squarePolarAllowance D x) at h₂
   change (∑ x∈set, 6*alphaThreeCredit D x) ≤
     ∑ x∈set, (ord x (ext u)+3*ord x (ext Q)+2*squarePolarAllowance D x) at h₃
-  simp only [Finset.sum_add_distrib,←Finset.mul_sum,ks,us,qs,three,osum] at h h₂ h₃
+  change (∑ x∈set, (5*alphaThreeCredit D x+odd x)) ≤
+    ∑ x∈set, (ord x (ext u)+3*ord x (ext Q)+3*squarePolarAllowance D x) at h₄
+  simp only [Finset.sum_add_distrib,←Finset.mul_sum,ks,us,qs,three,osum] at h h₂ h₃ h₄
   let t := (D.W_F:ℤ)-5242874
   let l : ℤ := (D.n0+D.n1:ℕ)
   let ε := max 0 (spatialDegree (planeValue s)-wY)
@@ -182,16 +185,16 @@ theorem nonzero_square_objective {D : KerD45Data} {s : KerD45Syzygy D} {p q r : 
     have lo := D.hWF_lo
     change 5242875 ≤ D.W_F+1 at lo
     unfold z t; clear * - zcap lo; omega
-  by_cases matchCross : 283936*1000000 ≤ 1000000*t+2501795*(D.n0:ℤ)+1250810*(D.n1:ℤ)-
+  by_cases matchCross : 284650*1000000 ≤ 1000000*t+2501795*(D.n0:ℤ)+1250811*(D.n1:ℤ)-
       1061750*(D.n3:ℤ)-56231*z
   · exact Or.inl (Or.inl matchCross)
-  by_cases matchLead : 280716*1000000 ≤ 1000000*t+2486880*(D.n0:ℤ)+1243338*(D.n1:ℤ)-1104114*(D.n3:ℤ)-63521*z
+  by_cases matchLead : 281376*1000000 ≤ 1000000*t+2486881*(D.n0:ℤ)+1243338*(D.n1:ℤ)-1104114*(D.n3:ℤ)-63521*z
   · exact Or.inl (Or.inr (Or.inl matchLead))
   right
   exact project t (spatialDegree k) (spatialDegree Q+spatialDegree u) l D.n0 D.n1 D.n3 z
     (by positivity) (by positivity) (by positivity)
     (by unfold t; norm_num [wY] at width; omega) hz (by simp [l])
-    (by linarith only [h,slots]) (by linarith only [h₂,slots]) hu (by linarith only [h₃,slots,ql]) (lt_of_not_ge matchCross) (lt_of_not_ge matchLead) hi.2
+    (by linarith only [h,slots]) (by linarith only [h₂,slots]) hu (by linarith only [h₃,slots,ql]) (by linarith only [h₄,slots,ql]) (lt_of_not_ge matchCross) (lt_of_not_ge matchLead) hi.2
 
 end NativeGlobal311
 end ProximityPrize.SubmissionBinaryLower.Square6430

@@ -12,23 +12,18 @@ import ProximityPrize.SubmissionBinaryLower.NativeAlphaCompanionFinite6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaSecondInfinity6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaCompanionPlaces6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407ExteriorNative
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
 set_option autoImplicit false
 set_option maxHeartbeats 3100000
 set_option maxRecDepth 6200
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "E" => FractionRing K[X]
 attribute [local irreducible] Ndom
-
 private theorem nz (p : K[X]) (pn : p≠0) : planeMap p≠0 :=
   fun z => pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
-
 /-- Companion bound on the native signed degrees before selecting an interpolation plan. -/
 theorem native_companion_bound6430 {D : KerD45Data}
     (s : KerD45Syzygy D) (p0 : s.P0≠0)
@@ -43,26 +38,26 @@ theorem native_companion_bound6430 {D : KerD45Data}
     (Φn : A.secondPhi B≠0)
     (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<469000)
     (gateI : 3*((D.W_F:ℤ)-5242874)+4*((D.n0+D.n1:ℕ):ℤ)<1048576+(D.n3:ℤ))
-    (short46 : 1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+(D.n1:ℤ)) ≤ 299175000+1195*(D.n3:ℤ))
+    (short46 : 1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+(D.n1:ℤ)) ≤ 299825000+1195*(D.n3:ℤ))
     (cap : ∀ i,D.k i≤3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) :
-  283936*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2501795*(D.n0:ℤ)+1250810*(D.n1:ℤ)-
+  284650*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2501795*(D.n0:ℤ)+1250811*(D.n1:ℤ)-
       1061750*(D.n3:ℤ)-56231*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ) ∨
-  280716*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2486880*(D.n0:ℤ)+1243338*(D.n1:ℤ)-
+  281376*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2486881*(D.n0:ℤ)+1243338*(D.n1:ℤ)-
       1104114*(D.n3:ℤ)-63521*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ) ∨
-  273225*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2367093*(D.n0:ℤ)+1183417*(D.n1:ℤ)-
-      1140892*(D.n3:ℤ)-90690*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+113*(B6407H16Total.nativeExceptional D:ℤ) ∨
-  275559*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2418971*(D.n0:ℤ)+1209370*(D.n1:ℤ)-
+  266587*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2156902*(D.n0:ℤ)+1078262*(D.n1:ℤ)-
+      1072722*(D.n3:ℤ)-131563*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+60*(B6407H16Total.nativeExceptional D:ℤ) ∨
+  276124*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2418971*(D.n0:ℤ)+1209370*(D.n1:ℤ)-
       1148532*(D.n3:ℤ)-81618*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+124*(B6407H16Total.nativeExceptional D:ℤ) ∨
-  283121*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2539678*(D.n0:ℤ)+1269753*(D.n1:ℤ)-
-      1128014*(D.n3:ℤ)-60067*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+153*(B6407H16Total.nativeExceptional D:ℤ) ∨
-  278468*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2468949*(D.n0:ℤ)+1234372*(D.n1:ℤ)-
-      1135797*(D.n3:ℤ)-71136*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+140*(B6407H16Total.nativeExceptional D:ℤ) ∨
-  283953*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2548252*(D.n0:ℤ)+1274035*(D.n1:ℤ)-
+  284956*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2557810*(D.n0:ℤ)+1278825*(D.n1:ℤ)-
+      1148120*(D.n3:ℤ)-59318*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+147*(B6407H16Total.nativeExceptional D:ℤ) ∨
+  279085*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2468949*(D.n0:ℤ)+1234373*(D.n1:ℤ)-
+      1135797*(D.n3:ℤ)-71136*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+141*(B6407H16Total.nativeExceptional D:ℤ) ∨
+  284665*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2548253*(D.n0:ℤ)+1274035*(D.n1:ℤ)-
       1122040*(D.n3:ℤ)-57958*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+167*(B6407H16Total.nativeExceptional D:ℤ) ∨
-  280229*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2500940*(D.n0:ℤ)+1250356*(D.n1:ℤ)-
-      1150088*(D.n3:ℤ)-67482*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+26486*(B6407H16Total.nativeExceptional D:ℤ) := by
+  285123*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2557551*(D.n0:ℤ)+1278677*(D.n1:ℤ)-
+      1131422*(D.n3:ℤ)-58328*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+34683*(B6407H16Total.nativeExceptional D:ℤ) := by
   let t : ℤ := (D.W_F:ℤ)-5242874
   let l : ℤ := (D.n0+D.n1:ℕ)
   let a : ℤ := (D.gj 2).natDegree
@@ -213,15 +208,13 @@ theorem native_companion_bound6430 {D : KerD45Data}
       | root41 => exact Or.inl (Or.inl (Or.inr (Or.inl ⟨row,aux40,add45,add43⟩)))
       | tilt41 =>
         left; left
-        change 0 ≤ 4*(k-4*(D.n3:ℤ))-2*(-spatialDegree (nativeShiftedQuotient s q r))+a+13*l+dy+
-          2*(((NativeAlphaData.bound4 D s-2097152)/2+2*spatialDegree T)/4) at aux40
         have lo : 8*(((NativeAlphaData.bound4 D s-2097152)/2+2*spatialDegree T)/4) ≤
             NativeAlphaData.bound4 D s+4*ρ-4194304 := by
           unfold ρ
           clear * - ts
           omega
         refine Or.inr (Or.inr ⟨row,?_,?_,?_⟩)
-        · linarith only [aux40,lo]
+        · exact aux40
         · change 0 ≤ 17*(k-4*(D.n3:ℤ))-6*(-spatialDegree (nativeShiftedQuotient s q r))+4*a-4*z+58*l+4*dy+
             8*(((NativeAlphaData.bound4 D s-2097152)/2+2*spatialDegree T)/4)+4*spatialDegree T at add43
           have lt : 4*spatialDegree T ≤ 4*ρ-2097152 := by unfold ρ; linarith only [ts]
@@ -231,8 +224,6 @@ theorem native_companion_bound6430 {D : KerD45Data}
           linarith only [add45,lo]
       | even =>
         left; right
-
-
         have lo : 8*(((NativeAlphaData.bound4 D s-2097152)/2+2*spatialDegree T)/4) ≤
             NativeAlphaData.bound4 D s+4*ρ-4194304 := by
           unfold ρ
@@ -242,7 +233,9 @@ theorem native_companion_bound6430 {D : KerD45Data}
           8*(((NativeAlphaData.bound4 D s-2097152)/2+2*spatialDegree T)/4) at aux40
         change 0 ≤ 9*(k-4*(D.n3:ℤ))-4*pole+4*a-2*z+32*l-4*(D.n1:ℤ)+
           8*(((NativeAlphaData.bound4 D s-2097152)/2+2*spatialDegree T)/4)+4*((B6407H16Total.nativeExceptional D:ℤ)+D.n3) at row
-        exact ⟨add43,by linarith only [aux40,lo],by linarith only [row,lo]⟩
+        change 0 ≤ 21*(k-4*(D.n3:ℤ))-20*pole+6*a+4*d₂+68*l-4*(D.n1:ℤ)+
+          8*(((NativeAlphaData.bound4 D s-2097152)/2+2*spatialDegree T)/4) at add45
+        exact ⟨add43,by linarith only [aux40,lo],by linarith only [row,lo],by linarith only [add45,lo]⟩
       | product =>
         right; left
         change 0 ≤ 24*(k-4*(D.n3:ℤ))-24*pole+6*a+8*d₂-z+80*l-5*(D.n1:ℤ)+
@@ -252,7 +245,7 @@ theorem native_companion_bound6430 {D : KerD45Data}
           unfold ρ
           clear * - ts
           omega
-        change 0 ≤ 6*(k-4*(D.n3:ℤ))+3*a-z+20*l-2*(D.n1:ℤ)+
+        change 0 ≤ 12*(k-4*(D.n3:ℤ))-(-spatialDegree (nativeShiftedQuotient s q r))-6*pole+4*a-d₁-z+40*l-3*(D.n1:ℤ)+
           4*(((NativeAlphaData.bound4 D s-2097152)/2+2*spatialDegree T)/2) at aux40
         change 0 ≤ 6*(k-4*(D.n3:ℤ))+4*a+2*d₂-4*z+22*l-2*(D.n1:ℤ)+
           4*(((NativeAlphaData.bound4 D s-2097152)/2+2*spatialDegree T)/2) at add43
@@ -284,6 +277,19 @@ theorem native_companion_bound6430 {D : KerD45Data}
     · obtain ⟨route,prod39,paid,paidB⟩ := Companion35.total A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width
         cap primitive Pzero
       rw [loss]
-      exact paidB
-
+      refine ⟨paidB,?_⟩
+      cases route with
+      | product =>
+        left
+        simp only [Companion35.score,Companion35.Case.cap] at paid
+        have md : spatialDegree Kd = spatialDegree (nativeDeterminantValue p q r) := rfl
+        clear * - paid md
+        omega
+      | flat =>
+        right; left
+        exact paid
+      | logarithm =>
+        right; right
+        simp only [Companion35.score,Companion35.Case.cap,mul_zero,add_zero] at paid
+        exact paid
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
