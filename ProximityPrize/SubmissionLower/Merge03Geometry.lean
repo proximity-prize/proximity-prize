@@ -1456,26 +1456,26 @@ theorem hnoncyl_of_invariant_79 {w Γ s} (hm : Koala6979.Part19.Messages6979 w �
 end NoncylAndTransfer
 section BentMixedWeighted
 open scoped Pointwise
-def bentCaps3 (g₀ p q : Shape) : Fin 5 → Low48BentLattice.Cap :=
-  ![(p, 0), (q, 0), Low48BentSupport.graph g₀,
-    Low48BentSupport.lifted g₀ (taylorLen77 - 4),
-    Low48BentSupport.lifted g₀ (taylorLen77 - 3)]
+def bentCaps3 (g₀ p q : Shape) : Fin 5 → Contact83Low48BentLattice.Cap :=
+  ![(p, 0), (q, 0), Contact83Low48BentSupport.graph g₀,
+    Contact83Low48BentSupport.lifted g₀ (taylorLen77 - 4),
+    Contact83Low48BentSupport.lifted g₀ (taylorLen77 - 3)]
 theorem bentCaps3_chamber {g₀ p q : Shape}
     (hg_b : g₀.j ≤ g₀.b) (hg_t : 1 ≤ g₀.t) (hg_j : 3 * g₀.t + 3 ≤ g₀.j)
-    (hp : Low48BentLattice.Chamber (p, 0)) (hq : Low48BentLattice.Chamber (q, 0)) :
-    ∀ i, Low48BentLattice.Chamber (bentCaps3 g₀ p q i) := by
+    (hp : Contact83Low48BentLattice.Chamber (p, 0)) (hq : Contact83Low48BentLattice.Chamber (q, 0)) :
+    ∀ i, Contact83Low48BentLattice.Chamber (bentCaps3 g₀ p q i) := by
   intro i
   fin_cases i
   · exact hp
   · exact hq
-  · exact Low48BentSupport.graph_chamber hg_t hg_j
-  · exact Low48BentSupport.lifted_chamber hg_b hg_j (by decide : 3 ≤ taylorLen77 - 4)
-  · exact Low48BentSupport.lifted_chamber hg_b hg_j (by decide : 3 ≤ taylorLen77 - 3)
+  · exact Contact83Low48BentSupport.graph_chamber hg_t hg_j
+  · exact Contact83Low48BentSupport.lifted_chamber hg_b hg_j (by decide : 3 ≤ taylorLen77 - 4)
+  · exact Contact83Low48BentSupport.lifted_chamber hg_b hg_j (by decide : 3 ≤ taylorLen77 - 3)
 theorem bentCaps3_doubled (g₀ p q : Shape) :
-    Low6969ActiveCycle.Doubled (Low48BentCycle.rawFamily (bentCaps3 g₀ p q))
-      (Low48BentCycle.capFamily (bentCaps3 g₀ p q)) where
-  zero_mem i := by simp [Low48BentCycle.rawFamily, Low48BentLattice.Allowed]
-  pair_mem _ _ ha _ hb := Low48BentSupport.raw_add ha hb
+    Low6969ActiveCycle.Doubled (Contact83Low48BentCycle.rawFamily (bentCaps3 g₀ p q))
+      (Contact83Low48BentCycle.capFamily (bentCaps3 g₀ p q)) where
+  zero_mem i := by simp [Contact83Low48BentCycle.rawFamily, Contact83Low48BentLattice.Allowed]
+  pair_mem _ _ ha _ hb := Contact83Low48BentSupport.raw_add ha hb
   last_coordinate v := by
     let k := taylorLen77 - 3
     have hb' : 1 ≤ 1 + k * (g₀.b - 1) := Nat.le_add_right 1 _
@@ -1483,72 +1483,72 @@ theorem bentCaps3_doubled (g₀ p q : Shape) :
     have ht' : 2 ≤ 2 + k * g₀.t := Nat.le_add_right 2 _
     have hd' : 1 ≤ min (1 + k) ((2 + k * g₀.t) / 2) :=
       le_min (by omega) (by have : 2 ≤ 2 + k * g₀.t := ht'; omega)
-    fin_cases v <;> simp [bentCaps3, Low48BentCycle.rawFamily, Low48BentSupport.lifted,
-      Low48BentLattice.Allowed, ← show k = taylorLen77 - 3 from rfl] <;> omega
+    fin_cases v <;> simp [bentCaps3, Contact83Low48BentCycle.rawFamily, Contact83Low48BentSupport.lifted,
+      Contact83Low48BentLattice.Allowed, ← show k = taylorLen77 - 3 from rfl] <;> omega
 theorem bentCaps3_budget {g₀ p q : Shape}
-    (h : ∀ i, Low48BentLattice.Chamber (bentCaps3 g₀ p q i)) :
-    (60 * 32 : ℚ) * Low48BentCycle.mixedDegree (Low48BentCycle.capFamily (bentCaps3 g₀ p q)) ⊥ Finset.univ ≤
+    (h : ∀ i, Contact83Low48BentLattice.Chamber (bentCaps3 g₀ p q i)) :
+    (60 * 32 : ℚ) * Contact83Low48BentCycle.mixedDegree (Contact83Low48BentCycle.capFamily (bentCaps3 g₀ p q)) ⊥ Finset.univ ≤
       (B_A g₀ p q : ℚ) := by
-  let integr (a : Low48BentLattice.Cap) : ℚ := Low48BentCycle.integral a
+  let integr (a : Contact83Low48BentLattice.Cap) : ℚ := Contact83Low48BentCycle.integral a
   let signedZ : ℤ :=
     ∑ J ∈ (Finset.univ : Finset (Fin 5)).powerset, (-1 : ℤ) ^ (5 - J.card) *
-      Low48BentCycle.integral (Low48BentLattice.Sum J (bentCaps3 g₀ p q))
+      Contact83Low48BentCycle.integral (Contact83Low48BentLattice.Sum J (bentCaps3 g₀ p q))
   have hbase : B_A g₀ p q = signedZ.toNat := by
-    change Low48Price.ambientMix (Low48BentCycle.slots.map (bentCaps3 g₀ p q)) = _
-    exact Low48BentCycle.ambient_list (bentCaps3 g₀ p q)
+    change Contact83Low48Price.ambientMix (Contact83Low48BentCycle.slots.map (bentCaps3 g₀ p q)) = _
+    exact Contact83Low48BentCycle.ambient_list (bentCaps3 g₀ p q)
   have hnorm :
       (∑ J ∈ (Finset.univ : Finset (Fin 5)).powerset, (-1 : ℚ) ^ (5 - J.card) *
-          integr (Low48BentCycle.capSum (bentCaps3 g₀ p q) (K1_13_6_2_4_1.positiveDiagonal J))) =
+          integr (Contact83Low48BentCycle.capSum (bentCaps3 g₀ p q) (K1_13_6_2_4_1.positiveDiagonal J))) =
         (signedZ : ℚ) := by
-    have H := Low48BentPolarization.remove_baseline (bentCaps3 g₀ p q)
+    have H := Contact83Low48BentPolarization.remove_baseline (bentCaps3 g₀ p q)
     change _ = _ at H
     rw [show (∑ J ∈ (Finset.univ : Finset (Fin 5)).powerset, (-1 : ℚ) ^ (5 - J.card) *
-        integr (Low48BentCycle.capSum (bentCaps3 g₀ p q) (K1_13_6_2_4_1.positiveDiagonal J))) =
+        integr (Contact83Low48BentCycle.capSum (bentCaps3 g₀ p q) (K1_13_6_2_4_1.positiveDiagonal J))) =
         ∑ J ∈ (Finset.univ : Finset (Fin 5)).powerset, (-1 : ℚ) ^ (5 - J.card) *
-          integr (Low48BentLattice.Sum J (bentCaps3 g₀ p q)) from H]
+          integr (Contact83Low48BentLattice.Sum J (bentCaps3 g₀ p q)) from H]
     dsimp only [signedZ, integr]; push_cast; rfl
-  have hcoeff (a : Low48BentLattice.Cap) (ha : Low48BentLattice.Chamber a) :
+  have hcoeff (a : Contact83Low48BentLattice.Cap) (ha : Contact83Low48BentLattice.Chamber a) :
       (MvPolynomial.affineHilbertPolynomial (Ideal.comap
-        (MvPolynomial.monomialMap GeoField (Low48BentLattice.latticePoints a)).toRingHom ⊥)).coeff 5 =
+        (MvPolynomial.monomialMap GeoField (Contact83Low48BentLattice.latticePoints a)).toRingHom ⊥)).coeff 5 =
         integr a / 60 := by
-    rw [Low48BentVolume.ambient_coeff a ha]
-    dsimp only [integr, Low48BentCycle.integral]
-    rw [Low48BentVolume.cast_price_integral a]
-  rw [mul_assoc, Low48BentCycle.ambient_cap (bentCaps3 g₀ p q) h (fun a => integr a / 60) hcoeff]
+    rw [Contact83Low48BentVolume.ambient_coeff a ha]
+    dsimp only [integr, Contact83Low48BentCycle.integral]
+    rw [Contact83Low48BentVolume.cast_price_integral a]
+  rw [mul_assoc, Contact83Low48BentCycle.ambient_cap (bentCaps3 g₀ p q) h (fun a => integr a / 60) hcoeff]
   simp_rw [← mul_div_assoc]
   rw [← Finset.sum_div, ← mul_div_assoc, mul_div_cancel_left₀ _ (by norm_num : (60 : ℚ) ≠ 0),
     hnorm, hbase]
   exact_mod_cast (show signedZ ≤ (signedZ.toNat : ℤ) by omega)
-theorem latticePoints_scale {a : Low48BentLattice.Cap} (ha : Low48BentLattice.Chamber a) :
-    ∀ n : ℕ, n • Low48BentLattice.latticePoints a = Low48BentLattice.latticePoints (Low48BentLattice.Scale n a) := by
+theorem latticePoints_scale {a : Contact83Low48BentLattice.Cap} (ha : Contact83Low48BentLattice.Chamber a) :
+    ∀ n : ℕ, n • Contact83Low48BentLattice.latticePoints a = Contact83Low48BentLattice.latticePoints (Contact83Low48BentLattice.Scale n a) := by
   intro n
   induction n with
   | zero =>
     rw [zero_smul]
-    have hs0 : Low48BentLattice.Scale 0 a = (⟨0, 0, 0⟩, 0) := by
+    have hs0 : Contact83Low48BentLattice.Scale 0 a = (⟨0, 0, 0⟩, 0) := by
       rcases a with ⟨⟨b, j, t⟩, d⟩
-      simp [Low48BentLattice.Scale, K1_13.Shape.scale]
+      simp [Contact83Low48BentLattice.Scale, K1_13.Shape.scale]
     rw [hs0]
-    exact Low48BentLattice.lattice_zero.symm
+    exact Contact83Low48BentLattice.lattice_zero.symm
   | succ n ih =>
-    have hch_n : Low48BentLattice.Chamber (Low48BentLattice.Scale n a) := by
+    have hch_n : Contact83Low48BentLattice.Chamber (Contact83Low48BentLattice.Scale n a) := by
       rcases ha with ⟨h1, h2, h3⟩
       refine ⟨Nat.mul_le_mul_left n h1, ?_, ?_⟩
-      · simpa [Low48BentLattice.Scale, K1_13.Shape.scale, Nat.mul_left_comm] using Nat.mul_le_mul_left n h2
-      · simpa [Low48BentLattice.Scale, K1_13.Shape.scale, Nat.mul_left_comm] using Nat.mul_le_mul_left n h3
-    rw [succ_nsmul, ih, Low48BentLattice.lattice_add hch_n ha]
+      · simpa [Contact83Low48BentLattice.Scale, K1_13.Shape.scale, Nat.mul_left_comm] using Nat.mul_le_mul_left n h2
+      · simpa [Contact83Low48BentLattice.Scale, K1_13.Shape.scale, Nat.mul_left_comm] using Nat.mul_le_mul_left n h3
+    rw [succ_nsmul, ih, Contact83Low48BentLattice.lattice_add hch_n ha]
     congr 1
     rcases a with ⟨⟨b, j, t⟩, d⟩
-    simp only [Low48BentLattice.Add, Low48BentLattice.Scale, K1_13.Shape.plus, K1_13.Shape.scale]
+    simp only [Contact83Low48BentLattice.Add, Contact83Low48BentLattice.Scale, K1_13.Shape.plus, K1_13.Shape.scale]
     refine Prod.ext ?_ (by ring)
     congr 1 <;> ring
-theorem mixedDegree_scale4_curve (B : Low48BentCycle.Family) [∀ i, Finite (B i)]
+theorem mixedDegree_scale4_curve (B : Contact83Low48BentCycle.Family) [∀ i, Finite (B i)]
     (h0 : ∀ i, 0 ∈ B i) (m : ℕ) (hm : 1 ≤ m)
-    (B' : Low48BentCycle.Family) [∀ i, Finite (B' i)]
+    (B' : Contact83Low48BentCycle.Family) [∀ i, Finite (B' i)]
     (hB'_ne : ∀ i : Fin 5, i ≠ 4 → B' i = B i)
     (hB'_4 : B' 4 = m • B 4)
     (P : Ideal K1_13_6_2.GeoJets5) (hdim : K1_13_6_2_4.DimLE P 1) :
-    Low48BentCycle.mixedDegree B' P {4} = (m : ℚ) * Low48BentCycle.mixedDegree B P {4} := by
+    Contact83Low48BentCycle.mixedDegree B' P {4} = (m : ℚ) * Contact83Low48BentCycle.mixedDegree B P {4} := by
   classical
   have h0' : ∀ i : Fin 5, 0 ∈ B' i := by
     intro i
@@ -1566,7 +1566,7 @@ theorem mixedDegree_scale4_curve (B : Low48BentCycle.Family) [∀ i, Finite (B i
       scale4 t i = if i = 4 then m * t 4 else t i := by
     simp [scale4]
   have hdiag_eq (t : K1_13_6_2_4_1.Grade) :
-      Low48BentCycle.diagonalExponents B' t = Low48BentCycle.diagonalExponents B (scale4 t) := by
+      Contact83Low48BentCycle.diagonalExponents B' t = Contact83Low48BentCycle.diagonalExponents B (scale4 t) := by
 
     have hsum_mem (S : Set K1_13_6_2_4.Exponent) (k : ℕ) (x : K1_13_6_2_4.Exponent) :
         (∃ u : Fin k → K1_13_6_2_4.Exponent, (∀ j, u j ∈ S) ∧ x = ∑ j, u j) ↔ x ∈ k • S := by
@@ -1589,8 +1589,8 @@ theorem mixedDegree_scale4_curve (B : Low48BentCycle.Family) [∀ i, Finite (B i
             · simpa using hu j'
           · rw [Fin.sum_univ_castSucc]; simp
 
-    have hdiag_smul (F : Low48BentCycle.Family) (g : K1_13_6_2_4_1.Grade) (x : K1_13_6_2_4.Exponent) :
-        x ∈ Low48BentCycle.diagonalExponents F g ↔
+    have hdiag_smul (F : Contact83Low48BentCycle.Family) (g : K1_13_6_2_4_1.Grade) (x : K1_13_6_2_4.Exponent) :
+        x ∈ Contact83Low48BentCycle.diagonalExponents F g ↔
           ∃ v : Fin 5 → K1_13_6_2_4.Exponent, (∀ i, v i ∈ g i • F i) ∧ x = ∑ i, v i := by
       constructor
       · rintro ⟨u, hu, rfl⟩
@@ -1608,19 +1608,19 @@ theorem mixedDegree_scale4_curve (B : Low48BentCycle.Family) [∀ i, Finite (B i
     · simp only [hi, ite_false, hB'_ne i hi]
   let hcounts := K1_13_6_2_4_1_1.proof
   have hdiag (t : K1_13_6_2_4_1.Grade) (_ : ∀ j, 0 < t j) (n : ℕ) :=
-    Low48BentCycle.diagonal_hilbert B h0 P t n
+    Contact83Low48BentCycle.diagonal_hilbert B h0 P t n
   have hdiag' (t : K1_13_6_2_4_1.Grade) (_ : ∀ j, 0 < t j) (n : ℕ) :=
-    Low48BentCycle.diagonal_hilbert B' h0' P t n
+    Contact83Low48BentCycle.diagonal_hilbert B' h0' P t n
   obtain ⟨p, _, hp, _, _⟩ := K1_13_6_2_4_1.forms_of_counts hcounts
-    (Low48BentCycle.Generator B) (Low48BentCycle.slot B)
-    (Low48BentCycle.gradedIdeal B P) (Low48BentCycle.gradedIdeal B P)
-    (Low48BentCycle.gradedIdeal_homogeneous B P) (Low48BentCycle.gradedIdeal_homogeneous B P) le_rfl
+    (Contact83Low48BentCycle.Generator B) (Contact83Low48BentCycle.slot B)
+    (Contact83Low48BentCycle.gradedIdeal B P) (Contact83Low48BentCycle.gradedIdeal B P)
+    (Contact83Low48BentCycle.gradedIdeal_homogeneous B P) (Contact83Low48BentCycle.gradedIdeal_homogeneous B P) le_rfl
   obtain ⟨p', _, hp', _, _⟩ := K1_13_6_2_4_1.forms_of_counts hcounts
-    (Low48BentCycle.Generator B') (Low48BentCycle.slot B')
-    (Low48BentCycle.gradedIdeal B' P) (Low48BentCycle.gradedIdeal B' P)
-    (Low48BentCycle.gradedIdeal_homogeneous B' P) (Low48BentCycle.gradedIdeal_homogeneous B' P) le_rfl
-  have hdp : p.totalDegree ≤ 1 := Low48BentCycle.gradedIdeal_degree_le B P hdim hp hdiag
-  have hdp' : p'.totalDegree ≤ 1 := Low48BentCycle.gradedIdeal_degree_le B' P hdim hp' hdiag'
+    (Contact83Low48BentCycle.Generator B') (Contact83Low48BentCycle.slot B')
+    (Contact83Low48BentCycle.gradedIdeal B' P) (Contact83Low48BentCycle.gradedIdeal B' P)
+    (Contact83Low48BentCycle.gradedIdeal_homogeneous B' P) (Contact83Low48BentCycle.gradedIdeal_homogeneous B' P) le_rfl
+  have hdp : p.totalDegree ≤ 1 := Contact83Low48BentCycle.gradedIdeal_degree_le B P hdim hp hdiag
+  have hdp' : p'.totalDegree ≤ 1 := Contact83Low48BentCycle.gradedIdeal_degree_le B' P hdim hp' hdiag'
 
   have hlin_diff (q : K1_13_6_2_4_1.Form) (hq : q.totalDegree ≤ 1) (x y : Fin 5 → ℚ) :
       MvPolynomial.eval x q - MvPolynomial.eval y q =
@@ -1693,13 +1693,13 @@ theorem mixedDegree_scale4_curve (B : Low48BentCycle.Family) [∀ i, Finite (B i
     have hb := hdiag (scale4 t) hpos_s 1
     rw [one_smul] at ha hb
     rw [ha, hb]
-    change MvPolynomial.affineHilbertFunction (P.comap (MvPolynomial.monomialMap GeoField (Low48BentCycle.diagonalExponents B' t))) 1 =
-      MvPolynomial.affineHilbertFunction (P.comap (MvPolynomial.monomialMap GeoField (Low48BentCycle.diagonalExponents B (scale4 t)))) 1
+    change MvPolynomial.affineHilbertFunction (P.comap (MvPolynomial.monomialMap GeoField (Contact83Low48BentCycle.diagonalExponents B' t))) 1 =
+      MvPolynomial.affineHilbertFunction (P.comap (MvPolynomial.monomialMap GeoField (Contact83Low48BentCycle.diagonalExponents B (scale4 t)))) 1
 
     have hS := hdiag_eq t
     revert hS
-    generalize Low48BentCycle.diagonalExponents B' t = S₁
-    generalize Low48BentCycle.diagonalExponents B (scale4 t) = S₂
+    generalize Contact83Low48BentCycle.diagonalExponents B' t = S₁
+    generalize Contact83Low48BentCycle.diagonalExponents B (scale4 t) = S₂
     intro hS; subst hS; rfl
   have ht₁ : ∀ i : Fin 5, N ≤ t₁ i := fun i => by simp [t₁]
   have ht₂ : ∀ i : Fin 5, N ≤ t₂ i := fun i => by simp [t₂]; split_ifs <;> omega
@@ -1725,8 +1725,8 @@ theorem mixedDegree_scale4_curve (B : Low48BentCycle.Family) [∀ i, Finite (B i
   rw [hlhs, hrhs] at hdiff
   have hsq : K1_13_6_2_4_1.squarefree ({4} : Finset (Fin 5)) = Finsupp.single (4 : Fin 5) 1 := by
     simp [K1_13_6_2_4_1.squarefree, K1_13_6_2_4_1.unitGrade]
-  rw [Low48BentCycle.mixedDegree_eq B' P {4} hp' hdiag',
-    Low48BentCycle.mixedDegree_eq B P {4} hp hdiag, hsq, hdiff]
+  rw [Contact83Low48BentCycle.mixedDegree_eq B' P {4} hp' hdiag',
+    Contact83Low48BentCycle.mixedDegree_eq B P {4} hp hdiag, hsq, hdiff]
   ring
 theorem cylinder_comparison_of_isRelPrime (f Q : Row 4) (hF : toGeneric f ≠ 0)
     (hrel : IsRelPrime (toGeneric f) (toGeneric Q)) :
@@ -2053,11 +2053,11 @@ private def chartValuePoly (M : ℕ) (g : Row 4) (k : ℕ) (x a : K) : K1_13_6_2
 private theorem chartValuePoly_section {p : Shape} {g : Row 4}
     (hp : p.j ≤ p.b ∧ 3 * p.t ≤ p.j) (ht : 1 ≤ p.t) (hG : InBox (shape g) p)
     (M k : ℕ) (hk : M ≤ k + 5) (x a : K) :
-    Low48BentSupport.Box (Low48BentSupport.lifted p k) (chartValuePoly M g k x a) := by
-  have hcs := Low48BentSupport.chart_support hp ht hG
+    Contact83Low48BentSupport.Box (Contact83Low48BentSupport.lifted p k) (chartValuePoly M g k x a) := by
+  have hcs := Contact83Low48BentSupport.chart_support hp ht hG
   have hmulC (c : GeoField) (D : K1_13_6_2.GeoJets5)
-      (hD : Low48BentSupport.Box (Low48BentSupport.lifted p k) D) :
-      Low48BentSupport.Box (Low48BentSupport.lifted p k) (MvPolynomial.C c * D) := by
+      (hD : Contact83Low48BentSupport.Box (Contact83Low48BentSupport.lifted p k) D) :
+      Contact83Low48BentSupport.Box (Contact83Low48BentSupport.lifted p k) (MvPolynomial.C c * D) := by
     intro m hm
     rw [MvPolynomial.mem_support_iff, MvPolynomial.coeff_C_mul] at hm
     exact hD m (MvPolynomial.mem_support_iff.mpr (right_ne_zero_of_mul hm))
@@ -2749,14 +2749,14 @@ theorem bent_mixed_weighted_79 {w : I → K} {Γ : Finset K} {s : K → Polynomi
 
   let p₁ : Shape := chShape (shape4 f₁)
   let p₂ : Shape := chShape (shape4 f₂)
-  let R := Low48BentCycle.rawFamily (bentCaps3 g0_box p₁ p₂)
-  let B := Low48BentCycle.capFamily (bentCaps3 g0_box p₁ p₂)
+  let R := Contact83Low48BentCycle.rawFamily (bentCaps3 g0_box p₁ p₂)
+  let B := Contact83Low48BentCycle.capFamily (bentCaps3 g0_box p₁ p₂)
   have hDB : Low6969ActiveCycle.Doubled R B := bentCaps3_doubled g0_box p₁ p₂
-  have hp₁_ch : Low48BentLattice.Chamber (p₁, 0) :=
+  have hp₁_ch : Contact83Low48BentLattice.Chamber (p₁, 0) :=
     ⟨le_max_right _ _, shape4_three_t_le_j f₁, Nat.zero_le _⟩
-  have hp₂_ch : Low48BentLattice.Chamber (p₂, 0) :=
+  have hp₂_ch : Contact83Low48BentLattice.Chamber (p₂, 0) :=
     ⟨le_max_right _ _, shape4_three_t_le_j f₂, Nat.zero_le _⟩
-  have hCh : ∀ i, Low48BentLattice.Chamber (bentCaps3 g0_box p₁ p₂ i) :=
+  have hCh : ∀ i, Contact83Low48BentLattice.Chamber (bentCaps3 g0_box p₁ p₂ i) :=
     bentCaps3_chamber hg_b hg_t hg_j hp₁_ch hp₂_ch
   have hbudget := bentCaps3_budget hCh
   have hF₁_inbox : InBox (shape F₁) p₁ := by
@@ -2764,9 +2764,9 @@ theorem bent_mixed_weighted_79 {w : I → K} {Γ : Finset K} {s : K → Polynomi
   have hF₂_inbox : InBox (shape F₂) p₂ := by
     rw [hsh_F₂]; exact ⟨le_max_left _ _, le_rfl, le_rfl⟩
   have hF₁_sec : Low6969ActiveCycle.Section R 0 (K1_13_6_2_4.oldEmbedding (toGeneric F₁)) :=
-    Low48BentCycle.old_section hF₁_inbox
+    Contact83Low48BentCycle.old_section hF₁_inbox
   have hF₂_sec : Low6969ActiveCycle.Section R 1 (K1_13_6_2_4.oldEmbedding (toGeneric F₂)) :=
-    Low48BentCycle.old_section hF₂_inbox
+    Contact83Low48BentCycle.old_section hF₂_inbox
   let v₁ (ZP : Ideal GeoJets) : ℕ := orderAtPrimeGen0 (ZP.comap genToGeo) f₁
   let v₂ (ZP : Ideal GeoJets) : ℕ := orderAtPrimeGen0 (ZP.comap genToGeo) f₂
   let T_act : Finset (Ideal GeoJets) := T.filter (fun ZP => 1 ≤ v₁ ZP ∧ 1 ≤ v₂ ZP)
@@ -2841,15 +2841,15 @@ theorem bent_mixed_weighted_79 {w : I → K} {Γ : Finset K} {s : K → Polynomi
       exact (Nat.cast_le.mpr hmul_le).trans hcl
     obtain ⟨hdim, hc, hle⟩ := hAlg ZP hmin
     exact ⟨hc.isPrime, hdim, hc, hlen_ord.trans hle⟩
-  have hsumZ : (∑ ZP ∈ T_act, ((v₁ ZP * v₂ ZP : ℕ) : ℚ) * Low48BentCycle.mixedDegree B (K1_13_6_2_4.cylinder ZP) {2, 3, 4}) ≤
-      Low48BentCycle.mixedDegree B ⊥ Finset.univ := by
-    have hs := Low48BentCycle.cycleComparison B hDB.double_zero hDB.double_coordinates J0 {2, 3, 4}
+  have hsumZ : (∑ ZP ∈ T_act, ((v₁ ZP * v₂ ZP : ℕ) : ℚ) * Contact83Low48BentCycle.mixedDegree B (K1_13_6_2_4.cylinder ZP) {2, 3, 4}) ≤
+      Contact83Low48BentCycle.mixedDegree B ⊥ Finset.univ := by
+    have hs := Contact83Low48BentCycle.cycleComparison B hDB.double_zero hDB.double_coordinates J0 {2, 3, 4}
       hJ0dim T_act K1_13_6_2_4.cylinder (fun ZP => v₁ ZP * v₂ ZP) K1_13_6_2_4.cylinder_injective.injOn
       (fun ZP hZP => (hgeom ZP hZP).2.2)
-    have hcutF₂ := Low48BentCycle.properCut B hDB.double_zero A0 {2, 3, 4} 1 (by decide) hA0dim
+    have hcutF₂ := Contact83Low48BentCycle.properCut B hDB.double_zero A0 {2, 3, 4} 1 (by decide) hA0dim
       (K1_13_6_2_4.oldEmbedding (toGeneric F₂))
       (fun m hm => hDB.raw_mem (hF₂_sec m hm)) (Low6969ActiveCycle.square_support hDB hF₂_sec) hregF₂
-    have hcutF₁ := Low48BentCycle.properCut B hDB.double_zero ⊥ {1, 2, 3, 4} 0 (by decide)
+    have hcutF₁ := Contact83Low48BentCycle.properCut B hDB.double_zero ⊥ {1, 2, 3, 4} 0 (by decide)
       K1_13_6_2_4.ambient_dim (K1_13_6_2_4.oldEmbedding (toGeneric F₁))
       (fun m hm => hDB.raw_mem (hF₁_sec m hm)) (Low6969ActiveCycle.square_support hDB hF₁_sec) hregF₁
     have hall : (insert (0 : Fin 5) {1, 2, 3, 4} : Finset (Fin 5)) = Finset.univ := by decide
@@ -2857,7 +2857,7 @@ theorem bent_mixed_weighted_79 {w : I → K} {Γ : Finset K} {s : K → Polynomi
     exact hs.trans (hcutF₂.trans hcutF₁)
 
   have hfibre (ZP : Ideal GeoJets) (hZP : ZP ∈ T_act) :
-      ((Γ_of ZP).card : ℚ) ≤ Low48BentCycle.mixedDegree B (K1_13_6_2_4.cylinder ZP) {2, 3, 4} := by
+      ((Γ_of ZP).card : ℚ) ≤ Contact83Low48BentCycle.mixedDegree B (K1_13_6_2_4.cylinder ZP) {2, 3, 4} := by
     have hZT : ZP ∈ T := (Finset.mem_filter.mp hZP).1
     let gs := hgood ZP hZT
     let _ : ZP.IsPrime := gs.hZ_prime
@@ -2895,7 +2895,7 @@ theorem bent_mixed_weighted_79 {w : I → K} {Γ : Finset K} {s : K → Polynomi
       have h1 := hiter r
       exact ⟨h1.1.trans hG0_box.1, h1.2.1.trans hG0_box.2.1, h1.2.2.trans hG0_box.2.2⟩
     have htl : taylorLen77 = 133672 := rfl
-    have hcs_g := Low48BentSupport.chart_support ⟨hg_b, by omega⟩ hg_t hg_inbox
+    have hcs_g := Contact83Low48BentSupport.chart_support ⟨hg_b, by omega⟩ hg_t hg_inbox
     have hbox_g : Low6969ActiveCycle.Section R 2 (chartGraph g) := hcs_g.1
     have hE_sec : Low6969ActiveCycle.Section R 3
         (K1_13_6_2_2.generic5 (K1_13_6_2_2.numerator g (taylorLen77 - 4))) := by
@@ -2925,7 +2925,7 @@ theorem bent_mixed_weighted_79 {w : I → K} {Γ : Finset K} {s : K → Polynomi
       simpa only [Γ_reg, Γ_sing, not_not] using this.symm
     let point (γ : K) := K1_13_6_2.actualPoint (extend (s γ))
     have hdegΓ (γ : K) (hγ : γ ∈ Γ) : (s γ).natDegree < taylorLen77 :=
-      (hm.degree γ hγ).trans_lt (by decide : 133486 < taylorLen77)
+      (hm.degree γ hγ).trans_lt (by decide : 133451 < taylorLen77)
     have hinj_g : Function.Injective K1_13_6.genericCoeffs :=
       (algebraMap GenericField GeoField).injective.comp (IsFractionRing.injective (Polynomial Geom) GenericField)
     have hev_actual (U : Row 4) (γ : K) :
@@ -2934,7 +2934,7 @@ theorem bent_mixed_weighted_79 {w : I → K} {Γ : Finset K} {s : K → Polynomi
 
     let G := chartGraphLift g ZP
     obtain ⟨hproperG, hG, hGdim⟩ := chartHgraph g ZP gs.hZ_prime hsepgZ (d := 2) hZcyl_prime hZcyl_dim
-    have hreg_bound : (Γ_reg.card : ℚ) ≤ Low48BentCycle.mixedDegree B G {3, 4} := by
+    have hreg_bound : (Γ_reg.card : ℚ) ≤ Contact83Low48BentCycle.mixedDegree B G {3, 4} := by
       by_cases hne_reg : Γ_reg.Nonempty
       ·
         have hexC (γ : K) (hγ : γ ∈ Γ_reg) :
@@ -3024,7 +3024,7 @@ theorem bent_mixed_weighted_79 {w : I → K} {Γ : Finset K} {s : K → Polynomi
             ← chartGraphLift_comap g C₂ (hcurves_min C₂ hC₂).isPrime (hcurves_reg C₂ hC₂)]
           exact congrArg (Ideal.comap K1_13_6_2_4.oldEmbedding) heq
         have hC_bound (C : Ideal GeoJets) (hC : C ∈ curves) :
-            ((demanded C).card : ℚ) ≤ Low48BentCycle.mixedDegree B (chartGraphLift g C) {4} := by
+            ((demanded C).card : ℚ) ≤ Contact83Low48BentCycle.mixedDegree B (chartGraphLift g C) {4} := by
           have hmem_res := chartHmember g ZP C gs.hZ_prime hsepgZ hmem_g_not (hcurves_min C hC)
             (hcurves_reg C hC) hG.minimal.isPrime hGdim hE_assoc
           let U := (demanded C).image (fun γ => chartLiftedPoint g (point γ))
@@ -3128,7 +3128,7 @@ theorem bent_mixed_weighted_79 {w : I → K} {Γ : Finset K} {s : K → Polynomi
                   exact (chartValue_section g x a (s γ) (hdegΓ γ (gs.hΓ_sub hγZ)) hgγ
                     (hreg_on γ hγL)).mpr hvalγ
 
-        have hEbound := Low48BentCycle.divisorBound B hDB.double_zero hDB.double_coordinates G {4} 3
+        have hEbound := Contact83Low48BentCycle.divisorBound B hDB.double_zero hDB.double_coordinates G {4} 3
           hG.minimal.isPrime (by decide) hGdim E (fun m hm => hDB.raw_mem (hE_sec m hm))
           (Low6969ActiveCycle.square_support hDB hE_sec) hE_not_G curves (chartGraphLift g) wtC hinj_lift
           (fun C hC => by
@@ -3136,7 +3136,7 @@ theorem bent_mixed_weighted_79 {w : I → K} {Γ : Finset K} {s : K → Polynomi
               (hcurves_reg C hC) hG.minimal.isPrime hGdim hE_assoc
             simpa only [wtC, dif_pos hC] using hres.2.1)
         have hsum_dem : (∑ C ∈ curves, (wtC C : ℚ) * ((demanded C).card : ℚ)) ≤
-            Low48BentCycle.mixedDegree B G {3, 4} :=
+            Contact83Low48BentCycle.mixedDegree B G {3, 4} :=
           (Finset.sum_le_sum fun C hC => mul_le_mul_of_nonneg_left (hC_bound C hC) (Nat.cast_nonneg _)).trans hEbound
         let simpleC := curves.filter isSimpleC
         let multC := curves.filter (fun C => ¬ isSimpleC C)
@@ -3189,7 +3189,7 @@ theorem bent_mixed_weighted_79 {w : I → K} {Γ : Finset K} {s : K → Polynomi
           rw [← hpart, hsimple_sum, hmult_sum]; omega
         exact (by exact_mod_cast hpay : (Γ_reg.card : ℚ) ≤ _).trans hsum_dem
       · rw [Finset.not_nonempty_iff_eq_empty.mp hne_reg, Finset.card_empty, Nat.cast_zero]
-        exact Low48BentCycle.mixedDegree_nonneg B hDB.double_zero G {3, 4} hGdim.le
+        exact Contact83Low48BentCycle.mixedDegree_nonneg B hDB.double_zero G {3, 4} hGdim.le
 
     have hexS (γ : K) (hγ : γ ∈ Γ_sing) :
         ∃ C : Ideal GeoJets, (divisorIdeal ZP (separant g)).IsMinimalPrime C ∧
@@ -3350,35 +3350,35 @@ theorem bent_mixed_weighted_79 {w : I → K} {Γ : Finset K} {s : K → Polynomi
         exact hsepgZ hm
       exact ⟨⟨hcylC_min_graph, K1_13_6_2_4.one_le_length hcylC_min_graph⟩, hcylC_dim, hne_G⟩
 
-    let B_20 : Low48BentCycle.Family := fun i => if i = 4 then 120 • B 4 else B i
-    let R_20 : Low48BentCycle.Family := fun i =>
-      if i = 4 then {m | Low48BentLattice.Allowed (Low48BentLattice.Scale 120 (Low48BentSupport.lifted g0_box (taylorLen77 - 3))) m}
+    let B_20 : Contact83Low48BentCycle.Family := fun i => if i = 4 then 120 • B 4 else B i
+    let R_20 : Contact83Low48BentCycle.Family := fun i =>
+      if i = 4 then {m | Contact83Low48BentLattice.Allowed (Contact83Low48BentLattice.Scale 120 (Contact83Low48BentSupport.lifted g0_box (taylorLen77 - 3))) m}
       else R i
     have hfin_B20 : ∀ i, Finite (B_20 i) := by
       intro i; by_cases hi : i = 4
       · subst hi
-        have heq : B_20 4 = Low48BentLattice.latticePoints (Low48BentLattice.Scale 120 (Low48BentSupport.lifted g0_box (taylorLen77 - 3))) := by
-          change 120 • Low48BentLattice.latticePoints (Low48BentSupport.lifted g0_box (taylorLen77 - 3)) = _
+        have heq : B_20 4 = Contact83Low48BentLattice.latticePoints (Contact83Low48BentLattice.Scale 120 (Contact83Low48BentSupport.lifted g0_box (taylorLen77 - 3))) := by
+          change 120 • Contact83Low48BentLattice.latticePoints (Contact83Low48BentSupport.lifted g0_box (taylorLen77 - 3)) = _
           exact latticePoints_scale (hCh 4) 120
         rw [heq]; infer_instance
       · simp only [B_20, hi, ite_false]; infer_instance
     have hDB20 : Low6969ActiveCycle.Doubled R_20 B_20 := {
       zero_mem := fun i => by
         by_cases hi : i = 4
-        · subst hi; simp [R_20, Low48BentLattice.Allowed]
+        · subst hi; simp [R_20, Contact83Low48BentLattice.Allowed]
         · simp only [R_20, hi, ite_false]; exact hDB.zero_mem i
       pair_mem := fun i x hx y hy => by
         by_cases hi : i = 4
         · subst hi
-          have heq : B_20 4 = Low48BentLattice.latticePoints (Low48BentLattice.Scale 120 (Low48BentSupport.lifted g0_box (taylorLen77 - 3))) := by
-            change 120 • Low48BentLattice.latticePoints (Low48BentSupport.lifted g0_box (taylorLen77 - 3)) = _
+          have heq : B_20 4 = Contact83Low48BentLattice.latticePoints (Contact83Low48BentLattice.Scale 120 (Contact83Low48BentSupport.lifted g0_box (taylorLen77 - 3))) := by
+            change 120 • Contact83Low48BentLattice.latticePoints (Contact83Low48BentSupport.lifted g0_box (taylorLen77 - 3)) = _
             exact latticePoints_scale (hCh 4) 120
-          rw [heq]; exact Low48BentSupport.raw_add hx hy
+          rw [heq]; exact Contact83Low48BentSupport.raw_add hx hy
         · simp only [R_20, B_20, hi, ite_false] at hx hy ⊢; exact hDB.pair_mem i x hx y hy
       last_coordinate := fun v => by
         have h1 := hDB.last_coordinate v
-        change Low48BentLattice.Allowed (Low48BentSupport.lifted g0_box (taylorLen77 - 3)) (Finsupp.single v 1) at h1
-        change Low48BentLattice.Allowed (Low48BentLattice.Scale 120 (Low48BentSupport.lifted g0_box (taylorLen77 - 3))) (Finsupp.single v 1)
+        change Contact83Low48BentLattice.Allowed (Contact83Low48BentSupport.lifted g0_box (taylorLen77 - 3)) (Finsupp.single v 1) at h1
+        change Contact83Low48BentLattice.Allowed (Contact83Low48BentLattice.Scale 120 (Contact83Low48BentSupport.lifted g0_box (taylorLen77 - 3))) (Finsupp.single v 1)
         rcases h1 with ⟨h1a, h1b, h1c, h1d⟩
         refine ⟨h1a.trans (Nat.le_mul_of_pos_left _ (by decide)),
           h1b.trans (Nat.le_mul_of_pos_left _ (by decide)),
@@ -3386,7 +3386,7 @@ theorem bent_mixed_weighted_79 {w : I → K} {Γ : Finset K} {s : K → Polynomi
           h1d.trans (Nat.le_mul_of_pos_left _ (by decide))⟩
     }
     have hsing_curve_bound (C : Ideal GeoJets) (hC : C ∈ S_sing) :
-        ((labelsS C).card : ℚ) ≤ Low48BentCycle.mixedDegree B (K1_13_6_2_4.cylinder C) {3, 4} := by
+        ((labelsS C).card : ℚ) ≤ Contact83Low48BentCycle.mixedDegree B (K1_13_6_2_4.cylinder C) {3, 4} := by
       have hCmin := hS_sing_min C hC
       have hCprime := hCmin.isPrime
       have hsepFC := hS_sing_regF C hC
@@ -3405,32 +3405,32 @@ theorem bent_mixed_weighted_79 {w : I → K} {Γ : Finset K} {s : K → Polynomi
       have hFgraph_pow_not : (chartGraph gs.F) ^ 240 ∉ K1_13_6_2_4.cylinder C :=
         fun h => hFgraph_not (hcylC_prime.mem_of_pow_mem 240 h)
 
-      have hFgraph_box : Low48BentSupport.Box (Low48BentSupport.graph ⟨600, 400, 100⟩) (chartGraph gs.F) :=
-        (Low48BentSupport.chart_support ⟨by change 400 ≤ 600; omega, by change 3 * 100 ≤ 400; omega⟩ (by change 1 ≤ 100; omega) gs.hF_box).1
+      have hFgraph_box : Contact83Low48BentSupport.Box (Contact83Low48BentSupport.graph ⟨600, 400, 100⟩) (chartGraph gs.F) :=
+        (Contact83Low48BentSupport.chart_support ⟨by change 400 ≤ 600; omega, by change 3 * 100 ≤ 400; omega⟩ (by change 1 ≤ 100; omega) gs.hF_box).1
       have hFgraph40_sec : Low6969ActiveCycle.Section R 3 ((chartGraph gs.F) ^ 240) := by
         have hpow_box : ∀ n : ℕ, ∀ m ∈ ((chartGraph gs.F) ^ n).support,
-            Low48BentLattice.Allowed (Low48BentLattice.Scale n (Low48BentSupport.graph ⟨600, 400, 100⟩)) m := by
+            Contact83Low48BentLattice.Allowed (Contact83Low48BentLattice.Scale n (Contact83Low48BentSupport.graph ⟨600, 400, 100⟩)) m := by
           intro n; induction n with
           | zero =>
             intro m hm
             rw [pow_zero] at hm
             have hm0 : m = 0 := Finset.mem_singleton.mp (MvPolynomial.support_C_subset (show m ∈ (MvPolynomial.C (1 : GeoField) : K1_13_6_2.GeoJets5).support by simpa using hm))
-            subst hm0; simp [Low48BentLattice.Allowed]
+            subst hm0; simp [Contact83Low48BentLattice.Allowed]
           | succ n ih =>
             intro m hm
             rw [pow_succ] at hm
             obtain ⟨a, ha, b, hb, rfl⟩ := Finset.mem_add.mp (MvPolynomial.support_mul _ _ hm)
             have ha' := ih a ha
             have hb' := hFgraph_box b hb
-            simp only [Low48BentLattice.Allowed, Low48BentLattice.Scale, K1_13.Shape.scale,
-              Low48BentSupport.graph, Finsupp.add_apply, Nat.add_mul, one_mul] at ha' hb' ⊢
+            simp only [Contact83Low48BentLattice.Allowed, Contact83Low48BentLattice.Scale, K1_13.Shape.scale,
+              Contact83Low48BentSupport.graph, Finsupp.add_apply, Nat.add_mul, one_mul] at ha' hb' ⊢
             omega
         intro m hm
         have h40 := hpow_box 240 m hm
-        simp only [Low48BentLattice.Allowed, Low48BentLattice.Scale, K1_13.Shape.scale,
-          Low48BentSupport.graph] at h40
-        change Low48BentLattice.Allowed (Low48BentSupport.lifted g0_box (taylorLen77 - 4)) m
-        simp only [Low48BentLattice.Allowed, Low48BentSupport.lifted]
+        simp only [Contact83Low48BentLattice.Allowed, Contact83Low48BentLattice.Scale, K1_13.Shape.scale,
+          Contact83Low48BentSupport.graph] at h40
+        change Contact83Low48BentLattice.Allowed (Contact83Low48BentSupport.lifted g0_box (taylorLen77 - 4)) m
+        simp only [Contact83Low48BentLattice.Allowed, Contact83Low48BentSupport.lifted]
         have hk : taylorLen77 - 4 = 133668 := rfl
         rw [hk]
         have hgb : 6 ≤ g0_box.b := by omega
@@ -3439,14 +3439,14 @@ theorem bent_mixed_weighted_79 {w : I → K} {Γ : Finset K} {s : K → Polynomi
         have h2 : 133668 * 4 ≤ 133668 * (g0_box.j - 2) := Nat.mul_le_mul_left _ (by omega)
         have h3 : 133668 * 1 ≤ 133668 * g0_box.t := Nat.mul_le_mul_left _ hg_t
         refine ⟨by omega, by omega, by omega, le_min (by omega) (by omega)⟩
-      have hcut40 := Low48BentCycle.divisorBound B hDB.double_zero hDB.double_coordinates
+      have hcut40 := Contact83Low48BentCycle.divisorBound B hDB.double_zero hDB.double_coordinates
         (K1_13_6_2_4.cylinder C) {4} 3 hcylC_prime (by decide) hcylC_dim ((chartGraph gs.F) ^ 240)
         (fun m hm => hDB.raw_mem (hFgraph40_sec m hm))
         (Low6969ActiveCycle.square_support hDB hFgraph40_sec) hFgraph_pow_not
         {chartGraphLift gs.F C} id (fun _ => 240) (fun _ _ _ _ h => h)
         (fun Q hQ => by obtain rfl := Finset.mem_singleton.mp hQ; exact hCF_40)
-      have hcut40' : (240 : ℚ) * Low48BentCycle.mixedDegree B (chartGraphLift gs.F C) {4} ≤
-          Low48BentCycle.mixedDegree B (K1_13_6_2_4.cylinder C) {3, 4} := by
+      have hcut40' : (240 : ℚ) * Contact83Low48BentCycle.mixedDegree B (chartGraphLift gs.F C) {4} ≤
+          Contact83Low48BentCycle.mixedDegree B (K1_13_6_2_4.cylinder C) {3, 4} := by
         simpa only [Finset.sum_singleton, id_eq, Nat.cast_ofNat] using hcut40
 
       obtain ⟨T_C, hTC_sub, hTC_pos, hTC_curv, hTC_dem⟩ :=
@@ -3477,7 +3477,7 @@ theorem bent_mixed_weighted_79 {w : I → K} {Γ : Finset K} {s : K → Polynomi
         exact hm.distinct (gs.hΓ_sub (Finset.mem_filter.mp (hlabelsS_sub C (hTC_sub hγ))).1)
           (gs.hΓ_sub (Finset.mem_filter.mp (hlabelsS_sub C (hTC_sub hδ))).1)
           (Polynomial.map_injective embed embed.injective (K1_13_6_2.actualPoint_injective hpt))
-      have hT_bound : (T_C.card : ℚ) ≤ Low48BentCycle.mixedDegree B_20 (chartGraphLift gs.F C) {4} := by
+      have hT_bound : (T_C.card : ℚ) ≤ Contact83Low48BentCycle.mixedDegree B_20 (chartGraphLift gs.F C) {4} := by
         rw [← hUcard]
         apply Low6969ActiveCycle.point_bound hDB20 (chartGraphLift gs.F C) hCF_1.minimal.isPrime hCF_dim U
         · intro z hz
@@ -3495,12 +3495,12 @@ theorem bent_mixed_weighted_79 {w : I → K} {Γ : Finset K} {s : K → Polynomi
               generalize chartValuePoly taylorLen77 gs.F (taylorLen77 - 3) x a = D_val at hbox ⊢
               intro m hm
               have h1 := hbox m hm
-              simp only [Low48BentLattice.Allowed, Low48BentSupport.lifted] at h1
+              simp only [Contact83Low48BentLattice.Allowed, Contact83Low48BentSupport.lifted] at h1
               dsimp only [R_20]; rw [if_pos rfl]
-              change Low48BentLattice.Allowed
-                (Low48BentLattice.Scale 120 (Low48BentSupport.lifted g0_box (taylorLen77 - 3))) m
-              simp only [Low48BentLattice.Allowed, Low48BentLattice.Scale, K1_13.Shape.scale,
-                Low48BentSupport.lifted]
+              change Contact83Low48BentLattice.Allowed
+                (Contact83Low48BentLattice.Scale 120 (Contact83Low48BentSupport.lifted g0_box (taylorLen77 - 3))) m
+              simp only [Contact83Low48BentLattice.Allowed, Contact83Low48BentLattice.Scale, K1_13.Shape.scale,
+                Contact83Low48BentSupport.lifted]
               have hk : taylorLen77 - 3 = 133669 := rfl
               rw [hk] at h1 ⊢
               have hgb : 6 ≤ g0_box.b := by omega
@@ -3539,15 +3539,15 @@ theorem bent_mixed_weighted_79 {w : I → K} {Γ : Finset K} {s : K → Polynomi
               have hvalγ := (Finset.mem_filter.mp (heq ▸ hγ)).2
               exact (chartValue_section gs.F x a (s γ) (hdegΓ γ (gs.hΓ_sub hγZ)) hFγ
                 (hregF_on γ hγL)).mpr hvalγ
-      have hscale20 : Low48BentCycle.mixedDegree B_20 (chartGraphLift gs.F C) {4} =
-          (120 : ℚ) * Low48BentCycle.mixedDegree B (chartGraphLift gs.F C) {4} :=
+      have hscale20 : Contact83Low48BentCycle.mixedDegree B_20 (chartGraphLift gs.F C) {4} =
+          (120 : ℚ) * Contact83Low48BentCycle.mixedDegree B (chartGraphLift gs.F C) {4} :=
         mixedDegree_scale4_curve B hDB.double_zero 120 (by decide) B_20
           (fun i hi => by simp [B_20, hi]) (by simp [B_20]) (chartGraphLift gs.F C) hCF_dim.le
       have hcard_q : ((labelsS C).card : ℚ) ≤ 2 * (T_C.card : ℚ) := by exact_mod_cast hcard_le_2T
       linarith [hcard_q, hT_bound, hscale20, hcut40']
 
     have hsing_sum : (Γ_sing.card : ℚ) ≤
-        ∑ C ∈ S_sing, Low48BentCycle.mixedDegree B (K1_13_6_2_4.cylinder C) {3, 4} := by
+        ∑ C ∈ S_sing, Contact83Low48BentCycle.mixedDegree B (K1_13_6_2_4.cylinder C) {3, 4} := by
       have hcov_s : Γ_sing ⊆ S_sing.biUnion labelsS := by
         intro γ hγ
         exact Finset.mem_biUnion.mpr ⟨assignS ⟨γ, hγ⟩,
@@ -3562,7 +3562,7 @@ theorem bent_mixed_weighted_79 {w : I → K} {Γ : Finset K} {s : K → Polynomi
       intro hmem
       obtain ⟨C, hC, hEq⟩ := Finset.mem_image.mp hmem
       exact (hS_sing_comp C hC).2.2 hEq
-    have hdiv_all := Low48BentCycle.divisorBound B hDB.double_zero hDB.double_coordinates
+    have hdiv_all := Contact83Low48BentCycle.divisorBound B hDB.double_zero hDB.double_coordinates
       (K1_13_6_2_4.cylinder ZP) {3, 4} 2 hZcyl_prime (by decide) hZcyl_dim (chartGraph g)
       (fun m hm => hDB.raw_mem (hbox_g m hm)) (Low6969ActiveCycle.square_support hDB hbox_g)
       hproperG comps id (fun _ => 1) (fun _ _ _ _ h => h)
@@ -3571,9 +3571,9 @@ theorem bent_mixed_weighted_79 {w : I → K} {Γ : Finset K} {s : K → Polynomi
         · exact hG
         · obtain ⟨C, hC, rfl⟩ := Finset.mem_image.mp hQimg
           exact (hS_sing_comp C hC).1)
-    have hsum_comps : (∑ Q ∈ comps, ((1 : ℕ) : ℚ) * Low48BentCycle.mixedDegree B (id Q) {3, 4}) =
-        Low48BentCycle.mixedDegree B G {3, 4} +
-          ∑ C ∈ S_sing, Low48BentCycle.mixedDegree B (K1_13_6_2_4.cylinder C) {3, 4} := by
+    have hsum_comps : (∑ Q ∈ comps, ((1 : ℕ) : ℚ) * Contact83Low48BentCycle.mixedDegree B (id Q) {3, 4}) =
+        Contact83Low48BentCycle.mixedDegree B G {3, 4} +
+          ∑ C ∈ S_sing, Contact83Low48BentCycle.mixedDegree B (K1_13_6_2_4.cylinder C) {3, 4} := by
       simp only [Nat.cast_one, one_mul, comps, Finset.sum_insert hG_not_in]
       congr 1
       exact Finset.sum_image (fun C₁ _ C₂ _ h => K1_13_6_2_4.cylinder_injective h)
@@ -3582,7 +3582,7 @@ theorem bent_mixed_weighted_79 {w : I → K} {Γ : Finset K} {s : K → Polynomi
     rw [hsum_comps] at hdiv_all; linarith [hZ_q, hreg_bound, hsing_sum, hdiv_all]
 
   have hcharge : (∑ ZP ∈ T_act, ((v₁ ZP * v₂ ZP * (Γ_of ZP).card : ℕ) : ℚ)) ≤
-      Low48BentCycle.mixedDegree B ⊥ Finset.univ := by
+      Contact83Low48BentCycle.mixedDegree B ⊥ Finset.univ := by
     refine le_trans (Finset.sum_le_sum fun ZP hZP => ?_) hsumZ
     push_cast
     exact mul_le_mul_of_nonneg_left (hfibre ZP hZP) (by positivity)

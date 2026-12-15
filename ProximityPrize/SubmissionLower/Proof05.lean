@@ -343,11 +343,11 @@ theorem full_assignment [CharP F K1.p] [Infinite F] {J:Part41.Columns}
 theorem divided_assignment [CharP F K1.p]
     (hht: ∀ i ∈ D.T,(D.P i).height = 2)
     {W E:Jet F} (hn:W ≠ 0) (hbox:InBox (shape4 W) Part41.bank)
-    (hw:Part41.OnAll D 485 W) (hshape:InBox ⟨2,4,1⟩ (shape4 E))
-    (hd:E ^ 485 ∣ W) (he: ∀ i ∈ D.T,E ∉ D.P i) :
-    ∃ (R G:Jet F),∃ A part,W = E ^ 485 * R ∧ R ≠ 0 ∧
-      InBox (shape4 R) (Part41.residual (shape4 E) 485) ∧
-      Part41.OnAll D 485 R ∧ Block D G ⟨128,49,15⟩ A part:=by
+    (hw:Part41.OnAll D 484 W) (hshape:InBox ⟨2,4,1⟩ (shape4 E))
+    (hd:E ^ 484 ∣ W) (he: ∀ i ∈ D.T,E ∉ D.P i) :
+    ∃ (R G:Jet F),∃ A part,W = E ^ 484 * R ∧ R ≠ 0 ∧
+      InBox (shape4 R) (Part41.residual (shape4 E) 484) ∧
+      Part41.OnAll D 484 R ∧ Block D G ⟨128,49,15⟩ A part:=by
   obtain ⟨R,G,hr,hrn,hrb,ho,hg,hgb,hm⟩:=
     Part41.divided_equation_and_block D hht hn hbox hw hshape hd he
   obtain ⟨A,part,hp⟩:=block_assignment D hg hgb hm

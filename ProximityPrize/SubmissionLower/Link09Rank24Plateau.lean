@@ -8,7 +8,7 @@ set_option maxHeartbeats 4000000
 set_option maxRecDepth 100000
 namespace Koala6978.Jet4.Row4Bank24000.Plateau
 open Finset
-open Low48PrimaryPivot (band_card fee2 cutFee twiceTri)
+open Contact83Low48PrimaryPivot (band_card fee2 cutFee twiceTri)
 open PivotOpt24000 (Column Triple columnPoint pays charge)
 open scoped BigOperators
 private theorem nat_div_eq (a b : ℕ) : a.div b = a / b := rfl

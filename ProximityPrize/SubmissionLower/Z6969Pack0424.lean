@@ -30,8 +30,8 @@ open scoped Polynomial
 set_option maxRecDepth 15000
 set_option maxHeartbeats 2500000
 
-abbrev agreement : ℕ := 179643
-abbrev wordDegree : ℕ := 133824
+abbrev agreement : ℕ := 179604
+abbrev wordDegree : ℕ := 133894
 abbrev rate := MarkedEvaluation.rate
 
 private theorem node_coefficient_6971 (P : Ordinate) (i : I) (j : ℕ) :
@@ -56,7 +56,7 @@ private theorem root_at_node_6971 {P : Ordinate} {z : L} {S : (Polynomial K)}
   rw [commute,coe_evalRingHom,value] at eq
   exact eq.trans (h.trans eval_zero)
 
-private theorem pure_node_price_6971 {w s T} (W : Word 179643 133824 w s T)
+private theorem pure_node_price_6971 {w s T} (W : Word 179604 133894 w s T)
     (z : K → L) (inj : Set.InjOn z (T:Set K)) (P : Ordinate) (irr : Irreducible P)
     (pos : 0<P.natDegree) (pure : RetainedCompression.PureNodes w P)
     (marks : ∀ γ∈T, MarkedFiber P (z γ) (liftPoly (s γ))) :
@@ -641,29 +641,30 @@ open MonicFourChartDescent ChartSections MonicChartLaurent ChartOverlapTests Pol
 open RetainedCompression (Curve ordinate view height heightCap)
 open scoped Polynomial
 variable {E : Type*} [Field E] [Algebra ChartField E]
+local notation "ι" => algebraMap ChartField E
 
 private theorem base_x (s : Chart) (x:L) : algebraMap (baseChart s) E (xcut s x) =
-    (algebraMap ChartField E) (divisor false x)/(algebraMap ChartField E) (localFrame s false) := by
-  change (algebraMap ChartField E) ((xcut s x):ChartField)=_
+    ι (divisor false x)/ι (localFrame s false) := by
+  change ι ((xcut s x):ChartField)=_
   rw [xcut_value,map_div₀]
 private theorem base_z (s : Chart) (z:L) : algebraMap (baseChart s) E (zcut s z) =
-    (algebraMap ChartField E) (divisor true z)/(algebraMap ChartField E) (localFrame s true) := by
-  change (algebraMap ChartField E) ((zcut s z):ChartField)=_
+    ι (divisor true z)/ι (localFrame s true) := by
+  change ι ((zcut s z):ChartField)=_
   rw [zcut_value,map_div₀]
 
 private theorem glue (s : Chart) (x z:L) (nx:x≠0) (nz:z≠0) (u v:E)
     (hu:IsIntegral (baseChart s) u) (hv:IsIntegral (baseChart s) v) (h:Matched x z u v) :
     ∃ y:E,IsIntegral (baseChart s) y ∧ Congruent false x u y ∧ Congruent true z v y := by
   obtain ⟨a,b,ia,ib,eq⟩:=h
-  have fn (j : Bool) : ((algebraMap ChartField E) (localFrame s j) : E)≠0 :=
+  have fn (j : Bool) : (ι (localFrame s j) : E)≠0 :=
     (map_ne_zero_iff _ (algebraMap ChartField E).injective).mpr (localFrame_ne s j)
-  have m:=lift_on_chart s x z nx nz u v hu hv ⟨(algebraMap ChartField E) (localFrame s false)*a,(algebraMap ChartField E) (localFrame s true)*b,
+  have m:=lift_on_chart s x z nx nz u v hu hv ⟨ι (localFrame s false)*a,ι (localFrame s true)*b,
     (frame_integral s false).1.mul ia,(frame_integral s true).1.mul ib,by
       rw [base_x,base_z,eq]; field_simp [fn]⟩
   obtain ⟨y,a',b',hy,ia',ib',dx,dz⟩:=m
-  refine ⟨y,hy,⟨(algebraMap ChartField E) ((localFrame s false)⁻¹)*a',
+  refine ⟨y,hy,⟨ι ((localFrame s false)⁻¹)*a',
     (frame_integral s false).2.mul (order_mono (base_torus s) ia'),?_⟩,Congruent.symm
-      ⟨(algebraMap ChartField E) ((localFrame s true)⁻¹)*b',(frame_integral s true).2.mul (order_mono (base_torus s) ib'),?_⟩⟩
+      ⟨ι ((localFrame s true)⁻¹)*b',(frame_integral s true).2.mul (order_mono (base_torus s) ib'),?_⟩⟩
   · rw [dx,base_x,map_inv₀,div_eq_mul_inv,mul_assoc]
   · rw [dz,base_z,map_inv₀,div_eq_mul_inv,mul_assoc]
 
@@ -671,14 +672,14 @@ private theorem product_residue [FiniteDimensional ChartField E]
     (s t : Chart) (x z:L) (nx:x≠0) (nz:z≠0) (v:E)
     (reg : IsIntegral (overlapRing s t) v) (vx : Congruent false x v 0) (vz : Congruent true z v 0) :
     ∃ r:E, IsIntegral (overlapRing s t) r ∧
-      v=(algebraMap ChartField E) (RetainedLineRestriction.lines x z / frame 1 1 s)*r := by
+      v=ι (RetainedLineRestriction.lines x z / frame 1 1 s)*r := by
   obtain ⟨a,ia,ea⟩:=vx; obtain ⟨b,ib,eb⟩:=vz
   rw [sub_zero] at ea eb
-  let Xv:=(algebraMap ChartField E) (divisor false x)
-  let Zv:=(algebraMap ChartField E) (divisor true z)
-  let P:=(algebraMap ChartField E) (localFrame s false)
-  let Q:=(algebraMap ChartField E) (localFrame s true)
-  have mne (p:ChartField) (pn:p≠0) : ((algebraMap ChartField E) p:E)≠0 := (map_ne_zero_iff _ (algebraMap ChartField E).injective).mpr pn
+  let Xv:=ι (divisor false x)
+  let Zv:=ι (divisor true z)
+  let P:=ι (localFrame s false)
+  let Q:=ι (localFrame s true)
+  have mne (p:ChartField) (pn:p≠0) : (ι p:E)≠0 := (map_ne_zero_iff _ (algebraMap ChartField E).injective).mpr pn
   have xn : Xv≠0:=mne _ (divisor_ne false x)
   have zn : Zv≠0:=mne _ (divisor_ne true z)
   have pn : P≠0:=mne _ (localFrame_ne s false)
@@ -891,6 +892,7 @@ open Module Submodule LinearMap Algebra Polynomial
 open scoped Polynomial Lower6960.RetainedSurfaceClass
 open Lower6960.RetainedSurfaceClass (chartSpace congr_of_eq)
 variable (E:Type) [Field E] [Algebra ChartField E]
+local notation "ι" => algebraMap ChartField E
 
 open RetainedCompression (Curve ordinate view height heightCap)
 

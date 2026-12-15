@@ -28,12 +28,13 @@ variable {z root «X» v:Shape} {m n u p d cap:ℕ}
 
 def Last (b j n:ℕ):Prop:=
   (b = 23 ∧ j = 8 ∧ n = 1339) ∨ (b = 18 ∧ j = 9 ∧ n = 1264) ∨
-  (b = 11 ∧ j = 10 ∧ n = 1158) ∨ (b = 12 ∧ j = 10 ∧ n = 1158)
+  (b = 11 ∧ j = 10 ∧ n = 1158) ∨ (b = 12 ∧ j = 10 ∧ n = 1158) ∨
+  (b = 4 ∧ j = 11 ∧ n = 1069)
 
 def Schedule (z:Shape) (cap:ℕ):Prop:=
   dot (raiseIndex vFull 315) (clip bank) < 1920*315*495*(cap+1) ∨
   (InBox ⟨2,4,1⟩ z ∧
-    dot (raiseIndex vDiv 300) (clip (Part41.residual z 485)) < 1920*300*485*(cap+1)) ∨
+    dot (raiseIndex vDiv 300) (clip (Part41.residual z 484)) < 1920*300*484*(cap+1)) ∨
   (1 ≤ z.t ∧ ∃ n,Part27.prefixBound z.b z.j n < Part27.mass ∧
     (PrefixTest z (Part27.rootBox z.b z.j n) cap ∨ Last z.b z.j n))
 
@@ -47,23 +48,24 @@ theorem schedule (hz:z.b+5*z.j ≤ 63)
     exact Nat.lt_succ_of_le h
   · have h₁:=pos (by omega)
     refine Or.inr (Or.inl ⟨⟨hb,hj,h₁⟩,?_⟩)
-    have he:InBox (Part41.residual z 485) (Part41.residual ⟨z.b,z.j,1⟩ 485):=
+    have he:InBox (Part41.residual z 484) (Part41.residual ⟨z.b,z.j,1⟩ 484):=
       ⟨le_refl _,le_refl _,Nat.sub_le_sub_left (Nat.mul_le_mul_left _ h₁) _⟩
     have hc:=clip_mono he
-    have hmono (v:Shape):dot v (clip (Part41.residual z 485)) ≤
-        dot v (clip (Part41.residual ⟨z.b,z.j,1⟩ 485)):=
+    have hmono (v:Shape):dot v (clip (Part41.residual z 484)) ≤
+        dot v (clip (Part41.residual ⟨z.b,z.j,1⟩ 484)):=
       Nat.add_le_add (Nat.add_le_add (Nat.mul_le_mul_left v.b hc.1)
         (Nat.mul_le_mul_left v.j hc.2.1)) (Nat.mul_le_mul_left v.t hc.2.2)
-    rw [mul_comm _ (cap+1),← Nat.div_lt_iff_lt_mul (by decide:0 < 1920*300*485)]
+    rw [mul_comm _ (cap+1),← Nat.div_lt_iff_lt_mul (by decide:0 < 1920*300*484)]
     exact Nat.lt_succ_of_le ((Nat.div_le_div_right (hmono _)).trans h)
   · exact Or.inr (Or.inr ⟨pos hj,n,tab.short,
       Or.inl (prefix_test tab rfl rfl (ht hj) hz h)⟩)
   · refine Or.inr (Or.inr ⟨pos hj,?_⟩)
-    rcases h with ⟨b,j⟩ | ⟨b,j⟩ | ⟨b,j⟩ | ⟨b,j⟩ <;> rw [b,j]
+    rcases h with ⟨b,j⟩ | ⟨b,j⟩ | ⟨b,j⟩ | ⟨b,j⟩ | ⟨b,j⟩ <;> rw [b,j]
     · exact ⟨1339,Proof08.exhausted23,Or.inr (by unfold Last; decide)⟩
     · exact ⟨1264,Proof08.exhausted18,Or.inr (by unfold Last; decide)⟩
     · exact ⟨1158,Proof08.exhausted11,Or.inr (by unfold Last; decide)⟩
     · exact ⟨1158,Proof08.exhausted12,Or.inr (by unfold Last; decide)⟩
+    · exact ⟨1069,Proof08.exhausted04,Or.inr (by unfold Last; decide)⟩
 
 /-- The retained strategy reserves the original ledger price. The early-fibre
 surcharge is accounted for separately in Merge03. -/
@@ -271,7 +273,27 @@ theorem strategy_at (D:Proof07.Retained hm) (full:H.Full)
       (fun _ => divided_item (head_weight H) hb) h (Or.inl rfl)
       ⟨Nat.sub_le _ _,Nat.sub_le _ _,Nat.sub_le _ _⟩ (by decide) (by decide) hn hw hg hg' hon
   · refine Or.inr (Or.inr ⟨ht,D.free,k,hk,?_⟩)
-    exact Or.imp (cut D full avoid) (fun h => h) route
+    rcases route with test | endpt
+    · exact Or.inl (cut D full avoid test)
+    by_cases newcase : (shape4 H.product).b = 4 ∧ (shape4 H.product).j = 11 ∧ k = 1069
+    · have he : D.T = ∅ := by
+        have hs:=shape_eq H.product
+        rw [hs.2.2] at ht
+        rw [hs.1,hs.2.1] at hk newcase
+        let L:=prefixLayers H.early H.ne ht branches avoid
+        apply L.no_retention hk _ D.free
+        unfold Head.product at newcase
+        rw [newcase.1,newcase.2.1,newcase.2.2]
+        decide
+      left
+      refine ⟨fun _ => 0, fun f _ _ _ => ⟨Or.inl ?_,by simp⟩⟩
+      intro P hP
+      rw [he] at hP
+      exact False.elim (Finset.notMem_empty P hP)
+    · right
+      unfold Last at endpt
+      dsimp only
+      tauto
 
 theorem strategy (D:Proof07.Retained hm) (full:H.Full)
     (branches: ∀ P ∈ D.T,Branch w P) (avoid: ∀ P ∈ D.T,H.product ∉ P) :
@@ -356,8 +378,8 @@ theorem settle (msg:Part19.Messages6979 w Γ s) (full:H.Full)
     Γ.card ≤ 266104228462741979 ∧ Γ.card ≤ 272222213754976429:=
   L.settle hp hs hc (payable msg full L hs hc hf inc)
 
-theorem family {u:P1.Words} {del:Finset P1.I} (M:P1.ModelAt 33949 u del)
-    (F:P1.FamilyAt 179633 M Γ) (lo:1 ≤ M.overhead) (hi:M.overhead ≤ 2415) :
+theorem family {u:P1.Words} {del:Finset P1.I} (M:P1.ModelAt 34007 u del)
+    (F:P1.FamilyAt 179604 M Γ) (lo:1 ≤ M.overhead) (hi:M.overhead ≤ 2380) :
     ∃ (msg:Part19.Messages6979 M.word Γ F.scalar) (H:Head M.word),
       H.Full ∧ charge H ≤ 251220020465988654 ∧
       (∀ D:Proof07.Retained msg,∀ hb: (∀ P ∈ D.T,Branch M.word P),

@@ -257,7 +257,7 @@ theorem residual_term {f g:Jets} (hf:f ≠ 0) (ht:1 ≤ (shape4 f).t)
 def Feasible (b j:ℕ):Prop:=
   (b = 0 ∧ j = 0) ∨
   Part28.mass ≤ 10*Part28.supportSize +
-    ∑ i ∈ Icc 1 93407,Part28.earlyLayer b j i
+    ∑ i ∈ Icc 1 93380,Part28.earlyLayer b j i
 
 theorem quotient_layers {f:Jets} {d:ℕ} (hf:f ≠ 0) (ht:1 ≤ (shape4 f).t)
     (he:DelayLE w f d) :
@@ -287,8 +287,8 @@ theorem quotient_layers {f:Jets} {d:ℕ} (hf:f ≠ 0) (ht:1 ≤ (shape4 f).t)
 theorem early_feasible {f:Jets} (hf:f ≠ 0) (ht:1 ≤ (shape4 f).t)
     (he:Early w f):Feasible (shape4 f).b (shape4 f).j:=by
   obtain ⟨V,hdim,hres⟩:=quotient_layers (w:=w) (d:=10) hf ht he
-  refine Or.inr (Part28.early_test _ _ 93407 V ?_ ?_ ?_)
-  · have hs:Part27.mass ≤ 10*Part27.sourceSize + ∑ i ∈ range 93407,dim w (10+i+1):=
+  refine Or.inr (Part28.early_test _ _ 93380 V ?_ ?_ ?_)
+  · have hs:Part27.mass ≤ 10*Part27.sourceSize + ∑ i ∈ range 93380,dim w (10+i+1):=
       shifted_mass_fixed w
     refine hs.trans (Nat.add_le_add_left (le_of_eq ?_) _)
     refine sum_bij (fun i _ => i+1) ?_ ?_ ?_ ?_
@@ -359,7 +359,7 @@ theorem delay_spec (w:Word) (f:Jets):DelayLE w f (delay w f):=
 weight. In particular a numerator cut need not use a rational combination. -/
 theorem attaining {f:Jets} {e:ℕ} (he:0 < e) (hd:e ≤ delay w f) :
     ∃ (W:Row 4) (r a:ℕ),W ∈ Part21.bank w (Part21.limit r) ∧
-      K1_13.TrueWeightLE W 4317141599 ∧ a+e ≤ r ∧
+      K1_13.TrueWeightLE W 4317603359 ∧ a+e ≤ r ∧
       f^a ∣ Part21.generic W ∧ ¬ f^(a+1) ∣ Part21.generic W:=by
   have hn: ¬ DelayLE w f (delay w f-1):=by
     intro h
@@ -553,9 +553,9 @@ def Strategy (H:Head w) (hb: ∀ P ∈ T,Branch w P) (wt:Surface → ℕ) (cap:�
     Part41.OnAll (data wt hb) 495 W → G ≠ 0 → InBox (shape4 G) ⟨129,56,17⟩ →
     (∀ P ∈ T,G ∈ P) → Prices H hb wt 300 315 495 cap W) ∨
   (InBox ⟨2,4,1⟩ (shape4 H.product) ∧
-    ∀ W G:Jets,W ≠ 0 → InBox (shape4 W) (Part41.residual (shape4 H.product) 485) →
-    Part41.OnAll (data wt hb) 485 W → G ≠ 0 → InBox (shape4 G) ⟨128,49,15⟩ →
-    (∀ P ∈ T,G ∈ P) → Prices H hb wt 260 300 485 cap W) ∨
+    ∀ W G:Jets,W ≠ 0 → InBox (shape4 W) (Part41.residual (shape4 H.product) 484) →
+    Part41.OnAll (data wt hb) 484 W → G ≠ 0 → InBox (shape4 G) ⟨128,49,15⟩ →
+    (∀ P ∈ T,G ∈ P) → Prices H hb wt 260 300 484 cap W) ∨
   (1 ≤ (shape4 H.product).t ∧ (∀ P ∈ T,Part27.FreePair P Part27.primeSize) ∧
     ∃ n:ℕ,Part27.prefixBound (shape4 H.product).b (shape4 H.product).j n < Part27.mass ∧
       (PrefixPrices H T (Part27.rootBox (shape4 H.product).b (shape4 H.product).j n) cap ∨

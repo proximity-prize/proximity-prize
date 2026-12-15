@@ -257,7 +257,7 @@ private theorem true_cap {P:Row 4} (hs: ∀ m ∈ P.support,m ∈ jetExponents24
       m.weight (fun i => 133671-i.val) ≤ 219995438329:=by
   intro m hm
   have hb:m.weight gradeWeight ≤ 32160:= (hs m hm).1
-  have ht: (P.coeff m).natDegree + Part21.wt m < 219989488730:=hw m hm
+  have ht: (P.coeff m).natDegree + Part21.wt m < 219988330970:=hw m hm
   rw [P0_9_2.weight_eq_sum m gradeWeight] at hb
   rw [one_mul,P0_9_2.weight_eq_sum m (fun i => 133671-i.val)]
   unfold Part21.wt at ht
@@ -267,7 +267,7 @@ private theorem true_cap {P:Row 4} (hs: ∀ m ∈ P.support,m ∈ jetExponents24
   simp only [Fin.sum_univ_four,gradeWeight,one_mul] at hb
   rw [Fin.sum_univ_four] at ht ⊢
   change (P.coeff m).natDegree +
-    (133486*m 0 + 133485*m 1 + 133484*m 2 + 133483*m 3) < 219989488730 at ht
+    (133451*m 0 + 133450*m 1 + 133449*m 2 + 133448*m 3) < 219988330970 at ht
   change (P.coeff m).natDegree +
     (133671*m 0 + 133670*m 1 + 133669*m 2 + 133668*m 3) ≤ 219995438329
   omega

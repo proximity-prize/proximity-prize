@@ -1929,13 +1929,13 @@ private theorem dStepPers_comm (b1 j1 t1 h1 b2 j2 t2 h2 : ℤ) (f : ℤ → ℤ 
   have ht : t + t1 + t2 = t + t2 + t1 := by ring
   have hh : h + h1 + h2 = h + h2 + h1 := by ring
   rw [hb, hj, ht, hh]; ring
-private theorem ambientMixZ_eq_d5Pers (c0 c1 c2 c3 c4 : Low48Price.BentCap) :
+private theorem ambientMixZ_eq_d5Pers (c0 c1 c2 c3 c4 : Contact83Low48Price.BentCap) :
     ambientMixZ c0 c1 c2 c3 c4 =
       dStepPers c0.1.b c0.1.j c0.1.t c0.2
         (dStepPers c1.1.b c1.1.j c1.1.t c1.2
           (dStepPers c2.1.b c2.1.j c2.1.t c2.2
             (dStepPers c3.1.b c3.1.j c3.1.t c3.2
-              (dStepPers c4.1.b c4.1.j c4.1.t c4.2 Low48Price.bentIntegral)))) 0 0 0 0 := by
+              (dStepPers c4.1.b c4.1.j c4.1.t c4.2 Contact83Low48Price.bentIntegral)))) 0 0 0 0 := by
   unfold ambientMixZ
   have hsub : [c0, c1, c2, c3, c4].sublists =
       [[], [c0], [c1], [c0, c1], [c2], [c0, c2], [c1, c2], [c0, c1, c2],
@@ -1949,7 +1949,7 @@ private theorem ambientMixZ_eq_d5Pers (c0 c1 c2 c3 c4 : Low48Price.BentCap) :
   rcases c2 with ⟨⟨b2, j2, t2⟩, h2⟩
   rcases c3 with ⟨⟨b3, j3, t3⟩, h3⟩
   rcases c4 with ⟨⟨b4, j4, t4⟩, h4⟩
-  simp only [List.foldl, List.length, Low48Price.addBent, K1_13.Shape.plus, dStepPers,
+  simp only [List.foldl, List.length, Contact83Low48Price.addBent, K1_13.Shape.plus, dStepPers,
     Nat.cast_add, Nat.cast_zero, zero_add]
   norm_num only
   ring
@@ -1968,19 +1968,19 @@ theorem baFast_eq_B_A (g0 p q : Shape) : baFast g0 p q = B_A g0 p q := by
         (dStepPers qb qj qt 0
           (dStepPers b2 j2 t2 h2
             (dStepPers b3 j3 t3 h3
-              (dStepPers b4 j4 t4 h4 Low48Price.bentIntegral)))) 0 0 0 0 =
+              (dStepPers b4 j4 t4 h4 Contact83Low48Price.bentIntegral)))) 0 0 0 0 =
       chamberMixZPers pb pj pt qb qj qt
         (b2 - j2) (j2 - 3 * t2) (t2 - 2 * h2) h2
         (b3 - j3) (j3 - 3 * t3) (t3 - 2 * h3) h3
         (b4 - j4) (j4 - 3 * t4) (t4 - 2 * h4) h4 := by
     have hcomm :
-        dStepPers pb pj pt 0 (dStepPers qb qj qt 0 (dStepPers b2 j2 t2 h2 (dStepPers b3 j3 t3 h3 (dStepPers b4 j4 t4 h4 Low48Price.bentIntegral)))) =
-        dStepPers b2 j2 t2 h2 (dStepPers b3 j3 t3 h3 (dStepPers b4 j4 t4 h4 (dStepPers pb pj pt 0 (dStepPers qb qj qt 0 Low48Price.bentIntegral)))) := by
+        dStepPers pb pj pt 0 (dStepPers qb qj qt 0 (dStepPers b2 j2 t2 h2 (dStepPers b3 j3 t3 h3 (dStepPers b4 j4 t4 h4 Contact83Low48Price.bentIntegral)))) =
+        dStepPers b2 j2 t2 h2 (dStepPers b3 j3 t3 h3 (dStepPers b4 j4 t4 h4 (dStepPers pb pj pt 0 (dStepPers qb qj qt 0 Contact83Low48Price.bentIntegral)))) := by
       rw [dStepPers_comm qb qj qt 0 b2 j2 t2 h2, dStepPers_comm qb qj qt 0 b3 j3 t3 h3, dStepPers_comm qb qj qt 0 b4 j4 t4 h4]
       rw [dStepPers_comm pb pj pt 0 b2 j2 t2 h2, dStepPers_comm pb pj pt 0 b3 j3 t3 h3, dStepPers_comm pb pj pt 0 b4 j4 t4 h4]
     rw [hcomm]
     have h2step : ∀ b j t h : ℤ,
-        dStepPers pb pj pt 0 (dStepPers qb qj qt 0 Low48Price.bentIntegral) b j t h =
+        dStepPers pb pj pt 0 (dStepPers qb qj qt 0 Contact83Low48Price.bentIntegral) b j t h =
         (pb * qj + pj * qb) * (640 * h ^ 3 + 960 * t * h ^ 2 - 1440 * t ^ 2 * h - 960 * j * h ^ 2 +
           960 * j * t * h) +
         (pb * qt + pt * qb) * (640 * h ^ 3 - 2880 * t * h ^ 2 + 4320 * t ^ 2 * h + 960 * j * h ^ 2 -
@@ -2029,8 +2029,8 @@ theorem baFast_eq_B_A (g0 p q : Shape) : baFast g0 p q = B_A g0 p q := by
          (4320 * pt * qt ^ 2 - 2880 * pt * qj * qt + 480 * pt * qj ^ 2 + 4320 * pt ^ 2 * qt -
           1440 * pt ^ 2 * qj - 1440 * pj * qt ^ 2 + 960 * pj * qj * qt - 2880 * pj * pt * qt +
           960 * pj * pt * qj + 480 * pj ^ 2 * qt) * b * h) := by
-      intro b j t h; unfold dStepPers Low48Price.bentIntegral; ring
-    have hfun : dStepPers pb pj pt 0 (dStepPers qb qj qt 0 Low48Price.bentIntegral) = _ :=
+      intro b j t h; unfold dStepPers Contact83Low48Price.bentIntegral; ring
+    have hfun : dStepPers pb pj pt 0 (dStepPers qb qj qt 0 Contact83Low48Price.bentIntegral) = _ :=
       funext fun b => funext fun j => funext fun t => funext fun h => h2step b j t h
     rw [hfun]
     have hd3_add (f₁ f₂ : ℤ → ℤ → ℤ → ℤ → ℤ) :

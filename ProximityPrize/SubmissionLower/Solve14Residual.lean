@@ -189,11 +189,11 @@ theorem pay_residual {hb:2 ≤ b} {hj:3 ≤ j}
     two_tests (m:=m) (one_chart hb hj) geo.lowerUpper
       (by decide:0 < 137300) (by decide:0 < 141900) (hs.cost x hx) (hl.cost y hy)
       (jets_inj hm) (fun a ha => (inc a ha).2.1) hmin ho
-  have hh: ∀ a ∈ Δ,up (up u) ∈ point s a ^ 16623:=by
+  have hh: ∀ a ∈ Δ,up (up u) ∈ point s a ^ 12645:=by
     unfold Through at inc
-    generalize (16623:ℕ) = n at inc ⊢
+    generalize (12645:ℕ) = n at inc ⊢
     exact fun a ha => (inc a ha).2.2.1
-  generalize he: (16623:ℕ) = m at hh
+  generalize he: (12645:ℕ) = m at hh
   have h:=bound m hh
   rw [← he] at h
   norm_num only [Nat.cast_ofNat] at h

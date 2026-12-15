@@ -178,10 +178,8 @@ theorem prefix_eq (b j n:ℕ):prefixBound b j n = 10*sourceSize + subtotal b j n
       subtotal b j n + layerFast b j (n+1)
     simp only [layerBound,per_eq,lastCap,lastDebit,totalCap,indexCap,layerFast]
 
-theorem short17:prefixBound 17 9 1077 < mass:=by
-  rw [prefix_eq]
-  decide +kernel
-
+-- The (17,9) case uses the 859-layer row in Proof08Tables.
+-- Its independent certificate replaces the older 1077-layer estimate.
 theorem short23:prefixBound 23 8 1339 < mass:=by
   rw [prefix_eq]
   decide +kernel
@@ -205,12 +203,6 @@ open Koala6978.Jet4.Subcase2bCore (shape4)
 open Part19 (Messages6979)
 variable {w:Word} {Γ:Finset K1.K} {s:Scalar} {hm:Messages6979 w Γ s}
 variable {E:GenJets}
-
-theorem Retained.crossing (D:Retained hm) (L:Part27.Layers E 17 9 D.T)
-    (box: ∀ k,∀ W ∈ L.row k,K1_13.InBox (shape4 W) Part41.bank)
-    (hb: (shape4 E).b = 17) (hj: (shape4 E).j = 9) (ht:1 ≤ (shape4 E).t) :
-    D.paid.card ≤ 2522406492244601:=
-  D.payment_17_9 L box Prefix.short17 hb hj ht
 
 theorem Retained.exhausted (D:Retained hm) {b j:ℕ} (L:Part27.Layers E b j D.T)
     (state: (b = 23 ∧ j = 8) ∨ (b = 18 ∧ j = 9) ∨

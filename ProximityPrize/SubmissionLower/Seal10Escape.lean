@@ -1,5 +1,7 @@
 import ProximityPrize.SubmissionLower.Seal10Pole
 import ProximityPrize.SubmissionLower.R6966ProofNonlinearMarkDegrees
+open Koala6971.Order2.Seal83
+
 
 /-! The Jacobian argument only needs the derivatives, shift induction
 and coefficient filtration. The degenerate branch uses Part36. -/
@@ -8,7 +10,7 @@ set_option maxRecDepth 24000
 set_option maxSynthPendingDepth 16
 set_option backward.isDefEq.respectTransparency false
 
-namespace Koala6971.Order2
+namespace Koala6971.Order2.Seal83
 
 noncomputable section
 
@@ -872,14 +874,14 @@ theorem evaluated2_le_jet2Filt {h m B J U W : ℕ} {D : PoleData h} (Crt : CRTLi
   exact ⟨hel.1, hel.2.1, hel.2.2.1, hbc⟩
 
 end
-end Koala6971.Order2
+end Koala6971.Order2.Seal83
 
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 20000
 set_option maxSynthPendingDepth 16
 set_option backward.isDefEq.respectTransparency false
 
-namespace Koala6978.Order2Small
+namespace Koala6978.Order2SmallSeal83
 
 open Koala6971.Order2
 
@@ -1222,7 +1224,7 @@ theorem escape_of_supply_gt_avoid2 {h m B J U Wmax : ℕ}
   exact Nat.not_lt_of_ge hsum_bound hsup
 
 end
-end Koala6978.Order2Small
+end Koala6978.Order2SmallSeal83
 
-#print axioms Koala6971.Order2.vanish_of_all_shifts
-#print axioms Koala6978.Order2Small.escape_of_supply_gt_avoid2
+#print axioms Koala6971.Order2.Seal83.vanish_of_all_shifts
+#print axioms Koala6978.Order2SmallSeal83.escape_of_supply_gt_avoid2

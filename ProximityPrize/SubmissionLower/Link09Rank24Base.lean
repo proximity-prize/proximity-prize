@@ -457,7 +457,7 @@ end
 namespace PivotOpt24000
 open K1_13 (Geom)
 open K1_13_1_1 (Form bandSpace backShift targetOrder)
-open AnchorPivot82180 (E mon poly Term sound_monomial src0 src3 src6 src7 spec0 spec3 spec6 spec7 independent)
+open Contact83AnchorPivot82180 (E mon poly Term sound_monomial src0 src3 src6 src7 spec0 spec3 spec6 spec7 independent)
 open K1_13_2 K1_13_2_2 MvPolynomial
 open scoped BigOperators
 def key (e : E) : ℕ :=
@@ -576,9 +576,9 @@ private theorem row_bounds (p : Triple) (h : p.index ≤ 13920) (hf : p.f ≤ 43
     simp only [remainder, Triple.contact, Groups.gain]
     unfold Groups.width at hp; omega
   have hd := hs.band
-  simp only [AnchorPivot82180.Data.plus, AnchorPivot82180.Data.times,
-    AnchorPivot82180.monoData, AnchorPivot82180.data0, AnchorPivot82180.data3,
-    AnchorPivot82180.data6, AnchorPivot82180.data7] at hd
+  simp only [Contact83AnchorPivot82180.Data.plus, Contact83AnchorPivot82180.Data.times,
+    Contact83AnchorPivot82180.monoData, Contact83AnchorPivot82180.data0, Contact83AnchorPivot82180.data3,
+    Contact83AnchorPivot82180.data6, Contact83AnchorPivot82180.data7] at hd
   have he (f : Fin 4 →₀ ℕ) (hf : f ∈ (polynomial p).support) :=
     (mem_restrictSupport_iff Geom).mp hd hf
   refine ⟨(mem_restrictSupport_iff Geom).mpr ?_, ?_⟩
@@ -590,9 +590,9 @@ private theorem row_bounds (p : Triple) (h : p.index ≤ 13920) (hf : p.f ≤ 43
     · have := helpUpper; omega
     · exact h3.trans (by simpa [remainder, Nat.mul_comm] using helpTop)
   · have hContact := hs.contact
-    simp only [AnchorPivot82180.Data.plus, AnchorPivot82180.Data.times,
-      AnchorPivot82180.monoData, AnchorPivot82180.data0, AnchorPivot82180.data3,
-      AnchorPivot82180.data6, AnchorPivot82180.data7] at hContact
+    simp only [Contact83AnchorPivot82180.Data.plus, Contact83AnchorPivot82180.Data.times,
+      Contact83AnchorPivot82180.monoData, Contact83AnchorPivot82180.data0, Contact83AnchorPivot82180.data3,
+      Contact83AnchorPivot82180.data6, Contact83AnchorPivot82180.data7] at hContact
     exact restrictWeightedOrder_anti _ (by omega) hContact
 private theorem degree_products (A B C D E : Polynomial Geom) (k l m n a b c d e : ℕ)
     (hA : A.degree = (a : WithBot ℕ)) (hB : B.degree = (b : WithBot ℕ))
@@ -786,7 +786,7 @@ open K1_13_2_3 (Powers)
 def power24000 (i : BlockIndex24000) : Fin 11 → ℕ :=
   let d := residualDegree24000 (cap24000 i.1.val) i
   let p := if 28800 ≤ i.1.val then min d (24000 + d - (i.1.val + 4 * i.2.val)) else 0
-  (⟨p, 0, 0⟩ : Powers).expand
+  if i.1.val < 13920 then fun j => if j.val = 10 then 600 else 0 else (⟨p, 0, 0⟩ : Powers).expand
 def plateau24000 (i : BlockIndex24000) : Prop := 13920 ≤ i.1.val ∧ i.1.val < 28800
 instance (i : BlockIndex24000) : Decidable (plateau24000 i) := by unfold plateau24000; infer_instance
 theorem residualDegree_eq_J_of_plateau {i : BlockIndex24000} (hp : plateau24000 i) :
@@ -1153,17 +1153,17 @@ theorem scaled_columns24000 (A D : ℕ) (hA : 0 < A) (hD : 3 < D) (hb : D * 3216
 theorem indexMoment24000_closed (d : ℕ) :
     indexMoment24000 d =
       24 * 13920 * cappedCount (d : ℤ) 13920 4320 -
-        (TaperMoments.cumPrefix d 13920 -
-          if 4321 ≤ d then TaperMoments.cumPrefix (d - 4321) 957 else 0) := by
+        (Contact83TaperMoments.cumPrefix d 13920 -
+          if 4321 ≤ d then Contact83TaperMoments.cumPrefix (d - 4321) 957 else 0) := by
   unfold indexMoment24000
   have hsum : 24 * (∑ u ∈ range 13920, cappedCount (d : ℤ) (u : ℤ) 4320) =
-      TaperMoments.cumPrefix d 13920 -
-        if 4321 ≤ d then TaperMoments.cumPrefix (d - 4321) 957 else 0 := by
+      Contact83TaperMoments.cumPrefix d 13920 -
+        if 4321 ≤ d then Contact83TaperMoments.cumPrefix (d - 4321) 957 else 0 := by
     have hstep (u : ℕ) : cappedCount (d : ℤ) (u : ℤ) 4320 =
         cumulative (d : ℤ) (u : ℤ) - cumulative ((d : ℤ) - 4321) ((u : ℤ) - 12963) := by
       unfold cappedCount; rw [ite_eq_right (by omega)]; ring_nf
     simp_rw [hstep]
-    rw [sum_sub_distrib, mul_sub, TaperMoments.cumulative_prefix d 13920]
+    rw [sum_sub_distrib, mul_sub, Contact83TaperMoments.cumulative_prefix d 13920]
     congr 1
     by_cases hd : 4321 ≤ d
     · rw [ite_eq_left hd]
@@ -1177,7 +1177,7 @@ theorem indexMoment24000_closed (d : ℕ) :
         rw [hz, zero_add]
         refine sum_congr rfl fun v _ => ?_
         congr 1 <;> omega
-      rw [hsplit, TaperMoments.cumulative_prefix (d - 4321) 957]
+      rw [hsplit, Contact83TaperMoments.cumulative_prefix (d - 4321) 957]
     · rw [ite_eq_right hd]
       have hz : ∑ u ∈ range 13920, cumulative ((d : ℤ) - 4321) ((u : ℤ) - 12963) = 0 := by
         apply sum_eq_zero; intro u _
@@ -1280,8 +1280,8 @@ def denPrefixF (n : ℕ) : ℕ :=
   let t5 := Nat.mul (Nat.mul 12 qq1) (Nat.add (Nat.mul 57 r) (Nat.mul (Nat.mul 3 r) r1))
   let t6 := Nat.mul (Nat.mul 144 r) qq12
   Nat.add (Nat.add (Nat.add (Nat.add (Nat.add t1 t2) t3) t4) t5) t6
-theorem denPrefixF_eq (n : ℕ) : (denPrefixF n : ℤ) = TaperMoments.denPrefix (n : ℤ) := by
-  unfold denPrefixF TaperMoments.denPrefix
+theorem denPrefixF_eq (n : ℕ) : (denPrefixF n : ℤ) = Contact83TaperMoments.denPrefix (n : ℤ) := by
+  unfold denPrefixF Contact83TaperMoments.denPrefix
   simp only [show ¬ ((n : ℤ) < 0) by omega, ite_false]
   have hq : ((n : ℤ) / 6) = ((n / 6 : ℕ) : ℤ) := by omega
   have hr : ((n : ℤ) % 6) = ((n % 6 : ℕ) : ℤ) := by omega
@@ -1301,14 +1301,14 @@ theorem denPrefixF_eq (n : ℕ) : (denPrefixF n : ℤ) = TaperMoments.denPrefix 
   generalize n / 6 = q at *
   rcases q with _ | _ | _ | q <;> interval_cases r <;> push_cast <;> ring
 def dpG (u c : ℕ) : ℕ := cond (Nat.ble c u) (denPrefixF (Nat.sub u c)) 0
-theorem dpG_eq (u c : ℕ) : (dpG u c : ℤ) = TaperMoments.denPrefix ((u : ℤ) - (c : ℤ)) := by
+theorem dpG_eq (u c : ℕ) : (dpG u c : ℤ) = Contact83TaperMoments.denPrefix ((u : ℤ) - (c : ℤ)) := by
   unfold dpG
   by_cases h : c ≤ u
   · rw [Nat.ble_eq_true_of_le h, Bool.cond_true, denPrefixF_eq]
     congr 1; simp only [Nat.sub_eq]; omega
   · have hb : Nat.ble c u = false := Bool.eq_false_iff.mpr fun e => h (Nat.le_of_ble_eq_true e)
     rw [hb, Bool.cond_false]
-    unfold TaperMoments.denPrefix; rw [ite_eq_left (by omega)]; rfl
+    unfold Contact83TaperMoments.denPrefix; rw [ite_eq_left (by omega)]; rfl
 def cumPrefixSP (d n : ℕ) : SP :=
   let u := kMinN n (Nat.add (Nat.mul 3 d) 1)
   let bp : SP :=
@@ -1317,8 +1317,8 @@ def cumPrefixSP (d n : ℕ) : SP :=
      Nat.add (Nat.add (Nat.add (dpG u (Nat.add d 1)) (dpG u (Nat.add d 2)))
               (dpG u (Nat.add d 3))) (dpG u (Nat.add (Nat.mul 3 d) 6)))
   spAdd bp (spScale (Nat.mul 24 (Nat.sub n u)) (cumSP d (Nat.mul 3 d)))
-theorem spv_cumPrefixSP (d n : ℕ) : spv (cumPrefixSP d n) = TaperMoments.cumPrefix d n := by
-  unfold cumPrefixSP TaperMoments.cumPrefix TaperMoments.basePrefix
+theorem spv_cumPrefixSP (d n : ℕ) : spv (cumPrefixSP d n) = Contact83TaperMoments.cumPrefix d n := by
+  unfold cumPrefixSP Contact83TaperMoments.cumPrefix Contact83TaperMoments.basePrefix
   rw [spv_add, spv_scale, spv_cumSP]
   simp only [spv, kMinN_eq, Nat.add_eq, Nat.sub_eq, Nat.mul_eq]
   generalize min n (3 * d + 1) = u

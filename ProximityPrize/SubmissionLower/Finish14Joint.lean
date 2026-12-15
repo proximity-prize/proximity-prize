@@ -21,8 +21,8 @@ open scoped BigOperators
 degrees, and the two alternatives at every retained label. -/
 def Contact (Γ : Finset K) (s : K → Polynomial K) (r : ℕ) : Prop :=
     ∃ (book : Finset K) (Q : Lower) (F G : GenericRow) (J : PaddedPair27 F G),
-      book ⊆ Γ ∧ book.card ≤ 59600 ∧ Q ≠ 0 ∧ Q.totalDegree ≤ 682 ∧
-      MvPolynomial.weightedTotalDegree Fin.val Q ≤ 239 ∧ IsRelPrime F G ∧
+      book ⊆ Γ ∧ book.card ≤ 59600 ∧ Q ≠ 0 ∧ Q.totalDegree ≤ 324 ∧
+      MvPolynomial.weightedTotalDegree Fin.val Q ≤ 101 ∧ IsRelPrime F G ∧
       ∀ γ ∈ Γ, γ ∉ book → MvPolynomial.eval (trajectory (extend (s γ))) Q = 0 ∨
         LowerOrder (seedResultant27 (pad F J.a) (pad G J.b))
           (trajectory (extend (s γ))) r

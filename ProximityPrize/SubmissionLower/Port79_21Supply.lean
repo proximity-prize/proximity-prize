@@ -60,9 +60,9 @@ private theorem test_finite (x y : Geom) :
     by_cases hx : e none < 24000
     · have hE : Eligible24000 cap24000 e := hR he
       have hg := hE.1
-      have hw := weight_le_add_mul_totalJetDegree 133486 e
-      change e.weight (differentialWeight 133486) ≤ e none + 133486 * e.weight jetDegreeWeight at hw
-      have hc : e.weight (differentialWeight 133486) ≤ 24000 * 179633 - 1 := by omega
+      have hw := weight_le_add_mul_totalJetDegree 133451 e
+      change e.weight (differentialWeight 133451) ≤ e none + 133451 * e.weight jetDegreeWeight at hw
+      have hc : e.weight (differentialWeight 133451) ≤ 24000 * 179604 - 1 := by omega
       have hm : MvPolynomial.monomial e (R.coeff e) ∈ Source :=
         (MvPolynomial.monomial_mem_restrictSupport Geom).mpr (Or.inl ⟨hE, hc⟩)
       exact ⟨⟨_, hm⟩, rfl⟩
@@ -71,7 +71,7 @@ private theorem test_finite (x y : Geom) :
   exact Module.Finite.of_injective (Submodule.inclusion hsub) (Submodule.inclusion_injective hsub)
 
 private theorem test_bound (x y : Geom) :
-    Module.finrank Geom (test x y).range ≤ 12789760834014296335 := by
+    Module.finrank Geom (test x y).range ≤ 12789726637013841935 := by
   letI := test_finite x y
   refine le_trans (Submodule.finrank_mono ?_) ((local_rank24000 x y).trans total_debit)
   rintro _ ⟨Q, rfl⟩
@@ -81,7 +81,7 @@ private def tests (w : I → K) : Source →ₗ[Geom] (I → Local) :=
   LinearMap.pi fun i => test (embed (node i)) (embed (w i))
 
 private theorem word_rank (w : I → K) :
-    Module.finrank Geom (tests w).range ≤ 262144 * 12789760834014296335 := by
+    Module.finrank Geom (tests w).range ≤ 262144 * 12789726637013841935 := by
   let f (i : I) := test (embed (node i)) (embed (w i))
   let V (i : I) := (f i).range
   let g : Source →ₗ[Geom] (∀ i, V i) := LinearMap.pi fun i => (f i).rangeRestrict
@@ -93,7 +93,7 @@ private theorem word_rank (w : I → K) :
     _ ≤ Module.finrank Geom h.range := Submodule.finrank_mono (LinearMap.range_comp_le_range g h)
     _ ≤ Module.finrank Geom (∀ i, V i) := h.finrank_range_le
     _ = ∑ i, Module.finrank Geom (V i) := Module.finrank_pi_fintype Geom
-    _ ≤ ∑ _ : I, 12789760834014296335 := Finset.sum_le_sum fun i _ => test_bound _ _
+    _ ≤ ∑ _ : I, 12789726637013841935 := Finset.sum_le_sum fun i _ => test_bound _ _
     _ = _ := by
       have hc : Fintype.card I = 262144 := Fintype.card_fin _
       rw [Finset.sum_const, Finset.card_univ, smul_eq_mul, hc]
@@ -101,8 +101,8 @@ private theorem word_rank (w : I → K) :
 private theorem kernel_rank (w : I → K) :
     sourceNeed ≤ Module.finrank Geom (tests w).ker := by
   have h := (tests w).finrank_range_add_finrank_ker
-  have cols := exact_finrank24000 179633 133486 (by decide) (by decide) (by decide)
-  have eq : Module.finrank Geom Source = 3382125185935484537705902 := cols
+  have cols := exact_finrank24000 179604 133451 (by decide) (by decide) (by decide)
+  have eq : Module.finrank Geom Source = 3382068673437296834028132 := cols
   rw [eq] at h
   have hr := word_rank w
   unfold sourceNeed

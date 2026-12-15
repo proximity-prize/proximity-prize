@@ -466,7 +466,7 @@ end Simplex
 
 section Prefix
 abbrev supportSize:ℕ:=1911342284634230
-abbrev mass:ℕ:=636048390641971180
+abbrev mass:ℕ:=635206124966207077
 
 def third (b j:ℕ):=max 1 (j - 2*b)
 

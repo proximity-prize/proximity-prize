@@ -71,7 +71,7 @@ private def debitAt (b j i:ℕ):=
   (32160-i*b-(13920-i*j)+1)*(13920-i*j-3*(i+6)+1)*(i+8).choose 2
 
 /-- Conditions under which the projection depth i+6 is the active one. -/
-private def Active (b j i:ℕ):Prop:=
+def Active (b j i:ℕ):Prop:=
   i*b ≤ 32160 ∧ i*j ≤ 13920 ∧ 13920-i*j ≤ 32160-i*b ∧
     i+6 ≤ 4320-i*Part27.lastDebit b j ∧ 3*(i+6) ≤ 13920-i*j
 
@@ -201,6 +201,44 @@ private theorem debit_paid {b j k n:ℕ} (hk:k ≤ n) :
   unfold Part41.prefixMass enlarged
   rw [sum_add_distrib]
   exact Nat.add_le_add_left (sum_le_sum_of_subset (range_mono hk)) _
+
+/-- Uniform savings on the first four hundred layers from the projected
+triangle. The artificial pair (33,10) bounds both factors from below. -/
+private theorem projected_saving {b j : ℕ} (h : b ≤ 29 ∧ 6 ≤ j ∧ j ≤ 10) :
+    1311000000000000 ≤ Part41.prefixMass (debitAt b j) 400 := by
+  have ha : ∀ i ≤ 400, Active 33 10 i := by
+    intro i hi
+    norm_num [Active,Part27.lastDebit] <;> omega
+  have hd := debit_sum (by decide : 10 ≤ 33) ha
+  have he : 51840*1311000000000000 + minusSum 33 10 400 ≤ plusSum 33 10 400 := by decide
+  have hl : 1311000000000000 ≤ Part41.prefixMass (debitAt 33 10) 400 := by omega
+  refine hl.trans (sum_le_sum ?_)
+  intro i hi
+  let t := i+1
+  have ht : t ≤ 400 := Nat.succ_le_of_lt (mem_range.mp hi)
+  have hb := Nat.mul_le_mul_left t h.1
+  have hj := Nat.mul_le_mul_left t h.2.1
+  have hj' := Nat.mul_le_mul_left t h.2.2
+  change debitAt 33 10 t ≤ debitAt b j t
+  unfold debitAt
+  exact Nat.mul_le_mul_right _ (Nat.mul_le_mul (by omega) (by omega))
+
+theorem projected_rect {b j n:ℕ}
+    (hc:b ≤ 29 ∧ 6 ≤ j ∧ j ≤ 10 ∧ 400 ≤ n ∧ n*b ≤ 32160 ∧ n*j ≤ 13920 ∧
+      51840*(10*supportSize) + rectSum 32160 b j 0 n < 51840*(mass+1311000000000000))
+    (hxy: ∀ i ≤ n,13920-i*j ≤ 32160-i*b)
+    (ha : ∀ i ≤ 400, Active b j i) :
+    prefixBound b j n < Part27.mass:=by
+  obtain ⟨hb,hj,hj',hk,hx,hy,hs⟩:=hc
+  have h:=rect_segment (b:=b) (j:=j) (d:=enlarged b j 400)
+    (fun i _ _ hx hy h => (Nat.add_le_add_right
+      (Nat.mul_le_mul_left 864 (enlarged_le ha i)) _).trans (rectangle_raw hx hy h))
+    32160 b 0 n (Nat.zero_le _) hx hy (fun i _ hi => ⟨le_rfl,hxy i hi⟩)
+  rw [show Part41.prefixMass (enlarged b j 400) 0 = 0 by simp [Part41.prefixMass]] at h
+  have hd:=debit_paid (b:=b) (j:=j) hk
+  have he:=projected_saving (b:=b) (j:=j) ⟨hb,hj,hj'⟩
+  change 10*supportSize + Part41.prefixMass (layerBound b j) n < mass
+  omega
 
 private theorem projected_short {b j n:ℕ} (p k:ℕ)
     (hc:j ≤ b ∧ p ≤ n ∧ k ≤ n ∧ p*b ≤ 32160 ∧ n*j ≤ 13920 ∧

@@ -1,12 +1,12 @@
 import ProximityPrize.SubmissionLower.Link09Pole
 
--- Low48BentSupport
+-- Contact83Low48BentSupport
 set_option Elab.async false
 section
 set_option Elab.async false
 section Merged_Low48BentLattice
 set_option autoImplicit false
-namespace Low48BentLattice
+namespace Contact83Low48BentLattice
 open K1_13 (Shape)
 open K1_13_6_2_4 (Exponent)
 open scoped Pointwise
@@ -139,13 +139,13 @@ theorem lattice_sum {ι : Type*} (s : Finset ι) (a : ι → Cap)
     have hs (j : ι) (hj : j ∈ s) : Chamber (a j) := ha j (Finset.mem_insert_of_mem hj)
     rw [Finset.sum_insert hi, ih hs, lattice_add (ha i (Finset.mem_insert_self i s)) (chamber_sum s a hs)]
     simp [Add, Sum, Shape.plus, Finset.sum_insert hi]
-end Low48BentLattice
+end Contact83Low48BentLattice
 end Merged_Low48BentLattice
 section Merged_Low48BentSupport
 set_option autoImplicit false
-namespace Low48BentSupport
+namespace Contact83Low48BentSupport
 open Polynomial MvPolynomial
-open Low48BentLattice
+open Contact83Low48BentLattice
 open K1_13 (Row Shape InBox shape indexDegree)
 open K1_13_1 (indexDegree_eq)
 open K1_13_6 (genericCoeffs)
@@ -265,7 +265,7 @@ theorem chart_support {p : Shape} {g : Row 4}
     exact ⟨box _ wTotal.1 wIndex.1 wTop.1 wFifth.1,
       fun i hi => box _ (wTotal.2 i hi) (wIndex.2 i hi) (wTop.2 i hi) (wFifth.2 i hi)⟩
 end
-end Low48BentSupport
+end Contact83Low48BentSupport
 end Merged_Low48BentSupport
 end
 -- Z6970ExpandedRankBudget
@@ -708,11 +708,11 @@ set_option maxRecDepth 20000
 namespace ExpandedPivotOpt6970
 open K1_13 (Geom)
 open K1_13_1_1 (Form bandSpace backShift targetOrder)
-open AnchorPivot82180 (E mon poly Term sound_monomial)
-open AnchorPivot82180 (src0 src3 src6 src7 spec0 spec3 spec6 spec7)
+open Contact83AnchorPivot82180 (E mon poly Term sound_monomial)
+open Contact83AnchorPivot82180 (src0 src3 src6 src7 spec0 spec3 spec6 spec7)
 open K1_13_2 K1_13_2_2 MvPolynomial
 open scoped BigOperators
-open AnchorPivot82180 (independent)
+open Contact83AnchorPivot82180 (independent)
 def key (e : E) : ℕ :=
   8467200*e.a + 5644800*e.b + 2822401*e.c + 1680*e.f
 noncomputable def encode : Form →ₐ[Geom] Polynomial Geom :=
@@ -838,9 +838,9 @@ private theorem row_bounds (p : Triple) (h : p.index ≤ 1679) (hf : p.f ≤ 500
     unfold Groups.width at hp
     omega
   have hd := hs.band
-  simp only [AnchorPivot82180.Data.plus, AnchorPivot82180.Data.times,
-    AnchorPivot82180.monoData, AnchorPivot82180.data0, AnchorPivot82180.data3,
-    AnchorPivot82180.data6, AnchorPivot82180.data7] at hd
+  simp only [Contact83AnchorPivot82180.Data.plus, Contact83AnchorPivot82180.Data.times,
+    Contact83AnchorPivot82180.monoData, Contact83AnchorPivot82180.data0, Contact83AnchorPivot82180.data3,
+    Contact83AnchorPivot82180.data6, Contact83AnchorPivot82180.data7] at hd
   have he (f : Fin 4 →₀ ℕ) (hf : f ∈ (polynomial p).support) :=
     (mem_restrictSupport_iff Geom).mp hd hf
   refine ⟨(mem_restrictSupport_iff Geom).mpr ?_, ?_⟩
@@ -853,9 +853,9 @@ private theorem row_bounds (p : Triple) (h : p.index ≤ 1679) (hf : p.f ≤ 500
       omega
     · exact h3.trans (by simpa [remainder,Nat.mul_comm] using helpTop)
   · have hContact := hs.contact
-    simp only [AnchorPivot82180.Data.plus, AnchorPivot82180.Data.times,
-      AnchorPivot82180.monoData, AnchorPivot82180.data0, AnchorPivot82180.data3,
-      AnchorPivot82180.data6, AnchorPivot82180.data7] at hContact
+    simp only [Contact83AnchorPivot82180.Data.plus, Contact83AnchorPivot82180.Data.times,
+      Contact83AnchorPivot82180.monoData, Contact83AnchorPivot82180.data0, Contact83AnchorPivot82180.data3,
+      Contact83AnchorPivot82180.data6, Contact83AnchorPivot82180.data7] at hContact
     exact restrictWeightedOrder_anti _ (by omega) hContact
 private theorem degree_products (A B C D E : Polynomial Geom) (k l m n a b c d e : ℕ)
     (hA : A.degree = (a : WithBot ℕ)) (hB : B.degree = (b : WithBot ℕ))
@@ -924,13 +924,13 @@ set_option maxRecDepth 10000
 namespace ExpandedPivotOpt6970
 open K1_13 (Geom)
 open K1_13_1_1 (Form bandSpace backShift targetOrder)
-open AnchorPivot82180 (E mon poly Term sound_monomial)
-open AnchorPivot82180 (src0 src3 src6 src7 spec0 spec3 spec6 spec7)
+open Contact83AnchorPivot82180 (E mon poly Term sound_monomial)
+open Contact83AnchorPivot82180 (src0 src3 src6 src7 spec0 spec3 spec6 spec7)
 open K1_13_2_2 MvPolynomial
 open ExpandedTaper6970
 open K1_13_2 (SourceExponent SourcePolynomial Local)
 open scoped BigOperators
-open AnchorPivot82180 (independent)
+open Contact83AnchorPivot82180 (independent)
 variable {k : ℕ}
 private def ofExp (e : JetExp) : Triple := ⟨e 1,e 2,e 3⟩
 private theorem old_jet_index (e : JetExp) :

@@ -9,8 +9,9 @@ pole pair. On its complement we can choose a fresh point equation. A label
 with any retained witness in the union of the candidate lists is kept, even
 when it fails the test for its own first factor.
 
-The correction for contact order 16623 is additive in the head index.
-Only the early fibres pay it. The retained groups use the original charge.
+The correction for contact order 12645 is additive in the head index.
+The point factors not dividing the head share one delay inequality with the head itself.
+This pays the linear part without changing the retained-group charge.
 -/
 
 set_option autoImplicit false
@@ -37,7 +38,7 @@ integer tariff, at the actual factor shape. -/
 theorem early_fibre (hm:Messages6979 w Γ s) (A:Solve14.Pair Γ E s)
     (he:E.card ≤ 59600) {f:Jets} (hf:f ∈ H.factors) :
     (incident Γ E s f).card ≤
-      Solve12.price (shape4 f).b (shape4 f).j + 710402450969360 * (shape4 f).j:=by
+      Solve12.price (shape4 f).b (shape4 f).j + Solve12.Vol.surcharge (shape4 f).j:=by
   have state:=Solve12.factor_state (H:=H) hf
   by_cases small: (shape4 f).b ≤ 1
   · have eq:=le_antisymm small (one_le_totalDegree_of_irreducible (H.irr f hf))
@@ -48,13 +49,13 @@ theorem early_fibre (hm:Messages6979 w Γ s) (A:Solve14.Pair Γ E s)
     ⟨he,A.nr,A.nh,A.rb,A.rj,A.hb,A.hj,by
       have ho:=A.contact
       unfold Crit01.OrderAt
-      generalize (16623:ℕ) = n at ho ⊢
+      generalize (12645:ℕ) = n at ho ⊢
       exact ho⟩
   have bill:=Link14.early_bound (H:=H) hm bank hf big
   have eq:Crit01.lam = Solve12.Vol.lam:=by
     norm_num [Crit01.lam,Part25.lowLambda,Solve12.Vol.lam]
   have lt:Crit01.earlyCost (shape4 f).b (shape4 f).j <
-      ((Solve12.price (shape4 f).b (shape4 f).j + 710402450969360 * (shape4 f).j:ℕ):ℝ)
+      ((Solve12.price (shape4 f).b (shape4 f).j + Solve12.Vol.surcharge (shape4 f).j:ℕ):ℝ)
         + 1:=by
     unfold Crit01.earlyCost Crit01.earlyRegularCost Crit01.topBoundary Crit01.ordinary
     rw [eq]
@@ -68,12 +69,12 @@ divisor cannot spend the same label twice. -/
 theorem early_sum (hm:Messages6979 w Γ s) (A:Solve14.Pair Γ E s)
     (he:E.card ≤ 59600) (D:Proof05.First Γ E s H) :
     (∑ f ∈ H.factors,(D.early f).card) ≤
-      Solve12.charge H + 710402450969360 * (shape4 H.product).j:=by
+      Solve12.charge H + Solve12.Vol.surcharge (shape4 H.product).j:=by
   unfold Solve12.charge
   rw [H.shape.1,H.shape.2.1]
   refine Part28.early_bound H.factors (fun f => (shape4 f).b) (fun f => (shape4 f).j)
     (fun f => (D.early f).card) H.state
-    (fun b j => Solve12.price b j + 710402450969360 * j)
+    (fun b j => Solve12.price b j + Solve12.Vol.surcharge j)
     (fun T sub => ⟨H.feasible T sub,T,sub,rfl,rfl⟩) ?_ ?_
   · intro f hf
     refine le_trans (card_le_card ?_) (early_fibre (H:=H) hm A he hf)
@@ -81,8 +82,12 @@ theorem early_sum (hm:Messages6979 w Γ s) (A:Solve14.Pair Γ E s)
     exact mem_filter.mpr ⟨(mem_filter.mp (D.fibres.inside f hf ha)).1,
       D.fibres.on f hf a ha⟩
   · intro x y u v hx hu ht
-    rw [add_add_add_comm,Nat.mul_add]
-    exact Nat.add_le_add_right (Solve12.merge H x y u v hx hu ht) _
+    rw [add_add_add_comm]
+    apply Nat.add_le_add (Solve12.merge H x y u v hx hu ht)
+    apply Solve12.Vol.surcharge_sub
+    rcases Solve12.subproduct ht with ⟨_,hz⟩ | ⟨_,hi,_,_⟩
+    · omega
+    · exact hi
 
 /-- Assign a live label to just one prime. The common chart and mixed
 intersection bound use exactly the resulting non-singleton bins. -/
@@ -141,11 +146,76 @@ theorem point_bill (w:Word) (hp:Point Γ s R)
   rw [← sum_mul] at cmp
   exact cmp.trans (Nat.mul_le_mul_right _ total)
 
+/-- A point factor dividing the early product has no incidence on
+the complementary set. The other point factors can therefore share
+one delay budget with the early product's prime factors. -/
+theorem point_shared (H : Head w) (hp : Point Γ s R)
+    (hs : RadicalFactors (Part21.generic R) S) (U : Finset Jets)
+    (sub : U ⊆ S) (free : ∀ f ∈ U, ¬ f ∣ H.product) :
+    (∑ f ∈ U, Crit02.rate w f) + 90000000000000 * (shape4 H.product).j ≤
+      14884207986594933 := by
+  have dv (g : Jets) (hg : g ∈ H.factors) : g ∣ H.product :=
+    dvd_prod_of_mem (fun x : Jets => x) hg
+  have apart : Disjoint U H.factors :=
+    Finset.disjoint_left.mpr fun {f} hf hg => free f hf (dv f hg)
+  have rel (f : Jets) (hf : f ∈ U) (g : Jets) (hg : g ∈ H.factors) :
+      IsRelPrime f g :=
+    (hs.1 f (sub hf)).isRelPrime_iff_not_dvd.mpr fun hfg =>
+      free f hf (hfg.trans (dv g hg))
+  have dn (f : Jets) (hf : f ∈ U ∪ H.factors) : f ≠ 0 := by
+    rcases mem_union.mp hf with h|h
+    · exact (hs.1 f (sub h)).ne_zero
+    · exact (H.irr f h).ne_zero
+  have cop (f : Jets) (hf : f ∈ U ∪ H.factors)
+      (g : Jets) (hg : g ∈ U ∪ H.factors) (ne : f ≠ g) : IsRelPrime f g := by
+    rcases mem_union.mp hf with x|x <;> rcases mem_union.mp hg with y|y
+    · exact hs.2.1 _ (sub x) _ (sub y) ne
+    · exact rel f x g y
+    · exact (rel g y f x).symm
+    · exact H.rel f x g y ne
+  have hd := Join03.delay_budget (w:=w) (U ∪ H.factors) (Join03.delay w)
+    dn cop (fun f _ => Join03.delay_spec w f)
+  have hw := Part28.delay_weight _ _ _ hd 89 84 (by decide)
+  have hl : (∑ f ∈ H.factors, if Join03.delay w f ≤ 89 then Join03.ν f else 0) =
+      (shape4 H.product).b + 5 * (shape4 H.product).j := by
+    rw [H.shape.1, H.shape.2.1, mul_sum, ← sum_add_distrib]
+    apply sum_congr rfl
+    intro f hf
+    rw [ite_eq_left ((H.delay_bound f hf).trans (by decide))]
+    rfl
+  rw [sum_union apart, hl] at hw
+  obtain ⟨hb0,hj0⟩ := Proof05.factor_caps hp hs
+  have hb : (∑ f ∈ U, (shape4 f).b) ≤ 311 :=
+    (sum_le_sum_of_subset sub).trans hb0
+  have hj : (∑ f ∈ U, (shape4 f).j) ≤ 134 :=
+    (sum_le_sum_of_subset sub).trans hj0
+  have h₁ : (∑ f ∈ U, 121 * Proof05.baseCap f) ≤
+      ∑ f ∈ U, 1890838075846440 * ((shape4 f).b + 4*(shape4 f).j) :=
+    sum_le_sum fun f _ => Proof05.base_rate f
+  rw [← mul_sum, ← mul_sum, sum_add_distrib, ← mul_sum] at h₁
+  have h₂ : 63 * (∑ f ∈ U, (Proof05.deletionCap w f - Proof05.baseCap f)) ≤
+      1236256091752390 * (∑ f ∈ U, if Join03.delay w f ≤ 89 then Join03.ν f else 0) := by
+    rw [mul_sum, mul_sum]
+    apply sum_le_sum
+    intro f _
+    unfold Proof05.deletionCap
+    split
+    · have h := Proof05.extra_rate f
+      omega
+    · simp
+  have h₃ : (∑ f ∈ U, Proof05.deletionCap w f) ≤ (∑ f ∈ U, Proof05.baseCap f) +
+      ∑ f ∈ U, (Proof05.deletionCap w f - Proof05.baseCap f) := by
+    rw [← sum_add_distrib]
+    exact sum_le_sum fun f _ => by omega
+  change (∑ f ∈ U, Proof05.deletionCap w f) + _ ≤ _
+  omega
+
+
 /-- The entire off-head family, including singleton groups. A full head
 is required for the late companion in the positive-top case. -/
 theorem outside_price (hm:Messages6979 w Γ s) (full:H.Full)
     (off: ∀ a ∈ Γ,H.product ∉ mark s a) :
-    Solve12.charge H + Γ.card ≤ 266104228462682379:=by
+    Solve12.charge H + Γ.card + 90000000000000 * (shape4 H.product).j ≤ 266104228462682379:=by
   obtain ⟨Q,hp⟩:=Join03.point_of_good (Crit02.good hm)
   obtain ⟨S,hs,cov⟩:=Join03.point_factors hp
   obtain ⟨L,hL⟩:=lists hm full hp hs
@@ -160,19 +230,23 @@ theorem outside_price (hm:Messages6979 w Γ s) (full:H.Full)
   have sizes:=point_bill w hp hs
   have nt:T.card ≤ 10098792:=
     card_biUnion_le.trans ((sum_le_sum fun f hf => (hL f hf).1).trans sizes.1)
+  let U:= S.filter (fun f => ¬ f ∣ H.product)
+  have subU : U ⊆ S := filter_subset _ _
   let lost:=fun f => Crit02.lacking w s (Crit02.outside Γ ∅ s H f) (L f)
-  have miss:bad ⊆ S.biUnion lost:=by
+  have miss:bad ⊆ U.biUnion lost:=by
     intro a ha
     obtain ⟨ag,no⟩:=mem_filter.mp ha
     obtain ⟨f,hf,hit⟩:=cov a ag
     have ax:a ∈ Crit02.outside Γ ∅ s H f:=
       mem_filter.mpr ⟨mem_filter.mpr ⟨mem_sdiff.mpr ⟨ag,notMem_empty _⟩,hit⟩,off a ag⟩
-    refine mem_biUnion.mpr ⟨f,hf,mem_filter.mpr ⟨ax,?_⟩⟩
+    have nohead : ¬ f ∣ H.product := fun hd => off a ag ((mark s a).mem_of_dvd hd hit)
+    refine mem_biUnion.mpr ⟨f,mem_filter.mpr ⟨hf,nohead⟩,mem_filter.mpr ⟨ax,?_⟩⟩
     rintro ⟨P,hP,k⟩
     exact no ⟨P,mem_biUnion.mpr ⟨f,hf,hP⟩,k⟩
-  have nb:bad.card ≤ 14884207986594933:=
+  have cost : bad.card ≤ ∑ f ∈ U, Crit02.rate w f :=
     (card_le_card miss).trans
-      (card_biUnion_le.trans ((sum_le_sum fun f hf => (hL f hf).2).trans sizes.2))
+      (card_biUnion_le.trans (sum_le_sum fun f hf => (hL f (subU hf)).2))
+  have nb := point_shared H hp hs U subU (fun f hf => (mem_filter.mp hf).2)
   have split:=card_sdiff_add_card_eq_card sub
   omega
 
@@ -180,16 +254,17 @@ theorem outside_price (hm:Messages6979 w Γ s) (full:H.Full)
 has labels outside the family. -/
 theorem price_pair (hm:Messages6979 w Γ s) (A:Solve14.Pair Γ E s)
     (he:E.card ≤ 59600) (H:Head w) (full:H.Full) :
-    Γ.card ≤ 273208252972375979 + (Γ ∩ E).card:=by
+    Γ.card ≤ 274504228462682379 + (Γ ∩ E).card:=by
   obtain ⟨D⟩:=Proof05.first_partition Γ E s H
   have sub:D.rest ⊆ Γ:=fun a ha => (mem_sdiff.mp ((D.off a).mp ha).1).1
   have early:=early_sum hm A he D
-  have hj: (shape4 H.product).j ≤ 10:=by
+  have hj: (shape4 H.product).j ≤ 11:=by
     rcases Solve12.head_state H with ⟨_,hz⟩ | ⟨_,hi,_,_⟩
     · exact hz.le.trans (Nat.zero_le _)
     · exact hi
-  have extra:710402450969360 * (shape4 H.product).j ≤ 7104024509693600:=
-    Nat.mul_le_mul_left 710402450969360 hj
+  have extra:Solve12.Vol.surcharge (shape4 H.product).j ≤
+      8400000000000000 + 90000000000000 * (shape4 H.product).j:=
+    Solve12.Vol.surcharge_le hj
   have rest:=outside_price (hm.mono sub) full (fun a ha => ((D.off a).mp ha).2)
   have eq:=D.count
   have cut:=card_sdiff_add_card_inter Γ E

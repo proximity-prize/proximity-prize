@@ -245,7 +245,7 @@ theorem Pair.early_geometry (A:Pair Γ E s) (hf:f ∈ H.factors)
   exact hgeo.reindex (row_deg h) (row_idx h) hb hj
 
 theorem physical (hf:f ∈ H.factors) (h:Represents f F) :
-    (shape4 f).b ≤ 99 ∧ TrueWeightLE F 26599192 ∧ TrueWeightLE F (K1.p-1):=by
+    (shape4 f).b ≤ 99 ∧ TrueWeightLE F 26600622 ∧ TrueWeightLE F (K1.p-1):=by
   obtain ⟨W,hn,hW,_⟩:=Part21.deep_generator w
   have hd:f ^ 323 ∣ Part21.generic W:=
     (pow_dvd_pow_of_dvd (dvd_prod_of_mem (fun g:Four => g) hf) 323).trans

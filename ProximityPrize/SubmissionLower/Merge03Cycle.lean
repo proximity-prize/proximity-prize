@@ -4,7 +4,7 @@ import ProximityPrize.SubmissionLower.Link09Contact
 /-! Diagonal sections, the mixed volume and the last point bound.
 Retain the bent-cycle part of Link09Cut and the first part of Link09Descent. -/
 
--- Low48BentCycle
+-- Contact83Low48BentCycle
 set_option Elab.async false
 section
 section ZMerged_Low48BentCycle
@@ -13,8 +13,8 @@ section Merged_Low49ActiveLattice
 set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 1400000
-namespace Low49ActiveLattice
-open Low48BentLattice
+namespace Contact83Low49ActiveLattice
+open Contact83Low48BentLattice
 open K1_13 (Shape)
 open K1_13_6_2_4 (Exponent)
 open scoped Pointwise
@@ -22,15 +22,15 @@ def Active (m : Exponent) : ℕ := m 1 + m 2 + m 3
 def points (a : Cap) (c : ℕ) : Set Exponent :=
   {m | m ∈ latticePoints a ∧ m 0 + 2*Active m + 3*m 4 + 2*c ≤ 2*a.1.b + 2*a.1.j}
 theorem finite (a : Cap) (c : ℕ) : (points a c).Finite :=
-  (Low48BentLattice.finite a).subset fun _ hm => hm.1
+  (Contact83Low48BentLattice.finite a).subset fun _ hm => hm.1
 instance (a : Cap) (c : ℕ) : Finite (points a c) := (finite a c).to_subtype
-end Low49ActiveLattice
+end Contact83Low49ActiveLattice
 end Merged_Low49ActiveLattice
 section Merged_Low48BentCycle
 set_option Elab.async false
 set_option autoImplicit false
 set_option Elab.async false
-namespace Low48BentCycle
+namespace Contact83Low48BentCycle
 noncomputable section
 open K1_13_6 K1_13_6_2 MvPolynomial
 open K1_13_6_2_4 (Exponent OfDim DimLE Component LengthAt sectionIdeal dim_le_after_section)
@@ -585,7 +585,7 @@ theorem divisorBound (B : Family) [∀ i, Finite (B i)] (h0 : ∀ i, 0 ∈ B i)
     S C w hinj (fun a ha => ⟨(hcomp a ha).minimal, (hcomp a ha).length_le⟩)).trans
     (properCut B h0 P I i hi hdle D hD hD₂ hr)
 end
-end Low48BentCycle
+end Contact83Low48BentCycle
 end Merged_Low48BentCycle
 end ZMerged_Low48BentCycle
 end
@@ -595,13 +595,13 @@ set_option Elab.async false
 section Merged_Low48BentCycleCap
 set_option autoImplicit false
 set_option Elab.async false
-namespace Low48BentCycle
+namespace Contact83Low48BentCycle
 noncomputable section
-open Low48BentLattice
+open Contact83Low48BentLattice
 open K1_13 (Shape InBox Row shape)
 open K1_13_6 (GeoField toGeneric)
 open K1_13_6_2 (GeoJets5)
-open Low48BentSupport (graph lifted)
+open Contact83Low48BentSupport (graph lifted)
 open K1_13_6_2_4 (Exponent oldEmbedding old_section_box box5_iff)
 open K1_13_6_2_4_1 (Grade unitGrade positiveDiagonal)
 open MvPolynomial
@@ -610,7 +610,7 @@ def rawFamily (caps : Fin 5 → Cap) : Family := fun i => {m | Allowed (caps i) 
 def capFamily (caps : Fin 5 → Cap) : Family := fun i => latticePoints (caps i)
 instance (caps : Fin 5 → Cap) (i : Fin 5) : Finite (capFamily caps i) :=
   inferInstanceAs (Finite (latticePoints (caps i)))
-open Low48BentCycle (generator_mem_diagonal)
+open Contact83Low48BentCycle (generator_mem_diagonal)
 theorem diagonal_unit (B : Family) (h0 : ∀ i, 0 ∈ B i) (i : Fin 5) :
     diagonalExponents B (unitGrade i) = B i := by
   ext m
@@ -684,7 +684,7 @@ theorem ambient_cap (caps : Fin 5 → Cap) (h : ∀ i, Chamber (caps i)) (v : Ca
   refine Finset.sum_congr rfl fun J _ => ?_
   rw [coeff_congr _ _ (diagonal_cap caps h _), hv _ (chamber_capSum caps h _)]
 theorem old_section {q : Shape} {F : Row 4} (h : InBox (shape F) q) :
-    Low48BentSupport.Box (q, 0) (oldEmbedding (toGeneric F)) := by
+    Contact83Low48BentSupport.Box (q, 0) (oldEmbedding (toGeneric F)) := by
   intro m hm
   have hb := (box5_iff (a := (q, 0))).mp (old_section_box h) m hm
   simp only [K1_13_6_2_4.Allowed, Fin.sum_univ_four] at hb
@@ -693,7 +693,7 @@ theorem old_section {q : Shape} {F : Row 4} (h : InBox (shape F) q) :
     0 * m 0 + 1 * m 1 + 2 * m 2 + 3 * m 3 ≤ q.j ∧ m 3 ≤ q.t ∧ m 4 ≤ 0 at hb
   simpa [Allowed, h0] using hb
 end
-end Low48BentCycle
+end Contact83Low48BentCycle
 end Merged_Low48BentCycleCap
 end
 -- Low48BentCyclePrice
@@ -703,9 +703,9 @@ section Merged_Low48BentCyclePrice
 set_option Elab.async false
 section Merged_Low48BentCount
 set_option autoImplicit false
-namespace Low48BentCount
+namespace Contact83Low48BentCount
 open Finset
-open Low48BentLattice
+open Contact83Low48BentLattice
 open K1_13_6_2_4 (Exponent)
 open scoped BigOperators
 open K1_13_6_2_3_1 (slice slice_count evenSlice oddSlice sum_pair pairedSum paired_sum)
@@ -832,14 +832,14 @@ theorem card_eq (a : Cap) (ha : Chamber a) :
       congr 1
       ring
 end
-end Low48BentCount
+end Contact83Low48BentCount
 end Merged_Low48BentCount
 section Merged_Low48BentVolume
 set_option autoImplicit false
-namespace Low48BentVolume
+namespace Contact83Low48BentVolume
 open Finset Polynomial MvPolynomial
-open Low48BentLattice
-open Low48BentCount (sliceFour)
+open Contact83Low48BentLattice
+open Contact83Low48BentCount (sliceFour)
 open K1_13_6 (GeoField)
 open K1_13_6_2 (GeoJets5)
 open K1_13_6_2_4_3 (monomial_hilbert_count)
@@ -957,7 +957,7 @@ def latticePolynomial (a : Cap) : (Polynomial ℚ) :=
     Polynomial.C (coeff1 b j t h) * Polynomial.X ^ 1 + Polynomial.C 1
 theorem latticePolynomial_eval (a : Cap) (ha : Chamber a) (n : ℕ) :
     (latticePolynomial a).eval (n : ℚ) = ((latticePoints (Scale n a)).ncard : ℚ) := by
-  rw [Low48BentCount.card_eq (Scale n a) (chamber_scale ha n), sum_slices]
+  rw [Contact83Low48BentCount.card_eq (Scale n a) (chamber_scale ha n), sum_slices]
   simp only [latticePolynomial, Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_pow,
     Polynomial.eval_C, Polynomial.eval_X, pow_one, Scale, K1_13.Shape.scale]
   push_cast
@@ -978,26 +978,26 @@ theorem ambient_coeff (a : Cap) (ha : Chamber a) :
     Polynomial.coeff_C]
   norm_num [bentIntegral]
 end
-end Low48BentVolume
+end Contact83Low48BentVolume
 end Merged_Low48BentVolume
 section Merged_Low48BentVolumePrice
 set_option autoImplicit false
-namespace Low48BentVolume
-open Low48BentVolume (coeff5)
-theorem cast_price_integral (a : Low48BentLattice.Cap) :
-    (Low48Price.bentIntegral a.1.b a.1.j a.1.t a.2 : ℚ) =
+namespace Contact83Low48BentVolume
+open Contact83Low48BentVolume (coeff5)
+theorem cast_price_integral (a : Contact83Low48BentLattice.Cap) :
+    (Contact83Low48Price.bentIntegral a.1.b a.1.j a.1.t a.2 : ℚ) =
       bentIntegral a.1.b a.1.j a.1.t a.2 := by
-  unfold Low48Price.bentIntegral bentIntegral coeff5
+  unfold Contact83Low48Price.bentIntegral bentIntegral coeff5
   push_cast
   ring
-end Low48BentVolume
+end Contact83Low48BentVolume
 end Merged_Low48BentVolumePrice
 section Merged_Low48BentPolarization
 set_option autoImplicit false
 set_option maxHeartbeats 650000
-namespace Low48BentPolarization
+namespace Contact83Low48BentPolarization
 open Finset MvPolynomial
-open Low48BentLattice
+open Contact83Low48BentLattice
 open K1_13 (Shape)
 open K1_13_6_2_4_1 (Grade Form line line_coeff squarefree squarefree_apply squarefree_degree cube_extract positiveDiagonal positiveDiagonal_apply)
 open scoped BigOperators
@@ -1131,27 +1131,27 @@ private theorem evaluate_form (caps : Fin 5 → Cap) (w : Fin 5 → ℚ) :
     map_ofNat, map_sum, eval_C, eval_X]
 private theorem eval_zero_diagonal (caps : Fin 5 → Cap) (J : Finset (Fin 5)) :
     eval (zeroDiagonal J) (form caps) =
-      (Low48Price.bentIntegral (Low48BentLattice.Sum J caps).1.b (Low48BentLattice.Sum J caps).1.j (Low48BentLattice.Sum J caps).1.t (Low48BentLattice.Sum J caps).2 : ℚ) := by
+      (Contact83Low48Price.bentIntegral (Contact83Low48BentLattice.Sum J caps).1.b (Contact83Low48BentLattice.Sum J caps).1.j (Contact83Low48BentLattice.Sum J caps).1.t (Contact83Low48BentLattice.Sum J caps).2 : ℚ) := by
   classical
   rw [evaluate_form]
   simp only [zeroDiagonal, mul_ite, mul_one, mul_zero, Finset.sum_ite_mem, Finset.univ_inter,
-    Low48BentLattice.Sum, Nat.cast_sum, Low48Price.bentIntegral, bend]
+    Contact83Low48BentLattice.Sum, Nat.cast_sum, Contact83Low48Price.bentIntegral, bend]
   push_cast
   rfl
 private theorem eval_positive_diagonal (caps : Fin 5 → Cap) (J : Finset (Fin 5)) :
-    let p := Low48BentLattice.Sum univ (fun i => Scale (positiveDiagonal J i) (caps i))
+    let p := Contact83Low48BentLattice.Sum univ (fun i => Scale (positiveDiagonal J i) (caps i))
     eval (fun i => (positiveDiagonal J i : ℚ)) (form caps) =
-      (Low48Price.bentIntegral p.1.b p.1.j p.1.t p.2 : ℚ) := by
+      (Contact83Low48Price.bentIntegral p.1.b p.1.j p.1.t p.2 : ℚ) := by
   rw [evaluate_form]
-  simp only [Low48BentLattice.Sum, Scale, Shape.scale, Nat.cast_sum, Nat.cast_mul, Low48Price.bentIntegral, bend]
+  simp only [Contact83Low48BentLattice.Sum, Scale, Shape.scale, Nat.cast_sum, Nat.cast_mul, Contact83Low48Price.bentIntegral, bend]
   push_cast
   simp only [mul_comm]
 theorem remove_baseline (caps : Fin 5 → Cap) :
     (∑ J ∈ (univ : Finset (Fin 5)).powerset, (-1 : ℚ) ^ (5 - J.card) *
-      (let p := Low48BentLattice.Sum univ (fun i => Scale (positiveDiagonal J i) (caps i))
-       (Low48Price.bentIntegral p.1.b p.1.j p.1.t p.2 : ℚ))) =
+      (let p := Contact83Low48BentLattice.Sum univ (fun i => Scale (positiveDiagonal J i) (caps i))
+       (Contact83Low48Price.bentIntegral p.1.b p.1.j p.1.t p.2 : ℚ))) =
       ∑ J ∈ (univ : Finset (Fin 5)).powerset, (-1 : ℚ) ^ (5 - J.card) *
-        (Low48Price.bentIntegral (Low48BentLattice.Sum J caps).1.b (Low48BentLattice.Sum J caps).1.j (Low48BentLattice.Sum J caps).1.t (Low48BentLattice.Sum J caps).2 : ℚ) := by
+        (Contact83Low48Price.bentIntegral (Contact83Low48BentLattice.Sum J caps).1.b (Contact83Low48BentLattice.Sum J caps).1.j (Contact83Low48BentLattice.Sum J caps).1.t (Contact83Low48BentLattice.Sum J caps).2 : ℚ) := by
   simp_rw [← eval_positive_diagonal, ← eval_zero_diagonal]
   have hhom := homogeneousComponent_eq_self (form_homogeneous caps)
   have h5 : 5 = (univ : Finset (Fin 5)).card := by simp
@@ -1163,15 +1163,15 @@ theorem remove_baseline (caps : Fin 5 → Cap) :
     _ = _ := by
       rw [← zero_cube (form caps), hhom]
 end
-end Low48BentPolarization
+end Contact83Low48BentPolarization
 end Merged_Low48BentPolarization
 section Merged_Low48BentCyclePrice
 set_option autoImplicit false
 set_option Elab.async false
-namespace Low48BentCycle
+namespace Contact83Low48BentCycle
 noncomputable section
-open Low48BentLattice (Cap Chamber latticePoints)
-open Low48Price (addBent ambientMix bentIntegral)
+open Contact83Low48BentLattice (Cap Chamber latticePoints)
+open Contact83Low48Price (addBent ambientMix bentIntegral)
 open K1_13 (Shape)
 open K1_13_6_2_4_1 (positiveDiagonal)
 open scoped BigOperators
@@ -1182,15 +1182,15 @@ private theorem sublists_slots :
       (Finset.univ : Finset (Fin 5)).powerset.val := by
   decide
 private theorem fold_cap (B : Fin 5 → Cap) (l : List (Fin 5)) (hl : l.Nodup) (acc : Cap) :
-    (l.map B).foldl addBent acc = Low48BentLattice.Add acc (Low48BentLattice.Sum l.toFinset B) := by
+    (l.map B).foldl addBent acc = Contact83Low48BentLattice.Add acc (Contact83Low48BentLattice.Sum l.toFinset B) := by
   induction l generalizing acc with
   | nil =>
     rcases acc with ⟨⟨b,j,t⟩, h⟩
-    simp [Low48BentLattice.Add, Low48BentLattice.Sum, Shape.plus]
+    simp [Contact83Low48BentLattice.Add, Contact83Low48BentLattice.Sum, Shape.plus]
   | cons i l ih =>
     obtain ⟨hi, hl⟩ := List.nodup_cons.mp hl
     rw [List.map_cons, List.foldl_cons, ih hl, List.toFinset_cons]
-    simp [Low48BentLattice.Add, addBent, Low48BentLattice.Sum, Shape.plus,
+    simp [Contact83Low48BentLattice.Add, addBent, Contact83Low48BentLattice.Sum, Shape.plus,
       Finset.sum_insert (mt List.mem_toFinset.mp hi), Nat.add_assoc]
 private theorem fold_charge {α : Type*} (f : α → ℤ) (l : List α) (a : ℤ) :
     l.foldl (fun s x => s + f x) a = a + (l.map f).sum := by
@@ -1201,10 +1201,10 @@ set_option maxHeartbeats 1000000 in
 theorem ambient_list (B : Fin 5 → Cap) :
     ambientMix (slots.map B) =
       (∑ J ∈ (Finset.univ : Finset (Fin 5)).powerset, (-1 : ℤ) ^ (5 - J.card) *
-        integral (Low48BentLattice.Sum J B)).toNat := by
+        integral (Contact83Low48BentLattice.Sum J B)).toNat := by
   classical
   unfold ambientMix
-  let charge := fun J : Finset (Fin 5) => (-1 : ℤ) ^ (5 - J.card) * integral (Low48BentLattice.Sum J B)
+  let charge := fun J : Finset (Fin 5) => (-1 : ℤ) ^ (5 - J.card) * integral (Contact83Low48BentLattice.Sum J B)
   congr 1
   rw [List.sublists_map, fold_charge, zero_add, List.map_map]
   calc
@@ -1214,7 +1214,7 @@ theorem ambient_list (B : Fin 5 → Cap) :
       intro l hl
       have hn := (List.mem_sublists.mp hl).nodup (show slots.Nodup by decide)
       simp only [Function.comp_apply, List.length_map, fold_cap B l hn]
-      simp [charge, List.toFinset_card_of_nodup hn, integral, Low48BentLattice.Add, Shape.plus]
+      simp [charge, List.toFinset_card_of_nodup hn, integral, Contact83Low48BentLattice.Add, Shape.plus]
     _ = ∑ J ∈ (Finset.univ : Finset (Fin 5)).powerset, charge J := by
       rw [← List.map_map]
       change (Multiset.map charge (↑(slots.sublists.map List.toFinset) :
@@ -1222,7 +1222,7 @@ theorem ambient_list (B : Fin 5 → Cap) :
       rw [sublists_slots]
       rfl
 end
-end Low48BentCycle
+end Contact83Low48BentCycle
 end Merged_Low48BentCyclePrice
 end Merged_Low48BentCyclePrice
 end
@@ -1238,7 +1238,7 @@ set_option autoImplicit false
 set_option Elab.async false
 namespace Low6969ActiveCycle
 noncomputable section
-open Low48BentCycle (Family mixedDegree properCut cycleComparison divisorBound diagonalExponents)
+open Contact83Low48BentCycle (Family mixedDegree properCut cycleComparison divisorBound diagonalExponents)
 open P0_9_6_2_3 (cylinder_comparison)
 open K1_13 (Row)
 open K1_13_6 (GeoJets GeoField toGeneric intersectionIdeal cycleLength)
@@ -1338,7 +1338,7 @@ end Low6969ActiveCycle
 end Z6969Source2287
 end
 
-#print axioms Low48BentCycle.ambient_list
-#print axioms Low48BentCycle.cycleComparison
+#print axioms Contact83Low48BentCycle.ambient_list
+#print axioms Contact83Low48BentCycle.cycleComparison
 
 #print axioms Low6969ActiveCycle.point_bound

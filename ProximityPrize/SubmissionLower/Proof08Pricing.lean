@@ -28,29 +28,29 @@ private def neg (b j t h:ℕ):ℕ:=
   1440*b*t^2*h^2 + 1440*b*j*t^2*h + 480*b*j^2*h^2
 
 private theorem integral_eq (b j t h:ℕ) :
-    Low48Price.bentIntegral b j t h = (pos b j t h:ℤ) - neg b j t h:=by
-  unfold Low48Price.bentIntegral pos neg
+    Contact83Low48Price.bentIntegral b j t h = (pos b j t h:ℤ) - neg b j t h:=by
+  unfold Contact83Low48Price.bentIntegral pos neg
   push_cast
   ring
 
 private def net (p:ℕ × ℕ):ℤ:= (p.1:ℤ) - (p.2:ℤ)
 
-private def update (p:ℕ × ℕ) (xs:List Low48Price.BentCap):ℕ × ℕ:=
-  let z:=xs.foldl Low48Price.addBent (⟨0,0,0⟩,0)
+private def update (p:ℕ × ℕ) (xs:List Contact83Low48Price.BentCap):ℕ × ℕ:=
+  let z:=xs.foldl Contact83Low48Price.addBent (⟨0,0,0⟩,0)
   let a:=pos z.1.b z.1.j z.1.t z.2
   let b:=neg z.1.b z.1.j z.1.t z.2
   if (-1:ℤ)^(5-xs.length) = 1 then (p.1+a,p.2+b) else (p.1+b,p.2+a)
 
-private def updateZ (p:ℤ) (xs:List Low48Price.BentCap):ℤ:=
-  let z:=xs.foldl Low48Price.addBent (⟨0,0,0⟩,0)
-  p + (-1:ℤ)^(5-xs.length) * Low48Price.bentIntegral z.1.b z.1.j z.1.t z.2
+private def updateZ (p:ℤ) (xs:List Contact83Low48Price.BentCap):ℤ:=
+  let z:=xs.foldl Contact83Low48Price.addBent (⟨0,0,0⟩,0)
+  p + (-1:ℤ)^(5-xs.length) * Contact83Low48Price.bentIntegral z.1.b z.1.j z.1.t z.2
 
 private theorem sign_cases (n:ℕ): (-1:ℤ)^n = 1 ∨ (-1:ℤ)^n = -1:=by
   induction n with
   | zero => exact Or.inl (pow_zero _)
   | succ n ih => rcases ih with h | h <;> rw [pow_succ,h] <;> norm_num
 
-private theorem net_update (p:ℕ × ℕ) (xs:List Low48Price.BentCap) :
+private theorem net_update (p:ℕ × ℕ) (xs:List Contact83Low48Price.BentCap) :
     net (update p xs) = updateZ (net p) xs:=by
   simp only [update,updateZ]
   rw [integral_eq]
@@ -62,19 +62,19 @@ private theorem net_update (p:ℕ × ℕ) (xs:List Low48Price.BentCap) :
     simp only [net,Nat.cast_add]
     ring
 
-private theorem net_fold (p:ℕ × ℕ) (ys:List (List Low48Price.BentCap)) :
+private theorem net_fold (p:ℕ × ℕ) (ys:List (List Contact83Low48Price.BentCap)) :
     net (ys.foldl update p) = ys.foldl updateZ (net p):=by
   induction ys generalizing p with
   | nil => rfl
   | cons a ys ih =>
     rw [List.foldl_cons,List.foldl_cons,ih,net_update]
 
-private def natMix (xs:List Low48Price.BentCap):ℕ:=
+private def natMix (xs:List Contact83Low48Price.BentCap):ℕ:=
   let r:=xs.sublists.foldl update (0,0)
   r.1 - r.2
 
-private theorem natMix_eq (xs:List Low48Price.BentCap) :
-    Low48Price.ambientMix xs = natMix xs:=by
+private theorem natMix_eq (xs:List Contact83Low48Price.BentCap) :
+    Contact83Low48Price.ambientMix xs = natMix xs:=by
   have h:=net_fold (0,0) xs.sublists
   rw [show net (0,0) = 0 by decide] at h
   change (xs.sublists.foldl updateZ 0).toNat = _

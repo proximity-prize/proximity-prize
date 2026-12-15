@@ -251,6 +251,7 @@ def price (b j:ℕ):=match j with
   | 8 => price8 b
   | 9 => price9 b
   | 10 => price10 b
+  | 11 => 251220020465988654
   | _ => 0
 
 
@@ -277,10 +278,10 @@ def joinTest (j k:ℕ):=
     decide (j ≤ 3*b → k ≤ 3*a → b+a ≤ lastB (j+k) →
       price b j + price a k ≤ price (b+a) (j+k))) (lastB (j+k))) (lastB (j+k))
 
-private theorem join_ok {j k:ℕ} (hj:3 ≤ j) (hk:3 ≤ k) (h:j+k ≤ 10) :
+private theorem join_ok {j k:ℕ} (hj:3 ≤ j) (hk:3 ≤ k) (h:j+k ≤ 11) :
     joinTest j k = true:=by
-  have hj' :j ≤ 7:=by omega
-  have hk' :k ≤ 7:=by omega
+  have hj' :j ≤ 8:=by omega
+  have hk' :k ≤ 8:=by omega
   interval_cases j <;> interval_cases k <;> decide +kernel
 
 theorem price_merge {b j a k:ℕ} (h₁:State b j) (h₂:State a k)
@@ -305,13 +306,13 @@ theorem merge {w:Word} (H:Head w) (x y u v:ℕ)
 
 def fullCost:=dot (raiseIndex vFull 315) (clip bank) / (1920*315*495)
 def dividedCost (b j:ℕ):=
-  dot (raiseIndex vDiv 300) (clip (residual ⟨b,j,1⟩ 485)) / (1920*300*485)
+  dot (raiseIndex vDiv 300) (clip (residual ⟨b,j,1⟩ 484)) / (1920*300*484)
 
 def LeftOver (b j:ℕ):=Part27.combinedBudget - price b j
 
 def EndState (b j:ℕ):Prop:=
   (b = 23 ∧ j = 8) ∨ (b = 18 ∧ j = 9) ∨
-    (b = 11 ∧ j = 10) ∨ (b = 12 ∧ j = 10)
+    (b = 11 ∧ j = 10) ∨ (b = 12 ∧ j = 10) ∨ (b = 4 ∧ j = 11)
 
 def Route (b j cap:ℕ):Prop:=
   fullCost ≤ cap ∨
@@ -478,6 +479,9 @@ theorem ledger {b j:ℕ} (hs:State b j):Settled b j:=by
   · exact bill8 h₃ h₄
   · exact bill9 h₃ h₄
   · exact bill10 h₃ h₄
+  · have hb:b ≤ 4:=h₄
+    rw [show b = 4 by omega]
+    exact exhausted _ _ (by unfold EndState; decide)
 
 theorem head_fee {w:Word} (H:Head w) :
     price (shape4 H.product).b (shape4 H.product).j ≤ Part27.combinedBudget:=

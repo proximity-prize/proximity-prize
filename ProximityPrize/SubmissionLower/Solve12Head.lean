@@ -6,8 +6,9 @@ Exact comparison of the mixed volumes on the head states. Work over
 integers until the last step. In particular the floor is taken after
 adding the three contributions, and the maximum in each positive
 part is applied before evaluating the polarized polynomial.
-The extra cost at order 16623 is charged per unit of j, leaving
-the retained-label ledger unchanged.
+At order 12645 the extra cost includes a linear allowance of
+90000000000000 per unit of jet index. The complementary point
+estimate in Merge03Price pays for this allowance.
 -/
 set_option autoImplicit false
 set_option maxHeartbeats 2600000
@@ -153,40 +154,64 @@ theorem Y_eq (b j:ℕ):Proof04.Y b j = (y b j:ℝ)/864:=
 theorem Z_eq (b j:ℕ):Proof04.Z b j = (z b j:ℝ)/34560:=
   Represents.last_eq (rep5 (graphDirection b j) (firstCap b j) (graphCap b j))
 
-theorem R_eq (b j:ℕ):Proof04.R₀ b j = (r b j:ℝ)/34560/16623:=by
+theorem R_eq (b j:ℕ):Proof04.R₀ b j = (r b j:ℝ)/34560/12645:=by
   unfold Proof04.R₀ Proof04.pol5Third
   rw [Represents.last_eq (repThird (graphDirection b j) (firstCap b j) (graphCap b j) lowerCap)] <;> rfl
 
-/- Clear the new contact divisor by multiplying the denominator by 16623.
+/- Clear the new contact divisor by multiplying the denominator by 12645.
 The old coefficient of r already includes division by 17082. Multiplying
-it by 17082 gives the ratio 17082 / 16623 in the second price alone. -/
-def denominator:ℤ:=16623 * 360849266564949248142769110097330176
+it by 17082 gives the ratio 17082 / 12645 in the second price alone. -/
+def denominator:ℤ:=12645 * 360849266564949248142769110097330176
 
 def common (b j:ℕ):ℤ:=
   140594336266540540964299458514748153266176*((b:ℤ)^2-1)*(b:ℤ)^2 +
   47550503103854797489493854336264962048000000*y b j
 def first (b j:ℕ):ℤ:=
-  16623 * (common b j + 4032251780146226957965771224512301666796875*z b j)
+  12645 * (common b j + 4032251780146226957965771224512301666796875*z b j)
 def second (b j:ℕ):ℤ:=
-  16623 * (common b j + 22020684806008889321495037207002480640000000*z b j) +
+  12645 * (common b j + 22020684806008889321495037207002480640000000*z b j) +
     17082 * 11908753566132418936361618488180736000*r b j
 def third (b j:ℕ):ℤ:=
-  16623 * (common b j + 1488691166906751559655663604729662668800000*z b j)
+  12645 * (common b j + 1488691166906751559655663604729662668800000*z b j)
+
+/-- Superadditive surcharge on all feasible head indices through 11. -/
+def principalPart (j:ℕ):ℕ:=
+  match j with
+  | 0 | 1 | 2 => 0
+  | 3 => 280000000000000
+  | 4 => 960000000000000
+  | 5 => 2200000000000000
+  | 6 => 3920000000000000
+  | 7 => 5700000000000000
+  | 8 => 7540000000000000
+  | _ => 8400000000000000
+
+def surcharge (j : ℕ) : ℕ := principalPart j + 90000000000000 * j
+
+theorem surcharge_sub {i j:ℕ} (h:i+j ≤ 11) :
+    surcharge i + surcharge j ≤ surcharge (i+j):=by
+  have hi : i ≤ 11 := by omega
+  have hj : j ≤ 11 := by omega
+  revert h
+  interval_cases i <;> interval_cases j <;> decide +kernel
+
+theorem surcharge_le {j:ℕ} (h:j ≤ 11) : surcharge j ≤ 8400000000000000 + 90000000000000 * j:=by
+  interval_cases j <;> decide +kernel
 
 def test (b j:ℕ):=decide
   (first b j ≤ second b j ∧ third b j ≤ second b j ∧
-    second b j < denominator*((price b j:ℤ) + 710402450969360*(j:ℤ) + 1))
+    second b j < denominator*((price b j:ℤ) + (surcharge j:ℤ) + 1))
 
 def row (j:ℕ):=
   every (fun b => if 2 ≤ b ∧ j ≤ 3*b then test b j else true) (lastB j)
 
 set_option maxHeartbeats 6000000 in
-theorem checked {j:ℕ} (hj:3 ≤ j) (hj' :j ≤ 10):row j = true:=by
+theorem checked {j:ℕ} (hj:3 ≤ j) (hj' :j ≤ 11):row j = true:=by
   interval_cases j <;> decide +kernel
 
 theorem numerator {b j:ℕ} (h:State b j) (hb:2 ≤ b) :
     first b j ≤ second b j ∧ third b j ≤ second b j ∧
-      second b j < denominator*((price b j:ℤ) + 710402450969360*(j:ℤ) + 1):=by
+      second b j < denominator*((price b j:ℤ) + (surcharge j:ℤ) + 1):=by
   rcases h with h | ⟨hj,hj',hi,hl⟩
   · omega
   have hc:=checked hj hj'
@@ -228,13 +253,13 @@ theorem third_eq (b j:ℕ) :
 
 theorem bound {b j:ℕ} (h:State b j) (hb:2 ≤ b) :
     max (g₁ b j) (g₂ b j) + singular b j + edge b <
-      (price b j:ℝ) + 710402450969360*(j:ℝ) + 1 ∧
+      (price b j:ℝ) + (surcharge j:ℝ) + 1 ∧
     edge b + singular b j + max (g₃ b j) (g₂ b j) <
-      (price b j:ℝ) + 710402450969360*(j:ℝ) + 1:=by
+      (price b j:ℝ) + (surcharge j:ℝ) + 1:=by
   obtain ⟨h₁,h₃,hs⟩:=numerator h hb
   have pos:0 < (denominator:ℝ):=by unfold denominator; norm_num
   have coe (a:ℤ) (ha:a ≤ second b j) :
-      (a:ℝ)/(denominator:ℝ) < (price b j:ℝ) + 710402450969360*(j:ℝ) + 1:=by
+      (a:ℝ)/(denominator:ℝ) < (price b j:ℝ) + (surcharge j:ℝ) + 1:=by
     rw [div_lt_iff₀ pos,mul_comm _ (denominator:ℝ)]
     exact_mod_cast ha.trans_lt hs
   have h₁' :=first_eq b j |>.trans_lt (coe _ h₁)

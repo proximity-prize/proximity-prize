@@ -687,7 +687,7 @@ structure Window where
   sheets:ℕ
   cost:ℕ
 
-def middle:Window:= ⟨2416,2733,179633,⟨2103,2921,644,277280⟩,34,10⟩
+def middle:Window:= ⟨2490,2841,179604,⟨2103,2921,644,277280⟩,34,10⟩
 def high:Window:= ⟨2734,33599,179613,⟨2000,2788,592,400000⟩,40,2⟩
 
 structure Test where
@@ -762,8 +762,8 @@ theorem selection {k:Type*} [Field k] {ι:k →+* SeedClosure} {e:ℕ}
 weakened agreement in the upper window. The returned H is also the input
 to bankPitch on any finite seed interval. -/
 theorem terminal6979 {k:Type*} [Field k] [DecidableEq k] {ι:k →+* SeedClosure}
-    {G:Row k} {u:P1.Words} {del:Finset K1.I} {M:P1.ModelAt 33949 u del}
-    {Γ T:Finset K} (F:P1.FamilyAt 179633 M Γ) (i:Tail)
+    {G:Row k} {u:P1.Words} {del:Finset K1.I} {M:P1.ModelAt 34007 u del}
+    {Γ T:Finset K} (F:P1.FamilyAt 179604 M Γ) (i:Tail)
     (rules:BankRules rows M.overhead.toNat) (hi:M.overhead.toNat ≤ i.test.win.last)
     (geo: ∀ q ∈ S,Parent q) (pass: ∀ q ∈ S,Pass rows i.test.win.hits i.test.win.envelope q)
     (sub:T ⊆ Γ) (hits: ∀ z ∈ T,∃ q ∈ S,Incident F q z)

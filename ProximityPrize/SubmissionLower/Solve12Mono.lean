@@ -15,8 +15,8 @@ noncomputable section
 
 open K1_13 (Shape InBox)
 open Koala6978.Jet4.Subcase2bCore
-open Low48Price (BentCap bentIntegral)
-open Low48BentLattice (Chamber)
+open Contact83Low48Price (BentCap bentIntegral)
+open Contact83Low48BentLattice (Chamber)
 
 namespace Polar
 abbrev V:=ℕ × ℕ × ℕ × ℕ
@@ -240,7 +240,7 @@ theorem expand (a b c d e:BentCap) :
   unfold ambientMixZ
   rw [sub]
   simp only [five,step,zero_add,F,vec,Prod.fst_add,Prod.snd_add,
-    List.foldl,List.length,Low48Price.addBent,Shape.plus,show (0:V) = (0,0,0,0) by rfl]
+    List.foldl,List.length,Contact83Low48Price.addBent,Shape.plus,show (0:V) = (0,0,0,0) by rfl]
   norm_num only
   ring
 
@@ -532,18 +532,18 @@ theorem price_mono {g g' p q:Shape} (hg:Valid g) (hg' :Valid g')
   unfold B_A
   rw [ambientMix_eq_toNat,ambientMix_eq_toNat]
   refine Int.toNat_le_toNat (Polar.mono hp hq ?_ ?_ ?_ ?_ hgph (hl _) (hl _))
-  · exact Low48BentSupport.lifted_chamber hg.1 hg.2.2 (by decide)
-  · exact Low48BentSupport.lifted_chamber hg.1 hg.2.2 (by decide)
-  · exact Low48BentSupport.graph_chamber hg'.2.1 hg'.2.2
-  · exact Low48BentSupport.lifted_chamber hg'.1 hg'.2.2 (by decide)
+  · exact Contact83Low48BentSupport.lifted_chamber hg.1 hg.2.2 (by decide)
+  · exact Contact83Low48BentSupport.lifted_chamber hg.1 hg.2.2 (by decide)
+  · exact Contact83Low48BentSupport.graph_chamber hg'.2.1 hg'.2.2
+  · exact Contact83Low48BentSupport.lifted_chamber hg'.1 hg'.2.2 (by decide)
 
 theorem price_multiple {g p q:Shape} (hg:Valid g) (hp:Ok p) (hq:Ok q) :
     B_A g p q % 480 = 0:=by
   have h:=Polar.positive (p:=p) (q:=q) hp hq (Polar.vec (bentGraph77 g))
     (d:=bentLift77 (K1_13.taylorLength-4) g)
     (e:=bentLift77 (K1_13.taylorLength-3) g)
-    (Low48BentSupport.lifted_chamber hg.1 hg.2.2 (by decide))
-    (Low48BentSupport.lifted_chamber hg.1 hg.2.2 (by decide))
+    (Contact83Low48BentSupport.lifted_chamber hg.1 hg.2.2 (by decide))
+    (Contact83Low48BentSupport.lifted_chamber hg.1 hg.2.2 (by decide))
   unfold B_A
   rw [ambientMix_eq_toNat,Polar.expand]
   unfold Polar.Good at h

@@ -35,12 +35,12 @@ open Join04 (Selection Chain Clean initial shapeMF reserveMF mh ml
   off off_sub AtMark odeFee ode_fee Sharp sharp_fixed CutCheck cut_checked
   sum4 dot_eq PairCheck paired_fit)
 
-variable {u:P1.Words} {del:Finset I} {M:P1.ModelAt 33949 u del}
-  {Γ:Finset K} {F:P1.FamilyAt 179633 M Γ}
+variable {u:P1.Words} {del:Finset I} {M:P1.ModelAt 34007 u del}
+  {Γ:Finset K} {F:P1.FamilyAt 179604 M Γ}
 
 abbrev Degrees:=Fin 3 → ℕ
 
-def root (F:P1.FamilyAt 179633 M Γ) (D:Finset Jet) (x:K):Prop:=
+def root (F:P1.FamilyAt 179604 M Γ) (D:Finset Jet) (x:K):Prop:=
   ∃ f ∈ D,jetAt f (M.label x) (F.scalar x) = 0
 
 theorem zero_at {x:K} {l:ℕ} {P:Jet} (h:AtMark F x (l+1) P) :
@@ -49,12 +49,12 @@ theorem zero_at {x:K} {l:ℕ} {P:Jet} (h:AtMark F x (l+1) P) :
   exact RingHom.mem_ker.mp (show toJet P ∈ RingHom.ker
     (jetMarkHom (M.label x) (F.scalar x)) from h [] (Nat.succ_pos _))
 
-def hits (F:P1.FamilyAt 179633 M Γ) (G:ODE):Finset K:=
+def hits (F:P1.FamilyAt 179604 M Γ) (G:ODE):Finset K:=
   Γ.filter fun x => fixedAt G (F.scalar x) = 0
 
 def charge (t:Shape):ℕ:=odeFee t.B (min t.J (t.B+1))
 
-private theorem hits_le (F:P1.FamilyAt 179633 M Γ) (hi:M.overhead.toNat ≤ 2733)
+private theorem hits_le (F:P1.FamilyAt 179604 M Γ) (hi:M.overhead.toNat ≤ 2841)
     {P:Jet} {t:Shape} (e:FixedPart P t) (legal:1 ≤ t.B ∧ t.B+1 < p) :
     (hits F e.equation).card ≤ charge t:=
   ode_fee F hi legal.1 legal.2 e.equation e.equation_caps
@@ -66,7 +66,7 @@ def cleanAt (s:Selection F) (A:Pool):Prop:=
   (∀ i,Clean A (s.P i) (shapeMF i)) ∧ Clean A s.H mh.shape ∧
     Clean A s.R (shapeMF 8) ∧ Clean A s.L' ml.shape
 
-def supported (F:P1.FamilyAt 179633 M Γ) (paid:Finset K) (A:Pool):Prop:=
+def supported (F:P1.FamilyAt 179604 M Γ) (paid:Finset K) (A:Pool):Prop:=
   ∀ J ∈ A,∃ x ∈ Γ,x ∉ paid ∧ OnJet J (M.label x) (F.scalar x)
 
 private theorem clean_of_support {P:Jet} {t:Shape} (e:FixedPart P t)
@@ -88,7 +88,7 @@ private theorem all_charges :
 
 /-- Factor the actual first row. Every mark off the early exceptional
 graph either pays here or gives a root of a retained irreducible. -/
-theorem first_forms (s:Selection F) (hi:M.overhead.toNat ≤ 2733) :
+theorem first_forms (s:Selection F) (hi:M.overhead.toNat ≤ 2841) :
     ∃ (D:Finset Jet) (paid:Finset K),
       IntroFactors (s.P 0) D ∧ (∀ j,factorMass D j ≤ degreeVector (shapeMF 0) j) ∧
       paid.card ≤ 6683419489952 ∧
@@ -243,7 +243,7 @@ abbrev Prices (cap v:Box) (α β:ℕ):Prop:=
   (∀ k,cap k < p) ∧ Sharp cap v ∧ CutCheck mh.shape cap α β ∧
     (∀ k,price mh.shape α β k ≤ v k) ∧ ∀ k,initial.old k ≤ v k
 
-private theorem first_failure (s:Selection F) (hi:M.overhead.toNat ≤ 2733)
+private theorem first_failure (s:Selection F) (hi:M.overhead.toNat ≤ 2841)
     {cap v:Box} {α β:ℕ} (prices:Prices cap v α β)
     (geom:SectionGeometry S) (fit:Fits S cap)
     (J:Ideal Ambient) (m:J ∈ S \ kept s S) :
@@ -267,7 +267,7 @@ private theorem first_failure (s:Selection F) (hi:M.overhead.toNat ≤ 2733)
       caps (s.pn 1) (by decide) (Or.inl s.hc) J failed
     obtain ⟨a,b,bound,good,le⟩:=cut_checked fit rate J orig
     have height:131071 + M.overhead.toNat ≤ Part32.middle.deg:=by
-      change 131071 + M.overhead.toNat ≤ 133804
+      change 131071 + M.overhead.toNat ≤ 133912
       omega
     have cr:=Part32.curve_bound (F:=F) height (off_sub F s.early) good
     refine (Part32.proper_count (F:=F) (Δ:=off F s.early) (s:=mh.shape)
@@ -278,7 +278,7 @@ private theorem first_failure (s:Selection F) (hi:M.overhead.toNat ≤ 2733)
 
 /-- Only charge marks on the current side of the exceptional split. All
 successes keep their exact credit even when they coincide with earlier ideals. -/
-theorem settle (s:Selection F) (hi:M.overhead.toNat ≤ 2733)
+theorem settle (s:Selection F) (hi:M.overhead.toNat ≤ 2841)
     {cap v:Box} {α β:ℕ} (prices:Prices cap v α β)
     (geom:SectionGeometry S) (fit:Fits S cap) :
     priceOf s S ≤ dot v (mass S):=by
@@ -398,7 +398,7 @@ variable {start:Finset Jet} {R:Pool} {a b:Account}
 
 /-- Append precisely the proper sections of this visit, independently
 of the current aggregate caps. Shrink the factor triple after charging. -/
-theorem propagate (h:State s start a D R) (hi:M.overhead.toNat ≤ 2733)
+theorem propagate (h:State s start a D R) (hi:M.overhead.toNat ≤ 2841)
     {t:Shape} {e v:Box} {α β:ℕ} (cut:Cut s D T S t e)
     (small: ∀ j,factorMass T j ≤ b.cap j)
     (rates:Prices (box t a.cap e) v α β) (step:Change a b t e v) :
@@ -446,27 +446,27 @@ def beginAt:Account:=
 
 def after1:Account:=
   ⟨![86,19,854],introWeight (shapeMF 1),![10808,117920,538148,2613240],
-   ![170944892756148,617927776714836,14523259149664],71370186417745008⟩
+   ![170944892756148,617927776714836,14523596114152],71370701973411648⟩
 
 def after2:Account:=
   ⟨![52,11,487],introWeight (shapeMF 2),![12085,129350,592266,2819908],
-   ![170944892756148,617927776714836,14523259149664],71370186417745008⟩
+   ![170944892756148,617927776714836,14523596114152],71370701973411648⟩
 
 def after3:Account:=
   ⟨![34,7,316],introWeight (shapeMF 3),![13341,142603,652880,3104803],
-   ![170944892756148,617927776714836,14523259149664],71370186417745008⟩
+   ![170944892756148,617927776714836,14523596114152],71370701973411648⟩
 
 def after4:Account:=
   ⟨![26,5,232],introWeight (shapeMF 4),![14876,157532,723090,3407847],
-   ![170944892756148,653311710882350,17086636915652],72427901330969814⟩
+   ![170944892756148,653439625684274,17091400635114],72430711144821706⟩
 
 def after5:Account:=
   ⟨![17,3,232],introWeight (shapeMF 5),![15357,181074,843838,4381783],
-   ![295944028777182,1129351864398090,23240672787934],79485815957464822⟩
+   ![295944028777182,1129351864398090,23244102835342],79487676785390566⟩
 
 def afterH:Account:=
   ⟨![0,0,0],introWeight mh.shape,![16318,197240,933512,5057831],
-   ![400744890216762,1575950894708190,32727007174410],85068396760942584⟩
+   ![400744890216762,1575950894708190,32731781320332],85070594189689848⟩
 
 def reached (s:Selection F) (start:Finset Jet) (a:Account):Prop:=
   ∃ (D:Finset Jet) (R:Pool),State s start a D R
@@ -482,7 +482,7 @@ private theorem begin_rows (s:Selection F) (hd:IntroFactors (s.P 0) D)
     simp [beginAt,mass,weightedDegree]
   · simp [beginAt,priceOf,retired,kept,mass,dot,weightedDegree]
 
-private theorem next_row (h:reached s start a) (hi:M.overhead.toNat ≤ 2733)
+private theorem next_row (h:reached s start a) (hi:M.overhead.toNat ≤ 2841)
     (i:Fin 9) (b:Account) (v:Box) (α β:ℕ)
     (rates:Prices (box (shapeMF i) a.cap (fun _ => 0)) v α β)
     (step:Change a b (shapeMF i) (fun _ => 0) v)
@@ -495,45 +495,45 @@ private theorem next_row (h:reached s start a) (hi:M.overhead.toNat ≤ 2733)
       (bound j)).trans (shrink j)
   exact ⟨T,R ∪ S,propagate hR hi cut next rates step⟩
 
-private theorem visit1 (h:reached s start beginAt) (hi:M.overhead.toNat ≤ 2733) :
+private theorem visit1 (h:reached s start beginAt) (hi:M.overhead.toNat ≤ 2841) :
     reached s start after1:=
-  next_row h hi 1 after1 ![2465777604654,168333476400,45225611112,203619400]
-    237688220 1554342 (by decide +kernel) (by decide +kernel) (by decide +kernel)
+  next_row h hi 1 after1 ![2465777604654,168333476400,45225611112,203816686]
+    237688220 1555848 (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
-private theorem visit2 (h:reached s start after1) (hi:M.overhead.toNat ≤ 2733) :
+private theorem visit2 (h:reached s start after1) (hi:M.overhead.toNat ≤ 2841) :
     reached s start after2:=
-  next_row h hi 2 after2 ![1605730533498,108822025200,29267398383,326875990]
-    154784126 2495232 (by decide +kernel) (by decide +kernel) (by decide +kernel)
+  next_row h hi 2 after2 ![1605730533498,108822025200,29267398383,327192748]
+    154784126 2497650 (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
-private theorem visit3 (h:reached s start after2) (hi:M.overhead.toNat ≤ 2733) :
+private theorem visit3 (h:reached s start after2) (hi:M.overhead.toNat ≤ 2841) :
     reached s start after3:=
-  next_row h hi 3 after3 ![1224403788426,89655532091,21978284119,436128025]
-    118026198 3329217 (by decide +kernel) (by decide +kernel) (by decide +kernel)
+  next_row h hi 3 after3 ![1224403788426,89688998615,21978284119,436550631]
+    118026198 3332443 (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
-private theorem visit4 (h:reached s start after3) (hi:M.overhead.toNat ≤ 2733) :
+private theorem visit4 (h:reached s start after3) (hi:M.overhead.toNat ≤ 2841) :
     reached s start after4:=
-  next_row h hi 4 after4 ![1125135729354,88443096079,19931197237,477247091]
-    108457270 3643103 (by decide +kernel) (by decide +kernel) (by decide +kernel)
+  next_row h hi 4 after4 ![1125135729354,88479705925,19931197237,477709390]
+    108457270 3646632 (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
-private theorem visit5 (h:reached s start after4) (hi:M.overhead.toNat ≤ 2733) :
+private theorem visit5 (h:reached s start after4) (hi:M.overhead.toNat ≤ 2841) :
     reached s start after5:=
-  next_row h hi 5 after5 ![1163555962842,94634042800,23801235099,460351628]
-    112160782 3514130 (by decide +kernel) (by decide +kernel) (by decide +kernel)
+  next_row h hi 5 after5 ![1163555962842,94634042800,23801235099,460797552]
+    112160782 3517534 (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
-private theorem visitH (h:reached s start after5) (hi:M.overhead.toNat ≤ 2733) :
+private theorem visitH (h:reached s start after5) (hi:M.overhead.toNat ≤ 2841) :
     ∃ R:Pool,State s start afterH ∅ R:=by
   obtain ⟨D,R,hR⟩:=h
   obtain ⟨S,cut⟩:=cut_helper s hR.factors hR.cap
   have last (j:Fin 3):factorMass ∅ j ≤ afterH.cap j:=by simp [factorMass]
-  exact ⟨R ∪ S,propagate hR hi (v:= ![1130343311370,101029551600,24356074458,474956949])
-    (α:=108959254) (β:=3625621) cut last (by decide +kernel) (by decide +kernel)⟩
+  exact ⟨R ∪ S,propagate hR hi (v:= ![1130343311370,101029551600,24356074458,475417152])
+    (α:=108959254) (β:=3629134) cut last (by decide +kernel) (by decide +kernel)⟩
 
 /-- The unfiltered union of the six groups covers every original factor
 hit. The two bounds hold for this same union. -/
-theorem raw_sections (s:Selection F) (hi:M.overhead.toNat ≤ 2733)
+theorem raw_sections (s:Selection F) (hi:M.overhead.toNat ≤ 2841)
     (hd:IntroFactors (s.P 0) D) (bound: ∀ j,factorMass D j ≤ degreeVector (shapeMF 0) j) :
     ∃ R:Pool,SectionGeometry R ∧ Fits R ![16318,197240,933512,5057831] ∧
-      priceOf s R ≤ 85068396760942584 ∧
+      priceOf s R ≤ 85070594189689848 ∧
       ∀ x ∈ off F s.early,root F D x → ∃ J ∈ R,OnJet J (M.label x) (F.scalar x):=by
   have h1:=visit1 (begin_rows s hd bound) hi
   have h2:=visit2 h1 hi
@@ -560,12 +560,12 @@ def activePool (s:Selection F) (R:Pool) (paid:Finset K):Pool:=
 
 /-- Retain only ideals witnessed on the unpaid part of the original
 domain. Requiring incidence after the payment does not lose any unpaid mark. -/
-theorem initial_pool (s:Selection F) (hi:M.overhead.toNat ≤ 2733) :
+theorem initial_pool (s:Selection F) (hi:M.overhead.toNat ≤ 2841) :
     ∃ (R A:Pool) (paid:Finset K),
       SectionGeometry R ∧ Fits R ![16318,197240,933512,5057831] ∧
       A = activePool s R paid ∧ A ⊆ R ∧ cleanAt s A ∧
       Covered F (off F s.early) paid A ∧
-      paid.card + dot initial.old (mass A) ≤ 85075080180432536 ∧ Chain s initial A:=by
+      paid.card + dot initial.old (mass A) ≤ 85077277609179800 ∧ Chain s initial A:=by
   obtain ⟨D,fixed,hd,bound,fee,first,clean⟩:=first_forms s hi
   obtain ⟨R,geom,gross,cost,cover⟩:=raw_sections s hi hd bound
   let paid:=fixed ∪ retired s R
@@ -590,7 +590,7 @@ theorem initial_pool (s:Selection F) (hi:M.overhead.toNat ≤ 2733) :
         ⟨J,mem_sdiff.mpr ⟨m,out⟩,mem_filter.mpr ⟨hx,onJ⟩⟩
       exact p (mem_union_right _ z)
     exact Or.inr ⟨J,mem_filter.mpr ⟨ok,x,hx,p,onJ⟩,onJ⟩
-  have budget:paid.card + dot initial.old (mass A) ≤ 85075080180432536:=by
+  have budget:paid.card + dot initial.old (mass A) ≤ 85077277609179800:=by
     have saved:dot initial.old (mass A) ≤ dot initial.old (mass (kept s R)):=
       sum_le_sum fun k _ => Nat.mul_le_mul_left _ (mass_mono sub k)
     calc
@@ -607,7 +607,7 @@ theorem initial_pool (s:Selection F) (hi:M.overhead.toNat ≤ 2733) :
     fun i _ => allClean.1 i,allClean.2.1,allClean.2.2.1,allClean.2.2.2,
     fun J m => (pass J m).2.1⟩
 
-theorem introduction (F:P1.FamilyAt 179633 M Γ) (hi:M.overhead.toNat ≤ 2733) :
+theorem introduction (F:P1.FamilyAt 179604 M Γ) (hi:M.overhead.toNat ≤ 2841) :
     Join04.Introduction F:=by
   intro s
   obtain ⟨_,A,_,_,_,_,_,_,_,_,chain⟩:=initial_pool s hi

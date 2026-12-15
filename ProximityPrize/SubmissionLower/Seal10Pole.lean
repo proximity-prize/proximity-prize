@@ -12,7 +12,7 @@ set_option maxRecDepth 20000
 set_option maxSynthPendingDepth 16
 set_option backward.isDefEq.respectTransparency false
 
-namespace Koala6971.Order2
+namespace Koala6971.Order2.Seal83
 noncomputable section
 open K1_14 (L)
 /-- Contact subspace at a single node `(x, rL)` of order `m`. -/
@@ -24,9 +24,9 @@ def singleContact2 (x rL : L) (m : ℕ) : Submodule L Source2 where
   smul_mem' := fun c _ hP e a u hlt => by
     rw [map_smul, coeffAt2_smul, hP e a u hlt, mul_zero]
 end
-end Koala6971.Order2
+end Koala6971.Order2.Seal83
 
-namespace Koala6971.Order2
+namespace Koala6971.Order2.Seal83
 
 noncomputable section
 
@@ -1474,7 +1474,7 @@ theorem rawSlotVolume2_eq {h B J W : ℕ} (hw : rawWidthCond2 h B J W) :
 
 end
 
-end Koala6971.Order2
+end Koala6971.Order2.Seal83
 
 namespace Koala6979.Solve09.Order2Peel
 
@@ -1482,7 +1482,7 @@ open Polynomial MvPolynomial Finset
 open K1 (I K)
 open K1_14 (L FX triangle)
 open K1_14_1 (SeedPoly PoleData CRTLift nodeL)
-open Koala6971.Order2
+open Koala6971.Order2 Koala6971.Order2.Seal83
 open Koala6979.Solve09.Euler
 open Koala6979.Solve09 (contact_rank_le rankCap)
 open scoped Polynomial BigOperators
@@ -2055,5 +2055,5 @@ end
 
 end Koala6979.Solve09.Order2Peel
 
-#print axioms Koala6971.Order2.pole_bound2
+#print axioms Koala6971.Order2.Seal83.pole_bound2
 #print axioms Koala6979.Solve09.Order2Peel.evaluated2_sum_ge_peel

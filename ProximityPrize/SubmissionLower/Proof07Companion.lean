@@ -275,19 +275,19 @@ theorem divided (R:D.Rows E) (src:D.Source J) {e:Shape → ℕ}
     (pack:Packing ⟨128,49,15⟩ vDiv) (hy:InBox ⟨2,4,1⟩ (shape4 E))
     (small:SmallCheck 260 300 13920 vDiv ⟨2,4,1⟩ e) (hex:Exceptions R 260 e)
     {W:GenJets} (hw:W ≠ 0) (hb:InBox (shape4 W) bank)
-    (ho:Part41.OnAll D.data 485 W) (hd:E^485 ∣ W) :
-    D.paid.card ≤ dot vDiv (clip (Part41.residual (shape4 E) 485)) / (1920*300*485):=by
+    (ho:Part41.OnAll D.data 484 W) (hd:E^484 ∣ W) :
+    D.paid.card ≤ dot vDiv (clip (Part41.residual (shape4 E) 484)) / (1920*300*484):=by
   obtain ⟨F,G,_,hf,hbox,hord,hg,hgbox,hon⟩:=
     Part41.divided_equation_and_block D.data D.height hw hb ho hy hd R.avoid
-  have hl:InBox (Part41.residual (shape4 E) 485) bank:=
+  have hl:InBox (Part41.residual (shape4 E) 484) bank:=
     ⟨Nat.sub_le _ _,Nat.sub_le _ _,Nat.sub_le _ _⟩
   have h:=payment R src (m:=260) (u:=300) (k:=415) (Or.inr ⟨rfl,rfl,rfl⟩) pack small hy hex
     (by decide) (by decide) hl (Or.inl rfl) hg hgbox hon hf hbox hord
   rw [mul_comm _ D.paid.card] at h
-  exact (Nat.le_div_iff_mul_le (by decide:0 < 1920*300*485)).mpr h
+  exact (Nat.le_div_iff_mul_le (by decide:0 < 1920*300*484)).mpr h
 
 theorem divided_worst :
-    dot vDiv (clip (Part41.residual ⟨2,4,1⟩ 485)) / (1920*300*485) = 186189148876577366:=by decide
+    dot vDiv (clip (Part41.residual ⟨2,4,1⟩ 484)) / (1920*300*484) = 186620839883350864:=by decide
 
 end Retained
 end

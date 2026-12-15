@@ -33,7 +33,7 @@ private theorem sum_three_part_le {α : Type*} [Fintype α]
   rw [heq]
   exact (Nat.add_le_add (Nat.add_le_add h1 h2) h3).trans hsum
 
-theorem total_debit : (∑ i : BlockIndex24000, debit24000 i) ≤ 12789760834014296335 := by
+theorem total_debit : (∑ i : BlockIndex24000, debit24000 i) ≤ 12789726637013841935 := by
   refine sum_three_part_le debit24000 _ _ _ _ _ _ _ (fun i => ?_)
     Rem.head_sum_le24000 Plateau.plateau_sum_le24000 Rem.tail_sum_le24000 (by decide)
   by_cases h1 : i.1.val < 13920

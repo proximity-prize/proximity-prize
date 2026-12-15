@@ -17,15 +17,15 @@ set_option Elab.async false
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 20000
 
--- Low48BentSupport and Low48BentCycleCap
-namespace Low48BentLattice
+-- Contact83Low48BentSupport and Low48BentCycleCap
+namespace Contact83Low48BentLattice
 open K1_13 (Shape)
 abbrev Cap := Shape × ℕ
 def Chamber (a : Cap) : Prop := a.1.j ≤ a.1.b ∧ 3 * a.1.t ≤ a.1.j ∧ 2 * a.2 ≤ a.1.t
-end Low48BentLattice
+end Contact83Low48BentLattice
 
-namespace Low48BentSupport
-open Low48BentLattice
+namespace Contact83Low48BentSupport
+open Contact83Low48BentLattice
 open K1_13 (Shape)
 noncomputable section
 
@@ -47,9 +47,9 @@ theorem lifted_chamber {p : Shape} (hb : p.j ≤ p.b) (hj : 3 * p.t + 3 ≤ p.j)
   have hmin : min (1 + k) ((2 + k * p.t) / 2) ≤ (2 + k * p.t) / 2 := min_le_right _ _
   omega
 end
-end Low48BentSupport
+end Contact83Low48BentSupport
 
-namespace Low48Price
+namespace Contact83Low48Price
 noncomputable section
 open K1_13 (Shape)
 abbrev BentCap := Shape × ℕ
@@ -70,7 +70,7 @@ def ambientMix (caps : List BentCap) : ℕ :=
     acc + (-1 : ℤ) ^ (5 - boxes.length) *
       bentIntegral s.1.b s.1.j s.1.t s.2) 0).toNat
 end
-end Low48Price
+end Contact83Low48Price
 
 -- Jet4_Subcase2bCore
 namespace Koala6978.Jet4.Subcase2bCore
@@ -337,29 +337,29 @@ section BentBilinearForm
 
 open K1_13 (Shape InBox)
 
-/-- Graph cap of `g₀` (`Low48BentSupport.graph g₀`). -/
-def bentGraph77 (g₀ : Shape) : Low48Price.BentCap := Low48BentSupport.graph g₀
+/-- Graph cap of `g₀` (`Contact83Low48BentSupport.graph g₀`). -/
+def bentGraph77 (g₀ : Shape) : Contact83Low48Price.BentCap := Contact83Low48BentSupport.graph g₀
 
-/-- `k`-step lifted cap of `g₀` (`Low48BentSupport.lifted g₀ k`). -/
-def bentLift77 (k : ℕ) (g₀ : Shape) : Low48Price.BentCap := Low48BentSupport.lifted g₀ k
+/-- `k`-step lifted cap of `g₀` (`Contact83Low48BentSupport.lifted g₀ k`). -/
+def bentLift77 (k : ℕ) (g₀ : Shape) : Contact83Low48Price.BentCap := Contact83Low48BentSupport.lifted g₀ k
 
-/-- Direct 5D `B_A(g₀; p, q)` mixed-volume wrapper over `Low48Price.ambientMix` at
+/-- Direct 5D `B_A(g₀; p, q)` mixed-volume wrapper over `Contact83Low48Price.ambientMix` at
 `L = K1_13.taylorLength = 133,672`. -/
 def B_A (g₀ p q : Shape) : ℕ :=
-  Low48Price.ambientMix
+  Contact83Low48Price.ambientMix
     [(p, 0), (q, 0), bentGraph77 g₀,
      bentLift77 (K1_13.taylorLength - 4) g₀,
      bentLift77 (K1_13.taylorLength - 3) g₀]
 
-/-- Signed integer version of `Low48Price.ambientMix` on a 5-tuple of caps. -/
-def ambientMixZ (c0 c1 c2 c3 c4 : Low48Price.BentCap) : ℤ :=
+/-- Signed integer version of `Contact83Low48Price.ambientMix` on a 5-tuple of caps. -/
+def ambientMixZ (c0 c1 c2 c3 c4 : Contact83Low48Price.BentCap) : ℤ :=
   ([c0, c1, c2, c3, c4].sublists.foldl (fun acc boxes =>
-    let s := boxes.foldl Low48Price.addBent (⟨0, 0, 0⟩, 0)
+    let s := boxes.foldl Contact83Low48Price.addBent (⟨0, 0, 0⟩, 0)
     acc + (-1 : ℤ) ^ (5 - boxes.length) *
-      Low48Price.bentIntegral s.1.b s.1.j s.1.t s.2) 0)
+      Contact83Low48Price.bentIntegral s.1.b s.1.j s.1.t s.2) 0)
 
-theorem ambientMix_eq_toNat (c0 c1 c2 c3 c4 : Low48Price.BentCap) :
-    Low48Price.ambientMix [c0, c1, c2, c3, c4] = (ambientMixZ c0 c1 c2 c3 c4).toNat := rfl
+theorem ambientMix_eq_toNat (c0 c1 c2 c3 c4 : Contact83Low48Price.BentCap) :
+    Contact83Low48Price.ambientMix [c0, c1, c2, c3, c4] = (ambientMixZ c0 c1 c2 c3 c4).toNat := rfl
 
 private def dStep (dB dJ dT dH : ℤ) (f : ℤ → ℤ → ℤ → ℤ → ℤ) (b j t h : ℤ) : ℤ :=
   f (b + dB) (j + dJ) (t + dT) (h + dH) - f b j t h
@@ -373,13 +373,13 @@ private theorem dStep_comm (b1 j1 t1 h1 b2 j2 t2 h2 : ℤ) (f : ℤ → ℤ → 
   have hh : h + h1 + h2 = h + h2 + h1 := by ring
   rw [hb, hj, ht, hh]; ring
 
-private theorem ambientMixZ_eq_d5 (c0 c1 c2 c3 c4 : Low48Price.BentCap) :
+private theorem ambientMixZ_eq_d5 (c0 c1 c2 c3 c4 : Contact83Low48Price.BentCap) :
     ambientMixZ c0 c1 c2 c3 c4 =
       dStep c0.1.b c0.1.j c0.1.t c0.2
         (dStep c1.1.b c1.1.j c1.1.t c1.2
           (dStep c2.1.b c2.1.j c2.1.t c2.2
             (dStep c3.1.b c3.1.j c3.1.t c3.2
-              (dStep c4.1.b c4.1.j c4.1.t c4.2 Low48Price.bentIntegral)))) 0 0 0 0 := by
+              (dStep c4.1.b c4.1.j c4.1.t c4.2 Contact83Low48Price.bentIntegral)))) 0 0 0 0 := by
   unfold ambientMixZ
   have hsub : [c0, c1, c2, c3, c4].sublists =
       [[], [c0], [c1], [c0, c1], [c2], [c0, c2], [c1, c2], [c0, c1, c2],
@@ -393,7 +393,7 @@ private theorem ambientMixZ_eq_d5 (c0 c1 c2 c3 c4 : Low48Price.BentCap) :
   rcases c2 with ⟨⟨b2, j2, t2⟩, h2⟩
   rcases c3 with ⟨⟨b3, j3, t3⟩, h3⟩
   rcases c4 with ⟨⟨b4, j4, t4⟩, h4⟩
-  simp only [List.foldl, List.length, Low48Price.addBent, K1_13.Shape.plus, dStep,
+  simp only [List.foldl, List.length, Contact83Low48Price.addBent, K1_13.Shape.plus, dStep,
     Nat.cast_add, Nat.cast_zero, zero_add]
   norm_num only
   ring
@@ -449,7 +449,7 @@ private def chamberMixZ (pb pj pt qb qj qt u2 v2 w2 h2 u3 v3 w3 h3 u4 v4 w4 h4 :
 
 /-- Exact polynomial identity equating `ambientMixZ (p, 0) (q, 0) c₂ c₃ c₄` with the manifestly
 Chamber-positive bilinear form `chamberMixZ`. -/
-private theorem ambientMixZ_eq_chamberMixZ (p q : Shape) (c2 c3 c4 : Low48Price.BentCap) :
+private theorem ambientMixZ_eq_chamberMixZ (p q : Shape) (c2 c3 c4 : Contact83Low48Price.BentCap) :
     ambientMixZ (p, 0) (q, 0) c2 c3 c4 =
       chamberMixZ p.b p.j p.t q.b q.j q.t
         (c2.1.b - c2.1.j) (c2.1.j - 3 * c2.1.t) (c2.1.t - 2 * c2.2) c2.2
@@ -463,7 +463,7 @@ private theorem ambientMixZ_eq_chamberMixZ (p q : Shape) (c2 c3 c4 : Low48Price.
         (dStep qb qj qt 0
           (dStep b2 j2 t2 h2
             (dStep b3 j3 t3 h3
-              (dStep b4 j4 t4 h4 Low48Price.bentIntegral)))) 0 0 0 0 =
+              (dStep b4 j4 t4 h4 Contact83Low48Price.bentIntegral)))) 0 0 0 0 =
       chamberMixZ pb pj pt qb qj qt
         (b2 - j2) (j2 - 3 * t2) (t2 - 2 * h2) h2
         (b3 - j3) (j3 - 3 * t3) (t3 - 2 * h3) h3
@@ -510,7 +510,7 @@ private theorem ambientMixZ_eq_chamberMixZ (p q : Shape) (c2 c3 c4 : Low48Price.
       4320 * pt ^ 2 * qt - 1440 * pt ^ 2 * qj - 1440 * pj * qt ^ 2 + 960 * pj * qj * qt -
       2880 * pj * pt * qt + 960 * pj * pt * qj + 480 * pj ^ 2 * qt
     have h2step : ∀ (b j t h : ℤ),
-        dStep pb pj pt 0 (dStep qb qj qt 0 Low48Price.bentIntegral) b j t h =
+        dStep pb pj pt 0 (dStep qb qj qt 0 Contact83Low48Price.bentIntegral) b j t h =
         (pb * qj + pj * qb) * (640 * h ^ 3 + 960 * t * h ^ 2 - 1440 * t ^ 2 * h - 960 * j * h ^ 2 +
           960 * j * t * h) +
         (pb * qt + pt * qb) * (640 * h ^ 3 - 2880 * t * h ^ 2 + 4320 * t ^ 2 * h + 960 * j * h ^ 2 -
@@ -523,7 +523,7 @@ private theorem ambientMixZ_eq_chamberMixZ (p q : Shape) (c2 c3 c4 : Low48Price.
           7200 * j * t * h + 1680 * j ^ 2 * h - 2880 * b * h ^ 2 + 8640 * b * t * h - 2880 * b * j * h) +
         (ch * h + chh * h ^ 2 + cth * t * h + cjh * j * h + cbh * b * h) := by
       intro b j t h
-      unfold dStep Low48Price.bentIntegral
+      unfold dStep Contact83Low48Price.bentIntegral
       dsimp only [ch, chh, cth, cjh, cbh]
       ring
     -- Commute `(qb,qj,qt,0)` inside `(c2, c3, c4)` first, then `(pb,pj,pt,0)` inside `(c2, c3, c4)`:
@@ -531,7 +531,7 @@ private theorem ambientMixZ_eq_chamberMixZ (p q : Shape) (c2 c3 c4 : Low48Price.
       dStep_comm qb qj qt 0 b4 j4 t4 h4,
       dStep_comm pb pj pt 0 b2 j2 t2 h2, dStep_comm pb pj pt 0 b3 j3 t3 h3,
       dStep_comm pb pj pt 0 b4 j4 t4 h4]
-    have hfun : dStep pb pj pt 0 (dStep qb qj qt 0 Low48Price.bentIntegral) = fun b j t h =>
+    have hfun : dStep pb pj pt 0 (dStep qb qj qt 0 Contact83Low48Price.bentIntegral) = fun b j t h =>
         (pb * qj + pj * qb) * (640 * h ^ 3 + 960 * t * h ^ 2 - 1440 * t ^ 2 * h - 960 * j * h ^ 2 +
           960 * j * t * h) +
         (pb * qt + pt * qb) * (640 * h ^ 3 - 2880 * t * h ^ 2 + 4320 * t ^ 2 * h + 960 * j * h ^ 2 -
@@ -634,12 +634,12 @@ private theorem ambientMixZ_eq_chamberMixZ (p q : Shape) (c2 c3 c4 : Low48Price.
   simpa only [Nat.cast_zero] using hgen p.b p.j p.t q.b q.j q.t
     c2.1.b c2.1.j c2.1.t c2.2 c3.1.b c3.1.j c3.1.t c3.2 c4.1.b c4.1.j c4.1.t c4.2
 /-- Monotonicity of `ambientMixZ` in its first shape `p` whenever `q, c2, c3, c4` are Chamber. -/
-theorem ambientMixZ_mono_left {p p' q : Shape} {c2 c3 c4 : Low48Price.BentCap}
+theorem ambientMixZ_mono_left {p p' q : Shape} {c2 c3 c4 : Contact83Low48Price.BentCap}
     (hp : InBox p p')
-    (hq : Low48BentLattice.Chamber (q, 0))
-    (h2 : Low48BentLattice.Chamber c2)
-    (h3 : Low48BentLattice.Chamber c3)
-    (h4 : Low48BentLattice.Chamber c4) :
+    (hq : Contact83Low48BentLattice.Chamber (q, 0))
+    (h2 : Contact83Low48BentLattice.Chamber c2)
+    (h3 : Contact83Low48BentLattice.Chamber c3)
+    (h4 : Contact83Low48BentLattice.Chamber c4) :
     ambientMixZ (p, 0) (q, 0) c2 c3 c4 ≤ ambientMixZ (p', 0) (q, 0) c2 c3 c4 := by
   rw [ambientMixZ_eq_chamberMixZ, ambientMixZ_eq_chamberMixZ]
   unfold chamberMixZ
@@ -682,12 +682,12 @@ theorem B_A_mono_left {g₀ p p' q : Shape}
     B_A g₀ p q ≤ B_A g₀ p' q := by
   unfold B_A
   rw [ambientMix_eq_toNat, ambientMix_eq_toNat]
-  have hqC : Low48BentLattice.Chamber (q, 0) := ⟨hq.1, hq.2, Nat.zero_le _⟩
-  have h2 : Low48BentLattice.Chamber (bentGraph77 g₀) := Low48BentSupport.graph_chamber ht hj
-  have h3 : Low48BentLattice.Chamber (bentLift77 (K1_13.taylorLength - 4) g₀) :=
-    Low48BentSupport.lifted_chamber hb hj (by decide)
-  have h4 : Low48BentLattice.Chamber (bentLift77 (K1_13.taylorLength - 3) g₀) :=
-    Low48BentSupport.lifted_chamber hb hj (by decide)
+  have hqC : Contact83Low48BentLattice.Chamber (q, 0) := ⟨hq.1, hq.2, Nat.zero_le _⟩
+  have h2 : Contact83Low48BentLattice.Chamber (bentGraph77 g₀) := Contact83Low48BentSupport.graph_chamber ht hj
+  have h3 : Contact83Low48BentLattice.Chamber (bentLift77 (K1_13.taylorLength - 4) g₀) :=
+    Contact83Low48BentSupport.lifted_chamber hb hj (by decide)
+  have h4 : Contact83Low48BentLattice.Chamber (bentLift77 (K1_13.taylorLength - 3) g₀) :=
+    Contact83Low48BentSupport.lifted_chamber hb hj (by decide)
   exact Int.toNat_le_toNat (ambientMixZ_mono_left hp hqC h2 h3 h4)
 
 /-- **Right monotonicity of `B_A`:** if `g₀` satisfies the bent Chamber conditions, `p` is Chamber,
@@ -698,11 +698,11 @@ theorem B_A_mono_right {g₀ p q q' : Shape}
     B_A g₀ p q ≤ B_A g₀ p q' := by
   rw [B_A_symm g₀ p q, B_A_symm g₀ p q']
   exact B_A_mono_left hb ht hj hp hq
-theorem ambientMixZ_nonneg {p q : Shape} {c2 c3 c4 : Low48Price.BentCap}
-    (hq : Low48BentLattice.Chamber (q, 0))
-    (h2 : Low48BentLattice.Chamber c2)
-    (h3 : Low48BentLattice.Chamber c3)
-    (h4 : Low48BentLattice.Chamber c4) :
+theorem ambientMixZ_nonneg {p q : Shape} {c2 c3 c4 : Contact83Low48Price.BentCap}
+    (hq : Contact83Low48BentLattice.Chamber (q, 0))
+    (h2 : Contact83Low48BentLattice.Chamber c2)
+    (h3 : Contact83Low48BentLattice.Chamber c3)
+    (h4 : Contact83Low48BentLattice.Chamber c4) :
     0 ≤ ambientMixZ (p, 0) (q, 0) c2 c3 c4 := by
   rw [ambientMixZ_eq_chamberMixZ]
   unfold chamberMixZ
@@ -731,12 +731,12 @@ theorem B_A_add_left {g₀ p₁ p₂ q : Shape}
     B_A g₀ (p₁.plus p₂) q = B_A g₀ p₁ q + B_A g₀ p₂ q := by
   unfold B_A
   rw [ambientMix_eq_toNat, ambientMix_eq_toNat, ambientMix_eq_toNat]
-  have hqC : Low48BentLattice.Chamber (q, 0) := ⟨hq.1, hq.2, Nat.zero_le _⟩
-  have h2 : Low48BentLattice.Chamber (bentGraph77 g₀) := Low48BentSupport.graph_chamber ht hj
-  have h3 : Low48BentLattice.Chamber (bentLift77 (K1_13.taylorLength - 4) g₀) :=
-    Low48BentSupport.lifted_chamber hb hj (by decide)
-  have h4 : Low48BentLattice.Chamber (bentLift77 (K1_13.taylorLength - 3) g₀) :=
-    Low48BentSupport.lifted_chamber hb hj (by decide)
+  have hqC : Contact83Low48BentLattice.Chamber (q, 0) := ⟨hq.1, hq.2, Nat.zero_le _⟩
+  have h2 : Contact83Low48BentLattice.Chamber (bentGraph77 g₀) := Contact83Low48BentSupport.graph_chamber ht hj
+  have h3 : Contact83Low48BentLattice.Chamber (bentLift77 (K1_13.taylorLength - 4) g₀) :=
+    Contact83Low48BentSupport.lifted_chamber hb hj (by decide)
+  have h4 : Contact83Low48BentLattice.Chamber (bentLift77 (K1_13.taylorLength - 3) g₀) :=
+    Contact83Low48BentSupport.lifted_chamber hb hj (by decide)
   have hn1 := ambientMixZ_nonneg (p := p₁) hqC h2 h3 h4
   have hn2 := ambientMixZ_nonneg (p := p₂) hqC h2 h3 h4
   have haddZ :

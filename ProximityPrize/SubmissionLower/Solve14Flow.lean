@@ -1,5 +1,7 @@
 import ProximityPrize.SubmissionLower.Solve14Differential
 import ProximityPrize.SubmissionLower.Link09Contact
+open Koala6971.Order2.Seal83
+
 /-!
 # The actual five-coordinate derivation and cleared derivatives
 
@@ -24,7 +26,7 @@ open Koala6978.Jet4.AlgGeo (liftRow totalDeriv totalDeriv_add totalDeriv_C total
   partialFlow5 partialFlow5_add partialFlow5_C partialFlow5_mul partialFlow5_X
   flowNumerator5 atJet_flowNumerator5 derivative_atJet5 separant5)
 open Proof04 (up rowMap slope)
-open Koala6971.Order2 (RingDeriv liftDerivFrac liftDerivFrac_alg)
+open Koala6971.Order2.Seal83 (RingDeriv liftDerivFrac liftDerivFrac_alg)
 
 section Tangency
 

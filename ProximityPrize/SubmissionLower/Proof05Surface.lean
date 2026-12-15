@@ -188,17 +188,17 @@ the actual multiplicity forced at the deep generator, not the number
 of occurrences of this factor in the point equation. -/
 theorem Represents.early_weight (h:Represents f R) (ht:0 < (shape4 f).t)
     {W:Row 4} (hn:W ≠ 0) (hd:f^323 ∣ nativeRow W)
-    (hw:TrueWeightLE W 4317141599) (hb: (shape W).b ≤ 32160) :
-    R^323 ∣ W ∧ (shape R).b ≤ 99 ∧ TrueWeightLE R 26599192 ∧ TrueWeightLE R (K1.p-1):=by
+    (hw:TrueWeightLE W 4317603359) (hb: (shape W).b ≤ 32160) :
+    R^323 ∣ W ∧ (shape R).b ≤ 99 ∧ TrueWeightLE R 26600622 ∧ TrueWeightLE R (K1.p-1):=by
   have ht' :1 ≤ (shape R).t:=by rw [h.shape_eq]; exact ht
   have hpow:= (pow_dvd_pow_of_dvd h.dvd 323).trans hd
   have hd' :R^323 ∣ W:=pow_dvd_row4_of_toGen_pow_dvd h.irr ht' hpow
   have hdeg:= (box_dvd (row_nonzero hn) hpow).1
   rw [power_total (row_nonzero h.irr.ne_zero),row_shape,row_shape] at hdeg
   have h99: (shape R).b ≤ 99:=by omega
-  have hx:=natDegree_pow_dvd_row4 (D_x:=4317141599) (by decide:0 < 323) hn hd'
+  have hx:=natDegree_pow_dvd_row4 (D_x:=4317603359) (by decide:0 < 323) hn hd'
     (fun m hm => (Nat.le_add_right _ _).trans (hw m hm))
-  have hw' :TrueWeightLE R 26599192:=by
+  have hw' :TrueWeightLE R 26600622:=by
     intro m hm
     have hms:m.sum (fun _ a => a) ≤ 99:=
       (Finset.le_sup (f:=fun e:Fin 4 →₀ ℕ => e.sum fun _ a => a) hm).trans h99
@@ -221,14 +221,14 @@ variable {Γ:Labels} {s:Scalar} {e:ℕ} {R Q:Row 4}
 structure Companion (Γ:Labels) (s:Scalar) (e:ℕ) (R Q:Row 4):Prop where
   proper: ¬ R ∣ Q
   box:InBox (shape Q) Part41.bank
-  weight:TrueWeightLE Q 4317141599
+  weight:TrueWeightLE Q 4317603359
   orders: ∀ γ ∈ Γ,nativeRow Q ∈ point s γ ^ e
 
 /-- Use the true multiplicity and the *same* physical generator for the
 weight, the coprimality and all labels' contact estimates. -/
 theorem physical_companion {f:NativeJets} (hi:Irreducible f)
     (ht:0 < (shape4 f).t) (hp: (shape4 f).t < K1.p) (hR:Represents f R)
-    {W:Row 4} {a:ℕ} (hw:TrueWeightLE W 4317141599)
+    {W:Row 4} {a:ℕ} (hw:TrueWeightLE W 4317603359)
     (hb:InBox (shape W) Part41.bank)
     (ho: ∀ γ ∈ Γ,OrderAt W (extend (s γ)) (e+a))
     (hd:f^a ∣ nativeRow W) (hnext: ¬ f^(a+1) ∣ nativeRow W) :

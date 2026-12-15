@@ -6,7 +6,7 @@ set_option Elab.async false
 set_option maxRecDepth 18000
 set_option backward.isDefEq.respectTransparency false
 
-/-! Minimal standalone CRT pole chart for 69.78 (`A = 179,652`, `H = 33,911`)
+/-! Minimal standalone CRT pole chart for 69.79 (`A = 179,643`, `H = 33,929`)
 and any `(h, A)` anchored model/family. Imports only `ListProofA` and
 `Pack_K1_14_3_2_7Proof`, avoiding legacy Far/Middle packs. -/
 
@@ -18,8 +18,8 @@ open K1_14 (L liftPoly)
 open K1_14_1 (PoleData CRTLift MarkResidues nodeL)
 open scoped Polynomial
 
-abbrev Model (u : P1.Words) (deleted : Finset I) := P1.ModelAt 33911 u deleted
-abbrev Family {u deleted} (M : Model u deleted) (Γ : Finset K) := P1.FamilyAt 179652 M Γ
+abbrev Model (u : P1.Words) (deleted : Finset I) := P1.ModelAt 34007 u deleted
+abbrev Family {u deleted} (M : Model u deleted) (Γ : Finset K) := P1.FamilyAt 179604 M Γ
 
 private def AdjacentChart {h A : ℕ} {u del} (M : P1.ModelAt h u del) {Γ} (F : P1.FamilyAt A M Γ)
     (H : Polynomial L) : Prop :=

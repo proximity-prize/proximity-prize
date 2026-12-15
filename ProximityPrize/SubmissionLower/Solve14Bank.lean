@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionLower.Link09Height
+import ProximityPrize.SubmissionLower.Link09Pole
 import ProximityPrize.SubmissionLower.Proof04
 import ProximityPrize.SubmissionLower.Port79_19
 /-!
@@ -58,11 +58,11 @@ structure Pair (Γ E:Labels) (s:Scalar) where
   h:Three
   nr:r ≠ 0
   nh:h ≠ 0
-  rb:r.totalDegree ≤ 405380800
-  rj:idx r ≤ 137080000
-  hb:h.totalDegree ≤ 682
-  hj:idx h ≤ 239
-  contact: ∀ a ∈ Γ \ E,h ∉ mark3 (extend (s a)) → r ∈ mark3 (extend (s a)) ^ 16623
+  rb:r.totalDegree ≤ 317232300
+  rj:idx r ≤ 107295000
+  hb:h.totalDegree ≤ 324
+  hj:idx h ≤ 101
+  contact: ∀ a ∈ Γ \ E,h ∉ mark3 (extend (s a)) → r ∈ mark3 (extend (s a)) ^ 12645
 
 def Pair.u (A:Pair Γ E s):=Proof04.lowerProduct A.r A.h
 
@@ -70,18 +70,18 @@ theorem Pair.sharp_index (A:Pair Γ E s):idx A.u ≤ 141162598:=by
   unfold Pair.u Proof04.lowerProduct idx
   exact (MvPolynomial.weightedTotalDegree_mul_le Fin.val _ _).trans
     ((Nat.add_le_add A.rj
-      ((MvPolynomial.weightedTotalDegree_pow_le Fin.val A.h 16623).trans
-        (Nat.mul_le_mul_left 16623 A.hj))).trans (by decide))
+      ((MvPolynomial.weightedTotalDegree_pow_le Fin.val A.h 12645).trans
+        (Nat.mul_le_mul_left 12645 A.hj))).trans (by decide))
 
 theorem Pair.sizes (A:Pair Γ E s) :
-    A.u ≠ 0 ∧ A.u.totalDegree ≤ 417030724 ∧ idx A.u ≤ 141179680:=
+    A.u ≠ 0 ∧ A.u.totalDegree ≤ 321340620 ∧ idx A.u ≤ 108575680:=
   Proof04.lower_product_bounds A.nr A.nh A.rb A.rj A.hb A.hj
 
 theorem Pair.order (A:Pair Γ E s) {a:K} (ha:a ∈ Γ \ E) :
-    A.u ∈ mark3 (extend (s a)) ^ 16623:=by
+    A.u ∈ mark3 (extend (s a)) ^ 12645:=by
   unfold Pair.u Proof04.lowerProduct
   have hc:=A.contact a ha
-  generalize (16623:ℕ) = n at hc ⊢
+  generalize (12645:ℕ) = n at hc ⊢
   exact Proof04.lower_product_order hc
 
 def lifted (F:Row 4):=rowMap (liftRow F)
@@ -103,7 +103,7 @@ The mark order concerns the lower product and remains separate from
 the cycle weight of the displayed minimal prime. -/
 def Through (s:Scalar) (F:Row 4) (u:Three) (a:K):Prop:=
   graph F ≤ point s a ∧ openCoord F ∉ point s a ∧
-    up (up u) ∈ point s a ^ 16623 ∧
+    up (up u) ∈ point s a ^ 12645 ∧
     ∃ P ∈ (sectionOf F u).minimalPrimesFinset,P ≤ point s a
 
 theorem Pair.through_iff (A:Pair Γ E s) {F:Row 4} {a:K} (ha:a ∈ Γ \ E) :
@@ -121,8 +121,8 @@ theorem Pair.through_iff (A:Pair Γ E s) {F:Row 4} {a:K} (ha:a ∈ Γ \ E) :
   ·
     unfold point sectionOf openCoord lifted derived
     have ho:=A.order ha
-    have hn:1 ≤ (16623:ℕ):=by decide
-    generalize (16623:ℕ) = n at ho hn ⊢
+    have hn:1 ≤ (12645:ℕ):=by decide
+    generalize (12645:ℕ) = n at ho hn ⊢
     exact Proof04.marked_section hn hf hs ho
   rw [pairIdeal,sup_le_iff,Ideal.span_singleton_le_iff_mem,Ideal.span_singleton_le_iff_mem]
   refine ⟨(lifted_mem _ _ _).mpr hf,?_⟩
@@ -134,7 +134,7 @@ before passing to the sums of local lengths. -/
 structure Geometry (F:Row 4) (u:Three) {b j:ℕ} (hb:2 ≤ b) (hj:3 ≤ j):Prop where
   sizes:Proof04.MixedSizes (lifted F) (derived F) (openCoord F) (up (up u)) hb hj
   graphUpper:Upper (chartSlices GenericField hb hj) (graph F) 3 (Proof04.Z b j)
-  lowerUpper:Upper (chartSlices GenericField hb hj) (sectionOf F u) 2 (16623 * Proof04.R₀ b j)
+  lowerUpper:Upper (chartSlices GenericField hb hj) (sectionOf F u) 2 (12645 * Proof04.R₀ b j)
 
 theorem Pair.geometry (A:Pair Γ E s) {F:Row 4} {q:Four}
     (hf:Irreducible F) (ht:0 < F.degreeOf 3)

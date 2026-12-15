@@ -173,7 +173,7 @@ private theorem p0_55:Covers full 20 7 29 10:=
 private theorem p0_56:Covers full 30 7 38 8:=
   checked 16 47912807408834916 rfl (by decide) (by unfold Allows; decide)
 private theorem p0_57:Covers full 30 9 38 10:=
-  checked 59 22385418665462850 rfl (by decide) (by unfold Allows; decide)
+  checked 58 22792426277562174 rfl (by decide) (by unfold Allows; decide)
 private theorem p0_58:Covers full 30 7 38 10:=
   byIndex 8 p0_56 p0_57
 private theorem p0_59:Covers full 20 7 38 10:=
@@ -201,7 +201,7 @@ private theorem p0_69:Covers full 6 11 8 12:=
 private theorem p0_70:Covers full 9 11 10 11:=
   checked 11 54430347592321830 rfl (by decide) (by unfold Allows; decide)
 private theorem p0_71:Covers full 9 12 10 12:=
-  checked 35 25756642612603020 rfl (by decide) (by unfold Allows; decide)
+  checked 34 26587502051719246 rfl (by decide) (by unfold Allows; decide)
 private theorem p0_72:Covers full 9 11 10 12:=
   byIndex 11 p0_70 p0_71
 private theorem p0_73:Covers full 6 11 10 12:=
@@ -221,7 +221,7 @@ private theorem p0_79:Covers full 1 15 19 17:=
 private theorem p0_80:Covers full 1 11 19 17:=
   byIndex 14 p0_78 p0_79
 private theorem p0_81:Covers full 20 11 38 17:=
-  checked 59 64689738685293891 rfl (by decide) (by unfold Allows; decide)
+  checked 58 65865915752299234 rfl (by decide) (by unfold Allows; decide)
 private theorem p0_82:Covers full 1 11 38 17:=
   byTotal 19 p0_80 p0_81
 private theorem p0_83:Covers full 1 3 38 17:=
@@ -231,15 +231,15 @@ private theorem p0_84:Covers full 39 3 48 4:=
 private theorem p0_85:Covers full 39 5 41 5:=
   checked 11 19740848220695730 rfl (by decide) (by unfold Allows; decide)
 private theorem p0_86:Covers full 39 6 41 6:=
-  checked 35 17293421260584030 rfl (by decide) (by unfold Allows; decide)
+  checked 34 17851273559312547 rfl (by decide) (by unfold Allows; decide)
 private theorem p0_87:Covers full 39 5 41 6:=
   byIndex 5 p0_85 p0_86
 private theorem p0_88:Covers full 42 5 43 6:=
-  checked 26 25228661119845954 rfl (by decide) (by unfold Allows; decide)
+  checked 25 26375418443475316 rfl (by decide) (by unfold Allows; decide)
 private theorem p0_89:Covers full 39 5 43 6:=
   byTotal 41 p0_87 p0_88
 private theorem p0_90:Covers full 44 5 48 6:=
-  checked 35 20232297478152405 rfl (by decide) (by unfold Allows; decide)
+  checked 34 20884952235512160 rfl (by decide) (by unfold Allows; decide)
 private theorem p0_91:Covers full 39 5 48 6:=
   byTotal 43 p0_89 p0_90
 private theorem p0_92:Covers full 39 3 48 6:=
@@ -247,19 +247,19 @@ private theorem p0_92:Covers full 39 3 48 6:=
 private theorem p0_93:Covers full 49 3 57 4:=
   checked 11 23572756912899450 rfl (by decide) (by unfold Allows; decide)
 private theorem p0_94:Covers full 49 5 57 6:=
-  checked 55 14775909301554480 rfl (by decide) (by unfold Allows; decide)
+  checked 54 15065633013349665 rfl (by decide) (by unfold Allows; decide)
 private theorem p0_95:Covers full 49 3 57 6:=
   byIndex 4 p0_93 p0_94
 private theorem p0_96:Covers full 39 3 57 6:=
   byTotal 48 p0_92 p0_95
 private theorem p0_97:Covers full 39 7 57 10:=
-  checked 55 35955763096809336 rfl (by decide) (by unfold Allows; decide)
+  checked 54 36660778059491872 rfl (by decide) (by unfold Allows; decide)
 private theorem p0_98:Covers full 39 3 57 10:=
   byIndex 6 p0_96 p0_97
 private theorem p0_99:Covers full 58 3 75 6:=
   checked 51 21045308592515520 rfl (by decide) (by unfold Allows; decide)
 private theorem p0_100:Covers full 58 7 75 10:=
-  checked 112 22508153637602419 rfl (by decide) (by unfold Allows; decide)
+  checked 111 22716562467580220 rfl (by decide) (by unfold Allows; decide)
 private theorem p0_101:Covers full 58 3 75 10:=
   byIndex 6 p0_99 p0_100
 private theorem p0_102:Covers full 39 3 75 10:=
@@ -271,15 +271,15 @@ private theorem p0_104:Covers full 39 3 75 17:=
 private theorem p0_105:Covers full 1 3 75 17:=
   byTotal 38 p0_83 p0_104
 private theorem p0_106:Covers full 1 18 38 24:=
-  checked 107 84803904261413953 rfl (by decide) (by unfold Allows; decide)
+  checked 106 85627243137738361 rfl (by decide) (by unfold Allows; decide)
 private theorem p0_107:Covers full 1 25 38 31:=
-  checked 170 86388658849472134 rfl (by decide) (by unfold Allows; decide)
+  checked 169 86909072456999074 rfl (by decide) (by unfold Allows; decide)
 private theorem p0_108:Covers full 1 18 38 31:=
   byIndex 24 p0_106 p0_107
 private theorem p0_109:Covers full 39 18 75 24:=
-  checked 174 98073958893743654 rfl (by decide) (by unfold Allows; decide)
+  checked 173 98650864534295088 rfl (by decide) (by unfold Allows; decide)
 private theorem p0_110:Covers full 39 25 75 31:=
-  checked 208 132317655540715866 rfl (by decide) (by unfold Allows; decide)
+  checked 207 132966271499248787 rfl (by decide) (by unfold Allows; decide)
 private theorem p0_111:Covers full 39 18 75 31:=
   byIndex 24 p0_109 p0_110
 private theorem p0_112:Covers full 1 18 75 31:=
@@ -287,15 +287,15 @@ private theorem p0_112:Covers full 1 18 75 31:=
 private theorem p0_113:Covers full 1 3 75 31:=
   byIndex 17 p0_105 p0_112
 private theorem p0_114:Covers full 76 3 94 6:=
-  checked 107 12167665422207124 rfl (by decide) (by unfold Allows; decide)
+  checked 106 12285798096209135 rfl (by decide) (by unfold Allows; decide)
 private theorem p0_115:Covers full 76 7 94 10:=
-  checked 148 21168999877702273 rfl (by decide) (by unfold Allows; decide)
+  checked 147 21316006821297428 rfl (by decide) (by unfold Allows; decide)
 private theorem p0_116:Covers full 76 3 94 10:=
   byIndex 6 p0_114 p0_115
 private theorem p0_117:Covers full 95 3 113 6:=
   checked 146 10634262904743615 rfl (by decide) (by unfold Allows; decide)
 private theorem p0_118:Covers full 95 7 113 10:=
-  checked 175 21428030337412765 rfl (by decide) (by unfold Allows; decide)
+  checked 174 21553340456345003 rfl (by decide) (by unfold Allows; decide)
 private theorem p0_119:Covers full 95 3 113 10:=
   byIndex 6 p0_117 p0_118
 private theorem p0_120:Covers full 76 3 113 10:=
@@ -305,7 +305,7 @@ private theorem p0_121:Covers full 76 11 113 17:=
 private theorem p0_122:Covers full 76 3 113 17:=
   byIndex 10 p0_120 p0_121
 private theorem p0_123:Covers full 114 3 132 6:=
-  checked 174 10385742613141128 rfl (by decide) (by unfold Allows; decide)
+  checked 173 10446835216747840 rfl (by decide) (by unfold Allows; decide)
 private theorem p0_124:Covers full 114 7 132 10:=
   checked 195 22404882571891466 rfl (by decide) (by unfold Allows; decide)
 private theorem p0_125:Covers full 114 3 132 10:=
@@ -313,7 +313,7 @@ private theorem p0_125:Covers full 114 3 132 10:=
 private theorem p0_126:Covers full 133 3 150 6:=
   checked 194 10564343013649450 rfl (by decide) (by unfold Allows; decide)
 private theorem p0_127:Covers full 133 7 150 10:=
-  checked 211 23487627496479518 rfl (by decide) (by unfold Allows; decide)
+  checked 210 23601094295979419 rfl (by decide) (by unfold Allows; decide)
 private theorem p0_128:Covers full 133 3 150 10:=
   byIndex 6 p0_126 p0_127
 private theorem p0_129:Covers full 114 3 150 10:=
@@ -327,7 +327,7 @@ private theorem p0_132:Covers full 76 3 150 17:=
 private theorem p0_133:Covers full 76 18 113 24:=
   checked 209 121051363575328578 rfl (by decide) (by unfold Allows; decide)
 private theorem p0_134:Covers full 76 25 113 31:=
-  checked 231 176168981137951194 rfl (by decide) (by unfold Allows; decide)
+  checked 230 176945055944726310 rfl (by decide) (by unfold Allows; decide)
 private theorem p0_135:Covers full 76 18 113 31:=
   byIndex 24 p0_133 p0_134
 private theorem p0_136:Covers full 114 18 150 24:=
@@ -357,7 +357,7 @@ private theorem p0_147:Covers full 1 39 38 45:=
 private theorem p0_148:Covers full 1 32 38 45:=
   byIndex 38 p0_146 p0_147
 private theorem p0_149:Covers full 39 32 75 38:=
-  checked 230 176762775692371540 rfl (by decide) (by unfold Allows; decide)
+  checked 229 177544911868001503 rfl (by decide) (by unfold Allows; decide)
 private theorem p0_150:Covers full 39 39 75 45:=
   checked 245 254048672315973659 rfl (by decide) (by unfold Allows; decide)
 private theorem p0_151:Covers full 39 32 75 45:=
@@ -367,7 +367,7 @@ private theorem p0_152:Covers full 1 32 75 45:=
 private theorem p0_153:Covers full 1 46 38 52:=
   checked 244 248572803375672391 rfl (by decide) (by unfold Allows; decide)
 private theorem p0_154:Covers full 1 53 19 56:=
-  checked 256 285493465820259325 rfl (by decide) (by unfold Allows; decide)
+  checked 255 286626376398911148 rfl (by decide) (by unfold Allows; decide)
 private theorem p0_155:Covers full 1 57 19 59:=
   checked 261 328255692141424287 rfl (by decide) (by unfold Allows; decide)
 private theorem p0_156:Covers full 1 53 19 59:=
@@ -379,9 +379,9 @@ private theorem p0_158:Covers full 1 53 38 59:=
 private theorem p0_159:Covers full 1 46 38 59:=
   byIndex 52 p0_153 p0_158
 private theorem p0_160:Covers full 39 46 57 52:=
-  checked 257 249159252702419059 rfl (by decide) (by unfold Allows; decide)
+  checked 256 250144071883061032 rfl (by decide) (by unfold Allows; decide)
 private theorem p0_161:Covers full 58 46 75 52:=
-  checked 262 312666584633027706 rfl (by decide) (by unfold Allows; decide)
+  checked 261 313878470619977426 rfl (by decide) (by unfold Allows; decide)
 private theorem p0_162:Covers full 39 46 75 52:=
   byTotal 57 p0_160 p0_161
 private theorem p0_163:Covers full 39 53 75 59:=
@@ -437,13 +437,13 @@ private theorem p0_187:Covers full 1 3 150 59:=
 private theorem p0_188:Covers full 151 3 169 6:=
   checked 209 11034232558620587 rfl (by decide) (by unfold Allows; decide)
 private theorem p0_189:Covers full 151 7 169 10:=
-  checked 223 25007012522890480 rfl (by decide) (by unfold Allows; decide)
+  checked 222 25121199794684500 rfl (by decide) (by unfold Allows; decide)
 private theorem p0_190:Covers full 151 3 169 10:=
   byIndex 6 p0_188 p0_189
 private theorem p0_191:Covers full 170 3 188 6:=
-  checked 222 11544814148605648 rfl (by decide) (by unfold Allows; decide)
+  checked 221 11597772011672646 rfl (by decide) (by unfold Allows; decide)
 private theorem p0_192:Covers full 170 7 188 10:=
-  checked 233 26598517351322050 rfl (by decide) (by unfold Allows; decide)
+  checked 232 26714668082113849 rfl (by decide) (by unfold Allows; decide)
 private theorem p0_193:Covers full 170 3 188 10:=
   byIndex 6 p0_191 p0_192
 private theorem p0_194:Covers full 151 3 188 10:=
@@ -459,7 +459,7 @@ private theorem p0_198:Covers full 189 7 207 10:=
 private theorem p0_199:Covers full 189 3 207 10:=
   byIndex 6 p0_197 p0_198
 private theorem p0_200:Covers full 208 3 225 6:=
-  checked 241 12711782431820777 rfl (by decide) (by unfold Allows; decide)
+  checked 240 12765418644613269 rfl (by decide) (by unfold Allows; decide)
 private theorem p0_201:Covers full 208 7 225 10:=
   checked 248 29867201191987003 rfl (by decide) (by unfold Allows; decide)
 private theorem p0_202:Covers full 208 3 225 10:=
@@ -467,13 +467,13 @@ private theorem p0_202:Covers full 208 3 225 10:=
 private theorem p0_203:Covers full 189 3 225 10:=
   byTotal 207 p0_199 p0_202
 private theorem p0_204:Covers full 189 11 225 17:=
-  checked 249 84157874518494841 rfl (by decide) (by unfold Allows; decide)
+  checked 248 84501376047141759 rfl (by decide) (by unfold Allows; decide)
 private theorem p0_205:Covers full 189 3 225 17:=
   byIndex 10 p0_203 p0_204
 private theorem p0_206:Covers full 151 3 225 17:=
   byTotal 188 p0_196 p0_205
 private theorem p0_207:Covers full 151 18 169 21:=
-  checked 248 115213813445174002 rfl (by decide) (by unfold Allows; decide)
+  checked 247 115686001205195207 rfl (by decide) (by unfold Allows; decide)
 private theorem p0_208:Covers full 151 22 169 24:=
   checked 254 147293182418344868 rfl (by decide) (by unfold Allows; decide)
 private theorem p0_209:Covers full 151 18 169 24:=
@@ -481,15 +481,15 @@ private theorem p0_209:Covers full 151 18 169 24:=
 private theorem p0_210:Covers full 170 18 188 21:=
   checked 254 124914044983392046 rfl (by decide) (by unfold Allows; decide)
 private theorem p0_211:Covers full 170 22 188 24:=
-  checked 260 159741462061666627 rfl (by decide) (by unfold Allows; decide)
+  checked 259 160365452147845012 rfl (by decide) (by unfold Allows; decide)
 private theorem p0_212:Covers full 170 18 188 24:=
   byIndex 21 p0_210 p0_211
 private theorem p0_213:Covers full 151 18 188 24:=
   byTotal 169 p0_209 p0_212
 private theorem p0_214:Covers full 151 25 169 28:=
-  checked 259 187828729262372985 rfl (by decide) (by unfold Allows; decide)
+  checked 258 188565312514382291 rfl (by decide) (by unfold Allows; decide)
 private theorem p0_215:Covers full 151 29 169 31:=
-  checked 264 227530441433872944 rfl (by decide) (by unfold Allows; decide)
+  checked 263 228405558516310917 rfl (by decide) (by unfold Allows; decide)
 private theorem p0_216:Covers full 151 25 169 31:=
   byIndex 28 p0_214 p0_215
 private theorem p0_217:Covers full 170 25 188 28:=
@@ -525,7 +525,7 @@ private theorem p0_231:Covers full 151 18 225 31:=
 private theorem p0_232:Covers full 151 3 225 31:=
   byIndex 17 p0_206 p0_231
 private theorem p0_233:Covers full 226 3 244 6:=
-  checked 248 13390475960172003 rfl (by decide) (by unfold Allows; decide)
+  checked 247 13445354960008774 rfl (by decide) (by unfold Allows; decide)
 private theorem p0_234:Covers full 226 7 244 10:=
   checked 254 31607890549023831 rfl (by decide) (by unfold Allows; decide)
 private theorem p0_235:Covers full 226 3 244 10:=
@@ -533,7 +533,7 @@ private theorem p0_235:Covers full 226 3 244 10:=
 private theorem p0_236:Covers full 245 3 262 6:=
   checked 254 14033841191243238 rfl (by decide) (by unfold Allows; decide)
 private theorem p0_237:Covers full 245 7 262 10:=
-  checked 260 33141126822060544 rfl (by decide) (by unfold Allows; decide)
+  checked 259 33270584348709218 rfl (by decide) (by unfold Allows; decide)
 private theorem p0_238:Covers full 245 3 262 10:=
   byIndex 6 p0_236 p0_237
 private theorem p0_239:Covers full 226 3 262 10:=
@@ -553,7 +553,7 @@ private theorem p0_245:Covers full 263 7 281 10:=
 private theorem p0_246:Covers full 263 3 281 10:=
   byIndex 6 p0_244 p0_245
 private theorem p0_247:Covers full 282 3 299 6:=
-  checked 264 15400705207780693 rfl (by decide) (by unfold Allows; decide)
+  checked 263 15459938689349080 rfl (by decide) (by unfold Allows; decide)
 private theorem p0_248:Covers full 282 7 299 10:=
   empty_tile (by decide)
 private theorem p0_249:Covers full 282 3 299 10:=
@@ -621,13 +621,13 @@ private theorem p1_5:Covers divided 1 3 17 6:=
 private theorem p1_6:Covers divided 1 7 5 8:=
   checked 11 18438105125635740 rfl (by decide) (by unfold Allows; decide)
 private theorem p1_7:Covers divided 1 9 5 9:=
-  checked 40 9687683482073883 rfl (by decide) (by unfold Allows; decide)
+  checked 39 9956785801020380 rfl (by decide) (by unfold Allows; decide)
 private theorem p1_8:Covers divided 1 7 5 9:=
   byIndex 8 p1_6 p1_7
 private theorem p1_9:Covers divided 6 7 9 8:=
   checked 11 18998249395655940 rfl (by decide) (by unfold Allows; decide)
 private theorem p1_10:Covers divided 6 9 9 9:=
-  checked 69 5430974073283843 rfl (by decide) (by unfold Allows; decide)
+  checked 68 5514527520565133 rfl (by decide) (by unfold Allows; decide)
 private theorem p1_11:Covers divided 6 7 9 9:=
   byIndex 8 p1_9 p1_10
 private theorem p1_12:Covers divided 1 7 9 9:=
@@ -647,73 +647,73 @@ private theorem p1_18:Covers divided 18 3 25 6:=
 private theorem p1_19:Covers divided 26 3 33 4:=
   checked 11 13602699587300250 rfl (by decide) (by unfold Allows; decide)
 private theorem p1_20:Covers divided 26 5 33 6:=
-  checked 69 6756220888903287 rfl (by decide) (by unfold Allows; decide)
+  checked 68 6860162748732568 rfl (by decide) (by unfold Allows; decide)
 private theorem p1_21:Covers divided 26 3 33 6:=
   byIndex 4 p1_19 p1_20
 private theorem p1_22:Covers divided 18 3 33 6:=
   byTotal 25 p1_18 p1_21
 private theorem p1_23:Covers divided 18 7 33 9:=
-  checked 79 13386721635333473 rfl (by decide) (by unfold Allows; decide)
+  checked 78 13565211257137920 rfl (by decide) (by unfold Allows; decide)
 private theorem p1_24:Covers divided 18 3 33 9:=
   byIndex 6 p1_22 p1_23
 private theorem p1_25:Covers divided 1 3 33 9:=
   byTotal 17 p1_15 p1_24
 private theorem p1_26:Covers divided 1 10 33 15:=
-  checked 69 44024118390384425 rfl (by decide) (by unfold Allows; decide)
+  checked 68 44701412519467262 rfl (by decide) (by unfold Allows; decide)
 private theorem p1_27:Covers divided 1 3 33 15:=
   byIndex 9 p1_25 p1_26
 private theorem p1_28:Covers divided 34 3 49 6:=
-  checked 58 12015788763813835 rfl (by decide) (by unfold Allows; decide)
+  checked 57 12238303370551128 rfl (by decide) (by unfold Allows; decide)
 private theorem p1_29:Covers divided 34 7 49 9:=
-  checked 138 11118219582186723 rfl (by decide) (by unfold Allows; decide)
+  checked 137 11201191370113490 rfl (by decide) (by unfold Allows; decide)
 private theorem p1_30:Covers divided 34 3 49 9:=
   byIndex 6 p1_28 p1_29
 private theorem p1_31:Covers divided 50 3 65 9:=
-  checked 126 16134377584594076 rfl (by decide) (by unfold Allows; decide)
+  checked 125 16266626581189109 rfl (by decide) (by unfold Allows; decide)
 private theorem p1_32:Covers divided 34 3 65 9:=
   byTotal 49 p1_30 p1_31
 private theorem p1_33:Covers divided 34 10 65 15:=
-  checked 173 32893171012240044 rfl (by decide) (by unfold Allows; decide)
+  checked 172 33087805160241465 rfl (by decide) (by unfold Allows; decide)
 private theorem p1_34:Covers divided 34 3 65 15:=
   byIndex 9 p1_32 p1_33
 private theorem p1_35:Covers divided 1 3 65 15:=
   byTotal 33 p1_27 p1_34
 private theorem p1_36:Covers divided 1 16 33 27:=
-  checked 167 60561154425961110 rfl (by decide) (by unfold Allows; decide)
+  checked 166 60932695250660258 rfl (by decide) (by unfold Allows; decide)
 private theorem p1_37:Covers divided 34 16 65 27:=
-  checked 215 87901691541810338 rfl (by decide) (by unfold Allows; decide)
+  checked 214 88318287236321287 rfl (by decide) (by unfold Allows; decide)
 private theorem p1_38:Covers divided 1 16 65 27:=
   byTotal 33 p1_36 p1_37
 private theorem p1_39:Covers divided 1 3 65 27:=
   byIndex 15 p1_35 p1_38
 private theorem p1_40:Covers divided 66 3 98 9:=
-  checked 167 18182250557815031 rfl (by decide) (by unfold Allows; decide)
+  checked 166 18293798107249479 rfl (by decide) (by unfold Allows; decide)
 private theorem p1_41:Covers divided 66 10 98 15:=
-  checked 217 39074913818778506 rfl (by decide) (by unfold Allows; decide)
+  checked 216 39258364118397185 rfl (by decide) (by unfold Allows; decide)
 private theorem p1_42:Covers divided 66 3 98 15:=
   byIndex 9 p1_40 p1_41
 private theorem p1_43:Covers divided 99 3 114 9:=
-  checked 215 16346499484865702 rfl (by decide) (by unfold Allows; decide)
+  checked 214 16423971046405350 rfl (by decide) (by unfold Allows; decide)
 private theorem p1_44:Covers divided 115 3 130 9:=
   checked 229 17473569425227400 rfl (by decide) (by unfold Allows; decide)
 private theorem p1_45:Covers divided 99 3 130 9:=
   byTotal 114 p1_43 p1_44
 private theorem p1_46:Covers divided 99 10 130 15:=
-  checked 243 46034495064725150 rfl (by decide) (by unfold Allows; decide)
+  checked 242 46227108014786761 rfl (by decide) (by unfold Allows; decide)
 private theorem p1_47:Covers divided 99 3 130 15:=
   byIndex 9 p1_45 p1_46
 private theorem p1_48:Covers divided 66 3 130 15:=
   byTotal 98 p1_42 p1_47
 private theorem p1_49:Covers divided 66 16 98 21:=
-  checked 241 69520431405806520 rfl (by decide) (by unfold Allows; decide)
+  checked 240 69813766559417517 rfl (by decide) (by unfold Allows; decide)
 private theorem p1_50:Covers divided 66 22 98 27:=
-  checked 257 108701813692525213 rfl (by decide) (by unfold Allows; decide)
+  checked 256 109131465130045075 rfl (by decide) (by unfold Allows; decide)
 private theorem p1_51:Covers divided 66 16 98 27:=
   byIndex 21 p1_49 p1_50
 private theorem p1_52:Covers divided 99 16 130 21:=
-  checked 258 85532446380494907 rfl (by decide) (by unfold Allows; decide)
+  checked 257 85869188295378745 rfl (by decide) (by unfold Allows; decide)
 private theorem p1_53:Covers divided 99 22 114 27:=
-  checked 269 120157238039114620 rfl (by decide) (by unfold Allows; decide)
+  checked 268 120610661578884864 rfl (by decide) (by unfold Allows; decide)
 private theorem p1_54:Covers divided 115 22 130 24:=
   checked 273 105888006901009745 rfl (by decide) (by unfold Allows; decide)
 private theorem p1_55:Covers divided 115 25 130 27:=
@@ -731,19 +731,19 @@ private theorem p1_60:Covers divided 66 3 130 27:=
 private theorem p1_61:Covers divided 1 3 130 27:=
   byTotal 65 p1_39 p1_60
 private theorem p1_62:Covers divided 1 28 33 39:=
-  checked 238 112624605959290490 rfl (by decide) (by unfold Allows; decide)
+  checked 237 113105907694159253 rfl (by decide) (by unfold Allows; decide)
 private theorem p1_63:Covers divided 34 28 65 39:=
-  checked 256 157954930457523157 rfl (by decide) (by unfold Allows; decide)
+  checked 255 158581735737116503 rfl (by decide) (by unfold Allows; decide)
 private theorem p1_64:Covers divided 1 28 65 39:=
   byTotal 33 p1_62 p1_63
 private theorem p1_65:Covers divided 1 40 33 45:=
   checked 266 153957037977407484 rfl (by decide) (by unfold Allows; decide)
 private theorem p1_66:Covers divided 1 46 33 51:=
-  checked 275 216015627611204610 rfl (by decide) (by unfold Allows; decide)
+  checked 274 216812733248146324 rfl (by decide) (by unfold Allows; decide)
 private theorem p1_67:Covers divided 1 40 33 51:=
   byIndex 45 p1_65 p1_66
 private theorem p1_68:Covers divided 34 40 65 45:=
-  checked 276 197527681740155032 rfl (by decide) (by unfold Allows; decide)
+  checked 275 198253886452435014 rfl (by decide) (by unfold Allows; decide)
 private theorem p1_69:Covers divided 34 46 65 51:=
   empty_tile (by decide)
 private theorem p1_70:Covers divided 34 40 65 51:=
@@ -753,11 +753,11 @@ private theorem p1_71:Covers divided 1 40 65 51:=
 private theorem p1_72:Covers divided 1 28 65 51:=
   byIndex 39 p1_64 p1_71
 private theorem p1_73:Covers divided 66 28 98 33:=
-  checked 268 157102278496251482 rfl (by decide) (by unfold Allows; decide)
+  checked 267 157697362884494859 rfl (by decide) (by unfold Allows; decide)
 private theorem p1_74:Covers divided 66 34 82 39:=
   checked 276 181718520728984209 rfl (by decide) (by unfold Allows; decide)
 private theorem p1_75:Covers divided 83 34 98 36:=
-  checked 280 179697082063698406 rfl (by decide) (by unfold Allows; decide)
+  checked 279 180348158447987168 rfl (by decide) (by unfold Allows; decide)
 private theorem p1_76:Covers divided 83 37 98 39:=
   empty_tile (by decide)
 private theorem p1_77:Covers divided 83 34 98 39:=
@@ -767,7 +767,7 @@ private theorem p1_78:Covers divided 66 34 98 39:=
 private theorem p1_79:Covers divided 66 28 98 39:=
   byIndex 33 p1_73 p1_78
 private theorem p1_80:Covers divided 99 28 114 30:=
-  checked 277 144594825918330171 rfl (by decide) (by unfold Allows; decide)
+  checked 276 145124477295320392 rfl (by decide) (by unfold Allows; decide)
 private theorem p1_81:Covers divided 99 31 114 33:=
   checked 280 173763735102914225 rfl (by decide) (by unfold Allows; decide)
 private theorem p1_82:Covers divided 99 28 114 33:=
@@ -795,9 +795,9 @@ private theorem p1_92:Covers divided 1 28 130 51:=
 private theorem p1_93:Covers divided 1 3 130 51:=
   byIndex 27 p1_61 p1_92
 private theorem p1_94:Covers divided 131 3 147 6:=
-  checked 241 8308760199497449 rfl (by decide) (by unfold Allows; decide)
+  checked 240 8343818259410940 rfl (by decide) (by unfold Allows; decide)
 private theorem p1_95:Covers divided 131 7 147 9:=
-  checked 252 17922966021558725 rfl (by decide) (by unfold Allows; decide)
+  checked 251 17995236045839204 rfl (by decide) (by unfold Allows; decide)
 private theorem p1_96:Covers divided 131 3 147 9:=
   byIndex 6 p1_94 p1_95
 private theorem p1_97:Covers divided 148 3 163 6:=
@@ -809,11 +809,11 @@ private theorem p1_99:Covers divided 148 3 163 9:=
 private theorem p1_100:Covers divided 131 3 163 9:=
   byTotal 147 p1_96 p1_99
 private theorem p1_101:Covers divided 131 10 163 15:=
-  checked 259 53978403518249331 rfl (by decide) (by unfold Allows; decide)
+  checked 258 54190083532046387 rfl (by decide) (by unfold Allows; decide)
 private theorem p1_102:Covers divided 131 3 163 15:=
   byIndex 9 p1_100 p1_101
 private theorem p1_103:Covers divided 164 3 179 6:=
-  checked 258 9440786408488944 rfl (by decide) (by unfold Allows; decide)
+  checked 257 9477954858916066 rfl (by decide) (by unfold Allows; decide)
 private theorem p1_104:Covers divided 164 7 179 9:=
   checked 265 20725023427434542 rfl (by decide) (by unfold Allows; decide)
 private theorem p1_105:Covers divided 164 3 179 9:=
@@ -829,7 +829,7 @@ private theorem p1_109:Covers divided 164 3 195 9:=
 private theorem p1_110:Covers divided 164 10 179 15:=
   checked 270 56784999737189313 rfl (by decide) (by unfold Allows; decide)
 private theorem p1_111:Covers divided 180 10 195 15:=
-  checked 275 60679112349217883 rfl (by decide) (by unfold Allows; decide)
+  checked 274 60903020512868134 rfl (by decide) (by unfold Allows; decide)
 private theorem p1_112:Covers divided 164 10 195 15:=
   byTotal 179 p1_110 p1_111
 private theorem p1_113:Covers divided 164 3 195 15:=
@@ -841,7 +841,7 @@ private theorem p1_115:Covers divided 131 16 147 21:=
 private theorem p1_116:Covers divided 148 16 163 18:=
   checked 274 73637749864917502 rfl (by decide) (by unfold Allows; decide)
 private theorem p1_117:Covers divided 148 19 163 21:=
-  checked 278 99055321647215759 rfl (by decide) (by unfold Allows; decide)
+  checked 277 99416837419650853 rfl (by decide) (by unfold Allows; decide)
 private theorem p1_118:Covers divided 148 16 163 21:=
   byIndex 18 p1_116 p1_117
 private theorem p1_119:Covers divided 131 16 163 21:=
@@ -849,11 +849,11 @@ private theorem p1_119:Covers divided 131 16 163 21:=
 private theorem p1_120:Covers divided 131 22 147 24:=
   checked 277 117674973832217428 rfl (by decide) (by unfold Allows; decide)
 private theorem p1_121:Covers divided 131 25 147 27:=
-  checked 281 147255134494396048 rfl (by decide) (by unfold Allows; decide)
+  checked 280 147786741478130329 rfl (by decide) (by unfold Allows; decide)
 private theorem p1_122:Covers divided 131 22 147 27:=
   byIndex 24 p1_120 p1_121
 private theorem p1_123:Covers divided 148 22 163 24:=
-  checked 281 128349751074597522 rfl (by decide) (by unfold Allows; decide)
+  checked 280 128813107576671881 rfl (by decide) (by unfold Allows; decide)
 private theorem p1_124:Covers divided 148 25 163 27:=
   empty_tile (by decide)
 private theorem p1_125:Covers divided 148 22 163 27:=
@@ -863,7 +863,7 @@ private theorem p1_126:Covers divided 131 22 163 27:=
 private theorem p1_127:Covers divided 131 16 163 27:=
   byIndex 21 p1_119 p1_126
 private theorem p1_128:Covers divided 164 16 179 18:=
-  checked 278 79599627914292710 rfl (by decide) (by unfold Allows; decide)
+  checked 277 79890137505220785 rfl (by decide) (by unfold Allows; decide)
 private theorem p1_129:Covers divided 164 19 179 21:=
   checked 281 107455643989951289 rfl (by decide) (by unfold Allows; decide)
 private theorem p1_130:Covers divided 164 16 179 21:=
@@ -883,13 +883,13 @@ private theorem p1_136:Covers divided 131 3 195 27:=
 private theorem p1_137:Covers divided 196 3 211 6:=
   checked 269 10666602033266800 rfl (by decide) (by unfold Allows; decide)
 private theorem p1_138:Covers divided 196 7 211 9:=
-  checked 275 23518726972821975 rfl (by decide) (by unfold Allows; decide)
+  checked 274 23605511943201392 rfl (by decide) (by unfold Allows; decide)
 private theorem p1_139:Covers divided 196 3 211 9:=
   byIndex 6 p1_137 p1_138
 private theorem p1_140:Covers divided 212 3 227 6:=
-  checked 274 11263003484100047 rfl (by decide) (by unfold Allows; decide)
+  checked 273 11304718311818936 rfl (by decide) (by unfold Allows; decide)
 private theorem p1_141:Covers divided 212 7 227 9:=
-  checked 279 24929936724338554 rfl (by decide) (by unfold Allows; decide)
+  checked 278 25020591039699785 rfl (by decide) (by unfold Allows; decide)
 private theorem p1_142:Covers divided 212 3 227 9:=
   byIndex 6 p1_140 p1_141
 private theorem p1_143:Covers divided 196 3 227 9:=
@@ -907,7 +907,7 @@ private theorem p1_148:Covers divided 196 10 227 15:=
 private theorem p1_149:Covers divided 196 3 227 15:=
   byIndex 9 p1_143 p1_148
 private theorem p1_150:Covers divided 228 3 243 6:=
-  checked 278 11880842718302752 rfl (by decide) (by unfold Allows; decide)
+  checked 277 11924203458150572 rfl (by decide) (by unfold Allows; decide)
 private theorem p1_151:Covers divided 228 7 243 9:=
   empty_tile (by decide)
 private theorem p1_152:Covers divided 228 3 243 9:=
@@ -947,9 +947,9 @@ private def state01:=pref 24 6 58 33 12 156336393709527404
 private theorem l2_1:LowCovers state01 1 2 58 33:=
   checkedLow 5107169050310373 rfl (by unfold Allows; decide)
 private theorem p2_1:Covers state01 1 3 58 10:=
-  checked 135 13574112464361013 rfl (by decide) (by unfold Allows; decide)
+  checked 133 13796525764556354 rfl (by decide) (by unfold Allows; decide)
 private theorem p2_2:Covers state01 1 11 58 18:=
-  checked 277 22948168375722564 rfl (by decide) (by unfold Allows; decide)
+  checked 276 23045613537794379 rfl (by decide) (by unfold Allows; decide)
 private theorem p2_3:Covers state01 1 3 58 18:=
   byIndex 10 p2_1 p2_2
 private theorem p2_4:Covers state01 1 19 58 33:=
@@ -965,13 +965,13 @@ private def state02:=pref 25 6 52 32 11 152423109568630970
 private theorem l3_1:LowCovers state02 1 2 52 32:=
   checkedLow 4163734030474820 rfl (by unfold Allows; decide)
 private theorem p3_1:Covers state02 1 3 52 10:=
-  checked 155 10463878270470953 rfl (by decide) (by unfold Allows; decide)
+  checked 153 10614160264183399 rfl (by decide) (by unfold Allows; decide)
 private theorem p3_2:Covers state02 1 11 52 17:=
-  checked 282 15149872576209063 rfl (by decide) (by unfold Allows; decide)
+  checked 281 15213289163835494 rfl (by decide) (by unfold Allows; decide)
 private theorem p3_3:Covers state02 1 3 52 17:=
   byIndex 10 p3_1 p3_2
 private theorem p3_4:Covers state02 1 18 52 32:=
-  checked 302 54694836630280391 rfl (by decide) (by unfold Allows; decide)
+  checked 301 54916393945286050 rfl (by decide) (by unfold Allows; decide)
 private theorem p3_5:Covers state02 1 3 52 32:=
   byIndex 17 p3_3 p3_4
 
@@ -983,13 +983,13 @@ private def state03:=pref 26 6 46 30 11 148509822505579443
 private theorem l4_1:LowCovers state03 1 2 46 30:=
   checkedLow 3141525713076999 rfl (by unfold Allows; decide)
 private theorem p4_1:Covers state03 1 3 46 9:=
-  checked 175 7544203588095314 rfl (by decide) (by unfold Allows; decide)
+  checked 173 7640993682113706 rfl (by decide) (by unfold Allows; decide)
 private theorem p4_2:Covers state03 1 10 46 16:=
-  checked 284 12730000478922218 rfl (by decide) (by unfold Allows; decide)
+  checked 283 12783259012347440 rfl (by decide) (by unfold Allows; decide)
 private theorem p4_3:Covers state03 1 3 46 16:=
   byIndex 9 p4_1 p4_2
 private theorem p4_4:Covers state03 1 17 46 30:=
-  checked 304 45845355315905761 rfl (by decide) (by unfold Allows; decide)
+  checked 303 46032042969535150 rfl (by decide) (by unfold Allows; decide)
 private theorem p4_5:Covers state03 1 3 46 30:=
   byIndex 16 p4_3 p4_4
 
@@ -1001,13 +1001,13 @@ private def state04:=pref 27 6 40 28 10 144596532281924968
 private theorem l5_1:LowCovers state04 1 2 40 28:=
   checkedLow 2288397482421932 rfl (by unfold Allows; decide)
 private theorem p5_1:Covers state04 1 3 40 9:=
-  checked 195 5811171154573943 rfl (by decide) (by unfold Allows; decide)
+  checked 193 5878782761737606 rfl (by decide) (by unfold Allows; decide)
 private theorem p5_2:Covers state04 1 10 40 15:=
-  checked 290 10318871895517386 rfl (by decide) (by unfold Allows; decide)
+  checked 289 10361591379761308 rfl (by decide) (by unfold Allows; decide)
 private theorem p5_3:Covers state04 1 3 40 15:=
   byIndex 9 p5_1 p5_2
 private theorem p5_4:Covers state04 1 16 40 28:=
-  checked 306 32612521647350009 rfl (by decide) (by unfold Allows; decide)
+  checked 305 32745749817651525 rfl (by decide) (by unfold Allows; decide)
 private theorem p5_5:Covers state04 1 3 40 28:=
   byIndex 15 p5_3 p5_4
 
@@ -1019,9 +1019,9 @@ private def state05:=pref 28 6 32 26 9 140683238649868793
 private theorem l6_1:LowCovers state05 1 2 32 26:=
   checkedLow 1442309005709293 rfl (by unfold Allows; decide)
 private theorem p6_1:Covers state05 1 3 32 14:=
-  checked 216 8221750316892587 rfl (by decide) (by unfold Allows; decide)
+  checked 214 8310098117277404 rfl (by decide) (by unfold Allows; decide)
 private theorem p6_2:Covers state05 1 15 32 26:=
-  checked 309 20827358880835766 rfl (by decide) (by unfold Allows; decide)
+  checked 308 20913079495347113 rfl (by decide) (by unfold Allows; decide)
 private theorem p6_3:Covers state05 1 3 32 26:=
   byIndex 14 p6_1 p6_2
 
@@ -1033,7 +1033,7 @@ private def state06:=pref 29 6 22 22 8 136769941352261270
 private theorem l7_1:LowCovers state06 1 2 22 22:=
   checkedLow 604662941464780 rfl (by unfold Allows; decide)
 private theorem p7_1:Covers state06 1 3 22 22:=
-  checked 236 15934660426052107 rfl (by decide) (by unfold Allows; decide)
+  checked 234 16100535911117564 rfl (by decide) (by unfold Allows; decide)
 
 theorem state06_cert:Certified (prefixPlan 29 6 793 136769941352261270) ∧ LowCertified (prefixPlan 29 6 793 136769941352261270):=
   ⟨p7_1,l7_1⟩
@@ -1047,37 +1047,37 @@ private theorem l8_2:LowCovers state07 1 21 92 38:=
 private theorem l8_3:LowCovers state07 1 2 92 38:=
   lowIndex 20 l8_1 l8_2
 private theorem p8_1:Covers state07 1 3 23 7:=
-  checked 34 10989243842254934 rfl (by decide) (by unfold Allows; decide)
+  checked 32 11758377043292570 rfl (by decide) (by unfold Allows; decide)
 private theorem p8_2:Covers state07 1 8 23 11:=
-  checked 217 3453156158223009 rfl (by decide) (by unfold Allows; decide)
+  checked 216 3471187487600886 rfl (by decide) (by unfold Allows; decide)
 private theorem p8_3:Covers state07 1 3 23 11:=
   byIndex 7 p8_1 p8_2
 private theorem p8_4:Covers state07 24 3 46 11:=
-  checked 211 7014911033946257 rfl (by decide) (by unfold Allows; decide)
+  checked 210 7052563514164177 rfl (by decide) (by unfold Allows; decide)
 private theorem p8_5:Covers state07 1 3 46 11:=
   byTotal 23 p8_3 p8_4
 private theorem p8_6:Covers state07 1 12 46 20:=
-  checked 255 21875871599228621 rfl (by decide) (by unfold Allows; decide)
+  checked 254 21975034801370060 rfl (by decide) (by unfold Allows; decide)
 private theorem p8_7:Covers state07 1 3 46 20:=
   byIndex 11 p8_5 p8_6
 private theorem p8_8:Covers state07 47 3 92 11:=
-  checked 256 11162697862300753 rfl (by decide) (by unfold Allows; decide)
+  checked 255 11213309377159199 rfl (by decide) (by unfold Allows; decide)
 private theorem p8_9:Covers state07 47 12 92 20:=
-  checked 289 36873977645722001 rfl (by decide) (by unfold Allows; decide)
+  checked 288 37024458978775304 rfl (by decide) (by unfold Allows; decide)
 private theorem p8_10:Covers state07 47 3 92 20:=
   byIndex 11 p8_8 p8_9
 private theorem p8_11:Covers state07 1 3 92 20:=
   byTotal 46 p8_7 p8_10
 private theorem p8_12:Covers state07 1 21 46 38:=
-  checked 288 78168395993268250 rfl (by decide) (by unfold Allows; decide)
+  checked 287 78485569582850005 rfl (by decide) (by unfold Allows; decide)
 private theorem p8_13:Covers state07 47 21 92 29:=
-  checked 302 78257566081689679 rfl (by decide) (by unfold Allows; decide)
+  checked 301 78564903592852998 rfl (by decide) (by unfold Allows; decide)
 private theorem p8_14:Covers state07 47 30 69 38:=
-  checked 309 104009802956814688 rfl (by decide) (by unfold Allows; decide)
+  checked 308 104408871709646770 rfl (by decide) (by unfold Allows; decide)
 private theorem p8_15:Covers state07 70 30 92 34:=
-  checked 312 110510886960480361 rfl (by decide) (by unfold Allows; decide)
+  checked 311 110932654577337680 rfl (by decide) (by unfold Allows; decide)
 private theorem p8_16:Covers state07 70 35 92 38:=
-  checked 314 133468167100774399 rfl (by decide) (by unfold Allows; decide)
+  checked 313 133974610980863798 rfl (by decide) (by unfold Allows; decide)
 private theorem p8_17:Covers state07 70 30 92 38:=
   byIndex 34 p8_15 p8_16
 private theorem p8_18:Covers state07 47 30 92 38:=
@@ -1101,23 +1101,23 @@ private theorem l9_2:LowCovers state08 1 20 88 37:=
 private theorem l9_3:LowCovers state08 1 2 88 37:=
   lowIndex 19 l9_1 l9_2
 private theorem p9_1:Covers state08 1 3 22 7:=
-  checked 54 6328033307824074 rfl (by decide) (by unfold Allows; decide)
+  checked 52 6592777264665455 rfl (by decide) (by unfold Allows; decide)
 private theorem p9_2:Covers state08 1 8 22 11:=
-  checked 224 3183626939316643 rfl (by decide) (by unfold Allows; decide)
+  checked 223 3199817991939456 rfl (by decide) (by unfold Allows; decide)
 private theorem p9_3:Covers state08 1 3 22 11:=
   byIndex 7 p9_1 p9_2
 private theorem p9_4:Covers state08 23 3 44 11:=
-  checked 216 6532056286894476 rfl (by decide) (by unfold Allows; decide)
+  checked 215 6566419818364429 rfl (by decide) (by unfold Allows; decide)
 private theorem p9_5:Covers state08 1 3 44 11:=
   byTotal 22 p9_3 p9_4
 private theorem p9_6:Covers state08 1 12 44 20:=
-  checked 260 20451633862407728 rfl (by decide) (by unfold Allows; decide)
+  checked 259 20543060914464880 rfl (by decide) (by unfold Allows; decide)
 private theorem p9_7:Covers state08 1 3 44 20:=
   byIndex 11 p9_5 p9_6
 private theorem p9_8:Covers state08 45 3 88 11:=
-  checked 259 10530619859832235 rfl (by decide) (by unfold Allows; decide)
+  checked 258 10577915963068330 rfl (by decide) (by unfold Allows; decide)
 private theorem p9_9:Covers state08 45 12 88 20:=
-  checked 291 34970720960631201 rfl (by decide) (by unfold Allows; decide)
+  checked 290 35112815049489902 rfl (by decide) (by unfold Allows; decide)
 private theorem p9_10:Covers state08 45 3 88 20:=
   byIndex 11 p9_8 p9_9
 private theorem p9_11:Covers state08 1 3 88 20:=
@@ -1125,11 +1125,11 @@ private theorem p9_11:Covers state08 1 3 88 20:=
 private theorem p9_12:Covers state08 1 21 44 37:=
   checked 291 72427756611440266 rfl (by decide) (by unfold Allows; decide)
 private theorem p9_13:Covers state08 45 21 88 29:=
-  checked 304 74232293370745287 rfl (by decide) (by unfold Allows; decide)
+  checked 303 74522791580549144 rfl (by decide) (by unfold Allows; decide)
 private theorem p9_14:Covers state08 45 30 66 37:=
   checked 310 97193882043079216 rfl (by decide) (by unfold Allows; decide)
 private theorem p9_15:Covers state08 67 30 88 33:=
-  checked 313 103101191058864058 rfl (by decide) (by unfold Allows; decide)
+  checked 312 103494769536492288 rfl (by decide) (by unfold Allows; decide)
 private theorem p9_16:Covers state08 67 34 88 37:=
   checked 314 125237004125273716 rfl (by decide) (by unfold Allows; decide)
 private theorem p9_17:Covers state08 67 30 88 37:=
@@ -1155,9 +1155,9 @@ private theorem l10_2:LowCovers state09 1 20 83 36:=
 private theorem l10_3:LowCovers state09 1 2 83 36:=
   lowIndex 19 l10_1 l10_2
 private theorem p10_1:Covers state09 1 3 21 11:=
-  checked 74 10229495066675942 rfl (by decide) (by unfold Allows; decide)
+  checked 73 10380906314430446 rfl (by decide) (by unfold Allows; decide)
 private theorem p10_2:Covers state09 22 3 42 11:=
-  checked 221 6072549922112404 rfl (by decide) (by unfold Allows; decide)
+  checked 220 6103883665524477 rfl (by decide) (by unfold Allows; decide)
 private theorem p10_3:Covers state09 1 3 42 11:=
   byTotal 21 p10_1 p10_2
 private theorem p10_4:Covers state09 1 12 42 19:=
@@ -1165,9 +1165,9 @@ private theorem p10_4:Covers state09 1 12 42 19:=
 private theorem p10_5:Covers state09 1 3 42 19:=
   byIndex 11 p10_3 p10_4
 private theorem p10_6:Covers state09 43 3 83 11:=
-  checked 262 9797496206450349 rfl (by decide) (by unfold Allows; decide)
+  checked 261 9841095071121579 rfl (by decide) (by unfold Allows; decide)
 private theorem p10_7:Covers state09 43 12 83 19:=
-  checked 293 31574704963017526 rfl (by decide) (by unfold Allows; decide)
+  checked 292 31702537661822302 rfl (by decide) (by unfold Allows; decide)
 private theorem p10_8:Covers state09 43 3 83 19:=
   byIndex 11 p10_6 p10_7
 private theorem p10_9:Covers state09 1 3 83 19:=
@@ -1197,17 +1197,17 @@ private theorem l11_2:LowCovers state10 1 19 79 35:=
 private theorem l11_3:LowCovers state10 1 2 79 35:=
   lowIndex 18 l11_1 l11_2
 private theorem p11_1:Covers state10 1 3 20 11:=
-  checked 95 7442198608886794 rfl (by decide) (by unfold Allows; decide)
+  checked 93 7615584798297094 rfl (by decide) (by unfold Allows; decide)
 private theorem p11_2:Covers state10 21 3 40 11:=
-  checked 227 5606537698146800 rfl (by decide) (by unfold Allows; decide)
+  checked 226 5634821420613287 rfl (by decide) (by unfold Allows; decide)
 private theorem p11_3:Covers state10 1 3 40 11:=
   byTotal 20 p11_1 p11_2
 private theorem p11_4:Covers state10 1 12 40 19:=
-  checked 271 17074493179312087 rfl (by decide) (by unfold Allows; decide)
+  checked 270 17148550206511966 rfl (by decide) (by unfold Allows; decide)
 private theorem p11_5:Covers state10 1 3 40 19:=
   byIndex 11 p11_3 p11_4
 private theorem p11_6:Covers state10 41 3 79 11:=
-  checked 265 9198563149628055 rfl (by decide) (by unfold Allows; decide)
+  checked 264 9239130416339548 rfl (by decide) (by unfold Allows; decide)
 private theorem p11_7:Covers state10 41 12 79 19:=
   checked 295 29796553448404784 rfl (by decide) (by unfold Allows; decide)
 private theorem p11_8:Covers state10 41 3 79 19:=
@@ -1235,25 +1235,25 @@ private def state11:=pref 18 7 74 33 12 133188030143358631
 private theorem l12_1:LowCovers state11 1 2 74 33:=
   checkedLow 7050652357144629 rfl (by unfold Allows; decide)
 private theorem p12_1:Covers state11 1 3 37 10:=
-  checked 115 10323197015182676 rfl (by decide) (by unfold Allows; decide)
+  checked 113 10522139681131777 rfl (by decide) (by unfold Allows; decide)
 private theorem p12_2:Covers state11 1 11 37 18:=
-  checked 271 15227646483580991 rfl (by decide) (by unfold Allows; decide)
+  checked 270 15293932796334358 rfl (by decide) (by unfold Allows; decide)
 private theorem p12_3:Covers state11 1 3 37 18:=
   byIndex 10 p12_1 p12_2
 private theorem p12_4:Covers state11 38 3 74 10:=
-  checked 267 7988779604210411 rfl (by decide) (by unfold Allows; decide)
+  checked 266 8023824203252509 rfl (by decide) (by unfold Allows; decide)
 private theorem p12_5:Covers state11 38 11 74 18:=
-  checked 296 26790664471861423 rfl (by decide) (by unfold Allows; decide)
+  checked 295 26898601929270004 rfl (by decide) (by unfold Allows; decide)
 private theorem p12_6:Covers state11 38 3 74 18:=
   byIndex 10 p12_4 p12_5
 private theorem p12_7:Covers state11 1 3 74 18:=
   byTotal 37 p12_3 p12_6
 private theorem p12_8:Covers state11 1 19 37 33:=
-  checked 297 48468593682571014 rfl (by decide) (by unfold Allows; decide)
+  checked 296 48664934923261732 rfl (by decide) (by unfold Allows; decide)
 private theorem p12_9:Covers state11 38 19 74 26:=
-  checked 307 48712341607907717 rfl (by decide) (by unfold Allows; decide)
+  checked 306 48902925692148227 rfl (by decide) (by unfold Allows; decide)
 private theorem p12_10:Covers state11 38 27 74 33:=
-  checked 313 86605737098955377 rfl (by decide) (by unfold Allows; decide)
+  checked 312 86939794472962613 rfl (by decide) (by unfold Allows; decide)
 private theorem p12_11:Covers state11 38 19 74 33:=
   byIndex 26 p12_9 p12_10
 private theorem p12_12:Covers state11 1 19 74 33:=
@@ -1269,13 +1269,13 @@ private def state12:=pref 19 7 70 32 12 126817020499728262
 private theorem l13_1:LowCovers state12 1 2 70 32:=
   checkedLow 6214511673963326 rfl (by unfold Allows; decide)
 private theorem p13_1:Covers state12 1 3 35 10:=
-  checked 135 8197564708059228 rfl (by decide) (by unfold Allows; decide)
+  checked 133 8332816275000612 rfl (by decide) (by unfold Allows; decide)
 private theorem p13_2:Covers state12 1 11 35 17:=
-  checked 277 10495804365744551 rfl (by decide) (by unfold Allows; decide)
+  checked 276 10540766435149824 rfl (by decide) (by unfold Allows; decide)
 private theorem p13_3:Covers state12 1 3 35 17:=
   byIndex 10 p13_1 p13_2
 private theorem p13_4:Covers state12 36 3 70 10:=
-  checked 271 7422728590025859 rfl (by decide) (by unfold Allows; decide)
+  checked 270 7454911484645236 rfl (by decide) (by unfold Allows; decide)
 private theorem p13_5:Covers state12 36 11 70 17:=
   checked 298 18899783330576080 rfl (by decide) (by unfold Allows; decide)
 private theorem p13_6:Covers state12 36 3 70 17:=
@@ -1285,7 +1285,7 @@ private theorem p13_7:Covers state12 1 3 70 17:=
 private theorem p13_8:Covers state12 1 18 35 32:=
   checked 298 39015576737946267 rfl (by decide) (by unfold Allows; decide)
 private theorem p13_9:Covers state12 36 18 70 25:=
-  checked 308 44639319131551745 rfl (by decide) (by unfold Allows; decide)
+  checked 307 44814088503865688 rfl (by decide) (by unfold Allows; decide)
 private theorem p13_10:Covers state12 36 26 70 32:=
   checked 314 70053245521843213 rfl (by decide) (by unfold Allows; decide)
 private theorem p13_11:Covers state12 36 18 70 32:=
@@ -1303,13 +1303,13 @@ private def state13:=pref 20 7 65 31 12 120446009168261112
 private theorem l14_1:LowCovers state13 1 2 65 31:=
   checkedLow 5336793312126255 rfl (by unfold Allows; decide)
 private theorem p14_1:Covers state13 1 3 33 10:=
-  checked 155 6637852078833298 rfl (by decide) (by unfold Allows; decide)
+  checked 153 6733942435540990 rfl (by decide) (by unfold Allows; decide)
 private theorem p14_2:Covers state13 1 11 33 17:=
-  checked 282 9676624308496015 rfl (by decide) (by unfold Allows; decide)
+  checked 281 9717623806656252 rfl (by decide) (by unfold Allows; decide)
 private theorem p14_3:Covers state13 1 3 33 17:=
   byIndex 10 p14_1 p14_2
 private theorem p14_4:Covers state13 34 3 65 10:=
-  checked 275 6771425499501098 rfl (by decide) (by unfold Allows; decide)
+  checked 274 6800506843138554 rfl (by decide) (by unfold Allows; decide)
 private theorem p14_5:Covers state13 34 11 65 17:=
   checked 301 17332262720653243 rfl (by decide) (by unfold Allows; decide)
 private theorem p14_6:Covers state13 34 3 65 17:=
@@ -1317,7 +1317,7 @@ private theorem p14_6:Covers state13 34 3 65 17:=
 private theorem p14_7:Covers state13 1 3 65 17:=
   byTotal 33 p14_3 p14_6
 private theorem p14_8:Covers state13 1 18 65 31:=
-  checked 302 66684739417272401 rfl (by decide) (by unfold Allows; decide)
+  checked 301 66951731441835110 rfl (by decide) (by unfold Allows; decide)
 private theorem p14_9:Covers state13 1 3 65 31:=
   byIndex 17 p14_7 p14_8
 
@@ -1329,21 +1329,21 @@ private def state14:=pref 21 7 59 29 11 114074995966614703
 private theorem l15_1:LowCovers state14 1 2 59 29:=
   checkedLow 4179091319546518 rfl (by unfold Allows; decide)
 private theorem p15_1:Covers state14 1 3 30 9:=
-  checked 175 4914100758156999 rfl (by decide) (by unfold Allows; decide)
+  checked 173 4977724500695869 rfl (by decide) (by unfold Allows; decide)
 private theorem p15_2:Covers state14 1 10 30 16:=
-  checked 284 8361920447664238 rfl (by decide) (by unfold Allows; decide)
+  checked 283 8397334919002467 rfl (by decide) (by unfold Allows; decide)
 private theorem p15_3:Covers state14 1 3 30 16:=
   byIndex 9 p15_1 p15_2
 private theorem p15_4:Covers state14 31 3 59 9:=
-  checked 278 5649125967853960 rfl (by decide) (by unfold Allows; decide)
+  checked 277 5673187481914614 rfl (by decide) (by unfold Allows; decide)
 private theorem p15_5:Covers state14 31 10 59 16:=
-  checked 302 15023256086676279 rfl (by decide) (by unfold Allows; decide)
+  checked 301 15083191841343241 rfl (by decide) (by unfold Allows; decide)
 private theorem p15_6:Covers state14 31 3 59 16:=
   byIndex 9 p15_4 p15_5
 private theorem p15_7:Covers state14 1 3 59 16:=
   byTotal 30 p15_3 p15_6
 private theorem p15_8:Covers state14 1 17 59 29:=
-  checked 304 49690348129519443 rfl (by decide) (by unfold Allows; decide)
+  checked 303 49888952446668403 rfl (by decide) (by unfold Allows; decide)
 private theorem p15_9:Covers state14 1 3 59 29:=
   byIndex 16 p15_7 p15_8
 
@@ -1355,17 +1355,17 @@ private def state15:=pref 22 7 54 28 11 107703980703095660
 private theorem l16_1:LowCovers state15 1 2 54 28:=
   checkedLow 3495221857218826 rfl (by unfold Allows; decide)
 private theorem p16_1:Covers state15 1 3 27 15:=
-  checked 195 11179509451734514 rfl (by decide) (by unfold Allows; decide)
+  checked 193 11311723613138160 rfl (by decide) (by unfold Allows; decide)
 private theorem p16_2:Covers state15 28 3 54 9:=
-  checked 282 5080178595038530 rfl (by decide) (by unfold Allows; decide)
+  checked 281 5101574463791393 rfl (by decide) (by unfold Allows; decide)
 private theorem p16_3:Covers state15 28 10 54 15:=
-  checked 305 12998427822188224 rfl (by decide) (by unfold Allows; decide)
+  checked 304 13050011683888412 rfl (by decide) (by unfold Allows; decide)
 private theorem p16_4:Covers state15 28 3 54 15:=
   byIndex 9 p16_2 p16_3
 private theorem p16_5:Covers state15 1 3 54 15:=
   byTotal 27 p16_1 p16_4
 private theorem p16_6:Covers state15 1 16 54 28:=
-  checked 306 44025098579018991 rfl (by decide) (by unfold Allows; decide)
+  checked 305 44201098331719717 rfl (by decide) (by unfold Allows; decide)
 private theorem p16_7:Covers state15 1 3 54 28:=
   byIndex 15 p16_5 p16_6
 
@@ -1377,13 +1377,13 @@ private def state16:=pref 23 7 48 26 10 101332963176659713
 private theorem l17_1:LowCovers state16 1 2 48 26:=
   checkedLow 2622850328548701 rfl (by unfold Allows; decide)
 private theorem p17_1:Covers state16 1 3 24 14:=
-  checked 216 6203562339183653 rfl (by decide) (by unfold Allows; decide)
+  checked 214 6270611243868362 rfl (by decide) (by unfold Allows; decide)
 private theorem p17_2:Covers state16 25 3 48 14:=
-  checked 286 8815444816170132 rfl (by decide) (by unfold Allows; decide)
+  checked 285 8852359652463337 rfl (by decide) (by unfold Allows; decide)
 private theorem p17_3:Covers state16 1 3 48 14:=
   byTotal 24 p17_1 p17_2
 private theorem p17_4:Covers state16 1 15 48 26:=
-  checked 309 31303180643572440 rfl (by decide) (by unfold Allows; decide)
+  checked 308 31427913090885377 rfl (by decide) (by unfold Allows; decide)
 private theorem p17_5:Covers state16 1 3 48 26:=
   byIndex 14 p17_3 p17_4
 
@@ -1395,9 +1395,9 @@ private def state17:=pref 24 7 41 24 9 94961943176911696
 private theorem l18_1:LowCovers state17 1 2 41 24:=
   checkedLow 1841790605885205 rfl (by unfold Allows; decide)
 private theorem p18_1:Covers state17 1 3 41 13:=
-  checked 236 8970408444839824 rfl (by decide) (by unfold Allows; decide)
+  checked 234 9059527815979252 rfl (by decide) (by unfold Allows; decide)
 private theorem p18_2:Covers state17 1 14 41 24:=
-  checked 311 25135119388321042 rfl (by decide) (by unfold Allows; decide)
+  checked 310 25235656491775937 rfl (by decide) (by unfold Allows; decide)
 private theorem p18_3:Covers state17 1 3 41 24:=
   byIndex 13 p18_1 p18_2
 
@@ -1409,9 +1409,9 @@ private def state18:=pref 25 7 33 22 9 88590920484105545
 private theorem l19_1:LowCovers state18 1 2 33 22:=
   checkedLow 1169034679943152 rfl (by unfold Allows; decide)
 private theorem p19_1:Covers state18 1 3 33 12:=
-  checked 256 6223462202548226 rfl (by decide) (by unfold Allows; decide)
+  checked 254 6281484379670578 rfl (by decide) (by unfold Allows; decide)
 private theorem p19_2:Covers state18 1 13 33 22:=
-  checked 315 15652033000986709 rfl (by decide) (by unfold Allows; decide)
+  checked 314 15714588728262578 rfl (by decide) (by unfold Allows; decide)
 private theorem p19_3:Covers state18 1 3 33 22:=
   byIndex 12 p19_1 p19_2
 
@@ -1423,7 +1423,7 @@ private def state19:=pref 26 7 24 18 8 82219894869144302
 private theorem l20_1:LowCovers state19 1 2 24 18:=
   checkedLow 525063287424141 rfl (by unfold Allows; decide)
 private theorem p20_1:Covers state19 1 3 24 18:=
-  checked 276 9509215952497243 rfl (by decide) (by unfold Allows; decide)
+  checked 274 9594886278182247 rfl (by decide) (by unfold Allows; decide)
 
 theorem state19_cert:Certified (prefixPlan 26 7 840 82219894869144302) ∧ LowCertified (prefixPlan 26 7 840 82219894869144302):=
   ⟨p20_1,l20_1⟩
@@ -1437,31 +1437,31 @@ private theorem l21_2:LowCovers state20 1 19 101 35:=
 private theorem l21_3:LowCovers state20 1 2 101 35:=
   lowIndex 18 l21_1 l21_2
 private theorem p21_1:Covers state20 1 3 26 7:=
-  checked 34 12405926452716424 rfl (by decide) (by unfold Allows; decide)
+  checked 32 13274949735386480 rfl (by decide) (by unfold Allows; decide)
 private theorem p21_2:Covers state20 1 8 26 11:=
-  checked 217 3882369531653574 rfl (by decide) (by unfold Allows; decide)
+  checked 216 3902718644023662 rfl (by decide) (by unfold Allows; decide)
 private theorem p21_3:Covers state20 1 3 26 11:=
   byIndex 7 p21_1 p21_2
 private theorem p21_4:Covers state20 27 3 51 11:=
-  checked 219 7379716995990689 rfl (by decide) (by unfold Allows; decide)
+  checked 218 7418511058751240 rfl (by decide) (by unfold Allows; decide)
 private theorem p21_5:Covers state20 1 3 51 11:=
   byTotal 26 p21_3 p21_4
 private theorem p21_6:Covers state20 1 12 51 19:=
-  checked 255 23215496241451108 rfl (by decide) (by unfold Allows; decide)
+  checked 254 23321172938704386 rfl (by decide) (by unfold Allows; decide)
 private theorem p21_7:Covers state20 1 3 51 19:=
   byIndex 11 p21_5 p21_6
 private theorem p21_8:Covers state20 52 3 101 11:=
-  checked 262 11730640957738269 rfl (by decide) (by unfold Allows; decide)
+  checked 261 11783599842982698 rfl (by decide) (by unfold Allows; decide)
 private theorem p21_9:Covers state20 52 12 101 19:=
-  checked 291 38154256772411211 rfl (by decide) (by unfold Allows; decide)
+  checked 290 38311297147280261 rfl (by decide) (by unfold Allows; decide)
 private theorem p21_10:Covers state20 52 3 101 19:=
   byIndex 11 p21_8 p21_9
 private theorem p21_11:Covers state20 1 3 101 19:=
   byTotal 51 p21_7 p21_10
 private theorem p21_12:Covers state20 1 20 51 35:=
-  checked 286 72967884203214636 rfl (by decide) (by unfold Allows; decide)
+  checked 285 73263013649951871 rfl (by decide) (by unfold Allows; decide)
 private theorem p21_13:Covers state20 52 20 101 27:=
-  checked 302 80755093384254301 rfl (by decide) (by unfold Allows; decide)
+  checked 301 81075325857461057 rfl (by decide) (by unfold Allows; decide)
 private theorem p21_14:Covers state20 52 28 101 35:=
   checked 308 124395453913945346 rfl (by decide) (by unfold Allows; decide)
 private theorem p21_15:Covers state20 52 20 101 35:=
@@ -1483,21 +1483,21 @@ private theorem l22_2:LowCovers state21 1 19 96 34:=
 private theorem l22_3:LowCovers state21 1 2 96 34:=
   lowIndex 18 l22_1 l22_2
 private theorem p22_1:Covers state21 1 3 24 6:=
-  checked 54 6228864780517272 rfl (by decide) (by unfold Allows; decide)
+  checked 52 6489898881467216 rfl (by decide) (by unfold Allows; decide)
 private theorem p22_2:Covers state21 1 7 24 10:=
-  checked 209 3503010603402381 rfl (by decide) (by unfold Allows; decide)
+  checked 208 3522052346395511 rfl (by decide) (by unfold Allows; decide)
 private theorem p22_3:Covers state21 1 3 24 10:=
   byIndex 6 p22_1 p22_2
 private theorem p22_4:Covers state21 25 3 48 10:=
-  checked 222 6398923435523828 rfl (by decide) (by unfold Allows; decide)
+  checked 221 6432178086772957 rfl (by decide) (by unfold Allows; decide)
 private theorem p22_5:Covers state21 1 3 48 10:=
   byTotal 24 p22_3 p22_4
 private theorem p22_6:Covers state21 1 11 48 18:=
-  checked 254 21175130667156135 rfl (by decide) (by unfold Allows; decide)
+  checked 253 21271990509677563 rfl (by decide) (by unfold Allows; decide)
 private theorem p22_7:Covers state21 1 3 48 18:=
   byIndex 10 p22_5 p22_6
 private theorem p22_8:Covers state21 49 3 96 10:=
-  checked 264 10337126493307449 rfl (by decide) (by unfold Allows; decide)
+  checked 263 10383618049781632 rfl (by decide) (by unfold Allows; decide)
 private theorem p22_9:Covers state21 49 11 96 18:=
   checked 290 35106592518059404 rfl (by decide) (by unfold Allows; decide)
 private theorem p22_10:Covers state21 49 3 96 18:=
@@ -1505,11 +1505,11 @@ private theorem p22_10:Covers state21 49 3 96 18:=
 private theorem p22_11:Covers state21 1 3 96 18:=
   byTotal 48 p22_7 p22_10
 private theorem p22_12:Covers state21 1 19 48 34:=
-  checked 287 67181710659470605 rfl (by decide) (by unfold Allows; decide)
+  checked 286 67453399740833535 rfl (by decide) (by unfold Allows; decide)
 private theorem p22_13:Covers state21 49 19 96 26:=
   checked 302 63689268867119019 rfl (by decide) (by unfold Allows; decide)
 private theorem p22_14:Covers state21 49 27 96 34:=
-  checked 309 115503647323744133 rfl (by decide) (by unfold Allows; decide)
+  checked 308 115951675633341540 rfl (by decide) (by unfold Allows; decide)
 private theorem p22_15:Covers state21 49 19 96 34:=
   byIndex 26 p22_13 p22_14
 private theorem p22_16:Covers state21 1 19 96 34:=
@@ -1529,29 +1529,29 @@ private theorem l23_2:LowCovers state22 1 18 92 33:=
 private theorem l23_3:LowCovers state22 1 2 92 33:=
   lowIndex 17 l23_1 l23_2
 private theorem p23_1:Covers state22 1 3 23 10:=
-  checked 74 10462284567023538 rfl (by decide) (by unfold Allows; decide)
+  checked 73 10617181865850087 rfl (by decide) (by unfold Allows; decide)
 private theorem p23_2:Covers state22 24 3 46 10:=
-  checked 227 5976211858230120 rfl (by decide) (by unfold Allows; decide)
+  checked 226 6006689553793084 rfl (by decide) (by unfold Allows; decide)
 private theorem p23_3:Covers state22 1 3 46 10:=
   byTotal 23 p23_1 p23_2
 private theorem p23_4:Covers state22 1 11 46 18:=
-  checked 259 19842016315204287 rfl (by decide) (by unfold Allows; decide)
+  checked 258 19931390016786328 rfl (by decide) (by unfold Allows; decide)
 private theorem p23_5:Covers state22 1 3 46 18:=
   byIndex 10 p23_3 p23_4
 private theorem p23_6:Covers state22 47 3 92 10:=
   checked 266 9816693460035566 rfl (by decide) (by unfold Allows; decide)
 private theorem p23_7:Covers state22 47 11 92 18:=
-  checked 293 33230036229151367 rfl (by decide) (by unfold Allows; decide)
+  checked 292 33366303980110033 rfl (by decide) (by unfold Allows; decide)
 private theorem p23_8:Covers state22 47 3 92 18:=
   byIndex 10 p23_6 p23_7
 private theorem p23_9:Covers state22 1 3 92 18:=
   byTotal 46 p23_5 p23_8
 private theorem p23_10:Covers state22 1 19 46 33:=
-  checked 290 62299064273779223 rfl (by decide) (by unfold Allows; decide)
+  checked 289 62549703933442602 rfl (by decide) (by unfold Allows; decide)
 private theorem p23_11:Covers state22 47 19 92 26:=
   checked 304 60551659212051155 rfl (by decide) (by unfold Allows; decide)
 private theorem p23_12:Covers state22 47 27 92 33:=
-  checked 311 107597596375626431 rfl (by decide) (by unfold Allows; decide)
+  checked 310 108013638478087537 rfl (by decide) (by unfold Allows; decide)
 private theorem p23_13:Covers state22 47 19 92 33:=
   byIndex 26 p23_11 p23_12
 private theorem p23_14:Covers state22 1 19 92 33:=
@@ -1571,19 +1571,19 @@ private theorem l24_2:LowCovers state23 1 18 88 32:=
 private theorem l24_3:LowCovers state23 1 2 88 32:=
   lowIndex 17 l24_1 l24_2
 private theorem p24_1:Covers state23 1 3 22 10:=
-  checked 95 7645060777568845 rfl (by decide) (by unfold Allows; decide)
+  checked 93 7823160985402972 rfl (by decide) (by unfold Allows; decide)
 private theorem p24_2:Covers state23 23 3 44 10:=
-  checked 233 5545607035888255 rfl (by decide) (by unfold Allows; decide)
+  checked 232 5573273607956916 rfl (by decide) (by unfold Allows; decide)
 private theorem p24_3:Covers state23 1 3 44 10:=
   byTotal 22 p24_1 p24_2
 private theorem p24_4:Covers state23 1 11 44 17:=
-  checked 265 13814056110152882 rfl (by decide) (by unfold Allows; decide)
+  checked 264 13875296034804850 rfl (by decide) (by unfold Allows; decide)
 private theorem p24_5:Covers state23 1 3 44 17:=
   byIndex 10 p24_3 p24_4
 private theorem p24_6:Covers state23 45 3 88 10:=
-  checked 270 9223332740108770 rfl (by decide) (by unfold Allows; decide)
+  checked 269 9264078796712924 rfl (by decide) (by unfold Allows; decide)
 private theorem p24_7:Covers state23 45 11 88 17:=
-  checked 295 23693315379831671 rfl (by decide) (by unfold Allows; decide)
+  checked 294 23790104231037188 rfl (by decide) (by unfold Allows; decide)
 private theorem p24_8:Covers state23 45 3 88 17:=
   byIndex 10 p24_6 p24_7
 private theorem p24_9:Covers state23 1 3 88 17:=
@@ -1591,7 +1591,7 @@ private theorem p24_9:Covers state23 1 3 88 17:=
 private theorem p24_10:Covers state23 1 18 44 32:=
   checked 291 50716113130181582 rfl (by decide) (by unfold Allows; decide)
 private theorem p24_11:Covers state23 45 18 88 25:=
-  checked 305 56138516825527992 rfl (by decide) (by unfold Allows; decide)
+  checked 304 56360685089390560 rfl (by decide) (by unfold Allows; decide)
 private theorem p24_12:Covers state23 45 26 88 32:=
   checked 311 88338523119767504 rfl (by decide) (by unfold Allows; decide)
 private theorem p24_13:Covers state23 45 18 88 32:=
@@ -1609,23 +1609,23 @@ private def state24:=pref 13 8 84 31 12 120862201129404698
 private theorem l25_1:LowCovers state24 1 2 84 31:=
   checkedLow 7362909366205132 rfl (by unfold Allows; decide)
 private theorem p25_1:Covers state24 1 3 42 10:=
-  checked 115 11654467418904241 rfl (by decide) (by unfold Allows; decide)
+  byTotal 21 (checked 113 6049175979979549 rfl (by decide) (by unfold Allows; decide)) (checked 238 5163527960136678 rfl (by decide) (by unfold Allows; decide))
 private theorem p25_2:Covers state24 1 11 42 17:=
-  checked 271 12842721258821738 rfl (by decide) (by unfold Allows; decide)
+  checked 270 12898682917872805 rfl (by decide) (by unfold Allows; decide)
 private theorem p25_3:Covers state24 1 3 42 17:=
   byIndex 10 p25_1 p25_2
 private theorem p25_4:Covers state24 43 3 84 10:=
-  checked 273 8687248497674712 rfl (by decide) (by unfold Allows; decide)
+  checked 272 8725295289041176 rfl (by decide) (by unfold Allows; decide)
 private theorem p25_5:Covers state24 43 11 84 17:=
-  checked 298 22338680069994724 rfl (by decide) (by unfold Allows; decide)
+  checked 297 22429277793734366 rfl (by decide) (by unfold Allows; decide)
 private theorem p25_6:Covers state24 43 3 84 17:=
   byIndex 10 p25_4 p25_5
 private theorem p25_7:Covers state24 1 3 84 17:=
   byTotal 42 p25_3 p25_6
 private theorem p25_8:Covers state24 1 18 42 31:=
-  checked 295 46586363852107160 rfl (by decide) (by unfold Allows; decide)
+  checked 294 46772949514967177 rfl (by decide) (by unfold Allows; decide)
 private theorem p25_9:Covers state24 43 18 84 24:=
-  checked 307 51695889290844909 rfl (by decide) (by unfold Allows; decide)
+  checked 306 51899730670026545 rfl (by decide) (by unfold Allows; decide)
 private theorem p25_10:Covers state24 43 25 84 31:=
   checked 312 82158426340792610 rfl (by decide) (by unfold Allows; decide)
 private theorem p25_11:Covers state24 43 18 84 31:=
@@ -1643,13 +1643,13 @@ private def state25:=pref 14 8 79 30 12 111393359857412582
 private theorem l26_1:LowCovers state25 1 2 79 30:=
   checkedLow 6427814012857386 rfl (by unfold Allows; decide)
 private theorem p26_1:Covers state25 1 3 40 9:=
-  checked 135 8675198484346766 rfl (by decide) (by unfold Allows; decide)
+  checked 133 8818980121835133 rfl (by decide) (by unfold Allows; decide)
 private theorem p26_2:Covers state25 1 10 40 16:=
-  checked 271 11722285538951979 rfl (by decide) (by unfold Allows; decide)
+  checked 270 11773490329431052 rfl (by decide) (by unfold Allows; decide)
 private theorem p26_3:Covers state25 1 3 40 16:=
   byIndex 9 p26_1 p26_2
 private theorem p26_4:Covers state25 41 3 79 9:=
-  checked 277 7475983027861087 rfl (by decide) (by unfold Allows; decide)
+  checked 276 7508313118210469 rfl (by decide) (by unfold Allows; decide)
 private theorem p26_5:Covers state25 41 10 79 16:=
   checked 298 20147151818603922 rfl (by decide) (by unfold Allows; decide)
 private theorem p26_6:Covers state25 41 3 79 16:=
@@ -1659,9 +1659,9 @@ private theorem p26_7:Covers state25 1 3 79 16:=
 private theorem p26_8:Covers state25 1 17 40 30:=
   checked 296 43189030062336945 rfl (by decide) (by unfold Allows; decide)
 private theorem p26_9:Covers state25 41 17 79 23:=
-  checked 308 39213628117879474 rfl (by decide) (by unfold Allows; decide)
+  checked 307 39368317151903403 rfl (by decide) (by unfold Allows; decide)
 private theorem p26_10:Covers state25 41 24 79 30:=
-  checked 314 75013881874354222 rfl (by decide) (by unfold Allows; decide)
+  checked 313 75304049362379295 rfl (by decide) (by unfold Allows; decide)
 private theorem p26_11:Covers state25 41 17 79 30:=
   byIndex 23 p26_9 p26_10
 private theorem p26_12:Covers state25 1 17 79 30:=
@@ -1677,23 +1677,23 @@ private def state26:=pref 15 8 74 29 12 101924517669032630
 private theorem l27_1:LowCovers state26 1 2 74 29:=
   checkedLow 5570678998538293 rfl (by unfold Allows; decide)
 private theorem p27_1:Covers state26 1 3 37 9:=
-  checked 155 6891957377839489 rfl (by decide) (by unfold Allows; decide)
+  checked 153 6992190880595161 rfl (by decide) (by unfold Allows; decide)
 private theorem p27_2:Covers state26 1 10 37 16:=
-  checked 277 10578449984950540 rfl (by decide) (by unfold Allows; decide)
+  checked 276 10623905043337249 rfl (by decide) (by unfold Allows; decide)
 private theorem p27_3:Covers state26 1 3 37 16:=
   byIndex 9 p27_1 p27_2
 private theorem p27_4:Covers state26 38 3 74 9:=
   checked 279 6942146487467989 rfl (by decide) (by unfold Allows; decide)
 private theorem p27_5:Covers state26 38 10 74 16:=
-  checked 301 18647878287896195 rfl (by decide) (by unfold Allows; decide)
+  checked 300 18723091465462094 rfl (by decide) (by unfold Allows; decide)
 private theorem p27_6:Covers state26 38 3 74 16:=
   byIndex 9 p27_4 p27_5
 private theorem p27_7:Covers state26 1 3 74 16:=
   byTotal 37 p27_3 p27_6
 private theorem p27_8:Covers state26 1 17 37 29:=
-  checked 300 33152440402235542 rfl (by decide) (by unfold Allows; decide)
+  checked 299 33284726032330834 rfl (by decide) (by unfold Allows; decide)
 private theorem p27_9:Covers state26 38 17 74 23:=
-  checked 310 36459897794958909 rfl (by decide) (by unfold Allows; decide)
+  checked 309 36603156536383950 rfl (by decide) (by unfold Allows; decide)
 private theorem p27_10:Covers state26 38 24 74 29:=
   checked 315 59186812177221853 rfl (by decide) (by unfold Allows; decide)
 private theorem p27_11:Covers state26 38 17 74 29:=
@@ -1711,25 +1711,25 @@ private def state27:=pref 16 8 69 28 11 92455674428676843
 private theorem l28_1:LowCovers state27 1 2 69 28:=
   checkedLow 4788247973072641 rfl (by unfold Allows; decide)
 private theorem p28_1:Covers state27 1 3 35 9:=
-  checked 175 5693118793971051 rfl (by decide) (by unfold Allows; decide)
+  checked 173 5767128427670964 rfl (by decide) (by unfold Allows; decide)
 private theorem p28_2:Covers state27 1 10 35 15:=
-  checked 284 9291732565205571 rfl (by decide) (by unfold Allows; decide)
+  checked 283 9330964474919948 rfl (by decide) (by unfold Allows; decide)
 private theorem p28_3:Covers state27 1 3 35 15:=
   byIndex 9 p28_1 p28_2
 private theorem p28_4:Covers state27 36 3 69 9:=
-  checked 284 6335907667707755 rfl (by decide) (by unfold Allows; decide)
+  checked 283 6362813554458171 rfl (by decide) (by unfold Allows; decide)
 private theorem p28_5:Covers state27 36 10 69 15:=
-  checked 304 16445428996188886 rfl (by decide) (by unfold Allows; decide)
+  checked 303 16511340828871478 rfl (by decide) (by unfold Allows; decide)
 private theorem p28_6:Covers state27 36 3 69 15:=
   byIndex 9 p28_4 p28_5
 private theorem p28_7:Covers state27 1 3 69 15:=
   byTotal 35 p28_3 p28_6
 private theorem p28_8:Covers state27 1 16 35 28:=
-  checked 302 30351712707248943 rfl (by decide) (by unfold Allows; decide)
+  checked 301 30472775726470586 rfl (by decide) (by unfold Allows; decide)
 private theorem p28_9:Covers state27 36 16 69 22:=
   checked 311 32851121417036536 rfl (by decide) (by unfold Allows; decide)
 private theorem p28_10:Covers state27 36 23 69 28:=
-  checked 317 53483879503629057 rfl (by decide) (by unfold Allows; decide)
+  checked 316 53690454048957210 rfl (by decide) (by unfold Allows; decide)
 private theorem p28_11:Covers state27 36 16 69 28:=
   byIndex 22 p28_9 p28_10
 private theorem p28_12:Covers state27 1 16 69 28:=
@@ -1745,17 +1745,17 @@ private def state28:=pref 17 8 64 26 11 82986829991406331
 private theorem l29_1:LowCovers state28 1 2 64 26:=
   checkedLow 3803391651388109 rfl (by unfold Allows; decide)
 private theorem p29_1:Covers state28 1 3 32 14:=
-  checked 195 9243232754598916 rfl (by decide) (by unfold Allows; decide)
+  checked 193 9352075563628747 rfl (by decide) (by unfold Allows; decide)
 private theorem p29_2:Covers state28 33 3 64 8:=
-  checked 287 3125272176495550 rfl (by decide) (by unfold Allows; decide)
+  checked 286 3138467237772054 rfl (by decide) (by unfold Allows; decide)
 private theorem p29_3:Covers state28 33 9 64 14:=
-  checked 305 10728181566885415 rfl (by decide) (by unfold Allows; decide)
+  checked 304 10771187250584135 rfl (by decide) (by unfold Allows; decide)
 private theorem p29_4:Covers state28 33 3 64 14:=
   byIndex 8 p29_2 p29_3
 private theorem p29_5:Covers state28 1 3 64 14:=
   byTotal 32 p29_1 p29_4
 private theorem p29_6:Covers state28 1 15 64 26:=
-  checked 304 42229397929126616 rfl (by decide) (by unfold Allows; decide)
+  checked 303 42398628347451143 rfl (by decide) (by unfold Allows; decide)
 private theorem p29_7:Covers state28 1 3 64 26:=
   byIndex 14 p29_5 p29_6
 
@@ -1767,17 +1767,17 @@ private def state29:=pref 18 8 59 25 10 73517984202931304
 private theorem l30_1:LowCovers state29 1 2 59 25:=
   checkedLow 3196298803913514 rfl (by unfold Allows; decide)
 private theorem p30_1:Covers state29 1 3 30 14:=
-  checked 216 7710944841324153 rfl (by decide) (by unfold Allows; decide)
+  checked 214 7794115550507024 rfl (by decide) (by unfold Allows; decide)
 private theorem p30_2:Covers state29 31 3 59 8:=
-  checked 292 2819774570082967 rfl (by decide) (by unfold Allows; decide)
+  checked 291 2831458530997365 rfl (by decide) (by unfold Allows; decide)
 private theorem p30_3:Covers state29 31 9 59 14:=
-  checked 309 9733166498165607 rfl (by decide) (by unfold Allows; decide)
+  checked 308 9771840181562425 rfl (by decide) (by unfold Allows; decide)
 private theorem p30_4:Covers state29 31 3 59 14:=
   byIndex 8 p30_2 p30_3
 private theorem p30_5:Covers state29 1 3 59 14:=
   byTotal 30 p30_1 p30_4
 private theorem p30_6:Covers state29 1 15 59 25:=
-  checked 309 37172547177726149 rfl (by decide) (by unfold Allows; decide)
+  checked 308 37320071600694919 rfl (by decide) (by unfold Allows; decide)
 private theorem p30_7:Covers state29 1 3 59 25:=
   byIndex 14 p30_5 p30_6
 
@@ -1789,17 +1789,17 @@ private def state30:=pref 19 8 53 23 10 64049136899611077
 private theorem l31_1:LowCovers state30 1 2 53 23:=
   checkedLow 2395374904264003 rfl (by unfold Allows; decide)
 private theorem p31_1:Covers state30 1 3 27 13:=
-  checked 236 5956090494868552 rfl (by decide) (by unfold Allows; decide)
+  checked 234 6015673505155744 rfl (by decide) (by unfold Allows; decide)
 private theorem p31_2:Covers state30 28 3 53 8:=
-  checked 297 2479388657601190 rfl (by decide) (by unfold Allows; decide)
+  checked 296 2489586983505432 rfl (by decide) (by unfold Allows; decide)
 private theorem p31_3:Covers state30 28 9 53 13:=
-  checked 312 8209430551987094 rfl (by decide) (by unfold Allows; decide)
+  checked 311 8241857612017298 rfl (by decide) (by unfold Allows; decide)
 private theorem p31_4:Covers state30 28 3 53 13:=
   byIndex 8 p31_2 p31_3
 private theorem p31_5:Covers state30 1 3 53 13:=
   byTotal 27 p31_1 p31_4
 private theorem p31_6:Covers state30 1 14 53 23:=
-  checked 311 26094915544149782 rfl (by decide) (by unfold Allows; decide)
+  checked 310 26198309030631708 rfl (by decide) (by unfold Allows; decide)
 private theorem p31_7:Covers state30 1 3 53 23:=
   byIndex 13 p31_5 p31_6
 
@@ -1811,13 +1811,13 @@ private def state31:=pref 20 8 47 21 9 54580287908454068
 private theorem l32_1:LowCovers state31 1 2 47 21:=
   checkedLow 1739892401196426 rfl (by unfold Allows; decide)
 private theorem p32_1:Covers state31 1 3 24 12:=
-  checked 256 4563110470650856 rfl (by decide) (by unfold Allows; decide)
+  checked 254 4605841953203887 rfl (by decide) (by unfold Allows; decide)
 private theorem p32_2:Covers state31 25 3 47 12:=
-  checked 302 7179634402863031 rfl (by decide) (by unfold Allows; decide)
+  checked 301 7208802342245026 rfl (by decide) (by unfold Allows; decide)
 private theorem p32_3:Covers state31 1 3 47 12:=
   byTotal 24 p32_1 p32_2
 private theorem p32_4:Covers state31 1 13 47 21:=
-  checked 315 21437068841282214 rfl (by decide) (by unfold Allows; decide)
+  checked 314 21521479855955972 rfl (by decide) (by unfold Allows; decide)
 private theorem p32_5:Covers state31 1 3 47 21:=
   byIndex 12 p32_3 p32_4
 
@@ -1829,9 +1829,9 @@ private def state32:=pref 21 8 39 19 8 45111437047117800
 private theorem l33_1:LowCovers state32 1 2 39 19:=
   checkedLow 1139540019748993 rfl (by unfold Allows; decide)
 private theorem p33_1:Covers state32 1 3 39 11:=
-  checked 276 4253302309555214 rfl (by decide) (by unfold Allows; decide)
+  checked 274 4290707503799320 rfl (by decide) (by unfold Allows; decide)
 private theorem p33_2:Covers state32 1 12 39 19:=
-  checked 318 13334372034950955 rfl (by decide) (by unfold Allows; decide)
+  checked 317 13386723043272559 rfl (by decide) (by unfold Allows; decide)
 private theorem p33_3:Covers state32 1 3 39 19:=
   byIndex 11 p33_1 p33_2
 
@@ -1843,9 +1843,9 @@ private def state33:=pref 22 8 31 16 8 35642584123908898
 private theorem l34_1:LowCovers state33 1 2 31 16:=
   checkedLow 616348415237435 rfl (by unfold Allows; decide)
 private theorem p34_1:Covers state33 1 3 31 9:=
-  checked 296 2709706607115476 rfl (by decide) (by unfold Allows; decide)
+  checked 294 2732268337833510 rfl (by decide) (by unfold Allows; decide)
 private theorem p34_2:Covers state33 1 10 31 16:=
-  checked 322 7253075644827002 rfl (by decide) (by unfold Allows; decide)
+  checked 321 7281401061913011 rfl (by decide) (by unfold Allows; decide)
 private theorem p34_3:Covers state33 1 3 31 16:=
   byIndex 9 p34_1 p34_2
 
@@ -1857,25 +1857,25 @@ private def state34:=pref 7 9 95 29 12 145963264337629390
 private theorem l35_1:LowCovers state34 1 2 95 29:=
   checkedLow 7518901749126778 rfl (by unfold Allows; decide)
 private theorem p35_1:Covers state34 1 3 24 9:=
-  checked 95 7744110039546914 rfl (by decide) (by unfold Allows; decide)
+  checked 93 7924809287755207 rfl (by decide) (by unfold Allows; decide)
 private theorem p35_2:Covers state34 25 3 48 9:=
-  checked 238 5429451458758572 rfl (by decide) (by unfold Allows; decide)
+  checked 237 5456337101501609 rfl (by decide) (by unfold Allows; decide)
 private theorem p35_3:Covers state34 1 3 48 9:=
   byTotal 24 p35_1 p35_2
 private theorem p35_4:Covers state34 1 10 48 16:=
-  checked 258 14766242040765071 rfl (by decide) (by unfold Allows; decide)
+  checked 257 14833711360470076 rfl (by decide) (by unfold Allows; decide)
 private theorem p35_5:Covers state34 1 3 48 16:=
   byIndex 9 p35_3 p35_4
 private theorem p35_6:Covers state34 49 3 95 9:=
-  checked 274 8946002905681141 rfl (by decide) (by unfold Allows; decide)
+  checked 273 8985733783986279 rfl (by decide) (by unfold Allows; decide)
 private theorem p35_7:Covers state34 49 10 95 16:=
-  checked 295 24111428212502234 rfl (by decide) (by unfold Allows; decide)
+  checked 294 24211592518173857 rfl (by decide) (by unfold Allows; decide)
 private theorem p35_8:Covers state34 49 3 95 16:=
   byIndex 9 p35_6 p35_7
 private theorem p35_9:Covers state34 1 3 95 16:=
   byTotal 48 p35_5 p35_8
 private theorem p35_10:Covers state34 1 17 95 29:=
-  checked 289 83190585214821866 rfl (by decide) (by unfold Allows; decide)
+  checked 288 83537184393699929 rfl (by decide) (by unfold Allows; decide)
 private theorem p35_11:Covers state34 1 3 95 29:=
   byIndex 16 p35_9 p35_10
 
@@ -1887,13 +1887,13 @@ private def state35:=pref 8 9 91 28 12 132410004785226816
 private theorem l36_1:LowCovers state35 1 2 91 28:=
   checkedLow 6684686276324903 rfl (by unfold Allows; decide)
 private theorem p36_1:Covers state35 1 3 46 9:=
-  checked 115 11823869082552643 rfl (by decide) (by unfold Allows; decide)
+  checked 113 12053743266127836 rfl (by decide) (by unfold Allows; decide)
 private theorem p36_2:Covers state35 1 10 46 15:=
-  checked 265 13120955012470527 rfl (by decide) (by unfold Allows; decide)
+  checked 264 13179651681386886 rfl (by decide) (by unfold Allows; decide)
 private theorem p36_3:Covers state35 1 3 46 15:=
   byIndex 9 p36_1 p36_2
 private theorem p36_4:Covers state35 47 3 91 9:=
-  checked 277 8456682808129925 rfl (by decide) (by unfold Allows; decide)
+  checked 276 8493921992536858 rfl (by decide) (by unfold Allows; decide)
 private theorem p36_5:Covers state35 47 10 91 15:=
   checked 297 21922662304070448 rfl (by decide) (by unfold Allows; decide)
 private theorem p36_6:Covers state35 47 3 91 15:=
@@ -1901,9 +1901,9 @@ private theorem p36_6:Covers state35 47 3 91 15:=
 private theorem p36_7:Covers state35 1 3 91 15:=
   byTotal 46 p36_3 p36_6
 private theorem p36_8:Covers state35 1 16 46 28:=
-  checked 290 41690514043634886 rfl (by decide) (by unfold Allows; decide)
+  checked 289 41859351250246652 rfl (by decide) (by unfold Allows; decide)
 private theorem p36_9:Covers state35 47 16 91 28:=
-  checked 306 72613402462798037 rfl (by decide) (by unfold Allows; decide)
+  checked 305 72902540846448069 rfl (by decide) (by unfold Allows; decide)
 private theorem p36_10:Covers state35 1 16 91 28:=
   byTotal 46 p36_8 p36_9
 private theorem p36_11:Covers state35 1 3 91 28:=
@@ -1917,21 +1917,21 @@ private def state36:=pref 9 9 86 27 12 119168802338558696
 private theorem l37_1:LowCovers state36 1 2 86 27:=
   checkedLow 5834452574998446 rfl (by unfold Allows; decide)
 private theorem p37_1:Covers state36 1 3 43 9:=
-  checked 135 9270092633297552 rfl (by decide) (by unfold Allows; decide)
+  checked 133 9424521026580127 rfl (by decide) (by unfold Allows; decide)
 private theorem p37_2:Covers state36 1 10 43 15:=
-  checked 271 11967107263366074 rfl (by decide) (by unfold Allows; decide)
+  checked 270 12019666371400929 rfl (by decide) (by unfold Allows; decide)
 private theorem p37_3:Covers state36 1 3 43 15:=
   byIndex 9 p37_1 p37_2
 private theorem p37_4:Covers state36 44 3 86 9:=
   checked 279 7923791014451995 rfl (by decide) (by unfold Allows; decide)
 private theorem p37_5:Covers state36 44 10 86 15:=
-  checked 300 20476095830518733 rfl (by decide) (by unfold Allows; decide)
+  checked 299 20560140174010063 rfl (by decide) (by unfold Allows; decide)
 private theorem p37_6:Covers state36 44 3 86 15:=
   byIndex 9 p37_4 p37_5
 private theorem p37_7:Covers state36 1 3 86 15:=
   byTotal 43 p37_3 p37_6
 private theorem p37_8:Covers state36 1 16 86 27:=
-  checked 294 70335367792987495 rfl (by decide) (by unfold Allows; decide)
+  byTotal 43 (checked 293 37672332241719525 rfl (by decide) (by unfold Allows; decide)) (checked 307 66743096709979245 rfl (by decide) (by unfold Allows; decide))
 private theorem p37_9:Covers state36 1 3 86 27:=
   byIndex 15 p37_7 p37_8
 
@@ -1943,21 +1943,21 @@ private def state37:=pref 10 9 82 26 11 105927827218420708
 private theorem l38_1:LowCovers state37 1 2 82 26:=
   checkedLow 5131500639582443 rfl (by unfold Allows; decide)
 private theorem p38_1:Covers state37 1 3 41 8:=
-  checked 155 4053336784904926 rfl (by decide) (by unfold Allows; decide)
+  checked 153 4112513392174488 rfl (by decide) (by unfold Allows; decide)
 private theorem p38_2:Covers state37 1 9 41 14:=
-  checked 271 7999061187485500 rfl (by decide) (by unfold Allows; decide)
+  checked 270 8034391139806131 rfl (by decide) (by unfold Allows; decide)
 private theorem p38_3:Covers state37 1 3 41 14:=
   byIndex 8 p38_1 p38_2
 private theorem p38_4:Covers state37 42 3 82 8:=
-  checked 283 3998753018835548 rfl (by decide) (by unfold Allows; decide)
+  checked 282 4016117930903514 rfl (by decide) (by unfold Allows; decide)
 private theorem p38_5:Covers state37 42 9 82 14:=
-  checked 301 13721452449537402 rfl (by decide) (by unfold Allows; decide)
+  checked 300 13777812458655486 rfl (by decide) (by unfold Allows; decide)
 private theorem p38_6:Covers state37 42 3 82 14:=
   byIndex 8 p38_4 p38_5
 private theorem p38_7:Covers state37 1 3 82 14:=
   byTotal 41 p38_3 p38_6
 private theorem p38_8:Covers state37 1 15 82 26:=
-  checked 296 55124264863556915 rfl (by decide) (by unfold Allows; decide)
+  checked 295 55350855445491139 rfl (by decide) (by unfold Allows; decide)
 private theorem p38_9:Covers state37 1 3 82 26:=
   byIndex 14 p38_7 p38_8
 
@@ -1969,21 +1969,21 @@ private def state38:=pref 11 9 77 25 11 92686851630737905
 private theorem l39_1:LowCovers state38 1 2 77 25:=
   checkedLow 4419159317043156 rfl (by unfold Allows; decide)
 private theorem p39_1:Covers state38 1 3 39 8:=
-  checked 175 3363179162447421 rfl (by decide) (by unfold Allows; decide)
+  checked 173 3407346623304145 rfl (by decide) (by unfold Allows; decide)
 private theorem p39_2:Covers state38 1 9 39 14:=
-  checked 278 7382283109048650 rfl (by decide) (by unfold Allows; decide)
+  checked 277 7414243156861779 rfl (by decide) (by unfold Allows; decide)
 private theorem p39_3:Covers state38 1 3 39 14:=
   byIndex 8 p39_1 p39_2
 private theorem p39_4:Covers state38 40 3 77 8:=
-  checked 287 3690219162215070 rfl (by decide) (by unfold Allows; decide)
+  checked 286 3706069323758507 rfl (by decide) (by unfold Allows; decide)
 private theorem p39_5:Covers state38 40 9 77 14:=
-  checked 304 12733434509848310 rfl (by decide) (by unfold Allows; decide)
+  checked 303 12785353768650674 rfl (by decide) (by unfold Allows; decide)
 private theorem p39_6:Covers state38 40 3 77 14:=
   byIndex 8 p39_4 p39_5
 private theorem p39_7:Covers state38 1 3 77 14:=
   byTotal 39 p39_3 p39_6
 private theorem p39_8:Covers state38 1 15 77 25:=
-  checked 300 49621503070924121 rfl (by decide) (by unfold Allows; decide)
+  checked 299 49823523438249306 rfl (by decide) (by unfold Allows; decide)
 private theorem p39_9:Covers state38 1 3 77 25:=
   byIndex 14 p39_7 p39_8
 
@@ -1995,9 +1995,9 @@ private def state39:=pref 12 9 72 23 10 79445875477325876
 private theorem l40_1:LowCovers state39 1 2 72 23:=
   checkedLow 3477729921504072 rfl (by unfold Allows; decide)
 private theorem p40_1:Covers state39 1 3 36 13:=
-  checked 195 9807201787350452 rfl (by decide) (by unfold Allows; decide)
+  checked 193 9923233567539847 rfl (by decide) (by unfold Allows; decide)
 private theorem p40_2:Covers state39 37 3 72 8:=
-  checked 291 3391663493099313 rfl (by decide) (by unfold Allows; decide)
+  checked 290 3406075894333206 rfl (by decide) (by unfold Allows; decide)
 private theorem p40_3:Covers state39 37 9 72 13:=
   checked 306 11221081550292166 rfl (by decide) (by unfold Allows; decide)
 private theorem p40_4:Covers state39 37 3 72 13:=
@@ -2005,7 +2005,7 @@ private theorem p40_4:Covers state39 37 3 72 13:=
 private theorem p40_5:Covers state39 1 3 72 13:=
   byTotal 36 p40_1 p40_4
 private theorem p40_6:Covers state39 1 14 72 23:=
-  checked 302 36212573245311178 rfl (by decide) (by unfold Allows; decide)
+  checked 301 36359755398696561 rfl (by decide) (by unfold Allows; decide)
 private theorem p40_7:Covers state39 1 3 72 23:=
   byIndex 13 p40_5 p40_6
 
@@ -2017,17 +2017,17 @@ private def state40:=pref 13 9 67 22 10 66204898650649313
 private theorem l41_1:LowCovers state40 1 2 67 22:=
   checkedLow 2931681359802470 rfl (by unfold Allows; decide)
 private theorem p41_1:Covers state40 1 3 34 12:=
-  checked 216 7803652967992142 rfl (by decide) (by unfold Allows; decide)
+  checked 214 7888054439590139 rfl (by decide) (by unfold Allows; decide)
 private theorem p41_2:Covers state40 35 3 67 7:=
-  checked 296 2811215140710604 rfl (by decide) (by unfold Allows; decide)
+  checked 295 2823007039731313 rfl (by decide) (by unfold Allows; decide)
 private theorem p41_3:Covers state40 35 8 67 12:=
-  checked 308 9814016179539395 rfl (by decide) (by unfold Allows; decide)
+  checked 307 9853693255928732 rfl (by decide) (by unfold Allows; decide)
 private theorem p41_4:Covers state40 35 3 67 12:=
   byIndex 7 p41_2 p41_3
 private theorem p41_5:Covers state40 1 3 67 12:=
   byTotal 34 p41_1 p41_4
 private theorem p41_6:Covers state40 1 13 67 22:=
-  checked 305 32325060969799614 rfl (by decide) (by unfold Allows; decide)
+  checked 304 32455590792283976 rfl (by decide) (by unfold Allows; decide)
 private theorem p41_7:Covers state40 1 3 67 22:=
   byIndex 12 p41_5 p41_6
 
@@ -2039,9 +2039,9 @@ private def state41:=pref 14 9 61 20 9 52963921033822014
 private theorem l42_1:LowCovers state41 1 2 61 20:=
   checkedLow 2181594931597409 rfl (by unfold Allows; decide)
 private theorem p42_1:Covers state41 1 3 61 11:=
-  checked 236 7898957702473684 rfl (by decide) (by unfold Allows; decide)
+  byTotal 31 (checked 234 4120921962876886 rfl (by decide) (by unfold Allows; decide)) (checked 299 5934556172250763 rfl (by decide) (by unfold Allows; decide))
 private theorem p42_2:Covers state41 1 12 61 20:=
-  checked 308 22090030572776901 rfl (by decide) (by unfold Allows; decide)
+  checked 307 22178842404325210 rfl (by decide) (by unfold Allows; decide)
 private theorem p42_3:Covers state41 1 3 61 20:=
   byIndex 11 p42_1 p42_2
 
@@ -2053,9 +2053,9 @@ private def state42:=pref 15 9 55 18 9 39722942500606877
 private theorem l43_1:LowCovers state42 1 2 55 18:=
   checkedLow 1571643255244302 rfl (by unfold Allows; decide)
 private theorem p43_1:Covers state42 1 3 55 10:=
-  checked 256 6051967284026273 rfl (by decide) (by unfold Allows; decide)
+  checked 254 6109173513676554 rfl (by decide) (by unfold Allows; decide)
 private theorem p43_2:Covers state42 1 11 55 18:=
-  checked 311 18345102882580581 rfl (by decide) (by unfold Allows; decide)
+  checked 310 18418412049112863 rfl (by decide) (by unfold Allows; decide)
 private theorem p43_3:Covers state42 1 3 55 18:=
   byIndex 10 p43_1 p43_2
 
@@ -2067,9 +2067,9 @@ private def state43:=pref 16 9 48 16 8 26481962915415907
 private theorem l44_1:LowCovers state43 1 2 48 16:=
   checkedLow 1061186705072176 rfl (by unfold Allows; decide)
 private theorem p44_1:Covers state43 1 3 48 9:=
-  checked 276 4496401525907841 rfl (by decide) (by unfold Allows; decide)
+  checked 274 4536379723093328 rfl (by decide) (by unfold Allows; decide)
 private theorem p44_2:Covers state43 1 10 48 16:=
-  checked 315 11352369928756933 rfl (by decide) (by unfold Allows; decide)
+  checked 314 11397427379514844 rfl (by decide) (by unfold Allows; decide)
 private theorem p44_3:Covers state43 1 3 48 16:=
   byIndex 9 p44_1 p44_2
 
@@ -2081,9 +2081,9 @@ private def state44:=pref 17 9 40 14 7 13240982133310211
 private theorem l45_1:LowCovers state44 1 2 40 14:=
   checkedLow 655639137839525 rfl (by unfold Allows; decide)
 private theorem p45_1:Covers state44 1 3 40 8:=
-  checked 296 1843821054316346 rfl (by decide) (by unfold Allows; decide)
+  checked 294 1859358043753723 rfl (by decide) (by unfold Allows; decide)
 private theorem p45_2:Covers state44 1 9 40 14:=
-  checked 320 6267240540836742 rfl (by decide) (by unfold Allows; decide)
+  checked 319 6291887624650980 rfl (by decide) (by unfold Allows; decide)
 private theorem p45_3:Covers state44 1 3 40 14:=
   byIndex 8 p45_1 p45_2
 
@@ -2095,13 +2095,13 @@ private def state45:=pref 6 10 82 20 10 133787664815432592
 private theorem l46_1:LowCovers state45 1 2 82 20:=
   checkedLow 3070297596459638 rfl (by unfold Allows; decide)
 private theorem p46_1:Covers state45 1 3 41 11:=
-  checked 175 7542553071295311 rfl (by decide) (by unfold Allows; decide)
+  checked 173 7641873526399154 rfl (by decide) (by unfold Allows; decide)
 private theorem p46_2:Covers state45 1 12 41 20:=
-  checked 292 16425379720981516 rfl (by decide) (by unfold Allows; decide)
+  checked 291 16492938405522145 rfl (by decide) (by unfold Allows; decide)
 private theorem p46_3:Covers state45 1 3 41 20:=
   byIndex 11 p46_1 p46_2
 private theorem p46_4:Covers state45 42 3 82 11:=
-  checked 289 8157538961201481 rfl (by decide) (by unfold Allows; decide)
+  checked 288 8192892832911716 rfl (by decide) (by unfold Allows; decide)
 private theorem p46_5:Covers state45 42 12 82 20:=
   checked 308 29124981109467498 rfl (by decide) (by unfold Allows; decide)
 private theorem p46_6:Covers state45 42 3 82 20:=
@@ -2117,13 +2117,13 @@ private def state46:=pref 7 10 77 19 10 109309095396715821
 private theorem l47_1:LowCovers state46 1 2 77 19:=
   checkedLow 2580473562560403 rfl (by unfold Allows; decide)
 private theorem p47_1:Covers state46 1 3 39 11:=
-  checked 195 6341331215291366 rfl (by decide) (by unfold Allows; decide)
+  checked 193 6417173044933483 rfl (by decide) (by unfold Allows; decide)
 private theorem p47_2:Covers state46 1 12 39 19:=
-  checked 297 14785262661907139 rfl (by decide) (by unfold Allows; decide)
+  checked 296 14845333281923977 rfl (by decide) (by unfold Allows; decide)
 private theorem p47_3:Covers state46 1 3 39 19:=
   byIndex 11 p47_1 p47_2
 private theorem p47_4:Covers state46 40 3 77 11:=
-  checked 293 7533511435987631 rfl (by decide) (by unfold Allows; decide)
+  checked 292 7565897390082964 rfl (by decide) (by unfold Allows; decide)
 private theorem p47_5:Covers state46 40 12 77 19:=
   checked 311 26110396397510277 rfl (by decide) (by unfold Allows; decide)
 private theorem p47_6:Covers state46 40 3 77 19:=
@@ -2139,11 +2139,11 @@ private def state47:=pref 8 10 71 17 9 89419501185388469
 private theorem l48_1:LowCovers state47 1 2 71 17:=
   checkedLow 1881715957070326 rfl (by unfold Allows; decide)
 private theorem p48_1:Covers state47 1 3 36 17:=
-  checked 216 14271276349663153 rfl (by decide) (by unfold Allows; decide)
+  checked 214 14425121783304071 rfl (by decide) (by unfold Allows; decide)
 private theorem p48_2:Covers state47 37 3 71 10:=
-  checked 297 6393583978354533 rfl (by decide) (by unfold Allows; decide)
+  checked 296 6420724550870767 rfl (by decide) (by unfold Allows; decide)
 private theorem p48_3:Covers state47 37 11 71 17:=
-  checked 313 17270147338575969 rfl (by decide) (by unfold Allows; decide)
+  checked 312 17339791470979938 rfl (by decide) (by unfold Allows; decide)
 private theorem p48_4:Covers state47 37 3 71 17:=
   byIndex 10 p48_2 p48_3
 private theorem p48_5:Covers state47 1 3 71 17:=
@@ -2157,11 +2157,11 @@ private def state48:=pref 9 10 65 16 9 71385606726411522
 private theorem l49_1:LowCovers state48 1 2 65 16:=
   checkedLow 1506024994906917 rfl (by unfold Allows; decide)
 private theorem p49_1:Covers state48 1 3 33 16:=
-  checked 236 11360688400397068 rfl (by decide) (by unfold Allows; decide)
+  checked 234 11474023767026530 rfl (by decide) (by unfold Allows; decide)
 private theorem p49_2:Covers state48 34 3 65 9:=
-  checked 301 5363491598592723 rfl (by decide) (by unfold Allows; decide)
+  checked 300 5386037674669194 rfl (by decide) (by unfold Allows; decide)
 private theorem p49_3:Covers state48 34 10 65 16:=
-  checked 315 15071489000363882 rfl (by decide) (by unfold Allows; decide)
+  checked 314 15131977839131823 rfl (by decide) (by unfold Allows; decide)
 private theorem p49_4:Covers state48 34 3 65 16:=
   byIndex 9 p49_2 p49_3
 private theorem p49_5:Covers state48 1 3 65 16:=
@@ -2175,9 +2175,9 @@ private def state49:=pref 10 10 58 14 8 53663769293686410
 private theorem l50_1:LowCovers state49 1 2 58 14:=
   checkedLow 1007325240676475 rfl (by unfold Allows; decide)
 private theorem p50_1:Covers state49 1 3 29 14:=
-  checked 256 6090340425205002 rfl (by decide) (by unfold Allows; decide)
+  checked 254 6147282222024155 rfl (by decide) (by unfold Allows; decide)
 private theorem p50_2:Covers state49 30 3 58 14:=
-  checked 306 9411967343434106 rfl (by decide) (by unfold Allows; decide)
+  checked 305 9450739066987325 rfl (by decide) (by unfold Allows; decide)
 private theorem p50_3:Covers state49 1 3 58 14:=
   byTotal 29 p50_1 p50_2
 
@@ -2185,103 +2185,152 @@ theorem state49_cert:Certified (prefixPlan 10 10 814 53663769293686410) ∧ LowC
   ⟨p50_3,l50_1⟩
 
 private theorem short01:Part27.prefixBound 24 6 600 < Part27.mass:=
-  short_rect (by decide) (by intros; omega)
+  projected_rect (by decide) (by intros; omega)
+    (by intro i hi; norm_num [Active,Part27.lastDebit] <;> omega)
 private theorem short02:Part27.prefixBound 25 6 621 < Part27.mass:=
-  short_rect (by decide) (by intros; omega)
+  projected_rect (by decide) (by intros; omega)
+    (by intro i hi; norm_num [Active,Part27.lastDebit] <;> omega)
 private theorem short03:Part27.prefixBound 26 6 647 < Part27.mass:=
-  short_rect (by decide) (by intros; omega)
+  projected_rect (by decide) (by intros; omega)
+    (by intro i hi; norm_num [Active,Part27.lastDebit] <;> omega)
 private theorem short04:Part27.prefixBound 27 6 680 < Part27.mass:=
-  short_rect (by decide) (by intros; omega)
+  projected_rect (by decide) (by intros; omega)
+    (by intro i hi; norm_num [Active,Part27.lastDebit] <;> omega)
 private theorem short05:Part27.prefixBound 28 6 725 < Part27.mass:=
-  short_rect (by decide) (by intros; omega)
+  projected_rect (by decide) (by intros; omega)
+    (by intro i hi; norm_num [Active,Part27.lastDebit] <;> omega)
 private theorem short06:Part27.prefixBound 29 6 793 < Part27.mass:=
-  short_rect (by decide) (by intros; omega)
+  projected_rect (by decide) (by intros; omega)
+    (by intro i hi; norm_num [Active,Part27.lastDebit] <;> omega)
 private theorem short07:Part27.prefixBound 14 7 527 < Part27.mass:=
-  short_rect (by decide) (by intros; omega)
+  projected_rect (by decide) (by intros; omega)
+    (by intro i hi; norm_num [Active,Part27.lastDebit] <;> omega)
 private theorem short08:Part27.prefixBound 15 7 538 < Part27.mass:=
-  short_rect (by decide) (by intros; omega)
+  projected_rect (by decide) (by intros; omega)
+    (by intro i hi; norm_num [Active,Part27.lastDebit] <;> omega)
 private theorem short09:Part27.prefixBound 16 7 549 < Part27.mass:=
-  short_rect (by decide) (by intros; omega)
+  projected_rect (by decide) (by intros; omega)
+    (by intro i hi; norm_num [Active,Part27.lastDebit] <;> omega)
 private theorem short10:Part27.prefixBound 17 7 561 < Part27.mass:=
-  short_rect (by decide) (by intros; omega)
+  projected_rect (by decide) (by intros; omega)
+    (by intro i hi; norm_num [Active,Part27.lastDebit] <;> omega)
 private theorem short11:Part27.prefixBound 18 7 575 < Part27.mass:=
-  short_rect (by decide) (by intros; omega)
+  projected_rect (by decide) (by intros; omega)
+    (by intro i hi; norm_num [Active,Part27.lastDebit] <;> omega)
 private theorem short12:Part27.prefixBound 19 7 590 < Part27.mass:=
-  short_rect (by decide) (by intros; omega)
+  projected_rect (by decide) (by intros; omega)
+    (by intro i hi; norm_num [Active,Part27.lastDebit] <;> omega)
 private theorem short13:Part27.prefixBound 20 7 607 < Part27.mass:=
-  short_rect (by decide) (by intros; omega)
+  projected_rect (by decide) (by intros; omega)
+    (by intro i hi; norm_num [Active,Part27.lastDebit] <;> omega)
 private theorem short14:Part27.prefixBound 21 7 627 < Part27.mass:=
-  short_rect (by decide) (by intros; omega)
+  projected_rect (by decide) (by intros; omega)
+    (by intro i hi; norm_num [Active,Part27.lastDebit] <;> omega)
 private theorem short15:Part27.prefixBound 22 7 650 < Part27.mass:=
-  short_rect (by decide) (by intros; omega)
+  projected_rect (by decide) (by intros; omega)
+    (by intro i hi; norm_num [Active,Part27.lastDebit] <;> omega)
 private theorem short16:Part27.prefixBound 23 7 678 < Part27.mass:=
-  short_rect (by decide) (by intros; omega)
+  projected_rect (by decide) (by intros; omega)
+    (by intro i hi; norm_num [Active,Part27.lastDebit] <;> omega)
 private theorem short17:Part27.prefixBound 24 7 714 < Part27.mass:=
-  short_rect (by decide) (by intros; omega)
+  projected_rect (by decide) (by intros; omega)
+    (by intro i hi; norm_num [Active,Part27.lastDebit] <;> omega)
 private theorem short18:Part27.prefixBound 25 7 762 < Part27.mass:=
-  short_rect (by decide) (by intros; omega)
+  projected_rect (by decide) (by intros; omega)
+    (by intro i hi; norm_num [Active,Part27.lastDebit] <;> omega)
 private theorem short19:Part27.prefixBound 26 7 840 < Part27.mass:=
-  short_rect (by decide) (by intros; omega)
+  projected_rect (by decide) (by intros; omega)
+    (by intro i hi; norm_num [Active,Part27.lastDebit] <;> omega)
 private theorem short20:Part27.prefixBound 9 8 533 < Part27.mass:=
-  short_rect (by decide) (by intros; omega)
+  projected_rect (by decide) (by intros; omega)
+    (by intro i hi; norm_num [Active,Part27.lastDebit] <;> omega)
 private theorem short21:Part27.prefixBound 10 8 543 < Part27.mass:=
-  short_rect (by decide) (by intros; omega)
+  projected_rect (by decide) (by intros; omega)
+    (by intro i hi; norm_num [Active,Part27.lastDebit] <;> omega)
 private theorem short22:Part27.prefixBound 11 8 554 < Part27.mass:=
-  short_rect (by decide) (by intros; omega)
+  projected_rect (by decide) (by intros; omega)
+    (by intro i hi; norm_num [Active,Part27.lastDebit] <;> omega)
 private theorem short23:Part27.prefixBound 12 8 566 < Part27.mass:=
-  short_rect (by decide) (by intros; omega)
+  projected_rect (by decide) (by intros; omega)
+    (by intro i hi; norm_num [Active,Part27.lastDebit] <;> omega)
 private theorem short24:Part27.prefixBound 13 8 578 < Part27.mass:=
-  short_rect (by decide) (by intros; omega)
+  projected_rect (by decide) (by intros; omega)
+    (by intro i hi; norm_num [Active,Part27.lastDebit] <;> omega)
 private theorem short25:Part27.prefixBound 14 8 593 < Part27.mass:=
-  short_rect (by decide) (by intros; omega)
+  projected_rect (by decide) (by intros; omega)
+    (by intro i hi; norm_num [Active,Part27.lastDebit] <;> omega)
 private theorem short26:Part27.prefixBound 15 8 608 < Part27.mass:=
-  short_rect (by decide) (by intros; omega)
+  projected_rect (by decide) (by intros; omega)
+    (by intro i hi; norm_num [Active,Part27.lastDebit] <;> omega)
 private theorem short27:Part27.prefixBound 16 8 626 < Part27.mass:=
-  short_rect (by decide) (by intros; omega)
+  projected_rect (by decide) (by intros; omega)
+    (by intro i hi; norm_num [Active,Part27.lastDebit] <;> omega)
 private theorem short28:Part27.prefixBound 17 8 647 < Part27.mass:=
-  short_rect (by decide) (by intros; omega)
+  projected_rect (by decide) (by intros; omega)
+    (by intro i hi; norm_num [Active,Part27.lastDebit] <;> omega)
 private theorem short29:Part27.prefixBound 18 8 670 < Part27.mass:=
-  short_rect (by decide) (by intros; omega)
+  projected_rect (by decide) (by intros; omega)
+    (by intro i hi; norm_num [Active,Part27.lastDebit] <;> omega)
 private theorem short30:Part27.prefixBound 19 8 699 < Part27.mass:=
-  short_rect (by decide) (by intros; omega)
+  projected_rect (by decide) (by intros; omega)
+    (by intro i hi; norm_num [Active,Part27.lastDebit] <;> omega)
 private theorem short31:Part27.prefixBound 20 8 734 < Part27.mass:=
-  short_rect (by decide) (by intros; omega)
+  projected_rect (by decide) (by intros; omega)
+    (by intro i hi; norm_num [Active,Part27.lastDebit] <;> omega)
 private theorem short32:Part27.prefixBound 21 8 781 < Part27.mass:=
-  short_rect (by decide) (by intros; omega)
+  projected_rect (by decide) (by intros; omega)
+    (by intro i hi; norm_num [Active,Part27.lastDebit] <;> omega)
 private theorem short33:Part27.prefixBound 22 8 850 < Part27.mass:=
-  short_rect (by decide) (by intros; omega)
+  projected_rect (by decide) (by intros; omega)
+    (by intro i hi; norm_num [Active,Part27.lastDebit] <;> omega)
 private theorem short34:Part27.prefixBound 7 9 579 < Part27.mass:=
-  short_rect (by decide) (by intros; omega)
+  projected_rect (by decide) (by intros; omega)
+    (by intro i hi; norm_num [Active,Part27.lastDebit] <;> omega)
 private theorem short35:Part27.prefixBound 8 9 592 < Part27.mass:=
-  short_rect (by decide) (by intros; omega)
+  projected_rect (by decide) (by intros; omega)
+    (by intro i hi; norm_num [Active,Part27.lastDebit] <;> omega)
 private theorem short36:Part27.prefixBound 9 9 607 < Part27.mass:=
-  short_rect (by decide) (by intros; omega)
+  projected_rect (by decide) (by intros; omega)
+    (by intro i hi; norm_num [Active,Part27.lastDebit] <;> omega)
 private theorem short37:Part27.prefixBound 10 9 623 < Part27.mass:=
-  short_rect (by decide) (by intros; omega)
+  projected_rect (by decide) (by intros; omega)
+    (by intro i hi; norm_num [Active,Part27.lastDebit] <;> omega)
 private theorem short38:Part27.prefixBound 11 9 641 < Part27.mass:=
-  short_rect (by decide) (by intros; omega)
+  projected_rect (by decide) (by intros; omega)
+    (by intro i hi; norm_num [Active,Part27.lastDebit] <;> omega)
 private theorem short39:Part27.prefixBound 12 9 661 < Part27.mass:=
-  short_rect (by decide) (by intros; omega)
+  projected_rect (by decide) (by intros; omega)
+    (by intro i hi; norm_num [Active,Part27.lastDebit] <;> omega)
 private theorem short40:Part27.prefixBound 13 9 685 < Part27.mass:=
-  short_rect (by decide) (by intros; omega)
+  projected_rect (by decide) (by intros; omega)
+    (by intro i hi; norm_num [Active,Part27.lastDebit] <;> omega)
 private theorem short41:Part27.prefixBound 14 9 714 < Part27.mass:=
-  short_rect (by decide) (by intros; omega)
+  projected_rect (by decide) (by intros; omega)
+    (by intro i hi; norm_num [Active,Part27.lastDebit] <;> omega)
 private theorem short42:Part27.prefixBound 15 9 748 < Part27.mass:=
-  short_rect (by decide) (by intros; omega)
+  projected_rect (by decide) (by intros; omega)
+    (by intro i hi; norm_num [Active,Part27.lastDebit] <;> omega)
 private theorem short43:Part27.prefixBound 16 9 794 < Part27.mass:=
-  short_rect (by decide) (by intros; omega)
+  projected_rect (by decide) (by intros; omega)
+    (by intro i hi; norm_num [Active,Part27.lastDebit] <;> omega)
 private theorem short44:Part27.prefixBound 17 9 859 < Part27.mass:=
-  short_rect (by decide) (by intros; omega)
+  projected_rect (by decide) (by intros; omega)
+    (by intro i hi; norm_num [Active,Part27.lastDebit] <;> omega)
 private theorem short45:Part27.prefixBound 6 10 675 < Part27.mass:=
-  short_rect (by decide) (by intros; omega)
+  projected_rect (by decide) (by intros; omega)
+    (by intro i hi; norm_num [Active,Part27.lastDebit] <;> omega)
 private theorem short46:Part27.prefixBound 7 10 699 < Part27.mass:=
-  short_rect (by decide) (by intros; omega)
+  projected_rect (by decide) (by intros; omega)
+    (by intro i hi; norm_num [Active,Part27.lastDebit] <;> omega)
 private theorem short47:Part27.prefixBound 8 10 729 < Part27.mass:=
-  short_rect (by decide) (by intros; omega)
+  projected_rect (by decide) (by intros; omega)
+    (by intro i hi; norm_num [Active,Part27.lastDebit] <;> omega)
 private theorem short48:Part27.prefixBound 9 10 765 < Part27.mass:=
-  short_rect (by decide) (by intros; omega)
+  projected_rect (by decide) (by intros; omega)
+    (by intro i hi; norm_num [Active,Part27.lastDebit] <;> omega)
 private theorem short49:Part27.prefixBound 10 10 814 < Part27.mass:=
-  short_rect (by decide) (by intros; omega)
+  projected_rect (by decide) (by intros; omega)
+    (by intro i hi; norm_num [Active,Part27.lastDebit] <;> omega)
 inductive PrefixCase:ℕ → ℕ → ℕ → ℕ → Prop where
   | row01:PrefixCase 24 6 600 156336393709527404
   | row02:PrefixCase 25 6 621 152423109568630970

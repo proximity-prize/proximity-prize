@@ -28,10 +28,11 @@ def lastB:ℕ → ℕ
   | 8 => 23
   | 9 => 18
   | 10 => 12
+  | 11 => 4
   | _ => 0
 
 def State (b j:ℕ):Prop:=
-  (b = 0 ∧ j = 0) ∨ (3 ≤ j ∧ j ≤ 10 ∧ j ≤ 3*b ∧ b ≤ lastB j)
+  (b = 0 ∧ j = 0) ∨ (3 ≤ j ∧ j ≤ 11 ∧ j ≤ 3*b ∧ b ≤ lastB j)
 
 variable {w:Word} {H:Head w} {b j:ℕ}
 
@@ -52,89 +53,21 @@ theorem sum_eq (d:ℕ → ℕ) (n:ℕ) :
     rfl
 
 def Needed (b j:ℕ):=
-  mass ≤ 10*supportSize + prefixMass (earlyLayer b j) 93407
+  mass ≤ 10*supportSize + prefixMass (earlyLayer b j) 93380
 
 private theorem reject {a i p q r:ℕ} (hne:Needed b j)
     (hb:a ≤ b) (hj:i ≤ j) (h:RowCheck a i 11 p q r)
     (h₁: ∀ u ≤ p,13920-u*i ≤ 32160-u*a)
     (h₂: ∀ u,p < u → u ≤ q → 32160-u*a ≤ 13920-u*i):False:=
-  (certify h h₁ h₂ (early_caps hb hj) 93407).not_ge hne
+  (certify h h₁ h₂ (early_caps hb hj) 93380).not_ge hne
 
-/-- The only row requiring the ceiling on the last variable. -/
-private theorem same_rectangle (x y z:ℕ) :
-    Part28.rectCount x y z = (Part27.rectangle x y z).card:=by
-  let A:= (range (min z (y/3)+1)).sigma fun d =>
-    (range ((y-3*d)/2+1)).sigma fun c => range (y-3*d-2*c+1)
-  have h: (Part27.rectangle x y z).card =
-      ∑ q ∈ A,(max x y - q.1 - q.2.1 - q.2.2 + 1):=by
-    simp only [A,Part27.rectangle,card_sigma,card_range,sum_sigma]
-  rw [h]
-  unfold Part28.rectCount
-  refine sum_bij (fun q _ => (⟨q.2.2,q.2.1,q.1⟩:Σ _:ℕ,Σ _:ℕ,ℕ)) ?_ ?_ ?_ ?_
-  · rintro ⟨a,c,d⟩ hq
-    simp only [A,mem_sigma,mem_range]
-    simp only [mem_filter,Part28.mem_triples] at hq
-    omega
-  · rintro ⟨a,c,d⟩ _ ⟨a',c',d'⟩ _ he
-    have h₀:a = a' :=congrArg (fun t:Σ _:ℕ,Σ _:ℕ,ℕ => t.2.2) he
-    have h₁:c = c' :=congrArg (fun t:Σ _:ℕ,Σ _:ℕ,ℕ => t.2.1) he
-    have h₂:d = d' :=congrArg (fun t:Σ _:ℕ,Σ _:ℕ,ℕ => t.1) he
-    rw [h₀,h₁,h₂]
-  · rintro ⟨d,c,a⟩ hq
-    simp only [A,mem_sigma,mem_range] at hq
-    exact ⟨(a,c,d),mem_filter.mpr ⟨Part28.mem_triples.mpr (by omega),show d ≤ z by omega⟩,rfl⟩
-  · rintro ⟨a,c,d⟩ hq
-    have:=Part28.mem_triples.mp (mem_filter.mp hq).1
-    change max x y+1-(a+c+d) = max x y-d-c-a+1
-    omega
-
-private def tight (n:ℕ):=Nat.rec (motive:=fun _ => ℕ) 0
-  (fun i s => s + min supportSize
-    (Proof07.Prefix.rectFast (32160-(i+1)*4) (13920-(i+1)*11) (4320-(i+1)*3))) n
-
-private theorem tight_bound (n:ℕ):prefixMass (earlyLayer 4 11) n ≤ tight n:=by
-  induction n with
-  | zero =>
-    rw [show prefixMass (earlyLayer 4 11) 0 = 0 by simp [prefixMass]]
-    exact Nat.zero_le _
-  | succ n ih =>
-    rw [Proof08.pref_step]
-    change _ ≤ tight n + min supportSize
-      (Proof07.Prefix.rectFast (32160-(n+1)*4) (13920-(n+1)*11) (4320-(n+1)*3))
-    refine Nat.add_le_add ih ?_
-    rw [← Proof07.Prefix.rect_eq,← same_rectangle]
-    unfold earlyLayer
-    split
-    · exact Nat.zero_le _
-    · exact min_le_min le_rfl (min_le_right _ _)
-
-set_option maxHeartbeats 7000000 in
-private theorem tight_short:10*supportSize + tight 1265 < mass:=by
-  decide +kernel
-
-theorem no_four_eleven: ¬ Needed 4 11:=by
-  intro h
-  have hstop:prefixMass (earlyLayer 4 11) 1265 = prefixMass (earlyLayer 4 11) 93407:=by
-    unfold prefixMass
-    apply sum_subset (range_mono (by decide:1265 ≤ 93407))
-    intro i hi hn
-    have h' :13920 < (i+1)*11:=by rw [mem_range] at hn; omega
-    exact (early_caps (le_refl 4) (le_refl 11)).stop _ (Or.inr h')
-  unfold Needed at h
-  rw [← hstop] at h
-  exact tight_short.not_ge (h.trans (Nat.add_le_add_left (tight_bound _) _))
-
+-- The new mass admits (4,11). The retained part will be empty
+-- there by the transverse order test at layer 1069.
 theorem allowed (h:Needed b j) (hj:3 ≤ j) (hi:j ≤ 3*b):State b j:=by
-  have hj' :j ≤ 10:=by
+  have hj' : j ≤ 11:=by
     by_contra! bad
-    by_cases hj12:12 ≤ j
-    · exact reject (p:=1160) (q:=1160) (r:=1160) h (by omega:4 ≤ b) hj12
+    exact reject (p:=1160) (q:=1160) (r:=1160) h (by omega:4 ≤ b) (by omega:12 ≤ j)
         (by unfold RowCheck; decide) (by intros; omega) (by intros; omega)
-    by_cases hb5:5 ≤ b
-    · exact reject (p:=1265) (q:=1265) (r:=1265) h hb5 (by omega:11 ≤ j)
-        (by unfold RowCheck; decide) (by intros; omega) (by intros; omega)
-    rw [show b = 4 by omega,show j = 11 by omega] at h
-    exact no_four_eleven h
   refine Or.inr ⟨hj,hj',hi,?_⟩
   by_contra! bad
   interval_cases j
@@ -162,6 +95,9 @@ theorem allowed (h:Needed b j) (hj:3 ≤ j) (hi:j ≤ 3*b):State b j:=by
   · have hb:13 ≤ b:=bad
     exact reject (p:=1392) (q:=1392) (r:=1392) h hb (le_refl 10)
       (by unfold RowCheck; decide) (by intros; omega) (by intros; omega)
+  · have hb:5 ≤ b:=bad
+    exact reject (p:=1265) (q:=1265) (r:=1265) h hb (le_refl 11)
+        (by unfold RowCheck; decide) (by intros; omega) (by intros; omega)
 
 theorem subproduct (h:H.state b j):State b j:=by
   obtain ⟨h,S,hS,rfl,rfl⟩:=h
