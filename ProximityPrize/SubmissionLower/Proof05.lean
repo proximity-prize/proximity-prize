@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.Dual84
 import ProximityPrize.SubmissionLower.Port79_25
 import ProximityPrize.SubmissionLower.Port79_28
 import ProximityPrize.SubmissionLower.Port79_41
@@ -180,34 +181,34 @@ theorem Forced.of_dvd {f g:Jet F} {d:ℕ} (h:Forced U f d) (hd:g ∣ f) :
   fun r W hW => (pow_dvd_pow_of_dvd hd _).trans (h r W hW)
 
 /-- S captures all positive-top equations of delay at most ten, up to
-associates. A single layer-333 row suffices to make this a finite choice. -/
+associates. A single layer-307 row suffices to make this a finite choice. -/
 structure EarlySet (U:ℕ → Set (Jet F)) (S:Finset (Jet F)):Prop where
   irr: ∀ f ∈ S,Irreducible f
   top: ∀ f ∈ S,0 < (shape4 f).t ∧ (shape4 f).t < K1.p
   rel: ∀ f ∈ S,∀ g ∈ S,f ≠ g → IsRelPrime f g
-  powers:Forced U (∏ f ∈ S,f) 10
-  all: ∀ f:Jet F,Irreducible f → 0 < (shape4 f).t → Forced U f 10 →
+  powers:Forced U (∏ f ∈ S,f) 14
+  all: ∀ f:Jet F,Irreducible f → 0 < (shape4 f).t → Forced U f 14 →
     ∃ g ∈ S,Associated f g
 
-theorem early_set {Q:Jet F} (hn:Q ≠ 0) (hq:Q ∈ U 333)
+theorem early_set {Q:Jet F} (hn:Q ≠ 0) (hq:Q ∈ U 307)
     (ht: (shape4 Q).t < K1.p) :
-    ∃ S,EarlySet U S ∧ (∏ f ∈ S,f)^323 ∣ Q:=by
+    ∃ S,EarlySet U S ∧ (∏ f ∈ S,f)^293 ∣ Q:=by
   obtain ⟨T,hT⟩:=radical_exists hn
-  let S:=T.filter fun f => 0 < (shape4 f).t ∧ Forced U f 10
+  let S:=T.filter fun f => 0 < (shape4 f).t ∧ Forced U f 14
   have sub:S ⊆ T:=filter_subset _ _
   have rel (f) (hf:f ∈ S) (g) (hg:g ∈ S):=hT.rel f (sub hf) g (sub hg)
-  have pow:Forced U (∏ f ∈ S,f) 10:=by
+  have pow:Forced U (∏ f ∈ S,f) 14:=by
     intro r W hW
     rw [← Finset.prod_pow]
     refine Finset.prod_dvd_of_isRelPrime ?_ ?_
     · intro f hf g hg hne
       exact (rel f hf g hg hne).pow_left.pow_right
     · exact fun f hf => (mem_filter.mp hf).2.2 r W hW
-  refine ⟨S,⟨fun f hf => hT.irr f (sub hf),?_,rel,pow,?_⟩,pow 333 Q hq⟩
+  refine ⟨S,⟨fun f hf => hT.irr f (sub hf),?_,rel,pow,?_⟩,pow 307 Q hq⟩
   · intro f hf
     exact ⟨(mem_filter.mp hf).2.1,(box_dvd hn (hT.member (sub hf))).2.2.trans_lt ht⟩
   · intro f hi hpos hd
-    have hdiv:f ∣ Q:= (dvd_pow_self f (by decide:333-10 ≠ 0)).trans (hd 333 Q hq)
+    have hdiv:f ∣ Q:= (dvd_pow_self f (by decide:307-14 ≠ 0)).trans (hd 307 Q hq)
     obtain ⟨g,hg,ha⟩:=hT.all f hi hdiv
     have hgt:=hpos.trans_le (box_dvd (hT.irr g hg).ne_zero ha.dvd).2.2
     exact ⟨g,mem_filter.mpr ⟨hg,hgt,hd.of_dvd ha.symm.dvd⟩,ha⟩
@@ -215,19 +216,19 @@ theorem early_set {Q:Jet F} (hn:Q ≠ 0) (hq:Q ∈ U 333)
 variable {S:Finset (Jet F)}
 
 theorem EarlySet.forced (hs:EarlySet U S) {f:Jet F} (hf:f ∈ S) :
-    Forced U f 10:=hs.powers.of_dvd (dvd_prod_of_mem (fun x => x) hf)
+    Forced U f 14:=hs.powers.of_dvd (dvd_prod_of_mem (fun x => x) hf)
 
 theorem EarlySet.not_forced (hs:EarlySet U S) {P:Ideal (Jet F)}
     (hout: (∏ f ∈ S,f) ∉ P) {g:Jet F} (hi:Irreducible g)
-    (ht:0 < (shape4 g).t) (hP:g ∈ P): ¬ Forced U g 10:=by
+    (ht:0 < (shape4 g).t) (hP:g ∈ P): ¬ Forced U g 14:=by
   intro h
   obtain ⟨f,hf,ha⟩:=hs.all g hi ht h
   exact hout (P.mem_of_dvd (ha.dvd.trans (dvd_prod_of_mem (fun x => x) hf)) hP)
 
 theorem EarlySet.size (hs:EarlySet U S)
-    (hb:Part28.DelayBudget S Part41.weight (fun _ => 10)) :
-    (∑ f ∈ S,Part41.weight f) ≤ 63 ∧ S.card ≤ 3:=by
-  have hw:=Part28.early_weight S Part41.weight (fun _ => 10) hb (fun _ _ => le_rfl)
+    (hb:Part28.DelayBudget S Part41.weight (fun _ => 14)) :
+    (∑ f ∈ S,Part41.weight f) ≤ 70 ∧ S.card ≤ 4:=by
+  have hw:=Part28.early_weight S Part41.weight (fun _ => 14) hb (fun _ _ => le_rfl)
   have hmin (f:Jet F) (hf:f ∈ S):16 ≤ Part41.weight f:=by
     have hpos:1 ≤ (shape4 f).b:=one_le_totalDegree_of_irreducible (hs.irr f hf)
     have ht:= (hs.top f hf).1
@@ -244,7 +245,7 @@ theorem EarlySet.size (hs:EarlySet U S)
       omega
     unfold Part41.weight
     omega
-  have h:S.card * 16 ≤ 63:=by
+  have h:S.card * 16 ≤ 70:=by
     calc
       _ = ∑ _f ∈ S,16:=by rw [sum_const,smul_eq_mul]
       _ ≤ _:= (sum_le_sum hmin).trans hw
@@ -334,7 +335,7 @@ theorem full_assignment [CharP F K1.p] [Infinite F] {J:Part41.Columns}
     (hs: ∃ t,Part41.sourceMass - 3*Part41.supportSize ≤
       Part41.prefixMass (Part41.ranks D J) t) :
     ∃ (W G:Jet F),∃ A part,W ≠ 0 ∧ InBox (shape4 W) Part41.bank ∧
-      Part41.OnAll D 495 W ∧ Block D G ⟨129,56,17⟩ A part:=by
+      Part41.OnAll D 456 W ∧ Block D G ⟨141,61,18⟩ A part:=by
   obtain ⟨W,G,hn,hw,ho,hg,hb',hm⟩:=
     Part41.full_equation_and_block D hd hb hc hht hpc hs
   obtain ⟨A,part,hp⟩:=block_assignment D hg hb' hm
@@ -343,11 +344,11 @@ theorem full_assignment [CharP F K1.p] [Infinite F] {J:Part41.Columns}
 theorem divided_assignment [CharP F K1.p]
     (hht: ∀ i ∈ D.T,(D.P i).height = 2)
     {W E:Jet F} (hn:W ≠ 0) (hbox:InBox (shape4 W) Part41.bank)
-    (hw:Part41.OnAll D 484 W) (hshape:InBox ⟨2,4,1⟩ (shape4 E))
-    (hd:E ^ 484 ∣ W) (he: ∀ i ∈ D.T,E ∉ D.P i) :
-    ∃ (R G:Jet F),∃ A part,W = E ^ 484 * R ∧ R ≠ 0 ∧
-      InBox (shape4 R) (Part41.residual (shape4 E) 484) ∧
-      Part41.OnAll D 484 R ∧ Block D G ⟨128,49,15⟩ A part:=by
+    (hw:Part41.OnAll D 439 W) (hshape:InBox ⟨1,3,1⟩ (shape4 E))
+    (hd:E ^ 439 ∣ W) (he: ∀ i ∈ D.T,E ∉ D.P i) :
+    ∃ (R G:Jet F),∃ A part,W = E ^ 439 * R ∧ R ≠ 0 ∧
+      InBox (shape4 R) (Part41.residual (shape4 E) 439) ∧
+      Part41.OnAll D 439 R ∧ Block D G ⟨144,57,17⟩ A part:=by
   obtain ⟨R,G,hr,hrn,hrb,ho,hg,hgb,hm⟩:=
     Part41.divided_equation_and_block D hht hn hbox hw hshape hd he
   obtain ⟨A,part,hp⟩:=block_assignment D hg hgb hm
@@ -431,8 +432,8 @@ variable {F:Type*} [Field F]
 indices. In particular the sum of the small degrees is the true debit. -/
 structure SplitAt (m:ℕ) (W H:Jet F) (n:ℕ) (v:ℕ → Jet F):Prop where
   eq:W = H * (∏ i ∈ range n,v i)
-  large: ∀ f:Jet F,Irreducible f → f ∣ H → m ≤ Part41.weight f
-  small: ∀ i ∈ range n,Irreducible (v i) ∧ Part41.weight (v i) < m
+  large: ∀ f:Jet F,Irreducible f → f ∣ H → Dual84.Large m (shape4 f).b (shape4 f).j
+  small: ∀ i ∈ range n,Irreducible (v i) ∧ ¬ Dual84.Large m (shape4 (v i)).b (shape4 (v i)).j
 
 theorem split_at (m:ℕ) {W:Jet F} (hn:W ≠ 0) :
     ∃ H n v,SplitAt m W H n v:=by
@@ -443,7 +444,7 @@ theorem split_at (m:ℕ) {W:Jet F} (hn:W ≠ 0) :
       (hf.not_isUnit (isUnit_of_dvd_unit hd hu)).elim,by simp⟩
   | h₃ a p ha hp ih =>
     obtain ⟨H,n,v,h⟩:=ih ha
-    by_cases hbig:m ≤ Part41.weight p
+    by_cases hbig:Dual84.Large m (shape4 p).b (shape4 p).j
     · refine ⟨p*H,n,v,?_,?_,h.small⟩
       · rw [mul_assoc,← h.eq]
       · intro f hf hd
@@ -452,7 +453,7 @@ theorem split_at (m:ℕ) {W:Jet F} (hn:W ≠ 0) :
           · exact (hf.not_isUnit hu).elim
           have hb:=box_dvd hf.ne_zero he.dvd
           unfold InBox at hb
-          unfold Part41.weight at hbig ⊢
+          unfold Dual84.Large at hbig ⊢
           omega
         · exact h.large f hf hfH
     · let v' (i:ℕ):=if i = n then p else v i
@@ -466,7 +467,7 @@ theorem split_at (m:ℕ) {W:Jet F} (hn:W ≠ 0) :
       · intro i hi
         by_cases he:i = n
         · rw [he,show v' n = p by simp [v']]
-          exact ⟨hp.irreducible,lt_of_not_ge hbig⟩
+          exact ⟨hp.irreducible,hbig⟩
         · rw [show v' i = v i from if_neg he]
           exact h.small i (mem_range.mpr (by have:=mem_range.mp hi; omega))
 
@@ -509,14 +510,14 @@ theorem escape {f:Jet F} {d:ℕ} (h: ¬ Forced U f d) :
 variable (D:Part41.Surfaces F ι)
 
 /-- DirectInput obtained from a failure of divisibility on the actual
-generators. In the default case d=10 this failure follows from incidence. -/
+generators. In the default case d=14 this failure follows from incidence. -/
 theorem direct_of_escape (hs:EarlySet U S)
     (hout: ∀ i ∈ D.T,(∏ f ∈ S,f) ∉ D.P i)
     (hu: ∀ r,∀ W ∈ U r,InBox (shape4 W) Part41.bank ∧ Part41.OnAll D (r-3) W)
     {f:Jet F} (hi:Irreducible f) (ht:0 < (shape4 f).t) (hp: (shape4 f).t < K1.p)
     {u cost d:ℕ} (hd:10 ≤ d) (hes: ¬ Forced U f d)
     (hprice:u * B_A (Part41.chart (shape4 f)) (Part41.ch (shape4 f))
-      (Part41.clip (Part41.residual (shape4 (∏ g ∈ S,g)) (d+1-10))) ≤ (d+1-3)*cost) :
+      (Part41.clip (Part41.residual (shape4 (∏ g ∈ S,g)) (d+1-14))) ≤ (d+1-3)*cost) :
     Part41.DirectInput D u f cost:=by
   by_cases hx: ∀ i ∈ D.T,f ∉ D.P i
   · exact Or.inl hx
@@ -527,22 +528,7 @@ theorem direct_of_escape (hs:EarlySet U S)
     (fun h => hout i hiT ((D.P i).mem_of_dvd h hm))
   exact Or.inr (Or.inr ⟨hi,ht,hp,W,∏ g ∈ S,g,a,d+1,r,by omega,hr,
     (hu r W hw).1,(hu r W hw).2,hfa,hnext,hrel,hout,
-    (pow_dvd_pow _ (by omega:d+1-10 ≤ r-10)).trans (hs.powers r W hw),hprice⟩)
-
-theorem direct_eleven (hs:EarlySet U S)
-    (hout: ∀ i ∈ D.T,(∏ f ∈ S,f) ∉ D.P i)
-    (hu: ∀ r,∀ W ∈ U r,InBox (shape4 W) Part41.bank ∧ Part41.OnAll D (r-3) W)
-    {f:Jet F} (hi:Irreducible f) (ht:0 < (shape4 f).t) (hp: (shape4 f).t < K1.p)
-    {u cost:ℕ}
-    (hprice:u * B_A (Part41.chart (shape4 f)) (Part41.ch (shape4 f))
-      (Part41.clip (Part41.residual (shape4 (∏ g ∈ S,g)) 1)) ≤ 8*cost) :
-    Part41.DirectInput D u f cost:=by
-  by_cases hx: ∀ i ∈ D.T,f ∉ D.P i
-  · exact Or.inl hx
-  push Not at hx
-  obtain ⟨i,hiT,hm⟩:=hx
-  exact direct_of_escape D hs hout hu hi ht hp le_rfl (hs.not_forced (hout i hiT) hi ht hm)
-    hprice
+    (pow_dvd_pow _ (by omega:d+1-14 ≤ r-14)).trans (hs.powers r W hw),hprice⟩)
 
 /-- Apply Part41 at a *constructed* partition and a multiplicity-preserving
 split. These are the two independent factorizations in §9. -/
@@ -560,7 +546,7 @@ theorem retained_accounting [CharP F K1.p] [Infinite F] [DecidableEq ι]
     (hl: ∀ f:Jet F,Irreducible f → f ∣ G → (∃ i ∈ D.T,f ∈ D.P i) →
       (shape4 f).t = 0 → LinearLift D f)
     (cost:Jet F → ℕ)
-    (hsmall: ∀ f:Jet F,Irreducible f → f ∣ W → Part41.weight f < m →
+    (hsmall: ∀ f:Jet F,Irreducible f → f ∣ W → ¬ Dual84.Large m (shape4 f).b (shape4 f).j →
       Part41.DirectInput D u f (cost f)) :
     ∃ A part H n v,Block D G c A part ∧ SplitAt m W H n v ∧
       1920*u*r * (∑ i ∈ D.T,D.w i) ≤
@@ -572,7 +558,7 @@ theorem retained_accounting [CharP F K1.p] [Infinite F] [DecidableEq ι]
     (fun f hf => hl f (ba.irr f hf) (ba.dvd f hf) (ba.used f hf))
   refine ⟨A,part,H,n,v,ba,sp,?_⟩
   rw [sp.eq] at hn hbox ho
-  refine Part41.retained_price D hpair ha hd hb hcard hht hpc mode hs
+  refine Dual84.retained_price D hpair ha hd hb hcard hht hpc mode hs
     A part chartOf ba.fibres.cover ba.fibres.disjoint charts H (range n) v
     (fun i => cost (v i)) hn hbox ho sp.large ?_
   intro i hi

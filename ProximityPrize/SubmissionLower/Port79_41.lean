@@ -273,15 +273,15 @@ theorem mass_through (f:Jets F):mass D (through D f) f = mass D D.T f:=by
   rw [D.outside i hi f hout,zero_mul]
 
 /-- Positive-top price, with the loss of three layers from allocation 01.
-The optional division is by E^(e-10). One may take E=1 throughout. -/
+The optional division is by E^(e-14). One may take E=1 throughout. -/
 theorem derivative_price [CharP F K1.p] (hpair:MixedPairs D)
     {f W E:Jets F} {a e l:ℕ}
     (hf:Irreducible f) (ht:0 < (shape4 f).t) (hp: (shape4 f).t < K1.p)
     (he:10 < e) (hl:a + e ≤ l) (hW:InBox (shape4 W) bank)
     (hm:OnAll D (l-3) W) (hfa:f ^ a ∣ W) (hnext: ¬ f ^ (a+1) ∣ W)
-    (hrel:IsRelPrime f E) (hE: ∀ i ∈ D.T,E ∉ D.P i) (hd:E ^ (e-10) ∣ W) :
+    (hrel:IsRelPrime f E) (hE: ∀ i ∈ D.T,E ∉ D.P i) (hd:E ^ (e-14) ∣ W) :
     1920 * (e-3) * mass D D.T f ≤
-      B_A (chart (shape4 f)) (ch (shape4 f)) (clip (residual (shape4 E) (e-10))):=by
+      B_A (chart (shape4 f)) (ch (shape4 f)) (clip (residual (shape4 E) (e-14))):=by
   obtain ⟨q,hq,hcop,hb,hr⟩:=derivative_companion D hf ht hp hW
     (onAll_mono D hm (show e-3+a ≤ l-3 by omega)) hfa hnext hrel hE hd
   have hsub:through D f ⊆ D.T:=fun _ hi => ((mem_through D).mp hi).1
@@ -382,7 +382,7 @@ theorem lower_price (hpair:MixedPairs D) {f L:Jets F}
 /-! ## Two transverse coordinates and the companion mass test -/
 
 def supportSize:ℕ:=1911342284634230
-def sourceMass:ℕ:=635206124966207077
+def sourceMass:ℕ:=586102793702348689
 
 def prefixMass (n:ℕ → ℕ) (k:ℕ):ℕ:= ∑ i ∈ range k,n (i+1)
 
@@ -447,7 +447,7 @@ private theorem prefix_mono (n:ℕ → ℕ):Monotone (prefixMass n):=by
 
 /-- The two choices of simultaneous order in allocation 01. -/
 theorem simultaneous_positive {n:ℕ → ℕ} (hn:Antitone n) (h0:n 0 = supportSize)
-    {r shift:ℕ} (hcase: (r = 495 ∧ shift = 3) ∨ (r = 484 ∧ shift = 10))
+    {r shift:ℕ} (hcase: (r = 456 ∧ shift = 3) ∨ (r = 439 ∧ shift = 14))
     (hl:Losses n r) (hs: ∃ t,sourceMass - shift * supportSize ≤ prefixMass n t) :
     0 < n r:=by
   obtain ⟨t,ht⟩:=hs
@@ -537,8 +537,8 @@ def Certified (m u k:ℕ):Prop:=
   3*k*supportSize + (k+2)*quartic m u k + 3*tailBound m u k <
     3*(sourceMass - 3*supportSize) + (k+2)*supportSize
 
-theorem full_cert:Certified 300 315 423:=by unfold Certified; decide
-theorem divided_cert:Certified 260 300 415:=by unfold Certified; decide
+theorem full_cert:Certified 350 306 405:=by unfold Certified; decide
+theorem divided_cert:Certified 313 293 399:=by unfold Certified; decide
 
 theorem incompatible_volume {n:ℕ → ℕ} {m u k:ℕ} (hc:Certified m u k)
     (hn:Antitone n) (h0:n 0 = supportSize) (hl:Losses n k)
@@ -703,7 +703,7 @@ theorem losses_of_prime_cases [CharP F K1.p] [Infinite F]
   exact h
 
 theorem simultaneous_equation (hb:BankColumns J) (hcard:J.card = supportSize)
-    {r shift:ℕ} (hcase: (r = 495 ∧ shift = 3) ∨ (r = 484 ∧ shift = 10))
+    {r shift:ℕ} (hcase: (r = 456 ∧ shift = 3) ∨ (r = 439 ∧ shift = 14))
     (hl:Losses (ranks D J) r)
     (hs: ∃ t,sourceMass - shift * supportSize ≤ prefixMass (ranks D J) t) :
     ∃ W:Jets F,W ≠ 0 ∧ InBox (shape4 W) bank ∧ OnAll D r W:=by
@@ -1116,8 +1116,8 @@ def DirectInput (u:ℕ) (f:Jets F) (cost:ℕ):Prop:=
   (Irreducible f ∧ 0 < (shape4 f).t ∧ (shape4 f).t < K1.p ∧
     ∃ (W E:Jets F) (a e l:ℕ),10 < e ∧ a+e ≤ l ∧ InBox (shape4 W) bank ∧
       OnAll D (l-3) W ∧ f ^ a ∣ W ∧ ¬ f ^ (a+1) ∣ W ∧ IsRelPrime f E ∧
-      (∀ i ∈ D.T,E ∉ D.P i) ∧ E ^ (e-10) ∣ W ∧
-      u * B_A (chart (shape4 f)) (ch (shape4 f)) (clip (residual (shape4 E) (e-10))) ≤
+      (∀ i ∈ D.T,E ∉ D.P i) ∧ E ^ (e-14) ∣ W ∧
+      u * B_A (chart (shape4 f)) (ch (shape4 f)) (clip (residual (shape4 E) (e-14))) ≤
         (e-3)*cost)
 
 theorem direct_price [CharP F K1.p] (hpair:MixedPairs D) {u cost:ℕ} {f:Jets F}
@@ -1138,7 +1138,7 @@ theorem direct_price [CharP F K1.p] (hpair:MixedPairs D) {u cost:ℕ} {f:Jets F}
     exact (Nat.mul_le_mul_left u hcut).trans hcost
 
 def Mode (m u k:ℕ):Prop:=
-  (m = 300 ∧ u = 315 ∧ k = 423) ∨ (m = 260 ∧ u = 300 ∧ k = 415)
+  (m = 350 ∧ u = 306 ∧ k = 405) ∨ (m = 313 ∧ u = 293 ∧ k = 399)
 
 /-- Price of the whole large product, including the empty product. The input
 on rank losses is discharged from the local prime alternatives here. -/
@@ -1307,10 +1307,10 @@ theorem common_block [CharP F K1.p] (hht: ∀ i ∈ D.T,(D.P i).height = 2)
   · rw [shape4_t_eq,shape4_t_eq]
     exact hc _
 
-theorem full_block_box:blockBox bank 8608915 = ⟨129,56,17⟩:=by rfl
+theorem full_block_box:blockBox bank 9345204 = ⟨141,61,18⟩:=by rfl
 
 theorem divided_block_box :
-    blockBox (residual ⟨2,4,1⟩ 484) 8804573 = ⟨128,49,15⟩:=by rfl
+    blockBox (residual ⟨1,3,1⟩ 439) 9707091 = ⟨144,57,17⟩:=by rfl
 
 /-- The full method needs no principal early conditions. -/
 theorem full_equation_and_block [CharP F K1.p] [Infinite F]
@@ -1318,11 +1318,11 @@ theorem full_equation_and_block [CharP F K1.p] [Infinite F]
     (hht: ∀ i ∈ D.T,(D.P i).height = 2)
     (hpc: ∀ i (hi:i ∈ D.T),@Koala6977.HigherDetect.PrimeCases F _ (D.P i) (D.prime i hi))
     (hs: ∃ t,sourceMass - 3*supportSize ≤ prefixMass (ranks D J) t) :
-    ∃ W G:Jets F,W ≠ 0 ∧ InBox (shape4 W) bank ∧ OnAll D 495 W ∧
-      G ≠ 0 ∧ InBox (shape4 G) ⟨129,56,17⟩ ∧ ∀ i ∈ D.T,G ∈ D.P i:=by
-  have hl:=losses_of_prime_cases D hd hb hht hpc (show 495 < 766 by decide)
+    ∃ W G:Jets F,W ≠ 0 ∧ InBox (shape4 W) bank ∧ OnAll D 456 W ∧
+      G ≠ 0 ∧ InBox (shape4 G) ⟨141,61,18⟩ ∧ ∀ i ∈ D.T,G ∈ D.P i:=by
+  have hl:=losses_of_prime_cases D hd hb hht hpc (show 456 < 766 by decide)
   obtain ⟨W,hn,hbox,hw⟩:=simultaneous_equation D hb hcard (Or.inl ⟨rfl,rfl⟩) hl hs
-  obtain ⟨G,hg,hgb,hm⟩:=common_block D hht (show 2*K1.p ≤ 495*8608915 by decide)
+  obtain ⟨G,hg,hgb,hm⟩:=common_block D hht (show 2*K1.p ≤ 456*9345204 by decide)
     hn hw hbox
   rw [full_block_box] at hgb
   exact ⟨W,G,hn,hbox,hw,hg,hgb,hm⟩
@@ -1330,24 +1330,24 @@ theorem full_equation_and_block [CharP F K1.p] [Infinite F]
 /-- The divided method uses an equation with the extra principal orders. -/
 theorem divided_equation_and_block [CharP F K1.p]
     (hht: ∀ i ∈ D.T,(D.P i).height = 2)
-    {W E:Jets F} (hn:W ≠ 0) (hbox:InBox (shape4 W) bank) (hw:OnAll D 484 W)
-    (hshape:InBox ⟨2,4,1⟩ (shape4 E)) (hd:E ^ 484 ∣ W)
+    {W E:Jets F} (hn:W ≠ 0) (hbox:InBox (shape4 W) bank) (hw:OnAll D 439 W)
+    (hshape:InBox ⟨1,3,1⟩ (shape4 E)) (hd:E ^ 439 ∣ W)
     (he: ∀ i ∈ D.T,E ∉ D.P i) :
-    ∃ R G:Jets F,W = E ^ 484 * R ∧ R ≠ 0 ∧
-      InBox (shape4 R) (residual (shape4 E) 484) ∧ OnAll D 484 R ∧
-      G ≠ 0 ∧ InBox (shape4 G) ⟨128,49,15⟩ ∧ ∀ i ∈ D.T,G ∈ D.P i:=by
+    ∃ R G:Jets F,W = E ^ 439 * R ∧ R ≠ 0 ∧
+      InBox (shape4 R) (residual (shape4 E) 439) ∧ OnAll D 439 R ∧
+      G ≠ 0 ∧ InBox (shape4 G) ⟨144,57,17⟩ ∧ ∀ i ∈ D.T,G ∈ D.P i:=by
   obtain ⟨R,hr⟩:=hd
   have hrn:R ≠ 0:=fun hz => hn (by rw [hr,hz,mul_zero])
-  have hen:E ≠ 0:=fun hz => hn (by rw [hr,hz,zero_pow (by decide:484 ≠ 0),zero_mul])
-  have hdeg:=shape4_mul_eq (pow_ne_zero 484 hen) hrn
+  have hen:E ≠ 0:=fun hz => hn (by rw [hr,hz,zero_pow (by decide:439 ≠ 0),zero_mul])
+  have hdeg:=shape4_mul_eq (pow_ne_zero 439 hen) hrn
   rw [← hr] at hdeg
-  have hp:=shape_pow hen 484
-  have hb:InBox (shape4 R) (residual (shape4 E) 484) ∧
-      InBox (shape4 R) (residual ⟨2,4,1⟩ 484):=by
+  have hp:=shape_pow hen 439
+  have hb:InBox (shape4 R) (residual (shape4 E) 439) ∧
+      InBox (shape4 R) (residual ⟨1,3,1⟩ 439):=by
     simp only [InBox,bank,residual] at hbox hshape ⊢
     omega
-  have hR:=onAll_cancel D he (show OnAll D 484 (E ^ 484 * R) by rwa [← hr])
-  obtain ⟨G,hg,hgb,hm⟩:=common_block D hht (show 2*K1.p ≤ 484*8804573 by decide)
+  have hR:=onAll_cancel D he (show OnAll D 439 (E ^ 439 * R) by rwa [← hr])
+  obtain ⟨G,hg,hgb,hm⟩:=common_block D hht (show 2*K1.p ≤ 439*9707091 by decide)
     hrn hR hb.2
   rw [divided_block_box] at hgb
   exact ⟨R,G,hr,hrn,hb.1,hR,hg,hgb,hm⟩

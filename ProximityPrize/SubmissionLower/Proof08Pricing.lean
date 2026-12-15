@@ -116,12 +116,13 @@ structure Plan where
   limit:ℕ
 
 def full:Plan:=
-  ⟨299,59,19,299,0,⟨0,0,0⟩,315,32160,670502023064976384000,
-    3533312334911373158400,0⟩
+  ⟨349,69,23,349,0,⟨0,0,0⟩,1,32160,2045295675469287659,11084160280294008399,0⟩
 
 def divided:Plan:=
-  ⟨259,51,17,259,22,⟨0,0,0⟩,300,13920,505153056986825011200,
-    3011812341607140710400,0⟩
+  ⟨312,62,20,312,16,⟨0,0,0⟩,293,13920,695901692145312460800,3983174634819695155200,0⟩
+
+def boosted:Plan:=
+  ⟨312,62,20,312,42,⟨6,5,1⟩,293,13920,732500000000000000000,2732634828381900674063,0⟩
 
 def pref (b j «X» «Y» «Z» limit:ℕ):Plan:=
   ⟨«X»,«Y»,«Z»,«X»+5*«Y»,b+5*j,⟨b,j,Part28.third b j⟩,0,0,0,0,limit⟩
@@ -131,7 +132,7 @@ def quota (p:Plan) (x y:ℕ):ℕ:=
 
 /-- The division here precedes the index comparison in the prefix case. -/
 def fee (p:Plan) (s:Shape) (e:ℕ):ℕ:=
-  fastPrice s (Part41.clip (Part41.residual p.cut (e-10))) / (1920*(e-3))
+  fastPrice s (Part41.clip (Part41.residual p.cut (e-14))) / (1920*(e-3))
 
 def Allows (p:Plan) (x y n:ℕ):Prop:=
   (p.u = 0 ∧ p.«Y»*n < y*(p.limit+1)) ∨
@@ -152,13 +153,17 @@ def cap (p:Plan) (x y:ℕ):Shape:= ⟨x,y,min p.«Z» (y/3)⟩
 
 /-- Certificate at the exact shape. The chart can be enlarged at will. -/
 def Paid (p:Plan) (x y:ℕ):Prop:=
-  ∃ (e:ℕ) (s:Shape),10 < e ∧ e ≤ certifiedDelay x y p.v ∧
+  ∃ (e:ℕ) (s:Shape),10 < e ∧ (e ≤ certifiedDelay x y p.v ∨
+      (313 ≤ x+5*y ∧ e = 296 ∧ p.cut = ⟨0,0,0⟩)) ∧
     InBox (cap p x y) s ∧ Allows p x y (fee p s e)
 
 /-- A closed rectangle intersected with the three oblique shape constraints. -/
+def Eligible84 (p:Plan) (x y:ℕ):Prop :=
+  p.u = 1 → x+4*y < 999 ∧ x+7*y < 999
+
 def Covers (p:Plan) (a i b j:ℕ):Prop:=
   ∀ x y,a ≤ x → i ≤ y → x ≤ b → y ≤ j →
-    y ≤ 3*x → y ≤ 2*x+p.«Z» → x+5*y ≤ p.M → Paid p x y
+    y ≤ 3*x → y ≤ 2*x+p.«Z» → x+5*y ≤ p.M → Eligible84 p x y → Paid p x y
 
 def Certified (p:Plan):Prop:=Covers p 1 3 p.«X» p.«Y»
 
@@ -168,15 +173,15 @@ private theorem corner_mono {a i x y:ℕ} (hx:a ≤ x) (hy:i ≤ y) :
   split_ifs <;> omega
 
 private theorem delay_cut {a i x y v e:ℕ} (hx:a ≤ x) (hy:i ≤ y)
-    (hn:0 < x+5*y) (hv:v ≤ 63)
-    (he:e ≤ 11 ∨ e ≤ corner a i ∨
-      allowance < (a+5*i)*(mass-(e-1)*supportSize)+v*(mass-10*supportSize)) :
+    (hn:0 < x+5*y) (hv:v ≤ 70)
+    (he:e ≤ floor85 i ∨ e ≤ corner a i ∨
+      allowance < (a+5*i)*(mass-(e-1)*supportSize)+v*(mass-14*supportSize)) :
     e ≤ certifiedDelay x y v:=by
   unfold certifiedDelay
   rcases he with he | he | he
-  · have h11:11 ≤ delay (x+5*y) v:=le_max_left _ _
-    exact (he.trans h11).trans (le_max_left _ _)
-  · exact (he.trans (corner_mono hx hy)).trans (le_max_right _ _)
+  · have hh:floor85 i ≤ floor85 y:=by unfold floor85; split_ifs <;> omega
+    exact (he.trans hh).trans (le_trans (le_max_right _ _) (le_max_right _ _))
+  · exact (he.trans (corner_mono hx hy)).trans (le_trans (le_max_left _ _) (le_max_right _ _))
   · apply le_trans _ (le_max_left _ _)
     by_contra bad
     have ht:delay (x+5*y) v ≤ e-1:=by omega
@@ -187,17 +192,26 @@ private theorem delay_cut {a i x y v e:ℕ} (hx:a ≤ x) (hy:i ≤ y)
 /-- The lower corner pays for the delay and gives the smaller quota.
 The upper corner provides the enlarged equations and common chart. -/
 theorem tile {p:Plan} {a i b j:ℕ} (e:ℕ)
-    (h:0 < a ∧ p.v ≤ 63 ∧ 10 < e ∧ (e ≤ 11 ∨ e ≤ corner a i ∨
-      allowance < (a+5*i)*(mass-(e-1)*supportSize)+p.v*(mass-10*supportSize)))
+    (h:0 < a ∧ p.v ≤ 70 ∧ 10 < e ∧ (e ≤ floor85 i ∨ e ≤ corner a i ∨
+      allowance < (a+5*i)*(mass-(e-1)*supportSize)+p.v*(mass-14*supportSize)))
     (hf:Allows p a i (fee p (cap p b j) e)):Covers p a i b j:=by
-  intro x y hx hy hb hj _ _ _
+  intro x y hx hy hb hj _ _ _ _
   obtain ⟨ha,hv,he,hd⟩:=h
-  refine ⟨e,cap p b j,he,delay_cut hx hy (by omega) hv hd,?_,hf.mono hx hy le_rfl⟩
+  refine ⟨e,cap p b j,he,Or.inl (delay_cut hx hy (by omega) hv hd),?_,hf.mono hx hy le_rfl⟩
+  exact ⟨hb,hj,min_le_min le_rfl (Nat.div_le_div_right hj)⟩
+
+theorem EscapeTile {p:Plan} {a i b j:ℕ}
+    (h:313 ≤ a+5*i ∧ p.cut.b = 0 ∧ p.cut.j = 0 ∧ p.cut.t = 0)
+    (hf:Allows p a i (fee p (cap p b j) 296)):Covers p a i b j:=by
+  intro x y hx hy hb hj _ _ _ _
+  obtain ⟨ha,hb',hj',ht'⟩:=h
+  have eq:p.cut = ⟨0,0,0⟩:=by cases heq:p.cut; rw [heq] at hb' hj' ht'; simp_all
+  refine ⟨296,cap p b j,by decide,Or.inr ⟨by omega,rfl,eq⟩,?_,hf.mono hx hy le_rfl⟩
   exact ⟨hb,hj,min_le_min le_rfl (Nat.div_le_div_right hj)⟩
 
 theorem empty_tile {p:Plan} {a i b j:ℕ}
-    (h:3*b < i ∨ 2*b+p.«Z» < i ∨ p.M < a+5*i):Covers p a i b j:=by
-  unfold Covers
+    (h:3*b < i ∨ 2*b+p.«Z» < i ∨ p.M < a+5*i ∨ p.u = 1 ∧ (999 ≤ a+4*i ∨ 999 ≤ a+7*i)):Covers p a i b j:=by
+  unfold Covers Eligible84
   intros
   exfalso
   omega
@@ -218,33 +232,7 @@ theorem byIndex {p:Plan} {a i b j:ℕ} (r:ℕ)
 
 end Tiles
 
-section Geometry
-variable {F:Type} [Field F] [CharP F K1.p] {ι:Type*}
-variable {U:Rows F} {E f:Jets F} {D:Part41.Surfaces F ι}
 
-theorem Retained.price (R:Retained U E D) (mix:Part41.MixedPairs D)
-    {p:Plan} (tab:Certified p) (hz:p.«Z» < K1.p)
-    (hv:p.v ≤ Part42.weight E) (hc:InBox p.cut (shape4 E))
-    (hi:Irreducible f) (ht:0 < (shape4 f).t)
-    (hf:InBox (shape4 f) ⟨p.«X»,p.«Y»,p.«Z»⟩) (hw:Part42.weight f ≤ p.M) :
-    Allows p (shape4 f).b (shape4 f).j (Part41.mass D D.T f):=by
-  have hb: (shape4 f).t ≤ (shape4 f).b:=MvPolynomial.degreeOf_le_totalDegree f 3
-  have hj:3*(shape4 f).t ≤ (shape4 f).j:=Part42.top_le_index f
-  have ht' : (shape4 f).j ≤ 2*(shape4 f).b + (shape4 f).t:=by
-    have h:=third_le ht
-    unfold Part28.third at h
-    omega
-  have htZ: (shape4 f).t ≤ p.«Z» :=hf.2.2
-  obtain ⟨e,s,he,hd,hs,ha⟩:=tab _ _ (by omega:1 ≤ (shape4 f).b)
-    (by omega:3 ≤ (shape4 f).j) hf.1 hf.2.1 (by omega) (by omega) hw
-  have hcap:InBox (shape4 f) s:=
-    ⟨hs.1,hs.2.1,(le_min htZ (by omega: (shape4 f).t ≤ (shape4 f).j/3)).trans hs.2.2⟩
-  have hp:=R.padded_price mix hi ht (htZ.trans_lt hz) hv he hd hcap hc
-  rw [fastPrice_eq,Nat.mul_comm (1920*(e-3))] at hp
-  exact ha.mono le_rfl le_rfl
-    ((Nat.le_div_iff_mul_le (by omega:0 < 1920*(e-3))).mpr hp)
-
-end Geometry
 
 end
 
@@ -265,17 +253,17 @@ def LowerPaid (p:Plan) (x y:ℕ):Prop:=
 
 def LowCovers (p:Plan) (a i b j:ℕ):Prop:=
   ∀ x y,a ≤ x → i ≤ y → x ≤ b → y ≤ j →
-    y ≤ 2*x → x+5*y ≤ p.M → LowerPaid p x y
+    y ≤ 2*x → x+5*y ≤ p.M → Eligible84 p x y → LowerPaid p x y
 
 def LowCertified (p:Plan):Prop:=LowCovers p 1 2 p.«X» p.«Y»
 
 theorem lowTile {p:Plan} {a i b j:ℕ}
     (hf:Allows p a i (lowerFee b j)):LowCovers p a i b j:=
-  fun _ _ hx hy hb hj _ _ => ⟨b,j,hb,hj,hf.mono hx hy le_rfl⟩
+  fun _ _ hx hy hb hj _ _ _ => ⟨b,j,hb,hj,hf.mono hx hy le_rfl⟩
 
 theorem lowEmpty {p:Plan} {a i b j:ℕ}
-    (h:2*b < i ∨ p.M < a+5*i):LowCovers p a i b j:=by
-  unfold LowCovers
+    (h:2*b < i ∨ p.M < a+5*i ∨ p.u = 1 ∧ (999 ≤ a+4*i ∨ 999 ≤ a+7*i)):LowCovers p a i b j:=by
+  unfold LowCovers Eligible84
   intros
   exfalso
   omega
@@ -390,7 +378,8 @@ theorem lower_price (mix:Part41.MixedPairs D) (hi:Irreducible f)
 theorem low_price_of_table (mix:Part41.MixedPairs D) {p:Plan} (tab:LowCertified p)
     (hi:Irreducible f) (ht: (shape4 f).t = 0) (hl:Lift D f)
     (hidx:2 ≤ (shape4 f).j)
-    (hf:InBox (shape4 f) ⟨p.«X»,p.«Y»,p.«Z»⟩) (hw:Part42.weight f ≤ p.M) :
+    (hf:InBox (shape4 f) ⟨p.«X»,p.«Y»,p.«Z»⟩) (hw:Part42.weight f ≤ p.M)
+    (hext:Eligible84 p (shape4 f).b (shape4 f).j) :
     Allows p (shape4 f).b (shape4 f).j (Part41.mass D D.T f):=by
   have hh: (shape4 f).j ≤ 2*(shape4 f).b:=by
     change f.support.sup (fun m => Finsupp.weight (fun i:Fin 4 => i.val) m) ≤ _
@@ -405,7 +394,7 @@ theorem low_price_of_table (mix:Part41.MixedPairs D) {p:Plan} (tab:LowCertified 
     simp only [smul_eq_mul,Fin.val_zero,Fin.val_one,Fin.val_two]
     change _ ≤ 2*f.totalDegree
     omega
-  obtain ⟨b,j,hb,hj,h⟩:=tab _ _ (by omega:1 ≤ (shape4 f).b) hidx hf.1 hf.2.1 hh hw
+  obtain ⟨b,j,hb,hj,h⟩:=tab _ _ (by omega:1 ≤ (shape4 f).b) hidx hf.1 hf.2.1 hh hw hext
   exact h.mono le_rfl le_rfl (lower_price mix hi ht hl hb hj)
 
 end Lower

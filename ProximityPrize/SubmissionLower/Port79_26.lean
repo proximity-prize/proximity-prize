@@ -1017,20 +1017,20 @@ end Assignment
 
 section Rates
 
-/-- Low-window constants for allocation 01 at agreement 179643. -/
-def lowLambda:ℚ:=262144 * 133500 / 179643
+/-- Low-window constants for allocation 01 at agreement 179597. -/
+def lowLambda:ℚ:=262144 * 133500 / 179597
 
 def q0 (b j:ℕ):ℚ:=max (32160 / (b:ℚ)) (13920 / ((max 1 j:ℕ):ℚ))
 
-theorem q0_lower {b:ℕ} (hb:0 < b) (hb' :b ≤ 311) (j:ℕ) :
-    100 ≤ q0 b j:=by
+theorem q0_lower {b:ℕ} (hb:0 < b) (hb' :b ≤ 338) (j:ℕ) :
+    95 ≤ q0 b j:=by
   unfold q0
   refine le_trans ?_ (le_max_left _ _)
   rw [le_div_iff₀ (by exact_mod_cast hb: (0:ℚ) < b)]
-  have h: (b:ℚ) ≤ 311:=by exact_mod_cast hb'
+  have h: (b:ℚ) ≤ 338:=by exact_mod_cast hb'
   linarith
 
-theorem length_guard {n:ℕ} (hn:n ≤ 311 * 32160):n < K1.p:=
+theorem length_guard {n:ℕ} (hn:n ≤ 338 * 32160):n < K1.p:=
   lt_of_le_of_lt hn (by decide)
 
 theorem regular_price {n e:ℕ} {c:ℚ} (hc:2 ≤ c) (he:11 ≤ e) (hn:e < 2*n) :
@@ -1057,7 +1057,7 @@ theorem regular_price {n e:ℕ} {c:ℚ} (hc:2 ≤ c) (he:11 ≤ e) (hn:e < 2*n) 
 
 /-- n here is the length of the predecessor pair. No factor from the
 length of the original singular pair is used. -/
-theorem singular_price {n:ℕ} {c:ℚ} (hn:0 < n) (hc:100 ≤ c) :
+theorem singular_price {n:ℕ} {c:ℚ} (hn:0 < n) (hc:95 ≤ c) :
     2 * lowLambda * (1 + 2*(n:ℚ)) / (n:ℚ) ≤ 6 * lowLambda ∧
     6 * lowLambda ≤ 2 * lowLambda * c / 4:=by
   have h: (1:ℚ) ≤ n:=by exact_mod_cast (show 1 ≤ n from hn)

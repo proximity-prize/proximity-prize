@@ -33,18 +33,18 @@ open Koala6978.Mid80
 open scoped Classical
 
 structure Catalogue (m : Book) (mWidY g : ℕ) : Prop where
-  grp34 : ∀ a : ℕ, 0 < a → a ≤ 7 → Tail env 2380 2489 target m mWidY g 34 37 15 a 0
-  grp38 : ∀ a : ℕ, 0 < a → a ≤ 6 → Tail env 2380 2489 target m mWidY g 38 44 16 a 0
-  grp45 : ∀ a : ℕ, 0 < a → a ≤ 5 → Tail env 2380 2489 target m mWidY g 45 51 17 a 0
-  grp52 : ∀ a : ℕ, 0 < a → a ≤ 5 → Tail env 2380 2489 target m mWidY g 52 57 19 a 0
-  grp58 : ∀ a : ℕ, 0 < a → a ≤ 5 → Tail env 2380 2489 target m mWidY g 58 63 20 a 0
-  grp64 : ∀ a : ℕ, 0 < a → a ≤ 4 → Tail env 2380 2489 target m mWidY g 64 g 21 a 0
+  grp34 : ∀ a : ℕ, 0 < a → a ≤ 7 → Tail env 2419 2519 target m mWidY g 34 37 15 a 0
+  grp38 : ∀ a : ℕ, 0 < a → a ≤ 6 → Tail env 2419 2519 target m mWidY g 38 44 16 a 0
+  grp45 : ∀ a : ℕ, 0 < a → a ≤ 5 → Tail env 2419 2519 target m mWidY g 45 51 17 a 0
+  grp52 : ∀ a : ℕ, 0 < a → a ≤ 5 → Tail env 2419 2519 target m mWidY g 52 57 19 a 0
+  grp58 : ∀ a : ℕ, 0 < a → a ≤ 5 → Tail env 2419 2519 target m mWidY g 58 63 20 a 0
+  grp64 : ∀ a : ℕ, 0 < a → a ≤ 4 → Tail env 2419 2519 target m mWidY g 64 g 21 a 0
 
 theorem count_catalogue {m : Book} {mWidY g : ℕ} (valid : Catalogue m mWidY g)
     (small : pricesS2 target m mWidY 33 = true) (char : 65 * m.seedMass < p)
     {u del} {M : Model u del} {Γ} (F : Family M Γ) {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
     (P : Packet F Crt env m.fee m.ordinateCredit m.seedCredit g m.seedMass mWidY)
-    (loH : 2380 ≤ M.overhead.toNat) (hiH : M.overhead.toNat ≤ 2489)
+    (loH : 2419 ≤ M.overhead.toNat) (hiH : M.overhead.toNat ≤ 2519)
     (noPole : ∀ i : I, (poleProduct D).eval (algebraMap K L (K1.node i)) ≠ 0)
     (res : ∀ z ∈ Γ, MarkResidues D (M.label z) (F.scalar z)) : Γ.card ≤ target := by
   have hi2733 : M.overhead.toNat ≤ 2823 := hiH.trans (by decide)
@@ -66,7 +66,7 @@ theorem count_catalogue {m : Book} {mWidY g : ℕ} (valid : Catalogue m mWidY g)
     obtain ⟨N⟩ := PadeNativeQuotient.exists_native gp
     obtain ⟨physical⟩ := HelperPhysicalModel.exists_model Crt (NativeWitnessBank.irreducible N gp)
       (by rw [NativeGraphMarks.slope_degree N gp]; decide)
-    let x : Context env 2380 2489 m mWidY g := ⟨u, del, M, Γ, F, D, Crt, P, project, nonempty, G, N, gp, physical,
+    let x : Context env 2419 2519 m mWidY g := ⟨u, del, M, Γ, F, D, Crt, P, project, nonempty, G, N, gp, physical,
       21, ctrl, by decide, by decide, loH, hiH, noPole, res⟩
     have positive : 0 < G.graphDegree := by
       unfold Pade.Row.graphDegree; exact (Nat.zero_lt_succ _).trans_le (le_max_left ..)
@@ -77,7 +77,7 @@ theorem count_catalogue {m : Book} {mWidY g : ℕ} (valid : Catalogue m mWidY g)
     obtain ⟨N⟩ := PadeNativeQuotient.exists_native gp
     obtain ⟨physical⟩ := HelperPhysicalModel.exists_model Crt (NativeWitnessBank.irreducible N gp)
       (by rw [NativeGraphMarks.slope_degree N gp]; decide)
-    let x : Context env 2380 2489 m mWidY g := ⟨u, del, M, Γ, F, D, Crt, P, project, nonempty, G, N, gp, physical,
+    let x : Context env 2419 2519 m mWidY g := ⟨u, del, M, Γ, F, D, Crt, P, project, nonempty, G, N, gp, physical,
       20, ctrl, by decide, by decide, loH, hiH, noPole, res⟩
     have positive : 0 < G.graphDegree := by
       unfold Pade.Row.graphDegree; exact (Nat.zero_lt_succ _).trans_le (le_max_left ..)
@@ -88,7 +88,7 @@ theorem count_catalogue {m : Book} {mWidY g : ℕ} (valid : Catalogue m mWidY g)
     obtain ⟨N⟩ := PadeNativeQuotient.exists_native gp
     obtain ⟨physical⟩ := HelperPhysicalModel.exists_model Crt (NativeWitnessBank.irreducible N gp)
       (by rw [NativeGraphMarks.slope_degree N gp]; decide)
-    let x : Context env 2380 2489 m mWidY g := ⟨u, del, M, Γ, F, D, Crt, P, project, nonempty, G, N, gp, physical,
+    let x : Context env 2419 2519 m mWidY g := ⟨u, del, M, Γ, F, D, Crt, P, project, nonempty, G, N, gp, physical,
       19, ctrl, by decide, by decide, loH, hiH, noPole, res⟩
     have positive : 0 < G.graphDegree := by
       unfold Pade.Row.graphDegree; exact (Nat.zero_lt_succ _).trans_le (le_max_left ..)
@@ -99,7 +99,7 @@ theorem count_catalogue {m : Book} {mWidY g : ℕ} (valid : Catalogue m mWidY g)
     obtain ⟨N⟩ := PadeNativeQuotient.exists_native gp
     obtain ⟨physical⟩ := HelperPhysicalModel.exists_model Crt (NativeWitnessBank.irreducible N gp)
       (by rw [NativeGraphMarks.slope_degree N gp]; decide)
-    let x : Context env 2380 2489 m mWidY g := ⟨u, del, M, Γ, F, D, Crt, P, project, nonempty, G, N, gp, physical,
+    let x : Context env 2419 2519 m mWidY g := ⟨u, del, M, Γ, F, D, Crt, P, project, nonempty, G, N, gp, physical,
       17, ctrl, by decide, by decide, loH, hiH, noPole, res⟩
     have positive : 0 < G.graphDegree := by
       unfold Pade.Row.graphDegree; exact (Nat.zero_lt_succ _).trans_le (le_max_left ..)
@@ -110,7 +110,7 @@ theorem count_catalogue {m : Book} {mWidY g : ℕ} (valid : Catalogue m mWidY g)
     obtain ⟨N⟩ := PadeNativeQuotient.exists_native gp
     obtain ⟨physical⟩ := HelperPhysicalModel.exists_model Crt (NativeWitnessBank.irreducible N gp)
       (by rw [NativeGraphMarks.slope_degree N gp]; decide)
-    let x : Context env 2380 2489 m mWidY g := ⟨u, del, M, Γ, F, D, Crt, P, project, nonempty, G, N, gp, physical,
+    let x : Context env 2419 2519 m mWidY g := ⟨u, del, M, Γ, F, D, Crt, P, project, nonempty, G, N, gp, physical,
       16, ctrl, by decide, by decide, loH, hiH, noPole, res⟩
     have positive : 0 < G.graphDegree := by
       unfold Pade.Row.graphDegree; exact (Nat.zero_lt_succ _).trans_le (le_max_left ..)
@@ -120,7 +120,7 @@ theorem count_catalogue {m : Book} {mWidY g : ℕ} (valid : Catalogue m mWidY g)
     obtain ⟨N⟩ := PadeNativeQuotient.exists_native gp
     obtain ⟨physical⟩ := HelperPhysicalModel.exists_model Crt (NativeWitnessBank.irreducible N gp)
       (by rw [NativeGraphMarks.slope_degree N gp]; decide)
-    let x : Context env 2380 2489 m mWidY g := ⟨u, del, M, Γ, F, D, Crt, P, project, nonempty, G, N, gp, physical,
+    let x : Context env 2419 2519 m mWidY g := ⟨u, del, M, Γ, F, D, Crt, P, project, nonempty, G, N, gp, physical,
       15, ctrl, by decide, by decide, loH, hiH, noPole, res⟩
     have positive : 0 < G.graphDegree := by
       unfold Pade.Row.graphDegree; exact (Nat.zero_lt_succ _).trans_le (le_max_left ..)

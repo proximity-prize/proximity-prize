@@ -21,7 +21,7 @@ open Koala6978.Jet4.AlgGeo (cycleWeight totalDeriv liftRow atJet_liftRow totalDe
 
 def «Z» (b j:ℕ):=pol5 (graphDirection b j) (firstCap b j) (graphCap b j)
 def R₀ (b j:ℕ):=
-  pol5Third (graphDirection b j) (firstCap b j) (graphCap b j) lowerCap / 12645
+  pol5Third (graphDirection b j) (firstCap b j) (graphCap b j) lowerCap / 13072
 
 variable {k:Type*} [Field k]
 
@@ -65,16 +65,16 @@ structure MixedSizes (F D d U:Jets k 5) {b j:ℕ} (hb:2 ≤ b) (hj:3 ≤ j):Prop
     P.height = 3 ∧ d ∉ P ∧ (tri F D U).IsMinimalPrime P ∧
       cycleWeight (sectionIdeal F D d U) P = cycleWeight (tri F D U) P
   sectionSize: (∑ P ∈ (sectionIdeal F D d U).minimalPrimesFinset,
-    (cycleWeight (tri F D U) P:ℝ) * delta (chartSlices k hb hj) P 2) ≤ 12645 * R₀ b j
+    (cycleWeight (tri F D U) P:ℝ) * delta (chartSlices k hb hj) P 2) ≤ 13072 * R₀ b j
 
 /-- A lower polynomial in the first three jets cuts properly by its
 nonvanishing and by the positive fourth-jet degree of the first row. -/
 theorem graph_sizes {f a c:Jets k 4} {u:Jets k 3}
     (hf:Prime f) (ht:0 < f.degreeOf 3) (hc:c ∉ Ideal.span {f})
-    (hb:2 ≤ deg f) (hb' :deg f ≤ 267052780)
+    (hb:2 ≤ deg f) (hb' :deg f ≤ 178369099)
     (hg:graphEq a c ∈ five.box k (graphCap (deg f) (idx f)))
-    (hu:u ≠ 0) (hd:u.totalDegree ≤ 321340620)
-    (hi:weightedTotalDegree Fin.val u ≤ 108575680) :
+    (hu:u ≠ 0) (hd:u.totalDegree ≤ 214564236)
+    (hi:weightedTotalDegree Fin.val u ≤ 72390274) :
     MixedSizes (up f) (graphEq a c) (up c) (up (up u)) hb (support_range ht).1:=by
   obtain ⟨hj,hj'⟩:=support_range ht
   have hcut:up u ∉ Ideal.span {f}:=by
@@ -108,8 +108,8 @@ theorem physical_sizes {f:Row 4} {q:Jets K 4} {u:Jets K 3}
     (hf:Irreducible f) (ht:0 < f.degreeOf 3)
     (hb:2 ≤ deg (rowMap f)) (hq:q ≠ 0) (hdvd:rowMap f ∣ q)
     (hbox:Part27.Fits 32160 13920 4320 q)
-    (hu:u ≠ 0) (hd:u.totalDegree ≤ 321340620)
-    (hi:weightedTotalDegree Fin.val u ≤ 108575680) :
+    (hu:u ≠ 0) (hd:u.totalDegree ≤ 214564236)
+    (hi:weightedTotalDegree Fin.val u ≤ 72390274) :
     MixedSizes (rowMap (liftRow f)) (rowMap (totalDeriv f)) (rowMap (liftRow (slope f)))
       (up (up u)) hb (support_range (f:=rowMap f) (by rw [rowMap_deg]; exact ht)).1:=by
   have ht' :0 < (rowMap f).degreeOf 3:=by rw [rowMap_deg]; exact ht
@@ -201,20 +201,20 @@ theorem marked_section {n:ℕ} (hn:1 ≤ n) {f:Row 4} {u:Jets K 3} {S:Polynomial
 
 
 /-- Product used after the two lower banks. -/
-def lowerProduct (r h:Jets k 3):=r * h ^ 12645
+def lowerProduct (r h:Jets k 3):=r * h ^ 13072
 
 theorem lower_product_bounds {r h:Jets k 3}
-    (hr:r ≠ 0) (hh:h ≠ 0) (hrb:r.totalDegree ≤ 317232300)
-    (hrj:idx r ≤ 107295000) (hhb:h.totalDegree ≤ 324) (hhj:idx h ≤ 101) :
-    lowerProduct r h ≠ 0 ∧ (lowerProduct r h).totalDegree ≤ 321340620 ∧
-    idx (lowerProduct r h) ≤ 108575680:=by
+    (hr:r ≠ 0) (hh:h ≠ 0) (hrb:r.totalDegree ≤ 210145900)
+    (hrj:idx r ≤ 71070000) (hhb:h.totalDegree ≤ 338) (hhj:idx h ≤ 101) :
+    lowerProduct r h ≠ 0 ∧ (lowerProduct r h).totalDegree ≤ 214564236 ∧
+    idx (lowerProduct r h) ≤ 72390274:=by
   unfold lowerProduct
   refine ⟨mul_ne_zero hr (pow_ne_zero _ hh),?_,?_⟩
   · refine (totalDegree_mul _ _).trans ((Nat.add_le_add hrb
       ((totalDegree_pow _ _).trans (Nat.mul_le_mul_left _ hhb))).trans ?_)
     decide
   · refine (weightedTotalDegree_mul_le Fin.val _ _).trans ((Nat.add_le_add hrj
-      ((weightedTotalDegree_pow_le Fin.val h 12645).trans (Nat.mul_le_mul_left _ hhj))).trans ?_)
+      ((weightedTotalDegree_pow_le Fin.val h 13072).trans (Nat.mul_le_mul_left _ hhj))).trans ?_)
     decide
 
 theorem lower_product_order {n:ℕ} {r h:Jets k 3} {M:Ideal (Jets k 3)}
@@ -237,9 +237,9 @@ order are requested from the caller. -/
 theorem low_intersection {f:Row 4} {q:Jets K 4} {r h:Jets K 3}
     (hf:Irreducible f) (ht:0 < f.degreeOf 3) (hb:2 ≤ deg (rowMap f))
     (hq:q ≠ 0) (hdvd:rowMap f ∣ q) (hbox:Part27.Fits 32160 13920 4320 q)
-    (hr:r ≠ 0) (hh:h ≠ 0) (hrb:r.totalDegree ≤ 317232300)
-    (hrj:idx r ≤ 107295000) (hhb:h.totalDegree ≤ 324) (hhj:idx h ≤ 101) :
-    ∀ n:ℕ,n = 12645 →
+    (hr:r ≠ 0) (hh:h ≠ 0) (hrb:r.totalDegree ≤ 210145900)
+    (hrj:idx r ≤ 71070000) (hhb:h.totalDegree ≤ 338) (hhj:idx h ≤ 101) :
+    ∀ n:ℕ,n = 13072 →
     let F:=rowMap (liftRow f)
     let D:=rowMap (totalDeriv f)
     let d:=rowMap (liftRow (slope f))
@@ -340,7 +340,7 @@ theorem generic_box (δ:k → k) {f:Jets k 4}
 theorem native_sizes [CharP k K1.p] (δ:k → k) {f q:Jets k 4} {u:Jets k 3}
     (hf:Irreducible f) (ht:0 < f.degreeOf 3) (hb:2 ≤ deg f)
     (hq:q ≠ 0) (hdvd:f ∣ q) (hbox:Part27.Fits 32160 13920 4320 q)
-    (hu:u ≠ 0) (hd:u.totalDegree ≤ 321340620) (hi:idx u ≤ 108575680) :
+    (hu:u ≠ 0) (hd:u.totalDegree ≤ 214564236) (hi:idx u ≤ 72390274) :
     MixedSizes (up f) (genericFlow δ f) (up (genericSlope f)) (up (up u))
       hb (support_range ht).1:=by
   obtain ⟨hj,_,hcap,_,hp⟩:=factor_range ht hq hdvd hbox

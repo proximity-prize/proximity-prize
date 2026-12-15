@@ -19,9 +19,9 @@ open HelperPrefix (timesShape)
 open P1_7_4 (ODEGuard)
 
 abbrev count : ℕ := 25
-abbrev firstHeight : ℕ := 2380
-abbrev lastHeight : ℕ := 2489
-abbrev agreement : ℕ := 179604
+abbrev firstHeight : ℕ := 2419
+abbrev lastHeight : ℕ := 2519
+abbrev agreement : ℕ := 179584
 
 abbrev bankW81_0 (u : ℕ) : P1_7.Bank := ⟨⟨130, 180, 40, u⟩, 69377720320, 30727249⟩
 theorem bankW81_0_ok (u : ℕ) : P3_7_1.BankOK (bankW81_0 u) := bank_ok_fast 130 180 40 u 69377720320 30727249 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
@@ -74,100 +74,100 @@ theorem bankW81_23_ok (u : ℕ) : P3_7_1.BankOK (bankW81_23 u) := bank_ok_fast 2
 abbrev bankW81_24 (u : ℕ) : P1_7.Bank := ⟨⟨2146, 2980, 663, u⟩, 302690623029248, 2213107169543⟩
 theorem bankW81_24_ok (u : ℕ) : P3_7_1.BankOK (bankW81_24 u) := bank_ok_fast 2146 2980 663 u 302690623029248 2213107169543 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev bankwideFree0 : P1_7.Bank := bankW81_0 1782
-theorem wideFree0 : Research6969.TransitionSources.Free 2380 0 bankwideFree0 := by
-  have lo : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 0 bankwideFree0) 2380 = 3864804696880 := _root_.ZVol.value_ofFast _ 179604 2380 3864804696880 (by decide +kernel)
-  have hi : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 0 bankwideFree0) 2381 = 4800513579226 := _root_.ZVol.value_ofFast _ 179604 2381 4800513579226 (by decide +kernel)
+theorem wideFree0 : Research6969.TransitionSources.Free 2419 0 bankwideFree0 := by
+  have lo : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 0 bankwideFree0) 2419 = 13061434214774 := _root_.ZVol.value_ofFast _ 179584 2419 13061434214774 (by decide +kernel)
+  have hi : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 0 bankwideFree0) 2420 = 13997143097120 := _root_.ZVol.value_ofFast _ 179584 2420 13997143097120 (by decide +kernel)
   refine ⟨bankW81_0_ok 1782, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, ?_, ?_⟩
   · rw [lo]; decide
   · rw [lo, hi]; decide
 abbrev bankwideFree1 : P1_7.Bank := bankW81_1 1994
-theorem wideFree1 : Research6969.TransitionSources.Free 2380 1 bankwideFree1 := by
-  have lo : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 1 bankwideFree1) 2380 = 5346285707700 := _root_.ZVol.value_ofFast _ 179604 2380 5346285707700 (by decide +kernel)
-  have hi : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 1 bankwideFree1) 2381 = 6767868355920 := _root_.ZVol.value_ofFast _ 179604 2381 6767868355920 (by decide +kernel)
+theorem wideFree1 : Research6969.TransitionSources.Free 2419 1 bankwideFree1 := by
+  have lo : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 1 bankwideFree1) 2419 = 18777299786280 := _root_.ZVol.value_ofFast _ 179584 2419 18777299786280 (by decide +kernel)
+  have hi : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 1 bankwideFree1) 2420 = 20198882434500 := _root_.ZVol.value_ofFast _ 179584 2420 20198882434500 (by decide +kernel)
   refine ⟨bankW81_1_ok 1994, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, ?_, ?_⟩
   · rw [lo]; decide
   · rw [lo, hi]; decide
 abbrev bankwideFree2 : P1_7.Bank := bankW81_2 2734
-theorem wideFree2 : Research6969.TransitionSources.Free 2380 4 bankwideFree2 := by
-  have lo : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 4 bankwideFree2) 2380 = 14429189925000 := _root_.ZVol.value_ofFast _ 179604 2380 14429189925000 (by decide +kernel)
-  have hi : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 4 bankwideFree2) 2381 = 18715090661370 := _root_.ZVol.value_ofFast _ 179604 2381 18715090661370 (by decide +kernel)
+theorem wideFree2 : Research6969.TransitionSources.Free 2419 4 bankwideFree2 := by
+  have lo : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 4 bankwideFree2) 2419 = 50282554187430 := _root_.ZVol.value_ofFast _ 179584 2419 50282554187430 (by decide +kernel)
+  have hi : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 4 bankwideFree2) 2420 = 54568454923800 := _root_.ZVol.value_ofFast _ 179584 2420 54568454923800 (by decide +kernel)
   refine ⟨bankW81_2_ok 2734, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, ?_, ?_⟩
   · rw [lo]; decide
   · rw [lo, hi]; decide
 abbrev bankwideFree3 : P1_7.Bank := bankW81_3 2154
-theorem wideFree3 : Research6969.TransitionSources.Free 2380 2 bankwideFree3 := by
-  have lo : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 2 bankwideFree3) 2380 = 7827451788240 := _root_.ZVol.value_ofFast _ 179604 2380 7827451788240 (by decide +kernel)
-  have hi : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 2 bankwideFree3) 2381 = 9948348309840 := _root_.ZVol.value_ofFast _ 179604 2381 9948348309840 (by decide +kernel)
+theorem wideFree3 : Research6969.TransitionSources.Free 2419 2 bankwideFree3 := by
+  have lo : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 2 bankwideFree3) 2419 = 26643688437840 := _root_.ZVol.value_ofFast _ 179584 2419 26643688437840 (by decide +kernel)
+  have hi : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 2 bankwideFree3) 2420 = 28764584959440 := _root_.ZVol.value_ofFast _ 179584 2420 28764584959440 (by decide +kernel)
   refine ⟨bankW81_3_ok 2154, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, ?_, ?_⟩
   · rw [lo]; decide
   · rw [lo, hi]; decide
 abbrev bankwideFree4 : P1_7.Bank := bankW81_4 2656
-theorem wideFree4 : Research6969.TransitionSources.Free 2380 5 bankwideFree4 := by
-  have lo : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 5 bankwideFree4) 2380 = 18167801474820 := _root_.ZVol.value_ofFast _ 179604 2380 18167801474820 (by decide +kernel)
-  have hi : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 5 bankwideFree4) 2381 = 24121864639086 := _root_.ZVol.value_ofFast _ 179604 2381 24121864639086 (by decide +kernel)
+theorem wideFree4 : Research6969.TransitionSources.Free 2419 5 bankwideFree4 := by
+  have lo : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 5 bankwideFree4) 2419 = 63374170537794 := _root_.ZVol.value_ofFast _ 179584 2419 63374170537794 (by decide +kernel)
+  have hi : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 5 bankwideFree4) 2420 = 69328233702060 := _root_.ZVol.value_ofFast _ 179584 2420 69328233702060 (by decide +kernel)
   refine ⟨bankW81_4_ok 2656, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, ?_, ?_⟩
   · rw [lo]; decide
   · rw [lo, hi]; decide
 abbrev bankwideFree5 : P1_7.Bank := bankW81_5 3242
-theorem wideFree5 : Research6969.TransitionSources.Free 2380 5 bankwideFree5 := by
-  have lo : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 5 bankwideFree5) 2380 = 20708858969892 := _root_.ZVol.value_ofFast _ 179604 2380 20708858969892 (by decide +kernel)
-  have hi : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 5 bankwideFree5) 2381 = 26995626458316 := _root_.ZVol.value_ofFast _ 179604 2381 26995626458316 (by decide +kernel)
+theorem wideFree5 : Research6969.TransitionSources.Free 2419 5 bankwideFree5 := by
+  have lo : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 5 bankwideFree5) 2419 = 73144524719988 := _root_.ZVol.value_ofFast _ 179584 2419 73144524719988 (by decide +kernel)
+  have hi : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 5 bankwideFree5) 2420 = 79431292208412 := _root_.ZVol.value_ofFast _ 179584 2420 79431292208412 (by decide +kernel)
   refine ⟨bankW81_5_ok 3242, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, ?_, ?_⟩
   · rw [lo]; decide
   · rw [lo, hi]; decide
 abbrev bankwideFree6 : P1_7.Bank := bankW81_6 3846
-theorem wideFree6 : Research6969.TransitionSources.Free 2380 14 bankwideFree6 := by
-  have lo : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 14 bankwideFree6) 2380 = 114406340997432 := _root_.ZVol.value_ofFast _ 179604 2380 114406340997432 (by decide +kernel)
-  have hi : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 14 bankwideFree6) 2381 = 175459133095850 := _root_.ZVol.value_ofFast _ 179604 2381 175459133095850 (by decide +kernel)
+theorem wideFree6 : Research6969.TransitionSources.Free 2419 14 bankwideFree6 := by
+  have lo : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 14 bankwideFree6) 2419 = 425170668211734 := _root_.ZVol.value_ofFast _ 179584 2419 425170668211734 (by decide +kernel)
+  have hi : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 14 bankwideFree6) 2420 = 486223460310152 := _root_.ZVol.value_ofFast _ 179584 2420 486223460310152 (by decide +kernel)
   refine ⟨bankW81_6_ok 3846, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, ?_, ?_⟩
   · rw [lo]; decide
   · rw [lo, hi]; decide
 abbrev bankwideFree7 : P1_7.Bank := bankW81_7 2848
-theorem wideFree7 : Research6969.TransitionSources.Free 2380 7 bankwideFree7 := by
-  have lo : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 7 bankwideFree7) 2380 = 28934045752535 := _root_.ZVol.value_ofFast _ 179604 2380 28934045752535 (by decide +kernel)
-  have hi : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 7 bankwideFree7) 2381 = 40093051895512 := _root_.ZVol.value_ofFast _ 179604 2381 40093051895512 (by decide +kernel)
+theorem wideFree7 : Research6969.TransitionSources.Free 2419 7 bankwideFree7 := by
+  have lo : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 7 bankwideFree7) 2419 = 103537569003638 := _root_.ZVol.value_ofFast _ 179584 2419 103537569003638 (by decide +kernel)
+  have hi : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 7 bankwideFree7) 2420 = 114696575146615 := _root_.ZVol.value_ofFast _ 179584 2420 114696575146615 (by decide +kernel)
   refine ⟨bankW81_7_ok 2848, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, ?_, ?_⟩
   · rw [lo]; decide
   · rw [lo, hi]; decide
 abbrev bankwideFree8 : P1_7.Bank := bankW81_8 7124
-theorem wideFree8 : Research6969.TransitionSources.Free 2380 27 bankwideFree8 := by
-  have lo : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 27 bankwideFree8) 2380 = 590862989377500 := _root_.ZVol.value_ofFast _ 179604 2380 590862989377500 (by decide +kernel)
-  have hi : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 27 bankwideFree8) 2381 = 1018502311998000 := _root_.ZVol.value_ofFast _ 179604 2381 1018502311998000 (by decide +kernel)
+theorem wideFree8 : Research6969.TransitionSources.Free 2419 27 bankwideFree8 := by
+  have lo : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 27 bankwideFree8) 2419 = 2392762632657000 := _root_.ZVol.value_ofFast _ 179584 2419 2392762632657000 (by decide +kernel)
+  have hi : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 27 bankwideFree8) 2420 = 2820401955277500 := _root_.ZVol.value_ofFast _ 179584 2420 2820401955277500 (by decide +kernel)
   refine ⟨bankW81_8_ok 7124, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, ?_, ?_⟩
   · rw [lo]; decide
   · rw [lo, hi]; decide
 abbrev bankwideFree9 : P1_7.Bank := bankW81_9 3900
-theorem wideFree9 : Research6969.TransitionSources.Free 2380 7 bankwideFree9 := by
-  have lo : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 7 bankwideFree9) 2380 = 34738200107777 := _root_.ZVol.value_ofFast _ 179604 2380 34738200107777 (by decide +kernel)
-  have hi : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 7 bankwideFree9) 2381 = 46548620938319 := _root_.ZVol.value_ofFast _ 179604 2381 46548620938319 (by decide +kernel)
+theorem wideFree9 : Research6969.TransitionSources.Free 2419 7 bankwideFree9 := by
+  have lo : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 7 bankwideFree9) 2419 = 125779953981315 := _root_.ZVol.value_ofFast _ 179584 2419 125779953981315 (by decide +kernel)
+  have hi : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 7 bankwideFree9) 2420 = 137590374811857 := _root_.ZVol.value_ofFast _ 179584 2420 137590374811857 (by decide +kernel)
   refine ⟨bankW81_9_ok 3900, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, ?_, ?_⟩
   · rw [lo]; decide
   · rw [lo, hi]; decide
 abbrev bankwideFree10 : P1_7.Bank := bankW81_10 3626
-theorem wideFree10 : Research6969.TransitionSources.Free 2380 11 bankwideFree10 := by
-  have lo : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 11 bankwideFree10) 2380 = 65214812203632 := _root_.ZVol.value_ofFast _ 179604 2380 65214812203632 (by decide +kernel)
-  have hi : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 11 bankwideFree10) 2381 = 94281938156250 := _root_.ZVol.value_ofFast _ 179604 2381 94281938156250 (by decide +kernel)
+theorem wideFree10 : Research6969.TransitionSources.Free 2419 11 bankwideFree10 := by
+  have lo : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 11 bankwideFree10) 2419 = 239539673821734 := _root_.ZVol.value_ofFast _ 179584 2419 239539673821734 (by decide +kernel)
+  have hi : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 11 bankwideFree10) 2420 = 268606799774352 := _root_.ZVol.value_ofFast _ 179584 2420 268606799774352 (by decide +kernel)
   refine ⟨bankW81_10_ok 3626, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, ?_, ?_⟩
   · rw [lo]; decide
   · rw [lo, hi]; decide
 abbrev bankwideFree11 : P1_7.Bank := bankW81_11 5560
-theorem wideFree11 : Research6969.TransitionSources.Free 2380 27 bankwideFree11 := by
-  have lo : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 27 bankwideFree11) 2380 = 837804168523570 := _root_.ZVol.value_ofFast _ 179604 2380 837804168523570 (by decide +kernel)
-  have hi : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 27 bankwideFree11) 2381 = 1628423212914383 := _root_.ZVol.value_ofFast _ 179604 2381 1628423212914383 (by decide +kernel)
+theorem wideFree11 : Research6969.TransitionSources.Free 2419 27 bankwideFree11 := by
+  have lo : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 27 bankwideFree11) 2419 = 3472474753319677 := _root_.ZVol.value_ofFast _ 179584 2419 3472474753319677 (by decide +kernel)
+  have hi : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 27 bankwideFree11) 2420 = 4263093797710490 := _root_.ZVol.value_ofFast _ 179584 2420 4263093797710490 (by decide +kernel)
   refine ⟨bankW81_11_ok 5560, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, ?_, ?_⟩
   · rw [lo]; decide
   · rw [lo, hi]; decide
 abbrev bankwideFree12 : P1_7.Bank := bankW81_12 5352
-theorem wideFree12 : Research6969.TransitionSources.Free 2380 10 bankwideFree12 := by
-  have lo : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 10 bankwideFree12) 2380 = 82007690690570 := _root_.ZVol.value_ofFast _ 179604 2380 82007690690570 (by decide +kernel)
-  have hi : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 10 bankwideFree12) 2381 = 112337917194688 := _root_.ZVol.value_ofFast _ 179604 2381 112337917194688 (by decide +kernel)
+theorem wideFree12 : Research6969.TransitionSources.Free 2419 10 bankwideFree12 := by
+  have lo : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 10 bankwideFree12) 2419 = 298694720416672 := _root_.ZVol.value_ofFast _ 179584 2419 298694720416672 (by decide +kernel)
+  have hi : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 10 bankwideFree12) 2420 = 329024946920790 := _root_.ZVol.value_ofFast _ 179584 2420 329024946920790 (by decide +kernel)
   refine ⟨bankW81_12_ok 5352, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, ?_, ?_⟩
   · rw [lo]; decide
   · rw [lo, hi]; decide
 abbrev bankwideFree13 : P1_7.Bank := bankW81_13 6242
-theorem wideFree13 : Research6969.TransitionSources.Free 2380 18 bankwideFree13 := by
-  have lo : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 18 bankwideFree13) 2380 = 233159345917050 := _root_.ZVol.value_ofFast _ 179604 2380 233159345917050 (by decide +kernel)
-  have hi : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 18 bankwideFree13) 2381 = 356218005030978 := _root_.ZVol.value_ofFast _ 179604 2381 356218005030978 (by decide +kernel)
+theorem wideFree13 : Research6969.TransitionSources.Free 2419 18 bankwideFree13 := by
+  have lo : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 18 bankwideFree13) 2419 = 897021185374842 := _root_.ZVol.value_ofFast _ 179584 2419 897021185374842 (by decide +kernel)
+  have hi : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 18 bankwideFree13) 2420 = 1020079844488770 := _root_.ZVol.value_ofFast _ 179584 2420 1020079844488770 (by decide +kernel)
   refine ⟨bankW81_13_ok 6242, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, ?_, ?_⟩
   · rw [lo]; decide
   · rw [lo, hi]; decide
@@ -175,37 +175,37 @@ abbrev bankR_243_337_76 (u : ℕ) : P1_7.Bank := ⟨⟨243, 337, 76, u⟩, 45113
 theorem bankR_243_337_76_ok (u : ℕ) : P3_7_1.BankOK (bankR_243_337_76 u) :=
   bank_ok_fast 243 337 76 u 451136716800 373792851 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev bankwideFree14 : P1_7.Bank := bankW81_14 3198
-theorem wideFree14 : Research6969.TransitionSources.Free 2380 9 bankwideFree14 := by
-  have lo : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 9 bankwideFree14) 2380 = 44625881476680 := _root_.ZVol.value_ofFast _ 179604 2380 44625881476680 (by decide +kernel)
-  have hi : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 9 bankwideFree14) 2381 = 63382272844926 := _root_.ZVol.value_ofFast _ 179604 2381 63382272844926 (by decide +kernel)
+theorem wideFree14 : Research6969.TransitionSources.Free 2419 9 bankwideFree14 := by
+  have lo : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 9 bankwideFree14) 2419 = 162413424902274 := _root_.ZVol.value_ofFast _ 179584 2419 162413424902274 (by decide +kernel)
+  have hi : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 9 bankwideFree14) 2420 = 181169816270520 := _root_.ZVol.value_ofFast _ 179584 2420 181169816270520 (by decide +kernel)
   refine ⟨bankW81_14_ok 3198, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, ?_, ?_⟩
   · rw [lo]; decide
   · rw [lo, hi]; decide
 abbrev bankwideFree15 : P1_7.Bank := bankW81_15 3504
-theorem wideFree15 : Research6969.TransitionSources.Free 2380 13 bankwideFree15 := by
-  have lo : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 13 bankwideFree15) 2380 = 126258025562080 := _root_.ZVol.value_ofFast _ 179604 2380 126258025562080 (by decide +kernel)
-  have hi : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 13 bankwideFree15) 2381 = 198875521415310 := _root_.ZVol.value_ofFast _ 179604 2381 198875521415310 (by decide +kernel)
+theorem wideFree15 : Research6969.TransitionSources.Free 2419 13 bankwideFree15 := by
+  have lo : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 13 bankwideFree15) 2419 = 467646173708950 := _root_.ZVol.value_ofFast _ 179584 2419 467646173708950 (by decide +kernel)
+  have hi : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 13 bankwideFree15) 2420 = 540263669562180 := _root_.ZVol.value_ofFast _ 179584 2420 540263669562180 (by decide +kernel)
   refine ⟨bankW81_15_ok 3504, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, ?_, ?_⟩
   · rw [lo]; decide
   · rw [lo, hi]; decide
 abbrev bankwideFree16 : P1_7.Bank := bankW81_16 4106
-theorem wideFree16 : Research6969.TransitionSources.Free 2380 6 bankwideFree16 := by
-  have lo : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 6 bankwideFree16) 2380 = 32586783307956 := _root_.ZVol.value_ofFast _ 179604 2380 32586783307956 (by decide +kernel)
-  have hi : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 6 bankwideFree16) 2381 = 42668707839408 := _root_.ZVol.value_ofFast _ 179604 2381 42668707839408 (by decide +kernel)
+theorem wideFree16 : Research6969.TransitionSources.Free 2419 6 bankwideFree16 := by
+  have lo : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 6 bankwideFree16) 2419 = 116668445771664 := _root_.ZVol.value_ofFast _ 179584 2419 116668445771664 (by decide +kernel)
+  have hi : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 6 bankwideFree16) 2420 = 126750370303116 := _root_.ZVol.value_ofFast _ 179584 2420 126750370303116 (by decide +kernel)
   refine ⟨bankW81_16_ok 4106, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, ?_, ?_⟩
   · rw [lo]; decide
   · rw [lo, hi]; decide
 abbrev bankwideFree17 : P1_7.Bank := bankW81_17 4552
-theorem wideFree17 : Research6969.TransitionSources.Free 2380 19 bankwideFree17 := by
-  have lo : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 19 bankwideFree17) 2380 = 241825163429492 := _root_.ZVol.value_ofFast _ 179604 2380 241825163429492 (by decide +kernel)
-  have hi : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 19 bankwideFree17) 2381 = 400913473348540 := _root_.ZVol.value_ofFast _ 179604 2381 400913473348540 (by decide +kernel)
+theorem wideFree17 : Research6969.TransitionSources.Free 2419 19 bankwideFree17 := by
+  have lo : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 19 bankwideFree17) 2419 = 932682255923084 := _root_.ZVol.value_ofFast _ 179584 2419 932682255923084 (by decide +kernel)
+  have hi : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 19 bankwideFree17) 2420 = 1091770565842132 := _root_.ZVol.value_ofFast _ 179584 2420 1091770565842132 (by decide +kernel)
   refine ⟨bankW81_17_ok 4552, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, ?_, ?_⟩
   · rw [lo]; decide
   · rw [lo, hi]; decide
 abbrev bankwideFree18 : P1_7.Bank := bankW81_18 4870
-theorem wideFree18 : Research6969.TransitionSources.Free 2380 20 bankwideFree18 := by
-  have lo : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 20 bankwideFree18) 2380 = 251550980428468 := _root_.ZVol.value_ofFast _ 179604 2380 251550980428468 (by decide +kernel)
-  have hi : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 20 bankwideFree18) 2381 = 421114037169182 := _root_.ZVol.value_ofFast _ 179604 2381 421114037169182 (by decide +kernel)
+theorem wideFree18 : Research6969.TransitionSources.Free 2419 20 bankwideFree18 := by
+  have lo : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 20 bankwideFree18) 2419 = 1000531654790794 := _root_.ZVol.value_ofFast _ 179584 2419 1000531654790794 (by decide +kernel)
+  have hi : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 20 bankwideFree18) 2420 = 1170094711531508 := _root_.ZVol.value_ofFast _ 179584 2420 1170094711531508 (by decide +kernel)
   refine ⟨bankW81_18_ok 4870, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, ?_, ?_⟩
   · rw [lo]; decide
   · rw [lo, hi]; decide
@@ -213,44 +213,44 @@ abbrev bankR_329_456_103 (u : ℕ) : P1_7.Bank := ⟨⟨329, 456, 103, u⟩, 111
 theorem bankR_329_456_103_ok (u : ℕ) : P3_7_1.BankOK (bankR_329_456_103 u) :=
   bank_ok_fast 329 456 103 u 1114919403520 1246642509 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev bankwideFree19 : P1_7.Bank := bankW81_19 4352
-theorem wideFree19 : Research6969.TransitionSources.Free 2380 16 bankwideFree19 := by
-  have lo : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 16 bankwideFree19) 2380 = 152646195654435 := _root_.ZVol.value_ofFast _ 179604 2380 152646195654435 (by decide +kernel)
-  have hi : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 16 bankwideFree19) 2381 = 234630769597935 := _root_.ZVol.value_ofFast _ 179604 2381 234630769597935 (by decide +kernel)
+theorem wideFree19 : Research6969.TransitionSources.Free 2419 16 bankwideFree19 := by
+  have lo : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 16 bankwideFree19) 2419 = 567108200087235 := _root_.ZVol.value_ofFast _ 179584 2419 567108200087235 (by decide +kernel)
+  have hi : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 16 bankwideFree19) 2420 = 649092774030735 := _root_.ZVol.value_ofFast _ 179584 2420 649092774030735 (by decide +kernel)
   refine ⟨bankW81_19_ok 4352, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, ?_, ?_⟩
   · rw [lo]; decide
   · rw [lo, hi]; decide
 abbrev bankwideFree20 : P1_7.Bank := bankW81_20 17728
-theorem wideFree20 : Research6969.TransitionSources.Free 2380 83 bankwideFree20 := by
-  have lo : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 83 bankwideFree20) 2380 = 20664138802754665 := _root_.ZVol.value_ofFast _ 179604 2380 20664138802754665 (by decide +kernel)
-  have hi : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 83 bankwideFree20) 2381 = 59401958018870924 := _root_.ZVol.value_ofFast _ 179604 2381 59401958018870924 (by decide +kernel)
+theorem wideFree20 : Research6969.TransitionSources.Free 2419 83 bankwideFree20 := by
+  have lo : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 83 bankwideFree20) 2419 = 112515878894680966 := _root_.ZVol.value_ofFast _ 179584 2419 112515878894680966 (by decide +kernel)
+  have hi : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 83 bankwideFree20) 2420 = 151253698110797225 := _root_.ZVol.value_ofFast _ 179584 2420 151253698110797225 (by decide +kernel)
   refine ⟨bankW81_20_ok 17728, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, ?_, ?_⟩
   · rw [lo]; decide
   · rw [lo, hi]; decide
 abbrev bankwideFree21 : P1_7.Bank := bankW81_21 40526
-theorem wideFree21 : Research6969.TransitionSources.Free 2380 83 bankwideFree21 := by
-  have lo : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 83 bankwideFree21) 2380 = 71475350783697000 := _root_.ZVol.value_ofFast _ 179604 2380 71475350783697000 (by decide +kernel)
-  have hi : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 83 bankwideFree21) 2381 = 179875687734704358 := _root_.ZVol.value_ofFast _ 179604 2381 179875687734704358 (by decide +kernel)
+theorem wideFree21 : Research6969.TransitionSources.Free 2419 83 bankwideFree21 := by
+  have lo : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 83 bankwideFree21) 2419 = 362426287474269882 := _root_.ZVol.value_ofFast _ 179584 2419 362426287474269882 (by decide +kernel)
+  have hi : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 83 bankwideFree21) 2420 = 470826624425277240 := _root_.ZVol.value_ofFast _ 179584 2420 470826624425277240 (by decide +kernel)
   refine ⟨bankW81_21_ok 40526, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, ?_, ?_⟩
   · rw [lo]; decide
   · rw [lo, hi]; decide
 abbrev bankwideFree22 : P1_7.Bank := bankW81_22 57014
-theorem wideFree22 : Research6969.TransitionSources.Free 2380 80 bankwideFree22 := by
-  have lo : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 80 bankwideFree22) 2380 = 122748075452356200 := _root_.ZVol.value_ofFast _ 179604 2380 122748075452356200 (by decide +kernel)
-  have hi : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 80 bankwideFree22) 2381 = 297846099335744190 := _root_.ZVol.value_ofFast _ 179604 2381 297846099335744190 (by decide +kernel)
+theorem wideFree22 : Research6969.TransitionSources.Free 2419 80 bankwideFree22 := by
+  have lo : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 80 bankwideFree22) 2419 = 608690222052687810 := _root_.ZVol.value_ofFast _ 179584 2419 608690222052687810 (by decide +kernel)
+  have hi : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 80 bankwideFree22) 2420 = 783788245936075800 := _root_.ZVol.value_ofFast _ 179584 2420 783788245936075800 (by decide +kernel)
   refine ⟨bankW81_22_ok 57014, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, ?_, ?_⟩
   · rw [lo]; decide
   · rw [lo, hi]; decide
 abbrev bankwideFree23 : P1_7.Bank := bankW81_23 47590
-theorem wideFree23 : Research6969.TransitionSources.Free 2380 242 bankwideFree23 := by
-  have lo : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 242 bankwideFree23) 2380 = 823329577439851232 := _root_.ZVol.value_ofFast _ 179604 2380 823329577439851232 (by decide +kernel)
-  have hi : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 242 bankwideFree23) 2381 = 6232161837739641226 := _root_.ZVol.value_ofFast _ 179604 2381 6232161837739641226 (by decide +kernel)
+theorem wideFree23 : Research6969.TransitionSources.Free 2419 242 bankwideFree23 := by
+  have lo : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 242 bankwideFree23) 2419 = 9184986719910594278 := _root_.ZVol.value_ofFast _ 179584 2419 9184986719910594278 (by decide +kernel)
+  have hi : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 242 bankwideFree23) 2420 = 14593818980210384272 := _root_.ZVol.value_ofFast _ 179584 2420 14593818980210384272 (by decide +kernel)
   refine ⟨bankW81_23_ok 47590, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, ?_, ?_⟩
   · rw [lo]; decide
   · rw [lo, hi]; decide
 abbrev bankwideFree24 : P1_7.Bank := bankW81_24 335910
-theorem wideFree24 : Research6969.TransitionSources.Free 2380 242 bankwideFree24 := by
-  have lo : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 242 bankwideFree24) 2380 = 23152162644394368840 := _root_.ZVol.value_ofFast _ 179604 2380 23152162644394368840 (by decide +kernel)
-  have hi : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 242 bankwideFree24) 2381 = 137279027592396132038 := _root_.ZVol.value_ofFast _ 179604 2381 137279027592396132038 (by decide +kernel)
+theorem wideFree24 : Research6969.TransitionSources.Free 2419 242 bankwideFree24 := by
+  have lo : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 242 bankwideFree24) 2419 = 214081589403310788602 := _root_.ZVol.value_ofFast _ 179584 2419 214081589403310788602 (by decide +kernel)
+  have hi : Research6969.TransitionArithmetic.value (Research6969.TransitionSources.request 242 bankwideFree24) 2420 = 328208454351312551800 := _root_.ZVol.value_ofFast _ 179584 2420 328208454351312551800 (by decide +kernel)
   refine ⟨bankW81_24_ok 335910, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, ?_, ?_⟩
   · rw [lo]; decide
   · rw [lo, hi]; decide

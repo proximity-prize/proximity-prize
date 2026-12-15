@@ -132,8 +132,8 @@ theorem tail_volume (d:ℕ → ℕ) (v y:ℕ) (size: ∀ i,d i ≤ Part27.source
 /-- A numerical contradiction test on the two weights, with no
 hypothesis on the number of early irreducibles. -/
 def Test (a v e:ℕ):Prop:=
-  scale * ((v*(e-11))*Part27.sourceSize) + 81*101794^5 <
-    scale * ((a+v)*(Part27.mass-10*Part27.sourceSize))
+  scale * ((v*(e-14))*Part27.sourceSize) + 81*101794^5 <
+    scale * ((a+v)*(Part27.mass-14*Part27.sourceSize))
 
 variable {w:Word} {Γ:Finset K} {s:Scalar} {hm:Messages6979 w Γ s}
 namespace Retained
@@ -172,31 +172,18 @@ structure Rows (E:GenJets) where
   V:ℕ → Submodule GenericField GenJets
   box: ∀ k,∀ W ∈ V k,InBox (shape4 W) bank
   size: ∀ k,Module.finrank GenericField (V k) ≤ Part27.sourceSize
-  supply: ∃ t,Part27.mass ≤ 10*Part27.sourceSize + ∑ k ∈ range t,Module.finrank GenericField (V k)
-  order: ∀ k,∀ W ∈ V k,Part41.OnAll D.data (k+8) W
+  supply: ∃ t,Part27.mass ≤ 14*Part27.sourceSize + ∑ k ∈ range t,Module.finrank GenericField (V k)
+  order: ∀ k,∀ W ∈ V k,Part41.OnAll D.data (k+11) W
   early: ∀ k,∀ W ∈ V k,E^(k+1) ∣ W
   avoid: ∀ P ∈ D.T,E ∉ P
 
 variable {D} {E f:GenJets}
 
-def ofLayers {b j:ℕ} (L:Part27.Layers E b j D.T)
-    (box: ∀ k,∀ W ∈ L.row k,InBox (shape4 W) bank):D.Rows E where
-  V:=L.row
-  box:=box
-  size:=L.size
-  supply:=L.supply
-  early:=L.divisible
-  avoid:=L.avoids
-  order k W h P hP:=by
-    letI:P.IsPrime:=D.prime P hP
-    exact (Koala6977.HigherDetect.sym_iff (P:=P) (r:=k+8) (f:=W)).mpr
-      (L.orders P hP k W h)
-
 namespace Rows
 variable (R:D.Rows E)
 
 def escapes (f:GenJets) (e:ℕ):Prop:=
-  ∃ k,∃ W ∈ R.V k,¬ f^(k+1-(e-11)) ∣ W
+  ∃ k,∃ W ∈ R.V k,¬ f^(k+1-(e-14)) ∣ W
 
 include R in
 theorem coprime (hf:Irreducible f) (hi:D.meets f):IsRelPrime f E:=by
@@ -208,13 +195,13 @@ theorem test_escape (hf:Irreducible f) (hi:D.meets f) {e:ℕ}
   have hr:=R.coprime hf hi
   have hE:E ≠ 0:=fun hz => hf.not_isUnit (hr (dvd_refl f) (by rw [hz]; exact dvd_zero _))
   by_contra hn
-  have hd (i:ℕ) (W:GenJets) (hw:W ∈ R.V i):f^(i+1-(e-11)) ∣ W:=
+  have hd (i:ℕ) (W:GenJets) (hw:W ∈ R.V i):f^(i+1-(e-14)) ∣ W:=
     Classical.byContradiction fun h' => hn ⟨i,W,hw,h'⟩
   let d:=fun i => Module.finrank GenericField (R.V i)
   let a:=weight E
   let v:=weight f
-  have hv (i:ℕ):Part42.denom*d i ≤ 81*width ((i+1)*(a+v)) (v*(e-11)) ^ 4:=by
-    let n:=i+1-(e-11)
+  have hv (i:ℕ):Part42.denom*d i ≤ 81*width ((i+1)*(a+v)) (v*(e-14)) ^ 4:=by
+    let n:=i+1-(e-14)
     have hdiv (W:GenJets) (hw:W ∈ R.V i):E^(i+1)*f^n ∣ W:=
       (hr.symm.pow_left.pow_right).mul_dvd (R.early i W hw) (hd i W hw)
     have hu:=Part42.divided_rank (R.V i) (R.box i)
@@ -228,29 +215,29 @@ theorem test_escape (hf:Irreducible f) (hi:D.meets f) {e:ℕ}
         Part42.caps_pow hE,Part42.caps_pow hf.ne_zero]
       unfold K1_13.Shape.scale K1_13.Shape.plus
       ring
-    have hv' : (i+1)*v ≤ (n+(e-11))*v:=Nat.mul_le_mul_right _ (by unfold n; omega)
-    rw [add_mul n,mul_comm (e-11)] at hv'
+    have hv' : (i+1)*v ≤ (n+(e-14))*v:=Nat.mul_le_mul_right _ (by unfold n; omega)
+    rw [add_mul n,mul_comm (e-14)] at hv'
     rw [he,mul_add (i+1) a v]
     omega
   obtain ⟨t,ht⟩:=R.supply
-  have hm' :Part27.mass - 10*Part27.sourceSize ≤ ∑ i ∈ range t,d i:=by
+  have hm' :Part27.mass - 14*Part27.sourceSize ≤ ∑ i ∈ range t,d i:=by
     unfold d
     omega
   have hb:=Nat.mul_le_mul_left scale (Nat.mul_le_mul_left (a+v) hm')
   exact (not_lt_of_ge (hb.trans (le_trans (Nat.le_add_right _ _)
-    (le_trans (Nat.le_add_right _ _) (tail_volume d (a+v) (v*(e-11)) R.size hv t))))) h
+    (le_trans (Nat.le_add_right _ _) (tail_volume d (a+v) (v*(e-14)) R.size hv t))))) h
 
 /-- Obtain the actual f-exponent and a single residual equation of
 order e−3 at all retained primes. -/
 theorem residual_cut (hf:Irreducible f) (hi:D.meets f) (ht:1 ≤ (shape4 f).t)
     (hp: (shape4 f).t < K1.p) {e:ℕ} (he:11 ≤ e) (hex:R.escapes f e) :
     ∃ q:GenJets,q ≠ 0 ∧ IsRelPrime f q ∧
-      InBox (shape4 q) (Part41.residual (shape4 E) (e-10)) ∧ Part41.OnAll D.data (e-3) q:=by
+      InBox (shape4 q) (Part41.residual (shape4 E) (e-14)) ∧ Part41.OnAll D.data (e-3) q:=by
   obtain ⟨k,W,hW,hmiss⟩:=hex
   obtain ⟨n,hn,hd,hn'⟩:=exact_exponent hmiss
-  have hE:= (pow_dvd_pow E (show e-10 ≤ k+1 by omega)).trans (R.early k W hW)
+  have hE:= (pow_dvd_pow E (show e-14 ≤ k+1 by omega)).trans (R.early k W hW)
   exact Part41.derivative_companion D.data hf ht hp (R.box k W hW)
-    (Part41.onAll_mono D.data (R.order k W hW) (show e-3+n ≤ k+8 by omega)) hd hn'
+    (Part41.onAll_mono D.data (R.order k W hW) (show e-3+n ≤ k+11 by omega)) hd hn'
     (R.coprime hf hi) R.avoid hE
 
 end Rows
@@ -262,9 +249,9 @@ theorem top_price (R:D.Rows E) (hf:Irreducible f) (hi:D.meets f)
     {e:ℕ} (he:11 ≤ e) (hex:R.escapes f e) {x y:Shape}
     (hx:InBox (shape4 f) x) (hy:InBox y (shape4 E)) :
     1920*(e-3)*mass D.data D.T f ≤
-      B_A (chart x) (clip x) (clip (Part41.residual y (e-10))):=by
+      B_A (chart x) (clip x) (clip (Part41.residual y (e-14))):=by
   obtain ⟨q,hq,hcop,hb,ho⟩:=R.residual_cut hf hi ht hp he hex
-  have hq' :InBox (shape4 q) (Part41.residual y (e-10)):=by
+  have hq' :InBox (shape4 q) (Part41.residual y (e-14)):=by
     unfold InBox Part41.residual at hb ⊢
     exact ⟨hb.1.trans (Nat.sub_le_sub_left (Nat.mul_le_mul_left _ hy.1) _),
       hb.2.1.trans (Nat.sub_le_sub_left (Nat.mul_le_mul_left _ hy.2.1) _),
@@ -323,7 +310,7 @@ def PrefixRate (root early:Shape) (cap:ℕ):Prop:=
       root.j * (B_A (chart (lowerBox x)) (clip x) (clip (lowerBox x)) / 1920) / a.j ≤ cap) ∧
     (1 ≤ a.t → ∃ (x:Shape) (e:ℕ),InBox a x ∧ 11 ≤ e ∧
       Test (early.b+5*early.j) (a.b+5*a.j) e ∧
-      root.j * (B_A (chart x) (clip x) (clip (Part41.residual early (e-10))) /
+      root.j * (B_A (chart x) (clip x) (clip (Part41.residual early (e-14))) /
         (1920*(e-3))) / a.j ≤ cap)
 
 theorem prefix_cuts (R:D.Rows E) {root:Shape} {cap:ℕ}
@@ -354,16 +341,6 @@ theorem prefix_cuts (R:D.Rows E) {root:Shape} {cap:ℕ}
   rw [D.miss hi,mul_zero,Nat.zero_div]
   exact Nat.zero_le _
 
-theorem prefix_payment (D:Retained hm) {b j n cap:ℕ} (L:Part27.Layers E b j D.T)
-    (box: ∀ k,∀ W ∈ L.row k,InBox (shape4 W) bank)
-    (hs:Part27.prefixBound b j n < Part27.mass)
-    (hb: (Part27.rootBox b j n).b < K1.p) (ht: (Part27.rootBox b j n).t < K1.p)
-    (rate:PrefixRate (Part27.rootBox b j n) (shape4 E) cap) :
-    D.paid.card ≤ cap:=by
-  rw [D.paid_card]
-  exact Part27.prefix_count L D.free (fun P hP => (D.height P hP).le) hs
-    (fun P => (D.bin P).card) (prefix_cuts (ofLayers (D:=D) L box) hb ht rate)
-
 theorem endpoints (D:Retained hm) {b j n:ℕ} (L:Part27.Layers E b j D.T)
     (hs:Part27.prefixBound b j n < Part27.mass)
     (state: (b = 23 ∧ j = 8 ∧ n = 1339) ∨ (b = 18 ∧ j = 9 ∧ n = 1264) ∨
@@ -371,53 +348,6 @@ theorem endpoints (D:Retained hm) {b j n:ℕ} (L:Part27.Layers E b j D.T)
     D.paid = ∅ :=by
   unfold paid
   simp [Part27.empty_at_endpoints L D.free hs state]
-
-private theorem fee_pos :
-    B_A (chart ⟨25,7,2⟩) (clip ⟨25,7,2⟩) (clip (Part41.residual ⟨17,9,1⟩ (290-10))) =
-      595691517208485504000:=by
-  rw [← baFast_eq_B_A]
-  decide +kernel
-
-private theorem fee_low :
-    B_A (chart (lowerBox ⟨25,7,0⟩)) (clip ⟨25,7,0⟩) (clip (lowerBox ⟨25,7,0⟩)) =
-      166802621136537120:=by
-  rw [← baFast_eq_B_A]
-  decide +kernel
-
-theorem prefix_rate_17_9 {x:Shape} (hb:x.b = 17) (hj:x.j = 9) (ht:1 ≤ x.t) :
-    PrefixRate ⟨25,7,5⟩ x 2522406492244601:=by
-  intro a ha hb' hj' htop hindex
-  change a.b ≤ 25 ∧ a.j ≤ 7 ∧ a.t ≤ 5 at ha
-  constructor
-  · intro h
-    refine ⟨⟨25,7,0⟩,⟨ha.1,ha.2.1,h.le⟩,?_⟩
-    rw [fee_low]
-    exact (Nat.div_le_div_left hj' (by decide:0 < 2)).trans (by decide)
-  intro h
-  have hj3:3 ≤ a.j:=by omega
-  refine ⟨⟨25,7,2⟩,290,⟨ha.1,ha.2.1,by change a.t ≤ 2; omega⟩,by decide,?_,?_⟩
-  · rw [hb,hj]
-    unfold Test scale Part27.mass Part27.sourceSize
-    have hv:16 ≤ a.b+5*a.j:=by omega
-    omega
-  · have he:InBox (clip (Part41.residual x (290-10))) (clip (Part41.residual ⟨17,9,1⟩ (290-10))):=by
-      simp only [InBox,clip,Part41.residual,hb,hj]
-      omega
-    have hle:=B_A_mono_right (g₀:=chart ⟨25,7,2⟩) (by decide) (by decide) (by decide)
-      (clip_chamber ⟨25,7,2⟩) he
-    rw [fee_pos] at hle
-    refine (Nat.div_le_div_right (Nat.mul_le_mul_left _ (Nat.div_le_div_right hle))).trans ?_
-    exact (Nat.div_le_div_left hj3 (by decide:0 < 3)).trans (by decide)
-
-theorem payment_17_9 (D:Retained hm) (L:Part27.Layers E 17 9 D.T)
-    (box: ∀ k,∀ W ∈ L.row k,InBox (shape4 W) bank)
-    (hs:Part27.prefixBound 17 9 1077 < Part27.mass)
-    (hb: (shape4 E).b = 17) (hj: (shape4 E).j = 9) (ht:1 ≤ (shape4 E).t) :
-    D.paid.card ≤ 2522406492244601:=by
-  refine D.prefix_payment L box hs ?_ ?_ ?_ <;> rw [Part27.crossing_box_17_9]
-  · decide
-  · decide
-  exact prefix_rate_17_9 hb hj ht
 
 end Retained
 end

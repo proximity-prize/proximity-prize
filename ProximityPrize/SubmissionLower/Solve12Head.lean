@@ -1,14 +1,9 @@
-import ProximityPrize.SubmissionLower.Solve12Ledger
+import ProximityPrize.SubmissionLower.HeadLedger85
 import ProximityPrize.SubmissionLower.Proof04
 
 /-!
-Exact comparison of the mixed volumes on the head states. Work over
-integers until the last step. In particular the floor is taken after
-adding the three contributions, and the maximum in each positive
-part is applied before evaluating the polarized polynomial.
-At order 12645 the extra cost includes a linear allowance of
-90000000000000 per unit of jet index. The complementary point
-estimate in Merge03Price pays for this allowance.
+Head prices at order 13072. Each of the three volume formulae
+is converted to an integer numerator over the same denominator.
 -/
 set_option autoImplicit false
 set_option maxHeartbeats 2600000
@@ -18,17 +13,6 @@ noncomputable section
 open K1_13 (Shape)
 open Join03
 open Koala6978.Jet4.Subcase2bCore (shape4)
-
-theorem state_of_short {x:Shape} (h:Feasible x.b x.j)
-    (hi:x.j ≤ 2*x.b+x.t) (ht:3*x.t ≤ x.j)
-    (hp:x.b = 0 ∧ x.j = 0 ∧ x.t = 0 ∨ 1 ≤ x.b ∧ 1 ≤ x.t) :
-    State x.b x.j:=by
-  rcases h with h | h
-  · exact Or.inl h
-  rcases hp with ⟨hb,hj,_⟩ | ⟨hb,ht'⟩
-  · exact Or.inl ⟨hb,hj⟩
-  rw [sum_eq] at h
-  exact allowed h (by omega) (by omega)
 
 theorem linear {b j:ℕ} (h:State b j) (hb:b = 1):8 ≤ price b j:=by
   rcases h with h | ⟨hj,_,hi,_⟩
@@ -154,49 +138,26 @@ theorem Y_eq (b j:ℕ):Proof04.Y b j = (y b j:ℝ)/864:=
 theorem Z_eq (b j:ℕ):Proof04.Z b j = (z b j:ℝ)/34560:=
   Represents.last_eq (rep5 (graphDirection b j) (firstCap b j) (graphCap b j))
 
-theorem R_eq (b j:ℕ):Proof04.R₀ b j = (r b j:ℝ)/34560/12645:=by
+theorem R_eq (b j:ℕ):Proof04.R₀ b j = (r b j:ℝ)/34560/13072:=by
   unfold Proof04.R₀ Proof04.pol5Third
   rw [Represents.last_eq (repThird (graphDirection b j) (firstCap b j) (graphCap b j) lowerCap)] <;> rfl
 
-/- Clear the new contact divisor by multiplying the denominator by 12645.
-The old coefficient of r already includes division by 17082. Multiplying
-it by 17082 gives the ratio 17082 / 12645 in the second price alone. -/
-def denominator:ℤ:=12645 * 360849266564949248142769110097330176
-
+def denominator:ℤ:=33596813509445034712813188529914624
 def common (b j:ℕ):ℤ:=
-  140594336266540540964299458514748153266176*((b:ℤ)^2-1)*(b:ℤ)^2 +
-  47550503103854797489493854336264962048000000*y b j
+  13093366016205420785395476255196167930624*((b:ℤ)^2-1)*(b:ℤ)^2 + 4429450170376644123287577324234473472000000*y b j
 def first (b j:ℕ):ℤ:=
-  12645 * (common b j + 4032251780146226957965771224512301666796875*z b j)
+  common b j + 376547153978698557513766541208439869531250*z b j
 def second (b j:ℕ):ℤ:=
-  12645 * (common b j + 22020684806008889321495037207002480640000000*z b j) +
-    17082 * 11908753566132418936361618488180736000*r b j
+  common b j + 2051089447220650371609944557954007040000000*z b j + 1448889444082226446190885377739230875*r b j
 def third (b j:ℕ):ℤ:=
-  12645 * (common b j + 1488691166906751559655663604729662668800000*z b j)
+  common b j + 138604354066830270812600659554923821200000*z b j
 
-/-- Superadditive surcharge on all feasible head indices through 11. -/
-def principalPart (j:ℕ):ℕ:=
-  match j with
-  | 0 | 1 | 2 => 0
-  | 3 => 280000000000000
-  | 4 => 960000000000000
-  | 5 => 2200000000000000
-  | 6 => 3920000000000000
-  | 7 => 5700000000000000
-  | 8 => 7540000000000000
-  | _ => 8400000000000000
+def surcharge (_ : ℕ) : ℕ := 0
 
-def surcharge (j : ℕ) : ℕ := principalPart j + 90000000000000 * j
+theorem surcharge_sub {i j:ℕ} (_h:i+j ≤ 12) :
+    surcharge i + surcharge j ≤ surcharge (i+j):=by simp [surcharge]
 
-theorem surcharge_sub {i j:ℕ} (h:i+j ≤ 11) :
-    surcharge i + surcharge j ≤ surcharge (i+j):=by
-  have hi : i ≤ 11 := by omega
-  have hj : j ≤ 11 := by omega
-  revert h
-  interval_cases i <;> interval_cases j <;> decide +kernel
-
-theorem surcharge_le {j:ℕ} (h:j ≤ 11) : surcharge j ≤ 8400000000000000 + 90000000000000 * j:=by
-  interval_cases j <;> decide +kernel
+theorem surcharge_le {j:ℕ} (_h:j ≤ 12) : surcharge j ≤ 0:=le_refl _
 
 def test (b j:ℕ):=decide
   (first b j ≤ second b j ∧ third b j ≤ second b j ∧
@@ -206,7 +167,7 @@ def row (j:ℕ):=
   every (fun b => if 2 ≤ b ∧ j ≤ 3*b then test b j else true) (lastB j)
 
 set_option maxHeartbeats 6000000 in
-theorem checked {j:ℕ} (hj:3 ≤ j) (hj' :j ≤ 11):row j = true:=by
+theorem checked {j:ℕ} (hj:3 ≤ j) (hj' :j ≤ 12):row j = true:=by
   interval_cases j <;> decide +kernel
 
 theorem numerator {b j:ℕ} (h:State b j) (hb:2 ≤ b) :
@@ -221,8 +182,8 @@ theorem numerator {b j:ℕ} (h:State b j) (hb:2 ≤ b) :
   rw [if_pos (And.intro hb hi)] at htest
   exact of_decide_eq_true htest
 
-def lam:ℝ:=262144*133500/179643
-def rho:ℝ:= (262144-133499:ℝ)/(179643-133499)
+def lam:ℝ:=262144*133500/179597
+def rho:ℝ:= (262144-133499:ℝ)/(179597-133499)
 def edge (b:ℕ):= ((b:ℝ)^2-1)*((b:ℝ)^2*(2*lam+1))
 def singular (b j:ℕ):=3*lam^2*Proof04.Y b j
 def g₁ (b j:ℕ):=Proof04.Z b j*rho^3*(133500:ℝ)^2
