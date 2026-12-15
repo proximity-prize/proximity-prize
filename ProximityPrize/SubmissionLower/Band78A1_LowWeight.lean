@@ -27,34 +27,34 @@ def lwSeed (i : Fin 4) : ℕ :=
 
 def lwThresh (i : Fin 4) : ℕ :=
   match i.val with
-  | 0 => 288932
-  | 1 => 287643
-  | 2 => 285882
-  | _ => 284153
+  | 0 => 288872
+  | 1 => 287581
+  | 2 => 285817
+  | _ => 284085
 
 def lwFee (i : Fin 4) : ℕ :=
   match i.val with
-  | 0 => 3789547610306622
-  | 1 => 4875134079169961
-  | 2 => 6156214763116111
-  | _ => 7232764670657184
+  | 0 => 4109516327731736
+  | 1 => 5288954315227653
+  | 2 => 6682045392678219
+  | _ => 7853774850055585
 
-private def lowVotes (i : Fin 4) : ℕ := 179643 - (lwThresh i - 1 - 128622)
+private def lowVotes (i : Fin 4) : ℕ := 179613 - (lwThresh i - 1 - 128555)
 private def lowBad (i : Fin 4) : ℕ := 3 * (lwSeed i + p * lwSeed i)
 private def lowUpper (i : Fin 4) : ℕ :=
-  ((262144 - 179643) * ((2 * 133519 - 1) * lwSeed i) + (179643 - 133519)) ^ 2 / (179643 - 133519) ^ 2
+  ((262144 - 179613) * ((2 * 133586 - 1) * lwSeed i) + (179613 - 133586)) ^ 2 / (179613 - 133586) ^ 2
 
 private theorem lowReceipt (i : Fin 4) :
     0 < lowVotes i ∧ lowBad i ≤ lwFee i ∧ 262144 * lowUpper i ≤ (lwFee i - lowBad i) * lowVotes i := by
   fin_cases i <;> decide +kernel
 
-private theorem lowPerNode {d : ℕ} (hd : d ≤ 133519) (i : Fin 4) :
-    ((262144 - 179643) * ((2 * d - 1) * lwSeed i) + (179643 - d)) ^ 2 / (179643 - d) ^ 2 ≤ lowUpper i := by
+private theorem lowPerNode {d : ℕ} (hd : d ≤ 133586) (i : Fin 4) :
+    ((262144 - 179613) * ((2 * d - 1) * lwSeed i) + (179613 - d)) ^ 2 / (179613 - d) ^ 2 ≤ lowUpper i := by
   unfold lowUpper
-  set x1 := (262144 - 179643) * ((2 * d - 1) * lwSeed i)
-  set x2 := (262144 - 179643) * ((2 * 133519 - 1) * lwSeed i)
-  set y1 := 179643 - d
-  set y2 := 179643 - 133519
+  set x1 := (262144 - 179613) * ((2 * d - 1) * lwSeed i)
+  set x2 := (262144 - 179613) * ((2 * 133586 - 1) * lwSeed i)
+  set y1 := 179613 - d
+  set y2 := 179613 - 133586
   have hx : x1 ≤ x2 := Nat.mul_le_mul_left _ (Nat.mul_le_mul_right _ (by omega))
   have hy : y2 ≤ y1 := by omega
   have hy1p : 0 < y1 := by omega
@@ -76,7 +76,7 @@ private theorem lowPerNode {d : ℕ} (hd : d ≤ 133519) (i : Fin 4) :
 theorem low_count {u del} {M : Model u del} {Γ T : Finset K}
     (F : Family M Γ) (sub : T ⊆ Γ)
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D}
-    (lo : 2345 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2448)
+    (lo : 2363 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2515)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ T, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G) (prime : Prime G)
@@ -89,10 +89,10 @@ theorem low_count {u del} {M : Model u del} {Γ T : Finset K}
   let h := M.overhead.toNat
   let d : ℕ := 131071 + h
   let W := RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw
-  let v := 179643 - (W - (131071 - h - 1))
+  let v := 179613 - (W - (131071 - h - 1))
   have hp : 0 < h := by omega
   have hs : h ≤ 131070 := by omega
-  have hd : d ≤ 133519 := by dsimp [d, h]; omega
+  have hd : d ≤ 133586 := by dsimp [d, h]; omega
   have hsw : 3 * lwSeed i < 2130706433 := by fin_cases i <;> decide
   have nodes (j : I) : (poleProduct D).eval (algebraMap K L (K1.node j)) ≠ 0 := by
     rw [poleProduct, eval_mul]; exact mul_ne_zero (noPole 0 j) (noPole 1 j)
@@ -102,10 +102,10 @@ theorem low_count {u del} {M : Model u del} {Γ T : Finset K}
     height le_rfl (hd.trans_lt (by decide)) (hd.trans_lt (by decide)) nodes residues root
   rw [show Fintype.card I = 262144 from Fintype.card_fin (2 ^ 18)] at cnt
   change T.card * v ≤ lowBad i * v + 262144 *
-    (((262144 - 179643) * ((2 * d - 1) * lwSeed i) + (179643 - d)) ^ 2 / (179643 - d) ^ 2) at cnt
+    (((262144 - 179613) * ((2 * d - 1) * lwSeed i) + (179613 - d)) ^ 2 / (179613 - d) ^ 2) at cnt
   have vv : lowVotes i ≤ v := by unfold lowVotes v W; dsimp [h]; omega
   obtain ⟨pos, feeFit, paid⟩ := lowReceipt i
-  have bill : 262144 * (((262144 - 179643) * ((2 * d - 1) * lwSeed i) + (179643 - d)) ^ 2 / (179643 - d) ^ 2)
+  have bill : 262144 * (((262144 - 179613) * ((2 * d - 1) * lwSeed i) + (179613 - d)) ^ 2 / (179613 - d) ^ 2)
       ≤ (lwFee i - lowBad i) * v :=
     (Nat.mul_le_mul_left _ (lowPerNode hd i)).trans (paid.trans (Nat.mul_le_mul_left _ vv))
   apply Nat.le_of_mul_le_mul_right _ (pos.trans_le vv)

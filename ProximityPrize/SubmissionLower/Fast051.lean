@@ -26,6 +26,7 @@ import Mathlib.Topology.Algebra.MvPolynomial
 import ProximityPrize.SubmissionLower.Pack_K1_14_3_2_7Proof
 import ProximityPrize.SubmissionLower.Fast049
 import ProximityPrize.SubmissionLower.SoloK1_13_1_1ArithmeticLogic
+import ProximityPrize.SubmissionLower.Fast050
 set_option Elab.async false
 set_option autoImplicit true
 section

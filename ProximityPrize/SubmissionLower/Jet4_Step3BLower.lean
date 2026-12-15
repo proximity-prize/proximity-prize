@@ -2,6 +2,7 @@ import ProximityPrize.SubmissionLower.Jet4_Defs
 import ProximityPrize.SubmissionLower.Fast075
 import ProximityPrize.SubmissionLower.Fast076
 import ProximityPrize.SubmissionLower.FrontBranch3
+import ProximityPrize.SubmissionLower.HighCore82258Source
 
 set_option autoImplicit false
 set_option Elab.async false
@@ -14,7 +15,7 @@ set_option maxRecDepth 20000
 Clean, minimal-import Row-2 and Row-3 counting bounds in namespace `Koala6978.Jet4.Case2C`:
 - **Zero legacy `Low6972` / `E6970` / `Z6970H2307LeadingBase` / `Bundle6970` / `bo8` imports**
   (only `Jet4_Defs`, `Fast075`, `Fast076`, `FrontBranch3` — `37` modules total, `0` extra over `Jet4_Case2C`!).
-- **Section 1 (`IncidenceStep3B`):** Sharp `69.78` incidence (`46194 * Γ.card ≤ 82492 * d + 46194`),
+- **Section 1 (`IncidenceStep3B`):** Sharp `69.78` incidence (`46180 * Γ.card ≤ 82531 * d + 46180`),
   giving `Γ.card ≤ 2 * d` for all `d ≥ 1`.
 - **Section 2 (`Row2Count78`):** General `Row 2` bound (`K1_13_5_3.capped_cut_card` + `eliminant`),
   exporting `step3B_row2_bound` (`b ≤ 98, j ≤ 61 → Γ.card ≤ 5000000000`, ZERO `x`-degree bound!)
@@ -51,12 +52,12 @@ private theorem agree_pair_le_step3B {w Γ s} (h : Messages6978 w Γ s)
     (sites : Finset I)
     (hγval : ∀ i ∈ sites, (s γ).eval (node i) = w i)
     (hηval : ∀ i ∈ sites, (s η).eval (node i) = w i) :
-    sites.card ≤ 133415 := by
+    sites.card ≤ 133433 := by
   classical
   let diff := s γ - s η
   have hdiff : diff ≠ 0 := sub_ne_zero.mpr (fun heq => hne (h.distinct hγ hη heq))
-  have hdeg : diff.natDegree ≤ 133415 :=
-    (Polynomial.natDegree_sub_le _ _).trans (max_le (h.degree79 γ hγ) (h.degree79 η hη))
+  have hdeg : diff.natDegree ≤ 133433 :=
+    (Polynomial.natDegree_sub_le _ _).trans (max_le (h.degree γ hγ) (h.degree η hη))
   have hroots : (sites.image node).card ≤ diff.natDegree := by
     apply Polynomial.card_le_degree_of_subset_roots
     intro a ha
@@ -87,8 +88,7 @@ private theorem count_by_nodes_step3B {α ι : Type*} [Fintype ι] [DecidableEq 
 
 private theorem nodeCapacity_count_step3B {w Γ s d} (h : Messages6978 w Γ s)
     (hc : NodeCapacity w Γ s d) :
-    46194 * Γ.card ≤ 82492 * d + 46194 := by
-  apply Koala6978.Jet4.incidence79_to_78
+    46180 * Γ.card ≤ 82531 * d + 46180 := by
   classical
   by_cases hsmall : Γ.card ≤ 1
   · omega
@@ -99,8 +99,8 @@ private theorem nodeCapacity_count_step3B {w Γ s d} (h : Messages6978 w Γ s)
   let U : Finset I := Finset.univ \ persistent
   let hits (γ : K) : Finset I := Finset.univ.filter fun i => (s γ).eval (node i) = w i
   let supports (γ : K) : Finset U := (hits γ \ persistent).subtype (· ∈ U)
-  let a : ℕ := 179643 - persistent.card
-  let b : ℕ := 133415 - persistent.card
+  let a : ℕ := 179613 - persistent.card
+  let b : ℕ := 133433 - persistent.card
   have hU : Fintype.card U = 262144 - persistent.card := by
     rw [Fintype.card_coe]
     change (Finset.univ \ persistent).card = _
@@ -150,57 +150,57 @@ private theorem nodeCapacity_count_step3B {w Γ s d} (h : Messages6978 w Γ s)
   have hincNat := count_by_nodes_step3B Γ supports hsize hcap
   let l : ℤ := Γ.card
   let x : ℤ := a
-  have hb : (b : ℤ) = x - 46228 := by
+  have hb : (b : ℤ) = x - 46180 := by
     dsimp [b, x, a]
-    push_cast [Nat.cast_sub hpN, Nat.cast_sub (hpN.trans (by decide : 133415 ≤ 179643))]
+    push_cast [Nat.cast_sub hpN, Nat.cast_sub (hpN.trans (by decide : 133433 ≤ 179613))]
     ring
-  have hu : (Fintype.card U : ℤ) = x + 82501 := by
+  have hu : (Fintype.card U : ℤ) = x + 82531 := by
     rw [hU]
     dsimp [x, a]
-    push_cast [Nat.cast_sub (hpN.trans (by decide : 133415 ≤ 262144)),
-      Nat.cast_sub (hpN.trans (by decide : 133415 ≤ 179643))]
+    push_cast [Nat.cast_sub (hpN.trans (by decide : 133433 ≤ 262144)),
+      Nat.cast_sub (hpN.trans (by decide : 133433 ≤ 179613))]
     ring
-  have hinc' : l * x ≤ (x + 82501) * (d : ℤ) := by
+  have hinc' : l * x ≤ (x + 82531) * (d : ℤ) := by
     rw [← hu]; dsimp only [l, x]; exact_mod_cast hincNat
-  have hinc : (l - (d : ℤ)) * x ≤ 82501 * d := by nlinarith only [hinc']
+  have hinc : (l - (d : ℤ)) * x ≤ 82531 * d := by nlinarith only [hinc']
   by_contra! hbadNat
-  have hbad : 82501 * (d : ℤ) < (l - 1) * 46228 := by
-    have hc : 82501 * (d : ℤ) + 46228 < 46228 * l := by dsimp only [l]; exact_mod_cast hbadNat
+  have hbad : 82531 * (d : ℤ) < (l - 1) * 46180 := by
+    have hc : 82531 * (d : ℤ) + 46180 < 46180 * l := by dsimp only [l]; exact_mod_cast hbadNat
     linarith only [hc]
   have hd0 : (0 : ℤ) ≤ d := Int.natCast_nonneg _
   have hl0 : (0 : ℤ) < l := by dsimp [l]; exact_mod_cast (show 0 < Γ.card by omega)
   have hk : 0 < l - (d : ℤ) := by linarith only [hbad, hd0]
-  have hcoef : 36273 * (d : ℤ) < (l - (d : ℤ)) * 46228 := by linarith only [hbad]
-  have hden : 0 < 82501 * 46228 - 36273 * x := by
-    have hle := mul_le_mul_of_nonneg_left hinc (by decide : (0 : ℤ) ≤ 36273)
-    have hlt := mul_lt_mul_of_pos_right hcoef (by decide : (0 : ℤ) < 82501)
-    have hpos : 0 < (l - (d : ℤ)) * (82501 * 46228 - 36273 * x) := by nlinarith only [hle, hlt]
+  have hcoef : 36351 * (d : ℤ) < (l - (d : ℤ)) * 46180 := by linarith only [hbad]
+  have hden : 0 < 82531 * 46180 - 36351 * x := by
+    have hle := mul_le_mul_of_nonneg_left hinc (by decide : (0 : ℤ) ≤ 36351)
+    have hlt := mul_lt_mul_of_pos_right hcoef (by decide : (0 : ℤ) < 82531)
+    have hpos : 0 < (l - (d : ℤ)) * (82531 * 46180 - 36351 * x) := by nlinarith only [hle, hlt]
     exact pos_of_mul_pos_right hpos hk.le
   have hdenNat : Fintype.card U * b < a * a := by
     have hi : (Fintype.card U : ℤ) * (b : ℤ) < x * x := by rw [hu, hb]; nlinarith only [hden]
     dsimp only [x] at hi; exact_mod_cast hi
-  have hba : b ≤ a := Nat.sub_le_sub_right (by decide : 133415 ≤ 179643) _
+  have hba : b ≤ a := Nat.sub_le_sub_right (by decide : 133433 ≤ 179613) _
   have hj := Finset.card_mul_sq_sub_card_mul_le_of_inter_card_le Γ supports a b hsize hpair
   have hjInt : l * ((a * a - Fintype.card U * b : ℕ) : ℤ) ≤
       (Fintype.card U : ℤ) * ((a - b : ℕ) : ℤ) := by dsimp only [l]; exact_mod_cast hj
   push_cast [Nat.cast_sub hba, Nat.cast_sub hdenNat.le] at hjInt
   rw [hu, hb] at hjInt
-  have hj' : (l - 1) * 82501 * 46228 ≤ (36273 * l + 46228) * x := by nlinarith only [hjInt]
+  have hj' : (l - 1) * 82531 * 46180 ≤ (36351 * l + 46180) * x := by nlinarith only [hjInt]
   have hle := mul_le_mul_of_nonneg_left hj' hk.le
-  have hle' := mul_le_mul_of_nonneg_left hinc (show 0 ≤ 36273 * l + 46228 by linarith only [hl0])
-  have hpos := mul_lt_mul_of_pos_left hbad (show 0 < 82501 * l by linarith only [hl0])
+  have hle' := mul_le_mul_of_nonneg_left hinc (show 0 ≤ 36351 * l + 46180 by linarith only [hl0])
+  have hpos := mul_lt_mul_of_pos_left hbad (show 0 < 82531 * l by linarith only [hl0])
   nlinarith only [hle, hle', hpos]
 
 private theorem nodeFamily_count_step3B {w Γ s} (C : NodeFamily w Γ s) (h : Messages6978 w Γ s) :
-    46194 * C.labels.card ≤ 82492 * C.totalCap + 46194 * C.n := by
+    46180 * C.labels.card ≤ 82531 * C.totalCap + 46180 * C.n := by
   classical
   calc
-    46194 * C.labels.card ≤ 46194 * ∑ i, (C.part i).card :=
+    46180 * C.labels.card ≤ 46180 * ∑ i, (C.part i).card :=
       Nat.mul_le_mul_left _ Finset.card_biUnion_le
-    _ = ∑ i, 46194 * (C.part i).card := by rw [Finset.mul_sum]
-    _ ≤ ∑ i, (82492 * C.cap i + 46194) :=
+    _ = ∑ i, 46180 * (C.part i).card := by rw [Finset.mul_sum]
+    _ ≤ ∑ i, (82531 * C.cap i + 46180) :=
       Finset.sum_le_sum fun i _ => nodeCapacity_count_step3B (h.mono (C.sub i)) (C.localCapacity i)
-    _ = 82492 * C.totalCap + 46194 * C.n := by
+    _ = 82531 * C.totalCap + 46180 * C.n := by
       simp [NodeFamily.totalCap, Finset.sum_add_distrib, Finset.mul_sum, Nat.mul_comm]
 
 private theorem curveCount_le_twice_degree_step3B {w Γ s d} (h : Messages6978 w Γ s)
@@ -303,7 +303,7 @@ private theorem firstNodeCut78_capped {B J : ℕ} (w : I → K) (f : Row 2)
     ((chart_top f).trans ((degreeOf_le_index f).trans hJ)) _ _
 
 private theorem firstNodeCut78_vanishes {w : I → K} {f : Row 2} {S : Polynomial K}
-    (hreg : RegularAt 1 f (extend S)) (hD : S.natDegree ≤ 133458) (i : I) :
+    (hreg : RegularAt 1 f (extend S)) (hD : S.natDegree ≤ 133433) (i : I) :
     MvPolynomial.aeval (marked (extend S)) (firstNodeCut78 w f i) = 0 ↔
       S.eval (node i) = w i := by
   have hD' : (extend S).natDegree ≤ 133671 :=
@@ -511,7 +511,7 @@ private theorem row2_count_78 {B J : ℕ} (hB2 : 2 ≤ B) (hBp : B < K1.p)
     {w Γ s} (h : Messages6978 w Γ s)
     (q : Row 2) (hq : q ≠ 0) (hb : q.totalDegree ≤ B) (hj : indexDegree q ≤ J)
     (hr : ∀ γ ∈ Γ, atJet q (extend (s γ)) = 0) :
-    46194 * Γ.card ≤ 82492 * firstMixedBudget78 B J + 46194 * (B * B) := by
+    46180 * Γ.card ≤ 82531 * firstMixedBudget78 B J + 46180 * (B * B) := by
   classical
   let _ : StrongNormalizationMonoid (Row 2) :=
     UniqueFactorizationMonoid.strongNormalizationMonoid
@@ -587,7 +587,7 @@ private theorem row2_count_78 {B J : ℕ} (hB2 : 2 ≤ B) (hBp : B < K1.p)
     change (∑ i, cap i) ≤ firstMixedBudget78 B J
     simp only [cap, MvPolynomial.cappedDegreeMixedVolume, Finset.sum_add_distrib, ← Finset.sum_mul]
     exact Nat.add_le_add (Nat.mul_le_mul_right _ hftot) (Nat.mul_le_mul_right _ hfidx)
-  have hr₁ : 46194 * regular.card ≤ 82492 * firstMixedBudget78 B J + 46194 * B := by
+  have hr₁ : 46180 * regular.card ≤ 82531 * firstMixedBudget78 B J + 46180 * B := by
     have hnf := (Nat.mul_le_mul_left _ (Finset.card_le_card hCcov)).trans
       (nodeFamily_count_step3B C (h.mono regSub))
     exact hnf.trans (Nat.add_le_add (Nat.mul_le_mul_left _ hCcap) (Nat.mul_le_mul_left _ hCn))
@@ -616,13 +616,13 @@ private theorem row2_count_78 {B J : ℕ} (hB2 : 2 ≤ B) (hBp : B < K1.p)
     calc B * (B - 1) + B = B * (B - 1) + B * 1 := by rw [Nat.mul_one]
       _ = B * (B - 1 + 1) := by rw [← Nat.mul_add]
       _ = B * B := by rw [Nat.sub_add_cancel (by omega)]
-  have h0 : 46194 * ordinary.card ≤ 46194 * (B * (B - 1)) := Nat.mul_le_mul_left _ hr₀
+  have h0 : 46180 * ordinary.card ≤ 46180 * (B * (B - 1)) := Nat.mul_le_mul_left _ hr₀
   calc
-    46194 * Γ.card ≤ 46194 * (ordinary.card + regular.card) := Nat.mul_le_mul_left _ htot
-    _ = 46194 * ordinary.card + 46194 * regular.card := Nat.mul_add ..
-    _ ≤ 46194 * (B * (B - 1)) + (82492 * firstMixedBudget78 B J + 46194 * B) :=
+    46180 * Γ.card ≤ 46180 * (ordinary.card + regular.card) := Nat.mul_le_mul_left _ htot
+    _ = 46180 * ordinary.card + 46180 * regular.card := Nat.mul_add ..
+    _ ≤ 46180 * (B * (B - 1)) + (82531 * firstMixedBudget78 B J + 46180 * B) :=
       Nat.add_le_add h0 hr₁
-    _ = 82492 * firstMixedBudget78 B J + 46194 * (B * (B - 1) + B) := by ring
+    _ = 82531 * firstMixedBudget78 B J + 46180 * (B * (B - 1) + B) := by ring
     _ = _ := by rw [hBB]
 
 /-- **Step 3B `Row 2` bound** (`b ≤ 98, j ≤ 61 → Γ.card ≤ 5 × 10⁹`, ZERO `x`-degree hypothesis!). -/
@@ -633,7 +633,7 @@ theorem step3B_row2_bound {w : K1.I → K1.K} {Γ : Finset K1.K} {s : K1.K → P
     (hon : ∀ γ ∈ Γ, K1_13.atJet q (K1_13.extend (s γ)) = 0) :
     Γ.card ≤ 5000000000 := by
   have h := row2_count_78 (B := 98) (J := 61) (by decide) (by decide) hm q hq hb hj hon
-  have hnum : 82492 * firstMixedBudget78 98 61 + 46194 * (98 * 98) ≤ 46194 * 5000000000 := by
+  have hnum : 82531 * firstMixedBudget78 98 61 + 46180 * (98 * 98) ≤ 46180 * 5000000000 := by
     decide
   omega
 
@@ -719,8 +719,8 @@ private theorem singular_row3_bound_78 {w Γ s} (hm : Messages6978 w Γ s)
       (fun h => h.2.2 (hsing γ hγ).2)
   have hrc := row2_count_78 (B := 5782) (J := 3599) (by decide) (by decide)
     hm elim helim_ne helim_b helim_j helim_van
-  have hnum : 82492 * firstMixedBudget78 5782 3599 + 46194 * (5782 * 5782) ≤
-      46194 * 20000000000000 := by decide
+  have hnum : 82531 * firstMixedBudget78 5782 3599 + 46180 * (5782 * 5782) ≤
+      46180 * 20000000000000 := by decide
   omega
 
 end Row2Count78
@@ -2774,9 +2774,9 @@ private theorem coeffPoint_injOn_78 {w Γ s} (h : Messages6978 w Γ s) :
   · exact embed.injective (by simpa [coeffPoint] using congrFun heq ⟨j, hj⟩)
   · change ¬ j < 133672 at hj
     rw [Polynomial.coeff_eq_zero_of_natDegree_lt (p := s γ) (by
-          have hdeg : (s γ).natDegree ≤ 133458 := h.degree γ hγ; omega),
+          have hdeg : (s γ).natDegree ≤ 133433 := h.degree γ hγ; omega),
         Polynomial.coeff_eq_zero_of_natDegree_lt (p := s η) (by
-          have hdeg : (s η).natDegree ≤ 133458 := h.degree η hη; omega)]
+          have hdeg : (s η).natDegree ≤ 133433 := h.degree η hη; omega)]
 
 private theorem zeroDim_count_78 {w Γ s} (h : Messages6978 w Γ s) (P : Ideal CoeffRing)
     (hdim : (affineHilbertPolynomial P).natDegree = 0)
@@ -2807,7 +2807,7 @@ private theorem section_count_78 {w Γ s} (h : Messages6978 w Γ s) {P : Ideal C
   let U := Γ.filter fun γ => (s γ).eval x = a
   let part (Q : Ideal CoeffRing) := U.filter fun γ => coeffPoint (extend (s γ)) ∈ zeroLocus Geom Q
   have hdegree (γ : K) (hγ : γ ∈ Γ) : (s γ).natDegree ≤ 133671 :=
-    (h.degree γ hγ).trans (by decide : 133458 ≤ 133671)
+    (h.degree γ hγ).trans (by decide : 133433 ≤ 133671)
   have hproper : cut ∉ P := by
     obtain ⟨γ, hγ, hv⟩ := hmiss
     intro hm
@@ -3100,7 +3100,7 @@ private theorem whole_bound_78 {w Γ s} (hm : Messages6978 w Γ s)
     apply surface_nodeCapacity_78 hm hp.prime hdim
     · intro γ hγ
       exact hall _ (Polynomial.natDegree_map_le.trans
-        ((hm.degree γ hγ).trans (by decide : 133458 ≤ 133671))) (hreg γ hγ)
+        ((hm.degree γ hγ).trans (by decide : 133433 ≤ 133671))) (hreg γ hγ)
     · have hle : ((freshRow f).totalDegree : ℚ) ≤ (98 : ℚ) := by
         exact_mod_cast hfr.trans hb
       simpa only [Nat.cast_mul, Nat.cast_ofNat] using
@@ -3140,7 +3140,7 @@ private theorem coefficientPoint_injOn_78 {w Γ s} (h : Messages6978 w Γ s) :
   apply Polynomial.map_injective embed embed.injective
   apply Polynomial.map_injective (algebraMap Geom GeometricX) (algebraMap Geom GeometricX).injective
   have hdeg : ∀ η ∈ Γ, (extend (s η)).natDegree ≤ 133671 := fun η hη =>
-    Polynomial.natDegree_map_le.trans ((h.degree η hη).trans (by decide : 133458 ≤ 133671))
+    Polynomial.natDegree_map_le.trans ((h.degree η hη).trans (by decide : 133433 ≤ 133671))
   rw [← recover_coefficients_78 _ (hdeg _ hγ), ← recover_coefficients_78 _ (hdeg _ hδ)]
   exact congrArg coefficientPolynomial heq
 
@@ -3170,7 +3170,7 @@ private theorem eval_nodeCutGeo78_iff {w Γ s} (h : Messages6978 w Γ s) {γ : K
     MvPolynomial.eval (coefficientPoint (extend (s γ))) (nodeCutGeo78 w i) = 0 ↔
       (s γ).eval (node i) = w i := by
   have hdeg : (extend (s γ)).natDegree ≤ 133671 :=
-    Polynomial.natDegree_map_le.trans ((h.degree γ hγ).trans (by decide : 133458 ≤ 133671))
+    Polynomial.natDegree_map_le.trans ((h.degree γ hγ).trans (by decide : 133433 ≤ 133671))
   rw [nodeCutGeo78, eval_valueCutGeo78, recover_coefficients_78 _ hdeg, sub_eq_zero]
   unfold constEmbed78
   simp only [RingHom.comp_apply, Polynomial.eval_map_apply]
@@ -3241,7 +3241,7 @@ private theorem regular_row3_bound_78 (p : Fin 5) {w Γ s} (hm : Messages6978 w 
     obtain ⟨M⟩ := mixed_sections_78 p hq hb hj ht T
     let marks (P : Ideal (GeoRow 3)) := Γ.filter fun γ => jetPoint (extend (s γ)) ∈ regularLocus q P
     have hdeg (γ : K) (hγ : γ ∈ Γ) : (extend (s γ)).natDegree ≤ 133671 :=
-      Polynomial.natDegree_map_le.trans ((hm.degree γ hγ).trans (by decide : 133458 ≤ 133671))
+      Polynomial.natDegree_map_le.trans ((hm.degree γ hγ).trans (by decide : 133433 ≤ 133671))
     have hreg_of (P : Ideal (GeoRow 3)) (hP : P ∈ factorCurves78 q) {S : Polynomial Geom}
         (hS : jetPoint S ∈ regularLocus q P) : RegularAt 2 q S := by
       have hp := (Ideal.mem_retainedMinimalPrimes.mp (mem_factorCurves78.mp hP).2).1.le

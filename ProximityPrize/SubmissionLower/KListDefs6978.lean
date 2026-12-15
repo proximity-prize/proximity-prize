@@ -6,11 +6,11 @@ set_option maxRecDepth 24000
 set_option Elab.async false
 
 /-! Scalar list definitions and chart-geometry helpers at agreement 179,643
-using the pure-nominal order-two source `small6978 = (66, 90, 28, 12)`. -/
+using the pure-nominal order-two source `small6978 = (77, 105, 32, 14)`. -/
 
 namespace Koala6978.Profile
-abbrev agreement : ℕ := 179643
-abbrev listCap : ℕ := 74222142547080
+abbrev agreement : ℕ := 179613
+abbrev listCap : ℕ := 80928962610947
 end Koala6978.Profile
 
 section Z6978KListDefs
@@ -25,14 +25,14 @@ open P5_8 (Jn Equation bo8 Moments donorCaps donor_shape ke chartOpen tW)
 open scoped BigOperators
 
 abbrev A := Profile.agreement
-abbrev donorMargin : ℕ := 23589714196833340
+abbrev donorMargin : ℕ := 22890209301933340
 abbrev small : Source := Koala6978.ScalarSource.small6978
 abbrev small_shape : Rz small := Koala6978.ScalarSource.small6978_shape
-def smallCaps : Jn := ⟨90, 28, 12⟩
+def smallCaps : Jn := ⟨105, 32, 14⟩
 def chartCaps : Jn := ⟨a₀ small, D small, e small⟩
 def properDegree (a : Jn) : ℕ :=
   tW (smallCaps.wD a).repair (donorCaps.wD a).repair chartCaps
-def componentCap (a : Jn) : ℕ := (90 - a.B) * (6251 - a.B)
+def componentCap (a : Jn) : ℕ := (105 - a.B) * (6251 - a.B)
 
 structure ProperCharts6978 (L R : BL 2) where
   count : ℕ
@@ -84,9 +84,9 @@ theorem donor_surplus (w : Node → K) :
 
 theorem A9_6978 :
     0 < chartCaps.C ∧ 2 * chartCaps.C < chartCaps.J ∧ chartCaps.J < chartCaps.B := by
-  have hB : small.B = 90 := rfl
-  have hJ : small.J = 28 := rfl
-  have hC : small.C = 12 := rfl
+  have hB : small.B = 105 := rfl
+  have hJ : small.J = 32 := rfl
+  have hC : small.C = 14 := rfl
   simp only [chartCaps, a₀, D, e, hB, hJ, hC]
   decide
 

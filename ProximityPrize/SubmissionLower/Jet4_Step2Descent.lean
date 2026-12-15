@@ -2207,9 +2207,9 @@ theorem single_curve_taylor_chart_bound_5D_alg {w Γ s} (hm : Messages6978 w Γ 
     (P : Ideal GeoJets5Alg) (hP : P.IsPrime)
     (hdim : (MvPolynomial.affineHilbertPolynomial P).natDegree ≤ 1)
     (hcov : ∀ γ ∈ Γ, jetPoint5Alg (K1_13.extend (s γ)) ∈ MvPolynomial.zeroLocus K1_13_6.GeoField P) :
-    (179652 - 133458) * Γ.card ≤
-      (262144 - 179652) * (2 * 133459 * f.totalDegree *
-        (MvPolynomial.affineDegree P).ceil.toNat) + (179652 - 133458) := by
+    (179613 - 133433) * Γ.card ≤
+      (262144 - 179613) * (2 * 133434 * f.totalDegree *
+        (MvPolynomial.affineDegree P).ceil.toNat) + (179613 - 133433) := by
   classical
   by_cases hf0 : f.totalDegree = 0
   · -- If `f.totalDegree = 0`, `separant5 f = 0`, contradicting `hreg` if `Γ` is nonempty!
@@ -2221,14 +2221,14 @@ theorem single_curve_taylor_chart_bound_5D_alg {w Γ s} (hm : Messages6978 w Γ 
       have hsep0 : separant5 f = 0 := MvPolynomial.pderiv_eq_zero_of_degreeOf_eq_zero hdeg4
       exact hreg γ hγ (by simp [hsep0, K1_13.atJet])
   have hf1 : 1 ≤ f.totalDegree := Nat.pos_of_ne_zero hf0
-  have hcap := section_capacity_6978 hm (2 * 133459 * f.totalDegree * (MvPolynomial.affineDegree P).ceil.toNat)
+  have hcap := section_capacity_6978 hm (2 * 133434 * f.totalDegree * (MvPolynomial.affineDegree P).ceil.toNat)
   apply hcap
   intro i ⟨γ₀, hγ₀, hmiss⟩
   let Γ_i := Γ.filter fun γ => (s γ).eval (K1.node i) = w i
   have hsub : Γ_i ⊆ Γ := Finset.filter_subset _ _
-  obtain ⟨D, hDdeg, hDiff⟩ := exists_value_cut_5 (L := 133459) (by decide) (by decide) f hf1 (K1.node i) (w i)
+  obtain ⟨D, hDdeg, hDiff⟩ := exists_value_cut_5 (L := 133434) (by decide) (by decide) f hf1 (K1.node i) (w i)
   let Q : GeoJets5Alg := toAlg5 D
-  have hQdeg : Q.totalDegree ≤ 2 * 133459 * f.totalDegree := by
+  have hQdeg : Q.totalDegree ≤ 2 * 133434 * f.totalDegree := by
     rw [totalDegree_toAlg5]; exact hDdeg
   have hQnotP : Q ∉ P := by
     intro hQP
@@ -2253,12 +2253,12 @@ theorem single_curve_taylor_chart_bound_5D_alg {w Γ s} (hm : Messages6978 w Γ 
       exact_mod_cast Int.toNat_of_nonneg h2
     linarith
   have hbound_q : (Γ_i.card : ℚ) ≤
-      ((2 * 133459 * f.totalDegree * (MvPolynomial.affineDegree P).ceil.toNat : ℕ) : ℚ) := by
+      ((2 * 133434 * f.totalDegree * (MvPolynomial.affineDegree P).ceil.toNat : ℕ) : ℚ) := by
     calc
       (Γ_i.card : ℚ) ≤ MvPolynomial.affineDegree P * (Q.totalDegree : ℚ) := hcard_q
-      _ ≤ ((MvPolynomial.affineDegree P).ceil.toNat : ℚ) * ((2 * 133459 * f.totalDegree : ℕ) : ℚ) :=
+      _ ≤ ((MvPolynomial.affineDegree P).ceil.toNat : ℚ) * ((2 * 133434 * f.totalDegree : ℕ) : ℚ) :=
           mul_le_mul hle_ceil (by exact_mod_cast hQdeg) (Nat.cast_nonneg _) (Nat.cast_nonneg _)
-      _ = ((2 * 133459 * f.totalDegree * (MvPolynomial.affineDegree P).ceil.toNat : ℕ) : ℚ) := by
+      _ = ((2 * 133434 * f.totalDegree * (MvPolynomial.affineDegree P).ceil.toNat : ℕ) : ℚ) := by
           push_cast; ring
   exact_mod_cast hbound_q
 
@@ -2268,9 +2268,9 @@ theorem curve_taylor_chart_bound_5D_alg {w Γ s} (hm : Messages6978 w Γ s)
     (C : Finset (Ideal GeoJets5Alg))
     (hC : ∀ P ∈ C, P.IsPrime ∧ (MvPolynomial.affineHilbertPolynomial P).natDegree ≤ 1)
     (hcov : ∀ γ ∈ Γ, ∃ P ∈ C, jetPoint5Alg (K1_13.extend (s γ)) ∈ MvPolynomial.zeroLocus K1_13_6.GeoField P) :
-    (179652 - 133458) * Γ.card ≤
-      (262144 - 179652) * (2 * 133459 * f.totalDegree *
-        (∑ P ∈ C, (MvPolynomial.affineDegree P).ceil.toNat)) + (179652 - 133458) * C.card := by
+    (179613 - 133433) * Γ.card ≤
+      (262144 - 179613) * (2 * 133434 * f.totalDegree *
+        (∑ P ∈ C, (MvPolynomial.affineDegree P).ceil.toNat)) + (179613 - 133433) * C.card := by
   classical
   let part (P : Ideal GeoJets5Alg) :=
     Γ.filter fun γ => jetPoint5Alg (K1_13.extend (s γ)) ∈ MvPolynomial.zeroLocus K1_13_6.GeoField P
@@ -2279,21 +2279,21 @@ theorem curve_taylor_chart_bound_5D_alg {w Γ s} (hm : Messages6978 w Γ s)
     obtain ⟨P, hPC, hγP⟩ := hcov γ hγ
     exact Finset.mem_biUnion.mpr ⟨P, hPC, Finset.mem_filter.mpr ⟨hγ, hγP⟩⟩
   calc
-    (179652 - 133458) * Γ.card
-      ≤ (179652 - 133458) * ∑ P ∈ C, (part P).card :=
+    (179613 - 133433) * Γ.card
+      ≤ (179613 - 133433) * ∑ P ∈ C, (part P).card :=
         Nat.mul_le_mul_left _ ((Finset.card_le_card hcover).trans Finset.card_biUnion_le)
-    _ = ∑ P ∈ C, (179652 - 133458) * (part P).card := Finset.mul_sum _ _ _
-    _ ≤ ∑ P ∈ C, ((262144 - 179652) *
-          (2 * 133459 * f.totalDegree * (MvPolynomial.affineDegree P).ceil.toNat) +
-          (179652 - 133458)) := by
+    _ = ∑ P ∈ C, (179613 - 133433) * (part P).card := Finset.mul_sum _ _ _
+    _ ≤ ∑ P ∈ C, ((262144 - 179613) *
+          (2 * 133434 * f.totalDegree * (MvPolynomial.affineDegree P).ceil.toNat) +
+          (179613 - 133433)) := by
         refine Finset.sum_le_sum fun P hP => ?_
         have hsub : part P ⊆ Γ := Finset.filter_subset _ _
         exact single_curve_taylor_chart_bound_5D_alg (hm.mono hsub) f
           (fun γ hγ => hon γ (hsub hγ)) (fun γ hγ => hreg γ (hsub hγ))
           P (hC P hP).1 (hC P hP).2 (fun γ hγ => (Finset.mem_filter.mp hγ).2)
-    _ = (262144 - 179652) * (2 * 133459 * f.totalDegree *
+    _ = (262144 - 179613) * (2 * 133434 * f.totalDegree *
           ∑ P ∈ C, (MvPolynomial.affineDegree P).ceil.toNat) +
-        (179652 - 133458) * C.card := by
+        (179613 - 133433) * C.card := by
         rw [Finset.sum_add_distrib, Finset.sum_const, smul_eq_mul, mul_comm C.card,
           ← Finset.mul_sum, ← Finset.mul_sum]
 
@@ -2736,7 +2736,7 @@ theorem complete_intersection_4_bound
     let B := F.totalDegree * Q₁.totalDegree * Q₂.totalDegree * Q₃.totalDegree
     let Mmax := max Q₁.totalDegree (max Q₂.totalDegree Q₃.totalDegree)
     let D_B := B / (L₁ * L₂ * L₃)
-    Γ.card ≤ B * Mmax + (82492 * (2 * 133459 * f.totalDegree * D_B) + 46194 * D_B) / 46194 := by
+    Γ.card ≤ B * Mmax + (82531 * (2 * 133434 * f.totalDegree * D_B) + 46180 * D_B) / 46180 := by
   classical
   intro B Mmax D_B
   let I₁ := Ideal.span ({F} : Set GeoJets5Alg) ⊔ Ideal.span {Q₁}
@@ -3130,22 +3130,22 @@ theorem complete_intersection_4_bound
     (fun γ hγ => by
       obtain ⟨C, hCB, hγC⟩ := Finset.mem_biUnion.mp hγ
       exact ⟨C, hCB, (Finset.mem_filter.mp hγC).2⟩)
-  have hΓB : Γ_B.card ≤ (82492 * (2 * 133459 * f.totalDegree * D_B) + 46194 * D_B) / 46194 := by
-    have h1 : 46194 * Γ_B.card ≤ 82492 * (2 * 133459 * f.totalDegree * D_B) + 46194 * D_B := by
-      have hmul1 := Nat.mul_le_mul_left (82492 * (2 * 133459 * f.totalDegree)) hsumB.1
-      have hmul2 := Nat.mul_le_mul_left 46194 hsumB.2
-      have h2 : 46194 * Γ_B.card ≤
-          82492 * (2 * 133459 * f.totalDegree * ∑ P ∈ C_B, (MvPolynomial.affineDegree P).ceil.toNat) +
-            46194 * C_B.card := hΓB_tay
-      calc 46194 * Γ_B.card
-          ≤ 82492 * (2 * 133459 * f.totalDegree * ∑ P ∈ C_B, (MvPolynomial.affineDegree P).ceil.toNat) +
-              46194 * C_B.card := h2
-        _ ≤ 82492 * (2 * 133459 * f.totalDegree * D_B) + 46194 * D_B := by
-              have ha : 82492 * (2 * 133459 * f.totalDegree * ∑ P ∈ C_B, (MvPolynomial.affineDegree P).ceil.toNat) ≤
-                  82492 * (2 * 133459 * f.totalDegree * D_B) := by
+  have hΓB : Γ_B.card ≤ (82531 * (2 * 133434 * f.totalDegree * D_B) + 46180 * D_B) / 46180 := by
+    have h1 : 46180 * Γ_B.card ≤ 82531 * (2 * 133434 * f.totalDegree * D_B) + 46180 * D_B := by
+      have hmul1 := Nat.mul_le_mul_left (82531 * (2 * 133434 * f.totalDegree)) hsumB.1
+      have hmul2 := Nat.mul_le_mul_left 46180 hsumB.2
+      have h2 : 46180 * Γ_B.card ≤
+          82531 * (2 * 133434 * f.totalDegree * ∑ P ∈ C_B, (MvPolynomial.affineDegree P).ceil.toNat) +
+            46180 * C_B.card := hΓB_tay
+      calc 46180 * Γ_B.card
+          ≤ 82531 * (2 * 133434 * f.totalDegree * ∑ P ∈ C_B, (MvPolynomial.affineDegree P).ceil.toNat) +
+              46180 * C_B.card := h2
+        _ ≤ 82531 * (2 * 133434 * f.totalDegree * D_B) + 46180 * D_B := by
+              have ha : 82531 * (2 * 133434 * f.totalDegree * ∑ P ∈ C_B, (MvPolynomial.affineDegree P).ceil.toNat) ≤
+                  82531 * (2 * 133434 * f.totalDegree * D_B) := by
                 simpa [mul_assoc] using hmul1
               omega
-    exact (Nat.le_div_iff_mul_le (by decide : 0 < 46194)).mpr (by simpa [mul_comm] using h1)
+    exact (Nat.le_div_iff_mul_le (by decide : 0 < 46180)).mpr (by simpa [mul_comm] using h1)
   have htot := (Finset.card_le_card hcovAB).trans (Finset.card_union_le Γ_A Γ_B)
   omega
 

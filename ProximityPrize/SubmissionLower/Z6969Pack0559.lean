@@ -148,56 +148,56 @@ private def helperRequest (test : HelperTest) : Request :=
 private abbrev compressedSurplus (h : ℕ) (test : HelperTest) : ℤ :=
   value (helperRequest test) h
 
-private theorem compressedSurplus_eq (h : ℕ) (test : HelperTest) (hi : h ≤ 2491) :
-    compressedSurplus h test = surplus (bankAt test.cap) 179643 h 10 test.slope test.excess test.seed :=
+private theorem compressedSurplus_eq (h : ℕ) (test : HelperTest) (hi : h ≤ 2543) :
+    compressedSurplus h test = surplus (bankAt test.cap) 179613 h 10 test.slope test.excess test.seed :=
   value_eq (helperRequest test) h (by cases test <;> decide)
     (by change 170 < 131071 - h; omega)
 
-private theorem twoSlopes_first : compressedSurplus 2490 .twoSlopes = 21605365123118592 := by decide +kernel
-private theorem twoSlopes_next : compressedSurplus 2491 .twoSlopes = 23328085208980198 := by decide +kernel
-private theorem seedBoundary_first : compressedSurplus 2490 .seedBoundary = 39917921671700820 := by decide +kernel
-private theorem seedBoundary_next : compressedSurplus 2491 .seedBoundary = 41647855775695902 := by decide +kernel
-private theorem mixedBoundary_first : compressedSurplus 2490 .mixedBoundary = 37674926080332192 := by decide +kernel
-private theorem mixedBoundary_next : compressedSurplus 2491 .mixedBoundary = 39404099805132438 := by decide +kernel
-private theorem jetBoundary_first : compressedSurplus 2490 .jetBoundary = 117499875249355392 := by decide +kernel
-private theorem jetBoundary_next : compressedSurplus 2491 .jetBoundary = 119261107186673318 := by decide +kernel
+private theorem twoSlopes_first : compressedSurplus 2542 .twoSlopes = 12901505608251064 := by decide +kernel
+private theorem twoSlopes_next : compressedSurplus 2543 .twoSlopes = 14624225694112670 := by decide +kernel
+private theorem seedBoundary_first : compressedSurplus 2542 .seedBoundary = 31593915034137665 := by decide +kernel
+private theorem seedBoundary_next : compressedSurplus 2543 .seedBoundary = 33323871990114355 := by decide +kernel
+private theorem mixedBoundary_first : compressedSurplus 2542 .mixedBoundary = 29306655790273944 := by decide +kernel
+private theorem mixedBoundary_next : compressedSurplus 2543 .mixedBoundary = 31035829515074190 := by decide +kernel
+private theorem jetBoundary_first : compressedSurplus 2542 .jetBoundary = 110798632010216504 := by decide +kernel
+private theorem jetBoundary_next : compressedSurplus 2543 .jetBoundary = 112559863947534430 := by decide +kernel
 
-theorem helper_surplus (test : HelperTest) {h : ℕ} (lo : 2490≤h) (hi : h≤33929) :
-    debit h (bankAt test.cap) < gain (bankAt test.cap).shape 179643 h 10 test.slope test.excess test.seed := by
-  apply surplus_positive _ _ 2490 _ _ _ _ _ lo (by omega)
+theorem helper_surplus (test : HelperTest) {h : ℕ} (lo : 2542≤h) (hi : h≤33989) :
+    debit h (bankAt test.cap) < gain (bankAt test.cap).shape 179613 h 10 test.slope test.excess test.seed := by
+  apply surplus_positive _ _ 2542 _ _ _ _ _ lo (by omega)
   · rw [← compressedSurplus_eq _ _ (by decide)]
     cases test
     · rw [twoSlopes_first]; decide
     · rw [seedBoundary_first]; decide
     · rw [mixedBoundary_first]; decide
     · rw [jetBoundary_first]; decide
-  · change surplus (bankAt test.cap) 179643 2490 10 test.slope test.excess test.seed ≤
-      surplus (bankAt test.cap) 179643 2491 10 test.slope test.excess test.seed
-    rw [← compressedSurplus_eq 2490 test (by decide), ← compressedSurplus_eq 2491 test (by decide)]
+  · change surplus (bankAt test.cap) 179613 2542 10 test.slope test.excess test.seed ≤
+      surplus (bankAt test.cap) 179613 2543 10 test.slope test.excess test.seed
+    rw [← compressedSurplus_eq 2542 test (by decide), ← compressedSurplus_eq 2543 test (by decide)]
     cases test
     · rw [twoSlopes_first, twoSlopes_next]; decide
     · rw [seedBoundary_first, seedBoundary_next]; decide
     · rw [mixedBoundary_first, mixedBoundary_next]; decide
     · rw [jetBoundary_first, jetBoundary_next]; decide
-theorem helper_width {h : ℕ} (lo : 2490≤h) (hi : h≤33929) :
-    WidthGuard helperBank 179643 h 10 :=
-  width_at_height _ _ 2490 _ _ lo (by omega) (by decide) (by unfold WidthGuard; decide +kernel)
-def helperCutoff (h : ℕ) : ℕ := cutoffCount helperBank.shape 179643 h 10-1
+theorem helper_width {h : ℕ} (lo : 2542≤h) (hi : h≤33989) :
+    WidthGuard helperBank 179613 h 10 :=
+  width_at_height _ _ 2542 _ _ lo (by omega) (by decide) (by unfold WidthGuard; decide +kernel)
+def helperCutoff (h : ℕ) : ℕ := cutoffCount helperBank.shape 179613 h 10-1
 theorem helper_avoids {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 2490≤h) (hi : h≤33929) (test : HelperTest) {G : Jet} (irr : Irreducible G)
+    (lo : 2542≤h) (hi : h≤33989) (test : HelperTest) {G : Jet} (irr : Irreducible G)
     (seeded : UsesSeed G) (slope : test.slope≤G.natDegree) (seed : test.seed≤seedDegree G)
     (excess : G.natDegree+test.excess≤jetDegree G) :
     ∃ Q ∈ evaluated Crt word helperBank.shape (helperCutoff h), ¬ G∣Q := by
-  obtain ⟨Q,inside,avoids⟩ := crt_avoiding_row Crt word (bankAt test.cap) 179643 10 test.slope test.excess test.seed
+  obtain ⟨Q,inside,avoids⟩ := crt_avoiding_row Crt word (bankAt test.cap) 179613 10 test.slope test.excess test.seed
     (by omega) (by omega) (by cases test <;> decide)
     (checked test.cap).nodes (checked test.cap).moment.1 (checked test.cap).moment.2
     (by cases test <;> decide) (helper_width lo hi) (helper_surplus test lo hi) irr seeded slope seed excess
   exact ⟨Q, K1_14_1.evaluated_mono Crt word (s:=(bankAt test.cap).shape) (s':=helperBank.shape)
     rfl rfl rfl (by cases test <;> decide) le_rfl inside, avoids⟩
 theorem helper_nonzero {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 2490≤h) (hi : h≤33929) :
+    (lo : 2542≤h) (hi : h≤33989) :
     ∃ P ∈ evaluated Crt word helperBank.shape (helperCutoff h), P≠0 := by
-  have sup := crt_supply Crt word helperBank 179643 10 2 0 1 (by omega) (by omega) (by decide)
+  have sup := crt_supply Crt word helperBank 179613 10 2 0 1 (by omega) (by omega) (by decide)
     helper_bank_checked.nodes helper_bank_checked.moment.1 helper_bank_checked.moment.2
     (helper_width lo hi) (helper_surplus .twoSlopes lo hi)
   exact nonzero_of_supply Crt word helperBank.shape _ (lt_of_le_of_lt (Nat.zero_le _) sup)
@@ -208,7 +208,7 @@ private theorem shape_lower_bound {G : Jet} (nz : G≠0) : G.natDegree≤jetDegr
   have cap := (jetDegree_le G _).1 le_rfl _ _ coeff
   omega
 theorem helper_common_caps {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 2490≤h) (hi : h≤33929) {G : Jet} (irr : Irreducible G)
+    (lo : 2542≤h) (hi : h≤33989) {G : Jet} (irr : Irreducible G)
     (seeded : UsesSeed G) (slope : 0<G.natDegree)
     (common : ∀ Q ∈ evaluated Crt word helperBank.shape (helperCutoff h), G∣Q) :
     G.natDegree=1 ∧ 1≤jetDegree G ∧ jetDegree G≤7 ∧
@@ -237,12 +237,12 @@ theorem helper_common_caps {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : 
     exact not_test .mixedBoundary (by change 1≤G.natDegree; omega) (by change 57≤seedDegree G; omega)
       (by change G.natDegree+1≤jetDegree G; omega)
 theorem helper_not_two {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 2490≤h) (hi : h≤33929) {G H : Jet} (g : Irreducible G) (i : Irreducible H)
+    (lo : 2542≤h) (hi : h≤33989) {G H : Jet} (g : Irreducible G) (i : Irreducible H)
     (cop : IsRelPrime G H) (gs : 0<G.natDegree) (hs : 0<H.natDegree)
     (gu : UsesSeed G) (hu : UsesSeed H)
     (allG : ∀ Q ∈ evaluated Crt word helperBank.shape (helperCutoff h), G∣Q)
     (allH : ∀ Q ∈ evaluated Crt word helperBank.shape (helperCutoff h), H∣Q) : False := by
-  have supply := crt_supply Crt word helperBank 179643 10 2 0 1 (by omega) (by omega) (by decide)
+  have supply := crt_supply Crt word helperBank 179613 10 2 0 1 (by omega) (by omega) (by decide)
     helper_bank_checked.nodes helper_bank_checked.moment.1 helper_bank_checked.moment.2
     (helper_width lo hi) (helper_surplus .twoSlopes lo hi)
   obtain ⟨P,hP,np⟩ := helper_nonzero Crt word lo hi
@@ -250,7 +250,7 @@ theorem helper_not_two {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I
     by_cases zero : ((P.coeff j).coeff i)=0
     · simp [zero]
     · exact (evaluated_shape Crt word hP j i zero).2.2
-  exact HelperPrefix.not_two_common helperBank.shape h (cutoffCount helperBank.shape 179643 h 10)
+  exact HelperPrefix.not_two_common helperBank.shape h (cutoffCount helperBank.shape 179613 h 10)
     (by omega) (evaluated Crt word helperBank.shape) G H P g i cop gs hs gu hu np hP
     (by decide) hpc (fun _ _ _ hR => evaluated_shape Crt word hR)
     (fun W _ R hR hnR => P0_10_1.leading_bound (by omega) (by omega) Crt word helperBank.shape W R hR hnR)
@@ -279,9 +279,9 @@ open _root_.Lower6960.HelperSource
 open P1_7_4 (Mass)
 
 abbrev count : ℕ := 21
-abbrev firstHeight : ℕ := 2490
+abbrev firstHeight : ℕ := 2542
 abbrev lastHeight : ℕ := 2587
-abbrev agreement : ℕ := 179643
+abbrev agreement : ℕ := 179613
 
 def reserve (i : Fin count) : ℕ := ![0, 1, 2, 3, 5, 8, 10, 8, 10, 20, 14, 21, 21, 36, 41, 41, 65, 76, 76, 76, 76] i
 def bank (i : Fin count) : P1_7.Bank :=
@@ -289,69 +289,69 @@ def bank (i : Fin count) : P1_7.Bank :=
 
 theorem free_checked (i : Fin count) : TransitionSources.Free firstHeight (reserve i) (bank i) := by
   fin_cases i
-  · have h0 : TransitionArithmetic.value (TransitionSources.request 0 (bank2 1529)) 2490 = 20966853821310 := ZVol.value_ofFast _ 179643 2490 20966853821310 (by decide +kernel)
-    have h1 : TransitionArithmetic.value (TransitionSources.request 0 (bank2 1529)) 2491 = 21339299807280 := ZVol.value_ofFast _ 179643 2491 21339299807280 (by decide +kernel)
-    exact ⟨rank2 1529, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, by change 0 < TransitionArithmetic.value (TransitionSources.request 0 (bank2 1529)) 2490; rw [h0]; decide, by change TransitionArithmetic.value (TransitionSources.request 0 (bank2 1529)) 2490 ≤ TransitionArithmetic.value (TransitionSources.request 0 (bank2 1529)) 2491; rw [h0, h1]; decide⟩
-  · have h0 : TransitionArithmetic.value (TransitionSources.request 1 (bank8 1694)) 2490 = 29987769238920 := ZVol.value_ofFast _ 179643 2490 29987769238920 (by decide +kernel)
-    have h1 : TransitionArithmetic.value (TransitionSources.request 1 (bank8 1694)) 2491 = 30550749379740 := ZVol.value_ofFast _ 179643 2491 30550749379740 (by decide +kernel)
-    exact ⟨rank8 1694, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, by change 0 < TransitionArithmetic.value (TransitionSources.request 1 (bank8 1694)) 2490; rw [h0]; decide, by change TransitionArithmetic.value (TransitionSources.request 1 (bank8 1694)) 2490 ≤ TransitionArithmetic.value (TransitionSources.request 1 (bank8 1694)) 2491; rw [h0, h1]; decide⟩
-  · have h0 : TransitionArithmetic.value (TransitionSources.request 2 (bank14 1831)) 2490 = 41233889362044 := ZVol.value_ofFast _ 179643 2490 41233889362044 (by decide +kernel)
-    have h1 : TransitionArithmetic.value (TransitionSources.request 2 (bank14 1831)) 2491 = 42058801467416 := ZVol.value_ofFast _ 179643 2491 42058801467416 (by decide +kernel)
-    exact ⟨rank14 1831, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, by change 0 < TransitionArithmetic.value (TransitionSources.request 2 (bank14 1831)) 2490; rw [h0]; decide, by change TransitionArithmetic.value (TransitionSources.request 2 (bank14 1831)) 2490 ≤ TransitionArithmetic.value (TransitionSources.request 2 (bank14 1831)) 2491; rw [h0, h1]; decide⟩
-  · have h0 : TransitionArithmetic.value (TransitionSources.request 3 (bank21 1963)) 2490 = 55159921243860 := ZVol.value_ofFast _ 179643 2490 55159921243860 (by decide +kernel)
-    have h1 : TransitionArithmetic.value (TransitionSources.request 3 (bank21 1963)) 2491 = 56341988611240 := ZVol.value_ofFast _ 179643 2491 56341988611240 (by decide +kernel)
-    exact ⟨rank21 1963, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, by change 0 < TransitionArithmetic.value (TransitionSources.request 3 (bank21 1963)) 2490; rw [h0]; decide, by change TransitionArithmetic.value (TransitionSources.request 3 (bank21 1963)) 2490 ≤ TransitionArithmetic.value (TransitionSources.request 3 (bank21 1963)) 2491; rw [h0, h1]; decide⟩
-  · have h0 : TransitionArithmetic.value (TransitionSources.request 5 (bank32 2243)) 2490 = 94684559967360 := ZVol.value_ofFast _ 179643 2490 94684559967360 (by decide +kernel)
-    have h1 : TransitionArithmetic.value (TransitionSources.request 5 (bank32 2243)) 2491 = 96940534310400 := ZVol.value_ofFast _ 179643 2491 96940534310400 (by decide +kernel)
-    exact ⟨rank32 2243, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, by change 0 < TransitionArithmetic.value (TransitionSources.request 5 (bank32 2243)) 2490; rw [h0]; decide, by change TransitionArithmetic.value (TransitionSources.request 5 (bank32 2243)) 2490 ≤ TransitionArithmetic.value (TransitionSources.request 5 (bank32 2243)) 2491; rw [h0, h1]; decide⟩
-  · have h0 : TransitionArithmetic.value (TransitionSources.request 8 (bank41 2989)) 2490 = 209277665562615 := ZVol.value_ofFast _ 179643 2490 209277665562615 (by decide +kernel)
-    have h1 : TransitionArithmetic.value (TransitionSources.request 8 (bank41 2989)) 2491 = 214796414555125 := ZVol.value_ofFast _ 179643 2491 214796414555125 (by decide +kernel)
-    exact ⟨rank41 2989, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, by change 0 < TransitionArithmetic.value (TransitionSources.request 8 (bank41 2989)) 2490; rw [h0]; decide, by change TransitionArithmetic.value (TransitionSources.request 8 (bank41 2989)) 2490 ≤ TransitionArithmetic.value (TransitionSources.request 8 (bank41 2989)) 2491; rw [h0, h1]; decide⟩
-  · have h0 : TransitionArithmetic.value (TransitionSources.request 10 (bank42 4552)) 2490 = 494104622124465 := ZVol.value_ofFast _ 179643 2490 494104622124465 (by decide +kernel)
-    have h1 : TransitionArithmetic.value (TransitionSources.request 10 (bank42 4552)) 2491 = 507113788752417 := ZVol.value_ofFast _ 179643 2491 507113788752417 (by decide +kernel)
-    exact ⟨rank42 4552, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, by change 0 < TransitionArithmetic.value (TransitionSources.request 10 (bank42 4552)) 2490; rw [h0]; decide, by change TransitionArithmetic.value (TransitionSources.request 10 (bank42 4552)) 2490 ≤ TransitionArithmetic.value (TransitionSources.request 10 (bank42 4552)) 2491; rw [h0, h1]; decide⟩
-  · have h0 : TransitionArithmetic.value (TransitionSources.request 8 (bank48 2482)) 2490 = 175970154629100 := ZVol.value_ofFast _ 179643 2490 175970154629100 (by decide +kernel)
-    have h1 : TransitionArithmetic.value (TransitionSources.request 8 (bank48 2482)) 2491 = 181016151620174 := ZVol.value_ofFast _ 179643 2491 181016151620174 (by decide +kernel)
-    exact ⟨rank48 2482, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, by change 0 < TransitionArithmetic.value (TransitionSources.request 8 (bank48 2482)) 2490; rw [h0]; decide, by change TransitionArithmetic.value (TransitionSources.request 8 (bank48 2482)) 2490 ≤ TransitionArithmetic.value (TransitionSources.request 8 (bank48 2482)) 2491; rw [h0, h1]; decide⟩
-  · have h0 : TransitionArithmetic.value (TransitionSources.request 10 (bank61 2536)) 2490 = 262483395202788 := ZVol.value_ofFast _ 179643 2490 262483395202788 (by decide +kernel)
-    have h1 : TransitionArithmetic.value (TransitionSources.request 10 (bank61 2536)) 2491 = 271078061123566 := ZVol.value_ofFast _ 179643 2491 271078061123566 (by decide +kernel)
-    exact ⟨rank61 2536, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, by change 0 < TransitionArithmetic.value (TransitionSources.request 10 (bank61 2536)) 2490; rw [h0]; decide, by change TransitionArithmetic.value (TransitionSources.request 10 (bank61 2536)) 2490 ≤ TransitionArithmetic.value (TransitionSources.request 10 (bank61 2536)) 2491; rw [h0, h1]; decide⟩
-  · have h0 : TransitionArithmetic.value (TransitionSources.request 20 (bank73 5660)) 2490 = 1755501283298160 := ZVol.value_ofFast _ 179643 2490 1755501283298160 (by decide +kernel)
-    have h1 : TransitionArithmetic.value (TransitionSources.request 20 (bank73 5660)) 2491 = 1823697315361134 := ZVol.value_ofFast _ 179643 2491 1823697315361134 (by decide +kernel)
-    exact ⟨rank73 5660, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, by change 0 < TransitionArithmetic.value (TransitionSources.request 20 (bank73 5660)) 2490; rw [h0]; decide, by change TransitionArithmetic.value (TransitionSources.request 20 (bank73 5660)) 2490 ≤ TransitionArithmetic.value (TransitionSources.request 20 (bank73 5660)) 2491; rw [h0, h1]; decide⟩
-  · have h0 : TransitionArithmetic.value (TransitionSources.request 14 (bank85 2903)) 2490 = 524100168804960 := ZVol.value_ofFast _ 179643 2490 524100168804960 (by decide +kernel)
-    have h1 : TransitionArithmetic.value (TransitionSources.request 14 (bank85 2903)) 2491 = 545478718003824 := ZVol.value_ofFast _ 179643 2491 545478718003824 (by decide +kernel)
-    exact ⟨rank85 2903, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, by change 0 < TransitionArithmetic.value (TransitionSources.request 14 (bank85 2903)) 2490; rw [h0]; decide, by change TransitionArithmetic.value (TransitionSources.request 14 (bank85 2903)) 2490 ≤ TransitionArithmetic.value (TransitionSources.request 14 (bank85 2903)) 2491; rw [h0, h1]; decide⟩
-  · have h0 : TransitionArithmetic.value (TransitionSources.request 21 (bank74 6544)) 2490 = 2387247382229325 := ZVol.value_ofFast _ 179643 2490 2387247382229325 (by decide +kernel)
-    have h1 : TransitionArithmetic.value (TransitionSources.request 21 (bank74 6544)) 2491 = 2479429752799230 := ZVol.value_ofFast _ 179643 2491 2479429752799230 (by decide +kernel)
-    exact ⟨rank74 6544, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, by change 0 < TransitionArithmetic.value (TransitionSources.request 21 (bank74 6544)) 2490; rw [h0]; decide, by change TransitionArithmetic.value (TransitionSources.request 21 (bank74 6544)) 2490 ≤ TransitionArithmetic.value (TransitionSources.request 21 (bank74 6544)) 2491; rw [h0, h1]; decide⟩
-  · have h0 : TransitionArithmetic.value (TransitionSources.request 21 (bank116 3644)) 2490 = 1402454982360285 := ZVol.value_ofFast _ 179643 2490 1402454982360285 (by decide +kernel)
-    have h1 : TransitionArithmetic.value (TransitionSources.request 21 (bank116 3644)) 2491 = 1478152291468230 := ZVol.value_ofFast _ 179643 2491 1478152291468230 (by decide +kernel)
-    exact ⟨rank116 3644, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, by change 0 < TransitionArithmetic.value (TransitionSources.request 21 (bank116 3644)) 2490; rw [h0]; decide, by change TransitionArithmetic.value (TransitionSources.request 21 (bank116 3644)) 2490 ≤ TransitionArithmetic.value (TransitionSources.request 21 (bank116 3644)) 2491; rw [h0, h1]; decide⟩
-  · have h0 : TransitionArithmetic.value (TransitionSources.request 36 (bank132 9317)) 2490 = 10035948452083755 := ZVol.value_ofFast _ 179643 2490 10035948452083755 (by decide +kernel)
-    have h1 : TransitionArithmetic.value (TransitionSources.request 36 (bank132 9317)) 2491 = 10611427774239942 := ZVol.value_ofFast _ 179643 2491 10611427774239942 (by decide +kernel)
-    exact ⟨rank132 9317, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, by change 0 < TransitionArithmetic.value (TransitionSources.request 36 (bank132 9317)) 2490; rw [h0]; decide, by change TransitionArithmetic.value (TransitionSources.request 36 (bank132 9317)) 2490 ≤ TransitionArithmetic.value (TransitionSources.request 36 (bank132 9317)) 2491; rw [h0, h1]; decide⟩
-  · have h0 : TransitionArithmetic.value (TransitionSources.request 41 (bank148 6656)) 2490 = 8897076940655211 := ZVol.value_ofFast _ 179643 2490 8897076940655211 (by decide +kernel)
-    have h1 : TransitionArithmetic.value (TransitionSources.request 41 (bank148 6656)) 2491 = 9583408410889383 := ZVol.value_ofFast _ 179643 2491 9583408410889383 (by decide +kernel)
-    exact ⟨rank148 6656, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, by change 0 < TransitionArithmetic.value (TransitionSources.request 41 (bank148 6656)) 2490; rw [h0]; decide, by change TransitionArithmetic.value (TransitionSources.request 41 (bank148 6656)) 2490 ≤ TransitionArithmetic.value (TransitionSources.request 41 (bank148 6656)) 2491; rw [h0, h1]; decide⟩
-  · have h0 : TransitionArithmetic.value (TransitionSources.request 41 (bank117 49199)) 2490 = 256369099769712000 := ZVol.value_ofFast _ 179643 2490 256369099769712000 (by decide +kernel)
-    have h1 : TransitionArithmetic.value (TransitionSources.request 41 (bank117 49199)) 2491 = 270375030724696800 := ZVol.value_ofFast _ 179643 2491 270375030724696800 (by decide +kernel)
-    exact ⟨rank117 49199, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, by change 0 < TransitionArithmetic.value (TransitionSources.request 41 (bank117 49199)) 2490; rw [h0]; decide, by change TransitionArithmetic.value (TransitionSources.request 41 (bank117 49199)) 2490 ≤ TransitionArithmetic.value (TransitionSources.request 41 (bank117 49199)) 2491; rw [h0, h1]; decide⟩
-  · have h0 : TransitionArithmetic.value (TransitionSources.request 65 (bank198 9780)) 2490 = 38223712264675821 := ZVol.value_ofFast _ 179643 2490 38223712264675821 (by decide +kernel)
-    have h1 : TransitionArithmetic.value (TransitionSources.request 65 (bank198 9780)) 2491 = 42682328993184190 := ZVol.value_ofFast _ 179643 2491 42682328993184190 (by decide +kernel)
-    exact ⟨rank198 9780, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, by change 0 < TransitionArithmetic.value (TransitionSources.request 65 (bank198 9780)) 2490; rw [h0]; decide, by change TransitionArithmetic.value (TransitionSources.request 65 (bank198 9780)) 2490 ≤ TransitionArithmetic.value (TransitionSources.request 65 (bank198 9780)) 2491; rw [h0, h1]; decide⟩
-  · have h0 : TransitionArithmetic.value (TransitionSources.request 76 (bank207 11435)) 2490 = 62326789795718190 := ZVol.value_ofFast _ 179643 2490 62326789795718190 (by decide +kernel)
-    have h1 : TransitionArithmetic.value (TransitionSources.request 76 (bank207 11435)) 2491 = 70984558994628948 := ZVol.value_ofFast _ 179643 2491 70984558994628948 (by decide +kernel)
-    exact ⟨rank207 11435, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, by change 0 < TransitionArithmetic.value (TransitionSources.request 76 (bank207 11435)) 2490; rw [h0]; decide, by change TransitionArithmetic.value (TransitionSources.request 76 (bank207 11435)) 2490 ≤ TransitionArithmetic.value (TransitionSources.request 76 (bank207 11435)) 2491; rw [h0, h1]; decide⟩
-  · have h0 : TransitionArithmetic.value (TransitionSources.request 76 (bank179 76613)) 2490 = 1641409195918088250 := ZVol.value_ofFast _ 179643 2490 1641409195918088250 (by decide +kernel)
-    have h1 : TransitionArithmetic.value (TransitionSources.request 76 (bank179 76613)) 2491 = 1794212618630104902 := ZVol.value_ofFast _ 179643 2491 1794212618630104902 (by decide +kernel)
-    exact ⟨rank179 76613, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, by change 0 < TransitionArithmetic.value (TransitionSources.request 76 (bank179 76613)) 2490; rw [h0]; decide, by change TransitionArithmetic.value (TransitionSources.request 76 (bank179 76613)) 2490 ≤ TransitionArithmetic.value (TransitionSources.request 76 (bank179 76613)) 2491; rw [h0, h1]; decide⟩
-  · have h0 : TransitionArithmetic.value (TransitionSources.request 76 (bank173 184768)) 2490 = 8804962838340527430 := ZVol.value_ofFast _ 179643 2490 8804962838340527430 (by decide +kernel)
-    have h1 : TransitionArithmetic.value (TransitionSources.request 76 (bank173 184768)) 2491 = 9643720828564947566 := ZVol.value_ofFast _ 179643 2491 9643720828564947566 (by decide +kernel)
-    exact ⟨rank173 184768, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, by change 0 < TransitionArithmetic.value (TransitionSources.request 76 (bank173 184768)) 2490; rw [h0]; decide, by change TransitionArithmetic.value (TransitionSources.request 76 (bank173 184768)) 2490 ≤ TransitionArithmetic.value (TransitionSources.request 76 (bank173 184768)) 2491; rw [h0, h1]; decide⟩
-  · have h0 : TransitionArithmetic.value (TransitionSources.request 76 (bank169 292467)) 2490 = 21953239152112005408 := ZVol.value_ofFast _ 179643 2490 21953239152112005408 (by decide +kernel)
-    have h1 : TransitionArithmetic.value (TransitionSources.request 76 (bank169 292467)) 2491 = 24019951511092764304 := ZVol.value_ofFast _ 179643 2491 24019951511092764304 (by decide +kernel)
-    exact ⟨rank169 292467, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, by change 0 < TransitionArithmetic.value (TransitionSources.request 76 (bank169 292467)) 2490; rw [h0]; decide, by change TransitionArithmetic.value (TransitionSources.request 76 (bank169 292467)) 2490 ≤ TransitionArithmetic.value (TransitionSources.request 76 (bank169 292467)) 2491; rw [h0, h1]; decide⟩
+  · have h0 : TransitionArithmetic.value (TransitionSources.request 0 (bank2 1529)) 2542 = 24110281214550 := ZVol.value_ofFast _ 179613 2542 24110281214550 (by decide +kernel)
+    have h1 : TransitionArithmetic.value (TransitionSources.request 0 (bank2 1529)) 2543 = 24482727200520 := ZVol.value_ofFast _ 179613 2543 24482727200520 (by decide +kernel)
+    exact ⟨rank2 1529, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, by change 0 < TransitionArithmetic.value (TransitionSources.request 0 (bank2 1529)) 2542; rw [h0]; decide, by change TransitionArithmetic.value (TransitionSources.request 0 (bank2 1529)) 2542 ≤ TransitionArithmetic.value (TransitionSources.request 0 (bank2 1529)) 2543; rw [h0, h1]; decide⟩
+  · have h0 : TransitionArithmetic.value (TransitionSources.request 1 (bank8 1694)) 2542 = 34221798068760 := ZVol.value_ofFast _ 179613 2542 34221798068760 (by decide +kernel)
+    have h1 : TransitionArithmetic.value (TransitionSources.request 1 (bank8 1694)) 2543 = 34784778209580 := ZVol.value_ofFast _ 179613 2543 34784778209580 (by decide +kernel)
+    exact ⟨rank8 1694, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, by change 0 < TransitionArithmetic.value (TransitionSources.request 1 (bank8 1694)) 2542; rw [h0]; decide, by change TransitionArithmetic.value (TransitionSources.request 1 (bank8 1694)) 2542 ≤ TransitionArithmetic.value (TransitionSources.request 1 (bank8 1694)) 2543; rw [h0, h1]; decide⟩
+  · have h0 : TransitionArithmetic.value (TransitionSources.request 2 (bank14 1831)) 2542 = 46615937976428 := ZVol.value_ofFast _ 179613 2542 46615937976428 (by decide +kernel)
+    have h1 : TransitionArithmetic.value (TransitionSources.request 2 (bank14 1831)) 2543 = 47440850081800 := ZVol.value_ofFast _ 179613 2543 47440850081800 (by decide +kernel)
+    exact ⟨rank14 1831, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, by change 0 < TransitionArithmetic.value (TransitionSources.request 2 (bank14 1831)) 2542; rw [h0]; decide, by change TransitionArithmetic.value (TransitionSources.request 2 (bank14 1831)) 2542 ≤ TransitionArithmetic.value (TransitionSources.request 2 (bank14 1831)) 2543; rw [h0, h1]; decide⟩
+  · have h0 : TransitionArithmetic.value (TransitionSources.request 3 (bank21 1963)) 2542 = 61648888795120 := ZVol.value_ofFast _ 179613 2542 61648888795120 (by decide +kernel)
+    have h1 : TransitionArithmetic.value (TransitionSources.request 3 (bank21 1963)) 2543 = 62830956162500 := ZVol.value_ofFast _ 179613 2543 62830956162500 (by decide +kernel)
+    exact ⟨rank21 1963, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, by change 0 < TransitionArithmetic.value (TransitionSources.request 3 (bank21 1963)) 2542; rw [h0]; decide, by change TransitionArithmetic.value (TransitionSources.request 3 (bank21 1963)) 2542 ≤ TransitionArithmetic.value (TransitionSources.request 3 (bank21 1963)) 2543; rw [h0, h1]; decide⟩
+  · have h0 : TransitionArithmetic.value (TransitionSources.request 5 (bank32 2243)) 2542 = 103768598065440 := ZVol.value_ofFast _ 179613 2542 103768598065440 (by decide +kernel)
+    have h1 : TransitionArithmetic.value (TransitionSources.request 5 (bank32 2243)) 2543 = 106024572408480 := ZVol.value_ofFast _ 179613 2543 106024572408480 (by decide +kernel)
+    exact ⟨rank32 2243, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, by change 0 < TransitionArithmetic.value (TransitionSources.request 5 (bank32 2243)) 2542; rw [h0]; decide, by change TransitionArithmetic.value (TransitionSources.request 5 (bank32 2243)) 2542 ≤ TransitionArithmetic.value (TransitionSources.request 5 (bank32 2243)) 2543; rw [h0, h1]; decide⟩
+  · have h0 : TransitionArithmetic.value (TransitionSources.request 8 (bank41 2989)) 2542 = 224627986131835 := ZVol.value_ofFast _ 179613 2542 224627986131835 (by decide +kernel)
+    have h1 : TransitionArithmetic.value (TransitionSources.request 8 (bank41 2989)) 2543 = 230146735124345 := ZVol.value_ofFast _ 179613 2543 230146735124345 (by decide +kernel)
+    exact ⟨rank41 2989, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, by change 0 < TransitionArithmetic.value (TransitionSources.request 8 (bank41 2989)) 2542; rw [h0]; decide, by change TransitionArithmetic.value (TransitionSources.request 8 (bank41 2989)) 2542 ≤ TransitionArithmetic.value (TransitionSources.request 8 (bank41 2989)) 2543; rw [h0, h1]; decide⟩
+  · have h0 : TransitionArithmetic.value (TransitionSources.request 10 (bank42 4552)) 2542 = 530651488781469 := ZVol.value_ofFast _ 179613 2542 530651488781469 (by decide +kernel)
+    have h1 : TransitionArithmetic.value (TransitionSources.request 10 (bank42 4552)) 2543 = 543660655409421 := ZVol.value_ofFast _ 179613 2543 543660655409421 (by decide +kernel)
+    exact ⟨rank42 4552, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, by change 0 < TransitionArithmetic.value (TransitionSources.request 10 (bank42 4552)) 2542; rw [h0]; decide, by change TransitionArithmetic.value (TransitionSources.request 10 (bank42 4552)) 2542 ≤ TransitionArithmetic.value (TransitionSources.request 10 (bank42 4552)) 2543; rw [h0, h1]; decide⟩
+  · have h0 : TransitionArithmetic.value (TransitionSources.request 8 (bank48 2482)) 2542 = 185236635284948 := ZVol.value_ofFast _ 179613 2542 185236635284948 (by decide +kernel)
+    have h1 : TransitionArithmetic.value (TransitionSources.request 8 (bank48 2482)) 2543 = 190282632276022 := ZVol.value_ofFast _ 179613 2543 190282632276022 (by decide +kernel)
+    exact ⟨rank48 2482, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, by change 0 < TransitionArithmetic.value (TransitionSources.request 8 (bank48 2482)) 2542; rw [h0]; decide, by change TransitionArithmetic.value (TransitionSources.request 8 (bank48 2482)) 2542 ≤ TransitionArithmetic.value (TransitionSources.request 8 (bank48 2482)) 2543; rw [h0, h1]; decide⟩
+  · have h0 : TransitionArithmetic.value (TransitionSources.request 10 (bank61 2536)) 2542 = 266619327396964 := ZVol.value_ofFast _ 179613 2542 266619327396964 (by decide +kernel)
+    have h1 : TransitionArithmetic.value (TransitionSources.request 10 (bank61 2536)) 2543 = 275213993317742 := ZVol.value_ofFast _ 179613 2543 275213993317742 (by decide +kernel)
+    exact ⟨rank61 2536, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, by change 0 < TransitionArithmetic.value (TransitionSources.request 10 (bank61 2536)) 2542; rw [h0]; decide, by change TransitionArithmetic.value (TransitionSources.request 10 (bank61 2536)) 2542 ≤ TransitionArithmetic.value (TransitionSources.request 10 (bank61 2536)) 2543; rw [h0, h1]; decide⟩
+  · have h0 : TransitionArithmetic.value (TransitionSources.request 20 (bank73 5660)) 2542 = 1689447487998708 := ZVol.value_ofFast _ 179613 2542 1689447487998708 (by decide +kernel)
+    have h1 : TransitionArithmetic.value (TransitionSources.request 20 (bank73 5660)) 2543 = 1757643520061682 := ZVol.value_ofFast _ 179613 2543 1757643520061682 (by decide +kernel)
+    exact ⟨rank73 5660, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, by change 0 < TransitionArithmetic.value (TransitionSources.request 20 (bank73 5660)) 2542; rw [h0]; decide, by change TransitionArithmetic.value (TransitionSources.request 20 (bank73 5660)) 2542 ≤ TransitionArithmetic.value (TransitionSources.request 20 (bank73 5660)) 2543; rw [h0, h1]; decide⟩
+  · have h0 : TransitionArithmetic.value (TransitionSources.request 14 (bank85 2903)) 2542 = 494887021890888 := ZVol.value_ofFast _ 179613 2542 494887021890888 (by decide +kernel)
+    have h1 : TransitionArithmetic.value (TransitionSources.request 14 (bank85 2903)) 2543 = 516265571089752 := ZVol.value_ofFast _ 179613 2543 516265571089752 (by decide +kernel)
+    exact ⟨rank85 2903, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, by change 0 < TransitionArithmetic.value (TransitionSources.request 14 (bank85 2903)) 2542; rw [h0]; decide, by change TransitionArithmetic.value (TransitionSources.request 14 (bank85 2903)) 2542 ≤ TransitionArithmetic.value (TransitionSources.request 14 (bank85 2903)) 2543; rw [h0, h1]; decide⟩
+  · have h0 : TransitionArithmetic.value (TransitionSources.request 21 (bank74 6544)) 2542 = 2302231876175385 := ZVol.value_ofFast _ 179613 2542 2302231876175385 (by decide +kernel)
+    have h1 : TransitionArithmetic.value (TransitionSources.request 21 (bank74 6544)) 2543 = 2394414246745290 := ZVol.value_ofFast _ 179613 2543 2394414246745290 (by decide +kernel)
+    exact ⟨rank74 6544, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, by change 0 < TransitionArithmetic.value (TransitionSources.request 21 (bank74 6544)) 2542; rw [h0]; decide, by change TransitionArithmetic.value (TransitionSources.request 21 (bank74 6544)) 2542 ≤ TransitionArithmetic.value (TransitionSources.request 21 (bank74 6544)) 2543; rw [h0, h1]; decide⟩
+  · have h0 : TransitionArithmetic.value (TransitionSources.request 21 (bank116 3644)) 2542 = 1160121463752825 := ZVol.value_ofFast _ 179613 2542 1160121463752825 (by decide +kernel)
+    have h1 : TransitionArithmetic.value (TransitionSources.request 21 (bank116 3644)) 2543 = 1235818772860770 := ZVol.value_ofFast _ 179613 2543 1235818772860770 (by decide +kernel)
+    exact ⟨rank116 3644, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, by change 0 < TransitionArithmetic.value (TransitionSources.request 21 (bank116 3644)) 2542; rw [h0]; decide, by change TransitionArithmetic.value (TransitionSources.request 21 (bank116 3644)) 2542 ≤ TransitionArithmetic.value (TransitionSources.request 21 (bank116 3644)) 2543; rw [h0, h1]; decide⟩
+  · have h0 : TransitionArithmetic.value (TransitionSources.request 36 (bank132 9317)) 2542 = 7999068878950479 := ZVol.value_ofFast _ 179613 2542 7999068878950479 (by decide +kernel)
+    have h1 : TransitionArithmetic.value (TransitionSources.request 36 (bank132 9317)) 2543 = 8574548201106666 := ZVol.value_ofFast _ 179613 2543 8574548201106666 (by decide +kernel)
+    exact ⟨rank132 9317, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, by change 0 < TransitionArithmetic.value (TransitionSources.request 36 (bank132 9317)) 2542; rw [h0]; decide, by change TransitionArithmetic.value (TransitionSources.request 36 (bank132 9317)) 2542 ≤ TransitionArithmetic.value (TransitionSources.request 36 (bank132 9317)) 2543; rw [h0, h1]; decide⟩
+  · have h0 : TransitionArithmetic.value (TransitionSources.request 41 (bank148 6656)) 2542 = 5515113427665975 := ZVol.value_ofFast _ 179613 2542 5515113427665975 (by decide +kernel)
+    have h1 : TransitionArithmetic.value (TransitionSources.request 41 (bank148 6656)) 2543 = 6201444897900147 := ZVol.value_ofFast _ 179613 2543 6201444897900147 (by decide +kernel)
+    exact ⟨rank148 6656, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, by change 0 < TransitionArithmetic.value (TransitionSources.request 41 (bank148 6656)) 2542; rw [h0]; decide, by change TransitionArithmetic.value (TransitionSources.request 41 (bank148 6656)) 2542 ≤ TransitionArithmetic.value (TransitionSources.request 41 (bank148 6656)) 2543; rw [h0, h1]; decide⟩
+  · have h0 : TransitionArithmetic.value (TransitionSources.request 41 (bank117 49199)) 2542 = 210613723944921600 := ZVol.value_ofFast _ 179613 2542 210613723944921600 (by decide +kernel)
+    have h1 : TransitionArithmetic.value (TransitionSources.request 41 (bank117 49199)) 2543 = 224619654899906400 := ZVol.value_ofFast _ 179613 2543 224619654899906400 (by decide +kernel)
+    exact ⟨rank117 49199, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, by change 0 < TransitionArithmetic.value (TransitionSources.request 41 (bank117 49199)) 2542; rw [h0]; decide, by change TransitionArithmetic.value (TransitionSources.request 41 (bank117 49199)) 2542 ≤ TransitionArithmetic.value (TransitionSources.request 41 (bank117 49199)) 2543; rw [h0, h1]; decide⟩
+  · have h0 : TransitionArithmetic.value (TransitionSources.request 65 (bank198 9780)) 2542 = 10206611214709639 := ZVol.value_ofFast _ 179613 2542 10206611214709639 (by decide +kernel)
+    have h1 : TransitionArithmetic.value (TransitionSources.request 65 (bank198 9780)) 2543 = 14665227943218008 := ZVol.value_ofFast _ 179613 2543 14665227943218008 (by decide +kernel)
+    exact ⟨rank198 9780, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, by change 0 < TransitionArithmetic.value (TransitionSources.request 65 (bank198 9780)) 2542; rw [h0]; decide, by change TransitionArithmetic.value (TransitionSources.request 65 (bank198 9780)) 2542 ≤ TransitionArithmetic.value (TransitionSources.request 65 (bank198 9780)) 2543; rw [h0, h1]; decide⟩
+  · have h0 : TransitionArithmetic.value (TransitionSources.request 76 (bank207 11435)) 2542 = 4292911347782046 := ZVol.value_ofFast _ 179613 2542 4292911347782046 (by decide +kernel)
+    have h1 : TransitionArithmetic.value (TransitionSources.request 76 (bank207 11435)) 2543 = 12950680546692804 := ZVol.value_ofFast _ 179613 2543 12950680546692804 (by decide +kernel)
+    exact ⟨rank207 11435, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, by change 0 < TransitionArithmetic.value (TransitionSources.request 76 (bank207 11435)) 2542; rw [h0]; decide, by change TransitionArithmetic.value (TransitionSources.request 76 (bank207 11435)) 2542 ≤ TransitionArithmetic.value (TransitionSources.request 76 (bank207 11435)) 2543; rw [h0, h1]; decide⟩
+  · have h0 : TransitionArithmetic.value (TransitionSources.request 76 (bank179 76613)) 2542 = 784845887011549554 := ZVol.value_ofFast _ 179613 2542 784845887011549554 (by decide +kernel)
+    have h1 : TransitionArithmetic.value (TransitionSources.request 76 (bank179 76613)) 2543 = 937649309723566206 := ZVol.value_ofFast _ 179613 2543 937649309723566206 (by decide +kernel)
+    exact ⟨rank179 76613, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, by change 0 < TransitionArithmetic.value (TransitionSources.request 76 (bank179 76613)) 2542; rw [h0]; decide, by change TransitionArithmetic.value (TransitionSources.request 76 (bank179 76613)) 2542 ≤ TransitionArithmetic.value (TransitionSources.request 76 (bank179 76613)) 2543; rw [h0, h1]; decide⟩
+  · have h0 : TransitionArithmetic.value (TransitionSources.request 76 (bank173 184768)) 2542 = 4039839217279686002 := ZVol.value_ofFast _ 179613 2542 4039839217279686002 (by decide +kernel)
+    have h1 : TransitionArithmetic.value (TransitionSources.request 76 (bank173 184768)) 2543 = 4878597207504106138 := ZVol.value_ofFast _ 179613 2543 4878597207504106138 (by decide +kernel)
+    exact ⟨rank173 184768, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, by change 0 < TransitionArithmetic.value (TransitionSources.request 76 (bank173 184768)) 2542; rw [h0]; decide, by change TransitionArithmetic.value (TransitionSources.request 76 (bank173 184768)) 2542 ≤ TransitionArithmetic.value (TransitionSources.request 76 (bank173 184768)) 2543; rw [h0, h1]; decide⟩
+  · have h0 : TransitionArithmetic.value (TransitionSources.request 76 (bank169 292467)) 2542 = 10291633703780466400 := ZVol.value_ofFast _ 179613 2542 10291633703780466400 (by decide +kernel)
+    have h1 : TransitionArithmetic.value (TransitionSources.request 76 (bank169 292467)) 2543 = 12358346062761225296 := ZVol.value_ofFast _ 179613 2543 12358346062761225296 (by decide +kernel)
+    exact ⟨rank169 292467, by decide, by decide, by unfold _root_.Lower6960.HelperSource.WidthGuard; decide +kernel, by change 0 < TransitionArithmetic.value (TransitionSources.request 76 (bank169 292467)) 2542; rw [h0]; decide, by change TransitionArithmetic.value (TransitionSources.request 76 (bank169 292467)) 2542 ≤ TransitionArithmetic.value (TransitionSources.request 76 (bank169 292467)) 2543; rw [h0, h1]; decide⟩
 
 def cutoff (h : ℕ) (i : Fin count) : ℕ :=
   cutoffCount (bank i).shape agreement h (reserve i) - 1
@@ -391,7 +391,7 @@ def suppliedHistory : List Mass :=
    ![459151/1369, 16330489/2738, 49014791/972, 160202063/605]]
 
 def suppliedDegreeRates : List ℕ := [389083703, 388126102, 388260904, 388304270, 386845787, 389010179, 388311592, 388691591, 162716559, 163566869, 163638726, 163457698, 87370845, 87370845, 80626634, 107152128, 115478646, 115428840, 148643765, 183775545, 243003640]
-def suppliedHeightRates : List ℕ := [881931, 884561, 884190, 884071, 888076, 882133, 884051, 883008, 2360217, 2346051, 2344854, 2347870, 4557117, 4557117, 4954779, 3684324, 3396758, 3398153, 2594669, 2070335, 1508769]
+def suppliedHeightRates : List ℕ := [882078, 884708, 884338, 884219, 888225, 882280, 884199, 883155, 2360611, 2346443, 2345245, 2348262, 4557879, 4557879, 4955607, 3684939, 3397326, 3398721, 2595102, 2070681, 1509021]
 def retainedCredit (i : Fin 4) : ℕ := ![128991192184800, 1597290774980, 218703276000, 4035632720] i
 abbrev prefixCap : ℕ := 226090219430853369
 
@@ -499,11 +499,11 @@ structure Rows {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
 
 theorem rows {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2490≤M.overhead.toNat) (hi : M.overhead.toNat≤2587)
+    (lo : 2542≤M.overhead.toNat) (hi : M.overhead.toNat≤2587)
     (noPole : ∀ j i,(D.block j).eval (nodeL i)≠0)
     (residues : ∀ γ∈Γ,MarkResidues D (M.label γ) (F.scalar γ)) :
     Nonempty (Rows F Crt) := by
-  have hiAll : M.overhead.toNat ≤ 33929 := hi.trans (by decide)
+  have hiAll : M.overhead.toNat ≤ 33989 := hi.trans (by decide)
   choose P inside nz using free_rows Crt (word M) lo hi
   obtain ⟨out⟩ := PrefixRows.prepare P freeShape copies _ _ nz
     (fun i => evaluated_shape Crt (word M) (inside i))
@@ -523,8 +523,8 @@ theorem rows {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     · exact contact_at_mark F Crt noPole residues (inside i) (cutoff_fit lo hi i) γ mem
     · intro H hm
       have wh := Prefix6969Helper.helper_width lo hiAll
-      have width : helperCutoff M.overhead.toNat+2*M.overhead.toNat*10 < helperBank.shape.m*179643 :=
-        FreeSource.buffered_fit helperBank 179643 _ 10 wh
+      have width : helperCutoff M.overhead.toNat+2*M.overhead.toNat*10 < helperBank.shape.m*179613 :=
+        FreeSource.buffered_fit helperBank 179613 _ 10 wh
       exact contact_at_mark F Crt noPole residues hm width γ mem
   · intro i
     exact Classical.choice (K1_14_2_2_1.proof _ _ (out.free_ne i) (out.free_caps i))
@@ -897,17 +897,17 @@ open HighCore82258_3 (envelope_caps)
 open Lower6960.Far6969RescueGeometry (proper_cut)
 open scoped Classical BigOperators
 
-def terminalCutoff : ℕ := terminalShape.m*179643-1
+def terminalCutoff : ℕ := terminalShape.m*179613-1
 def TerminalFits (s : Shape) : Prop :=
   0<s.m ∧ s.B≤terminalShape.B ∧ s.J≤terminalShape.J ∧ s.U≤terminalShape.U
 def TerminalPass {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I→L) (J : Ideal Ambient) : Prop :=
-  ∀ s, TerminalFits s → ∀ P∈evaluated Crt w s (s.m*179643-1),toJet P∈J
+  ∀ s, TerminalFits s → ∀ P∈evaluated Crt w s (s.m*179613-1),toJet P∈J
 
 /-- A parent that fails any terminal bank provides a proper row inside
 the single envelope used by the geometric cut bill. -/
 theorem terminal_failure {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I→L)
     {J : Ideal Ambient} (failed : ¬ TerminalPass Crt w J) :
-    ∃ (s : Shape) (P : Jet), 0<s.m ∧ P∈evaluated Crt w s (s.m*179643-1) ∧
+    ∃ (s : Shape) (P : Jet), 0<s.m ∧ P∈evaluated Crt w s (s.m*179613-1) ∧
       RowCaps P terminalShape ∧ toJet P∉J := by
   classical
   unfold TerminalPass at failed
@@ -919,7 +919,7 @@ theorem terminal_failure {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I→L
   exact ⟨b.trans sb,v.trans sj,u.trans su⟩
 
 def SurfacePass {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I→L) (q : Surface) : Prop :=
-  ∀ s, TerminalFits s → ∀ P∈evaluated Crt w s (s.m*179643-1),P∈q.asIdeal
+  ∀ s, TerminalFits s → ∀ P∈evaluated Crt w s (s.m*179613-1),P∈q.asIdeal
 
 theorem SurfacePass.original {h : ℕ} {D : PoleData h} {Crt : CRTLift D} {w : I→L}
     {q : Surface} (pass : SurfacePass Crt w q) :
@@ -1039,7 +1039,7 @@ theorem Initial.marked_cutter {u deleted} {M : Model u deleted} {Γ} {F : Family
     apply zero_of_contact (r:=0)
     exact contact_at_mark R.family Crt noPole
       (fun δ hd=>residues δ (mem_filter.mp hd).1) inside
-      (by simpa only [Nat.mul_zero,Nat.add_zero] using Nat.sub_lt (Nat.mul_pos sm (by decide : 0<179643)) (by decide : 0<1)) γ hγ
+      (by simpa only [Nat.mul_zero,Nat.add_zero] using Nat.sub_lt (Nat.mul_pos sm (by decide : 0<179613)) (by decide : 0<1)) γ hγ
 
 theorem Initial.cutCover {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} {R : Rows F Crt} (ini : Initial R)
@@ -1372,8 +1372,8 @@ open scoped Classical BigOperators
 abbrev degreeRates := suppliedDegreeRates
 abbrev heightRates := suppliedHeightRates
 
-def lambda : ℚ := ((262144 : ℚ) / 179643) * endpointDegree
-def mu : ℚ := ((262144 - endpointDegree : ℕ) : ℚ) / (179643 - endpointDegree : ℕ)
+def lambda : ℚ := ((262144 : ℚ) / 179613) * endpointDegree
+def mu : ℚ := ((262144 - endpointDegree : ℕ) : ℚ) / (179613 - endpointDegree : ℕ)
 def tau : ℚ := 1 / 2
 
 def degreeRate (i : ℕ) : ℕ := degreeRates.getD i 0
@@ -1663,7 +1663,7 @@ theorem Rows.main_prefix {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ
 /-- Construct the actual wide prefix from the model's CRT data and the verified banks. -/
 theorem main_prefix {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2490 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2587)
+    (lo : 2542 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2587)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ∈Γ, MarkResidues D (M.label γ) (F.scalar γ)) :
     ∃ (R : Rows F Crt) (ini : Initial R) (C : CutBooks ini) (S : Finset Surface),
@@ -1714,9 +1714,9 @@ open K1_14_2_5 (clear_equation factor_cover)
 open K1_14_3_6 (power totalCap topCap)
 open scoped Classical BigOperators
 
-private abbrev agreement : ℕ := 179643
+private abbrev agreement : ℕ := 179613
 private abbrev blockLength : ℕ := 262144
-abbrev endpointDegree : ℕ := 133824
+abbrev endpointDegree : ℕ := 133894
 
 structure FixedWord (w : I → K) (U : Finset K) (s : K → (Polynomial K)) (d : ℕ) : Prop where
   distinct : Set.InjOn s (U : Set K)
@@ -1805,7 +1805,7 @@ private theorem weights {s d : ℕ} (hs : s ≤ d) (hd : d < agreement)
     _ ≤ (blockLength : ℚ) * ((d : ℚ) / agreement) :=
       mul_le_mul (by exact_mod_cast Nat.sub_le blockLength s) hfrac (by positivity) (by positivity)
     _ = density * d := by ring
-private theorem rho_at_endpoint {d : ℕ} (hl : 131071 ≤ d) (hh : d ≤ 133824) :
+private theorem rho_at_endpoint {d : ℕ} (hl : 131071 ≤ d) (hh : d ≤ 133894) :
     rho d ≤ density * d := by
   have hdA : d < agreement := hh.trans_lt (by decide)
   have hdN : d ≤ blockLength := hh.trans (by decide)
@@ -1814,8 +1814,8 @@ private theorem rho_at_endpoint {d : ℕ} (hl : 131071 ≤ d) (hh : d ≤ 133824
     have hp : (0 : ℚ) < ((agreement - d : ℕ) : ℚ) := by exact_mod_cast Nat.sub_pos_of_lt hdA
     apply (div_le_iff₀ hp).mpr
     rw [Nat.cast_sub hdN, Nat.cast_sub hdA.le]
-    change (262144 : ℚ) - d ≤ 17 * ((179643 : ℚ) - d)
-    have hQ : (d : ℚ) ≤ 133824 := by exact_mod_cast hh
+    change (262144 : ℚ) - d ≤ 17 * ((179613 : ℚ) - d)
+    have hQ : (d : ℚ) ≤ 133894 := by exact_mod_cast hh
     linarith only [hQ]
   have hDensity : 1 ≤ density := by
     apply (le_div_iff₀ (show (0 : ℚ) < (agreement : ℚ) by positivity)).mpr
@@ -1833,7 +1833,7 @@ private theorem taylorPower_cast {g : ℕ} (hg : 0 < g) :
   rfl
 private theorem regular_count {n g H d : ℕ} {U : Finset K} {s : K → Polynomial K} {w}
     (A : K1_14_2_4.RegularChart U s g H n) (hw : FixedWord w U s d)
-    (hg : 0 < g) (hl : 131071 ≤ d) (hh : d ≤ 133824) :
+    (hg : 0 < g) (hl : 131071 ≤ d) (hh : d ≤ 133894) :
     (U.card : ℚ) ≤ (2 * density * d * (taylorPower g : ℚ) + rho d) * H + 1 := by
   have hbound : 0 ≤ (2 * density * d * (taylorPower g : ℚ) + rho d) * (H : ℚ) := by
     unfold rho
@@ -1889,7 +1889,7 @@ private theorem regular_count {n g H d : ℕ} {U : Finset K} {s : K → Polynomi
 /-- Degree and agreement at the new upper height, for an arbitrary set
 of marks from the actual anchored family. -/
 theorem fixed_word {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
-    (hi : M.overhead.toNat≤2753) {T : Finset K} (hT : T⊆Γ) :
+    (hi : M.overhead.toNat≤2823) {T : Finset K} (hT : T⊆Γ) :
     FixedWord M.word T F.scalar endpointDegree where
   distinct := F.distinct.mono hT
   degree := by
@@ -1897,7 +1897,7 @@ theorem fixed_word {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     rcases (F.mark γ (hT hγ)).scalar_degree with zero | bound
     · simp [zero]
     · change ((F.scalar γ).natDegree : ℤ)≤131071+M.overhead at bound
-      change (F.scalar γ).natDegree≤133824
+      change (F.scalar γ).natDegree≤133894
       omega
   hits := by
     intro γ hγ
@@ -1915,7 +1915,7 @@ def CurveTariff {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ) : Prop 
     (T.card : ℚ)≤curveUnit g*H+g
 
 theorem curve_tariff {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
-    (hi : M.overhead.toNat≤2753) : CurveTariff F := by
+    (hi : M.overhead.toNat≤2823) : CurveTariff F := by
   intro T hT J g H hg hgLimit hcurve _ hmarks
   obtain ⟨U,hU,hexc,n,⟨A⟩⟩ := regular_chart T M.label F.scalar J g H hg
     (hgLimit.trans_lt (by decide)) hcurve (label_injective M).injOn hmarks
@@ -2045,7 +2045,7 @@ def persistentTop (d B J : ℕ) : ℚ :=
 private theorem persistentTotal_nonneg (d B : ℕ) : 0 ≤ persistentTotal d B := by
   unfold persistentTotal siteRatio
   positivity
-private theorem caps_weighted {d m B J : ℕ} (hl : 131071 ≤ d) (hh : d ≤ 133824)
+private theorem caps_weighted {d m B J : ℕ} (hl : 131071 ≤ d) (hh : d ≤ 133894)
     (hm : m ≤ d) (hJ : 0 < J) :
     let t := max 1 (d-m)
     siteRatio m * totalCap t B ≤ persistentTotal d B ∧
@@ -2082,7 +2082,7 @@ private theorem caps_weighted {d m B J : ℕ} (hl : 131071 ≤ d) (hh : d ≤ 13
       _ = (siteRatio m * t) * (2*J-1 : ℕ) := by push_cast; ring
       _ ≤ _ := mul_le_mul_of_nonneg_right hLambda (Nat.cast_nonneg _)
 private theorem persistent_regular {w T s d B J} (hw : FixedWord w T s d)
-    (hl : 131071 ≤ d) (hh : d ≤ 133824) (hJ : 0 < J)
+    (hl : 131071 ≤ d) (hh : d ≤ 133894) (hJ : 0 < J)
     (f : Row 2) (hf : Irreducible f) (hfpos : 0 < f.degreeOf 1)
     (hb : f.totalDegree ≤ B) (hj : f.degreeOf 1 ≤ J)
     (hreg : ∀ γ ∈ T, RegularAt 1 f (extend (s γ))) :
@@ -2140,7 +2140,7 @@ def fixedFee (B J : ℕ) : ℕ :=
   (mix B J (persistentTotal endpointDegree B) (persistentTop endpointDegree B J)).ceil.toNat+B^2
 
 theorem fixed_count {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
-    (hi : M.overhead.toNat≤2753) {B J : ℕ} (guard : ODEGuard B J)
+    (hi : M.overhead.toNat≤2823) {B J : ℕ} (guard : ODEGuard B J)
     (G : ODE) (caps : ODECaps G B J) {T : Finset K} (hT : T⊆Γ)
     (roots : ∀ γ∈T,fixedAt G (F.scalar γ)=0) :
     T.card≤fixedFee B J := by

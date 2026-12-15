@@ -57,11 +57,11 @@ def forbidCutoff (k : Fin 5) (a : ℕ) : ℕ :=
 
 theorem avoiding_of_tri_cover (req : Request) (ends : List ℕ)
     (hr : P3_7_1.BankOK req.bank) (hsl : req.slope = 1)
-    (hJ : req.shape.J < 131071 - 2600) (hU : req.shape.U < K1.p)
+    (hJ : req.shape.J < 131071 - 2668) (hU : req.shape.U < K1.p)
     (hres : 2 * req.reserve ≤ req.shape.B)
-    (hw : Lower6960.HelperSource.WidthGuard req.bank 179643 2449 req.reserve)
-    (hcov : Cover (Triangular req) 2600 2449 ends)
-    {h : ℕ} (lo : 2449 ≤ h) (hi : h ≤ 2600)
+    (hw : Lower6960.HelperSource.WidthGuard req.bank 179613 2515 req.reserve)
+    (hcov : Cover (Triangular req) 2668 2515 ends)
+    {h : ℕ} (lo : 2515 ≤ h) (hi : h ≤ 2668)
     {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
     {G : Jet} (M : HelperPhysicalModel.Model Crt G)
     (irr : Irreducible G) (sl : 0 < G.natDegree) (us : UsesSeed G)
@@ -72,7 +72,7 @@ theorem avoiding_of_tri_cover (req : Request) (ends : List ℕ)
   obtain ⟨a, b, ha, hb, hble, htri⟩ := covered hcov lo hi
   have hp : 0 < h := by omega
   have hl : h ≤ 131070 := by omega
-  have hwide := Lower6960.HelperSource.width_at_height req.bank 179643 2449 h req.reserve
+  have hwide := Lower6960.HelperSource.width_at_height req.bank 179613 2515 h req.reserve
     lo (hi.trans (by decide)) hres hw
   have hnz : 0 < req.top h := (Nat.zero_le _).trans_lt hwide
   have hpos := triangle_positive req hp ha hb (hJ.trans_le (by omega)) (by omega) htri
@@ -84,70 +84,70 @@ theorem avoiding_of_tri_cover (req : Request) (ends : List ℕ)
       rw [RectangularHelperShift.all_axes]; exact all
 
 private theorem raw_wt_ge {h a : ℕ} {D : PoleData h} {Crt : CRTLift D}
-    {G : Jet} (M : HelperPhysicalModel.Model Crt G) (irr : Irreducible G) (hi : h ≤ 2600)
+    {G : Jet} (M : HelperPhysicalModel.Model Crt G) (irr : Irreducible G) (hi : h ≤ 2668)
     (sl : G.natDegree = 1) (ha : a ≤ jetDegree G) :
-    a * 128471 - 1 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) M.raw := by
+    a * 128403 - 1 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) M.raw := by
   have h1 := HelperWeightCap.weight_lower M irr.ne_zero (131071 - h) (by omega)
   rw [sl] at h1
-  have hmono : 128471 * jetDegree G ≤ (131071 - h) * jetDegree G := Nat.mul_le_mul_right _ (by omega)
-  have h2 : 128471 * a ≤ 128471 * jetDegree G := Nat.mul_le_mul_left _ ha
-  have h3 : a * 128471 = 128471 * a := Nat.mul_comm _ _
+  have hmono : 128403 * jetDegree G ≤ (131071 - h) * jetDegree G := Nat.mul_le_mul_right _ (by omega)
+  have h2 : 128403 * a ≤ 128403 * jetDegree G := Nat.mul_le_mul_left _ ha
+  have h3 : a * 128403 = 128403 * a := Nat.mul_comm _ _
   omega
 
-private def req_0_2 : Request := ⟨helperBank 0, helperReserve 0, 2, 1, 256941, 55⟩
-private theorem cov_0_2 : Cover (Triangular req_0_2) 2600 2449 [2453, 2471, 2539, 2600] := Opt6972FastCover.triangleCover (by decide +kernel)
-private def req_0_3 : Request := ⟨helperBank 0, helperReserve 0, 3, 1, 385412, 50⟩
-private theorem cov_0_3 : Cover (Triangular req_0_3) 2600 2449 [2465, 2529, 2600] := Opt6972FastCover.triangleCover (by decide +kernel)
-private def req_0_4 : Request := ⟨helperBank 0, helperReserve 0, 4, 1, 513883, 43⟩
-private theorem cov_0_4 : Cover (Triangular req_0_4) 2600 2449 [2464, 2524, 2600] := Opt6972FastCover.triangleCover (by decide +kernel)
-private def req_0_5 : Request := ⟨helperBank 0, helperReserve 0, 5, 1, 642354, 33⟩
-private theorem cov_0_5 : Cover (Triangular req_0_5) 2600 2449 [2452, 2467, 2523, 2600] := Opt6972FastCover.triangleCover (by decide +kernel)
-private def req_0_6 : Request := ⟨helperBank 0, helperReserve 0, 6, 1, 770825, 21⟩
-private theorem cov_0_6 : Cover (Triangular req_0_6) 2600 2449 [2459, 2500, 2600] := Opt6972FastCover.triangleCover (by decide +kernel)
-private def req_0_7 : Request := ⟨helperBank 0, helperReserve 0, 7, 1, 899296, 5⟩
-private theorem cov_0_7 : Cover (Triangular req_0_7) 2600 2449 [2458, 2495, 2600] := Opt6972FastCover.triangleCover (by decide +kernel)
-private def req_1_3 : Request := ⟨helperBank 1, helperReserve 1, 3, 1, 385412, 51⟩
-private theorem cov_1_3 : Cover (Triangular req_1_3) 2600 2449 [2463, 2516, 2600] := Opt6972FastCover.triangleCover (by decide +kernel)
-private def req_1_4 : Request := ⟨helperBank 1, helperReserve 1, 4, 1, 513883, 43⟩
-private theorem cov_1_4 : Cover (Triangular req_1_4) 2600 2449 [2451, 2462, 2501, 2600] := Opt6972FastCover.triangleCover (by decide +kernel)
-private def req_1_5 : Request := ⟨helperBank 1, helperReserve 1, 5, 1, 642354, 34⟩
-private theorem cov_1_5 : Cover (Triangular req_1_5) 2600 2449 [2461, 2508, 2600] := Opt6972FastCover.triangleCover (by decide +kernel)
-private def req_1_6 : Request := ⟨helperBank 1, helperReserve 1, 6, 1, 770825, 21⟩
-private theorem cov_1_6 : Cover (Triangular req_1_6) 2600 2449 [2462, 2512, 2600] := Opt6972FastCover.triangleCover (by decide +kernel)
-private def req_1_7 : Request := ⟨helperBank 1, helperReserve 1, 7, 1, 899296, 4⟩
-private theorem cov_1_7 : Cover (Triangular req_1_7) 2600 2449 [2459, 2498, 2600] := Opt6972FastCover.triangleCover (by decide +kernel)
-private def req_2_3 : Request := ⟨helperBank 2, helperReserve 2, 3, 1, 385412, 51⟩
-private theorem cov_2_3 : Cover (Triangular req_2_3) 2600 2449 [2454, 2474, 2541, 2600] := Opt6972FastCover.triangleCover (by decide +kernel)
-private def req_2_4 : Request := ⟨helperBank 2, helperReserve 2, 4, 1, 513883, 44⟩
-private theorem cov_2_4 : Cover (Triangular req_2_4) 2600 2449 [2458, 2492, 2600] := Opt6972FastCover.triangleCover (by decide +kernel)
-private def req_2_5 : Request := ⟨helperBank 2, helperReserve 2, 5, 1, 642354, 34⟩
-private theorem cov_2_5 : Cover (Triangular req_2_5) 2600 2449 [2453, 2470, 2527, 2600] := Opt6972FastCover.triangleCover (by decide +kernel)
-private def req_2_6 : Request := ⟨helperBank 2, helperReserve 2, 6, 1, 770825, 21⟩
-private theorem cov_2_6 : Cover (Triangular req_2_6) 2600 2449 [2454, 2474, 2541, 2600] := Opt6972FastCover.triangleCover (by decide +kernel)
-private def req_2_7 : Request := ⟨helperBank 2, helperReserve 2, 7, 1, 899296, 4⟩
-private theorem cov_2_7 : Cover (Triangular req_2_7) 2600 2449 [2451, 2461, 2494, 2600] := Opt6972FastCover.triangleCover (by decide +kernel)
-private def req_3_3 : Request := ⟨helperBank 3, helperReserve 3, 3, 1, 385412, 52⟩
-private theorem cov_3_3 : Cover (Triangular req_3_3) 2600 2449 [2462, 2505, 2600] := Opt6972FastCover.triangleCover (by decide +kernel)
-private def req_3_4 : Request := ⟨helperBank 3, helperReserve 3, 4, 1, 513883, 44⟩
-private theorem cov_3_4 : Cover (Triangular req_3_4) 2600 2449 [2454, 2472, 2528, 2600] := Opt6972FastCover.triangleCover (by decide +kernel)
-private def req_3_5 : Request := ⟨helperBank 3, helperReserve 3, 5, 1, 642354, 34⟩
-private theorem cov_3_5 : Cover (Triangular req_3_5) 2600 2449 [2452, 2465, 2505, 2600] := Opt6972FastCover.triangleCover (by decide +kernel)
-private def req_3_6 : Request := ⟨helperBank 3, helperReserve 3, 6, 1, 770825, 21⟩
-private theorem cov_3_6 : Cover (Triangular req_3_6) 2600 2449 [2456, 2481, 2558, 2600] := Opt6972FastCover.triangleCover (by decide +kernel)
-private def req_3_7 : Request := ⟨helperBank 3, helperReserve 3, 7, 1, 899296, 4⟩
-private theorem cov_3_7 : Cover (Triangular req_3_7) 2600 2449 [2456, 2481, 2558, 2600] := Opt6972FastCover.triangleCover (by decide +kernel)
-private def req_4_3 : Request := ⟨helperBank 4, helperReserve 4, 3, 1, 385412, 53⟩
-private theorem cov_4_3 : Cover (Triangular req_4_3) 2600 2449 [2462, 2503, 2600] := Opt6972FastCover.triangleCover (by decide +kernel)
-private def req_4_4 : Request := ⟨helperBank 4, helperReserve 4, 4, 1, 513883, 45⟩
-private theorem cov_4_4 : Cover (Triangular req_4_4) 2600 2449 [2458, 2487, 2572, 2600] := Opt6972FastCover.triangleCover (by decide +kernel)
-private def req_4_5 : Request := ⟨helperBank 4, helperReserve 4, 5, 1, 642354, 35⟩
-private theorem cov_4_5 : Cover (Triangular req_4_5) 2600 2449 [2461, 2499, 2600] := Opt6972FastCover.triangleCover (by decide +kernel)
-private def req_4_6 : Request := ⟨helperBank 4, helperReserve 4, 6, 1, 770825, 21⟩
-private theorem cov_4_6 : Cover (Triangular req_4_6) 2600 2449 [2460, 2495, 2598, 2600] := Opt6972FastCover.triangleCover (by decide +kernel)
-private def req_4_7 : Request := ⟨helperBank 4, helperReserve 4, 7, 1, 899296, 3⟩
-private theorem cov_4_7 : Cover (Triangular req_4_7) 2600 2449 [2457, 2484, 2563, 2600] := Opt6972FastCover.triangleCover (by decide +kernel)
+private def req_0_2 : Request := ⟨helperBank 0, helperReserve 0, 2, 1, 256805, 55⟩
+private theorem cov_0_2 : Cover (Triangular req_0_2) 2668 2515 [2530, 2590, 2668] := Opt6972FastCover.triangleCover (by decide +kernel)
+private def req_0_3 : Request := ⟨helperBank 0, helperReserve 0, 3, 1, 385208, 50⟩
+private theorem cov_0_3 : Cover (Triangular req_0_3) 2668 2515 [2542, 2647, 2668] := Opt6972FastCover.triangleCover (by decide +kernel)
+private def req_0_4 : Request := ⟨helperBank 0, helperReserve 0, 4, 1, 513611, 43⟩
+private theorem cov_0_4 : Cover (Triangular req_0_4) 2668 2515 [2542, 2647, 2668] := Opt6972FastCover.triangleCover (by decide +kernel)
+private def req_0_5 : Request := ⟨helperBank 0, helperReserve 0, 5, 1, 642014, 33⟩
+private theorem cov_0_5 : Cover (Triangular req_0_5) 2668 2515 [2529, 2585, 2668] := Opt6972FastCover.triangleCover (by decide +kernel)
+private def req_0_6 : Request := ⟨helperBank 0, helperReserve 0, 6, 1, 770417, 21⟩
+private theorem cov_0_6 : Cover (Triangular req_0_6) 2668 2515 [2536, 2619, 2668] := Opt6972FastCover.triangleCover (by decide +kernel)
+private def req_0_7 : Request := ⟨helperBank 0, helperReserve 0, 7, 1, 898820, 5⟩
+private theorem cov_0_7 : Cover (Triangular req_0_7) 2668 2515 [2535, 2614, 2668] := Opt6972FastCover.triangleCover (by decide +kernel)
+private def req_1_3 : Request := ⟨helperBank 1, helperReserve 1, 3, 1, 385208, 51⟩
+private theorem cov_1_3 : Cover (Triangular req_1_3) 2668 2515 [2538, 2623, 2668] := Opt6972FastCover.triangleCover (by decide +kernel)
+private def req_1_4 : Request := ⟨helperBank 1, helperReserve 1, 4, 1, 513611, 43⟩
+private theorem cov_1_4 : Cover (Triangular req_1_4) 2668 2515 [2526, 2569, 2668] := Opt6972FastCover.triangleCover (by decide +kernel)
+private def req_1_5 : Request := ⟨helperBank 1, helperReserve 1, 5, 1, 642014, 34⟩
+private theorem cov_1_5 : Cover (Triangular req_1_5) 2668 2515 [2537, 2619, 2668] := Opt6972FastCover.triangleCover (by decide +kernel)
+private def req_1_6 : Request := ⟨helperBank 1, helperReserve 1, 6, 1, 770417, 21⟩
+private theorem cov_1_6 : Cover (Triangular req_1_6) 2668 2515 [2537, 2619, 2668] := Opt6972FastCover.triangleCover (by decide +kernel)
+private def req_1_7 : Request := ⟨helperBank 1, helperReserve 1, 7, 1, 898820, 4⟩
+private theorem cov_1_7 : Cover (Triangular req_1_7) 2668 2515 [2534, 2605, 2668] := Opt6972FastCover.triangleCover (by decide +kernel)
+private def req_2_3 : Request := ⟨helperBank 2, helperReserve 2, 3, 1, 385208, 51⟩
+private theorem cov_2_3 : Cover (Triangular req_2_3) 2668 2515 [2526, 2566, 2668] := Opt6972FastCover.triangleCover (by decide +kernel)
+private def req_2_4 : Request := ⟨helperBank 2, helperReserve 2, 4, 1, 513611, 44⟩
+private theorem cov_2_4 : Cover (Triangular req_2_4) 2668 2515 [2531, 2588, 2668] := Opt6972FastCover.triangleCover (by decide +kernel)
+private def req_2_5 : Request := ⟨helperBank 2, helperReserve 2, 5, 1, 642014, 34⟩
+private theorem cov_2_5 : Cover (Triangular req_2_5) 2668 2515 [2526, 2566, 2668] := Opt6972FastCover.triangleCover (by decide +kernel)
+private def req_2_6 : Request := ⟨helperBank 2, helperReserve 2, 6, 1, 770417, 21⟩
+private theorem cov_2_6 : Cover (Triangular req_2_6) 2668 2515 [2527, 2570, 2668] := Opt6972FastCover.triangleCover (by decide +kernel)
+private def req_2_7 : Request := ⟨helperBank 2, helperReserve 2, 7, 1, 898820, 4⟩
+private theorem cov_2_7 : Cover (Triangular req_2_7) 2668 2515 [2523, 2553, 2654, 2668] := Opt6972FastCover.triangleCover (by decide +kernel)
+private def req_3_3 : Request := ⟨helperBank 3, helperReserve 3, 3, 1, 385208, 52⟩
+private theorem cov_3_3 : Cover (Triangular req_3_3) 2668 2515 [2531, 2583, 2668] := Opt6972FastCover.triangleCover (by decide +kernel)
+private def req_3_4 : Request := ⟨helperBank 3, helperReserve 3, 4, 1, 513611, 44⟩
+private theorem cov_3_4 : Cover (Triangular req_3_4) 2668 2515 [2523, 2550, 2634, 2668] := Opt6972FastCover.triangleCover (by decide +kernel)
+private def req_3_5 : Request := ⟨helperBank 3, helperReserve 3, 5, 1, 642014, 34⟩
+private theorem cov_3_5 : Cover (Triangular req_3_5) 2668 2515 [2521, 2543, 2610, 2668] := Opt6972FastCover.triangleCover (by decide +kernel)
+private def req_3_6 : Request := ⟨helperBank 3, helperReserve 3, 6, 1, 770417, 21⟩
+private theorem cov_3_6 : Cover (Triangular req_3_6) 2668 2515 [2525, 2559, 2664, 2668] := Opt6972FastCover.triangleCover (by decide +kernel)
+private def req_3_7 : Request := ⟨helperBank 3, helperReserve 3, 7, 1, 898820, 4⟩
+private theorem cov_3_7 : Cover (Triangular req_3_7) 2668 2515 [2525, 2559, 2664, 2668] := Opt6972FastCover.triangleCover (by decide +kernel)
+private def req_4_3 : Request := ⟨helperBank 4, helperReserve 4, 3, 1, 385208, 53⟩
+private theorem cov_4_3 : Cover (Triangular req_4_3) 2668 2515 [2529, 2573, 2668] := Opt6972FastCover.triangleCover (by decide +kernel)
+private def req_4_4 : Request := ⟨helperBank 4, helperReserve 4, 4, 1, 513611, 45⟩
+private theorem cov_4_4 : Cover (Triangular req_4_4) 2668 2515 [2526, 2561, 2663, 2668] := Opt6972FastCover.triangleCover (by decide +kernel)
+private def req_4_5 : Request := ⟨helperBank 4, helperReserve 4, 5, 1, 642014, 35⟩
+private theorem cov_4_5 : Cover (Triangular req_4_5) 2668 2515 [2529, 2573, 2668] := Opt6972FastCover.triangleCover (by decide +kernel)
+private def req_4_6 : Request := ⟨helperBank 4, helperReserve 4, 6, 1, 770417, 21⟩
+private theorem cov_4_6 : Cover (Triangular req_4_6) 2668 2515 [2527, 2565, 2668] := Opt6972FastCover.triangleCover (by decide +kernel)
+private def req_4_7 : Request := ⟨helperBank 4, helperReserve 4, 7, 1, 898820, 3⟩
+private theorem cov_4_7 : Cover (Triangular req_4_7) 2668 2515 [2525, 2557, 2650, 2668] := Opt6972FastCover.triangleCover (by decide +kernel)
 
-theorem seed_lt_forbidCutoff (k : Fin 5) {h : ℕ} (lo : 2449 ≤ h) (hi : h ≤ 2600)
+theorem seed_lt_forbidCutoff (k : Fin 5) {h : ℕ} (lo : 2515 ≤ h) (hi : h ≤ 2668)
     {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
     {G : Jet} (M : HelperPhysicalModel.Model Crt G)
     (irr : Irreducible G) (sl : G.natDegree = 1) (us : UsesSeed G)
@@ -159,36 +159,36 @@ theorem seed_lt_forbidCutoff (k : Fin 5) {h : ℕ} (lo : 2449 ≤ h) (hi : h ≤
   generalize ha : jetDegree G = a at ha2 ha7 hge
   rcases k with ⟨kv, hkv⟩
   interval_cases kv <;> interval_cases a
-  · obtain ⟨Q, hQ, hav⟩ := avoiding_of_tri_cover req_0_2 [2453, 2471, 2539, 2600] (helper_bank_ok 0) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard req_0_2; decide +kernel) cov_0_2 lo hi Crt word M irr (by omega) us (by change 2 ≤ _; omega) (raw_wt_ge (a := 2) M irr hi sl (by omega)) (by change 55 ≤ _; exact hge); exact False.elim (hav (hcom Q hQ))
-  · obtain ⟨Q, hQ, hav⟩ := avoiding_of_tri_cover req_0_3 [2465, 2529, 2600] (helper_bank_ok 0) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard req_0_3; decide +kernel) cov_0_3 lo hi Crt word M irr (by omega) us (by change 3 ≤ _; omega) (raw_wt_ge (a := 3) M irr hi sl (by omega)) (by change 50 ≤ _; exact hge); exact False.elim (hav (hcom Q hQ))
-  · obtain ⟨Q, hQ, hav⟩ := avoiding_of_tri_cover req_0_4 [2464, 2524, 2600] (helper_bank_ok 0) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard req_0_4; decide +kernel) cov_0_4 lo hi Crt word M irr (by omega) us (by change 4 ≤ _; omega) (raw_wt_ge (a := 4) M irr hi sl (by omega)) (by change 43 ≤ _; exact hge); exact False.elim (hav (hcom Q hQ))
-  · obtain ⟨Q, hQ, hav⟩ := avoiding_of_tri_cover req_0_5 [2452, 2467, 2523, 2600] (helper_bank_ok 0) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard req_0_5; decide +kernel) cov_0_5 lo hi Crt word M irr (by omega) us (by change 5 ≤ _; omega) (raw_wt_ge (a := 5) M irr hi sl (by omega)) (by change 33 ≤ _; exact hge); exact False.elim (hav (hcom Q hQ))
-  · obtain ⟨Q, hQ, hav⟩ := avoiding_of_tri_cover req_0_6 [2459, 2500, 2600] (helper_bank_ok 0) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard req_0_6; decide +kernel) cov_0_6 lo hi Crt word M irr (by omega) us (by change 6 ≤ _; omega) (raw_wt_ge (a := 6) M irr hi sl (by omega)) (by change 21 ≤ _; exact hge); exact False.elim (hav (hcom Q hQ))
-  · obtain ⟨Q, hQ, hav⟩ := avoiding_of_tri_cover req_0_7 [2458, 2495, 2600] (helper_bank_ok 0) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard req_0_7; decide +kernel) cov_0_7 lo hi Crt word M irr (by omega) us (by change 7 ≤ _; omega) (raw_wt_ge (a := 7) M irr hi sl (by omega)) (by change 5 ≤ _; exact hge); exact False.elim (hav (hcom Q hQ))
+  · obtain ⟨Q, hQ, hav⟩ := avoiding_of_tri_cover req_0_2 [2530, 2590, 2668] (helper_bank_ok 0) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard req_0_2; decide +kernel) cov_0_2 lo hi Crt word M irr (by omega) us (by change 2 ≤ _; omega) (raw_wt_ge (a := 2) M irr hi sl (by omega)) (by change 55 ≤ _; exact hge); exact False.elim (hav (hcom Q hQ))
+  · obtain ⟨Q, hQ, hav⟩ := avoiding_of_tri_cover req_0_3 [2542, 2647, 2668] (helper_bank_ok 0) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard req_0_3; decide +kernel) cov_0_3 lo hi Crt word M irr (by omega) us (by change 3 ≤ _; omega) (raw_wt_ge (a := 3) M irr hi sl (by omega)) (by change 50 ≤ _; exact hge); exact False.elim (hav (hcom Q hQ))
+  · obtain ⟨Q, hQ, hav⟩ := avoiding_of_tri_cover req_0_4 [2542, 2647, 2668] (helper_bank_ok 0) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard req_0_4; decide +kernel) cov_0_4 lo hi Crt word M irr (by omega) us (by change 4 ≤ _; omega) (raw_wt_ge (a := 4) M irr hi sl (by omega)) (by change 43 ≤ _; exact hge); exact False.elim (hav (hcom Q hQ))
+  · obtain ⟨Q, hQ, hav⟩ := avoiding_of_tri_cover req_0_5 [2529, 2585, 2668] (helper_bank_ok 0) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard req_0_5; decide +kernel) cov_0_5 lo hi Crt word M irr (by omega) us (by change 5 ≤ _; omega) (raw_wt_ge (a := 5) M irr hi sl (by omega)) (by change 33 ≤ _; exact hge); exact False.elim (hav (hcom Q hQ))
+  · obtain ⟨Q, hQ, hav⟩ := avoiding_of_tri_cover req_0_6 [2536, 2619, 2668] (helper_bank_ok 0) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard req_0_6; decide +kernel) cov_0_6 lo hi Crt word M irr (by omega) us (by change 6 ≤ _; omega) (raw_wt_ge (a := 6) M irr hi sl (by omega)) (by change 21 ≤ _; exact hge); exact False.elim (hav (hcom Q hQ))
+  · obtain ⟨Q, hQ, hav⟩ := avoiding_of_tri_cover req_0_7 [2535, 2614, 2668] (helper_bank_ok 0) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard req_0_7; decide +kernel) cov_0_7 lo hi Crt word M irr (by omega) us (by change 7 ≤ _; omega) (raw_wt_ge (a := 7) M irr hi sl (by omega)) (by change 5 ≤ _; exact hge); exact False.elim (hav (hcom Q hQ))
   · have hcaps := Koala6978.Band2429.Helper5.helper_common_caps 1 Crt word (by omega) (by omega) irr us (by omega) hcom; change 57 ≤ _ at hge; omega
-  · obtain ⟨Q, hQ, hav⟩ := avoiding_of_tri_cover req_1_3 [2463, 2516, 2600] (helper_bank_ok 1) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard req_1_3; decide +kernel) cov_1_3 lo hi Crt word M irr (by omega) us (by change 3 ≤ _; omega) (raw_wt_ge (a := 3) M irr hi sl (by omega)) (by change 51 ≤ _; exact hge); exact False.elim (hav (hcom Q hQ))
-  · obtain ⟨Q, hQ, hav⟩ := avoiding_of_tri_cover req_1_4 [2451, 2462, 2501, 2600] (helper_bank_ok 1) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard req_1_4; decide +kernel) cov_1_4 lo hi Crt word M irr (by omega) us (by change 4 ≤ _; omega) (raw_wt_ge (a := 4) M irr hi sl (by omega)) (by change 43 ≤ _; exact hge); exact False.elim (hav (hcom Q hQ))
-  · obtain ⟨Q, hQ, hav⟩ := avoiding_of_tri_cover req_1_5 [2461, 2508, 2600] (helper_bank_ok 1) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard req_1_5; decide +kernel) cov_1_5 lo hi Crt word M irr (by omega) us (by change 5 ≤ _; omega) (raw_wt_ge (a := 5) M irr hi sl (by omega)) (by change 34 ≤ _; exact hge); exact False.elim (hav (hcom Q hQ))
-  · obtain ⟨Q, hQ, hav⟩ := avoiding_of_tri_cover req_1_6 [2462, 2512, 2600] (helper_bank_ok 1) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard req_1_6; decide +kernel) cov_1_6 lo hi Crt word M irr (by omega) us (by change 6 ≤ _; omega) (raw_wt_ge (a := 6) M irr hi sl (by omega)) (by change 21 ≤ _; exact hge); exact False.elim (hav (hcom Q hQ))
-  · obtain ⟨Q, hQ, hav⟩ := avoiding_of_tri_cover req_1_7 [2459, 2498, 2600] (helper_bank_ok 1) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard req_1_7; decide +kernel) cov_1_7 lo hi Crt word M irr (by omega) us (by change 7 ≤ _; omega) (raw_wt_ge (a := 7) M irr hi sl (by omega)) (by change 4 ≤ _; exact hge); exact False.elim (hav (hcom Q hQ))
+  · obtain ⟨Q, hQ, hav⟩ := avoiding_of_tri_cover req_1_3 [2538, 2623, 2668] (helper_bank_ok 1) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard req_1_3; decide +kernel) cov_1_3 lo hi Crt word M irr (by omega) us (by change 3 ≤ _; omega) (raw_wt_ge (a := 3) M irr hi sl (by omega)) (by change 51 ≤ _; exact hge); exact False.elim (hav (hcom Q hQ))
+  · obtain ⟨Q, hQ, hav⟩ := avoiding_of_tri_cover req_1_4 [2526, 2569, 2668] (helper_bank_ok 1) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard req_1_4; decide +kernel) cov_1_4 lo hi Crt word M irr (by omega) us (by change 4 ≤ _; omega) (raw_wt_ge (a := 4) M irr hi sl (by omega)) (by change 43 ≤ _; exact hge); exact False.elim (hav (hcom Q hQ))
+  · obtain ⟨Q, hQ, hav⟩ := avoiding_of_tri_cover req_1_5 [2537, 2619, 2668] (helper_bank_ok 1) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard req_1_5; decide +kernel) cov_1_5 lo hi Crt word M irr (by omega) us (by change 5 ≤ _; omega) (raw_wt_ge (a := 5) M irr hi sl (by omega)) (by change 34 ≤ _; exact hge); exact False.elim (hav (hcom Q hQ))
+  · obtain ⟨Q, hQ, hav⟩ := avoiding_of_tri_cover req_1_6 [2537, 2619, 2668] (helper_bank_ok 1) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard req_1_6; decide +kernel) cov_1_6 lo hi Crt word M irr (by omega) us (by change 6 ≤ _; omega) (raw_wt_ge (a := 6) M irr hi sl (by omega)) (by change 21 ≤ _; exact hge); exact False.elim (hav (hcom Q hQ))
+  · obtain ⟨Q, hQ, hav⟩ := avoiding_of_tri_cover req_1_7 [2534, 2605, 2668] (helper_bank_ok 1) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard req_1_7; decide +kernel) cov_1_7 lo hi Crt word M irr (by omega) us (by change 7 ≤ _; omega) (raw_wt_ge (a := 7) M irr hi sl (by omega)) (by change 4 ≤ _; exact hge); exact False.elim (hav (hcom Q hQ))
   · have hcaps := Koala6978.Band2429.Helper5.helper_common_caps 2 Crt word (by omega) (by omega) irr us (by omega) hcom; change 57 ≤ _ at hge; omega
-  · obtain ⟨Q, hQ, hav⟩ := avoiding_of_tri_cover req_2_3 [2454, 2474, 2541, 2600] (helper_bank_ok 2) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard req_2_3; decide +kernel) cov_2_3 lo hi Crt word M irr (by omega) us (by change 3 ≤ _; omega) (raw_wt_ge (a := 3) M irr hi sl (by omega)) (by change 51 ≤ _; exact hge); exact False.elim (hav (hcom Q hQ))
-  · obtain ⟨Q, hQ, hav⟩ := avoiding_of_tri_cover req_2_4 [2458, 2492, 2600] (helper_bank_ok 2) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard req_2_4; decide +kernel) cov_2_4 lo hi Crt word M irr (by omega) us (by change 4 ≤ _; omega) (raw_wt_ge (a := 4) M irr hi sl (by omega)) (by change 44 ≤ _; exact hge); exact False.elim (hav (hcom Q hQ))
-  · obtain ⟨Q, hQ, hav⟩ := avoiding_of_tri_cover req_2_5 [2453, 2470, 2527, 2600] (helper_bank_ok 2) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard req_2_5; decide +kernel) cov_2_5 lo hi Crt word M irr (by omega) us (by change 5 ≤ _; omega) (raw_wt_ge (a := 5) M irr hi sl (by omega)) (by change 34 ≤ _; exact hge); exact False.elim (hav (hcom Q hQ))
-  · obtain ⟨Q, hQ, hav⟩ := avoiding_of_tri_cover req_2_6 [2454, 2474, 2541, 2600] (helper_bank_ok 2) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard req_2_6; decide +kernel) cov_2_6 lo hi Crt word M irr (by omega) us (by change 6 ≤ _; omega) (raw_wt_ge (a := 6) M irr hi sl (by omega)) (by change 21 ≤ _; exact hge); exact False.elim (hav (hcom Q hQ))
-  · obtain ⟨Q, hQ, hav⟩ := avoiding_of_tri_cover req_2_7 [2451, 2461, 2494, 2600] (helper_bank_ok 2) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard req_2_7; decide +kernel) cov_2_7 lo hi Crt word M irr (by omega) us (by change 7 ≤ _; omega) (raw_wt_ge (a := 7) M irr hi sl (by omega)) (by change 4 ≤ _; exact hge); exact False.elim (hav (hcom Q hQ))
+  · obtain ⟨Q, hQ, hav⟩ := avoiding_of_tri_cover req_2_3 [2526, 2566, 2668] (helper_bank_ok 2) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard req_2_3; decide +kernel) cov_2_3 lo hi Crt word M irr (by omega) us (by change 3 ≤ _; omega) (raw_wt_ge (a := 3) M irr hi sl (by omega)) (by change 51 ≤ _; exact hge); exact False.elim (hav (hcom Q hQ))
+  · obtain ⟨Q, hQ, hav⟩ := avoiding_of_tri_cover req_2_4 [2531, 2588, 2668] (helper_bank_ok 2) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard req_2_4; decide +kernel) cov_2_4 lo hi Crt word M irr (by omega) us (by change 4 ≤ _; omega) (raw_wt_ge (a := 4) M irr hi sl (by omega)) (by change 44 ≤ _; exact hge); exact False.elim (hav (hcom Q hQ))
+  · obtain ⟨Q, hQ, hav⟩ := avoiding_of_tri_cover req_2_5 [2526, 2566, 2668] (helper_bank_ok 2) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard req_2_5; decide +kernel) cov_2_5 lo hi Crt word M irr (by omega) us (by change 5 ≤ _; omega) (raw_wt_ge (a := 5) M irr hi sl (by omega)) (by change 34 ≤ _; exact hge); exact False.elim (hav (hcom Q hQ))
+  · obtain ⟨Q, hQ, hav⟩ := avoiding_of_tri_cover req_2_6 [2527, 2570, 2668] (helper_bank_ok 2) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard req_2_6; decide +kernel) cov_2_6 lo hi Crt word M irr (by omega) us (by change 6 ≤ _; omega) (raw_wt_ge (a := 6) M irr hi sl (by omega)) (by change 21 ≤ _; exact hge); exact False.elim (hav (hcom Q hQ))
+  · obtain ⟨Q, hQ, hav⟩ := avoiding_of_tri_cover req_2_7 [2523, 2553, 2654, 2668] (helper_bank_ok 2) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard req_2_7; decide +kernel) cov_2_7 lo hi Crt word M irr (by omega) us (by change 7 ≤ _; omega) (raw_wt_ge (a := 7) M irr hi sl (by omega)) (by change 4 ≤ _; exact hge); exact False.elim (hav (hcom Q hQ))
   · have hcaps := Koala6978.Band2429.Helper5.helper_common_caps 3 Crt word (by omega) (by omega) irr us (by omega) hcom; change 57 ≤ _ at hge; omega
-  · obtain ⟨Q, hQ, hav⟩ := avoiding_of_tri_cover req_3_3 [2462, 2505, 2600] (helper_bank_ok 3) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard req_3_3; decide +kernel) cov_3_3 lo hi Crt word M irr (by omega) us (by change 3 ≤ _; omega) (raw_wt_ge (a := 3) M irr hi sl (by omega)) (by change 52 ≤ _; exact hge); exact False.elim (hav (hcom Q hQ))
-  · obtain ⟨Q, hQ, hav⟩ := avoiding_of_tri_cover req_3_4 [2454, 2472, 2528, 2600] (helper_bank_ok 3) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard req_3_4; decide +kernel) cov_3_4 lo hi Crt word M irr (by omega) us (by change 4 ≤ _; omega) (raw_wt_ge (a := 4) M irr hi sl (by omega)) (by change 44 ≤ _; exact hge); exact False.elim (hav (hcom Q hQ))
-  · obtain ⟨Q, hQ, hav⟩ := avoiding_of_tri_cover req_3_5 [2452, 2465, 2505, 2600] (helper_bank_ok 3) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard req_3_5; decide +kernel) cov_3_5 lo hi Crt word M irr (by omega) us (by change 5 ≤ _; omega) (raw_wt_ge (a := 5) M irr hi sl (by omega)) (by change 34 ≤ _; exact hge); exact False.elim (hav (hcom Q hQ))
-  · obtain ⟨Q, hQ, hav⟩ := avoiding_of_tri_cover req_3_6 [2456, 2481, 2558, 2600] (helper_bank_ok 3) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard req_3_6; decide +kernel) cov_3_6 lo hi Crt word M irr (by omega) us (by change 6 ≤ _; omega) (raw_wt_ge (a := 6) M irr hi sl (by omega)) (by change 21 ≤ _; exact hge); exact False.elim (hav (hcom Q hQ))
-  · obtain ⟨Q, hQ, hav⟩ := avoiding_of_tri_cover req_3_7 [2456, 2481, 2558, 2600] (helper_bank_ok 3) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard req_3_7; decide +kernel) cov_3_7 lo hi Crt word M irr (by omega) us (by change 7 ≤ _; omega) (raw_wt_ge (a := 7) M irr hi sl (by omega)) (by change 4 ≤ _; exact hge); exact False.elim (hav (hcom Q hQ))
+  · obtain ⟨Q, hQ, hav⟩ := avoiding_of_tri_cover req_3_3 [2531, 2583, 2668] (helper_bank_ok 3) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard req_3_3; decide +kernel) cov_3_3 lo hi Crt word M irr (by omega) us (by change 3 ≤ _; omega) (raw_wt_ge (a := 3) M irr hi sl (by omega)) (by change 52 ≤ _; exact hge); exact False.elim (hav (hcom Q hQ))
+  · obtain ⟨Q, hQ, hav⟩ := avoiding_of_tri_cover req_3_4 [2523, 2550, 2634, 2668] (helper_bank_ok 3) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard req_3_4; decide +kernel) cov_3_4 lo hi Crt word M irr (by omega) us (by change 4 ≤ _; omega) (raw_wt_ge (a := 4) M irr hi sl (by omega)) (by change 44 ≤ _; exact hge); exact False.elim (hav (hcom Q hQ))
+  · obtain ⟨Q, hQ, hav⟩ := avoiding_of_tri_cover req_3_5 [2521, 2543, 2610, 2668] (helper_bank_ok 3) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard req_3_5; decide +kernel) cov_3_5 lo hi Crt word M irr (by omega) us (by change 5 ≤ _; omega) (raw_wt_ge (a := 5) M irr hi sl (by omega)) (by change 34 ≤ _; exact hge); exact False.elim (hav (hcom Q hQ))
+  · obtain ⟨Q, hQ, hav⟩ := avoiding_of_tri_cover req_3_6 [2525, 2559, 2664, 2668] (helper_bank_ok 3) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard req_3_6; decide +kernel) cov_3_6 lo hi Crt word M irr (by omega) us (by change 6 ≤ _; omega) (raw_wt_ge (a := 6) M irr hi sl (by omega)) (by change 21 ≤ _; exact hge); exact False.elim (hav (hcom Q hQ))
+  · obtain ⟨Q, hQ, hav⟩ := avoiding_of_tri_cover req_3_7 [2525, 2559, 2664, 2668] (helper_bank_ok 3) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard req_3_7; decide +kernel) cov_3_7 lo hi Crt word M irr (by omega) us (by change 7 ≤ _; omega) (raw_wt_ge (a := 7) M irr hi sl (by omega)) (by change 4 ≤ _; exact hge); exact False.elim (hav (hcom Q hQ))
   · have hcaps := Koala6978.Band2429.Helper5.helper_common_caps 4 Crt word (by omega) (by omega) irr us (by omega) hcom; change 57 ≤ _ at hge; omega
-  · obtain ⟨Q, hQ, hav⟩ := avoiding_of_tri_cover req_4_3 [2462, 2503, 2600] (helper_bank_ok 4) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard req_4_3; decide +kernel) cov_4_3 lo hi Crt word M irr (by omega) us (by change 3 ≤ _; omega) (raw_wt_ge (a := 3) M irr hi sl (by omega)) (by change 53 ≤ _; exact hge); exact False.elim (hav (hcom Q hQ))
-  · obtain ⟨Q, hQ, hav⟩ := avoiding_of_tri_cover req_4_4 [2458, 2487, 2572, 2600] (helper_bank_ok 4) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard req_4_4; decide +kernel) cov_4_4 lo hi Crt word M irr (by omega) us (by change 4 ≤ _; omega) (raw_wt_ge (a := 4) M irr hi sl (by omega)) (by change 45 ≤ _; exact hge); exact False.elim (hav (hcom Q hQ))
-  · obtain ⟨Q, hQ, hav⟩ := avoiding_of_tri_cover req_4_5 [2461, 2499, 2600] (helper_bank_ok 4) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard req_4_5; decide +kernel) cov_4_5 lo hi Crt word M irr (by omega) us (by change 5 ≤ _; omega) (raw_wt_ge (a := 5) M irr hi sl (by omega)) (by change 35 ≤ _; exact hge); exact False.elim (hav (hcom Q hQ))
-  · obtain ⟨Q, hQ, hav⟩ := avoiding_of_tri_cover req_4_6 [2460, 2495, 2598, 2600] (helper_bank_ok 4) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard req_4_6; decide +kernel) cov_4_6 lo hi Crt word M irr (by omega) us (by change 6 ≤ _; omega) (raw_wt_ge (a := 6) M irr hi sl (by omega)) (by change 21 ≤ _; exact hge); exact False.elim (hav (hcom Q hQ))
-  · obtain ⟨Q, hQ, hav⟩ := avoiding_of_tri_cover req_4_7 [2457, 2484, 2563, 2600] (helper_bank_ok 4) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard req_4_7; decide +kernel) cov_4_7 lo hi Crt word M irr (by omega) us (by change 7 ≤ _; omega) (raw_wt_ge (a := 7) M irr hi sl (by omega)) (by change 3 ≤ _; exact hge); exact False.elim (hav (hcom Q hQ))
+  · obtain ⟨Q, hQ, hav⟩ := avoiding_of_tri_cover req_4_3 [2529, 2573, 2668] (helper_bank_ok 4) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard req_4_3; decide +kernel) cov_4_3 lo hi Crt word M irr (by omega) us (by change 3 ≤ _; omega) (raw_wt_ge (a := 3) M irr hi sl (by omega)) (by change 53 ≤ _; exact hge); exact False.elim (hav (hcom Q hQ))
+  · obtain ⟨Q, hQ, hav⟩ := avoiding_of_tri_cover req_4_4 [2526, 2561, 2663, 2668] (helper_bank_ok 4) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard req_4_4; decide +kernel) cov_4_4 lo hi Crt word M irr (by omega) us (by change 4 ≤ _; omega) (raw_wt_ge (a := 4) M irr hi sl (by omega)) (by change 45 ≤ _; exact hge); exact False.elim (hav (hcom Q hQ))
+  · obtain ⟨Q, hQ, hav⟩ := avoiding_of_tri_cover req_4_5 [2529, 2573, 2668] (helper_bank_ok 4) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard req_4_5; decide +kernel) cov_4_5 lo hi Crt word M irr (by omega) us (by change 5 ≤ _; omega) (raw_wt_ge (a := 5) M irr hi sl (by omega)) (by change 35 ≤ _; exact hge); exact False.elim (hav (hcom Q hQ))
+  · obtain ⟨Q, hQ, hav⟩ := avoiding_of_tri_cover req_4_6 [2527, 2565, 2668] (helper_bank_ok 4) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard req_4_6; decide +kernel) cov_4_6 lo hi Crt word M irr (by omega) us (by change 6 ≤ _; omega) (raw_wt_ge (a := 6) M irr hi sl (by omega)) (by change 21 ≤ _; exact hge); exact False.elim (hav (hcom Q hQ))
+  · obtain ⟨Q, hQ, hav⟩ := avoiding_of_tri_cover req_4_7 [2525, 2557, 2650, 2668] (helper_bank_ok 4) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard req_4_7; decide +kernel) cov_4_7 lo hi Crt word M irr (by omega) us (by change 7 ≤ _; omega) (raw_wt_ge (a := 7) M irr hi sl (by omega)) (by change 3 ≤ _; exact hge); exact False.elim (hav (hcom Q hQ))
 
 /-! ### T1 (`a ≥ 2, s ≥ 1`) Helper Shrinking -/
 
@@ -204,12 +204,12 @@ theorem t1U_le (k : Fin 5) : t1U k ≤ helperU k := by
   fin_cases k <;> decide
 
 private theorem shrink_core (k : Fin 5) (u deg wt sd : ℕ) (ends : List ℕ)
-    (hu : u ≤ helperU k) (hJ : (bankAt k u).shape.J < 131071 - 2600)
+    (hu : u ≤ helperU k) (hJ : (bankAt k u).shape.J < 131071 - 2668)
     (hU : (bankAt k u).shape.U < K1.p)
     (hres : 2 * helperReserve k ≤ (bankAt k u).shape.B)
-    (hw : Lower6960.HelperSource.WidthGuard (bankAt k u) 179643 2449 (helperReserve k))
-    (hcov : Cover (Triangular ⟨bankAt k u, helperReserve k, deg + 1, 2, wt + 128470, sd + 1⟩) 2600 2449 ends)
-    {h : ℕ} (lo : 2449 ≤ h) (hi : h ≤ 2600)
+    (hw : Lower6960.HelperSource.WidthGuard (bankAt k u) 179613 2515 (helperReserve k))
+    (hcov : Cover (Triangular ⟨bankAt k u, helperReserve k, deg + 1, 2, wt + 128402, sd + 1⟩) 2668 2515 ends)
+    {h : ℕ} (lo : 2515 ≤ h) (hi : h ≤ 2668)
     {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G)
     (common : PrefixRows.Common (evaluated Crt word (helperBank k).shape (helperCutoff k h)) G)
@@ -225,9 +225,9 @@ private theorem shrink_core (k : Fin 5) (u deg wt sd : ℕ) (ends : List ℕ)
   obtain ⟨a, b, ha, hb, hble, htri⟩ := covered hcov lo hi
   have hp : 0 < h := by omega
   have hl : h ≤ 131070 := by omega
-  have hwide := Lower6960.HelperSource.width_at_height (bankAt k u) 179643 2449 h (helperReserve k)
+  have hwide := Lower6960.HelperSource.width_at_height (bankAt k u) 179613 2515 h (helperReserve k)
     lo (hi.trans (by decide)) hres hw
-  have hcut : (⟨bankAt k u, helperReserve k, deg + 1, 2, wt + 128470, sd + 1⟩ : Request).top h - 1 =
+  have hcut : (⟨bankAt k u, helperReserve k, deg + 1, 2, wt + 128402, sd + 1⟩ : Request).top h - 1 =
       helperCutoff k h := by
     fin_cases k <;> rfl
   have hsub : evaluated Crt word (bankAt k u).shape (helperCutoff k h) ≤
@@ -241,10 +241,10 @@ private theorem shrink_core (k : Fin 5) (u deg wt sd : ℕ) (ends : List ℕ)
   have hcom : PrefixRows.Common (evaluated Crt word (bankAt k u).shape (helperCutoff k h)) G :=
     ⟨common.1, common.2.1, common.2.2.1, fun Q hQ => common.2.2.2 Q (hsub hQ)⟩
   have hnz := Lower6960.Prefix6969KnownHelper.restricted_nonzero
-    ⟨bankAt k u, helperReserve k, deg + 1, 2, wt + 128470, sd + 1⟩
+    ⟨bankAt k u, helperReserve k, deg + 1, 2, wt + 128402, sd + 1⟩
     hp hl ha hb (hJ.trans_le (by omega)) (by dsimp; omega) htri (bankAt_ok k u) hwide Crt word
   have huniq := Lower6960.Prefix6969KnownHelper.known_unique (bankAt k u) (helperReserve k)
-    deg wt sd 128470 hp hl ha hb (hJ.trans_le (by omega)) (bankAt_ok k u) hU hwide htri
+    deg wt sd 128402 hp hl ha hb (hJ.trans_le (by omega)) (bankAt_ok k u) hU hwide htri
     Crt word phys (by simpa only [Lower6960.Prefix6969KnownHelper.restricted, hcut] using hcom)
     jd wd ud (by omega)
   refine ⟨hcom, ?_, ?_⟩
@@ -253,23 +253,23 @@ private theorem shrink_core (k : Fin 5) (u deg wt sd : ℕ) (ends : List ℕ)
     exact huniq Q₁ Q₂ (by simpa only [Lower6960.Prefix6969KnownHelper.restricted, hcut] using hQ₁)
       (by simpa only [Lower6960.Prefix6969KnownHelper.restricted, hcut] using hQ₂) hcop
 
-private def req_t1_0 : Request := ⟨bankAt 0 4932, helperReserve 0, 3, 2, 385411, 2⟩
-private theorem cov_t1_0 : Cover (Triangular req_t1_0) 2600 2449 [2449, 2452, 2463, 2504, 2600] :=
+private def req_t1_0 : Request := ⟨bankAt 0 4932, helperReserve 0, 3, 2, 385207, 2⟩
+private theorem cov_t1_0 : Cover (Triangular req_t1_0) 2668 2515 [2526, 2571, 2668] :=
   Opt6972FastCover.triangleCover (by decide +kernel)
-private def req_t1_1 : Request := ⟨bankAt 1 5968, helperReserve 1, 3, 2, 385411, 2⟩
-private theorem cov_t1_1 : Cover (Triangular req_t1_1) 2600 2449 [2449, 2452, 2463, 2502, 2600] :=
+private def req_t1_1 : Request := ⟨bankAt 1 5968, helperReserve 1, 3, 2, 385207, 2⟩
+private theorem cov_t1_1 : Cover (Triangular req_t1_1) 2668 2515 [2524, 2559, 2668] :=
   Opt6972FastCover.triangleCover (by decide +kernel)
-private def req_t1_2 : Request := ⟨bankAt 2 7928, helperReserve 2, 3, 2, 385411, 2⟩
-private theorem cov_t1_2 : Cover (Triangular req_t1_2) 2600 2449 [2449, 2452, 2462, 2495, 2600] :=
+private def req_t1_2 : Request := ⟨bankAt 2 7928, helperReserve 2, 3, 2, 385207, 2⟩
+private theorem cov_t1_2 : Cover (Triangular req_t1_2) 2668 2515 [2521, 2544, 2621, 2668] :=
   Opt6972FastCover.triangleCover (by decide +kernel)
-private def req_t1_3 : Request := ⟨bankAt 3 14953, helperReserve 3, 3, 2, 385411, 2⟩
-private theorem cov_t1_3 : Cover (Triangular req_t1_3) 2600 2449 [2449, 2452, 2461, 2488, 2571, 2600] :=
+private def req_t1_3 : Request := ⟨bankAt 3 14953, helperReserve 3, 3, 2, 385207, 2⟩
+private theorem cov_t1_3 : Cover (Triangular req_t1_3) 2668 2515 [2517, 2526, 2554, 2640, 2668] :=
   Opt6972FastCover.triangleCover (by decide +kernel)
-private def req_t1_4 : Request := ⟨bankAt 4 35866, helperReserve 4, 3, 2, 385411, 2⟩
-private theorem cov_t1_4 : Cover (Triangular req_t1_4) 2600 2449 [2449, 2451, 2457, 2475, 2527, 2600] :=
+private def req_t1_4 : Request := ⟨bankAt 4 35866, helperReserve 4, 3, 2, 385207, 2⟩
+private theorem cov_t1_4 : Cover (Triangular req_t1_4) 2668 2515 [2516, 2521, 2536, 2580, 2668] :=
   Opt6972FastCover.triangleCover (by decide +kernel)
 
-theorem shrunk_t1 (k : Fin 5) {h : ℕ} (lo : 2449 ≤ h) (hi : h ≤ 2600)
+theorem shrunk_t1 (k : Fin 5) {h : ℕ} (lo : 2515 ≤ h) (hi : h ≤ 2668)
     {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G)
     (com : PrefixRows.Common (evaluated Crt word (helperBank k).shape (helperCutoff k h)) G)
@@ -280,18 +280,18 @@ theorem shrunk_t1 (k : Fin 5) {h : ℕ} (lo : 2449 ≤ h) (hi : h ≤ 2600)
       PrefixRows.Common (evaluated Crt word (bankAt k (t1U k)).shape (helperCutoff k h)) Q₁ →
       PrefixRows.Common (evaluated Crt word (bankAt k (t1U k)).shape (helperCutoff k h)) Q₂ →
       IsRelPrime Q₁ Q₂ → False) := by
-  have hwt : 256941 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw :=
+  have hwt : 256805 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw :=
     raw_wt_ge (a := 2) phys com.1 hi sl ha2
   fin_cases k
-  · exact shrink_core 0 4932 2 256941 1 [2449, 2452, 2463, 2504, 2600] (by decide) (by decide) (by decide) (by decide)
+  · exact shrink_core 0 4932 2 256805 1 [2526, 2571, 2668] (by decide) (by decide) (by decide) (by decide)
       (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_t1_0 lo hi Crt word phys com ha2 hwt hs1
-  · exact shrink_core 1 5968 2 256941 1 [2449, 2452, 2463, 2502, 2600] (by decide) (by decide) (by decide) (by decide)
+  · exact shrink_core 1 5968 2 256805 1 [2524, 2559, 2668] (by decide) (by decide) (by decide) (by decide)
       (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_t1_1 lo hi Crt word phys com ha2 hwt hs1
-  · exact shrink_core 2 7928 2 256941 1 [2449, 2452, 2462, 2495, 2600] (by decide) (by decide) (by decide) (by decide)
+  · exact shrink_core 2 7928 2 256805 1 [2521, 2544, 2621, 2668] (by decide) (by decide) (by decide) (by decide)
       (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_t1_2 lo hi Crt word phys com ha2 hwt hs1
-  · exact shrink_core 3 14953 2 256941 1 [2449, 2452, 2461, 2488, 2571, 2600] (by decide) (by decide) (by decide) (by decide)
+  · exact shrink_core 3 14953 2 256805 1 [2517, 2526, 2554, 2640, 2668] (by decide) (by decide) (by decide) (by decide)
       (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_t1_3 lo hi Crt word phys com ha2 hwt hs1
-  · exact shrink_core 4 35866 2 256941 1 [2449, 2451, 2457, 2475, 2527, 2600] (by decide) (by decide) (by decide) (by decide)
+  · exact shrink_core 4 35866 2 256805 1 [2516, 2521, 2536, 2580, 2668] (by decide) (by decide) (by decide) (by decide)
       (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) cov_t1_4 lo hi Crt word phys com ha2 hwt hs1
 
 end
