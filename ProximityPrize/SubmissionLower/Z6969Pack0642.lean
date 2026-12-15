@@ -1,10 +1,6 @@
 import ProximityPrize.SubmissionLower.Z6969Pack0558
 import ProximityPrize.SubmissionLower.HighCore82258Source
 import ProximityPrize.Benchmark.TargetLower
-
-set_option Elab.async false
-
-
 set_option Elab.async false
 
 -- merged module Z6969FastTri
@@ -14,10 +10,10 @@ set_option maxRecDepth 30000
 
 
 namespace Research6969.PhysicalWindow.Fast
-open _root_.Research6966.HelperWindowIntervals (bound cutoff slotLimit)
-open _root_.Research6966.HelperWindowPrefix (volume)
-open _root_.Research6966.HelperAvoidance (triSlots)
-open _root_.Research6966.HelperWindowGrouping (sumCount)
+open Research6966.HelperWindowIntervals (bound cutoff slotLimit)
+open Research6966.HelperWindowPrefix (volume)
+open Research6966.HelperAvoidance (triSlots)
+open Research6966.HelperWindowGrouping (sumCount)
 
 /-! Kernel-friendly evaluator.  Every operation is written with the explicit
 `Nat.*` constants so the kernel's GMP acceleration fires without unfolding
@@ -1160,9 +1156,6 @@ end Merged_Z6970PoleFormulaBound
 section Merged_Z6969Pack0642
 
 set_option Elab.async false
-
-
-
 
 -- Source: Research6969.TerminalAuxBanks
 section Z6969Source0881

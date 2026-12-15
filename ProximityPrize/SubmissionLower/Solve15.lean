@@ -1,0 +1,140 @@
+import ProximityPrize.SubmissionLower.Solve15Table
+import ProximityPrize.SubmissionLower.Solve15Primitive
+import ProximityPrize.SubmissionLower.Proof05Accounting
+import ProximityPrize.SubmissionLower.Proof05Linear
+
+/-! Application to the actual point equation and to all outside incidences.
+The local rates and the global numerical bound need no geometric hypotheses. -/
+
+set_option autoImplicit false
+set_option maxRecDepth 12000
+set_option maxHeartbeats 1800000
+set_option backward.isDefEq.respectTransparency false
+
+namespace Koala6979.Solve15
+noncomputable section
+open Finset
+open P1 (K I)
+open K1_13 (Row shape extend atJet InBox Shape TrueWeightLE)
+open Koala6978.Jet4.Subcase2bCore (shape4 one_le_totalDegree_of_irreducible)
+open Join03 (Word Messages Jets Surface Head Point RadicalFactors delay ν mark incident)
+open Proof05 (baseCap extraCap deletionCap)
+open scoped Classical
+
+variable {w:Word} {s:Messages} {Γ seed:Finset K} {R:Row 4}
+  {f:Jets} {S:Finset Jets} {H:Head w}
+
+theorem single_delay (w:Word) (hf:f ≠ 0) :
+    delayed (shape4 f).b (shape4 f).j (delay w f):=by
+  have hm:=Join03.delay_budget (w:=w) {f} (delay w)
+    (by simpa using hf) (by simp) (fun _ _ => Join03.delay_spec w _)
+  simpa only [Part28.DelayBudget,sum_singleton,ν,delayed] using hm
+
+theorem index_le (f:Jets): (shape4 f).j ≤ 3*(shape4 f).b:=by
+  have h:=Koala6978.Jet4.Subcase2bSound.shape4_j_le_two_b_add_t f
+  have ht: (shape4 f).t ≤ (shape4 f).b:=f.degreeOf_le_totalDegree 3
+  omega
+
+theorem interval (x:Shape) (h:1 ≤ x.b) (hb:InBox x ⟨311,134,41⟩) (hj:x.j ≤ 3*x.b) :
+    (x.b:ℝ)*curve x.b ≤ base x.b x.j ∧
+    (x.b:ℝ)*curve x.b + sr x.b x.j * graphSize x.b x.j ≤ base x.b x.j ∧
+    ∀ e,11 ≤ e → delayed x.b x.j e → highCost x.b x.j e ≤ fee x.b x.j e:=by
+  obtain ⟨a,c,d⟩:=rectangles x.b x.j h (Nat.zero_le _) hb.1 hb.2.1 hj
+  have le:x.b ≤ x.b^2:=by rw [pow_two]; exact le_mul_of_one_le_right (Nat.zero_le _) h
+  have le' :=mul_le_mul_of_nonneg_right (Nat.cast_le.mpr le: (x.b:ℝ) ≤ ↑(x.b^2:ℕ))
+    (by unfold curve lam; positivity:0 ≤ curve x.b)
+  exact ⟨le'.trans a,(add_le_add le' le_rfl).trans c,d⟩
+
+def outside (Γ seed:Finset K) (s:Messages) (H:Head w) (f:Jets):=
+  (incident Γ seed s f).filter fun a => H.product ∉ mark s a
+
+theorem outside_sub:outside Γ seed s H f ⊆ Γ:=by
+  intro a ha
+  exact (mem_sdiff.mp (mem_filter.mp (mem_filter.mp ha).1).1).1
+
+theorem on_factor {a:K} (h:a ∈ outside Γ seed s H f):f ∈ mark s a:=
+  (mem_filter.mp (mem_filter.mp h).1).2
+
+theorem lower_le {x:Shape} (h:1 ≤ x.b) (hb:InBox x ⟨311,134,41⟩)
+    (hj:x.j ≤ 3*x.b) :
+    (↑(max 1 (x.b-1):ℕ):ℝ)*curve x.b ≤ base x.b x.j ∧
+    lam*(Part26.q0 x.b x.j:ℝ)/4 * graphSize x.b x.j +
+      (↑(max 1 (x.b-1):ℕ):ℝ)*curve x.b ≤ base x.b x.j:=by
+  obtain ⟨a,c,_⟩:=interval x h hb hj
+  have hdiff: (↑(max 1 (x.b-1):ℕ):ℝ)*curve x.b ≤ (x.b:ℝ)*curve x.b:=
+    mul_le_mul_of_nonneg_right (Nat.cast_le.mpr (by omega)) (by unfold curve lam; positivity)
+  refine ⟨hdiff.trans a,?_⟩
+  unfold sr at c
+  linarith only [hdiff,a,c]
+
+/-- All prices are at the factor itself. The delay comes from one
+application of the mass inequality, before summing over distinct factors. -/
+structure Prices (w:Word) (f:Jets):Prop where
+  base_rate:121*baseCap f ≤ 1890838075846440*((shape4 f).b+4*(shape4 f).j)
+  extra_rate:delay w f ≤ 89 → 63*extraCap f ≤ 1236256091752390*ν f
+  vertical: ((shape4 f).b:ℝ)*curve (shape4 f).b ≤ baseCap f
+  graph: ((shape4 f).b:ℝ)*curve (shape4 f).b +
+    sr (shape4 f).b (shape4 f).j * graphSize (shape4 f).b (shape4 f).j ≤ baseCap f
+  top:11 ≤ delay w f →
+    highCost (shape4 f).b (shape4 f).j (delay w f) ≤ deletionCap w f
+
+theorem prices (w:Word) (hi:Irreducible f) (hb:InBox (shape4 f) ⟨311,134,41⟩) :
+    Prices w f:=by
+  obtain ⟨a,b,c⟩:=interval (shape4 f) (one_le_totalDegree_of_irreducible hi) hb (index_le f)
+  exact ⟨Proof05.base_rate f,fun _ => Proof05.extra_rate f,a,b,
+    fun he => c _ he (single_delay w hi.ne_zero)⟩
+
+theorem top_le (full:H.Full) (hi:Irreducible f)
+    (hb:InBox (shape4 f) ⟨311,134,41⟩) (ht:0 < (shape4 f).t)
+    (nonempty: (outside Γ seed s H f).Nonempty) :
+    11 ≤ delay w f ∧ highCost (shape4 f).b (shape4 f).j (delay w f) ≤ deletionCap w f:=by
+  obtain ⟨a,ha⟩:=nonempty
+  have he:=full.delay_of_incidence (mem_filter.mp ha).2 hi ht (on_factor ha)
+  exact ⟨he,(prices w hi hb).top he⟩
+
+theorem linear_le (hm:Part19.Messages6979 w Γ s) (hi:Irreducible f)
+    (hb: (shape4 f).b ≤ 1) (ht:0 < (shape4 f).t) :
+    (outside Γ seed s H f).card ≤ deletionCap w f:=by
+  have n:1 ≤ (shape4 f).b:=one_le_totalDegree_of_irreducible hi
+  have hc: (outside Γ seed s H f).card ≤ 8:=
+    Proof05.linear_fibre hm outside_sub hi hb ht (fun _ ha => on_factor ha)
+  exact hc.trans (le_trans (show 8 ≤ baseCap f by unfold baseCap; omega) (Nat.le_add_right _ _))
+
+/-- This is on the entire incidence set at each f, not a disjoint
+assignment to point factors. In particular, a shared incidence is tested
+by every list that contains its label. -/
+theorem family_inputs {u:P1.Words} {del:Finset I}
+    {M:P1.ModelAt 33949 u del} (F:P1.FamilyAt 179633 M Γ)
+    (hi:M.overhead ≤ 2415) (seed:Finset K) :
+    ∃ R:Row 4,Point Γ F.scalar R ∧ ∃ H:Head M.word,H.Full ∧
+    ∃ S,RadicalFactors (Part21.generic R) S ∧
+    (∀ a ∈ Γ,∃ f ∈ S,f ∈ mark F.scalar a) ∧
+    (∑ f ∈ S,deletionCap M.word f) ≤ 14884207986594933 ∧
+    ∀ f ∈ S,Prices M.word f ∧
+      (∃ G,Proof05.Represents f G ∧ G ∣ R ∧ TrueWeightLE G (K1.p-1) ∧
+        InBox (shape G) ⟨311,134,41⟩ ∧
+        ∀ a ∈ outside Γ seed F.scalar H f,atJet G (extend (F.scalar a)) = 0) ∧
+      ∃ T,Proof05.ListData M.word F.scalar f (outside Γ seed F.scalar H f) T:=by
+  have good:=Part21.good_of_family F hi
+  obtain ⟨R,hp⟩:=Join03.point_of_good good
+  obtain ⟨H,full⟩:=Join03.full_head M.word
+  obtain ⟨S,hs,hcov⟩:=Join03.point_factors hp
+  obtain ⟨D⟩:=Proof05.first_partition Γ seed F.scalar H
+  refine ⟨R,hp,H,full,S,hs,hcov,Proof05.deletion_budget M.word hp hs,?_⟩
+  intro f hf
+  have hir:=hs.1 f hf
+  have hd:f ∣ Part21.generic R:=
+    (dvd_prod_of_mem (fun x:Jets => x) hf).trans hs.2.2.1
+  obtain ⟨G,hg⟩:=Proof05.representative hir
+  obtain ⟨hdv,hw,_,hb,hon⟩:=primitive_point hp hir hd hg
+  refine ⟨prices M.word hir (by rwa [← hg.shape_eq]),
+    ⟨G,hg,hdv,hw,hb,fun a ha => (hon a).mp (on_factor ha)⟩,
+    Proof05.lists_exist good hp full D hir hd (outside Γ seed F.scalar H f) ?_
+      (fun _ ha => on_factor ha)⟩
+  intro a ha
+  obtain ⟨hm,hn⟩:=mem_filter.mp ha
+  exact (D.off a).mpr ⟨(mem_filter.mp hm).1,hn⟩
+
+
+end
+end Koala6979.Solve15

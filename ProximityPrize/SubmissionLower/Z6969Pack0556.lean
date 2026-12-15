@@ -3,10 +3,6 @@ import ProximityPrize.SubmissionLower.R6966ProofHelperWeightCap
 import ProximityPrize.SubmissionLower.R6960PrefixReceipt
 import ProximityPrize.SubmissionLower.Z6969Pack0558
 
-
-set_option Elab.async false
-
-
 section ZMerged_R6966ProofHelperKnownPrime
 set_option Elab.async false
 
@@ -15,7 +11,7 @@ open Polynomial Finset
 open K1_14 (Jet L triangle shapeSum)
 open K1_14_1 (PoleData CRTLift evaluated)
 open K1_14_2_2_2_1 (jetDegree seedDegree jetDegree_mul seedDegree_mul)
-open _root_.Lower6960.PrefixRows (Common)
+open Lower6960.PrefixRows (Common)
 open HelperAvoidance (debitAt triSlots)
 noncomputable section
 
@@ -321,16 +317,6 @@ namespace Lower6960.Prefix6969Main
 noncomputable section
 
 variable {sched : Plan}
-local notation "freeShape" => (Plan.freeShape sched)
-local notation "movingShape" => (Plan.movingShape sched)
-local notation "copies" => (Plan.copies sched)
-local notation "reserve" => (Plan.reserve sched)
-local notation "introAccount" => (Plan.introAccount sched)
-local notation "introIndices" => (Plan.introIndices sched)
-local notation "initialCap" => (Plan.initialCap sched)
-local notation "cutShape" => (Plan.cutShape sched)
-local notation "stage" => (Plan.stage sched)
-local notation "cutShape_fit" => (Plan.cutShape_fit sched)
 
 open Finset Polynomial
 open K1 (I K)
@@ -366,25 +352,25 @@ theorem rows_from_prepared {u deleted} {M : Model u deleted} {Γ} (F : Family M 
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ∈Γ, MarkResidues D (M.label γ) (F.scalar γ))
     (P : Fin sched.count → Jet)
-    (inside : ∀ i, P i ∈ evaluated Crt (word M) (freeShape i) (sched.freeCutoff M.overhead.toNat i))
-    (free_width : ∀ i, sched.freeCutoff M.overhead.toNat i + 2*M.overhead.toNat*reserve i <
-      (freeShape i).m*179643)
+    (inside : ∀ i, P i ∈ evaluated Crt (word M) ((Plan.freeShape sched) i) (sched.freeCutoff M.overhead.toNat i))
+    (free_width : ∀ i, sched.freeCutoff M.overhead.toNat i + 2*M.overhead.toNat*(Plan.reserve sched) i <
+      ((Plan.freeShape sched) i).m*179643)
     (head_width : sched.helperCutoff M.overhead.toNat+2*M.overhead.toNat*sched.head.reserve <
       sched.head.bank.shape.m*179643)
-    (out : Prepared P freeShape copies
+    (out : Prepared P (Plan.freeShape sched) (Plan.copies sched)
       (evaluated Crt (word M) sched.head.bank.shape (sched.helperCutoff M.overhead.toNat))
       sched.head.bank.shape) :
     ∃ R : Rows sched F Crt, R.out.exception = out.exception := by
   refine ⟨⟨valid,P,out,?_,?_,?_⟩, rfl⟩
   · intro i γ mem regular
     have modulus : 0 < sched.head.reserve+1 := by omega
-    have fit : reserve i+1 ≤ copies i*(sched.head.reserve+1) := by
+    have fit : (Plan.reserve sched) i+1 ≤ (Plan.copies sched) i*(sched.head.reserve+1) := by
       dsimp only [Plan.copies]
-      have div := Nat.mod_add_div (reserve i + (sched.head.reserve+1)) (sched.head.reserve+1)
-      have bound := Nat.mod_lt (reserve i + (sched.head.reserve+1)) modulus
+      have div := Nat.mod_add_div ((Plan.reserve sched) i + (sched.head.reserve+1)) (sched.head.reserve+1)
+      have bound := Nat.mod_lt ((Plan.reserve sched) i + (sched.head.reserve+1)) modulus
       rw [Nat.mul_comm]
       omega
-    refine out.contacts i _ (RingHom.ker_isPrime _) ?_ (reserve i+1) (sched.head.reserve+1) fit ?_ ?_
+    refine out.contacts i _ (RingHom.ker_isPrime _) ?_ ((Plan.reserve sched) i+1) (sched.head.reserve+1) fit ?_ ?_
     · intro van
       apply regular
       simpa only [K1_14_2.eval_toJet] using RingHom.mem_ker.mp van
@@ -407,26 +393,26 @@ def Rows.family {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
 theorem Rows.main_contact {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} (R : Rows sched F Crt)
     (i : Fin sched.count) (γ : K) (mem : γ∈R.marks) :
-    Native (RingHom.ker (jetMarkHom (M.label γ) (R.family.scalar γ))) (reserve i+1) (R.out.free i) ∧
-    Native (RingHom.ker (jetMarkHom (M.label γ) (R.family.scalar γ))) (reserve i+1) (R.out.helper^copies i) :=
+    Native (RingHom.ker (jetMarkHom (M.label γ) (R.family.scalar γ))) ((Plan.reserve sched) i+1) (R.out.free i) ∧
+    Native (RingHom.ker (jetMarkHom (M.label γ) (R.family.scalar γ))) ((Plan.reserve sched) i+1) (R.out.helper^(Plan.copies sched) i) :=
   R.contact i γ (mem_filter.mp mem).1 (mem_filter.mp mem).2
 
 theorem Rows.intro_tests {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} (R : Rows sched F Crt)
-    (i : Fin sched.count) (j : Fin 2) (a : ℕ) (ha : a≤reserve i) (γ : K) (mem : γ∈R.marks) :
+    (i : Fin sched.count) (j : Fin 2) (a : ℕ) (ha : a≤(Plan.reserve sched) i) (γ : K) (mem : γ∈R.marks) :
     jetAt (seedHasse j a (R.out.free i)) (M.label γ) (R.family.scalar γ)=0 :=
   hasse_at_mark (R.main_contact i γ mem).1 j a ha (ha.trans_lt (R.valid.reserve_small i))
 
 def Rows.Passes {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} (R : Rows sched F Crt)
     (i : Fin sched.count) (J : Ideal Ambient) : Prop :=
-  orderOn J (R.out.free i) (reserve i+1) ∧
-  orderOn J (R.out.helper^copies i) (reserve i+1) ∧ chainCompatible (R.out.free i) (R.out.helper^copies i) J
+  orderOn J (R.out.free i) ((Plan.reserve sched) i+1) ∧
+  orderOn J (R.out.helper^(Plan.copies sched) i) ((Plan.reserve sched) i+1) ∧ chainCompatible (R.out.free i) (R.out.helper^(Plan.copies sched) i) J
 
 theorem Rows.failed_cut {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} (R : Rows sched F Crt)
     (i : Fin sched.count) {J : Ideal Ambient} (active : Active J) (dualJ : dual J) (fail : ¬R.Passes i J) :
-    ∃ C : Jet,(RowCaps C (freeShape i) ∨ RowCaps C (movingShape i)) ∧ toJet C∉J ∧
+    ∃ C : Jet,(RowCaps C ((Plan.freeShape sched) i) ∨ RowCaps C ((Plan.movingShape sched) i)) ∧ toJet C∉J ∧
       ∀ γ∈R.marks,OnMark R.family J γ → jetAt C (M.label γ) (R.family.scalar γ)=0 := by
   rcases PrefixStage.order_or_cut active dualJ (R.valid.reserve_small i) (R.out.free_caps i) (R.out.moving_caps i)
     (pow_ne_zero _ R.out.helper_ne) (R.valid.moving_ode_guard i).jpos with passes | ⟨C,cap,proper,zero⟩
@@ -463,13 +449,13 @@ open scoped Classical BigOperators
 
 private theorem intro_components (good : sched.Valid)
     {P Q : Jet} (hQ : Q ≠ 0) (hnc : NoMovingCommon P Q)
-    (hQc : RowCaps Q (movingShape 0)) (later : Fin sched.count → Jet)
-    (rows : ∀ i, later i ≠ 0 ∧ RowCaps (later i) (freeShape i)) :
+    (hQc : RowCaps Q ((Plan.movingShape sched) 0)) (later : Fin sched.count → Jet)
+    (rows : ∀ i, later i ≠ 0 ∧ RowCaps (later i) ((Plan.freeShape sched) i)) :
     ∀ (is : List (Fin sched.count)),
     ∀ (D : Finset Jet) (cap : Fin 3 → ℕ), IntroFactors P D → (∀ j, factorMass D j ≤ cap j) →
     ∃ S : Finset (Ideal Ambient), SectionGeometry S ∧
-      (∀ k old, mass S k ≤ introAccount k is cap old + weightedDegree old D) ∧
-      ∀ z R, (∀ i ∈ is, ∀ j a, a ≤ reserve i →
+      (∀ k old, mass S k ≤ (Plan.introAccount sched) k is cap old + weightedDegree old D) ∧
+      ∀ z R, (∀ i ∈ is, ∀ j a, a ≤ (Plan.reserve sched) i →
         jetAt (seedHasse j a (later i)) z R = 0) →
         jetAt Q z R = 0 → (∃ f ∈ D, jetAt f z R = 0) → ∃ I ∈ S, OnJet I z R := by
   classical
@@ -477,7 +463,7 @@ private theorem intro_components (good : sched.Valid)
   induction is with
   | nil =>
     intro D cap hD hcap
-    let t := movingShape 0
+    let t := (Plan.movingShape sched) 0
     have gt := good.moving_ode_guard 0
     obtain ⟨S, hG, hS, hC⟩ := collect D
       (fun f k => factorTariff t k f + ordinaryBudget (factorDegree f 2) (factorDegree f 0) k)
@@ -503,8 +489,8 @@ private theorem intro_components (good : sched.Valid)
       exact hC f hf z R ⟨hz, hq⟩
   | cons i is ih =>
     intro D cap hD hcap
-    let s := freeShape i
-    let r := reserve i
+    let s := (Plan.freeShape sched) i
+    let r := (Plan.reserve sched) i
     let T := D.filter fun f => ∀ j a, a ≤ r → f ∣ seedHasse j a (later i)
     have hT : T ⊆ D := Finset.filter_subset _ _
     have gt := good.free_ode_guard i
@@ -541,14 +527,14 @@ private theorem intro_components (good : sched.Valid)
       calc
         _ ≤ mass discard k + mass laterCover k := sum_union_le (fun I => sectionDegree I k) _ _
         _ ≤ (∑ f ∈ D \ T, factorTariff s k f) +
-            (introAccount k is newCap w + weightedDegree w T) :=
+            ((Plan.introAccount sched) k is newCap w + weightedDegree w T) :=
           Nat.add_le_add (hDiscardCap k) (hLaterCap k w)
-        _ = introAccount k is newCap w +
+        _ = (Plan.introAccount sched) k is newCap w +
             ((∑ f ∈ D \ T, factorTariff s k f) + weightedDegree w T) := by ac_rfl
-        _ ≤ introAccount k is newCap w + (weightedDegree old D + introJump cap old s k) :=
+        _ ≤ (Plan.introAccount sched) k is newCap w + (weightedDegree old D + introJump cap old s k) :=
           Nat.add_le_add_left hstep _
         _ = _ := by
-          change _ = (introJump cap old s k + introAccount k is newCap w) + weightedDegree old D
+          change _ = (introJump cap old s k + (Plan.introAccount sched) k is newCap w) + weightedDegree old D
           ac_rfl
     · intro z R hder hq ⟨f, hf, hz⟩
       by_cases h : f ∈ T
@@ -601,14 +587,14 @@ private theorem Rows.fixed_of_not_clean {u deleted} {M : Model u deleted} {Γ} {
 
 private theorem Rows.sections {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} (R : Rows sched F Crt) :
-    ∃ S : Finset (Ideal Ambient),SectionGeometry S ∧ Fits S initialCap ∧
-      ∃ content : Seeds, content≠0 ∧ content.totalDegree≤(freeShape 0).U ∧
+    ∃ S : Finset (Ideal Ambient),SectionGeometry S ∧ Fits S (Plan.initialCap sched) ∧
+      ∃ content : Seeds, content≠0 ∧ content.totalDegree≤((Plan.freeShape sched) 0).U ∧
       ∀ γ∈R.marks,γ∈R.fixedMarks ∨ graphEval (M.label γ) content=0 ∨ ∃ J∈S,OnMark R.family J γ := by
   obtain ⟨a⟩ := strip (R.out.free_ne 0) (R.out.free_caps 0) (R.fixedFree 0)
   obtain ⟨A,hA,hcap,hroot⟩ := initial_factors a
   obtain ⟨S,geom,fit,cover⟩ := intro_components R.valid (pow_ne_zero _ R.out.helper_ne)
     (R.out.no_moving 0) (R.out.moving_caps 0) R.out.free
-    (fun i=>⟨R.out.free_ne i,R.out.free_caps i⟩) introIndices A _ hA hcap
+    (fun i=>⟨R.out.free_ne i,R.out.free_caps i⟩) (Plan.introIndices sched) A _ hA hcap
   refine ⟨S,geom,?_,a.content,a.content_ne,a.content_le,?_⟩
   · intro k
     simpa only [Plan.initialCap,weightedDegree,zero_mul,Finset.sum_const_zero,Nat.add_zero] using fit k (fun _=>0)
@@ -623,16 +609,16 @@ private theorem Rows.sections {u deleted} {M : Model u deleted} {Γ} {F : Family
 structure Initial {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} (R : Rows sched F Crt) where
   seed : SeedCover
-  seed_cap : seed.curve.totalDegree ≤ initialCap 2
-  seed_points : seed.points.card ≤ initialCap 3
+  seed_cap : seed.curve.totalDegree ≤ (Plan.initialCap sched) 2
+  seed_points : seed.points.card ≤ (Plan.initialCap sched) 3
   ordinates : Finset FX
-  ordinate_cap : ordinates.card ≤ initialCap 0
+  ordinate_cap : ordinates.card ≤ (Plan.initialCap sched) 0
   content : Seeds
   content_ne : content≠0
-  content_cap : content.totalDegree≤(freeShape 0).U
+  content_cap : content.totalDegree≤((Plan.freeShape sched) 0).U
   rankExit : Finset (Ideal Ambient)
   parents : Finset (Ideal Ambient)
-  fits : Fits (rankExit∪parents) initialCap
+  fits : Fits (rankExit∪parents) (Plan.initialCap sched)
   disjoint : Disjoint rankExit parents
   rank_geom : ∀ J∈rankExit,Active J ∧ ¬dual J
   parent_geom : ∀ J∈parents,Active J ∧ dual J ∧ J.height=2 ∧ R.Clean J
@@ -844,11 +830,11 @@ theorem Initial.next_sub {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ
 theorem Initial.stage_mass {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} {R : Rows sched F Crt} (ini : Initial R)
     (i : Fin sched.count) (hi : 0 < i.val) {n : ℕ} (step : i.val≤n) (k : Fin 4) :
-    massQ (ini.kept n) k≤pairedCap (freeShape i) (movingShape i) (reserve i) true k := by
+    massQ (ini.kept n) k≤pairedCap ((Plan.freeShape sched) i) ((Plan.movingShape sched) i) ((Plan.reserve sched) i) true k := by
   have s := R.valid.free_ode_guard i
   have t := R.valid.moving_ode_guard i
-  apply P1_7_4_2.proof (freeShape i) (movingShape i) (reserve i) true (R.out.free i)
-    (R.out.helper^copies i) (R.valid.reserve_pos i hi) (R.valid.reserve_small i) s.small t.small
+  apply P1_7_4_2.proof ((Plan.freeShape sched) i) ((Plan.movingShape sched) i) ((Plan.reserve sched) i) true (R.out.free i)
+    (R.out.helper^(Plan.copies sched) i) (R.valid.reserve_pos i hi) (R.valid.reserve_small i) s.small t.small
     (R.valid.free_seed_small i) (R.valid.moving_seed_small i) s.jb t.jb (R.out.free_ne i)
     (pow_ne_zero _ R.out.helper_ne) (R.out.free_caps i) (R.out.moving_caps i)
     (R.out.no_moving i) (R.fixedFree i) (R.fixedMoving i)
@@ -860,14 +846,14 @@ theorem Initial.stage_mass {u deleted} {M : Model u deleted} {Γ} {F : Family M 
     have clean := geom.2.2.2 i
     exact ⟨geom.1,pass.2.2,clean.1,clean.2,pass.1,pass.2.1⟩
 
-/-- Every failing parent has a marked cutter with the exact stage envelope.
+/-- Every failing parent has a marked cutter with the exact (Plan.stage sched) envelope.
 The terminal failure uses a row of the common full bank. -/
 theorem Initial.marked_cutter {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} {R : Rows sched F Crt} (ini : Initial R)
     (noPole : ∀ j i,(D.block j).eval (nodeL i)≠0)
     (residues : ∀ γ∈Γ,MarkResidues D (M.label γ) (F.scalar γ))
     {i : ℕ} {J : Ideal Ambient} (hi : i<sched.count) (mem : J∈ini.lost i) :
-    ∃ C : Jet,RowCaps C (cutShape i) ∧ toJet C∉J ∧
+    ∃ C : Jet,RowCaps C ((Plan.cutShape sched) i) ∧ toJet C∉J ∧
       ∀ γ∈R.marks,OnMark R.family J γ → jetAt C (M.label γ) (R.family.scalar γ)=0 := by
   obtain ⟨prev,lost⟩ := mem_sdiff.mp mem
   rw [Initial.live,ite_eq_left hi] at prev
@@ -887,7 +873,7 @@ theorem Initial.marked_cutter {u deleted} {M : Model u deleted} {Γ} {F : Family
     obtain ⟨C,cap,proper,zero⟩ := R.failed_cut j geom.1 geom.2.1 hf
     refine ⟨C,?_,proper,zero⟩
     rw [Plan.cutShape,dite_eq_left hn]
-    exact envelope_caps (s:=stage j) (R.valid.free_ode_guard j).jb (R.valid.moving_ode_guard j).jb cap
+    exact envelope_caps (s:=(Plan.stage sched) j) (R.valid.free_ode_guard j).jb (R.valid.moving_ode_guard j).jb cap
   · have eq : i=sched.last := by
       change i < sched.last+1 at hi
       change ¬ i+1 < sched.last+1 at hn
@@ -900,7 +886,7 @@ theorem Initial.marked_cutter {u deleted} {M : Model u deleted} {Γ} {F : Family
         rw [ite_eq_right (Nat.lt_irrefl _)]
         exact mem_filter.mpr ⟨prev,p⟩
     obtain ⟨s,C,sm,inside,cap,proper⟩ := terminal_failure Crt (word M) hf
-    have sized : RowCaps C (cutShape sched.last) := by
+    have sized : RowCaps C ((Plan.cutShape sched) sched.last) := by
       simpa only [Plan.cutShape, dif_neg (Nat.lt_irrefl _)] using cap
     refine ⟨C,sized,proper,?_⟩
     intro γ hγ _
@@ -914,10 +900,10 @@ theorem Initial.cutCover {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ
     (noPole : ∀ j i,(D.block j).eval (nodeL i)≠0)
     (residues : ∀ γ∈Γ,MarkResidues D (M.label γ) (F.scalar γ))
     {i : ℕ} (hi : i<sched.count) :
-    ∃ C : CutCover,(∀ fee,C.cost fee≤dot (weight (cutShape i) fee) (mass (ini.lost i))) ∧
+    ∃ C : CutCover,(∀ fee,C.cost fee≤dot (weight ((Plan.cutShape sched) i) fee) (mass (ini.lost i))) ∧
       ∀ γ∈R.marks,(∃ J∈ini.lost i,OnMark R.family J γ) → γ∈C.direct ∨ ∃ Q∈C.curves,OnMark R.family Q γ := by
   have oneCut (J : Ideal Ambient) (mem : J∈ini.lost i) :
-      ∃ C : CutCover,(∀ fee,C.cost fee≤dot (weight (cutShape i) fee) (sectionDegree J)) ∧
+      ∃ C : CutCover,(∀ fee,C.cost fee≤dot (weight ((Plan.cutShape sched) i) fee) (sectionDegree J)) ∧
         ∀ γ∈R.marks,OnMark R.family J γ → γ∈C.direct ∨ ∃ Q∈C.curves,OnMark R.family Q γ := by
     obtain ⟨P,cap,proper,zero⟩ := ini.marked_cutter noPole residues hi mem
     have prev := (mem_sdiff.mp mem).1
@@ -926,14 +912,14 @@ theorem Initial.cutCover {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ
     let G : Family M sub :=
       ⟨R.family.scalar,fun γ hγ=>R.family.mark γ (mem_filter.mp hγ).1,
         R.family.distinct.mono (filter_subset _ _)⟩
-    obtain ⟨C,cost,cover⟩ := proper_cut G (cutShape i) (cutShape_fit i)
+    obtain ⟨C,cost,cover⟩ := proper_cut G ((Plan.cutShape sched) i) ((Plan.cutShape_fit sched) i)
       (ini.kept_geom prev).1 cap proper
       (fun γ hγ=>zero γ (mem_filter.mp hγ).1 (mem_filter.mp hγ).2)
     exact ⟨C,cost,fun γ hγ on=>cover γ (mem_filter.mpr ⟨hγ,on⟩) on⟩
   let C (J : Ideal Ambient) : CutCover :=
     if mem : J∈ini.lost i then Classical.choose (oneCut J mem) else emptyCut
   have spec (J : Ideal Ambient) (mem : J∈ini.lost i) :
-      (∀ fee,(C J).cost fee≤dot (weight (cutShape i) fee) (sectionDegree J)) ∧
+      (∀ fee,(C J).cost fee≤dot (weight ((Plan.cutShape sched) i) fee) (sectionDegree J)) ∧
         ∀ γ∈R.marks,OnMark R.family J γ → γ∈(C J).direct ∨ ∃ Q∈(C J).curves,OnMark R.family Q γ := by
     simpa only [C,dite_eq_left mem] using Classical.choose_spec (oneCut J mem)
   refine ⟨joinCuts (ini.lost i) C,?_,?_⟩

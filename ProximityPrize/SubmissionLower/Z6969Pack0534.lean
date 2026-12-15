@@ -5,10 +5,6 @@ import Mathlib.LinearAlgebra.Lagrange
 import ProximityPrize.SubmissionLower.Z6969Pack0520
 import ArkLib.ToMathlib.RingTheory.MvPolynomial.AffineHilbertBidegree
 import ProximityPrize.SubmissionLower.R6966ProofNearBook
-
-set_option Elab.async false
-
-
 set_option Elab.async false
 
 -- merged module Z6969Pack0528
@@ -23,7 +19,7 @@ namespace Research6969.OdeEmbedding
 noncomputable section
 open K1 (K I p node)
 open K1_14 (FX atX)
-open Research6966 _root_.Research6966.NonlinearMarkRows _root_.Research6966.NonlinearMarkDegrees
+open Research6966 Research6966.NonlinearMarkRows Research6966.NonlinearMarkDegrees
 open MvPolynomial Finset Polynomial
 open scoped Polynomial Differential BigOperators
 attribute [local instance] GenericPhysicalCentre.physical GenericPhysicalCentre.seeds
@@ -151,7 +147,7 @@ namespace Research6969.MarkedAdaptive
 noncomputable section
 open K1 (K I node p)
 open K1_14 (FX atX)
-open Research6966 _root_.Research6966.NonlinearMarkRows _root_.Research6966.NonlinearMarkDegrees
+open Research6966 Research6966.NonlinearMarkRows Research6966.NonlinearMarkDegrees
 open MvPolynomial Finset
 open scoped BigOperators Classical Differential
 attribute [local instance] GenericPhysicalCentre.physical GenericPhysicalCentre.seeds
@@ -274,7 +270,7 @@ namespace Research6969.NonlinearSurface
 noncomputable section
 open K1 (K I p node)
 open K1_14 (FX atX)
-open Research6966 _root_.Research6966.NonlinearMarkRows _root_.Research6966.NonlinearMarkDegrees
+open Research6966 Research6966.NonlinearMarkRows Research6966.NonlinearMarkDegrees
 open Research6969.MarkedAdaptive
 open MvPolynomial Finset
 open scoped BigOperators Classical Differential
@@ -370,10 +366,10 @@ open K1 (K I node p)
 open K1_14 (FX L Jet Equation atX liftPoly seedEmbedding graphEval jetAt)
 open K1_14_3 (Surface ProjectedProduct SeedField)
 open Research6966
-open _root_.Research6966.PadeNativeQuotient (Native)
-open _root_.Research6966.NativeGraphExceptional (den rhs)
-open _root_.Research6966.NonlinearMarkRows (evaluate)
-open _root_.Research6966.NonlinearMarkDegrees (cap)
+open Research6966.PadeNativeQuotient (Native)
+open Research6966.NativeGraphExceptional (den rhs)
+open Research6966.NonlinearMarkRows (evaluate)
+open Research6966.NonlinearMarkDegrees (cap)
 open Research6969.MarkedAdaptive (Coordinates price)
 open Finset Polynomial
 open scoped Classical BigOperators Differential
@@ -563,9 +559,9 @@ open K1 (K I p)
 open K1_14 (FX Seeds Jet Equation graphEval jetAt atX)
 open K1_14_3 (Surface ProjectedProduct SeedField)
 open Research6966
-open _root_.Research6966.PadeNativeQuotient (Native)
-open _root_.Research6966.NativeGraphExceptional (den rhs)
-open _root_.Research6966.NonlinearMarkRows (evaluate)
+open Research6966.PadeNativeQuotient (Native)
+open Research6966.NativeGraphExceptional (den rhs)
+open Research6966.NonlinearMarkRows (evaluate)
 open NativeSurfaceCount (label regular_equation round_price)
 open Finset Polynomial
 open scoped Classical Differential
@@ -714,7 +710,7 @@ structure Book where
   ordinateCredit : ℕ
   seedCredit : ℕ
 
-def coefficient (e:ℕ):ℕ:=(Research6969.Near6969FactorPrice.rate (max 3 e)+2*e-1)*p
+def coefficient (e:ℕ):ℕ:=(Near6969FactorPrice.rate (max 3 e)+2*e-1)*p
 def markedDebit (b:Book) (e:ℕ) : ℕ :=
   if e=0 then 0 else (coefficient e-b.seedCredit)*b.seedMass+(max 3 e-1)*e
 def graphDebit (b:Book) (e x y:ℕ) : ℕ :=
@@ -920,7 +916,7 @@ theorem bill18 : ∀ i j:Fin 22,i.val+j.val≤21 → Pass primary18 rescue18 702
 theorem ordinate_price : ordWeight 133658 1=390088 := by
   unfold ordWeight MarkedAdaptive.price
   rw [show Fintype.card K1.I=262144 from Fintype.card_fin (2^18)]
-  norm_num
+  decide +kernel
 end Research6969.SmallCertificates
 end Z6969Source0554
 

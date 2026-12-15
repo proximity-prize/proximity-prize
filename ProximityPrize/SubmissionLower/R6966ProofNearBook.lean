@@ -11,10 +11,6 @@ import ProximityPrize.SubmissionLower.R6960RetainedCompressionPureNodes
 import ProximityPrize.SubmissionLower.R6960ExceptionalStage
 import ProximityPrize.SubmissionLower.HighCore82258PrefixProcess
 
-
-set_option Elab.async false
-
-
 section ZMerged_R6966ProofNativeMarkedTariff
 set_option Elab.async false
 
@@ -24,8 +20,8 @@ open K1 (K p)
 open K1_14 (FX L Seeds Equation liftPoly atX graphEval seedEmbedding)
 open K1_14_2 (SeedField)
 open KoalaRect (axisDegree axisDegree_le_iff)
-open _root_.Lower6960.TerminalMarked (determinant det_axis)
-open _root_.Lower6960.RetainedCompression (project incl specialize MarkedFiber integral_project_with_width)
+open Lower6960.TerminalMarked (determinant det_axis)
+open Lower6960.RetainedCompression (project incl specialize MarkedFiber integral_project_with_width)
 open CurvatureSquares (Ordinate zView)
 noncomputable section
 set_option maxHeartbeats 1100000
@@ -178,7 +174,7 @@ theorem count {u deleted} {M:P1.ModelAt 33929 u deleted} {Γ T:Finset K}
     · intro γ hγ
       let m:=F.mark γ (domain hγ)
       exact ⟨m.bad.support,m.bad.agreement,m.scalar_hits⟩
-  have pay:=Research6969.Near6969FactorPrice.price words (fun γ=>algebraMap K K1_14.L (M.label γ))
+  have pay:=Near6969FactorPrice.price words (fun γ=>algebraMap K K1_14.L (M.label γ))
     ((algebraMap K K1_14.L).injective.comp inject) P pn n _ large (legal.trans (by decide)) (pe.le.trans deg) wide marks
   rw [pe] at pay
   apply split.trans
@@ -218,7 +214,7 @@ theorem count64 {u deleted} {M:P1.ModelAt 33929 u deleted} {Γ T:Finset K}
     (total:∀ i,(f.coeff i).totalDegree≤v) (xc:axisDegree f 0≤x) (yc:axisDegree f 1≤y)
     (small:(2*f.natDegree-1)*axisDegree f 0<K1.p)
     (roots:∀γ∈T,(f.map (graphEval (M.label γ))).eval (atX (F.scalar γ))=0) :
-    T.card≤(Research6969.Near6969FactorPrice.rate n+2*f.natDegree-1)*width v x y+(n-1)*f.natDegree := by
+    T.card≤(Near6969FactorPrice.rate n+2*f.natDegree-1)*width v x y+(n-1)*f.natDegree := by
   classical
   have inject:Function.Injective M.label:=fun _ _ h=>sub_left_inj.mp h
   obtain ⟨S,P,inside,pn,pe,wide,marks,split⟩:=Research6966.NativeMarkedTariff.split M.label F.scalar
@@ -234,15 +230,15 @@ theorem count64 {u deleted} {M:P1.ModelAt 33929 u deleted} {Γ T:Finset K}
     · intro γ hγ
       let m:=F.mark γ (domain hγ)
       exact ⟨m.bad.support,m.bad.agreement,m.scalar_hits⟩
-  have pay:=Research6969.Near6969FactorPrice.price words (fun γ=>algebraMap K K1_14.L (M.label γ))
+  have pay:=Near6969FactorPrice.price words (fun γ=>algebraMap K K1_14.L (M.label γ))
     ((algebraMap K K1_14.L).injective.comp inject) P pn n _ large legal (pe.le.trans deg) wide marks
   rw [pe] at pay
   apply split.trans
   calc _ ≤ (2*f.natDegree-1)*width v x y+
-        (Research6969.Near6969FactorPrice.rate n*width v x y+(n-1)*f.natDegree) := Nat.add_le_add_left pay _
+        (Near6969FactorPrice.rate n*width v x y+(n-1)*f.natDegree) := Nat.add_le_add_left pay _
     _ = _ := by
-      rw [show Research6969.Near6969FactorPrice.rate n+2*f.natDegree-1=
-        Research6969.Near6969FactorPrice.rate n+(2*f.natDegree-1) by omega,Nat.add_mul]
+      rw [show Near6969FactorPrice.rate n+2*f.natDegree-1=
+        Near6969FactorPrice.rate n+(2*f.natDegree-1) by omega,Nat.add_mul]
       omega
 
 end
@@ -262,7 +258,7 @@ open scoped Classical
 
 def price (e v:ℕ):ℕ:=
   if e=0 then 0 else
-    (Research6969.Near6969FactorPrice.rate (max 3 e)+2*e-1)*(p*v)+(max 3 e-1)*e
+    (Near6969FactorPrice.rate (max 3 e)+2*e-1)*(p*v)+(max 3 e-1)*e
 
 theorem owned_count {u del} {M:P1.ModelAt 33929 u del} {Γ S:Finset K}
     (F:P1.FamilyAt 179643 M Γ) (sub:S⊆Γ) (hi:M.overhead.toNat≤2753) (f:Equation)
@@ -461,7 +457,7 @@ def otherSources (G:Jet) (J:Finset (Ideal Ambient)) := J.filter (fun j=>toJet G�
 
 theorem split_mass (G:Jet) (J:Finset (Ideal Ambient)) (k:Fin 4) :
     mass (ownerSources G J) k+mass (otherSources G J) k=mass J k :=
-  sum_filter_add_sum_filter_not ..
+  sum_filter_add_sum_filter_not .. 
 
 
 

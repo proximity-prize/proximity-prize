@@ -1,0 +1,190 @@
+import ProximityPrize.SubmissionLower.Link14Rank
+
+/-! Pay the proper first cut. Use the actual prefix on all three pieces.
+The two invariant cases use the geometric rank comparison and the
+noninvariant cases retain the lengths of the differential systems. -/
+set_option autoImplicit false
+set_option maxHeartbeats 2700000
+set_option maxRecDepth 16000
+set_option backward.isDefEq.respectTransparency false
+
+namespace Koala6979.Link14
+noncomputable section
+open Finset
+open scoped Classical
+open P1 (K I)
+open K1_13 (Row TrueWeightLE)
+open K1_13_6 (GenericField)
+open K1_13_6_3 (dimension)
+open Part23 (delta)
+open Proof04 (chartSlices deg idx rowMap)
+open Crit02 (lambda)
+open Part19 (Messages6979)
+open Koala6978.Jet4.AlgGeo (cycleWeight)
+open Solve14 (Scalar Labels Three graph first face point openCoord common Geometry Through
+  Prefix Stable chart_shift first_upper one_chart point_prime graph_double fit_self
+  middle avoid_faces pairCut raw_le middle_upper middle_cover restricted graph_equations
+  restricted_lt residual_after pay_residual)
+
+variable {w:I → K} {s:Scalar} {Δ:Labels} {u:Three} {F:Row 4}
+  {hb:2 ≤ deg (rowMap F)} {hj:3 ≤ idx (rowMap F)}
+
+theorem graph_dim (geo:Geometry F u hb hj):dimension (graph F) = 3:=by
+  have h:= (dimensions geo.base.prime 2 (by simpa using geo.base.height)).1
+  omega
+
+theorem face_dim (geo:Geometry F u hb hj) {x:Five} (hx:x ∉ graph F)
+    {P:Ideal Five} (hp: (face F x).IsMinimalPrime P):dimension P = 2:=by
+  letI:=geo.base.prime
+  have h:dimension P + 1 = dimension (graph F):=
+    MvPolynomial.principalCut_natDegree_affineHilbertPolynomial_add_one hx hp
+  rw [graph_dim geo] at h
+  omega
+
+section
+variable (hm:Messages6979 w Δ s) (geo:Geometry F u hb hj)
+  (inc: ∀ a ∈ Δ,Through s F u a)
+  (A:Prefix F (chartSlices GenericField hb hj) s Δ)
+  (hv:A.D = Solve14.vector F) (hr:A.row = Solve14.testRow F)
+  (light:TrueWeightLE F 26599192)
+
+include hm geo inc hv hr light in
+theorem charge_faces (hx:A.row 0 ∉ graph F) :
+    ((first s Δ F (A.row 0) (A.system 3800)).card:ℝ) ≤
+      lambda^2/3801 * (133500 * Proof04.Z (deg (rowMap F)) (idx (rowMap F))):=by
+  let L:=first s Δ F (A.row 0) (A.system 3800)
+  have hL:L ⊆ Δ:=filter_subset _ _
+  have hb' :=first_upper geo hx (chart_shift (hb:=hb) (hj:=hj) (A.fits 0))
+  let V:=chartSlices GenericField hb hj
+  refine Crit02.cycle_pay hb' (point s) (openCoord F) (common (A.system 3800))
+    (fun _ ha => (mem_filter.mp ha).2) (fun a ha => (inc a (hL ha)).2.1)
+    (by positivity) ?_
+  intro P hp ho hc N sub ne onP
+  have hs:=sub.trans hL
+  have ul:=hb'.of_le hp.le
+  rw [← mul_assoc]
+  by_cases st:Stable A.D P
+  · have ht:MinimalTail F P:=by
+      intro Q hQ subQ hg tests
+      exact hp.2 ⟨hQ,sup_le hg ((Ideal.span_singleton_le_iff_mem _).mpr
+        (by rw [hr]; exact tests 0))⟩ subQ
+    have pay:=stable_count (hm.mono hs) ul hp.isPrime (le_sup_left.trans hp.le) ho
+      (hv ▸ st) (by rw [← hr]; exact hc _ (A.entry (Nat.zero_le _))) light ht
+      (face_dim geo hx hp) (Or.inr rfl) onP (fun a ha => (inc a (hs ha)).2.1)
+    refine pay.trans (mul_le_mul_of_nonneg_right ?_ ul.delta_nonneg)
+    have hw: (1:ℝ) ≤ cycleWeight (face F (A.row 0)) P:=by
+      exact_mod_cast Crit02.weight_pos V hp
+    norm_num [lambda,rate]
+    linarith only [hw]
+  have eq:=graph_double (hm.mono hs) geo.base hb hj (fit_self hb hj)
+    (fun a ha => ⟨(inc a (hs ha)).onRow,(inc a (hs ha)).2.1⟩) hx hp onP
+  have pay:=Crit02.pay_double (hm.mono hs) (one_chart hb hj) ((Crit02.inj5 hm).mono hs)
+    (fun a _ => point_prime s a) hp.isPrime ul onP eq
+  refine pay.trans (mul_le_mul_of_nonneg_right ?_ ul.delta_nonneg)
+  have hw: (3801:ℝ) ≤ cycleWeight (face F (A.row 0)) P:=by
+    exact_mod_cast A.face_length hp hc st
+  unfold lambda
+  linarith only [hw]
+
+include hm geo inc hv hr light in
+theorem charge_curves (hx:A.row 0 ∉ graph F) :
+    let T:=Δ \ first s Δ F (A.row 0) (A.system 3800)
+    ((middle s T F (A.system 8400)).card:ℝ) ≤
+      lambda/4601 * (137300 * (133500 * Proof04.Z (deg (rowMap F)) (idx (rowMap F)))):=by
+  intro T
+  let V:=chartSlices GenericField hb hj
+  let x:=A.row 0
+  let N:=middle s T F (A.system 8400)
+  have hT:T ⊆ Δ:=sdiff_subset
+  have hN:N ⊆ T:=filter_subset _ _
+  have hd (a:K) (ha:a ∈ T):= (inc a (hT ha)).2.1
+  obtain ⟨z,hz,hcut⟩:=avoid_faces s Δ F x (A.system 3800)
+  have on (a:K) (ha:a ∈ T):pairCut F x z ≤ point s a:=
+    sup_le ((raw_le F x).trans (sup_le (inc a (hT ha)).1
+      ((Ideal.span_singleton_le_iff_mem _).mpr (A.hit 0 a (hT ha)))))
+      ((Ideal.span_singleton_le_iff_mem _).mpr (A.hits_system (hT ha) 3800 z hz))
+  have hu:=middle_upper geo hx (chart_shift (hb:=hb) (hj:=hj) (A.fits 0))
+    hcut ((A.tests 3800).cost z hz) hd on
+  have cover (a:K) (ha:a ∈ N):=
+    middle_cover geo hx hcut (A.entry (by decide:0 ≤ 8400))
+      (A.nested (by decide:3800 ≤ 8400) hz) hd ha
+  refine Crit02.cycle_pay hu (point s) (openCoord F) (common (A.system 8400))
+    cover (fun a ha => hd a (hN ha)) (show 0 ≤ lambda/4601 by
+      exact div_nonneg Crit02.lambda_pos.le (by norm_num)) ?_
+  intro P hp ho hc L sub ne onP
+  have hs:L ⊆ Δ:=sub.trans (hN.trans hT)
+  have ul:=hu.of_le hp.le
+  rw [← mul_assoc]
+  by_cases st:Stable A.D P
+  · obtain ⟨a,ha⟩:=ne
+    have haT:=hN (sub ha)
+    have below:pairCut F x z ≤ P:= (Solve14.le_atMarks _ _ _).trans hp.le
+    have faceP:face F x ≤ P:=Solve14.face_le hp.isPrime ho (le_sup_left.trans below)
+    have height:=Solve14.pair_grow geo.base hx hcut haT (hd a haT) hp.isPrime below (onP a ha)
+    have height' :4 ≤ P.height.toNat:=by
+      rw [← ENat.natCast_toNat (ht_finite hp.isPrime)] at height
+      exact_mod_cast height
+    have count:= (dimensions hp.isPrime _ (ENat.natCast_toNat (ht_finite hp.isPrime)).symm).1
+    have drop:=dim_lt hp.isPrime (point_prime s a) (restricted_lt hp haT (onP a ha))
+    have dim:dimension P = 1:=by omega
+    have ht:MinimalTail F P:=by
+      intro Q hQ subQ hg tests
+      have all:common (A.system 3800) Q:=by
+        change A.system 3800 ≤ Q.restrictScalars GenericField
+        apply Submodule.span_le.mpr
+        rintro y ⟨i,_,rfl⟩
+        rw [hr]
+        exact tests i
+      have le:face F x ≤ Q:=sup_le hg ((Ideal.span_singleton_le_iff_mem _).mpr
+        (all _ (A.entry (Nat.zero_le _))))
+      have cut:pairCut F x z ≤ Q:=sup_le ((raw_le _ _).trans le)
+        ((Ideal.span_singleton_le_iff_mem _).mpr (all z hz))
+      exact hp.2 ⟨hQ,Solve14.below_mark haT hQ cut (subQ.trans (onP a ha))⟩ subQ
+    have pay:=stable_count (hm.mono hs) ul hp.isPrime (le_sup_left.trans faceP) ho
+      (hv ▸ st) (by rw [← hr]; exact hc _ (A.entry (Nat.zero_le _))) light ht
+      dim (Or.inl rfl) onP (fun a ha => (inc a (hs ha)).2.1)
+    refine pay.trans (mul_le_mul_of_nonneg_right ?_ ul.delta_nonneg)
+    have hw: (1:ℝ) ≤ cycleWeight (restricted s T F x z) P:=by
+      exact_mod_cast Crit02.weight_pos V hp
+    norm_num [lambda,rate]
+    linarith only [hw]
+  have hh:4601 ≤ cycleWeight (restricted s T F x z) P:=by
+    obtain ⟨a,ha⟩:=ne
+    exact A.curve_length (hN (sub ha)) (onP a ha) hz hp ho hc st
+  have eq:=graph_equations (hm.mono hs) hb hj (fit_self hb hj) hp.isPrime
+    (fun a ha => ⟨(inc a (hs ha)).onRow,(inc a (hs ha)).2.1⟩)
+    (fun a ha => restricted_lt hp (hN (sub ha)) (onP a ha))
+  have tests:=Crit02.equations_tests (one_chart hb hj) hp.isPrime ul
+    (fun a _ => point_prime s a) onP (r:=fun _ => 1) (fun _ _ => le_rfl) eq
+  have pay: (L.card:ℝ) ≤ lambda*delta V P 1:=by
+    simpa only [sum_const,smul_eq_mul,mul_one,Nat.cast_one,one_mul] using
+      Crit02.pay_curve (hm.mono hs) (one_chart hb hj) hp.isPrime ul
+        ((Crit02.inj5 hm).mono hs) (fun a _ => point_prime s a) onP (by decide:0 < 1) tests
+  refine pay.trans (mul_le_mul_of_nonneg_right ?_ ul.delta_nonneg)
+  have hw: (4601:ℝ) ≤ cycleWeight (restricted s T F x z) P:=by exact_mod_cast hh
+  unfold lambda
+  linarith only [hw]
+
+include hm geo inc hv hr light in
+theorem proper_graph (hx:A.row 0 ∉ graph F) :
+    (Δ.card:ℝ) ≤ Crit01.earlyRegularCost (deg (rowMap F)) (idx (rowMap F)):=by
+  simp only [Crit01.earlyRegularCost,lam_eq]
+  apply le_max_of_le_right
+  let L:=first s Δ F (A.row 0) (A.system 3800)
+  let T:=Δ \ L
+  let N:=middle s T F (A.system 8400)
+  have hL:L ⊆ Δ:=filter_subset _ _
+  have hT:T ⊆ Δ:=sdiff_subset
+  have hN:N ⊆ T:=filter_subset _ _
+  have hR:T \ N ⊆ Δ:=sdiff_subset.trans hT
+  have h₁:=charge_faces hm geo inc A hv hr light hx
+  have h₂:=charge_curves hm geo inc A hv hr light hx
+  have h₃:=pay_residual (hm.mono hR) geo (fun a ha => inc a (hR ha))
+    (residual_after geo hx (A.entry (by decide:0 ≤ 3800)) (A.system 8400) s Δ)
+    ((A.tests 3800).mono hR) ((A.tests 8400).mono hR)
+  rw [Crit02.splitCard hL,Crit02.splitCard hN]
+  exact (add_le_add h₁ (add_le_add h₂ h₃)).trans_eq (by ring)
+
+end
+end
+end Koala6979.Link14
