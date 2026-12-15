@@ -43,23 +43,25 @@ private theorem square_local {a b Q M k u V : G} (x : L) (e m i c : ℤ)
     (bd : rationalDerivative (b*V)=0 ∨ 2*(e-i)≤ord x (rationalDerivative (b*V))) :
     6*c≤ord x k+ord x u+ord x Q+4*i ∧
       5*c+ord x a%2≤ord x k+ord x u+ord x Q+5*i ∧
-      6*c≤ord x u+3*ord x Q+2*i := by
+      6*c≤ord x u+3*ord x Q+2*i ∧
+      5*c+ord x a%2≤ord x u+3*ord x Q+3*i := by
   have h : 6*c≤ord x k+ord x u+ord x Q+4*i := by
     clear * - mC kC uC m0 cs; omega
-  refine ⟨h,?_,?_⟩
-  case refine_2 => clear * - mC uC m0 cs; omega
-  by_contra bad
-  have tight : i=0 ∧ c=0 ∧ ord x a%2=1 ∧ m=2*ord x Q ∧ 0<m := by
-    clear * - mC kC uC m0 cs site h ab me a0 bH bad; omega
-  obtain ⟨ii,_,ao,mm,mp⟩ := tight
-  obtain ⟨vn,vo⟩ := deep mp
-  have bv : ord x (b*V)=2*e-ord x a := by
-    rw [ord_mul x bn vn]
-    linarith only [ii,mm,vo,ab,me]
-  obtain ⟨nd,od⟩ := rational_derivative_odd_order x (mul_ne_zero bn vn)
-    (by clear * - ao bv; omega)
-  have cb := bd.resolve_left nd
-  clear * - cb od ii a0 bv; omega
+  have h₃ : 6*c≤ord x u+3*ord x Q+2*i := by
+    clear * - mC uC m0 cs; omega
+  have impossible (ii : i=0) (ao : ord x a%2=1) (mm : m=2*ord x Q) (mp : 0<m) : False := by
+    obtain ⟨vn,vo⟩ := deep mp
+    have bv : ord x (b*V)=2*e-ord x a := by
+      rw [ord_mul x bn vn]
+      linarith only [ii,mm,vo,ab,me]
+    obtain ⟨nd,od⟩ := rational_derivative_odd_order x (mul_ne_zero bn vn)
+      (by clear * - ao bv; omega)
+    have cb := bd.resolve_left nd
+    clear * - cb od ii a0 bv; omega
+  have outside : ¬ (i=0 ∧ ord x a%2=1 ∧ m=2*ord x Q ∧ 0<m) := fun h => impossible h.1 h.2.1 h.2.2.1 h.2.2.2
+  refine ⟨h,?_,h₃,?_⟩
+  · clear * - mC kC uC m0 cs site h ab me a0 bH outside; omega
+  · clear * - mC uC m0 cs site h₃ ab me a0 bH outside; omega
 
 theorem square_places {D : KerD45Data} {s : KerD45Syzygy D} {p q r : K[X]}
     (d : NativeNonzeroSquareData s p q r) (p0 : s.P0≠0) (bn : D.gj 1≠0) (qn : q≠0)
@@ -76,7 +78,8 @@ theorem square_places {D : KerD45Data} {s : KerD45Syzygy D} {p q r : K[X]}
     let c := alphaThreeCredit D x
     6*c≤ord x k+ord x u+ord x Q+4*i ∧
       5*c+ord x a%2≤ord x k+ord x u+ord x Q+5*i ∧
-      6*c≤ord x u+3*ord x Q+2*i := by
+      6*c≤ord x u+3*ord x Q+2*i ∧
+      5*c+ord x a%2≤ord x u+3*ord x Q+3*i := by
   let a := ext (planeMap (D.gj 2))
   let b := ext (planeMap (D.gj 1))
   let M := ext (planeMap Ndom)
@@ -123,7 +126,8 @@ theorem square_places {D : KerD45Data} {s : KerD45Syzygy D} {p q r : K[X]}
   have off (e : ℤ) (me : ord x M=e) (low : i₀=e) (site : e=0 ∨ e=1) (credit : c₀=0) :
       6*c₀≤ord x k+ord x u+ord x Q₀+4*i₀ ∧
       5*c₀+ord x a%2≤ord x k+ord x u+ord x Q₀+5*i₀ ∧
-      6*c₀≤ord x u+3*ord x Q₀+2*i₀ := by
+      6*c₀≤ord x u+3*ord x Q₀+2*i₀ ∧
+      5*c₀+ord x a%2≤ord x u+3*ord x Q₀+3*i₀ := by
     have Pv : 0 ≤ ord x (P₀ ^ 2 * v) := polynomial_product_regular s 2 0 p p2 x
     have Qv : 0 ≤ ord x (Q₀ ^ 2 * v) := polynomial_product_regular s 2 1 q q2 x
     have Bv : 0 ≤ ord x (B₀ ^ 2 * v) := polynomial_product_regular s 1 0 r r2 x
@@ -204,3 +208,4 @@ theorem square_places {D : KerD45Data} {s : KerD45Syzygy D} {p q r : K[X]}
 
 end NativeGlobal311
 end ProximityPrize.SubmissionBinaryLower.Square6430
+

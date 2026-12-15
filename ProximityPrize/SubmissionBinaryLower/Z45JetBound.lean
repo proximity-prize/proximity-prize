@@ -12,16 +12,43 @@ variable {S : Source F} {η : BF64 →+* F} {p : F[X]}
 variable {a b c Zp W : F[X]}
 open B6407NativePlace (sum_multiplicities_le_degree sum_multiplicities_eq_degree)
 
+theorem twice_der47 (P : F[X]) : P.derivative.derivative = 0 := by
+  have hddP : P.derivative.derivative = 0 := by
+    ext n
+    rw [Polynomial.coeff_derivative, Polynomial.coeff_derivative, Polynomial.coeff_zero]
+    have hmul : ((n : F) + 1) * ((n : F) + 1 + 1) = 0 := by
+      have h2F : (2 : F) = 0 := CharTwo.two_eq_zero
+      by_cases hev : n % 2 = 0
+      · have : ((n + 2 : ℕ) : F) = 0 := by
+          have hdiv : n + 2 = 2 * ((n + 2) / 2) := by omega
+          calc ((n + 2 : ℕ) : F) = ((2 * ((n + 2) / 2) : ℕ) : F) := congrArg Nat.cast hdiv
+            _ = (2 : F) * (((n + 2) / 2 : ℕ) : F) := by push_cast; rfl
+            _ = 0 := by rw [h2F, zero_mul]
+        have hrew : (n : F) + 1 + 1 = ((n + 2 : ℕ) : F) := by push_cast; ring
+        rw [hrew, this, mul_zero]
+      · have : ((n + 1 : ℕ) : F) = 0 := by
+          have hdiv : n + 1 = 2 * ((n + 1) / 2) := by omega
+          calc ((n + 1 : ℕ) : F) = ((2 * ((n + 1) / 2) : ℕ) : F) := congrArg Nat.cast hdiv
+            _ = (2 : F) * (((n + 1) / 2 : ℕ) : F) := by push_cast; rfl
+            _ = 0 := by rw [h2F, zero_mul]
+        have hrew : (n : F) + 1 = ((n + 1 : ℕ) : F) := by push_cast; ring
+        rw [hrew, this, zero_mul]
+    calc P.coeff (n + 1 + 1) * (((n + 1 : ℕ) : F) + 1) * ((n : F) + 1)
+        = P.coeff (n + 1 + 1) * (((n : F) + 1) * ((n : F) + 1 + 1)) := by push_cast; ring
+      _ = 0 := by rw [hmul, mul_zero]
+  exact hddP
+
 theorem finish_jet [IsAlgClosed F] (η : BF64 →+* F) (M B J D : F[X]) (μ : F)
     (eq : M=linear η low5+(linear η high5)^(2^7))
     (deg : M.natDegree=2097152) (jn : J≠0) (mn : M≠0) (nn : μ≠0)
     (h : ℕ) (s R : Finset F)
     (bd : B.natDegree≤s.card+h)
     (small : s.card+h ≤200000)
+    (der : D.derivative=0)
     (id : J=M*D+C μ*B) (zero : ∀ i, i < 7 → hasseD (2^i) J D=0)
     (hit : ∀ x∈R, M.eval x=0 ∧ B.eval x=0 ∧ D.eval x≠0)
     (first : ∀ x∈s, x∉R → B.eval x=0 ∧ D.eval x=0) :
-    2*R.card≤23000+h := by
+    R.card=0 ∨ R.card+s.card≤23000+h := by
   by_cases empty : R.card=0
   · omega
   obtain ⟨x,hx⟩ := Finset.card_pos.mp (Nat.pos_of_ne_zero empty)
@@ -41,7 +68,17 @@ theorem finish_jet [IsAlgClosed F] (η : BF64 →+* F) (M B J D : F[X]) (μ : F)
       linear_combination -((linear η high5)^(2^7)*S.e^(2^7))*CharTwo.two_eq_zero (R:=F[X])
     exact ⟨j0,by rw [hs,eval_add,eval_mul,eval_pow,eval_pow,m,j0,zero_mul,
       zero_pow (by decide : (2:ℕ)^7≠0),add_zero],en⟩
-  have lost (y : F) (hy : y∈s \ R) : 1≤g.rootMultiplicity y := by
+  have gd : g.derivative=0 := by
+    have ep : S.e^(2^7)≠0 := by
+      intro ez
+      exact dn (by rw [hd,ez,mul_zero])
+    have pd : (S.e^(2^7)).derivative=0 := by
+      rw [derivative_pow]
+      have cast : ((2^7:ℕ):F)=0 := by rw [Nat.cast_pow, Nat.cast_ofNat, CharTwo.two_eq_zero, zero_pow (by decide : (7:ℕ)≠0)]
+      rw [cast, C_0, zero_mul, zero_mul]
+    rw [hd, derivative_mul,pd,mul_zero,add_zero] at der
+    exact (mul_eq_zero.mp der).resolve_right ep
+  have lost (y : F) (hy : y∈s \ R) : 0<g.rootMultiplicity y := by
     obtain ⟨ins,out⟩ := Finset.mem_sdiff.mp hy
     obtain ⟨b,d⟩ := first y ins out
     have j : J.eval y=0 := by rw [id,eval_add,eval_mul,eval_mul,d,b,mul_zero,mul_zero,add_zero]
@@ -56,12 +93,19 @@ theorem finish_jet [IsAlgClosed F] (η : BF64 →+* F) (M B J D : F[X]) (μ : F)
     have t := congrArg (eval y) w
     simp only [eval_add,eval_mul,j0,e0,mul_zero,add_zero,eval_one] at t
     exact zero_ne_one t
-  have low := (Finset.sum_le_sum lost).trans (sum_multiplicities_le_degree g _)
-  rw [Finset.sum_const,smul_eq_mul,mul_one,Finset.card_sdiff] at low
+  have lost2 (y : F) (hy : y ∈ s \ R) : 2≤g.rootMultiplicity y := by
+    have gv : g.IsRoot y := (rootMultiplicity_pos gn).mp (lost y hy)
+    obtain ⟨q,hq⟩ := dvd_iff_isRoot.mpr gv
+    have qv := congrArg (eval y) gd
+    rw [hq,derivative_mul,derivative_sub,derivative_X,derivative_C,sub_zero,one_mul,
+      eval_add,eval_mul,eval_sub,eval_X,eval_C,sub_self,zero_mul,add_zero,eval_zero] at qv
+    rw [le_rootMultiplicity_iff gn,_root_.sq,hq]
+    exact mul_dvd_mul_left _ (dvd_iff_isRoot.mpr qv)
+  have low := (Finset.sum_le_sum lost2).trans (sum_multiplicities_le_degree g _)
+  rw [Finset.sum_const,smul_eq_mul,Finset.card_sdiff] at low
   have inter := Finset.card_le_card (show R ∩ s ⊆ R from Finset.inter_subset_left)
   have high := finish_joint f joint
   omega
 
 end
 end ProximityPrize.SubmissionBinaryLower.B6445Zero
-

@@ -3,7 +3,7 @@ import ProximityPrize.SubmissionBinaryLower.Binary6407Hybrid12
 import ProximityPrize.SubmissionBinaryLower.GroupOfTerminalNativeResultant6407
 
 /-! Agreement-specialized ArkLib and P64 pricing for 64.10, and the high-height
-resultant ticket. Re-exports the `A = 1479222` ArkLib/P64 pricing machinery from
+resultant ticket. Re-exports the `A = 1479141` ArkLib/P64 pricing machinery from
 `Binary6407Hybrid12` and `B6407CapSound`. -/
 
 set_option Elab.async false
@@ -39,8 +39,8 @@ set_option maxRecDepth 3000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 
-private abbrev m : ℕ := 1500
-private abbrev s : ℕ := 1078
+private abbrev m : ℕ := 2400
+private abbrev s : ℕ := 1725
 private abbrev W : ℕ := 2*m*A-1
 private abbrev minWF : ℕ := 5*wY-1
 private abbrev maxWF : ℕ := 5872020

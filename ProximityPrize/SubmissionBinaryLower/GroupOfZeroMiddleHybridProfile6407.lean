@@ -862,7 +862,7 @@ theorem coefficient_mixed_height (F : ContactPoly (Polynomial K)) (q H k j a : �
   · have h := (mixed_le_iff q H F).mp height k j a zero
     exact (Nat.le_add_right _ _).trans h
 
-private theorem exception_bound (t q : ℕ) (ht : t≤362126) :
+private theorem exception_bound (t q : ℕ) (ht : t≤364126) :
     (2*t+3)*(106*q)≤100000000*q := by
   rw [←Nat.mul_assoc]
   exact Nat.mul_le_mul_right q (by omega : (2*t+3)*106≤100000000)
@@ -870,7 +870,7 @@ private theorem exception_bound (t q : ℕ) (ht : t≤362126) :
 /-- The native degree of the logarithmic denominator is constant across the
 remaining seeds after excluding a finite set of at most one hundred million per power. -/
 theorem stable_denominator_small {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q)
-    (weightHi : f.WF≤5605000) (height : mixed q f.F<106*q) :
+    (weightHi : f.WF≤5607000) (height : mixed q f.F<106*q) :
     ∃ (den : K[X][X]) (E : Finset K), IsReduced ((f.F.coeff 1).coeff 4) den ∧
       E.card≤100000000*q ∧
       ∀ z∉E,∀ (P : K[X]) (Az : Finset I),∀ d : NativeAt f z P Az,
@@ -885,7 +885,7 @@ theorem stable_denominator_small {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u
   obtain ⟨g,d,gn,dn,_,ad,ae,prim⟩ := exists_primitive_denominator a an
   have red : IsReduced a d := ⟨dn,prim,g,gn,ad,ae⟩
   have part := factor_shear_of_reduction f.F q wY f.slope f.invariant (f.degree 0) f.quartic d red
-  have ddeg : d.natDegree≤362126 := by
+  have ddeg : d.natDegree≤364126 := by
     have w := part.2.1
     rw [f.fw] at w
     change d.natDegree+4*1048575+(1048575-1)≤f.WF at w

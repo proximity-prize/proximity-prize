@@ -1632,7 +1632,7 @@ theorem content_dvd_g2 (D : KerD45Data) : spatialContent D∣D.gj 2 :=
 
 theorem content_degree_general (D : KerD45Data) (uniform : ∀ i,D.k i=2)
     (regular : ∀ i,(D.gj 2).eval (BinaryIRSProfile.domain i)≠0) :
-    (spatialContent D).natDegree≤D.W_F-5486240 := by
+    (spatialContent D).natDegree≤D.W_F-5485997 := by
   let C₀ := spatialContent D
   have d2 : C₀∣D.gj 2 := content_dvd_g2 D
   have d10 : C₀∣EuclideanDomain.gcd (D.gj 1) (D.gj 0) := EuclideanDomain.gcd_dvd_right _ _
@@ -1678,12 +1678,12 @@ theorem content_degree_general (D : KerD45Data) (uniform : ∀ i,D.k i=2)
   simp only [ell,natDegree_pow,natDegree_X_sub_C,mul_one,Finset.sum_const,nsmul_eq_mul,Nat.cast_id] at deg
   have w := D.natDegree_f1_eval_P_le
   norm_num [wY] at w
-  have h : 1479222≤D.Az.card := le_trans (by decide : 1479222 ≤ B6407HybridP64.A) D.hAz_card
+  have h : 1479141≤D.Az.card := le_trans (by decide : 1479141 ≤ B6407HybridP64.A) D.hAz_card
   omega
 
 theorem content_degree (D : KerD45Data) (wf : D.W_F=5510000) (uniform : ∀ i,D.k i=2)
     (regular : ∀ i,(D.gj 2).eval (BinaryIRSProfile.domain i)≠0) :
-    (spatialContent D).natDegree≤23760 := by
+    (spatialContent D).natDegree≤24003 := by
   simpa [wf] using content_degree_general D uniform regular
 
 end ProximityPrize.SubmissionBinaryLower.B6407ExteriorNative
@@ -1886,7 +1886,7 @@ theorem common_exterior_points_with_unit {D : KerD45Data} (S : KerD45Syzygy D)
     (wf : D.W_F=5510000) (uniform : ∀ i,D.k i=2)
     (regular : ∀ i,(D.gj 2).eval (BinaryIRSProfile.domain i)≠0) :
     ∃ E : Finset L,
-      (denominator (D.gj 2)).natDegree-(267126-(denominator (D.gj 2)).natDegree)/2-23760≤E.card ∧
+      (denominator (D.gj 2)).natDegree-(267126-(denominator (D.gj 2)).natDegree)/2-24003≤E.card ∧
       (∀ x∈E, (∀ i : I,ι (BinaryIRSProfile.domain i)≠x) ∧
         ((pointFibre ((mapCPoly ι D.F).coeff 0) x).eval (exteriorOrdinate S x)=0) ∧
         taylor (exteriorOrdinate S x) (pointFibre ((mapCPoly ι D.F).coeff 1) x)=
@@ -1903,7 +1903,7 @@ theorem common_exterior_points {D : KerD45Data} (S : KerD45Syzygy D)
     (wf : D.W_F=5510000) (uniform : ∀ i,D.k i=2)
     (regular : ∀ i,(D.gj 2).eval (BinaryIRSProfile.domain i)≠0) :
     ∃ E : Finset L,
-      (denominator (D.gj 2)).natDegree-(267126-(denominator (D.gj 2)).natDegree)/2-23760≤E.card ∧
+      (denominator (D.gj 2)).natDegree-(267126-(denominator (D.gj 2)).natDegree)/2-24003≤E.card ∧
       (∀ x∈E, (∀ i : I,ι (BinaryIRSProfile.domain i)≠x) ∧
         ((pointFibre ((mapCPoly ι D.F).coeff 0) x).eval (exteriorOrdinate S x)=0) ∧
         taylor (exteriorOrdinate S x) (pointFibre ((mapCPoly ι D.F).coeff 1) x)=

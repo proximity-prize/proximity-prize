@@ -1,7 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.NativePlaceOddDegree6407
 import ProximityPrize.SubmissionBinaryLower.P0Profile6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceSquareBranch6407
-import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceNormalize6407
+import ProximityPrize.SubmissionBinaryLower.NativePlaceNormalize6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceBetaSource6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceBeta6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceBetaNormal6407
@@ -342,7 +342,7 @@ theorem slope_fibre_zero_iff {D : KerD45Data} (i : I) (one : D.k i=1) :
   slope_fibre_zero_iff_of_positive (D := D) i (by omega) (by omega)
 
 theorem nativeOddSite_fibre {D : KerD45Data} (S : KerD45Syzygy D) (p0 : S.P0=0)
-    (gate : 7*D.W_F+2097152+8 < 8*(D.n2+2*D.n3)+3*D.n3+23*wY)
+    (gate : FourthForm47 D)
     (bn : D.gj 1≠0) (i : I) (small : D.k i≤3)
     (primitive : D.k i=3 → D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -366,7 +366,7 @@ theorem nativeOddSite_fibre {D : KerD45Data} (S : KerD45Syzygy D) (p0 : S.P0=0)
         exact Or.inl (rootMultiplicity_eq_zero nz)
       · exact Or.inr (rootMultiplicity_eq_zero h)
     have dv := order_one_double_of_zero_P0_nonzero_fibre S p0 i h1 hz
-      (fun _ => native_fourth_normal_form_of_profile S gate)
+      (fun _ => native_fourth_normal_form_of_47 S gate (Or.inl p0))
     have dep := (le_rootMultiplicity_iff hn).mpr
       (native_slope_divisibility_of_flat_lift i 2 (by decide) liftY lift dv)
     exact ⟨oneShape.elim (fun z => Or.inl (by exact_mod_cast z))
@@ -387,7 +387,7 @@ theorem native_zero_P0_global_odd_bound {D : KerD45Data} (S : KerD45Syzygy D)
     (small : ∀ i, D.k i≤3)
     (primitive : ∀ i, D.k i=3 → D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
-    (highGate : 7*D.W_F+2097152+8 < 8*(D.n2+2*D.n3)+3*D.n3+23*wY)
+    (highGate : FourthForm47 D)
     (widthGate : D.W_F+1-5*wY+2*(D.n0+D.n1) < 469000) :
     27*((denominator (D.gj 2)).natDegree : ℤ) ≤
       7*((D.gj 2).natDegree : ℤ) + 2*((D.ResY.natDegree : ℤ) - ∑ i : I, (nativeOddSite D i).base) +
@@ -475,7 +475,7 @@ theorem native_zero_P0_profile_odd_bound {D : KerD45Data} (S : KerD45Syzygy D)
     (small : ∀ i, D.k i≤3)
     (primitive : ∀ i, D.k i=3 → D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
-    (highGate : 7*D.W_F+2097152+8 < 8*(D.n2+2*D.n3)+3*D.n3+23*wY)
+    (highGate : FourthForm47 D)
     (widthGate : D.W_F+1-5*wY+2*(D.n0+D.n1) < 469000)
     (slack : ℕ) (hSlack : D.W_F-wY+1-fitLoad D ≤ slack) :
     27*((denominator (D.gj 2)).natDegree : ℤ) ≤

@@ -101,7 +101,7 @@ theorem local_wall1_II_6434 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
       b = 0 ∧ ∃ ν : ℤ, 0 < ν ∧
         4 * min (n.leading + 2 * G - w - r) (G + n.firstDenominator - n.crossPolynomial) ≤ H * ν ∧
         H * (ν - ν % 2) ≤ Λ ∧ (G = H → 2 * H ≤ Λ) ∧ (G = H → 4 ≤ ν → 6 * H ≤ Λ)) →
-    44*v - 42*δ ≤ 12*K + 23*r - 2*w - 18*G - 14*e + 12*c + 3*Λ := by
+    50*v - 53*δ ≤ 16*K + 29*r - 2*w - 24*G - 18*e + 15*c + 4*Λ := by
   intro H r w δ v G K e hg hz hc hb hlo hev hno near
   obtain ⟨hH,hd,_,hsize⟩ := H_properties j hj
   have q := wall_point pr H b hH hd hg hz hb
@@ -143,7 +143,7 @@ theorem local_wall1_II_6434 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
     exact (pr.originY1 nd).trans (if_pos hp)
   have close : 0 < n.leading + 2 * G - w - r →
       0 < G + n.firstDenominator - n.crossPolynomial → (v = 1 → 2 ≤ r) →
-      44*v - 42*δ ≤ 12*K + 23*r - 2*w - 18*G - 14*e + 12*c + 3*Λ := by
+      50*v - 53*δ ≤ 16*K + 29*r - 2*w - 24*G - 18*e + 15*c + 4*Λ := by
     intro lf ls vr
     obtain ⟨hb0, ν, hn, hmin, hl, hl2, hl6⟩ := near hp lf ls
     have kr : K = r-w := by rw [hb0,mul_zero] at hb; omega
@@ -188,7 +188,7 @@ theorem local_wall1_II_6434 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
       exact close (by omega) ls vr
   obtain ⟨_,_,_,_,hmain⟩ := wall1_caseC_dichotomy pr (by omega) (by omega)
   rcases hmain with ⟨we,_,w1,w2,w5,_⟩|⟨_,hv,_,_,_,lf,ls⟩
-  · apply q.main so hsize hc0 h2 hpos (by omega) we w1 w2 w5 ((wall1_basic pr).2.2.2.2.2.2.2.2.2 hp) hlo
+  · apply q.main so hsize hd hc0 h2 hpos (by omega) we w1 w2 w5 ((wall1_basic pr).2.2.2.2.2.2.2.2.2 hp) hlo
     intro gh
     by_cases hb1 : b ≤ 1
     · left
@@ -227,8 +227,8 @@ def Wall1RowI6434 (degR zDen degK degU degY nLow nThree : ℚ) : Prop :=
   524288 + zDen + 2 * degY ≤ degK / 2 + degU + degR + 2 * nThree + 2 * nLow
 
 def Wall1RowII6434 (degR zDen degK degU degY nLow nThree : ℚ) : Prop :=
-  20 * 524288 - 2 * degR + 8 * zDen ≤
-    6 * degK + 23 * degU - 11 * degY + 42 * nLow - 44 * nThree
+  104 * 524288 - 8 * degR + 44 * zDen ≤
+    32 * degK + 116 * degU - 57 * degY + 212 * nLow - 200 * nThree
 
 section GlobalBridge
 
@@ -422,10 +422,10 @@ theorem native_terminal_wall1_II_global_6434
   have hsub_th : alphaThreeSites D ⊆ sites := by intro x hx; simp [sites, hx]
   have hHpos : (0 : ℤ) < H := by dsimp only [H]; positivity
   have hpoint : ∀ x ∈ sites,
-      44 * alphaThreeCredit D x - 42 * squarePolarAllowance D x ≤
-        12 * ord x kV + 23 * (2 * ord x dV + ord x yV) -
-        2 * (ord x gV - ord x rV) - 18 * ord x gV - 14 * ord x yV +
-        12 * terminalDerivativeCharge j J x + 3 * (H * ord x log) := by
+      50 * alphaThreeCredit D x - 53 * squarePolarAllowance D x ≤
+        16 * ord x kV + 29 * (2 * ord x dV + ord x yV) -
+        2 * (ord x gV - ord x rV) - 24 * ord x gV - 18 * ord x yV +
+        15 * terminalDerivativeCharge j J x + 4 * (H * ord x log) := by
     intro x _
     obtain ⟨kind, atSite⟩ := exists_terminalSiteAt D cap x
     obtain ⟨m, pr⟩ := data.point_rows p0 bn qn p2 q2 r2 Tn norm width cap primitive x atSite
@@ -532,11 +532,11 @@ theorem native_terminal_wall1_II_global_6434
   have hlog_le0 : H * spatialDegree log ≤ 0 := by nlinarith only [hlog_deg, hHpos]
   obtain ⟨hdG, hdK, hdY, hdR, hdD⟩ := wall1_global_degrees data bn qn q2 width
   have hInt :
-      20 * 524288 - 2 * spatialDegree R + 8 * (B.den.natDegree : ℤ) ≤
-        6 * spatialDegree (nativeDeterminantValue p q r) +
-        23 * (spatialDegree A.P + spatialDegree B.next + ((alphaY (C A.eta) B.num B.den).natDegree : ℤ)) -
-        11 * ((alphaY (C A.eta) B.num B.den).natDegree : ℤ) +
-        42 * ((D.n0 + D.n1 : ℕ) : ℤ) - 44 * (D.n3 : ℤ) := by
+      104 * 524288 - 8 * spatialDegree R + 44 * (B.den.natDegree : ℤ) ≤
+        32 * spatialDegree (nativeDeterminantValue p q r) +
+        116 * (spatialDegree A.P + spatialDegree B.next + ((alphaY (C A.eta) B.num B.den).natDegree : ℤ)) -
+        57 * ((alphaY (C A.eta) B.num B.den).natDegree : ℤ) +
+        212 * ((D.n0 + D.n1 : ℕ) : ℤ) - 200 * (D.n3 : ℤ) := by
     rw [hth_sum, hdG, hdY, hdR] at hsum
     linarith only [hsum, hlow_sum, hc_cap, hlog_le0, hdK, hdD]
   have hQ := Int.cast_le (R := ℚ).mpr hInt

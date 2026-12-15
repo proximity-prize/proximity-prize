@@ -40,7 +40,7 @@ structure NativePureSquareData {D : KerD45Data} (S : KerD45Syzygy D) (p q r : K[
     (planeMap Ndom)^11*rootK^10
 
 theorem native_pure_square_data {D : KerD45Data} (S : KerD45Syzygy D) (p0 : S.P0=0)
-    (gate : 7*D.W_F+2097152+8<8*(D.n2+2*D.n3)+3*D.n3+23*wY)
+    (gate : FourthForm47 D)
     (p q r : K[X]) (qn : q≠0) (p2 : p^2=(D.gj 2*D.gj 0).derivative)
     (q2 : q^2=(D.gj 2*D.gj 1).derivative) (r2 : r^2=(D.gj 1*D.gj 0).derivative)
     (flat : rationalDerivative (nativeBetaCoefficient D)=0) : Nonempty (NativePureSquareData S p q r) := by
@@ -251,7 +251,7 @@ private theorem square_quartic_companion {F : Type*} [Field F] [CharP F 2]
 /-- Obtain the genuine fourth-power plane and polar functions on the
 nonzero-P₀ square coefficient branch. -/
 theorem native_nonzero_square_data {D : KerD45Data} (S : KerD45Syzygy D) (p0 : S.P0≠0)
-    (gate : 7*D.W_F+2097152+8<8*(D.n2+2*D.n3)+3*D.n3+23*wY)
+    (gate : FourthForm47 D)
     (p q r : K[X]) (p2 : p^2=(D.gj 2*D.gj 0).derivative)
     (q2 : q^2=(D.gj 2*D.gj 1).derivative) (r2 : r^2=(D.gj 1*D.gj 0).derivative)
     (flat : rationalDerivative (nativeBetaCoefficient D)=0) :
@@ -263,7 +263,11 @@ theorem native_nonzero_square_data {D : KerD45Data} (S : KerD45Syzygy D) (p0 : S
   let v := planeValue S
   let lam := planeMap (C (Ndom.coeff 1))
   have an : a≠0 := planeMap_ne_zero _ D.g2_ne_zero
-  obtain ⟨R,T,norm⟩ := native_fourth_normal_form_of_profile S gate
+  have sq : FourthSquare47 D := by
+    unfold FourthSquare47
+    rw [←q2]
+    exact native_square_middle_wronskian q q2 flat
+  obtain ⟨R,T,norm⟩ := native_fourth_normal_form_of_47 S gate (Or.inr sq)
   obtain ⟨γ,hγ,raw⟩ := native_normalized_plane_fourth S p q p2 q2 R T norm
   let J := a*(planeMap (C γ)*R)^2
   have line : planeMap q*v+planeMap p=M*J := by

@@ -1,0 +1,76 @@
+import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionInfinity6434
+import ProximityPrize.SubmissionBinaryLower.NativeCompanionProjection6430
+import ProximityPrize.SubmissionBinaryLower.GCapsZ47
+set_option Elab.async false
+
+namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
+
+open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407ExteriorNative
+open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+open AlphaTerminalLog6430
+open B6407ScaledShearPullback (denominator)
+set_option autoImplicit false
+set_option maxHeartbeats 1800000
+set_option maxRecDepth 6000
+local notation "K" => BinaryIRSProfile.Field
+local notation "E" => FractionRing K[X]
+
+def CrossObjective6430 (D : KerD45Data) : Prop :=
+  (284650*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2501795*(D.n0:ℤ)+1250811*(D.n1:ℤ)-
+      1061750*(D.n3:ℤ)-56231*((denominator (D.gj 2)).natDegree:ℤ) ∨
+  281376*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2486881*(D.n0:ℤ)+1243338*(D.n1:ℤ)-
+      1104114*(D.n3:ℤ)-63521*((denominator (D.gj 2)).natDegree:ℤ) ∨
+  266587*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2156902*(D.n0:ℤ)+1078262*(D.n1:ℤ)-
+      1072722*(D.n3:ℤ)-131563*((denominator (D.gj 2)).natDegree:ℤ)+60*(B6407H16Total.nativeExceptional D:ℤ) ∨
+  276124*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2418971*(D.n0:ℤ)+1209370*(D.n1:ℤ)-
+      1148532*(D.n3:ℤ)-81618*((denominator (D.gj 2)).natDegree:ℤ)+124*(B6407H16Total.nativeExceptional D:ℤ) ∨
+  284956*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2557810*(D.n0:ℤ)+1278825*(D.n1:ℤ)-
+      1148120*(D.n3:ℤ)-59318*((denominator (D.gj 2)).natDegree:ℤ)+147*(B6407H16Total.nativeExceptional D:ℤ) ∨
+  279085*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2468949*(D.n0:ℤ)+1234373*(D.n1:ℤ)-
+      1135797*(D.n3:ℤ)-71136*((denominator (D.gj 2)).natDegree:ℤ)+141*(B6407H16Total.nativeExceptional D:ℤ) ∨
+  284665*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2548253*(D.n0:ℤ)+1274035*(D.n1:ℤ)-
+      1122040*(D.n3:ℤ)-57958*((denominator (D.gj 2)).natDegree:ℤ)+167*(B6407H16Total.nativeExceptional D:ℤ) ∨
+  285123*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2557551*(D.n0:ℤ)+1278677*(D.n1:ℤ)-
+      1131422*(D.n3:ℤ)-58328*((denominator (D.gj 2)).natDegree:ℤ)+34683*(B6407H16Total.nativeExceptional D:ℤ) ∨
+  277188*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2411625*(D.n0:ℤ)+1205709*(D.n1:ℤ)-
+      1110330*(D.n3:ℤ)-75537*((denominator (D.gj 2)).natDegree:ℤ))
+
+/-- The interpolation plans charge the same reduced denominator. -/
+theorem second_objective_or_cap_6430 {D : KerD45Data} {s : KerD45Syzygy D}
+    {p q : K[X]} {R T : E} (A : NativeAlphaData s p q R T)
+    (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
+    (r : K[X]) (input : NativeInputs A r)
+    (On : rationalOdd (nativeBetaCoefficient D) ≠ 0)
+    (gate : 3*((D.W_F:ℤ)-5242874)+4*((D.n0+D.n1:ℕ):ℤ)<1048576+(D.n3:ℤ))
+    (short39 : 1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+(D.n1:ℤ)) ≤ 299825000+1195*(D.n3:ℤ))
+    (tight42 : 1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ)) ≤ 301000000+1142*(D.n3:ℤ)) :
+    CrossObjective6430 D ∨ (((D.W_F:ℤ)-5242874+(D.n0:ℤ)+(D.n1:ℤ) ≤ 306000) ∧ D.n0+D.n1 ≤ 7152 ∧ D.n3 ≤ 5070 ∧ 286000 ≤ (denominator (D.gj 2)).natDegree) := by
+  by_cases h : A.secondPhi B = 0
+  · rcases terminal_leading_cap47 input h short39 tight42 with obj|cap
+    swap
+    · exact Or.inr cap
+    left
+    unfold terminalPrices directObjective leadingObjective evenObjective47 at obj
+    simp only [terminalCoordinates] at obj
+    unfold CrossObjective6430
+    rcases obj with h₁ | h₂ | h₃
+    · left
+      apply (Int.cast_le (R:=ℚ)).mp
+      push_cast at h₁ ⊢
+      linarith only [h₁]
+    · right; left
+      apply (Int.cast_le (R:=ℚ)).mp
+      push_cast at h₂ ⊢
+      linarith only [h₂]
+    · right; right; right; right; right; right; right; right
+      apply (Int.cast_le (R:=ℚ)).mp
+      push_cast at h₃ ⊢
+      linarith only [h₃]
+  · left
+    have hComp := native_companion_bound6430 s input.p0 p q r input.qn input.p2 input.q2 input.r2
+      On R T input.Tn input.norm A B h input.width gate short39 input.cap input.primitive
+    unfold CrossObjective6430
+    exact Or.imp_right (Or.imp_right (Or.imp_right (Or.imp_right
+      (Or.imp_right (Or.imp_right (Or.imp_right Or.inl)))))) hComp
+
+end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

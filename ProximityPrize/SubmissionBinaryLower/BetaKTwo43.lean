@@ -2,10 +2,10 @@ import ProximityPrize.SubmissionBinaryLower.BetaLog41
 import ProximityPrize.SubmissionBinaryLower.BetaKOne42
 set_option Elab.async false
 /-!
-In the inseparable-log case, a pole of order three in the corrected
-quartic would have a derivative of order minus four. The derivative
+In the inseparable-log case, a pole of odd order in the corrected
+quartic would have a derivative of strictly negative order. The derivative
 identity makes that impossible. This excludes the low middle order
-at the exceptional level-eight, type-two site.
+for type-two sites with positive R order and equality in betaD.
 -/
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407ExteriorNative
@@ -52,9 +52,9 @@ private theorem regular_correction43 (x : K) (a M s R d e V : E)
     (an : a≠0) (Rn : R≠0) (dn : d≠0) (en : e≠0)
     (form : s=M*e^8+d^8)
     (da : 0≤ord x (∂ (a*V))) (dl : ∂ (a*s*R)=0)
-    (ha : ord x a=3) (hr : ord x R=2) (hd : ord x d=8) (he : ord x e=0)
+    (ha : 0≤ord x a) (hr : 2≤ord x R) (hd : 1≤ord x d) (he : ord x e=0)
     (wn : a*(V+M*R*e^2/d^2)≠0)
-    (bad : ord x (a*(V+M*R*e^2/d^2))= -3) : False := by
+    (bad : ord x (a*(V+M*R*e^2/d^2))= 1-2*ord x R) : False := by
   let wq := V+M*R*e^2/d^2
   let baseq := a*s*R
   let denq := 1/(e^3*d)
@@ -100,16 +100,16 @@ private theorem regular_correction43 (x : K) (a M s R d e V : E)
 private theorem pole43 (x : K) (a b c M R V W : E)
     (an : a≠0) (bn : b≠0) (Mn : M≠0) (Rn : R≠0) (vn : V≠0)
     (corr : a*W^4=c+b*V^2+a*M^3*R^4)
-    (ha : ord x a=3) (hb : 5≤ord x b ∧ ord x b≤8)
-    (hc : 0≤ord x c) (hm : ord x M=1) (hr : ord x R=2)
-    (hv : -ord x V=13) : a*W≠0 ∧ ord x (a*W)= -3 := by
+    (ha : 0≤ord x a) (hb : ord x a+2≤ord x b ∧ ord x b≤ord x a+5)
+    (hc : 0≤ord x c) (hm : ord x M=1) (hr : 2≤ord x R)
+    (hv : -ord x V=2*ord x a+4*ord x R-1) : a*W≠0 ∧ ord x (a*W)=1-2*ord x R := by
   let U := b*V^2
   let T := a*M^3*R^4
   have un : U≠0 := mul_ne_zero bn (pow_ne_zero _ vn)
   have tn : T≠0 := mul_ne_zero (mul_ne_zero an (pow_ne_zero _ Mn)) (pow_ne_zero _ Rn)
-  have hu : -21≤ord x U ∧ ord x U≤ -18 := by
+  have hu : -3*ord x a-8*ord x R+4≤ord x U ∧ ord x U≤ -3*ord x a-8*ord x R+7 := by
     unfold U; rw [ord_mul _ bn (pow_ne_zero _ vn),ord_pow x vn]; omega
-  have ht : ord x T=14 := by
+  have ht : 11≤ord x T := by
     unfold T
     rw [ord_mul _ (mul_ne_zero an (pow_ne_zero _ Mn)) (pow_ne_zero _ Rn),
          ord_mul _ an (pow_ne_zero _ Mn),ord_pow _ Mn,ord_pow _ Rn]
@@ -133,7 +133,8 @@ private theorem pole43 (x : K) (a b c M R V W : E)
 
 private theorem k2_shape43 {a H ρ τ y θ γ m : ℤ}
     (B : BetaNodeOrders 2 a H ρ τ y θ γ m)
-    (ha : a=3) (hr : ρ=2) (ht : τ=8) (lo : H≤7) : 4≤H ∧ m=13 := by
+    (hr : 2≤ρ) (ht : 8*a+20*ρ-8*τ=0) (lo : H≤a+4) : a+1≤H ∧ m=2*a+4*ρ-1 := by
+  have ha := B.leading_nonnegative
   have hmid := B.middle_high (by decide)
   have hc := B.middle_wronskian_contact
   have hw := B.wronskian_order
@@ -144,7 +145,7 @@ private theorem k2_shape43 {a H ρ τ y θ γ m : ℤ}
   norm_num [betaContactConstant,betaWronskianConstant] at hc hp hmin
   rcases hmin with h|h|h <;> omega
 
-theorem NativeFlatBetaData.k2_deep43 (B : NativeFlatBetaData S p q r) (i : I)
+theorem NativeFlatBetaData.k2_deep47 (B : NativeFlatBetaData S p q r) (i : I)
     (liftY : K[X]) (bn : D.gj 1≠0)
     (row : BetaNodeOrders (D.k i) ((D.gj 2).rootMultiplicity (BinaryIRSProfile.domain i))
         (ord (BinaryIRSProfile.domain i) (planeMap (D.gj 1)/planeMap Ndom))
@@ -152,14 +153,15 @@ theorem NativeFlatBetaData.k2_deep43 (B : NativeFlatBetaData S p q r) (i : I)
         (B.source.rootMultiplicity (BinaryIRSProfile.domain i)) (q.rootMultiplicity (BinaryIRSProfile.domain i))
         (ord (BinaryIRSProfile.domain i) B.rootK) (-ord (BinaryIRSProfile.domain i) (planeValue S+planeMap liftY))) :
     let x := BinaryIRSProfile.domain i
-    D.k i=2 → ((D.gj 2).rootMultiplicity x:ℤ)=3 → ord x B.R=2 →
-    (B.d.rootMultiplicity x:ℤ)=8 → ∂ B.logBase41=0 →
-      8≤ord x (planeMap (D.gj 1)/planeMap Ndom) := by
-  intro x two ha hr ht dl
+    D.k i=2 → 2≤ord x B.R →
+    8*((D.gj 2).rootMultiplicity x:ℤ)+20*ord x B.R-8*(B.d.rootMultiplicity x:ℤ)=0 → ∂ B.logBase41=0 →
+      ((D.gj 2).rootMultiplicity x:ℤ)+5≤ord x (planeMap (D.gj 1)/planeMap Ndom) := by
+  intro x two hr ht dl
+  have ha := row.leading_nonnegative
   rw [two] at row
   dsimp only [x] at ht hr ha ⊢
   by_contra! bad
-  obtain ⟨hb,pole⟩ := k2_shape43 row ha hr ht (by omega)
+  obtain ⟨hb,pole⟩ := k2_shape43 row hr ht (by omega)
   obtain ⟨mn,ms⟩ := locator_simple43 i
   have nz (P : K[X]) (hn : P ≠ 0) : planeMap P ≠ 0 :=
     fun y => hn ((IsFractionRing.injective K[X] E) (by simpa using y))
@@ -187,17 +189,33 @@ theorem NativeFlatBetaData.k2_deep43 (B : NativeFlatBetaData S p q r) (i : I)
   have eq := quartic_clean43 (planeMap (D.gj 2)) (planeMap (D.gj 1)) (planeMap (D.gj 0))
     (planeMap Ndom) (planeMap B.source) B.R (planeMap B.d) (planeMap B.e) (planeValue S)
     (nz _ B.d_ne) form B.quartic_value
-  have va : ord x (planeMap (D.gj 2))=3 := by rw [ord_algebraMap]; exact ha
-  have out := pole43 x _ _ _ _ _ _ _ (nz _ D.g2_ne_zero) (nz _ bn) (nz _ mn) B.R_ne vn eq va
-    (by omega) (by rw [ord_algebraMap]; positivity) vm hr pole
+  have van : 0≤ord x (planeMap (D.gj 2)) := by rw [ord_algebraMap]; positivity
+  have out := pole43 x _ _ _ _ _ _ _ (nz _ D.g2_ne_zero) (nz _ bn) (nz _ mn) B.R_ne vn eq van
+    (by rw [ord_algebraMap]; omega) (by rw [ord_algebraMap]; positivity) vm hr (by rw [ord_algebraMap]; omega)
   have ez := beta_source_root_classification _ _ _ _ _ locator_structure.2.1
     B.coprime B.source_form B.source_derivative x
   have ev := (ez.1 ((rootMultiplicity_pos B.d_ne).mp (by omega))).1
   apply regular_correction43 x (planeMap (D.gj 2)) (planeMap Ndom) (planeMap B.source)
     B.R (planeMap B.d) (planeMap B.e) (planeValue S) (nz _ D.g2_ne_zero) B.R_ne
-    (nz _ B.d_ne) (nz _ B.e_ne) form _ dl va hr _ _ out.1 out.2
+    (nz _ B.d_ne) (nz _ B.e_ne) form _ dl van hr _ _ out.1 out.2
   · rw [native_plane_coefficient_derivative,ord_algebraMap]; positivity
-  · rw [ord_algebraMap]; exact ht
+  · rw [ord_algebraMap]; omega
   · rw [ord_algebraMap,rootMultiplicity_eq_zero ev,Nat.cast_zero]
 
+theorem NativeFlatBetaData.k2_deep43 (B : NativeFlatBetaData S p q r) (i : I)
+    (liftY : K[X]) (bn : D.gj 1≠0)
+    (row : BetaNodeOrders (D.k i) ((D.gj 2).rootMultiplicity (BinaryIRSProfile.domain i))
+        (ord (BinaryIRSProfile.domain i) (planeMap (D.gj 1)/planeMap Ndom))
+        (ord (BinaryIRSProfile.domain i) B.R) (B.d.rootMultiplicity (BinaryIRSProfile.domain i))
+        (B.source.rootMultiplicity (BinaryIRSProfile.domain i)) (q.rootMultiplicity (BinaryIRSProfile.domain i))
+        (ord (BinaryIRSProfile.domain i) B.rootK) (-ord (BinaryIRSProfile.domain i) (planeValue S+planeMap liftY))) :
+    let x := BinaryIRSProfile.domain i
+    D.k i=2 → ((D.gj 2).rootMultiplicity x:ℤ)=3 → ord x B.R=2 →
+    (B.d.rootMultiplicity x:ℤ)=8 → ∂ B.logBase41=0 →
+      8≤ord x (planeMap (D.gj 1)/planeMap Ndom) := by
+  intro x two ha hr ht dl
+  exact B.k2_deep47 i liftY bn row two (by dsimp only [x] at hr; omega)
+    (by dsimp only [x] at ha hr ht; omega) dl |>.trans' (by dsimp only [x] at ha; omega)
+
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
+
