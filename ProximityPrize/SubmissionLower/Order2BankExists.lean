@@ -1287,17 +1287,108 @@ private theorem deformation_matrix2 {h B J U : ℕ} {D : PoleData h} {Crt : CRTL
       Polynomial.coeff_map, MvPolynomial.map_id]
   simpa only [E.specialH, E.specialLift, hpoint, hmap] using fibre specialPoint E.specialDen v
 
+/-! For a low probe the translation only changes the power of coordinate
+zero, so the jet order is invariant. Testing the unshifted input at that
+same Taylor index suffices, without any cost for clearing a denominator. -/
+
+def probeExtra2 {B J : ℕ} (r : LocalPoleIndex2 B J) : ℕ :=
+  if r.2.1.val < jetOrder2 r.2.2.val then 0 else B - r.1.val
+
+def trimmedMoment2 (B J : ℕ) : ℕ :=
+  ∑ r : LocalPoleIndex2 B J, probeExtra2 r
+
+theorem trimmedMoment2_le (B J : ℕ) : trimmedMoment2 B J ≤ poleMoment2 B J := by
+  rw [← sum_degree_localPoleIndex2]
+  exact Finset.sum_le_sum fun r _ => by unfold probeExtra2; split <;> omega
+
+private def rawProbe2 {F : Type} [Field F] (α : F) (e : Fin 3 →₀ ℕ) (i : ℕ) :
+    TrueSource2 F →ₗ[F] Seed F where
+  toFun P := (inputTaylor2 α P e).coeff i
+  map_add' P Q := by rw [inputTaylor2_add, Polynomial.coeff_add]
+  map_smul' s P := by
+    simp only [inputTaylor2_smul, Polynomial.coeff_C_mul, RingHom.id_apply,
+      MvPolynomial.smul_eq_C_mul]
+
+private def trimmedProbe2 {F : Type} [Field F] (B J : ℕ) (α : F) (side : Fin 2) (a b c : F)
+    (r : LocalPoleIndex2 B J) : TrueSource2 F →ₗ[F] Seed F :=
+  if r.2.1.val < jetOrder2 r.2.2.val then rawProbe2 α r.2.2.val r.2.1.val
+  else localProbe2 B J α side a b c r
+
+private theorem trimmedProbe2_window {F : Type} [Field F] {B J U : ℕ} (α : F)
+    (side : Fin 2) (a b c : F) (r : LocalPoleIndex2 B J) {P : TrueSource2 F}
+    (hP : Shaped2 B J U P) :
+    SeedWindow U (probeExtra2 r) side (trimmedProbe2 B J α side a b c r P) := by
+  unfold probeExtra2 trimmedProbe2
+  split_ifs
+  · intro u hu
+    have hmem : u ∈ ((inputTaylor2 α P r.2.2.val).coeff r.2.1.val).support :=
+      MvPolynomial.mem_support_iff.mpr hu
+    have hu' : seedWeight u ≤ U :=
+      (Finset.le_sup (f := fun s : Exponent => s.sum fun _ e => e) hmem).trans
+        (inputTaylor2_totalDegree α hP _ _)
+    rw [K1_14_1_7_2.seedWeight_add side u] at hu'
+    omega
+  · exact localProbe2_window α side a b c r hP
+
+private theorem trimmedProbe2_forces {F : Type} [Field F] {B J : ℕ}
+    {α : F} {side : Fin 2} {a b c : F} {P : TrueSource2 F}
+    (hz : ∀ r, trimmedProbe2 B J α side a b c r P = 0) (r : LocalPoleIndex2 B J) :
+    localProbe2 B J α side a b c r P = 0 := by
+  by_cases h : r.2.1.val < jetOrder2 r.2.2.val
+  · let e := r.2.2.val
+    let q := r.1.val
+    let i := r.2.1.val
+    have he : e ∈ gradeExpFinset2 B J q := r.2.2.property
+    have hq : q ≤ B := Nat.le_of_lt_succ r.1.isLt
+    have hg : grade2 e = q := (Finset.mem_filter.mp he).2
+    have hj : jetOrder2 e ≤ J := (mem_jetExpFinset.mp (Finset.mem_filter.mp he).1).2
+    change i < jetOrder2 e at h
+    change probe q e i (clearedPart2 B J q α side a b c P) = 0
+    rw [probe, if_pos (show i < K1_13_4_2_3_1.weight e from h)]
+    unfold clearedPart2
+    rw [MvPolynomial.coeff_sum, Finset.sum_eq_single e]
+    · rw [MvPolynomial.coeff_monomial, if_pos rfl, Polynomial.finsetSum_coeff]
+      apply Finset.sum_eq_zero
+      intro k hk
+      have hk' := Finset.mem_range.mp hk
+      let z := e + Finsupp.single 0 k
+      have hzg : grade2 z = q + k := by
+        simp only [z, grade2, Finsupp.add_apply, Finsupp.single_eq_same,
+          Finsupp.single_eq_of_ne (by decide : (1 : Fin 3) ≠ 0),
+          Finsupp.single_eq_of_ne (by decide : (2 : Fin 3) ≠ 0)]
+        unfold grade2 at hg
+        omega
+      have hzj : jetOrder2 z = jetOrder2 e := by
+        simp only [z, jetOrder2, Finsupp.add_apply,
+          Finsupp.single_eq_of_ne (by decide : (1 : Fin 3) ≠ 0),
+          Finsupp.single_eq_of_ne (by decide : (2 : Fin 3) ≠ 0), add_zero]
+      have hzmem : z ∈ gradeExpFinset2 B J (q+k) :=
+        Finset.mem_filter.mpr ⟨mem_jetExpFinset.mpr ⟨by omega, by omega⟩, hzg⟩
+      have hi : i < B + J - (q+k) := by omega
+      let r' : LocalPoleIndex2 B J := ⟨⟨q+k,by omega⟩,⟨i,hi⟩,⟨z,hzmem⟩⟩
+      have ht : r'.2.1.val < jetOrder2 r'.2.2.val := (show i < jetOrder2 z by omega)
+      have hr := hz r'
+      rw [trimmedProbe2, if_pos ht] at hr
+      change (inputTaylor2 α P z).coeff i = 0 at hr
+      rw [Polynomial.coeff_C_mul]
+      change _ * (inputTaylor2 α P z).coeff i = 0
+      rw [hr,mul_zero]
+    · intro e' _ hne
+      rw [MvPolynomial.coeff_monomial, if_neg hne]
+    · exact fun hn => (hn he).elim
+  · simpa only [trimmedProbe2, if_neg h] using hz r
+
 private abbrev ScalarRow2 (h B J U : ℕ) :=
-  Σ _t : Fin (2 * h), Σ r : LocalPoleIndex2 B J, Fin (triangle U + (U + 1) * (B - r.1.val))
+  Σ _t : Fin (2 * h), Σ r : LocalPoleIndex2 B J, Fin (triangle U + (U + 1) * (probeExtra2 r))
 
 private theorem scalarRow2_card_eq (h B J U : ℕ) :
     Fintype.card (ScalarRow2 h B J U) =
-      poleCredit2 h B J U + 2 * h * (U + 1) * poleMoment2 B J := by
+      poleCredit2 h B J U + 2 * h * (U + 1) * trimmedMoment2 B J := by
   simp only [ScalarRow2, Fintype.card_sigma, Fintype.card_fin]
-  have hinner : ∑ r : LocalPoleIndex2 B J, (triangle U + (U + 1) * (B - r.1.val)) =
-      poleRows2 B J * triangle U + (U + 1) * poleMoment2 B J := by
+  have hinner : ∑ r : LocalPoleIndex2 B J, (triangle U + (U + 1) * (probeExtra2 r)) =
+      poleRows2 B J * triangle U + (U + 1) * trimmedMoment2 B J := by
     rw [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const, Finset.card_univ,
-      card_localPoleIndex2, sum_degree_localPoleIndex2, smul_eq_mul]
+      card_localPoleIndex2, smul_eq_mul, trimmedMoment2]
   simp only [hinner, Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul]
   unfold poleCredit2; ring
 
@@ -1306,15 +1397,15 @@ private theorem simple_rank_le2 {F ι : Type} [Field F] [Fintype ι] {h B J U : 
     (P : ι → TrueSource2 F) (hP : ∀ k, Shaped2 B J U (P k)) {n : ℕ}
     (M : Matrix (Fin n) ι F)
     (hM : ∀ v, M.mulVec v = 0 ↔ PoleTest2 B J H lift (Fintype.linearCombination F P v)) :
-    M.rank ≤ poleCredit2 h B J U + 2 * h * (U + 1) * poleMoment2 B J := by
+    M.rank ≤ poleCredit2 h B J U + 2 * h * (U + 1) * trimmedMoment2 B J := by
   classical
   have hread (t : Fin (2 * h)) (r : LocalPoleIndex2 B J) :=
-    seedWindow_read F U (B - r.1.val) (G.side t)
+    seedWindow_read F U (probeExtra2 r) (G.side t)
   choose read hread using hread
   let f : (ι → F) →ₗ[F] (ScalarRow2 h B J U → F) :=
     LinearMap.pi fun x =>
       ((LinearMap.proj x.2.2).comp (read x.1 x.2.1)).comp
-        ((localProbe2 B J (G.root x.1) (G.side x.1) (G.a x.1) (G.b x.1) (G.c x.1) x.2.1).comp
+        ((trimmedProbe2 B J (G.root x.1) (G.side x.1) (G.a x.1) (G.b x.1) (G.c x.1) x.2.1).comp
           (Fintype.linearCombination F P))
   have hker : LinearMap.ker f ≤ LinearMap.ker M.mulVecLin := by
     intro v hv
@@ -1325,13 +1416,14 @@ private theorem simple_rank_le2 {F ι : Type} [Field F] [Fintype ι] {h B J U : 
     have hv' := shaped2_combination hP v
     apply local_pole_tests2 B J U H lift (G.root t) (G.side t) (G.a t) (G.b t) (G.c t)
       (G.vanishes t) (G.b_ne t) (G.centre t) hv'
+    apply trimmedProbe2_forces
     intro r
-    apply hread t r _ (localProbe2_window (G.root t) (G.side t) (G.a t) (G.b t) (G.c t) r hv')
+    apply hread t r _ (trimmedProbe2_window (G.root t) (G.side t) (G.a t) (G.b t) (G.c t) r hv')
     funext k
     exact congrFun (LinearMap.mem_ker.mp hv) ⟨t, r, k⟩
   have hn := Submodule.finrank_mono hker
   have hr : Module.finrank F (LinearMap.range f) ≤
-      poleCredit2 h B J U + 2 * h * (U + 1) * poleMoment2 B J := by
+      poleCredit2 h B J U + 2 * h * (U + 1) * trimmedMoment2 B J := by
     refine (LinearMap.range f).finrank_le.trans ?_
     rw [Module.finrank_pi, scalarRow2_card_eq]
   have hf := f.finrank_range_add_finrank_ker
@@ -1340,10 +1432,10 @@ private theorem simple_rank_le2 {F ι : Type} [Field F] [Fintype ι] {h B J U : 
   omega
 
 /-- Parametric pole-cancellation rank bound for the Order-2 CRT pole bank. -/
-theorem pole_bound2 {h : ℕ} (hpos : 0 < h) (hchar : h < K1.p)
+theorem pole_bound2_trimmed {h : ℕ} (hpos : 0 < h) (hchar : h < K1.p)
     {D : PoleData h} (Crt : CRTLift D) (word : I → L) (m B J U W : ℕ) :
     Module.finrank L (contacted2 h word m B J U W) ≤
-      poleCredit2 h B J U + 2 * h * (U + 1) * poleMoment2 B J +
+      poleCredit2 h B J U + 2 * h * (U + 1) * trimmedMoment2 B J +
         Module.finrank L (complete2 Crt word m B J U W) := by
   classical
   obtain ⟨E⟩ := regular_deformation hpos hchar D Crt
@@ -1395,6 +1487,15 @@ theorem pole_bound2 {h : ℕ} (hpos : 0 < h) (hchar : h < K1.p)
   change d ≤ _
   have hrf : Module.finrank L (LinearMap.range f) = (M.map specialPoint).rank := rfl
   omega
+
+theorem pole_bound2 {h : ℕ} (hpos : 0 < h) (hchar : h < K1.p)
+    {D : PoleData h} (Crt : CRTLift D) (word : I → L) (m B J U W : ℕ) :
+    Module.finrank L (contacted2 h word m B J U W) ≤
+      poleCredit2 h B J U + 2 * h * (U + 1) * poleMoment2 B J +
+        Module.finrank L (complete2 Crt word m B J U W) := by
+  have h := pole_bound2_trimmed hpos hchar Crt word m B J U W
+  exact h.trans (Nat.add_le_add_right (Nat.add_le_add_left
+    (Nat.mul_le_mul_left _ (trimmedMoment2_le B J)) _) _)
 
 /-! ### 4. Parametric Lower Bounds & `(160, 222, 64, 1500)` Supply > Avoid -/
 

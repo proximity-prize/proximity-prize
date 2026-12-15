@@ -6,9 +6,8 @@ Exact comparison of the mixed volumes on the head states. Work over
 integers until the last step. In particular the floor is taken after
 adding the three contributions, and the maximum in each positive
 part is applied before evaluating the polarized polynomial.
-At order 12645 the extra cost includes a linear allowance of
-90000000000000 per unit of jet index. The complementary point
-estimate in Merge03Price pays for this allowance.
+The triangular pole strip gives order 15146. Every mixed-volume test
+then fits the recomputed price, with zero surcharge on every state.
 -/
 set_option autoImplicit false
 set_option maxHeartbeats 2600000
@@ -154,49 +153,33 @@ theorem Y_eq (b j:ℕ):Proof04.Y b j = (y b j:ℝ)/864:=
 theorem Z_eq (b j:ℕ):Proof04.Z b j = (z b j:ℝ)/34560:=
   Represents.last_eq (rep5 (graphDirection b j) (firstCap b j) (graphCap b j))
 
-theorem R_eq (b j:ℕ):Proof04.R₀ b j = (r b j:ℝ)/34560/12645:=by
+theorem R_eq (b j:ℕ):Proof04.R₀ b j = (r b j:ℝ)/34560/15146:=by
   unfold Proof04.R₀ Proof04.pol5Third
   rw [Represents.last_eq (repThird (graphDirection b j) (firstCap b j) (graphCap b j) lowerCap)] <;> rfl
 
-/- Clear the new contact divisor by multiplying the denominator by 12645.
-The old coefficient of r already includes division by 17082. Multiplying
-it by 17082 gives the ratio 17082 / 12645 in the second price alone. -/
-def denominator:ℤ:=12645 * 360849266564949248142769110097330176
+/- The Taylor prefix now has length 133471 before common hits.
+Clear the coefficients at lambda = 262144 * 133500 / 179633 and
+rho = 128645 / 46134. The q5 term also divides by contact order 15146. -/
+def denominator:ℤ:=15146 * 666081865508870064719881535616
 
 def common (b j:ℕ):ℤ:=
-  140594336266540540964299458514748153266176*((b:ℤ)^2-1)*(b:ℤ)^2 +
-  47550503103854797489493854336264962048000000*y b j
+  259533715885479441408423167092031616*((b:ℤ)^2-1)*(b:ℤ)^2 +
+  87781955531192892752875160076288000000*y b j
 def first (b j:ℕ):ℤ:=
-  12645 * (common b j + 4032251780146226957965771224512301666796875*z b j)
+  15146 * (common b j + 7447865197228688544460412682553515625*z b j)
 def second (b j:ℕ):ℤ:=
-  12645 * (common b j + 22020684806008889321495037207002480640000000*z b j) +
-    17082 * 11908753566132418936361618488180736000*r b j
+  15146 * (common b j + 40651077310822131303813243863040000000*z b j) +
+    375497291523923591372368008501357000*r b j
 def third (b j:ℕ):ℤ:=
-  12645 * (common b j + 1488691166906751559655663604729662668800000*z b j)
+  15146 * (common b j + 2747934612862374886794886272715800000*z b j)
 
-/-- Superadditive surcharge on all feasible head indices through 11. -/
-def principalPart (j:ℕ):ℕ:=
-  match j with
-  | 0 | 1 | 2 => 0
-  | 3 => 280000000000000
-  | 4 => 960000000000000
-  | 5 => 2200000000000000
-  | 6 => 3920000000000000
-  | 7 => 5700000000000000
-  | 8 => 7540000000000000
-  | _ => 8400000000000000
+/-- No additional fee is needed at order 15146. -/
+def surcharge (_j : ℕ) : ℕ := 0
 
-def surcharge (j : ℕ) : ℕ := principalPart j + 90000000000000 * j
+theorem surcharge_sub {i j:ℕ} (_h:i+j ≤ 11) :
+    surcharge i + surcharge j ≤ surcharge (i+j) := le_rfl
 
-theorem surcharge_sub {i j:ℕ} (h:i+j ≤ 11) :
-    surcharge i + surcharge j ≤ surcharge (i+j):=by
-  have hi : i ≤ 11 := by omega
-  have hj : j ≤ 11 := by omega
-  revert h
-  interval_cases i <;> interval_cases j <;> decide +kernel
-
-theorem surcharge_le {j:ℕ} (h:j ≤ 11) : surcharge j ≤ 8400000000000000 + 90000000000000 * j:=by
-  interval_cases j <;> decide +kernel
+theorem surcharge_le {j:ℕ} (_h:j ≤ 11) : surcharge j ≤ 0 := le_rfl
 
 def test (b j:ℕ):=decide
   (first b j ≤ second b j ∧ third b j ≤ second b j ∧
@@ -221,8 +204,8 @@ theorem numerator {b j:ℕ} (h:State b j) (hb:2 ≤ b) :
   rw [if_pos (And.intro hb hi)] at htest
   exact of_decide_eq_true htest
 
-def lam:ℝ:=262144*133500/179643
-def rho:ℝ:= (262144-133499:ℝ)/(179643-133499)
+def lam:ℝ:=262144*133500/179633
+def rho:ℝ:= (262144-133499:ℝ)/(179633-133499)
 def edge (b:ℕ):= ((b:ℝ)^2-1)*((b:ℝ)^2*(2*lam+1))
 def singular (b j:ℕ):=3*lam^2*Proof04.Y b j
 def g₁ (b j:ℕ):=Proof04.Z b j*rho^3*(133500:ℝ)^2

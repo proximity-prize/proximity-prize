@@ -31,7 +31,7 @@ variable {Γ Δ:Finset K} {s:Messages} {w:Word} {a:K}
 /-- Success can be checked on the actual total derivative. In particular
 there is no existential quantifier over auxiliary regular charts. -/
 theorem Regular.success_iff (h:Regular F)
-    (hb:0 < b) (ub:b ≤ 311) (hj:2 ≤ j) (uj:j ≤ 134)
+    (hb:0 < b) (ub:b ≤ 324) (hj:2 ≤ j) (uj:j ≤ 140)
     (db:F.totalDegree ≤ b) (dj:K1_13.indexDegree F ≤ j)
     (hf:atJet F (extend (s a)) = 0)
     (hd:atJet (pderiv 2 F) (extend (s a)) ≠ 0) :
@@ -87,7 +87,7 @@ theorem bounds_at (h:Regular F) (hb:0 < b) (hj:2 ≤ j)
 normalization of the pair budget. The upper bound is its polar price. -/
 theorem contribution (hm:Messages6979 w Γ s) (sub:Δ ⊆ Γ) (ne:Δ.Nonempty)
     (hp:Point Γ s R) (rep:Proof05.Represents g (liftLower F))
-    (dvd:g ∣ Part21.generic R) (box:InBox (shape4 g) ⟨311,134,41⟩)
+    (dvd:g ∣ Part21.generic R) (box:InBox (shape4 g) ⟨324,140,43⟩)
     (hb:0 < (shape4 g).b) (hj:2 ≤ (shape4 g).j)
     (here: ∀ a ∈ Δ,atJet F (extend (s a)) = 0)
     (reg: ∀ a ∈ Δ,atJet (pderiv 2 F) (extend (s a)) ≠ 0) :
@@ -98,7 +98,7 @@ theorem contribution (hm:Messages6979 w Γ s) (sub:Δ ⊆ Γ) (ne:Δ.Nonempty)
         ≤ term F V ∧ term F V ≤ lowerSize b j:=by
   obtain ⟨a,ha⟩:=ne
   obtain ⟨db,dj⟩:=physical_degrees rep
-  have d:F.totalDegree ≤ 311:=by
+  have d:F.totalDegree ≤ 324:=by
     rw [deg,Proof04.rowMap_wt,MvPolynomial.weightedTotalDegree_one] at db
     exact db.le.trans box.1
   have h:=regular_of_lift rep.irr d (reg a ha)
@@ -116,7 +116,7 @@ theorem contribution (hm:Messages6979 w Γ s) (sub:Δ ⊆ Γ) (ne:Δ.Nonempty)
 and its surface are explicit, so the list bound is one. -/
 theorem singleton (hm:Messages6979 w Γ s) (sub:Δ ⊆ Γ)
     (hp:Point Γ s R) (rep:Proof05.Represents g (liftLower F))
-    (dvd:g ∣ Part21.generic R) (box:InBox (shape4 g) ⟨311,134,41⟩)
+    (dvd:g ∣ Part21.generic R) (box:InBox (shape4 g) ⟨324,140,43⟩)
     (hb:0 < (shape4 g).b) (hj:2 ≤ (shape4 g).j)
     (here: ∀ a ∈ Δ,atJet F (extend (s a)) = 0)
     (reg: ∀ a ∈ Δ,atJet (pderiv 2 F) (extend (s a)) ≠ 0) :

@@ -17,7 +17,7 @@ open K1_14_1 (PoleData CRTLift evaluated evaluated_shape evaluated_mono MarkResi
 open K1_14_2 (toJet UsesSeed jetMarkHom eval_toJet)
 open K1_14_2_2 (RowCaps)
 open K1_14_2_2_2_1 (jetDegree seedDegree)
-open Far6969RescueGeometry (Model Family word contact_at_mark)
+open Far6969RescueGeometry594 (Model Family word contact_at_mark)
 open DifferentialContact (Native)
 open PrefixRows (Common)
 open Koala6978.Band78A1.Helper5
@@ -48,14 +48,14 @@ inductive HelperKind {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I �
       (wtConst : jetDegree G * 128556 - 1 ≤
         RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw)
 
-def classifyHelper {h : ℕ} (lo81 : 2380 ≤ h) (hi : h ≤ 2489) {D : PoleData h}
+def classifyHelper {h : ℕ} (lo81 : 2400 ≤ h) (hi : h ≤ 2500) {D : PoleData h}
     (Crt : CRTLift D) (word : K1.I → L) (k : Fin 5) : HelperKind Crt word k :=
-  have lo : 2380 ≤ h := by omega
+  have lo : 2400 ≤ h := by omega
   if hex : ∃ G : Jet, Common (helperSub Crt word k) G then
     let G := Classical.choose hex
     let com : Common (helperSub Crt word k) G := Classical.choose_spec hex
     have hiAll : h ≤ 34007 := hi.trans (by decide)
-    have hcaps := helper_rect_common_caps k Crt word lo hiAll com.1 com.2.2.1 com.2.1 com.2.2.2
+    have hcaps := helper_rect_common_caps k Crt word (le_trans (by decide : 2399 ≤ 2400) lo) hiAll com.1 com.2.2.1 com.2.1 com.2.2.2
     have hprime : Prime G := Prefix6969MiddleTransfer.prime_of_irred com.1
     let phys : HelperPhysicalModel.Model Crt G :=
       Classical.choice (HelperPhysicalModel.exists_model Crt com.1 com.2.1)
@@ -72,14 +72,14 @@ def classifyHelper {h : ℕ} (lo81 : 2380 ≤ h) (hi : h ≤ 2489) {D : PoleData
       have hw1 : 128555 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw := by
         rw [hjd1] at hwtConst; omega
       have hsdCap : seedDegree G ≤ affineCap k :=
-        forbid_a1_k lo81 hi Crt word phys k com (by omega) hw1
+        forbid_a1_k (le_trans (by decide : 2399 ≤ 2400) lo81) hi Crt word phys k com (by omega) hw1
       .aff G com hprime hcaps.1 hjd1 hsdCap
     else
       have hjd2 : 2 ≤ jetDegree G := by omega
       have hjd7 : jetDegree G ≤ 7 := hcaps.2.2.1
       have hsd1 : 1 ≤ seedDegree G := hcaps.2.2.2
       have hsdLt : seedDegree G < forbidCutoff k (jetDegree G) :=
-        forbid_helper lo hi Crt word phys k com hjd2 hjd7 hwtConst
+        forbid_helper (le_trans (by decide : 2399 ≤ 2400) lo) hi Crt word phys k com hjd2 hjd7 hwtConst
       .nonaff G phys com hprime hcaps.1 hjd2 hjd7 hsd1 hsdLt hwtConst
   else
     .unit (fun Q hQ => hex ⟨Q, hQ⟩)
@@ -194,7 +194,7 @@ private def slotOfRaw {u del} {M : Model u del} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D}
     (P : Fin 25 → Jet) (nz : ∀ i, P i ≠ 0) (pcaps : ∀ i, RowCaps (P i) (freeShape i))
     (pax : ∀ i (ax : Fin 2), (Koala6978.ShaveS2Core.axisRowMap ax (P i)).degreeOf 0 ≤ (freeShape i).U / 2)
-    (lo : 2380 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2489)
+    (lo : 2400 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2500)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     (k : Fin 5) (hk : HelperKind Crt (word M) k) (ex : Jet) (hc : hk.CanonProp ex) :
@@ -235,7 +235,7 @@ private theorem prof_slot_fits (pid : ProfId) (k : Fin 5) :
 
 theorem buildRows_general {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2380 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2489)
+    (lo : 2400 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2500)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     (sd : SlotData Crt (word M)) (pid : ProfId)
@@ -264,14 +264,14 @@ theorem buildRows_general {u del} {M : Model u del} {Γ : Finset K} (F : Family 
       obtain ⟨hna, hdp⟩ := hDp k (beq_iff_eq.mp h3)
       obtain ⟨phys, _, _, _, _, sd1, _, hwt⟩ := sd.nonaffSpec k hna
       exact HelperSlot.ofShrunk P nz pcaps pax k (dpU k) (by fin_cases k <;> decide) lo hi noPole residues
-        (shr_deep k lo hi Crt (word M) phys (hcom k hna) sd1 hwt hdp)
+        (shr_deep k (le_trans (by decide : 2399 ≤ 2400) lo) hi Crt (word M) phys (hcom k hna) sd1 hwt hdp)
     · rw [if_neg h3]
       by_cases h2 : (((profHvyMask pid >>> k.val) &&& 1) == 1) = true
       · rw [if_pos h2]
         obtain ⟨hna, hhv⟩ := hHvy k (beq_iff_eq.mp h2)
         obtain ⟨phys, _, _, _, _, sd1, _, hwt⟩ := sd.nonaffSpec k hna
         exact HelperSlot.ofShrunk P nz pcaps pax k (hvyU k) (by fin_cases k <;> decide) lo hi noPole residues
-          (shr_heavy k lo hi Crt (word M) phys (hcom k hna) sd1 hwt hhv)
+          (shr_heavy k (le_trans (by decide : 2399 ≤ 2400) lo) hi Crt (word M) phys (hcom k hna) sd1 hwt hhv)
       · rw [if_neg h2]
         by_cases h1 : (((profNaMask pid >>> k.val) &&& 1) == 1) = true
         · rw [if_pos h1]
@@ -280,7 +280,7 @@ theorem buildRows_general {u del} {M : Model u del} {Γ : Finset K} (F : Family 
           have hw2 : 257111 ≤ RawPhysicalDegree.weight (131071 - M.overhead.toNat) (131071 - M.overhead.toNat - 1) phys.raw := by
             have := Nat.mul_le_mul_right 128556 jd2; omega
           exact HelperSlot.ofShrunk P nz pcaps pax k (naU k) (by fin_cases k <;> decide) lo hi noPole residues
-            (shr_na k lo hi Crt (word M) phys (hcom k hna) jd2 sd1 hw2)
+            (shr_na k (le_trans (by decide : 2399 ≤ 2400) lo) hi Crt (word M) phys (hcom k hna) jd2 sd1 hw2)
         · rw [if_neg h1]
           exact slotOfRaw P nz pcaps pax lo hi noPole residues k (sd.hk k) (sd.canon k) (sd.hcanon k)
   choose baseSl hbaseEx using mkBase

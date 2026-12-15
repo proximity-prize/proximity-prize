@@ -168,7 +168,7 @@ private theorem corner_mono {a i x y:ℕ} (hx:a ≤ x) (hy:i ≤ y) :
   split_ifs <;> omega
 
 private theorem delay_cut {a i x y v e:ℕ} (hx:a ≤ x) (hy:i ≤ y)
-    (hn:0 < x+5*y) (hv:v ≤ 63)
+    (hn:0 < x+5*y) (hv:v ≤ 66)
     (he:e ≤ 11 ∨ e ≤ corner a i ∨
       allowance < (a+5*i)*(mass-(e-1)*supportSize)+v*(mass-10*supportSize)) :
     e ≤ certifiedDelay x y v:=by
@@ -187,7 +187,7 @@ private theorem delay_cut {a i x y v e:ℕ} (hx:a ≤ x) (hy:i ≤ y)
 /-- The lower corner pays for the delay and gives the smaller quota.
 The upper corner provides the enlarged equations and common chart. -/
 theorem tile {p:Plan} {a i b j:ℕ} (e:ℕ)
-    (h:0 < a ∧ p.v ≤ 63 ∧ 10 < e ∧ (e ≤ 11 ∨ e ≤ corner a i ∨
+    (h:0 < a ∧ p.v ≤ 66 ∧ 10 < e ∧ (e ≤ 11 ∨ e ≤ corner a i ∨
       allowance < (a+5*i)*(mass-(e-1)*supportSize)+p.v*(mass-10*supportSize)))
     (hf:Allows p a i (fee p (cap p b j) e)):Covers p a i b j:=by
   intro x y hx hy hb hj _ _ _

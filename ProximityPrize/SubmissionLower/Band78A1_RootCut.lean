@@ -43,7 +43,7 @@ open K1_14_2 (Ambient toJet jetMarkHom OnJet)
 open K1_14_2_2 (RowCaps Active dual orderOn weight)
 open K1_14_2_2R (chainCompatible)
 open HelperPrefix (timesShape)
-open Far6969RescueGeometry (Model Family word OnMark contact_at_mark zero_of_contact)
+open Far6969RescueGeometry594 (Model Family word OnMark contact_at_mark zero_of_contact)
 open HighCore82258_3 (envelope_caps)
 open DifferentialContact (Native native_power)
 open scoped Classical BigOperators
@@ -208,7 +208,7 @@ theorem marked_cutter_root {u deleted} {M : Model u deleted} {Γ} {F : Family M 
     exact contact_at_mark R.family Crt noPole
       (fun δ hd => residues δ (mem_filter.mp hd).1) inside
       (by simpa only [Nat.mul_zero, Nat.add_zero] using
-        Nat.sub_lt (Nat.mul_pos sm (by decide : 0 < 179604)) (by decide : 0 < 1)) γ hγ
+        Nat.sub_lt (Nat.mul_pos sm (by decide : 0 < 179594)) (by decide : 0 < 1)) γ hγ
 
 end
 

@@ -372,53 +372,6 @@ theorem endpoints (D:Retained hm) {b j n:ℕ} (L:Part27.Layers E b j D.T)
   unfold paid
   simp [Part27.empty_at_endpoints L D.free hs state]
 
-private theorem fee_pos :
-    B_A (chart ⟨25,7,2⟩) (clip ⟨25,7,2⟩) (clip (Part41.residual ⟨17,9,1⟩ (290-10))) =
-      595691517208485504000:=by
-  rw [← baFast_eq_B_A]
-  decide +kernel
-
-private theorem fee_low :
-    B_A (chart (lowerBox ⟨25,7,0⟩)) (clip ⟨25,7,0⟩) (clip (lowerBox ⟨25,7,0⟩)) =
-      166802621136537120:=by
-  rw [← baFast_eq_B_A]
-  decide +kernel
-
-theorem prefix_rate_17_9 {x:Shape} (hb:x.b = 17) (hj:x.j = 9) (ht:1 ≤ x.t) :
-    PrefixRate ⟨25,7,5⟩ x 2522406492244601:=by
-  intro a ha hb' hj' htop hindex
-  change a.b ≤ 25 ∧ a.j ≤ 7 ∧ a.t ≤ 5 at ha
-  constructor
-  · intro h
-    refine ⟨⟨25,7,0⟩,⟨ha.1,ha.2.1,h.le⟩,?_⟩
-    rw [fee_low]
-    exact (Nat.div_le_div_left hj' (by decide:0 < 2)).trans (by decide)
-  intro h
-  have hj3:3 ≤ a.j:=by omega
-  refine ⟨⟨25,7,2⟩,290,⟨ha.1,ha.2.1,by change a.t ≤ 2; omega⟩,by decide,?_,?_⟩
-  · rw [hb,hj]
-    unfold Test scale Part27.mass Part27.sourceSize
-    have hv:16 ≤ a.b+5*a.j:=by omega
-    omega
-  · have he:InBox (clip (Part41.residual x (290-10))) (clip (Part41.residual ⟨17,9,1⟩ (290-10))):=by
-      simp only [InBox,clip,Part41.residual,hb,hj]
-      omega
-    have hle:=B_A_mono_right (g₀:=chart ⟨25,7,2⟩) (by decide) (by decide) (by decide)
-      (clip_chamber ⟨25,7,2⟩) he
-    rw [fee_pos] at hle
-    refine (Nat.div_le_div_right (Nat.mul_le_mul_left _ (Nat.div_le_div_right hle))).trans ?_
-    exact (Nat.div_le_div_left hj3 (by decide:0 < 3)).trans (by decide)
-
-theorem payment_17_9 (D:Retained hm) (L:Part27.Layers E 17 9 D.T)
-    (box: ∀ k,∀ W ∈ L.row k,InBox (shape4 W) bank)
-    (hs:Part27.prefixBound 17 9 1077 < Part27.mass)
-    (hb: (shape4 E).b = 17) (hj: (shape4 E).j = 9) (ht:1 ≤ (shape4 E).t) :
-    D.paid.card ≤ 2522406492244601:=by
-  refine D.prefix_payment L box hs ?_ ?_ ?_ <;> rw [Part27.crossing_box_17_9]
-  · decide
-  · decide
-  exact prefix_rate_17_9 hb hj ht
-
 end Retained
 end
 end Koala6979.Proof07

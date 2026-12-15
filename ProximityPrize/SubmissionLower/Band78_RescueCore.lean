@@ -1,6 +1,8 @@
 import ProximityPrize.SubmissionLower.Band78_PacketS2
 import ProximityPrize.SubmissionLower.R6970Height2313Rescue
 import ProximityPrize.SubmissionLower.Z6969FastCeil
+import ProximityPrize.SubmissionLower.Band94_Joint534
+import ProximityPrize.SubmissionLower.Band94_Prefix560
 
 set_option autoImplicit false
 set_option Elab.async false
@@ -10,7 +12,7 @@ set_option maxRecDepth 24000
 /-!
 # Shared Near-Band Single-Prime Rescue and Composable `NormalPiece` Engine (`Band78_RescueCore`)
 
-Shared across all near-band windows `[2397, 2489]` at `A = 179604`, `Band.near` (`D_NEAR = 133560`).
+Shared across all near-band windows `[2397, 2500]` at `A = 179594`, `Band.near` (`D_NEAR = 133571`).
 Exports:
 1. `TerminalPass`, `terminal_failure`, `graphShape_caps`, `row_of_larger_reserve`,
    `run_of_rows`, `earlyTotalCap`, `rescue_card_of_rows`, `widthGuard_of_endpoints`.
@@ -30,7 +32,7 @@ open K1_14_2 (Ambient toJet jetMarkHom UsesSeed)
 open K1_14_2_2 (RowCaps Active mass sum_union_le sectionDegree)
 open K1_14_2_2_2_1 (jetDegree seedDegree)
 open K1_14_3 (Surface Parent)
-open Far6969RescueGeometry (Model Family word contact_at_mark zero_of_contact OnSurface)
+open Far6969RescueGeometry594 (Model Family word contact_at_mark zero_of_contact OnSurface)
 open DifferentialContact (Native)
 open scoped Classical BigOperators
 
@@ -38,15 +40,15 @@ abbrev RPlan := Research6970.Height2313.Lower6960.Prefix6969Rescue.Plan
 abbrev RRun := @Research6970.Height2313.Lower6960.Prefix6969Rescue.Run
 abbrev REarlyPrice := Research6970.Height2313.Lower6960.Prefix6969Rescue.EarlyPrice
 
-/-- Ideal-level terminal pass against an arbitrary envelope `env : Shape` at `A = 179604`. -/
+/-- Ideal-level terminal pass against an arbitrary envelope `env : Shape` at `A = 179594`. -/
 def TerminalPass (env : Shape) {h : ℕ} {D : PoleData h} (Crt : CRTLift D)
     (w : I → L) (J : Ideal Ambient) : Prop :=
   ∀ s : Shape, TerminalBanks.inside s env →
-    ∀ P ∈ evaluated Crt w s (s.m * 179604 - 1), toJet P ∈ J
+    ∀ P ∈ evaluated Crt w s (s.m * 179594 - 1), toJet P ∈ J
 
 theorem terminal_failure {env : Shape} {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I → L)
     {J : Ideal Ambient} (failed : ¬ TerminalPass env Crt w J) :
-    ∃ (s : Shape) (P : Jet), 0 < s.m ∧ P ∈ evaluated Crt w s (s.m * 179604 - 1) ∧
+    ∃ (s : Shape) (P : Jet), 0 < s.m ∧ P ∈ evaluated Crt w s (s.m * 179594 - 1) ∧
       RowCaps P env ∧ toJet P ∉ J := by
   classical
   unfold TerminalPass at failed
@@ -71,9 +73,9 @@ theorem graphShape_caps {G : Jet} {a s : ℕ}
 
 theorem row_of_larger_reserve {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : I → L)
     (bank : P1_7.Bank) {r r₀ : ℕ} (hr : r ≤ r₀) {G Q : Jet}
-    (hmem : Q ∈ evaluated Crt word bank.shape (HelperSource.cutoffCount bank.shape 179604 h r₀ - 1))
+    (hmem : Q ∈ evaluated Crt word bank.shape (HelperSource.cutoffCount bank.shape 179594 h r₀ - 1))
     (havoid : ¬ G ∣ Q) :
-    ∃ Q' ∈ evaluated Crt word bank.shape (HelperSource.cutoffCount bank.shape 179604 h r - 1),
+    ∃ Q' ∈ evaluated Crt word bank.shape (HelperSource.cutoffCount bank.shape 179594 h r - 1),
       ¬ G ∣ Q' := by
   refine ⟨Q, evaluated_mono Crt word rfl rfl rfl le_rfl ?_ hmem, havoid⟩
   unfold HelperSource.cutoffCount
@@ -86,7 +88,7 @@ theorem run_of_rows {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (irr : Irreducible G) (capsG : RowCaps G plan.primeShape)
     (wide : ∀ i : Fin plan.count,
-      HelperSource.WidthGuard (plan.bank i) 179604 M.overhead.toNat (plan.reserve i))
+      HelperSource.WidthGuard (plan.bank i) 179594 M.overhead.toNat (plan.reserve i))
     (rows : ∀ i : Fin plan.count,
       ∃ Q ∈ evaluated Crt (word M) (plan.bank i).shape (plan.cutoff M.overhead.toNat i), ¬ G ∣ Q) :
     Nonempty (Research6970.Height2313.Lower6960.Prefix6969Rescue.Run F Crt G plan) := by
@@ -96,22 +98,22 @@ theorem run_of_rows {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
   have contact (i : Fin plan.count) (γ : K) (hγ : γ ∈ Γ) :
       Native (RingHom.ker (jetMarkHom (M.label γ) (F.scalar γ))) (plan.reserve i + 1) (Q i) :=
     contact_at_mark F Crt noPole residues (inside i)
-      (FreeSource.buffered_fit (plan.bank i) 179604 _ (plan.reserve i) (wide i)) γ hγ
+      (FreeSource.buffered_fit (plan.bank i) 179594 _ (plan.reserve i) (wide i)) γ hγ
   obtain ⟨ini⟩ := Research6970.Height2313.Lower6960.Prefix6969Rescue.initial_cover F irr
     (avoid plan.first) capsG (caps plan.first) (fun γ hγ => zero_of_contact (contact plan.first γ hγ))
   obtain ⟨kept, start, intro_pass, anti, passed, cap, cut⟩ :=
     Research6970.Height2313.Lower6960.Prefix6969Rescue.history_from_initial irr capsG Q ini avoid caps contact
   exact ⟨⟨Q, inside, avoid, ini, kept, start, intro_pass, anti, passed, cap, cut⟩⟩
 
-/-- Closed-form Nat upper bound for `EarlyPrice.fee + graph_exit_extra` on `Band.near` (`D = 133560`, `A = 179604`). -/
+/-- Closed-form Nat upper bound for `EarlyPrice.fee + graph_exit_extra` on `Band.near` (`D = 133571`, `A = 179594`). -/
 def earlyTotalCap (x : REarlyPrice) (eStop vStop : ℕ) : ℕ :=
-  let sw := (2 * 262144 * 133560 * x.seed + 179604 - 1) / 179604 + 4
-  let ow := ((2 * 262144 * 133560 * (x.degree - 1) * (179604 - 133560) +
-      (262144 - 133560) * 179604) + 179604 * (179604 - 133560) - 1) /
-      (179604 * (179604 - 133560)) + 4
+  let sw := (2 * 262144 * 133571 * x.seed + 179594 - 1) / 179594 + 4
+  let ow := ((2 * 262144 * 133571 * (x.degree - 1) * (179594 - 133571) +
+      (262144 - 133571) * 179594) + 179594 * (179594 - 133571) - 1) /
+      (179594 * (179594 - 133571)) + 4
   x.fee + (sw ^ 2 - x.credit 0) * eStop + (2 * sw * ow - x.credit 1) * vStop
 
-/-- Standalone single-prime rescue cardinality bound on `Band.near` (`M.overhead ≤ 2489`). -/
+/-- Standalone single-prime rescue cardinality bound on `Band.near` (`M.overhead ≤ 2500`). -/
 theorem rescue_card_of_rows {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
     (plan : RPlan) (x : REarlyPrice)
@@ -120,13 +122,13 @@ theorem rescue_card_of_rows {u del} {M : Model u del} {Γ : Finset K} (F : Famil
     (heStop : plan.history x.stop 0 < (eStop + 1 : ℚ))
     (hvStop : plan.history x.stop 1 < (vStop + 1 : ℚ))
     (hTotal : earlyTotalCap x eStop vStop ≤ totalCap)
-    (hi : M.overhead.toNat ≤ 2489)
+    (hi : M.overhead.toNat ≤ 2500)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (prime : Prime G) (slope : G.natDegree = 1) (hjd2 : 2 ≤ jetDegree G)
     (hjd : jetDegree G ≤ x.degree) (hsd : seedDegree G ≤ x.seed)
     (wide : ∀ i : Fin plan.count,
-      HelperSource.WidthGuard (plan.bank i) 179604 M.overhead.toNat (plan.reserve i))
+      HelperSource.WidthGuard (plan.bank i) 179594 M.overhead.toNat (plan.reserve i))
     (rows : ∀ i : Fin plan.count,
       ∃ Q ∈ evaluated Crt (word M) (plan.bank i).shape (plan.cutoff M.overhead.toNat i), ¬ G ∣ Q) :
     (Γ.filter (fun γ => jetAt G (M.label γ) (F.scalar γ) = 0)).card ≤ totalCap := by
@@ -156,7 +158,7 @@ theorem rescue_card_of_rows {u del} {M : Model u del} {Γ : Finset K} (F : Famil
       · exact mem_union_left _ hp
       · exact mem_union_right _ (mem_sdiff.mpr ⟨hγ, hp⟩)
     exact (card_le_card hsub).trans (card_union_le _ _)
-  have hphys : (131071 : ℤ) + M.overhead ≤ (133560 : ℤ) := by omega
+  have hphys : (131071 : ℤ) + M.overhead ≤ (133571 : ℤ) := by omega
   have hmass0 : mass B.final 0 ≤ eStop := by
     have hm := R.live_mass x.stop cert.fits 0
     rw [← event.final] at hm
@@ -192,8 +194,8 @@ theorem rescue_card_of_rows {u del} {M : Model u del} {Γ : Finset K} (F : Famil
     x.credit hmass0 hmass1
   have hbill := event.count
   change Pset.card + (∑ k : Fin 4, x.credit k * mass B.final k) ≤ x.fee at hbill
-  have hsw := JointRouted.seedWeight_eq 133560 x.seed
-  have how := JointRouted.ordWeight_eq 133560 (x.degree - 1) (by decide)
+  have hsw := JointRouted594.seedWeight_eq 133571 x.seed
+  have how := JointRouted594.ordWeight_eq 133571 (x.degree - 1) (by decide)
   rw [hsw, how] at hexit
   change Sset.card ≤ _ at hexit
   dsimp only [earlyTotalCap] at hTotal
@@ -203,14 +205,14 @@ theorem rescue_card_of_rows {u del} {M : Model u del} {Γ : Finset K} (F : Famil
 /-- Parametric `WidthGuard` monotonicity on `[lo, hi]`. -/
 theorem widthGuard_of_endpoints {lo hi : ℕ} (bank : P1_7.Bank) (r h : ℕ)
     (hlo : lo ≤ h) (hhi : h ≤ hi)
-    (hcheck : bank.shape.B * (131071 - lo) < bank.shape.m * 179604 - 2 * hi * r) :
-    _root_.Lower6960.HelperSource.WidthGuard bank 179604 h r := by
+    (hcheck : bank.shape.B * (131071 - lo) < bank.shape.m * 179594 - 2 * hi * r) :
+    _root_.Lower6960.HelperSource.WidthGuard bank 179594 h r := by
   unfold _root_.Lower6960.HelperSource.WidthGuard _root_.Lower6960.HelperSource.cutoffCount
   have h1 : bank.shape.B * (131071 - h) ≤ bank.shape.B * (131071 - lo) :=
     Nat.mul_le_mul_left _ (Nat.sub_le_sub_left hlo _)
   have h2 : 2 * h * r ≤ 2 * hi * r :=
     Nat.mul_le_mul_right r (Nat.mul_le_mul_left 2 hhi)
-  have h3 : bank.shape.m * 179604 - 2 * hi * r ≤ bank.shape.m * 179604 - 2 * h * r :=
+  have h3 : bank.shape.m * 179594 - 2 * hi * r ≤ bank.shape.m * 179594 - 2 * h * r :=
     Nat.sub_le_sub_left h2 _
   exact (h1.trans_lt hcheck).trans_le h3
 
@@ -226,7 +228,7 @@ structure NormalPiece {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ
   mass0 : mass src 0 ≤ eCap
   mass1 : mass src 1 ≤ vCap
   geo : ∀ q ∈ surfaces, Parent q
-  terminal : ∀ q ∈ surfaces, TerminalBanks.Pass Crt (word M) 179604 env q
+  terminal : ∀ q ∈ surfaces, TerminalBanks.Pass Crt (word M) 179594 env q
   origin : ∀ q ∈ surfaces, ∃ J ∈ src, q.asIdeal = J.comap toJet
   cover : ∀ γ ∈ T, γ ∈ paid ∨ ∃ q ∈ surfaces, OnSurface F q γ
 
@@ -327,32 +329,32 @@ private theorem book_normal_env {env : Shape} (henvJB : env.J ≤ env.B)
   have oneCut (J : Ideal Ambient) (mem : J ∈ lost) :
       ∃ C : K1_14_2_2.CutCover,
         (∀ fee, C.cost fee ≤ K1_14_2_2.dot (K1_14_2_2.weight env fee) (sectionDegree J)) ∧
-        ∀ γ ∈ Γ, Far6969RescueGeometry.OnMark F J γ →
-          γ ∈ C.direct ∨ ∃ Q ∈ C.curves, Far6969RescueGeometry.OnMark F Q γ := by
+        ∀ γ ∈ Γ, Far6969RescueGeometry594.OnMark F J γ →
+          γ ∈ C.direct ∨ ∃ Q ∈ C.curves, Far6969RescueGeometry594.OnMark F Q γ := by
     obtain ⟨present, absent⟩ := mem_sdiff.mp mem
     have hfail : ¬ TerminalPass env Crt (word M) J :=
       fun pass => absent (mem_filter.mpr ⟨present, pass⟩)
     obtain ⟨s, P, multiplicity, inside, cap, avoids⟩ := terminal_failure Crt (word M) hfail
     have zero (γ : K) (hit : γ ∈ Γ) : jetAt P (M.label γ) (F.scalar γ) = 0 := by
-      apply Far6969RescueGeometry.zero_of_contact (r := 0)
-      apply Far6969RescueGeometry.contact_at_mark F Crt noPole residues inside _ γ hit
+      apply Far6969RescueGeometry594.zero_of_contact (r := 0)
+      apply Far6969RescueGeometry594.contact_at_mark F Crt noPole residues inside _ γ hit
       simpa only [Nat.mul_zero, Nat.add_zero] using
-        Nat.sub_lt (Nat.mul_pos multiplicity (by decide : 0 < 179604)) (by decide : 0 < 1)
-    exact Far6969RescueGeometry.proper_cut F _ henvJB (R.parent_geom present).1 cap avoids zero
+        Nat.sub_lt (Nat.mul_pos multiplicity (by decide : 0 < 179594)) (by decide : 0 < 1)
+    exact Far6969RescueGeometry594.proper_cut F _ henvJB (R.parent_geom present).1 cap avoids zero
   let C (J : Ideal Ambient) : K1_14_2_2.CutCover :=
     if mem : J ∈ lost then Classical.choose (oneCut J mem) else K1_14_2_2.emptyCut
   have spec (J : Ideal Ambient) (mem : J ∈ lost) :
       (∀ fee, (C J).cost fee ≤ K1_14_2_2.dot (K1_14_2_2.weight env fee) (sectionDegree J)) ∧
-        ∀ γ ∈ Γ, Far6969RescueGeometry.OnMark F J γ →
-          γ ∈ (C J).direct ∨ ∃ Q ∈ (C J).curves, Far6969RescueGeometry.OnMark F Q γ := by
+        ∀ γ ∈ Γ, Far6969RescueGeometry594.OnMark F J γ →
+          γ ∈ (C J).direct ∨ ∃ Q ∈ (C J).curves, Far6969RescueGeometry594.OnMark F Q γ := by
     simpa only [C, dite_eq_left mem] using Classical.choose_spec (oneCut J mem)
   let Cₜ := K1_14_2_2.joinCuts lost C
   have cₜ : ∀ fee, Cₜ.cost fee ≤
       K1_14_2_2.dot (K1_14_2_2.weight env fee) (mass lost) := fun fee =>
     (K1_14_2_2.joinCuts_cost _ _ _).trans
       ((sum_le_sum fun J mem => (spec J mem).1 fee).trans_eq (K1_14_2_2.sum_dot _ _))
-  have hₜ : ∀ γ ∈ Γ, (∃ J ∈ lost, Far6969RescueGeometry.OnMark F J γ) →
-      γ ∈ Cₜ.direct ∨ ∃ J ∈ Cₜ.curves, Far6969RescueGeometry.OnMark F J γ := by
+  have hₜ : ∀ γ ∈ Γ, (∃ J ∈ lost, Far6969RescueGeometry594.OnMark F J γ) →
+      γ ∈ Cₜ.direct ∨ ∃ J ∈ Cₜ.curves, Far6969RescueGeometry594.OnMark F J γ := by
     rintro γ hγ ⟨J, mem, on⟩
     rcases (spec J mem).2 γ hγ on with point | ⟨Q, hQ, hmark⟩
     · exact Or.inl (mem_biUnion.mpr ⟨J, mem, point⟩)
@@ -369,8 +371,8 @@ private theorem book_normal_env {env : Shape} (henvJB : env.J ≤ env.B)
       exact filter_subset _ _
   have pick (i : ℕ) : ∃ C' : K1_14_2_2.CutCover, i < plan.count →
       (∀ fee, C'.cost fee ≤ K1_14_2_2.dot (K1_14_2_2.weight (shape i) fee) (mass (live i \ live (i + 1)))) ∧
-      ∀ γ ∈ Γ, (∃ J ∈ live i \ live (i + 1), Far6969RescueGeometry.OnMark F J γ) →
-        γ ∈ C'.direct ∨ ∃ J ∈ C'.curves, Far6969RescueGeometry.OnMark F J γ := by
+      ∀ γ ∈ Γ, (∃ J ∈ live i \ live (i + 1), Far6969RescueGeometry594.OnMark F J γ) →
+        γ ∈ C'.direct ∨ ∃ J ∈ C'.curves, Far6969RescueGeometry594.OnMark F J γ := by
     by_cases hn : i < plan.count
     · by_cases next : i + 1 < plan.count
       · obtain ⟨Ci, ci, hCi⟩ := R.cut_cover next
@@ -397,7 +399,7 @@ private theorem book_normal_env {env : Shape} (henvJB : env.J ≤ env.B)
   · change live plan.count = term
     simp only [live, Nat.lt_irrefl, ite_false]
 
-/-- Build a `NormalPiece` for `T(G)` against arbitrary envelope `env` on `Band.near` (`M.overhead ≤ 2489`). -/
+/-- Build a `NormalPiece` for `T(G)` against arbitrary envelope `env` on `Band.near` (`M.overhead ≤ 2500`). -/
 theorem normal_piece_of_rows {env : Shape} (henvJB : env.J ≤ env.B)
     {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
@@ -414,13 +416,13 @@ theorem normal_piece_of_rows {env : Shape} (henvJB : env.J ≤ env.B)
         plan plan.count (normalShapeEnv env plan) a s τ scale k)
     (heStop : plan.history (plan.count - 1) 0 < (eStop + 1 : ℚ))
     (hvStop : plan.history (plan.count - 1) 1 < (vStop + 1 : ℚ))
-    (hi : M.overhead.toNat ≤ 2489)
+    (hi : M.overhead.toNat ≤ 2500)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (prime : Prime G) (slope : G.natDegree = 1)
     (hjd : jetDegree G ≤ a) (hsd : seedDegree G ≤ s)
     (wide : ∀ i : Fin plan.count,
-      HelperSource.WidthGuard (plan.bank i) 179604 M.overhead.toNat (plan.reserve i))
+      HelperSource.WidthGuard (plan.bank i) 179594 M.overhead.toNat (plan.reserve i))
     (rows : ∀ i : Fin plan.count,
       ∃ Q ∈ evaluated Crt (word M) (plan.bank i).shape (plan.cutoff M.overhead.toNat i), ¬ G ∣ Q) :
     Nonempty (NormalPiece F Crt env

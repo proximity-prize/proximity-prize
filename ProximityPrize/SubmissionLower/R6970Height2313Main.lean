@@ -1,5 +1,7 @@
 import ProximityPrize.SubmissionLower.Z6969Pack0560
 import ProximityPrize.SubmissionLower.Z6969Pack0590
+import ProximityPrize.SubmissionLower.Band94_Prefix560
+import ProximityPrize.SubmissionLower.Band94_RescueGeometry
 
 section ZMerged_R6970Height2313Rates
 set_option Elab.async false
@@ -21,7 +23,7 @@ set_option maxRecDepth 18000
 set_option backward.isDefEq.respectTransparency false
 
 namespace Lower6960.Prefix6969Rates
-open Far6969RescueGeometry (Model Family label_injective OnMark)
+open Far6969RescueGeometry594 (Model Family label_injective OnMark)
 open Finset Polynomial ProximityPrize.Benchmark
 open P1 (K I node p)
 open K1_14 (Shape FX Seeds)
@@ -38,9 +40,9 @@ open K1_14_2_5 (clear_equation factor_cover)
 open K1_14_3_6 (power totalCap topCap)
 open scoped Classical BigOperators
 
-private abbrev agreement : ℕ := 179604
+private abbrev agreement : ℕ := 179594
 private abbrev blockLength : ℕ := 262144
-abbrev endpointDegree : ℕ := 133560
+abbrev endpointDegree : ℕ := 133571
 
 structure FixedWord (w : I → K) (U : Finset K) (s : K → (Polynomial K)) (d : ℕ) : Prop where
   distinct : Set.InjOn s (U : Set K)
@@ -129,7 +131,7 @@ private theorem weights {s d : ℕ} (hs : s ≤ d) (hd : d < agreement)
     _ ≤ (blockLength : ℚ) * ((d : ℚ) / agreement) :=
       mul_le_mul (by exact_mod_cast Nat.sub_le blockLength s) hfrac (by positivity) (by positivity)
     _ = density * d := by ring
-private theorem rho_at_endpoint {d : ℕ} (hl : 131071 ≤ d) (hh : d ≤ 133560) :
+private theorem rho_at_endpoint {d : ℕ} (hl : 131071 ≤ d) (hh : d ≤ 133571) :
     rho d ≤ density * d := by
   have hdA : d < agreement := hh.trans_lt (by decide)
   have hdN : d ≤ blockLength := hh.trans (by decide)
@@ -138,8 +140,8 @@ private theorem rho_at_endpoint {d : ℕ} (hl : 131071 ≤ d) (hh : d ≤ 133560
     have hp : (0 : ℚ) < ((agreement - d : ℕ) : ℚ) := by exact_mod_cast Nat.sub_pos_of_lt hdA
     apply (div_le_iff₀ hp).mpr
     rw [Nat.cast_sub hdN, Nat.cast_sub hdA.le]
-    change (262144 : ℚ) - d ≤ 17 * ((179604 : ℚ) - d)
-    have hQ : (d : ℚ) ≤ 133560 := by exact_mod_cast hh
+    change (262144 : ℚ) - d ≤ 17 * ((179594 : ℚ) - d)
+    have hQ : (d : ℚ) ≤ 133571 := by exact_mod_cast hh
     linarith only [hQ]
   have hDensity : 1 ≤ density := by
     apply (le_div_iff₀ (show (0 : ℚ) < (agreement : ℚ) by positivity)).mpr
@@ -157,7 +159,7 @@ private theorem taylorPower_cast {g : ℕ} (hg : 0 < g) :
   rfl
 private theorem regular_count {n g H d : ℕ} {U : Finset K} {s : K → Polynomial K} {w}
     (A : K1_14_2_4.RegularChart U s g H n) (hw : FixedWord w U s d)
-    (hg : 0 < g) (hl : 131071 ≤ d) (hh : d ≤ 133560) :
+    (hg : 0 < g) (hl : 131071 ≤ d) (hh : d ≤ 133571) :
     (U.card : ℚ) ≤ (2 * density * d * (taylorPower g : ℚ) + rho d) * H + 1 := by
   have hbound : 0 ≤ (2 * density * d * (taylorPower g : ℚ) + rho d) * (H : ℚ) := by
     unfold rho
@@ -213,7 +215,7 @@ private theorem regular_count {n g H d : ℕ} {U : Finset K} {s : K → Polynomi
 /-- Degree and agreement at the new upper height, for an arbitrary set
 of marks from the actual anchored family. -/
 theorem fixed_word {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
-    (hi : M.overhead.toNat≤2489) {T : Finset K} (hT : T⊆Γ) :
+    (hi : M.overhead.toNat≤2500) {T : Finset K} (hT : T⊆Γ) :
     FixedWord M.word T F.scalar endpointDegree where
   distinct := F.distinct.mono hT
   degree := by
@@ -221,7 +223,7 @@ theorem fixed_word {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     rcases (F.mark γ (hT hγ)).scalar_degree with zero | bound
     · simp [zero]
     · change ((F.scalar γ).natDegree : ℤ)≤131071+M.overhead at bound
-      change (F.scalar γ).natDegree≤133560
+      change (F.scalar γ).natDegree≤133571
       omega
   hits := by
     intro γ hγ
@@ -239,7 +241,7 @@ def CurveTariff {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ) : Prop 
     (T.card : ℚ)≤curveUnit g*H+g
 
 theorem curve_tariff {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
-    (hi : M.overhead.toNat≤2489) : CurveTariff F := by
+    (hi : M.overhead.toNat≤2500) : CurveTariff F := by
   intro T hT J g H hg hgLimit hcurve _ hmarks
   obtain ⟨U,hU,hexc,n,⟨A⟩⟩ := regular_chart T M.label F.scalar J g H hg
     (hgLimit.trans_lt (by decide)) hcurve (label_injective M).injOn hmarks
@@ -369,7 +371,7 @@ def persistentTop (d B J : ℕ) : ℚ :=
 private theorem persistentTotal_nonneg (d B : ℕ) : 0 ≤ persistentTotal d B := by
   unfold persistentTotal siteRatio
   positivity
-private theorem caps_weighted {d m B J : ℕ} (hl : 131071 ≤ d) (hh : d ≤ 133560)
+private theorem caps_weighted {d m B J : ℕ} (hl : 131071 ≤ d) (hh : d ≤ 133571)
     (hm : m ≤ d) (hJ : 0 < J) :
     let t := max 1 (d-m)
     siteRatio m * totalCap t B ≤ persistentTotal d B ∧
@@ -406,7 +408,7 @@ private theorem caps_weighted {d m B J : ℕ} (hl : 131071 ≤ d) (hh : d ≤ 13
       _ = (siteRatio m * t) * (2*J-1 : ℕ) := by push_cast; ring
       _ ≤ _ := mul_le_mul_of_nonneg_right hLambda (Nat.cast_nonneg _)
 private theorem persistent_regular {w T s d B J} (hw : FixedWord w T s d)
-    (hl : 131071 ≤ d) (hh : d ≤ 133560) (hJ : 0 < J)
+    (hl : 131071 ≤ d) (hh : d ≤ 133571) (hJ : 0 < J)
     (f : Row 2) (hf : Irreducible f) (hfpos : 0 < f.degreeOf 1)
     (hb : f.totalDegree ≤ B) (hj : f.degreeOf 1 ≤ J)
     (hreg : ∀ γ ∈ T, RegularAt 1 f (extend (s γ))) :
@@ -464,7 +466,7 @@ def fixedFee (B J : ℕ) : ℕ :=
   (mix B J (persistentTotal endpointDegree B) (persistentTop endpointDegree B J)).ceil.toNat+B^2
 
 theorem fixed_count {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
-    (hi : M.overhead.toNat≤2489) {B J : ℕ} (guard : ODEGuard B J)
+    (hi : M.overhead.toNat≤2500) {B J : ℕ} (guard : ODEGuard B J)
     (G : ODE) (caps : ODECaps G B J) {T : Finset K} (hT : T⊆Γ)
     (roots : ∀ γ∈T,fixedAt G (F.scalar γ)=0) :
     T.card≤fixedFee B J := by
@@ -499,7 +501,7 @@ set_option maxRecDepth 18000
 set_option backward.isDefEq.respectTransparency false
 
 namespace Lower6960.Prefix6969Rates
-open Far6969RescueGeometry (Model Family label_injective OnMark)
+open Far6969RescueGeometry594 (Model Family label_injective OnMark)
 open Finset Polynomial
 open K1 (K p)
 open K1_14 (Seeds graphEval)
@@ -681,7 +683,7 @@ open K1_14_2 (ODE fixedAt)
 open K1_14_2_2 (ODECaps CutCover)
 open P1_7_4 (ODEGuard)
 open P1_7_4_3 (mix)
-open Far6969RescueGeometry (Model Family)
+open Far6969RescueGeometry594 (Model Family)
 
 inductive Band
   | near
@@ -690,15 +692,15 @@ inductive Band
 namespace Band
 
 def last : Band → ℕ
-  | near => 2489
+  | near => 2500
   | middle => 2823
 
-def lambda (b : Band) : ℚ := ((262144 : ℚ) / 179604) * (131071+b.last : ℕ)
-def mu (b : Band) : ℚ := ((262144 - (131071+b.last) : ℕ) : ℚ) / (179604 - (131071+b.last) : ℕ)
+def lambda (b : Band) : ℚ := ((262144 : ℚ) / 179594) * (131071+b.last : ℕ)
+def mu (b : Band) : ℚ := ((262144 - (131071+b.last) : ℕ) : ℚ) / (179594 - (131071+b.last) : ℕ)
 
 def fixedFee : Band → ℕ → ℕ → ℕ
   | near => Prefix6969Rates.fixedFee
-  | middle => Prefix6969MiddleRates.fixedFee
+  | middle => Prefix6969MiddleRates594.fixedFee
 
 theorem fixedFee_eq (b : Band) (B J : ℕ) :
     b.fixedFee B J = (mix B J (b.mu+2*b.lambda*(B-1 : ℕ))
@@ -712,7 +714,7 @@ theorem fixedFee_eq (b : Band) (B J : ℕ) :
     have hm : Prefix6969Rates.siteRatio Prefix6969Rates.endpointDegree=Band.mu .near := rfl
     unfold Prefix6969Rates.fixedFee Prefix6969Rates.persistentTop Prefix6969Rates.persistentTotal
     rw [he,hl,hm]
-  · exact Prefix6969Middle.fixedFee_eq B J
+  · exact Prefix6969Middle594.fixedFee_eq B J
 
 theorem lambda_nonneg (b : Band) : 0 ≤ b.lambda := by cases b <;> decide +kernel
 theorem mu_nonneg (b : Band) : 0 ≤ b.mu := by cases b <;> decide +kernel
@@ -723,11 +725,11 @@ theorem fixed_count (b : Band) {u deleted} {M : Model u deleted} {Γ} (F : Famil
     (roots : ∀ γ∈T, fixedAt G (F.scalar γ)=0) : T.card ≤ b.fixedFee B J := by
   cases b
   · exact Prefix6969Rates.fixed_count F hi guard G caps hT roots
-  · exact Prefix6969MiddleRates.fixed_count F hi guard G caps hT roots
+  · exact Prefix6969MiddleRates594.fixed_count F hi guard G caps hT roots
 
 def curveUnit : Band → ℕ → ℚ
   | near => Prefix6969Rates.curveUnit
-  | middle => Prefix6969MiddleRates.curveUnit
+  | middle => Prefix6969MiddleRates594.curveUnit
 
 structure RateOK (b : Band) (a h : ℚ) : Prop where
   degree : ((p+1 : ℕ) : ℚ)/81 ≤ a
@@ -744,7 +746,7 @@ theorem curve_count (b : Band) {u del} {M : Model u del} {Γ}
   cases b
   · exact Prefix6969Rates.rated_curve_count F (Prefix6969Rates.curve_tariff F hi)
       ⟨hu.degree, hu.height, hu.interpolation⟩ C hglobal hdegree hp
-  · exact Prefix6969MiddleRates.rated_curve_count F (Prefix6969MiddleRates.curve_tariff F hi)
+  · exact Prefix6969MiddleRates594.rated_curve_count F (Prefix6969MiddleRates594.curve_tariff F hi)
       ⟨hu.degree, hu.height, hu.interpolation⟩ C hglobal hdegree hp
 
 end Band
@@ -832,9 +834,9 @@ def initialMass (s : Plan) : Mass := fun k => s.initialCap k
 def history (s : Plan) (i : ℕ) : Mass := s.historyValues.getD i s.initialMass
 
 def freeCutoff (s : Plan) (h : ℕ) (i : Fin s.count) : ℕ :=
-  cutoffCount (s.bank i).shape 179604 h (s.reserve i) - 1
+  cutoffCount (s.bank i).shape 179594 h (s.reserve i) - 1
 
-abbrev helperCutoff (s : Plan) (h : ℕ) : ℕ := s.head.top h - 1
+abbrev helperCutoff (s : Plan) (h : ℕ) : ℕ := (Research6969.PhysicalWindowA.top 179594 s.head h) - 1
 
 structure Valid (s : Plan) : Prop where
   reserve_pos : ∀ i : Fin s.count, 0 < i.val → 0 < s.reserve i
@@ -852,9 +854,9 @@ structure Valid (s : Plan) : Prop where
         s.history (i.val+1) k
 
 structure Sources (s : Plan) (first last : ℕ) (outer : P1_7.Bank) (extra a low floor : ℕ) : Prop where
-  free : ∀ i, TransitionSources.Free first (s.reserve i) (s.bank i)
+  free : ∀ i, Research6969.TransitionSources594.Free first (s.reserve i) (s.bank i)
   rank : P3_7_1.BankOK s.head.bank
-  width : WidthGuard s.head.bank 179604 first s.head.reserve
+  width : WidthGuard s.head.bank 179594 first s.head.reserve
   reserve_fit : 2*s.head.reserve ≤ s.head.bank.shape.B
   narrow : s.head.bank.shape.J < 131071-last
   seed_small : s.head.bank.shape.U < K1.p
@@ -869,7 +871,7 @@ structure Sources (s : Plan) (first last : ℕ) (outer : P1_7.Bank) (extra a low
   seed : s.head.seed = low+1
   extra_fit : extra ≤ 131071-last-1
   degree : 0 < a
-  physical : ∃ ends, Cover (Triangular s.head) last first ends
+  physical : ∃ ends, Cover (Research6969.PhysicalWindowA.Triangular 179594 s.head) last first ends
 
 end Plan
 
@@ -911,7 +913,7 @@ open K1_14_2_2 (RowCaps Active dual orderOn FixedPart)
 open K1_14_2_2R (chainCompatible)
 open HelperPrefix (timesShape)
 open MainPrefixSource (hasse_at_mark)
-open Far6969RescueGeometry (Model Family word OnMark contact_at_mark zero_of_contact)
+open Far6969RescueGeometry594 (Model Family word OnMark contact_at_mark zero_of_contact)
 open DifferentialContact (Native)
 open PrefixRows (Prepared)
 open P1_7_4 (ODEGuard degreeVector introJump introWeight)
@@ -938,9 +940,9 @@ theorem rows_from_prepared {u deleted} {M : Model u deleted} {Γ} (F : Family M 
     (P : Fin sched.count → Jet)
     (inside : ∀ i, P i ∈ evaluated Crt (word M) (freeShape i) (sched.freeCutoff M.overhead.toNat i))
     (free_width : ∀ i, sched.freeCutoff M.overhead.toNat i + 2*M.overhead.toNat*reserve i <
-      (freeShape i).m*179604)
+      (freeShape i).m*179594)
     (head_width : sched.helperCutoff M.overhead.toNat+2*M.overhead.toNat*sched.head.reserve <
-      sched.head.bank.shape.m*179604)
+      sched.head.bank.shape.m*179594)
     (out : Prepared P freeShape copies
       (evaluated Crt (word M) sched.head.bank.shape (sched.helperCutoff M.overhead.toNat))
       sched.head.bank.shape) :
@@ -1026,7 +1028,7 @@ open P1_7_4 (degreeVector introJump introWeight)
 open P1_7_4_1 (SectionGeometry IntroFactors factorDegree factorMass factorMass_mono factorTariff
   weightedDegree tariff_step ordinary_charge residual_tariff collect proper_cover own_J_le_B own_caps retained_mass
   Stripped initial_factors strip)
-open Far6969RescueGeometry (Model Family OnMark label_injective zero_of_contact)
+open Far6969RescueGeometry594 (Model Family OnMark label_injective zero_of_contact)
 open P1_7_4_1 (irreducible_cut terminal_piece)
 open P0_10R_1 (seed_projection)
 open scoped Classical BigOperators
@@ -1315,22 +1317,22 @@ open K1_14_2_2 (RowCaps Active dual mass mass_mono sectionDegree CutCover weight
 open K1_14_3 (Surface Parent)
 open P0_10R.Bridge (surfaceOf parent_of_dual)
 open P1_7_4 (Mass massQ massQ_mono pairedCap)
-open Far6969RescueGeometry (Model Family OnMark OnSurface word contact_at_mark zero_of_contact)
+open Far6969RescueGeometry594 (Model Family OnMark OnSurface word contact_at_mark zero_of_contact)
 open HighCore82258_3 (envelope_caps)
-open Lower6960.Far6969RescueGeometry (proper_cut)
+open Lower6960.Far6969RescueGeometry594 (proper_cut)
 open scoped Classical BigOperators
 
-def terminalCutoff : ℕ := terminalShape.m*179604-1
+def terminalCutoff : ℕ := terminalShape.m*179594-1
 def TerminalFits (s : Shape) : Prop :=
   0<s.m ∧ s.B≤terminalShape.B ∧ s.J≤terminalShape.J ∧ s.U≤terminalShape.U
 def TerminalPass {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I→L) (J : Ideal Ambient) : Prop :=
-  ∀ s, TerminalFits s → ∀ P∈evaluated Crt w s (s.m*179604-1),toJet P∈J
+  ∀ s, TerminalFits s → ∀ P∈evaluated Crt w s (s.m*179594-1),toJet P∈J
 
 /-- A parent that fails any terminal bank provides a proper row inside
 the single envelope used by the geometric cut bill. -/
 theorem terminal_failure {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I→L)
     {J : Ideal Ambient} (failed : ¬ TerminalPass Crt w J) :
-    ∃ (s : Shape) (P : Jet), 0<s.m ∧ P∈evaluated Crt w s (s.m*179604-1) ∧
+    ∃ (s : Shape) (P : Jet), 0<s.m ∧ P∈evaluated Crt w s (s.m*179594-1) ∧
       RowCaps P terminalShape ∧ toJet P∉J := by
   classical
   unfold TerminalPass at failed
@@ -1342,7 +1344,7 @@ theorem terminal_failure {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I→L
   exact ⟨b.trans sb,v.trans sj,u.trans su⟩
 
 def SurfacePass {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I→L) (q : Surface) : Prop :=
-  ∀ s, TerminalFits s → ∀ P∈evaluated Crt w s (s.m*179604-1),P∈q.asIdeal
+  ∀ s, TerminalFits s → ∀ P∈evaluated Crt w s (s.m*179594-1),P∈q.asIdeal
 
 theorem SurfacePass.original {h : ℕ} {D : PoleData h} {Crt : CRTLift D} {w : I→L}
     {q : Surface} (pass : SurfacePass Crt w q) :
@@ -1477,7 +1479,7 @@ theorem Initial.marked_cutter {u deleted} {M : Model u deleted} {Γ} {F : Family
     apply zero_of_contact (r:=0)
     exact contact_at_mark R.family Crt noPole
       (fun δ hd=>residues δ (mem_filter.mp hd).1) inside
-      (by simpa only [Nat.mul_zero,Nat.add_zero] using Nat.sub_lt (Nat.mul_pos sm (by decide : 0<179604)) (by decide : 0<1)) γ hγ
+      (by simpa only [Nat.mul_zero,Nat.add_zero] using Nat.sub_lt (Nat.mul_pos sm (by decide : 0<179594)) (by decide : 0<1)) γ hγ
 
 theorem Initial.cutCover {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} {R : Rows sched F Crt} (ini : Initial R)
@@ -1592,7 +1594,7 @@ open K1_14_1 (PoleData CRTLift MarkResidues nodeL)
 open K1_14_2 (Ambient)
 open K1_14_2_2 (mass mass_mono weight dot CutCover emptyCut)
 open P1_7_4 (Mass massQ massQ_mono dotQ pairedCap weightedBill bill_bound)
-open Far6969RescueGeometry (Model Family OnMark label_injective beforeCuts)
+open Far6969RescueGeometry594 (Model Family OnMark label_injective beforeCuts)
 open scoped Classical BigOperators
 
 
@@ -1811,7 +1813,7 @@ open K1 (p)
 open K1_14_2 (Ambient)
 open K1_14_2_2 (mass)
 open P1_7_4 (Mass dotQ weightedBill running)
-open Far6969RescueGeometry (beforeCuts)
+open Far6969RescueGeometry594 (beforeCuts)
 open scoped BigOperators
 
 structure Pricing where
@@ -1918,9 +1920,9 @@ open Finset
 open K1_14 (Jet)
 open K1_14_1 (PoleData CRTLift MarkResidues evaluated evaluated_mono evaluated_shape nodeL)
 open K1_14_2_2_2_1 (jetDegree seedDegree)
-open Far6969RescueGeometry (Model Family word)
+open Far6969RescueGeometry594 (Model Family word)
 open PrefixRows (Common)
-open _root_.Lower6960.Prefix6969KnownHelper
+open _root_.Lower6960.Prefix6969KnownHelper594
 open Research6969.PhysicalWindow
 open Research6966
 
@@ -1935,7 +1937,7 @@ theorem rows {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     (residues : ∀ γ∈Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G)
     (known : Common (evaluated Crt (word M) outer.shape
-      (HelperSource.cutoffCount outer.shape 179604 M.overhead.toNat 10-1)) G)
+      (HelperSource.cutoffCount outer.shape 179594 M.overhead.toNat 10-1)) G)
     (degree : a ≤ jetDegree G) (seed : low ≤ seedDegree G)
     (physical : floor ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
       (131071-M.overhead.toNat-1) phys.raw) :
@@ -1946,20 +1948,20 @@ theorem rows {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
   let h := M.overhead.toNat
   have shape : sched.head = ⟨sched.head.bank, sched.head.reserve, a+1, 2, floor+extra, low+1⟩ := by
     rw [← source.level, ← source.slope, ← source.weight, ← source.seed]
-  have hw := HelperSource.width_at_height _ 179604 first h _ lo (by omega) source.reserve_fit source.width
+  have hw := HelperSource.width_at_height _ 179594 first h _ lo (by omega) source.reserve_fit source.width
   obtain ⟨ends, cover⟩ := source.physical
   obtain ⟨left, right, hlo, hhi, rmax, cert⟩ := covered cover lo hi
   have narrow := source.narrow.trans_le (Nat.sub_le_sub_left rmax 131071)
   have nz := restricted_nonzero sched.head hh hm hlo hhi narrow
     (show 0 < sched.head.slope from source.slope.symm ▸ by decide) cert source.rank hw Crt (word M)
   have above : restricted sched.head Crt (word M) ≤ evaluated Crt (word M) outer.shape
-      (HelperSource.cutoffCount outer.shape 179604 h 10-1) := by
+      (HelperSource.cutoffCount outer.shape 179594 h 10-1) := by
     intro P hp
     refine evaluated_mono Crt (word M) (s := sched.head.bank.shape) (s' := outer.shape)
       source.same_m source.same_ord source.same_slope source.seed_le ?_ hp
-    change sched.helperCutoff h ≤ HelperSource.cutoffCount outer.shape 179604 h 10-1
-    change sched.head.bank.shape.m * 179604 - 2*h*sched.head.reserve - 1 ≤
-      outer.shape.m * 179604 - 2*h*10 - 1
+    change sched.helperCutoff h ≤ HelperSource.cutoffCount outer.shape 179594 h 10-1
+    change sched.head.bank.shape.m * 179594 - 2*h*sched.head.reserve - 1 ≤
+      outer.shape.m * 179594 - 2*h*10 - 1
     rw [source.same_m]
     exact Nat.sub_le_sub_right
       (Nat.sub_le_sub_left (Nat.mul_le_mul_left (2*h) source.reserve_le) _) 1
@@ -1978,12 +1980,12 @@ theorem rows {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     (fun i => evaluated_shape Crt (word M) (inside i)) nz
     (fun _ mem => evaluated_shape Crt (word M) mem) unique
   have fw (i : Fin sched.count) : sched.freeCutoff h i + 2*h*sched.reserve i <
-      (sched.freeShape i).m*179604 := by
-    have w := HelperSource.width_at_height _ 179604 first h _ lo (by omega)
+      (sched.freeShape i).m*179594 := by
+    have w := HelperSource.width_at_height _ 179594 first h _ lo (by omega)
       (source.free i).reserve_fit (source.free i).width
-    exact FreeSource.buffered_fit _ 179604 h _ w
+    exact FreeSource.buffered_fit _ 179594 h _ w
   obtain ⟨R, outEq⟩ := rows_from_prepared F Crt valid noPole residues P inside fw
-    (FreeSource.buffered_fit _ 179604 h _ hw) out
+    (FreeSource.buffered_fit _ 179594 h _ hw) out
   exact ⟨R, outEq.trans eq⟩
 
 end
@@ -2036,7 +2038,7 @@ open K1_14_2_2 (mass mass_mono ODECaps)
 open K1_14_3 (Surface Parent)
 open P1_7_4 (ODEGuard Mass massQ dotQ dotQ_mono_mass massQ_mono dotQ_scale_add)
 open HighCore82268JointRank (fixed_fee_linear)
-open Far6969RescueGeometry (Model Family OnMark OnSurface word beforeCuts)
+open Far6969RescueGeometry594 (Model Family OnMark OnSurface word beforeCuts)
 open P1_7_4_3 (mix)
 open scoped Classical BigOperators
 open Research6970.Height2313.Lower6960.Prefix6969Rates (curveMarks mem_curveMarks)
@@ -2231,7 +2233,7 @@ open K1_14_2 (toJet)
 open K1_14_2_2_2_1 (jetDegree seedDegree)
 open K1_14_3 (Surface Parent)
 open P1_7_4 (massQ)
-open Far6969RescueGeometry (Model Family word OnSurface)
+open Far6969RescueGeometry594 (Model Family word OnSurface)
 open PrefixRows (Common)
 open Research6966
 
@@ -2249,7 +2251,7 @@ theorem main_prefix {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     (residues : ∀ γ∈Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G)
     (known : Common (evaluated Crt (word M) outer.shape
-      (HelperSource.cutoffCount outer.shape 179604 M.overhead.toNat 10-1)) G)
+      (HelperSource.cutoffCount outer.shape 179594 M.overhead.toNat 10-1)) G)
     (degree : a ≤ jetDegree G) (seed : low ≤ seedDegree G)
     (physical : floor ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)
       (131071-M.overhead.toNat-1) phys.raw) :
@@ -2298,10 +2300,10 @@ private theorem unit_eq (b : Band) (g : ℕ) :
       Band.mu .near = _
     unfold slope constant Band.lambda Band.mu Prefix6969Rates.density
     norm_num [Band.last, Prefix6969Rates.endpointDegree, Prefix6969Rates.siteRatio]; ring
-  · change (2*(g:ℚ)-1)*(1+2*Prefix6969MiddleRates.density*Prefix6969MiddleRates.endpointDegree)+
-      Prefix6969Middle.mu = _
-    unfold slope constant Band.lambda Band.mu Prefix6969MiddleRates.density
-    norm_num [Band.last, Prefix6969MiddleRates.endpointDegree, Prefix6969Middle.mu, Prefix6969MiddleRates.siteRatio]; ring
+  · change (2*(g:ℚ)-1)*(1+2*Prefix6969MiddleRates594.density*Prefix6969MiddleRates594.endpointDegree)+
+      Prefix6969Middle594.mu = _
+    unfold slope constant Band.lambda Band.mu Prefix6969MiddleRates594.density
+    norm_num [Band.last, Prefix6969MiddleRates594.endpointDegree, Prefix6969Middle594.mu, Prefix6969MiddleRates594.siteRatio]; ring
 
 private theorem unit_nonneg (b : Band) {g : ℕ} (pg : 0 < g) :
     0 ≤ b.curveUnit g := by

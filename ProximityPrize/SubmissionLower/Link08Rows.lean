@@ -1,7 +1,7 @@
 import ProximityPrize.SubmissionLower.MidGlue
 
 /-!
-Nine seed intervals for the first exceptional divisor at heights 2490 through 2841.
+Nine seed intervals for the first exceptional divisor at heights 2501 through 2863.
 There are two quadratic intervals, three cubic intervals and one for each
 degree from four through seven. Each pair of avoiding banks charges the loss
 at the lower seed endpoint. The first bank has reserve zero. The order of

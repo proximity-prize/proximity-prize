@@ -36,7 +36,7 @@ theorem ordinary_eq (b:ℕ):Crit01.ordinary b = «Y» b:=by
   rw [Crit01.ordinary,eq,«Y»]
 
 theorem lower_edge (hm:Messages6979 w Δ s) (hi:Irreducible f)
-    (box:InBox (shape4 f) ⟨311,134,41⟩) (ht: (shape4 f).t = 0)
+    (box:InBox (shape4 f) ⟨324,140,43⟩) (ht: (shape4 f).t = 0)
     (rep:Proof05.Represents f (liftLower D)) (here: ∀ a ∈ Δ,f ∈ mark s a) :
     ((lowEdge s Δ D).card:ℝ) ≤ (↑((shape4 f).b^2:ℕ):ℝ) * «Y» (shape4 f).b:=by
   have sub:lowEdge s Δ D ⊆ Crit01.lowerBoundary Δ s (liftLower D):=by
@@ -74,7 +74,7 @@ theorem edge_sub (Δ:Finset K) (s:Messages) (f:Jets) :
   rw [Crit02.prime_mark]
   exact ⟨inc,no_predecessor inc bad⟩
 
-theorem failed_section (pair:Proof06.Pair f (pderiv 3 f)) (cap: (shape4 f).b ≤ 311)
+theorem failed_section (pair:Proof06.Pair f (pderiv 3 f)) (cap: (shape4 f).b ≤ 324)
     (h: (Ideal.span {f,pderiv 3 f}).IsMinimalPrime P) :
     ∃ x:Jets,(shape4 x).b ≤ (shape4 f).b ∧ x ∉ P ∧
       ∀ a ∈ failed Δ s f P,Solve15.cut P x ≤ mark s a:=by
@@ -94,7 +94,7 @@ theorem failed_section (pair:Proof06.Pair f (pderiv 3 f)) (cap: (shape4 f).b ≤
     ⟨(mem_filter.mp ha).2.1,on _ (mem_filter.mp ha).2.1⟩⟩
 
 theorem upper_edge (hm:Messages6979 w Δ s) (hi:Irreducible f)
-    (box:InBox (shape4 f) ⟨311,134,41⟩) (ht:0 < (shape4 f).t) :
+    (box:InBox (shape4 f) ⟨324,140,43⟩) (ht:0 < (shape4 f).t) :
     ((edge s Δ f).card:ℝ) ≤ boundaryPrice (shape4 f).b:=by
   have hb:1 ≤ (shape4 f).b:=one_le_totalDegree_of_irreducible hi
   obtain ⟨pair,bd,_⟩:= (Crit01.slope hi box ht).pair_derivative hi ht

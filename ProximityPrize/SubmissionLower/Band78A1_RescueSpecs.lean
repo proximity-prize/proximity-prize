@@ -22,8 +22,8 @@ open K1_14_2 (Ambient toJet)
 open K1_14_2_2 (Active mass)
 open K1_14_3 (Surface Parent)
 open _root_.Lower6960 _root_.Research6969 Research6966
-open Far6969RescueGeometry (Model Family word OnSurface)
-open Koala6978.Band78.PacketS2 (Packet reprice)
+open Far6969RescueGeometry594 (Model Family word OnSurface)
+open Koala6978.Band78.PacketS2A (Packet reprice)
 open Koala6978.Band78.RescueCore (NormalPiece)
 open Koala6978.Band78.NormalMergeS2 (merge_packet_s2)
 open Koala6978.Band78.CaseI2Core (BookS2 fitsBookS2 fitsAnyBookS2)
@@ -79,7 +79,7 @@ def booksS2 : List BookS2 := [
 
 theorem packet_split_s2 {prof : Profile} {u del} {M : Model u del} {Γ : Finset K}
     {F : Family M Γ} {D : PoleData M.overhead.toNat} {Crt : CRTLift D}
-    (R : Rows prof F Crt) (hi : M.overhead.toNat ≤ 2489)
+    (R : Rows prof F Crt) (hi : M.overhead.toNat ≤ 2500)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {rc : Fin 4 → ℕ} {newLoss newPrefix : ℕ} (cell : Early80.Cert prof rc newLoss)
@@ -122,7 +122,7 @@ theorem packet_split_s2 {prof : Profile} {u del} {M : Model u del} {Γ : Finset 
 
 theorem count_of_fitsAnyBookS2 {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2380 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2489)
+    (lo : 2400 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2500)
     (noPole : ∀ i : I, (poleProduct D).eval (algebraMap K L (K1.node i)) ≠ 0)
     (res : ∀ z ∈ Γ, MarkResidues D (M.label z) (F.scalar z))
     {pc dc wc oC sC fP eP vP : ℕ}
@@ -137,6 +137,7 @@ theorem count_of_fitsAnyBookS2 {u del} {M : Model u del} {Γ : Finset K} (F : Fa
   simp only [Bool.and_eq_true, Nat.ble_eq, Nat.add_eq, Nat.mul_eq, Nat.sub_eq] at hbk
   obtain ⟨⟨⟨hbg, hbmw⟩, hax⟩, hbf⟩ := hbk
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hmem
+  have lo : 2399 ≤ M.overhead.toNat := Nat.le_trans (by decide : 2399 ≤ 2400) lo
   rcases hmem with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
   · exact count_29 F Crt (reprice P hbg hbmw hax (by dsimp only [book_29] at hbf ⊢; omega)) lo hi noPole res
   · exact count_16 F Crt (reprice P hbg hbmw hax (by dsimp only [book_16] at hbf ⊢; omega)) lo hi noPole res

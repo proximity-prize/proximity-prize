@@ -25,25 +25,25 @@ variable {w:Word} {Γ seed:Labels} {s:Scalar} {R:Row 4}
     {H:Head w} {S:Finset NativeJets}
 
 def baseCap (f:NativeJets):ℕ:=
-  1890838075846440 * ((shape4 f).b + 4*(shape4 f).j) / 121
+  2077100000000000 * ((shape4 f).b + 4*(shape4 f).j) / 121
 
-def extraCap (f:NativeJets):ℕ:=1236256091752390 * Join03.ν f / 63
+def extraCap (f:NativeJets):ℕ:=510000000000000 * Join03.ν f / 63
 
 def deletionCap (w:Word) (f:NativeJets):ℕ:=
   baseCap f + if delay w f ≤ 89 then extraCap f else 0
 
 theorem base_rate (f:NativeJets) :
-    121 * baseCap f ≤ 1890838075846440 * ((shape4 f).b + 4*(shape4 f).j):=by
+    121 * baseCap f ≤ 2077100000000000 * ((shape4 f).b + 4*(shape4 f).j):=by
   rw [Nat.mul_comm]
   exact Nat.div_mul_le_self _ _
 
 theorem extra_rate (f:NativeJets) :
-    63 * extraCap f ≤ 1236256091752390 * Join03.ν f:=by
+    63 * extraCap f ≤ 510000000000000 * Join03.ν f:=by
   rw [Nat.mul_comm]
   exact Nat.div_mul_le_self _ _
 
 theorem factor_caps (hp:Point Γ s R) (hS:RadicalFactors (Part21.generic R) S) :
-    (∑ f ∈ S,(shape4 f).b) ≤ 311 ∧ (∑ f ∈ S,(shape4 f).j) ≤ 134:=by
+    (∑ f ∈ S,(shape4 f).b) ≤ 324 ∧ (∑ f ∈ S,(shape4 f).j) ≤ 140:=by
   have h:=box_trans (box_dvd (row_nonzero hp.1) hS.2.2.1) hp.2.1
   have he:=sum_shape S (fun x => x) (fun f hf => (hS.1 f hf).ne_zero)
   unfold InBox at h
@@ -52,14 +52,14 @@ theorem factor_caps (hp:Point Γ s R) (hS:RadicalFactors (Part21.generic R) S) :
 
 /-- The full numerical envelope, before comparing any deletion count to it. -/
 theorem deletion_budget (w:Word) (hp:Point Γ s R) (hS:RadicalFactors (Part21.generic R) S) :
-    (∑ f ∈ S,deletionCap w f) ≤ 14884207986594933:=by
+    (∑ f ∈ S,deletionCap w f) ≤ 15895322471467925:=by
   have hb:=factor_caps hp hS
   have hd:=Join03.delay_budget S (delay w) (fun f hf => (hS.1 f hf).ne_zero)
     hS.2.1 (fun f _ => Join03.delay_spec w f)
   refine Part28.deletion_bound S (fun f => (shape4 f).b) (fun f => (shape4 f).j)
     (delay w) baseCap (deletionCap w) hb.1 hb.2 hd (fun f _ => base_rate f) ?_ ?_
   · intro f _
-    change 63 * (deletionCap w f - baseCap f) ≤ 1236256091752390 * Join03.ν f
+    change 63 * (deletionCap w f - baseCap f) ≤ 510000000000000 * Join03.ν f
     have h:=extra_rate f
     unfold deletionCap
     split <;> omega
@@ -81,16 +81,16 @@ theorem pool_count :
   card_biUnion_le.trans (sum_le_sum fun f hf => (D.info f hf).count)
 
 theorem pool_size (hp:Point Γ s R) (hS:RadicalFactors (Part21.generic R) S) :
-    D.pool.card ≤ 10098792:=by
+    D.pool.card ≤ 10525140:=by
   have hb:= (factor_caps hp hS).1
   calc
     _ ≤ _:=D.pool_count
-    _ ≤ ∑ f ∈ S,(shape4 f).b * (32160+311+1):=by
+    _ ≤ ∑ f ∈ S,(shape4 f).b * (32160+324+1):=by
       apply sum_le_sum
       intro f hf
       have h:= (single_le_sum (f:=fun x => (shape4 x).b) (fun _ _ => Nat.zero_le _) hf).trans hb
       exact Nat.mul_le_mul_left _ (by omega)
-    _ ≤ 10098792:=by rw [← sum_mul]; exact Nat.mul_le_mul_right _ hb
+    _ ≤ 10525140:=by rw [← sum_mul]; exact Nat.mul_le_mul_right _ hb
 
 def deleted (f:NativeJets):=
   (D.part f).filter fun a => ¬ ∃ P ∈ D.lists f,Accept w s ok a P
@@ -154,7 +154,7 @@ theorem groups (hp:Point Γ s R) (hS:RadicalFactors (Part21.generic R) S) :
       Part28.Groups (D.live ok) T (Accept w s ok) A ∧
       (∀ P ∈ T,Branch w P ∧ H.product ∉ P ∧ Chart s P (A P)) ∧
       (Γ \ seed).card ≤ (∑ f ∈ H.factors,(D.early f).card) +
-        (∑ f ∈ S,(D.deleted ok f).card) + 10098792 + ∑ P ∈ T,(A P).card:=by
+        (∑ f ∈ S,(D.deleted ok f).card) + 10525140 + ∑ P ∈ T,(A P).card:=by
   obtain ⟨T,hT,A,hg,hc⟩:=Part28.assign (D.live ok) D.pool (Accept w s ok)
     (fun _ => D.retained ok)
   refine ⟨T,hT,A,hg,?_,?_⟩
@@ -166,13 +166,13 @@ theorem groups (hp:Point Γ s R) (hS:RadicalFactors (Part21.generic R) S) :
     exact ⟨hb,fun he => D.avoidance ok (sub ha) (hr.1.native he),
       Join03.common_chart hb.prime ⟨a,ha⟩
         (fun b h => ⟨(hw b h).2.1.1,(hw b h).2.1.native⟩)⟩
-  · rw [D.accounting ok,Nat.add_assoc _ 10098792]
+  · rw [D.accounting ok,Nat.add_assoc _ 10525140]
     exact Nat.add_le_add_left (hc.trans (Nat.add_le_add_right (D.pool_size hp hS) _)) _
 
 /-- The uncovered part is a concrete sum of local excesses, measurable
 even before any geometric charge theorem is supplied. -/
 theorem deletion_excess (hp:Point Γ s R) (hS:RadicalFactors (Part21.generic R) S) :
-    (D.removed ok).card ≤ 14884207986594933 +
+    (D.removed ok).card ≤ 15895322471467925 +
       ∑ f ∈ S,((D.deleted ok f).card - deletionCap w f):=by
   rw [D.removed_count ok]
   refine le_trans ?_ (Nat.add_le_add_right (deletion_budget w hp hS) _)

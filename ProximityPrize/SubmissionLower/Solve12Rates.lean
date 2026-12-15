@@ -1,5 +1,4 @@
 import ProximityPrize.SubmissionLower.Solve12Pack
-import ProximityPrize.SubmissionLower.Proof08Tables
 
 /-!
 Recover an unrounded direct comparison at the actual chart, including
@@ -17,7 +16,7 @@ open Koala6978.Jet4.Subcase2bCore (B_A B_A_mono_left B_A_mono_right)
 open Part41 (ch chart clip residual bank lowerBox)
 open Proof07 (Eligible PairCheck Packing dot smallCost)
 open Proof07.Retained (vFull vDiv)
-open Proof08 (Plan Allows Certified LowCertified certifiedDelay prefixPlan PrefixCase quota)
+open Proof08 (Plan Allows Certified LowCertified certifiedDelay quota)
 
 def Direct (z x:Shape) (u fee:ℕ):Prop:=
   (x.t = 0 → u * B_A (chart (lowerBox x)) (ch x) (clip (lowerBox x)) ≤ fee) ∧
@@ -26,14 +25,14 @@ def Direct (z x:Shape) (u fee:ℕ):Prop:=
 
 variable {p:Plan} {x y z r s:Shape} {m n u v e:ℕ}
 
-theorem cert_mono (x:Shape) (hn:0 < x.b+5*x.j) (hu:u ≤ v) (hv:v ≤ 63) :
+theorem cert_mono (x:Shape) (hn:0 < x.b+5*x.j) (hu:u ≤ v) (hv:v ≤ 66) :
     certifiedDelay x.b x.j u ≤ certifiedDelay x.b x.j v:=by
   refine max_le_max ?_ le_rfl
   obtain ⟨ha,hb⟩:= (Proof08.delay_exact hn hv).mp (le_refl _)
   exact (Proof08.delay_exact hn (hu.trans hv)).mpr ⟨ha,
     (Nat.mul_le_mul_left _ (Nat.add_le_add_left (Nat.mul_le_mul_right _ hu) _)).trans hb⟩
 
-theorem delay_ceiling (x:Shape) (hn:0 < x.b+5*x.j) (hv:v ≤ 63) :
+theorem delay_ceiling (x:Shape) (hn:0 < x.b+5*x.j) (hv:v ≤ 66) :
     certifiedDelay x.b x.j v ≤ 333:=by
   apply max_le
   · apply (Proof08.delay_exact hn hv).mpr
@@ -69,7 +68,7 @@ theorem enlarge {a a' :Shape} (ha:1 ≤ a.t)
 
 theorem ticket (cert:Certified p ∧ LowCertified p)
     (hx:Eligible ⟨p.X,p.Y,p.Z⟩ x) (hm:x.b+5*x.j ≤ p.M)
-    (hv:p.v ≤ z.b+5*z.j) (hz:z.b+5*z.j ≤ 63) (hc:InBox p.cut z) :
+    (hv:p.v ≤ z.b+5*z.j) (hz:z.b+5*z.j ≤ 66) (hc:InBox p.cut z) :
     ∃ n,Allows p x.b x.j n ∧ Direct z x 1 (1920*n+1919):=by
   obtain ⟨⟨hb,hj,ht⟩,hx₁,hx₂,h3,h2⟩:=hx
   change x.t ≤ p.Z at ht
@@ -136,67 +135,9 @@ theorem raise_pack (h:Packing r s) (u:ℕ):Packing r (raiseIndex s u):=by
       (Nat.mul_le_mul_left _ (Nat.sub_le_sub_right hle _))⟩
   exact ⟨more h.first,more h.second,more h.third⟩
 
-theorem simultaneous (mode:p = Proof08.full ∨ p = Proof08.divided)
-    (hz:z.b+5*z.j ≤ 63) (hv:p.v ≤ z.b+5*z.j)
-    (hx:Eligible bank x) (hm:x.b+5*x.j ≤ p.M) :
-    Direct z x p.u (smallCost p.a (raiseIndex ⟨p.p,p.r,0⟩ p.u) x):=by
-  have cert:Certified p ∧ LowCertified p:=by
-    rcases mode with rfl | rfl
-    · exact Proof08.full_cert
-    · exact Proof08.divided_cert
-  have fit:Eligible ⟨p.X,p.Y,p.Z⟩ x:=by
-    refine ⟨?_,hx.2⟩
-    have ht:=hx.2.2.2.1
-    rcases mode with rfl | rfl <;>
-      simp only [Proof08.full,Proof08.divided,InBox] at hm ⊢ <;> omega
-  have cut:InBox p.cut z:=by
-    rcases mode with rfl | rfl <;> exact ⟨Nat.zero_le _,Nat.zero_le _,Nat.zero_le _⟩
-  obtain ⟨n,ha,h⟩:=ticket cert fit hm hv hz cut
-  have hu:0 < p.u:=by rcases mode with rfl | rfl <;> decide
-  have hq:= (Or.resolve_left ha (fun h => hu.ne' h.1)).2
-  apply h.scale
-  have hg:p.u*1919 ≤ (1920*p.u)*x.j:=by
-    have h₁:=Nat.mul_le_mul_left (1920*p.u) hx.2.2.1
-    omega
-  calc
-    p.u*(1920*n+1919) = 1920*p.u*n + p.u*1919:=by ring
-    _ ≤ quota p x.b x.j + (1920*p.u)*x.j:=Nat.add_le_add hq hg
-    _ = _:=by
-      simp only [smallCost,raiseIndex,quota,Proof07.debit,add_mul,add_assoc]
-
-theorem full_item (hz:z.b+5*z.j ≤ 63) (hx:Eligible bank x) (hm:x.b+5*x.j < 300) :
-    Direct z x 315 (smallCost 32160 (raiseIndex vFull 315) x):=
-  simultaneous (p:=Proof08.full) (Or.inl rfl) hz (Nat.zero_le _) hx (Nat.le_of_lt_succ hm)
-
-theorem divided_item (hz:z.b+5*z.j ≤ 63) (h:InBox ⟨2,4,1⟩ z)
-    (hx:Eligible bank x) (hm:x.b+5*x.j < 260) :
-    Direct z x 300 (smallCost 13920 (raiseIndex vDiv 300) x):=by
-  have hv:22 ≤ z.b+5*z.j:=by simp only [InBox] at h; omega
-  exact simultaneous (p:=Proof08.divided) (Or.inr rfl) hz hv hx (Nat.le_of_lt_succ hm)
-
 def PrefixTest (z box:Shape) (cap:ℕ):Prop:=
   box.b < K1.p ∧ ∀ x,Eligible box x →
     ∃ n,Direct z x 1 (1920*n+1919) ∧ box.j*n/x.j ≤ cap
-
-theorem prefix_test {b j l cap:ℕ} (tab:PrefixCase b j n l)
-    (hb:z.b = b) (hj:z.j = j) (ht:Part28.third b j ≤ z.t)
-    (hz:z.b+5*z.j ≤ 63) (hle:l ≤ cap):PrefixTest z (Part27.rootBox b j n) cap:=by
-  let p:=prefixPlan b j n l
-  refine ⟨by cases tab <;> decide,?_⟩
-  intro x hx
-  have hfit:Eligible ⟨p.X,p.Y,p.Z⟩ x:=hx
-  have hm:x.b+5*x.j ≤ p.M:=
-    Nat.add_le_add hfit.1.1 (Nat.mul_le_mul_left 5 hfit.1.2.1)
-  have hv:p.v ≤ z.b+5*z.j:=Nat.add_le_add hb.ge (Nat.mul_le_mul_left 5 hj.ge)
-  have hcut:InBox p.cut z:= ⟨hb.ge,hj.ge,ht⟩
-  obtain ⟨k,ha,h⟩:=ticket tab.cert hfit hm hv hz hcut
-  have h₀:p.u = 0:=rfl
-  have hq:= (Or.resolve_right ha (fun h => h.1.ne' h₀)).2
-  refine ⟨k,h,le_trans ?_ hle⟩
-  have hidx:=hx.2.2.1
-  apply Nat.le_of_lt_succ
-  rw [Nat.div_lt_iff_lt_mul (by omega:0 < x.j),Nat.mul_comm (l+1)]
-  exact hq
 
 end
 end Koala6979.Solve12

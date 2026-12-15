@@ -2155,11 +2155,11 @@ def profAllowedFor (sm hv dp : Nat) (pid : ProfId) : Bool :=
 
 def affFeeMask (na0 km : Nat) : Nat :=
   let m := na0 ||| km
-  (if (m &&& 1) == 0 then 2355928407969054 else 0) +
-  (if (m &&& 2) == 0 then 2492471703862697 else 0) +
-  (if (m &&& 4) == 0 then 2632861169515560 else 0) +
-  (if (m &&& 8) == 0 then 2492471703862697 else 0) +
-  (if (m &&& 16) == 0 then 2632861169515560 else 0)
+  (if (m &&& 1) == 0 then 2357373398079156 else 0) +
+  (if (m &&& 2) == 0 then 2494000444416623 else 0) +
+  (if (m &&& 4) == 0 then 2634476019680650 else 0) +
+  (if (m &&& 8) == 0 then 2494000444416623 else 0) +
+  (if (m &&& 16) == 0 then 2634476019680650 else 0)
 
 def mkFastProf (sm : Nat) (pid : ProfId) : FastProf :=
   let (pc, dc, wc, oC, sC) := profParams pid

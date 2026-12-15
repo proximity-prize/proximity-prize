@@ -20,15 +20,15 @@ open scoped Classical BigOperators
 
 /-- Low cap on the total for each attainable positive index. -/
 def lastB:ℕ → ℕ
-  | 3 => 36
-  | 4 => 34
-  | 5 => 32
-  | 6 => 29
-  | 7 => 26
-  | 8 => 23
-  | 9 => 18
-  | 10 => 12
-  | 11 => 4
+  | 3 => 39
+  | 4 => 37
+  | 5 => 34
+  | 6 => 32
+  | 7 => 29
+  | 8 => 25
+  | 9 => 21
+  | 10 => 15
+  | 11 => 8
   | _ => 0
 
 def State (b j:ℕ):Prop:=
@@ -53,16 +53,14 @@ theorem sum_eq (d:ℕ → ℕ) (n:ℕ) :
     rfl
 
 def Needed (b j:ℕ):=
-  mass ≤ 10*supportSize + prefixMass (earlyLayer b j) 93380
+  mass ≤ 10*supportSize + prefixMass (earlyLayer b j) 93434
 
 private theorem reject {a i p q r:ℕ} (hne:Needed b j)
     (hb:a ≤ b) (hj:i ≤ j) (h:RowCheck a i 11 p q r)
     (h₁: ∀ u ≤ p,13920-u*i ≤ 32160-u*a)
     (h₂: ∀ u,p < u → u ≤ q → 32160-u*a ≤ 13920-u*i):False:=
-  (certify h h₁ h₂ (early_caps hb hj) 93380).not_ge hne
+  (certify h h₁ h₂ (early_caps hb hj) 93434).not_ge hne
 
--- The new mass admits (4,11). The retained part will be empty
--- there by the transverse order test at layer 1069.
 theorem allowed (h:Needed b j) (hj:3 ≤ j) (hi:j ≤ 3*b):State b j:=by
   have hj' : j ≤ 11:=by
     by_contra! bad
@@ -71,33 +69,33 @@ theorem allowed (h:Needed b j) (hj:3 ≤ j) (hi:j ≤ 3*b):State b j:=by
   refine Or.inr ⟨hj,hj',hi,?_⟩
   by_contra! bad
   interval_cases j
-  · have hb:37 ≤ b:=bad
-    exact reject (p:=536) (q:=616) (r:=869) h hb (le_refl 3)
+  · have hb:40 ≤ b:=bad
+    exact reject (p:=492) (q:=648) (r:=804) h hb (le_refl 3)
+      (by unfold RowCheck; decide) (by intros; omega) (by intros; omega)
+  · have hb:38 ≤ b:=bad
+    exact reject (p:=536) (q:=705) (r:=846) h hb (le_refl 4)
       (by unfold RowCheck; decide) (by intros; omega) (by intros; omega)
   · have hb:35 ≤ b:=bad
-    exact reject (p:=588) (q:=669) (r:=918) h hb (le_refl 4)
+    exact reject (p:=608) (q:=800) (r:=918) h hb (le_refl 5)
       (by unfold RowCheck; decide) (by intros; omega) (by intros; omega)
   · have hb:33 ≤ b:=bad
-    exact reject (p:=651) (q:=733) (r:=974) h hb (le_refl 5)
+    exact reject (p:=675) (q:=888) (r:=974) h hb (le_refl 6)
       (by unfold RowCheck; decide) (by intros; omega) (by intros; omega)
   · have hb:30 ≤ b:=bad
-    exact reject (p:=760) (q:=843) (r:=1072) h hb (le_refl 6)
+    exact reject (p:=793) (q:=1043) (r:=1072) h hb (le_refl 7)
       (by unfold RowCheck; decide) (by intros; omega) (by intros; omega)
-  · have hb:27 ≤ b:=bad
-    exact reject (p:=912) (q:=990) (r:=1191) h hb (le_refl 7)
+  · have hb:26 ≤ b:=bad
+    exact reject (p:=1013) (q:=1236) (r:=1236) h hb (le_refl 8)
       (by unfold RowCheck; decide) (by intros; omega) (by intros; omega)
-  · have hb:24 ≤ b:=bad
-    exact reject (p:=1140) (q:=1200) (r:=1340) h hb (le_refl 8)
+  · have hb:22 ≤ b:=bad
+    exact reject (p:=1403) (q:=1461) (r:=1461) h hb (le_refl 9)
       (by unfold RowCheck; decide) (by intros; omega) (by intros; omega)
-  · have hb:19 ≤ b:=bad
-    exact reject (p:=1546) (q:=1546) (r:=1546) h hb (le_refl 9)
-      (by unfold RowCheck; decide) (by intros; omega) (by intros; omega)
-  · have hb:13 ≤ b:=bad
+  · have hb:16 ≤ b:=bad
     exact reject (p:=1392) (q:=1392) (r:=1392) h hb (le_refl 10)
       (by unfold RowCheck; decide) (by intros; omega) (by intros; omega)
-  · have hb:5 ≤ b:=bad
+  · have hb:9 ≤ b:=bad
     exact reject (p:=1265) (q:=1265) (r:=1265) h hb (le_refl 11)
-        (by unfold RowCheck; decide) (by intros; omega) (by intros; omega)
+      (by unfold RowCheck; decide) (by intros; omega) (by intros; omega)
 
 theorem subproduct (h:H.state b j):State b j:=by
   obtain ⟨h,S,hS,rfl,rfl⟩:=h
@@ -147,7 +145,7 @@ theorem head_state (H:Head w):State (shape4 H.product).b (shape4 H.product).j:=b
   exact allowed (needed H ht) (by omega) (by omega)
 
 theorem head_weight (H:Head w) :
-    (shape4 H.product).b + 5*(shape4 H.product).j ≤ 63:=by
+    (shape4 H.product).b + 5*(shape4 H.product).j ≤ 66:=by
   rw [H.shape.1,H.shape.2.1,mul_sum,← sum_add_distrib]
   exact H.weight_le
 

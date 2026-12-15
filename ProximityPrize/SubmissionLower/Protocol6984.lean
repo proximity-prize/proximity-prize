@@ -1,12 +1,16 @@
 import ProximityPrize.SubmissionLower.Pack_K1_14_3_2_7Proof
+import ProximityPrize.SubmissionLower.ScalarList6984
 
 set_option Elab.async false
 set_option maxRecDepth 24000
 set_option linter.constructorNameAsVariable false
-/-! The first agreement cell for 69.83 bits (`A = 179,604`, `radius = 108 / 343`).
+/-! The first agreement cell for 69.84 bits (`A = 179,594`, `radius = 319 / 1013`).
+Retargeted from the public 69.83 lower tree (`Protocol6978`, PR 814 / submission 6cba90ab,
+gunjoh001, and its credited ancestry); only the agreement, radius and score constants change.
+The list/mark caps at `A = 179594` are left as hypotheses of `claim_of_list_and_marks`.
 The scalar-to-vector projection uses the public finite-row projection theorems. -/
 
-namespace Koala6978.Protocol
+namespace Koala6984.Protocol
 
 open Code CoreDefinitions LinearCode ToyProblem FrobeniusLocator ProximityPrize.Benchmark
 open Sol1.OneCount Sol1.FiniteRowProjection
@@ -14,23 +18,25 @@ open scoped NNReal
 
 noncomputable section
 
-abbrev A : ℕ := 179604
+abbrev A : ℕ := 179594
 abbrev I := P1.I
 abbrev K := P1.K
 abbrev Words := P1.Words
-def queryRadius : ℝ≥0 := claimedRadius 108 343
+def queryRadius : ℝ≥0 := claimedRadius 319 1013
 def radius : ℝ := queryRadius
 abbrev countBudget : ℕ := 274980728111395087
-abbrev listCap : ℕ := 86315152843967
-abbrev mcaCap : ℕ := 274894412958551120
+/-- `Koala6984.Profile.listCap = 89202032764387` (`ScalarList6984`). -/
+abbrev listCap : ℕ := 89202032764387
+/-- Mark budget left at `A = 179594`: `countBudget - listCap`. -/
+abbrev mcaCap : ℕ := 274891526078630700
 
 theorem threshold {s : ℕ} (h : (Fintype.card I : ℝ) * (1 - radius) ≤ s) : A ≤ s := by
   rw [IRSProfile.card_index] at h
-  have strict : (179603 : ℝ) < 262144 * (1 - radius) := by
+  have strict : (179593 : ℝ) < 262144 * (1 - radius) := by
     norm_num [radius, queryRadius, claimedRadius]
-  exact (show 179603 < s by exact_mod_cast strict.trans_le h)
+  exact (show 179593 < s by exact_mod_cast strict.trans_le h)
 
-theorem first_cell : ⌊queryRadius * 262144⌋₊ = 82540 := by
+theorem first_cell : ⌊queryRadius * 262144⌋₊ = 82550 := by
   rw [Nat.floor_eq_iff zero_le]
   norm_num [queryRadius, claimedRadius]
   rw [le_div_iff₀ (by positivity)]
@@ -44,30 +50,30 @@ private theorem of_cross_power {x : ℝ≥0} {a d : ℕ} (hd : 0 < d)
     NNReal.rpow_neg, NNReal.rpow_natCast, ← one_div]
   exact (le_div_iff₀ (by positivity)).mpr h
 
-theorem query_score : (1 - queryRadius) ^ IRSProfile.repetitions ≤ claimedError 6983 := by
+theorem query_score : (1 - queryRadius) ^ IRSProfile.repetitions ≤ claimedError 6984 := by
   let x : ℝ≥0 := (1 - queryRadius) ^ 128
   have small : queryRadius ≤ 1 := by
     unfold queryRadius claimedRadius
     exact (div_le_one (by positivity)).mpr (by norm_num)
-  have diff : 1 - queryRadius = (235 : ℝ≥0) / 343 := by
+  have diff : 1 - queryRadius = (694 : ℝ≥0) / 1013 := by
     apply NNReal.coe_injective
     rw [NNReal.coe_sub small]
     norm_num [queryRadius, claimedRadius]
-  have upper : x * 2 ^ 69 ≤ (562483 : ℝ≥0) / 1000000 := by
+  have upper : x * 2 ^ 69 ≤ (558564 : ℝ≥0) / 1000000 := by
     dsimp only [x]
     rw [diff, div_pow, div_mul_eq_mul_div, div_le_div_iff₀ (by positivity) (by positivity)]
-    exact_mod_cast (show (235 : ℕ)^128 * 2^69 * 1000000 ≤ 562483 * 343^128 by decide +kernel)
-  change x ≤ (2 : ℝ≥0) ^ (-((6983 : ℝ)/100))
+    exact_mod_cast (show (694 : ℕ)^128 * 2^69 * 1000000 ≤ 558564 * 1013^128 by decide +kernel)
+  change x ≤ (2 : ℝ≥0) ^ (-((6984 : ℝ)/100))
   rw [← neg_div]
-  apply of_cross_power (a := 6983) (d := 100) (by decide)
+  apply of_cross_power (a := 6984) (d := 100) (by decide)
   calc
-    x^100 * 2^6983 = (x*2^69)^100 * 2^83 := by
+    x^100 * 2^6984 = (x*2^69)^100 * 2^84 := by
       rw [mul_pow, mul_assoc, ← pow_mul (2 : ℝ≥0), ← pow_add]
-    _ ≤ ((562483 : ℝ≥0)/1000000)^100 * 2^83 :=
+    _ ≤ ((558564 : ℝ≥0)/1000000)^100 * 2^84 :=
       mul_le_mul_of_nonneg_right (pow_le_pow_left' upper _) (by positivity)
     _ ≤ 1 := by
       rw [div_pow, div_mul_eq_mul_div, div_le_one (by positivity)]
-      exact_mod_cast (show (562483 : ℕ)^100 * 2^83 ≤ 1000000^100 by decide +kernel)
+      exact_mod_cast (show (558564 : ℕ)^100 * 2^84 ≤ 1000000^100 by decide +kernel)
 
 private theorem close_agreement_ge (f w : I → A16) (hd : (δᵣ(w,f) : ℝ) ≤ radius) :
     A ≤ agreementCard f w := by
@@ -100,7 +106,7 @@ theorem bad_mark {u : Words} {γ : K}
     Principal.isMCA_implies_badSlope P1.node u P1.k A radius (fun _ h => threshold h) γ hγ
   exact ⟨⟨S, P, hS, hP, he, hn⟩⟩
 
-/-- The cap counts every slope carrying some genuine marked decoder at agreement 179604. -/
+/-- The cap counts every slope carrying some genuine marked decoder at agreement 179594. -/
 def MarkBound (cap : ℕ) : Prop :=
   ∀ (u : Words) (Γ : Finset K), (∀ γ ∈ Γ, Nonempty (P1.BadMarkAt A u γ)) → Γ.card ≤ cap
 
@@ -132,11 +138,11 @@ private theorem mca_bound {cap : ℕ} (room : cap + 1 ≤ Fintype.card K)
       rw [ENNReal.ofReal_div_of_pos (by positivity), ENNReal.ofReal_natCast, ENNReal.ofReal_natCast]
 
 /-- A scalar list bound and scalar bad-mark count, in any integer allocation of
-the field-error budget, suffice for the exact 6983-centibit benchmark. -/
+the field-error budget, suffice for the exact 6984-centibit benchmark. -/
 theorem claim_of_list_and_marks {lCap mCap : ℕ}
     (budget : mCap + lCap ≤ countBudget)
     (hList : CJ0.ScalarList A lCap) (hMarks : MarkBound mCap) :
-    ProtocolClaim 6983 108 343 := by
+    ProtocolClaim 6984 319 1013 := by
   have scalarRoom : mCap + 1 ≤ Fintype.card K := by
     rw [Sol1.C64.native_field_card]
     have h : mCap ≤ countBudget := by omega
@@ -173,12 +179,14 @@ theorem claim_of_list_and_marks {lCap mCap : ℕ}
       _ ≤ (1 : ENNReal) / 2 ^ 128 := hENN
       _ = (reductionTarget : ENNReal) := by norm_num [reductionTarget, ProximityGap.prizeThreshold]
 
-theorem claim_of_frontier_caps (listProof : CJ0.ScalarList A listCap)
-    (markProof : MarkBound mcaCap) : ProtocolClaim 6983 108 343 :=
-  claim_of_list_and_marks (by decide +kernel) listProof markProof
+/-- With the retargeted scalar list (`ScalarList6984`), the 69.84 claim needs only the
+mark bound `MarkBound 274891526078630700` at agreement `179594`. -/
+theorem claim_of_marks (markProof : MarkBound mcaCap) : ProtocolClaim 6984 319 1013 :=
+  claim_of_list_and_marks (lCap := listCap) (by decide +kernel)
+    Koala6984.ProfileList.scalar_list markProof
 
 #print axioms claim_of_list_and_marks
-#print axioms claim_of_frontier_caps
+#print axioms claim_of_marks
 
 end
-end Koala6978.Protocol
+end Koala6984.Protocol

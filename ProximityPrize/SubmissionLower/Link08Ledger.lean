@@ -25,11 +25,11 @@ open Join04 (off off_sub afterLate jointCap regFee regCap excCap CutCheck cut_ch
   Selection Chain initial dot_eq terminal_count graphFee mark)
 
 variable {u:P1.Words} {del:Finset I} {M:P1.ModelAt 34007 u del}
-  {Γ Δ:Finset K} {F:P1.FamilyAt 179604 M Γ} {c:Chart F}
+  {Γ Δ:Finset K} {F:P1.FamilyAt 179594 M Γ} {c:Chart F}
 
 abbrev gradeCredit:ℕ:=35020253267200
 abbrev credit:ℕ:=1227716964360
-abbrev mainLimit:ℕ:=118432376544847221
+abbrev mainLimit:ℕ:=118432875746076069
 abbrev net:ℕ:=98217681204568020
 def ceiling (d:ℕ):ℕ:=mainLimit + net + directLimit d
 
@@ -42,12 +42,12 @@ def Ledger (c:Chart F) (Δ:Finset K):Prop:=
     P.card + credit * max (mass (origins «X») 1) (mass (origins «Y») 1) +
       gradeCredit * mass (origins («X» ∪ «Y»)) 0 ≤ mainLimit
 
-private theorem regular:CutCheck middle.env regCap 126299239 3100218:=by
+private theorem regular:CutCheck middle.env regCap 126299239 3100900:=by
   decide +kernel
 
 /-- Apply the final test once on the union. The resulting origins are
 the actual keep set, so the unspent price controls both subgroup widths. -/
-theorem ledger (c:Chart F) (hi:M.overhead.toNat ≤ 2841)
+theorem ledger (c:Chart F) (hi:M.overhead.toNat ≤ 2863)
     {s:Selection F} {A:Pool} (start:Chain s initial A) :
     Ledger c (off F s.early):=by
   obtain ⟨B,ch,last⟩:=Join04.through_eight start hi
@@ -57,7 +57,7 @@ theorem ledger (c:Chart F) (hi:M.overhead.toNat ≤ 2841)
   have charged:Part32.Priced middle middle.env (U ∪ V) fee:=
     (cut_checked x regular).union (cut_checked y check)
   have height:131071 + M.overhead.toNat ≤ middle.deg:=by
-    change 131071 + M.overhead.toNat ≤ 133912
+    change 131071 + M.overhead.toNat ≤ 133934
     omega
   have live: ∀ J ∈ U ∪ V,Active J ∧ dual J:=
     fun J m => ⟨(h.live J m).1,(h.live J m).2.1⟩
@@ -136,8 +136,8 @@ theorem residual {n e v:ℕ} (cap:v ≤ 5079) (grade:e ≤ 33)
 
 /-- The price on the original complement already includes every paid
 mark. Only the uncovered labels need a projected root. -/
-theorem Ledger.count (h:Ledger c Δ) (lo:2490 ≤ M.overhead.toNat)
-    (hi:M.overhead.toNat ≤ 2841) (sub:Δ ⊆ Γ) :
+theorem Ledger.count (h:Ledger c Δ) (lo:2501 ≤ M.overhead.toNat)
+    (hi:M.overhead.toNat ≤ 2863) (sub:Δ ⊆ Γ) :
     Δ.card ≤ mainLimit + net:=by
   obtain ⟨P,«X»,«Y»,done,wx,wy,bill⟩:=h
   let v:=max (mass (origins «X») 1) (mass (origins «Y») 1)
@@ -176,9 +176,9 @@ theorem Ledger.count (h:Ledger c Δ) (lo:2490 ≤ M.overhead.toNat)
 
 /-- A reserved cut can leave a third pool. Its supports and those of
 the main payment share a single terminal product on the given chart. -/
-theorem Ledger.with_rescue (h:Ledger c Δ) (lo:2490 ≤ M.overhead.toNat)
-    (hi:M.overhead.toNat ≤ 2841) (sub:Δ ⊆ Γ)
-    (r:Closed c (Γ \ Δ)):Γ.card ≤ 271405921238824505:=by
+theorem Ledger.with_rescue (h:Ledger c Δ) (lo:2501 ≤ M.overhead.toNat)
+    (hi:M.overhead.toNat ≤ 2863) (sub:Δ ⊆ Γ)
+    (r:Closed c (Γ \ Δ)):Γ.card ≤ 271406420440053353:=by
   obtain ⟨P,«X»,«Y»,m,wx,wy,bill⟩:=h
   obtain ⟨Q,«Z»,t,q,z⟩:=r
   have partition:Δ ∪ (Γ \ Δ) = Γ:=by

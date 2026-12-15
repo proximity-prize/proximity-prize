@@ -1,6 +1,6 @@
 import ProximityPrize.SubmissionLower.Link14
 import ProximityPrize.SubmissionLower.Link24Boundary
-import ProximityPrize.SubmissionLower.Solve12
+import ProximityPrize.SubmissionLower.Solve12Allocation
 import ProximityPrize.SubmissionLower.Solve12Head
 
 /-!
@@ -9,7 +9,7 @@ pole pair. On its complement we can choose a fresh point equation. A label
 with any retained witness in the union of the candidate lists is kept, even
 when it fails the test for its own first factor.
 
-The correction for contact order 12645 is additive in the head index.
+Contact order 15146 eliminates the extra head charge.
 The point factors not dividing the head share one delay inequality with the head itself.
 This pays the linear part without changing the retained-group charge.
 -/
@@ -49,7 +49,7 @@ theorem early_fibre (hm:Messages6979 w Γ s) (A:Solve14.Pair Γ E s)
     ⟨he,A.nr,A.nh,A.rb,A.rj,A.hb,A.hj,by
       have ho:=A.contact
       unfold Crit01.OrderAt
-      generalize (12645:ℕ) = n at ho ⊢
+      generalize (15146:ℕ) = n at ho ⊢
       exact ho⟩
   have bill:=Link14.early_bound (H:=H) hm bank hf big
   have eq:Crit01.lam = Solve12.Vol.lam:=by
@@ -91,10 +91,10 @@ theorem early_sum (hm:Messages6979 w Γ s) (A:Solve14.Pair Γ E s)
 
 /-- Assign a live label to just one prime. The common chart and mixed
 intersection bound use exactly the resulting non-singleton bins. -/
-theorem grouped (hm:Messages6979 w Γ s) (full:H.Full)
+theorem grouped (packed:Solve12.PackedBounds) (hm:Messages6979 w Γ s) (full:H.Full)
     (sub:Δ ⊆ Γ) (off: ∀ a ∈ Δ,H.product ∉ mark s a)
     (T:Finset Surface) (keep: ∀ a ∈ Δ,∃ P ∈ T,Crit02.Kept w s a P) :
-    Solve12.charge H + Δ.card ≤ 251220020465988654 + T.card:=by
+    Solve12.charge H + Δ.card ≤ 258887452339893021 + T.card:=by
   obtain ⟨U,B,_,total,grp,disj⟩:=
     Part27.retained_assignment Δ T (Crit02.Kept w s) keep
   have groups (P:Surface) (hP:P ∈ U) :
@@ -106,7 +106,7 @@ theorem grouped (hm:Messages6979 w Γ s) (full:H.Full)
     obtain ⟨inD,hw,ok⟩:= (grp P hP).2 a ha
     exact ⟨Crit02.branch ok.1,fun h => off a inD (hw.1.native h)⟩
   obtain ⟨D,rfl,rfl,_⟩:=Crit02.retained_groups hm groups disj
-  have price:=Solve12.accounting D full (fun P hp => (piece P hp).1)
+  have price:=Solve12.accounting packed D full (fun P hp => (piece P hp).1)
     (fun P hp => (piece P hp).2)
   have covered:Δ.card ≤ T.card + D.paid.card:=by
     rw [D.paid_card]
@@ -130,12 +130,12 @@ theorem lists (hm:Messages6979 w Γ s) (full:H.Full)
 The extra tariff depends on the true delay of the irreducible factor. -/
 theorem point_bill (w:Word) (hp:Point Γ s R)
     (hs:RadicalFactors (Part21.generic R) S) :
-    (∑ f ∈ S,Crit02.limit f) ≤ 10098792 ∧
-    (∑ f ∈ S,Crit02.rate w f) ≤ 14884207986594933:=by
+    (∑ f ∈ S,Crit02.limit f) ≤ 10525140 ∧
+    (∑ f ∈ S,Crit02.rate w f) ≤ 15895322471467925:=by
   refine ⟨?_,Proof05.deletion_budget w hp hs⟩
   have total:= (Proof05.factor_caps hp hs).1
   have cmp: (∑ f ∈ S,Crit02.limit f) ≤
-      ∑ f ∈ S,(shape4 f).b * (32160+311+1):=by
+      ∑ f ∈ S,(shape4 f).b * (32160+324+1):=by
     apply sum_le_sum
     intro f hf
     unfold Crit02.limit
@@ -152,8 +152,8 @@ one delay budget with the early product's prime factors. -/
 theorem point_shared (H : Head w) (hp : Point Γ s R)
     (hs : RadicalFactors (Part21.generic R) S) (U : Finset Jets)
     (sub : U ⊆ S) (free : ∀ f ∈ U, ¬ f ∣ H.product) :
-    (∑ f ∈ U, Crit02.rate w f) + 90000000000000 * (shape4 H.product).j ≤
-      14884207986594933 := by
+    (∑ f ∈ U, Crit02.rate w f) + 0 * (shape4 H.product).j ≤
+      15895322471467925 := by
   have dv (g : Jets) (hg : g ∈ H.factors) : g ∣ H.product :=
     dvd_prod_of_mem (fun x : Jets => x) hg
   have apart : Disjoint U H.factors :=
@@ -175,7 +175,7 @@ theorem point_shared (H : Head w) (hp : Point Γ s R)
     · exact H.rel f x g y ne
   have hd := Join03.delay_budget (w:=w) (U ∪ H.factors) (Join03.delay w)
     dn cop (fun f _ => Join03.delay_spec w f)
-  have hw := Part28.delay_weight _ _ _ hd 89 84 (by decide)
+  have hw := Part28.delay_weight _ _ _ hd 89 89 (by decide)
   have hl : (∑ f ∈ H.factors, if Join03.delay w f ≤ 89 then Join03.ν f else 0) =
       (shape4 H.product).b + 5 * (shape4 H.product).j := by
     rw [H.shape.1, H.shape.2.1, mul_sum, ← sum_add_distrib]
@@ -185,16 +185,16 @@ theorem point_shared (H : Head w) (hp : Point Γ s R)
     rfl
   rw [sum_union apart, hl] at hw
   obtain ⟨hb0,hj0⟩ := Proof05.factor_caps hp hs
-  have hb : (∑ f ∈ U, (shape4 f).b) ≤ 311 :=
+  have hb : (∑ f ∈ U, (shape4 f).b) ≤ 324 :=
     (sum_le_sum_of_subset sub).trans hb0
-  have hj : (∑ f ∈ U, (shape4 f).j) ≤ 134 :=
+  have hj : (∑ f ∈ U, (shape4 f).j) ≤ 140 :=
     (sum_le_sum_of_subset sub).trans hj0
   have h₁ : (∑ f ∈ U, 121 * Proof05.baseCap f) ≤
-      ∑ f ∈ U, 1890838075846440 * ((shape4 f).b + 4*(shape4 f).j) :=
+      ∑ f ∈ U, 2077100000000000 * ((shape4 f).b + 4*(shape4 f).j) :=
     sum_le_sum fun f _ => Proof05.base_rate f
   rw [← mul_sum, ← mul_sum, sum_add_distrib, ← mul_sum] at h₁
   have h₂ : 63 * (∑ f ∈ U, (Proof05.deletionCap w f - Proof05.baseCap f)) ≤
-      1236256091752390 * (∑ f ∈ U, if Join03.delay w f ≤ 89 then Join03.ν f else 0) := by
+      510000000000000 * (∑ f ∈ U, if Join03.delay w f ≤ 89 then Join03.ν f else 0) := by
     rw [mul_sum, mul_sum]
     apply sum_le_sum
     intro f _
@@ -213,9 +213,9 @@ theorem point_shared (H : Head w) (hp : Point Γ s R)
 
 /-- The entire off-head family, including singleton groups. A full head
 is required for the late companion in the positive-top case. -/
-theorem outside_price (hm:Messages6979 w Γ s) (full:H.Full)
+theorem outside_price (packed:Solve12.PackedBounds) (hm:Messages6979 w Γ s) (full:H.Full)
     (off: ∀ a ∈ Γ,H.product ∉ mark s a) :
-    Solve12.charge H + Γ.card + 90000000000000 * (shape4 H.product).j ≤ 266104228462682379:=by
+    Solve12.charge H + Γ.card + 0 * (shape4 H.product).j ≤ 274782774821886086:=by
   obtain ⟨Q,hp⟩:=Join03.point_of_good (Crit02.good hm)
   obtain ⟨S,hs,cov⟩:=Join03.point_factors hp
   obtain ⟨L,hL⟩:=lists hm full hp hs
@@ -225,10 +225,10 @@ theorem outside_price (hm:Messages6979 w Γ s) (full:H.Full)
   have ok (a:K) (ha:a ∈ Γ \ bad): ∃ P ∈ T,Crit02.Kept w s a P:=by
     obtain ⟨inG,h⟩:=mem_sdiff.mp ha
     exact Classical.byContradiction fun no => h (mem_filter.mpr ⟨inG,no⟩)
-  have grp:=grouped hm full (show Γ \ bad ⊆ Γ from sdiff_subset)
+  have grp:=grouped packed hm full (show Γ \ bad ⊆ Γ from sdiff_subset)
     (fun a ha => off a (mem_sdiff.mp ha).1) T ok
   have sizes:=point_bill w hp hs
-  have nt:T.card ≤ 10098792:=
+  have nt:T.card ≤ 10525140:=
     card_biUnion_le.trans ((sum_le_sum fun f hf => (hL f hf).1).trans sizes.1)
   let U:= S.filter (fun f => ¬ f ∣ H.product)
   have subU : U ⊆ S := filter_subset _ _
@@ -252,9 +252,9 @@ theorem outside_price (hm:Messages6979 w Γ s) (full:H.Full)
 
 /-- Keep the actual intersection size, even when the given pole book
 has labels outside the family. -/
-theorem price_pair (hm:Messages6979 w Γ s) (A:Solve14.Pair Γ E s)
+theorem price_pair (packed:Solve12.PackedBounds) (hm:Messages6979 w Γ s) (A:Solve14.Pair Γ E s)
     (he:E.card ≤ 59600) (H:Head w) (full:H.Full) :
-    Γ.card ≤ 274504228462682379 + (Γ ∩ E).card:=by
+    Γ.card ≤ 274782774821886086 + (Γ ∩ E).card:=by
   obtain ⟨D⟩:=Proof05.first_partition Γ E s H
   have sub:D.rest ⊆ Γ:=fun a ha => (mem_sdiff.mp ((D.off a).mp ha).1).1
   have early:=early_sum hm A he D
@@ -263,9 +263,9 @@ theorem price_pair (hm:Messages6979 w Γ s) (A:Solve14.Pair Γ E s)
     · exact hz.le.trans (Nat.zero_le _)
     · exact hi
   have extra:Solve12.Vol.surcharge (shape4 H.product).j ≤
-      8400000000000000 + 90000000000000 * (shape4 H.product).j:=
+      0:=
     Solve12.Vol.surcharge_le hj
-  have rest:=outside_price (hm.mono sub) full (fun a ha => ((D.off a).mp ha).2)
+  have rest:=outside_price packed (hm.mono sub) full (fun a ha => ((D.off a).mp ha).2)
   have eq:=D.count
   have cut:=card_sdiff_add_card_inter Γ E
   omega

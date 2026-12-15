@@ -49,7 +49,7 @@ theorem index_ge (rep:Proof05.Represents g (liftLower D)) {a:K}
 /-- The rounded allowance also pays b squared times «Y» on the lower boundary.
 This covers rows independent of jet two without testing their index. -/
 theorem bottom_price (w:Word) (hi:Irreducible g)
-    (box:InBox (shape4 g) ⟨311,134,41⟩) :
+    (box:InBox (shape4 g) ⟨324,140,43⟩) :
     let b:= (shape4 g).b
     let j:= (shape4 g).j
     (↑(b^2:ℕ):ℝ)*«Y» b + max 0 (lowerRate b j * lowerSize b j) ≤ rate w g:=by
@@ -89,7 +89,7 @@ theorem top_price (pr:Solve15.Prices w g) (hb:0 < (shape4 g).b)
 
 theorem bottom_covered (hm:Messages6979 w Γ s) (sub:Δ ⊆ Γ) (hp:Point Γ s R)
     (rep:Proof05.Represents g (liftLower D)) (dvd:g ∣ Part21.generic R)
-    (box:InBox (shape4 g) ⟨311,134,41⟩) (hb:0 < (shape4 g).b)
+    (box:InBox (shape4 g) ⟨324,140,43⟩) (hb:0 < (shape4 g).b)
     (here: ∀ a ∈ Δ,g ∈ mark s a) (hi:Irreducible g)
     (cost: ((lowEdge s Δ D).card:ℝ) ≤ (↑((shape4 g).b^2:ℕ):ℝ)*«Y» (shape4 g).b) :
     Covered w s Δ g:=by
@@ -117,7 +117,7 @@ theorem bottom_covered (hm:Messages6979 w Γ s) (sub:Δ ⊆ Γ) (hp:Point Γ s R
 theorem top_covered (hm:Messages6979 w Γ s) (sub:Δ ⊆ Γ)
     (rep:Proof05.Represents g F) (rd:Solve13.Ready F Q)
     (pair:Proof06.RegularPair (toGen F) (toGen Q) Γ s (delay w g))
-    (box:InBox (shape4 g) ⟨311,134,41⟩) (hb:0 < (shape4 g).b)
+    (box:InBox (shape4 g) ⟨324,140,43⟩) (hb:0 < (shape4 g).b)
     (ht:0 < (shape4 g).t) (he:11 ≤ delay w g) (here: ∀ a ∈ Δ,g ∈ mark s a)
     (pr:Solve15.Prices w g)
     (cost: ((edge s Δ (toGen F)).card:ℝ) ≤ boundaryPrice (shape4 g).b) :
@@ -132,7 +132,7 @@ theorem top_covered (hm:Messages6979 w Γ s) (sub:Δ ⊆ Γ)
   have i: (shape4 f).j = j:=congrArg Shape.j eq
   have t:0 < (shape4 f).t:=by rwa [eq]
   have fj:3 ≤ j:= (Proof04.support_range (f:=f) t).1.trans i.le
-  have caps:InBox (shape4 f) ⟨311,134,41⟩:=by rwa [eq]
+  have caps:InBox (shape4 f) ⟨324,140,43⟩:=by rwa [eq]
   have onF (a:K) (ha:a ∈ Δ):f ∈ point s a:=by
     rw [← Crit02.prime_mark]
     exact rep.mem (here a ha)

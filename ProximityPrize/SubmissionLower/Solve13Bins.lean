@@ -43,7 +43,7 @@ def unpaid (w:Word) (s:Messages) (Δ:Finset K) (T:Finset Surface):=
 
 theorem source (hm:Messages6979 w Γ s) :
     Proof06.Source jetColumns24000 (Part21.U w) Γ s:=by
-  have good:Part21.Good w Γ s:=fun γ hγ => ⟨hm.degree γ hγ,hm.hits γ hγ⟩
+  have good:Part21.Good w Γ s:=fun γ hγ => ⟨hm.tight γ hγ,hm.hits γ hγ⟩
   refine ⟨columns_down,columns_box,columns_card,?_,?_,Part21.layers,source_mass w⟩
   · intro i x hx
     exact Part21.support_spanAt (w:=w) (t:=Part21.limit i) hx
@@ -69,7 +69,7 @@ theorem local_assignment {γ:K} {T:Finset Surface}
   exact ⟨P,hP,survivor_branch ok.1,hw,ok⟩
 
 theorem witness_at {γ:K} (sur:Survivor (Part21.U w) P) (inc:P ≤ point s γ)
-    (hf:toGen F ∈ P) (box:InBox (shape F) ⟨311,135,41⟩)
+    (hf:toGen F ∈ P) (box:InBox (shape F) ⟨324,141,43⟩)
     (hr:pderiv 3 (toGen F) ∉ point s γ) :
     Witness s γ P:=by
   have z:=survivor_lift sur
@@ -127,7 +127,7 @@ theorem stable_bin (hm:Messages6979 w Δ s)
     (light:TrueWeightLE F 2130706432) (hf:toGen F ∈ P)
     (weight:TrueWeightLE Q 2130706432 ∨
       (F = G ∧ 3 ≤ mult (toGen G) (toGen Q) P))
-    (box:InBox (shape F) ⟨311,135,41⟩) (hF: (shape F).b ≤ b) (hJ: (shape F).j ≤ j)
+    (box:InBox (shape F) ⟨324,141,43⟩) (hF: (shape F).b ≤ b) (hJ: (shape F).j ≤ j)
     (sur:Survivor (Part21.U w) P) (st:Stable (flow (toGen F)) P)
     (inc: ∀ γ ∈ Δ,P ≤ point s γ)
     (reg: ∀ γ ∈ Δ,pderiv 3 (toGen F) ∉ point s γ)
@@ -172,10 +172,11 @@ theorem companion (hm:Messages6979 w Γ s) (hp:Point Γ s R)
     change Irreducible (Part25.nativeRow F)
     rw [hu',mul_comm]
     exact (associated_mul_unit_right g _ ((isUnit_iff_ne_zero.mpr hu).map MvPolynomial.C)).irreducible hi
-  have hb' : (shape4 (toGen F)).b ≤ 311:=by rw [eq]; exact hb.1
+  have hb' : (shape4 (toGen F)).b ≤ 324:=by rw [eq]; exact hb.1
   have ht' :0 < (shape4 (toGen F)).t:=by rwa [eq]
   obtain ⟨W,i,k,hW,hw,hk,_,hn⟩:=attaining (w:=w) (f:=g)
     (by omega:0 < delay w g) le_rfl
+  specialize hw (by omega)
   have left:g ∣ toGen F:=by
     change g ∣ Part25.nativeRow F
     rw [hu']

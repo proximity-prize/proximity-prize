@@ -604,6 +604,32 @@ theorem evaluated2_sum_ge_peel {h : ℕ} (hpos : 0 < h) (hchar : h < K1.p) (hhi 
   have htel := telescope2 hhi Crt word m B J U W
   omega
 
+/-- **Exact `peelLB` Complete-Space Lower Bound (`complete2_finrank_ge_peel_trimmed`):** -/
+theorem complete2_finrank_ge_peel_trimmed {h : ℕ} (hpos : 0 < h) (hchar : h < K1.p) (hhi : h ≤ 131071)
+    {D : PoleData h} (Crt : CRTLift D) (word : I → L) {m B J U W : ℕ}
+    (hw : rawWidthCond2 h B J W) :
+    rawVolume2 h B J U W ≤
+      Fintype.card I * (triangle U * peelLB 2 m B J) +
+      2 * h * (U + 1) * trimmedMoment2 B J +
+      Module.finrank L (complete2 Crt word m B J U W) := by
+  have hamb := finrank_ambient2 (U := U) hhi hw
+  have hphys := physical_codim_le2_peel (h := h) (m := m) (B := B) (J := J) (U := U) (W := W) word
+  have hpole := pole_bound2_trimmed hpos hchar Crt word m B J U W
+  omega
+
+/-- **Exact `peelLB` Telescoping Supply Bound (`evaluated2_sum_ge_peel_trimmed`):**
+Drop-in sharp replacement for `Order2BankExists.evaluated2_sum_ge`. -/
+theorem evaluated2_sum_ge_peel_trimmed {h : ℕ} (hpos : 0 < h) (hchar : h < K1.p) (hhi : h ≤ 131069)
+    {D : PoleData h} (Crt : CRTLift D) (word : I → L) {m B J U W : ℕ}
+    (hw : rawWidthCond2 h B J W) :
+    rawVolume2 h B J U W ≤
+      Fintype.card I * (triangle U * peelLB 2 m B J) +
+      2 * h * (U + 1) * trimmedMoment2 B J +
+      ∑ k ∈ Finset.range (W + 1), Module.finrank FX (evaluated2 Crt word m B J U k) := by
+  have hcomp := complete2_finrank_ge_peel_trimmed hpos hchar (by omega) Crt word (m := m) (U := U) hw
+  have htel := telescope2 hhi Crt word m B J U W
+  omega
+
 end
 
 /-! ### 3. Pure-Kernel Fast `peelLB 2` Evaluator & Certified Ranks -/

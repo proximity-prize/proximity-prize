@@ -1,5 +1,5 @@
 import ProximityPrize.SubmissionLower.Proof05Routes
-import ProximityPrize.SubmissionLower.LowGlue
+import ProximityPrize.SubmissionLower.Deep2398
 
 /-!
 Disjoint assignments for the low window of allocation 01. The first
@@ -31,7 +31,7 @@ def generators (w:Word) (r:ℕ):Set NativeJets:=
   {Q | ∃ W ∈ Part21.bank w (Part21.limit r),Q = Part21.generic W}
 
 theorem extract_head (w:Word) :
-    ∃ H:Head w,H.Full ∧ (∑ f ∈ H.factors,Join03.ν f) ≤ 63 ∧ H.factors.card ≤ 3:=by
+    ∃ H:Head w,H.Full ∧ (∑ f ∈ H.factors,Join03.ν f) ≤ 66 ∧ H.factors.card ≤ 4:=by
   obtain ⟨W,hn,hw,_⟩:=Part21.deep_generator w
   have ht: (shape4 (nativeRow W)).t < K1.p:=by
     rw [row_shape]
@@ -77,11 +77,11 @@ theorem First.physical (D:First Γ seed s H) (f:NativeJets) (hf:f ∈ H.factors)
         Fibres ((D.early f).filter fun a => atJet (separant g) (extend (s a)) = 0)
           (candidates g (separant g)) (fun a P => Assigned P (extend (s a))) A:=by
   obtain ⟨g,hg⟩:=representative (H.irr f hf)
-  obtain ⟨W,hn,hw,_⟩:=Part21.deep_generator w
+  obtain ⟨W,hn,hw,_⟩:=H.deep hf
   have hd:f^323 ∣ nativeRow W:=
     (pow_dvd_pow_of_dvd (dvd_prod_of_mem (fun x => x) hf) 323).trans (H.early 333 W hw)
   obtain ⟨_,hb,_,hwt⟩:=hg.early_weight (H.top f hf).1 hn hd
-    (Part21.generator_weight (r:=333) hw) (Part21.generator_shape hw).1
+    (Part21.generator_weight (r:=333) hw (by decide)) (Part21.generator_shape hw).1
   have hm (a) (ha:a ∈ D.early f):atJet g (extend (s a)) = 0:=
     row_mem.mp (hg.mem (D.fibres.on f hf a ha))
   have ht:0 < (shape g).t ∧ (shape g).t < K1.p:=by rw [hg.shape_eq]; exact H.top f hf
@@ -113,7 +113,7 @@ theorem lists_exist (good:Part21.Good w Γ s) (hp:Point Γ s R)
   rcases A.eq_empty_or_nonempty with h | ⟨a,ha⟩
   · exact ⟨∅,by simp,by simp,Or.inl h⟩
   obtain ⟨g,hg⟩:=representative hi
-  have hbox:InBox (shape4 f) ⟨311,134,41⟩:=
+  have hbox:InBox (shape4 f) ⟨324,140,43⟩:=
     box_trans (box_dvd (row_nonzero hp.1) hd) hp.2.1
   have hb:FitsPoint g:=by unfold FitsPoint; rw [hg.shape_eq]; exact hbox
   have hm (b) (h:b ∈ A):atJet g (extend (s b)) = 0:=row_mem.mp (hg.mem (onf b h))
@@ -131,6 +131,7 @@ theorem lists_exist (good:Part21.Good w Γ s) (hp:Point Γ s R)
     hH.delay_of_incidence ((D.off a).mp (sub ha)).2 hi ht' (onf a ha)
   obtain ⟨W,r,k,hW,hwt,hr,hk,hnext⟩:=Join03.attaining (w:=w) (f:=f)
     (e:=delay w f) (by omega) le_rfl
+  specialize hwt (by omega)
   have ho: ∀ b ∈ A,OrderAt W (extend (s b)) (delay w f+k):=by
     intro b hba m hm'
     have hΓ:= (mem_sdiff.mp ((D.off b).mp (sub hba)).1).1
@@ -170,10 +171,10 @@ theorem allocate (good:Part21.Good w Γ s) (hp:Point Γ s R)
   exact ⟨⟨D,A,hA,fun f => Classical.choose (ex f),fun f => Classical.choose_spec (ex f)⟩⟩
 
 theorem family_allocation {u:P1.Words} {del:Finset P1.I}
-    {M:P1.ModelAt 34007 u del} (F:P1.FamilyAt 179604 M Γ) (hi:M.overhead ≤ 2380)
+    {M:P1.ModelAt 34027 u del} (F:P1.FamilyAt 179594 M Γ) (hi:M.overhead ≤ 2399)
     (seed:Labels) :
     ∃ R:Row 4,Point Γ F.scalar R ∧
-    ∃ H:Head M.word,H.Full ∧ (∑ f ∈ H.factors,Join03.ν f) ≤ 63 ∧ H.factors.card ≤ 3 ∧
+    ∃ H:Head M.word,H.Full ∧ (∑ f ∈ H.factors,Join03.ν f) ≤ 66 ∧ H.factors.card ≤ 4 ∧
     ∃ S,RadicalFactors (Part21.generic R) S ∧ Nonempty (Allocation Γ seed F.scalar H S):=by
   have good:=Part21.good_of_family F hi
   obtain ⟨R,hp⟩:=Join03.point_of_good good

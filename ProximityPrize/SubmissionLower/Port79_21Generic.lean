@@ -17,12 +17,11 @@ open K1_13_6 (GenericField)
 open Koala6978.Jet4.Row4Bank24000
 open scoped BigOperators
 /-- The physical weight at the longer Taylor length is controlled on generators. -/
-theorem generator_weight {w : I → K} {r : ℕ} {P : Row 4} (hp : P ∈ bank w (limit r)) :
-    K1_13.TrueWeightLE P 4317603359 := by
+theorem generator_weight {w : I → K} {r : ℕ} {P : Row 4} (hp : P ∈ bank w (limit r))
+    (hr : 5 ≤ r) : K1_13.TrueWeightLE P 4317603359 := by
   intro m hm
   have hb : m.weight gradeWeight ≤ 32160 := (hp.1 m hm).1
-  have hw : (P.coeff m).natDegree + wt m < 4310496000 :=
-    (hp.2.1 m hm).trans_le (Nat.sub_le _ _)
+  have hw : (P.coeff m).natDegree + wt m < 4310256000 - (r-1)*46127 := hp.2.1 m hm
   rw [P0_9_2.weight_eq_sum m gradeWeight] at hb
   unfold wt at hw
   rw [Finsupp.sum_fintype _ _ (fun _ => by simp)] at hb
@@ -31,7 +30,7 @@ theorem generator_weight {w : I → K} {r : ℕ} {P : Row 4} (hp : P ∈ bank w 
   simp only [Fin.sum_univ_four, gradeWeight, one_mul] at hb
   rw [Fin.sum_univ_four] at hw ⊢
   change (P.coeff m).natDegree +
-    (133451*m 0 + 133450*m 1 + 133449*m 2 + 133448*m 3) < 4310496000 at hw
+    (133470*m 0 + 133469*m 1 + 133468*m 2 + 133467*m 3) < 4310256000 - (r-1)*46127 at hw
   change (P.coeff m).natDegree +
     (133671*m 0 + 133670*m 1 + 133669*m 2 + 133668*m 3) ≤ 4317603359
   omega
@@ -50,12 +49,12 @@ theorem generator_shape {w : I → K} {t : ℕ} {P : Row 4} (hp : P ∈ bank w t
   · intro m hm
     exact (hp.1 m hm).2.2.1
 
-/-- The mass exceeds the capacity of the first 332 layers. -/
+/-- The mass exceeds the capacity of the first 319 layers. -/
 theorem deep_generator (w : I → K) :
-    ∃ P : Row 4, P ≠ 0 ∧ P ∈ bank w (limit 333) ∧ generic P ∈ U w 333 := by
+    ∃ P : Row 4, P ≠ 0 ∧ P ∈ bank w (limit 320) ∧ generic P ∈ U w 320 := by
   classical
   by_contra hn
-  have hz : U w 333 = ⊥ := by
+  have hz : U w 320 = ⊥ := by
     unfold U spanAt
     apply eq_bot_iff.mpr
     apply Submodule.span_le.mpr
@@ -65,20 +64,20 @@ theorem deep_generator (w : I → K) :
       exact hn ⟨P.val, hne, P.property, generator_mem P.property⟩
     change generic P.val = 0
     rw [h0, map_zero]
-  have hu (r : ℕ) : Module.finrank GenericField (U w r) ≤ if r ≤ 332 then slots else 0 := by
+  have hu (r : ℕ) : Module.finrank GenericField (U w r) ≤ if r ≤ 319 then slots else 0 := by
     split
     · exact dim_le w r
     · rename_i h
-      have he : U w r = ⊥ := le_bot_iff.mp ((nested w (show 333 ≤ r by omega)).trans hz.le)
+      have he : U w r = ⊥ := le_bot_iff.mp ((nested w (show 320 ≤ r by omega)).trans hz.le)
       rw [he, finrank_bot]
   have h := (layer_mass w).trans (Finset.sum_le_sum fun r _ => hu r)
   rw [← Finset.sum_filter] at h
-  have he : (Finset.Icc 1 layers).filter (fun r => r ≤ 332) = Finset.Icc 1 332 := by
+  have he : (Finset.Icc 1 layers).filter (fun r => r ≤ 319) = Finset.Icc 1 319 := by
     ext r
     simp only [Finset.mem_filter, Finset.mem_Icc, layers]
     omega
   rw [he, Finset.sum_const, Nat.card_Icc, smul_eq_mul] at h
-  exact (by decide : ¬ mass ≤ (332 + 1 - 1) * slots) h
+  exact (by decide : ¬ mass ≤ (319 + 1 - 1) * slots) h
 
 /-- The only facts needed from a mark are the scalar degree and its hits. -/
 def Good (w : I → K) (Γ : Finset K) (s : K → Polynomial K) : Prop :=
@@ -86,7 +85,7 @@ def Good (w : I → K) (Γ : Finset K) (s : K → Polynomial K) : Prop :=
     ∃ A : Finset I, agreement ≤ A.card ∧ ∀ i ∈ A, (s γ).eval (node i) = w i
 
 theorem good_of_family {cap : ℕ} {u : P1.Words} {del : Finset I} {Γ : Finset K}
-    {M : P1.ModelAt cap u del} (F : P1.FamilyAt 179604 M Γ) (h : M.overhead ≤ 2380) :
+    {M : P1.ModelAt cap u del} (F : P1.FamilyAt 179594 M Γ) (h : M.overhead ≤ 2399) :
     Good M.word Γ F.scalar := by
   intro γ hγ
   let b := F.mark γ hγ
@@ -94,7 +93,7 @@ theorem good_of_family {cap : ℕ} {u : P1.Words} {del : Finset I} {Γ : Finset 
   rcases b.scalar_degree with hz | hd
   · simp [hz]
   · change ((F.scalar γ).natDegree : ℤ) ≤ 131071 + M.overhead at hd
-    change (F.scalar γ).natDegree ≤ 133451
+    change (F.scalar γ).natDegree ≤ 133470
     omega
 
 variable {w : I → K} {Γ : Finset K} {s : K → Polynomial K}

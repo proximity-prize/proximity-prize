@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionLower.Band78_PacketS2
+import ProximityPrize.SubmissionLower.Band94_PacketS2
 import ProximityPrize.SubmissionLower.Band78_RescueCore
 
 set_option autoImplicit false
@@ -11,7 +11,7 @@ set_option maxRecDepth 24000
 
 Combines any main prefix output `(paidMain, SMain, JMain)` carrying per-axis length bounds
 `∑ J ∈ JMain, axisLength ax J ≤ widCap / 2` with any `Band78.RescueCore.NormalPiece F Crt env T fP eP vP`
-into a `Band78.PacketS2.Packet F Crt env (prefixCap + fP + oC * eP + sC * vP) oC sC (degCap + eP) (widCap + vP) (widCap / 2 + vP)`.
+into a `Band78.PacketS2A.Packet F Crt env (prefixCap + fP + oC * eP + sC * vP) oC sC (degCap + eP) (widCap + vP) (widCap / 2 + vP)`.
 -/
 
 namespace Koala6978.Band78.NormalMergeS2
@@ -26,14 +26,14 @@ open K1_14_2_2 (Active mass sum_union_le sectionDegree)
 open K1_14_3 (Surface Parent)
 open _root_.Research6966
 open _root_.Research6969
-open _root_.Lower6960.Far6969RescueGeometry (Model Family word OnSurface)
+open _root_.Lower6960.Far6969RescueGeometry594 (Model Family word OnSurface)
 open Koala6978.ShaveS2Core (AxisQuotient axisLength)
 open Koala6978.ShaveS2Weighted (projected_product_axisDegree_union)
-open Koala6978.Band78.PacketS2 (Packet)
+open Koala6978.Band78.PacketS2A (Packet)
 open Koala6978.Band78.RescueCore (NormalPiece)
 open scoped Classical BigOperators
 
-/-- Merge a main prefix output with a `NormalPiece` covering `T` into a `Band78.PacketS2.Packet`. -/
+/-- Merge a main prefix output with a `NormalPiece` covering `T` into a `Band78.PacketS2A.Packet`. -/
 theorem merge_packet_s2 {u del} {M : Model u del} {Γ T : Finset K} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D) {env : Shape}
     {prefixCap oC sC degCap widCap fP eP vP : ℕ}
@@ -46,7 +46,7 @@ theorem merge_packet_s2 {u del} {M : Model u del} {Γ T : Finset K} (F : Family 
       (∀ J ∈ JMain, Module.Finite SeedField (AxisQuotient ax J)) ∧
       ∑ J ∈ JMain, axisLength ax J ≤ widCap / 2)
     (hgeoMain : ∀ q ∈ SMain, Parent q)
-    (htermMain : ∀ q ∈ SMain, TerminalBanks.Pass Crt (word M) 179604 env q)
+    (htermMain : ∀ q ∈ SMain, TerminalBanks.Pass Crt (word M) 179594 env q)
     (horgMain : ∀ q ∈ SMain, ∃ J ∈ JMain, q.asIdeal = J.comap toJet)
     (hcovMain : ∀ z ∈ Γ, z ∉ T → z ∈ paidMain ∨ ∃ q ∈ SMain, OnSurface F q z)
     (P : NormalPiece F Crt env T fP eP vP) :

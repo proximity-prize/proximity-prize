@@ -54,7 +54,7 @@ theorem Regular.only (h:Regular F)
 
 theorem Regular.ready (h:Regular F) (ir:Irreducible (liftLower F))
     (light:TrueWeightLE (liftLower F) 2130706432)
-    (hb:0 < b) (ub:b ≤ 311) (hj:2 ≤ j)
+    (hb:0 < b) (ub:b ≤ 324) (hj:2 ≤ j)
     (db:F.totalDegree ≤ b) (dj:indexDegree F ≤ j) :
     Ready (liftLower F) (totalDeriv F) ∧ TrueWeightLE (totalDeriv F) 2130706432:=by
   have light' :=trueWeight_lowerFlow light
@@ -63,8 +63,8 @@ theorem Regular.ready (h:Regular F) (ir:Irreducible (liftLower F))
   have hp:Prime (row₀ F):=by
     rw [row₀,Proof04.rowMap_lift]
     exact Proof04.up_prime (Proof04.rowMap_prime h.irr h.top)
-  have d₀: (row₀ F).totalDegree ≤ 311:= (Crit02.lower_shape F).1.le.trans (db.trans ub)
-  have d₁: (row₁ F).totalDegree ≤ 311:=by
+  have d₀: (row₀ F).totalDegree ≤ 324:= (Crit02.lower_shape F).1.le.trans (db.trans ub)
+  have d₁: (row₁ F).totalDegree ≤ 324:=by
     rw [← MvPolynomial.weightedTotalDegree_one,row₁,Proof04.rowMap_wt,
       MvPolynomial.weightedTotalDegree_one]
     exact (flow_shape hb hj db dj).1.trans ub
@@ -73,7 +73,7 @@ theorem Regular.ready (h:Regular F) (ir:Irreducible (liftLower F))
 /-- The alternative to an open mark is a coefficient image on this
 very surface or a curve charged to its own membership divisor. -/
 theorem Regular.route (h:Regular F)
-    (hb:0 < b) (ub:b ≤ 311) (hj:2 ≤ j) (uj:j ≤ 134)
+    (hb:0 < b) (ub:b ≤ 324) (hj:2 ≤ j) (uj:j ≤ 140)
     (db:F.totalDegree ≤ b) (dj:indexDegree F ≤ j)
     (r:Ready (liftLower F) (totalDeriv F)) (light:TrueWeightLE (totalDeriv F) 2130706432)
     (hr:Survivor (Part21.U w) (component F)) (st:Stable (flow (row₁ F)) (component F))
@@ -119,7 +119,7 @@ theorem Regular.route (h:Regular F)
 /-- A lower bound on the one graph term from the unpaid labels. The
 original index cap is used in both the failure and final statements. -/
 theorem Regular.unpaid_le (h:Regular F) (hm:Messages6979 w Δ s)
-    (hb:0 < b) (ub:b ≤ 311) (hj:2 ≤ j) (uj:j ≤ 134)
+    (hb:0 < b) (ub:b ≤ 324) (hj:2 ≤ j) (uj:j ≤ 140)
     (db:deg (rowMap F) = b) (dj:idx (rowMap F) = j)
     (ir:Irreducible (liftLower F)) (light:TrueWeightLE (liftLower F) 2130706432)
     (here: ∀ a ∈ Δ,atJet F (extend (s a)) = 0)
@@ -153,10 +153,10 @@ theorem Regular.unpaid_le (h:Regular F) (hm:Messages6979 w Δ s)
     rw [pivot_eq,pivot_at]
     exact reg x (hl hx)
   have box:=flow_shape hb hj d i
-  have bq:InBox (shape4 (row₁ F)) ⟨311,135,41⟩:=by
+  have bq:InBox (shape4 (row₁ F)) ⟨324,141,43⟩:=by
     change InBox (shape4 (toGen (totalDeriv F))) _
     rw [Koala6978.Jet4.Subcase2b.shape4_toGen]
-    exact Proof05.box_trans box ⟨ub,Nat.succ_le_succ uj,(by decide:1 ≤ 41)⟩
+    exact Proof05.box_trans box ⟨ub,Nat.succ_le_succ uj,(by decide:1 ≤ 43)⟩
   have row:=Proof06.lower_row (here a (hl ha)) (reg a (hl ha))
   rw [lower_eq] at row
   obtain ⟨_,_,z₂,d₂,d₃,q⟩:=row

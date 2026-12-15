@@ -330,16 +330,16 @@ theorem certify {b j e p q r:ℕ}
   rw [show Part41.prefixMass d 0 = 0 by simp [Part41.prefixMass]] at a
   omega
 
-theorem row30:RowCheck 30 6 12 760 843 1072:=by unfold RowCheck; decide
-theorem row31:RowCheck 31 6 13 729 729 1037:=by unfold RowCheck; decide
-theorem row19:RowCheck 19 9 12 1546 1546 1546:=by unfold RowCheck; decide
+theorem row30:RowCheck 33 6 12 675 888 974:=by unfold RowCheck; decide
+theorem row31:RowCheck 33 6 13 675 888 974:=by unfold RowCheck; decide
+theorem row19:RowCheck 22 9 12 1403 1461 1461:=by unfold RowCheck; decide
 theorem row04:RowCheck 4 12 15 1160 1160 1160:=by unfold RowCheck; decide
 
 /-- A small table of sufficient delays, extended by dominance in b and j. -/
 def corner (b j:ℕ):ℕ:=
   if 4 ≤ b ∧ 12 ≤ j then 15 else
-  if 31 ≤ b ∧ 6 ≤ j then 13 else
-  if (30 ≤ b ∧ 6 ≤ j) ∨ (19 ≤ b ∧ 9 ≤ j) then 12 else 0
+  if 33 ≤ b ∧ 6 ≤ j then 13 else
+  if (33 ≤ b ∧ 6 ≤ j) ∨ (22 ≤ b ∧ 9 ≤ j) then 12 else 0
 
 /-- The bound holds for every length, including a truncated family of layers. -/
 theorem corner_le {b j n d:ℕ}
@@ -406,7 +406,7 @@ private theorem mass_split (n k:ℕ) :
 
 /-- For a legal early weight, inversion agrees in both directions with the
 truncated charge, even when k is so large that the charge on n vanishes. -/
-theorem delay_exact {n v k:ℕ} (hn:0 < n) (hv:v ≤ 63) :
+theorem delay_exact {n v k:ℕ} (hn:0 < n) (hv:v ≤ 66) :
     delay n v ≤ k ↔ 11 ≤ k ∧ 10*131^3*
       (n*(mass-k*supportSize) + v*(mass-10*supportSize)) ≤ 81*101794^5:=by
   rw [delay_iff hn,allowance_iff]
@@ -449,12 +449,6 @@ theorem delay_of_budget {α:Type*} [DecidableEq α] {s:Finset α} {a:α}
 /-- The full case uses v=0, the divided case v=22. The prefix case can
 use its exact v and omit the corner term when computing its residual box. -/
 def certifiedDelay (b j v:ℕ):ℕ:=max (delay (b+5*j) v) (corner b j)
-
-theorem delay_table :
-    certifiedDelay 30 6 0 = 12 ∧ certifiedDelay 31 6 0 = 13 ∧
-    certifiedDelay 32 6 0 = 13 ∧ certifiedDelay 33 6 0 = 13 ∧
-    certifiedDelay 34 6 0 = 13 ∧ certifiedDelay 19 9 0 = 12 ∧
-    certifiedDelay 4 12 0 = 15:=by decide
 
 end Inversion
 
@@ -805,7 +799,7 @@ theorem EarlySet.product {s:Finset (Jets F)} (hs:EarlySet U s) :
   · exact fun f hf => hs.early f hf i W hW
 
 theorem EarlySet.weight {s:Finset (Jets F)} (hs:EarlySet U s) (hu:Source U) :
-    (∑ f ∈ s,Part42.weight f) ≤ 63:=
+    (∑ f ∈ s,Part42.weight f) ≤ 66:=
   Part28.early_weight s Part42.weight (fun _ => 10)
     (delay_budget hu s id (fun _ => 10) (fun f hf => (hs.irr f hf).ne_zero)
       hs.rel hs.early) (fun _ _ => le_rfl)
@@ -821,11 +815,11 @@ theorem positive_weight (ht:0 < (shape4 f).t):0 < Part42.weight f:=by
   omega
 
 /-- No enumeration of the prime factors of a deep generator is needed.
-Maximize the integral weight, which is at most 63 by the budget. -/
+Maximize the integral weight, which is at most 66 by the budget. -/
 theorem early_product_exists (hu:Source U) :
     ∃ s:Finset (Jets F),EarlySet U s ∧ Complete U (∏ g ∈ s,g):=by
   classical
-  let A:= (range 64).filter fun n =>
+  let A:= (range 67).filter fun n =>
     ∃ s:Finset (Jets F),EarlySet U s ∧ (∑ g ∈ s,Part42.weight g) = n
   have mem {s:Finset (Jets F)} (hs:EarlySet U s) :
       (∑ g ∈ s,Part42.weight g) ∈ A:=
@@ -869,7 +863,7 @@ theorem early_product_exists (hu:Source U) :
 
 /-- A single early divisor also satisfies the sharp weight limit. -/
 theorem early_weight (hu:Source U) (hE:E ≠ 0) (he:ByDelay U E 10) :
-    Part42.weight E ≤ 63:=by
+    Part42.weight E ≤ 66:=by
   have h:=delay_budget hu ({()}:Finset Unit) (fun _ => E) (fun _ => 10)
     (fun _ _ => hE) (by simp) (fun _ _ => he)
   simpa using Part28.early_weight {()} (fun _ => Part42.weight E) (fun _ => 10)

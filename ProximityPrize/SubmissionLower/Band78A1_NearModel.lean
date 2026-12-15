@@ -19,7 +19,7 @@ open K1_14 (L Shape Jet jetAt)
 open K1_14_1 (PoleData CRTLift evaluated MarkResidues nodeL poleProduct)
 open K1_14_2 (UsesSeed)
 open K1_14_2_2_2_1 (jetDegree seedDegree)
-open Far6969RescueGeometry (Model Family word)
+open Far6969RescueGeometry594 (Model Family word)
 open Koala6978.Band78.RescueCore (NormalPiece)
 open Koala6978.Band78.CaseI2Core
 open Koala6978.Band78A1.WideData (terminalShape)
@@ -543,7 +543,7 @@ private theorem usesSeed_of_sd1 {G : Jet} (h : 1 ≤ seedDegree G) : UsesSeed G 
 -- Affine-slot NormalPiece merger for any mask of non-affine/killed slots (keeps slots outside na0 ||| km)
 private theorem affine_piece_of_mask {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2380 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2489)
+    (lo : 2400 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2500)
     (noPoleBlock : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     (sd : SlotData Crt (word M)) (na0 km : ℕ)
@@ -862,13 +862,13 @@ private theorem caseII_shi_48 : caseIIEntries.all (fun r => !(r.a == 2 && (r.slo
 
 theorem count {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo82 : 2381 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2489)
+    (lo82 : 2400 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2500)
     (noPoleBlock : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (noPoleProd : ∀ i : I, (poleProduct D).eval (algebraMap K L (K1.node i)) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ)) :
     Γ.card ≤ 274788260000000000 := by
-  have lo81 : 2380 ≤ M.overhead.toNat := by omega
-  have lo : 2380 ≤ M.overhead.toNat := by omega
+  have lo81 : 2400 ≤ M.overhead.toNat := by omega
+  have lo : 2400 ≤ M.overhead.toNat := by omega
   -- Step 1: Classify all 5 helper banks and construct canonical RGS partition
   let hk : ∀ k : Fin 5, HelperKind Crt (word M) k := fun k => classifyHelper (by omega) hi Crt (word M) k
   obtain ⟨r, hrgs, hr0, hassoc⟩ := mkRGS5 (fun k => (hk k).isNonaff)
@@ -936,7 +936,7 @@ theorem count {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
     | nonaff G _ _ hpr _ hjd2_G _ _ _ _ =>
       rw [h] at hcom
       have hiAll : M.overhead.toNat ≤ 34007 := hi.trans (by decide)
-      have hcaps := Helper5.helper_rect_common_caps k Crt (word M) lo hiAll hcom.1 hcom.2.2.1 hcom.2.1 hcom.2.2.2
+      have hcaps := Helper5.helper_rect_common_caps k Crt (word M) (le_trans (by decide : 2399 ≤ 2400) lo) hiAll hcom.1 hcom.2.2.1 hcom.2.1 hcom.2.2.2
       have hprime : Prime (canon k) := Prefix6969MiddleTransfer.prime_of_irred hcom.1
       let phys : HelperPhysicalModel.Model Crt (canon k) :=
         Classical.choice (HelperPhysicalModel.exists_model Crt hcom.1 hcom.2.1)
@@ -953,7 +953,7 @@ theorem count {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
         have ha := hcanon_assoc k (by rw [h]; trivial); rw [h] at ha
         have hjd_eq := jetDegree_of_associated hpr.ne_zero ha
         omega
-      have hsdLt := HelperForbid.forbid_helper lo hi Crt (word M) phys k hcom hjd2 hcaps.2.2.1 hwtConst
+      have hsdLt := HelperForbid.forbid_helper (le_trans (by decide : 2399 ≤ 2400) lo) hi Crt (word M) phys k hcom hjd2 hcaps.2.2.1 hwtConst
       exact ⟨phys, hprime, hcaps.1, hjd2, hcaps.2.2.1, hcaps.2.2.2, hsdLt, hwtConst⟩
   let sd : SlotData Crt (word M) := ⟨hk, canon, hcanon_prop, hcanon_spec⟩
   have hpart_bit : ∀ i (hi_m : i < m) (k : Fin 5), (((part[i]'(by omega)) >>> k.val) &&& 1 = 1) ↔ (r k).val = i + 1 := by
@@ -1042,7 +1042,7 @@ theorem count {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
       have hcop : IsRelPrime (clsG i hi_m) G := isRelPrime_of_not_associated hsp.1 hprG (fun hass => by
         have hjd_eq := jetDegree_of_associated hsp.1.ne_zero hass
         omega)
-      exact Helper5.helper_rect_not_two k Crt (word M) lo (hi.trans (by decide)) hcomG.1 com.1 hcop hcomG.2.1 com.2.1 hcomG.2.2.1 com.2.2.1 hcomG.2.2.2 com.2.2.2
+      exact Helper5.helper_rect_not_two k Crt (word M) (le_trans (by decide : 2399 ≤ 2400) lo) (hi.trans (by decide)) hcomG.1 com.1 hcop hcomG.2.1 com.2.1 hcomG.2.2.1 com.2.2.1 hcomG.2.2.2 com.2.2.2
     | nonaff G _ com hpr _ _ _ _ _ _ =>
       have hna_k : (hk k).isNonaff := by rw [hk_eq]; trivial
       have hna_r := hrep_na i hi_m
@@ -1052,7 +1052,7 @@ theorem count {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
         have heq := (hassoc (repSlot i hi_m) k hna_r hna_k).mpr h1
         have := congrArg Fin.val heq; rw [hrep_r i hi_m] at this; omega
       have hcop := isRelPrime_of_not_associated hsp.1 hpr hnot_ass
-      exact Helper5.helper_rect_not_two k Crt (word M) lo (hi.trans (by decide)) hcomG.1 com.1 hcop hcomG.2.1 com.2.1 hcomG.2.2.1 com.2.2.1 hcomG.2.2.2 com.2.2.2
+      exact Helper5.helper_rect_not_two k Crt (word M) (le_trans (by decide : 2399 ≤ 2400) lo) (hi.trans (by decide)) hcomG.1 com.1 hcop hcomG.2.1 com.2.1 hcomG.2.2.1 com.2.2.1 hcomG.2.2.2 com.2.2.2
 
   -- Step 2: Dispatch by m = 0 (Branch 1), m = 1 & sm = 31 (Case II), m = 1 & sm <= 30 (Case I-1), m >= 2 (Case I-2)!
   by_cases hm0 : m = 0
@@ -1378,9 +1378,9 @@ theorem count {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
           rw [hfeq]; exact List.mem_map_of_mem hxm
       -- Build badW and badD bitmasks + independence via PairBanks.avoiding_WDeep & avoiding_DDeep!
       obtain ⟨badW, hWlt, hWiff⟩ := mkBitmask m (fun i hi_m =>
-        ¬ ∃ Q ∈ evaluated Crt (word M) bankWDeep.shape (Lower6960.HelperSource.cutoffCount bankWDeep.shape 179604 M.overhead.toNat resWDeep - 1), ¬ clsG i hi_m ∣ Q)
+        ¬ ∃ Q ∈ evaluated Crt (word M) bankWDeep.shape (Lower6960.HelperSource.cutoffCount bankWDeep.shape 179594 M.overhead.toNat resWDeep - 1), ¬ clsG i hi_m ∣ Q)
       obtain ⟨badD, hDlt, hDiff⟩ := mkBitmask m (fun i hi_m =>
-        ¬ ∃ Q ∈ evaluated Crt (word M) bankDDeep.shape (Lower6960.HelperSource.cutoffCount bankDDeep.shape 179604 M.overhead.toNat resDDeep - 1), ¬ clsG i hi_m ∣ Q)
+        ¬ ∃ Q ∈ evaluated Crt (word M) bankDDeep.shape (Lower6960.HelperSource.cutoffCount bankDDeep.shape 179594 M.overhead.toNat resDDeep - 1), ¬ clsG i hi_m ∣ Q)
       have hWind : ∀ i j (hi_x : i < fxs.length) (hj_x : j < fxs.length), i ≠ j →
           pairEdge5B (fxs[i]'hi_x).a (fxs[i]'hi_x).slo (fxs[j]'hj_x).a (fxs[j]'hj_x).slo = true →
           ¬ (badW.testBit i = true ∧ badW.testBit j = true) := by
@@ -1394,7 +1394,7 @@ theorem count {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
         rw [hfxs_get i him, hfxs_get j hjm, (hmkF_a i him).1, (hmkF_a i him).2, (hmkF_a j hjm).1, (hmkF_a j hjm).2] at hedge
         have hpe : PairEdge5 (jetDegree (clsG i him)) (seedDegree (clsG i him)) (jetDegree (clsG j hjm)) (seedDegree (clsG j hjm)) := by
           rw [← hxi.2.1, ← hxj.2.1]; exact pairEdge5_mono hxi.2.2.1 hxj.2.2.1 (pairEdge5_of_B hedge)
-        rcases avoiding_WDeep lo hi Crt (word M) (clsPhys i him) (clsPhys j hjm)
+        rcases avoiding_WDeep (le_trans (by decide : 2399 ≤ 2400) lo) hi Crt (word M) (clsPhys i him) (clsPhys j hjm)
           si.1.irreducible sj.1.irreducible (isRelPrime_of_not_associated si.1 sj.1 (clsNotAssoc i him j hjm hne))
           (by omega) (by omega) (usesSeed_of_sd1 si.2.2.2.2.1) (usesSeed_of_sd1 sj.2.2.2.2.1)
           si.2.2.2.2.2.2 sj.2.2.2.2.2.2 (by omega) (by omega) hpe with h1 | h2
@@ -1413,7 +1413,7 @@ theorem count {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
         rw [hfxs_get i him, hfxs_get j hjm, (hmkF_a i him).1, (hmkF_a i him).2, (hmkF_a j hjm).1, (hmkF_a j hjm).2] at hedge
         have hpe : PairEdge5D (jetDegree (clsG i him)) (seedDegree (clsG i him)) (jetDegree (clsG j hjm)) (seedDegree (clsG j hjm)) := by
           rw [← hxi.2.1, ← hxj.2.1]; exact pairEdge5D_mono hxi.2.2.1 hxj.2.2.1 (pairEdge5D_of_B hedge)
-        rcases avoiding_DDeep lo hi Crt (word M) (clsPhys i him) (clsPhys j hjm)
+        rcases avoiding_DDeep (le_trans (by decide : 2399 ≤ 2400) lo) hi Crt (word M) (clsPhys i him) (clsPhys j hjm)
           si.1.irreducible sj.1.irreducible (isRelPrime_of_not_associated si.1 sj.1 (clsNotAssoc i him j hjm hne))
           (by omega) (by omega) (usesSeed_of_sd1 si.2.2.2.2.1) (usesSeed_of_sd1 sj.2.2.2.2.1)
           si.2.2.2.2.2.2 sj.2.2.2.2.2.2 (by omega) (by omega) hpe with h1 | h2
@@ -1498,10 +1498,10 @@ theorem count {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
           dsimp only
           set gw : Bool := Nat.beq (Nat.land (Nat.shiftRight fW5 i) 1) 0
           set gd : Bool := Nat.beq (Nat.land (Nat.shiftRight fD5 i) 1) 0
-          have hWD_i : gw = true → ∃ Q ∈ evaluated Crt (word M) bankWDeep.shape (Lower6960.HelperSource.cutoffCount bankWDeep.shape 179604 M.overhead.toNat resWDeep - 1), ¬ clsG i hi_m ∣ Q := by
+          have hWD_i : gw = true → ∃ Q ∈ evaluated Crt (word M) bankWDeep.shape (Lower6960.HelperSource.cutoffCount bankWDeep.shape 179594 M.overhead.toNat resWDeep - 1), ¬ clsG i hi_m ∣ Q := by
             intro hgw; have h0 := hWgood i (by omega) (Nat.beq_eq.mp hgw)
             by_contra hno; have h1 := (hWiff i hi_m).mpr hno; rw [← testBit_eq_bit] at h1; rw [h0] at h1; cases h1
-          have hDD_i : gd = true → ∃ Q ∈ evaluated Crt (word M) bankDDeep.shape (Lower6960.HelperSource.cutoffCount bankDDeep.shape 179604 M.overhead.toNat resDDeep - 1), ¬ clsG i hi_m ∣ Q := by
+          have hDD_i : gd = true → ∃ Q ∈ evaluated Crt (word M) bankDDeep.shape (Lower6960.HelperSource.cutoffCount bankDDeep.shape 179594 M.overhead.toNat resDDeep - 1), ¬ clsG i hi_m ∣ Q := by
             intro hgd; have h0 := hDgood i (by omega) (Nat.beq_eq.mp hgd)
             by_contra hno; have h1 := (hDiff i hi_m).mpr hno; rw [← testBit_eq_bit] at h1; rw [h0] at h1; cases h1
           have hsp := clsSpec i hi_m

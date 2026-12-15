@@ -2,7 +2,7 @@ import ProximityPrize.SubmissionLower.Link14Lift
 import ProximityPrize.SubmissionLower.Merge03Row
 /-! Integrate the order-133500 test supplied by `chart_branch` in the
 contracted field, then specialize coefficients in the geometric field.
-The message observations use length 133452. The chart keeps its weaker
+The message observations use length 133471. The chart keeps its weaker
 degree bound, with all slots from 133500 to 133671 proved zero. -/
 set_option autoImplicit false
 set_option maxHeartbeats 3200000

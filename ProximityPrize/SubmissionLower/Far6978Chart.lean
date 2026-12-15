@@ -18,15 +18,15 @@ open K1_14 (L liftPoly)
 open K1_14_1 (PoleData CRTLift MarkResidues nodeL)
 open scoped Polynomial
 
-abbrev Model (u : P1.Words) (deleted : Finset I) := P1.ModelAt 34007 u deleted
-abbrev Family {u deleted} (M : Model u deleted) (Γ : Finset K) := P1.FamilyAt 179604 M Γ
+abbrev Model (u : P1.Words) (deleted : Finset I) := P1.ModelAt 34027 u deleted
+abbrev Family {u deleted} (M : Model u deleted) (Γ : Finset K) := P1.FamilyAt 179594 M Γ
 
 private def AdjacentChart {h A : ℕ} {u del} (M : P1.ModelAt h u del) {Γ} (F : P1.FamilyAt A M Γ)
-    (H : Polynomial L) : Prop :=
+    (d : ℕ) (H : Polynomial L) : Prop :=
   let σ := frobenius L p
   let H' := H.map σ
-  H.Monic ∧ H.natDegree = M.overhead.toNat ∧ H ∣ liftPoly M.E ∧
-  H'.Monic ∧ H'.natDegree = M.overhead.toNat ∧ H' ∣ liftPoly (M.E.map twist) ∧
+  H.Monic ∧ H.natDegree = d ∧ H ∣ liftPoly M.E ∧
+  H'.Monic ∧ H'.natDegree = d ∧ H' ∣ liftPoly (M.E.map twist) ∧
   IsCoprime H H' ∧
   (∀ i, H.eval (algebraMap K L (node i)) ≠ 0 ∧ H'.eval (algebraMap K L (node i)) ≠ 0) ∧
   IsCoprime (liftPoly (M.Q * M.factor * M.A₀)) H ∧
@@ -40,13 +40,13 @@ private def AdjacentChart {h A : ℕ} {u del} (M : P1.ModelAt h u del) {Γ} (F :
     H' ∣ D.map σ * S + C (z ^ p) * (liftPoly M.Q).map σ
 
 private theorem adjacent_chart {h A : ℕ} {u del} (M : P1.ModelAt h u del)
-    {Γ} (F : P1.FamilyAt A M Γ) : ∃ H, AdjacentChart M F H := by
+    {Γ} (F : P1.FamilyAt A M Γ) (d : ℕ) (hdle : d ≤ M.E.natDegree) :
+    ∃ H, AdjacentChart M F d H := by
   let φ := algebraMap K L
   let σ := frobenius L p
-  have hsmall : M.overhead.toNat ≤ (liftPoly M.E).natDegree := by
+  have hsmall : d ≤ (liftPoly M.E).natDegree := by
     rw [liftPoly, natDegree_map]
-    unfold P1.ModelAt.overhead
-    omega
+    exact hdle
   obtain ⟨H, hm, hdeg, hd⟩ := K1_14.trim _ _ hsmall
   have hd' : H.map σ ∣ liftPoly (M.E.map twist) := by
     change H.map σ ∣ liftPoly (M.E.map K1.twist)
@@ -93,8 +93,8 @@ private theorem adjacent_chart {h A : ℕ} {u del} (M : P1.ModelAt h u del)
       σ, frobenius_def] using (Polynomial.map_dvd σ hres)
 
 private theorem chart_poles {h A : ℕ} {u del} (M : P1.ModelAt h u del)
-    {Γ} (F : P1.FamilyAt A M Γ) (H : Polynomial L) (hH : AdjacentChart M F H) :
-    ∃ D : PoleData M.overhead.toNat,
+    {Γ} (F : P1.FamilyAt A M Γ) {d : ℕ} (H : Polynomial L) (hH : AdjacentChart M F d H) :
+    ∃ D : PoleData d,
       K1_14_1.poleProduct D = H * H.map (frobenius L p) ∧
       (∀ i k, (D.block i).eval (nodeL k) ≠ 0) ∧
       ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ) := by
@@ -107,7 +107,7 @@ private theorem chart_poles {h A : ℕ} {u del} (M : P1.ModelAt h u del)
     simpa [Q, A₀, liftPoly, mul_assoc] using hdet
   have hdet1 : IsCoprime (Q.map σ * A₀.map σ) (H.map σ) := by
     simpa [Q, A₀, liftPoly, mul_assoc, σ, Polynomial.map_mul] using hdet'
-  let D : PoleData M.overhead.toNat :=
+  let D : PoleData d :=
     ⟨![H, H.map σ], ![Q, Q.map σ], ![A₀, A₀.map σ], ![B₀, B₀.map σ],
       Fin.forall_fin_two.mpr ⟨hm, hm'⟩,
       Fin.forall_fin_two.mpr ⟨hd, hd'⟩,
@@ -137,15 +137,35 @@ private theorem chart_poles {h A : ℕ} {u del} (M : P1.ModelAt h u del)
       rw [← hσ]
       exact ⟨h₁, hr₁⟩
 
+/-- The two coprime pole blocks may use any common degree up to the full
+denominator degree. The scalar degree bound is a separate hypothesis when
+using this chart in interpolation. -/
+theorem of_family_at {h A : ℕ} {u del} (M : P1.ModelAt h u del) {Γ} (F : P1.FamilyAt A M Γ)
+    (d : ℕ) (hd : d ≤ M.E.natDegree) :
+    ∃ D : PoleData d, Nonempty (CRTLift D) ∧
+      (∀ j i, (D.block j).eval (nodeL i) ≠ 0) ∧
+      ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ) := by
+  obtain ⟨H, chart⟩ := adjacent_chart M F d hd
+  obtain ⟨D, _, regular, residues⟩ := chart_poles M F H chart
+  exact ⟨D, P0_10_1.crt_lift D, regular, residues⟩
+
 /-- Any anchored model/family supplies coprime pole blocks and all residues
 for the CRT lift used by the transition and far interpolation banks. -/
 theorem of_family {h A : ℕ} {u del} (M : P1.ModelAt h u del) {Γ} (F : P1.FamilyAt A M Γ) :
     ∃ D : PoleData M.overhead.toNat, Nonempty (CRTLift D) ∧
       (∀ j i, (D.block j).eval (nodeL i) ≠ 0) ∧
       ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ) := by
-  obtain ⟨H, chart⟩ := adjacent_chart M F
-  obtain ⟨D, _, regular, residues⟩ := chart_poles M F H chart
-  exact ⟨D, P0_10_1.crt_lift D, regular, residues⟩
+  have hd : M.overhead.toNat ≤ M.E.natDegree := by
+    unfold P1.ModelAt.overhead
+    omega
+  exact of_family_at M F M.overhead.toNat hd
+
+theorem of_full_denominator {h A : ℕ} {u del} (M : P1.ModelAt h u del) {Γ}
+    (F : P1.FamilyAt A M Γ) :
+    ∃ D : PoleData M.E.natDegree, Nonempty (CRTLift D) ∧
+      (∀ j i, (D.block j).eval (nodeL i) ≠ 0) ∧
+      ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ) :=
+  of_family_at M F _ le_rfl
 
 #print axioms of_family
 

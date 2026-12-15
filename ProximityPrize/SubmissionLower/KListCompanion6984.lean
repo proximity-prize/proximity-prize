@@ -1,14 +1,14 @@
-import ProximityPrize.SubmissionLower.KListDefs6978
+import ProximityPrize.SubmissionLower.KListDefs6984
 set_option linter.constructorNameAsVariable false
 set_option maxRecDepth 24000
 set_option Elab.async false
 -- Source: ProximityPrize.SubmissionLower.ProfileListCompanion
-section Z6978KListCompanion
+section Z6984KListCompanion
 set_option autoImplicit true
 set_option Elab.async false
 set_option synthInstance.maxHeartbeats 400000
 
-namespace Koala6978.ProfileList
+namespace Koala6984.ProfileList
 noncomputable section
 open i4 PolynomialDifferential MvPolynomial
 open P5_8 (Jn Equation caps bo8 donorCaps Gq tariffShape)
@@ -46,12 +46,12 @@ def Companion.left {Q:Equation} {w:Node→K} (d:Companion Q w) :=
   apQ.initial d.leftNative
 
 end
-end Koala6978.ProfileList
+end Koala6984.ProfileList
 
 open _root_ renaming Fin.sum_univ_succ → zCS, Int.reduceAdd → z10, Int.reduceDiv → zS8, Int.reduceMod → z6y, Int.reduceSub → zci, MvPolynomial.eval → zY9, Nat.add_le_add_left → z3b, Nat.sub_le_sub_right → zIu, Polynomial → zM1, Polynomial.C → z1z, Polynomial.coeff_C → zFI, RingHom.injective → zyB, Submodule.subset_span → zBO
 section
 set_option autoImplicit true
-namespace Koala6978.ProfileList
+namespace Koala6984.ProfileList
 noncomputable section
 open Polynomial PolynomialDifferential ReedSolomon.HiddenDerivative gR
 open aR (ao embed extend af jet Z8 wU)
@@ -112,7 +112,7 @@ private theorem avr (P:af 3) (S U:(Polynomial ao)) (T:ℕ)
     have hu: (jet U i).natDegree≤weight i+step:= by
       refine (natDegree_hasseDeriv_le U i.val).trans ((zIu hU _).trans ?_)
       have hi:=i.isLt
-      change 179606 - i.val≤(131071 - i.val)+48535
+      change 179596 - i.val≤(131071 - i.val)+48525
       omega
     change ((z1z (jet S i)+Polynomial.C (jet U i) *
       Polynomial.X).coeff k).natDegree≤weight i+step*k
@@ -183,11 +183,11 @@ theorem paid_root {w:Node→K} {T:ℕ} {R:Equation} {i:Fin 3} {r :ℕ}
   by_contra hne
   exact (not_le_of_gt he) (horder e (MvPolynomial.mem_support_iff.mpr hne))
 end
-end Koala6978.ProfileList
+end Koala6984.ProfileList
 end
 section
 set_option autoImplicit true
-namespace Koala6978.ProfileList
+namespace Koala6984.ProfileList
 noncomputable section
 open i4 PolynomialDifferential MvPolynomial Finset ReedSolomon.HiddenDerivative
 open ProximityPrize.Benchmark UniqueFactorizationMonoid
@@ -351,6 +351,6 @@ theorem companion_exists (w : Node → K) (Q : Equation) (hQ : ato small Q)
     rw [apQ.bHS,necessary_root hP hf,map_zero,map_mul] at hzR
     exact ⟨(mul_eq_zero.mp hzL.symm).resolve_left hdn,(mul_eq_zero.mp hzR.symm).resolve_left hdn⟩
 end
-end Koala6978.ProfileList
+end Koala6984.ProfileList
 end
-end Z6978KListCompanion
+end Z6984KListCompanion

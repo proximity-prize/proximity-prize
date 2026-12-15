@@ -18,228 +18,259 @@ open Part41 (residual clip bank)
 open Koala6978.Jet4.Subcase2bCore (shape4)
 open Proof07 (dot)
 open Proof07.Retained (vFull vDiv)
-open Proof08 (PrefixCase)
 
+/-- Integral mixed-volume charges at order 15146, with the maximum
+over all attainable binary splits taken before tabulation. -/
 def price3:ℕ → ℕ
   | 1 => 13
-  | 2 => 327922629487350
-  | 3 => 540827143512246
-  | 4 => 753503994374743
-  | 5 => 966180920044411
-  | 6 => 1178857962600283
-  | 7 => 1391535173472288
-  | 8 => 1604212613441253
-  | 9 => 1816890352638898
-  | 10 => 2029568470547844
-  | 11 => 2242247056001605
-  | 12 => 2454926207184592
-  | 13 => 2667606031632112
-  | 14 => 2880286646230369
-  | 15 => 3092968177216463
-  | 16 => 3305650760178390
-  | 17 => 3518334540055044
-  | 18 => 3731019671136212
-  | 19 => 3943706317062581
-  | 20 => 4156394650825731
-  | 21 => 4369084854768140
-  | 22 => 4581777120583183
-  | 23 => 4794471649315130
-  | 24 => 5007168651359147
-  | 25 => 5219868346461297
-  | 26 => 5432570963718540
-  | 27 => 5645276741578732
-  | 28 => 5857985927840624
-  | 29 => 6070698779653864
-  | 30 => 6283415563518996
-  | 31 => 6496136555287463
-  | 32 => 6708862040161600
-  | 33 => 6921592312694641
-  | 34 => 7134327676790715
-  | 35 => 7347068445704849
-  | 36 => 7559814942042964
+  | 2 => 285895839513985
+  | 3 => 471627936131232
+  | 4 => 657132344235446
+  | 5 => 842636827150995
+  | 6 => 1028141426959254
+  | 7 => 1213646195093017
+  | 8 => 1399151192336492
+  | 9 => 1584656488825307
+  | 10 => 1770162164046504
+  | 11 => 1955668306838543
+  | 12 => 2141175015391302
+  | 13 => 2326682397246075
+  | 14 => 2512190569295571
+  | 15 => 2697699657783919
+  | 16 => 2883209798306662
+  | 17 => 3068721135810762
+  | 18 => 3254233824594598
+  | 19 => 3439748028307963
+  | 20 => 3625263919952070
+  | 21 => 3810781681879547
+  | 22 => 3996301505794439
+  | 23 => 4181823592752210
+  | 24 => 4367348153159737
+  | 25 => 4552875406775318
+  | 26 => 4738405582708665
+  | 27 => 4923938919420907
+  | 28 => 5109475664724592
+  | 29 => 5295016075783682
+  | 30 => 5480560419113557
+  | 31 => 5666108970581016
+  | 32 => 5851662015404272
+  | 33 => 6037219848152955
+  | 34 => 6222782772748114
+  | 35 => 6408351102462213
+  | 36 => 6593925159919133
+  | 37 => 6779505277094172
+  | 38 => 6965091795314046
+  | 39 => 7150685065256886
   | _ => 0
 
 def price4:ℕ → ℕ
-  | 2 => 1179903354096750
-  | 3 => 2301011706061608
-  | 4 => 3110062695142363
-  | 5 => 3918886053788857
-  | 6 => 4727709529321555
-  | 7 => 5536533173170387
-  | 8 => 6345357046116177
-  | 9 => 7154181218290650
-  | 10 => 7963005769176422
-  | 11 => 8771830787607009
-  | 12 => 9580656371766822
-  | 13 => 10389482629191168
-  | 14 => 11198309676766251
-  | 15 => 12007137640729172
-  | 16 => 12815966656667926
-  | 17 => 13624796869521405
-  | 18 => 14433628433579400
-  | 19 => 15242461512482595
-  | 20 => 16051296279222571
-  | 21 => 16860132916141807
-  | 22 => 17668971614933676
-  | 23 => 18477812576642449
-  | 24 => 19286656011663292
-  | 25 => 20095502139742269
-  | 26 => 20904351189976338
-  | 27 => 21713203400813356
-  | 28 => 22522059020052074
-  | 29 => 23330918304842141
-  | 30 => 24139781521684100
-  | 31 => 24948648946429392
-  | 32 => 25757520864280355
-  | 33 => 26566397569790223
-  | 34 => 27375279366863123
+  | 2 => 1028773706765942
+  | 3 => 2007978596091130
+  | 4 => 2715353258240733
+  | 5 => 3422500264607261
+  | 6 => 4129647387866500
+  | 7 => 4836794679451242
+  | 8 => 5543942200145697
+  | 9 => 6251090020085492
+  | 10 => 6958238218757668
+  | 11 => 7665386885000688
+  | 12 => 8372536117004426
+  | 13 => 9079686022310178
+  | 14 => 9786836717810654
+  | 15 => 10493988329749982
+  | 16 => 11201140993723705
+  | 17 => 11908294854678785
+  | 18 => 12615450066913600
+  | 19 => 13322606794077944
+  | 20 => 14029765209173031
+  | 21 => 14736925494551487
+  | 22 => 15444087841917360
+  | 23 => 16151252452326110
+  | 24 => 16858419536184617
+  | 25 => 17565589313251177
+  | 26 => 18272762012635504
+  | 27 => 18979937872798726
+  | 28 => 19687117141553390
+  | 29 => 20394300076063459
+  | 30 => 21101486942844315
+  | 31 => 21808678017762753
+  | 32 => 22515873586036989
+  | 33 => 23223073942236652
+  | 34 => 23930279390282790
+  | 35 => 24637490243447868
+  | 36 => 25344706824355768
+  | 37 => 26051929464981787
   | _ => 0
 
 def price5:ℕ → ℕ
-  | 2 => 1802944960887784
-  | 3 => 5750113730602997
-  | 4 => 8038621761617045
-  | 5 => 10015072462475128
-  | 6 => 11991295574977983
-  | 7 => 13967518855796972
-  | 8 => 15943742365712920
-  | 9 => 17919966174857549
-  | 10 => 19896190362713479
-  | 11 => 21872415018114223
-  | 12 => 23848640239244193
-  | 13 => 25824866133638697
-  | 14 => 27801092818183938
-  | 15 => 29777320419117015
-  | 16 => 31753549072025927
-  | 17 => 33729778921849564
-  | 18 => 35706010122877716
-  | 19 => 37682242838751068
-  | 20 => 39658477242461201
-  | 21 => 41634713516350594
-  | 22 => 43610951852112621
-  | 23 => 45587192450791551
-  | 24 => 47563435522782552
-  | 25 => 49539681287831686
-  | 26 => 51515929975035913
-  | 27 => 53492181822843088
-  | 28 => 55468437079051963
-  | 29 => 57444696000812187
-  | 30 => 59420958854624303
-  | 31 => 61397225916339753
-  | 32 => 63373497471160874
+  | 2 => 1571891121269652
+  | 3 => 5018294858761710
+  | 4 => 7022029416204270
+  | 5 => 8753933779201204
+  | 6 => 10485610528496439
+  | 7 => 12217287446117177
+  | 8 => 13948964592847629
+  | 9 => 15680642038823419
+  | 10 => 17412319863531592
+  | 11 => 19143998155810608
+  | 12 => 20875677013850343
+  | 13 => 22607356545192091
+  | 14 => 24339036866728563
+  | 15 => 26070718104703887
+  | 16 => 27802400394713606
+  | 17 => 29534083881704682
+  | 18 => 31265768719975494
+  | 19 => 32997455073175835
+  | 20 => 34729143114306917
+  | 21 => 36460833025721370
+  | 22 => 38192524999123239
+  | 23 => 39924219235567985
+  | 24 => 41655915945462489
+  | 25 => 43387615348565045
+  | 26 => 45119317673985368
+  | 27 => 46851023160184586
+  | 28 => 48582732054975246
+  | 29 => 50314444615521312
+  | 30 => 52046161108338164
+  | 31 => 53777881809292599
+  | 32 => 55509607003602831
+  | 33 => 57241336985838490
+  | 34 => 58973072059920625
   | _ => 0
 
 def price6:ℕ → ℕ
-  | 2 => 1911923938359968
-  | 3 => 10224513909704747
-  | 4 => 16305760368145181
-  | 5 => 20531306849813699
-  | 6 => 24444796043405286
-  | 7 => 28358057700071574
-  | 8 => 32271319585834822
-  | 9 => 36184581770826751
-  | 10 => 40097844334529980
-  | 11 => 44011107365778024
-  | 12 => 47924370962755294
-  | 13 => 51837635232997098
-  | 14 => 55750900293389638
-  | 15 => 59664166270170016
-  | 16 => 63577433298926227
-  | 17 => 67490701524597164
-  | 18 => 71403971101472616
-  | 19 => 75317242193193267
-  | 20 => 79230514972750701
-  | 21 => 83143789622487394
-  | 22 => 87057066334096720
-  | 23 => 90970345308622950
-  | 24 => 94883626756461250
-  | 25 => 98796910897357684
-  | 26 => 102710197960409211
-  | 27 => 106623488184063686
-  | 28 => 110536781816119861
-  | 29 => 114450079113727384
+  | 2 => 1666868935962408
+  | 3 => 8922109753775009
+  | 4 => 14244948634271223
+  | 5 => 17953451859790509
+  | 6 => 21390124932945545
+  | 7 => 24826570443831674
+  | 8 => 28263016183827517
+  | 9 => 31699462223068699
+  | 10 => 35135908641042263
+  | 11 => 38572355526586669
+  | 12 => 42008802977891796
+  | 13 => 45445251102498935
+  | 14 => 48881700017300799
+  | 15 => 52318149848541513
+  | 16 => 55754600731816624
+  | 17 => 59191052812073091
+  | 18 => 62627506243609294
+  | 19 => 66063961190075026
+  | 20 => 69500417824471500
+  | 21 => 72936876329151344
+  | 22 => 76373336895818604
+  | 23 => 79809799725528741
+  | 24 => 83246265028688636
+  | 25 => 86682733025056584
+  | 26 => 90119203943742298
+  | 27 => 93555678023206907
+  | 28 => 96992155511262959
+  | 29 => 100428636665074416
+  | 30 => 103865121751156659
+  | 31 => 107301611045376485
+  | 32 => 110738104832952107
   | _ => 0
 
 def price7:ℕ → ℕ
-  | 3 => 13426533524745260
-  | 4 => 26357454700782902
-  | 5 => 34896439785940222
-  | 6 => 41579724936404661
-  | 7 => 47950952850222098
-  | 8 => 54321953287895062
-  | 9 => 60692954024796708
-  | 10 => 67063955140409654
-  | 11 => 73434956723567415
-  | 12 => 79805958872454402
-  | 13 => 86176961694605922
-  | 14 => 92547965306908179
-  | 15 => 98918969835598273
-  | 16 => 105289975416264201
-  | 17 => 111660982193844854
-  | 18 => 118031990322630023
-  | 19 => 124402999966260392
-  | 20 => 130774011297727542
-  | 21 => 137145024499373951
-  | 22 => 143516039762892994
-  | 23 => 149887057289328941
-  | 24 => 156258077289076958
-  | 25 => 162629099981883109
-  | 26 => 169000125596844352
+  | 3 => 11715214595459694
+  | 4 => 23025711065404360
+  | 5 => 30522314046499205
+  | 6 => 36404581414698498
+  | 7 => 42015018681966334
+  | 8 => 47625228447749473
+  | 9 => 53235438512777951
+  | 10 => 58845648956538812
+  | 11 => 64455859867870515
+  | 12 => 70066071344962938
+  | 13 => 75676283495357374
+  | 14 => 81286496435946534
+  | 15 => 86896710292974545
+  | 16 => 92506925202036952
+  | 17 => 98117141308080716
+  | 18 => 103727358765404215
+  | 19 => 109337577737657244
+  | 20 => 114947798397841014
+  | 21 => 120558020928308155
+  | 22 => 126168245520762711
+  | 23 => 131778472376260145
+  | 24 => 137388701705207337
+  | 25 => 142998933727362581
+  | 26 => 148609168671835591
+  | 27 => 154219406777087497
+  | 28 => 159829648290930845
+  | 29 => 165439893470529599
   | _ => 0
 
 def price8:ℕ → ℕ
-  | 3 => 14344225269791667
-  | 4 => 35900812807282176
-  | 5 => 52126610988615735
-  | 6 => 63763433850349118
-  | 7 => 73544556828819549
-  | 8 => 83013622631423803
-  | 9 => 92482461028015308
-  | 10 => 101951299803318112
-  | 11 => 111420139046165732
-  | 12 => 120888978854742577
-  | 13 => 130357819336583956
-  | 14 => 139826660608576072
-  | 15 => 149295502796956024
-  | 16 => 158764346037311811
-  | 17 => 168233190474582323
-  | 18 => 177702036263057350
-  | 19 => 187170883566377577
-  | 20 => 196639732557534586
-  | 21 => 206108583418870854
-  | 22 => 215577436342079756
-  | 23 => 225046291528205561
+  | 3 => 12515361498103509
+  | 4 => 31357737551718389
+  | 5 => 45590666845201800
+  | 6 => 55838036184259377
+  | 7 => 64471069961854194
+  | 8 => 72832273699301764
+  | 9 => 81193250005400264
+  | 10 => 89554226690231145
+  | 11 => 97915203842632870
+  | 12 => 106276181560795314
+  | 13 => 114637159952259771
+  | 14 => 122998139133918952
+  | 15 => 131359119232016984
+  | 16 => 139720100382149413
+  | 17 => 148081082729263198
+  | 18 => 156442066427656718
+  | 19 => 164803051640979768
+  | 20 => 173164038542233559
+  | 21 => 181525027313770721
+  | 22 => 189886018147295299
+  | 23 => 198247011243862754
+  | 24 => 206608006813879966
+  | 25 => 214969005077105232
   | _ => 0
 
 def price9:ℕ → ℕ
-  | 3 => 14414670790447523
-  | 4 => 42360545542582642
-  | 5 => 69849862110419618
-  | 6 => 89847796753474564
-  | 7 => 105256756128359264
-  | 8 => 118810015680761838
-  | 9 => 132051218127429958
-  | 10 => 145292193247567946
-  | 11 => 158533168835250749
-  | 12 => 171774144988662778
-  | 13 => 185015121815339341
-  | 14 => 198256099432166640
-  | 15 => 211497077965381777
-  | 16 => 224738057550572747
-  | 17 => 237979038332678443
-  | 18 => 251220020465988654
+  | 3 => 12576765094486859
+  | 4 => 36994659661386758
+  | 5 => 61080498524313748
+  | 6 => 78675399084927253
+  | 7 => 92284739742547716
+  | 8 => 104279744899489629
+  | 9 => 116002920086419921
+  | 10 => 127725867921488186
+  | 11 => 139448816224127294
+  | 12 => 151171765092527121
+  | 13 => 162894714634228961
+  | 14 => 174617664966125525
+  | 15 => 186340616214460940
+  | 16 => 198063568514830751
+  | 17 => 209786522012181920
+  | 18 => 221509476860812823
+  | 19 => 233232433224373256
+  | 20 => 244955391275864430
+  | 21 => 256678351197638975
   | _ => 0
 
 def price10:ℕ → ℕ
-  | 4 => 45404199739470010
-  | 5 => 85265365087688302
-  | 6 => 117432355650556062
-  | 7 => 141910925069272833
-  | 8 => 161800519280600185
-  | 9 => 179834413739577132
-  | 10 => 197556251172302244
-  | 11 => 215277861367330739
-  | 12 => 232999472128088460
+  | 4 => 39649512435805063
+  | 5 => 74545271899447243
+  | 6 => 102810156140213715
+  | 7 => 124412435622442106
+  | 8 => 142029155262461664
+  | 9 => 158031539471938298
+  | 10 => 173762093790890355
+  | 11 => 189492420846818845
+  | 12 => 205222748468508054
+  | 13 => 220953076763499276
+  | 14 => 236683405848685222
+  | 15 => 252413735850310020
+  | _ => 0
+
+def price11:ℕ → ℕ
+  | 4 => 40449659338448878
+  | 5 => 84303027705802793
+  | 6 => 125767267920827094
+  | 7 => 158719141380145088
+  | 8 => 185008410141709210
   | _ => 0
 
 def price (b j:ℕ):=match j with
@@ -251,9 +282,8 @@ def price (b j:ℕ):=match j with
   | 8 => price8 b
   | 9 => price9 b
   | 10 => price10 b
-  | 11 => 251220020465988654
+  | 11 => price11 b
   | _ => 0
-
 
 /-- Small bounded tests shared by the split and price comparisons. -/
 def every (f:ℕ → Bool) (n:ℕ):Bool:=
@@ -304,196 +334,22 @@ theorem merge {w:Word} (H:Head w) (x y u v:ℕ)
     price x y + price u v ≤ price (x+u) (y+v):=
   price_merge (subproduct hx) (subproduct hu) (subproduct ht)
 
-def fullCost:=dot (raiseIndex vFull 315) (clip bank) / (1920*315*495)
-def dividedCost (b j:ℕ):=
-  dot (raiseIndex vDiv 300) (clip (residual ⟨b,j,1⟩ 484)) / (1920*300*484)
+
+def charge {w:Word} (H:Head w):=price (shape4 H.product).b (shape4 H.product).j
 
 def LeftOver (b j:ℕ):=Part27.combinedBudget - price b j
 
-def EndState (b j:ℕ):Prop:=
-  (b = 23 ∧ j = 8) ∨ (b = 18 ∧ j = 9) ∨
-    (b = 11 ∧ j = 10) ∨ (b = 12 ∧ j = 10) ∨ (b = 4 ∧ j = 11)
+private theorem cap_row {j:ℕ} (h:3 ≤ j) (h':j ≤ 11) :
+    every (fun b => decide (price b j ≤ Part27.combinedBudget)) (lastB j) = true:=by
+  interval_cases j <;> decide +kernel
 
-def Route (b j cap:ℕ):Prop:=
-  fullCost ≤ cap ∨
-  (2 ≤ b ∧ 4 ≤ j ∧ dividedCost b j ≤ cap) ∨
-  (3 ≤ j ∧ ∃ n l,PrefixCase b j n l ∧ l ≤ cap) ∨
-  (3 ≤ j ∧ EndState b j)
+theorem fee_of_state {b j:ℕ} (hs:State b j):price b j ≤ Part27.combinedBudget:=by
+  rcases hs with ⟨rfl,rfl⟩ | ⟨hj,hj',_,hb⟩
+  · decide
+  exact of_decide_eq_true (every_spec (cap_row hj hj') hb)
 
-def Settled (b j:ℕ):Prop:=
-  price b j ≤ Part27.combinedBudget ∧ Route b j (LeftOver b j)
-
-private theorem quick (b j:ℕ)
-    (h:price b j + fullCost ≤ Part27.combinedBudget ∨
-      (2 ≤ b ∧ 4 ≤ j ∧ price b j + dividedCost b j ≤ Part27.combinedBudget)) :
-    Settled b j:=by
-  unfold Settled LeftOver Route
-  rcases h with h | ⟨hb,hj,h⟩
-  · exact ⟨by omega,Or.inl (by omega)⟩
-  exact ⟨by omega,Or.inr (Or.inl ⟨hb,hj,by omega⟩)⟩
-
-private theorem crossed {b j n l:ℕ} (t:PrefixCase b j n l)
-    (h:3 ≤ j ∧ price b j + l ≤ Part27.combinedBudget):Settled b j:=by
-  unfold Settled LeftOver Route
-  exact ⟨by omega,Or.inr (Or.inr (Or.inl ⟨h.1,n,l,t,by omega⟩))⟩
-
-private theorem exhausted (b j:ℕ)
-    (h:price b j ≤ Part27.combinedBudget ∧ 3 ≤ j ∧ EndState b j):Settled b j:=
-  ⟨h.1,Or.inr (Or.inr (Or.inr h.2))⟩
-
-private theorem bill3 {b:ℕ} (h₁:3 ≤ 3*b) (h₂:b ≤ lastB 3) :
-    Settled b 3:=by
-  have lo:1 ≤ b:=by omega
-  have hi:b ≤ 36:=h₂
-  interval_cases b <;> exact quick _ _ (by decide)
-
-private theorem bill4 {b:ℕ} (h₁:4 ≤ 3*b) (h₂:b ≤ lastB 4) :
-    Settled b 4:=by
-  have lo:2 ≤ b:=by omega
-  have hi:b ≤ 34:=h₂
-  interval_cases b <;> exact quick _ _ (by decide)
-
-private theorem bill5 {b:ℕ} (h₁:5 ≤ 3*b) (h₂:b ≤ lastB 5) :
-    Settled b 5:=by
-  have lo:2 ≤ b:=by omega
-  have hi:b ≤ 32:=h₂
-  interval_cases b <;> exact quick _ _ (by decide)
-
-private theorem bill6 {b:ℕ} (h₁:6 ≤ 3*b) (h₂:b ≤ lastB 6) :
-    Settled b 6:=by
-  have lo:2 ≤ b:=by omega
-  have hi:b ≤ 29:=h₂
-  by_cases small:b ≤ 23
-  · clear hi h₂
-    interval_cases b <;> exact quick _ _ (by decide)
-  have high:24 ≤ b:=by omega
-  clear lo h₁ h₂ small
-  interval_cases b
-  · exact crossed PrefixCase.row01 (by decide)
-  · exact crossed PrefixCase.row02 (by decide)
-  · exact crossed PrefixCase.row03 (by decide)
-  · exact crossed PrefixCase.row04 (by decide)
-  · exact crossed PrefixCase.row05 (by decide)
-  · exact crossed PrefixCase.row06 (by decide)
-
-private theorem bill7 {b:ℕ} (h₁:7 ≤ 3*b) (h₂:b ≤ lastB 7) :
-    Settled b 7:=by
-  have lo:3 ≤ b:=by omega
-  have hi:b ≤ 26:=h₂
-  by_cases small:b ≤ 13
-  · clear hi h₂
-    interval_cases b <;> exact quick _ _ (by decide)
-  have high:14 ≤ b:=by omega
-  clear lo h₁ h₂ small
-  interval_cases b
-  · exact crossed PrefixCase.row07 (by decide)
-  · exact crossed PrefixCase.row08 (by decide)
-  · exact crossed PrefixCase.row09 (by decide)
-  · exact crossed PrefixCase.row10 (by decide)
-  · exact crossed PrefixCase.row11 (by decide)
-  · exact crossed PrefixCase.row12 (by decide)
-  · exact crossed PrefixCase.row13 (by decide)
-  · exact crossed PrefixCase.row14 (by decide)
-  · exact crossed PrefixCase.row15 (by decide)
-  · exact crossed PrefixCase.row16 (by decide)
-  · exact crossed PrefixCase.row17 (by decide)
-  · exact crossed PrefixCase.row18 (by decide)
-  · exact crossed PrefixCase.row19 (by decide)
-
-private theorem bill8 {b:ℕ} (h₁:8 ≤ 3*b) (h₂:b ≤ lastB 8) :
-    Settled b 8:=by
-  have lo:3 ≤ b:=by omega
-  have hi:b ≤ 23:=h₂
-  by_cases small:b ≤ 8
-  · clear hi h₂
-    interval_cases b <;> exact quick _ _ (by decide)
-  have high:9 ≤ b:=by omega
-  clear lo h₁ h₂ small
-  interval_cases b
-  · exact crossed PrefixCase.row20 (by decide)
-  · exact crossed PrefixCase.row21 (by decide)
-  · exact crossed PrefixCase.row22 (by decide)
-  · exact crossed PrefixCase.row23 (by decide)
-  · exact crossed PrefixCase.row24 (by decide)
-  · exact crossed PrefixCase.row25 (by decide)
-  · exact crossed PrefixCase.row26 (by decide)
-  · exact crossed PrefixCase.row27 (by decide)
-  · exact crossed PrefixCase.row28 (by decide)
-  · exact crossed PrefixCase.row29 (by decide)
-  · exact crossed PrefixCase.row30 (by decide)
-  · exact crossed PrefixCase.row31 (by decide)
-  · exact crossed PrefixCase.row32 (by decide)
-  · exact crossed PrefixCase.row33 (by decide)
-  · exact exhausted _ _ (by unfold EndState; decide)
-
-private theorem bill9 {b:ℕ} (h₁:9 ≤ 3*b) (h₂:b ≤ lastB 9) :
-    Settled b 9:=by
-  have lo:3 ≤ b:=by omega
-  have hi:b ≤ 18:=h₂
-  by_cases small:b ≤ 6
-  · clear hi h₂
-    interval_cases b <;> exact quick _ _ (by decide)
-  have high:7 ≤ b:=by omega
-  clear lo h₁ h₂ small
-  interval_cases b
-  · exact crossed PrefixCase.row34 (by decide)
-  · exact crossed PrefixCase.row35 (by decide)
-  · exact crossed PrefixCase.row36 (by decide)
-  · exact crossed PrefixCase.row37 (by decide)
-  · exact crossed PrefixCase.row38 (by decide)
-  · exact crossed PrefixCase.row39 (by decide)
-  · exact crossed PrefixCase.row40 (by decide)
-  · exact crossed PrefixCase.row41 (by decide)
-  · exact crossed PrefixCase.row42 (by decide)
-  · exact crossed PrefixCase.row43 (by decide)
-  · exact crossed PrefixCase.row44 (by decide)
-  · exact exhausted _ _ (by unfold EndState; decide)
-
-private theorem bill10 {b:ℕ} (h₁:10 ≤ 3*b) (h₂:b ≤ lastB 10) :
-    Settled b 10:=by
-  have lo:4 ≤ b:=by omega
-  have hi:b ≤ 12:=h₂
-  by_cases small:b ≤ 5
-  · clear hi h₂
-    interval_cases b <;> exact quick _ _ (by decide)
-  have high:6 ≤ b:=by omega
-  clear lo h₁ h₂ small
-  interval_cases b
-  · exact crossed PrefixCase.row45 (by decide)
-  · exact crossed PrefixCase.row46 (by decide)
-  · exact crossed PrefixCase.row47 (by decide)
-  · exact crossed PrefixCase.row48 (by decide)
-  · exact crossed PrefixCase.row49 (by decide)
-  · exact exhausted _ _ (by unfold EndState; decide)
-  · exact exhausted _ _ (by unfold EndState; decide)
-
-theorem ledger {b j:ℕ} (hs:State b j):Settled b j:=by
-  rcases hs with ⟨rfl,rfl⟩ | ⟨h₁,h₂,h₃,h₄⟩
-  · exact quick 0 0 (by decide)
-  interval_cases j
-  · exact bill3 h₃ h₄
-  · exact bill4 h₃ h₄
-  · exact bill5 h₃ h₄
-  · exact bill6 h₃ h₄
-  · exact bill7 h₃ h₄
-  · exact bill8 h₃ h₄
-  · exact bill9 h₃ h₄
-  · exact bill10 h₃ h₄
-  · have hb:b ≤ 4:=h₄
-    rw [show b = 4 by omega]
-    exact exhausted _ _ (by unfold EndState; decide)
-
-theorem head_fee {w:Word} (H:Head w) :
-    price (shape4 H.product).b (shape4 H.product).j ≤ Part27.combinedBudget:=
-  (ledger (head_state H)).1
-
-theorem head_route {w:Word} (H:Head w) :
-    Route (shape4 H.product).b (shape4 H.product).j
-      (Part27.combinedBudget - price (shape4 H.product).b (shape4 H.product).j):=
-  (ledger (head_state H)).2
-
-theorem peak:price 18 9 = 251220020465988654 ∧ fullCost = 237271315068342530:=
-  ⟨rfl,rfl⟩
+theorem head_fee {w:Word} (H:Head w) : charge H ≤ Part27.combinedBudget:=
+  fee_of_state (head_state H)
 
 end
 end Koala6979.Solve12

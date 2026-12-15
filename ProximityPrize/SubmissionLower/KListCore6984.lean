@@ -1,9 +1,9 @@
-import ProximityPrize.SubmissionLower.KListTariff6978
+import ProximityPrize.SubmissionLower.KListTariff6984
 set_option linter.constructorNameAsVariable false
 set_option maxRecDepth 24000
 set_option Elab.async false
 -- Source: ProximityPrize.SubmissionLower.ProfileListAssembly
-section Z6978KListCore
+section Z6984KListCore
 set_option autoImplicit true
 set_option Elab.async false
 set_option synthInstance.maxHeartbeats 400000
@@ -13,7 +13,7 @@ set_option synthInstance.maxHeartbeats 400000
 open _root_ renaming Fin.last → zym, Finset → zJe, Finset.sum_add_distrib → zfW, Finset.sum_mul → zkq, Fintype.card → zhP, Fintype.equivFinOfCardEq → zFl, MvPolynomial.eval → zY9, Nat.add_le_add → z9f, Nat.add_le_add_left → z3b, Nat.cast_nonneg → zqJ, Nat.le_add_right → z8K, Nat.mul_add → zws, Nat.mul_le_mul_left → zBI
 section
 set_option autoImplicit true
-namespace Koala6978.ProfileList
+namespace Koala6984.ProfileList
 noncomputable section
 open i4 MvPolynomial Finset Filter
 open P5_8 (Jn Equation caps donorCaps)
@@ -154,12 +154,12 @@ theorem ePy {Q:Equation} {w:Node→K} (hQ:Q≠0) (d:Companion Q w)
   unfold offCommonFee
   exact_mod_cast hbill
 end
-end Koala6978.ProfileList
+end Koala6984.ProfileList
 end
 section
 set_option autoImplicit true
 set_option maxRecDepth 4000
-namespace Koala6978.ProfileList
+namespace Koala6984.ProfileList
 noncomputable section
 open i4 apQ MvPolynomial PolynomialDifferential UniqueFactorizationMonoid
 open P5_8 (chartOpen ke)
@@ -259,11 +259,11 @@ theorem factor_charts {w:Node→K} {Q:Equation} (hQ:ato small Q)
   obtain ⟨j,hj⟩:=hC i f hf.1 (by rwa [hi]) (by rwa [hi]) (d.roots f hf ho).2
   exact ⟨i,j,hj⟩
 end
-end Koala6978.ProfileList
+end Koala6984.ProfileList
 end
 section
 set_option autoImplicit true
-namespace Koala6978.ProfileList
+namespace Koala6984.ProfileList
 noncomputable section
 open i4 Finset PolynomialDifferential MvPolynomial
 open P5_8 (Jn Equation caps tariffShape)
@@ -372,11 +372,11 @@ theorem common_count {w:Node→K} {T:zJe (Polynomial K)} (ht: (T:Set (Polynomial
     rw [← hsizes,zws,commonFee,ite_eq_right hz,add_comm (lowFee s)]
     exact z9f hU hV
 end
-end Koala6978.ProfileList
+end Koala6984.ProfileList
 end
 section
 set_option autoImplicit true
-namespace Koala6978.ProfileList
+namespace Koala6984.ProfileList
 noncomputable section
 open i4 PolynomialDifferential Finset
 open P5_8 (Equation)
@@ -418,9 +418,9 @@ theorem scalar_list_of_interpolation
     by_contra! h
     exact (Nat.not_lt_of_ge (Nat.mul_le_mul_left (gap A) (Nat.succ_le_of_lt h))) hcard⟩
 end
-end Koala6978.ProfileList
+end Koala6984.ProfileList
 end
 
-end Z6978KListCore
+end Z6984KListCore
 
-#print axioms Koala6978.ProfileList.scalar_list_of_interpolation
+#print axioms Koala6984.ProfileList.scalar_list_of_interpolation

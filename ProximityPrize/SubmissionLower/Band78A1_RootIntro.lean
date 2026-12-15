@@ -58,7 +58,7 @@ open P0_10R.Bridge (surfaceOf parent_of_dual)
 open P0_10R_1 (seed_projection)
 open HelperPrefix (timesShape)
 open MainPrefixSource (hasse_at_mark)
-open Far6969RescueGeometry (Model Family word OnMark OnSurface contact_at_mark zero_of_contact
+open Far6969RescueGeometry594 (Model Family word OnMark OnSurface contact_at_mark zero_of_contact
   label_injective proper_cut)
 open HighCore82258_3 (envelope_caps)
 open DifferentialContact (Native)

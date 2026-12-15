@@ -62,8 +62,8 @@ theorem early_top {f:Jets} (hd:delay w f ≤ 10): (shape4 f).t < K1.p:=by
     rw [hz,MvPolynomial.support_zero] at hs
     exact hn (MvPolynomial.support_eq_empty.mp hs.symm)
   have hv:f ∣ Part21.generic W:=
-    (dvd_pow_self f (by omega:333-delay w f ≠ 0)).trans (delay_spec w f 333 W hW)
-  have hb: (Part21.generic W).totalDegree ≤ 32160:= (bank_box 333 hu).1
+    (dvd_pow_self f (by omega:320-delay w f ≠ 0)).trans (delay_spec w f 320 W hW)
+  have hb: (Part21.generic W).totalDegree ≤ 32160:= (bank_box 320 hu).1
   exact ((f.degreeOf_le_totalDegree 3).trans
     ((MvPolynomial.totalDegree_le_of_dvd_of_isDomain hv hn').trans hb)).trans_lt (by decide)
 
@@ -121,8 +121,8 @@ theorem full_head (w:Word): ∃ H:Head w,H.Full:=by
         (lt_of_lt_of_le ht (show (shape4 f).t ≤ (shape4 f).b from
           f.degreeOf_le_totalDegree 3)).trans_le (Nat.le_add_right _ _)
       omega
-  obtain ⟨H,h⟩:=grow 64
-  exact (by decide: ¬ (64:ℕ) ≤ 63) (h.trans H.weight_le)
+  obtain ⟨H,h⟩:=grow 67
+  exact (by decide: ¬ (67:ℕ) ≤ 66) (h.trans H.weight_le)
 
 /-- Numerical lower bound on the delay in the presence of the entire
 early product. It uses the same mass, even for prefix pricing. -/
@@ -282,9 +282,9 @@ structure LocalPayments (Γ:Finset K) (s:Messages) (H:Head w) (S:Finset Jets) wh
   base:Jets → ℕ
   extra:Jets → ℕ
   base_rate: ∀ f ∈ S,121 * base f ≤
-    1890838075846440 * ((shape4 f).b + 4*(shape4 f).j)
+    2077100000000000 * ((shape4 f).b + 4*(shape4 f).j)
   extra_rate: ∀ f ∈ S,delay w f ≤ 89 →
-    63 * extra f ≤ 1236256091752390 * ν f
+    63 * extra f ≤ 510000000000000 * ν f
   deleted:Jets → Finset K
   del_cost: ∀ f ∈ S,(deleted f).card ≤
     base f + if delay w f ≤ 89 then extra f else 0
@@ -333,7 +333,7 @@ theorem LocalPayments.settle (D:LocalPayments Γ s H S)
     (hp:Point Γ s R) (hs:RadicalFactors (Part21.generic R) S)
     (hc: ∀ a ∈ Γ,∃ f ∈ S,f ∈ mark s a)
     (pay: (D.assemble hs hc).Payable) :
-    Γ.card ≤ 266104228462741979 ∧ Γ.card ≤ 272222213754976429:=
+    Γ.card ≤ 274782774821945686 ∧ Γ.card ≤ 280900760114180136:=
   (D.assemble hs hc).settle hp pay
 
 end LocalPayments

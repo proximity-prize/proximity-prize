@@ -41,7 +41,7 @@ theorem irreducible_of_lift (hi:Irreducible (liftRow F)):Irreducible F:=by
   exact (hi.isUnit_or_isUnit (by rw [he,map_mul] :
     liftRow F = liftRow x * liftRow y)).imp (unit x) (unit y)
 
-theorem regular_of_lift (hi:Irreducible (liftRow F)) (hc:F.totalDegree ≤ 311)
+theorem regular_of_lift (hi:Irreducible (liftRow F)) (hc:F.totalDegree ≤ 324)
     (hd:atJet (pderiv 2 F) S ≠ 0):Regular F:=by
   refine ⟨irreducible_of_lift hi,?_,
     (F.degreeOf_le_totalDegree _).trans_lt (hc.trans_lt (by decide)),by decide⟩
@@ -92,7 +92,7 @@ theorem Regular.linear (h:Regular F) (hb:0 < b) (hj:2 ≤ j)
   exact Ideal.zero_mem _
 
 theorem Regular.witness (h:Regular F)
-    (hb:0 < b) (ub:b ≤ 311) (hj:2 ≤ j) (uj:j ≤ 134)
+    (hb:0 < b) (ub:b ≤ 324) (hj:2 ≤ j) (uj:j ≤ 140)
     (db:F.totalDegree ≤ b) (dj:indexDegree F ≤ j)
     (hf:atJet F (extend (s a)) = 0) (hd:atJet (pderiv 2 F) (extend (s a)) ≠ 0) :
     Witness s a (component F):=by
@@ -101,7 +101,7 @@ theorem Regular.witness (h:Regular F)
     (Ideal.mem_sup_right (Ideal.mem_span_singleton_self _))
   refine ⟨h.assigned hf hd,row₁ F,⟨mem,mem_box4Submodule_iff.mpr ?_⟩,?_⟩
   · rw [row₁,native_shape]
-    exact ⟨box.1.trans ub,box.2.1.trans (Nat.succ_le_succ uj),box.2.2.trans (by decide:1 ≤ 41)⟩
+    exact ⟨box.1.trans ub,box.2.1.trans (Nat.succ_le_succ uj),box.2.2.trans (by decide:1 ≤ 43)⟩
   · change pderiv 3 (row₁ F) ∉ (K1_13_6.markIdeal (extend (s a))).comap extendJets
     rw [Part26.mark_comap,pivot_eq,pivot_at]
     exact hd
@@ -136,7 +136,7 @@ theorem Regular.branch_iff (h:Regular F) (hf:atJet F S = 0)
 /-- The retained list needs just this prime, independently of the number
 of components of the unsaturated pair. -/
 theorem Regular.join (h:Regular F) (keep:Retains w (component F))
-    (hb:0 < b) (ub:b ≤ 311) (hj:2 ≤ j) (uj:j ≤ 134)
+    (hb:0 < b) (ub:b ≤ 324) (hj:2 ≤ j) (uj:j ≤ 140)
     (db:F.totalDegree ≤ b) (dj:indexDegree F ≤ j)
     (hf:atJet F (extend (s a)) = 0) (hd:atJet (pderiv 2 F) (extend (s a)) ≠ 0) :
     Branch w (component F) ∧ Witness s a (component F):=

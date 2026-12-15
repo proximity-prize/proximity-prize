@@ -9,11 +9,11 @@ set_option maxSynthPendingDepth 16
 set_option backward.isDefEq.respectTransparency false
 
 /-!
-# Parametric 4-Bank ExactPeelRankD2 Order-2 Pricing for `69.78` (`A = 179,652`, `[2397, 2489]`)
+# Parametric 4-Bank ExactPeelRankD2 Order-2 Pricing for `69.78` (`A = 179,652`, `[2397, 2500]`)
 
 Provides a single unified parametric Case A theorem (`caseA_zero_card_le_param`) plus
 supply/escape theorems for all four Order-2 banks `(56, 77, 21)`, `(60, 82, 23)`,
-`(68, 93, 25)`, and `(78, 107, 29)` across any sub-window `[lo, hi] ⊆ [2397, 2489]`,
+`(68, 93, 25)`, and `(78, 107, 29)` across any sub-window `[lo, hi] ⊆ [2397, 2500]`,
 and general-`a` separant pricing (`separant_zero_card_le_gen`) at `D = 133,499`.
 -/
 
@@ -129,15 +129,15 @@ theorem clearedSubstGen_natDegree_le_gen {G : Jet} {a B K : ℕ} {P : Jet2}
 
 /-! ### Parametric Supply & Escape for the Four Exact-Peel Banks -/
 
-theorem escape_56_param {lo hi U h : ℕ} (hlo0 : 2380 ≤ lo) (hhi0 : hi ≤ 2489)
+theorem escape_56_param {lo hi U h : ℕ} (hlo0 : 2380 ≤ lo) (hhi0 : hi ≤ 2500)
     (hlo : lo ≤ h) (hhi : h ≤ hi)
     (hsup : ∀ t, lo ≤ t → t ≤ hi →
       3 * t * K1_14.triangle U * 90662 <
-        K1_14.triangle U * (8910 * (56 * 179604) + 120362 - 388366 * (131071 - t)) -
+        K1_14.triangle U * (8910 * (56 * 179594) + 120362 - 388366 * (131071 - t)) -
           (K1_14.triangle U * (262144 * 148302) + 2 * t * (U + 1) * 19678450))
     {D : PoleData h} (Crt : CRTLift D) (word : I → L) (G : Jet) (hJ : jacDet G ≠ 0) :
-    ∃ W < 56 * 179604, ∃ Q ∈ complete2 Crt word 56 77 21 U W, substEval2 G (centerEval2 Q) ≠ 0 := by
-  have hw : rawWidthCond2 h 77 21 (56 * 179604 - 1) := by
+    ∃ W < 56 * 179594, ∃ Q ∈ complete2 Crt word 56 77 21 U W, substEval2 G (centerEval2 Q) ≠ 0 := by
+  have hw : rawWidthCond2 h 77 21 (56 * 179594 - 1) := by
     intro q hq r _
     have hmul : q * (131071 - h) ≤ 77 * (131071 - 2380) := Nat.mul_le_mul hq (by omega)
     omega
@@ -147,28 +147,28 @@ theorem escape_56_param {lo hi U h : ℕ} (hlo0 : 2380 ≤ lo) (hhi0 : hi ≤ 24
   rw [Koala6978.Order2Small.sumSlots2_77_21, Koala6978.Order2Small.sumOrd2_77_21,
     Koala6978.Order2Small.sumDeg2_77_21] at hvol
   unfold rawVolume2 at hge
-  have hvol' : rawSlotVolume2 h 77 21 (56 * 179604 - 1) =
-      8910 * (56 * 179604) + 120362 - 388366 * (131071 - h) := by omega
+  have hvol' : rawSlotVolume2 h 77 21 (56 * 179594 - 1) =
+      8910 * (56 * 179594) + 120362 - 388366 * (131071 - h) := by omega
   rw [peelLB_56_77_21, Koala6978.Order2Small.poleMoment2_77_21, hvol'] at hge
   have hcardI : Fintype.card I = 262144 := Fintype.card_fin (2 ^ 18)
-  rw [hcardI, show 56 * 179604 - 1 + 1 = 56 * 179604 from rfl] at hge
+  rw [hcardI, show 56 * 179594 - 1 + 1 = 56 * 179594 from rfl] at hge
   have hlt : 3 * h * K1_14.triangle U * sumJetBC2 77 21 <
-      ∑ k ∈ Finset.range (56 * 179604), Module.finrank FX (evaluated2 Crt word 56 77 21 U k) := by
+      ∑ k ∈ Finset.range (56 * 179594), Module.finrank FX (evaluated2 Crt word 56 77 21 U k) := by
     rw [Koala6978.Order2Small.sumJetBC2_77_21]
     have hs := hsup h hlo hhi
     omega
   exact Koala6978.Order2Small.escape_of_supply_gt_avoid2
     (by change 21 < 2130706433; decide) (by omega) Crt word hlt G hJ
 
-theorem escape_60_param {lo hi U h : ℕ} (hlo0 : 2380 ≤ lo) (hhi0 : hi ≤ 2489)
+theorem escape_60_param {lo hi U h : ℕ} (hlo0 : 2380 ≤ lo) (hhi0 : hi ≤ 2500)
     (hlo : lo ≤ h) (hhi : h ≤ hi)
     (hsup : ∀ t, lo ≤ t → t ≤ hi →
       3 * t * K1_14.triangle U * 124228 <
-        K1_14.triangle U * (11154 * (60 * 179604) + 165126 - 519428 * (131071 - t)) -
+        K1_14.triangle U * (11154 * (60 * 179594) + 165126 - 519428 * (131071 - t)) -
           (K1_14.triangle U * (262144 * 199368) + 2 * t * (U + 1) * 27987102))
     {D : PoleData h} (Crt : CRTLift D) (word : I → L) (G : Jet) (hJ : jacDet G ≠ 0) :
-    ∃ W < 60 * 179604, ∃ Q ∈ complete2 Crt word 60 82 23 U W, substEval2 G (centerEval2 Q) ≠ 0 := by
-  have hw : rawWidthCond2 h 82 23 (60 * 179604 - 1) := by
+    ∃ W < 60 * 179594, ∃ Q ∈ complete2 Crt word 60 82 23 U W, substEval2 G (centerEval2 Q) ≠ 0 := by
+  have hw : rawWidthCond2 h 82 23 (60 * 179594 - 1) := by
     intro q hq r _
     have hmul : q * (131071 - h) ≤ 82 * (131071 - 2380) := Nat.mul_le_mul hq (by omega)
     omega
@@ -178,28 +178,28 @@ theorem escape_60_param {lo hi U h : ℕ} (hlo0 : 2380 ≤ lo) (hhi0 : hi ≤ 24
   rw [Koala6978.Order2Small.sumSlots2_82_23, Koala6978.Order2Small.sumOrd2_82_23,
     Koala6978.Order2Small.sumDeg2_82_23] at hvol
   unfold rawVolume2 at hge
-  have hvol' : rawSlotVolume2 h 82 23 (60 * 179604 - 1) =
-      11154 * (60 * 179604) + 165126 - 519428 * (131071 - h) := by omega
+  have hvol' : rawSlotVolume2 h 82 23 (60 * 179594 - 1) =
+      11154 * (60 * 179594) + 165126 - 519428 * (131071 - h) := by omega
   rw [peelLB_60_82_23, Koala6978.Order2Small.poleMoment2_82_23, hvol'] at hge
   have hcardI : Fintype.card I = 262144 := Fintype.card_fin (2 ^ 18)
-  rw [hcardI, show 60 * 179604 - 1 + 1 = 60 * 179604 from rfl] at hge
+  rw [hcardI, show 60 * 179594 - 1 + 1 = 60 * 179594 from rfl] at hge
   have hlt : 3 * h * K1_14.triangle U * sumJetBC2 82 23 <
-      ∑ k ∈ Finset.range (60 * 179604), Module.finrank FX (evaluated2 Crt word 60 82 23 U k) := by
+      ∑ k ∈ Finset.range (60 * 179594), Module.finrank FX (evaluated2 Crt word 60 82 23 U k) := by
     rw [Koala6978.Order2Small.sumJetBC2_82_23]
     have hs := hsup h hlo hhi
     omega
   exact Koala6978.Order2Small.escape_of_supply_gt_avoid2
     (by change 23 < 2130706433; decide) (by omega) Crt word hlt G hJ
 
-theorem escape_68_param {lo hi U h : ℕ} (hlo0 : 2380 ≤ lo) (hhi0 : hi ≤ 2489)
+theorem escape_68_param {lo hi U h : ℕ} (hlo0 : 2380 ≤ lo) (hhi0 : hi ≤ 2500)
     (hlo : lo ≤ h) (hhi : h ≤ hi)
     (hsup : ∀ t, lo ≤ t → t ≤ hi →
       3 * t * K1_14.triangle U * 179907 <
-        K1_14.triangle U * (14833 * (68 * 179604) + 239239 - 779688 * (131071 - t)) -
+        K1_14.triangle U * (14833 * (68 * 179594) + 239239 - 779688 * (131071 - t)) -
           (K1_14.triangle U * (262144 * 301847) + 2 * t * (U + 1) * 47679996))
     {D : PoleData h} (Crt : CRTLift D) (word : I → L) (G : Jet) (hJ : jacDet G ≠ 0) :
-    ∃ W < 68 * 179604, ∃ Q ∈ complete2 Crt word 68 93 25 U W, substEval2 G (centerEval2 Q) ≠ 0 := by
-  have hw : rawWidthCond2 h 93 25 (68 * 179604 - 1) := by
+    ∃ W < 68 * 179594, ∃ Q ∈ complete2 Crt word 68 93 25 U W, substEval2 G (centerEval2 Q) ≠ 0 := by
+  have hw : rawWidthCond2 h 93 25 (68 * 179594 - 1) := by
     intro q hq r _
     have hmul : q * (131071 - h) ≤ 93 * (131071 - 2380) := Nat.mul_le_mul hq (by omega)
     omega
@@ -209,28 +209,28 @@ theorem escape_68_param {lo hi U h : ℕ} (hlo0 : 2380 ≤ lo) (hhi0 : hi ≤ 24
   rw [Koala6978.Order2Small.sumSlots2_93_25, Koala6978.Order2Small.sumOrd2_93_25,
     Koala6978.Order2Small.sumDeg2_93_25] at hvol
   unfold rawVolume2 at hge
-  have hvol' : rawSlotVolume2 h 93 25 (68 * 179604 - 1) =
-      14833 * (68 * 179604) + 239239 - 779688 * (131071 - h) := by omega
+  have hvol' : rawSlotVolume2 h 93 25 (68 * 179594 - 1) =
+      14833 * (68 * 179594) + 239239 - 779688 * (131071 - h) := by omega
   rw [peelLB_68_93_25, Koala6978.Order2Small.poleMoment2_93_25, hvol'] at hge
   have hcardI : Fintype.card I = 262144 := Fintype.card_fin (2 ^ 18)
-  rw [hcardI, show 68 * 179604 - 1 + 1 = 68 * 179604 from rfl] at hge
+  rw [hcardI, show 68 * 179594 - 1 + 1 = 68 * 179594 from rfl] at hge
   have hlt : 3 * h * K1_14.triangle U * sumJetBC2 93 25 <
-      ∑ k ∈ Finset.range (68 * 179604), Module.finrank FX (evaluated2 Crt word 68 93 25 U k) := by
+      ∑ k ∈ Finset.range (68 * 179594), Module.finrank FX (evaluated2 Crt word 68 93 25 U k) := by
     rw [Koala6978.Order2Small.sumJetBC2_93_25]
     have hs := hsup h hlo hhi
     omega
   exact Koala6978.Order2Small.escape_of_supply_gt_avoid2
     (by change 25 < 2130706433; decide) (by omega) Crt word hlt G hJ
 
-theorem escape_78_param {lo hi U h : ℕ} (hlo0 : 2380 ≤ lo) (hhi0 : hi ≤ 2489)
+theorem escape_78_param {lo hi U h : ℕ} (hlo0 : 2380 ≤ lo) (hhi0 : hi ≤ 2500)
     (hlo : lo ≤ h) (hhi : h ≤ hi)
     (hsup : ∀ t, lo ≤ t → t ≤ hi →
       3 * t * K1_14.triangle U * 315800 <
-        K1_14.triangle U * (22440 * (78 * 179604) + 420520 - 1358440 * (131071 - t)) -
+        K1_14.triangle U * (22440 * (78 * 179594) + 420520 - 1358440 * (131071 - t)) -
           (K1_14.triangle U * (262144 * 520200) + 2 * t * (U + 1) * 95474200))
     {D : PoleData h} (Crt : CRTLift D) (word : I → L) (G : Jet) (hJ : jacDet G ≠ 0) :
-    ∃ W < 78 * 179604, ∃ Q ∈ complete2 Crt word 78 107 29 U W, substEval2 G (centerEval2 Q) ≠ 0 := by
-  have hw : rawWidthCond2 h 107 29 (78 * 179604 - 1) := by
+    ∃ W < 78 * 179594, ∃ Q ∈ complete2 Crt word 78 107 29 U W, substEval2 G (centerEval2 Q) ≠ 0 := by
+  have hw : rawWidthCond2 h 107 29 (78 * 179594 - 1) := by
     intro q hq r _
     have hmul : q * (131071 - h) ≤ 107 * (131071 - 2380) := Nat.mul_le_mul hq (by omega)
     omega
@@ -240,13 +240,13 @@ theorem escape_78_param {lo hi U h : ℕ} (hlo0 : 2380 ≤ lo) (hhi0 : hi ≤ 24
   rw [Koala6978.Order2Small.sumSlots2_107_29, Koala6978.Order2Small.sumOrd2_107_29,
     Koala6978.Order2Small.sumDeg2_107_29] at hvol
   unfold rawVolume2 at hge
-  have hvol' : rawSlotVolume2 h 107 29 (78 * 179604 - 1) =
-      22440 * (78 * 179604) + 420520 - 1358440 * (131071 - h) := by omega
+  have hvol' : rawSlotVolume2 h 107 29 (78 * 179594 - 1) =
+      22440 * (78 * 179594) + 420520 - 1358440 * (131071 - h) := by omega
   rw [peelLB_78_107_29, Koala6978.Order2Small.poleMoment2_107_29, hvol'] at hge
   have hcardI : Fintype.card I = 262144 := Fintype.card_fin (2 ^ 18)
-  rw [hcardI, show 78 * 179604 - 1 + 1 = 78 * 179604 from rfl] at hge
+  rw [hcardI, show 78 * 179594 - 1 + 1 = 78 * 179594 from rfl] at hge
   have hlt : 3 * h * K1_14.triangle U * sumJetBC2 107 29 <
-      ∑ k ∈ Finset.range (78 * 179604), Module.finrank FX (evaluated2 Crt word 78 107 29 U k) := by
+      ∑ k ∈ Finset.range (78 * 179594), Module.finrank FX (evaluated2 Crt word 78 107 29 U k) := by
     rw [Koala6978.Order2Small.sumJetBC2_107_29]
     have hs := hsup h hlo hhi
     omega
@@ -256,9 +256,9 @@ theorem escape_78_param {lo hi U h : ℕ} (hlo0 : 2380 ≤ lo) (hhi0 : hi ≤ 24
 /-! ### Universal Parametric Case A Bound (`caseA_zero_card_le_param`) -/
 
 theorem caseA_zero_card_le_param {m B J U hi : ℕ}
-    (hhi_max : hi ≤ 2489)
+    (hhi_max : hi ≤ 2500)
     {u del} {M : P1.ModelAt 34007 u del} {Γ T : Finset K}
-    (F : P1.FamilyAt 179604 M Γ) (sub : T ⊆ Γ)
+    (F : P1.FamilyAt 179594 M Γ) (sub : T ⊆ Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
     (hhi : M.overhead.toNat ≤ hi)
     (hnoPole : ∀ i k, (D.block i).eval (nodeL k) ≠ 0)
@@ -266,14 +266,14 @@ theorem caseA_zero_card_le_param {m B J U hi : ℕ}
     {G : Jet} {a s : ℕ} (ha2 : 2 ≤ a) (ha7 : a ≤ 7) (hs1 : 1 ≤ s) (hs55 : s ≤ 55)
     (hprime : Prime G) (hslope : G.natDegree = 1) (hjet : jetDegree G = a)
     (hseed : seedDegree G ≤ s)
-    (hesc : ∃ W < m * 179604,
+    (hesc : ∃ W < m * 179594,
       ∃ Q ∈ complete2 Crt (Lower6960.Far6969RescueGeometry.word M) m B J U W,
         substEval2 G (centerEval2 Q) ≠ 0)
     (hzeros : ∀ γ ∈ T, jetAt G (M.label γ) (F.scalar γ) = 0) :
     (T.card : ℚ) ≤ (((2 * a - 1) * ((p + 1) * s) : ℕ) : ℚ) +
       ((((B + (J + J / 2) * (a - 1)) * s ^ 2 +
           2 * (U + (J + J / 2) * s) * (a - 1) * s : ℕ) : ℚ)) *
-        MarkedAdaptive.price (Fintype.card I) (131071 + hi) 179604 ^ 2 := by
+        MarkedAdaptive.price (Fintype.card I) (131071 + hi) 179594 ^ 2 := by
   let word : I → L := Lower6960.Far6969RescueGeometry.word M
   obtain ⟨W, hW_lt, Q, hQ_mem, hQ_esc⟩ := hesc
   have hG1 : G.coeff 1 ≠ 0 := by
@@ -333,7 +333,7 @@ theorem caseA_zero_card_le_param {m B J U hi : ℕ}
   obtain ⟨row, N, gp, hN_eq, hdeg_eq⟩ := HelperGraph.of_prime hprime hslope
   have hgd : row.graphDegree = a := hdeg_eq.trans hjet
   have hphys : (131071 : ℤ) + M.overhead ≤ ((131071 + hi : ℕ) : ℤ) := by omega
-  have hposI : 179604 ≤ Fintype.card I := by
+  have hposI : 179594 ≤ Fintype.card I := by
     rw [show Fintype.card I = 262144 from Fintype.card_fin (2 ^ 18)]; decide
   have hsmall_s : (2 * row.graphDegree - 1) * s < p := by
     rw [hgd]; change (2 * a - 1) * s < 2130706433
@@ -349,17 +349,17 @@ theorem caseA_zero_card_le_param {m B J U hi : ℕ}
     hH_on
   rw [hgd] at hprice
   refine hprice.trans ?_
-  have hRnn : (0 : ℚ) ≤ MarkedAdaptive.price (Fintype.card I) (131071 + hi) 179604 ^ 2 := sq_nonneg _
+  have hRnn : (0 : ℚ) ≤ MarkedAdaptive.price (Fintype.card I) (131071 + hi) 179594 ^ 2 := sq_nonneg _
   have hcoef : ((H.natDegree * s ^ 2 + 2 * (U + Kdeg * s) * (a - 1) * s : ℕ) : ℚ) ≤
       (((B + Kdeg * (a - 1)) * s ^ 2 + 2 * (U + Kdeg * s) * (a - 1) * s : ℕ) : ℚ) := by
     exact_mod_cast (Nat.add_le_add_right (Nat.mul_le_mul_right _ hH_deg) _)
   exact add_le_add le_rfl (mul_le_mul_of_nonneg_right hcoef hRnn)
 
-/-! ### General-`a` Separant Pricing at `D = 133,499` (`hi ≤ 2489`) -/
+/-! ### General-`a` Separant Pricing at `D = 133,499` (`hi ≤ 2500`) -/
 
 theorem separant_zero_card_le_gen {u del} {M : P1.ModelAt 34007 u del} {Γ T : Finset K}
-    (F : P1.FamilyAt 179604 M Γ) (sub : T ⊆ Γ)
-    (hhi : M.overhead.toNat ≤ 2489)
+    (F : P1.FamilyAt 179594 M Γ) (sub : T ⊆ Γ)
+    (hhi : M.overhead.toNat ≤ 2500)
     {G : Jet} {a s D d2 : ℕ} (ha2 : 2 ≤ a) (ha7 : a ≤ 7) (hs1 : 1 ≤ s) (hs55 : s ≤ 55)
     (hKpos : 0 < D + 2 * d2)
     (hprime : Prime G) (hslope : G.natDegree = 1) (hjet : jetDegree G = a)
@@ -373,7 +373,7 @@ theorem separant_zero_card_le_gen {u del} {M : P1.ModelAt 34007 u del} {Γ T : F
         atX (hasse2 (F.scalar γ))] S₀ = 0) :
     (T.card : ℚ) ≤ (((2 * a - 1) * ((p + 1) * s) : ℕ) : ℚ) +
       (((((a - 1) * (D + 2 * d2) + D) * s ^ 2 + 2 * ((D + 2 * d2) * s) * (a - 1) * s : ℕ) : ℚ)) *
-        MarkedAdaptive.price (Fintype.card I) 133560 179604 ^ 2 := by
+        MarkedAdaptive.price (Fintype.card I) 133571 179594 ^ 2 := by
   have hG1 : G.coeff 1 ≠ 0 := by
     rw [← hslope]; exact Polynomial.leadingCoeff_ne_zero.mpr hprime.ne_zero
   let P : Jet2 := liftFX3 S₀
@@ -413,15 +413,15 @@ theorem separant_zero_card_le_gen {u del} {M : P1.ModelAt 34007 u del} {Γ T : F
     · rw [h2, mul_zero]
   obtain ⟨row, N, gp, hN_eq, hdeg_eq⟩ := HelperGraph.of_prime hprime hslope
   have hgd : row.graphDegree = a := hdeg_eq.trans hjet
-  have hphys : (131071 : ℤ) + M.overhead ≤ (133560 : ℕ) := by omega
-  have hposI : 179604 ≤ Fintype.card I := by
+  have hphys : (131071 : ℤ) + M.overhead ≤ (133571 : ℕ) := by omega
+  have hposI : 179594 ≤ Fintype.card I := by
     rw [show Fintype.card I = 262144 from Fintype.card_fin (2 ^ 18)]; decide
   have hsmall_s : (2 * row.graphDegree - 1) * s < p := by
     rw [hgd]; change (2 * a - 1) * s < 2130706433
     exact lt_of_le_of_lt (Nat.mul_le_mul (by omega : 2 * a - 1 ≤ 13) hs55) (by decide)
   have hprice := NativeSurfaceCount.price_equation F sub hH_ne N gp (by omega)
     (by omega : 0 < s) (hN_eq ▸ (seedDegree_le G s).mp hseed) hH_seed hsmall_s
-    hphys (by omega) (by omega) hposI (by change 133560 < 2130706433; omega)
+    hphys (by omega) (by omega) hposI (by change 133571 < 2130706433; omega)
     (fun γ hγ => by
       simpa only [Research6966.NativeGraphExceptional.den, Research6966.NativeGraphExceptional.rhs,
         hN_eq, Lower6960.Prefix6969Rescue.denominator, Lower6960.Prefix6969Rescue.numerator,
@@ -430,7 +430,7 @@ theorem separant_zero_card_le_gen {u del} {M : P1.ModelAt 34007 u del} {Γ T : F
     hH_on
   rw [hgd] at hprice
   refine hprice.trans ?_
-  have hRnn : (0 : ℚ) ≤ MarkedAdaptive.price (Fintype.card I) 133560 179604 ^ 2 := sq_nonneg _
+  have hRnn : (0 : ℚ) ≤ MarkedAdaptive.price (Fintype.card I) 133571 179594 ^ 2 := sq_nonneg _
   have hcoef : ((H.natDegree * s ^ 2 + 2 * (Kdeg * s) * (a - 1) * s : ℕ) : ℚ) ≤
       ((((a - 1) * Kdeg + D) * s ^ 2 + 2 * (Kdeg * s) * (a - 1) * s : ℕ) : ℚ) := by
     exact_mod_cast (Nat.add_le_add_right (Nat.mul_le_mul_right _ hH_deg) _)

@@ -286,7 +286,7 @@ structure Pair (R Q:Row 4):Prop where
   irr:Irreducible R
   top:0 < (shape R).t
   proper: ¬ R ∣ Q
-  left: (shape R).b ≤ 311
+  left: (shape R).b ≤ 324
   right: (shape Q).b ≤ 32160
 
 def Over (R Q:Row 4) (P:Surface):Prop:=

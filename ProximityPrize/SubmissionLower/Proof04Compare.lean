@@ -330,9 +330,9 @@ theorem graph_comparison (k:Type*) [Field k] {b j:ℕ}
     (l q:ℕ) (hl:b < l) (hq:0 < q) :
     Comparison five k ((3*q*l) • graphDirection b j)
       ((3*q) • graphCap b j) ((3*q) • firstCap b j) ((3*q) • lowerCap):=by
-  have he:lowerCap = lo 54287840 267052780:=by rfl
+  have he:lowerCap = lo 54412373 267727231:=by rfl
   rw [he]
-  exact arbitrary_comparison k 54287840 267052780 (by decide) hb hj hjb hb' l q hl hq
+  exact arbitrary_comparison k 54412373 267727231 (by decide) hb hj hjb (hb'.trans (by decide)) l q hl hq
 
 
 end

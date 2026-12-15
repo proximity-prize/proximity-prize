@@ -109,19 +109,19 @@ private theorem chart_count (hm:Messages6979 w A s) (hp:P.IsPrime)
     have read:=rc.read (by decide:0 < 2) hb reg
     obtain ⟨i,miss,_,hi⟩:=Part19.weighted_site hm many (fun _ => 1)
     obtain ⟨y,out,box,hit⟩:=Crit01.value_section hm many read inc i miss
-    let m:=133452 - (commonHits w A s).card
+    let m:=133471 - (commonHits w A s).card
     have hdeg:weightedTotalDegree 1 y ≤ (2*m)*b:=Part23.four.mem_box.mp box 0
     rw [weightedTotalDegree_one] at hdeg
     have sub:Crit01.hitSet w s A i ⊆ A:=filter_subset _ _
     have cut:=section_bound (hm.mono sub) hp dim (fun _ h => inc _ (sub h)) out hdeg hit
-    have hraw:179643 * (m:ℝ) * A.card ≤
+    have hraw:179633 * (m:ℝ) * A.card ≤
         133500 * (262144:ℝ) * (Crit01.hitSet w s A i).card:=by
-      have raw:179643 * m * (∑ _a ∈ A,(1:ℕ)) ≤
+      have raw:179633 * m * (∑ _a ∈ A,(1:ℕ)) ≤
           133500 * 262144 * (∑ _a ∈ Crit01.hitSet w s A i,(1:ℕ)):=hi
       simp only [sum_const,smul_eq_mul,mul_one] at raw
       exact_mod_cast raw
     have hmpos:0 < m:=Nat.sub_pos_of_lt (Nat.lt_succ_of_le (hm.common_le many))
-    apply le_of_mul_le_mul_left _ (show (0:ℝ) < 179643*m by positivity)
+    apply le_of_mul_le_mul_left _ (show (0:ℝ) < 179633*m by positivity)
     refine (hraw.trans (mul_le_mul_of_nonneg_left cut (by norm_num))).trans_eq ?_
     rw [lam_eq]
     unfold Crit02.lambda
@@ -158,7 +158,7 @@ private theorem chart_count (hm:Messages6979 w A s) (hp:P.IsPrime)
 
 theorem curve_count (hm:Messages6979 w A s) (hp:P.IsPrime)
     (dim: (affineHilbertPolynomial P).natDegree = 1) (inc: ∀ a ∈ A,P ≤ mark s a)
-    (hf:f ∈ P) (hi:Irreducible f) (hb:0 < f.totalDegree) (small:f.totalDegree ≤ 311) :
+    (hf:f ∈ P) (hi:Irreducible f) (hb:0 < f.totalDegree) (small:f.totalDegree ≤ 324) :
     (A.card:ℝ) ≤ mass P * (f.totalDegree * (2*lam+1)):=by
   have hnn:=mass_nonneg P
   have hl:=lam_pos
@@ -187,7 +187,7 @@ theorem curve_count (hm:Messages6979 w A s) (hp:P.IsPrime)
   rw [Crit02.splitCard ts]
   exact (add_le_add cut pay).trans_eq (by ring)
 
-theorem boundary_cut (hi:Irreducible f) (box:InBox (shape4 f) ⟨311,134,41⟩)
+theorem boundary_cut (hi:Irreducible f) (box:InBox (shape4 f) ⟨324,140,43⟩)
     (ht:0 < (shape4 f).t) (hP: (Ideal.span {f,pderiv 3 f}).IsMinimalPrime P)
     (sub:B ⊆ boundary A s f) (inc: ∀ a ∈ B,P ≤ mark s a) :
     ∃ y ∉ P,y.totalDegree ≤ f.totalDegree ∧ ∀ a ∈ B,y ∈ mark s a:=by
@@ -216,7 +216,7 @@ theorem boundary_cut (hi:Irreducible f) (box:InBox (shape4 f) ⟨311,134,41⟩)
 /-- Works for every top factor in the full point box. At degree one
 the derivative is a unit and the bound specializes to zero. -/
 theorem missed (hm:Messages6979 w A s) (hi:Irreducible f)
-    (box:InBox (shape4 f) ⟨311,134,41⟩) (ht:0 < (shape4 f).t) :
+    (box:InBox (shape4 f) ⟨324,140,43⟩) (ht:0 < (shape4 f).t) :
     ((boundary A s f).card:ℝ) ≤ topBoundary (shape4 f).b:=by
   let b:=f.totalDegree
   let I:=Ideal.span {f}

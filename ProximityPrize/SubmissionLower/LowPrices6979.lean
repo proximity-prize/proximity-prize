@@ -257,7 +257,7 @@ theorem residual_term {f g:Jets} (hf:f ≠ 0) (ht:1 ≤ (shape4 f).t)
 def Feasible (b j:ℕ):Prop:=
   (b = 0 ∧ j = 0) ∨
   Part28.mass ≤ 10*Part28.supportSize +
-    ∑ i ∈ Icc 1 93380,Part28.earlyLayer b j i
+    ∑ i ∈ Icc 1 93434,Part28.earlyLayer b j i
 
 theorem quotient_layers {f:Jets} {d:ℕ} (hf:f ≠ 0) (ht:1 ≤ (shape4 f).t)
     (he:DelayLE w f d) :
@@ -287,8 +287,8 @@ theorem quotient_layers {f:Jets} {d:ℕ} (hf:f ≠ 0) (ht:1 ≤ (shape4 f).t)
 theorem early_feasible {f:Jets} (hf:f ≠ 0) (ht:1 ≤ (shape4 f).t)
     (he:Early w f):Feasible (shape4 f).b (shape4 f).j:=by
   obtain ⟨V,hdim,hres⟩:=quotient_layers (w:=w) (d:=10) hf ht he
-  refine Or.inr (Part28.early_test _ _ 93380 V ?_ ?_ ?_)
-  · have hs:Part27.mass ≤ 10*Part27.sourceSize + ∑ i ∈ range 93380,dim w (10+i+1):=
+  refine Or.inr (Part28.early_test _ _ 93434 V ?_ ?_ ?_)
+  · have hs:Part27.mass ≤ 10*Part27.sourceSize + ∑ i ∈ range 93434,dim w (10+i+1):=
       shifted_mass_fixed w
     refine hs.trans (Nat.add_le_add_left (le_of_eq ?_) _)
     refine sum_bij (fun i _ => i+1) ?_ ?_ ?_ ?_
@@ -359,7 +359,7 @@ theorem delay_spec (w:Word) (f:Jets):DelayLE w f (delay w f):=
 weight. In particular a numerator cut need not use a rational combination. -/
 theorem attaining {f:Jets} {e:ℕ} (he:0 < e) (hd:e ≤ delay w f) :
     ∃ (W:Row 4) (r a:ℕ),W ∈ Part21.bank w (Part21.limit r) ∧
-      K1_13.TrueWeightLE W 4317603359 ∧ a+e ≤ r ∧
+      (5 ≤ e → K1_13.TrueWeightLE W 4317603359) ∧ a+e ≤ r ∧
       f^a ∣ Part21.generic W ∧ ¬ f^(a+1) ∣ Part21.generic W:=by
   have hn: ¬ DelayLE w f (delay w f-1):=by
     intro h
@@ -372,7 +372,7 @@ theorem attaining {f:Jets} {e:ℕ} (he:0 < e) (hd:e ≤ delay w f) :
     by_contra! h
     rw [Nat.sub_eq_zero_of_le (by omega:r ≤ delay w f - 1),pow_zero] at hfail
     exact hfail (one_dvd _)
-  refine ⟨W,r,r-delay w f,hW,Part21.generator_weight (r:=r) hW,by omega,
+  refine ⟨W,r,r-delay w f,hW,fun h5 => Part21.generator_weight (r:=r) hW (by omega),by omega,
     delay_spec w f r W hW,?_⟩
   rwa [show r-(delay w f-1) = r-delay w f+1 by omega] at hfail
 
@@ -446,7 +446,7 @@ theorem Head.delay_bound (H:Head w) (f:Jets) (hf:f ∈ H.factors):delay w f ≤ 
     (pow_dvd_pow_of_dvd hd _).trans (H.early r Q hQ)
   exact Nat.find_min' (delay_exists w f) he
 
-theorem Head.weight_le (H:Head w): (∑ f ∈ H.factors,ν f) ≤ 63:=
+theorem Head.weight_le (H:Head w): (∑ f ∈ H.factors,ν f) ≤ 66:=
   Part28.early_weight H.factors ν (delay w)
     (delay_budget H.factors (delay w) (fun f hf => (H.irr f hf).ne_zero) H.rel
       (fun f _ => delay_spec w f)) H.delay_bound
@@ -550,12 +550,12 @@ theorem Prices.bound {H:Head w} {hb: ∀ P ∈ T,Branch w P} {m u k r cap:ℕ}
 /-- Any one of the four methods suffices at a given early shape. -/
 def Strategy (H:Head w) (hb: ∀ P ∈ T,Branch w P) (wt:Surface → ℕ) (cap:ℕ):Prop:=
   (∀ W G:Jets,W ≠ 0 → InBox (shape4 W) Part41.bank →
-    Part41.OnAll (data wt hb) 495 W → G ≠ 0 → InBox (shape4 G) ⟨129,56,17⟩ →
-    (∀ P ∈ T,G ∈ P) → Prices H hb wt 300 315 495 cap W) ∨
+    Part41.OnAll (data wt hb) 475 W → G ≠ 0 → InBox (shape4 G) ⟨135,58,18⟩ →
+    (∀ P ∈ T,G ∈ P) → Prices H hb wt 356 326 475 cap W) ∨
   (InBox ⟨2,4,1⟩ (shape4 H.product) ∧
-    ∀ W G:Jets,W ≠ 0 → InBox (shape4 W) (Part41.residual (shape4 H.product) 484) →
-    Part41.OnAll (data wt hb) 484 W → G ≠ 0 → InBox (shape4 G) ⟨128,49,15⟩ →
-    (∀ P ∈ T,G ∈ P) → Prices H hb wt 260 300 484 cap W) ∨
+    ∀ W G:Jets,W ≠ 0 → InBox (shape4 W) (Part41.residual (shape4 H.product) 465) →
+    Part41.OnAll (data wt hb) 465 W → G ≠ 0 → InBox (shape4 G) ⟨134,51,16⟩ →
+    (∀ P ∈ T,G ∈ P) → Prices H hb wt 260 275 465 cap W) ∨
   (1 ≤ (shape4 H.product).t ∧ (∀ P ∈ T,Part27.FreePair P Part27.primeSize) ∧
     ∃ n:ℕ,Part27.prefixBound (shape4 H.product).b (shape4 H.product).j n < Part27.mass ∧
       (PrefixPrices H T (Part27.rootBox (shape4 H.product).b (shape4 H.product).j n) cap ∨
@@ -570,13 +570,13 @@ theorem Strategy.bound {H:Head w} {hb: ∀ P ∈ T,Branch w P} {cap:ℕ}
   rcases h with full | ⟨hshape,div⟩ | ⟨ht,free,n,hshort,route⟩
   · obtain ⟨W,G,hn,hbW,ho,hg,hbG,hi⟩:=full_blocks wt hb
     exact (full W G hn hbW ho hg hbG hi).bound ha mixed (k:=423)
-      (Or.inl ⟨rfl,rfl,rfl⟩) hn hbW ho
+      ⟨Part41.full_cert,by decide⟩ hn hbW ho
   · obtain ⟨W,G,hn,hbW,ho,hg,hbG,hi⟩:=divided_blocks wt hb H hshape ha
     have h₁:InBox (shape4 W) Part41.bank:=
       ⟨hbW.1.trans (Nat.sub_le _ _),hbW.2.1.trans (Nat.sub_le _ _),
         hbW.2.2.trans (Nat.sub_le _ _)⟩
-    exact (div W G hn hbW ho hg hbG hi).bound ha mixed (k:=415)
-      (Or.inr ⟨rfl,rfl,rfl⟩) hn h₁ ho
+    exact (div W G hn hbW ho hg hbG hi).bound ha mixed (k:=389)
+      ⟨Part41.divided_cert,by decide⟩ hn h₁ ho
   · have hs:=shape_eq H.product
     rw [hs.2.2] at ht
     rw [hs.1,hs.2.1] at hshort route

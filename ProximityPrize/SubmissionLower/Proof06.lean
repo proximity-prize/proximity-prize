@@ -62,7 +62,7 @@ variable {g q : NativeJets} {P : Surface} {«Z» : Ideal GeoJets}
 structure Pair (g q : NativeJets) : Prop where
   irred : Irreducible g
   proper : IsRelPrime g q
-  small : g.totalDegree * q.totalDegree ≤ 311 * 32160
+  small : g.totalDegree * q.totalDegree ≤ 324 * 32160
 
 theorem Pair.right_ne (h : Pair g q) : q ≠ 0 := by
   intro hz
@@ -669,7 +669,7 @@ theorem Source.shifted (H : Source J U Γ s) (wt : Surface → ℕ)
 theorem Source.blocks (H : Source J U Γ s) (wt : Surface → ℕ)
     (hT : ∀ P ∈ T, Survivor U P) :
     ∃ W G : NativeJets, W ≠ 0 ∧ InBox (shape4 W) Part41.bank ∧
-      Part41.OnAll (family wt hT) 495 W ∧ G ≠ 0 ∧ InBox (shape4 G) ⟨129,56,17⟩ ∧
+      Part41.OnAll (family wt hT) 475 W ∧ G ≠ 0 ∧ InBox (shape4 G) ⟨135,58,18⟩ ∧
       ∀ P ∈ T, G ∈ P := by
   refine Part41.full_equation_and_block (family wt hT) H.down H.box H.card
     (fun P hP => (hT P hP).height) ?_ (H.shifted wt hT)
@@ -977,7 +977,7 @@ theorem failure_comparison {c : ℚ} (hc : 0 ≤ c) (hs : e < 2*n) :
 
 structure Slope (g : NativeJets) (b j : ℕ) : Prop where
   pos : 0 < b
-  cap : b ≤ 311
+  cap : b ≤ 324
   top : 3 ≤ j+1
   total : weightedTotalDegree 1 g ≤ b
   index : weightedTotalDegree Fin.val g ≤ j+1
@@ -1118,13 +1118,13 @@ theorem bank_box : Part41.BankColumns jetColumns24000 := by
 /-- Adapter for either low rank calculation, using only the two outputs
 that enter the simultaneous filtration. -/
 theorem source_of_rows
-    (mass : 635206124966207077 ≤
-      ∑ i ∈ Icc 1 93390, Module.finrank GenericField (U i))
+    (mass : 610669894942562097 ≤
+      ∑ i ∈ Icc 1 93444, Module.finrank GenericField (U i))
     (rows : ∀ i, ∀ x ∈ U i, x.support ⊆ jetColumns24000 ∧
       ∀ γ ∈ Γ, Part09.TranslatedOrder x (nativePoint (extend (s γ))) i) :
     Source jetColumns24000 U Γ s := by
   refine ⟨bank_down,bank_box,jetColumns24000_card,
-    fun i x hx => (rows i x hx).1,?_,93390,?_⟩
+    fun i x hx => (rows i x hx).1,?_,93444,?_⟩
   · intro i x hx γ hγ
     exact (rows i x hx).2 γ hγ
   · apply le_trans mass
@@ -1227,7 +1227,7 @@ theorem RegularPair.weight {Γ : Labels} {s : Messages} {e : ℕ}
 /-- A witness against delay at most e-1 suffices. This also works if the
 witness occurs at an index above the characteristic. -/
 theorem Source.from_generator (H : Source J U Γ s) (hg : Irreducible g)
-    (hb : g.totalDegree ≤ 311) (ht : 0 < g.degreeOf 3)
+    (hb : g.totalDegree ≤ 324) (ht : 0 < g.degreeOf 3)
     {i : ℕ} {W : Row 4} (hW : toGen W ∈ U i) (hw : K1_13.TrueWeightLE W 4317603359)
     (he : 1 ≤ e) (hd : ¬ g^(i-(e-1)) ∣ toGen W) :
     ∃ a, a + e ≤ i ∧ a < K1.p ∧
@@ -1240,7 +1240,7 @@ theorem Source.from_generator (H : Source J U Γ s) (hg : Irreducible g)
   rw [← hx] at hsmall
   have hp : 32160 < K1.p := by decide
   have hap : a < K1.p := (hsmall.trans hdeg).trans_lt hp
-  have hgp := (degreeOf_le_totalDegree g 3).trans_lt (hb.trans_lt (by decide : 311 < K1.p))
+  have hgp := (degreeOf_le_totalDegree g 3).trans_lt (hb.trans_lt (by decide : 324 < K1.p))
   have hnd : ¬ g ∣ (pderiv 3)^[a] (toGen W) := by
     rw [hx]
     exact Part41.exact_partial hg 3 (Part41.proper_partial hg.ne_zero 3 ht hgp) hap hn
@@ -1302,7 +1302,7 @@ theorem Slope.pair_derivative (w : Slope g b j) (hg : Irreducible g)
   have h₁ := weightedTotalDegree_pderiv_le_sub (1 : Fin 4 → ℕ) 3 g
   rw [weightedTotalDegree_one, weightedTotalDegree_one, Pi.one_apply] at h₁
   have hp := (degreeOf_le_totalDegree g 3).trans_lt
-    ((hdeg.trans w.cap).trans_lt (by decide : 311 < K1.p))
+    ((hdeg.trans w.cap).trans_lt (by decide : 324 < K1.p))
   exact ⟨⟨hg,hg.isRelPrime_iff_not_dvd.mpr (Part41.proper_partial hg.ne_zero 3 ht hp),
     Nat.mul_le_mul (hdeg.trans w.cap) (by have := w.cap; omega)⟩,
     h₁.trans (Nat.sub_le_sub_right hdeg 1),weightedTotalDegree_pderiv_le_sub Fin.val 3 g⟩
@@ -1407,7 +1407,7 @@ theorem singular_charts (w : Slope g b j) (hg : Irreducible g)
     · rw [Function.iterate_succ_apply']
       exact reg
 
-private theorem cost_one (hn : 1 ≤ n) {c : ℚ} (hc : 100 ≤ c) :
+private theorem cost_one (hn : 1 ≤ n) {c : ℚ} (hc : 99 ≤ c) :
     4*(1 + 2*(n : ℚ)) ≤ c*n := by
   have ht : (1 : ℚ) ≤ n := by exact_mod_cast hn
   linarith only [ht,mul_le_mul_of_nonneg_right hc (Nat.cast_nonneg n)]
@@ -1501,7 +1501,7 @@ open K1_13_6 (separant Invariant)
 variable {Γ Δ : Labels} {s : Messages} {U : Rows} {J : Part41.Columns}
     {γ : K1.K} {f : NativeJets}
 
-def chartBox : Shape := ⟨311,135,41⟩
+def chartBox : Shape := ⟨324,141,43⟩
 
 def Incidence (U : Rows) (s : Messages) (γ : K1.K) (P : Surface) : Prop :=
   Survivor U P ∧ P ≤ point s γ ∧
@@ -1524,7 +1524,7 @@ private theorem combine_charts (inc : ∀ γ ∈ Δ, Incidence U s γ P) :
     ∃ x : NativeJets, x ∈ P ∧ InBox (shape4 x) chartBox ∧
       ∀ γ ∈ Δ, pderiv 3 x ∉ point s γ := by
   let V : Submodule GenericField NativeJets :=
-    P.restrictScalars GenericField ⊓ Box4Submodule GenericField 311 135 41
+    P.restrictScalars GenericField ⊓ Box4Submodule GenericField 324 141 43
   let d : V →ₗ[GenericField] NativeJets := (pderiv 3 : JetDerivation).toLinearMap.comp V.subtype
   let bad (γ : K1.K) := ((point s γ).restrictScalars GenericField).comap d
   have proper : ∀ γ ∈ Δ, bad γ ≠ ⊤ := by
@@ -1668,8 +1668,8 @@ theorem Source.assign (H : Source J U Γ s) (A : Finset Surface)
       Part41.AdditiveOrders (family (fun P => (bin P).card) keep) ∧
       (∀ i, U i ≤ Part41.layer (family (fun P => (bin P).card) keep) J (i-3)) ∧
       ∃ W G : NativeJets, W ≠ 0 ∧ InBox (shape4 W) Part41.bank ∧
-        Part41.OnAll (family (fun P => (bin P).card) keep) 495 W ∧
-        G ≠ 0 ∧ InBox (shape4 G) ⟨129,56,17⟩ ∧ ∀ P ∈ T, G ∈ P := by
+        Part41.OnAll (family (fun P => (bin P).card) keep) 475 W ∧
+        G ≠ 0 ∧ InBox (shape4 G) ⟨135,58,18⟩ ∧ ∀ P ∈ T, G ∈ P := by
   obtain ⟨T,bin,sub,card,assigned,dis⟩ := Part27.retained_assignment Δ A (Incidence U s) cover
   have keep : ∀ P ∈ T, Survivor U P := by
     intro P hp
@@ -1726,7 +1726,7 @@ theorem removed_bound (w : Slope g b j) (he : 11 ≤ e) (sub : Δ ⊆ Γ)
   let piece (P : Surface) := Δ.filter fun γ => P ≤ point s γ ∧
     Cut g P Γ s b (j+1) ((q0 b j+2)*mult g q P) ((e : ℚ)-1)
   have hu : 0 < (e : ℚ) - 1 := sub_pos.mpr (by exact_mod_cast (show 1 < e by omega))
-  have hc : 0 ≤ q0 b j := le_trans (by norm_num : (0 : ℚ) ≤ 100) (q0_lower w.pos w.cap j)
+  have hc : 0 ≤ q0 b j := le_trans (by norm_num : (0 : ℚ) ≤ 99) (q0_lower w.pos w.cap j)
   have hl : 0 ≤ Part25.lowLambda := by unfold Part25.lowLambda; positivity
   have sum : (removed g q Γ Δ s b j e).card ≤ ∑ P ∈ components g q, (piece P).card :=
     Finset.card_biUnion_le
@@ -1762,8 +1762,8 @@ theorem Source.regular_factor (H : Source J U Γ s) (w : Slope g b j) (hg : Irre
           (∀ P ∈ T, 2 ≤ (bin P).card ∧ ∀ γ ∈ bin P, γ ∈ L ∧ Incidence U s γ P) ∧
           (∀ P Q, P ≠ Q → Disjoint (bin P) (bin Q)) ∧
           ∃ W G : NativeJets, W ≠ 0 ∧ InBox (shape4 W) Part41.bank ∧
-            Part41.OnAll (family (fun P => (bin P).card) keep) 495 W ∧
-            G ≠ 0 ∧ InBox (shape4 G) ⟨129,56,17⟩ ∧ ∀ P ∈ T, G ∈ P := by
+            Part41.OnAll (family (fun P => (bin P).card) keep) 475 W ∧
+            G ≠ 0 ∧ InBox (shape4 G) ⟨135,58,18⟩ ∧ ∀ P ∈ T, G ∈ P := by
   have hdeg := w.total
   rw [weightedTotalDegree_one] at hdeg
   obtain ⟨a,_,_,h⟩ := H.from_generator hg (hdeg.trans w.cap) ht hW hw (by omega) hd
@@ -1915,7 +1915,7 @@ theorem Source.graph (H : Source J U Γ s) (h : Pair g q)
     (hm : (Ideal.span {g,q}).IsMinimalPrime P) {γ : K1.K} (hi : P ≤ point s γ)
     (h₃ : pderiv 3 g = 0) (hq : q = raw g) (hbox : InBox (shape4 q) chartBox)
     (hd : pderiv 2 g ∉ point s γ) (hs : pderiv 3 q ∉ point s γ)
-    (fac : FactorialAt q (extend (s γ))) (hb : 0 < b) (hc : b ≤ 311) (hj : 1 ≤ j) :
+    (fac : FactorialAt q (extend (s γ))) (hb : 0 < b) (hc : b ≤ 324) (hj : 1 ≤ j) :
     mult g q P = 1 ∧
       (Cut q P Γ s b j (q0 b j) 4 ∨ Incidence U s γ P) := by
   letI := hm.isPrime
@@ -1929,7 +1929,7 @@ theorem Source.graph (H : Source J U Γ s) (h : Pair g q)
   · exact Or.inr ⟨⟨«Z»,a,eq,hr⟩,hi,q,hm.le (Ideal.subset_span (by simp)),hbox,hs,st⟩
   obtain ⟨x,hx,_,hw,hM,_⟩ := H.failed a hr
   exact Or.inl ⟨x,4,q0 b j,hx,by decide,
-    (show (0 : ℚ) ≤ 100 by norm_num).trans (q0_lower hb hc j),
+    (show (0 : ℚ) ≤ 99 by norm_num).trans (q0_lower hb hc j),
     unpadded hb hj hw,by push_cast; exact (mul_comm _ _).le,
     fun δ hδ _ _ => Ideal.mem_sup_left (hM δ hδ)⟩
 
@@ -1972,7 +1972,7 @@ theorem lower_row {F : Row 3} {S : Polynomial Geom}
 
 /-- Select the actual component on the differentiated graph row. -/
 theorem Source.lower_row_selection (H : Source J U Γ s) {F : Row 3}
-    (hb : 1 ≤ b) (hc : b ≤ 311) (hj : 2 ≤ j) (hj' : j ≤ 134)
+    (hb : 1 ≤ b) (hc : b ≤ 324) (hj : 2 ≤ j) (hj' : j ≤ 140)
     (hFb : F.totalDegree ≤ b) (hFj : K1_13.indexDegree F ≤ j)
     (hir : Irreducible (toGen (liftLower F))) {γ : K1.K}
     (hf : K1_13.atJet F (extend (s γ)) = 0) (hd : K1_13.atJet (pderiv 2 F) (extend (s γ)) ≠ 0)
@@ -2011,8 +2011,8 @@ theorem Source.lower_row_selection (H : Source J U Γ s) {F : Row 3}
   obtain ⟨P,hm,hPM⟩ := Ideal.exists_minimalPrimes_le hi
   exact ⟨pair,pair.count.trans (Nat.mul_le_mul bg (bq.trans (Nat.le_succ _))),
     P,Ideal.mem_minimalPrimesFinset.mpr hm,hPM,
-    H.graph pair hm hPM h₃ eq ⟨bq.trans hc,box.2.1.trans (by change j+1 ≤ 135; omega),
-      box.2.2.trans (by decide : 1 ≤ 41)⟩ h₂ hs fac hb hc (by omega)⟩
+    H.graph pair hm hPM h₃ eq ⟨bq.trans hc,box.2.1.trans (by change j+1 ≤ 141; omega),
+      box.2.2.trans (by decide : 1 ≤ 43)⟩ h₂ hs fac hb hc (by omega)⟩
 
 #print axioms Source.graph
 #print axioms Source.lower_row_selection
@@ -2276,8 +2276,8 @@ theorem Source.final_assignment (H : Source J U Γ s) (A : Finset Surface)
       Part41.AdditiveOrders (family (fun P => (bin P).card) keep) ∧
       (∀ i, U i ≤ Part41.layer (family (fun P => (bin P).card) keep) J (i-3)) ∧
       ∃ W G : NativeJets, W ≠ 0 ∧ InBox (shape4 W) Part41.bank ∧
-        Part41.OnAll (family (fun P => (bin P).card) keep) 495 W ∧
-        G ≠ 0 ∧ InBox (shape4 G) ⟨129,56,17⟩ ∧ ∀ P ∈ T, G ∈ P := by
+        Part41.OnAll (family (fun P => (bin P).card) keep) 475 W ∧
+        G ≠ 0 ∧ InBox (shape4 G) ⟨135,58,18⟩ ∧ ∀ P ∈ T, G ∈ P := by
   obtain ⟨T,bin,sub,card,assigned,dis⟩ := Part27.retained_assignment Δ A (Fresh U s) cover
   have ne (P) (hp : P ∈ T) : (bin P).Nonempty :=
     Finset.card_pos.mp (lt_of_lt_of_le (by decide : 0 < 2) (assigned P hp).1)

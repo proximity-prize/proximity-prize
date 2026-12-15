@@ -62,7 +62,7 @@ def Restored (w:Word) {Γ:Finset K} {s:Messages} (P:PoleData Γ s):Prop:=
   ∀ γ ∈ Γ,∃ T R:Polynomial Geom,T.natDegree ≤ 131071 ∧
     R.natDegree < P.H.natDegree ∧ extend (s γ) = P.H * T + R ∧
     P.H ∣ Part20.multiplier P γ * R + Polynomial.C (P.z γ) * P.q ∧
-    ∃ B:Finset I,179604 ≤ B.card ∧ ∀ i ∈ B,∀ U:Polynomial Geom,
+    ∃ B:Finset I,179594 ≤ B.card ∧ ∀ i ∈ B,∀ U:Polynomial Geom,
       U.eval (embed (node i)) = 0 →
       (P.H * (T + U) + R).eval (embed (node i)) = embed (w i)
 
@@ -135,10 +135,10 @@ theorem source_mass (w:Word) :
   exact Part21.layer_mass w
 
 theorem shifted_mass_fixed (w:Word) :
-    Part27.mass ≤ 10*Part27.sourceSize + ∑ i ∈ range 93380,dim w (10+i+1):=by
+    Part27.mass ≤ 10*Part27.sourceSize + ∑ i ∈ range 93434,dim w (10+i+1):=by
   have h:=source_mass w
   unfold Part41.prefixMass at h
-  rw [show Part21.layers = 10+93380 by rfl,sum_range_add] at h
+  rw [show Part21.layers = 10+93434 by rfl,sum_range_add] at h
   refine h.trans (Nat.add_le_add_right ?_ _)
   calc
     _ ≤ ∑ _i ∈ range 10,Part27.sourceSize:=
@@ -235,7 +235,7 @@ def prefixLayers (hE:Early w E) (hn:E ≠ 0) (ht:1 ≤ Part27.wd Part27.topExp E
     intro i j hij
     exact Part21.nested w (show 10+i+1 ≤ 10+j+1 by omega)
   size k:=Part21.dim_le w _
-  supply:= ⟨93380,shifted_mass_fixed w⟩
+  supply:= ⟨93434,shifted_mass_fixed w⟩
   divisible:=by
     intro k W hW
     simpa only [show 10+k+1-10 = k+1 by omega] using hE.span (10+k+1) hW
@@ -302,7 +302,7 @@ theorem cases_on (hb: ∀ P ∈ T,Branch w P) (P:Surface) (hP:P ∈ T) :
 
 theorem full_blocks (wt:Surface → ℕ) (hb: ∀ P ∈ T,Branch w P) :
     ∃ W G:Jets,W ≠ 0 ∧ InBox (shape4 W) Part41.bank ∧
-      Part41.OnAll (data wt hb) 495 W ∧ G ≠ 0 ∧ InBox (shape4 G) ⟨129,56,17⟩ ∧
+      Part41.OnAll (data wt hb) 475 W ∧ G ≠ 0 ∧ InBox (shape4 G) ⟨135,58,18⟩ ∧
       ∀ P ∈ T,G ∈ P:=
   Part41.full_equation_and_block (data wt hb) columns_down columns_box columns_card
     (fun P hP => (hb P hP).height) (cases_on hb) (retained_supply wt hb)
@@ -468,8 +468,8 @@ contact bank, and then remove the entire early power. -/
 theorem divided_blocks (wt:Surface → ℕ) (hb: ∀ P ∈ T,Branch w P)
     (H:Head w) (hshape:InBox ⟨2,4,1⟩ (shape4 H.product))
     (ha: ∀ P ∈ T,H.product ∉ P) :
-    ∃ R G:Jets,R ≠ 0 ∧ InBox (shape4 R) (Part41.residual (shape4 H.product) 484) ∧
-      Part41.OnAll (data wt hb) 484 R ∧ G ≠ 0 ∧ InBox (shape4 G) ⟨128,49,15⟩ ∧
+    ∃ R G:Jets,R ≠ 0 ∧ InBox (shape4 R) (Part41.residual (shape4 H.product) 465) ∧
+      Part41.OnAll (data wt hb) 465 R ∧ G ≠ 0 ∧ InBox (shape4 G) ⟨134,51,16⟩ ∧
       ∀ P ∈ T,G ∈ P:=by
   let S:=T ∪ H.factors.image principal
   have hp (P:Surface) (hP:P ∈ S):P.IsPrime:=by
@@ -500,19 +500,69 @@ theorem divided_blocks (wt:Surface → ℕ) (hb: ∀ P ∈ T,Branch w P)
   have hs:=Part41.supply_from_rows D columns_card (Part21.U w) 10 input
     ⟨Part21.layers,source_mass w⟩
   obtain ⟨W,hn,hbox,hw⟩:=Part41.simultaneous_equation D columns_box columns_card
-    (Or.inr ⟨rfl,rfl⟩) (mixed_losses (wt:=wt) S hp test) hs
-  have hd:H.product ^ 484 ∣ W:=by
+    (Or.inr ⟨rfl,rfl⟩) (fun i hi => mixed_losses (wt:=wt) S hp test i (by omega)) hs
+  have hd:H.product ^ 465 ∣ W:=by
     refine prod_power_dvd H.factors H.rel ?_
     intro f hf
     have hP:principal f ∈ S:=mem_union_right _ (mem_image.mpr ⟨f,hf,rfl⟩)
     letI: (principal f).IsPrime:=hp _ hP
-    exact principal_extract f (H.irr f hf) 484 W (hw (principal f) hP)
-  have hkeep:Part41.OnAll (data wt hb) 484 W:=
+    exact principal_extract f (H.irr f hf) 465 W (hw (principal f) hP)
+  have hkeep:Part41.OnAll (data wt hb) 465 W:=
     fun P hP => hw P (mem_union_left _ hP)
   obtain ⟨R,G,_,hr,hrb,hro,hg,hgb,hgi⟩:=
     Part41.divided_equation_and_block (data wt hb) (fun P hP => (hb P hP).height)
       hn hbox hkeep hshape hd ha
   exact ⟨R,G,hr,hrb,hro,hg,hgb,hgi⟩
+
+/-- A factor of delay eleven supplies a principal component after shift eleven.
+The retained primes in this extraction avoid that factor. -/
+theorem auxiliary_blocks_at (wt:Surface → ℕ) (hb: ∀ P ∈ T,Branch w P)
+    {f:Jets} (hi:Irreducible f) (ht:0 < (shape4 f).t) (hp':(shape4 f).t < K1.p)
+    (ha: ∀ P ∈ T,f ∉ P)
+    (hdiv: ∀ i,∀ W ∈ Part21.U w i,f ^ (i-11) ∣ W)
+    {M r a:ℕ} (hr:r ≤ 484) (hpow:2*K1.p ≤ r*a)
+    (horder:3*r*Part41.supportSize < 3*(M-11*Part41.supportSize)+(r+2)*Part41.supportSize)
+    (hs: ∃ t,M ≤ Part41.prefixMass (dim w) t) :
+    ∃ R G:Jets,R ≠ 0 ∧ InBox (shape4 R) (Part41.residual (shape4 f) r) ∧
+      Part41.OnAll (data wt hb) r R ∧ G ≠ 0 ∧
+      InBox (shape4 G) (Part41.blockBox (Part41.residual (shape4 f) r) a) ∧
+      ∀ P ∈ T,G ∈ P:=by
+  classical
+  let S:=insert (principal f) T
+  have hp (P:Surface) (hP:P ∈ S):P.IsPrime:=by
+    rcases mem_insert.mp hP with rfl | hT
+    · exact principal_prime hi
+    · exact (hb P hT).prime
+  have test (P:Surface) (hP:P ∈ S): @Testable P (hp P hP):=by
+    rcases mem_insert.mp hP with rfl | hT
+    · letI:(principal f).IsPrime:=hp _ hP
+      exact principal_test hi ht hp'
+    · letI:P.IsPrime:=hp P hP
+      exact (hb P hT).smooth.testable
+  let D:=native S wt hp
+  have input (i:ℕ) (W:Jets) (hW:W ∈ Part21.U w i) :
+      W.support ⊆ jetColumns24000 ∧ Part41.OnAll D (i-11) W:=by
+    refine ⟨Part21.support_spanAt (t:=Part21.limit i) hW,?_⟩
+    intro P hP
+    letI:P.IsPrime:=hp P hP
+    rcases mem_insert.mp hP with rfl | hT
+    · exact (mem_maxPow_span_irred_iff hi (i-11) W).mpr (hdiv i W hW)
+    · have hm:=(sym_iff (P:=P) (f:=W) (r:=i-3)).mpr
+        ((hb P hT).retains.span (hb P hT).prime i hW)
+      exact Ideal.pow_le_pow_right (by omega:i-11 ≤ i-3) hm
+  have hsup:=Part41.supply_from_rows_at D columns_card (Part21.U w) 11 input hs
+  have hl:Part41.Losses (Part41.ranks D jetColumns24000) r:=fun i hi' =>
+    mixed_losses (wt:=wt) S hp test i (hi'.trans_le hr)
+  obtain ⟨W,hn,hw,ho⟩:=Part41.simultaneous_equation_at D columns_box columns_card horder hl hsup
+  have hd:f ^ r ∣ W:=by
+    have hm:principal f ∈ S:=mem_insert_self _ _
+    letI:(principal f).IsPrime:=hp _ hm
+    exact principal_extract f hi r W (ho (principal f) hm)
+  have hkeep:Part41.OnAll (data wt hb) r W:=fun P hP => ho P (mem_insert_of_mem hP)
+  obtain ⟨R,G,_,hrn,hrb,hro,hg,hgb,hgi⟩:=
+    Part41.divided_equation_and_block_at (data wt hb) (fun P hP => (hb P hP).height)
+      hpow hn hw hkeep (⟨le_rfl,le_rfl,le_rfl⟩ : InBox (shape4 f) (shape4 f)) hd ha
+  exact ⟨R,G,hrn,hrb,hro,hg,hgb,hgi⟩
 
 end MixedOrders
 

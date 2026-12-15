@@ -78,7 +78,7 @@ theorem lower_weight (hp:Point Γ s R) (rep:Proof05.Represents g (liftLower F))
 theorem graph_payment (hm:Messages6979 w Γ s) (sub:Δ ⊆ Γ)
     (hp:Point Γ s R) (rep:Proof05.Represents g (liftLower F))
     (hi:Irreducible g) (dvd:g ∣ Part21.generic R)
-    (hb:0 < b) (hc:b ≤ 311) (hj:2 ≤ j) (hcj:j ≤ 134)
+    (hb:0 < b) (hc:b ≤ 324) (hj:2 ≤ j) (hcj:j ≤ 140)
     (deg: (shape4 g).b = b) (idx: (shape4 g).j = j)
     (here: ∀ a ∈ Δ,atJet F (extend (s a)) = 0)
     (reg: ∀ a ∈ Δ,atJet (pderiv 2 F) (extend (s a)) ≠ 0) :
@@ -126,8 +126,8 @@ theorem graph_payment (hm:Messages6979 w Γ s) (sub:Δ ⊆ Γ)
     (pay_bins up ((by norm_num: (0:ℝ) ≤ 3208120).trans hr) inc ?_)⟩
   intro P hP L hl ne onP fst bad
   have hx:=up.of_le hP.le
-  have bq:InBox (shape4 q) ⟨311,135,41⟩:=
-    ⟨qb.1.trans hc,qb.2.1.trans (by change j+1 ≤ 135; omega),qb.2.2.trans (by decide:1 ≤ 41)⟩
+  have bq:InBox (shape4 q) ⟨324,141,43⟩:=
+    ⟨qb.1.trans hc,qb.2.1.trans (by change j+1 ≤ 141; omega),qb.2.2.trans (by decide:1 ≤ 43)⟩
   have regq (a:K) (h:a ∈ L):q ∈ point s a ∧ pderiv 3 q ∉ point s a:=by
     obtain ⟨_,h1,_,_,h2,_⟩:=Proof06.lower_row (here a (hl h)) (reg a (hl h))
     exact ⟨h1,h2⟩
@@ -148,7 +148,7 @@ theorem graph_payment (hm:Messages6979 w Γ s) (sub:Δ ⊆ Γ)
   have inq:q ∈ P:=hP.le (Ideal.subset_span (by simp))
   have stq:=Proof06.transfer_stable hP.isPrime st (fun e => hsu (onP x hx' e)) inq
   have padded:=padded_upper hb posj hx
-  have box:InBox (shape (lowerFlow F)) ⟨311,135,41⟩:=by rwa [← shape4_toGen]
+  have box:InBox (shape (lowerFlow F)) ⟨324,141,43⟩:=by rwa [← shape4_toGen]
   have cost:=stable_bin (hm.mono (hl.trans sub)) hb (by omega:3 ≤ j+1)
     padded r hP lightq inq (Or.inl lightq) box
     (by rw [← shape4_toGen]; exact qb.1) (by rw [← shape4_toGen]; exact qb.2.1)

@@ -16,7 +16,7 @@ open K1_14 (L Shape Jet jetAt)
 open K1_14_1 (PoleData CRTLift evaluated MarkResidues nodeL)
 open K1_14_2 (UsesSeed)
 open K1_14_2_2_2_1 (jetDegree seedDegree)
-open Far6969RescueGeometry (Model Family word)
+open Far6969RescueGeometry594 (Model Family word)
 open Koala6978.Band78.RescueCore (NormalPiece)
 open Koala6978.Band78A1.WideData (terminalShape)
 open Koala6978.Band78A1.Helper5 (helperBank helperCutoff helperReserve helperSub)
@@ -36,7 +36,7 @@ abbrev zeroSet {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ) (G : 
 
 theorem envShape_eq : envShape = terminalShape := rfl
 
-theorem avoids_stageAllowedTight {h : ℕ} (lo : 2381 ≤ h) (hi : h ≤ 2489)
+theorem avoids_stageAllowedTight {h : ℕ} (lo : 2400 ≤ h) (hi : h ≤ 2500)
     {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G)
     (prime : Prime G) (slope : G.natDegree = 1)
@@ -47,10 +47,10 @@ theorem avoids_stageAllowedTight {h : ℕ} (lo : 2381 ≤ h) (hi : h ≤ 2489)
     (hH : ∀ k : Fin 5, ((amask >>> k.val) &&& 1) = 1 → ∃ Q ∈ helperSub Crt word k, ¬ G ∣ Q)
     (hWD : useWD = true →
       ∃ Q ∈ evaluated Crt word PairBanks.bankWDeep.shape
-        (Lower6960.HelperSource.cutoffCount PairBanks.bankWDeep.shape 179604 h PairBanks.resWDeep - 1), ¬ G ∣ Q)
+        (Lower6960.HelperSource.cutoffCount PairBanks.bankWDeep.shape 179594 h PairBanks.resWDeep - 1), ¬ G ∣ Q)
     (hDD : useDD = true →
       ∃ Q ∈ evaluated Crt word PairBanks.bankDDeep.shape
-        (Lower6960.HelperSource.cutoffCount PairBanks.bankDDeep.shape 179604 h PairBanks.resDDeep - 1), ¬ G ∣ Q)
+        (Lower6960.HelperSource.cutoffCount PairBanks.bankDDeep.shape 179594 h PairBanks.resDDeep - 1), ¬ G ∣ Q)
     (hS2_31 : allowS2 = true → a = 2 → slo = 31 →
       288872 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw)
     (hS2_36 : allowS2 = true → a = 2 → slo = 36 →
@@ -59,7 +59,7 @@ theorem avoids_stageAllowedTight {h : ℕ} (lo : 2381 ≤ h) (hi : h ≤ 2489)
       285817 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw)
     {sid : StageId} (hal : stageAllowedTight amask useWD useDD a slo allowS2 sid = true) :
     ∃ Q ∈ evaluated Crt word (stageOfId sid).1.shape
-      (Lower6960.HelperSource.cutoffCount (stageOfId sid).1.shape 179604 h (stageOfId sid).2 - 1), ¬ G ∣ Q := by
+      (Lower6960.HelperSource.cutoffCount (stageOfId sid).1.shape 179594 h (stageOfId sid).2 - 1), ¬ G ∣ Q := by
   have hirr : Irreducible G := prime.irreducible
   have hsl : 0 < G.natDegree := by omega
   have hus : UsesSeed G := by
@@ -2367,7 +2367,7 @@ theorem avoids_stageAllowedTight {h : ℕ} (lo : 2381 ≤ h) (hi : h ≤ 2489)
 
 theorem piece_of_entryOk {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2381 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2489)
+    (lo : 2400 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2500)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G)
@@ -2380,10 +2380,10 @@ theorem piece_of_entryOk {u del} {M : Model u del} {Γ : Finset K} (F : Family M
     (hH : ∀ j : Fin 5, ((amask >>> j.val) &&& 1) = 1 → ∃ Q ∈ helperSub Crt (word M) j, ¬ G ∣ Q)
     (hWD : useWD = true →
       ∃ Q ∈ evaluated Crt (word M) PairBanks.bankWDeep.shape
-        (Lower6960.HelperSource.cutoffCount PairBanks.bankWDeep.shape 179604 M.overhead.toNat PairBanks.resWDeep - 1), ¬ G ∣ Q)
+        (Lower6960.HelperSource.cutoffCount PairBanks.bankWDeep.shape 179594 M.overhead.toNat PairBanks.resWDeep - 1), ¬ G ∣ Q)
     (hDD : useDD = true →
       ∃ Q ∈ evaluated Crt (word M) PairBanks.bankDDeep.shape
-        (Lower6960.HelperSource.cutoffCount PairBanks.bankDDeep.shape 179604 M.overhead.toNat PairBanks.resDDeep - 1), ¬ G ∣ Q)
+        (Lower6960.HelperSource.cutoffCount PairBanks.bankDDeep.shape 179594 M.overhead.toNat PairBanks.resDDeep - 1), ¬ G ∣ Q)
     (hS2_31 : allowS2 = true → a = 2 → slo = 31 →
       288872 ≤ RawPhysicalDegree.weight (131071 - M.overhead.toNat) (131071 - M.overhead.toNat - 1) phys.raw)
     (hS2_36 : allowS2 = true → a = 2 → slo = 36 →
@@ -2424,7 +2424,7 @@ theorem piece_of_entryOk {u del} {M : Model u del} {Γ : Finset K} (F : Family M
 
 theorem piece_of_lowWeight {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2381 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2489)
+    (lo : 2400 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2500)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G)
@@ -2449,7 +2449,7 @@ theorem heavyMinOf_le_iff {a s : ℕ} (ha2 : 2 ≤ a) (ha7 : a ≤ 7) (hs1 : 1 �
 
 theorem piece_of_choiceRec_direct {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2381 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2489)
+    (lo : 2400 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2500)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G)
@@ -2463,10 +2463,10 @@ theorem piece_of_choiceRec_direct {u del} {M : Model u del} {Γ : Finset K} (F :
     (hH : ∀ j : Fin 5, ((amask >>> j.val) &&& 1) = 1 → ∃ Q ∈ helperSub Crt (word M) j, ¬ G ∣ Q)
     (hWD : useWD = true →
       ∃ Q ∈ evaluated Crt (word M) PairBanks.bankWDeep.shape
-        (Lower6960.HelperSource.cutoffCount PairBanks.bankWDeep.shape 179604 M.overhead.toNat PairBanks.resWDeep - 1), ¬ G ∣ Q)
+        (Lower6960.HelperSource.cutoffCount PairBanks.bankWDeep.shape 179594 M.overhead.toNat PairBanks.resWDeep - 1), ¬ G ∣ Q)
     (hDD : useDD = true →
       ∃ Q ∈ evaluated Crt (word M) PairBanks.bankDDeep.shape
-        (Lower6960.HelperSource.cutoffCount PairBanks.bankDDeep.shape 179604 M.overhead.toNat PairBanks.resDDeep - 1), ¬ G ∣ Q)
+        (Lower6960.HelperSource.cutoffCount PairBanks.bankDDeep.shape 179594 M.overhead.toNat PairBanks.resDDeep - 1), ¬ G ∣ Q)
     (hS2_31 : allowS2 = true → iv.a = 2 → iv.slo = 31 →
       288872 ≤ RawPhysicalDegree.weight (131071 - M.overhead.toNat) (131071 - M.overhead.toNat - 1) phys.raw)
     (hS2_36 : allowS2 = true → iv.a = 2 → iv.slo = 36 →
@@ -2487,7 +2487,7 @@ theorem piece_of_choiceRec_direct {u del} {M : Model u del} {Γ : Finset K} (F :
 
 private theorem piece_of_ivls_aux {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2381 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2489)
+    (lo : 2400 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2500)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G)
@@ -2501,10 +2501,10 @@ private theorem piece_of_ivls_aux {u del} {M : Model u del} {Γ : Finset K} (F :
     (hH : ∀ j : Fin 5, ((amask >>> j.val) &&& 1) = 1 → ∃ Q ∈ helperSub Crt (word M) j, ¬ G ∣ Q)
     (hWD : useWD = true →
       ∃ Q ∈ evaluated Crt (word M) PairBanks.bankWDeep.shape
-        (Lower6960.HelperSource.cutoffCount PairBanks.bankWDeep.shape 179604 M.overhead.toNat PairBanks.resWDeep - 1), ¬ G ∣ Q)
+        (Lower6960.HelperSource.cutoffCount PairBanks.bankWDeep.shape 179594 M.overhead.toNat PairBanks.resWDeep - 1), ¬ G ∣ Q)
     (hDD : useDD = true →
       ∃ Q ∈ evaluated Crt (word M) PairBanks.bankDDeep.shape
-        (Lower6960.HelperSource.cutoffCount PairBanks.bankDDeep.shape 179604 M.overhead.toNat PairBanks.resDDeep - 1), ¬ G ∣ Q) :
+        (Lower6960.HelperSource.cutoffCount PairBanks.bankDDeep.shape 179594 M.overhead.toNat PairBanks.resDDeep - 1), ¬ G ∣ Q) :
     ∃ iv' ∈ ivls, iv'.a = jetDegree G ∧ iv'.slo ≤ seedDegree G ∧ seedDegree G ≤ iv'.shi ∧
       (iv'.isLW = false → iv' = iv) ∧
       Nonempty (NormalPiece F Crt terminalShape (zeroSet F G) iv'.f1 iv'.e1 iv'.v1) ∧
@@ -2551,7 +2551,7 @@ private theorem piece_of_ivls_aux {u del} {M : Model u del} {Γ : Finset K} (F :
 
 theorem choiceRec_of_light {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2381 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2489)
+    (lo : 2400 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2500)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G)
@@ -2593,7 +2593,7 @@ theorem choiceRec_of_light {u del} {M : Model u del} {Γ : Finset K} (F : Family
 
 theorem choiceRec_of_heavy {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2381 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2489)
+    (lo : 2400 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2500)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G)

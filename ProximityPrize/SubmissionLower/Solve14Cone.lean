@@ -176,10 +176,10 @@ theorem cone_sites (hm:Part19.Messages6979 w Δ s) (hb:0 < b)
     fit (fun a ha => siteInc a (hN ha)) proper (cone_face hf hp hd hQ) onQ
 
 theorem singular_core (hm:Part19.Messages6979 w Δ s)
-    (hb:0 < b) (hc:b ≤ 311) (hj:3 ≤ j)
+    (hb:0 < b) (hc:b ≤ 324) (hj:3 ≤ j)
     (hg:Irreducible g) (ht:0 < (shape4 g).t)
     (bd: (shape4 g).b = b) (ij: (shape4 g).j = j)
-    (box:InBox (shape4 g) ⟨311,134,41⟩)
+    (box:InBox (shape4 g) ⟨324,140,43⟩)
     (here: ∀ a ∈ Δ,g ∈ Proof06.point s a) :
     ((Crit02.core s Δ g).card:ℝ) ≤ 3*lambda^2*Crit02.singSize b j:=by
   obtain ⟨sl,_,_,hu⟩:=Crit02.sing_upper hb hc hj hg ht bd ij

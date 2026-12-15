@@ -22,8 +22,8 @@ open K1 (I K p)
 open K1_14 (L Shape Jet jetAt)
 open K1_14_1 (PoleData CRTLift MarkResidues nodeL poleProduct)
 open _root_.Lower6960 _root_.Research6969 Research6966
-open Far6969RescueGeometry (Model Family)
-open Koala6978.Band78.PacketS2 (Packet)
+open Far6969RescueGeometry594 (Model Family)
+open Koala6978.Band78.PacketS2A (Packet)
 open Koala6978.Band78.RescueCore (NormalPiece)
 open Koala6978.Band78.CaseI2Core (fitsAnyBookS2)
 open Koala6978.Band78A1.WideData (terminalShape)
@@ -748,7 +748,7 @@ theorem profValid : ∀ pid : ProfId, (profOf pid).Valid
   | .pk2_8_8_8_0 => WideProfiles.pk2_8_8_8_0_valid
 theorem split_cert (pid : ProfId) {u del} {M : Model u del} {Γ : Finset K}
     {F : Family M Γ} {D : PoleData M.overhead.toNat} {Crt : CRTLift D}
-    (R : Rows (profOf pid) F Crt) (hi : M.overhead.toNat ≤ 2489)
+    (R : Rows (profOf pid) F Crt) (hi : M.overhead.toNat ≤ 2500)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {feeP eP vP : ℕ}
@@ -1115,7 +1115,7 @@ theorem split_cert (pid : ProfId) {u del} {M : Model u del} {Γ : Finset K}
   · exact packet_split_s2 R hi noPole residues Early80.pk2_8_8_8_0_v.cert Early80.pk2_8_8_8_0_v.total P
 theorem count_of_fitsAnyBookS2_pid (pid : ProfId) {u del} {M : Model u del} {Γ : Finset K}
     {F : Family M Γ} {D : PoleData M.overhead.toNat} {Crt : CRTLift D}
-    (R : Rows (profOf pid) F Crt) (lo : 2380 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2489)
+    (R : Rows (profOf pid) F Crt) (lo : 2400 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2500)
     (noPoleBlock : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (noPoleProd : ∀ i : I, (poleProduct D).eval (algebraMap K L (K1.node i)) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))

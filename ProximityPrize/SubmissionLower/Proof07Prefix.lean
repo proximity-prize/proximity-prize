@@ -178,40 +178,7 @@ theorem prefix_eq (b j n:ℕ):prefixBound b j n = 10*sourceSize + subtotal b j n
       subtotal b j n + layerFast b j (n+1)
     simp only [layerBound,per_eq,lastCap,lastDebit,totalCap,indexCap,layerFast]
 
--- The (17,9) case uses the 859-layer row in Proof08Tables.
--- Its independent certificate replaces the older 1077-layer estimate.
-theorem short23:prefixBound 23 8 1339 < mass:=by
-  rw [prefix_eq]
-  decide +kernel
-
-theorem short18:prefixBound 18 9 1264 < mass:=by
-  rw [prefix_eq]
-  decide +kernel
-
-theorem short11:prefixBound 11 10 1158 < mass:=by
-  rw [prefix_eq]
-  decide +kernel
-
-theorem short12:prefixBound 12 10 1158 < mass:=by
-  rw [prefix_eq]
-  decide +kernel
-
 end Prefix
-
-open Koala6978.Jet4.Subcase2b (GenJets)
-open Koala6978.Jet4.Subcase2bCore (shape4)
-open Part19 (Messages6979)
-variable {w:Word} {Γ:Finset K1.K} {s:Scalar} {hm:Messages6979 w Γ s}
-variable {E:GenJets}
-
-theorem Retained.exhausted (D:Retained hm) {b j:ℕ} (L:Part27.Layers E b j D.T)
-    (state: (b = 23 ∧ j = 8) ∨ (b = 18 ∧ j = 9) ∨
-      (b = 11 ∧ j = 10) ∨ (b = 12 ∧ j = 10)):D.paid = ∅ :=by
-  rcases state with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩
-  · exact D.endpoints L Prefix.short23 (by decide)
-  · exact D.endpoints L Prefix.short18 (by decide)
-  · exact D.endpoints L Prefix.short11 (by decide)
-  · exact D.endpoints L Prefix.short12 (by decide)
 
 end
 end Koala6979.Proof07

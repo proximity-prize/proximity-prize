@@ -7,6 +7,12 @@ set_option autoImplicit true
 set_option maxRecDepth 30000
 set_option maxHeartbeats 8000000
 
+/- Band window retarget (decision (a), in place): every rescue source is a `PhysicalWindowA` cover at
+A = 179594 on [2400, 2500]: 113 triangle covers (`triangleCoverA`) and 95 rectangle covers
+(`PhysicalWindowA.Compact.rectangleCover (A := 179594)`). The ends come from iterate5_scripts/rs594.py,
+which re-validates all 208 old covers at 179604/[2381,2489]. h = 2399 is NOT covered:
+25 sources (av_solo_160..172 except 165,167,168; 193..207) fail the single height 2399 at 179594. -/
+
 namespace Koala6978.Band78A1.RescueSrc
 noncomputable section
 
@@ -33,25 +39,25 @@ private theorem bank_ok (m b j u N P : ℕ)
 
 private theorem avoiding_of_tri_cover (req : Request) (ends : List ℕ)
     (hr : P3_7_1.BankOK req.bank) (hsl : req.slope = 1)
-    (hJ : req.shape.J < 131071 - 2489) (hU : req.shape.U < K1.p)
+    (hJ : req.shape.J < 131071 - 2500) (hU : req.shape.U < K1.p)
     (hres : 2 * req.reserve ≤ req.shape.B)
-    (hw : Lower6960.HelperSource.WidthGuard req.bank 179604 2381 req.reserve)
-    (hcov : Cover (Triangular req) 2489 2381 ends)
-    {h : ℕ} (lo : 2381 ≤ h) (hi : h ≤ 2489)
+    (hw : Lower6960.HelperSource.WidthGuard req.bank 179594 2400 req.reserve)
+    (hcov : Cover (Research6969.PhysicalWindowA.Triangular 179594 req) 2500 2400 ends)
+    {h : ℕ} (lo : 2400 ≤ h) (hi : h ≤ 2500)
     {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
     {G : Jet} (M : HelperPhysicalModel.Model Crt G)
     (irr : Irreducible G) (sl : 0 < G.natDegree) (us : UsesSeed G)
     (hdeg : req.jet ≤ jetDegree G)
     (hwt : req.weight ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) M.raw)
     (hseed : req.seed ≤ seedDegree G) :
-    ∃ Q ∈ evaluated Crt word req.shape (req.top h - 1), ¬ G ∣ Q := by
+    ∃ Q ∈ evaluated Crt word req.shape (Research6969.PhysicalWindowA.top 179594 req h - 1), ¬ G ∣ Q := by
   obtain ⟨a, b, ha, hb, _, htri⟩ := covered hcov lo hi
   have hp : 0 < h := by omega
   have hl : h ≤ 131070 := by omega
-  have hwide := Lower6960.HelperSource.width_at_height req.bank 179604 2381 h req.reserve
+  have hwide := Lower6960.HelperSource.width_at_height req.bank 179594 2400 h req.reserve
     lo (hi.trans (by decide)) hres hw
-  have hnz : 0 < req.top h := (Nat.zero_le _).trans_lt hwide
-  have hpos := triangle_positive req hp ha hb (hJ.trans_le (by omega)) (by omega) htri
+  have hnz : 0 < Research6969.PhysicalWindowA.top 179594 req h := (Nat.zero_le _).trans_lt hwide
+  have hpos := Research6969.PhysicalWindowA.triangle_positive 179594 req hp ha hb (hJ.trans_le (by omega)) (by omega) htri
   by_contra all
   push Not at all
   exact HelperAvoidance.triangle_contradiction hp hl Crt word req.bank M irr.ne_zero
@@ -62,25 +68,25 @@ private theorem avoiding_of_tri_cover (req : Request) (ends : List ℕ)
 private theorem avoiding_of_rect_cover (req : Request) (sh : ℕ) (ends : List ℕ)
     (hsh : sh ≤ req.shape.U)
     (hr : P3_7_1.BankOK req.bank) (hsl : req.slope = 1)
-    (hJ : req.shape.J < 131071 - 2489) (hU : req.shape.U < K1.p)
+    (hJ : req.shape.J < 131071 - 2500) (hU : req.shape.U < K1.p)
     (hres : 2 * req.reserve ≤ req.shape.B)
-    (hw : Lower6960.HelperSource.WidthGuard req.bank 179604 2381 req.reserve)
-    (hcov : Cover (Rectangle req sh) 2489 2381 ends)
-    {h : ℕ} (lo : 2381 ≤ h) (hi : h ≤ 2489)
+    (hw : Lower6960.HelperSource.WidthGuard req.bank 179594 2400 req.reserve)
+    (hcov : Cover (Research6969.PhysicalWindowA.Rectangle 179594 req sh) 2500 2400 ends)
+    {h : ℕ} (lo : 2400 ≤ h) (hi : h ≤ 2500)
     {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
     {G : Jet} (M : HelperPhysicalModel.Model Crt G)
     (irr : Irreducible G) (sl : 0 < G.natDegree) (us : UsesSeed G)
     (hdeg : req.jet ≤ jetDegree G)
     (hwt : req.weight ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) M.raw)
     (hseed : 2 * req.seed - 1 ≤ seedDegree G) :
-    ∃ Q ∈ evaluated Crt word req.shape (req.top h - 1), ¬ G ∣ Q := by
+    ∃ Q ∈ evaluated Crt word req.shape (Research6969.PhysicalWindowA.top 179594 req h - 1), ¬ G ∣ Q := by
   obtain ⟨a, b, ha, hb, _, hrect⟩ := covered hcov lo hi
   have hp : 0 < h := by omega
   have hl : h ≤ 131070 := by omega
-  have hwide := Lower6960.HelperSource.width_at_height req.bank 179604 2381 h req.reserve
+  have hwide := Lower6960.HelperSource.width_at_height req.bank 179594 2400 h req.reserve
     lo (hi.trans (by decide)) hres hw
-  have hnz : 0 < req.top h := (Nat.zero_le _).trans_lt hwide
-  have hpos := rectangle_positive req sh hp ha hb (hJ.trans_le (by omega)) (by omega) hrect
+  have hnz : 0 < Research6969.PhysicalWindowA.top 179594 req h := (Nat.zero_le _).trans_lt hwide
+  have hpos := Research6969.PhysicalWindowA.rectangle_positive 179594 req sh hp ha hb (hJ.trans_le (by omega)) (by omega) hrect
   have haxSum := hseed.trans (Koala6978.RectHelper.seedDegree_le_axis_sum G)
   have hsum : HelperWindowIntervals.box req.shape.U sh 0 + HelperWindowIntervals.box req.shape.U sh 1 ≤ req.shape.U := by
     simp [HelperWindowIntervals.box]; omega
@@ -103,12 +109,12 @@ private theorem avoiding_of_rect_cover (req : Request) (sh : ℕ) (ends : List �
       simp [Koala6978.RectHelper.swapBox, HelperWindowIntervals.box]; omega
     have hpos' : KoalaRect.rectDebit h req.bank.nodeRows req.bank.poleMoment
           (Koala6978.RectHelper.swapBox (HelperWindowIntervals.box req.shape.U sh)) +
-        ∑ W ∈ range (req.top h),
-          HelperAvoidance.debitAt req.shape h (req.top h) W req.jet req.slope req.weight
+        ∑ W ∈ range (Research6969.PhysicalWindowA.top 179594 req h),
+          HelperAvoidance.debitAt req.shape h (Research6969.PhysicalWindowA.top 179594 req h) W req.jet req.slope req.weight
             (HelperAvoidance.rectSlots (Koala6978.RectHelper.swapBox (HelperWindowIntervals.box req.shape.U sh))
               (Koala6978.RectHelper.swapBox (HelperWindowIntervals.axis req.seed))) <
         KoalaRect.area (Koala6978.RectHelper.swapBox (HelperWindowIntervals.box req.shape.U sh)) *
-          K1_14.shapeSum req.shape (fun q j => req.top h + j - q * (131071 - h)) := by
+          K1_14.shapeSum req.shape (fun q j => Research6969.PhysicalWindowA.top 179594 req h + j - q * (131071 - h)) := by
       have hA : KoalaRect.area (Koala6978.RectHelper.swapBox (HelperWindowIntervals.box req.shape.U sh)) =
           KoalaRect.area (HelperWindowIntervals.box req.shape.U sh) := by
         simp [KoalaRect.area, Koala6978.RectHelper.swapBox]; ring
@@ -122,10 +128,10 @@ private theorem avoiding_of_rect_cover (req : Request) (sh : ℕ) (ends : List �
             HelperWindowIntervals.box req.shape.U sh 0 + HelperWindowIntervals.box req.shape.U sh 1 := by
           simp [Koala6978.RectHelper.swapBox]; ring
         rw [hs1]
-      have hS : ∀ W, HelperAvoidance.debitAt req.shape h (req.top h) W req.jet req.slope req.weight
+      have hS : ∀ W, HelperAvoidance.debitAt req.shape h (Research6969.PhysicalWindowA.top 179594 req h) W req.jet req.slope req.weight
           (HelperAvoidance.rectSlots (Koala6978.RectHelper.swapBox (HelperWindowIntervals.box req.shape.U sh))
             (Koala6978.RectHelper.swapBox (HelperWindowIntervals.axis req.seed))) =
-          HelperAvoidance.debitAt req.shape h (req.top h) W req.jet req.slope req.weight
+          HelperAvoidance.debitAt req.shape h (Research6969.PhysicalWindowA.top 179594 req h) W req.jet req.slope req.weight
             (HelperAvoidance.rectSlots (HelperWindowIntervals.box req.shape.U sh) (HelperWindowIntervals.axis req.seed)) := by
         intro W; congr 1; funext k; unfold HelperAvoidance.rectSlots
         have hiff : (∀ z : Fin 2, k * Koala6978.RectHelper.swapBox (HelperWindowIntervals.axis req.seed) z ≤ Koala6978.RectHelper.swapBox (HelperWindowIntervals.box req.shape.U sh) z) ↔
@@ -147,16 +153,16 @@ private theorem avoiding_of_rect_cover (req : Request) (sh : ℕ) (ends : List �
     exact ⟨Q, KoalaRect.rectEvaluated_le Crt word _ _ _ hQ, hnd⟩
 
 private abbrev AvS (b : P1_7.Bank) (r a wt sd : ℕ) : Prop :=
-  ∀ {h : ℕ}, 2381 ≤ h → h ≤ 2489 → ∀ {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
+  ∀ {h : ℕ}, 2400 ≤ h → h ≤ 2500 → ∀ {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
     {G : Jet} (M : HelperPhysicalModel.Model Crt G), Irreducible G → 0 < G.natDegree → UsesSeed G →
     a ≤ jetDegree G → wt ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) M.raw → sd ≤ seedDegree G →
-    ∃ Q ∈ evaluated Crt word b.shape (Lower6960.HelperSource.cutoffCount b.shape 179604 h r - 1), ¬ G ∣ Q
+    ∃ Q ∈ evaluated Crt word b.shape (Lower6960.HelperSource.cutoffCount b.shape 179594 h r - 1), ¬ G ∣ Q
 
 private theorem mkAv (b : P1_7.Bank) (r a wt sd : ℕ) (ends : List ℕ) (hb : P3_7_1.BankOK b)
-    (hJ : b.shape.J < 131071 - 2489 := by decide) (hU : b.shape.U < K1.p := by decide)
+    (hJ : b.shape.J < 131071 - 2500 := by decide) (hU : b.shape.U < K1.p := by decide)
     (hres : 2 * r ≤ b.shape.B := by decide)
-    (hw : Lower6960.HelperSource.WidthGuard b 179604 2381 r := by unfold Lower6960.HelperSource.WidthGuard; decide +kernel)
-    (hcov : Cover (Triangular ⟨b, r, a, 1, wt, sd⟩) 2489 2381 ends := by exact _root_.Opt6972FastCover.triangleCover (by decide +kernel)) :
+    (hw : Lower6960.HelperSource.WidthGuard b 179594 2400 r := by unfold Lower6960.HelperSource.WidthGuard; decide +kernel)
+    (hcov : Cover (Research6969.PhysicalWindowA.Triangular 179594 ⟨b, r, a, 1, wt, sd⟩) 2500 2400 ends := by exact _root_.Opt6972FastCover.triangleCoverA (by decide +kernel)) :
     AvS b r a wt sd :=
   fun {_} lo hi {_} Crt word {_} M irr sl us hd hwt hs =>
     avoiding_of_tri_cover ⟨b, r, a, 1, wt, sd⟩ ends hb rfl hJ hU hres hw hcov lo hi Crt word M irr sl us hd hwt hs
@@ -1208,403 +1214,403 @@ def soloReq (idx : Fin numSolo) : ℕ × ℕ × ℕ :=
   | 205 => (2,35,0)
   | 206 => (3,31,0)
   | _ => (2,33,0)
-theorem av_solo_0 : AvS (sb82_0 4890) 0 5 642779 53 := mkAv _ _ _ _ _ [2381, 2389, 2422, 2489] (sb82_0_ok 4890)
+theorem av_solo_0 : AvS (sb82_0 4890) 0 5 642779 53 := mkAv _ _ _ _ _ [2414, 2475, 2500] (sb82_0_ok 4890)
 private def reqSolo1 : Request := ⟨sb82_1 6450,0,3,1,385667,31⟩
 theorem av_solo_1 : AvS (sb82_1 6450) 0 3 385667 61 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo1 1409 [2382, 2394, 2442, 2489] (by decide) (sb82_1_ok 6450) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo1; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 61 ≤ _; omega)
-theorem av_solo_2 : AvS (sb82_2 7046) 0 6 771335 37 := mkAv _ _ _ _ _ [2381, 2384, 2400, 2465, 2489] (sb82_2_ok 7046)
+  avoiding_of_rect_cover reqSolo1 1409 [2414, 2475, 2500] (by decide) (sb82_1_ok 6450) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo1; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 61 ≤ _; omega)
+theorem av_solo_2 : AvS (sb82_2 7046) 0 6 771335 37 := mkAv _ _ _ _ _ [2412, 2465, 2500] (sb82_2_ok 7046)
 private def reqSolo3 : Request := ⟨sb82_3 7188,0,2,1,257111,31⟩
 theorem av_solo_3 : AvS (sb82_3 7188) 0 2 257111 61 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo3 1323 [2382, 2394, 2442, 2489] (by decide) (sb82_3_ok 7188) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo3; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 61 ≤ _; omega)
-theorem av_solo_4 : AvS (sb82_4 10567) 0 7 899891 1 := mkAv _ _ _ _ _ [2381, 2384, 2400, 2464, 2489] (sb82_4_ok 10567)
-theorem av_solo_5 : AvS (sb82_5 4971) 0 4 514223 54 := mkAv _ _ _ _ _ [2381, 2388, 2415, 2489] (sb82_5_ok 4971)
-theorem av_solo_6 : AvS (sb82_6 6008) 0 5 642779 45 := mkAv _ _ _ _ _ [2381, 2383, 2395, 2441, 2489] (sb82_6_ok 6008)
-theorem av_solo_7 : AvS (sb82_7 8768) 0 6 771335 27 := mkAv _ _ _ _ _ [2381, 2383, 2395, 2441, 2489] (sb82_7_ok 8768)
-theorem av_solo_8 : AvS (sb82_8 11658) 0 6 771335 17 := mkAv _ _ _ _ _ [2381, 2383, 2395, 2441, 2489] (sb82_8_ok 11658)
-theorem av_solo_9 : AvS (sb82_9 14213) 0 6 771335 9 := mkAv _ _ _ _ _ [2381, 2383, 2395, 2441, 2489] (sb82_9_ok 14213)
+  avoiding_of_rect_cover reqSolo3 1323 [2414, 2475, 2500] (by decide) (sb82_3_ok 7188) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo3; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 61 ≤ _; omega)
+theorem av_solo_4 : AvS (sb82_4 10567) 0 7 899891 1 := mkAv _ _ _ _ _ [2412, 2465, 2500] (sb82_4_ok 10567)
+theorem av_solo_5 : AvS (sb82_5 4971) 0 4 514223 54 := mkAv _ _ _ _ _ [2411, 2457, 2500] (sb82_5_ok 4971)
+theorem av_solo_6 : AvS (sb82_6 6008) 0 5 642779 45 := mkAv _ _ _ _ _ [2410, 2452, 2500] (sb82_6_ok 6008)
+theorem av_solo_7 : AvS (sb82_7 8768) 0 6 771335 27 := mkAv _ _ _ _ _ [2409, 2448, 2500] (sb82_7_ok 8768)
+theorem av_solo_8 : AvS (sb82_8 11658) 0 6 771335 17 := mkAv _ _ _ _ _ [2409, 2448, 2500] (sb82_8_ok 11658)
+theorem av_solo_9 : AvS (sb82_9 14213) 0 6 771335 9 := mkAv _ _ _ _ _ [2409, 2448, 2500] (sb82_9_ok 14213)
 private def reqSolo10 : Request := ⟨sb82_10 7992,0,3,1,385667,27⟩
 theorem av_solo_10 : AvS (sb82_10 7992) 0 3 385667 53 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo10 1662 [2381, 2383, 2395, 2441, 2489] (by decide) (sb82_10_ok 7992) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo10; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 53 ≤ _; omega)
+  avoiding_of_rect_cover reqSolo10 1662 [2410, 2452, 2500] (by decide) (sb82_10_ok 7992) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo10; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 53 ≤ _; omega)
 private def reqSolo11 : Request := ⟨sb82_11 9114,0,2,1,257111,27⟩
 theorem av_solo_11 : AvS (sb82_11 9114) 0 2 257111 53 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo11 1662 [2381, 2383, 2395, 2441, 2489] (by decide) (sb82_11_ok 9114) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo11; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 53 ≤ _; omega)
+  avoiding_of_rect_cover reqSolo11 1662 [2410, 2452, 2500] (by decide) (sb82_11_ok 9114) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo11; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 53 ≤ _; omega)
 private def reqSolo12 : Request := ⟨sb82_12 10398,0,3,1,385667,25⟩
 theorem av_solo_12 : AvS (sb82_12 10398) 0 3 385667 49 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo12 1662 [2381, 2383, 2395, 2441, 2489] (by decide) (sb82_12_ok 10398) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo12; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 49 ≤ _; omega)
+  avoiding_of_rect_cover reqSolo12 1662 [2410, 2452, 2500] (by decide) (sb82_12_ok 10398) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo12; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 49 ≤ _; omega)
 private def reqSolo13 : Request := ⟨sb82_13 13093,0,2,1,257111,25⟩
 theorem av_solo_13 : AvS (sb82_13 13093) 0 2 257111 49 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo13 1560 [2381, 2383, 2395, 2441, 2489] (by decide) (sb82_13_ok 13093) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo13; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 49 ≤ _; omega)
-theorem av_solo_14 : AvS (sb82_14 20447) 7 6 771335 27 := mkAv _ _ _ _ _ [2381, 2383, 2394, 2435, 2489] (sb82_14_ok 20447)
-theorem av_solo_15 : AvS (sb82_15 23298) 6 6 771335 17 := mkAv _ _ _ _ _ [2381, 2383, 2394, 2435, 2489] (sb82_15_ok 23298)
-theorem av_solo_16 : AvS (sb82_16 28528) 6 6 771335 9 := mkAv _ _ _ _ _ [2381, 2383, 2394, 2435, 2489] (sb82_16_ok 28528)
+  avoiding_of_rect_cover reqSolo13 1560 [2410, 2452, 2500] (by decide) (sb82_13_ok 13093) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo13; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 49 ≤ _; omega)
+theorem av_solo_14 : AvS (sb82_14 20447) 7 6 771335 27 := mkAv _ _ _ _ _ [2408, 2441, 2500] (sb82_14_ok 20447)
+theorem av_solo_15 : AvS (sb82_15 23298) 6 6 771335 17 := mkAv _ _ _ _ _ [2408, 2441, 2500] (sb82_15_ok 23298)
+theorem av_solo_16 : AvS (sb82_16 28528) 6 6 771335 9 := mkAv _ _ _ _ _ [2408, 2441, 2500] (sb82_16_ok 28528)
 private def reqSolo17 : Request := ⟨sb82_17 12414,7,3,1,385667,31⟩
 theorem av_solo_17 : AvS (sb82_17 12414) 7 3 385667 61 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo17 2160 [2381, 2383, 2394, 2435, 2489] (by decide) (sb82_17_ok 12414) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo17; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 61 ≤ _; omega)
+  avoiding_of_rect_cover reqSolo17 2160 [2408, 2441, 2500] (by decide) (sb82_17_ok 12414) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo17; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 61 ≤ _; omega)
 private def reqSolo18 : Request := ⟨sb82_18 15290,6,4,1,514223,27⟩
 theorem av_solo_18 : AvS (sb82_18 15290) 6 4 514223 54 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo18 2162 [2381, 2383, 2394, 2435, 2489] (by decide) (sb82_18_ok 15290) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo18; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 53 ≤ _; omega)
+  avoiding_of_rect_cover reqSolo18 2162 [2408, 2441, 2500] (by decide) (sb82_18_ok 15290) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo18; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 53 ≤ _; omega)
 private def reqSolo19 : Request := ⟨sb82_19 20617,6,3,1,385667,27⟩
 theorem av_solo_19 : AvS (sb82_19 20617) 6 3 385667 53 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo19 2122 [2381, 2383, 2394, 2435, 2489] (by decide) (sb82_19_ok 20617) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo19; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 53 ≤ _; omega)
-theorem av_solo_20 : AvS (sb82_20 7250) 5 5 642779 53 := mkAv _ _ _ _ _ [2381, 2384, 2399, 2454, 2489] (sb82_20_ok 7250)
-theorem av_solo_21 : AvS (sb82_21 9729) 4 5 642779 45 := mkAv _ _ _ _ _ [2381, 2383, 2394, 2435, 2489] (sb82_21_ok 9729)
-theorem av_solo_22 : AvS (sb82_22 18173) 3 5 642779 35 := mkAv _ _ _ _ _ [2381, 2383, 2394, 2435, 2489] (sb82_22_ok 18173)
-theorem av_solo_23 : AvS (sb82_23 9316) 0 5 642779 35 := mkAv _ _ _ _ _ [2381, 2383, 2394, 2435, 2489] (sb82_23_ok 9316)
+  avoiding_of_rect_cover reqSolo19 2122 [2408, 2441, 2500] (by decide) (sb82_19_ok 20617) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo19; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 53 ≤ _; omega)
+theorem av_solo_20 : AvS (sb82_20 7250) 5 5 642779 53 := mkAv _ _ _ _ _ [2409, 2446, 2500] (sb82_20_ok 7250)
+theorem av_solo_21 : AvS (sb82_21 9729) 4 5 642779 45 := mkAv _ _ _ _ _ [2408, 2441, 2500] (sb82_21_ok 9729)
+theorem av_solo_22 : AvS (sb82_22 18173) 3 5 642779 35 := mkAv _ _ _ _ _ [2408, 2441, 2500] (sb82_22_ok 18173)
+theorem av_solo_23 : AvS (sb82_23 9316) 0 5 642779 35 := mkAv _ _ _ _ _ [2408, 2441, 2500] (sb82_23_ok 9316)
 private def reqSolo24 : Request := ⟨sb82_24 15658,0,3,1,385667,22⟩
 theorem av_solo_24 : AvS (sb82_24 15658) 0 3 385667 43 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo24 1927 [2381, 2383, 2395, 2439, 2489] (by decide) (sb82_24_ok 15658) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo24; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 43 ≤ _; omega)
+  avoiding_of_rect_cover reqSolo24 1927 [2408, 2442, 2500] (by decide) (sb82_24_ok 15658) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo24; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 43 ≤ _; omega)
 private def reqSolo25 : Request := ⟨sb82_25 16215,0,2,1,257111,23⟩
 theorem av_solo_25 : AvS (sb82_25 16215) 0 2 257111 45 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo25 1927 [2381, 2383, 2394, 2435, 2489] (by decide) (sb82_25_ok 16215) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo25; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 45 ≤ _; omega)
+  avoiding_of_rect_cover reqSolo25 1927 [2408, 2441, 2500] (by decide) (sb82_25_ok 16215) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo25; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 45 ≤ _; omega)
 private def reqSolo26 : Request := ⟨sb82_26 19949,4,3,1,385667,25⟩
 theorem av_solo_26 : AvS (sb82_26 19949) 4 3 385667 49 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo26 2057 [2381, 2383, 2395, 2439, 2489] (by decide) (sb82_26_ok 19949) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo26; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 49 ≤ _; omega)
+  avoiding_of_rect_cover reqSolo26 2057 [2408, 2442, 2500] (by decide) (sb82_26_ok 19949) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo26; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 49 ≤ _; omega)
 private def reqSolo27 : Request := ⟨sb82_27 20847,3,2,1,257111,25⟩
 theorem av_solo_27 : AvS (sb82_27 20847) 3 2 257111 49 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo27 1900 [2381, 2384, 2398, 2450, 2489] (by decide) (sb82_27_ok 20847) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo27; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 49 ≤ _; omega)
+  avoiding_of_rect_cover reqSolo27 1900 [2408, 2442, 2500] (by decide) (sb82_27_ok 20847) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo27; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 49 ≤ _; omega)
 private def reqSolo28 : Request := ⟨sb82_28 21343,5,2,1,257111,27⟩
 theorem av_solo_28 : AvS (sb82_28 21343) 5 2 257111 53 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo28 1968 [2381, 2384, 2398, 2450, 2489] (by decide) (sb82_28_ok 21343) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo28; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 53 ≤ _; omega)
-theorem av_solo_29 : AvS (sb82_29 16570) 0 5 642779 23 := mkAv _ _ _ _ _ [2381, 2383, 2394, 2433, 2489] (sb82_29_ok 16570)
-theorem av_solo_30 : AvS (sb82_30 19827) 0 5 642779 19 := mkAv _ _ _ _ _ [2381, 2383, 2394, 2433, 2489] (sb82_30_ok 19827)
-theorem av_solo_31 : AvS (sb82_31 25058) 0 5 642779 13 := mkAv _ _ _ _ _ [2381, 2383, 2394, 2433, 2489] (sb82_31_ok 25058)
-theorem av_solo_32 : AvS (sb82_32 7002) 0 4 514223 46 := mkAv _ _ _ _ _ [2381, 2384, 2398, 2448, 2489] (sb82_32_ok 7002)
+  avoiding_of_rect_cover reqSolo28 1968 [2408, 2442, 2500] (by decide) (sb82_28_ok 21343) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo28; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 53 ≤ _; omega)
+theorem av_solo_29 : AvS (sb82_29 16570) 0 5 642779 23 := mkAv _ _ _ _ _ [2406, 2432, 2500] (sb82_29_ok 16570)
+theorem av_solo_30 : AvS (sb82_30 19827) 0 5 642779 19 := mkAv _ _ _ _ _ [2407, 2435, 2500] (sb82_30_ok 19827)
+theorem av_solo_31 : AvS (sb82_31 25058) 0 5 642779 13 := mkAv _ _ _ _ _ [2407, 2435, 2500] (sb82_31_ok 25058)
+theorem av_solo_32 : AvS (sb82_32 7002) 0 4 514223 46 := mkAv _ _ _ _ _ [2407, 2436, 2500] (sb82_32_ok 7002)
 private def reqSolo33 : Request := ⟨sb82_33 16518,0,2,1,257111,22⟩
 theorem av_solo_33 : AvS (sb82_33 16518) 0 2 257111 43 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo33 2328 [2381, 2383, 2394, 2433, 2489] (by decide) (sb82_33_ok 16518) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo33; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 43 ≤ _; omega)
+  avoiding_of_rect_cover reqSolo33 2328 [2407, 2435, 2500] (by decide) (sb82_33_ok 16518) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo33; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 43 ≤ _; omega)
 private def reqSolo34 : Request := ⟨sb82_34 21429,0,3,1,385667,20⟩
 theorem av_solo_34 : AvS (sb82_34 21429) 0 3 385667 39 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo34 2480 [2381, 2383, 2394, 2433, 2489] (by decide) (sb82_34_ok 21429) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo34; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 39 ≤ _; omega)
+  avoiding_of_rect_cover reqSolo34 2480 [2407, 2435, 2500] (by decide) (sb82_34_ok 21429) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo34; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 39 ≤ _; omega)
 private def reqSolo35 : Request := ⟨sb82_35 22243,0,2,1,257111,21⟩
 theorem av_solo_35 : AvS (sb82_35 22243) 0 2 257111 41 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo35 2328 [2381, 2383, 2394, 2433, 2489] (by decide) (sb82_35_ok 22243) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo35; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 41 ≤ _; omega)
-theorem av_solo_36 : AvS (sb82_36 32069) 18 7 899891 1 := mkAv _ _ _ _ _ [2381, 2383, 2393, 2428, 2489] (sb82_36_ok 32069)
-theorem av_solo_37 : AvS (sb82_37 34325) 1 4 514223 32 := mkAv _ _ _ _ _ [2381, 2383, 2394, 2432, 2489] (sb82_37_ok 34325)
-theorem av_solo_38 : AvS (sb82_38 18756) 15 6 771335 37 := mkAv _ _ _ _ _ [2381, 2383, 2393, 2428, 2489] (sb82_38_ok 18756)
-theorem av_solo_39 : AvS (sb82_39 22119) 0 4 514223 32 := mkAv _ _ _ _ _ [2381, 2383, 2393, 2428, 2489] (sb82_39_ok 22119)
-theorem av_solo_40 : AvS (sb82_40 21970) 9 5 642779 35 := mkAv _ _ _ _ _ [2381, 2383, 2393, 2428, 2489] (sb82_40_ok 21970)
-theorem av_solo_41 : AvS (sb82_41 34514) 7 5 642779 23 := mkAv _ _ _ _ _ [2381, 2383, 2393, 2428, 2489] (sb82_41_ok 34514)
-theorem av_solo_42 : AvS (sb82_42 41871) 7 5 642779 19 := mkAv _ _ _ _ _ [2381, 2383, 2393, 2428, 2489] (sb82_42_ok 41871)
-theorem av_solo_43 : AvS (sb82_43 53420) 7 5 642779 13 := mkAv _ _ _ _ _ [2381, 2383, 2393, 2428, 2489] (sb82_43_ok 53420)
-theorem av_solo_44 : AvS (sb82_44 12674) 0 4 514223 36 := mkAv _ _ _ _ _ [2381, 2383, 2393, 2428, 2489] (sb82_44_ok 12674)
+  avoiding_of_rect_cover reqSolo35 2328 [2407, 2435, 2500] (by decide) (sb82_35_ok 22243) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo35; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 41 ≤ _; omega)
+theorem av_solo_36 : AvS (sb82_36 32069) 18 7 899891 1 := mkAv _ _ _ _ _ [2406, 2430, 2500] (sb82_36_ok 32069)
+theorem av_solo_37 : AvS (sb82_37 34325) 1 4 514223 32 := mkAv _ _ _ _ _ [2406, 2430, 2500] (sb82_37_ok 34325)
+theorem av_solo_38 : AvS (sb82_38 18756) 15 6 771335 37 := mkAv _ _ _ _ _ [2406, 2430, 2500] (sb82_38_ok 18756)
+theorem av_solo_39 : AvS (sb82_39 22119) 0 4 514223 32 := mkAv _ _ _ _ _ [2406, 2430, 2500] (sb82_39_ok 22119)
+theorem av_solo_40 : AvS (sb82_40 21970) 9 5 642779 35 := mkAv _ _ _ _ _ [2406, 2430, 2500] (sb82_40_ok 21970)
+theorem av_solo_41 : AvS (sb82_41 34514) 7 5 642779 23 := mkAv _ _ _ _ _ [2406, 2430, 2500] (sb82_41_ok 34514)
+theorem av_solo_42 : AvS (sb82_42 41871) 7 5 642779 19 := mkAv _ _ _ _ _ [2406, 2430, 2500] (sb82_42_ok 41871)
+theorem av_solo_43 : AvS (sb82_43 53420) 7 5 642779 13 := mkAv _ _ _ _ _ [2406, 2430, 2500] (sb82_43_ok 53420)
+theorem av_solo_44 : AvS (sb82_44 12674) 0 4 514223 36 := mkAv _ _ _ _ _ [2405, 2426, 2500] (sb82_44_ok 12674)
 private def reqSolo45 : Request := ⟨sb82_45 19256,15,2,1,257111,31⟩
 theorem av_solo_45 : AvS (sb82_45 19256) 15 2 257111 61 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo45 3269 [2381, 2383, 2393, 2428, 2489] (by decide) (sb82_45_ok 19256) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo45; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 61 ≤ _; omega)
+  avoiding_of_rect_cover reqSolo45 3269 [2406, 2430, 2500] (by decide) (sb82_45_ok 19256) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo45; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 61 ≤ _; omega)
 private def reqSolo46 : Request := ⟨sb82_46 22796,9,4,1,514223,23⟩
 theorem av_solo_46 : AvS (sb82_46 22796) 9 4 514223 46 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo46 3262 [2381, 2383, 2393, 2428, 2489] (by decide) (sb82_46_ok 22796) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo46; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 45 ≤ _; omega)
+  avoiding_of_rect_cover reqSolo46 3262 [2406, 2430, 2500] (by decide) (sb82_46_ok 22796) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo46; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 45 ≤ _; omega)
 private def reqSolo47 : Request := ⟨sb82_47 23272,13,3,1,385667,27⟩
 theorem av_solo_47 : AvS (sb82_47 23272) 13 3 385667 53 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo47 3197 [2381, 2383, 2393, 2428, 2489] (by decide) (sb82_47_ok 23272) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo47; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 53 ≤ _; omega)
+  avoiding_of_rect_cover reqSolo47 3197 [2406, 2430, 2500] (by decide) (sb82_47_ok 23272) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo47; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 53 ≤ _; omega)
 private def reqSolo48 : Request := ⟨sb82_48 24255,15,4,1,514223,27⟩
 theorem av_solo_48 : AvS (sb82_48 24255) 15 4 514223 54 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo48 3458 [2381, 2383, 2393, 2428, 2489] (by decide) (sb82_48_ok 24255) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo48; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 53 ≤ _; omega)
+  avoiding_of_rect_cover reqSolo48 3458 [2406, 2430, 2500] (by decide) (sb82_48_ok 24255) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo48; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 53 ≤ _; omega)
 private def reqSolo49 : Request := ⟨sb82_49 24673,0,3,1,385667,19⟩
 theorem av_solo_49 : AvS (sb82_49 24673) 0 3 385667 37 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo49 2972 [2381, 2383, 2393, 2428, 2489] (by decide) (sb82_49_ok 24673) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo49; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 37 ≤ _; omega)
+  avoiding_of_rect_cover reqSolo49 2972 [2405, 2426, 2500] (by decide) (sb82_49_ok 24673) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo49; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 37 ≤ _; omega)
 private def reqSolo50 : Request := ⟨sb82_50 25304,9,2,1,257111,25⟩
 theorem av_solo_50 : AvS (sb82_50 25304) 9 2 257111 49 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo50 3062 [2381, 2383, 2393, 2428, 2489] (by decide) (sb82_50_ok 25304) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo50; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 49 ≤ _; omega)
+  avoiding_of_rect_cover reqSolo50 3062 [2406, 2430, 2500] (by decide) (sb82_50_ok 25304) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo50; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 49 ≤ _; omega)
 private def reqSolo51 : Request := ⟨sb82_51 25613,0,2,1,257111,20⟩
 theorem av_solo_51 : AvS (sb82_51 25613) 0 2 257111 39 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo51 2790 [2381, 2383, 2393, 2428, 2489] (by decide) (sb82_51_ok 25613) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo51; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 39 ≤ _; omega)
+  avoiding_of_rect_cover reqSolo51 2790 [2405, 2426, 2500] (by decide) (sb82_51_ok 25613) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo51; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 39 ≤ _; omega)
 private def reqSolo52 : Request := ⟨sb82_52 31124,7,3,1,385667,22⟩
 theorem av_solo_52 : AvS (sb82_52 31124) 7 3 385667 43 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo52 3072 [2381, 2383, 2393, 2428, 2489] (by decide) (sb82_52_ok 31124) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo52; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 43 ≤ _; omega)
+  avoiding_of_rect_cover reqSolo52 3072 [2406, 2430, 2500] (by decide) (sb82_52_ok 31124) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo52; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 43 ≤ _; omega)
 private def reqSolo53 : Request := ⟨sb82_53 31409,5,2,1,257111,22⟩
 theorem av_solo_53 : AvS (sb82_53 31409) 5 2 257111 43 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo53 2937 [2381, 2383, 2393, 2428, 2489] (by decide) (sb82_53_ok 31409) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo53; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 43 ≤ _; omega)
+  avoiding_of_rect_cover reqSolo53 2937 [2406, 2430, 2500] (by decide) (sb82_53_ok 31409) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo53; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 43 ≤ _; omega)
 private def reqSolo54 : Request := ⟨sb82_54 32666,7,2,1,257111,23⟩
 theorem av_solo_54 : AvS (sb82_54 32666) 7 2 257111 45 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo54 2998 [2381, 2383, 2393, 2428, 2489] (by decide) (sb82_54_ok 32666) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo54; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 45 ≤ _; omega)
+  avoiding_of_rect_cover reqSolo54 2998 [2406, 2430, 2500] (by decide) (sb82_54_ok 32666) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo54; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 45 ≤ _; omega)
 private def reqSolo55 : Request := ⟨sb82_55 36944,4,3,1,385667,20⟩
 theorem av_solo_55 : AvS (sb82_55 36944) 4 3 385667 39 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo55 2904 [2381, 2383, 2393, 2428, 2489] (by decide) (sb82_55_ok 36944) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo55; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 39 ≤ _; omega)
+  avoiding_of_rect_cover reqSolo55 2904 [2406, 2430, 2500] (by decide) (sb82_55_ok 36944) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo55; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 39 ≤ _; omega)
 private def reqSolo56 : Request := ⟨sb82_56 37905,3,4,1,514223,18⟩
 theorem av_solo_56 : AvS (sb82_56 37905) 3 4 514223 36 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo56 3263 [2381, 2383, 2393, 2428, 2489] (by decide) (sb82_56_ok 37905) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo56; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 35 ≤ _; omega)
+  avoiding_of_rect_cover reqSolo56 3263 [2406, 2430, 2500] (by decide) (sb82_56_ok 37905) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo56; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 35 ≤ _; omega)
 private def reqSolo57 : Request := ⟨sb82_57 49953,3,3,1,385667,19⟩
 theorem av_solo_57 : AvS (sb82_57 49953) 3 3 385667 37 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo57 3063 [2381, 2383, 2393, 2428, 2489] (by decide) (sb82_57_ok 49953) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo57; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 37 ≤ _; omega)
-theorem av_solo_58 : AvS (sb82_58 30094) 0 4 514223 28 := mkAv _ _ _ _ _ [2381, 2383, 2393, 2427, 2489] (sb82_58_ok 30094)
+  avoiding_of_rect_cover reqSolo57 3063 [2406, 2430, 2500] (by decide) (sb82_57_ok 49953) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo57; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 37 ≤ _; omega)
+theorem av_solo_58 : AvS (sb82_58 30094) 0 4 514223 28 := mkAv _ _ _ _ _ [2405, 2425, 2493, 2500] (sb82_58_ok 30094)
 private def reqSolo59 : Request := ⟨sb82_59 31310,0,3,1,385667,18⟩
 theorem av_solo_59 : AvS (sb82_59 31310) 0 3 385667 35 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo59 3623 [2381, 2383, 2393, 2427, 2489] (by decide) (sb82_59_ok 31310) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo59; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 35 ≤ _; omega)
+  avoiding_of_rect_cover reqSolo59 3623 [2405, 2425, 2494, 2500] (by decide) (sb82_59_ok 31310) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo59; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 35 ≤ _; omega)
 private def reqSolo60 : Request := ⟨sb82_60 32691,0,2,1,257111,19⟩
 theorem av_solo_60 : AvS (sb82_60 32691) 0 2 257111 37 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo60 3401 [2381, 2383, 2393, 2427, 2489] (by decide) (sb82_60_ok 32691) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo60; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 37 ≤ _; omega)
-theorem av_solo_61 : AvS (sb82_61 19414) 21 5 642779 45 := mkAv _ _ _ _ _ [2381, 2383, 2393, 2427, 2489] (sb82_61_ok 19414)
-theorem av_solo_62 : AvS (sb82_62 62015) 13 5 642779 13 := mkAv _ _ _ _ _ [2381, 2383, 2393, 2427, 2489] (sb82_62_ok 62015)
-theorem av_solo_63 : AvS (sb82_63 73461) 15 5 642779 13 := mkAv _ _ _ _ _ [2381, 2383, 2393, 2427, 2489] (sb82_63_ok 73461)
+  avoiding_of_rect_cover reqSolo60 3401 [2405, 2425, 2494, 2500] (by decide) (sb82_60_ok 32691) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo60; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 37 ≤ _; omega)
+theorem av_solo_61 : AvS (sb82_61 19414) 21 5 642779 45 := mkAv _ _ _ _ _ [2404, 2421, 2478, 2500] (sb82_61_ok 19414)
+theorem av_solo_62 : AvS (sb82_62 62015) 13 5 642779 13 := mkAv _ _ _ _ _ [2404, 2421, 2478, 2500] (sb82_62_ok 62015)
+theorem av_solo_63 : AvS (sb82_63 73461) 15 5 642779 13 := mkAv _ _ _ _ _ [2404, 2421, 2478, 2500] (sb82_63_ok 73461)
 private def reqSolo64 : Request := ⟨sb82_64 30779,21,2,1,257111,27⟩
 theorem av_solo_64 : AvS (sb82_64 30779) 21 2 257111 53 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo64 4677 [2381, 2383, 2393, 2427, 2489] (by decide) (sb82_64_ok 30779) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo64; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 53 ≤ _; omega)
+  avoiding_of_rect_cover reqSolo64 4677 [2404, 2421, 2478, 2500] (by decide) (sb82_64_ok 30779) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo64; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 53 ≤ _; omega)
 private def reqSolo65 : Request := ⟨sb82_65 35152,18,2,1,257111,25⟩
 theorem av_solo_65 : AvS (sb82_65 35152) 18 2 257111 49 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo65 4579 [2381, 2383, 2393, 2427, 2489] (by decide) (sb82_65_ok 35152) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo65; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 49 ≤ _; omega)
+  avoiding_of_rect_cover reqSolo65 4579 [2404, 2421, 2478, 2500] (by decide) (sb82_65_ok 35152) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo65; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 49 ≤ _; omega)
 private def reqSolo66 : Request := ⟨sb82_66 36576,21,3,1,385667,25⟩
 theorem av_solo_66 : AvS (sb82_66 36576) 21 3 385667 49 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo66 4677 [2381, 2383, 2393, 2427, 2489] (by decide) (sb82_66_ok 36576) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo66; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 49 ≤ _; omega)
-theorem av_solo_67 : AvS (sb82_67 43019) 0 4 514223 24 := mkAv _ _ _ _ _ [2381, 2383, 2393, 2426, 2489] (sb82_67_ok 43019)
-theorem av_solo_68 : AvS (sb82_68 50130) 4 4 514223 28 := mkAv _ _ _ _ _ [2381, 2383, 2393, 2426, 2489] (sb82_68_ok 50130)
-theorem av_solo_69 : AvS (sb82_69 51620) 0 4 514223 22 := mkAv _ _ _ _ _ [2381, 2383, 2393, 2426, 2489] (sb82_69_ok 51620)
-theorem av_solo_70 : AvS (sb82_70 64620) 4 4 514223 26 := mkAv _ _ _ _ _ [2381, 2383, 2393, 2427, 2489] (sb82_70_ok 64620)
-theorem av_solo_71 : AvS (sb82_71 70284) 0 4 514223 18 := mkAv _ _ _ _ _ [2381, 2383, 2393, 2427, 2489] (sb82_71_ok 70284)
-theorem av_solo_72 : AvS (sb82_72 82338) 4 4 514223 24 := mkAv _ _ _ _ _ [2381, 2383, 2393, 2426, 2489] (sb82_72_ok 82338)
-theorem av_solo_73 : AvS (sb82_73 101361) 4 4 514223 22 := mkAv _ _ _ _ _ [2381, 2383, 2393, 2426, 2489] (sb82_73_ok 101361)
-theorem av_solo_74 : AvS (sb82_74 112598) 3 4 514223 18 := mkAv _ _ _ _ _ [2381, 2383, 2393, 2426, 2489] (sb82_74_ok 112598)
-theorem av_solo_75 : AvS (sb82_75 23026) 7 4 514223 36 := mkAv _ _ _ _ _ [2381, 2383, 2393, 2427, 2489] (sb82_75_ok 23026)
-theorem av_solo_76 : AvS (sb82_76 35042) 0 4 514223 26 := mkAv _ _ _ _ _ [2381, 2383, 2393, 2427, 2489] (sb82_76_ok 35042)
-theorem av_solo_77 : AvS (sb82_77 38195) 6 4 514223 32 := mkAv _ _ _ _ _ [2381, 2383, 2393, 2426, 2489] (sb82_77_ok 38195)
+  avoiding_of_rect_cover reqSolo66 4677 [2404, 2421, 2478, 2500] (by decide) (sb82_66_ok 36576) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo66; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 49 ≤ _; omega)
+theorem av_solo_67 : AvS (sb82_67 43019) 0 4 514223 24 := mkAv _ _ _ _ _ [2404, 2421, 2478, 2500] (sb82_67_ok 43019)
+theorem av_solo_68 : AvS (sb82_68 50130) 4 4 514223 28 := mkAv _ _ _ _ _ [2404, 2421, 2478, 2500] (sb82_68_ok 50130)
+theorem av_solo_69 : AvS (sb82_69 51620) 0 4 514223 22 := mkAv _ _ _ _ _ [2404, 2421, 2478, 2500] (sb82_69_ok 51620)
+theorem av_solo_70 : AvS (sb82_70 64620) 4 4 514223 26 := mkAv _ _ _ _ _ [2404, 2421, 2478, 2500] (sb82_70_ok 64620)
+theorem av_solo_71 : AvS (sb82_71 70284) 0 4 514223 18 := mkAv _ _ _ _ _ [2404, 2421, 2478, 2500] (sb82_71_ok 70284)
+theorem av_solo_72 : AvS (sb82_72 82338) 4 4 514223 24 := mkAv _ _ _ _ _ [2404, 2421, 2478, 2500] (sb82_72_ok 82338)
+theorem av_solo_73 : AvS (sb82_73 101361) 4 4 514223 22 := mkAv _ _ _ _ _ [2404, 2421, 2478, 2500] (sb82_73_ok 101361)
+theorem av_solo_74 : AvS (sb82_74 112598) 3 4 514223 18 := mkAv _ _ _ _ _ [2404, 2421, 2478, 2500] (sb82_74_ok 112598)
+theorem av_solo_75 : AvS (sb82_75 23026) 7 4 514223 36 := mkAv _ _ _ _ _ [2404, 2421, 2478, 2500] (sb82_75_ok 23026)
+theorem av_solo_76 : AvS (sb82_76 35042) 0 4 514223 26 := mkAv _ _ _ _ _ [2404, 2421, 2478, 2500] (sb82_76_ok 35042)
+theorem av_solo_77 : AvS (sb82_77 38195) 6 4 514223 32 := mkAv _ _ _ _ _ [2404, 2421, 2478, 2500] (sb82_77_ok 38195)
 private def reqSolo78 : Request := ⟨sb82_78 40551,9,3,1,385667,20⟩
 theorem av_solo_78 : AvS (sb82_78 40551) 9 3 385667 39 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo78 4599 [2381, 2383, 2393, 2427, 2489] (by decide) (sb82_78_ok 40551) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo78; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 39 ≤ _; omega)
+  avoiding_of_rect_cover reqSolo78 4599 [2404, 2421, 2478, 2500] (by decide) (sb82_78_ok 40551) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo78; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 39 ≤ _; omega)
 private def reqSolo79 : Request := ⟨sb82_79 42128,9,2,1,257111,21⟩
 theorem av_solo_79 : AvS (sb82_79 42128) 9 2 257111 41 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo79 4318 [2381, 2383, 2393, 2427, 2489] (by decide) (sb82_79_ok 42128) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo79; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 41 ≤ _; omega)
+  avoiding_of_rect_cover reqSolo79 4318 [2404, 2421, 2478, 2500] (by decide) (sb82_79_ok 42128) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo79; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 41 ≤ _; omega)
 private def reqSolo80 : Request := ⟨sb82_80 44257,0,3,1,385667,17⟩
 theorem av_solo_80 : AvS (sb82_80 44257) 0 3 385667 33 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo80 4341 [2381, 2383, 2393, 2427, 2489] (by decide) (sb82_80_ok 44257) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo80; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 33 ≤ _; omega)
+  avoiding_of_rect_cover reqSolo80 4341 [2404, 2421, 2478, 2500] (by decide) (sb82_80_ok 44257) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo80; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 33 ≤ _; omega)
 private def reqSolo81 : Request := ⟨sb82_81 47121,0,2,1,257111,18⟩
 theorem av_solo_81 : AvS (sb82_81 47121) 0 2 257111 35 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo81 4076 [2381, 2383, 2393, 2427, 2489] (by decide) (sb82_81_ok 47121) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo81; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 35 ≤ _; omega)
+  avoiding_of_rect_cover reqSolo81 4076 [2404, 2421, 2478, 2500] (by decide) (sb82_81_ok 47121) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo81; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 35 ≤ _; omega)
 private def reqSolo82 : Request := ⟨sb82_82 48876,7,2,1,257111,20⟩
 theorem av_solo_82 : AvS (sb82_82 48876) 7 2 257111 39 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo82 4263 [2381, 2383, 2393, 2427, 2489] (by decide) (sb82_82_ok 48876) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo82; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 39 ≤ _; omega)
+  avoiding_of_rect_cover reqSolo82 4263 [2404, 2421, 2478, 2500] (by decide) (sb82_82_ok 48876) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo82; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 39 ≤ _; omega)
 private def reqSolo83 : Request := ⟨sb82_83 60934,5,2,1,257111,19⟩
 theorem av_solo_83 : AvS (sb82_83 60934) 5 2 257111 37 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo83 4196 [2381, 2383, 2393, 2427, 2489] (by decide) (sb82_83_ok 60934) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo83; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 37 ≤ _; omega)
+  avoiding_of_rect_cover reqSolo83 4196 [2404, 2421, 2478, 2500] (by decide) (sb82_83_ok 60934) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo83; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 37 ≤ _; omega)
 private def reqSolo84 : Request := ⟨sb82_84 68243,6,3,1,385667,18⟩
 theorem av_solo_84 : AvS (sb82_84 68243) 6 3 385667 35 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo84 4683 [2381, 2383, 2393, 2427, 2489] (by decide) (sb82_84_ok 68243) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo84; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 35 ≤ _; omega)
+  avoiding_of_rect_cover reqSolo84 4683 [2404, 2421, 2478, 2500] (by decide) (sb82_84_ok 68243) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo84; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 35 ≤ _; omega)
 private def reqSolo85 : Request := ⟨sb82_85 76572,3,3,1,385667,17⟩
 theorem av_solo_85 : AvS (sb82_85 76572) 3 3 385667 33 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo85 4420 [2381, 2383, 2393, 2427, 2489] (by decide) (sb82_85_ok 76572) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo85; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 33 ≤ _; omega)
+  avoiding_of_rect_cover reqSolo85 4420 [2404, 2421, 2478, 2500] (by decide) (sb82_85_ok 76572) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo85; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 33 ≤ _; omega)
 private def reqSolo86 : Request := ⟨sb82_86 87750,3,2,1,257111,18⟩
 theorem av_solo_86 : AvS (sb82_86 87750) 3 2 257111 35 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo86 4150 [2381, 2383, 2393, 2427, 2489] (by decide) (sb82_86_ok 87750) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo86; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 35 ≤ _; omega)
+  avoiding_of_rect_cover reqSolo86 4150 [2404, 2421, 2478, 2500] (by decide) (sb82_86_ok 87750) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo86; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 35 ≤ _; omega)
 private def reqSolo87 : Request := ⟨sb82_87 72785,0,3,1,385667,16⟩
 theorem av_solo_87 : AvS (sb82_87 72785) 0 3 385667 31 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo87 5209 [2381, 2383, 2393, 2426, 2489] (by decide) (sb82_87_ok 72785) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo87; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 31 ≤ _; omega)
+  avoiding_of_rect_cover reqSolo87 5209 [2404, 2420, 2474, 2500] (by decide) (sb82_87_ok 72785) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo87; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 31 ≤ _; omega)
 private def reqSolo88 : Request := ⟨sb82_88 81237,0,2,1,257111,17⟩
 theorem av_solo_88 : AvS (sb82_88 81237) 0 2 257111 33 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo88 4891 [2381, 2383, 2393, 2426, 2489] (by decide) (sb82_88_ok 81237) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo88; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 33 ≤ _; omega)
+  avoiding_of_rect_cover reqSolo88 4891 [2404, 2420, 2474, 2500] (by decide) (sb82_88_ok 81237) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo88; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 33 ≤ _; omega)
 private def reqSolo89 : Request := ⟨sb82_89 36344,45,3,1,385667,31⟩
 theorem av_solo_89 : AvS (sb82_89 36344) 45 3 385667 61 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo89 7168 [2381, 2383, 2393, 2426, 2489] (by decide) (sb82_89_ok 36344) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo89; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 61 ≤ _; omega)
+  avoiding_of_rect_cover reqSolo89 7168 [2403, 2416, 2459, 2500] (by decide) (sb82_89_ok 36344) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo89; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 61 ≤ _; omega)
 private def reqSolo90 : Request := ⟨sb82_90 41057,45,2,1,257111,31⟩
 theorem av_solo_90 : AvS (sb82_90 41057) 45 2 257111 61 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo90 7168 [2381, 2383, 2393, 2426, 2489] (by decide) (sb82_90_ok 41057) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo90; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 61 ≤ _; omega)
-theorem av_solo_91 : AvS (sb82_91 51903) 13 4 514223 32 := mkAv _ _ _ _ _ [2381, 2383, 2393, 2426, 2489] (sb82_91_ok 51903)
-theorem av_solo_92 : AvS (sb82_92 97292) 25 5 642779 13 := mkAv _ _ _ _ _ [2381, 2383, 2393, 2426, 2489] (sb82_92_ok 97292)
+  avoiding_of_rect_cover reqSolo90 7168 [2403, 2417, 2463, 2500] (by decide) (sb82_90_ok 41057) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo90; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 61 ≤ _; omega)
+theorem av_solo_91 : AvS (sb82_91 51903) 13 4 514223 32 := mkAv _ _ _ _ _ [2403, 2416, 2459, 2500] (sb82_91_ok 51903)
+theorem av_solo_92 : AvS (sb82_92 97292) 25 5 642779 13 := mkAv _ _ _ _ _ [2403, 2417, 2463, 2500] (sb82_92_ok 97292)
 private def reqSolo93 : Request := ⟨sb82_93 67592,15,3,1,385667,19⟩
 theorem av_solo_93 : AvS (sb82_93 67592) 15 3 385667 37 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo93 6488 [2381, 2383, 2393, 2426, 2489] (by decide) (sb82_93_ok 67592) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo93; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 37 ≤ _; omega)
-theorem av_solo_94 : AvS (sb82_94 77284) 9 4 514223 26 := mkAv _ _ _ _ _ [2381, 2383, 2393, 2426, 2489] (sb82_94_ok 77284)
-theorem av_solo_95 : AvS (sb82_95 59099) 9 4 514223 28 := mkAv _ _ _ _ _ [2381, 2383, 2393, 2425, 2489] (sb82_95_ok 59099)
+  avoiding_of_rect_cover reqSolo93 6488 [2403, 2416, 2459, 2500] (by decide) (sb82_93_ok 67592) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo93; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 37 ≤ _; omega)
+theorem av_solo_94 : AvS (sb82_94 77284) 9 4 514223 26 := mkAv _ _ _ _ _ [2403, 2417, 2463, 2500] (sb82_94_ok 77284)
+theorem av_solo_95 : AvS (sb82_95 59099) 9 4 514223 28 := mkAv _ _ _ _ _ [2403, 2416, 2459, 2500] (sb82_95_ok 59099)
 private def reqSolo96 : Request := ⟨sb82_96 89725,7,2,1,257111,18⟩
 theorem av_solo_96 : AvS (sb82_96 89725) 7 2 257111 35 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo96 6016 [2381, 2383, 2393, 2426, 2489] (by decide) (sb82_96_ok 89725) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo96; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 35 ≤ _; omega)
-theorem av_solo_97 : AvS (sb82_97 29454) 52 5 642779 53 := mkAv _ _ _ _ _ [2381, 2383, 2393, 2425, 2489] (sb82_97_ok 29454)
-theorem av_solo_98 : AvS (sb82_98 29936) 69 4 514223 66 := mkAv _ _ _ _ _ [2381, 2383, 2393, 2425, 2489] (sb82_98_ok 29936)
-theorem av_solo_99 : AvS (sb82_99 47690) 60 5 642779 45 := mkAv _ _ _ _ _ [2381, 2383, 2393, 2425, 2489] (sb82_99_ok 47690)
+  avoiding_of_rect_cover reqSolo96 6016 [2403, 2416, 2459, 2500] (by decide) (sb82_96_ok 89725) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo96; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 35 ≤ _; omega)
+theorem av_solo_97 : AvS (sb82_97 29454) 52 5 642779 53 := mkAv _ _ _ _ _ [2403, 2416, 2459, 2500] (sb82_97_ok 29454)
+theorem av_solo_98 : AvS (sb82_98 29936) 69 4 514223 66 := mkAv _ _ _ _ _ [2403, 2416, 2458, 2500] (sb82_98_ok 29936)
+theorem av_solo_99 : AvS (sb82_99 47690) 60 5 642779 45 := mkAv _ _ _ _ _ [2403, 2416, 2458, 2500] (sb82_99_ok 47690)
 private def reqSolo100 : Request := ⟨sb82_100 52208,69,3,1,385667,31⟩
 theorem av_solo_100 : AvS (sb82_100 52208) 69 3 385667 61 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo100 10317 [2381, 2383, 2393, 2425, 2489] (by decide) (sb82_100_ok 52208) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo100; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 61 ≤ _; omega)
-theorem av_solo_101 : AvS (sb82_101 57458) 69 6 771335 37 := mkAv _ _ _ _ _ [2381, 2383, 2393, 2425, 2489] (sb82_101_ok 57458)
+  avoiding_of_rect_cover reqSolo100 10317 [2403, 2416, 2458, 2500] (by decide) (sb82_100_ok 52208) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo100; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 61 ≤ _; omega)
+theorem av_solo_101 : AvS (sb82_101 57458) 69 6 771335 37 := mkAv _ _ _ _ _ [2403, 2416, 2458, 2500] (sb82_101_ok 57458)
 private def reqSolo102 : Request := ⟨sb82_102 59446,69,2,1,257111,31⟩
 theorem av_solo_102 : AvS (sb82_102 59446) 69 2 257111 61 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo102 10317 [2381, 2383, 2393, 2425, 2489] (by decide) (sb82_102_ok 59446) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo102; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 61 ≤ _; omega)
-theorem av_solo_103 : AvS (sb82_103 64648) 60 6 771335 27 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2422, 2489] (sb82_103_ok 64648)
-theorem av_solo_104 : AvS (sb82_104 86599) 60 6 771335 17 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2422, 2489] (sb82_104_ok 86599)
+  avoiding_of_rect_cover reqSolo102 10317 [2403, 2416, 2458, 2500] (by decide) (sb82_102_ok 59446) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo102; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 61 ≤ _; omega)
+theorem av_solo_103 : AvS (sb82_103 64648) 60 6 771335 27 := mkAv _ _ _ _ _ [2403, 2416, 2458, 2500] (sb82_103_ok 64648)
+theorem av_solo_104 : AvS (sb82_104 86599) 60 6 771335 17 := mkAv _ _ _ _ _ [2403, 2416, 2458, 2500] (sb82_104_ok 86599)
 private def reqSolo105 : Request := ⟨sb82_105 63900,60,3,1,385667,27⟩
 theorem av_solo_105 : AvS (sb82_105 63900) 60 3 385667 53 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo105 9967 [2381, 2383, 2393, 2425, 2489] (by decide) (sb82_105_ok 63900) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo105; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 53 ≤ _; omega)
-theorem av_solo_106 : AvS (sb82_106 62848) 21 4 514223 32 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2422, 2489] (sb82_106_ok 62848)
-theorem av_solo_107 : AvS (sb82_107 41628) 79 5 642779 53 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2422, 2489] (sb82_107_ok 41628)
-theorem av_solo_108 : AvS (sb82_108 36216) 45 4 514223 46 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2422, 2489] (sb82_108_ok 36216)
+  avoiding_of_rect_cover reqSolo105 9967 [2403, 2416, 2458, 2500] (by decide) (sb82_105_ok 63900) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo105; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 53 ≤ _; omega)
+theorem av_solo_106 : AvS (sb82_106 62848) 21 4 514223 32 := mkAv _ _ _ _ _ [2403, 2416, 2458, 2500] (sb82_106_ok 62848)
+theorem av_solo_107 : AvS (sb82_107 41628) 79 5 642779 53 := mkAv _ _ _ _ _ [2402, 2412, 2444, 2500] (sb82_107_ok 41628)
+theorem av_solo_108 : AvS (sb82_108 36216) 45 4 514223 46 := mkAv _ _ _ _ _ [2402, 2412, 2444, 2500] (sb82_108_ok 36216)
 private def reqSolo109 : Request := ⟨sb82_109 74342,104,3,1,385667,31⟩
 theorem av_solo_109 : AvS (sb82_109 74342) 104 3 385667 61 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo109 14968 [2381, 2383, 2392, 2421, 2489] (by decide) (sb82_109_ok 74342) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo109; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 61 ≤ _; omega)
-theorem av_solo_110 : AvS (sb82_110 76170) 104 6 771335 39 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2421, 2489] (sb82_110_ok 76170)
-theorem av_solo_111 : AvS (sb82_111 80222) 119 6 771335 45 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2421, 2489] (sb82_111_ok 80222)
-theorem av_solo_112 : AvS (sb82_112 82017) 104 6 771335 37 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2421, 2489] (sb82_112_ok 82017)
+  avoiding_of_rect_cover reqSolo109 14968 [2402, 2412, 2444, 2500] (by decide) (sb82_109_ok 74342) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo109; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 61 ≤ _; omega)
+theorem av_solo_110 : AvS (sb82_110 76170) 104 6 771335 39 := mkAv _ _ _ _ _ [2403, 2415, 2454, 2500] (sb82_110_ok 76170)
+theorem av_solo_111 : AvS (sb82_111 80222) 119 6 771335 45 := mkAv _ _ _ _ _ [2403, 2415, 2454, 2500] (sb82_111_ok 80222)
+theorem av_solo_112 : AvS (sb82_112 82017) 104 6 771335 37 := mkAv _ _ _ _ _ [2403, 2415, 2454, 2500] (sb82_112_ok 82017)
 private def reqSolo113 : Request := ⟨sb82_113 84171,104,2,1,257111,31⟩
 theorem av_solo_113 : AvS (sb82_113 84171) 104 2 257111 61 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo113 14968 [2381, 2383, 2392, 2421, 2489] (by decide) (sb82_113_ok 84171) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo113; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 61 ≤ _; omega)
-theorem av_solo_114 : AvS (sb82_114 88322) 104 6 771335 35 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2421, 2489] (sb82_114_ok 88322)
-theorem av_solo_115 : AvS (sb82_115 119635) 104 7 899891 1 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2421, 2489] (sb82_115_ok 119635)
-theorem av_solo_116 : AvS (sb82_116 43277) 79 4 514223 54 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2421, 2489] (sb82_116_ok 43277)
-theorem av_solo_117 : AvS (sb82_117 67177) 91 5 642779 45 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2421, 2489] (sb82_117_ok 67177)
+  avoiding_of_rect_cover reqSolo113 14968 [2402, 2412, 2444, 2500] (by decide) (sb82_113_ok 84171) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo113; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 61 ≤ _; omega)
+theorem av_solo_114 : AvS (sb82_114 88322) 104 6 771335 35 := mkAv _ _ _ _ _ [2403, 2415, 2454, 2500] (sb82_114_ok 88322)
+theorem av_solo_115 : AvS (sb82_115 119635) 104 7 899891 1 := mkAv _ _ _ _ _ [2402, 2412, 2444, 2500] (sb82_115_ok 119635)
+theorem av_solo_116 : AvS (sb82_116 43277) 79 4 514223 54 := mkAv _ _ _ _ _ [2402, 2412, 2444, 2500] (sb82_116_ok 43277)
+theorem av_solo_117 : AvS (sb82_117 67177) 91 5 642779 45 := mkAv _ _ _ _ _ [2403, 2415, 2454, 2500] (sb82_117_ok 67177)
 private def reqSolo118 : Request := ⟨sb82_118 81069,79,2,1,257111,27⟩
 theorem av_solo_118 : AvS (sb82_118 81069) 79 2 257111 53 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo118 14119 [2381, 2383, 2392, 2421, 2489] (by decide) (sb82_118_ok 81069) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo118; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 53 ≤ _; omega)
-theorem av_solo_119 : AvS (sb82_119 92493) 91 6 771335 27 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2421, 2489] (sb82_119_ok 92493)
-theorem av_solo_120 : AvS (sb82_120 124850) 79 6 771335 9 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2421, 2489] (sb82_120_ok 124850)
+  avoiding_of_rect_cover reqSolo118 14119 [2402, 2412, 2444, 2500] (by decide) (sb82_118_ok 81069) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo118; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 53 ≤ _; omega)
+theorem av_solo_119 : AvS (sb82_119 92493) 91 6 771335 27 := mkAv _ _ _ _ _ [2402, 2412, 2444, 2500] (sb82_119_ok 92493)
+theorem av_solo_120 : AvS (sb82_120 124850) 79 6 771335 9 := mkAv _ _ _ _ _ [2402, 2412, 2444, 2500] (sb82_120_ok 124850)
 private def reqSolo121 : Request := ⟨sb82_121 90403,91,3,1,385667,27⟩
 theorem av_solo_121 : AvS (sb82_121 90403) 91 3 385667 53 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo121 14479 [2381, 2383, 2392, 2421, 2489] (by decide) (sb82_121_ok 90403) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo121; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 53 ≤ _; omega)
+  avoiding_of_rect_cover reqSolo121 14479 [2402, 2412, 2444, 2500] (by decide) (sb82_121_ok 90403) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo121; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 53 ≤ _; omega)
 private def reqSolo122 : Request := ⟨sb82_122 92676,79,3,1,385667,25⟩
 theorem av_solo_122 : AvS (sb82_122 92676) 79 3 385667 49 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo122 14081 [2381, 2383, 2392, 2421, 2489] (by decide) (sb82_122_ok 92676) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo122; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 49 ≤ _; omega)
-theorem av_solo_123 : AvS (sb82_123 76389) 69 5 642779 35 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2421, 2489] (sb82_123_ok 76389)
-theorem av_solo_124 : AvS (sb82_124 122296) 60 5 642779 23 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2421, 2489] (sb82_124_ok 122296)
+  avoiding_of_rect_cover reqSolo122 14081 [2402, 2412, 2444, 2500] (by decide) (sb82_122_ok 92676) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo122; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 49 ≤ _; omega)
+theorem av_solo_123 : AvS (sb82_123 76389) 69 5 642779 35 := mkAv _ _ _ _ _ [2402, 2412, 2444, 2500] (sb82_123_ok 76389)
+theorem av_solo_124 : AvS (sb82_124 122296) 60 5 642779 23 := mkAv _ _ _ _ _ [2403, 2415, 2454, 2500] (sb82_124_ok 122296)
 private def reqSolo125 : Request := ⟨sb82_125 87508,69,2,1,257111,25⟩
 theorem av_solo_125 : AvS (sb82_125 87508) 69 2 257111 49 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo125 13772 [2381, 2383, 2392, 2421, 2489] (by decide) (sb82_125_ok 87508) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo125; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 49 ≤ _; omega)
-theorem av_solo_126 : AvS (sb82_126 61699) 39 4 514223 36 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2421, 2489] (sb82_126_ok 61699)
+  avoiding_of_rect_cover reqSolo125 13772 [2402, 2412, 2444, 2500] (by decide) (sb82_125_ok 87508) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo125; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 49 ≤ _; omega)
+theorem av_solo_126 : AvS (sb82_126 61699) 39 4 514223 36 := mkAv _ _ _ _ _ [2402, 2412, 2444, 2500] (sb82_126_ok 61699)
 private def reqSolo127 : Request := ⟨sb82_127 121601,39,3,1,385667,19⟩
 theorem av_solo_127 : AvS (sb82_127 121601) 39 3 385667 37 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo127 13749 [2381, 2383, 2392, 2421, 2489] (by decide) (sb82_127_ok 121601) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo127; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 37 ≤ _; omega)
-theorem av_solo_128 : AvS (sb82_128 55301) 136 4 514223 66 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2421, 2489] (sb82_128_ok 55301)
-theorem av_solo_129 : AvS (sb82_129 108159) 178 6 771335 45 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2421, 2489] (sb82_129_ok 108159)
+  avoiding_of_rect_cover reqSolo127 13749 [2402, 2412, 2444, 2500] (by decide) (sb82_127_ok 121601) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo127; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 37 ≤ _; omega)
+theorem av_solo_128 : AvS (sb82_128 55301) 136 4 514223 66 := mkAv _ _ _ _ _ [2402, 2412, 2444, 2500] (sb82_128_ok 55301)
+theorem av_solo_129 : AvS (sb82_129 108159) 178 6 771335 45 := mkAv _ _ _ _ _ [2402, 2412, 2444, 2500] (sb82_129_ok 108159)
 private def reqSolo130 : Request := ⟨sb82_130 136268,178,3,1,385667,31⟩
 theorem av_solo_130 : AvS (sb82_130 136268) 178 3 385667 61 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo130 23441 [2381, 2383, 2392, 2421, 2489] (by decide) (sb82_130_ok 136268) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo130; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 61 ≤ _; omega)
-theorem av_solo_131 : AvS (sb82_131 78285) 156 5 642779 53 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2421, 2489] (sb82_131_ok 78285)
-theorem av_solo_132 : AvS (sb82_132 90302) 136 5 642779 45 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2421, 2489] (sb82_132_ok 90302)
-theorem av_solo_133 : AvS (sb82_133 105661) 156 6 771335 39 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2421, 2489] (sb82_133_ok 105661)
-theorem av_solo_134 : AvS (sb82_134 113557) 156 6 771335 37 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2421, 2489] (sb82_134_ok 113557)
+  avoiding_of_rect_cover reqSolo130 23441 [2402, 2412, 2444, 2500] (by decide) (sb82_130_ok 136268) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo130; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 61 ≤ _; omega)
+theorem av_solo_131 : AvS (sb82_131 78285) 156 5 642779 53 := mkAv _ _ _ _ _ [2402, 2411, 2440, 2500] (sb82_131_ok 78285)
+theorem av_solo_132 : AvS (sb82_132 90302) 136 5 642779 45 := mkAv _ _ _ _ _ [2402, 2411, 2440, 2500] (sb82_132_ok 90302)
+theorem av_solo_133 : AvS (sb82_133 105661) 156 6 771335 39 := mkAv _ _ _ _ _ [2402, 2411, 2440, 2500] (sb82_133_ok 105661)
+theorem av_solo_134 : AvS (sb82_134 113557) 156 6 771335 37 := mkAv _ _ _ _ _ [2402, 2411, 2440, 2500] (sb82_134_ok 113557)
 private def reqSolo135 : Request := ⟨sb82_135 113938,156,2,1,257111,31⟩
 theorem av_solo_135 : AvS (sb82_135 113938) 156 2 257111 61 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo135 22398 [2381, 2383, 2392, 2421, 2489] (by decide) (sb82_135_ok 113938) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo135; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 61 ≤ _; omega)
+  avoiding_of_rect_cover reqSolo135 22398 [2402, 2411, 2440, 2500] (by decide) (sb82_135_ok 113938) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo135; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 61 ≤ _; omega)
 private def reqSolo136 : Request := ⟨sb82_136 121879,136,3,1,385667,27⟩
 theorem av_solo_136 : AvS (sb82_136 121879) 136 3 385667 53 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo136 21958 [2381, 2383, 2392, 2421, 2489] (by decide) (sb82_136_ok 121879) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo136; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 53 ≤ _; omega)
-theorem av_solo_137 : AvS (sb82_137 150405) 156 7 899891 9 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2421, 2489] (sb82_137_ok 150405)
-theorem av_solo_138 : AvS (sb82_138 160517) 156 6 771335 27 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2421, 2489] (sb82_138_ok 160517)
-theorem av_solo_139 : AvS (sb82_139 172561) 136 6 771335 17 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2421, 2489] (sb82_139_ok 172561)
-theorem av_solo_140 : AvS (sb82_140 171341) 156 7 899891 1 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2421, 2489] (sb82_140_ok 171341)
-theorem av_solo_141 : AvS (sb82_141 210670) 136 6 771335 9 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2421, 2489] (sb82_141_ok 210670)
+  avoiding_of_rect_cover reqSolo136 21958 [2402, 2411, 2440, 2500] (by decide) (sb82_136_ok 121879) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo136; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 53 ≤ _; omega)
+theorem av_solo_137 : AvS (sb82_137 150405) 156 7 899891 9 := mkAv _ _ _ _ _ [2402, 2411, 2440, 2500] (sb82_137_ok 150405)
+theorem av_solo_138 : AvS (sb82_138 160517) 156 6 771335 27 := mkAv _ _ _ _ _ [2402, 2412, 2444, 2500] (sb82_138_ok 160517)
+theorem av_solo_139 : AvS (sb82_139 172561) 136 6 771335 17 := mkAv _ _ _ _ _ [2402, 2411, 2440, 2500] (sb82_139_ok 172561)
+theorem av_solo_140 : AvS (sb82_140 171341) 156 7 899891 1 := mkAv _ _ _ _ _ [2402, 2411, 2440, 2500] (sb82_140_ok 171341)
+theorem av_solo_141 : AvS (sb82_141 210670) 136 6 771335 9 := mkAv _ _ _ _ _ [2402, 2411, 2440, 2500] (sb82_141_ok 210670)
 private def reqSolo142 : Request := ⟨sb82_142 143086,136,2,1,257111,27⟩
 theorem av_solo_142 : AvS (sb82_142 143086) 136 2 257111 53 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo142 21898 [2381, 2383, 2392, 2421, 2489] (by decide) (sb82_142_ok 143086) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo142; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 53 ≤ _; omega)
-theorem av_solo_143 : AvS (sb82_143 101878) 119 5 642779 39 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2421, 2489] (sb82_143_ok 101878)
+  avoiding_of_rect_cover reqSolo142 21898 [2402, 2412, 2444, 2500] (by decide) (sb82_142_ok 143086) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo142; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 53 ≤ _; omega)
+theorem av_solo_143 : AvS (sb82_143 101878) 119 5 642779 39 := mkAv _ _ _ _ _ [2402, 2411, 2440, 2500] (sb82_143_ok 101878)
 private def reqSolo144 : Request := ⟨sb82_144 126709,119,3,1,385667,25⟩
 theorem av_solo_144 : AvS (sb82_144 126709) 119 3 385667 49 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo144 21412 [2381, 2383, 2392, 2421, 2489] (by decide) (sb82_144_ok 126709) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo144; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 49 ≤ _; omega)
-theorem av_solo_145 : AvS (sb82_145 132044) 119 5 642779 35 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2421, 2489] (sb82_145_ok 132044)
+  avoiding_of_rect_cover reqSolo144 21412 [2402, 2411, 2440, 2500] (by decide) (sb82_144_ok 126709) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo144; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 49 ≤ _; omega)
+theorem av_solo_145 : AvS (sb82_145 132044) 119 5 642779 35 := mkAv _ _ _ _ _ [2402, 2412, 2444, 2500] (sb82_145_ok 132044)
 private def reqSolo146 : Request := ⟨sb82_146 153681,119,2,1,257111,25⟩
 theorem av_solo_146 : AvS (sb82_146 153681) 119 2 257111 49 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo146 21254 [2381, 2383, 2392, 2421, 2489] (by decide) (sb82_146_ok 153681) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo146; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 49 ≤ _; omega)
-theorem av_solo_147 : AvS (sb82_147 204493) 91 5 642779 19 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2421, 2489] (sb82_147_ok 204493)
-theorem av_solo_148 : AvS (sb82_148 258568) 91 5 642779 13 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2421, 2489] (sb82_148_ok 258568)
+  avoiding_of_rect_cover reqSolo146 21254 [2402, 2412, 2444, 2500] (by decide) (sb82_146_ok 153681) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo146; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 49 ≤ _; omega)
+theorem av_solo_147 : AvS (sb82_147 204493) 91 5 642779 19 := mkAv _ _ _ _ _ [2402, 2412, 2444, 2500] (sb82_147_ok 204493)
+theorem av_solo_148 : AvS (sb82_148 258568) 91 5 642779 13 := mkAv _ _ _ _ _ [2402, 2412, 2444, 2500] (sb82_148_ok 258568)
 private def reqSolo149 : Request := ⟨sb82_149 138515,91,3,1,385667,22⟩
 theorem av_solo_149 : AvS (sb82_149 138515) 91 3 385667 43 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo149 21849 [2381, 2383, 2392, 2421, 2489] (by decide) (sb82_149_ok 138515) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo149; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 43 ≤ _; omega)
+  avoiding_of_rect_cover reqSolo149 21849 [2402, 2412, 2444, 2500] (by decide) (sb82_149_ok 138515) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo149; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 43 ≤ _; omega)
 private def reqSolo150 : Request := ⟨sb82_150 141024,91,2,1,257111,23⟩
 theorem av_solo_150 : AvS (sb82_150 141024) 91 2 257111 45 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo150 20515 [2381, 2383, 2392, 2421, 2489] (by decide) (sb82_150_ok 141024) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo150; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 45 ≤ _; omega)
-theorem av_solo_151 : AvS (sb82_151 102930) 69 4 514223 36 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2421, 2489] (sb82_151_ok 102930)
+  avoiding_of_rect_cover reqSolo150 20515 [2402, 2412, 2444, 2500] (by decide) (sb82_150_ok 141024) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo150; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 45 ≤ _; omega)
+theorem av_solo_151 : AvS (sb82_151 102930) 69 4 514223 36 := mkAv _ _ _ _ _ [2402, 2412, 2444, 2500] (sb82_151_ok 102930)
 private def reqSolo152 : Request := ⟨sb82_152 142770,79,2,1,257111,22⟩
 theorem av_solo_152 : AvS (sb82_152 142770) 79 2 257111 43 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo152 19938 [2381, 2383, 2392, 2421, 2489] (by decide) (sb82_152_ok 142770) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo152; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 43 ≤ _; omega)
+  avoiding_of_rect_cover reqSolo152 19938 [2402, 2412, 2444, 2500] (by decide) (sb82_152_ok 142770) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo152; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 43 ≤ _; omega)
 private def reqSolo153 : Request := ⟨sb82_153 183777,79,3,1,385667,20⟩
 theorem av_solo_153 : AvS (sb82_153 183777) 79 3 385667 39 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo153 21489 [2381, 2383, 2392, 2421, 2489] (by decide) (sb82_153_ok 183777) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo153; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 39 ≤ _; omega)
-theorem av_solo_154 : AvS (sb82_154 151510) 204 6 771335 37 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2421, 2489] (sb82_154_ok 151510)
+  avoiding_of_rect_cover reqSolo153 21489 [2402, 2412, 2444, 2500] (by decide) (sb82_153_ok 183777) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo153; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 39 ≤ _; omega)
+theorem av_solo_154 : AvS (sb82_154 151510) 204 6 771335 37 := mkAv _ _ _ _ _ [2402, 2412, 2444, 2500] (sb82_154_ok 151510)
 private def reqSolo155 : Request := ⟨sb82_155 153796,204,2,1,257111,31⟩
 theorem av_solo_155 : AvS (sb82_155 153796) 204 2 257111 61 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo155 28387 [2381, 2383, 2392, 2421, 2489] (by decide) (sb82_155_ok 153796) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo155; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 61 ≤ _; omega)
+  avoiding_of_rect_cover reqSolo155 28387 [2402, 2411, 2440, 2500] (by decide) (sb82_155_ok 153796) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo155; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 61 ≤ _; omega)
 private def reqSolo156 : Request := ⟨sb82_156 163358,178,3,1,385667,27⟩
 theorem av_solo_156 : AvS (sb82_156 163358) 178 3 385667 53 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo156 27488 [2381, 2383, 2392, 2421, 2489] (by decide) (sb82_156_ok 163358) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo156; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 53 ≤ _; omega)
-theorem av_solo_157 : AvS (sb82_157 82374) 156 4 514223 54 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2421, 2489] (sb82_157_ok 82374)
-theorem av_solo_158 : AvS (sb82_158 84308) 119 4 514223 46 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2421, 2489] (sb82_158_ok 84308)
-theorem av_solo_159 : AvS (sb82_159 135663) 91 4 514223 36 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2421, 2489] (sb82_159_ok 135663)
-theorem av_solo_160 : AvS (sb82_160 105020) 266 4 514223 66 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2421, 2489] (sb82_160_ok 105020)
+  avoiding_of_rect_cover reqSolo156 27488 [2402, 2411, 2440, 2500] (by decide) (sb82_156_ok 163358) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo156; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 53 ≤ _; omega)
+theorem av_solo_157 : AvS (sb82_157 82374) 156 4 514223 54 := mkAv _ _ _ _ _ [2402, 2411, 2440, 2500] (sb82_157_ok 82374)
+theorem av_solo_158 : AvS (sb82_158 84308) 119 4 514223 46 := mkAv _ _ _ _ _ [2402, 2411, 2440, 2500] (sb82_158_ok 84308)
+theorem av_solo_159 : AvS (sb82_159 135663) 91 4 514223 36 := mkAv _ _ _ _ _ [2402, 2412, 2444, 2500] (sb82_159_ok 135663)
+theorem av_solo_160 : AvS (sb82_160 105020) 266 4 514223 66 := mkAv _ _ _ _ _ [2402, 2411, 2440, 2500] (sb82_160_ok 105020)
 private def reqSolo161 : Request := ⟨sb82_161 189465,266,3,1,385667,31⟩
 theorem av_solo_161 : AvS (sb82_161 189465) 266 3 385667 61 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo161 35165 [2381, 2383, 2392, 2421, 2489] (by decide) (sb82_161_ok 189465) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo161; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 61 ≤ _; omega)
-theorem av_solo_162 : AvS (sb82_162 258311) 266 7 899891 9 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2421, 2489] (sb82_162_ok 258311)
-theorem av_solo_163 : AvS (sb82_163 294361) 266 7 899891 1 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2421, 2489] (sb82_163_ok 294361)
-theorem av_solo_164 : AvS (sb82_164 161802) 233 6 771335 37 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2421, 2489] (sb82_164_ok 161802)
-theorem av_solo_165 : AvS (sb82_165 173210) 233 5 642779 45 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2421, 2489] (sb82_165_ok 173210)
-theorem av_solo_166 : AvS (sb82_166 173535) 233 6 771335 35 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2421, 2489] (sb82_166_ok 173535)
-theorem av_solo_167 : AvS (sb82_167 227409) 233 6 771335 27 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2421, 2489] (sb82_167_ok 227409)
-theorem av_solo_168 : AvS (sb82_168 186991) 204 5 642779 39 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2421, 2489] (sb82_168_ok 186991)
+  avoiding_of_rect_cover reqSolo161 35165 [2402, 2411, 2440, 2500] (by decide) (sb82_161_ok 189465) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo161; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 61 ≤ _; omega)
+theorem av_solo_162 : AvS (sb82_162 258311) 266 7 899891 9 := mkAv _ _ _ _ _ [2402, 2411, 2440, 2500] (sb82_162_ok 258311)
+theorem av_solo_163 : AvS (sb82_163 294361) 266 7 899891 1 := mkAv _ _ _ _ _ [2402, 2411, 2440, 2500] (sb82_163_ok 294361)
+theorem av_solo_164 : AvS (sb82_164 161802) 233 6 771335 37 := mkAv _ _ _ _ _ [2402, 2411, 2440, 2500] (sb82_164_ok 161802)
+theorem av_solo_165 : AvS (sb82_165 173210) 233 5 642779 45 := mkAv _ _ _ _ _ [2402, 2412, 2443, 2500] (sb82_165_ok 173210)
+theorem av_solo_166 : AvS (sb82_166 173535) 233 6 771335 35 := mkAv _ _ _ _ _ [2402, 2411, 2440, 2500] (sb82_166_ok 173535)
+theorem av_solo_167 : AvS (sb82_167 227409) 233 6 771335 27 := mkAv _ _ _ _ _ [2402, 2412, 2443, 2500] (sb82_167_ok 227409)
+theorem av_solo_168 : AvS (sb82_168 186991) 204 5 642779 39 := mkAv _ _ _ _ _ [2402, 2412, 2443, 2500] (sb82_168_ok 186991)
 private def reqSolo169 : Request := ⟨sb82_169 201526,204,2,1,257111,27⟩
 theorem av_solo_169 : AvS (sb82_169 201526) 204 2 257111 53 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo169 33013 [2381, 2383, 2392, 2421, 2489] (by decide) (sb82_169_ok 201526) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo169; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 53 ≤ _; omega)
-theorem av_solo_170 : AvS (sb82_170 222648) 204 6 771335 21 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2421, 2489] (sb82_170_ok 222648)
-theorem av_solo_171 : AvS (sb82_171 248670) 204 6 771335 17 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2421, 2489] (sb82_171_ok 248670)
-theorem av_solo_172 : AvS (sb82_172 303388) 204 6 771335 9 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2421, 2489] (sb82_172_ok 303388)
+  avoiding_of_rect_cover reqSolo169 33013 [2402, 2411, 2440, 2500] (by decide) (sb82_169_ok 201526) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo169; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 53 ≤ _; omega)
+theorem av_solo_170 : AvS (sb82_170 222648) 204 6 771335 21 := mkAv _ _ _ _ _ [2402, 2411, 2440, 2500] (sb82_170_ok 222648)
+theorem av_solo_171 : AvS (sb82_171 248670) 204 6 771335 17 := mkAv _ _ _ _ _ [2402, 2411, 2440, 2500] (sb82_171_ok 248670)
+theorem av_solo_172 : AvS (sb82_172 303388) 204 6 771335 9 := mkAv _ _ _ _ _ [2402, 2411, 2440, 2500] (sb82_172_ok 303388)
 private def reqSolo173 : Request := ⟨sb82_173 233485,204,3,1,385667,25⟩
 theorem av_solo_173 : AvS (sb82_173 233485) 204 3 385667 49 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo173 32922 [2381, 2383, 2392, 2421, 2489] (by decide) (sb82_173_ok 233485) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo173; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 49 ≤ _; omega)
-theorem av_solo_174 : AvS (sb82_174 184815) 178 5 642779 35 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2421, 2489] (sb82_174_ok 184815)
+  avoiding_of_rect_cover reqSolo173 32922 [2402, 2411, 2440, 2500] (by decide) (sb82_173_ok 233485) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo173; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 49 ≤ _; omega)
+theorem av_solo_174 : AvS (sb82_174 184815) 178 5 642779 35 := mkAv _ _ _ _ _ [2402, 2412, 2443, 2500] (sb82_174_ok 184815)
 private def reqSolo175 : Request := ⟨sb82_175 212569,178,2,1,257111,25⟩
 theorem av_solo_175 : AvS (sb82_175 212569) 178 2 257111 49 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo175 32102 [2381, 2383, 2392, 2421, 2489] (by decide) (sb82_175_ok 212569) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo175; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 49 ≤ _; omega)
-theorem av_solo_176 : AvS (sb82_176 293186) 156 5 642779 23 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2421, 2489] (sb82_176_ok 293186)
+  avoiding_of_rect_cover reqSolo175 32102 [2402, 2411, 2440, 2500] (by decide) (sb82_175_ok 212569) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo175; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 49 ≤ _; omega)
+theorem av_solo_176 : AvS (sb82_176 293186) 156 5 642779 23 := mkAv _ _ _ _ _ [2402, 2412, 2443, 2500] (sb82_176_ok 293186)
 private def reqSolo177 : Request := ⟨sb82_177 245873,156,3,1,385667,22⟩
 theorem av_solo_177 : AvS (sb82_177 245873) 156 3 385667 43 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo177 33488 [2381, 2383, 2392, 2421, 2489] (by decide) (sb82_177_ok 245873) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo177; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 43 ≤ _; omega)
+  avoiding_of_rect_cover reqSolo177 33488 [2402, 2411, 2440, 2500] (by decide) (sb82_177_ok 245873) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo177; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 43 ≤ _; omega)
 private def reqSolo178 : Request := ⟨sb82_178 251974,156,2,1,257111,23⟩
 theorem av_solo_178 : AvS (sb82_178 251974) 156 2 257111 45 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo178 31444 [2381, 2383, 2392, 2421, 2489] (by decide) (sb82_178_ok 251974) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo178; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 45 ≤ _; omega)
-theorem av_solo_179 : AvS (sb82_179 288966) 136 5 642779 19 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2421, 2489] (sb82_179_ok 288966)
-theorem av_solo_180 : AvS (sb82_180 366682) 136 5 642779 13 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2421, 2489] (sb82_180_ok 366682)
+  avoiding_of_rect_cover reqSolo178 31444 [2402, 2411, 2440, 2500] (by decide) (sb82_178_ok 251974) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo178; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 45 ≤ _; omega)
+theorem av_solo_179 : AvS (sb82_179 288966) 136 5 642779 19 := mkAv _ _ _ _ _ [2402, 2411, 2440, 2500] (sb82_179_ok 288966)
+theorem av_solo_180 : AvS (sb82_180 366682) 136 5 642779 13 := mkAv _ _ _ _ _ [2402, 2411, 2440, 2500] (sb82_180_ok 366682)
 private def reqSolo181 : Request := ⟨sb82_181 249395,136,2,1,257111,22⟩
 theorem av_solo_181 : AvS (sb82_181 249395) 136 2 257111 43 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo181 30866 [2381, 2383, 2392, 2421, 2489] (by decide) (sb82_181_ok 249395) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo181; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 43 ≤ _; omega)
+  avoiding_of_rect_cover reqSolo181 30866 [2402, 2411, 2440, 2500] (by decide) (sb82_181_ok 249395) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo181; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 43 ≤ _; omega)
 private def reqSolo182 : Request := ⟨sb82_182 262441,119,2,1,257111,21⟩
 theorem av_solo_182 : AvS (sb82_182 262441) 119 2 257111 41 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo182 30387 [2381, 2383, 2392, 2421, 2489] (by decide) (sb82_182_ok 262441) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo182; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 41 ≤ _; omega)
+  avoiding_of_rect_cover reqSolo182 30387 [2402, 2411, 2440, 2500] (by decide) (sb82_182_ok 262441) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo182; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 41 ≤ _; omega)
 private def reqSolo183 : Request := ⟨sb82_183 281208,104,3,1,385667,19⟩
 theorem av_solo_183 : AvS (sb82_183 281208) 104 3 385667 37 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo183 31931 [2381, 2383, 2392, 2421, 2489] (by decide) (sb82_183_ok 281208) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo183; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 37 ≤ _; omega)
+  avoiding_of_rect_cover reqSolo183 31931 [2402, 2411, 2440, 2500] (by decide) (sb82_183_ok 281208) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo183; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 37 ≤ _; omega)
 private def reqSolo184 : Request := ⟨sb82_184 293153,104,2,1,257111,20⟩
 theorem av_solo_184 : AvS (sb82_184 293153) 104 2 257111 39 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo184 29982 [2381, 2383, 2392, 2421, 2489] (by decide) (sb82_184_ok 293153) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo184; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 39 ≤ _; omega)
+  avoiding_of_rect_cover reqSolo184 29982 [2402, 2411, 2440, 2500] (by decide) (sb82_184_ok 293153) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo184; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 39 ≤ _; omega)
 private def reqSolo185 : Request := ⟨sb82_185 337619,91,3,1,385667,18⟩
 theorem av_solo_185 : AvS (sb82_185 337619) 91 3 385667 35 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo185 31561 [2381, 2383, 2392, 2421, 2489] (by decide) (sb82_185_ok 337619) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo185; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 35 ≤ _; omega)
-theorem av_solo_186 : AvS (sb82_186 281414) 69 4 514223 26 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2421, 2489] (sb82_186_ok 281414)
-theorem av_solo_187 : AvS (sb82_187 342709) 69 4 514223 24 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2421, 2489] (sb82_187_ok 342709)
-theorem av_solo_188 : AvS (sb82_188 411769) 69 4 514223 22 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2421, 2489] (sb82_188_ok 411769)
-theorem av_solo_189 : AvS (sb82_189 479167) 60 4 514223 18 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2421, 2489] (sb82_189_ok 479167)
-theorem av_solo_190 : AvS (sb82_190 265737) 79 4 514223 28 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2421, 2489] (sb82_190_ok 265737)
+  avoiding_of_rect_cover reqSolo185 31561 [2402, 2411, 2440, 2500] (by decide) (sb82_185_ok 337619) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo185; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 35 ≤ _; omega)
+theorem av_solo_186 : AvS (sb82_186 281414) 69 4 514223 26 := mkAv _ _ _ _ _ [2402, 2411, 2440, 2500] (sb82_186_ok 281414)
+theorem av_solo_187 : AvS (sb82_187 342709) 69 4 514223 24 := mkAv _ _ _ _ _ [2402, 2412, 2443, 2500] (sb82_187_ok 342709)
+theorem av_solo_188 : AvS (sb82_188 411769) 69 4 514223 22 := mkAv _ _ _ _ _ [2402, 2412, 2443, 2500] (sb82_188_ok 411769)
+theorem av_solo_189 : AvS (sb82_189 479167) 60 4 514223 18 := mkAv _ _ _ _ _ [2402, 2412, 2443, 2500] (sb82_189_ok 479167)
+theorem av_solo_190 : AvS (sb82_190 265737) 79 4 514223 28 := mkAv _ _ _ _ _ [2402, 2412, 2443, 2500] (sb82_190_ok 265737)
 private def reqSolo191 : Request := ⟨sb82_191 284788,79,2,1,257111,19⟩
 theorem av_solo_191 : AvS (sb82_191 284788) 79 2 257111 37 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo191 29330 [2381, 2383, 2392, 2421, 2489] (by decide) (sb82_191_ok 284788) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo191; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 37 ≤ _; omega)
+  avoiding_of_rect_cover reqSolo191 29330 [2402, 2411, 2440, 2500] (by decide) (sb82_191_ok 284788) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo191; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 37 ≤ _; omega)
 private def reqSolo192 : Request := ⟨sb82_192 356856,69,3,1,385667,17⟩
 theorem av_solo_192 : AvS (sb82_192 356856) 69 3 385667 33 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo192 30963 [2381, 2383, 2392, 2421, 2489] (by decide) (sb82_192_ok 356856) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo192; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 33 ≤ _; omega)
-theorem av_solo_193 : AvS (sb82_193 428936) 452 7 899891 9 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2421, 2489] (sb82_193_ok 428936)
-theorem av_solo_194 : AvS (sb82_194 173254) 347 4 514223 54 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2421, 2489] (sb82_194_ok 173254)
+  avoiding_of_rect_cover reqSolo192 30963 [2402, 2411, 2440, 2500] (by decide) (sb82_192_ok 356856) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo192; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 33 ≤ _; omega)
+theorem av_solo_193 : AvS (sb82_193 428936) 452 7 899891 9 := mkAv _ _ _ _ _ [2402, 2411, 2440, 2500] (sb82_193_ok 428936)
+theorem av_solo_194 : AvS (sb82_194 173254) 347 4 514223 54 := mkAv _ _ _ _ _ [2402, 2411, 2440, 2500] (sb82_194_ok 173254)
 private def reqSolo195 : Request := ⟨sb82_195 348004,304,2,1,257111,25⟩
 theorem av_solo_195 : AvS (sb82_195 348004) 304 2 257111 49 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo195 54375 [2381, 2383, 2392, 2421, 2489] (by decide) (sb82_195_ok 348004) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo195; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 49 ≤ _; omega)
+  avoiding_of_rect_cover reqSolo195 54375 [2402, 2411, 2440, 2500] (by decide) (sb82_195_ok 348004) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo195; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 49 ≤ _; omega)
 private def reqSolo196 : Request := ⟨sb82_196 406673,266,2,1,257111,23⟩
 theorem av_solo_196 : AvS (sb82_196 406673) 266 2 257111 45 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo196 53239 [2381, 2383, 2392, 2421, 2489] (by decide) (sb82_196_ok 406673) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo196; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 45 ≤ _; omega)
-theorem av_solo_197 : AvS (sb82_197 476677) 233 5 642779 19 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2421, 2489] (sb82_197_ok 476677)
+  avoiding_of_rect_cover reqSolo196 53239 [2402, 2411, 2440, 2500] (by decide) (sb82_196_ok 406673) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo196; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 45 ≤ _; omega)
+theorem av_solo_197 : AvS (sb82_197 476677) 233 5 642779 19 := mkAv _ _ _ _ _ [2402, 2411, 2440, 2500] (sb82_197_ok 476677)
 private def reqSolo198 : Request := ⟨sb82_198 405888,233,2,1,257111,22⟩
 theorem av_solo_198 : AvS (sb82_198 405888) 233 2 257111 43 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo198 52294 [2381, 2383, 2392, 2421, 2489] (by decide) (sb82_198_ok 405888) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo198; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 43 ≤ _; omega)
-theorem av_solo_199 : AvS (sb82_199 300199) 204 4 514223 36 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2421, 2489] (sb82_199_ok 300199)
-theorem av_solo_200 : AvS (sb82_200 194170) 204 4 514223 40 := mkAv _ _ _ _ _ [2381, 2383, 2392, 2421, 2489] (sb82_200_ok 194170)
+  avoiding_of_rect_cover reqSolo198 52294 [2402, 2411, 2440, 2500] (by decide) (sb82_198_ok 405888) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo198; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 43 ≤ _; omega)
+theorem av_solo_199 : AvS (sb82_199 300199) 204 4 514223 36 := mkAv _ _ _ _ _ [2402, 2411, 2440, 2500] (sb82_199_ok 300199)
+theorem av_solo_200 : AvS (sb82_200 194170) 204 4 514223 40 := mkAv _ _ _ _ _ [2402, 2411, 2440, 2500] (sb82_200_ok 194170)
 private def reqSolo201 : Request := ⟨sb82_201 413080,204,3,1,385667,20⟩
 theorem av_solo_201 : AvS (sb82_201 413080) 204 3 385667 39 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo201 54833 [2381, 2383, 2392, 2421, 2489] (by decide) (sb82_201_ok 413080) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo201; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 39 ≤ _; omega)
+  avoiding_of_rect_cover reqSolo201 54833 [2402, 2411, 2440, 2500] (by decide) (sb82_201_ok 413080) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo201; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 39 ≤ _; omega)
 private def reqSolo202 : Request := ⟨sb82_202 425415,204,2,1,257111,21⟩
 theorem av_solo_202 : AvS (sb82_202 425415) 204 2 257111 41 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo202 51486 [2381, 2383, 2392, 2421, 2489] (by decide) (sb82_202_ok 425415) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo202; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 41 ≤ _; omega)
+  avoiding_of_rect_cover reqSolo202 51486 [2402, 2411, 2440, 2500] (by decide) (sb82_202_ok 425415) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo202; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 41 ≤ _; omega)
 private def reqSolo203 : Request := ⟨sb82_203 469646,178,2,1,257111,20⟩
 theorem av_solo_203 : AvS (sb82_203 469646) 178 2 257111 39 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo203 50785 [2381, 2383, 2392, 2421, 2489] (by decide) (sb82_203_ok 469646) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo203; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 39 ≤ _; omega)
+  avoiding_of_rect_cover reqSolo203 50785 [2402, 2411, 2440, 2500] (by decide) (sb82_203_ok 469646) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo203; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 39 ≤ _; omega)
 private def reqSolo204 : Request := ⟨sb82_204 567050,119,3,1,385667,17⟩
 theorem av_solo_204 : AvS (sb82_204 567050) 119 3 385667 33 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo204 52461 [2381, 2383, 2392, 2421, 2489] (by decide) (sb82_204_ok 567050) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo204; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 33 ≤ _; omega)
+  avoiding_of_rect_cover reqSolo204 52461 [2402, 2411, 2440, 2500] (by decide) (sb82_204_ok 567050) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo204; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 33 ≤ _; omega)
 private def reqSolo205 : Request := ⟨sb82_205 606664,119,2,1,257111,18⟩
 theorem av_solo_205 : AvS (sb82_205 606664) 119 2 257111 35 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo205 49259 [2381, 2383, 2392, 2421, 2489] (by decide) (sb82_205_ok 606664) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo205; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 35 ≤ _; omega)
+  avoiding_of_rect_cover reqSolo205 49259 [2402, 2411, 2440, 2500] (by decide) (sb82_205_ok 606664) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo205; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 35 ≤ _; omega)
 private def reqSolo206 : Request := ⟨sb82_206 718316,91,3,1,385667,16⟩
 theorem av_solo_206 : AvS (sb82_206 718316) 91 3 385667 31 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo206 55228 [2381, 2383, 2392, 2421, 2489] (by decide) (sb82_206_ok 718316) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo206; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 31 ≤ _; omega)
+  avoiding_of_rect_cover reqSolo206 55228 [2402, 2411, 2440, 2500] (by decide) (sb82_206_ok 718316) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo206; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 31 ≤ _; omega)
 private def reqSolo207 : Request := ⟨sb82_207 791800,91,2,1,257111,17⟩
 theorem av_solo_207 : AvS (sb82_207 791800) 91 2 257111 33 := fun {_} lo hi {_} Crt word {_} M irr sl us hd hw hs =>
-  avoiding_of_rect_cover reqSolo207 48576 [2381, 2383, 2392, 2421, 2489] (by decide) (sb82_207_ok 791800) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo207; decide +kernel) (rectangleCover (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 33 ≤ _; omega)
+  avoiding_of_rect_cover reqSolo207 48576 [2402, 2411, 2440, 2500] (by decide) (sb82_207_ok 791800) rfl (by decide) (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard reqSolo207; decide +kernel) (Research6969.PhysicalWindowA.Compact.rectangleCover (A := 179594) (by decide +kernel)) lo hi Crt word M irr sl us hd hw (by change 33 ≤ _; omega)
 end
 end Koala6978.Band78A1.RescueSrc

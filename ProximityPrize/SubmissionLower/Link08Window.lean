@@ -34,12 +34,12 @@ theorem tariffs {d a : ℕ} (e : Endpoint d) (low : 2 ≤ a) (high : a ≤ 7) :
   rcases e with rfl | rfl <;> interval_cases a <;> decide
 
 variable {u : P1.Words} {del : Finset I} {M : P1.ModelAt 34007 u del}
-  {Γ Δ : Finset K} {F : P1.FamilyAt 179604 M Γ} {c : Chart F}
+  {Γ Δ : Finset K} {F : P1.FamilyAt 179594 M Γ} {c : Chart F}
   {G H : Jet} {a b d : ℕ}
 
 /-- The two supports may have different degrees and can overlap.
 The price test permits a trade between their seed widths. -/
-def Duo (F : P1.FamilyAt 179604 M Γ) (T : Finset K) (d : ℕ) : Prop :=
+def Duo (F : P1.FamilyAt 179594 M Γ) (T : Finset K) (d : ℕ) : Prop :=
   ∃ (G H : Jet) (a s b t : ℕ), Graph G a s ∧ Graph H b t ∧
     fee d a s + fee d b t ≤ directLimit d ∧ ∀ x ∈ T, On F G x ∨ On F H x
 
@@ -50,29 +50,29 @@ theorem double_cover (endpoint : Endpoint d)
   have second := tariffs endpoint k.low k.high
   exact ⟨G,H,a,_,b,_,g,k,by omega,roots⟩
 
-theorem Ledger.with_direct (h : Ledger c Δ) (lo : 2490 ≤ M.overhead.toNat)
-    (hi : M.overhead.toNat ≤ 2841) (sub : Δ ⊆ Γ)
+theorem Ledger.with_direct (h : Ledger c Δ) (lo : 2501 ≤ M.overhead.toNat)
+    (hi : M.overhead.toNat ≤ 2863) (sub : Δ ⊆ Γ)
     (paid : (Γ \ Δ).card ≤ directLimit d) : Γ.card ≤ ceiling d := by
   have split := card_sdiff_add_card_eq_card sub
   have price := h.count lo hi sub
   unfold ceiling
   omega
 
-theorem Ledger.with_pair (h : Ledger c Δ) (lo : 2490 ≤ M.overhead.toNat)
-    (hi : M.overhead.toNat ≤ 2841) (sub : Δ ⊆ Γ)
+theorem Ledger.with_pair (h : Ledger c Δ) (lo : 2501 ≤ M.overhead.toNat)
+    (hi : M.overhead.toNat ≤ 2863) (sub : Δ ⊆ Γ)
     (deg : FitsDegree M d) (pair : Duo F (Γ \ Δ) d) : Γ.card ≤ ceiling d := by
   obtain ⟨G,H,a,s,b,t,g,k,cheap,roots⟩ := pair
   exact h.with_direct lo hi sub ((pair_price g k deg lo hi sdiff_subset roots).trans cheap)
 
-theorem early_roots (F : P1.FamilyAt 179604 M Γ) (G : Jet) :
+theorem early_roots (F : P1.FamilyAt 179594 M Γ) (G : Jet) :
     ∀ x ∈ Γ \ off F G, On F G x := by
   intro x hx
   obtain ⟨m,out⟩ := mem_sdiff.mp hx
   by_contra nz
   exact out (mem_filter.mpr ⟨m,nz⟩)
 
-theorem from_selection (c : Chart F) (lo : 2490 ≤ M.overhead.toNat)
-    (hi : M.overhead.toNat ≤ 2841) (deg : FitsDegree M d)
+theorem from_selection (c : Chart F) (lo : 2501 ≤ M.overhead.toNat)
+    (hi : M.overhead.toNat ≤ 2863) (deg : FitsDegree M d)
     (endpoint : Endpoint d)
     (s : Join04.Selection F) (h : Ledger c (off F s.early)) : Γ.card ≤ ceiling d := by
   have sub := off_sub F s.early
@@ -86,18 +86,24 @@ theorem from_selection (c : Chart F) (lo : 2490 ≤ M.overhead.toNat)
 
 /-- No assumptions on a graph cover, chart, auxiliary selection or
 payment ledger. Each is produced or discharged on the given family. -/
-theorem family (F : P1.FamilyAt 179604 M Γ) (lo : 2490 ≤ M.overhead.toNat)
-    (hi : M.overhead.toNat ≤ 2841) (deg : FitsDegree M d)
+theorem family (F : P1.FamilyAt 179594 M Γ) (lo : 2501 ≤ M.overhead.toNat)
+    (hi : M.overhead.toNat ≤ 2863) (deg : FitsDegree M d)
     (endpoint : Endpoint d) : Γ.card ≤ ceiling d := by
   obtain ⟨c⟩ := Part29.chart_exists F
   obtain ⟨s⟩ := Join04.select_rows c lo hi
   obtain ⟨A,start⟩ := Crit04.introduction F hi s
   exact from_selection c lo hi deg endpoint s (ledger c hi start)
 
-/-- The selected middle interval uses a single physical ceiling. -/
-theorem continuation : Koala6979.Part01.WindowBound 2490 2841 274368767830948827 := by
+/-- The selected middle interval uses a single physical ceiling. At `A = 179594` the
+interval reaches overhead `2863`, with endpoint degree `d = 131071 + 2863 = 133934`. The old
+direct limit still covers it: the largest fee at seed cap U = 1311 is `57506315123087001 ≤ 57718210880304738`.
+The statement is `Koala6984.Middle.Window34007 2501 2863 274368767830948827`. -/
+theorem continuation :
+    ∀ (u : P1.Words) (D : Finset I) (M : P1.ModelAt 34007 u D) (Γ : Finset K),
+      P1.FamilyAt 179594 M Γ → (2501 : ℤ) ≤ M.overhead → M.overhead ≤ (2863 : ℤ) →
+        Γ.card ≤ 274368767830948827 := by
   intro u del M Γ F lo hi
-  exact family (d := 133912) F (by omega) (by omega)
+  exact family (d := 133934) F (by omega) (by omega)
     ⟨by omega,by decide⟩ (Or.inr rfl)
 
 end

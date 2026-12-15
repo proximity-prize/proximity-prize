@@ -1,5 +1,5 @@
 import ProximityPrize.SubmissionLower.Solve14Bank
-import ProximityPrize.SubmissionLower.LowGlue
+import ProximityPrize.SubmissionLower.Deep2398
 import ProximityPrize.SubmissionLower.Proof05Linear
 
 /-!
@@ -228,7 +228,7 @@ theorem Geometry.reindex {u:Three} {b j b' j' :ℕ}
 theorem Pair.early_geometry (A:Pair Γ E s) (hf:f ∈ H.factors)
     (h:Represents f F) (hb:2 ≤ (shape4 f).b) (hj:3 ≤ (shape4 f).j) :
     Geometry F A.u hb hj:=by
-  obtain ⟨W,hn,hW,_⟩:=Part21.deep_generator w
+  obtain ⟨W,hn,hW,_⟩:=H.deep hf
   have hd:f ∣ H.product:=dvd_prod_of_mem (fun g:Four => g) hf
   have hp:f^323 ∣ Part21.generic W:=
     (pow_dvd_pow_of_dvd hd 323).trans (H.early 333 W hW)
@@ -246,12 +246,12 @@ theorem Pair.early_geometry (A:Pair Γ E s) (hf:f ∈ H.factors)
 
 theorem physical (hf:f ∈ H.factors) (h:Represents f F) :
     (shape4 f).b ≤ 99 ∧ TrueWeightLE F 26600622 ∧ TrueWeightLE F (K1.p-1):=by
-  obtain ⟨W,hn,hW,_⟩:=Part21.deep_generator w
+  obtain ⟨W,hn,hW,_⟩:=H.deep hf
   have hd:f ^ 323 ∣ Part21.generic W:=
     (pow_dvd_pow_of_dvd (dvd_prod_of_mem (fun g:Four => g) hf) 323).trans
       (H.early 333 W hW)
   obtain ⟨_,hb,hl,hp⟩:=h.early_weight (H.top f hf).1 hn hd
-    (Part21.generator_weight (r:=333) hW) (Part21.generator_shape hW).1
+    (Part21.generator_weight (r:=333) hW (by decide)) (Part21.generator_shape hW).1
   rw [h.shape_eq] at hb
   exact ⟨hb,hl,hp⟩
 

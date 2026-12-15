@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionLower.Z6969CoverFast
 import ProximityPrize.SubmissionLower.R6966ProofPadeRank
+import ProximityPrize.SubmissionLower.Band94_PhysicalWindow
 
 
 set_option Elab.async false
@@ -166,6 +167,50 @@ def triCheckO1 (b : Request) (lo hi : ℕ) : Bool :=
 
 def fastCheck (b : Request) (last first : ℕ) (ends : List ℕ) : Bool :=
   Compact.check (triCheckO1 b) last first ends
+
+/-! ### Agreement-generic copies (Band94 fork).
+`TFDA`/`TFO1A`/`triCheckO1A`/`fastCheckA` are copies of `ZCover.TFD`/`TFO1`/`triCheckO1`/`fastCheck`
+with the literal `179604` replaced by a parameter `A`, targeting `PhysicalWindowA.Fast.TFBA A`.
+At `A = 179604` they coincide with the originals; the band at `A = 179594` must use these. -/
+
+/-- `ZCover.TFD` with agreement `A`. -/
+def TFDA (A m B J U rows pole reserve jet slope weight seed lo hi : ℕ) : Bool :=
+  Nat.blt
+    (Nat.add (Nat.add (Nat.mul (triF U) rows) (Nat.mul (Nat.mul hi (Nat.mul 2 (Nat.add U 1))) pole))
+      (lp (ZCover.termD U seed B J lo hi jet slope weight
+          (Nat.sub (Nat.mul m A) (Nat.mul (Nat.mul 2 lo) reserve)) (Nat.sub 131071 hi))
+        (capL (limF J U seed) B J jet slope)))
+    (Nat.mul (triF U)
+      (volA (Nat.sub (Nat.mul m A) (Nat.mul (Nat.mul 2 hi) reserve)) B J (Nat.sub 131071 lo)))
+
+theorem TFDA_eq (A m B J U rows pole reserve jet slope weight seed lo hi : ℕ) (hw : hi < 131071) :
+    TFDA A m B J U rows pole reserve jet slope weight seed lo hi =
+      Research6969.PhysicalWindowA.Fast.TFBA A m B J U rows pole reserve jet slope weight seed lo hi := by
+  unfold TFDA Research6969.PhysicalWindowA.Fast.TFBA
+  have : ZCover.termD U seed B J lo hi jet slope weight
+          (Nat.sub (Nat.mul m A) (Nat.mul (Nat.mul 2 lo) reserve)) (Nat.sub 131071 hi) =
+      termB U seed B J lo hi jet slope weight
+          (Nat.sub (Nat.mul m A) (Nat.mul (Nat.mul 2 lo) reserve)) (Nat.sub 131071 hi) :=
+    funext fun k => ZCover.termD_eq _ _ _ _ _ _ _ _ _ _ _ k (by simp only [Nat.sub_eq]; omega)
+  rw [this]
+
+/-- `TFO1` with agreement `A` (exact `TFDA` fallback). -/
+def TFO1A (A m B J U rows pole reserve jet slope weight seed lo hi : ℕ) : Bool :=
+  let c := Nat.sub (Nat.mul m A) (Nat.mul (Nat.mul 2 lo) reserve)
+  let w := Nat.sub 131071 hi
+  let N := capL (limF J U seed) B J jet slope
+  let lhsBase := Nat.add (Nat.mul (triF U) rows) (Nat.mul (Nat.mul hi (Nat.mul 2 (Nat.add U 1))) pole)
+  let rhs := Nat.mul (triF U) (volA (Nat.sub (Nat.mul m A) (Nat.mul (Nat.mul 2 hi) reserve)) B J (Nat.sub 131071 lo))
+  (Nat.blt hi 131071 && Nat.blt J w &&
+    Nat.blt (Nat.add lhsBase (fastSumUB U seed B J lo hi jet slope weight c w N)) rhs) ||
+  (Nat.blt hi 131071 && TFDA A m B J U rows pole reserve jet slope weight seed lo hi)
+
+def triCheckO1A (A : ℕ) (b : Request) (lo hi : ℕ) : Bool :=
+  TFO1A A b.shape.m b.shape.B b.shape.J b.shape.U b.bank.nodeRows b.bank.poleMoment
+    b.reserve b.jet b.slope b.weight b.seed lo hi
+
+def fastCheckA (A : ℕ) (b : Request) (last first : ℕ) (ends : List ℕ) : Bool :=
+  Compact.check (triCheckO1A A b) last first ends
 
 section Soundness
 
@@ -1068,6 +1113,31 @@ theorem triangleCover {b : Request} {last first : ℕ} {ends : List ℕ}
   apply Compact.triangleCover
   exact check_mono (triCheckO1 b) (Compact.triCheck b) last
     (fun lo hi hstep => TFO1_imp_TFB _ _ _ _ _ _ _ _ _ _ _ _ _ hstep) ends first h
+
+theorem TFO1A_imp_TFBA (A m B J U rows pole reserve jet slope weight seed lo hi : ℕ)
+    (h : TFO1A A m B J U rows pole reserve jet slope weight seed lo hi = true) :
+    Research6969.PhysicalWindowA.Fast.TFBA A m B J U rows pole reserve jet slope weight seed lo hi = true := by
+  unfold TFO1A at h
+  simp only [Bool.or_eq_true, Bool.and_eq_true] at h
+  rcases h with ⟨⟨hhi, hJw⟩, hlt⟩ | ⟨hhi, htfd⟩
+  · have hJw' : J < Nat.sub 131071 hi := Nat.blt_eq.mp hJw
+    have hcap := capL_bounds J U seed B jet slope
+    have hsum := fastSumUB_ge U seed B J lo hi jet slope weight
+      (Nat.sub (Nat.mul m A) (Nat.mul (Nat.mul 2 lo) reserve)) (Nat.sub 131071 hi)
+      (capL (limF J U seed) B J jet slope) hJw' hcap.1 hcap.2.1 hcap.2.2
+    have hlt' := Nat.blt_eq.mp hlt
+    unfold Research6969.PhysicalWindowA.Fast.TFBA
+    exact Nat.blt_eq.mpr (lt_of_le_of_lt (Nat.add_le_add_left hsum _) hlt')
+  · rw [TFDA_eq _ _ _ _ _ _ _ _ _ _ _ _ _ _ (Nat.blt_eq.mp hhi)] at htfd
+    exact htfd
+
+/-- Agreement-generic O(1) replacement for `PhysicalWindowA.Compact.triangleCover`. -/
+theorem triangleCoverA {A : ℕ} {b : Request} {last first : ℕ} {ends : List ℕ}
+    (h : fastCheckA A b last first ends = true) :
+    Cover (Research6969.PhysicalWindowA.Triangular A b) last first ends := by
+  apply Research6969.PhysicalWindowA.Compact.triangleCover
+  exact check_mono (triCheckO1A A b) (Research6969.PhysicalWindowA.Compact.triCheck A b) last
+    (fun lo hi hstep => TFO1A_imp_TFBA _ _ _ _ _ _ _ _ _ _ _ _ _ _ hstep) ends first h
 
 end Soundness
 
