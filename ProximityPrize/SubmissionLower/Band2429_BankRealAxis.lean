@@ -71,23 +71,6 @@ noncomputable section
 open K1_14 (Shape Jet L)
 open K1_14_1 (CRTLift PoleData evaluated)
 
-theorem adaptive_row {h : ℕ} {D : PoleData h} (Crt : CRTLift D)
-    (word : K1.I → L) (s : Shape) (W : ℕ) (G : Jet)
-    {seed long short nodes moment volume : ℕ}
-    (lower : seed ≤ K1_14_2_2_2_1.seedDegree G) (fits : long + short ≤ s.U)
-    (debit : (ℕ → ℕ) → ℕ)
-    (margin : (long + 1) * (short + 1) * nodes + h * (long + short + 2) * moment +
-      debit (rectSlots (side long short) (side 0 ((seed + 1) / 2))) <
-      (long + 1) * (short + 1) * volume)
-    (produce : ∀ (u w : Fin 2 → ℕ), u 0 + u 1 ≤ s.U →
-      (∀ i, w i ≤ (K1_14_2_2_2_1.seedVariables G).degreeOf i) →
-      rectArea u * nodes + h * (u 0 + u 1 + 2) * moment + debit (rectSlots u w) < rectArea u * volume →
-      ∃ Q ∈ evaluated Crt word s W, ¬ G ∣ Q) :
-    ∃ Q ∈ evaluated Crt word s W, ¬ G ∣ Q := by
-  obtain ⟨u, w, usum, area, axes, slots⟩ := choose_native_rectangle G lower long short
-  apply produce u w (usum.trans_le fits) axes
-  simpa only [usum, area, slots] using margin
-
 end
 end Koala6978.Band2429.BankNumbers
 
@@ -147,91 +130,7 @@ open Research6966.HelperWindowIntervals (box axis)
 open Research6966.HelperAvoidance (debitAt rectSlots)
 open scoped Polynomial
 
-private theorem box_eq_side (U short : ℕ) : box U short = side (U - short) short := by
-  funext i
-  fin_cases i <;> rfl
-
-private theorem axis_eq_side (seed : ℕ) : axis seed = side 0 seed := by
-  funext i
-  fin_cases i <;> rfl
-
-private theorem rectSlots_mono_seed (long short s1 s2 : ℕ) (h : s1 ≤ s2) (k : ℕ) :
-    rectSlots (side long short) (side 0 s2) k ≤ rectSlots (side long short) (side 0 s1) k := by
-  have one : (1 : Fin 2) ≠ 0 := by decide
-  unfold rectSlots
-  split
-  · rename_i h2
-    have h1 : ∀ i, k * side 0 s1 i ≤ side long short i := by
-      intro i
-      exact (Nat.mul_le_mul_left k (by fin_cases i <;> simp [side, h])).trans (h2 i)
-    rw [ite_eq_left h1]
-    simp only [KoalaRect.area, side, one, ite_true, ite_false, Nat.mul_zero, Nat.sub_zero]
-    exact Nat.mul_le_mul_left _ (Nat.add_le_add_right (Nat.sub_le_sub_left (Nat.mul_le_mul_left k h) _) _)
-  · exact Nat.zero_le _
-
 noncomputable section
-
-/-- Window-covered rectangular avoidance directly from `PhysicalWindow.Cover (Rectangle req short)`:
-given a `PhysicalWindow.Compact.rectangleCover` proof, yields an avoiding row in
-`evaluated Crt word req.shape (req.top h - 1)` for any prime `G` with `2 * req.seed - 1 ≤ seedDegree G`. -/
-theorem avoiding_of_cover {req : Request} {short first last h : ℕ} {ends : List ℕ}
-    (cover : Cover (Rectangle req short) last first ends)
-    (lo : first ≤ h) (hi : h ≤ last)
-    (hp : 0 < h) (hl : h ≤ 131070)
-    (narrow : req.shape.J < 131071 - last)
-    (width : req.shape.B * (131071 - first) ≤ req.top last)
-    (nz : 0 < req.top last)
-    (shortLe : short ≤ req.shape.U)
-    (slopePos : 0 < req.slope)
-    (rank : P3_7_1.BankOK req.bank)
-    (char : req.shape.U < K1.p)
-    {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    {G : Jet} (model : Research6966.HelperPhysicalModel.Model Crt G)
-    (prime : Irreducible G) (slope : 0 < G.natDegree) (seeded : K1_14_2.UsesSeed G)
-    (aCap : req.jet ≤ jetDegree G) (bCap : req.slope ≤ G.natDegree)
-    (physical : req.weight ≤ Research6966.RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) model.raw)
-    (lower : 2 * req.seed - 1 ≤ seedDegree G) :
-    ∃ Q ∈ evaluated Crt word req.shape (req.top h - 1), ¬ G ∣ Q := by
-  obtain ⟨l, r, lh, hr, rlast, ok⟩ := covered cover lo hi
-  have narrow_r : req.shape.J < 131071 - r := narrow.trans_le (Nat.sub_le_sub_left rlast _)
-  have hpos := rectangle_positive req short hp lh hr narrow_r slopePos ok
-  have top_mono : req.top last ≤ req.top h := by
-    unfold Request.top Research6966.HelperWindowIntervals.cutoff
-    exact Nat.sub_le_sub_left (Nat.mul_le_mul_right _ (Nat.mul_le_mul_left 2 hi)) _
-  have wide_h : req.shape.B * (131071 - h) ≤ req.top h :=
-    (Nat.mul_le_mul_left _ (Nat.sub_le_sub_left lo _)).trans (width.trans top_mono)
-  have nz_h : 0 < req.top h := nz.trans_le top_mono
-  have fits : req.shape.U - short + short ≤ req.shape.U := by omega
-  have half : req.seed ≤ ((2 * req.seed - 1) + 1) / 2 := by omega
-  have sum_mono :
-      (∑ W ∈ range (req.top h), debitAt req.shape h (req.top h) W req.jet req.slope req.weight
-        (rectSlots (side (req.shape.U - short) short) (side 0 (((2 * req.seed - 1) + 1) / 2)))) ≤
-      (∑ W ∈ range (req.top h), debitAt req.shape h (req.top h) W req.jet req.slope req.weight
-        (rectSlots (box req.shape.U short) (axis req.seed))) := by
-    apply sum_le_sum
-    intro W _
-    rw [box_eq_side, axis_eq_side]
-    unfold debitAt
-    exact Nat.mul_le_mul_left _ (rectSlots_mono_seed (req.shape.U - short) short req.seed _ half _)
-  have one : (1 : Fin 2) ≠ 0 := by decide
-  have area_eq : KoalaRect.area (box req.shape.U short) = (req.shape.U - short + 1) * (short + 1) := by
-    simp [KoalaRect.area, box_eq_side, side, one]
-  have deb_eq : KoalaRect.rectDebit h req.bank.nodeRows req.bank.poleMoment (box req.shape.U short) =
-      (req.shape.U - short + 1) * (short + 1) * req.bank.nodeRows +
-      h * (req.shape.U - short + short + 2) * req.bank.poleMoment := by
-    simp [KoalaRect.rectDebit, KoalaRect.area, box_eq_side, side, one]
-  have margin :
-      (req.shape.U - short + 1) * (short + 1) * req.bank.nodeRows +
-      h * (req.shape.U - short + short + 2) * req.bank.poleMoment +
-      (∑ W ∈ range (req.top h), debitAt req.shape h (req.top h) W req.jet req.slope req.weight
-        (rectSlots (side (req.shape.U - short) short) (side 0 (((2 * req.seed - 1) + 1) / 2)))) <
-      (req.shape.U - short + 1) * (short + 1) *
-        shapeSum req.shape (fun q j => req.top h + j - q * (131071 - h)) := by
-    rw [← deb_eq, ← area_eq]
-    exact (Nat.add_le_add_left sum_mono _).trans_lt hpos
-  exact Koala6978.Band2429.BankRealAxis.avoiding hp hl Crt word req.shape (req.shape.U - short) short
-    model prime slope seeded char aCap bCap physical lower fits rank.moment.2 nz_h wide_h
-    rank.nodes.le rank.moment.1 margin
 
 end
 end Koala6978.Band2429.RectSource
@@ -252,7 +151,7 @@ open Koala6978.Band2429.BankNumbers (side choose_native_rectangle)
 open Module (finrank)
 open scoped Classical
 
-abbrev A : ℕ := 179643
+abbrev A : ℕ := 179613
 
 /-- Rectangular `PowerExclusion` case with explicit `(long, short)` rectangle dimensions
 (`long + short ≤ bank.shape.U`). -/
@@ -477,11 +376,11 @@ theorem excluded (b : Case) {lo hi h : ℕ} (hp : 0 < h) (left : lo ≤ h) (righ
     (positive_height b left right hiD.le narrow full cert)
 
 /-- Drop-in rectangular replacement for `Band2327.PowerSheets.prohibit_on` on any window
-`[firstHeight, lastHeight] ⊆ [2449, 2753]` using `SpreadCatalogue.shape` (`(3000, 4184, 900, 530820)`). -/
+`[firstHeight, lastHeight] ⊆ [2507, 2821]` using `SpreadCatalogue.shape` (`(3000, 4184, 900, 530820)`). -/
 theorem prohibit_on {firstHeight lastHeight e a off lower wt long short : ℕ} {ends : List ℕ}
     (checked : Research6969.PhysicalWindow.Cover (Positive (entry e a off lower wt long short))
       lastHeight firstHeight ends)
-    (start : 2449 ≤ firstHeight) (finish : lastHeight ≤ 2753)
+    (start : 2507 ≤ firstHeight) (finish : lastHeight ≤ 2821)
     (within : long + short ≤ 530820)
     (ep : 0 < e) (many : 2 * a - 1 < e - off) {h} {D : PoleData h} (Crt : CRTLift D) (word : I → L)
     (lo : firstHeight ≤ h) (hi : h ≤ lastHeight) (S : Finset Surface) (has : S.Nonempty)
@@ -522,14 +421,14 @@ theorem prohibit_on {firstHeight lastHeight e a off lower wt long short : ℕ} {
       by change 4184 < K1.p; decide⟩
   obtain ⟨l, r, first, lh, hr, rhi, pos⟩ := Research6969.PhysicalWindow.covered_from checked lo hi
   have wide : b.shape.B * (131071 - l) ≤ b.N := by
-    change 4184 * (131071 - l) ≤ 3000 * 179643
+    change 4184 * (131071 - l) ≤ 3000 * 179613
     exact (Nat.mul_le_mul_left 4184 (Nat.sub_le_sub_left (start.trans first) _)).trans (by decide)
   have narrow : b.shape.J < 131071 - r := by change 900 < 131071 - r; omega
   have fits : TerminalBanks.inside b.shape Research6969.SpreadCatalogue.shape := by
     change 0 < 3000 ∧ 4184 ≤ 4184 ∧ 900 ≤ 900 ∧ 530820 ≤ 530820
     decide
   refine excluded b (by omega) lh hr (by omega) narrow wide
-    (by change 3000 * 179643 < K1.p; decide) (by change 0 < 3000 * 179643; decide)
+    (by change 3000 * 179613 < K1.p; decide) (by change 0 < 3000 * 179613; decide)
     rank within ep pos Crt word fits geo pass whole degree gp grade native
     physical weight seed pts velocity n many ?_
   intro y hy

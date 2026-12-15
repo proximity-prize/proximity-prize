@@ -2453,46 +2453,10 @@ open scoped Polynomial nonZeroDivisors
 attribute [local instance] MvPolynomial.algebraMvPolynomial
 abbrev rowMap : Row 3 →+* FreshJetRing :=
   MvPolynomial.map (algebraMap (Polynomial Geom) FreshField)
-abbrev rowDenominators : Submonoid (Row 3) :=
-  ((Polynomial Geom)⁰).map MvPolynomial.C
 def originalIdeal (f : Row 3) : Ideal (Row 3) := Ideal.span {f}
-theorem chartIdeal_map (f : Row 3) :
-    (originalIdeal f).map rowMap = chartIdeal f := by
-  simp [originalIdeal, chartIdeal, Ideal.map_span, freshRow, rowMap]
-theorem rowMap_injective : Function.Injective rowMap :=
-  MvPolynomial.map_injective (algebraMap (Polynomial Geom) FreshField)
-    (IsFractionRing.injective (Polynomial Geom) FreshField)
-private theorem original_disjoint (f : Row 3) (hf : 0 < f.degreeOf 2) :
-    Disjoint (rowDenominators : Set (Row 3)) (originalIdeal f : Set (Row 3)) := by
-  refine Set.disjoint_left.mpr ?_
-  rintro _ ⟨a, ha, rfl⟩ hmem
-  obtain ⟨g, hg⟩ := Ideal.mem_span_singleton.mp hmem
-  have ha' : a ≠ 0 := mem_nonZeroDivisors_iff_ne_zero.mp ha
-  have hC : (MvPolynomial.C a : Row 3) ≠ 0 :=
-    fun h => ha' (MvPolynomial.C_injective (Fin 3) (Polynomial Geom)
-      (h.trans (map_zero MvPolynomial.C).symm))
-  have hn : f ≠ 0 := by
-    intro he
-    simp [he] at hf
-  have hgn : g ≠ 0 := by
-    intro he
-    exact hC (by simpa [he] using hg)
-  have hd := congrArg (MvPolynomial.degreeOf (2 : Fin 3)) hg
-  rw [MvPolynomial.degreeOf_C, MvPolynomial.degreeOf_mul_eq hn hgn] at hd
-  omega
 theorem original_prime (f : Row 3) (hf : Irreducible f) :
     (originalIdeal f).IsPrime :=
   Ideal.isPrime_span_singleton_of_prime hf.prime
-theorem chart_prime (f : Row 3) (hf : Irreducible f) (hd : 0 < f.degreeOf 2) :
-    (chartIdeal f).IsPrime := by
-  rw [← chartIdeal_map]
-  exact IsLocalization.isPrime_of_isPrime_disjoint rowDenominators FreshJetRing
-    _ (original_prime f hf) (original_disjoint f hd)
-theorem chart_contract (f : Row 3) (hf : Irreducible f) (hd : 0 < f.degreeOf 2) :
-    (chartIdeal f).comap rowMap = originalIdeal f := by
-  rw [← chartIdeal_map]
-  exact IsLocalization.under_map_of_isPrime_disjoint rowDenominators FreshJetRing
-    (original_prime f hf) (original_disjoint f hd)
 theorem rowAt_chart (f : Row 3) [(chartIdeal f).IsPrime] :
     rowAt (chartConstants f) (chartCenter f) (chartJets f) = (onChart f).comp rowMap := by
   apply MvPolynomial.ringHom_ext
@@ -2535,49 +2499,6 @@ open scoped Polynomial nonZeroDivisors
 attribute [local instance] MvPolynomial.algebraMvPolynomial
 section PolynomialCoefficients
 variable {k F σ : Type*} [CommRing k] [CommRing F]
-private def toPolynomial : MvPolynomial σ (Polynomial k) →+* (Polynomial (MvPolynomial σ k)) :=
-  MvPolynomial.eval₂Hom (Polynomial.mapRingHom MvPolynomial.C) (Polynomial.C ∘ MvPolynomial.X)
-private def fromPolynomial : (Polynomial (MvPolynomial σ k)) →+* MvPolynomial σ (Polynomial k) :=
-  Polynomial.eval₂RingHom (MvPolynomial.map Polynomial.C) (MvPolynomial.C Polynomial.X)
-private theorem fromPolynomial_toPolynomial (p : MvPolynomial σ (Polynomial k)) :
-    fromPolynomial (toPolynomial p) = p := by
-  have h : (fromPolynomial (k := k) (σ := σ)).comp toPolynomial = RingHom.id _ := by
-    apply MvPolynomial.ringHom_ext
-    · have hc : (fromPolynomial (k := k) (σ := σ)).comp
-          (Polynomial.mapRingHom MvPolynomial.C) = MvPolynomial.C := by
-        apply Polynomial.ringHom_ext <;> simp [fromPolynomial]
-      intro c
-      simpa [toPolynomial] using RingHom.congr_fun hc c
-    · intro i
-      simp [toPolynomial, fromPolynomial]
-  exact RingHom.congr_fun h p
-private theorem ker_polynomialEval (kF : k →+* F) (point : σ → F) :
-    RingHom.ker (MvPolynomial.eval₂Hom (Polynomial.mapRingHom kF) (Polynomial.C ∘ point)) =
-      (RingHom.ker (MvPolynomial.eval₂Hom kF point)).map (MvPolynomial.map Polynomial.C) := by
-  let e := MvPolynomial.eval₂Hom kF point
-  let e' := MvPolynomial.eval₂Hom (Polynomial.mapRingHom kF) (Polynomial.C ∘ point)
-  have h : (Polynomial.mapRingHom e).comp toPolynomial = e' := by
-    apply MvPolynomial.ringHom_ext
-    · intro c
-      simp [toPolynomial, e', e]
-    · intro i
-      simp [toPolynomial, e', e]
-  have hc : e'.comp (MvPolynomial.map Polynomial.C) = Polynomial.C.comp e := by
-    apply MvPolynomial.ringHom_ext <;> simp [e', e]
-  change RingHom.ker e' = (RingHom.ker e).map _
-  apply le_antisymm
-  · intro p hp
-    have hp' : toPolynomial p ∈ (RingHom.ker e).map Polynomial.C := by
-      rw [← Polynomial.ker_mapRingHom]
-      exact (RingHom.congr_fun h p).trans hp
-    have hm := Ideal.mem_map_of_mem fromPolynomial hp'
-    have hfrom : (fromPolynomial (k := k) (σ := σ)).comp Polynomial.C =
-        MvPolynomial.map Polynomial.C := Polynomial.eval₂RingHom_comp_C _ _
-    rwa [Ideal.map_map, hfrom, fromPolynomial_toPolynomial] at hm
-  · rw [Ideal.map_le_iff_le_comap, RingHom.comap_ker, hc]
-    intro p hp
-    change Polynomial.C (e p) = 0
-    rw [show e p = 0 from hp, map_zero]
 end PolynomialCoefficients
 section FreshField
 variable {F : Type*} [Field F]
@@ -2598,41 +2519,6 @@ def newGround (k : Geom →+* F) : FreshField →+* NewField F :=
 @[simp] theorem newGround_center (k : Geom →+* F) :
     newGround k freshCenter = (newCenter : NewField F) := by
   simp [freshCenter, newCenter]
-def coeffEval (k : Geom →+* F) (point : CoeffIndex → F) : CoeffRing →+* F :=
-  MvPolynomial.eval₂Hom k point
-def freshCoeffEval (k : Geom →+* F) (point : CoeffIndex → F) :
-    FreshCoeffRing →+* NewField F :=
-  MvPolynomial.eval₂Hom (newGround k) (newConstants ∘ point)
-theorem freshIdeal_eq_ker (k : Geom →+* F) (point : CoeffIndex → F) :
-    freshIdeal (RingHom.ker (coeffEval k point)) = RingHom.ker (freshCoeffEval k point) := by
-  let M := ((Polynomial Geom)⁰).map (MvPolynomial.C (σ := CoeffIndex))
-  let e := MvPolynomial.eval₂Hom (Polynomial.mapRingHom k) (Polynomial.C ∘ point)
-  let j : MvPolynomial CoeffIndex (Polynomial Geom) →+* FreshCoeffRing :=
-    MvPolynomial.map (algebraMap (Polynomial Geom) FreshField)
-  let inj := algebraMap (Polynomial F) (NewField F)
-  let g := freshCoeffEval k point
-  have h : g.comp j = inj.comp e := by
-    apply MvPolynomial.ringHom_ext
-    · intro b
-      simp [j, g, freshCoeffEval, e, inj]
-    · intro i
-      simp [j, g, freshCoeffEval, e, inj, newConstants]
-  have hc : (RingHom.ker g).comap j = RingHom.ker e := by
-    rw [RingHom.comap_ker, h]
-    ext b
-    simp only [RingHom.mem_ker, RingHom.coe_comp, Function.comp_apply]
-    rw [← map_zero inj]
-    exact (IsFractionRing.injective (Polynomial F) (NewField F)).eq_iff
-  have he : RingHom.ker e =
-      (RingHom.ker (coeffEval k point)).map (MvPolynomial.map Polynomial.C) :=
-    ker_polynomialEval k point
-  have hm := IsLocalization.map_under M FreshCoeffRing (RingHom.ker g)
-  change ((RingHom.ker g).comap j).map j = _ at hm
-  have hj : j.comp (MvPolynomial.map (σ := CoeffIndex) Polynomial.C) =
-      MvPolynomial.map freshConstants := by
-    apply MvPolynomial.ringHom_ext <;> simp [j, freshConstants]
-  rw [hc, he, Ideal.map_map, hj] at hm
-  exact hm
 end FreshField
 end
 end K1_13_5_5_1
@@ -2647,105 +2533,7 @@ open scoped Polynomial BigOperators
 attribute [local instance] MvPolynomial.algebraMvPolynomial
 section Evaluation
 variable {F : Type*} [Field F]
-theorem jetForm_eval (k : Geom →+* F) (U : (Polynomial F)) (hU : U.natDegree < taylorLength) (i : Fin 3) :
-    freshCoeffEval k (fun a => U.coeff a.val) (jetForm freshCenter i.val) =
-      jetAt newCenter (U.map newConstants) i := by
-  have hpoly := Polynomial.as_sum_range_C_mul_X_pow' U hU
-  have he := congrArg
-    (fun P : (Polynomial F) => (Polynomial.hasseDeriv i.val (P.map newConstants)).eval newCenter) hpoly
-  rw [← Fin.sum_univ_eq_sum_range (fun j => Polynomial.C (U.coeff j) * Polynomial.X ^ j)] at he
-  simp only [Polynomial.map_sum, Polynomial.C_mul_X_pow_eq_monomial, Polynomial.map_monomial,
-    map_sum, Polynomial.hasseDeriv_monomial, Polynomial.eval_finsetSum,
-    Polynomial.eval_monomial] at he
-  simp only [freshCoeffEval, jetForm, map_sum, map_mul, MvPolynomial.eval₂Hom_C,
-    MvPolynomial.eval₂Hom_X', Function.comp_apply, map_pow, map_natCast, newGround_center]
-  rw [jetAt, he]
-  apply Finset.sum_congr rfl
-  intro a _
-  ring
-def freshJetEval (k : Geom →+* F) (U : (Polynomial F)) : FreshJetRing →+* NewField F :=
-  (freshCoeffEval k fun a => U.coeff a.val).comp freshProjection.toRingHom
-theorem freshJetEval_eq (k : Geom →+* F) (U : (Polynomial F)) (hU : U.natDegree < taylorLength) :
-    freshJetEval k U = MvPolynomial.eval₂Hom (newGround k) (jetAt newCenter (U.map newConstants)) := by
-  apply MvPolynomial.ringHom_ext
-  · intro b
-    simp [freshJetEval, freshProjection, freshCoeffEval]
-  · intro i
-    change freshCoeffEval k (fun a => U.coeff a.val)
-      (MvPolynomial.aeval (fun j : Fin 3 => jetForm freshCenter j.val) (MvPolynomial.X i)) =
-      MvPolynomial.eval₂Hom (newGround k) (jetAt newCenter (U.map newConstants)) (MvPolynomial.X i)
-    rw [MvPolynomial.aeval_X, MvPolynomial.eval₂Hom_X']
-    exact jetForm_eval k U hU i
-theorem newTrajectory_eval (k : Geom →+* F) (U : (Polynomial F)) (b : Row 3) :
-    rowAt (newConstants.comp k) newCenter (jetAt newCenter (U.map newConstants)) b =
-      algebraMap (Polynomial F) (NewField F) (trajectory k U b) := by
-  rw [← eval_trajectory, ← map_trajectory]
-  have h : (Polynomial.evalRingHom (newCenter : NewField F)).comp
-      (Polynomial.mapRingHom newConstants) = algebraMap (Polynomial F) (NewField F) := by
-    apply Polynomial.ringHom_ext
-    · intro a
-      simp [newConstants]
-    · simp [newCenter]
-  exact RingHom.congr_fun h _
-theorem rowAt_new (k : Geom →+* F) (y : Fin 3 → NewField F) :
-    rowAt (newConstants.comp k) newCenter y = (MvPolynomial.eval₂Hom (newGround k) y).comp rowMap := by
-  apply MvPolynomial.ringHom_ext
-  · intro b
-    have h : (Polynomial.evalRingHom (newCenter : NewField F)).comp
-        (Polynomial.mapRingHom (newConstants.comp k)) =
-          (newGround k).comp (algebraMap (Polynomial Geom) FreshField) := by
-      apply Polynomial.ringHom_ext
-      · intro a
-        simp [newConstants]
-      · simp [newCenter]
-    simpa [rowAt, rowMap] using RingHom.congr_fun h b
-  · intro i
-    simp [rowAt, rowMap]
-theorem freshJetEval_row (k : Geom →+* F) (U : (Polynomial F)) (hU : U.natDegree < taylorLength)
-    (b : Row 3) :
-    freshJetEval k U (freshRow b) = algebraMap (Polynomial F) (NewField F) (trajectory k U b) := by
-  rw [freshJetEval_eq k U hU, ← newTrajectory_eval, rowAt_new]
-  rfl
-theorem fresh_recovered_mem (k : Geom →+* F) (U : (Polynomial F)) (a : CoeffIndex) (m : ℕ)
-    (d v : FreshJetRing)
-    (h : freshJetEval k U d ^ m * newConstants (U.coeff a.val) = freshJetEval k U v) :
-    freshProjection d ^ m * MvPolynomial.X a - freshProjection v ∈
-      freshIdeal (RingHom.ker (coeffEval k (fun j => U.coeff j.val))) := by
-  rw [freshIdeal_eq_ker, RingHom.mem_ker]
-  let e := freshCoeffEval k (fun j => U.coeff j.val)
-  change e (freshProjection d ^ m * MvPolynomial.X a - freshProjection v) = 0
-  rw [map_sub e, map_mul e, map_pow e, sub_eq_zero]
-  have he : e (MvPolynomial.X a) = newConstants (U.coeff a.val) :=
-    MvPolynomial.eval₂Hom_X' _ _ _
-  rw [he]
-  exact h
 end Evaluation
-theorem freshJetEval_ker (f : Row 3) (hf : Irreducible f) (hd : 0 < f.degreeOf 2)
-    [(chartIdeal f).IsPrime] (U : (Polynomial (ChartField f))) (hU : U.natDegree < taylorLength)
-    (hsol : trajectory (chartConstants f) U f = 0)
-    (hinit : jetAt (chartCenter f) U = chartJets f) :
-    RingHom.ker (freshJetEval (chartConstants f) U) = chartIdeal f := by
-  let eval := freshJetEval (chartConstants f) U
-  have hc : (RingHom.ker eval).comap rowMap = originalIdeal f := by
-    apply le_antisymm
-    · intro b hb
-      change eval (freshRow b) = 0 at hb
-      rw [freshJetEval_row _ _ hU] at hb
-      have hz : trajectory (chartConstants f) U b = 0 :=
-        (IsFractionRing.injective (Polynomial (ChartField f)) (NewField (ChartField f))) (hb.trans (map_zero _).symm)
-      rw [← chart_contract f hf hd]
-      change freshRow b ∈ chartIdeal f
-      apply (onChart_eq_zero f _).mp
-      have h := eval_trajectory (chartConstants f) U (chartCenter f) b
-      rw [hinit, rowAt_chart, hz, Polynomial.eval_zero] at h
-      exact h.symm
-    · apply (Ideal.span_singleton_le_iff_mem _).mpr
-      change eval (freshRow f) = 0
-      rw [freshJetEval_row _ _ hU, hsol, map_zero]
-  have hm := IsLocalization.map_under rowDenominators FreshJetRing (RingHom.ker eval)
-  change ((RingHom.ker eval).comap rowMap).map rowMap = _ at hm
-  rw [hc, chartIdeal_map] at hm
-  exact hm.symm
 end
 end K1_13_5_5_1
 end
@@ -2755,76 +2543,6 @@ namespace K1_13_5_5_1
 noncomputable section
 open K1_13 K1_13_5_5 K1_13_5
 open scoped Polynomial
-theorem eval_kernel_le_of_cleared {A R σ : Type*} {F L : Type u}
-    [CommRing A] [CommRing R] [Field F] [Field L]
-    (b : A →+* R) (e : R →+* F) (g : R →+* L)
-    (hker : RingHom.ker e ≤ RingHom.ker g) (d : R) (m : ℕ) (v : σ → R)
-    (he : e d ≠ 0) (hg : g d ≠ 0) (point : σ → F) (mark : σ → L)
-    (hpoint : ∀ i, e d ^ m * point i = e (v i))
-    (hmark : ∀ i, g d ^ m * mark i = g (v i)) :
-    RingHom.ker (MvPolynomial.eval₂Hom (e.comp b) point) ≤
-      RingHom.ker (MvPolynomial.eval₂Hom (g.comp b) mark) := by
-  let S := Localization.Away d
-  let den : Submonoid.powers d := ⟨d ^ m, ⟨m, rfl⟩⟩
-  let l := MvPolynomial.eval₂Hom ((algebraMap R S).comp b)
-    (fun i => IsLocalization.mk' S (v i) den)
-  have ht {D : Type u} [Field D] (t : R →+* D) (h : t d ≠ 0) (p : σ → D)
-      (hp : ∀ i, t d ^ m * p i = t (v i)) :
-      (IsLocalization.Away.lift (S := S) d (g := t) h.isUnit).comp l =
-        MvPolynomial.eval₂Hom (t.comp b) p := by
-    apply MvPolynomial.ringHom_ext
-    · intro a
-      simp [l]
-    · intro i
-      simp only [l, RingHom.coe_comp, Function.comp_apply, MvPolynomial.eval₂Hom_X']
-      apply mul_left_cancel₀ (pow_ne_zero m h)
-      have hh := congrArg (IsLocalization.Away.lift (S := S) d (g := t) h.isUnit)
-        (IsLocalization.mk'_spec' S (v i) den)
-      rw [hp i]
-      simpa only [map_mul, IsLocalization.Away.lift_eq, den, map_pow] using hh
-  let el := IsLocalization.Away.lift (S := S) d (g := e) he.isUnit
-  let gl := IsLocalization.Away.lift (S := S) d (g := g) hg.isUnit
-  have hk : RingHom.ker el ≤ RingHom.ker gl := by
-    apply (IsLocalization.under_le_under_iff (Submonoid.powers d) S).mp
-    change (RingHom.ker el).comap (algebraMap R S) ≤
-      (RingHom.ker gl).comap (algebraMap R S)
-    simpa only [RingHom.comap_ker, el, gl, IsLocalization.Away.lift_comp] using hker
-  have he' : el.comp l = MvPolynomial.eval₂Hom (e.comp b) point := ht e he point hpoint
-  have hg' : gl.comp l = MvPolynomial.eval₂Hom (g.comp b) mark := ht g hg mark hmark
-  rw [← he', ← hg', ← RingHom.comap_ker, ← RingHom.comap_ker]
-  exact Ideal.comap_mono hk
-theorem trajectory_actual (S : (Polynomial Geom)) (b : Row 3) :
-    trajectory (RingHom.id Geom) S b = atJet b S := by
-  simp [trajectory, atJet, MvPolynomial.eval₂_id]
-  rfl
-theorem actual_eval (S : (Polynomial Geom)) (b : Row 3) :
-    rowAt freshConstants freshCenter (jetAt freshCenter (S.map freshConstants)) b =
-      algebraMap (Polynomial Geom) FreshField (atJet b S) := by
-  rw [← eval_trajectory]
-  have hm := map_trajectory (RingHom.id Geom) freshConstants S b
-  rw [trajectory_actual, RingHom.comp_id] at hm
-  rw [← hm]
-  have h : (Polynomial.evalRingHom freshCenter).comp (Polynomial.mapRingHom freshConstants) =
-      algebraMap (Polynomial Geom) FreshField := by
-    apply Polynomial.ringHom_ext
-    · intro a
-      simp [freshConstants]
-    · simp [freshCenter]
-  exact RingHom.congr_fun h _
-theorem actual_eval_fresh (S : (Polynomial Geom)) :
-    (rowAt freshConstants freshCenter (jetAt freshCenter (S.map freshConstants))) =
-      (MvPolynomial.eval (jetAt freshCenter (S.map freshConstants))).comp rowMap := by
-  apply MvPolynomial.ringHom_ext
-  · intro a
-    have h : (Polynomial.evalRingHom freshCenter).comp (Polynomial.mapRingHom freshConstants) =
-        algebraMap (Polynomial Geom) FreshField := by
-      apply Polynomial.ringHom_ext
-      · intro c
-        simp [freshConstants]
-      · simp [freshCenter]
-    simpa [rowAt, rowMap] using RingHom.congr_fun h a
-  · intro i
-    simp [rowAt, rowMap]
 end
 end K1_13_5_5_1
 end

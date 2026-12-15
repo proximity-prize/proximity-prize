@@ -188,10 +188,6 @@ theorem pole_budget {K E : Type*} [Field K] [DecidableEq (RatFunc K)] [Field E]
   exact (mul_eq_zero.mp zero).resolve_left ((map_ne_zero_iff _
     ((IsScalarTower.algebraMap_eq (Polynomial K) (RatFunc K) E) ▸
       ι.injective.comp (IsFractionRing.injective (Polynomial K) (RatFunc K)))).mpr (pow_ne_zero _ nz))
-private def rawDegree (e : ℕ) :=
-  let m:=e+1
-  let H:=164650*(10*(2*e)*(2*e+1)-9*m*(m-1))/(18*m)
-  (2*e-2)*H-e*(e-1)*164650
 end Lower6960.DifferentialPoles
 
 end
@@ -1089,32 +1085,12 @@ abbrev symbolCount : ℕ := 406807694511
 /-- Bound a layer by the tapered ambient count and the residual rectangular count. -/
 def remaining (b j : ℕ) : ℕ := min symbolCount (K1_13.remaining b j)
 
-def LayerBudget {n : ℕ} (a : Fin n → Shape) (l : Fin n → ℕ) : Prop :=
-  layerNeed ≤ ∑ r ∈ Finset.range (1 + primaryCutoff / layerWidth),
-    remaining (∑ i, (r + 1 - l i) * (a i).b) (∑ i, (r + 1 - l i) * (a i).j)
 abbrev FatEquations := P3_6.FatEquations
 abbrev fatOrder : ℕ := 49090
 abbrev divisorOrder : ℕ := 44377
 abbrev isolatedOrder : ℕ := 527
 abbrev commonBox := P3_6.commonBox
 abbrev resultantBox := P3_6.resultantBox
-def lowerCap : ℕ → ℕ
-  | 0 => 26246384522076207
-  | 1 => 23627465960775710
-  | 2 => 21133596615821611
-  | 3 => 18767433911909189
-  | 4 => 16530693501056613
-  | 5 => 14425923827562914
-  | 6 => 12454942720323126
-  | 7 => 10620202125823606
-  | 8 => 8923609362806183
-  | 9 => 7367532771421102
-  | 10 => 5953956064333931
-  | 11 => 4685177275728358
-  | 12 => 3563243007377633
-  | 13 => 2590394696761443
-  | 14 => 1768727921051672
-  | _ => 0
 def Holds (E : FatEquations) (S : (Polynomial Geom)) : Prop :=
   atJet E.common S = 0 ∨ OrderAt E.residual S fatOrder
 

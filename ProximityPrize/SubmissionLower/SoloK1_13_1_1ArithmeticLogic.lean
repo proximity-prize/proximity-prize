@@ -36,25 +36,6 @@ theorem coeff_flatten {n : ℕ} (P : Row n) (m : Fin n →₀ ℕ) (i : ℕ) :
     ((MvPolynomial.optionEquivRight Geom (Fin n)).symm P).coeff (m.optionElim i) =
       (P.coeff m).coeff i := by
   rw [← MvPolynomial.optionEquivRight_coeff_coeff, AlgEquiv.apply_symm_apply]
-theorem atJet_unflatten (Q : DifferentialPolynomial Geom 3) (S : (Polynomial Geom)) :
-    atJet (MvPolynomial.optionEquivRight Geom (Fin 4) Q) S =
-      differentialSpecialization Q S := by
-  let x : Option (Fin 4) → (Polynomial Geom) := fun
-    | none => Polynomial.X
-    | some i => jet S i
-  have h := MvPolynomial.aeval_map_optionEquivRight (R := Geom) x Q
-  have hx : x none = Polynomial.X := rfl
-  have hj : (fun j => x (some j)) = jet S := rfl
-  rw [hx, hj, Polynomial.aeval_X_left] at h
-  rw [show (AlgHom.id Geom (Polynomial Geom)).toRingHom = RingHom.id ((Polynomial Geom)) from rfl,
-    MvPolynomial.map_id] at h
-  rw [MvPolynomial.aeval_eq_eval] at h
-  unfold atJet differentialSpecialization
-  refine h.trans (AlgHom.congr_fun ?_ Q)
-  apply MvPolynomial.algHom_ext
-  intro v
-  rw [differentialSpecializationHom, MvPolynomial.aeval_X, MvPolynomial.aeval_X]
-  cases v <;> rfl
 end Evaluation
 section LeadingCoefficient
 open K1_13 MvPolynomial

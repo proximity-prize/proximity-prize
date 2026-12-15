@@ -119,7 +119,6 @@ theorem fiber_rank {R S : Type*} [Fintype R] [Fintype S]
   rw [← hfac]
   exact (Matrix.rank_mul_le_left _ _).trans (by simpa using L.rank_le_card_width)
 
-#print axioms fiber_rank
 
 end Beyond70Binomial
 
@@ -166,7 +165,6 @@ theorem rank_le_partition {F R C E : Type*} [Field F] [Fintype R] [Fintype C] [F
   rw [A.rank_eq_finrank_span_row, h]
   simpa only [Matrix.rank_eq_finrank_span_row, P] using finrank_iSup_le P Finset.univ
 
-#print axioms rank_le_partition
 
 end Beyond70RankPartition
 end RankPartition
@@ -338,7 +336,6 @@ theorem block_rank_le_slices_nat (s : Source) (hs : ShapeOK s) (q u : ℕ) (hp :
   rw [hc, hu, hr, hh]
   exact le_rfl
 
-#print axioms block_rank_le_slices_nat
 
 end Beyond70Slice
 end

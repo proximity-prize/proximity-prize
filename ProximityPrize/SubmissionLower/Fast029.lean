@@ -621,19 +621,10 @@ def FixedEquation {u del} {M : AnchorModel u del} {Γ} (F : AnchoredFamily M Γ)
     ∀ γ ∈ T, fixedAt G (F.scalar γ) = 0
 def fixedKeys : List (ℕ × ℕ) := (507836, 93976) :: shapes.map (fun s => (s.B, s.J))
 def endpointDegree : ℕ := 134625
-def fixedPrice (B J : ℕ) : ℕ :=
-  let d := endpointDegree
-  let t := 2*d-3
-  let a := 1+t*(B-1)
-  let v := min a (t*(J-1)+d)
-  let gap := 180265-d
-  (81879*((B-J)*v+J*a)+gap-1)/gap+B^2
-def fixedTotal : ℕ := (fixedKeys.map fun k => fixedPrice k.1 k.2).sum
 def directPrice : ℕ :=
   5980 + ((p+1)*1052972+19635660) + (p+1)*(shapes.map Shape.U).sum + 310966947964
 def lossSeedCap : ℕ := 220891211
 def lossYCap : ℕ := 4783514411
-def movingPrice : ℕ := 86954269798767161
 abbrev Ambient := MvPolynomial (Fin 4) FX
 abbrev RootAmbient := MvPolynomial (Fin 3) FX
 def rootSeeds : Seeds →+* RootAmbient :=
@@ -764,12 +755,6 @@ section
 namespace K1_14_2
 noncomputable section
 open K1 K1_14 Polynomial
-set_option maxRecDepth 12000 in
-private theorem ledger (w : ℤ) (hw : w ≤ 3554) :
-    directPrice + fixedTotal + movingPrice ≤ highPrefix w := by
-  have he : highPrefix w = 132117856182247703 := by simp [highPrefix, hw]
-  rw [he]
-  decide +kernel
 end
 end K1_14_2
 end

@@ -2640,46 +2640,6 @@ structure PolarData (u : Words) where
     (Q r s).eval (node i) =
       a.eval (node i) * twist ((pencil (A 0) (A 1) r).eval (node i)) * fold u s i -
       b.eval (node i) * (pencil (A 0) (A 1) s).eval (node i) * twist (fold u r i)
-private theorem polarData_of_set {u : Words} (S : Finset I) (height : ℕ)
-    (a b : (Polynomial K)) (A : Fin 2 → (Polynomial K)) (output : P0.Bivar)
-    (hh : height + S.card ≤ heightBound)
-    (hout : output.degree < (k + height : ℕ))
-    (hfirst : a.natDegree + amplitudeDegree (A 0) (A 1) ≤ height)
-    (hsecond : b.natDegree + amplitudeDegree (A 0) (A 1) ≤ height)
-    (hane : a ≠ 0) (hn : K1.sixNorm a ≠ K1.sixNorm b) (hA : IsCoprime (A 0) (A 1))
-    (hc : ∀ i ∉ S, CoefficientIdentities u a b A output i) : Nonempty (PolarData u) := by
-  classical
-  let g := locator node S
-  let v (j : ℕ) := g * seedCoeff output j
-  have hg : g.natDegree = S.card := locator_natDegree _ _
-  have hd (j : ℕ) : (v j).degree < (k + heightBound : ℕ) := by
-    have h := Strata.degree_mul_lt_add g (seedCoeff output j) g.natDegree
-      (k + height) le_rfl (seedCoeff_degree _ _ _ hout)
-    exact h.trans_le (by exact_mod_cast (show k + height + g.natDegree ≤ k + heightBound by omega))
-  have ha : (g * a).natDegree + amplitudeDegree (A 0) (A 1) ≤ heightBound := by
-    have h := natDegree_mul_le (p := g) (q := a)
-    omega
-  have hb : (g * b).natDegree + amplitudeDegree (A 0) (A 1) ≤ heightBound := by
-    have h := natDegree_mul_le (p := g) (q := b)
-    omega
-  have hgn : g ≠ 0 := (locator_monic node S).ne_zero
-  refine ⟨⟨g * a, g * b, A,
-    fun r s => pencil (pencil (v 0) (v 1) s) (pencil (v K1.p) (v (K1.p + 1)) s) (twist r),
-    mul_ne_zero hgn hane, ?_, hA, ha, hb, ?_, ?_⟩⟩
-  · intro h
-    rw [sixNorm_mul, sixNorm_mul] at h
-    exact hn (mul_left_cancel₀ (sixNorm_ne_zero hgn) h)
-  · intro r s
-    exact pencil_degree (pencil_degree (hd 0) (hd 1) s)
-      (pencil_degree (hd K1.p) (hd (K1.p + 1)) s) _
-  · intro r s i
-    by_cases hi : i ∈ S
-    · have hz : g.eval (node i) = 0 := locator_eval_zero node _ i hi
-      simp only [pencil, v, eval_mul, eval_add, eval_C, hz, zero_mul, mul_zero, add_zero, sub_zero]
-    obtain ⟨h0, h1, h2, h3⟩ := hc i hi
-    simp only [pencil, fold, v, eval_add, eval_mul, eval_C, h0, h1, h2, h3,
-      crossValue, map_add, map_mul]
-    ring
 end
 end P1_2
 end
@@ -3869,8 +3829,6 @@ section
 namespace P1_3
 noncomputable section
 open P1 Polynomial
-def leftCoeff {u T R D} (B : RankThree u T R D) (l : Fin 2) : (Polynomial K) :=
-  B.a * (B.β l).map twist
 abbrev Plane := K1_10.Plane
 abbrev Adjugate := K1_10.Adjugate
 inductive Bank where

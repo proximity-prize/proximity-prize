@@ -1,6 +1,6 @@
 import ProximityPrize.SubmissionLower.Low48BentCycle
 import ProximityPrize.SubmissionLower.Low48BentSupport
-import ProximityPrize.SubmissionLower.R6960Low6960ActiveCycleBound
+import ProximityPrize.SubmissionLower.R6960Low6960GeometryCut
 import ProximityPrize.SubmissionLower.Low48BentCycleCap
 set_option Elab.async false
 

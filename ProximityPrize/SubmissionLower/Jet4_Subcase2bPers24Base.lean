@@ -1,6 +1,5 @@
 import ProximityPrize.SubmissionLower.Jet4_Subcase2bSound
 import ProximityPrize.SubmissionLower.Jet4_PrimaryRow4_24000
-import ProximityPrize.SubmissionLower.Jet4_Subcase2bCase2C24B
 
 set_option autoImplicit false
 set_option Elab.async false
@@ -23,10 +22,6 @@ abbrev S4_24000 : ℕ := 1911342284634230
 abbrev B_MAX24000 : ℕ := 32160
 abbrev J_MAX24000 : ℕ := 13920
 abbrev T_MAX24000 : ℕ := 4320
-abbrev Q0_24000 : ℕ := 28800
-
-abbrev PERS24_TARGET : ℕ := 27371
-abbrev PERS24_W_KILL : ℕ := 552
 abbrev PERS24_SB : ℕ := 120
 abbrev PERS24_SJ : ℕ := 30
 abbrev PERS24_PAD : ℕ := 264
@@ -1044,9 +1039,6 @@ theorem jetSubmodule24000_finrank : Module.finrank k (jetSubmodule24000 k) = S4_
     ext m; simp [jetColumns24000]
   unfold jetSubmodule24000
   rw [heq, MvPolynomial.finrank_restrictSupport_finset, jetColumns24000_card]
-
-theorem jetBoxSubmodule24_finite (B J T : ℕ) : Module.Finite k (jetBoxSubmodule24 k B J T) :=
-  MvPolynomial.restrictSupport_finite (jetExponents24000_finite.subset Set.inter_subset_left)
 
 theorem jetBoxSubmodule24_le_jetSubmodule24000 (B J T : ℕ) :
     jetBoxSubmodule24 k B J T ≤ jetSubmodule24000 k := by

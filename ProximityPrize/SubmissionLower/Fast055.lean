@@ -5592,17 +5592,6 @@ def closedPoint (z : K) (S : (Polynomial K)) : Option (Fin 2) → ClosedField :=
 theorem eval_extend {σ : Type*} (x : σ → FX) (P : MvPolynomial σ FX) :
     MvPolynomial.eval (ι ∘ x) (MvPolynomial.map ι P) = ι (MvPolynomial.eval x P) := by
   rw [MvPolynomial.eval_map, MvPolynomial.eval₂_comp]
-private theorem eval_valueCut {d e b : ℕ} (C : TaylorChart d e b)
-    {z : K} {S : (Polynomial K)} (h : C.Recovers z S) (x a : K) :
-    MvPolynomial.eval (closedPoint z S)
-      (MvPolynomial.map ι (C.numerator x - seedEmbedding a • C.denominator)) = 0 ↔
-      S.eval x = a := by
-  obtain ⟨hD, hN⟩ := h
-  rw [closedPoint, eval_extend, map_sub, MvPolynomial.smul_eq_C_mul, map_mul,
-    MvPolynomial.eval_C, hN x]
-  rw [← map_zero ι, ι.injective.eq_iff, sub_eq_zero, mul_comm (seedEmbedding a),
-    mul_right_inj' hD]
-  exact seedEmbedding.injective.eq_iff
 end
 end K1_14_6_2
 end

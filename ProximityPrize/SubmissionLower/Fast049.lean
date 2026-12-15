@@ -144,13 +144,6 @@ structure Row where
   deriving Inhabited
 def unpack (packed : ℕ) : Powers :=
   ⟨packed % 512, packed / 512 % 512, packed / 262144 % 1024⟩
-private def powersAt : ℕ → ℕ → Powers
-  | 0, packed => unpack packed
-  | k + 1, packed => powersAt k (packed / 268435456)
-private def rowPowers (r : Row) (j : ℕ) : Powers :=
-  powersAt (j - r.first) r.packed
-private def assignment (start : ℕ) (rows : List Row) (i : BlockIndex) : Powers :=
-  rowPowers (rows[i.1.val - start]?.getD default) i.2.val
 end K1_13_2_3_5
 end
 
@@ -1047,9 +1040,6 @@ def signedKernel (d j h : ℤ) : ℤ :=
     let removed := min d (balance / 4) + 1
     fastCum d 1650 - fastCum d h + fastCum (d - removed) (h - 3 * removed) -
       fastCum (d - removed) low
-def rangeSum (f : ℕ → ℕ) : ℕ → ℕ
-  | 0 => 0
-  | n + 1 => rangeSum f n + f n
 end K1_13_2_3_7
 end
 section

@@ -103,6 +103,5 @@ theorem natDegree_euler_le_sub {D i : ℕ} {f : (Polynomial R)} (hf : f.natDegre
 
 
 
-#print axioms natDegree_euler_le_sub
 
 end EulerJetDegree

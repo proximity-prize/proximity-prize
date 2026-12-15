@@ -101,8 +101,6 @@ theorem two_probes {F : Type*} [Field F] (p : ℕ) (hp : 0<p) (e a b : ℕ)
       exact ⟨u,pull_root _ _ (MvPolynomial.eval ![z,z^p]) (fun x => MvPolynomial.eval_C x) _ _ _ _ r₁ h₁,
         pull_root _ _ (MvPolynomial.eval ![z,z^p]) (fun x => MvPolynomial.eval_C x) _ _ _ _ r₂ h₂⟩)
   exact bound.trans (Nat.add_le_add (cap a) (Nat.mul_le_mul_left _ (cap b)))
-#print axioms two_probes
-#print axioms pull_root
 theorem mixed_stress {F : Type*} [Field F] (h₃ h₂ s : (Polynomial F)) (v w : F)
     (d₃ : h₃.natDegree=28000) (d₂ : h₂.natDegree=234144) (hs : s.natDegree≤133606)
     (root : s^2*(s-h₃)+h₃^3*h₂^2*(s-C v-X*C w)=0) : s=0 ∧ v=0 ∧ w=0 := by
@@ -136,5 +134,4 @@ theorem mixed_stress {F : Type*} [Field F] (h₃ h₂ s : (Polynomial F)) (v w :
   have hv := congrArg (eval 0) affine
   have hw := congrArg (fun P : (Polynomial F) => P.coeff 1) affine
   exact ⟨hzero,by simpa using hv.symm,by simpa [coeff_X_mul] using hw.symm⟩
-#print axioms mixed_stress
 end Lower6960.ThirdPole

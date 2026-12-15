@@ -120,34 +120,6 @@ theorem cutShapeE_fit (prof : Profile) (i : ℕ) : (cutShapeE prof i).J ≤ (cut
   · exact Nat.le_add_left _ _
   · decide
 
-theorem weight_mono_of {s t : Shape} (hU : s.U ≤ t.U) (hJ : s.J ≤ t.J) (hD : s.B - s.J ≤ t.B - t.J)
-    (hB : s.B ≤ t.B) (fee : Fin 3) (k : Fin 4) : weight s fee k ≤ weight t fee k := by
-  fin_cases fee <;> fin_cases k <;>
-    first | exact hU | exact hJ | exact hD | exact hB | exact Nat.zero_le _
-
-/-- Every weight of the root cut is at most the shipped one: shipped certificates stay valid. -/
-theorem weightE_le (prof : Profile) (i : ℕ) (fee : Fin 3) (k : Fin 4) :
-    weight (cutShapeE prof i) fee k ≤ weight (prof.cutShape i) fee k := by
-  unfold cutShapeE Profile.cutShape
-  split
-  · rename_i hi
-    have hk : 0 < copies ⟨i + 1, hi⟩ := copies_pos _
-    have eJ : (prof.helperShape (helperIdx ⟨i + 1, hi⟩)).J ≤
-        copies ⟨i + 1, hi⟩ * (prof.helperShape (helperIdx ⟨i + 1, hi⟩)).J := Nat.le_mul_of_pos_left _ hk
-    have eU : (prof.helperShape (helperIdx ⟨i + 1, hi⟩)).U ≤
-        copies ⟨i + 1, hi⟩ * (prof.helperShape (helperIdx ⟨i + 1, hi⟩)).U := Nat.le_mul_of_pos_left _ hk
-    have eD : (prof.helperShape (helperIdx ⟨i + 1, hi⟩)).B - (prof.helperShape (helperIdx ⟨i + 1, hi⟩)).J ≤
-        copies ⟨i + 1, hi⟩ * (prof.helperShape (helperIdx ⟨i + 1, hi⟩)).B -
-          copies ⟨i + 1, hi⟩ * (prof.helperShape (helperIdx ⟨i + 1, hi⟩)).J := by
-      rw [← Nat.mul_sub]
-      exact Nat.le_mul_of_pos_left _ hk
-    have hJ := max_le_max (le_refl (freeShape ⟨i + 1, hi⟩).J) eJ
-    have hU := max_le_max (le_refl (freeShape ⟨i + 1, hi⟩).U) eU
-    have hD := max_le_max (le_refl ((freeShape ⟨i + 1, hi⟩).B - (freeShape ⟨i + 1, hi⟩).J)) eD
-    refine weight_mono_of hU hJ ?_ (Nat.add_le_add hD hJ) fee k
-    exact (Nat.le_of_eq (Nat.add_sub_cancel ..)).trans (hD.trans (Nat.le_of_eq (Nat.add_sub_cancel ..).symm))
-  · exact Nat.le_refl _
-
 /-! ### The band instance -/
 
 /-- **Theorem E for the band** (fork of `Rows.failed_cut`): the cutter of a failing parent has the caps of the
@@ -208,7 +180,7 @@ theorem marked_cutter_root {u deleted} {M : Model u deleted} {Γ} {F : Family M 
     exact contact_at_mark R.family Crt noPole
       (fun δ hd => residues δ (mem_filter.mp hd).1) inside
       (by simpa only [Nat.mul_zero, Nat.add_zero] using
-        Nat.sub_lt (Nat.mul_pos sm (by decide : 0 < 179643)) (by decide : 0 < 1)) γ hγ
+        Nat.sub_lt (Nat.mul_pos sm (by decide : 0 < 179613)) (by decide : 0 < 1)) γ hγ
 
 end
 

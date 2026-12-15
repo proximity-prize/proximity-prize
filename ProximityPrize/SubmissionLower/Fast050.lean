@@ -299,9 +299,6 @@ def Bank.box : Bank → Shape
 def Bank.cut : Bank → ℕ
   | .first => firstCut
   | .second => secondCut
-def Bank.targetRank : Bank → ℕ
-  | .first => 1
-  | .second => 2561085868844197170227
 def Bank.nodeRank : Bank → ℕ
   | .first => 10697571688375
   | .second => 10697783317215

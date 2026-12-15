@@ -15,7 +15,7 @@ theorem max_principle (h : ℕ → ℤ) (a b : ℕ) (ha : h a = 0) (hb : h b = 0
     (hconv : ∀ i, a < i → i < b →
       (i : ℤ) * (h i - h (i+1)) ≤ ((i : ℤ)+1) * (h (i-1) - h i)) :
     ∀ i, a ≤ i → i ≤ b → h i ≤ 0 := by
-  intro i hi hi' 
+  intro i hi hi'
   by_contra! pos
   let s := Icc a b
   have hmem : i ∈ s := mem_Icc.mpr ⟨hi,hi'⟩
@@ -109,7 +109,4 @@ theorem kill526 (u : ℕ → ℤ) (hc : Curved u 0 526)
   push_cast at h
   linarith only [h,h0]
 
-#print axioms interval
-#print axioms kill526
 end Koala6977.Shadow
-

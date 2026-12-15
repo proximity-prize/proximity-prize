@@ -51,6 +51,4 @@ theorem residual_order_pos {b f r k s : ℕ}
   rw [← he] at hprod
   exact (not_lt_of_ge hG) ((Nat.mul_le_mul_right b hsr).trans_lt hprod)
 
-#print axioms exists_nonzero_overlap
-#print axioms residual_order_pos
 end Shared50ShapeRankBase

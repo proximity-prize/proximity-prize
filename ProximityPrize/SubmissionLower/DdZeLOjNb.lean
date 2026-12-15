@@ -420,63 +420,6 @@ theorem dOy {L R:BL 2} (hL:L≠0)
  rw [Nat.card_fin] at htop
  have hlow:=principalCut_natDegree_affineHilbertPolynomial_add_one hnot hcut
  omega
-private theorem bDL {L R:BL 2} (hrel :IsRelPrime L R) :
-  IsLeftRegular (zVv (zye {L}) R) := by
- intro x y h
- obtain ⟨x,rfl⟩:=zld x
- obtain ⟨y,rfl⟩:=zld y
- change zVv (zye {L}) R* zVv _ x =
-  zVv (zye {L}) R* zVv _ y at h
- rw [← map_mul,← map_mul,Ideal.Quotient.eq,← mul_sub] at h
- exact Ideal.Quotient.eq.mpr (cancel_cut hrel h)
-theorem component_count {L R:BL 2} (hL:L≠0)
-    (hrel :IsRelPrime L R) (F:ProperCharts L R) :
-    F.count≤L.totalDegree*R.totalDegree := by
-  classical
-  by_cases he :F.count=0
-  · simp [he]
-  let I:Ideal (BL 2) :=zye {L}
-  have hI:I ≠ ⊤ := by
-    have hF:=F.minimal ⟨0,Nat.pos_of_ne_zero he⟩
-    rw [ab6] at hF
-    intro ht
-    exact hF.isPrime.ne_top (top_le_iff.mp (ht ▸ le_sup_left.trans hF.le))
-  have hd:=natDegree_affineHilbertPolynomial_span_singleton_add_one hL hI
-  rw [Nat.card_fin] at hd
-  change (affineHilbertPolynomial I).natDegree+1=3 at hd
-  have hdI: (affineHilbertPolynomial I).natDegree=2 := by omega
-  have hpure (P:Ideal (BL 2)) (hP:P∈(ke L R).minimalPrimesFinset) :
-      (affineHilbertPolynomial P).natDegree=1 :=
-    dOy hL hrel (Ideal.mem_minimalPrimesFinset.mp hP)
-  have hsum:=principalCut_sum_factorial_mul_leadingCoeff_minimalPrimes_le (bDL hrel)
-    (le_rfl :R.totalDegree≤R.totalDegree) (fun P hP=> by
-      change _=(affineHilbertPolynomial I).natDegree - 1
-      rw [hpure P (by rwa [ab6]),hdI])
-  rw [← ab6,mul_assoc] at hsum
-  change _≤(R.totalDegree :ℚ)*affineDegree I at hsum
-  rw [affineDegree_span_singleton hL,mul_comm] at hsum
-  have hs : (∑ P∈(ke L R).minimalPrimesFinset,affineDegree P) ≤
-      (L.totalDegree :ℚ)*R.totalDegree := by
-    refine le_of_eq_of_le (Finset.sum_congr rfl fun P hP => ?_) hsum
-    rw [affineDegree,hpure P hP,hdI]
-  have hunit (i:Fin F.count) : (1 :ℚ)≤affineDegree (F.component i) := by
-    obtain ⟨z,hz⟩:=linear_degree_integral _ (dOy hL hrel (F.minimal i))
-    have hpos :=affineDegree_pos (F.minimal i).isPrime.ne_top
-    rw [hz] at hpos ⊢
-    exact_mod_cast (Int.add_one_le_of_lt (show 0<z by exact_mod_cast hpos))
-  have hb: (F.count:ℚ)≤(L.totalDegree :ℚ)*R.totalDegree := by
-    calc
-      _ = ∑ _:Fin F.count,(1 :ℚ) := by simp
-      _ ≤ ∑ i,affineDegree (F.component i) :=Finset.sum_le_sum fun i _=>hunit i
-      _ = ∑ P∈Finset.univ.image F.component,affineDegree P :=
-        (Finset.sum_image F.distinct.injOn).symm
-      _ ≤ ∑ P∈(ke L R).minimalPrimesFinset,affineDegree P :=
-        Finset.sum_le_sum_of_subset_of_nonneg (by
-          intro P hP
-          obtain ⟨i,_,rfl⟩:=Finset.mem_image.mp hP
-          exact Ideal.mem_minimalPrimesFinset.mpr (F.minimal i)) (fun P _ _=>affineDegree_nonneg P)
-      _≤_:=hs
-  exact_mod_cast hb
 end
 end P5_8_5
 end
@@ -565,48 +508,6 @@ theorem bHO [P.IsPrime]
    rintro _ ⟨y,hy,rfl⟩
    change eval (T.output y) q=0
    rw [← bfV hy,hq,map_zero]
-private def KT (j:ℕ) :jo :=
- ∑ i:Fin k,C ((i.val.choose j:nU)*center^(i.val-j))*z9v i
-private theorem d2w (y :Fin k→nU) (j:ℕ) :
-  eval y (KT j)=awb y j:= by
- simp [KT,awb]
-private theorem dH7
-  (hT : ∀ y∈chartOpen P T,∀ j:Fin 3,awb (T.output y) j.val=y j) [P.IsPrime]
-  (hD:T.denominator∉P) :
-  (qR P T).comp (aeval fun j:Fin 3=>KT j.val)=localize P T:= by
- apply zpH
- intro j
- change qR P T (aeval (fun j:Fin 3=>KT j.val) (z9v j)) =
-  localize P T (z9v j)
- rw [aeval_X,← sub_eq_zero]
- apply cMz hD
- intro y hy
- rw [map_sub,bfV,aII,d2w,eval_X,hT y hy j,sub_self]
-theorem enK {L R:BL 2} (F:ProperCharts L R) (i:Fin F.count) :
-    (F.ideal i).IsPrime ∧
-      (affineHilbertPolynomial (F.ideal i)).natDegree =
-        (affineHilbertPolynomial (F.component i)).natDegree := by
-  let P:=F.component i
-  let T:=F.bY i
-  let:P.IsPrime :=(F.minimal i).isPrime
-  have hD:T.denominator∉P:=F.den_reg i
-  have hne :zVv P T.denominator≠0 :=
-    mt Ideal.Quotient.eq_zero_iff_mem.mp hD
-  let:IsDomain (VF P T) :=Localization.Away.isDomain hne
-  have hreg:=(IsRegular.of_ne_zero hne).1
-  change (vanishingIdeal nU (T.output '' chartOpen P T)).IsPrime ∧
-    (affineHilbertPolynomial (vanishingIdeal nU (T.output '' chartOpen P T))).natDegree =
-      (affineHilbertPolynomial P).natDegree
-  rw [bHO hD]
-  refine ⟨RingHom.ker_isPrime _,le_antisymm ?_ ?_⟩
-  · let E :=awayPresentationEquiv P T.denominator
-    exact (natDegree_affineHilbertPolynomial_le_of_injective
-      (E.symm.toAlgHom.comp (Ideal.kerLiftAlg (qR P T)))
-      (E.symm.injective.comp (Ideal.kerLiftAlg_injective (qR P T)))).trans
-      (natDegree_affineHilbertPolynomial_awayPresentationIdeal_le P T.denominator)
-  · exact natDegree_affineHilbertPolynomial_le_of_away_range P T.denominator hreg
-      (qR P T)
-      (fun q=>⟨_,zmU (dH7 (F.recover i) hD) q⟩) le_rfl
 end
 end
 end P5_8_5

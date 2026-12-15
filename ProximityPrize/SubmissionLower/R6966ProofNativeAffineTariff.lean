@@ -403,21 +403,6 @@ theorem three_floor {n a d marks fee c h₀ h₁ : ℕ} (gap : d < a) (an : a �
 
 
 
-/-- The projected ledger keeps the individual side lengths. This variant
-permits the width-zero padding used by the numerical ledger. -/
-theorem projected_floor {n a d marks fee g v₀ v₁ h₀ h₁ : ℕ} (gap : d < a)
-    (count : marks*(a-d)^2 ≤ fee*(a-d)^2+2*
-      (g*side n a d h₀*side n a d h₁+v₀*side n a d 1*side n a d h₁+v₁*side n a d 1*side n a d h₀)) :
-    marks ≤ fee+2*
-      (g*side n a d (max 1 h₀)*side n a d (max 1 h₁)+
-        v₀*side n a d 1*side n a d (max 1 h₁)+v₁*side n a d 1*side n a d (max 1 h₀))/(a-d)^2 := by
-  apply floor (pow_pos (by omega) 2)
-  have z : side n a d h₀ ≤ side n a d (max 1 h₀) := side_mono (le_max_right _ _)
-  have o : side n a d h₁ ≤ side n a d (max 1 h₁) := side_mono (le_max_right _ _)
-  exact count.trans (Nat.add_le_add_left (Nat.mul_le_mul_left _ (Nat.add_le_add
-    (Nat.add_le_add (Nat.mul_le_mul (Nat.mul_le_mul_left _ z) o) (Nat.mul_le_mul_left _ o))
-    (Nat.mul_le_mul_left _ z))) _)
-
 end Research6966.NativeAffineLedger
 
 end Merged_R6966ProofNativeAffineLedger

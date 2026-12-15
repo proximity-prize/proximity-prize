@@ -171,6 +171,4 @@ theorem vanishesTo_of_pow_mul_hasse [PerfectField K] (P : Ideal Jet) [P.IsPrime]
     VanishesTo P G (r-s*k) :=
   vanishesTo_of_pow_mul P hf (vanishesTo_of_hasse _ P r h)
 end
-#print axioms vanishesTo_of_pow_mul_hasse
-#print axioms vanishesTo_of_pow_mul
 end Shared50OrderDivision

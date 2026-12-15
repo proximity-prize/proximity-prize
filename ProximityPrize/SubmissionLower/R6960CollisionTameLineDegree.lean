@@ -108,8 +108,5 @@ theorem normalized_line_discriminant_degree
   have z := AddMonoidAlgebra.mem_supported'.mp supported _ neg
   rw [product,←single_eq_C,AddMonoidAlgebra.coeff_single_zero_mul,coeff_shift,add_sub_cancel_right] at z
   exact mul_ne_zero (pow_ne_zero 2 cn) alive z
-#print axioms trace_matrix_on_torus
-#print axioms normalized_trace_transition
-#print axioms normalized_line_discriminant_degree
 end
 end Lower6960.CollisionTame

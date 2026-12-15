@@ -20,7 +20,6 @@ variable {R : Type*} [CommRing R] [IsLocalRing R]
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 section
 variable {K I J : Type*} [Field K] [Fintype J] [DecidableEq J]
-omit [DecidableEq J] in
 end
 section
 variable {G I J : Type*} [Group G] [Fintype G] [Fintype I] [DecidableEq I]

@@ -2738,9 +2738,6 @@ theorem avoiding_row (s : Shape) (h N slope extra u : ℕ) (hh : 0<h)
   intro W hw R hr
   exact forced_power hh hw irr gs seeded np gp small pc
     (fun i a hsp => shared _ (shift W hw R hr i a hsp))
-def net {ι : Type*} (T : Finset ι) (weight : ι→ℕ) (a b : ι→ℤ)
-    (c d : ℤ) (x : ℕ) : ℤ :=
-  (∑ i∈T, (weight i : ℤ)*max 0 (a i+b i*(x:ℤ)))-(c+d*(x:ℤ))
 end Lower6960.PowerLayers
 
 end

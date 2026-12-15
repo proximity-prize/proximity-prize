@@ -16,7 +16,6 @@ open scoped BigOperators
 private theorem nadd_eq_a (a b : ℕ) : Nat.add a b = a + b := rfl
 private theorem nsub_eq_a (a b : ℕ) : Nat.sub a b = a - b := rfl
 private theorem nmul_eq_a (a b : ℕ) : Nat.mul a b = a * b := rfl
-private theorem ndiv_eq_a (a b : ℕ) : Nat.div a b = a / b := rfl
 @[inline] private def nmaxA (a b : ℕ) : ℕ := bif Nat.ble a b then b else a
 private theorem nmaxA_eq (a b : ℕ) : nmaxA a b = max a b := by
   unfold nmaxA; cases hb : Nat.ble a b

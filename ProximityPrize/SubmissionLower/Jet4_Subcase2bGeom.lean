@@ -390,78 +390,6 @@ theorem shape4_toGen (f : Row 4) : shape4 (toGen f) = shape f := by
   cases h1 : shape4 (toGen f); cases h2 : shape f
   rw [h1, h2] at hb hj ht; simp only at hb hj ht; subst hb hj ht; rfl
 
-/-- Clear denominators of any nonzero `f : GenJets` to a nonzero `g : Row 4` with identical `support` and `shape`. -/
-theorem clear_denom_gen (f : GenJets) (hf : f ≠ 0) :
-    ∃ (c : Polynomial Geom) (g : Row 4), c ≠ 0 ∧ g ≠ 0 ∧
-      toGen g = MvPolynomial.C (algebraMap (Polynomial Geom) GenericField c) * f ∧
-      g.support = f.support ∧ shape g = shape4 f := by
-  classical
-  have hex (m : f.support) : ∃ num : Polynomial Geom, ∃ den : nonZeroDivisors (Polynomial Geom),
-      f.coeff m.1 = IsLocalization.mk' GenericField num den := by
-    obtain ⟨⟨num, den⟩, h⟩ := IsLocalization.mk'_surjective (nonZeroDivisors (Polynomial Geom)) (f.coeff m.1)
-    exact ⟨num, den, h.symm⟩
-  choose num den hden using hex
-  let c : Polynomial Geom := ∏ m : f.support, (den m).1
-  have hcne : c ≠ 0 := Finset.prod_ne_zero_iff.mpr fun m _ => nonZeroDivisors.ne_zero (den m).2
-  let coeffG (m : f.support) : Polynomial Geom :=
-    num m * ∏ n ∈ Finset.univ.erase m, (den n).1
-  have hcoeffG (m : f.support) :
-      algebraMap (Polynomial Geom) GenericField (coeffG m) =
-        algebraMap (Polynomial Geom) GenericField c * f.coeff m.1 := by
-    rw [hden m]
-    have hc_split : c = (den m).1 * ∏ n ∈ Finset.univ.erase m, (den n).1 :=
-      (Finset.mul_prod_erase Finset.univ (fun n => (den n).1) (Finset.mem_univ m)).symm
-    have hden_ne : algebraMap (Polynomial Geom) GenericField (den m).1 ≠ 0 :=
-      (map_ne_zero_iff _ (IsFractionRing.injective (Polynomial Geom) GenericField)).mpr
-        (nonZeroDivisors.ne_zero (den m).2)
-    apply mul_right_cancel₀ hden_ne
-    calc algebraMap (Polynomial Geom) GenericField (coeffG m) *
-            algebraMap (Polynomial Geom) GenericField (den m).1
-        = algebraMap (Polynomial Geom) GenericField (num m) *
-            (algebraMap (Polynomial Geom) GenericField (den m).1 *
-              algebraMap (Polynomial Geom) GenericField (∏ n ∈ Finset.univ.erase m, (den n).1)) := by
-          simp only [coeffG, map_mul]; ring
-      _ = algebraMap (Polynomial Geom) GenericField (num m) *
-            algebraMap (Polynomial Geom) GenericField c := by rw [← map_mul, ← hc_split]
-      _ = algebraMap (Polynomial Geom) GenericField c *
-            (algebraMap (Polynomial Geom) GenericField (den m).1 *
-              IsLocalization.mk' GenericField (num m) (den m)) := by
-          rw [IsLocalization.mk'_spec' GenericField (num m) (den m)]; ring
-      _ = _ := by ring
-  let g : Row 4 := ∑ m : f.support, MvPolynomial.monomial m.1 (coeffG m)
-  have htoGen : toGen g = MvPolynomial.C (algebraMap (Polynomial Geom) GenericField c) * f := by
-    ext m
-    simp only [g, toGen, map_sum, MvPolynomial.map_monomial, MvPolynomial.coeff_sum,
-      MvPolynomial.coeff_monomial, MvPolynomial.coeff_C_mul]
-    by_cases hm : m ∈ f.support
-    · rw [Finset.sum_eq_single ⟨m, hm⟩]
-      · simp only [ite_true]; exact hcoeffG ⟨m, hm⟩
-      · intro n _ hne; exact if_neg (fun h => hne (Subtype.ext h))
-      · intro h; exact (h (Finset.mem_univ _)).elim
-    · rw [MvPolynomial.notMem_support_iff.mp hm, mul_zero]
-      refine Finset.sum_eq_zero fun n _ => if_neg (fun (h : n.1 = m) => hm (h ▸ n.2))
-  have hcG_ne : algebraMap (Polynomial Geom) GenericField c ≠ 0 :=
-    (map_ne_zero_iff _ (IsFractionRing.injective (Polynomial Geom) GenericField)).mpr hcne
-  have hgne : g ≠ 0 := by
-    intro h0; rw [h0, map_zero] at htoGen
-    exact mul_ne_zero (by simpa [MvPolynomial.C_eq_zero] using hcG_ne) hf htoGen.symm
-  have hgsupp : g.support = f.support := by
-    rw [← support_toGen g, htoGen]
-    ext m; simp only [MvPolynomial.mem_support_iff, MvPolynomial.coeff_C_mul, ne_eq, mul_eq_zero,
-      hcG_ne, false_or]
-  have hshape : shape g = shape4 f := by
-    have hCne : (MvPolynomial.C (algebraMap (Polynomial Geom) GenericField c) : GenJets) ≠ 0 := by
-      simpa [MvPolynomial.C_eq_zero] using hcG_ne
-    have hmul := shape4_mul_eq hCne hf
-    have hC0 : shape4 (MvPolynomial.C (algebraMap (Polynomial Geom) GenericField c) : GenJets) = ⟨0, 0, 0⟩ :=
-      Koala6978.Jet4.Subcase2bSound.shape4_C (algebraMap (Polynomial Geom) GenericField c)
-    rw [hC0] at hmul; simp only [Nat.zero_add] at hmul
-    rw [← shape4_toGen g, htoGen]
-    cases h1 : shape4 (MvPolynomial.C (algebraMap (Polynomial Geom) GenericField c) * f)
-    cases h2 : shape4 f
-    rw [h1, h2] at hmul; simp only at hmul; rcases hmul with ⟨rfl, rfl, rfl⟩; rfl
-  exact ⟨c, g, hcne, hgne, htoGen, hgsupp, hshape⟩
-
 section PolyField
 
 variable {kF : Type*} [Field kF]
@@ -5579,7 +5507,7 @@ open Koala6978.Jet4.Case2C (IsPersistentPR714 maxPersistentB totalPrice78 bucket
   continuedPrice78 highCurvePrice78 isolatedPrice78)
 open scoped BigOperators
 
-private theorem bucketBox78_props_2b (k : Fin 4) :
+private theorem bucketBox78_props_2b (k : Fin 9) :
     let db := (bucketBox78 k).1
     let pb := (bucketBox78 k).2
     K1_13_7_1.Chamber db ∧ K1_13_7_1.Chamber ⟨db.b, db.j + 1, 1⟩ ∧
@@ -5595,10 +5523,10 @@ theorem case2C_persistent_R_totalPrice78
     (R : K1_13.Row 4) (hR : Irreducible R) (ht : 0 < (K1_13.shape R).t)
     (hpers : IsPersistentPR714 R)
     (hon : ∀ γ ∈ Γ, K1_13.OnFactor R (K1_13.extend (s γ)))
-    (E : Low6969Fat.FatEquations)
+    (E : Narrow6980.FatEquations)
     (hE : ∀ γ ∈ Γ, K1_13.atJet E.common (K1_13.extend (s γ)) = 0 ∨
-      K1_13.OrderAt E.residual (K1_13.extend (s γ)) 18873) :
-    ∃ kf : Fin 4, Γ.card ≤ totalPrice78 kf (K1_13.shape R).b (K1_13.shape R).j (K1_13.shape R).t := by
+      K1_13.OrderAt E.residual (K1_13.extend (s γ)) 13063) :
+    ∃ kf : Fin 9, Γ.card ≤ totalPrice78 kf (K1_13.shape R).b (K1_13.shape R).j (K1_13.shape R).t := by
   classical
   obtain ⟨k, D, P, Q, hDne, hDcap, hPpb, hQpb, hPres, hQres, hPQ, hsplit⟩ := buy_divisors_78 E
   obtain ⟨R₃, hR₃cap, hstrata⟩ := residual_strata_78 P Q hPQ hPres hQres

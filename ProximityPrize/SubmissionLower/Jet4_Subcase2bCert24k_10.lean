@@ -11,173 +11,507 @@ open Koala6978.Jet4.Subcase2bCertBase Koala6978.Jet4.Subcase2bCertBase24k
 open Koala6978.Jet4.Subcase2bSound24k Koala6978.Jet4.Subcase2bSound24k_V2 Koala6978.Jet4.Subcase2bSound24k_V4
 open Koala6978.Jet4.Subcase2bTables24k Koala6978.Jet4.Subcase2bTables24k_D
 
-
-private noncomputable def words_t0_p16_0_0 : List Nat := (Ar (b0 (ac (SH (bnB (a_6 (Qa (FI (ah (dp (dM (g9 (h' (cy (Ze (cN (ai (k' (bB (eV (L0 (aA (fw (bz (BY (t (oz (cu (d (l1 (Pb (j3 (az (qD (Jf (kD (y' (cu (d (ec (eU (Jf (Jb (mp (aF (dS (h_ (Wu (a1 (u (cx (bk (vK (ei (a4 (aR (e6 (aj (cD (k' (bA (ei (aH (Q (di (a (fk (aG (lm (bJ (mR (aO (H (e6 (aj (fP (gT (R2 (aX (aT (c (bd (be (Zo (cB (qW (xv (dI (wb (bw (b0 (bc (oB (wA (v (aCR []))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def words_t0_p16_0_1 : List Nat := (fG (yZ (lm (lm (gF (fk (av (fl (lu (d0 (tk (fR (O2 (a3 (dy (aI (ae (ajc (e6 (e8 (GI (C (oa (dp (cj (Dw (S (fJ (O (cX (eU (dR (bC (f0 (MJ (hg (bA (kv (a9e (gM (nQ (RF (aA (dR (jH (dM (aC (Jd (ac5 (So (bn5 (dS (ln (aC (wf (lV (ae (eW (ea (eW (aC (a_ (j1 (fT (an (eW (fG (iH (b0 (ac (lm (a6 (x2 (af (hk (bI (Bg (wg (ak (oa (aC (bK (EB (aF (BO (k' (kU (fl (cX (fX (ap (e6 (jA (l1 (G1 (bz words_t0_p16_0_0))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def words_t0_p16_0_2 : List Nat := (dH (bS (dM (cH (mv (Mo (i0 (k' (l6 (Le (aV (ds (dR (aC (wa (o (e1 (dR (h3 (ae (fu (dR (bv (h' (ae (l6 (Q (VZ (eW (ed (k' (cE (jy (c (k' (cX (SR (hg (ds (ae (jy (k4 (lh (ae (aC (uN (a0Z (bJ (jA (k' (ez (gI (aj (k' (k' (xv (yZ (Zx (aL (j2 (aJK (oL (E' (aV (yy (eW (oy (BO (an (bJ (jX (an (bI (jX (an (bA (f2 (BO (cZ (fG (eb (l (e1 (fG (Qw (mh (GC (V (dM (ajo (oa (aeS (av (Mo (cy (aui words_t0_p16_0_1))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def words_t0_p16_0_3 : List Nat := (gH (cG (alT (fO (ae (jT (au (VZ (eW (bX (fE (an (eL (lP (dO (Qz (aP (aj (mQ (a3 (lx (N (x3 (bv (BO (eW (A8 (dk (ae (qi (dI (BO (dN (ae (axQ (eW (aC (nW (aG_ (eG (cj (vg (cB (az (aj (gs (fo (cj (YL (h4 (h4 (eY (ae (nW (eW (yX (YL (aOf (t (oW (o (v7 (ae (bK (Zu (fB (hg (kD (aa (BO (dp (O (nW (dp (dR (dm (cB (az (VZ (c (hg (bX (dI (uw (Zo (cB (ao (aj (hg (nF (hg (sT (pT (az (jX (an words_t0_p16_0_2))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def words_t0_p16_0_4 : List Nat := (ag3 (CM (bC (eU (O (cq (dR (dN (eW (gW (q (EB (Nn (bd (fu (bm1 (NG (f2 (t (cj (eb (au (fU (jX (cj (bB (fE (h4 (fu (cj (JT (o3 (a6 (CM (go (azh (qc (h4 (dQ (hg (fY (dF (bz (eW (h4 (dU (en (lz (ab (cG (B7 (aF (hy (aX7 (f0 (MJ (go (O (bn2 (sh (Ot (aX (ds (cj (bC (qc (I2 (fE (fa (Mo (aC (dO (lK (q (fJ (dR (ez (ev (vc (ds (dR (bJ (bS (dR (cq (fu (k4 (k0 (E (MJ (ed (k4 (g9 (VZ (k4 (bX words_t0_p16_0_3))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def words_t0_p16_0_5 : List Nat := (cj (ez (fE (cj (go (cj (bB (ju (cj (bA (lZ (cj (bff (MJ (lr (KO (zi (bu (eK (h4 (cX (lZ (h4 (j' (O (AS (dR (bu (eK (h4 (jy (O (A8 (bu (ds (dR (dm (w1 (VZ (Cx (k (xD (h_ (yC (KO (dC (eU (ag3 (bS (gs (dU (qc (c (gs (A8 (dq (cj (fw (f2 (HN (cj (A8 (gp (j1 (aj (jX (ae (hU (HR (vc (B7 (tE (t (eT (bS (eK (cj (bK (ju (cj (a1t (MJ (cq (f_ (O (cD (r (cq (cj (xC (cj (cE (kf (O (h4 (fu words_t0_p16_0_4))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def words_t0_p16_0_6 : List Nat := (bZ (c (nv (bc (lq (aQ (rp (V (C (aAG (i (aj (ab8 (ad (awf (dB (eS (m0 (M (j2 (bqM (a_ (j1 (bgg (ed (aC1 (aIG (bq (aC (bu (uh (Q (abS (ch (eb (aa (lZ (G (ux (gs (bC (abS (eW (bJ (rN (a9e (a_ (j1 (gF (dl (cD (G (ez (w1 (bq (ng (bj9 (oJ (O (ch (NG (E (afk (lE (ng (b (AU (ib (r (eb (aH (ju (r (zW (n' (aj (qc (aZ (gv (Rg (bA (ju (axU (lZ (r (bB (jX (gs (fR (N3 (HN (gs (bX (p9 (aS (ib words_t0_p16_0_5))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def words_t0_p16_0_7 : List Nat := (r (r (dR (h4 (Cx (p (ig (g1 (bu (gv (cj (d7 (sn (cj (bK (cB (aS (MJ (dR (cZ (dR (A4 (h4 (k4 (go (G (cp (jy (r (eJ (G (h4 (k4 (lJ (aZ (b9 (b1 (lJ (bK (GF (n' (av (hD (jx (aC (a_ (lE (gF (aC (e4 (a5 (Dn (aF (dc (aO (hk (bC (Qa (aS (vc (ef (eW (ez (bz (BY (a1 (lw (eW (cX (aE2 (ae (d7 (hy (k' (dH (e1 (dM (a68 (SR (bY (ac (di (bs (dJ (O (U9 (bz (oO (aA (ne (aP (fl (sI (aIG (lY (ad words_t0_p16_0_6))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def words_t0_p16_0_8 : List Nat := (dR (cH (aj (ds (dR (dm (aj (pd (k4 (ef (dR (dm (VZ (k4 (Yq (a1R (ei (bb (S (eW (Oe (aa (iV (t (gs (cp (cp (hm (t (ui (Q (ib (gs (bJ (ko (HN (aZ (h4 (aC (bJ (wO (ba (a7k (cG (wa (aF (a8P (dk (k4 (ux (cZ (cj (WN (ec (kh (aF (fJ (cj (jT (aE (HN (dp (cj (F (oW (aU (cG (c (gs (cX (sn (gs (bK (JH (HN (dR (a6 (r1 (jX (G (eb (aO (lZ (G (v6 (acu (aBv (dN (ahY (ok (av (ju (aOk (lZ (aOk (rN words_t0_p16_0_7))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def words_t0_p16_0_9 : List Nat := (ur (yy (gs (g9 (hy (r (eb (C (aj (dp (cj (bv (cB (aS (MJ (cZ (cj (bC (c (h4 (aZ (cI (r (jy (dq (cj (lP (h4 (yX (a48 (ee (aj (gp (jp (M (cG (zR (hV (lx (gs (kD (ak (HN (cD (gs (dm (aj (cj (a48 (hV (aj (aZ (cI (G (vg (cB (axx (abk (ab (lx (cj (bv (l5 (k4 (dm (bF (k4 (ez (c (pd (k4 (sP (yX (dq (r (z7 (cB (E (aj (eJ (lL (aOk (aLt (r (eb (K (aX6 (h4 (eb (l (eM (KO (dk (h4 (lP (eG words_t0_p16_0_8))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def words_t0_p16_0_10 : List Nat := (bg (af (hl (bF (mL (hG (g9 (cW (aue (awK (aY (aj (bj (lP (mu (ds (tR (k (aj (t (cM (eM (f1 (bq (cD (eJ (bI (gg (ds (eJ (Eo (a' (v7 (eJ (b3 (nW (ds (G (bX (cB (aXV (cD (G (bK (c (gs (aZ (Ey (dx (aC (pJ (ec (gQ (u (bJ (fQ (eJ (ajY (HN (fP (G (gW (a3 (c (gs (aZ (eJ (cH (BN (aj (a3Z (ai (axG (gF (eC (t (dv (GF (n' (aT (HN (go (gs (eb (aB (aj (ia (gs (bu (sP (gM (a2a (aaz (a1 (hy (gs words_t0_p16_0_9))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def words_t0_p16_0_11 : List Nat := (avD (aM (bn (Tb (a7 (LH (aO (j (jc (u (g_ (sr (alY (aK (bq (dk (ct (H9 (bQ (a_ (ps (sV (oR (bz (wa (ag9 (ch (KO (d8 (bq (Lt (jy (aF5 (e4 (av (bq (ni (aj (tq (bz (aC (eb (l (Dn (aG4 (ch (tq (i (aJK (rd (aRn (K7 (i2 (Gf (p2 (aqN (ni (kh (gF (eC (aC (eT (eB (d5 (cj (nC (eC (hL (h (S9 (pp (Dn (q (C0 (fb (O (sB (G (yW (vh (aC (y4 (sh (aBv (i3 (Rg (eP (vc (i4 (te (bx (US (U (gX (bB (dy words_t0_p16_0_10))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def t0_p16 := p1 442 355340793016552 1271 words_t0_p16_0_11
-private noncomputable def t0_p18 := pZ 615
-private noncomputable def t0 := mB 116 130 21 26 3 4 4470 0 6174970899628800 27238458861100800 46706783066271360 303688076604188160 928491322136993280 #[5124592,3918729,3769160,4538700,6270031,4408445,7003612,4313913,3827596,3698576,3501844,3165129,15723313,104345592] #[t0_p16,t0_p18]
-private noncomputable def words_t1_p13_0_0 : List Nat := (zl (O (iU (eb (b2 (cJ (az (fJ (N (bB (eS (jA (buH (fE (k3 (dM (bpg (ox (DB (bz (o8 (dD (bG (dk (G (m9 (bb (bw (cD (O (XF (ai (DP (aI (an (cH (ml (aX (OF (ao (hC (u (Q (rq (ajI (a4 (kL (Ez (cf (m0 (i1 (dl (ch (lz (v (fB (ajm (KN (aE (oz (bX (aOP (an (a1k (mT (bl (cn (S (aD8 (wQ (ay (cd (au (KY (EI (aN (oa (aC (J2 (j1 (So (a3 (p6 (Dd (aU (cd (a7 (dF (Jb (mV (bl (dF (fV (fl (rj (vy []))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def words_t1_p13_0_1 : List Nat := (bkv (oH (e (axj (e (rr (a8 (e (a4O (aFu (gQ (alP (rl (u (jh (e (uh (Vc (aK (u (bJ (eS (h' (r (zC (n (je (a9R (pa (O (z7 (Bq (a (s6 (e (hm (gW (qU (ku (k (kY (xW (PO (Q (mH (e (JP (Dc (a9 (k (dW (r (Y6 (Jk (aA (jr (e (bI (cN (bb (jL (aC (nY (Dr (bg (az2 (baY (a_M (aG (p7 (P (af (gm (dl (dk (aFu (kW (u (o1 (n (cZ (N (gW (mF (v_ (i (dQ (OT (ts (bcw (nF (U9 (dl (ke (bP (aP words_t1_p13_0_0))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def words_t1_p13_0_2 : List Nat := (J (kD (AQ (Q (dk (Wy (hF (ap (A (hO (ba (qZ (cv (alg (a1K (rP (ab (gx (bL (W (arE (m' (ku (br0 (VD (e' (W (dv (wA (wt (aE (xi (N (oo (uQ (bRH (rp (ai (bU (mJ (H1 (y' (aC (dm (nS (qU (As (pc (aSC (Oy (wU (J (gW (o' (bz (zg (n (FD (awB (cG (Jl (q (yv (an (jT (rQ (bL (E (uU (aU (N (so (fU (gA (Gh (aD (nv (bU (mk (aG (rp (aa (lG (cf (s5 (ep (dG (o (aei (dC (m0 (Dr (be (bS (ap2 (cc words_t1_p13_0_1))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def words_t1_p13_0_3 : List Nat := (ot (x0 (t (yN (Ly (O (btw (a05 (apd (aLX (cN (aF (dz (ZY (gW (xQ (nQ (GC (ai (k (x7 (i_ (azz (jB (NQ (u (mE (Wt (aYz (ah (tB (Aq (dO (baY (aQB (eA (ayr (aF (ak (et (bI (KW (bD (F (AI (Pw (tT (co (P (cn (aS (abw (gf (bb (bR (J (Ek (GU (K (cG (ch (fR (nS (bz (cw (al (q3 (aj (am (anr (a6 (et (oJ (a1K (rI (af (gx (cb (af (v4 (ad6 (V (kL (Ez (af (oa (ch (gM (p_ (Q (Ad (bz (u (a6R (bA (h' words_t1_p13_0_2))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def words_t1_p13_0_4 : List Nat := (E4 (ax (bE (j (Ur (avJ (bte (q (eU (a9R (u (biU (bJ (f8 (u (kD (v_ (W (bY (bd (LA (a4G (lr (tq (i (iL (bLN (BP (Al (T (bnK (mn (r (js (aLS (a9E (dl (B (ae9 (zM (B (j (jm (Zi (dc (bg (fO (aDg (fE (bT (ac (Fu (ab (g2 (e6 (e8 (rz (jp (hM (he (aFX (xB (xF (tQ (p9 (az (eU (agJ (aNE (aEb (aV (bQO (aG (Ff (u6 (ff (oa (f (aC6 (BR (hz (Dz (ze (fR (Bg (lV (e (axy (F7 (p0 (u (lo (bd (iZ (b0 (y words_t1_p13_0_3))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def words_t1_p13_0_5 : List Nat := (bd (o2 (aY1 (C (cG (Jl (mM (bQn (dl (br6 (jT (Al (aP (bu (ch (bKY (oJ (bp (vb (ak6 (Ax (cq (BL (wP (DI (av (dl (a8W (hU (OZ (al (bgF (bCm (lz (q (lK (az (hy (j (bv (hy (j (ez (rC (alr (agc (bv (fQ (j (o1 (j (lh (j (gW (xQ (nQ (GC (a5 (f (xh (zM (aC (vd (PG (aK (cG (pA (aM (aRw (aO6 (l_ (ap0 (bi (gm (R' (FC (aJ (je (e (zM (bte (PG (aK (cG (uA (oJ (bp (RV (dl (aMc (la (v_ (aw (br (AU (bS words_t1_p13_0_4))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def words_t1_p13_0_6 : List Nat := (Nx (be (K (cZ (Zj (ad (nZ (Y6 (mM (xw (g4 (K (aa (bv (o2 (dF (aPl (bC (AJ (p (e5 (z (cf (fm (a4 (f (d9 (o (km (u' (O (kL (Dr (bi (oa (q9 (p (aAv (p (rr (a3 (p (bA (fJ (aV4 (eU (a3r (sA (p (ch (E6 (oJ (ahe (jZ (j (dl (ct (kz (br (ar0 (bv (f8 (aF4 (rX (f (k1 (j (gW (a3 (dc (aP (f_ (e (h3 (e (kY (vT (zE (l (vL (B9 (aFX (pU (aqb (bm (aA (gm (tW (i5 (e (bDV (e (f (bC (nw (Xt words_t1_p13_0_5))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def words_t1_p13_0_7 : List Nat := (j (kz (l (ch (nY (ab (oa (a1W (JP (I3 (aM (aKj (ky (al (au (et (gF (aeM (a2 (au (jM (xe (v (lX (ou (bum (hO (a24 (aSV (D_ (gD (bjd (Nk (di (ac (bJx (a8 (Ko (j3 (bz (bu (Br (bX (gH (NC (br (kR (azf (b7 (h (bW (mQ (aU (hj (y (gM (aq (As (m (lw (p (fL (uM (od (y (v6 (agB (aF4 (tO (R (gW (Bu (p2 (Iu (aR (aC (lz (M (Pq (a8 (fQ (p (aWa (l (bpx (bA (eU (beD (e1 (y (fw (N3 (R0 (axA (gW (mh words_t1_p13_0_6))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def words_t1_p13_0_8 : List Nat := (gN (aSV (iH (cp (u' (K (cG (alT (Aq (DK (ba (au (aFb (au (brl (ok (o4 (he (a2 (ak (JO (y (In (jW (bo (pu (dZ (aQC (ba (a07 (ax (gx (h2 (aJa (c_ (ayR (r2 (ais (dl (auA (cR (aPu (aSy (H1 (se (IJ (aK (cp (r0 (ad (hQ (nV (uq (tt (az (aN (b' (dw (d (a_z (aK (ak (aQP (bqk (lM (i (j (ky (ba (qZ (aSy (av (q5 (y (kD (v_ (aJ (ct (kr (dl (ed (f (aO9 (a0 (aT6 (cG (NG (Y3 (aX (aaU (sh (Iu (aV (yF (aV4 (f_ words_t1_p13_0_7))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def words_t1_p13_0_9 : List Nat := (bG (kh (CG (p (cG (Ob (brE (bQC (s (aQP (zO (xL (cR (bLy (ch (nO (PG (A (cG (bzJ (aOt (A (bQ (fx (LK (Bg (av (oK (eG (K (kR (aL (bdP (n_ (KB (q (pu (cG (uA (CG (ax (amf (o' (Iw (bh (bQ8 (o1 (p (ch (cq (yY (fr (W (bo (Cm (aXU (bh9 (et (ku (dl (dT (p (qs (Bq (ba (aNu (aQK (bPv (mq (axk (aR (i6 (UC (f6 (a3 (c' (gx (mW (a2 (s (Ge (ajk (W (asx (kQ (cI (afD (ur (hj (df (rz (Al (a9 (dT (aQZ (az words_t1_p13_0_8))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def words_t1_p13_0_10 : List Nat := (bJ (fB (K (cq (f_ (d (bfv (E' (n (bda (Tq (b7 (K (fx (ef (ac (gW (Q (oK (jF (iW (o (ac (xN (oK (afX (bjX (zU (p (ig (gW (qU (v (sX (y (l6 (v_ (j (kY (K (XE (a9J (fY (f2 (aE (y (bF7 (f (fH (p (yK (azz (ct (ed (y (g2 (fY (FI (u (afM (h (x8 (brB (n2 (a7x (bfT (aX (a8b (T (blG (aH (f (jN (f (gt (N (nZ (p5 (tw (m (UB (Mv (a2 (Oe (aX (d2 (az (Nm (aeH (Fq (bl (en (Bi (lz (q (aVW words_t1_p13_0_9))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def words_t1_p13_0_11 : List Nat := (aft (a2 (rw (uh (qf (kR (axV (b7 (S (gm (lx (ah1 (r (bo (c' (pJ (Z' (b7 (aBd (hL (E (d (aln (di (aj (bMx (ma (d (bJ (Aq (hY (dq (d (LI (p2 (Iu (y (S (bB (hc (DF (Ya (bu (dz (d (dU (f_ (d (zf (gI (s (S (bu (rk (bOt (gQ (d (bC (gQ (K (dm (sA (S (Db (w (bOP (Ck (bz (QM (eY (d (Sr (FE (bzy (qP (mQ (i (n' (Nx (S (e3 (d (jK (S (a7A (fY (hM (d (cT (oy (cG (cD (d (uN (a8 (K words_t1_p13_0_10))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def words_t1_p13_0_12 : List Nat := (bg3 (a5 (aqp (J (bJa (bU (aZe (s (hY (EN (ne (bh (cT (ajI (bo (dZ (dy (aO (bLv (dT (bIY (kY (xS (W (d (cf (wC (au (el (b_ (uK (C (aGR (wh (bOs (bI (dZ (EW (d (axj (d (tf (hy (bvQ (aR (b2 (TZ (o (bx0 (af (au (aJl (fr (acg (Pt (Fg (a' (wH (baF (a1q (V (K (apP (ea (Nl (W (p words_t1_p13_0_11)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def t1_p13 := p1 442 307819752703933 1253 words_t1_p13_0_12
-private noncomputable def t1_p16 := pZ 621
-private noncomputable def t1 := mB 109 123 50 55 4 6 8982 0 24150977774237760 139159620349666560 77478663458112480 630729335448079680 2025601380398145600 #[4415958,3168470,2603807,4088851,5819209,4009458,6809874,3937055,3168470,2737693,2537464,2531903,15565421,108957920] #[t1_p13,t1_p16]
-private noncomputable def words_t2_p11_0_0 : List Nat := (iZ (ky (u (cs (aIm (awU (a6 (Ob (a2 (au (QS (gj (z (aqc (d (au (aFb (ao (XV (aI (bjt (A (asY (R (QC (fY (ahO (iT (bxY (l (bR (a1 (bKi (FL (KJ (anV (M (jW (ao (gU (aaN (qf (agK (ac (bxY (p5 (bG3 (axi (cC (tI (a4K (aqt (cu (bzg (axi (bR (a1 (P (f6 (P1 (aW (O7 (ahi (Rq (acQ (Ln (df (a02 (ag (W (nc (ag (aLe (d (W (atT (hC (h (aT (acs (bg (bf (W (gS (At (P (JE (l9 (gS (auy (aA (cn (aF (akN (gf (bd []))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def words_t2_p11_0_1 : List Nat := (LI (se (E' (a8 (agd (f6 (io (q (iQ (b' (b0 (b1 (Xe (A (ay (gB (uA (iu (ay (kY (fs (bv (e' (ag (f (d (ck (a8 (ac (gW (v (N3 (r6 (y (aTl (af (g5 (FU (ck (a8 (jZ (l3 (Qk (bz (e' (bn (Gm (aee (a5o (aKL (jX (bY (aF (l9 (eP (oO (aY (l9 (aZl (ar (n3 (bAM (pE (H (kJ (a_ (Cu (acQ (pE (W (biO (aj (ln (afF (lg (l (l9 (adQ (j5 (om (aH (bo (QS (aK (gx (sb (a0 (BQ (gt (aL (BQ (om (az0 (aM4 (aqc (O words_t2_p11_0_0))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def words_t2_p11_0_2 : List Nat := (dl (wy (o (ak (aFb (aq (arX (fZ (M (fh (n (zw (bJD (bMO (b5 (K (IU (ay (baT (Ij (b' (bu9 (u0 (fs (P (dl (b5 (H (S (tb (tI (bkr (b5 (aw (boV (GT (ay (et (gv (cX (hR (bw (zi (alK (b0 (bc (jU (Y3 (buE (tI (pn (ha (bmq (OK (Dn (dz (ay (zE (k (eq (bG (aF (rE (bf (wS (fr (aT (bmq (gt (aL (lX (g5 (atO (gS (Ae (aK (gx (om (i (lX (gy (aN (qZ (aqc (bh9 (aFb (v (Vm (f_ (j5 (aqc (aN (k5 (q (ha (gx words_t2_p11_0_1))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def words_t2_p11_0_3 : List Nat := (Sr (FU (nG (a8 (d (bY (rY (bkz (cE (eP (iL (ay (bv (sA (bvR (n0 (eQ (Oe (ig (Ob (N (au (QS (aW (ak (mm (aqc (ac (au (BJ (bg (ba (z (OK (Ck (fT (w (m5 (amP (a8 (d (rx (a2 (q3 (q (w (ky (w (ZN (a' (pt (tt (aF (E (ej (w (bEA (d (wp (cD (aq (bd (d (aLE (aD (d (ks (au (d (vt (t (ag (ka (x8 (JB (O (US (apV (fD (ahk (hY (cb (bs (lN (uT (on (aK (aDL (Sw (b8 (bh (z (tI (mW (aR (eq words_t2_p11_0_2))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def words_t2_p11_0_4 : List Nat := (nV (N (xm (kJ (aL (Q (SU (gy (N (ZN (Q (aaj (K (akT (om (al (bo (xb (aL (ej (zO (Dh (gy (d (ado (eQ (N (bGj (DK (ac (aiB (dH (a8 (gt (ag (lX (mW (N (m2 (GD (aaj (m (qZ (c (pt (gy (brE (w (q0 (di (dZ (ch (E7 (aOZ (Ae (h (b' (gy (l (akT (gt (T (aL (z (aC (dv (KU (O1 (aa (l (ba (TW (r (aMa (aa8 (gt (bh (lX (kR (A (lX (Jd (aa_ (dz (d (fD (xL (de (aP (aCS (fZ (sL (hM (ay (BA (w words_t2_p11_0_3))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def words_t2_p11_0_5 : List Nat := (bgj (be (NX (ai (asd (bb (cT (NA (aXt (b8 (j (aD0 (aOB (a_ (oJ (n0 (dQ (aZ7 (d (dt (U (S (hm (aNh (r (lX (QG (bvQ (a2 (lX (oI (gy (kP (bgS (qP (fr (ae (bo (Db (bx0 (K (au (de (ah (S (m4 (qP (CC (ay (qZ (S (Bm (d7 (z (aXt (hI (ln (gy (ag (qZ (DK (ag (akT (fD (UC (SU (FA (d9 (p (Sy (aM (d (fD (UC (bnO (qP (jz (aFJ (aN (yD (eY (bx0 (m (akT (j5 words_t2_p11_0_4)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def t2_p11 := p1 442 417870653961045 1239 words_t2_p11_0_5
-private noncomputable def t2 := mB 37 60 79 84 5 6 9008 0 40068666148525440 337633117944343680 64202488522495680 604580084485980480 2248594492455476160 #[5003857,3606489,2749927,3717535,5235911,4554182,6422641,4479678,3606489,3000781,2543308,2202321,14117947,98825599] #[t2_p11]
-private noncomputable def words_t3_p9_0_0 : List Nat := (av (v4 (ai (G (n3 (ep (xa (hs (rj (uQ (bu_ (r5 (a5 (bG3 (iu (Q (co (i (cn (bk (nv (R (kM (z (l9 (adQ (j5 (lj (ams (fH (eu (ic (aw (x6 (eu (l2 (aL (bQq (bl (m (cZ (eu (hm (j5 (df (lU (aKL (n (j (l2 (ab (hs (l2 (W (gD (iu (aO (a' (rW (A (cn (aj (akM (aX (b0 (dt (bc (bG3 (gS (HL (ao (bZ (a' (bbJ (QO (L2 (M (cb (P (XT (am (brP (ayx (qq (hC (a2 (be (W (iu (ar (ba (oX (G (byk (W (J []))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def words_t3_p9_0_1 : List Nat := (u' (bk (m' (z' (jp (cB (qP (rz (o' (fT (d (rL (fs (jT (AA (d (fs (dU (Ko (e' (az (JV (j (ck (ap (uU (W (jk (aHJ (yc (eF (bo (ec (yw (bcs (ab (e8 (cC (aU4 (aQ (PR (mq (jx (ay (oH (zv (cI (ay (bv (j6 (ay (Sw (ep (md (ay (iu (tE (d (jO (zv (ay (fs (tb (ep (md (fs (fw (bz (iu (p (ea (bKH (eu (u0 (fs (cp (oW (aa (aMi (fs (bK (eV (S3 (e (cd (bb (aYt (c' (pj (jp (av (xa (hs (a8 (uQ (b0 words_t3_p9_0_0))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def words_t3_p9_0_2 : List Nat := (aT2 (a9t (dc (aq (xa (ay (rj (Ly (NY (bB (Ck (a8 (gQ (ay (gM (p_ (tp (w (ma (ay (BL (qo (ay (d5 (ay (kf (ay (de (f (fs (oZ (aK (a2 (a8 (ay (bP (o (d (fb (de (a3 (bkz (ig (cC (eT (hj (aZH (nb (Gn (jI (zv (d0 (ay (iu (ku (d (qw (ay (ji (vR (lV (w (d (ay (S (tc (aJ (iV (a5 (d (Gj (bi (w (q7 (aq (w (ks (aD (sG (w (ct (cT (kM (aG (bc (q8 (cC (d_ (ob (r (n3 (aif (q (dG (aL (e8 words_t3_p9_0_1))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def words_t3_p9_0_3 : List Nat := (atj (d (d0 (w (dm (j9 (d (lh (w (ch (H (q_ (Vc (bgM (ki (bk (bz (bn5 (oK (sG (dH (fO (sG (co (aF9 (a_Q (w (cC (i3 (sG (ea (sG (dQ (bGp (dQ (sG (oQ (j5 (dp (aiI (aF (zv (dI (aon (ay (iu (aD (bn (We (dk (aiI (aE (sG (cI (ams (w (Bb (ay (Cl (NR (aR (HH (ao (azi (ab (iL (ay (zC (w (lw (ay (cq (w (dt (an (ay (ji (bz (dW (bpl (dQ (II (lc (qy (ay (y4 (o4 (S (fH (ay (jK (bvR (c' (az (a5a (q words_t3_p9_0_2))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def words_t3_p9_0_4 : List Nat := (aqJ (ar (aR (acU (M (asd (A (d (NA (aXt (aey (ad (aCf (a_ (mC (De (hY (Ev (amP (aD (ZE (hY (dt (aY (Uf (H (hI (fO (w (pb (rC (zt (We (bfd (w (Vl (f2 (bC (i1 (d (lI (bir (We (p0 (pt (iu (V (au (iL (w (iu (hM (bBp (US (xS (ar (aGA (e3 (pt (H (S (hY (cT (rQ (n3 (ee (n3 (dF (B8 (wO (am words_t3_p9_0_3)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def t3_p9 := p1 442 371415245229866 1275 words_t3_p9_0_4
-private noncomputable def t3 := mB 33 59 73 78 7 8 9038 0 48301939636523520 289468433315573760 79605573403777920 547461701959224960 1931510334689681280 #[4809451,3477240,2679928,3460720,5675758,4378161,6182703,4306912,3477240,2910431,2494017,2212284,13348480,93439331] #[t3_p9]
-private noncomputable def words_t4_p7_0_0 : List Nat := (cP (iY (jG (ck (az (iB (gd (qn (Aa (jZ (fl (ja (bL (N (W (afF (bkA (bMP (tM (ak (Pe (fl (cP (j7 (fH (l1 (a5p (aO (pQ (vw (aH (bfM (a9Z (a0S (ao (fl (auK (aNc (g7 (ar (bJ8 (gZ (aA (l1 (eR (aK (M (mb (bc (B5 (mR (S (ap (j_ (aI (aij (bc (agl (aW (dR (h5 (asS (ar (blR (Hn (W (dM (i1 (D1 (A (jb (dg (a9 (G9 (ae (bdb (u (ix (hC (bi (jU (ab (aj (ajI (av (aIn (fl (awW (E (es (fO (fl (V3 (bb (E0 (H []))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def words_t4_p7_0_1 : List Nat := (bY (aBY (N (yW (E7 (bd (i2 (ax0 (rd (E' (W (ch (E6 (o (vc (kC (cH (aj (dT (O (y4 (V (RC (aM (lT (buj (ao (cy (dU (aJk (ie (bd_ (O (s5 (aR0 (ds (Tl (boV (dJ (ap6 (mf (r (eb (R (aiJ (qc (zU (bME (ae (ae (jO (dR (aC (rJ (a2Z (aa (ae (aWa (al (sv (aIX (eS (aJh (f8 (dM (e4 (aL (qy (an (la (BY (a7 (ng (aP (aJi (an (oo (DC (ax (lI (dM (f3 (aE (fG (f3 (ak (cy (e4 (S (KK (ax (bR (aT (fP (cy (bN words_t4_p7_0_0))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def words_t4_p7_0_2 : List Nat := (bL_ (a2B (H (k (dq (Nk (H (ff (kW (r (e4 (bz (aL (n (bc (Me (Aa (fo (Xf (ic (bk (dk (r (H (uR (gS (hg (ch (aYT (adU (gQ (Bo (bKX (iL (aC1 (KK (h (cI (r (wD (a1R (qc (hg (ge (dO (e1 (O (auK (aB (dJ (av (O (bB (f8 (ae (cH (KK (bi (cD (O (mf (ae (bv (iL (dM (dm (T' (aQ (z (uR (Xq (QU (dT (N (hb (al (oH (ae (aSh (DC (aL (beQ (dT (cj (ic (al (kZ (l2 (aS (an (ja (cI (an (a0R (ad (atk words_t4_p7_0_1))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def words_t4_p7_0_3 : List Nat := (cP (fo (IH (J (nc (k7 (gn (R (aeH (aj (ng (Mb (gj (yv (n (hU (O2 (p (rL (aOv (aI (G (ki (am (cB (D1 (f (hL (be (k (abX (N8 (kY (bFr (y (ZK (m4 (n (r4 (u (o1 (aL (aag (z (k4 (kY (Vg (ks (aa (KA (n (cI (aMy (n (QM (auM (fP (cj (ig (gn (p (bc (i9 (j (bEA (kC (wp (M (aPP (h (aLE (aP (hG (gb (A (mr (aKK (ay (fk (al (dx (o3 (blq (tO (Ng (F (QM (alf (FM (on (bg (Hu (dC (ej (ab8 (qf words_t4_p7_0_2))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def words_t4_p7_0_4 : List Nat := (aMP (bl (NX (aJ (bef (aN (jc (aA (jF (eL (cP (d8 (aT (bDn (p (cO (aP (h6 (aC (oY (R0 (el (nC (ap (gk (ag (gd (aky (ma (h (ajC (h (axS (b (oY (E (b (et (iu (aL (bc (J (Rr (f3 (aM (ca (r4 (oF (d7 (cN (R (G9 (hx (gb (a' (M4 (E (dy (aW (eX words_t4_p7_0_3))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def t4_p7 := p1 442 315483103642923 1275 words_t4_p7_0_4
-private noncomputable def t4 := mB 155 170 54 56 9 12 12845 0 41989744526467200 144562710390998400 211303763397023040 932607678112128960 2835009987959580480 #[4782490,3021451,2294582,4383950,7515339,3532810,6408242,3460403,2710864,2282586,2032840,1976487,14647405,102531807] #[t4_p7]
-private noncomputable def words_t5_p12_0_0 : List Nat := (F (X_ (aC (a (ga (he (aop (he (aqb (IM (aa (fC (cw (uF (JC (zw (wR (bh (bF (bc (B9 (abk (mM (By (J (Rz (PN (aR (R (eA (a5 (cV (aL (oi (Hs (wn (eq (bk (w (aI (mZ (an (akK (a' (a (kY (wR (bi (bk (jW (C (bAw (aW (ap (eW (aae (am (p5 (wR (aR (v (rP (j (hC (W (ci (bD (a2 (a (If (aQy (BC (fC (dl (s0 (O5 (aB (a0 (t (PW (a4 (hC (V (G (bZ (s (arA (wQ (ci (E2 (n (aU (bB (aKY (GX (az []))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def words_t5_p12_0_1 : List Nat := (aH (av (pc (aiy (bv5 (aYl (bj (k_ (d (AL (qJ (a_n (mz (aA (gm (pc (azf (bc4 (aGx (eh (aa (bW (bcK (A1 (b0 (al (F2 (wR (aJ (P1 (ax (aMo (o6 (qn (kp (alK (ahn (f (PK (fU (fh (a' (IL (Q (eG (am (bp (Ye (cu (bk (aaL (PN (bb (V (cC (a3t (br (kl (aee (gd (Qy (br (blY (b5 (aT (ik (aYx (aG (bfe (tZ (br (bxW (a (aci (cC (eO (b0 (W (tZ (gG (br (bpQ (a (bf (aV (T (cu (bi (tZ (br (a49 (GX (ao (OP (H (jD words_t5_p12_0_0))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def words_t5_p12_0_2 : List Nat := (df (C1 (gN (a6U (u (bP (bi (ds (apu (wz (bu (j (bvu (bu (Lk (q (kp (bu (eY (am (a8d (P9 (bc (rO (kK (uZ (PM (aa (a4x (bgY (lp (bM (oN (wR (aL (Qh (Q (a8 (gN (br (k6 (e (bP (bi (P (nq (qe (kp (cZ (ag (bE (a2 (aDo (a (ga (cc (r (gm (bj (bf8 (he (a' (aMZ (ek (aQ (lR (cm (ae (bW (ou (a9 (nZ (cm (U (ah (sr (c_ (ag (ka (cc (a2 (A3 (akZ (bW (c_ (Tw (m5 (Wy (IM (av (bdt (bx (Ky (fC (gG (bx words_t5_p12_0_1))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def words_t5_p12_0_3 : List Nat := (lR (ve (ag (a_N (mL (ag (Nt (ao (b0 (aL (iA (v0 (mU (K (a59 (oP (ac (qS (uX (a (jj (ac (jN (air (Q (air (Q (j (ue (zQ (a3a (D_ (azx (aA (ag (V1 (bvM (aw (d0 (Ir (r (Q5 (j (a7x (PX (cp (Ht (bwO (sB (am (bl0 (a4H (Nt (aF (kC (cb (aU (eJ (ge (ik (Ti (h2 (aY (cs (cc (l (fx (Gi (qp (a4l (akr (bN (cw (bo (fd (h2 (N (ka (cm (G (bW (z (YP (ru (cL (a6f (df (tU (ag (bu (TY (ag (nT (Ws (pH (n4 words_t5_p12_0_2))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def words_t5_p12_0_4 : List Nat := (dt (ac (AX (aAk (F2 (atP (aG (w (ks (aO (w (amp (ar (iC (AD (p (gd (Qy (P3 (bb8 (aa (E (baE (ga (Zb (nF (azN (a3s (ds (ac (h5 (kF (F6 (eY (azN (bmU (fC (aGv (bj (gt (axV (alF (E (pC (qJ (Aj (ac (oD (Rh (ar (kK (a (a9T (CE (aXf (i6 (y (sb (au6 (aC (Kp (axV (gt (acg (Rt (biB (O8 (Qh (bmQ (de (aM (bnk (WL (ag (eD (ag (nT (lp (ae (iP (bP (a1 (f (uW (df (ig (adf (aJ (pA (BU (ax9 (fe (bo (ka (cc (bf words_t5_p12_0_3))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def words_t5_p12_0_5 : List Nat := (aqJ (aV (be (Tb (ar (Ua (al (cT (Ct (aJ (bvH (a (lh (aZK (ab (a8n (bHy (wH (aA (dN (FO (aA (R words_t5_p12_0_4)))))))))))))))))))))))
-private noncomputable def t5_p12 := p1 442 454945741968256 1231 words_t5_p12_0_5
-private noncomputable def t5 := mB 183 197 57 60 1 2 6624 0 7547205304590720 167204230319775360 30549026108981760 1080292152672925440 3530001686830782720 #[4752104,2964733,2205581,4389495,5327574,3899024,7188551,3816836,2964733,2288991,2107117,1974872,16430969,115016755] #[t5_p12]
-private noncomputable def words_t6_p15_0_0 : List Nat := (B6 (ao (bR (bM (cj (ab (aIj (bi (ec (aLf (K (nD (Ya (TK (a39 (iQ (fx (lo (apf (z (mi (am (fZ (IF (yc (ck (aW (jn (bua (aW (eY (apu (el (jQ (n (bOE (u8 (bvz (lR (aZF (cC (v (lR (bV (w (beX (UZ (g4 (lR (cm (P (kG (h8 (bB9 (qj (z (a40 (dP (ak (nl (d' (bT (bB (aB (l (nl (N (bL (aF (dP (aW (aKG (xP (y' (cx (bx (QA (M3 (a2 (azv (ln (bGh (EU (Fb (jW (fi (bR (aB (aB (bD4 (a4 (dv (qD (d' (kD (Sd []))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def words_t6_p15_0_1 : List Nat := (a2W (aN (aRz (w (xn (n1 (av (aG (fr (a_D (fM (Pv (cR (EZ (NU (ac (rF (y (gb (bCR (ky (xJ (de (l (ac (Cl (ayf (rY (eu (aM4 (avG (bSd (aKT (aO (q (A3 (h8 (Ld (bh (lR (Ov (aB (c_ (AT (de (ah (bnk (TW (bb6 (lp (aT (jB (bkw (bHZ (ww (aS (D2 (aK (ix (dD (M (x6 (df (iU (aqc (bDa (cc (bKQ (Jp (am (ky (aN (yn (ma (ag (aja (ao (cm (r (N_ (nU (y (aK6 (p (iM (p (n (aov (tn (ag (vM (a5 (am (bei (J (a8a words_t6_p15_0_0))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def words_t6_p15_0_2 : List Nat := (atM (ai (bi (BM (ad (aB (bwv (S (v5 (Qe (b (EO (aCr (aX (eM (og (ad (d words_t6_p15_0_1))))))))))))))))))
-private noncomputable def t6_p15 := p1 412 594738217104161 1218 words_t6_p15_0_2
-private noncomputable def t6_p19 := pZ 615
-private noncomputable def t6 := mB 124 137 50 55 1 3 6659 0 11646688188192000 139159620349666560 38156194086557760 680643605020219200 2250369926630838720 #[4693731,2612842,2545846,4338145,4803189,3813543,7145098,3704584,2572228,2513620,2421659,2374571,16331646,114321493] #[t6_p15,t6_p19]
-private noncomputable def words_t7_p9_0_0 : List Nat := (j (nT (brm (N8 (xR (ef (y (ic (aL (nc (y (l2 (aA (e (ic (ax (ca (H (ds (a7Q (buZ (W (ma (J (gN (YT (fb (bh (l9 (xR (iC (y (l2 (au (j (ic (bd (ak6 (l2 (C (j (l2 (C (e (gS (gs (Q_ (e (cC (h4 (bJL (iY (E9 (ed (N (YT (bwl (W (lU (x0 (hb (aE (OP (aE (hh (d (aEO (bd (SC (aw (u (cP (r (bP (ar (O (cV (F (Mx (G (aAT (ij (ai (aQy (aN (a (aSu (c (W (lh (N (Zz (a9 (W (g7 (ar []))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def words_t7_p9_0_1 : List Nat := (avD (ax (aL (acU (y (Ua (ci (a2n (W (si (aZK (W (aOB (n7 (aOB (lj (bSr (dz (aZ7 (hY (Kc (S (jN (Fg (ar (S (TL (lU (K (ic (p (zU (p (amx (f (oV (bk (hL (aS (Sh (uj (rG (oQ (w (ma (oQ (d5 (aeB (S (aBD (fb (aI (fo (p (gX (cC (d6 (bc (i9 (a1 (te (az (eQ (ay (B (Bk (a' (aDC (b (dD words_t7_p9_0_0))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def t7_p9 := p1 442 367228452464116 1271 words_t7_p9_0_1
-private noncomputable def t7 := mB 94 108 62 67 10 11 11528 0 51578090089766400 210789155284416000 133902339533260800 701432597594918400 2216407562814988800 #[4426653,3169061,2436816,3837750,6458790,3831627,5971184,3765512,3019060,2535296,2202572,2026565,13648415,95538880] #[t7_p9]
-private noncomputable def words_t8_p9_0_0 : List Nat := (Ad (tE (w (ma (ay (fw (Gn (d (cq (i6 (jk (bC (e' (bs (su (u (Sw (FR (V (eu (aBB (aJ (aAm (eu (ez (J0 (aX (jr (y (l2 (A (aKL (cI (aKL (d7 (S3 (a_B (aKM (bR (R (qn (a4_ (dc (U (o2 (bL (aS (Cw (a1i (bx (uY (r (acW (c (j_ (aI (bgv (Xv (T (y (h5 (C (jh (j (rQ (bku (am (gu (oz (aaL (am (cC (kB (bnQ (j7 (dg (aW (asD (a7Y (aG (ir (bg2 (aM (Y4 (H (di (dz (cC (dF (J (Em (f (cu (aD (W (l0 []))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def words_t8_p9_0_1 : List Nat := (bgj (aa (Tb (N (asd (b1 (aMK (yx (aR (oQ (ff (e1 (aCf (jH (aCf (i5 (aCf (a_ (hM (S (H5 (xS (h (d (jz (d (cC (eT (qy (bMy (p2 (Nx (n (ox (d (x4 (ac (iu (FG (f (hL (M (aAc (bB (M5 (bC (ao (iL (w (ez (ln (S (dW (sG (dQ (a04 (Um (S (fo (pt (cC (S (cT (b0 (aG (kQ (v0 (ai (eQ (bU (K (Bk (aR (baA (fH (xw (gn (d (li (d2 (bs (tW (uT (ee (ob (d (YV (dB (dG (f (e8 (CO (b words_t8_p9_0_0)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def t8_p9 := p1 442 343231137946663 1275 words_t8_p9_0_1
-private noncomputable def t8_p11 := pZ 615
-private noncomputable def t8 := mB 79 93 62 67 7 9 9745 0 44168140819507200 210789155284416000 97264243998480960 587813342514916800 1920009493196539200 #[4453190,3188674,2499185,3581182,6139167,4008967,6016129,3941755,3180376,2687919,2357226,2212615,13751147,96258001] #[t8_p9,t8_p11]
-private noncomputable def words_t9_0_0 : List Nat := (o (pE (b (jt (ou (aKX (cc (a2 (fi (as6 (a2M (FN (eA (hX (gY (bu (arU (uk (bua (ae (asT (B4 (KA (kS (a' (zi (pu (ko (mG (af (cn (a' (bdc (aRp (dD (aV (pE (aw (ee (dG (G (D6 (GA (aP (im (b8 (p (a_ (cF (bt5 (dj (t (gj (f_ (wL (bn (bs (nf (aH (kr (wL (aR (ai (Br (C8 (i (bcK (Cs (ab (dj (l (hV (Su (bQs (aJ (bZ (t (ayV (aHt (bY (i (dj (a2 (fa (wB (vV (p (d8 (sX (wL (bh (HQ (O (i (la (Kr []))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def words_t9_0_1 : List Nat := (a8X (aYy (mE (bF (ayn (abZ (sb (aop (blM (u (am (Ms (aYy (E (gt (bMC (afB (al (dQ (P4 (aQw (ot (y (g2 (aYy (ab (Xy (jO (xW (di (cS (aQj (bck (ky (aJV (brC (dP (al (avs (J (aaE (aF (v0 (e (PS (K (Bk (k (ac (vM (a0 (y (jq (ne (V (j (H4 (bnM (aQj (Wa (am (he (aLi (d2 (aK (dj (U (Rx (Py (ar (b2 (bBF (aEl (aq (ab (wn (e9 (al (on (a4 (hc (ab (ik (TK (bu (dp (aWH (C5 (bh_ (Q8 (W (aLb (AA (aSa (aXp (cV words_t9_0_0))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def words_t9_0_2 : List Nat := (aS6 (aD (bi (Tb (iT (iV (aU (cT (v5 (buw (aQ (S (hZ (av (D6 (d8 (e1 (Fc (ab (bH3 (a2M (ot (atP (a5 (bNW (au (Zd (aI2 (de (ae words_t9_0_1))))))))))))))))))))))))))))))
-private noncomputable def t9 := mB 163 178 45 49 1 2 5166 0 6037764397659840 108902315604919680 27187089543544800 794777471035905600 2565910457931597120 #[4809277,2563918,2498176,4442085,4745159,3904672,7295056,3793110,2524064,2466554,2376314,2214293,16674408,116720827] #[p1 412 572886190902268 1161 words_t9_0_2,pZ 621]
-private noncomputable def words_t10_0_0 : List Nat := (oY (v (e_ (KH (aj (ae (je (aJF (aD (e_ (cq (cy (PP (d' (FQ (bEI (ix (bMS (cy (cV (ag (gX (ne (ai (J (H4 (S (aGX (N (vi (ao (bjs (xi (d' (amb (ak (d' (bRG (hc (ec (aT (b8 (bc (aLx (er (aQO (an (a8l (aj (awC (ck (z (dC (lk (ih (eR (nQ (Jn (P (bfe (yx (aB (ih (eR (wg (ab (h_ (ad (d2 (o (Jh (bcs (s (D6 (ec (fQ (an (a2W (Vc (a1 (fl (GG (l (xd (rj (vy (bY (r (FR (m (cy (T6 (mb (e (Cn (Q []))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def words_t10_0_1 : List Nat := (NX (Q (Jh (aB (i (iR (ag (S (CB (n8 (a2 (cl (bIh (aF (aD0 (R (b_ (ab (ne (a' (Z_ (H4 (j (bam (b (X0 (Bq (R (vn (Yl (d (bxR (HN (hL (w (ZY (h8 (ma (u (bvf (am (el (dR (i5 (ag (KV (am (ab (r (aF1 (ot (u (rt (v (afH (iE (l (cj (b0 (bl (kC (vo (S (Ui (h (Bk (am (mr (yH (Q (aJN (O (eF (K (WQ (dR (Mn (cZ (btx (VH (aK (ab (aCc (dj (e6 (hc (ab (es (ob (d (Hu (aq3 (b2 (bMf (gQ (N words_t10_0_0))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def words_t10_0_2 : List Nat := (aMP (aI words_t10_0_1))
-private noncomputable def t10 := mB 195 210 39 44 3 4 7330 0 12349940259388800 86518084333783680 77238576011751360 862624862959974720 2686811115991158720 #[4546523,2387636,2331851,4209743,4911465,3726300,6986773,3606079,2353850,2304924,2227750,2087934,15969761,111788302] #[p1 442 320707453098312 1275 words_t10_0_2,pZ 615]
-private noncomputable def t11 := mB 47 58 79 81 9 10 10343 0 61475185378610880 313087653736406400 103241944476953760 609905975354447040 2087042121264488640 #[4640390,3342285,2543015,3549405,5790598,4223136,5954622,4153965,3342285,2777635,2349064,2024676,13067708,91473932] #[]
-private noncomputable def words_t12_0_0 : List Nat := (m' (jx (al (d_ (f8 (aqv (aNz (be (h7 (j (Wg (aL (d2 (aE (aDJ (K (px (bhB (an (F_ (a0 (i6 (N (uK (u (L0 (a7 (bA (oO (aF (jb (bX (Ko (j3 (FI (a (ck (bo (rZ (bn (ih (aTK (aH9 (R (S (jD (ac (OB (au (hD (bn (m' (ds (dv (bcP (bM (akY (qy (bAz (mh (RC (T (n5 (fG (cq (fl (kd (cq (yN (o (UV (brt (dB (h_ (ad (dg (aW (aR0 (eR (aK (ax (yf (al (fG (bK (mR (a7 (bC (aE (aDM (fl (aM1 (aM (aR (L6 (V []))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def words_t12_0_1 : List Nat := (m (bB (f0 (bdy (k (kD (xA (y (hL (bM (Sp (Bi (lz (EK (be (bkX (FX (p (QM (ox (ahY (oy (lk (r (VP (j (jI (u (rT (aw (r (X8 (j (bDA (tV (Ui (hx (aC (rT (k (M4 (uh (aa (fk (d (mr (bB (dG (aR (bam (k (abx (V (n (vi (aE (aOk (f2 (aXI (dR (fw (cB (az (btV (Mx (dx (dU (dJ (bG (dR (cH (ahX (F (eW (ZL (ay (fb (aw (iV (ay (eW (iU (c' (Nx (h (hg (li (cb (b (sv (s9 (b_ (lz (Q (ob (aV words_t12_0_0))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def words_t12_0_2 : List Nat := (bcO (bw (aqr (aI (es (yw (aO (y (t' (E (hY (eL (WP (a6o (i (eM (pv (bi (cT (bJ (dG (a2 (dJ (am (cl (pu (j9 (af (Yq (R (ako (f (af (ako (aG (l (uN (W words_t12_0_1))))))))))))))))))))))))))))))))))))))
-private noncomputable def t12 := mB 147 162 33 38 5 6 6978 0 14819919072069120 63053234027804160 94219680541415040 577444623470774400 1769520824035516800 #[4169903,2817681,2738533,3635932,5971869,3478831,5737149,3395206,2769652,2700604,2592867,2401276,13113478,91794310] #[p1 442 205191077031751 1275 words_t12_0_2,pZ 615]
-private noncomputable def words_t13_0_0 : List Nat := (wL (aQ (aD (up (ba (bFH (oP (wL (bk (ad (eA (aU (arU (Kk (ab (pE (aP (dS (hc (i (aAS (ae (aYQ (dP (F (aKJ (aZV (dj (m (kj (bFG (dj (d (nM (Z9 (ko (sk (e (t (d2 (b1 (kS (ag (ee (hD (W (EO (dB (ln (gt (bIU (dj (T (Ak (J (Ew (aN (e7 (bGm (b6 (b2 (di (M (hj (wL (w (q (hz (bU (cH (pV (ba (bEa (iy (au (gK (bd (p (dj (aB (eT (uy (Bd (ar (uL (aO (wL (a' (bM (v9 (af (hU (lQ (aA (aCN (apr []))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def words_t13_0_1 : List Nat := (um (j (gy (w (yn (lJ (dD (N (dj (a5 (me (B (aH (nf (ar (mX (on (N (aj (bEs (u6 (sb (auX (E (he (bmU (sb (asU (E (he (aAk (Q8 (d (lU (ad_ (a_N (wi (gG (jM (f9 (aci (arT (jO (ag (wv (bs (uG (bcK (ER (Uq (aB (z (bmK (aJ (jq (dO (bMi (Kf (azy (aOI (aJ (HS (h2 (Ki (cc (aNq (aOI (ao (Xy (ce (aHC (cc (bDq (bP (bo (kS (fk (a9 (amw (f6 (ka (aAk (F (xp (as6 (Qb (b6 (an (r5 (au (wL (aN (ad (nf (p (jd words_t13_0_0))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def words_t13_0_2 : List Nat := (aYs (V (xK (bh (V (Jh (aD (S (jc (d (abI (eo (hZ (aW (aIy (aA (bgO (aW (Fc (ab (F8 (aNh (aRO (ab (bwt (b1 (tK (LA (atP (ad (aI0 (anM (a0 (tK (gy (Cs (Jv (aKX (iK (bb (aW (bDx (de (K (adi (gt (FS (eF (y (p4 (a30 (gt (asK (re (bM (VI (IZ (rF (ac (bNq (y (p' (aK (j words_t13_0_1))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def t13 := mB 179 194 45 49 1 2 5072 0 6037764397659840 108902315604919680 29382639953626080 870523650157339200 2793148995295897920 #[4687973,2436505,2294065,4329651,4535824,3788284,7103028,3670690,2436505,2266884,2189073,2048448,16235487,113648381] #[p1 388 630551542683074 1152 words_t13_0_2,pZ 615]
-private noncomputable def words_t14_0_0 : List Nat := (bbb (ad (aek (ap (bKz (U (S (v5 (Qe (K (D6 (e6 (iR (au (aI0 (s3 (bc (dZ (dy (bU (y (qS (al (WQ (ag (iE (j (dk (WB (u (mX (aB (ox (hs (gb (K (e_ (SX (bbc (aB (an (b9 (al (aB (VI (e_ (iM (bd (a (VH (aB (BM (S (Jh (A (aU (iR (P (Uh (aPB (ae6 (B (p (hZ (aw (iR (aI (OM (vb (v (R (bMX (aK (VH (aX [])))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def t14 := mB 211 226 39 44 1 2 4881 0 5351654894509440 86518084333783680 33430686022213440 916141193244052800 2889349819032669120 #[4740027,2429764,2336493,4380935,4633434,3822831,7167805,3699514,2369124,2309513,2232186,2092091,16383548,114684807] #[p1 482 279331740789489 1275 words_t14_0_0,pZ 615]
-private noncomputable def words_t15_0_0 : List Nat := (bcR (aw (aek (aM (dC (ayC (E (ac9 (rd (a (ak (azv (bK_ (qP (et (sL (aa6 (aW (w (sF (bz (aW (ad6 (aF (bkS (bir (mv (bq (z (bij (hc (bA (jJ (z4 (h (ay (aia (dG (P (B' (dy (al (ay (alY (i (ahx (ci (ef (ay (Ni (S (bX (oO (bh (dB (B' (BM (aK (d8 (t' (aS (w (eR (AN (aoz (ae (ay (bB (co (w (m (ne (ba (ay (dm (Ul (r (Dg (a7 [])))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def t15 := mB 45 70 45 49 1 2 3321 0 6037764397659840 108902315604919680 12367124275496160 283490761966228800 1032050330722566720 #[4685380,3498544,3379140,4123798,5755679,4003472,6659688,3915896,3425910,3322444,3163221,2886555,15054449,105381109] #[p1 482 318862194108055 1262 words_t15_0_0,pZ 615]
-private noncomputable def words_t16_0_0 : List Nat := (aR2 (aW (az (NX (l (dO (ak9 (bx (Fv (jU (W (ad (en (a8 (aO (aP (dJ (bU (y6 (aC (qm (c (wf (Go (bU (pI (bv (d1 (Xt (y (cN (y (hL (aj (dR (G2 (ahx (ag (zo (aEL (xP (yc (wp (Nb (v (Je (pX (nP (a8 (sp (bI (ei (y (aP (uW (h4 (H9 (h (iW (o (eW (KO (eW (LC (bG (bP (a7 (iA (bX (xE (co (G (aV (d2 (aH (eT (sY (dI (dG (n (rS (u7 (k (fa (Ik (bOD (yx (n (tk (Mn (cB (Q1 []))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def t16 := mB 116 130 27 32 7 8 5495 0 13584922736330880 43293358870243200 101252250272454720 390034582040829120 1175180927444988480 #[4527724,3213587,3105386,3956071,5796134,3804475,6220301,3719683,3147780,3053972,2909462,2657924,14217824,99524741] #[p1 442 312779406869225 1275 words_t16_0_0,pZ 615]
-private noncomputable def words_t17_0_0 : List Nat := (btU (aL (v (aqp (aj (SA (Xz (oK (jU (oL (a (w (aei (apO (Md (aF (cO (ag (NY (oc (gI (dJ (bo (R (ez (f0 (s (Xc (gk (N (G' (d7 (kA (M (iR (F (e (jT (y' (d2 (aj (apO (PQ (e (eR (bI (di (agf (eY (J (qs (d1 (i (s (E_ (bg (B (jy (rh (aF (n8 (ap (m (vK (yf (bh (n (bHt (B (bo (og (aL (axX (aS7 (ae (r5 (j (bc2 (f2 (nA (ay (bZ (a1 (au5 []))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def t17 := mB 86 100 45 49 9 10 7521 0 30737594614138560 108902315604919680 105814844655512160 474914508251874240 1458122588280630720 #[4118829,3222682,2634367,3506721,5857350,3730558,5430611,3665824,2990194,2642846,2551280,2551280,12412819,86889700] #[p1 442 261668927289242 1275 words_t17_0_0,pZ 615]
-private noncomputable def t18 := mB 243 257 33 38 9 10 8438 0 20171547788851200 63053234027804160 251338125931060800 930343624157367360 2796108053794603200 #[5191410,2719312,2125680,4758793,8157927,3472723,6045775,3130145,2226264,2101135,2030785,1903330,13818909,96732334] #[pZ 541]
-private noncomputable def words_t19_0_0 : List Nat := (aqJ (ax (az (acU (al (dv (t' (n (ac9 (A (bQ (m' (aO (P (av1 (cO (j (NY (pp (f2 (yf (an (S (aHV (dc (O (oK (aZj (U_ (cO (a7 (j (oy (d1 (aS (oO (bn (kQ (cb (ao (rL (u (eR (D1 (C (ajY (Jj (aV (cu (E (IL (aq (tc (ag (aar (aP (h (eR (jp (aq (bU (dJ (G (m (bA (co (u (aX (og (bn (n (nX (aQ (aj (n8 (ap (ae (aY2 []))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def t19 := mB 70 85 45 49 9 10 6545 0 30737594614138560 108902315604919680 91406598984665760 403902465325530240 1245086459501598720 #[4197793,3291621,2723286,3509609,4933794,3790123,5534724,3727005,3065480,2731603,2659845,2659845,12650790,88555504] #[p1 412 365113070809793 1275 words_t19_0_0,pZ 615]
-private noncomputable def words_t20_0_0 : List Nat := (yr (aW (yA (aU (dO (iW (aK (A (az7 (ai (aDh (iR (aE (jF (c' (aB (aN (lG (bU (dZ (dy (O (d6 (avU (dW (a_e (si (h (adM (K (bad (aDM (n (aGL (bv (cS (mF (Nx (a' (b0 (F (VH (bd (aTS (al5 (bA (cX (a1 (r (aar (aE (mr (eR (sL (aK (aa6 (m (G (bHt (G (aS (uL (aL (dR (bB (yf (aQ (ae (bv (aHr (aI (pv (al (tk (c' (ak (cS (aa (Ep (hU (dH [])))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def t20 := mB 101 115 45 49 13 14 7905 0 35677559425540800 108902315604919680 164888622006915360 555806480801022720 1671158717059662720 #[4279431,3075546,2422801,3922812,6724817,3419315,5108839,3343943,2702624,2366670,2257567,2257567,11623731,81366088] #[p1 442 174254262941819 1275 words_t20_0_0,pZ 615]
-private noncomputable def words_t21_0_0 : List Nat := (QP (aOM (te (ae (dB (lx (ci (cp (Md (ah (aAG (IK (aR (M4 (pp (yS (dJ (h (mr (dm (we (cU (bh (de (b (eJ (a_ (aM (aF (aon (gs (ary (A (f (u7 (ad (VH (a7 (cx (lB (aJ (dR (pX (cU (a7 (lA (o (dW (k7 (rR (co (j (bG (D_ (h4 (bJ (aRC (bh (eW (bX (tl (co (m (cf (cx (p (d_ (c (vK (cS (ar (b1 (aXK (ao (bR (v (dC (fB (dM (a7d (aS (mb (aR (bDz (le (cU (aj [])))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-private noncomputable def t21 := mB 101 115 39 44 13 14 6839 0 30188704958462400 90789098635320960 162144194773376160 507024304420490880 1521518880781340160 #[3842012,2942074,2489020,3492446,5987047,3145694,5084154,3073152,2722592,2451535,2421554,2421554,11506236,77691380] #[p1 366 581202319466026 1275 words_t21_0_0,pZ 615]
-private noncomputable def t22 := mA 20 35 13 14 3 4 963 0 2401378513108800 7427119299260160 12229870807611360 42873131765129280 129065362815255360 #[11237203,10427286,9434213,10172813,17102593,10651530,16038299,10427286,9807844,9005385,7924740,6390920,36593833,256156790]
-private noncomputable def t23 := mA 16 20 9 9 2 2 110 0 548888372456640 1869648877303680 2761591231390560 11792484324254400 35823420492630720 #[12373292,11439307,10209275,11268211,18989246,11721760,18861847,11439307,10668118,9688394,8402325,6639600,40081418,269961200]
-private noncomputable def t24 := mA 41 55 30 32 7 8 3497 0 13584922736330880 43293358870243200 44648418369966720 166192237248933120 503653893069300480 #[5035981,3832751,3689738,4445183,6148511,4332629,7220439,4229821,3745643,3622161,3433507,3109591,16306204,114143398]
-private noncomputable def t25 := mA 50 56 32 32 1 1 996 0 1226431596152640 29862838842744960 2954584672286880 98718010216793280 348521118758953920 #[5678049,4524906,4292859,5019716,7226339,4948881,7906453,4831978,4382762,4185538,3899879,3486464,18071891,126503234]
-private noncomputable def t26 := mA 37 52 24 26 7 8 3202 0 9811333942831680 29656985588428800 40497470697117600 130351740145860480 391501187957448960 #[5657493,4466634,4237576,5035221,7133276,4930488,7804631,4814478,4326321,4131637,3886309,3475784,17839149,124874011]
-private noncomputable def t27 := mA 24 30 21 23 1 2 1382 0 2469994981277760 20600374537186560 5094363542101920 53988060033475200 188344959287132160 #[11111230,10310392,9328450,10058771,16910868,10532121,15858506,10310392,9697894,8904430,7835899,6319273,36183611,253285270]
-private noncomputable def t28 := mA 86 100 27 32 7 8 4647 0 13584922736330880 43293358870243200 78610717511459520 300497644124070720 906570113694713280 #[4588566,3470468,3353618,4081025,5702697,3921874,6458532,3837142,3399400,3298094,3142033,2870389,14693154,97954329]
-private noncomputable def t29 := mA 100 115 18 20 5 6 3126 0 5488860369900480 16689564869635200 63756518307864480 213507926539163520 640969747137358080 #[5340855,4130702,3964811,4702815,6591863,4628696,7521248,4525837,4029542,3886763,3670029,3301800,16846630,115603163]
-private noncomputable def t30 := mA 322 384 3 15 1 5 2675 0 3790745476987200 11595220190895360 171655503876325920 592779371882807040 1778784083168288640 #[4178455,2865683,2785186,3653074,5038141,3500182,5543572,3421033,2816836,2746610,2637038,2442184,12411472,81915683]
-private noncomputable def t31 := mB 211 226 27 32 5 6 5829 0 11526604236009600 43293358870243200 127701714708020160 672436146373813440 2034735531445869120 #[4041595,2582338,2516124,3506886,5668656,3331917,5430868,3251542,2542198,2484274,2393387,2230201,12413406,86893806] #[pZ 475]
-private noncomputable def t32 := mA 17 30 39 41 5 6 3344 0 16466576490098880 74322537287241600 28799354034855840 152821732506363840 508310813152981440 #[4989014,4260435,3891444,4381530,6143029,4858694,7055292,4858694,4221115,3901559,3891444,3891444,16043533,110166906]
-private noncomputable def extraA0 := mA 50 56 32 32 2 2 2153 0 3704992086948480 43293358870243200 9279631511319360 149416940547393600 512607586860976320 #[5481223,4255201,4079366,4879743,6808321,4764914,7981623,4656208,4147927,3996788,3767964,3380845,18088181,126617259]
-private noncomputable def extraA1 := mA 31 36 21 22 1 2 1623 0 2332773080647680 18593511715238400 5849083995567360 63482065652371200 213636581903704320 #[11078090,10279641,9300628,10028771,16860431,10500709,15811207,10279641,9668970,8877872,7812528,6300426,36075692,252529839]
-private noncomputable def extraA2 := mA 31 36 23 23 1 2 1410 0 2469994981277760 20600374537186560 5917694945882400 66337984894199040 225394733869303680 #[8904205,8262438,7475539,8060796,13551860,8440125,12708529,8262438,7771600,7135742,6279453,5064075,28996456,202975182]
+private noncomputable def words_t0_p0_0 : List Nat := (F (bh (N (bh (bh (bh (V9 (cL (vz (F (bex (bh (vz (F (bh (r (bh (bh (vz (cL (bh (vz (F (bh (O (bzL (DZ (bh (s (bex (c (abL (bh (s (kK (RP (vz (F (bex (bh (dl (e (bh (lr (bzL (bh (dl (x7 (bh (F (bh (N (bh (alp (jt (bh (dl (r (O (bh (xh (F (bh (r (t (v9 (F (bh (N (r (bh (u6 (zS (bh (dl (N (an (r (bh (DZ (dl (O (an (F (bzL (dl (bqH (aqz (uR (a5Q (bh (xM (xM (dl (F (bex (vz (s (bh (s (qv (F (bh (dl (hq (bh (vD (bh (F (bh (N (bh (hq (bh (r (r (bh (bbF (bzL (bh (an (bh (t (DZ (bh (an (bh (F (bh (x_ (bh (xM (bh (eL (c (fG (bh (s (cs (bh (s (bh (bj (wz (dl (F (DZ (bh (s (cs (bh (xM (aC (c (aWL (bh (s (xM (cs (dl (F (bh (xM (bh (qv (bh (s (bh (a_T (vz (aPi (bh (s (cs (bh (xM (aBL (bh (s (xM []))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t0_p0_1 : List Nat := (dl (c (XZ (bh (F (bh (O (F (dl (hq (dl (O (r (O (bh (uH (c (S9 (o6 (x_ (bh (u (u (bh (xh (bh (O (ld (x7 (bh (u (u (u (fg (bh (F (bh (uR (bh (b3 (bh (x7 (bh (aC (x7 (bh (r (t (c (PD (ld (tx (bh (O (r (O (yC (x7 (g1 (bh (O (N (r (Nk (o6 (vz (u (dl (b3 (bh (dl (O (F (bh (r (an (an (cp (kO (sT (x7 (bh (u (k (u (aXb (g1 (bh (vz (a6 (bh (an (bh (F (bh (tk (sr (dl (F (bh (O (cE (bh (O (O (bh (uR (fg (bh (cy (an (aC (uR (bh (O (tk (aHU (c (SI (hq (bh (hq (bh (aXb (bh (F (bh (c (aEx (bh (O (s (bh (eL (c (S9 (x7 (bh (O (r (u (r (sr (bh (F (bh (hg (bh (Uy (bh (an (O (a71 (dl (F (bh (v9 (bh (QQ (aC (aMd (bh (xM (Ke (F (bh (z (c (IG (bh (F (bh (dl (bj (bh (F (bh (dl (bj (bh words_t0_p0_0))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t0_p0_2 : List Nat := (dl (u (F (dl (r (u (bh (uR (dl (b3 (bh (aA0 (dl (r (a3M (Uy (hq (bh (dl (au4 (bh (e (bh (c (C4 (dl (F (bh (k (dl (zF (kO (bh (k (cE (xh (bh (u (C4 (bh (dl (F (bh (xh (bh (xh (g1 (dl (hq (bh (k (e (bh (t (x7 (bh (c (aEx (bh (u (u (ld (tx (bh (c (C4 (bh (u (a3M (c (C4 (bh (u (k (yC (Uy (c (aEx (bh (e (u (k (aXb (sT (bh (bj (dl (e (u (bh (F (bh (u (cE (bh (xh (bh (aC (kO (bh (k (kO (g1 (t (c (C4 (bh (r (u (e (u (k (dl (b3 (bh (Im (bh (F (bh (dl (bj (bh (r (bh (b3 (bh (dl (kO (bh (F (bh (t (xh (bh (u (bh (F (bh (o6 (bh (t (uR (bh (x7 (bh (F (dl (x7 (bh (O (cp (x7 (bh (u (r (bh (x_ (t (x7 (bh (c (aEx (dl (r (u (r (u (a4q (dl (hq (bh (dl (tx (bh (F (dl (uR (bh (an (bh words_t0_p0_1))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t0_p0_3 : List Nat := (bh (an (c (S9 (x7 (bh (u (Xf (kO (a5Q (c (a5Q (kO (bh (r (bCi (kO (a5Q (kO (bh (u (aXb (aXb (dl (cL (vz (Z3 (bh (e (bh (x7 (bh (N (bh (lr (bh (r (cL (kO (F (bh (u (u (k (dl (F (bzL (tx (bh (bpq (x7 (dl (cL (bh (r (e (O (xh (kx (bh (er (O (cL (tx (dl (cL (uR (bh (N (r (an (u (r (rg (kO (rg (FH (q2 (kO (F (bh (e (k (u (aXb (a5Q (bh (vz (F (bh (k (bex (un (bh (xh (dl (u (rg (kO (bh (kO (bh (k (kO (kx (lr (bh (u (k (bh (x7 (dl (u (N (k (r (O (k (Hf (kO (g1 (xh (dl (b3 (kO (dl (b3 (bh (k (e (u (u (u (F (kO (g1 (bh (e (u (aXb (aXb (S9 (o6 (vz (b3 (bh (dl (bj (bh (u (bh (F (bh (dl (kO (bh (bh (vz (b3 (dl (c (C4 (bh (r (r (J (t (bzL (bh (F (bh (dl (x7 (bh (F (vz (b3 (dl (x7 (bh words_t0_p0_2))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t0_p0_4 : List Nat := (aEx (bh (e (F (bh (k (aXb (Nk (kO (g1 (t (c (aas (bh (dl (u (F (bh (u (u (e (r (k (S9 (Im (bh (F (bh (dl (bj (bh (F (bh (u (bh (b3 (bh (vD (bh (F (bh (k (bh (kO (bh (F (bh (t (xh (bh (e (bh (x_ (vD (bh (F (bh (r (bh (hq (dl (aXb (e (bh (t (x7 (bh (r (F (x_ (dl (u (u (u (bh (c (aEx (bh (u (J (aHk (bh (F (bh (dl (hq (bh (u (r (bh (eL (t (c (aEx (bh (k (e (aXb (aEx (bh (t (x7 (bh (Nk (vz (k (bh (t (kO (bh (yC (o6 (bh (vD (bh (F (bh (u (bh (x7 (bh (F (dl (hq (bh (u (u (bh (t (tx (bh (c (aEx (bh (u (asV (hq (bh (k (e (bh (t (c (aEx (bh (e (u (yC (c (C4 (bh (r (k (t (bzL (bh (F (bh (vz (k (bh (x_ (t (c (aas (bh (r (N (u (u (aRe (bh (t (v9 (bh (x7 (bh (F (dl (tx words_t0_p0_3))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t0_p0_5 : List Nat := (e (bh (xh (bh (sr (bh (F (bh (e (bh (t (kO (bh (zF (hq (bh (aXb (bh (t (c (aEx (bh (k (e (k (bh (x_ (dl (hq (dl (c (C4 (bh (F (bh (u (t (kO (bh (e (ld (xh (bh (c (aEx (dl (e (k (e (PD (bh (F (bh (dl (un (bh (t (x7 (bh (c (aEx (dl (xh (bh (O (F (dl (r (e (F (vD (bh (F (bh (e (bh (c (aMT (dl (hq (bh (u (J (bh (dl (c (C4 (bh (r (F (dl (c (RT (bh (F (bh (r (dl (u (t (kO (bh (aRe (bh (dl (bj (bh (F (bh (dl (x7 (bh (bh (F (bh (dl (hq (dl (v9 (bh (dl (r (F (dl (x7 (bh (r (bh (eL (xh (g1 (vD (bh (F (bh (dl (e (bh (hq (dl (aXb (e (bh (t (c (RT (bh (F (bh (dl (e (c (aEx (bh (e (u (F (x_ (dl (u (e (u (bh (c (aEx (bh (kO (bh (F (bh (e (t (c (aEx (dl (u (u (r (S9 (c words_t0_p0_4))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t0_p0_6 : List Nat := (b (cE (bh (b (b (bh (bh (o6 (dl (hq (bh (dl (alL (bh (k (bh (x_ (bh (e (F (dl (aXb (bh (c (aEx (bh (kO (bh (F (bh (e (F (x_ (bh (dl (e (F (bh (e (bh (hq (dl (b (aXb (bh (t (c (aEx (bh (dl (u (F (bh (u (c (aEx (kO (bh (k (ZY (c (uo (bh (F (bh (dl (b (zF (c (ach (bh (k (e (k (dl (b3 (bh (dl (hq (bh (aXb (bh (F (bh (x_ (bh (e (F (bh (k (bh (kO (bh (aC (Uy (bh (bj (dl (F (bh (e (dl (F (bh (k (bh (F (bh (nK (bh (cE (bh (Uy (bh (e (k (cE (bh (aXb (bh (qv (F (bh (b (b (bh (c (C4 (dl (k (e (bh (o6 (x_ (dl (k (aXb (bh (c (aEx (bh (e (F (bh (k (t (c (aEx (dl (e (e (e (k (ld (c (aEx (bh (u (F (bh (e (e (aXb (g1 (bh (dl (hq (bh (u (F (bh (e (bh (F (bh (x_ (bh (r (F (bh words_t0_p0_5))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t0_p0_7 : List Nat := (bh (dl (PD (dl (k (Sl (v' (kO (bh (kO (F (bh (e (e (c (yC (alp (e (k (aXb (t (c (bCi (t (xh (bh (c (bCi (dl (k (e (k (t (c (bCi (bh (dl (e (u (k (u (k (rg (bh (vz (F (bzL (bh (dl (b4 (bh (k (bh (bex (aLB (bh (z (dl (x3 (bh (z (dl (e (bh (b4 (bh (e (bh (bh (agj (dl (b4 (bh (k (bh (th (bzL (bh (e (bh (kO (bh (alp (xh (bh (e (t (kO (F (bh (am (k (bh (auG (bh (dl (b4 (bzL (dl (k (e (bzL (dl (F1 (bh (th (bh (u (bh (kO (F (bh (u (bh (u6 (th (bh (k (bh (kO (bh (t (kO (bh (k (gB (c (bCi (bh (e (aXb (au4 (bzL (dl (xh (bh (dl (kO (bh (aC (o6 (bh (vz (a6 (bh (F (bh (dl (bj (bh (F (bh (k (bh (bh (F (bh (vz (b3 (bh (dl (xh (bh (F (dl (x7 (bh (dl (c (C4 (bh (u (bh (sr (bh (dl (F (bh (bj (dl words_t0_p0_6))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t0_p0_8 : List Nat := (t (kO (bh (k (e (bCi (bh (dl (b4 (bh (k (bzL (dl (kO (bh (dl (r (bh (agj (FH (gB (Io (bex (bh (e (bh (xB (bh (auG (bh (dl (k (e (bh (nK (F (bzL (kO (bh (e (alp (kO (bh (c (bCi (kO (bh (e (k (t (kO (F (bh (e (k (rg (nK (rg (bh (dl (b (b (b (b (nn (bex (bh (dl (b4 (bzL (dl (k (e (bh (rg (bh (b4 (bh (dl (b (bex (aLB (bh (b (bh (nK (bh (t (xh (bh (e (zS (t (xh (F (bzL (bh (dl (e (c (bCi (kO (bh (e (k (t (c (bCi (dl (kO (bh (dl (e (e (k (e (b (kx (bh (dl (b4 (bzL (dl (e (dl (k (bzL (dl (jt (dl (e (t (kO (bh (k (e (bh (auG (bh (dl (e (u (bh (kO (F (bzL (bh (kO (bh (aC (x3 (bh (e (bh (xh (bh (gB (kO (F (bzL (kO (bh (aXb (e (alp (c (bCi (dl (xh (F (bh (z (dl (e (th (bh (e (bh (c (bCi words_t0_p0_7))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t0_p0_9 : List Nat := (nK (bh (b (cE (bh (k (s8 (c (a09 (bh (b (b (b (nK (g1 (nK (g1 (dl (j (k (e (b (aXb (s8 (nK (sT (c (ach (bh (dl (alL (bh (dl (b (e (ai5 (cY (ach (dl (b (k (e (k (b (k (t (c (C4 (ld (c (aEx (bh (k (e (aXb (aXb (g' (vz (b3 (bh (z (vz (F (bex (dl (ws (bh (th (bh (j (bh (ws (bh (bh (F (bh (o6 (bh (dl (hq (bh (dl (amd (bh (dl (b (bh (F (bh (vD (bh (F (bh (dl (e (bh (hq (dl (j (k (e (bh (sr (bh (F (bh (dl (b (bh (t (xB (bh (c (ach (bh (b (s8 (hq (bh (xW (dl (b (b (bh (t (c (ach (bh (nK (bh (F (bh (k (b (bh (bh (os (jt (dl (b4 (bex (bh (dl (xh (bh (bh (dl (jt (dl (b4 (bzL (bh (e (bh (dl (jt (bh (e (k (bzL (dl (kO (bh (dl (kO (F (bh (k (bex (dl (jt (dl (kO (bh (dl (e (e (bh (dl (jt words_t0_p0_8))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t0_p0_10 : List Nat := (t (kO (bh (e (alp (e (aXb (t (kO (F (bh (u (c (bCi (t (kO (bh (k (e (k (e (s8 (xh (g1 (vz (b3 (dl (c (uo (bh (F (bh (ai5 (kO (bh (b (ld (nK (bh (j (k (dl (b3 (bh (vz (a6 (bh (F (bh (e (bh (F (bh (vz (b3 (bh (aXb (bh (o6 (bh (k (aXb (dl (b3 (vz (k (bh (kO (dl (e (F (kO (dl (b3 (bh (e (F (kO (bh (k (e (F (o6 (bh (u (F (bh (k (e (dl (b3 (vz (b3 (bh (e (F (kO (bh (k (bh (vz (k (t (bzL (bh (F (bh (e (F (vz (k (bh (kO (dl (b3 (kO (bh (aXb (kO (fg (bh (F (bh (aas (kO (dl (aXb (S9 (Uy (c (Lk (ld (ws (bh (f (b (b (b (f (b (sT (hq (bh (dl (ws (bh (F (bh (dl (b (bh (Uy (nK (bh (b (b (uo (bh (dl (F (bh (xW (ws (bh (j (wz (F (dl (b (amd (dl (b (b (bh (nK (sT (bh (kO (bh (F words_t0_p0_9))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t0_p0_11 : List Nat := (f (dl (F (bex (vz (y (bh (lr (bh (f (f (bh (V9 (y (f (a5Q (vz (cL (bh (ws (bh (f (bh (lr (bzL (bh (j (y (bex (FH (bh (b (b (dl (cL (bh (nK (bh (j (nK (dl (cL (nK (bh (j (b (rg (ws (F (bh (z (dl (f (ws (g2 (bh (dl (f (f (vT (Uy (c (a09 (bh (dl (acb (bh (dl (f (ws (sT (ws (bh (b (f (b (a0a (cY (a09 (dl (a0a (ws (bh (acb (dl (f (b (b (f (sT (bh (bj (bh (dl (F (bh (b (bh (F (bh (ws (bh (cE (bh (bj (dl (F (ws (bh (b (cE (bh (j (b (bh (qv (F (bh (acb (bh (f (bh (c (Lk (dl (f (cE (bh (b (f (nK (g1 (o6 (bh (b (j (b (dl (b3 (bh (nK (bh (F (bh (j (nK (g1 (bh (e (F (dl (j (k (alL (nK (fg (bh (F (bh (dl (ach (nK (bh (b (b (e (f (os (kO (F (q2 (kO (bh (c (bCi (dl (kO (F (bh (e words_t0_p0_10))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t0_p0_12 : List Nat := (bh (bj (dl (F (bh (kO (bh (cE (bh (x7 (bh (F (bh (e (bh (bh (F (bh (bj (dl (F (bh (Uy (x7 (bh (r (u (afH (bh (dl (F (bh (r (cE (bh (nf (bh (qv (F (bh (r (u (bh (xh (sT (bh (r (r (r (bh (z (nK (Cl (c (a5Q (nK (dl (cL (dl (ws (bh (t (h9 (bh (f (j (nK (cE (bzL (dl (aXb (FF (e (f (a5Q (vz (F (bex (bh (dl (b4 (bh (b (bh (bh (vz (cL (dl (b4 (bzL (bh (b (bh (dl (jt (bh (b (b (bzL (dl (nK (bh (t (nK (bh (nK (cL (bh (j (b (bex (vz (cL (dl (nK (bh (dl (nK (F (bh (b (alp (kO (bh (b (k (bh (lr (bzL (bh (bCi (t (kO (bh (b (aXb (dl (cL (bh (vz (F (bh (k (bzL (vz (k (bh (xh (bh (cp (V9 (Z3 (bh (z (dl (f (bh (b4 (dl (f (f (bex (ws (dl (F (bh (f (ws (cE (bzL (bh (b (f (rg (Fr (bh (F8 (F (bh (f words_t0_p0_11))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t0_p0_13 : List Nat := (bh (vT (vD (bh (b (bh (ws (bh (t (c (ach (bh (b (b (b (bh (xB (sT (bh (Uy (bh (k (b (k (bh (aC (nK (bh (c (uo (dl (b (b (wz (F (bh (aXb (bh (c (C4 (dl (e (dl (yC (nK (bh (b (wz (dl (F (bh (kO (bh (dl (F (kO (bh (k (bh (Uy (bh (aXb (C4 (dl (F (bh (kO (bh (dl (F (xh (bh (u (Hf (t (nK (bh (b (b (ach (bh (dl (nK (bh (F (bh (t (kO (bh (k (kO (sT (c (C4 (bh (F (bh (aXb (b (e (Hf (nK (dl (b3 (bh (b (b (zF (kO (dl (k (aEx (bh (dl (hq (bh (aXb (bh (bbF (bzL (bh (n (bh (vD (bh (u (bh (c (aEx (bh (u (u (c (C4 (wz (dl (k (RT (bh (dl (F (bh (u (c (C4 (dl (u (Rg (c (S9 (kO (bh (e (e (k (t (cY (C4 (dl (u (r (e (aEx (bh (bj (dl (F (bh (bj (bh (dl (F (bh (bj (bh (e (bh (bh (dl (F words_t0_p0_12))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t0_p0_14 : List Nat := (alL (bh (b (b (Lk (dl (F (bh (bj (dl (f (cE (bh (b (f (bh (cE (bh (bj (dl (F (bh (b (dl (j (bh (F (bh (nK (bh (bh (qv (bh (F (bh (hq (bh (bj (dl (F (bh (f (dl (f (bh (F (bh (nK (bh (bh (bh (a_T (vz (b3 (bh (t (Br (bh (aCG (bh (f (bh (x_ (dl (ws (bh (dl (acb (dl (f (b (bh (c (a09 (bh (t (ws (bh (vT (dl (ws (bh (t (ws (bh (vT (Im (bh (F (bh (b (a0a (bzL (bh (F (bh (dl (ws (bh (t (c (ach (bh (dl (nK (bh (F (bh (e (c (Lk (WN (ws (bh (f (b (uo (bh (F (bh (dl (bj (bh (F (bh (t (nK (bh (j (bh (Uy (c (uo (dl (cY (gm (bh (F (bh (b (b (cE (bh (k (b (k (f (C4 (wz (bh (dl (F (bh (bj (dl (b (k (bh (bh (bj (dl (F (xB (bh (e (dl (cY (C4 (bh (aXb (bh (Hf (dl (ws (bh (t (ws (bh (c (Lk words_t0_p0_13))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t0_p0_15 : List Nat := (Uy (bh (b (f (uo (dl (A2 (bh (F (bh (dl (f (bh (ws (bh (dl (F (hq (bh (f (f (bh (c (uo (dl (F (bh (b (j (c (uo (dl (cY (ach (j (b (b (b (cE (bh (k (s8 (c (Sh (t (Br (bh (F8 (bh (f (WN (c (Lk (bh (f (f (f (Lk (dl (F (bh (Uy (bh (bj (dl (f (cE (bh (f (f (bh (qv (F (bh (f (p (bh (c (Lk (dl (f (cE (bh (f (f (wz (F (bh (dl (acb (bh (dl (f (bh (Uy (ws (bh (b (f (uo (bh (dl (F (bh (s8 (ws (bh (f (bh (cE (bh (bj (dl (F (bh (bj (dl (b (dl (b (bh (dl (A2 (bh (F (bh (b (bh (kO (bh (bh (qv (F (bh (dl (bj (bh (f (bh (F (bh (vD (bh (F (bh (b (bh (ws (bh (bh (Uy (hq (dl (f (acb (dl (f (b (bh (nK (sT (bh (amd (ws (bh (b (cE (bh (b (s8 (c (a09 (bh (f (f (a0a (cY (ach (bh (dl words_t0_p0_14))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t0_p0_16 : List Nat := (bh (f (p (f (p (dl (F (bex (vz (F (bex (bh (vz (p (bh (bh (lr (bzL (bh (vz (F (bh (f (bh (F (bzL (lr (bh (f (w (bh (ws (bh (bh (qv (F (bh (dl (hq (bh (t (Br (bh (F8 (bh (aC (dl (Fr (bh (t (Br (bh (p (bh (F (bh (x_ (bh (dl (ws (bh (F (bh (dl (ws (bh (bh (eL (t (Br (bh (aRG (c (Kk (bh (p (p (w (WN (Fr (bh (p (Lk (bh (F (bh (dl (Br (bh (bh (bj (wz (dl (cY (aeJ (bh (F (bh (y (f (dl (cY (a09 (bh (f (f (Lk (bh (dl (F (bh (bj (dl (f (dl (f (bh (c (uo (dl (F (hq (bh (f (f (bh (c (uo (dl (y (dl (l (dl (cY (gm (bh (F (bh (b (s8 (c (bNI (bh (x_ (bh (f (p (bh (c (FE (bh (yP (vD (bh (F (bh (f (bh (Br (bh (t (c (Lk (bh (F (bh (f (p (ws (sT (c (a09 (dl (f (f (f (f (d (f (cE words_t0_p0_15))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t0_p0_17 : List Nat := (p (bh (c (Ox (dl (p (cE (bh (f (yP (c (aeJ (bh (F (bh (ws (bh (c (aeb (c (Lk (bh (F (bh (f (f (b (c (n0 (cp (c (Sh (F8 (g1 (Br (bh (f (f (p (f (f (b (ach (bh (z (c (IG (bh (F (bh (dl (bj (bh (F (bh (dl (Fr (bh (bh (bh (V9 (cL (vz (F (bex (bh (vz (w (bh (bh (vz (cL (bh (b4 (bh (p (bzL (Br (bh (ws (dl (p (bex (vz (cL (Br (bh (ws (bh (f (bh (lr (bh (b (f (dl (F (bzL (vz (f (bh (ws (bh (kK (RP (dl (F8 (bh (t (Br (bh (F8 (bh (alp (F8 (bh (w (t (F8 (F (bh (p (d (bh (c (R4 (Fr (bh (K (t (F8 (bh (d (aCG (bzL (dl (Br (bh (th (bzL (bh (p (bh (Fr (bex (Br (a5Q (bh (b4 (bh (dl (w (bex (Br (bh (ws (dl (F (bh (f (rg (Fr (bh (F8 (bh (p (F8 (t (Z3 (dl (w (p (bh (Br (F (bh (dl (aeJ (ws (cE words_t0_p0_16))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t0_p0_18 : List Nat := (bj (dl (F (bh (d (cE (bh (p (w (bh (z (c (n0 (Cl (F8 (a5Q (dl (bpl (d (a5B (axl (vz (b3 (bh (z (dl (d (F (bh (w (bh (os (jt (dl (K (dl (d (p (bh (F8 (rg (bh (z2 (bh (alp (F8 (bh (d (t (F8 (bh (qP (o6 (bh (dl (F8 (bh (F (bh (dl (apV (F8 (bh (bpl (bh (t (c (bNI (bh (dl (Fr (bh (F (bh (dl (F8 (bh (c (Sh (F8 (bh (yP (F8 (dl (d (Fc (F8 (a5Q (F8 (dl (cL (F8 (bh (p (d (ws (kx (bh (f (f (w (f (qP (c (Sh (o6 (dl (F8 (bh (p (p (d (dl (b3 (bh (Fr (bh (F (bh (F8 (bh (t (c (Kk (dl (Fr (bh (dl (aCG (dl (p (f (yP (Br (g1 (bh (Br (bh (F (bh (ws (bh (cp (Fr (bh (p (p (f (vT (c (Sh (hq (bh (F8 (bh (F (bh (R (bh (Fr (sr (bh (F (bh (p (bh (c (aeJ (dl (F (bh (Fr (bh (dl (F (bh (yP (hq (bh (p words_t0_p0_17))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t0_p0_19 : List Nat := (bRs (Hf (a_T (cU (qM (F (bh (z (MX (bh (aC (MX (bh (bvR (Kk (bh (z (c (IG (bh (F (bh (dl (d (bh (z (F8 (dl (F (bh (z (qP (hq (bh (a5B (bh (c (FE (dl (d (cE (bh (w (d (bh (qv (bh (F (bh (Fr (bh (bh (eL (c (FE (bh (F (bh (dl (d (vO (c (Kk (bh (R (R (Kk (bh (bj (dl (F (bh (F8 (bh (dl (F (bh (R (bh (F (bh words_t0_p0_18)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def t0_p0 := p1 442 389401104058926 1255 words_t0_p0_19
+private noncomputable def t0_p1 := pW 575 51516767416155
+private noncomputable def t0_p2 := pW 579 41196696427953
+private noncomputable def t0_p3 := pW 580 38997721740669
+private noncomputable def t0_p4 := pW 581 36882766701705
+private noncomputable def t0_p5 := pW 584 30570075368640
+private noncomputable def t0_p6 := pW 585 28794330989178
+private noncomputable def t0_p7 := pW 588 23536901056215
+private noncomputable def t0_p8 := pW 589 22071302253675
+private noncomputable def t0_p9 := pW 590 20674436274015
+private noncomputable def t0_p10 := pW 593 16589702615529
+private noncomputable def t0_p11 := pW 594 15466840936515
+private noncomputable def t0_p12 := pW 597 12224823553365
+private noncomputable def t0_p13 := pW 598 11346516810273
+private noncomputable def t0_p14 := pW 601 8851225904100
+private noncomputable def t0_p15 := pW 602 8187852816510
+private noncomputable def t0_p16 := pW 603 7570728915240
+private noncomputable def t0_p17 := pW 605 6342739862943
+private noncomputable def t0 := mB 198 212 50 53 1 4 9535 0 15437424939268800 128662188196037760 79468426058331360 1051449961209629760 3319049710385352000 #[4805065,2833053,2268554,4435168,5880962,3826359,7173724,3702567,2833053,2384123,2198419,2188184,16397082,114779571] #[t0_p0,t0_p1,t0_p2,t0_p3,t0_p4,t0_p5,t0_p6,t0_p7,t0_p8,t0_p9,t0_p10,t0_p11,t0_p12,t0_p13,t0_p14,t0_p15,t0_p16,t0_p17]
+private noncomputable def words_t1_p0_0 : List Nat := (rg (kO (rg (c (l3 (dl (F (bh (N (gD (u (u (s (aC (c (ZY (vz (sr (bCm (xh (bh (e (dl (PD (dl (F (bh (bj (bh (dl (e (bh (dl (F (bh (xh (bh (kO (dl (cp (c (PD (bh (J (e (zF (c (PD (bCm (bh (u (N (e (dl (b3 (bh (vz (b3 (bh (dl (x7 (bh (F (Jt (N (bh (F (bh (vz (N (t (bzL (bh (F (bh (O (t (xh (bh (c (S9 (v9 (dl (b3 (bh (N (bIp (av7 (uR (dl (sr (bh (r (bh (N (an (xM (aC (c (S9 (hq (bh (kO (bh (F (bh (r (bh (c (aVR (bh (uR (bh (yO (s (aBL (bh (z (c (IG (bh (F (bh (dl (bj (bh (F (bh (dl (bj (bh (F (bh (N (bh (bh (bh (z (vz (kK (x3 (bh (z (awC (bh (u6 (aMd (bh (bfQ (D' (bh (xM (dl (F (bh (s (qv (F (bh (dl (hq (bh (dl (v9 (bh (aC (c (er (bh (s (bh (F (Jt (s (bh (s (bh (F (Jt (xM []))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t1_p0_1 : List Nat := (F (bex (dl (b4 (bex (bh (dl (xh (bh (bh (dl (u6 (bh (dl (xh (bzL (dl (J (N (bh (aC (vz (sr (bh (dl (F (bh (bj (bh (dl (eu (bh (bh (vz (ai1 (bh (aQ7 (dl (j (e (bh (t (xh (bh (SB (c (ar1 (bh (dl (bjO (bh (ag (am (t (bzL (bh (F (bh (dl (hq (bh (e (am (bh (qv (bCm (bh (bj (dl (e (j (bh (dl (qv (bh (am (bh (c (PD (dl (ag (ag (bh (o6 (bh (e (e (ag (dl (b3 (Jt (dl (c (PD (bh (aux (hq (bh (e (J (bh (t (kO (bh (e (bh (vD (bh (jk (bh (eL (xh (fg (bh (F (bh (ZY (c (df (bh (aux (c (aas (bh (J (am (e (e (J (cp (vz (b3 (bh (dl (bj (bh (am (bh (F (bh (dl (xh (bh (bh (dl (eL (t (xh (bh (J (e (aVR (bh (dl (hs (F (Jt (aHU (vz (sr (bh (J (bh (hs (aC (xh (bh (e (bh (t (xh (bh (e_ (z (kO (a5Q (uR (bh (an (s words_t1_p0_0))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t1_p0_2 : List Nat := (bh (w (w (cE (xB (bh (j (adi (dl (F (bh (bj (bh (dl (ay (bh (bCm (bh (bj (dl (j (W1 (bh (dl (F (bh (ay (ws (g1 (bh (bKC (xh (bh (ZY (c (ar1 (bh (dl (a5T (bh (ay (ay (eu (bzo (kO (g1 (bh (fs (F (bh (ZY (c (aq6 (bCm (hq (bh (ay (ay (bh (c (PD (dl (eu (dl (j (bCm (c (Sp (bh (F (bh (ag (ay (II (kO (sT (bh (e (eu (am (k (S9 (aCH (bzL (bh (F (bh (vz (b3 (bh (dl (hq (bh (y (ay (bh (qv (bh (F (bh (dl (ay (bh (vD (bh (ay (bh (c (Sp (bh (F (bh (ay (bh (bh (z (dl (agj (FH (bex (bh (SB (z (x3 (bh (ay (bh (wC (bh (alp (xh (bh (y (ay (bh (zS (dl (xB (bh (l3 (e (g2 (xh (g2 (bh (eu (ay (j (e (dl (g2 (bh (b4 (bh (dl (j (bzL (dl (xB (bh (t (xh (bh (P4 (q2 (xh (F (bh (J (nK (rg (dl (xh (bh (t (xh (bh (ay (am (l3 words_t1_p0_1))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t1_p0_3 : List Nat := (dl (ws (bh (bh (bj (bCm (c (uo (bh (y (e (cE (bh (k (PD (dl (F (bh (bj (dl (eu (dl (j (bh (bCm (bh (xB (bh (bh (F (Jt (a_T (vz (a6 (bh (e (bh (dl (c (aEx (bh (dl (zF (bh (yC (kO (bh (e (bh (c (PD (dl (Hf (bh (dl (xW (dl (e (e (bh (c (C4 (bCm (xB (bh (df (dl (ag (bCm (c (C4 (bh (F (bh (e (zF (c (aEx (bh (dl (kO (bh (F (bh (u (uk (bh (bj (dl (F (bh (bj (bh (dl (F (bh (bj (bh (e (bh (bh (dl (F (bh (bj (dl (F (bh (kO (bh (bCm (bh (k (bh (bh (F (bh (bj (dl (F (bh (xh (bh (bCm (bh (u (bh (z (kO (Cl (ru (ay (bKw (g' (FH (bex (bh (xB (bh (rg (bh (Fr (bex (Fr (bh (ws (cE (bh (w (w (bh (z (wC (nn (bex (bh (xB (bh (rg (bh (u6 (bh (ay (w (bex (Fr (bh (xh (cE (bh (ay (pt (Uy (wC (bh (II (c (FE (bh (F words_t1_p0_2))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t1_p0_4 : List Nat := (F (Jt (yC (nK (bh (k (aEx (bh (z (c (IG (bh (F (bh (dl (bj (bh (F (bh (dl (Fr (bh (bh (bh (z (vz (kK (x3 (bex (dl (F8 (bh (dl (w (bh (u6 (dl (ws (bh (dl (w (bKC (bzL (bh (dl (Fr (bex (c (bKw (rg (bh (Fr (bex (Fr (bh (F8 (dl (w (ws (cE (bzL (ws (bh (bgV (F8 (bh (ay (w (dl (F (bex (bh (vz (F (bzL (bh (vz (w (bh (bh (qv (F (bh (dl (hq (bh (dl (ws (bh (aC (dl (ws (bh (dl (j (bh (F (Jt (dl (eL (dl (j (j (Sp (bh (F (bh (dl (nK (bh (bh (Uy (bh (kO (bh (aC (c (FP (Jt (dl (F8 (bh (aC (dl (xB (bh (dl (w (kO (sT (nK (bh (f (j (e (cE (kO (bh (yC (c (S9 (dl (ay (j (y (C4 (bCm (bh (bj (dl (qv (bh (F (bh (w (bh (c (Ox (bh (dl (ay (bCm (up (bh (c (uo (dl (j (y (bh (bCm (hq (bh (dl (bj (bh (j (bh (F (bh words_t1_p0_3))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t1_p0_5 : List Nat := (bRs (Hf (a_T (c (Kk (bh (z (w (a5B (Kk (bh (z (c (IG (bh (F (bh (d (bh (z (F8 (dl (F (bh (pt (F8 (bh (c (Lk (dl (a5B (bh (F (Jt (eL (ws (bh (f (a09 (bh (bj (dl (F (bh (w (dl (w (bh (F (bh (Fr (bh (z (ws (g' (c (axl (vz (a6 (bh (F (bh (w (bh (z (dl (F8 (F (bex (dl (F8 (bh (dl (pt (vz (cp (ws (bh (a5B (bh (t (nK (bh (c (SI (F8 (bh (pt (ws (bh (Fc (II (c (SI (ws (dl (b3 (bh (ws (bh (F (Jt (w (pt (kO (dl (w (k (yC (c (ayc (Cb (bh (c (ach (bh (nK (bh words_t1_p0_4))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def t1_p0 := p1 442 392089824826499 1275 words_t1_p0_5
+private noncomputable def t1_p1 := pW 573 50218393029318
+private noncomputable def t1_p2 := pW 576 42328190409135
+private noncomputable def t1_p3 := pW 577 40086606739395
+private noncomputable def t1_p4 := pW 578 37929841689015
+private noncomputable def t1_p5 := pW 581 31486799245749
+private noncomputable def t1_p6 := pW 584 25867713503505
+private noncomputable def t1_p7 := pW 585 24295981183965
+private noncomputable def t1_p8 := pW 586 22795408833513
+private noncomputable def t1_p9 := pW 589 18390432547920
+private noncomputable def t1_p10 := pW 592 14664288947715
+private noncomputable def t1_p11 := pW 593 13645702689783
+private noncomputable def t1_p12 := pW 594 12684455947659
+private noncomputable def t1_p13 := pW 597 9936610320015
+private noncomputable def t1_p14 := pW 600 7720764317853
+private noncomputable def t1 := mB 131 137 62 64 2 2 5280 0 8096092907111040 191492405870071680 22590155872437120 773190805859299200 2653980671875374720 #[4419907,2579476,2245626,4019319,4647161,3966607,6644193,3894291,2579476,2219695,2145374,2010728,15186727,106307086] #[t1_p0,t1_p1,t1_p2,t1_p3,t1_p4,t1_p5,t1_p6,t1_p7,t1_p8,t1_p9,t1_p10,t1_p11,t1_p12,t1_p13,t1_p14]
+private noncomputable def words_t2_p0_0 : List Nat := (xh (dl (cL (bh (fl (O (oz (s (rg (kO (rg (tx (nn (bh (N (rg (bh (tx (bh (O (cy (u (O (s (aC (c (a3M (Im (bh (F (bh (N (sr (bCm (x7 (bh (r (cE (bh (u (r (bh (xh (dl (cp (x7 (bh (r (av7 (c (afH (dl (F (bh (N (dl (an (r (dl (b3 (bh (vz (a6 (bh (F (bh (cy (bh (F (bh (vz (b3 (bh (O (N (bh (t (c (aHk (bh (l1 (c (ZY (DZ (dl (b3 (bh (cy (F (bh (N (N (qI (aC (DZ (dl (b3 (bh (tk (tk (qx (s (aC (x7 (sr (F (bh (uR (bh (F (bh (k' (bh (c (aWL (bh (c (k3 (bh (aWe (s (aBL (bh (tG (bh (z (FH (bh (s (kK (RP (bh (vz (F (bh (an (bh (alp (DZ (bh (v9 (bh (bc (J5 (u6 (c (er (bh (Ds (D' (bh (xM (dl (F (bh (s (qv (F (bh (dl (hq (bh (dl (c (lm (bh (F (bh (s (bh (F (bh (bl (e (bh (s (bh (F (Jt (xM []))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t2_p0_1 : List Nat := (e (c (yC (alp (kO (F (bh (u (u (r (k (r (F (bex (dl (b4 (bh (alp (uR (bh (x7 (bh (t (x7 (bh (N (bh (th (bh (an (bh (u6 (dl (tx (bh (t (tx (bh (x7 (bh (N (bh (aC (vz (b3 (bh (o6 (bh (dl (kO (bh (F (bh (a3M (tx (bh (aAh (c (C4 (bh (F (bh (u (u (t (bzL (bh (F (bh (dl (tx (bh (qv (dl (F (bh (tx (bh (dl (F (bh (xh (bh (bh (v9 (dl (b3 (bh (t (tx (bh (x7 (bh (qv (bh (r (bh (N (bh (x_ (dl (x7 (bh (O (an (bh (eL (xh (g1 (bh (O (F (dl (x7 (bh (asV (x7 (bh (u (N (e (O (cp (vz (b3 (bh (dl (bj (bh (r (bh (F (bh (t (uR (bh (x7 (bh (bh (x_ (bh (r (N (bh (eL (t (x7 (bh (r (u (aRe (bh (dl (tx (bh (F (bh (an (aC (vz (b3 (bh (an (aC (tx (bh (r (bh (t (tx (bh (c (asV (uR (bh (O (N (z (kO (a5Q words_t2_p0_0))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t2_p0_2 : List Nat := (Uy (kO (bh (k (e (PD (dl (F (bh (bj (dl (k (e (bh (dl (F (bh (kO (bh (kO (g1 (kO (bh (k (u (u (zF (kO (g1 (xh (bh (u (F (kO (bh (ZY (kO (sT (bh (kO (bh (qv (F (bh (aXb (bh (c (C4 (dl (e (u (cE (bh (Nk (kO (bh (k (yC (kO (sT (kO (bh (e (u (u (aXb (g' (vz (b3 (bh (z (vz (F (bex (bh (dl (b4 (bh (k (bh (bh (F (bh (vz (b3 (bh (x_ (bh (e (u (bh (kO (bh (qv (bh (F (bh (u (bh (t (xh (bh (c (aEx (bh (e (u (bh (bh (z (dl (agj (c (a5Q (dl (xh (bh (dl (kO (bh (u (rg (kO (F (bh (z (dl (e (kO (F (bh (e (e (dl (F (bex (dl (b4 (bh (e (bh (th (bh (e (bh (xh (bh (un (cE (bzL (bh (dl (xh (bh (g2 (bh (b4 (bh (u (bh (gB (x7 (bh (kO (F (bh (u (t (kO (F (bh (u (u (alp (c (bCi (dl (xh (bh (N words_t2_p0_1))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t2_p0_3 : List Nat := (aXb (C4 (dl (F (bh (bj (dl (F (bh (kO (bh (bCm (kO (bh (e (bh (dl (qv (bh (F (bh (dl (kO (bh (bh (Uy (bh (zF (kO (bh (k (RT (bh (dl (F (bh (xh (bh (bh (F (Jt (a_T (bh (dl (c (aEx (bh (dl (e (F (bh (zF (r8 (bh (am (bh (c (PD (bCm (hq (bh (dl (kO (bh (F (Jt (u (bh (c (C4 (dl (F (bh (c (C4 (bh (u (bCm (kO (bh (u (cE (bh (aHU (x7 (bh (r (Hf (kO (bh (k (RT (bh (F (bh (dl (x7 (bh (kO (sT (bh (u (O (aRe (bh (bj (bh (dl (F (bh (bj (bh (dl (F (bh (r (bh (bh (F (bh (bj (dl (F (bh (nf (bh (dl (F (bh (an (bh (z (kO (Cl (kO (nn (bex (bh (kO (bh (cp (V9 (cL (bh (kO (bex (kO (bh (k (rg (kO (bh (kO (bh (e (dl (F (bex (bh (vz (F (bh (k (bh (z (kO (a5Q (F1 (bh (xh (bh (r (rg (kO (bh (kO (F (bh (u (Nk words_t2_p0_2))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t2_p0_4 : List Nat := (ws (g' (ws (g' (vz (b3 (bh (a2x (bh (f (bh (z (dl (ws (F (bex (dl (f (s8 (vz (f (bh (t (nK (bh (c (afI (h9 (bh (b (b (yC (c (SI (nK (dl (b3 (bh (h9 (bh (F (bh (b (yC (nK (dl (b (k (yC (c (Sh (hq (bh (ws (bh (F (bh (l (bh (c (Iq (bh (nK (bh (F (Jt (yC (nK (bh (c (S9 (bh (aXb (aEx (bh (tG (bh (z (FH (bex (bh (kO (bh (kK (RP (bh (dl (h9 (bh (alp (j (b (b (bh (u6 (dl (b (b (alL (bzL (bh (dl (nK (bex (kO (nn (bex (kO (bh (k (rg (nK (bh (nK (bh (j (kO (kx (kO (bh (e (k (j (dl (F (bex (bh (vz (F (bzL (vz (b (bh (kO (bh (bh (qv (F (bh (dl (hq (bh (dl (amd (bh (k (bh (F (bh (dl (eL (dl (b (aXb (bh (bh (Uy (kO (bh (zF (c (ach (bh (dl (nK (bh (aC (dl (nK (bh (e (k (cE (kO (bh (yC (c (S9 (dl (k words_t2_p0_3))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t2_p0_5 : List Nat := (bRs (Hf (a_T (c (n0 (b3 (bh (z (F8 (bh (F (Jt (a5B (FP (bh (tG (bh (z (F8 (dl (F (bh (pt (Br (bh (f (bh (F (Jt (eL (rI (bh (l (a09 (bh (bj (bh (dl (F (bh (l (bh (F (bh (nK (bh (z words_t2_p0_4)))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def t2_p0 := p1 442 376452670653583 1275 words_t2_p0_5
+private noncomputable def t2_p1 := pW 591 43481288145765
+private noncomputable def t2_p2 := pW 592 41196696427953
+private noncomputable def t2_p3 := pW 593 38997721740669
+private noncomputable def t2_p4 := pW 594 36882766701705
+private noncomputable def t2_p5 := pW 595 34850231689365
+private noncomputable def t2_p6 := pW 596 32898514842465
+private noncomputable def t2_p7 := pW 599 27094183259844
+private noncomputable def t2_p8 := pZ 613
+private noncomputable def t2 := mB 195 210 45 47 3 3 6901 0 9725585172391680 99639875167430400 54725707597835520 915292117575851520 2886802592028065280 #[4683226,2542417,2372369,4323638,4879843,3743874,7019607,3623023,2525669,2344974,2266459,2124213,16044815,112313702] #[t2_p0,t2_p1,t2_p2,t2_p3,t2_p4,t2_p5,t2_p6,t2_p7,t2_p8]
+private noncomputable def words_t3_p0_0 : List Nat := (Jt (vz (sr (F (bh (e (e (bh (aux (kO (bh (k (t (bzL (bh (F (bh (dl (xh (bh (qv (dl (F (bh (xh (bh (bCm (bh (J (bh (v9 (dl (b3 (bh (dl (Nk (xh (bh (e (bh (x_ (bh (u (N (bh (eL (kO (fg (bh (aRZ (xh (bh (e (e (k (ZY (vz (a6 (bh (F (bh (N (bh (dl (c (RT (bh (aHU (vz (b3 (Jt (e (u (bh (N (z (kO (eD (d' (kK (e_ (s (aC (c (ZY (vz (sr (dl (J (RT (bh (dl (F (bh (O (aHU (c (C4 (dl (O (r (e (dl (b3 (bh (vz (a6 (bh (N (bh (F (bh (uR (bh (er (aC (uR (dl (cp (v9 (bh (xM (xM (aC (c (S9 (hq (bh (kO (bh (an (bh (tx (sr (bh (s (bh (Oj (xM (aBL (bh (z (YP (bh (z (FH (bh (s (kK (x3 (bh (s (bh (xM (dl (F (bh (s (qv (F (bh (dl (hq (bh (xM (bh (bbF (bzL (bh (s (bh (s (bh (s (bh (qv (bh (s (bh (xM []))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t3_p0_1 : List Nat := (cy (bh (z (kO (Cl (ru (eu (g' (kO (eD (eu (f (aXb (nn (bex (bh (xh (bh (g' (vz (rg (bh (c (eu (bex (xh (bh (kO (dl (j (bh (z (c (bKw (rg (bh (c (df (bex (xh (bh (SB (Uy (bh (SB (c (uo (bh (F (bh (e (e (cE (kO (bh (k (Sp (dl (F (bh (bj (bh (dl (j (bh (dl (F (bh (op (bh (kO (g1 (bh (e (F (kO (bh (S9 (c (uo (bh (F (bh (e (e (e (bzo (kO (g1 (bh (aA0 (kO (bh (S9 (c (PD (dl (qv (bh (j (bh (c (C4 (bh (am (cE (bh (aux (xh (bh (e (zF (kO (sT (kO (bh (k (e (e (k (S9 (aCH (bzL (bh (F (bh (vz (b3 (bh (dl (op (bh (F (Jt (dl (kO (bh (bh (bh (z (dl (agj (vz (rg (bh (xh (bh (am (bh (zS (bh (e (k (e (bCm (bzL (dl (am (N (alp (gD (kO (rg (dl (e (e (k (e (F (bex (bh (dl (u6 (bh (N (e (bh (aC (vz (b3 words_t3_p0_0))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t3_p0_2 : List Nat := (k (f (k (cE (kO (bh (yC (c (S9 (dl (kO (bh (e (e (C4 (dl (F (bh (bj (bCm (bh (xh (bh (bCm (xB (bh (c (C4 (dl (e (e (bh (dl (qv (bh (F (bh (dl (kO (bh (bh (Uy (bh (zF (kO (bh (k (amw (dl (F (bh (bj (bh (ag (bh (dl (F (bh (xh (bh (bh (qv (bh (F (bh (hq (bh (kO (bh (F (bh (k (bh (bh (a_T (vz (b3 (bh (e (e (bh (dl (c (aEx (bh (dl (zF (dl (e (yC (kO (t (bzL (bh (F (bh (k (PD (bh (F (bh (dl (hq (bh (dl (u (F (bh (e (bh (c (C4 (dl (Hf (bh (dl (zF (dl (e (k (bh (c (C4 (bCm (xh (bh (e (cE (bh (k (e (cE (bh (Nk (c (aEx (bh (dl (u (F (bh (e (zF (c (aas (bh (dl (kO (bh (aC (xh (bh (u (aRe (bh (bj (bh (dl (F (bh (bj (dl (F (bh (u (N (bh (bh (F (bh (bj (dl (qv (bh (O (bh (c (PD (bh (r words_t3_p0_1))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t3_p0_3 : List Nat := (kO (bh (xw (kO (dl (cp (nK (bh (k (aXb (yC (ws (sr (F (bh (agx (bh (nK (sr (bh (k (bh (c (C4 (dl (F (bh (k (zF (kO (bh (yC (nK (bh (k (aEx (bh (z (YP (bh (z (FH (bex (bh (nK (bh (kK (x3 (bex (dl (F8 (bh (dl (nK (bh (bh (u6 (dl (ws (bh (dl (y (gB (kO (bh (j (e (F (bzL (bh (dl (b4 (bh (j (bex (c (a5Q (kO (bh (j (k (j (dl (rg (bh (b4 (bh (j (bex (xB (bh (nK (dl (y (kO (cE (bzL (kO (bh (e (g2 (xB (bh (kO (F (bh (j (j (dl (F (bex (bh (vz (F (bzL (bh (vz (j (bh (bh (qv (F (bh (dl (hq (bh (dl (nK (bh (F (Jt (dl (j (bh (bbF (bzL (bh (F (bh (dl (kO (bh (bh (dl (eL (dl (j (b (PD (bh (F (bh (dl (kO (bh (bh (bj (wz (bh (e (bh (kO (bh (aC (c (bmB (bh (dl (nK (bh (aC (dl (xh (bh (dl (j (kO (sT (kO (bh words_t3_p0_2))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t3_p0_4 : List Nat := (bRs (Hf (a_T (c (Kk (bh (z (F8 (bh (aC (F8 (bh (a5B (Kk (bh (z (YP (bh (z (F8 (dl (F (bex (bh (pt (hq (bh (f (f (bh (c (gm (dl (ac (y (bh (qv (bh (F (bh (ws (bh (bh (eL (c (Lk (bh (F (bh (b (b (ach (bh (bj (bh (dl (F (bh (b (bh (F (bh (bj (dl (b (k (bh (z (h9 (g' (c (Uf (vz (a6 (bh (F (bh (dl (w (bh (z (dl (Fr (F (bex (bh (dl (nK (bh (aC (vz (b3 (Jt (w (w (bh (t (kO (bh (c (SI (Fr (bh (t (kO (bh (vT (nK (bh (Hl (kO (eD (ay (rg (nK (kK (ac (b (k (yC (c (S9 (ws (dl (b3 (bh (ws (bh (F (Jt words_t3_p0_3))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def t3_p0 := p1 442 434464978047136 1275 words_t3_p0_4
+private noncomputable def t3_p1 := pW 527 93958431908265
+private noncomputable def t3_p2 := pW 529 85344564455613
+private noncomputable def t3_p3 := pW 531 77284070104284
+private noncomputable def t3_p4 := pW 533 69759120366855
+private noncomputable def t3_p5 := pW 535 62751829360275
+private noncomputable def t3_p6 := pW 537 56244253805865
+private noncomputable def t3_p7 := pW 540 47072196417063
+private noncomputable def t3_p8 := pW 544 36882766701705
+private noncomputable def t3_p9 := pW 546 32423025537750
+private noncomputable def t3_p10 := pW 548 28362269777115
+private noncomputable def t3_p11 := pW 550 24682179880893
+private noncomputable def t3_p12 := pW 552 21364378914549
+private noncomputable def t3_p13 := pW 554 18390432547920
+private noncomputable def t3_p14 := pW 556 15741849055215
+private noncomputable def t3_p15 := pW 558 13400079315015
+private noncomputable def t3_p16 := pW 560 11346516810273
+private noncomputable def t3_p17 := pW 562 9562497628314
+private noncomputable def t3_p18 := pW 564 8029300460835
+private noncomputable def t3_p19 := pW 566 6728146603905
+private noncomputable def t3_p20 := pW 567 6098618056065
+private noncomputable def t3 := mB 146 152 63 63 3 3 7415 0 13567791203992320 185265988017980160 42718813749083520 865892388875510400 2886802395438537600 #[4355159,2795873,2310742,4022392,4773353,3830496,6600615,3758158,2795873,2490318,2177977,2049181,15087120,105609836] #[t3_p0,t3_p1,t3_p2,t3_p3,t3_p4,t3_p5,t3_p6,t3_p7,t3_p8,t3_p9,t3_p10,t3_p11,t3_p12,t3_p13,t3_p14,t3_p15,t3_p16,t3_p17,t3_p18,t3_p19,t3_p20]
+private noncomputable def words_t4_p0_0 : List Nat := (F (bh (r (sr (bh (u (bh (aAh (xh (bh (e (bh (qv (dl (F (bh (tx (bh (dl (F (bh (xh (bh (bh (v9 (dl (b3 (bh (dl (aA0 (bh (O (bh (x_ (bh (O (N (bh (eL (xh (g1 (bh (r (aRZ (x7 (bh (u (r (e (a3M (vz (a6 (bh (F (bh (an (bh (t (v9 (bh (c (aHk (bh (cy (aC (Im (bh (aWL (bh (O (N (bh (an (z (kO (eD (abe (rg (kO (rg (x7 (dl (an (O (s (O (s (aC (c (a3M (vz (sr (bCm (bh (u (N (bh (cy (aC (c (afH (dl (F (bh (O (an (r (t (bzL (bh (F (bh (DZ (bh (t (uR (bh (ih (aC (v9 (dl (b3 (bh (AK (s (xM (aC (x7 (sr (F (bh (uR (bh (F (bh (an (bh (c (aWL (bh (T2 (xM (aBL (bh (tG (bh (z (FH (bh (s (kK (x3 (bh (s (bh (bl (f (s (dl (F (bh (s (qv (F (bh (dl (hq (bh (s (a2A (bh (F (bh (s (bh (s (bh (F (Jt (xM []))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t4_p0_1 : List Nat := (nn (bex (kO (bh (J (kK (x3 (bh (e (bh (xh (bex (kO (dl (e (zF (Uy (xh (bh (zF (c (C4 (bh (ag (k (cE (kO (bh (k (PD (dl (F (bh (bj (bh (dl (e (bh (dl (F (bh (xh (bh (kO (g1 (xh (bh (e (J (cp (c (C4 (bh (am (k (e (aHU (kO (g1 (bh (aA0 (xh (bh (ZY (xh (sT (bh (xh (bh (F (Jt (c (C4 (bh (J (cE (bh (aHU (xh (bh (e (zF (kO (sT (xh (bh (e (r (r (k (S9 (aCH (bzL (bh (F (bh (vz (b3 (bh (dl (xh (bh (F (bh (t (xh (bh (kO (bh (bh (bh (z (dl (agj (c (a5Q (bh (dl (xh (bh (r (rg (xh (bh (kO (F (bh (e (e (dl (F (bex (bh (dl (xh (bh (un (cE (bzL (bh (aA0 (Jt (gB (x7 (bh (bIp (alp (gD (kO (kK (J (k (u (F (bex (dl (b4 (bex (dl (N (N (bh (th (bh (N (bh (u6 (bh (an (r (bh (aC (vz (b3 (bh (o6 (bh (dl (xh (bh words_t4_p0_0))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t4_p0_2 : List Nat := (sT (kO (bh (k (aXb (cE (kO (bh (yC (c (S9 (dl (kO (bh (e (WN (kO (bh (aXb (C4 (dl (F (bh (bj (dl (F (bh (xh (bh (cE (bh (kO (bh (aC (xh (bh (c (C4 (bh (e (bh (bCm (bh (Uy (bh (Nk (kO (bh (k (cE (kO (bh (k (PD (bh (dl (F (bh (x7 (bh (bh (F (Jt (a_T (vz (a6 (bh (F (bh (e (bh (dl (c (aEx (bh (dl (u (F (bh (Nk (F1 (bh (J (bh (c (RT (bCm (hq (bh (dl (am (F (bh (u (bh (c (PD (dl (F (bh (J (bCm (xh (bh (e (bCm (c (afH (bh (F (bh (O (O (Hf (kO (bh (k (aas (bh (dl (uR (bh (F (bh (an (aWL (bh (bj (bh (dl (F (bh (bj (bh (dl (an (bh (bh (F (bh (bj (dl (F (bh (uR (bh (bCm (bh (N (bh (z (kO (Cl (F1 (nn (bex (bh (xh (bh (g' (FH (bex (xh (bh (kO (bh (kK (x3 (bh (e (bh (xh (bex (kO (dl (e (e (bh (z (xh words_t4_p0_1))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t4_p0_3 : List Nat := (h9 (bh (t (nK (bh (xW (vz (b3 (bh (b (y (bh (t (kO (bh (c (SI (nK (bh (xW (nK (bh (AG (zF (c (SI (nK (t (bzL (bh (F (bh (nK (bh (zF (kO (dl (b3 (bh (k (aXb (yC (ws (sr (F (bh (h9 (bh (F (bh (b (bh (c (SI (bh (kO (bh (F (Jt (zF (nK (bh (c (S9 (kO (bh (aXb (aEx (bh (tG (bh (z (FH (bex (bh (kO (bh (kK (x3 (bex (dl (nK (bh (t (kO (bh (j (bh (u6 (dl (nK (bh (t (kO (bh (j (e (bex (xh (nn (bex (bh (kO (bh (rg (bh (xB (bex (kO (bh (kO (dl (k (kO (kx (bh (kO (bh (ag (g2 (kO (bh (e (k (dl (F (bex (bh (vz (F (bzL (bh (vz (e (bh (bh (qv (F (bh (dl (hq (bh (dl (nK (bh (F (bh (dl (j (bh (F (bh (dl (eL (dl (kO (bh (zF (dl (aXb (bh (bh (Uy (bh (kO (bh (aC (c (aas (bh (dl (kO (bh (F (bh (t (kO (bh (e (kO words_t4_p0_2))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t4_p0_4 : List Nat := (bRs (Hf (a_T (c (Kk (bh (z (F8 (bh (F (Jt (w (d (bNI (bh (tG (bh (z (rI (dl (F (bex (bh (vT (hq (bh (f (f (bh (c (gm (dl (F (bh (f (dl (f (bh (F (Jt (eL (ws (bh (s8 (c (Iq (bh (b (b (ach (bh (bj (bh (dl (F (bh (b (bh (F (bh (bj (dl (F (bh (b (j (bh (z (h9 (g' (ws (g' (vz (a6 (bh (F (bh (dl (f (bh (z (dl (ws (F (bex (dl words_t4_p0_3))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def t4_p0 := p1 442 420758691839463 1275 words_t4_p0_4
+private noncomputable def t4_p1 := pW 541 77284070104284
+private noncomputable def t4_p2 := pW 543 69759120366855
+private noncomputable def t4_p3 := pW 545 62751829360275
+private noncomputable def t4_p4 := pW 547 56244253805865
+private noncomputable def t4_p5 := pW 550 47690136258864
+private noncomputable def t4_p6 := pW 552 42328190409135
+private noncomputable def t4_p7 := pW 555 35350726128465
+private noncomputable def t4_p8 := pW 557 31026012060333
+private noncomputable def t4_p9 := pW 559 27094183259844
+private noncomputable def t4_p10 := pW 561 23536901056215
+private noncomputable def t4_p11 := pW 564 19022539783365
+private noncomputable def t4_p12 := pW 566 16303254419493
+private noncomputable def t4_p13 := pW 568 13894909795224
+private noncomputable def t4_p14 := pW 570 11778912148095
+private noncomputable def t4_p15 := pW 573 9200771433465
+private noncomputable def t4_p16 := pW 575 7720764317853
+private noncomputable def t4_p17 := pW 577 6468619673004
+private noncomputable def t4 := mB 191 197 54 54 2 2 5630 0 6723873900810240 133859446284679680 30137360407091520 974391607624430400 3150550472037789120 #[4557776,2776294,2191626,4209680,4926264,3671827,6884674,3586276,2776294,2166318,2093785,1962376,15736398,110154784] #[t4_p0,t4_p1,t4_p2,t4_p3,t4_p4,t4_p5,t4_p6,t4_p7,t4_p8,t4_p9,t4_p10,t4_p11,t4_p12,t4_p13,t4_p14,t4_p15,t4_p16,t4_p17]
+private noncomputable def words_t5_p0_0 : List Nat := (aXb (s (Hf (kO (g1 (kO (dl (b (aXb (aXb (S9 (Im (bh (F (bh (kO (bh (cp (c (Sp (dl (eu (dl (b (ag (am (dl (b3 (Jt (vz (ag (bh (qv (dl (F (bh (e (dl (k (bh (un (dl (J (t (c (hs (bh (c (S9 (xh (dl (aXb (yC (o6 (kO (bh (k (e (k (dl (cp (c (PD (bh (N (u (u (N (s (aC (c (S9 (hq (bh (kO (bh (u (bh (c (S9 (hq (bh (dl (k (r (bh (c (RT (dl (N (s (xK (s (aBL (bh (z (c (IG (bh (F (bh (dl (bj (bh (F (bh (dl (F1 (bh (bh (bh (z (FH (bh (s (kK (RP (bh (vz (k (bex (dl (k (r (bh (u6 (v9 (bh (r (D' (bh (xM (dl (F (bh (s (Hf (bh (dl (eL (vz (a6 (bh (N (bh (dl (Rg (bKB (bh (s (bh (aC (vz (b3 (bh (vz (u (bh (F (Jt (s (bh (dl (bl (w (bh (s (bh (qv (F (bh (bj (bh (F (bh (s (bh (s (bh (xM []))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t5_p0_1 : List Nat := (bh (w (f (w (b (f (aCS (vz (a6 (bh (F (bh (vz (ay (bh (bh (z (dl (agj (c (a5Q (bh (ay (w (f (dl (F (bh (w (Fr (cE (bzL (bh (dl (e (w (alp (nK (F (bh (y (k (akP (bex (dl (b4 (bh (j (bh (th (bzL (bh (am (bh (xh (bh (aC (vz (sr (dl (F (bh (bKw (ay (bh (o6 (bh (bKC (dl (j (j (f (dl (b3 (bh (dl (s8 (ws (bh (j (qv (dl (j (cE (bh (j (uo (bh (dl (F (bh (eu (xB (fg (bh (F (bh (ag (j (t (bzL (bh (F (bh (vz (a6 (bh (F (bh (ag (bh (x_ (bh (dl (kO (bh (F (dl (kO (bh (e (bh (eL (kO (g1 (dl (j (j (ay (aXb (S9 (vz (b3 (bh (e (j (bh (x_ (bh (e (e (bh (SB (o6 (bh (am (ag (k (dl (b3 (bh (am (ag (t (c (C4 (bh (u (AG (kO (a5Q (c (l3 (dl (cL (bh (un (bh (N (kO (dl (N (s (rg (kO (rg (ws (dl (k (e words_t5_p0_0))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t5_p0_2 : List Nat := (bh (nK (bh (b (bh (bh (a_T (vz (d (t (bzL (bh (w (dl (vT (nK (dl (f (a09 (bh (dl (bj (bh (F (bh (w (bh (F (bh (dl (xB (bh (c (Ox (bCm (c (a09 (bh (dl (xW (bh (y (ay (cE (bh (kO (bh (xW (c (S9 (bh (dl (xW (kO (bh (e (kO (sT (kO (bh (aXb (aEx (bh (bj (dl (F (bh (bj (dl (F (bh (y (dl (j (bh (dl (qv (bh (F (bh (dl (k (bh (bj (dl (k (PD (bh (dl (ag (bh (F (Jt (bj (bCm (F1 (bh (c (C4 (dl (aXb (dl (PD (bh (dl (F (bh (x7 (bh (z (nK (Cl (c (a5Q (Fr (dl (ay (nK (dl (d (ay (f (nn (bex (bh (vz (w (bh (cp (V9 (cL (bh (w (w (d (bh (z (F8 (nn (bh (z (ay (qP (c (FE (dl (w (cE (bh (F8 (bh (d (ay (os (c (bCi (dl (nK (F (bh (w (dl (j (j (vT (xB (g1 (vz (ay (bh (Cb (bh (cY (eu (bh (kO (dl (SI (nK (sT words_t5_p0_1))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t5_p0_3 : List Nat := (F8 (bh (d (bh (qv (F (bh (a5B (bh (c (Kk (bh (Fr (bh (F (Jt (c (FE (bh (Ro (c (axl (c (axl (vz (d (bh (z (dl (qP (Fr (t (bzL (bh (d (t (F8 (bh (Fc (ws (a5Q (ws (dl (d (a5B (qP (c (Sh (F8 (dl (d (a5B (vT (c (n0 (cp (F8 (bh (c (Sh (F8 (bh (d (a5B (a09 (bh (z (c (IG (bh (F (bh (dl (bj (bh (F (bh (d (bh (bh (z (FH (bex (bh (wC (bh (rg (Fr (bh (F8 (F (bzL (dl (d (aDQ (F8 (nn (bh (w (a5B (dl (F (bex (bh (vz (w (bh (Hf (bh (dl (F8 (bh (aC (vz (w (bh (dl (c (Kk (bh (w (w (bh (bj (wz (bh (w (bh (F8 (bh (w (cE (ws (bh (w (Lk (dl (qv (bh (F (bh (dl (d (bh (Uy (bh (w (d (aq6 (bh (dl (F (bh (w (dl (Hf (bh (w (w (bh (c (FE (dl (w (dl (f (bh (qv (F (bh (bj (bh (F (bh (Fr (bh (bh (F (bh (hq words_t5_p0_2))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t5_p0_4 : List Nat := (bRs (qv (Hf (c (aYX (bh (z (YP (F8 (bh (z (F8 (dl (qP words_t5_p0_3))))))))))))))
+private noncomputable def t5_p0 := p1 442 422343411905931 1255 words_t5_p0_4
+private noncomputable def t5_p1 := pW 540 76421844565503
+private noncomputable def t5_p2 := pW 543 65803419739065
+private noncomputable def t5_p3 := pW 545 59075967321885
+private noncomputable def t5_p4 := pW 547 52838237068140
+private noncomputable def t5_p5 := pW 549 47072196417063
+private noncomputable def t5_p6 := pW 552 39539526134445
+private noncomputable def t5_p7 := pW 554 34850231689365
+private noncomputable def t5_p8 := pW 556 30570075368640
+private noncomputable def t5_p9 := pW 558 26680769519823
+private noncomputable def t5_p10 := pW 561 21715705334625
+private noncomputable def t5_p11 := pW 563 18704465023245
+private noncomputable def t5_p12 := pW 565 16020645056340
+private noncomputable def t5_p13 := pW 567 13645702689783
+private noncomputable def t5_p14 := pW 570 10722817819605
+private noncomputable def t5_p15 := pW 572 9024488955525
+private noncomputable def t5_p16 := pW 574 7570728915240
+private noncomputable def t5_p17 := pW 576 6342739862943
+private noncomputable def t5 := mB 131 137 68 70 1 2 5852 0 8919424310891520 231012148485864960 23001821574327360 838954120133259840 2925370111506160320 #[4559565,2938483,2184825,4047187,4745830,4101585,6700624,4027785,2938483,2159596,2087288,2086703,15315711,107209971] #[t5_p0,t5_p1,t5_p2,t5_p3,t5_p4,t5_p5,t5_p6,t5_p7,t5_p8,t5_p9,t5_p10,t5_p11,t5_p12,t5_p13,t5_p14,t5_p15,t5_p16,t5_p17]
+private noncomputable def words_t6_p0_0 : List Nat := (bh (x_ (bh (e (O (bh (eL (kO (fg (bh (aRZ (kO (bh (k (e (k (ZY (vz (a6 (bh (F (bh (dl (N (bh (dl (c (RT (bh (F (bh (Nk (vz (b3 (Jt (u (r (bh (N (z (kO (a5Q (xh (dl (F (bh (O (N (s (rg (kO (rg (xh (dl (F (bh (e (O (e (u (s (aC (c (S9 (Im (bh (F (bh (e (sr (dl (u (PD (bh (dl (F (bh (r (aHU (c (C4 (dl (N (u (k (dl (b3 (bh (vz (a6 (bh (F (bh (u (bh (F (bh (uR (bh (t (xh (bh (c (S9 (x7 (t (bzL (bh (r (r (av7 (tx (dl (cp (v9 (bh (N (an (xM (aC (c (S9 (hq (bh (kO (bh (N (bh (x7 (sr (bh (an (bh (If (xM (aBL (bh (z (YP (bh (z (FH (bh (s (kK (x3 (bh (aPi (bh (c (fl (bh (s (dl (F (bh (s (qv (F (bh (dl (hq (bh (ar5 (ih (bh (bbF (bzL (bh (aRg (bh (s (bh (s (bh (qv (bh (s (bh (xM []))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t6_p0_1 : List Nat := (bh (bj (bCm (bh (c (C4 (bh (r (cy (bh (z (kO (Cl (xB (nn (bex (bh (kO (bh (g' (vz (rg (bh (nK (bex (kO (bh (f (bh (z (nK (dl (rg (bh (ws (bex (kO (bh (zF (Uy (bh (yC (c (C4 (bh (e (k (Sp (dl (F (bh (bj (bh (j (bh (dl (F (bh (nK (bh (kO (g1 (bh (k (ZY (c (C4 (bh (j (aXb (aAh (kO (g1 (bh (e (am (cp (c (C4 (bCm (xh (bh (c (C4 (bh (e (cE (bh (zF (kO (bh (aXb (am (S9 (aCH (bzL (bh (F (bh (vz (b3 (bh (dl (xh (bh (F (bh (dl (kO (bh (bh (bh (z (dl (agj (vz (rg (bh (kO (bh (e (bh (op (bCm (bzL (dl (kO (bh (J (alp (kO (bh (kO (rg (bh (e (k (e (F (bex (bh (dl (u6 (bh (dl (J (u (bh (aC (vz (b3 (Jt (vz (cp (xh (bh (aux (kO (bh (k (bh (qv (dl (F (bh (kO (bh (bCm (bh (e (bh (xh (dl (b3 (bh (dl (Nk (xh (bh (e words_t6_p0_0))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t6_p0_2 : List Nat := (bh (vz (F (bzL (bh (xB (bh (bh (qv (F (bh (dl (hq (bh (dl (vT (bh (k (bh (bbF (bzL (bh (F (bh (j (bh (dl (c (uo (bh (F (bh (dl (e (bh (Uy (kO (bh (zF (c (aEx (bh (dl (kO (bh (aC (dl (kO (bh (e (k (cE (kO (bh (k (Sp (dl (F (bh (bj (bCm (bh (kO (bh (bCm (kO (bh (k (bh (dl (qv (bh (F (bh (dl (kO (bh (bh (Uy (bh (k (e (C4 (dl (F (bh (bj (bh (k (bh (dl (F (bh (kO (bh (bh (qv (bh (F (bh (hq (bh (kO (bh (u (bh (bh (a_T (vz (j (bh (dl (c (aEx (bh (k (yC (kO (t (bzL (bh (k (C4 (bh (F (bh (dl (bj (bh (e (bh (c (C4 (dl (Hf (bh (aXb (bh (c (C4 (bCm (kO (bh (k (e (cE (bh (zF (c (aEx (bh (u (u (yC (c (aEx (bh (dl (kO (bh (aC (kO (bh (e (aas (bh (bj (bh (dl (F (bh (bj (dl (F (bh (e (r (bh (bh (F words_t6_p0_1))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t6_p0_3 : List Nat := (bRs (Hf (a_T (c (n0 (b3 (bh (d (a5B (Kk (bh (z (YP (bh (z (F8 (dl (F (bh (qP (F8 (bh (f (bh (qv (bh (F (bh (f (bh (c (a09 (bh (bj (bh (b (bh (F (bh (nK (bh (z (h9 (g' (h9 (g' (vz (a6 (bh (F (bh (f (bh (z (dl (c (G6 (bex (bh (pt (Fr (bh (t (kO (bh (c (SI (nK (bh (b (b (xW (c (SI (nK (dl (b3 (bh (f (j (aXb (yC (c (n0 (cp (rI (bh (c (SI (nK (bh (k (yC (c (uo (bh (aXb (aEx (bh (z (YP (bh (z (FH (bex (bh (kO (bh (kK (x3 (bex (dl (w (y (bh (u6 (dl (w (f (b (bex (nK (dl (F (bex (kO (bh (j (kO (cE (bh (b (g2 (kO (bh (b (k (dl (F (bex words_t6_p0_2))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def t6_p0 := p1 442 406219482847579 1275 words_t6_p0_3
+private noncomputable def t6_p1 := pW 555 68157839497593
+private noncomputable def t6_p2 := pW 558 58359031689960
+private noncomputable def t6_p3 := pW 561 49577804561715
+private noncomputable def t6_p4 := pW 564 41759755412259
+private noncomputable def t6_p5 := pW 567 34850231689365
+private noncomputable def t6_p6 := pW 570 28794330989178
+private noncomputable def t6_p7 := pW 573 23536901056215
+private noncomputable def t6_p8 := pW 576 19022539783365
+private noncomputable def t6_p9 := pW 578 16303254419493
+private noncomputable def t6_p10 := pW 579 15195595211889
+private noncomputable def t6_p11 := pW 582 12000165531420
+private noncomputable def t6_p12 := pW 584 10128375886215
+private noncomputable def t6_p13 := pW 587 7873612895709
+private noncomputable def t6 := mB 138 145 59 60 4 4 8342 0 17838801912508800 167204230319775360 57684506372511360 795832325274785280 2614872624988853760 #[4348683,2959599,2330604,4014955,4675091,3802007,6558070,3730559,2959599,2497434,2213502,2132197,14989875,104929120] #[t6_p0,t6_p1,t6_p2,t6_p3,t6_p4,t6_p5,t6_p6,t6_p7,t6_p8,t6_p9,t6_p10,t6_p11,t6_p12,t6_p13]
+private noncomputable def words_t7_p0_0 : List Nat := (bh (k (aXb (S9 (aCH (bzL (bh (F (bh (vz (a6 (bh (F (bh (dl (kO (bh (bh (bh (z (aLB (bh (an (bh (agj (FH (bh (e (F (bh (k (bh (xh (dl (F (bzL (bh (k (alp (r (r (au4 (bex (bh (dl (b4 (bh (k (bh (aC (vz (b3 (bh (Im (bh (F (bh (S9 (kO (bh (k (u (bh (qv (dl (F (bh (kO (bh (bCm (bh (k (bh (kO (dl (b3 (bh (u (r (bh (x_ (dl (kO (bh (e (u (bh (eL (kO (fg (bh (e (r (k (aEx (bh (cy (aC (uR (bh (blC (l1 (aC (c (S9 (o6 (bh (r (O (cp (c (RT (bh (dl (F (bh (k (e (u (dl (b3 (bh (vz (a6 (bh (r (bh (F (bh (an (xK (wd (s (aC (c (S9 (hq (bh (bIp (bh (c (S9 (DZ (bh (s (xM (aBL (bh (tG (bh (z (FH (bh (s (kK (x3 (bh (s (bh (xM (bh (qv (F (bh (dl (hq (bh (xM (bh (F (Jt (s (bh (s (bh (qv (bh (s (bh (xM []))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t7_p0_1 : List Nat := (bh (aXb (C4 (dl (F (bh (xh (bh (dl (F (bh (kO (bh (bh (qv (bh (F (bh (hq (bh (e (k (bh (bh (a_T (xh (bh (t (kO (bh (c (aEx (bh (k (yC (kO (t (bzL (bh (k (C4 (bh (F (bh (dl (bj (bh (k (bh (kO (sT (bh (kO (bh (Hf (bh (aXb (bh (c (C4 (bCm (kO (bh (aXb (cE (kO (bh (yC (c (aEx (bh (aXb (yC (c (aEx (bh (dl (kO (bh (r (aEx (bh (bj (bh (dl (F (bh (bj (dl (r (k (bh (bh (F (bh (bj (dl (F (bh (r (O (bh (z (kO (Cl (ru (e (g' (kO (eD (b (b (aXb (nn (bex (bh (kO (bh (g' (vz (F (bex (bh (kO (bh (bh (z (kO (dl (F (bex (bh (yC (Uy (bh (yC (kO (bh (k (cE (kO (bh (k (C4 (bh (dl (F (bh (kO (bh (kO (g1 (bh (k (S9 (kO (bh (aXb (Nk (kO (g1 (kO (bh (k (asV (c (C4 (dl (qv (bh (k (bh (c (C4 (bh (k (cE (bh (yC (kO words_t7_p0_0))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t7_p0_2 : List Nat := (os (kO (bh (nK (F (bex (bh (dl (nK (bh (aC (vz (b3 (bh (b (b (bh (t (kO (bh (c (ach (bh (b (Hl (xw (c (S9 (kO (dl (b3 (bh (kO (bh (F (bh (k (aXb (yC (c (n0 (cp (ws (bh (c (SI (nK (bh (k (yC (c (C4 (bh (aXb (aEx (bh (tG (bh (z (FH (bex (nK (bh (kO (bh (kK (x3 (bex (bh (dl (kO (bh (bh (u6 (dl (kO (bh (dl (f (b (bex (ru (f (b (dl (F (bex (bh (kO (bh (kO (cE (bh (b (g2 (kO (bh (kO (bh (k (bh (qv (F (bh (dl (hq (bh (dl (kO (bh (F (Jt (k (bh (F (Jt (t (kO (bh (c (C4 (bh (F (bh (dl (b (bh (Uy (kO (bh (yC (c (aEx (bh (dl (kO (bh (aC (dl (kO (bh (aXb (t (cY (C4 (bh (k (yC (c (S9 (dl (k (aXb (C4 (dl (F (bh (bj (dl (F (bh (kO (bh (cE (bh (zF (kO (bh (k (bh (dl (qv (bh (F (bh (dl (kO (bh (bh (Uy words_t7_p0_1))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t7_p0_3 : List Nat := (bRs (Hf (a_T (c (Kk (bh (z (F8 (bh (aC (F8 (bh (a5B (Kk (bh (tG (bh (z (ws (bh (aC (ws (bh (p (bh (qv (bh (F (bh (ws (bh (bh (eL (c (gm (bh (l (b (ach (bh (bj (bh (b (bh (F (bh (kO (bh (z (nK (g' (nK (g' (vz (a6 (bh (F (bh (p (bh words_t7_p0_2))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def t7_p0 := p1 442 448776043020291 1275 words_t7_p0_3
+private noncomputable def t7_p1 := pW 514 110693548020513
+private noncomputable def t7_p2 := pW 517 95949562904394
+private noncomputable def t7_p3 := pW 519 87210308272515
+private noncomputable def t7_p4 := pW 522 74717130640545
+private noncomputable def t7_p5 := pW 524 67366723968090
+private noncomputable def t7_p6 := pW 527 56943199646103
+private noncomputable def t7_p7 := pW 529 50864705712129
+private noncomputable def t7_p8 := pW 532 42328190409135
+private noncomputable def t7_p9 := pW 535 34850231689365
+private noncomputable def t7_p10 := pW 537 30570075368640
+private noncomputable def t7_p11 := pW 539 26680769519823
+private noncomputable def t7_p12 := pW 542 21364378914549
+private noncomputable def t7_p13 := pW 545 16880015106555
+private noncomputable def t7_p14 := pW 547 14404177387725
+private noncomputable def t7_p15 := pW 549 12224823553365
+private noncomputable def t7_p16 := pW 551 10323315199968
+private noncomputable def t7_p17 := pW 552 9380099079963
+private noncomputable def t7_p18 := pW 554 7873612895709
+private noncomputable def t7_p19 := pW 555 7137243507369
+private noncomputable def t7 := mB 124 137 62 64 7 9 12440 0 41595239614372800 191492405870071680 133713677737884960 840189099273822720 2653980671875374720 #[4349869,2986514,2306340,4006857,6454030,3782169,6331305,3712955,2950107,2473329,2156953,2012073,14471553,101300871] #[t7_p0,t7_p1,t7_p2,t7_p3,t7_p4,t7_p5,t7_p6,t7_p7,t7_p8,t7_p9,t7_p10,t7_p11,t7_p12,t7_p13,t7_p14,t7_p15,t7_p16,t7_p17,t7_p18,t7_p19]
+private noncomputable def words_t8_p0_0 : List Nat := (C4 (bh (u (AG (kO (a5Q (vz (k (dl (cL (bh (x7 (bh (z (J (kO (dl (cL (kO (bh (e (k (e (ag (Hf (kO (g1 (kO (dl (k (aXb (b (k (S9 (vz (cp (nK (bh (k (e (dl (b3 (bh (vz (k (bh (F (bh (un (bh (x_ (dl (aXb (e (bh (c (S9 (kO (dl (aXb (zF (o6 (bh (u (u (k (dl (b3 (Jt (O (r (cy (av7 (ws (sr (F (bh (kO (bh (F (bh (u (bh (x7 (sr (bh (an (bh (c (XZ (bh (zg (aC (uR (bh (xM (aWL (bh (tG (bh (z (FH (bex (c (fl (bh (s (kK (RP (bh (vz (k (bex (dl (k (N (bh (u6 (xh (bh (r (e (F (bzL (bh (hK (er (dl (F (bex (bh (s (qv (F (bh (dl (hq (bh (dl (u (F (bh (an (bh (F (bh (dl (DZ (bh (bh (bj (wz (dl (er (s (bh (s (bBc (cs (dl (F (bh (xM (bh (qv (bh (s (bh (a_T (vz (an (bh (s (cs (bh (xM (aBL (bh (s (xM []))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t8_p0_1 : List Nat := (bCm (ws (bh (f (dl (vT (c (a09 (bh (dl (amd (bh (dl (k (kO (sT (bh (k (b (aEx (bh (bj (bh (dl (F (bh (bj (dl (b (k (bh (bh (F (bh (bj (dl (F (bh (kO (bh (dl (u (bh (z (ws (Cl (c (a5Q (ws (dl (f (b (b (d (nn (bex (vz (f (bh (xB (bh (g' (F8 (bh (vT (c (FE (dl (d (f (f (os (c (bCi (dl (b (dl (aXb (s8 (nK (g1 (vz (f (bh (kO (bh (F (kO (bh (ag (f (k (g' (vz (b3 (bh (z (vz (f (bh (F (bh (vz (f (bh (bh (z (aLB (bex (dl (xh (bh (dl (kO (bh (bh (agj (nK (dl (b (nK (cE (bh (e (b (e (F (bex (dl (kO (bh (dl (zF (vz (b3 (bh (xB (dl (b (qv (dl (f (b (bh (kO (fg (bh (F (bh (k (b (bh (x_ (dl (xh (bh (dl (J (F (dl (kO (bh (N (bh (c (SI (vz (k (bh (t (xh (bh (yC (Im (bh (e (k (bh (t (c words_t8_p0_0))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t8_p0_2 : List Nat := (bRs (qv (Hf (c (hY (b3 (bh (tG (bh (a5B (bh (qv (bh (d (bh (c (Kk (bh (F8 (bh (F (bh (F8 (bh (z (c (n0 (g' (c (axl (F8 (bh (os (F8 (bh (qP (F8 (bh (a5B (pt (c (n0 (cp (F8 (bh (c (Sh (F8 (bh (d (pt (F8 (bh (d (Kk (bh (tG (bh (z (FH (bex (Fr (bh (ws (bh (rg (F8 (bh (a5B (dl (F (bex (bh (vz (d (bh (qv (F (bh (dl (F8 (bh (F (bh (dl (w (bh (Uy (Fr (bh (ws (bh (d (cE (ws (bh (l (FE (dl (F (bh (Fr (bh (bCm (Fr (bh (c (Lk (bh (y (bh (qv (bh (F (bh (hq (bh (ws (bh (F (bh (b (bh (bh (a_T (vz (d (bh (dl (qP (ws (bh (Lk (bh (F (bh (dl (ws (bh (c (Lk words_t8_p0_1)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def t8_p0 := p1 442 460544802720610 1212 words_t8_p0_2
+private noncomputable def t8_p1 := pW 504 125688577386745
+private noncomputable def t8_p2 := pW 507 109592836846965
+private noncomputable def t8_p3 := pW 510 94950459628923
+private noncomputable def t8_p4 := pW 513 81694863291849
+private noncomputable def t8_p5 := pW 516 69759120366855
+private noncomputable def t8_p6 := pW 519 59075967321885
+private noncomputable def t8_p7 := pW 522 49577804561715
+private noncomputable def t8_p8 := pW 525 41196696427953
+private noncomputable def t8_p9 := pW 528 33864371199039
+private noncomputable def t8_p10 := pW 531 27512221090245
+private noncomputable def t8_p11 := pW 534 22071302253675
+private noncomputable def t8_p12 := pW 537 17472334778265
+private noncomputable def t8_p13 := pW 540 13645702689783
+private noncomputable def t8_p14 := pW 542 11561037783819
+private noncomputable def t8_p15 := pW 543 10521453950829
+private noncomputable def t8_p16 := pW 545 8851225904100
+private noncomputable def t8_p17 := pW 546 8029300460835
+private noncomputable def t8_p18 := pW 548 6728146603905
+private noncomputable def t8_p19 := pW 549 6098618056065
+private noncomputable def t8 := mB 191 197 59 59 2 2 6202 0 7409983403960640 161389476373063680 30480415158666720 1062770706801940800 3466631172728185920 #[4568997,2831157,2100104,4220306,5028440,3732496,6907328,3653082,2831157,2110979,2006349,1880428,15788178,110517242] #[t8_p0,t8_p1,t8_p2,t8_p3,t8_p4,t8_p5,t8_p6,t8_p7,t8_p8,t8_p9,t8_p10,t8_p11,t8_p12,t8_p13,t8_p14,t8_p15,t8_p16,t8_p17,t8_p18,t8_p19]
+private noncomputable def words_t9_p0_0 : List Nat := (F (bh (C4 (bh (e (k (aEx (bh (vD (bh (u (bh (bj (bh (k (bh (bbF (bzL (bh (F (bh (k (bh (t (kO (bh (c (C4 (bh (Pz (kO (a5Q (xh (bh (N (s (rg (kO (rg (bh (kO (bh (e (e (s (aC (c (S9 (o6 (Im (bh (aas (bh (k (e (bh (kO (fg (bh (aVR (bh (e (e (F (kO (bh (ZY (Uy (bh (k (e (k (bh (kO (g1 (bh (aXb (zF (c (C4 (dl (F (bh (k (e (k (t (bzL (bh (F (bh (v9 (bh (t (c (C4 (ld (v9 (bh (uR (bh (N (N (c (S9 (x7 (bh (u (Rg (xh (g1 (bh (an (aWL (bh (O (O (N (s (aC (c (S9 (hq (bh (kO (bh (O (bh (c (S9 (bh (c (afH (bh (a2d (byf (aBL (bh (tG (bh (z (FH (bh (s (rg (bh (u6 (bh (an (s (bh (s (bh (qv (F (bh (vD (bh (F (bh (s (bh (bj (bh (F (bh (s (bh (F (bh (bl (w (bh (s (bh (qv (bh (s (bh (xM []))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t9_p0_1 : List Nat := (a_T (kO (bh (e (e (bh (c (C4 (wz (bh (k (bh (c (C4 (bh (zF (hq (bh (aXb (bh (kO (sT (bh (au4 (bh (aXb (cE (kO (bh (yC (kO (bh (yC (c (aEx (bh (dl (kO (bh (F (bh (k (aEx (bh (bj (bh (dl (F (bh (bj (bh (u (bh (bh (F (bh (Uy (bh (kO (bh (F (bh (kO (bh (cE (bh (Nk (kO (bh (k (bh (z (kO (Cl (kO (dl (g' (bh (z (kO (bh (qv (dl (f (k (bh (kO (fg (bh (aas (bh (aXb (zF (kO (g1 (kO (t (bzL (bh (F (bh (aXb (ZY (c (C4 (dl (F (bh (j (cE (bh (au4 (bh (k (aXb (aEx (bh (z (dl (agj (bh (vz (e (bex (dl (kO (bh (e (bh (aC (Im (bh (F (bh (v9 (bh (b3 (bh (Im (bh (F (bh (aEx (bh (dl (au4 (bh (k (bh (qv (bh (dl (F (bh (e (bh (xh (t (bzL (bh (F (bh (e (bh (x_ (dl (kO (bh (e (aHk (bh (F (bh (dl (xh (bh (eL (kO (fg (bh words_t9_p0_0))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t9_p0_2 : List Nat := (bRs (qv (Hf (c (Kk (bh (tG (bh (qP (F8 (bh (f (bh (qv (bh (F (bh (d (bh (c (biT (bh (ws (bh (F (bh (nK (bh (z (ws (g' (c (a09 (bh (z (dl (ws (bh (aC (h9 (bh (b (yC (c (SI (nK (dl (f (k (b (yC (c (n0 (cp (F8 (bh (c (n0 (b3 (Jt (b (b (b (aEx (bh (tG (bh (z (FH (bex (bh (kO (bh (rg (bh (ws (bex (kO (bh (kO (cE (bh (k (f (bh (qv (F (bh (vD (bh (j (bh (bj (bh (b (bh (F (bh (t (kO (bh (nK (bh (bh (Uy (c (C4 (bh (dl (F (bh (k (yC (c (uo (bh (F (bh (aXb (C4 (dl (F (bh (bj (bh (cE (bh (au4 (bh (k (bh (cE (bh (xh (bh (F (Jt (c (PD (bh (dl (F (bh (kO (bh (bh (qv (bh (F (bh (hq (bh (aXb (bh (bh words_t9_p0_1)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def t9_p0 := p1 442 376693351280567 1275 words_t9_p0_2
+private noncomputable def t9_p1 := pZ 608
+private noncomputable def t9 := mB 86 100 39 44 3 4 6032 0 12349940259388800 86518084333783680 39502652146551360 398473668489846720 1294357532580774720 #[4565146,3273843,3163613,4003178,5515377,3854232,6336938,3767131,3206802,3111235,2964016,2911602,14484430,101391006] #[t9_p0,t9_p1]
+private noncomputable def words_t10_p0_0 : List Nat := (k (aXb (yC (kO (g1 (vz (k (bh (kO (bh (F (kO (bh (k (e (S9 (aCH (bzL (bh (F (bh (vz (b (bh (bh (z (aLB (bex (bh (hs (bh (agj (xh (bh (kO (dl (k (e (F (bex (dl (kO (bh (dl (aAh (vz (b3 (Jt (op (t (bzL (bh (k (qv (dl (k (e (bh (kO (dl (k (bh (x_ (dl (kO (bh (e (N (bh (c (S9 (vz (k (bh (t (kO (bh (yC (xh (bh (Sl (kO (a5Q (kO (dl (F (bh (s (N (s (zF (c (S9 (Im (bh (F (bh (ZY (c (C4 (bh (e (aXb (dl (b3 (bh (vz (k (bh (F (bh (N (t (kO (bh (Nk (x7 (dl (O (xM (aC (c (S9 (hq (bh (kO (bh (r (bh (kO (sr (bh (O (bh (amX (xM (aBL (bh (z (YP (bh (z (FH (bh (s (kK (x3 (bh (s (bh (bl (p (s (dl (F (bh (s (qv (F (bh (dl (hq (bh (s (an (bh (bbF (bzL (bh (s (bh (s (bh (s (bh (qv (bh (s (bh (xM []))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t10_p0_1 : List Nat := (bh (c (Sh (F8 (bh (f (f (f (ach (bh (z (YP (bh (z (FH (bex (Cb (bh (kO (bh (rg (F8 (bh (ws (F (bh (w (w (dl (F (bex (bh (vz (f (bh (qv (F (bh (dl (ws (bh (aC (vz (f (bh (dl (c (Lk (bh (f (bh (Uy (ws (bh (kO (bh (f (cE (kO (bh (k (uo (dl (F (bh (c (eu (bh (dl (qv (bh (b (bh (c (C4 (dl (b (dl (k (bh (qv (bh (F (bh (hq (bh (aXb (bh (bh (a_T (nK (bh (dl (s8 (nK (dl (b (C4 (bh (F (bh (dl (kO (bh (c (C4 (bCm (kO (bh (k (cE (bh (e (yC (c (aEx (bh (dl (k (J (aEx (bh (bj (dl (F (bh (bj (bh (dl (k (bh (dl (F (bh (kO (bh (bh (F (bh (bj (bCm (kO (bh (e (dl (k (bh (z (kO (Cl (c (a5Q (kO (dl (b (aXb (b (nn (bex (bh (nK (bh (g' (Fr (bh (z (kO (dl (s8 (c (uo (dl (b (dl (b (k (os (c (bCi (dl words_t10_p0_0))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t10_p0_2 : List Nat := (bRs (qv (Hf (c (aYX (bh (z (YP (bh (a5B (bh (qv (bh (d (bh (c (Kk (bh (F8 (bh (F (bh (F8 (bh (z (c (n0 (g' (c (axl (vz (d (bh (os (F8 (bh (qP (F8 (bh (t (ws (bh (d (pt (c (Sh (F8 (dl (d (f (f (s8 (c (n0 (cp (F8 words_t10_p0_1))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def t10_p0 := p1 442 465670191812198 1255 words_t10_p0_2
+private noncomputable def t10_p1 := pW 497 149975593464905
+private noncomputable def t10_p2 := pW 500 131801877322365
+private noncomputable def t10_p3 := pW 504 109592836846965
+private noncomputable def t10_p4 := pW 507 94950459628923
+private noncomputable def t10_p5 := pW 510 81694863291849
+private noncomputable def t10_p6 := pW 513 69759120366855
+private noncomputable def t10_p7 := pW 516 59075967321885
+private noncomputable def t10_p8 := pW 519 49577804561715
+private noncomputable def t10_p9 := pW 520 46459856629215
+private noncomputable def t10_p10 := pW 523 38461168585848
+private noncomputable def t10_p11 := pW 526 31486799245749
+private noncomputable def t10_p12 := pW 529 25468020801630
+private noncomputable def t10_p13 := pW 530 23536901056215
+private noncomputable def t10_p14 := pW 533 18704465023245
+private noncomputable def t10_p15 := pW 536 14664288947715
+private noncomputable def t10_p16 := pW 538 12452911824753
+private noncomputable def t10_p17 := pW 539 11346516810273
+private noncomputable def t10_p18 := pW 541 9562497628314
+private noncomputable def t10_p19 := pW 542 8680956528399
+private noncomputable def t10_p20 := pW 544 7278994343895
+private noncomputable def t10_p21 := pW 545 6597079956405
+private noncomputable def t10 := mB 160 161 64 64 3 3 7851 0 13807929080967360 191492405870071680 45000123580346400 935283498373347840 3105987732374382720 #[4382448,2944422,2270788,4047561,4938696,3812438,6633388,3739284,2944422,2455558,2131209,1972718,15162028,106134193] #[t10_p0,t10_p1,t10_p2,t10_p3,t10_p4,t10_p5,t10_p6,t10_p7,t10_p8,t10_p9,t10_p10,t10_p11,t10_p12,t10_p13,t10_p14,t10_p15,t10_p16,t10_p17,t10_p18,t10_p19,t10_p20,t10_p21]
+private noncomputable def words_t11_p0_0 : List Nat := (bCi (dl (j (j (k (yC (kO (g1 (bh (kO (bh (F (kO (bh (e (j (S9 (aCH (bzL (bh (F (bh (vz (f (bh (bh (z (dl (agj (Fr (bh (kO (dl (k (bKC (bex (dl (ws (bh (dl (SB (vz (sr (bh (dl (f (bh (c (bKw (eu (qv (dl (k (e (bh (kO (dl (k (bh (x_ (bh (aA0 (dl (u (k (bh (c (ZY (vz (e (bh (t (xh (bh (yC (un (bh (Sl (kO (a5Q (xh (dl (F (bh (e (N (s (aAh (c (ZY (vz (cp (c (C4 (bh (am (aXb (dl (b3 (bh (vz (k (bh (F (Jt (kO (bh (t (xh (bh (aHU (x7 (dl (cp (kO (bh (u (u (xM (aC (c (S9 (hq (bh (kO (bh (u (bh (kO (sr (bh (r (bh (er (If (s (aBL (bh (z (YP (bh (z (FH (bh (s (bRu (bh (O (bh (uR (F (bh (xM (dl (F (bh (s (qv (F (bh (dl (hq (bh (N (cy (bh (bbF (bzL (bh (X4 (bh (s (bh (s (bh (qv (bh (s (bh (xM []))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t11_p0_1 : List Nat := (c (Kk (bh (F8 (bh (F (bh (auU (c (n0 (g' (c (axl (Fr (bh (z (dl (qP (F8 (bh (w (w (pt (c (n0 (cp (F8 (bh (w (d (a09 (bh (z (YP (bh (z (FH (bex (bh (ws (bh (rg (F8 (bh (w (w (dl (F (bex (bh (vz (f (bh (qv (F (bh (dl (F8 (bh (aC (vz (d (bh (dl (w (bh (Uy (Fr (bh (kO (bh (f (cE (nK (bh (k (Lk (bCm (bh (Fr (bh (bCm (Fr (bh (c (uo (dl (b (eu (bh (qv (bh (F (bh (hq (bh (b (k (bh (bh (a_T (ws (bh (dl (f (QC (bh (F (bh (dl (nK (bh (c (C4 (bCm (nK (bh (b (dl (yC (c (S9 (bh (dl (yC (kO (bh (k (aas (bh (bj (dl (F (bh (bj (bh (dl (k (bh (dl (F (bh (xh (bh (bh (F (bh (bj (bCm (kO (bh (e (dl (k (bh (z (kO (Cl (c (a5Q (nK (dl (f (j (b (f (dl (g' (F8 (bh (z (II (c (uo (dl (f (ay (f (os (c words_t11_p0_0))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t11_p0_2 : List Nat := (bRs (qv (Hf (c (aYX (bh (z (YP (bh (a5B (bh (qv (bh (d (bh words_t11_p0_1)))))))))))))))
+private noncomputable def t11_p0 := p1 442 445546748869148 1255 words_t11_p0_2
+private noncomputable def t11_p1 := pW 518 101052063668109
+private noncomputable def t11_p2 := pW 520 91995505788180
+private noncomputable def t11_p3 := pW 522 83506147929975
+private noncomputable def t11_p4 := pW 525 71385964854765
+private noncomputable def t11_p5 := pW 528 60528001310883
+private noncomputable def t11_p6 := pW 530 54183000258369
+private noncomputable def t11_p7 := pW 532 48313701004365
+private noncomputable def t11_p8 := pW 535 40086606739395
+private noncomputable def t11_p9 := pW 537 35350726128465
+private noncomputable def t11_p10 := pW 539 31026012060333
+private noncomputable def t11_p11 := pW 542 25072851338979
+private noncomputable def t11_p12 := pW 544 21715705334625
+private noncomputable def t11_p13 := pW 546 18704465023245
+private noncomputable def t11_p14 := pW 549 14664288947715
+private noncomputable def t11_p15 := pW 551 12452911824753
+private noncomputable def t11_p16 := pW 552 11346516810273
+private noncomputable def t11_p17 := pW 554 9562497628314
+private noncomputable def t11_p18 := pW 556 8029300460835
+private noncomputable def t11_p19 := pW 558 6728146603905
+private noncomputable def t11_p20 := pW 559 6098618056065
+private noncomputable def t11 := mB 147 150 66 67 2 2 5804 0 8507758609001280 210789155284416000 24579873431573280 891930132943941120 3046322157746647680 #[4389062,2939906,2109542,4028594,4732005,3931879,6648151,3858861,2939906,2085183,2015366,1888879,15195772,106370403] #[t11_p0,t11_p1,t11_p2,t11_p3,t11_p4,t11_p5,t11_p6,t11_p7,t11_p8,t11_p9,t11_p10,t11_p11,t11_p12,t11_p13,t11_p14,t11_p15,t11_p16,t11_p17,t11_p18,t11_p19,t11_p20]
+private noncomputable def words_t12_p0_0 : List Nat := (bh (z (aLB (bh (N (bh (agj (x7 (dl (F (bex (bh (dl (e (kO (dl (F (bh (u (u (F (bex (dl (b4 (bh (O (bh (dl (b4 (bh (e (bh (aC (vz (b3 (bh (Im (bh (u (u (bh (qv (bh (dl (F (bh (e (bh (xh (dl (b3 (bh (r (O (bh (t (DZ (bh (c (a4q (bh (t (tx (bh (c (RT (bh (an (aC (vz (an (bh (an (z (kO (eD (er (rg (kO (rg (kO (dl (N (r (e (u (s (aC (c (S9 (Im (bh (cy (cp (tx (bh (O (an (t (bzL (bh (F (bh (DZ (bh (t (c (PD (bh (m6 (c (S9 (tx (bh (O (aHU (v9 (dl (b3 (bh (an (qq (xM (aC (c (S9 (hq (bh (x7 (bh (F (bh (an (bh (c (a4q (bh (aWe (OV (s (aBL (bh (tG (bh (z (FH (bh (s (kK (x3 (bh (fl (bh (u6 (DZ (bh (zg (s (bh (s (bh (qv (F (bh (dl (bj (bh (F (bh (s (bh (F (bh (s (bh (s (bh (F (bh (xM []))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t12_p0_1 : List Nat := (bh (nK (bh (z (ws (g' (h9 (g' (h9 (bh (s8 (nK (bh (b (k (s8 (c (n0 (sr (F (bh (f (f (bh (c (ach (bh (alL (bh (yC (nK (bh (k (aEx (bh (tG (bh (z (FH (bh (ag (rg (nK (bh (nK (bh (z (k (bh (qv (F (bh (dl (bj (bh (b (bh (F (bh (dl (kO (bh (bh (Uy (kO (bh (yC (c (aEx (bh (k (aXb (C4 (dl (F (bh (bj (dl (F (bh (k (e (bh (dl (F (bh (kO (bh (bh (F (bh (eL (hq (bh (Nk (kO (bh (k (bh (c (C4 (bCm (x7 (bh (c (C4 (dl (u (u (cE (bh (Nk (kO (bh (yC (xh (bh (afH (bh (F (bh (bj (dl (F (bh (tx (bh (dl (F (bh (O (bh (z (kO (Cl (kO (nn (bh (J (cp (V9 (e (k (bh (z (Nk (c (C4 (bh (dl (F (bh (aXb (yC (kO (g1 (kO (bh (k (asV (c (C4 (dl (u (u (aXb (S9 (aCH (bzL (bh (F (bh (vz (b3 (bh (r (F (bh (k (bh words_t12_p0_0))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t12_p0_2 : List Nat := (bRs (Hf (a_T (c (n0 (b3 (bh (a5B (n0 (Kk (bh (tG (bh (pt (F8 (bh (f (bh (F (bh (c (Lk (bh (F words_t12_p0_1))))))))))))))))))))))))
+private noncomputable def t12_p0 := p1 442 389008427672336 1275 words_t12_p0_2
+private noncomputable def t12_p1 := pW 576 52174602938655
+private noncomputable def t12_p2 := pW 577 49577804561715
+private noncomputable def t12_p3 := pW 578 47072196417063
+private noncomputable def t12_p4 := pW 581 39539526134445
+private noncomputable def t12_p5 := pZ 597
+private noncomputable def t12 := mB 195 210 45 47 4 4 7915 0 13379101819348800 99639875167430400 77753156791731360 922599150869765760 2886802592028065280 #[4597717,2424410,2247238,4243030,5101554,3652746,6848261,3534587,2423558,2221289,2146915,2012172,15653168,109572176] #[t12_p0,t12_p1,t12_p2,t12_p3,t12_p4,t12_p5]
+private noncomputable def words_t13_p0_0 : List Nat := (bCm (kO (bh (k (C4 (bh (dl (F (bh (Xf (kO (Cl (nK (nn (bex (bh (byM (bh (z (nK (bh (aC (F8 (bh (kO (bh (xW (kO (g1 (kO (bh (k (S9 (kO (bh (aXb (aEx (bh (z (dl (M_ (bex (dl (kO (bh (k (bh (bbF (bzL (bh (F (Jt (kO (bh (bh (x_ (bh (aXb (bh (eL (kO (bh (k (C4 (bh (F (bh (Xf (kO (a5Q (kO (bh (r (s (rg (kO (kK (bh (aXb (s (aC (c (S9 (o6 (bh (k (S9 (kO (bh (aXb (t (bzL (bh (F (bh (kO (bh (t (c (aEx (bh (u (u (c (S9 (kO (bh (k (yC (kO (fg (bh (a3M (kO (bh (e (e (xM (aC (c (n0 (sr (F (bh (aXb (bh (c (S9 (kO (bh (O (O (s (aBL (bh (tG (bh (z (FH (bh (s (rg (bh (b4 (bh (s (bh (s (bh (qv (F (bh (dl (bj (bh (F (bh (s (bh (bbF (bzL (bh (cy (bh (s (bh (s (bh (qv (F (bh (bj (bh (F (bh (s (bh (s (bh (xM []))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t13_p0_1 : List Nat := (bRs (qv (Hf (c (Kk (bh (tG (bh (a5B (bh (aC (F8 (bh (c (biT (bh (h9 (bh (F (Jt (FF (ws (g' (c (a09 (bh (z (dl (ws (bh (aC (nK (bh (b (b (s8 (c (n0 (cp (c (n0 (bh (b (b (aEx (bh (tG (bh (z (FH (bex (bh (d (rg (bh (ws (bex (nK (bh (d (bh (qv (F (bh (dl (F8 (bh (aC (ws (bh (t (kO (bh (c (C4 (bh (b (bh (Uy (kO (bh (yC (c (C4 (bh (b (k (C4 (bh (dl (qv (bh (f (bh (kO (bh (bh (qv (F (bh (bj (bh (F (bh (k (bh (F (bh (kO (bh (bh (eL (c (a09 (bh (dl (bj (bh (k (bh (F (bh (dl (kO (bh (kO (sT (bh (yC (c (C4 (bh (y (aXb (ar1 (bh (bj (bh (dl (F (bh (kO (bh (bh (F (Jt (bj words_t13_p0_0)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def t13_p0 := p1 442 386602633197146 1275 words_t13_p0_1
+private noncomputable def t13_p1 := pZ 597
+private noncomputable def t13 := mB 79 93 62 67 7 9 9824 0 44168140819507200 210789155284416000 97264243998480960 587813342514916800 1920009493196539200 #[4471008,3200523,2506030,3624828,6181255,4024848,6061939,3957337,3192143,2696444,2362310,2212390,13855861,96991023] #[t13_p0,t13_p1]
+private noncomputable def words_t14_p0_0 : List Nat := (Fr (bh (c (C4 (dl (w (pt (c (aEx (bh (b (k (C4 (bh (F (bh (bj (dl (ay (k (bh (z (nK (Cl (c (a5Q (F8 (bh (d (a5B (dl (g' (vz (d (bh (z (F8 (dl (qP (F8 (bh (w (os (ay (qP (nK (fg (bh (F (bh (k (d (k (g' (bh (z (dl (agj (vz (d (bh (F8 (bh (alp (ws (bh (f (j (bh (aC (vz (b3 (bh (wC (bh (F (Jt (nK (bh (bh (vD (bh (ay (bh (c (FP (bh (dl (II (bh (ad_ (kO (a5Q (xB (bh (N (s (rg (kO (rg (xh (bh (e (aXb (s (aC (c (S9 (vz (cp (nK (bh (b (k (t (bzL (bh (F (bh (kO (bh (t (kO (bh (bzo (kO (dl (ag (u (s (aC (c (n0 (cp (nK (bh (c (S9 (kO (bh (O (r (s (aBL (bh (z (YP (bh (z (vz (rg (bh (b4 (Jt (s (bh (s (bh (qv (F (bh (dl (bj (bh (F (bh (s (bh (F (Jt (bl (b (bh (s (bh (qv (bh (s (bh (xM []))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t14_p0_1 : List Nat := (bRs (qv (Hf (c (aYX (bh (z (YP (bh (a5B (bh (aC (F8 (bh (c (FE (bh (Fc (c (axl (c (axl (bh (z (dl (qP (F8 (bh (Fc (w (d (Kk (bh (z (YP (bh (z (vz (rg (bh (F8 (bex (F8 (dl (a5B (bh (qv (F (bh (dl (F8 (bh (F (Jt (dl (d (bh (Uy (bh (w (d (FE (dl (F (bh (Fr (bh (bCm (bh (ws (bh (bh (qv (bh (F (bh (nK (bh (bh (eL words_t14_p0_0))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def t14_p0 := p1 442 403880461492454 1264 words_t14_p0_1
+private noncomputable def t14_p1 := pZ 579
+private noncomputable def t14 := mB 79 93 68 72 1 3 5926 0 15729032096767680 245008723835222400 29631299453943840 561080928310056960 2078886040020009600 #[4190515,3478585,2712782,3875553,4836098,3869383,6466193,3869383,3478585,2928469,2545902,2339569,14779869,103459083] #[t14_p0,t14_p1]
+private noncomputable def words_t15_p0_0 : List Nat := (c (n0 (g' (c (Iq (bh (l (f (k (s8 (c (n0 (cp (c (n0 (bh (b (b (n0 (b3 (bh (tG (bh (V9 (cL (bh (kO (bh (b (rg (bh (nK (bh (B (bh (qv (F (bh (dl (nK (bh (F (bh (k (bh (c (C4 (dl (F (bh (kO (bh (cE (bh (au4 (bh (k (bh (qv (bh (F (bh (kO (bh (bh (eL (kO (bh (k (aEx (bh (bj (bh (dl (F (bh (k (bh (F (bh (x7 (bh (z (kO (Cl (kO (a5Q (bh (kO (bh (aEx (bh (z (yC (kO (bh (aXb (aEx (bh (os (jt (bh (u (k (bh (agj (bh (aXb (bh (aC (Im (bh (F (bh (aEx (bh (kO (bh (F (bh (k (bh (t (c (C4 (bh (N (c (C4 (bh (r (aHU (c (S9 (xh (t (bzL (bh (F (bh (u (r (O (s (aC (c (n0 (cp (x7 (bh (qI (s (aBL (bh (tG (bh (V9 (cL (bh (xM (rg (bh (xM (bh (qv (F (bh (ri (W (F (bh (s (bh (s (bh (qv (bh (s (bh (xM []))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def words_t15_p0_1 : List Nat := (bRs (qv (Hf (c (Kk (bh (z (c (hY (bh (aC (yM (bh (c (a09 (bh (B (Hl words_t15_p0_0))))))))))))))))))
+private noncomputable def t15_p0 := p1 442 472813694870993 1271 words_t15_p0_1
+private noncomputable def t15_p1 := pW 491 163937532785085
+private noncomputable def t15_p2 := pW 492 157487528806238
+private noncomputable def t15_p3 := pW 495 138111978057335
+private noncomputable def t15_p4 := pW 498 120937626623109
+private noncomputable def t15_p5 := pW 502 100017217920528
+private noncomputable def t15_p6 := pW 505 86274008245389
+private noncomputable def t15_p7 := pW 506 81694863291849
+private noncomputable def t15_p8 := pW 509 69759120366855
+private noncomputable def t15_p9 := pW 512 59075967321885
+private noncomputable def t15_p10 := pW 513 55551255119970
+private noncomputable def t15_p11 := pW 516 46459856629215
+private noncomputable def t15_p12 := pW 517 43481288145765
+private noncomputable def t15_p13 := pW 520 35856296756043
+private noncomputable def t15_p14 := pW 521 33378955037163
+private noncomputable def t15_p15 := pW 524 27094183259844
+private noncomputable def t15_p16 := pW 525 25072851338979
+private noncomputable def t15_p17 := pW 528 20001271649985
+private noncomputable def t15_p18 := pW 531 15741849055215
+private noncomputable def t15_p19 := pW 532 14404177387725
+private noncomputable def t15_p20 := pW 534 12224823553365
+private noncomputable def t15_p21 := pW 535 11135323590390
+private noncomputable def t15_p22 := pW 536 10128375886215
+private noncomputable def t15_p23 := pW 538 8513655068883
+private noncomputable def t15_p24 := pW 539 7720764317853
+private noncomputable def t15 := mB 103 114 60 64 12 14 11990 0 56260763677084800 191492405870071680 173808010515917760 725129003073174720 2220807238897158720 #[4613783,3252875,2465910,4087204,7006636,3694873,5908315,3629919,2902091,2435763,2118613,1957741,13504720,94533034] #[t15_p0,t15_p1,t15_p2,t15_p3,t15_p4,t15_p5,t15_p6,t15_p7,t15_p8,t15_p9,t15_p10,t15_p11,t15_p12,t15_p13,t15_p14,t15_p15,t15_p16,t15_p17,t15_p18,t15_p19,t15_p20,t15_p21,t15_p22,t15_p23,t15_p24]
+private noncomputable def words_t16_p0_0 : List Nat := (bRs (qv (Hf (c (n0 (b3 (bh (z (c (n0 (bh (F (Jt (Fc (c (n0 (g' (c (jF (na (bh (d (a5B (n0 (b3 (bh (gU (bh (F (bh (F8 (bh (bh (F (Jt (eL (F8 (bh (rI (bh (d (bh (z (rI (Cl (F8 (bh (z (II (h9 (dl (d (C4 (bh (F (bh (dl (bj (bh (d (bh (z (kO (a5Q (vz (F (bh (d (bh (nK (bh (z (fs (rg (Fr (bh (nK (F (bzL (bh (d (b_ (kO (nn (bh (b (d (yC (c (SI (bh (t (F8 (bh (ws (bh (aC (kO (bh (w (II (c (n0 (cp (F8 (bh (c (jF (na (bh (b (r (aEx (bh (gU (bh (F (bh (bj (dl (F (bh (Fr (bh (cE (bh (hs (aC (Fr (bh (u (bh (bh (F (Jt (c (sr (bh (F (bh (s (bh (v9 (bh (s (bh (z (xh (Cl (c (a5Q (bh (w8 (s (g' (xB (bh (s (fs (bh (s (cs (bh (s (xM [])))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def t16_p0 := p1 482 199161114444500 1271 words_t16_p0_0
+private noncomputable def t16_p1 := pZ 536
+private noncomputable def t16 := mB 51 64 50 55 1 3 4149 0 11646688188192000 139159620349666560 20626129067379840 289974465139585920 1078362506988938880 #[4543224,3716109,3305460,3973214,5474094,3827351,6289506,3741584,3716109,3463939,3230105,3225807,14376014,100632091] #[t16_p0,t16_p1]
+private noncomputable def words_t17_p0_0 : List Nat := (bRs (qv (Hf (c (n0 (b3 (bh (z (c (n0 (bh (aC (F8 (bh (eX (ze (c (n0 (cp (c (n0 (bh (b (b (aEx (bh (tG (bh (z (kO (bh (qv (bh (k (bh (c (C4 (bh (dl (F (bh (k (bh (qv (bh (F (bh (kO (bh (bh (eL (kO (bh (k (afH (bh (F (bh (DZ (bh (z (kO (Cl (kO (eD (u (g' (kO (bh (k (aXb (aEx (bh (os (tx (bh (aIR (bh (aC (vz (b3 (bh (O (F (bh (k (bh (t (kO (bh (c (aEx (bh (r (k' (aHU (c (S9 (tx (bh (O (an (s (aC (c (n0 (sr (F (bh (u (r (bh (c (aEx (bh (kB (xM (aBL (bh (tG (bh (z (FH (bh (s (rg (bh (DZ (bh (s (bh (qv (bh (F (bh (s (bh (s (bh (qv (bh (s (bh (xM []))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def t17_p0 := p1 442 410106576276258 1275 words_t17_p0_0
+private noncomputable def t17_p1 := pW 554 63505411267215
+private noncomputable def t17_p2 := pW 557 54183000258369
+private noncomputable def t17_p3 := pW 560 45853092036825
+private noncomputable def t17_p4 := pA 569 21270553092789
+private noncomputable def t17_p5 := pA 572 14744594797996
+private noncomputable def t17_p6 := pZ 579
+private noncomputable def t17 := mB 147 162 45 49 11 12 10270 0 33825072877909440 108902315604919680 197890374260106720 774605908874971200 2338671920567296320 #[4889769,2989293,2311149,4482289,7683923,3432218,6310899,3357207,2643081,2274348,2136516,2123143,14424912,100974383] #[t17_p0,t17_p1,t17_p2,t17_p3,t17_p4,t17_p5,t17_p6]
+private noncomputable def words_t18_p0_0 : List Nat := (bRs (qv (Hf (c (n0 (b3 (bh (z (F8 (bh (F (bh (c (n0 (bh (ze (c (n0 (cp (ws (bh (s8 (nK (bh (k (aEx (bh (tG (bh (z (kO (bh (qv (bh (F (bh (k (bh (c (C4 (bh (dl (F (bh (k (bh (F (bh (eL (kO (bh (Rg (kO (bh (k (bh (z (kO (g' (c (aas (bh (os (x7 (bh (kO (bh (bbF (bzL (bh (F (bh (u (bh (t (xh (bh (c (C4 (bh (an (aHU (c (S9 (v9 (bh (an (lb (s (aC (c (S9 (hq (bh (kO (bh (hg (bh (c (aRe (bh (X1 (xM (aBL (bh (tG (bh (z (FH (bh (s (rg (bh (xM (bh (qv (bh (F (bh (s (bh (s (bh (F (bh (xM []))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def t18_p0 := p1 442 424793863019558 1275 words_t18_p0_0
+private noncomputable def t18_p1 := pZ 559
+private noncomputable def t18 := mB 243 257 33 38 7 8 8478 0 18113229288529920 63053234027804160 199365558903433920 926226987156724800 2796108053794603200 #[4905287,2590500,2236353,4500087,7704586,3446839,6351793,3278345,2261549,2210529,2136516,2002425,14518383,101628676] #[t18_p0,t18_p1]
+private noncomputable def words_t19_p0_0 : List Nat := (bRs (qv (Hf (c (n0 (b3 (bh (a5B (f (n0 (b3 (bh (tG (bh (z (kO (bh (aC (nK (bh (f (bh (qv (F (bh (nK (bh (b (bh (c (C4 (bh (F (bh (AG (kO (g' (c (aEx (bh (z (dl (kO (bh (aC (vz (f (bh (u (yC (c (S9 (kO (bh (aXb (s (aC (c (n0 (cp (c (jF (na (bh (u (k (s (aBL (bh (tG (bh (z (FH (bh (D' (bh (s (bh (qv (bh (F (bh (s (bh (s (bh (qv (F (bh (bj (bh (s (bh (s (bh (xM []))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def t19_p0 := p1 442 456433301846533 1271 words_t19_p0_0
+private noncomputable def t19_p1 := pA 491 198109840095936
+private noncomputable def t19_p2 := pA 495 176176810927272
+private noncomputable def t19_p3 := pA 498 159897027415986
+private noncomputable def t19_p4 := pA 502 141059781299472
+private noncomputable def t19_p5 := pA 505 127148156698536
+private noncomputable def t19_p6 := pA 509 111137657618547
+private noncomputable def t19_p7 := pA 512 99382253740461
+private noncomputable def t19_p8 := pA 516 85937692243872
+private noncomputable def t19_p9 := pA 519 76133152151136
+private noncomputable def t19_p10 := pA 523 65001945347322
+private noncomputable def t19_p11 := pA 526 56949493352436
+private noncomputable def t19_p12 := pA 529 49613663926354
+private noncomputable def t19_p13 := pA 533 41394726578736
+private noncomputable def t19_p14 := pA 536 35535483563104
+private noncomputable def t19_p15 := pA 540 29047108876911
+private noncomputable def t19_p16 := pA 543 24481764084229
+private noncomputable def t19_p17 := pZ 560
+private noncomputable def t19 := mB 50 64 50 55 7 9 6188 0 33876535998969600 139159620349666560 67247063271912960 334434160761141120 1078362506988938880 #[4787098,3531113,2882482,3634563,6260484,4209212,6054629,4142031,3400602,2964391,2759566,2754821,12968072,90776500] #[t19_p0,t19_p1,t19_p2,t19_p3,t19_p4,t19_p5,t19_p6,t19_p7,t19_p8,t19_p9,t19_p10,t19_p11,t19_p12,t19_p13,t19_p14,t19_p15,t19_p16,t19_p17]
+private noncomputable def words_t20_p0_0 : List Nat := (bRs (qv (Hf (c (n0 (b3 (bh (d (a5B (n0 (b3 (bh (tG (bh (z (nK (bh (aC (nK (bh (f (bh (qv (bh (F (bh (k (bh (c (C4 (bh (F (bh (kO (bh (z (kO (g' (c (C4 (bh (F (bh (N (yC (c (S9 (kO (bh (aXb (s (aC (c (n0 (cp (kO (bh (u (s (aBL (bh (tG (bh (z (FH (bh (D' (bh (s (bh (qv (bh (F (bh (s (bh (s (bh (qv (bh (s (bh (xM [])))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def t20_p0 := p1 442 454334119646742 1268 words_t20_p0_0
+private noncomputable def t20_p1 := pA 496 182872720356678
+private noncomputable def t20_p2 := pA 499 167488768208787
+private noncomputable def t20_p3 := pA 502 153071116437516
+private noncomputable def t20_p4 := pA 505 139580005237065
+private noncomputable def t20_p5 := pA 508 126976458233634
+private noncomputable def t20_p6 := pA 511 115222282485423
+private noncomputable def t20_p7 := pA 514 104280068482632
+private noncomputable def t20_p8 := pA 541 10038490528245
+private noncomputable def t20_p9 := pA 542 7387405699956
+private noncomputable def t20_p10 := pA 543 4969475019785
+private noncomputable def t20_p11 := pA 544 3171248977290
+private noncomputable def t20_p12 := pA 545 1887231707616
+private noncomputable def t20_p13 := pA 546 1019275068744
+private noncomputable def t20_p14 := pA 547 476578666042
+private noncomputable def t20_p15 := pZ 548
+private noncomputable def t20 := mB 71 85 45 49 5 6 6167 0 20857662938178240 108902315604919680 54974345411705760 384142601973609600 1245086459501598720 #[3878138,3363489,2934681,3219948,4392333,3878138,4970126,3878138,3363489,3003792,2932552,2932552,11360288,79522011] #[t20_p0,t20_p1,t20_p2,t20_p3,t20_p4,t20_p5,t20_p6,t20_p7,t20_p8,t20_p9,t20_p10,t20_p11,t20_p12,t20_p13,t20_p14,t20_p15]
+private noncomputable def words_t21_p0_0 : List Nat := (bRs (qv (Hf (c (n0 (b3 (bh (d (n0 (n0 (n0 (b3 (bh (tG (bh (z (nK (bh (F (bh (k (bh (qv (bh (f (bh (c (uo (bh (F (bh (AG (kO (g' (c (C4 (bh (F (bh (k (yC (c (S9 (kO (bh (aXb (s (aC (c (n0 (cp (c (n0 (bh (k (s (aBL (bh (tG (bh (z (vz (F (bh (s (bh (F (bh (s (bh (qv (bh (s (bh (xM [])))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+private noncomputable def t21_p0 := p1 442 460647035810488 1262 words_t21_p0_0
+private noncomputable def t21_p1 := pA 513 85629023825274
+private noncomputable def t21_p2 := pA 514 80069280035322
+private noncomputable def t21_p3 := pZ 532
+private noncomputable def t21 := mB 63 77 56 61 15 16 7955 0 55231601090546880 173121900242832000 135180189979314720 476561138978895360 1444537610879068800 #[4630480,3325386,2552366,3478330,6090922,3674163,5246294,3584322,2905045,2469793,2187653,2092051,11775399,82427789] #[t21_p0,t21_p1,t21_p2,t21_p3]
+private noncomputable def t22_p0 := pS 390 738600306746774 924
+private noncomputable def t22_p1 := pS 436 461206396315302 1066
+private noncomputable def t22_p2 := pS 533 98935930474144 1239
+private noncomputable def t22_p3 := pS 552 49969049411742 1255
+private noncomputable def t22 := mB 243 257 42 44 2 2 5247 0 5351654894509440 86518084333783680 37684564941745920 1046947438958361600 3281768556175595520 #[4708257,2556791,2236353,4349068,4666924,3770499,7068065,3648034,2556791,2210529,2136516,2002425,16155576,113089029] #[t22_p0,t22_p1,t22_p2,t22_p3]
+private noncomputable def t23_p0 := pS 437 446930785263183 1071
+private noncomputable def t23_p1 := pW 528 60528001310883
+private noncomputable def t23 := mB 112 118 73 75 2 2 5314 0 9605533814041920 266775456681845760 20737660213931040 751552707332371200 2730575832476553600 #[4603305,2619894,2333671,3847789,4628548,4083952,6405043,3967268,2619894,2333671,2325118,2060096,14640098,102480680] #[t23_p0,t23_p1]
+private noncomputable def t24_p0 := pS 361 745386330822896 922
+private noncomputable def t24 := mB 183 197 57 60 1 1 2918 0 2427133556604480 113430696071249280 9601327667645280 721137255599650560 2375710357601823360 #[4128960,2437810,2205356,3815948,4618728,3429153,6286209,3358616,2290313,2179890,2106902,1974670,14368478,100579342] #[t24_p0]
+private noncomputable def t25_p0 := pA 462 290243249469315
+private noncomputable def t25_p1 := pA 519 77501237525634
+private noncomputable def t25_p2 := pZ 600
+private noncomputable def t25 := mB 101 115 30 32 3 4 4582 0 8233294019548800 43293358870243200 42590136826431360 334562855648885760 1040875520569850880 #[4714738,3593368,3464574,4169386,5804982,4027237,6718158,3938865,3514968,3403578,3232830,2938043,15230567,106613969] #[t25_p0,t25_p1,t25_p2]
+private noncomputable def t26_p0 := pA 466 231479066150436
+private noncomputable def t26_p1 := pZ 579
+private noncomputable def t26 := mB 42 69 45 49 9 10 5938 0 30737594614138560 108902315604919680 76037803602429600 328156286204096640 1017847922137297920 #[4839780,3549265,2943752,3658557,5023370,4067430,5537490,4002117,3309018,2952575,2873564,2873564,12435423,83731842] #[t26_p0,t26_p1]
+private noncomputable def t27_p0 := pA 415 276199948853247
+private noncomputable def t27_p1 := pZ 619
+private noncomputable def t27 := mB 79 85 30 32 5 6 4221 0 11526604236009600 43293358870243200 50308816060621440 251612538165048960 772264706819575680 #[4818647,3714034,3580914,4277475,5999913,4144235,6629534,4049433,3633000,3517870,3341388,3036702,14871135,101394098] #[t27_p0,t27_p1]
+private noncomputable def t28_p0 := pA 484 155885966794857
+private noncomputable def t28_p1 := pZ 519
+private noncomputable def t28 := mB 179 194 33 38 9 10 7482 0 20171547788851200 63053234027804160 190823494113505920 703413815473779840 2115318627743840640 #[4772757,2500016,2424761,4375027,7500046,3366564,5310671,3285115,2447636,2396762,2316513,2171125,11939946,82101041] #[t28_p0,t28_p1]
+private noncomputable def t29_p0 := pA 446 291796480003430
+private noncomputable def t29_p1 := pZ 670
+private noncomputable def t29 := mB 64 70 30 32 3 4 3764 0 8233294019548800 43293358870243200 27152713427031360 200257448773748160 637959299944438080 #[5636705,5021334,4758437,5092615,8114835,5077439,8582864,5021334,4860222,4637048,4307401,3771210,19397271,131295372] #[t29_p0,t29_p1]
+private noncomputable def t30_p0 := pZ 444
+private noncomputable def t30 := mB 333 334 31 31 5 5 5845 0 9588353262631680 40360252261190400 152255816285900160 958105306429574400 2897506304235313920 #[4204150,2526257,2090128,3561532,5594931,3352700,5229586,3237728,2291521,2065993,1996819,1871496,11897332,83281319] #[t30_p0]
+private noncomputable def t31_p0 := pW 487 140691790051321
+private noncomputable def t31 := mB 112 137 76 78 3 4 10641 0 24013771272268800 289468433315573760 58027560225831360 951750035340221760 3290104345018200000 #[4719175,3319054,2510951,4082267,5176869,4255436,6721617,4179916,3319054,2744338,2320780,2013028,15363695,107545860] #[t31_p0]
+private noncomputable def t32_p0 := pW 477 151334479350300
+private noncomputable def t32 := mB 243 249 48 49 5 5 10260 0 17615810196600960 108902315604919680 118362109231363200 1154057232485149440 3574281467485681920 #[4674734,2538325,2092458,4312451,6061043,3676010,6883743,3552900,2530315,2110098,1999045,1893940,15734269,110139881] #[t32_p0]
+private noncomputable def t33_p0 := pA 415 319561675689950
+private noncomputable def t33 := mB 29 41 45 49 13 16 4529 0 39451145395951680 118576419947788800 86775358747657440 267401531908218240 802650563244522240 #[4985877,3641579,2912323,3656640,5718064,3994048,5647542,3893742,3218700,2835991,2695418,2695418,12791482,89540369] #[t33_p0]
+private noncomputable def t34_p0 := pZ 489
+private noncomputable def t34 := mB 211 226 33 35 7 8 6919 0 15849076012430400 52710174555471360 174837231745689120 745789509155293440 2247694420502240640 #[4434533,2575054,2416128,4064989,6968552,3462354,5469056,3380887,2438922,2388228,2308265,2163395,12457163,87200141] #[t34_p0]
+private noncomputable def t35_p0 := pA 450 222819466840434
+private noncomputable def t35 := mB 86 100 39 44 13 14 6601 0 30188704958462400 90789098635320960 141560990521832160 442187220074844480 1327007627744400960 #[4046290,3212763,2598636,3501688,5778979,3329778,5391332,3327892,2847706,2554834,2512563,2512563,12323044,86261302] #[t35_p0]
+private noncomputable def t36_p0 := pZ 507
+private noncomputable def t36 := mB 163 178 21 26 1 2 2985 0 2881660683168000 27238458861100800 25609037686298880 410720755650731520 1269349220575388160 #[4718136,3631395,3501238,4182300,5866413,4052025,6757189,3959331,3552165,3439596,3267041,2969135,15391745,107742210] #[t36_p0]
+private noncomputable def t37_p0 := pZ 473
+private noncomputable def t37 := mB 163 178 27 32 9 10 5585 0 15368799231902400 46329381455640960 173053324452795360 553542399898612800 1661073167215705920 #[4051877,2618838,2551688,3519488,5908908,3352859,5507636,3276309,2578131,2519388,2427216,2261724,12588881,88122164] #[t37_p0]
+private noncomputable def t38_p0 := pA 469 183354894412547
+private noncomputable def t38 := mB 65 78 50 55 10 11 6920 0 38816501836949760 139159620349666560 95617574774810880 419236941181332480 1303131053221632000 #[4513165,3282030,2636329,3474156,5404879,3779089,5404879,3717147,3040567,2649332,2471865,2469136,12069321,81493417] #[t38_p0]
+private noncomputable def t39 := mA 33 40 53 55 12 14 4759 0 43910841126158400 139159620349666560 87118416450643680 308087659011179520 939117170975921280 #[4610656,3378788,2691935,3462103,5689587,3728301,5314455,3669853,3022408,2640906,2465852,2463055,12027450,81210699]
+private noncomputable def t40 := mA 17 24 27 32 9 10 2271 0 15368799231902400 46329381455640960 34082365256891040 106852574163107520 321003690009190080 #[6153228,5481467,5194480,5559281,8858443,5542713,9369360,5481467,5305592,5061967,4702112,4116787,21174753,143326710]
+private noncomputable def t41 := mA 68 71 24 25 3 3 2206 0 4442551878940800 24922848110117760 18705026051579520 154537022304512640 486801451860128640 #[6168528,5495097,5207396,5573104,8880469,5556495,9392657,5495097,5318784,5074554,4713804,4127023,21227404,143683097]
+private noncomputable def t42 := mA 36 41 33 35 3 4 2518 0 9262455579508800 52710174555471360 17718732460731360 123353450931320640 419905968427851840 #[6157470,5485247,5198061,5563113,8864550,5546534,9375820,5485247,5309250,5065457,4705354,4119625,21189352,143425529]
+private noncomputable def t43 := mA 24 24 8 8 2 2 94 0 548888372456640 1869648877303680 3310478833910880 14262472889419200 43233386188125120 #[12787887,11888551,10623812,11547522,19581142,12178516,19377543,11888551,11095981,10087256,8759985,6934988,42025375,252152243]
+private noncomputable def t44 := mA 147 162 24 26 3 4 3719 0 6174970899628800 27238458861100800 57684506372511360 379434276257164800 1155729921095923200 #[4592341,3388849,3274746,4064950,5630274,3907207,6322308,3815542,3319453,3220529,3068138,2802881,14383249,97058890]
+private noncomputable def t45 := mA 20 21 39 41 3 3 2336 0 8284757910541440 74322537287241600 13490603836766400 136458095347248960 508310813152981440 #[5635993,5020700,4757837,5091973,8113810,5076798,8581780,5020700,4859608,4636463,4306857,3770734,19394823,131278800]
+private noncomputable def t46 := mA 42 45 30 31 3 4 2346 0 7890240166228800 40360252261190400 18404840167371360 121912628802356160 399116949932076480 #[6165121,5492063,5204520,5570026,8875565,5553426,9387470,5492063,5315847,5071752,4711201,4124744,21215681,143603746]
+private noncomputable def t47 := mA 14 26 36 38 7 8 2780 0 18113229288529920 63053234027804160 34322507881787520 138542131934271360 433053488127242880 #[4977224,4142784,3925884,4405351,6695034,4284843,7099264,4183853,4066058,3891051,3891051,3891051,16047758,108323468]
+private noncomputable def t48 := mA 100 115 15 20 1 2 1713 0 2058329279387520 14888534000376960 16552392244713600 195832110809973120 604923424754348160 #[6195058,5518731,5229792,5597073,8918662,5580392,9433053,5518731,5341659,5096379,4734077,4144773,21318699,144301045]
+private noncomputable def t49 := mA 41 55 30 32 7 8 3350 0 13584922736330880 43293358870243200 44648418369966720 166192237248933120 503653893069300480 #[5062472,4418908,4187552,4497785,7141271,4468281,7553149,4418908,4277125,4080726,3790627,3318765,17070116,115543428]
+private noncomputable def t50 := mA 10 22 24 26 3 4 1192 0 6174970899628800 27238458861100800 11132098810625280 58267647287220480 192230034186090240 #[9005857,8411491,7594841,8148632,13969082,8596359,12967215,8411491,7901703,7243228,6359908,5112867,28564834,199953831]
+private noncomputable def t51 := mA 11 14 36 38 9 12 2890 0 22161256237112640 66706752471271680 48970881035510880 152341447256570880 457470309289580160 #[4819539,4177870,3678316,4278267,6001024,4177870,6630761,4177870,3868625,3676471,3676471,3676471,14873887,101412861]
 
 noncomputable def tiles_10 : Array TileCert := #[
-  t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,
-  t12,t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,
-  t24,t25,t26,t27,t28,t29,t30,t31,t32,extraA0,extraA1,extraA2
+  t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12,t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28,t29,t30,t31,t32,t33,t34,t35,t36,t37,t38,t39,t40,t41,t42,t43,t44,t45,t46,t47,t48,t49,t50,t51
 ]
 
 def tileBoxes_10 : Array (ℕ × ℕ × ℕ × ℕ × ℕ × ℕ) := #[
-  (116,130,21,26,3,4),
-  (109,123,50,55,4,6),
-  (37,60,79,84,5,6),
-  (33,59,73,78,7,8),
-  (155,170,54,56,9,12),
-  (183,197,57,60,1,2),
-  (124,137,50,55,1,3),
-  (94,108,62,67,10,11),
+  (198,212,50,53,1,4),
+  (131,137,62,64,2,2),
+  (195,210,45,47,3,3),
+  (146,152,63,63,3,3),
+  (191,197,54,54,2,2),
+  (131,137,68,70,1,2),
+  (138,145,59,60,4,4),
+  (124,137,62,64,7,9),
+  (191,197,59,59,2,2),
+  (86,100,39,44,3,4),
+  (160,161,64,64,3,3),
+  (147,150,66,67,2,2),
+  (195,210,45,47,4,4),
   (79,93,62,67,7,9),
-  (163,178,45,49,1,2),
-  (195,210,39,44,3,4),
-  (47,58,79,81,9,10),
-  (147,162,33,38,5,6),
-  (179,194,45,49,1,2),
-  (211,226,39,44,1,2),
-  (45,70,45,49,1,2),
-  (116,130,27,32,7,8),
-  (86,100,45,49,9,10),
-  (243,257,33,38,9,10),
-  (70,85,45,49,9,10),
-  (101,115,45,49,13,14),
-  (101,115,39,44,13,14),
-  (20,35,13,14,3,4),
-  (16,20,9,9,2,2),
+  (79,93,68,72,1,3),
+  (103,114,60,64,12,14),
+  (51,64,50,55,1,3),
+  (147,162,45,49,11,12),
+  (243,257,33,38,7,8),
+  (50,64,50,55,7,9),
+  (71,85,45,49,5,6),
+  (63,77,56,61,15,16),
+  (243,257,42,44,2,2),
+  (112,118,73,75,2,2),
+  (183,197,57,60,1,1),
+  (101,115,30,32,3,4),
+  (42,69,45,49,9,10),
+  (79,85,30,32,5,6),
+  (179,194,33,38,9,10),
+  (64,70,30,32,3,4),
+  (333,334,31,31,5,5),
+  (112,137,76,78,3,4),
+  (243,249,48,49,5,5),
+  (29,41,45,49,13,16),
+  (211,226,33,35,7,8),
+  (86,100,39,44,13,14),
+  (163,178,21,26,1,2),
+  (163,178,27,32,9,10),
+  (65,78,50,55,10,11),
+  (33,40,53,55,12,14),
+  (17,24,27,32,9,10),
+  (68,71,24,25,3,3),
+  (36,41,33,35,3,4),
+  (24,24,8,8,2,2),
+  (147,162,24,26,3,4),
+  (20,21,39,41,3,3),
+  (42,45,30,31,3,4),
+  (14,26,36,38,7,8),
+  (100,115,15,20,1,2),
   (41,55,30,32,7,8),
-  (50,56,32,32,1,1),
-  (37,52,24,26,7,8),
-  (24,30,21,23,1,2),
-  (86,100,27,32,7,8),
-  (100,115,18,20,5,6),
-  (322,384,3,15,1,5),
-  (211,226,27,32,5,6),
-  (17,30,39,41,5,6),
-  (50,56,32,32,2,2),
-  (31,36,21,22,1,2),
-  (31,36,23,23,1,2)
+  (10,22,24,26,3,4),
+  (11,14,36,38,9,12)
 ]
 
 theorem tileBoxes_10_eq :
@@ -185,85 +519,565 @@ theorem tileBoxes_10_eq :
   rfl
 
 private theorem t0_h : checkTileHead24k t0 = true := by decide +kernel
-private theorem t0_b0 : checkBp24k t0 (t0_p16) = true := by decide +kernel
-private theorem t0_b1 : checkBp24k t0 (t0_p18) = true := by decide +kernel
+private theorem t0_b0 : checkBp24k t0 (t0_p0) = true := by decide +kernel
+private theorem t0_b1 : checkBp24k t0 (t0_p1) = true := by decide +kernel
+private theorem t0_b2 : checkBp24k t0 (t0_p2) = true := by decide +kernel
+private theorem t0_b3 : checkBp24k t0 (t0_p3) = true := by decide +kernel
+private theorem t0_b4 : checkBp24k t0 (t0_p4) = true := by decide +kernel
+private theorem t0_b5 : checkBp24k t0 (t0_p5) = true := by decide +kernel
+private theorem t0_b6 : checkBp24k t0 (t0_p6) = true := by decide +kernel
+private theorem t0_b7 : checkBp24k t0 (t0_p7) = true := by decide +kernel
+private theorem t0_b8 : checkBp24k t0 (t0_p8) = true := by decide +kernel
+private theorem t0_b9 : checkBp24k t0 (t0_p9) = true := by decide +kernel
+private theorem t0_b10 : checkBp24k t0 (t0_p10) = true := by decide +kernel
+private theorem t0_b11 : checkBp24k t0 (t0_p11) = true := by decide +kernel
+private theorem t0_b12 : checkBp24k t0 (t0_p12) = true := by decide +kernel
+private theorem t0_b13 : checkBp24k t0 (t0_p13) = true := by decide +kernel
+private theorem t0_b14 : checkBp24k t0 (t0_p14) = true := by decide +kernel
+private theorem t0_b15 : checkBp24k t0 (t0_p15) = true := by decide +kernel
+private theorem t0_b16 : checkBp24k t0 (t0_p16) = true := by decide +kernel
+private theorem t0_b17 : checkBp24k t0 (t0_p17) = true := by decide +kernel
 private theorem c0 : ([t0].all checkTileWrap24k) = true := by
   simp only [List.all_cons, List.all_nil, Bool.and_true]
   refine checkTileWrap24k_of_split t0 t0_h ?_
-  change ([t0_p16,t0_p18].all (checkBp24k t0)) = true
-  simp only [List.all_cons, List.all_nil, Bool.and_true, t0_b0, t0_b1]
+  change ([t0_p0,t0_p1,t0_p2,t0_p3,t0_p4,t0_p5,t0_p6,t0_p7,t0_p8,t0_p9,t0_p10,t0_p11,t0_p12,t0_p13,t0_p14,t0_p15,t0_p16,t0_p17].all (checkBp24k t0)) = true
+  simp only [List.all_cons, List.all_nil, Bool.and_true, t0_b0, t0_b1, t0_b2, t0_b3, t0_b4, t0_b5, t0_b6, t0_b7, t0_b8, t0_b9, t0_b10, t0_b11, t0_b12, t0_b13, t0_b14, t0_b15, t0_b16, t0_b17]
 private theorem t1_h : checkTileHead24k t1 = true := by decide +kernel
-private theorem t1_b0 : checkBp24k t1 (t1_p13) = true := by decide +kernel
-private theorem t1_b1 : checkBp24k t1 (t1_p16) = true := by decide +kernel
+private theorem t1_b0 : checkBp24k t1 (t1_p0) = true := by decide +kernel
+private theorem t1_b1 : checkBp24k t1 (t1_p1) = true := by decide +kernel
+private theorem t1_b2 : checkBp24k t1 (t1_p2) = true := by decide +kernel
+private theorem t1_b3 : checkBp24k t1 (t1_p3) = true := by decide +kernel
+private theorem t1_b4 : checkBp24k t1 (t1_p4) = true := by decide +kernel
+private theorem t1_b5 : checkBp24k t1 (t1_p5) = true := by decide +kernel
+private theorem t1_b6 : checkBp24k t1 (t1_p6) = true := by decide +kernel
+private theorem t1_b7 : checkBp24k t1 (t1_p7) = true := by decide +kernel
+private theorem t1_b8 : checkBp24k t1 (t1_p8) = true := by decide +kernel
+private theorem t1_b9 : checkBp24k t1 (t1_p9) = true := by decide +kernel
+private theorem t1_b10 : checkBp24k t1 (t1_p10) = true := by decide +kernel
+private theorem t1_b11 : checkBp24k t1 (t1_p11) = true := by decide +kernel
+private theorem t1_b12 : checkBp24k t1 (t1_p12) = true := by decide +kernel
+private theorem t1_b13 : checkBp24k t1 (t1_p13) = true := by decide +kernel
+private theorem t1_b14 : checkBp24k t1 (t1_p14) = true := by decide +kernel
 private theorem c1 : ([t1].all checkTileWrap24k) = true := by
   simp only [List.all_cons, List.all_nil, Bool.and_true]
   refine checkTileWrap24k_of_split t1 t1_h ?_
-  change ([t1_p13,t1_p16].all (checkBp24k t1)) = true
-  simp only [List.all_cons, List.all_nil, Bool.and_true, t1_b0, t1_b1]
+  change ([t1_p0,t1_p1,t1_p2,t1_p3,t1_p4,t1_p5,t1_p6,t1_p7,t1_p8,t1_p9,t1_p10,t1_p11,t1_p12,t1_p13,t1_p14].all (checkBp24k t1)) = true
+  simp only [List.all_cons, List.all_nil, Bool.and_true, t1_b0, t1_b1, t1_b2, t1_b3, t1_b4, t1_b5, t1_b6, t1_b7, t1_b8, t1_b9, t1_b10, t1_b11, t1_b12, t1_b13, t1_b14]
 private theorem t2_h : checkTileHead24k t2 = true := by decide +kernel
-private theorem t2_b0 : checkBp24k t2 (t2_p11) = true := by decide +kernel
+private theorem t2_b0 : checkBp24k t2 (t2_p0) = true := by decide +kernel
+private theorem t2_b1 : checkBp24k t2 (t2_p1) = true := by decide +kernel
+private theorem t2_b2 : checkBp24k t2 (t2_p2) = true := by decide +kernel
+private theorem t2_b3 : checkBp24k t2 (t2_p3) = true := by decide +kernel
+private theorem t2_b4 : checkBp24k t2 (t2_p4) = true := by decide +kernel
+private theorem t2_b5 : checkBp24k t2 (t2_p5) = true := by decide +kernel
+private theorem t2_b6 : checkBp24k t2 (t2_p6) = true := by decide +kernel
+private theorem t2_b7 : checkBp24k t2 (t2_p7) = true := by decide +kernel
+private theorem t2_b8 : checkBp24k t2 (t2_p8) = true := by decide +kernel
 private theorem c2 : ([t2].all checkTileWrap24k) = true := by
   simp only [List.all_cons, List.all_nil, Bool.and_true]
   refine checkTileWrap24k_of_split t2 t2_h ?_
-  change ([t2_p11].all (checkBp24k t2)) = true
-  simp only [List.all_cons, List.all_nil, Bool.and_true, t2_b0]
+  change ([t2_p0,t2_p1,t2_p2,t2_p3,t2_p4,t2_p5,t2_p6,t2_p7,t2_p8].all (checkBp24k t2)) = true
+  simp only [List.all_cons, List.all_nil, Bool.and_true, t2_b0, t2_b1, t2_b2, t2_b3, t2_b4, t2_b5, t2_b6, t2_b7, t2_b8]
 private theorem t3_h : checkTileHead24k t3 = true := by decide +kernel
-private theorem t3_b0 : checkBp24k t3 (t3_p9) = true := by decide +kernel
+private theorem t3_b0 : checkBp24k t3 (t3_p0) = true := by decide +kernel
+private theorem t3_b1 : checkBp24k t3 (t3_p1) = true := by decide +kernel
+private theorem t3_b2 : checkBp24k t3 (t3_p2) = true := by decide +kernel
+private theorem t3_b3 : checkBp24k t3 (t3_p3) = true := by decide +kernel
+private theorem t3_b4 : checkBp24k t3 (t3_p4) = true := by decide +kernel
+private theorem t3_b5 : checkBp24k t3 (t3_p5) = true := by decide +kernel
+private theorem t3_b6 : checkBp24k t3 (t3_p6) = true := by decide +kernel
+private theorem t3_b7 : checkBp24k t3 (t3_p7) = true := by decide +kernel
+private theorem t3_b8 : checkBp24k t3 (t3_p8) = true := by decide +kernel
+private theorem t3_b9 : checkBp24k t3 (t3_p9) = true := by decide +kernel
+private theorem t3_b10 : checkBp24k t3 (t3_p10) = true := by decide +kernel
+private theorem t3_b11 : checkBp24k t3 (t3_p11) = true := by decide +kernel
+private theorem t3_b12 : checkBp24k t3 (t3_p12) = true := by decide +kernel
+private theorem t3_b13 : checkBp24k t3 (t3_p13) = true := by decide +kernel
+private theorem t3_b14 : checkBp24k t3 (t3_p14) = true := by decide +kernel
+private theorem t3_b15 : checkBp24k t3 (t3_p15) = true := by decide +kernel
+private theorem t3_b16 : checkBp24k t3 (t3_p16) = true := by decide +kernel
+private theorem t3_b17 : checkBp24k t3 (t3_p17) = true := by decide +kernel
+private theorem t3_b18 : checkBp24k t3 (t3_p18) = true := by decide +kernel
+private theorem t3_b19 : checkBp24k t3 (t3_p19) = true := by decide +kernel
+private theorem t3_b20 : checkBp24k t3 (t3_p20) = true := by decide +kernel
 private theorem c3 : ([t3].all checkTileWrap24k) = true := by
   simp only [List.all_cons, List.all_nil, Bool.and_true]
   refine checkTileWrap24k_of_split t3 t3_h ?_
-  change ([t3_p9].all (checkBp24k t3)) = true
-  simp only [List.all_cons, List.all_nil, Bool.and_true, t3_b0]
+  change ([t3_p0,t3_p1,t3_p2,t3_p3,t3_p4,t3_p5,t3_p6,t3_p7,t3_p8,t3_p9,t3_p10,t3_p11,t3_p12,t3_p13,t3_p14,t3_p15,t3_p16,t3_p17,t3_p18,t3_p19,t3_p20].all (checkBp24k t3)) = true
+  simp only [List.all_cons, List.all_nil, Bool.and_true, t3_b0, t3_b1, t3_b2, t3_b3, t3_b4, t3_b5, t3_b6, t3_b7, t3_b8, t3_b9, t3_b10, t3_b11, t3_b12, t3_b13, t3_b14, t3_b15, t3_b16, t3_b17, t3_b18, t3_b19, t3_b20]
 private theorem t4_h : checkTileHead24k t4 = true := by decide +kernel
-private theorem t4_b0 : checkBp24k t4 (t4_p7) = true := by decide +kernel
+private theorem t4_b0 : checkBp24k t4 (t4_p0) = true := by decide +kernel
+private theorem t4_b1 : checkBp24k t4 (t4_p1) = true := by decide +kernel
+private theorem t4_b2 : checkBp24k t4 (t4_p2) = true := by decide +kernel
+private theorem t4_b3 : checkBp24k t4 (t4_p3) = true := by decide +kernel
+private theorem t4_b4 : checkBp24k t4 (t4_p4) = true := by decide +kernel
+private theorem t4_b5 : checkBp24k t4 (t4_p5) = true := by decide +kernel
+private theorem t4_b6 : checkBp24k t4 (t4_p6) = true := by decide +kernel
+private theorem t4_b7 : checkBp24k t4 (t4_p7) = true := by decide +kernel
+private theorem t4_b8 : checkBp24k t4 (t4_p8) = true := by decide +kernel
+private theorem t4_b9 : checkBp24k t4 (t4_p9) = true := by decide +kernel
+private theorem t4_b10 : checkBp24k t4 (t4_p10) = true := by decide +kernel
+private theorem t4_b11 : checkBp24k t4 (t4_p11) = true := by decide +kernel
+private theorem t4_b12 : checkBp24k t4 (t4_p12) = true := by decide +kernel
+private theorem t4_b13 : checkBp24k t4 (t4_p13) = true := by decide +kernel
+private theorem t4_b14 : checkBp24k t4 (t4_p14) = true := by decide +kernel
+private theorem t4_b15 : checkBp24k t4 (t4_p15) = true := by decide +kernel
+private theorem t4_b16 : checkBp24k t4 (t4_p16) = true := by decide +kernel
+private theorem t4_b17 : checkBp24k t4 (t4_p17) = true := by decide +kernel
 private theorem c4 : ([t4].all checkTileWrap24k) = true := by
   simp only [List.all_cons, List.all_nil, Bool.and_true]
   refine checkTileWrap24k_of_split t4 t4_h ?_
-  change ([t4_p7].all (checkBp24k t4)) = true
-  simp only [List.all_cons, List.all_nil, Bool.and_true, t4_b0]
+  change ([t4_p0,t4_p1,t4_p2,t4_p3,t4_p4,t4_p5,t4_p6,t4_p7,t4_p8,t4_p9,t4_p10,t4_p11,t4_p12,t4_p13,t4_p14,t4_p15,t4_p16,t4_p17].all (checkBp24k t4)) = true
+  simp only [List.all_cons, List.all_nil, Bool.and_true, t4_b0, t4_b1, t4_b2, t4_b3, t4_b4, t4_b5, t4_b6, t4_b7, t4_b8, t4_b9, t4_b10, t4_b11, t4_b12, t4_b13, t4_b14, t4_b15, t4_b16, t4_b17]
 private theorem t5_h : checkTileHead24k t5 = true := by decide +kernel
-private theorem t5_b0 : checkBp24k t5 (t5_p12) = true := by decide +kernel
+private theorem t5_b0 : checkBp24k t5 (t5_p0) = true := by decide +kernel
+private theorem t5_b1 : checkBp24k t5 (t5_p1) = true := by decide +kernel
+private theorem t5_b2 : checkBp24k t5 (t5_p2) = true := by decide +kernel
+private theorem t5_b3 : checkBp24k t5 (t5_p3) = true := by decide +kernel
+private theorem t5_b4 : checkBp24k t5 (t5_p4) = true := by decide +kernel
+private theorem t5_b5 : checkBp24k t5 (t5_p5) = true := by decide +kernel
+private theorem t5_b6 : checkBp24k t5 (t5_p6) = true := by decide +kernel
+private theorem t5_b7 : checkBp24k t5 (t5_p7) = true := by decide +kernel
+private theorem t5_b8 : checkBp24k t5 (t5_p8) = true := by decide +kernel
+private theorem t5_b9 : checkBp24k t5 (t5_p9) = true := by decide +kernel
+private theorem t5_b10 : checkBp24k t5 (t5_p10) = true := by decide +kernel
+private theorem t5_b11 : checkBp24k t5 (t5_p11) = true := by decide +kernel
+private theorem t5_b12 : checkBp24k t5 (t5_p12) = true := by decide +kernel
+private theorem t5_b13 : checkBp24k t5 (t5_p13) = true := by decide +kernel
+private theorem t5_b14 : checkBp24k t5 (t5_p14) = true := by decide +kernel
+private theorem t5_b15 : checkBp24k t5 (t5_p15) = true := by decide +kernel
+private theorem t5_b16 : checkBp24k t5 (t5_p16) = true := by decide +kernel
+private theorem t5_b17 : checkBp24k t5 (t5_p17) = true := by decide +kernel
 private theorem c5 : ([t5].all checkTileWrap24k) = true := by
   simp only [List.all_cons, List.all_nil, Bool.and_true]
   refine checkTileWrap24k_of_split t5 t5_h ?_
-  change ([t5_p12].all (checkBp24k t5)) = true
-  simp only [List.all_cons, List.all_nil, Bool.and_true, t5_b0]
+  change ([t5_p0,t5_p1,t5_p2,t5_p3,t5_p4,t5_p5,t5_p6,t5_p7,t5_p8,t5_p9,t5_p10,t5_p11,t5_p12,t5_p13,t5_p14,t5_p15,t5_p16,t5_p17].all (checkBp24k t5)) = true
+  simp only [List.all_cons, List.all_nil, Bool.and_true, t5_b0, t5_b1, t5_b2, t5_b3, t5_b4, t5_b5, t5_b6, t5_b7, t5_b8, t5_b9, t5_b10, t5_b11, t5_b12, t5_b13, t5_b14, t5_b15, t5_b16, t5_b17]
 private theorem t6_h : checkTileHead24k t6 = true := by decide +kernel
-private theorem t6_b0 : checkBp24k t6 (t6_p15) = true := by decide +kernel
-private theorem t6_b1 : checkBp24k t6 (t6_p19) = true := by decide +kernel
+private theorem t6_b0 : checkBp24k t6 (t6_p0) = true := by decide +kernel
+private theorem t6_b1 : checkBp24k t6 (t6_p1) = true := by decide +kernel
+private theorem t6_b2 : checkBp24k t6 (t6_p2) = true := by decide +kernel
+private theorem t6_b3 : checkBp24k t6 (t6_p3) = true := by decide +kernel
+private theorem t6_b4 : checkBp24k t6 (t6_p4) = true := by decide +kernel
+private theorem t6_b5 : checkBp24k t6 (t6_p5) = true := by decide +kernel
+private theorem t6_b6 : checkBp24k t6 (t6_p6) = true := by decide +kernel
+private theorem t6_b7 : checkBp24k t6 (t6_p7) = true := by decide +kernel
+private theorem t6_b8 : checkBp24k t6 (t6_p8) = true := by decide +kernel
+private theorem t6_b9 : checkBp24k t6 (t6_p9) = true := by decide +kernel
+private theorem t6_b10 : checkBp24k t6 (t6_p10) = true := by decide +kernel
+private theorem t6_b11 : checkBp24k t6 (t6_p11) = true := by decide +kernel
+private theorem t6_b12 : checkBp24k t6 (t6_p12) = true := by decide +kernel
+private theorem t6_b13 : checkBp24k t6 (t6_p13) = true := by decide +kernel
 private theorem c6 : ([t6].all checkTileWrap24k) = true := by
   simp only [List.all_cons, List.all_nil, Bool.and_true]
   refine checkTileWrap24k_of_split t6 t6_h ?_
-  change ([t6_p15,t6_p19].all (checkBp24k t6)) = true
-  simp only [List.all_cons, List.all_nil, Bool.and_true, t6_b0, t6_b1]
+  change ([t6_p0,t6_p1,t6_p2,t6_p3,t6_p4,t6_p5,t6_p6,t6_p7,t6_p8,t6_p9,t6_p10,t6_p11,t6_p12,t6_p13].all (checkBp24k t6)) = true
+  simp only [List.all_cons, List.all_nil, Bool.and_true, t6_b0, t6_b1, t6_b2, t6_b3, t6_b4, t6_b5, t6_b6, t6_b7, t6_b8, t6_b9, t6_b10, t6_b11, t6_b12, t6_b13]
 private theorem t7_h : checkTileHead24k t7 = true := by decide +kernel
-private theorem t7_b0 : checkBp24k t7 (t7_p9) = true := by decide +kernel
+private theorem t7_b0 : checkBp24k t7 (t7_p0) = true := by decide +kernel
+private theorem t7_b1 : checkBp24k t7 (t7_p1) = true := by decide +kernel
+private theorem t7_b2 : checkBp24k t7 (t7_p2) = true := by decide +kernel
+private theorem t7_b3 : checkBp24k t7 (t7_p3) = true := by decide +kernel
+private theorem t7_b4 : checkBp24k t7 (t7_p4) = true := by decide +kernel
+private theorem t7_b5 : checkBp24k t7 (t7_p5) = true := by decide +kernel
+private theorem t7_b6 : checkBp24k t7 (t7_p6) = true := by decide +kernel
+private theorem t7_b7 : checkBp24k t7 (t7_p7) = true := by decide +kernel
+private theorem t7_b8 : checkBp24k t7 (t7_p8) = true := by decide +kernel
+private theorem t7_b9 : checkBp24k t7 (t7_p9) = true := by decide +kernel
+private theorem t7_b10 : checkBp24k t7 (t7_p10) = true := by decide +kernel
+private theorem t7_b11 : checkBp24k t7 (t7_p11) = true := by decide +kernel
+private theorem t7_b12 : checkBp24k t7 (t7_p12) = true := by decide +kernel
+private theorem t7_b13 : checkBp24k t7 (t7_p13) = true := by decide +kernel
+private theorem t7_b14 : checkBp24k t7 (t7_p14) = true := by decide +kernel
+private theorem t7_b15 : checkBp24k t7 (t7_p15) = true := by decide +kernel
+private theorem t7_b16 : checkBp24k t7 (t7_p16) = true := by decide +kernel
+private theorem t7_b17 : checkBp24k t7 (t7_p17) = true := by decide +kernel
+private theorem t7_b18 : checkBp24k t7 (t7_p18) = true := by decide +kernel
+private theorem t7_b19 : checkBp24k t7 (t7_p19) = true := by decide +kernel
 private theorem c7 : ([t7].all checkTileWrap24k) = true := by
   simp only [List.all_cons, List.all_nil, Bool.and_true]
   refine checkTileWrap24k_of_split t7 t7_h ?_
-  change ([t7_p9].all (checkBp24k t7)) = true
-  simp only [List.all_cons, List.all_nil, Bool.and_true, t7_b0]
+  change ([t7_p0,t7_p1,t7_p2,t7_p3,t7_p4,t7_p5,t7_p6,t7_p7,t7_p8,t7_p9,t7_p10,t7_p11,t7_p12,t7_p13,t7_p14,t7_p15,t7_p16,t7_p17,t7_p18,t7_p19].all (checkBp24k t7)) = true
+  simp only [List.all_cons, List.all_nil, Bool.and_true, t7_b0, t7_b1, t7_b2, t7_b3, t7_b4, t7_b5, t7_b6, t7_b7, t7_b8, t7_b9, t7_b10, t7_b11, t7_b12, t7_b13, t7_b14, t7_b15, t7_b16, t7_b17, t7_b18, t7_b19]
 private theorem t8_h : checkTileHead24k t8 = true := by decide +kernel
-private theorem t8_b0 : checkBp24k t8 (t8_p9) = true := by decide +kernel
-private theorem t8_b1 : checkBp24k t8 (t8_p11) = true := by decide +kernel
+private theorem t8_b0 : checkBp24k t8 (t8_p0) = true := by decide +kernel
+private theorem t8_b1 : checkBp24k t8 (t8_p1) = true := by decide +kernel
+private theorem t8_b2 : checkBp24k t8 (t8_p2) = true := by decide +kernel
+private theorem t8_b3 : checkBp24k t8 (t8_p3) = true := by decide +kernel
+private theorem t8_b4 : checkBp24k t8 (t8_p4) = true := by decide +kernel
+private theorem t8_b5 : checkBp24k t8 (t8_p5) = true := by decide +kernel
+private theorem t8_b6 : checkBp24k t8 (t8_p6) = true := by decide +kernel
+private theorem t8_b7 : checkBp24k t8 (t8_p7) = true := by decide +kernel
+private theorem t8_b8 : checkBp24k t8 (t8_p8) = true := by decide +kernel
+private theorem t8_b9 : checkBp24k t8 (t8_p9) = true := by decide +kernel
+private theorem t8_b10 : checkBp24k t8 (t8_p10) = true := by decide +kernel
+private theorem t8_b11 : checkBp24k t8 (t8_p11) = true := by decide +kernel
+private theorem t8_b12 : checkBp24k t8 (t8_p12) = true := by decide +kernel
+private theorem t8_b13 : checkBp24k t8 (t8_p13) = true := by decide +kernel
+private theorem t8_b14 : checkBp24k t8 (t8_p14) = true := by decide +kernel
+private theorem t8_b15 : checkBp24k t8 (t8_p15) = true := by decide +kernel
+private theorem t8_b16 : checkBp24k t8 (t8_p16) = true := by decide +kernel
+private theorem t8_b17 : checkBp24k t8 (t8_p17) = true := by decide +kernel
+private theorem t8_b18 : checkBp24k t8 (t8_p18) = true := by decide +kernel
+private theorem t8_b19 : checkBp24k t8 (t8_p19) = true := by decide +kernel
 private theorem c8 : ([t8].all checkTileWrap24k) = true := by
   simp only [List.all_cons, List.all_nil, Bool.and_true]
   refine checkTileWrap24k_of_split t8 t8_h ?_
-  change ([t8_p9,t8_p11].all (checkBp24k t8)) = true
-  simp only [List.all_cons, List.all_nil, Bool.and_true, t8_b0, t8_b1]
-private theorem c9 : ([t9].all checkTileWrap24k) = true := by decide +kernel
-private theorem c10 : ([t10].all checkTileWrap24k) = true := by decide +kernel
-private theorem c11 : ([t11].all checkTileWrap24k) = true := by decide +kernel
-private theorem c12 : ([t12].all checkTileWrap24k) = true := by decide +kernel
-private theorem c13 : ([t13,t14].all checkTileWrap24k) = true := by decide +kernel
-private theorem c14 : ([t15,t16].all checkTileWrap24k) = true := by decide +kernel
-private theorem c15 : ([t17,t18,t19,t20,t21,t22,t23,t24].all checkTileWrap24k) = true := by decide +kernel
-private theorem c16 : ([t25,t26,t27,t28,t29,t30,t31,t32].all checkTileWrap24k) = true := by decide +kernel
-private theorem extraProofA0 : ([extraA0,extraA1,extraA2].all checkTileWrap24k) = true := by decide +kernel
+  change ([t8_p0,t8_p1,t8_p2,t8_p3,t8_p4,t8_p5,t8_p6,t8_p7,t8_p8,t8_p9,t8_p10,t8_p11,t8_p12,t8_p13,t8_p14,t8_p15,t8_p16,t8_p17,t8_p18,t8_p19].all (checkBp24k t8)) = true
+  simp only [List.all_cons, List.all_nil, Bool.and_true, t8_b0, t8_b1, t8_b2, t8_b3, t8_b4, t8_b5, t8_b6, t8_b7, t8_b8, t8_b9, t8_b10, t8_b11, t8_b12, t8_b13, t8_b14, t8_b15, t8_b16, t8_b17, t8_b18, t8_b19]
+private theorem t9_h : checkTileHead24k t9 = true := by decide +kernel
+private theorem t9_b0 : checkBp24k t9 (t9_p0) = true := by decide +kernel
+private theorem t9_b1 : checkBp24k t9 (t9_p1) = true := by decide +kernel
+private theorem c9 : ([t9].all checkTileWrap24k) = true := by
+  simp only [List.all_cons, List.all_nil, Bool.and_true]
+  refine checkTileWrap24k_of_split t9 t9_h ?_
+  change ([t9_p0,t9_p1].all (checkBp24k t9)) = true
+  simp only [List.all_cons, List.all_nil, Bool.and_true, t9_b0, t9_b1]
+private theorem t10_h : checkTileHead24k t10 = true := by decide +kernel
+private theorem t10_b0 : checkBp24k t10 (t10_p0) = true := by decide +kernel
+private theorem t10_b1 : checkBp24k t10 (t10_p1) = true := by decide +kernel
+private theorem t10_b2 : checkBp24k t10 (t10_p2) = true := by decide +kernel
+private theorem t10_b3 : checkBp24k t10 (t10_p3) = true := by decide +kernel
+private theorem t10_b4 : checkBp24k t10 (t10_p4) = true := by decide +kernel
+private theorem t10_b5 : checkBp24k t10 (t10_p5) = true := by decide +kernel
+private theorem t10_b6 : checkBp24k t10 (t10_p6) = true := by decide +kernel
+private theorem t10_b7 : checkBp24k t10 (t10_p7) = true := by decide +kernel
+private theorem t10_b8 : checkBp24k t10 (t10_p8) = true := by decide +kernel
+private theorem t10_b9 : checkBp24k t10 (t10_p9) = true := by decide +kernel
+private theorem t10_b10 : checkBp24k t10 (t10_p10) = true := by decide +kernel
+private theorem t10_b11 : checkBp24k t10 (t10_p11) = true := by decide +kernel
+private theorem t10_b12 : checkBp24k t10 (t10_p12) = true := by decide +kernel
+private theorem t10_b13 : checkBp24k t10 (t10_p13) = true := by decide +kernel
+private theorem t10_b14 : checkBp24k t10 (t10_p14) = true := by decide +kernel
+private theorem t10_b15 : checkBp24k t10 (t10_p15) = true := by decide +kernel
+private theorem t10_b16 : checkBp24k t10 (t10_p16) = true := by decide +kernel
+private theorem t10_b17 : checkBp24k t10 (t10_p17) = true := by decide +kernel
+private theorem t10_b18 : checkBp24k t10 (t10_p18) = true := by decide +kernel
+private theorem t10_b19 : checkBp24k t10 (t10_p19) = true := by decide +kernel
+private theorem t10_b20 : checkBp24k t10 (t10_p20) = true := by decide +kernel
+private theorem t10_b21 : checkBp24k t10 (t10_p21) = true := by decide +kernel
+private theorem c10 : ([t10].all checkTileWrap24k) = true := by
+  simp only [List.all_cons, List.all_nil, Bool.and_true]
+  refine checkTileWrap24k_of_split t10 t10_h ?_
+  change ([t10_p0,t10_p1,t10_p2,t10_p3,t10_p4,t10_p5,t10_p6,t10_p7,t10_p8,t10_p9,t10_p10,t10_p11,t10_p12,t10_p13,t10_p14,t10_p15,t10_p16,t10_p17,t10_p18,t10_p19,t10_p20,t10_p21].all (checkBp24k t10)) = true
+  simp only [List.all_cons, List.all_nil, Bool.and_true, t10_b0, t10_b1, t10_b2, t10_b3, t10_b4, t10_b5, t10_b6, t10_b7, t10_b8, t10_b9, t10_b10, t10_b11, t10_b12, t10_b13, t10_b14, t10_b15, t10_b16, t10_b17, t10_b18, t10_b19, t10_b20, t10_b21]
+private theorem t11_h : checkTileHead24k t11 = true := by decide +kernel
+private theorem t11_b0 : checkBp24k t11 (t11_p0) = true := by decide +kernel
+private theorem t11_b1 : checkBp24k t11 (t11_p1) = true := by decide +kernel
+private theorem t11_b2 : checkBp24k t11 (t11_p2) = true := by decide +kernel
+private theorem t11_b3 : checkBp24k t11 (t11_p3) = true := by decide +kernel
+private theorem t11_b4 : checkBp24k t11 (t11_p4) = true := by decide +kernel
+private theorem t11_b5 : checkBp24k t11 (t11_p5) = true := by decide +kernel
+private theorem t11_b6 : checkBp24k t11 (t11_p6) = true := by decide +kernel
+private theorem t11_b7 : checkBp24k t11 (t11_p7) = true := by decide +kernel
+private theorem t11_b8 : checkBp24k t11 (t11_p8) = true := by decide +kernel
+private theorem t11_b9 : checkBp24k t11 (t11_p9) = true := by decide +kernel
+private theorem t11_b10 : checkBp24k t11 (t11_p10) = true := by decide +kernel
+private theorem t11_b11 : checkBp24k t11 (t11_p11) = true := by decide +kernel
+private theorem t11_b12 : checkBp24k t11 (t11_p12) = true := by decide +kernel
+private theorem t11_b13 : checkBp24k t11 (t11_p13) = true := by decide +kernel
+private theorem t11_b14 : checkBp24k t11 (t11_p14) = true := by decide +kernel
+private theorem t11_b15 : checkBp24k t11 (t11_p15) = true := by decide +kernel
+private theorem t11_b16 : checkBp24k t11 (t11_p16) = true := by decide +kernel
+private theorem t11_b17 : checkBp24k t11 (t11_p17) = true := by decide +kernel
+private theorem t11_b18 : checkBp24k t11 (t11_p18) = true := by decide +kernel
+private theorem t11_b19 : checkBp24k t11 (t11_p19) = true := by decide +kernel
+private theorem t11_b20 : checkBp24k t11 (t11_p20) = true := by decide +kernel
+private theorem c11 : ([t11].all checkTileWrap24k) = true := by
+  simp only [List.all_cons, List.all_nil, Bool.and_true]
+  refine checkTileWrap24k_of_split t11 t11_h ?_
+  change ([t11_p0,t11_p1,t11_p2,t11_p3,t11_p4,t11_p5,t11_p6,t11_p7,t11_p8,t11_p9,t11_p10,t11_p11,t11_p12,t11_p13,t11_p14,t11_p15,t11_p16,t11_p17,t11_p18,t11_p19,t11_p20].all (checkBp24k t11)) = true
+  simp only [List.all_cons, List.all_nil, Bool.and_true, t11_b0, t11_b1, t11_b2, t11_b3, t11_b4, t11_b5, t11_b6, t11_b7, t11_b8, t11_b9, t11_b10, t11_b11, t11_b12, t11_b13, t11_b14, t11_b15, t11_b16, t11_b17, t11_b18, t11_b19, t11_b20]
+private theorem t12_h : checkTileHead24k t12 = true := by decide +kernel
+private theorem t12_b0 : checkBp24k t12 (t12_p0) = true := by decide +kernel
+private theorem t12_b1 : checkBp24k t12 (t12_p1) = true := by decide +kernel
+private theorem t12_b2 : checkBp24k t12 (t12_p2) = true := by decide +kernel
+private theorem t12_b3 : checkBp24k t12 (t12_p3) = true := by decide +kernel
+private theorem t12_b4 : checkBp24k t12 (t12_p4) = true := by decide +kernel
+private theorem t12_b5 : checkBp24k t12 (t12_p5) = true := by decide +kernel
+private theorem c12 : ([t12].all checkTileWrap24k) = true := by
+  simp only [List.all_cons, List.all_nil, Bool.and_true]
+  refine checkTileWrap24k_of_split t12 t12_h ?_
+  change ([t12_p0,t12_p1,t12_p2,t12_p3,t12_p4,t12_p5].all (checkBp24k t12)) = true
+  simp only [List.all_cons, List.all_nil, Bool.and_true, t12_b0, t12_b1, t12_b2, t12_b3, t12_b4, t12_b5]
+private theorem t13_h : checkTileHead24k t13 = true := by decide +kernel
+private theorem t13_b0 : checkBp24k t13 (t13_p0) = true := by decide +kernel
+private theorem t13_b1 : checkBp24k t13 (t13_p1) = true := by decide +kernel
+private theorem c13 : ([t13].all checkTileWrap24k) = true := by
+  simp only [List.all_cons, List.all_nil, Bool.and_true]
+  refine checkTileWrap24k_of_split t13 t13_h ?_
+  change ([t13_p0,t13_p1].all (checkBp24k t13)) = true
+  simp only [List.all_cons, List.all_nil, Bool.and_true, t13_b0, t13_b1]
+private theorem t14_h : checkTileHead24k t14 = true := by decide +kernel
+private theorem t14_b0 : checkBp24k t14 (t14_p0) = true := by decide +kernel
+private theorem t14_b1 : checkBp24k t14 (t14_p1) = true := by decide +kernel
+private theorem c14 : ([t14].all checkTileWrap24k) = true := by
+  simp only [List.all_cons, List.all_nil, Bool.and_true]
+  refine checkTileWrap24k_of_split t14 t14_h ?_
+  change ([t14_p0,t14_p1].all (checkBp24k t14)) = true
+  simp only [List.all_cons, List.all_nil, Bool.and_true, t14_b0, t14_b1]
+private theorem t15_h : checkTileHead24k t15 = true := by decide +kernel
+private theorem t15_b0 : checkBp24k t15 (t15_p0) = true := by decide +kernel
+private theorem t15_b1 : checkBp24k t15 (t15_p1) = true := by decide +kernel
+private theorem t15_b2 : checkBp24k t15 (t15_p2) = true := by decide +kernel
+private theorem t15_b3 : checkBp24k t15 (t15_p3) = true := by decide +kernel
+private theorem t15_b4 : checkBp24k t15 (t15_p4) = true := by decide +kernel
+private theorem t15_b5 : checkBp24k t15 (t15_p5) = true := by decide +kernel
+private theorem t15_b6 : checkBp24k t15 (t15_p6) = true := by decide +kernel
+private theorem t15_b7 : checkBp24k t15 (t15_p7) = true := by decide +kernel
+private theorem t15_b8 : checkBp24k t15 (t15_p8) = true := by decide +kernel
+private theorem t15_b9 : checkBp24k t15 (t15_p9) = true := by decide +kernel
+private theorem t15_b10 : checkBp24k t15 (t15_p10) = true := by decide +kernel
+private theorem t15_b11 : checkBp24k t15 (t15_p11) = true := by decide +kernel
+private theorem t15_b12 : checkBp24k t15 (t15_p12) = true := by decide +kernel
+private theorem t15_b13 : checkBp24k t15 (t15_p13) = true := by decide +kernel
+private theorem t15_b14 : checkBp24k t15 (t15_p14) = true := by decide +kernel
+private theorem t15_b15 : checkBp24k t15 (t15_p15) = true := by decide +kernel
+private theorem t15_b16 : checkBp24k t15 (t15_p16) = true := by decide +kernel
+private theorem t15_b17 : checkBp24k t15 (t15_p17) = true := by decide +kernel
+private theorem t15_b18 : checkBp24k t15 (t15_p18) = true := by decide +kernel
+private theorem t15_b19 : checkBp24k t15 (t15_p19) = true := by decide +kernel
+private theorem t15_b20 : checkBp24k t15 (t15_p20) = true := by decide +kernel
+private theorem t15_b21 : checkBp24k t15 (t15_p21) = true := by decide +kernel
+private theorem t15_b22 : checkBp24k t15 (t15_p22) = true := by decide +kernel
+private theorem t15_b23 : checkBp24k t15 (t15_p23) = true := by decide +kernel
+private theorem t15_b24 : checkBp24k t15 (t15_p24) = true := by decide +kernel
+private theorem c15 : ([t15].all checkTileWrap24k) = true := by
+  simp only [List.all_cons, List.all_nil, Bool.and_true]
+  refine checkTileWrap24k_of_split t15 t15_h ?_
+  change ([t15_p0,t15_p1,t15_p2,t15_p3,t15_p4,t15_p5,t15_p6,t15_p7,t15_p8,t15_p9,t15_p10,t15_p11,t15_p12,t15_p13,t15_p14,t15_p15,t15_p16,t15_p17,t15_p18,t15_p19,t15_p20,t15_p21,t15_p22,t15_p23,t15_p24].all (checkBp24k t15)) = true
+  simp only [List.all_cons, List.all_nil, Bool.and_true, t15_b0, t15_b1, t15_b2, t15_b3, t15_b4, t15_b5, t15_b6, t15_b7, t15_b8, t15_b9, t15_b10, t15_b11, t15_b12, t15_b13, t15_b14, t15_b15, t15_b16, t15_b17, t15_b18, t15_b19, t15_b20, t15_b21, t15_b22, t15_b23, t15_b24]
+private theorem t16_h : checkTileHead24k t16 = true := by decide +kernel
+private theorem t16_b0 : checkBp24k t16 (t16_p0) = true := by decide +kernel
+private theorem t16_b1 : checkBp24k t16 (t16_p1) = true := by decide +kernel
+private theorem c16 : ([t16].all checkTileWrap24k) = true := by
+  simp only [List.all_cons, List.all_nil, Bool.and_true]
+  refine checkTileWrap24k_of_split t16 t16_h ?_
+  change ([t16_p0,t16_p1].all (checkBp24k t16)) = true
+  simp only [List.all_cons, List.all_nil, Bool.and_true, t16_b0, t16_b1]
+private theorem t17_h : checkTileHead24k t17 = true := by decide +kernel
+private theorem t17_b0 : checkBp24k t17 (t17_p0) = true := by decide +kernel
+private theorem t17_b1 : checkBp24k t17 (t17_p1) = true := by decide +kernel
+private theorem t17_b2 : checkBp24k t17 (t17_p2) = true := by decide +kernel
+private theorem t17_b3 : checkBp24k t17 (t17_p3) = true := by decide +kernel
+private theorem t17_b4 : checkBp24k t17 (t17_p4) = true := by decide +kernel
+private theorem t17_b5 : checkBp24k t17 (t17_p5) = true := by decide +kernel
+private theorem t17_b6 : checkBp24k t17 (t17_p6) = true := by decide +kernel
+private theorem c17 : ([t17].all checkTileWrap24k) = true := by
+  simp only [List.all_cons, List.all_nil, Bool.and_true]
+  refine checkTileWrap24k_of_split t17 t17_h ?_
+  change ([t17_p0,t17_p1,t17_p2,t17_p3,t17_p4,t17_p5,t17_p6].all (checkBp24k t17)) = true
+  simp only [List.all_cons, List.all_nil, Bool.and_true, t17_b0, t17_b1, t17_b2, t17_b3, t17_b4, t17_b5, t17_b6]
+private theorem t18_h : checkTileHead24k t18 = true := by decide +kernel
+private theorem t18_b0 : checkBp24k t18 (t18_p0) = true := by decide +kernel
+private theorem t18_b1 : checkBp24k t18 (t18_p1) = true := by decide +kernel
+private theorem c18 : ([t18].all checkTileWrap24k) = true := by
+  simp only [List.all_cons, List.all_nil, Bool.and_true]
+  refine checkTileWrap24k_of_split t18 t18_h ?_
+  change ([t18_p0,t18_p1].all (checkBp24k t18)) = true
+  simp only [List.all_cons, List.all_nil, Bool.and_true, t18_b0, t18_b1]
+private theorem t19_h : checkTileHead24k t19 = true := by decide +kernel
+private theorem t19_b0 : checkBp24k t19 (t19_p0) = true := by decide +kernel
+private theorem t19_b1 : checkBp24k t19 (t19_p1) = true := by decide +kernel
+private theorem t19_b2 : checkBp24k t19 (t19_p2) = true := by decide +kernel
+private theorem t19_b3 : checkBp24k t19 (t19_p3) = true := by decide +kernel
+private theorem t19_b4 : checkBp24k t19 (t19_p4) = true := by decide +kernel
+private theorem t19_b5 : checkBp24k t19 (t19_p5) = true := by decide +kernel
+private theorem t19_b6 : checkBp24k t19 (t19_p6) = true := by decide +kernel
+private theorem t19_b7 : checkBp24k t19 (t19_p7) = true := by decide +kernel
+private theorem t19_b8 : checkBp24k t19 (t19_p8) = true := by decide +kernel
+private theorem t19_b9 : checkBp24k t19 (t19_p9) = true := by decide +kernel
+private theorem t19_b10 : checkBp24k t19 (t19_p10) = true := by decide +kernel
+private theorem t19_b11 : checkBp24k t19 (t19_p11) = true := by decide +kernel
+private theorem t19_b12 : checkBp24k t19 (t19_p12) = true := by decide +kernel
+private theorem t19_b13 : checkBp24k t19 (t19_p13) = true := by decide +kernel
+private theorem t19_b14 : checkBp24k t19 (t19_p14) = true := by decide +kernel
+private theorem t19_b15 : checkBp24k t19 (t19_p15) = true := by decide +kernel
+private theorem t19_b16 : checkBp24k t19 (t19_p16) = true := by decide +kernel
+private theorem t19_b17 : checkBp24k t19 (t19_p17) = true := by decide +kernel
+private theorem c19 : ([t19].all checkTileWrap24k) = true := by
+  simp only [List.all_cons, List.all_nil, Bool.and_true]
+  refine checkTileWrap24k_of_split t19 t19_h ?_
+  change ([t19_p0,t19_p1,t19_p2,t19_p3,t19_p4,t19_p5,t19_p6,t19_p7,t19_p8,t19_p9,t19_p10,t19_p11,t19_p12,t19_p13,t19_p14,t19_p15,t19_p16,t19_p17].all (checkBp24k t19)) = true
+  simp only [List.all_cons, List.all_nil, Bool.and_true, t19_b0, t19_b1, t19_b2, t19_b3, t19_b4, t19_b5, t19_b6, t19_b7, t19_b8, t19_b9, t19_b10, t19_b11, t19_b12, t19_b13, t19_b14, t19_b15, t19_b16, t19_b17]
+private theorem t20_h : checkTileHead24k t20 = true := by decide +kernel
+private theorem t20_b0 : checkBp24k t20 (t20_p0) = true := by decide +kernel
+private theorem t20_b1 : checkBp24k t20 (t20_p1) = true := by decide +kernel
+private theorem t20_b2 : checkBp24k t20 (t20_p2) = true := by decide +kernel
+private theorem t20_b3 : checkBp24k t20 (t20_p3) = true := by decide +kernel
+private theorem t20_b4 : checkBp24k t20 (t20_p4) = true := by decide +kernel
+private theorem t20_b5 : checkBp24k t20 (t20_p5) = true := by decide +kernel
+private theorem t20_b6 : checkBp24k t20 (t20_p6) = true := by decide +kernel
+private theorem t20_b7 : checkBp24k t20 (t20_p7) = true := by decide +kernel
+private theorem t20_b8 : checkBp24k t20 (t20_p8) = true := by decide +kernel
+private theorem t20_b9 : checkBp24k t20 (t20_p9) = true := by decide +kernel
+private theorem t20_b10 : checkBp24k t20 (t20_p10) = true := by decide +kernel
+private theorem t20_b11 : checkBp24k t20 (t20_p11) = true := by decide +kernel
+private theorem t20_b12 : checkBp24k t20 (t20_p12) = true := by decide +kernel
+private theorem t20_b13 : checkBp24k t20 (t20_p13) = true := by decide +kernel
+private theorem t20_b14 : checkBp24k t20 (t20_p14) = true := by decide +kernel
+private theorem t20_b15 : checkBp24k t20 (t20_p15) = true := by decide +kernel
+private theorem c20 : ([t20].all checkTileWrap24k) = true := by
+  simp only [List.all_cons, List.all_nil, Bool.and_true]
+  refine checkTileWrap24k_of_split t20 t20_h ?_
+  change ([t20_p0,t20_p1,t20_p2,t20_p3,t20_p4,t20_p5,t20_p6,t20_p7,t20_p8,t20_p9,t20_p10,t20_p11,t20_p12,t20_p13,t20_p14,t20_p15].all (checkBp24k t20)) = true
+  simp only [List.all_cons, List.all_nil, Bool.and_true, t20_b0, t20_b1, t20_b2, t20_b3, t20_b4, t20_b5, t20_b6, t20_b7, t20_b8, t20_b9, t20_b10, t20_b11, t20_b12, t20_b13, t20_b14, t20_b15]
+private theorem t21_h : checkTileHead24k t21 = true := by decide +kernel
+private theorem t21_b0 : checkBp24k t21 (t21_p0) = true := by decide +kernel
+private theorem t21_b1 : checkBp24k t21 (t21_p1) = true := by decide +kernel
+private theorem t21_b2 : checkBp24k t21 (t21_p2) = true := by decide +kernel
+private theorem t21_b3 : checkBp24k t21 (t21_p3) = true := by decide +kernel
+private theorem c21 : ([t21].all checkTileWrap24k) = true := by
+  simp only [List.all_cons, List.all_nil, Bool.and_true]
+  refine checkTileWrap24k_of_split t21 t21_h ?_
+  change ([t21_p0,t21_p1,t21_p2,t21_p3].all (checkBp24k t21)) = true
+  simp only [List.all_cons, List.all_nil, Bool.and_true, t21_b0, t21_b1, t21_b2, t21_b3]
+private theorem t22_h : checkTileHead24k t22 = true := by decide +kernel
+private theorem t22_b0 : checkBp24k t22 (t22_p0) = true := by decide +kernel
+private theorem t22_b1 : checkBp24k t22 (t22_p1) = true := by decide +kernel
+private theorem t22_b2 : checkBp24k t22 (t22_p2) = true := by decide +kernel
+private theorem t22_b3 : checkBp24k t22 (t22_p3) = true := by decide +kernel
+private theorem c22 : ([t22].all checkTileWrap24k) = true := by
+  simp only [List.all_cons, List.all_nil, Bool.and_true]
+  refine checkTileWrap24k_of_split t22 t22_h ?_
+  change ([t22_p0,t22_p1,t22_p2,t22_p3].all (checkBp24k t22)) = true
+  simp only [List.all_cons, List.all_nil, Bool.and_true, t22_b0, t22_b1, t22_b2, t22_b3]
+private theorem t23_h : checkTileHead24k t23 = true := by decide +kernel
+private theorem t23_b0 : checkBp24k t23 (t23_p0) = true := by decide +kernel
+private theorem t23_b1 : checkBp24k t23 (t23_p1) = true := by decide +kernel
+private theorem c23 : ([t23].all checkTileWrap24k) = true := by
+  simp only [List.all_cons, List.all_nil, Bool.and_true]
+  refine checkTileWrap24k_of_split t23 t23_h ?_
+  change ([t23_p0,t23_p1].all (checkBp24k t23)) = true
+  simp only [List.all_cons, List.all_nil, Bool.and_true, t23_b0, t23_b1]
+private theorem t24_h : checkTileHead24k t24 = true := by decide +kernel
+private theorem t24_b0 : checkBp24k t24 (t24_p0) = true := by decide +kernel
+private theorem c24 : ([t24].all checkTileWrap24k) = true := by
+  simp only [List.all_cons, List.all_nil, Bool.and_true]
+  refine checkTileWrap24k_of_split t24 t24_h ?_
+  change ([t24_p0].all (checkBp24k t24)) = true
+  simp only [List.all_cons, List.all_nil, Bool.and_true, t24_b0]
+private theorem t25_h : checkTileHead24k t25 = true := by decide +kernel
+private theorem t25_b0 : checkBp24k t25 (t25_p0) = true := by decide +kernel
+private theorem t25_b1 : checkBp24k t25 (t25_p1) = true := by decide +kernel
+private theorem t25_b2 : checkBp24k t25 (t25_p2) = true := by decide +kernel
+private theorem c25 : ([t25].all checkTileWrap24k) = true := by
+  simp only [List.all_cons, List.all_nil, Bool.and_true]
+  refine checkTileWrap24k_of_split t25 t25_h ?_
+  change ([t25_p0,t25_p1,t25_p2].all (checkBp24k t25)) = true
+  simp only [List.all_cons, List.all_nil, Bool.and_true, t25_b0, t25_b1, t25_b2]
+private theorem t26_h : checkTileHead24k t26 = true := by decide +kernel
+private theorem t26_b0 : checkBp24k t26 (t26_p0) = true := by decide +kernel
+private theorem t26_b1 : checkBp24k t26 (t26_p1) = true := by decide +kernel
+private theorem c26 : ([t26].all checkTileWrap24k) = true := by
+  simp only [List.all_cons, List.all_nil, Bool.and_true]
+  refine checkTileWrap24k_of_split t26 t26_h ?_
+  change ([t26_p0,t26_p1].all (checkBp24k t26)) = true
+  simp only [List.all_cons, List.all_nil, Bool.and_true, t26_b0, t26_b1]
+private theorem t27_h : checkTileHead24k t27 = true := by decide +kernel
+private theorem t27_b0 : checkBp24k t27 (t27_p0) = true := by decide +kernel
+private theorem t27_b1 : checkBp24k t27 (t27_p1) = true := by decide +kernel
+private theorem c27 : ([t27].all checkTileWrap24k) = true := by
+  simp only [List.all_cons, List.all_nil, Bool.and_true]
+  refine checkTileWrap24k_of_split t27 t27_h ?_
+  change ([t27_p0,t27_p1].all (checkBp24k t27)) = true
+  simp only [List.all_cons, List.all_nil, Bool.and_true, t27_b0, t27_b1]
+private theorem t28_h : checkTileHead24k t28 = true := by decide +kernel
+private theorem t28_b0 : checkBp24k t28 (t28_p0) = true := by decide +kernel
+private theorem t28_b1 : checkBp24k t28 (t28_p1) = true := by decide +kernel
+private theorem c28 : ([t28].all checkTileWrap24k) = true := by
+  simp only [List.all_cons, List.all_nil, Bool.and_true]
+  refine checkTileWrap24k_of_split t28 t28_h ?_
+  change ([t28_p0,t28_p1].all (checkBp24k t28)) = true
+  simp only [List.all_cons, List.all_nil, Bool.and_true, t28_b0, t28_b1]
+private theorem t29_h : checkTileHead24k t29 = true := by decide +kernel
+private theorem t29_b0 : checkBp24k t29 (t29_p0) = true := by decide +kernel
+private theorem t29_b1 : checkBp24k t29 (t29_p1) = true := by decide +kernel
+private theorem c29 : ([t29].all checkTileWrap24k) = true := by
+  simp only [List.all_cons, List.all_nil, Bool.and_true]
+  refine checkTileWrap24k_of_split t29 t29_h ?_
+  change ([t29_p0,t29_p1].all (checkBp24k t29)) = true
+  simp only [List.all_cons, List.all_nil, Bool.and_true, t29_b0, t29_b1]
+private theorem t30_h : checkTileHead24k t30 = true := by decide +kernel
+private theorem t30_b0 : checkBp24k t30 (t30_p0) = true := by decide +kernel
+private theorem c30 : ([t30].all checkTileWrap24k) = true := by
+  simp only [List.all_cons, List.all_nil, Bool.and_true]
+  refine checkTileWrap24k_of_split t30 t30_h ?_
+  change ([t30_p0].all (checkBp24k t30)) = true
+  simp only [List.all_cons, List.all_nil, Bool.and_true, t30_b0]
+private theorem t31_h : checkTileHead24k t31 = true := by decide +kernel
+private theorem t31_b0 : checkBp24k t31 (t31_p0) = true := by decide +kernel
+private theorem c31 : ([t31].all checkTileWrap24k) = true := by
+  simp only [List.all_cons, List.all_nil, Bool.and_true]
+  refine checkTileWrap24k_of_split t31 t31_h ?_
+  change ([t31_p0].all (checkBp24k t31)) = true
+  simp only [List.all_cons, List.all_nil, Bool.and_true, t31_b0]
+private theorem t32_h : checkTileHead24k t32 = true := by decide +kernel
+private theorem t32_b0 : checkBp24k t32 (t32_p0) = true := by decide +kernel
+private theorem c32 : ([t32].all checkTileWrap24k) = true := by
+  simp only [List.all_cons, List.all_nil, Bool.and_true]
+  refine checkTileWrap24k_of_split t32 t32_h ?_
+  change ([t32_p0].all (checkBp24k t32)) = true
+  simp only [List.all_cons, List.all_nil, Bool.and_true, t32_b0]
+private theorem t33_h : checkTileHead24k t33 = true := by decide +kernel
+private theorem t33_b0 : checkBp24k t33 (t33_p0) = true := by decide +kernel
+private theorem c33 : ([t33].all checkTileWrap24k) = true := by
+  simp only [List.all_cons, List.all_nil, Bool.and_true]
+  refine checkTileWrap24k_of_split t33 t33_h ?_
+  change ([t33_p0].all (checkBp24k t33)) = true
+  simp only [List.all_cons, List.all_nil, Bool.and_true, t33_b0]
+private theorem t34_h : checkTileHead24k t34 = true := by decide +kernel
+private theorem t34_b0 : checkBp24k t34 (t34_p0) = true := by decide +kernel
+private theorem c34 : ([t34].all checkTileWrap24k) = true := by
+  simp only [List.all_cons, List.all_nil, Bool.and_true]
+  refine checkTileWrap24k_of_split t34 t34_h ?_
+  change ([t34_p0].all (checkBp24k t34)) = true
+  simp only [List.all_cons, List.all_nil, Bool.and_true, t34_b0]
+private theorem t35_h : checkTileHead24k t35 = true := by decide +kernel
+private theorem t35_b0 : checkBp24k t35 (t35_p0) = true := by decide +kernel
+private theorem c35 : ([t35].all checkTileWrap24k) = true := by
+  simp only [List.all_cons, List.all_nil, Bool.and_true]
+  refine checkTileWrap24k_of_split t35 t35_h ?_
+  change ([t35_p0].all (checkBp24k t35)) = true
+  simp only [List.all_cons, List.all_nil, Bool.and_true, t35_b0]
+private theorem t36_h : checkTileHead24k t36 = true := by decide +kernel
+private theorem t36_b0 : checkBp24k t36 (t36_p0) = true := by decide +kernel
+private theorem c36 : ([t36].all checkTileWrap24k) = true := by
+  simp only [List.all_cons, List.all_nil, Bool.and_true]
+  refine checkTileWrap24k_of_split t36 t36_h ?_
+  change ([t36_p0].all (checkBp24k t36)) = true
+  simp only [List.all_cons, List.all_nil, Bool.and_true, t36_b0]
+private theorem t37_h : checkTileHead24k t37 = true := by decide +kernel
+private theorem t37_b0 : checkBp24k t37 (t37_p0) = true := by decide +kernel
+private theorem c37 : ([t37].all checkTileWrap24k) = true := by
+  simp only [List.all_cons, List.all_nil, Bool.and_true]
+  refine checkTileWrap24k_of_split t37 t37_h ?_
+  change ([t37_p0].all (checkBp24k t37)) = true
+  simp only [List.all_cons, List.all_nil, Bool.and_true, t37_b0]
+private theorem t38_h : checkTileHead24k t38 = true := by decide +kernel
+private theorem t38_b0 : checkBp24k t38 (t38_p0) = true := by decide +kernel
+private theorem c38 : ([t38].all checkTileWrap24k) = true := by
+  simp only [List.all_cons, List.all_nil, Bool.and_true]
+  refine checkTileWrap24k_of_split t38 t38_h ?_
+  change ([t38_p0].all (checkBp24k t38)) = true
+  simp only [List.all_cons, List.all_nil, Bool.and_true, t38_b0]
+private theorem c39 : ([t39].all checkTileWrap24k) = true := by decide +kernel
+private theorem c40 : ([t40].all checkTileWrap24k) = true := by decide +kernel
+private theorem c41 : ([t41].all checkTileWrap24k) = true := by decide +kernel
+private theorem c42 : ([t42].all checkTileWrap24k) = true := by decide +kernel
+private theorem c43 : ([t43].all checkTileWrap24k) = true := by decide +kernel
+private theorem c44 : ([t44].all checkTileWrap24k) = true := by decide +kernel
+private theorem c45 : ([t45].all checkTileWrap24k) = true := by decide +kernel
+private theorem c46 : ([t46].all checkTileWrap24k) = true := by decide +kernel
+private theorem c47 : ([t47].all checkTileWrap24k) = true := by decide +kernel
+private theorem c48 : ([t48].all checkTileWrap24k) = true := by decide +kernel
+private theorem c49 : ([t49].all checkTileWrap24k) = true := by decide +kernel
+private theorem c50 : ([t50].all checkTileWrap24k) = true := by decide +kernel
+private theorem c51 : ([t51].all checkTileWrap24k) = true := by decide +kernel
 
 theorem tiles_10_ok : (tiles_10.toList.all checkTileWrap24k) = true := by
-  have hsp : tiles_10.toList = [t0] ++ [t1] ++ [t2] ++ [t3] ++ [t4] ++ [t5] ++ [t6] ++ [t7] ++ [t8] ++ [t9] ++ [t10] ++ [t11] ++ [t12] ++ [t13,t14] ++ [t15,t16] ++ [t17,t18,t19,t20,t21,t22,t23,t24] ++ [t25,t26,t27,t28,t29,t30,t31,t32] ++ [extraA0,extraA1,extraA2] := rfl
+  have hsp : tiles_10.toList = [t0] ++ [t1] ++ [t2] ++ [t3] ++ [t4] ++ [t5] ++ [t6] ++ [t7] ++ [t8] ++ [t9] ++ [t10] ++ [t11] ++ [t12] ++ [t13] ++ [t14] ++ [t15] ++ [t16] ++ [t17] ++ [t18] ++ [t19] ++ [t20] ++ [t21] ++ [t22] ++ [t23] ++ [t24] ++ [t25] ++ [t26] ++ [t27] ++ [t28] ++ [t29] ++ [t30] ++ [t31] ++ [t32] ++ [t33] ++ [t34] ++ [t35] ++ [t36] ++ [t37] ++ [t38] ++ [t39] ++ [t40] ++ [t41] ++ [t42] ++ [t43] ++ [t44] ++ [t45] ++ [t46] ++ [t47] ++ [t48] ++ [t49] ++ [t50] ++ [t51] := rfl
   rw [hsp]; simp only [List.all_append, Bool.and_eq_true]
-  exact ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨c0, c1⟩, c2⟩, c3⟩, c4⟩, c5⟩, c6⟩, c7⟩, c8⟩, c9⟩, c10⟩, c11⟩, c12⟩, c13⟩, c14⟩, c15⟩, c16⟩, extraProofA0⟩
+  exact ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨c0, c1⟩, c2⟩, c3⟩, c4⟩, c5⟩, c6⟩, c7⟩, c8⟩, c9⟩, c10⟩, c11⟩, c12⟩, c13⟩, c14⟩, c15⟩, c16⟩, c17⟩, c18⟩, c19⟩, c20⟩, c21⟩, c22⟩, c23⟩, c24⟩, c25⟩, c26⟩, c27⟩, c28⟩, c29⟩, c30⟩, c31⟩, c32⟩, c33⟩, c34⟩, c35⟩, c36⟩, c37⟩, c38⟩, c39⟩, c40⟩, c41⟩, c42⟩, c43⟩, c44⟩, c45⟩, c46⟩, c47⟩, c48⟩, c49⟩, c50⟩, c51⟩
 
 end Koala6978.Jet4.Subcase2bCert24k_10

@@ -391,19 +391,6 @@ private def formula (D S : ℕ → ℕ) (t j : ℕ) :=
     (common + S (622-2*t-7*j) + S (620-2*t-7*j))
   let original := D 1651 + D (b-3*r-j) + S (r-j) - common
   Nat.min (D 1651 - D z) chosen - original
-private theorem sum_split (f : ℕ → ℕ) (a b : ℕ) :
-    rangeSum f (a+b) = rangeSum f a + rangeSum (fun k => f (a+k)) b := by
-  induction b with
-  | zero => simp [rangeSum]
-  | succ b ih =>
-    change rangeSum f (a+b) + f (a+b) = _
-    rw [ih]
-    simp [rangeSum, Nat.add_assoc]
-private theorem sum_zero {n : ℕ} {f : ℕ → ℕ} (h : ∀ k < n, f k = 0) :
-    rangeSum f n = 0 := by
-  induction n with
-  | zero => rfl
-  | succ n ih => rw [rangeSum, ih (fun k hk => h k (by omega)), h n (by omega), Nat.add_zero]
 private abbrev radix : ℕ := 1099511627776
 private def digits (f : ℕ → ℕ) : ℕ → ℕ
   | 0 => 0

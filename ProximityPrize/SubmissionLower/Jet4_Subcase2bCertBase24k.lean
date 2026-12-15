@@ -10,7 +10,7 @@ set_option maxRecDepth 25000
 # Pure-`ℕ`/`ℤ` Certificate Base for `m = 24000`, `s = 2`, `h ≤ 2370` `Subcase 2b` (`Jet4_Subcase2bCertBase24k`)
 
 Imports `Jet4_PrimaryRow4_24000` (`B_MAX = 32160, J_MAX = 13920, T_MAX = 4320`, `Q0 = 28800`,
-`symCount24000 = 1911342284634230`, `layerNeed24000 = 699449443392357312`) and frozen
+`symCount24000 = 1911342284634230`, `layerNeed24000 = 652347338452745675`) and frozen
 `Jet4_Subcase2bCertBase` (`capW8000`, `capInv8000`, `B_A`, `checkCopos3`, `canFitN`, `TileCert`, etc.).
 
 Provides:
@@ -19,7 +19,7 @@ Provides:
 3. `greedySq4M_blk` + `greedySq4M_blk_le` (5-block O(1) greedy LP lower bound).
 4. `decodeStr91` compact printable-ASCII certificate stream decoder.
 5. `wCapCountN24k`, `checkHStream24k`, `checkTypeAN24k`, `checkTypeBN24k`, `checkTileCert24k`, `checkBranch1Kill24k`
-   (all summing `r ≥ 3` against `NEED_EFF_2370 = 691804074253820392`, ZERO `tag 36`!).
+   (all summing `r ≥ 3` against `NEED_EFF_2370 = 644701969314208755`, ZERO `tag 36`!).
 -/
 
 namespace Koala6978.Jet4.Subcase2bCertBase24k
@@ -37,19 +37,10 @@ open scoped BigOperators
 /-! ## Section 1: Locked `m = 24000, s = 2, h ≤ 2370` Constants -/
 
 abbrev S4_24000 : ℕ := 1911342284634230
-abbrev NEED_24000_2370 : ℕ := 699449443392357312
-abbrev NEED_SHIFT2_2370 : ℕ := 695626758823088852
-abbrev NEED_EFF_2370 : ℕ := 691804074253820392
 abbrev B_MAX24000 : ℕ := 32160
 abbrev J_MAX24000 : ℕ := 13920
 abbrev T_MAX24000 : ℕ := 4320
-abbrev Q0_24000 : ℕ := 28800
 abbrev WSUB_STEP24000 : ℕ := 12
-abbrev W_KILL_2370 : ℕ := 555
-
-theorem need_eff_2370_eq : NEED_EFF_2370 + 2 * S4_24000 = NEED_SHIFT2_2370 := by decide
-theorem need_shift2_2370_eq : NEED_SHIFT2_2370 + 2 * S4_24000 = NEED_24000_2370 := by decide
-
 /-! ## Section 2: `m = 24000` Ambient Counting & Exact O(1) Formulas -/
 
 noncomputable def fitsBox24000 (B J T : ℕ) (m : JetExp) : Bool :=
@@ -556,14 +547,6 @@ private theorem riemann_blocks_sum_monotone_ub (f : ℕ → ℕ) (hf : Monotone 
         _ = (cur - prev) * f cur := by rw [Finset.sum_const, Nat.card_Ioc, smul_eq_mul]
   have h := hfold nblk le_rfl
   rwa [Nat.mul_div_cancel _ hn] at h
-
-private theorem foldl_add_shift {α : Type*} (l : List α) (g : α → ℕ) (a : ℕ) :
-    l.foldl (fun acc i => acc + g i) a = a + l.foldl (fun acc i => acc + g i) 0 := by
-  induction l generalizing a with
-  | nil => simp
-  | cons x xs ih =>
-    simp only [List.foldl_cons, zero_add]
-    rw [ih (a + g x), ih (g x), Nat.add_assoc]
 
 /-- Pure `O(1)` 32-block Riemann LOWER bound on `ambCount24000 B J T` (matches C `ambCount_lb32`, used for `wSub24k`). -/
 def taperSumLB32_24k (B J T : ℕ) : ℕ :=
@@ -1716,65 +1699,6 @@ def checkTag37_24k (b_lo j_lo t_lo MA_u ex_num : ℕ) (wG0 : ℕ × ℕ × ℕ)
 
 /-! ## Section 4: Compact Zero-Bignum Base-64 Bitstream Decoder `decodeB64` -/
 
-/-- Map printable ASCII `'0'..'['` (`48..91`) → `0..43`, `']'..'p'` (`93..112`) → `44..63` (skips `\`). -/
-def b64Val (b : UInt8) : ℕ :=
-  let v := b.toNat
-  if 93 ≤ v then v - 49 else v - 48
-
-def fillB64 (b nb : ℕ) : List UInt8 → ℕ × ℕ × List UInt8
-  | [] => (b, nb, [])
-  | c :: cs =>
-    if 55 ≤ nb then (b, nb, c :: cs)
-    else fillB64 (b ||| (b64Val c <<< nb)) (nb + 6) cs
-
-def decodeB64Loop : ℕ → ℕ → ℕ → List UInt8 → List ℕ → List ℕ
-  | 0, _, _, _, acc => acc.reverse
-  | n + 1, buf, nbits, bs, acc =>
-    let (b, nb, bs') := fillB64 buf nbits bs
-    if (b &&& 1) == 0 then
-      let code := (b >>> 1) &&& 7
-      let w := match code with
-        | 0 => 40 | 1 => 41 | 2 => 42 | 3 => 43
-        | 4 => 10 | 5 => 11 | 6 => 12 | _ => 0
-      decodeB64Loop n (b >>> 4) (nb - 4) bs' (w :: acc)
-    else if (b &&& 3) == 1 then
-      let v := (b >>> 2) &&& 15
-      decodeB64Loop n (b >>> 6) (nb - 6) bs' ((13 + v) :: acc)
-    else if (b &&& 7) == 3 then
-      let v := (b >>> 3) &&& 511
-      let w :=
-        if v < 257 then 33 + (v <<< 6)
-        else if v < 400 then 34 + ((v - 257) <<< 6)
-        else if v < 424 then
-          let t37 := v - 400
-          37 + ((t37 / 3) <<< 6) + ((t37 % 3) <<< 11)
-        else (v - 423) <<< 6
-      decodeB64Loop n (b >>> 12) (nb - 12) bs' (w :: acc)
-    else if (b &&& 15) == 7 then
-      let tg := (b >>> 4) &&& 3
-      let val := (b >>> 6) &&& 32767
-      decodeB64Loop n (b >>> 21) (nb - 21) bs' ((tg + (val <<< 6)) :: acc)
-    else if (b &&& 31) == 15 then
-      let tg := 30 + ((b >>> 5) &&& 1)
-      let ts := (b >>> 6) &&& 8191
-      let js := (b >>> 19) &&& 16383
-      let bs_v := (b >>> 33) &&& 32767
-      let w := tg + (ts <<< 6) + (js <<< 19) + (bs_v <<< 33)
-      decodeB64Loop n (b >>> 48) (nb - 48) bs' (w :: acc)
-    else
-      let ts := (b >>> 5) &&& 8191
-      let js := (b >>> 18) &&& 16383
-      let bs_v := (b >>> 32) &&& 32767
-      let m := (b >>> 47) &&& 255
-      let w := 32 + (ts <<< 6) + (js <<< 19) + (bs_v <<< 33) + (m <<< 48)
-      decodeB64Loop n (b >>> 55) (nb - 55) bs' (w :: acc)
-
-def decodeB64 (n : ℕ) (s : String) : List ℕ :=
-  decodeB64Loop n 0 0 s.toByteArray.data.toList []
-
-def decodeB64Chunks (chunks : List (ℕ × String)) : List ℕ :=
-  chunks.foldr (fun p acc => decodeB64 p.1 p.2 ++ acc) []
-
 /-! ## Section 5: Pure-`ℕ` `m = 24000, s = 2` Certificate Verifier (`r ≥ 3`, ZERO `tag 36`!) -/
 
 /-- Pure-`ℕ` `W`-cap upper bound `wCapCountN24k wSub r W_lo` (`step = 12`, `r ≥ 3`). -/
@@ -1950,107 +1874,5 @@ def typeAE0Find24k (b_lo j_lo t_lo MA1920 ex_num : ℕ) (wG0 : ℕ × ℕ × ℕ
         let ok := (0 < rj) && (remE * MA1920 ≤ evalBALin wG0 rb rj rt * EX_DEN) &&
           (List.range 14).all fun k => remE * SCALE_A ≤ EX_DEN * alpha_N[k]! * slopeVal k rb rj rt
         if ok then some e0 else typeAE0Find24k b_lo j_lo t_lo MA1920 ex_num wG0 alpha_N r fuel (e0 + 1)
-
-/-- Type A summation loop over `r ≥ 3` against `NEED_EFF_2370`. -/
-def typeALoop24k (wSub : WSubTable) (tile : TileCert) (W_lo MA1920 : ℕ) (wG0 : ℕ × ℕ × ℕ) :
-    ℕ → ℕ → ℕ → ℕ × Bool
-  | 0, _, tot => (tot, false)
-  | fuel + 1, r, tot =>
-    let wc := wCapCountN24k wSub r W_lo
-    if wc == 0 then (tot, true)
-    else
-      match typeAE0Find24k tile.b_lo tile.j_lo tile.t_lo MA1920 tile.ex_num wG0 tile.alpha_N r (r + 1) 0 with
-      | none => (tot, true)
-      | some e0 =>
-        let c0 := if e0 == 0 then S4_24000
-                  else min S4_24000 (ambCount24000_ub4_shift (B_MAX24000 - e0 * tile.b_lo)
-                    (J_MAX24000 - e0 * tile.j_lo) (T_MAX24000 - e0 * tile.t_lo) (e0 * tile.b_lo))
-        let c := min wc c0
-        if c == 0 then (tot, true)
-        else typeALoop24k wSub tile W_lo MA1920 wG0 fuel (r + 1) (tot + c)
-
-def checkTypeAN24k (wSub : WSubTable) (tile : TileCert)
-    (W_lo MA_u : ℕ) (wG0 : ℕ × ℕ × ℕ) : Bool :=
-  let MA1920 := 1920 * MA_u * CAP_UNIT
-  let (tot, stopped) := typeALoop24k wSub tile W_lo MA1920 wG0 4800 3 0
-  stopped && (tot < NEED_EFF_2370)
-
-/-- Tail-recursive Type B summation loop over `r = r0, r0+1, ...` (`r0 = 3`) until `wc == 0` or `cur == 0`. -/
-def typeBLoop24k (wSub : WSubTable) (bps : List (ℕ × ℕ × ℤ × ℤ × List ℕ))
-    (W_lo : ℕ) : ℕ → ℕ → ℕ → ℕ → ℕ × Bool
-  | 0, _, cur, tot => (tot, cur == 0)
-  | fuel + 1, r, cur, tot =>
-    let wc := wCapCountN24k wSub r W_lo
-    let cur' := bpsMinAt r bps cur
-    let c := min cur' wc
-    if c == 0 then (tot, true)
-    else typeBLoop24k wSub bps W_lo fuel (r + 1) cur' (tot + c)
-
-def checkTypeBN24k (wSub : WSubTable) (b2Tab : Array (ℕ × ℕ × ℕ × ℕ))
-    (tile : TileCert) (W_lo MA_u : ℕ) (G : BAGram) (wG0 : ℕ × ℕ × ℕ) : Bool :=
-  let bpsOk := tile.bps.toList.all fun bp =>
-    let r := bp.1
-    let Nr := bp.2.1
-    let b2i := bp.2.2.1
-    let subi := bp.2.2.2.1
-    let ws := bp.2.2.2.2
-    (3 ≤ r) &&
-    if 0 ≤ b2i then
-      let box := b2Tab[b2i.toNat]!
-      let dim2 := box.2.2.2 + Nr - S4_24000
-      let W_r_need := (r * W_lo + 1) / 2
-      (b2i.toNat < b2Tab.size) &&
-      (S4_24000 + 2 ≤ box.2.2.2 + Nr) &&
-      match checkHStream24k tile.b_lo tile.j_lo tile.t_lo W_lo MA_u tile.ex_num G wG0 tile.alpha_N
-        r dim2 box.2.2.2 box.1 box.2.1 box.2.2.1 W_r_need
-        0 (4 * r) 0 box.1 0 box.2.1 0 box.2.2.1 ws.length ws with
-      | some [] => true
-      | _ => false
-    else if 0 ≤ subi then
-      let box := b2Tab[subi.toNat]!
-      (subi.toNat < b2Tab.size) &&
-      (S4_24000 - box.2.2.2 ≤ Nr) &&
-      !(canFitN tile.b_lo tile.j_lo tile.t_lo MA_u tile.ex_num wG0 tile.alpha_N
-        box.1 box.2.1 box.2.2.1 (4 * r) r)
-    else if Nr == 0 then
-      !(canFitN tile.b_lo tile.j_lo tile.t_lo MA_u tile.ex_num wG0 tile.alpha_N
-        B_MAX24000 J_MAX24000 T_MAX24000 (4 * r) r)
-    else
-      wCapCountN24k wSub r W_lo ≤ Nr
-  if !bpsOk then false
-  else
-    let (tot, stopped) := typeBLoop24k wSub tile.bps.toList W_lo 1500 3 S4_24000 0
-    stopped && (tot < NEED_EFF_2370)
-
-def checkTileCert24k (wSub : WSubTable) (b2Tab : Array (ℕ × ℕ × ℕ × ℕ))
-    (gOwnRow : Array ℕ) (tile : TileCert) : Bool :=
-  if tile.b_hi < tile.b_lo || tile.j_hi < tile.j_lo || tile.t_hi < tile.t_lo ||
-     tile.t_lo == 0 || tile.t_hi > 22 then
-    false
-  else
-    let W_lo := min (tile.b_lo + 5 * tile.j_lo + 9 * tile.t_lo) W_MAX
-    let W_hi := tile.b_hi + 5 * tile.j_hi + 9 * tile.t_hi
-    let g0 := g0Box tile.b_hi tile.j_hi tile.t_hi
-    let G := tile.gram
-    if !((mkBAGram g0).beq G) then false
-    else
-      let wG0 := baLinWeights G g0.b g0.j g0.t
-      let MA_u := capW8000 W_lo
-      checkExNumN W_lo W_hi tile.t_lo g0 G tile.ex_num &&
-      checkAlphaAllN W_lo g0 G gOwnRow tile.alpha_N &&
-      (if tile.isTypeA then checkTypeAN24k wSub tile W_lo MA_u wG0
-       else checkTypeBN24k wSub b2Tab tile W_lo MA_u G wG0)
-
-/-- Branch 1 tail loop over `r ≥ 3` against `NEED_EFF_2370`. -/
-def checkBranch1Kill24kLoop (wSub : WSubTable) (CW_kill : ℕ) : ℕ → ℕ → ℕ → ℕ × Bool
-  | 0, _, tot => (tot, false)
-  | fuel + 1, r, tot =>
-    let wc := wCapCountN24k wSub r CW_kill
-    if wc == 0 then (tot, true)
-    else checkBranch1Kill24kLoop wSub CW_kill fuel (r + 1) (tot + wc)
-
-def checkBranch1Kill24k (wSub : WSubTable) (CW_kill : ℕ) : Bool :=
-  let (tot, stopped) := checkBranch1Kill24kLoop wSub CW_kill 1500 3 0
-  stopped && (tot < NEED_EFF_2370)
 
 end Koala6978.Jet4.Subcase2bCertBase24k

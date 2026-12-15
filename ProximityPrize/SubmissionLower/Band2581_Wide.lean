@@ -22,19 +22,19 @@ open Far6969RescueGeometry (Model Family)
 open scoped Classical
 
 theorem free_rows {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 2601 ≤ h) (hi : h ≤ 2753) (i : Fin count) :
+    (lo : 2663 ≤ h) (hi : h ≤ 2821) (i : Fin count) :
     ∃ P ∈ evaluated Crt word (bank i).shape (cutoff h i), P ≠ 0 :=
-  (free_checked i).row Crt word ((by decide : 0 < 2601).trans_le lo) lo (hi.trans (by decide))
+  (free_checked i).row Crt word ((by decide : 0 < 2663).trans_le lo) lo (hi.trans (by decide))
 
 def TerminalFits (s : Shape) : Prop :=
   0 < s.m ∧ s.B ≤ terminalShape.B ∧ s.J ≤ terminalShape.J ∧ s.U ≤ terminalShape.U
 
 def TerminalPass {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I → L) (J : Ideal Ambient) : Prop :=
-  ∀ s, TerminalFits s → ∀ P ∈ evaluated Crt w s (s.m * 179643 - 1), toJet P ∈ J
+  ∀ s, TerminalFits s → ∀ P ∈ evaluated Crt w s (s.m * 179613 - 1), toJet P ∈ J
 
 theorem terminal_failure {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I → L)
     {J : Ideal Ambient} (failed : ¬ TerminalPass Crt w J) :
-    ∃ (s : Shape) (P : Jet), 0 < s.m ∧ P ∈ evaluated Crt w s (s.m * 179643 - 1) ∧
+    ∃ (s : Shape) (P : Jet), 0 < s.m ∧ P ∈ evaluated Crt w s (s.m * 179613 - 1) ∧
       RowCaps P terminalShape ∧ toJet P ∉ J := by
   classical
   unfold TerminalPass at failed
@@ -46,13 +46,13 @@ theorem terminal_failure {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I →
   exact ⟨b.trans sb, v.trans sj, u.trans su⟩
 
 def SurfacePass {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I → L) (q : Surface) : Prop :=
-  ∀ s, TerminalFits s → ∀ P ∈ evaluated Crt w s (s.m * 179643 - 1), P ∈ q.asIdeal
+  ∀ s, TerminalFits s → ∀ P ∈ evaluated Crt w s (s.m * 179613 - 1), P ∈ q.asIdeal
 
 abbrev affineFee : ℕ :=
-  p * 56 + (3 * (133824 * 56) ^ 2 * (262144 - 133824) ^ 3) / (179643 - 133824) ^ 3
+  p * 56 + (3 * (133892 * 56) ^ 2 * (262144 - 133892) ^ 3) / (179613 - 133892) ^ 3
 
 theorem affine_roots {u deleted} {M : Model u deleted} {Γ T : Finset K}
-    (F : Family M Γ) (sub : T ⊆ Γ) (hi : M.overhead.toNat ≤ 2753)
+    (F : Family M Γ) (sub : T ⊆ Γ) (hi : M.overhead.toNat ≤ 2821)
     {G : Jet} (prime : Prime G) (slope : G.natDegree = 1) (affine : jetDegree G = 1)
     (width : seedDegree G ≤ 56) (roots : ∀ γ ∈ T, jetAt G (M.label γ) (F.scalar γ) = 0) :
     T.card ≤ affineFee := by
@@ -72,7 +72,7 @@ theorem affine_roots {u deleted} {M : Model u deleted} {Γ T : Finset K}
     rw [← Finsupp.degree_eq_weight_one]
     exact (MvPolynomial.le_totalDegree hm).trans ((K1_14_2_2_2_1.seedDegree_le G 56).mp width j i)
   exact NativeAffineTariff.price_floor F sub N gp (deg.trans affine) 56 (by decide) cap
-    (by decide) 133824 (by omega) (by decide) (by decide) (by decide) (by decide) own
+    (by decide) 133892 (by omega) (by decide) (by decide) (by decide) (by decide) own
 
 end
 end Koala6978.Band2581.Wide

@@ -105,7 +105,5 @@ theorem principal_of_clears (I : Ideal A)
     exact gn (hP.isPrime.mem_of_pow_mem _ (JP inside))
   exact ⟨δ,le_antisymm divides ((Ideal.span_singleton_le_iff_mem _).mpr δmem)⟩
 end Principal
-#print axioms gramIdeal_clear
-#print axioms principal_of_clears
 end
 end Lower6960.CollisionTame

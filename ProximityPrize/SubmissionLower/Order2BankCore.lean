@@ -77,10 +77,6 @@ theorem hasse2_natDegree_le {R : Type*} [CommSemiring R] (f : Polynomial R) :
   have hgt : f.natDegree < n + 2 := by omega
   rw [Polynomial.coeff_eq_zero_of_natDegree_lt hgt, mul_zero]
 
-/-- Constant embedding of `Polynomial R` into `JetPolys2 R`. -/
-def jetC2 {R : Type*} [CommSemiring R] : Polynomial R →+* MvPolynomial (Fin 3) (Polynomial R) :=
-  MvPolynomial.C
-
 /-- Total jet-variable degree `a + b + c` of an exponent `e : Fin 3 →₀ ℕ`. -/
 def grade2 (e : Fin 3 →₀ ℕ) : ℕ := e 0 + e 1 + e 2
 
@@ -196,18 +192,6 @@ def evalAt2 (P : Source2) (z : K) (S : Polynomial K) : Polynomial L :=
   let base : Polynomial SeedPoly →+* Polynomial L := Polynomial.mapRingHom (evalSeedAt z)
   let sL := liftPoly S
   MvPolynomial.eval₂Hom base ![sL, sL.derivative, hasse2 sL] P
-
-theorem evalAt2_add (P Q : Source2) (z : K) (S : Polynomial K) :
-    evalAt2 (P + Q) z S = evalAt2 P z S + evalAt2 Q z S :=
-  map_add _ P Q
-
-theorem evalAt2_mul (P Q : Source2) (z : K) (S : Polynomial K) :
-    evalAt2 (P * Q) z S = evalAt2 P z S * evalAt2 Q z S :=
-  map_mul _ P Q
-
-theorem evalAt2_C (f : Polynomial SeedPoly) (z : K) (S : Polynomial K) :
-    evalAt2 (MvPolynomial.C f) z S = f.map (evalSeedAt z) := by
-  simp [evalAt2]
 
 /-- Core Taylor remainder identity: if `f.eval x = r`, then
 `(X - C x)^3 ∣ f - C r - (X - C x) * f' + (X - C x)^2 * H₂(f)`. -/
@@ -1707,23 +1691,6 @@ theorem cleared2_mem_physical2 {h m : ℕ} (D : PoleData h) (word : I → L) (i 
     rw [hq0, mul_zero]
   rw [hsh]
   simp
-
-/-- Exact 3-term order-2 cancellation identities for `E^3`-rescaled seed shifts. -/
-private theorem cancel_ord2 {R : Type*} [CommRing R] (H E T l B₀ : R) :
-    H * (T - E ^ 2 * B₀) + (l + H * E ^ 2 * B₀) = H * T + l := by ring
-
-private theorem cancel_vel2 {R : Type*} [CommRing R] (H H' E E' T V l B₀ B₁ : R) :
-    H * (V + E' * E * B₀ - E ^ 2 * B₁) + H' * (T - E ^ 2 * B₀) +
-      (l + (H' * E - H * E') * E * B₀ + H * E ^ 2 * B₁) =
-    H * V + H' * T + l := by ring
-
-private theorem cancel_acc2 {R : Type*} [CommRing R] (H H' H₂ E E' E₂ T V A l B₀ B₁ B₂ : R) :
-    H * (A + (E * E₂ - E' ^ 2) * B₀ + E' * E * B₁ - E ^ 2 * B₂) +
-      H' * (V + E' * E * B₀ - E ^ 2 * B₁) +
-      H₂ * (T - E ^ 2 * B₀) +
-      (l + (H₂ * E ^ 2 - H' * E' * E + H * E' ^ 2 - H * E * E₂) * B₀ +
-        (H' * E - H * E') * E * B₁ + H * E ^ 2 * B₂) =
-    H * A + H' * V + H₂ * T + l := by ring
 
 /-- `cleared2 D i r Q ∈ poleSpace2 Crt B J` whenever `Q ∈ poleSpace2 Crt B J`. -/
 theorem cleared2_mem_poleSpace2 {h B J : ℕ} {D : PoleData h} (Crt : CRTLift D) (i : Fin 2) (r : ℕ)

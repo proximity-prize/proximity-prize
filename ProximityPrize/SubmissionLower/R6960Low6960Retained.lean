@@ -27,22 +27,6 @@ open TaperBudget (cap)
 def Fits (P : Row 4) (n : ℕ) : Prop :=
   ∀ m ∈ P.support, m 0 + 2*m 1 + 2*m 2 + 2*m 3 ≤ n
 
-theorem of_jets {P : Row 4} (h : ∀ m ∈ P.support, m ∈ jetExponents) :
-    Fits P 5163 := by
-  intro m hm
-  have hz := h m hm
-  let q := m.weight gradeWeight
-  change q ≤ 4012 ∧ m.weight K1_13_2_2.oldWeight ≤ 1650 ∧ m 1 + m 2 + m 3 ≤ cap q at hz
-  have hq : q = m 0 + m 1 + m 2 + m 3 := by
-    simp [q, Finsupp.weight_eq_sum, Fin.sum_univ_four, gradeWeight, smul_eq_mul]
-  obtain ⟨hqmax, _, hd⟩ := hz
-  unfold cap at hd
-  split at hd <;> omega
-
-
-
-
-
 end PrimaryTaperActive
 
 end Merged_PrimaryTaperActive
@@ -63,7 +47,6 @@ abbrev layerWidth := Final50Price.layerWidth
 abbrev layerNeed := Final50Price.layerNeed
 abbrev Messages := Final50Price.Messages
 abbrev ProperCut := Final50Price.ProperCut
-abbrev LayerBudget := @Final50Price.LayerBudget
 end
 end Final50Order
 section
@@ -106,47 +89,6 @@ def c2 : Prop :=
     (∀ γ ∈ Γ, OrderAt P (extend (s γ)) d) →
     a < d → f ^ a ∣ P → (¬ f ^ (a + 1) ∣ P) →
     ProperCut f Γ s (d - a)
-private theorem exists_availability (hc : c1) (hd : c2)
-    {w : I → K} {Γ : Finset K} {s : K → (Polynomial K)} (hm : Messages w Γ s)
-    {f : Row 4} (hirr : Irreducible f) (hpos : 0 < (shape f).t) (htop : (shape f).t < K1.p) :
-    ∃ l : ℕ, (∀ T ≤ primaryCutoff, ∀ P, BankRow w T P → f ^ (requiredOrder T - l) ∣ P) ∧
-      (0 < l → ProperCut f Γ s l) := by
-  classical
-  let admissible (l : ℕ) : Prop :=
-    ∀ T ≤ primaryCutoff, ∀ P, BankRow w T P → f ^ (requiredOrder T - l) ∣ P
-  have hex : ∃ l, admissible l := by
-    refine ⟨primaryCutoff / layerWidth + 1, fun T _ P _ => ?_⟩
-    have hle : requiredOrder T ≤ primaryCutoff / layerWidth + 1 :=
-      Nat.add_le_add_right (Nat.div_le_div_right (Nat.sub_le _ _)) _
-    rw [Nat.sub_eq_zero_of_le hle, pow_zero]
-    exact one_dvd P
-  let l := Nat.find hex
-  have hl : admissible l := Nat.find_spec hex
-  refine ⟨l, hl, fun hlpos => ?_⟩
-  have hbad : ¬ admissible (l - 1) := Nat.find_min hex (by omega)
-  dsimp only [admissible] at hbad
-  push Not at hbad
-  obtain ⟨T, hT, P, hP, hnext⟩ := hbad
-  have hle : l ≤ requiredOrder T := by
-    by_contra! hlt
-    have heq : requiredOrder T - (l - 1) = 0 := by omega
-    exact hnext (by rw [heq, pow_zero]; exact one_dvd P)
-  have hstep : requiredOrder T - (l - 1) = (requiredOrder T - l) + 1 := by omega
-  have horder : ∀ γ ∈ Γ, OrderAt P (extend (s γ)) (requiredOrder T) := by
-    intro γ hγ
-    apply hc w T P hT hP
-    · simpa only [extend, natDegree_map_eq_of_injective (RingHom.injective embed)] using
-        hm.degree γ hγ
-    · obtain ⟨H, hcard, hH⟩ := hm.hits γ hγ
-      refine ⟨H, hcard, fun i hi => ?_⟩
-      rw [extend, eval_map, eval₂_at_apply, hH i hi]
-  have hweight : TrueWeightLE P primaryCutoff := fun m hm => (hP.2.1 m hm).trans hT
-  have hactive : Final50Price.ActiveFits P 5164 :=
-    fun m hm => (PrimaryTaperActive.of_jets hP.2.2.1 m hm).trans (by decide)
-  have hcut := hd f P Γ s (requiredOrder T) (requiredOrder T - l) hirr hpos htop hP.1
-    hweight hactive horder (by omega) (hl T hT P hP) (by rwa [hstep] at hnext)
-  have heq : requiredOrder T - (requiredOrder T - l) = l := by omega
-  rwa [heq] at hcut
 end
 end Final50OrderProof
 end
@@ -505,82 +447,6 @@ private instance finiteBank (w : I → K) (T : ℕ) : Module.Finite Geom (bank w
   exact hzero (P - Q) hz
 private def bankEval (w : I → K) (x : Geom) (T : ℕ) : bank w T →ₗ[Geom] Symbol :=
   (symbolLinear x).comp (bank w T).subtype
-private theorem mul_cutoff_iff (w : I → K) (x : Geom) (hx : ∀ i : I, x ≠ embed (node i))
-    (T : ℕ) (P : Row 4) :
-    BankRow w (T + 1) (MvPolynomial.C (linearFactor x) * P) ↔ BankRow w T P := by
-  rw [bankRow_iff, bankRow_iff, support_linear_mul]
-  apply and_congr
-  · refine forall_congr' fun m => forall_congr' fun hm => ?_
-    rw [MvPolynomial.coeff_C_mul, natDegree_mul (linearFactor_ne x)
-      (MvPolynomial.mem_support_iff.mp hm), linearFactor_degree]
-    constructor <;> rintro ⟨hb, hj, ht, hw, hJets⟩ <;>
-      exact ⟨hb, hj, ht, by omega, hJets⟩
-  · simp only [Contact, atJet, map_mul, MvPolynomial.eval_C]
-    apply forall_congr'
-    intro i
-    apply forall_congr'
-    intro S
-    apply forall_congr'
-    intro hS
-    generalize (3000 : ℕ) = m
-    have hc : IsCoprime (linearFactor (embed (node i))) (linearFactor x) :=
-      isCoprime_X_sub_C_of_isUnit_sub (sub_ne_zero.mpr (hx i).symm).isUnit
-    have hd : IsCoprime (linearFactor (embed (node i)) ^ m) (linearFactor x) := hc.pow_left
-    exact hd.dvd_mul_left_iff
-private theorem zero_cutoff_kernel (w : I → K) (x : Geom) :
-    LinearMap.ker (bankEval w x 0) = ⊥ := by
-  apply LinearMap.ker_eq_bot'.mpr
-  intro P hP
-  change symbolAt x P.val = 0 at hP
-  obtain ⟨Q, hQ⟩ := divide_specialization P.val x hP
-  have hp : TrueWeightLE P.val 0 := P.property.2.1
-  apply Subtype.ext
-  change P.val = 0
-  rw [← hQ]
-  suffices Q = 0 by simp [this]
-  apply MvPolynomial.ext
-  intro m
-  change _ = 0
-  by_contra hnz
-  have hm : m ∈ P.val.support := by
-    rw [← hQ, support_linear_mul]
-    exact MvPolynomial.mem_support_iff.mpr hnz
-  have h := hp m hm
-  rw [← hQ, MvPolynomial.coeff_C_mul, natDegree_mul (linearFactor_ne x) hnz,
-    linearFactor_degree] at h
-  omega
-private theorem kernel_finrank (w : I → K) (x : Geom) (hx : ∀ i : I, x ≠ embed (node i))
-    (T : ℕ) : Module.finrank Geom (LinearMap.ker (bankEval w x (T + 1))) =
-      Module.finrank Geom (bank w T) := by
-  let L : bank w T →ₗ[Geom] (LinearMap.ker (bankEval w x (T + 1))) :=
-    LinearMap.codRestrict _ (LinearMap.codRestrict (bank w (T + 1))
-      ((LinearMap.mulLeft Geom (MvPolynomial.C (linearFactor x))).comp (bank w T).subtype)
-      (fun P => (mul_cutoff_iff w x hx T P.val).mpr P.property)) (fun P => by
-        rw [LinearMap.mem_ker]
-        simp only [bankEval, LinearMap.comp_apply, Submodule.subtype_apply,
-          LinearMap.codRestrict_apply, LinearMap.mulLeft_apply]
-        change symbolAt x (MvPolynomial.C (linearFactor x) * P.val) = 0
-        have h0 : symbolAt x (MvPolynomial.C (linearFactor x)) = 0 := by
-          simp only [symbolAt, linearFactor, MvPolynomial.map_C, Polynomial.coe_evalRingHom,
-            Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_C, sub_self, map_zero]
-        rw [RingHom.map_mul, h0, zero_mul])
-  have hL : Function.Bijective L := by
-    have hnz : (MvPolynomial.C (linearFactor x) : Row 4) ≠ 0 := by
-      simpa only [ne_eq, MvPolynomial.C_eq_zero] using linearFactor_ne x
-    constructor
-    · intro P Q h
-      apply Subtype.ext
-      have heq := congrArg (fun V : LinearMap.ker (bankEval w x (T + 1)) => V.val.val) h
-      change MvPolynomial.C (linearFactor x) * P.val = MvPolynomial.C (linearFactor x) * Q.val at heq
-      exact mul_left_cancel₀ hnz heq
-    · intro P
-      have h : symbolAt x P.val.val = 0 := LinearMap.mem_ker.mp P.property
-      obtain ⟨Q, hQ⟩ := divide_specialization P.val.val x h
-      have hmem : BankRow w (T + 1) (MvPolynomial.C (linearFactor x) * Q) := by
-        rw [hQ]
-        exact P.val.property
-      refine ⟨⟨Q, (mul_cutoff_iff w x hx T Q).mp hmem⟩, Subtype.ext (Subtype.ext hQ)⟩
-  exact (LinearEquiv.ofBijective L hL).finrank_eq.symm
 end
 end Final50OrderProof_3
 end
@@ -591,19 +457,6 @@ open P3 (K)
 open scoped Polynomial
 export Final50OrderProof (BankRow requiredOrder)
 export Final50OrderProof_1 (order_of_contact)
-theorem messages_of_family {cap u del Γ} (M : P1.ModelAt cap u del)
-    (F : P1.FamilyAt agreement M Γ) (hh : M.overhead ≤ 2413) :
-    Messages M.word Γ F.scalar := by
-  refine ⟨F.distinct, ?_, ?_⟩
-  · intro γ hγ
-    obtain hz | hd := (F.mark γ hγ).scalar_degree
-    · simp [hz]
-    · change ((F.scalar γ).natDegree : ℤ) ≤ (131072 : ℤ) - 1 + M.overhead at hd
-      change (F.scalar γ).natDegree ≤ 133484
-      omega
-  · intro γ hγ
-    let m := F.mark γ hγ
-    exact ⟨m.bad.support, m.bad.agreement, m.scalar_hits⟩
 end
 end Final50Order
 
@@ -1881,10 +1734,6 @@ open scoped BigOperators
 def layerTerm (r y : Shape) (L i : ℕ) : ℕ :=
   remaining ((i+1)*r.b + (i+1-L)*y.b) ((i+1)*r.j + (i+1-L)*y.j)
 
-
-def availableMass (r y : Shape) (L : ℕ) : ℕ :=
-  if r.j = 0 then L * symbolCount + zeroMass y.b y.j
-  else K1_13_8.availableMass r y L
 
 theorem remaining_anti {b j b' j' : ℕ} (hb : b ≤ b') (hj : j ≤ j') :
     remaining b' j' ≤ remaining b j :=

@@ -112,7 +112,6 @@ theorem stratum {F B : Polynomial (Polynomial K)} (divisor : F∣B)
     (fun j=>by rw [coeff_derivative,mul_comm,show ((j:(Polynomial K))+1)=C ((j:K)+1) by simp]
                exact (natDegree_C_mul_le ..).trans (bv _))
   exact total.trans (Nat.mul_le_mul_left 2 (cor.trans fee))
-#print axioms stratum
 omit [DecidableEq K] in
 private theorem nonzero_resultant {F B : Polynomial (Polynomial K)} (dvd : F∣B)
     (sep : (B.map (algebraMap (Polynomial K) (FractionRing (Polynomial K)))).Separable) :
@@ -170,7 +169,6 @@ theorem weighted {ι : Type*} [Fintype ι] (F : ι→Polynomial (Polynomial K)) 
              Nat.add_le_add (Nat.mul_le_mul (Nat.mul_le_mul_left _ (by omega)) zcap)
                (Nat.mul_le_mul (Nat.mul_le_mul_left _ ucap) xcap)
        _ = 16*s*t := by ring
-#print axioms weighted
 omit [DecidableEq K] in
 theorem tame_separable (p : ℕ) [CharP (FractionRing (Polynomial K)) p]
     {B : Polynomial (Polynomial K)} (sf : Squarefree B) (small : B.natDegree<p) :
@@ -185,7 +183,6 @@ theorem tame_separable (p : ℕ) [CharP (FractionRing (Polynomial K)) p]
     (by simpa only [degree] using pos) (by simpa only [degree] using bound)
   intro h
   exact ne (by rw [derivative_map,h,Polynomial.map_zero])
-#print axioms tame_separable
 end Lower6960.BranchCollisions
 
 end
@@ -273,7 +270,6 @@ theorem good_marks (F : Polynomial (Polynomial K)) (p : ℕ) [CharP (FractionRin
     exact ⟨full,sep,sheet (full ▸ large) (word z) (root z hz)
       (eval_derivative_map_ne_zero_of_resultant_derivative_padded_ne_zero (evalRingHom z) F
         le_rfl (by omega) unit (word z) (root z hz))⟩
-#print axioms good_marks
 end Lower6960.MarkedRoot
 
 end

@@ -913,4 +913,3 @@ theorem projected_low_count {A d w s T} (W : Word A d w s T)
     nlinarith only [sc,reg,rem]
 end CurvatureSquares
 end
-#print axioms CurvatureSquares.projected_low_count

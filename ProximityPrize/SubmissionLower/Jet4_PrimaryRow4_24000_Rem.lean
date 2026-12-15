@@ -1,5 +1,4 @@
 import ProximityPrize.SubmissionLower.Jet4_PrimaryRow4_24000_Rank
-import ProximityPrize.SubmissionLower.Jet4_PrimaryRow4_24000_Plateau
 
 set_option autoImplicit false
 set_option Elab.async false
@@ -1229,31 +1228,7 @@ def tailGradeSP (q : ℕ) : SP :=
 
 private def tailRemAll : SP := sumSP_rem tailGradeSP 28800 3361
 
-/-- Split of a `sumSP_rem` range into two consecutive ranges (used to evaluate the tail sum in
-pieces: one kernel `decide` over all 3361 terms peaks near 20 GiB, six pieces stay far below). -/
-private theorem spv_sumSP_rem_split (f : ℕ → SP) (lo a b : ℕ) :
-    spv (sumSP_rem f lo (a + b)) = spv (sumSP_rem f lo a) + spv (sumSP_rem f (lo + a) b) := by
-  have h := Finset.sum_Ico_consecutive (fun q => spv (f q)) (Nat.le_add_right lo a)
-    (show lo + a ≤ lo + (a + b) by omega)
-  simp only [spv_sumSP_rem]
-  rw [← h, show lo + a + b = lo + (a + b) by omega]
-
-private theorem tailRem_c0 : spv (sumSP_rem tailGradeSP 28800 561) = 396053240818429968 := by decide +kernel
-private theorem tailRem_c1 : spv (sumSP_rem tailGradeSP 29361 560) = 279745504600786944 := by decide +kernel
-private theorem tailRem_c2 : spv (sumSP_rem tailGradeSP 29921 560) = 180169388909604504 := by decide +kernel
-private theorem tailRem_c3 : spv (sumSP_rem tailGradeSP 30481 560) = 98893923163854024 := by decide +kernel
-private theorem tailRem_c4 : spv (sumSP_rem tailGradeSP 31041 560) = 39385643054646936 := by decide +kernel
-private theorem tailRem_c5 : spv (sumSP_rem tailGradeSP 31601 560) = 6304981417856424 := by decide +kernel
-
-private theorem tailRemAll_check : spv tailRemAll = 1000552681965178800 := by
-  unfold tailRemAll
-  rw [show (3361 : ℕ) = 561 + (560 + (560 + (560 + (560 + 560)))) by rfl,
-    spv_sumSP_rem_split, spv_sumSP_rem_split, spv_sumSP_rem_split, spv_sumSP_rem_split, spv_sumSP_rem_split,
-    show (28800 + 561 : ℕ) = 29361 by rfl, show (29361 + 560 : ℕ) = 29921 by rfl,
-    show (29921 + 560 : ℕ) = 30481 by rfl, show (30481 + 560 : ℕ) = 31041 by rfl,
-    show (31041 + 560 : ℕ) = 31601 by rfl,
-    tailRem_c0, tailRem_c1, tailRem_c2, tailRem_c3, tailRem_c4, tailRem_c5]
-  norm_num
+private theorem tailRemAll_check : spv tailRemAll = 1000552681965178800 := by decide +kernel
 
 theorem tail_sum_le24000 :
     (∑ i : BlockIndex24000, if 28800 ≤ i.1.val then debit24000 i else 0) ≤ 41689695081882450 := by

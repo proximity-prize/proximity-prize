@@ -83,7 +83,6 @@ theorem normalizationDiscriminant_map (S : Submonoid A) [IsLocalization S R] :
     rw [det] at mem
     exact (Ideal.unit_mul_mem_iff_mem iR ((IsLocalization.map_units R s).pow (2*e))).mp mem
 
-#print axioms normalizationDiscriminant_map
 end
 end Lower6960.CollisionTame
 
@@ -187,7 +186,6 @@ theorem branch_frame_trace_order {n : ℕ}
   let : CharP (ResidueField D) p := charP_of_injective_ringHom charMap.injective p
   have h := trace_order_from_local_matrix P q pir span p small b T localMatrix
   simpa only [Fintype.card_fin] using h
-#print axioms branch_frame_trace_order
 end
 end Lower6960.CollisionTame
 

@@ -14,8 +14,8 @@ set_option maxRecDepth 30000
 /-!
 # Complete Ancillary + Peeling + Ladder Assembly for Operation Mog-6976 (`Jet4_Subcase2bAncillary`)
 
-Closes the full `h ≤ 2370`, `A = 179,662` ancillary descent bound:
-- **`Γ_anc.card ≤ 1,238,000,000,000,000`** (`1,233.695 T` exact sound sum, `+4.305 T` slack!),
+Closes the full `h ≤ 2331`, `A = 179,633` ancillary descent bound:
+- **`Γ_anc.card ≤ 1,224,000,000,000,000`**,
 - Exports `(T1, Γ₁, T2, Γ₂, V)` satisfying ALL preconditions of
   `Jet4_Subcase2bPool24k.subcase2b_global_pool_bound_24k_caseA/B`!
 -/
@@ -45,7 +45,7 @@ open Koala6978.Jet4.Subcase2b (GenJets genToGeo toGen toGen_injective shape4_toG
   clearDenom_irred_genToRow4 isPersPR714Shape2b height_comap_genToGeo_eq)
 open Koala6978.Jet4.Subcase2bRow4 (Bank4Data IsKeptFactor IsKeptSurface GenBankRow77
   generic_basis_layers_77 pr714_basis_layers_77 row4_8000_basis_layers_77
-  trueWeight_of_genBankRow exists_pr43_row genToGeo_toGen)
+  trueWeight_of_genBankRow exists_pr40_row genToGeo_toGen)
 open Koala6978.Jet4.Subcase2bBank230 (primaryBox230 maxOrder230 symCount230
   layerNeed230 sourceRank230 row4_230_primary_rank_77 bank230_77)
 open Koala6978.Jet4.Subcase2bCase2a (orderAt_C_mul_row orderAt_finset_sum_row)
@@ -73,7 +73,7 @@ open Koala6978.Jet4.Case2C (totalPrice78)
 open Koala6978.Jet4.Subcase2bCase2C24B (case2C_tw_totalPrice78)
 open scoped BigOperators Classical
 
-/-! ### Section 1: `24K@28 → Pers24B`, Factor Extraction, Bank Builders, & Simple Sequential Peeler -/
+/-! ### Section 1: `24K@15 → Pers24B`, Factor Extraction, Bank Builders, & Simple Sequential Peeler -/
 
 private theorem sum_toFinset_le_list_map_sum {α : Type*} [DecidableEq α] (l : List α) (f : α → ℕ) :
     ∑ x ∈ l.toFinset, f x ≤ (l.map f).sum := by
@@ -126,6 +126,19 @@ private theorem list_map_b_le_w17 (l : List (Row 4)) :
     have ha : (shape a).b ≤ linWeight 1 7 0 (shape a) := by unfold linWeight; omega
     omega
 
+private theorem list_map_b_le_80_of_w17 (l : List (Row 4)) (hl : ∀ F ∈ l, 1 ≤ (shape F).t)
+    (hw : (l.map fun F => linWeight 1 7 0 (shape F)).sum ≤ 81) : (l.map fun F => (shape F).b).sum ≤ 80 := by
+  cases l with
+  | nil => simp
+  | cons a tl =>
+    have htl := list_map_b_le_w17 tl
+    have ha1 := hl a (by simp)
+    have h3 : 3 * (shape a).t ≤ (shape a).j := by
+      have := shape4_three_t_le_j (toGen a); rwa [shape4_toGen] at this
+    simp only [List.map_cons, List.sum_cons] at hw ⊢
+    have hlw : linWeight 1 7 0 (shape a) = (shape a).b + 7 * (shape a).j := by unfold linWeight; omega
+    omega
+
 private theorem shape_eq_of_associated_toGen_anc {A B : Row 4} (hA0 : A ≠ 0) (_hB0 : B ≠ 0)
     (hass : Associated (toGen A) (toGen B)) : shape A = shape B := by
   obtain ⟨u, hu⟩ := hass
@@ -166,19 +179,19 @@ private theorem pairwise_not_assoc_forall {l : List (Row 4)}
     · exact ih hpw.2 G₁ h1' G₂ h2' hne
 
 private theorem k24_28_j11_kill :
-    checkFactorFailBox4 32160 13920 4320 1 11 1 symCount24000 layerNeed24000_6976 28 = true := by decide +kernel
+    checkFactorFailBox4 32160 13920 4320 4 11 1 symCount24000 layerNeed24000_6976 15 = true := by decide +kernel
 
 private theorem k24_28_maxB_ok :
     (List.range 8).all (fun k =>
       let j := k + 3
       checkFactorFailBox4 32160 13920 4320 (maxPersistentB24B j + 1) j 1 symCount24000
-        layerNeed24000_6976 28) = true := by decide +kernel
+        layerNeed24000_6976 15) = true := by decide +kernel
 
 private theorem isPers24B_of_kept_24K28 {Γ : Finset K} {s : K → Polynomial K}
     (B_24K28 B_24K60 : Bank4Data Γ s)
     (h28_box : B_24K28.box = ⟨32160, 13920, 4320⟩) (h28_sym : B_24K28.symCount = symCount24000)
-    (h28_need : B_24K28.layerNeed = layerNeed24000_6976) (h28_sh : B_24K28.shift = 28)
-    (h60_sh : B_24K60.shift = 60) (h_same_U : ∀ r, B_24K60.U r = B_24K28.U r)
+    (h28_need : B_24K28.layerNeed = layerNeed24000_6976) (h28_sh : B_24K28.shift = 15)
+    (h60_sh : B_24K60.shift = 19) (h_same_U : ∀ r, B_24K60.U r = B_24K28.U r)
     (h_same_max : B_24K60.maxOrder = B_24K28.maxOrder)
     {F : Row 4} (hF : Irreducible (toGen F)) (ht1 : 1 ≤ (shape F).t)
     (hkept28 : IsKeptFactor B_24K28 (toGen F)) :
@@ -190,8 +203,8 @@ private theorem isPers24B_of_kept_24K28 {Γ : Finset K} {s : K → Polynomial K}
   have hb1 : 1 ≤ (shape F).b := by omega
   have hj10 : (shape F).j ≤ 10 := by
     by_contra hgt; push Not at hgt
-    exact not_isKeptFactor_of_box4Ub_lt B_24K28 (toGen F) hF.ne_zero (b := 1) (j := 11) (t := 1)
-      (by rw [hsh]; exact hb1) (by rw [hsh]; omega) (by rw [hsh]; exact ht1)
+    exact not_isKeptFactor_of_box4Ub_lt B_24K28 (toGen F) hF.ne_zero (b := 4) (j := 11) (t := 1)
+      (by rw [hsh]; omega) (by rw [hsh]; omega) (by rw [hsh]; exact ht1)
       (by simp only [h28_box, h28_sym, h28_need, h28_sh]; exact k24_28_j11_kill) hkept28
   have hb_le : (shape F).b ≤ maxPersistentB24B (shape F).j := by
     by_contra hgt; push Not at hgt
@@ -581,8 +594,8 @@ private theorem build_BadPairs_24 {w : I → K} {Γ : Finset K} {s : K → Polyn
     (Q_230 : Row 4) (hQ0 : Q_230 ≠ 0) (hQbox : InBox (shape Q_230) ⟨308, 129, 43⟩)
     (hQxdeg : ∀ m ∈ Q_230.support, (Q_230.coeff m).natDegree ≤ 41393099)
     (B_8K60 B_8K30 B_PR0 B_24K22_76 B_24K28 B_24K60 : Bank4Data Γ s)
-    (h8K60_b : B_8K60.box.b = 10667) (h8K60_sh : B_8K60.shift = 60)
-    (h8K30_b : B_8K30.box.b = 10667) (h8K30_sh : B_8K30.shift = 30)
+    (h8K60_b : B_8K60.box.b = 10667) (h8K60_sh : B_8K60.shift = 55)
+    (h8K30_b : B_8K30.box.b = 10667) (h8K30_sh : B_8K30.shift = 25)
     (h8K_same_U : ∀ r, B_8K30.U r = B_8K60.U r) (h8K_same_max : B_8K30.maxOrder = B_8K60.maxOrder)
     (h8K_same_box : B_8K30.box = B_8K60.box) (h8K_same_d : ∀ r, B_8K30.d r = B_8K60.d r)
     (rg8 : ∀ r ∈ Finset.Icc 1 B_8K60.maxOrder, Fin (B_8K60.d r) → Row 4)
@@ -598,10 +611,10 @@ private theorem build_BadPairs_24 {w : I → K} {Γ : Finset K} {s : K → Polyn
     (hrgPR_props : ∀ r (hr : r ∈ Finset.Icc 1 B_PR0.maxOrder) (i : Fin (B_PR0.d r)),
       rgPR r hr i ≠ 0 ∧ InBox (shape (rgPR r hr i)) B_PR0.box ∧ K1_13.TrueWeightLE (rgPR r hr i) 2000000000 ∧
       ∀ γ ∈ Γ, OrderAt (rgPR r hr i) (extend (s γ)) r)
-    (h22_sh : B_24K22_76.shift = 22)
+    (h22_sh : B_24K22_76.shift = 7)
     (h28_box : B_24K28.box = ⟨32160, 13920, 4320⟩) (h28_sym : B_24K28.symCount = symCount24000)
-    (h28_need : B_24K28.layerNeed = layerNeed24000_6976) (h28_sh : B_24K28.shift = 28)
-    (h60_sh : B_24K60.shift = 60)
+    (h28_need : B_24K28.layerNeed = layerNeed24000_6976) (h28_sh : B_24K28.shift = 15)
+    (h60_sh : B_24K60.shift = 19)
     (h22_same_U : ∀ r, B_24K22_76.U r = B_24K28.U r) (h22_same_max : B_24K22_76.maxOrder = B_24K28.maxOrder)
     (h60_same_U : ∀ r, B_24K60.U r = B_24K28.U r) (h60_same_max : B_24K60.maxOrder = B_24K28.maxOrder)
     (rg24 : ∀ r ∈ Finset.Icc 1 B_24K28.maxOrder, Fin (B_24K28.d r) → Row 4)
@@ -612,8 +625,8 @@ private theorem build_BadPairs_24 {w : I → K} {Γ : Finset K} {s : K → Polyn
       ∀ γ ∈ Γ, OrderAt (rg24 r hr i) (extend (s γ)) r)
     (PR0_rem : List (Row 4))
     (hPR_spec : ∀ F ∈ PR0_rem, Irreducible F ∧ Irreducible (toGen F) ∧ 1 ≤ (shape F).t ∧
-      (shape F).b ≤ 75 ∧ (shape F).j ≤ 10 ∧ K1_13.TrueWeightLE F 2000000000)
-    (hPR_sum_b : (PR0_rem.map fun F => (shape F).b).sum ≤ 75) :
+      (shape F).b ≤ 80 ∧ (shape F).j ≤ 10 ∧ K1_13.TrueWeightLE F 2000000000)
+    (hPR_sum_b : (PR0_rem.map fun F => (shape F).b).sum ≤ 80) :
     ∃ (BadPairs BadPairs_24 : Finset (Row 4 × Row 4)) (facs : Finset (Row 4)),
       BadPairs ⊆ BadPairs_24 ∧
       (∀ F ∈ facs, Irreducible F ∧ 1 ≤ (shape F).b ∧ F ∣ Q_230) ∧
@@ -809,12 +822,12 @@ private theorem build_BadPairs_24 {w : I → K} {Γ : Finset K} {s : K → Polyn
   have hBP_PR0_card : (GlobalDim2Cont Γ s BP_PR0_sep).card ≤ 2000000000 := by
     have hg := globalDim2Cont_card_le hm BP_PR0_sep fun pq hpq => by
       obtain ⟨_, _, _, h1, _, h2, _, _, _, h3, _, _⟩ := hBP_PR0_ok pq hpq; exact ⟨h1, by omega, h3⟩
-    have hsum : ∑ pq ∈ BP_PR0_sep, (shape pq.1).b * (shape pq.2).b ≤ 75 * 75 := by
+    have hsum : ∑ pq ∈ BP_PR0_sep, (shape pq.1).b * (shape pq.2).b ≤ 80 * 80 := by
       have h1 : ∑ pq ∈ BP_PR0_sep, (shape pq.1).b * (shape pq.2).b ≤
           ∑ F ∈ PR0_rem.toFinset, (shape F).b * (shape (separant F)).b :=
         sum_image_le_nat PR0_rem.toFinset (fun F => (F, separant F)) (fun pq => (shape pq.1).b * (shape pq.2).b)
       have h2 : ∑ F ∈ PR0_rem.toFinset, (shape F).b * (shape (separant F)).b ≤
-          (∑ F ∈ PR0_rem.toFinset, (shape F).b) * 75 := by
+          (∑ F ∈ PR0_rem.toFinset, (shape F).b) * 80 := by
         rw [Finset.sum_mul]; refine Finset.sum_le_sum fun F hF => Nat.mul_le_mul_left _ <|
           (hsep_b_le F).trans (hPR_spec F (List.mem_toFinset.mp hF)).2.2.2.1
       have h3 : ∑ F ∈ PR0_rem.toFinset, (shape F).b ≤ (PR0_rem.map fun F => (shape F).b).sum :=
@@ -1187,12 +1200,12 @@ theorem ancillary_bound_76 {w : I → K} {Γ : Finset K} {s : K → Polynomial K
     (hm : Messages6977 w Γ s)
     (hhits : ∀ γ ∈ Γ, ∃ H : Finset I, agreement6976 ≤ H.card ∧ ∀ j ∈ H, (s γ).eval (node j) = w j)
     (hdeg : ∀ γ ∈ Γ, (s γ).natDegree ≤ bankDegree6976_2350)
-    (E : Low6969Fat.FatEquations)
-    (hE : ∀ γ ∈ Γ, atJet E.common (extend (s γ)) = 0 ∨ OrderAt E.residual (extend (s γ)) 18873) :
+    (E : Narrow6980.FatEquations)
+    (hE : ∀ γ ∈ Γ, atJet E.common (extend (s γ)) = 0 ∨ OrderAt E.residual (extend (s γ)) 13063) :
     ∃ (Γ_anc : Finset K) (T1 : List GenJets) (Γ₁ : GenJets → Finset K)
       (T2 : Finset (Ideal GeoJets)) (Γ₂ : Ideal GeoJets → Finset K)
       (V : ℕ → Submodule GenericField GenJets),
-      Γ_anc.card ≤ 1238000000000000 ∧
+      Γ_anc.card ≤ 3024000000000000 ∧
       Γ ⊆ Γ_anc ∪ T1.toFinset.biUnion Γ₁ ∪ T2.biUnion Γ₂ ∧
       (∀ F ∈ T1, Irreducible F) ∧
       T1.Pairwise (fun F₁ F₂ => ¬ Associated F₁ F₂) ∧
@@ -1200,7 +1213,7 @@ theorem ancillary_bound_76 {w : I → K} {Γ : Finset K} {s : K → Polynomial K
         1 ≤ sh.t ∧ sh.t ≤ 3 ∧ 3 * sh.t ≤ sh.j ∧ sh.j ≤ 10 ∧ 1 ≤ sh.b ∧ sh.b ≤ maxPersistentB24B sh.j) ∧
       (∀ F ∈ T1,
         (Γ₁ F).card ≤ capW8000 (linWeight 1 5 9 (shape4 F)) * CAP_UNIT ∨
-          ∃ kf : Fin 4, (Γ₁ F).card ≤ totalPrice78 kf (shape4 F).b (shape4 F).j (shape4 F).t) ∧
+          ∃ kf : Fin 9, (Γ₁ F).card ≤ totalPrice78 kf (shape4 F).b (shape4 F).j (shape4 F).t) ∧
       ∃ (hgood : ∀ ZP ∈ T2, GoodSurface2b hm ZP (Γ₂ ZP)),
         (∀ ZP ∈ T2, 2 ≤ (Γ₂ ZP).card) ∧
         (∀ F ∈ T1, ∀ ZP ∈ T2, F ∉ ZP.comap genToGeo) ∧
@@ -1213,7 +1226,7 @@ theorem ancillary_bound_76 {w : I → K} {Γ : Finset K} {s : K → Polynomial K
             ∀ ZP ∈ T2, toGen R_row ∈ ZP.comap genToGeo →
               ∀ γ ∈ Γ₂ ZP, K1_13.OnFactor R_row (extend (s γ))) ∧
         (∀ r ∈ Finset.Icc 1 (maxOrder24000 - 1), V r ≤ jetSubmodule24000 GenericField) ∧
-        (∀ r ∈ Finset.Icc 1 (maxOrder24000 - 1), ∀ F ∈ T1, ∀ f ∈ V r, F ^ (r - 59) ∣ f) ∧
+        (∀ r ∈ Finset.Icc 1 (maxOrder24000 - 1), ∀ F ∈ T1, ∀ f ∈ V r, F ^ (r - 18) ∣ f) ∧
         (∀ r ∈ Finset.Icc 1 (maxOrder24000 - 1), V r ≤ symPowSubmodule T2 (fun ZP => ZP.comap genToGeo)
           (fun ZP hZP => by have := (hgood ZP hZP).hZ_prime; exact Ideal.comap_isPrime genToGeo ZP) r) ∧
         (NEED_SHIFT1_6976 ≤ ∑ r ∈ Finset.Icc 1 (maxOrder24000 - 1),
@@ -1276,21 +1289,21 @@ theorem ancillary_bound_76 {w : I → K} {Γ : Finset K} {s : K → Polynomial K
     exact h1.trans ((Nat.sub_le _ _).trans (by decide))
   have hQ230_on : ∀ γ ∈ Γ, atJet Q_230 (extend (s γ)) = 0 := fun γ hγ =>
     atJet_eq_zero_of_orderAt_5d ((hspec230.2.2 r230 hr230).2.2 ⟨0, hdr230⟩ γ hγ) (Finset.mem_Icc.mp hr230).1
-  -- PR bank + `Q_PR43`
+  -- PR bank + `Q_PR41`
   obtain ⟨dPR, rgPR_raw, hsumPR, hdPR_le, hrestPR⟩ := pr714_basis_layers_77 hm
   let B_PR0 : Bank4Data Γ s := bankOfGenBasis 3000 ExpandedPrimary6970.primaryBox (by decide)
-    ExpandedColumns6970.jetColumns hcolsPR 11662 427286700047 pr714LayerNeed77 0 (by decide)
+    ExpandedColumns6970.jetColumns hcolsPR 11670 427286700047 pr714LayerNeed77 0 (by decide)
     dPR rgPR_raw hsumPR hdPR_le hrestPR
-  obtain ⟨Q_PR43, hQPR0, hQPRbox, _, hQPR_tw, hQPRord⟩ := exists_pr43_row hm
-  -- `8K` banks (`sh = 0, 30, 60`)
+  obtain ⟨Q_PR41, hQPR0, hQPRbox, _, hQPR_tw, hQPRord⟩ := exists_pr40_row hm
+  -- `8K` banks (`sh = 0, 25, 55`)
   obtain ⟨d8, rg8_raw, hsum8, hd8_le, hrest8⟩ := row4_8000_basis_layers_77 hm
   let mkB8 (sh : ℕ) (hsh : sh < maxOrder8000) : Bank4Data Γ s :=
     bankOfGenBasis 8000 primaryBox8000 (by decide) jetColumns8000 hcols8K maxOrder8000 symCount8000
       layerNeed8000 sh hsh d8 rg8_raw hsum8 hd8_le hrest8
   let B_8K0 := mkB8 0 (by decide)
-  let B_8K30 := mkB8 30 (by decide)
-  let B_8K60 := mkB8 60 (by decide)
-  -- `24K@6976` banks (`sh = 0, 1, 22, 28, 60, 200`), extended cleanly to `maxOrder24000 = 93283`!
+  let B_8K30 := mkB8 25 (by decide)
+  let B_8K60 := mkB8 55 (by decide)
+  -- `24K@6976` banks (`sh = 0, 1, 7, 15, 55, 200`), extended cleanly to `maxOrder24000 = 93354`!
   obtain ⟨d24_0, U24_0, r₀, Q_24K, rg24_0, hsum24_0, hd24_0, ⟨hr₀_366, hr₀_le, hQ24K_ne, hQ24K_bank, hQ24K_mem⟩,
     hspan24_0, hrg24_0, hU24_0⟩ := row4_24000_generic_layers_76_2350_tw hhits hdeg
   let d24 (r : ℕ) : ℕ := if r ≤ maxOrder24000_6976 then d24_0 r else 0
@@ -1334,9 +1347,9 @@ theorem ancillary_bound_76 {w : I → K} {Γ : Finset K} {s : K → Polynomial K
           exact absurd (by simpa using hP : P = 0) hP0 }
   let B_24K0 := mkB24 0 (by decide)
   let B_24K1 := mkB24 1 (by decide)
-  let B_24K22_76 := mkB24 22 (by decide)
-  let B_24K28 := mkB24 28 (by decide)
-  let B_24K60 := mkB24 60 (by decide)
+  let B_24K22_76 := mkB24 7 (by decide)
+  let B_24K28 := mkB24 15 (by decide)
+  let B_24K60 := mkB24 19 (by decide)
   let B_24K200 := mkB24 200 (by decide)
   let rg24 : ∀ r ∈ Finset.Icc 1 maxOrder24000, Fin (d24 r) → Row 4 := fun r hr i =>
     if h : r ≤ maxOrder24000_6976 then
@@ -1373,7 +1386,7 @@ theorem ancillary_bound_76 {w : I → K} {Γ : Finset K} {s : K → Polynomial K
   have hsum_V : NEED_SHIFT1_6976 ≤ ∑ r ∈ Finset.Icc 1 (maxOrder24000 - 1), d_sh r := by
     have hshift_eq : ∑ r ∈ Finset.Icc 1 (maxOrder24000 - 1), d24 (r + 1) =
         ∑ k ∈ Finset.Icc 2 maxOrder24000, d24 k := by
-      have hmax : maxOrder24000 = 93283 := rfl
+      have hmax : maxOrder24000 = 93354 := rfl
       refine Finset.sum_nbij (· + 1) (fun r hr => by simp only [Finset.mem_Icc] at hr ⊢; omega)
         (fun _ _ _ _ h => Nat.succ.inj h) (fun k hk => ⟨k - 1, by simp only [Finset.mem_coe, Finset.mem_Icc] at hk ⊢; omega, by
           simp only [Finset.mem_coe, Finset.mem_Icc] at hk; exact Nat.sub_add_cancel (by omega)⟩) (fun _ _ => rfl)
@@ -1422,9 +1435,9 @@ theorem ancillary_bound_76 {w : I → K} {Γ : Finset K} {s : K → Polynomial K
   -- Step 3: Extract complete kept factor lists for `B_230`, `B_PR0`, `B_8K60`, `B_8K30`, `B_24K60`!
   obtain ⟨All_230, h230_sp, h230_pw, h230_cov⟩ := extract_kept_factors B_230 (by change 0 * symCount230 < layerNeed230; norm_num)
   obtain ⟨All_PR0, hPR0_sp, hPR0_pw, hPR0_cov⟩ := extract_kept_factors B_PR0 (by change 0 * 427286700047 < pr714LayerNeed77; norm_num [pr714LayerNeed77])
-  obtain ⟨All_8K60, h8K60_sp, h8K60_pw, h8K60_cov⟩ := extract_kept_factors B_8K60 (by change 60 * symCount8000 < layerNeed8000; norm_num)
-  obtain ⟨All_8K30, h8K30_sp, h8K30_pw, h8K30_cov⟩ := extract_kept_factors B_8K30 (by change 30 * symCount8000 < layerNeed8000; norm_num)
-  obtain ⟨All_24K60, h24K60_sp, h24K60_pw, h24K60_cov⟩ := extract_kept_factors B_24K60 (by change 60 * symCount24000 < layerNeed24000_6976; norm_num)
+  obtain ⟨All_8K60, h8K60_sp, h8K60_pw, h8K60_cov⟩ := extract_kept_factors B_8K60 (by change 55 * symCount8000 < layerNeed8000; norm_num)
+  obtain ⟨All_8K30, h8K30_sp, h8K30_pw, h8K30_cov⟩ := extract_kept_factors B_8K30 (by change 25 * symCount8000 < layerNeed8000; norm_num)
+  obtain ⟨All_24K60, h24K60_sp, h24K60_pw, h24K60_cov⟩ := extract_kept_factors B_24K60 (by change 19 * symCount24000 < layerNeed24000_6976; norm_num)
   -- Partition lists:
   let T1_row : List (Row 4) := All_24K60.filter fun F =>
     decide (isPers24BShape2b (shape F).b (shape F).j (shape F).t = true)
@@ -1438,7 +1451,7 @@ theorem ancillary_bound_76 {w : I → K} {Γ : Finset K} {s : K → Polynomial K
     decide (1 ≤ (shape F).t ∧ ¬ IsKeptFactor B_8K30 (toGen F))
   let P8k60_t0 : List (Row 4) := All_8K60.filter fun F => decide ((shape F).t = 0)
   -- Check `W17` totals on `PR0_t1_rem`, `P8k30_t1_rem`, `All_230`, `All_8K30`:
-  have hPR0_rem_w17 : (PR0_t1_rem.map fun F => linWeight 1 7 0 (shape F)).sum ≤ 75 :=
+  have hPR0_rem_w17 : (PR0_t1_rem.map fun F => linWeight 1 7 0 (shape F)).sum ≤ 81 :=
     kept_pr0_prod_w17_le B_PR0 rfl rfl rfl rfl PR0_t1_rem
       (fun F hF => (hPR0_sp F (List.mem_of_mem_filter hF)).2.1)
       (hPR0_pw.filter _)
@@ -1458,20 +1471,20 @@ theorem ancillary_bound_76 {w : I → K} {Γ : Finset K} {s : K → Polynomial K
         · simp [h, ← ih]; omega
         · simp [h, ← ih]; omega
     exact haux PR0_t1_rem
-  have hP30_rem_w17 : (P8k30_t1_rem.map fun F => linWeight 1 7 0 (shape F)).sum ≤ 97 :=
+  have hP30_rem_w17 : (P8k30_t1_rem.map fun F => linWeight 1 7 0 (shape F)).sum ≤ 102 :=
     kept_p8k30_prod_w17_le B_8K30 rfl rfl rfl rfl P8k30_t1_rem
       (fun F hF => (h8K30_sp F (List.mem_of_mem_filter hF)).2.1)
       (h8K30_pw.filter _)
       (fun F hF => (h8K30_sp F (List.mem_of_mem_filter hF)).2.2.2)
-  -- `TrueWeightLE ≤ 2B` for every `F ∈ PR0_t1_rem` (since `F ∣ Q_PR43`!)
+  -- `TrueWeightLE ≤ 2B` for every `F ∈ PR0_t1_rem` (since `F ∣ Q_PR41`!)
   have hPR0_tw : ∀ F ∈ PR0_t1_rem, K1_13.TrueWeightLE F 2000000000 := fun F hF => by
     have hFm := List.mem_of_mem_filter hF
     have hsp := hPR0_sp F hFm
     have ht1 : 1 ≤ (shape F).t := (of_decide_eq_true (List.mem_filter.mp hF).2).1
     -- Pick a layer `r ≥ 1` where `Q_PR_r` exists in `B_PR0.U r` (`rgPR_raw` has `TrueWeightLE ≤ 540M`)!
-    have hex_rPR : ∃ r ∈ Finset.Icc 1 11662, 0 < dPR r := by
+    have hex_rPR : ∃ r ∈ Finset.Icc 1 11670, 0 < dPR r := by
       by_contra hno; push Not at hno
-      have h0 : ∑ r ∈ Finset.Icc 1 11662, dPR r = 0 :=
+      have h0 : ∑ r ∈ Finset.Icc 1 11670, dPR r = 0 :=
         Finset.sum_eq_zero fun r hr => Nat.eq_zero_of_le_zero (hno r hr)
       have : 0 < pr714LayerNeed77 := by norm_num [pr714LayerNeed77]
       omega
@@ -1485,19 +1498,19 @@ theorem ancillary_bound_76 {w : I → K} {Γ : Finset K} {s : K → Polynomial K
       (hsp.2.2.2 rPR hrPR (toGen Qp) (Submodule.subset_span ⟨⟨0, hdPR⟩, rfl⟩))
     exact trueWeight_of_dvd_row4 hQp0 (dvd_row4_of_toGen_dvd hsp.1 ht1 hdvd_gen) hQp_tw
   have hPR0_rem_spec : ∀ F ∈ PR0_t1_rem, Irreducible F ∧ Irreducible (toGen F) ∧ 1 ≤ (shape F).t ∧
-      (shape F).b ≤ 75 ∧ (shape F).j ≤ 10 ∧ K1_13.TrueWeightLE F 2000000000 := fun F hF => by
+      (shape F).b ≤ 80 ∧ (shape F).j ≤ 10 ∧ K1_13.TrueWeightLE F 2000000000 := fun F hF => by
     have hFm := List.mem_of_mem_filter hF
     have hsp := hPR0_sp F hFm
     have ht1 : 1 ≤ (shape F).t := (of_decide_eq_true (List.mem_filter.mp hF).2).1
     have hp := isPers24B_of_kept_PR0 B_PR0 rfl rfl rfl rfl hsp.2.1 ht1 hsp.2.2.2
     unfold isPers24BShape2b at hp; simp only [Bool.and_eq_true, decide_eq_true_eq] at hp
-    have hb_le : (shape F).b ≤ 75 := by
-      have hw : linWeight 1 7 0 (shape F) ≤ 75 :=
+    have hb_le : (shape F).b ≤ 80 := by
+      have hw : linWeight 1 7 0 (shape F) ≤ 81 :=
         (List.le_sum_of_mem (List.mem_map_of_mem hF)).trans hPR0_rem_w17
       unfold linWeight at hw; omega
     exact ⟨hsp.1, hsp.2.1, ht1, hb_le, hp.1.2, hPR0_tw F hF⟩
-  have hPR0_rem_sum_b : (PR0_t1_rem.map fun F => (shape F).b).sum ≤ 75 :=
-    (list_map_b_le_w17 PR0_t1_rem).trans hPR0_rem_w17
+  have hPR0_rem_sum_b : (PR0_t1_rem.map fun F => (shape F).b).sum ≤ 80 := by
+    exact list_map_b_le_80_of_w17 PR0_t1_rem (fun F hF => (of_decide_eq_true (List.mem_filter.mp hF).2).1) hPR0_rem_w17
   -- Step 4: Build `BadPairs` & `BadPairs_24` (`GlobalDim2Cont Γ s BadPairs_24 ≤ 4.000 T`)!
   obtain ⟨BadPairs, BadPairs_24, facs, hBP_sub, hfacs_sp, hPR_sep_bp, hBad_ok, hBad24_ok,
     hBP24_card, hfacs_dvd_cov, hfacs_sep, hBP_PR, hBP_univ⟩ :=
@@ -1541,7 +1554,7 @@ theorem ancillary_bound_76 {w : I → K} {Γ : Finset K} {s : K → Polynomial K
   have hT1_pw : T1.Pairwise (fun F₁ F₂ => ¬ Associated F₁ F₂) := List.pairwise_map.mpr (h24K60_pw.filter _)
   have hT1_ub : ∀ F ∈ T1,
       (Γ₁ F).card ≤ capW8000 (linWeight 1 5 9 (shape4 F)) * CAP_UNIT ∨
-        ∃ kf : Fin 4, (Γ₁ F).card ≤ totalPrice78 kf (shape4 F).b (shape4 F).j (shape4 F).t := by
+        ∃ kf : Fin 9, (Γ₁ F).card ≤ totalPrice78 kf (shape4 F).b (shape4 F).j (shape4 F).t := by
     intro F hF
     have hex : ∃ R ∈ T1_row, toGen R = F := List.mem_map.mp hF
     let R := Classical.choose hex
@@ -1553,16 +1566,16 @@ theorem ancillary_bound_76 {w : I → K} {Γ : Finset K} {s : K → Polynomial K
     unfold isPers24BShape2b at hp; simp only [Bool.and_eq_true, decide_eq_true_eq] at hp
     have hdvdV : ∀ r ∈ Finset.Icc 1 maxOrder24000, ∀ P ∈ V r,
         (toGen R) ^ (r - needL24K (shape R).b (shape R).j (shape R).t) ∣ P := fun r hr P hP => by
-      by_cases hr60 : r + 1 ≤ 60
+      by_cases hr60 : r + 1 ≤ 19
       · have h67 : 67 ≤ needL24K (shape R).b (shape R).j (shape R).t := by unfold needL24K; split_ifs <;> omega
         have h0 : r - needL24K (shape R).b (shape R).j (shape R).t = 0 := by omega
         rw [h0, pow_zero]; exact one_dvd P
       · by_cases hrmax : r + 1 ≤ maxOrder24000
         · have hr' : r + 1 ∈ Finset.Icc (B_24K60.shift + 1) B_24K60.maxOrder :=
-            Finset.mem_Icc.mpr ⟨by change 60 + 1 ≤ r + 1; omega, hrmax⟩
+            Finset.mem_Icc.mpr ⟨by change 19 + 1 ≤ r + 1; omega, hrmax⟩
           have hd := hsp.2.2.2 (r + 1) hr' P hP
           have h67 : 67 ≤ needL24K (shape R).b (shape R).j (shape R).t := by unfold needL24K; split_ifs <;> omega
-          exact (pow_dvd_pow _ (by change r - needL24K _ _ _ ≤ r + 1 - 60; omega)).trans hd
+          exact (pow_dvd_pow _ (by change r - needL24K _ _ _ ≤ r + 1 - 19; omega)).trans hd
         · have hbot : V r = ⊥ := by
             dsimp only [V, U24]; rw [ite_eq_right (by omega)]
           have hP0 : P = 0 := by simpa using (hbot ▸ hP : P ∈ (⊥ : Submodule GenericField GenJets))
@@ -1599,7 +1612,7 @@ theorem ancillary_bound_76 {w : I → K} {Γ : Finset K} {s : K → Polynomial K
   obtain ⟨Γ_after_pr0, Γ_bad_pr0, S_pr0, Γ₂_pr0, h_apr0_sub, h_bpr0_sub, _, h_apr0_ne,
       hSpr0_card, hbpr0_card, hdisj_pr0, hcov_pr0, hSpr0_sp⟩ :=
     seq_peel_good2b hm B_24K1 PR0_fast Γ_after_T1 (haT1_sub.trans hclean_sub)
-      (fun F => 560000000000 * linWeight 1 7 0 (shape F)) scard24
+      (fun F => 675000000000 * linWeight 1 7 0 (shape F)) scard24
       (fun F hF Γ_cur hcur hon => by
         have hFm := List.mem_of_mem_filter hF
         have hsp := hPR0_rem_spec F hFm
@@ -1619,7 +1632,7 @@ theorem ancillary_bound_76 {w : I → K} {Γ : Finset K} {s : K → Polynomial K
   obtain ⟨Γ_after_PR, Γ_bad_k200, S_k200, Γ₂_k200, h_aPR_sub, h_bk200_sub, _, h_aPR_ne,
       hSk200_card, hbk200_card, hdisj_k200, hcov_k200, hSk200_sp⟩ :=
     seq_peel_good2b hm B_24K1 K_200 Γ_after_pr0 (h_apr0_sub.trans (haT1_sub.trans hclean_sub))
-      (fun F => 1430000000000 * linWeight 1 7 0 (shape F)) scard24
+      (fun F => 4600000000000 * linWeight 1 7 0 (shape F)) scard24
       (fun F hF Γ_cur hcur hon => by
         have hFm := List.mem_of_mem_filter hF
         have hsp := hPR0_rem_spec F hFm
@@ -1666,7 +1679,7 @@ theorem ancillary_bound_76 {w : I → K} {Γ : Finset K} {s : K → Polynomial K
   obtain ⟨Γ_after_30, Γ_bad_p30, Γ_keep_p30, h_a30_sub, h_bp30_sub, h_kp30_sub, hcov_p30, h_a30_ne, hbp30_card, hkp30_spec⟩ :=
     seq_peel_simple (Γ_in := Γ_after_PR) (s := s) P8k30_t1_rem
       (fun γ => ∃ W : Ideal GeoJets, W.IsPrime ∧ W.height = 2 ∧ IsKeptSurface B_24K22_76 W ∧ W ≤ markIdeal (extend (s γ)))
-      (fun F => 459000000000 * linWeight 1 7 0 (shape F))
+      (fun F => 1700000000000 * linWeight 1 7 0 (shape F))
       (fun F hF Γ_cur hcur hon => by
         have hFm := List.mem_of_mem_filter hF
         have hsp := h8K30_sp F hFm
@@ -1680,7 +1693,7 @@ theorem ancillary_bound_76 {w : I → K} {Γ : Finset K} {s : K → Polynomial K
         obtain ⟨W, hW, hWle⟩ := hcovk γ hγ
         have hWs := hSsp W hW
         exact ⟨W, hWs.1, hWs.2.1, isKeptSurface_of_geoKept_univ B_24K22_76 (by change 32160 ^ 2 < K1.p; decide)
-          (by change 22 * symCount24000 < layerNeed24000_6976; norm_num) hWs.1 hWs.2.1 hWs.2.2, hWle⟩)
+          (by change 7 * symCount24000 < layerNeed24000_6976; norm_num) hWs.1 hWs.2.1 hWs.2.2, hWle⟩)
   obtain ⟨Γ_after_60t1, Γ_bad_p60t1, Γ_keep_p60t1, h_a60t1_sub, h_bp60t1_sub, h_kp60t1_sub, hcov_p60t1,
       h_a60t1_ne, hbp60t1_card, hkp60t1_spec⟩ :=
     seq_peel_simple (Γ_in := Γ_after_30) (s := s) P8k60_t1_only
@@ -1703,7 +1716,7 @@ theorem ancillary_bound_76 {w : I → K} {Γ : Finset K} {s : K → Polynomial K
           obtain ⟨W, hW, hWle⟩ := hcovk γ hγ
           have hWs := hSsp W hW
           exact ⟨W, hWs.1, hWs.2.1, isKeptSurface_of_geoKept_univ B_8K30 (by change 10667 ^ 2 < K1.p; decide)
-            (by change 30 * symCount8000 < layerNeed8000; norm_num) hWs.1 hWs.2.1 hWs.2.2, hWle⟩)
+            (by change 25 * symCount8000 < layerNeed8000; norm_num) hWs.1 hWs.2.1 hWs.2.2, hWle⟩)
   obtain ⟨Γ_after_peel, Γ_bad_p60t0, Γ_keep_p60t0, h_apeel_sub, h_bp60t0_sub, h_kp60t0_sub, hcov_p60t0,
       h_apeel_ne, hbp60t0_card, hkp60t0_spec⟩ :=
     seq_peel_simple (Γ_in := Γ_after_60t1) (s := s) P8k60_t0
@@ -1715,13 +1728,13 @@ theorem ancillary_bound_76 {w : I → K} {Γ : Finset K} {s : K → Polynomial K
         have ht0 : (shape F).t = 0 := of_decide_eq_true (List.mem_filter.mp hF).2
         have hcur_Γ : Γ_cur ⊆ Γ := hcur.trans (h_a60t1_sub.trans (h_a30_sub.trans
           (h_aPR_sub.trans (h_apr0_sub.trans (haT1_sub.trans hclean_sub)))))
-        have hw146 : linWeight 1 7 0 (shape F) ≤ 146 := by
+        have hw146 : linWeight 1 7 0 (shape F) ≤ 156 := by
           have h1 := (kept_p8k60_factor_shape B_8K60 rfl rfl rfl rfl hsp.2.1.ne_zero
             (by rw [shape4_toGen]; exact hsp.2.2.1) hsp.2.2.2).1
           rwa [shape4_toGen] at h1
         have hwl : linWeight 1 7 0 (shape F) = (shape F).b + 7 * (shape F).j := by unfold linWeight; simp
-        have hFb_le : (shape F).b ≤ 146 := by rw [hwl] at hw146; omega
-        have hFj_le : (shape F).j ≤ 20 := by rw [hwl] at hw146; omega
+        have hFb_le : (shape F).b ≤ 156 := by rw [hwl] at hw146; omega
+        have hFj_le : (shape F).j ≤ 22 := by rw [hwl] at hw146; omega
         by_cases hd2 : F.degreeOf 2 = 0
         · have h30 := row2_factor_bound_77 hm hcur_Γ hsp.1 hsp.2.1 ht0 hd2 (by rw [hwl] at hw146; omega) hon
           refine ⟨∅, Finset.empty_subset _, ?_, fun _ h => absurd h (Finset.notMem_empty _)⟩
@@ -1732,7 +1745,7 @@ theorem ancillary_bound_76 {w : I → K} {Γ : Finset K} {s : K → Polynomial K
           refine ⟨Γ_k, hksub, hcard.trans (by rw [hwl]; exact Nat.mul_le_mul_right _ (by decide)), fun γ hγ => ?_⟩
           obtain ⟨W, hW1, hW2, hW3, hWle⟩ := hcovk γ hγ
           exact ⟨W, hW1, hW2, isKeptSurface_of_geoKept_univ B_8K30 (by change 10667 ^ 2 < K1.p; decide)
-            (by change 30 * symCount8000 < layerNeed8000; norm_num) hW1 hW2 hW3, hWle⟩)
+            (by change 25 * symCount8000 < layerNeed8000; norm_num) hW1 hW2 hW3, hWle⟩)
   -- Helper: `Γ_after_30` avoids ALL `t ≥ 1` `IsKeptFactor B_8K30` factors; `Γ_after_peel` avoids ALL `IsKeptFactor B_8K60` factors!
   have hnot_30_a30 : ∀ γ ∈ Γ_after_30, ∀ F : Row 4, Irreducible F → Irreducible (toGen F) →
       1 ≤ (shape F).t → IsKeptFactor B_8K30 (toGen F) → atJet F (extend (s γ)) ≠ 0 := by
@@ -1795,11 +1808,11 @@ theorem ancillary_bound_76 {w : I → K} {Γ : Finset K} {s : K → Polynomial K
   let Γ_60 := Γ_after_peel \ Γ_anc66
   have hanc66_sub_Γ : Γ_anc66 ⊆ Γ := (Finset.filter_subset _ _).trans (h_apeel_sub.trans
     (h_a60t1_sub.trans (h_a30_sub.trans (h_aPR_sub.trans (h_apr0_sub.trans (haT1_sub.trans hclean_sub))))))
-  have hanc66_card : Γ_anc66.card ≤ 79750000000000 +
-      26000000000 * (∑ G ∈ G230_p, linWeight 1 7 0 (shape G)) +
-      125000000000 * (∑ G ∈ G230_np, linWeight 1 7 0 (shape G)) := by
+  have hanc66_card : Γ_anc66.card ≤ 110000000000000 +
+      45000000000 * (∑ G ∈ G230_p, linWeight 1 7 0 (shape G)) +
+      180000000000 * (∑ G ∈ G230_np, linWeight 1 7 0 (shape G)) := by
     have h := anchor66_bound_76 hm hanc66_sub_Γ B_230 B_PR0 B_8K60 rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl
-      Q_PR43 hQPR0 hQPRbox hQPRord G230_p G230_np
+      Q_PR41 hQPR0 hQPRbox hQPRord G230_p G230_np
       (pairwise_not_assoc_forall ((h230_pw.filter _).filter _))
       (pairwise_not_assoc_forall ((h230_pw.filter _).filter _))
       (fun G hG => by
@@ -1839,19 +1852,19 @@ theorem ancillary_bound_76 {w : I → K} {Γ : Finset K} {s : K → Polynomial K
     obtain ⟨ZP, hZp, hZht, hgeo, hZle⟩ := hex
     have hex_r60 : ∃ r₀ ∈ Finset.Icc (B_8K60.shift + 1) B_8K60.maxOrder, 0 < B_8K60.d r₀ := by
       by_contra hno; push Not at hno
-      have hsplit : Finset.Icc 1 B_8K60.maxOrder ⊆ Finset.Icc 1 60 ∪ Finset.Icc 61 B_8K60.maxOrder := by
+      have hsplit : Finset.Icc 1 B_8K60.maxOrder ⊆ Finset.Icc 1 55 ∪ Finset.Icc 56 B_8K60.maxOrder := by
         intro r hr; simp only [Finset.mem_Icc, Finset.mem_union] at hr ⊢; omega
       have hle1 : ∑ r ∈ Finset.Icc 1 B_8K60.maxOrder, B_8K60.d r ≤
-          (∑ r ∈ Finset.Icc 1 60, B_8K60.d r) + ∑ r ∈ Finset.Icc 61 B_8K60.maxOrder, B_8K60.d r := by
-        calc _ ≤ ∑ r ∈ Finset.Icc 1 60 ∪ Finset.Icc 61 B_8K60.maxOrder, B_8K60.d r := Finset.sum_le_sum_of_subset hsplit
-          _ ≤ _ := by have := Finset.sum_union_inter (s₁ := Finset.Icc 1 60) (s₂ := Finset.Icc 61 B_8K60.maxOrder) (f := B_8K60.d); omega
-      have hhi0 : ∑ r ∈ Finset.Icc 61 B_8K60.maxOrder, B_8K60.d r = 0 :=
+          (∑ r ∈ Finset.Icc 1 55, B_8K60.d r) + ∑ r ∈ Finset.Icc 56 B_8K60.maxOrder, B_8K60.d r := by
+        calc _ ≤ ∑ r ∈ Finset.Icc 1 55 ∪ Finset.Icc 56 B_8K60.maxOrder, B_8K60.d r := Finset.sum_le_sum_of_subset hsplit
+          _ ≤ _ := by have := Finset.sum_union_inter (s₁ := Finset.Icc 1 55) (s₂ := Finset.Icc 56 B_8K60.maxOrder) (f := B_8K60.d); omega
+      have hhi0 : ∑ r ∈ Finset.Icc 56 B_8K60.maxOrder, B_8K60.d r = 0 :=
         Finset.sum_eq_zero fun r hr => Nat.eq_zero_of_le_zero (hno r hr)
-      have hlo : ∑ r ∈ Finset.Icc 1 60, B_8K60.d r ≤ 60 * symCount8000 := by
-        calc _ ≤ ∑ _ ∈ Finset.Icc 1 60, symCount8000 := Finset.sum_le_sum fun r _ => B_8K60.hd_le r
-          _ = 60 * symCount8000 := by rw [Finset.sum_const, Nat.card_Icc, smul_eq_mul]
+      have hlo : ∑ r ∈ Finset.Icc 1 55, B_8K60.d r ≤ 55 * symCount8000 := by
+        calc _ ≤ ∑ _ ∈ Finset.Icc 1 55, symCount8000 := Finset.sum_le_sum fun r _ => B_8K60.hd_le r
+          _ = 55 * symCount8000 := by rw [Finset.sum_const, Nat.card_Icc, smul_eq_mul]
       have hsum : layerNeed8000 ≤ ∑ r ∈ Finset.Icc 1 B_8K60.maxOrder, B_8K60.d r := B_8K60.hsum
-      have hlt : 60 * symCount8000 < layerNeed8000 := by norm_num
+      have hlt : 55 * symCount8000 < layerNeed8000 := by norm_num
       omega
     rcases isKeptSurface_of_geoKept_of_box B_8K60 (by change 10667 ^ 2 < K1.p; decide) hex_r60 hZp hZht hgeo with
       ⟨F_gen, hFg, hkF, hFZ⟩ | ⟨hht2, hk60⟩
@@ -1897,7 +1910,7 @@ theorem ancillary_bound_76 {w : I → K} {Γ : Finset K} {s : K → Polynomial K
     obtain ⟨hsep, Q₁, hndvd, hQbox, hQmem, hQord⟩ := hBP_PR F₀ hF₀ (hsh ▸ ht1) hnkPR₀
     exact ⟨F₀, Q₁, hass, hF₀_sp.1, hndvd, hsep, hQmem, hQbox.1, hQbox.2.1, hQord⟩
   have hR1_card : Γ_R1.card + 248000000000 * (K_fac.map fun F => linWeight 1 7 0 (shape F)).sum ≤
-      141732000000000 + 33000000000 * ∑ G ∈ G230_np, linWeight 1 7 0 (shape G) := by
+      219600000000000 + 46000000000 * ∑ G ∈ G230_np, linWeight 1 7 0 (shape G) := by
     refine rung1_dispatch_76 hm hR1_sub_Γ B_230 B_PR0 B_8K60 B_8K30
       rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl
       hQ230_ne0 hQ230_box hQ230_on BadPairs facs hBad_ok hfacs_sp
@@ -1957,8 +1970,8 @@ theorem ancillary_bound_76 {w : I → K} {Γ : Finset K} {s : K → Polynomial K
   have hR2_sub_Γ : Γ_R2 ⊆ Γ := hR2_sub_a30.trans (h_a30_sub.trans (h_aPR_sub.trans (h_apr0_sub.trans (haT1_sub.trans hclean_sub))))
   let pickR2 (γ : K) : Ideal GeoJets := if h : γ ∈ Γ_R2 then Classical.choose (h30_cov_W γ (Finset.filter_subset _ _ h)) else ⊥
   let T_R2 : Finset (Ideal GeoJets) := Γ_R2.image pickR2
-  have hR2_card : Γ_R2.card + 438000000000 * (P8k30_t1_rem.map fun F => linWeight 1 7 0 (shape F)).sum ≤
-      167754000000000 + 121000000000 * ∑ G ∈ P60_G230, linWeight 1 7 0 (shape G) := by
+  have hR2_card : Γ_R2.card + 1500000000000 * (P8k30_t1_rem.map fun F => linWeight 1 7 0 (shape F)).sum ≤
+      612000000000000 + 141000000000 * ∑ G ∈ P60_G230, linWeight 1 7 0 (shape G) := by
     refine rung2_dispatch_76 hm hR2_sub_Γ B_230 B_PR0 B_8K0 B_8K60 B_8K30 B_24K22_76
       rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl
       hQ230_ne0 hQ230_box hQ230_on BadPairs facs hBad_ok hfacs_sp
@@ -2002,7 +2015,7 @@ theorem ancillary_bound_76 {w : I → K} {Γ : Finset K} {s : K → Polynomial K
   have h22_sub_aPR : Γ_24K22 ⊆ Γ_after_PR :=
     Finset.union_subset (Finset.sdiff_subset.trans (h30_sub_a30.trans h_a30_sub)) h_kp30_sub
   have h22_sub_Γ : Γ_24K22 ⊆ Γ := h22_sub_aPR.trans (h_aPR_sub.trans (h_apr0_sub.trans (haT1_sub.trans hclean_sub)))
-  have hK200_w80 : (K_200.map fun F => linWeight 1 7 0 (shape F)).sum ≤ 75 := by omega
+  have hK200_w80 : (K_200.map fun F => linWeight 1 7 0 (shape F)).sum ≤ 81 := by omega
   obtain ⟨Γ_bad_r3, S_r3_raw, Γ₂_r3, hbr3_sub, hSr3_card, hbr3_card, hdisj_r3, hcov_r3, hSr3_sp⟩ :=
     rung3_dispatch_76 hm h22_sub_Γ
       B_230 B_PR0 B_8K0 B_8K30 B_24K0 B_24K22_76 B_24K60 B_24K200 B_24K1
@@ -2155,20 +2168,22 @@ theorem ancillary_bound_76 {w : I → K} {Γ : Finset K} {s : K → Polynomial K
     have h1 := (Finset.card_union_le (S_pr0 ∪ S_k200) S_r3).trans (Nat.add_le_add
       ((Finset.card_union_le S_pr0 S_k200).trans (Nat.add_le_add hSpr0_card hSk200_card))
       ((Finset.card_le_card (Finset.filter_subset _ _)).trans hSr3_card))
-    have hsc_le : ∀ l : List (Row 4), (∀ F ∈ l, (shape F).b ≤ 75) →
-        (l.map scard24).sum ≤ 32235 * (l.map fun F => (shape F).b).sum := by
+    have hsc_le : ∀ l : List (Row 4), (∀ F ∈ l, (shape F).b ≤ 80) →
+        (l.map scard24).sum ≤ 32240 * (l.map fun F => (shape F).b).sum := by
       intro l; induction l with
       | nil => intro _; simp
       | cons a tl ih =>
         intro hb; rw [List.map_cons, List.sum_cons, List.map_cons, List.sum_cons, Nat.mul_add]
         have ha := hb a List.mem_cons_self
-        have h1a : scard24 a ≤ 32235 * (shape a).b := by
-          dsimp only [scard24]; have : (shape a).b * (shape a).b ≤ (shape a).b * 75 := Nat.mul_le_mul_left _ ha; omega
+        have h1a : scard24 a ≤ 32240 * (shape a).b := by
+          dsimp only [scard24]; have : (shape a).b * (shape a).b ≤ (shape a).b * 80 := Nat.mul_le_mul_left _ ha; omega
         exact Nat.add_le_add h1a (ih fun x hx => hb x (List.mem_cons_of_mem _ hx))
-    have hb_pr0 : (PR0_fast.map fun F => (shape F).b).sum ≤ 75 := by
-      have hle := list_map_b_le_w17 PR0_fast; omega
-    have hb_k200 : (K_200.map fun F => (shape F).b).sum ≤ 75 := by
-      have hle := list_map_b_le_w17 K_200; omega
+    have hb_pr0 : (PR0_fast.map fun F => (shape F).b).sum ≤ 80 :=
+      list_map_b_le_80_of_w17 PR0_fast
+        (fun F hF => (of_decide_eq_true (List.mem_filter.mp (List.mem_of_mem_filter hF)).2).1) (by omega)
+    have hb_k200 : (K_200.map fun F => (shape F).b).sum ≤ 80 :=
+      list_map_b_le_80_of_w17 K_200
+        (fun F hF => (of_decide_eq_true (List.mem_filter.mp (List.mem_of_mem_filter hF)).2).1) (by omega)
     have hsc1 := (hsc_le PR0_fast fun F hF => (hPR0_rem_spec F (List.mem_of_mem_filter hF)).2.2.2.1).trans
       (Nat.mul_le_mul_left _ hb_pr0)
     have hsc2 := (hsc_le K_200 fun F hF => (hPR0_rem_spec F (List.mem_of_mem_filter hF)).2.2.2.1).trans
@@ -2181,18 +2196,18 @@ theorem ancillary_bound_76 {w : I → K} {Γ : Finset K} {s : K → Polynomial K
       _ = (S_all \ T2).card := by simp
       _ ≤ S_all.card := Finset.card_le_card Finset.sdiff_subset
       _ ≤ 1000000000 := hSall_card
-  -- Step 12: Assemble `Γ_anc` and prove `Γ_anc.card ≤ 1,238,000,000,000,000`!
+  -- Step 12: Assemble `Γ_anc` and prove `Γ_anc.card ≤ 3,024,000,000,000,000`!
   let Γ_anc : Finset K :=
     Γ_lead ∪ Γ_g2 ∪ Γ_bad_pr0 ∪ Γ_bad_k200 ∪ Γ_bad_p30 ∪ Γ_bad_p60t1 ∪ Γ_bad_p60t0 ∪
     Γ_anc66 ∪ Γ_R1 ∪ Γ_R2 ∪ Γ_bad_r3 ∪ Γ_one
   -- Linear combination bound on `G230` + `P8k30` Finsets (`≤ 92.021 T`):
   have hG230_P30_bound :
-      26000000000 * (∑ G ∈ G230_p, linWeight 1 7 0 (shape G)) +
-      158000000000 * (∑ G ∈ G230_np, linWeight 1 7 0 (shape G)) +
-      121000000000 * (∑ G ∈ P60_G230, linWeight 1 7 0 (shape G)) +
-      290000000000 * (∑ G ∈ G230_p_30, linWeight 1 7 0 (shape G)) +
-      155000000000 * (∑ G ∈ P30_G230_np, linWeight 1 7 0 (shape G)) +
-      290000000000 * (∑ G ∈ P30_nonG230, linWeight 1 7 0 (shape G)) ≤ 92021000000000 := by
+      45000000000 * (∑ G ∈ G230_p, linWeight 1 7 0 (shape G)) +
+      226000000000 * (∑ G ∈ G230_np, linWeight 1 7 0 (shape G)) +
+      141000000000 * (∑ G ∈ P60_G230, linWeight 1 7 0 (shape G)) +
+      3200000000000 * (∑ G ∈ G230_p_30, linWeight 1 7 0 (shape G)) +
+      3500000000000 * (∑ G ∈ P30_G230_np, linWeight 1 7 0 (shape G)) +
+      3200000000000 * (∑ G ∈ P30_nonG230, linWeight 1 7 0 (shape G)) ≤ 430750000000000 := by
     let wF : Row 4 → ℕ := fun G => linWeight 1 7 0 (shape G)
     let G_all : Finset (Row 4) := G230_t1.toFinset
     let G_30 : Finset (Row 4) := G_all.filter fun G => IsKeptFactor B_8K30 (toGen G)
@@ -2203,7 +2218,7 @@ theorem ancillary_bound_76 {w : I → K} {Γ : Finset K} {s : K → Polynomial K
         (fun F hF => (h230_sp F (List.mem_of_mem_filter hF)).2.1) (h230_pw.filter _)
         (fun F hF => of_decide_eq_true (List.mem_filter.mp hF).2)
         (fun F hF => (h230_sp F (List.mem_of_mem_filter hF)).2.2.2)
-    have hG30_P30_le : (∑ G ∈ G_30, wF G) + (∑ G ∈ P30_nonG230, wF G) ≤ 97 := by
+    have hG30_P30_le : (∑ G ∈ G_30, wF G) + (∑ G ∈ P30_nonG230, wF G) ≤ 102 := by
       let l1 : List (Row 4) := G230_t1.filter fun F => decide (IsKeptFactor B_8K30 (toGen F))
       have hpw_comb : (l1 ++ P30_nonG230_l).Pairwise (fun A B => ¬ Associated (toGen A) (toGen B)) := by
         refine List.pairwise_append.mpr ⟨(h230_pw.filter _).filter _, h8K30_pw.filter _, fun a ha b hb hass => ?_⟩
@@ -2229,36 +2244,44 @@ theorem ancillary_bound_76 {w : I → K} {Γ : Finset K} {s : K → Polynomial K
       ext x; simp [G230_p, G_all]
     have hEq_np : G230_np = G_all.filter (fun G => isPers24BShape2b (shape G).b (shape G).j (shape G).t = false) := by
       ext x; simp [G230_np, G_all]
-    have hEq_p60 : P60_G230 = G_all.filter (fun G => IsKeptFactor B_8K60 (toGen G) ∧ ¬ IsKeptFactor B_8K30 (toGen G)) := by
-      ext x; simp [P60_G230, G_all]
+    have hP60_le : (∑ G ∈ P60_G230, wF G) ≤ 156 := by
+      let l60 := G230_t1.filter fun F =>
+        decide (IsKeptFactor B_8K60 (toGen F) ∧ ¬ IsKeptFactor B_8K30 (toGen F))
+      have hnd60 : l60.Nodup := hnd230.filter _
+      change (∑ G ∈ l60.toFinset, wF G) ≤ 156
+      rw [sum_toFinset_eq_list_map_sum_of_nodup hnd60]
+      exact kept_p8k60_prod_w17_le B_8K60 rfl rfl rfl rfl l60
+        (fun F hF => (h230_sp F (List.mem_of_mem_filter (List.mem_of_mem_filter hF))).2.1)
+        ((h230_pw.filter _).filter _)
+        (fun F hF => (of_decide_eq_true (List.mem_filter.mp hF).2).1)
     have hEq_p30 : G230_p_30 = G_all.filter (fun G => IsKeptFactor B_8K30 (toGen G) ∧ isPers24BShape2b (shape G).b (shape G).j (shape G).t = true) := by
       ext x; simp [G230_p_30, G_all]
     have hEq_np30 : P30_G230_np = G_all.filter (fun G => IsKeptFactor B_8K30 (toGen G) ∧ isPers24BShape2b (shape G).b (shape G).j (shape G).t = false) := by
       ext x; simp [P30_G230_np, G_all]
     have hpt :
-        26000000000 * (∑ G ∈ G230_p, wF G) + 158000000000 * (∑ G ∈ G230_np, wF G) +
-        121000000000 * (∑ G ∈ P60_G230, wF G) + 290000000000 * (∑ G ∈ G230_p_30, wF G) +
-        155000000000 * (∑ G ∈ P30_G230_np, wF G) ≤
-        290000000000 * (∑ G ∈ G_30, wF G) + 279000000000 * (∑ G ∈ G_all, wF G) := by
-      rw [hEq_p, hEq_np, hEq_p60, hEq_p30, hEq_np30,
+        45000000000 * (∑ G ∈ G230_p, wF G) + 226000000000 * (∑ G ∈ G230_np, wF G) +
+        3200000000000 * (∑ G ∈ G230_p_30, wF G) + 3500000000000 * (∑ G ∈ P30_G230_np, wF G) ≤
+        3500000000000 * (∑ G ∈ G_30, wF G) + 226000000000 * (∑ G ∈ G_all, wF G) := by
+      rw [hEq_p, hEq_np, hEq_p30, hEq_np30,
         Finset.sum_filter, Finset.sum_filter, Finset.sum_filter, Finset.sum_filter, Finset.sum_filter,
-        Finset.sum_filter, Finset.mul_sum, Finset.mul_sum, Finset.mul_sum, Finset.mul_sum, Finset.mul_sum,
-        Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib,
-        ← Finset.sum_add_distrib, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+        Finset.mul_sum, Finset.mul_sum, Finset.mul_sum, Finset.mul_sum, Finset.mul_sum, Finset.mul_sum,
+        ← Finset.sum_add_distrib, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib,
+        ← Finset.sum_add_distrib]
       refine Finset.sum_le_sum fun G _ => ?_
       by_cases h30 : IsKeptFactor B_8K30 (toGen G) <;>
         cases hp : isPers24BShape2b (shape G).b (shape G).j (shape G).t <;>
-        by_cases h60 : IsKeptFactor B_8K60 (toGen G) <;>
-        simp only [h30, h60, not_true_eq_false, not_false_eq_true, and_self, and_false, false_and,
-          Bool.false_eq_true, Bool.true_eq_false, ↓reduceIte, mul_zero, add_zero, zero_add] <;> omega
-    have hmul97 := Nat.mul_le_mul_left 290000000000 hG30_P30_le
-    have hmul229 := Nat.mul_le_mul_left 279000000000 hGall_le
-    have hnum : 290000000000 * 97 + 279000000000 * 229 = 92021000000000 := by norm_num
-    change 26000000000 * (∑ G ∈ G230_p, wF G) + 158000000000 * (∑ G ∈ G230_np, wF G) +
-      121000000000 * (∑ G ∈ P60_G230, wF G) + 290000000000 * (∑ G ∈ G230_p_30, wF G) +
-      155000000000 * (∑ G ∈ P30_G230_np, wF G) + 290000000000 * (∑ G ∈ P30_nonG230, wF G) ≤ 92021000000000
+        simp only [h30, and_self, and_false, false_and, Bool.false_eq_true, Bool.true_eq_false,
+          ↓reduceIte, mul_zero, add_zero, zero_add] <;> omega
+    have hmul97 := Nat.mul_le_mul_left 3500000000000 hG30_P30_le
+    have hmul229 := Nat.mul_le_mul_left 226000000000 hGall_le
+    have hmul146 := Nat.mul_le_mul_left 141000000000 hP60_le
+    have hnum : 3500000000000 * 102 + 226000000000 * 229 + 141000000000 * 156 =
+        430750000000000 := by norm_num
+    change 45000000000 * (∑ G ∈ G230_p, wF G) + 226000000000 * (∑ G ∈ G230_np, wF G) +
+      141000000000 * (∑ G ∈ P60_G230, wF G) + 3200000000000 * (∑ G ∈ G230_p_30, wF G) +
+      3500000000000 * (∑ G ∈ P30_G230_np, wF G) + 3200000000000 * (∑ G ∈ P30_nonG230, wF G) ≤ 430750000000000
     omega
-  have hAnc_card : Γ_anc.card ≤ 1238000000000000 := by
+  have hAnc_card : Γ_anc.card ≤ 3024000000000000 := by
     have hu1 : Γ_anc.card ≤ Γ_lead.card + Γ_g2.card + Γ_bad_pr0.card + Γ_bad_k200.card +
         Γ_bad_p30.card + Γ_bad_p60t1.card + Γ_bad_p60t0.card + Γ_anc66.card +
         Γ_R1.card + Γ_R2.card + Γ_bad_r3.card + Γ_one.card := by
@@ -2285,12 +2308,12 @@ theorem ancillary_bound_76 {w : I → K} {Γ : Finset K} {s : K → Polynomial K
         (P8k60_t0.map fun F => linWeight 1 7 0 (shape F)).sum +
         (P8k60_t1_only.map fun F => linWeight 1 7 0 (shape F)).sum := by
       dsimp only [K_fac]; rw [List.map_append, List.sum_append]
-    have hpr_net : 560000000000 * (PR0_fast.map fun F => linWeight 1 7 0 (shape F)).sum +
-        250000000000 * (K_200.map fun F => linWeight 1 7 0 (shape F)).sum ≤ 42000000000000 := by
-      have : 560000000000 * 75 = 42000000000000 := by norm_num
+    have hpr_net : 675000000000 * (PR0_fast.map fun F => linWeight 1 7 0 (shape F)).sum +
+        3300000000000 * (K_200.map fun F => linWeight 1 7 0 (shape F)).sum ≤ 267300000000000 := by
+      have : 3300000000000 * 81 = 267300000000000 := by norm_num
       omega
-    have hp30_net : 21000000000 * (P8k30_t1_rem.map fun F => linWeight 1 7 0 (shape F)).sum ≤ 2037000000000 := by
-      have : 21000000000 * 97 = 2037000000000 := by norm_num
+    have hp30_net : 200000000000 * (P8k30_t1_rem.map fun F => linWeight 1 7 0 (shape F)).sum ≤ 20400000000000 := by
+      have : 200000000000 * 102 = 20400000000000 := by norm_num
       omega
     have hg2_c : Γ_g2.card ≤ 4010000000000 := hBP24_card
     omega
@@ -2474,13 +2497,13 @@ theorem ancillary_bound_76 {w : I → K} {Γ : Finset K} {s : K → Polynomial K
         (hV_supp r (by simp only [Finset.mem_Icc] at hr ⊢; omega) P hP he)
   · intro r hr F hF f hf
     obtain ⟨R, hR, rfl⟩ := List.mem_map.mp hF
-    by_cases hr60 : r + 1 ≤ 60
-    · have h0 : r - 59 = 0 := by omega
+    by_cases hr60 : r + 1 ≤ 19
+    · have h0 : r - 18 = 0 := by omega
       rw [h0, pow_zero]; exact one_dvd f
     · have hr' : r + 1 ∈ Finset.Icc (B_24K60.shift + 1) B_24K60.maxOrder := by
-        simp only [Finset.mem_Icc] at hr ⊢; change 60 + 1 ≤ r + 1 ∧ r + 1 ≤ maxOrder24000; omega
+        simp only [Finset.mem_Icc] at hr ⊢; change 19 + 1 ≤ r + 1 ∧ r + 1 ≤ maxOrder24000; omega
       have hd := (hT1_row_sp R hR).2.2.2 (r + 1) hr' f hf
-      simpa only [show r + 1 - B_24K60.shift = r - 59 by change r + 1 - 60 = r - 59; omega] using hd
+      simpa only [show r + 1 - B_24K60.shift = r - 18 by change r + 1 - 19 = r - 18; omega] using hd
   · refine hsum_V.trans (le_of_eq ?_)
     exact Finset.sum_congr rfl fun r hr => (hV_dim r (by simp only [Finset.mem_Icc] at hr ⊢; omega)).symm
 

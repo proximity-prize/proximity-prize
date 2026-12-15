@@ -18,12 +18,12 @@ def bill (a x : ℕ) : List (ℕ × ℕ) → ℕ
   | [] => if x = 0 then 0 else limit
   | (b,y) :: tail =>
     if x = 0 then 0
-    else if a < b ∧ b ≤ 766 then charge a (b-a) x y + bill b y tail else limit
+    else if a < b ∧ b ≤ 12000 then charge a (b-a) x y + bill b y tail else limit
 
-def Regular (u : ℕ → ℕ) := Curved (fun n => (u n : ℤ)) 0 766
+def Regular (u : ℕ → ℕ) := Curved (fun n => (u n : ℤ)) 0 12000
 
 theorem upper_step (u : ℕ → ℕ) (hu : Regular u)
-    {a l x y : ℕ} (hl : 0 < l) (hlt : a+l ≤ 766) (ha : u a ≤ x) (hb : u (a+l) ≤ y) :
+    {a l x y : ℕ} (hl : 0 < l) (hlt : a+l ≤ 12000) (ha : u a ≤ x) (hb : u (a+l) ≤ y) :
     ∑ i ∈ range l, u (a+i) ≤ charge a l x y := by
   have aux : Curved (fun n => (u n : ℤ)) a (a+l) :=
     fun i h1 h2 => hu i (by omega) (by omega)
@@ -79,7 +79,7 @@ theorem chain_aux (u : ℕ → ℕ) (hu : Regular u) (hm : Antitone u) (N : ℕ)
       rw [hm',sum_range_add]
       exact Nat.add_le_add_left ((Finset.sum_eq_zero (fun i _ =>
         Nat.eq_zero_of_le_zero ((hm (Nat.le_add_right _ _)).trans (by omega : u a ≤ 0)))).le.trans (Nat.zero_le _)) _
-    have h : a < b ∧ b ≤ 766 := by by_contra hh; simp [bill,hx,hh] at hc
+    have h : a < b ∧ b ≤ 12000 := by by_contra hh; simp [bill,hx,hh] at hc
     rw [bill,if_neg hx,if_pos h] at hc ⊢
     have hb : u b ≤ y := hk (b,y) (List.mem_cons_self)
     have hp := ih hb (fun p hmem => hk p (List.mem_cons_of_mem _ hmem)) (by omega)
@@ -99,6 +99,23 @@ theorem chain_sound {u : ℕ → ℕ} (hu : Regular u) (hm : Antitone u)
     mem_range.mpr (Nat.lt_succ_of_le (mem_Icc.mp hi).2)
   exact (sum_le_sum_of_subset hs).trans_lt (h.trans_lt hc)
 
-#print axioms chain_sound
-end Koala6977.Shadow
+/-- Start the interpolation at order three, the first order in the desired sum. -/
+theorem chain_from_three {u : ℕ → ℕ} (hu : Regular u) (hm : Antitone u)
+    {S : ℕ} (h0 : u 0 ≤ S) {xs : List (ℕ × ℕ)}
+    (hk : ∀ p ∈ xs, u p.1 ≤ p.2) {L : ℕ} (hc : bill 3 S xs < L) (hL : L ≤ limit)
+    (N : ℕ) : ∑ i ∈ Icc 3 N, u i < L := by
+  have h := chain_aux u hu hm (max 3 (N + 1)) xs ((hm (Nat.zero_le 3)).trans h0)
+    hk (hc.trans_le hL)
+  have hsub : range 3 ∪ Icc 3 N ⊆ range (max 3 (N + 1)) := by
+    intro i hi
+    simp only [mem_union, mem_range, mem_Icc] at hi ⊢
+    omega
+  have hd : Disjoint (range 3) (Icc 3 N) := by
+    rw [disjoint_left]
+    intro i h1 h2
+    exact (Nat.not_le_of_lt (mem_range.mp h1)) (mem_Icc.mp h2).1
+  have hs := (sum_le_sum_of_subset (f := u) hsub).trans h
+  rw [sum_union hd] at hs
+  exact (Nat.le_of_add_le_add_left hs).trans_lt hc
 
+end Koala6977.Shadow

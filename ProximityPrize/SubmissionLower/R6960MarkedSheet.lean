@@ -145,12 +145,6 @@ theorem high_odd_cubics (A B C₁ D H G : Polynomial (Polynomial L)) (c : (Polyn
   have paid:=first_band r v (T \ bad).card large (marked_corank G (by omega) height seed sep _ marks)
   have total := card_sdiff_add_card_eq_card (show bad⊆T from filter_subset _ _)
   omega
-#print axioms high_odd_cubics
-#print axioms disc_at_root
-#print axioms complement_degree
-#print axioms cancel_squares
-#print axioms marked_corank
-#print axioms first_band
 end Lower6960.CubicOdd
 
 end
@@ -212,9 +206,6 @@ theorem marked_price {L : Type} [Field L] [DecidableEq L]
        _ = _ := by ring
 theorem partition (r q : ℕ) :
     8*(r+q)+5 ≤ 6500 ∨ (0<q ∧ 4*r ≤ 6477*q) ∨ (812≤r ∧ 1600*q≤r) := by omega
-#print axioms partition
-#print axioms sum_losses
-#print axioms marked_price
 end Lower6960.CubicJump
 
 end
@@ -249,8 +240,6 @@ theorem grade_twenty_four :
       266695718139456639 := by decide +kernel
 
 
-#print axioms table
-#print axioms grade_twenty_four
 end Lower6960.CoverBudget
 
 end Merged_R6960CoverBudget
@@ -304,9 +293,6 @@ theorem endpoint :
     (∀ e : Fin 48, 3≤e.val → 12*e.val≤rate e.val ∧ rate e.val≤rate 47) ∧
     143313454876987920 + 143456202788540 + (rate 47)*(2400*2130706433) +
       47*46 + 48 < 266695718139456639 := by decide +kernel
-#print axioms omission
-#print axioms good_price
-#print axioms endpoint
 private def paidOrder : Array ℕ := #[0,1167,1162,1157,1152,1147,1142,1137,1132,1126,1121,1115,1110,1104,1099,1093,1087,1081,1075,1069,1063,1056,1050,1043,1037,1030,1023,1015,1008,1000,993,984,976,967,958,949,939,928,917,905,891,874,835,757,649,516,362,189,0]
 theorem graded_endpoint :
     (∀ e : Fin 48, 3≤e.val →
@@ -315,7 +301,6 @@ theorem graded_endpoint :
     rate 42 * (2130706433+1) * (paidOrder[42]!-1) + 42*41 = 27250435559936982 ∧
     95520157607632002 + 143314245927361932 + 143456202788540 + 48 +
       27250435559936982 = 266228295297719504 := by decide +kernel
-#print axioms graded_endpoint
 end Lower6960.MarkedSheet
 
 end Merged_R6960MarkedSheet

@@ -504,21 +504,6 @@ theorem exclusive {S T:Finset Surface} {p q h:Equation} (left:ProjectedProduct S
     rw [he,map_mul] at hzero
     exact (Q.isPrime.mem_or_mem hzero).resolve_left absent
 
-/-- Specialization preserves ownership of all marks, even at a point
-shared by two projected parents. -/
-theorem mark_partition {α:Type*} {S T:Finset Surface} {p h e:Equation}
-    (primary:ProjectedProduct S p) (whole:ProjectedProduct (S∪T) h) (factor:h=p*e)
-    (z:α→Jet→+*FX) {j:α} (owner:∃Q∈S∪T,∀ f∈Q.asIdeal,z j f=0) :
-    z j (C p)=0 ∨ (z j (C e)=0 ∧ ∃Q∈T,∀ f∈Q.asIdeal,z j f=0) := by
-  by_cases hit:z j (C p)=0
-  · exact Or.inl hit
-  obtain ⟨Q,hQ,atQ⟩:=owner
-  have zero:=atQ _ (whole.vanishes Q hQ)
-  rw [factor,map_mul,map_mul] at zero
-  refine Or.inr ⟨(mul_eq_zero.mp zero).resolve_left hit,Q,?_,atQ⟩
-  exact (mem_union.mp hQ).resolve_left (fun inS=>hit (atQ _ (primary.vanishes Q inS)))
-
-
 theorem rescue_caps {T:Finset Surface} {e q:Equation} (rescue:ProjectedProduct T q) (div:e∣q) :
     e.IsPrimitive ∧ K1_14_4.seedDegree e≤K1_14_4.seedDegree q ∧
     ∀ z,KoalaRect.axisDegree e z≤KoalaRect.axisDegree q z := by

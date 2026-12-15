@@ -48,4 +48,3 @@ theorem layer_physical {Γ s} (b : Bank) (w : I → K) (P : PoleData Γ s) (L : 
     exact enough
 end
 end Koala6971.TrimBank
-#print axioms Koala6971.TrimBank.layer_physical

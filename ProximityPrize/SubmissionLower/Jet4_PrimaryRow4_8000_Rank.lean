@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionLower.Z6970ExpandedCappedArithmetic
 import Mathlib.Data.Rat.Cast.Defs
 import Mathlib.Tactic.Ring
-import ProximityPrize.SubmissionLower.Jet4_Case2C
 
 set_option autoImplicit false
 set_option Elab.async false
@@ -39,14 +38,6 @@ open P0_9_2 (high_monomial_vanishes)
 open K1_13_2 (finrank_finset_sup_le)
 open scoped BigOperators
 
-abbrev m8000 : ℕ := 8000
-abbrev B8000 : ℕ := 10667
-abbrev J8000 : ℕ := 4667
-abbrev T8000 : ℕ := 1390
-abbrev q0_8000 : ℕ := 9200
-abbrev agreement8000 : ℕ := 179643
-abbrev bankDegree8000 : ℕ := 133415
-
 /-- Antitone differentiated-degree cap for the `m_p = 8000` tapered `Row 4` bank. -/
 def cap8000 (q : ℕ) : ℕ := if q < 9200 then 4667 else (350050 - 26 * q) / 25
 
@@ -55,30 +46,22 @@ theorem cap8000_antitone : Antitone cap8000 := by
   unfold cap8000
   split <;> split <;> omega
 
-/-- Inverse cap: maximum `b`-degree allowed for a given differentiated count `u = m 1 + m 2 + m 3`. -/
-def bMax8000 (u : ℕ) : ℕ := min 10667 (max 9199 ((350050 - 25 * u) / 26))
-
-theorem le_bMax8000_iff {q u : ℕ} (hq : q ≤ 10667) (hu : u ≤ 4667) :
-    u ≤ cap8000 q ↔ q ≤ bMax8000 u := by
-  unfold cap8000 bMax8000
-  split <;> omega
-
 def SourceEligible8000 (e : SourceExponent) : Prop :=
   e.weight jetDegreeWeight ≤ 10667 ∧
   e.weight jetDerivativeWeight ≤ 4667 ∧
   e.weight topWeight ≤ 1390 ∧
-  e.weight (differentialWeight 133415) ≤ 8000 * 179643 - 1
+  e.weight (differentialWeight 133433) ≤ 8000 * 179633 - 1
 
 def sourceExponents8000 : Set SourceExponent := { e | SourceEligible8000 e }
 
 theorem sourceExponents8000_finite : sourceExponents8000.Finite := by
-  refine (Finsupp.finite_of_nat_weight_le (differentialWeight (d := 3) 133415)
-    ?_ (8000 * 179643 - 1)).subset (fun e he => he.2.2.2)
+  refine (Finsupp.finite_of_nat_weight_le (differentialWeight (d := 3) 133433)
+    ?_ (8000 * 179633 - 1)).subset (fun e he => he.2.2.2)
   intro v
   cases v with
   | none => decide
   | some j =>
-    exact (differentialWeight_some_pos_of_order_lt_degree (by decide : 3 < 133415) j).ne'
+    exact (differentialWeight_some_pos_of_order_lt_degree (by decide : 3 < 133433) j).ne'
 
 abbrev BlockIndex8000 := Fin 10668 × Fin 12667
 
@@ -513,8 +496,8 @@ theorem rank_le_of_blocks8000 {cap : ℕ → ℕ} (hc : Antitone cap) (x y : Geo
     have hb : grade ≤ 10667 := he'.1
     have hj : idx ≤ 4667 := he'.2.1
     let i : BlockIndex8000 := (⟨grade, by omega⟩, ⟨e none + (4667 - idx), by omega⟩)
-    have hw := weight_le_add_mul_totalJetDegree 133415 e
-    change e.weight (differentialWeight 133415) ≤ e none + 133415 * grade at hw
+    have hw := weight_le_add_mul_totalJetDegree 133433 e
+    change e.weight (differentialWeight 133433) ≤ e none + 133433 * grade at hw
     have hold : SourceEligible8000 e := ⟨hb, hj, he'.2.2.1, by omega⟩
     have hi : e ∈ blockExponents8000 (cap i.1.val) i := by
       refine ⟨⟨hold, hx, rfl, ?_⟩, ?_⟩
@@ -1717,10 +1700,6 @@ theorem exact_finrank8000 (A D : ℕ) (hA : 0 < A) (hD : 3 < D) (hb : D * 10667 
   have hnonneg : D * 151565158342938567 ≤ 8000 * A * 23913097986534 + 82088799162242728 := by
     omega
   omega
-
-theorem finrank_source8000_6977 :
-    Module.finrank K1_13.Geom (Source8000 179643 133415) = 14145581781235432222423 := by
-  rw [exact_finrank8000 179643 133415 (by decide) (by decide) (by decide)]
 
 end AmbientAndMoments
 

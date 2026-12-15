@@ -9,7 +9,7 @@ set_option maxRecDepth 24000
 /-!
 # Axis-Bounded Packet Structure and Repricing (`Band78_PacketS2`)
 
-Shared across all near-band windows `[2314, 2448]` at `A = 179643`.
+Shared across all near-band windows `[2399, 2506]` at `A = 179613`.
 Exports:
 1. `PacketS2`: extends the ordinary projected packet with explicit per-axis seed bounds
    `∀ ax : Fin 2, KoalaRect.axisDegree projected ax ≤ axisCap`.
@@ -43,7 +43,7 @@ structure Packet {u deleted} {M : Model u deleted} {Γ : Finset K} (F : Family M
   projected : Equation
   project : JointProjection.Product parents projected
   geo : ∀ q ∈ parents, Parent q
-  terminal : ∀ q ∈ parents, TerminalBanks.Pass Crt (word M) 179643 terminalShape q
+  terminal : ∀ q ∈ parents, TerminalBanks.Pass Crt (word M) 179613 terminalShape q
   degree_cap : projected.natDegree ≤ degreeCap
   seed_cap : K1_14_4.seedDegree projected ≤ seedCap
   axis_cap : ∀ ax : Fin 2, KoalaRect.axisDegree projected ax ≤ axisCap
@@ -110,32 +110,6 @@ theorem le_history_of_steps {n : ℕ} {h p : ℕ → ℚ} {x : ℚ}
     exact (lt_irrefl (h n) (hdrop.trans_le hm)).elim
   · rw [min_eq_right (le_of_not_ge hle)] at hm
     exact hm
-
-/-- Total seed degree of an equation is bounded by the sum of its two coordinate axis degrees. -/
-theorem seedDegree_le_sum_axisDegree (f : Equation) :
-    K1_14_4.seedDegree f ≤ KoalaRect.axisDegree f 0 + KoalaRect.axisDegree f 1 := by
-  rw [K1_14_4.seedDegree_le_iff]
-  intro i
-  apply Finset.sup_le
-  intro d hd
-  change d.sum (fun _ k => k) ≤ _
-  rw [Finsupp.sum_fintype _ _ (fun _ => rfl), Fin.sum_univ_two]
-  have h0 : d 0 ≤ (f.coeff i).degreeOf 0 := (MvPolynomial.degreeOf_le_iff.mp le_rfl) d hd
-  have h1 : d 1 ≤ (f.coeff i).degreeOf 1 := (MvPolynomial.degreeOf_le_iff.mp le_rfl) d hd
-  have ha0 : (f.coeff i).degreeOf 0 ≤ KoalaRect.axisDegree f 0 :=
-    (KoalaRect.axisDegree_le_iff f 0 _).mp le_rfl i
-  have ha1 : (f.coeff i).degreeOf 1 ≤ KoalaRect.axisDegree f 1 :=
-    (KoalaRect.axisDegree_le_iff f 1 _).mp le_rfl i
-  omega
-
-/-- Axis-sum monotonicity from `KoalaRect.axisDegree` to `2 * axisCap`. -/
-theorem seedDegree_le_two_axisCap {f : Equation} {axisCap : ℕ}
-    (hax : ∀ ax : Fin 2, KoalaRect.axisDegree f ax ≤ axisCap) :
-    K1_14_4.seedDegree f ≤ 2 * axisCap := by
-  have h := seedDegree_le_sum_axisDegree f
-  have h0 := hax 0
-  have h1 := hax 1
-  omega
 
 end
 end Koala6978.Band78.PacketS2

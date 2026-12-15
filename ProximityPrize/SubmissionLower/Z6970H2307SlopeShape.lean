@@ -989,8 +989,6 @@ def PrimaryRank (w : I → K) : Prop :=
   ∃ e : Fin sourceRank → Row 4, LinearIndependent Geom e ∧
     ∀ i, InBox (shape (e i)) primaryBox ∧ TrueWeightLE (e i) primaryCutoff ∧
       ExpandedPrimary6970.JetsBounded (e i) ∧ Contact w (e i)
-theorem primary_rank (w : I → K) : PrimaryRank w :=
-  ExpandedWidePrimary6970.primary_family agreement physicalDegree (by decide) (by decide) (by decide) w le_rfl
 end
 end ExpandedOrderH2307
 section
@@ -1619,15 +1617,6 @@ end
 namespace ExpandedOrderH2307
 export ExpandedOrderH2307Proof (BankRow requiredOrder)
 export ExpandedOrderH2307Proof_1 (order_of_contact)
-theorem symbol_families : ExpandedOrderH2307Proof.c3 := ExpandedOrderH2307Proof_3.proof
-theorem certified_hceil
-    (hr : (∑ i : ExpandedTaper6970.BlockIndex, ExpandedTaper6970.debit i) ≤ 358677469259814) :
-    layerWidth * (21230822871131 - 1) < sourceRank := by
-  let R := ExpandedWidePrimary6970.rankCharge
-  have hR : R ≤ 358677469259814 := by simpa only [R,ExpandedWidePrimary6970.rankCharge_eq] using hr
-  change 46355 * (21230822871131-1) < 95009301295835942878 - 262144*R
-  omega
-
 end ExpandedOrderH2307
 
 end Merged_Z6970ExpandedOrderH2307

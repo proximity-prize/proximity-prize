@@ -867,21 +867,6 @@ private theorem mapB_comp_mapBInv (d : ℕ) (K : Type*) [CommRing K] :
         · rw [ite_eq_right (by simp; omega), ite_eq_right (by simp; omega), sub_self]
       · intro h; exact absurd (Finset.mem_univ _) h
 
-private theorem mapBInv_comp_mapB (d : ℕ) (K : Type*) [CommRing K] :
-    (mapBInv d K).comp (mapB d K) = AlgHom.id K _ := by
-  apply MvPolynomial.algHom_ext; intro i
-  refine Fin.cases ?_ ?_ i
-  · simp [mapB, mapBInv]
-  · intro j
-    simp only [AlgHom.comp_apply, mapB, MvPolynomial.aeval_X, Fin.cases_succ, map_sum,
-      AlgHom.id_apply]
-    have hterm (r : Fin (d + 1)) :
-        mapBInv d K (if j.val ≤ r.val then MvPolynomial.X r.succ else 0) =
-          if j.val ≤ r.val then mapBInv d K (MvPolynomial.X r.succ) else 0 := by
-      split_ifs <;> simp
-    simp_rw [hterm]
-    exact mapBInv_sum_tail d K j
-
 private theorem mapA_comp_mapAInv (d : ℕ) (K : Type*) [CommRing K] :
     (mapA d K).comp (mapAInv d K) = AlgHom.id K _ := by
   apply MvPolynomial.algHom_ext; intro i
@@ -896,20 +881,6 @@ private theorem mapA_comp_mapAInv (d : ℕ) (K : Type*) [CommRing K] :
     have hlast : (Fin.last d : Fin (d + 1)).succ = Fin.last (d + 1) := Fin.ext rfl
     rw [hlast, add_sub_cancel_left]
   · simp [mapA, hi]
-
-private theorem mapAInv_comp_mapA (d : ℕ) (K : Type*) [CommRing K] :
-    (mapAInv d K).comp (mapA d K) = AlgHom.id K _ := by
-  apply MvPolynomial.algHom_ext; intro i
-  simp only [AlgHom.comp_apply, mapA, MvPolynomial.aeval_X, AlgHom.id_apply]
-  split_ifs with hi
-  · rw [hi, map_sum, Fin.sum_univ_castSucc]
-    have hne (r : Fin d) : r.castSucc.succ ≠ Fin.last (d + 1) := by
-      intro h; have := congrArg Fin.val h; simp at this; omega
-    have hlast : (Fin.last d : Fin (d + 1)).succ = Fin.last (d + 1) := Fin.ext rfl
-    simp only [mapAInv, MvPolynomial.aeval_X, hlast, ite_true]
-    simp_rw [ite_eq_right (hne _)]
-    ring
-  · simp [mapAInv, hi]
 
 private theorem psiCyc_X_zero (d : ℕ) (K : Type*) [CommRing K] :
     psiCyc d K (MvPolynomial.X 0) = MvPolynomial.X 0 + MvPolynomial.X (0 : Fin (d + 1)).succ := by
@@ -2111,13 +2082,6 @@ def flip0 (d : ℕ) (K : Type*) [CommRing K] : ScalarPoly (d + 1) K →ₐ[K] Sc
 def omegaCyc (d : ℕ) (K : Type*) [CommRing K] : ScalarPoly (d + 1) K →ₐ[K] ScalarPoly (d + 1) K :=
   (flip0 d K).comp ((mapACycInv d K).comp ((phiPlainInv (d + 1) K).comp ((mapB d K).comp (flip0 d K))))
 
-private theorem flip0_comp_flip0 (d : ℕ) (K : Type*) [CommRing K] :
-    (flip0 d K).comp (flip0 d K) = AlgHom.id K _ := by
-  apply MvPolynomial.algHom_ext; intro i
-  refine Fin.cases ?_ (fun j => ?_) i
-  · simp [flip0]
-  · simp [flip0]
-
 private theorem mapACycInv_sum_prefix (d : ℕ) (K : Type*) [CommRing K] (j : Fin (d + 1)) :
     (∑ r : Fin (d + 1), if r.val ≤ j.val then mapACycInv d K (MvPolynomial.X r.succ) else 0) =
       MvPolynomial.X j.succ := by
@@ -2187,20 +2151,6 @@ private theorem mapACyc_comp_mapACycInv (d : ℕ) (K : Type*) [CommRing K] :
         · rw [ite_eq_left (by simp; omega), ite_eq_left (by simp; omega), sub_self]
         · rw [ite_eq_right (by simp; omega), ite_eq_right (by simp; omega), sub_self]
       · intro h; exact absurd (Finset.mem_univ _) h
-
-private theorem mapACycInv_comp_mapACyc (d : ℕ) (K : Type*) [CommRing K] :
-    (mapACycInv d K).comp (mapACyc d K) = AlgHom.id K _ := by
-  apply MvPolynomial.algHom_ext; intro i
-  refine Fin.cases ?_ (fun j => ?_) i
-  · simp [mapACyc, mapACycInv]
-  · simp only [AlgHom.comp_apply, mapACyc, MvPolynomial.aeval_X, Fin.cases_succ, map_sum,
-      AlgHom.id_apply]
-    have hterm (r : Fin (d + 1)) :
-        mapACycInv d K (if r.val ≤ j.val then MvPolynomial.X r.succ else 0) =
-          if r.val ≤ j.val then mapACycInv d K (MvPolynomial.X r.succ) else 0 := by
-      split_ifs <;> simp
-    simp_rw [hterm]
-    exact mapACycInv_sum_prefix d K j
 
 private theorem mapACycInv_sum_all (d : ℕ) (K : Type*) [CommRing K] :
     (∑ r : Fin (d + 1), mapACycInv d K (MvPolynomial.X r.succ)) =
@@ -2666,32 +2616,6 @@ private theorem mapACycInv_grade_jetIdx (d : ℕ) (K : Type*) [CommRing K] (e e'
           exact ⟨rfl, by simp⟩
   exact ⟨homog_support_of_vars (mapACycInv d K) (fun i d' h => (hvar i d' h).1) e e' hne,
     jetIdx_anti_of_vars (mapACycInv d K) (fun i d' h => (hvar i d' h).2) e e' hne⟩
-
-private theorem flip0_monomial (d : ℕ) (K : Type*) [CommRing K] (e : Fin (d + 2) →₀ ℕ) :
-    flip0 d K (MvPolynomial.monomial e (1 : K)) =
-      MvPolynomial.monomial e ((-1 : K) ^ (e 0)) := by
-  rw [MvPolynomial.monomial_eq, map_one, one_mul, map_finsuppProd,
-    Finsupp.prod_fintype _ _ (fun _ => by simp), Fin.prod_univ_succ]
-  have h0 : flip0 d K (MvPolynomial.X 0) = MvPolynomial.C (-1 : K) * MvPolynomial.X 0 := by
-    simp [flip0]
-  have hs (j : Fin (d + 1)) : flip0 d K (MvPolynomial.X j.succ) = MvPolynomial.X j.succ := by
-    simp [flip0]
-  simp_rw [map_pow, h0, hs, mul_pow, ← map_pow]
-  rw [mul_assoc]
-  have hmon : MvPolynomial.X 0 ^ e 0 * ∏ j : Fin (d + 1), MvPolynomial.X j.succ ^ e j.succ =
-      MvPolynomial.monomial e (1 : K) := by
-    conv_rhs =>
-      rw [MvPolynomial.monomial_eq, map_one, one_mul, Finsupp.prod_fintype _ _ (fun _ => by simp),
-        Fin.prod_univ_succ]
-  rw [hmon, MvPolynomial.C_mul_monomial, mul_one]
-
-private theorem flip0_grade_jetIdx_e0 (d : ℕ) (K : Type*) [CommRing K] (e e' : Fin (d + 2) →₀ ℕ)
-    (hne : (flip0 d K (MvPolynomial.monomial e 1)).coeff e' ≠ 0) :
-    e' = e := by
-  rw [flip0_monomial, MvPolynomial.coeff_monomial] at hne
-  split_ifs at hne with h
-  · exact h.symm
-  · exact absurd rfl hne
 
 /-- Step 1 of Region III: Jacobi nullity gives `rank(phiBlock) + |hSet| = |blockTarg| + rank(phiPlainInv_{H, Tc})`. -/
 private theorem regionIII_jacobi_eq (d m J s k : ℕ) (K : Type*) [Field K] :

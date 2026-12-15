@@ -81,8 +81,6 @@ theorem regular_hits {F I : Type*} [Field F] [DecidableEq F] [DecidableEq I]
   rw [← split, Nat.add_comm (T.filter (fun i=>separant.eval (nodes i)=0)).card]
   exact Nat.add_le_add_left bound _
 
-#print axioms cleared
-#print axioms regular_hits
 
 /-- Applying the raw slope coefficient to a degree-w word charges just its
 physical weight after removing the slope-variable weight. Zero coefficients
@@ -107,8 +105,6 @@ theorem exceptional_determinant {R : Type*} [CommRing R] (a c b₂ b₁ b₀ y:R
     a^2*b₀-a*c*b₁+c^2*b₂=0 := by
   linear_combination a^2*root - (a*b₂*y+a*b₁-c*b₂)*singular
 
-#print axioms regular_hits_of_raw_line
-#print axioms exceptional_determinant
 
 section SeedDegrees
 variable {σ k : Type*} [CommRing k] [Nontrivial k]
@@ -179,7 +175,6 @@ theorem coefficient_degree (A B : Row (σ:=σ) (k:=k)) (u : ℕ)
     · convert bound_mul (bound_const_mul (2*j+1) ih) (direction ha) using 1
       ring
 
-#print axioms coefficient_degree
 end SeedDegrees
 end
 end Research6966.QuadraticWeight
@@ -319,10 +314,7 @@ theorem deriv_axis (P:MvPolynomial σ F) (i:σ) :
   intro zero
   exact (MvPolynomial.mem_support_iff.mp he) (by rw [deriv_coeff,zero,map_zero])
 
-#print axioms deriv_axis
-#print axioms deriv_eval
 end Coefficients
-#print axioms physical_iterate
 end
 end Research6966.GenericPhysicalCentre
 

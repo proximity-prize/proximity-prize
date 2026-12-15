@@ -2756,7 +2756,6 @@ universe u
 variable {E : Type u} [Field E]
 abbrev NativeK := IRSProfile.Field
 local instance : DecidableEq NativeK := Classical.decEq NativeK
-open Classical in
 end
 end Sol1.C42
 end

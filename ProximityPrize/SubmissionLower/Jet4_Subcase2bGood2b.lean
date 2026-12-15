@@ -562,8 +562,8 @@ private theorem pure_sing_bound_77_assign {w_msg : I → K} {Γ Γ_sing : Finset
     let c2_s : BJHCap := (max bf (jf + 2), jf + 2, 1)
     let p_s1 : Shape := ⟨max (pb - 1) (max (j1 - 3) 4), max (j1 - 3) 4, max 1 (t1 - 1)⟩
     let p_s2 : Shape := ⟨max pb (j1 + 1), j1 + 1, 1⟩
-    let c4_s1 : BJHCap := if 2 ≤ t1 then bjhLiftedCap p_s1 133437 else (4, 4, 1)
-    let c4_s2 : BJHCap := bjhLiftedCap p_s2 133437
+    let c4_s1 : BJHCap := if 2 ≤ t1 then bjhLiftedCap p_s1 133444 else (4, 4, 1)
+    let c4_s2 : BJHCap := bjhLiftedCap p_s2 133444
     let c4_j : BJHCap := (max c4_s1.1 c4_s2.1, max c4_s1.2.1 c4_s2.2.1, max c4_s1.2.2 c4_s2.2.2)
     have hch0 : Chamber3 c0 := ⟨by dsimp only [c0, jf]; omega, by dsimp only [c0, bf, jf, pb]; omega⟩
     have hch_sep : Chamber3 c0_sep := ⟨by dsimp only [c0_sep]; omega, by dsimp only [c0_sep]; omega⟩
@@ -573,12 +573,12 @@ private theorem pure_sing_bound_77_assign {w_msg : I → K} {Γ Γ_sing : Finset
     have hch_s1 : Chamber3 c4_s1 := by
       unfold c4_s1; split_ifs
       · unfold bjhLiftedCap Chamber3; dsimp only
-        have hmin := min_le_right (min (1 + 133437) ((2 + 133437 * p_s1.t) / 2)) ((4 + 133437 * (p_s1.j - 2)) / 4)
+        have hmin := min_le_right (min (1 + 133444) ((2 + 133444 * p_s1.t) / 2)) ((4 + 133444 * (p_s1.j - 2)) / 4)
         exact ⟨by omega, le_max_right _ _⟩
       · exact ⟨by decide, by decide⟩
     have hch_s2 : Chamber3 c4_s2 := by
       unfold c4_s2 bjhLiftedCap Chamber3; dsimp only
-      have hmin := min_le_right (min (1 + 133437) ((2 + 133437 * p_s2.t) / 2)) ((4 + 133437 * (p_s2.j - 2)) / 4)
+      have hmin := min_le_right (min (1 + 133444) ((2 + 133444 * p_s2.t) / 2)) ((4 + 133444 * (p_s2.j - 2)) / 4)
       exact ⟨by omega, le_max_right _ _⟩
     have hch4 : Chamber3 c4_j := ⟨by
       have h1 := hch_s1.1; have h2 := hch_s2.1; dsimp only [c4_j]; omega, by
@@ -624,9 +624,9 @@ private theorem pure_sing_bound_77_assign {w_msg : I → K} {Γ Γ_sing : Finset
                 have h1 := shape_iter_separant_le hf_box k
                 exact ⟨h1.1.trans (by dsimp only [p_s1, pb]; omega), h1.2.1.trans (by dsimp only [p_s1]; omega),
                   h1.2.2.trans (by dsimp only [p_s1]; omega)⟩
-              have hbvp_s1 : ∀ x y m, m ∈ (bvpPoly 133442 (separant^[k] f) 133437 x y).support → Allowed3 c4_j m := by
-                have hc4_eq : c4_s1 = bjhLiftedCap p_s1 133437 := ite_eq_left ht1_2
-                exact fun x y => bvpPoly_allowed3_mono_r hp_s1 (by dsimp only [p_s1]; omega) hg_box (by omega : 133442 ≤ 133437 + 5)
+              have hbvp_s1 : ∀ x y m, m ∈ (bvpPoly 133441 (separant^[k] f) 133444 x y).support → Allowed3 c4_j m := by
+                have hc4_eq : c4_s1 = bjhLiftedCap p_s1 133444 := ite_eq_left ht1_2
+                exact fun x y => bvpPoly_allowed3_mono_r hp_s1 (by dsimp only [p_s1]; omega) hg_box (by omega : 133441 ≤ 133444 + 5)
                   (hc4_eq ▸ le_max_left _ _) (hc4_eq ▸ le_max_left _ _) (hc4_eq ▸ le_max_left _ _) x y
               have hsep_s1 : ∀ m ∈ (oldEmbedding (toGeneric (separant (separant^[k] f)))).support, Allowed3 c0 m := by
                 have hs := shape_separant_le hg_box
@@ -641,8 +641,8 @@ private theorem pure_sing_bound_77_assign {w_msg : I → K} {Γ Γ_sing : Finset
                 have h1 := shape_lowerFlow_le hb1 (by omega : 2 ≤ j1) hqb hqj
                 exact ⟨h1.1.trans (by dsimp only [p_s2, pb]; omega), h1.2.1, h1.2.2⟩
               by_cases hlfC : toGeneric (lowerFlow q_C) ∈ C4
-              · have hbvp_s2 : ∀ x y m, m ∈ (bvpPoly 133442 (lowerFlow q_C) 133437 x y).support → Allowed3 c4_j m :=
-                  fun x y => bvpPoly_allowed3_mono_r hp_s2 le_rfl hlf_box (by omega : 133442 ≤ 133437 + 5)
+              · have hbvp_s2 : ∀ x y m, m ∈ (bvpPoly 133441 (lowerFlow q_C) 133444 x y).support → Allowed3 c4_j m :=
+                  fun x y => bvpPoly_allowed3_mono_r hp_s2 le_rfl hlf_box (by omega : 133441 ≤ 133444 + 5)
                     (le_max_right _ _) (le_max_right _ _) (le_max_right _ _) x y
                 have hsep_s2 : ∀ m ∈ (oldEmbedding (toGeneric (separant (lowerFlow q_C)))).support, Allowed3 c0 m := by
                   have hs := shape_separant_le hlf_box
@@ -658,9 +658,9 @@ private theorem pure_sing_bound_77_assign {w_msg : I → K} {Γ Γ_sing : Finset
                 have h0 := row4_allowed3_of_box hlf_box m hm
                 have hc4s2_ge : p_s2.b ≤ c4_s2.1 ∧ p_s2.j ≤ c4_s2.2.1 := by
                   unfold c4_s2 bjhLiftedCap; dsimp only
-                  have hJ : p_s2.j ≤ 4 + 133437 * (p_s2.j - 2) := by dsimp only [p_s2]; omega
-                  have hB : p_s2.b ≤ max (1 + 133437 * (p_s2.b - 1)) (4 + 133437 * (p_s2.j - 2)) :=
-                    (by dsimp only [p_s2]; omega : p_s2.b ≤ 1 + 133437 * (p_s2.b - 1)).trans (le_max_left _ _)
+                  have hJ : p_s2.j ≤ 4 + 133444 * (p_s2.j - 2) := by dsimp only [p_s2]; omega
+                  have hB : p_s2.b ≤ max (1 + 133444 * (p_s2.b - 1)) (4 + 133444 * (p_s2.j - 2)) :=
+                    (by dsimp only [p_s2]; omega : p_s2.b ≤ 1 + 133444 * (p_s2.b - 1)).trans (le_max_left _ _)
                   exact ⟨hB, hJ⟩
                 exact allowed3_mono (hc4s2_ge.1.trans (le_max_right _ _)) (hc4s2_ge.2.trans (le_max_right _ _)) (Nat.zero_le _) h0
           · unfold VanishesTo at hvan; push Not at hvan
@@ -758,7 +758,7 @@ theorem sing_keep_good2b_bound_76 {w : I → K} {Γ Γ_sep : Finset K} {s : K �
     let c0 : BJHCap := (bf, jf, 0)
     let c0_sep : BJHCap := (max (pb - 1) (max (j1 - 3) 4), max (j1 - 3) 4, 0)
     let c2_s : BJHCap := (max bf (jf + 2), jf + 2, 1)
-    let c4_s2 : BJHCap := bjhLiftedCap ⟨max pb (j1 + 1), j1 + 1, 1⟩ 133437
+    let c4_s2 : BJHCap := bjhLiftedCap ⟨max pb (j1 + 1), j1 + 1, 1⟩ 133444
     have hS_ht : ∀ W ∈ S_sep, W.height = 2 := fun W hW => by
       have hWm := Ideal.mem_minimalPrimesFinset.mp (hS_sub hW)
       have hrel : IsRelPrime (toGeneric F) (toGeneric (separant F)) := by
