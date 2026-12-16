@@ -35,25 +35,25 @@ set_option maxRecDepth 8000
 set_option maxSynthPendingDepth 10
 set_option backward.isDefEq.respectTransparency false
 
-abbrev hits:ℕ:=179555
-abbrev degreeCap:ℕ:=134022
+abbrev hits:ℕ:=179526
+abbrev degreeCap:ℕ:=134088
 abbrev nodes:ℕ:=262144
 abbrev terminal:Shape:= ⟨2103,2921,644,277280⟩
 abbrev Box:=Fin 4 → ℕ
 abbrev Ideals:=Finset (Ideal Ambient)
 
-variable {u:P1.Words} {del:Finset I} {M:P1.ModelAt 34105 u del}
+variable {u:P1.Words} {del:Finset I} {M:P1.ModelAt 34163 u del}
   {Γ:Finset K}
 
-def word (M:P1.ModelAt 34105 u del) (i:I):L:=algebraMap K L (M.word i)
+def word (M:P1.ModelAt 34163 u del) (i:I):L:=algebraMap K L (M.word i)
 
-def incident (F:P1.FamilyAt 179555 M Γ) (J:Ideal Ambient):Finset K:=
+def incident (F:P1.FamilyAt 179526 M Γ) (J:Ideal Ambient):Finset K:=
   Γ.filter fun γ => OnJet J (M.label γ) (F.scalar γ)
 
-private theorem label_inj (M:P1.ModelAt 34105 u del):Function.Injective M.label:=
+private theorem label_inj (M:P1.ModelAt 34163 u del):Function.Injective M.label:=
   fun _ _ eq => sub_left_inj.mp eq
 
-private theorem scalar_bound (F:P1.FamilyAt 179555 M Γ) {γ:K} (hγ:γ ∈ Γ) :
+private theorem scalar_bound (F:P1.FamilyAt 179526 M Γ) {γ:K} (hγ:γ ∈ Γ) :
     (F.scalar γ).natDegree ≤ 131071 + M.overhead.toNat:=by
   rcases (F.mark γ hγ).scalar_degree with h | h
   · rw [h,natDegree_zero]
@@ -61,13 +61,13 @@ private theorem scalar_bound (F:P1.FamilyAt 179555 M Γ) {γ:K} (hγ:γ ∈ Γ) 
   · change ((F.scalar γ).natDegree:ℤ) ≤ 131071 + M.overhead at h
     omega
 
-private theorem degree_on (F:P1.FamilyAt 179555 M Γ) (hi:M.overhead.toNat ≤ 2951)
+private theorem degree_on (F:P1.FamilyAt 179526 M Γ) (hi:M.overhead.toNat ≤ 3017)
     {γ:K} (hγ:γ ∈ Γ): (F.scalar γ).natDegree ≤ degreeCap:=
   (scalar_bound F hγ).trans (Nat.add_le_add_left hi 131071)
 
 /- Count on the current regular subset. A common hit is recomputed here,
    even when some original marks were removed on a preceding visit. -/
-private theorem common_bound (F:P1.FamilyAt 179555 M Γ) (hi:M.overhead.toNat ≤ 2951)
+private theorem common_bound (F:P1.FamilyAt 179526 M Γ) (hi:M.overhead.toNat ≤ 3017)
     {T:Finset K} (sub:T ⊆ Γ) (many:1 < T.card) :
     (persistentNodes M.word T F.scalar).card ≤ degreeCap:=by
   obtain ⟨a,ha,b,hb,ne⟩:=one_lt_card.mp many
@@ -80,7 +80,7 @@ private theorem common_bound (F:P1.FamilyAt 179555 M Γ) (hi:M.overhead.toNat �
   intro i h
   rw [Polynomial.eval_sub,hits_persistent ha h,hits_persistent hb h,sub_self]
 
-private theorem incidence (F:P1.FamilyAt 179555 M Γ) {T:Finset K} (sub:T ⊆ Γ)
+private theorem incidence (F:P1.FamilyAt 179526 M Γ) {T:Finset K} (sub:T ⊆ Γ)
     (b:ℕ) (localBound: ∀ i:I,(∃ γ ∈ T,(F.scalar γ).eval (node i) ≠ M.word i) →
       (T.filter fun γ => (F.scalar γ).eval (node i) = M.word i).card ≤ b) :
     (hits - (persistentNodes M.word T F.scalar).card) * T.card ≤
@@ -115,7 +115,7 @@ private theorem incidence (F:P1.FamilyAt 179555 M Γ) {T:Finset K} (sub:T ⊆ Γ
     _ ≤ ∑ _i ∈ free,b:=sum_le_sum upper
     _ = _:=by rw [sum_const,smul_eq_mul,size]
 
-private theorem regular_bound (F:P1.FamilyAt 179555 M Γ) (hi:M.overhead.toNat ≤ 2951)
+private theorem regular_bound (F:P1.FamilyAt 179526 M Γ) (hi:M.overhead.toNat ≤ 3017)
     {T:Finset K} (sub:T ⊆ Γ) {g H n:ℕ} (hg:0 < g)
     (chart:RegularChart T F.scalar g H n) :
     hits * T.card ≤ 2 * nodes * degreeCap * taylorPower g * H + hits * g:=by
@@ -149,9 +149,9 @@ private theorem regular_bound (F:P1.FamilyAt 179555 M Γ) (hi:M.overhead.toNat �
           Nat.mul_le_mul_right _ (Nat.add_le_add_left one _)
         _ = _:=by rw [teq]; ring
     have slope:hits * t ≤ degreeCap * (hits - common.card):=by
-      change common.card ≤ 134022 at hc
-      change 179555 * max 1 (134022 - common.card) ≤ 134022 * (179555 - common.card)
-      by_cases short:134022 - common.card ≤ 1
+      change common.card ≤ 134088 at hc
+      change 179526 * max 1 (134088 - common.card) ≤ 134088 * (179526 - common.card)
+      by_cases short:134088 - common.card ≤ 1
       · rw [max_eq_left short]
         omega
       · rw [max_eq_right (le_of_not_ge short)]
@@ -171,10 +171,10 @@ private theorem regular_bound (F:P1.FamilyAt 179555 M Γ) (hi:M.overhead.toNat �
   · exact le_add_of_nonneg_of_le (Nat.zero_le _) (Nat.mul_le_mul_left _ (by omega))
 
 /-- The +1 in each section bound is absorbed by the positive Taylor power.
-The rate here is the numerator with denominator 179555. -/
+The rate here is the numerator with denominator 179526. -/
 def rateNum (g:ℕ):ℕ:= (hits + 2 * nodes * degreeCap) * taylorPower g
 
-theorem root_bound (F:P1.FamilyAt 179555 M Γ) (hi:M.overhead.toNat ≤ 2951)
+theorem root_bound (F:P1.FamilyAt 179526 M Γ) (hi:M.overhead.toNat ≤ 3017)
     {T:Finset K} (sub:T ⊆ Γ) {J:Ideal RootAmbient} {g H:ℕ}
     (hg:0 < g) (small:g ≤ 80) (curve:SmallRootCurve J g H)
     (marks: ∀ γ ∈ T,OnRoot J (M.label γ) (F.scalar γ)) :
@@ -262,7 +262,7 @@ private theorem mix_counts {a g d H n:ℕ} (ha:p + 1 ≤ 81 * a)
     _ = _:=by dsimp only [q]; ring
 
 /-- Price a moving component on its actual incident labels. -/
-theorem curve_bound (F:P1.FamilyAt 179555 M Γ) (hi:M.overhead.toNat ≤ 2951)
+theorem curve_bound (F:P1.FamilyAt 179526 M Γ) (hi:M.overhead.toNat ≤ 3017)
     {J:Ideal Ambient} (geom:CurveGeometry J) {a:ℕ} (ha:p + 1 ≤ 81 * a)
     (bound:seedLength J ≤ a) (hp:seedLength J < p) :
     (incident F J).card ≤ (a + 1) * seedLength J + beta a * yLength J:=by
@@ -328,7 +328,7 @@ private theorem through_cut {J:Ideal Ambient} {P:Jet} {z:K} {S:Polynomial K}
 
 /-- Local cost before summing over failed parents. Only incident marks
 need to vanish, so this also applies at an earlier derivative visit. -/
-theorem proper_cut_bound (F:P1.FamilyAt 179555 M Γ) (hi:M.overhead.toNat ≤ 2951)
+theorem proper_cut_bound (F:P1.FamilyAt 179526 M Γ) (hi:M.overhead.toNat ≤ 3017)
     {s:Shape} (sl:s.J ≤ s.B) {J:Ideal Ambient} (act:Active J)
     {P:Jet} (caps:RowCaps P s) (proper:toJet P ∉ J)
     (zero: ∀ γ ∈ incident F J,jetAt P (M.label γ) (F.scalar γ) = 0)
@@ -416,11 +416,11 @@ theorem reprice {A B:Ideals} (sub:B ⊆ A) {cap:Box} (fit:Fits A cap)
       rw [← Nat.add_mul,eq]
     _ ≤ _:=Nat.add_le_add_left (dot_mono _ fit) _
 
-def losses (F:P1.FamilyAt 179555 M Γ) (A B:Ideals):Finset K:=
+def losses (F:P1.FamilyAt 179526 M Γ) (A B:Ideals):Finset K:=
   (A \ B).biUnion (incident F)
 
 /-- A single proper cutter is required per failed ideal, not per label. -/
-theorem visit_bound (F:P1.FamilyAt 179555 M Γ) (hi:M.overhead.toNat ≤ 2951)
+theorem visit_bound (F:P1.FamilyAt 179526 M Γ) (hi:M.overhead.toNat ≤ 3017)
     {A B:Ideals} (sub:B ⊆ A) (active: ∀ J ∈ A,Active J)
     {cap:Box} (fit:Fits A cap) {s:Shape} (sl:s.J ≤ s.B)
     {a:ℕ} (ha:p + 1 ≤ 81 * a)
@@ -587,7 +587,7 @@ abbrev ownerBank:Shape:= { terminal with U:=45000 }
 /-- The affine tail has 34 - 9 required sheets. Reserve 116 gives
 order 117, with 25 * 117 > 2921. -/
 theorem Parents.owner_order (R:Parents Crt w A S) {q:Surface} (hq:q ∈ S)
-    (hi:h ≤ 2951) {P:Jet}
+    (hi:h ≤ 3017) {P:Jet}
     (mem:P ∈ evaluated Crt w ownerBank (ownerBank.m * hits - 1 - 2 * h * 116)) :
     K1_14_3.OrderAt q P 117:=by
   have fit:inside ownerBank terminal:= ⟨by decide,le_rfl,le_rfl,by decide⟩
@@ -598,17 +598,17 @@ theorem Parents.owner_order (R:Parents Crt w A S) {q:Surface} (hq:q ∈ S)
   exact R.order hq fit (by decide:116 + 1 < p) cut mem
 
 /-- One adjacent chart for the full family. All restricted groups use it. -/
-structure Chart (F:P1.FamilyAt 179555 M Γ) where
+structure Chart (F:P1.FamilyAt 179526 M Γ) where
   poles:PoleData M.overhead.toNat
   crt:CRTLift poles
   regular: ∀ j i,(poles.block j).eval (nodeL i) ≠ 0
   residues: ∀ γ ∈ Γ,MarkResidues poles (M.label γ) (F.scalar γ)
 
-theorem chart_exists (F:P1.FamilyAt 179555 M Γ):Nonempty (Chart F):=by
+theorem chart_exists (F:P1.FamilyAt 179526 M Γ):Nonempty (Chart F):=by
   obtain ⟨poles,⟨crt⟩,regular,res⟩:=Lower6960.Far6978PoleChart.of_family M F
   exact ⟨⟨poles,crt,regular,res⟩⟩
 
-variable {F:P1.FamilyAt 179555 M Γ}
+variable {F:P1.FamilyAt 179526 M Γ}
 
 /-- Lift a failure at the full cutoff on the original chart and supports. -/
 theorem failed_on_family (C:Chart F) {J:Ideal Ambient} (pr:J.IsPrime)
@@ -647,7 +647,7 @@ def Group.credit (G:Group) (S:Finset Surface):ℕ:=
 
 /-- Each group's charge is the increase on its incoming cap. The remaining
 credit refers to the precise set of passing ideals, even for an empty set. -/
-theorem terminal_group (C:Chart F) (hi:M.overhead.toNat ≤ 2951) (G:Group) :
+theorem terminal_group (C:Chart F) (hi:M.overhead.toNat ≤ 3017) (G:Group) :
     ∃ S:Finset Surface,Parents C.crt (word M) G.live S ∧
       (losses F G.live (sources S)).card + G.credit S ≤ dot G.prior (mass G.live) + G.extra:=by
   obtain ⟨S,R⟩:=make_parents C.crt (word M) G.live G.geom
@@ -666,7 +666,7 @@ theorem terminal_group (C:Chart F) (hi:M.overhead.toNat ≤ 2951) (G:Group) :
 
 /-- Coverage records the identity of the incident ideal as well as its
 polynomial consequences. -/
-def OnSurface (F:P1.FamilyAt 179555 M Γ) (q:Surface) (γ:K):Prop:=
+def OnSurface (F:P1.FamilyAt 179526 M Γ) (q:Surface) (γ:K):Prop:=
   OnJet (origin q) (M.label γ) (F.scalar γ) ∧
     ∀ P ∈ q.asIdeal,jetAt P (M.label γ) (F.scalar γ) = 0
 
@@ -682,7 +682,7 @@ private theorem pay_or_keep {γ:K} (hγ:γ ∈ Γ) {J:Ideal Ambient}
 /-- Merge main and rescue without discarding the group-specific sources.
 Both incoming masses have already been paid at their respective old prices.
 The same ideal or label can occur in both groups. -/
-theorem paid_surfaces (C:Chart F) (hi:M.overhead.toNat ≤ 2951)
+theorem paid_surfaces (C:Chart F) (hi:M.overhead.toNat ≤ 3017)
     (left right:Group) (old:Finset K) {budget:ℕ}
     (prepaid:old.card + dot left.prior (mass left.live) +
       dot right.prior (mass right.live) ≤ budget)
@@ -798,7 +798,7 @@ open P1_7_4_1 (SectionGeometry)
 
 /-- Input from the fixed-equation estimate. Only scalar equations occur
 here, without any hypothesis about the terminal surfaces. -/
-structure FixedCosts (F:P1.FamilyAt 179555 M Γ) (cap v:Box):Prop where
+structure FixedCosts (F:P1.FamilyAt 179526 M Γ) (cap v:Box):Prop where
   point:1 ≤ v 0
   seed:p + 1 ≤ v 2
   direct:1 ≤ v 3
@@ -916,8 +916,8 @@ open Lower6960.PrefixRows (power_caps contact_of_crt)
 
 /-- Keep precisely the original witnesses on a subset such as the
 complement of the exceptional graph. -/
-def restrictFamily (F:P1.FamilyAt 179555 M Γ) {U:Finset K} (sub:U ⊆ Γ) :
-    P1.FamilyAt 179555 M U:=
+def restrictFamily (F:P1.FamilyAt 179526 M Γ) {U:Finset K} (sub:U ⊆ Γ) :
+    P1.FamilyAt 179526 M U:=
   ⟨F.scalar,fun γ m => F.mark γ (sub m),F.distinct.mono sub⟩
 
 def Chart.restrict (C:Chart F) {U:Finset K} (sub:U ⊆ Γ) :
@@ -937,7 +937,7 @@ theorem Chart.contact (C:Chart F) {s:Shape} {W r:ℕ} {P:Jet}
     rw [word,liftPoly,nodeL,Polynomial.eval_map,Polynomial.eval₂_hom]
     exact congrArg (algebraMap K L) (B.scalar_hits i hi)
 
-def MarkContact (F:P1.FamilyAt 179555 M Γ) (P:Jet) (l:ℕ):Prop:=
+def MarkContact (F:P1.FamilyAt 179526 M Γ) (P:Jet) (l:ℕ):Prop:=
   ∀ γ ∈ Γ,Native (RingHom.ker (jetMarkHom (M.label γ) (F.scalar γ))) l P
 
 theorem derivative_loss {J:Ideal Ambient} {P:Jet} {s:Shape} {l:ℕ}
@@ -958,7 +958,7 @@ theorem derivative_loss {J:Ideal Ambient} {P:Jet} {s:Shape} {l:ℕ}
 
 /-- Rescue at a further avoiding row. The membership of G is inherited
 from the actual first pair. Native is tested afresh on every prime. -/
-theorem rescue_visit (C:Chart F) (hi:M.overhead.toNat ≤ 2951)
+theorem rescue_visit (C:Chart F) (hi:M.overhead.toNat ≤ 3017)
     {G Q:Jet} {s t:Shape} {r W:ℕ} (irr:Irreducible G) (avoid: ¬G ∣ Q)
     (gs:RowCaps G s) (js:s.J ≤ s.B) (jt:t.J ≤ t.B)
     (row:Q ∈ evaluated C.crt (word M) t W)
@@ -1031,7 +1031,7 @@ theorem pair_failure {P Q:Jet} {l n:ℕ}
 
 /-- Charge the first pair at a shape containing both rows. On later pairs
 the helper can already have passed on the entire incoming set. -/
-theorem pair_visit (hi:M.overhead.toNat ≤ 2951) {P Q:Jet} {l n:ℕ}
+theorem pair_visit (hi:M.overhead.toNat ≤ 3017) {P Q:Jet} {l n:ℕ}
     (marksP:MarkContact F P l) (marksQ:MarkContact F Q n)
     {s:Shape} (cp:RowCaps P s) (np:P ≠ 0) (positive:1 ≤ s.J) (sl:s.J ≤ s.B)
     (helper:RowCaps Q s ∨ ∀ J ∈ A,Native J n Q)
@@ -1126,7 +1126,7 @@ theorem pair_mass {P Q:Jet} {s t:Shape} {l n:ℕ}
 
 /-- A finite history of parent tests. The earlier main and rescue
 histories may have different lengths and different mark sets. -/
-structure Visits (F:P1.FamilyAt 179555 M Γ) where
+structure Visits (F:P1.FamilyAt 179526 M Γ) where
   count:ℕ
   live:ℕ → Ideals
   cap:ℕ → Box
@@ -1168,7 +1168,7 @@ def initialFee (R:Visits F):ℕ:=dot (R.prior 0) (mass (R.live 0))
 def fee (R:Visits F):ℕ:=R.initialFee + (∑ i ∈ range R.count,R.stepFee i)
 def deleted (R:Visits F):Finset K:=losses F (R.live 0) R.result.live
 
-private theorem split_losses (F:P1.FamilyAt 179555 M Γ) (A B C:Ideals) :
+private theorem split_losses (F:P1.FamilyAt 179526 M Γ) (A B C:Ideals) :
     (losses F A C).card ≤ (losses F A B).card + (losses F B C).card:=by
   refine (card_le_card ?_).trans (card_union_le (losses F A B) (losses F B C))
   intro γ mem
@@ -1178,7 +1178,7 @@ private theorem split_losses (F:P1.FamilyAt 179555 M Γ) (A B C:Ideals) :
   · exact mem_union.mpr (Or.inr (mem_biUnion.mpr ⟨J,mem_sdiff.mpr ⟨b,c⟩,mark⟩))
   · exact mem_union.mpr (Or.inl (mem_biUnion.mpr ⟨J,mem_sdiff.mpr ⟨a,b⟩,mark⟩))
 
-theorem account (R:Visits F) (hi:M.overhead.toNat ≤ 2951) :
+theorem account (R:Visits F) (hi:M.overhead.toNat ≤ 3017) :
     R.deleted.card + dot R.result.prior (mass R.result.live) ≤ R.fee:=by
   have prefixBound (n:ℕ) (hn:n ≤ R.count) :
       (losses F (R.live 0) (R.live n)).card + dot (R.prior n) (mass (R.live n)) ≤
@@ -1214,7 +1214,7 @@ end Visits
 /-- Start with an initial incident-ideal cover on two possibly overlapping
 subfamilies. Run their histories, then impose the universal terminal bank on
 the common chart. The input cover has no Pass or projected-product premise. -/
-theorem paid_of_visits (C:Chart F) (hi:M.overhead.toNat ≤ 2951)
+theorem paid_of_visits (C:Chart F) (hi:M.overhead.toNat ≤ 3017)
     {U V:Finset K} (su:U ⊆ Γ) (sv:V ⊆ Γ)
     (left:Visits (restrictFamily F su)) (right:Visits (restrictFamily F sv))
     (old:Finset K)

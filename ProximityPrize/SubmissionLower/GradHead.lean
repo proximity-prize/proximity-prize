@@ -202,56 +202,56 @@ private theorem headSlice36_39 : spv (sumSP_rem headGradeSP 10440 870) = 1988008
 
 private theorem headSlice39_40 : spv (sumSP_rem headGradeSP 11310 290) = 6435329908826185440 := by decide +kernel
 
-private theorem headSlice40_41 : spv (sumSP_rem headGradeSP 11600 290) = 6320219386375873752 := by decide +kernel
+private theorem headSlice40_41 : spv (sumSP_rem headGradeSP 11600 290) = 6320222402473865136 := by decide +kernel
 
-private theorem headSlice41_42 : spv (sumSP_rem headGradeSP 11890 290) = 6196035428051650344 := by decide +kernel
+private theorem headSlice41_42 : spv (sumSP_rem headGradeSP 11890 290) = 6196042686603761736 := by decide +kernel
 
-private theorem headSlice40_42 : spv (sumSP_rem headGradeSP 11600 580) = 12516254814427524096 := 
-  add_rem_slices headGradeSP 11600 290 290 6320219386375873752 6196035428051650344 headSlice40_41 headSlice41_42
+private theorem headSlice40_42 : spv (sumSP_rem headGradeSP 11600 580) = 12516265089077626872 :=
+  add_rem_slices headGradeSP 11600 290 290 6320222402473865136 6196042686603761736 headSlice40_41 headSlice41_42
 
-private theorem headSlice39_42 : spv (sumSP_rem headGradeSP 11310 870) = 18951584723253709536 := 
-  add_rem_slices headGradeSP 11310 290 580 6435329908826185440 12516254814427524096 headSlice39_40 headSlice40_42
+private theorem headSlice39_42 : spv (sumSP_rem headGradeSP 11310 870) = 18951594997903812312 :=
+  add_rem_slices headGradeSP 11310 290 580 6435329908826185440 12516265089077626872 headSlice39_40 headSlice40_42
 
-private theorem headSlice36_42 : spv (sumSP_rem headGradeSP 10440 1740) = 38831669240697292560 := 
-  add_rem_slices headGradeSP 10440 870 870 19880084517443583024 18951584723253709536 headSlice36_39 headSlice39_42
+private theorem headSlice36_42 : spv (sumSP_rem headGradeSP 10440 1740) = 38831679515347395336 :=
+  add_rem_slices headGradeSP 10440 870 870 19880084517443583024 18951594997903812312 headSlice36_39 headSlice39_42
 
-private theorem headSlice42_43 : spv (sumSP_rem headGradeSP 12180 290) = 6064370795425159824 := by decide +kernel
+private theorem headSlice42_43 : spv (sumSP_rem headGradeSP 12180 290) = 6064387970774847672 := by decide +kernel
 
-private theorem headSlice43_44 : spv (sumSP_rem headGradeSP 12470 290) = 5926726192185624264 := by decide +kernel
+private theorem headSlice43_44 : spv (sumSP_rem headGradeSP 12470 290) = 5926764480604722936 := by decide +kernel
 
-private theorem headSlice44_45 : spv (sumSP_rem headGradeSP 12760 290) = 5784510931270187064 := by decide +kernel
+private theorem headSlice44_45 : spv (sumSP_rem headGradeSP 12760 290) = 5784588192655387536 := by decide +kernel
 
-private theorem headSlice43_45 : spv (sumSP_rem headGradeSP 12470 580) = 11711237123455811328 := 
-  add_rem_slices headGradeSP 12470 290 290 5926726192185624264 5784510931270187064 headSlice43_44 headSlice44_45
+private theorem headSlice43_45 : spv (sumSP_rem headGradeSP 12470 580) = 11711352673260110472 :=
+  add_rem_slices headGradeSP 12470 290 290 5926764480604722936 5784588192655387536 headSlice43_44 headSlice44_45
 
-private theorem headSlice42_45 : spv (sumSP_rem headGradeSP 12180 870) = 17775607918880971152 := 
-  add_rem_slices headGradeSP 12180 290 580 6064370795425159824 11711237123455811328 headSlice42_43 headSlice43_45
+private theorem headSlice42_45 : spv (sumSP_rem headGradeSP 12180 870) = 17775740644034958144 :=
+  add_rem_slices headGradeSP 12180 290 580 6064387970774847672 11711352673260110472 headSlice42_43 headSlice43_45
 
-private theorem headSlice45_46 : spv (sumSP_rem headGradeSP 13050 290) = 5639043040325065776 := by decide +kernel
+private theorem headSlice45_46 : spv (sumSP_rem headGradeSP 13050 290) = 5639184834433241472 := by decide +kernel
 
-private theorem headSlice46_47 : spv (sumSP_rem headGradeSP 13340 290) = 5491549229270967096 := by decide +kernel
+private theorem headSlice46_47 : spv (sumSP_rem headGradeSP 13340 290) = 5491789884389084736 := by decide +kernel
 
-private theorem headSlice47_48 : spv (sumSP_rem headGradeSP 13630 290) = 5343164836071897144 := by decide +kernel
+private theorem headSlice47_48 : spv (sumSP_rem headGradeSP 13630 290) = 5343548571918117336 := by decide +kernel
 
-private theorem headSlice46_48 : spv (sumSP_rem headGradeSP 13340 580) = 10834714065342864240 := 
-  add_rem_slices headGradeSP 13340 290 290 5491549229270967096 5343164836071897144 headSlice46_47 headSlice47_48
+private theorem headSlice46_48 : spv (sumSP_rem headGradeSP 13340 580) = 10835338456307202072 :=
+  add_rem_slices headGradeSP 13340 290 290 5491789884389084736 5343548571918117336 headSlice46_47 headSlice47_48
 
-private theorem headSlice45_48 : spv (sumSP_rem headGradeSP 13050 870) = 16473757105667930016 := 
-  add_rem_slices headGradeSP 13050 290 580 5639043040325065776 10834714065342864240 headSlice45_46 headSlice46_48
+private theorem headSlice45_48 : spv (sumSP_rem headGradeSP 13050 870) = 16474523290740443544 :=
+  add_rem_slices headGradeSP 13050 290 580 5639184834433241472 10835338456307202072 headSlice45_46 headSlice46_48
 
-private theorem headSlice42_48 : spv (sumSP_rem headGradeSP 12180 1740) = 34249365024548901168 := 
-  add_rem_slices headGradeSP 12180 870 870 17775607918880971152 16473757105667930016 headSlice42_45 headSlice45_48
+private theorem headSlice42_48 : spv (sumSP_rem headGradeSP 12180 1740) = 34250263934775401688 :=
+  add_rem_slices headGradeSP 12180 870 870 17775740644034958144 16474523290740443544 headSlice42_45 headSlice45_48
 
-private theorem headSlice36_48 : spv (sumSP_rem headGradeSP 10440 3480) = 73081034265246193728 := 
-  add_rem_slices headGradeSP 10440 1740 1740 38831669240697292560 34249365024548901168 headSlice36_42 headSlice42_48
+private theorem headSlice36_48 : spv (sumSP_rem headGradeSP 10440 3480) = 73081943450122797024 :=
+  add_rem_slices headGradeSP 10440 1740 1740 38831679515347395336 34250263934775401688 headSlice36_42 headSlice42_48
 
-private theorem headSlice24_48 : spv (sumSP_rem headGradeSP 6960 6960) = 151430821534105417968 := 
-  add_rem_slices headGradeSP 6960 3480 3480 78349787268859224240 73081034265246193728 headSlice24_36 headSlice36_48
+private theorem headSlice24_48 : spv (sumSP_rem headGradeSP 6960 6960) = 151431730718982021264 :=
+  add_rem_slices headGradeSP 6960 3480 3480 78349787268859224240 73081943450122797024 headSlice24_36 headSlice36_48
 
-private theorem headSlice0_48 : spv (sumSP_rem headGradeSP 0 13920) = 192415694227420520184 := 
-  add_rem_slices headGradeSP 0 6960 6960 40984872693315102216 151430821534105417968 headSlice0_24 headSlice24_48
+private theorem headSlice0_48 : spv (sumSP_rem headGradeSP 0 13920) = 192416603412297123480 :=
+  add_rem_slices headGradeSP 0 6960 6960 40984872693315102216 151431730718982021264 headSlice0_24 headSlice24_48
 
-theorem headRemAll_check : spv headRemAll = 192415694227420520184 := headSlice0_48
+theorem headRemAll_check : spv headRemAll = 192416603412297123480 := headSlice0_48
 theorem sum_fin_prod_prefix {M N K : ℕ} (hKM : K ≤ M)
     (f : Fin M × Fin N → ℕ) (g : ℕ → ℕ → ℕ) (cut : ℕ → ℕ) (hcut : ∀ q < K, cut q ≤ N)
     (hmatch : ∀ (x : Fin M) (y : Fin N), x.val < K → f (x, y) = g x.val y.val)

@@ -156,9 +156,9 @@ theorem num_fits {F:Row 4} {b j:ℕ} (hb:2 ≤ b) (hj:3 ≤ j)
       (by decide) (by decide) (by decide) n
 
 theorem test_fits {F:Row 4} (hb:2 ≤ deg (rowMap F)) (hj:3 ≤ idx (rowMap F)) (i:ℕ) :
-    testRow F i ∈ (chartSlices GenericField hb hj).space (133480+i):=by
-  have h:=num_fits hb hj (fit_self hb hj) (133476+i)
-  rw [show 133476+i+4 = 133480+i by omega] at h
+    testRow F i ∈ (chartSlices GenericField hb hj).space (133500+i):=by
+  have h:=num_fits hb hj (fit_self hb hj) (133496+i)
+  rw [show 133496+i+4 = 133500+i by omega] at h
   exact h
 
 def prefixAt {w:I → K} {s:Scalar} {Δ:Labels} {F:Row 4}

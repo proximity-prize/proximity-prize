@@ -16,11 +16,11 @@ noncomputable section
 open Part28 (mass supportSize)
 open Proof04 (pol4)
 
-def base (b j:ℕ):=2090100000000000 * (b + 5*j) / 121
-def extra (b j:ℕ):=420900000000000 * (b + 5*j) / 63
+def base (b j:ℕ):=250000000000000 * (b + 36*j) / 121
+def extra (b j:ℕ):=790000000000000 * (b + 5*j) / 63
 def fee (b j e:ℕ):=base b j + if e ≤ 89 then extra b j else 0
 
-def lam:ℝ:=262144 * 133480 / 179555
+def lam:ℝ:=262144 * 133500 / 179536
 def curve (b:ℕ):ℝ:= (b:ℝ)^2 * (2*lam+1)
 def sr (b j:ℕ):ℝ:=2*lam*(Part26.q0 b j:ℝ)/4
 def rr (b j e:ℕ):ℝ:=2*lam*((Part26.q0 b j:ℝ)+2) / ((e:ℝ)-1)
@@ -29,8 +29,11 @@ def graphSize (b j:ℕ):=pol4 ![b,j] ![b,j] ![b,j+1]
 def singularSize (b j:ℕ):=pol4 ![b,j+1] ![b,j] ![b-1,j-3]
 def companionSize (b j:ℕ):=pol4 ![b,j+1] ![b,j] ![32160,13920]
 
+def edge93 (b:ℕ):ℝ:=min ((↑(b^2:ℕ):ℝ)*curve b) 300000000000000
+def price93 (b j e:ℕ):ℝ:=if e≤89 then sr b j else lam*(Part26.q0 b j:ℝ)/4
+
 def highCost (b j e:ℕ):ℝ:=
-  (↑(b^2-1:ℕ):ℝ) * curve b + sr b j * singularSize b j +
+  edge93 b + price93 b j e * singularSize b j +
     rr b j e * companionSize b j
 
 def delayed (b j e:ℕ):Prop:=
@@ -40,8 +43,8 @@ def delayed (b j e:ℕ):Prop:=
 direct chart and the full ordinary pair bound for its boundary. -/
 def Covers (a i b j:ℕ):Prop:=
   ∀ x y,a ≤ x → i ≤ y → x ≤ b → y ≤ j → y ≤ 3*x →
-    (↑(x^2:ℕ):ℝ) * curve x ≤ base x y ∧
-    (↑(x^2:ℕ):ℝ) * curve x + sr x y * graphSize x y ≤ base x y ∧
+    edge93 x ≤ base x y ∧
+    edge93 x + sr x y * graphSize x y ≤ base x y ∧
     ∀ e,11 ≤ e → delayed x y e → highCost x y e ≤ fee x y e
 
 section Wall
@@ -141,17 +144,20 @@ section Numbers
 
 def den (a i:ℕ):=a * max 1 i
 def num (a i:ℕ):=max (32160 * max 1 i) (13920 * a)
-def scale (a i:ℕ):=144 * 179555 * den a i
-def unitCost (a i b:ℕ):=b*b*144*(2*(262144*133480)+179555)*den a i
-def shortCost (a i n:ℕ):=2*(262144*133480)*num a i*n
-def longCost (a i n:ℕ):=8*(262144*133480)*(num a i+2*den a i)*n
+def scale (a i:ℕ):=144 * 179536 * den a i
+def unitCost (a i b:ℕ):=b*b*144*(2*(262144*133500)+179536)*den a i
+def shortCost (a i n:ℕ):=2*(262144*133500)*num a i*n
+def longCost (a i n:ℕ):=8*(262144*133500)*(num a i+2*den a i)*n
+
+def edgeBill (a i b:ℕ):=min (b^2*unitCost a i b) (300000000000000*scale a i)
+def discCost (a i n:ℕ):=(262144*133500)*num a i*n
 
 def graphBill (a i b j:ℕ):=
-  b^2*unitCost a i b +
+  edgeBill a i b +
     shortCost a i (polBound a i b j 0 a (i+1) b (j+1))
-def singBill (a i b j:ℕ):=
-  (b^2-1)*unitCost a i b +
-    shortCost a i (polBound a i b j 1 (a-1) (i-3) (b-1) (j-3))
+def singBill (a i b j e:ℕ):=
+  edgeBill a i b +
+    (if e≤89 then shortCost else discCost) a i (polBound a i b j 1 (a-1) (i-3) (b-1) (j-3))
 def regBill (a i b j:ℕ):=
   longCost a i (polBound a i b j 1 32160 13920 32160 13920)
 
@@ -159,9 +165,9 @@ def Checked (a i b j d:ℕ):Prop:=
   0 < a ∧ 11 ≤ d ∧
   (d = 11 ∨ 81 * 101794^5 < 10 * 131^3 * ((a+5*i)*(mass-(d-1)*supportSize))) ∧
   graphBill a i b j ≤ base a i * scale a i ∧
-  singBill a i b j * (max 90 d - 1) + regBill a i b j ≤
+  singBill a i b j 90 * (max 90 d - 1) + regBill a i b j ≤
     base a i * scale a i * (max 90 d - 1) ∧
-  (90 ≤ d ∨ singBill a i b j * (d - 1) + regBill a i b j ≤
+  (90 ≤ d ∨ singBill a i b j 11 * (d - 1) + regBill a i b j ≤
     (base a i + extra a i) * scale a i * (d - 1))
 
 variable {a i b j x y d e:ℕ}
@@ -191,8 +197,8 @@ private theorem curve_bound (a i:ℕ) (hb:x ≤ b) :
     (scale a i:ℝ) * curve x ≤ unitCost a i b:=by
   unfold curve unitCost scale lam
   simp only [Nat.cast_mul,Nat.cast_add,Nat.cast_ofNat]
-  refine le_trans ?_ (show (x:ℝ)*x*144*(2*(262144*133480)+179555)*(den a i:ℝ) ≤
-    (b:ℝ)*b*144*(2*(262144*133480)+179555)*(den a i:ℝ) by gcongr)
+  refine le_trans ?_ (show (x:ℝ)*x*144*(2*(262144*133500)+179536)*(den a i:ℝ) ≤
+    (b:ℝ)*b*144*(2*(262144*133500)+179536)*(den a i:ℝ) by gcongr)
   exact le_of_eq (by ring)
 
 private theorem short_bound {n:ℕ} {p:ℝ} (h:0 < a) (ha:a ≤ x) (hi:i ≤ y)
@@ -207,7 +213,21 @@ private theorem short_bound {n:ℕ} {p:ℝ} (h:0 < a) (ha:a ≤ x) (hi:i ≤ y)
   have ht:=hp.trans (mul_le_mul_of_nonneg_right hq (Nat.cast_nonneg _))
   unfold shortCost scale sr lam
   simp only [Nat.cast_mul,Nat.cast_ofNat]
-  linear_combination (2*(262144*133480)) * ht
+  linear_combination (2*(262144*133500)) * ht
+
+private theorem disc_bound {n:ℕ} {p:ℝ} (h:0 < a) (ha:a ≤ x) (hi:i ≤ y)
+    (hc:36 * p ≤ n) :
+    (scale a i:ℝ) * (lam*(Part26.q0 x y:ℝ)/4 * p) ≤ discCost a i n:=by
+  have hq:=q_bound h ha hi
+  have hq0: (0:ℝ) ≤ (Part26.q0 x y:ℝ):=by
+    exact_mod_cast (show (0:ℚ) ≤ Part26.q0 x y from
+      le_trans (by positivity: (0:ℚ) ≤ 32160 / (x:ℚ)) (le_max_left _ _))
+  have hp:=mul_le_mul_of_nonneg_left hc
+    (mul_nonneg hq0 (Nat.cast_nonneg (α:=ℝ) (den a i)))
+  have ht:=hp.trans (mul_le_mul_of_nonneg_right hq (Nat.cast_nonneg _))
+  unfold discCost scale lam
+  simp only [Nat.cast_mul,Nat.cast_ofNat]
+  linear_combination (262144*133500) * ht
 
 private theorem long_bound {n:ℕ} {p:ℝ} (h:0 < a) (ha:a ≤ x) (hi:i ≤ y)
     (he:11 ≤ e) (hc:36 * p ≤ n) :
@@ -226,7 +246,7 @@ private theorem long_bound {n:ℕ} {p:ℝ} (h:0 < a) (ha:a ≤ x) (hi:i ≤ y)
   rw [Nat.cast_sub (show 1 ≤ e by omega),Nat.cast_one,
     mul_assoc,mul_right_comm _ p,div_mul_cancel₀ _ (sub_ne_zero.mpr he'.ne')]
   simp only [Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat]
-  linear_combination (8*(262144*133480)) * ht
+  linear_combination (8*(262144*133500)) * ht
 
 private theorem widen {u v n t:ℕ} (hd:0 < d) (he:d ≤ e)
     (h:u*d + v ≤ n*d) (hnt:n ≤ t):u*e + v ≤ t*e:=by
@@ -245,6 +265,15 @@ private theorem costCurve {m n:ℕ} (a i:ℕ) (hb:x ≤ b) (hm:m ≤ n) :
   rw [Nat.cast_mul,mul_left_comm]
   exact (mul_le_mul_of_nonneg_left (curve_bound a i hb) (Nat.cast_nonneg _)).trans
     (mul_le_mul_of_nonneg_right (Nat.cast_le.mpr hm) (Nat.cast_nonneg _))
+
+private theorem costEdge (a i:ℕ) (hb:x ≤ b) :
+    (scale a i:ℝ) * edge93 x ≤ (edgeBill a i b:ℝ):=by
+  rw [edgeBill,Nat.cast_min]
+  refine le_min ?_ ?_
+  · exact (mul_le_mul_of_nonneg_left (min_le_left _ _) (Nat.cast_nonneg _)).trans
+      (costCurve a i hb (Nat.pow_le_pow_left hb 2))
+  · rw [Nat.cast_mul,mul_comm]
+    exact mul_le_mul_of_nonneg_right (min_le_right _ _) (Nat.cast_nonneg _)
 
 set_option maxHeartbeats 4500000 in
 theorem tile (d:ℕ) (hc:Checked a i b j d):Covers a i b j:=by
@@ -267,11 +296,11 @@ theorem tile (d:ℕ) (hc:Checked a i b j d):Covers a i b j:=by
     rw [mul_comm,← Nat.cast_mul]
     exact Nat.cast_le.mpr gl
   refine ⟨le_of_mul_le_mul_left ?_ hs,le_of_mul_le_mul_left ?_ hs,?_⟩
-  · exact (costCurve a i hb (Nat.pow_le_pow_left hb 2)).trans ((Nat.cast_le.mpr
-      (show b^2*unitCost a i b ≤ graphBill a i b j from Nat.le_add_right _ _)).trans gc)
+  · exact (costEdge a i hb).trans ((Nat.cast_le.mpr
+      (show edgeBill a i b ≤ graphBill a i b j from Nat.le_add_right _ _)).trans gc)
   · refine le_trans ?_ gc
     rw [mul_add,graphBill,Nat.cast_add]
-    refine add_le_add (costCurve a i hb (Nat.pow_le_pow_left hb 2)) (short_bound ha0 ha hi ?_)
+    refine add_le_add (costEdge a i hb) (short_bound ha0 ha hi ?_)
     have hp:=polar_bound ha hi hb hj hy (by decide:0 ≤ 1) ha
       (Nat.add_le_add_right hi 1) hb (Nat.add_le_add_right hj 1)
     rw [Nat.add_zero] at hp
@@ -288,10 +317,10 @@ theorem tile (d:ℕ) (hc:Checked a i b j d):Covers a i b j:=by
     exact (Nat.mul_le_mul_left _ (Nat.mul_le_mul (show a+5*i ≤ x+5*y by omega)
       (Nat.sub_le_sub_left hp mass))).trans heq
   have he' : (0:ℝ) < (↑(e-1:ℕ):ℝ):=Nat.cast_pos.mpr (by omega)
-  have bill:singBill a i b j * (e-1) + regBill a i b j ≤
+  have bill:singBill a i b j e * (e-1) + regBill a i b j ≤
       fee x y e * scale a i * (e-1):=by
-    unfold fee
-    split
+    unfold fee singBill
+    split_ifs
     · exact widen (by omega:0 < d-1) (by omega)
         (hextra.resolve_left (by omega))
         (Nat.mul_le_mul_right _ (Nat.add_le_add hbfee hexfee))
@@ -299,15 +328,19 @@ theorem tile (d:ℕ) (hc:Checked a i b j d):Covers a i b j:=by
       exact widen (by omega:0 < max 90 d - 1) (by omega) hbase
         (Nat.mul_le_mul_right _ hbfee)
   have hsing :
-      (scale a i:ℝ)*((↑(x^2-1:ℕ):ℝ)*curve x + sr x y * singularSize x y) ≤
-        singBill a i b j:=by
+      (scale a i:ℝ)*(edge93 x + price93 x y e * singularSize x y) ≤
+        singBill a i b j e:=by
     rw [mul_add,singBill,Nat.cast_add]
-    refine add_le_add (costCurve a i hb (Nat.sub_le_sub_right (Nat.pow_le_pow_left hb 2) 1))
-      (short_bound ha0 ha hi ?_)
-    unfold singularSize
-    exact polar_bound ha hi hb hj hy (le_refl 1)
-      (Nat.sub_le_sub_right ha 1) (Nat.sub_le_sub_right hi 3)
-      (Nat.sub_le_sub_right hb 1) (Nat.sub_le_sub_right hj 3)
+    refine add_le_add (costEdge a i hb) ?_
+    have hp : 36 * singularSize x y ≤
+        polBound a i b j 1 (a-1) (i-3) (b-1) (j-3):=
+      polar_bound ha hi hb hj hy (le_refl 1)
+        (Nat.sub_le_sub_right ha 1) (Nat.sub_le_sub_right hi 3)
+        (Nat.sub_le_sub_right hb 1) (Nat.sub_le_sub_right hj 3)
+    unfold price93
+    split_ifs
+    · exact short_bound ha0 ha hi hp
+    · exact disc_bound ha0 ha hi hp
   have hreg: (scale a i:ℝ) * (rr x y e * companionSize x y) * (↑(e-1:ℕ):ℝ) ≤
       regBill a i b j:=
     long_bound ha0 ha hi he (polar_bound ha hi hb hj hy (le_refl 1)

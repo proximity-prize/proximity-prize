@@ -77,7 +77,7 @@ private def first (w:ℕ):E:=Finsupp.equivFunOnFinite.symm ![0,w,0,0,0]
 private def low (P D:ℕ):E:=Finsupp.equivFunOnFinite.symm ![D,0,P,0,0]
 private def gr (g h n:ℕ):Caps 3:= ![g+h+n,3*h+4*n,n]
 private def fi (B J:ℕ):Caps 3:= ![B,J,0]
-private def lo (P D:ℕ):Caps 3:= ![P+D,2*P,0]
+def lo (P D:ℕ):Caps 3:= ![P+D,2*P,0]
 
 private theorem graph_deg (g h n:ℕ) :
     five.degrees (mono k (graph g h n)) = gr g h n:=by
@@ -256,7 +256,7 @@ private theorem compare (k:Type*) [Field k] {g h n w B J P D:ℕ} {t:Caps 3}
 
 /-- Graph first in the comparison, because this slot attains all
 three bounds. The actual system can be permuted independently. -/
-private theorem arbitrary_comparison (k:Type*) [Field k] (power extra:ℕ) (pos:0 < extra) {b j:ℕ}
+theorem arbitrary_comparison (k:Type*) [Field k] (power extra:ℕ) (pos:0 < extra) {b j:ℕ}
     (hb:2 ≤ b) (hj:3 ≤ j) (hjb:j ≤ 3*b) (hb' :b ≤ extra)
     (l q:ℕ) (hl:b < l) (hq:0 < q) :
     Comparison five k ((3*q*l) • graphDirection b j)
@@ -326,13 +326,13 @@ private theorem arbitrary_comparison (k:Type*) [Field k] (power extra:ℕ) (pos:
   omega
 
 theorem graph_comparison (k:Type*) [Field k] {b j:ℕ}
-    (hb:2 ≤ b) (hj:3 ≤ j) (hjb:j ≤ 3*b) (hb' :b ≤ 165565835)
+    (hb:2 ≤ b) (hj:3 ≤ j) (hjb:j ≤ 3*b) (hb' :b ≤ 144458876)
     (l q:ℕ) (hl:b < l) (hq:0 < q) :
     Comparison five k ((3*q*l) • graphDirection b j)
       ((3*q) • graphCap b j) ((3*q) • firstCap b j) ((3*q) • lowerCap):=by
-  have he:lowerCap = lo 33589089 165565835:=by rfl
+  have he:lowerCap = lo 29447501 144458876:=by rfl
   rw [he]
-  exact arbitrary_comparison k 33589089 165565835 (by decide) hb hj hjb hb' l q hl hq
+  exact arbitrary_comparison k 29447501 144458876 (by decide) hb hj hjb hb' l q hl hq
 
 
 end

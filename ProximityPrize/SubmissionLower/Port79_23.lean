@@ -1414,7 +1414,7 @@ allocation 01, including the zero fifth-jet cap of the lower equation. -/
 def graphDirection (b j:ℕ):Caps 3:= ![b - 1,j - 2,1]
 def firstCap (b j:ℕ):Caps 3:= ![b,j,0]
 def graphCap (b j:ℕ):Caps 3:= ![b,j + 1,1]
-def lowerCap:Caps 3:= ![199154924,67178178,0]
+def lowerCap:Caps 3:= ![173906377,58895002,0]
 
 theorem graphDirection_pos {b j:ℕ} (hb:2 ≤ b) (hj:3 ≤ j) :
     ∀ i,0 < graphDirection b j i:=by

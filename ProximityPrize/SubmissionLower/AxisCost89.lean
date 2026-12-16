@@ -19,9 +19,9 @@ open scoped Polynomial Classical
 
 def dual89 (b : Book) (w t : ℕ) : Prop :=
   b.seedCredit = 1490000000000 ∧ b.ordinateCredit = 5000000000000 ∧
-  87*b.seedMass < p ∧ w ≤ 8120 ∧
+  87*b.seedMass < p ∧ w ≤ 12000 ∧
   b.fee + 9698*b.seedMass + 19173590987234*w + 4000 ≤ t + 170000000000000 ∧
-  b.fee + 17288*b.seedMass + 355191770978*w + 34990461042726*(min w 3399) + 4000 ≤
+  b.fee + 17288*b.seedMass + 355191770978*w + 34990461042726*(min w 2099) + 4000 ≤
     t + 170000000000000
 
 instance (b : Book) (w t : ℕ) : Decidable (dual89 b w t) := by
@@ -40,7 +40,7 @@ private theorem bill89 {b : Book} {w t : ℕ} (d : dual89 b w t)
     (bill : paid + b.ordinateCredit*(h+r) + b.seedCredit*(x+y) ≤ b.fee)
     (sm : x+y ≤ b.seedMass) (lim : u+v ≤ w) (hw : u ≤ x) (rw' : v ≤ y)
     (lo : 34 ≤ h+r) (hi : h+r ≤ 44) (rm : r ≤ 33)
-    (cash : h ≤ 33 ∨ u < 3400) :
+    (cash : h ≤ 33 ∨ u < 2100) :
     paid + priceS2 h x u + priceS2 r y v ≤ t := by
   obtain ⟨ds,do',_,_,pa,pb⟩ := d
   rw [ds,do'] at bill
@@ -54,7 +54,7 @@ private theorem bill89 {b : Book} {w t : ℕ} (d : dual89 b w t)
   have c := fixed89 (by omega : r≤10) (by decide) y v
   change priceS2 h x u ≤ 17288 * (x + 2130706433 * u) + 2000 at a
   change priceS2 r y v ≤ 866 * (y + 2130706433 * v) + 2000 at c
-  have m : u ≤ min w 3399 := by omega
+  have m : u ≤ min w 2099 := by omega
   omega
 
 theorem price_pair89 {b : Book} {w t g : ℕ} (d : dual89 b w t) {env : Shape}
@@ -63,7 +63,7 @@ theorem price_pair89 {b : Book} {w t g : ℕ} (d : dual89 b w t) {env : Shape}
     (hiH : M.overhead.toNat ≤ 2823) (pr : ProjectedProduct P.parents P.projected)
     (lo : 34 ≤ P.projected.natDegree) (hi : P.projected.natDegree ≤ 44)
     {H R : Equation} (eq : P.projected=H*R) (rm : R.natDegree ≤ 33)
-    (cash : H.natDegree ≤ 33 ∨ axisDegree H 1 < 3400) :
+    (cash : H.natDegree ≤ 33 ∨ axisDegree H 1 < 2100) :
     Γ.card ≤ t := by
   have hp := isPrimitive_of_dvd pr.primitive (show H∣P.projected from ⟨R,eq⟩)
   have rp := isPrimitive_of_dvd pr.primitive (show R∣P.projected from ⟨H,eq.trans (mul_comm ..)⟩)

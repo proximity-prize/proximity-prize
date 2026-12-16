@@ -20,14 +20,14 @@ open KoalaRect (rectPower rectEvaluated)
 
 variable {G:Pade.Row SeedField} {b x d e k t:ℕ}
 structure Shelf (q:Surface) (V:Submodule FX Jet) (b x d k t:ℕ):Prop where
-  shape : ∀ P∈V,Rows P b (900-t) x (90000-d*t)
+  shape : ∀ P∈V,Rows P b (900-t) x (60000-d*t)
   ord : ∀ P∈V, OrderAt q P (k-t)
-  capped : ∀ P∈V,P≠0→d*t≤90000
+  capped : ∀ P∈V,P≠0→d*t≤60000
 
 theorem shrink (N:Native G) (gp:G.primitive) (dd:axis N.poly 1=d)
     {V:Submodule FX Jet} (h:Shelf q V b x d k t)
     (Q:Jet) (eq:(N.poly*Q)∈V) (nz:Q≠0) :
-    d*(t+1)≤90000 ∧ Rows Q b (900-(t+1)) x (90000-d*(t+1)) ∧ OrderAt q Q (k-(t+1)) := by
+    d*(t+1)≤60000 ∧ Rows Q b (900-(t+1)) x (60000-d*(t+1)) ∧ OrderAt q Q (k-(t+1)) := by
   have cap:=h.capped _ eq (mul_ne_zero N.primitive.ne_zero nz)
   have heq : N.poly*Q=N.poly^1*Q:=by rw [pow_one]
   have z:=reduced N gp 1 (h.shape _ eq) heq nz
@@ -47,7 +47,7 @@ private theorem nullity (U:Submodule FX Jet) [Module.Finite FX U] (f:U→ₗ[FX]
 
 theorem step (N:Native G) (gp:G.primitive) (dd:axis N.poly 1=d)
     (h:NativeWitnessBank.witnessed N {q} H) (hy:e≤axisDegree H 1)
-    (lo:160≤d) (ok:t≤90000/d) (less:t<k)
+    (lo:160≤d) (ok:t≤60000/d) (less:t<k)
     {V:Submodule FX Jet} [Module.Finite FX V] (w:Shelf q V b x d k t) :
     ∃ V':Submodule FX Jet, Module.Finite FX V' ∧ Shelf q V' b x d k (t+1) ∧
       finrank FX V ≤ wide N b x * bill d e k t + finrank FX V' := by
@@ -58,7 +58,7 @@ theorem step (N:Native G) (gp:G.primitive) (dd:axis N.poly 1=d)
     proj_zero N gp (w.shape p.val.val p.val.property).top (LinearMap.mem_ker.mp p.property)
   obtain ⟨g,inj,eq⟩:=quotient_map (V:=↥f.ker) ker ki N.primitive.ne_zero dvd
   have good (Q:Jet) (v:Q∈g.range) (nz:Q≠0) :
-      d*(t+1)≤90000 ∧ Rows Q b (900-(t+1)) x (90000-d*(t+1)) ∧ OrderAt q Q (k-(t+1)) := by
+      d*(t+1)≤60000 ∧ Rows Q b (900-(t+1)) x (60000-d*(t+1)) ∧ OrderAt q Q (k-(t+1)) := by
     obtain ⟨p,rfl⟩:= v
     exact shrink N gp dd w _ (by rw [←eq];exact p.val.property) nz
 
@@ -78,11 +78,11 @@ theorem step (N:Native G) (gp:G.primitive) (dd:axis N.poly 1=d)
     have est:=proj_rank N gp h hy (Nat.sub_le ..) V w.shape w.ord
     rw [dd] at est
     have ts:t≤900:=ok.trans ((maxLevel lo).trans (by decide))
-    have cap:d*t≤90000:=by
+    have cap:d*t≤60000:=by
       rw [mul_comm];exact (Nat.le_div_iff_mul_le (by omega)).mp ok
     have dj:(900-t)*d+t*d=900*d:=by
       rw [←Nat.add_mul,Nat.sub_add_cancel ts]
-    have eq:90000-d*t+(900-t)*d+1-e*(k-t)=bill d e k t:=by
+    have eq:60000-d*t+(900-t)*d+1-e*(k-t)=bill d e k t:=by
       rw [Nat.mul_comm t d] at dj
       rw [bill,if_pos less,Nat.mul_assoc 2 d t];omega
     rw [eq] at est

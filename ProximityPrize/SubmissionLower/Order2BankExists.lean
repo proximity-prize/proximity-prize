@@ -1287,6 +1287,8 @@ theorem deformation_matrix2 {h B J U : ℕ} {D : PoleData h} {Crt : CRTLift D}
       Polynomial.coeff_map, MvPolynomial.map_id]
   simpa only [E.specialH, E.specialLift, hpoint, hmap] using fibre specialPoint E.specialDen v
 
+/- Apache-2.0 proof from spariev, Yukon 354c9eed-a524-406e-b823-ba978100d6ce,
+   commit 45f45f840b1b6676b75fc7469edbad557142b63a. -/
 /- Below the jet weight, the pole probes for fixed positive-order
 exponents see a translation in X₀ only. Read the unshifted Taylor
 coefficients in these rows. They use no extra seed degree. -/

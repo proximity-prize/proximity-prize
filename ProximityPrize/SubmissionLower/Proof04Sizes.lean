@@ -225,17 +225,22 @@ theorem flow_five {f:Row 4} (hb:0 < deg (rowMap f)) (hj:3 ≤ idx (rowMap f)) :
         rw [hw]
         simp [weightedTotalDegree,Finsupp.weight_apply])
 
-theorem lower_box {u:Jets k 3} (ht:u.totalDegree ≤ 199154924)
-    (hj:weightedTotalDegree Fin.val u ≤ 67178178) :
-    up (up u) ∈ five.box k lowerCap:=by
+theorem lower_box_at {u:Jets k 3} {power extra:ℕ} (ht:u.totalDegree ≤ power+extra)
+    (hj:weightedTotalDegree Fin.val u ≤ 2*power) :
+    up (up u) ∈ five.box k (lo power extra):=by
   rw [five.mem_box,deg_five]
   intro i
   fin_cases i
-  · change weightedTotalDegree (1:Fin 4 → ℕ) (up u) ≤ 199154924
+  · change weightedTotalDegree (1:Fin 4 → ℕ) (up u) ≤ power+extra
     rw [wt_up,show (1:Fin 4 → ℕ) ∘ Fin.castSucc = 1 from rfl,weightedTotalDegree_one]
     exact ht
   · exact (wt_up u Fin.val).le.trans hj
   · exact le_rfl
+
+theorem lower_box {u:Jets k 3} (ht:u.totalDegree ≤ 173906377)
+    (hj:weightedTotalDegree Fin.val u ≤ 58895002) :
+    up (up u) ∈ five.box k lowerCap:=
+  lower_box_at (power:=29447501) (extra:=144458876) ht hj
 
 end
 end Koala6979.Proof04

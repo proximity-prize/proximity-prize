@@ -3,7 +3,7 @@ import ProximityPrize.SubmissionLower.Pack_K1_14_3_2_7Proof
 set_option Elab.async false
 set_option maxRecDepth 24000
 set_option linter.constructorNameAsVariable false
-/-! The first agreement cell for 69.88 bits (`A = 179,555`, `radius = 316 / 1003`).
+/-! The first agreement cell for 69.91 bits (`A = 179,526`, `radius = 133 / 422`).
 The scalar-to-vector projection uses the public finite-row projection theorems. -/
 
 namespace Koala6978.Protocol
@@ -14,23 +14,23 @@ open scoped NNReal
 
 noncomputable section
 
-abbrev A : ℕ := 179555
+abbrev A : ℕ := 179526
 abbrev I := P1.I
 abbrev K := P1.K
 abbrev Words := P1.Words
-def queryRadius : ℝ≥0 := claimedRadius 316 1003
+def queryRadius : ℝ≥0 := claimedRadius 133 422
 def radius : ℝ := queryRadius
 abbrev countBudget : ℕ := 274980728111395087
-abbrev listCap : ℕ := 106671454772509
-abbrev mcaCap : ℕ := 274874056656622578
+abbrev listCap : ℕ := 115458764187296
+abbrev mcaCap : ℕ := 274865269347207791
 
 theorem threshold {s : ℕ} (h : (Fintype.card I : ℝ) * (1 - radius) ≤ s) : A ≤ s := by
   rw [IRSProfile.card_index] at h
-  have strict : (179554 : ℝ) < 262144 * (1 - radius) := by
+  have strict : (179525 : ℝ) < 262144 * (1 - radius) := by
     norm_num [radius, queryRadius, claimedRadius]
-  exact (show 179554 < s by exact_mod_cast strict.trans_le h)
+  exact (show 179525 < s by exact_mod_cast strict.trans_le h)
 
-theorem first_cell : ⌊queryRadius * 262144⌋₊ = 82589 := by
+theorem first_cell : ⌊queryRadius * 262144⌋₊ = 82618 := by
   rw [Nat.floor_eq_iff zero_le]
   norm_num [queryRadius, claimedRadius]
   rw [le_div_iff₀ (by positivity)]
@@ -44,30 +44,30 @@ private theorem of_cross_power {x : ℝ≥0} {a d : ℕ} (hd : 0 < d)
     NNReal.rpow_neg, NNReal.rpow_natCast, ← one_div]
   exact (le_div_iff₀ (by positivity)).mpr h
 
-theorem query_score : (1 - queryRadius) ^ IRSProfile.repetitions ≤ claimedError 6988 := by
+theorem query_score : (1 - queryRadius) ^ IRSProfile.repetitions ≤ claimedError 6991 := by
   let x : ℝ≥0 := (1 - queryRadius) ^ 128
   have small : queryRadius ≤ 1 := by
     unfold queryRadius claimedRadius
     exact (div_le_one (by positivity)).mpr (by norm_num)
-  have diff : 1 - queryRadius = (687 : ℝ≥0) / 1003 := by
+  have diff : 1 - queryRadius = (289 : ℝ≥0) / 422 := by
     apply NNReal.coe_injective
     rw [NNReal.coe_sub small]
     norm_num [queryRadius, claimedRadius]
-  have upper : x * 2 ^ 69 ≤ (543267 : ℝ≥0) / 1000000 := by
+  have upper : x * 2 ^ 69 ≤ (532109 : ℝ≥0) / 1000000 := by
     dsimp only [x]
     rw [diff, div_pow, div_mul_eq_mul_div, div_le_div_iff₀ (by positivity) (by positivity)]
-    exact_mod_cast (show (687 : ℕ)^128 * 2^69 * 1000000 ≤ 543267 * 1003^128 by decide +kernel)
-  change x ≤ (2 : ℝ≥0) ^ (-((6988 : ℝ)/100))
+    exact_mod_cast (show (289 : ℕ)^128 * 2^69 * 1000000 ≤ 532109 * 422^128 by decide +kernel)
+  change x ≤ (2 : ℝ≥0) ^ (-((6991 : ℝ)/100))
   rw [← neg_div]
-  apply of_cross_power (a := 6988) (d := 100) (by decide)
+  apply of_cross_power (a := 6991) (d := 100) (by decide)
   calc
-    x^100 * 2^6988 = (x*2^69)^100 * 2^88 := by
+    x^100 * 2^6991 = (x*2^69)^100 * 2^91 := by
       rw [mul_pow, mul_assoc, ← pow_mul (2 : ℝ≥0), ← pow_add]
-    _ ≤ ((543267 : ℝ≥0)/1000000)^100 * 2^88 :=
+    _ ≤ ((532109 : ℝ≥0)/1000000)^100 * 2^91 :=
       mul_le_mul_of_nonneg_right (pow_le_pow_left' upper _) (by positivity)
     _ ≤ 1 := by
       rw [div_pow, div_mul_eq_mul_div, div_le_one (by positivity)]
-      exact_mod_cast (show (543267 : ℕ)^100 * 2^88 ≤ 1000000^100 by decide +kernel)
+      exact_mod_cast (show (532109 : ℕ)^100 * 2^91 ≤ 1000000^100 by decide +kernel)
 
 private theorem close_agreement_ge (f w : I → A16) (hd : (δᵣ(w,f) : ℝ) ≤ radius) :
     A ≤ agreementCard f w := by
@@ -100,7 +100,7 @@ theorem bad_mark {u : Words} {γ : K}
     Principal.isMCA_implies_badSlope P1.node u P1.k A radius (fun _ h => threshold h) γ hγ
   exact ⟨⟨S, P, hS, hP, he, hn⟩⟩
 
-/-- The cap counts every slope carrying some genuine marked decoder at agreement 179555. -/
+/-- The cap counts every slope carrying some genuine marked decoder at agreement 179526. -/
 def MarkBound (cap : ℕ) : Prop :=
   ∀ (u : Words) (Γ : Finset K), (∀ γ ∈ Γ, Nonempty (P1.BadMarkAt A u γ)) → Γ.card ≤ cap
 
@@ -132,11 +132,11 @@ private theorem mca_bound {cap : ℕ} (room : cap + 1 ≤ Fintype.card K)
       rw [ENNReal.ofReal_div_of_pos (by positivity), ENNReal.ofReal_natCast, ENNReal.ofReal_natCast]
 
 /-- A scalar list bound and scalar bad-mark count, in any integer allocation of
-the field-error budget, suffice for the exact 6988-centibit benchmark. -/
+the field-error budget, suffice for the exact 6991-centibit benchmark. -/
 theorem claim_of_list_and_marks {lCap mCap : ℕ}
     (budget : mCap + lCap ≤ countBudget)
     (hList : CJ0.ScalarList A lCap) (hMarks : MarkBound mCap) :
-    ProtocolClaim 6988 316 1003 := by
+    ProtocolClaim 6991 133 422 := by
   have scalarRoom : mCap + 1 ≤ Fintype.card K := by
     rw [Sol1.C64.native_field_card]
     have h : mCap ≤ countBudget := by omega
@@ -174,7 +174,7 @@ theorem claim_of_list_and_marks {lCap mCap : ℕ}
       _ = (reductionTarget : ENNReal) := by norm_num [reductionTarget, ProximityGap.prizeThreshold]
 
 theorem claim_of_frontier_caps (listProof : CJ0.ScalarList A listCap)
-    (markProof : MarkBound mcaCap) : ProtocolClaim 6988 316 1003 :=
+    (markProof : MarkBound mcaCap) : ProtocolClaim 6991 133 422 :=
   claim_of_list_and_marks (by decide +kernel) listProof markProof
 
 #print axioms claim_of_list_and_marks

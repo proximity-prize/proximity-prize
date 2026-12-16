@@ -5,7 +5,7 @@ set_option Elab.async false
 namespace Koala6978.Protocol
 
 theorem claim_of_marks (h : MarkBound mcaCap) :
-    ProximityPrize.Benchmark.ProtocolClaim 6988 316 1003 :=
+    ProximityPrize.Benchmark.ProtocolClaim 6991 133 422 :=
   claim_of_frontier_caps Koala6978.ProfileList.scalar_list h
 
 #print axioms claim_of_marks

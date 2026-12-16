@@ -317,8 +317,9 @@ def acHead24000 (q : ℕ) : ℕ :=
     cond (Nat.blt q 4321) 0
       (cond (Nat.blt q 4980) (Nat.sub 20640 (Nat.div (Nat.mul (Nat.sub q 4321) 109) 50))
         (cond (Nat.blt q 5600) (Nat.sub 19200 (Nat.div (Nat.mul (Nat.sub q 4980) 5) 4))
-          (cond (Nat.blt q 11500) (Nat.sub 24004 q)
-            (Nat.add (Nat.sub 24004 q) (Nat.div (Nat.mul (Nat.sub q 11500) 3) 100)))))
+          (cond (Nat.blt q 11600)
+            (Nat.add (Nat.sub 24004 q) (Nat.div (Nat.mul (Nat.sub q 11500) 3) 100))
+            (Nat.sub 24002 q))))
   kMinN raw (kMinN 24000 aEnd)
 theorem acHead24000_bounds (q : ℕ) : acHead24000 q ≤ 24000 ∧ acHead24000 q ≤ 37920 - q := by
   unfold acHead24000

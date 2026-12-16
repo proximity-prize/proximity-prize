@@ -310,16 +310,16 @@ private theorem lead_flip (v a b c:Caps 3) {r:ℝ} (h:TripleLead v a b c five.vo
 
 /-- The triple calculation with the original order of the two graph
 slots in the price. The order is exchanged only in the rank comparison. -/
-theorem graph_triple_upper {b j:ℕ} (hb:2 ≤ b) (hj:3 ≤ j)
-    (hj' :j ≤ 3*b) (hb' :b ≤ 165565835)
+theorem graph_triple_at {b j power extra:ℕ} (hb:2 ≤ b) (hj:3 ≤ j)
+    (hj' :j ≤ 3*b) (hb' :b ≤ extra)
     {f a c u:Jets k 4} (hf:Prime f) (hc:c ∉ Ideal.span {f})
     (hu:u ∉ Ideal.span {f})
     (hF:up f ∈ five.box k (firstCap b j))
     (hG:graphEq a c ∈ five.box k (graphCap b j))
-    (hU:up u ∈ five.box k lowerCap) :
+    (hU:up u ∈ five.box k (lo power extra)) :
     Upper (five.along k (graphDirection b j) (graphDirection_pos hb hj))
       (graphSection f a c u) 2
-      (pol5Third (graphDirection b j) (firstCap b j) (graphCap b j) lowerCap):=by
+      (pol5Third (graphDirection b j) (firstCap b j) (graphCap b j) (lo power extra)):=by
   let L:=Localization.Away (up c)
   let i:=algebraMap (Jets k 5) L
   let ι:=IsScalarTower.toAlgHom k (Jets k 5) L
@@ -369,10 +369,22 @@ theorem graph_triple_upper {b j:ℕ} (hb:2 ≤ b) (hj:3 ≤ j)
   have hv:Feasible (graphDirection b j):=by change 1 ≤ b-1; omega
   have ha:Feasible (firstCap b j):=Nat.zero_le _
   have hg' :Feasible (graphCap b j):=show 1 ≤ b by omega
-  have hl:Feasible lowerCap:=Nat.zero_le _
+  have hl:Feasible (lo power extra):=Nat.zero_le _
   exact triple_upper_explicit ι (graphDirection_pos hb hj) hgn hfn
     (RegularMod.swap_pair hfn hr) hs hG hF hU (lead_flip _ _ _ _ (polar_triple hv ha hg' hl))
-    b (graph_comparison k hb hj hj' hb')
+    b (arbitrary_comparison k power extra (by omega) hb hj hj' hb')
+
+theorem graph_triple_upper {b j:ℕ} (hb:2 ≤ b) (hj:3 ≤ j)
+    (hj' :j ≤ 3*b) (hb' :b ≤ 144458876)
+    {f a c u:Jets k 4} (hf:Prime f) (hc:c ∉ Ideal.span {f})
+    (hu:u ∉ Ideal.span {f})
+    (hF:up f ∈ five.box k (firstCap b j))
+    (hG:graphEq a c ∈ five.box k (graphCap b j))
+    (hU:up u ∈ five.box k lowerCap) :
+    Upper (five.along k (graphDirection b j) (graphDirection_pos hb hj))
+      (graphSection f a c u) 2
+      (pol5Third (graphDirection b j) (firstCap b j) (graphCap b j) lowerCap):=
+  graph_triple_at (power:=29447501) (extra:=144458876) hb hj hj' hb' hf hc hu hF hG hU
 
 
 end

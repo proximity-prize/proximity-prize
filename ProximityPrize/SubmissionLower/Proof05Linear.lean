@@ -58,7 +58,7 @@ def equation (c:Coefficients) (U:Polynomial Geom):Polynomial Geom:=
 
 /-- Uniqueness for the homogeneous equation at an ordinary point. -/
 theorem ode_zero (c:Coefficients) {x:Geom} (hx: (c 3).eval x ≠ 0)
-    {U:Polynomial Geom} (hu:U.natDegree ≤ 133471) (he:equation c U = 0)
+    {U:Polynomial Geom} (hu:U.natDegree ≤ 133472) (he:equation c U = 0)
     (h0: ∀ i < 3,(hasseDeriv i U).eval x = 0):U = 0:=by
   have hd:U.natDegree < K1.p:=hu.trans_lt (by decide)
   have all (n:ℕ) (hn:n < K1.p): (hasseDeriv n U).eval x = 0:=by
@@ -92,7 +92,7 @@ theorem ode_zero (c:Coefficients) {x:Geom} (hx: (c 3).eval x ≠ 0)
   · exact coeff_eq_zero_of_natDegree_lt (by rw [natDegree_taylor]; omega)
 
 def solutions (c:Coefficients):Submodule Geom (Polynomial Geom) where
-  carrier:= {U | U.natDegree ≤ 133471 ∧ equation c U = 0}
+  carrier:= {U | U.natDegree ≤ 133472 ∧ equation c U = 0}
   zero_mem' :=by simp [equation]
   add_mem' :=by
     rintro U V ⟨hu,he⟩ ⟨hv,hf⟩
@@ -248,8 +248,8 @@ theorem linear_price {w:P1.I → K1.K} {Γ:Labels} {s:Scalar}
   obtain ⟨hf,hd⟩:=solution_rank (linearCoefficients g) (leading_nonzero hb ht)
   refine affine_capacity 3 (solutions (linearCoefficients g)) hf hd hm ?_
   intro a ha b hb'
-  refine ⟨(natDegree_sub_le _ _).trans (max_le (natDegree_map_le.trans (hm.degree a ha))
-    (natDegree_map_le.trans (hm.degree b hb'))),?_⟩
+  refine ⟨(natDegree_sub_le _ _).trans (max_le ((natDegree_map_le.trans (hm.degree a ha)).trans (by decide))
+    ((natDegree_map_le.trans (hm.degree b hb')).trans (by decide))),?_⟩
   have he:= (hv a ha).trans (hv b hb').symm
   rw [linear_eval hb,linear_eval hb] at he
   have hdiff:=add_left_cancel he

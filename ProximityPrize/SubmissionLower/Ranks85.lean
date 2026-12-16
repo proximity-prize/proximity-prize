@@ -259,8 +259,8 @@ theorem trueCut {H : Polynomial Geom} (hH : H ≠ 0) (u h t : ℕ) {F : Physical
   have h₂ := Polynomial.natDegree_mul_le (p := H^u) (q := F.coeff e)
   have h₃ : (H^u).natDegree ≤ u*H.natDegree := Polynomial.natDegree_pow_le
   omega
-theorem contact (H : Polynomial Geom) (u : ℕ) {w : I → K} {F : PhysicalRow}
-    (hf : PhysicalContact w F) : PhysicalContact w (timesPole H u F) := by
+theorem contact {mult : ℕ} (H : Polynomial Geom) (u : ℕ) {w : I → K} {F : PhysicalRow}
+    (hf : PhysicalContact w F mult) : PhysicalContact w (timesPole H u F) mult := by
   intro i e
   simpa only [timesPole_apply,backwardShift,MvPolynomial.eval₂_mul,MvPolynomial.eval₂_C,
     MvPolynomial.coeff_C_mul] using dvd_mul_of_dvd_right (hf i e) (H^u)
@@ -272,7 +272,7 @@ theorem source {Γ s} (P : PoleData Γ s) (L : ResidueChart P) {a : Shape} {u t 
     (hu : u ≤ a.b+a.j) {w : I → K} {F : PhysicalRow}
     (hc : Caps a F)
     (ht : TrueCut P.H.natDegree (t+(a.b+a.j-u)*P.H.natDegree) F)
-    (hn : PhysicalContact w F)
+    (hn : PhysicalContact w F (physicalMultiplicity a))
     (hd : (MvPolynomial.C (K1_13_4.liftX P.H))^(a.b+a.j-u) ∣ restore P L F) :
     Source w P L a t (timesPole P.H u F) := by
   have hsum : u+(a.b+a.j-u)=a.b+a.j := by omega
@@ -313,12 +313,12 @@ theorem rank {Γ s} (P : PoleData Γ s) (L : ResidueChart P) (a : Shape)
     (test : Good a u z tests disc) (clear : Clearing a C V)
     (fit : ∀ F ∈ V, Caps a F ∧ seedDegree F ≤ C ∧
       TrueCut P.H.natDegree (t+(a.b+a.j-u)*P.H.natDegree) F)
-    (each : ∀ i : I, codimIn V (contactAt (embed (node i)) (embed (w i))) ≤ nodeDebit)
+    (each : ∀ i : I, codimIn V (contactAt (embed (node i)) (embed (w i)) (physicalMultiplicity a)) ≤ nodeDebit)
     (enough : n + 262144*nodeDebit + P.H.natDegree*testDebit a u C z tests disc ≤ Module.finrank Geom V) :
     ∃ f : Fin n → PhysicalRow, LinearIndependent Geom f ∧
       ∀ i, Source w P L a t (f i) ∧ seedDegree (f i) ≤ C := by
   classical
-  let A : I → Submodule Geom PhysicalRow := fun i => contactAt (embed (node i)) (embed (w i))
+  let A : I → Submodule Geom PhysicalRow := fun i => contactAt (embed (node i)) (embed (w i)) (physicalMultiplicity a)
   let U : Submodule Geom PhysicalRow := ⨅ i, A i
   let W := poleCondition P L (shorter a u) (liftX P.H)
   have hU : codimIn V U ≤ 262144*nodeDebit := by
@@ -340,7 +340,7 @@ theorem rank {Γ s} (P : PoleData Γ s) (L : ResidueChart P) (a : Shape)
   refine ⟨PoleSource.source P L hu hc ht ?_ ((mem_poleCondition P L (shorter a u) _ _).mp
     (Submodule.mem_inf.mp hw').2), (PoleSource.seed_eq P.monic.ne_zero u _).le.trans hs⟩
   intro j
-  exact (mem_contactAt _ _ _).mp ((Submodule.mem_iInf A).mp (Submodule.mem_inf.mp hw').1 j)
+  exact (mem_contactAt _ _ _ (physicalMultiplicity a)).mp ((Submodule.mem_iInf A).mp (Submodule.mem_inf.mp hw').1 j)
 end
 end Koala6971.PoleRanks
 end

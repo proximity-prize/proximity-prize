@@ -9,7 +9,7 @@ set_option maxHeartbeats 1700000
 set_option backward.isDefEq.respectTransparency false
 
 /-- This part of the proof does not use higher contact. -/
-local instance (priority := low) contactLink24Curve87 : ContactRegime87 := ⟨false⟩
+local instance (priority := low) contactLink24Curve87 : ContactRegime87 := {tier := 0}
 
 namespace Koala6979.Link24
 noncomputable section

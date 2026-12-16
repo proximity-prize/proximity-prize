@@ -19,9 +19,9 @@ open HelperPrefix (timesShape)
 open P1_7_4 (ODEGuard)
 
 abbrev count : ℕ := 25
-abbrev firstHeight : ℕ := 2401
-abbrev lastHeight : ℕ := 2575
-abbrev agreement : ℕ := 179555
+abbrev firstHeight : ℕ := 2390
+abbrev lastHeight : ℕ := 2619
+abbrev agreement : ℕ := 179526
 
 abbrev bankW81_0 (u : ℕ) : P1_7.Bank := ⟨⟨124, 172, 38, u⟩, 60131901440, 25559185⟩
 theorem bankW81_0_ok (u : ℕ) : P3_7_1.BankOK (bankW81_0 u) := bank_ok_fast 124 172 38 u 60131901440 25559185 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
@@ -221,7 +221,7 @@ def helperIdx (i : Fin count) : Fin 5 :=
 
 def introIndices : List (Fin count) := [⟨1, by decide⟩, ⟨3, by decide⟩, ⟨4, by decide⟩, ⟨5, by decide⟩, ⟨7, by decide⟩, ⟨9, by decide⟩, ⟨10, by decide⟩, ⟨12, by decide⟩, ⟨13, by decide⟩, ⟨15, by decide⟩, ⟨16, by decide⟩, ⟨17, by decide⟩, ⟨18, by decide⟩]
 
-abbrev terminalShape : Shape := ⟨2978, 4145, 900, 491000⟩
+abbrev terminalShape : Shape := ⟨2978, 4145, 900, 504000⟩
 
 theorem free_checked (i : Fin count) : P3_7_1.BankOK (bank i) := by
   fin_cases i
@@ -251,34 +251,7 @@ theorem free_checked (i : Fin count) : P3_7_1.BankOK (bank i) := by
   · exact bankW81_23_ok _
   · exact bankW81_24_ok _
 theorem free_U_even (i : Fin count) : (freeShape i).U % 2 = 0 := by fin_cases i <;> decide
-def cutoff (h : ℕ) (i : Fin count) : ℕ := cutoffCount (freeShape i) agreement h (reserve i) - 1
-
-theorem free_width (i : Fin count) {h : ℕ} (lo : firstHeight ≤ h) (hi : h ≤ lastHeight) :
-    WidthGuard (bank i) agreement h (reserve i) :=
-  width_at_height (bank i) agreement firstHeight h (reserve i) lo (by simp only [lastHeight] at hi; omega)
-    (by fin_cases i <;> decide) (by fin_cases i <;> unfold WidthGuard <;> decide +kernel)
-
-theorem cutoff_fit (i : Fin count) {h : ℕ} (lo : firstHeight ≤ h) (hi : h ≤ lastHeight) :
-    cutoff h i + 2 * h * reserve i < (freeShape i).m * agreement :=
-  FreeSource.buffered_fit (bank i) agreement h (reserve i) (free_width i lo hi)
-
-theorem copies_fit (i : Fin count) : reserve i + 1 ≤ copies i * (helperReserve (helperIdx i) + 1) := by
-  fin_cases i <;> decide
-
 theorem copies_pos (i : Fin count) : 0 < copies i := by fin_cases i <;> decide
-
-theorem reserve_small (i : Fin count) : reserve i + 1 < p := by fin_cases i <;> decide
-
-theorem reserve_pos {i : Fin count} (hi : 0 < i.val) : 0 < reserve i := by
-  fin_cases i <;> simp at hi <;> decide
-
-theorem free_ode_guard (i : Fin count) : ODEGuard (freeShape i).B (freeShape i).J := by
-  fin_cases i <;> exact ⟨by decide, by decide, by decide, by decide +kernel⟩
-
-theorem free_seed_small (i : Fin count) : (freeShape i).U < p := by fin_cases i <;> decide
-
-abbrev contentLimit : ℕ := (freeShape 0).U * (p + 1)
-
 abbrev Ext := Sum (Fin 25) (Fin 2)
 def source : Ext → P1_7.Bank := Sum.elim bank (fun _ => bankwideFree25)
 def allShape (i:Ext) := (source i).shape
@@ -286,21 +259,6 @@ def allReserve : Ext → ℕ := Sum.elim reserve (fun _ => 242)
 def allCopies : Ext → ℕ := Sum.elim copies (fun _ => 3)
 def allCutoff (h : ℕ) (i : Ext) : ℕ := cutoffCount (allShape i) agreement h (allReserve i) - 1
 def axisOf : Ext → Fin 2 := Sum.elim (fun _ => 0) id
-def ask (i:Ext) : PhysicalWindow.Request :=
-  ⟨source i, allReserve i,(allShape i).B+1,(allShape i).J+1,0,(allShape i).U+1⟩
-theorem allOK (i:Ext) : P3_7_1.BankOK (source i) := by
-  rcases i with i|i
-  · exact free_checked i
-  · exact bankW81_25_ok _
-theorem allWide (i:Ext) {h : ℕ} (lo : firstHeight ≤ h) (hi : h ≤ lastHeight) :
-    WidthGuard (source i) agreement h (allReserve i) := by
-  rcases i with i|i
-  · exact free_width i lo hi
-  · exact width_at_height bankwideFree25 agreement firstHeight h 242 lo (by simp only [lastHeight] at hi; omega)
-      (by decide) (by unfold WidthGuard; decide +kernel)
-theorem allFit (i : Ext) {h : ℕ} (lo : firstHeight ≤ h) (hi : h ≤ lastHeight) :
-    allCutoff h i + 2 * h * allReserve i < (allShape i).m * agreement :=
-  FreeSource.buffered_fit (source i) agreement h (allReserve i) (allWide i lo hi)
 theorem allPos (i:Ext) : 0 < allCopies i := by
   rcases i with i|i
   · exact copies_pos i
@@ -312,37 +270,6 @@ def sideA (i:Ext) : ℕ := match i with
 def sideB (i:Ext) : ℕ := match i with
   | .inr _ => 320986
   | .inl j => ![1467, 1530, 2797, 1656, 2152, 3056, 3096, 2333, 6016, 4183, 2585, 4040, 7722, 7457, 2448, 2567, 4284, 3340, 3499, 3609, 13172, 60090, 148275, 40521, 237524] j
-def axBox (i:Ext) := Oct86.byAxis (axisOf i) (sideA i) (sideB i)
-theorem axOK (i:Ext) : sideA i ≤ sideB i ∧ sideB i ≤ (allShape i).U := by
-  rcases i with i|i <;> fin_cases i <;> decide +kernel
-theorem allMargin (i:Ext) {h:ℕ} (lo : firstHeight ≤ h) (hi : h ≤ lastHeight) :
-    Oct86.Margin (ask i) (sideA i) (sideB i) h := by
-  rcases i with i|i
-  · fin_cases i
-    · exact Oct86.cert_margin (ask (.inl 0)) (x:=1467) (y:=1467) (ends:=[2405, 2433, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-    · exact Oct86.cert_margin (ask (.inl 1)) (x:=1530) (y:=1530) (ends:=[2405, 2425, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-    · exact Oct86.cert_margin (ask (.inl 2)) (x:=2797) (y:=2797) (ends:=[2404, 2413, 2491, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-    · exact Oct86.cert_margin (ask (.inl 3)) (x:=1656) (y:=1656) (ends:=[2405, 2423, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-    · exact Oct86.cert_margin (ask (.inl 4)) (x:=2152) (y:=2152) (ends:=[2405, 2418, 2508, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-    · exact Oct86.cert_margin (ask (.inl 5)) (x:=3056) (y:=3056) (ends:=[2404, 2412, 2475, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-    · exact Oct86.cert_margin (ask (.inl 6)) (x:=3096) (y:=3096) (ends:=[2404, 2409, 2433, 2551, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-    · exact Oct86.cert_margin (ask (.inl 7)) (x:=2333) (y:=2333) (ends:=[2404, 2410, 2447, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-    · exact Oct86.cert_margin (ask (.inl 8)) (x:=6016) (y:=6016) (ends:=[2404, 2408, 2426, 2505, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-    · exact Oct86.cert_margin (ask (.inl 9)) (x:=4183) (y:=4183) (ends:=[2404, 2411, 2461, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-    · exact Oct86.cert_margin (ask (.inl 10)) (x:=2585) (y:=2585) (ends:=[2404, 2409, 2435, 2568, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-    · exact Oct86.cert_margin (ask (.inl 11)) (x:=4040) (y:=4040) (ends:=[2404, 2408, 2424, 2490, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-    · exact Oct86.cert_margin (ask (.inl 12)) (x:=7722) (y:=7722) (ends:=[2404, 2410, 2449, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-    · exact Oct86.cert_margin (ask (.inl 13)) (x:=7457) (y:=7457) (ends:=[2404, 2409, 2434, 2561, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-    · exact Oct86.cert_margin (ask (.inl 14)) (x:=2448) (y:=2448) (ends:=[2404, 2410, 2443, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-    · exact Oct86.cert_margin (ask (.inl 15)) (x:=2567) (y:=2567) (ends:=[2404, 2409, 2432, 2540, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-    · exact Oct86.cert_margin (ask (.inl 16)) (x:=4284) (y:=4284) (ends:=[2404, 2412, 2474, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-    · exact Oct86.cert_margin (ask (.inl 17)) (x:=3340) (y:=3340) (ends:=[2404, 2408, 2426, 2506, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-    · exact Oct86.cert_margin (ask (.inl 18)) (x:=3499) (y:=3499) (ends:=[2404, 2408, 2426, 2505, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-    · exact Oct86.cert_margin (ask (.inl 19)) (x:=3609) (y:=3609) (ends:=[2404, 2409, 2433, 2549, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-    · exact Oct86.cert_margin (ask (.inl 20)) (x:=13172) (y:=13172) (ends:=[2404, 2407, 2419, 2464, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-    · exact Oct86.cert_margin (ask (.inl 21)) (x:=60090) (y:=60090) (ends:=[2404, 2407, 2419, 2465, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-    · exact Oct86.cert_margin (ask (.inl 22)) (x:=148275) (y:=148275) (ends:=[2404, 2407, 2418, 2458, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-    · exact Oct86.cert_margin (ask (.inl 23)) (x:=40521) (y:=40521) (ends:=[2404, 2407, 2418, 2457, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-    · exact Oct86.cert_margin (ask (.inl 24)) (x:=237524) (y:=237524) (ends:=[2404, 2408, 2422, 2472, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-  · exact Oct86.cert_margin (ask (.inr 0)) (x:=14924) (y:=320986) (ends:=[2404, 2407, 2418, 2457, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
+/- Generic lemmas and bank data adapted from gunjoh001, Apache-2.0,
+submission 8991a39f-a753-47cb-aeb3-6ecbe7f1583e. -/
 end Koala6978.Band78A1.WideData

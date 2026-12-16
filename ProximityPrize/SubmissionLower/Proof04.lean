@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionLower.Proof04Sizes
+import ProximityPrize.SubmissionLower.Link09Pole
 
 /-!
 # Mixed sizes on the low chart (allocation 01, §§7–8)
@@ -12,17 +13,44 @@ set_option maxHeartbeats 1700000
 set_option maxRecDepth 10000
 set_option backward.isDefEq.respectTransparency false
 
-/-- The two bounds use the same graph intersection argument and the same cap.
-Only the certified order at each surviving mark changes. -/
+/-- A priced regime records whether the common equation has a top moving divisor. -/
 class ContactRegime87 where
-  strong : Bool
+  tier : ℕ
+  priced : Option Bool := none
 
-def contactOrder87 [c : ContactRegime87] : ℕ := if c.strong then 13444 else 12110
+def tier88 (b : ℕ) : ℕ :=
+  if 21 ≤ b then 3 else if 17 ≤ b then 2 else if 13 ≤ b then 1 else if 9 ≤ b then 4 else 0
+
+def newContactOrder87 (tier : ℕ) : ℕ :=
+  if tier = 4 then 10804 else if tier = 3 then 12364 else if tier = 2 then 12116
+  else if tier = 1 then 11421 else 8728
+
+def contactOrder87 [c : ContactRegime87] : ℕ :=
+  if c.priced.isSome then newContactOrder87 c.tier
+  else if c.tier = 4 then 11017 else if c.tier = 3 then 12600 else if c.tier = 2 then 12363
+  else if c.tier = 1 then 11648 else 8949
 
 theorem contactOrder87_cases [c : ContactRegime87] :
-    contactOrder87 = 12110 ∨ contactOrder87 = 13444 := by
-  unfold contactOrder87
-  split <;> simp
+    contactOrder87 = 8949 ∨ contactOrder87 = 11648 ∨ contactOrder87 = 12363 ∨
+    contactOrder87 = 12600 ∨ contactOrder87 = 11017 ∨ contactOrder87 = 8728 ∨
+    contactOrder87 = 11421 ∨ contactOrder87 = 12116 ∨ contactOrder87 = 12364 ∨
+    contactOrder87 = 10804 := by
+  unfold contactOrder87 newContactOrder87
+  split_ifs <;> simp
+
+def pricedRegime87 (b : ℕ) (top : Bool) : ContactRegime87 :=
+  {tier := tier88 b, priced := some top}
+
+def sectionPower87 [c : ContactRegime87] (j : ℕ) : ℕ :=
+  match c.priced with
+  | none => 29447501
+  | some top => (56350000 + contactOrder87 * Low6969Fat.commonIndexAt c.tier j top + 1) / 2
+
+def sectionExtra87 [c : ContactRegime87] (b j : ℕ) : ℕ :=
+  match c.priced with
+  | none => 144458876
+  | some top =>
+    166649800 + contactOrder87 * Low6969Fat.commonTotalAt c.tier b j top - sectionPower87 j
 
 variable [regime87 : ContactRegime87]
 
@@ -34,8 +62,20 @@ open Koala6978.Jet4 (evalGeneric5 atJet_eq_zero_iff_evalGeneric5)
 open Koala6978.Jet4.AlgGeo (cycleWeight totalDeriv liftRow atJet_liftRow totalDeriv_atJet_eq_zero)
 
 def «Z» (b j:ℕ):=pol5 (graphDirection b j) (firstCap b j) (graphCap b j)
-def R₀ (b j:ℕ):=
+def R₀At (b j:ℕ) (cap : Caps 3) :=
+  pol5Third (graphDirection b j) (firstCap b j) (graphCap b j) cap / contactOrder87
+
+def R₀ (b j:ℕ) :=
   pol5Third (graphDirection b j) (firstCap b j) (graphCap b j) lowerCap / contactOrder87
+
+def sectionCap (b j : ℕ) := lo (sectionPower87 j) (sectionExtra87 b j)
+
+theorem section_price (b j : ℕ) (cap : Caps 3) :
+    pol5Third (graphDirection b j) (firstCap b j) (graphCap b j) cap =
+      contactOrder87 * R₀At b j cap := by
+  unfold R₀At
+  rcases contactOrder87_cases with h | h | h | h | h | h | h | h | h | h <;>
+    rw [h] <;> norm_num <;> ring
 
 variable {k:Type*} [Field k]
 
@@ -69,7 +109,7 @@ in terms of the unmodified equations F and D. -/
 def locus (F D d:Jets k 5):=sat d (pairIdeal F D)
 def sectionIdeal (F D d U:Jets k 5):=sat d (tri F D U)
 
-structure MixedSizes (F D d U:Jets k 5) {b j:ℕ} (hb:2 ≤ b) (hj:3 ≤ j):Prop where
+structure MixedSizes (F D d U:Jets k 5) {b j:ℕ} (hb:2 ≤ b) (hj:3 ≤ j) (cap : Caps 3 := lowerCap):Prop where
   prime: (locus F D d).IsPrime
   minimal: (pairIdeal F D).IsMinimalPrime (locus F D d)
   graphHeight: (locus F D d).height = 2
@@ -79,17 +119,17 @@ structure MixedSizes (F D d U:Jets k 5) {b j:ℕ} (hb:2 ≤ b) (hj:3 ≤ j):Prop
     P.height = 3 ∧ d ∉ P ∧ (tri F D U).IsMinimalPrime P ∧
       cycleWeight (sectionIdeal F D d U) P = cycleWeight (tri F D U) P
   sectionSize: (∑ P ∈ (sectionIdeal F D d U).minimalPrimesFinset,
-    (cycleWeight (tri F D U) P:ℝ) * delta (chartSlices k hb hj) P 2) ≤ contactOrder87 * R₀ b j
+    (cycleWeight (tri F D U) P:ℝ) * delta (chartSlices k hb hj) P 2) ≤ contactOrder87 * R₀At b j cap
 
 /-- A lower polynomial in the first three jets cuts properly by its
 nonvanishing and by the positive fourth-jet degree of the first row. -/
-theorem graph_sizes {f a c:Jets k 4} {u:Jets k 3}
+theorem graph_sizes_at {power extra : ℕ} {f a c:Jets k 4} {u:Jets k 3}
     (hf:Prime f) (ht:0 < f.degreeOf 3) (hc:c ∉ Ideal.span {f})
-    (hb:2 ≤ deg f) (hb' :deg f ≤ 165565835)
+    (hb:2 ≤ deg f) (hb' :deg f ≤ extra)
     (hg:graphEq a c ∈ five.box k (graphCap (deg f) (idx f)))
-    (hu:u ≠ 0) (hd:u.totalDegree ≤ 199154924)
-    (hi:weightedTotalDegree Fin.val u ≤ 67178178) :
-    MixedSizes (up f) (graphEq a c) (up c) (up (up u)) hb (support_range ht).1:=by
+    (hu:u ≠ 0) (hd:u.totalDegree ≤ power+extra)
+    (hi:weightedTotalDegree Fin.val u ≤ 2*power) :
+    MixedSizes (up f) (graphEq a c) (up c) (up (up u)) hb (support_range ht).1 (lo power extra):=by
   obtain ⟨hj,hj'⟩:=support_range ht
   have hcut:up u ∉ Ideal.span {f}:=by
     intro hm
@@ -97,8 +137,8 @@ theorem graph_sizes {f a c:Jets k 4} {u:Jets k 3}
       (Ideal.mem_span_singleton.mp hm) (up_ne hu)
     rw [weightedTotalDegree_piSingle,weightedTotalDegree_piSingle,deg_up] at he
     exact ht.not_ge he
-  have hjoint:=graph_triple_upper hb hj hj' hb' hf hc hcut
-    (five.mem_box.mpr (deg_five f).le) hg (lower_box hd hi)
+  have hjoint:=graph_triple_at hb hj hj' hb' hf hc hcut
+    (five.mem_box.mpr (deg_five f).le) hg (lower_box_at hd hi)
   let T:=graphSection f a c (up u)
   have hT: ∀ P ∈ T.minimalPrimesFinset,T.IsMinimalPrime P:=
     fun _ h => Ideal.mem_minimalPrimesFinset.mp h
@@ -112,26 +152,47 @@ theorem graph_sizes {f a c:Jets k 4} {u:Jets k 3}
     intro P hp
     rw [← (hP P hp).2.2.2]
   · refine (prime_budget _ T _ hT hjoint).trans (le_of_eq ?_)
-    unfold R₀
-    rcases contactOrder87_cases with h87 | h87 <;> rw [h87] <;> norm_num <;> ring
+    exact section_price _ _ _
+
+theorem graph_sizes {f a c:Jets k 4} {u:Jets k 3}
+    (hf:Prime f) (ht:0 < f.degreeOf 3) (hc:c ∉ Ideal.span {f})
+    (hb:2 ≤ deg f) (hb' :deg f ≤ 144458876)
+    (hg:graphEq a c ∈ five.box k (graphCap (deg f) (idx f)))
+    (hu:u ≠ 0) (hd:u.totalDegree ≤ 173906377)
+    (hi:weightedTotalDegree Fin.val u ≤ 58895002) :
+    MixedSizes (up f) (graphEq a c) (up c) (up (up u)) hb (support_range ht).1:=
+  graph_sizes_at (power:=29447501) (extra:=144458876) hf ht hc hb hb' hg hu hd hi
 
 /-- The native graph of a physical factor. All cap equalities, the
 separant test, the regularity of powers and the comparison family have
 been discharged here. A bank multiple supplies the upper degree bounds. -/
-theorem physical_sizes {f:Row 4} {q:Jets K 4} {u:Jets K 3}
+theorem physical_sizes_at {power extra : ℕ} {f:Row 4} {q:Jets K 4} {u:Jets K 3}
     (hf:Irreducible f) (ht:0 < f.degreeOf 3)
-    (hb:2 ≤ deg (rowMap f)) (hq:q ≠ 0) (hdvd:rowMap f ∣ q)
+    (hb:2 ≤ deg (rowMap f)) (hx : deg (rowMap f) ≤ extra) (hq:q ≠ 0) (hdvd:rowMap f ∣ q)
     (hbox:Part27.Fits 32160 13920 4320 q)
-    (hu:u ≠ 0) (hd:u.totalDegree ≤ 199154924)
-    (hi:weightedTotalDegree Fin.val u ≤ 67178178) :
+    (hu:u ≠ 0) (hd:u.totalDegree ≤ power+extra)
+    (hi:weightedTotalDegree Fin.val u ≤ 2*power) :
     MixedSizes (rowMap (liftRow f)) (rowMap (totalDeriv f)) (rowMap (liftRow (slope f)))
-      (up (up u)) hb (support_range (f:=rowMap f) (by rw [rowMap_deg]; exact ht)).1:=by
+      (up (up u)) hb (support_range (f:=rowMap f) (by rw [rowMap_deg]; exact ht)).1 (lo power extra):=by
   have ht' :0 < (rowMap f).degreeOf 3:=by rw [rowMap_deg]; exact ht
   obtain ⟨hj,_,hcap,_,hp⟩:=factor_range ht' hq hdvd hbox
   rw [rowMap_deg] at hp
   rw [rowMap_lift,rowMap_lift,flow_eq]
-  exact graph_sizes (rowMap_prime hf ht) ht' (slope_proper (n:=3) hf ht hp (by decide))
-    hb (by omega) (flow_five (by omega) hj) hu hd hi
+  exact graph_sizes_at (rowMap_prime hf ht) ht' (slope_proper (n:=3) hf ht hp (by decide))
+    hb hx (flow_five (by omega) hj) hu hd hi
+
+theorem physical_sizes {f:Row 4} {q:Jets K 4} {u:Jets K 3}
+    (hf:Irreducible f) (ht:0 < f.degreeOf 3)
+    (hb:2 ≤ deg (rowMap f)) (hq:q ≠ 0) (hdvd:rowMap f ∣ q)
+    (hbox:Part27.Fits 32160 13920 4320 q)
+    (hu:u ≠ 0) (hd:u.totalDegree ≤ 173906377)
+    (hi:weightedTotalDegree Fin.val u ≤ 58895002) :
+    MixedSizes (rowMap (liftRow f)) (rowMap (totalDeriv f)) (rowMap (liftRow (slope f)))
+      (up (up u)) hb (support_range (f:=rowMap f) (by rw [rowMap_deg]; exact ht)).1:=by
+  have ht' : 0 < (rowMap f).degreeOf 3 := by rw [rowMap_deg]; exact ht
+  obtain ⟨_,_,hcap,_,_⟩ := factor_range ht' hq hdvd hbox
+  exact physical_sizes_at (power:=29447501) (extra:=144458876) hf ht hb (by omega)
+    hq hdvd hbox hu hd hi
 
 /-- Pair in the four-variable graph of a three-variable lower factor. -/
 theorem lower_graph {f:Row 3} (hf:Irreducible f) (ht:0 < f.degreeOf 2)
@@ -218,18 +279,18 @@ theorem marked_section {n:ℕ} (hn:1 ≤ n) {f:Row 4} {u:Jets K 3} {S:Polynomial
 def lowerProduct (r h:Jets k 3):=r * h ^ contactOrder87
 
 theorem lower_product_bounds {r h:Jets k 3}
-    (hr:r ≠ 0) (hh:h ≠ 0) (hrb:r.totalDegree ≤ 194503300)
-    (hrj:idx r ≤ 65780000) (hhb:h.totalDegree ≤ 346) (hhj:idx h ≤ 104) :
-    lowerProduct r h ≠ 0 ∧ (lowerProduct r h).totalDegree ≤ 199154924 ∧
-    idx (lowerProduct r h) ≤ 67178178:=by
+    (hr:r ≠ 0) (hh:h ≠ 0) (hrb:r.totalDegree ≤ 168211177)
+    (hrj:idx r ≤ 56879000) (hhb:h.totalDegree ≤ 452) (hhj:idx h ≤ 160) :
+    lowerProduct r h ≠ 0 ∧ (lowerProduct r h).totalDegree ≤ 173906377 ∧
+    idx (lowerProduct r h) ≤ 58895002:=by
   unfold lowerProduct
   refine ⟨mul_ne_zero hr (pow_ne_zero _ hh),?_,?_⟩
   · refine (totalDegree_mul _ _).trans ((Nat.add_le_add hrb
       ((totalDegree_pow _ _).trans (Nat.mul_le_mul_left _ hhb))).trans ?_)
-    rcases contactOrder87_cases with h87 | h87 <;> rw [h87] <;> decide
+    rcases contactOrder87_cases with h87 | h87 | h87 | h87 | h87 | h87 | h87 | h87 | h87 | h87 <;> rw [h87] <;> decide
   · refine (weightedTotalDegree_mul_le Fin.val _ _).trans ((Nat.add_le_add hrj
       ((weightedTotalDegree_pow_le Fin.val h contactOrder87).trans (Nat.mul_le_mul_left _ hhj))).trans ?_)
-    rcases contactOrder87_cases with h87 | h87 <;> rw [h87] <;> decide
+    rcases contactOrder87_cases with h87 | h87 | h87 | h87 | h87 | h87 | h87 | h87 | h87 | h87 <;> rw [h87] <;> decide
 
 theorem lower_product_order {n:ℕ} {r h:Jets k 3} {M:Ideal (Jets k 3)}
     (hres:h ∉ M → r ∈ M ^ n):r * h ^ n ∈ M ^ n:=by
@@ -251,8 +312,8 @@ order are requested from the caller. -/
 theorem low_intersection {f:Row 4} {q:Jets K 4} {r h:Jets K 3}
     (hf:Irreducible f) (ht:0 < f.degreeOf 3) (hb:2 ≤ deg (rowMap f))
     (hq:q ≠ 0) (hdvd:rowMap f ∣ q) (hbox:Part27.Fits 32160 13920 4320 q)
-    (hr:r ≠ 0) (hh:h ≠ 0) (hrb:r.totalDegree ≤ 194503300)
-    (hrj:idx r ≤ 65780000) (hhb:h.totalDegree ≤ 346) (hhj:idx h ≤ 104) :
+    (hr:r ≠ 0) (hh:h ≠ 0) (hrb:r.totalDegree ≤ 168211177)
+    (hrj:idx r ≤ 56879000) (hhb:h.totalDegree ≤ 452) (hhj:idx h ≤ 160) :
     ∀ n:ℕ,n = contactOrder87 →
     let F:=rowMap (liftRow f)
     let D:=rowMap (totalDeriv f)
@@ -268,7 +329,7 @@ theorem low_intersection {f:Row 4} {q:Jets K 4} {r h:Jets K 3}
   have e:lowerProduct r h = r * h ^ n:=by rw [hn]; rfl
   rw [e] at hu hd hi
   refine ⟨physical_sizes hf ht hb hq hdvd hbox hu hd hi,?_⟩
-  exact lower_at_marks (f:=f) (r:=r) (h:=h) (n:=n) (by rcases contactOrder87_cases with h87 | h87 <;> omega)
+  exact lower_at_marks (f:=f) (r:=r) (h:=h) (n:=n) (by rcases contactOrder87_cases with h87 | h87 | h87 | h87 | h87 | h87 | h87 | h87 | h87 | h87 <;> omega)
 
 section Generic
 /-! Factors may already be in the coefficient field, without a chosen
@@ -354,7 +415,7 @@ theorem generic_box (δ:k → k) {f:Jets k 4}
 theorem native_sizes [CharP k K1.p] (δ:k → k) {f q:Jets k 4} {u:Jets k 3}
     (hf:Irreducible f) (ht:0 < f.degreeOf 3) (hb:2 ≤ deg f)
     (hq:q ≠ 0) (hdvd:f ∣ q) (hbox:Part27.Fits 32160 13920 4320 q)
-    (hu:u ≠ 0) (hd:u.totalDegree ≤ 199154924) (hi:idx u ≤ 67178178) :
+    (hu:u ≠ 0) (hd:u.totalDegree ≤ 173906377) (hi:idx u ≤ 58895002) :
     MixedSizes (up f) (genericFlow δ f) (up (genericSlope f)) (up (up u))
       hb (support_range ht).1:=by
   obtain ⟨hj,_,hcap,_,hp⟩:=factor_range ht hq hdvd hbox

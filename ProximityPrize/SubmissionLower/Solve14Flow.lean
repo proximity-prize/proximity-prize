@@ -218,11 +218,11 @@ theorem eval_num (F:Row 4) (S:Polynomial Geom) (hf:atJet F S = 0) (n:ℕ) :
       rw [pow_succ d (n+1),pow_succ d n]
       ring
 
-def testRow (F:Row 4) (i:ℕ):=rowMap (num (totalDeriv F) (133476+i))
+def testRow (F:Row 4) (i:ℕ):=rowMap (num (totalDeriv F) (133496+i))
 
 theorem test_step (F:Row 4) (i:ℕ) :
     ∃ c:Five,vector F (testRow F i) = testRow F (i+1) + c*testRow F i:=by
-  let n:=133476+i
+  let n:=133496+i
   let g:=totalDeriv F
   refine ⟨rowMap (C (n:Polynomial Geom) * partialFlow5 (separant5 g)),?_⟩
   change vector F (rowMap (num g n)) = rowMap (num g (n+1)) +
@@ -234,10 +234,10 @@ theorem test_step (F:Row 4) (i:ℕ) :
 theorem test_hit {w:I → K} {s:Scalar} {Δ:Labels} {a:K} {F:Row 4}
     (hm:Part19.Messages6979 w Δ s) (ha:a ∈ Δ) (hf:atJet F (extend (s a)) = 0)
     (i:ℕ):testRow F i ∈ point s a:=by
-  apply (atJet_eq_zero_iff_evalGeneric5 (num (totalDeriv F) (133476+i)) (extend (s a))).mp
-  have hdeg: (extend (s a)).natDegree < 133476+i+4:=by
+  apply (atJet_eq_zero_iff_evalGeneric5 (num (totalDeriv F) (133496+i)) (extend (s a))).mp
+  have hdeg: (extend (s a)).natDegree < 133496+i+4:=by
     rw [extend,Polynomial.natDegree_map]
-    have:=hm.degree a ha
+    have hd : (s a).natDegree ≤ 133472 := (hm.degree a ha).trans (by decide)
     omega
   rw [eval_num F _ hf,Polynomial.iterate_derivative_eq_zero hdeg,mul_zero]
 

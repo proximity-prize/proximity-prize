@@ -240,10 +240,10 @@ private theorem weight_iff (P:Row 4) (c:ℕ) (v:Fin 4 → ℕ) (b:ℕ) :
 
 private theorem root_weight {P R:Row 4}
     (hc: ∀ u:Option (Fin 4) → ℕ,K1.p * (toRow.symm R).weightedTotalDegree u ≤
-        22972577 * (toRow.symm P).weightedTotalDegree u)
+        23740462 * (toRow.symm P).weightedTotalDegree u)
     (c:ℕ) (v:Fin 4 → ℕ) (b d:ℕ)
     (h: ∀ m ∈ P.support,c * (P.coeff m).natDegree + m.weight v ≤ b)
-    (num:22972577*b < K1.p*(d+1)) :
+    (num:23740462*b < K1.p*(d+1)) :
     ∀ m ∈ R.support,c * (R.coeff m).natDegree + m.weight v ≤ d:=by
   apply (weight_iff R c v d).mp
   apply Nat.le_of_lt_succ
@@ -254,10 +254,10 @@ private theorem root_weight {P R:Row 4}
 private theorem true_cap {P:Row 4} (hs: ∀ m ∈ P.support,m ∈ jetExponents24000)
     (hw:Part21.Bounded (Part21.wideCut+1) P) :
     ∀ m ∈ P.support,1 * (P.coeff m).natDegree +
-      m.weight (fun i => 133671-i.val) ≤ 197623013892:=by
+      m.weight (fun i => 133671-i.val) ≤ 191230899534:=by
   intro m hm
   have hb:m.weight gradeWeight ≤ 32160:= (hs m hm).1
-  have ht: (P.coeff m).natDegree + Part21.wt m < 197616581893:=hw m hm
+  have ht: (P.coeff m).natDegree + Part21.wt m < 191224081615:=hw m hm
   rw [P0_9_2.weight_eq_sum m gradeWeight] at hb
   rw [one_mul,P0_9_2.weight_eq_sum m (fun i => 133671-i.val)]
   unfold Part21.wt at ht
@@ -267,9 +267,9 @@ private theorem true_cap {P:Row 4} (hs: ∀ m ∈ P.support,m ∈ jetExponents24
   simp only [Fin.sum_univ_four,gradeWeight,one_mul] at hb
   rw [Fin.sum_univ_four] at ht ⊢
   change (P.coeff m).natDegree +
-    (133471*m 0 + 133470*m 1 + 133469*m 2 + 133468*m 3) < 197616581893 at ht
+    (133460*m 0 + 133459*m 1 + 133458*m 2 + 133457*m 3) < 191224081615 at ht
   change (P.coeff m).natDegree +
-    (133671*m 0 + 133670*m 1 + 133669*m 2 + 133668*m 3) ≤ 197623013892
+    (133671*m 0 + 133670*m 1 + 133669*m 2 + 133668*m 3) ≤ 191230899534
   omega
 
 /-- The physical root in §6. All four bounds use the same nonzero
@@ -277,9 +277,9 @@ coordinate, and the equation vanishes at every mark simultaneously. -/
 theorem point_of_good (h:Part21.Good w Γ s): ∃ R:Row 4,Point Γ s R:=by
   obtain ⟨P,hn,hs,hw,ho⟩:=Part21.point_equation h
   obtain ⟨R,hr,he,hc⟩:=
-    point_coord (p:=K1.p) (a:=22972577) (r:=371) hn (by decide) ho
+    point_coord (p:=K1.p) (a:=23740462) (r:=359) hn (by decide) ho
   have jetBound (v:Fin 4 → ℕ) (b d:ℕ) (h: ∀ m ∈ P.support,m.weight v ≤ b)
-      (num:22972577*b < K1.p*(d+1)) :
+      (num:23740462*b < K1.p*(d+1)) :
       (Part21.generic R).weightedTotalDegree v ≤ d:=by
     have h' :=root_weight hc 0 v b d (by simpa only [zero_mul,zero_add] using h) num
     rw [MvPolynomial.weightedTotalDegree,Part21.generic_support]
@@ -287,16 +287,16 @@ theorem point_of_good (h:Part21.Good w Γ s): ∃ R:Row 4,Point Γ s R:=by
     simpa only [zero_mul,zero_add] using h' m hm
   refine ⟨R,hr,⟨?_,?_,?_⟩,?_,he⟩
   · rw [shape4_b_eq]
-    exact jetBound gradeWeight 32160 346 (fun m hm => (hs m hm).1) (by decide)
-  · exact jetBound oldWeight 13920 150 (fun m hm => (hs m hm).2.1) (by decide)
+    exact jetBound gradeWeight 32160 358 (fun m hm => (hs m hm).1) (by decide)
+  · exact jetBound oldWeight 13920 155 (fun m hm => (hs m hm).2.1) (by decide)
   · rw [shape4_t_eq]
-    refine jetBound (Pi.single (3:Fin 4) 1) 4320 46 ?_ (by decide)
+    refine jetBound (Pi.single (3:Fin 4) 1) 4320 48 ?_ (by decide)
     intro m hm
     have t:m 3 ≤ 4320:= (hs m hm).2.2.1
     rw [Finsupp.weight_single_one_apply]
     exact t
   · intro m hm
-    have ht:=root_weight hc 1 (fun i => 133671-i.val) 197623013892 (K1.p-1)
+    have ht:=root_weight hc 1 (fun i => 133671-i.val) 191230899534 (K1.p-1)
       (true_cap hs hw) (by decide) m hm
     rw [one_mul,P0_9_2.weight_eq_sum] at ht
     exact ht

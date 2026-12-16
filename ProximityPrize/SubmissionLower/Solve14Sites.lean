@@ -6,7 +6,7 @@ import ProximityPrize.SubmissionLower.Solve14Slope
 The observation map in Part11 is specialized here to the low degree
 bound, the original scalar map and an arbitrary subset of its labels.
 Each common hit supplies one evaluation, leaving a Taylor prefix of
-length 133472 minus the number of common hits.
+length 133473 minus the number of common hits.
 The physical derivative numerators are divided by their factorials and
 padded to one common denominator for the Taylor functional.
 -/
@@ -36,12 +36,12 @@ variable {w:I → K} {s:Scalar} {Δ Γ:Labels} {g:Row 4}
 section Interpolation
 variable {F:Type} [Field F]
 def observations (ι:K →+* F) (t:F) (U:Finset I) :
-    Polynomial.degreeLT F 133472 →ₗ[F] ((Fin (133472-U.card) → F) × (U → F)):=
+    Polynomial.degreeLT F 133473 →ₗ[F] ((Fin (133473-U.card) → F) × (U → F)):=
   LinearMap.prod
-    (LinearMap.pi fun j:Fin (133472-U.card) =>
+    (LinearMap.pi fun j:Fin (133473-U.card) =>
       (Polynomial.lcoeff F j.val).comp
-        ((Polynomial.taylor t).comp (Polynomial.degreeLT F 133472).subtype))
-    (FrobeniusLocator.Strata.boundedEvaluation (fun i:U => ι (node i.val)) 133472)
+        ((Polynomial.taylor t).comp (Polynomial.degreeLT F 133473).subtype))
+    (FrobeniusLocator.Strata.boundedEvaluation (fun i:U => ι (node i.val)) 133473)
 
 theorem observations_ker (ι:K →+* F) (t:F) (ht: ∀ i,ι (node i) ≠ t)
     (U:Finset I): (observations ι t U).ker = ⊥ :=by
@@ -52,7 +52,7 @@ theorem observations_ker (ι:K →+* F) (t:F) (ht: ∀ i,ι (node i) ≠ t)
   by_contra hne
   have hdeg:= (Polynomial.natDegree_lt_iff_degree_lt hne).mpr
     (Polynomial.mem_degreeLT.mp p.property)
-  have hdvd:Polynomial.X^(133472-U.card) ∣ Polynomial.taylor t p.val:=by
+  have hdvd:Polynomial.X^(133473-U.card) ∣ Polynomial.taylor t p.val:=by
     apply Polynomial.X_pow_dvd_iff.mpr
     intro j hj
     exact congrFun (congrArg Prod.fst hp) ⟨j,hj⟩
@@ -78,24 +78,24 @@ theorem observations_ker (ι:K →+* F) (t:F) (ht: ∀ i,ι (node i) ≠ t)
 
 theorem site_functional (ι:K →+* F) (t:F) (ht: ∀ i,ι (node i) ≠ t)
     (hs:Messages6979 w Δ s) (i:I) :
-    ∃ c:F,∃ a:Fin (133472-(commonHits w Δ s).card) → F,
+    ∃ c:F,∃ a:Fin (133473-(commonHits w Δ s).card) → F,
       ∀ z ∈ Δ,c + ∑ j,a j * (Polynomial.taylor t ((s z).map ι)).coeff j.val =
         ι ((s z).eval (node i)) - ι (w i):=by
   let U:=commonHits w Δ s
-  let L:=133472 - U.card
+  let L:=133473 - U.card
   obtain ⟨back,hback⟩:= (observations ι t U).exists_leftInverse_of_injective
     (observations_ker ι t ht U)
   let ev: ((Fin L → F) × (U → F)) →ₗ[F] F:=
-    (Polynomial.leval (ι (node i))).comp ((Polynomial.degreeLT F 133472).subtype.comp back)
+    (Polynomial.leval (ι (node i))).comp ((Polynomial.degreeLT F 133473).subtype.comp back)
   let given (u:U):=ι (w u.val)
   let vec (j:Fin L): ((Fin L → F) × (U → F)):= (Pi.single j 1,0)
   refine ⟨ev (0,given) - ι (w i),fun j => ev (vec j),?_⟩
   intro z hz
   let f:=s z
-  have hd:f.natDegree ≤ 133471:=hs.degree z hz
-  have hlt:f.natDegree < 133472:=Nat.lt_succ_of_le hd
-  have hdeg:f.degree < 133472:=Polynomial.degree_le_natDegree.trans_lt (by exact_mod_cast hlt)
-  let p:Polynomial.degreeLT F 133472:=
+  have hd : f.natDegree ≤ 133472 := (hs.degree z hz).trans (by decide)
+  have hlt:f.natDegree < 133473:=Nat.lt_succ_of_le hd
+  have hdeg:f.degree < 133473:=Polynomial.degree_le_natDegree.trans_lt (by exact_mod_cast hlt)
+  let p:Polynomial.degreeLT F 133473:=
     ⟨f.map ι,Polynomial.mem_degreeLT.mpr (Polynomial.degree_map_le.trans_lt hdeg)⟩
   let entry (j:Fin L):= (Polynomial.taylor t (f.map ι)).coeff j.val
   have heq:observations ι t U p =
@@ -150,11 +150,11 @@ local instance:CharP (Polynomial Geom) K1.p:=
 local instance:CharP GenericField K1.p:=
   charP_of_injective_ringHom (IsFractionRing.injective (Polynomial Geom) GenericField) K1.p
 
-theorem factorial_unit {i:ℕ} (hi:i < 133480): (i.factorial:GenericField) ≠ 0:=by
+theorem factorial_unit {i:ℕ} (hi:i < 133500): (i.factorial:GenericField) ≠ 0:=by
   intro h
   have hp:Nat.Prime K1.p:= (CharP.char_is_prime_or_zero K1.K K1.p).resolve_right (by decide)
   have hd:= (CharP.cast_eq_zero_iff GenericField K1.p i.factorial).mp h
-  exact (hi.trans (by decide:133480 < K1.p)).not_ge (hp.dvd_factorial.mp hd)
+  exact (hi.trans (by decide:133500 < K1.p)).not_ge (hp.dvd_factorial.mp hd)
 
 theorem sep_fits {b j:ℕ} (hb:2 ≤ b) (hj:3 ≤ j) (h:FlowFit g b j) :
     openCoord g ∈ (chartSlices GenericField hb hj).space 1:=by
@@ -225,7 +225,7 @@ theorem read_one (F:Row 4) (s:Scalar) (a:K)
   rw [ev,eval_num F S hf,hscale,last_flow,openCoord,lifted,ev,map_mul,map_pow,map_mul,map_natCast]
 
 theorem read_entry (hb:2 ≤ b) (hj:3 ≤ j) (fit:FlowFit g b j)
-    {l:ℕ} (hl:l ≤ 133480) (i:Fin l)
+    {l:ℕ} (hl:l ≤ 133500) (i:Fin l)
     (row: ∀ a ∈ Δ,atJet g (extend (s a)) = 0) :
     ∃ y ∈ (chartSlices GenericField hb hj).space l,∀ a ∈ Δ,
       value s a y = value s a (openCoord g ^ (l-4)) *
@@ -280,7 +280,7 @@ private theorem read_sum {l:ℕ} (φ:Five →+* GenericField) (D:Five)
 
 private theorem siteAux (hb:2 ≤ b) (hj:3 ≤ j) (fit:FlowFit g b j)
     (row: ∀ a ∈ Δ,atJet g (extend (s a)) = 0)
-    (reg: ∀ a ∈ Δ,openCoord g ∉ point s a) (i:I) (l:ℕ) (hl:l ≤ 133480)
+    (reg: ∀ a ∈ Δ,openCoord g ∉ point s a) (i:I) (l:ℕ) (hl:l ≤ 133500)
     (c:GenericField) (a:Fin l → GenericField)
     (ha: ∀ z ∈ Δ,c + ∑ j,a j * (Polynomial.taylor centre ((s z).map constMap)).coeff j.val =
       constMap ((s z).eval (node i)) - constMap (w i)) :
@@ -317,14 +317,14 @@ theorem site (hm:Messages6979 w Δ s)
     (hb:2 ≤ b) (hj:3 ≤ j) (fit:FlowFit g b j)
     (row: ∀ a ∈ Δ,atJet g (extend (s a)) = 0)
     (reg: ∀ a ∈ Δ,openCoord g ∉ point s a) (many:1 < Δ.card) (i:I) :
-    let l:=133472-(commonHits w Δ s).card
+    let l:=133473-(commonHits w Δ s).card
     ∃ x ∈ (chartSlices GenericField hb hj).space l,∀ a ∈ Δ,
       x ∈ point s a ↔ (s a).eval (node i) = w i:=by
   intro l
   obtain ⟨c,a,ha⟩:=site_functional constMap centre away hm i
-  have hl:l ≤ 133472:=Nat.sub_le 133472 (commonHits w Δ s).card
+  have hl:l ≤ 133473:=Nat.sub_le 133473 (commonHits w Δ s).card
   exact siteAux (s:=s) (w:=w) (Δ:=Δ) hb hj fit row reg i l
-    (hl.trans (by decide:133472 ≤ 133480)) c a ha
+    (hl.trans (by decide:133473 ≤ 133500)) c a ha
 
 end Reads
 end

@@ -2,8 +2,9 @@ import ProximityPrize.SubmissionLower.HeadLedger85
 import ProximityPrize.SubmissionLower.Proof04
 
 /-!
-Head prices at orders 12110 and 13444. Each of the three volume formulae
-is converted to an integer numerator over the same denominator.
+Head prices at orders 8728, 10804, 11421, 12116 and 12364.
+The two possible common equations have separate section caps. Each branch
+uses an exact integer numerator for its three volume formulae.
 -/
 set_option autoImplicit false
 set_option maxHeartbeats 2600000
@@ -28,7 +29,7 @@ theorem factor_state {w:Word} {H:Head w} {g:Jets} (hg:g ∈ H.factors) :
   simpa only [Finset.sum_singleton] using H.feasible {g} h
 
 namespace Vol
-open Part23 (Caps graphDirection firstCap graphCap lowerCap)
+open Part23 (Caps graphDirection firstCap graphCap)
 open Proof04 (Form axis p₄ p₅ q₅ combine₄ combine₅ subtractLast)
 variable {s:ℕ}
 
@@ -130,7 +131,8 @@ theorem Represents.last_eq {p:ZForm 3 → ZForm 3 → ℤ} {P:Form 3 → Form 3 
 
 def y (b j:ℕ):=mix4 (p4 (Proof04.direct b j) ![b,j] ![b-1,j-3]) (ax 0) (ax 1)
 def z (b j:ℕ):=last (p5 (graphDirection b j) (firstCap b j) (graphCap b j))
-def r (b j:ℕ):=last (q5 (graphDirection b j) (firstCap b j) (graphCap b j) lowerCap)
+def r [ContactRegime87] (b j:ℕ) :=
+  last (q5 (graphDirection b j) (firstCap b j) (graphCap b j) (Proof04.sectionCap b j))
 
 theorem Y_eq (b j:ℕ):Proof04.Y b j = (y b j:ℝ)/864:=
   Represents.four (rep4 (Proof04.direct b j) ![b,j] ![b-1,j-3]) (eval_ax 0) (eval_ax 1)
@@ -140,41 +142,56 @@ theorem Z_eq (b j:ℕ):Proof04.Z b j = (z b j:ℝ)/34560:=
 
 variable [regime87 : ContactRegime87]
 
-theorem R_eq (b j:ℕ):Proof04.R₀ b j = (r b j:ℝ)/34560/contactOrder87:=by
-  unfold Proof04.R₀ Proof04.pol5Third
-  rw [Represents.last_eq (repThird (graphDirection b j) (firstCap b j) (graphCap b j) lowerCap)] <;> rfl
+theorem R_eq (b j:ℕ):
+    Proof04.R₀At b j (Proof04.sectionCap b j) = (r b j:ℝ)/34560/contactOrder87 := by
+  unfold Proof04.R₀At Proof04.pol5Third
+  exact congrArg (fun x : ℝ => x / contactOrder87)
+    (Represents.last_eq (repThird (graphDirection b j) (firstCap b j) (graphCap b j)
+      (Proof04.sectionCap b j)))
 
-def denominator:ℤ:=464136852838248151543072124679416504832
-def common (b j:ℕ):ℤ:=
-  180898839061075048540469056719260643028689408*((b:ℤ)^2-1)*(b:ℤ)^2 + 61202730570137716923466190731873753136873078784*y b j
-def first (b j:ℕ):ℤ:=
-  common b j + 5210287397488454915635963049126189105559351250*z b j
-def second (b j:ℕ):ℤ:=
-  common b j + 20565711016904138723183837955481078321335238656*z b j + (if 7 ≤ b then 20109282689470946583148027385713770843395 else 22324458833794170591564168470151604890058)*r b j
-def third (b j:ℕ):ℤ:=
-  common b j + 1914232574156725233566791154201572358998359040*z b j
+def denominator : ℤ := 34560*5626*179536^2
+def lambdaNumerator : ℤ := 262144*133500
+def common (b j:ℕ):ℤ :=
+  34560*5626*179536*(179536+2*lambdaNumerator)*((b:ℤ)^2-1)*(b:ℤ)^2 +
+    120*5626*lambdaNumerator^2*y b j
+def first (b j:ℕ):ℤ :=
+  common b j + 5626*179536^2*73*133500^2*z b j
+def second (b j:ℕ) (moving : Bool) : ℤ :=
+  letI : ContactRegime87 := pricedRegime87 b moving
+  (contactOrder87:ℤ)*(common b j + 133500*lambdaNumerator^2*z b j) +
+    179536^2*5626*139125*146025*r b j
+def third (b j:ℕ):ℤ :=
+  common b j + 5626*179536^2*8*133500^2*z b j
 
-def surcharge (_ : ℕ) : ℕ := 0
+def surcharge (j : ℕ) : ℕ := 16924230411734*j
 
 theorem surcharge_sub {i j:ℕ} (_h:i+j ≤ 12) :
-    surcharge i + surcharge j ≤ surcharge (i+j):=by simp [surcharge]
+    surcharge i + surcharge j ≤ surcharge (i+j) := by
+  simp [surcharge, Nat.mul_add]
 
-theorem surcharge_le {j:ℕ} (_h:j ≤ 12) : surcharge j ≤ 0:=le_refl _
+theorem surcharge_le {j:ℕ} (h:j ≤ 12) : surcharge j ≤ 203090764940808 :=
+  Nat.mul_le_mul_left _ h
 
-def test (b j:ℕ):=decide
-  (first b j ≤ second b j ∧ third b j ≤ second b j ∧
-    second b j < denominator*((price b j:ℤ) + (surcharge j:ℤ) + 1))
+def testAt (b j : ℕ) (moving : Bool) :=
+  let n := newContactOrder87 (tier88 b)
+  let cap := (price b j:ℤ) + (surcharge j:ℤ) + 1
+  decide (first b j < denominator*cap ∧ third b j < denominator*cap ∧
+    second b j moving < (denominator*n)*cap)
+
+def test (b j:ℕ) := testAt b j false && testAt b j true
 
 def row (j:ℕ):=
   every (fun b => if 2 ≤ b ∧ j ≤ 3*b then test b j else true) (lastB j)
 
-set_option maxHeartbeats 6000000 in
+set_option maxHeartbeats 12000000 in
 theorem checked {j:ℕ} (hj:3 ≤ j) (hj' :j ≤ 12):row j = true:=by
   interval_cases j <;> decide +kernel
 
-theorem numerator {b j:ℕ} (h:State b j) (hb:2 ≤ b) :
-    first b j ≤ second b j ∧ third b j ≤ second b j ∧
-      second b j < denominator*((price b j:ℤ) + (surcharge j:ℤ) + 1):=by
+theorem numerator {b j:ℕ} (h:State b j) (hb:2 ≤ b) (moving : Bool) :
+    first b j < denominator*((price b j:ℤ) + (surcharge j:ℤ) + 1) ∧
+    third b j < denominator*((price b j:ℤ) + (surcharge j:ℤ) + 1) ∧
+    second b j moving < (denominator*newContactOrder87 (tier88 b))*
+      ((price b j:ℤ) + (surcharge j:ℤ) + 1) := by
   rcases h with h | ⟨hj,hj',hi,hl⟩
   · omega
   have hc:=checked hj hj'
@@ -182,53 +199,73 @@ theorem numerator {b j:ℕ} (h:State b j) (hb:2 ≤ b) :
   have htest:=every_spec hc hl
   change (if 2 ≤ b ∧ j ≤ 3*b then test b j else true) = true at htest
   rw [if_pos (And.intro hb hi)] at htest
-  exact of_decide_eq_true htest
+  have hm : testAt b j false = true ∧ testAt b j true = true := by
+    simpa [test] using htest
+  cases moving
+  · exact of_decide_eq_true hm.1
+  · exact of_decide_eq_true hm.2
 
-def lam:ℝ:=262144*133480/179555
-def rho:ℝ:= (262144-133479:ℝ)/(179555-133479)
+def lam:ℝ:=262144*133500/179536
+def rho:ℝ:= (262144-133499:ℝ)/(179536-133499)
 def edge (b:ℕ):= ((b:ℝ)^2-1)*((b:ℝ)^2*(2*lam+1))
 def singular (b j:ℕ):=3*lam^2*Proof04.Y b j
-def g₁ (b j:ℕ):=Proof04.Z b j*rho^3*(133480:ℝ)^2
-def g₂ (b j:ℕ):=Proof04.R₀ b j*(133480+5250)*(133480+11625) +
-    Proof04.Z b j*133480*(lam^2/5251+(133480+5250)*(lam/6376))
-def g₃ (b j:ℕ):=8*(133480:ℝ)^2*Proof04.Z b j
+def g₁ (b j:ℕ):=Proof04.Z b j*73*(133500:ℝ)^2
+def g₂ (b j:ℕ):=Proof04.R₀At b j (Proof04.sectionCap b j)*(133500+5625)*(133500+12525) +
+    Proof04.Z b j*133500*(lam^2/5626)
+def g₃ (b j:ℕ):=8*(133500:ℝ)^2*Proof04.Z b j
 
 theorem first_eq (b j:ℕ) :
     g₁ b j + singular b j + edge b = (first b j:ℝ)/(denominator:ℝ):=by
-  unfold g₁ singular edge first common denominator lam rho
+  unfold g₁ singular edge first common denominator lambdaNumerator lam
   rw [Y_eq,Z_eq]
   push_cast
   ring
 
-theorem second_eq (b j:ℕ) (which : regime87.strong = decide (7 ≤ b)) :
-    g₂ b j + singular b j + edge b = (second b j:ℝ)/(denominator:ℝ):=by
-  unfold g₂ singular edge second common denominator lam
+theorem second_eq (b j:ℕ) (moving : Bool) :
+    letI : ContactRegime87 := pricedRegime87 b moving
+    g₂ b j + singular b j + edge b =
+      (second b j moving:ℝ)/((denominator:ℝ)*newContactOrder87 (tier88 b)) := by
+  letI : ContactRegime87 := pricedRegime87 b moving
+  unfold g₂ singular edge second common denominator lambdaNumerator lam
   rw [Y_eq,Z_eq,R_eq]
-  unfold contactOrder87
-  rw [which]
-  by_cases big:7 ≤ b <;> simp only [big,decide_true,decide_false,if_true,if_false,Bool.false_eq_true] <;> push_cast <;> ring
+  have ho : contactOrder87 = newContactOrder87 (tier88 b) := rfl
+  have hn : 0 < (newContactOrder87 (tier88 b):ℝ) := by
+    unfold newContactOrder87
+    split_ifs <;> norm_num
+  rw [ho]
+  push_cast
+  field_simp [hn.ne'] <;> ring
 
 theorem third_eq (b j:ℕ) :
     g₃ b j + singular b j + edge b = (third b j:ℝ)/(denominator:ℝ):=by
-  unfold g₃ singular edge third common denominator lam
+  unfold g₃ singular edge third common denominator lambdaNumerator lam
   rw [Y_eq,Z_eq]
   push_cast
   ring
 
-theorem bound {b j:ℕ} (h:State b j) (hb:2 ≤ b) (which : regime87.strong = decide (7 ≤ b)) :
+theorem bound {b j:ℕ} (h:State b j) (hb:2 ≤ b) (moving : Bool) :
+    letI : ContactRegime87 := pricedRegime87 b moving
     max (g₁ b j) (g₂ b j) + singular b j + edge b <
       (price b j:ℝ) + (surcharge j:ℝ) + 1 ∧
     edge b + singular b j + max (g₃ b j) (g₂ b j) <
       (price b j:ℝ) + (surcharge j:ℝ) + 1:=by
-  obtain ⟨h₁,h₃,hs⟩:=numerator h hb
-  have pos:0 < (denominator:ℝ):=by unfold denominator; norm_num
-  have coe (a:ℤ) (ha:a ≤ second b j) :
-      (a:ℝ)/(denominator:ℝ) < (price b j:ℝ) + (surcharge j:ℝ) + 1:=by
+  letI : ContactRegime87 := pricedRegime87 b moving
+  obtain ⟨h₁,h₃,hs⟩ := numerator h hb moving
+  have pos : 0 < (denominator:ℝ) := by unfold denominator; norm_num
+  have hn : 0 < (newContactOrder87 (tier88 b):ℝ) := by
+    unfold newContactOrder87
+    split_ifs <;> norm_num
+  have coe (a : ℤ) (ha : a < denominator*((price b j:ℤ) + (surcharge j:ℤ) + 1)) :
+      (a:ℝ)/(denominator:ℝ) < (price b j:ℝ) + (surcharge j:ℝ) + 1 := by
     rw [div_lt_iff₀ pos,mul_comm _ (denominator:ℝ)]
-    exact_mod_cast ha.trans_lt hs
-  have h₁' :=first_eq b j |>.trans_lt (coe _ h₁)
-  have h₂' :=second_eq b j which |>.trans_lt (coe _ le_rfl)
-  have h₃' :=third_eq b j |>.trans_lt (coe _ h₃)
+    exact_mod_cast ha
+  have h₂'' : (second b j moving:ℝ)/((denominator:ℝ)*newContactOrder87 (tier88 b)) <
+      (price b j:ℝ) + (surcharge j:ℝ) + 1 := by
+    rw [div_lt_iff₀ (mul_pos pos hn),mul_comm]
+    exact_mod_cast hs
+  have h₁' := (first_eq b j).trans_lt (coe _ h₁)
+  have h₂' := (second_eq b j moving).trans_lt h₂''
+  have h₃' := (third_eq b j).trans_lt (coe _ h₃)
   constructor
   · rcases le_total (g₁ b j) (g₂ b j) with he | he
     · rw [max_eq_right he]; exact h₂'

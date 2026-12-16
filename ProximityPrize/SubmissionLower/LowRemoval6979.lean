@@ -32,20 +32,20 @@ section Removal
 /-- The point equation used for the deletion step is a physical row.
 Both weights and evaluations refer to that same row. -/
 def Point (Γ:Finset K) (s:Messages) (R:Row 4):Prop:=
-  R ≠ 0 ∧ InBox (shape4 (Part21.generic R)) ⟨346,150,46⟩ ∧
+  R ≠ 0 ∧ InBox (shape4 (Part21.generic R)) ⟨358,155,48⟩ ∧
     K1_13.TrueWeightLE R (K1.p-1) ∧ ∀ a ∈ Γ,K1_13.atJet R (extend (s a)) = 0
 
 def mark (s:Messages) (a:K):=Part25.nativeMark (extend (s a))
 
 def chartSpace (P:Surface):Submodule GenericField Jets:=
-  P.restrictScalars GenericField ⊓ Box4Submodule GenericField 346 151 46
+  P.restrictScalars GenericField ⊓ Box4Submodule GenericField 358 156 48
 
 def Witness (s:Messages) (a:K) (P:Surface):Prop:=
   Part25.Assigned P (extend (s a)) ∧
   ∃ f ∈ chartSpace P,pderiv 3 f ∉ mark s a
 
 def Chart (s:Messages) (P:Surface) (Δ:Finset K):Prop:=
-  ∃ f:Jets,Irreducible f ∧ f ∈ P ∧ InBox (shape4 f) ⟨346,151,46⟩ ∧
+  ∃ f:Jets,Irreducible f ∧ f ∈ P ∧ InBox (shape4 f) ⟨358,156,48⟩ ∧
     pderiv 3 f ∉ P ∧ ∀ a ∈ Δ,pderiv 3 f ∉ mark s a
 
 theorem common_chart {P:Surface} {Δ:Finset K} (hp:P.IsPrime) (hn:Δ.Nonempty)
@@ -84,9 +84,9 @@ structure Removal (w:Word) (Γ:Finset K) (s:Messages) (R:Row 4) where
   base:Jets → ℕ
   extra:Jets → ℕ
   base_rate: ∀ f ∈ factors,121 * base f ≤
-    2090100000000000 * ((shape4 f).b + 5*(shape4 f).j)
+    250000000000000 * ((shape4 f).b + 36*(shape4 f).j)
   extra_rate: ∀ f ∈ factors,delay w f ≤ 89 →
-    63 * extra f ≤ 420900000000000 * ν f
+    63 * extra f ≤ 790000000000000 * ν f
   deleted:Jets → Finset K
   del_cost: ∀ f ∈ factors,(deleted f).card ≤
     base f + if delay w f ≤ 89 then extra f else 0
@@ -138,8 +138,8 @@ def deletions (hp:Point Γ s R):Part27.DeletionData D.factors:=by
   have hshape:=shape_product D.factors (fun f => f) hfs
   have hmul:=shape4_mul_eq hd hq
   rw [← hQ] at hmul
-  have hb: (shape4 (Part21.generic R)).b ≤ 346:=hp.2.1.1
-  have hj: (shape4 (Part21.generic R)).j ≤ 150:=hp.2.1.2.1
+  have hb: (shape4 (Part21.generic R)).b ≤ 358:=hp.2.1.1
+  have hj: (shape4 (Part21.generic R)).j ≤ 155:=hp.2.1.2.1
   exact {
     b:=fun f => (shape4 f).b
     j:=fun f => (shape4 f).j
@@ -169,10 +169,10 @@ def Payable:Prop:=
       Strategy D.head hb wt (Part27.combinedBudget-D.headFee)
 
 theorem retained (pay:D.Payable) (hp:Point Γ s R) :
-    D.live.card ≤ 346 * (32160+347) + (Part27.combinedBudget-D.headFee):=by
+    D.live.card ≤ 358 * (32160+359) + (Part27.combinedBudget-D.headFee):=by
   obtain ⟨T,A,sub,hs,hg,hd⟩:=Part27.retained_assignment D.live D.candidates
     (fun a P => Branch w P ∧ Witness s a P ∧ D.allowed a P) (fun a ha => (D.remaining a ha).2)
-  have count:D.candidates.card ≤ 346 * (32160+347):=
+  have count:D.candidates.card ≤ 358 * (32160+359):=
     D.count.trans (D.deletions hp).group_sum
   refine hs.trans (Nat.add_le_add count ?_)
   rcases T.eq_empty_or_nonempty with h | ht
@@ -196,7 +196,7 @@ theorem retained (pay:D.Payable) (hp:Point Γ s R) :
   exact hplan.bound ha hm
 
 theorem settle (hp:Point Γ s R) (pay:D.Payable) :
-    Γ.card ≤ 274386548220733012 ∧ Γ.card ≤ 274386548220733012:=by
+    Γ.card ≤ 274547642672309735 ∧ Γ.card ≤ 274547642672309735:=by
   refine Part28.low_window Γ D.seed D.live D.head.factors D.factors D.early D.deleted
     (fun f => (D.early f).card) (D.deletions hp).fee D.headFee
     (Part27.combinedBudget-D.headFee) ?_ D.seed_bound (fun _ _ => le_rfl)

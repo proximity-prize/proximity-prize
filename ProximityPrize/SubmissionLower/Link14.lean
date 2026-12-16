@@ -35,14 +35,15 @@ def pair (banks:LowerBanks Γ seed s r h):Solve14.Pair Γ seed s:=
       exact ho⟩
 
 theorem earlyCounts (hm:Messages6979 w Γ s) (banks:LowerBanks Γ seed s r h)
-    (hf:f ∈ H.factors) (hb:2 ≤ (shape4 f).b) :
+    (hf:f ∈ H.factors) (hb:2 ≤ (shape4 f).b)
+    (fit : Solve14.SectionFits (Proof04.lowerProduct r h) (shape4 f).b (shape4 f).j) :
     EarlyCounts Γ seed s f (Proof04.lowerProduct r h):=by
   refine ⟨?_,singular hm hf,missed (hm.mono sdiff_subset) (H.irr f hf)
     (Crit01.head_box hf) (H.top f hf).1⟩
   intro F rep light _ early
   obtain ⟨⟨b,j,_⟩,marks⟩:=early
   let B:=pair banks
-  have geo:= (B.early_geometry hf rep hb (Solve14.index_lower hf)).reindex
+  have geo:= (B.early_geometry hf rep hb (Solve14.index_lower hf) fit).reindex
     (Solve14.row_deg rep).symm (Solve14.row_idx rep).symm b j
   have sub:earlyOpen Γ seed s f ⊆ Γ \ seed:=
     (filter_subset _ _).trans (filter_subset _ _)
@@ -53,14 +54,17 @@ theorem earlyCounts (hm:Messages6979 w Γ s) (banks:LowerBanks Γ seed s r h)
   exact pay
 
 theorem early_bound (hm:Messages6979 w Γ s) (banks:LowerBanks Γ seed s r h)
-    (hf:f ∈ H.factors) (hb:2 ≤ (shape4 f).b) :
+    (hf:f ∈ H.factors) (hb:2 ≤ (shape4 f).b)
+    (fit : Solve14.SectionFits (Proof04.lowerProduct r h) (shape4 f).b (shape4 f).j) :
     ((incident Γ seed s f).card:ℝ) ≤ Crit01.earlyCost (shape4 f).b (shape4 f).j:=
-  Crit01.early_bill banks hf hb (earlyCounts hm banks hf hb)
+  Crit01.early_bill banks hf hb (earlyCounts hm banks hf hb fit)
 
 theorem paid (hm:Messages6979 w Γ s) (banks:LowerBanks Γ seed s r h)
-    (tab:HeadTable price) (hf:f ∈ H.factors) :
+    (tab:HeadTable price) (hf:f ∈ H.factors)
+    (fit : ∀ g ∈ H.factors,
+      Solve14.SectionFits (Proof04.lowerProduct r h) (shape4 g).b (shape4 g).j) :
     (incident Γ seed s f).card ≤ price (shape4 f).b (shape4 f).j:=
-  Crit01.paid_early hm banks tab (fun _ hg => earlyCounts hm banks hg) f hf
+  Crit01.paid_early hm banks tab (fun g hg hb => earlyCounts hm banks hg hb (fit g hg)) f hf
 
 end
 end Koala6979.Link14

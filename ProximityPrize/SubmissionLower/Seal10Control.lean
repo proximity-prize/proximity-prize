@@ -1,8 +1,9 @@
+import ProximityPrize.SubmissionLower.Mix87Oct
 import ProximityPrize.SubmissionLower.Seal10Banks
 import ProximityPrize.SubmissionLower.R6966ProofSpreadInterval
 
 /-!
-The middle terminal bank at agreement 179555. We retain full multiplicity
+The middle terminal bank at agreement 179526. We retain full multiplicity
 at every miss after stripping a graph, and use only the misses in pricing
 the residual space. This allows one cut depth per order and graph degree.
 -/
@@ -503,13 +504,14 @@ theorem forbidden_sum {a f : ℕ} (positive : 1 ≤ a) (budget : a + f ≤ 17)
 open K1_14 (FX L Shape Equation)
 open K1_14_1 (PoleData CRTLift)
 open K1_14_3 (Surface Parent SeedField SeedClosure ProjectedProduct)
-open KoalaRect (area rectDebit rectEvaluated rectPower)
+open KoalaRect (rectEvaluated rectPower)
 open Pade.Native (Sep sheets)
 open SpreadBucket (raw)
 open scoped Classical
 
 def terminal : Shape := ⟨2103, 2921, 644, 277280⟩
-def axes : Fin 2 → ℕ := fun _ => 138640
+def axes : Fin 2 → ℕ := fun _ => 196000
+private abbrev area := Oct86.area terminal.U
 private abbrev nodesPaid : ℕ := 282967413882880
 private abbrev polePaid : ℕ := 2028725625756
 
@@ -520,49 +522,49 @@ private theorem pole_bound : P1_7_1.groupedPoleMoment terminal.B terminal.J ≤ 
   Part29.middle_ok.moment.1
 
 private def charge (h : ℕ) : ℕ :=
-  rectDebit h nodesPaid polePaid axes + area axes * (2*h) * 428869332
+  Oct86.rectDebit terminal.U h nodesPaid polePaid axes + area axes * (2*h) * 428869332
 
-private theorem supply {h : ℕ} (lo : 2576 ≤ h) (hi : h ≤ 2951) :
-    charge h < area axes * raw terminal 179555 h := by
-  have endpts (z : ℕ) (hz : z = 2576 ∨ z = 2951) :
-      charge z < area axes * raw terminal 179555 z := by
-    have vol : Part29.fullVolume terminal.B terminal.J (terminal.m*179555)
-        (131071-z) = raw terminal 179555 z :=
+private theorem supply {h : ℕ} (lo : 2620 ≤ h) (hi : h ≤ 3017) :
+    charge h < area axes * raw terminal 179526 h := by
+  have endpts (z : ℕ) (hz : z = 2620 ∨ z = 3017) :
+      charge z < area axes * raw terminal 179526 z := by
+    have vol : Part29.fullVolume terminal.B terminal.J (terminal.m*179526)
+        (131071-z) = raw terminal 179526 z :=
       Part29.fullVolume_eq terminal (by decide) (by change 644 < 131071-z; omega)
-        (by change 2921*(131071-z) < 2103*179555; omega)
+        (by change 2921*(131071-z) < 2103*179526; omega)
     rw [← vol]
     rcases hz with rfl | rfl <;> decide +kernel
   let price := (axes 0 + axes 1 + 2) * polePaid + 2 * area axes * 428869332
   have cost (z : ℕ) : charge z = area axes * nodesPaid + z * price := by
-    unfold charge price rectDebit
+    unfold charge price Oct86.rectDebit
     ring
-  have rev (z : ℕ) (hz : 2576 ≤ z) (top : z ≤ 2951) :
-      area axes * raw terminal 179555 z =
-        area axes * raw terminal 179555 2576 + (z-2576) * (area axes * SpreadBucket.slope terminal) := by
-    rw [SpreadBucket.raw_affine (s := terminal) (A := 179555) hz (by omega) (by decide)]
+  have rev (z : ℕ) (hz : 2620 ≤ z) (top : z ≤ 3017) :
+      area axes * raw terminal 179526 z =
+        area axes * raw terminal 179526 2620 + (z-2620) * (area axes * SpreadBucket.slope terminal) := by
+    rw [SpreadBucket.raw_affine (s := terminal) (A := 179526) hz (by omega) (by decide)]
     ring
-  have left := endpts 2576 (Or.inl rfl)
-  have right := endpts 2951 (Or.inr rfl)
+  have left := endpts 2620 (Or.inl rfl)
+  have right := endpts 3017 (Or.inr rfl)
   rw [cost] at left
-  rw [cost, rev 2951 (by decide) le_rfl] at right
+  rw [cost, rev 3017 (by decide) le_rfl] at right
   rw [cost, rev h lo hi]
   exact SpreadBucket.affine_pos lo hi left right
 
 /-- The summed native ranks exceed the full quota at every middle height. -/
-theorem terminal_supply {h : ℕ} (lo : 2576 ≤ h) (hi : h ≤ 2951)
+theorem terminal_supply {h : ℕ} (lo : 2620 ≤ h) (hi : h ≤ 3017)
     {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L) :
     area axes * (2*h) * 428869332 <
-      ∑ W ∈ range (terminal.m*179555), finrank FX (rectEvaluated Crt word terminal W axes) := by
-  let N := terminal.m*179555
+      ∑ W ∈ range (terminal.m*179526), finrank FX (rectEvaluated Crt word terminal W axes) := by
+  let N := terminal.m*179526
   have recover : N-1+1 = N := by unfold N; decide
   have width : K1_14_1.rawWidthCond h terminal (N-1) := by
     intro q hq j _
     rw [recover]
     have paid : terminal.B * (131071-h) ≤ N := by
-      change 2921 * (131071-h) ≤ 2103 * 179555
+      change 2921 * (131071-h) ≤ 2103 * 179526
       omega
     exact (Nat.mul_le_mul_right _ hq).trans (paid.trans (Nat.le_add_right ..))
-  have floor := KoalaRect.rectRankFloor (by omega : 0 < h) (by omega)
+  have floor := Oct86.rectRankFloor (by omega : 0 < h) (by omega)
     (by change h < 2130706433; omega) Crt word terminal (N-1) axes (by decide)
     (by decide) width node_bound pole_bound
   rw [recover] at floor
@@ -570,35 +572,35 @@ theorem terminal_supply {h : ℕ} (lo : 2576 ≤ h) (hi : h ≤ 2951)
   exact ((supply lo hi).trans_le floor).not_ge (Nat.add_le_add_left no _)
 
 /-- Rank upper bound for one selected set of 34 distinct fibre ordinates. -/
-theorem selection_rank {h : ℕ} (lo : 2576 ≤ h) {D : PoleData h}
+theorem selection_rank {h : ℕ} (lo : 2620 ≤ h) {D : PoleData h}
     (Crt : CRTLift D) (word : K1.I → L) {parents : Finset Surface}
     (geo : ∀ q ∈ parents, Parent q)
-    (pass : ∀ q ∈ parents, TerminalBanks.Pass Crt word 179555 terminal q)
+    (pass : ∀ q ∈ parents, TerminalBanks.Pass Crt word 179526 terminal q)
     (s : Finset SeedClosure) (v : SeedClosure → SeedClosure) (size : s.card = 34)
     (pts : ∀ y ∈ s, ∃ q ∈ parents, K1_14_3.OnSeedFibre q y (v y))
     {G : Row SeedClosure} (gp : G.primitive) :
-    (∑ W ∈ range (terminal.m*179555), finrank FX (rectEvaluated Crt word terminal W axes)) ≤
+    (∑ W ∈ range (terminal.m*179526), finrank FX (rectEvaluated Crt word terminal W axes)) ≤
       area axes * (2*h) *
         (∑ i ∈ range 715, demand G.graphDegree (misses G v s).card (i+1)) := by
   classical
   let V (W : ℕ) := PadeBankRank.rows Crt word terminal W axes
-  let ord := rectPower 179555 h terminal
-  have contact (W : ℕ) (hw : W < terminal.m*179555) :
+  let ord := rectPower 179526 h terminal
+  have contact (W : ℕ) (hw : W < terminal.m*179526) :
       ∀ P ∈ V W, ∀ y ∈ s, P ∈ (fibrePoint y (v y)) ^ ord W := by
-    let r := (terminal.m*179555-1-W)/(2*h)
-    have rd : r*(2*h) ≤ terminal.m*179555-1-W := Nat.div_mul_le_self _ _
+    let r := (terminal.m*179526-1-W)/(2*h)
+    have rd : r*(2*h) ≤ terminal.m*179526-1-W := Nat.div_mul_le_self _ _
     have small : r+1 < K1.p := by
-      have le : r ≤ terminal.m*179555-1-W := Nat.div_le_self _ _
-      have top : terminal.m*179555 < K1.p := by decide
+      have le : r ≤ terminal.m*179526-1-W := Nat.div_le_self _ _
+      have top : terminal.m*179526 < K1.p := by decide
       omega
-    have enough : W+2*h*r < terminal.m*179555 := by rw [Nat.mul_comm (2*h)]; omega
+    have enough : W+2*h*r < terminal.m*179526 := by rw [Nat.mul_comm (2*h)]; omega
     have exp : ord W = r+1 := Nat.add_comm 1 r
     rw [exp]
     intro P hP y hy
     exact PadeBankRank.rows_contact Crt word axes
       (show TerminalBanks.inside terminal terminal from ⟨by decide, le_rfl, le_rfl, le_rfl⟩)
       small enough geo pass (pts y hy) P hP
-  apply SpreadBucket.sum_by_order (s := terminal) (A := 179555) (K := 715)
+  apply SpreadBucket.sum_by_order (s := terminal) (A := 179526) (K := 715)
     (scale := area axes) (by omega : 0 < h)
     (fun W => finrank FX (rectEvaluated Crt word terminal W axes))
     (demand G.graphDegree (misses G v s).card)
@@ -616,7 +618,7 @@ theorem selection_rank {h : ℕ} (lo : 2576 ≤ h) {D : PoleData h}
       (fun P hP y hy => contact W hw P hP y (mem_filter.mp hy).1)
     rw [hu] at rank
     rw [Nat.mul_comm (area axes)]
-    exact (PadeBankRank.bank_dimension Crt word terminal W axes).trans (Nat.mul_le_mul_right _ rank)
+    exact (Mix87Oct.bank_dimension Crt word terminal W axes).trans (Nat.mul_le_mul_right _ rank)
   · intro W hw past
     have rank := slope_rank s v (ord W) 2922 645 (V W)
       (PadeBankRank.rows_shape Crt word terminal W axes) (contact W hw)
@@ -628,16 +630,16 @@ theorem selection_rank {h : ℕ} (lo : 2576 ≤ h) {D : PoleData h}
       have := mem_range.mp hz
       omega
     rw [zero] at rank
-    have bound := (PadeBankRank.bank_dimension Crt word terminal W axes).trans
+    have bound := (Mix87Oct.bank_dimension Crt word terminal W axes).trans
       (Nat.mul_le_mul_right (area axes) rank)
     exact Nat.eq_zero_of_le_zero (by simpa only [zero_mul] using bound)
 
 /-- Exclude every forbidden graph of interpolation cost at most seventeen.
 The embedding transports all chosen slopes, including the misses. -/
-theorem selection_control {h : ℕ} (lo : 2576 ≤ h) (hi : h ≤ 2951) {D : PoleData h}
+theorem selection_control {h : ℕ} (lo : 2620 ≤ h) (hi : h ≤ 3017) {D : PoleData h}
     (Crt : CRTLift D) (word : K1.I → L) {parents : Finset Surface}
     (geo : ∀ q ∈ parents, Parent q)
-    (pass : ∀ q ∈ parents, TerminalBanks.Pass Crt word 179555 terminal q)
+    (pass : ∀ q ∈ parents, TerminalBanks.Pass Crt word 179526 terminal q)
     (s : Finset Sep) (v : Sep → Sep) (size : s.card = 34)
     (pts : ∀ y ∈ s, sheets parents y (v y))
     {G : Row Sep} (gp : G.primitive) (small : G.graphDegree + (misses G v s).card ≤ 17) :
@@ -683,10 +685,10 @@ theorem selection_control {h : ℕ} (lo : 2576 ≤ h) (hi : h ≤ 2951) {D : Pol
   unfold firstForbidden at lt
   split at lt <;> omega
 
-private theorem local_graph {h : ℕ} (lo : 2576 ≤ h) (hi : h ≤ 2951) {D : PoleData h}
+private theorem local_graph {h : ℕ} (lo : 2620 ≤ h) (hi : h ≤ 3017) {D : PoleData h}
     (Crt : CRTLift D) (word : K1.I → L) {parents : Finset Surface}
     (geo : ∀ q ∈ parents, Parent q)
-    (pass : ∀ q ∈ parents, TerminalBanks.Pass Crt word 179555 terminal q)
+    (pass : ∀ q ∈ parents, TerminalBanks.Pass Crt word 179526 terminal q)
     (s : Finset Sep) (v : Sep → Sep) (size : s.card = 34)
     (pts : ∀ y ∈ s, sheets parents y (v y)) :
     ∃ G : Row Sep, G.primitive ∧ G.graphDegree ≤ 4 ∧
@@ -772,10 +774,10 @@ theorem sharpen {K : Type*} [Field K] [DecidableEq K] (sheet : K → K → Prop)
   omega
 
 /-- Degree-dependent control on all genuine sheets, over the seed field. -/
-theorem control34 {h : ℕ} (lo : 2576 ≤ h) (hi : h ≤ 2951) {D : PoleData h}
+theorem control34 {h : ℕ} (lo : 2620 ≤ h) (hi : h ≤ 3017) {D : PoleData h}
     (Crt : CRTLift D) (word : K1.I → L) {parents : Finset Surface}
     (geo : ∀ q ∈ parents, Parent q)
-    (pass : ∀ q ∈ parents, TerminalBanks.Pass Crt word 179555 terminal q)
+    (pass : ∀ q ∈ parents, TerminalBanks.Pass Crt word 179526 terminal q)
     (initial : ∃ (s : Finset Sep) (v : Sep → Sep), s.card = 34 ∧
       ∀ x ∈ s, sheets parents x (v x)) :
     ∃ G : Row SeedField, G.primitive ∧ 1 ≤ G.graphDegree ∧ G.graphDegree ≤ 4 ∧
@@ -797,10 +799,10 @@ theorem control34 {h : ℕ} (lo : 2576 ≤ h) (hi : h ≤ 2951) {D : PoleData h}
   exact ⟨G, gp, by unfold Row.graphDegree; omega, deg.le.trans fc, strong⟩
 
 /-- Direct entrance for a projected product already chosen by the caller. -/
-theorem projected_control {h : ℕ} (lo : 2576 ≤ h) (hi : h ≤ 2951) {D : PoleData h}
+theorem projected_control {h : ℕ} (lo : 2620 ≤ h) (hi : h ≤ 3017) {D : PoleData h}
     (Crt : CRTLift D) (word : K1.I → L) {parents : Finset Surface}
     (geo : ∀ q ∈ parents, Parent q)
-    (pass : ∀ q ∈ parents, TerminalBanks.Pass Crt word 179555 terminal q)
+    (pass : ∀ q ∈ parents, TerminalBanks.Pass Crt word 179526 terminal q)
     {f : Equation} (full : ProjectedProduct parents f) (large : 34 ≤ f.natDegree) :
     ∃ G : Row SeedField, G.primitive ∧ 1 ≤ G.graphDegree ∧ G.graphDegree ≤ 4 ∧
       Controls (G.map (algebraMap SeedField Sep)) (sheets parents)

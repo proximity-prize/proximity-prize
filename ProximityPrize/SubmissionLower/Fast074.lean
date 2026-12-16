@@ -6678,24 +6678,24 @@ set_option maxHeartbeats 1500000
 def moment (B c a d e : ℕ) : ℕ :=
   jetSum B fun q k l => c + a * (l + 2 * k) + d * (B - q) + e * (B - q) ^ 2
 private def raw (b : Bank) : ℕ := moment b.box.b (rawBase b) 1 131071 0
-def extra (B : ℕ) : ℕ := moment B 0 0 2268 1
-def credit (B : ℕ) : ℕ := jetSum B fun q _ _ => 2268 + (B - q)
+def extra (B : ℕ) : ℕ := moment B 0 0 2300 1
+def credit (B : ℕ) : ℕ := jetSum B fun q _ _ => 2300 + (B - q)
 theorem grade_sum (B : ℕ) (f : ℕ → ℕ) :
     jetSum B (fun q _ _ => f q) =
-      ∑ q ∈ range (B + 1), gradeCount ⟨B, 2268, 1134⟩ q * f q := by
+      ∑ q ∈ range (B + 1), gradeCount ⟨B, 2300, 1150⟩ q * f q := by
   simp only [jetSum, gradeCount, Nat.reduceDiv, min_self, sum_mul, sum_const,
     card_range, Nat.nsmul_eq_mul]
 theorem pole_eq (b : Bank) : poleDebit b.box = 70001 * credit b.box.b + extra b.box.b := by
-  have hb : b.box = ⟨b.box.b, 2268, 1134⟩ := by cases b <;> rfl
-  have hgrade (q : ℕ) : gradeCount b.box q = gradeCount ⟨b.box.b, 2268, 1134⟩ q :=
+  have hb : b.box = ⟨b.box.b, 2300, 1150⟩ := by cases b <;> rfl
+  have hgrade (q : ℕ) : gradeCount b.box q = gradeCount ⟨b.box.b, 2300, 1150⟩ q :=
     congrArg (fun a => gradeCount a q) hb
   calc
-    _ = jetSum b.box.b (fun q _ _ => (2268 + (b.box.b - q)) * (70001 + (b.box.b - q))) := by
+    _ = jetSum b.box.b (fun q _ _ => (2300 + (b.box.b - q)) * (70001 + (b.box.b - q))) := by
       rw [grade_sum, poleDebit]
       apply sum_congr rfl
       intro q hq
       have hq' := mem_range.mp hq
-      have he : b.box.b + b.box.j - q = 2268 + (b.box.b - q) := by
+      have he : b.box.b + b.box.j - q = 2300 + (b.box.b - q) := by
         rw [box_index]
         omega
       rw [hgrade, he]
@@ -6706,16 +6706,16 @@ theorem pole_eq (b : Bank) : poleDebit b.box = 70001 * credit b.box.b + extra b.
       ring
 private abbrev Triple := Σ _ : ℕ, Σ _ : ℕ, ℕ
 private def byGrade (B : ℕ) : Finset Triple :=
-  (range (B + 1)).sigma fun q => (range (min q 1134 + 1)).sigma fun k =>
-    range (min (q - k) (2268 - 2 * k) + 1)
+  (range (B + 1)).sigma fun q => (range (min q 1150 + 1)).sigma fun k =>
+    range (min (q - k) (2300 - 2 * k) + 1)
 private def byDeficit (B : ℕ) : Finset Triple :=
-  (range 1135).sigma fun k => (range (2268 - 2 * k + 1)).sigma fun l =>
+  (range 1151).sigma fun k => (range (2300 - 2 * k + 1)).sigma fun l =>
     range (B - (k + l) + 1)
 set_option linter.constructorNameAsVariable false in
-private theorem jetSum_deficit {M : Type*} [AddCommMonoid M] {B : ℕ} (hB : 2268 ≤ B)
+private theorem jetSum_deficit {M : Type*} [AddCommMonoid M] {B : ℕ} (hB : 2300 ≤ B)
     (f : ℕ → ℕ → ℕ → M) :
     jetSum B (fun q k l => f k l (B - q)) =
-      ∑ k ∈ range 1135, ∑ l ∈ range (2268 - 2 * k + 1),
+      ∑ k ∈ range 1151, ∑ l ∈ range (2300 - 2 * k + 1),
         ∑ r ∈ range (B - (k + l) + 1), f k l r := by
   calc
     _ = ∑ t ∈ byGrade B, f t.2.1 t.2.2 (B - t.1) := by
@@ -6757,14 +6757,14 @@ def slice (B c a d e k : ℤ) : ℤ :=
     (12 * N * a - 12 * C + 6 * d * (1 - 2 * N) + 2 * e * (-6 * N ^ 2 + 6 * N - 1))
     (-12 * a + 6 * d + 2 * e * (6 * N - 3))
     (-4 * e)
-    (2269 - 2 * k)
-private theorem sum_slice {B k : ℕ} (hB : 2268 ≤ B) (hk : k < 1135) (c a d e : ℤ) :
-    144 * (∑ l ∈ range (2268 - 2 * k + 1), ∑ r ∈ range (B - (k + l) + 1),
+    (2301 - 2 * k)
+private theorem sum_slice {B k : ℕ} (hB : 2300 ≤ B) (hk : k < 1151) (c a d e : ℤ) :
+    144 * (∑ l ∈ range (2300 - 2 * k + 1), ∑ r ∈ range (B - (k + l) + 1),
       (c + a * ((l : ℤ) + 2 * k) + d * (r : ℤ) + e * (r : ℤ) ^ 2)) =
       slice B c a d e k := by
   let N : ℤ := (B : ℤ) - k + 1
   let C : ℤ := c + 2 * a * k
-  have hn : ((2268 - 2 * k + 1 : ℕ) : ℤ) = 2269 - 2 * (k : ℤ) := by omega
+  have hn : ((2300 - 2 * k + 1 : ℕ) : ℤ) = 2301 - 2 * (k : ℤ) := by omega
   unfold slice
   rw [← hn, ← sum_cubic]
   rw [show (144 : ℤ) = 12 * 12 by decide, mul_assoc, mul_sum]
@@ -6794,10 +6794,10 @@ private theorem sum_slices (B c a d e : ℤ) (n : ℕ) :
   induction n with
   | zero => simp [antidifference]
   | succ n ih => rw [Nat.cast_succ, hstep, sum_range_succ, mul_add, ih]
-private theorem evaluate (B c a d e : ℕ) (hB : 2268 ≤ B) :
+private theorem evaluate (B c a d e : ℕ) (hB : 2300 ≤ B) :
     17280 * (moment B c a d e : ℤ) =
-      antidifference (slice B c a d e) 1135 := by
-  have hs : 144 * (moment B c a d e : ℤ) = ∑ k ∈ range 1135, slice B c a d e k := by
+      antidifference (slice B c a d e) 1151 := by
+  have hs : 144 * (moment B c a d e : ℤ) = ∑ k ∈ range 1151, slice B c a d e k := by
     unfold moment
     rw [jetSum_deficit hB (fun k l r => c + a * (l + 2 * k) + d * r + e * r ^ 2)]
     simp only [Nat.cast_sum, Nat.cast_add, Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat]
@@ -6805,26 +6805,26 @@ private theorem evaluate (B c a d e : ℕ) (hB : 2268 ≤ B) :
     exact sum_congr rfl fun k hk => sum_slice hB (mem_range.mp hk) _ _ _ _
   rw [show (17280 : ℤ) = 120 * 144 by decide, mul_assoc, hs, sum_slices]
   exact congrArg (antidifference (slice B c a d e))
-    (show ((1135 : ℕ) : ℤ) = 1135 from by decide)
-theorem moment_eq (B c a d e value : ℕ) (hB : 2268 ≤ B)
-    (cert : antidifference (slice B c a d e) 1135 = 17280 * (value : ℤ)) :
+    (show ((1151 : ℕ) : ℤ) = 1151 from by decide)
+theorem moment_eq (B c a d e value : ℕ) (hB : 2300 ≤ B)
+    (cert : antidifference (slice B c a d e) 1151 = 17280 * (value : ℤ)) :
     moment B c a d e = value := by
   have h := (evaluate B c a d e hB).trans cert
   omega
 set_option maxHeartbeats 300000 in
 theorem bank_moments :
-    raw .first = 2760232152249221860 ∧ raw .second = 2781929574229072470 ∧
-      extra 6789 = 126278014093118300 ∧ extra 6790 = 126336026533733100 := by
-  have h₁ := moment_eq 6789 5737627 1 131071 0 2760232152249221860 (by decide) (by decide)
-  have h₂ := moment_eq 6790 8582917 1 131071 0 2781929574229072470 (by decide) (by decide)
-  have h₃ := moment_eq 6789 0 0 2268 1 126278014093118300 (by decide) (by decide)
-  have h₄ := moment_eq 6790 0 0 2268 1 126336026533733100 (by decide) (by decide)
-  have r₁ : rawBase .first = 5737627 := by decide
-  have r₂ : rawBase .second = 8582917 := by decide
-  have e₁ : raw .first = moment 6789 5737627 1 131071 0 :=
+    raw .first = 2848464690003971460 ∧ raw .second = 2898200139399208787 ∧
+      extra 6789 = 129644787051371740 ∧ extra 6820 = 131501361258434295 := by
+  have h₁ := moment_eq 6789 9102927 1 131071 0 2848464690003971460 (by decide) (by decide)
+  have h₂ := moment_eq 6820 11621387 1 131071 0 2898200139399208787 (by decide) (by decide)
+  have h₃ := moment_eq 6789 0 0 2300 1 129644787051371740 (by decide) (by decide)
+  have h₄ := moment_eq 6820 0 0 2300 1 131501361258434295 (by decide) (by decide)
+  have r₁ : rawBase .first = 9102927 := by decide
+  have r₂ : rawBase .second = 11621387 := by decide
+  have e₁ : raw .first = moment 6789 9102927 1 131071 0 :=
     congrArg (fun base => moment 6789 base 1 131071 0) r₁
-  have e₂ : raw .second = moment 6790 8582917 1 131071 0 :=
-    congrArg (fun base => moment 6790 base 1 131071 0) r₂
+  have e₂ : raw .second = moment 6820 11621387 1 131071 0 :=
+    congrArg (fun base => moment 6820 base 1 131071 0) r₂
   exact ⟨e₁.trans h₁, e₂.trans h₂, h₃, h₄⟩
 end K1_13_4_2_1
 end
@@ -8335,12 +8335,12 @@ theorem proof : K1_13_4.c6 := by
   refine ⟨⟨a, b, ha, hb, hn, ?_, ?_, ?_⟩⟩
   · have h := deg_resultant (1 : Fin 3 → ℕ) (asSeedPoly (pad F a)) (asSeedPoly (pad G b))
       70000 70000 6789 6820 (fun i => (deg_pad_coeff _ F a i).trans hf.1)
-      (fun i => (deg_pad_coeff _ G b i).trans (le_trans hg.1 (by decide : 6790 ≤ 6820)))
+      (fun i => (deg_pad_coeff _ G b i).trans hg.1)
     simpa only [MvPolynomial.weightedTotalDegree_one, seedResultant,
       ← Nat.mul_add, Nat.add_comm 6820 6789, native_degree_arithmetic.1] using h
   · have h := deg_resultant Fin.val (asSeedPoly (pad F a)) (asSeedPoly (pad G b))
-      70000 70000 2300 2300 (fun i => (deg_pad_coeff _ F a i).trans (le_trans hf.2.1 (by decide : 2268 ≤ 2300)))
-      (fun i => (deg_pad_coeff _ G b i).trans (le_trans hg.2.1 (by decide : 2268 ≤ 2300)))
+      70000 70000 2300 2300 (fun i => (deg_pad_coeff _ F a i).trans hf.2.1)
+      (fun i => (deg_pad_coeff _ G b i).trans hg.2.1)
     simpa only [MvPolynomial.weightedTotalDegree, Finsupp.weight_apply, Nat.nsmul_eq_mul,
       Nat.mul_comm, lowerIndex, seedResultant, ← Nat.mul_add, native_degree_arithmetic.2.1]
       using h
