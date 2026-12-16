@@ -173,7 +173,7 @@ theorem failed_cut_root {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
         (by decide : 242+1 ≤ 3 * (helperReserve 4 + 1))
         ((R.slot 4).full.free_caps (.inr ax))
         (root_caps (R.slot 4).out.helper_ne (copies_pos 24) ((R.slot 4).out.moving_caps 24))
-        ((R.slot 4).full.free_ne (.inr ax)) (by decide : 0 < (809:ℕ))
+        ((R.slot 4).full.free_ne (.inr ax)) (by decide : 0 < (849:ℕ))
         with passAx | ⟨C,cap,proper,zero⟩
       · exact (hax passAx).elim
       · refine ⟨C,?_,proper,?_⟩
@@ -221,10 +221,10 @@ theorem marked_cutter_root {u deleted} {M : Model u deleted} {Γ} {F : Family M 
     · change RowCaps C (HighCore82258_3.envelope (rootStage prof j))
       rw [eq]
       apply aux_envelope _ _ _ haux
-      · change 4095 ≤ max (3033 - 671) ((prof.helperShape 4).B - (prof.helperShape 4).J) +
-          max 671 (prof.helperShape 4).J
+      · change 4391 ≤ max (3085 - 685) ((prof.helperShape 4).B - (prof.helperShape 4).J) +
+          max 685 (prof.helperShape 4).J
         rw [R.valid.aux_fit.1,R.valid.aux_fit.2]; decide
-      · change 900 ≤ max 671 (prof.helperShape 4).J
+      · change 965 ≤ max 685 (prof.helperShape 4).J
         rw [R.valid.aux_fit.2]; decide
       · exact le_max_left _ _
   · have eq : i = 24 := by omega
@@ -238,7 +238,7 @@ theorem marked_cutter_root {u deleted} {M : Model u deleted} {Γ} {F : Family M 
     exact contact_at_mark R.family Crt noPole
       (fun δ hd => residues δ (mem_filter.mp hd).1) inside
       (by simpa only [Nat.mul_zero, Nat.add_zero] using
-        Nat.sub_lt (Nat.mul_pos sm (by decide : 0 < 179574)) (by decide : 0 < 1)) γ hγ
+        Nat.sub_lt (Nat.mul_pos sm (by decide : 0 < 179565)) (by decide : 0 < 1)) γ hγ
 
 end
 

@@ -15,6 +15,8 @@ set_option maxHeartbeats 1800000
 set_option maxRecDepth 12000
 set_option backward.isDefEq.respectTransparency false
 
+variable [regime87 : ContactRegime87]
+
 namespace Koala6979.Solve14
 noncomputable section
 open Finset
@@ -230,28 +232,28 @@ theorem Pair.early_geometry (A:Pair Γ E s) (hf:f ∈ H.factors)
     Geometry F A.u hb hj:=by
   obtain ⟨W,hn,hW,_⟩:=Part21.deep_generator w
   have hd:f ∣ H.product:=dvd_prod_of_mem (fun g:Four => g) hf
-  have hp:f^289 ∣ Part21.generic W:=
-    (pow_dvd_pow_of_dvd hd 289).trans (H.early 303 W hW)
+  have hp:f^285 ∣ Part21.generic W:=
+    (pow_dvd_pow_of_dvd hd 285).trans (H.early 299 W hW)
   have ht:0 < F.degreeOf 3:=by
     change 0 < (shape F).t
     rw [h.shape_eq]
     exact (H.top f hf).1
   have dv:rowMap F ∣ Part21.generic W:=
-    h.dvd.trans ((dvd_pow_self f (by decide:289 ≠ 0)).trans hp)
+    h.dvd.trans ((dvd_pow_self f (by decide:285 ≠ 0)).trans hp)
   have hbox:=Join03.columns_fits
-    (Part21.support_spanAt (w:=w) (t:=Part21.limit 303) (Part21.generator_mem hW))
+    (Part21.support_spanAt (w:=w) (t:=Part21.limit 299) (Part21.generator_mem hW))
   have hgeo:=A.geometry h.irr ht (Proof05.row_nonzero hn) dv hbox
     (by rw [row_deg h]; exact hb) (by rw [row_idx h]; exact hj)
   exact hgeo.reindex (row_deg h) (row_idx h) hb hj
 
 theorem physical (hf:f ∈ H.factors) (h:Represents f F) :
-    (shape4 f).b ≤ 111 ∧ TrueWeightLE F 29770787 ∧ TrueWeightLE F (K1.p-1):=by
+    (shape4 f).b ≤ 112 ∧ TrueWeightLE F 30113516 ∧ TrueWeightLE F (K1.p-1):=by
   obtain ⟨W,hn,hW,_⟩:=Part21.deep_generator w
-  have hd:f ^ 289 ∣ Part21.generic W:=
-    (pow_dvd_pow_of_dvd (dvd_prod_of_mem (fun g:Four => g) hf) 289).trans
-      (H.early 303 W hW)
+  have hd:f ^ 285 ∣ Part21.generic W:=
+    (pow_dvd_pow_of_dvd (dvd_prod_of_mem (fun g:Four => g) hf) 285).trans
+      (H.early 299 W hW)
   obtain ⟨_,hb,hl,hp⟩:=h.early_weight (H.top f hf).1 hn hd
-    (Part21.generator_weight (r:=303) hW) (Part21.generator_shape hW).1
+    (Part21.generator_weight (r:=299) hW) (Part21.generator_shape hW).1
   rw [h.shape_eq] at hb
   exact ⟨hb,hl,hp⟩
 

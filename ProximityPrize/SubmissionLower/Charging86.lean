@@ -69,7 +69,7 @@ def Open86 (D:Retained hm) (J:Columns) (W:GenJets) (u:ℕ):Prop:=
 
 def Modest86 (D:Retained hm) (W:GenJets):Prop:=
   ∀ f:GenJets, Irreducible f → f∣W → weight f<335 →
-    1920*mass D.data D.T f ≤ min (dot floorV (shape4 f)) (floorL*(shape4 f).j)
+    1920*mass D.data D.T f ≤ min (dot floorV (shape4 f)) (floorX*(shape4 f).b + floorL*(shape4 f).j)
 
 theorem dot_mono86 {v w s t:Shape} (hv:InBox v w) (hs:InBox s t) : dot v s ≤ dot w t:=
   Nat.add_le_add (Nat.add_le_add (Nat.mul_le_mul hv.1 hs.1)
@@ -77,7 +77,7 @@ theorem dot_mono86 {v w s t:Shape} (hv:InBox v w) (hs:InBox s t) : dot v s ≤ d
 
 private theorem add_small86 {u:ℕ} (sp:Proof05.SplitAt 335 W H n a)
     (hn:W≠0) (sm:D.Modest86 W) (v:Shape)
-    (small:∀ x, u*min (dot floorV x) (floorL*x.j) ≤ dot v x)
+    (small:∀ x, u*min (dot floorV x) (floorX*x.b + floorL*x.j) ≤ dot v x)
     (big:1920*u*mass D.data D.T H ≤ dot v (shape4 H)) :
     1920*u*mass D.data D.T W ≤ dot v (shape4 W):=by
   have ha (i:ℕ) (hi:i∈range n):1920*u*mass D.data D.data.T (a i) ≤ dot v (shape4 (a i)):=by
@@ -132,10 +132,13 @@ theorem affine86 (src:D.Source86 J) {u:ℕ} {g:Tag}
     refine add_small86 sp hn sm _ ?_ (hv.trans ?_)
     · intro x
       refine (Nat.mul_le_mul_left _ (min_le_right _ _)).trans ?_
-      simp only [dot,v2,zero_mul,zero_add,← mul_assoc]
-      exact (Nat.mul_le_mul_right _ (le_max_left _ _)).trans (Nat.le_add_right _ _)
-    simp only [dot,v2,ch,max_eq_right (le_of_not_ge h),zero_mul,zero_add,← add_mul]
-    exact Nat.add_le_add_right (Nat.mul_le_mul_right _ (le_max_right _ _)) _
+      rw [mul_add,←mul_assoc,←mul_assoc]
+      exact (Nat.add_le_add (le_refl _) (Nat.mul_le_mul_right _ (le_max_left _ _))).trans
+        (Nat.le_add_right _ _)
+    simp only [dot,v2,ch,max_eq_right (le_of_not_ge h)]
+    rw [←add_mul]
+    exact Nat.add_le_add_right ((Nat.mul_le_mul_right _ (le_max_right _ _)).trans
+      (Nat.le_add_left _ _)) _
 
 theorem direct86 (src:D.Source86 J) {u:ℕ} {f:GenJets} (hf:Irreducible f)
     (hp:(shape4 f).b<K1.p)

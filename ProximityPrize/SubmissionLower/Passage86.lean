@@ -37,8 +37,8 @@ variable {D:Retained hm} {J:Columns} {W H:GenJets} {n:ℕ} {a:ℕ → GenJets}
 
 
 def Allow86 (B:Shape) (r cap:ℕ):Prop:=
-  1920*450*(gate+1) ≤ 1920*r*(cap+1) +
-    min (floorV.b*(32160-B.b)+floorV.j*(13920-B.j)) (floorL*(13920-B.j))
+  1920*444*(gate+1) ≤ 1920*r*(cap+1) +
+    min (floorV.b*(32160-B.b)+floorV.j*(13920-B.j)) (floorX*(32160-B.b)+floorL*(13920-B.j))
 
 structure Route86 (D:Retained hm) (J:Columns) (W:GenJets) (r cap:ℕ):Prop where
   hn:W≠0
@@ -46,12 +46,12 @@ structure Route86 (D:Retained hm) (J:Columns) (W:GenJets) (r cap:ℕ):Prop where
   hw:InBox (shape4 W) bank
   ready:D.Modest86 W
   bill:Allow86 (shape4 W) r cap
-  force:∀ f:GenJets, Irreducible f → 335 ≤ weight f → ∀ u:ℕ, u ≤ 386 →
-    (∀ Q∈layer D.data J (u+1),f∣Q) → f^(434-u) ∣ W
+  force:∀ f:GenJets, Irreducible f → 335 ≤ weight f → ∀ u:ℕ, u ≤ 406 →
+    (∀ Q∈layer D.data J (u+1),f∣Q) → f^(428-u) ∣ W
 
 theorem Allow86.mono {B C:Shape} {r c t:ℕ} (h:Allow86 B r c)
     (hx:InBox C B) (hc:c≤t) : Allow86 C r t:=by
-  simp only [Allow86,floorV,floorL] at h ⊢
+  simp only [Allow86,floorV,floorL,floorX] at h ⊢
   refine h.trans (Nat.add_le_add (Nat.mul_le_mul_left _ (Nat.succ_le_succ hc)) ?_)
   unfold InBox at hx
   omega
@@ -60,7 +60,7 @@ variable {r cap u stop:ℕ}
 
 private theorem budget86 (rt:D.Route86 J W r cap) (u:ℕ) (g:Tag) (v:Shape)
     (hv:v=v1 u g ∨ v=v2 u g) :
-    dot v (shape4 W) + 1920*u*450*(gate+1) ≤
+    dot v (shape4 W) + 1920*u*444*(gate+1) ≤
       dot v bank + 1920*u*r*(cap+1):=by
   have ha:=Nat.mul_le_mul_left u rt.bill
   let B:=shape4 W
@@ -70,7 +70,7 @@ private theorem budget86 (rt:D.Route86 J W r cap) (u:ℕ) (g:Tag) (v:Shape)
   have h₁ : v.b*B.b + v.b*(32160-B.b) = v.b*32160:=by rw [←mul_add,Nat.add_sub_of_le hb]
   have h₂ : v.j*B.j + v.j*(13920-B.j) = v.j*13920:=by rw [←mul_add,Nat.add_sub_of_le hj]
   have h₃ : v.t*B.t ≤ v.t*4320:=Nat.mul_le_mul_left _ ht
-  have hh : u*min (floorV.b*(32160-B.b)+floorV.j*(13920-B.j)) (floorL*(13920-B.j))
+  have hh : u*min (floorV.b*(32160-B.b)+floorV.j*(13920-B.j)) (floorX*(32160-B.b)+floorL*(13920-B.j))
       ≤ v.b*(32160-B.b)+v.j*(13920-B.j):=by
     rcases hv with rfl|rfl
     · refine (Nat.mul_le_mul_left _ (min_le_left _ _)).trans ?_
@@ -78,9 +78,9 @@ private theorem budget86 (rt:D.Route86 J W r cap) (u:ℕ) (g:Tag) (v:Shape)
       exact Nat.add_le_add (Nat.mul_le_mul_right _ (le_max_right _ _))
         (Nat.mul_le_mul_right _ (le_max_right _ _))
     refine (Nat.mul_le_mul_left _ (min_le_right _ _)).trans ?_
-    rw [←mul_assoc]
-    exact (Nat.mul_le_mul_right _ (le_max_left _ _)).trans (Nat.le_add_left _ _)
-  have he:1920*u*450*(gate+1)=u*(1920*450*(gate+1)):=by ring
+    rw [mul_add,←mul_assoc,←mul_assoc]
+    exact Nat.add_le_add (le_refl _) (Nat.mul_le_mul_right _ (le_max_left _ _))
+  have he:1920*u*444*(gate+1)=u*(1920*444*(gate+1)):=by ring
   have he':1920*u*r*(cap+1)=u*(1920*r*(cap+1)):=by ring
   rw [he,he']
   clear hv
@@ -125,7 +125,7 @@ theorem use_spend86 (rt:D.Route86 J W r cap)
     exact sum_le_sum fun P hP =>Nat.mul_le_mul_right _ (D.data.order P hP r _ rt.hn (rt.ho P hP))
   let fee:=if d=0 then 0 else d*Pass86.direct y (decide (x.t=0))
   have aux (v:Shape) (hv:v=v1 u g ∨ v=v2 u g)
-      (hp:dot v bank + fee < 1920*u*450*(gate+1) + d*dot v x)
+      (hp:dot v bank + fee < 1920*u*444*(gate+1) + d*dot v x)
       (hrm:1920*u*mass D.data D.T R ≤ dot v (shape4 R)) : D.paid.card ≤ cap:=by
     have hb:=budget86 rt u g v hv
     have hd:=Nat.mul_le_mul_left d (dot_mono86 (v:=v) (w:=v) ⟨le_rfl,le_rfl,le_rfl⟩ hx)
@@ -144,8 +144,8 @@ theorem use_spend86 (rt:D.Route86 J W r cap)
   exact paid.elim (aux _ (Or.inl rfl) hs.2.2.1) (aux _ (Or.inr rfl) hs.2.2.2)
 
 theorem advance86 (src:D.Source86 J) (rt:D.Route86 J W r cap)
-    (esc:D.Open86 J W u) (hs:stop ≤ 386)
-    (rd:Ready u stop 0 (13920/(450-stop)+1)) :
+    (esc:D.Open86 J W u) (hs:stop ≤ 406)
+    (rd:Ready u stop 0 (13920/(444-stop)+1)) :
     D.paid.card ≤ cap ∨ D.Open86 J W (stop+1):=by
   by_cases h:D.Open86 J W (stop+1)
   · exact Or.inr h
@@ -156,15 +156,15 @@ theorem advance86 (src:D.Source86 J) (rt:D.Route86 J W r cap)
   have hb:=Proof05.box_trans (Proof05.box_dvd rt.hn hdv) rt.hw
   have hp:(shape4 f).b<K1.p:=hb.1.trans_lt (by decide :bank.b<K1.p)
   have hl:=losses_of_prime_cases D.data src.down src.box D.height src.cases
-    (show 450<766 by decide)
-  have hu:(shape4 f).j<13920/(450-stop)+1:=by
+    (show 444<766 by decide)
+  have hu:(shape4 f).j<13920/(444-stop)+1:=by
     obtain ⟨V,hY,hY0⟩:=has450_86 D.data src.count hl src.supply
-    have he:450+1-(stop+1)=450-stop:=by omega
-    have hd:=forced_power D.data src.down src.box hf hp common 450 V hY
+    have he:444+1-(stop+1)=444-stop:=by omega
+    have hd:=forced_power D.data src.down src.box hf hp common 444 V hY
     rw [he] at hd
-    have hj: (shape4 (f^(450-stop))).j ≤ 13920:=
+    have hj: (shape4 (f^(444-stop))).j ≤ 13920:=
       (Proof05.box_trans (Proof05.box_dvd hY0 hd)
-        (mem_box4Submodule_iff.mp (layer_box D.data src.box 450 hY) :
+        (mem_box4Submodule_iff.mp (layer_box D.data src.box 444 hY) :
           InBox (shape4 V) bank)).2.1
     have hpw (t:ℕ) : (shape4 (f^t)).j=t*(shape4 f).j:=by
       induction t with
@@ -172,13 +172,13 @@ theorem advance86 (src:D.Source86 J) (rt:D.Route86 J W r cap)
       | succ t ih =>
         rw [pow_succ,(shape4_mul_eq (pow_ne_zero t hf.ne_zero) hf.ne_zero).2.1,ih,Nat.succ_mul]
     rw [hpw] at hj
-    exact Nat.lt_succ_of_le ((Nat.le_div_iff_mul_le (by omega:0<450-stop)).mpr
+    exact Nat.lt_succ_of_le ((Nat.le_div_iff_mul_le (by omega:0<444-stop)).mpr
       ((Nat.mul_comm _ _).trans_le hj))
   obtain ⟨cp⟩:=rd (shape4 f) ⟨hb.1,jbound86 f,(index_range f).2,hw⟩ (Nat.zero_le _) hu
-  have chart:=chartByTest86 D.data src.down src.box src.count D.height hl src.supply hf hp common
+  have chart:=chartByTest87 D.data src.down src.box src.count D.height hl src.supply hf hp common
     cp.l.1 cp.index cp.l.2.2 cp.h.2.2 cp.test
   have t:=of_decide_eq_true cp.paid
-  have le:cp.d ≤ 434-stop:=by have:=t.2.1;omega
+  have le:cp.d ≤ 428-stop:=by have:=t.2.1;omega
   obtain ⟨R,hR⟩:=(pow_dvd_pow f le).trans (rt.force f hf hw stop hs common)
   have hn:R≠0:=fun z => rt.hn (by rw [hR,z,mul_zero])
   have hd:R ∣ W:=by rw [hR];exact dvd_mul_left _ _

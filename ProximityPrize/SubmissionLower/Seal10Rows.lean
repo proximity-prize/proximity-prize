@@ -16,7 +16,7 @@ open K1_14_1 (PoleData CRTLift)
 open K1_14_2_2_2_1 (jetDegree seedDegree jetDegree_le seedDegree_le)
 open scoped Polynomial Classical BigOperators Differential
 
-variable {u : P1.Words} {del : Finset I} {M : P1.ModelAt 34067 u del}
+variable {u : P1.Words} {del : Finset I} {M : P1.ModelAt 34085 u del}
   {Γ T : Finset K} {G : Jet}
 section Banks
 open K1_14 (triangle)
@@ -66,11 +66,11 @@ theorem ml_ok : BankOK ml :=
     (by decide +kernel) (by decide) (MiscMom.moment_of_fast _ _ _ (by decide +kernel))
 
 def Positive (b : Bank) (h r : ℕ) : Prop :=
-  b.shape.J ≤ b.shape.B ∧ b.shape.J < 131071-h ∧ WidthGuard b 179574 h r ∧
+  b.shape.J ≤ b.shape.B ∧ b.shape.J < 131071-h ∧ WidthGuard b 179565 h r ∧
     debit h b < triangle b.shape.U * fullVolume b.shape.B b.shape.J
-      (cutoffCount b.shape 179574 h r) (131071-h)
+      (cutoffCount b.shape 179565 h r) (131071-h)
 
-theorem mf_positive {h : ℕ} (lo : 2540 ≤ h) (hi : h ≤ 2911) (i : Fin 9) :
+theorem mf_positive {h : ℕ} (lo : 2560 ≤ h) (hi : h ≤ 2934) (i : Fin 9) :
     Positive (mf i) h (reserveMF i) := by
   fin_cases i <;> norm_num [Positive, mf, reserveMF, WidthGuard, cutoffCount,
     debit, triangle, fullVolume] <;> omega
@@ -91,46 +91,46 @@ structure HelperOK (b : Bank) (h r : ℕ) (width : ℕ → ℕ) : Prop where
   bound : b.shape.U < p
   fit : b.shape.J ≤ b.shape.B
   narrow : b.shape.J < 131071-h
-  wide : WidthGuard b 179574 h r
-  two : Surplus b h (cutoffCount b.shape 179574 h r) 2 2 1
-  eight : Surplus b h (cutoffCount b.shape 179574 h r) 8 1 1
+  wide : WidthGuard b 179565 h r
+  two : Surplus b h (cutoffCount b.shape 179565 h r) 2 2 1
+  eight : Surplus b h (cutoffCount b.shape 179565 h r) 8 1 1
   tests : ∀ a, 1 ≤ a → a ≤ 7 →
-    Surplus b h (cutoffCount b.shape 179574 h r) a 1 (width a + 1)
+    Surplus b h (cutoffCount b.shape 179565 h r) a 1 (width a + 1)
 
 private theorem budget_helper {b : Bank} {h r n : ℕ} {width : ℕ → ℕ}
     (ok : BankOK b) (small : b.shape.U < p) (fit : b.shape.J ≤ b.shape.B)
-    (narrow : b.shape.J < 131071-h) (wide : WidthGuard b 179574 h r)
+    (narrow : b.shape.J < 131071-h) (wide : WidthGuard b 179565 h r)
     (margin : debit h b + 2*h*n < triangle b.shape.U *
-      fullVolume b.shape.B b.shape.J (cutoffCount b.shape 179574 h r) (131071-h))
+      fullVolume b.shape.B b.shape.J (cutoffCount b.shape 179565 h r) (131071-h))
     (two : Guard b.shape 2 2 1 n) (eight : Guard b.shape 8 1 1 n)
     (tests : ∀ a, 1 ≤ a → a ≤ 7 → Guard b.shape a 1 (width a + 1) n) :
     HelperOK b h r width := by
   have go {a d v : ℕ} (g : Guard b.shape a d v n) :
-      Surplus b h (cutoffCount b.shape 179574 h r) a d v :=
+      Surplus b h (cutoffCount b.shape 179565 h r) a d v :=
     lt_of_le_of_lt (Nat.add_le_add_left (Nat.mul_le_mul_left _ (guard_loss g)) _) margin
   exact ⟨ok,small,fit,narrow,wide,go two,go eight,fun a ha hb => go (tests a ha hb)⟩
 
 set_option maxHeartbeats 6000000 in
-theorem early_ok {h : ℕ} (lo : 2540 ≤ h) (hi : h ≤ 2911) : HelperOK mh h 5 mhMax := by
+theorem early_ok {h : ℕ} (lo : 2560 ≤ h) (hi : h ≤ 2934) : HelperOK mh h 5 mhMax := by
   refine budget_helper (n := 117537453510477) mh_ok (by decide) (by decide)
     (by change 131 < 131071-h; omega) ?_ ?_ (by decide +kernel) (by decide +kernel) ?_
-  · change 598*(131071-h) < 431*179574-2*h*5
+  · change 598*(131071-h) < 431*179565-2*h*5
     omega
   · norm_num [mh, debit, triangle, fullVolume, cutoffCount] <;> omega
   · intro a ha hb
     interval_cases a <;> decide +kernel
 
 set_option maxHeartbeats 10000000 in
-theorem late_ok {h : ℕ} (lo : 2540 ≤ h) (hi : h ≤ 2911) : HelperOK ml h 54 mlMax := by
+theorem late_ok {h : ℕ} (lo : 2560 ≤ h) (hi : h ≤ 2934) : HelperOK ml h 54 mlMax := by
   refine budget_helper (n := 159745152748489763) ml_ok (by decide) (by decide)
     (by change 547 < 131071-h; omega) ?_ ?_ (by decide +kernel) (by decide +kernel) ?_
-  · change 2504*(131071-h) < 1802*179574-2*h*54
+  · change 2504*(131071-h) < 1802*179565-2*h*54
     omega
   · norm_num [ml, debit, triangle, fullVolume, cutoffCount] <;> omega
   · intro a ha hb
     interval_cases a <;> decide +kernel
 
-def AtMark (F : P1.FamilyAt 179574 M Γ) (x : K) (n : ℕ) (P : Jet) : Prop :=
+def AtMark (F : P1.FamilyAt 179565 M Γ) (x : K) (n : ℕ) (P : Jet) : Prop :=
   Native (RingHom.ker (jetMarkHom (M.label x) (F.scalar x))) n P
 
 def Except (width : ℕ → ℕ) (G : Jet) : Prop :=
@@ -143,10 +143,10 @@ theorem jet_prime {Q : Jet} (irr : Irreducible Q) : Prime Q := by
   letI : UniqueFactorizationMonoid Jet := Polynomial.uniqueFactorizationMonoid (D := Equation)
   exact irr.prime
 
-variable {F : P1.FamilyAt 179574 M Γ}
+variable {F : P1.FamilyAt 179565 M Γ}
 
 def rowSpace (c : Chart F) (b : Bank) (r : ℕ) :=
-  evaluated c.crt (word M) b.shape (cutoffCount b.shape 179574 M.overhead.toNat r-1)
+  evaluated c.crt (word M) b.shape (cutoffCount b.shape 179565 M.overhead.toNat r-1)
 
 theorem helper_select (c : Chart F) {ι : Type*} [Fintype ι]
     (P : ι → Jet) (s : ι → Shape)
@@ -157,7 +157,7 @@ theorem helper_select (c : Chart F) {ι : Type*} [Fintype ι]
       Except width out.exception ∧ K1_14_3.RowCaps out.helper b.shape ∧
       (∀ i, K1_14_3.NoMovingCommon (out.free i) out.helper) ∧
       ∀ x ∈ Γ, AtMark F x (r+1) out.helper := by
-  let z := cutoffCount b.shape 179574 M.overhead.toNat r
+  let z := cutoffCount b.shape 179565 M.overhead.toNat r
   have margin : debit M.overhead.toNat b <
       triangle b.shape.U * fullVolume b.shape.B b.shape.J z (131071-M.overhead.toNat) :=
     lt_of_le_of_lt (Nat.le_add_right _ _) valid.two
@@ -176,17 +176,17 @@ theorem helper_select (c : Chart F) {ι : Type*} [Fintype ι]
   · intro i
     simpa only [pow_one] using out.no_moving i
   · exact c.native le_rfl out.helper_mem
-      (Lower6960.FreeSource.buffered_fit b 179574 _ r valid.wide)
+      (Lower6960.FreeSource.buffered_fit b 179565 _ r valid.wide)
 
-def off (F : P1.FamilyAt 179574 M Γ) (G : Jet) :=
+def off (F : P1.FamilyAt 179565 M Γ) (G : Jet) :=
   Γ.filter (fun x => jetAt G (M.label x) (F.scalar x) ≠ 0)
 
-theorem off_sub (F : P1.FamilyAt 179574 M Γ) (G : Jet) : off F G ⊆ Γ :=
+theorem off_sub (F : P1.FamilyAt 179565 M Γ) (G : Jet) : off F G ⊆ Γ :=
   filter_subset ..
 
 /-- The exception of the second helper may already have been absent from
 the last free row. In that case the exponent is zero. -/
-structure Selection (F : P1.FamilyAt 179574 M Γ) where
+structure Selection (F : P1.FamilyAt 179565 M Γ) where
   early : Jet
   late : Jet
   early_kind : Except mhMax early
@@ -211,8 +211,8 @@ structure Selection (F : P1.FamilyAt 179574 M Γ) where
   h_contact : ∀ x ∈ Γ, AtMark F x 6 H
   l_contact : ∀ x ∈ Γ, AtMark F x 55 L'
 
-theorem select_rows (c : Chart F) (lo : 2540 ≤ M.overhead.toNat)
-    (hi : M.overhead.toNat ≤ 2911) : Nonempty (Selection F) := by
+theorem select_rows (c : Chart F) (lo : 2560 ≤ M.overhead.toNat)
+    (hi : M.overhead.toNat ≤ 2934) : Nonempty (Selection F) := by
   have hp : 0 < M.overhead.toNat := by omega
   have get (i : Fin 9) : ∃ P : Jet, P ≠ 0 ∧ K1_14_3.RowCaps P (shapeMF i) ∧
       ∀ x ∈ Γ, AtMark F x (reserveMF i+1) P := by

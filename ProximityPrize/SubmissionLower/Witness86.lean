@@ -42,28 +42,28 @@ variable {w:Word} {Γ:Finset K} {s:Messages}
 
 variable {T:Finset Surface}
 def Forced86 (wt:Surface → ℕ) (hb: ∀ P ∈ T,Branch w P) (W:Jets):Prop:=
-  ∀ f:Jets, Irreducible f → 335 ≤ Part41.weight f → ∀ u:ℕ, u ≤ 386 →
-    (∀ Q∈Part41.layer (data wt hb) jetColumns24000 (u+1),f∣Q) → f^(434-u) ∣ W
+  ∀ f:Jets, Irreducible f → 335 ≤ Part41.weight f → ∀ u:ℕ, u ≤ 406 →
+    (∀ Q∈Part41.layer (data wt hb) jetColumns24000 (u+1),f∣Q) → f^(428-u) ∣ W
 
 private theorem powers86 (wt:Surface → ℕ) (hb: ∀ P ∈ T,Branch w P)
-    {r:ℕ} (hr:434≤r) (W:Jets) (hn:W≠0)
+    {r:ℕ} (hr:428≤r) (W:Jets) (hn:W≠0)
     (hw:W∈Part41.layer (data wt hb) jetColumns24000 r) : Forced86 wt hb W:=by
   intro f hf _ u hu common
   have hd:f∣W:=common W (Part41.layer_anti _ _ (by omega:u+1≤r) hw)
   have hc:=mem_box4Submodule_iff.mp (Part41.layer_box _ columns_box r hw)
   have hp:(shape4 f).b<K1.p:=(Proof05.box_dvd hn hd).1.trans_lt
     (hc.1.trans_lt (by decide :32160<K1.p))
-  exact (pow_dvd_pow f (by omega:434-u≤r+1-(u+1))).trans
+  exact (pow_dvd_pow f (by omega:428-u≤r+1-(u+1))).trans
     (Part41.forced_power _ columns_down columns_box hf hp common r W hw)
 
 theorem initial86 (wt:Surface → ℕ) (hb: ∀ P ∈ T,Branch w P) :
     ∃ V:Jets,V≠0 ∧ InBox (shape4 V) Part41.bank ∧
-      Part41.OnAll (data wt hb) 450 V ∧ Forced86 wt hb V:=by
+      Part41.OnAll (data wt hb) 444 V ∧ Forced86 wt hb V:=by
   have hl:=Part41.losses_of_prime_cases (data wt hb) columns_down columns_box
-    (fun P hP => (hb P hP).height) (cases_on hb) (show 450<766 by decide)
+    (fun P hP => (hb P hP).height) (cases_on hb) (show 444<766 by decide)
   obtain ⟨V,hV,hn⟩:=Part41.has450_86 (data wt hb) columns_card hl (retained_supply wt hb)
-  exact ⟨V,hn,mem_box4Submodule_iff.mp (Part41.layer_box _ columns_box 450 hV),
-    ((Part41.mem_layer _).mp hV).2,powers86 wt hb (by decide:434≤450) V hn hV⟩
+  exact ⟨V,hn,mem_box4Submodule_iff.mp (Part41.layer_box _ columns_box 444 hV),
+    ((Part41.mem_layer _).mp hV).2,powers86 wt hb (by decide:428≤444) V hn hV⟩
 
 private theorem principal_extract86 (f:Jets) (hf:Irreducible f)
     [(principal f).IsPrime] (r:ℕ) (W:Jets)
@@ -76,8 +76,8 @@ theorem divided86 (wt:Surface → ℕ) (hb: ∀ P ∈ T,Branch w P)
     (H:Head w) (hshape:InBox ⟨1,3,1⟩ (shape4 H.product))
     (ha: ∀ P ∈ T,H.product ∉ P)
     (small:Part41.weight H.product < 335) :
-    ∃ R:Jets,R ≠ 0 ∧ InBox (shape4 R) (Part41.residual (shape4 H.product) 434) ∧
-      Part41.OnAll (data wt hb) 434 R ∧ Forced86 wt hb R:=by
+    ∃ R:Jets,R ≠ 0 ∧ InBox (shape4 R) (Part41.residual (shape4 H.product) 428) ∧
+      Part41.OnAll (data wt hb) 428 R ∧ Forced86 wt hb R:=by
   let S:=T ∪ H.factors.image principal
   have hp (P:Surface) (hP:P ∈ S):P.IsPrime:=by
     rcases mem_union.mp hP with ht | hi
@@ -109,27 +109,27 @@ theorem divided86 (wt:Surface → ℕ) (hb: ∀ P ∈ T,Branch w P)
   have hpw:=Part41.simultaneous_positive (Part41.ranks_anti D jetColumns24000)
     ((Part41.ranks_zero D jetColumns24000).trans columns_card)
     (Or.inr ⟨rfl,rfl⟩) (mixed_losses (wt:=wt) S hp test) hs
-  have hex : ∃ W∈Part41.layer D jetColumns24000 434,W≠0:=by
+  have hex : ∃ W∈Part41.layer D jetColumns24000 428,W≠0:=by
     by_contra! h
-    have hbot:Part41.layer D jetColumns24000 434=⊥:=eq_bot_iff.mpr h
+    have hbot:Part41.layer D jetColumns24000 428=⊥:=eq_bot_iff.mpr h
     rw [Part41.ranks,hbot,finrank_bot] at hpw
     omega
   obtain ⟨W,hW,hn⟩:=hex
   obtain ⟨hsupp,hw⟩:=(Part41.mem_layer D).mp hW
   have hbox:InBox (shape4 W) Part41.bank:=
-    mem_box4Submodule_iff.mp (Part41.layer_box D columns_box 434 hW)
-  have hd:H.product ^ 434 ∣ W:=by
+    mem_box4Submodule_iff.mp (Part41.layer_box D columns_box 428 hW)
+  have hd:H.product ^ 428 ∣ W:=by
     refine prod_power_dvd H.factors H.rel ?_
     intro f hf
     have hP:principal f ∈ S:=mem_union_right _ (mem_image.mpr ⟨f,hf,rfl⟩)
     letI: (principal f).IsPrime:=hp _ hP
-    exact principal_extract86 f (H.irr f hf) 434 W (hw (principal f) hP)
-  have hkeep:Part41.OnAll (data wt hb) 434 W:=
+    exact principal_extract86 f (H.irr f hf) 428 W (hw (principal f) hP)
+  have hkeep:Part41.OnAll (data wt hb) 428 W:=
     fun P hP => hw P (mem_union_left _ hP)
   obtain ⟨R,G,heq,hr,hrb,hro,hg,hgb,hgi⟩:=
     Part41.divided_equation_and_block (data wt hb) (fun P hP => (hb P hP).height)
       hn hbox hkeep hshape hd ha
-  have hw':W∈Part41.layer (data wt hb) jetColumns24000 434:=
+  have hw':W∈Part41.layer (data wt hb) jetColumns24000 428:=
     (Part41.mem_layer _).mpr ⟨hsupp,hkeep⟩
   refine ⟨R,hr,hrb,hro,?_⟩
   intro f hf hbig u hu common
@@ -139,7 +139,7 @@ theorem divided86 (wt:Surface → ℕ) (hb: ∀ P ∈ T,Branch w P)
     unfold Part41.weight at hbig small
     unfold InBox at hfit
     omega
-  have hdiv:=powers86 wt hb (by decide:434≤434) W hn hw' f hf hbig u hu common
+  have hdiv:=powers86 wt hb (by decide:428≤428) W hn hw' f hf hbig u hu common
   rw [heq] at hdiv
   exact hrel.pow.dvd_of_dvd_mul_left hdiv
 

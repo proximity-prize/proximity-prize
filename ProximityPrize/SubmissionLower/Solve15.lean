@@ -35,7 +35,7 @@ theorem index_le (f:Jets): (shape4 f).j ≤ 3*(shape4 f).b:=by
   have ht: (shape4 f).t ≤ (shape4 f).b:=f.degreeOf_le_totalDegree 3
   omega
 
-theorem interval (x:Shape) (h:1 ≤ x.b) (hb:InBox x ⟨342,148,45⟩) (hj:x.j ≤ 3*x.b) :
+theorem interval (x:Shape) (h:1 ≤ x.b) (hb:InBox x ⟨346,150,46⟩) (hj:x.j ≤ 3*x.b) :
     (x.b:ℝ)*curve x.b ≤ base x.b x.j ∧
     (x.b:ℝ)*curve x.b + sr x.b x.j * graphSize x.b x.j ≤ base x.b x.j ∧
     ∀ e,11 ≤ e → delayed x.b x.j e → highCost x.b x.j e ≤ fee x.b x.j e:=by
@@ -55,7 +55,7 @@ theorem outside_sub:outside Γ seed s H f ⊆ Γ:=by
 theorem on_factor {a:K} (h:a ∈ outside Γ seed s H f):f ∈ mark s a:=
   (mem_filter.mp (mem_filter.mp h).1).2
 
-theorem lower_le {x:Shape} (h:1 ≤ x.b) (hb:InBox x ⟨342,148,45⟩)
+theorem lower_le {x:Shape} (h:1 ≤ x.b) (hb:InBox x ⟨346,150,46⟩)
     (hj:x.j ≤ 3*x.b) :
     (↑(max 1 (x.b-1):ℕ):ℝ)*curve x.b ≤ base x.b x.j ∧
     lam*(Part26.q0 x.b x.j:ℝ)/4 * graphSize x.b x.j +
@@ -70,22 +70,22 @@ theorem lower_le {x:Shape} (h:1 ≤ x.b) (hb:InBox x ⟨342,148,45⟩)
 /-- All prices are at the factor itself. The delay comes from one
 application of the mass inequality, before summing over distinct factors. -/
 structure Prices (w:Word) (f:Jets):Prop where
-  base_rate:121*baseCap f ≤ 2032400000000000*((shape4 f).b+5*(shape4 f).j)
-  extra_rate:delay w f ≤ 89 → 63*extraCap f ≤ 450900000000000*ν f
+  base_rate:121*baseCap f ≤ 2090100000000000*((shape4 f).b+5*(shape4 f).j)
+  extra_rate:delay w f ≤ 89 → 63*extraCap f ≤ 420900000000000*ν f
   vertical: ((shape4 f).b:ℝ)*curve (shape4 f).b ≤ baseCap f
   graph: ((shape4 f).b:ℝ)*curve (shape4 f).b +
     sr (shape4 f).b (shape4 f).j * graphSize (shape4 f).b (shape4 f).j ≤ baseCap f
   top:11 ≤ delay w f →
     highCost (shape4 f).b (shape4 f).j (delay w f) ≤ deletionCap w f
 
-theorem prices (w:Word) (hi:Irreducible f) (hb:InBox (shape4 f) ⟨342,148,45⟩) :
+theorem prices (w:Word) (hi:Irreducible f) (hb:InBox (shape4 f) ⟨346,150,46⟩) :
     Prices w f:=by
   obtain ⟨a,b,c⟩:=interval (shape4 f) (one_le_totalDegree_of_irreducible hi) hb (index_le f)
   exact ⟨Proof05.base_rate f,fun _ => Proof05.extra_rate f,a,b,
     fun he => c _ he (single_delay w hi.ne_zero)⟩
 
 theorem top_le (full:H.Full) (hi:Irreducible f)
-    (hb:InBox (shape4 f) ⟨342,148,45⟩) (ht:0 < (shape4 f).t)
+    (hb:InBox (shape4 f) ⟨346,150,46⟩) (ht:0 < (shape4 f).t)
     (nonempty: (outside Γ seed s H f).Nonempty) :
     11 ≤ delay w f ∧ highCost (shape4 f).b (shape4 f).j (delay w f) ≤ deletionCap w f:=by
   obtain ⟨a,ha⟩:=nonempty
@@ -104,15 +104,15 @@ theorem linear_le (hm:Part19.Messages6979 w Γ s) (hi:Irreducible f)
 assignment to point factors. In particular, a shared incidence is tested
 by every list that contains its label. -/
 theorem family_inputs {u:P1.Words} {del:Finset I}
-    {M:P1.ModelAt 34067 u del} (F:P1.FamilyAt 179574 M Γ)
-    (hi:M.overhead ≤ 2415) (seed:Finset K) :
+    {M:P1.ModelAt 34085 u del} (F:P1.FamilyAt 179565 M Γ)
+    (hi:M.overhead ≤ 2413) (seed:Finset K) :
     ∃ R:Row 4,Point Γ F.scalar R ∧ ∃ H:Head M.word,H.Full ∧
     ∃ S,RadicalFactors (Part21.generic R) S ∧
     (∀ a ∈ Γ,∃ f ∈ S,f ∈ mark F.scalar a) ∧
-    (∑ f ∈ S,deletionCap M.word f) ≤ 18861108854781581 ∧
+    (∑ f ∈ S,deletionCap M.word f) ≤ 19586548209366390 ∧
     ∀ f ∈ S,Prices M.word f ∧
       (∃ G,Proof05.Represents f G ∧ G ∣ R ∧ TrueWeightLE G (K1.p-1) ∧
-        InBox (shape G) ⟨342,148,45⟩ ∧
+        InBox (shape G) ⟨346,150,46⟩ ∧
         ∀ a ∈ outside Γ seed F.scalar H f,atJet G (extend (F.scalar a)) = 0) ∧
       ∃ T,Proof05.ListData M.word F.scalar f (outside Γ seed F.scalar H f) T:=by
   have good:=Part21.good_of_family F hi

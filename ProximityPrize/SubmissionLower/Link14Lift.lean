@@ -8,6 +8,8 @@ set_option maxHeartbeats 2600000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 
+variable [regime87 : ContactRegime87]
+
 namespace Koala6979.Link14
 noncomputable section
 open K1_13 (Geom Row)

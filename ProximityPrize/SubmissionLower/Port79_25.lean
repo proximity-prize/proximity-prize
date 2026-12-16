@@ -1101,17 +1101,17 @@ theorem assigned_split_removal {P:Ideal NativeJets} [P.IsPrime] {B C:Ideal GeoJe
 section Prices
 
 /-- Low window for 6979. -/
-def lowLambda:ℚ:= (262144 * 133500:ℚ) / 179574
+def lowLambda:ℚ:= (262144 * 133500:ℚ) / 179565
 
 def q₀ (b j:ℕ):ℚ:=
   max (32160 / (b:ℚ)) (13920 / ((max 1 j:ℕ):ℚ))
 
-theorem q₀_lower {b:ℕ} (hb:0 < b) (hcap:b ≤ 342) (j:ℕ) :
-    94 ≤ q₀ b j:=by
+theorem q₀_lower {b:ℕ} (hb:0 < b) (hcap:b ≤ 346) (j:ℕ) :
+    92 ≤ q₀ b j:=by
   unfold q₀
   refine le_trans ?_ (le_max_left _ _)
   apply (le_div_iff₀ (Nat.cast_pos.mpr hb: (0:ℚ) < b)).mpr
-  have h: (b:ℚ) ≤ 342:=by exact_mod_cast hcap
+  have h: (b:ℚ) ≤ 346:=by exact_mod_cast hcap
   linarith
 
 /-- Total and index degree in a common slope. -/
@@ -1196,7 +1196,7 @@ theorem regular_comparison {q:ℚ} (hq:2 ≤ q) {e n:ℕ} (he:e < 2*n) :
   nlinarith only [h₁,h₂]
 
 theorem AssignedCut.regular_bound (cut:AssignedCut P f Q n Γ s T) {e:ℕ}
-    (hf:f ∈ P) (he:11 ≤ e) (hl:e < 2*n) (hb:0 < b) (hc:b ≤ 342)
+    (hf:f ∈ P) (he:11 ≤ e) (hl:e < 2*n) (hb:0 < b) (hc:b ≤ 346)
     (h1:FitsSlope f b (j+1) 1)
     (ht:MvPolynomial.weightedTotalDegree 1 Q ≤ 32160)
     (hi:MvPolynomial.weightedTotalDegree Fin.val Q ≤ 13920)

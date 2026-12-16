@@ -1,7 +1,7 @@
 import ProximityPrize.SubmissionLower.MidGlue
 
 /-!
-Nine seed intervals for the first exceptional divisor at heights 2540 through 2911.
+Nine seed intervals for the first exceptional divisor at heights 2560 through 2934.
 There are two quadratic intervals, three cubic intervals and one for each
 degree from four through seven. Each pair of avoiding banks charges the loss
 at the lower seed endpoint. The first bank has reserve zero. The order of
@@ -68,17 +68,27 @@ theorem t56:Avoid 2 56 (withSeeds r600 6600) 7:=by
   intro h lo hi
   norm_num [withSeeds,r600,WidthGuard,cutoffCount,debit,triangle,fullVolume] <;> omega
 
-theorem q30:Avoid 3 29 (withSeeds r1000 16426) 0:=by
-  refine avoid_of_loss 4464320454687180 (withSeeds_ok ok1000 _) (by decide)
-    (by decide +kernel) ?_
-  intro h lo hi
-  norm_num [withSeeds,r1000,WidthGuard,cutoffCount,debit,triangle,fullVolume] <;> omega
+def r990:Bank:= ⟨⟨990,1376,306,0⟩,29804138594304,100895626174⟩
+private theorem ok990:BankOK r990:=
+  checked r990 rfl rfl rfl rfl rfl (by decide) (by decide) (by decide +kernel)
+    (by decide) (MiscMom.moment_of_fast _ _ _ (by decide +kernel))
 
-theorem t30:Avoid 3 29 (withSeeds r1800 30150) 8:=by
-  refine avoid_of_loss 88224254836302448 (withSeeds_ok ok1800 _) (by decide)
+def r1920:Bank:= ⟨⟨1920,2666,595,0⟩,217337359237120,1421597134697⟩
+private theorem ok1920:BankOK r1920:=
+  checked r1920 rfl rfl rfl rfl rfl (by decide) (by decide) (by decide +kernel)
+    (by decide) (MiscMom.moment_of_fast _ _ _ (by decide +kernel))
+
+theorem q30:Avoid 3 28 (withSeeds r990 16974) 0:=by
+  refine avoid_of_loss 4842261337281102 (withSeeds_ok ok990 _) (by decide)
     (by decide +kernel) ?_
   intro h lo hi
-  norm_num [withSeeds,r1800,WidthGuard,cutoffCount,debit,triangle,fullVolume] <;> omega
+  norm_num [withSeeds,r990,WidthGuard,cutoffCount,debit,triangle,fullVolume] <;> omega
+
+theorem t30:Avoid 3 28 (withSeeds r1920 33402) 9:=by
+  refine avoid_of_loss 137650036460121990 (withSeeds_ok ok1920 _) (by decide)
+    (by decide +kernel) ?_
+  intro h lo hi
+  norm_num [withSeeds,r1920,WidthGuard,cutoffCount,debit,triangle,fullVolume] <;> omega
 
 theorem q31:Avoid 3 31 (withSeeds r1000 13599) 0:=by
   refine avoid_of_loss 2782421068770580 (withSeeds_ok ok1000 _) (by decide)

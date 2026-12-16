@@ -9,6 +9,8 @@ set_option maxHeartbeats 1400000
 set_option maxRecDepth 12000
 set_option backward.isDefEq.respectTransparency false
 
+variable [regime87 : ContactRegime87]
+
 namespace Koala6979.Link14
 noncomputable section
 open Finset MvPolynomial
@@ -26,10 +28,10 @@ local instance:CharP (Polynomial Geom) K1.p:=
 
 variable {P:Surface} {b:ℕ} {F:Row 4} {f:Jets}
 
-private theorem absent {i:Fin 4} (hd:F.totalDegree ≤ 342)
+private theorem absent {i:Fin 4} (hd:F.totalDegree ≤ 346)
     (hz:pderiv i F = 0):F.degreeOf i = 0:=by
   by_contra hn
-  have small:= (F.degreeOf_le_totalDegree i).trans_lt (hd.trans_lt (by decide:342 < K1.p))
+  have small:= (F.degreeOf_le_totalDegree i).trans_lt (hd.trans_lt (by decide:346 < K1.p))
   have nz: ((F.degreeOf i:ℕ):Polynomial Geom) ≠ 0:=fun h =>
     small.not_ge (Nat.le_of_dvd (Nat.pos_of_ne_zero hn)
       ((CharP.cast_eq_zero_iff _ K1.p _).mp h))
@@ -100,7 +102,7 @@ def SimpleRow (P:Surface) (b:ℕ):Prop:=
 /-- Works for curves as well as surfaces, with no assumptions on
 projection to the lower jets. The minimum degree is taken only once. -/
 theorem cut_or_chart (hp:P.IsPrime) (hf:nativeRow F ∈ P) (hn:F ≠ 0)
-    (hd:F.totalDegree ≤ b) (hb:b ≤ 342) :
+    (hd:F.totalDegree ≤ b) (hb:b ≤ 346) :
     UniversalCut P b ∨ SimpleRow P b:=by
   by_contra bad
   let pred (n:ℕ):= ∃ L:Row 4,nativeRow L ∈ P ∧ L ≠ 0 ∧ L.totalDegree = n
@@ -157,7 +159,7 @@ theorem cut_or_chart (hp:P.IsPrime) (hf:nativeRow F ∈ P) (hn:F ≠ 0)
 on all solution marks costs at most b in ordinary degree. -/
 theorem vertical_cut (p:Proof06.Pair f (pderiv 3 f))
     (hm: (Ideal.span {f,pderiv 3 f}).IsMinimalPrime P)
-    (hb:f.totalDegree ≤ 342) (hv: ∀ k:ℕ,(pderiv 3)^[k] f ∈ P) :
+    (hb:f.totalDegree ≤ 346) (hv: ∀ k:ℕ,(pderiv 3)^[k] f ∈ P) :
     UniversalCut P f.totalDegree:=by
   obtain ⟨F,rep⟩:=Proof05.representative p.irred
   have hd:F.totalDegree ≤ f.totalDegree:= (congrArg K1_13.Shape.b rep.shape_eq).le

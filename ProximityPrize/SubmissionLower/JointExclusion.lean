@@ -100,10 +100,12 @@ structure Profile where
   height : ℕ
   cut : ℕ
   rank : ℕ
+  allow : Bool
+  tight : allow = false → (3*height)*50126647290588125 < rank
   positive : 0 < 3*height
-  top : (3*height)*50126647290588125 < rank
-  fixB : 48651*(17701*21445461275685) < rank*53
-  fixJ : 48651*(17701*6053692758425) < rank*15
+  top : (3*height)*47638359419392925 < rank
+  fixB : 48651*(17701*21445461275685) < rank*57
+  fixJ : 48651*(17701*6053692758425) < rank*17
   moveB : (3*height)*(17701*21445461275685) < rank*8
   moveJ : (3*height)*(17701*6053692758425) < rank*3
   moveS : (3*height)*1176931989526063350 < rank*46
@@ -372,7 +374,7 @@ private theorem mixed_bound {Γ s} {w : I → K} {P : PoleData Γ s}
     (hdvd : ∀ t ≤ cfg.cut, layerSpan w P L t ≤ multiples (D ^ layerPower cfg (3*cfg.height) t))
     (b j u : ℕ) (hp : 0 < u)
     (hB : 2*b+j ≤ 2*jetTotal D) (hJ : j ≤ jetIndex D) (hU : u ≤ seedDegree D) :
-    50126647290588125 < ∑ k ∈ Finset.range (17700/u), mixedCost b j u (1+k) := by
+    47638359419392925 < ∑ k ∈ Finset.range ((if j = 2 then 1150 else 17700/u)), mixedCost b j u (1+k) := by
   have cmp (t : ℕ) (ht : t ≤ cfg.cut) :
       r t ≤ mixedCost b j u (1 + (cfg.cut-t)/(3*cfg.height)) := by
     let n := layerPower cfg (3*cfg.height) t
@@ -386,10 +388,14 @@ private theorem mixed_bound {Γ s} {w : I → K} {P : PoleData Γ s}
     · have hh := Nat.mul_le_mul_left n hJ
       dsimp only [n] at *
       omega
-  have ht (k : ℕ) (hk : 17700/u ≤ k) : mixedCost b j u (1+k) = 0 := by
+  have ht (k : ℕ) (hk : (if j = 2 then 1150 else 17700/u) ≤ k) : mixedCost b j u (1+k) = 0 := by
+    by_cases hj : j = 2
+    · simp [hj] at hk
+      simp [mixedCost,jointSlots,hj,show 1151-(1+k) = 0 by omega]
+    simp [hj] at hk
     have H := (Nat.div_lt_iff_lt_mul hp).mp (show 17700/u < 1+k by omega)
     simp [mixedCost, jointSlots, show 17701-(1+k)*u = 0 by omega]
-  have fit := cutoff_sum_le (W := cfg.cut) (n := 17700/u) cfg.positive
+  have fit := cutoff_sum_le (W := cfg.cut) (n := (if j = 2 then 1150 else 17700/u)) cfg.positive
     r (fun k => mixedCost b j u (1+k)) cmp ht
   exact Nat.lt_of_mul_lt_mul_left (cfg.top.trans_le (hr.trans fit))
 
@@ -404,47 +410,61 @@ private theorem topSum :
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 6000000 in
 private theorem test_4_0 :
-    (∑ k ∈ Finset.range (17700/35), mixedCost 4 0 35 (1+k)) ≤ 50126647290588125 := by
+    (∑ k ∈ Finset.range (17700/35), mixedCost 4 0 35 (1+k)) ≤ 47638359419392925 := by
   rw [← Contact83TaperBudget.sumRange_eq]
   decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 6000000 in
 private theorem test_5_0 :
-    (∑ k ∈ Finset.range (17700/28), mixedCost 5 0 28 (1+k)) ≤ 50126647290588125 := by
+    (∑ k ∈ Finset.range (17700/28), mixedCost 5 0 28 (1+k)) ≤ 47638359419392925 := by
   rw [← Contact83TaperBudget.sumRange_eq]
   decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 6000000 in
 private theorem test_6_0 :
-    (∑ k ∈ Finset.range (17700/23), mixedCost 6 0 23 (1+k)) ≤ 50126647290588125 := by
+    (∑ k ∈ Finset.range (17700/23), mixedCost 6 0 23 (1+k)) ≤ 47638359419392925 := by
   rw [← Contact83TaperBudget.sumRange_eq]
   decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 6000000 in
 private theorem test_7_0 :
-    (∑ k ∈ Finset.range (17700/20), mixedCost 7 0 20 (1+k)) ≤ 50126647290588125 := by
+    (∑ k ∈ Finset.range (17700/20), mixedCost 7 0 20 (1+k)) ≤ 47638359419392925 := by
   rw [← Contact83TaperBudget.sumRange_eq]
   decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 6000000 in
 private theorem test_0_1 :
-    (∑ k ∈ Finset.range (17700/30), mixedCost 0 1 30 (1+k)) ≤ 50126647290588125 := by
+    (∑ k ∈ Finset.range (17700/30), mixedCost 0 1 30 (1+k)) ≤ 47638359419392925 := by
   rw [← Contact83TaperBudget.sumRange_eq]
   decide +kernel
 
 set_option maxRecDepth 40000 in
 set_option maxHeartbeats 6000000 in
 private theorem test_0_2 :
-    (∑ k ∈ Finset.range (17700/18), mixedCost 0 2 18 (1+k)) ≤ 50126647290588125 := by
+    (∑ k ∈ Finset.range 1150, mixedCost 0 2 18 (1+k)) ≤ 47638359419392925 := by
   rw [← Contact83TaperBudget.sumRange_eq]
   decide +kernel
 
 
-private theorem mixed_exclusion {Γ s} {w : I → K} {P : PoleData Γ s}
+set_option maxRecDepth 40000 in
+set_option maxHeartbeats 6000000 in
+private theorem top1 :
+    (∑ k ∈ Finset.range 1150, mixedCost 1 2 1 (1+k)) ≤ 47638359419392925 := by
+  rw [← Contact83TaperBudget.sumRange_eq]
+  decide +kernel
+
+set_option maxRecDepth 40000 in
+set_option maxHeartbeats 6000000 in
+private theorem top4 :
+    (∑ k ∈ Finset.range 1150, mixedCost 0 2 4 (1+k)) ≤ 47638359419392925 := by
+  rw [← Contact83TaperBudget.sumRange_eq]
+  decide +kernel
+
+private theorem mixed_exclusion (strict : cfg.allow = false) {Γ s} {w : I → K} {P : PoleData Γ s}
     {L : ResidueChart P} {r : ℕ → ℕ} {A : Finset GenericRow} (hA : FactorsFor true A)
     (hr : cfg.rank ≤ ∑ t ∈ Finset.range (cfg.cut + 1), r t)
     (hb : ∀ t ≤ cfg.cut, ∃ v : Fin (r t) → GenericRow,
@@ -482,7 +502,7 @@ private theorem mixed_exclusion {Γ s} {w : I → K} {P : PoleData Γ s}
     have fit := cutoff_sum_le (W := cfg.cut) (n := 1150) cfg.positive
       r (fun k => mixedCost 0 2 1 (1+k)) cmp (fun k hk => by
         simp [mixedCost,jointSlots,show 1151 - (1+k) = 0 by omega])
-    exact (not_le_of_gt cfg.top) (hr.trans (fit.trans (Nat.mul_le_mul_left _ topSum)))
+    exact (not_le_of_gt (cfg.tight strict)) (hr.trans (fit.trans (Nat.mul_le_mul_left _ topSum)))
   intro f hf
   have hfd : f ∣ factorProduct A := Finset.dvd_prod_of_mem id hf
   have h := (MvPolynomial.weightedTotalDegree_le_of_dvd v hfd (product_ne_zero hA)).trans_eq hzero
@@ -564,7 +584,7 @@ private theorem seed_room :
 theorem select (w : I → K) (Γ : Finset K) (s : K → Polynomial K)
     (P : PoleData Γ s) (L : ResidueChart P) (F : PhysicalRow) (hF : F ≠ 0)
     (hFCaps : Caps27 firstBox F) (hRank : HasRank27 w P L secondBox cfg.cut cfg.rank) :
-    ∃ G, G ∈ filteredRows w P L cfg.height cfg.cut ∧ Nonempty (Low6969Fat.CommonPair (toGeneric F) (toGeneric G)) := by
+    ∃ G, G ∈ filteredRows w P L cfg.height cfg.cut ∧ Nonempty (Low6969Fat.CommonPair (toGeneric F) (toGeneric G) cfg.allow) := by
   classical
   obtain ⟨r, hr, hb⟩ := telescope cfg w Γ s P L hRank
   obtain ⟨G, hG, hGne, hchoose⟩ := select_row cfg hF hRank
@@ -591,7 +611,7 @@ theorem select (w : I → K) (Γ : Finset K) (s : K → Polynomial K)
       R.weightedTotalDegree Low6969FatQuotient.seedAxis ≤ 17700 := by
     rw [Low6969FatQuotient.seedAxis, MvPolynomial.weightedTotalDegree_piSingle]
     exact h.2
-  refine ⟨G, hG, factor_pair27 _ _ (toGeneric_ne_zero hF) (toGeneric_ne_zero hGne)
+  refine ⟨G, hG, factor_pair27 cfg.allow _ _ (toGeneric_ne_zero hF) (toGeneric_ne_zero hGne)
     (toGeneric_caps27 hFCaps) (necessary_caps cfg hG) ?_ ?_⟩
   · intro A hA hcomm
     have hbt := hbound false A hA hcomm _ _ hbcap
@@ -617,8 +637,32 @@ theorem select (w : I → K) (Γ : Finset K) (s : K → Polynomial K)
     have hj := Nat.lt_of_mul_lt_mul_left (hji.trans_lt cfg.moveJ)
     have hs := Nat.lt_of_mul_lt_mul_left (hse.trans_lt cfg.moveS)
     obtain ⟨hbt',hji'⟩ := product_bounds cfg hA hr hb (hdiv true A hA hcomm) ht hj hs
-    exact ⟨by omega, by omega, by omega, hbt', hji',
-      mixed_exclusion cfg hA hr hb (hdiv true A hA hcomm)⟩
+    refine ⟨by omega,by omega,by omega,hbt',hji',?_⟩
+    by_cases hmode : cfg.allow = false
+    · exact Or.inl (mixed_exclusion cfg hmode hA hr hb (hdiv true A hA hcomm))
+    by_cases hlow : ∀ f ∈ A, f.degreeOf (some 2) = 0
+    · exact Or.inl hlow
+    push Not at hlow
+    obtain ⟨f,hf,hpos⟩ := hlow
+    let prodD := factorProduct A
+    have hZ : prodD ≠ 0 := product_ne_zero hA
+    have hfd : f ∣ prodD := Finset.dvd_prod_of_mem id hf
+    have ddeg (i:SeedVar) : f.degreeOf i ≤ prodD.degreeOf i := by
+      simpa only [MvPolynomial.weightedTotalDegree_piSingle] using
+        (MvPolynomial.weightedTotalDegree_le_of_dvd (Pi.single i 1) hfd hZ)
+    have hx : 0 < prodD.degreeOf (some 2) := (Nat.pos_of_ne_zero hpos).trans_le (ddeg _)
+    obtain ⟨zt,zj⟩ := top_axes hZ hx
+    have zp : 0 < seedDegree prodD := (show 0 < seedDegree f from hA.seed f hf).trans_le (ddeg _)
+    have cmp := mixed_bound cfg hZ hr hb (hdiv true A hA hcomm)
+    have h1 : jetTotal prodD ≤ 1 := by
+      by_contra! h
+      exact (not_lt_of_ge top1) (cmp 1 2 1 (by decide)
+        (by change 2*1+2 ≤ 2*jetTotal prodD;omega) zj zp)
+    have h3 : seedDegree prodD ≤ 3 := by
+      by_contra! h
+      exact (not_lt_of_ge top4) (cmp 0 2 4 (by decide)
+        (by change 2*0+2 ≤ 2*jetTotal prodD;omega) zj h)
+    exact Or.inr ⟨by simpa using hmode, by change jetTotal prodD = 1;omega,h3⟩
 end
 end Koala6971.HeightFactors
 end

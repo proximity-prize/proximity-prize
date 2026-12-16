@@ -14,6 +14,8 @@ set_option maxHeartbeats 1800000
 set_option maxRecDepth 100000
 set_option backward.isDefEq.respectTransparency false
 
+variable [regime87 : ContactRegime87]
+
 namespace Koala6979.Solve14
 noncomputable section
 open Finset
@@ -181,23 +183,22 @@ theorem pay_residual {hb:2 ≤ b} {hj:3 ≤ j}
     (hm:Part19.Messages6979 w Δ s)
     (geo:Geometry F u hb hj) (inc: ∀ a ∈ Δ,Through s F u a)
     {L W:Submodule GenericField Five} (rest:Residual s Δ F L W)
-    (hs:Tests (chartSlices GenericField hb hj) s Δ L 137300)
-    (hl:Tests (chartSlices GenericField hb hj) s Δ W 141900) :
-    (Δ.card:ℝ) ≤ R₀ b j * 137300 * 141900:=by
+    (hs:Tests (chartSlices GenericField hb hj) s Δ L 138750)
+    (hl:Tests (chartSlices GenericField hb hj) s Δ W 145125) :
+    (Δ.card:ℝ) ≤ R₀ b j * 138750 * 145125:=by
   obtain ⟨x,hx,y,hy,hmin⟩:=isolate geo inc rest hs hl
   have bound (m:ℕ) (ho: ∀ a ∈ Δ,up (up u) ∈ point s a ^ m):=
     two_tests (m:=m) (one_chart hb hj) geo.lowerUpper
-      (by decide:0 < 137300) (by decide:0 < 141900) (hs.cost x hx) (hl.cost y hy)
+      (by decide:0 < 138750) (by decide:0 < 145125) (hs.cost x hx) (hl.cost y hy)
       (jets_inj hm) (fun a ha => (inc a ha).2.1) hmin ho
-  have hh: ∀ a ∈ Δ,up (up u) ∈ point s a ^ 12673:=by
+  have hh: ∀ a ∈ Δ,up (up u) ∈ point s a ^ contactOrder87:=by
     unfold Through at inc
-    generalize (12673:ℕ) = n at inc ⊢
+    generalize (contactOrder87:ℕ) = n at inc ⊢
     exact fun a ha => (inc a ha).2.2.1
-  generalize he: (12673:ℕ) = m at hh
+  generalize he: (contactOrder87:ℕ) = m at hh
   have h:=bound m hh
   rw [← he] at h
-  norm_num only [Nat.cast_ofNat] at h
-  linarith only [h]
+  rcases contactOrder87_cases with h87 | h87 <;> rw [h87] at h <;> norm_num only [Nat.cast_ofNat] at h <;> linarith only [h]
 
 end
 end Koala6979.Solve14

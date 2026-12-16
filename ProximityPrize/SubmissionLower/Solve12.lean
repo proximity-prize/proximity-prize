@@ -232,7 +232,7 @@ theorem strategy_at (D:Proof07.Retained hm) (full:H.Full)
   cases hr with
   | initial h =>
     obtain ⟨V,hv,hB,hO,hF⟩:=initial86 (fun P => (D.bin P).card) branches
-    have base:Allow86 bank 450 255890000000000000:=by unfold Allow86; decide
+    have base:Allow86 bank 444 254800000000000000:=by unfold Allow86; decide
     exact broad86 D full branches avoid hv hB hO hF (base.mono hB h)
   | panel hj fee =>
     have hpos:=pos hj
@@ -242,9 +242,9 @@ theorem strategy_at (D:Proof07.Retained hm) (full:H.Full)
       dsimp
       omega
     obtain ⟨V,hv,hB,hO,hF⟩:=divided86 (fun P => (D.bin P).card) branches H hs avoid
-      ((head_weight H).trans_lt (by decide :71 < 335))
+      ((head_weight H).trans_lt (by decide :72 < 335))
     have hs':InBox (shape4 V) (box85 (shape4 H.product) 0):=
-      ⟨hB.1,hB.2.1,hB.2.2.trans (Nat.sub_le_sub_left (Nat.mul_le_mul_left 434 hpos) 4320)⟩
+      ⟨hB.1,hB.2.1,hB.2.2.trans (Nat.sub_le_sub_left (Nat.mul_le_mul_left 428 hpos) 4320)⟩
     exact broad86 D full branches avoid hv
       (Proof05.box_trans hs' ⟨Nat.sub_le _ _,Nat.sub_le _ _,Nat.sub_le _ _⟩)
       hO hF (fee.mono hs' le_rfl)
@@ -254,21 +254,10 @@ theorem strategy_at (D:Proof07.Retained hm) (full:H.Full)
     have hcut:InBox ⟨5,5,1⟩ (shape4 H.product):=⟨hb,hj,hpos⟩
     have old:InBox (box85 (shape4 H.product) n) bank:=
       ⟨Nat.sub_le _ _,Nat.sub_le _ _,Nat.sub_le _ _⟩
-    have paid:=prices D full branches avoid (raise_pack pack 288)
+    have paid:=prices D full branches avoid (raise_pack pack 321)
       (fun _ => boosted_item (head_weight H) hcut hv ok) fee (Or.inl rfl)
       old hp ht hv0 hvB hf (Proof05.box_trans hfB bound) hon
-    exact paid.bound avoid D.mixed (k:=393) (Or.inr ⟨rfl,rfl,rfl⟩)
-      hv0 (Proof05.box_trans hvB old) hvo
-  | strong hb hj hv n short s v pack ok bound hp ht fee =>
-    have hpos:=pos (by omega)
-    obtain ⟨V,F,hv0,hvB,hvo,hf,hfB,hon⟩:=flex85 D branches avoid ne hpos n short
-    have hcut:InBox ⟨5,5,1⟩ (shape4 H.product):=⟨hb,hj,hpos⟩
-    have old:InBox (box85 (shape4 H.product) n) bank:=
-      ⟨Nat.sub_le _ _,Nat.sub_le _ _,Nat.sub_le _ _⟩
-    have paid:=prices D full branches avoid (raise_pack pack 293)
-      (fun _ => booster_item (head_weight H) hcut hv ok) fee (Or.inl rfl)
-      old hp ht hv0 hvB hf (Proof05.box_trans hfB bound) hon
-    exact paid.bound86 avoid D.mixed
+    exact paid.bound86 avoid hv (head_weight H) D.mixed
       hv0 (Proof05.box_trans hvB old) hvo
   | crossed hj n l tab h =>
     have paid:=cut D full avoid
@@ -291,7 +280,7 @@ theorem strategy (D:Proof07.Retained hm) (full:H.Full)
 
 theorem accounting (D:Proof07.Retained hm) (full:H.Full)
     (branches: ∀ P ∈ D.T,Branch w P) (avoid: ∀ P ∈ D.T,H.product ∉ P) :
-    charge H + D.paid.card ≤ 255890000000000000:=by
+    charge H + D.paid.card ≤ 254800000000000000:=by
   have hs:= (strategy D full branches avoid).bound avoid D.mixed
   have hf:charge H ≤ Part27.combinedBudget:=head_fee H
   rw [D.paid_card]
@@ -364,17 +353,17 @@ theorem settle (msg:Part19.Messages6979 w Γ s) (full:H.Full)
     (hf:L.price (shape4 H.product).b (shape4 H.product).j ≤ charge H)
     (inc: ∀ f ∈ S,∀ a ∈ (L.assemble hs hc).live,f ∈ mark s a →
       ∀ P ∈ L.primes f,Witness s a P → L.allowed f a P → AtPrime s a P) :
-    Γ.card ≤ 274751108865957207 ∧ Γ.card ≤ 274751108865957207:=
+    Γ.card ≤ 274386548220733012 ∧ Γ.card ≤ 274386548220733012:=
   L.settle hp hs hc (payable msg full L hs hc hf inc)
 
-theorem family {u:P1.Words} {del:Finset P1.I} (M:P1.ModelAt 34067 u del)
-    (F:P1.FamilyAt 179574 M Γ) (lo:1 ≤ M.overhead) (hi:M.overhead ≤ 2415) :
+theorem family {u:P1.Words} {del:Finset P1.I} (M:P1.ModelAt 34085 u del)
+    (F:P1.FamilyAt 179565 M Γ) (lo:1 ≤ M.overhead) (hi:M.overhead ≤ 2413) :
     ∃ (msg:Part19.Messages6979 M.word Γ F.scalar) (H:Head M.word),
-      H.Full ∧ charge H ≤ 255890000000000000 ∧
+      H.Full ∧ charge H ≤ 254800000000000000 ∧
       (∀ D:Proof07.Retained msg,∀ hb: (∀ P ∈ D.T,Branch M.word P),
         (∀ P ∈ D.T,H.product ∉ P) →
-        Strategy H hb (fun P => (D.bin P).card) (255890000000000000 - charge H) ∧
-        charge H + D.paid.card ≤ 255890000000000000) ∧
+        Strategy H hb (fun P => (D.bin P).card) (254800000000000000 - charge H) ∧
+        charge H + D.paid.card ≤ 254800000000000000) ∧
       ∃ R,Point Γ F.scalar R ∧ ∃ S,RadicalFactors (Part21.generic R) S ∧
         ∀ a ∈ Γ,∃ g ∈ S,g ∈ mark F.scalar a:=by
   have good:=Part21.good_of_family F hi

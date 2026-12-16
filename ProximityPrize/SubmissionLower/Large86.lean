@@ -1,6 +1,7 @@
+import ProximityPrize.SubmissionLower.Escape87
 import ProximityPrize.SubmissionLower.LowPrices6979
 
-/-! Supplemental single-weight escape stage for the intermediate cases. -/
+/-! Simultaneous escape at the mixed principal layer. -/
 set_option autoImplicit false
 set_option maxHeartbeats 2400000
 namespace Koala6979.Part41
@@ -11,11 +12,9 @@ open Koala6978.Jet4.Subcase2bCore
 variable {F ι:Type*} [Field F] (D:Surfaces F ι) {J:Columns}
 
 theorem large_price86 [CharP F K1.p] [Infinite F] [DecidableEq ι] {κ:Type*}
-    (hpair:MixedPairs D) (hd:Down J) (hb:BankColumns J) (hcard:J.card = supportSize)
-    (hht: ∀ i ∈ D.T,(D.P i).height = 2)
-    (hpc: ∀ i (hi:i ∈ D.T),@Koala6977.HigherDetect.PrimeCases F _ (D.P i) (D.prime i hi))
-    {m u k:ℕ} (mode:Certified m u k ∧ k < 766)
-    (hs: ∃ t,sourceMass - 3*supportSize ≤ prefixMass (ranks D J) t)
+    (hpair:MixedPairs D) (hb:BankColumns J) {m u:ℕ}
+    (esc:∀ f:Jets F,Irreducible f → f.totalDegree < K1.p → m ≤ weight f →
+      ∃ V∈layer D J u,¬ f ∣ V)
     (A:Finset κ) (part:κ → Finset ι) (c:κ → Shape)
     (hcover:D.T = A.biUnion part) (hdis: (A:Set κ).PairwiseDisjoint part)
     (hc: ∀ z ∈ A,CommonChart D (part z) (c z))
@@ -25,22 +24,21 @@ theorem large_price86 [CharP F K1.p] [Infinite F] [DecidableEq ι] {κ:Type*}
   by_cases hunit:IsUnit H
   · rw [mass_unit D hunit,mul_zero]
     exact Nat.zero_le _
-  have hnum:=mode
-  have hl:=losses_of_prime_cases D hd hb hht hpc hnum.2
-  obtain ⟨Q,hQ,hcop,hbox,horder⟩:=
-    large_companion D (box_volume F) hd hb hcard hnum.1 hl hs hH hunit hp hlarge
-  exact price_on_charts D hpair A part c hcover hdis hc hH hQ hcop hbox horder
+  have havoid:∀ f:Jets F,Irreducible f → f ∣ H → ∃ V∈layer D J u,¬ f ∣ V:=by
+    intro f hi hdiv
+    exact esc f hi ((totalDegree_le_of_dvd_of_isDomain hdiv hH).trans_lt hp) (hlarge f hi hdiv)
+  obtain ⟨Q,hQ,hQ0,hcop⟩:=avoid_product hH hunit havoid
+  exact price_on_charts D hpair A part c hcover hdis hc hH hQ0 hcop
+    (mem_box4Submodule_iff.mp (layer_box D hb u hQ)) ((mem_layer D).mp hQ).2
 
 /-- End-to-end order accounting for a factored simultaneous equation.
 Small factors are indexed by occurrence. H includes all large multiplicities.
 No disjointness between small and large incidences is required. -/
 theorem retained_price86 [CharP F K1.p] [Infinite F] [DecidableEq ι] {κ τ:Type*}
     (hpair:MixedPairs D) (ha:AdditiveOrders D)
-    (hd:Down J) (hb:BankColumns J) (hcard:J.card = supportSize)
-    (hht: ∀ i ∈ D.T,(D.P i).height = 2)
-    (hpc: ∀ i (hi:i ∈ D.T),@Koala6977.HigherDetect.PrimeCases F _ (D.P i) (D.prime i hi))
-    {m u k r:ℕ} (mode:Certified m u k ∧ k < 766)
-    (hs: ∃ t,sourceMass - 3*supportSize ≤ prefixMass (ranks D J) t)
+    (hb:BankColumns J) {m u r:ℕ}
+    (esc:∀ f:Jets F,Irreducible f → f.totalDegree < K1.p → m ≤ weight f →
+      ∃ V∈layer D J u,¬ f ∣ V)
     (A:Finset κ) (part:κ → Finset ι) (c:κ → Shape)
     (hcover:D.T = A.biUnion part) (hdis: (A:Set κ).PairwiseDisjoint part)
     (hc: ∀ z ∈ A,CommonChart D (part z) (c z))
@@ -58,7 +56,7 @@ theorem retained_price86 [CharP F K1.p] [Infinite F] [DecidableEq ι] {κ τ:Typ
     have hdeg: (H * (∏ z ∈ B,f z)).totalDegree ≤ 32160:=hbox.1
     exact ((totalDegree_le_of_dvd_of_isDomain (dvd_mul_right _ _) hne).trans hdeg).trans_lt
       (by decide)
-  have hbig:=large_price86 D hpair hd hb hcard hht hpc mode hs
+  have hbig:=large_price86 D hpair hb esc
     A part c hcover hdis hc hH hp hlarge
   have hsum:r * (∑ i ∈ D.T,D.w i) ≤ mass D D.T (H * (∏ z ∈ B,f z)):=by
     rw [Finset.mul_sum]
@@ -97,19 +95,18 @@ variable {wt:Surface → ℕ}
 
 
 theorem Prices.bound86 {H:Head w} {hb: ∀ P ∈ T,Branch w P} {r cap:ℕ}
-    {W:Jets} (hp:Prices H hb wt 326 293 r cap W) (ha: ∀ P ∈ T,H.product ∉ P)
+    {W:Jets} (hp:Prices H hb wt 306 321 r cap W) (ha: ∀ P ∈ T,H.product ∉ P)
+    (size:44 ≤ Part41.weight H.product) (maximal:Part41.weight H.product ≤ 72)
     (mixed:Part41.MixedPairs (data wt hb))
     (hn:W ≠ 0) (hbox:InBox (shape4 W) Part41.bank)
     (ho:Part41.OnAll (data wt hb) r W): (∑ P ∈ T,wt P) ≤ cap:=by
   obtain ⟨A,part,c,big,B,f,cost,hc,hdis,hchart,eq,hbig,hsmall,hprice⟩:=hp
   rw [eq] at hn hbox ho
   have:Infinite GenericField:=Infinite.of_injective _ (IsFractionRing.injective (Polynomial Geom) GenericField)
-  have mode:Part41.Certified 326 293 396 ∧ 396 < 766:=by unfold Part41.Certified; decide
-  have large (g:Jets) (hg:Irreducible g) (hd:g∣big):326 ≤ Part41.weight g:=
-    (hbig g hg hd).resolve_right (fun h => (by decide:(326:ℕ)≠350) h.1)
+  have large (g:Jets) (hg:Irreducible g) (hd:g∣big):306 ≤ Part41.weight g:=
+    (hbig g hg hd).resolve_right (fun h => (by decide:(306:ℕ)≠350) h.1)
   have h:=Part41.retained_price86 (data wt hb) mixed (additive wt hb)
-    columns_down columns_box columns_card (fun P hP => (hb P hP).height) (cases_on hb)
-    mode (retained_supply wt hb) A part c hc hdis hchart big B f cost hn hbox ho large
+    columns_box (escape87 wt hb H size maximal) A part c hc hdis hchart big B f cost hn hbox ho large
     (fun z hz => (hsmall z hz).input hb ha)
   exact Nat.le_of_lt_succ (Nat.lt_of_mul_lt_mul_left (h.trans_lt hprice))
 

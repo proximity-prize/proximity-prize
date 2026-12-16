@@ -2,7 +2,7 @@ import ProximityPrize.SubmissionLower.HeadLedger85
 import ProximityPrize.SubmissionLower.Proof04
 
 /-!
-Head prices at order 12673. Each of the three volume formulae
+Head prices at orders 12110 and 13444. Each of the three volume formulae
 is converted to an integer numerator over the same denominator.
 -/
 set_option autoImplicit false
@@ -138,19 +138,21 @@ theorem Y_eq (b j:ℕ):Proof04.Y b j = (y b j:ℝ)/864:=
 theorem Z_eq (b j:ℕ):Proof04.Z b j = (z b j:ℝ)/34560:=
   Represents.last_eq (rep5 (graphDirection b j) (firstCap b j) (graphCap b j))
 
-theorem R_eq (b j:ℕ):Proof04.R₀ b j = (r b j:ℝ)/34560/12673:=by
+variable [regime87 : ContactRegime87]
+
+theorem R_eq (b j:ℕ):Proof04.R₀ b j = (r b j:ℝ)/34560/contactOrder87:=by
   unfold Proof04.R₀ Proof04.pol5Third
   rw [Represents.last_eq (repThird (graphDirection b j) (firstCap b j) (graphCap b j) lowerCap)] <;> rfl
 
-def denominator:ℤ:=9418870960347289050399709832976
+def denominator:ℤ:=1544357506832073828115776591583615488
 def common (b j:ℕ):ℤ:=
-  3671196984503054585881892736014984976*((b:ℤ)^2-1)*(b:ℤ)^2 + 1242115042569067313116588070141952000000*y b j
+  601974994029511800450485209675922993945088*((b:ℤ)^2-1)*(b:ℤ)^2 + 203682797535926061307326115555590704988160000*y b j
 def first (b j:ℕ):ℤ:=
-  common b j + 105723211471170871579442218291801743225*z b j
+  common b j + 17344982467300786761811044503602026360937500*z b j
 def second (b j:ℕ):ℤ:=
-  common b j + 575143395933827159945645354721280000000*z b j + 418985131126006321175489089139625*r b j
+  common b j + 68454244008865909011905203501584252928000000*z b j + (if 7 ≤ b then 66930000830534738988144630689804015625 else 74302801912940464984031082988746918750)*r b j
 def third (b j:ℕ):ℤ:=
-  common b j + 38857748373391081545945886243230675000*z b j
+  common b j + 6371279068550446246096388740590530354400000*z b j
 
 def surcharge (_ : ℕ) : ℕ := 0
 
@@ -182,13 +184,13 @@ theorem numerator {b j:ℕ} (h:State b j) (hb:2 ≤ b) :
   rw [if_pos (And.intro hb hi)] at htest
   exact of_decide_eq_true htest
 
-def lam:ℝ:=262144*133500/179574
-def rho:ℝ:= (262144-133499:ℝ)/(179574-133499)
+def lam:ℝ:=262144*133500/179565
+def rho:ℝ:= (262144-133499:ℝ)/(179565-133499)
 def edge (b:ℕ):= ((b:ℝ)^2-1)*((b:ℝ)^2*(2*lam+1))
 def singular (b j:ℕ):=3*lam^2*Proof04.Y b j
 def g₁ (b j:ℕ):=Proof04.Z b j*rho^3*(133500:ℝ)^2
-def g₂ (b j:ℕ):=Proof04.R₀ b j*(133500+3800)*(133500+8400) +
-    Proof04.Z b j*133500*(lam^2/3801+(133500+3800)*(lam/4601))
+def g₂ (b j:ℕ):=Proof04.R₀ b j*(133500+5250)*(133500+11625) +
+    Proof04.Z b j*133500*(lam^2/5251+(133500+5250)*(lam/6376))
 def g₃ (b j:ℕ):=8*(133500:ℝ)^2*Proof04.Z b j
 
 theorem first_eq (b j:ℕ) :
@@ -198,12 +200,13 @@ theorem first_eq (b j:ℕ) :
   push_cast
   ring
 
-theorem second_eq (b j:ℕ) :
+theorem second_eq (b j:ℕ) (which : regime87.strong = decide (7 ≤ b)) :
     g₂ b j + singular b j + edge b = (second b j:ℝ)/(denominator:ℝ):=by
   unfold g₂ singular edge second common denominator lam
   rw [Y_eq,Z_eq,R_eq]
-  push_cast
-  ring
+  unfold contactOrder87
+  rw [which]
+  by_cases big:7 ≤ b <;> simp only [big,decide_true,decide_false,if_true,if_false,Bool.false_eq_true] <;> push_cast <;> ring
 
 theorem third_eq (b j:ℕ) :
     g₃ b j + singular b j + edge b = (third b j:ℝ)/(denominator:ℝ):=by
@@ -212,7 +215,7 @@ theorem third_eq (b j:ℕ) :
   push_cast
   ring
 
-theorem bound {b j:ℕ} (h:State b j) (hb:2 ≤ b) :
+theorem bound {b j:ℕ} (h:State b j) (hb:2 ≤ b) (which : regime87.strong = decide (7 ≤ b)) :
     max (g₁ b j) (g₂ b j) + singular b j + edge b <
       (price b j:ℝ) + (surcharge j:ℝ) + 1 ∧
     edge b + singular b j + max (g₃ b j) (g₂ b j) <
@@ -224,7 +227,7 @@ theorem bound {b j:ℕ} (h:State b j) (hb:2 ≤ b) :
     rw [div_lt_iff₀ pos,mul_comm _ (denominator:ℝ)]
     exact_mod_cast ha.trans_lt hs
   have h₁' :=first_eq b j |>.trans_lt (coe _ h₁)
-  have h₂' :=second_eq b j |>.trans_lt (coe _ le_rfl)
+  have h₂' :=second_eq b j which |>.trans_lt (coe _ le_rfl)
   have h₃' :=third_eq b j |>.trans_lt (coe _ h₃)
   constructor
   · rcases le_total (g₁ b j) (g₂ b j) with he | he

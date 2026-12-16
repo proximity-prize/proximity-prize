@@ -183,26 +183,26 @@ private theorem power_total {g:NativeJets} (hg:g ≠ 0) (k:ℕ) :
   | succ k ih =>
     rw [pow_succ,(shape4_mul_eq (pow_ne_zero k hg) hg).1,ih,Nat.succ_mul]
 
-/-- All early factors have a light physical representative. 289 is
+/-- All early factors have a light physical representative. 285 is
 the actual multiplicity forced at the deep generator, not the number
 of occurrences of this factor in the point equation. -/
 theorem Represents.early_weight (h:Represents f R) (ht:0 < (shape4 f).t)
-    {W:Row 4} (hn:W ≠ 0) (hd:f^289 ∣ nativeRow W)
-    (hw:TrueWeightLE W 4315725599) (hb: (shape W).b ≤ 32160) :
-    R^289 ∣ W ∧ (shape R).b ≤ 111 ∧ TrueWeightLE R 29770787 ∧ TrueWeightLE R (K1.p-1):=by
+    {W:Row 4} (hn:W ≠ 0) (hd:f^285 ∣ nativeRow W)
+    (hw:TrueWeightLE W 4315573919) (hb: (shape W).b ≤ 32160) :
+    R^285 ∣ W ∧ (shape R).b ≤ 112 ∧ TrueWeightLE R 30113516 ∧ TrueWeightLE R (K1.p-1):=by
   have ht' :1 ≤ (shape R).t:=by rw [h.shape_eq]; exact ht
-  have hpow:= (pow_dvd_pow_of_dvd h.dvd 289).trans hd
-  have hd' :R^289 ∣ W:=pow_dvd_row4_of_toGen_pow_dvd h.irr ht' hpow
+  have hpow:= (pow_dvd_pow_of_dvd h.dvd 285).trans hd
+  have hd' :R^285 ∣ W:=pow_dvd_row4_of_toGen_pow_dvd h.irr ht' hpow
   have hdeg:= (box_dvd (row_nonzero hn) hpow).1
   rw [power_total (row_nonzero h.irr.ne_zero),row_shape,row_shape] at hdeg
-  have h99: (shape R).b ≤ 111:=by omega
-  have hx:=natDegree_pow_dvd_row4 (D_x:=4315725599) (by decide:0 < 289) hn hd'
+  have h99: (shape R).b ≤ 112:=by omega
+  have hx:=natDegree_pow_dvd_row4 (D_x:=4315573919) (by decide:0 < 285) hn hd'
     (fun m hm => (Nat.le_add_right _ _).trans (hw m hm))
-  have hw' :TrueWeightLE R 29770787:=by
+  have hw' :TrueWeightLE R 30113516:=by
     intro m hm
-    have hms:m.sum (fun _ a => a) ≤ 111:=
+    have hms:m.sum (fun _ a => a) ≤ 112:=
       (Finset.le_sup (f:=fun e:Fin 4 →₀ ℕ => e.sum fun _ a => a) hm).trans h99
-    have hm' :m.sum (fun i a => (133671 - i.val) * a) ≤ 133671*111:=by
+    have hm' :m.sum (fun i a => (133671 - i.val) * a) ≤ 133671*112:=by
       calc
         _ ≤ m.sum (fun _ a => 133671 * a):=by
           unfold Finsupp.sum
@@ -221,14 +221,14 @@ variable {Γ:Labels} {s:Scalar} {e:ℕ} {R Q:Row 4}
 structure Companion (Γ:Labels) (s:Scalar) (e:ℕ) (R Q:Row 4):Prop where
   proper: ¬ R ∣ Q
   box:InBox (shape Q) Part41.bank
-  weight:TrueWeightLE Q 4315725599
+  weight:TrueWeightLE Q 4315573919
   orders: ∀ γ ∈ Γ,nativeRow Q ∈ point s γ ^ e
 
 /-- Use the true multiplicity and the *same* physical generator for the
 weight, the coprimality and all labels' contact estimates. -/
 theorem physical_companion {f:NativeJets} (hi:Irreducible f)
     (ht:0 < (shape4 f).t) (hp: (shape4 f).t < K1.p) (hR:Represents f R)
-    {W:Row 4} {a:ℕ} (hw:TrueWeightLE W 4315725599)
+    {W:Row 4} {a:ℕ} (hw:TrueWeightLE W 4315573919)
     (hb:InBox (shape W) Part41.bank)
     (ho: ∀ γ ∈ Γ,OrderAt W (extend (s γ)) (e+a))
     (hd:f^a ∣ nativeRow W) (hnext: ¬ f^(a+1) ∣ nativeRow W) :
@@ -286,7 +286,7 @@ structure Pair (R Q:Row 4):Prop where
   irr:Irreducible R
   top:0 < (shape R).t
   proper: ¬ R ∣ Q
-  left: (shape R).b ≤ 342
+  left: (shape R).b ≤ 346
   right: (shape Q).b ≤ 32160
 
 def Over (R Q:Row 4) (P:Surface):Prop:=

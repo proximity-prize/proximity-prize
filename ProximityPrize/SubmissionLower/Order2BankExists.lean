@@ -70,7 +70,7 @@ def Shaped2 {R : Type} [CommSemiring R] (B J U : ℕ) (P : TrueSource2 R) : Prop
   ∀ e a u, sourceCoeff2 P e a u ≠ 0 →
     grade2 e ≤ B ∧ jetOrder2 e ≤ J ∧ seedWeight u ≤ U
 
-private theorem shaped2_map {R S : Type} [CommSemiring R] [CommSemiring S]
+theorem shaped2_map {R S : Type} [CommSemiring R] [CommSemiring S]
     (f : R →+* S) {B J U : ℕ} {P : TrueSource2 R} (h : Shaped2 B J U P) :
     Shaped2 B J U (mapSource2 f P) := by
   intro e a u hne
@@ -80,7 +80,7 @@ private theorem shaped2_map {R S : Type} [CommSemiring R] [CommSemiring S]
   simpa [sourceCoeff2, mapSource2, jetMap2, MvPolynomial.coeff_map, Polynomial.coeff_map] using
     (congrArg f hz).trans (map_zero f)
 
-private theorem shaped2_combination {F ι : Type} [Field F] [Fintype ι]
+theorem shaped2_combination {F ι : Type} [Field F] [Fintype ι]
     {B J U : ℕ} {P : ι → TrueSource2 F} (hP : ∀ k, Shaped2 B J U (P k)) (v : ι → F) :
     Shaped2 B J U (Fintype.linearCombination F P v) := by
   intro e a u hne
@@ -98,7 +98,7 @@ private theorem shaped2_combination {F ι : Type} [Field F] [Fintype ι]
   change v k * sourceCoeff2 (P k) e a u = 0
   rw [hz, mul_zero]
 
-private theorem contacted2_shaped2 {h m B J U W : ℕ} {word : I → L}
+theorem contacted2_shaped2 {h m B J U W : ℕ} {word : I → L}
     {P : Source2} (hP : P ∈ contacted2 h word m B J U W) :
     Shaped2 B J U P := by
   intro e a u hne
@@ -162,7 +162,7 @@ def PoleTest2 (B J : ℕ) {F : Type} [Field F]
   (MvPolynomial.C ((H.map (algebraMap F (SeedFrac F))) ^ (B + J)) : JetPolys2 (SeedFrac F)) ∣
     forward2Gen H lift P
 
-private theorem poleTest2_iff_mem_poleSpace2 {h B J : ℕ} {D : PoleData h} (Crt : CRTLift D)
+theorem poleTest2_iff_mem_poleSpace2 {h B J : ℕ} {D : PoleData h} (Crt : CRTLift D)
     (P : Source2) :
     PoleTest2 B J (poleProduct D) (crtPolynomial Crt) P ↔ P ∈ poleSpace2 Crt B J := by
   unfold PoleTest2 poleSpace2
@@ -170,7 +170,7 @@ private theorem poleTest2_iff_mem_poleSpace2 {h B J : ℕ} {D : PoleData h} (Crt
   rfl
 
 /-- Local-to-global pole divisibility for `SimplePoles`. -/
-private theorem poleTest2_of_local (B J : ℕ) {F : Type} [Field F] {h : ℕ}
+theorem poleTest2_of_local (B J : ℕ) {F : Type} [Field F] {h : ℕ}
     {H : Polynomial F} {lift : Polynomial (SeedFrac F)} (G : SimplePoles h H lift)
     (P : TrueSource2 F)
     (hd : ∀ t, (MvPolynomial.C ((Polynomial.X - Polynomial.C (algebraMap F (SeedFrac F) (G.root t))) ^
@@ -323,10 +323,10 @@ private theorem linear_pole_dvd2 {F : Type} [Field F] (α : F) (z : SeedFrac F) 
   exact (DFunLike.congr_fun he P) ▸ hp
 
 /-- Integral numerator `a * Z` and denominator `b + c * Z` for `residue side a b c`. -/
-private def resNum {F : Type} [Field F] (side : Fin 2) (a : F) : Seed F :=
+def resNum {F : Type} [Field F] (side : Fin 2) (a : F) : Seed F :=
   MvPolynomial.C a * MvPolynomial.X side
 
-private def resDen {F : Type} [Field F] (side : Fin 2) (b c : F) : Seed F :=
+def resDen {F : Type} [Field F] (side : Fin 2) (b c : F) : Seed F :=
   MvPolynomial.C b + MvPolynomial.C c * MvPolynomial.X side
 
 private theorem resDen_ne_zero {F : Type} [Field F] (side : Fin 2) {b : F} (hb : b ≠ 0) (c : F) :
@@ -344,7 +344,7 @@ private theorem residue_eq_div {F : Type} [Field F] (side : Fin 2) (a b c : F) :
     IsScalarTower.algebraMap_apply F (Seed F) (SeedFrac F), MvPolynomial.algebraMap_eq]
 
 /-- Taylor shift of a polynomial coefficient of `P : TrueSource2 F` at `α : F`. -/
-private def inputTaylor2 {F : Type} [Field F] (α : F) (P : TrueSource2 F) (e : Fin 3 →₀ ℕ) :
+def inputTaylor2 {F : Type} [Field F] (α : F) (P : TrueSource2 F) (e : Fin 3 →₀ ℕ) :
     Polynomial (Seed F) :=
   (P.coeff e).taylor (MvPolynomial.C α)
 
@@ -463,7 +463,7 @@ theorem card_gradeExpFinset2 {B J q : ℕ} (hq : q ≤ B) :
   card_jetExp_grade B J q hq
 
 /-- Integral denominator-cleared grade-`q` part of `centered2 α (residue side a b c) P`. -/
-private def clearedPart2 {F : Type} [Field F] (B J q : ℕ) (α : F)
+def clearedPart2 {F : Type} [Field F] (B J q : ℕ) (α : F)
     (side : Fin 2) (a b c : F) (P : TrueSource2 F) : JetPolys2 (Seed F) :=
   ∑ e ∈ gradeExpFinset2 B J q,
     MvPolynomial.monomial e
@@ -775,7 +775,7 @@ private theorem jetMap2_clearedPart2 {F : Type} [Field F] {B J U q : ℕ} (hq : 
 abbrev LocalPoleIndex2 (B J : ℕ) :=
   Σ q : Fin (B + 1), Fin (B + J - q.val) × gradeExpFinset2 B J q.val
 
-private theorem card_localPoleIndex2 (B J : ℕ) :
+theorem card_localPoleIndex2 (B J : ℕ) :
     Fintype.card (LocalPoleIndex2 B J) = poleRows2 B J := by
   rw [Fintype.card_sigma]
   simp only [Fintype.card_prod, Fintype.card_fin, Fintype.card_coe]
@@ -784,7 +784,7 @@ private theorem card_localPoleIndex2 (B J : ℕ) :
   apply Finset.sum_congr rfl; intro q hq
   rw [card_gradeExpFinset2 (Nat.lt_succ_iff.mp (Finset.mem_range.mp hq))]
 
-private theorem sum_degree_localPoleIndex2 (B J : ℕ) :
+theorem sum_degree_localPoleIndex2 (B J : ℕ) :
     ∑ r : LocalPoleIndex2 B J, (B - r.1.val) = poleMoment2 B J := by
   rw [Fintype.sum_sigma]
   simp only [Finset.sum_const, Finset.card_univ, Fintype.card_prod, Fintype.card_fin,
@@ -796,7 +796,7 @@ private theorem sum_degree_localPoleIndex2 (B J : ℕ) :
   ring
 
 /-- `probe` on `clearedPart2` is `F`-linear in `P` and lands in `SeedWindow U (B - q) side`. -/
-private def localProbe2 {F : Type} [Field F] (B J : ℕ) (α : F) (side : Fin 2) (a b c : F)
+def localProbe2 {F : Type} [Field F] (B J : ℕ) (α : F) (side : Fin 2) (a b c : F)
     (r : LocalPoleIndex2 B J) : TrueSource2 F →ₗ[F] Seed F where
   toFun P := probe r.1.val r.2.2.val r.2.1.val (clearedPart2 B J r.1.val α side a b c P)
   map_add' P Q := by
@@ -814,7 +814,7 @@ private def localProbe2 {F : Type} [Field F] (B J : ℕ) (α : F) (side : Fin 2)
     · simp only [map_mul, canonical_C, MvPolynomial.coeff_C_mul, Polynomial.coeff_C_mul,
         RingHom.id_apply, MvPolynomial.smul_eq_C_mul]
 
-private theorem localProbe2_window {F : Type} [Field F] {B J U : ℕ}
+theorem localProbe2_window {F : Type} [Field F] {B J U : ℕ}
     (α : F) (side : Fin 2) (a b c : F) (r : LocalPoleIndex2 B J)
     {P : TrueSource2 F} (hP : Shaped2 B J U P) :
     SeedWindow U (B - r.1.val) side (localProbe2 B J α side a b c r P) := by
@@ -890,7 +890,7 @@ private theorem localProbe2_window {F : Type} [Field F] {B J U : ℕ}
 
 /-- Single simple-pole sufficiency: vanishing of all `localProbe2` tests implies
 `(X - α)^(B + J) ∣ forward2Gen H lift P`. -/
-private theorem local_pole_tests2 {F : Type} [Field F] (B J U : ℕ)
+theorem local_pole_tests2 {F : Type} [Field F] (B J U : ℕ)
     (H : Polynomial F) (lift : Polynomial (SeedFrac F))
     (α : F) (side : Fin 2) (a b c : F)
     (hH : H.eval α = 0) (hb : b ≠ 0)
@@ -1233,7 +1233,7 @@ private theorem matrix_of_columns2 {ι : Type} [Fintype ι]
     funext r
     exact (heval r).trans (hv (eqv r).val)
 
-private theorem deformation_matrix2 {h B J U : ℕ} {D : PoleData h} {Crt : CRTLift D}
+theorem deformation_matrix2 {h B J U : ℕ} {D : PoleData h} {Crt : CRTLift D}
     (E : RegularDeformation D Crt) (ι : Type) [Fintype ι] (P : ι → Source2)
     (hP : ∀ k, Shaped2 B J U (P k)) :
     ∃ n : ℕ, ∃ M : Matrix (Fin n) ι Parameter,

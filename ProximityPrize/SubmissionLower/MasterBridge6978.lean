@@ -17,25 +17,25 @@ open ProximityPrize.Benchmark
 noncomputable section
 
 abbrev countBudget : ℕ := 274980728111395087
-abbrev listCap : ℕ := 97932786624262
-abbrev mcaCap : ℕ := 274882795324770825
-abbrev rankFee : ℕ := 72586776101513
-abbrev fullAnchorFee : ℕ := 72586776383291
+abbrev listCap : ℕ := 97961638465601
+abbrev mcaCap : ℕ := 274882766472929486
+abbrev rankFee : ℕ := 72625128817298
+abbrev fullAnchorFee : ℕ := 72625129099121
 abbrev farStart : ℕ := 2776
 
 
 def anchorReserve (w : ℕ) : ℕ :=
-  2130706433 * ((34067 - w) / 2) + 34067 + 262144 + 1
+  2130706433 * ((34085 - w) / 2) + 34085 + 262144 + 1
 
 
 def windowBudget (w : ℕ) : ℕ :=
   mcaCap - rankFee - anchorReserve w
 
-abbrev lowBudget78 : ℕ := 274773916225699811
-abbrev band2388Budget78 : ℕ := 274776460289180813
-abbrev band2429Budget78 : ℕ := 274776502903309473
-abbrev band2581Budget78 : ℕ := 274776664836998381
-abbrev farBudget78 : ℕ := 274776873646228815
+abbrev lowBudget78 : ℕ := 274773829844784772
+abbrev band2388Budget78 : ℕ := 274776373908265774
+abbrev band2429Budget78 : ℕ := 274776416522394434
+abbrev band2581Budget78 : ℕ := 274776578456083342
+abbrev farBudget78 : ℕ := 274776787265313776
 
 
 def RankDirectionStep : Prop :=
@@ -61,14 +61,14 @@ def Band2388Window : Prop := WindowBound 2388 2428 band2388Budget78
 def Band2429Window : Prop := WindowBound 2429 2580 band2429Budget78
 
 
-def Band2581Window : Prop := WindowBound 2581 34067 band2581Budget78
+def Band2581Window : Prop := WindowBound 2581 34085 band2581Budget78
 
 
-def FarWindow33911 : Prop := WindowBound 2776 34067 farBudget78
+def FarWindow33911 : Prop := WindowBound 2776 34085 farBudget78
 
 private theorem anchorReserve_le (w : ℕ) : anchorReserve w ≤ anchorReserve 0 := by
   unfold anchorReserve
-  have hsub : (34067 - w) / 2 ≤ (34067 - 0) / 2 := Nat.div_le_div_right (Nat.sub_le _ _)
+  have hsub : (34085 - w) / 2 ≤ (34085 - 0) / 2 := Nat.div_le_div_right (Nat.sub_le _ _)
   have hmul := Nat.mul_le_mul_left 2130706433 hsub
   omega
 
@@ -115,7 +115,7 @@ theorem rank_direction_step : RankDirectionStep :=
 
 theorem mark_bound_of_positive_cover
     (hPos : ∀ (u : Words) (D : Finset I) (M : AnchorModel u D) (Γ : Finset K),
-      AnchoredFamily M Γ → 1 ≤ M.overhead → M.overhead ≤ 34067 →
+      AnchoredFamily M Γ → 1 ≤ M.overhead → M.overhead ≤ 34085 →
       ∃ w : ℕ, (w : ℤ) ≤ M.overhead ∧ Γ.card ≤ windowBudget w) :
     MarkBound mcaCap := by
   intro u Γ hΓ
@@ -142,9 +142,9 @@ theorem mark_bound_of_positive_cover
           (windowBudget_add_le w)
 theorem protocol_of_positive_cover
     (hPos : ∀ (u : Words) (D : Finset I) (M : AnchorModel u D) (Γ : Finset K),
-      AnchoredFamily M Γ → 1 ≤ M.overhead → M.overhead ≤ 34067 →
+      AnchoredFamily M Γ → 1 ≤ M.overhead → M.overhead ≤ 34085 →
       ∃ w : ℕ, (w : ℤ) ≤ M.overhead ∧ Γ.card ≤ windowBudget w) :
-    ProtocolClaim 6986 246 781 :=
+    ProtocolClaim 6987 751 2384 :=
   claim_of_marks (mark_bound_of_positive_cover hPos)
 #print axioms protocol_of_positive_cover
 end

@@ -334,13 +334,13 @@ theorem row35:RowCheck 36 6 15 608 681 893:=by unfold RowCheck; decide
 
 
 
-theorem row26:RowCheck 26 9 15 1072 1123 1236:=by unfold RowCheck; decide
-theorem row30:RowCheck 30 8 15 829 897 1072:=by unfold RowCheck; decide
-theorem row33:RowCheck 33 7 15 701 774 974:=by unfold RowCheck; decide
+theorem row26:RowCheck 27 9 15 1013 1067 1191:=by unfold RowCheck; decide
+theorem row30:RowCheck 31 8 15 793 861 1037:=by unfold RowCheck; decide
+theorem row33:RowCheck 34 7 15 675 747 945:=by unfold RowCheck; decide
 
 /-- A small table of sufficient delays, extended by dominance in b and j. -/
 def corner (b j:ℕ):ℕ:=
-  if (36 ≤ b ∧ 6 ≤ j) ∨ (33 ≤ b ∧ 7 ≤ j) ∨ (30 ≤ b ∧ 8 ≤ j) ∨ (26 ≤ b ∧ 9 ≤ j) then 15 else 0
+  if (36 ≤ b ∧ 6 ≤ j) ∨ (34 ≤ b ∧ 7 ≤ j) ∨ (31 ≤ b ∧ 8 ≤ j) ∨ (27 ≤ b ∧ 9 ≤ j) then 15 else 0
 
 /-- The bound holds for every length, including a truncated family of layers. -/
 theorem corner_le {b j n d:ℕ}
@@ -403,7 +403,7 @@ private theorem mass_split (n k:ℕ) :
 
 /-- For a legal early weight, inversion agrees in both directions with the
 truncated charge, even when k is so large that the charge on n vanishes. -/
-theorem delay_exact {n v k:ℕ} (hn:0 < n) (hv:v ≤ 71) :
+theorem delay_exact {n v k:ℕ} (hn:0 < n) (hv:v ≤ 72) :
     delay n v ≤ k ↔ 14 ≤ k ∧ 10*131^3*
       (n*(mass-k*supportSize) + v*(mass-14*supportSize)) ≤ 81*101794^5:=by
   rw [delay_iff hn,allowance_iff]
@@ -798,7 +798,7 @@ theorem EarlySet.product {s:Finset (Jets F)} (hs:EarlySet U s) :
   · exact fun f hf => hs.early f hf i W hW
 
 theorem EarlySet.weight {s:Finset (Jets F)} (hs:EarlySet U s) (hu:Source U) :
-    (∑ f ∈ s,Part42.weight f) ≤ 71:=
+    (∑ f ∈ s,Part42.weight f) ≤ 72:=
   Part28.early_weight s Part42.weight (fun _ => 14)
     (delay_budget hu s id (fun _ => 14) (fun f hf => (hs.irr f hf).ne_zero)
       hs.rel hs.early) (fun _ _ => le_rfl)
@@ -814,11 +814,11 @@ theorem positive_weight (ht:0 < (shape4 f).t):0 < Part42.weight f:=by
   omega
 
 /-- No enumeration of the prime factors of a deep generator is needed.
-Maximize the integral weight, which is at most 71 by the budget. -/
+Maximize the integral weight, which is at most 72 by the budget. -/
 theorem early_product_exists (hu:Source U) :
     ∃ s:Finset (Jets F),EarlySet U s ∧ Complete U (∏ g ∈ s,g):=by
   classical
-  let A:= (range 72).filter fun n =>
+  let A:= (range 73).filter fun n =>
     ∃ s:Finset (Jets F),EarlySet U s ∧ (∑ g ∈ s,Part42.weight g) = n
   have mem {s:Finset (Jets F)} (hs:EarlySet U s) :
       (∑ g ∈ s,Part42.weight g) ∈ A:=
@@ -862,7 +862,7 @@ theorem early_product_exists (hu:Source U) :
 
 /-- A single early divisor also satisfies the sharp weight limit. -/
 theorem early_weight (hu:Source U) (hE:E ≠ 0) (he:ByDelay U E 14) :
-    Part42.weight E ≤ 71:=by
+    Part42.weight E ≤ 72:=by
   have h:=delay_budget hu ({()}:Finset Unit) (fun _ => E) (fun _ => 14)
     (fun _ _ => hE) (by simp) (fun _ _ => he)
   simpa using Part28.early_weight {()} (fun _ => Part42.weight E) (fun _ => 14)

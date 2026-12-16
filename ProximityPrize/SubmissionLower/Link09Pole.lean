@@ -895,7 +895,7 @@ structure FatEquations where
   common_index : K1_13.indexDegree common ≤ commonBox.j
   residual_total : residual.totalDegree ≤ resultantBox.b
   residual_index : K1_13.indexDegree residual ≤ resultantBox.j
-structure CommonPair (F G : GenericRow) where
+structure CommonPair (F G : GenericRow) (allow : Bool) where
   fixed : Finset GenericRow
   moving : Finset GenericRow
   pure : (Polynomial GenericX)
@@ -906,9 +906,11 @@ structure CommonPair (F G : GenericRow) where
   pure_degree : pure.natDegree ≤ 59600
   fixed_kind : ∀ f ∈ fixed, Irreducible f ∧ 0 < jetTotal f ∧ seedDegree f = 0
   moving_kind : ∀ f ∈ moving, Irreducible f ∧ 0 < jetTotal f ∧
-    0 < seedDegree f ∧ f.degreeOf (some 2) = 0
-  fixed_total : jetTotal (∏ f ∈ fixed, f) ≤ 52
-  fixed_index : jetIndex (∏ f ∈ fixed, f) ≤ 14
+    0 < seedDegree f
+  moving_cases : (∀ f ∈ moving, f.degreeOf (some 2) = 0) ∨
+    (allow = true ∧ jetTotal (∏ f ∈ moving, f) = 1 ∧ seedDegree (∏ f ∈ moving, f) ≤ 3)
+  fixed_total : jetTotal (∏ f ∈ fixed, f) ≤ 56
+  fixed_index : jetIndex (∏ f ∈ fixed, f) ≤ 16
   moving_total : jetTotal (∏ f ∈ moving, f) ≤ 7
   moving_index : jetIndex (∏ f ∈ moving, f) ≤ 2
   moving_seed : seedDegree (∏ f ∈ moving, f) ≤ 45
@@ -2013,17 +2015,19 @@ private theorem seed_of_dvd {F Q : GenericRow} {cap : ℕ} (hF : F ≠ 0) (hs : 
   simpa only [seedDegree, MvPolynomial.weightedTotalDegree_piSingle] using
     (MvPolynomial.weightedTotalDegree_le_of_dvd (Pi.single (none : SeedVar) 1) hQ hF).trans
       (by simpa only [seedDegree, MvPolynomial.weightedTotalDegree_piSingle] using hs)
-theorem factor_pair27
+theorem factor_pair27 (allow:Bool)
     (F G : GenericRow) (hF : F ≠ 0) (hG : G ≠ 0)
     (hFCap : Caps27 firstBox F) (hGCap : Caps27 secondBox G)
     (hfixed : ∀ A, FactorsFor false A → (∀ f ∈ A, f ∣ F ∧ f ∣ G) →
-      jetTotal (factorProduct A) ≤ 52 ∧ jetIndex (factorProduct A) ≤ 14)
+      jetTotal (factorProduct A) ≤ 56 ∧ jetIndex (factorProduct A) ≤ 16)
     (hmoving : ∀ A, FactorsFor true A → (∀ f ∈ A, f ∣ F ∧ f ∣ G) →
       jetTotal (factorProduct A) ≤ 7 ∧ jetIndex (factorProduct A) ≤ 2 ∧
       seedDegree (factorProduct A) ≤ 45 ∧
       jetTotal (factorProduct A) * seedDegree (factorProduct A) ≤ 136 ∧
-      (2 * jetIndex (factorProduct A) + 1) * seedDegree (factorProduct A) ≤ 87 ∧ ∀ f ∈ A, f.degreeOf (some 2) = 0) :
-    Nonempty (CommonPair F G) := by
+      (2 * jetIndex (factorProduct A) + 1) * seedDegree (factorProduct A) ≤ 87 ∧
+      ((∀ f ∈ A, f.degreeOf (some 2) = 0) ∨
+        (allow = true ∧ jetTotal (factorProduct A) = 1 ∧ seedDegree (factorProduct A) ≤ 3))) :
+    Nonempty (CommonPair F G allow) := by
   classical
   let _ : StrongNormalizationMonoid GenericRow :=
     UniqueFactorizationMonoid.strongNormalizationMonoid
@@ -2116,7 +2120,8 @@ theorem factor_pair27
     pure_ne := hpure_ne
     pure_degree := (pure_degree_le hF hpureF).trans (hFCap.2.trans (by decide))
     fixed_kind := fun f hf => ⟨hfix.irreducible f hf, hfix.jets f hf, hfix.seed f hf⟩
-    moving_kind := fun f hf => ⟨hmov.irreducible f hf, hmov.jets f hf, hmov.seed f hf, hlow f hf⟩
+    moving_kind := fun f hf => ⟨hmov.irreducible f hf, hmov.jets f hf, hmov.seed f hf⟩
+    moving_cases := hlow
     fixed_total := hft
     fixed_index := hfi
     moving_total := hmt

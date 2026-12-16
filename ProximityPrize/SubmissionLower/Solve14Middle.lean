@@ -13,6 +13,8 @@ set_option maxHeartbeats 2000000
 set_option maxRecDepth 12000
 set_option backward.isDefEq.respectTransparency false
 
+variable [regime87 : ContactRegime87]
+
 namespace Koala6979.Solve14
 noncomputable section
 open Finset
@@ -182,18 +184,18 @@ theorem first_upper (geo:Geometry F u hb hj) (hx:x ∉ graph F)
 
 theorem middle_upper (geo:Geometry F u hb hj) (hx:x ∉ graph F)
     (cost:Step (chartSlices GenericField hb hj) 133500 x)
-    (hz:CutsFaces s Δ F x z) (hz' :Step (chartSlices GenericField hb hj) 137300 z)
+    (hz:CutsFaces s Δ F x z) (hz' :Step (chartSlices GenericField hb hj) 138750 z)
     (hd: ∀ a ∈ Δ,openCoord F ∉ point s a)
     (le: ∀ a ∈ Δ,pairCut F x z ≤ point s a) :
     Upper (chartSlices GenericField hb hj) (restricted s Δ F x z) 1
-      (137300 * (133500 * «Z» b j)):=by
+      (138750 * (133500 * «Z» b j)):=by
   have h:face F x ≤ atMarks Δ (pts s) (raw F x):=by
     refine sup_le ?_ (le_sup_right.trans (le_atMarks _ _ _))
     exact (sat_le_atMarks Δ (pts s) (openCoord F)
       (Part23.pairIdeal (lifted F) (derived F)) hd).trans
       (atMarks_mono Δ (pts s) le_sup_left)
   exact cut_atMarks (d:=1) ((first_upper geo hx cost).of_le h)
-    (second_regular geo hx hz hd le) (by decide:0 < 137300) hz'
+    (second_regular geo hx hz hd le) (by decide:0 < 138750) hz'
 
 theorem clear_restriction (ha:a ∈ Δ) {y:Five} (hy:y ∈ restricted s Δ F x z) :
     ∃ d:Five,d ∉ point s a ∧ d*y ∈ pairCut F x z:=by

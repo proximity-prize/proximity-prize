@@ -383,7 +383,7 @@ theorem earlyAt_ok {i : ℕ} (hi : i < numEarly) : (earlyAt i).ok = true := by
   rw [List.getD_eq_getElem _ _ hlen]
   exact List.all_eq_true.mp (earlyBatch_ok (i / 32)) _ (List.getElem_mem hlen)
 
-abbrev numNorm : ℕ := 5228
+abbrev numNorm : ℕ := 5231
 def normBatch (b : ℕ) : List NormalEntry :=
   match b with
   | 0 => RescuePlansN0.nBatch_0
@@ -891,7 +891,7 @@ theorem normAt_ok {i : ℕ} (hi : i < numNorm) : (normAt i).ok = true := by
     · have : (normBatch 160).length = 32 := rfl; omega
     · have : (normBatch 161).length = 32 := rfl; omega
     · have : (normBatch 162).length = 32 := rfl; omega
-    · have : (normBatch 163).length = 12 := rfl; omega
+    · have : (normBatch 163).length = 15 := rfl; omega
   unfold normAt
   rw [List.getD_eq_getElem _ _ hlen]
   exact List.all_eq_true.mp (normBatch_ok (i / 32)) _ (List.getElem_mem hlen)

@@ -9,6 +9,8 @@ set_option maxHeartbeats 2600000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 
+variable [regime87 : ContactRegime87]
+
 namespace Koala6979.Link14
 noncomputable section
 open Finset
@@ -131,7 +133,7 @@ theorem stable_count (hm:Messages6979 w L s)
     (hu:Upper (chartSlices GenericField hb hj) P d B)
     (hp:P.IsPrime) (hg:graph F ≤ P) (ho:openCoord F ∉ P)
     (st:Solve14.Stable (Solve14.vector F) P) (hx:Solve14.testRow F 0 ∈ P)
-    (light:TrueWeightLE F 29770787) (minP:MinimalTail F P)
+    (light:TrueWeightLE F 30113516) (minP:MinimalTail F P)
     (hd:dimension P = d) (small:d = 1 ∨ d = 2)
     (inc: ∀ a ∈ L,P ≤ point s a) (reg: ∀ a ∈ L,openCoord F ∉ point s a) :
     (L.card:ℝ) ≤ rate d * delta (chartSlices GenericField hb hj) P d:=by

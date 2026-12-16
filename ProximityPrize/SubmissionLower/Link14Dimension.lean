@@ -9,6 +9,8 @@ set_option maxHeartbeats 2300000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 
+variable [regime87 : ContactRegime87]
+
 namespace Koala6979.Link14
 noncomputable section
 open MvPolynomial
@@ -161,7 +163,7 @@ def MinimalTail (F:Row 4) (P:Ideal Five):=
 
 theorem stable_model (hp:P.IsPrime) (hg:graph F ≤ P) (ho:openCoord F ∉ P)
     (st:Solve14.Stable (Solve14.vector F) P) (hx:Solve14.testRow F 0 ∈ P)
-    (light:K1_13.TrueWeightLE F 29770787) (minP:MinimalTail F P) :
+    (light:K1_13.TrueWeightLE F 30113516) (minP:MinimalTail F P) :
     ∃ A,Model F A ∧ Short A ∧ P.comap up = shadow A ∧ dimension P = dimension A ∧
       ∀ T:Polynomial K1_13.Geom,T.natDegree < K1_13.taylorLength →
         P.comap up ≤ Part26.nativeMark T → K1_13.atJet (separant F) T ≠ 0 →

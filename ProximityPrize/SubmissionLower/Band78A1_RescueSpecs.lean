@@ -74,7 +74,7 @@ def booksS2 : List BookS2 := [
 
 theorem packet_split_s2 {prof : Profile} {u del} {M : Model u del} {Γ : Finset K}
     {F : Family M Γ} {D : PoleData M.overhead.toNat} {Crt : CRTLift D}
-    (R : Rows prof F Crt) (hi : M.overhead.toNat ≤ 2539)
+    (R : Rows prof F Crt) (hi : M.overhead.toNat ≤ 2559)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {rc : Fin 4 → ℕ} {newLoss newPrefix : ℕ} (cell : Early80.Cert prof rc newLoss)
@@ -102,12 +102,7 @@ theorem packet_split_s2 {prof : Profile} {u del} {M : Model u del} {Γ : Finset 
       have := (hmass 0).trans_lt R.valid.deg_bound; push_cast; exact this
     have hn : mass ini.final 0 < prof.degCap + 1 := by exact_mod_cast hq
     omega
-  have hm1 : mass ini.final 1 ≤ prof.widCap := by
-    have hq : (mass ini.final 1 : ℚ) < ((prof.widCap + 1 : ℕ) : ℚ) := by
-      have := (hmass 1).trans_lt R.valid.wid_bound; push_cast; exact this
-    have hn : mass ini.final 1 < prof.widCap + 1 := by exact_mod_cast hq
-    omega
-  refine merge_packet_s2 F Crt C S ini.final (by omega) hact hm0 hm1
+  refine merge_packet_s2 F Crt C S ini.final (by omega) hact hm0
     (fun ax => ini.final_axis_bound ax) (fun q hq => (hgt q hq).1) (fun q hq => (hgt q hq).2) horg ?_ P
   intro z hz hnotT
   have hrm : z ∈ R.marks := by
