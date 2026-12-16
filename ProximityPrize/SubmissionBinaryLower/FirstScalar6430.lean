@@ -207,12 +207,12 @@ theorem alpha_first_discriminant_scalar_3_11 (i o g a h y m k P Q C loss R : ℤ
 
 
 private theorem deep6430 (i a o g e sig x P Q C : ℤ)
-    (site : i=0 ∨ i=1) (ha : 0≤ a) (ho : -i≤ o) (ab : a≤2*o+1+i) (he : e=0 ∨ e=1)
-    (ht : o+2*g=sig+2*x+e) (hx : 0≤ x) (par : ∃ r : ℤ, 2*r= -sig-i-a)
-    (hcq : o/2+(Q-o/2)/2≤ C)
+    (site : i=0 ∨ i=1) (ha : 0≤a) (ho : -i≤o) (ab : a≤2*o+1+i) (he : e=0 ∨ e=1)
+    (ht : o+2*g=sig+2*x+e) (hx : 0≤x) (par : ∃ r : ℤ, 2*r= -sig-i-a)
+    (hcq : o/2+(Q-o/2)/2≤C)
     (hP : 2*sig+a+e-o-i≤2*P) (hQ : 2*sig+o+e+i-a≤2*Q)
     (oddMin : o%2≠0 → min P Q ≤ o/2+2*g)
-    (extra : i=0 → a=1 → 0< x → 2*sig+o+1≤2*Q) :
+    (extra : i=0 → a=1 → 0<x → 2*sig+o+1≤2*Q) :
     3*sig+o ≤ P+4*C+a-a%2+3*e+2*i := by
   obtain ⟨r,hr⟩ := par
   have c : Q + o/2 - 1 ≤ 2*C := by clear * - hcq; omega
@@ -237,7 +237,7 @@ private theorem deep6430 (i a o g e sig x P Q C : ℤ)
     have lb : sig+o-2≤2*C := by clear * - c hQ i0 a3 oe hr e0; omega
     clear * - lb hP i0 a3 oe e0 ho; omega
   · obtain ⟨i0,a1,oe⟩ := s
-    by_cases xp : 0< x
+    by_cases xp : 0<x
     · have q := extra i0 a1 xp
       have lb : sig+o≤2*C := by clear * - c q i0 a1 oe hr; omega
       clear * - lb hP i0 a1 oe e0 ho; omega
@@ -285,11 +285,11 @@ theorem first_scalar6430 (i o g a h y m k P Q C loss R : ℤ)
     have hQ : 2 * sig + o + e + i - a ≤ 2 * Q := by linarith only [hr', ht, hA, hw]
     have hpos : 0 ≤ 2 * m - (o + 2 * g) := by linarith only [deep, hm]
     rw [max_eq_right hpos] at hl
-    have extra : i=0 → a=1 → 0< x → 2*sig+o+1≤2*Q := by
+    have extra : i=0 → a=1 → 0<x → 2*sig+o+1≤2*Q := by
       intro hi ha1 hx0
       have hA1 : (max 0 (x - 1) + 1) / 2 ≤ x - 1 := by omega
       rw [ha1] at hw
-      have e0 : 0≤ e := by clear * - he; omega
+      have e0 : 0≤e := by clear * - he; omega
       linarith only [hr', ht, hA1, hw, e0, hi, ha1]
     have core := deep6430 i a o g e sig x P Q C site ha ho (by omega) he ht hx ⟨R,hr'⟩ hcq hP hQ oddMin extra
     dsimp only [sig,e] at core

@@ -1,6 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.HomogeneousShearCoordinates6407
-import ProximityPrize.SubmissionBinaryLower.GroupOfGradedShearLine6407
-import ProximityPrize.SubmissionBinaryLower.GroupOfRegularSystem
+import ProximityPrize.SubmissionBinaryLower.RectangularOrdinate6407
+import ProximityPrize.SubmissionBinaryLower.Moments
 set_option Elab.async false
 
 -- merged module ContactTotalDegree6407
@@ -19,16 +19,16 @@ set_option maxRecDepth 5000
 variable {A : Type*} [CommRing A]
 
 def TotalCap (P : ContactPoly A) (d : ℕ) : Prop :=
-  ∀ k j,d< k+j → (P.coeff k).coeff j=0
+  ∀ k j,d<k+j → (P.coeff k).coeff j=0
 
-theorem totalCap_le_mono {P : ContactPoly A} {d e : ℕ} (h : TotalCap P d) (de : d≤ e) :
+theorem totalCap_le_mono {P : ContactPoly A} {d e : ℕ} (h : TotalCap P d) (de : d≤e) :
     TotalCap P e := fun k j gt => h k j (de.trans_lt gt)
 
 private theorem caps_exist (P : ContactPoly A) : ∃ d,TotalCap P d := by
   refine ⟨P.natDegree+ydeg P,?_⟩
   intro k j large
   by_contra ne
-  have kdeg : k≤ P.natDegree := by
+  have kdeg : k≤P.natDegree := by
     apply le_natDegree_of_ne_zero
     intro z
     exact ne (by simp [z])
@@ -38,7 +38,7 @@ private theorem caps_exist (P : ContactPoly A) : ∃ d,TotalCap P d := by
 noncomputable def totalDegree (P : ContactPoly A) : ℕ := Nat.find (caps_exist P)
 
 theorem totalDegree_le {P : ContactPoly A} {d : ℕ} :
-    totalDegree P≤ d ↔ TotalCap P d := by
+    totalDegree P≤d ↔ TotalCap P d := by
   constructor
   · intro h
     exact totalCap_le_mono (Nat.find_spec (caps_exist P)) h
@@ -56,14 +56,14 @@ theorem highest_piece_ne (P : ContactPoly A) (ne : P≠0) : piece (totalDegree P
     exact ne e.symm
   · have new : TotalCap P (d-1) := by
       intro k j gt
-      by_cases large : d< k+j
+      by_cases large : d<k+j
       · exact old _ _ large
       have eq : k+j=d := by omega
       have zz : piece d P=0 := z
       have ec := congrArg (fun Q : ContactPoly A => (Q.coeff k).coeff j) zz
       rw [piece_coeff,if_pos eq,coeff_zero,coeff_zero] at ec
       exact ec
-    have min : d≤ d-1 := totalDegree_le.mpr new
+    have min : d≤d-1 := totalDegree_le.mpr new
     omega
 
 theorem highest_piece_mul (P Q : ContactPoly A) (d e : ℕ)
@@ -92,7 +92,7 @@ theorem highest_piece_mul (P Q : ContactPoly A) (d e : ℕ)
   · simp
 
 theorem product_lower [IsDomain A] (P Q : ContactPoly A) (p : P≠0) (q : Q≠0) :
-    totalDegree P+totalDegree Q≤ totalDegree (P*Q) := by
+    totalDegree P+totalDegree Q≤totalDegree (P*Q) := by
   by_contra! large
   have zero : piece (totalDegree P+totalDegree Q) (P*Q)=0 := by
     apply Polynomial.ext
@@ -107,7 +107,7 @@ theorem product_lower [IsDomain A] (P Q : ContactPoly A) (p : P≠0) (q : Q≠0)
   exact (mul_ne_zero (highest_piece_ne P p) (highest_piece_ne Q q)) zero
 
 theorem totalCap_coeff {P : ContactPoly A} {d : ℕ} (h : TotalCap P d) (k : ℕ)
-    (nz : P.coeff k≠0) : (P.coeff k).natDegree+k≤ d := by
+    (nz : P.coeff k≠0) : (P.coeff k).natDegree+k≤d := by
   by_contra! gt
   have v : (P.coeff k).coeff (P.coeff k).natDegree≠0 :=
     leadingCoeff_ne_zero.mpr nz
@@ -122,7 +122,7 @@ theorem slope_one_quartic (P : ContactPoly A)
     rcases k with _|(_|k)
     · exact coeff_eq_zero_of_natDegree_lt (f0.trans_lt (by omega))
     · exact coeff_eq_zero_of_natDegree_lt (f1.le.trans_lt (by omega))
-    · rw [coeff_eq_zero_of_natDegree_lt (by omega : P.natDegree< k+2),coeff_zero]
+    · rw [coeff_eq_zero_of_natDegree_lt (by omega : P.natDegree<k+2),coeff_zero]
   · by_contra! small
     have ne : (P.coeff 1).coeff 4≠0 := by
       rw [←f1,coeff_natDegree]
@@ -150,45 +150,45 @@ set_option maxHeartbeats 1500000
 set_option maxRecDepth 4000
 
 abbrev TotalSlots (w W s q T d : ℕ) :=
-  {i : Slots w W s q T // grade i.1.val≤ d}
+  {i : Slots w W s q T // grade i.1.val≤d}
 
 variable {K : Type*} [Field K]
 
 noncomputable def extend (w W s q T d : ℕ) :
-    (TotalSlots w W s q T d→ K)→ₗ[K](Slots w W s q T→ K) where
-  toFun u i := if h : grade i.1.val≤ d then u ⟨i,h⟩ else 0
+    (TotalSlots w W s q T d→K)→ₗ[K](Slots w W s q T→K) where
+  toFun u i := if h : grade i.1.val≤d then u ⟨i,h⟩ else 0
   map_add' u v := by
     funext i
-    let pos := grade i.1.val≤ d
+    let pos := grade i.1.val≤d
     change (if h : pos then (u+v) ⟨i,h⟩ else 0) =
       (if h : pos then u ⟨i,h⟩ else 0)+(if h : pos then v ⟨i,h⟩ else 0)
     by_cases h : pos <;> simp [h]
   map_smul' a u := by
     funext i
-    let pos := grade i.1.val≤ d
+    let pos := grade i.1.val≤d
     change (if h : pos then (a • u) ⟨i,h⟩ else 0) =
       a • (if h : pos then u ⟨i,h⟩ else 0)
     by_cases h : pos <;> simp [h]
 
 noncomputable def restrict (w W s q T d : ℕ) :
-    (Slots w W s q T→ K)→ₗ[K](TotalSlots w W s q T d→ K) where
+    (Slots w W s q T→K)→ₗ[K](TotalSlots w W s q T d→K) where
   toFun u i := u i.val
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
-theorem restrict_extend (w W s q T d : ℕ) (u : TotalSlots w W s q T d→ K) :
+theorem restrict_extend (w W s q T d : ℕ) (u : TotalSlots w W s q T d→K) :
     restrict w W s q T d (extend w W s q T d u)=u := by
   funext ⟨i,hi⟩
-  change (if h : grade i.1.val≤ d then u ⟨i,h⟩ else 0)=u ⟨i,hi⟩
+  change (if h : grade i.1.val≤d then u ⟨i,h⟩ else 0)=u ⟨i,hi⟩
   rw [dif_pos hi]
 
-private theorem decode_zero {w W s q T d : ℕ} (u : TotalSlots w W s q T d→ K)
-    (e : KerDIdx w W s) (h : ¬grade e.val≤ d) :
+private theorem decode_zero {w W s q T d : ℕ} (u : TotalSlots w W s q T d→K)
+    (e : KerDIdx w W s) (h : ¬grade e.val≤d) :
     decode (width q T) (extend w W s q T d u) e=0 := by
   unfold decode
   have ex : (fun t : Fin (width q T e) => extend w W s q T d u ⟨e,t⟩)=0 := by
     funext i
-    change (if hi : grade e.val≤ d then u ⟨⟨e,i⟩,hi⟩ else 0)=0
+    change (if hi : grade e.val≤d then u ⟨⟨e,i⟩,hi⟩ else 0)=0
     rw [dif_neg h]
   rw [ex,map_zero]
   rfl
@@ -201,7 +201,7 @@ private theorem basis_total {R : Type*} [CommRing R] (e : ℕ×ℕ×ℕ×ℕ) (h
   apply Polynomial.ext
   intro i
   rw [coeff_kerDBasisPoly k r b a hr,coeff_zero]
-  change 2*b+r+k< l+j at hj
+  change 2*b+r+k<l+j at hj
   by_cases r0 : r=0
   · rw [if_pos r0]
     have e : ¬ (l=k ∧ j=2*b ∧ i=2*a) := by
@@ -215,30 +215,30 @@ private theorem basis_total {R : Type*} [CommRing R] (e : ℕ×ℕ×ℕ×ℕ) (h
       rintro (⟨lh,jh,_⟩|⟨lh,jh,_⟩) <;> omega
     rw [if_neg e]
 
-theorem total_source {w W s q T d : ℕ} (hw : 0< w) (u : TotalSlots w W s q T d→ K) :
-    totalDegree (source q T (extend w W s q T d u))≤ d := by
+theorem total_source {w W s q T d : ℕ} (hw : 0<w) (u : TotalSlots w W s q T d→K) :
+    totalDegree (source q T (extend w W s q T d u))≤d := by
   apply totalDegree_le.mpr
   intro k j large
   unfold source
   simp only [finsetSum_coeff]
   apply Finset.sum_eq_zero
   intro e _
-  by_cases h : grade e.val≤ d
+  by_cases h : grade e.val≤d
   · simp only [cC,coeff_C_mul]
     have r := ((mem_kerDIdxFinset_iff _ _ _ hw _ _ _ _).mp e.property).1
     rw [basis_total e.val r k j (h.trans_lt large),mul_zero]
   · rw [decode_zero u e h]
     simp [cC]
 
-theorem span_total [CharP K 2] {w W s q T d : ℕ} (hw : 0< w)
-    (P : ContactPoly (Polynomial K)) (inv : contactDeriv P=0) (sp : P.natDegree≤ s)
-    (wg : wdeg w P≤ W) (seed : mixed q P≤ T) (yc : totalDegree P≤ d) :
-    ∃ u : TotalSlots w W s q T d→ K,source q T (extend w W s q T d u)=P := by
+theorem span_total [CharP K 2] {w W s q T d : ℕ} (hw : 0<w)
+    (P : ContactPoly (Polynomial K)) (inv : contactDeriv P=0) (sp : P.natDegree≤s)
+    (wg : wdeg w P≤W) (seed : mixed q P≤T) (yc : totalDegree P≤d) :
+    ∃ u : TotalSlots w W s q T d→K,source q T (extend w W s q T d u)=P := by
   obtain ⟨v,hv⟩ := source_spans hw P inv sp wg seed
   let u := restrict w W s q T d v
   have e : extend w W s q T d u=v := by
     funext i
-    change (if hi : grade i.1.val≤ d then v i else 0)=v i
+    change (if hi : grade i.1.val≤d then v i else 0)=v i
     split_ifs with hi
     · rfl
     · have rd := read_source hw v
@@ -254,15 +254,15 @@ theorem span_total [CharP K 2] {w W s q T d : ℕ} (hw : 0< w)
   exact ⟨u,by rw [e]; exact hv⟩
 
 noncomputable def totalMultiples (F : ContactPoly (Polynomial K)) (w W s q T d : ℕ) :
-    (TotalSlots w (W-wdeg w F) (s-F.natDegree) q (T-mixed q F) (d-totalDegree F)→ K)→ₗ[K]
-      (TotalSlots w W s q T d→ K) :=
+    (TotalSlots w (W-wdeg w F) (s-F.natDegree) q (T-mixed q F) (d-totalDegree F)→K)→ₗ[K]
+      (TotalSlots w W s q T d→K) :=
   (restrict w W s q T d).comp ((multiples F w W s q T).comp
     (extend w (W-wdeg w F) (s-F.natDegree) q (T-mixed q F) (d-totalDegree F)))
 
 theorem proper_total [CharP K 2] (F : ContactPoly (Polynomial K)) (w W s q T d : ℕ)
-    (hw : 0< w) (hirr : Irreducible F) (hR : 0< F.natDegree) (inv : contactDeriv F=0)
+    (hw : 0<w) (hirr : Irreducible F) (hR : 0<F.natDegree) (inv : contactDeriv F=0)
     (hirrK : Irreducible (liftCRat F))
-    (u : TotalSlots w W s q T d→ K)
+    (u : TotalSlots w W s q T d→K)
     (outside : u∉LinearMap.range (totalMultiples F w W s q T d)) :
     resultant F (source q T (extend w W s q T d u)) F.natDegree s≠0 := by
   let v := extend w W s q T d u
@@ -281,8 +281,8 @@ theorem proper_total [CharP K 2] (F : ContactPoly (Polynomial K)) (w W s q T d :
   rintro ⟨c,h⟩
   obtain ⟨P,e,pD,ps,pW,pT⟩ := bounded_cofactor hirr hR Gne inv gD q T w W s gs gW gT ⟨c,h⟩
   have nc : P≠0 := right_ne_zero_of_mul (e ▸ Gne)
-  have yd : totalDegree P≤ d-totalDegree F := by
-    have hc : totalDegree G≤ d := total_source hw u
+  have yd : totalDegree P≤d-totalDegree F := by
+    have hc : totalDegree G≤d := total_source hw u
     rw [e] at hc
     have add := product_lower F P hirr.ne_zero nc
     omega

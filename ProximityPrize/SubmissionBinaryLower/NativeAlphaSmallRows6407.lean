@@ -1194,7 +1194,7 @@ theorem high_4 (o g a h m k P loss R th ep pb g1 zz e2 wp zd yd charge : ℤ)
     (h21 : ((g1 % 4) = 0))
     (h22 : (charge ≥ 0))
     (h23 : (charge ≥ (g1 - 4)))
-    (aSourceLo : 2*o≤ a+h)
+    (aSourceLo : 2*o≤a+h)
     : ((2 * loss) ≤ ((2 * k) + P + e2 + charge + 0)) := by
   by_cases branch0 : (zd > 0)
   · have premise0 := h11 branch0
@@ -5411,33 +5411,33 @@ set_option maxHeartbeats 900000
 structure AlphaSmallRows
     (o g a h y m k P loss R T θ g₁ z d₂ wp zd yd i e : ℤ) : Prop where
   site : (e=0 ∧ i=0) ∨ (e=1 ∧ i=0) ∨ (e=1 ∧ i=1)
-  a_nonnegative : 0≤ a
-  first_lower : -i≤ o
-  middle_lower : -i≤ h
+  a_nonnegative : 0≤a
+  first_lower : -i≤o
+  middle_lower : -i≤h
   first_factor : a+h=2*o+y
   wronskian : θ=o+2*g
-  pole_nonnegative : 0≤ m
+  pole_nonnegative : 0≤m
   effective_pole : m≤2*θ
-  determinant : 2*((m+1)/2)-2*i≤ k
-  shift_loss : loss≤ max 0 (2*m-θ)+2*i
+  determinant : 2*((m+1)/2)-2*i≤k
+  shift_loss : loss≤max 0 (2*m-θ)+2*i
   source_order : z=0 ∨ z=1
-  G_nonnegative : 0≤ g₁
+  G_nonnegative : 0≤g₁
   reduced : g₁=0 ∨ zd=0
   second_factor : o=2*d₂+z
-  denominator_root : 0< zd → z=0
+  denominator_root : 0<zd → z=0
   polar : θ-m<(m+1)/2 → θ-m-i-a=2*R
-  cross_nonnegative : 0≤ wp
+  cross_nonnegative : 0≤wp
   cross_factor : P=d₂+2*wp
-  cross_payer : g-i-R-(max 0 (θ-(m+1)/2-h-i)+1)/2≤ P
-  denominator_nonnegative : 0≤ yd
-  triangle : min wp (g₁+yd)≤ g+zd
+  cross_payer : g-i-R-(max 0 (θ-(m+1)/2-h-i)+1)/2≤P
+  denominator_nonnegative : 0≤yd
+  triangle : min wp (g₁+yd)≤g+zd
   companion : zd+R=g₁+T
-  node_roots : e=1 → y=(if 0< g then 1 else 0) ∧ z=(if 0< g₁ then 1 else 0)
+  node_roots : e=1 → y=(if 0<g then 1 else 0) ∧ z=(if 0<g₁ then 1 else 0)
   separate : 4*R≠e+4*T →
     (let cutoff := max (a+3*i) (max (4*m+4*i-e) (2*m+a+2*i-h));
-     (-cutoff≤4*R ∧ -cutoff≤ e+4*T))
-  minimum : 0< m →
-    min (3*(e-i)) (min (e+2*(e-i)+h-2*m) (a+3*e+z+4*(R-g₁)))≤ a+4*(e-i)-4*m
+     (-cutoff≤4*R ∧ -cutoff≤e+4*T))
+  minimum : 0<m →
+    min (3*(e-i)) (min (e+2*(e-i)+h-2*m) (a+3*e+z+4*(R-g₁)))≤a+4*(e-i)-4*m
 
 theorem alpha_small_scalar
     (o g a h y m k P loss R T θ g₁ z d₂ wp zd yd i e H nr : ℤ)
@@ -5452,14 +5452,14 @@ theorem alpha_small_scalar
   · let Pi := max a (max (4*m) (2*m+a-h))
     have hs : 4*R≠0+4*T→4*R≥-Pi ∧ 0+4*T≥-Pi := by
       simpa only [Pi,mul_zero,add_zero,sub_zero,zero_add] using sep
-    have hm : 0< m→ a+0-4*m≥ min 0 (min (0+h-2*m) (a+0+z+4*(R-g₁))) := by
+    have hm : 0<m→a+0-4*m≥min 0 (min (0+h-2*m) (a+0+z+4*(R-g₁))) := by
       simpa only [sub_zero,zero_sub,mul_zero,add_zero,zero_add] using minimum
     have eq : zd+R=g₁+T := comp
     rcases Hcase with rfl|rfl|rfl
     · have gmod : g₁%1=0 := by omega
       let charge := 1*(nr-nr%2)
-      have c0 : 0≤ charge := by omega
-      have c1 : g₁-1≤ charge := by omega
+      have c0 : 0≤charge := by omega
+      have c1 : g₁-1≤charge := by omega
       have row := exterior_1 o g a h m k P loss R T θ ep pb g₁ z d₂ wp Pi zd yd charge
         an (by omega) (by omega) qt mn mt rfl (by omega) (by simpa only [mul_zero,add_zero] using ul) zo gn red fact rfl
         (by simpa only [sub_zero] using polar) wn wfac (by simpa only [pb,ep,sub_zero] using pay) ydn tri rfl hs eq hm gmod c0 c1
@@ -5467,8 +5467,8 @@ theorem alpha_small_scalar
       omega
     · have gmod : g₁%2=0 := by omega
       let charge := 2*(nr-nr%2)
-      have c0 : 0≤ charge := by omega
-      have c1 : g₁-2≤ charge := by omega
+      have c0 : 0≤charge := by omega
+      have c1 : g₁-2≤charge := by omega
       have row := exterior_2 o g a h m k P loss R T θ ep pb g₁ z d₂ wp Pi zd yd charge
         an (by omega) (by omega) qt mn mt rfl (by omega) (by simpa only [mul_zero,add_zero] using ul) zo gn red fact rfl
         (by simpa only [sub_zero] using polar) wn wfac (by simpa only [pb,ep,sub_zero] using pay) ydn tri rfl hs eq hm gmod c0 c1
@@ -5476,22 +5476,22 @@ theorem alpha_small_scalar
       omega
     · have gmod : g₁%4=0 := by omega
       let charge := 4*(nr-nr%2)
-      have c0 : 0≤ charge := by omega
-      have c1 : g₁-4≤ charge := by omega
+      have c0 : 0≤charge := by omega
+      have c1 : g₁-4≤charge := by omega
       have row := exterior_4 o g a h m k P loss R T θ ep pb g₁ z d₂ wp Pi zd yd charge
         an (by omega) (by omega) qt mn mt rfl (by omega) (by simpa only [mul_zero,add_zero] using ul) zo gn red fact rfl
         (by simpa only [sub_zero] using polar) wn wfac (by simpa only [pb,ep,sub_zero] using pay) ydn tri rfl hs eq hm gmod c0 c1
       dsimp only [charge] at row
       omega
   · have yy := (roots rfl).2
-    have hm : 0< m→ a+4-4*m≥ min 3 (min (3+h-2*m) (a+3+z+4*(R-g₁))) := by
+    have hm : 0<m→a+4-4*m≥min 3 (min (3+h-2*m) (a+3+z+4*(R-g₁))) := by
       norm_num at minimum ⊢
       exact minimum
     rcases Hcase with rfl|rfl|rfl
     · have gmod : g₁%1=0 := by omega
       let charge := 1*(nr-nr%2)
-      have c0 : 0≤ charge := by omega
-      have c1 : g₁-1≤ charge := by omega
+      have c0 : 0≤charge := by omega
+      have c1 : g₁-1≤charge := by omega
       have row := high_1 o g a h m k P loss R θ ep pb g₁ z d₂ wp zd yd charge
         an (by omega) (by omega) qt mn mt rfl (by omega) (by simpa only [mul_zero,add_zero] using ul) gn fact zunit rfl
         (by simpa only [sub_zero] using polar) yy wn wfac (by simpa only [pb,ep,sub_zero] using pay) ydn tri hm gmod c0 c1
@@ -5499,8 +5499,8 @@ theorem alpha_small_scalar
       omega
     · have gmod : g₁%2=0 := by omega
       let charge := 2*(nr-nr%2)
-      have c0 : 0≤ charge := by omega
-      have c1 : g₁-2≤ charge := by omega
+      have c0 : 0≤charge := by omega
+      have c1 : g₁-2≤charge := by omega
       have row := high_2 o g a h m k P loss R θ ep pb g₁ z d₂ wp zd yd charge
         an (by omega) (by omega) qt mn mt rfl (by omega) (by simpa only [mul_zero,add_zero] using ul) gn fact zunit rfl
         (by simpa only [sub_zero] using polar) yy wn wfac (by simpa only [pb,ep,sub_zero] using pay) ydn tri hm gmod c0 c1
@@ -5508,24 +5508,24 @@ theorem alpha_small_scalar
       omega
     · have gmod : g₁%4=0 := by omega
       let charge := 4*(nr-nr%2)
-      have c0 : 0≤ charge := by omega
-      have c1 : g₁-4≤ charge := by omega
+      have c0 : 0≤charge := by omega
+      have c1 : g₁-4≤charge := by omega
       have row := high_4 o g a h m k P loss R θ ep pb g₁ z d₂ wp zd yd charge
         an (by omega) (by omega) qt mn mt rfl (by omega) (by simpa only [mul_zero,add_zero] using ul) gn fact zunit rfl
         (by simpa only [sub_zero] using polar) yy wn wfac (by simpa only [pb,ep,sub_zero] using pay) ydn tri hm gmod c0 c1
       have source := (roots rfl).1
-      have aSourceLo : 2*o≤ a+h := by split_ifs at source <;> omega
+      have aSourceLo : 2*o≤a+h := by split_ifs at source <;> omega
       have row := row aSourceLo
       dsimp only [charge] at row
       omega
   · have yy := (roots rfl).1
-    have hm : 0< m→ a+0-4*m≥ min 0 (min (1+h-2*m) (a+3+z+4*(R-g₁))) := by
+    have hm : 0<m→a+0-4*m≥min 0 (min (1+h-2*m) (a+3+z+4*(R-g₁))) := by
       simpa only [sub_self,mul_zero,add_zero,zero_add,Int.mul_one] using minimum
     rcases Hcase with rfl|rfl|rfl
     · have gmod : g₁%1=0 := by omega
       let charge := 1*(nr-nr%2)
-      have c0 : 0≤ charge := by omega
-      have c1 : g₁-1≤ charge := by omega
+      have c0 : 0≤charge := by omega
+      have c1 : g₁-1≤charge := by omega
       have row := low_1 o g a h y m k P loss R θ ep pb g₁ z d₂ wp charge
         an hl ofac qt mn mt rfl (by omega) (by omega) zo gn fact rfl
         (by simpa only [sub_zero] using polar) yy wn wfac (by simpa only [pb,ep,sub_zero] using pay) hm gmod c0 c1
@@ -5533,8 +5533,8 @@ theorem alpha_small_scalar
       omega
     · have gmod : g₁%2=0 := by omega
       let charge := 2*(nr-nr%2)
-      have c0 : 0≤ charge := by omega
-      have c1 : g₁-2≤ charge := by omega
+      have c0 : 0≤charge := by omega
+      have c1 : g₁-2≤charge := by omega
       have row := low_2 o g a h y m k P loss R θ ep pb g₁ z d₂ wp charge
         an hl ofac qt mn mt rfl (by omega) (by omega) zo gn fact rfl
         (by simpa only [sub_zero] using polar) yy wn wfac (by simpa only [pb,ep,sub_zero] using pay) hm gmod c0 c1
@@ -5542,8 +5542,8 @@ theorem alpha_small_scalar
       omega
     · have gmod : g₁%4=0 := by omega
       let charge := 4*(nr-nr%2)
-      have c0 : 0≤ charge := by omega
-      have c1 : g₁-4≤ charge := by omega
+      have c0 : 0≤charge := by omega
+      have c1 : g₁-4≤charge := by omega
       have row := low_4 o g a h y m k P loss R θ ep pb g₁ z d₂ wp charge
         an hl ofac qt mn mt rfl (by omega) (by omega) zo gn fact rfl
         (by simpa only [sub_zero] using polar) yy wn wfac (by simpa only [pb,ep,sub_zero] using pay) hm gmod c0 c1

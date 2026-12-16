@@ -1,11 +1,11 @@
 import ProximityPrize.SubmissionBinaryLower.B6401Params
 import ProximityPrize.SubmissionBinaryLower.B6401ContactKerD
 import ProximityPrize.SubmissionBinaryLower.B6401QuotInterp
-import ProximityPrize.SubmissionBinaryLower.GroupOfB6401KerDOrders
-import ProximityPrize.SubmissionBinaryLower.GroupOfB6401KerDOrders
-import ProximityPrize.SubmissionBinaryLower.GroupOfBinary6407T4Rows
-import ProximityPrize.SubmissionBinaryLower.GroupOfBinary6407T4Rows
-import ProximityPrize.SubmissionBinaryLower.GroupOfP64Light
+import ProximityPrize.SubmissionBinaryLower.B6401ResultantOrd
+import ProximityPrize.SubmissionBinaryLower.B6401KerDOrders
+import ProximityPrize.SubmissionBinaryLower.Native6407Caps
+import ProximityPrize.SubmissionBinaryLower.Binary6407T4Rows
+import ProximityPrize.SubmissionBinaryLower.P64Incidence
 import Mathlib.RingTheory.Polynomial.Resultant.Basic
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Mathlib.Tactic
@@ -3283,7 +3283,7 @@ theorem detMass6407 (hdet : D.detM ≠ 0) : 2 * (2 * D.n2 + 5 * D.n3 + 3 * D.nt)
     clear * - hle hdeg
     omega
 
-theorem detResRow6407Numeric (n0 n1 n2 n3 nt a0 a1 a2 a3 W_F : ℕ) (hwf : 5*wY≤ W_F+1) (hResB : n1 + 11 * n2 + 29 * n3 + 18 * nt ≤ 9 * W_F - 25 * wY + 5) : RowSatLe (rawDetCoordinates n0 n1 n2 n3 nt a0 a1 a2 a3 W_F) (mkStat [(1,cI 1),(2,cI 11),(3,cI 29),(4,cI 18),(9,cH (-9))] (-50)) := by
+theorem detResRow6407Numeric (n0 n1 n2 n3 nt a0 a1 a2 a3 W_F : ℕ) (hwf : 5*wY≤W_F+1) (hResB : n1 + 11 * n2 + 29 * n3 + 18 * nt ≤ 9 * W_F - 25 * wY + 5) : RowSatLe (rawDetCoordinates n0 n1 n2 n3 nt a0 a1 a2 a3 W_F) (mkStat [(1,cI 1),(2,cI 11),(3,cI 29),(4,cI 18),(9,cH (-9))] (-50)) := by
   have hc_nn : (0 : ℚ) ≤ (W_F : ℚ) / (wY : ℚ) := by positivity
   have hN_eq : (N : ℚ) = 2 * (wY : ℚ) + 2 := by exact_mod_cast two_mul_wY_add_two.symm
   rw [rowSatLe_mkStat_iff]
@@ -3292,7 +3292,7 @@ theorem detResRow6407Numeric (n0 n1 n2 n3 nt a0 a1 a2 a3 W_F : ℕ) (hwf : 5*wY�
     show (4 : ℕ) < 10 by decide, show (9 : ℕ) < 10 by decide, ↓reduceDIte, ↓reduceIte, rawDetCoordinates, cI_mul_div_N, cH_mul_c_eq]
   have hResQ : (n1 : ℚ) + 11 * (n2 : ℚ) + 29 * (n3 : ℚ) + 18 * (nt : ℚ) ≤
       9 * (W_F : ℚ) - 25 * (wY : ℚ) + 5 := by
-    have h25 : 25 * wY ≤ 9 * W_F := by have := hwf; have := (by decide : 0< wY); omega
+    have h25 : 25 * wY ≤ 9 * W_F := by have := hwf; have := (by decide : 0<wY); omega
     have hZ : ((n1 + 11 * n2 + 29 * n3 + 18 * nt : ℕ) : ℤ) ≤ 9 * (W_F : ℤ) - 25 * (wY : ℤ) + 5 := by clear * - hResB h25; omega
     exact_mod_cast hZ
   push_cast; rw [hN_eq]; linarith only [hResQ,hc_nn]
@@ -3348,7 +3348,7 @@ variable (D : KerD45Data)
 
 theorem detResRow6407 : RowSatLe D.detCoordinates6407 (mkStat [(1,cI 1),(2,cI 11),(3,cI 29),(4,cI 18),(9,cH (-9))] (-50)) := detResRow6407Numeric D.n0 D.n1 D.n2 D.n3 D.nt D.a0 D.a1 D.a2 D.a3 D.W_F D.hWF_lo (D.resOrdU0_le_natDegree.trans D.natDegree_ResY_le)
 
-theorem detDegreeRow6407Numeric (n0 n1 n2 n3 nt a0 a1 a2 a3 W_F : ℕ) (hwf : 5*wY≤ W_F+1) (hDetB : 2 * (2 * n2 + 5 * n3 + 3 * nt) ≤ 3 * W_F - 8 * wY + 1) : RowSatLe (rawDetCoordinates n0 n1 n2 n3 nt a0 a1 a2 a3 W_F) (mkStat [(2,cI 2),(3,cI 5),(4,cI 3),(9,cQ (-3))] (-8)) := by
+theorem detDegreeRow6407Numeric (n0 n1 n2 n3 nt a0 a1 a2 a3 W_F : ℕ) (hwf : 5*wY≤W_F+1) (hDetB : 2 * (2 * n2 + 5 * n3 + 3 * nt) ≤ 3 * W_F - 8 * wY + 1) : RowSatLe (rawDetCoordinates n0 n1 n2 n3 nt a0 a1 a2 a3 W_F) (mkStat [(2,cI 2),(3,cI 5),(4,cI 3),(9,cQ (-3))] (-8)) := by
   have hc_nn : (0 : ℚ) ≤ (W_F : ℚ) / (wY : ℚ) := by positivity
   have hN_eq : (N : ℚ) = 2 * (wY : ℚ) + 2 := by exact_mod_cast two_mul_wY_add_two.symm
   rw [rowSatLe_mkStat_iff]
@@ -3357,7 +3357,7 @@ theorem detDegreeRow6407Numeric (n0 n1 n2 n3 nt a0 a1 a2 a3 W_F : ℕ) (hwf : 5*
     show (9 : ℕ) < 10 by decide, ↓reduceDIte, ↓reduceIte, rawDetCoordinates, cI_mul_div_N, cQ_mul_c_eq]
   have hDetQ : 2 * (2 * (n2 : ℚ) + 5 * (n3 : ℚ) + 3 * (nt : ℚ)) ≤
       3 * (W_F : ℚ) - 8 * (wY : ℚ) + 1 := by
-    have h8 : 8 * wY ≤ 3 * W_F := by have := hwf; have := (by decide : 0< wY); omega
+    have h8 : 8 * wY ≤ 3 * W_F := by have := hwf; have := (by decide : 0<wY); omega
     have hZ : ((2 * (2 * n2 + 5 * n3 + 3 * nt) : ℕ) : ℤ) ≤ 3 * (W_F : ℤ) - 8 * (wY : ℤ) + 1 := by clear * - hDetB h8; omega
     exact_mod_cast hZ
   push_cast; rw [hN_eq]; linarith only [hDetQ,hc_nn]
@@ -3579,7 +3579,7 @@ lemma exists_coprime_syzygy (hdet0 : D.detM = 0) :
 
 /-- **Theorem (`T4ABranch.p0Zero`):** If `detM = 0` with coprime syzygy `(0, c, b)`, then `D`
 produces an explicit feasible vector `x : Fin 10 → ℚ` for `buildT4ARows .p0Zero`! -/
-theorem pZeroRow6407Numeric (n0 n1 n2 n3 nt a0 a1 a2 a3 W_F : ℕ) (hwf : 5*wY≤ W_F+1) (h2a_le : 2*a1+4*a2+6*a3≤2*W_F-6*wY+2) : RowSatLe (rawDetCoordinates n0 n1 n2 n3 nt a0 a1 a2 a3 W_F) (mkStat [(6,cI 2),(7,cI 4),(8,cI 6),(9,cI (-1))] (-12)) := by
+theorem pZeroRow6407Numeric (n0 n1 n2 n3 nt a0 a1 a2 a3 W_F : ℕ) (hwf : 5*wY≤W_F+1) (h2a_le : 2*a1+4*a2+6*a3≤2*W_F-6*wY+2) : RowSatLe (rawDetCoordinates n0 n1 n2 n3 nt a0 a1 a2 a3 W_F) (mkStat [(6,cI 2),(7,cI 4),(8,cI 6),(9,cI (-1))] (-12)) := by
   have hc_nn : (0 : ℚ) ≤ (W_F : ℚ) / (wY : ℚ) := by positivity
   have hN_eq : (N : ℚ) = 2 * (wY : ℚ) + 2 := by exact_mod_cast two_mul_wY_add_two.symm
   rw [rowSatLe_mkStat_iff]
@@ -3588,7 +3588,7 @@ theorem pZeroRow6407Numeric (n0 n1 n2 n3 nt a0 a1 a2 a3 W_F : ℕ) (hwf : 5*wY�
     show (9 : ℕ) < 10 by decide, ↓reduceDIte, ↓reduceIte, rawDetCoordinates, cI_mul_div_N, cI_mul_c_eq]
   have h2aQ : 2 * (a1 : ℚ) + 4 * (a2 : ℚ) + 6 * (a3 : ℚ) ≤
       2 * (W_F : ℚ) - 6 * (wY : ℚ) + 2 := by
-    have h6 : 6 * wY ≤ 2 * W_F := by have := hwf; have := (by decide : 0< wY); omega
+    have h6 : 6 * wY ≤ 2 * W_F := by have := hwf; have := (by decide : 0<wY); omega
     have hZ : ((2 * a1 + 4 * a2 + 6 * a3 : ℕ) : ℤ) ≤ 2 * (W_F : ℤ) - 6 * (wY : ℤ) + 2 := by omega
     exact_mod_cast hZ
   push_cast; rw [hN_eq]; linarith only [h2aQ,hc_nn]

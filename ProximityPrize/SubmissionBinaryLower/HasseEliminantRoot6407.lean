@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionBinaryLower.GroupOfHighThreeProfile6407
+import ProximityPrize.SubmissionBinaryLower.P0Content6407
 import Mathlib.FieldTheory.Perfect
 set_option Elab.async false
 

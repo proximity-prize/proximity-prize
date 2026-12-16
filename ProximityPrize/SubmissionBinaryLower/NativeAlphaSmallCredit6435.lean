@@ -9,18 +9,18 @@ set_option maxHeartbeats 1800000
 private theorem small_unit
     (o g a h m k P loss R θ g₁ z d₂ wp charge : ℤ)
     (an : 0 ≤ a) (ol : -1 ≤ o) (hl : -1 ≤ h)
-    (qt : θ=o+2*g) (mn : 0≤ m) (mt : m≤2*θ) (kl : 2*((m+1)/2)-2≤ k)
-    (ul : loss≤ max 0 (2*m-θ)+2) (zo : z=0 ∨ z=1) (gn : 0≤ g₁)
+    (qt : θ=o+2*g) (mn : 0≤m) (mt : m≤2*θ) (kl : 2*((m+1)/2)-2≤k)
+    (ul : loss≤max 0 (2*m-θ)+2) (zo : z=0 ∨ z=1) (gn : 0≤g₁)
     (fact : o=2*d₂+z) (polar : θ-m<(m+1)/2 → θ-m-1-a=2*R)
-    (wfac : P=d₂+2*wp) (pn : 0≤ P)
-    (pay : g-1-R-(max 0 (θ-(m+1)/2-h-1)+1)/2≤ P)
-    (boost : a=0 → m+1≤ k+2)
-    (minimum : 0< m → min 0 (min (1+h-2*m) (a+3+z+4*(R-g₁)))≤ a-4*m)
-    (triangle : 0< g₁ → z=1 ∧ (wp≤ g ∨ g₁≤ g))
-    (c0 : 0≤ charge) (cq : g₁≤ charge+4) (ce : charge%2=0) :
+    (wfac : P=d₂+2*wp) (pn : 0≤P)
+    (pay : g-1-R-(max 0 (θ-(m+1)/2-h-1)+1)/2≤P)
+    (boost : a=0 → m+1≤k+2)
+    (minimum : 0<m → min 0 (min (1+h-2*m) (a+3+z+4*(R-g₁)))≤a-4*m)
+    (triangle : 0<g₁ → z=1 ∧ (wp≤g ∨ g₁≤g))
+    (c0 : 0≤charge) (cq : g₁≤charge+4) (ce : charge%2=0) :
     2*loss≤2*k+P+d₂+charge+8 := by
   have nonneg : 0 ≤ P+d₂ := by omega
-  by_cases large : θ< m
+  by_cases large : θ<m
   · specialize polar (by omega)
     specialize minimum (by omega)
     rw [max_eq_right (by omega : 0 ≤ 2*m-θ)] at ul
@@ -36,10 +36,10 @@ private theorem small_unit
     have lim : P+d₂+charge ≤ 2*u-2*q-2 := by omega
     have high : 2*m-u-a+1 ≤ 2*g₁ := by omega
     clear minimum ul ce deficit
-    have tiny : a< m := by omega
-    have pos : 0< g₁ := by omega
+    have tiny : a<m := by omega
+    have pos : 0<g₁ := by omega
     obtain ⟨rfl,tr⟩ := triangle pos
-    have root : wp≤ g := by omega
+    have root : wp≤g := by omega
     clear tr zo
     have small : a≤3*(M-u)+1 := by omega
     have wall : M+4*(M-u)+2*q≤6 := by omega
@@ -53,7 +53,7 @@ theorem alpha_small_credit6435
     (o g a h y m k P loss R T θ g₁ z d₂ wp zd yd i e H nr : ℤ)
     (B : AlphaSmallRows o g a h y m k P loss R T θ g₁ z d₂ wp zd yd i e)
     (Hcase : H=1 ∨ H=2 ∨ H=4) (power : g₁=H*nr)
-    (b : ℤ) (bi : 0 ≤ b ∧ b ≤ i) (boost : b=1 → a=0 → m+1 ≤ k+2*i) (pn : 0≤ P) :
+    (b : ℤ) (bi : 0 ≤ b ∧ b ≤ i) (boost : b=1 → a=0 → m+1 ≤ k+2*i) (pn : 0≤P) :
     2*loss≤2*k+P+d₂+H*(nr-nr%2)+10*i-2*b := by
   by_cases bz : b=0
   · rw [bz,mul_zero,sub_zero]
@@ -64,13 +64,13 @@ theorem alpha_small_credit6435
   have eb : e=1 := by clear * - site ib; omega
   have bb : b=1 := by clear * - ib bi bz; omega
   subst i e b
-  have tr (pos : 0< g₁) : z=1 ∧ (wp≤ g ∨ g₁≤ g) := by
+  have tr (pos : 0<g₁) : z=1 ∧ (wp≤g ∨ g₁≤g) := by
     have hz := (roots rfl).2
     rw [ite_eq_left pos] at hz
     exact ⟨hz,by clear * - pos red ydn tri; omega⟩
-  have hm : 0< m → min 0 (min (1+h-2*m) (a+3+z+4*(R-g₁)))≤ a-4*m := by
+  have hm : 0<m → min 0 (min (1+h-2*m) (a+3+z+4*(R-g₁)))≤a-4*m := by
     simpa only [sub_self,mul_zero,mul_one,add_zero] using minimum
-  have charge : 0≤ H*(nr-nr%2) ∧ g₁≤ H*(nr-nr%2)+4 ∧ H*(nr-nr%2)%2=0 := by
+  have charge : 0≤H*(nr-nr%2) ∧ g₁≤H*(nr-nr%2)+4 ∧ H*(nr-nr%2)%2=0 := by
     clear * - Hcase power gn
     rcases Hcase with rfl | rfl | rfl <;> omega
   have paid := small_unit o g a h m k P loss R θ g₁ z d₂ wp _

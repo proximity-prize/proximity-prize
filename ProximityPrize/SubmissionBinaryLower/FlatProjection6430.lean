@@ -32,13 +32,13 @@ private theorem sum_extension (u : E) (un : u≠0) (s : Finset L) (h : support (
 
 
 private theorem flat_project (t a k e φ ε z v l n0 n1 ρ : ℤ)
-    (p : l=n0+n1) (n0p : 0≤ n0) (n1p : 0≤ n1) (vp : 0≤ v) (zp : 0≤ z)
-    (aCap : a≤ t) (ecap : 0≤ε) (kcap : k+ε+5≤2*t)
+    (p : l=n0+n1) (n0p : 0≤n0) (n1p : 0≤n1) (vp : 0≤v) (zp : 0≤z)
+    (aCap : a≤t) (ecap : 0≤ε) (kcap : k+ε+5≤2*t)
     (phiCap : 2*φ+ε+3≤2*t) (Rlo : 524288+4*v≤ρ+k+3*l)
-    (pole : 2*a+4*ρ≤ max k e)
+    (pole : 2*a+4*ρ≤max k e)
     (cmp : e≤φ+t-4 ∨ e≤2*φ+2*ε-2)
     (comb : 2097152+2*φ+8*v+z≤2*e+2*k+8*l+a) :
-    285354*1000000 ≤ 1000000*t+2501795*n0+1250811*n1-1061750*v-56231*z := by
+    278374*1000000 ≤ 1000000*t+2503246*n0+1251537*n1-1061813*v-56084*z := by
   rcases le_max_iff.mp pole with h|h <;> rcases cmp with h'|h' <;> linarith
 
 theorem flat_objective6430 {D : KerD45Data}
@@ -50,13 +50,12 @@ theorem flat_objective6430 {D : KerD45Data}
     (qd : q.derivative=0) (prod : nativeDifferentiatedProduct D q=0)
     (R T : E) (Tn : T≠0) (norm : (D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<469000)
-    (gateI : 3*((D.W_F:ℤ)-5242874)+4*((D.n0+D.n1:ℕ):ℤ)<1048576+(D.n3:ℤ))
+    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<447200)
+    (gateI : 3*((D.W_F:ℤ)-5242874)+4*((D.n0+D.n1:ℕ):ℤ)<1048576)
     (cap : ∀ i,D.k i≤3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) :
     CrossObjective6430 D := by
-  unfold CrossObjective6430
   left
   let t : ℤ := (D.W_F:ℤ)-5242874
   let l : ℤ := (D.n0+D.n1:ℕ)
@@ -69,9 +68,9 @@ theorem flat_objective6430 {D : KerD45Data}
   let φ := spatialDegree (rationalOdd (nativeBetaCoefficient D))
   let ρ := spatialDegree R
   have bn : D.gj 1≠0 := fun z => p0 (native_P0_zero_of_middle_zero s z)
-  have w0 : 5242874≤ D.W_F := by
+  have w0 : 5242874≤D.W_F := by
     have h := D.hWF_lo
-    change 5242875≤ D.W_F+1 at h
+    change 5242875≤D.W_F+1 at h
     omega
   have w : (wY:ℤ)=1048575 := by decide
   have qdeg := native_nonsquare_q_degree bn q qn q2 width On
@@ -89,9 +88,9 @@ theorem flat_objective6430 {D : KerD45Data}
     change k+ε+5≤2*((D.W_F:ℤ)+1-5242875) at h
     unfold t
     omega
-  have aCap : a≤ t := by
+  have aCap : a≤t := by
     have e := D.natDegree_gj_le 2
-    change (D.gj 2).natDegree≤ D.W_F+1-5242875 at e
+    change (D.gj 2).natDegree≤D.W_F+1-5242875 at e
     unfold a t
     omega
   have ⟨Rn,Rlo⟩ := native_R_degree_lower_no_a_three s p0 bn p q r qn p2 q2 r2 R T Tn norm cap gateI
@@ -135,25 +134,25 @@ theorem flat_objective6430 {D : KerD45Data}
         8*squarePolarAllowance D x+ord x (ext a₀) := by
     let J := ext (nativePolarQuotient s p q)
     let i := squarePolarAllowance D x
-    have al : 2*max 0 (-ord x J)≤ ord x (ext a₀)-odd x+2*i :=
+    have al : 2*max 0 (-ord x J)≤ord x (ext a₀)-odd x+2*i :=
       flat_leading6430 s bn p q r qn p2 q2 r2 On qd prod R T norm cap x
-    have aa : 0≤ ord x (ext a₀) := by unfold a₀; rw [extended_polynomial_order]; positivity
+    have aa : 0≤ord x (ext a₀) := by unfold a₀; rw [extended_polynomial_order]; positivity
     have ii : i=0 ∨ i=1 := by unfold i squarePolarAllowance; split <;> simp
     change 8*threeSiteIndicator D x+odd x ≤ 2*ord x (ext Kd)+2*ord x (ext u)+8*i+ord x (ext a₀)
     by_cases tr : x∈threePolarNodes D
     · have ht : threeSiteIndicator D x=1 := if_pos tr
-      have h : 4≤ ord x (ext Kd)+max 0 (-ord x J)+ord x (ext u) :=
+      have h : 4≤ord x (ext Kd)+max 0 (-ord x J)+ord x (ext u) :=
         companion_three6430 s p0 bn p q r qn p2 q2 r2 cap primitive x tr
       clear * - al ii ht h
       omega
     have ht : threeSiteIndicator D x=0 := if_neg tr
-    have h : -4*i≤ ord x (ext Kd)+max 0 (-ord x J)+ord x (ext u) :=
+    have h : -4*i≤ord x (ext Kd)+max 0 (-ord x J)+ord x (ext u) :=
       (native_general_companion_places s p0 bn p q r qn p2 q2 r2 R T Tn norm cap x).1
     rcases ii with i0|i1
     · clear * - al h i0 ht
       omega
     by_cases jp : ord x J < 0
-    · have h' : -3≤ ord x (ext Kd)+(-ord x J)+ord x (ext u) :=
+    · have h' : -3≤ord x (ext Kd)+(-ord x J)+ord x (ext u) :=
         native_general_companion_place_low_neg_J s p0 p q r qn p2 q2 r2 x i1 jp
       clear * - al h' i1 jp ht
       omega

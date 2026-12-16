@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionBinaryLower.GroupOfP64C6Theta
+import ProximityPrize.SubmissionBinaryLower.P64C6Theta
 import ProximityPrize.SubmissionBinaryLower.P64Charging
 import ArkLib.Data.Polynomial.ResultantDegree
 set_option Elab.async false

@@ -1,7 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaCompanionFinite6407
-import ProximityPrize.SubmissionBinaryLower.GroupOfGradedShearDecompose6407
-import ProximityPrize.SubmissionBinaryLower.GroupOfGradedShearDecompose6407
-import ProximityPrize.SubmissionBinaryLower.GroupOfGradedShearDecompose6407
+import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralDerivativeClosure6407
+import ProximityPrize.SubmissionBinaryLower.NativePlaceFlatWronskianLocal6407
+import ProximityPrize.SubmissionBinaryLower.NativePlaceFlatWronskianRatio6407
 import ProximityPrize.SubmissionBinaryLower.CrossObjective6430
 set_option Elab.async false
 
@@ -111,7 +111,7 @@ theorem flat_leading6430 {D : KerD45Data} (S : KerD45Syzygy D)
     (cap : ∀ i,D.k i≤3) (x : L) :
     let a := ext (planeMap (D.gj 2))
     let J := ext (nativePolarQuotient S p q)
-    2*max 0 (-ord x J)≤ ord x a-ord x a%2+2*squarePolarAllowance D x := by
+    2*max 0 (-ord x J)≤ord x a-ord x a%2+2*squarePolarAllowance D x := by
   let a := ext (planeMap (D.gj 2))
   let b := ext (planeMap (D.gj 1))
   let v := ext (planeValue S)
@@ -135,18 +135,18 @@ theorem flat_leading6430 {D : KerD45Data} (S : KerD45Syzygy D)
     rw [rationalDerivative_extend,rationalDerivative_algebraMap,locator_structure.1]
   have mdN : rationalDerivative M≠0 := md.symm ▸ ln
   have md0 : ord x (rationalDerivative M)=0 := by rw [md]; exact l0
-  have a0 : 0≤ ord x a := by dsimp only [a]; rw [extended_polynomial_order]; positivity
-  have b0 : 0≤ ord x b := by dsimp only [b]; rw [extended_polynomial_order]; positivity
-  have P0 : 0≤ ord x P := by dsimp only [P]; rw [extended_polynomial_order]; positivity
-  have Q0 : 0≤ ord x Q := by dsimp only [Q]; rw [extended_polynomial_order]; positivity
-  have Pv : 0≤ ord x (P^2*v) := polynomial_product_regular S 2 0 p p2 x
-  have Qv : 0≤ ord x (Q^2*v) := polynomial_product_regular S 2 1 q q2 x
-  have aD : rationalDerivative (a*v)=0 ∨ 0≤ ord x (rationalDerivative (a*v)) :=
+  have a0 : 0≤ord x a := by dsimp only [a]; rw [extended_polynomial_order]; positivity
+  have b0 : 0≤ord x b := by dsimp only [b]; rw [extended_polynomial_order]; positivity
+  have P0 : 0≤ord x P := by dsimp only [P]; rw [extended_polynomial_order]; positivity
+  have Q0 : 0≤ord x Q := by dsimp only [Q]; rw [extended_polynomial_order]; positivity
+  have Pv : 0≤ord x (P^2*v) := polynomial_product_regular S 2 0 p p2 x
+  have Qv : 0≤ord x (Q^2*v) := polynomial_product_regular S 2 1 q q2 x
+  have aD : rationalDerivative (a*v)=0 ∨ 0≤ord x (rationalDerivative (a*v)) :=
     Or.inr (coefficient_derivative_regular S 2 x)
-  have bD : rationalDerivative (b*v)=0 ∨ 0≤ ord x (rationalDerivative (b*v)) :=
+  have bD : rationalDerivative (b*v)=0 ∨ 0≤ord x (rationalDerivative (b*v)) :=
     Or.inr (coefficient_derivative_regular S 1 x)
-  change 2*max 0 (-ord x J)≤ ord x a-ord x a%2+2*low
-  have ln0 : 0≤ low := by unfold low squarePolarAllowance; split <;> omega
+  change 2*max 0 (-ord x J)≤ord x a-ord x a%2+2*low
+  have ln0 : 0≤low := by unfold low squarePolarAllowance; split <;> omega
   by_cases jp : ord x J<0
   swap
   · omega
@@ -171,26 +171,26 @@ theorem flat_leading6430 {D : KerD45Data} (S : KerD45Syzygy D)
       rationalDerivative_div _ _ Qn,rationalDerivative_square,qflat,zero_mul,mul_zero,add_zero,zero_div]
   have rows {W Py : G} (e : ℤ) (me : ord x M=e)
       (ec : (e=0 ∧ low=0) ∨ e=1 ∧ (low=0 ∨ low=1))
-      (lin : Q*W+Py=M*J) (p1 : Py=0 ∨ e-low≤ ord x Py)
-      (cl : rationalDerivative (a*W)=0 ∨ 0≤ ord x (rationalDerivative (a*W)))
-      (cb : rationalDerivative (b*W)=0 ∨ 2*(e-low)≤ ord x (rationalDerivative (b*W)))
+      (lin : Q*W+Py=M*J) (p1 : Py=0 ∨ e-low≤ord x Py)
+      (cl : rationalDerivative (a*W)=0 ∨ 0≤ord x (rationalDerivative (a*W)))
+      (cb : rationalDerivative (b*W)=0 ∨ 2*(e-low)≤ord x (rationalDerivative (b*W)))
       (contact : W≠0 → ord x W≤0 →
         (e-low≤2*ord x Q+ord x W) ∧ (Py=0 ∨ 3*(e-low)≤2*ord x Py+ord x W)) :
-      2*(-ord x J)≤ ord x a-ord x a%2+2*low := by
+      2*(-ord x J)≤ord x a-ord x a%2+2*low := by
     obtain ⟨th,pm⟩ := flat_wronskian_contact_thresholds x Qn mN jN lin e low me ec Q0 jp p1 contact
     by_cases simple : -ord x J ≤ low
     · omega
     have po := pm (lt_of_not_ge simple)
-    have strict : Py=0 ∨ ord x J< ord x Py-1 := po.imp_right (by
+    have strict : Py=0 ∨ ord x J<ord x Py-1 := po.imp_right (by
       rcases ec with h|⟨h,c⟩
       · omega
       · rcases c with h|h <;> omega)
     have alpha := square_polar_leading_order x aN Qn jN lin aFlat mdN md0 cl strict
     omega
   have off {e : ℤ} (me : ord x M=e) (z : low=e) (ec : (e=0 ∧ low=0) ∨ e=1 ∧ (low=0 ∨ low=1)) :
-      2*(-ord x J)≤ ord x a-ord x a%2+2*low := by
-    have py : P=0 ∨ e-low≤ ord x P := Or.inr (by rw [z,sub_self]; exact P0)
-    have bdc : rationalDerivative (b*v)=0 ∨ 2*(e-low)≤ ord x (rationalDerivative (b*v)) := by
+      2*(-ord x J)≤ord x a-ord x a%2+2*low := by
+    have py : P=0 ∨ e-low≤ord x P := Or.inr (by rw [z,sub_self]; exact P0)
+    have bdc : rationalDerivative (b*v)=0 ∨ 2*(e-low)≤ord x (rationalDerivative (b*v)) := by
       rw [z,sub_self,mul_zero]
       exact bD
     have pc (vn : v≠0) (_ : ord x v≤0) :
@@ -206,7 +206,7 @@ theorem flat_leading6430 {D : KerD45Data} (S : KerD45Syzygy D)
   by_cases loc : ∃ i : I, x=jK (BinaryIRSProfile.domain i)
   · obtain ⟨i,ix⟩ := loc
     have me : ord x M=1 := square_polar_order_locator x ⟨i,ix⟩
-    by_cases hi : 2≤ D.k i
+    by_cases hi : 2≤D.k i
     · have lc : low=0 := by
         unfold low squarePolarAllowance
         apply if_neg
@@ -227,17 +227,17 @@ theorem flat_leading6430 {D : KerD45Data} (S : KerD45Syzygy D)
         have c := (translated_sums Q P 0 v Y₁).1
         rw [Ve,Pe,c]
         exact line
-      have p1 : P₁=0 ∨ 1-low≤ ord x P₁ := by
+      have p1 : P₁=0 ∨ 1-low≤ord x P₁ := by
         rw [lc,sub_zero,ix]
         apply extended_order_at_least _ _ 1
         have c := (native_high_shifted_wronskian_orders i hi p q r p2 q2 r2).1
         exact c.imp (by intro z; rw [z,map_zero]) (by intro h; rw [ord_algebraMap]; exact_mod_cast h)
       obtain ⟨ac,bc⟩ := native_high_shifted_contacts S i (cap i)
-      have ac' : rationalDerivative (a*V)=0 ∨ 0≤ ord x (rationalDerivative (a*V)) := by
+      have ac' : rationalDerivative (a*V)=0 ∨ 0≤ord x (rationalDerivative (a*V)) := by
         unfold a V
         rw [←map_mul,rationalDerivative_extend,ix]
         exact extended_order_at_least _ _ 0 (ac.imp_right ((by positivity : (0:ℤ)≤↑(2*D.k i-4:ℕ)).trans ·))
-      have bc' : rationalDerivative (b*V)=0 ∨ 2*(1-low)≤ ord x (rationalDerivative (b*V)) := by
+      have bc' : rationalDerivative (b*V)=0 ∨ 2*(1-low)≤ord x (rationalDerivative (b*V)) := by
         unfold b V
         rw [lc,←map_mul,rationalDerivative_extend,ix]
         have two : (2:ℤ)≤↑(2*D.k i-2:ℕ) := by omega

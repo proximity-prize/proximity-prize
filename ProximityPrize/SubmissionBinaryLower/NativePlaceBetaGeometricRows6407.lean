@@ -1,5 +1,5 @@
-import ProximityPrize.SubmissionBinaryLower.GroupOfGradedShearDecompose6407
-import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceBetaNativeBudgets6407
+import ProximityPrize.SubmissionBinaryLower.NativePlacePureSquareOrders6407
+import ProximityPrize.SubmissionBinaryLower.NativePlaceOddExterior6407
 set_option Elab.async false
 
 -- merged module NativePlaceBetaExteriorRows6407
@@ -20,29 +20,29 @@ local notation "E" => FractionRing F[X]
 local notation "ι" => algebraMap F[X] E
 
 structure BetaExteriorOrders (a H ρ τ yₙ θ γ m : ℤ) : Prop where
-  leading_nonnegative : 0≤ a
-  middle_nonnegative : 0≤ H
+  leading_nonnegative : 0≤a
+  middle_nonnegative : 0≤H
   numerator_nonnegative : 0≤τ
-  source_order : 0≤ yₙ ∧ yₙ≤1
+  source_order : 0≤yₙ ∧ yₙ≤1
   source_unit_at_denominator_root : 0<τ → yₙ=0
   determinant_order : γ=a+2*ρ
   wronskian_order : 2*θ=a+H-yₙ+8*τ
-  pole_nonnegative : 0≤ m
+  pole_nonnegative : 0≤m
   determinant_regular : 0≤γ
   plane_pole : m≤2*γ
   middle_wronskian_contact : 5*m≤2*θ
-  minimum_alternative : 2*τ-ρ≤ m ∨ 8*τ+H-a-yₙ-4*ρ≤2*m ∨ 8*τ≤ a+yₙ+4*ρ
-  leading_parity : a< m → (a-m)%2=0
-  middle_parity : H< m → (H-m)%2=0
+  minimum_alternative : 2*τ-ρ≤m ∨ 8*τ+H-a-yₙ-4*ρ≤2*m ∨ 8*τ≤a+yₙ+4*ρ
+  leading_parity : a<m → (a-m)%2=0
+  middle_parity : H<m → (H-m)%2=0
 
 def BetaExteriorPoleClass (a H ρ yₙ : ℤ) : Prop :=
-  3*(-ρ)≤ a ∨ (yₙ=0 ∧ 20*(-ρ)≤7*a-3*H) ∨ (yₙ=1 ∧ 11*(-ρ)≤4*a)
+  3*(-ρ)≤a ∨ (yₙ=0 ∧ 20*(-ρ)≤7*a-3*H) ∨ (yₙ=1 ∧ 11*(-ρ)≤4*a)
 
 def BetaExteriorPoleBound (a H ρ yₙ : ℤ) : Prop :=
-  3*(-ρ)≤ a ∨ 20*(-ρ)+3*H-3*yₙ≤7*a
+  3*(-ρ)≤a ∨ 20*(-ρ)+3*H-3*yₙ≤7*a
 
 theorem BetaExteriorPoleBound.to_class {a H ρ yₙ : ℤ}
-    (h : BetaExteriorPoleBound a H ρ yₙ) (hn : 0≤ H) (pole : ρ<0) (yBound : 0≤ yₙ ∧ yₙ≤1) :
+    (h : BetaExteriorPoleBound a H ρ yₙ) (hn : 0≤H) (pole : ρ<0) (yBound : 0≤yₙ ∧ yₙ≤1) :
     BetaExteriorPoleClass a H ρ yₙ := by
   rcases h with h|h
   · exact Or.inl h
@@ -82,15 +82,15 @@ theorem exterior_beta_orders_of_regular_rows (x : F) (A B C P Q R : F[X])
     (an : A≠0) (bn : B≠0) (cn : C≠0) (pn : P≠0) (qn : Q≠0) (rn : R≠0)
     (vn : V≠0) (wn : W≠0) (kn : rootK≠0) (tn : third≠0)
     (m0 : ord x V≤0) (Wunit : ord x W=0)
-    (τn : 0≤τ) (yBound : 0≤ yₙ ∧ yₙ≤1) (yu : 0<τ → yₙ=0)
+    (τn : 0≤τ) (yBound : 0≤yₙ ∧ yₙ≤1) (yu : 0<τ → yₙ=0)
     (kShape : ord x rootK=(A.rootMultiplicity x : ℤ)+2*ρ)
     (qShape : 2*(Q.rootMultiplicity x : ℤ)=(A.rootMultiplicity x : ℤ)+B.rootMultiplicity x-yₙ+8*τ)
     (qV : ι Q*V+ι P=W*rootK) (rV : ι R=ι Q*V^2)
     (cForm : ι C=ι A*V^4+ι B*V^2+third)
     (thirdOrd : ord x third=(A.rootMultiplicity x : ℤ)+yₙ+4*ρ-8*τ)
-    (pContact : 0≤ ord x ((ι P)^2*V)) (rContact : 0≤ ord x ((ι R)^2*V))
-    (Areg : rationalDerivative (ι A*V)=0 ∨ 0≤ ord x (rationalDerivative (ι A*V)))
-    (Breg : rationalDerivative (ι B*V)=0 ∨ 0≤ ord x (rationalDerivative (ι B*V))) :
+    (pContact : 0≤ord x ((ι P)^2*V)) (rContact : 0≤ord x ((ι R)^2*V))
+    (Areg : rationalDerivative (ι A*V)=0 ∨ 0≤ord x (rationalDerivative (ι A*V)))
+    (Breg : rationalDerivative (ι B*V)=0 ∨ 0≤ord x (rationalDerivative (ι B*V))) :
     BetaExteriorOrders (A.rootMultiplicity x) (B.rootMultiplicity x) ρ τ yₙ
       (Q.rootMultiplicity x) (ord x rootK) (-ord x V) := by
   let a := (A.rootMultiplicity x : ℤ)
@@ -100,7 +100,7 @@ theorem exterior_beta_orders_of_regular_rows (x : F) (A B C P Q R : F[X])
   let m := -ord x V
   have nz (p : F[X]) (n : p≠0) : ι p≠0 := fun z => n
     ((IsFractionRing.injective F[X] E) (by simpa using z))
-  have hm : 0≤ m := by dsimp only [m]; omega
+  have hm : 0≤m := by dsimp only [m]; omega
   have θr := congrArg (ord x) rV
   rw [ord_algebraMap,ord_mul _ (nz _ qn) (pow_ne_zero 2 vn),ord_pow _ vn,ord_algebraMap] at θr
   rw [ord_mul _ (pow_ne_zero 2 (nz _ pn)) vn,ord_pow _ (nz _ pn),ord_algebraMap] at pContact
@@ -125,18 +125,18 @@ theorem exterior_beta_orders_of_regular_rows (x : F) (A B C P Q R : F[X])
     dsimp only [H,m]
     ring
   have or3 : ord x third=a+yₙ+4*ρ-8*τ := thirdOrd
-  have f4 : 2*τ-ρ≤ m ∨ 8*τ+H-a-yₙ-4*ρ≤2*m ∨ 8*τ≤ a+yₙ+4*ρ := by
+  have f4 : 2*τ-ρ≤m ∨ 8*τ+H-a-yₙ-4*ρ≤2*m ∨ 8*τ≤a+yₙ+4*ρ := by
     by_contra! fail
-    have t1 : ord x third< ord x T₁ := by rw [or1,or3]; omega
-    have t2 : ord x third< ord x T₂ := by rw [or2,or3]; omega
+    have t1 : ord x third<ord x T₁ := by rw [or1,or3]; omega
+    have t2 : ord x third<ord x T₂ := by rw [or2,or3]; omega
     have d : ord x (ι C)=ord x third := by
       change ι C=T₁+T₂+third at cForm
       rw [cForm,show T₁+T₂+third=third+T₁+T₂ by ring,ord_sum_three_unique_least x tn n₁ n₂ t1 t2]
     rw [ord_algebraMap,or3] at d
     omega
   have parity (p : F[X]) (pn : p≠0)
-      (reg : rationalDerivative (ι p*V)=0 ∨ 0≤ ord x (rationalDerivative (ι p*V))) :
-      (p.rootMultiplicity x : ℤ)< m → ((p.rootMultiplicity x : ℤ)-m)%2=0 := by
+      (reg : rationalDerivative (ι p*V)=0 ∨ 0≤ord x (rationalDerivative (ι p*V))) :
+      (p.rootMultiplicity x : ℤ)<m → ((p.rootMultiplicity x : ℤ)-m)%2=0 := by
     intro low
     by_contra! bad
     have odd : ((p.rootMultiplicity x : ℤ)-m)%2=1 := by omega
@@ -159,8 +159,8 @@ theorem exists_exterior_flat_lift (x : F) (a b c p q r v : E) (an : a≠0) (qn :
     by_cases vn : v=0
     · refine ⟨1,?_⟩
       simp [vn]
-    by_cases pos : 0< ord x v
-    · have ord : ord x (1:E)< ord x v := by simpa using pos
+    by_cases pos : 0<ord x v
+    · have ord : ord x (1:E)<ord x v := by simpa using pos
       have h := ord_add_of_lt x (one_ne_zero : (1:E)≠0) vn ord
       refine ⟨1,?_,?_⟩
       · simpa only [map_one,C_1,add_comm] using h.1
@@ -175,7 +175,7 @@ theorem exists_exterior_flat_lift (x : F) (a b c p q r v : E) (an : a≠0) (qn :
   · simpa [eq,dn] using vo
   have dn' : ι (liftY-C y)≠0 := fun z => dn ((IsFractionRing.injective F[X] E) (by simpa using z))
   have mul := (le_rootMultiplicity_iff dn).mpr jets
-  have lt : ord x (v+ι (C y))< ord x (ι (liftY-C y)) := by
+  have lt : ord x (v+ι (C y))<ord x (ι (liftY-C y)) := by
     rw [ord_algebraMap]
     omega
   rw [eq,(ord_add_of_lt x vn dn' lt).2]
@@ -279,10 +279,10 @@ theorem native_beta_exterior_orders_and_pole_bounds {D : KerD45Data} {S : KerD45
     rw [expr,derivative_add,derivative_add,derivative_mul (f:=A*U),derivative_mul (f:=B*U),
       derivative_fourth,derivative_square,mul_zero,mul_zero,add_zero,add_zero]
     exact dvd_add (dvd_add (dvd_mul_of_dvd_left (row 2) _) (dvd_mul_of_dvd_left (row 1) _)) (row 0)
-  have aReg : rationalDerivative (J A*V)=0 ∨ 0≤ ord x (rationalDerivative (J A*V)) := by
+  have aReg : rationalDerivative (J A*V)=0 ∨ 0≤ord x (rationalDerivative (J A*V)) := by
     rw [Vq,← mul_div_assoc,← map_mul]
     exact rational_derivative_contact_of_dvd x (A*U) δ δn δflat 0 (by simpa using row 2)
-  have bReg : rationalDerivative (J B*V)=0 ∨ 0≤ ord x (rationalDerivative (J B*V)) := by
+  have bReg : rationalDerivative (J B*V)=0 ∨ 0≤ord x (rationalDerivative (J B*V)) := by
     rw [Vq,← mul_div_assoc,← map_mul]
     exact rational_derivative_contact_of_dvd x (B*U) δ δn δflat 0 (by simpa using row 1)
   have pc := mixed_wronskian_contact x A h U δ p' 0 0 un δn pN pS
@@ -290,10 +290,10 @@ theorem native_beta_exterior_orders_and_pole_bounds {D : KerD45Data} {S : KerD45
   have rc := mixed_wronskian_contact x B h U δ r' 0 0 un δn rN rS
     (by simpa using row 1) (by simpa using hrow)
   rw [← Vq] at pc rc
-  have pContact : 0≤ ord x ((J p')^2*V) := by
+  have pContact : 0≤ord x ((J p')^2*V) := by
     rw [ord_mul _ (pow_ne_zero 2 (jn _ pN)) vn,ord_pow _ (jn _ pN),ord_algebraMap]
     omega
-  have rContact : 0≤ ord x ((J r')^2*V) := by
+  have rContact : 0≤ord x ((J r')^2*V) := by
     rw [ord_mul _ (pow_ne_zero 2 (jn _ rN)) vn,ord_pow _ (jn _ rN),ord_algebraMap]
     omega
   have centre : J R=J Q*v^2 := by
@@ -333,7 +333,7 @@ theorem native_beta_exterior_orders_and_pole_bounds {D : KerD45Data} {S : KerD45
       omega
     · rw [rootMultiplicity_eq_zero root]
       omega
-  have yu (pos : 0< d.rootMultiplicity x) : src.rootMultiplicity x=0 := by
+  have yu (pos : 0<d.rootMultiplicity x) : src.rootMultiplicity x=0 := by
     have h := (srcV.1 ((rootMultiplicity_pos dn).mp pos))
     apply rootMultiplicity_eq_zero
     change src.eval x≠0
@@ -398,7 +398,7 @@ theorem native_beta_exterior_orders_and_pole_bounds {D : KerD45Data} {S : KerD45
       unfold M lam
       rw [rationalDerivative_algebraMap,derivative_map,locator_structure.1,Polynomial.map_C]
     have pwr := actual.middle_wronskian_contact
-    have swr : 5*(-ord x V)≤ ord x (J A)+ord x (J B)-(src.rootMultiplicity x : ℤ) := by
+    have swr : 5*(-ord x V)≤ord x (J A)+ord x (J B)-(src.rootMultiplicity x : ℤ) := by
       rw [ord_algebraMap,ord_algebraMap]
       omega
     have parity : (ord x (J A)+ord x (J B)-(src.rootMultiplicity x : ℤ))%2=0 := by
@@ -408,8 +408,8 @@ theorem native_beta_exterior_orders_and_pole_bounds {D : KerD45Data} {S : KerD45
       unfold third at cForm
       rw [srcEq] at cForm
       simpa only [map_add,map_mul,map_pow] using cForm
-    have ordB : 0≤ ord x (J B) := by rw [ord_algebraMap]; exact Int.natCast_nonneg _
-    have ordh : 0≤ ord x (J h) := by rw [ord_algebraMap]; exact Int.natCast_nonneg _
+    have ordB : 0≤ord x (J B) := by rw [ord_algebraMap]; exact Int.natCast_nonneg _
+    have ordh : 0≤ord x (J h) := by rw [ord_algebraMap]; exact Int.natCast_nonneg _
     have row := beta_exterior_off_numerator_pole_strong x (J A) (J B) (J h) V (J M) (J d) (J e) rho lam
       (src.rootMultiplicity x) (jn _ an) (jn _ bn') vn (jn _ mn) (jn _ dn) rn lamNe mord lamOrd Md ordB ordh
       pole expanded swr parity ⟨Int.natCast_nonneg _,by exact_mod_cast yBound⟩
@@ -499,7 +499,7 @@ theorem native_beta_geometric_rows {D : KerD45Data} {S : KerD45Syzygy D}
     let θ := ((q.map jK).rootMultiplicity x : ℤ)
     let γ := ord x (extend jK data.rootK)
     (∃ i : I, jK (BinaryIRSProfile.domain i)=x ∧ ∃ m : ℤ,
-      (D.k i=0 → 0≤ m) ∧ BetaNodeOrders (D.k i) a H ρ τ yₙ θ γ m ∧
+      (D.k i=0 → 0≤m) ∧ BetaNodeOrders (D.k i) a H ρ τ yₙ θ γ m ∧
         (0<τ → BetaNodeRootOrder a H ρ τ m (betaContactConstant (D.k i)))) ∨
     ((∀ i : I,jK (BinaryIRSProfile.domain i)≠x) ∧ ∃ m : ℤ,
       BetaExteriorOrders a H ρ τ yₙ θ γ m ∧ (τ=0 → ρ<0 → BetaExteriorPoleClass a H ρ yₙ)) := by

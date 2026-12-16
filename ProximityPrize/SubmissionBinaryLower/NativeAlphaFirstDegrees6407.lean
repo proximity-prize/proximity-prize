@@ -1,6 +1,6 @@
-import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaFirstPayerNative6407
+import ProximityPrize.SubmissionBinaryLower.NativeAlphaPlaces6407
 import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralDegree6407
-import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaFirstPayers6407
+import ProximityPrize.SubmissionBinaryLower.NativeAlphaFirstPayers6407
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
@@ -27,14 +27,14 @@ private theorem Mn : planeMap Ndom≠0 := nz _ (fun z => by
   omega)
 
 theorem rationalOdd_spatial_cap (v : E) (on : rationalOdd v≠0) :
-    2*spatialDegree (rationalOdd v)+1≤ spatialDegree v := by
+    2*spatialDegree (rationalOdd v)+1≤spatialDegree v := by
   have c := rational_derivative_spatial_degree_le v (pow_ne_zero 2 on)
   change spatialDegree ((rationalOdd v)^2)≤_ at c
   rw [spatialDegree_pow on] at c
   omega
 
 private theorem even_spatial_cap (v : E) (on : rationalOdd v≠0) (en : rationalEven v≠0)
-    (vn : v≠0) : 2*spatialDegree (rationalEven v)≤ spatialDegree v := by
+    (vn : v≠0) : 2*spatialDegree (rationalEven v)≤spatialDegree v := by
   let X₀ := planeMap (X:K[X])
   have Xn : X₀≠0 := nz _ X_ne_zero
   have xc : spatialDegree X₀=1 := by dsimp only [X₀]; rw [spatialDegree_algebraMap,natDegree_X]; rfl
@@ -44,8 +44,8 @@ private theorem even_spatial_cap (v : E) (on : rationalOdd v≠0) (en : rational
   have cap := rationalOdd_spatial_cap v on
   have f := spatialDegree_add_le (e ▸ pow_ne_zero 2 en)
   rw [←e,spatialDegree_pow en,spatialDegree_mul Xn (pow_ne_zero _ on),xc,spatialDegree_pow on] at f
-  change 2*spatialDegree (rationalEven v)≤ max (spatialDegree v) (1+2*spatialDegree (rationalOdd v)) at f
-  have q : 1+2*spatialDegree (rationalOdd v)≤ spatialDegree v := by omega
+  change 2*spatialDegree (rationalEven v)≤max (spatialDegree v) (1+2*spatialDegree (rationalOdd v)) at f
+  have q : 1+2*spatialDegree (rationalOdd v)≤spatialDegree v := by omega
   rw [max_eq_left q] at f
   exact f
 
@@ -81,7 +81,7 @@ theorem first_cross_degree (A : NativeAlphaData s p q R T) (bn : D.gj 1≠0) (Pn
   omega
 
 theorem discriminant_degree_cap (A : NativeAlphaData s p q R T) (Cn : A.discriminant≠0) :
-    4*spatialDegree A.discriminant≤ spatialDegree A.layer.next+
+    4*spatialDegree A.discriminant≤spatialDegree A.layer.next+
       2*spatialDegree (rationalOdd A.layer.next) := by
   let f := A.layer.next
   let U := rationalOdd f
@@ -101,23 +101,23 @@ theorem discriminant_degree_cap (A : NativeAlphaData s p q R T) (Cn : A.discrimi
       rw [rationalDerivative_mul,ηd,rationalDerivative_algebraMap,derivative_X,map_one,zero_mul,mul_one,zero_add]
     rw [e,rationalDerivative_add,rationalDerivative_mul _ (U^2),rationalDerivative_square,ηX,mul_zero,add_zero]
   have both : d+h≠0 := same ▸ pow_ne_zero 2 Cn
-  have capU : 2*spatialDegree U+1≤ spatialDegree f := rationalOdd_spatial_cap _ Un
-  have capD (dn : d≠0) : 2*spatialDegree d≤ spatialDegree f+2*spatialDegree U := by
+  have capU : 2*spatialDegree U+1≤spatialDegree f := rationalOdd_spatial_cap _ Un
+  have capD (dn : d≠0) : 2*spatialDegree d≤spatialDegree f+2*spatialDegree U := by
     have Hn : H≠0 := fun z => dn (by unfold d; rw [z,zero_mul,general_derivative_zero])
     have c := rational_derivative_spatial_degree_le (H*U) dn
     rw [spatialDegree_mul Hn Un] at c
     have e := even_spatial_cap f Un Hn A.layer.next_ne
-    change spatialDegree d≤ spatialDegree H+spatialDegree U-1 at c
-    change 2*spatialDegree H≤ spatialDegree f at e
+    change spatialDegree d≤spatialDegree H+spatialDegree U-1 at c
+    change 2*spatialDegree H≤spatialDegree f at e
     linarith only [c,e]
-  have capH (hn : h≠0) : 2*spatialDegree h≤ spatialDegree f+2*spatialDegree U := by
+  have capH (hn : h≠0) : 2*spatialDegree h≤spatialDegree f+2*spatialDegree U := by
     have en := left_ne_zero_of_mul hn
     unfold h
     rw [spatialDegree_mul en (pow_ne_zero _ Un),spatialDegree_pow Un]
     dsimp only [η]
     rw [spatialDegree_algebraMap,natDegree_C,Nat.cast_zero,zero_add]
     omega
-  have compare : 2*spatialDegree (d+h)≤ spatialDegree f+2*spatialDegree U := by
+  have compare : 2*spatialDegree (d+h)≤spatialDegree f+2*spatialDegree U := by
     by_cases d0 : d=0
     · rw [d0,zero_add]
       exact capH (fun z => both (by rw [d0,z,zero_add]))
@@ -131,13 +131,13 @@ theorem discriminant_degree_cap (A : NativeAlphaData s p q R T) (Cn : A.discrimi
     · have e := capH h0
       omega
   rw [←same,spatialDegree_pow Cn] at compare
-  change 4*spatialDegree A.discriminant≤ spatialDegree f+2*spatialDegree U
+  change 4*spatialDegree A.discriminant≤spatialDegree f+2*spatialDegree U
   omega
 
 theorem first_plane_degree_cap (A : NativeAlphaData s p q R T)
     (bn : D.gj 1≠0) (qn : q≠0) (Pn : A.P≠0) (Rn : R≠0)
     (p2 : p^2=(D.gj 2*D.gj 0).derivative) (q2 : q^2=(D.gj 2*D.gj 1).derivative)
-    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<469000)
+    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<447200)
     (On : rationalOdd (nativeBetaCoefficient D)≠0) :
     let dp := spatialDegree A.P
     let dy : ℤ := A.layer.den.natDegree
@@ -182,8 +182,8 @@ theorem first_plane_degree_cap (A : NativeAlphaData s p q R T)
     have h := congrArg spatialDegree ld
     rw [spatialDegree_pow ln,spatialDegree_algebraMap,natDegree_comp_X_sq] at h
     have f := D.two_mul_natDegree_Pj_le 1
-    change 2*(D.Pj 1).natDegree≤ D.W_F-2*wY at f
-    have wf : 5*wY≤ D.W_F+1 := D.hWF_lo
+    change 2*(D.Pj 1).natDegree≤D.W_F-2*wY at f
+    have wf : 5*wY≤D.W_F+1 := D.hWF_lo
     omega
   have rightB (rn : right≠0) :
       2*spatialDegree right≤((D.gj 1).natDegree:ℤ)+p.natDegree-q.natDegree-1 := by
@@ -197,8 +197,8 @@ theorem first_plane_degree_cap (A : NativeAlphaData s p q R T)
       spatialDegree_div (nz _ pN) (nz _ qn),spatialDegree_algebraMap,spatialDegree_algebraMap,spatialDegree_algebraMap] at d
     change 2*spatialDegree right+1≤((D.gj 1).natDegree:ℤ)+(p.natDegree-q.natDegree:ℤ) at d
     omega
-  have plane : (left≠0 ∧ spatialDegree term≤ spatialDegree left) ∨
-      (right≠0 ∧ spatialDegree term≤ spatialDegree right) := by
+  have plane : (left≠0 ∧ spatialDegree term≤spatialDegree left) ∨
+      (right≠0 ∧ spatialDegree term≤spatialDegree right) := by
     by_cases lz : left=0
     · have rn : right≠0 := fun z => termN (by rw [sum,lz,z,zero_add])
       right

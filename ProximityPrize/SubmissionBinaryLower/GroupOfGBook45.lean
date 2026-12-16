@@ -1,6 +1,0 @@
-import ProximityPrize.SubmissionBinaryLower.GroupOfAlphaTerminalLogArithmetic6430
-import ProximityPrize.SubmissionBinaryLower.G48Book
-namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
-set_option autoImplicit false
-abbrev row45_of_scores := row48_of_scores
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39

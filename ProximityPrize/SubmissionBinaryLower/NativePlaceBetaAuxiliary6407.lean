@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceSquareBranch6407
+import ProximityPrize.SubmissionBinaryLower.NativePlaceSquareBranch6407
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
@@ -23,8 +23,8 @@ theorem native_auxiliary_denominator_of_ratio {D : KerD45Data} (q d e : K[X]) (m
     (qform : planeMap q=(rationalOdd (nativeBetaCoefficient D)/(planeMap e)^m)*(planeMap d)^m) :
     let f₁ := rationalOdd (nativeBetaCoefficient D)/(planeMap e)^m
     ∃ P : K[X], P≠0 ∧ f₁=planeMap P/planeMap Ndom ∧
-      (∀ i : I, 2≤ D.k i → P.eval (BinaryIRSProfile.domain i)=0) ∧
-      -((D.n0+D.n1:ℕ):ℤ)≤ spatialDegree f₁ := by
+      (∀ i : I, 2≤D.k i → P.eval (BinaryIRSProfile.domain i)=0) ∧
+      -((D.n0+D.n1:ℕ):ℤ)≤spatialDegree f₁ := by
   dsimp only
   let f₁ := rationalOdd (nativeBetaCoefficient D)/(planeMap e)^m
   let L := D.gj 2*D.gj 1
@@ -62,7 +62,7 @@ theorem native_auxiliary_denominator_of_ratio {D : KerD45Data} (q d e : K[X]) (m
     rw [Pf] at qFact
     field_simp at qFact
     linear_combination -qFact
-  have highAt (i : I) (hi : 2≤ D.k i) : P.eval (BinaryIRSProfile.domain i)=0 := by
+  have highAt (i : I) (hi : 2≤D.k i) : P.eval (BinaryIRSProfile.domain i)=0 := by
     let x := BinaryIRSProfile.domain i
     have lx : L.eval x=0 := by unfold L; rw [eval_mul,native_middle_root_of_high_site i hi,mul_zero]
     have mx : Ndom.eval x=0 := locator_root i
@@ -88,10 +88,10 @@ theorem native_auxiliary_denominator_of_ratio {D : KerD45Data} (q d e : K[X]) (m
     exact dvd_iff_isRoot.mpr (highAt i (Finset.mem_filter.mp hi).2)
   have count := sum_ord_le_natDegree_of_dvd high BinaryIRSProfile.domain BinaryIRSProfile.domain.injective
     P Pn (fun _ => 1) roots
-  have degCount : D.n2+D.n3≤ P.natDegree := by
+  have degCount : D.n2+D.n3≤P.natDegree := by
     simpa only [Finset.sum_const,Nat.nsmul_eq_mul,mul_one,high,nativeHighSites_card] using count
   refine ⟨P,Pn,Pf,highAt,?_⟩
-  change -((D.n0+D.n1:ℕ):ℤ)≤ spatialDegree f₁
+  change -((D.n0+D.n1:ℕ):ℤ)≤spatialDegree f₁
   rw [Pf,spatialDegree_div (nz _ Pn) Mne,spatialDegree_algebraMap,spatialDegree_algebraMap,Mdeg]
   have eq := D.n_sum_eq_N
   change D.n0+D.n1+D.n2+D.n3=2097152 at eq

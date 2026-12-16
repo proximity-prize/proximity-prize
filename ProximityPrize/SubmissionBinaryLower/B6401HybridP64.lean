@@ -1,13 +1,11 @@
--- Check the largest proofs in sequence.
-import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionNonzeroScalar6432
 import ProximityPrize.SubmissionBinaryLower.B6401Params
 import ProximityPrize.SubmissionBinaryLower.B6401ListAndMCA
-import ProximityPrize.SubmissionBinaryLower.GroupOfP64Light
+import ProximityPrize.SubmissionBinaryLower.P64Light
 import ProximityPrize.SubmissionBinaryLower.P64Aux
 import ProximityPrize.SubmissionBinaryLower.P64Charging
-import ProximityPrize.SubmissionBinaryLower.GroupOfP64C7All
+import ProximityPrize.SubmissionBinaryLower.P64C7All
 import ProximityPrize.SubmissionBinaryLower.P64C7ProfileArithmetic
-import ProximityPrize.SubmissionBinaryLower.GroupOfP64C7All
+import ProximityPrize.SubmissionBinaryLower.P64C6All
 import Mathlib.Tactic
 
 set_option Elab.async false
@@ -1062,9 +1060,12 @@ theorem c6_separable_general (R : Tri) (hirr : Irreducible R) (hh : 1 ≤ R.natD
             _ ≤ 8 * h * Q := Nat.mul_div_le _ _
             _ = h * (8 * Q) := by ring
         have hE : 10000 * E ≤ 8 * N * d + 10000 * (4 * q * h + 1) := by
-          have : 8 * Q ≤ 8 * N * d := by nlinarith only [hQle]
+          have hQ8 : 8 * Q ≤ 8 * N * d := by nlinarith only [hQle]
           change 10000 * (8 * h * Q / β + 4 * q * h + 1) ≤ _
-          omega
+          calc 10000 * (8 * h * Q / β + 4 * q * h + 1)
+              = 10000 * (8 * h * Q / β) + 10000 * (4 * q * h + 1) := by ring
+            _ ≤ 8 * Q + 10000 * (4 * q * h + 1) := Nat.add_le_add_right hk _
+            _ ≤ 8 * N * d + 10000 * (4 * q * h + 1) := Nat.add_le_add_right hQ8 _
         calc 10000 ^ 2 * good.card = 10000 * (10000 * good.card) := by ring
           _ ≤ 10000 * (2 * N_eff * E) := Nat.mul_le_mul_left 10000 hcard1
           _ = 2 * N_eff * (10000 * E) := by ring

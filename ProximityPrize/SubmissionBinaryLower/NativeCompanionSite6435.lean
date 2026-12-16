@@ -1,9 +1,6 @@
-import ProximityPrize.SubmissionBinaryLower.Local48N
-import ProximityPrize.SubmissionBinaryLower.CrossLog41
-import ProximityPrize.SubmissionBinaryLower.CrossLog47
 import ProximityPrize.SubmissionBinaryLower.NativeCompanionQuotient6435
-import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionLog6435
-import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionLog6435
+import ProximityPrize.SubmissionBinaryLower.NativeCompanionProduct6435
+import ProximityPrize.SubmissionBinaryLower.NativeCompanionLog6435
 import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralCompanionPlaces6407
 set_option Elab.async false
 
@@ -30,14 +27,11 @@ private theorem nz (p : K[X]) (pn : p≠0) : planeMap p≠0 :=
   fun z => pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
 
 
-def score (route : Case) (k l pole₀ a d o z i _b P V : ℤ) : ℤ :=
+def score (route : Case) (k l pole₀ a d o z i b P V : ℤ) : ℤ :=
   match route with
   | .product => 2*k-8*d+5*o+8*i+2*P+2*V
   | .flat => k-l-d+o-z+5*i+P
-  | .logarithm => 17*k-6*l-14*pole₀+3*a+7*d-2*o-z+62*i+2*V+3*P
-
-def scoreB (route : Case) (k l pole₀ a d o z i b P V : ℤ) : ℤ :=
-  4*k-l-4*pole₀+a+d-z+14*i+P
+  | .logarithm => 14*k-6*l-8*pole₀+3*a+4*d-2*o-z+50*i-4*b+2*V
 
 theorem site {D : KerD45Data} {s : KerD45Syzygy D}
     {p q : K[X]} {R T : E} (A : NativeAlphaData s p q R T)
@@ -48,7 +42,7 @@ theorem site {D : KerD45Data} {s : KerD45Syzygy D}
     (Rn : R≠0) (Tn : T≠0) (Φn : A.secondPhi B≠0)
     (norm : (D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<469000)
+    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<447200)
     (cap : ∀ i,D.k i ≤ 3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (Pn : A.P≠0) (x : L) :
@@ -64,9 +58,8 @@ theorem site {D : KerD45Data} {s : KerD45Syzygy D}
     let θ := ord x (ext (planeMap q))
     ∀ (t : Case) (v : ℤ), k%2=0 →
       t.point k θ a g (ord x (ext R)) (ord x (ext T)) v →
-      0 ≤ score t k l pole₀ a d o (a%2) i b (ord x (ext A.P)) v ∧
-      0 ≤ scoreB t k l pole₀ a d o (a%2) i b (ord x (ext A.P)) v := by
-  obtain ⟨e,m,piBound,data,pa47,_,sharp41,_,pay,node,boost⟩ := native_alpha_companion_order_rows40 A B p0 bn qn r p2 q2 r2
+      0 ≤ score t k l pole₀ a d o (a%2) i b (ord x (ext A.P)) v := by
+  obtain ⟨e,m,piBound,data,_,pay,node,boost⟩ := native_alpha_companion_order_rows A B p0 bn qn r p2 q2 r2
     Rn Tn Φn norm width cap primitive x
   have phin := (_root_.map_ne_zero ext).mpr (A.phi_ne r p0 p2 q2 r2 norm)
   have ueq := congrArg ext (A.shifted_eq r p2 q2 r2 norm)
@@ -125,25 +118,15 @@ theorem site {D : KerD45Data} {s : KerD45Syzygy D}
   dsimp only
   intro t v ke pt
   have pe : (ord x (ext A.P)+ord x (ext B.next))%2=0 := by clear * - order; omega
-  have ps : 0 ≤ ord x (ext A.P)+ord x (ext B.next) := by
-    have low : 0 ≤ squarePolarAllowance D x ∧ squarePolarAllowance D x ≤ 1 := by
-      unfold squarePolarAllowance; split <;> omega
-    clear * - fact f0 nn src pe low
-    omega
-  have pd : ord x (ext B.next) ≤ ord x (ext A.P) := by clear * - order pos; omega
-  have price := logarithm41 data g0 g1 te pd ps pe (pay Pn) par sharp41
-  have gain := location48 data g0 g1 te pd ps pe (pay Pn) par node sharp41
   cases t with
-  | product =>
-    have hp := product data te ke pe (pay Pn) pt
-    exact ⟨hp,gain⟩
+  | product => exact product data te ke pe (pay Pn) pt
   | flat =>
-    have hp := flat data te ps pe (pay Pn) lower pt.1 pt.2
-    exact ⟨hp,gain⟩
-  | logarithm =>
-    obtain ⟨A47,C47⟩ := logarithm data g0 g1 ke te bs (fun b z => boost b (.inl z)) par lower pt.1 pt.2.1 pt.2.2
-    exact ⟨logarithm47 data ke g0 g1 te ps pd pe pt.2.1 pt.2.2 pa47
-      (fun hv => (node hv).2) sharp41 (by linarith only [A47,bs.1]) price C47, gain⟩
+    have ps : 0 ≤ ord x (ext A.P)+ord x (ext B.next) := by
+      have low : 0 ≤ squarePolarAllowance D x ∧ squarePolarAllowance D x ≤ 1 := by
+        unfold squarePolarAllowance; split <;> omega
+      clear * - fact f0 nn src pe low
+      omega
+    exact flat data te ps pe (pay Pn) lower pt.1 pt.2
+  | logarithm => exact logarithm data g0 g1 ke te bs boost par lower pt.1 pt.2.1 pt.2.2
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion35
-

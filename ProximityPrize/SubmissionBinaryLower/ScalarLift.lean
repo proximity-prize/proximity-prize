@@ -1,5 +1,5 @@
-import ProximityPrize.SubmissionBinaryLower.GroupOfRegularExceptions
-import ProximityPrize.SubmissionBinaryLower.GroupOfPrimaryContact
+import ProximityPrize.SubmissionBinaryLower.B6401FactorBound
+import ProximityPrize.SubmissionBinaryLower.MixedDegree
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6402ScalarLift

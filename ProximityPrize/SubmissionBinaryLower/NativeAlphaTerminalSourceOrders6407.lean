@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaTerminalPowerOrders6407
+import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalPowerOrders6407
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalSlopeOrders6407
 set_option Elab.async false
 
@@ -28,7 +28,7 @@ theorem NativeAlphaData.TerminalData.source_orders {D : KerD45Data} {s : KerD45S
     let g := ord x (ext (planeMap (A.secondG B)))
     let zd := ord x (ext (planeMap B.den))
     let zz := ord x (ext (planeMap (alphaY (C A.eta) B.num B.den)))
-    (g=0 ∨ zd=0) ∧ (0< zd→ zz=0) ∧ (M=0→0< g→ zz=0) := by
+    (g=0 ∨ zd=0) ∧ (0<zd→zz=0) ∧ (M=0→0<g→zz=0) := by
   let a := (A.secondG B).map jK
   let b := B.den.map jK
   let source := (alphaY (C A.eta) B.num B.den).map jK

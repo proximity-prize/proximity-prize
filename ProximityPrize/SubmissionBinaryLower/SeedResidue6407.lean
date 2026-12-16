@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionBinaryLower.GroupOfPrimaryContact
+import ProximityPrize.SubmissionBinaryLower.MixedDegree
 import Mathlib.Data.Finsupp.Basic
 set_option Elab.async false
 
@@ -36,7 +36,7 @@ theorem residue_sum {J : Type*} (m r : ℕ) (s : Finset J) (f : J → K[X]) :
   | empty => simp
   | insert i s hi ih => rw [Finset.sum_insert hi,residue_add,ih,Finset.sum_insert hi]
 
-theorem residue_natDegree (m r : ℕ) (p : K[X]) : (residue m r p).natDegree≤ p.natDegree := by
+theorem residue_natDegree (m r : ℕ) (p : K[X]) : (residue m r p).natDegree≤p.natDegree := by
   apply natDegree_le_iff_coeff_eq_zero.mpr
   intro i hi
   simp [coeff_eq_zero_of_natDegree_lt hi]

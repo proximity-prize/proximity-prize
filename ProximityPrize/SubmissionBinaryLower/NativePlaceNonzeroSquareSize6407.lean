@@ -38,26 +38,26 @@ theorem native_wronskian_cap_with_excess {D : KerD45Data} (S : KerD45Syzygy D)
   have iEq : (I:ℤ)=2*(i.val:ℤ)*w := by unfold I; push_cast; rfl
   have jEq : (J:ℤ)=2*(j.val:ℤ)*w := by unfold J; push_cast; rfl
   rw [←iEq,←jEq]
-  have wf : 5*w≤ D.W_F+1 := D.hWF_lo
+  have wf : 5*w≤D.W_F+1 := D.hWF_lo
   have il : I+w≤5*w := by
     have h : 2*i.val+1≤5 := by have e := i.isLt; omega
     simpa only [Nat.add_mul,one_mul,I] using Nat.mul_le_mul_right w h
   have jl : J+w≤5*w := by
     have h : 2*j.val+1≤5 := by have e := j.isLt; omega
     simpa only [Nat.add_mul,one_mul,J] using Nat.mul_le_mul_right w h
-  have ip : I≤ D.W_F := by
-    have pos : 0< w := by decide
+  have ip : I≤D.W_F := by
+    have pos : 0<w := by decide
     omega
-  have jp : J≤ D.W_F := by
-    have pos : 0< w := by decide
+  have jp : J≤D.W_F := by
+    have pos : 0<w := by decide
     omega
   have gNat (k : Fin 3) := D.natDegree_gj_le k
   have gi : ((D.gj i).natDegree:ℤ)≤(D.W_F:ℤ)+1-I-w := by
-    have h : (D.gj i).natDegree≤ D.W_F+1-(I+w) := by
+    have h : (D.gj i).natDegree≤D.W_F+1-(I+w) := by
       simpa only [Nat.add_mul,one_mul,I] using gNat i
     omega
   have gj : ((D.gj j).natDegree:ℤ)≤(D.W_F:ℤ)+1-J-w := by
-    have h : (D.gj j).natDegree≤ D.W_F+1-(J+w) := by
+    have h : (D.gj j).natDegree≤D.W_F+1-(J+w) := by
       simpa only [Nat.add_mul,one_mul,J] using gNat j
     omega
   have plain : 2*(u.natDegree:ℤ)≤2*(D.W_F:ℤ)+1-I-J-2*w := by
@@ -67,7 +67,7 @@ theorem native_wronskian_cap_with_excess {D : KerD45Data} (S : KerD45Syzygy D)
     rw [←sq,natDegree_pow] at l
     have m : (D.gj i*D.gj j).natDegree≤(D.gj i).natDegree+(D.gj j).natDegree := natDegree_mul_le
     omega
-  by_cases pos : w< spatialDegree (planeValue S)
+  by_cases pos : w<spatialDegree (planeValue S)
   · have vn : planeValue S≠0 := fun z => by
       rw [z,show spatialDegree (0:E)=0 by simp [spatialDegree]] at pos
       omega
@@ -75,12 +75,12 @@ theorem native_wronskian_cap_with_excess {D : KerD45Data} (S : KerD45Syzygy D)
     let Cⱼ := (D.Pj j).comp (X^2)
     have ci : (Cᵢ.natDegree:ℤ)≤(D.W_F:ℤ)-I := by
       have d := D.two_mul_natDegree_Pj_le i
-      change 2*(D.Pj i).natDegree≤ D.W_F-I at d
+      change 2*(D.Pj i).natDegree≤D.W_F-I at d
       have h : Cᵢ.natDegree=2*(D.Pj i).natDegree := natDegree_comp_X_sq _
       omega
     have cj : (Cⱼ.natDegree:ℤ)≤(D.W_F:ℤ)-J := by
       have d := D.two_mul_natDegree_Pj_le j
-      change 2*(D.Pj j).natDegree≤ D.W_F-J at d
+      change 2*(D.Pj j).natDegree≤D.W_F-J at d
       have h : Cⱼ.natDegree=2*(D.Pj j).natDegree := natDegree_comp_X_sq _
       omega
     have rel := native_plane_wronskian_product S i j
@@ -136,7 +136,7 @@ theorem native_wronskian_sum_cap {D : KerD45Data} (S : KerD45Syzygy D)
     · rw [e,add_zero,natDegree_pow]
       push_cast
       linarith only [h]
-    · have l : ((p^2+q*r).natDegree:ℤ)≤ max (2*(p.natDegree:ℤ)) ((q.natDegree:ℤ)+r.natDegree) := by
+    · have l : ((p^2+q*r).natDegree:ℤ)≤max (2*(p.natDegree:ℤ)) ((q.natDegree:ℤ)+r.natDegree) := by
         exact_mod_cast (natDegree_add_le _ _).trans (max_le_max (by rw [natDegree_pow]) natDegree_mul_le)
       have le : ((p^2+q*r).natDegree:ℤ)+ε≤
           max (2*(p.natDegree:ℤ)) ((q.natDegree:ℤ)+r.natDegree)+ε :=

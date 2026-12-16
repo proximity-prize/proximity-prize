@@ -1,5 +1,4 @@
-import ProximityPrize.SubmissionBinaryLower.TripleGate46
-import ProximityPrize.SubmissionBinaryLower.GroupOfHighThreeProfile6407
+import ProximityPrize.SubmissionBinaryLower.OrderOneProfile6407
 import ProximityPrize.SubmissionBinaryLower.P0Profile6407
 import ProximityPrize.SubmissionBinaryLower.HasseEliminantRoot6407
 set_option Elab.async false
@@ -130,6 +129,13 @@ theorem native_fourth_normal_form_of_hasse_gate {D : KerD45Data} (S : KerD45Syzy
       ring
 
 
+theorem native_fourth_normal_form_of_high_sites {D : KerD45Data} (S : KerD45Syzygy D)
+    (budget : 2*(D.gj 2).natDegree +
+      (Ndom*(D.gj 1*S.R^2+D.gj 0*(S.p.comp (X^2))^2)).natDegree < 4*(highPlaneSites S).card) :
+    ∃ R T : E, (D.f1.map planeMap).eval (planeValue S) / planeMap (D.gj 2) =
+      (planeMap Ndom)^3 * R^4 + (planeMap Ndom)^4 * T^4 := by
+  obtain ⟨κ, kd, mh, gate⟩ := hasse_zero_of_high_sites_with_coefficient S budget
+  exact native_fourth_normal_form_of_hasse_gate S κ kd mh gate
 
 private theorem card_highPlaneSites {D : KerD45Data} (S : KerD45Syzygy D) :
     (highPlaneSites S).card = S.n2U + S.n3U := by
@@ -167,9 +173,9 @@ private theorem card_highPlaneSites {D : KerD45Data} (S : KerD45Syzygy D) :
 
 /-- The native raw-coordinate degree bound pays for the missing off-plane sites. -/
 theorem native_hasse_budget_of_profile {D : KerD45Data} (S : KerD45Syzygy D)
-    (gate : 7*D.W_F + 2097152 + 8 < 8*(D.n2+2*D.n3)+3*D.n3+23*wY) :
+    (gate : 7*D.W_F + 2097152 + 8 < 8*(D.n2 + 2*D.n3) + 23*wY) :
     2*(D.gj 2).natDegree +
-      (Ndom*(D.gj 1*S.R^2+D.gj 0*(S.p.comp (X^2))^2)).natDegree < 4*(highPlaneSites S).card + 3*D.n3 := by
+      (Ndom*(D.gj 1*S.R^2+D.gj 0*(S.p.comp (X^2))^2)).natDegree < 4*(highPlaneSites S).card := by
   classical
   let δ := S.p.comp (X^2)
   let e := max δ.natDegree (S.R.natDegree - wY)
@@ -207,6 +213,11 @@ theorem native_hasse_budget_of_profile {D : KerD45Data} (S : KerD45Syzygy D)
   change 2*(D.gj 2).natDegree + (Ndom*(D.gj 1*S.R^2+D.gj 0*δ^2)).natDegree < _
   omega
 
+theorem native_fourth_normal_form_of_profile {D : KerD45Data} (S : KerD45Syzygy D)
+    (gate : 7*D.W_F + 2097152 + 8 < 8*(D.n2 + 2*D.n3) + 23*wY) :
+    ∃ R T : E, (D.f1.map planeMap).eval (planeValue S) / planeMap (D.gj 2) =
+      (planeMap Ndom)^3 * R^4 + (planeMap Ndom)^4 * T^4 :=
+  native_fourth_normal_form_of_high_sites S (native_hasse_budget_of_profile S gate)
 
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

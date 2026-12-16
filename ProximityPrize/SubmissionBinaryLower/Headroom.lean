@@ -1,5 +1,5 @@
-import ProximityPrize.SubmissionBinaryLower.GroupOfPrefixFiniteChart6407
-import ProximityPrize.SubmissionBinaryLower.GroupOfRegularSystem
+import ProximityPrize.SubmissionBinaryLower.OrderProfile
+import ProximityPrize.SubmissionBinaryLower.PrimarySystem
 set_option Elab.async false
 
 -- merged module Headroom
@@ -18,12 +18,12 @@ set_option maxHeartbeats 1500000
 /-- Use the submitted mixed global and local coordinate maps for the first interpolation. -/
 theorem mixed_first {K I : Type*} [Field K] [CharP K 2] [Fintype I]
     (x : I ↪ K) (y : I → K[X]) (hy : ∀ i, (y i).natDegree≤1)
-    (w W m s A T : ℕ) (hw : 1< w) (load : W<2*A*m)
-    (capG : 1*(W/(w-1))≤ T+1) (capL : 1*(s+2*m)≤ T+1)
+    (w W m s A T : ℕ) (hw : 1<w) (load : W<2*A*m)
+    (capG : 1*(W/(w-1))≤T+1) (capL : 1*(s+2*m)≤T+1)
     (budget : (Fintype.card I:ℤ)*localSize m s 1 T < sourceSize w W s 1 T) :
     ∃ Q : ContactPoly (Polynomial K), Q ≠ 0 ∧ contactDeriv Q=0 ∧
-      Q.natDegree≤ s ∧ wdeg w Q≤ W ∧ wYZ 1 Q≤ T ∧
-      ∀ (z : K) (P : K[X]) (S : Finset I), P.natDegree≤ w → A≤ S.card →
+      Q.natDegree≤s ∧ wdeg w Q≤W ∧ wYZ 1 Q≤T ∧
+      ∀ (z : K) (P : K[X]) (S : Finset I), P.natDegree≤w → A≤S.card →
         (∀ i∈S, P.eval (x i)=(y i).eval z) → evalContact (evalZContact Q z) P=0 := by
   classical
   let mI (_ : I) := m
@@ -44,18 +44,18 @@ theorem mixed_first {K I : Type*} [Field K] [CharP K 2] [Fintype I]
   have hf : mixed 1 (∑ e, cC (f e)*kerDBasisPoly e.1)≤0 := by
     rw [mixed_le_iff]; simp [f,cC]
   let G := source 1 T u
-  obtain ⟨dg,gs,gw,gh⟩ := source_bounds (by omega : 0< w) u
+  obtain ⟨dg,gs,gw,gh⟩ := source_bounds (by omega : 0<w) u
   have ne : G≠0 := by
     intro hz; apply hu
-    rw [←read_source (by omega : 0< w) u]
+    rw [←read_source (by omega : 0<w) u]
     change B6402QuotientSpace.read w W s 1 T G=0
     rw [hz]; funext j; simp [B6402QuotientSpace.read,coord]
   have ord (i : I) : twOrdGE (localized (x i) (y i) (decode (width 1 T) u)) m := by
-    have h := kernel_contact mI kI x y f (by omega : 0< w) (Nat.zero_le s) (Nat.zero_le T) hy hf (u,0) zero i
+    have h := kernel_contact mI kI x y f (by omega : 0<w) (Nat.zero_le s) (Nat.zero_le T) hy hf (u,0) zero i
     have hf0 : localized (x i) (y i) f = 0 := by simp [localized,f,locC]
     rw [hf0,zero_mul,sub_zero (G := LocalPoly (Polynomial K))] at h
     exact h
-  have seed : wYZ 1 G≤ T := by
+  have seed : wYZ 1 G≤T := by
     rw [wYZ_le_iff]
     intro k j i hn
     have h := (mixed_le_iff _ _ G).mp gh k j i hn
@@ -68,7 +68,7 @@ theorem first_6407 {K I : Type*} [Field K] [CharP K 2] [Fintype I]
     (n : Fintype.card I=2097152) (x : I ↪ K) (y : I → K[X]) (hy : ∀ i,(y i).natDegree≤1) :
     ∃ Q : ContactPoly (Polynomial K), Q≠0 ∧ contactDeriv Q=0 ∧ Q.natDegree≤2 ∧
       wdeg 1048575 Q≤26680841 ∧ wYZ 1 Q≤1902 ∧
-      ∀ (z : K) (P : K[X]) (S : Finset I), P.natDegree≤1048575 → 1482269≤ S.card →
+      ∀ (z : K) (P : K[X]) (S : Finset I), P.natDegree≤1048575 → 1482269≤S.card →
       (∀ i∈S, P.eval (x i)=(y i).eval z) → evalContact (evalZContact Q z) P=0 := by
   exact mixed_first x y hy 1048575 26680841 9 2 1482269 1902 (by decide +kernel) (by decide +kernel)
     (by decide +kernel) (by decide +kernel) (by rw [n]; decide +kernel)

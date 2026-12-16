@@ -1,5 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralPoleContacts6407
-import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceBetaSource6407
+import ProximityPrize.SubmissionBinaryLower.NativePlaceBranch6407
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
@@ -21,7 +21,7 @@ private theorem nz (a : K[X]) (an : a≠0) : planeMap a≠0 :=
 
 private theorem derivative_square_charge (x : K) (a b u : K[X]) (un : u≠0)
     (sq : u^2=(a*b).derivative) (n : ℕ)
-    (h : 2*n≤ a.rootMultiplicity x+b.rootMultiplicity x) : n≤ u.rootMultiplicity x := by
+    (h : 2*n≤a.rootMultiplicity x+b.rootMultiplicity x) : n≤u.rootMultiplicity x := by
   have an : a≠0 := fun z => pow_ne_zero 2 un (by rw [sq,z,zero_mul,derivative_zero])
   have bn : b≠0 := fun z => pow_ne_zero 2 un (by rw [sq,z,mul_zero,derivative_zero])
   have d : rationalDerivative (planeMap (a*b))=(planeMap u)^2 := by
@@ -32,15 +32,15 @@ private theorem derivative_square_charge (x : K) (a b u : K[X]) (un : u≠0)
   omega
 
 private theorem weighted_orders (x : K) {a b u v : E} (an : a≠0) (bn : b≠0)
-    (n m nn mm : ℤ) (aN : n≤ ord x a) (bN : m≤ ord x b)
-    (uN : u=0 ∨ nn≤ ord x u) (vN : v=0 ∨ mm≤ ord x v)
-    (sum : a*u+b*v≠0) : min (n+nn) (m+mm)≤ ord x (a*u+b*v) := by
-  have first : a*u=0 ∨ n+nn≤ ord x (a*u) := by
+    (n m nn mm : ℤ) (aN : n≤ord x a) (bN : m≤ord x b)
+    (uN : u=0 ∨ nn≤ord x u) (vN : v=0 ∨ mm≤ord x v)
+    (sum : a*u+b*v≠0) : min (n+nn) (m+mm)≤ord x (a*u+b*v) := by
+  have first : a*u=0 ∨ n+nn≤ord x (a*u) := by
     by_cases z : u=0
     · exact Or.inl (by rw [z,mul_zero])
     rw [ord_mul x an z]
     exact Or.inr (add_le_add aN (uN.resolve_left z))
-  have second : b*v=0 ∨ m+mm≤ ord x (b*v) := by
+  have second : b*v=0 ∨ m+mm≤ord x (b*v) := by
     by_cases z : v=0
     · exact Or.inl (by rw [z,mul_zero])
     rw [ord_mul x bn z]
@@ -62,7 +62,7 @@ theorem native_three_shifted_wronskian_credit {D : KerD45Data} (S : KerD45Syzygy
     let P := planeMap (p+q*y)
     let Q := planeMap q
     let R := planeMap (r+q*y^2)
-    (P=0 ∨ 3≤ ord x P) ∧ 2≤ ord x Q ∧ (R=0 ∨ 4≤ ord x R) ∧
+    (P=0 ∨ 3≤ord x P) ∧ 2≤ord x Q ∧ (R=0 ∨ 4≤ord x R) ∧
       (V≠0 → (P=0 ∨ 7≤2*ord x P+ord x V) ∧
         5≤2*ord x Q+ord x V ∧ (R=0 ∨ 9≤2*ord x R+ord x V)) := by
   let x := BinaryIRSProfile.domain i
@@ -78,27 +78,27 @@ theorem native_three_shifted_wronskian_credit {D : KerD45Data} (S : KerD45Syzygy
     have h := (le_rootMultiplicity_iff bn).mpr (native_middle_contact (D:=D) i)
     rw [three] at h
     exact h
-  have cc (cn : c≠0) : 5≤ c.rootMultiplicity x := by
+  have cc (cn : c≠0) : 5≤c.rootMultiplicity x := by
     have h := (le_rootMultiplicity_iff cn).mpr (native_shifted_slope_contact i)
     rw [three] at h
     exact h
   have ps : P^2=(D.gj 2*c).derivative := (native_shifted_wronskians p q r y p2 q2 r2).1
   have rs : R^2=(D.gj 1*c).derivative := (native_shifted_wronskians p q r y p2 q2 r2).2
-  have P0 : planeMap P=0 ∨ 3≤ ord x (planeMap P) := by
+  have P0 : planeMap P=0 ∨ 3≤ord x (planeMap P) := by
     by_cases pn : P=0
     · exact Or.inl (by rw [pn,map_zero])
     have cn : c≠0 := fun z => pow_ne_zero 2 pn (by rw [ps,z,mul_zero,derivative_zero])
     right
     rw [ord_algebraMap]
     exact_mod_cast derivative_square_charge x (D.gj 2) c P pn ps 3 (by have h := cc cn; omega)
-  have R0 : planeMap R=0 ∨ 4≤ ord x (planeMap R) := by
+  have R0 : planeMap R=0 ∨ 4≤ord x (planeMap R) := by
     by_cases rn : R=0
     · exact Or.inl (by rw [rn,map_zero])
     have cn : c≠0 := fun z => pow_ne_zero 2 rn (by rw [rs,z,mul_zero,derivative_zero])
     right
     rw [ord_algebraMap]
     exact_mod_cast derivative_square_charge x (D.gj 1) c R rn rs 4 (by have h := cc cn; omega)
-  have Q0 : 2≤ ord x (planeMap q) := by
+  have Q0 : 2≤ord x (planeMap q) := by
     rw [ord_algebraMap]
     exact_mod_cast derivative_square_charge x (D.gj 2) (D.gj 1) q qn q2 2 (by omega)
   refine ⟨P0,Q0,R0,?_⟩
@@ -147,8 +147,8 @@ theorem native_three_shifted_wronskian_credit {D : KerD45Data} (S : KerD45Syzygy
     let bd := rationalDerivative (b*V)
     have qP : (planeMap q)^2*V=a*bd+b*ad := native_square_plane_q_product S q q2 (D.y i)
     have qN := mul_ne_zero (pow_ne_zero 2 (nz _ qn)) Vn
-    have a1 : 1≤ ord x a := by dsimp only [a]; rw [ord_algebraMap,A]; exact le_rfl
-    have b3 : 3≤ ord x b := by dsimp only [b]; rw [ord_algebraMap]; exact_mod_cast B
+    have a1 : 1≤ord x a := by dsimp only [a]; rw [ord_algebraMap,A]; exact le_rfl
+    have b3 : 3≤ord x b := by dsimp only [b]; rw [ord_algebraMap]; exact_mod_cast B
     obtain ⟨u,v⟩ := native_high_shifted_contacts S i (by omega)
     rw [three] at u v
     have h := weighted_orders x (nz _ D.g2_ne_zero) (nz _ bn) 1 3 4 2 a1 b3 v u (qP ▸ qN)

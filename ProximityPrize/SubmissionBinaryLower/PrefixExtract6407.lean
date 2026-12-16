@@ -1,5 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.PrefixBranch6407
-import ProximityPrize.SubmissionBinaryLower.GroupOfPrefixForestResultant6407
+import ProximityPrize.SubmissionBinaryLower.PrefixForestResultant6407
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
@@ -17,7 +17,7 @@ noncomputable def sectionTail (s : K[X]) : K[X] := s /ₘ X
 theorem sectionTail_eq (s : K[X]) : s=C (s.eval 0)+X*sectionTail s := by
   simpa [sectionTail,modByMonic_X] using (modByMonic_add_div s X).symm
 
-noncomputable def JetTree.reward : {h : ℕ}→ JetTree K[X] h→ K[X]→ℕ
+noncomputable def JetTree.reward : {h : ℕ}→JetTree K[X] h→K[X]→ℕ
   | 0,t,s => if t.1.eval 0=s.eval 0 then t.2 else 0
   | _+1,t,s => if t.1.eval 0=s.eval 0 then
       t.2.1+(t.2.2.map (fun child => child.reward (sectionTail s))).sum else 0
@@ -39,15 +39,15 @@ structure Extraction (B : ℕ) (p q : BiPoly K) (cap : ℕ) where
   trees : List (JetTree K[X] B)
   admissible : ∀ t∈trees,t.admissible baseRed
   distinct : trees.Pairwise (fun t u => baseRed t.center≠baseRed u.center)
-  mass : (trees.map JetTree.mass).sum≤ cap
+  mass : (trees.map JetTree.mass).sum≤cap
   left : ∀ t∈trees,t.satisfies X p
   right : ∀ t∈trees,t.satisfies X q
-  earns : ∀ s : K[X],p.eval s≠0 → commonEvalOrder p q s≤ B →
+  earns : ∀ s : K[X],p.eval s≠0 → commonEvalOrder p q s≤B →
     (trees.map (fun t => t.reward s)).sum=commonEvalOrder p q s
 
 structure ExtractionRoots (B : ℕ) (p q : BiPoly K) (cap : ℕ) where
   core : Extraction B p q cap
-  roots : ∀ y : K,0< B → (residue p).eval y=0 → (residue q).eval y=0 →
+  roots : ∀ y : K,0<B → (residue p).eval y=0 → (residue q).eval y=0 →
     ∃ t∈core.trees,t.center=C y
   exactRoots : ∀ t∈core.trees,∃ y : K,t.center=C y ∧
     OrdinaryOrder (shiftBi 0 y p) t.mass ∧ OrdinaryOrder (shiftBi 0 y q) t.mass ∧
@@ -61,8 +61,8 @@ private theorem sum_list_map {A : Type*} (T : Finset A) (f : A→ℕ) :
 section with common evaluation order at most B. -/
 noncomputable def extractForestRoots (B : ℕ) (p q : BiPoly K) (cap : ℕ)
     (pn : p≠0) (qn : q≠0)
-    (primitive : (residue p≠0 ∧ (residue p).natDegree≤ cap) ∨
-      (residue q≠0 ∧ (residue q).natDegree≤ cap)) :
+    (primitive : (residue p≠0 ∧ (residue p).natDegree≤cap) ∨
+      (residue q≠0 ∧ (residue q).natDegree≤cap)) :
     ExtractionRoots B p q cap := by
   classical
   induction B generalizing p q cap with
@@ -90,8 +90,8 @@ noncomputable def extractForestRoots (B : ℕ) (p q : BiPoly K) (cap : ℕ)
       ((root y.val).mp y.property).1 ((root y.val).mp y.property).2
     choose m v w props using ex
     have normalized (y : S) :
-        (residue (v y)≠0 ∧ (residue (v y)).natDegree≤ m y) ∨
-          (residue (w y)≠0 ∧ (residue (w y)).natDegree≤ m y) := by
+        (residue (v y)≠0 ∧ (residue (v y)).natDegree≤m y) ∨
+          (residue (w y)≠0 ∧ (residue (w y)).natDegree≤m y) := by
       rcases props y with ⟨_,op,oq,ex,ep,eq,_⟩
       exact ex.elim (fun t => Or.inl
         ⟨reduced_nonzero_of_exact _ _ _ op t ep,reduced_degree_le _ _ _ ep⟩)

@@ -32,7 +32,7 @@ private theorem affine_sum (n : ℕ) (A B C D : ℤ) :
     push_cast
     ring
 
-theorem sum6 (n A B C D : ℕ) (hB : ∀ j< n,B*j≤ A) (hD : ∀ j< n,D*j≤ C) :
+theorem sum6 (n A B C D : ℕ) (hB : ∀ j<n,B*j≤A) (hD : ∀ j<n,D*j≤C) :
     6*((∑ j∈Finset.range n,(A-B*j)*(C-D*j):ℕ):ℤ)=
       6*n*A*C-3*n*(n-1)*(A*D+B*C)+n*(n-1)*(2*n-1)*B*D := by
   have eq : ((∑ j∈Finset.range n,(A-B*j)*(C-D*j):ℕ):ℤ)=
@@ -49,7 +49,7 @@ theorem numeric (q : ℕ) (hq : q=1 ∨ q=2) :
     (ordinary q m : ℤ)=14176453540506000*(q:ℤ)-40504500*(q-1) ∧
     (ordinary q (m+s) : ℤ)=18387551820767250*(q:ℤ)-52536375*(q-1) ∧
     (ordinary q (m+3*s) : ℤ)=28450323385977250*(q:ℤ)-81287625*(q-1) := by
-  have qcap (j : ℕ) (hj : j≤12761) : q*j≤ seed q+1 := by
+  have qcap (j : ℕ) (hj : j≤12761) : q*j≤seed q+1 := by
     have h := Nat.mul_le_mul_left q (show j≤350000000 by omega)
     unfold seed
     rw [Nat.mul_comm 350000000]
@@ -76,7 +76,7 @@ theorem numeric (q : ℕ) (hq : q=1 ∨ q=2) :
 /-- The exact finite-dimensional surplus for every selected profile with
 33,000 units of exceptional charge. -/
 theorem surplus (q E F : ℕ) (hq : q=1 ∨ q=2) (_sites : E+F≤2097152) (charge : E+3*F=33000) :
-    (2097152-E-F)*ordinary q m+E*ordinary q (m+s)+F*ordinary q (m+3*s)+E*tailFee q< cols q := by
+    (2097152-E-F)*ordinary q m+E*ordinary q (m+s)+F*ordinary q (m+3*s)+E*tailFee q<cols q := by
   obtain ⟨c,a,b,f⟩ := numeric q hq
   have ecap : E≤33000 := by omega
   have e₁ : (E:ℤ)≤33000 := by exact_mod_cast ecap

@@ -1,6 +1,6 @@
-import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceNonzeroSquareContacts6407
+import ProximityPrize.SubmissionBinaryLower.NativePlacePureSquareData6407
 import ProximityPrize.SubmissionBinaryLower.NativePlaceBetaAuxiliary6407
-import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionNormalized6432
+import ProximityPrize.SubmissionBinaryLower.NativePlaceBetaZeroLevel6407
 set_option Elab.async false
 
 -- merged module NativePlaceNonflatRatioData6407
@@ -33,7 +33,7 @@ structure NativeNonflatRatioData {D : KerD45Data} (S : KerD45Syzygy D) (q : K[X]
   numerator_denominator_coprime : IsCoprime num den
   derivative_ne : (num*den).derivative≠0
   wronskian_form : planeMap q=(planeMap auxiliary/planeMap Ndom)*(planeMap num)^2
-  auxiliary_high_roots : ∀ i : I, 2≤ D.k i → auxiliary.eval (BinaryIRSProfile.domain i)=0
+  auxiliary_high_roots : ∀ i : I, 2≤D.k i → auxiliary.eval (BinaryIRSProfile.domain i)=0
   auxiliary_degree : spatialDegree (planeMap auxiliary/planeMap Ndom)=
     spatialDegree (rationalOdd (nativeBetaCoefficient D))-2*(den.natDegree:ℤ)
   derivative_degree : 2*((num*den).derivative.natDegree:ℤ)+
@@ -45,7 +45,7 @@ structure NativeNonflatRatioData {D : KerD45Data} (S : KerD45Syzygy D) (q : K[X]
 /-- The actual nonflat ratio produces the polynomial derivative payer and
 the native degree at infinity bound. -/
 theorem native_nonflat_ratio_data {D : KerD45Data} (S : KerD45Syzygy D) (p0 : S.P0=0)
-    (bn : D.gj 1≠0) (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<469000)
+    (bn : D.gj 1≠0) (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<447200)
     (q r : K[X]) (qn : q≠0)
     (q2 : q^2=(D.gj 2*D.gj 1).derivative) (r2 : r^2=(D.gj 1*D.gj 0).derivative)
     (O_ne : rationalOdd (nativeBetaCoefficient D)≠0)
@@ -82,9 +82,9 @@ theorem native_nonflat_ratio_data {D : KerD45Data} (S : KerD45Syzygy D) (p0 : S.
     have la := D.natDegree_gj_le 2
     have lb := D.natDegree_gj_le 1
     have lo := D.hWF_lo
-    change a.natDegree≤ D.W_F+1-5242875 at la
-    change b.natDegree≤ D.W_F+1-3145725 at lb
-    change 5242875≤ D.W_F+1 at lo
+    change a.natDegree≤D.W_F+1-5242875 at la
+    change b.natDegree≤D.W_F+1-3145725 at lb
+    change 5242875≤D.W_F+1 at lo
     have productDegree : (a*b).natDegree=a.natDegree+b.natDegree := natDegree_mul D.g2_ne_zero bn
     change spatialDegree (planeMap (a*b)/planeMap Ndom)≤_
     rw [spatialDegree_div (nz _ abn) Mne,spatialDegree_algebraMap,spatialDegree_algebraMap,
@@ -107,12 +107,12 @@ theorem native_nonflat_ratio_data {D : KerD45Data} (S : KerD45Syzygy D) (p0 : S.
     dsimp only [ell]
     omega
   have qDegree : (q.natDegree:ℤ)=1048576+φ := by
-    have dom : spatialDegree (lam*f)< spatialDegree (planeMap Ndom*O^2) := by
+    have dom : spatialDegree (lam*f)<spatialDegree (planeMap Ndom*O^2) := by
       rw [spatialDegree_mul lamNe fne,lamDegree,zero_add,spatialDegree_mul Mne (pow_ne_zero 2 O_ne),
         spatialDegree_algebraMap,locator_degree,spatialDegree_pow O_ne,Nat.cast_ofNat]
-      change D.W_F+1-5242875+2*(D.n0+D.n1)<469000 at width
+      change D.W_F+1-5242875+2*(D.n0+D.n1)<447200 at width
       have lo := D.hWF_lo
-      change 5242875≤ D.W_F+1 at lo
+      change 5242875≤D.W_F+1 at lo
       dsimp only [ell,t] at lower fw
       change spatialDegree f<2097152+2*φ
       omega
@@ -159,16 +159,16 @@ theorem native_nonflat_ratio_data {D : KerD45Data} (S : KerD45Syzygy D) (p0 : S.
   have ye := congrArg spatialDegree yf
   rw [spatialDegree_mul lamNe fne,lamDegree,zero_add,spatialDegree_mul (pow_ne_zero 2 O₀n) (nz _ Yn),
     spatialDegree_pow O₀n,O₀deg,spatialDegree_algebraMap,Nat.cast_ofNat] at ye
-  have Ylow : 4*e.natDegree+1≤ Y₀.natDegree := by
+  have Ylow : 4*e.natDegree+1≤Y₀.natDegree := by
     have d : Y₀.derivative≠0 := by rw [Yd]; exact mul_ne_zero (C_ne_zero.mpr lamCoeffNe) (pow_ne_zero _ en)
     have ld : Y₀.natDegree≠0 := fun z => d (derivative_of_natDegree_zero z)
     have h := natDegree_derivative_lt ld
     rw [Yd,natDegree_mul (C_ne_zero.mpr lamCoeffNe) (pow_ne_zero _ en),natDegree_C,natDegree_pow,zero_add] at h
     omega
-  have phiUpper : φ≤ t := by omega
+  have phiUpper : φ≤t := by omega
   obtain ⟨low,high,low0,low4,hd,split⟩ := native_locator_power_split 2 (by decide)
   have dCap := beta_level_derivative_cap 2 Ndom low high d e Y₀ ⟨low0,low4⟩ en hd split rfl
-  change (d*e).derivative.natDegree≤ e.natDegree+Y₀.natDegree/4 at dCap
+  change (d*e).derivative.natDegree≤e.natDegree+Y₀.natDegree/4 at dCap
   have degBound : 2*((d*e).derivative.natDegree:ℤ)+φ≤4*(e.natDegree:ℤ)+t := by omega
   have planeBound : 5*max 0 (spatialDegree (planeValue S)-1048575)≤2*(t-φ) := by
     by_cases z : planeValue S=0
@@ -193,10 +193,10 @@ theorem native_nonflat_ratio_data {D : KerD45Data} (S : KerD45Syzygy D) (p0 : S.
     have pc := D.two_mul_natDegree_Pj_le 0
     have lb := D.natDegree_gj_le 1
     have lc := D.natDegree_gj_le 0
-    change 2*(D.Pj 1).natDegree≤ D.W_F-2097150 at pb
-    change 2*(D.Pj 0).natDegree≤ D.W_F at pc
-    change b.natDegree≤ D.W_F+1-3145725 at lb
-    change c.natDegree≤ D.W_F+1-1048575 at lc
+    change 2*(D.Pj 1).natDegree≤D.W_F-2097150 at pb
+    change 2*(D.Pj 0).natDegree≤D.W_F at pc
+    change b.natDegree≤D.W_F+1-3145725 at lb
+    change c.natDegree≤D.W_F+1-1048575 at lc
     have dProduct : (product.natDegree : ℤ)≤7340024+2*t := by
       unfold product
       have le := natDegree_add_le (b*(D.Pj 0).comp (X^2)) (c*(D.Pj 1).comp (X^2))
@@ -204,7 +204,7 @@ theorem native_nonflat_ratio_data {D : KerD45Data} (S : KerD45Syzygy D) (p0 : S.
       have right := natDegree_mul_le (p := c) (q := (D.Pj 1).comp (X^2))
       rw [natDegree_comp_X_sq] at left right
       have low := D.hWF_lo
-      change 5242875≤ D.W_F+1 at low
+      change 5242875≤D.W_F+1 at low
       dsimp only [t]
       omega
     norm_num only [Nat.cast_ofNat] at Edeg
@@ -265,7 +265,7 @@ private theorem high_miss_price {D : KerD45Data} (S : KerD45Syzygy D) (p q r n d
     (bn : D.gj 1≠0) (qn : q≠0) (dn : d≠0) (vRep : planeValue S=planeMap n/planeMap d)
     (p2 : p^2=(D.gj 2*D.gj 0).derivative) (q2 : q^2=(D.gj 2*D.gj 1).derivative)
     (r2 : r^2=(D.gj 1*D.gj 0).derivative) (centre : planeMap r=planeMap q*(planeValue S)^2)
-    (i : I) (hi : 2≤ D.k i) (small : D.k i≤4) (miss : i∈nativeHighMiss D n d) :
+    (i : I) (hi : 2≤D.k i) (small : D.k i≤4) (miss : i∈nativeHighMiss D n d) :
     5*((d.rootMultiplicity (BinaryIRSProfile.domain i):ℤ)+1)≤2*(q.rootMultiplicity (BinaryIRSProfile.domain i):ℤ) := by
   let x := BinaryIRSProfile.domain i
   let v := planeValue S
@@ -319,8 +319,8 @@ private theorem high_miss_price {D : KerD45Data} (S : KerD45Syzygy D) (p q r n d
   rw [←Vq,V₀ord] at cr
   have cOrder := (le_rootMultiplicity_iff hn).mpr (native_horizontal_slope_contact_flat_lift i small y jets)
   have bOrder := (le_rootMultiplicity_iff bn).mpr (native_middle_contact (D := D) i)
-  change 2*D.k i-1≤ h.rootMultiplicity x at cOrder
-  change 2*D.k i-3≤ B.rootMultiplicity x at bOrder
+  change 2*D.k i-1≤h.rootMultiplicity x at cOrder
+  change 2*D.k i-3≤B.rootMultiplicity x at bOrder
   have ro := congrArg (ord x) unshifted
   rw [ord_algebraMap,ord_mul _ (nz _ qn) (pow_ne_zero 2 V₀n),ord_pow _ V₀n,ord_algebraMap,V₀ord] at ro
   change 5*((d.rootMultiplicity x:ℤ)+1)≤2*(q.rootMultiplicity x:ℤ)
@@ -364,10 +364,10 @@ private theorem pole_price {D : KerD45Data} (S : KerD45Syzygy D) (q r n d : K[X]
     ord_pow _ vn,ord_algebraMap,ord_algebraMap,vOrd] at ordEq
   omega
 
-private theorem divisor_price (cost theta aux tau der : ℤ) (tau0 : 0≤ tau) (der0 : 0≤ der)
-    (qForm : theta=aux+2*tau) (costBound : 5*cost≤2*theta) (contact : 0< tau→ tau-1≤ der) :
-    cost≤ max 0 aux+der := by
-  by_cases h : 0< tau
+private theorem divisor_price (cost theta aux tau der : ℤ) (tau0 : 0≤tau) (der0 : 0≤der)
+    (qForm : theta=aux+2*tau) (costBound : 5*cost≤2*theta) (contact : 0<tau→tau-1≤der) :
+    cost≤max 0 aux+der := by
+  by_cases h : 0<tau
   · have := contact h
     omega
   · omega
@@ -413,10 +413,10 @@ theorem native_nonflat_plane_cost {D : KerD45Data} (S : KerD45Syzygy D) (dataq :
     norm_num only [Nat.cast_ofNat] at e
     exact e
   have contact (x : L) (h : 0<(P₀.rootMultiplicity x:ℤ)) :
-      (P₀.rootMultiplicity x:ℤ)-1≤ diff.rootMultiplicity x := by
+      (P₀.rootMultiplicity x:ℤ)-1≤diff.rootMultiplicity x := by
     have e := rootMultiplicity_sub_one_le_derivative_rootMultiplicity_of_ne_zero (P₀*Q₀) x diffNe
     rw [rootMultiplicity_mul (mul_ne_zero (nz _ data.num_ne) (nz _ data.den_ne))] at e
-    change P₀.rootMultiplicity x+Q₀.rootMultiplicity x-1≤ diff.rootMultiplicity x at e
+    change P₀.rootMultiplicity x+Q₀.rootMultiplicity x-1≤diff.rootMultiplicity x at e
     omega
   let cost (x : L) : ℤ := (d₀.rootMultiplicity x:ℤ)+(if x∈miss then 1 else 0)
   have lowerCost (x : L) : 5*cost x≤2*(q₀.rootMultiplicity x:ℤ) := by
@@ -450,7 +450,7 @@ theorem native_nonflat_plane_cost {D : KerD45Data} (S : KerD45Syzygy D) (dataq :
   rw [part,Finset.sum_add_distrib,←Nat.cast_sum,←Nat.cast_sum] at all
   have diffDeg := sum_multiplicities_le_degree diff sites
   have diffDeg' : diff.natDegree=(data.num*data.den).derivative.natDegree := by rw [df,natDegree_map_eq_of_injective (jK).injective]
-  have auxLower (x : L) : -(if x∈low then (1:ℤ) else 0)≤ ord x aux := by
+  have auxLower (x : L) : -(if x∈low then (1:ℤ) else 0)≤ord x aux := by
     unfold aux
     rw [ord_fraction _ (nz _ data.auxiliary_ne) (nz _ Mn)]
     by_cases original : ∃ i : I,jK (BinaryIRSProfile.domain i)=x
@@ -460,7 +460,7 @@ theorem native_nonflat_plane_cost {D : KerD45Data} (S : KerD45Syzygy D) (dataq :
       unfold A₀ M₀
       simp only [←eq_rootMultiplicity_map (jK).injective]
       rw [locator_order_one_for_ratio i,Nat.cast_one]
-      by_cases hi : 2≤ D.k i
+      by_cases hi : 2≤D.k i
       · have positive := (rootMultiplicity_pos data.auxiliary_ne).mpr (data.auxiliary_high_roots i hi)
         split_ifs <;> omega
       · have here : lift i∈low := Finset.mem_map.mpr ⟨i,Finset.mem_sdiff.mpr ⟨Finset.mem_univ _,
@@ -471,7 +471,7 @@ theorem native_nonflat_plane_cost {D : KerD45Data} (S : KerD45Syzygy D) (dataq :
       change M₀.eval x≠0 at h
       rw [rootMultiplicity_eq_zero h,Nat.cast_zero,sub_zero]
       split_ifs <;> omega
-  have negBudget : (ratModel aux).denom.natDegree≤ low.card := by
+  have negBudget : (ratModel aux).denom.natDegree≤low.card := by
     let support := (ratModel aux).denom.roots.toFinset
     have e := sum_neg_ord_eq_denom_degree aux support Finset.Subset.rfl
     have lo (x : L) (_ : x∈support) : (-ord x aux).toNat ≤ (if x∈low then 1 else 0) := by

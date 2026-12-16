@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaCompanion6407
+import ProximityPrize.SubmissionBinaryLower.NativeAlphaCompanion6407
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaFirstDegrees6407
 set_option Elab.async false
 
@@ -26,7 +26,7 @@ private theorem Mn : planeMap Ndom≠0 := nz _ (fun z => by
   omega)
 
 theorem second_Q_degree (A : NativeAlphaData s p q R T) (bn : D.gj 1≠0)
-    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<469000) :
+    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<447200) :
     A.Q≠0 ∧ spatialDegree A.Q=1048576+spatialDegree (rationalOdd A.layer.next) := by
   let M := planeMap Ndom
   let lam := planeMap (C (Ndom.coeff 1))
@@ -53,11 +53,11 @@ theorem second_Q_degree (A : NativeAlphaData s p q R T) (bn : D.gj 1≠0)
   have yn : planeMap A.Y≠0 := nz _ (alphaY_separable (c:=C A.eta) A.layer.coprime).ne_zero
   rw [fa,spatialDegree_mul (pow_ne_zero _ fn) yn,spatialDegree_pow fn,spatialDegree_algebraMap] at fcap
   have fmin := A.odd_source_degree_lower bn
-  change -((D.n0+D.n1:ℕ):ℤ)≤ spatialDegree u at fmin
+  change -((D.n0+D.n1:ℕ):ℤ)≤spatialDegree u at fmin
   have lo := D.hWF_lo
-  change 5242875≤ D.W_F+1 at lo
-  change D.W_F+1-5242875+2*(D.n0+D.n1)<469000 at width
-  have step : spatialDegree (lam*f)< spatialDegree (M*u^2) := by
+  change 5242875≤D.W_F+1 at lo
+  change D.W_F+1-5242875+2*(D.n0+D.n1)<447200 at width
+  have step : spatialDegree (lam*f)<spatialDegree (M*u^2) := by
     rw [ed,ud]
     omega
   have h := spatialDegree_add_of_lt (mul_ne_zero ln fn) (mul_ne_zero Mn (pow_ne_zero _ un)) step
@@ -70,7 +70,7 @@ theorem second_Q_degree (A : NativeAlphaData s p q R T) (bn : D.gj 1≠0)
 
 theorem second_G_degree (A : NativeAlphaData s p q R T)
     (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
-    (bn : D.gj 1≠0) (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<469000) :
+    (bn : D.gj 1≠0) (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<447200) :
     A.secondG B≠0 ∧ (A.secondG B).natDegree=524288+B.den.natDegree := by
   obtain ⟨qn,eq⟩ := A.second_Q_degree bn width
   have e : A.Q=B.next*(planeMap (A.secondG B))^2 := B.wronskian
@@ -86,7 +86,7 @@ theorem second_G_degree (A : NativeAlphaData s p q R T)
 theorem second_plane_degree_cap (A : NativeAlphaData s p q R T)
     (bn : D.gj 1≠0) (qn : q≠0) (Rn : R≠0)
     (p2 : p^2=(D.gj 2*D.gj 0).derivative) (q2 : q^2=(D.gj 2*D.gj 1).derivative)
-    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<469000) :
+    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<447200) :
     let a : ℤ := (D.gj 2).natDegree
     let t : ℤ := (D.W_F:ℤ)-5242874
     let d1 := spatialDegree A.layer.next
@@ -95,7 +95,7 @@ theorem second_plane_degree_cap (A : NativeAlphaData s p q R T)
     let phi := spatialDegree (rationalOdd (nativeBetaCoefficient D))
     let e := max 0 (spatialDegree (planeValue s)-wY)
     let x := a+spatialDegree R+fo-d1-dy
-    2*x≤ t-2 ∨ 4*x≤2*(a+t-phi)-e-7 := by
+    2*x≤t-2 ∨ 4*x≤2*(a+t-phi)-e-7 := by
   let a := planeMap (D.gj 2)
   let v := planeValue s
   let v₀ := planeMap p/planeMap q
@@ -137,9 +137,9 @@ theorem second_plane_degree_cap (A : NativeAlphaData s p q R T)
     have h := congrArg spatialDegree ld
     rw [spatialDegree_pow ln,spatialDegree_algebraMap,natDegree_comp_X_sq] at h
     have f := D.two_mul_natDegree_Pj_le 2
-    change 2*(D.Pj 2).natDegree≤ D.W_F-4*wY at f
+    change 2*(D.Pj 2).natDegree≤D.W_F-4*wY at f
     have wf := D.hWF_lo
-    change 5242875≤ D.W_F+1 at wf
+    change 5242875≤D.W_F+1 at wf
     omega
   have p_nonzero (rn : right≠0) : p≠0 := fun z => rn (by
     unfold right v₀
@@ -155,8 +155,8 @@ theorem second_plane_degree_cap (A : NativeAlphaData s p q R T)
       spatialDegree_algebraMap,spatialDegree_algebraMap] at d
     change 2*spatialDegree right+1≤((D.gj 2).natDegree:ℤ)+(p.natDegree-q.natDegree:ℤ) at d
     omega
-  have maxB : (left≠0 ∧ spatialDegree term≤ spatialDegree left) ∨
-      (right≠0 ∧ spatialDegree term≤ spatialDegree right) := by
+  have maxB : (left≠0 ∧ spatialDegree term≤spatialDegree left) ∨
+      (right≠0 ∧ spatialDegree term≤spatialDegree right) := by
     by_cases lz : left=0
     · have rn : right≠0 := fun z => tn (by rw [sum,lz,z,zero_add])
       exact Or.inr ⟨rn,by rw [sum,lz,zero_add]⟩

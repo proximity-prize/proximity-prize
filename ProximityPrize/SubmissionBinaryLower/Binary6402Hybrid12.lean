@@ -1,12 +1,12 @@
 import ProximityPrize.SubmissionBinaryLower.Binary6402FarkasVerifier
 import ProximityPrize.SubmissionBinaryLower.B6401Params
 import ProximityPrize.SubmissionBinaryLower.B6401ListAndMCA
-import ProximityPrize.SubmissionBinaryLower.GroupOfP64Light
+import ProximityPrize.SubmissionBinaryLower.P64Light
 import ProximityPrize.SubmissionBinaryLower.P64Aux
 import ProximityPrize.SubmissionBinaryLower.P64Charging
-import ProximityPrize.SubmissionBinaryLower.GroupOfP64C7All
+import ProximityPrize.SubmissionBinaryLower.P64C7All
 import ProximityPrize.SubmissionBinaryLower.P64C7ProfileArithmetic
-import ProximityPrize.SubmissionBinaryLower.GroupOfP64C7All
+import ProximityPrize.SubmissionBinaryLower.P64C6All
 import Mathlib.Tactic
 set_option Elab.async false
 

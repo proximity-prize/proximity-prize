@@ -1,6 +1,6 @@
-import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceOddLocal6407
-import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceOddLocal6407
-import ProximityPrize.SubmissionBinaryLower.GroupOfHomogeneousShearDivisibility6407
+import ProximityPrize.SubmissionBinaryLower.NativePlaceDerivative6407
+import ProximityPrize.SubmissionBinaryLower.NativePlaceOddCharge6407
+import ProximityPrize.SubmissionBinaryLower.HomogeneousShearDivisibility6407
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
@@ -93,7 +93,7 @@ theorem reduced_leading_degree_even_budgets [IsAlgClosed L]
     (lowerTotal : ℤ) (hTotal : lowerTotal≤∑ x∈aggregate, ((p.map f).rootMultiplicity x : ℤ)) :
     ((denominator p).natDegree : ℤ)+
       (∑ x∈explicit, ((lower x : ℤ)-((lower x%2:ℕ):ℤ)))+
-      (lowerTotal-aggregate.card)≤ p.natDegree := by
+      (lowerTotal-aggregate.card)≤p.natDegree := by
   let a := p.map f
   let points := explicit ∪ aggregate
   let all := points ∪ a.roots.toFinset
@@ -103,7 +103,7 @@ theorem reduced_leading_degree_even_budgets [IsAlgClosed L]
     apply Finset.sum_le_sum
     intro x hx
     have h := hLower x hx
-    change lower x≤ a.rootMultiplicity x at h
+    change lower x≤a.rootMultiplicity x at h
     dsimp only [evenOrder]
     omega
   have agg : lowerTotal-aggregate.card ≤ ∑ x∈aggregate, evenOrder x := by

@@ -32,7 +32,7 @@ def rhs (src : Array Row) (ws : Weights) : ℚ :=
   (ws.map fun w => w.2 * (src[w.1]?.getD ⟨[],0⟩).bound).sum
 
 def certifies (n : ℕ) (src : Array Row) (ws : Weights) (target : Row) (strict : Bool) : Bool :=
-  ws.all (fun w => decide (0≤ w.2)) &&
+  ws.all (fun w => decide (0≤w.2)) &&
   decide (∀ j : Fin n, coeff target j.val ≤ dualCoeff src ws j.val) &&
   (if strict then decide (rhs src ws < target.bound) else decide (rhs src ws ≤ target.bound))
 
@@ -49,7 +49,7 @@ def fmRhsF (rs : List (ℚ × Row)) : ℚ :=
   rs.foldl (fun a p => a + p.1 * p.2.bound) 0
 
 def fmCertifiesF (n : ℕ) (src : Array Row) (ws : Weights) (target : Row) (strict : Bool) : Bool :=
-  ws.all (fun w => decide (0≤ w.2)) &&
+  ws.all (fun w => decide (0≤w.2)) &&
   decide (∀ j : Fin n, fmCoeffF target j.val ≤ fmDualCoeffF (fmRowsOf src ws) j.val) &&
   (if strict then decide (fmRhsF (fmRowsOf src ws) < target.bound)
     else decide (fmRhsF (fmRowsOf src ws) ≤ target.bound))
@@ -104,7 +104,7 @@ theorem fm_certifies_eq (n : ℕ) (src : Array Row) (ws : Weights) (target : Row
   rw [decide_eq_decide.mpr h1, fm_rhs_eq]
 
 private theorem accumulated_bound {n : ℕ} (src : Array Row) (ws : Weights) (x : Fin n → ℚ)
-    (hn : ∀ w∈ws, 0≤ w.2)
+    (hn : ∀ w∈ws, 0≤w.2)
     (input : ∀ r∈src.toList, lhs r x ≤ r.bound) :
     dot (fun j => dualCoeff src ws j.val) x ≤ rhs src ws := by
   induction ws with
@@ -112,9 +112,9 @@ private theorem accumulated_bound {n : ℕ} (src : Array Row) (ws : Weights) (x 
   | cons w rest ih =>
     have tail := ih (fun v hv => hn v (List.mem_cons_of_mem _ hv))
     have hrow : lhs (src[w.1]?.getD ⟨[],0⟩) x ≤ (src[w.1]?.getD ⟨[],0⟩).bound := by
-      by_cases hi : w.1< src.size
+      by_cases hi : w.1<src.size
       · simpa [hi] using input src[w.1] (by simp)
-      · simp [Array.getElem?_eq_none (by omega : src.size≤ w.1),lhs,dot,coeff]
+      · simp [Array.getElem?_eq_none (by omega : src.size≤w.1),lhs,dot,coeff]
     have onestep := mul_le_mul_of_nonneg_left hrow (hn w List.mem_cons_self)
     simp only [dualCoeff,rhs,List.map_cons,List.sum_cons] at *
     change (∑ j, (w.2 * coeff (src[w.1]?.getD ⟨[],0⟩) j.val + _) * x j) ≤ _
@@ -123,7 +123,7 @@ private theorem accumulated_bound {n : ℕ} (src : Array Row) (ws : Weights) (x 
 
 theorem sound {n : ℕ} (src : Array Row) (ws : Weights) (target : Row) (strict : Bool)
     (checked : certifies n src ws target strict = true) (x : Fin n → ℚ)
-    (xnonneg : ∀ j, 0≤ x j) (input : ∀ r∈src.toList, lhs r x ≤ r.bound) :
+    (xnonneg : ∀ j, 0≤x j) (input : ∀ r∈src.toList, lhs r x ≤ r.bound) :
     if strict then lhs target x < target.bound else lhs target x ≤ target.bound := by
   unfold certifies at checked
   simp only [Bool.and_eq_true, List.all_eq_true, decide_eq_true_eq] at checked

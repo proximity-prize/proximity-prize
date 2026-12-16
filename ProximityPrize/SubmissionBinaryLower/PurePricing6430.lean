@@ -30,19 +30,19 @@ private theorem pure_resultant {D : KerD45Data} {s : KerD45Syzygy D} {p q r : K[
     spatialDegree_algebraMap,natDegree_C,locator_degree] at e
   have lo := D.hWF_lo
   have hi := D.natDegree_ResY_le_col1
-  change 5242875≤ D.W_F+1 at lo
+  change 5242875≤D.W_F+1 at lo
   change D.ResY.natDegree≤8*D.W_F-20971500+4+(D.gj 2).natDegree at hi
   clear * - e hi lo; omega
 
 private theorem pure_arithmetic (k a t n m v z : ℤ) (hn : 0 ≤ n) (hm : 0 ≤ m) (hv : 0 ≤ v)
     (resultant : 10*k-2*a ≤ 8*t-2097176) (lower : -n ≤ k)
     (finite : 3*a ≤ 10*k+9*(n+m)+4*n-27*v) (den : z ≤ k + 2*n + m) :
-    261608000000 < 1000000*t+1915500*n+956700*m-964400*v-175100*z := by
+    261054000000 < 1000000*t+2075927*n+1037751*m-1036757*v-143887*z := by
   linarith
 
 theorem pure_pricing6430 : PureSquarePricing := by
   intro u₀ u₁ q hq f window geom gate plane S P Az native gap z hz d low s p0 bn flat den red stable
-  apply payment_of_square_beta6430 hq window (Nat.le_of_lt_succ geom.plane6408) geom.middle38 native gap d low den red stable
+  apply payment_of_square_beta6430 hq window plane native gap d low den red stable
   obtain ⟨p,Q,r,data,qn,_,p2,q2,r2,_,finite⟩ :=
     low_representative_pure_square_rows d low geom s p0 bn flat
   have lower := data.root_degree_lower6430 bn qn p2 q2 r2 low.orderCap d.primitiveFibre
@@ -52,6 +52,6 @@ theorem pure_pricing6430 : PureSquarePricing := by
   exact pure_arithmetic _ _ _ _ _ _ _ (Int.natCast_nonneg _) (Int.natCast_nonneg _)
     (Int.natCast_nonneg _) (pure_resultant data) lower finite zle
 
-theorem native_pricing6430 (close : Close47) : JetStabilizedPricing := ⟨native_cases6430 pure_pricing6430,close⟩
+theorem native_pricing6430 : JetStabilizedPricing := native_cases6430 pure_pricing6430
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativeLabelAssembly

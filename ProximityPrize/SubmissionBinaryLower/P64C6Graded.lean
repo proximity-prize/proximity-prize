@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionBinaryLower.GroupOfP64C6Theta
+import ProximityPrize.SubmissionBinaryLower.P64C6Theta
 set_option Elab.async false
 
 /-!

@@ -50,9 +50,9 @@ theorem native_beta_coefficient_degree {D : KerD45Data} (bn : D.gj 1≠0) :
   have h₁ := D.natDegree_gj_le 1
   have h₂ := D.natDegree_gj_le 2
   have wf := D.hWF_lo
-  change (D.gj 1).natDegree≤ D.W_F+1-3145725 at h₁
-  change (D.gj 2).natDegree≤ D.W_F+1-5242875 at h₂
-  change 5242875≤ D.W_F+1 at wf
+  change (D.gj 1).natDegree≤D.W_F+1-3145725 at h₁
+  change (D.gj 2).natDegree≤D.W_F+1-5242875 at h₂
+  change 5242875≤D.W_F+1 at wf
   unfold nativeBetaCoefficient
   rw [spatialDegree_div (nz _ (mul_ne_zero D.g2_ne_zero bn)) Mn,
     spatialDegree_algebraMap,spatialDegree_algebraMap,locator_degree,natDegree_mul D.g2_ne_zero bn]
@@ -60,7 +60,7 @@ theorem native_beta_coefficient_degree {D : KerD45Data} (bn : D.gj 1≠0) :
 
 theorem native_nonsquare_q_degree {D : KerD45Data} (bn : D.gj 1≠0)
     (q : K[X]) (qn : q≠0) (q2 : q^2=(D.gj 2*D.gj 1).derivative)
-    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<469000)
+    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<447200)
     (On : rationalOdd (nativeBetaCoefficient D)≠0) :
     (q.natDegree:ℤ)=1048576+spatialDegree (rationalOdd (nativeBetaCoefficient D)) := by
   let a := D.gj 2
@@ -84,11 +84,11 @@ theorem native_nonsquare_q_degree {D : KerD45Data} (bn : D.gj 1≠0)
   change (((D.n2+D.n3):ℕ):ℤ)≤2097152+spatialDegree O at lower
   have part := D.n_sum_eq_N
   change D.n0+D.n1+D.n2+D.n3=2097152 at part
-  change D.W_F+1-5242875+2*(D.n0+D.n1)<469000 at width
+  change D.W_F+1-5242875+2*(D.n0+D.n1)<447200 at width
   have wf := D.hWF_lo
-  change 5242875≤ D.W_F+1 at wf
+  change 5242875≤D.W_F+1 at wf
   have bdd : spatialDegree f≤2*((D.W_F:ℤ)-5242874)-2 := native_beta_coefficient_degree bn
-  have dom : spatialDegree (lam*f)< spatialDegree (planeMap Ndom*O^2) := by
+  have dom : spatialDegree (lam*f)<spatialDegree (planeMap Ndom*O^2) := by
     rw [spatialDegree_mul ln fn,ld,zero_add,spatialDegree_mul Mn (pow_ne_zero _ On),
       spatialDegree_algebraMap,locator_degree,spatialDegree_pow On]
     change spatialDegree f<2097152+2*spatialDegree O
@@ -104,7 +104,7 @@ theorem native_nonsquare_q_degree {D : KerD45Data} (bn : D.gj 1≠0)
 
 theorem rational_derivative_spatial_degree_le {F : Type*} [Field F] [CharP F 2] [PerfectRing F 2]
     (v : FractionRing F[X]) (d : rationalDerivative v≠0) :
-    spatialDegree (rationalDerivative v)≤ spatialDegree v-1 := by
+    spatialDegree (rationalDerivative v)≤spatialDegree v-1 := by
   obtain ⟨p,q,qn,eq⟩ := IsFractionRing.div_surjective F[X] v
   have qN := nonZeroDivisors.ne_zero qn
   have nn (P : F[X]) (pn : P≠0) : algebraMap F[X] (FractionRing F[X]) P≠0 :=
@@ -166,7 +166,7 @@ theorem native_differentiated_degree_upper {D : KerD45Data} (bn : D.gj 1≠0)
     have o := natDegree_C_mul_X_pow_le c₀ 1
     rw [pow_one] at o
     exact max_le (o.trans (by decide)) (natDegree_C_mul_X_pow_le c₁ 2)
-  have qlim : spatialDegree q₀≤ t := by
+  have qlim : spatialDegree q₀≤t := by
     have l := congrArg spatialDegree qsq
     rw [spatialDegree_pow q₀n] at l
     by_cases z : tail=0
@@ -181,7 +181,7 @@ theorem native_differentiated_degree_upper {D : KerD45Data} (bn : D.gj 1≠0)
       omega
   have cap := rational_derivative_spatial_degree_le (q₀*O) (UD ▸ dn)
   rw [←UD,spatialDegree_mul q₀n On] at cap
-  change spatialDegree U≤ t+spatialDegree O
+  change spatialDegree U≤t+spatialDegree O
   omega
 
 theorem native_differentiated_polar_cap {D : KerD45Data} (S : KerD45Syzygy D)
@@ -197,7 +197,7 @@ theorem native_differentiated_polar_cap {D : KerD45Data} (S : KerD45Syzygy D)
     (native_general_companion S p q r p2 q2 r2 R T norm).2.2
   have cap := rational_derivative_spatial_degree_le k (eq.symm ▸ mul_ne_zero dn (pow_ne_zero _ Rn))
   rw [eq,spatialDegree_mul dn (pow_ne_zero _ Rn),spatialDegree_pow Rn] at cap
-  change _≤ spatialDegree k-1
+  change _≤spatialDegree k-1
   omega
 
 

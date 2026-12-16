@@ -1357,10 +1357,10 @@ theorem local_caps {t : F} (hc : Coordinate d t) (ht : t ≠ 0)
     let A := e*d.d1 J + J*d.d1 e
     let x := A^8 * detector s u / (g s u)^2
     let y := A^4 * determinant s u / (g s u)^2
-    p.lb x (-4) ∧ p.lb y (-3) ∧ (1≤ a → p.lb x (-2)) ∧
-    (1≤ z → p.lb x 0 ∧ p.lb y 0) ∧
+    p.lb x (-4) ∧ p.lb y (-3) ∧ (1≤a → p.lb x (-2)) ∧
+    (1≤z → p.lb x 0 ∧ p.lb y 0) ∧
     (p.ord (g s u)=0 → p.lb x 0 ∧ p.lb y 0) ∧
-    (1≤ p.ord (g s u) → p.ord (g s u)≤2 → p.lb x (-2)) := by
+    (1≤p.ord (g s u) → p.ord (g s u)≤2 → p.lb x (-2)) := by
   let A := e*d.d1 J + J*d.d1 e
   let f := g s u
   let X := A^8 * detector s u / f^2
@@ -1383,7 +1383,7 @@ theorem local_caps {t : F} (hc : Coordinate d t) (ht : t ≠ 0)
     have := low.resolve_left zero
     exact Or.inr (by rw [p.mul (pow_ne_zero 2 he) zero,p.pow he]; have := den.resolve_left he; omega)
   have xbound (k : ℤ) (even : k%2=0)
-      (cap : k≤3*a+10*z-4 ∧ k≤2*a+9*z-3 ∧ k≤ a+8*z-2 ∧ k≤7*z-1) : p.lb X k := by
+      (cap : k≤3*a+10*z-4 ∧ k≤2*a+9*z-3 ∧ k≤a+8*z-2 ∧ k≤7*z-1) : p.lb X k := by
     apply lift k even
     have n := p.fourth_lb d s J e u hu A0 B C D den h1 h2 h3 h4 (k:=k-2*z+p.ord f) (by omega)
     exact (n.div hg).weaken (by unfold f; omega)
@@ -1391,9 +1391,9 @@ theorem local_caps {t : F} (hc : Coordinate d t) (ht : t ≠ 0)
     have n := p.determinant_lb d s J e u hu he A0 B C den g0 h1 h2 h3
       (k:=k+2*p.ord f) (by omega)
     exact (n.div (pow_ne_zero 2 hg)).weaken (by rw [p.pow hg]; unfold f; omega)
-  change p.lb X (-4) ∧ p.lb Y (-3) ∧ (1≤ a → p.lb X (-2)) ∧
-    (1≤ z → p.lb X 0 ∧ p.lb Y 0) ∧
-    (p.ord f=0 → p.lb X 0 ∧ p.lb Y 0) ∧ (1≤ p.ord f → p.ord f≤2 → p.lb X (-2))
+  change p.lb X (-4) ∧ p.lb Y (-3) ∧ (1≤a → p.lb X (-2)) ∧
+    (1≤z → p.lb X 0 ∧ p.lb Y 0) ∧
+    (p.ord f=0 → p.lb X 0 ∧ p.lb Y 0) ∧ (1≤p.ord f → p.ord f≤2 → p.lb X (-2))
   refine ⟨xbound _ (by decide) (by omega),ybound _ (by omega),
     fun _ => xbound _ (by decide) (by omega),
     fun _ => ⟨xbound _ (by decide) (by omega),ybound _ (by omega)⟩,?_,?_⟩
@@ -1579,10 +1579,10 @@ theorem finite_jet_cap (p : Place E)
     let m := p.ord (φ J)
     let X₅ := A^8 * detector s u / (g s u)^2
     let X₃ := A^4 * determinant s u / (g s u)^2
-    p.lb X₅ (-4) ∧ p.lb X₃ (-3) ∧ (2≤ m → p.lb X₅ (-2)) ∧
-    (1≤ z → p.lb X₅ 0 ∧ p.lb X₃ 0) ∧
+    p.lb X₅ (-4) ∧ p.lb X₃ (-3) ∧ (2≤m → p.lb X₅ (-2)) ∧
+    (1≤z → p.lb X₅ 0 ∧ p.lb X₃ 0) ∧
     (m=0 → p.ord (u * g s u)=0 → p.lb X₅ 0 ∧ p.lb X₃ 0) ∧
-    (m=0 → 1≤ p.ord (u * g s u) → p.ord (u * g s u)≤2 → p.lb X₅ (-2)) ∧
+    (m=0 → 1≤p.ord (u * g s u) → p.ord (u * g s u)≤2 → p.lb X₅ (-2)) ∧
     (m=1 → z=0 → a=0 ∧ p.ord u=1 ∧ p.ord (d.d1 u)=0) := by
   classical
   have xn : φ (X-C x) ≠ 0 :=

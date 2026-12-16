@@ -1,6 +1,5 @@
-import ProximityPrize.SubmissionBinaryLower.FourthForm47
 import ProximityPrize.SubmissionBinaryLower.NativePlaceFourth6407
-import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceBetaSource6407
+import ProximityPrize.SubmissionBinaryLower.ProfileTowerMinors6407
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
@@ -108,12 +107,12 @@ theorem native_normalized_plane_fourth {D : KerD45Data} (S : KerD45Syzygy D)
 /-- The native zero-P₀ branch supplies a nonzero normalized determinant root
 from the fourth-power form and the native minor identities. -/
 theorem native_beta_determinant_of_profile {D : KerD45Data} (S : KerD45Syzygy D)
-    (p0 : S.P0=0) (gate : FourthForm47 D)
+    (p0 : S.P0=0) (gate : 7*D.W_F + 2097152 + 8 < 8*(D.n2+2*D.n3) + 23*wY)
     (p q r : K[X]) (pd : p^2=(D.gj 2*D.gj 0).derivative)
     (qd : q^2=(D.gj 2*D.gj 1).derivative) (rd : r^2=(D.gj 1*D.gj 0).derivative) :
     ∃ T rootK : E, T ≠ 0 ∧ rootK ≠ 0 ∧ rootK = planeMap (D.gj 2)*T^2 ∧
       (planeMap p)^2+planeMap q*planeMap r=(planeMap Ndom)^2*rootK^2 := by
-  obtain ⟨R,T,normal⟩ := native_fourth_normal_form_of_47 S gate (Or.inl p0)
+  obtain ⟨R,T,normal⟩ := native_fourth_normal_form_of_profile S gate
   obtain ⟨γ,_,form⟩ := native_normalized_plane_fourth S p q pd qd R T normal
   let δ := S.p.comp (X^2)
   let U := planeMap (C γ)*R

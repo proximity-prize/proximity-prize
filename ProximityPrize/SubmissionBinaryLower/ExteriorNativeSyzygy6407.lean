@@ -1,6 +1,6 @@
-import ProximityPrize.SubmissionBinaryLower.GroupOfExteriorRootCount6407
-import ProximityPrize.SubmissionBinaryLower.GroupOfHardScalarResidual6407
-import ProximityPrize.SubmissionBinaryLower.GroupOfPrefixFiniteChart6407
+import ProximityPrize.SubmissionBinaryLower.ExteriorRootCount6407
+import ProximityPrize.SubmissionBinaryLower.HardScalarResidual6407
+import ProximityPrize.SubmissionBinaryLower.MixedRegularTests6407
 import ProximityPrize.SubmissionBinaryLower.Binary6407Table4Common
 set_option Elab.async false
 
@@ -127,7 +127,7 @@ theorem p_zero_impossible (D : KerD45Data) (wf : D.W_F=5510000) (uniform : ∀ i
   have a2 : D.a2=D.Az.card := by simp [KerD45Data.a2,uniform]
   have a3 : D.a3=0 := by simp [KerD45Data.a3,uniform]
   rw [a1,a2,a3,wf] at h2a_le
-  have ha : 1479061≤ D.Az.card := le_trans (by decide : 1479061 ≤ B6407HybridP64.A) D.hAz_card
+  have ha : 1479782≤D.Az.card := le_trans (by decide : 1479782 ≤ B6407HybridP64.A) D.hAz_card
   norm_num [wY] at h2a_le
   omega
 
@@ -144,10 +144,10 @@ theorem det_zero (D : KerD45Data) (wf : D.W_F=5510000) (uniform : ∀ i,D.k i=2)
   norm_num [wY] at p
   omega
 
-noncomputable def makeData {u : I→ K} (F₀ : ContactPoly K)
+noncomputable def makeData {u : I→K} (F₀ : ContactPoly K)
     (f : Model u (fun _=>0) 1) (lift : f.F=cLiftZ F₀) (wf : f.WF=5510000)
     (res : resultant (F₀.coeff 0) (F₀.coeff 1) 5 4≠0)
-    (P : K[X]) (pd : P.natDegree≤ wY) (pa : A≤(fits u P).card) (root : evalContact F₀ P=0) :
+    (P : K[X]) (pd : P.natDegree≤wY) (pa : A≤(fits u P).card) (root : evalContact F₀ P=0) :
     KerD45Data := by
   let fc (e : KerDIdx wY f.WF 1) := (f.fc e).eval 0
   have eq₀ : evalZContact f.F 0=F₀ := by rw [lift,evalZContact_cLiftZ]
@@ -177,23 +177,23 @@ noncomputable def makeData {u : I→ K} (F₀ : ContactPoly K)
     hf1_deg:=by rw [←eq]; exact quart
     hRes_ne:=by rw [←eq]; exact res }
 
-theorem makeData_factor {u : I→ K} (F₀ : ContactPoly K)
+theorem makeData_factor {u : I→K} (F₀ : ContactPoly K)
     (f : Model u (fun _=>0) 1) (lift : f.F=cLiftZ F₀) (wf : f.WF=5510000)
     (res : resultant (F₀.coeff 0) (F₀.coeff 1) 5 4≠0)
-    (P : K[X]) (pd : P.natDegree≤ wY) (pa : A≤(fits u P).card) (root : evalContact F₀ P=0) :
+    (P : K[X]) (pd : P.natDegree≤wY) (pa : A≤(fits u P).card) (root : evalContact F₀ P=0) :
     (makeData F₀ f lift wf res P pd pa root).F=F₀ := by
   unfold KerD45Data.F
   change (∑ e,cC ((f.fc e).eval 0)*kerDBasisPoly e.val)=F₀
   rw [←evalZContact_sum_kerD,←f.eq,lift,evalZContact_cLiftZ]
 
 
-private theorem syzygy_for_family (T : Finset (K[X])) (size : 2≤ T.card)
+private theorem syzygy_for_family (T : Finset (K[X])) (size : 2≤T.card)
     (mk : ∀ P∈T,KerD45Data) (wfs : ∀ P h,(mk P h).W_F=5510000)
     (uniform : ∀ P h i,(mk P h).k i=2) (atP : ∀ P h,(mk P h).P=P)
     (same : ∀ P Q hP hQ j,(mk P hP).Pj j=(mk Q hQ).Pj j ∧
       (mk P hP).Cj j=(mk Q hQ).Cj j ∧ (mk P hP).Bj j=(mk Q hQ).Bj j) :
     ∃ (P : K[X]) (hp : P∈T), Nonempty (KerD45Syzygy (mk P hp)) := by
-  obtain ⟨P,hP⟩ := Finset.card_pos.mp (show 0< T.card by omega)
+  obtain ⟨P,hP⟩ := Finset.card_pos.mp (show 0<T.card by omega)
   let D := mk P hP
   obtain ⟨p,c,b,hne,hcop,hsyz⟩ := D.exists_coprime_syzygy (det_zero D (wfs P hP) (uniform P hP))
   have pn : p≠0 := by
@@ -221,12 +221,12 @@ private theorem syzygy_for_family (T : Finset (K[X])) (size : 2≤ T.card)
 
 /-- Extract a single primitive plane syzygy from the actual 6407 uniform
 stress model and choose a witness with nonzero U on its polynomial graph. -/
-theorem native_syzygy {u : I→ K} (F₀ : ContactPoly K)
+theorem native_syzygy {u : I→K} (F₀ : ContactPoly K)
     (f : Model u (fun _=>0) 1) (lift : f.F=cLiftZ F₀) (wf : f.WF=5510000)
     (uniform : ∀ i,f.k i=2)
     (res : resultant (F₀.coeff 0) (F₀.coeff 1) 5 4≠0)
-    (T : Finset (K[X])) (size : 2≤ T.card)
-    (pd : ∀ P∈T,P.natDegree≤ wY) (pa : ∀ P∈T,A≤(fits u P).card)
+    (T : Finset (K[X])) (size : 2≤T.card)
+    (pd : ∀ P∈T,P.natDegree≤wY) (pa : ∀ P∈T,A≤(fits u P).card)
     (root : ∀ P∈T,evalContact F₀ P=0) :
     ∃ (P : K[X]) (hp : P∈T), Nonempty (KerD45Syzygy (makeData F₀ f lift wf res P (pd P hp) (pa P hp) (root P hp))) := by
   let mk (Q : K[X]) (hQ : Q∈T) := makeData F₀ f lift wf res Q (pd Q hQ) (pa Q hQ) (root Q hQ)

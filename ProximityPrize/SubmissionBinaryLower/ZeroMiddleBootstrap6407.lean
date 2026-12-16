@@ -1,5 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.QuarticPencil6407
-import ProximityPrize.SubmissionBinaryLower.GroupOfGradedShearLine6407
+import ProximityPrize.SubmissionBinaryLower.GradedShearLine6407
 import ProximityPrize.SubmissionBinaryLower.B6401Table4Common
 set_option Elab.async false
 
@@ -15,7 +15,7 @@ local notation (priority := high) "X" => Polynomial.X
 variable {K : Type*} [Field K] [CharP K 2]
 
 /-- Only the supplied high sites are needed to force the global Hasse equation. -/
-theorem operator_zero_on {I : Type*} (x : I↪K) (y : I→ K) (high : Finset I)
+theorem operator_zero_on {I : Type*} (x : I↪K) (y : I→K) (high : Finset I)
     (a c M κ : K[X]) (hκ : hasseDeriv 2 M=κ*M.derivative) (kd : κ.natDegree≤0)
     (cube : ∀ i∈high,(X-C (x i))^3∣a*(C (y i))^4+c)
     (dom : ∀ i∈high,M.eval (x i)=0)

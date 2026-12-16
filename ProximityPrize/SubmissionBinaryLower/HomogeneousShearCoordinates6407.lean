@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionBinaryLower.GroupOfGradedShearLine6407
+import ProximityPrize.SubmissionBinaryLower.GradedShearLine6407
 set_option Elab.async false
 
 -- merged module HomogeneousShearBounds6407
@@ -22,7 +22,7 @@ theorem nativeLine_slope {a b : K[X]} (an : a≠0) : (nativeLine a b).natDegree=
   · apply le_natDegree_of_ne_zero
     simpa [nativeLine,coeff_mul_X]
 
-theorem nativeLine_weight (w : ℕ) (hw : 1≤ w) {a : K[X]} (an : a≠0) :
+theorem nativeLine_weight (w : ℕ) (hw : 1≤w) {a : K[X]} (an : a≠0) :
     wdeg w (nativeLine a a.derivative)=w-1+a.natDegree := by
   have e : nativeLine a a.derivative=pullback a cR := by rw [pb_r]; simp only [nativeLine,cR,cY,←C_mul]
   apply Nat.le_antisymm
@@ -46,13 +46,13 @@ theorem nativeLine_invariant (a : K[X]) :
 /-- A nonzero homogeneous part of a sheared invariant factors into the
 specified power of the line and an invariant of the smaller native bounds. -/
 theorem native_piece_quotient {a : K[X]} (an : a≠0) (ab : IsCoprime a a.derivative)
-    {P : ContactPoly K} (d J w W s : ℕ) (hw : 1≤ w) (H : Homogeneous d P)
-    (ne : P≠0) (inv : contactDeriv P=0) (wt : wdeg w P≤ W) (sl : P.natDegree≤ s)
+    {P : ContactPoly K} (d J w W s : ℕ) (hw : 1≤w) (H : Homogeneous d P)
+    (ne : P≠0) (inv : contactDeriv P=0) (wt : wdeg w P≤W) (sl : P.natDegree≤s)
     (cap : ∀ k,((shift (algebraMap K[X] (RatFunc K) a.derivative /
-      algebraMap K[X] (RatFunc K) a) (localize P)).coeff k).natDegree≤ J) :
+      algebraMap K[X] (RatFunc K) a) (localize P)).coeff k).natDegree≤J) :
     ∃ Q : ContactPoly K, Homogeneous (d-(d-J)) Q ∧ contactDeriv Q=0 ∧
-      Q.natDegree≤ s-(d-J) ∧ wdeg w Q≤ W-(d-J)*(w-1+a.natDegree) ∧
-      (d-J)*(w-1+a.natDegree)≤ W ∧ d-J≤ s ∧
+      Q.natDegree≤s-(d-J) ∧ wdeg w Q≤W-(d-J)*(w-1+a.natDegree) ∧
+      (d-J)*(w-1+a.natDegree)≤W ∧ d-J≤s ∧
       P=nativeLine a a.derivative^(d-J)*Q := by
   obtain ⟨Q,hQ,e⟩ := homogeneous_sheared_factor an ab d J H cap
   have Ln : nativeLine a a.derivative≠0 := by
@@ -136,11 +136,11 @@ theorem piece_of_homogeneous {P : PP R} {d : ℕ} (h : Homogeneous d P) :
   · exact (h k j e).symm
 
 theorem piece_sum (P : PP R) (T : ℕ)
-    (bound : ∀ k j,k+j> T → (P.coeff k).coeff j=0) :
+    (bound : ∀ k j,k+j>T → (P.coeff k).coeff j=0) :
     (∑ d∈Finset.range (T+1),piece d P)=P := by
   ext k j
   simp only [finsetSum_coeff,piece_coeff]
-  by_cases h : k+j≤ T
+  by_cases h : k+j≤T
   · rw [Finset.sum_eq_single (k+j)]
     · simp
     · intro i _ ne
@@ -150,7 +150,7 @@ theorem piece_sum (P : PP R) (T : ℕ)
   · rw [bound k j (by omega)]
     apply Finset.sum_eq_zero
     intro d hd
-    have le : d≤ T := Nat.lt_succ_iff.mp (Finset.mem_range.mp hd)
+    have le : d≤T := Nat.lt_succ_iff.mp (Finset.mem_range.mp hd)
     simp [show k+j≠d by omega]
 
 end Ring
@@ -180,7 +180,7 @@ theorem piece_contact (P : ContactPoly K) (d : ℕ) :
       rw [if_neg h,if_neg h,if_neg he,derivative_zero,zero_mul,add_zero]
 
 theorem piece_weight (w : ℕ) (P : ContactPoly K) (d : ℕ) :
-    wdeg w (piece d P)≤ wdeg w P := by
+    wdeg w (piece d P)≤wdeg w P := by
   apply (wdeg_le_iff _ _ _).mpr
   intro k j i ne
   apply (wdeg_le_iff _ _ _).mp le_rfl k j i
@@ -190,7 +190,7 @@ theorem piece_weight (w : ℕ) (P : ContactPoly K) (d : ℕ) :
   · exact (ne (coeff_zero i)).elim
 
 theorem piece_slope (P : ContactPoly K) (d : ℕ) :
-    (piece d P).natDegree≤ P.natDegree := by
+    (piece d P).natDegree≤P.natDegree := by
   apply natDegree_le_iff_coeff_eq_zero.mpr
   intro k hk
   ext j
@@ -232,7 +232,7 @@ theorem piece_homogeneous_eq {P : PP R} {d : ℕ} (h : Homogeneous d P) (e : ℕ
       simp
     · simp
 
-theorem piece_map_sum {ι : Type*} (S : Finset ι) (f : ι→ PP R) (d : ℕ) :
+theorem piece_map_sum {ι : Type*} (S : Finset ι) (f : ι→PP R) (d : ℕ) :
     piece d (∑ i∈S,f i)=∑ i∈S,piece d (f i) := by
   ext k j
   by_cases h : k+j=d <;> simp [piece_coeff,finsetSum_coeff,h]
@@ -242,8 +242,8 @@ section Field
 variable {K : Type*} [Field K] [CharP K 2]
 private noncomputable abbrev loc : K[X]→+*RatFunc K := algebraMap K[X] (RatFunc K)
 
-theorem shift_piece {P : ContactPoly K} (r : RatFunc K) (e T : ℕ) (le : e≤ T)
-    (support : ∀ k j,k+j> T → (P.coeff k).coeff j=0) :
+theorem shift_piece {P : ContactPoly K} (r : RatFunc K) (e T : ℕ) (le : e≤T)
+    (support : ∀ k j,k+j>T → (P.coeff k).coeff j=0) :
     shift r (localize (piece e P))=piece e (shift r (localize P)) := by
   conv_rhs => rw [←piece_sum P T support]
   rw [map_sum,map_sum,piece_map_sum]
@@ -255,10 +255,10 @@ theorem shift_piece {P : ContactPoly K} (r : RatFunc K) (e T : ℕ) (le : e≤ T
       if_neg (Ne.symm ne)]
   · exact fun hn => False.elim (hn (Finset.mem_range.mpr (by omega)))
 
-theorem sheared_piece_cap {P : ContactPoly K} (r : RatFunc K) (J e T : ℕ) (le : e≤ T)
-    (support : ∀ k j,k+j> T → (P.coeff k).coeff j=0)
-    (cap : ∀ k,((shift r (localize P)).coeff k).natDegree≤ J) :
-    ∀ k,((shift r (localize (piece e P))).coeff k).natDegree≤ J := by
+theorem sheared_piece_cap {P : ContactPoly K} (r : RatFunc K) (J e T : ℕ) (le : e≤T)
+    (support : ∀ k j,k+j>T → (P.coeff k).coeff j=0)
+    (cap : ∀ k,((shift r (localize P)).coeff k).natDegree≤J) :
+    ∀ k,((shift r (localize (piece e P))).coeff k).natDegree≤J := by
   rw [shift_piece r e T le support]
   intro k
   apply natDegree_le_iff_coeff_eq_zero.mpr
@@ -266,37 +266,37 @@ theorem sheared_piece_cap {P : ContactPoly K} (r : RatFunc K) (J e T : ℕ) (le 
   rw [piece_coeff,coeff_eq_zero_of_natDegree_lt ((cap k).trans_lt hj)]
   simp
 
-theorem total_bound_of_weight (w W : ℕ) (hw : 1< w) {P : ContactPoly K} (wt : wdeg w P≤ W) :
-    ∀ k j,k+j> W → (P.coeff k).coeff j=0 := by
+theorem total_bound_of_weight (w W : ℕ) (hw : 1<w) {P : ContactPoly K} (wt : wdeg w P≤W) :
+    ∀ k j,k+j>W → (P.coeff k).coeff j=0 := by
   intro k j gt
   ext i
   rw [coeff_zero]
   by_contra nz
   have deg := (wdeg_le_iff _ _ _).mp wt k j i nz
-  have h₁ := Nat.mul_le_mul_left k (show 1≤ w-1 by omega)
-  have h₂ := Nat.mul_le_mul_left j (show 1≤ w by omega)
+  have h₁ := Nat.mul_le_mul_left k (show 1≤w-1 by omega)
+  have h₂ := Nat.mul_le_mul_left j (show 1≤w by omega)
   simp only [Nat.mul_one] at h₁ h₂
   omega
 
 /-- Decomposition of an invariant satisfying a rational shear cap into
 integral powers of the primitive line, with native slope and spatial budgets. -/
 theorem native_sheared_decomposition {a : K[X]} (an : a≠0) (ab : IsCoprime a a.derivative)
-    (w W s J : ℕ) (hw : 1< w) {P : ContactPoly K}
-    (inv : contactDeriv P=0) (wt : wdeg w P≤ W) (sl : P.natDegree≤ s)
-    (cap : ∀ k,((shift (loc a.derivative / loc a) (localize P)).coeff k).natDegree≤ J) :
-    ∃ Q : ℕ→ ContactPoly K,
-      (∀ d≤ W,Homogeneous (d-(d-J)) (Q d) ∧ contactDeriv (Q d)=0 ∧
-        (Q d).natDegree≤ s-(d-J) ∧ wdeg w (Q d)≤ W-(d-J)*(w-1+a.natDegree) ∧
-        (Q d≠0 → (d-J)*(w-1+a.natDegree)≤ W ∧ d-J≤ s) ∧
+    (w W s J : ℕ) (hw : 1<w) {P : ContactPoly K}
+    (inv : contactDeriv P=0) (wt : wdeg w P≤W) (sl : P.natDegree≤s)
+    (cap : ∀ k,((shift (loc a.derivative / loc a) (localize P)).coeff k).natDegree≤J) :
+    ∃ Q : ℕ→ContactPoly K,
+      (∀ d≤W,Homogeneous (d-(d-J)) (Q d) ∧ contactDeriv (Q d)=0 ∧
+        (Q d).natDegree≤s-(d-J) ∧ wdeg w (Q d)≤W-(d-J)*(w-1+a.natDegree) ∧
+        (Q d≠0 → (d-J)*(w-1+a.natDegree)≤W ∧ d-J≤s) ∧
         piece d P=nativeLine a a.derivative^(d-J)*Q d) ∧
       (∑ d∈Finset.range (W+1),nativeLine a a.derivative^(d-J)*Q d)=P := by
   have support := total_bound_of_weight w W hw wt
-  have each (d : ℕ) : ∃ Q : ContactPoly K, d≤ W →
+  have each (d : ℕ) : ∃ Q : ContactPoly K, d≤W →
       Homogeneous (d-(d-J)) Q ∧ contactDeriv Q=0 ∧
-        Q.natDegree≤ s-(d-J) ∧ wdeg w Q≤ W-(d-J)*(w-1+a.natDegree) ∧
-        (Q≠0 → (d-J)*(w-1+a.natDegree)≤ W ∧ d-J≤ s) ∧
+        Q.natDegree≤s-(d-J) ∧ wdeg w Q≤W-(d-J)*(w-1+a.natDegree) ∧
+        (Q≠0 → (d-J)*(w-1+a.natDegree)≤W ∧ d-J≤s) ∧
         piece d P=nativeLine a a.derivative^(d-J)*Q := by
-    by_cases dh : d≤ W
+    by_cases dh : d≤W
     · by_cases hz : piece d P=0
       · refine ⟨0,fun _ => ⟨?_,?_,?_,?_,?_,?_⟩⟩
         · intro k j _
@@ -361,7 +361,7 @@ theorem homogeneous_kerDBasis (e : ℕ×ℕ×ℕ×ℕ) (r : e.2.1<2) :
     rcases two with ⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩ <;> simp [grade] at ne <;> omega
   · rfl
 
-theorem pivot_coord {w W s : ℕ} (hw : 0< w) (c : KerDIdx w W s→ K)
+theorem pivot_coord {w W s : ℕ} (hw : 0<w) (c : KerDIdx w W s→K)
     (e : KerDIdx w W s) :
     ((((∑ e : KerDIdx w W s,cC (c e)*kerDBasisPoly e.val).coeff e.val.1).coeff
       (2*e.val.2.2.1+e.val.2.1)).coeff (2*e.val.2.2.2))=c e := by
@@ -382,9 +382,9 @@ theorem pivot_coord {w W s : ℕ} (hw : 0< w) (c : KerDIdx w W s→ K)
 /-- Native invariant coordinates of a homogeneous polynomial vanish outside
 its own total degree, so each quotient piece uses just one diagonal of the
 standard contact basis. -/
-theorem homogeneous_native_coords {w W s d : ℕ} (hw : 1≤ w) {P : ContactPoly K}
-    (hom : Homogeneous d P) (inv : contactDeriv P=0) (sl : P.natDegree≤ s) (wt : wdeg w P≤ W) :
-    ∃! c : KerDIdx w W s→ K,
+theorem homogeneous_native_coords {w W s d : ℕ} (hw : 1≤w) {P : ContactPoly K}
+    (hom : Homogeneous d P) (inv : contactDeriv P=0) (sl : P.natDegree≤s) (wt : wdeg w P≤W) :
+    ∃! c : KerDIdx w W s→K,
       (∀ e,grade e.val≠d → c e=0) ∧
       P=∑ e : KerDIdx w W s,cC (c e)*kerDBasisPoly e.val := by
   obtain ⟨c,e,uniq⟩ := (mem_kerD_iff_exists_unique_coords hw P).mp ⟨inv,sl,wt⟩
@@ -415,10 +415,10 @@ def tax (w t J d : ℕ) : ℕ := cut J d*(w-1+t)
 abbrev Diagonal (w W s J t d : ℕ) :=
   KerDIdx w (W-tax w t J d) (s-cut J d)
 
-noncomputable def nativeCombination (w W s : ℕ) (c : KerDIdx w W s→ K) : ContactPoly K :=
+noncomputable def nativeCombination (w W s : ℕ) (c : KerDIdx w W s→K) : ContactPoly K :=
   ∑ e,cC (c e)*kerDBasisPoly e.val
 
-theorem nativeCombination_homogeneous {w W s d : ℕ} (hw : 0< w) (c : KerDIdx w W s→ K)
+theorem nativeCombination_homogeneous {w W s d : ℕ} (hw : 0<w) (c : KerDIdx w W s→K)
     (support : ∀ e,grade e.val≠d → c e=0) : Homogeneous d (nativeCombination w W s c) := by
   apply homogeneous_sum
   intro e _
@@ -436,16 +436,16 @@ theorem nativeCombination_homogeneous {w W s d : ℕ} (hw : 0< w) (c : KerDIdx w
 Only legally taxed slices and basis slots on the requisite residual
 degree diagonal can have nonzero coordinates. -/
 theorem native_sheared_coords {a : K[X]} (an : a≠0) (ab : IsCoprime a a.derivative)
-    (w W s J : ℕ) (hw : 1< w) {P : ContactPoly K}
-    (inv : contactDeriv P=0) (wt : wdeg w P≤ W) (sl : P.natDegree≤ s)
+    (w W s J : ℕ) (hw : 1<w) {P : ContactPoly K}
+    (inv : contactDeriv P=0) (wt : wdeg w P≤W) (sl : P.natDegree≤s)
     (cap : ∀ k,((shift (algebraMap K[X] (RatFunc K) a.derivative /
-      algebraMap K[X] (RatFunc K) a) (localize P)).coeff k).natDegree≤ J) :
-    ∃! c : (d : Fin (W+1))→ Diagonal w W s J a.natDegree d→ K,
-      (∀ d e,grade e.val≠d.val-cut J d.val ∨ W< tax w a.natDegree J d.val ∨ s< cut J d.val → c d e=0) ∧
+      algebraMap K[X] (RatFunc K) a) (localize P)).coeff k).natDegree≤J) :
+    ∃! c : (d : Fin (W+1))→Diagonal w W s J a.natDegree d→K,
+      (∀ d e,grade e.val≠d.val-cut J d.val ∨ W<tax w a.natDegree J d.val ∨ s<cut J d.val → c d e=0) ∧
       P=∑ d : Fin (W+1),nativeLine a a.derivative^(cut J d.val)*
         nativeCombination w (W-tax w a.natDegree J d.val) (s-cut J d.val) (c d) := by
   obtain ⟨Q,q,total⟩ := native_sheared_decomposition an ab w W s J hw inv wt sl cap
-  have each (d : Fin (W+1)) : ∃! c : Diagonal w W s J a.natDegree d→ K,
+  have each (d : Fin (W+1)) : ∃! c : Diagonal w W s J a.natDegree d→K,
       (∀ e,grade e.val≠d.val-cut J d.val → c e=0) ∧
         Q d=nativeCombination w (W-tax w a.natDegree J d.val) (s-cut J d.val) c := by
     obtain ⟨hom,qi,qs,qw,_,_⟩ := q d (Nat.lt_succ_iff.mp d.isLt)
@@ -453,7 +453,7 @@ theorem native_sheared_coords {a : K[X]} (an : a≠0) (ab : IsCoprime a a.deriva
   have each' (d : Fin (W+1)) := (each d).exists
   choose c hc using each'
   have hc0 (d : Fin (W+1)) (e : Diagonal w W s J a.natDegree d)
-      (bad : grade e.val≠d.val-cut J d.val ∨ W< tax w a.natDegree J d.val ∨ s< cut J d.val) : c d e=0 := by
+      (bad : grade e.val≠d.val-cut J d.val ∨ W<tax w a.natDegree J d.val ∨ s<cut J d.val) : c d e=0 := by
     rcases bad with bad|bad|bad
     · exact (hc d).1 e bad
     all_goals
@@ -477,16 +477,16 @@ theorem native_sheared_coords {a : K[X]} (an : a≠0) (ab : IsCoprime a a.deriva
   refine ⟨c,⟨hc0,eP⟩,?_⟩
   intro b hb
   funext d
-  let term (z : (d : Fin (W+1))→ Diagonal w W s J a.natDegree d→ K) (i : Fin (W+1)) :=
+  let term (z : (d : Fin (W+1))→Diagonal w W s J a.natDegree d→K) (i : Fin (W+1)) :=
     nativeLine a a.derivative^(cut J i.val)*
       nativeCombination w (W-tax w a.natDegree J i.val) (s-cut J i.val) (z i)
-  have extract (z : (d : Fin (W+1))→ Diagonal w W s J a.natDegree d→ K)
+  have extract (z : (d : Fin (W+1))→Diagonal w W s J a.natDegree d→K)
       (sup : ∀ i j,grade j.val≠i.val-cut J i.val → z i j=0) :
       piece d.val (∑ i,term z i)=term z d := by
     have h (i : Fin (W+1)) : Homogeneous i.val (term z i) := by
       have e : cut J i.val+(i.val-cut J i.val)=i.val := Nat.add_sub_of_le (Nat.sub_le _ _)
       have h0 := homogeneous_pow (nativeLine_homogeneous a a.derivative) (cut J i.val)
-      have h1 := nativeCombination_homogeneous (show 0< w by omega) (z i) (sup i)
+      have h1 := nativeCombination_homogeneous (show 0<w by omega) (z i) (sup i)
       simpa only [Nat.mul_one,e] using homogeneous_mul h0 h1
     rw [piece_map_sum,Finset.sum_eq_single d]
     · exact piece_of_homogeneous (h d)
