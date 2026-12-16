@@ -609,10 +609,10 @@ section Rates
 
 /-- The stable graph prices fit the 5251 and 6376 divisors. The last
     two inequalities pay the stable direct and lower charts at q₀ = 92.
-    All fractions are cleared using A = 179565 and D = 133499. -/
+    All fractions are cleared using A = 179555 and D = 133479. -/
 theorem low_rates :
-    let a:ℕ:=179565
-    let d:ℕ:=133500
+    let a:ℕ:=179555
+    let d:ℕ:=133480
     let l:=262144*d
     let s:=262144-(d-1)
     let t:=a-(d-1)

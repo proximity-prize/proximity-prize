@@ -29,11 +29,11 @@ open Part29 (Chart word)
 open Part32 (Box Paid middle origins carry extra price)
 open Join04 (Band Context Avoid Book startBook graphShape sum4 CutCheck cut_checked)
 
-abbrev rescueLimit:ℕ:=48600000000000000
+abbrev rescueLimit:ℕ:=45895901552392560
 abbrev rescueWidth:ℕ:=5173
 
-variable {u:P1.Words} {del:Finset I} {M:P1.ModelAt 34085 u del}
-  {Γ Δ:Finset K} {F:P1.FamilyAt 179565 M Γ} {c:Chart F}
+variable {u:P1.Words} {del:Finset I} {M:P1.ModelAt 34105 u del}
+  {Γ Δ:Finset K} {F:P1.FamilyAt 179555 M Γ} {c:Chart F}
   {G:Jet} {a x y r:ℕ}
 
 def Closed (c:Chart F) (Δ:Finset K):Prop:=
@@ -74,31 +74,31 @@ theorem two_rows (ctx:Context c Δ G) (g:Band G a x y)
 intersection. This prevents paying the broadest width at the smallest
 forced-power exclusion. -/
 theorem quad_low (ctx:Context c Δ G) (g:Band G 2 39 55):Closed c Δ:=
-  two_rows ctx g q39 t39 181007088 2110165 100000000 3974671 (by decide +kernel)
+  two_rows ctx g q39 t39 181007088 2110550 100000000 3975397 (by decide +kernel)
 
 theorem quad_high (ctx:Context c Δ G) (g:Band G 2 56 78):Closed c Δ:=
-  two_rows ctx g q56 t56 100000000 3974671 100000000 3974671 (by decide +kernel)
+  two_rows ctx g q56 t56 100000000 3975397 100000000 3975397 (by decide +kernel)
 
-theorem cubic_low (ctx:Context c Δ G) (g:Band G 3 28 30):Closed c Δ:=
-  two_rows ctx g q30 t30 175428300 2177778 130026017 3003746 (by decide +kernel)
+theorem cubic_low (ctx:Context c Δ G) (g:Band G 3 29 30):Closed c Δ:=
+  two_rows ctx g q30 t30 160044748 2412460 134260665 2910964 (by decide +kernel)
 
 theorem cubic_mid (ctx:Context c Δ G) (g:Band G 3 31 46):Closed c Δ:=
-  two_rows ctx g q31 t31 174264732 2191880 114675315 3433010 (by decide +kernel)
+  two_rows ctx g q31 t31 174264732 2192280 114675315 3433636 (by decide +kernel)
 
 theorem cubic_high (ctx:Context c Δ G) (g:Band G 3 47 70):Closed c Δ:=
-  two_rows ctx g q47 t47 100000000 3974671 100000000 3974671 (by decide +kernel)
+  two_rows ctx g q47 t47 100000000 3975397 100000000 3975397 (by decide +kernel)
 
 theorem quartic (ctx:Context c Δ G) (g:Band G 4 23 60):Closed c Δ:=
-  two_rows ctx g q23 t23 149087345 2595123 100000000 3974671 (by decide +kernel)
+  two_rows ctx g q23 t23 149087345 2595597 100000000 3975397 (by decide +kernel)
 
 theorem quintic (ctx:Context c Δ G) (g:Band G 5 19 56):Closed c Δ:=
-  two_rows ctx g q20 t20 100000000 3974671 100000000 3974671 (by decide +kernel)
+  two_rows ctx g q20 t20 100000000 3975397 100000000 3975397 (by decide +kernel)
 
 theorem sextic (ctx:Context c Δ G) (g:Band G 6 17 56):Closed c Δ:=
-  two_rows ctx g q17 t17 100000000 3974671 100000000 3974671 (by decide +kernel)
+  two_rows ctx g q17 t17 100000000 3975397 100000000 3975397 (by decide +kernel)
 
 theorem septic (ctx:Context c Δ G) (g:Band G 7 15 56):Closed c Δ:=
-  two_rows ctx g q15 t15 100000000 3974671 100000000 3974671 (by decide +kernel)
+  two_rows ctx g q15 t15 100000000 3975397 100000000 3975397 (by decide +kernel)
 
 def upperWidth:ℕ → ℕ
   | 1 => 109
@@ -112,7 +112,7 @@ def upperWidth:ℕ → ℕ
 
 def singleWidth:ℕ → ℕ
   | 2 => 38
-  | 3 => 27
+  | 3 => 28
   | 4 => 22
   | 5 => 18
   | 6 => 16
@@ -165,7 +165,7 @@ theorem resolve (ctx:Context c Δ G) (kind:Eligible G):Light G ∨ Closed c Δ:=
     by_cases half:seedDegree G ≤ 55
     · exact quad_low ctx (row e (by decide) (by omega) half)
     exact quad_high ctx (row e (by decide) (by omega) upper)
-  · change ¬ seedDegree G ≤ 27 at cheap
+  · change ¬ seedDegree G ≤ 28 at cheap
     by_cases half:seedDegree G ≤ 30
     · exact cubic_low ctx (row e (by decide) (by omega) half)
     by_cases nxt:seedDegree G ≤ 46
@@ -177,9 +177,9 @@ theorem resolve (ctx:Context c Δ G) (kind:Eligible G):Light G ∨ Closed c Δ:=
   · exact septic ctx (row e (by decide) (Nat.lt_of_not_ge cheap) upper)
 
 def directLimit (d:ℕ):ℕ:=
-  if d = 133513 then 58195000000000000 else 58195000000000000
+  if d = 133513 then 54921036764606345 else 54921036764606345
 
-def Endpoint (d:ℕ):Prop:=d = 133513 ∨ d = 134005
+def Endpoint (d:ℕ):Prop:=d = 133513 ∨ d = 134022
 
 theorem light_fee {d:ℕ} (e:Endpoint d) (lo:2 ≤ a) (hi:a ≤ 7) :
     fee d a (singleWidth a) ≤ directLimit d:=by

@@ -23,8 +23,8 @@ open K1_14_2_2_7 (cutComponents ConstantSeed movingComponents constantComponents
 open K1_14_3 (Surface Parent RowCaps)
 open P0_10R.Bridge (surfaceOf parent_of_dual cut_seed_mass cut_ordinate_mass cut_constant_count)
 
-abbrev Model (u:P1.Words) (d:Finset I):=P1.ModelAt 34085 u d
-abbrev Family {u:P1.Words} {d:Finset I} (M:Model u d):=P1.FamilyAt 179565 M
+abbrev Model (u:P1.Words) (d:Finset I):=P1.ModelAt 34105 u d
+abbrev Family {u:P1.Words} {d:Finset I} (M:Model u d):=P1.FamilyAt 179555 M
 abbrev Box:=Fin 4 → ℕ
 abbrev Pool:=Finset (Ideal Ambient)
 
@@ -33,14 +33,14 @@ structure Window where
   deg:ℕ
   env:Shape
   pos:0 < a
-  hits:a ≤ 179565
+  hits:a ≤ 179555
   gap:deg < a
   endpoint: (262144 - deg) * a ≤ 262144 * deg * (a - deg)
   slope:env.J ≤ env.B
 
-def middle:Window:= ⟨179565,134005,⟨2103,2921,644,277280⟩,
+def middle:Window:= ⟨179555,134022,⟨2103,2921,644,277280⟩,
   by decide,le_rfl,by decide,by decide,by decide⟩
-def upper:Window:= ⟨179565,164670,⟨2000,2788,592,400000⟩,
+def upper:Window:= ⟨179555,164670,⟨2000,2788,592,400000⟩,
   by decide,by decide,by decide,by decide,by decide⟩
 
 /-- At evaluated rows and a surface ideal this unfolds to TerminalBanks.Pass.
@@ -442,7 +442,7 @@ private theorem regular_bill {U:Finset K} {g H n:ℕ}
     intro i m
     rw [Polynomial.eval_sub,hits_persistent ha m,hits_persistent hb m,sub_self]
   have ht:0 < t:= (by decide:0 < 1).trans_le (le_max_left _ _)
-  have deg_lt:w.deg < K1.p:=w.gap.trans_le (w.hits.trans (by decide:179565 ≤ K1.p))
+  have deg_lt:w.deg < K1.p:=w.gap.trans_le (w.hits.trans (by decide:179555 ≤ K1.p))
   have small:t < K1.p:=
     max_lt (by decide:1 < K1.p) ((Nat.sub_le w.deg sites.card).trans_lt deg_lt)
   have hdt:w.deg ≤ sites.card + t:=by

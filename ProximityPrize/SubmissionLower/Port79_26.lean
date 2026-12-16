@@ -1017,8 +1017,8 @@ end Assignment
 
 section Rates
 
-/-- Low-window constants for allocation 01 at agreement 179565. -/
-def lowLambda:ℚ:=262144 * 133500 / 179565
+/-- Low-window constants for allocation 01 at agreement 179555. -/
+def lowLambda:ℚ:=262144 * 133480 / 179555
 
 def q0 (b j:ℕ):ℚ:=max (32160 / (b:ℚ)) (13920 / ((max 1 j:ℕ):ℚ))
 

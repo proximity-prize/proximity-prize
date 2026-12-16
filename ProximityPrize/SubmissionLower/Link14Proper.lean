@@ -48,12 +48,12 @@ variable (hm:Messages6979 w Δ s) (geo:Geometry F u hb hj)
   (inc: ∀ a ∈ Δ,Through s F u a)
   (A:Prefix F (chartSlices GenericField hb hj) s Δ)
   (hv:A.D = Solve14.vector F) (hr:A.row = Solve14.testRow F)
-  (light:TrueWeightLE F 30113516)
+  (light:TrueWeightLE F 30114141)
 
 include hm geo inc hv hr light in
 theorem charge_faces (hx:A.row 0 ∉ graph F) :
     ((first s Δ F (A.row 0) (A.system 5250)).card:ℝ) ≤
-      lambda^2/5251 * (133500 * Proof04.Z (deg (rowMap F)) (idx (rowMap F))):=by
+      lambda^2/5251 * (133480 * Proof04.Z (deg (rowMap F)) (idx (rowMap F))):=by
   let L:=first s Δ F (A.row 0) (A.system 5250)
   have hL:L ⊆ Δ:=filter_subset _ _
   have hb' :=first_upper geo hx (chart_shift (hb:=hb) (hj:=hj) (A.fits 0))
@@ -92,7 +92,7 @@ include hm geo inc hv hr light in
 theorem charge_curves (hx:A.row 0 ∉ graph F) :
     let T:=Δ \ first s Δ F (A.row 0) (A.system 5250)
     ((middle s T F (A.system 11625)).card:ℝ) ≤
-      lambda/6376 * (138750 * (133500 * Proof04.Z (deg (rowMap F)) (idx (rowMap F)))):=by
+      lambda/6376 * (138730 * (133480 * Proof04.Z (deg (rowMap F)) (idx (rowMap F)))):=by
   intro T
   let V:=chartSlices GenericField hb hj
   let x:=A.row 0

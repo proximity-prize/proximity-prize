@@ -27,7 +27,7 @@ open scoped Differential Classical
 
 def fee (d a s:ℕ):ℕ:=
   max (Part36.singularFee (a-1) s + Part36.regularFee (a-1) s)
-    ((2*a-1)*((p+1)*s) + Part36.orderTwoCoeff (a-1) s * (2*262144*d)^2 / 179565^2)
+    ((2*a-1)*((p+1)*s) + Part36.orderTwoCoeff (a-1) s * (2*262144*d)^2 / 179555^2)
 
 structure Graph (G:Jet) (a s:ℕ):Prop where
   prime:Prime G
@@ -39,17 +39,17 @@ structure Graph (G:Jet) (a s:ℕ):Prop where
   pos:1 ≤ s
   bound:s ≤ 55
 
-variable {u:P1.Words} {del:Finset I} {M:P1.ModelAt 34085 u del}
-  {Γ T:Finset K} {F:P1.FamilyAt 179565 M Γ} {G H:Jet} {a s b t d:ℕ}
+variable {u:P1.Words} {del:Finset I} {M:P1.ModelAt 34105 u del}
+  {Γ T:Finset K} {F:P1.FamilyAt 179555 M Γ} {G H:Jet} {a s b t d:ℕ}
 
-def On (F:P1.FamilyAt 179565 M Γ) (G:Jet) (x:K):Prop:=
+def On (F:P1.FamilyAt 179555 M Γ) (G:Jet) (x:K):Prop:=
   jetAt G (M.label x) (F.scalar x) = 0
 
-def FitsDegree (M:P1.ModelAt 34085 u del) (d:ℕ):Prop:=
-  131071 + M.overhead.toNat ≤ d ∧ d < 179565
+def FitsDegree (M:P1.ModelAt 34105 u del) (d:ℕ):Prop:=
+  131071 + M.overhead.toNat ≤ d ∧ d < 179555
 
 theorem direct (g:Graph G a s) (deg:FitsDegree M d)
-    (lo:2560 ≤ M.overhead.toNat) (hi:M.overhead.toNat ≤ 2934) (sub:T ⊆ Γ)
+    (lo:2576 ≤ M.overhead.toNat) (hi:M.overhead.toNat ≤ 2951) (sub:T ⊆ Γ)
     (roots: ∀ x ∈ T,On F G x):T.card ≤ fee d a s:=by
   unfold fee
   by_cases zero:jacDet G = 0
@@ -68,7 +68,7 @@ theorem direct (g:Graph G a s) (deg:FitsDegree M d)
 /-- Charge overlaps once by assigning them to G. This also applies to
 coincident graphs and to a proper subset of the original family. -/
 theorem pair_price (g:Graph G a s) (k:Graph H b t) (deg:FitsDegree M d)
-    (lo:2560 ≤ M.overhead.toNat) (hi:M.overhead.toNat ≤ 2934) (sub:T ⊆ Γ)
+    (lo:2576 ≤ M.overhead.toNat) (hi:M.overhead.toNat ≤ 2951) (sub:T ⊆ Γ)
     (cover: ∀ x ∈ T,On F G x ∨ On F H x) :
     T.card ≤ fee d a s + fee d b t:=by
   let U:=T.filter (On F G)

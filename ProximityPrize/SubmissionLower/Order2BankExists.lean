@@ -1287,6 +1287,244 @@ theorem deformation_matrix2 {h B J U : ℕ} {D : PoleData h} {Crt : CRTLift D}
       Polynomial.coeff_map, MvPolynomial.map_id]
   simpa only [E.specialH, E.specialLift, hpoint, hmap] using fibre specialPoint E.specialDen v
 
+/- Below the jet weight, the pole probes for fixed positive-order
+exponents see a translation in X₀ only. Read the unshifted Taylor
+coefficients in these rows. They use no extra seed degree. -/
+namespace PoleCut87
+
+def width {B J : ℕ} (r : LocalPoleIndex2 B J) : ℕ :=
+  if r.2.1.val < jetOrder2 r.2.2.val then 0 else B - r.1.val
+
+def moment (B J : ℕ) : ℕ :=
+  ∑ q ∈ Finset.range (B+1), ∑ j ∈ Finset.range (min J (2*q)+1),
+    slotCount2 q j * ((B+J-q-j)*(B-q))
+
+private theorem sum_low (n j c : ℕ) :
+    (∑ i : Fin n, if i.val < j then 0 else c) = (n-j)*c := by
+  rw [Fin.sum_univ_eq_sum_range (fun i => if i < j then 0 else c)]
+  by_cases h : j ≤ n
+  · rw [← Nat.add_sub_of_le h, Finset.sum_range_add]
+    have hz : (∑ i ∈ Finset.range j, if i < j then 0 else c) = 0 :=
+      Finset.sum_eq_zero fun i hi => if_pos (Finset.mem_range.mp hi)
+    rw [hz, zero_add]
+    simp
+  · rw [Nat.sub_eq_zero_of_le (by omega : n ≤ j), zero_mul]
+    exact Finset.sum_eq_zero fun i hi => if_pos ((Finset.mem_range.mp hi).trans_le (by omega))
+
+private theorem sum_grade (B J q : ℕ) (hq : q ≤ B) :
+    (∑ e : gradeExpFinset2 B J q, (B+J-q-jetOrder2 e.val)*(B-q)) =
+    ∑ j ∈ Finset.range (min J (2*q)+1), slotCount2 q j * ((B+J-q-j)*(B-q)) := by
+  rw [Finset.sum_coe_sort (gradeExpFinset2 B J q) (fun e => (B+J-q-jetOrder2 e)*(B-q))]
+  unfold gradeExpFinset2
+  have hpart : (jetExpFinset B J).filter (fun e => grade2 e = q) =
+      (Finset.range (min J (2 * q) + 1)).biUnion
+        (fun r => (jetExpFinset q r).filter (fun e => grade2 e = q ∧ jetOrder2 e = r)) := by
+    ext e
+    simp only [Finset.mem_filter, mem_jetExpFinset, Finset.mem_biUnion, Finset.mem_range]
+    constructor
+    · rintro ⟨⟨_, hr⟩, hqe⟩
+      refine ⟨jetOrder2 e, ?_, ⟨le_of_eq hqe, le_rfl⟩, hqe, rfl⟩
+      have h2q : jetOrder2 e ≤ 2 * q := by
+        unfold grade2 at hqe; unfold jetOrder2; omega
+      omega
+    · rintro ⟨r, hr, _, hqe, hre⟩
+      exact ⟨⟨hqe ▸ hq, hre ▸ (by omega)⟩, hqe⟩
+  rw [hpart, Finset.sum_biUnion]
+  · apply Finset.sum_congr rfl
+    intro j _
+    rw [← card_jetExp_grade_order q j, ← smul_eq_mul, ← Finset.sum_const]
+    apply Finset.sum_congr rfl
+    intro e he
+    rw [(Finset.mem_filter.mp he).2.2]
+  · intro r₁ _ r₂ _ hne
+    change Disjoint _ _
+    rw [Finset.disjoint_left]
+    intro e h1 h2
+    exact hne ((Finset.mem_filter.mp h1).2.2.symm.trans (Finset.mem_filter.mp h2).2.2)
+
+private theorem sum_width (B J : ℕ) :
+    (∑ r : LocalPoleIndex2 B J, width r) = moment B J := by
+  rw [Fintype.sum_sigma]
+  unfold moment
+  rw [← Fin.sum_univ_eq_sum_range (fun q =>
+      ∑ j ∈ Finset.range (min J (2*q)+1), slotCount2 q j * ((B+J-q-j)*(B-q)))]
+  apply Finset.sum_congr rfl
+  intro q _
+  rw [Fintype.sum_prod_type, Finset.sum_comm, ← sum_grade B J q.val (Nat.le_of_lt_succ q.isLt)]
+  apply Finset.sum_congr rfl
+  intro e _
+  exact sum_low _ (jetOrder2 e.val) (B-q.val)
+
+private def rawRead {F : Type} [Field F] {B J : ℕ} (α : F)
+    (r : LocalPoleIndex2 B J) : TrueSource2 F →ₗ[F] Seed F where
+  toFun P := (inputTaylor2 α P r.2.2.val).coeff r.2.1.val
+  map_add' P Q := by rw [inputTaylor2_add, Polynomial.coeff_add]
+  map_smul' s P := by
+    rw [inputTaylor2_smul, Polynomial.coeff_C_mul, RingHom.id_apply, MvPolynomial.smul_eq_C_mul]
+
+private def readJet {F : Type} [Field F] (B J : ℕ) (α : F) (side : Fin 2) (a b c : F)
+    (r : LocalPoleIndex2 B J) : TrueSource2 F →ₗ[F] Seed F :=
+  if r.2.1.val < jetOrder2 r.2.2.val then rawRead α r else localProbe2 B J α side a b c r
+
+private theorem readJet_window {F : Type} [Field F] {B J U : ℕ}
+    (α : F) (side : Fin 2) (a b c : F) (r : LocalPoleIndex2 B J)
+    {P : TrueSource2 F} (hP : Shaped2 B J U P) :
+    SeedWindow U (width r) side (readJet B J α side a b c r P) := by
+  unfold readJet width
+  split
+  · have g := seedWindow_mul_factor side (inputTaylor2_totalDegree α hP r.2.2.val r.2.1.val)
+      (seedWindow_resFactor side a b c 0 0 le_rfl)
+    change SeedWindow U 0 side ((inputTaylor2 α P r.2.2.val).coeff r.2.1.val)
+    simpa only [Nat.sub_zero, pow_zero, one_mul] using g
+  · exact localProbe2_window α side a b c r hP
+
+private theorem recenter {F : Type} [Field F] {B J : ℕ}
+    (α : F) (side : Fin 2) (a b c : F) {P : TrueSource2 F}
+    (hz : ∀ r : LocalPoleIndex2 B J, readJet B J α side a b c r P = 0) :
+    ∀ r : LocalPoleIndex2 B J, localProbe2 B J α side a b c r P = 0 := by
+  rintro ⟨⟨q,hq⟩,⟨i,hi⟩,⟨e,he⟩⟩
+  by_cases low : i < jetOrder2 e
+  · change probe q e i (clearedPart2 B J q α side a b c P) = 0
+    rw [probe, if_pos (show i < K1_13_4_2_3_1.weight e from low)]
+    unfold clearedPart2
+    rw [MvPolynomial.coeff_sum, Finset.sum_eq_single_of_mem e he]
+    · rw [MvPolynomial.coeff_monomial, if_pos rfl, Polynomial.finsetSum_coeff]
+      apply Finset.sum_eq_zero
+      intro k hk
+      have hk' := Finset.mem_range.mp hk
+      have hw : jetOrder2 (e + Finsupp.single 0 k) = jetOrder2 e := by
+        simp [jetOrder2, Finsupp.single_apply]
+      have hgrade : grade2 (e + Finsupp.single 0 k) = q+k := by
+        have heq : grade2 e = q := (Finset.mem_filter.mp he).2
+        rw [← heq]
+        simp [grade2, Finsupp.single_apply]
+        <;> omega
+      have hj := (mem_jetExpFinset.mp (Finset.mem_filter.mp he).1).2
+      have mem : e + Finsupp.single 0 k ∈ gradeExpFinset2 B J (q+k) :=
+        Finset.mem_filter.mpr ⟨mem_jetExpFinset.mpr ⟨by omega, hw.le.trans hj⟩, hgrade⟩
+      have z := hz ⟨⟨q+k, by omega⟩,⟨i, by omega⟩,⟨_,mem⟩⟩
+      rw [readJet, if_pos (show i < jetOrder2 (e + Finsupp.single 0 k) by omega)] at z
+      change (inputTaylor2 α P (e + Finsupp.single 0 k)).coeff i = 0 at z
+      rw [Polynomial.coeff_C_mul, z, mul_zero]
+    · intro d _ hd
+      rw [MvPolynomial.coeff_monomial, if_neg hd]
+  · have z := hz ⟨⟨q,hq⟩,⟨i,hi⟩,⟨e,he⟩⟩
+    rw [readJet, if_neg low] at z
+    exact z
+private abbrev ScalarRow2 (h B J U : ℕ) :=
+  Σ _t : Fin (2 * h), Σ r : LocalPoleIndex2 B J, Fin (triangle U + (U + 1) * (width r))
+
+private theorem scalarRow2_card_eq (h B J U : ℕ) :
+    Fintype.card (ScalarRow2 h B J U) =
+      poleCredit2 h B J U + 2 * h * (U + 1) * moment B J := by
+  simp only [ScalarRow2, Fintype.card_sigma, Fintype.card_fin]
+  have hinner : ∑ r : LocalPoleIndex2 B J, (triangle U + (U + 1) * (width r)) =
+      poleRows2 B J * triangle U + (U + 1) * moment B J := by
+    rw [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const, Finset.card_univ,
+      card_localPoleIndex2, sum_width, smul_eq_mul]
+  simp only [hinner, Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul]
+  unfold poleCredit2; ring
+
+private theorem simple_rank_le2 {F ι : Type} [Field F] [Fintype ι] {h B J U : ℕ}
+    {H : Polynomial F} {lift : Polynomial (SeedFrac F)} (G : SimplePoles h H lift)
+    (P : ι → TrueSource2 F) (hP : ∀ k, Shaped2 B J U (P k)) {n : ℕ}
+    (M : Matrix (Fin n) ι F)
+    (hM : ∀ v, M.mulVec v = 0 ↔ PoleTest2 B J H lift (Fintype.linearCombination F P v)) :
+    M.rank ≤ poleCredit2 h B J U + 2 * h * (U + 1) * moment B J := by
+  classical
+  have hread (t : Fin (2 * h)) (r : LocalPoleIndex2 B J) :=
+    seedWindow_read F U (width r) (G.side t)
+  choose read hread using hread
+  let f : (ι → F) →ₗ[F] (ScalarRow2 h B J U → F) :=
+    LinearMap.pi fun x =>
+      ((LinearMap.proj x.2.2).comp (read x.1 x.2.1)).comp
+        ((readJet B J (G.root x.1) (G.side x.1) (G.a x.1) (G.b x.1) (G.c x.1) x.2.1).comp
+          (Fintype.linearCombination F P))
+  have hker : LinearMap.ker f ≤ LinearMap.ker M.mulVecLin := by
+    intro v hv
+    apply LinearMap.mem_ker.mpr
+    apply (hM v).mpr
+    apply poleTest2_of_local B J G
+    intro t
+    have hv' := shaped2_combination hP v
+    apply local_pole_tests2 B J U H lift (G.root t) (G.side t) (G.a t) (G.b t) (G.c t)
+      (G.vanishes t) (G.b_ne t) (G.centre t) hv'
+    apply recenter
+    intro r
+    apply hread t r _ (readJet_window (G.root t) (G.side t) (G.a t) (G.b t) (G.c t) r hv')
+    funext k
+    exact congrFun (LinearMap.mem_ker.mp hv) ⟨t, r, k⟩
+  have hn := Submodule.finrank_mono hker
+  have hr : Module.finrank F (LinearMap.range f) ≤
+      poleCredit2 h B J U + 2 * h * (U + 1) * moment B J := by
+    refine (LinearMap.range f).finrank_le.trans ?_
+    rw [Module.finrank_pi, scalarRow2_card_eq]
+  have hf := f.finrank_range_add_finrank_ker
+  have hm := M.mulVecLin.finrank_range_add_finrank_ker
+  unfold Matrix.rank
+  omega
+
+/-- Parametric pole-cancellation rank bound for the Order-2 CRT pole bank. -/
+theorem pole_bound87 {h : ℕ} (hpos : 0 < h) (hchar : h < K1.p)
+    {D : PoleData h} (Crt : CRTLift D) (word : I → L) (m B J U W : ℕ) :
+    Module.finrank L (contacted2 h word m B J U W) ≤
+      poleCredit2 h B J U + 2 * h * (U + 1) * moment B J +
+        Module.finrank L (complete2 Crt word m B J U W) := by
+  classical
+  obtain ⟨E⟩ := regular_deformation hpos hchar D Crt
+  let A := contacted2 h word m B J U W
+  haveI : Module.Finite L A := contacted2_finite h word m B J U W
+  let d := Module.finrank L A
+  let basis := Module.finBasis L A
+  let P : Fin d → Source2 := fun k => basis k
+  have hP (k : Fin d) : Shaped2 B J U (P k) := contacted2_shaped2 (basis k).property
+  obtain ⟨n, M, hspecial, hgeneric⟩ := deformation_matrix2 E (Fin d) P hP
+  let embed := genericPoint.comp (Polynomial.C (R := L))
+  have hgen := simple_rank_le2 E.genericPoles
+    (fun k => mapSource2 embed (P k)) (fun k => shaped2_map embed (hP k)) _ hgeneric
+  have hrank := (specialization_rank_le M).trans hgen
+  let f := (M.map specialPoint).mulVecLin
+  have hf : ∀ v : Fin d → L,
+      Fintype.linearCombination L P v = ((basis.equivFun.symm v : A) : Source2) := by
+    intro v
+    rw [Fintype.linearCombination_apply, Module.Basis.equivFun_symm_apply]
+    symm
+    simpa only [map_smul, Submodule.subtype_apply, P] using
+      map_sum A.subtype (fun k => v k • basis k) Finset.univ
+  have hker_le : Module.finrank L (LinearMap.ker f) ≤
+      Module.finrank L (complete2 Crt word m B J U W) := by
+    let g : LinearMap.ker f →ₗ[L] complete2 Crt word m B J U W :=
+      { toFun := fun v =>
+          ⟨((basis.equivFun.symm v.1 : A) : Source2),
+            (basis.equivFun.symm v.1).property,
+            (poleTest2_iff_mem_poleSpace2 Crt _).mp (by
+              rw [← hf v.1]
+              exact (hspecial v.1).mp (LinearMap.mem_ker.mp v.2))⟩
+        map_add' := fun u v => by
+          apply Subtype.ext
+          change ((basis.equivFun.symm (u.1 + v.1) : A) : Source2) = _
+          rw [map_add]; rfl
+        map_smul' := fun c v => by
+          apply Subtype.ext
+          change ((basis.equivFun.symm (c • v.1) : A) : Source2) = _
+          rw [map_smul]; rfl }
+    have hinj : Function.Injective g := by
+      intro u v huv
+      apply Subtype.ext
+      apply basis.equivFun.symm.injective
+      apply Subtype.ext
+      exact congrArg (fun x : complete2 Crt word m B J U W => (x : Source2)) huv
+    exact LinearMap.finrank_le_finrank_of_injective hinj
+  have hdim := f.finrank_range_add_finrank_ker
+  rw [Module.finrank_pi, Fintype.card_fin] at hdim
+  change d ≤ _
+  have hrf : Module.finrank L (LinearMap.range f) = (M.map specialPoint).rank := rfl
+  omega
+
+
+#print axioms pole_bound87
+end PoleCut87
+
 private abbrev ScalarRow2 (h B J U : ℕ) :=
   Σ _t : Fin (2 * h), Σ r : LocalPoleIndex2 B J, Fin (triangle U + (U + 1) * (B - r.1.val))
 

@@ -50,12 +50,77 @@ open Research6970.Height2313.Lower6960.Prefix6969Rates (curveMarks mem_curveMark
 open scoped Classical BigOperators
 open Koala6978.ShaveS2Core (squareBox axisRowMap AxisQuotient axisLength)
 open Koala6978.ShaveS2Weighted (axisRowMap_deg0_of_rect axisRowMap_deg0_dvd axisRowMap_deg0_pow_half paired_stage_axis)
+
+def Rows.Extra {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
+    {D : PoleData M.overhead.toNat} {Crt : CRTLift D} (R : Rows prof F Crt)
+    (P H : Jet) (s:Shape) (n:ℕ) (J : Ideal Ambient) : Prop :=
+  orderOn J H (n+1) ∧ chainCompatible P P J ∧ Layer89.Dir.Reserve Crt (word M) s J
+
+theorem Rows.extra_cut {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
+    {D : PoleData M.overhead.toNat} {Crt : CRTLift D} (R : Rows prof F Crt)
+    {P H:Jet} {s t:Shape} {n:ℕ}
+    (cp:RowCaps P s) (ch:RowCaps H t) (np:P≠0) (slope:1≤s.J)
+    (width : 2*2575*t.J < t.m*179555) (bj:t.J<K1.p) (sm:n<K1.p)
+    (hh:∀γ∈Γ,Native (RingHom.ker (jetMarkHom (M.label γ) (F.scalar γ))) (n+1) H)
+    {J : Ideal Ambient} (active:Active J) (dualJ:dual J) :
+    R.Extra P H t n J ∨ ∃ C : Jet, (RowCaps C s ∨ RowCaps C t) ∧ toJet C ∉ J ∧
+      ∀ γ ∈ R.marks, OnMark R.family J γ → jetAt C (M.label γ) (R.family.scalar γ) = 0 := by
+  by_cases hp : Native J (n+1) H
+  · by_cases compat : chainCompatible P P J
+    · by_cases res:Layer89.Dir.Reserve Crt (word M) t J
+      · exact Or.inl ⟨HelperPrefix.dual_order_of_tests active dualJ H n sm
+            (fun w hw=>hp w (Nat.lt_succ_of_le hw)), compat,res⟩
+      · unfold Layer89.Dir.Reserve at res
+        push Not at res
+        obtain ⟨r,pos,bnd,Q,mem,bad⟩:=res
+        obtain _|r:=r
+        · omega
+        have nq:¬Native J (r+1) Q:=fun q=>bad
+          (HelperPrefix.dual_order_of_tests active dualJ Q r (by omega)
+            (fun w hw=>q w (Nat.lt_succ_of_le hw)))
+        have wt:Layer89.ceiling t (r+1) M.overhead.toNat - 1 + 2*M.overhead.toNat*r <
+            t.m*179555:=by
+          change t.m*179555-2*M.overhead.toNat*r-1+2*M.overhead.toNat*r<t.m*179555
+          have base:= Nat.mul_le_mul (Nat.mul_le_mul_left 2 R.hi89) (show r≤t.J by omega)
+          omega
+        obtain ⟨C,c,out,zero⟩:=PrefixStage.failed_contact (evaluated_shape Crt (word M) mem) nq
+        exact Or.inr ⟨C,Or.inr c,out,fun γ h _=>zero _ _
+          (contact_at_mark F Crt R.noPole89 R.res89 mem wt γ (mem_filter.mp h).1)⟩
+    · unfold chainCompatible at compat
+      push Not at compat
+      obtain ⟨f, _, _, divP, _, mem, g, a, clear, proper⟩ := compat
+      refine Or.inr ⟨K1_14_3R.chainCutter g,
+        Or.inl (K1_14_3R.chainCutter_caps_of_dvd np cp slope divP clear), proper, ?_⟩
+      intro γ h on
+      apply K1_14_3R.chainCutter_zero clear
+      have hz := RingHom.mem_ker.mp (on mem)
+      simpa only [K1_14_2.eval_toJet, jetAt, eval₂_C, coe_eval₂RingHom, K1_14.atMark] using hz
+  · obtain ⟨C,c,out,zero⟩:=PrefixStage.failed_contact ch hp
+    exact Or.inr ⟨C,Or.inr c,out,fun γ h _=>zero _ _ (hh γ (mem_filter.mp h).1)⟩
+
+theorem rootCaps89 {H : Jet} {hs : Shape} (hn : H ≠ 0) {k : ℕ} (hk : 0 < k)
+    (cap : RowCaps (H ^ k) (timesShape k hs)) : RowCaps H hs := by
+  open K1_14_2_2_2_1 in
+    obtain ⟨hb, hj, hu⟩ := (rowCaps_iff (H ^ k) (timesShape k hs)).mp cap
+    apply (rowCaps_iff ..).mpr
+    have b : jetDegree (H ^ k) = k * jetDegree H := P1_7_4_1.factorDegree_pow hn k 0
+    have u : seedDegree (H ^ k) = k * seedDegree H := P1_7_4_1.factorDegree_pow hn k 2
+    rw [b] at hb
+    rw [u] at hu
+    rw [natDegree_pow] at hj
+    exact ⟨Nat.le_of_mul_le_mul_left hb hk, Nat.le_of_mul_le_mul_left hj hk,
+      Nat.le_of_mul_le_mul_left hu hk⟩
+
+theorem copiesPos89 (i : Fin 25) : 0 < copies i :=
+  Nat.pos_of_ne_zero (fun h => by have := copies_fit i; rw [h, Nat.zero_mul] at this; omega)
+
 def Rows.AuxPass {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} (R : Rows prof F Crt)
     (ax : Fin 2) (J : Ideal Ambient) : Prop :=
-  orderOn J ((R.slot 4).full.free (.inr ax)) 243 ∧
-  orderOn J ((R.slot 4).out.helper ^ 3) 243 ∧
-  chainCompatible ((R.slot 4).full.free (.inr ax)) ((R.slot 4).out.helper ^ 3) J
+  orderOn J ((R.axis ax).full.free (.inr ax)) 243 ∧
+  orderOn J ((R.axis ax).full.helper ^ 3) 243 ∧
+  chainCompatible ((R.axis ax).full.free (.inr ax)) ((R.axis ax).full.helper ^ 3) J ∧
+  R.Extra ((R.axis ax).full.free (.inr ax)) ((R.axis ax).full.helper) Profile.axisShape 80 J
 
 def Rows.Passes {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} (R : Rows prof F Crt)
@@ -63,40 +128,140 @@ def Rows.Passes {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
   (orderOn J (((R.slot (helperIdx i)).out).free i) (reserve i + 1) ∧
   orderOn J (((R.slot (helperIdx i)).out).helper ^ copies i) (reserve i + 1) ∧
   chainCompatible (((R.slot (helperIdx i)).out).free i) (((R.slot (helperIdx i)).out).helper ^ copies i) J) ∧
-  (i = 24 → ∀ ax, R.AuxPass ax J)
+  (i = 24 → ∀ ax, R.AuxPass ax J) ∧
+  (Layer89.boost i → R.Extra ((R.slot (helperIdx i)).out.free i) (R.slot (helperIdx i)).out.helper
+    (prof.helperShape (helperIdx i)) (helperReserve (helperIdx i)) J)
+
+theorem axis_root_cut88 {J : Ideal Ambient} (active : Active J) (dualJ : dual J)
+    {r n k : ℕ} (small : r < K1.p) (fit : r + 1 ≤ k * n)
+    {P H : Jet} {s t : Shape}
+    (cp : RowCaps P s) (ch : RowCaps H t) (np : P ≠ 0) (slope : 1 ≤ s.J) :
+    (orderOn J P (r+1) ∧ orderOn J (H ^ k) (r+1) ∧ chainCompatible P (H ^ k) J) ∨
+      ∃ C : Jet, (RowCaps C s ∨ RowCaps C t) ∧ toJet C ∉ J ∧
+        ∀ z S, OnJet J z S →
+          Native (RingHom.ker (jetMarkHom z S)) (r+1) P →
+          Native (RingHom.ker (jetMarkHom z S)) n H → jetAt C z S = 0 := by
+  classical
+  by_cases p : Native J (r+1) P
+  · by_cases q : Native J n H
+    · have qk : Native J (r+1) (H ^ k) := DifferentialContact.native_power q fit
+      by_cases compat : chainCompatible P (H ^ k) J
+      · exact Or.inl ⟨HelperPrefix.dual_order_of_tests active dualJ P r small
+            (fun w hw => p w (Nat.lt_succ_of_le hw)),
+          HelperPrefix.dual_order_of_tests active dualJ (H ^ k) r small
+            (fun w hw => qk w (Nat.lt_succ_of_le hw)), compat⟩
+      · unfold chainCompatible at compat
+        push Not at compat
+        obtain ⟨f, _, _, divP, _, mem, g, a, clear, proper⟩ := compat
+        refine Or.inr ⟨K1_14_3R.chainCutter g,
+          Or.inl (K1_14_3R.chainCutter_caps_of_dvd np cp slope divP clear), proper, ?_⟩
+        intro z S on _ _
+        apply K1_14_3R.chainCutter_zero clear
+        have hz := RingHom.mem_ker.mp (on mem)
+        simpa only [K1_14_2.eval_toJet, jetAt, eval₂_C, coe_eval₂RingHom, K1_14.atMark] using hz
+    · obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := by
+        rcases n with _ | m
+        · exact absurd (fun w hw => absurd hw (Nat.not_lt_zero _)) q
+        · exact ⟨m, rfl⟩
+      obtain ⟨C, cap, out, zero⟩ := PrefixStage.failed_contact ch q
+      exact Or.inr ⟨C, Or.inr cap, out, fun z S _ _ hq => zero z S hq⟩
+  · obtain ⟨C, cap, out, zero⟩ := PrefixStage.failed_contact cp p
+    exact Or.inr ⟨C, Or.inl cap, out, fun z S _ hp _ => zero z S hp⟩
+
+
+theorem Rows.failingAxis88 {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
+    {D : PoleData M.overhead.toNat} {Crt : CRTLift D} (R : Rows prof F Crt)
+    (ax:Fin 2) {J : Ideal Ambient} (active : Active J) (dualJ : dual J) (fail : ¬ R.AuxPass ax J) :
+    ∃ C : Jet, RowCaps C Profile.auxEnvelope ∧ toJet C ∉ J ∧
+      ∀ γ ∈ R.marks, OnMark R.family J γ → jetAt C (M.label γ) (R.family.scalar γ) = 0 := by
+  let a:=R.axis ax
+  rcases axis_root_cut88 active dualJ (by decide : 242 < K1.p)
+      (by decide : 242+1 ≤ 3 * 81)
+      (a.full.free_caps (.inr ax)) a.helper_cap
+      (a.full.free_ne (.inr ax)) (by decide : 1 ≤ (950:ℕ))
+      with passAx | ⟨C,cap,proper,zero⟩
+  · rcases R.extra_cut (a.full.free_caps (.inr ax)) a.helper_cap
+      (a.full.free_ne (.inr ax)) (by decide : 1 ≤ (950:ℕ))
+      (by decide) (by decide) (by decide : 80 < K1.p)
+      (fun γ h => a.contact γ h _ a.full.helper_mem) active dualJ with h|⟨C,c,pr,ze⟩
+    · exact (fail ⟨passAx.1,passAx.2.1,passAx.2.2,h⟩).elim
+    · refine ⟨C,?_,pr,ze⟩
+      intro v y hy
+      rcases c with cp|ch
+      · obtain ⟨b,j,u⟩:=cp _ _ hy
+        exact ⟨b.trans (by decide : (4280:ℕ) ≤ 5069),j.trans (by decide : (950:ℕ) ≤ 1114),u⟩
+      · obtain ⟨b,j,u⟩:=ch _ _ hy
+        exact ⟨b,j,u.trans (by decide)⟩
+  · refine ⟨C,?_,proper,?_⟩
+    · intro v y hy
+      rcases cap with cp|ch
+      · obtain ⟨b,j,u⟩:=cp _ _ hy
+        exact ⟨b.trans (by decide : (4280:ℕ) ≤ 5069),j.trans (by decide : (950:ℕ) ≤ 1114),u⟩
+      · obtain ⟨b,j,u⟩:=ch _ _ hy
+        exact ⟨b,j,u.trans (by decide)⟩
+    · intro γ hγ on
+      exact zero _ _ on (R.auxContact ax γ (mem_filter.mp hγ).1 (mem_filter.mp hγ).2)
+        (a.contact γ (mem_filter.mp hγ).1 _ a.full.helper_mem)
+
+theorem Rows.rootCut89 {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
+    {D : PoleData M.overhead.toNat} {Crt : CRTLift D} (R : Rows prof F Crt)
+    (i : Fin 25) {J : Ideal Ambient} (active : Active J) (dualJ : dual J) (fail : ¬ R.Passes i J) :
+    ∃ C : Jet, ((RowCaps C (freeShape i) ∨ RowCaps C (prof.helperShape (helperIdx i))) ∨ (i = 24 ∧ RowCaps C Profile.auxEnvelope)) ∧ toJet C ∉ J ∧
+      ∀ γ ∈ R.marks, OnMark R.family J γ → jetAt C (M.label γ) (R.family.scalar γ) = 0 := by
+  rcases axis_root_cut88 active dualJ (Nat.lt_of_succ_lt (reserve_small i)) (copies_fit i)
+    (((R.slot (helperIdx i)).out).free_caps i)
+    (rootCaps89 ((R.slot (helperIdx i)).out).helper_ne (copiesPos89 i)
+      (((R.slot (helperIdx i)).out).moving_caps i))
+    (((R.slot (helperIdx i)).out).free_ne i)
+    (free_ode_guard i).jpos with passes | ⟨C, cap, proper, zero⟩
+  · have compl : (Layer89.boost i → R.Extra ((R.slot (helperIdx i)).out.free i) (R.slot (helperIdx i)).out.helper
+        (prof.helperShape (helperIdx i)) (helperReserve (helperIdx i)) J) ∨
+       ∃ C : Jet, (RowCaps C (freeShape i) ∨ RowCaps C (prof.helperShape (helperIdx i))) ∧ toJet C ∉ J ∧
+        ∀ γ ∈ R.marks, OnMark R.family J γ → jetAt C (M.label γ) (R.family.scalar γ) = 0 := by
+      by_cases good:Layer89.boost i
+      · have ht:=(R.key89 _ (Layer89.boost_active good)).1
+        have bw (j:Fin 5) (d:Fin 4) : 2*2575*(Layer89.deck j d).shape.J < (Layer89.deck j d).shape.m*179555 ∧
+            (Layer89.deck j d).shape.J < K1.p ∧ helperReserve j < K1.p := by
+          fin_cases j <;> fin_cases d <;> decide
+        have bj:=bw (helperIdx i) (prof.tr (helperIdx i))
+        rw [←ht] at bj
+        let sl := R.slot (helperIdx i)
+        exact (R.extra_cut (sl.out.free_caps i)
+          (rootCaps89 sl.out.helper_ne (copiesPos89 i) (sl.out.moving_caps i))
+          (sl.out.free_ne i) (free_ode_guard i).jpos bj.1 bj.2.1 bj.2.2
+          (fun γ h => sl.contact γ h _ sl.out.helper_mem) active dualJ).imp_left fun a _ => a
+      · exact Or.inl (fun h => (good h).elim)
+    rcases compl with extra|⟨C,c,pr,ze⟩
+    case inr => exact ⟨C,Or.inl c,pr,ze⟩
+    by_cases hx : i = 24
+    · subst i
+      by_cases good : ∀ ax, R.AuxPass ax J
+      · exact (fail ⟨passes, (fun _ => good),extra⟩).elim
+      push Not at good
+      obtain ⟨ax,hax⟩ := good
+      obtain ⟨C,c,pr,ze⟩:=R.failingAxis88 ax active dualJ hax
+      exact ⟨C,Or.inr ⟨rfl,c⟩,pr,ze⟩
+    · exact (fail ⟨passes, (fun h => (hx h).elim),extra⟩).elim
+  · refine ⟨C, Or.inl cap, proper, ?_⟩
+    intro γ hγ on
+    exact zero _ _ on (R.main_contact i γ hγ).1
+      ((R.slot (helperIdx i)).contact γ (mem_filter.mp hγ).1 _ ((R.slot (helperIdx i)).out).helper_mem)
 
 theorem Rows.failed_cut {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} (R : Rows prof F Crt)
     (i : Fin 25) {J : Ideal Ambient} (active : Active J) (dualJ : dual J) (fail : ¬ R.Passes i J) :
-    ∃ C : Jet, ((RowCaps C (freeShape i) ∨ RowCaps C (prof.movingShape i)) ∨ (i = 24 ∧ RowCaps C Profile.auxShape)) ∧ toJet C ∉ J ∧
+    ∃ C : Jet, ((RowCaps C (freeShape i) ∨ RowCaps C (prof.movingShape i)) ∨ (i = 24 ∧ RowCaps C Profile.auxEnvelope)) ∧ toJet C ∉ J ∧
       ∀ γ ∈ R.marks, OnMark R.family J γ → jetAt C (M.label γ) (R.family.scalar γ) = 0 := by
-  rcases PrefixStage.order_or_cut active dualJ (Nat.lt_of_succ_lt (reserve_small i)) (((R.slot (helperIdx i)).out).free_caps i)
-    (((R.slot (helperIdx i)).out).moving_caps i) (pow_ne_zero _ ((R.slot (helperIdx i)).out).helper_ne)
-    (R.valid.moving_ode_guard i).jpos with passes | ⟨C, cap, proper, zero⟩
-  · by_cases hx : i = 24
-    · subst i
-      by_cases good : ∀ ax, R.AuxPass ax J
-      · exact (fail ⟨passes, fun _ => good⟩).elim
-      push Not at good
-      obtain ⟨ax,hax⟩ := good
-      rcases PrefixStage.order_or_cut active dualJ (by decide : 242 < K1.p)
-        ((R.slot 4).full.free_caps (.inr ax)) ((R.slot 4).out.moving_caps 24)
-        (pow_ne_zero _ (R.slot 4).out.helper_ne) (R.valid.moving_ode_guard 24).jpos
-        with passAx | ⟨C,cap,proper,zero⟩
-      · exact (hax passAx).elim
-      · refine ⟨C,?_,proper,?_⟩
-        · rcases cap with a|b
-          · exact Or.inr ⟨rfl,a⟩
-          · exact Or.inl (Or.inr b)
-        · intro γ hγ on
-          exact zero _ _ on (R.auxContact ax γ (mem_filter.mp hγ).1 (mem_filter.mp hγ).2)
-            (R.main_contact 24 γ hγ).2
-    · exact (fail ⟨passes, fun h => (hx h).elim⟩).elim
-  · refine ⟨C, Or.inl cap, proper, ?_⟩
-    intro γ hγ on
-    obtain ⟨free, moving⟩ := R.main_contact i γ hγ
-    exact zero _ _ on free moving
-
+  obtain ⟨C,c,pr,ze⟩:=R.rootCut89 i active dualJ fail
+  refine ⟨C,?_,pr,ze⟩
+  rcases c with (cp|ch)|ax
+  · exact Or.inl (Or.inl cp)
+  · refine Or.inl (Or.inr ?_)
+    intro v y hy
+    obtain ⟨b,j,u⟩:=ch _ _ hy
+    exact ⟨b.trans (Nat.le_mul_of_pos_left _ (copiesPos89 i)),j.trans
+      (Nat.le_mul_of_pos_left _ (copiesPos89 i)),u.trans (Nat.le_mul_of_pos_left _ (copiesPos89 i))⟩
+  · exact Or.inr ax
 
 private theorem intro_components (prof : Profile)
     (hmov0 : ODEGuard (prof.movingShape 0).B (prof.movingShape 0).J)
@@ -491,3 +656,4 @@ theorem Initial.new_stage {u deleted} {M : Model u deleted} {Γ} {F : Family M �
 
 end
 end Koala6978.Band78A1.WideShrink
+

@@ -149,7 +149,7 @@ structure Prefix (F:Row 4) (V:Slices GenericField Five) (s:Scalar) (Δ:Labels) w
   tangent:Stable D (graph F)
   row:ℕ → Five
   next: ∀ i,∃ c:Five,D (row i) = row (i+1) + c*row i
-  fits: ∀ i,row i ∈ V.space (133500+i)
+  fits: ∀ i,row i ∈ V.space (133480+i)
   hit: ∀ i,∀ a ∈ Δ,row i ∈ point s a
 
 namespace Prefix
@@ -166,7 +166,7 @@ theorem nested {p q:ℕ} (h:p ≤ q):A.system p ≤ A.system q:=by
   rintro y ⟨i,hi,rfl⟩
   exact A.entry (hi.trans h)
 
-theorem fits_system (r:ℕ):A.system r ≤ V.space (133500+r):=by
+theorem fits_system (r:ℕ):A.system r ≤ V.space (133480+r):=by
   apply Submodule.span_le.mpr
   rintro y ⟨i,hi,rfl⟩
   exact V.mono (Nat.add_le_add_left hi _) (A.fits i)
@@ -231,9 +231,9 @@ theorem curve_length {T:Labels} {a:K} {z:Five} (ha:a ∈ T) (hP:P ≤ point s a)
   exact ⟨d,fun h => hd (hP h),h he⟩
 
 theorem tests (B:Prefix F (chartSlices GenericField hb hj) s Δ) (r:ℕ) :
-    Tests (chartSlices GenericField hb hj) s Δ (B.system r) (133500+r):=by
+    Tests (chartSlices GenericField hb hj) s Δ (B.system r) (133480+r):=by
   refine ⟨fun x hx => ?_,fun x hx a ha => B.hits_system ha r x hx⟩
-  exact five.shift_box (B.fits_system r hx) (133500+r) le_rfl
+  exact five.shift_box (B.fits_system r hx) (133480+r) le_rfl
 
 end Prefix
 end

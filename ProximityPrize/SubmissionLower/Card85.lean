@@ -14,14 +14,14 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 15000
 def width (b : Bank) (h loss q k l : ℕ) : ℕ := P0_9_4_1.width b h q k l - loss
 abbrev Columns (b : Bank) (h loss C : ℕ) :=
-  Σ q : Fin (b.box.b+1), Σ k : Fin (min q.val 1150+1),
-    Σ l : Fin (min (q.val-k.val) (2300-2*k.val)+1),
+  Σ q : Fin (b.box.b+1), Σ k : Fin (min q.val 1134+1),
+    Σ l : Fin (min (q.val-k.val) (2268-2*k.val)+1),
       Fin (width b h loss q k l) × Fin (C+1)
 structure Window (b : Bank) (h : ℕ) where
   loss : ℕ
   seed : ℕ
   seedCap : seed ≤ 70000
-  room : loss ≤ P0_9_4_1.rawBase b + 2300*h
+  room : loss ≤ P0_9_4_1.rawBase b + 2268*h
 variable {b : Bank} {h : ℕ} (W : Window b h)
 private theorem width_restore (q k l : ℕ) :
     width b h W.loss q k l+W.loss = P0_9_4_1.width b h q k l := by
@@ -479,7 +479,7 @@ then joins the part whose index truncation is active. -/
 def rebate (a : Shape) (q : ℕ) :=
   let n := min q (min a.t (a.j/2))+1
   let l := min n (a.j+1-q)
-  (choose3 (q+2) - choose3 (q+2-l)) + affine (n-l) (a.j+1-2*l) 2 * (q-1150)
+  (choose3 (q+2) - choose3 (q+2-l)) + affine (n-l) (a.j+1-2*l) 2 * (q-1134)
 
 private theorem descending (q l : ℕ) (hl : l ≤ q+1) :
     (∑ k ∈ range l, tri (q-k+1)) = choose3 (q+2) - choose3 (q+2-l) := by
@@ -506,7 +506,7 @@ private theorem short_sum (m n v : ℕ) (hm : n ≤ m) (hv : 2*m = n+2*v) :
   rw [mul_left_comm _ 2] at eq
   omega
 
-private theorem rebate_sum (a : Shape) (q : ℕ) (hJ : a.j = 2300) :
+private theorem rebate_sum (a : Shape) (q : ℕ) (hJ : a.j = 2268) :
     (∑ s : Slot a q, (q-s.1.val-s.2.val)) = rebate a q := by
   let n := min q (min a.t (a.j/2))+1
   let l := min n (a.j+1-q)
@@ -535,7 +535,7 @@ private theorem rebate_sum (a : Shape) (q : ℕ) (hJ : a.j = 2300) :
     rw [Nat.add_sub_cancel,Finset.sum_range_id] at hsum
     exact hsum
   have ht : (∑ k ∈ range (n-l), ∑ i ∈ range (len (l+k)), (q-(l+k)-i)) =
-      affine (n-l) (a.j+1-2*l) 2 * (q-1150) := by
+      affine (n-l) (a.j+1-2*l) 2 * (q-1134) := by
     rw [← affine_eq _ _ _ (by intro i hi; have := hq (l+i) (by omega);omega),sum_mul]
     apply sum_congr rfl
     intro k hk
@@ -550,7 +550,7 @@ private theorem rebate_sum (a : Shape) (q : ℕ) (hJ : a.j = 2300) :
   rw [hs,ht]
   rfl
 
-private theorem average (a : Shape) (q C : ℕ) (hJ : a.j = 2300) (hC : a.b ≤ C) (hq : q ≤ a.b) :
+private theorem average (a : Shape) (q C : ℕ) (hJ : a.j = 2268) (hC : a.b ≤ C) (hq : q ≤ a.b) :
     (∑ s : Slot a q, Koala6984.Shift.span a q C s) +
         rebate a q = Fintype.card (Slot a q)*(C+1+(a.b-q)) := by
   rw [← rebate_sum a q hJ, ← sum_add_distrib]
@@ -561,7 +561,7 @@ private theorem average (a : Shape) (q C : ℕ) (hJ : a.j = 2300) (hC : a.b ≤ 
       omega
     _ = _ := by rw [sum_const,card_univ, smul_eq_mul]
 
-theorem saved (a : Shape) (T q C : ℕ) (hJ : a.j = 2300) (hC : a.b ≤ C) (hq : q ≤ a.b) :
+theorem saved (a : Shape) (T q C : ℕ) (hJ : a.j = 2268) (hC : a.b ≤ C) (hq : q ≤ a.b) :
     Fintype.card (Koala6984.Shift.Stored a T q C) +
         Koala6984.Shift.count a T q * rebate a q =
       Fintype.card (Slot a q)*Koala6984.Shift.count a T q * (C+1+(a.b-q)) := by
@@ -648,7 +648,7 @@ def debitRow (a : Shape) (T C z q : ℕ) :=
   charge a T q (gate a T q z)*(C+1+(a.b-q)) - base a q z * (a.b-q) -
     Koala6984.Shift.count a T q * rebate a q - tailRebate a T q z + Koala6986.Promote.fee a T q z
 def cost (a : Shape) (u C z : ℕ) := sumN (debitRow a (a.b+a.j-u) C z) (a.b+1)
-theorem debit (a : Shape) (u C z : ℕ) (hu : u+a.j≤a.b) (hJ : a.j = 2300) (hC : a.b ≤ C) (hT : a.j ≤ 2*a.t) :
+theorem debit (a : Shape) (u C z : ℕ) (hu : u+a.j≤a.b) (hJ : a.j = 2268) (hC : a.b ≤ C) (hT : a.j ≤ 2*a.t) :
     Koala6971.PoleRanks.testDebit a u C z
       (fun q => Stored a (a.b+a.j-u) q.val (gate a (a.b+a.j-u) q.val z) z) (fun _ ix => discount ix) ≤
       cost a u C z := by

@@ -144,15 +144,15 @@ theorem R_eq (b j:ℕ):Proof04.R₀ b j = (r b j:ℝ)/34560/contactOrder87:=by
   unfold Proof04.R₀ Proof04.pol5Third
   rw [Represents.last_eq (repThird (graphDirection b j) (firstCap b j) (graphCap b j) lowerCap)] <;> rfl
 
-def denominator:ℤ:=1544357506832073828115776591583615488
+def denominator:ℤ:=464136852838248151543072124679416504832
 def common (b j:ℕ):ℤ:=
-  601974994029511800450485209675922993945088*((b:ℤ)^2-1)*(b:ℤ)^2 + 203682797535926061307326115555590704988160000*y b j
+  180898839061075048540469056719260643028689408*((b:ℤ)^2-1)*(b:ℤ)^2 + 61202730570137716923466190731873753136873078784*y b j
 def first (b j:ℕ):ℤ:=
-  common b j + 17344982467300786761811044503602026360937500*z b j
+  common b j + 5210287397488454915635963049126189105559351250*z b j
 def second (b j:ℕ):ℤ:=
-  common b j + 68454244008865909011905203501584252928000000*z b j + (if 7 ≤ b then 66930000830534738988144630689804015625 else 74302801912940464984031082988746918750)*r b j
+  common b j + 20565711016904138723183837955481078321335238656*z b j + (if 7 ≤ b then 20109282689470946583148027385713770843395 else 22324458833794170591564168470151604890058)*r b j
 def third (b j:ℕ):ℤ:=
-  common b j + 6371279068550446246096388740590530354400000*z b j
+  common b j + 1914232574156725233566791154201572358998359040*z b j
 
 def surcharge (_ : ℕ) : ℕ := 0
 
@@ -184,14 +184,14 @@ theorem numerator {b j:ℕ} (h:State b j) (hb:2 ≤ b) :
   rw [if_pos (And.intro hb hi)] at htest
   exact of_decide_eq_true htest
 
-def lam:ℝ:=262144*133500/179565
-def rho:ℝ:= (262144-133499:ℝ)/(179565-133499)
+def lam:ℝ:=262144*133480/179555
+def rho:ℝ:= (262144-133479:ℝ)/(179555-133479)
 def edge (b:ℕ):= ((b:ℝ)^2-1)*((b:ℝ)^2*(2*lam+1))
 def singular (b j:ℕ):=3*lam^2*Proof04.Y b j
-def g₁ (b j:ℕ):=Proof04.Z b j*rho^3*(133500:ℝ)^2
-def g₂ (b j:ℕ):=Proof04.R₀ b j*(133500+5250)*(133500+11625) +
-    Proof04.Z b j*133500*(lam^2/5251+(133500+5250)*(lam/6376))
-def g₃ (b j:ℕ):=8*(133500:ℝ)^2*Proof04.Z b j
+def g₁ (b j:ℕ):=Proof04.Z b j*rho^3*(133480:ℝ)^2
+def g₂ (b j:ℕ):=Proof04.R₀ b j*(133480+5250)*(133480+11625) +
+    Proof04.Z b j*133480*(lam^2/5251+(133480+5250)*(lam/6376))
+def g₃ (b j:ℕ):=8*(133480:ℝ)^2*Proof04.Z b j
 
 theorem first_eq (b j:ℕ) :
     g₁ b j + singular b j + edge b = (first b j:ℝ)/(denominator:ℝ):=by

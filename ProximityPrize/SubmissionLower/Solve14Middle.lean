@@ -174,28 +174,28 @@ theorem second_regular (geo:Geometry F u hb hj) (hx:x ∉ graph F)
   exact reg _ h
 
 theorem first_upper (geo:Geometry F u hb hj) (hx:x ∉ graph F)
-    (cost:Step (chartSlices GenericField hb hj) 133500 x) :
-    Upper (chartSlices GenericField hb hj) (face F x) 2 (133500 * «Z» b j):=by
+    (cost:Step (chartSlices GenericField hb hj) 133480 x) :
+    Upper (chartSlices GenericField hb hj) (face F x) 2 (133480 * «Z» b j):=by
   have h:=Part23.cut_upper (d:=2) (RegularMod.of_prime geo.sizes.prime hx)
-    (by decide:0 < 133500) (by decide:0 < 1)
+    (by decide:0 < 133480) (by decide:0 < 1)
     (fun n y hy => by rw [pow_one]; exact cost n y hy) geo.graphUpper
   simp only [Nat.cast_one,Nat.cast_ofNat,div_one] at h
   exact h
 
 theorem middle_upper (geo:Geometry F u hb hj) (hx:x ∉ graph F)
-    (cost:Step (chartSlices GenericField hb hj) 133500 x)
-    (hz:CutsFaces s Δ F x z) (hz' :Step (chartSlices GenericField hb hj) 138750 z)
+    (cost:Step (chartSlices GenericField hb hj) 133480 x)
+    (hz:CutsFaces s Δ F x z) (hz' :Step (chartSlices GenericField hb hj) 138730 z)
     (hd: ∀ a ∈ Δ,openCoord F ∉ point s a)
     (le: ∀ a ∈ Δ,pairCut F x z ≤ point s a) :
     Upper (chartSlices GenericField hb hj) (restricted s Δ F x z) 1
-      (138750 * (133500 * «Z» b j)):=by
+      (138730 * (133480 * «Z» b j)):=by
   have h:face F x ≤ atMarks Δ (pts s) (raw F x):=by
     refine sup_le ?_ (le_sup_right.trans (le_atMarks _ _ _))
     exact (sat_le_atMarks Δ (pts s) (openCoord F)
       (Part23.pairIdeal (lifted F) (derived F)) hd).trans
       (atMarks_mono Δ (pts s) le_sup_left)
   exact cut_atMarks (d:=1) ((first_upper geo hx cost).of_le h)
-    (second_regular geo hx hz hd le) (by decide:0 < 138750) hz'
+    (second_regular geo hx hz hd le) (by decide:0 < 138730) hz'
 
 theorem clear_restriction (ha:a ∈ Δ) {y:Five} (hy:y ∈ restricted s Δ F x z) :
     ∃ d:Five,d ∉ point s a ∧ d*y ∈ pairCut F x z:=by

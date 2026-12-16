@@ -1,3 +1,6 @@
+import ProximityPrize.SubmissionLower.Dual88
+import ProximityPrize.SubmissionLower.Rank88
+import ProximityPrize.SubmissionLower.Holds88
 import ProximityPrize.SubmissionLower.Point87
 import ProximityPrize.SubmissionLower.Price80
 namespace Band78A1.Early80
@@ -137,30 +140,88 @@ theorem rank_pay {I} (m : I ∈ Xr.ini.rankExit) {cap W : Vec} {z a h}
   simp only [dot,Fin.sum_univ_four]
   omega
 
-def gateCap (pre : Bool) (cap : Vec) := if pre then least cap ptCap87 else cap
-def parCap (pre : Bool) (cap : Vec) := if pre then least cap dualCap else cap
+open Gate88
+def gateCap (pre : Bool) (cap : Vec) := if pre then least cap ptCap87 else ![cap 0, min (cap 1) 59238, min (cap 2) 264650, cap 3]
+def parCap (pre : Bool) (cap : Vec) := if pre then least cap dualCap else ![min (cap 0) 2700,min (cap 1) 46000,min (cap 2) 215000,cap 3]
 def bonus (L : Ledger) (pre : Bool) (W : Vec) := if pre then add W L.agg else W
 
+
+def clipped (i:ℕ) (v:Vec) : Vec := ![min (v 0) (lateN i),v 1,v 2,v 3]
+
+def stage89 (prof : Profile) (i:ℕ) (cap W:Vec) (a h b n:ℕ) : Prop :=
+  if hi : i < 23 then
+    let j:Fin 25:=⟨i+1,by omega⟩
+    Rated (freeShape j) cap W a h ∧ Rated (prof.helperShape (Koala6978.Band78A1.WideData.helperIdx j)) cap W b n
+  else Rated (cutShapeE prof i) cap W a h
+
+def Tier88 (prof : Profile) (i:ℕ) (cap W:Vec) (a h b n:ℕ) : Prop :=
+  if late prof i then stage89 prof i (clipped i cap) W a h b n ∧
+    Rated (lateBank i).shape cap W a h
+  else stage89 prof i cap W a h b n
+
+theorem stage89_pay (ctx:Context M F D) {I : Ideal Ambient} {cap W:Vec} {a h b n i:ℕ}
+    (act:Active I) (hi:i<25) (lost:I∈Xr.ini.lost i) (fit:dom (sectionDegree I) cap)
+    (rate:stage89 prof i cap W a h b n):
+    (atParent R I).card ≤ dot W (sectionDegree I) := by
+  unfold stage89 at rate
+  split at rate
+  next small =>
+    let j:Fin 25:=⟨i+1,by omega⟩
+    obtain ⟨C,c,pr,ze⟩:=Band78A1.C18.marked_cutter_early Xr.ini small lost
+    rcases c with cf|ct
+    · exact rate_pay rate.1 ctx.hi act fit (Koala6978.Band78A1.WideData.free_ode_guard j).jb ⟨C,cf,pr,ze⟩
+    · exact rate_pay rate.2 ctx.hi act fit
+        (Nat.le_of_mul_le_mul_left (R.valid.moving_ode_guard j).jb (Koala6978.Band78A1.WideData.copies_pos j)) ⟨C,ct,pr,ze⟩
+  next =>
+    exact rate_pay rate ctx.hi act fit (cutShapeE_fit _ _)
+      (marked_cutter_root Xr.ini ctx.noPole ctx.residues hi lost)
+
+theorem tier88_pay (ctx:Context M F D) {I : Ideal Ambient} {cap W:Vec} {a h b n i:ℕ}
+    (act:Active I) (hi:i<25) (lost:I∈Xr.ini.lost i) (fit:dom (sectionDegree I) cap)
+    (rate:Tier88 prof i cap W a h b n) :
+    (atParent R I).card ≤ dot W (sectionDegree I) := by
+  unfold Tier88 at rate
+  split at rate
+  next he =>
+    rcases Gate88.holds ctx Xr.ini he (mem_sdiff.mp lost).1 with bound|c
+    · refine stage89_pay Xr ctx act hi lost ?_ rate.1
+      intro k
+      fin_cases k
+      · exact le_min (fit 0) bound
+      · exact fit 1
+      · exact fit 2
+      · exact fit 3
+    · refine rate_pay rate.2 ctx.hi act fit ?_ c
+      unfold lateBank
+      split_ifs <;> decide +kernel
+  · exact stage89_pay Xr ctx act hi lost fit rate
+
 structure Permit (prof : Profile) (L : Ledger) (pre : Bool) (cap W : Vec) : Prop where
+  base : BaseFit88 prof
+  probe : pre = false → ∃ a h, Rated test88 cap W a h
   quick : pre = true → ∃ a h, Rated (freeShape 14) cap W a h
   fail : pre = true → ∃ a h, Rated (freeShape 19) (least cap miniCap) W a h
   rank : ∃ z a h, Tangent (gateCap pre cap) W z a h
   small : (gateCap pre cap) 2 + 2 < p
   rescue : dom L.rc (add (bonus L pre W) (L.cum 24))
   final_only : dom L.rc (add W (L.cum 24))
-  cuts : ∀ i < 25, ∃ a h, Rated (cutShapeE prof i) (least (parCap pre cap) (hist prof i))
-    (add (bonus L pre W) (L.cum i)) a h
-
-structure Context (M : Model u deleted) (F : Family M Γ) (D : PoleData M.overhead.toNat) : Prop where
-  hi : M.overhead.toNat ≤ Band.near.last
-  noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0
-  residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ)
+  cuts : ∀ i < 25, ∃ a h b n, Tier88 prof i (least (parCap pre cap) (hist prof i))
+    (add (bonus L pre W) (L.cum i)) a h b n
 
 theorem permit_pay (ctx : Context M F D) {L : Ledger} {pre : Bool} {cap W : Vec}
     (valid : Permit prof L pre cap W) {I} (m : I ∈ rootSet Xr.ini)
     (fit : dom (sectionDegree I) cap) (earlyHit : pre = true → touched Xr I) :
     excess Xr L I ≤ dot W (sectionDegree I) := by
   apply Nat.sub_le_iff_le_add.mpr
+  by_cases pay:pre=false ∧ Cut88 R I test88
+  · by_cases hf:I∈Xr.ini.final
+    · rw [due,if_pos hf]
+      have cp := credit_pay Xr L I 24 (by decide) (mem_filter.mp hf).1
+      apply le_trans (dom_dot valid.final_only _); rw [add_dot]; apply Nat.add_le_add_left
+      exact cp.trans (Nat.le_add_left _ _)
+    rw [due,if_neg hf]
+    obtain ⟨a,h,rate⟩:=valid.probe pay.1
+    exact (rate_pay rate ctx.hi (Xr.live m).1 fit (by decide) pay.2).trans (Nat.le_add_right ..)
   by_cases test : pre = true → Pre R I
   · have b : pre = true → I ∈ batch Xr :=
       fun p => mem_filter.mpr ⟨m,earlyHit p,test p⟩
@@ -172,7 +233,14 @@ theorem permit_pay (ctx : Context M F D) {L : Ledger} {pre : Bool} {cap W : Vec}
       apply le_trans _ (Nat.le_add_right _ _)
       apply rank_pay Xr rank ok _ valid.small ctx.hi
       cases pre
-      · exact fit
+      · obtain ⟨x,y⟩:=Gate88.rank_bound ctx valid.base (fun c=>pay ⟨rfl,c⟩)
+          (Xr.live m).1 (Xr.live m).2 (Xr.ini.rank_geom I rank).2 (Xr.lift I m)
+        intro k
+        fin_cases k
+        · exact fit 0
+        · exact le_min (fit 1) x
+        · exact le_min (fit 2) y
+        · exact fit 3
       · exact lower fit (point_bound87 Xr (b rfl) (Xr.ini.rank_geom I rank).2)
     have d : pre = true → I ∈ dualBatch Xr := fun p =>
       mem_filter.mpr ⟨b p,(Xr.ini.parent_geom _ parent).2.1⟩
@@ -192,13 +260,19 @@ theorem permit_pay (ctx : Context M F D) {L : Ledger} {pre : Bool} {cap W : Vec}
       · rw [due,if_pos hf]
         exact (dom_dot valid.rescue _).trans (price 24 (by decide) (mem_filter.mp hf).1)
       rw [due,if_neg hf]
-      obtain ⟨a,h,rate⟩ := valid.cuts i hi
+      obtain ⟨a,h,b,n,rate⟩ := valid.cuts i hi
       apply le_trans _ (price i hi l)
-      apply rate_pay rate ctx.hi (Xr.ini.parent_geom _ parent).1 _ (cutShapeE_fit _ _)
-        (marked_cutter_root Xr.ini ctx.noPole ctx.residues hi lost)
+      refine tier88_pay Xr ctx (Xr.ini.parent_geom _ parent).1 hi lost ?_ rate
       apply lower _ (fun k => (length_le_mass l k).trans (hist_bound Xr i hi k))
       cases pre
-      · exact fit
+      · obtain ⟨x,y,z⟩:=Gate88.dual_bound ctx valid.base (fun c=>pay ⟨rfl,c⟩)
+          (Xr.live m).1 (Xr.live m).2 (Xr.ini.parent_geom _ parent).2.1 (Xr.lift I m)
+        intro k
+        fin_cases k
+        · exact le_min (fit 0) x
+        · exact le_min (fit 1) y
+        · exact le_min (fit 2) z
+        · exact fit 3
       · exact lower fit (fun k => (length_le_mass (d rfl) k).trans (batch_bound Xr k))
   · push Not at test
     obtain ⟨yes,fail⟩ := test
@@ -218,3 +292,4 @@ theorem permit_pay (ctx : Context M F D) {L : Ledger} {pre : Bool} {cap W : Vec}
 
 end
 end Band78A1.Early80
+

@@ -5,7 +5,7 @@ import ProximityPrize.SubmissionLower.Critical02
 /-!
 # Charging the regular part of the actual factor
 
-Use the same numerator at order 133500 for all three branches. The
+Use the same numerator at order 133480 for all three branches. The
 only section data requested here are for invariant components. All
 cuts, orders and proper site equations on noninvariant components are
 constructed from the row and its marked points.
@@ -115,13 +115,13 @@ structure Continued (w:I → K) (s:Scalar) (Δ:Labels) (F:Row 4)
     (hb:2 ≤ deg (rowMap F)) (hj:3 ≤ idx (rowMap F))
     (A:Prefix F (chartSlices GenericField hb hj) s Δ):Prop where
   all:A.row 0 ∈ graph F →
-    Crit02.Solid w s Δ (133500^2 * delta (chartSlices GenericField hb hj) (graph F) 3)
+    Crit02.Solid w s Δ (133480^2 * delta (chartSlices GenericField hb hj) (graph F) 3)
   faces:A.row 0 ∉ graph F →
     ∀ P,(face F (A.row 0)).IsMinimalPrime P → openCoord F ∉ P →
     common (A.system 5250) P → Stable A.D P →
     ∀ L ⊆ first s Δ F (A.row 0) (A.system 5250),L.Nonempty →
       (∀ a ∈ L,P ≤ point s a) →
-      Crit02.SurfaceSections w s L (133500 * delta (chartSlices GenericField hb hj) P 2)
+      Crit02.SurfaceSections w s L (133480 * delta (chartSlices GenericField hb hj) P 2)
   curves:A.row 0 ∉ graph F →
     let T:=Δ \ first s Δ F (A.row 0) (A.system 5250)
     ∀ z ∈ A.system 5250,CutsFaces s T F (A.row 0) z →
@@ -139,7 +139,7 @@ variable (hm:Messages6979 w Δ s) (geo:Geometry F u hb hj)
 include hm geo inc cont in
 theorem charge_faces (hx:A.row 0 ∉ graph F) :
     ((first s Δ F (A.row 0) (A.system 5250)).card:ℝ) ≤
-      lambda^2/5251 * (133500 * Proof04.Z (deg (rowMap F)) (idx (rowMap F))):=by
+      lambda^2/5251 * (133480 * Proof04.Z (deg (rowMap F)) (idx (rowMap F))):=by
   let L:=first s Δ F (A.row 0) (A.system 5250)
   have hL:L ⊆ Δ:=filter_subset _ _
   have hb' :=first_upper geo hx (chart_shift (hb:=hb) (hj:=hj) (A.fits 0))
@@ -157,7 +157,7 @@ include hm geo inc cont in
 theorem charge_curves (hx:A.row 0 ∉ graph F) :
     let T:=Δ \ first s Δ F (A.row 0) (A.system 5250)
     ((middle s T F (A.system 11625)).card:ℝ) ≤
-      lambda/6376 * (138750 * (133500 * Proof04.Z (deg (rowMap F)) (idx (rowMap F)))):=by
+      lambda/6376 * (138730 * (133480 * Proof04.Z (deg (rowMap F)) (idx (rowMap F)))):=by
   intro T
   let V:=chartSlices GenericField hb hj
   let x:=A.row 0

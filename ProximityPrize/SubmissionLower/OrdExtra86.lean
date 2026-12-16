@@ -24,21 +24,29 @@ private theorem bank_ok_ext (m b j u N P : ℕ)
   rw [rows] at actual
   exact ⟨by change P1_7_1.nodeRows ⟨m, b, j, u⟩ = N; omega, ZPoleFast.certified_of_fast b j P jb pole, small⟩
 
-private def rq_3_9811 : Request := ⟨⟨⟨2817, 3923, 867, 36000⟩, 682325124841472, 6607957301368⟩, 38, 3, 1, 385535, 51⟩
-private theorem ok_3_9811 : P3_7_1.BankOK ⟨⟨2817, 3923, 867, 36000⟩, 682325124841472, 6607957301368⟩ :=
-  bank_ok_ext 2817 3923 867 36000 682325124841472 6607957301368 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-def os_3_9811 : Source env 2414 2559 := .oct rq_3_9811 30000 30000 ⟨ok_3_9811, by unfold Research6966.TerminalBanks.inside; decide +kernel, by decide, rfl, by decide, by decide, by decide, by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩ (by decide) (by decide) ⟨[2420, 2444, 2526, 2559], Oct86.cover (by decide +kernel)⟩
-private def rq_4_9044 : Request := ⟨⟨⟨2882, 4000, 900, 33409⟩, 738725816696832, 7242068620842⟩, 34, 4, 1, 514047, 44⟩
-private theorem ok_4_9044 : P3_7_1.BankOK ⟨⟨2882, 4000, 900, 33409⟩, 738725816696832, 7242068620842⟩ :=
-  bank_ok_ext 2882 4000 900 33409 738725816696832 7242068620842 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-def os_4_9044 : Source env 2414 2559 := .oct rq_4_9044 26894 26894 ⟨ok_4_9044, by unfold Research6966.TerminalBanks.inside; decide +kernel, by decide, rfl, by decide, by decide, by decide, by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩ (by decide) (by decide) ⟨[2415, 2422, 2445, 2523, 2559], Oct86.cover (by decide +kernel)⟩
-private def rq_4_9045 : Request := ⟨⟨⟨2882, 4000, 900, 33407⟩, 738725816696832, 7242068620842⟩, 35, 4, 1, 514047, 45⟩
-private theorem ok_4_9045 : P3_7_1.BankOK ⟨⟨2882, 4000, 900, 33407⟩, 738725816696832, 7242068620842⟩ :=
-  bank_ok_ext 2882 4000 900 33407 738725816696832 7242068620842 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-def os_4_9045 : Source env 2414 2559 := .oct rq_4_9045 26692 27026 ⟨ok_4_9045, by unfold Research6966.TerminalBanks.inside; decide +kernel, by decide, rfl, by decide, by decide, by decide, by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩ (by decide) (by decide) ⟨[2425, 2465, 2559], Oct86.cover (by decide +kernel)⟩
-private def rq_4_9060 : Request := ⟨⟨⟨2884, 4003, 900, 31503⟩, 739875361914880, 7259582042602⟩, 63, 4, 1, 514047, 60⟩
-private theorem ok_4_9060 : P3_7_1.BankOK ⟨⟨2884, 4003, 900, 31503⟩, 739875361914880, 7259582042602⟩ :=
-  bank_ok_ext 2884 4003 900 31503 739875361914880 7259582042602 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-def os_4_9060 : Source env 2414 2559 := .oct rq_4_9060 24729 24729 ⟨ok_4_9060, by unfold Research6966.TerminalBanks.inside; decide +kernel, by decide, rfl, by decide, by decide, by decide, by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩ (by decide) (by decide) ⟨[2424, 2462, 2559], Oct86.cover (by decide +kernel)⟩
+private def rq_5_9060 : Request := ⟨⟨⟨2885, 4005, 900, 34829⟩, 740450488811520, 7271273666377⟩, 53, 5, 1, 642479, 60⟩
+private theorem ok_5_9060 : P3_7_1.BankOK ⟨⟨2885, 4005, 900, 34829⟩, 740450488811520, 7271273666377⟩ :=
+  bank_ok_ext 2885 4005 900 34829 740450488811520 7271273666377 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+def os_5_9060 : Source env 2401 2575 := .oct rq_5_9060 27514 27514 ⟨ok_5_9060, by unfold Research6966.TerminalBanks.inside; decide +kernel, by decide, rfl, by decide, by decide, by decide, by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩ (by decide) (by decide) ⟨[2438, 2564, 2575], Oct86.cover (by decide +kernel)⟩
+private def rq_5_9061 : Request := ⟨⟨⟨2885, 4005, 900, 35203⟩, 740450488811520, 7271273666377⟩, 55, 5, 1, 642479, 61⟩
+private theorem ok_5_9061 : P3_7_1.BankOK ⟨⟨2885, 4005, 900, 35203⟩, 740450488811520, 7271273666377⟩ :=
+  bank_ok_ext 2885 4005 900 35203 740450488811520 7271273666377 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+def os_5_9061 : Source env 2401 2575 := .oct rq_5_9061 27704 27986 ⟨ok_5_9061, by unfold Research6966.TerminalBanks.inside; decide +kernel, by decide, rfl, by decide, by decide, by decide, by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩ (by decide) (by decide) ⟨[2436, 2555, 2575], Oct86.cover (by decide +kernel)⟩
+private def rq_7_9402 : Request := ⟨⟨⟨2978, 4144, 900, 68207⟩, 794969684312064, 8115641892522⟩, 203, 7, 1, 899471, 402⟩
+private theorem ok_7_9402 : P3_7_1.BankOK ⟨⟨2978, 4144, 900, 68207⟩, 794969684312064, 8115641892522⟩ :=
+  bank_ok_ext 2978 4144 900 68207 794969684312064 8115641892522 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+def os_7_9402 : Source env 2401 2575 := .oct rq_7_9402 52724 52724 ⟨ok_7_9402, by unfold Research6966.TerminalBanks.inside; decide +kernel, by decide, rfl, by decide, by decide, by decide, by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩ (by decide) (by decide) ⟨[2409, 2431, 2510, 2575], Oct86.cover (by decide +kernel)⟩
+private def rq_7_9406 : Request := ⟨⟨⟨2978, 4144, 900, 69851⟩, 794969684312064, 8115641892522⟩, 204, 7, 1, 899471, 406⟩
+private theorem ok_7_9406 : P3_7_1.BankOK ⟨⟨2978, 4144, 900, 69851⟩, 794969684312064, 8115641892522⟩ :=
+  bank_ok_ext 2978 4144 900 69851 794969684312064 8115641892522 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+def os_7_9406 : Source env 2401 2575 := .oct rq_7_9406 54204 54204 ⟨ok_7_9406, by unfold Research6966.TerminalBanks.inside; decide +kernel, by decide, rfl, by decide, by decide, by decide, by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩ (by decide) (by decide) ⟨[2407, 2422, 2476, 2575], Oct86.cover (by decide +kernel)⟩
+private def rq_7_9407 : Request := ⟨⟨⟨2978, 4144, 900, 68951⟩, 794969684312064, 8115641892522⟩, 204, 7, 1, 899471, 407⟩
+private theorem ok_7_9407 : P3_7_1.BankOK ⟨⟨2978, 4144, 900, 68951⟩, 794969684312064, 8115641892522⟩ :=
+  bank_ok_ext 2978 4144 900 68951 794969684312064 8115641892522 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+def os_7_9407 : Source env 2401 2575 := .oct rq_7_9407 53368 53437 ⟨ok_7_9407, by unfold Research6966.TerminalBanks.inside; decide +kernel, by decide, rfl, by decide, by decide, by decide, by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩ (by decide) (by decide) ⟨[2407, 2421, 2472, 2575], Oct86.cover (by decide +kernel)⟩
+private def rq_7_9408 : Request := ⟨⟨⟨2978, 4144, 900, 68051⟩, 794969684312064, 8115641892522⟩, 204, 7, 1, 899471, 408⟩
+private theorem ok_7_9408 : P3_7_1.BankOK ⟨⟨2978, 4144, 900, 68051⟩, 794969684312064, 8115641892522⟩ :=
+  bank_ok_ext 2978 4144 900 68051 794969684312064 8115641892522 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+def os_7_9408 : Source env 2401 2575 := .oct rq_7_9408 52535 52535 ⟨ok_7_9408, by unfold Research6966.TerminalBanks.inside; decide +kernel, by decide, rfl, by decide, by decide, by decide, by unfold Lower6960.HelperSource.WidthGuard; decide +kernel⟩ (by decide) (by decide) ⟨[2406, 2417, 2457, 2575], Oct86.cover (by decide +kernel)⟩
 
 end Koala6978.Mid80.OrdSources

@@ -2116,15 +2116,15 @@ private theorem card_prefix (d : ℕ) (w : ℤ) :
   rw [← hu]
   omega
 private def window (d : ℕ) (g : ℤ) : Finset (ℕ × ℕ) :=
-  prefixPairs d 2300 \ prefixPairs d (min 2300 (-g - 1))
+  prefixPairs d 2268 \ prefixPairs d (min 2268 (-g - 1))
 private theorem mem_window (d : ℕ) (g : ℤ) (p : ℕ × ℕ) :
     p ∈ window d g ↔
-      p.1 + p.2 ≤ d ∧ -g ≤ (p.2 : ℤ) + 2 * p.1 ∧ p.2 + 2 * p.1 ≤ 2300 := by
+      p.1 + p.2 ≤ d ∧ -g ≤ (p.2 : ℤ) + 2 * p.1 ∧ p.2 + 2 * p.1 ≤ 2268 := by
   simp only [window, mem_sdiff, mem_prefix]
   omega
 private theorem card_window (q : ℕ) (g : ℤ) :
     ((window (residualDegree q) g).card : ℤ) = columnCount q g := by
-  have hs : prefixPairs (residualDegree q) (min 2300 (-g - 1)) ⊆ prefixPairs (residualDegree q) 2300 := by
+  have hs : prefixPairs (residualDegree q) (min 2268 (-g - 1)) ⊆ prefixPairs (residualDegree q) 2268 := by
     intro p hp
     rw [mem_prefix] at hp ⊢
     omega
@@ -2132,8 +2132,8 @@ private theorem card_window (q : ℕ) (g : ℤ) :
   have h := congrArg (fun n : ℕ => (n : ℤ)) hc
   simp only [Nat.cast_add] at h
   change ((window (residualDegree q) g).card : ℤ) +
-    ((prefixPairs (residualDegree q) (min 2300 (-g - 1))).card : ℤ) =
-    ((prefixPairs (residualDegree q) 2300).card : ℤ) at h
+    ((prefixPairs (residualDegree q) (min 2268 (-g - 1))).card : ℤ) =
+    ((prefixPairs (residualDegree q) 2268).card : ℤ) at h
   rw [card_prefix, card_prefix] at h
   exact eq_sub_of_add_eq h
 private def exponent (d : ℕ) (p : ℕ × ℕ) : PlaneExp :=
@@ -2155,7 +2155,7 @@ private theorem columns_eq (q : ℕ) (g : ℤ) :
   ext e
   simp only [mem_coe, mem_image, mem_window]
   change _ ↔ e.weight (fun _ => 1) = residualDegree q ∧
-    -g ≤ (e.weight Fin.val : ℤ) ∧ e.weight Fin.val ≤ 2300 ∧ e 2 ≤ 1150
+    -g ≤ (e.weight Fin.val : ℤ) ∧ e.weight Fin.val ≤ 2268 ∧ e 2 ≤ 1134
   rw [plane_grade, plane_index]
   constructor
   · rintro ⟨p, hp, rfl⟩

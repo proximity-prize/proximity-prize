@@ -3,7 +3,7 @@ import ProximityPrize.SubmissionLower.Merge03Price
 import ProximityPrize.SubmissionLower.Port79_01
 
 /-!
-Two contact estimates cover all positive overheads through 2413.
+Two contact estimates cover all positive overheads through 2400.
 The pair and the message bound use the same family of scalar polynomials.
 -/
 set_option autoImplicit false
@@ -19,8 +19,8 @@ open scoped Classical Polynomial
 
 variable {u : Words} {D : Finset I} {Γ : Finset K}
 
-theorem priced (M : P1.ModelAt 34085 u D) (F : P1.FamilyAt 179565 M Γ)
-    (lo : 1 ≤ M.overhead) (hi : M.overhead ≤ 2413) :
+theorem priced (M : P1.ModelAt 34105 u D) (F : P1.FamilyAt 179555 M Γ)
+    (lo : 1 ≤ M.overhead) (hi : M.overhead ≤ 2400) :
     Γ.card ≤ 274386548220733012 := by
   obtain ⟨E,size,A⟩ := supply87 (Koala6980.Height2415.family_contact2415 M F lo hi)
     (Koala6980.Height2415.family_contact87 M F lo hi)
@@ -30,7 +30,7 @@ theorem priced (M : P1.ModelAt 34085 u D) (F : P1.FamilyAt 179565 M Γ)
   have used : (Γ ∩ E).card ≤ 119200 := (Finset.card_le_card Finset.inter_subset_right).trans size
   omega
 
-theorem through2415 : Part01.WindowBound 1 2413 274386548220733012 :=
+theorem through2415 : Part01.WindowBound 1 2400 274386548220733012 :=
   fun _ _ M _ F lo hi => priced M F lo hi
 
 end

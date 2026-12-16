@@ -1012,16 +1012,16 @@ namespace R6970FatMoments
 open Finset K1_13_4_2 K1_13_4_2_1
 private abbrev Triple := Σ _ : ℕ, Σ _ : ℕ, ℕ
 private def byGrade (B : ℕ) : Finset Triple :=
-  (range (B + 1)).sigma fun q => (range (min q 1150 + 1)).sigma fun k =>
-    range (min (q - k) (2300 - 2 * k) + 1)
+  (range (B + 1)).sigma fun q => (range (min q 1134 + 1)).sigma fun k =>
+    range (min (q - k) (2268 - 2 * k) + 1)
 private def byDeficit (B : ℕ) : Finset Triple :=
-  (range 1151).sigma fun k => (range (2300 - 2 * k + 1)).sigma fun l =>
+  (range 1135).sigma fun k => (range (2268 - 2 * k + 1)).sigma fun l =>
     range (B - (k + l) + 1)
 set_option linter.constructorNameAsVariable false in
-private theorem jetSum_deficit {M : Type*} [AddCommMonoid M] {B : ℕ} (hB : 2300 ≤ B)
+private theorem jetSum_deficit {M : Type*} [AddCommMonoid M] {B : ℕ} (hB : 2268 ≤ B)
     (f : ℕ → ℕ → ℕ → M) :
     jetSum B (fun q k l => f k l (B - q)) =
-      ∑ k ∈ range 1151, ∑ l ∈ range (2300 - 2 * k + 1),
+      ∑ k ∈ range 1135, ∑ l ∈ range (2268 - 2 * k + 1),
         ∑ r ∈ range (B - (k + l) + 1), f k l r := by
   calc
     _ = ∑ t ∈ byGrade B, f t.2.1 t.2.2 (B - t.1) := by
@@ -1043,26 +1043,26 @@ private theorem jetSum_deficit {M : Type*} [AddCommMonoid M] {B : ℕ} (hB : 230
         rw [show B - (B - r) = r by omega]
     _ = _ := by simp only [byDeficit, sum_sigma]
 def sumJets (f : ℕ → ℕ → ℕ → ℕ) : ℕ :=
-  ∑ k ∈ range 1151, ∑ j ∈ range (2301-2*k),
-    ∑ i ∈ range (6821-k-j), f k j i
+  ∑ k ∈ range 1135, ∑ j ∈ range (2269-2*k),
+    ∑ i ∈ range (6791-k-j), f k j i
 private theorem deficit (f : ℕ → ℕ → ℕ → ℕ) :
-    sumJets f = jetSum 6820 (fun q k j => f k j (6820-q)) := by
-  refine Eq.trans ?_ (jetSum_deficit (B := 6820) (by decide) f).symm
+    sumJets f = jetSum 6790 (fun q k j => f k j (6790-q)) := by
+  refine Eq.trans ?_ (jetSum_deficit (B := 6790) (by decide) f).symm
   unfold sumJets
   apply Finset.sum_congr rfl
   intro k hk
   have hk' := Finset.mem_range.mp hk
-  rw [show 2301-2*k = 2300-2*k+1 by omega]
+  rw [show 2269-2*k = 2268-2*k+1 by omega]
   apply Finset.sum_congr rfl
   intro j hj
   have hj' := Finset.mem_range.mp hj
-  rw [show 6821-k-j = 6820-(k+j)+1 by omega]
+  rw [show 6791-k-j = 6790-(k+j)+1 by omega]
 theorem from_moment (c a d e value : ℕ)
-    (hc : antidifference (slice 6820 c a d e) 1151 = 17280 * (value : ℤ)) :
+    (hc : antidifference (slice 6790 c a d e) 1135 = 17280 * (value : ℤ)) :
     sumJets (fun k j i => c + a*(j+2*k) + d*i + e*i^2) = value :=
-  (deficit _).trans (moment_eq 6820 c a d e value (by decide) hc)
+  (deficit _).trans (moment_eq 6790 c a d e value (by decide) hc)
 theorem const_moment (c value : ℕ)
-    (hc : antidifference (slice 6820 c 0 0 0) 1151 = 17280 * (value : ℤ)) :
+    (hc : antidifference (slice 6790 c 0 0 0) 1135 = 17280 * (value : ℤ)) :
     sumJets (fun _ _ _ => c) = value := by
   simpa only [Nat.zero_mul, Nat.add_zero] using from_moment c 0 0 0 value hc
 end R6970FatMoments
@@ -1073,23 +1073,23 @@ set_option maxHeartbeats 1500000
 namespace R6970FatMoments2297
 open R6970FatMoments
 open Finset K1_13_4_2 K1_13_4_2_1
-theorem total_room : sumJets (fun k j i => 6820-(i+j+k)) = 21445461275685 := by
-  have reflect : sumJets (fun k j i => 6820-(i+j+k)) = sumJets (fun _ _ i => i) := by
+theorem total_room : sumJets (fun k j i => 6790-(i+j+k)) = 20747311927300 := by
+  have reflect : sumJets (fun k j i => 6790-(i+j+k)) = sumJets (fun _ _ i => i) := by
     unfold sumJets
     apply Finset.sum_congr rfl
     intro k hk
     apply Finset.sum_congr rfl
     intro j hj
-    convert Finset.sum_range_reflect (fun i : ℕ => i) (6821-k-j) using 1
+    convert Finset.sum_range_reflect (fun i : ℕ => i) (6791-k-j) using 1
     apply Finset.sum_congr rfl
     intro i hi
-    change 6820 - (i+j+k) = 6821 - k - j - 1 - i
+    change 6790 - (i+j+k) = 6791 - k - j - 1 - i
     omega
   apply reflect.trans
   simpa only [Nat.zero_mul, Nat.one_mul, Nat.add_zero, Nat.zero_add] using
-    from_moment 0 0 1 0 21445461275685 (by decide +kernel)
+    from_moment 0 0 1 0 20747311927300 (by decide +kernel)
 private theorem add_three (f g h : ℕ → ℕ → ℕ → ℕ)
-    (value : ∀ k < 1151, ∀ j < 2301-2*k, ∀ i < 6821-k-j, f k j i + g k j i = h k j i) :
+    (value : ∀ k < 1135, ∀ j < 2269-2*k, ∀ i < 6791-k-j, f k j i + g k j i = h k j i) :
     sumJets f + sumJets g = sumJets h := by
   unfold sumJets
   rw [← Finset.sum_add_distrib]
@@ -1101,33 +1101,33 @@ private theorem add_three (f g h : ℕ → ℕ → ℕ → ℕ)
   rw [← Finset.sum_add_distrib]
   exact Finset.sum_congr rfl fun i hi =>
     value k (mem_range.mp hk) j (mem_range.mp hj) i (mem_range.mp hi)
-private theorem complement (k j : ℕ) (hk : k < 1151) (hj : j < 2301-2*k) :
-    2300-(j+2*k)+(j+2*k)=2300 := by omega
+private theorem complement (k j : ℕ) (hk : k < 1135) (hj : j < 2269-2*k) :
+    2268-(j+2*k)+(j+2*k)=2268 := by omega
 private theorem index_add :
-    sumJets (fun k j _ => 2300-(j+2*k)) + sumJets (fun k j _ => j+2*k)
-      = sumJets (fun _ _ _ => 2300) :=
-  add_three (fun k j _ => 2300-(j+2*k)) (fun k j _ => j+2*k) (fun _ _ _ => 2300)
+    sumJets (fun k j _ => 2268-(j+2*k)) + sumJets (fun k j _ => j+2*k)
+      = sumJets (fun _ _ _ => 2268) :=
+  add_three (fun k j _ => 2268-(j+2*k)) (fun k j _ => j+2*k) (fun _ _ _ => 2268)
     (fun k hk j hj _ _ => complement k j hk hj)
-private theorem index_spent : sumJets (fun k j _ => j+2*k) = 11226084124875 := by
+private theorem index_spent : sumJets (fun k j _ => j+2*k) = 10740882531645 := by
   simpa only [Nat.zero_mul, Nat.one_mul, Nat.add_zero, Nat.zero_add] using
-    from_moment 0 1 0 0 11226084124875 (by decide +kernel)
+    from_moment 0 1 0 0 10740882531645 (by decide +kernel)
 private theorem left_of_total {a b c u v : ℕ} (h : a+b=c) (hb : b=u) (hc : c=v+u) :
     a=v := by omega
-theorem index_room : sumJets (fun k j _ => 2300-(j+2*k)) = 6053692758425 :=
-  left_of_total (a := sumJets (fun k j _ => 2300-(j+2*k)))
-    (b := sumJets (fun k j _ => j+2*k)) (c := sumJets (fun _ _ _ => 2300))
-    (u := 11226084124875) (v := 6053692758425) index_add index_spent
-    (const_moment 2300 (6053692758425+11226084124875) (by decide +kernel))
+theorem index_room : sumJets (fun k j _ => 2268-(j+2*k)) = 5787142123455 :=
+  left_of_total (a := sumJets (fun k j _ => 2268-(j+2*k)))
+    (b := sumJets (fun k j _ => j+2*k)) (c := sumJets (fun _ _ _ => 2268))
+    (u := 10740882531645) (v := 5787142123455) index_add index_spent
+    (const_moment 2268 (5787142123455+10740882531645) (by decide +kernel))
 theorem seed_room : sumJets (fun _ _ _ => ∑ z ∈ range 17701, (17700 - z)) =
-    1176931989526063350 := by
+    1141613181268226250 := by
   have reflect := Finset.sum_range_reflect (fun z : ℕ => z) 17701
   change (∑ z ∈ range 17701, (17700-z)) = ∑ z ∈ range 17701, z at reflect
   have subtotal : (∑ z ∈ range 17701, (17700-z)) = 156653850 :=
     reflect.trans ((Finset.sum_range_id 17701).trans (by decide))
   exact (congrArg (fun n : ℕ => sumJets (fun _ _ _ => n)) subtotal).trans
-    (const_moment 156653850 1176931989526063350 (by decide +kernel))
+    (const_moment 156653850 1141613181268226250 (by decide +kernel))
 theorem with_seed (f : ℕ → ℕ → ℕ → ℕ) :
-    (∑ k ∈ range 1151, ∑ j ∈ range (2301-2*k), ∑ i ∈ range (6821-k-j),
+    (∑ k ∈ range 1135, ∑ j ∈ range (2269-2*k), ∑ i ∈ range (6791-k-j),
        ∑ _z ∈ range 17701, f k j i) = 17701 * sumJets f := by
   simp only [sumJets, Finset.sum_const, Finset.card_range, Nat.nsmul_eq_mul, Finset.mul_sum]
 end R6970FatMoments2297
@@ -1286,7 +1286,7 @@ theorem contact_bound27 : ∀ (b : Bank) (x v : Geom) (V : Submodule Geom Physic
   apply Nat.mul_le_mul_left
   apply (cappedRange_le_sum b.box.b (fun q k => blockBound q (offset k) (p q k)) ?_).trans hp
   intro q hq k hk
-  have hB : b.box.b + 1 ≤ 6821 := by cases b <;> decide
+  have hB : b.box.b + 1 ≤ 6791 := by cases b <;> decide
   exact (rank_originBlock_le_plane q k).trans
     (plane_rank_le K1_13_4_2_2_1.proof K1_13_4_2_2_2.proof (hq.trans_le hB) hk (p q k))
 end
@@ -1501,7 +1501,7 @@ theorem contact_bound27 : ∀ (b : Bank) (x v : Geom) (V : Submodule Geom Physic
   apply Nat.mul_le_mul_left
   apply (cappedRange_le_sum b.box.b (fun q k => blockBound q (offset k) (p q k)) ?_).trans hp
   intro q hq k hk
-  have hB : b.box.b + 1 ≤ 6821 := by cases b <;> decide
+  have hB : b.box.b + 1 ≤ 6791 := by cases b <;> decide
   exact (rank_originBlock_le_plane q k).trans
     (plane_rank_le K1_13_4_2_2_1.proof K1_13_4_2_2_2.proof (hq.trans_le hB) hk (p q k))
 end
@@ -1600,7 +1600,7 @@ open scoped Polynomial BigOperators
 set_option maxHeartbeats 1000000
 set_option maxRecDepth 1024
 open K1_13_4_4 (Exponent slotExponent sum_value_choices sum_index_choices sum_odds rank_le_coeffs sum_squares)
-def topSlots (a : ℕ) : ℕ := 17701 * 5671 * (1151 - a)^2
+def topSlots (a : ℕ) : ℕ := 17701 * 5657 * (1135 - a)^2
 def capSpace27 (a : Shape) : Submodule GenericX GenericRow :=
   capSpace a ⊓
   MvPolynomial.restrictWeightedDegree (Pi.single (none : SeedVar) 1) (Low6969Fat.seedCap a)
@@ -1626,15 +1626,15 @@ theorem layerSpan_caps {Γ s} {w : I → K} {P : PoleData Γ s} {L : ResidueChar
   rintro _ ⟨Q, hQ, rfl⟩
   exact mem_capSpace27.mpr (toGeneric_caps27 ⟨hQ.1.1, hQ.2⟩)
 private def slotTuples (a : ℕ) : Finset (ℕ × ℕ × ℕ × ℕ) :=
-  (Finset.Ico a 1151).biUnion (fun k =>
-    (Finset.range (2301 - 2*k)).biUnion (fun j =>
-      (Finset.range (6821 - k - j)).biUnion (fun i =>
+  (Finset.Ico a 1135).biUnion (fun k =>
+    (Finset.range (2269 - 2*k)).biUnion (fun j =>
+      (Finset.range (6791 - k - j)).biUnion (fun i =>
         (Finset.range 17701).image (fun z => (k, j, i, z)))))
 private theorem tuples_card (a : ℕ) : (slotTuples a).card ≤ topSlots a := by
   unfold slotTuples
   calc
-    _ ≤ ∑ k ∈ Finset.Ico a 1151, ∑ j ∈ Finset.range (2301 - 2*k),
-        ∑ _ ∈ Finset.range (6821 - k - j), 17701 := by
+    _ ≤ ∑ k ∈ Finset.Ico a 1135, ∑ j ∈ Finset.range (2269 - 2*k),
+        ∑ _ ∈ Finset.range (6791 - k - j), 17701 := by
       refine Finset.card_biUnion_le.trans (Finset.sum_le_sum fun k _ => ?_)
       refine Finset.card_biUnion_le.trans (Finset.sum_le_sum fun j _ => ?_)
       refine Finset.card_biUnion_le.trans (Finset.sum_le_sum fun i _ => ?_)
@@ -1643,9 +1643,9 @@ private theorem tuples_card (a : ℕ) : (slotTuples a).card ≤ topSlots a := by
       unfold topSlots
       simp only [Finset.sum_const, Finset.card_range, Nat.nsmul_eq_mul]
       calc
-        _ = ∑ k ∈ Finset.Ico a 1151, (17701 * 5671) * (2301 - 2*k) := by
+        _ = ∑ k ∈ Finset.Ico a 1135, (17701 * 5657) * (2269 - 2*k) := by
           refine Finset.sum_congr rfl fun k hk => ?_
-          have hk' : k ≤ 1150 := by have h := (Finset.mem_Ico.mp hk).2; omega
+          have hk' : k ≤ 1134 := by have h := (Finset.mem_Ico.mp hk).2; omega
           rw [← Finset.sum_mul, sum_value_choices hk']
           ring
         _ = _ := by rw [← Finset.mul_sum, sum_index_choices]
@@ -1659,13 +1659,13 @@ private theorem exponent_mem {a : ℕ} {R : GenericRow} (hR : Caps27 secondBox R
     (fun i : SeedVar => i.elim 0 Fin.val) hm).trans hR.1.2.1
   have hz := (MvPolynomial.le_degreeOf_of_mem_support (none : SeedVar) hm).trans hR.2
   have hk := (MvPolynomial.le_degreeOf_of_mem_support (some 2 : SeedVar) hm).trans hR.1.2.2.1
-  have htotal : m (some 0) + m (some 1) + m (some 2) ≤ 6820 := by
+  have htotal : m (some 0) + m (some 1) + m (some 2) ≤ 6790 := by
     simpa [Finsupp.weight_apply, Finsupp.sum_fintype, Fintype.sum_option,
       Fin.sum_univ_succ, secondBox, Nat.add_assoc] using ht
-  have hindex : m (some 1) + 2 * m (some 2) ≤ 2300 := by
+  have hindex : m (some 1) + 2 * m (some 2) ≤ 2268 := by
     simpa [Finsupp.weight_apply, Finsupp.sum_fintype, Fintype.sum_option,
       Fin.sum_univ_succ, secondBox, Nat.mul_comm] using hj
-  change m (some 2) ≤ 1150 at hk
+  change m (some 2) ≤ 1134 at hk
   change m none ≤ 17700 at hz
   refine Finset.mem_image.mpr ⟨(m (some 2), m (some 1), m (some 0), m none), ?_, ?_⟩
   · simp only [slotTuples, Finset.mem_biUnion, Finset.mem_Ico, Finset.mem_range,
@@ -1698,17 +1698,17 @@ theorem count_layer {Γ s} {w : I → K} {P : PoleData Γ s}
   have hspan : Submodule.span GenericX (Set.range e) ≤ layerSpan w P L t :=
     Submodule.span_le.mpr (by rintro _ ⟨i, rfl⟩; exact hs i)
   exact count_symbols a r e he (fun R hR => ⟨layerSpan_caps (hspan hR), hdeg R (hspan hR)⟩)
-theorem slot_sum : (∑ k ∈ Finset.range 1150, topSlots (1 + k)) = 50956076580986525 := by
-  have hs : (∑ k ∈ Finset.range 1150, topSlots (1 + k)) =
-      (17701 * 5671) * ∑ k ∈ Finset.range 1150, (1150 - k)^2 := by
+theorem slot_sum : (∑ k ∈ Finset.range 1134, topSlots (1 + k)) = 48738947038825995 := by
+  have hs : (∑ k ∈ Finset.range 1134, topSlots (1 + k)) =
+      (17701 * 5657) * ∑ k ∈ Finset.range 1134, (1134 - k)^2 := by
     rw [Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro k _
-    have hk : 1151 - (1 + k) = 1150 - k := by omega
+    have hk : 1135 - (1 + k) = 1134 - k := by omega
     rw [topSlots, hk]
   rw [hs]
-  have hsquare : (∑ k ∈ Finset.range 1150, (1150 - k)^2) = 507619775 := by
-    have h := sum_squares 1150
+  have hsquare : (∑ k ∈ Finset.range 1134, (1134 - k)^2) = 486734535 := by
+    have h := sum_squares 1134
     omega
   rw [hsquare]
 end
@@ -1749,14 +1749,14 @@ open Low6969FatSlots (layerSpan layerSpan_caps)
 open MvPolynomial
 open scoped BigOperators
 @[irreducible] def tuples (b j k u : ℕ) : Finset (ℕ × ℕ × ℕ × ℕ) :=
-  (Finset.range (1151-k)).biUnion (fun a =>
-    (Finset.range (2301-j-2*a)).biUnion (fun q =>
-      (Finset.range (6821-b-a-q)).biUnion (fun i =>
+  (Finset.range (1135-k)).biUnion (fun a =>
+    (Finset.range (2269-j-2*a)).biUnion (fun q =>
+      (Finset.range (6791-b-a-q)).biUnion (fun i =>
         (Finset.range (17701-u)).image (fun z => (a,q,i,z)))))
 private theorem exponent_mem {b j k u : ℕ} {m : Exponent}
-    (hB : b + (m (some 0) + m (some 1) + m (some 2)) ≤ 6820)
-    (hJ : j + (m (some 1) + 2 * m (some 2)) ≤ 2300)
-    (hT : k + m (some 2) ≤ 1150)
+    (hB : b + (m (some 0) + m (some 1) + m (some 2)) ≤ 6790)
+    (hJ : j + (m (some 1) + 2 * m (some 2)) ≤ 2268)
+    (hT : k + m (some 2) ≤ 1134)
     (hU : u + m none ≤ 17700) :
     m ∈ (tuples b j k u).image slotExponent := by
   refine Finset.mem_image.mpr ⟨(m (some 2), m (some 1), m (some 0), m none), ?_, ?_⟩
@@ -1772,9 +1772,9 @@ private theorem quotient_degree (v : SeedVar → ℕ) {D Q : GenericRow}
   rw [weightedTotalDegree_mul v _ _ (pow_ne_zero n hD) hQ, weighted_pow _ _ hD]
 private theorem quotient_caps {D Q : GenericRow} (hD : D ≠ 0) (hQ : Q ≠ 0)
     {n : ℕ} (hc : Caps27 secondBox (D^n*Q)) :
-    n * jetTotal D + jetTotal Q ≤ 6820 ∧
-    n * jetIndex D + jetIndex Q ≤ 2300 ∧
-    n * D.degreeOf (some 2) + Q.degreeOf (some 2) ≤ 1150 ∧
+    n * jetTotal D + jetTotal Q ≤ 6790 ∧
+    n * jetIndex D + jetIndex Q ≤ 2268 ∧
+    n * D.degreeOf (some 2) + Q.degreeOf (some 2) ≤ 1134 ∧
     n * seedDegree D + seedDegree Q ≤ 17700 := by
   refine ⟨?_, ?_, ?_, ?_⟩
   · simpa only [secondBox, jetTotal, quotient_degree _ hD hQ] using hc.1.1
@@ -1829,8 +1829,8 @@ private theorem coord_disjoint {α β : Type*} [DecidableEq β]
   exact neq ((h i hi b bi).symm.trans (h j hj b bj))
 theorem sum_axisBox (F : (ℕ × ℕ × ℕ × ℕ) → ℕ) :
     ∑ x ∈ axisBox, F x =
-      ∑ k ∈ Finset.range 1151, ∑ j ∈ Finset.range (2301-2*k),
-        ∑ i ∈ Finset.range (6821-k-j), ∑ z ∈ Finset.range 17701, F (k,j,i,z) := by
+      ∑ k ∈ Finset.range 1135, ∑ j ∈ Finset.range (2269-2*k),
+        ∑ i ∈ Finset.range (6791-k-j), ∑ z ∈ Finset.range 17701, F (k,j,i,z) := by
   classical
   simp only [axisBox, tuples, Nat.sub_zero]
   rw [Finset.sum_biUnion]
@@ -1873,9 +1873,9 @@ theorem seed_axisWeight (x : ℕ × ℕ × ℕ × ℕ) :
   simp [axisWeight, seedAxis, slotExponent, Finsupp.weight_apply, Finsupp.sum_fintype,
     Fintype.sum_option]
 private theorem axisBox_mem {m : Exponent}
-    (hB : m (some 0) + m (some 1) + m (some 2) ≤ 6820)
-    (hJ : m (some 1) + 2 * m (some 2) ≤ 2300)
-    (hT : m (some 2) ≤ 1150) (hU : m none ≤ 17700) :
+    (hB : m (some 0) + m (some 1) + m (some 2) ≤ 6790)
+    (hJ : m (some 1) + 2 * m (some 2) ≤ 2268)
+    (hT : m (some 2) ≤ 1134) (hU : m none ≤ 17700) :
     m ∈ axisBox.image slotExponent := by
   unfold axisBox
   exact exponent_mem (b := 0) (j := 0) (k := 0) (u := 0) (m := m)
@@ -1888,20 +1888,20 @@ removing d total positions preserves a rectangular seed interval of length
 The top-derivative specialization is adapted from Mahmoud514, PR 812.
 -/
 open K1_13_4_4 (sum_value_choices sum_index_choices)
-def jointSlots (a d u : ℕ) := (17701-u) * (5671 - d) * (1151-a)^2
+def jointSlots (a d u : ℕ) := (17701-u) * (5657 - d) * (1135-a)^2
 private def jointTuples (a d u : ℕ) : Finset (ℕ × ℕ × ℕ × ℕ) :=
-  (Finset.Ico a 1151).biUnion (fun k =>
-    (Finset.range (2301 - 2*k)).biUnion (fun j =>
-      (Finset.range (6821 - k - j - d)).biUnion (fun i =>
+  (Finset.Ico a 1135).biUnion (fun k =>
+    (Finset.range (2269 - 2*k)).biUnion (fun j =>
+      (Finset.range (6791 - k - j - d)).biUnion (fun i =>
         (Finset.range (17701-u)).image (fun z => (k, j, i, z)))))
-private theorem slice_card {k d : ℕ} (hk : k ≤ 1150) (hd : d ≤ 4520) :
-    (∑ j ∈ Finset.range (2301 - 2*k), (6821 - k - j - d)) =
-      (2301 - 2*k) * (5671 - d) := by
-  apply Nat.add_right_cancel (m := (2301 - 2*k) * d)
-  rw [← Nat.mul_add, Nat.sub_add_cancel (show d ≤ 5671 by omega), ← sum_value_choices hk]
+private theorem slice_card {k d : ℕ} (hk : k ≤ 1134) (hd : d ≤ 4520) :
+    (∑ j ∈ Finset.range (2269 - 2*k), (6791 - k - j - d)) =
+      (2269 - 2*k) * (5657 - d) := by
+  apply Nat.add_right_cancel (m := (2269 - 2*k) * d)
+  rw [← Nat.mul_add, Nat.sub_add_cancel (show d ≤ 5657 by omega), ← sum_value_choices hk]
   conv_lhs =>
     rhs
-    rw [← Finset.card_range (2301 - 2*k), ← Nat.nsmul_eq_mul, ← Finset.sum_const]
+    rw [← Finset.card_range (2269 - 2*k), ← Nat.nsmul_eq_mul, ← Finset.sum_const]
   rw [← Finset.sum_add_distrib]
   exact Finset.sum_congr rfl fun j hj => by
     have := Finset.mem_range.mp hj
@@ -1910,8 +1910,8 @@ private theorem joint_card (a d u : ℕ) (hd : d ≤ 4520) :
     (jointTuples a d u).card ≤ jointSlots a d u := by
   unfold jointTuples
   calc
-    _ ≤ ∑ k ∈ Finset.Ico a 1151, ∑ j ∈ Finset.range (2301 - 2*k),
-        ∑ _ ∈ Finset.range (6821 - k - j - d), (17701-u) := by
+    _ ≤ ∑ k ∈ Finset.Ico a 1135, ∑ j ∈ Finset.range (2269 - 2*k),
+        ∑ _ ∈ Finset.range (6791 - k - j - d), (17701-u) := by
       refine Finset.card_biUnion_le.trans (Finset.sum_le_sum fun k _ => ?_)
       refine Finset.card_biUnion_le.trans (Finset.sum_le_sum fun j _ => ?_)
       refine Finset.card_biUnion_le.trans (Finset.sum_le_sum fun i _ => ?_)
@@ -1920,9 +1920,9 @@ private theorem joint_card (a d u : ℕ) (hd : d ≤ 4520) :
       unfold jointSlots
       simp only [Finset.sum_const, Finset.card_range, Nat.nsmul_eq_mul]
       calc
-        _ = ∑ k ∈ Finset.Ico a 1151, ((17701-u) * (5671-d)) * (2301 - 2*k) := by
+        _ = ∑ k ∈ Finset.Ico a 1135, ((17701-u) * (5657-d)) * (2269 - 2*k) := by
           refine Finset.sum_congr rfl fun k hk => ?_
-          have hk' : k ≤ 1150 := by have h := (Finset.mem_Ico.mp hk).2; omega
+          have hk' : k ≤ 1134 := by have h := (Finset.mem_Ico.mp hk).2; omega
           rw [← Finset.sum_mul, slice_card hk' hd]
           ring
         _ = _ := by rw [← Finset.mul_sum, sum_index_choices]
@@ -2244,12 +2244,12 @@ theorem padded27 {F G : GenericRow} (hF : F ≠ 0) (hG : G ≠ 0) (hp : IsRelPri
   refine ⟨⟨a, b, ha, hb, hn, ?_, ?_, ?_⟩⟩
   · have h := deg_resultant (1 : Fin 3 → ℕ) (asSeedPoly (pad F a)) (asSeedPoly (pad G b))
       10900 17700 6789 6820 (fun i => (deg_pad_coeff _ F a i).trans hf.1.1)
-      (fun i => (deg_pad_coeff _ G b i).trans hg.1.1)
+      (fun i => (deg_pad_coeff _ G b i).trans (le_trans hg.1.1 (by decide : 6790 ≤ 6820)))
     simpa only [MvPolynomial.weightedTotalDegree_one, seedResultant27,
       ← Nat.mul_add, Nat.add_comm 6820 6789] using h.trans_eq (by norm_num)
   · have h := deg_resultant Fin.val (asSeedPoly (pad F a)) (asSeedPoly (pad G b))
-      10900 17700 2300 2300 (fun i => (deg_pad_coeff _ F a i).trans hf.1.2.1)
-      (fun i => (deg_pad_coeff _ G b i).trans hg.1.2.1)
+      10900 17700 2300 2300 (fun i => (deg_pad_coeff _ F a i).trans (le_trans hf.1.2.1 (by decide : 2268 ≤ 2300)))
+      (fun i => (deg_pad_coeff _ G b i).trans (le_trans hg.1.2.1 (by decide : 2268 ≤ 2300)))
     simpa only [MvPolynomial.weightedTotalDegree, Finsupp.weight_apply, Nat.nsmul_eq_mul,
       Nat.mul_comm, lowerIndex, seedResultant27, ← Nat.mul_add] using h.trans_eq (by norm_num)
   · intro z y h

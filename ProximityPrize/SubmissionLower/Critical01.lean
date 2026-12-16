@@ -74,14 +74,14 @@ theorem point_factor_box (hp : Point Γ s R) (hd : f ∣ Part21.generic R) :
 this factor is absent from the point equation. -/
 theorem early_row (hf : f ∈ H.factors) :
     ∃ F : Row 4, Proof05.Represents f F ∧ (shape F).b ≤ 112 ∧
-      TrueWeightLE F 30113516 ∧ TrueWeightLE F (K1.p-1) ∧
+      TrueWeightLE F 30114141 ∧ TrueWeightLE F (K1.p-1) ∧
       ∀ s : Messages, ∀ a : K, f ∈ mark s a → atJet F (extend (s a)) = 0 := by
   obtain ⟨F,hF⟩ := Proof05.representative (H.irr f hf)
   obtain ⟨W,hn,hW,_⟩ := Part21.deep_generator w
   have hd : f ^ 285 ∣ Part21.generic W :=
     (pow_dvd_pow_of_dvd (dvd_prod_of_mem (fun g : Jets => g) hf) 285).trans
       (H.early 299 W hW)
-  have hw : TrueWeightLE W 4315573919 := Part21.generator_weight (r := 299) hW
+  have hw : TrueWeightLE W 4315751999 := Part21.generator_weight (r := 299) hW
   obtain ⟨_,hb,hl,hp⟩ := hF.early_weight (H.top f hf).1 hn hd hw
     (Part21.generator_shape hW).1
   exact ⟨F,hF,hb,hl,hp,fun _ _ hm => Proof05.row_mem.mp (hF.mem hm)⟩
@@ -1583,9 +1583,9 @@ theorem early_graph (banks : LowerBanks Γ seed s r h) (hf : f ∈ H.factors)
 
 /-- The first branch uses the fixed coefficient from the head price table.
 The contact order enters the second branch through Proof04.R₀. -/
-def rho : ℝ := (262144-133499 : ℝ) / (179565-133499)
+def rho : ℝ := (262144-133479 : ℝ) / (179555-133479)
 def earlyRegularCost (b j : ℕ) :=
-  let d : ℝ := 133500
+  let d : ℝ := 133480
   let z := Proof04.Z b j
   max (z*rho^3*d^2)
     (Proof04.R₀ b j * (d+5250)*(d+11625) +
@@ -1595,7 +1595,7 @@ def earlyCost (b j : ℕ) :=
   earlyRegularCost b j + 3*lam^2*Proof04.Y b j + topBoundary b
 
 structure EarlyCounts (Γ seed : Finset K) (s : Messages) (f : Jets) (u : Three) : Prop where
-  openPart : ∀ F, Proof05.Represents f F → TrueWeightLE F 30113516 →
+  openPart : ∀ F, Proof05.Represents f F → TrueWeightLE F 30114141 →
     TrueWeightLE F (K1.p-1) → EarlyGraph (earlyOpen Γ seed s f) s F u →
     ((earlyOpen Γ seed s f).card : ℝ) ≤ earlyRegularCost (shape4 f).b (shape4 f).j
   singular : ∀ (hv : Positive (shape4 f).b ((shape4 f).j+1)) P,
@@ -1720,8 +1720,8 @@ theorem construction {seed : Finset K} {r h : Three} {S : Finset Jets}
 purely numerical. The other arguments are local to the lower banks,
 early factors and point factors respectively. -/
 theorem geometric {price : ℕ → ℕ → ℕ} (tab : HeadTable price) (dt : DeleteTable)
-    (banks : ∀ (u : P1.Words) (del : Finset I) (M : P1.ModelAt 34085 u del) (Γ : Finset K)
-      (F : P1.FamilyAt 179565 M Γ), 1 ≤ M.overhead → M.overhead ≤ 2413 →
+    (banks : ∀ (u : P1.Words) (del : Finset I) (M : P1.ModelAt 34105 u del) (Γ : Finset K)
+      (F : P1.FamilyAt 179555 M Γ), 1 ≤ M.overhead → M.overhead ≤ 2400 →
       ∀ P : K1_13.PoleData Γ F.scalar, Part20.Aligned M P → Restored M.word P →
       ∃ seed r h, LowerBanks Γ seed F.scalar r h)
     (early : ∀ {w Γ s}, Part19.Messages6979 w Γ s → Part21.Good w Γ s →
@@ -1838,7 +1838,7 @@ def Values (b j d : ℕ) (w : Word) (s : Messages) (C : Surface) (A : Finset K) 
     ∀ a ∈ A, y ∈ mark s a) ∧
   (1 < A.card → ∀ i, (∃ a ∈ A, (s a).eval (node i) ≠ w i) →
     ∃ y ∉ C, y ∈ four.box GenericField
-      ((d * (133485 - (commonHits w A s).card)) • ray b j) ∧
+      ((d * (133472 - (commonHits w A s).card)) • ray b j) ∧
       ∀ a ∈ hitSet w s A i, y ∈ mark s a)
 
 theorem curve_price (hv : Positive b j) (hm : Part19.Messages6979 w Γ s)
@@ -1851,18 +1851,18 @@ theorem curve_price (hv : Positive b j) (hm : Part19.Messages6979 w Γ s)
   · rw [h,sum_empty,Nat.cast_zero]
     exact mul_nonneg (mul_nonneg (Nat.cast_nonneg d) lam_pos.le) hδ
   by_cases many : 1 < A.card
-  · let k := 133485-(commonHits w A s).card
+  · let k := 133472-(commonHits w A s).card
     have hk : 0 < k := Nat.sub_pos_of_lt (Nat.lt_succ_of_le ((hm.mono sub).common_le many))
     obtain ⟨i,miss,_,hi⟩ := Part19.weighted_site (hm.mono sub) many n
     obtain ⟨y,hp',box,hit⟩ := values.2 many i miss
     have charge := point_mass hv hm (A := hitSet w s A i) ((filter_subset _ _).trans sub)
       hp fin n (fun _ ha => ord _ (mem_filter.mp ha).1) (Nat.mul_pos hd hk) hp' box hit
     -- The scaled vote keeps the coefficients of lowLambda at the shorter length k.
-    have raw : (179565 : ℝ) * k * (∑ a ∈ A, n a : ℕ) ≤
-        (133500 : ℝ)*262144 * (∑ a ∈ hitSet w s A i, n a : ℕ) := by exact_mod_cast hi
-    apply le_of_mul_le_mul_left _ (show (0 : ℝ) < 179565*k by positivity)
+    have raw : (179555 : ℝ) * k * (∑ a ∈ A, n a : ℕ) ≤
+        (133480 : ℝ)*262144 * (∑ a ∈ hitSet w s A i, n a : ℕ) := by exact_mod_cast hi
+    apply le_of_mul_le_mul_left _ (show (0 : ℝ) < 179555*k by positivity)
     refine raw.trans ((mul_le_mul_of_nonneg_left charge (by norm_num)).trans_eq ?_)
-    change 133500 * (262144 : ℝ) * (↑(d*k) * delta (slices hv) C 1) = _
+    change 133480 * (262144 : ℝ) * (↑(d*k) * delta (slices hv) C 1) = _
     unfold lam Part25.lowLambda
     push_cast
     ring
@@ -1949,13 +1949,13 @@ theorem away (i : I) : nodeValue i ≠ centre :=
   fun h => Polynomial.X_sub_C_ne_zero _ (sub_eq_zero.mpr (injective_physical h.symm))
 
 def observations (U : Finset I) :
-    Polynomial.degreeLT GenericField 133485 →ₗ[GenericField]
-      ((Fin (133485-U.card) → GenericField) × (U → GenericField)) :=
+    Polynomial.degreeLT GenericField 133472 →ₗ[GenericField]
+      ((Fin (133472-U.card) → GenericField) × (U → GenericField)) :=
   LinearMap.prod
-    (LinearMap.pi fun j : Fin (133485-U.card) =>
+    (LinearMap.pi fun j : Fin (133472-U.card) =>
       (Polynomial.lcoeff GenericField j.val).comp
-        ((Polynomial.taylor centre).comp (Polynomial.degreeLT GenericField 133485).subtype))
-    (FrobeniusLocator.Strata.boundedEvaluation (fun i : U => nodeValue i.val) 133485)
+        ((Polynomial.taylor centre).comp (Polynomial.degreeLT GenericField 133472).subtype))
+    (FrobeniusLocator.Strata.boundedEvaluation (fun i : U => nodeValue i.val) 133472)
 
 theorem observations_ker (U : Finset I) : (observations U).ker = ⊥ := by
   apply LinearMap.ker_eq_bot'.mpr
@@ -1965,7 +1965,7 @@ theorem observations_ker (U : Finset I) : (observations U).ker = ⊥ := by
   by_contra ne
   have deg := (Polynomial.natDegree_lt_iff_degree_lt ne).mpr
     (Polynomial.mem_degreeLT.mp p.property)
-  have div : Polynomial.X^(133485-U.card) ∣ Polynomial.taylor centre p.val := by
+  have div : Polynomial.X^(133472-U.card) ∣ Polynomial.taylor centre p.val := by
     apply Polynomial.X_pow_dvd_iff.mpr
     exact fun i hi => congrFun (congrArg Prod.fst hp) ⟨i,hi⟩
   obtain ⟨q,eq⟩ := div
@@ -1996,28 +1996,28 @@ private theorem splitMap {E V W : Type} [Field E] [AddCommGroup V] [AddCommGroup
 /-- The common values and the shortened prefix determine every evaluation.
 All coefficients live in the native field, before geometric extension. -/
 theorem functional (hm : Part19.Messages6979 w A s) (i : I) :
-    ∃ c : GenericField, ∃ v : Fin (133485-(commonHits w A s).card) → GenericField,
+    ∃ c : GenericField, ∃ v : Fin (133472-(commonHits w A s).card) → GenericField,
       ∀ a ∈ A, c + ∑ t, v t * physical (Polynomial.hasseDeriv t.val (extend (s a))) =
         constant (embed ((s a).eval (node i))) - constant (embed (w i)) := by
   let U := commonHits w A s
-  let m := 133485-U.card
+  let m := 133472-U.card
   have split : ∃ back : ((Fin m → GenericField) × (U → GenericField)) →ₗ[GenericField]
-      Polynomial.degreeLT GenericField 133485, back.comp (observations U) = LinearMap.id := by
-    exact splitMap (E := GenericField) (V := Polynomial.degreeLT GenericField 133485)
+      Polynomial.degreeLT GenericField 133472, back.comp (observations U) = LinearMap.id := by
+    exact splitMap (E := GenericField) (V := Polynomial.degreeLT GenericField 133472)
       (W := ((Fin m → GenericField) × (U → GenericField))) (observations U) (observations_ker U)
   obtain ⟨back,left⟩ := split
   let ev : ((Fin m → GenericField) × (U → GenericField)) →ₗ[GenericField] GenericField :=
     (Polynomial.leval (nodeValue i)).comp
-      ((Polynomial.degreeLT GenericField 133485).subtype.comp back)
+      ((Polynomial.degreeLT GenericField 133472).subtype.comp back)
   let given (u : U) := constant (embed (w u.val))
   let e (j : Fin m) : ((Fin m → GenericField) × (U → GenericField)) := (Pi.single j 1,0)
   refine ⟨ev (0,given) - constant (embed (w i)),fun j => ev (e j),?_⟩
   intro a ha
-  have hd : (extend (s a)).degree < 133485 := by
+  have hd : (extend (s a)).degree < 133472 := by
     refine Polynomial.degree_le_natDegree.trans_lt ?_
-    exact_mod_cast (show (extend (s a)).natDegree < 133485 by
+    exact_mod_cast (show (extend (s a)).natDegree < 133472 by
       simpa only [extend,Polynomial.natDegree_map] using Nat.lt_succ_of_le (hm.degree a ha))
-  let p : Polynomial.degreeLT GenericField 133485 :=
+  let p : Polynomial.degreeLT GenericField 133472 :=
     ⟨(extend (s a)).map constant,Polynomial.mem_degreeLT.mpr (Polynomial.degree_map_le.trans_lt hd)⟩
   let entry (j : Fin m) := physical (Polynomial.hasseDeriv j.val (extend (s a)))
   have coeff (j : Fin m) : (Polynomial.taylor centre p.val).coeff j.val = entry j := by
@@ -2062,7 +2062,7 @@ theorem row_at (F : Row 4) :
   (MvPolynomial.map_eval physical (K1_13.jet (extend (s a))) F).symm
 
 def Reads (b j d : ℕ) (s : Messages) (A : Finset K) :=
-  ∀ m : ℕ, 0 < m → m ≤ 133500 →
+  ∀ m : ℕ, 0 < m → m ≤ 133480 →
     ∃ D ∈ four.box GenericField ((d*m) • ray b j),
     ∃ N : Fin m → Jets, (∀ i, N i ∈ four.box GenericField ((d*m) • ray b j)) ∧
     ∀ a ∈ A, atLabel s a D ≠ 0 ∧
@@ -2075,7 +2075,7 @@ private theorem sum_inside (B : Submodule GenericField Jets) {t : ℕ} (v : Fin 
 
 private theorem value_section_at (read : Reads b j d s A) (sub : ∀ a ∈ A, C ≤ mark s a)
     (i : I) (miss : ∃ a ∈ A, (s a).eval (node i) ≠ w i)
-    (m : ℕ) (hm : 0 < m) (hm' : m ≤ 133500) (c : GenericField) (v : Fin m → GenericField)
+    (m : ℕ) (hm : 0 < m) (hm' : m ≤ 133480) (c : GenericField) (v : Fin m → GenericField)
     (hv : ∀ a ∈ A, c + ∑ t, v t * physical (Polynomial.hasseDeriv t.val (extend (s a))) =
         constant (embed ((s a).eval (node i))) - constant (embed (w i))) :
     ∃ y ∉ C, y ∈ four.box GenericField ((d*m) • ray b j) ∧
@@ -2113,12 +2113,12 @@ theorem value_section (hm : Part19.Messages6979 w A s) (many : 1 < A.card)
     (read : Reads b j d s A) (sub : ∀ a ∈ A, C ≤ mark s a)
     (i : I) (miss : ∃ a ∈ A, (s a).eval (node i) ≠ w i) :
     ∃ y ∉ C, y ∈ four.box GenericField
-      ((d*(133485-(commonHits w A s).card)) • ray b j) ∧
+      ((d*(133472-(commonHits w A s).card)) • ray b j) ∧
       ∀ a ∈ hitSet w s A i, y ∈ mark s a := by
-  let m := 133485-(commonHits w A s).card
+  let m := 133472-(commonHits w A s).card
   obtain ⟨c,v,hv⟩ := functional hm i
-  have len : m ≤ 133500 :=
-    (Nat.sub_le 133485 (commonHits w A s).card).trans (by decide)
+  have len : m ≤ 133480 :=
+    (Nat.sub_le 133472 (commonHits w A s).card).trans (by decide)
   exact value_section_at (w := w) read sub i miss m
     (Nat.sub_pos_of_lt (Nat.lt_succ_of_le (hm.common_le many))) len c v hv
 
