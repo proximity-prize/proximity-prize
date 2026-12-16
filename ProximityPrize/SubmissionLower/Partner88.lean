@@ -47,18 +47,18 @@ structure Witness (Crt : CRTLift D) (word : K1.I → L) (G H : Jet) (k : Fin 5) 
   sh : 0 < H.natDegree
   ug : UsesSeed G
   uh : UsesSeed H
-  wg : jetDegree G * 128496 - 1 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) mg.raw
-  wh : jetDegree H * 128496 - 1 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) mh.raw
+  wg : jetDegree G * 128452 - 1 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) mg.raw
+  wh : jetDegree H * 128452 - 1 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) mh.raw
   jh : 2 ≤ jetDegree H
   uh' : 1 ≤ seedDegree H
   common : ∀ Q ∈ helperSub Crt word k, H ∣ Q
 
 def Can (Crt : CRTLift D) (word : K1.I → L) (G : Jet) (st : P1_7.Bank × ℕ) : Prop :=
   ∃ Q ∈ evaluated Crt word st.1.shape
-    (HelperSource.cutoffCount st.1.shape 179555 h st.2 - 1), ¬ G ∣ Q
+    (HelperSource.cutoffCount st.1.shape 179536 h st.2 - 1), ¬ G ∣ Q
 
 def Safe (k : Fin 5) (d : Bool) (a s : ℕ) (b : P1_7.Bank) (r : ℕ) : Prop :=
-  ∀ {h : ℕ}, 2401 ≤ h → h ≤ 2575 → ∀ {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
+  ∀ {h : ℕ}, 2402 ≤ h → h ≤ 2619 → ∀ {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
     {G H : Jet}, Witness Crt word G H k → (d = true → IsDeep (jetDegree H) (seedDegree H)) →
       a ≤ jetDegree G → s ≤ seedDegree G → Can Crt word G (b, r)
 
@@ -71,26 +71,26 @@ theorem cut {k : Fin 5} {b : P1_7.Bank} {r a s x y : ℕ}
     (ends : List ℕ)
     (xy : x ≤ y) (yu : y ≤ b.shape.U)
     (hb : P3_7_1.BankOK b)
-    (hj : b.shape.J < 131071 - 2575) (hu : b.shape.U < K1.p)
-    (hw : HelperSource.WidthGuard b 179555 2401 r)
+    (hj : b.shape.J < 131071 - 2619) (hu : b.shape.U < K1.p)
+    (hw : HelperSource.WidthGuard b 179536 2402 r)
     (hr : 2 * r ≤ b.shape.B)
     (hm : b.shape.m = (helperBank k).shape.m) (hh : b.shape.B = (helperBank k).shape.B)
     (he : b.shape.J = (helperBank k).shape.J)
     (hs : b.shape.U ≤ (helperBank k).shape.U)
     (hx : b.shape.U ≤ Oct86.side (helperBank k).shape.U)
     (hp : helperReserve k ≤ r)
-    (hc : Cover (Oct86.Check ⟨b, r, a, 2, a*128496-2, s⟩ x y) 2575 2401 ends)
-    (lo : 2401 ≤ h) (hi : h ≤ 2575) {Crt : CRTLift D} {word : K1.I → L}
+    (hc : Cover (Oct86.Check ⟨b, r, a, 2, a*128452-2, s⟩ x y) 2619 2402 ends)
+    (lo : 2402 ≤ h) (hi : h ≤ 2619) {Crt : CRTLift D} {word : K1.I → L}
     (E : Witness Crt word G H k)
     (ha : a ≤ jetDegree G + jetDegree H) (hd : s ≤ seedDegree G + seedDegree H) :
     Can Crt word G (b,r) := by
-  have wt : a*128496 - 2 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) E.mg.raw +
+  have wt : a*128452 - 2 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) E.mg.raw +
         RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) E.mh.raw := by
-    exact pairFee 128496 _ _ _ _ _ E.wg E.wh ha
-  rcases PairBanks.avoiding_either_cover ⟨b,r,a,2,a*128496-2,s⟩ x y xy yu ends hb rfl hj hu hw hr hc lo hi
+    exact pairFee 128452 _ _ _ _ _ E.wg E.wh ha
+  rcases PairBanks.avoiding_either_cover ⟨b,r,a,2,a*128452-2,s⟩ x y xy yu ends hb rfl hj hu hw hr hc lo hi
     Crt word E.mg E.mh E.ig E.ih E.cop E.sg E.sh E.ug E.uh ha wt hd with ok | ⟨Q,hQ,hno⟩
   · exact ok
-  · have le : HelperSource.cutoffCount b.shape 179555 h r - 1 ≤ helperCutoff k h := by
+  · have le : HelperSource.cutoffCount b.shape 179536 h r - 1 ≤ helperCutoff k h := by
       unfold helperCutoff HelperSource.cutoffCount
       rw [hm]
       exact Nat.sub_le_sub_right (Nat.sub_le_sub_left (Nat.mul_le_mul_left _ hp) _) _

@@ -90,10 +90,10 @@ def naturalCost (g s q:Shape):ℕ:=
 theorem naturalCost_eq (g s q:Shape) :
     B_A g s q = naturalCost g s q:=natMix_eq _
 
-def fastPrice (s q:Shape):ℕ:=naturalCost (Part41.chart s) (Part41.ch s) q
+def fastPrice (s q:Shape):ℕ:=naturalCost (Part41.chart s) s q
 
 theorem fastPrice_eq (s q:Shape) :
-    B_A (Part41.chart s) (Part41.ch s) q = fastPrice s q:=
+    B_A (Part41.chart s) s q = fastPrice s q:=
   natMix_eq _
 
 end NatPrice
@@ -116,10 +116,10 @@ structure Plan where
   limit:ℕ
 
 def full:Plan:=
-  ⟨334,66,22,334,0,⟨0,0,0⟩,1,4663200,1820000000000000000,10409999999999998080,0⟩
+  ⟨334,66,22,334,0,⟨0,0,0⟩,1,4663200,1810000000000000000,10119999999999998080,0⟩
 
 def divided:Plan:=
-  ⟨334,66,22,334,0,⟨0,0,0⟩,1,4663200,450000000000000000,14339999999999998080,0⟩
+  ⟨334,66,22,334,0,⟨0,0,0⟩,1,4663200,580000000000000000,14099999999999998080,0⟩
 
 def pref (b j «X» «Y» «Z» limit:ℕ):Plan:=
   ⟨«X»,«Y»,«Z»,«X»+5*«Y»,b+5*j,⟨b,j,Part28.third b j⟩,0,0,0,0,limit⟩
@@ -151,7 +151,7 @@ def cap (p:Plan) (x y:ℕ):Shape:= ⟨x,y,min p.«Z» (y/3)⟩
 /-- Certificate at the exact shape. The chart can be enlarged at will. -/
 def Paid (p:Plan) (x y:ℕ):Prop:=
   ∃ (e:ℕ) (s:Shape),10 < e ∧ (e ≤ certifiedDelay x y p.v ∨
-      (300 ≤ x+5*y ∧ e = 281 ∧ p.cut = ⟨0,0,0⟩)) ∧
+      (300 ≤ x+5*y ∧ e = 262 ∧ p.cut = ⟨0,0,0⟩)) ∧
     InBox (cap p x y) s ∧ Allows p x y (fee p s e)
 
 /-- A closed rectangle intersected with the three oblique shape constraints. -/
@@ -169,15 +169,15 @@ private theorem corner_mono {a i x y:ℕ} (hx:a ≤ x) (hy:i ≤ y) :
   unfold corner
   split_ifs <;> omega
 
-private theorem delay_cut {a i x y v e:ℕ} (hx:a ≤ x) (hy:i ≤ y)
-    (hn:0 < x+5*y) (hv:v ≤ 72)
-    (he:e ≤ floor85 i ∨ e ≤ corner a i ∨
+private theorem delay_cut {a i j x y v e:ℕ} (hx:a ≤ x) (hy:i ≤ y) (hj:y≤j)
+    (hn:0 < x+5*y) (hv:v ≤ 74)
+    (he:(e ≤ floor85 i ∧ (e ≤ 14 ∨ j < 11 ∨ 11 < i)) ∨ e ≤ corner a i ∨
       allowance < (a+5*i)*(mass-(e-1)*supportSize)+v*(mass-14*supportSize)) :
     e ≤ certifiedDelay x y v:=by
   unfold certifiedDelay
   rcases he with he | he | he
-  · have hh:floor85 i ≤ floor85 y:=by unfold floor85; split_ifs <;> omega
-    exact (he.trans hh).trans (le_trans (le_max_right _ _) (le_max_right _ _))
+  · have hh:e ≤ floor85 y:=by unfold floor85 at *; split_ifs at * <;> omega
+    exact hh.trans (le_trans (le_max_right _ _) (le_max_right _ _))
   · exact (he.trans (corner_mono hx hy)).trans (le_trans (le_max_left _ _) (le_max_right _ _))
   · apply le_trans _ (le_max_left _ _)
     by_contra bad
@@ -189,21 +189,21 @@ private theorem delay_cut {a i x y v e:ℕ} (hx:a ≤ x) (hy:i ≤ y)
 /-- The lower corner pays for the delay and gives the smaller quota.
 The upper corner provides the enlarged equations and common chart. -/
 theorem tile {p:Plan} {a i b j:ℕ} (e:ℕ)
-    (h:0 < a ∧ p.v ≤ 72 ∧ 10 < e ∧ (e ≤ floor85 i ∨ e ≤ corner a i ∨
+    (h:0 < a ∧ p.v ≤ 74 ∧ 10 < e ∧ ((e ≤ floor85 i ∧ (e ≤ 14 ∨ j < 11 ∨ 11 < i)) ∨ e ≤ corner a i ∨
       allowance < (a+5*i)*(mass-(e-1)*supportSize)+p.v*(mass-14*supportSize)))
     (hf:Allows p a i (fee p (cap p b j) e)):Covers p a i b j:=by
   intro x y hx hy hb hj _ _ _ _
   obtain ⟨ha,hv,he,hd⟩:=h
-  refine ⟨e,cap p b j,he,Or.inl (delay_cut hx hy (by omega) hv hd),?_,hf.mono hx hy le_rfl⟩
+  refine ⟨e,cap p b j,he,Or.inl (delay_cut hx hy hj (by omega) hv hd),?_,hf.mono hx hy le_rfl⟩
   exact ⟨hb,hj,min_le_min le_rfl (Nat.div_le_div_right hj)⟩
 
 theorem EscapeTile {p:Plan} {a i b j:ℕ}
     (h:300 ≤ a+5*i ∧ p.cut.b = 0 ∧ p.cut.j = 0 ∧ p.cut.t = 0)
-    (hf:Allows p a i (fee p (cap p b j) 281)):Covers p a i b j:=by
+    (hf:Allows p a i (fee p (cap p b j) 262)):Covers p a i b j:=by
   intro x y hx hy hb hj _ _ _ _
   obtain ⟨ha,hb',hj',ht'⟩:=h
   have eq:p.cut = ⟨0,0,0⟩:=by cases heq:p.cut; rw [heq] at hb' hj' ht'; simp_all
-  refine ⟨281,cap p b j,by decide,Or.inr ⟨by omega,rfl,eq⟩,?_,hf.mono hx hy le_rfl⟩
+  refine ⟨262,cap p b j,by decide,Or.inr ⟨by omega,rfl,eq⟩,?_,hf.mono hx hy le_rfl⟩
   exact ⟨hb,hj,min_le_min le_rfl (Nat.div_le_div_right hj)⟩
 
 theorem empty_tile {p:Plan} {a i b j:ℕ}

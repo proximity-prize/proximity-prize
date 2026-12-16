@@ -22,16 +22,16 @@ open Part25 (NativeJets Assigned nativeRow)
 open Koala6978.Jet4.Subcase2bCore
 open scoped Classical
 
-def FitsPoint (R:Row 4):=InBox (shape R) ⟨346,150,46⟩
+def FitsPoint (R:Row 4):=InBox (shape R) ⟨358,155,48⟩
 
 /-- A chart witness, before taking the common combination in Part28. -/
 def Regular (P:Surface) (S:Polynomial Geom):Prop:=
-  Assigned P S ∧ ∃ L:Row 4,nativeRow L ∈ P ∧ InBox (shape L) ⟨346,151,46⟩ ∧
+  Assigned P S ∧ ∃ L:Row 4,nativeRow L ∈ P ∧ InBox (shape L) ⟨358,156,48⟩ ∧
     atJet (separant L) S ≠ 0
 
 theorem Regular.native {P:Surface} {S:Polynomial Geom} (h:Regular P S) :
     ∃ f ∈ (P.restrictScalars K1_13_6.GenericField ⊓
-        Box4Submodule K1_13_6.GenericField 346 151 46),
+        Box4Submodule K1_13_6.GenericField 358 156 48),
       pderiv 3 f ∉ Part25.nativeMark S:=by
   obtain ⟨_,L,hl,hb,hs⟩:=h
   refine ⟨nativeRow L,⟨hl,mem_box4Submodule_iff.mpr ?_⟩,?_⟩
@@ -58,12 +58,12 @@ theorem lower_flow_at (ht: (shape R).t = 0) {S:Polynomial Geom}
   exact h
 
 theorem lower_flow_box (ht: (shape R).t = 0) (hb:FitsPoint R) :
-    InBox (shape (partialFlow R)) ⟨(shape R).b,151,1⟩:=by
+    InBox (shape (partialFlow R)) ⟨(shape R).b,156,1⟩:=by
   have hw: ∀ m ∈ R.support,(R.coeff m).natDegree ≤
       R.support.sup (fun x => (R.coeff x).natDegree):=
     fun _ hm => Finset.le_sup (f:=fun x => (R.coeff x).natDegree) hm
   have h:=Koala6978.Jet4.Subcase2bAncAux.partialFlow_xdeg_props
-    (P:=R) (B:= (shape R).b) (J:=150) le_rfl hb.2.1 hw
+    (P:=R) (B:= (shape R).b) (J:=155) le_rfl hb.2.1 hw
   refine ⟨h.1,h.2.1,?_⟩
   let w:Fin 4 → ℕ:=Pi.single 3 1
   have ha:R.weightedTotalDegree w ≤ 0:=by
@@ -127,7 +127,7 @@ theorem lower_candidates (ht: (shape R).t = 0) (hb:FitsPoint R) (hn:R ≠ 0) :
     exact (Part25.nativeMark S).mem_of_dvd hq hq'
   obtain ⟨P,hP,hmark⟩:=candidate_at (row_mem.mp (hG.mem hm)) hr
   have hmem:=P.mem_of_dvd hd (mem_candidates.mp hP).left
-  exact ⟨P,hP,hmark,partialFlow R,hmem,⟨hbox.1.trans hb.1,hbox.2.1,hbox.2.2.trans (by decide:1 ≤ 46)⟩,hs⟩
+  exact ⟨P,hP,hmark,partialFlow R,hmem,⟨hbox.1.trans hb.1,hbox.2.1,hbox.2.2.trans (by decide:1 ≤ 48)⟩,hs⟩
 
 end Lower
 
@@ -144,8 +144,8 @@ def Predecessor (R:Row 4) (P:Surface) (S:Polynomial Geom):Prop:=
 theorem predecessor_regular {P:Surface} {S:Polynomial Geom} (hb:FitsPoint R)
     (ha:Assigned P S) (h:Predecessor R P S):Regular P S:=by
   obtain ⟨k,_,hm,hs⟩:=h
-  have hc:=Koala6978.Jet4.Subcase2bSing.shape_iter_separant_le (b:=346) (j:=150)
-    (t:=46) hb k
+  have hc:=Koala6978.Jet4.Subcase2bSing.shape_iter_separant_le (b:=358) (j:=155)
+    (t:=48) hb k
   exact ⟨ha,_,hm,⟨hc.1.trans (Nat.sub_le _ _),
     (hc.2.1.trans (Nat.sub_le _ _)).trans (by decide),hc.2.2.trans (Nat.sub_le _ _)⟩,hs⟩
 

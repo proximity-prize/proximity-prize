@@ -25,7 +25,7 @@ abbrev Available {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I → L) (G :
   ∀ j : Fin 5, bit mask j.val = true → ∃ Q ∈ helperSub Crt w j, ¬ G ∣ Q
 
 def Rule (p : Reward) (st : P1_7.Bank × ℕ) : Prop :=
-  ∀ {h : ℕ}, 2401 ≤ h → h ≤ 2575 → ∀ {D : PoleData h} (Crt : CRTLift D) (w : K1.I → L)
+  ∀ {h : ℕ}, 2402 ≤ h → h ≤ 2619 → ∀ {D : PoleData h} (Crt : CRTLift D) (w : K1.I → L)
     {G H : Jet} {k : Fin 5}, k.val = p.k → Witness Crt w G H k →
     (p.deep = true → IsDeep (jetDegree H) (seedDegree H)) →
     p.a ≤ jetDegree G → p.l ≤ seedDegree G → Available Crt w G p.am → Can Crt w G st
@@ -50,10 +50,10 @@ def plan (p : Reward) (stages : List (P1_7.Bank × ℕ)) (n m loss pts : ℕ) : 
 
 def Good (p : Reward) : Prop :=
   p.k < 5 ∧ ∃ (stages : List (P1_7.Bank × ℕ)) (n m loss pts : ℕ),
-    (plan p stages n m loss pts).ok 2401 2575 envShape = true ∧ ∀ st ∈ stages, Rule p st
+    (plan p stages n m loss pts).ok 2402 2619 envShape = true ∧ ∀ st ∈ stages, Rule p st
 
 theorem checked (p : Reward) (stages : List (P1_7.Bank × ℕ)) (n m loss pts : ℕ)
-    (ok : (plan p stages n m loss pts).ok 2401 2575 envShape = true)
+    (ok : (plan p stages n m loss pts).ok 2402 2619 envShape = true)
     (hk : p.k < 5) (all : ∀ st ∈ stages, Rule p st) : Good p := ⟨hk, stages,n,m,loss,pts,ok,all⟩
 
 theorem prepend {p : Reward} {x : P1_7.Bank × ℕ} {xs : List (P1_7.Bank × ℕ)}

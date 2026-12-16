@@ -183,13 +183,13 @@ theorem pay_residual {hb:2 ≤ b} {hj:3 ≤ j}
     (hm:Part19.Messages6979 w Δ s)
     (geo:Geometry F u hb hj) (inc: ∀ a ∈ Δ,Through s F u a)
     {L W:Submodule GenericField Five} (rest:Residual s Δ F L W)
-    (hs:Tests (chartSlices GenericField hb hj) s Δ L 138730)
-    (hl:Tests (chartSlices GenericField hb hj) s Δ W 145105) :
-    (Δ.card:ℝ) ≤ R₀ b j * 138730 * 145105:=by
+    (hs:Tests (chartSlices GenericField hb hj) s Δ L 139125)
+    (hl:Tests (chartSlices GenericField hb hj) s Δ W 146025) :
+    (Δ.card:ℝ) ≤ R₀ b j * 139125 * 146025:=by
   obtain ⟨x,hx,y,hy,hmin⟩:=isolate geo inc rest hs hl
   have bound (m:ℕ) (ho: ∀ a ∈ Δ,up (up u) ∈ point s a ^ m):=
     two_tests (m:=m) (one_chart hb hj) geo.lowerUpper
-      (by decide:0 < 138730) (by decide:0 < 145105) (hs.cost x hx) (hl.cost y hy)
+      (by decide:0 < 139125) (by decide:0 < 146025) (hs.cost x hx) (hl.cost y hy)
       (jets_inj hm) (fun a ha => (inc a ha).2.1) hmin ho
   have hh: ∀ a ∈ Δ,up (up u) ∈ point s a ^ contactOrder87:=by
     unfold Through at inc
@@ -198,7 +198,7 @@ theorem pay_residual {hb:2 ≤ b} {hj:3 ≤ j}
   generalize he: (contactOrder87:ℕ) = m at hh
   have h:=bound m hh
   rw [← he] at h
-  rcases contactOrder87_cases with h87 | h87 <;> rw [h87] at h <;> norm_num only [Nat.cast_ofNat] at h <;> linarith only [h]
+  rcases contactOrder87_cases with h87 | h87 | h87 | h87 | h87 <;> rw [h87] at h <;> norm_num only [Nat.cast_ofNat] at h <;> linarith only [h]
 
 end
 end Koala6979.Solve14

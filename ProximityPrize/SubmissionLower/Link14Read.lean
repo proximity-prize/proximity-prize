@@ -25,15 +25,15 @@ open scoped Classical BigOperators
 
 variable {F:Row 4} {T:Polynomial Geom} {A:CoeffIdeal} {P:Ideal Five}
 
-def paddedOrd (F:Row 4) (i:Fin 133480):Row 4:=
-  separant F ^ (2*(133480-i.val)) * jetNumerator F i.val
+def paddedOrd (F:Row 4) (i:Fin 133500):Row 4:=
+  separant F ^ (2*(133500-i.val)) * jetNumerator F i.val
 
-def cleared (F:Row 4) (i:Fin 133480):Row 4:=
+def cleared (F:Row 4) (i:Fin 133500):Row 4:=
   MvPolynomial.C (C (i.val.factorial:Geom)⁻¹) * paddedOrd F i
 
-theorem cleared_eval (hf:atJet F T = 0) (i:Fin 133480) :
-    atJet (cleared F i) T = atJet (separant F) T ^ 266960 * hasseDeriv i.val T:=by
-  have nz:=factorial_cast_ne_zero (i.isLt.trans (by decide:133480 < K1.p))
+theorem cleared_eval (hf:atJet F T = 0) (i:Fin 133500) :
+    atJet (cleared F i) T = atJet (separant F) T ^ 267000 * hasseDeriv i.val T:=by
+  have nz:=factorial_cast_ne_zero (i.isLt.trans (by decide:133500 < K1.p))
   have inv:C (i.val.factorial:Geom)⁻¹ * C (i.val.factorial:Geom) = 1:=by
     rw [← map_mul,inv_mul_cancel₀ nz,map_one]
   unfold cleared paddedOrd
@@ -43,25 +43,25 @@ theorem cleared_eval (hf:atJet F T = 0) (i:Fin 133480) :
   rw [eval_jetNumerator _ _ hf,ordinary_eq_hasse]
   calc
     _ = (C (i.val.factorial:Geom)⁻¹ * C (i.val.factorial:Geom)) *
-        ((atJet (separant F) T ^ (2*(133480-i.val)) *
+        ((atJet (separant F) T ^ (2*(133500-i.val)) *
           atJet (separant F) T ^ (2*i.val)) * hasseDeriv i.val T):=by ac_rfl
-    _ = _:=by rw [inv,one_mul,← pow_add,← Nat.mul_add,Nat.sub_add_cancel i.isLt.le,show 2*133480 = 266960 by rfl]
+    _ = _:=by rw [inv,one_mul,← pow_add,← Nat.mul_add,Nat.sub_add_cancel i.isLt.le,show 2*133500 = 267000 by rfl]
 
 def expansion (F:Row 4):Polynomial (Row 4):=
-  ∑ i:Fin 133480,monomial i.val (cleared F i)
+  ∑ i:Fin 133500,monomial i.val (cleared F i)
 
-theorem expansion_map (hd:T.natDegree < 133480) (hf:atJet F T = 0) :
+theorem expansion_map (hd:T.natDegree < 133500) (hf:atJet F T = 0) :
     (expansion F).map (MvPolynomial.eval (jet T:Fin 4 → Polynomial Geom)) =
-    C (atJet (separant F) T ^ 266960) * taylor Polynomial.X (T.map C):=by
+    C (atJet (separant F) T ^ 267000) * taylor Polynomial.X (T.map C):=by
   let U:=taylor (Polynomial.X:Polynomial Geom) (T.map (C:Geom →+* Polynomial Geom))
   have co (i:ℕ):U.coeff i = hasseDeriv i T:=by
     unfold U
     rw [taylor_coeff,hasseDeriv_map,eval_map,eval₂_C_X]
-  have degU:U.natDegree < 133480:=by
+  have degU:U.natDegree < 133500:=by
     unfold U
     rw [natDegree_taylor]
     exact natDegree_map_le.trans_lt hd
-  have eq: (∑ j:Fin 133480,monomial j.val (hasseDeriv j.val T)) = U:=by
+  have eq: (∑ j:Fin 133500,monomial j.val (hasseDeriv j.val T)) = U:=by
     simp only [← co]
     rw [Fin.sum_univ_eq_sum_range (fun n:ℕ => monomial n (U.coeff n))]
     exact (U.as_sum_range' _ degU).symm
@@ -74,9 +74,9 @@ theorem expansion_map (hd:T.natDegree < 133480) (hf:atJet F T = 0) :
 def recover (F:Row 4) (i:Fin taylorLength):Row 4:=
   (taylor (-MvPolynomial.C (Polynomial.X:Polynomial Geom)) (expansion F)).coeff i.val
 
-theorem recover_eval (hd:T.natDegree < 133480) (hf:atJet F T = 0)
+theorem recover_eval (hd:T.natDegree < 133500) (hf:atJet F T = 0)
     (i:Fin taylorLength) :
-    atJet (recover F i) T = C (T.coeff i.val) * atJet (separant F) T ^ 266960:=by
+    atJet (recover F i) T = C (T.coeff i.val) * atJet (separant F) T ^ 267000:=by
   unfold atJet recover
   rw [← Polynomial.coeff_map,Polynomial.map_taylor,map_neg,MvPolynomial.eval_C,
     expansion_map hd hf,taylor_mul,taylor_C,taylor_taylor]
@@ -84,7 +84,7 @@ theorem recover_eval (hd:T.natDegree < 133480) (hf:atJet F T = 0)
   rw [Polynomial.coeff_C_mul,Polynomial.coeff_map,mul_comm] <;> rfl
 
 theorem represent (F:Row 4) (p:CoeffRing) :
-    ∃ (n:ℕ) (R:Row 4),∀ T:Polynomial Geom,T.natDegree < 133480 → atJet F T = 0 →
+    ∃ (n:ℕ) (R:Row 4),∀ T:Polynomial Geom,T.natDegree < 133500 → atJet F T = 0 →
       atJet R T = C (MvPolynomial.eval (coeffPoint T) p) * atJet (separant F) T ^ n:=by
   induction p using MvPolynomial.induction_on with
   | C c => exact ⟨0,MvPolynomial.C (C c),by intros; simp [atJet]⟩
@@ -100,7 +100,7 @@ theorem represent (F:Row 4) (p:CoeffRing) :
     ring
   | mul_X p i ih =>
     obtain ⟨n,R,hR⟩:=ih
-    refine ⟨n+266960,R*recover F i,fun T hd hf => ?_⟩
+    refine ⟨n+267000,R*recover F i,fun T hd hf => ?_⟩
     have h:=hR T hd hf
     have k:=recover_eval hd hf i
     unfold atJet at h k ⊢
@@ -109,7 +109,7 @@ theorem represent (F:Row 4) (p:CoeffRing) :
     exact mul_mul_mul_comm _ _ _ _
 
 theorem Model.all_marks (m:Model F A) (short:Short A) (ctr:P.comap up = shadow A)
-    {s:Join03.Messages} {a:P1.K} (hd: (extend (s a)).natDegree < 133480)
+    {s:Join03.Messages} {a:P1.K} (hd: (extend (s a)).natDegree < 133500)
     (onF:atJet F (extend (s a)) = 0) (reg:openCoord F ∉ point s a)
     (sub:P ≤ point s a):markPoint s a ∈ zeroLocus Geom A:=by
   intro p hp
@@ -125,13 +125,13 @@ theorem Model.all_marks (m:Model F A) (short:Short A) (ctr:P.comap up = shadow A
     (pow_ne_zero _ (regular_sep reg))).trans (map_zero C).symm)
 
 def valueRow (F:Row 4) (x a:Geom):Row 4:=
-  (∑ i:Fin 133480,MvPolynomial.C ((C x-Polynomial.X)^i.val) * cleared F i) -
-    MvPolynomial.C (C a) * separant F ^ 266960
+  (∑ i:Fin 133500,MvPolynomial.C ((C x-Polynomial.X)^i.val) * cleared F i) -
+    MvPolynomial.C (C a) * separant F ^ 267000
 
-theorem value_eval (hd:T.natDegree < 133480) (hf:atJet F T = 0) (x a:Geom) :
-    atJet (valueRow F x a) T = atJet (separant F) T ^ 266960 * C (T.eval x - a):=by
+theorem value_eval (hd:T.natDegree < 133500) (hf:atJet F T = 0) (x a:Geom) :
+    atJet (valueRow F x a) T = atJet (separant F) T ^ 267000 * C (T.eval x - a):=by
   let E:=MvPolynomial.eval (jet T:Fin 4 → Polynomial Geom)
-  have id:E (∑ i:Fin 133480,MvPolynomial.C ((C x-Polynomial.X)^i.val) * cleared F i) =
+  have id:E (∑ i:Fin 133500,MvPolynomial.C ((C x-Polynomial.X)^i.val) * cleared F i) =
       ((expansion F).map E).eval (C x-Polynomial.X):=by
     rw [map_sum,expansion,Polynomial.map_sum,Polynomial.eval_finsetSum]
     refine sum_congr rfl fun i _ => ?_
@@ -142,7 +142,7 @@ theorem value_eval (hd:T.natDegree < 133480) (hf:atJet F T = 0) (x a:Geom) :
   rw [valueRow,map_sub,id,expansion_map hd hf,Polynomial.eval_mul,Polynomial.eval_C,taylor_eval]
   simp only [sub_add_cancel,add_sub_cancel]
   rw [Polynomial.eval_map_apply,map_mul,ec,map_pow]
-  change _ - C a * atJet (separant F) T ^ 266960 = _
+  change _ - C a * atJet (separant F) T ^ 267000 = _
   rw [map_sub,mul_sub,mul_comm (C a)]
 
 private theorem value_weight (w:Fin 4 → ℕ) (r:ℕ)

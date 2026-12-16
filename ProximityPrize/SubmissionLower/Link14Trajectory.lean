@@ -1,9 +1,9 @@
 import ProximityPrize.SubmissionLower.Link14Lift
 import ProximityPrize.SubmissionLower.Merge03Row
-/-! Integrate the order-133480 test supplied by `chart_branch` in the
+/-! Integrate the order-133500 test supplied by `chart_branch` in the
 contracted field, then specialize coefficients in the geometric field.
-The message observations use length 133472. The chart keeps its weaker
-degree bound, with all slots from 133480 to 133671 proved zero. -/
+The message observations use length 133473. The chart keeps its weaker
+degree bound, with all slots from 133500 to 133671 proved zero. -/
 set_option autoImplicit false
 set_option maxHeartbeats 3200000
 set_option maxRecDepth 20000
@@ -39,16 +39,16 @@ theorem model (ha:A.IsPrime) (hf:toGeneric F ∈ freshImage A)
     (P0_9_6_3.dim_fresh_of_recovery K1_13_6_3_3_2.proof ha he hf hs).trans hd,hf,hs⟩
 
 def Short (A:CoeffIdeal):Prop:=
-  ∀ i:Fin taylorLength,133480 ≤ i.val → MvPolynomial.X i ∈ A
+  ∀ i:Fin taylorLength,133500 ≤ i.val → MvPolynomial.X i ∈ A
 
 private theorem short_taylor {E:Type} [Field E] [Algebra Geom E]
-    (D:Derivation Geom E E) (x y:E) (hz: (D:E → E)^[133480] y = 0) :
-    (differentialTaylor D x y).natDegree < 133480:=by
+    (D:Derivation Geom E E) (x y:E) (hz: (D:E → E)^[133500] y = 0) :
+    (differentialTaylor D x y).natDegree < 133500:=by
   unfold differentialTaylor fromTaylor
-  refine lt_of_le_of_lt (Polynomial.natDegree_sum_le_of_forall_le _ (n:=133479) _ ?_)
+  refine lt_of_le_of_lt (Polynomial.natDegree_sum_le_of_forall_le _ (n:=133499) _ ?_)
     (by decide)
   intro i _
-  by_cases hi:133480 ≤ i.val
+  by_cases hi:133500 ≤ i.val
   · have h: (D:E → E)^[i.val] y = 0:=by
       rw [← Nat.sub_add_cancel hi,Function.iterate_add_apply,hz]
       exact Function.iterate_fixed D.map_zero _
@@ -60,8 +60,8 @@ private theorem short_taylor {E:Type} [Field E] [Algebra Geom E]
 
 theorem integrate (hp: «Z».IsPrime) (hf:toGeneric F ∈ «Z»)
     (hs:toGeneric (separant F) ∉ «Z») (hi:Invariant F «Z»)
-    (test:toGeneric (jetNumerator F 133480) ∈ «Z»)
-    (light:TrueWeightLE F 30114141) :
+    (test:toGeneric (jetNumerator F 133500) ∈ «Z»)
+    (light:TrueWeightLE F 31140849) :
     ∃ A,Model F A ∧ Short A ∧ freshImage A ≤ «Z» ∧
       ∀ T:Polynomial Geom,T.natDegree < taylorLength → «Z» ≤ markIdeal T →
         atJet (separant F) T ≠ 0 → coeffPoint T ∈ zeroLocus Geom A:=by
@@ -73,12 +73,12 @@ theorem integrate (hp: «Z».IsPrime) (hf:toGeneric F ∈ «Z»)
   let U:=chartTaylor (componentRow «Z») F
   obtain ⟨D,hx,shifted,action⟩:=K1_13_6_3_2_1.proof F «Z» hp hf hs hi
   have hn:e (separant F) ≠ 0:=fun h => hs ((K1_13_6_3_2.rowAt_eq_zero «Z» _).mp h)
-  have hz: (D:ContractedField «Z» → ContractedField «Z»)^[133480] y = 0:=by
+  have hz: (D:ContractedField «Z» → ContractedField «Z»)^[133500] y = 0:=by
     have h:= (K1_13_6_3_2.rowAt_eq_zero «Z» _).mpr test
     rw [K1_13_6_3_2.jetNumerator_eq_iterate e F D action] at h
     exact (mul_eq_zero.mp h).resolve_left (pow_ne_zero _ hn)
   have late: (D:ContractedField «Z» → ContractedField «Z»)^[taylorLength] y = 0:=by
-    rw [show taylorLength = 192 + 133480 by decide,Function.iterate_add_apply,hz]
+    rw [show taylorLength = 172 + 133500 by decide,Function.iterate_add_apply,hz]
     exact Function.iterate_fixed D.map_zero _
   have eq: (differentialTaylor D x y).map k = U:=by
     have he:chartTaylor e F = differentialTaylor D x y:=by
@@ -89,7 +89,7 @@ theorem integrate (hp: «Z».IsPrime) (hf:toGeneric F ∈ «Z»)
         mul_div_cancel_left₀ _ (pow_ne_zero _ hn)]
     rw [← he]
     exact P0_9_6_3_1.chartTaylor_toComponent «Z» F
-  have hd:U.natDegree < 133480:=by
+  have hd:U.natDegree < 133500:=by
     rw [← eq]
     exact Polynomial.natDegree_map_le.trans_lt (short_taylor D x y hz)
   have first (i:Fin 4):dividedIterate D y i.val = jetCoordinate e i:=
@@ -102,7 +102,7 @@ theorem integrate (hp: «Z».IsPrime) (hf:toGeneric F ∈ «Z»)
     have constants:k.comp (algebraMap Geom (ContractedField «Z»)) = componentConstants «Z» :=
       RingHom.ext fun a => K1_13_6_3_2.toComponent_constantsAt «Z» a
     have h:=congrArg (fun t:Polynomial (ContractedField «Z») => t.map k)
-      (K1_13_6_3_2_2.proof (ContractedField «Z») D x y hx late F 30114141 light (by decide) v)
+      (K1_13_6_3_2_2.proof (ContractedField «Z») D x y hx late F 31140849 light (by decide) v)
     rw [K1_13_6_3_2.map_trajectory,constants,eq,Polynomial.map_zero] at h
     exact h
   have initial (i:Fin 4): (Polynomial.hasseDeriv i.val U).eval

@@ -99,7 +99,7 @@ instance (cap W : Vec) (a b c : ℕ) : Decidable (Tangent cap W a b c) := by unf
 
 open Gate88
 def baseCheck (prof : Profile) : Bool :=
-  Nat.ble (prof.movingShape 0).B 687 && Nat.ble (prof.movingShape 0).J 151 && Nat.ble (prof.movingShape 0).U 13776
+  Nat.ble (prof.movingShape 0).B 760 && Nat.ble (prof.movingShape 0).J 167 && Nat.ble (prof.movingShape 0).U 16698
 theorem base_ok {prof:Profile} (h:baseCheck prof=true) : BaseFit88 prof := by
   simp only [baseCheck,Bool.and_eq_true,Nat.ble_eq] at h
   intro j
@@ -153,7 +153,8 @@ def checkPermit (prof : Profile) (L : Ledger) (pre : Bool) (cap W : Vec) (t : Ti
     ratedCheck (freeShape 14) cap W t.quickA t.quickH else
     checkRateOKListNear (List.replicate 25 t.quickA) (List.replicate 25 t.quickH) 25 &&
     ratedCheck test88 cap W t.quickA t.quickH) &&
-  decide (Tangent (gateCap pre cap) W t.z t.x t.y) &&
+  decide (Valid90 prof (gateCap pre cap) W) &&
+  decide (Tangent (cut90 (gateCap pre cap)) W t.z t.x t.y) &&
   Nat.ble (Nat.add ((gateCap pre cap) 2) 2) 2130706432 &&
   le4 L.rc (add W (L.cum 24)) &&
   checkRateOKListNear t.rates t.heights 25 && checkRateOKListNear t.rates2 t.heights2 25 &&
@@ -164,9 +165,9 @@ def checkPermit (prof : Profile) (L : Ledger) (pre : Bool) (cap W : Vec) (t : Ti
 theorem permit_ok {prof : Profile} {L : Ledger} {pre : Bool} {cap W : Vec} (t : Ticket)
     (h : checkPermit prof L pre cap W t = true) : Permit prof L pre cap W := by
   simp only [checkPermit,Bool.and_eq_true,decide_eq_true_eq,Nat.ble_eq,Nat.add_eq] at h
-  obtain ⟨⟨⟨⟨⟨⟨⟨hf,hr⟩,hs⟩,hz⟩,hb⟩,hc⟩,ht⟩,hbase⟩ := h
+  obtain ⟨⟨⟨⟨⟨⟨⟨⟨hf,hpol⟩,hr⟩,hs⟩,hz⟩,hb⟩,hc⟩,ht⟩,hbase⟩ := h
   have rc := le4_ok hz
-  refine ⟨base_ok hbase,?_,?_,?_,⟨_,_,_,hr⟩,Nat.lt_succ_of_le hs,?_,rc,?_⟩
+  refine ⟨base_ok hbase,?_,?_,?_,hpol,⟨_,_,_,hr⟩,Nat.lt_succ_of_le hs,?_,rc,?_⟩
   · intro p
     subst pre
     simp only [Bool.false_eq_true,ite_false,Bool.and_eq_true] at hf

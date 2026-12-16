@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.Edge93
 import ProximityPrize.SubmissionLower.Link24Budget
 import ProximityPrize.SubmissionLower.Solve15AllBoundary
 
@@ -10,7 +11,7 @@ set_option maxRecDepth 18000
 set_option backward.isDefEq.respectTransparency false
 
 /-- This part of the proof does not use higher contact. -/
-local instance (priority := low) contactLink24Boundary87 : ContactRegime87 := ⟨false⟩
+local instance (priority := low) contactLink24Boundary87 : ContactRegime87 := ⟨0⟩
 
 namespace Koala6979.Link24
 noncomputable section
@@ -39,9 +40,9 @@ theorem ordinary_eq (b:ℕ):Crit01.ordinary b = «Y» b:=by
   rw [Crit01.ordinary,eq,«Y»]
 
 theorem lower_edge (hm:Messages6979 w Δ s) (hi:Irreducible f)
-    (box:InBox (shape4 f) ⟨346,150,46⟩) (ht: (shape4 f).t = 0)
+    (box:InBox (shape4 f) ⟨358,155,48⟩) (ht: (shape4 f).t = 0)
     (rep:Proof05.Represents f (liftLower D)) (here: ∀ a ∈ Δ,f ∈ mark s a) :
-    ((lowEdge s Δ D).card:ℝ) ≤ (↑((shape4 f).b^2:ℕ):ℝ) * «Y» (shape4 f).b:=by
+    ((lowEdge s Δ D).card:ℝ) ≤ Solve15.edge93 (shape4 f).b:=by
   have sub:lowEdge s Δ D ⊆ Crit01.lowerBoundary Δ s (liftLower D):=by
     intro a ha
     obtain ⟨inc,zero⟩:=mem_filter.mp ha
@@ -50,8 +51,10 @@ theorem lower_edge (hm:Messages6979 w Δ s) (hi:Irreducible f)
     rw [lower_eq]
     by_contra h
     exact (regular_at D _).mp h zero
-  rw [← ordinary_eq]
-  exact (Nat.cast_le.mpr (card_le_card sub)).trans (Solve15.lower_boundary hm hi box ht rep)
+  refine (Nat.cast_le.mpr (card_le_card sub)).trans (le_min ?_ (Solve15.lowerBoundary93 hm hi box ht rep))
+  change _ ≤ (↑((shape4 f).b^2:ℕ):ℝ) * «Y» (shape4 f).b
+  rw [←ordinary_eq]
+  exact Solve15.lower_boundary hm hi box ht rep
 
 def failed (Δ:Finset K) (s:Messages) (f:Jets) (P:Surface):=
   Δ.filter fun a => P ≤ mark s a ∧ ¬ Crit01.predecessor f P (mark s a)
@@ -77,27 +80,28 @@ theorem edge_sub (Δ:Finset K) (s:Messages) (f:Jets) :
   rw [Crit02.prime_mark]
   exact ⟨inc,no_predecessor inc bad⟩
 
-theorem failed_section (pair:Proof06.Pair f (pderiv 3 f)) (cap: (shape4 f).b ≤ 346)
+theorem failed_section (pair:Proof06.Pair f (pderiv 3 f)) (cap: (shape4 f).b ≤ 358) (lim:(shape4 f).j≤155)
     (h: (Ideal.span {f,pderiv 3 f}).IsMinimalPrime P) :
-    ∃ x:Jets,(shape4 x).b ≤ (shape4 f).b ∧ x ∉ P ∧
+    ∃ x:Jets,(shape4 x).b ≤ (shape4 f).b ∧ (shape4 x).j ≤ 158 ∧ x ∉ P ∧
       ∀ a ∈ failed Δ s f P,Solve15.cut P x ≤ mark s a:=by
   have hf:f ∈ P:=h.le (Ideal.subset_span (by simp))
   by_cases ex:Solve15.hasExit f P
   · obtain ⟨k,pre,out⟩:=Solve15.first_out hf ex
-    refine ⟨_,(Solve15.drop_total f (k+1)).trans (Nat.sub_le _ _),out,?_⟩
+    refine ⟨_,(Solve15.drop_total f (k+1)).trans (Nat.sub_le _ _),
+      (Solve15.iterIndex93 f (k+1)).trans (lim.trans (by decide)),out,?_⟩
     intro a ha
     obtain ⟨inc,fail⟩:= (mem_filter.mp ha).2
     refine Solve15.cut_le.mpr ⟨inc,?_⟩
     by_contra ne
     exact fail ⟨k,pre,ne⟩
   have all (k:ℕ): (pderiv 3)^[k] f ∈ P:=Classical.byContradiction fun n => ex ⟨k,n⟩
-  obtain ⟨x,cost,out,on⟩:=Solve15.closed_cutter pair cap h all
+  obtain ⟨x,cost,jx,out,on⟩:=Solve15.closed_cutter93 pair cap lim h all
     (fun k => by simpa only [Function.iterate_succ_apply] using all (k+1))
-  exact ⟨x,cost,out,fun _ ha => Solve15.cut_le.mpr
+  exact ⟨x,cost,jx,out,fun _ ha => Solve15.cut_le.mpr
     ⟨(mem_filter.mp ha).2.1,on _ (mem_filter.mp ha).2.1⟩⟩
 
-theorem upper_edge (hm:Messages6979 w Δ s) (hi:Irreducible f)
-    (box:InBox (shape4 f) ⟨346,150,46⟩) (ht:0 < (shape4 f).t) :
+theorem upper_edge_raw (hm:Messages6979 w Δ s) (hi:Irreducible f)
+    (box:InBox (shape4 f) ⟨358,155,48⟩) (ht:0 < (shape4 f).t) :
     ((edge s Δ f).card:ℝ) ≤ boundaryPrice (shape4 f).b:=by
   have hb:1 ≤ (shape4 f).b:=one_le_totalDegree_of_irreducible hi
   obtain ⟨pair,bd,_⟩:= (Crit01.slope hi box ht).pair_derivative hi ht
@@ -110,7 +114,7 @@ theorem upper_edge (hm:Messages6979 w Δ s) (hi:Irreducible f)
     (show (shape4 (pderiv 3 f)).b ≤ (shape4 f).b-1 from bd)
     (le_refl (shape4 (pderiv 3 f)).j) (failed Δ s f) pos ?_).trans ?_
   · intro P h fin _
-    obtain ⟨x,cap,out,on⟩:=failed_section (Δ:=Δ) (s:=s) pair box.1 h
+    obtain ⟨x,cap,_,out,on⟩:=failed_section (Δ:=Δ) (s:=s) pair box.1 box.2.1 h
     have bill:=Solve15.all_family hm h.isPrime (pair.dim h) fin out cap hb
       (show f ∈ P from h.le (Ideal.subset_span (by simp))) hi box.1
       (show failed Δ s f P ⊆ Δ from filter_subset _ _) on
@@ -123,6 +127,25 @@ theorem upper_edge (hm:Messages6979 w Δ s) (hi:Irreducible f)
     apply mul_le_mul_of_nonneg_left _ pos
     have h1: (1:ℝ) ≤ (shape4 f).b:=by exact_mod_cast hb
     linarith only [h1]
+
+theorem upper_edge (hm:Messages6979 w Δ s) (hi:Irreducible f)
+    (box:InBox (shape4 f) ⟨358,155,48⟩) (ht:0 < (shape4 f).t) :
+    ((edge s Δ f).card:ℝ) ≤ Solve15.edge93 (shape4 f).b:=by
+  refine le_min ((upper_edge_raw hm hi box ht).trans ?_) ?_
+  · change boundaryPrice (shape4 f).b ≤ (↑((shape4 f).b^2:ℕ):ℝ) * «Y» (shape4 f).b
+    unfold boundaryPrice
+    rw [Nat.cast_pow]
+    refine mul_le_mul_of_nonneg_right (sub_le_self _ (by norm_num)) ?_
+    rw [←ordinary_eq]
+    have := Crit01.lam_pos
+    unfold Crit01.ordinary
+    positivity
+  obtain ⟨pair,bd,_⟩:= (Crit01.slope hi box ht).pair_derivative hi ht
+  have j : (shape4 (pderiv 3 f)).j ≤ 158:=
+    (Solve15.iterIndex93 f 1).trans (box.2.1.trans (by decide))
+  exact (Nat.cast_le.mpr (card_le_card (edge_sub Δ s f))).trans
+    (Solve15.priced93 hm pair box ((bd.trans (Nat.sub_le _ _)).trans box.1) j
+      (failed Δ s f) (fun _=>filter_subset _ _) (fun _ h=>failed_section pair box.1 box.2.1 h))
 
 theorem boundaries (hm:Messages6979 w Γ s) (hp:Point Γ s R)
     (hs:RadicalFactors (Part21.generic R) S):Boundaries Γ seed s H S:=by

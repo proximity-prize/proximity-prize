@@ -2,7 +2,7 @@ import ProximityPrize.SubmissionLower.HeadLedger85
 import ProximityPrize.SubmissionLower.Proof04
 
 /-!
-Head prices at orders 12110 and 13444. Each of the three volume formulae
+Head prices at orders 8949, 11017, 11648, 12363 and 12600. Each of the three volume formulae
 is converted to an integer numerator over the same denominator.
 -/
 set_option autoImplicit false
@@ -144,15 +144,15 @@ theorem R_eq (b j:ℕ):Proof04.R₀ b j = (r b j:ℝ)/34560/contactOrder87:=by
   unfold Proof04.R₀ Proof04.pol5Third
   rw [Represents.last_eq (repThird (graphDirection b j) (firstCap b j) (graphCap b j) lowerCap)] <;> rfl
 
-def denominator:ℤ:=464136852838248151543072124679416504832
+def denominator:ℤ:=72646042916540488169079131304934018547712
 def common (b j:ℕ):ℤ:=
-  180898839061075048540469056719260643028689408*((b:ℤ)^2-1)*(b:ℤ)^2 + 61202730570137716923466190731873753136873078784*y b j
+  28321269404585651468685780175211012828990963712*((b:ℤ)^2-1)*(b:ℤ)^2 + 9584263834872674339839799946723109418041344000000*y b j
 def first (b j:ℕ):ℤ:=
-  common b j + 5210287397488454915635963049126189105559351250*z b j
+  common b j + 2734787717041663808298901909625384918417913600000*z b j
 def second (b j:ℕ):ℤ:=
-  common b j + 20565711016904138723183837955481078321335238656*z b j + (if 7 ≤ b then 20109282689470946583148027385713770843395 else 22324458833794170591564168470151604890058)*r b j
+  common b j + 1895217475345867437446103348867660722995200000000*z b j + (if 21 ≤ b then 3389222463921770794748012803135600363478800 else if 17 ≤ b then 3454194212198844294574533795964455599760000 else if 13 ≤ b then 3666226222992300138549533080314952316263125 else if 9 ≤ b then 3876209770846356722685391787193298046640000 else 4771952513734977317446079038943855691120000)*r b j
 def third (b j:ℕ):ℤ:=
-  common b j + 1914232574156725233566791154201572358998359040*z b j
+  common b j + 299702763511415211868372812013740812977305600000*z b j
 
 def surcharge (_ : ℕ) : ℕ := 0
 
@@ -184,29 +184,31 @@ theorem numerator {b j:ℕ} (h:State b j) (hb:2 ≤ b) :
   rw [if_pos (And.intro hb hi)] at htest
   exact of_decide_eq_true htest
 
-def lam:ℝ:=262144*133480/179555
-def rho:ℝ:= (262144-133479:ℝ)/(179555-133479)
+def lam:ℝ:=262144*133500/179536
+def rho:ℝ:= (262144-133499:ℝ)/(179536-133499)
 def edge (b:ℕ):= ((b:ℝ)^2-1)*((b:ℝ)^2*(2*lam+1))
 def singular (b j:ℕ):=3*lam^2*Proof04.Y b j
-def g₁ (b j:ℕ):=Proof04.Z b j*rho^3*(133480:ℝ)^2
-def g₂ (b j:ℕ):=Proof04.R₀ b j*(133480+5250)*(133480+11625) +
-    Proof04.Z b j*133480*(lam^2/5251+(133480+5250)*(lam/6376))
-def g₃ (b j:ℕ):=8*(133480:ℝ)^2*Proof04.Z b j
+def g₁ (b j:ℕ):=Proof04.Z b j*73*(133500:ℝ)^2
+def g₂ (b j:ℕ):=Proof04.R₀ b j*(133500+5625)*(133500+12525) +
+    Proof04.Z b j*133500*(lam^2/5626)
+def g₃ (b j:ℕ):=8*(133500:ℝ)^2*Proof04.Z b j
 
 theorem first_eq (b j:ℕ) :
     g₁ b j + singular b j + edge b = (first b j:ℝ)/(denominator:ℝ):=by
-  unfold g₁ singular edge first common denominator lam rho
+  unfold g₁ singular edge first common denominator lam
   rw [Y_eq,Z_eq]
   push_cast
   ring
 
-theorem second_eq (b j:ℕ) (which : regime87.strong = decide (7 ≤ b)) :
+theorem second_eq (b j:ℕ) (which : regime87.tier = tier88 ( b)) :
     g₂ b j + singular b j + edge b = (second b j:ℝ)/(denominator:ℝ):=by
   unfold g₂ singular edge second common denominator lam
   rw [Y_eq,Z_eq,R_eq]
   unfold contactOrder87
   rw [which]
-  by_cases big:7 ≤ b <;> simp only [big,decide_true,decide_false,if_true,if_false,Bool.false_eq_true] <;> push_cast <;> ring
+  unfold tier88
+  split_ifs <;> try omega
+  all_goals norm_num <;> first | contradiction | (push_cast; ring)
 
 theorem third_eq (b j:ℕ) :
     g₃ b j + singular b j + edge b = (third b j:ℝ)/(denominator:ℝ):=by
@@ -215,7 +217,7 @@ theorem third_eq (b j:ℕ) :
   push_cast
   ring
 
-theorem bound {b j:ℕ} (h:State b j) (hb:2 ≤ b) (which : regime87.strong = decide (7 ≤ b)) :
+theorem bound {b j:ℕ} (h:State b j) (hb:2 ≤ b) (which : regime87.tier = tier88 ( b)) :
     max (g₁ b j) (g₂ b j) + singular b j + edge b <
       (price b j:ℝ) + (surcharge j:ℝ) + 1 ∧
     edge b + singular b j + max (g₃ b j) (g₂ b j) <

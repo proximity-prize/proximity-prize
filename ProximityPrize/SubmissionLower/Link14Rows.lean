@@ -113,7 +113,7 @@ theorem test_zero (hf:atJet F T = 0) (hs:atJet (separant F) T ≠ 0)
   rw [eval_num hf hs,Nat.sub_add_cancel hi,K1_13_6_2_2.ordinary_eq_hasse,
     Polynomial.hasseDeriv_eq_zero_of_lt_natDegree T i hd,mul_zero,map_zero,zero_mul]
 
-theorem Fits.read (fit:Fits F v) (pos:0 < m) (small:m ≤ 133480) :
+theorem Fits.read (fit:Fits F v) (pos:0 < m) (small:m ≤ 133500) :
     ∃ D ∈ room v m,∃ N:Fin m → Five,(∀ i,N i ∈ room v m) ∧
       ∀ T:Polynomial Geom,atJet F T = 0 → atJet (separant F) T ≠ 0 →
         evalGeneric5 T D ≠ 0 ∧ ∀ i,evalGeneric5 T (N i) =

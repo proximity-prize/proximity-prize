@@ -12,7 +12,7 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 12000
 theorem volume {b h} (W : Window b h) :
     jetSum b.box.b (width b h W.loss) =
-      moment b.box.b (P0_9_4_1.rawBase b+2268*h-W.loss) 1 (131071+h) 0 := by
+      moment b.box.b (P0_9_4_1.rawBase b+2300*h-W.loss) 1 (131071+h) 0 := by
   unfold moment
   congr 1
   funext q k l
@@ -37,11 +37,11 @@ set_option maxRecDepth 12000
 theorem layer_physical {Γ s} (b : Bank) (w : I → K) (P : PoleData Γ s) (L : ResidueChart P)
     (W : Window b P.H.natDegree) (u t n z : ℕ) (hu : u≤b.box.b+b.box.j)
     (huFull : u+b.box.j ≤ b.box.b)
-    (hC : W.seed=10900 ∨ W.seed=17700)
+    (hC : W.seed=10297 ∨ W.seed=14433)
     (cut : P0_9_4_1.cut b+(b.box.b+b.box.j)*P.H.natDegree-W.loss ≤
       t+(b.box.b+b.box.j-u)*P.H.natDegree)
     (enough : n + 262144*((W.seed+1)*b.nodeRank) + P.H.natDegree*LayerCard.cost b.box u W.seed z ≤
-       (W.seed+1)*moment b.box.b (P0_9_4_1.rawBase b+2268*P.H.natDegree-W.loss) 1 (131071+P.H.natDegree) 0) :
+       (W.seed+1)*moment b.box.b (P0_9_4_1.rawBase b+2300*P.H.natDegree-W.loss) 1 (131071+P.H.natDegree) 0) :
     ∃ f : Fin n → PhysicalRow, LinearIndependent Geom f ∧
       ∀ i, Source w P L b.box t (f i) ∧ seedDegree (f i)≤W.seed := by
   classical
@@ -92,16 +92,16 @@ theorem moment_linear (B c d : ℕ) :
     moment B c 1 d 0 = c*moment B 1 0 0 0 + moment B 0 1 0 0 + d*moment B 0 0 1 0 := by
   unfold moment jetSum
   simp only [zero_mul,one_mul,zero_add,add_zero,Finset.mul_sum,Finset.sum_add_distrib,mul_one]
-theorem affine6789 (c d : ℕ) : moment 6789 c 1 d 0 = c*7286200600+10738934949960+d*20740025726700 := by
+theorem affine6789 (c d : ℕ) : moment 6789 c 1 d 0 = c*7471877640+11163118756200+d*21213217036380 := by
   rw [moment_linear,
-    moment_eq 6789 1 0 0 0 7286200600 (by decide) (by decide +kernel),
-    moment_eq 6789 0 1 0 0 10738934949960 (by decide) (by decide +kernel),
-    moment_eq 6789 0 0 1 0 20740025726700 (by decide) (by decide +kernel)]
-theorem affine6820 (c d : ℕ) : moment 6790 c 1 d 0 = c*7287488825+10740882531645+d*20747311927300 := by
+    moment_eq 6789 1 0 0 0 7471877640 (by decide) (by decide +kernel),
+    moment_eq 6789 0 1 0 0 11163118756200 (by decide) (by decide +kernel),
+    moment_eq 6789 0 0 1 0 21213217036380 (by decide) (by decide +kernel)]
+theorem affine6820 (c d : ℕ) : moment 6820 c 1 d 0 = c*7512946471+11226084124875+d*21445461275685 := by
   rw [moment_linear,
-    moment_eq 6790 1 0 0 0 7287488825 (by decide) (by decide +kernel),
-    moment_eq 6790 0 1 0 0 10740882531645 (by decide) (by decide +kernel),
-    moment_eq 6790 0 0 1 0 20747311927300 (by decide) (by decide +kernel)]
+    moment_eq 6820 1 0 0 0 7512946471 (by decide) (by decide +kernel),
+    moment_eq 6820 0 1 0 0 11226084124875 (by decide) (by decide +kernel),
+    moment_eq 6820 0 0 1 0 21445461275685 (by decide) (by decide +kernel)]
 end Koala6971.TrimBank
 end
 -- Layer6971Tropical

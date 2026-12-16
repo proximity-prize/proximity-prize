@@ -50,7 +50,7 @@ split removal. Neither conclusion assumes the prime is retained. -/
 theorem split_or_descend (hP: (Ideal.span {g,q}).IsMinimalPrime P)
     (hrel:IsRelPrime g q) (hs:pderiv 3 g ∉ P)
     (hlen:Part24.lengthAt (Ideal.span {g,q}) ⟨P,hP.isPrime⟩ = (n:ℕ∞))
-    (hn:n ≤ 346 * 32160)
+    (hn:n ≤ 358 * 32160)
     (smooth:letI:P.IsPrime:=hP.isPrime; Algebra.FormallySmooth GenericField
       (IsLocalRing.ResidueField (Localization.AtPrime P)))
     (hz: «Z».IsPrime) (hover: «Z».comap Part25.base = P)
@@ -150,12 +150,12 @@ end Splitting
 
 /-- Unconditional low-family output before geometric payments. The
 physical rows, generic factors and mark ideals all use F.scalar. -/
-theorem low_data {u:P1.Words} {del:Finset I} (M:P1.ModelAt 34105 u del)
-    (F:P1.FamilyAt 179555 M Γ) (lo:1 ≤ M.overhead) (hi:M.overhead ≤ 2400) :
+theorem low_data {u:P1.Words} {del:Finset I} (M:P1.ModelAt 34143 u del)
+    (F:P1.FamilyAt 179536 M Γ) (lo:1 ≤ M.overhead) (hi:M.overhead ≤ 2401) :
     Part19.Messages6979 M.word Γ F.scalar ∧ Occupancy M.word Γ F.scalar ∧
     ∃ P:PoleData Γ F.scalar,Part20.Aligned M P ∧ Restored M.word P ∧
     ∃ R:Row 4,Point Γ F.scalar R ∧
-    ∃ H:Head M.word,H.Full ∧ ν H.product ≤ 72 ∧
+    ∃ H:Head M.word,H.Full ∧ ν H.product ≤ 74 ∧
     (∀ U ⊆ H.factors,Feasible (∑ f ∈ U,(shape4 f).b) (∑ f ∈ U,(shape4 f).j)) ∧
     ∃ S,RadicalFactors (Part21.generic R) S ∧
       ∀ a ∈ Γ,∃ f ∈ S,f ∈ mark F.scalar a:=by
@@ -173,8 +173,8 @@ theorem low_data {u:P1.Words} {del:Finset I} (M:P1.ModelAt 34105 u del)
 product, radical factor cover, restored hits, and the occupancy test are
 available before constructing the local deletion sets and prices. -/
 def GeometricInput:Prop:=
-  ∀ (u:P1.Words) (del:Finset I) (M:P1.ModelAt 34105 u del) (Γ:Finset K)
-    (F:P1.FamilyAt 179555 M Γ),1 ≤ M.overhead → M.overhead ≤ 2400 →
+  ∀ (u:P1.Words) (del:Finset I) (M:P1.ModelAt 34143 u del) (Γ:Finset K)
+    (F:P1.FamilyAt 179536 M Γ),1 ≤ M.overhead → M.overhead ≤ 2401 →
     Part19.Messages6979 M.word Γ F.scalar → Occupancy M.word Γ F.scalar →
     ∀ P:PoleData Γ F.scalar,Part20.Aligned M P → Restored M.word P →
     ∀ R:Row 4,Point Γ F.scalar R →
@@ -186,15 +186,15 @@ def GeometricInput:Prop:=
 /-- A payable removal already covers the seed and the entire head fee
 within the original budget. This bound is conditional on that payment. -/
 theorem low_paper (h:GeometricInput) :
-    Part01.WindowBound 1 2400 274386548220733012:=by
+    Part01.WindowBound 1 2401 274547642672309735:=by
   intro u del M Γ F lo hi
   obtain ⟨hm,occ,P,al,res,R,hp,H,hH,_,_,S,hS,hcov⟩:=low_data M F lo hi
   obtain ⟨D,pay⟩:=h u del M Γ F lo hi hm occ P al res R hp H hH S hS hcov
   exact (D.settle hp pay).1
 
-/-- Express the conditional bound at the ceiling for the 179555 low window. -/
+/-- Express the conditional bound at the ceiling for the 179536 low window. -/
 theorem low (h:GeometricInput) :
-    Part01.WindowBound 1 2400 274386548220733012:=by
+    Part01.WindowBound 1 2401 274547642672309735:=by
   intro u del M Γ F lo hi
   exact (low_paper h u del M Γ F lo hi).trans (by decide)
 

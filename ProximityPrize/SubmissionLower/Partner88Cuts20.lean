@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.Partner88Cuts12
 import ProximityPrize.SubmissionLower.Partner88
 set_option autoImplicit false
 set_option maxRecDepth 30000
@@ -15,119 +16,119 @@ open K1_14_2_2_2_1 (jetDegree seedDegree)
 open _root_.Lower6960 _root_.Research6969 Research6966
 open PhysicalWindow PhysicalWindow.Compact
 open Helper5 (bankAt helperBank helperReserve helperU helperCutoff bankAt_ok helperSub)
-open HelperForbid (IsHeavy)
+open HelperForbid (IsDeep)
 open scoped Classical
 
-theorem c894 : Safe 4 false 6 18 (bankAt 4 45547) 80 := by
+theorem c796 : Safe 4 false 2 22 (bankAt 4 71398) 80 := by
   intro h lo hi D Ct w G H E dp ja sa
   have hj := E.jh
   have hs := E.uh'
-  · exact cut (k:=4) (b:=bankAt 4 45547) (r:=80) (a:=8) (s:=19)
-      (x:=32163) (y:=32416) [2404, 2407, 2418, 2457, 2575] (by decide) (by decide) (bankAt_ok 4 45547) (by decide) (by decide)
+  · exact cut (k:=4) (b:=bankAt 4 71398) (r:=80) (a:=4) (s:=23)
+      (x:=50414) (y:=51066) [2402, 2405, 2416, 2456, 2601, 2619] (by decide) (by decide) (bankAt_ok 4 71398) (by decide) (by decide)
       (by unfold HelperSource.WidthGuard; decide +kernel) (by decide) rfl rfl rfl (by decide) (by decide)
       (by decide) (Oct86.cover (by decide +kernel)) lo hi E (by omega) (by omega)
-theorem c895 : Safe 4 false 6 27 (bankAt 4 61357) 117 := by
+theorem c797 : Safe 4 false 2 25 (bankAt 4 81003) 93 := by
   intro h lo hi D Ct w G H E dp ja sa
   have hj := E.jh
   have hs := E.uh'
-  · exact cut (k:=4) (b:=bankAt 4 61357) (r:=117) (a:=8) (s:=28)
-      (x:=43583) (y:=43583) [2404, 2407, 2418, 2457, 2575] (by decide) (by decide) (bankAt_ok 4 61357) (by decide) (by decide)
+  · exact cut (k:=4) (b:=bankAt 4 81003) (r:=93) (a:=4) (s:=26)
+      (x:=57620) (y:=57620) [2402, 2405, 2416, 2456, 2601, 2619] (by decide) (by decide) (bankAt_ok 4 81003) (by decide) (by decide)
       (by unfold HelperSource.WidthGuard; decide +kernel) (by decide) rfl rfl rfl (by decide) (by decide)
       (by decide) (Oct86.cover (by decide +kernel)) lo hi E (by omega) (by omega)
-theorem c896 : Safe 4 false 6 27 (bankAt 4 42050) 80 := by
+theorem c798 : Safe 4 false 2 25 (bankAt 4 68352) 80 := by
   intro h lo hi D Ct w G H E dp ja sa
   have hj := E.jh
   have hs := E.uh'
-  · exact cut (k:=4) (b:=bankAt 4 42050) (r:=80) (a:=8) (s:=28)
-      (x:=29930) (y:=29930) [2404, 2407, 2418, 2457, 2575] (by decide) (by decide) (bankAt_ok 4 42050) (by decide) (by decide)
+  · exact cut (k:=4) (b:=bankAt 4 68352) (r:=80) (a:=4) (s:=26)
+      (x:=48673) (y:=48673) [2402, 2405, 2416, 2456, 2601, 2619] (by decide) (by decide) (bankAt_ok 4 68352) (by decide) (by decide)
       (by unfold HelperSource.WidthGuard; decide +kernel) (by decide) rfl rfl rfl (by decide) (by decide)
       (by decide) (Oct86.cover (by decide +kernel)) lo hi E (by omega) (by omega)
-theorem c897 : Safe 4 false 6 38 (bankAt 4 60373) 124 := by
+theorem c799 : Safe 4 false 2 27 (bankAt 4 80885) 95 := by
   intro h lo hi D Ct w G H E dp ja sa
   have hj := E.jh
   have hs := E.uh'
-  · exact cut (k:=4) (b:=bankAt 4 60373) (r:=124) (a:=8) (s:=39)
-      (x:=42912) (y:=43319) [2404, 2407, 2418, 2457, 2575] (by decide) (by decide) (bankAt_ok 4 60373) (by decide) (by decide)
+  · exact cut (k:=4) (b:=bankAt 4 80885) (r:=95) (a:=4) (s:=28)
+      (x:=57603) (y:=57603) [2402, 2405, 2416, 2456, 2601, 2619] (by decide) (by decide) (bankAt_ok 4 80885) (by decide) (by decide)
       (by unfold HelperSource.WidthGuard; decide +kernel) (by decide) rfl rfl rfl (by decide) (by decide)
       (by decide) (Oct86.cover (by decide +kernel)) lo hi E (by omega) (by omega)
-theorem c898 : Safe 4 false 6 38 (bankAt 4 38060) 80 := by
+theorem c800 : Safe 4 false 2 27 (bankAt 4 66349) 80 := by
   intro h lo hi D Ct w G H E dp ja sa
   have hj := E.jh
   have hs := E.uh'
-  · exact cut (k:=4) (b:=bankAt 4 38060) (r:=80) (a:=8) (s:=39)
-      (x:=27204) (y:=27457) [2404, 2407, 2418, 2457, 2575] (by decide) (by decide) (bankAt_ok 4 38060) (by decide) (by decide)
+  · exact cut (k:=4) (b:=bankAt 4 66349) (r:=80) (a:=4) (s:=28)
+      (x:=47323) (y:=47323) [2402, 2405, 2416, 2456, 2601, 2619] (by decide) (by decide) (bankAt_ok 4 66349) (by decide) (by decide)
       (by unfold HelperSource.WidthGuard; decide +kernel) (by decide) rfl rfl rfl (by decide) (by decide)
       (by decide) (Oct86.cover (by decide +kernel)) lo hi E (by omega) (by omega)
-theorem c899 : Safe 4 false 7 1 (bankAt 4 59054) 104 := by
+theorem c801 : Safe 4 false 3 11 (bankAt 4 81093) 90 := by
   intro h lo hi D Ct w G H E dp ja sa
   have hj := E.jh
   have hs := E.uh'
-  · exact cut (k:=4) (b:=bankAt 4 59054) (r:=104) (a:=9) (s:=2)
-      (x:=41758) (y:=41758) [2404, 2407, 2418, 2457, 2575] (by decide) (by decide) (bankAt_ok 4 59054) (by decide) (by decide)
+  · exact cut (k:=4) (b:=bankAt 4 81093) (r:=90) (a:=5) (s:=12)
+      (x:=57395) (y:=57395) [2402, 2405, 2416, 2456, 2601, 2619] (by decide) (by decide) (bankAt_ok 4 81093) (by decide) (by decide)
       (by unfold HelperSource.WidthGuard; decide +kernel) (by decide) rfl rfl rfl (by decide) (by decide)
       (by decide) (Oct86.cover (by decide +kernel)) lo hi E (by omega) (by omega)
-theorem c900 : Safe 4 false 7 1 (bankAt 4 47963) 80 := by
+theorem c802 : Safe 4 false 3 11 (bankAt 4 72575) 80 := by
   intro h lo hi D Ct w G H E dp ja sa
   have hj := E.jh
   have hs := E.uh'
-  · exact cut (k:=4) (b:=bankAt 4 47963) (r:=80) (a:=9) (s:=2)
-      (x:=33916) (y:=33916) [2404, 2407, 2418, 2457, 2575] (by decide) (by decide) (bankAt_ok 4 47963) (by decide) (by decide)
+  · exact cut (k:=4) (b:=bankAt 4 72575) (r:=80) (a:=5) (s:=12)
+      (x:=51372) (y:=51372) [2402, 2405, 2416, 2456, 2601, 2619] (by decide) (by decide) (bankAt_ok 4 72575) (by decide) (by decide)
       (by unfold HelperSource.WidthGuard; decide +kernel) (by decide) rfl rfl rfl (by decide) (by decide)
       (by decide) (Oct86.cover (by decide +kernel)) lo hi E (by omega) (by omega)
-theorem c901 : Safe 4 false 4 66 (bankAt 4 55144) 127 := by
+theorem c803 : Safe 4 false 3 13 (bankAt 4 81079) 92 := by
   intro h lo hi D Ct w G H E dp ja sa
   have hj := E.jh
   have hs := E.uh'
-  · exact cut (k:=4) (b:=bankAt 4 55144) (r:=127) (a:=6) (s:=67)
-      (x:=41116) (y:=41678) [2404, 2407, 2418, 2457, 2575] (by decide) (by decide) (bankAt_ok 4 55144) (by decide) (by decide)
+  · exact cut (k:=4) (b:=bankAt 4 81079) (r:=92) (a:=5) (s:=14)
+      (x:=57406) (y:=57406) [2402, 2405, 2416, 2456, 2601, 2619] (by decide) (by decide) (bankAt_ok 4 81079) (by decide) (by decide)
       (by unfold HelperSource.WidthGuard; decide +kernel) (by decide) rfl rfl rfl (by decide) (by decide)
       (by decide) (Oct86.cover (by decide +kernel)) lo hi E (by omega) (by omega)
-theorem c902 : Safe 4 false 4 66 (bankAt 4 34288) 90 := by
+theorem c804 : Safe 4 false 3 13 (bankAt 4 70868) 80 := by
   intro h lo hi D Ct w G H E dp ja sa
   have hj := E.jh
   have hs := E.uh'
-  · exact cut (k:=4) (b:=bankAt 4 34288) (r:=90) (a:=6) (s:=67)
-      (x:=25187) (y:=25344) [2404, 2407, 2418, 2457, 2575] (by decide) (by decide) (bankAt_ok 4 34288) (by decide) (by decide)
+  · exact cut (k:=4) (b:=bankAt 4 70868) (r:=80) (a:=5) (s:=14)
+      (x:=50186) (y:=50186) [2402, 2405, 2416, 2456, 2601, 2619] (by decide) (by decide) (bankAt_ok 4 70868) (by decide) (by decide)
       (by unfold HelperSource.WidthGuard; decide +kernel) (by decide) rfl rfl rfl (by decide) (by decide)
       (by decide) (Oct86.cover (by decide +kernel)) lo hi E (by omega) (by omega)
-theorem c910 : Safe 2 false 2 27 (bankAt 2 9357) 4 := by
+theorem c805 : Safe 4 false 3 16 (bankAt 4 81072) 95 := by
   intro h lo hi D Ct w G H E dp ja sa
   have hj := E.jh
   have hs := E.uh'
-  · exact cut (k:=2) (b:=bankAt 2 9357) (r:=4) (a:=4) (s:=28)
-      (x:=6680) (y:=6680) [2404, 2408, 2424, 2489, 2575] (by decide) (by decide) (bankAt_ok 2 9357) (by decide) (by decide)
+  · exact cut (k:=4) (b:=bankAt 4 81072) (r:=95) (a:=5) (s:=17)
+      (x:=57130) (y:=57749) [2402, 2405, 2416, 2456, 2601, 2619] (by decide) (by decide) (bankAt_ok 4 81072) (by decide) (by decide)
       (by unfold HelperSource.WidthGuard; decide +kernel) (by decide) rfl rfl rfl (by decide) (by decide)
       (by decide) (Oct86.cover (by decide +kernel)) lo hi E (by omega) (by omega)
-theorem c911 : Safe 2 false 2 27 (bankAt 2 10056) 5 := by
+theorem c806 : Safe 4 false 3 16 (bankAt 4 68331) 80 := by
   intro h lo hi D Ct w G H E dp ja sa
   have hj := E.jh
   have hs := E.uh'
-  · exact cut (k:=2) (b:=bankAt 2 10056) (r:=5) (a:=4) (s:=28)
-      (x:=7175) (y:=7175) [2404, 2408, 2424, 2489, 2575] (by decide) (by decide) (bankAt_ok 2 10056) (by decide) (by decide)
+  · exact cut (k:=4) (b:=bankAt 4 68331) (r:=80) (a:=5) (s:=17)
+      (x:=48170) (y:=48691) [2402, 2405, 2416, 2456, 2601, 2619] (by decide) (by decide) (bankAt_ok 4 68331) (by decide) (by decide)
       (by unfold HelperSource.WidthGuard; decide +kernel) (by decide) rfl rfl rfl (by decide) (by decide)
       (by decide) (Oct86.cover (by decide +kernel)) lo hi E (by omega) (by omega)
-theorem c912 : Safe 2 false 2 27 (bankAt 2 10872) 6 := by
+theorem c807 : Safe 4 false 3 19 (bankAt 4 81099) 98 := by
   intro h lo hi D Ct w G H E dp ja sa
   have hj := E.jh
   have hs := E.uh'
-  · exact cut (k:=2) (b:=bankAt 2 10872) (r:=6) (a:=4) (s:=28)
-      (x:=7752) (y:=7752) [2404, 2408, 2424, 2489, 2575] (by decide) (by decide) (bankAt_ok 2 10872) (by decide) (by decide)
+  · exact cut (k:=4) (b:=bankAt 4 81099) (r:=98) (a:=5) (s:=20)
+      (x:=57510) (y:=57510) [2402, 2405, 2416, 2456, 2601, 2619] (by decide) (by decide) (bankAt_ok 4 81099) (by decide) (by decide)
       (by unfold HelperSource.WidthGuard; decide +kernel) (by decide) rfl rfl rfl (by decide) (by decide)
       (by decide) (Oct86.cover (by decide +kernel)) lo hi E (by omega) (by omega)
-theorem c913 : Safe 2 false 2 27 (bankAt 2 11834) 7 := by
+theorem c808 : Safe 4 false 3 19 (bankAt 4 65836) 80 := by
   intro h lo hi D Ct w G H E dp ja sa
   have hj := E.jh
   have hs := E.uh'
-  · exact cut (k:=2) (b:=bankAt 2 11834) (r:=7) (a:=4) (s:=28)
-      (x:=8432) (y:=8432) [2404, 2408, 2424, 2489, 2575] (by decide) (by decide) (bankAt_ok 2 11834) (by decide) (by decide)
+  · exact cut (k:=4) (b:=bankAt 4 65836) (r:=80) (a:=5) (s:=20)
+      (x:=46717) (y:=46717) [2402, 2405, 2416, 2456, 2601, 2619] (by decide) (by decide) (bankAt_ok 4 65836) (by decide) (by decide)
       (by unfold HelperSource.WidthGuard; decide +kernel) (by decide) rfl rfl rfl (by decide) (by decide)
       (by decide) (Oct86.cover (by decide +kernel)) lo hi E (by omega) (by omega)
-theorem c915 : Safe 2 false 2 27 (bankAt 2 18406) 11 := by
+theorem c809 : Safe 4 false 3 20 (bankAt 4 81108) 99 := by
   intro h lo hi D Ct w G H E dp ja sa
   have hj := E.jh
   have hs := E.uh'
-  · exact cut (k:=2) (b:=bankAt 2 18406) (r:=11) (a:=4) (s:=28)
-      (x:=13080) (y:=13080) [2404, 2408, 2424, 2489, 2575] (by decide) (by decide) (bankAt_ok 2 18406) (by decide) (by decide)
+  · exact cut (k:=4) (b:=bankAt 4 81108) (r:=99) (a:=5) (s:=21)
+      (x:=57208) (y:=57860) [2402, 2405, 2416, 2456, 2601, 2619] (by decide) (by decide) (bankAt_ok 4 81108) (by decide) (by decide)
       (by unfold HelperSource.WidthGuard; decide +kernel) (by decide) rfl rfl rfl (by decide) (by decide)
       (by decide) (Oct86.cover (by decide +kernel)) lo hi E (by omega) (by omega)
 

@@ -95,7 +95,7 @@ theorem due_card (Xr : Root R) (L : Ledger) :
     rw [eq, ← sum_dot]
     exact sum_le_sum fun I m => by rw [due,if_pos m]
 
-theorem main (R : Rows prof F Crt) (lo : 2401 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ Band.near.last)
+theorem main (R : Rows prof F Crt) (lo : 2402 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ Band.near.last)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {rc : Vec} {loss fee : ℕ} (cell : Cert prof rc loss)

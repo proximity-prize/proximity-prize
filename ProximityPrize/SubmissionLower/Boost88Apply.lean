@@ -53,7 +53,7 @@ abbrev Both (F : Family M Γ) {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
   Paid F Crt G b.b1 ∧ (b.h2 = true → Paid F Crt G b.b2)
 
 theorem improve (F : Family M Γ) {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2401 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2575)
+    (lo : 2402 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2619)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (prime : Prime G) (slope : G.natDegree = 1)
@@ -76,7 +76,7 @@ theorem improve (F : Family M Γ) {D : PoleData M.overhead.toNat} (Crt : CRTLift
     have haj : p.a = jetDegree G := e2.trans hd
     have hsl : p.l ≤ seedDegree G := e3.trans_le hs
     have hav : Available Crt (word M) G p.am := by rwa [e1]
-    exact normal_piece_of_spec (by decide : envShape.J ≤ envShape.B) (by decide : 2575 ≤ 2575)
+    exact normal_piece_of_spec (by decide : envShape.J ≤ envShape.B) (by decide : 2619 ≤ 2619)
       F Crt (plan p ys n m loss pts) ok lo hi noPole residues prime slope haj.symm.le (hu.trans e4)
       (fun st hm => all st hm lo hi Crt (word M) rfl W (fun h => deep (h3 h)) haj.le hsl hav)
 

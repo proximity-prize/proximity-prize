@@ -299,7 +299,7 @@ def Certified (m u k:ℕ):Prop:=
   3*k*supportSize + (k+2)*quartic m u k + 3*tailBound m u k <
     3*(sourceMass - 3*supportSize) + (k+2)*supportSize
 
-theorem cert:Certified 999 296 427:=by unfold Certified; decide
+theorem cert:Certified 999 277 427:=by unfold Certified; decide
 
 theorem incompatible_volume {n:ℕ → ℕ} {m u k:ℕ} (hc:Certified m u k)
     (hn:Antitone n) (h0:n 0 = supportSize) (hl:Losses n k)
@@ -495,7 +495,7 @@ def Certified (m u k:ℕ):Prop:=
   3*k*supportSize + (k+2)*quartic m u k + 3*tailBound m u k <
     3*(sourceMass - 3*supportSize) + (k+2)*supportSize
 
-theorem cert:Certified 999 296 401:=by unfold Certified; decide
+theorem cert:Certified 999 277 401:=by unfold Certified; decide
 
 theorem incompatible_volume {n:ℕ → ℕ} {m u k:ℕ} (hc:Certified m u k)
     (hn:Antitone n) (h0:n 0 = supportSize) (hl:Losses n k)
@@ -596,11 +596,11 @@ theorem large_price [CharP F K1.p] [Infinite F] [DecidableEq ι] {κ:Type*}
     have hdeg := (totalDegree_le_of_dvd_of_isDomain hdiv hH).trans_lt hp
     rcases hlarge f hf hdiv with h5 | ⟨hm,h4 | h7⟩
     · exact escape_large_factor D (box_volume F) hd hb hcard hnum.1 hl hs hf hdeg h5
-    · have hu:u = 296:=by unfold Mode at mode; omega
+    · have hu:u = 277:=by unfold Mode at mode; omega
       rw [hu]
       exact W4.escape_large_factor D (W4.volume F) hd hb hcard W4.cert
         (losses_of_prime_cases D hd hb hht hpc (by decide)) hs hf hdeg h4
-    · have hu:u = 296:=by unfold Mode at mode; omega
+    · have hu:u = 277:=by unfold Mode at mode; omega
       rw [hu]
       exact W7.escape_large_factor D (W7.volume F) hd hb hcard W7.cert
         (losses_of_prime_cases D hd hb hht hpc (by decide)) hs hf hdeg h7

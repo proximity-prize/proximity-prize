@@ -52,7 +52,7 @@ open scoped Classical BigOperators
 open Koala6978.ShaveS2Core (squareBox axisRowMap AxisQuotient axisLength)
 open Koala6978.ShaveS2Weighted (axisRowMap_deg0_of_rect axisRowMap_deg0_dvd axisRowMap_deg0_pow_half paired_stage_axis)
 
-theorem aux_envelope {C : Jet} {s : Shape} (hB:5069≤s.B) (hJ:1114≤s.J)
+theorem aux_envelope {C : Jet} {s : Shape} (hB:5710≤s.B) (hJ:1255≤s.J)
     (hU:335910≤s.U) (h:RowCaps C Profile.auxEnvelope) : RowCaps C s :=
   fun j i hij => let h0 := h j i hij;
                   ⟨h0.1.trans hB,
@@ -67,7 +67,7 @@ theorem Initial.final_axis_bound {u deleted} {M : Model u deleted} {Γ} {F : Fam
   have bound : (∀ J ∈ ini.final, Module.Finite K1_14_2.SeedField (AxisQuotient ax J)) ∧
       2 * ((∑ J ∈ ini.final, axisLength ax J : ℕ) : ℚ) ≤ prof.auxAxis := by
     refine Axis82.axisCap86 ax Profile.auxShape Profile.axisPower
-      31500 (6 * prof.xLimit) 242
+      33784 (6 * prof.xLimit) 242
       (a.full.free (.inr ax)) (a.full.helper ^ 3)
       (by decide) (by decide) (by decide) (by decide)
       (a.full.free_ne (.inr ax)) (pow_ne_zero _ a.full.helper_ne)
@@ -75,7 +75,7 @@ theorem Initial.final_axis_bound {u deleted} {M : Model u deleted} {Γ} {F : Fam
       ?_ ?_ (a.full.no_moving (.inr ax)) (R.fixedAux ax) a.fixed
       ini.final ?_ ?_ 487 1 59049 (by decide +kernel)
     · apply a.free_ax.trans
-      change (if ax = ax then 14924 else 320986) ≤ 31500 / 2
+      change (if ax = ax then 16892 else 319018) ≤ 33784 / 2
       simp
     · apply (Koala6978.ShaveS2Weighted.axisRowMap_deg0_pow a.helper_ax 3).trans
       omega
@@ -92,22 +92,22 @@ theorem Initial.final_axis_bound {u deleted} {M : Model u deleted} {Γ} {F : Fam
     ((mem_filter.mp (mem_filter.mp h).1).2 24 (by decide) (by decide)).2.1 rfl ax
   have key: Layer89.Key Crt (word M) 4 (prof.tr 4) a.full.exception:=by
     rw [show a.full.exception=(R.slot 4).out.exception from R.same89 ax]
-    exact (R.key89 4 (by decide)).2
+    exact (R.key89 4 (Or.inl (by decide))).2
   have safe:=Layer89.lower_moving (a.full.no_moving (.inr ax)) (by decide : 0 < (3:ℕ))
   have data:Layer89.Dir.AxHolds ini.final (a.full.free (.inr ax)) Crt (word M)
       Layer89.axisBank ax (Layer89.side4 (prof.tr 4)) 81 (Layer89.target (prof.tr 4)) a.full.helper:=by
     refine ⟨Layer89.ready_axis R.lo89 R.hi89 key a.full.kind a.full.helper_mem safe ax,
       ?_,a.full.free_ne (.inr ax),?_,safe,fun I h=>(ex I h).2.2.2.1,fun I h=>(ex I h).2.2.2.2.2⟩
     · exact Layer89.makeStage (fun I h=>⟨(ini.kept_geom (mem_filter.mp h).1).1,
-          (ini.kept_geom (mem_filter.mp h).1).2.1⟩) (by decide : (1114:ℕ) ≤ 5069) (a.full.free_ne (.inr ax))
-          (a.full.free_caps (.inr ax)) (by decide : (4280:ℕ) < K1.p) (R.fixedAux ax)
+          (ini.kept_geom (mem_filter.mp h).1).2.1⟩) (by decide : (1255:ℕ) ≤ 5710) (a.full.free_ne (.inr ax))
+          (a.full.free_caps (.inr ax)) (by decide : (4209:ℕ) < K1.p) (R.fixedAux ax)
           (fun I h=>(ini.kept_geom (mem_filter.mp h).1).2.2.2.2 ax)
           (fun I h=>(ex I h).2.2.2.2.1)
     · exact ⟨a.helper_ax,Koala6978.ShaveS2Weighted.axisRowMap_deg1_of_rowCaps ax (s:=Profile.axisShape) a.helper_cap⟩
   refine (Layer89.bound_axis data ?_ ?_ (fun I h=>(ex I h).1)).trans
     (Nat.div_le_div_right R.valid.aux_bound)
   · apply a.free_ax.trans
-    change (if ax = ax then 14924 else 320986) ≤ 14924
+    change (if ax = ax then 16892 else 319018) ≤ 16892
     simp
   · exact ((K1_14_2_2_2_1.rowCaps_iff ..).mp (a.full.free_caps (.inr ax))).2.1
 
@@ -144,10 +144,10 @@ theorem Initial.marked_cutter {u deleted} {M : Model u deleted} {Γ} {F : Family
     · change RowCaps C (HighCore82258_3.envelope (prof.stage j))
       rw [eq]
       apply aux_envelope _ _ _ haux
-      · change 5069 ≤ max (3245 - 718) (3 * (prof.helperShape 4).B - 3 * (prof.helperShape 4).J) +
-          max 718 (3 * (prof.helperShape 4).J)
+      · change 5710 ≤ max (3306 - 734) (3 * (prof.helperShape 4).B - 3 * (prof.helperShape 4).J) +
+          max 734 (3 * (prof.helperShape 4).J)
         rw [R.valid.aux_fit.1,R.valid.aux_fit.2]; decide
-      · change 1114 ≤ max 718 (3 * (prof.helperShape 4).J)
+      · change 1255 ≤ max 734 (3 * (prof.helperShape 4).J)
         rw [R.valid.aux_fit.2]; decide
       · exact le_max_left _ _
   · have eq : i=24 := by omega
@@ -160,7 +160,7 @@ theorem Initial.marked_cutter {u deleted} {M : Model u deleted} {Γ} {F : Family
     apply zero_of_contact (r:=0)
     exact contact_at_mark R.family Crt noPole
       (fun δ hd=>residues δ (mem_filter.mp hd).1) inside
-      (by simpa only [Nat.mul_zero,Nat.add_zero] using Nat.sub_lt (Nat.mul_pos sm (by decide : 0<179555)) (by decide : 0<1)) γ hγ
+      (by simpa only [Nat.mul_zero,Nat.add_zero] using Nat.sub_lt (Nat.mul_pos sm (by decide : 0<179536)) (by decide : 0<1)) γ hγ
 
 theorem Initial.cutCover {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} {R : Rows prof F Crt} (ini : Initial R)
@@ -252,11 +252,11 @@ theorem Initial.cap_initial {u deleted} {M : Model u deleted} {Γ} {F : Family M
 
 theorem Initial.boost89 {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} {R : Rows prof F Crt} (ini : Initial R)
-    (i:Fin 25) (hi:0 < i.val) (k:Fin 4) (sel:Layer89.boost i) :
+    (i:Fin 25) (hi:0 < i.val) (k:Fin 4) (sel:prof.selected i) :
     massQ (ini.kept i.val) k ≤ ↑((Layer89.fresh i (prof.tr (helperIdx i))).get k) := by
   let a := (R.slot (helperIdx i)).out
   let j := helperIdx i
-  have act:=Layer89.boost_active sel
+  have act:=sel.2
   have eq:prof.helperShape j=(Layer89.deck j (prof.tr j)).shape:=(R.key89 j act).1
   have avoid := Layer89.lower_moving (a.no_moving i) (copiesPos89 i)
   have ex (I) (h:I∈ini.kept i.val) := ((mem_filter.mp h).2 i hi le_rfl).2.2 sel
@@ -272,7 +272,7 @@ theorem Initial.boost89 {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
       exact fit .. 
     · rw [←eq]; exact rootCaps89 a.helper_ne (copiesPos89 i) (a.moving_caps i)
     · rw [←eq]; exact fun I h=>(ex I h).2.2
-  exact (Nat.cast_le (α:=ℚ)).mpr (Layer89.boost_limit sel data (a.free_caps i)
+  exact (Nat.cast_le (α:=ℚ)).mpr (Layer89.boost_limit sel.1 data (a.free_caps i)
     (fun I h=>((mem_filter.mp h).2 i hi le_rfl).1.1) k)
 
 theorem Initial.cap_kept {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
@@ -524,26 +524,26 @@ private def checkCurveRangeNear (a h : ℕ) : ℕ → Bool
     let g1 := Nat.add g 1
     (Nat.ble 2130706434 (Nat.mul a g1) ||
       Nat.ble (Nat.mul (Nat.sub 2130706434 (Nat.mul a g1))
-        (Nat.sub (Nat.mul 6433611381880254 g1) 3216782618481737))
-        (Nat.mul (Nat.mul h 8243190495) 2130706434)) &&
+        (Nat.sub (Nat.mul 534766 g1) 267382))
+        (Nat.mul (Nat.mul h 1) 2130706434)) &&
     checkCurveRangeNear a h g
 
 -- Adapted from RKursatV PR #811 (2e8a9191), using this proof's rate constants.
 private def curveQ (a h g1 : ℕ) : Bool :=
   Nat.ble 2130706434 (Nat.mul a g1) ||
     Nat.ble (Nat.mul (Nat.sub 2130706434 (Nat.mul a g1))
-      (Nat.sub (Nat.mul 6433611381880254 g1) 3216782618481737))
-      (Nat.mul (Nat.mul h 8243190495) 2130706434)
+      (Nat.sub (Nat.mul 534766 g1) 267382))
+      (Nat.mul (Nat.mul h 1) 2130706434)
 
 private def curveVtx (a : ℕ) : ℕ :=
-  Nat.div (Nat.add (Nat.mul 2130706434 6433611381880254) (Nat.mul a 3216782618481737))
-    (Nat.mul (Nat.mul 2 a) 6433611381880254)
+  Nat.div (Nat.add (Nat.mul 2130706434 534766) (Nat.mul a 267382))
+    (Nat.mul (Nat.mul 2 a) 534766)
 
 private def checkCurveFast (a h : ℕ) : Bool :=
   curveQ a h (max 1 (min (curveVtx a) 80)) && curveQ a h (max 1 (min (curveVtx a + 1) 80))
 
 private def curveX (a : ℕ) (c : ℤ) : ℤ :=
-  (2130706434 - (a : ℤ) * c) * (6433611381880254 * c - 3216782618481737)
+  (2130706434 - (a : ℤ) * c) * (534766 * c - 267382)
 
 private theorem curveQ_of_vertex (a h : ℕ) (ha : 0 < a)
     (h0 : curveQ a h (max 1 (min (curveVtx a) 80)) = true)
@@ -551,8 +551,8 @@ private theorem curveQ_of_vertex (a h : ℕ) (ha : 0 < a)
     ∀ g : ℕ, 1 ≤ g → g ≤ 80 → curveQ a h g = true := by
   intro g hg1 hg80
   -- floor facts for the vertex
-  set M : ℕ := 2130706434 * 6433611381880254 + a * 3216782618481737 with hMdef
-  set N : ℕ := 2 * a * 6433611381880254 with hNdef
+  set M : ℕ := 2130706434 * 534766 + a * 267382 with hMdef
+  set N : ℕ := 2 * a * 534766 with hNdef
   have hN : 0 < N := by positivity
   have hv : curveVtx a = M / N := rfl
   obtain ⟨q, hq⟩ : ∃ q, curveVtx a = q := ⟨_, rfl⟩
@@ -565,25 +565,25 @@ private theorem curveQ_of_vertex (a h : ℕ) (ha : 0 < a)
   -- the integer quadratic
   let QX : ℤ → ℤ := curveX a
   have key : ∀ c d : ℤ, QX c - QX d = (c - d) *
-      (2130706434 * 6433611381880254 + (a : ℤ) * 3216782618481737 - (a : ℤ) * 6433611381880254 * (c + d)) := by
+      (2130706434 * 534766 + (a : ℤ) * 267382 - (a : ℤ) * 534766 * (c + d)) := by
     intro c d; simp only [QX, curveX]; ring
-  have hM' : ((M : ℕ) : ℤ) = 2130706434 * 6433611381880254 + (a : ℤ) * 3216782618481737 := by
+  have hM' : ((M : ℕ) : ℤ) = 2130706434 * 534766 + (a : ℤ) * 267382 := by
     simp [hMdef]
-  have hN' : ((N : ℕ) : ℤ) = 2 * (a : ℤ) * 6433611381880254 := by simp [hNdef]
-  have hfl1' : 2 * (a : ℤ) * 6433611381880254 * (q : ℤ) ≤
-      2130706434 * 6433611381880254 + (a : ℤ) * 3216782618481737 := by
+  have hN' : ((N : ℕ) : ℤ) = 2 * (a : ℤ) * 534766 := by simp [hNdef]
+  have hfl1' : 2 * (a : ℤ) * 534766 * (q : ℤ) ≤
+      2130706434 * 534766 + (a : ℤ) * 267382 := by
     rw [← hM', ← hN']; exact_mod_cast hfl1
-  have hfl2' : 2130706434 * 6433611381880254 + (a : ℤ) * 3216782618481737 <
-      2 * (a : ℤ) * 6433611381880254 * ((q : ℤ) + 1) := by
+  have hfl2' : 2130706434 * 534766 + (a : ℤ) * 267382 <
+      2 * (a : ℤ) * 534766 * ((q : ℤ) + 1) := by
     rw [← hM', ← hN']; exact_mod_cast hfl2
   -- unpack curveQ at a point with a * c < C into the integer inequality
   have unpack : ∀ c : ℕ, 1 ≤ c → curveQ a h c = true →
-      ¬ (2130706434 ≤ a * c) → QX c ≤ (h : ℤ) * 8243190495 * 2130706434 := by
+      ¬ (2130706434 ≤ a * c) → QX c ≤ (h : ℤ) * 1 * 2130706434 := by
     intro c hc hQ hlt
     simp only [curveQ, Bool.or_eq_true, Nat.ble_eq, Nat.mul_eq, Nat.sub_eq] at hQ
     rcases hQ with hQ | hQ
     · exact absurd hQ hlt
-    · have hc1 : 3216782618481737 ≤ 6433611381880254 * c := by omega
+    · have hc1 : 267382 ≤ 534766 * c := by omega
       have hc2 : a * c ≤ 2130706434 := by omega
       have := (Int.ofNat_le.mpr hQ)
       push_cast [Nat.cast_sub hc1, Nat.cast_sub hc2] at this
@@ -594,7 +594,7 @@ private theorem curveQ_of_vertex (a h : ℕ) (ha : 0 < a)
       have : a * c < 2130706434 := by omega
       have : ((a * c : ℕ) : ℤ) < 2130706434 := by exact_mod_cast this
       push_cast at this; linarith
-    have e2 : (0 : ℤ) < 6433611381880254 * (c : ℤ) - 3216782618481737 := by
+    have e2 : (0 : ℤ) < 534766 * (c : ℤ) - 267382 := by
       have : (1 : ℤ) ≤ c := by exact_mod_cast hc
       linarith
     exact mul_pos e1 e2
@@ -603,7 +603,7 @@ private theorem curveQ_of_vertex (a h : ℕ) (ha : 0 < a)
     have e1 : 2130706434 - (a : ℤ) * c ≤ 0 := by
       have : ((2130706434 : ℕ) : ℤ) ≤ ((a * c : ℕ) : ℤ) := by exact_mod_cast hge
       push_cast at this; linarith
-    have e2 : (0 : ℤ) ≤ 6433611381880254 * (c : ℤ) - 3216782618481737 := by
+    have e2 : (0 : ℤ) ≤ 534766 * (c : ℤ) - 267382 := by
       have : (1 : ℤ) ≤ c := by exact_mod_cast hc
       linarith
     exact mul_nonpos_of_nonpos_of_nonneg e1 e2
@@ -622,10 +622,10 @@ private theorem curveQ_of_vertex (a h : ℕ) (ha : 0 < a)
       have hcq : ((min q 80 : ℕ) : ℤ) ≤ (q : ℤ) := by exact_mod_cast (Nat.min_le_left q 80)
       have hgq : (g : ℤ) ≤ (q : ℤ) := by exact_mod_cast hle
       have ha' : (0 : ℤ) ≤ (a : ℤ) := by positivity
-      have hf : 0 ≤ 2130706434 * 6433611381880254 + (a : ℤ) * 3216782618481737 -
-          (a : ℤ) * 6433611381880254 * (((min q 80 : ℕ) : ℤ) + g) := by
-        have : (a : ℤ) * 6433611381880254 * (((min q 80 : ℕ) : ℤ) + g) ≤
-            (a : ℤ) * 6433611381880254 * (2 * (q : ℤ)) := by
+      have hf : 0 ≤ 2130706434 * 534766 + (a : ℤ) * 267382 -
+          (a : ℤ) * 534766 * (((min q 80 : ℕ) : ℤ) + g) := by
+        have : (a : ℤ) * 534766 * (((min q 80 : ℕ) : ℤ) + g) ≤
+            (a : ℤ) * 534766 * (2 * (q : ℤ)) := by
           apply mul_le_mul_of_nonneg_left _ (by positivity); linarith
         nlinarith
       have := mul_nonneg (sub_nonneg.mpr hgc) hf
@@ -634,10 +634,10 @@ private theorem curveQ_of_vertex (a h : ℕ) (ha : 0 < a)
       refine ⟨q + 1, by omega, hc ▸ h1, ?_⟩
       have hk := key (((q + 1 : ℕ)) : ℤ) (g : ℤ)
       have hgc : (((q + 1 : ℕ)) : ℤ) ≤ (g : ℤ) := by exact_mod_cast (by omega : q + 1 ≤ g)
-      have hf : 2130706434 * 6433611381880254 + (a : ℤ) * 3216782618481737 -
-          (a : ℤ) * 6433611381880254 * ((((q + 1 : ℕ)) : ℤ) + g) < 0 := by
-        have : (a : ℤ) * 6433611381880254 * (2 * ((q : ℤ) + 1)) ≤
-            (a : ℤ) * 6433611381880254 * ((((q + 1 : ℕ)) : ℤ) + g) := by
+      have hf : 2130706434 * 534766 + (a : ℤ) * 267382 -
+          (a : ℤ) * 534766 * ((((q + 1 : ℕ)) : ℤ) + g) < 0 := by
+        have : (a : ℤ) * 534766 * (2 * ((q : ℤ) + 1)) ≤
+            (a : ℤ) * 534766 * ((((q + 1 : ℕ)) : ℤ) + g) := by
           apply mul_le_mul_of_nonneg_left _ (by positivity); push_cast at hgc ⊢; linarith
         nlinarith
       have := mul_nonneg_of_nonpos_of_nonpos (sub_nonpos.mpr hgc) hf.le
@@ -646,13 +646,13 @@ private theorem curveQ_of_vertex (a h : ℕ) (ha : 0 < a)
   by_cases hgec : 2130706434 ≤ a * c
   · have := Xnonpos c hc1 hgec; linarith
   · have hbound := unpack c hc1 hQc hgec
-    have hb : QX g ≤ (h : ℤ) * 8243190495 * 2130706434 := le_trans hXc hbound
-    have hc1' : 3216782618481737 ≤ 6433611381880254 * g := by omega
+    have hb : QX g ≤ (h : ℤ) * 1 * 2130706434 := le_trans hXc hbound
+    have hc1' : 267382 ≤ 534766 * g := by omega
     have hc2' : a * g ≤ 2130706434 := by omega
     simp only [curveQ, Bool.or_eq_true, Nat.ble_eq, Nat.mul_eq, Nat.sub_eq]
     right
-    have : (((2130706434 - a * g) * (6433611381880254 * g - 3216782618481737) : ℕ) : ℤ) ≤
-        ((h * 8243190495 * 2130706434 : ℕ) : ℤ) := by
+    have : (((2130706434 - a * g) * (534766 * g - 267382) : ℕ) : ℤ) ≤
+        ((h * 1 * 2130706434 : ℕ) : ℤ) := by
       push_cast [Nat.cast_sub hc1', Nat.cast_sub hc2']
       simpa [QX, curveX] using hb
     exact_mod_cast this
@@ -678,9 +678,9 @@ def checkRateOKListNear : List ℕ → List ℕ → ℕ → Bool
 
 private theorem curveUnit_near_eq_nat (g : ℕ) (hg : 0 < g) :
     Band.near.curveUnit g =
-      (((6433611381880254 * g - 3216782618481737 : ℕ) : ℚ) / (8243190495 : ℚ)) := by
-  have h0 : Band.near.curveUnit 0 = -(3216782618481737 : ℚ) / 8243190495 := by decide +kernel
-  have h1 : Band.near.curveUnit 1 = (3216828763398517 : ℚ) / 8243190495 := by decide +kernel
+      (((534766 * g - 267382 : ℕ) : ℚ) / (1 : ℚ)) := by
+  have h0 : Band.near.curveUnit 0 = -(267382 : ℚ) / 1 := by decide +kernel
+  have h1 : Band.near.curveUnit 1 = (267384 : ℚ) / 1 := by decide +kernel
   have hlin : Band.near.curveUnit g =
       (g : ℚ) * (Band.near.curveUnit 1 - Band.near.curveUnit 0) + Band.near.curveUnit 0 := by
     change Research6970.Height2313.Lower6960.Prefix6969Rates.curveUnit g =
@@ -689,7 +689,7 @@ private theorem curveUnit_near_eq_nat (g : ℕ) (hg : 0 < g) :
       Research6970.Height2313.Lower6960.Prefix6969Rates.curveUnit 0
     unfold Research6970.Height2313.Lower6960.Prefix6969Rates.curveUnit
     push_cast; ring
-  have hsub : 3216782618481737 ≤ 6433611381880254 * g := by omega
+  have hsub : 267382 ≤ 534766 * g := by omega
   rw [hlin, h0, h1, Nat.cast_sub hsub, Nat.cast_mul, Nat.cast_ofNat, Nat.cast_ofNat]
   ring
 
@@ -728,23 +728,23 @@ private theorem checkCurveRangeNear_sound (a h : ℕ) :
             rw [sub_nonneg, div_le_one (by norm_num : (0 : ℚ) < 2130706434)]
             exact hq
           rw [max_eq_right hpos]
-          have hnat : (2130706434 - a * (m + 1)) * (6433611381880254 * (m + 1) - 3216782618481737) ≤
-              h * 8243190495 * 2130706434 := by
+          have hnat : (2130706434 - a * (m + 1)) * (534766 * (m + 1) - 267382) ≤
+              h * 1 * 2130706434 := by
             have := Nat.le_of_ble_eq_true hle_nat
             simpa [Nat.add_eq, Nat.sub_eq, Nat.mul_eq] using this
           have hq : ((2130706434 : ℚ) - (a : ℚ) * ((m + 1 : ℕ) : ℚ)) *
-              (((6433611381880254 * (m + 1) - 3216782618481737 : ℕ) : ℚ)) ≤
-              (h : ℚ) * (8243190495 : ℚ) * (2130706434 : ℚ) := by
-            have hq0 : (((2130706434 - a * (m + 1)) * (6433611381880254 * (m + 1) - 3216782618481737) : ℕ) : ℚ) ≤
-                ((h * 8243190495 * 2130706434 : ℕ) : ℚ) := by exact_mod_cast hnat
+              (((534766 * (m + 1) - 267382 : ℕ) : ℚ)) ≤
+              (h : ℚ) * (1 : ℚ) * (2130706434 : ℚ) := by
+            have hq0 : (((2130706434 - a * (m + 1)) * (534766 * (m + 1) - 267382) : ℕ) : ℚ) ≤
+                ((h * 1 * 2130706434 : ℕ) : ℚ) := by exact_mod_cast hnat
             rw [Nat.cast_mul, Nat.cast_sub hlt', Nat.cast_mul] at hq0
-            simpa only [Nat.cast_mul, Nat.cast_ofNat] using hq0
+            simpa only [Nat.cast_mul, Nat.cast_ofNat,Nat.cast_one] using hq0
           have hmul : (1 - (a : ℚ) * ((m + 1 : ℕ) : ℚ) / (2130706434 : ℚ)) *
-              (((6433611381880254 * (m + 1) - 3216782618481737 : ℕ) : ℚ) / (8243190495 : ℚ)) =
+              (((534766 * (m + 1) - 267382 : ℕ) : ℚ) / (1 : ℚ)) =
               ((2130706434 : ℚ) - (a : ℚ) * ((m + 1 : ℕ) : ℚ)) *
-              (((6433611381880254 * (m + 1) - 3216782618481737 : ℕ) : ℚ)) / ((8243190495 : ℚ) * (2130706434 : ℚ)) := by
+              (((534766 * (m + 1) - 267382 : ℕ) : ℚ)) / ((1 : ℚ) * (2130706434 : ℚ)) := by
             ring
-          rw [hmul, div_le_iff₀ (by norm_num : (0 : ℚ) < 8243190495 * 2130706434)]
+          rw [hmul, div_le_iff₀ (by norm_num : (0 : ℚ) < 1 * 2130706434)]
           linarith
     · exact ih hchk.2 g hg (Nat.lt_succ_iff.mp hlt)
 
@@ -823,7 +823,7 @@ def checkHistStepK (prof : Profile) (i : ℕ) (hi : i + 1 < 25) (k : Fin 4) (w :
   match w with
   | none => decide (prof.history i k ≤ prof.history (i + 1) k)
 
-  | some (r,v,D) => if D=0 then decide (Layer89.boost j ∧ (↑((Layer89.fresh j (prof.tr (WideData.helperIdx j))).get k):ℚ)≤prof.history j.val k) else
+  | some (r,v,D) => if D=0 then decide (prof.selected j ∧ (↑((Layer89.fresh j (prof.tr (WideData.helperIdx j))).get k):ℚ)≤prof.history j.val k) else
     decide (Weighted82.validRate (WideData.reserve j+1) k r v D) &&
       decide (Weighted82.bound (WideData.freeShape j) (prof.movingShape j) k ((r:ℚ)/D) ((v:ℚ)/D) ≤ prof.history (i+1) k)
 
@@ -868,4 +868,5 @@ theorem history_step_of_fast (prof : Profile) (wits : List (Option (ℕ × ℕ �
 end FastCertHelpers
 
 end Koala6978.Band78A1.WideShrink
+
 
