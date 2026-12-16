@@ -117,7 +117,7 @@ theorem proper_cut (good:Part21.Good w Γ s) (h: ¬ Tested w P) :
 private theorem bot_fails (w:Word): ¬ Tested w ⊥ :=by
   intro ht
   obtain ⟨W,hn,hw,_⟩:=Part21.deep_generator w
-  have h:=ht 299 W hw 0 (show multiOrder (0:Fin 4 →₀ ℕ) < 299-3 by simp)
+  have h:=ht 290 W hw 0 (show multiOrder (0:Fin 4 →₀ ℕ) < 290-3 by simp)
   rw [hasseDeriv_zero] at h
   have hzero:Part21.generic W = 0:=Ideal.mem_bot.mp h
   exact hn (Koala6978.Jet4.Subcase2b.toGen_injective
@@ -161,10 +161,10 @@ theorem cut_box {Q:Row 4} (hq:Q ∈ cutRows Γ s) :
 /-- The fourth layer saves three widths. Converting to physical weight adds
 221 per jet factor, with at most 32160 factors in each monomial. -/
 theorem cut_weight {Q:Row 4} (hq:Q ∈ cutRows Γ s) :
-    K1_13.TrueWeightLE Q 4315613738:=by
+    K1_13.TrueWeightLE Q 4315125638:=by
   intro m hm
   have hb:m.weight gradeWeight ≤ 32160:= (hq.1.1 m hm).1
-  have hw: (Q.coeff m).natDegree + Part21.wt m < 4309181739:=hq.2 m hm
+  have hw: (Q.coeff m).natDegree + Part21.wt m < 4306809707:=hq.2 m hm
   rw [P0_9_2.weight_eq_sum m gradeWeight] at hb
   unfold Part21.wt at hw
   rw [Finsupp.sum_fintype _ _ (fun _ => by simp)] at hb
@@ -173,9 +173,9 @@ theorem cut_weight {Q:Row 4} (hq:Q ∈ cutRows Γ s) :
   simp only [Fin.sum_univ_four,gradeWeight,one_mul] at hb
   rw [Fin.sum_univ_four] at hw ⊢
   change (Q.coeff m).natDegree +
-    (133471*m 0 + 133470*m 1 + 133469*m 2 + 133468*m 3) < 4309181739 at hw
+    (133464*m 0 + 133463*m 1 + 133462*m 2 + 133461*m 3) < 4306809707 at hw
   change (Q.coeff m).natDegree +
-    (133671*m 0 + 133670*m 1 + 133669*m 2 + 133668*m 3) ≤ 4315613738
+    (133671*m 0 + 133670*m 1 + 133669*m 2 + 133668*m 3) ≤ 4315125638
   omega
 
 /-- Translate back over the native function field. Every translated
@@ -271,8 +271,8 @@ theorem cut_and_block (good:Part21.Good w Γ s) (T:Finset Surface)
       let S:=T.filter fun P => Part21.generic Q ∈ P
       ∃ hb: (∀ P ∈ S,Branch w P),
       ∃ W G:Jets,W ≠ 0 ∧ InBox (shape4 W) Part41.bank ∧
-        Part41.OnAll (Join03.data wt hb) 444 W ∧
-        G ≠ 0 ∧ InBox (shape4 G) ⟨144,62,19⟩ ∧ ∀ P ∈ S,G ∈ P:=by
+        Part41.OnAll (Join03.data wt hb) 430 W ∧
+        G ≠ 0 ∧ InBox (shape4 G) ⟨149,64,20⟩ ∧ ∀ P ∈ S,G ∈ P:=by
   obtain ⟨Q,hQ,hn,test⟩:=common_cut good T
   let S:=T.filter fun P => Part21.generic Q ∈ P
   have hb: ∀ P ∈ S,Branch w P:=by

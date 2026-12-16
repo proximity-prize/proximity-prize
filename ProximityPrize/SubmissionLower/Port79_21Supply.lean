@@ -1,4 +1,5 @@
-import ProximityPrize.SubmissionLower.Port79_21Debit
+import ProximityPrize.SubmissionLower.Double90Debit
+import ProximityPrize.SubmissionLower.Port79_21Bank
 set_option autoImplicit false
 set_option Elab.async false
 set_option maxHeartbeats 2500000
@@ -20,9 +21,9 @@ section Source
 open PolynomialDifferential ReedSolomon.HiddenDerivative
 
 /-- A translated term of X-degree at least the contact multiplicity contributes zero. -/
-private theorem high_x (e : SourceExponent) (c : Geom) (he : 24000 ≤ e none) :
-    localConstraintAt 24000 0 0 (MvPolynomial.monomial e c) = 0 := by
-  change MvPolynomial.weightedTruncation (localContactWeight 3) 24000
+private theorem high_x (e : SourceExponent) (c : Geom) (he : 23992 ≤ e none) :
+    localConstraintAt 23992 0 0 (MvPolynomial.monomial e c) = 0 := by
+  change MvPolynomial.weightedTruncation (localContactWeight 3) 23992
     (MvPolynomial.bind₁ (unscaledLocalImage 3 0 0) (MvPolynomial.monomial e c)) = 0
   apply (MvPolynomial.weightedTruncation_eq_zero_iff _ _ _).mpr
   refine MvPolynomial.bind₁_mem_restrictWeightedOrder
@@ -41,28 +42,28 @@ private abbrev Source := Source24000 agreement degreeCap
 local instance degreeFact : Fact (3 < degreeCap) := ⟨by decide⟩
 
 private def test (x y : Geom) : Source →ₗ[Geom] Local :=
-  (localConstraintAt 24000 x y).domRestrict Source
+  (localConstraintAt 23992 x y).domRestrict Source
 
 /-- Finiteness is essential for comparing finranks to the unbounded-X test.
 Every nontrivial translated column fits even at the new source cutoff. -/
 private theorem test_finite (x y : Geom) :
-    Module.Finite Geom ((localConstraintAt 24000 x y).domRestrict (space24000 cap24000)).range := by
-  have hsub : ((localConstraintAt 24000 x y).domRestrict (space24000 cap24000)).range ≤
+    Module.Finite Geom ((localConstraintAt 23992 x y).domRestrict (space24000 cap24000)).range := by
+  have hsub : ((localConstraintAt 23992 x y).domRestrict (space24000 cap24000)).range ≤
       (test 0 0).range := by
     rintro _ ⟨Q, rfl⟩
     let R := globalPointTranslation x y Q.1
     have hR : R ∈ space24000 cap24000 := translate24000 cap24000_antitone x y Q
-    change localConstraintAt 24000 x y Q.1 ∈ _
+    change localConstraintAt 23992 x y Q.1 ∈ _
     rw [localConstraintAt_eq_zero_globalPointTranslation]
-    change localConstraintAt 24000 0 0 R ∈ _
-    rw [congrArg (localConstraintAt 24000 0 0) R.as_sum, map_sum]
+    change localConstraintAt 23992 0 0 R ∈ _
+    rw [congrArg (localConstraintAt 23992 0 0) R.as_sum, map_sum]
     refine Submodule.sum_mem _ fun e he => ?_
-    by_cases hx : e none < 24000
+    by_cases hx : e none < 23992
     · have hE : Eligible24000 cap24000 e := hR he
       have hg := hE.1
-      have hw := weight_le_add_mul_totalJetDegree 133471 e
-      change e.weight (differentialWeight 133471) ≤ e none + 133471 * e.weight jetDegreeWeight at hw
-      have hc : e.weight (differentialWeight 133471) ≤ 24000 * 179555 - 1 := by omega
+      have hw := weight_le_add_mul_totalJetDegree 133464 e
+      change e.weight (differentialWeight 133464) ≤ e none + 133464 * e.weight jetDegreeWeight at hw
+      have hc : e.weight (differentialWeight 133464) ≤ 23992 * 179516 - 1 := by omega
       have hm : MvPolynomial.monomial e (R.coeff e) ∈ Source :=
         (MvPolynomial.monomial_mem_restrictSupport Geom).mpr (Or.inl ⟨hE, hc⟩)
       exact ⟨⟨_, hm⟩, rfl⟩
@@ -71,38 +72,45 @@ private theorem test_finite (x y : Geom) :
   exact Module.Finite.of_injective (Submodule.inclusion hsub) (Submodule.inclusion_injective hsub)
 
 private theorem test_bound (x y : Geom) :
-    Module.finrank Geom (test x y).range ≤ 12789726637013841935 := by
+    Module.finrank Geom (test x y).range ≤ 12412918905648594830 := by
   letI := test_finite x y
-  refine le_trans (Submodule.finrank_mono ?_) ((local_rank24000 x y).trans total_debit)
+  refine le_trans (Submodule.finrank_mono ?_) ((Double90.local_rank x y).trans Double90.total_debit)
   rintro _ ⟨Q, rfl⟩
   exact ⟨⟨Q.1, fun _ he => (Q.2 he).1⟩, rfl⟩
 
-private def tests (w : I → K) : Source →ₗ[Geom] (I → Local) :=
-  LinearMap.pi fun i => test (embed (node i)) (embed (w i))
+private def assemble {ι : Type} (f : ι → Source →ₗ[Geom] Local) :
+    Source →ₗ[Geom] (ι → Local) := LinearMap.pi f
 
-private theorem word_rank (w : I → K) :
-    Module.finrank Geom (tests w).range ≤ 262144 * 12789726637013841935 := by
-  let f (i : I) := test (embed (node i)) (embed (w i))
-  let V (i : I) := (f i).range
+private def tests (w : I → K) : Source →ₗ[Geom] (I → Local) :=
+  assemble fun i => test (embed (node i)) (embed (w i))
+
+private theorem product_rank {ι : Type} [Fintype ι] (f : ι → Source →ₗ[Geom] Local) (r : ℕ)
+    (hf : ∀ i, Module.finrank Geom (f i).range ≤ r) :
+    Module.finrank Geom (assemble f).range ≤ Fintype.card ι * r := by
+  let V (i : ι) := (f i).range
   let g : Source →ₗ[Geom] (∀ i, V i) := LinearMap.pi fun i => (f i).rangeRestrict
-  let h : (∀ i, V i) →ₗ[Geom] (I → Local) :=
+  let h : (∀ i, V i) →ₗ[Geom] (ι → Local) :=
     LinearMap.pi fun i => (V i).subtype.comp (LinearMap.proj i)
-  have eq : tests w = h.comp g := rfl
+  have eq : assemble f = h.comp g := rfl
   rw [eq]
   calc
     _ ≤ Module.finrank Geom h.range := Submodule.finrank_mono (LinearMap.range_comp_le_range g h)
     _ ≤ Module.finrank Geom (∀ i, V i) := h.finrank_range_le
     _ = ∑ i, Module.finrank Geom (V i) := Module.finrank_pi_fintype Geom
-    _ ≤ ∑ _ : I, 12789726637013841935 := Finset.sum_le_sum fun i _ => test_bound _ _
-    _ = _ := by
-      have hc : Fintype.card I = 262144 := Fintype.card_fin _
-      rw [Finset.sum_const, Finset.card_univ, smul_eq_mul, hc]
+    _ ≤ ∑ _ : ι, r := Finset.sum_le_sum fun i _ => hf i
+    _ = _ := by rw [Finset.sum_const, Finset.card_univ, smul_eq_mul]
+
+private theorem word_rank (w : I → K) :
+    Module.finrank Geom (tests w).range ≤ 262144 * 12412918905648594830 := by
+  have hc : Fintype.card I = 262144 := Fintype.card_fin _
+  exact (product_rank (fun i : I => test (embed (node i)) (embed (w i)))
+    12412918905648594830 (fun i => test_bound _ _)).trans_eq (congrArg (fun x => x * 12412918905648594830) hc)
 
 private theorem kernel_rank (w : I → K) :
     sourceNeed ≤ Module.finrank Geom (tests w).ker := by
   have h := (tests w).finrank_range_add_finrank_ker
-  have cols := exact_finrank24000 179555 133471 (by decide) (by decide) (by decide)
-  have eq : Module.finrank Geom Source = 3379093059635185425032572 := cols
+  have cols := exact_finrank24000 179516 133464 (by decide) (by decide) (by decide)
+  have eq : Module.finrank Geom Source = 3278803609326093875697402 := cols
   rw [eq] at h
   have hr := word_rank w
   unfold sourceNeed
@@ -110,7 +118,7 @@ private theorem kernel_rank (w : I → K) :
 
 private theorem exponent_iff (a : ℕ) (m : JetExp) (k : ℕ) :
     SourceEligibleAD a degreeCap (m.optionElim k) ↔
-      m ∈ jetExponents24000 ∧ k + wt m ≤ 24000 * a - 1 := by
+      m ∈ jetExponents24000 ∧ k + wt m ≤ 23992 * a - 1 := by
   have g : (m.optionElim k).weight jetDegreeWeight = m.weight gradeWeight := by
     simp [Finsupp.weight_eq_sum, Fintype.sum_option, gradeWeight]
   have j : (m.optionElim k).weight jetDerivativeWeight = m.weight oldWeight := by
@@ -127,7 +135,7 @@ private theorem exponent_iff (a : ℕ) (m : JetExp) (k : ℕ) :
   unfold SourceEligibleAD Eligible24000
   rw [g, j, top, diff, jw, Finsupp.weight_optionElim, one_mul]
   simp only [P0_9_2.weight_eq_sum m (fun i => degreeCap - i.val),
-    jetExponents24000, Set.mem_setOf_eq, wt]
+    jetExponents24000, Set.mem_setOf_eq, wt, Finsupp.optionElim_apply_some]
 
 private theorem regroup (Q : Source) (m : JetExp) (hm : m ∈ (toRow Q.val).support) :
     m ∈ jetExponents24000 ∧ ((toRow Q.val).coeff m).natDegree + wt m < cutoff + 1 := by
@@ -146,7 +154,7 @@ private theorem kernel_bank (w : I → K) (Q : (tests w).ker) :
   refine ⟨fun m hm => (regroup Q.val m hm).1, fun m hm => (regroup Q.val m hm).2, ?_⟩
   intro i S hS
   rw [K1_13_2.atJet_toRow]
-  have ha : SatisfiesLocalConstraints (d := 3) 24000 (embed (node i)) (embed (w i)) Q.val.val :=
+  have ha : SatisfiesLocalConstraints (d := 3) 23992 (embed (node i)) (embed (w i)) Q.val.val :=
     congrFun (LinearMap.mem_ker.mp Q.property) i
   exact P0_9_2.pointContact _ _ _ S hS ha
 

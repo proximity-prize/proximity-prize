@@ -17,9 +17,9 @@ open scoped Polynomial BigOperators
 def DonorSurplus (w:Node→K) :Prop :=
   Vv A bo8 w+donorMargin≤Fintype.card (apU A bo8)
 structure Allocation (a :Jn) :Prop where
-  total:a.B≤105
-  index :a.J≤32
-  top:a.C≤14
+  total:a.B≤112
+  index :a.J≤35
+  top:a.C≤16
   top_total:a.C≤a.B
   top_index :2*a.C≤a.J
   index_total:a.J≤a.B+a.C
@@ -30,6 +30,7 @@ structure Companion (Q:Equation) (w:Node→K) where
   allocation :Allocation (caps common)
   jO:Equation
   leftNative :Equation
+  left_order : ato (residual (caps common)) leftNative
   azo:Q=jO*leftNative
   removed_support : ∃ l:ℕ,apQ.initial jO∣apQ.initial common^l
   right:BL 2
@@ -112,7 +113,7 @@ private theorem avr (P:af 3) (S U:(Polynomial ao)) (T:ℕ)
     have hu: (jet U i).natDegree≤weight i+step:= by
       refine (natDegree_hasseDeriv_le U i.val).trans ((zIu hU _).trans ?_)
       have hi:=i.isLt
-      change 179557 - i.val≤(131071 - i.val)+48486
+      change 179518 - i.val≤(131071 - i.val)+48447
       omega
     change ((z1z (jet S i)+Polynomial.C (jet U i) *
       Polynomial.X).coeff k).natDegree≤weight i+step*k
@@ -220,16 +221,16 @@ private theorem choose_row {w:Node→K} {Q:Equation} (hQ:ato small Q)
   have hprod: (∏ F∈bad,F)∣Q :=
     ((Finset.prod_dvd_prod_of_subset _ _ id (Finset.filter_subset _ _)).trans
       (Multiset.toFinset_prod_dvd_prod factors)).trans (prod_normalizedFactors hQ.1).dvd
-  have hcard:bad.card≤105:= calc
+  have hcard:bad.card≤112:= calc
     bad.card = ∑ _F∈bad,(1 :ℕ) := by simp
     _ ≤ ∑ F∈bad,jetTotalDegree F :=
       Finset.sum_le_sum fun F hF=>(Finset.mem_filter.mp hF).2.1
     _≤jetTotalDegree Q :=
       sum_weightedTotalDegree_le_of_prod_dvd jetDegreeWeight bad id hQ.1 hprod
-    _≤105:=hQ.2.1
-  have hfield :105≤Nat.card K:= by
+    _≤112:=hQ.2.1
+  have hfield :112≤Nat.card K:= by
     rw [Nat.card_eq_fintype_card]
-    exact (show 105≤Fintype.card Node by rw [IRSProfile.card_index]; decide).trans
+    exact (show 112≤Fintype.card Node by rw [IRSProfile.card_index]; decide).trans
       (Fintype.card_le_of_injective node node.injective)
   let blocked (F:Equation) :Submodule K S :=
     ((Ideal.span ({F} : Set Equation)).restrictScalars K).comap S.subtype
@@ -329,7 +330,21 @@ theorem companion_exists (w : Node → K) (Q : Equation) (hQ : ato small Q)
       ((sum_le_sum fun T _=>bound_cost (caps d.common) (powerAt T)).trans (cutoff_cost _ hb))
   have hl:=(congrArg apQ.initial d.azo).trans (initial_mul _ _)
   have hr :=(congrArg apQ.initial d.az7).trans (initial_mul _ _)
-  refine ⟨⟨d.common,hG,halloc,d.divisor,d.left,d.azo,d.support,
+  have horder : ato (residual (caps d.common)) d.left := by
+    have hu := c54 (s:=smallCaps) hQ.1 d.common_dvd d.azo hQ.2
+    refine ⟨right_ne_zero_of_mul (d.azo ▸ hQ.1), ?_⟩
+    unfold residual
+    change (caps d.left).B ≤ _ ∧ (caps d.left).J ≤ _ ∧ (caps d.left).C ≤ _
+    have hb : small.B = 112 := rfl
+    have hj : small.J = 35 := rfl
+    have hc : small.C = 16 := rfl
+    simp only [dM, smallCaps, Jn.wD] at hu
+    split
+    · dsimp only
+      omega
+    · rw [hb,hj,hc]
+      omega
+  refine ⟨⟨d.common,hG,halloc,d.divisor,d.left,horder,d.azo,d.support,
     apQ.initial d.right,apQ.b6j hR,q0KdFsb.proof _ _ d.coprime,?_,?_,?_⟩⟩
   · apply repair_band
     rw [initial_caps]

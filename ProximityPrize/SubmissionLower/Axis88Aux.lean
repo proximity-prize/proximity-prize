@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.TopWeight
 import ProximityPrize.SubmissionLower.Axis88Cover
 import ProximityPrize.SubmissionLower.Oct86Aux
 import ProximityPrize.SubmissionLower.Band78_RectHelper
@@ -68,35 +69,35 @@ theorem exists_single (b:Request) (x y:ℕ) (xy:x≤y) (yu:y≤b.shape.U) (i:Fin
 theorem shrunk (i : Fin 2) (bank : P1_7.Bank) (reserve deg wt sd otherWt lo0 hi0 : ℕ)
     (ends : List ℕ) {x y : ℕ} (xy : x ≤ y) (yu : y ≤ bank.shape.U) (hc : y ≤ side bank.shape.U)
     (hr : P3_7_1.BankOK bank) (hJ : bank.shape.J < 131071 - hi0) (hU : bank.shape.U < p)
-    (hloPos : 0 < lo0) (hhiMax : hi0 ≤ 131070) (hres : 2 * reserve ≤ bank.shape.B)
-    (hw : WidthGuard bank 179555 lo0 reserve)
+    (hloPos : 0 < lo0) (hhiMax : hi0 ≤ 2619) (hres : 2 * reserve ≤ bank.shape.B)
+    (hw : WidthGuard bank 179516 lo0 reserve)
     (hcov : Cover (Check ⟨bank, reserve, deg + 1, 2, wt + otherWt, sd + 1⟩ x y) hi0 lo0 ends)
     {h : ℕ} (lo : lo0 ≤ h) (hi : h ≤ hi0)
     {D : PoleData h} (Crt : CRTLift D) (word : I → L)
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G)
-    (rawcom : Common (KoalaRect.rectEvaluated Crt word bank.shape (cutoffCount bank.shape 179555 h reserve - 1)
+    (rawcom : Common (KoalaRect.rectEvaluated Crt word bank.shape (cutoffCount bank.shape 179516 h reserve - 1)
         (auxBox bank.shape.U)) G)
     (jd : deg ≤ jetDegree G)
     (wd : wt ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw)
-    (ud : sd ≤ seedDegree G) (other : otherWt ≤ 131071 - h - 1) :
-    Common (KoalaRect.rectEvaluated Crt word bank.shape (cutoffCount bank.shape 179555 h reserve - 1)
+    (ud : sd ≤ seedDegree G) (other : otherWt ≤ 256902) :
+    Common (KoalaRect.rectEvaluated Crt word bank.shape (cutoffCount bank.shape 179516 h reserve - 1)
         (byAxis i x y)) G ∧
-    (∃ H ∈ KoalaRect.rectEvaluated Crt word bank.shape (cutoffCount bank.shape 179555 h reserve - 1)
+    (∃ H ∈ KoalaRect.rectEvaluated Crt word bank.shape (cutoffCount bank.shape 179516 h reserve - 1)
         (byAxis i x y), H ≠ 0) ∧
     (∀ Q₁ Q₂,
-      Common (KoalaRect.rectEvaluated Crt word bank.shape (cutoffCount bank.shape 179555 h reserve - 1)
+      Common (KoalaRect.rectEvaluated Crt word bank.shape (cutoffCount bank.shape 179516 h reserve - 1)
           (byAxis i x y)) Q₁ →
-      Common (KoalaRect.rectEvaluated Crt word bank.shape (cutoffCount bank.shape 179555 h reserve - 1)
+      Common (KoalaRect.rectEvaluated Crt word bank.shape (cutoffCount bank.shape 179516 h reserve - 1)
           (byAxis i x y)) Q₂ →
       IsRelPrime Q₁ Q₂ → False) := by
   obtain ⟨a, b, ha, hb, _, htri⟩ := covered hcov lo hi
   have hp : 0 < h := by omega
   have hl : h ≤ 131070 := by omega
-  have hwide := HelperSource.width_at_height bank 179555 lo0 h reserve lo (by omega) hres hw
-  have hnz : 0 < cutoffCount bank.shape 179555 h reserve := (Nat.zero_le _).trans_lt hwide
+  have hwide := HelperSource.width_at_height bank 179516 lo0 h reserve lo (by omega) hres hw
+  have hnz : 0 < cutoffCount bank.shape 179516 h reserve := (Nat.zero_le _).trans_lt hwide
   let req : Request := ⟨bank, reserve, deg+1, 2, wt+otherWt, sd+1⟩
   have hm := positive req x y hp ha hb (hJ.trans_le (by omega)) (by decide : 0 < (2:ℕ)) htri
-  have hcom : Common (KoalaRect.rectEvaluated Crt word bank.shape (cutoffCount bank.shape 179555 h reserve - 1)
+  have hcom : Common (KoalaRect.rectEvaluated Crt word bank.shape (cutoffCount bank.shape 179516 h reserve - 1)
         (byAxis i x y)) G :=
     ⟨rawcom.1,rawcom.2.1,rawcom.2.2.1,fun Q hQ => rawcom.2.2.2 Q (sub_axis Crt word i xy hc hQ)⟩
   refine ⟨hcom, ?_, ?_⟩
@@ -116,13 +117,9 @@ theorem shrunk (i : Fin 2) (bank : P1_7.Bank) (reserve deg wt sd otherWt lo0 hi0
       have b := (K1_14_2_2_2_1.seedDegree_le H _).1 le_rfl j i
       omega
     let w := 131071 - h
-    have wp : 0 < w := by dsimp [w]; omega
-    have rhs := HelperWeightCap.weight_lower T otherC.1.ne_zero w wp
-    have wh : w - 1 ≤ RawPhysicalDegree.weight w (w - 1) T.raw := by
-      have prod : (w - 1) * jetDegree H + jetDegree H = w * jetDegree H := by
-        rw [← Nat.succ_mul, show (w - 1).succ = w by omega]
-      have ge := Nat.mul_le_mul_left (w - 1) sj
-      omega
+    have wh : 256902 ≤ RawPhysicalDegree.weight w (w - 1) T.raw :=
+      Oct86.linearWeight T otherC.1 otherC.2.1 hp (hi.trans hhiMax)
+        (exists_single req x y xy yu i hp hl Crt word hr hwide hm) otherC.2.2.2
     have dg : deg + 1 ≤ jetDegree (G * H) := by
       rw [jetDegree_mul hcom.1.ne_zero otherC.1.ne_zero]; omega
     have ds : 2 ≤ (G * H).natDegree := by

@@ -1,6 +1,6 @@
-import ProximityPrize.SubmissionLower.Link09Rank24
+import ProximityPrize.SubmissionLower.Link09Rank24Base
 /-!
-Four-jet contact filtration for agreement 179555. The weight cutoff on a
+Four-jet contact filtration for agreement 179516. The weight cutoff on a
 bank is exclusive, so the zero bank really is zero. Layer numbers start at
 one. The same spaces are used for the dimension and order estimates.
 -/
@@ -22,14 +22,14 @@ open K1_13_6 (GenericField)
 open Koala6978.Jet4.Row4Bank24000
 open scoped BigOperators
 
-abbrev agreement : ℕ := 179555
-abbrev degreeCap : ℕ := 133471
-abbrev width : ℕ := 46087
-abbrev cutoff : ℕ := 4309319999
-abbrev layers : ℕ := 93505
-abbrev mass : ℕ := 571316798045808732
-abbrev slots : ℕ := 1911342284634230
-abbrev sourceNeed : ℕ := 26342960101828844823932
+abbrev agreement : ℕ := 179516
+abbrev degreeCap : ℕ := 133464
+abbrev width : ℕ := 46055
+abbrev cutoff : ℕ := 4306947871
+abbrev layers : ℕ := 93518
+abbrev mass : ℕ := 538895203445939281
+abbrev slots : ℕ := 1857289729142357
+abbrev sourceNeed : ℕ := 24831395723748632581882
 abbrev Jets := MvPolynomial (Fin 4) GenericField
 abbrev coeffMap := algebraMap (Polynomial Geom) GenericField
 def generic : Row 4 →+* Jets := MvPolynomial.map coeffMap
@@ -38,7 +38,7 @@ def wt (m : JetExp) : ℕ := m.sum (fun i a => (degreeCap - i.val) * a)
 
 def Contact (w : I → K) (P : Row 4) : Prop :=
   ∀ i : I, ∀ S : Polynomial Geom, S.eval (embed (node i)) = embed (w i) →
-    (Polynomial.X - Polynomial.C (embed (node i))) ^ 24000 ∣ atJet P S
+    (Polynomial.X - Polynomial.C (embed (node i))) ^ 23992 ∣ atJet P S
 
 def Bounded (t : ℕ) (P : Row 4) : Prop :=
   ∀ m ∈ P.support, (P.coeff m).natDegree + wt m < t
@@ -194,8 +194,8 @@ theorem dim_le (w : I → K) (r : ℕ) : Module.finrank GenericField (U w r) ≤
 
 theorem exhausted (w : I → K) {r : ℕ} (h : layers < r) : U w r = ⊥ := by
   have hz : limit r = 0 := by
-    change 93505 < r at h
-    change 4309319999 + 1 - (r - 1) * 46087 = 0
+    change 93518 < r at h
+    change 4306947871 + 1 - (r - 1) * 46055 = 0
     omega
   unfold U
   rw [hz]

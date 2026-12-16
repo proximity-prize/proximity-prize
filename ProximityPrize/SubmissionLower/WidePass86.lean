@@ -60,7 +60,7 @@ theorem Rows.extra_cut {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} (R : Rows prof F Crt)
     {P H:Jet} {s t:Shape} {n:ℕ}
     (cp:RowCaps P s) (ch:RowCaps H t) (np:P≠0) (slope:1≤s.J)
-    (width : 2*2575*t.J < t.m*179555) (bj:t.J<K1.p) (sm:n<K1.p)
+    (width : 2*2619*t.J < t.m*179516) (bj:t.J<K1.p) (sm:n<K1.p)
     (hh:∀γ∈Γ,Native (RingHom.ker (jetMarkHom (M.label γ) (F.scalar γ))) (n+1) H)
     {J : Ideal Ambient} (active:Active J) (dualJ:dual J) :
     R.Extra P H t n J ∨ ∃ C : Jet, (RowCaps C s ∨ RowCaps C t) ∧ toJet C ∉ J ∧
@@ -79,8 +79,8 @@ theorem Rows.extra_cut {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
           (HelperPrefix.dual_order_of_tests active dualJ Q r (by omega)
             (fun w hw=>q w (Nat.lt_succ_of_le hw)))
         have wt:Layer89.ceiling t (r+1) M.overhead.toNat - 1 + 2*M.overhead.toNat*r <
-            t.m*179555:=by
-          change t.m*179555-2*M.overhead.toNat*r-1+2*M.overhead.toNat*r<t.m*179555
+            t.m*179516:=by
+          change t.m*179516-2*M.overhead.toNat*r-1+2*M.overhead.toNat*r<t.m*179516
           have base:= Nat.mul_le_mul (Nat.mul_le_mul_left 2 R.hi89) (show r≤t.J by omega)
           omega
         obtain ⟨C,c,out,zero⟩:=PrefixStage.failed_contact (evaluated_shape Crt (word M) mem) nq
@@ -120,7 +120,7 @@ def Rows.AuxPass {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
   orderOn J ((R.axis ax).full.free (.inr ax)) 243 ∧
   orderOn J ((R.axis ax).full.helper ^ 3) 243 ∧
   chainCompatible ((R.axis ax).full.free (.inr ax)) ((R.axis ax).full.helper ^ 3) J ∧
-  R.Extra ((R.axis ax).full.free (.inr ax)) ((R.axis ax).full.helper) Profile.axisShape 80 J
+  R.Extra ((R.axis ax).full.free (.inr ax)) ((R.axis ax).full.helper) (Layer89.axisBank (prof.tr 4)).shape 80 J
 
 def Rows.Passes {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} (R : Rows prof F Crt)
@@ -129,7 +129,7 @@ def Rows.Passes {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
   orderOn J (((R.slot (helperIdx i)).out).helper ^ copies i) (reserve i + 1) ∧
   chainCompatible (((R.slot (helperIdx i)).out).free i) (((R.slot (helperIdx i)).out).helper ^ copies i) J) ∧
   (i = 24 → ∀ ax, R.AuxPass ax J) ∧
-  (Layer89.boost i → R.Extra ((R.slot (helperIdx i)).out.free i) (R.slot (helperIdx i)).out.helper
+  (prof.selected i → R.Extra ((R.slot (helperIdx i)).out.free i) (R.slot (helperIdx i)).out.helper
     (prof.helperShape (helperIdx i)) (helperReserve (helperIdx i)) J)
 
 theorem axis_root_cut88 {J : Ideal Ambient} (active : Active J) (dualJ : dual J)
@@ -178,25 +178,29 @@ theorem Rows.failingAxis88 {u deleted} {M : Model u deleted} {Γ} {F : Family M 
   rcases axis_root_cut88 active dualJ (by decide : 242 < K1.p)
       (by decide : 242+1 ≤ 3 * 81)
       (a.full.free_caps (.inr ax)) a.helper_cap
-      (a.full.free_ne (.inr ax)) (by decide : 1 ≤ (950:ℕ))
+      (a.full.free_ne (.inr ax)) (by decide : 1 ≤ (930:ℕ))
       with passAx | ⟨C,cap,proper,zero⟩
-  · rcases R.extra_cut (a.full.free_caps (.inr ax)) a.helper_cap
-      (a.full.free_ne (.inr ax)) (by decide : 1 ≤ (950:ℕ))
-      (by decide) (by decide) (by decide : 80 < K1.p)
+  · have cap': RowCaps a.full.helper (Layer89.axisBank (prof.tr 4)).shape := by
+      intro j i nz
+      obtain ⟨b,s,u⟩ := a.helper_cap j i nz
+      exact ⟨b,s,u.trans (Layer89.axisBank_lower _)⟩
+    rcases R.extra_cut (a.full.free_caps (.inr ax)) cap'
+      (a.full.free_ne (.inr ax)) (by decide : 1 ≤ (930:ℕ))
+      (by change 2*2619*1255 < (4106:ℕ)*179516; decide) (by change 1255 < K1.p; decide) (by decide : 80 < K1.p)
       (fun γ h => a.contact γ h _ a.full.helper_mem) active dualJ with h|⟨C,c,pr,ze⟩
     · exact (fail ⟨passAx.1,passAx.2.1,passAx.2.2,h⟩).elim
     · refine ⟨C,?_,pr,ze⟩
       intro v y hy
       rcases c with cp|ch
       · obtain ⟨b,j,u⟩:=cp _ _ hy
-        exact ⟨b.trans (by decide : (4280:ℕ) ≤ 5069),j.trans (by decide : (950:ℕ) ≤ 1114),u⟩
+        exact ⟨b.trans (by decide : (4209:ℕ) ≤ 5710),j.trans (by decide : (930:ℕ) ≤ 1255),u⟩
       · obtain ⟨b,j,u⟩:=ch _ _ hy
-        exact ⟨b,j,u.trans (by decide)⟩
+        exact ⟨b,j,u.trans (Layer89.axisBank_upper _)⟩
   · refine ⟨C,?_,proper,?_⟩
     · intro v y hy
       rcases cap with cp|ch
       · obtain ⟨b,j,u⟩:=cp _ _ hy
-        exact ⟨b.trans (by decide : (4280:ℕ) ≤ 5069),j.trans (by decide : (950:ℕ) ≤ 1114),u⟩
+        exact ⟨b.trans (by decide : (4209:ℕ) ≤ 5710),j.trans (by decide : (930:ℕ) ≤ 1255),u⟩
       · obtain ⟨b,j,u⟩:=ch _ _ hy
         exact ⟨b,j,u.trans (by decide)⟩
     · intro γ hγ on
@@ -214,13 +218,13 @@ theorem Rows.rootCut89 {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
       (((R.slot (helperIdx i)).out).moving_caps i))
     (((R.slot (helperIdx i)).out).free_ne i)
     (free_ode_guard i).jpos with passes | ⟨C, cap, proper, zero⟩
-  · have compl : (Layer89.boost i → R.Extra ((R.slot (helperIdx i)).out.free i) (R.slot (helperIdx i)).out.helper
+  · have compl : (prof.selected i → R.Extra ((R.slot (helperIdx i)).out.free i) (R.slot (helperIdx i)).out.helper
         (prof.helperShape (helperIdx i)) (helperReserve (helperIdx i)) J) ∨
        ∃ C : Jet, (RowCaps C (freeShape i) ∨ RowCaps C (prof.helperShape (helperIdx i))) ∧ toJet C ∉ J ∧
         ∀ γ ∈ R.marks, OnMark R.family J γ → jetAt C (M.label γ) (R.family.scalar γ) = 0 := by
-      by_cases good:Layer89.boost i
-      · have ht:=(R.key89 _ (Layer89.boost_active good)).1
-        have bw (j:Fin 5) (d:Fin 4) : 2*2575*(Layer89.deck j d).shape.J < (Layer89.deck j d).shape.m*179555 ∧
+      by_cases good:prof.selected i
+      · have ht:=(R.key89 _ good.2).1
+        have bw (j:Fin 5) (d:Fin 4) : 2*2619*(Layer89.deck j d).shape.J < (Layer89.deck j d).shape.m*179516 ∧
             (Layer89.deck j d).shape.J < K1.p ∧ helperReserve j < K1.p := by
           fin_cases j <;> fin_cases d <;> decide
         have bj:=bw (helperIdx i) (prof.tr (helperIdx i))

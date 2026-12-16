@@ -909,7 +909,7 @@ private theorem cw2 {A w} {Γ:oz (Polynomial K)} (h: (Γ:Set (Polynomial K))⊆c
  have hn:=Set.ncard_le_ncard hsub hfinite
  rw [Set.ncard_coe_finset,hA] at hn
  exact (Nat.cast_le.mpr hn).trans hdegree
-private theorem bv5 {A w} {Γ:oz (Polynomial K)} (h: (Γ:Set (Polynomial K))⊆close A w) {P:uz jo}
+theorem bv5 {A w} {Γ:oz (Polynomial K)} (h: (Γ:Set (Polynomial K))⊆close A w) {P:uz jo}
     (hP:P.IsPrime) (hpoints : ∀ γ∈Γ,Gp γ∈qy nU P)
     (x a :K) (hmiss : ∃ γ∈Γ,γ.eval x≠a)
     {c:ℚ} (hc:0≤ c)
@@ -977,7 +977,7 @@ theorem aTZ {A w} {T:oz (Polynomial K)} (hT: (T:Set (Polynomial K))⊆close A w)
   have hstrict :=Nat.mul_lt_mul_of_pos_right hA.beta_lt_two hδ
   rw [p9 2 (gap A),vG] at hstrict
   omega
-private theorem a8X {A w} {T:oz (Polynomial K)} (hT: (T:Set (Polynomial K))⊆close A w)
+theorem a8X {A w} {T:oz (Polynomial K)} (hT: (T:Set (Polynomial K))⊆close A w)
    (hA:aRk A) {P:uz jo} (hp:P.IsPrime)
    (hd: (pL P).natDegree=2)
    (hpoints : ∀ f∈T,Gp f∈qy nU P) :
@@ -1376,7 +1376,7 @@ theorem cFr (G:Equation) (P:BL 2) (u:Fin 3→nU)
   (bY G P).output u i=(yo lI (dR G) k u).coeff i.val := by
  simp only [Chart.output,bY]
  exact d1Z G u h (L:=k) (τ:=t) ayP i
-private theorem fUf {L:ℕ} (P:(Polynomial nU)) (hp:P.degree<L) (j:ℕ) :
+theorem fUf {L:ℕ} (P:(Polynomial nU)) (hp:P.degree<L) (j:ℕ) :
    (∑ i:Fin L,(i.val.choose j:nU)*lI ^(i.val-j)*P.coeff i.val) =
      (vZ j P).eval center := by
  rw [hasseDeriv_apply,← Polynomial.sum_fin
@@ -1436,10 +1436,10 @@ private theorem dl3 {σ R S:Type*} [CommSemiring R] [CommSemiring S]
 theorem b6k (w:Fin 3→ℕ) (G:Equation) :
   (initial G).weightedTotalDegree w=G.weightedTotalDegree (fun j=>j.elim 0 w) := by
  rw [b6h,dl3 _ bch,weightedTotalDegree_optionEquivRight]
-private theorem b7J (w:t6 (Fin 3)→ℕ) (G:Equation) :
+theorem b7J (w:t6 (Fin 3)→ℕ) (G:Equation) :
   (dR G).weightedTotalDegree w=G.weightedTotalDegree w :=
  dl3 oq embed.injective w G
-private theorem cX0 (G:Equation) :jetTotalDegree (dR G)=jetTotalDegree G :=
+theorem cX0 (G:Equation) :jetTotalDegree (dR G)=jetTotalDegree G :=
  b7J jetDegreeWeight G
 private theorem eww (G:Equation) :
   jetDegree (dR G) (aU 2)=jetDegree G (aU 2) := by
@@ -1491,7 +1491,7 @@ theorem d5P {Q:Equation} (F:bQP Q) :
  calc
   F.count = ∑ _:Fin F.count,(1 :ℕ) := by simp
   _≤_:=yQ fun i _=>h i
-private theorem cJR {P:BL 2} {d:ℕ}
+theorem cJR {P:BL 2} {d:ℕ}
     (hP:P.weightedTotalDegree oj≤d) :P.degreeOf (aU 2)≤d/2 := by
   classical
   apply degreeOf_le_iff.mpr
@@ -1525,7 +1525,7 @@ private theorem cXZ {s :lz} {G:Equation} (hG:ato s G) :
   (dR G).weightedTotalDegree (amZ.kO 0 1 3)≤ s.J:= by
  rw [b7J,b6d]
  exact hG.2.2.1
-private theorem gpy {s :lz} {G:Equation} (hG:ato s G) :
+theorem gpy {s :lz} {G:Equation} (hG:ato s G) :
   (T4 G).weightedTotalDegree oj≤ s.J - 2 := by
  simpa only [T4,cF3,t7,sI] using
   (amZ.b6g 0 1 lI (dR G)).trans
@@ -2408,9 +2408,9 @@ private theorem eQs (T:nq 2) (a d e b j c:ℕ)
  have hRank :=F.finrank_range_add_finrank_ker
  rw [hF] at hRank
  exact (x7 (FU hG) _).trans_eq hRank
-private def aJJ (a d e b j c:ℚ) :ℚ :=
+def aJJ (a d e b j c:ℚ) :ℚ :=
  2*e*(d-e)*b+e*(2*a-2*d+e)*j+(d-2*e)*(2*a-d)*c
-private abbrev qE (P:BL 2) :ℕ :=
+abbrev qE (P:BL 2) :ℕ :=
  P.weightedTotalDegree oj
 private theorem dyj (a d e b j c:ℚ) :
     ∃ u v :ℚ,∀ x :ℚ,
@@ -2453,7 +2453,7 @@ private theorem dVw
   rw [hc] at hcoeff
   rw [ox ,hdim]
   exact t8 hcoeff (by norm_num)
-private theorem adr (h1 :c1) (h2 :c2)
+theorem adr (h1 :c1) (h2 :c2)
     (T:nq 2) (hT:aAQ T) (hdim: (pL T.ideal).natDegree=2)
     (a d e :ℕ) (hda :d≤a) (hed:2*e≤d)
     (hD:T.denominator∈GS a d e) (hN : ∀ i,T.numerator i∈GS a d e) :

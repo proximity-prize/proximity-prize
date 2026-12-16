@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.OrdAxis2407
 import ProximityPrize.SubmissionLower.OrdExtra86
 import ProximityPrize.SubmissionLower.CatalogueBase86
 
@@ -26,125 +27,831 @@ open Koala6978.Mid80.OrdSources
 open Koala6978.Mid80
 open scoped Classical
 
-def book_33 : Book := ⟨126682697504610577, 11321, 5000000000000, 1490000000000⟩
-abbrev mWidY_33 : ℕ := 7680
+def book_3 : Book := ⟨159856530793368702, 9731, 5000000000000, 1490000000000⟩
+abbrev mWidY_3 : ℕ := 6090
+abbrev mDeg_3 : ℕ := 900
+
+namespace Book_3
+private abbrev T := Tail env 2394 2619 target book_3 mWidY_3 mDeg_3
+private theorem PL (b : Row env 2394 2619)
+    (ok : b.check target book_3 mWidY_3 mDeg_3 := by decide +kernel)
+    (wt : b.weight ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2619 b.graph := by decide)
+    (fr : Koala6978.Band78.OrdinaryRouteS2.Free b.method := by decide) :
+    Done env 2394 2619 target book_3 mWidY_3 mDeg_3 (Koala6978.Band78.OrdinaryRouteS2.region b) := plain b ok wt fr
+private theorem PLA (b : Row env 2394 2619)
+    (ok : b.axisCheck2394 target book_3 mWidY_3 mDeg_3 := by decide +kernel)
+    (wt : b.weight ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2619 b.graph := by decide) :
+    Done env 2394 2619 target book_3 mWidY_3 mDeg_3 (Koala6978.Band78.OrdinaryRouteS2.region b) := Koala6978.Band78.OrdinaryRouteS2.plain_axis2394 b ok wt
+private theorem LF (r : Koala6978.Band78.OrdinaryRouteS2.Region) (bk : P1_7.Bank) (rk : P3_7_1.BankOK bk) (wt loS shS : ℕ) {ends : List ℕ}
+    (cert : PhysicalWindow.Cover (_root_.Research6966.Leaf86.Positive (Koala6978.Band78.RectPowerS2.entryOfBank bk r.gradeLo r.graph (r.content - r.graph) r.lowSeed wt loS shS)) 2619 2394 ends)
+    (fB : Research6966.TerminalBanks.inside bk.shape env := by unfold Research6966.TerminalBanks.inside; decide)
+    (h1 : wt ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2619 r.graph := by decide)
+    (h2 : loS + shS ≤ bk.shape.U := by decide) (h3 : 0 < r.gradeLo := by decide)
+    (h4 : 2 * r.graph - 1 < r.gradeLo - (r.content - r.graph) := by decide) (h5 : r.graph ≤ r.content := by decide)
+    (h6 : bk.shape.B * (131071 - 2394) ≤ bk.shape.m * 179516 := by decide) (h7 : bk.shape.J < 131071 - 2619 := by decide)
+    (h8 : bk.shape.m * 179516 < K1.p := by decide) (h9 : 0 < bk.shape.m * 179516 := by decide) :
+    Done env 2394 2619 target book_3 mWidY_3 mDeg_3 r :=
+  power_rect_bank (env := env) (first := 2394) (last := 2619) (target := target) (m := book_3) (mWidY := mWidY_3) (g := mDeg_3) r bk rk fB wt loS shS h1 h2 cert h3 h4 h5 h6 h7 h8 h9
+private theorem O2 (e0 e1 c a s0 s1 : ℕ)
+    (h1 : 2 ≤ a := by decide) (h2 : a ≤ 7 := by decide) (h3 : 1 ≤ s1 := by decide) (h4 : s1 ≤ 78 := by decide)
+    (h5 : order2Check book_3 mWidY_3 mDeg_3 e0 c a s1 = true := by decide +kernel) :
+    Done env 2394 2619 target book_3 mWidY_3 mDeg_3 ⟨e0, e1, c, a, s0, some s1⟩ :=
+  o2_seg (m := book_3) (mWidY := mWidY_3) (g := mDeg_3) (eLo := e0) (eHi := e1) (ct := c) (a := a) (sLo := s0) (sHi := s1) h1 h2 h3 h4 h5
+private theorem L0 {e0 e1 c a s0 : ℕ} (bk : P1_7.Bank) (rk : P3_7_1.BankOK bk) (loS shS : ℕ) {ends : List ℕ}
+    (cert : PhysicalWindow.Cover (_root_.Research6966.Leaf86.Positive (Koala6978.Band78.RectPowerS2.entryOfBank bk e0 a (c - a) s0 (a * 128452 - 1) loS shS)) 2619 2394 ends)
+    (fB : Research6966.TerminalBanks.inside bk.shape env := by unfold Research6966.TerminalBanks.inside; decide)
+    (h1 : a * 128452 - 1 ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2619 a := by decide)
+    (h2 : loS + shS ≤ bk.shape.U := by decide) (h3 : 0 < e0 := by decide)
+    (h4 : 2 * a - 1 < e0 - (c - a) := by decide) (h5 : a ≤ c := by decide)
+    (h6 : bk.shape.B * (131071 - 2394) ≤ bk.shape.m * 179516 := by decide) (h7 : bk.shape.J < 131071 - 2619 := by decide)
+    (h8 : bk.shape.m * 179516 < K1.p := by decide) (h9 : 0 < bk.shape.m * 179516 := by decide) : T e0 e1 c a s0 :=
+  LF ⟨e0,e1,c,a,s0,none⟩ bk rk (a * 128452 - 1) loS shS cert fB h1 h2 h3 h4 h5 h6 h7 h8 h9
+private theorem b33_1 : T 33 37 9 1 0 := (join (PL ⟨33,37,9,1,0,some 146,128451,[],.affine⟩) (L0 (e0:=33) (e1:=37) (c:=9) (a:=1) (s0:=147) Leaves.lbank_33_1_8_147 Leaves.lbank_33_1_8_147_ok 473337 17663 Leaves.lf_33_1_8_147))
+private theorem b33_2 : T 33 37 9 2 0 := (join (O2 33 37 9 2 0 78) (join (PL ⟨33,37,9,2,79,some 184,256903,[os_2_159],.marked⟩) (L0 (e0:=33) (e1:=37) (c:=9) (a:=2) (s0:=185) Leaves.lbank_33_2_7_185 Leaves.lbank_33_2_7_185_ok 469389 21611 Leaves.lf_33_2_7_185)))
+private theorem b33_3 : T 33 37 9 3 0 := (join (O2 33 37 9 3 0 78) (join (PLA ⟨33,37,9,3,79,some 238,385355,[os_3_121, os_3_90],.marked⟩) (L0 (e0:=33) (e1:=37) (c:=9) (a:=3) (s0:=239) Leaves.lbank_33_3_6_239 Leaves.lbank_33_3_6_239_ok 463418 27582 Leaves.lf_33_3_6_239)))
+private theorem b33_4 : T 33 37 9 4 0 := (join (O2 33 37 9 4 0 77) (join (PLA ⟨33,37,9,4,78,some 310,513807,[os_4_109, os_4_84],.marked⟩) (L0 (e0:=33) (e1:=37) (c:=9) (a:=4) (s0:=311) Leaves.lbank_33_4_5_311 Leaves.lbank_33_4_5_311_ok 453612 37388 Leaves.lf_33_4_5_311)))
+private theorem b33_5 : T 33 37 9 5 0 := (join (O2 33 37 9 5 0 69) (join (PLA ⟨33,37,9,5,70,some 412,642259,[os_5_109, os_5_17601],.marked⟩) (L0 (e0:=33) (e1:=37) (c:=9) (a:=5) (s0:=413) Leaves.lbank_33_5_4_413 Leaves.lbank_33_5_4_413_ok 448569 42431 Leaves.lf_33_5_4_413)))
+private theorem b38_1 : T 38 41 13 1 0 := (join (PL ⟨38,41,13,1,0,some 126,128451,[],.affine⟩) (L0 (e0:=38) (e1:=41) (c:=13) (a:=1) (s0:=127) Leaves.lbank_38_1_12_127 Leaves.lbank_38_1_12_127_ok 473337 17663 Leaves.lf_38_1_12_127))
+private theorem b38_2 : T 38 41 13 2 0 := (join (O2 38 41 13 2 0 78) (join (PL ⟨38,41,13,2,79,some 150,256903,[os_2_159],.marked⟩) (L0 (e0:=38) (e1:=41) (c:=13) (a:=2) (s0:=151) Leaves.lbank_38_2_11_145 Leaves.lbank_38_2_11_145_ok 469389 21611 Leaves.lf_38_2_11_145)))
+private theorem b38_3 : T 38 41 13 3 0 := (join (O2 38 41 13 3 0 78) (join (PLA ⟨38,41,13,3,79,some 182,385355,[os_3_131, os_3_90],.marked⟩) (L0 (e0:=38) (e1:=41) (c:=13) (a:=3) (s0:=183) Leaves.lbank_38_3_10_163 Leaves.lbank_38_3_10_163_ok 463418 27582 Leaves.lf_38_3_10_163)))
+private theorem b38_4 : T 38 41 13 4 0 := (join (O2 38 41 13 4 0 77) (join (PLA ⟨38,41,13,4,78,some 218,513807,[os_4_121, os_4_84],.marked⟩) (L0 (e0:=38) (e1:=41) (c:=13) (a:=4) (s0:=219) Leaves.lbank_38_4_9_181 Leaves.lbank_38_4_9_181_ok 453612 37388 Leaves.lf_38_4_9_181)))
+private theorem b38_5 : T 38 41 13 5 0 := (join (O2 38 41 13 5 0 69) (join (PLA ⟨38,41,13,5,70,some 256,642259,[os_5_125, os_5_17601],.marked⟩) (L0 (e0:=38) (e1:=41) (c:=13) (a:=5) (s0:=257) Leaves.lbank_38_5_8_181 Leaves.lbank_38_5_8_181_ok 448569 42431 Leaves.lf_38_5_8_181)))
+private theorem b42_1 : T 42 44 16 1 0 := (join (PL ⟨42,44,16,1,0,some 110,128451,[],.affine⟩) (L0 (e0:=42) (e1:=44) (c:=16) (a:=1) (s0:=111) Leaves.lbank_42_1_15_109 Leaves.lbank_42_1_15_109_ok 472192 18808 Leaves.lf_42_1_15_109))
+private theorem b42_2 : T 42 44 16 2 0 := (join (O2 42 44 16 2 0 78) (join (PL ⟨42,44,16,2,79,some 128,256903,[os_2_159],.marked⟩) (L0 (e0:=42) (e1:=44) (c:=16) (a:=2) (s0:=129) Leaves.lbank_42_2_14_127 Leaves.lbank_42_2_14_127_ok 466615 24385 Leaves.lf_42_2_14_127)))
+private theorem b42_3 : T 42 44 16 3 0 := (join (O2 42 44 16 3 0 78) (join (PLA ⟨42,44,16,3,79,some 148,385355,[os_3_141, os_3_90],.marked⟩) (L0 (e0:=42) (e1:=44) (c:=16) (a:=3) (s0:=149) Leaves.lbank_42_3_13_127 Leaves.lbank_42_3_13_127_ok 462082 28918 Leaves.lf_42_3_13_127)))
+private theorem b42_4 : T 42 44 16 4 0 := (join (O2 42 44 16 4 0 75) (join (PLA ⟨42,44,16,4,76,some 168,513807,[os_4_121, os_4_84],.marked⟩) (L0 (e0:=42) (e1:=44) (c:=16) (a:=4) (s0:=169) Leaves.lbank_42_4_12_127 Leaves.lbank_42_4_12_127_ok 461840 29160 Leaves.lf_42_4_12_127)))
+private theorem b42_5 : T 42 44 16 5 0 := (join (O2 42 44 16 5 0 67) (join (PLA ⟨42,44,16,5,68,some 192,642259,[os_5_131, os_5_17551],.marked⟩) (L0 (e0:=42) (e1:=44) (c:=16) (a:=5) (s0:=193) Leaves.lbank_42_5_11_127 Leaves.lbank_42_5_11_127_ok 460386 30614 Leaves.lf_42_5_11_127)))
+private theorem b45_1 : T 45 900 21 1 0 := (join (PL ⟨45,900,21,1,0,some 116,128451,[],.affine⟩) (L0 (e0:=45) (e1:=900) (c:=21) (a:=1) (s0:=117) Leaves.lbank_45_1_20_117 Leaves.lbank_45_1_20_117_ok 472192 18808 Leaves.lf_45_1_20_117))
+private theorem b45_2 : T 45 47 16 2 0 := (join (O2 45 47 16 2 0 78) (join (PLA ⟨45,47,16,2,79,some 106,256903,[os_2_157, os_2_90],.marked⟩) (L0 (e0:=45) (e1:=47) (c:=16) (a:=2) (s0:=107) Leaves.lbank_45_2_14_107 Leaves.lbank_45_2_14_107_ok 469389 21611 Leaves.lf_45_2_14_107)))
+private theorem b48_2 : T 48 49 18 2 0 := (join (O2 48 49 18 2 0 78) (join (PL ⟨48,49,18,2,79,some 96,256903,[os_2_159],.surface⟩) (L0 (e0:=48) (e1:=49) (c:=18) (a:=2) (s0:=97) Leaves.lbank_48_2_16_97 Leaves.lbank_48_2_16_97_ok 469389 21611 Leaves.lf_48_2_16_97)))
+private theorem b50_2 : T 50 50 19 2 0 := (join (O2 50 50 19 2 0 78) (join (PL ⟨50,50,19,2,79,some 90,256903,[os_2_159],.surface⟩) (L0 (e0:=50) (e1:=50) (c:=19) (a:=2) (s0:=91) Leaves.lbank_50_2_17_91 Leaves.lbank_50_2_17_91_ok 471241 19759 Leaves.lf_50_2_17_91)))
+private theorem b51_2 : T 51 900 18 2 0 := (join (O2 51 900 18 2 0 78) (join (PL ⟨51,900,18,2,79,some 86,256903,[os_2_80, os_2_159],.surface⟩) (join (PL ⟨51,900,18,2,87,some 89,256903,[os_2_84, os_2_169],.surface⟩) (join (PL ⟨51,900,18,2,90,some 90,256903,[os_2_90, os_2_181],.surface⟩) (L0 (e0:=51) (e1:=900) (c:=18) (a:=2) (s0:=91) Leaves.lbank_51_2_16_91 Leaves.lbank_51_2_16_91_ok 471241 19759 Leaves.lf_51_2_16_91)))))
+private theorem b45_3 : T 45 58 17 3 0 := (join (O2 45 58 17 3 0 78) (join (PLA ⟨45,58,17,3,79,some 118,385355,[os_3_151, os_3_90],.marked⟩) (L0 (e0:=45) (e1:=58) (c:=17) (a:=3) (s0:=119) Leaves.lbank_45_3_14_119 Leaves.lbank_45_3_14_119_ok 463418 27582 Leaves.lf_45_3_14_119)))
+private theorem b59_3 : T 59 900 16 3 0 := (join (O2 59 900 16 3 0 76) (L0 (e0:=59) (e1:=900) (c:=16) (a:=3) (s0:=77) Leaves.lbank_59_3_13_77 Leaves.lbank_59_3_13_77_ok 477651 13349 Leaves.lf_59_3_13_77))
+private theorem b45_4 : T 45 47 14 4 0 := (join (O2 45 47 14 4 0 76) (join (PL ⟨45,47,14,4,77,some 122,513807,[os_4_151],.marked⟩) (L0 (e0:=45) (e1:=47) (c:=14) (a:=4) (s0:=123) Leaves.lbank_45_4_10_123 Leaves.lbank_45_4_10_123_ok 462547 28453 Leaves.lf_45_4_10_123)))
+private theorem b48_4 : T 48 57 12 4 0 := (join (O2 48 57 12 4 0 77) (join (PLA ⟨48,57,12,4,78,some 100,513807,[os_4_151, os_4_84],.marked⟩) (L0 (e0:=48) (e1:=57) (c:=12) (a:=4) (s0:=101) Leaves.lbank_48_4_8_101 Leaves.lbank_48_4_8_101_ok 470759 20241 Leaves.lf_48_4_8_101)))
+private theorem b58_4 : T 58 63 10 4 0 := (join (O2 58 63 10 4 0 77) (join (PLA ⟨58,63,10,4,78,some 78,513807,[os_4_157, os_4_80],.marked⟩) (L0 (e0:=58) (e1:=63) (c:=10) (a:=4) (s0:=79) Leaves.lbank_58_4_6_79 Leaves.lbank_58_4_6_79_ok 476688 14312 Leaves.lf_58_4_6_79)))
+private theorem b64_4 : T 64 70 10 4 0 := (join (O2 64 70 10 4 0 72) (L0 (e0:=64) (e1:=70) (c:=10) (a:=4) (s0:=73) Leaves.lbank_64_4_6_73 Leaves.lbank_64_4_6_73_ok 477639 13361 Leaves.lf_64_4_6_73))
+private theorem b71_4 : T 71 900 8 4 0 := (join (O2 71 900 8 4 0 66) (L0 (e0:=71) (e1:=900) (c:=8) (a:=4) (s0:=67) Leaves.lbank_71_4_4_67 Leaves.lbank_71_4_4_67_ok 477639 13361 Leaves.lf_71_4_4_67))
+private theorem b45_5 : T 45 49 11 5 0 := (join (O2 45 49 11 5 0 69) (join (PLA ⟨45,49,11,5,70,some 124,642259,[os_5_141, os_5_17481],.marked⟩) (L0 (e0:=45) (e1:=49) (c:=11) (a:=5) (s0:=125) Leaves.lbank_45_5_6_125 Leaves.lbank_45_5_6_125_ok 470024 20976 Leaves.lf_45_5_6_125)))
+private theorem b50_5 : T 50 54 9 5 0 := (join (O2 50 54 9 5 0 69) (join (PLA ⟨50,54,9,5,70,some 98,642259,[os_5_141, os_5_17411],.marked⟩) (L0 (e0:=50) (e1:=54) (c:=9) (a:=5) (s0:=99) Leaves.lbank_50_5_4_99 Leaves.lbank_50_5_4_99_ok 470024 20976 Leaves.lf_50_5_4_99)))
+private theorem b55_5 : T 55 63 8 5 0 := (join (O2 55 63 8 5 0 69) (join (PLA ⟨55,63,8,5,70,some 86,642259,[os_5_141, os_5_17391],.marked⟩) (L0 (e0:=55) (e1:=63) (c:=8) (a:=5) (s0:=87) Leaves.lbank_55_5_3_87 Leaves.lbank_55_5_3_87_ok 474461 16539 Leaves.lf_55_5_3_87)))
+private theorem b64_5 : T 64 69 7 5 0 := (join (O2 64 69 7 5 0 69) (join (PL ⟨64,69,7,5,70,some 72,642259,[],.surface⟩) (join (PL ⟨64,69,7,5,73,some 74,642259,[],.surface⟩) (L0 (e0:=64) (e1:=69) (c:=7) (a:=5) (s0:=75) Leaves.lbank_64_5_2_75 Leaves.lbank_64_5_2_75_ok 475671 15329 Leaves.lf_64_5_2_75))))
+private theorem b70_5 : T 70 80 7 5 0 := (join (O2 70 80 7 5 0 68) (L0 (e0:=70) (e1:=80) (c:=7) (a:=5) (s0:=69) Leaves.lbank_70_5_2_69 Leaves.lbank_70_5_2_69_ok 475751 15249 Leaves.lf_70_5_2_69))
+private theorem b81_5 : T 81 900 6 5 0 := (join (O2 81 900 6 5 0 62) (L0 (e0:=81) (e1:=900) (c:=6) (a:=5) (s0:=63) Leaves.lbank_81_5_1_55 Leaves.lbank_81_5_1_55_ok 475702 15298 Leaves.lf_81_5_1_55))
+private theorem b55_6 : T 55 60 7 6 0 := (join (O2 55 60 7 6 0 62) (join (PLA ⟨55,60,7,6,63,some 90,770711,[os_6_125, os_6_17361],.marked⟩) (L0 (e0:=55) (e1:=60) (c:=7) (a:=6) (s0:=91) Leaves.lbank_55_6_1_91 Leaves.lbank_55_6_1_91_ok 466836 24164 Leaves.lf_55_6_1_91)))
+private theorem b61_6 : T 61 63 6 6 0 := (join (O2 61 63 6 6 0 62) (join (PLA ⟨61,63,6,6,63,some 78,770711,[os_6_125, os_6_70],.marked⟩) (L0 (e0:=61) (e1:=63) (c:=6) (a:=6) (s0:=79) Leaves.lbank_61_6_0_79 Leaves.lbank_61_6_0_79_ok 466836 24164 Leaves.lf_61_6_0_79)))
+private theorem b64_6 : T 64 77 6 6 0 := (join (O2 64 77 6 6 0 62) (join (PL ⟨64,77,6,6,63,some 70,770711,[],.surface⟩) (join (PL ⟨64,77,6,6,71,some 74,770711,[],.surface⟩) (L0 (e0:=64) (e1:=77) (c:=6) (a:=6) (s0:=75) Leaves.lbank_64_6_0_75 Leaves.lbank_64_6_0_75_ok 466836 24164 Leaves.lf_64_6_0_75))))
+private theorem b33_6 : Done env 2394 2619 target book_3 mWidY_3 mDeg_3 ⟨33,54,17,6,0,some 159⟩ := (Koala6978.Band78.OrdinaryRouteS2.seed_split (middle:=62) (O2 33 54 17 6 0 61) (PLA ⟨33,54,17,6,62,some 159,770711,[os_6_125, os_6_17501],.marked⟩))
+theorem catalogue : Catalogue book_3 mWidY_3 mDeg_3 where
+  p33_1 := b33_1
+  p33_2 := b33_2
+  p33_3 := b33_3
+  p33_4 := b33_4
+  p33_5 := b33_5
+  p38_1 := b38_1
+  p38_2 := b38_2
+  p38_3 := b38_3
+  p38_4 := b38_4
+  p38_5 := b38_5
+  p42_1 := b42_1
+  p42_2 := b42_2
+  p42_3 := b42_3
+  p42_4 := b42_4
+  p42_5 := b42_5
+  p45_1 := b45_1
+  p45_2 := b45_2
+  p48_2 := b48_2
+  p50_2 := b50_2
+  p51_2 := b51_2
+  p45_3 := b45_3
+  p59_3 := b59_3
+  p45_4 := b45_4
+  p48_4 := b48_4
+  p58_4 := b58_4
+  p64_4 := b64_4
+  p71_4 := b71_4
+  p45_5 := b45_5
+  p50_5 := b50_5
+  p55_5 := b55_5
+  p64_5 := b64_5
+  p70_5 := b70_5
+  p81_5 := b81_5
+  p55_6 := b55_6
+  p61_6 := b61_6
+  p64_6 := b64_6
+  p33_6 := b33_6
+end Book_3
+end
+end Koala6978.Mid80.Books
+set_option Elab.async false
+set_option autoImplicit true
+set_option maxHeartbeats 0
+set_option maxRecDepth 25000
+
+namespace Koala6978.Mid80.Books
+noncomputable section
+
+open Finset Polynomial
+open K1 (K I p)
+open K1_14 (L Shape)
+open K1_14_1 (PoleData CRTLift poleProduct MarkResidues)
+open _root_.Lower6960 _root_.Research6969 Research6966
+open Far6969RescueGeometry (Model Family)
+open JointLedger (Book)
+open Koala6978.Band78.PacketS2 (Packet)
+open Koala6978.Band78.OrdinaryBoundsS2 (Source)
+open Koala6978.Band78.OrdinaryCellS2 (Row)
+open Koala6978.Band78.OrdinaryRouteS2 (Context Done Tail plain power_rect_bank join)
+open Koala6978.Band78.OrdinaryCompleteS2 (pricesS2 count_small_s2)
+
+open Koala6978.Mid80.OrdSources
+open Koala6978.Mid80
+open scoped Classical
+
+def book_9 : Book := ⟨151254038034473182, 10091, 5000000000000, 1490000000000⟩
+abbrev mWidY_9 : ℕ := 6450
+abbrev mDeg_9 : ℕ := 900
+
+namespace Book_9
+private abbrev T := Tail env 2394 2619 target book_9 mWidY_9 mDeg_9
+private theorem PL (b : Row env 2394 2619)
+    (ok : b.check target book_9 mWidY_9 mDeg_9 := by decide +kernel)
+    (wt : b.weight ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2619 b.graph := by decide)
+    (fr : Koala6978.Band78.OrdinaryRouteS2.Free b.method := by decide) :
+    Done env 2394 2619 target book_9 mWidY_9 mDeg_9 (Koala6978.Band78.OrdinaryRouteS2.region b) := plain b ok wt fr
+private theorem PLA (b : Row env 2394 2619)
+    (ok : b.axisCheck2394 target book_9 mWidY_9 mDeg_9 := by decide +kernel)
+    (wt : b.weight ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2619 b.graph := by decide) :
+    Done env 2394 2619 target book_9 mWidY_9 mDeg_9 (Koala6978.Band78.OrdinaryRouteS2.region b) := Koala6978.Band78.OrdinaryRouteS2.plain_axis2394 b ok wt
+private theorem LF (r : Koala6978.Band78.OrdinaryRouteS2.Region) (bk : P1_7.Bank) (rk : P3_7_1.BankOK bk) (wt loS shS : ℕ) {ends : List ℕ}
+    (cert : PhysicalWindow.Cover (_root_.Research6966.Leaf86.Positive (Koala6978.Band78.RectPowerS2.entryOfBank bk r.gradeLo r.graph (r.content - r.graph) r.lowSeed wt loS shS)) 2619 2394 ends)
+    (fB : Research6966.TerminalBanks.inside bk.shape env := by unfold Research6966.TerminalBanks.inside; decide)
+    (h1 : wt ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2619 r.graph := by decide)
+    (h2 : loS + shS ≤ bk.shape.U := by decide) (h3 : 0 < r.gradeLo := by decide)
+    (h4 : 2 * r.graph - 1 < r.gradeLo - (r.content - r.graph) := by decide) (h5 : r.graph ≤ r.content := by decide)
+    (h6 : bk.shape.B * (131071 - 2394) ≤ bk.shape.m * 179516 := by decide) (h7 : bk.shape.J < 131071 - 2619 := by decide)
+    (h8 : bk.shape.m * 179516 < K1.p := by decide) (h9 : 0 < bk.shape.m * 179516 := by decide) :
+    Done env 2394 2619 target book_9 mWidY_9 mDeg_9 r :=
+  power_rect_bank (env := env) (first := 2394) (last := 2619) (target := target) (m := book_9) (mWidY := mWidY_9) (g := mDeg_9) r bk rk fB wt loS shS h1 h2 cert h3 h4 h5 h6 h7 h8 h9
+private theorem O2 (e0 e1 c a s0 s1 : ℕ)
+    (h1 : 2 ≤ a := by decide) (h2 : a ≤ 7 := by decide) (h3 : 1 ≤ s1 := by decide) (h4 : s1 ≤ 78 := by decide)
+    (h5 : order2Check book_9 mWidY_9 mDeg_9 e0 c a s1 = true := by decide +kernel) :
+    Done env 2394 2619 target book_9 mWidY_9 mDeg_9 ⟨e0, e1, c, a, s0, some s1⟩ :=
+  o2_seg (m := book_9) (mWidY := mWidY_9) (g := mDeg_9) (eLo := e0) (eHi := e1) (ct := c) (a := a) (sLo := s0) (sHi := s1) h1 h2 h3 h4 h5
+private theorem L0 {e0 e1 c a s0 : ℕ} (bk : P1_7.Bank) (rk : P3_7_1.BankOK bk) (loS shS : ℕ) {ends : List ℕ}
+    (cert : PhysicalWindow.Cover (_root_.Research6966.Leaf86.Positive (Koala6978.Band78.RectPowerS2.entryOfBank bk e0 a (c - a) s0 (a * 128452 - 1) loS shS)) 2619 2394 ends)
+    (fB : Research6966.TerminalBanks.inside bk.shape env := by unfold Research6966.TerminalBanks.inside; decide)
+    (h1 : a * 128452 - 1 ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2619 a := by decide)
+    (h2 : loS + shS ≤ bk.shape.U := by decide) (h3 : 0 < e0 := by decide)
+    (h4 : 2 * a - 1 < e0 - (c - a) := by decide) (h5 : a ≤ c := by decide)
+    (h6 : bk.shape.B * (131071 - 2394) ≤ bk.shape.m * 179516 := by decide) (h7 : bk.shape.J < 131071 - 2619 := by decide)
+    (h8 : bk.shape.m * 179516 < K1.p := by decide) (h9 : 0 < bk.shape.m * 179516 := by decide) : T e0 e1 c a s0 :=
+  LF ⟨e0,e1,c,a,s0,none⟩ bk rk (a * 128452 - 1) loS shS cert fB h1 h2 h3 h4 h5 h6 h7 h8 h9
+private theorem b33_1 : T 33 37 9 1 0 := (join (PL ⟨33,37,9,1,0,some 146,128451,[],.affine⟩) (L0 (e0:=33) (e1:=37) (c:=9) (a:=1) (s0:=147) Leaves.lbank_33_1_8_147 Leaves.lbank_33_1_8_147_ok 473337 17663 Leaves.lf_33_1_8_147))
+private theorem b33_2 : T 33 37 9 2 0 := (join (O2 33 37 9 2 0 78) (join (PL ⟨33,37,9,2,79,some 184,256903,[os_2_159],.marked⟩) (L0 (e0:=33) (e1:=37) (c:=9) (a:=2) (s0:=185) Leaves.lbank_33_2_7_185 Leaves.lbank_33_2_7_185_ok 469389 21611 Leaves.lf_33_2_7_185)))
+private theorem b33_3 : T 33 37 9 3 0 := (join (O2 33 37 9 3 0 78) (join (PL ⟨33,37,9,3,79,some 238,385355,[os_3_159],.marked⟩) (L0 (e0:=33) (e1:=37) (c:=9) (a:=3) (s0:=239) Leaves.lbank_33_3_6_239 Leaves.lbank_33_3_6_239_ok 463418 27582 Leaves.lf_33_3_6_239)))
+private theorem b33_4 : T 33 37 9 4 0 := (join (O2 33 37 9 4 0 78) (join (PLA ⟨33,37,9,4,79,some 310,513807,[os_4_109, os_4_84],.marked⟩) (L0 (e0:=33) (e1:=37) (c:=9) (a:=4) (s0:=311) Leaves.lbank_33_4_5_311 Leaves.lbank_33_4_5_311_ok 453612 37388 Leaves.lf_33_4_5_311)))
+private theorem b33_5 : T 33 37 9 5 0 := (join (O2 33 37 9 5 0 71) (join (PLA ⟨33,37,9,5,72,some 412,642259,[os_5_109, os_5_17601],.marked⟩) (L0 (e0:=33) (e1:=37) (c:=9) (a:=5) (s0:=413) Leaves.lbank_33_5_4_413 Leaves.lbank_33_5_4_413_ok 448569 42431 Leaves.lf_33_5_4_413)))
+private theorem b38_1 : T 38 41 13 1 0 := (join (PL ⟨38,41,13,1,0,some 126,128451,[],.affine⟩) (L0 (e0:=38) (e1:=41) (c:=13) (a:=1) (s0:=127) Leaves.lbank_38_1_12_127 Leaves.lbank_38_1_12_127_ok 473337 17663 Leaves.lf_38_1_12_127))
+private theorem b38_2 : T 38 41 13 2 0 := (join (O2 38 41 13 2 0 78) (join (PL ⟨38,41,13,2,79,some 150,256903,[os_2_159],.marked⟩) (L0 (e0:=38) (e1:=41) (c:=13) (a:=2) (s0:=151) Leaves.lbank_38_2_11_145 Leaves.lbank_38_2_11_145_ok 469389 21611 Leaves.lf_38_2_11_145)))
+private theorem b38_3 : T 38 41 13 3 0 := (join (O2 38 41 13 3 0 78) (join (PL ⟨38,41,13,3,79,some 182,385355,[os_3_159],.marked⟩) (L0 (e0:=38) (e1:=41) (c:=13) (a:=3) (s0:=183) Leaves.lbank_38_3_10_163 Leaves.lbank_38_3_10_163_ok 463418 27582 Leaves.lf_38_3_10_163)))
+private theorem b38_4 : T 38 41 13 4 0 := (join (O2 38 41 13 4 0 78) (join (PL ⟨38,41,13,4,79,some 218,513807,[os_4_159],.marked⟩) (L0 (e0:=38) (e1:=41) (c:=13) (a:=4) (s0:=219) Leaves.lbank_38_4_9_181 Leaves.lbank_38_4_9_181_ok 453612 37388 Leaves.lf_38_4_9_181)))
+private theorem b38_5 : T 38 41 13 5 0 := (join (O2 38 41 13 5 0 71) (join (PLA ⟨38,41,13,5,72,some 256,642259,[os_5_125, os_5_17601],.marked⟩) (L0 (e0:=38) (e1:=41) (c:=13) (a:=5) (s0:=257) Leaves.lbank_38_5_8_181 Leaves.lbank_38_5_8_181_ok 448569 42431 Leaves.lf_38_5_8_181)))
+private theorem b42_1 : T 42 44 16 1 0 := (join (PL ⟨42,44,16,1,0,some 110,128451,[],.affine⟩) (L0 (e0:=42) (e1:=44) (c:=16) (a:=1) (s0:=111) Leaves.lbank_42_1_15_109 Leaves.lbank_42_1_15_109_ok 472192 18808 Leaves.lf_42_1_15_109))
+private theorem b42_2 : T 42 44 16 2 0 := (join (O2 42 44 16 2 0 78) (join (PL ⟨42,44,16,2,79,some 128,256903,[os_2_159],.marked⟩) (L0 (e0:=42) (e1:=44) (c:=16) (a:=2) (s0:=129) Leaves.lbank_42_2_14_127 Leaves.lbank_42_2_14_127_ok 466615 24385 Leaves.lf_42_2_14_127)))
+private theorem b42_3 : T 42 44 16 3 0 := (join (O2 42 44 16 3 0 78) (join (PL ⟨42,44,16,3,79,some 148,385355,[os_3_159],.marked⟩) (L0 (e0:=42) (e1:=44) (c:=16) (a:=3) (s0:=149) Leaves.lbank_42_3_13_127 Leaves.lbank_42_3_13_127_ok 462082 28918 Leaves.lf_42_3_13_127)))
+private theorem b42_4 : T 42 44 16 4 0 := (join (O2 42 44 16 4 0 78) (join (PL ⟨42,44,16,4,79,some 168,513807,[os_4_159],.marked⟩) (L0 (e0:=42) (e1:=44) (c:=16) (a:=4) (s0:=169) Leaves.lbank_42_4_12_127 Leaves.lbank_42_4_12_127_ok 461840 29160 Leaves.lf_42_4_12_127)))
+private theorem b42_5 : T 42 44 16 5 0 := (join (O2 42 44 16 5 0 70) (join (PLA ⟨42,44,16,5,71,some 192,642259,[os_5_141, os_5_17601],.marked⟩) (L0 (e0:=42) (e1:=44) (c:=16) (a:=5) (s0:=193) Leaves.lbank_42_5_11_127 Leaves.lbank_42_5_11_127_ok 460386 30614 Leaves.lf_42_5_11_127)))
+private theorem b45_1 : T 45 900 21 1 0 := (join (PL ⟨45,900,21,1,0,some 116,128451,[],.affine⟩) (L0 (e0:=45) (e1:=900) (c:=21) (a:=1) (s0:=117) Leaves.lbank_45_1_20_117 Leaves.lbank_45_1_20_117_ok 472192 18808 Leaves.lf_45_1_20_117))
+private theorem b45_2 : T 45 47 16 2 0 := (join (O2 45 47 16 2 0 78) (join (PL ⟨45,47,16,2,79,some 106,256903,[os_2_159],.marked⟩) (L0 (e0:=45) (e1:=47) (c:=16) (a:=2) (s0:=107) Leaves.lbank_45_2_14_107 Leaves.lbank_45_2_14_107_ok 469389 21611 Leaves.lf_45_2_14_107)))
+private theorem b48_2 : T 48 49 18 2 0 := (join (O2 48 49 18 2 0 78) (join (PL ⟨48,49,18,2,79,some 96,256903,[os_2_159],.surface⟩) (L0 (e0:=48) (e1:=49) (c:=18) (a:=2) (s0:=97) Leaves.lbank_48_2_16_97 Leaves.lbank_48_2_16_97_ok 469389 21611 Leaves.lf_48_2_16_97)))
+private theorem b50_2 : T 50 50 19 2 0 := (join (O2 50 50 19 2 0 78) (join (PL ⟨50,50,19,2,79,some 90,256903,[os_2_159],.surface⟩) (L0 (e0:=50) (e1:=50) (c:=19) (a:=2) (s0:=91) Leaves.lbank_50_2_17_91 Leaves.lbank_50_2_17_91_ok 471241 19759 Leaves.lf_50_2_17_91)))
+private theorem b51_2 : T 51 900 18 2 0 := (join (O2 51 900 18 2 0 78) (join (PL ⟨51,900,18,2,79,some 89,256903,[os_2_80, os_2_159],.surface⟩) (join (PL ⟨51,900,18,2,90,some 90,256903,[os_2_181],.surface⟩) (L0 (e0:=51) (e1:=900) (c:=18) (a:=2) (s0:=91) Leaves.lbank_51_2_16_91 Leaves.lbank_51_2_16_91_ok 471241 19759 Leaves.lf_51_2_16_91))))
+private theorem b45_3 : T 45 58 17 3 0 := (join (O2 45 58 17 3 0 78) (join (PLA ⟨45,58,17,3,79,some 118,385355,[os_3_151, os_3_90],.marked⟩) (L0 (e0:=45) (e1:=58) (c:=17) (a:=3) (s0:=119) Leaves.lbank_45_3_14_119 Leaves.lbank_45_3_14_119_ok 463418 27582 Leaves.lf_45_3_14_119)))
+private theorem b59_3 : T 59 900 16 3 0 := (join (O2 59 900 16 3 0 76) (L0 (e0:=59) (e1:=900) (c:=16) (a:=3) (s0:=77) Leaves.lbank_59_3_13_77 Leaves.lbank_59_3_13_77_ok 477651 13349 Leaves.lf_59_3_13_77))
+private theorem b45_4 : T 45 47 14 4 0 := (join (O2 45 47 14 4 0 78) (join (PL ⟨45,47,14,4,79,some 122,513807,[os_4_159],.marked⟩) (L0 (e0:=45) (e1:=47) (c:=14) (a:=4) (s0:=123) Leaves.lbank_45_4_10_123 Leaves.lbank_45_4_10_123_ok 462547 28453 Leaves.lf_45_4_10_123)))
+private theorem b48_4 : T 48 57 12 4 0 := (join (O2 48 57 12 4 0 78) (join (PLA ⟨48,57,12,4,79,some 100,513807,[os_4_151, os_4_84],.marked⟩) (L0 (e0:=48) (e1:=57) (c:=12) (a:=4) (s0:=101) Leaves.lbank_48_4_8_101 Leaves.lbank_48_4_8_101_ok 470759 20241 Leaves.lf_48_4_8_101)))
+private theorem b58_4 : T 58 63 10 4 0 := (join (O2 58 63 10 4 0 78) (L0 (e0:=58) (e1:=63) (c:=10) (a:=4) (s0:=79) Leaves.lbank_58_4_6_79 Leaves.lbank_58_4_6_79_ok 476688 14312 Leaves.lf_58_4_6_79))
+private theorem b64_4 : T 64 70 10 4 0 := (join (O2 64 70 10 4 0 72) (L0 (e0:=64) (e1:=70) (c:=10) (a:=4) (s0:=73) Leaves.lbank_64_4_6_73 Leaves.lbank_64_4_6_73_ok 477639 13361 Leaves.lf_64_4_6_73))
+private theorem b71_4 : T 71 900 8 4 0 := (join (O2 71 900 8 4 0 66) (L0 (e0:=71) (e1:=900) (c:=8) (a:=4) (s0:=67) Leaves.lbank_71_4_4_67 Leaves.lbank_71_4_4_67_ok 477639 13361 Leaves.lf_71_4_4_67))
+private theorem b45_5 : T 45 49 11 5 0 := (join (O2 45 49 11 5 0 71) (join (PLA ⟨45,49,11,5,72,some 124,642259,[os_5_141, os_5_17481],.marked⟩) (L0 (e0:=45) (e1:=49) (c:=11) (a:=5) (s0:=125) Leaves.lbank_45_5_6_125 Leaves.lbank_45_5_6_125_ok 470024 20976 Leaves.lf_45_5_6_125)))
+private theorem b50_5 : T 50 54 9 5 0 := (join (O2 50 54 9 5 0 71) (join (PLA ⟨50,54,9,5,72,some 98,642259,[os_5_141, os_5_17411],.marked⟩) (L0 (e0:=50) (e1:=54) (c:=9) (a:=5) (s0:=99) Leaves.lbank_50_5_4_99 Leaves.lbank_50_5_4_99_ok 470024 20976 Leaves.lf_50_5_4_99)))
+private theorem b55_5 : T 55 63 8 5 0 := (join (O2 55 63 8 5 0 71) (join (PLA ⟨55,63,8,5,72,some 86,642259,[os_5_141, os_5_17391],.marked⟩) (L0 (e0:=55) (e1:=63) (c:=8) (a:=5) (s0:=87) Leaves.lbank_55_5_3_87 Leaves.lbank_55_5_3_87_ok 474461 16539 Leaves.lf_55_5_3_87)))
+private theorem b64_5 : T 64 69 7 5 0 := (join (O2 64 69 7 5 0 71) (join (PL ⟨64,69,7,5,72,some 74,642259,[],.surface⟩) (L0 (e0:=64) (e1:=69) (c:=7) (a:=5) (s0:=75) Leaves.lbank_64_5_2_75 Leaves.lbank_64_5_2_75_ok 475671 15329 Leaves.lf_64_5_2_75)))
+private theorem b70_5 : T 70 80 7 5 0 := (join (O2 70 80 7 5 0 68) (L0 (e0:=70) (e1:=80) (c:=7) (a:=5) (s0:=69) Leaves.lbank_70_5_2_69 Leaves.lbank_70_5_2_69_ok 475751 15249 Leaves.lf_70_5_2_69))
+private theorem b81_5 : T 81 900 6 5 0 := (join (O2 81 900 6 5 0 62) (L0 (e0:=81) (e1:=900) (c:=6) (a:=5) (s0:=63) Leaves.lbank_81_5_1_55 Leaves.lbank_81_5_1_55_ok 475702 15298 Leaves.lf_81_5_1_55))
+private theorem b55_6 : T 55 60 7 6 0 := (join (O2 55 60 7 6 0 65) (join (PLA ⟨55,60,7,6,66,some 90,770711,[os_6_131, os_6_17381],.marked⟩) (L0 (e0:=55) (e1:=60) (c:=7) (a:=6) (s0:=91) Leaves.lbank_55_6_1_91 Leaves.lbank_55_6_1_91_ok 466836 24164 Leaves.lf_55_6_1_91)))
+private theorem b61_6 : T 61 63 6 6 0 := (join (O2 61 63 6 6 0 65) (join (PLA ⟨61,63,6,6,66,some 78,770711,[os_6_131, os_6_17361],.marked⟩) (L0 (e0:=61) (e1:=63) (c:=6) (a:=6) (s0:=79) Leaves.lbank_61_6_0_79 Leaves.lbank_61_6_0_79_ok 466836 24164 Leaves.lf_61_6_0_79)))
+private theorem b64_6 : T 64 77 6 6 0 := (join (O2 64 77 6 6 0 65) (join (PL ⟨64,77,6,6,66,some 74,770711,[],.surface⟩) (L0 (e0:=64) (e1:=77) (c:=6) (a:=6) (s0:=75) Leaves.lbank_64_6_0_75 Leaves.lbank_64_6_0_75_ok 466836 24164 Leaves.lf_64_6_0_75)))
+private theorem b33_6 : Done env 2394 2619 target book_9 mWidY_9 mDeg_9 ⟨33,54,17,6,0,some 159⟩ := (Koala6978.Band78.OrdinaryRouteS2.seed_split (middle:=64) (O2 33 54 17 6 0 63) (PLA ⟨33,54,17,6,64,some 159,770711,[os_6_125, os_6_17501],.marked⟩))
+theorem catalogue : Catalogue book_9 mWidY_9 mDeg_9 where
+  p33_1 := b33_1
+  p33_2 := b33_2
+  p33_3 := b33_3
+  p33_4 := b33_4
+  p33_5 := b33_5
+  p38_1 := b38_1
+  p38_2 := b38_2
+  p38_3 := b38_3
+  p38_4 := b38_4
+  p38_5 := b38_5
+  p42_1 := b42_1
+  p42_2 := b42_2
+  p42_3 := b42_3
+  p42_4 := b42_4
+  p42_5 := b42_5
+  p45_1 := b45_1
+  p45_2 := b45_2
+  p48_2 := b48_2
+  p50_2 := b50_2
+  p51_2 := b51_2
+  p45_3 := b45_3
+  p59_3 := b59_3
+  p45_4 := b45_4
+  p48_4 := b48_4
+  p58_4 := b58_4
+  p64_4 := b64_4
+  p71_4 := b71_4
+  p45_5 := b45_5
+  p50_5 := b50_5
+  p55_5 := b55_5
+  p64_5 := b64_5
+  p70_5 := b70_5
+  p81_5 := b81_5
+  p55_6 := b55_6
+  p61_6 := b61_6
+  p64_6 := b64_6
+  p33_6 := b33_6
+end Book_9
+end
+end Koala6978.Mid80.Books
+set_option Elab.async false
+set_option autoImplicit true
+set_option maxHeartbeats 0
+set_option maxRecDepth 25000
+
+namespace Koala6978.Mid80.Books
+noncomputable section
+
+open Finset Polynomial
+open K1 (K I p)
+open K1_14 (L Shape)
+open K1_14_1 (PoleData CRTLift poleProduct MarkResidues)
+open _root_.Lower6960 _root_.Research6969 Research6966
+open Far6969RescueGeometry (Model Family)
+open JointLedger (Book)
+open Koala6978.Band78.PacketS2 (Packet)
+open Koala6978.Band78.OrdinaryBoundsS2 (Source)
+open Koala6978.Band78.OrdinaryCellS2 (Row)
+open Koala6978.Band78.OrdinaryRouteS2 (Context Done Tail plain power_rect_bank join)
+open Koala6978.Band78.OrdinaryCompleteS2 (pricesS2 count_small_s2)
+
+open Koala6978.Mid80.OrdSources
+open Koala6978.Mid80
+open scoped Classical
+
+def book_15 : Book := ⟨144351545275577662, 10451, 5000000000000, 1490000000000⟩
+abbrev mWidY_15 : ℕ := 6810
+abbrev mDeg_15 : ℕ := 900
+
+namespace Book_15
+private abbrev T := Tail env 2394 2619 target book_15 mWidY_15 mDeg_15
+private theorem PL (b : Row env 2394 2619)
+    (ok : b.check target book_15 mWidY_15 mDeg_15 := by decide +kernel)
+    (wt : b.weight ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2619 b.graph := by decide)
+    (fr : Koala6978.Band78.OrdinaryRouteS2.Free b.method := by decide) :
+    Done env 2394 2619 target book_15 mWidY_15 mDeg_15 (Koala6978.Band78.OrdinaryRouteS2.region b) := plain b ok wt fr
+private theorem PLA (b : Row env 2394 2619)
+    (ok : b.axisCheck2394 target book_15 mWidY_15 mDeg_15 := by decide +kernel)
+    (wt : b.weight ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2619 b.graph := by decide) :
+    Done env 2394 2619 target book_15 mWidY_15 mDeg_15 (Koala6978.Band78.OrdinaryRouteS2.region b) := Koala6978.Band78.OrdinaryRouteS2.plain_axis2394 b ok wt
+private theorem LF (r : Koala6978.Band78.OrdinaryRouteS2.Region) (bk : P1_7.Bank) (rk : P3_7_1.BankOK bk) (wt loS shS : ℕ) {ends : List ℕ}
+    (cert : PhysicalWindow.Cover (_root_.Research6966.Leaf86.Positive (Koala6978.Band78.RectPowerS2.entryOfBank bk r.gradeLo r.graph (r.content - r.graph) r.lowSeed wt loS shS)) 2619 2394 ends)
+    (fB : Research6966.TerminalBanks.inside bk.shape env := by unfold Research6966.TerminalBanks.inside; decide)
+    (h1 : wt ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2619 r.graph := by decide)
+    (h2 : loS + shS ≤ bk.shape.U := by decide) (h3 : 0 < r.gradeLo := by decide)
+    (h4 : 2 * r.graph - 1 < r.gradeLo - (r.content - r.graph) := by decide) (h5 : r.graph ≤ r.content := by decide)
+    (h6 : bk.shape.B * (131071 - 2394) ≤ bk.shape.m * 179516 := by decide) (h7 : bk.shape.J < 131071 - 2619 := by decide)
+    (h8 : bk.shape.m * 179516 < K1.p := by decide) (h9 : 0 < bk.shape.m * 179516 := by decide) :
+    Done env 2394 2619 target book_15 mWidY_15 mDeg_15 r :=
+  power_rect_bank (env := env) (first := 2394) (last := 2619) (target := target) (m := book_15) (mWidY := mWidY_15) (g := mDeg_15) r bk rk fB wt loS shS h1 h2 cert h3 h4 h5 h6 h7 h8 h9
+private theorem O2 (e0 e1 c a s0 s1 : ℕ)
+    (h1 : 2 ≤ a := by decide) (h2 : a ≤ 7 := by decide) (h3 : 1 ≤ s1 := by decide) (h4 : s1 ≤ 78 := by decide)
+    (h5 : order2Check book_15 mWidY_15 mDeg_15 e0 c a s1 = true := by decide +kernel) :
+    Done env 2394 2619 target book_15 mWidY_15 mDeg_15 ⟨e0, e1, c, a, s0, some s1⟩ :=
+  o2_seg (m := book_15) (mWidY := mWidY_15) (g := mDeg_15) (eLo := e0) (eHi := e1) (ct := c) (a := a) (sLo := s0) (sHi := s1) h1 h2 h3 h4 h5
+private theorem L0 {e0 e1 c a s0 : ℕ} (bk : P1_7.Bank) (rk : P3_7_1.BankOK bk) (loS shS : ℕ) {ends : List ℕ}
+    (cert : PhysicalWindow.Cover (_root_.Research6966.Leaf86.Positive (Koala6978.Band78.RectPowerS2.entryOfBank bk e0 a (c - a) s0 (a * 128452 - 1) loS shS)) 2619 2394 ends)
+    (fB : Research6966.TerminalBanks.inside bk.shape env := by unfold Research6966.TerminalBanks.inside; decide)
+    (h1 : a * 128452 - 1 ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2619 a := by decide)
+    (h2 : loS + shS ≤ bk.shape.U := by decide) (h3 : 0 < e0 := by decide)
+    (h4 : 2 * a - 1 < e0 - (c - a) := by decide) (h5 : a ≤ c := by decide)
+    (h6 : bk.shape.B * (131071 - 2394) ≤ bk.shape.m * 179516 := by decide) (h7 : bk.shape.J < 131071 - 2619 := by decide)
+    (h8 : bk.shape.m * 179516 < K1.p := by decide) (h9 : 0 < bk.shape.m * 179516 := by decide) : T e0 e1 c a s0 :=
+  LF ⟨e0,e1,c,a,s0,none⟩ bk rk (a * 128452 - 1) loS shS cert fB h1 h2 h3 h4 h5 h6 h7 h8 h9
+private theorem b33_1 : T 33 37 9 1 0 := (join (PL ⟨33,37,9,1,0,some 146,128451,[],.affine⟩) (L0 (e0:=33) (e1:=37) (c:=9) (a:=1) (s0:=147) Leaves.lbank_33_1_8_147 Leaves.lbank_33_1_8_147_ok 473337 17663 Leaves.lf_33_1_8_147))
+private theorem b33_2 : T 33 37 9 2 0 := (join (O2 33 37 9 2 0 78) (join (PL ⟨33,37,9,2,79,some 184,256903,[os_2_159],.marked⟩) (L0 (e0:=33) (e1:=37) (c:=9) (a:=2) (s0:=185) Leaves.lbank_33_2_7_185 Leaves.lbank_33_2_7_185_ok 469389 21611 Leaves.lf_33_2_7_185)))
+private theorem b33_3 : T 33 37 9 3 0 := (join (O2 33 37 9 3 0 78) (join (PL ⟨33,37,9,3,79,some 238,385355,[os_3_159],.marked⟩) (L0 (e0:=33) (e1:=37) (c:=9) (a:=3) (s0:=239) Leaves.lbank_33_3_6_239 Leaves.lbank_33_3_6_239_ok 463418 27582 Leaves.lf_33_3_6_239)))
+private theorem b33_4 : T 33 37 9 4 0 := (join (O2 33 37 9 4 0 78) (join (PLA ⟨33,37,9,4,79,some 310,513807,[os_4_109, os_4_84],.marked⟩) (L0 (e0:=33) (e1:=37) (c:=9) (a:=4) (s0:=311) Leaves.lbank_33_4_5_311 Leaves.lbank_33_4_5_311_ok 453612 37388 Leaves.lf_33_4_5_311)))
+private theorem b33_5 : T 33 37 9 5 0 := (join (O2 33 37 9 5 0 73) (join (PLA ⟨33,37,9,5,74,some 412,642259,[os_5_109, os_5_17601],.marked⟩) (L0 (e0:=33) (e1:=37) (c:=9) (a:=5) (s0:=413) Leaves.lbank_33_5_4_413 Leaves.lbank_33_5_4_413_ok 448569 42431 Leaves.lf_33_5_4_413)))
+private theorem b38_1 : T 38 41 13 1 0 := (join (PL ⟨38,41,13,1,0,some 126,128451,[],.affine⟩) (L0 (e0:=38) (e1:=41) (c:=13) (a:=1) (s0:=127) Leaves.lbank_38_1_12_127 Leaves.lbank_38_1_12_127_ok 473337 17663 Leaves.lf_38_1_12_127))
+private theorem b38_2 : T 38 41 13 2 0 := (join (O2 38 41 13 2 0 78) (join (PL ⟨38,41,13,2,79,some 150,256903,[os_2_159],.marked⟩) (L0 (e0:=38) (e1:=41) (c:=13) (a:=2) (s0:=151) Leaves.lbank_38_2_11_145 Leaves.lbank_38_2_11_145_ok 469389 21611 Leaves.lf_38_2_11_145)))
+private theorem b38_3 : T 38 41 13 3 0 := (join (O2 38 41 13 3 0 78) (join (PL ⟨38,41,13,3,79,some 182,385355,[os_3_159],.marked⟩) (L0 (e0:=38) (e1:=41) (c:=13) (a:=3) (s0:=183) Leaves.lbank_38_3_10_163 Leaves.lbank_38_3_10_163_ok 463418 27582 Leaves.lf_38_3_10_163)))
+private theorem b38_4 : T 38 41 13 4 0 := (join (O2 38 41 13 4 0 78) (join (PL ⟨38,41,13,4,79,some 218,513807,[os_4_159],.marked⟩) (L0 (e0:=38) (e1:=41) (c:=13) (a:=4) (s0:=219) Leaves.lbank_38_4_9_181 Leaves.lbank_38_4_9_181_ok 453612 37388 Leaves.lf_38_4_9_181)))
+private theorem b38_5 : T 38 41 13 5 0 := (join (O2 38 41 13 5 0 73) (join (PLA ⟨38,41,13,5,74,some 256,642259,[os_5_125, os_5_17601],.marked⟩) (L0 (e0:=38) (e1:=41) (c:=13) (a:=5) (s0:=257) Leaves.lbank_38_5_8_181 Leaves.lbank_38_5_8_181_ok 448569 42431 Leaves.lf_38_5_8_181)))
+private theorem b42_1 : T 42 44 16 1 0 := (join (PL ⟨42,44,16,1,0,some 110,128451,[],.affine⟩) (L0 (e0:=42) (e1:=44) (c:=16) (a:=1) (s0:=111) Leaves.lbank_42_1_15_109 Leaves.lbank_42_1_15_109_ok 472192 18808 Leaves.lf_42_1_15_109))
+private theorem b42_2 : T 42 44 16 2 0 := (join (O2 42 44 16 2 0 78) (join (PL ⟨42,44,16,2,79,some 128,256903,[os_2_159],.marked⟩) (L0 (e0:=42) (e1:=44) (c:=16) (a:=2) (s0:=129) Leaves.lbank_42_2_14_127 Leaves.lbank_42_2_14_127_ok 466615 24385 Leaves.lf_42_2_14_127)))
+private theorem b42_3 : T 42 44 16 3 0 := (join (O2 42 44 16 3 0 78) (join (PL ⟨42,44,16,3,79,some 148,385355,[os_3_159],.marked⟩) (L0 (e0:=42) (e1:=44) (c:=16) (a:=3) (s0:=149) Leaves.lbank_42_3_13_127 Leaves.lbank_42_3_13_127_ok 462082 28918 Leaves.lf_42_3_13_127)))
+private theorem b42_4 : T 42 44 16 4 0 := (join (O2 42 44 16 4 0 78) (join (PL ⟨42,44,16,4,79,some 168,513807,[os_4_159],.marked⟩) (L0 (e0:=42) (e1:=44) (c:=16) (a:=4) (s0:=169) Leaves.lbank_42_4_12_127 Leaves.lbank_42_4_12_127_ok 461840 29160 Leaves.lf_42_4_12_127)))
+private theorem b42_5 : T 42 44 16 5 0 := (join (O2 42 44 16 5 0 72) (join (PLA ⟨42,44,16,5,73,some 192,642259,[os_5_141, os_5_17601],.marked⟩) (L0 (e0:=42) (e1:=44) (c:=16) (a:=5) (s0:=193) Leaves.lbank_42_5_11_127 Leaves.lbank_42_5_11_127_ok 460386 30614 Leaves.lf_42_5_11_127)))
+private theorem b45_1 : T 45 900 21 1 0 := (join (PL ⟨45,900,21,1,0,some 116,128451,[],.affine⟩) (L0 (e0:=45) (e1:=900) (c:=21) (a:=1) (s0:=117) Leaves.lbank_45_1_20_117 Leaves.lbank_45_1_20_117_ok 472192 18808 Leaves.lf_45_1_20_117))
+private theorem b45_2 : T 45 47 16 2 0 := (join (O2 45 47 16 2 0 78) (join (PL ⟨45,47,16,2,79,some 106,256903,[os_2_159],.marked⟩) (L0 (e0:=45) (e1:=47) (c:=16) (a:=2) (s0:=107) Leaves.lbank_45_2_14_107 Leaves.lbank_45_2_14_107_ok 469389 21611 Leaves.lf_45_2_14_107)))
+private theorem b48_2 : T 48 49 18 2 0 := (join (O2 48 49 18 2 0 78) (join (PL ⟨48,49,18,2,79,some 96,256903,[os_2_159],.surface⟩) (L0 (e0:=48) (e1:=49) (c:=18) (a:=2) (s0:=97) Leaves.lbank_48_2_16_97 Leaves.lbank_48_2_16_97_ok 469389 21611 Leaves.lf_48_2_16_97)))
+private theorem b50_2 : T 50 50 19 2 0 := (join (O2 50 50 19 2 0 78) (join (PL ⟨50,50,19,2,79,some 90,256903,[os_2_159],.surface⟩) (L0 (e0:=50) (e1:=50) (c:=19) (a:=2) (s0:=91) Leaves.lbank_50_2_17_91 Leaves.lbank_50_2_17_91_ok 471241 19759 Leaves.lf_50_2_17_91)))
+private theorem b51_2 : T 51 900 18 2 0 := (join (O2 51 900 18 2 0 78) (join (PL ⟨51,900,18,2,79,some 90,256903,[os_2_80, os_2_159],.surface⟩) (L0 (e0:=51) (e1:=900) (c:=18) (a:=2) (s0:=91) Leaves.lbank_51_2_16_91 Leaves.lbank_51_2_16_91_ok 471241 19759 Leaves.lf_51_2_16_91)))
+private theorem b45_3 : T 45 58 17 3 0 := (join (O2 45 58 17 3 0 78) (join (PLA ⟨45,58,17,3,79,some 118,385355,[os_3_151, os_3_90],.marked⟩) (L0 (e0:=45) (e1:=58) (c:=17) (a:=3) (s0:=119) Leaves.lbank_45_3_14_119 Leaves.lbank_45_3_14_119_ok 463418 27582 Leaves.lf_45_3_14_119)))
+private theorem b59_3 : T 59 900 16 3 0 := (join (O2 59 900 16 3 0 76) (L0 (e0:=59) (e1:=900) (c:=16) (a:=3) (s0:=77) Leaves.lbank_59_3_13_77 Leaves.lbank_59_3_13_77_ok 477651 13349 Leaves.lf_59_3_13_77))
+private theorem b45_4 : T 45 47 14 4 0 := (join (O2 45 47 14 4 0 78) (join (PL ⟨45,47,14,4,79,some 122,513807,[os_4_159],.marked⟩) (L0 (e0:=45) (e1:=47) (c:=14) (a:=4) (s0:=123) Leaves.lbank_45_4_10_123 Leaves.lbank_45_4_10_123_ok 462547 28453 Leaves.lf_45_4_10_123)))
+private theorem b48_4 : T 48 57 12 4 0 := (join (O2 48 57 12 4 0 78) (join (PLA ⟨48,57,12,4,79,some 100,513807,[os_4_151, os_4_84],.marked⟩) (L0 (e0:=48) (e1:=57) (c:=12) (a:=4) (s0:=101) Leaves.lbank_48_4_8_101 Leaves.lbank_48_4_8_101_ok 470759 20241 Leaves.lf_48_4_8_101)))
+private theorem b58_4 : T 58 63 10 4 0 := (join (O2 58 63 10 4 0 78) (L0 (e0:=58) (e1:=63) (c:=10) (a:=4) (s0:=79) Leaves.lbank_58_4_6_79 Leaves.lbank_58_4_6_79_ok 476688 14312 Leaves.lf_58_4_6_79))
+private theorem b64_4 : T 64 70 10 4 0 := (join (O2 64 70 10 4 0 72) (L0 (e0:=64) (e1:=70) (c:=10) (a:=4) (s0:=73) Leaves.lbank_64_4_6_73 Leaves.lbank_64_4_6_73_ok 477639 13361 Leaves.lf_64_4_6_73))
+private theorem b71_4 : T 71 900 8 4 0 := (join (O2 71 900 8 4 0 66) (L0 (e0:=71) (e1:=900) (c:=8) (a:=4) (s0:=67) Leaves.lbank_71_4_4_67 Leaves.lbank_71_4_4_67_ok 477639 13361 Leaves.lf_71_4_4_67))
+private theorem b45_5 : T 45 49 11 5 0 := (join (O2 45 49 11 5 0 73) (join (PL ⟨45,49,11,5,74,some 124,642259,[os_5_141],.marked⟩) (L0 (e0:=45) (e1:=49) (c:=11) (a:=5) (s0:=125) Leaves.lbank_45_5_6_125 Leaves.lbank_45_5_6_125_ok 470024 20976 Leaves.lf_45_5_6_125)))
+private theorem b50_5 : T 50 54 9 5 0 := (join (O2 50 54 9 5 0 73) (join (PLA ⟨50,54,9,5,74,some 98,642259,[os_5_141, os_5_17411],.marked⟩) (L0 (e0:=50) (e1:=54) (c:=9) (a:=5) (s0:=99) Leaves.lbank_50_5_4_99 Leaves.lbank_50_5_4_99_ok 470024 20976 Leaves.lf_50_5_4_99)))
+private theorem b55_5 : T 55 63 8 5 0 := (join (O2 55 63 8 5 0 73) (join (PLA ⟨55,63,8,5,74,some 86,642259,[os_5_141, os_5_17391],.marked⟩) (L0 (e0:=55) (e1:=63) (c:=8) (a:=5) (s0:=87) Leaves.lbank_55_5_3_87 Leaves.lbank_55_5_3_87_ok 474461 16539 Leaves.lf_55_5_3_87)))
+private theorem b64_5 : T 64 69 7 5 0 := (join (O2 64 69 7 5 0 73) (join (PL ⟨64,69,7,5,74,some 74,642259,[],.surface⟩) (L0 (e0:=64) (e1:=69) (c:=7) (a:=5) (s0:=75) Leaves.lbank_64_5_2_75 Leaves.lbank_64_5_2_75_ok 475671 15329 Leaves.lf_64_5_2_75)))
+private theorem b70_5 : T 70 80 7 5 0 := (join (O2 70 80 7 5 0 68) (L0 (e0:=70) (e1:=80) (c:=7) (a:=5) (s0:=69) Leaves.lbank_70_5_2_69 Leaves.lbank_70_5_2_69_ok 475751 15249 Leaves.lf_70_5_2_69))
+private theorem b81_5 : T 81 900 6 5 0 := (join (O2 81 900 6 5 0 62) (L0 (e0:=81) (e1:=900) (c:=6) (a:=5) (s0:=63) Leaves.lbank_81_5_1_55 Leaves.lbank_81_5_1_55_ok 475702 15298 Leaves.lf_81_5_1_55))
+private theorem b55_6 : T 55 60 7 6 0 := (join (O2 55 60 7 6 0 67) (join (PLA ⟨55,60,7,6,68,some 90,770711,[os_6_131, os_6_17381],.marked⟩) (L0 (e0:=55) (e1:=60) (c:=7) (a:=6) (s0:=91) Leaves.lbank_55_6_1_91 Leaves.lbank_55_6_1_91_ok 466836 24164 Leaves.lf_55_6_1_91)))
+private theorem b61_6 : T 61 63 6 6 0 := (join (O2 61 63 6 6 0 67) (join (PLA ⟨61,63,6,6,68,some 78,770711,[os_6_131, os_6_17361],.marked⟩) (L0 (e0:=61) (e1:=63) (c:=6) (a:=6) (s0:=79) Leaves.lbank_61_6_0_79 Leaves.lbank_61_6_0_79_ok 466836 24164 Leaves.lf_61_6_0_79)))
+private theorem b64_6 : T 64 77 6 6 0 := (join (O2 64 77 6 6 0 67) (join (PL ⟨64,77,6,6,68,some 74,770711,[],.surface⟩) (L0 (e0:=64) (e1:=77) (c:=6) (a:=6) (s0:=75) Leaves.lbank_64_6_0_75 Leaves.lbank_64_6_0_75_ok 466836 24164 Leaves.lf_64_6_0_75)))
+private theorem b33_6 : Done env 2394 2619 target book_15 mWidY_15 mDeg_15 ⟨33,54,17,6,0,some 159⟩ := (Koala6978.Band78.OrdinaryRouteS2.seed_split (middle:=66) (O2 33 54 17 6 0 65) (PLA ⟨33,54,17,6,66,some 159,770711,[os_6_131, os_6_17521],.marked⟩))
+theorem catalogue : Catalogue book_15 mWidY_15 mDeg_15 where
+  p33_1 := b33_1
+  p33_2 := b33_2
+  p33_3 := b33_3
+  p33_4 := b33_4
+  p33_5 := b33_5
+  p38_1 := b38_1
+  p38_2 := b38_2
+  p38_3 := b38_3
+  p38_4 := b38_4
+  p38_5 := b38_5
+  p42_1 := b42_1
+  p42_2 := b42_2
+  p42_3 := b42_3
+  p42_4 := b42_4
+  p42_5 := b42_5
+  p45_1 := b45_1
+  p45_2 := b45_2
+  p48_2 := b48_2
+  p50_2 := b50_2
+  p51_2 := b51_2
+  p45_3 := b45_3
+  p59_3 := b59_3
+  p45_4 := b45_4
+  p48_4 := b48_4
+  p58_4 := b58_4
+  p64_4 := b64_4
+  p71_4 := b71_4
+  p45_5 := b45_5
+  p50_5 := b50_5
+  p55_5 := b55_5
+  p64_5 := b64_5
+  p70_5 := b70_5
+  p81_5 := b81_5
+  p55_6 := b55_6
+  p61_6 := b61_6
+  p64_6 := b64_6
+  p33_6 := b33_6
+end Book_15
+end
+end Koala6978.Mid80.Books
+set_option Elab.async false
+set_option autoImplicit true
+set_option maxHeartbeats 0
+set_option maxRecDepth 25000
+
+namespace Koala6978.Mid80.Books
+noncomputable section
+
+open Finset Polynomial
+open K1 (K I p)
+open K1_14 (L Shape)
+open K1_14_1 (PoleData CRTLift poleProduct MarkResidues)
+open _root_.Lower6960 _root_.Research6969 Research6966
+open Far6969RescueGeometry (Model Family)
+open JointLedger (Book)
+open Koala6978.Band78.PacketS2 (Packet)
+open Koala6978.Band78.OrdinaryBoundsS2 (Source)
+open Koala6978.Band78.OrdinaryCellS2 (Row)
+open Koala6978.Band78.OrdinaryRouteS2 (Context Done Tail plain power_rect_bank join)
+open Koala6978.Band78.OrdinaryCompleteS2 (pricesS2 count_small_s2)
+
+open Koala6978.Mid80.OrdSources
+open Koala6978.Mid80
+open scoped Classical
+
+def book_21 : Book := ⟨139749883436313982, 10691, 5000000000000, 1490000000000⟩
+abbrev mWidY_21 : ℕ := 7050
+abbrev mDeg_21 : ℕ := 900
+
+namespace Book_21
+private abbrev T := Tail env 2394 2619 target book_21 mWidY_21 mDeg_21
+private theorem PL (b : Row env 2394 2619)
+    (ok : b.check target book_21 mWidY_21 mDeg_21 := by decide +kernel)
+    (wt : b.weight ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2619 b.graph := by decide)
+    (fr : Koala6978.Band78.OrdinaryRouteS2.Free b.method := by decide) :
+    Done env 2394 2619 target book_21 mWidY_21 mDeg_21 (Koala6978.Band78.OrdinaryRouteS2.region b) := plain b ok wt fr
+private theorem PLA (b : Row env 2394 2619)
+    (ok : b.axisCheck2394 target book_21 mWidY_21 mDeg_21 := by decide +kernel)
+    (wt : b.weight ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2619 b.graph := by decide) :
+    Done env 2394 2619 target book_21 mWidY_21 mDeg_21 (Koala6978.Band78.OrdinaryRouteS2.region b) := Koala6978.Band78.OrdinaryRouteS2.plain_axis2394 b ok wt
+private theorem LF (r : Koala6978.Band78.OrdinaryRouteS2.Region) (bk : P1_7.Bank) (rk : P3_7_1.BankOK bk) (wt loS shS : ℕ) {ends : List ℕ}
+    (cert : PhysicalWindow.Cover (_root_.Research6966.Leaf86.Positive (Koala6978.Band78.RectPowerS2.entryOfBank bk r.gradeLo r.graph (r.content - r.graph) r.lowSeed wt loS shS)) 2619 2394 ends)
+    (fB : Research6966.TerminalBanks.inside bk.shape env := by unfold Research6966.TerminalBanks.inside; decide)
+    (h1 : wt ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2619 r.graph := by decide)
+    (h2 : loS + shS ≤ bk.shape.U := by decide) (h3 : 0 < r.gradeLo := by decide)
+    (h4 : 2 * r.graph - 1 < r.gradeLo - (r.content - r.graph) := by decide) (h5 : r.graph ≤ r.content := by decide)
+    (h6 : bk.shape.B * (131071 - 2394) ≤ bk.shape.m * 179516 := by decide) (h7 : bk.shape.J < 131071 - 2619 := by decide)
+    (h8 : bk.shape.m * 179516 < K1.p := by decide) (h9 : 0 < bk.shape.m * 179516 := by decide) :
+    Done env 2394 2619 target book_21 mWidY_21 mDeg_21 r :=
+  power_rect_bank (env := env) (first := 2394) (last := 2619) (target := target) (m := book_21) (mWidY := mWidY_21) (g := mDeg_21) r bk rk fB wt loS shS h1 h2 cert h3 h4 h5 h6 h7 h8 h9
+private theorem O2 (e0 e1 c a s0 s1 : ℕ)
+    (h1 : 2 ≤ a := by decide) (h2 : a ≤ 7 := by decide) (h3 : 1 ≤ s1 := by decide) (h4 : s1 ≤ 78 := by decide)
+    (h5 : order2Check book_21 mWidY_21 mDeg_21 e0 c a s1 = true := by decide +kernel) :
+    Done env 2394 2619 target book_21 mWidY_21 mDeg_21 ⟨e0, e1, c, a, s0, some s1⟩ :=
+  o2_seg (m := book_21) (mWidY := mWidY_21) (g := mDeg_21) (eLo := e0) (eHi := e1) (ct := c) (a := a) (sLo := s0) (sHi := s1) h1 h2 h3 h4 h5
+private theorem L0 {e0 e1 c a s0 : ℕ} (bk : P1_7.Bank) (rk : P3_7_1.BankOK bk) (loS shS : ℕ) {ends : List ℕ}
+    (cert : PhysicalWindow.Cover (_root_.Research6966.Leaf86.Positive (Koala6978.Band78.RectPowerS2.entryOfBank bk e0 a (c - a) s0 (a * 128452 - 1) loS shS)) 2619 2394 ends)
+    (fB : Research6966.TerminalBanks.inside bk.shape env := by unfold Research6966.TerminalBanks.inside; decide)
+    (h1 : a * 128452 - 1 ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2619 a := by decide)
+    (h2 : loS + shS ≤ bk.shape.U := by decide) (h3 : 0 < e0 := by decide)
+    (h4 : 2 * a - 1 < e0 - (c - a) := by decide) (h5 : a ≤ c := by decide)
+    (h6 : bk.shape.B * (131071 - 2394) ≤ bk.shape.m * 179516 := by decide) (h7 : bk.shape.J < 131071 - 2619 := by decide)
+    (h8 : bk.shape.m * 179516 < K1.p := by decide) (h9 : 0 < bk.shape.m * 179516 := by decide) : T e0 e1 c a s0 :=
+  LF ⟨e0,e1,c,a,s0,none⟩ bk rk (a * 128452 - 1) loS shS cert fB h1 h2 h3 h4 h5 h6 h7 h8 h9
+private theorem b33_1 : T 33 37 9 1 0 := (join (PL ⟨33,37,9,1,0,some 146,128451,[],.affine⟩) (L0 (e0:=33) (e1:=37) (c:=9) (a:=1) (s0:=147) Leaves.lbank_33_1_8_147 Leaves.lbank_33_1_8_147_ok 473337 17663 Leaves.lf_33_1_8_147))
+private theorem b33_2 : T 33 37 9 2 0 := (join (O2 33 37 9 2 0 78) (join (PL ⟨33,37,9,2,79,some 184,256903,[os_2_159],.marked⟩) (L0 (e0:=33) (e1:=37) (c:=9) (a:=2) (s0:=185) Leaves.lbank_33_2_7_185 Leaves.lbank_33_2_7_185_ok 469389 21611 Leaves.lf_33_2_7_185)))
+private theorem b33_3 : T 33 37 9 3 0 := (join (O2 33 37 9 3 0 78) (join (PL ⟨33,37,9,3,79,some 238,385355,[os_3_159],.marked⟩) (L0 (e0:=33) (e1:=37) (c:=9) (a:=3) (s0:=239) Leaves.lbank_33_3_6_239 Leaves.lbank_33_3_6_239_ok 463418 27582 Leaves.lf_33_3_6_239)))
+private theorem b33_4 : T 33 37 9 4 0 := (join (O2 33 37 9 4 0 78) (join (PL ⟨33,37,9,4,79,some 310,513807,[os_4_159],.marked⟩) (L0 (e0:=33) (e1:=37) (c:=9) (a:=4) (s0:=311) Leaves.lbank_33_4_5_311 Leaves.lbank_33_4_5_311_ok 453612 37388 Leaves.lf_33_4_5_311)))
+private theorem b33_5 : T 33 37 9 5 0 := (join (O2 33 37 9 5 0 75) (join (PLA ⟨33,37,9,5,76,some 412,642259,[os_5_109, os_5_17601],.marked⟩) (L0 (e0:=33) (e1:=37) (c:=9) (a:=5) (s0:=413) Leaves.lbank_33_5_4_413 Leaves.lbank_33_5_4_413_ok 448569 42431 Leaves.lf_33_5_4_413)))
+private theorem b38_1 : T 38 41 13 1 0 := (join (PL ⟨38,41,13,1,0,some 126,128451,[],.affine⟩) (L0 (e0:=38) (e1:=41) (c:=13) (a:=1) (s0:=127) Leaves.lbank_38_1_12_127 Leaves.lbank_38_1_12_127_ok 473337 17663 Leaves.lf_38_1_12_127))
+private theorem b38_2 : T 38 41 13 2 0 := (join (O2 38 41 13 2 0 78) (join (PL ⟨38,41,13,2,79,some 150,256903,[os_2_159],.marked⟩) (L0 (e0:=38) (e1:=41) (c:=13) (a:=2) (s0:=151) Leaves.lbank_38_2_11_145 Leaves.lbank_38_2_11_145_ok 469389 21611 Leaves.lf_38_2_11_145)))
+private theorem b38_3 : T 38 41 13 3 0 := (join (O2 38 41 13 3 0 78) (join (PL ⟨38,41,13,3,79,some 182,385355,[os_3_159],.marked⟩) (L0 (e0:=38) (e1:=41) (c:=13) (a:=3) (s0:=183) Leaves.lbank_38_3_10_163 Leaves.lbank_38_3_10_163_ok 463418 27582 Leaves.lf_38_3_10_163)))
+private theorem b38_4 : T 38 41 13 4 0 := (join (O2 38 41 13 4 0 78) (join (PL ⟨38,41,13,4,79,some 218,513807,[os_4_159],.marked⟩) (L0 (e0:=38) (e1:=41) (c:=13) (a:=4) (s0:=219) Leaves.lbank_38_4_9_181 Leaves.lbank_38_4_9_181_ok 453612 37388 Leaves.lf_38_4_9_181)))
+private theorem b38_5 : T 38 41 13 5 0 := (join (O2 38 41 13 5 0 75) (join (PLA ⟨38,41,13,5,76,some 256,642259,[os_5_125, os_5_17601],.marked⟩) (L0 (e0:=38) (e1:=41) (c:=13) (a:=5) (s0:=257) Leaves.lbank_38_5_8_181 Leaves.lbank_38_5_8_181_ok 448569 42431 Leaves.lf_38_5_8_181)))
+private theorem b42_1 : T 42 44 16 1 0 := (join (PL ⟨42,44,16,1,0,some 110,128451,[],.affine⟩) (L0 (e0:=42) (e1:=44) (c:=16) (a:=1) (s0:=111) Leaves.lbank_42_1_15_109 Leaves.lbank_42_1_15_109_ok 472192 18808 Leaves.lf_42_1_15_109))
+private theorem b42_2 : T 42 44 16 2 0 := (join (O2 42 44 16 2 0 78) (join (PL ⟨42,44,16,2,79,some 128,256903,[os_2_159],.marked⟩) (L0 (e0:=42) (e1:=44) (c:=16) (a:=2) (s0:=129) Leaves.lbank_42_2_14_127 Leaves.lbank_42_2_14_127_ok 466615 24385 Leaves.lf_42_2_14_127)))
+private theorem b42_3 : T 42 44 16 3 0 := (join (O2 42 44 16 3 0 78) (join (PL ⟨42,44,16,3,79,some 148,385355,[os_3_159],.marked⟩) (L0 (e0:=42) (e1:=44) (c:=16) (a:=3) (s0:=149) Leaves.lbank_42_3_13_127 Leaves.lbank_42_3_13_127_ok 462082 28918 Leaves.lf_42_3_13_127)))
+private theorem b42_4 : T 42 44 16 4 0 := (join (O2 42 44 16 4 0 78) (join (PL ⟨42,44,16,4,79,some 168,513807,[os_4_159],.marked⟩) (L0 (e0:=42) (e1:=44) (c:=16) (a:=4) (s0:=169) Leaves.lbank_42_4_12_127 Leaves.lbank_42_4_12_127_ok 461840 29160 Leaves.lf_42_4_12_127)))
+private theorem b42_5 : T 42 44 16 5 0 := (join (O2 42 44 16 5 0 73) (join (PLA ⟨42,44,16,5,74,some 192,642259,[os_5_141, os_5_17601],.marked⟩) (L0 (e0:=42) (e1:=44) (c:=16) (a:=5) (s0:=193) Leaves.lbank_42_5_11_127 Leaves.lbank_42_5_11_127_ok 460386 30614 Leaves.lf_42_5_11_127)))
+private theorem b45_1 : T 45 900 21 1 0 := (join (PL ⟨45,900,21,1,0,some 116,128451,[],.affine⟩) (L0 (e0:=45) (e1:=900) (c:=21) (a:=1) (s0:=117) Leaves.lbank_45_1_20_117 Leaves.lbank_45_1_20_117_ok 472192 18808 Leaves.lf_45_1_20_117))
+private theorem b45_2 : T 45 47 16 2 0 := (join (O2 45 47 16 2 0 78) (join (PL ⟨45,47,16,2,79,some 106,256903,[os_2_159],.marked⟩) (L0 (e0:=45) (e1:=47) (c:=16) (a:=2) (s0:=107) Leaves.lbank_45_2_14_107 Leaves.lbank_45_2_14_107_ok 469389 21611 Leaves.lf_45_2_14_107)))
+private theorem b48_2 : T 48 49 18 2 0 := (join (O2 48 49 18 2 0 78) (join (PL ⟨48,49,18,2,79,some 96,256903,[os_2_159],.surface⟩) (L0 (e0:=48) (e1:=49) (c:=18) (a:=2) (s0:=97) Leaves.lbank_48_2_16_97 Leaves.lbank_48_2_16_97_ok 469389 21611 Leaves.lf_48_2_16_97)))
+private theorem b50_2 : T 50 50 19 2 0 := (join (O2 50 50 19 2 0 78) (join (PL ⟨50,50,19,2,79,some 90,256903,[os_2_159],.surface⟩) (L0 (e0:=50) (e1:=50) (c:=19) (a:=2) (s0:=91) Leaves.lbank_50_2_17_91 Leaves.lbank_50_2_17_91_ok 471241 19759 Leaves.lf_50_2_17_91)))
+private theorem b51_2 : T 51 900 18 2 0 := (join (O2 51 900 18 2 0 78) (join (PL ⟨51,900,18,2,79,some 90,256903,[os_2_80, os_2_159],.surface⟩) (L0 (e0:=51) (e1:=900) (c:=18) (a:=2) (s0:=91) Leaves.lbank_51_2_16_91 Leaves.lbank_51_2_16_91_ok 471241 19759 Leaves.lf_51_2_16_91)))
+private theorem b45_3 : T 45 58 17 3 0 := (join (O2 45 58 17 3 0 78) (join (PLA ⟨45,58,17,3,79,some 118,385355,[os_3_151, os_3_90],.marked⟩) (L0 (e0:=45) (e1:=58) (c:=17) (a:=3) (s0:=119) Leaves.lbank_45_3_14_119 Leaves.lbank_45_3_14_119_ok 463418 27582 Leaves.lf_45_3_14_119)))
+private theorem b59_3 : T 59 900 16 3 0 := (join (O2 59 900 16 3 0 76) (L0 (e0:=59) (e1:=900) (c:=16) (a:=3) (s0:=77) Leaves.lbank_59_3_13_77 Leaves.lbank_59_3_13_77_ok 477651 13349 Leaves.lf_59_3_13_77))
+private theorem b45_4 : T 45 47 14 4 0 := (join (O2 45 47 14 4 0 78) (join (PL ⟨45,47,14,4,79,some 122,513807,[os_4_159],.marked⟩) (L0 (e0:=45) (e1:=47) (c:=14) (a:=4) (s0:=123) Leaves.lbank_45_4_10_123 Leaves.lbank_45_4_10_123_ok 462547 28453 Leaves.lf_45_4_10_123)))
+private theorem b48_4 : T 48 57 12 4 0 := (join (O2 48 57 12 4 0 78) (join (PL ⟨48,57,12,4,79,some 100,513807,[os_4_159],.marked⟩) (L0 (e0:=48) (e1:=57) (c:=12) (a:=4) (s0:=101) Leaves.lbank_48_4_8_101 Leaves.lbank_48_4_8_101_ok 470759 20241 Leaves.lf_48_4_8_101)))
+private theorem b58_4 : T 58 63 10 4 0 := (join (O2 58 63 10 4 0 78) (L0 (e0:=58) (e1:=63) (c:=10) (a:=4) (s0:=79) Leaves.lbank_58_4_6_79 Leaves.lbank_58_4_6_79_ok 476688 14312 Leaves.lf_58_4_6_79))
+private theorem b64_4 : T 64 70 10 4 0 := (join (O2 64 70 10 4 0 72) (L0 (e0:=64) (e1:=70) (c:=10) (a:=4) (s0:=73) Leaves.lbank_64_4_6_73 Leaves.lbank_64_4_6_73_ok 477639 13361 Leaves.lf_64_4_6_73))
+private theorem b71_4 : T 71 900 8 4 0 := (join (O2 71 900 8 4 0 66) (L0 (e0:=71) (e1:=900) (c:=8) (a:=4) (s0:=67) Leaves.lbank_71_4_4_67 Leaves.lbank_71_4_4_67_ok 477639 13361 Leaves.lf_71_4_4_67))
+private theorem b45_5 : T 45 49 11 5 0 := (join (O2 45 49 11 5 0 75) (join (PL ⟨45,49,11,5,76,some 124,642259,[os_5_151],.marked⟩) (L0 (e0:=45) (e1:=49) (c:=11) (a:=5) (s0:=125) Leaves.lbank_45_5_6_125 Leaves.lbank_45_5_6_125_ok 470024 20976 Leaves.lf_45_5_6_125)))
+private theorem b50_5 : T 50 54 9 5 0 := (join (O2 50 54 9 5 0 75) (join (PL ⟨50,54,9,5,76,some 98,642259,[os_5_151],.marked⟩) (L0 (e0:=50) (e1:=54) (c:=9) (a:=5) (s0:=99) Leaves.lbank_50_5_4_99 Leaves.lbank_50_5_4_99_ok 470024 20976 Leaves.lf_50_5_4_99)))
+private theorem b55_5 : T 55 63 8 5 0 := (join (O2 55 63 8 5 0 75) (join (PLA ⟨55,63,8,5,76,some 86,642259,[os_5_151, os_5_17411],.marked⟩) (L0 (e0:=55) (e1:=63) (c:=8) (a:=5) (s0:=87) Leaves.lbank_55_5_3_87 Leaves.lbank_55_5_3_87_ok 474461 16539 Leaves.lf_55_5_3_87)))
+private theorem b64_5 : T 64 69 7 5 0 := (join (O2 64 69 7 5 0 74) (L0 (e0:=64) (e1:=69) (c:=7) (a:=5) (s0:=75) Leaves.lbank_64_5_2_75 Leaves.lbank_64_5_2_75_ok 475671 15329 Leaves.lf_64_5_2_75))
+private theorem b70_5 : T 70 80 7 5 0 := (join (O2 70 80 7 5 0 68) (L0 (e0:=70) (e1:=80) (c:=7) (a:=5) (s0:=69) Leaves.lbank_70_5_2_69 Leaves.lbank_70_5_2_69_ok 475751 15249 Leaves.lf_70_5_2_69))
+private theorem b81_5 : T 81 900 6 5 0 := (join (O2 81 900 6 5 0 62) (L0 (e0:=81) (e1:=900) (c:=6) (a:=5) (s0:=63) Leaves.lbank_81_5_1_55 Leaves.lbank_81_5_1_55_ok 475702 15298 Leaves.lf_81_5_1_55))
+private theorem b55_6 : T 55 60 7 6 0 := (join (O2 55 60 7 6 0 68) (join (PLA ⟨55,60,7,6,69,some 90,770711,[os_6_131, os_6_17381],.marked⟩) (L0 (e0:=55) (e1:=60) (c:=7) (a:=6) (s0:=91) Leaves.lbank_55_6_1_91 Leaves.lbank_55_6_1_91_ok 466836 24164 Leaves.lf_55_6_1_91)))
+private theorem b61_6 : T 61 63 6 6 0 := (join (O2 61 63 6 6 0 68) (join (PLA ⟨61,63,6,6,69,some 78,770711,[os_6_131, os_6_17361],.marked⟩) (L0 (e0:=61) (e1:=63) (c:=6) (a:=6) (s0:=79) Leaves.lbank_61_6_0_79 Leaves.lbank_61_6_0_79_ok 466836 24164 Leaves.lf_61_6_0_79)))
+private theorem b64_6 : T 64 77 6 6 0 := (join (O2 64 77 6 6 0 68) (join (PL ⟨64,77,6,6,69,some 74,770711,[],.surface⟩) (L0 (e0:=64) (e1:=77) (c:=6) (a:=6) (s0:=75) Leaves.lbank_64_6_0_75 Leaves.lbank_64_6_0_75_ok 466836 24164 Leaves.lf_64_6_0_75)))
+private theorem b33_6 : Done env 2394 2619 target book_21 mWidY_21 mDeg_21 ⟨33,54,17,6,0,some 159⟩ := (Koala6978.Band78.OrdinaryRouteS2.seed_split (middle:=67) (O2 33 54 17 6 0 66) (PLA ⟨33,54,17,6,67,some 159,770711,[os_6_131, os_6_17521],.marked⟩))
+theorem catalogue : Catalogue book_21 mWidY_21 mDeg_21 where
+  p33_1 := b33_1
+  p33_2 := b33_2
+  p33_3 := b33_3
+  p33_4 := b33_4
+  p33_5 := b33_5
+  p38_1 := b38_1
+  p38_2 := b38_2
+  p38_3 := b38_3
+  p38_4 := b38_4
+  p38_5 := b38_5
+  p42_1 := b42_1
+  p42_2 := b42_2
+  p42_3 := b42_3
+  p42_4 := b42_4
+  p42_5 := b42_5
+  p45_1 := b45_1
+  p45_2 := b45_2
+  p48_2 := b48_2
+  p50_2 := b50_2
+  p51_2 := b51_2
+  p45_3 := b45_3
+  p59_3 := b59_3
+  p45_4 := b45_4
+  p48_4 := b48_4
+  p58_4 := b58_4
+  p64_4 := b64_4
+  p71_4 := b71_4
+  p45_5 := b45_5
+  p50_5 := b50_5
+  p55_5 := b55_5
+  p64_5 := b64_5
+  p70_5 := b70_5
+  p81_5 := b81_5
+  p55_6 := b55_6
+  p61_6 := b61_6
+  p64_6 := b64_6
+  p33_6 := b33_6
+end Book_21
+end
+end Koala6978.Mid80.Books
+set_option Elab.async false
+set_option autoImplicit true
+set_option maxHeartbeats 0
+set_option maxRecDepth 25000
+
+namespace Koala6978.Mid80.Books
+noncomputable section
+
+open Finset Polynomial
+open K1 (K I p)
+open K1_14 (L Shape)
+open K1_14_1 (PoleData CRTLift poleProduct MarkResidues)
+open _root_.Lower6960 _root_.Research6969 Research6966
+open Far6969RescueGeometry (Model Family)
+open JointLedger (Book)
+open Koala6978.Band78.PacketS2 (Packet)
+open Koala6978.Band78.OrdinaryBoundsS2 (Source)
+open Koala6978.Band78.OrdinaryCellS2 (Row)
+open Koala6978.Band78.OrdinaryRouteS2 (Context Done Tail plain power_rect_bank join)
+open Koala6978.Band78.OrdinaryCompleteS2 (pricesS2 count_small_s2)
+
+open Koala6978.Mid80.OrdSources
+open Koala6978.Mid80
+open scoped Classical
+
+def book_27 : Book := ⟨136298637056866222, 10871, 5000000000000, 1490000000000⟩
+abbrev mWidY_27 : ℕ := 7230
+abbrev mDeg_27 : ℕ := 900
+
+namespace Book_27
+private abbrev T := Tail env 2394 2619 target book_27 mWidY_27 mDeg_27
+private theorem PL (b : Row env 2394 2619)
+    (ok : b.check target book_27 mWidY_27 mDeg_27 := by decide +kernel)
+    (wt : b.weight ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2619 b.graph := by decide)
+    (fr : Koala6978.Band78.OrdinaryRouteS2.Free b.method := by decide) :
+    Done env 2394 2619 target book_27 mWidY_27 mDeg_27 (Koala6978.Band78.OrdinaryRouteS2.region b) := plain b ok wt fr
+private theorem PLA (b : Row env 2394 2619)
+    (ok : b.axisCheck2394 target book_27 mWidY_27 mDeg_27 := by decide +kernel)
+    (wt : b.weight ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2619 b.graph := by decide) :
+    Done env 2394 2619 target book_27 mWidY_27 mDeg_27 (Koala6978.Band78.OrdinaryRouteS2.region b) := Koala6978.Band78.OrdinaryRouteS2.plain_axis2394 b ok wt
+private theorem LF (r : Koala6978.Band78.OrdinaryRouteS2.Region) (bk : P1_7.Bank) (rk : P3_7_1.BankOK bk) (wt loS shS : ℕ) {ends : List ℕ}
+    (cert : PhysicalWindow.Cover (_root_.Research6966.Leaf86.Positive (Koala6978.Band78.RectPowerS2.entryOfBank bk r.gradeLo r.graph (r.content - r.graph) r.lowSeed wt loS shS)) 2619 2394 ends)
+    (fB : Research6966.TerminalBanks.inside bk.shape env := by unfold Research6966.TerminalBanks.inside; decide)
+    (h1 : wt ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2619 r.graph := by decide)
+    (h2 : loS + shS ≤ bk.shape.U := by decide) (h3 : 0 < r.gradeLo := by decide)
+    (h4 : 2 * r.graph - 1 < r.gradeLo - (r.content - r.graph) := by decide) (h5 : r.graph ≤ r.content := by decide)
+    (h6 : bk.shape.B * (131071 - 2394) ≤ bk.shape.m * 179516 := by decide) (h7 : bk.shape.J < 131071 - 2619 := by decide)
+    (h8 : bk.shape.m * 179516 < K1.p := by decide) (h9 : 0 < bk.shape.m * 179516 := by decide) :
+    Done env 2394 2619 target book_27 mWidY_27 mDeg_27 r :=
+  power_rect_bank (env := env) (first := 2394) (last := 2619) (target := target) (m := book_27) (mWidY := mWidY_27) (g := mDeg_27) r bk rk fB wt loS shS h1 h2 cert h3 h4 h5 h6 h7 h8 h9
+private theorem O2 (e0 e1 c a s0 s1 : ℕ)
+    (h1 : 2 ≤ a := by decide) (h2 : a ≤ 7 := by decide) (h3 : 1 ≤ s1 := by decide) (h4 : s1 ≤ 78 := by decide)
+    (h5 : order2Check book_27 mWidY_27 mDeg_27 e0 c a s1 = true := by decide +kernel) :
+    Done env 2394 2619 target book_27 mWidY_27 mDeg_27 ⟨e0, e1, c, a, s0, some s1⟩ :=
+  o2_seg (m := book_27) (mWidY := mWidY_27) (g := mDeg_27) (eLo := e0) (eHi := e1) (ct := c) (a := a) (sLo := s0) (sHi := s1) h1 h2 h3 h4 h5
+private theorem L0 {e0 e1 c a s0 : ℕ} (bk : P1_7.Bank) (rk : P3_7_1.BankOK bk) (loS shS : ℕ) {ends : List ℕ}
+    (cert : PhysicalWindow.Cover (_root_.Research6966.Leaf86.Positive (Koala6978.Band78.RectPowerS2.entryOfBank bk e0 a (c - a) s0 (a * 128452 - 1) loS shS)) 2619 2394 ends)
+    (fB : Research6966.TerminalBanks.inside bk.shape env := by unfold Research6966.TerminalBanks.inside; decide)
+    (h1 : a * 128452 - 1 ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2619 a := by decide)
+    (h2 : loS + shS ≤ bk.shape.U := by decide) (h3 : 0 < e0 := by decide)
+    (h4 : 2 * a - 1 < e0 - (c - a) := by decide) (h5 : a ≤ c := by decide)
+    (h6 : bk.shape.B * (131071 - 2394) ≤ bk.shape.m * 179516 := by decide) (h7 : bk.shape.J < 131071 - 2619 := by decide)
+    (h8 : bk.shape.m * 179516 < K1.p := by decide) (h9 : 0 < bk.shape.m * 179516 := by decide) : T e0 e1 c a s0 :=
+  LF ⟨e0,e1,c,a,s0,none⟩ bk rk (a * 128452 - 1) loS shS cert fB h1 h2 h3 h4 h5 h6 h7 h8 h9
+private theorem b33_1 : T 33 37 9 1 0 := (join (PL ⟨33,37,9,1,0,some 146,128451,[],.affine⟩) (L0 (e0:=33) (e1:=37) (c:=9) (a:=1) (s0:=147) Leaves.lbank_33_1_8_147 Leaves.lbank_33_1_8_147_ok 473337 17663 Leaves.lf_33_1_8_147))
+private theorem b33_2 : T 33 37 9 2 0 := (join (O2 33 37 9 2 0 78) (join (PL ⟨33,37,9,2,79,some 184,256903,[os_2_159],.marked⟩) (L0 (e0:=33) (e1:=37) (c:=9) (a:=2) (s0:=185) Leaves.lbank_33_2_7_185 Leaves.lbank_33_2_7_185_ok 469389 21611 Leaves.lf_33_2_7_185)))
+private theorem b33_3 : T 33 37 9 3 0 := (join (O2 33 37 9 3 0 78) (join (PL ⟨33,37,9,3,79,some 238,385355,[os_3_159],.marked⟩) (L0 (e0:=33) (e1:=37) (c:=9) (a:=3) (s0:=239) Leaves.lbank_33_3_6_239 Leaves.lbank_33_3_6_239_ok 463418 27582 Leaves.lf_33_3_6_239)))
+private theorem b33_4 : T 33 37 9 4 0 := (join (O2 33 37 9 4 0 78) (join (PL ⟨33,37,9,4,79,some 310,513807,[os_4_159],.marked⟩) (L0 (e0:=33) (e1:=37) (c:=9) (a:=4) (s0:=311) Leaves.lbank_33_4_5_311 Leaves.lbank_33_4_5_311_ok 453612 37388 Leaves.lf_33_4_5_311)))
+private theorem b33_5 : T 33 37 9 5 0 := (join (O2 33 37 9 5 0 76) (join (PLA ⟨33,37,9,5,77,some 412,642259,[os_5_109, os_5_17601],.marked⟩) (L0 (e0:=33) (e1:=37) (c:=9) (a:=5) (s0:=413) Leaves.lbank_33_5_4_413 Leaves.lbank_33_5_4_413_ok 448569 42431 Leaves.lf_33_5_4_413)))
+private theorem b38_1 : T 38 41 13 1 0 := (join (PL ⟨38,41,13,1,0,some 126,128451,[],.affine⟩) (L0 (e0:=38) (e1:=41) (c:=13) (a:=1) (s0:=127) Leaves.lbank_38_1_12_127 Leaves.lbank_38_1_12_127_ok 473337 17663 Leaves.lf_38_1_12_127))
+private theorem b38_2 : T 38 41 13 2 0 := (join (O2 38 41 13 2 0 78) (join (PL ⟨38,41,13,2,79,some 150,256903,[os_2_159],.marked⟩) (L0 (e0:=38) (e1:=41) (c:=13) (a:=2) (s0:=151) Leaves.lbank_38_2_11_145 Leaves.lbank_38_2_11_145_ok 469389 21611 Leaves.lf_38_2_11_145)))
+private theorem b38_3 : T 38 41 13 3 0 := (join (O2 38 41 13 3 0 78) (join (PL ⟨38,41,13,3,79,some 182,385355,[os_3_159],.marked⟩) (L0 (e0:=38) (e1:=41) (c:=13) (a:=3) (s0:=183) Leaves.lbank_38_3_10_163 Leaves.lbank_38_3_10_163_ok 463418 27582 Leaves.lf_38_3_10_163)))
+private theorem b38_4 : T 38 41 13 4 0 := (join (O2 38 41 13 4 0 78) (join (PL ⟨38,41,13,4,79,some 218,513807,[os_4_159],.marked⟩) (L0 (e0:=38) (e1:=41) (c:=13) (a:=4) (s0:=219) Leaves.lbank_38_4_9_181 Leaves.lbank_38_4_9_181_ok 453612 37388 Leaves.lf_38_4_9_181)))
+private theorem b38_5 : T 38 41 13 5 0 := (join (O2 38 41 13 5 0 76) (join (PLA ⟨38,41,13,5,77,some 256,642259,[os_5_125, os_5_17601],.marked⟩) (L0 (e0:=38) (e1:=41) (c:=13) (a:=5) (s0:=257) Leaves.lbank_38_5_8_181 Leaves.lbank_38_5_8_181_ok 448569 42431 Leaves.lf_38_5_8_181)))
+private theorem b42_1 : T 42 44 16 1 0 := (join (PL ⟨42,44,16,1,0,some 110,128451,[],.affine⟩) (L0 (e0:=42) (e1:=44) (c:=16) (a:=1) (s0:=111) Leaves.lbank_42_1_15_109 Leaves.lbank_42_1_15_109_ok 472192 18808 Leaves.lf_42_1_15_109))
+private theorem b42_2 : T 42 44 16 2 0 := (join (O2 42 44 16 2 0 78) (join (PL ⟨42,44,16,2,79,some 128,256903,[os_2_159],.marked⟩) (L0 (e0:=42) (e1:=44) (c:=16) (a:=2) (s0:=129) Leaves.lbank_42_2_14_127 Leaves.lbank_42_2_14_127_ok 466615 24385 Leaves.lf_42_2_14_127)))
+private theorem b42_3 : T 42 44 16 3 0 := (join (O2 42 44 16 3 0 78) (join (PL ⟨42,44,16,3,79,some 148,385355,[os_3_159],.marked⟩) (L0 (e0:=42) (e1:=44) (c:=16) (a:=3) (s0:=149) Leaves.lbank_42_3_13_127 Leaves.lbank_42_3_13_127_ok 462082 28918 Leaves.lf_42_3_13_127)))
+private theorem b42_4 : T 42 44 16 4 0 := (join (O2 42 44 16 4 0 78) (join (PL ⟨42,44,16,4,79,some 168,513807,[os_4_159],.marked⟩) (L0 (e0:=42) (e1:=44) (c:=16) (a:=4) (s0:=169) Leaves.lbank_42_4_12_127 Leaves.lbank_42_4_12_127_ok 461840 29160 Leaves.lf_42_4_12_127)))
+private theorem b42_5 : T 42 44 16 5 0 := (join (O2 42 44 16 5 0 74) (join (PL ⟨42,44,16,5,75,some 192,642259,[os_5_151],.marked⟩) (L0 (e0:=42) (e1:=44) (c:=16) (a:=5) (s0:=193) Leaves.lbank_42_5_11_127 Leaves.lbank_42_5_11_127_ok 460386 30614 Leaves.lf_42_5_11_127)))
+private theorem b45_1 : T 45 900 21 1 0 := (join (PL ⟨45,900,21,1,0,some 116,128451,[],.affine⟩) (L0 (e0:=45) (e1:=900) (c:=21) (a:=1) (s0:=117) Leaves.lbank_45_1_20_117 Leaves.lbank_45_1_20_117_ok 472192 18808 Leaves.lf_45_1_20_117))
+private theorem b45_2 : T 45 47 16 2 0 := (join (O2 45 47 16 2 0 78) (join (PL ⟨45,47,16,2,79,some 106,256903,[os_2_159],.marked⟩) (L0 (e0:=45) (e1:=47) (c:=16) (a:=2) (s0:=107) Leaves.lbank_45_2_14_107 Leaves.lbank_45_2_14_107_ok 469389 21611 Leaves.lf_45_2_14_107)))
+private theorem b48_2 : T 48 49 18 2 0 := (join (O2 48 49 18 2 0 78) (join (PL ⟨48,49,18,2,79,some 96,256903,[os_2_159],.surface⟩) (L0 (e0:=48) (e1:=49) (c:=18) (a:=2) (s0:=97) Leaves.lbank_48_2_16_97 Leaves.lbank_48_2_16_97_ok 469389 21611 Leaves.lf_48_2_16_97)))
+private theorem b50_2 : T 50 50 19 2 0 := (join (O2 50 50 19 2 0 78) (join (PL ⟨50,50,19,2,79,some 90,256903,[os_2_159],.surface⟩) (L0 (e0:=50) (e1:=50) (c:=19) (a:=2) (s0:=91) Leaves.lbank_50_2_17_91 Leaves.lbank_50_2_17_91_ok 471241 19759 Leaves.lf_50_2_17_91)))
+private theorem b51_2 : T 51 900 18 2 0 := (join (O2 51 900 18 2 0 78) (join (PL ⟨51,900,18,2,79,some 90,256903,[os_2_80, os_2_159],.surface⟩) (L0 (e0:=51) (e1:=900) (c:=18) (a:=2) (s0:=91) Leaves.lbank_51_2_16_91 Leaves.lbank_51_2_16_91_ok 471241 19759 Leaves.lf_51_2_16_91)))
+private theorem b45_3 : T 45 58 17 3 0 := (join (O2 45 58 17 3 0 78) (join (PLA ⟨45,58,17,3,79,some 118,385355,[os_3_151, os_3_90],.marked⟩) (L0 (e0:=45) (e1:=58) (c:=17) (a:=3) (s0:=119) Leaves.lbank_45_3_14_119 Leaves.lbank_45_3_14_119_ok 463418 27582 Leaves.lf_45_3_14_119)))
+private theorem b59_3 : T 59 900 16 3 0 := (join (O2 59 900 16 3 0 76) (L0 (e0:=59) (e1:=900) (c:=16) (a:=3) (s0:=77) Leaves.lbank_59_3_13_77 Leaves.lbank_59_3_13_77_ok 477651 13349 Leaves.lf_59_3_13_77))
+private theorem b45_4 : T 45 47 14 4 0 := (join (O2 45 47 14 4 0 78) (join (PL ⟨45,47,14,4,79,some 122,513807,[os_4_159],.marked⟩) (L0 (e0:=45) (e1:=47) (c:=14) (a:=4) (s0:=123) Leaves.lbank_45_4_10_123 Leaves.lbank_45_4_10_123_ok 462547 28453 Leaves.lf_45_4_10_123)))
+private theorem b48_4 : T 48 57 12 4 0 := (join (O2 48 57 12 4 0 78) (join (PL ⟨48,57,12,4,79,some 100,513807,[os_4_159],.marked⟩) (L0 (e0:=48) (e1:=57) (c:=12) (a:=4) (s0:=101) Leaves.lbank_48_4_8_101 Leaves.lbank_48_4_8_101_ok 470759 20241 Leaves.lf_48_4_8_101)))
+private theorem b58_4 : T 58 63 10 4 0 := (join (O2 58 63 10 4 0 78) (L0 (e0:=58) (e1:=63) (c:=10) (a:=4) (s0:=79) Leaves.lbank_58_4_6_79 Leaves.lbank_58_4_6_79_ok 476688 14312 Leaves.lf_58_4_6_79))
+private theorem b64_4 : T 64 70 10 4 0 := (join (O2 64 70 10 4 0 72) (L0 (e0:=64) (e1:=70) (c:=10) (a:=4) (s0:=73) Leaves.lbank_64_4_6_73 Leaves.lbank_64_4_6_73_ok 477639 13361 Leaves.lf_64_4_6_73))
+private theorem b71_4 : T 71 900 8 4 0 := (join (O2 71 900 8 4 0 66) (L0 (e0:=71) (e1:=900) (c:=8) (a:=4) (s0:=67) Leaves.lbank_71_4_4_67 Leaves.lbank_71_4_4_67_ok 477639 13361 Leaves.lf_71_4_4_67))
+private theorem b45_5 : T 45 49 11 5 0 := (join (O2 45 49 11 5 0 76) (join (PL ⟨45,49,11,5,77,some 124,642259,[os_5_151],.marked⟩) (L0 (e0:=45) (e1:=49) (c:=11) (a:=5) (s0:=125) Leaves.lbank_45_5_6_125 Leaves.lbank_45_5_6_125_ok 470024 20976 Leaves.lf_45_5_6_125)))
+private theorem b50_5 : T 50 54 9 5 0 := (join (O2 50 54 9 5 0 76) (join (PL ⟨50,54,9,5,77,some 98,642259,[os_5_151],.marked⟩) (L0 (e0:=50) (e1:=54) (c:=9) (a:=5) (s0:=99) Leaves.lbank_50_5_4_99 Leaves.lbank_50_5_4_99_ok 470024 20976 Leaves.lf_50_5_4_99)))
+private theorem b55_5 : T 55 63 8 5 0 := (join (O2 55 63 8 5 0 76) (join (PLA ⟨55,63,8,5,77,some 86,642259,[os_5_151, os_5_17411],.marked⟩) (L0 (e0:=55) (e1:=63) (c:=8) (a:=5) (s0:=87) Leaves.lbank_55_5_3_87 Leaves.lbank_55_5_3_87_ok 474461 16539 Leaves.lf_55_5_3_87)))
+private theorem b64_5 : T 64 69 7 5 0 := (join (O2 64 69 7 5 0 74) (L0 (e0:=64) (e1:=69) (c:=7) (a:=5) (s0:=75) Leaves.lbank_64_5_2_75 Leaves.lbank_64_5_2_75_ok 475671 15329 Leaves.lf_64_5_2_75))
+private theorem b70_5 : T 70 80 7 5 0 := (join (O2 70 80 7 5 0 68) (L0 (e0:=70) (e1:=80) (c:=7) (a:=5) (s0:=69) Leaves.lbank_70_5_2_69 Leaves.lbank_70_5_2_69_ok 475751 15249 Leaves.lf_70_5_2_69))
+private theorem b81_5 : T 81 900 6 5 0 := (join (O2 81 900 6 5 0 62) (L0 (e0:=81) (e1:=900) (c:=6) (a:=5) (s0:=63) Leaves.lbank_81_5_1_55 Leaves.lbank_81_5_1_55_ok 475702 15298 Leaves.lf_81_5_1_55))
+private theorem b55_6 : T 55 60 7 6 0 := (join (O2 55 60 7 6 0 69) (join (PL ⟨55,60,7,6,70,some 90,770711,[os_6_141],.marked⟩) (L0 (e0:=55) (e1:=60) (c:=7) (a:=6) (s0:=91) Leaves.lbank_55_6_1_91 Leaves.lbank_55_6_1_91_ok 466836 24164 Leaves.lf_55_6_1_91)))
+private theorem b61_6 : T 61 63 6 6 0 := (join (O2 61 63 6 6 0 69) (join (PLA ⟨61,63,6,6,70,some 78,770711,[os_6_141, os_6_17381],.marked⟩) (L0 (e0:=61) (e1:=63) (c:=6) (a:=6) (s0:=79) Leaves.lbank_61_6_0_79 Leaves.lbank_61_6_0_79_ok 466836 24164 Leaves.lf_61_6_0_79)))
+private theorem b64_6 : T 64 77 6 6 0 := (join (O2 64 77 6 6 0 69) (join (PL ⟨64,77,6,6,70,some 74,770711,[],.surface⟩) (L0 (e0:=64) (e1:=77) (c:=6) (a:=6) (s0:=75) Leaves.lbank_64_6_0_75 Leaves.lbank_64_6_0_75_ok 466836 24164 Leaves.lf_64_6_0_75)))
+private theorem b33_6 : Done env 2394 2619 target book_27 mWidY_27 mDeg_27 ⟨33,54,17,6,0,some 159⟩ := (Koala6978.Band78.OrdinaryRouteS2.seed_split (middle:=68) (O2 33 54 17 6 0 67) (PLA ⟨33,54,17,6,68,some 159,770711,[os_6_131, os_6_17521],.marked⟩))
+theorem catalogue : Catalogue book_27 mWidY_27 mDeg_27 where
+  p33_1 := b33_1
+  p33_2 := b33_2
+  p33_3 := b33_3
+  p33_4 := b33_4
+  p33_5 := b33_5
+  p38_1 := b38_1
+  p38_2 := b38_2
+  p38_3 := b38_3
+  p38_4 := b38_4
+  p38_5 := b38_5
+  p42_1 := b42_1
+  p42_2 := b42_2
+  p42_3 := b42_3
+  p42_4 := b42_4
+  p42_5 := b42_5
+  p45_1 := b45_1
+  p45_2 := b45_2
+  p48_2 := b48_2
+  p50_2 := b50_2
+  p51_2 := b51_2
+  p45_3 := b45_3
+  p59_3 := b59_3
+  p45_4 := b45_4
+  p48_4 := b48_4
+  p58_4 := b58_4
+  p64_4 := b64_4
+  p71_4 := b71_4
+  p45_5 := b45_5
+  p50_5 := b50_5
+  p55_5 := b55_5
+  p64_5 := b64_5
+  p70_5 := b70_5
+  p81_5 := b81_5
+  p55_6 := b55_6
+  p61_6 := b61_6
+  p64_6 := b64_6
+  p33_6 := b33_6
+end Book_27
+end
+end Koala6978.Mid80.Books
+set_option Elab.async false
+set_option autoImplicit true
+set_option maxHeartbeats 0
+set_option maxRecDepth 25000
+
+namespace Koala6978.Mid80.Books
+noncomputable section
+
+open Finset Polynomial
+open K1 (K I p)
+open K1_14 (L Shape)
+open K1_14_1 (PoleData CRTLift poleProduct MarkResidues)
+open _root_.Lower6960 _root_.Research6969 Research6966
+open Far6969RescueGeometry (Model Family)
+open JointLedger (Book)
+open Koala6978.Band78.PacketS2 (Packet)
+open Koala6978.Band78.OrdinaryBoundsS2 (Source)
+open Koala6978.Band78.OrdinaryCellS2 (Row)
+open Koala6978.Band78.OrdinaryRouteS2 (Context Done Tail plain power_rect_bank join)
+open Koala6978.Band78.OrdinaryCompleteS2 (pricesS2 count_small_s2)
+
+open Koala6978.Mid80.OrdSources
+open Koala6978.Mid80
+open scoped Classical
+
+def book_33 : Book := ⟨132847390677418462, 11051, 5000000000000, 1490000000000⟩
+abbrev mWidY_33 : ℕ := 7410
 abbrev mDeg_33 : ℕ := 900
 
 namespace Book_33
-private abbrev T := Tail env 2401 2575 target book_33 mWidY_33 mDeg_33
-private theorem PL (b : Row env 2401 2575)
+private abbrev T := Tail env 2394 2619 target book_33 mWidY_33 mDeg_33
+private theorem PL (b : Row env 2394 2619)
     (ok : b.check target book_33 mWidY_33 mDeg_33 := by decide +kernel)
-    (wt : b.weight ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2575 b.graph := by decide)
+    (wt : b.weight ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2619 b.graph := by decide)
     (fr : Koala6978.Band78.OrdinaryRouteS2.Free b.method := by decide) :
-    Done env 2401 2575 target book_33 mWidY_33 mDeg_33 (Koala6978.Band78.OrdinaryRouteS2.region b) := plain b ok wt fr
+    Done env 2394 2619 target book_33 mWidY_33 mDeg_33 (Koala6978.Band78.OrdinaryRouteS2.region b) := plain b ok wt fr
+private theorem PLA (b : Row env 2394 2619)
+    (ok : b.axisCheck2394 target book_33 mWidY_33 mDeg_33 := by decide +kernel)
+    (wt : b.weight ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2619 b.graph := by decide) :
+    Done env 2394 2619 target book_33 mWidY_33 mDeg_33 (Koala6978.Band78.OrdinaryRouteS2.region b) := Koala6978.Band78.OrdinaryRouteS2.plain_axis2394 b ok wt
 private theorem LF (r : Koala6978.Band78.OrdinaryRouteS2.Region) (bk : P1_7.Bank) (rk : P3_7_1.BankOK bk) (wt loS shS : ℕ) {ends : List ℕ}
-    (cert : PhysicalWindow.Cover (_root_.Research6966.Leaf86.Positive (Koala6978.Band78.RectPowerS2.entryOfBank bk r.gradeLo r.graph (r.content - r.graph) r.lowSeed wt loS shS)) 2575 2401 ends)
+    (cert : PhysicalWindow.Cover (_root_.Research6966.Leaf86.Positive (Koala6978.Band78.RectPowerS2.entryOfBank bk r.gradeLo r.graph (r.content - r.graph) r.lowSeed wt loS shS)) 2619 2394 ends)
     (fB : Research6966.TerminalBanks.inside bk.shape env := by unfold Research6966.TerminalBanks.inside; decide)
-    (h1 : wt ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2575 r.graph := by decide)
+    (h1 : wt ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2619 r.graph := by decide)
     (h2 : loS + shS ≤ bk.shape.U := by decide) (h3 : 0 < r.gradeLo := by decide)
     (h4 : 2 * r.graph - 1 < r.gradeLo - (r.content - r.graph) := by decide) (h5 : r.graph ≤ r.content := by decide)
-    (h6 : bk.shape.B * (131071 - 2401) ≤ bk.shape.m * 179555 := by decide) (h7 : bk.shape.J < 131071 - 2575 := by decide)
-    (h8 : bk.shape.m * 179555 < K1.p := by decide) (h9 : 0 < bk.shape.m * 179555 := by decide) :
-    Done env 2401 2575 target book_33 mWidY_33 mDeg_33 r :=
-  power_rect_bank (env := env) (first := 2401) (last := 2575) (target := target) (m := book_33) (mWidY := mWidY_33) (g := mDeg_33) r bk rk fB wt loS shS h1 h2 cert h3 h4 h5 h6 h7 h8 h9
+    (h6 : bk.shape.B * (131071 - 2394) ≤ bk.shape.m * 179516 := by decide) (h7 : bk.shape.J < 131071 - 2619 := by decide)
+    (h8 : bk.shape.m * 179516 < K1.p := by decide) (h9 : 0 < bk.shape.m * 179516 := by decide) :
+    Done env 2394 2619 target book_33 mWidY_33 mDeg_33 r :=
+  power_rect_bank (env := env) (first := 2394) (last := 2619) (target := target) (m := book_33) (mWidY := mWidY_33) (g := mDeg_33) r bk rk fB wt loS shS h1 h2 cert h3 h4 h5 h6 h7 h8 h9
 private theorem O2 (e0 e1 c a s0 s1 : ℕ)
-    (h1 : 2 ≤ a := by decide) (h2 : a ≤ 7 := by decide) (h3 : 1 ≤ s1 := by decide) (h4 : s1 ≤ 55 := by decide)
+    (h1 : 2 ≤ a := by decide) (h2 : a ≤ 7 := by decide) (h3 : 1 ≤ s1 := by decide) (h4 : s1 ≤ 78 := by decide)
     (h5 : order2Check book_33 mWidY_33 mDeg_33 e0 c a s1 = true := by decide +kernel) :
-    Done env 2401 2575 target book_33 mWidY_33 mDeg_33 ⟨e0, e1, c, a, s0, some s1⟩ :=
+    Done env 2394 2619 target book_33 mWidY_33 mDeg_33 ⟨e0, e1, c, a, s0, some s1⟩ :=
   o2_seg (m := book_33) (mWidY := mWidY_33) (g := mDeg_33) (eLo := e0) (eHi := e1) (ct := c) (a := a) (sLo := s0) (sHi := s1) h1 h2 h3 h4 h5
 private theorem L0 {e0 e1 c a s0 : ℕ} (bk : P1_7.Bank) (rk : P3_7_1.BankOK bk) (loS shS : ℕ) {ends : List ℕ}
-    (cert : PhysicalWindow.Cover (_root_.Research6966.Leaf86.Positive (Koala6978.Band78.RectPowerS2.entryOfBank bk e0 a (c - a) s0 (a * 128496 - 1) loS shS)) 2575 2401 ends)
+    (cert : PhysicalWindow.Cover (_root_.Research6966.Leaf86.Positive (Koala6978.Band78.RectPowerS2.entryOfBank bk e0 a (c - a) s0 (a * 128452 - 1) loS shS)) 2619 2394 ends)
     (fB : Research6966.TerminalBanks.inside bk.shape env := by unfold Research6966.TerminalBanks.inside; decide)
-    (h1 : a * 128496 - 1 ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2575 a := by decide)
+    (h1 : a * 128452 - 1 ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2619 a := by decide)
     (h2 : loS + shS ≤ bk.shape.U := by decide) (h3 : 0 < e0 := by decide)
     (h4 : 2 * a - 1 < e0 - (c - a) := by decide) (h5 : a ≤ c := by decide)
-    (h6 : bk.shape.B * (131071 - 2401) ≤ bk.shape.m * 179555 := by decide) (h7 : bk.shape.J < 131071 - 2575 := by decide)
-    (h8 : bk.shape.m * 179555 < K1.p := by decide) (h9 : 0 < bk.shape.m * 179555 := by decide) : T e0 e1 c a s0 :=
-  LF ⟨e0,e1,c,a,s0,none⟩ bk rk (a * 128496 - 1) loS shS cert fB h1 h2 h3 h4 h5 h6 h7 h8 h9
-private theorem b34_1 : T 34 37 15 1 0 := (join (PL ⟨34,37,15,1,0,some 172,128495,[],.affine⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=1) (s0:=173) Leaves.lbank_34_1_14_173 Leaves.lbank_34_1_14_173_ok 468729 22271 Leaves.lf_34_1_14_173))
-private theorem b34_2 : T 34 37 15 2 0 := (join (PL ⟨34,37,15,2,0,some 67,256991,[],.surface⟩) (join (PL ⟨34,37,15,2,68,some 213,256991,[os_2_358, os_2_3221],.marked⟩) (join (PL ⟨34,37,15,2,214,some 216,256991,[os_2_41, os_2_87],.marked⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=2) (s0:=217) Leaves.lbank_34_2_13_217 Leaves.lbank_34_2_13_217_ok 461909 29091 Leaves.lf_34_2_13_217))))
-private theorem b34_3 : T 34 37 15 3 0 := (join (O2 34 37 15 3 0 55) (join (PL ⟨34,37,15,3,56,some 195,385487,[os_3_1719, os_3_4517],.marked⟩) (join (PL ⟨34,37,15,3,196,some 266,385487,[os_3_2158, os_3_345],.marked⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=3) (s0:=267) Leaves.lbank_34_3_12_267 Leaves.lbank_34_3_12_267_ok 452756 38244 Leaves.lf_34_3_12_267))))
-private theorem b34_4 : T 34 37 15 4 0 := (join (O2 34 37 15 4 0 55) (join (PL ⟨34,37,15,4,56,some 260,513983,[os_4_6108, os_4_6109],.marked⟩) (join (PL ⟨34,37,15,4,261,some 312,513983,[os_4_4346, os_4_3418],.marked⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=4) (s0:=313) Leaves.lbank_34_4_11_313 Leaves.lbank_34_4_11_313_ok 438904 52096 Leaves.lf_34_4_11_313))))
-private theorem b34_5 : T 34 37 15 5 0 := (join (O2 34 37 15 5 0 55) (join (PL ⟨34,37,15,5,56,some 314,642479,[os_5_6312, os_5_6313],.marked⟩) (join (PL ⟨34,37,15,5,315,some 410,642479,[os_5_3754, os_5_800],.marked⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=5) (s0:=411) Leaves.lbank_34_5_10_411 Leaves.lbank_34_5_10_411_ok 426564 64436 Leaves.lf_34_5_10_411))))
-private theorem b34_6 : T 34 37 15 6 0 := (join (O2 34 37 15 6 0 51) (join (PL ⟨34,37,15,6,52,some 284,770975,[os_6_2499, os_6_3759],.marked⟩) (join (PL ⟨34,37,15,6,285,some 634,770975,[os_6_2371, os_6_61],.marked⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=6) (s0:=635) Leaves.lbank_34_6_9_635 Leaves.lbank_34_6_9_635_ok 408003 82997 Leaves.lf_34_6_9_635))))
-private theorem b34_7 : T 34 37 15 7 0 := (join (O2 34 37 15 7 0 46) (join (PL ⟨34,37,15,7,47,some 418,899471,[os_7_1978, os_7_1191],.marked⟩) (join (PL ⟨34,37,15,7,419,some 568,899471,[os_7_1495, os_7_9408],.marked⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=7) (s0:=569) Leaves.lbank_34_7_8_569 Leaves.lbank_34_7_8_569_ok 405665 85335 Leaves.lf_34_7_8_569))))
-private theorem b38_1 : T 38 44 16 1 0 := (join (PL ⟨38,44,16,1,0,some 124,128495,[],.affine⟩) (L0 (e0:=38) (e1:=44) (c:=16) (a:=1) (s0:=125) Leaves.lbank_38_1_15_125 Leaves.lbank_38_1_15_125_ok 470146 20854 Leaves.lf_38_1_15_125))
-private theorem b38_2 : T 38 44 16 2 0 := (join (PL ⟨38,44,16,2,0,some 66,256991,[],.surface⟩) (join (PL ⟨38,44,16,2,67,some 130,256991,[os_2_358, os_2_3221],.marked⟩) (join (PL ⟨38,44,16,2,131,some 144,256991,[os_2_41, os_2_87],.marked⟩) (L0 (e0:=38) (e1:=44) (c:=16) (a:=2) (s0:=145) Leaves.lbank_38_2_14_145 Leaves.lbank_38_2_14_145_ok 462973 28027 Leaves.lf_38_2_14_145))))
-private theorem b38_3 : T 38 44 16 3 0 := (join (O2 38 44 16 3 0 55) (join (PL ⟨38,44,16,3,56,some 118,385487,[os_3_1719, os_3_4517],.marked⟩) (join (PL ⟨38,44,16,3,119,some 156,385487,[os_3_2158, os_3_345],.marked⟩) (L0 (e0:=38) (e1:=44) (c:=16) (a:=3) (s0:=157) Leaves.lbank_38_3_13_157 Leaves.lbank_38_3_13_157_ok 452147 38853 Leaves.lf_38_3_13_157))))
-private theorem b38_4 : T 38 44 16 4 0 := (join (O2 38 44 16 4 0 55) (join (PL ⟨38,44,16,4,56,some 164,513983,[os_4_6108, os_4_6109],.marked⟩) (join (PL ⟨38,44,16,4,165,some 194,513983,[os_4_2093, os_4_1480],.marked⟩) (L0 (e0:=38) (e1:=44) (c:=16) (a:=4) (s0:=195) Leaves.lbank_38_4_12_195 Leaves.lbank_38_4_12_195_ok 442492 48508 Leaves.lf_38_4_12_195))))
-private theorem b38_5 : T 38 44 16 5 0 := (join (O2 38 44 16 5 0 55) (join (PL ⟨38,44,16,5,56,some 201,642479,[os_5_6312, os_5_6313],.marked⟩) (join (PL ⟨38,44,16,5,202,some 234,642479,[os_5_2724, os_5_5539],.marked⟩) (L0 (e0:=38) (e1:=44) (c:=16) (a:=5) (s0:=235) Leaves.lbank_38_5_11_235 Leaves.lbank_38_5_11_235_ok 429995 61005 Leaves.lf_38_5_11_235))))
-private theorem b38_6 : T 38 44 16 6 0 := (join (O2 38 44 16 6 0 50) (join (PL ⟨38,44,16,6,51,some 170,770975,[os_6_2499, os_6_3759],.marked⟩) (join (PL ⟨38,44,16,6,171,some 278,770975,[os_6_3581, os_6_492],.marked⟩) (L0 (e0:=38) (e1:=44) (c:=16) (a:=6) (s0:=279) Leaves.lbank_38_6_10_279 Leaves.lbank_38_6_10_279_ok 412494 78506 Leaves.lf_38_6_10_279))))
-private theorem b45_1 : T 45 51 16 1 0 := (join (PL ⟨45,51,16,1,0,some 82,128495,[],.affine⟩) (L0 (e0:=45) (e1:=51) (c:=16) (a:=1) (s0:=83) Leaves.lbank_45_1_15_83 Leaves.lbank_45_1_15_83_ok 473603 17397 Leaves.lf_45_1_15_83))
-private theorem b45_2 : T 45 51 16 2 0 := (join (PL ⟨45,51,16,2,0,some 65,256991,[],.surface⟩) (join (PL ⟨45,51,16,2,66,some 86,256991,[os_2_358, os_2_3221],.surface⟩) (L0 (e0:=45) (e1:=51) (c:=16) (a:=2) (s0:=87) Leaves.lbank_45_2_14_87 Leaves.lbank_45_2_14_87_ok 472446 18554 Leaves.lf_45_2_14_87)))
-private theorem b45_3 : T 45 51 16 3 0 := (join (O2 45 51 16 3 0 55) (join (PL ⟨45,51,16,3,56,some 80,385487,[os_3_1719, os_3_4517],.surface⟩) (join (PL ⟨45,51,16,3,81,some 92,385487,[os_3_2158, os_3_345],.marked⟩) (L0 (e0:=45) (e1:=51) (c:=16) (a:=3) (s0:=93) Leaves.lbank_45_3_13_93 Leaves.lbank_45_3_13_93_ok 470844 20156 Leaves.lf_45_3_13_93))))
-private theorem b45_4 : T 45 51 16 4 0 := (join (O2 45 51 16 4 0 55) (join (PL ⟨45,51,16,4,56,some 96,513983,[os_4_6108, os_4_6109],.marked⟩) (L0 (e0:=45) (e1:=51) (c:=16) (a:=4) (s0:=97) Leaves.lbank_45_4_12_97 Leaves.lbank_45_4_12_97_ok 469626 21374 Leaves.lf_45_4_12_97)))
-private theorem b45_5 : T 45 51 16 5 0 := (join (O2 45 51 16 5 0 55) (join (PL ⟨45,51,16,5,56,some 100,642479,[os_5_6312, os_5_6313],.marked⟩) (L0 (e0:=45) (e1:=51) (c:=16) (a:=5) (s0:=101) Leaves.lbank_45_5_11_101 Leaves.lbank_45_5_11_101_ok 468178 22822 Leaves.lf_45_5_11_101)))
-private theorem b52_1 : T 52 57 19 1 0 := (join (PL ⟨52,57,19,1,0,some 76,128495,[],.affine⟩) (L0 (e0:=52) (e1:=57) (c:=19) (a:=1) (s0:=77) Leaves.lbank_52_1_18_77 Leaves.lbank_52_1_18_77_ok 475660 15340 Leaves.lf_52_1_18_77))
-private theorem b52_2 : T 52 57 19 2 0 := (join (PL ⟨52,57,19,2,0,some 64,256991,[],.surface⟩) (join (PL ⟨52,57,19,2,65,some 78,256991,[os_2_358, os_2_3221],.surface⟩) (L0 (e0:=52) (e1:=57) (c:=19) (a:=2) (s0:=79) Leaves.lbank_52_2_17_79 Leaves.lbank_52_2_17_79_ok 474918 16082 Leaves.lf_52_2_17_79)))
-private theorem b52_3 : T 52 57 19 3 0 := (join (O2 52 57 19 3 0 55) (join (PL ⟨52,57,19,3,56,some 74,385487,[os_3_1719, os_3_4517],.surface⟩) (join (PL ⟨52,57,19,3,75,some 76,385487,[os_3_1659, os_3_4305],.surface⟩) (L0 (e0:=52) (e1:=57) (c:=19) (a:=3) (s0:=77) Leaves.lbank_52_3_16_77 Leaves.lbank_52_3_16_77_ok 475013 15987 Leaves.lf_52_3_16_77))))
-private theorem b52_4 : T 52 57 19 4 0 := (join (O2 52 57 19 4 0 55) (join (PL ⟨52,57,19,4,56,some 70,513983,[os_4_6108, os_4_6109],.marked⟩) (join (PL ⟨52,57,19,4,71,some 76,513983,[os_4_4310, os_4_1962],.marked⟩) (L0 (e0:=52) (e1:=57) (c:=19) (a:=4) (s0:=77) Leaves.lbank_52_4_15_77 Leaves.lbank_52_4_15_77_ok 474670 16330 Leaves.lf_52_4_15_77))))
-private theorem b52_5 : T 52 57 19 5 0 := (join (O2 52 57 19 5 0 53) (join (PL ⟨52,57,19,5,54,some 78,642479,[os_5_6309, os_5_6310],.marked⟩) (L0 (e0:=52) (e1:=57) (c:=19) (a:=5) (s0:=79) Leaves.lbank_52_5_14_79 Leaves.lbank_52_5_14_79_ok 473687 17313 Leaves.lf_52_5_14_79)))
-private theorem b58_1 : T 58 63 20 1 0 := (join (PL ⟨58,63,20,1,0,some 70,128495,[],.affine⟩) (L0 (e0:=58) (e1:=63) (c:=20) (a:=1) (s0:=71) Leaves.lbank_58_1_19_71 Leaves.lbank_58_1_19_71_ok 477678 13322 Leaves.lf_58_1_19_71))
-private theorem b58_2 : T 58 63 20 2 0 := (join (PL ⟨58,63,20,2,0,some 63,256991,[],.surface⟩) (join (PL ⟨58,63,20,2,64,some 70,256991,[os_2_358, os_2_3221],.surface⟩) (L0 (e0:=58) (e1:=63) (c:=20) (a:=2) (s0:=71) Leaves.lbank_58_2_18_71 Leaves.lbank_58_2_18_71_ok 477393 13607 Leaves.lf_58_2_18_71)))
-private theorem b58_3 : T 58 63 20 3 0 := (join (O2 58 63 20 3 0 55) (join (PL ⟨58,63,20,3,56,some 66,385487,[os_3_1719, os_3_4517],.surface⟩) (L0 (e0:=58) (e1:=63) (c:=20) (a:=3) (s0:=67) Leaves.lbank_58_3_17_67 Leaves.lbank_58_3_17_67_ok 477914 13086 Leaves.lf_58_3_17_67)))
-private theorem b58_4 : T 58 63 20 4 0 := (join (O2 58 63 20 4 0 55) (join (PL ⟨58,63,20,4,56,some 66,513983,[os_4_6108, os_4_6109],.surface⟩) (L0 (e0:=58) (e1:=63) (c:=20) (a:=4) (s0:=67) Leaves.lbank_58_4_16_67 Leaves.lbank_58_4_16_67_ok 477163 13837 Leaves.lf_58_4_16_67)))
-private theorem b58_5 : T 58 63 20 5 0 := (join (O2 58 63 20 5 0 52) (join (PL ⟨58,63,20,5,53,some 61,642479,[os_5_6309, os_5_6308],.surface⟩) (join (PL ⟨58,63,20,5,62,some 66,642479,[os_5_5947, os_5_3916],.marked⟩) (L0 (e0:=58) (e1:=63) (c:=20) (a:=5) (s0:=67) Leaves.lbank_58_5_15_67 Leaves.lbank_58_5_15_67_ok 474410 16590 Leaves.lf_58_5_15_67))))
-private theorem b64_1 : T 64 900 20 1 0 := (join (PL ⟨64,900,20,1,0,some 62,128495,[],.affine⟩) (L0 (e0:=64) (e1:=900) (c:=20) (a:=1) (s0:=63) Leaves.lbank_64_1_19_63 Leaves.lbank_64_1_19_63_ok 479951 11049 Leaves.lf_64_1_19_63))
-private theorem b64_2 : T 64 900 20 2 0 := (join (O2 64 900 20 2 0 55) (join (PL ⟨64,900,20,2,56,some 62,256991,[os_2_594, os_2_811],.surface⟩) (L0 (e0:=64) (e1:=900) (c:=20) (a:=2) (s0:=63) Leaves.lbank_64_2_18_63 Leaves.lbank_64_2_18_63_ok 479718 11282 Leaves.lf_64_2_18_63)))
-private theorem b64_3 : T 64 900 20 3 0 := (join (O2 64 900 20 3 0 55) (join (PL ⟨64,900,20,3,56,some 62,385487,[os_3_1719, os_3_4517],.surface⟩) (L0 (e0:=64) (e1:=900) (c:=20) (a:=3) (s0:=63) Leaves.lbank_64_3_17_63 Leaves.lbank_64_3_17_63_ok 479070 11930 Leaves.lf_64_3_17_63)))
-private theorem b64_4 : T 64 900 20 4 0 := (join (O2 64 900 20 4 0 55) (join (PL ⟨64,900,20,4,56,some 60,513983,[os_4_6108, os_4_6109],.surface⟩) (join (PL ⟨64,900,20,4,61,some 62,513983,[os_4_6117, os_4_6116],.surface⟩) (L0 (e0:=64) (e1:=900) (c:=20) (a:=4) (s0:=63) Leaves.lbank_64_4_16_63 Leaves.lbank_64_4_16_63_ok 477625 13375 Leaves.lf_64_4_16_63))))
-private theorem b45_6 : T 45 49 6 6 0 := (join (O2 45 49 6 6 0 51) (join (PL ⟨45,49,6,6,52,some 90,770975,[os_6_2499, os_6_3759],.marked⟩) (L0 (e0:=45) (e1:=49) (c:=6) (a:=6) (s0:=91) Leaves.lbank_45_6_0_91 Leaves.lbank_45_6_0_91_ok 461097 29903 Leaves.lf_45_6_0_91)))
-private theorem b64_5 : T 64 100 5 5 0 := (join (O2 64 100 5 5 0 55) (join (PL ⟨64,100,5,5,56,some 60,642479,[os_5_6312, os_5_6313],.surface⟩) (L0 (e0:=64) (e1:=100) (c:=5) (a:=5) (s0:=61) Leaves.lbank_64_5_0_61 Leaves.lbank_64_5_0_61_ok 474788 16212 Leaves.lf_64_5_0_61)))
+    (h6 : bk.shape.B * (131071 - 2394) ≤ bk.shape.m * 179516 := by decide) (h7 : bk.shape.J < 131071 - 2619 := by decide)
+    (h8 : bk.shape.m * 179516 < K1.p := by decide) (h9 : 0 < bk.shape.m * 179516 := by decide) : T e0 e1 c a s0 :=
+  LF ⟨e0,e1,c,a,s0,none⟩ bk rk (a * 128452 - 1) loS shS cert fB h1 h2 h3 h4 h5 h6 h7 h8 h9
+private theorem b33_1 : T 33 37 9 1 0 := (join (PL ⟨33,37,9,1,0,some 146,128451,[],.affine⟩) (L0 (e0:=33) (e1:=37) (c:=9) (a:=1) (s0:=147) Leaves.lbank_33_1_8_147 Leaves.lbank_33_1_8_147_ok 473337 17663 Leaves.lf_33_1_8_147))
+private theorem b33_2 : T 33 37 9 2 0 := (join (O2 33 37 9 2 0 78) (join (PL ⟨33,37,9,2,79,some 184,256903,[os_2_159],.marked⟩) (L0 (e0:=33) (e1:=37) (c:=9) (a:=2) (s0:=185) Leaves.lbank_33_2_7_185 Leaves.lbank_33_2_7_185_ok 469389 21611 Leaves.lf_33_2_7_185)))
+private theorem b33_3 : T 33 37 9 3 0 := (join (O2 33 37 9 3 0 78) (join (PL ⟨33,37,9,3,79,some 238,385355,[os_3_159],.marked⟩) (L0 (e0:=33) (e1:=37) (c:=9) (a:=3) (s0:=239) Leaves.lbank_33_3_6_239 Leaves.lbank_33_3_6_239_ok 463418 27582 Leaves.lf_33_3_6_239)))
+private theorem b33_4 : T 33 37 9 4 0 := (join (O2 33 37 9 4 0 78) (join (PL ⟨33,37,9,4,79,some 310,513807,[os_4_159],.marked⟩) (L0 (e0:=33) (e1:=37) (c:=9) (a:=4) (s0:=311) Leaves.lbank_33_4_5_311 Leaves.lbank_33_4_5_311_ok 453612 37388 Leaves.lf_33_4_5_311)))
+private theorem b33_5 : T 33 37 9 5 0 := (join (O2 33 37 9 5 0 77) (join (PLA ⟨33,37,9,5,78,some 412,642259,[os_5_109, os_5_17601],.marked⟩) (L0 (e0:=33) (e1:=37) (c:=9) (a:=5) (s0:=413) Leaves.lbank_33_5_4_413 Leaves.lbank_33_5_4_413_ok 448569 42431 Leaves.lf_33_5_4_413)))
+private theorem b38_1 : T 38 41 13 1 0 := (join (PL ⟨38,41,13,1,0,some 126,128451,[],.affine⟩) (L0 (e0:=38) (e1:=41) (c:=13) (a:=1) (s0:=127) Leaves.lbank_38_1_12_127 Leaves.lbank_38_1_12_127_ok 473337 17663 Leaves.lf_38_1_12_127))
+private theorem b38_2 : T 38 41 13 2 0 := (join (O2 38 41 13 2 0 78) (join (PL ⟨38,41,13,2,79,some 150,256903,[os_2_159],.marked⟩) (L0 (e0:=38) (e1:=41) (c:=13) (a:=2) (s0:=151) Leaves.lbank_38_2_11_145 Leaves.lbank_38_2_11_145_ok 469389 21611 Leaves.lf_38_2_11_145)))
+private theorem b38_3 : T 38 41 13 3 0 := (join (O2 38 41 13 3 0 78) (join (PL ⟨38,41,13,3,79,some 182,385355,[os_3_159],.marked⟩) (L0 (e0:=38) (e1:=41) (c:=13) (a:=3) (s0:=183) Leaves.lbank_38_3_10_163 Leaves.lbank_38_3_10_163_ok 463418 27582 Leaves.lf_38_3_10_163)))
+private theorem b38_4 : T 38 41 13 4 0 := (join (O2 38 41 13 4 0 78) (join (PL ⟨38,41,13,4,79,some 218,513807,[os_4_159],.marked⟩) (L0 (e0:=38) (e1:=41) (c:=13) (a:=4) (s0:=219) Leaves.lbank_38_4_9_181 Leaves.lbank_38_4_9_181_ok 453612 37388 Leaves.lf_38_4_9_181)))
+private theorem b38_5 : T 38 41 13 5 0 := (join (O2 38 41 13 5 0 77) (join (PL ⟨38,41,13,5,78,some 256,642259,[os_5_157],.marked⟩) (L0 (e0:=38) (e1:=41) (c:=13) (a:=5) (s0:=257) Leaves.lbank_38_5_8_181 Leaves.lbank_38_5_8_181_ok 448569 42431 Leaves.lf_38_5_8_181)))
+private theorem b42_1 : T 42 44 16 1 0 := (join (PL ⟨42,44,16,1,0,some 110,128451,[],.affine⟩) (L0 (e0:=42) (e1:=44) (c:=16) (a:=1) (s0:=111) Leaves.lbank_42_1_15_109 Leaves.lbank_42_1_15_109_ok 472192 18808 Leaves.lf_42_1_15_109))
+private theorem b42_2 : T 42 44 16 2 0 := (join (O2 42 44 16 2 0 78) (join (PL ⟨42,44,16,2,79,some 128,256903,[os_2_159],.marked⟩) (L0 (e0:=42) (e1:=44) (c:=16) (a:=2) (s0:=129) Leaves.lbank_42_2_14_127 Leaves.lbank_42_2_14_127_ok 466615 24385 Leaves.lf_42_2_14_127)))
+private theorem b42_3 : T 42 44 16 3 0 := (join (O2 42 44 16 3 0 78) (join (PL ⟨42,44,16,3,79,some 148,385355,[os_3_159],.marked⟩) (L0 (e0:=42) (e1:=44) (c:=16) (a:=3) (s0:=149) Leaves.lbank_42_3_13_127 Leaves.lbank_42_3_13_127_ok 462082 28918 Leaves.lf_42_3_13_127)))
+private theorem b42_4 : T 42 44 16 4 0 := (join (O2 42 44 16 4 0 78) (join (PL ⟨42,44,16,4,79,some 168,513807,[os_4_159],.marked⟩) (L0 (e0:=42) (e1:=44) (c:=16) (a:=4) (s0:=169) Leaves.lbank_42_4_12_127 Leaves.lbank_42_4_12_127_ok 461840 29160 Leaves.lf_42_4_12_127)))
+private theorem b42_5 : T 42 44 16 5 0 := (join (O2 42 44 16 5 0 75) (join (PL ⟨42,44,16,5,76,some 192,642259,[os_5_151],.marked⟩) (L0 (e0:=42) (e1:=44) (c:=16) (a:=5) (s0:=193) Leaves.lbank_42_5_11_127 Leaves.lbank_42_5_11_127_ok 460386 30614 Leaves.lf_42_5_11_127)))
+private theorem b45_1 : T 45 900 21 1 0 := (join (PL ⟨45,900,21,1,0,some 116,128451,[],.affine⟩) (L0 (e0:=45) (e1:=900) (c:=21) (a:=1) (s0:=117) Leaves.lbank_45_1_20_117 Leaves.lbank_45_1_20_117_ok 472192 18808 Leaves.lf_45_1_20_117))
+private theorem b45_2 : T 45 47 16 2 0 := (join (O2 45 47 16 2 0 78) (join (PL ⟨45,47,16,2,79,some 106,256903,[os_2_159],.marked⟩) (L0 (e0:=45) (e1:=47) (c:=16) (a:=2) (s0:=107) Leaves.lbank_45_2_14_107 Leaves.lbank_45_2_14_107_ok 469389 21611 Leaves.lf_45_2_14_107)))
+private theorem b48_2 : T 48 49 18 2 0 := (join (O2 48 49 18 2 0 78) (join (PL ⟨48,49,18,2,79,some 96,256903,[os_2_159],.surface⟩) (L0 (e0:=48) (e1:=49) (c:=18) (a:=2) (s0:=97) Leaves.lbank_48_2_16_97 Leaves.lbank_48_2_16_97_ok 469389 21611 Leaves.lf_48_2_16_97)))
+private theorem b50_2 : T 50 50 19 2 0 := (join (O2 50 50 19 2 0 78) (join (PL ⟨50,50,19,2,79,some 90,256903,[os_2_159],.surface⟩) (L0 (e0:=50) (e1:=50) (c:=19) (a:=2) (s0:=91) Leaves.lbank_50_2_17_91 Leaves.lbank_50_2_17_91_ok 471241 19759 Leaves.lf_50_2_17_91)))
+private theorem b51_2 : T 51 900 18 2 0 := (join (O2 51 900 18 2 0 78) (join (PL ⟨51,900,18,2,79,some 90,256903,[os_2_80, os_2_159],.surface⟩) (L0 (e0:=51) (e1:=900) (c:=18) (a:=2) (s0:=91) Leaves.lbank_51_2_16_91 Leaves.lbank_51_2_16_91_ok 471241 19759 Leaves.lf_51_2_16_91)))
+private theorem b45_3 : T 45 58 17 3 0 := (join (O2 45 58 17 3 0 78) (join (PLA ⟨45,58,17,3,79,some 118,385355,[os_3_151, os_3_90],.marked⟩) (L0 (e0:=45) (e1:=58) (c:=17) (a:=3) (s0:=119) Leaves.lbank_45_3_14_119 Leaves.lbank_45_3_14_119_ok 463418 27582 Leaves.lf_45_3_14_119)))
+private theorem b59_3 : T 59 900 16 3 0 := (join (O2 59 900 16 3 0 76) (L0 (e0:=59) (e1:=900) (c:=16) (a:=3) (s0:=77) Leaves.lbank_59_3_13_77 Leaves.lbank_59_3_13_77_ok 477651 13349 Leaves.lf_59_3_13_77))
+private theorem b45_4 : T 45 47 14 4 0 := (join (O2 45 47 14 4 0 78) (join (PL ⟨45,47,14,4,79,some 122,513807,[os_4_159],.marked⟩) (L0 (e0:=45) (e1:=47) (c:=14) (a:=4) (s0:=123) Leaves.lbank_45_4_10_123 Leaves.lbank_45_4_10_123_ok 462547 28453 Leaves.lf_45_4_10_123)))
+private theorem b48_4 : T 48 57 12 4 0 := (join (O2 48 57 12 4 0 78) (join (PL ⟨48,57,12,4,79,some 100,513807,[os_4_159],.marked⟩) (L0 (e0:=48) (e1:=57) (c:=12) (a:=4) (s0:=101) Leaves.lbank_48_4_8_101 Leaves.lbank_48_4_8_101_ok 470759 20241 Leaves.lf_48_4_8_101)))
+private theorem b58_4 : T 58 63 10 4 0 := (join (O2 58 63 10 4 0 78) (L0 (e0:=58) (e1:=63) (c:=10) (a:=4) (s0:=79) Leaves.lbank_58_4_6_79 Leaves.lbank_58_4_6_79_ok 476688 14312 Leaves.lf_58_4_6_79))
+private theorem b64_4 : T 64 70 10 4 0 := (join (O2 64 70 10 4 0 72) (L0 (e0:=64) (e1:=70) (c:=10) (a:=4) (s0:=73) Leaves.lbank_64_4_6_73 Leaves.lbank_64_4_6_73_ok 477639 13361 Leaves.lf_64_4_6_73))
+private theorem b71_4 : T 71 900 8 4 0 := (join (O2 71 900 8 4 0 66) (L0 (e0:=71) (e1:=900) (c:=8) (a:=4) (s0:=67) Leaves.lbank_71_4_4_67 Leaves.lbank_71_4_4_67_ok 477639 13361 Leaves.lf_71_4_4_67))
+private theorem b45_5 : T 45 49 11 5 0 := (join (O2 45 49 11 5 0 77) (join (PL ⟨45,49,11,5,78,some 124,642259,[os_5_157],.marked⟩) (L0 (e0:=45) (e1:=49) (c:=11) (a:=5) (s0:=125) Leaves.lbank_45_5_6_125 Leaves.lbank_45_5_6_125_ok 470024 20976 Leaves.lf_45_5_6_125)))
+private theorem b50_5 : T 50 54 9 5 0 := (join (O2 50 54 9 5 0 77) (join (PL ⟨50,54,9,5,78,some 98,642259,[os_5_157],.marked⟩) (L0 (e0:=50) (e1:=54) (c:=9) (a:=5) (s0:=99) Leaves.lbank_50_5_4_99 Leaves.lbank_50_5_4_99_ok 470024 20976 Leaves.lf_50_5_4_99)))
+private theorem b55_5 : T 55 63 8 5 0 := (join (O2 55 63 8 5 0 77) (join (PL ⟨55,63,8,5,78,some 86,642259,[os_5_157],.marked⟩) (L0 (e0:=55) (e1:=63) (c:=8) (a:=5) (s0:=87) Leaves.lbank_55_5_3_87 Leaves.lbank_55_5_3_87_ok 474461 16539 Leaves.lf_55_5_3_87)))
+private theorem b64_5 : T 64 69 7 5 0 := (join (O2 64 69 7 5 0 74) (L0 (e0:=64) (e1:=69) (c:=7) (a:=5) (s0:=75) Leaves.lbank_64_5_2_75 Leaves.lbank_64_5_2_75_ok 475671 15329 Leaves.lf_64_5_2_75))
+private theorem b70_5 : T 70 80 7 5 0 := (join (O2 70 80 7 5 0 68) (L0 (e0:=70) (e1:=80) (c:=7) (a:=5) (s0:=69) Leaves.lbank_70_5_2_69 Leaves.lbank_70_5_2_69_ok 475751 15249 Leaves.lf_70_5_2_69))
+private theorem b81_5 : T 81 900 6 5 0 := (join (O2 81 900 6 5 0 62) (L0 (e0:=81) (e1:=900) (c:=6) (a:=5) (s0:=63) Leaves.lbank_81_5_1_55 Leaves.lbank_81_5_1_55_ok 475702 15298 Leaves.lf_81_5_1_55))
+private theorem b55_6 : T 55 60 7 6 0 := (join (O2 55 60 7 6 0 70) (join (PL ⟨55,60,7,6,71,some 90,770711,[os_6_141],.marked⟩) (L0 (e0:=55) (e1:=60) (c:=7) (a:=6) (s0:=91) Leaves.lbank_55_6_1_91 Leaves.lbank_55_6_1_91_ok 466836 24164 Leaves.lf_55_6_1_91)))
+private theorem b61_6 : T 61 63 6 6 0 := (join (O2 61 63 6 6 0 70) (join (PL ⟨61,63,6,6,71,some 78,770711,[os_6_141],.marked⟩) (L0 (e0:=61) (e1:=63) (c:=6) (a:=6) (s0:=79) Leaves.lbank_61_6_0_79 Leaves.lbank_61_6_0_79_ok 466836 24164 Leaves.lf_61_6_0_79)))
+private theorem b64_6 : T 64 77 6 6 0 := (join (O2 64 77 6 6 0 70) (join (PL ⟨64,77,6,6,71,some 74,770711,[],.surface⟩) (L0 (e0:=64) (e1:=77) (c:=6) (a:=6) (s0:=75) Leaves.lbank_64_6_0_75 Leaves.lbank_64_6_0_75_ok 466836 24164 Leaves.lf_64_6_0_75)))
+private theorem b33_6 : Done env 2394 2619 target book_33 mWidY_33 mDeg_33 ⟨33,54,17,6,0,some 159⟩ := (Koala6978.Band78.OrdinaryRouteS2.seed_split (middle:=69) (O2 33 54 17 6 0 68) (PLA ⟨33,54,17,6,69,some 159,770711,[os_6_131, os_6_17521],.marked⟩))
 theorem catalogue : Catalogue book_33 mWidY_33 mDeg_33 where
-  grp34 a lo hi := by
-    interval_cases a
-    · exact b34_1
-    · exact b34_2
-    · exact b34_3
-    · exact b34_4
-    · exact b34_5
-    · exact b34_6
-    · exact b34_7
-  grp38 a lo hi := by
-    interval_cases a
-    · exact b38_1
-    · exact b38_2
-    · exact b38_3
-    · exact b38_4
-    · exact b38_5
-    · exact b38_6
-  grp45 a lo hi := by
-    interval_cases a
-    · exact b45_1
-    · exact b45_2
-    · exact b45_3
-    · exact b45_4
-    · exact b45_5
-  grp52 a lo hi := by
-    interval_cases a
-    · exact b52_1
-    · exact b52_2
-    · exact b52_3
-    · exact b52_4
-    · exact b52_5
-  grp58 a lo hi := by
-    interval_cases a
-    · exact b58_1
-    · exact b58_2
-    · exact b58_3
-    · exact b58_4
-    · exact b58_5
-  grpSix := b45_6
-  grpTall := b64_5
-  grp64 a lo hi := by
-    interval_cases a
-    · exact b64_1
-    · exact b64_2
-    · exact b64_3
-    · exact b64_4
+  p33_1 := b33_1
+  p33_2 := b33_2
+  p33_3 := b33_3
+  p33_4 := b33_4
+  p33_5 := b33_5
+  p38_1 := b38_1
+  p38_2 := b38_2
+  p38_3 := b38_3
+  p38_4 := b38_4
+  p38_5 := b38_5
+  p42_1 := b42_1
+  p42_2 := b42_2
+  p42_3 := b42_3
+  p42_4 := b42_4
+  p42_5 := b42_5
+  p45_1 := b45_1
+  p45_2 := b45_2
+  p48_2 := b48_2
+  p50_2 := b50_2
+  p51_2 := b51_2
+  p45_3 := b45_3
+  p59_3 := b59_3
+  p45_4 := b45_4
+  p48_4 := b48_4
+  p58_4 := b58_4
+  p64_4 := b64_4
+  p71_4 := b71_4
+  p45_5 := b45_5
+  p50_5 := b50_5
+  p55_5 := b55_5
+  p64_5 := b64_5
+  p70_5 := b70_5
+  p81_5 := b81_5
+  p55_6 := b55_6
+  p61_6 := b61_6
+  p64_6 := b64_6
+  p33_6 := b33_6
 end Book_33
-
-
 end
 end Koala6978.Mid80.Books
 set_option Elab.async false
@@ -172,709 +879,121 @@ open Koala6978.Mid80.OrdSources
 open Koala6978.Mid80
 open scoped Classical
 
-def book_34 : Book := ⟨126011767994674607, 11361, 5000000000000, 1490000000000⟩
-abbrev mWidY_34 : ℕ := 7720
-abbrev mDeg_34 : ℕ := 900
-
-namespace Book_34
-private abbrev T := Tail env 2401 2575 target book_34 mWidY_34 mDeg_34
-private theorem PL (b : Row env 2401 2575)
-    (ok : b.check target book_34 mWidY_34 mDeg_34 := by decide +kernel)
-    (wt : b.weight ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2575 b.graph := by decide)
-    (fr : Koala6978.Band78.OrdinaryRouteS2.Free b.method := by decide) :
-    Done env 2401 2575 target book_34 mWidY_34 mDeg_34 (Koala6978.Band78.OrdinaryRouteS2.region b) := plain b ok wt fr
-private theorem LF (r : Koala6978.Band78.OrdinaryRouteS2.Region) (bk : P1_7.Bank) (rk : P3_7_1.BankOK bk) (wt loS shS : ℕ) {ends : List ℕ}
-    (cert : PhysicalWindow.Cover (_root_.Research6966.Leaf86.Positive (Koala6978.Band78.RectPowerS2.entryOfBank bk r.gradeLo r.graph (r.content - r.graph) r.lowSeed wt loS shS)) 2575 2401 ends)
-    (fB : Research6966.TerminalBanks.inside bk.shape env := by unfold Research6966.TerminalBanks.inside; decide)
-    (h1 : wt ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2575 r.graph := by decide)
-    (h2 : loS + shS ≤ bk.shape.U := by decide) (h3 : 0 < r.gradeLo := by decide)
-    (h4 : 2 * r.graph - 1 < r.gradeLo - (r.content - r.graph) := by decide) (h5 : r.graph ≤ r.content := by decide)
-    (h6 : bk.shape.B * (131071 - 2401) ≤ bk.shape.m * 179555 := by decide) (h7 : bk.shape.J < 131071 - 2575 := by decide)
-    (h8 : bk.shape.m * 179555 < K1.p := by decide) (h9 : 0 < bk.shape.m * 179555 := by decide) :
-    Done env 2401 2575 target book_34 mWidY_34 mDeg_34 r :=
-  power_rect_bank (env := env) (first := 2401) (last := 2575) (target := target) (m := book_34) (mWidY := mWidY_34) (g := mDeg_34) r bk rk fB wt loS shS h1 h2 cert h3 h4 h5 h6 h7 h8 h9
-private theorem O2 (e0 e1 c a s0 s1 : ℕ)
-    (h1 : 2 ≤ a := by decide) (h2 : a ≤ 7 := by decide) (h3 : 1 ≤ s1 := by decide) (h4 : s1 ≤ 55 := by decide)
-    (h5 : order2Check book_34 mWidY_34 mDeg_34 e0 c a s1 = true := by decide +kernel) :
-    Done env 2401 2575 target book_34 mWidY_34 mDeg_34 ⟨e0, e1, c, a, s0, some s1⟩ :=
-  o2_seg (m := book_34) (mWidY := mWidY_34) (g := mDeg_34) (eLo := e0) (eHi := e1) (ct := c) (a := a) (sLo := s0) (sHi := s1) h1 h2 h3 h4 h5
-private theorem L0 {e0 e1 c a s0 : ℕ} (bk : P1_7.Bank) (rk : P3_7_1.BankOK bk) (loS shS : ℕ) {ends : List ℕ}
-    (cert : PhysicalWindow.Cover (_root_.Research6966.Leaf86.Positive (Koala6978.Band78.RectPowerS2.entryOfBank bk e0 a (c - a) s0 (a * 128496 - 1) loS shS)) 2575 2401 ends)
-    (fB : Research6966.TerminalBanks.inside bk.shape env := by unfold Research6966.TerminalBanks.inside; decide)
-    (h1 : a * 128496 - 1 ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2575 a := by decide)
-    (h2 : loS + shS ≤ bk.shape.U := by decide) (h3 : 0 < e0 := by decide)
-    (h4 : 2 * a - 1 < e0 - (c - a) := by decide) (h5 : a ≤ c := by decide)
-    (h6 : bk.shape.B * (131071 - 2401) ≤ bk.shape.m * 179555 := by decide) (h7 : bk.shape.J < 131071 - 2575 := by decide)
-    (h8 : bk.shape.m * 179555 < K1.p := by decide) (h9 : 0 < bk.shape.m * 179555 := by decide) : T e0 e1 c a s0 :=
-  LF ⟨e0,e1,c,a,s0,none⟩ bk rk (a * 128496 - 1) loS shS cert fB h1 h2 h3 h4 h5 h6 h7 h8 h9
-private theorem b34_1 : T 34 37 15 1 0 := (join (PL ⟨34,37,15,1,0,some 172,128495,[],.affine⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=1) (s0:=173) Leaves.lbank_34_1_14_173 Leaves.lbank_34_1_14_173_ok 468729 22271 Leaves.lf_34_1_14_173))
-private theorem b34_2 : T 34 37 15 2 0 := (join (PL ⟨34,37,15,2,0,some 67,256991,[],.surface⟩) (join (PL ⟨34,37,15,2,68,some 214,256991,[os_2_358, os_2_3221],.marked⟩) (join (PL ⟨34,37,15,2,215,some 216,256991,[os_2_41, os_2_87],.marked⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=2) (s0:=217) Leaves.lbank_34_2_13_217 Leaves.lbank_34_2_13_217_ok 461909 29091 Leaves.lf_34_2_13_217))))
-private theorem b34_3 : T 34 37 15 3 0 := (join (O2 34 37 15 3 0 55) (join (PL ⟨34,37,15,3,56,some 196,385487,[os_3_1719, os_3_4517],.marked⟩) (join (PL ⟨34,37,15,3,197,some 266,385487,[os_3_2158, os_3_345],.marked⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=3) (s0:=267) Leaves.lbank_34_3_12_267 Leaves.lbank_34_3_12_267_ok 452756 38244 Leaves.lf_34_3_12_267))))
-private theorem b34_4 : T 34 37 15 4 0 := (join (O2 34 37 15 4 0 55) (join (PL ⟨34,37,15,4,56,some 261,513983,[os_4_6108, os_4_6109],.marked⟩) (join (PL ⟨34,37,15,4,262,some 312,513983,[os_4_4346, os_4_3418],.marked⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=4) (s0:=313) Leaves.lbank_34_4_11_313 Leaves.lbank_34_4_11_313_ok 438904 52096 Leaves.lf_34_4_11_313))))
-private theorem b34_5 : T 34 37 15 5 0 := (join (O2 34 37 15 5 0 55) (join (PL ⟨34,37,15,5,56,some 316,642479,[os_5_6312, os_5_6313],.marked⟩) (join (PL ⟨34,37,15,5,317,some 410,642479,[os_5_3754, os_5_800],.marked⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=5) (s0:=411) Leaves.lbank_34_5_10_411 Leaves.lbank_34_5_10_411_ok 426564 64436 Leaves.lf_34_5_10_411))))
-private theorem b34_6 : T 34 37 15 6 0 := (join (O2 34 37 15 6 0 51) (join (PL ⟨34,37,15,6,52,some 286,770975,[os_6_2499, os_6_3759],.marked⟩) (join (PL ⟨34,37,15,6,287,some 634,770975,[os_6_2371, os_6_61],.marked⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=6) (s0:=635) Leaves.lbank_34_6_9_635 Leaves.lbank_34_6_9_635_ok 408003 82997 Leaves.lf_34_6_9_635))))
-private theorem b34_7 : T 34 37 15 7 0 := (join (O2 34 37 15 7 0 47) (join (PL ⟨34,37,15,7,48,some 420,899471,[os_7_1978, os_7_1191],.marked⟩) (join (PL ⟨34,37,15,7,421,some 568,899471,[os_7_1495, os_7_9408],.marked⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=7) (s0:=569) Leaves.lbank_34_7_8_569 Leaves.lbank_34_7_8_569_ok 405665 85335 Leaves.lf_34_7_8_569))))
-private theorem b38_1 : T 38 44 16 1 0 := (join (PL ⟨38,44,16,1,0,some 124,128495,[],.affine⟩) (L0 (e0:=38) (e1:=44) (c:=16) (a:=1) (s0:=125) Leaves.lbank_38_1_15_125 Leaves.lbank_38_1_15_125_ok 470146 20854 Leaves.lf_38_1_15_125))
-private theorem b38_2 : T 38 44 16 2 0 := (join (PL ⟨38,44,16,2,0,some 66,256991,[],.surface⟩) (join (PL ⟨38,44,16,2,67,some 131,256991,[os_2_358, os_2_3221],.marked⟩) (join (PL ⟨38,44,16,2,132,some 144,256991,[os_2_41, os_2_87],.marked⟩) (L0 (e0:=38) (e1:=44) (c:=16) (a:=2) (s0:=145) Leaves.lbank_38_2_14_145 Leaves.lbank_38_2_14_145_ok 462973 28027 Leaves.lf_38_2_14_145))))
-private theorem b38_3 : T 38 44 16 3 0 := (join (O2 38 44 16 3 0 55) (join (PL ⟨38,44,16,3,56,some 119,385487,[os_3_1719, os_3_4517],.marked⟩) (join (PL ⟨38,44,16,3,120,some 156,385487,[os_3_2158, os_3_345],.marked⟩) (L0 (e0:=38) (e1:=44) (c:=16) (a:=3) (s0:=157) Leaves.lbank_38_3_13_157 Leaves.lbank_38_3_13_157_ok 452147 38853 Leaves.lf_38_3_13_157))))
-private theorem b38_4 : T 38 44 16 4 0 := (join (O2 38 44 16 4 0 55) (join (PL ⟨38,44,16,4,56,some 165,513983,[os_4_6108, os_4_6109],.marked⟩) (join (PL ⟨38,44,16,4,166,some 194,513983,[os_4_2093, os_4_1480],.marked⟩) (L0 (e0:=38) (e1:=44) (c:=16) (a:=4) (s0:=195) Leaves.lbank_38_4_12_195 Leaves.lbank_38_4_12_195_ok 442492 48508 Leaves.lf_38_4_12_195))))
-private theorem b38_5 : T 38 44 16 5 0 := (join (O2 38 44 16 5 0 55) (join (PL ⟨38,44,16,5,56,some 202,642479,[os_5_6312, os_5_6313],.marked⟩) (join (PL ⟨38,44,16,5,203,some 234,642479,[os_5_2724, os_5_5539],.marked⟩) (L0 (e0:=38) (e1:=44) (c:=16) (a:=5) (s0:=235) Leaves.lbank_38_5_11_235 Leaves.lbank_38_5_11_235_ok 429995 61005 Leaves.lf_38_5_11_235))))
-private theorem b38_6 : T 38 44 16 6 0 := (join (O2 38 44 16 6 0 50) (join (PL ⟨38,44,16,6,51,some 171,770975,[os_6_2499, os_6_3759],.marked⟩) (join (PL ⟨38,44,16,6,172,some 278,770975,[os_6_3581, os_6_492],.marked⟩) (L0 (e0:=38) (e1:=44) (c:=16) (a:=6) (s0:=279) Leaves.lbank_38_6_10_279 Leaves.lbank_38_6_10_279_ok 412494 78506 Leaves.lf_38_6_10_279))))
-private theorem b45_1 : T 45 51 16 1 0 := (join (PL ⟨45,51,16,1,0,some 82,128495,[],.affine⟩) (L0 (e0:=45) (e1:=51) (c:=16) (a:=1) (s0:=83) Leaves.lbank_45_1_15_83 Leaves.lbank_45_1_15_83_ok 473603 17397 Leaves.lf_45_1_15_83))
-private theorem b45_2 : T 45 51 16 2 0 := (join (PL ⟨45,51,16,2,0,some 65,256991,[],.surface⟩) (join (PL ⟨45,51,16,2,66,some 86,256991,[os_2_358, os_2_3221],.surface⟩) (L0 (e0:=45) (e1:=51) (c:=16) (a:=2) (s0:=87) Leaves.lbank_45_2_14_87 Leaves.lbank_45_2_14_87_ok 472446 18554 Leaves.lf_45_2_14_87)))
-private theorem b45_3 : T 45 51 16 3 0 := (join (O2 45 51 16 3 0 55) (join (PL ⟨45,51,16,3,56,some 80,385487,[os_3_1719, os_3_4517],.surface⟩) (join (PL ⟨45,51,16,3,81,some 92,385487,[os_3_2158, os_3_345],.marked⟩) (L0 (e0:=45) (e1:=51) (c:=16) (a:=3) (s0:=93) Leaves.lbank_45_3_13_93 Leaves.lbank_45_3_13_93_ok 470844 20156 Leaves.lf_45_3_13_93))))
-private theorem b45_4 : T 45 51 16 4 0 := (join (O2 45 51 16 4 0 55) (join (PL ⟨45,51,16,4,56,some 96,513983,[os_4_6108, os_4_6109],.marked⟩) (L0 (e0:=45) (e1:=51) (c:=16) (a:=4) (s0:=97) Leaves.lbank_45_4_12_97 Leaves.lbank_45_4_12_97_ok 469626 21374 Leaves.lf_45_4_12_97)))
-private theorem b45_5 : T 45 51 16 5 0 := (join (O2 45 51 16 5 0 55) (join (PL ⟨45,51,16,5,56,some 100,642479,[os_5_6312, os_5_6313],.marked⟩) (L0 (e0:=45) (e1:=51) (c:=16) (a:=5) (s0:=101) Leaves.lbank_45_5_11_101 Leaves.lbank_45_5_11_101_ok 468178 22822 Leaves.lf_45_5_11_101)))
-private theorem b52_1 : T 52 57 19 1 0 := (join (PL ⟨52,57,19,1,0,some 76,128495,[],.affine⟩) (L0 (e0:=52) (e1:=57) (c:=19) (a:=1) (s0:=77) Leaves.lbank_52_1_18_77 Leaves.lbank_52_1_18_77_ok 475660 15340 Leaves.lf_52_1_18_77))
-private theorem b52_2 : T 52 57 19 2 0 := (join (PL ⟨52,57,19,2,0,some 64,256991,[],.surface⟩) (join (PL ⟨52,57,19,2,65,some 78,256991,[os_2_358, os_2_3221],.surface⟩) (L0 (e0:=52) (e1:=57) (c:=19) (a:=2) (s0:=79) Leaves.lbank_52_2_17_79 Leaves.lbank_52_2_17_79_ok 474918 16082 Leaves.lf_52_2_17_79)))
-private theorem b52_3 : T 52 57 19 3 0 := (join (O2 52 57 19 3 0 55) (join (PL ⟨52,57,19,3,56,some 74,385487,[os_3_1719, os_3_4517],.surface⟩) (join (PL ⟨52,57,19,3,75,some 76,385487,[os_3_1659, os_3_4305],.surface⟩) (L0 (e0:=52) (e1:=57) (c:=19) (a:=3) (s0:=77) Leaves.lbank_52_3_16_77 Leaves.lbank_52_3_16_77_ok 475013 15987 Leaves.lf_52_3_16_77))))
-private theorem b52_4 : T 52 57 19 4 0 := (join (O2 52 57 19 4 0 55) (join (PL ⟨52,57,19,4,56,some 71,513983,[os_4_6108, os_4_6109],.marked⟩) (join (PL ⟨52,57,19,4,72,some 76,513983,[os_4_4310, os_4_1117],.marked⟩) (L0 (e0:=52) (e1:=57) (c:=19) (a:=4) (s0:=77) Leaves.lbank_52_4_15_77 Leaves.lbank_52_4_15_77_ok 474670 16330 Leaves.lf_52_4_15_77))))
-private theorem b52_5 : T 52 57 19 5 0 := (join (O2 52 57 19 5 0 53) (join (PL ⟨52,57,19,5,54,some 78,642479,[os_5_6309, os_5_6310],.marked⟩) (L0 (e0:=52) (e1:=57) (c:=19) (a:=5) (s0:=79) Leaves.lbank_52_5_14_79 Leaves.lbank_52_5_14_79_ok 473687 17313 Leaves.lf_52_5_14_79)))
-private theorem b58_1 : T 58 63 20 1 0 := (join (PL ⟨58,63,20,1,0,some 70,128495,[],.affine⟩) (L0 (e0:=58) (e1:=63) (c:=20) (a:=1) (s0:=71) Leaves.lbank_58_1_19_71 Leaves.lbank_58_1_19_71_ok 477678 13322 Leaves.lf_58_1_19_71))
-private theorem b58_2 : T 58 63 20 2 0 := (join (PL ⟨58,63,20,2,0,some 63,256991,[],.surface⟩) (join (PL ⟨58,63,20,2,64,some 70,256991,[os_2_358, os_2_3221],.surface⟩) (L0 (e0:=58) (e1:=63) (c:=20) (a:=2) (s0:=71) Leaves.lbank_58_2_18_71 Leaves.lbank_58_2_18_71_ok 477393 13607 Leaves.lf_58_2_18_71)))
-private theorem b58_3 : T 58 63 20 3 0 := (join (O2 58 63 20 3 0 55) (join (PL ⟨58,63,20,3,56,some 66,385487,[os_3_1719, os_3_4517],.surface⟩) (L0 (e0:=58) (e1:=63) (c:=20) (a:=3) (s0:=67) Leaves.lbank_58_3_17_67 Leaves.lbank_58_3_17_67_ok 477914 13086 Leaves.lf_58_3_17_67)))
-private theorem b58_4 : T 58 63 20 4 0 := (join (O2 58 63 20 4 0 55) (join (PL ⟨58,63,20,4,56,some 66,513983,[os_4_6108, os_4_6109],.surface⟩) (L0 (e0:=58) (e1:=63) (c:=20) (a:=4) (s0:=67) Leaves.lbank_58_4_16_67 Leaves.lbank_58_4_16_67_ok 477163 13837 Leaves.lf_58_4_16_67)))
-private theorem b58_5 : T 58 63 20 5 0 := (join (O2 58 63 20 5 0 52) (join (PL ⟨58,63,20,5,53,some 61,642479,[os_5_6309, os_5_6308],.surface⟩) (join (PL ⟨58,63,20,5,62,some 66,642479,[os_5_5947, os_5_3916],.marked⟩) (L0 (e0:=58) (e1:=63) (c:=20) (a:=5) (s0:=67) Leaves.lbank_58_5_15_67 Leaves.lbank_58_5_15_67_ok 474410 16590 Leaves.lf_58_5_15_67))))
-private theorem b64_1 : T 64 900 20 1 0 := (join (PL ⟨64,900,20,1,0,some 62,128495,[],.affine⟩) (L0 (e0:=64) (e1:=900) (c:=20) (a:=1) (s0:=63) Leaves.lbank_64_1_19_63 Leaves.lbank_64_1_19_63_ok 479951 11049 Leaves.lf_64_1_19_63))
-private theorem b64_2 : T 64 900 20 2 0 := (join (O2 64 900 20 2 0 55) (join (PL ⟨64,900,20,2,56,some 62,256991,[os_2_594, os_2_811],.surface⟩) (L0 (e0:=64) (e1:=900) (c:=20) (a:=2) (s0:=63) Leaves.lbank_64_2_18_63 Leaves.lbank_64_2_18_63_ok 479718 11282 Leaves.lf_64_2_18_63)))
-private theorem b64_3 : T 64 900 20 3 0 := (join (O2 64 900 20 3 0 55) (join (PL ⟨64,900,20,3,56,some 62,385487,[os_3_1719, os_3_4517],.surface⟩) (L0 (e0:=64) (e1:=900) (c:=20) (a:=3) (s0:=63) Leaves.lbank_64_3_17_63 Leaves.lbank_64_3_17_63_ok 479070 11930 Leaves.lf_64_3_17_63)))
-private theorem b64_4 : T 64 900 20 4 0 := (join (O2 64 900 20 4 0 55) (join (PL ⟨64,900,20,4,56,some 60,513983,[os_4_6108, os_4_6109],.surface⟩) (join (PL ⟨64,900,20,4,61,some 62,513983,[os_4_6117, os_4_6116],.surface⟩) (L0 (e0:=64) (e1:=900) (c:=20) (a:=4) (s0:=63) Leaves.lbank_64_4_16_63 Leaves.lbank_64_4_16_63_ok 477625 13375 Leaves.lf_64_4_16_63))))
-private theorem b45_6 : T 45 49 6 6 0 := (join (O2 45 49 6 6 0 51) (join (PL ⟨45,49,6,6,52,some 90,770975,[os_6_2499, os_6_3759],.marked⟩) (L0 (e0:=45) (e1:=49) (c:=6) (a:=6) (s0:=91) Leaves.lbank_45_6_0_91 Leaves.lbank_45_6_0_91_ok 461097 29903 Leaves.lf_45_6_0_91)))
-private theorem b64_5 : T 64 100 5 5 0 := (join (O2 64 100 5 5 0 55) (join (PL ⟨64,100,5,5,56,some 60,642479,[os_5_6312, os_5_6313],.surface⟩) (L0 (e0:=64) (e1:=100) (c:=5) (a:=5) (s0:=61) Leaves.lbank_64_5_0_61 Leaves.lbank_64_5_0_61_ok 474788 16212 Leaves.lf_64_5_0_61)))
-theorem catalogue : Catalogue book_34 mWidY_34 mDeg_34 where
-  grp34 a lo hi := by
-    interval_cases a
-    · exact b34_1
-    · exact b34_2
-    · exact b34_3
-    · exact b34_4
-    · exact b34_5
-    · exact b34_6
-    · exact b34_7
-  grp38 a lo hi := by
-    interval_cases a
-    · exact b38_1
-    · exact b38_2
-    · exact b38_3
-    · exact b38_4
-    · exact b38_5
-    · exact b38_6
-  grp45 a lo hi := by
-    interval_cases a
-    · exact b45_1
-    · exact b45_2
-    · exact b45_3
-    · exact b45_4
-    · exact b45_5
-  grp52 a lo hi := by
-    interval_cases a
-    · exact b52_1
-    · exact b52_2
-    · exact b52_3
-    · exact b52_4
-    · exact b52_5
-  grp58 a lo hi := by
-    interval_cases a
-    · exact b58_1
-    · exact b58_2
-    · exact b58_3
-    · exact b58_4
-    · exact b58_5
-  grpSix := b45_6
-  grpTall := b64_5
-  grp64 a lo hi := by
-    interval_cases a
-    · exact b64_1
-    · exact b64_2
-    · exact b64_3
-    · exact b64_4
-end Book_34
-
-
-end
-end Koala6978.Mid80.Books
-set_option Elab.async false
-set_option autoImplicit true
-set_option maxHeartbeats 0
-set_option maxRecDepth 25000
-
-namespace Koala6978.Mid80.Books
-noncomputable section
-
-open Finset Polynomial
-open K1 (K I p)
-open K1_14 (L Shape)
-open K1_14_1 (PoleData CRTLift poleProduct MarkResidues)
-open _root_.Lower6960 _root_.Research6969 Research6966
-open Far6969RescueGeometry (Model Family)
-open JointLedger (Book)
-open Koala6978.Band78.PacketS2 (Packet)
-open Koala6978.Band78.OrdinaryBoundsS2 (Source)
-open Koala6978.Band78.OrdinaryCellS2 (Row)
-open Koala6978.Band78.OrdinaryRouteS2 (Context Done Tail plain power_rect_bank join)
-open Koala6978.Band78.OrdinaryCompleteS2 (pricesS2 count_small_s2)
-
-open Koala6978.Mid80.OrdSources
-open Koala6978.Mid80
-open scoped Classical
-
-def book_35 : Book := ⟨124917441919969654, 11401, 5000000000000, 1490000000000⟩
-abbrev mWidY_35 : ℕ := 7760
-abbrev mDeg_35 : ℕ := 900
-
-namespace Book_35
-private abbrev T := Tail env 2401 2575 target book_35 mWidY_35 mDeg_35
-private theorem PL (b : Row env 2401 2575)
-    (ok : b.check target book_35 mWidY_35 mDeg_35 := by decide +kernel)
-    (wt : b.weight ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2575 b.graph := by decide)
-    (fr : Koala6978.Band78.OrdinaryRouteS2.Free b.method := by decide) :
-    Done env 2401 2575 target book_35 mWidY_35 mDeg_35 (Koala6978.Band78.OrdinaryRouteS2.region b) := plain b ok wt fr
-private theorem LF (r : Koala6978.Band78.OrdinaryRouteS2.Region) (bk : P1_7.Bank) (rk : P3_7_1.BankOK bk) (wt loS shS : ℕ) {ends : List ℕ}
-    (cert : PhysicalWindow.Cover (_root_.Research6966.Leaf86.Positive (Koala6978.Band78.RectPowerS2.entryOfBank bk r.gradeLo r.graph (r.content - r.graph) r.lowSeed wt loS shS)) 2575 2401 ends)
-    (fB : Research6966.TerminalBanks.inside bk.shape env := by unfold Research6966.TerminalBanks.inside; decide)
-    (h1 : wt ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2575 r.graph := by decide)
-    (h2 : loS + shS ≤ bk.shape.U := by decide) (h3 : 0 < r.gradeLo := by decide)
-    (h4 : 2 * r.graph - 1 < r.gradeLo - (r.content - r.graph) := by decide) (h5 : r.graph ≤ r.content := by decide)
-    (h6 : bk.shape.B * (131071 - 2401) ≤ bk.shape.m * 179555 := by decide) (h7 : bk.shape.J < 131071 - 2575 := by decide)
-    (h8 : bk.shape.m * 179555 < K1.p := by decide) (h9 : 0 < bk.shape.m * 179555 := by decide) :
-    Done env 2401 2575 target book_35 mWidY_35 mDeg_35 r :=
-  power_rect_bank (env := env) (first := 2401) (last := 2575) (target := target) (m := book_35) (mWidY := mWidY_35) (g := mDeg_35) r bk rk fB wt loS shS h1 h2 cert h3 h4 h5 h6 h7 h8 h9
-private theorem O2 (e0 e1 c a s0 s1 : ℕ)
-    (h1 : 2 ≤ a := by decide) (h2 : a ≤ 7 := by decide) (h3 : 1 ≤ s1 := by decide) (h4 : s1 ≤ 55 := by decide)
-    (h5 : order2Check book_35 mWidY_35 mDeg_35 e0 c a s1 = true := by decide +kernel) :
-    Done env 2401 2575 target book_35 mWidY_35 mDeg_35 ⟨e0, e1, c, a, s0, some s1⟩ :=
-  o2_seg (m := book_35) (mWidY := mWidY_35) (g := mDeg_35) (eLo := e0) (eHi := e1) (ct := c) (a := a) (sLo := s0) (sHi := s1) h1 h2 h3 h4 h5
-private theorem L0 {e0 e1 c a s0 : ℕ} (bk : P1_7.Bank) (rk : P3_7_1.BankOK bk) (loS shS : ℕ) {ends : List ℕ}
-    (cert : PhysicalWindow.Cover (_root_.Research6966.Leaf86.Positive (Koala6978.Band78.RectPowerS2.entryOfBank bk e0 a (c - a) s0 (a * 128496 - 1) loS shS)) 2575 2401 ends)
-    (fB : Research6966.TerminalBanks.inside bk.shape env := by unfold Research6966.TerminalBanks.inside; decide)
-    (h1 : a * 128496 - 1 ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2575 a := by decide)
-    (h2 : loS + shS ≤ bk.shape.U := by decide) (h3 : 0 < e0 := by decide)
-    (h4 : 2 * a - 1 < e0 - (c - a) := by decide) (h5 : a ≤ c := by decide)
-    (h6 : bk.shape.B * (131071 - 2401) ≤ bk.shape.m * 179555 := by decide) (h7 : bk.shape.J < 131071 - 2575 := by decide)
-    (h8 : bk.shape.m * 179555 < K1.p := by decide) (h9 : 0 < bk.shape.m * 179555 := by decide) : T e0 e1 c a s0 :=
-  LF ⟨e0,e1,c,a,s0,none⟩ bk rk (a * 128496 - 1) loS shS cert fB h1 h2 h3 h4 h5 h6 h7 h8 h9
-private theorem b34_1 : T 34 37 15 1 0 := (join (PL ⟨34,37,15,1,0,some 172,128495,[],.affine⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=1) (s0:=173) Leaves.lbank_34_1_14_173 Leaves.lbank_34_1_14_173_ok 468729 22271 Leaves.lf_34_1_14_173))
-private theorem b34_2 : T 34 37 15 2 0 := (join (PL ⟨34,37,15,2,0,some 67,256991,[],.surface⟩) (join (PL ⟨34,37,15,2,68,some 216,256991,[os_2_358, os_2_3221],.marked⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=2) (s0:=217) Leaves.lbank_34_2_13_217 Leaves.lbank_34_2_13_217_ok 461909 29091 Leaves.lf_34_2_13_217)))
-private theorem b34_3 : T 34 37 15 3 0 := (join (O2 34 37 15 3 0 55) (join (PL ⟨34,37,15,3,56,some 198,385487,[os_3_1719, os_3_4517],.marked⟩) (join (PL ⟨34,37,15,3,199,some 266,385487,[os_3_2158, os_3_345],.marked⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=3) (s0:=267) Leaves.lbank_34_3_12_267 Leaves.lbank_34_3_12_267_ok 452756 38244 Leaves.lf_34_3_12_267))))
-private theorem b34_4 : T 34 37 15 4 0 := (join (O2 34 37 15 4 0 55) (join (PL ⟨34,37,15,4,56,some 264,513983,[os_4_6108, os_4_6109],.marked⟩) (join (PL ⟨34,37,15,4,265,some 312,513983,[os_4_4346, os_4_3418],.marked⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=4) (s0:=313) Leaves.lbank_34_4_11_313 Leaves.lbank_34_4_11_313_ok 438904 52096 Leaves.lf_34_4_11_313))))
-private theorem b34_5 : T 34 37 15 5 0 := (join (O2 34 37 15 5 0 55) (join (PL ⟨34,37,15,5,56,some 318,642479,[os_5_6312, os_5_6313],.marked⟩) (join (PL ⟨34,37,15,5,319,some 410,642479,[os_5_3754, os_5_3242],.marked⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=5) (s0:=411) Leaves.lbank_34_5_10_411 Leaves.lbank_34_5_10_411_ok 426564 64436 Leaves.lf_34_5_10_411))))
-private theorem b34_6 : T 34 37 15 6 0 := (join (O2 34 37 15 6 0 51) (join (PL ⟨34,37,15,6,52,some 289,770975,[os_6_2499, os_6_3759],.marked⟩) (join (PL ⟨34,37,15,6,290,some 634,770975,[os_6_2371, os_6_61],.marked⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=6) (s0:=635) Leaves.lbank_34_6_9_635 Leaves.lbank_34_6_9_635_ok 408003 82997 Leaves.lf_34_6_9_635))))
-private theorem b34_7 : T 34 37 15 7 0 := (join (O2 34 37 15 7 0 47) (join (PL ⟨34,37,15,7,48,some 424,899471,[os_7_1978, os_7_1191],.marked⟩) (join (PL ⟨34,37,15,7,425,some 568,899471,[os_7_1495, os_7_9408],.marked⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=7) (s0:=569) Leaves.lbank_34_7_8_569 Leaves.lbank_34_7_8_569_ok 405665 85335 Leaves.lf_34_7_8_569))))
-private theorem b38_1 : T 38 44 16 1 0 := (join (PL ⟨38,44,16,1,0,some 124,128495,[],.affine⟩) (L0 (e0:=38) (e1:=44) (c:=16) (a:=1) (s0:=125) Leaves.lbank_38_1_15_125 Leaves.lbank_38_1_15_125_ok 470146 20854 Leaves.lf_38_1_15_125))
-private theorem b38_2 : T 38 44 16 2 0 := (join (PL ⟨38,44,16,2,0,some 66,256991,[],.surface⟩) (join (PL ⟨38,44,16,2,67,some 132,256991,[os_2_358, os_2_3221],.marked⟩) (join (PL ⟨38,44,16,2,133,some 144,256991,[os_2_41, os_2_87],.marked⟩) (L0 (e0:=38) (e1:=44) (c:=16) (a:=2) (s0:=145) Leaves.lbank_38_2_14_145 Leaves.lbank_38_2_14_145_ok 462973 28027 Leaves.lf_38_2_14_145))))
-private theorem b38_3 : T 38 44 16 3 0 := (join (O2 38 44 16 3 0 55) (join (PL ⟨38,44,16,3,56,some 120,385487,[os_3_1719, os_3_4517],.marked⟩) (join (PL ⟨38,44,16,3,121,some 156,385487,[os_3_2158, os_3_345],.marked⟩) (L0 (e0:=38) (e1:=44) (c:=16) (a:=3) (s0:=157) Leaves.lbank_38_3_13_157 Leaves.lbank_38_3_13_157_ok 452147 38853 Leaves.lf_38_3_13_157))))
-private theorem b38_4 : T 38 44 16 4 0 := (join (O2 38 44 16 4 0 55) (join (PL ⟨38,44,16,4,56,some 166,513983,[os_4_6108, os_4_6109],.marked⟩) (join (PL ⟨38,44,16,4,167,some 194,513983,[os_4_6031, os_4_1480],.marked⟩) (L0 (e0:=38) (e1:=44) (c:=16) (a:=4) (s0:=195) Leaves.lbank_38_4_12_195 Leaves.lbank_38_4_12_195_ok 442492 48508 Leaves.lf_38_4_12_195))))
-private theorem b38_5 : T 38 44 16 5 0 := (join (O2 38 44 16 5 0 55) (join (PL ⟨38,44,16,5,56,some 204,642479,[os_5_6312, os_5_6313],.marked⟩) (join (PL ⟨38,44,16,5,205,some 234,642479,[os_5_2724, os_5_2049],.marked⟩) (L0 (e0:=38) (e1:=44) (c:=16) (a:=5) (s0:=235) Leaves.lbank_38_5_11_235 Leaves.lbank_38_5_11_235_ok 429995 61005 Leaves.lf_38_5_11_235))))
-private theorem b38_6 : T 38 44 16 6 0 := (join (O2 38 44 16 6 0 51) (join (PL ⟨38,44,16,6,52,some 173,770975,[os_6_2499, os_6_3759],.marked⟩) (join (PL ⟨38,44,16,6,174,some 278,770975,[os_6_3581, os_6_492],.marked⟩) (L0 (e0:=38) (e1:=44) (c:=16) (a:=6) (s0:=279) Leaves.lbank_38_6_10_279 Leaves.lbank_38_6_10_279_ok 412494 78506 Leaves.lf_38_6_10_279))))
-private theorem b45_1 : T 45 51 16 1 0 := (join (PL ⟨45,51,16,1,0,some 82,128495,[],.affine⟩) (L0 (e0:=45) (e1:=51) (c:=16) (a:=1) (s0:=83) Leaves.lbank_45_1_15_83 Leaves.lbank_45_1_15_83_ok 473603 17397 Leaves.lf_45_1_15_83))
-private theorem b45_2 : T 45 51 16 2 0 := (join (PL ⟨45,51,16,2,0,some 65,256991,[],.surface⟩) (join (PL ⟨45,51,16,2,66,some 86,256991,[os_2_358, os_2_3221],.surface⟩) (L0 (e0:=45) (e1:=51) (c:=16) (a:=2) (s0:=87) Leaves.lbank_45_2_14_87 Leaves.lbank_45_2_14_87_ok 472446 18554 Leaves.lf_45_2_14_87)))
-private theorem b45_3 : T 45 51 16 3 0 := (join (O2 45 51 16 3 0 55) (join (PL ⟨45,51,16,3,56,some 80,385487,[os_3_1719, os_3_4517],.surface⟩) (join (PL ⟨45,51,16,3,81,some 92,385487,[os_3_2158, os_3_345],.marked⟩) (L0 (e0:=45) (e1:=51) (c:=16) (a:=3) (s0:=93) Leaves.lbank_45_3_13_93 Leaves.lbank_45_3_13_93_ok 470844 20156 Leaves.lf_45_3_13_93))))
-private theorem b45_4 : T 45 51 16 4 0 := (join (O2 45 51 16 4 0 55) (join (PL ⟨45,51,16,4,56,some 96,513983,[os_4_6108, os_4_6109],.marked⟩) (L0 (e0:=45) (e1:=51) (c:=16) (a:=4) (s0:=97) Leaves.lbank_45_4_12_97 Leaves.lbank_45_4_12_97_ok 469626 21374 Leaves.lf_45_4_12_97)))
-private theorem b45_5 : T 45 51 16 5 0 := (join (O2 45 51 16 5 0 55) (join (PL ⟨45,51,16,5,56,some 100,642479,[os_5_6312, os_5_6313],.marked⟩) (L0 (e0:=45) (e1:=51) (c:=16) (a:=5) (s0:=101) Leaves.lbank_45_5_11_101 Leaves.lbank_45_5_11_101_ok 468178 22822 Leaves.lf_45_5_11_101)))
-private theorem b52_1 : T 52 57 19 1 0 := (join (PL ⟨52,57,19,1,0,some 76,128495,[],.affine⟩) (L0 (e0:=52) (e1:=57) (c:=19) (a:=1) (s0:=77) Leaves.lbank_52_1_18_77 Leaves.lbank_52_1_18_77_ok 475660 15340 Leaves.lf_52_1_18_77))
-private theorem b52_2 : T 52 57 19 2 0 := (join (PL ⟨52,57,19,2,0,some 64,256991,[],.surface⟩) (join (PL ⟨52,57,19,2,65,some 78,256991,[os_2_358, os_2_3221],.surface⟩) (L0 (e0:=52) (e1:=57) (c:=19) (a:=2) (s0:=79) Leaves.lbank_52_2_17_79 Leaves.lbank_52_2_17_79_ok 474918 16082 Leaves.lf_52_2_17_79)))
-private theorem b52_3 : T 52 57 19 3 0 := (join (O2 52 57 19 3 0 55) (join (PL ⟨52,57,19,3,56,some 74,385487,[os_3_1719, os_3_4517],.surface⟩) (join (PL ⟨52,57,19,3,75,some 76,385487,[os_3_1659, os_3_4305],.surface⟩) (L0 (e0:=52) (e1:=57) (c:=19) (a:=3) (s0:=77) Leaves.lbank_52_3_16_77 Leaves.lbank_52_3_16_77_ok 475013 15987 Leaves.lf_52_3_16_77))))
-private theorem b52_4 : T 52 57 19 4 0 := (join (O2 52 57 19 4 0 55) (join (PL ⟨52,57,19,4,56,some 72,513983,[os_4_6108, os_4_6109],.marked⟩) (join (PL ⟨52,57,19,4,73,some 76,513983,[os_4_4310, os_4_1117],.marked⟩) (L0 (e0:=52) (e1:=57) (c:=19) (a:=4) (s0:=77) Leaves.lbank_52_4_15_77 Leaves.lbank_52_4_15_77_ok 474670 16330 Leaves.lf_52_4_15_77))))
-private theorem b52_5 : T 52 57 19 5 0 := (join (O2 52 57 19 5 0 53) (join (PL ⟨52,57,19,5,54,some 78,642479,[os_5_6309, os_5_6310],.marked⟩) (L0 (e0:=52) (e1:=57) (c:=19) (a:=5) (s0:=79) Leaves.lbank_52_5_14_79 Leaves.lbank_52_5_14_79_ok 473687 17313 Leaves.lf_52_5_14_79)))
-private theorem b58_1 : T 58 63 20 1 0 := (join (PL ⟨58,63,20,1,0,some 70,128495,[],.affine⟩) (L0 (e0:=58) (e1:=63) (c:=20) (a:=1) (s0:=71) Leaves.lbank_58_1_19_71 Leaves.lbank_58_1_19_71_ok 477678 13322 Leaves.lf_58_1_19_71))
-private theorem b58_2 : T 58 63 20 2 0 := (join (PL ⟨58,63,20,2,0,some 63,256991,[],.surface⟩) (join (PL ⟨58,63,20,2,64,some 70,256991,[os_2_358, os_2_3221],.surface⟩) (L0 (e0:=58) (e1:=63) (c:=20) (a:=2) (s0:=71) Leaves.lbank_58_2_18_71 Leaves.lbank_58_2_18_71_ok 477393 13607 Leaves.lf_58_2_18_71)))
-private theorem b58_3 : T 58 63 20 3 0 := (join (O2 58 63 20 3 0 55) (join (PL ⟨58,63,20,3,56,some 66,385487,[os_3_1719, os_3_4517],.surface⟩) (L0 (e0:=58) (e1:=63) (c:=20) (a:=3) (s0:=67) Leaves.lbank_58_3_17_67 Leaves.lbank_58_3_17_67_ok 477914 13086 Leaves.lf_58_3_17_67)))
-private theorem b58_4 : T 58 63 20 4 0 := (join (O2 58 63 20 4 0 55) (join (PL ⟨58,63,20,4,56,some 66,513983,[os_4_6108, os_4_6109],.surface⟩) (L0 (e0:=58) (e1:=63) (c:=20) (a:=4) (s0:=67) Leaves.lbank_58_4_16_67 Leaves.lbank_58_4_16_67_ok 477163 13837 Leaves.lf_58_4_16_67)))
-private theorem b58_5 : T 58 63 20 5 0 := (join (O2 58 63 20 5 0 52) (join (PL ⟨58,63,20,5,53,some 61,642479,[os_5_6309, os_5_6308],.surface⟩) (join (PL ⟨58,63,20,5,62,some 66,642479,[os_5_5947, os_5_3916],.marked⟩) (L0 (e0:=58) (e1:=63) (c:=20) (a:=5) (s0:=67) Leaves.lbank_58_5_15_67 Leaves.lbank_58_5_15_67_ok 474410 16590 Leaves.lf_58_5_15_67))))
-private theorem b64_1 : T 64 900 20 1 0 := (join (PL ⟨64,900,20,1,0,some 62,128495,[],.affine⟩) (L0 (e0:=64) (e1:=900) (c:=20) (a:=1) (s0:=63) Leaves.lbank_64_1_19_63 Leaves.lbank_64_1_19_63_ok 479951 11049 Leaves.lf_64_1_19_63))
-private theorem b64_2 : T 64 900 20 2 0 := (join (O2 64 900 20 2 0 55) (join (PL ⟨64,900,20,2,56,some 62,256991,[os_2_594, os_2_811],.surface⟩) (L0 (e0:=64) (e1:=900) (c:=20) (a:=2) (s0:=63) Leaves.lbank_64_2_18_63 Leaves.lbank_64_2_18_63_ok 479718 11282 Leaves.lf_64_2_18_63)))
-private theorem b64_3 : T 64 900 20 3 0 := (join (O2 64 900 20 3 0 55) (join (PL ⟨64,900,20,3,56,some 62,385487,[os_3_1719, os_3_4517],.surface⟩) (L0 (e0:=64) (e1:=900) (c:=20) (a:=3) (s0:=63) Leaves.lbank_64_3_17_63 Leaves.lbank_64_3_17_63_ok 479070 11930 Leaves.lf_64_3_17_63)))
-private theorem b64_4 : T 64 900 20 4 0 := (join (O2 64 900 20 4 0 55) (join (PL ⟨64,900,20,4,56,some 61,513983,[os_4_6108, os_4_6109],.surface⟩) (join (PL ⟨64,900,20,4,62,some 62,513983,[os_4_6117, os_4_6118],.surface⟩) (L0 (e0:=64) (e1:=900) (c:=20) (a:=4) (s0:=63) Leaves.lbank_64_4_16_63 Leaves.lbank_64_4_16_63_ok 477625 13375 Leaves.lf_64_4_16_63))))
-private theorem b45_6 : T 45 49 6 6 0 := (join (O2 45 49 6 6 0 51) (join (PL ⟨45,49,6,6,52,some 90,770975,[os_6_2499, os_6_3759],.marked⟩) (L0 (e0:=45) (e1:=49) (c:=6) (a:=6) (s0:=91) Leaves.lbank_45_6_0_91 Leaves.lbank_45_6_0_91_ok 461097 29903 Leaves.lf_45_6_0_91)))
-private theorem b64_5 : T 64 100 5 5 0 := (join (O2 64 100 5 5 0 55) (join (PL ⟨64,100,5,5,56,some 60,642479,[os_5_6312, os_5_6313],.surface⟩) (L0 (e0:=64) (e1:=100) (c:=5) (a:=5) (s0:=61) Leaves.lbank_64_5_0_61 Leaves.lbank_64_5_0_61_ok 474788 16212 Leaves.lf_64_5_0_61)))
-theorem catalogue : Catalogue book_35 mWidY_35 mDeg_35 where
-  grp34 a lo hi := by
-    interval_cases a
-    · exact b34_1
-    · exact b34_2
-    · exact b34_3
-    · exact b34_4
-    · exact b34_5
-    · exact b34_6
-    · exact b34_7
-  grp38 a lo hi := by
-    interval_cases a
-    · exact b38_1
-    · exact b38_2
-    · exact b38_3
-    · exact b38_4
-    · exact b38_5
-    · exact b38_6
-  grp45 a lo hi := by
-    interval_cases a
-    · exact b45_1
-    · exact b45_2
-    · exact b45_3
-    · exact b45_4
-    · exact b45_5
-  grp52 a lo hi := by
-    interval_cases a
-    · exact b52_1
-    · exact b52_2
-    · exact b52_3
-    · exact b52_4
-    · exact b52_5
-  grp58 a lo hi := by
-    interval_cases a
-    · exact b58_1
-    · exact b58_2
-    · exact b58_3
-    · exact b58_4
-    · exact b58_5
-  grpSix := b45_6
-  grpTall := b64_5
-  grp64 a lo hi := by
-    interval_cases a
-    · exact b64_1
-    · exact b64_2
-    · exact b64_3
-    · exact b64_4
-end Book_35
-
-
-end
-end Koala6978.Mid80.Books
-set_option Elab.async false
-set_option autoImplicit true
-set_option maxHeartbeats 0
-set_option maxRecDepth 25000
-
-namespace Koala6978.Mid80.Books
-noncomputable section
-
-open Finset Polynomial
-open K1 (K I p)
-open K1_14 (L Shape)
-open K1_14_1 (PoleData CRTLift poleProduct MarkResidues)
-open _root_.Lower6960 _root_.Research6969 Research6966
-open Far6969RescueGeometry (Model Family)
-open JointLedger (Book)
-open Koala6978.Band78.PacketS2 (Packet)
-open Koala6978.Band78.OrdinaryBoundsS2 (Source)
-open Koala6978.Band78.OrdinaryCellS2 (Row)
-open Koala6978.Band78.OrdinaryRouteS2 (Context Done Tail plain power_rect_bank join)
-open Koala6978.Band78.OrdinaryCompleteS2 (pricesS2 count_small_s2)
-
-open Koala6978.Mid80.OrdSources
-open Koala6978.Mid80
-open scoped Classical
-
-def book_37 : Book := ⟨124126155723818374, 11481, 5000000000000, 1490000000000⟩
-abbrev mWidY_37 : ℕ := 7840
-abbrev mDeg_37 : ℕ := 900
-
-namespace Book_37
-private abbrev T := Tail env 2401 2575 target book_37 mWidY_37 mDeg_37
-private theorem PL (b : Row env 2401 2575)
-    (ok : b.check target book_37 mWidY_37 mDeg_37 := by decide +kernel)
-    (wt : b.weight ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2575 b.graph := by decide)
-    (fr : Koala6978.Band78.OrdinaryRouteS2.Free b.method := by decide) :
-    Done env 2401 2575 target book_37 mWidY_37 mDeg_37 (Koala6978.Band78.OrdinaryRouteS2.region b) := plain b ok wt fr
-private theorem LF (r : Koala6978.Band78.OrdinaryRouteS2.Region) (bk : P1_7.Bank) (rk : P3_7_1.BankOK bk) (wt loS shS : ℕ) {ends : List ℕ}
-    (cert : PhysicalWindow.Cover (_root_.Research6966.Leaf86.Positive (Koala6978.Band78.RectPowerS2.entryOfBank bk r.gradeLo r.graph (r.content - r.graph) r.lowSeed wt loS shS)) 2575 2401 ends)
-    (fB : Research6966.TerminalBanks.inside bk.shape env := by unfold Research6966.TerminalBanks.inside; decide)
-    (h1 : wt ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2575 r.graph := by decide)
-    (h2 : loS + shS ≤ bk.shape.U := by decide) (h3 : 0 < r.gradeLo := by decide)
-    (h4 : 2 * r.graph - 1 < r.gradeLo - (r.content - r.graph) := by decide) (h5 : r.graph ≤ r.content := by decide)
-    (h6 : bk.shape.B * (131071 - 2401) ≤ bk.shape.m * 179555 := by decide) (h7 : bk.shape.J < 131071 - 2575 := by decide)
-    (h8 : bk.shape.m * 179555 < K1.p := by decide) (h9 : 0 < bk.shape.m * 179555 := by decide) :
-    Done env 2401 2575 target book_37 mWidY_37 mDeg_37 r :=
-  power_rect_bank (env := env) (first := 2401) (last := 2575) (target := target) (m := book_37) (mWidY := mWidY_37) (g := mDeg_37) r bk rk fB wt loS shS h1 h2 cert h3 h4 h5 h6 h7 h8 h9
-private theorem O2 (e0 e1 c a s0 s1 : ℕ)
-    (h1 : 2 ≤ a := by decide) (h2 : a ≤ 7 := by decide) (h3 : 1 ≤ s1 := by decide) (h4 : s1 ≤ 55 := by decide)
-    (h5 : order2Check book_37 mWidY_37 mDeg_37 e0 c a s1 = true := by decide +kernel) :
-    Done env 2401 2575 target book_37 mWidY_37 mDeg_37 ⟨e0, e1, c, a, s0, some s1⟩ :=
-  o2_seg (m := book_37) (mWidY := mWidY_37) (g := mDeg_37) (eLo := e0) (eHi := e1) (ct := c) (a := a) (sLo := s0) (sHi := s1) h1 h2 h3 h4 h5
-private theorem L0 {e0 e1 c a s0 : ℕ} (bk : P1_7.Bank) (rk : P3_7_1.BankOK bk) (loS shS : ℕ) {ends : List ℕ}
-    (cert : PhysicalWindow.Cover (_root_.Research6966.Leaf86.Positive (Koala6978.Band78.RectPowerS2.entryOfBank bk e0 a (c - a) s0 (a * 128496 - 1) loS shS)) 2575 2401 ends)
-    (fB : Research6966.TerminalBanks.inside bk.shape env := by unfold Research6966.TerminalBanks.inside; decide)
-    (h1 : a * 128496 - 1 ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2575 a := by decide)
-    (h2 : loS + shS ≤ bk.shape.U := by decide) (h3 : 0 < e0 := by decide)
-    (h4 : 2 * a - 1 < e0 - (c - a) := by decide) (h5 : a ≤ c := by decide)
-    (h6 : bk.shape.B * (131071 - 2401) ≤ bk.shape.m * 179555 := by decide) (h7 : bk.shape.J < 131071 - 2575 := by decide)
-    (h8 : bk.shape.m * 179555 < K1.p := by decide) (h9 : 0 < bk.shape.m * 179555 := by decide) : T e0 e1 c a s0 :=
-  LF ⟨e0,e1,c,a,s0,none⟩ bk rk (a * 128496 - 1) loS shS cert fB h1 h2 h3 h4 h5 h6 h7 h8 h9
-private theorem b34_1 : T 34 37 15 1 0 := (join (PL ⟨34,37,15,1,0,some 172,128495,[],.affine⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=1) (s0:=173) Leaves.lbank_34_1_14_173 Leaves.lbank_34_1_14_173_ok 468729 22271 Leaves.lf_34_1_14_173))
-private theorem b34_2 : T 34 37 15 2 0 := (join (PL ⟨34,37,15,2,0,some 67,256991,[],.surface⟩) (join (PL ⟨34,37,15,2,68,some 216,256991,[os_2_358, os_2_3221],.marked⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=2) (s0:=217) Leaves.lbank_34_2_13_217 Leaves.lbank_34_2_13_217_ok 461909 29091 Leaves.lf_34_2_13_217)))
-private theorem b34_3 : T 34 37 15 3 0 := (join (O2 34 37 15 3 0 55) (join (PL ⟨34,37,15,3,56,some 199,385487,[os_3_1719, os_3_4517],.marked⟩) (join (PL ⟨34,37,15,3,200,some 266,385487,[os_3_2158, os_3_345],.marked⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=3) (s0:=267) Leaves.lbank_34_3_12_267 Leaves.lbank_34_3_12_267_ok 452756 38244 Leaves.lf_34_3_12_267))))
-private theorem b34_4 : T 34 37 15 4 0 := (join (O2 34 37 15 4 0 55) (join (PL ⟨34,37,15,4,56,some 265,513983,[os_4_6108, os_4_6109],.marked⟩) (join (PL ⟨34,37,15,4,266,some 312,513983,[os_4_4346, os_4_3418],.marked⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=4) (s0:=313) Leaves.lbank_34_4_11_313 Leaves.lbank_34_4_11_313_ok 438904 52096 Leaves.lf_34_4_11_313))))
-private theorem b34_5 : T 34 37 15 5 0 := (join (O2 34 37 15 5 0 55) (join (PL ⟨34,37,15,5,56,some 320,642479,[os_5_6312, os_5_6313],.marked⟩) (join (PL ⟨34,37,15,5,321,some 410,642479,[os_5_3754, os_5_3242],.marked⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=5) (s0:=411) Leaves.lbank_34_5_10_411 Leaves.lbank_34_5_10_411_ok 426564 64436 Leaves.lf_34_5_10_411))))
-private theorem b34_6 : T 34 37 15 6 0 := (join (O2 34 37 15 6 0 51) (join (PL ⟨34,37,15,6,52,some 291,770975,[os_6_2499, os_6_3759],.marked⟩) (join (PL ⟨34,37,15,6,292,some 634,770975,[os_6_2371, os_6_61],.marked⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=6) (s0:=635) Leaves.lbank_34_6_9_635 Leaves.lbank_34_6_9_635_ok 408003 82997 Leaves.lf_34_6_9_635))))
-private theorem b34_7 : T 34 37 15 7 0 := (join (O2 34 37 15 7 0 47) (join (PL ⟨34,37,15,7,48,some 427,899471,[os_7_1978, os_7_1191],.marked⟩) (join (PL ⟨34,37,15,7,428,some 568,899471,[os_7_1495, os_7_9408],.marked⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=7) (s0:=569) Leaves.lbank_34_7_8_569 Leaves.lbank_34_7_8_569_ok 405665 85335 Leaves.lf_34_7_8_569))))
-private theorem b38_1 : T 38 44 16 1 0 := (join (PL ⟨38,44,16,1,0,some 124,128495,[],.affine⟩) (L0 (e0:=38) (e1:=44) (c:=16) (a:=1) (s0:=125) Leaves.lbank_38_1_15_125 Leaves.lbank_38_1_15_125_ok 470146 20854 Leaves.lf_38_1_15_125))
-private theorem b38_2 : T 38 44 16 2 0 := (join (PL ⟨38,44,16,2,0,some 66,256991,[],.surface⟩) (join (PL ⟨38,44,16,2,67,some 133,256991,[os_2_358, os_2_3221],.marked⟩) (join (PL ⟨38,44,16,2,134,some 144,256991,[os_2_41, os_2_87],.marked⟩) (L0 (e0:=38) (e1:=44) (c:=16) (a:=2) (s0:=145) Leaves.lbank_38_2_14_145 Leaves.lbank_38_2_14_145_ok 462973 28027 Leaves.lf_38_2_14_145))))
-private theorem b38_3 : T 38 44 16 3 0 := (join (O2 38 44 16 3 0 55) (join (PL ⟨38,44,16,3,56,some 121,385487,[os_3_1719, os_3_4517],.marked⟩) (join (PL ⟨38,44,16,3,122,some 156,385487,[os_3_2158, os_3_345],.marked⟩) (L0 (e0:=38) (e1:=44) (c:=16) (a:=3) (s0:=157) Leaves.lbank_38_3_13_157 Leaves.lbank_38_3_13_157_ok 452147 38853 Leaves.lf_38_3_13_157))))
-private theorem b38_4 : T 38 44 16 4 0 := (join (O2 38 44 16 4 0 55) (join (PL ⟨38,44,16,4,56,some 167,513983,[os_4_6108, os_4_6109],.marked⟩) (join (PL ⟨38,44,16,4,168,some 194,513983,[os_4_6031, os_4_1480],.marked⟩) (L0 (e0:=38) (e1:=44) (c:=16) (a:=4) (s0:=195) Leaves.lbank_38_4_12_195 Leaves.lbank_38_4_12_195_ok 442492 48508 Leaves.lf_38_4_12_195))))
-private theorem b38_5 : T 38 44 16 5 0 := (join (O2 38 44 16 5 0 55) (join (PL ⟨38,44,16,5,56,some 205,642479,[os_5_6312, os_5_6313],.marked⟩) (join (PL ⟨38,44,16,5,206,some 234,642479,[os_5_2724, os_5_2049],.marked⟩) (L0 (e0:=38) (e1:=44) (c:=16) (a:=5) (s0:=235) Leaves.lbank_38_5_11_235 Leaves.lbank_38_5_11_235_ok 429995 61005 Leaves.lf_38_5_11_235))))
-private theorem b38_6 : T 38 44 16 6 0 := (join (O2 38 44 16 6 0 51) (join (PL ⟨38,44,16,6,52,some 174,770975,[os_6_2499, os_6_3759],.marked⟩) (join (PL ⟨38,44,16,6,175,some 278,770975,[os_6_3581, os_6_492],.marked⟩) (L0 (e0:=38) (e1:=44) (c:=16) (a:=6) (s0:=279) Leaves.lbank_38_6_10_279 Leaves.lbank_38_6_10_279_ok 412494 78506 Leaves.lf_38_6_10_279))))
-private theorem b45_1 : T 45 51 16 1 0 := (join (PL ⟨45,51,16,1,0,some 82,128495,[],.affine⟩) (L0 (e0:=45) (e1:=51) (c:=16) (a:=1) (s0:=83) Leaves.lbank_45_1_15_83 Leaves.lbank_45_1_15_83_ok 473603 17397 Leaves.lf_45_1_15_83))
-private theorem b45_2 : T 45 51 16 2 0 := (join (PL ⟨45,51,16,2,0,some 65,256991,[],.surface⟩) (join (PL ⟨45,51,16,2,66,some 86,256991,[os_2_358, os_2_3221],.surface⟩) (L0 (e0:=45) (e1:=51) (c:=16) (a:=2) (s0:=87) Leaves.lbank_45_2_14_87 Leaves.lbank_45_2_14_87_ok 472446 18554 Leaves.lf_45_2_14_87)))
-private theorem b45_3 : T 45 51 16 3 0 := (join (O2 45 51 16 3 0 55) (join (PL ⟨45,51,16,3,56,some 80,385487,[os_3_1719, os_3_4517],.surface⟩) (join (PL ⟨45,51,16,3,81,some 92,385487,[os_3_2158, os_3_345],.marked⟩) (L0 (e0:=45) (e1:=51) (c:=16) (a:=3) (s0:=93) Leaves.lbank_45_3_13_93 Leaves.lbank_45_3_13_93_ok 470844 20156 Leaves.lf_45_3_13_93))))
-private theorem b45_4 : T 45 51 16 4 0 := (join (O2 45 51 16 4 0 55) (join (PL ⟨45,51,16,4,56,some 96,513983,[os_4_6108, os_4_6109],.marked⟩) (L0 (e0:=45) (e1:=51) (c:=16) (a:=4) (s0:=97) Leaves.lbank_45_4_12_97 Leaves.lbank_45_4_12_97_ok 469626 21374 Leaves.lf_45_4_12_97)))
-private theorem b45_5 : T 45 51 16 5 0 := (join (O2 45 51 16 5 0 55) (join (PL ⟨45,51,16,5,56,some 100,642479,[os_5_6312, os_5_6313],.marked⟩) (L0 (e0:=45) (e1:=51) (c:=16) (a:=5) (s0:=101) Leaves.lbank_45_5_11_101 Leaves.lbank_45_5_11_101_ok 468178 22822 Leaves.lf_45_5_11_101)))
-private theorem b52_1 : T 52 57 19 1 0 := (join (PL ⟨52,57,19,1,0,some 76,128495,[],.affine⟩) (L0 (e0:=52) (e1:=57) (c:=19) (a:=1) (s0:=77) Leaves.lbank_52_1_18_77 Leaves.lbank_52_1_18_77_ok 475660 15340 Leaves.lf_52_1_18_77))
-private theorem b52_2 : T 52 57 19 2 0 := (join (PL ⟨52,57,19,2,0,some 64,256991,[],.surface⟩) (join (PL ⟨52,57,19,2,65,some 78,256991,[os_2_358, os_2_3221],.surface⟩) (L0 (e0:=52) (e1:=57) (c:=19) (a:=2) (s0:=79) Leaves.lbank_52_2_17_79 Leaves.lbank_52_2_17_79_ok 474918 16082 Leaves.lf_52_2_17_79)))
-private theorem b52_3 : T 52 57 19 3 0 := (join (O2 52 57 19 3 0 55) (join (PL ⟨52,57,19,3,56,some 75,385487,[os_3_1719, os_3_4517],.surface⟩) (join (PL ⟨52,57,19,3,76,some 76,385487,[os_3_1659, os_3_4305],.surface⟩) (L0 (e0:=52) (e1:=57) (c:=19) (a:=3) (s0:=77) Leaves.lbank_52_3_16_77 Leaves.lbank_52_3_16_77_ok 475013 15987 Leaves.lf_52_3_16_77))))
-private theorem b52_4 : T 52 57 19 4 0 := (join (O2 52 57 19 4 0 55) (join (PL ⟨52,57,19,4,56,some 72,513983,[os_4_6108, os_4_6109],.marked⟩) (join (PL ⟨52,57,19,4,73,some 76,513983,[os_4_4310, os_4_1117],.marked⟩) (L0 (e0:=52) (e1:=57) (c:=19) (a:=4) (s0:=77) Leaves.lbank_52_4_15_77 Leaves.lbank_52_4_15_77_ok 474670 16330 Leaves.lf_52_4_15_77))))
-private theorem b52_5 : T 52 57 19 5 0 := (join (O2 52 57 19 5 0 53) (join (PL ⟨52,57,19,5,54,some 78,642479,[os_5_6309, os_5_6310],.marked⟩) (L0 (e0:=52) (e1:=57) (c:=19) (a:=5) (s0:=79) Leaves.lbank_52_5_14_79 Leaves.lbank_52_5_14_79_ok 473687 17313 Leaves.lf_52_5_14_79)))
-private theorem b58_1 : T 58 63 20 1 0 := (join (PL ⟨58,63,20,1,0,some 70,128495,[],.affine⟩) (L0 (e0:=58) (e1:=63) (c:=20) (a:=1) (s0:=71) Leaves.lbank_58_1_19_71 Leaves.lbank_58_1_19_71_ok 477678 13322 Leaves.lf_58_1_19_71))
-private theorem b58_2 : T 58 63 20 2 0 := (join (PL ⟨58,63,20,2,0,some 63,256991,[],.surface⟩) (join (PL ⟨58,63,20,2,64,some 70,256991,[os_2_358, os_2_3221],.surface⟩) (L0 (e0:=58) (e1:=63) (c:=20) (a:=2) (s0:=71) Leaves.lbank_58_2_18_71 Leaves.lbank_58_2_18_71_ok 477393 13607 Leaves.lf_58_2_18_71)))
-private theorem b58_3 : T 58 63 20 3 0 := (join (O2 58 63 20 3 0 55) (join (PL ⟨58,63,20,3,56,some 66,385487,[os_3_1719, os_3_4517],.surface⟩) (L0 (e0:=58) (e1:=63) (c:=20) (a:=3) (s0:=67) Leaves.lbank_58_3_17_67 Leaves.lbank_58_3_17_67_ok 477914 13086 Leaves.lf_58_3_17_67)))
-private theorem b58_4 : T 58 63 20 4 0 := (join (O2 58 63 20 4 0 55) (join (PL ⟨58,63,20,4,56,some 66,513983,[os_4_6108, os_4_6109],.surface⟩) (L0 (e0:=58) (e1:=63) (c:=20) (a:=4) (s0:=67) Leaves.lbank_58_4_16_67 Leaves.lbank_58_4_16_67_ok 477163 13837 Leaves.lf_58_4_16_67)))
-private theorem b58_5 : T 58 63 20 5 0 := (join (O2 58 63 20 5 0 52) (join (PL ⟨58,63,20,5,53,some 62,642479,[os_5_6309, os_5_6308],.surface⟩) (join (PL ⟨58,63,20,5,63,some 66,642479,[os_5_5910, os_5_3916],.marked⟩) (L0 (e0:=58) (e1:=63) (c:=20) (a:=5) (s0:=67) Leaves.lbank_58_5_15_67 Leaves.lbank_58_5_15_67_ok 474410 16590 Leaves.lf_58_5_15_67))))
-private theorem b64_1 : T 64 900 20 1 0 := (join (PL ⟨64,900,20,1,0,some 62,128495,[],.affine⟩) (L0 (e0:=64) (e1:=900) (c:=20) (a:=1) (s0:=63) Leaves.lbank_64_1_19_63 Leaves.lbank_64_1_19_63_ok 479951 11049 Leaves.lf_64_1_19_63))
-private theorem b64_2 : T 64 900 20 2 0 := (join (O2 64 900 20 2 0 55) (join (PL ⟨64,900,20,2,56,some 62,256991,[os_2_594, os_2_811],.surface⟩) (L0 (e0:=64) (e1:=900) (c:=20) (a:=2) (s0:=63) Leaves.lbank_64_2_18_63 Leaves.lbank_64_2_18_63_ok 479718 11282 Leaves.lf_64_2_18_63)))
-private theorem b64_3 : T 64 900 20 3 0 := (join (O2 64 900 20 3 0 55) (join (PL ⟨64,900,20,3,56,some 62,385487,[os_3_1719, os_3_4517],.surface⟩) (L0 (e0:=64) (e1:=900) (c:=20) (a:=3) (s0:=63) Leaves.lbank_64_3_17_63 Leaves.lbank_64_3_17_63_ok 479070 11930 Leaves.lf_64_3_17_63)))
-private theorem b64_4 : T 64 900 20 4 0 := (join (O2 64 900 20 4 0 55) (join (PL ⟨64,900,20,4,56,some 61,513983,[os_4_6108, os_4_6109],.surface⟩) (join (PL ⟨64,900,20,4,62,some 62,513983,[os_4_6117, os_4_6118],.surface⟩) (L0 (e0:=64) (e1:=900) (c:=20) (a:=4) (s0:=63) Leaves.lbank_64_4_16_63 Leaves.lbank_64_4_16_63_ok 477625 13375 Leaves.lf_64_4_16_63))))
-private theorem b45_6 : T 45 49 6 6 0 := (join (O2 45 49 6 6 0 51) (join (PL ⟨45,49,6,6,52,some 90,770975,[os_6_2499, os_6_3759],.marked⟩) (L0 (e0:=45) (e1:=49) (c:=6) (a:=6) (s0:=91) Leaves.lbank_45_6_0_91 Leaves.lbank_45_6_0_91_ok 461097 29903 Leaves.lf_45_6_0_91)))
-private theorem b64_5 : T 64 100 5 5 0 := (join (O2 64 100 5 5 0 55) (join (PL ⟨64,100,5,5,56,some 60,642479,[os_5_6312, os_5_6313],.surface⟩) (L0 (e0:=64) (e1:=100) (c:=5) (a:=5) (s0:=61) Leaves.lbank_64_5_0_61 Leaves.lbank_64_5_0_61_ok 474788 16212 Leaves.lf_64_5_0_61)))
-theorem catalogue : Catalogue book_37 mWidY_37 mDeg_37 where
-  grp34 a lo hi := by
-    interval_cases a
-    · exact b34_1
-    · exact b34_2
-    · exact b34_3
-    · exact b34_4
-    · exact b34_5
-    · exact b34_6
-    · exact b34_7
-  grp38 a lo hi := by
-    interval_cases a
-    · exact b38_1
-    · exact b38_2
-    · exact b38_3
-    · exact b38_4
-    · exact b38_5
-    · exact b38_6
-  grp45 a lo hi := by
-    interval_cases a
-    · exact b45_1
-    · exact b45_2
-    · exact b45_3
-    · exact b45_4
-    · exact b45_5
-  grp52 a lo hi := by
-    interval_cases a
-    · exact b52_1
-    · exact b52_2
-    · exact b52_3
-    · exact b52_4
-    · exact b52_5
-  grp58 a lo hi := by
-    interval_cases a
-    · exact b58_1
-    · exact b58_2
-    · exact b58_3
-    · exact b58_4
-    · exact b58_5
-  grpSix := b45_6
-  grpTall := b64_5
-  grp64 a lo hi := by
-    interval_cases a
-    · exact b64_1
-    · exact b64_2
-    · exact b64_3
-    · exact b64_4
-end Book_37
-
-
-end
-end Koala6978.Mid80.Books
-set_option Elab.async false
-set_option autoImplicit true
-set_option maxHeartbeats 0
-set_option maxRecDepth 25000
-
-namespace Koala6978.Mid80.Books
-noncomputable section
-
-open Finset Polynomial
-open K1 (K I p)
-open K1_14 (L Shape)
-open K1_14_1 (PoleData CRTLift poleProduct MarkResidues)
-open _root_.Lower6960 _root_.Research6969 Research6966
-open Far6969RescueGeometry (Model Family)
-open JointLedger (Book)
-open Koala6978.Band78.PacketS2 (Packet)
-open Koala6978.Band78.OrdinaryBoundsS2 (Source)
-open Koala6978.Band78.OrdinaryCellS2 (Row)
-open Koala6978.Band78.OrdinaryRouteS2 (Context Done Tail plain power_rect_bank join)
-open Koala6978.Band78.OrdinaryCompleteS2 (pricesS2 count_small_s2)
-
-open Koala6978.Mid80.OrdSources
-open Koala6978.Mid80
-open scoped Classical
-
-def book_38 : Book := ⟨122852003504317221, 11521, 5000000000000, 1490000000000⟩
-abbrev mWidY_38 : ℕ := 7880
-abbrev mDeg_38 : ℕ := 900
-
-namespace Book_38
-private abbrev T := Tail env 2401 2575 target book_38 mWidY_38 mDeg_38
-private theorem PL (b : Row env 2401 2575)
-    (ok : b.check target book_38 mWidY_38 mDeg_38 := by decide +kernel)
-    (wt : b.weight ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2575 b.graph := by decide)
-    (fr : Koala6978.Band78.OrdinaryRouteS2.Free b.method := by decide) :
-    Done env 2401 2575 target book_38 mWidY_38 mDeg_38 (Koala6978.Band78.OrdinaryRouteS2.region b) := plain b ok wt fr
-private theorem LF (r : Koala6978.Band78.OrdinaryRouteS2.Region) (bk : P1_7.Bank) (rk : P3_7_1.BankOK bk) (wt loS shS : ℕ) {ends : List ℕ}
-    (cert : PhysicalWindow.Cover (_root_.Research6966.Leaf86.Positive (Koala6978.Band78.RectPowerS2.entryOfBank bk r.gradeLo r.graph (r.content - r.graph) r.lowSeed wt loS shS)) 2575 2401 ends)
-    (fB : Research6966.TerminalBanks.inside bk.shape env := by unfold Research6966.TerminalBanks.inside; decide)
-    (h1 : wt ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2575 r.graph := by decide)
-    (h2 : loS + shS ≤ bk.shape.U := by decide) (h3 : 0 < r.gradeLo := by decide)
-    (h4 : 2 * r.graph - 1 < r.gradeLo - (r.content - r.graph) := by decide) (h5 : r.graph ≤ r.content := by decide)
-    (h6 : bk.shape.B * (131071 - 2401) ≤ bk.shape.m * 179555 := by decide) (h7 : bk.shape.J < 131071 - 2575 := by decide)
-    (h8 : bk.shape.m * 179555 < K1.p := by decide) (h9 : 0 < bk.shape.m * 179555 := by decide) :
-    Done env 2401 2575 target book_38 mWidY_38 mDeg_38 r :=
-  power_rect_bank (env := env) (first := 2401) (last := 2575) (target := target) (m := book_38) (mWidY := mWidY_38) (g := mDeg_38) r bk rk fB wt loS shS h1 h2 cert h3 h4 h5 h6 h7 h8 h9
-private theorem O2 (e0 e1 c a s0 s1 : ℕ)
-    (h1 : 2 ≤ a := by decide) (h2 : a ≤ 7 := by decide) (h3 : 1 ≤ s1 := by decide) (h4 : s1 ≤ 55 := by decide)
-    (h5 : order2Check book_38 mWidY_38 mDeg_38 e0 c a s1 = true := by decide +kernel) :
-    Done env 2401 2575 target book_38 mWidY_38 mDeg_38 ⟨e0, e1, c, a, s0, some s1⟩ :=
-  o2_seg (m := book_38) (mWidY := mWidY_38) (g := mDeg_38) (eLo := e0) (eHi := e1) (ct := c) (a := a) (sLo := s0) (sHi := s1) h1 h2 h3 h4 h5
-private theorem L0 {e0 e1 c a s0 : ℕ} (bk : P1_7.Bank) (rk : P3_7_1.BankOK bk) (loS shS : ℕ) {ends : List ℕ}
-    (cert : PhysicalWindow.Cover (_root_.Research6966.Leaf86.Positive (Koala6978.Band78.RectPowerS2.entryOfBank bk e0 a (c - a) s0 (a * 128496 - 1) loS shS)) 2575 2401 ends)
-    (fB : Research6966.TerminalBanks.inside bk.shape env := by unfold Research6966.TerminalBanks.inside; decide)
-    (h1 : a * 128496 - 1 ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2575 a := by decide)
-    (h2 : loS + shS ≤ bk.shape.U := by decide) (h3 : 0 < e0 := by decide)
-    (h4 : 2 * a - 1 < e0 - (c - a) := by decide) (h5 : a ≤ c := by decide)
-    (h6 : bk.shape.B * (131071 - 2401) ≤ bk.shape.m * 179555 := by decide) (h7 : bk.shape.J < 131071 - 2575 := by decide)
-    (h8 : bk.shape.m * 179555 < K1.p := by decide) (h9 : 0 < bk.shape.m * 179555 := by decide) : T e0 e1 c a s0 :=
-  LF ⟨e0,e1,c,a,s0,none⟩ bk rk (a * 128496 - 1) loS shS cert fB h1 h2 h3 h4 h5 h6 h7 h8 h9
-private theorem b34_1 : T 34 37 15 1 0 := (join (PL ⟨34,37,15,1,0,some 172,128495,[],.affine⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=1) (s0:=173) Leaves.lbank_34_1_14_173 Leaves.lbank_34_1_14_173_ok 468729 22271 Leaves.lf_34_1_14_173))
-private theorem b34_2 : T 34 37 15 2 0 := (join (PL ⟨34,37,15,2,0,some 68,256991,[],.surface⟩) (join (PL ⟨34,37,15,2,69,some 216,256991,[os_2_358, os_2_3221],.marked⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=2) (s0:=217) Leaves.lbank_34_2_13_217 Leaves.lbank_34_2_13_217_ok 461909 29091 Leaves.lf_34_2_13_217)))
-private theorem b34_3 : T 34 37 15 3 0 := (join (O2 34 37 15 3 0 55) (join (PL ⟨34,37,15,3,56,some 201,385487,[os_3_1719, os_3_4517],.marked⟩) (join (PL ⟨34,37,15,3,202,some 266,385487,[os_3_2158, os_3_345],.marked⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=3) (s0:=267) Leaves.lbank_34_3_12_267 Leaves.lbank_34_3_12_267_ok 452756 38244 Leaves.lf_34_3_12_267))))
-private theorem b34_4 : T 34 37 15 4 0 := (join (O2 34 37 15 4 0 55) (join (PL ⟨34,37,15,4,56,some 268,513983,[os_4_6108, os_4_6109],.marked⟩) (join (PL ⟨34,37,15,4,269,some 312,513983,[os_4_3833, os_4_1136],.marked⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=4) (s0:=313) Leaves.lbank_34_4_11_313 Leaves.lbank_34_4_11_313_ok 438904 52096 Leaves.lf_34_4_11_313))))
-private theorem b34_5 : T 34 37 15 5 0 := (join (O2 34 37 15 5 0 55) (join (PL ⟨34,37,15,5,56,some 323,642479,[os_5_6312, os_5_6313],.marked⟩) (join (PL ⟨34,37,15,5,324,some 410,642479,[os_5_3754, os_5_3242],.marked⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=5) (s0:=411) Leaves.lbank_34_5_10_411 Leaves.lbank_34_5_10_411_ok 426564 64436 Leaves.lf_34_5_10_411))))
-private theorem b34_6 : T 34 37 15 6 0 := (join (O2 34 37 15 6 0 52) (join (PL ⟨34,37,15,6,53,some 294,770975,[os_6_2499, os_6_3759],.marked⟩) (join (PL ⟨34,37,15,6,295,some 634,770975,[os_6_2371, os_6_61],.marked⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=6) (s0:=635) Leaves.lbank_34_6_9_635 Leaves.lbank_34_6_9_635_ok 408003 82997 Leaves.lf_34_6_9_635))))
-private theorem b34_7 : T 34 37 15 7 0 := (join (O2 34 37 15 7 0 47) (join (PL ⟨34,37,15,7,48,some 432,899471,[os_7_1978, os_7_1191],.marked⟩) (join (PL ⟨34,37,15,7,433,some 568,899471,[os_7_698, os_7_9408],.marked⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=7) (s0:=569) Leaves.lbank_34_7_8_569 Leaves.lbank_34_7_8_569_ok 405665 85335 Leaves.lf_34_7_8_569))))
-private theorem b38_1 : T 38 44 16 1 0 := (join (PL ⟨38,44,16,1,0,some 124,128495,[],.affine⟩) (L0 (e0:=38) (e1:=44) (c:=16) (a:=1) (s0:=125) Leaves.lbank_38_1_15_125 Leaves.lbank_38_1_15_125_ok 470146 20854 Leaves.lf_38_1_15_125))
-private theorem b38_2 : T 38 44 16 2 0 := (join (PL ⟨38,44,16,2,0,some 66,256991,[],.surface⟩) (join (PL ⟨38,44,16,2,67,some 135,256991,[os_2_358, os_2_3221],.marked⟩) (join (PL ⟨38,44,16,2,136,some 144,256991,[os_2_41, os_2_87],.marked⟩) (L0 (e0:=38) (e1:=44) (c:=16) (a:=2) (s0:=145) Leaves.lbank_38_2_14_145 Leaves.lbank_38_2_14_145_ok 462973 28027 Leaves.lf_38_2_14_145))))
-private theorem b38_3 : T 38 44 16 3 0 := (join (O2 38 44 16 3 0 55) (join (PL ⟨38,44,16,3,56,some 122,385487,[os_3_1719, os_3_4517],.marked⟩) (join (PL ⟨38,44,16,3,123,some 156,385487,[os_3_2158, os_3_345],.marked⟩) (L0 (e0:=38) (e1:=44) (c:=16) (a:=3) (s0:=157) Leaves.lbank_38_3_13_157 Leaves.lbank_38_3_13_157_ok 452147 38853 Leaves.lf_38_3_13_157))))
-private theorem b38_4 : T 38 44 16 4 0 := (join (O2 38 44 16 4 0 55) (join (PL ⟨38,44,16,4,56,some 169,513983,[os_4_6108, os_4_6109],.marked⟩) (join (PL ⟨38,44,16,4,170,some 194,513983,[os_4_6031, os_4_1755],.marked⟩) (L0 (e0:=38) (e1:=44) (c:=16) (a:=4) (s0:=195) Leaves.lbank_38_4_12_195 Leaves.lbank_38_4_12_195_ok 442492 48508 Leaves.lf_38_4_12_195))))
-private theorem b38_5 : T 38 44 16 5 0 := (join (O2 38 44 16 5 0 55) (join (PL ⟨38,44,16,5,56,some 207,642479,[os_5_6312, os_5_6313],.marked⟩) (join (PL ⟨38,44,16,5,208,some 234,642479,[os_5_2724, os_5_2049],.marked⟩) (L0 (e0:=38) (e1:=44) (c:=16) (a:=5) (s0:=235) Leaves.lbank_38_5_11_235 Leaves.lbank_38_5_11_235_ok 429995 61005 Leaves.lf_38_5_11_235))))
-private theorem b38_6 : T 38 44 16 6 0 := (join (O2 38 44 16 6 0 51) (join (PL ⟨38,44,16,6,52,some 176,770975,[os_6_2499, os_6_3759],.marked⟩) (join (PL ⟨38,44,16,6,177,some 278,770975,[os_6_3581, os_6_492],.marked⟩) (L0 (e0:=38) (e1:=44) (c:=16) (a:=6) (s0:=279) Leaves.lbank_38_6_10_279 Leaves.lbank_38_6_10_279_ok 412494 78506 Leaves.lf_38_6_10_279))))
-private theorem b45_1 : T 45 51 16 1 0 := (join (PL ⟨45,51,16,1,0,some 82,128495,[],.affine⟩) (L0 (e0:=45) (e1:=51) (c:=16) (a:=1) (s0:=83) Leaves.lbank_45_1_15_83 Leaves.lbank_45_1_15_83_ok 473603 17397 Leaves.lf_45_1_15_83))
-private theorem b45_2 : T 45 51 16 2 0 := (join (PL ⟨45,51,16,2,0,some 65,256991,[],.surface⟩) (join (PL ⟨45,51,16,2,66,some 86,256991,[os_2_358, os_2_3221],.surface⟩) (L0 (e0:=45) (e1:=51) (c:=16) (a:=2) (s0:=87) Leaves.lbank_45_2_14_87 Leaves.lbank_45_2_14_87_ok 472446 18554 Leaves.lf_45_2_14_87)))
-private theorem b45_3 : T 45 51 16 3 0 := (join (O2 45 51 16 3 0 55) (join (PL ⟨45,51,16,3,56,some 81,385487,[os_3_1719, os_3_4517],.surface⟩) (join (PL ⟨45,51,16,3,82,some 92,385487,[os_3_2158, os_3_345],.marked⟩) (L0 (e0:=45) (e1:=51) (c:=16) (a:=3) (s0:=93) Leaves.lbank_45_3_13_93 Leaves.lbank_45_3_13_93_ok 470844 20156 Leaves.lf_45_3_13_93))))
-private theorem b45_4 : T 45 51 16 4 0 := (join (O2 45 51 16 4 0 55) (join (PL ⟨45,51,16,4,56,some 96,513983,[os_4_6108, os_4_6109],.marked⟩) (L0 (e0:=45) (e1:=51) (c:=16) (a:=4) (s0:=97) Leaves.lbank_45_4_12_97 Leaves.lbank_45_4_12_97_ok 469626 21374 Leaves.lf_45_4_12_97)))
-private theorem b45_5 : T 45 51 16 5 0 := (join (O2 45 51 16 5 0 55) (join (PL ⟨45,51,16,5,56,some 100,642479,[os_5_6312, os_5_6313],.marked⟩) (L0 (e0:=45) (e1:=51) (c:=16) (a:=5) (s0:=101) Leaves.lbank_45_5_11_101 Leaves.lbank_45_5_11_101_ok 468178 22822 Leaves.lf_45_5_11_101)))
-private theorem b52_1 : T 52 57 19 1 0 := (join (PL ⟨52,57,19,1,0,some 76,128495,[],.affine⟩) (L0 (e0:=52) (e1:=57) (c:=19) (a:=1) (s0:=77) Leaves.lbank_52_1_18_77 Leaves.lbank_52_1_18_77_ok 475660 15340 Leaves.lf_52_1_18_77))
-private theorem b52_2 : T 52 57 19 2 0 := (join (PL ⟨52,57,19,2,0,some 64,256991,[],.surface⟩) (join (PL ⟨52,57,19,2,65,some 78,256991,[os_2_358, os_2_3221],.surface⟩) (L0 (e0:=52) (e1:=57) (c:=19) (a:=2) (s0:=79) Leaves.lbank_52_2_17_79 Leaves.lbank_52_2_17_79_ok 474918 16082 Leaves.lf_52_2_17_79)))
-private theorem b52_3 : T 52 57 19 3 0 := (join (O2 52 57 19 3 0 55) (join (PL ⟨52,57,19,3,56,some 75,385487,[os_3_1719, os_3_4517],.surface⟩) (join (PL ⟨52,57,19,3,76,some 76,385487,[os_3_1659, os_3_4305],.surface⟩) (L0 (e0:=52) (e1:=57) (c:=19) (a:=3) (s0:=77) Leaves.lbank_52_3_16_77 Leaves.lbank_52_3_16_77_ok 475013 15987 Leaves.lf_52_3_16_77))))
-private theorem b52_4 : T 52 57 19 4 0 := (join (O2 52 57 19 4 0 55) (join (PL ⟨52,57,19,4,56,some 73,513983,[os_4_6108, os_4_6109],.marked⟩) (join (PL ⟨52,57,19,4,74,some 76,513983,[os_4_4310, os_4_1117],.marked⟩) (L0 (e0:=52) (e1:=57) (c:=19) (a:=4) (s0:=77) Leaves.lbank_52_4_15_77 Leaves.lbank_52_4_15_77_ok 474670 16330 Leaves.lf_52_4_15_77))))
-private theorem b52_5 : T 52 57 19 5 0 := (join (O2 52 57 19 5 0 53) (join (PL ⟨52,57,19,5,54,some 78,642479,[os_5_6309, os_5_6310],.marked⟩) (L0 (e0:=52) (e1:=57) (c:=19) (a:=5) (s0:=79) Leaves.lbank_52_5_14_79 Leaves.lbank_52_5_14_79_ok 473687 17313 Leaves.lf_52_5_14_79)))
-private theorem b58_1 : T 58 63 20 1 0 := (join (PL ⟨58,63,20,1,0,some 70,128495,[],.affine⟩) (L0 (e0:=58) (e1:=63) (c:=20) (a:=1) (s0:=71) Leaves.lbank_58_1_19_71 Leaves.lbank_58_1_19_71_ok 477678 13322 Leaves.lf_58_1_19_71))
-private theorem b58_2 : T 58 63 20 2 0 := (join (PL ⟨58,63,20,2,0,some 63,256991,[],.surface⟩) (join (PL ⟨58,63,20,2,64,some 70,256991,[os_2_358, os_2_3221],.surface⟩) (L0 (e0:=58) (e1:=63) (c:=20) (a:=2) (s0:=71) Leaves.lbank_58_2_18_71 Leaves.lbank_58_2_18_71_ok 477393 13607 Leaves.lf_58_2_18_71)))
-private theorem b58_3 : T 58 63 20 3 0 := (join (O2 58 63 20 3 0 55) (join (PL ⟨58,63,20,3,56,some 66,385487,[os_3_1719, os_3_4517],.surface⟩) (L0 (e0:=58) (e1:=63) (c:=20) (a:=3) (s0:=67) Leaves.lbank_58_3_17_67 Leaves.lbank_58_3_17_67_ok 477914 13086 Leaves.lf_58_3_17_67)))
-private theorem b58_4 : T 58 63 20 4 0 := (join (O2 58 63 20 4 0 55) (join (PL ⟨58,63,20,4,56,some 66,513983,[os_4_6108, os_4_6109],.surface⟩) (L0 (e0:=58) (e1:=63) (c:=20) (a:=4) (s0:=67) Leaves.lbank_58_4_16_67 Leaves.lbank_58_4_16_67_ok 477163 13837 Leaves.lf_58_4_16_67)))
-private theorem b58_5 : T 58 63 20 5 0 := (join (O2 58 63 20 5 0 53) (join (PL ⟨58,63,20,5,54,some 63,642479,[os_5_6309, os_5_6310],.surface⟩) (join (PL ⟨58,63,20,5,64,some 66,642479,[os_5_5910, os_5_3916],.marked⟩) (L0 (e0:=58) (e1:=63) (c:=20) (a:=5) (s0:=67) Leaves.lbank_58_5_15_67 Leaves.lbank_58_5_15_67_ok 474410 16590 Leaves.lf_58_5_15_67))))
-private theorem b64_1 : T 64 900 20 1 0 := (join (PL ⟨64,900,20,1,0,some 62,128495,[],.affine⟩) (L0 (e0:=64) (e1:=900) (c:=20) (a:=1) (s0:=63) Leaves.lbank_64_1_19_63 Leaves.lbank_64_1_19_63_ok 479951 11049 Leaves.lf_64_1_19_63))
-private theorem b64_2 : T 64 900 20 2 0 := (join (O2 64 900 20 2 0 55) (join (PL ⟨64,900,20,2,56,some 62,256991,[os_2_594, os_2_811],.surface⟩) (L0 (e0:=64) (e1:=900) (c:=20) (a:=2) (s0:=63) Leaves.lbank_64_2_18_63 Leaves.lbank_64_2_18_63_ok 479718 11282 Leaves.lf_64_2_18_63)))
-private theorem b64_3 : T 64 900 20 3 0 := (join (O2 64 900 20 3 0 55) (join (PL ⟨64,900,20,3,56,some 62,385487,[os_3_1719, os_3_4517],.surface⟩) (L0 (e0:=64) (e1:=900) (c:=20) (a:=3) (s0:=63) Leaves.lbank_64_3_17_63 Leaves.lbank_64_3_17_63_ok 479070 11930 Leaves.lf_64_3_17_63)))
-private theorem b64_4 : T 64 900 20 4 0 := (join (O2 64 900 20 4 0 55) (join (PL ⟨64,900,20,4,56,some 61,513983,[os_4_6108, os_4_6109],.surface⟩) (join (PL ⟨64,900,20,4,62,some 62,513983,[os_4_6117, os_4_6118],.surface⟩) (L0 (e0:=64) (e1:=900) (c:=20) (a:=4) (s0:=63) Leaves.lbank_64_4_16_63 Leaves.lbank_64_4_16_63_ok 477625 13375 Leaves.lf_64_4_16_63))))
-private theorem b45_6 : T 45 49 6 6 0 := (join (O2 45 49 6 6 0 52) (join (PL ⟨45,49,6,6,53,some 90,770975,[os_6_2499, os_6_3759],.marked⟩) (L0 (e0:=45) (e1:=49) (c:=6) (a:=6) (s0:=91) Leaves.lbank_45_6_0_91 Leaves.lbank_45_6_0_91_ok 461097 29903 Leaves.lf_45_6_0_91)))
-private theorem b64_5 : T 64 100 5 5 0 := (join (O2 64 100 5 5 0 55) (join (PL ⟨64,100,5,5,56,some 60,642479,[os_5_6312, os_5_6313],.surface⟩) (L0 (e0:=64) (e1:=100) (c:=5) (a:=5) (s0:=61) Leaves.lbank_64_5_0_61 Leaves.lbank_64_5_0_61_ok 474788 16212 Leaves.lf_64_5_0_61)))
-theorem catalogue : Catalogue book_38 mWidY_38 mDeg_38 where
-  grp34 a lo hi := by
-    interval_cases a
-    · exact b34_1
-    · exact b34_2
-    · exact b34_3
-    · exact b34_4
-    · exact b34_5
-    · exact b34_6
-    · exact b34_7
-  grp38 a lo hi := by
-    interval_cases a
-    · exact b38_1
-    · exact b38_2
-    · exact b38_3
-    · exact b38_4
-    · exact b38_5
-    · exact b38_6
-  grp45 a lo hi := by
-    interval_cases a
-    · exact b45_1
-    · exact b45_2
-    · exact b45_3
-    · exact b45_4
-    · exact b45_5
-  grp52 a lo hi := by
-    interval_cases a
-    · exact b52_1
-    · exact b52_2
-    · exact b52_3
-    · exact b52_4
-    · exact b52_5
-  grp58 a lo hi := by
-    interval_cases a
-    · exact b58_1
-    · exact b58_2
-    · exact b58_3
-    · exact b58_4
-    · exact b58_5
-  grpSix := b45_6
-  grpTall := b64_5
-  grp64 a lo hi := by
-    interval_cases a
-    · exact b64_1
-    · exact b64_2
-    · exact b64_3
-    · exact b64_4
-end Book_38
-
-
-end
-end Koala6978.Mid80.Books
-set_option Elab.async false
-set_option autoImplicit true
-set_option maxHeartbeats 0
-set_option maxRecDepth 25000
-
-namespace Koala6978.Mid80.Books
-noncomputable section
-
-open Finset Polynomial
-open K1 (K I p)
-open K1_14 (L Shape)
-open K1_14_1 (PoleData CRTLift poleProduct MarkResidues)
-open _root_.Lower6960 _root_.Research6969 Research6966
-open Far6969RescueGeometry (Model Family)
-open JointLedger (Book)
-open Koala6978.Band78.PacketS2 (Packet)
-open Koala6978.Band78.OrdinaryBoundsS2 (Source)
-open Koala6978.Band78.OrdinaryCellS2 (Row)
-open Koala6978.Band78.OrdinaryRouteS2 (Context Done Tail plain power_rect_bank join)
-open Koala6978.Band78.OrdinaryCompleteS2 (pricesS2 count_small_s2)
-
-open Koala6978.Mid80.OrdSources
-open Koala6978.Mid80
-open scoped Classical
-
-def book_39 : Book := ⟨122184687482974471, 11561, 5000000000000, 1490000000000⟩
-abbrev mWidY_39 : ℕ := 7920
+def book_39 : Book := ⟨128878457341053538, 11258, 5000000000000, 1490000000000⟩
+abbrev mWidY_39 : ℕ := 7617
 abbrev mDeg_39 : ℕ := 900
 
 namespace Book_39
-private abbrev T := Tail env 2401 2575 target book_39 mWidY_39 mDeg_39
-private theorem PL (b : Row env 2401 2575)
+private abbrev T := Tail env 2394 2619 target book_39 mWidY_39 mDeg_39
+private theorem PL (b : Row env 2394 2619)
     (ok : b.check target book_39 mWidY_39 mDeg_39 := by decide +kernel)
-    (wt : b.weight ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2575 b.graph := by decide)
+    (wt : b.weight ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2619 b.graph := by decide)
     (fr : Koala6978.Band78.OrdinaryRouteS2.Free b.method := by decide) :
-    Done env 2401 2575 target book_39 mWidY_39 mDeg_39 (Koala6978.Band78.OrdinaryRouteS2.region b) := plain b ok wt fr
+    Done env 2394 2619 target book_39 mWidY_39 mDeg_39 (Koala6978.Band78.OrdinaryRouteS2.region b) := plain b ok wt fr
+private theorem PLA (b : Row env 2394 2619)
+    (ok : b.axisCheck2394 target book_39 mWidY_39 mDeg_39 := by decide +kernel)
+    (wt : b.weight ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2619 b.graph := by decide) :
+    Done env 2394 2619 target book_39 mWidY_39 mDeg_39 (Koala6978.Band78.OrdinaryRouteS2.region b) := Koala6978.Band78.OrdinaryRouteS2.plain_axis2394 b ok wt
 private theorem LF (r : Koala6978.Band78.OrdinaryRouteS2.Region) (bk : P1_7.Bank) (rk : P3_7_1.BankOK bk) (wt loS shS : ℕ) {ends : List ℕ}
-    (cert : PhysicalWindow.Cover (_root_.Research6966.Leaf86.Positive (Koala6978.Band78.RectPowerS2.entryOfBank bk r.gradeLo r.graph (r.content - r.graph) r.lowSeed wt loS shS)) 2575 2401 ends)
+    (cert : PhysicalWindow.Cover (_root_.Research6966.Leaf86.Positive (Koala6978.Band78.RectPowerS2.entryOfBank bk r.gradeLo r.graph (r.content - r.graph) r.lowSeed wt loS shS)) 2619 2394 ends)
     (fB : Research6966.TerminalBanks.inside bk.shape env := by unfold Research6966.TerminalBanks.inside; decide)
-    (h1 : wt ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2575 r.graph := by decide)
+    (h1 : wt ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2619 r.graph := by decide)
     (h2 : loS + shS ≤ bk.shape.U := by decide) (h3 : 0 < r.gradeLo := by decide)
     (h4 : 2 * r.graph - 1 < r.gradeLo - (r.content - r.graph) := by decide) (h5 : r.graph ≤ r.content := by decide)
-    (h6 : bk.shape.B * (131071 - 2401) ≤ bk.shape.m * 179555 := by decide) (h7 : bk.shape.J < 131071 - 2575 := by decide)
-    (h8 : bk.shape.m * 179555 < K1.p := by decide) (h9 : 0 < bk.shape.m * 179555 := by decide) :
-    Done env 2401 2575 target book_39 mWidY_39 mDeg_39 r :=
-  power_rect_bank (env := env) (first := 2401) (last := 2575) (target := target) (m := book_39) (mWidY := mWidY_39) (g := mDeg_39) r bk rk fB wt loS shS h1 h2 cert h3 h4 h5 h6 h7 h8 h9
+    (h6 : bk.shape.B * (131071 - 2394) ≤ bk.shape.m * 179516 := by decide) (h7 : bk.shape.J < 131071 - 2619 := by decide)
+    (h8 : bk.shape.m * 179516 < K1.p := by decide) (h9 : 0 < bk.shape.m * 179516 := by decide) :
+    Done env 2394 2619 target book_39 mWidY_39 mDeg_39 r :=
+  power_rect_bank (env := env) (first := 2394) (last := 2619) (target := target) (m := book_39) (mWidY := mWidY_39) (g := mDeg_39) r bk rk fB wt loS shS h1 h2 cert h3 h4 h5 h6 h7 h8 h9
 private theorem O2 (e0 e1 c a s0 s1 : ℕ)
-    (h1 : 2 ≤ a := by decide) (h2 : a ≤ 7 := by decide) (h3 : 1 ≤ s1 := by decide) (h4 : s1 ≤ 55 := by decide)
+    (h1 : 2 ≤ a := by decide) (h2 : a ≤ 7 := by decide) (h3 : 1 ≤ s1 := by decide) (h4 : s1 ≤ 78 := by decide)
     (h5 : order2Check book_39 mWidY_39 mDeg_39 e0 c a s1 = true := by decide +kernel) :
-    Done env 2401 2575 target book_39 mWidY_39 mDeg_39 ⟨e0, e1, c, a, s0, some s1⟩ :=
+    Done env 2394 2619 target book_39 mWidY_39 mDeg_39 ⟨e0, e1, c, a, s0, some s1⟩ :=
   o2_seg (m := book_39) (mWidY := mWidY_39) (g := mDeg_39) (eLo := e0) (eHi := e1) (ct := c) (a := a) (sLo := s0) (sHi := s1) h1 h2 h3 h4 h5
 private theorem L0 {e0 e1 c a s0 : ℕ} (bk : P1_7.Bank) (rk : P3_7_1.BankOK bk) (loS shS : ℕ) {ends : List ℕ}
-    (cert : PhysicalWindow.Cover (_root_.Research6966.Leaf86.Positive (Koala6978.Band78.RectPowerS2.entryOfBank bk e0 a (c - a) s0 (a * 128496 - 1) loS shS)) 2575 2401 ends)
+    (cert : PhysicalWindow.Cover (_root_.Research6966.Leaf86.Positive (Koala6978.Band78.RectPowerS2.entryOfBank bk e0 a (c - a) s0 (a * 128452 - 1) loS shS)) 2619 2394 ends)
     (fB : Research6966.TerminalBanks.inside bk.shape env := by unfold Research6966.TerminalBanks.inside; decide)
-    (h1 : a * 128496 - 1 ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2575 a := by decide)
+    (h1 : a * 128452 - 1 ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2619 a := by decide)
     (h2 : loS + shS ≤ bk.shape.U := by decide) (h3 : 0 < e0 := by decide)
     (h4 : 2 * a - 1 < e0 - (c - a) := by decide) (h5 : a ≤ c := by decide)
-    (h6 : bk.shape.B * (131071 - 2401) ≤ bk.shape.m * 179555 := by decide) (h7 : bk.shape.J < 131071 - 2575 := by decide)
-    (h8 : bk.shape.m * 179555 < K1.p := by decide) (h9 : 0 < bk.shape.m * 179555 := by decide) : T e0 e1 c a s0 :=
-  LF ⟨e0,e1,c,a,s0,none⟩ bk rk (a * 128496 - 1) loS shS cert fB h1 h2 h3 h4 h5 h6 h7 h8 h9
-private theorem b34_1 : T 34 37 15 1 0 := (join (PL ⟨34,37,15,1,0,some 172,128495,[],.affine⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=1) (s0:=173) Leaves.lbank_34_1_14_173 Leaves.lbank_34_1_14_173_ok 468729 22271 Leaves.lf_34_1_14_173))
-private theorem b34_2 : T 34 37 15 2 0 := (join (PL ⟨34,37,15,2,0,some 68,256991,[],.surface⟩) (join (PL ⟨34,37,15,2,69,some 216,256991,[os_2_358, os_2_3221],.marked⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=2) (s0:=217) Leaves.lbank_34_2_13_217 Leaves.lbank_34_2_13_217_ok 461909 29091 Leaves.lf_34_2_13_217)))
-private theorem b34_3 : T 34 37 15 3 0 := (join (O2 34 37 15 3 0 55) (join (PL ⟨34,37,15,3,56,some 203,385487,[os_3_1719, os_3_4517],.marked⟩) (join (PL ⟨34,37,15,3,204,some 266,385487,[os_3_2158, os_3_345],.marked⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=3) (s0:=267) Leaves.lbank_34_3_12_267 Leaves.lbank_34_3_12_267_ok 452756 38244 Leaves.lf_34_3_12_267))))
-private theorem b34_4 : T 34 37 15 4 0 := (join (O2 34 37 15 4 0 55) (join (PL ⟨34,37,15,4,56,some 269,513983,[os_4_6108, os_4_6109],.marked⟩) (join (PL ⟨34,37,15,4,270,some 312,513983,[os_4_3833, os_4_1136],.marked⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=4) (s0:=313) Leaves.lbank_34_4_11_313 Leaves.lbank_34_4_11_313_ok 438904 52096 Leaves.lf_34_4_11_313))))
-private theorem b34_5 : T 34 37 15 5 0 := (join (O2 34 37 15 5 0 55) (join (PL ⟨34,37,15,5,56,some 325,642479,[os_5_6312, os_5_6313],.marked⟩) (join (PL ⟨34,37,15,5,326,some 410,642479,[os_5_2006, os_5_3242],.marked⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=5) (s0:=411) Leaves.lbank_34_5_10_411 Leaves.lbank_34_5_10_411_ok 426564 64436 Leaves.lf_34_5_10_411))))
-private theorem b34_6 : T 34 37 15 6 0 := (join (O2 34 37 15 6 0 52) (join (PL ⟨34,37,15,6,53,some 296,770975,[os_6_2499, os_6_3759],.marked⟩) (join (PL ⟨34,37,15,6,297,some 634,770975,[os_6_2371, os_6_61],.marked⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=6) (s0:=635) Leaves.lbank_34_6_9_635 Leaves.lbank_34_6_9_635_ok 408003 82997 Leaves.lf_34_6_9_635))))
-private theorem b34_7 : T 34 37 15 7 0 := (join (O2 34 37 15 7 0 47) (join (PL ⟨34,37,15,7,48,some 434,899471,[os_7_1978, os_7_1191],.marked⟩) (join (PL ⟨34,37,15,7,435,some 568,899471,[os_7_698, os_7_9408],.marked⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=7) (s0:=569) Leaves.lbank_34_7_8_569 Leaves.lbank_34_7_8_569_ok 405665 85335 Leaves.lf_34_7_8_569))))
-private theorem b38_1 : T 38 44 16 1 0 := (join (PL ⟨38,44,16,1,0,some 124,128495,[],.affine⟩) (L0 (e0:=38) (e1:=44) (c:=16) (a:=1) (s0:=125) Leaves.lbank_38_1_15_125 Leaves.lbank_38_1_15_125_ok 470146 20854 Leaves.lf_38_1_15_125))
-private theorem b38_2 : T 38 44 16 2 0 := (join (PL ⟨38,44,16,2,0,some 66,256991,[],.surface⟩) (join (PL ⟨38,44,16,2,67,some 135,256991,[os_2_358, os_2_3221],.marked⟩) (join (PL ⟨38,44,16,2,136,some 144,256991,[os_2_41, os_2_87],.marked⟩) (L0 (e0:=38) (e1:=44) (c:=16) (a:=2) (s0:=145) Leaves.lbank_38_2_14_145 Leaves.lbank_38_2_14_145_ok 462973 28027 Leaves.lf_38_2_14_145))))
-private theorem b38_3 : T 38 44 16 3 0 := (join (O2 38 44 16 3 0 55) (join (PL ⟨38,44,16,3,56,some 123,385487,[os_3_1719, os_3_4517],.marked⟩) (join (PL ⟨38,44,16,3,124,some 156,385487,[os_3_2158, os_3_345],.marked⟩) (L0 (e0:=38) (e1:=44) (c:=16) (a:=3) (s0:=157) Leaves.lbank_38_3_13_157 Leaves.lbank_38_3_13_157_ok 452147 38853 Leaves.lf_38_3_13_157))))
-private theorem b38_4 : T 38 44 16 4 0 := (join (O2 38 44 16 4 0 55) (join (PL ⟨38,44,16,4,56,some 170,513983,[os_4_6108, os_4_6109],.marked⟩) (join (PL ⟨38,44,16,4,171,some 194,513983,[os_4_6031, os_4_1755],.marked⟩) (L0 (e0:=38) (e1:=44) (c:=16) (a:=4) (s0:=195) Leaves.lbank_38_4_12_195 Leaves.lbank_38_4_12_195_ok 442492 48508 Leaves.lf_38_4_12_195))))
-private theorem b38_5 : T 38 44 16 5 0 := (join (O2 38 44 16 5 0 55) (join (PL ⟨38,44,16,5,56,some 208,642479,[os_5_6312, os_5_6313],.marked⟩) (join (PL ⟨38,44,16,5,209,some 234,642479,[os_5_2724, os_5_2049],.marked⟩) (L0 (e0:=38) (e1:=44) (c:=16) (a:=5) (s0:=235) Leaves.lbank_38_5_11_235 Leaves.lbank_38_5_11_235_ok 429995 61005 Leaves.lf_38_5_11_235))))
-private theorem b38_6 : T 38 44 16 6 0 := (join (O2 38 44 16 6 0 51) (join (PL ⟨38,44,16,6,52,some 177,770975,[os_6_2499, os_6_3759],.marked⟩) (join (PL ⟨38,44,16,6,178,some 278,770975,[os_6_3581, os_6_492],.marked⟩) (L0 (e0:=38) (e1:=44) (c:=16) (a:=6) (s0:=279) Leaves.lbank_38_6_10_279 Leaves.lbank_38_6_10_279_ok 412494 78506 Leaves.lf_38_6_10_279))))
-private theorem b45_1 : T 45 51 16 1 0 := (join (PL ⟨45,51,16,1,0,some 82,128495,[],.affine⟩) (L0 (e0:=45) (e1:=51) (c:=16) (a:=1) (s0:=83) Leaves.lbank_45_1_15_83 Leaves.lbank_45_1_15_83_ok 473603 17397 Leaves.lf_45_1_15_83))
-private theorem b45_2 : T 45 51 16 2 0 := (join (PL ⟨45,51,16,2,0,some 65,256991,[],.surface⟩) (join (PL ⟨45,51,16,2,66,some 86,256991,[os_2_358, os_2_3221],.surface⟩) (L0 (e0:=45) (e1:=51) (c:=16) (a:=2) (s0:=87) Leaves.lbank_45_2_14_87 Leaves.lbank_45_2_14_87_ok 472446 18554 Leaves.lf_45_2_14_87)))
-private theorem b45_3 : T 45 51 16 3 0 := (join (O2 45 51 16 3 0 55) (join (PL ⟨45,51,16,3,56,some 81,385487,[os_3_1719, os_3_4517],.surface⟩) (join (PL ⟨45,51,16,3,82,some 92,385487,[os_3_2158, os_3_345],.marked⟩) (L0 (e0:=45) (e1:=51) (c:=16) (a:=3) (s0:=93) Leaves.lbank_45_3_13_93 Leaves.lbank_45_3_13_93_ok 470844 20156 Leaves.lf_45_3_13_93))))
-private theorem b45_4 : T 45 51 16 4 0 := (join (O2 45 51 16 4 0 55) (join (PL ⟨45,51,16,4,56,some 96,513983,[os_4_6108, os_4_6109],.marked⟩) (L0 (e0:=45) (e1:=51) (c:=16) (a:=4) (s0:=97) Leaves.lbank_45_4_12_97 Leaves.lbank_45_4_12_97_ok 469626 21374 Leaves.lf_45_4_12_97)))
-private theorem b45_5 : T 45 51 16 5 0 := (join (O2 45 51 16 5 0 55) (join (PL ⟨45,51,16,5,56,some 100,642479,[os_5_6312, os_5_6313],.marked⟩) (L0 (e0:=45) (e1:=51) (c:=16) (a:=5) (s0:=101) Leaves.lbank_45_5_11_101 Leaves.lbank_45_5_11_101_ok 468178 22822 Leaves.lf_45_5_11_101)))
-private theorem b52_1 : T 52 57 19 1 0 := (join (PL ⟨52,57,19,1,0,some 76,128495,[],.affine⟩) (L0 (e0:=52) (e1:=57) (c:=19) (a:=1) (s0:=77) Leaves.lbank_52_1_18_77 Leaves.lbank_52_1_18_77_ok 475660 15340 Leaves.lf_52_1_18_77))
-private theorem b52_2 : T 52 57 19 2 0 := (join (PL ⟨52,57,19,2,0,some 64,256991,[],.surface⟩) (join (PL ⟨52,57,19,2,65,some 78,256991,[os_2_358, os_2_3221],.surface⟩) (L0 (e0:=52) (e1:=57) (c:=19) (a:=2) (s0:=79) Leaves.lbank_52_2_17_79 Leaves.lbank_52_2_17_79_ok 474918 16082 Leaves.lf_52_2_17_79)))
-private theorem b52_3 : T 52 57 19 3 0 := (join (O2 52 57 19 3 0 55) (join (PL ⟨52,57,19,3,56,some 75,385487,[os_3_1719, os_3_4517],.surface⟩) (join (PL ⟨52,57,19,3,76,some 76,385487,[os_3_1659, os_3_4305],.surface⟩) (L0 (e0:=52) (e1:=57) (c:=19) (a:=3) (s0:=77) Leaves.lbank_52_3_16_77 Leaves.lbank_52_3_16_77_ok 475013 15987 Leaves.lf_52_3_16_77))))
-private theorem b52_4 : T 52 57 19 4 0 := (join (O2 52 57 19 4 0 55) (join (PL ⟨52,57,19,4,56,some 74,513983,[os_4_6108, os_4_6109],.marked⟩) (join (PL ⟨52,57,19,4,75,some 76,513983,[os_4_5374, os_4_1117],.marked⟩) (L0 (e0:=52) (e1:=57) (c:=19) (a:=4) (s0:=77) Leaves.lbank_52_4_15_77 Leaves.lbank_52_4_15_77_ok 474670 16330 Leaves.lf_52_4_15_77))))
-private theorem b52_5 : T 52 57 19 5 0 := (join (O2 52 57 19 5 0 54) (join (PL ⟨52,57,19,5,55,some 78,642479,[os_5_6312, os_5_6311],.marked⟩) (L0 (e0:=52) (e1:=57) (c:=19) (a:=5) (s0:=79) Leaves.lbank_52_5_14_79 Leaves.lbank_52_5_14_79_ok 473687 17313 Leaves.lf_52_5_14_79)))
-private theorem b58_1 : T 58 63 20 1 0 := (join (PL ⟨58,63,20,1,0,some 70,128495,[],.affine⟩) (L0 (e0:=58) (e1:=63) (c:=20) (a:=1) (s0:=71) Leaves.lbank_58_1_19_71 Leaves.lbank_58_1_19_71_ok 477678 13322 Leaves.lf_58_1_19_71))
-private theorem b58_2 : T 58 63 20 2 0 := (join (PL ⟨58,63,20,2,0,some 63,256991,[],.surface⟩) (join (PL ⟨58,63,20,2,64,some 70,256991,[os_2_358, os_2_3221],.surface⟩) (L0 (e0:=58) (e1:=63) (c:=20) (a:=2) (s0:=71) Leaves.lbank_58_2_18_71 Leaves.lbank_58_2_18_71_ok 477393 13607 Leaves.lf_58_2_18_71)))
-private theorem b58_3 : T 58 63 20 3 0 := (join (O2 58 63 20 3 0 55) (join (PL ⟨58,63,20,3,56,some 66,385487,[os_3_1719, os_3_4517],.surface⟩) (L0 (e0:=58) (e1:=63) (c:=20) (a:=3) (s0:=67) Leaves.lbank_58_3_17_67 Leaves.lbank_58_3_17_67_ok 477914 13086 Leaves.lf_58_3_17_67)))
-private theorem b58_4 : T 58 63 20 4 0 := (join (O2 58 63 20 4 0 55) (join (PL ⟨58,63,20,4,56,some 66,513983,[os_4_6108, os_4_6109],.surface⟩) (L0 (e0:=58) (e1:=63) (c:=20) (a:=4) (s0:=67) Leaves.lbank_58_4_16_67 Leaves.lbank_58_4_16_67_ok 477163 13837 Leaves.lf_58_4_16_67)))
-private theorem b58_5 : T 58 63 20 5 0 := (join (O2 58 63 20 5 0 53) (join (PL ⟨58,63,20,5,54,some 63,642479,[os_5_6309, os_5_6310],.surface⟩) (join (PL ⟨58,63,20,5,64,some 66,642479,[os_5_5910, os_5_3916],.marked⟩) (L0 (e0:=58) (e1:=63) (c:=20) (a:=5) (s0:=67) Leaves.lbank_58_5_15_67 Leaves.lbank_58_5_15_67_ok 474410 16590 Leaves.lf_58_5_15_67))))
-private theorem b64_1 : T 64 900 20 1 0 := (join (PL ⟨64,900,20,1,0,some 62,128495,[],.affine⟩) (L0 (e0:=64) (e1:=900) (c:=20) (a:=1) (s0:=63) Leaves.lbank_64_1_19_63 Leaves.lbank_64_1_19_63_ok 479951 11049 Leaves.lf_64_1_19_63))
-private theorem b64_2 : T 64 900 20 2 0 := (join (O2 64 900 20 2 0 55) (join (PL ⟨64,900,20,2,56,some 62,256991,[os_2_594, os_2_811],.surface⟩) (L0 (e0:=64) (e1:=900) (c:=20) (a:=2) (s0:=63) Leaves.lbank_64_2_18_63 Leaves.lbank_64_2_18_63_ok 479718 11282 Leaves.lf_64_2_18_63)))
-private theorem b64_3 : T 64 900 20 3 0 := (join (O2 64 900 20 3 0 55) (join (PL ⟨64,900,20,3,56,some 62,385487,[os_3_1719, os_3_4517],.surface⟩) (L0 (e0:=64) (e1:=900) (c:=20) (a:=3) (s0:=63) Leaves.lbank_64_3_17_63 Leaves.lbank_64_3_17_63_ok 479070 11930 Leaves.lf_64_3_17_63)))
-private theorem b64_4 : T 64 900 20 4 0 := (join (O2 64 900 20 4 0 55) (join (PL ⟨64,900,20,4,56,some 61,513983,[os_4_6108, os_4_6109],.surface⟩) (join (PL ⟨64,900,20,4,62,some 62,513983,[os_4_6117, os_4_6118],.surface⟩) (L0 (e0:=64) (e1:=900) (c:=20) (a:=4) (s0:=63) Leaves.lbank_64_4_16_63 Leaves.lbank_64_4_16_63_ok 477625 13375 Leaves.lf_64_4_16_63))))
-private theorem b45_6 : T 45 49 6 6 0 := (join (O2 45 49 6 6 0 52) (join (PL ⟨45,49,6,6,53,some 90,770975,[os_6_2499, os_6_3759],.marked⟩) (L0 (e0:=45) (e1:=49) (c:=6) (a:=6) (s0:=91) Leaves.lbank_45_6_0_91 Leaves.lbank_45_6_0_91_ok 461097 29903 Leaves.lf_45_6_0_91)))
-private theorem b64_5 : T 64 100 5 5 0 := (join (O2 64 100 5 5 0 55) (join (PL ⟨64,100,5,5,56,some 60,642479,[os_5_6312, os_5_6313],.surface⟩) (L0 (e0:=64) (e1:=100) (c:=5) (a:=5) (s0:=61) Leaves.lbank_64_5_0_61 Leaves.lbank_64_5_0_61_ok 474788 16212 Leaves.lf_64_5_0_61)))
+    (h6 : bk.shape.B * (131071 - 2394) ≤ bk.shape.m * 179516 := by decide) (h7 : bk.shape.J < 131071 - 2619 := by decide)
+    (h8 : bk.shape.m * 179516 < K1.p := by decide) (h9 : 0 < bk.shape.m * 179516 := by decide) : T e0 e1 c a s0 :=
+  LF ⟨e0,e1,c,a,s0,none⟩ bk rk (a * 128452 - 1) loS shS cert fB h1 h2 h3 h4 h5 h6 h7 h8 h9
+private theorem b33_1 : T 33 37 9 1 0 := (join (PL ⟨33,37,9,1,0,some 146,128451,[],.affine⟩) (L0 (e0:=33) (e1:=37) (c:=9) (a:=1) (s0:=147) Leaves.lbank_33_1_8_147 Leaves.lbank_33_1_8_147_ok 473337 17663 Leaves.lf_33_1_8_147))
+private theorem b33_2 : T 33 37 9 2 0 := (join (O2 33 37 9 2 0 78) (join (PL ⟨33,37,9,2,79,some 184,256903,[os_2_159],.marked⟩) (L0 (e0:=33) (e1:=37) (c:=9) (a:=2) (s0:=185) Leaves.lbank_33_2_7_185 Leaves.lbank_33_2_7_185_ok 469389 21611 Leaves.lf_33_2_7_185)))
+private theorem b33_3 : T 33 37 9 3 0 := (join (O2 33 37 9 3 0 78) (join (PL ⟨33,37,9,3,79,some 238,385355,[os_3_159],.marked⟩) (L0 (e0:=33) (e1:=37) (c:=9) (a:=3) (s0:=239) Leaves.lbank_33_3_6_239 Leaves.lbank_33_3_6_239_ok 463418 27582 Leaves.lf_33_3_6_239)))
+private theorem b33_4 : T 33 37 9 4 0 := (join (O2 33 37 9 4 0 78) (join (PL ⟨33,37,9,4,79,some 310,513807,[os_4_159],.marked⟩) (L0 (e0:=33) (e1:=37) (c:=9) (a:=4) (s0:=311) Leaves.lbank_33_4_5_311 Leaves.lbank_33_4_5_311_ok 453612 37388 Leaves.lf_33_4_5_311)))
+private theorem b33_5 : T 33 37 9 5 0 := (join (O2 33 37 9 5 0 78) (join (PLA ⟨33,37,9,5,79,some 412,642259,[os_5_109, os_5_17601],.marked⟩) (L0 (e0:=33) (e1:=37) (c:=9) (a:=5) (s0:=413) Leaves.lbank_33_5_4_413 Leaves.lbank_33_5_4_413_ok 448569 42431 Leaves.lf_33_5_4_413)))
+private theorem b38_1 : T 38 41 13 1 0 := (join (PL ⟨38,41,13,1,0,some 126,128451,[],.affine⟩) (L0 (e0:=38) (e1:=41) (c:=13) (a:=1) (s0:=127) Leaves.lbank_38_1_12_127 Leaves.lbank_38_1_12_127_ok 473337 17663 Leaves.lf_38_1_12_127))
+private theorem b38_2 : T 38 41 13 2 0 := (join (O2 38 41 13 2 0 78) (join (PL ⟨38,41,13,2,79,some 150,256903,[os_2_159],.marked⟩) (L0 (e0:=38) (e1:=41) (c:=13) (a:=2) (s0:=151) Leaves.lbank_38_2_11_145 Leaves.lbank_38_2_11_145_ok 469389 21611 Leaves.lf_38_2_11_145)))
+private theorem b38_3 : T 38 41 13 3 0 := (join (O2 38 41 13 3 0 78) (join (PL ⟨38,41,13,3,79,some 182,385355,[os_3_159],.marked⟩) (L0 (e0:=38) (e1:=41) (c:=13) (a:=3) (s0:=183) Leaves.lbank_38_3_10_163 Leaves.lbank_38_3_10_163_ok 463418 27582 Leaves.lf_38_3_10_163)))
+private theorem b38_4 : T 38 41 13 4 0 := (join (O2 38 41 13 4 0 78) (join (PL ⟨38,41,13,4,79,some 218,513807,[os_4_159],.marked⟩) (L0 (e0:=38) (e1:=41) (c:=13) (a:=4) (s0:=219) Leaves.lbank_38_4_9_181 Leaves.lbank_38_4_9_181_ok 453612 37388 Leaves.lf_38_4_9_181)))
+private theorem b38_5 : T 38 41 13 5 0 := (join (O2 38 41 13 5 0 78) (join (PL ⟨38,41,13,5,79,some 256,642259,[os_5_159],.marked⟩) (L0 (e0:=38) (e1:=41) (c:=13) (a:=5) (s0:=257) Leaves.lbank_38_5_8_181 Leaves.lbank_38_5_8_181_ok 448569 42431 Leaves.lf_38_5_8_181)))
+private theorem b42_1 : T 42 44 16 1 0 := (join (PL ⟨42,44,16,1,0,some 110,128451,[],.affine⟩) (L0 (e0:=42) (e1:=44) (c:=16) (a:=1) (s0:=111) Leaves.lbank_42_1_15_109 Leaves.lbank_42_1_15_109_ok 472192 18808 Leaves.lf_42_1_15_109))
+private theorem b42_2 : T 42 44 16 2 0 := (join (O2 42 44 16 2 0 78) (join (PL ⟨42,44,16,2,79,some 128,256903,[os_2_159],.marked⟩) (L0 (e0:=42) (e1:=44) (c:=16) (a:=2) (s0:=129) Leaves.lbank_42_2_14_127 Leaves.lbank_42_2_14_127_ok 466615 24385 Leaves.lf_42_2_14_127)))
+private theorem b42_3 : T 42 44 16 3 0 := (join (O2 42 44 16 3 0 78) (join (PL ⟨42,44,16,3,79,some 148,385355,[os_3_159],.marked⟩) (L0 (e0:=42) (e1:=44) (c:=16) (a:=3) (s0:=149) Leaves.lbank_42_3_13_127 Leaves.lbank_42_3_13_127_ok 462082 28918 Leaves.lf_42_3_13_127)))
+private theorem b42_4 : T 42 44 16 4 0 := (join (O2 42 44 16 4 0 78) (join (PL ⟨42,44,16,4,79,some 168,513807,[os_4_159],.marked⟩) (L0 (e0:=42) (e1:=44) (c:=16) (a:=4) (s0:=169) Leaves.lbank_42_4_12_127 Leaves.lbank_42_4_12_127_ok 461840 29160 Leaves.lf_42_4_12_127)))
+private theorem b42_5 : T 42 44 16 5 0 := (join (O2 42 44 16 5 0 76) (join (PL ⟨42,44,16,5,77,some 192,642259,[os_5_151],.marked⟩) (L0 (e0:=42) (e1:=44) (c:=16) (a:=5) (s0:=193) Leaves.lbank_42_5_11_127 Leaves.lbank_42_5_11_127_ok 460386 30614 Leaves.lf_42_5_11_127)))
+private theorem b45_1 : T 45 900 21 1 0 := (join (PL ⟨45,900,21,1,0,some 116,128451,[],.affine⟩) (L0 (e0:=45) (e1:=900) (c:=21) (a:=1) (s0:=117) Leaves.lbank_45_1_20_117 Leaves.lbank_45_1_20_117_ok 472192 18808 Leaves.lf_45_1_20_117))
+private theorem b45_2 : T 45 47 16 2 0 := (join (O2 45 47 16 2 0 78) (join (PL ⟨45,47,16,2,79,some 106,256903,[os_2_159],.marked⟩) (L0 (e0:=45) (e1:=47) (c:=16) (a:=2) (s0:=107) Leaves.lbank_45_2_14_107 Leaves.lbank_45_2_14_107_ok 469389 21611 Leaves.lf_45_2_14_107)))
+private theorem b48_2 : T 48 49 18 2 0 := (join (O2 48 49 18 2 0 78) (join (PL ⟨48,49,18,2,79,some 96,256903,[os_2_159],.surface⟩) (L0 (e0:=48) (e1:=49) (c:=18) (a:=2) (s0:=97) Leaves.lbank_48_2_16_97 Leaves.lbank_48_2_16_97_ok 469389 21611 Leaves.lf_48_2_16_97)))
+private theorem b50_2 : T 50 50 19 2 0 := (join (O2 50 50 19 2 0 78) (join (PL ⟨50,50,19,2,79,some 90,256903,[os_2_159],.surface⟩) (L0 (e0:=50) (e1:=50) (c:=19) (a:=2) (s0:=91) Leaves.lbank_50_2_17_91 Leaves.lbank_50_2_17_91_ok 471241 19759 Leaves.lf_50_2_17_91)))
+private theorem b51_2 : T 51 900 18 2 0 := (join (O2 51 900 18 2 0 78) (join (PL ⟨51,900,18,2,79,some 90,256903,[os_2_80, os_2_159],.surface⟩) (L0 (e0:=51) (e1:=900) (c:=18) (a:=2) (s0:=91) Leaves.lbank_51_2_16_91 Leaves.lbank_51_2_16_91_ok 471241 19759 Leaves.lf_51_2_16_91)))
+private theorem b45_3 : T 45 58 17 3 0 := (join (O2 45 58 17 3 0 78) (join (PLA ⟨45,58,17,3,79,some 118,385355,[os_3_151, os_3_90],.marked⟩) (L0 (e0:=45) (e1:=58) (c:=17) (a:=3) (s0:=119) Leaves.lbank_45_3_14_119 Leaves.lbank_45_3_14_119_ok 463418 27582 Leaves.lf_45_3_14_119)))
+private theorem b59_3 : T 59 900 16 3 0 := (join (O2 59 900 16 3 0 76) (L0 (e0:=59) (e1:=900) (c:=16) (a:=3) (s0:=77) Leaves.lbank_59_3_13_77 Leaves.lbank_59_3_13_77_ok 477651 13349 Leaves.lf_59_3_13_77))
+private theorem b45_4 : T 45 47 14 4 0 := (join (O2 45 47 14 4 0 78) (join (PL ⟨45,47,14,4,79,some 122,513807,[os_4_159],.marked⟩) (L0 (e0:=45) (e1:=47) (c:=14) (a:=4) (s0:=123) Leaves.lbank_45_4_10_123 Leaves.lbank_45_4_10_123_ok 462547 28453 Leaves.lf_45_4_10_123)))
+private theorem b48_4 : T 48 57 12 4 0 := (join (O2 48 57 12 4 0 78) (join (PL ⟨48,57,12,4,79,some 100,513807,[os_4_159],.marked⟩) (L0 (e0:=48) (e1:=57) (c:=12) (a:=4) (s0:=101) Leaves.lbank_48_4_8_101 Leaves.lbank_48_4_8_101_ok 470759 20241 Leaves.lf_48_4_8_101)))
+private theorem b58_4 : T 58 63 10 4 0 := (join (O2 58 63 10 4 0 78) (L0 (e0:=58) (e1:=63) (c:=10) (a:=4) (s0:=79) Leaves.lbank_58_4_6_79 Leaves.lbank_58_4_6_79_ok 476688 14312 Leaves.lf_58_4_6_79))
+private theorem b64_4 : T 64 70 10 4 0 := (join (O2 64 70 10 4 0 72) (L0 (e0:=64) (e1:=70) (c:=10) (a:=4) (s0:=73) Leaves.lbank_64_4_6_73 Leaves.lbank_64_4_6_73_ok 477639 13361 Leaves.lf_64_4_6_73))
+private theorem b71_4 : T 71 900 8 4 0 := (join (O2 71 900 8 4 0 66) (L0 (e0:=71) (e1:=900) (c:=8) (a:=4) (s0:=67) Leaves.lbank_71_4_4_67 Leaves.lbank_71_4_4_67_ok 477639 13361 Leaves.lf_71_4_4_67))
+private theorem b45_5 : T 45 49 11 5 0 := (join (O2 45 49 11 5 0 78) (join (PL ⟨45,49,11,5,79,some 124,642259,[os_5_159],.marked⟩) (L0 (e0:=45) (e1:=49) (c:=11) (a:=5) (s0:=125) Leaves.lbank_45_5_6_125 Leaves.lbank_45_5_6_125_ok 470024 20976 Leaves.lf_45_5_6_125)))
+private theorem b50_5 : T 50 54 9 5 0 := (join (O2 50 54 9 5 0 78) (join (PL ⟨50,54,9,5,79,some 98,642259,[os_5_159],.marked⟩) (L0 (e0:=50) (e1:=54) (c:=9) (a:=5) (s0:=99) Leaves.lbank_50_5_4_99 Leaves.lbank_50_5_4_99_ok 470024 20976 Leaves.lf_50_5_4_99)))
+private theorem b55_5 : T 55 63 8 5 0 := (join (O2 55 63 8 5 0 78) (join (PL ⟨55,63,8,5,79,some 86,642259,[os_5_159],.marked⟩) (L0 (e0:=55) (e1:=63) (c:=8) (a:=5) (s0:=87) Leaves.lbank_55_5_3_87 Leaves.lbank_55_5_3_87_ok 474461 16539 Leaves.lf_55_5_3_87)))
+private theorem b64_5 : T 64 69 7 5 0 := (join (O2 64 69 7 5 0 74) (L0 (e0:=64) (e1:=69) (c:=7) (a:=5) (s0:=75) Leaves.lbank_64_5_2_75 Leaves.lbank_64_5_2_75_ok 475671 15329 Leaves.lf_64_5_2_75))
+private theorem b70_5 : T 70 80 7 5 0 := (join (O2 70 80 7 5 0 68) (L0 (e0:=70) (e1:=80) (c:=7) (a:=5) (s0:=69) Leaves.lbank_70_5_2_69 Leaves.lbank_70_5_2_69_ok 475751 15249 Leaves.lf_70_5_2_69))
+private theorem b81_5 : T 81 900 6 5 0 := (join (O2 81 900 6 5 0 62) (L0 (e0:=81) (e1:=900) (c:=6) (a:=5) (s0:=63) Leaves.lbank_81_5_1_55 Leaves.lbank_81_5_1_55_ok 475702 15298 Leaves.lf_81_5_1_55))
+private theorem b55_6 : T 55 60 7 6 0 := (join (O2 55 60 7 6 0 71) (join (PL ⟨55,60,7,6,72,some 90,770711,[os_6_141],.marked⟩) (L0 (e0:=55) (e1:=60) (c:=7) (a:=6) (s0:=91) Leaves.lbank_55_6_1_91 Leaves.lbank_55_6_1_91_ok 466836 24164 Leaves.lf_55_6_1_91)))
+private theorem b61_6 : T 61 63 6 6 0 := (join (O2 61 63 6 6 0 71) (join (PL ⟨61,63,6,6,72,some 78,770711,[os_6_141],.marked⟩) (L0 (e0:=61) (e1:=63) (c:=6) (a:=6) (s0:=79) Leaves.lbank_61_6_0_79 Leaves.lbank_61_6_0_79_ok 466836 24164 Leaves.lf_61_6_0_79)))
+private theorem b64_6 : T 64 77 6 6 0 := (join (O2 64 77 6 6 0 71) (join (PL ⟨64,77,6,6,72,some 74,770711,[],.surface⟩) (L0 (e0:=64) (e1:=77) (c:=6) (a:=6) (s0:=75) Leaves.lbank_64_6_0_75 Leaves.lbank_64_6_0_75_ok 466836 24164 Leaves.lf_64_6_0_75)))
+private theorem b33_6 : Done env 2394 2619 target book_39 mWidY_39 mDeg_39 ⟨33,54,17,6,0,some 159⟩ := (Koala6978.Band78.OrdinaryRouteS2.seed_split (middle:=70) (O2 33 54 17 6 0 69) (PLA ⟨33,54,17,6,70,some 159,770711,[os_6_141, os_6_17601],.marked⟩))
 theorem catalogue : Catalogue book_39 mWidY_39 mDeg_39 where
-  grp34 a lo hi := by
-    interval_cases a
-    · exact b34_1
-    · exact b34_2
-    · exact b34_3
-    · exact b34_4
-    · exact b34_5
-    · exact b34_6
-    · exact b34_7
-  grp38 a lo hi := by
-    interval_cases a
-    · exact b38_1
-    · exact b38_2
-    · exact b38_3
-    · exact b38_4
-    · exact b38_5
-    · exact b38_6
-  grp45 a lo hi := by
-    interval_cases a
-    · exact b45_1
-    · exact b45_2
-    · exact b45_3
-    · exact b45_4
-    · exact b45_5
-  grp52 a lo hi := by
-    interval_cases a
-    · exact b52_1
-    · exact b52_2
-    · exact b52_3
-    · exact b52_4
-    · exact b52_5
-  grp58 a lo hi := by
-    interval_cases a
-    · exact b58_1
-    · exact b58_2
-    · exact b58_3
-    · exact b58_4
-    · exact b58_5
-  grpSix := b45_6
-  grpTall := b64_5
-  grp64 a lo hi := by
-    interval_cases a
-    · exact b64_1
-    · exact b64_2
-    · exact b64_3
-    · exact b64_4
+  p33_1 := b33_1
+  p33_2 := b33_2
+  p33_3 := b33_3
+  p33_4 := b33_4
+  p33_5 := b33_5
+  p38_1 := b38_1
+  p38_2 := b38_2
+  p38_3 := b38_3
+  p38_4 := b38_4
+  p38_5 := b38_5
+  p42_1 := b42_1
+  p42_2 := b42_2
+  p42_3 := b42_3
+  p42_4 := b42_4
+  p42_5 := b42_5
+  p45_1 := b45_1
+  p45_2 := b45_2
+  p48_2 := b48_2
+  p50_2 := b50_2
+  p51_2 := b51_2
+  p45_3 := b45_3
+  p59_3 := b59_3
+  p45_4 := b45_4
+  p48_4 := b48_4
+  p58_4 := b58_4
+  p64_4 := b64_4
+  p71_4 := b71_4
+  p45_5 := b45_5
+  p50_5 := b50_5
+  p55_5 := b55_5
+  p64_5 := b64_5
+  p70_5 := b70_5
+  p81_5 := b81_5
+  p55_6 := b55_6
+  p61_6 := b61_6
+  p64_6 := b64_6
+  p33_6 := b33_6
 end Book_39
-
-
 end
 end Koala6978.Mid80.Books
 set_option Elab.async false
@@ -902,125 +1021,121 @@ open Koala6978.Mid80.OrdSources
 open Koala6978.Mid80
 open scoped Classical
 
-def book_40 : Book := ⟨121390000000000000, 11601, 5000000000000, 1490000000000⟩
-abbrev mWidY_40 : ℕ := 7961
-abbrev mDeg_40 : ℕ := 900
+def book_45 : Book := ⟨124794482458707022, 11471, 5000000000000, 1490000000000⟩
+abbrev mWidY_45 : ℕ := 7830
+abbrev mDeg_45 : ℕ := 900
 
-namespace Book_40
-private abbrev T := Tail env 2401 2575 target book_40 mWidY_40 mDeg_40
-private theorem PL (b : Row env 2401 2575)
-    (ok : b.check target book_40 mWidY_40 mDeg_40 := by decide +kernel)
-    (wt : b.weight ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2575 b.graph := by decide)
+namespace Book_45
+private abbrev T := Tail env 2394 2619 target book_45 mWidY_45 mDeg_45
+private theorem PL (b : Row env 2394 2619)
+    (ok : b.check target book_45 mWidY_45 mDeg_45 := by decide +kernel)
+    (wt : b.weight ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2619 b.graph := by decide)
     (fr : Koala6978.Band78.OrdinaryRouteS2.Free b.method := by decide) :
-    Done env 2401 2575 target book_40 mWidY_40 mDeg_40 (Koala6978.Band78.OrdinaryRouteS2.region b) := plain b ok wt fr
+    Done env 2394 2619 target book_45 mWidY_45 mDeg_45 (Koala6978.Band78.OrdinaryRouteS2.region b) := plain b ok wt fr
+private theorem PLA (b : Row env 2394 2619)
+    (ok : b.axisCheck2394 target book_45 mWidY_45 mDeg_45 := by decide +kernel)
+    (wt : b.weight ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2619 b.graph := by decide) :
+    Done env 2394 2619 target book_45 mWidY_45 mDeg_45 (Koala6978.Band78.OrdinaryRouteS2.region b) := Koala6978.Band78.OrdinaryRouteS2.plain_axis2394 b ok wt
 private theorem LF (r : Koala6978.Band78.OrdinaryRouteS2.Region) (bk : P1_7.Bank) (rk : P3_7_1.BankOK bk) (wt loS shS : ℕ) {ends : List ℕ}
-    (cert : PhysicalWindow.Cover (_root_.Research6966.Leaf86.Positive (Koala6978.Band78.RectPowerS2.entryOfBank bk r.gradeLo r.graph (r.content - r.graph) r.lowSeed wt loS shS)) 2575 2401 ends)
+    (cert : PhysicalWindow.Cover (_root_.Research6966.Leaf86.Positive (Koala6978.Band78.RectPowerS2.entryOfBank bk r.gradeLo r.graph (r.content - r.graph) r.lowSeed wt loS shS)) 2619 2394 ends)
     (fB : Research6966.TerminalBanks.inside bk.shape env := by unfold Research6966.TerminalBanks.inside; decide)
-    (h1 : wt ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2575 r.graph := by decide)
+    (h1 : wt ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2619 r.graph := by decide)
     (h2 : loS + shS ≤ bk.shape.U := by decide) (h3 : 0 < r.gradeLo := by decide)
     (h4 : 2 * r.graph - 1 < r.gradeLo - (r.content - r.graph) := by decide) (h5 : r.graph ≤ r.content := by decide)
-    (h6 : bk.shape.B * (131071 - 2401) ≤ bk.shape.m * 179555 := by decide) (h7 : bk.shape.J < 131071 - 2575 := by decide)
-    (h8 : bk.shape.m * 179555 < K1.p := by decide) (h9 : 0 < bk.shape.m * 179555 := by decide) :
-    Done env 2401 2575 target book_40 mWidY_40 mDeg_40 r :=
-  power_rect_bank (env := env) (first := 2401) (last := 2575) (target := target) (m := book_40) (mWidY := mWidY_40) (g := mDeg_40) r bk rk fB wt loS shS h1 h2 cert h3 h4 h5 h6 h7 h8 h9
+    (h6 : bk.shape.B * (131071 - 2394) ≤ bk.shape.m * 179516 := by decide) (h7 : bk.shape.J < 131071 - 2619 := by decide)
+    (h8 : bk.shape.m * 179516 < K1.p := by decide) (h9 : 0 < bk.shape.m * 179516 := by decide) :
+    Done env 2394 2619 target book_45 mWidY_45 mDeg_45 r :=
+  power_rect_bank (env := env) (first := 2394) (last := 2619) (target := target) (m := book_45) (mWidY := mWidY_45) (g := mDeg_45) r bk rk fB wt loS shS h1 h2 cert h3 h4 h5 h6 h7 h8 h9
 private theorem O2 (e0 e1 c a s0 s1 : ℕ)
-    (h1 : 2 ≤ a := by decide) (h2 : a ≤ 7 := by decide) (h3 : 1 ≤ s1 := by decide) (h4 : s1 ≤ 55 := by decide)
-    (h5 : order2Check book_40 mWidY_40 mDeg_40 e0 c a s1 = true := by decide +kernel) :
-    Done env 2401 2575 target book_40 mWidY_40 mDeg_40 ⟨e0, e1, c, a, s0, some s1⟩ :=
-  o2_seg (m := book_40) (mWidY := mWidY_40) (g := mDeg_40) (eLo := e0) (eHi := e1) (ct := c) (a := a) (sLo := s0) (sHi := s1) h1 h2 h3 h4 h5
+    (h1 : 2 ≤ a := by decide) (h2 : a ≤ 7 := by decide) (h3 : 1 ≤ s1 := by decide) (h4 : s1 ≤ 78 := by decide)
+    (h5 : order2Check book_45 mWidY_45 mDeg_45 e0 c a s1 = true := by decide +kernel) :
+    Done env 2394 2619 target book_45 mWidY_45 mDeg_45 ⟨e0, e1, c, a, s0, some s1⟩ :=
+  o2_seg (m := book_45) (mWidY := mWidY_45) (g := mDeg_45) (eLo := e0) (eHi := e1) (ct := c) (a := a) (sLo := s0) (sHi := s1) h1 h2 h3 h4 h5
 private theorem L0 {e0 e1 c a s0 : ℕ} (bk : P1_7.Bank) (rk : P3_7_1.BankOK bk) (loS shS : ℕ) {ends : List ℕ}
-    (cert : PhysicalWindow.Cover (_root_.Research6966.Leaf86.Positive (Koala6978.Band78.RectPowerS2.entryOfBank bk e0 a (c - a) s0 (a * 128496 - 1) loS shS)) 2575 2401 ends)
+    (cert : PhysicalWindow.Cover (_root_.Research6966.Leaf86.Positive (Koala6978.Band78.RectPowerS2.entryOfBank bk e0 a (c - a) s0 (a * 128452 - 1) loS shS)) 2619 2394 ends)
     (fB : Research6966.TerminalBanks.inside bk.shape env := by unfold Research6966.TerminalBanks.inside; decide)
-    (h1 : a * 128496 - 1 ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2575 a := by decide)
+    (h1 : a * 128452 - 1 ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2619 a := by decide)
     (h2 : loS + shS ≤ bk.shape.U := by decide) (h3 : 0 < e0 := by decide)
     (h4 : 2 * a - 1 < e0 - (c - a) := by decide) (h5 : a ≤ c := by decide)
-    (h6 : bk.shape.B * (131071 - 2401) ≤ bk.shape.m * 179555 := by decide) (h7 : bk.shape.J < 131071 - 2575 := by decide)
-    (h8 : bk.shape.m * 179555 < K1.p := by decide) (h9 : 0 < bk.shape.m * 179555 := by decide) : T e0 e1 c a s0 :=
-  LF ⟨e0,e1,c,a,s0,none⟩ bk rk (a * 128496 - 1) loS shS cert fB h1 h2 h3 h4 h5 h6 h7 h8 h9
-private theorem b34_1 : T 34 37 15 1 0 := (join (PL ⟨34,37,15,1,0,some 172,128495,[],.affine⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=1) (s0:=173) Leaves.lbank_34_1_14_173 Leaves.lbank_34_1_14_173_ok 468729 22271 Leaves.lf_34_1_14_173))
-private theorem b34_2 : T 34 37 15 2 0 := (join (PL ⟨34,37,15,2,0,some 68,256991,[],.surface⟩) (join (PL ⟨34,37,15,2,69,some 216,256991,[os_2_358, os_2_3221],.marked⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=2) (s0:=217) Leaves.lbank_34_2_13_217 Leaves.lbank_34_2_13_217_ok 461909 29091 Leaves.lf_34_2_13_217)))
-private theorem b34_3 : T 34 37 15 3 0 := (join (O2 34 37 15 3 0 55) (join (PL ⟨34,37,15,3,56,some 204,385487,[os_3_1719, os_3_4517],.marked⟩) (join (PL ⟨34,37,15,3,205,some 266,385487,[os_3_2158, os_3_345],.marked⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=3) (s0:=267) Leaves.lbank_34_3_12_267 Leaves.lbank_34_3_12_267_ok 452756 38244 Leaves.lf_34_3_12_267))))
-private theorem b34_4 : T 34 37 15 4 0 := (join (O2 34 37 15 4 0 55) (join (PL ⟨34,37,15,4,56,some 271,513983,[os_4_6108, os_4_6109],.marked⟩) (join (PL ⟨34,37,15,4,272,some 312,513983,[os_4_3833, os_4_1136],.marked⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=4) (s0:=313) Leaves.lbank_34_4_11_313 Leaves.lbank_34_4_11_313_ok 438904 52096 Leaves.lf_34_4_11_313))))
-private theorem b34_5 : T 34 37 15 5 0 := (join (O2 34 37 15 5 0 55) (join (PL ⟨34,37,15,5,56,some 327,642479,[os_5_6312, os_5_6313],.marked⟩) (join (PL ⟨34,37,15,5,328,some 410,642479,[os_5_2006, os_5_3242],.marked⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=5) (s0:=411) Leaves.lbank_34_5_10_411 Leaves.lbank_34_5_10_411_ok 426564 64436 Leaves.lf_34_5_10_411))))
-private theorem b34_6 : T 34 37 15 6 0 := (join (O2 34 37 15 6 0 52) (join (PL ⟨34,37,15,6,53,some 298,770975,[os_6_2499, os_6_3759],.marked⟩) (join (PL ⟨34,37,15,6,299,some 634,770975,[os_6_2371, os_6_61],.marked⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=6) (s0:=635) Leaves.lbank_34_6_9_635 Leaves.lbank_34_6_9_635_ok 408003 82997 Leaves.lf_34_6_9_635))))
-private theorem b34_7 : T 34 37 15 7 0 := (join (O2 34 37 15 7 0 48) (join (PL ⟨34,37,15,7,49,some 437,899471,[os_7_1978, os_7_1191],.marked⟩) (join (PL ⟨34,37,15,7,438,some 568,899471,[os_7_698, os_7_3050],.marked⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=7) (s0:=569) Leaves.lbank_34_7_8_569 Leaves.lbank_34_7_8_569_ok 405665 85335 Leaves.lf_34_7_8_569))))
-private theorem b38_1 : T 38 44 16 1 0 := (join (PL ⟨38,44,16,1,0,some 124,128495,[],.affine⟩) (L0 (e0:=38) (e1:=44) (c:=16) (a:=1) (s0:=125) Leaves.lbank_38_1_15_125 Leaves.lbank_38_1_15_125_ok 470146 20854 Leaves.lf_38_1_15_125))
-private theorem b38_2 : T 38 44 16 2 0 := (join (PL ⟨38,44,16,2,0,some 67,256991,[],.surface⟩) (join (PL ⟨38,44,16,2,68,some 136,256991,[os_2_358, os_2_3221],.marked⟩) (join (PL ⟨38,44,16,2,137,some 144,256991,[os_2_41, os_2_87],.marked⟩) (L0 (e0:=38) (e1:=44) (c:=16) (a:=2) (s0:=145) Leaves.lbank_38_2_14_145 Leaves.lbank_38_2_14_145_ok 462973 28027 Leaves.lf_38_2_14_145))))
-private theorem b38_3 : T 38 44 16 3 0 := (join (O2 38 44 16 3 0 55) (join (PL ⟨38,44,16,3,56,some 124,385487,[os_3_1719, os_3_4517],.marked⟩) (join (PL ⟨38,44,16,3,125,some 156,385487,[os_3_2158, os_3_345],.marked⟩) (L0 (e0:=38) (e1:=44) (c:=16) (a:=3) (s0:=157) Leaves.lbank_38_3_13_157 Leaves.lbank_38_3_13_157_ok 452147 38853 Leaves.lf_38_3_13_157))))
-private theorem b38_4 : T 38 44 16 4 0 := (join (O2 38 44 16 4 0 55) (join (PL ⟨38,44,16,4,56,some 171,513983,[os_4_6108, os_4_6109],.marked⟩) (join (PL ⟨38,44,16,4,172,some 194,513983,[os_4_6031, os_4_1755],.marked⟩) (L0 (e0:=38) (e1:=44) (c:=16) (a:=4) (s0:=195) Leaves.lbank_38_4_12_195 Leaves.lbank_38_4_12_195_ok 442492 48508 Leaves.lf_38_4_12_195))))
-private theorem b38_5 : T 38 44 16 5 0 := (join (O2 38 44 16 5 0 55) (join (PL ⟨38,44,16,5,56,some 210,642479,[os_5_6312, os_5_6313],.marked⟩) (join (PL ⟨38,44,16,5,211,some 234,642479,[os_5_2724, os_5_2049],.marked⟩) (L0 (e0:=38) (e1:=44) (c:=16) (a:=5) (s0:=235) Leaves.lbank_38_5_11_235 Leaves.lbank_38_5_11_235_ok 429995 61005 Leaves.lf_38_5_11_235))))
-private theorem b38_6 : T 38 44 16 6 0 := (join (O2 38 44 16 6 0 51) (join (PL ⟨38,44,16,6,52,some 179,770975,[os_6_2499, os_6_3759],.marked⟩) (join (PL ⟨38,44,16,6,180,some 278,770975,[os_6_3581, os_6_492],.marked⟩) (L0 (e0:=38) (e1:=44) (c:=16) (a:=6) (s0:=279) Leaves.lbank_38_6_10_279 Leaves.lbank_38_6_10_279_ok 412494 78506 Leaves.lf_38_6_10_279))))
-private theorem b45_1 : T 45 51 16 1 0 := (join (PL ⟨45,51,16,1,0,some 82,128495,[],.affine⟩) (L0 (e0:=45) (e1:=51) (c:=16) (a:=1) (s0:=83) Leaves.lbank_45_1_15_83 Leaves.lbank_45_1_15_83_ok 473603 17397 Leaves.lf_45_1_15_83))
-private theorem b45_2 : T 45 51 16 2 0 := (join (PL ⟨45,51,16,2,0,some 65,256991,[],.surface⟩) (join (PL ⟨45,51,16,2,66,some 86,256991,[os_2_358, os_2_3221],.surface⟩) (L0 (e0:=45) (e1:=51) (c:=16) (a:=2) (s0:=87) Leaves.lbank_45_2_14_87 Leaves.lbank_45_2_14_87_ok 472446 18554 Leaves.lf_45_2_14_87)))
-private theorem b45_3 : T 45 51 16 3 0 := (join (O2 45 51 16 3 0 55) (join (PL ⟨45,51,16,3,56,some 81,385487,[os_3_1719, os_3_4517],.surface⟩) (join (PL ⟨45,51,16,3,82,some 92,385487,[os_3_2158, os_3_345],.marked⟩) (L0 (e0:=45) (e1:=51) (c:=16) (a:=3) (s0:=93) Leaves.lbank_45_3_13_93 Leaves.lbank_45_3_13_93_ok 470844 20156 Leaves.lf_45_3_13_93))))
-private theorem b45_4 : T 45 51 16 4 0 := (join (O2 45 51 16 4 0 55) (join (PL ⟨45,51,16,4,56,some 96,513983,[os_4_6108, os_4_6109],.marked⟩) (L0 (e0:=45) (e1:=51) (c:=16) (a:=4) (s0:=97) Leaves.lbank_45_4_12_97 Leaves.lbank_45_4_12_97_ok 469626 21374 Leaves.lf_45_4_12_97)))
-private theorem b45_5 : T 45 51 16 5 0 := (join (O2 45 51 16 5 0 55) (join (PL ⟨45,51,16,5,56,some 100,642479,[os_5_6312, os_5_6313],.marked⟩) (L0 (e0:=45) (e1:=51) (c:=16) (a:=5) (s0:=101) Leaves.lbank_45_5_11_101 Leaves.lbank_45_5_11_101_ok 468178 22822 Leaves.lf_45_5_11_101)))
-private theorem b52_1 : T 52 57 19 1 0 := (join (PL ⟨52,57,19,1,0,some 76,128495,[],.affine⟩) (L0 (e0:=52) (e1:=57) (c:=19) (a:=1) (s0:=77) Leaves.lbank_52_1_18_77 Leaves.lbank_52_1_18_77_ok 475660 15340 Leaves.lf_52_1_18_77))
-private theorem b52_2 : T 52 57 19 2 0 := (join (PL ⟨52,57,19,2,0,some 64,256991,[],.surface⟩) (join (PL ⟨52,57,19,2,65,some 78,256991,[os_2_358, os_2_3221],.surface⟩) (L0 (e0:=52) (e1:=57) (c:=19) (a:=2) (s0:=79) Leaves.lbank_52_2_17_79 Leaves.lbank_52_2_17_79_ok 474918 16082 Leaves.lf_52_2_17_79)))
-private theorem b52_3 : T 52 57 19 3 0 := (join (O2 52 57 19 3 0 55) (join (PL ⟨52,57,19,3,56,some 75,385487,[os_3_1719, os_3_4517],.surface⟩) (join (PL ⟨52,57,19,3,76,some 76,385487,[os_3_1659, os_3_4305],.surface⟩) (L0 (e0:=52) (e1:=57) (c:=19) (a:=3) (s0:=77) Leaves.lbank_52_3_16_77 Leaves.lbank_52_3_16_77_ok 475013 15987 Leaves.lf_52_3_16_77))))
-private theorem b52_4 : T 52 57 19 4 0 := (join (O2 52 57 19 4 0 55) (join (PL ⟨52,57,19,4,56,some 74,513983,[os_4_6108, os_4_6109],.marked⟩) (join (PL ⟨52,57,19,4,75,some 76,513983,[os_4_5374, os_4_1117],.marked⟩) (L0 (e0:=52) (e1:=57) (c:=19) (a:=4) (s0:=77) Leaves.lbank_52_4_15_77 Leaves.lbank_52_4_15_77_ok 474670 16330 Leaves.lf_52_4_15_77))))
-private theorem b52_5 : T 52 57 19 5 0 := (join (O2 52 57 19 5 0 54) (join (PL ⟨52,57,19,5,55,some 78,642479,[os_5_6312, os_5_6311],.marked⟩) (L0 (e0:=52) (e1:=57) (c:=19) (a:=5) (s0:=79) Leaves.lbank_52_5_14_79 Leaves.lbank_52_5_14_79_ok 473687 17313 Leaves.lf_52_5_14_79)))
-private theorem b58_1 : T 58 63 20 1 0 := (join (PL ⟨58,63,20,1,0,some 70,128495,[],.affine⟩) (L0 (e0:=58) (e1:=63) (c:=20) (a:=1) (s0:=71) Leaves.lbank_58_1_19_71 Leaves.lbank_58_1_19_71_ok 477678 13322 Leaves.lf_58_1_19_71))
-private theorem b58_2 : T 58 63 20 2 0 := (join (PL ⟨58,63,20,2,0,some 64,256991,[],.surface⟩) (join (PL ⟨58,63,20,2,65,some 70,256991,[os_2_358, os_2_3221],.surface⟩) (L0 (e0:=58) (e1:=63) (c:=20) (a:=2) (s0:=71) Leaves.lbank_58_2_18_71 Leaves.lbank_58_2_18_71_ok 477393 13607 Leaves.lf_58_2_18_71)))
-private theorem b58_3 : T 58 63 20 3 0 := (join (O2 58 63 20 3 0 55) (join (PL ⟨58,63,20,3,56,some 66,385487,[os_3_1719, os_3_4517],.surface⟩) (L0 (e0:=58) (e1:=63) (c:=20) (a:=3) (s0:=67) Leaves.lbank_58_3_17_67 Leaves.lbank_58_3_17_67_ok 477914 13086 Leaves.lf_58_3_17_67)))
-private theorem b58_4 : T 58 63 20 4 0 := (join (O2 58 63 20 4 0 55) (join (PL ⟨58,63,20,4,56,some 66,513983,[os_4_6108, os_4_6109],.surface⟩) (L0 (e0:=58) (e1:=63) (c:=20) (a:=4) (s0:=67) Leaves.lbank_58_4_16_67 Leaves.lbank_58_4_16_67_ok 477163 13837 Leaves.lf_58_4_16_67)))
-private theorem b58_5 : T 58 63 20 5 0 := (join (O2 58 63 20 5 0 53) (join (PL ⟨58,63,20,5,54,some 63,642479,[os_5_6309, os_5_6310],.surface⟩) (join (PL ⟨58,63,20,5,64,some 66,642479,[os_5_5910, os_5_3916],.marked⟩) (L0 (e0:=58) (e1:=63) (c:=20) (a:=5) (s0:=67) Leaves.lbank_58_5_15_67 Leaves.lbank_58_5_15_67_ok 474410 16590 Leaves.lf_58_5_15_67))))
-private theorem b64_1 : T 64 900 20 1 0 := (join (PL ⟨64,900,20,1,0,some 62,128495,[],.affine⟩) (L0 (e0:=64) (e1:=900) (c:=20) (a:=1) (s0:=63) Leaves.lbank_64_1_19_63 Leaves.lbank_64_1_19_63_ok 479951 11049 Leaves.lf_64_1_19_63))
-private theorem b64_2 : T 64 900 20 2 0 := (join (O2 64 900 20 2 0 55) (join (PL ⟨64,900,20,2,56,some 62,256991,[os_2_594, os_2_811],.surface⟩) (L0 (e0:=64) (e1:=900) (c:=20) (a:=2) (s0:=63) Leaves.lbank_64_2_18_63 Leaves.lbank_64_2_18_63_ok 479718 11282 Leaves.lf_64_2_18_63)))
-private theorem b64_3 : T 64 900 20 3 0 := (join (O2 64 900 20 3 0 55) (join (PL ⟨64,900,20,3,56,some 62,385487,[os_3_1719, os_3_4517],.surface⟩) (L0 (e0:=64) (e1:=900) (c:=20) (a:=3) (s0:=63) Leaves.lbank_64_3_17_63 Leaves.lbank_64_3_17_63_ok 479070 11930 Leaves.lf_64_3_17_63)))
-private theorem b64_4 : T 64 900 20 4 0 := (join (O2 64 900 20 4 0 55) (join (PL ⟨64,900,20,4,56,some 61,513983,[os_4_6108, os_4_6109],.surface⟩) (join (PL ⟨64,900,20,4,62,some 62,513983,[os_4_6117, os_4_6118],.surface⟩) (L0 (e0:=64) (e1:=900) (c:=20) (a:=4) (s0:=63) Leaves.lbank_64_4_16_63 Leaves.lbank_64_4_16_63_ok 477625 13375 Leaves.lf_64_4_16_63))))
-private theorem b45_6 : T 45 49 6 6 0 := (join (O2 45 49 6 6 0 52) (join (PL ⟨45,49,6,6,53,some 90,770975,[os_6_2499, os_6_3759],.marked⟩) (L0 (e0:=45) (e1:=49) (c:=6) (a:=6) (s0:=91) Leaves.lbank_45_6_0_91 Leaves.lbank_45_6_0_91_ok 461097 29903 Leaves.lf_45_6_0_91)))
-private theorem b64_5 : T 64 100 5 5 0 := (join (O2 64 100 5 5 0 55) (join (PL ⟨64,100,5,5,56,some 60,642479,[os_5_6312, os_5_6313],.surface⟩) (L0 (e0:=64) (e1:=100) (c:=5) (a:=5) (s0:=61) Leaves.lbank_64_5_0_61 Leaves.lbank_64_5_0_61_ok 474788 16212 Leaves.lf_64_5_0_61)))
-theorem catalogue : Catalogue book_40 mWidY_40 mDeg_40 where
-  grp34 a lo hi := by
-    interval_cases a
-    · exact b34_1
-    · exact b34_2
-    · exact b34_3
-    · exact b34_4
-    · exact b34_5
-    · exact b34_6
-    · exact b34_7
-  grp38 a lo hi := by
-    interval_cases a
-    · exact b38_1
-    · exact b38_2
-    · exact b38_3
-    · exact b38_4
-    · exact b38_5
-    · exact b38_6
-  grp45 a lo hi := by
-    interval_cases a
-    · exact b45_1
-    · exact b45_2
-    · exact b45_3
-    · exact b45_4
-    · exact b45_5
-  grp52 a lo hi := by
-    interval_cases a
-    · exact b52_1
-    · exact b52_2
-    · exact b52_3
-    · exact b52_4
-    · exact b52_5
-  grp58 a lo hi := by
-    interval_cases a
-    · exact b58_1
-    · exact b58_2
-    · exact b58_3
-    · exact b58_4
-    · exact b58_5
-  grpSix := b45_6
-  grpTall := b64_5
-  grp64 a lo hi := by
-    interval_cases a
-    · exact b64_1
-    · exact b64_2
-    · exact b64_3
-    · exact b64_4
-end Book_40
-
-
+    (h6 : bk.shape.B * (131071 - 2394) ≤ bk.shape.m * 179516 := by decide) (h7 : bk.shape.J < 131071 - 2619 := by decide)
+    (h8 : bk.shape.m * 179516 < K1.p := by decide) (h9 : 0 < bk.shape.m * 179516 := by decide) : T e0 e1 c a s0 :=
+  LF ⟨e0,e1,c,a,s0,none⟩ bk rk (a * 128452 - 1) loS shS cert fB h1 h2 h3 h4 h5 h6 h7 h8 h9
+private theorem b33_1 : T 33 37 9 1 0 := (join (PL ⟨33,37,9,1,0,some 146,128451,[],.affine⟩) (L0 (e0:=33) (e1:=37) (c:=9) (a:=1) (s0:=147) Leaves.lbank_33_1_8_147 Leaves.lbank_33_1_8_147_ok 473337 17663 Leaves.lf_33_1_8_147))
+private theorem b33_2 : T 33 37 9 2 0 := (join (O2 33 37 9 2 0 78) (join (PL ⟨33,37,9,2,79,some 184,256903,[os_2_159],.marked⟩) (L0 (e0:=33) (e1:=37) (c:=9) (a:=2) (s0:=185) Leaves.lbank_33_2_7_185 Leaves.lbank_33_2_7_185_ok 469389 21611 Leaves.lf_33_2_7_185)))
+private theorem b33_3 : T 33 37 9 3 0 := (join (O2 33 37 9 3 0 78) (join (PL ⟨33,37,9,3,79,some 238,385355,[os_3_159],.marked⟩) (L0 (e0:=33) (e1:=37) (c:=9) (a:=3) (s0:=239) Leaves.lbank_33_3_6_239 Leaves.lbank_33_3_6_239_ok 463418 27582 Leaves.lf_33_3_6_239)))
+private theorem b33_4 : T 33 37 9 4 0 := (join (O2 33 37 9 4 0 78) (join (PL ⟨33,37,9,4,79,some 310,513807,[os_4_159],.marked⟩) (L0 (e0:=33) (e1:=37) (c:=9) (a:=4) (s0:=311) Leaves.lbank_33_4_5_311 Leaves.lbank_33_4_5_311_ok 453612 37388 Leaves.lf_33_4_5_311)))
+private theorem b33_5 : T 33 37 9 5 0 := (join (O2 33 37 9 5 0 78) (join (PLA ⟨33,37,9,5,79,some 412,642259,[os_5_109, os_5_17601],.marked⟩) (L0 (e0:=33) (e1:=37) (c:=9) (a:=5) (s0:=413) Leaves.lbank_33_5_4_413 Leaves.lbank_33_5_4_413_ok 448569 42431 Leaves.lf_33_5_4_413)))
+private theorem b38_1 : T 38 41 13 1 0 := (join (PL ⟨38,41,13,1,0,some 126,128451,[],.affine⟩) (L0 (e0:=38) (e1:=41) (c:=13) (a:=1) (s0:=127) Leaves.lbank_38_1_12_127 Leaves.lbank_38_1_12_127_ok 473337 17663 Leaves.lf_38_1_12_127))
+private theorem b38_2 : T 38 41 13 2 0 := (join (O2 38 41 13 2 0 78) (join (PL ⟨38,41,13,2,79,some 150,256903,[os_2_159],.marked⟩) (L0 (e0:=38) (e1:=41) (c:=13) (a:=2) (s0:=151) Leaves.lbank_38_2_11_145 Leaves.lbank_38_2_11_145_ok 469389 21611 Leaves.lf_38_2_11_145)))
+private theorem b38_3 : T 38 41 13 3 0 := (join (O2 38 41 13 3 0 78) (join (PL ⟨38,41,13,3,79,some 182,385355,[os_3_159],.marked⟩) (L0 (e0:=38) (e1:=41) (c:=13) (a:=3) (s0:=183) Leaves.lbank_38_3_10_163 Leaves.lbank_38_3_10_163_ok 463418 27582 Leaves.lf_38_3_10_163)))
+private theorem b38_4 : T 38 41 13 4 0 := (join (O2 38 41 13 4 0 78) (join (PL ⟨38,41,13,4,79,some 218,513807,[os_4_159],.marked⟩) (L0 (e0:=38) (e1:=41) (c:=13) (a:=4) (s0:=219) Leaves.lbank_38_4_9_181 Leaves.lbank_38_4_9_181_ok 453612 37388 Leaves.lf_38_4_9_181)))
+private theorem b38_5 : T 38 41 13 5 0 := (join (O2 38 41 13 5 0 78) (join (PL ⟨38,41,13,5,79,some 256,642259,[os_5_159],.marked⟩) (L0 (e0:=38) (e1:=41) (c:=13) (a:=5) (s0:=257) Leaves.lbank_38_5_8_181 Leaves.lbank_38_5_8_181_ok 448569 42431 Leaves.lf_38_5_8_181)))
+private theorem b42_1 : T 42 44 16 1 0 := (join (PL ⟨42,44,16,1,0,some 110,128451,[],.affine⟩) (L0 (e0:=42) (e1:=44) (c:=16) (a:=1) (s0:=111) Leaves.lbank_42_1_15_109 Leaves.lbank_42_1_15_109_ok 472192 18808 Leaves.lf_42_1_15_109))
+private theorem b42_2 : T 42 44 16 2 0 := (join (O2 42 44 16 2 0 78) (join (PL ⟨42,44,16,2,79,some 128,256903,[os_2_159],.marked⟩) (L0 (e0:=42) (e1:=44) (c:=16) (a:=2) (s0:=129) Leaves.lbank_42_2_14_127 Leaves.lbank_42_2_14_127_ok 466615 24385 Leaves.lf_42_2_14_127)))
+private theorem b42_3 : T 42 44 16 3 0 := (join (O2 42 44 16 3 0 78) (join (PL ⟨42,44,16,3,79,some 148,385355,[os_3_159],.marked⟩) (L0 (e0:=42) (e1:=44) (c:=16) (a:=3) (s0:=149) Leaves.lbank_42_3_13_127 Leaves.lbank_42_3_13_127_ok 462082 28918 Leaves.lf_42_3_13_127)))
+private theorem b42_4 : T 42 44 16 4 0 := (join (O2 42 44 16 4 0 78) (join (PL ⟨42,44,16,4,79,some 168,513807,[os_4_159],.marked⟩) (L0 (e0:=42) (e1:=44) (c:=16) (a:=4) (s0:=169) Leaves.lbank_42_4_12_127 Leaves.lbank_42_4_12_127_ok 461840 29160 Leaves.lf_42_4_12_127)))
+private theorem b42_5 : T 42 44 16 5 0 := (join (O2 42 44 16 5 0 77) (join (PL ⟨42,44,16,5,78,some 192,642259,[os_5_157],.marked⟩) (L0 (e0:=42) (e1:=44) (c:=16) (a:=5) (s0:=193) Leaves.lbank_42_5_11_127 Leaves.lbank_42_5_11_127_ok 460386 30614 Leaves.lf_42_5_11_127)))
+private theorem b45_1 : T 45 900 21 1 0 := (join (PL ⟨45,900,21,1,0,some 116,128451,[],.affine⟩) (L0 (e0:=45) (e1:=900) (c:=21) (a:=1) (s0:=117) Leaves.lbank_45_1_20_117 Leaves.lbank_45_1_20_117_ok 472192 18808 Leaves.lf_45_1_20_117))
+private theorem b45_2 : T 45 47 16 2 0 := (join (O2 45 47 16 2 0 78) (join (PL ⟨45,47,16,2,79,some 106,256903,[os_2_159],.marked⟩) (L0 (e0:=45) (e1:=47) (c:=16) (a:=2) (s0:=107) Leaves.lbank_45_2_14_107 Leaves.lbank_45_2_14_107_ok 469389 21611 Leaves.lf_45_2_14_107)))
+private theorem b48_2 : T 48 49 18 2 0 := (join (O2 48 49 18 2 0 78) (join (PL ⟨48,49,18,2,79,some 96,256903,[os_2_159],.surface⟩) (L0 (e0:=48) (e1:=49) (c:=18) (a:=2) (s0:=97) Leaves.lbank_48_2_16_97 Leaves.lbank_48_2_16_97_ok 469389 21611 Leaves.lf_48_2_16_97)))
+private theorem b50_2 : T 50 50 19 2 0 := (join (O2 50 50 19 2 0 78) (join (PL ⟨50,50,19,2,79,some 90,256903,[os_2_159],.surface⟩) (L0 (e0:=50) (e1:=50) (c:=19) (a:=2) (s0:=91) Leaves.lbank_50_2_17_91 Leaves.lbank_50_2_17_91_ok 471241 19759 Leaves.lf_50_2_17_91)))
+private theorem b51_2 : T 51 900 18 2 0 := (join (O2 51 900 18 2 0 78) (join (PL ⟨51,900,18,2,79,some 90,256903,[os_2_80, os_2_159],.surface⟩) (L0 (e0:=51) (e1:=900) (c:=18) (a:=2) (s0:=91) Leaves.lbank_51_2_16_91 Leaves.lbank_51_2_16_91_ok 471241 19759 Leaves.lf_51_2_16_91)))
+private theorem b45_3 : T 45 58 17 3 0 := (join (O2 45 58 17 3 0 78) (join (PLA ⟨45,58,17,3,79,some 118,385355,[os_3_151, os_3_90],.marked⟩) (L0 (e0:=45) (e1:=58) (c:=17) (a:=3) (s0:=119) Leaves.lbank_45_3_14_119 Leaves.lbank_45_3_14_119_ok 463418 27582 Leaves.lf_45_3_14_119)))
+private theorem b59_3 : T 59 900 16 3 0 := (join (O2 59 900 16 3 0 76) (L0 (e0:=59) (e1:=900) (c:=16) (a:=3) (s0:=77) Leaves.lbank_59_3_13_77 Leaves.lbank_59_3_13_77_ok 477651 13349 Leaves.lf_59_3_13_77))
+private theorem b45_4 : T 45 47 14 4 0 := (join (O2 45 47 14 4 0 78) (join (PL ⟨45,47,14,4,79,some 122,513807,[os_4_159],.marked⟩) (L0 (e0:=45) (e1:=47) (c:=14) (a:=4) (s0:=123) Leaves.lbank_45_4_10_123 Leaves.lbank_45_4_10_123_ok 462547 28453 Leaves.lf_45_4_10_123)))
+private theorem b48_4 : T 48 57 12 4 0 := (join (O2 48 57 12 4 0 78) (join (PL ⟨48,57,12,4,79,some 100,513807,[os_4_159],.marked⟩) (L0 (e0:=48) (e1:=57) (c:=12) (a:=4) (s0:=101) Leaves.lbank_48_4_8_101 Leaves.lbank_48_4_8_101_ok 470759 20241 Leaves.lf_48_4_8_101)))
+private theorem b58_4 : T 58 63 10 4 0 := (join (O2 58 63 10 4 0 78) (L0 (e0:=58) (e1:=63) (c:=10) (a:=4) (s0:=79) Leaves.lbank_58_4_6_79 Leaves.lbank_58_4_6_79_ok 476688 14312 Leaves.lf_58_4_6_79))
+private theorem b64_4 : T 64 70 10 4 0 := (join (O2 64 70 10 4 0 72) (L0 (e0:=64) (e1:=70) (c:=10) (a:=4) (s0:=73) Leaves.lbank_64_4_6_73 Leaves.lbank_64_4_6_73_ok 477639 13361 Leaves.lf_64_4_6_73))
+private theorem b71_4 : T 71 900 8 4 0 := (join (O2 71 900 8 4 0 66) (L0 (e0:=71) (e1:=900) (c:=8) (a:=4) (s0:=67) Leaves.lbank_71_4_4_67 Leaves.lbank_71_4_4_67_ok 477639 13361 Leaves.lf_71_4_4_67))
+private theorem b45_5 : T 45 49 11 5 0 := (join (O2 45 49 11 5 0 78) (join (PL ⟨45,49,11,5,79,some 124,642259,[os_5_159],.marked⟩) (L0 (e0:=45) (e1:=49) (c:=11) (a:=5) (s0:=125) Leaves.lbank_45_5_6_125 Leaves.lbank_45_5_6_125_ok 470024 20976 Leaves.lf_45_5_6_125)))
+private theorem b50_5 : T 50 54 9 5 0 := (join (O2 50 54 9 5 0 78) (join (PL ⟨50,54,9,5,79,some 98,642259,[os_5_159],.marked⟩) (L0 (e0:=50) (e1:=54) (c:=9) (a:=5) (s0:=99) Leaves.lbank_50_5_4_99 Leaves.lbank_50_5_4_99_ok 470024 20976 Leaves.lf_50_5_4_99)))
+private theorem b55_5 : T 55 63 8 5 0 := (join (O2 55 63 8 5 0 78) (join (PL ⟨55,63,8,5,79,some 86,642259,[os_5_159],.marked⟩) (L0 (e0:=55) (e1:=63) (c:=8) (a:=5) (s0:=87) Leaves.lbank_55_5_3_87 Leaves.lbank_55_5_3_87_ok 474461 16539 Leaves.lf_55_5_3_87)))
+private theorem b64_5 : T 64 69 7 5 0 := (join (O2 64 69 7 5 0 74) (L0 (e0:=64) (e1:=69) (c:=7) (a:=5) (s0:=75) Leaves.lbank_64_5_2_75 Leaves.lbank_64_5_2_75_ok 475671 15329 Leaves.lf_64_5_2_75))
+private theorem b70_5 : T 70 80 7 5 0 := (join (O2 70 80 7 5 0 68) (L0 (e0:=70) (e1:=80) (c:=7) (a:=5) (s0:=69) Leaves.lbank_70_5_2_69 Leaves.lbank_70_5_2_69_ok 475751 15249 Leaves.lf_70_5_2_69))
+private theorem b81_5 : T 81 900 6 5 0 := (join (O2 81 900 6 5 0 62) (L0 (e0:=81) (e1:=900) (c:=6) (a:=5) (s0:=63) Leaves.lbank_81_5_1_55 Leaves.lbank_81_5_1_55_ok 475702 15298 Leaves.lf_81_5_1_55))
+private theorem b55_6 : T 55 60 7 6 0 := (join (O2 55 60 7 6 0 72) (join (PL ⟨55,60,7,6,73,some 90,770711,[os_6_141],.marked⟩) (L0 (e0:=55) (e1:=60) (c:=7) (a:=6) (s0:=91) Leaves.lbank_55_6_1_91 Leaves.lbank_55_6_1_91_ok 466836 24164 Leaves.lf_55_6_1_91)))
+private theorem b61_6 : T 61 63 6 6 0 := (join (O2 61 63 6 6 0 72) (join (PL ⟨61,63,6,6,73,some 78,770711,[os_6_141],.marked⟩) (L0 (e0:=61) (e1:=63) (c:=6) (a:=6) (s0:=79) Leaves.lbank_61_6_0_79 Leaves.lbank_61_6_0_79_ok 466836 24164 Leaves.lf_61_6_0_79)))
+private theorem b64_6 : T 64 77 6 6 0 := (join (O2 64 77 6 6 0 72) (join (PL ⟨64,77,6,6,73,some 74,770711,[],.surface⟩) (L0 (e0:=64) (e1:=77) (c:=6) (a:=6) (s0:=75) Leaves.lbank_64_6_0_75 Leaves.lbank_64_6_0_75_ok 466836 24164 Leaves.lf_64_6_0_75)))
+private theorem b33_6 : Done env 2394 2619 target book_45 mWidY_45 mDeg_45 ⟨33,54,17,6,0,some 159⟩ := (Koala6978.Band78.OrdinaryRouteS2.seed_split (middle:=71) (O2 33 54 17 6 0 70) (PLA ⟨33,54,17,6,71,some 159,770711,[os_6_141, os_6_17601],.marked⟩))
+theorem catalogue : Catalogue book_45 mWidY_45 mDeg_45 where
+  p33_1 := b33_1
+  p33_2 := b33_2
+  p33_3 := b33_3
+  p33_4 := b33_4
+  p33_5 := b33_5
+  p38_1 := b38_1
+  p38_2 := b38_2
+  p38_3 := b38_3
+  p38_4 := b38_4
+  p38_5 := b38_5
+  p42_1 := b42_1
+  p42_2 := b42_2
+  p42_3 := b42_3
+  p42_4 := b42_4
+  p42_5 := b42_5
+  p45_1 := b45_1
+  p45_2 := b45_2
+  p48_2 := b48_2
+  p50_2 := b50_2
+  p51_2 := b51_2
+  p45_3 := b45_3
+  p59_3 := b59_3
+  p45_4 := b45_4
+  p48_4 := b48_4
+  p58_4 := b58_4
+  p64_4 := b64_4
+  p71_4 := b71_4
+  p45_5 := b45_5
+  p50_5 := b50_5
+  p55_5 := b55_5
+  p64_5 := b64_5
+  p70_5 := b70_5
+  p81_5 := b81_5
+  p55_6 := b55_6
+  p61_6 := b61_6
+  p64_6 := b64_6
+  p33_6 := b33_6
+end Book_45
 end
 end Koala6978.Mid80.Books
 set_option Elab.async false
@@ -1048,125 +1163,121 @@ open Koala6978.Mid80.OrdSources
 open Koala6978.Mid80
 open scoped Classical
 
-def book_42 : Book := ⟨119849161838470372, 11681, 5000000000000, 1490000000000⟩
-abbrev mWidY_42 : ℕ := 8040
-abbrev mDeg_42 : ℕ := 900
+def book_51 : Book := ⟨121343236079259262, 11651, 5000000000000, 1490000000000⟩
+abbrev mWidY_51 : ℕ := 8010
+abbrev mDeg_51 : ℕ := 900
 
-namespace Book_42
-private abbrev T := Tail env 2401 2575 target book_42 mWidY_42 mDeg_42
-private theorem PL (b : Row env 2401 2575)
-    (ok : b.check target book_42 mWidY_42 mDeg_42 := by decide +kernel)
-    (wt : b.weight ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2575 b.graph := by decide)
+namespace Book_51
+private abbrev T := Tail env 2394 2619 target book_51 mWidY_51 mDeg_51
+private theorem PL (b : Row env 2394 2619)
+    (ok : b.check target book_51 mWidY_51 mDeg_51 := by decide +kernel)
+    (wt : b.weight ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2619 b.graph := by decide)
     (fr : Koala6978.Band78.OrdinaryRouteS2.Free b.method := by decide) :
-    Done env 2401 2575 target book_42 mWidY_42 mDeg_42 (Koala6978.Band78.OrdinaryRouteS2.region b) := plain b ok wt fr
+    Done env 2394 2619 target book_51 mWidY_51 mDeg_51 (Koala6978.Band78.OrdinaryRouteS2.region b) := plain b ok wt fr
+private theorem PLA (b : Row env 2394 2619)
+    (ok : b.axisCheck2394 target book_51 mWidY_51 mDeg_51 := by decide +kernel)
+    (wt : b.weight ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2619 b.graph := by decide) :
+    Done env 2394 2619 target book_51 mWidY_51 mDeg_51 (Koala6978.Band78.OrdinaryRouteS2.region b) := Koala6978.Band78.OrdinaryRouteS2.plain_axis2394 b ok wt
 private theorem LF (r : Koala6978.Band78.OrdinaryRouteS2.Region) (bk : P1_7.Bank) (rk : P3_7_1.BankOK bk) (wt loS shS : ℕ) {ends : List ℕ}
-    (cert : PhysicalWindow.Cover (_root_.Research6966.Leaf86.Positive (Koala6978.Band78.RectPowerS2.entryOfBank bk r.gradeLo r.graph (r.content - r.graph) r.lowSeed wt loS shS)) 2575 2401 ends)
+    (cert : PhysicalWindow.Cover (_root_.Research6966.Leaf86.Positive (Koala6978.Band78.RectPowerS2.entryOfBank bk r.gradeLo r.graph (r.content - r.graph) r.lowSeed wt loS shS)) 2619 2394 ends)
     (fB : Research6966.TerminalBanks.inside bk.shape env := by unfold Research6966.TerminalBanks.inside; decide)
-    (h1 : wt ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2575 r.graph := by decide)
+    (h1 : wt ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2619 r.graph := by decide)
     (h2 : loS + shS ≤ bk.shape.U := by decide) (h3 : 0 < r.gradeLo := by decide)
     (h4 : 2 * r.graph - 1 < r.gradeLo - (r.content - r.graph) := by decide) (h5 : r.graph ≤ r.content := by decide)
-    (h6 : bk.shape.B * (131071 - 2401) ≤ bk.shape.m * 179555 := by decide) (h7 : bk.shape.J < 131071 - 2575 := by decide)
-    (h8 : bk.shape.m * 179555 < K1.p := by decide) (h9 : 0 < bk.shape.m * 179555 := by decide) :
-    Done env 2401 2575 target book_42 mWidY_42 mDeg_42 r :=
-  power_rect_bank (env := env) (first := 2401) (last := 2575) (target := target) (m := book_42) (mWidY := mWidY_42) (g := mDeg_42) r bk rk fB wt loS shS h1 h2 cert h3 h4 h5 h6 h7 h8 h9
+    (h6 : bk.shape.B * (131071 - 2394) ≤ bk.shape.m * 179516 := by decide) (h7 : bk.shape.J < 131071 - 2619 := by decide)
+    (h8 : bk.shape.m * 179516 < K1.p := by decide) (h9 : 0 < bk.shape.m * 179516 := by decide) :
+    Done env 2394 2619 target book_51 mWidY_51 mDeg_51 r :=
+  power_rect_bank (env := env) (first := 2394) (last := 2619) (target := target) (m := book_51) (mWidY := mWidY_51) (g := mDeg_51) r bk rk fB wt loS shS h1 h2 cert h3 h4 h5 h6 h7 h8 h9
 private theorem O2 (e0 e1 c a s0 s1 : ℕ)
-    (h1 : 2 ≤ a := by decide) (h2 : a ≤ 7 := by decide) (h3 : 1 ≤ s1 := by decide) (h4 : s1 ≤ 55 := by decide)
-    (h5 : order2Check book_42 mWidY_42 mDeg_42 e0 c a s1 = true := by decide +kernel) :
-    Done env 2401 2575 target book_42 mWidY_42 mDeg_42 ⟨e0, e1, c, a, s0, some s1⟩ :=
-  o2_seg (m := book_42) (mWidY := mWidY_42) (g := mDeg_42) (eLo := e0) (eHi := e1) (ct := c) (a := a) (sLo := s0) (sHi := s1) h1 h2 h3 h4 h5
+    (h1 : 2 ≤ a := by decide) (h2 : a ≤ 7 := by decide) (h3 : 1 ≤ s1 := by decide) (h4 : s1 ≤ 78 := by decide)
+    (h5 : order2Check book_51 mWidY_51 mDeg_51 e0 c a s1 = true := by decide +kernel) :
+    Done env 2394 2619 target book_51 mWidY_51 mDeg_51 ⟨e0, e1, c, a, s0, some s1⟩ :=
+  o2_seg (m := book_51) (mWidY := mWidY_51) (g := mDeg_51) (eLo := e0) (eHi := e1) (ct := c) (a := a) (sLo := s0) (sHi := s1) h1 h2 h3 h4 h5
 private theorem L0 {e0 e1 c a s0 : ℕ} (bk : P1_7.Bank) (rk : P3_7_1.BankOK bk) (loS shS : ℕ) {ends : List ℕ}
-    (cert : PhysicalWindow.Cover (_root_.Research6966.Leaf86.Positive (Koala6978.Band78.RectPowerS2.entryOfBank bk e0 a (c - a) s0 (a * 128496 - 1) loS shS)) 2575 2401 ends)
+    (cert : PhysicalWindow.Cover (_root_.Research6966.Leaf86.Positive (Koala6978.Band78.RectPowerS2.entryOfBank bk e0 a (c - a) s0 (a * 128452 - 1) loS shS)) 2619 2394 ends)
     (fB : Research6966.TerminalBanks.inside bk.shape env := by unfold Research6966.TerminalBanks.inside; decide)
-    (h1 : a * 128496 - 1 ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2575 a := by decide)
+    (h1 : a * 128452 - 1 ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2619 a := by decide)
     (h2 : loS + shS ≤ bk.shape.U := by decide) (h3 : 0 < e0 := by decide)
     (h4 : 2 * a - 1 < e0 - (c - a) := by decide) (h5 : a ≤ c := by decide)
-    (h6 : bk.shape.B * (131071 - 2401) ≤ bk.shape.m * 179555 := by decide) (h7 : bk.shape.J < 131071 - 2575 := by decide)
-    (h8 : bk.shape.m * 179555 < K1.p := by decide) (h9 : 0 < bk.shape.m * 179555 := by decide) : T e0 e1 c a s0 :=
-  LF ⟨e0,e1,c,a,s0,none⟩ bk rk (a * 128496 - 1) loS shS cert fB h1 h2 h3 h4 h5 h6 h7 h8 h9
-private theorem b34_1 : T 34 37 15 1 0 := (join (PL ⟨34,37,15,1,0,some 172,128495,[],.affine⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=1) (s0:=173) Leaves.lbank_34_1_14_173 Leaves.lbank_34_1_14_173_ok 468729 22271 Leaves.lf_34_1_14_173))
-private theorem b34_2 : T 34 37 15 2 0 := (join (PL ⟨34,37,15,2,0,some 68,256991,[],.surface⟩) (join (PL ⟨34,37,15,2,69,some 216,256991,[os_2_358, os_2_3221],.marked⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=2) (s0:=217) Leaves.lbank_34_2_13_217 Leaves.lbank_34_2_13_217_ok 461909 29091 Leaves.lf_34_2_13_217)))
-private theorem b34_3 : T 34 37 15 3 0 := (join (O2 34 37 15 3 0 55) (join (PL ⟨34,37,15,3,56,some 206,385487,[os_3_1719, os_3_4517],.marked⟩) (join (PL ⟨34,37,15,3,207,some 266,385487,[os_3_2158, os_3_345],.marked⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=3) (s0:=267) Leaves.lbank_34_3_12_267 Leaves.lbank_34_3_12_267_ok 452756 38244 Leaves.lf_34_3_12_267))))
-private theorem b34_4 : T 34 37 15 4 0 := (join (O2 34 37 15 4 0 55) (join (PL ⟨34,37,15,4,56,some 274,513983,[os_4_6108, os_4_6109],.marked⟩) (join (PL ⟨34,37,15,4,275,some 312,513983,[os_4_3833, os_4_1136],.marked⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=4) (s0:=313) Leaves.lbank_34_4_11_313 Leaves.lbank_34_4_11_313_ok 438904 52096 Leaves.lf_34_4_11_313))))
-private theorem b34_5 : T 34 37 15 5 0 := (join (O2 34 37 15 5 0 55) (join (PL ⟨34,37,15,5,56,some 330,642479,[os_5_6312, os_5_6313],.marked⟩) (join (PL ⟨34,37,15,5,331,some 410,642479,[os_5_2006, os_5_3242],.marked⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=5) (s0:=411) Leaves.lbank_34_5_10_411 Leaves.lbank_34_5_10_411_ok 426564 64436 Leaves.lf_34_5_10_411))))
-private theorem b34_6 : T 34 37 15 6 0 := (join (O2 34 37 15 6 0 52) (join (PL ⟨34,37,15,6,53,some 301,770975,[os_6_2499, os_6_3759],.marked⟩) (join (PL ⟨34,37,15,6,302,some 634,770975,[os_6_2371, os_6_61],.marked⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=6) (s0:=635) Leaves.lbank_34_6_9_635 Leaves.lbank_34_6_9_635_ok 408003 82997 Leaves.lf_34_6_9_635))))
-private theorem b34_7 : T 34 37 15 7 0 := (join (O2 34 37 15 7 0 48) (join (PL ⟨34,37,15,7,49,some 442,899471,[os_7_1978, os_7_1191],.marked⟩) (join (PL ⟨34,37,15,7,443,some 568,899471,[os_7_698, os_7_3050],.marked⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=7) (s0:=569) Leaves.lbank_34_7_8_569 Leaves.lbank_34_7_8_569_ok 405665 85335 Leaves.lf_34_7_8_569))))
-private theorem b38_1 : T 38 44 16 1 0 := (join (PL ⟨38,44,16,1,0,some 124,128495,[],.affine⟩) (L0 (e0:=38) (e1:=44) (c:=16) (a:=1) (s0:=125) Leaves.lbank_38_1_15_125 Leaves.lbank_38_1_15_125_ok 470146 20854 Leaves.lf_38_1_15_125))
-private theorem b38_2 : T 38 44 16 2 0 := (join (PL ⟨38,44,16,2,0,some 67,256991,[],.surface⟩) (join (PL ⟨38,44,16,2,68,some 138,256991,[os_2_358, os_2_3221],.marked⟩) (join (PL ⟨38,44,16,2,139,some 144,256991,[os_2_41, os_2_87],.marked⟩) (L0 (e0:=38) (e1:=44) (c:=16) (a:=2) (s0:=145) Leaves.lbank_38_2_14_145 Leaves.lbank_38_2_14_145_ok 462973 28027 Leaves.lf_38_2_14_145))))
-private theorem b38_3 : T 38 44 16 3 0 := (join (O2 38 44 16 3 0 55) (join (PL ⟨38,44,16,3,56,some 125,385487,[os_3_1719, os_3_4517],.marked⟩) (join (PL ⟨38,44,16,3,126,some 156,385487,[os_3_2158, os_3_345],.marked⟩) (L0 (e0:=38) (e1:=44) (c:=16) (a:=3) (s0:=157) Leaves.lbank_38_3_13_157 Leaves.lbank_38_3_13_157_ok 452147 38853 Leaves.lf_38_3_13_157))))
-private theorem b38_4 : T 38 44 16 4 0 := (join (O2 38 44 16 4 0 55) (join (PL ⟨38,44,16,4,56,some 173,513983,[os_4_6108, os_4_6109],.marked⟩) (join (PL ⟨38,44,16,4,174,some 194,513983,[os_4_6031, os_4_3749],.marked⟩) (L0 (e0:=38) (e1:=44) (c:=16) (a:=4) (s0:=195) Leaves.lbank_38_4_12_195 Leaves.lbank_38_4_12_195_ok 442492 48508 Leaves.lf_38_4_12_195))))
-private theorem b38_5 : T 38 44 16 5 0 := (join (O2 38 44 16 5 0 55) (join (PL ⟨38,44,16,5,56,some 212,642479,[os_5_6312, os_5_6313],.marked⟩) (join (PL ⟨38,44,16,5,213,some 234,642479,[os_5_2724, os_5_2049],.marked⟩) (L0 (e0:=38) (e1:=44) (c:=16) (a:=5) (s0:=235) Leaves.lbank_38_5_11_235 Leaves.lbank_38_5_11_235_ok 429995 61005 Leaves.lf_38_5_11_235))))
-private theorem b38_6 : T 38 44 16 6 0 := (join (O2 38 44 16 6 0 52) (join (PL ⟨38,44,16,6,53,some 181,770975,[os_6_2499, os_6_3759],.marked⟩) (join (PL ⟨38,44,16,6,182,some 278,770975,[os_6_3581, os_6_492],.marked⟩) (L0 (e0:=38) (e1:=44) (c:=16) (a:=6) (s0:=279) Leaves.lbank_38_6_10_279 Leaves.lbank_38_6_10_279_ok 412494 78506 Leaves.lf_38_6_10_279))))
-private theorem b45_1 : T 45 51 16 1 0 := (join (PL ⟨45,51,16,1,0,some 82,128495,[],.affine⟩) (L0 (e0:=45) (e1:=51) (c:=16) (a:=1) (s0:=83) Leaves.lbank_45_1_15_83 Leaves.lbank_45_1_15_83_ok 473603 17397 Leaves.lf_45_1_15_83))
-private theorem b45_2 : T 45 51 16 2 0 := (join (PL ⟨45,51,16,2,0,some 66,256991,[],.surface⟩) (join (PL ⟨45,51,16,2,67,some 86,256991,[os_2_358, os_2_3221],.surface⟩) (L0 (e0:=45) (e1:=51) (c:=16) (a:=2) (s0:=87) Leaves.lbank_45_2_14_87 Leaves.lbank_45_2_14_87_ok 472446 18554 Leaves.lf_45_2_14_87)))
-private theorem b45_3 : T 45 51 16 3 0 := (join (O2 45 51 16 3 0 55) (join (PL ⟨45,51,16,3,56,some 82,385487,[os_3_1719, os_3_4517],.surface⟩) (join (PL ⟨45,51,16,3,83,some 92,385487,[os_3_2158, os_3_345],.marked⟩) (L0 (e0:=45) (e1:=51) (c:=16) (a:=3) (s0:=93) Leaves.lbank_45_3_13_93 Leaves.lbank_45_3_13_93_ok 470844 20156 Leaves.lf_45_3_13_93))))
-private theorem b45_4 : T 45 51 16 4 0 := (join (O2 45 51 16 4 0 55) (join (PL ⟨45,51,16,4,56,some 96,513983,[os_4_6108, os_4_6109],.marked⟩) (L0 (e0:=45) (e1:=51) (c:=16) (a:=4) (s0:=97) Leaves.lbank_45_4_12_97 Leaves.lbank_45_4_12_97_ok 469626 21374 Leaves.lf_45_4_12_97)))
-private theorem b45_5 : T 45 51 16 5 0 := (join (O2 45 51 16 5 0 55) (join (PL ⟨45,51,16,5,56,some 100,642479,[os_5_6312, os_5_6313],.marked⟩) (L0 (e0:=45) (e1:=51) (c:=16) (a:=5) (s0:=101) Leaves.lbank_45_5_11_101 Leaves.lbank_45_5_11_101_ok 468178 22822 Leaves.lf_45_5_11_101)))
-private theorem b52_1 : T 52 57 19 1 0 := (join (PL ⟨52,57,19,1,0,some 76,128495,[],.affine⟩) (L0 (e0:=52) (e1:=57) (c:=19) (a:=1) (s0:=77) Leaves.lbank_52_1_18_77 Leaves.lbank_52_1_18_77_ok 475660 15340 Leaves.lf_52_1_18_77))
-private theorem b52_2 : T 52 57 19 2 0 := (join (PL ⟨52,57,19,2,0,some 65,256991,[],.surface⟩) (join (PL ⟨52,57,19,2,66,some 78,256991,[os_2_358, os_2_3221],.surface⟩) (L0 (e0:=52) (e1:=57) (c:=19) (a:=2) (s0:=79) Leaves.lbank_52_2_17_79 Leaves.lbank_52_2_17_79_ok 474918 16082 Leaves.lf_52_2_17_79)))
-private theorem b52_3 : T 52 57 19 3 0 := (join (O2 52 57 19 3 0 55) (join (PL ⟨52,57,19,3,56,some 76,385487,[os_3_1719, os_3_4517],.surface⟩) (L0 (e0:=52) (e1:=57) (c:=19) (a:=3) (s0:=77) Leaves.lbank_52_3_16_77 Leaves.lbank_52_3_16_77_ok 475013 15987 Leaves.lf_52_3_16_77)))
-private theorem b52_4 : T 52 57 19 4 0 := (join (O2 52 57 19 4 0 55) (join (PL ⟨52,57,19,4,56,some 76,513983,[os_4_6108, os_4_6109],.marked⟩) (L0 (e0:=52) (e1:=57) (c:=19) (a:=4) (s0:=77) Leaves.lbank_52_4_15_77 Leaves.lbank_52_4_15_77_ok 474670 16330 Leaves.lf_52_4_15_77)))
-private theorem b52_5 : T 52 57 19 5 0 := (join (O2 52 57 19 5 0 54) (join (PL ⟨52,57,19,5,55,some 78,642479,[os_5_6312, os_5_6311],.marked⟩) (L0 (e0:=52) (e1:=57) (c:=19) (a:=5) (s0:=79) Leaves.lbank_52_5_14_79 Leaves.lbank_52_5_14_79_ok 473687 17313 Leaves.lf_52_5_14_79)))
-private theorem b58_1 : T 58 63 20 1 0 := (join (PL ⟨58,63,20,1,0,some 70,128495,[],.affine⟩) (L0 (e0:=58) (e1:=63) (c:=20) (a:=1) (s0:=71) Leaves.lbank_58_1_19_71 Leaves.lbank_58_1_19_71_ok 477678 13322 Leaves.lf_58_1_19_71))
-private theorem b58_2 : T 58 63 20 2 0 := (join (PL ⟨58,63,20,2,0,some 64,256991,[],.surface⟩) (join (PL ⟨58,63,20,2,65,some 70,256991,[os_2_358, os_2_3221],.surface⟩) (L0 (e0:=58) (e1:=63) (c:=20) (a:=2) (s0:=71) Leaves.lbank_58_2_18_71 Leaves.lbank_58_2_18_71_ok 477393 13607 Leaves.lf_58_2_18_71)))
-private theorem b58_3 : T 58 63 20 3 0 := (join (O2 58 63 20 3 0 55) (join (PL ⟨58,63,20,3,56,some 66,385487,[os_3_1719, os_3_4517],.surface⟩) (L0 (e0:=58) (e1:=63) (c:=20) (a:=3) (s0:=67) Leaves.lbank_58_3_17_67 Leaves.lbank_58_3_17_67_ok 477914 13086 Leaves.lf_58_3_17_67)))
-private theorem b58_4 : T 58 63 20 4 0 := (join (O2 58 63 20 4 0 55) (join (PL ⟨58,63,20,4,56,some 66,513983,[os_4_6108, os_4_6109],.surface⟩) (L0 (e0:=58) (e1:=63) (c:=20) (a:=4) (s0:=67) Leaves.lbank_58_4_16_67 Leaves.lbank_58_4_16_67_ok 477163 13837 Leaves.lf_58_4_16_67)))
-private theorem b58_5 : T 58 63 20 5 0 := (join (O2 58 63 20 5 0 53) (join (PL ⟨58,63,20,5,54,some 63,642479,[os_5_6309, os_5_6310],.surface⟩) (join (PL ⟨58,63,20,5,64,some 66,642479,[os_5_5910, os_5_3916],.marked⟩) (L0 (e0:=58) (e1:=63) (c:=20) (a:=5) (s0:=67) Leaves.lbank_58_5_15_67 Leaves.lbank_58_5_15_67_ok 474410 16590 Leaves.lf_58_5_15_67))))
-private theorem b64_1 : T 64 900 20 1 0 := (join (PL ⟨64,900,20,1,0,some 62,128495,[],.affine⟩) (L0 (e0:=64) (e1:=900) (c:=20) (a:=1) (s0:=63) Leaves.lbank_64_1_19_63 Leaves.lbank_64_1_19_63_ok 479951 11049 Leaves.lf_64_1_19_63))
-private theorem b64_2 : T 64 900 20 2 0 := (join (O2 64 900 20 2 0 55) (join (PL ⟨64,900,20,2,56,some 62,256991,[os_2_594, os_2_811],.surface⟩) (L0 (e0:=64) (e1:=900) (c:=20) (a:=2) (s0:=63) Leaves.lbank_64_2_18_63 Leaves.lbank_64_2_18_63_ok 479718 11282 Leaves.lf_64_2_18_63)))
-private theorem b64_3 : T 64 900 20 3 0 := (join (O2 64 900 20 3 0 55) (join (PL ⟨64,900,20,3,56,some 62,385487,[os_3_1719, os_3_4517],.surface⟩) (L0 (e0:=64) (e1:=900) (c:=20) (a:=3) (s0:=63) Leaves.lbank_64_3_17_63 Leaves.lbank_64_3_17_63_ok 479070 11930 Leaves.lf_64_3_17_63)))
-private theorem b64_4 : T 64 900 20 4 0 := (join (O2 64 900 20 4 0 55) (join (PL ⟨64,900,20,4,56,some 62,513983,[os_4_6108, os_4_6109],.surface⟩) (L0 (e0:=64) (e1:=900) (c:=20) (a:=4) (s0:=63) Leaves.lbank_64_4_16_63 Leaves.lbank_64_4_16_63_ok 477625 13375 Leaves.lf_64_4_16_63)))
-private theorem b45_6 : T 45 49 6 6 0 := (join (O2 45 49 6 6 0 52) (join (PL ⟨45,49,6,6,53,some 90,770975,[os_6_2499, os_6_3759],.marked⟩) (L0 (e0:=45) (e1:=49) (c:=6) (a:=6) (s0:=91) Leaves.lbank_45_6_0_91 Leaves.lbank_45_6_0_91_ok 461097 29903 Leaves.lf_45_6_0_91)))
-private theorem b64_5 : T 64 100 5 5 0 := (join (O2 64 100 5 5 0 55) (join (PL ⟨64,100,5,5,56,some 60,642479,[os_5_6312, os_5_6313],.surface⟩) (L0 (e0:=64) (e1:=100) (c:=5) (a:=5) (s0:=61) Leaves.lbank_64_5_0_61 Leaves.lbank_64_5_0_61_ok 474788 16212 Leaves.lf_64_5_0_61)))
-theorem catalogue : Catalogue book_42 mWidY_42 mDeg_42 where
-  grp34 a lo hi := by
-    interval_cases a
-    · exact b34_1
-    · exact b34_2
-    · exact b34_3
-    · exact b34_4
-    · exact b34_5
-    · exact b34_6
-    · exact b34_7
-  grp38 a lo hi := by
-    interval_cases a
-    · exact b38_1
-    · exact b38_2
-    · exact b38_3
-    · exact b38_4
-    · exact b38_5
-    · exact b38_6
-  grp45 a lo hi := by
-    interval_cases a
-    · exact b45_1
-    · exact b45_2
-    · exact b45_3
-    · exact b45_4
-    · exact b45_5
-  grp52 a lo hi := by
-    interval_cases a
-    · exact b52_1
-    · exact b52_2
-    · exact b52_3
-    · exact b52_4
-    · exact b52_5
-  grp58 a lo hi := by
-    interval_cases a
-    · exact b58_1
-    · exact b58_2
-    · exact b58_3
-    · exact b58_4
-    · exact b58_5
-  grpSix := b45_6
-  grpTall := b64_5
-  grp64 a lo hi := by
-    interval_cases a
-    · exact b64_1
-    · exact b64_2
-    · exact b64_3
-    · exact b64_4
-end Book_42
-
-
+    (h6 : bk.shape.B * (131071 - 2394) ≤ bk.shape.m * 179516 := by decide) (h7 : bk.shape.J < 131071 - 2619 := by decide)
+    (h8 : bk.shape.m * 179516 < K1.p := by decide) (h9 : 0 < bk.shape.m * 179516 := by decide) : T e0 e1 c a s0 :=
+  LF ⟨e0,e1,c,a,s0,none⟩ bk rk (a * 128452 - 1) loS shS cert fB h1 h2 h3 h4 h5 h6 h7 h8 h9
+private theorem b33_1 : T 33 37 9 1 0 := (join (PL ⟨33,37,9,1,0,some 146,128451,[],.affine⟩) (L0 (e0:=33) (e1:=37) (c:=9) (a:=1) (s0:=147) Leaves.lbank_33_1_8_147 Leaves.lbank_33_1_8_147_ok 473337 17663 Leaves.lf_33_1_8_147))
+private theorem b33_2 : T 33 37 9 2 0 := (join (O2 33 37 9 2 0 78) (join (PL ⟨33,37,9,2,79,some 184,256903,[os_2_159],.marked⟩) (L0 (e0:=33) (e1:=37) (c:=9) (a:=2) (s0:=185) Leaves.lbank_33_2_7_185 Leaves.lbank_33_2_7_185_ok 469389 21611 Leaves.lf_33_2_7_185)))
+private theorem b33_3 : T 33 37 9 3 0 := (join (O2 33 37 9 3 0 78) (join (PL ⟨33,37,9,3,79,some 238,385355,[os_3_159],.marked⟩) (L0 (e0:=33) (e1:=37) (c:=9) (a:=3) (s0:=239) Leaves.lbank_33_3_6_239 Leaves.lbank_33_3_6_239_ok 463418 27582 Leaves.lf_33_3_6_239)))
+private theorem b33_4 : T 33 37 9 4 0 := (join (O2 33 37 9 4 0 78) (join (PL ⟨33,37,9,4,79,some 310,513807,[os_4_159],.marked⟩) (L0 (e0:=33) (e1:=37) (c:=9) (a:=4) (s0:=311) Leaves.lbank_33_4_5_311 Leaves.lbank_33_4_5_311_ok 453612 37388 Leaves.lf_33_4_5_311)))
+private theorem b33_5 : T 33 37 9 5 0 := (join (O2 33 37 9 5 0 78) (join (PLA ⟨33,37,9,5,79,some 412,642259,[os_5_109, os_5_17601],.marked⟩) (L0 (e0:=33) (e1:=37) (c:=9) (a:=5) (s0:=413) Leaves.lbank_33_5_4_413 Leaves.lbank_33_5_4_413_ok 448569 42431 Leaves.lf_33_5_4_413)))
+private theorem b38_1 : T 38 41 13 1 0 := (join (PL ⟨38,41,13,1,0,some 126,128451,[],.affine⟩) (L0 (e0:=38) (e1:=41) (c:=13) (a:=1) (s0:=127) Leaves.lbank_38_1_12_127 Leaves.lbank_38_1_12_127_ok 473337 17663 Leaves.lf_38_1_12_127))
+private theorem b38_2 : T 38 41 13 2 0 := (join (O2 38 41 13 2 0 78) (join (PL ⟨38,41,13,2,79,some 150,256903,[os_2_159],.marked⟩) (L0 (e0:=38) (e1:=41) (c:=13) (a:=2) (s0:=151) Leaves.lbank_38_2_11_145 Leaves.lbank_38_2_11_145_ok 469389 21611 Leaves.lf_38_2_11_145)))
+private theorem b38_3 : T 38 41 13 3 0 := (join (O2 38 41 13 3 0 78) (join (PL ⟨38,41,13,3,79,some 182,385355,[os_3_159],.marked⟩) (L0 (e0:=38) (e1:=41) (c:=13) (a:=3) (s0:=183) Leaves.lbank_38_3_10_163 Leaves.lbank_38_3_10_163_ok 463418 27582 Leaves.lf_38_3_10_163)))
+private theorem b38_4 : T 38 41 13 4 0 := (join (O2 38 41 13 4 0 78) (join (PL ⟨38,41,13,4,79,some 218,513807,[os_4_159],.marked⟩) (L0 (e0:=38) (e1:=41) (c:=13) (a:=4) (s0:=219) Leaves.lbank_38_4_9_181 Leaves.lbank_38_4_9_181_ok 453612 37388 Leaves.lf_38_4_9_181)))
+private theorem b38_5 : T 38 41 13 5 0 := (join (O2 38 41 13 5 0 78) (join (PL ⟨38,41,13,5,79,some 256,642259,[os_5_159],.marked⟩) (L0 (e0:=38) (e1:=41) (c:=13) (a:=5) (s0:=257) Leaves.lbank_38_5_8_181 Leaves.lbank_38_5_8_181_ok 448569 42431 Leaves.lf_38_5_8_181)))
+private theorem b42_1 : T 42 44 16 1 0 := (join (PL ⟨42,44,16,1,0,some 110,128451,[],.affine⟩) (L0 (e0:=42) (e1:=44) (c:=16) (a:=1) (s0:=111) Leaves.lbank_42_1_15_109 Leaves.lbank_42_1_15_109_ok 472192 18808 Leaves.lf_42_1_15_109))
+private theorem b42_2 : T 42 44 16 2 0 := (join (O2 42 44 16 2 0 78) (join (PL ⟨42,44,16,2,79,some 128,256903,[os_2_159],.marked⟩) (L0 (e0:=42) (e1:=44) (c:=16) (a:=2) (s0:=129) Leaves.lbank_42_2_14_127 Leaves.lbank_42_2_14_127_ok 466615 24385 Leaves.lf_42_2_14_127)))
+private theorem b42_3 : T 42 44 16 3 0 := (join (O2 42 44 16 3 0 78) (join (PL ⟨42,44,16,3,79,some 148,385355,[os_3_159],.marked⟩) (L0 (e0:=42) (e1:=44) (c:=16) (a:=3) (s0:=149) Leaves.lbank_42_3_13_127 Leaves.lbank_42_3_13_127_ok 462082 28918 Leaves.lf_42_3_13_127)))
+private theorem b42_4 : T 42 44 16 4 0 := (join (O2 42 44 16 4 0 78) (join (PL ⟨42,44,16,4,79,some 168,513807,[os_4_159],.marked⟩) (L0 (e0:=42) (e1:=44) (c:=16) (a:=4) (s0:=169) Leaves.lbank_42_4_12_127 Leaves.lbank_42_4_12_127_ok 461840 29160 Leaves.lf_42_4_12_127)))
+private theorem b42_5 : T 42 44 16 5 0 := (join (O2 42 44 16 5 0 78) (join (PL ⟨42,44,16,5,79,some 192,642259,[os_5_159],.marked⟩) (L0 (e0:=42) (e1:=44) (c:=16) (a:=5) (s0:=193) Leaves.lbank_42_5_11_127 Leaves.lbank_42_5_11_127_ok 460386 30614 Leaves.lf_42_5_11_127)))
+private theorem b45_1 : T 45 900 21 1 0 := (join (PL ⟨45,900,21,1,0,some 116,128451,[],.affine⟩) (L0 (e0:=45) (e1:=900) (c:=21) (a:=1) (s0:=117) Leaves.lbank_45_1_20_117 Leaves.lbank_45_1_20_117_ok 472192 18808 Leaves.lf_45_1_20_117))
+private theorem b45_2 : T 45 47 16 2 0 := (join (O2 45 47 16 2 0 78) (join (PL ⟨45,47,16,2,79,some 106,256903,[os_2_159],.marked⟩) (L0 (e0:=45) (e1:=47) (c:=16) (a:=2) (s0:=107) Leaves.lbank_45_2_14_107 Leaves.lbank_45_2_14_107_ok 469389 21611 Leaves.lf_45_2_14_107)))
+private theorem b48_2 : T 48 49 18 2 0 := (join (O2 48 49 18 2 0 78) (join (PL ⟨48,49,18,2,79,some 96,256903,[os_2_159],.surface⟩) (L0 (e0:=48) (e1:=49) (c:=18) (a:=2) (s0:=97) Leaves.lbank_48_2_16_97 Leaves.lbank_48_2_16_97_ok 469389 21611 Leaves.lf_48_2_16_97)))
+private theorem b50_2 : T 50 50 19 2 0 := (join (O2 50 50 19 2 0 78) (join (PL ⟨50,50,19,2,79,some 90,256903,[os_2_159],.surface⟩) (L0 (e0:=50) (e1:=50) (c:=19) (a:=2) (s0:=91) Leaves.lbank_50_2_17_91 Leaves.lbank_50_2_17_91_ok 471241 19759 Leaves.lf_50_2_17_91)))
+private theorem b51_2 : T 51 900 18 2 0 := (join (O2 51 900 18 2 0 78) (join (PL ⟨51,900,18,2,79,some 90,256903,[os_2_80, os_2_159],.surface⟩) (L0 (e0:=51) (e1:=900) (c:=18) (a:=2) (s0:=91) Leaves.lbank_51_2_16_91 Leaves.lbank_51_2_16_91_ok 471241 19759 Leaves.lf_51_2_16_91)))
+private theorem b45_3 : T 45 58 17 3 0 := (join (O2 45 58 17 3 0 78) (join (PLA ⟨45,58,17,3,79,some 118,385355,[os_3_151, os_3_90],.marked⟩) (L0 (e0:=45) (e1:=58) (c:=17) (a:=3) (s0:=119) Leaves.lbank_45_3_14_119 Leaves.lbank_45_3_14_119_ok 463418 27582 Leaves.lf_45_3_14_119)))
+private theorem b59_3 : T 59 900 16 3 0 := (join (O2 59 900 16 3 0 76) (L0 (e0:=59) (e1:=900) (c:=16) (a:=3) (s0:=77) Leaves.lbank_59_3_13_77 Leaves.lbank_59_3_13_77_ok 477651 13349 Leaves.lf_59_3_13_77))
+private theorem b45_4 : T 45 47 14 4 0 := (join (O2 45 47 14 4 0 78) (join (PL ⟨45,47,14,4,79,some 122,513807,[os_4_159],.marked⟩) (L0 (e0:=45) (e1:=47) (c:=14) (a:=4) (s0:=123) Leaves.lbank_45_4_10_123 Leaves.lbank_45_4_10_123_ok 462547 28453 Leaves.lf_45_4_10_123)))
+private theorem b48_4 : T 48 57 12 4 0 := (join (O2 48 57 12 4 0 78) (join (PL ⟨48,57,12,4,79,some 100,513807,[os_4_159],.marked⟩) (L0 (e0:=48) (e1:=57) (c:=12) (a:=4) (s0:=101) Leaves.lbank_48_4_8_101 Leaves.lbank_48_4_8_101_ok 470759 20241 Leaves.lf_48_4_8_101)))
+private theorem b58_4 : T 58 63 10 4 0 := (join (O2 58 63 10 4 0 78) (L0 (e0:=58) (e1:=63) (c:=10) (a:=4) (s0:=79) Leaves.lbank_58_4_6_79 Leaves.lbank_58_4_6_79_ok 476688 14312 Leaves.lf_58_4_6_79))
+private theorem b64_4 : T 64 70 10 4 0 := (join (O2 64 70 10 4 0 72) (L0 (e0:=64) (e1:=70) (c:=10) (a:=4) (s0:=73) Leaves.lbank_64_4_6_73 Leaves.lbank_64_4_6_73_ok 477639 13361 Leaves.lf_64_4_6_73))
+private theorem b71_4 : T 71 900 8 4 0 := (join (O2 71 900 8 4 0 66) (L0 (e0:=71) (e1:=900) (c:=8) (a:=4) (s0:=67) Leaves.lbank_71_4_4_67 Leaves.lbank_71_4_4_67_ok 477639 13361 Leaves.lf_71_4_4_67))
+private theorem b45_5 : T 45 49 11 5 0 := (join (O2 45 49 11 5 0 78) (join (PL ⟨45,49,11,5,79,some 124,642259,[os_5_159],.marked⟩) (L0 (e0:=45) (e1:=49) (c:=11) (a:=5) (s0:=125) Leaves.lbank_45_5_6_125 Leaves.lbank_45_5_6_125_ok 470024 20976 Leaves.lf_45_5_6_125)))
+private theorem b50_5 : T 50 54 9 5 0 := (join (O2 50 54 9 5 0 78) (join (PL ⟨50,54,9,5,79,some 98,642259,[os_5_159],.marked⟩) (L0 (e0:=50) (e1:=54) (c:=9) (a:=5) (s0:=99) Leaves.lbank_50_5_4_99 Leaves.lbank_50_5_4_99_ok 470024 20976 Leaves.lf_50_5_4_99)))
+private theorem b55_5 : T 55 63 8 5 0 := (join (O2 55 63 8 5 0 78) (join (PL ⟨55,63,8,5,79,some 86,642259,[os_5_159],.marked⟩) (L0 (e0:=55) (e1:=63) (c:=8) (a:=5) (s0:=87) Leaves.lbank_55_5_3_87 Leaves.lbank_55_5_3_87_ok 474461 16539 Leaves.lf_55_5_3_87)))
+private theorem b64_5 : T 64 69 7 5 0 := (join (O2 64 69 7 5 0 74) (L0 (e0:=64) (e1:=69) (c:=7) (a:=5) (s0:=75) Leaves.lbank_64_5_2_75 Leaves.lbank_64_5_2_75_ok 475671 15329 Leaves.lf_64_5_2_75))
+private theorem b70_5 : T 70 80 7 5 0 := (join (O2 70 80 7 5 0 68) (L0 (e0:=70) (e1:=80) (c:=7) (a:=5) (s0:=69) Leaves.lbank_70_5_2_69 Leaves.lbank_70_5_2_69_ok 475751 15249 Leaves.lf_70_5_2_69))
+private theorem b81_5 : T 81 900 6 5 0 := (join (O2 81 900 6 5 0 62) (L0 (e0:=81) (e1:=900) (c:=6) (a:=5) (s0:=63) Leaves.lbank_81_5_1_55 Leaves.lbank_81_5_1_55_ok 475702 15298 Leaves.lf_81_5_1_55))
+private theorem b55_6 : T 55 60 7 6 0 := (join (O2 55 60 7 6 0 73) (join (PL ⟨55,60,7,6,74,some 90,770711,[os_6_141],.marked⟩) (L0 (e0:=55) (e1:=60) (c:=7) (a:=6) (s0:=91) Leaves.lbank_55_6_1_91 Leaves.lbank_55_6_1_91_ok 466836 24164 Leaves.lf_55_6_1_91)))
+private theorem b61_6 : T 61 63 6 6 0 := (join (O2 61 63 6 6 0 73) (join (PL ⟨61,63,6,6,74,some 78,770711,[os_6_141],.marked⟩) (L0 (e0:=61) (e1:=63) (c:=6) (a:=6) (s0:=79) Leaves.lbank_61_6_0_79 Leaves.lbank_61_6_0_79_ok 466836 24164 Leaves.lf_61_6_0_79)))
+private theorem b64_6 : T 64 77 6 6 0 := (join (O2 64 77 6 6 0 73) (join (PL ⟨64,77,6,6,74,some 74,770711,[],.surface⟩) (L0 (e0:=64) (e1:=77) (c:=6) (a:=6) (s0:=75) Leaves.lbank_64_6_0_75 Leaves.lbank_64_6_0_75_ok 466836 24164 Leaves.lf_64_6_0_75)))
+private theorem b33_6 : Done env 2394 2619 target book_51 mWidY_51 mDeg_51 ⟨33,54,17,6,0,some 159⟩ := (Koala6978.Band78.OrdinaryRouteS2.seed_split (middle:=72) (O2 33 54 17 6 0 71) (PLA ⟨33,54,17,6,72,some 159,770711,[os_6_141, os_6_17601],.marked⟩))
+theorem catalogue : Catalogue book_51 mWidY_51 mDeg_51 where
+  p33_1 := b33_1
+  p33_2 := b33_2
+  p33_3 := b33_3
+  p33_4 := b33_4
+  p33_5 := b33_5
+  p38_1 := b38_1
+  p38_2 := b38_2
+  p38_3 := b38_3
+  p38_4 := b38_4
+  p38_5 := b38_5
+  p42_1 := b42_1
+  p42_2 := b42_2
+  p42_3 := b42_3
+  p42_4 := b42_4
+  p42_5 := b42_5
+  p45_1 := b45_1
+  p45_2 := b45_2
+  p48_2 := b48_2
+  p50_2 := b50_2
+  p51_2 := b51_2
+  p45_3 := b45_3
+  p59_3 := b59_3
+  p45_4 := b45_4
+  p48_4 := b48_4
+  p58_4 := b58_4
+  p64_4 := b64_4
+  p71_4 := b71_4
+  p45_5 := b45_5
+  p50_5 := b50_5
+  p55_5 := b55_5
+  p64_5 := b64_5
+  p70_5 := b70_5
+  p81_5 := b81_5
+  p55_6 := b55_6
+  p61_6 := b61_6
+  p64_6 := b64_6
+  p33_6 := b33_6
+end Book_51
 end
 end Koala6978.Mid80.Books
 set_option Elab.async false
@@ -1194,124 +1305,262 @@ open Koala6978.Mid80.OrdSources
 open Koala6978.Mid80
 open scoped Classical
 
-def book_44 : Book := ⟨118079666385718808, 11761, 5000000000000, 1490000000000⟩
-abbrev mWidY_44 : ℕ := 8120
-abbrev mDeg_44 : ℕ := 900
+def book_57 : Book := ⟨116741574239995582, 11891, 5000000000000, 1490000000000⟩
+abbrev mWidY_57 : ℕ := 8250
+abbrev mDeg_57 : ℕ := 900
 
-namespace Book_44
-private abbrev T := Tail env 2401 2575 target book_44 mWidY_44 mDeg_44
-private theorem PL (b : Row env 2401 2575)
-    (ok : b.check target book_44 mWidY_44 mDeg_44 := by decide +kernel)
-    (wt : b.weight ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2575 b.graph := by decide)
+namespace Book_57
+private abbrev T := Tail env 2394 2619 target book_57 mWidY_57 mDeg_57
+private theorem PL (b : Row env 2394 2619)
+    (ok : b.check target book_57 mWidY_57 mDeg_57 := by decide +kernel)
+    (wt : b.weight ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2619 b.graph := by decide)
     (fr : Koala6978.Band78.OrdinaryRouteS2.Free b.method := by decide) :
-    Done env 2401 2575 target book_44 mWidY_44 mDeg_44 (Koala6978.Band78.OrdinaryRouteS2.region b) := plain b ok wt fr
+    Done env 2394 2619 target book_57 mWidY_57 mDeg_57 (Koala6978.Band78.OrdinaryRouteS2.region b) := plain b ok wt fr
+private theorem PLA (b : Row env 2394 2619)
+    (ok : b.axisCheck2394 target book_57 mWidY_57 mDeg_57 := by decide +kernel)
+    (wt : b.weight ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2619 b.graph := by decide) :
+    Done env 2394 2619 target book_57 mWidY_57 mDeg_57 (Koala6978.Band78.OrdinaryRouteS2.region b) := Koala6978.Band78.OrdinaryRouteS2.plain_axis2394 b ok wt
 private theorem LF (r : Koala6978.Band78.OrdinaryRouteS2.Region) (bk : P1_7.Bank) (rk : P3_7_1.BankOK bk) (wt loS shS : ℕ) {ends : List ℕ}
-    (cert : PhysicalWindow.Cover (_root_.Research6966.Leaf86.Positive (Koala6978.Band78.RectPowerS2.entryOfBank bk r.gradeLo r.graph (r.content - r.graph) r.lowSeed wt loS shS)) 2575 2401 ends)
+    (cert : PhysicalWindow.Cover (_root_.Research6966.Leaf86.Positive (Koala6978.Band78.RectPowerS2.entryOfBank bk r.gradeLo r.graph (r.content - r.graph) r.lowSeed wt loS shS)) 2619 2394 ends)
     (fB : Research6966.TerminalBanks.inside bk.shape env := by unfold Research6966.TerminalBanks.inside; decide)
-    (h1 : wt ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2575 r.graph := by decide)
+    (h1 : wt ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2619 r.graph := by decide)
     (h2 : loS + shS ≤ bk.shape.U := by decide) (h3 : 0 < r.gradeLo := by decide)
     (h4 : 2 * r.graph - 1 < r.gradeLo - (r.content - r.graph) := by decide) (h5 : r.graph ≤ r.content := by decide)
-    (h6 : bk.shape.B * (131071 - 2401) ≤ bk.shape.m * 179555 := by decide) (h7 : bk.shape.J < 131071 - 2575 := by decide)
-    (h8 : bk.shape.m * 179555 < K1.p := by decide) (h9 : 0 < bk.shape.m * 179555 := by decide) :
-    Done env 2401 2575 target book_44 mWidY_44 mDeg_44 r :=
-  power_rect_bank (env := env) (first := 2401) (last := 2575) (target := target) (m := book_44) (mWidY := mWidY_44) (g := mDeg_44) r bk rk fB wt loS shS h1 h2 cert h3 h4 h5 h6 h7 h8 h9
+    (h6 : bk.shape.B * (131071 - 2394) ≤ bk.shape.m * 179516 := by decide) (h7 : bk.shape.J < 131071 - 2619 := by decide)
+    (h8 : bk.shape.m * 179516 < K1.p := by decide) (h9 : 0 < bk.shape.m * 179516 := by decide) :
+    Done env 2394 2619 target book_57 mWidY_57 mDeg_57 r :=
+  power_rect_bank (env := env) (first := 2394) (last := 2619) (target := target) (m := book_57) (mWidY := mWidY_57) (g := mDeg_57) r bk rk fB wt loS shS h1 h2 cert h3 h4 h5 h6 h7 h8 h9
 private theorem O2 (e0 e1 c a s0 s1 : ℕ)
-    (h1 : 2 ≤ a := by decide) (h2 : a ≤ 7 := by decide) (h3 : 1 ≤ s1 := by decide) (h4 : s1 ≤ 55 := by decide)
-    (h5 : order2Check book_44 mWidY_44 mDeg_44 e0 c a s1 = true := by decide +kernel) :
-    Done env 2401 2575 target book_44 mWidY_44 mDeg_44 ⟨e0, e1, c, a, s0, some s1⟩ :=
-  o2_seg (m := book_44) (mWidY := mWidY_44) (g := mDeg_44) (eLo := e0) (eHi := e1) (ct := c) (a := a) (sLo := s0) (sHi := s1) h1 h2 h3 h4 h5
+    (h1 : 2 ≤ a := by decide) (h2 : a ≤ 7 := by decide) (h3 : 1 ≤ s1 := by decide) (h4 : s1 ≤ 78 := by decide)
+    (h5 : order2Check book_57 mWidY_57 mDeg_57 e0 c a s1 = true := by decide +kernel) :
+    Done env 2394 2619 target book_57 mWidY_57 mDeg_57 ⟨e0, e1, c, a, s0, some s1⟩ :=
+  o2_seg (m := book_57) (mWidY := mWidY_57) (g := mDeg_57) (eLo := e0) (eHi := e1) (ct := c) (a := a) (sLo := s0) (sHi := s1) h1 h2 h3 h4 h5
 private theorem L0 {e0 e1 c a s0 : ℕ} (bk : P1_7.Bank) (rk : P3_7_1.BankOK bk) (loS shS : ℕ) {ends : List ℕ}
-    (cert : PhysicalWindow.Cover (_root_.Research6966.Leaf86.Positive (Koala6978.Band78.RectPowerS2.entryOfBank bk e0 a (c - a) s0 (a * 128496 - 1) loS shS)) 2575 2401 ends)
+    (cert : PhysicalWindow.Cover (_root_.Research6966.Leaf86.Positive (Koala6978.Band78.RectPowerS2.entryOfBank bk e0 a (c - a) s0 (a * 128452 - 1) loS shS)) 2619 2394 ends)
     (fB : Research6966.TerminalBanks.inside bk.shape env := by unfold Research6966.TerminalBanks.inside; decide)
-    (h1 : a * 128496 - 1 ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2575 a := by decide)
+    (h1 : a * 128452 - 1 ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2619 a := by decide)
     (h2 : loS + shS ≤ bk.shape.U := by decide) (h3 : 0 < e0 := by decide)
     (h4 : 2 * a - 1 < e0 - (c - a) := by decide) (h5 : a ≤ c := by decide)
-    (h6 : bk.shape.B * (131071 - 2401) ≤ bk.shape.m * 179555 := by decide) (h7 : bk.shape.J < 131071 - 2575 := by decide)
-    (h8 : bk.shape.m * 179555 < K1.p := by decide) (h9 : 0 < bk.shape.m * 179555 := by decide) : T e0 e1 c a s0 :=
-  LF ⟨e0,e1,c,a,s0,none⟩ bk rk (a * 128496 - 1) loS shS cert fB h1 h2 h3 h4 h5 h6 h7 h8 h9
-private theorem b34_1 : T 34 37 15 1 0 := (join (PL ⟨34,37,15,1,0,some 172,128495,[],.affine⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=1) (s0:=173) Leaves.lbank_34_1_14_173 Leaves.lbank_34_1_14_173_ok 468729 22271 Leaves.lf_34_1_14_173))
-private theorem b34_2 : T 34 37 15 2 0 := (join (PL ⟨34,37,15,2,0,some 68,256991,[],.surface⟩) (join (PL ⟨34,37,15,2,69,some 216,256991,[os_2_358, os_2_3221],.marked⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=2) (s0:=217) Leaves.lbank_34_2_13_217 Leaves.lbank_34_2_13_217_ok 461909 29091 Leaves.lf_34_2_13_217)))
-private theorem b34_3 : T 34 37 15 3 0 := (join (O2 34 37 15 3 0 55) (join (PL ⟨34,37,15,3,56,some 209,385487,[os_3_1719, os_3_4517],.marked⟩) (join (PL ⟨34,37,15,3,210,some 266,385487,[os_3_2158, os_3_345],.marked⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=3) (s0:=267) Leaves.lbank_34_3_12_267 Leaves.lbank_34_3_12_267_ok 452756 38244 Leaves.lf_34_3_12_267))))
-private theorem b34_4 : T 34 37 15 4 0 := (join (O2 34 37 15 4 0 55) (join (PL ⟨34,37,15,4,56,some 277,513983,[os_4_6108, os_4_6109],.marked⟩) (join (PL ⟨34,37,15,4,278,some 312,513983,[os_4_3833, os_4_1136],.marked⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=4) (s0:=313) Leaves.lbank_34_4_11_313 Leaves.lbank_34_4_11_313_ok 438904 52096 Leaves.lf_34_4_11_313))))
-private theorem b34_5 : T 34 37 15 5 0 := (join (O2 34 37 15 5 0 55) (join (PL ⟨34,37,15,5,56,some 335,642479,[os_5_6312, os_5_6313],.marked⟩) (join (PL ⟨34,37,15,5,336,some 410,642479,[os_5_2006, os_5_3242],.marked⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=5) (s0:=411) Leaves.lbank_34_5_10_411 Leaves.lbank_34_5_10_411_ok 426564 64436 Leaves.lf_34_5_10_411))))
-private theorem b34_6 : T 34 37 15 6 0 := (join (O2 34 37 15 6 0 53) (join (PL ⟨34,37,15,6,54,some 306,770975,[os_6_2499, os_6_3759],.marked⟩) (join (PL ⟨34,37,15,6,307,some 634,770975,[os_6_2371, os_6_61],.marked⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=6) (s0:=635) Leaves.lbank_34_6_9_635 Leaves.lbank_34_6_9_635_ok 408003 82997 Leaves.lf_34_6_9_635))))
-private theorem b34_7 : T 34 37 15 7 0 := (join (O2 34 37 15 7 0 48) (join (PL ⟨34,37,15,7,49,some 448,899471,[os_7_1978, os_7_1191],.marked⟩) (join (PL ⟨34,37,15,7,449,some 568,899471,[os_7_698, os_7_3050],.marked⟩) (L0 (e0:=34) (e1:=37) (c:=15) (a:=7) (s0:=569) Leaves.lbank_34_7_8_569 Leaves.lbank_34_7_8_569_ok 405665 85335 Leaves.lf_34_7_8_569))))
-private theorem b38_1 : T 38 44 16 1 0 := (join (PL ⟨38,44,16,1,0,some 124,128495,[],.affine⟩) (L0 (e0:=38) (e1:=44) (c:=16) (a:=1) (s0:=125) Leaves.lbank_38_1_15_125 Leaves.lbank_38_1_15_125_ok 470146 20854 Leaves.lf_38_1_15_125))
-private theorem b38_2 : T 38 44 16 2 0 := (join (PL ⟨38,44,16,2,0,some 67,256991,[],.surface⟩) (join (PL ⟨38,44,16,2,68,some 140,256991,[os_2_358, os_2_3221],.marked⟩) (join (PL ⟨38,44,16,2,141,some 144,256991,[os_2_41, os_2_87],.marked⟩) (L0 (e0:=38) (e1:=44) (c:=16) (a:=2) (s0:=145) Leaves.lbank_38_2_14_145 Leaves.lbank_38_2_14_145_ok 462973 28027 Leaves.lf_38_2_14_145))))
-private theorem b38_3 : T 38 44 16 3 0 := (join (O2 38 44 16 3 0 55) (join (PL ⟨38,44,16,3,56,some 127,385487,[os_3_1719, os_3_4517],.marked⟩) (join (PL ⟨38,44,16,3,128,some 156,385487,[os_3_2158, os_3_345],.marked⟩) (L0 (e0:=38) (e1:=44) (c:=16) (a:=3) (s0:=157) Leaves.lbank_38_3_13_157 Leaves.lbank_38_3_13_157_ok 452147 38853 Leaves.lf_38_3_13_157))))
-private theorem b38_4 : T 38 44 16 4 0 := (join (O2 38 44 16 4 0 55) (join (PL ⟨38,44,16,4,56,some 176,513983,[os_4_6108, os_4_6109],.marked⟩) (join (PL ⟨38,44,16,4,177,some 194,513983,[os_4_4418, os_4_3749],.marked⟩) (L0 (e0:=38) (e1:=44) (c:=16) (a:=4) (s0:=195) Leaves.lbank_38_4_12_195 Leaves.lbank_38_4_12_195_ok 442492 48508 Leaves.lf_38_4_12_195))))
-private theorem b38_5 : T 38 44 16 5 0 := (join (O2 38 44 16 5 0 55) (join (PL ⟨38,44,16,5,56,some 215,642479,[os_5_6312, os_5_6313],.marked⟩) (join (PL ⟨38,44,16,5,216,some 234,642479,[os_5_2724, os_5_2049],.marked⟩) (L0 (e0:=38) (e1:=44) (c:=16) (a:=5) (s0:=235) Leaves.lbank_38_5_11_235 Leaves.lbank_38_5_11_235_ok 429995 61005 Leaves.lf_38_5_11_235))))
-private theorem b38_6 : T 38 44 16 6 0 := (join (O2 38 44 16 6 0 52) (join (PL ⟨38,44,16,6,53,some 185,770975,[os_6_2499, os_6_3759],.marked⟩) (join (PL ⟨38,44,16,6,186,some 278,770975,[os_6_3581, os_6_492],.marked⟩) (L0 (e0:=38) (e1:=44) (c:=16) (a:=6) (s0:=279) Leaves.lbank_38_6_10_279 Leaves.lbank_38_6_10_279_ok 412494 78506 Leaves.lf_38_6_10_279))))
-private theorem b45_1 : T 45 51 16 1 0 := (join (PL ⟨45,51,16,1,0,some 82,128495,[],.affine⟩) (L0 (e0:=45) (e1:=51) (c:=16) (a:=1) (s0:=83) Leaves.lbank_45_1_15_83 Leaves.lbank_45_1_15_83_ok 473603 17397 Leaves.lf_45_1_15_83))
-private theorem b45_2 : T 45 51 16 2 0 := (join (PL ⟨45,51,16,2,0,some 66,256991,[],.surface⟩) (join (PL ⟨45,51,16,2,67,some 86,256991,[os_2_358, os_2_3221],.surface⟩) (L0 (e0:=45) (e1:=51) (c:=16) (a:=2) (s0:=87) Leaves.lbank_45_2_14_87 Leaves.lbank_45_2_14_87_ok 472446 18554 Leaves.lf_45_2_14_87)))
-private theorem b45_3 : T 45 51 16 3 0 := (join (O2 45 51 16 3 0 55) (join (PL ⟨45,51,16,3,56,some 82,385487,[os_3_1719, os_3_4517],.surface⟩) (join (PL ⟨45,51,16,3,83,some 92,385487,[os_3_2158, os_3_345],.marked⟩) (L0 (e0:=45) (e1:=51) (c:=16) (a:=3) (s0:=93) Leaves.lbank_45_3_13_93 Leaves.lbank_45_3_13_93_ok 470844 20156 Leaves.lf_45_3_13_93))))
-private theorem b45_4 : T 45 51 16 4 0 := (join (O2 45 51 16 4 0 55) (join (PL ⟨45,51,16,4,56,some 96,513983,[os_4_6108, os_4_6109],.marked⟩) (L0 (e0:=45) (e1:=51) (c:=16) (a:=4) (s0:=97) Leaves.lbank_45_4_12_97 Leaves.lbank_45_4_12_97_ok 469626 21374 Leaves.lf_45_4_12_97)))
-private theorem b45_5 : T 45 51 16 5 0 := (join (O2 45 51 16 5 0 55) (join (PL ⟨45,51,16,5,56,some 100,642479,[os_5_6312, os_5_6313],.marked⟩) (L0 (e0:=45) (e1:=51) (c:=16) (a:=5) (s0:=101) Leaves.lbank_45_5_11_101 Leaves.lbank_45_5_11_101_ok 468178 22822 Leaves.lf_45_5_11_101)))
-private theorem b52_1 : T 52 57 19 1 0 := (join (PL ⟨52,57,19,1,0,some 76,128495,[],.affine⟩) (L0 (e0:=52) (e1:=57) (c:=19) (a:=1) (s0:=77) Leaves.lbank_52_1_18_77 Leaves.lbank_52_1_18_77_ok 475660 15340 Leaves.lf_52_1_18_77))
-private theorem b52_2 : T 52 57 19 2 0 := (join (PL ⟨52,57,19,2,0,some 65,256991,[],.surface⟩) (join (PL ⟨52,57,19,2,66,some 78,256991,[os_2_358, os_2_3221],.surface⟩) (L0 (e0:=52) (e1:=57) (c:=19) (a:=2) (s0:=79) Leaves.lbank_52_2_17_79 Leaves.lbank_52_2_17_79_ok 474918 16082 Leaves.lf_52_2_17_79)))
-private theorem b52_3 : T 52 57 19 3 0 := (join (O2 52 57 19 3 0 55) (join (PL ⟨52,57,19,3,56,some 76,385487,[os_3_1719, os_3_4517],.surface⟩) (L0 (e0:=52) (e1:=57) (c:=19) (a:=3) (s0:=77) Leaves.lbank_52_3_16_77 Leaves.lbank_52_3_16_77_ok 475013 15987 Leaves.lf_52_3_16_77)))
-private theorem b52_4 : T 52 57 19 4 0 := (join (O2 52 57 19 4 0 55) (join (PL ⟨52,57,19,4,56,some 76,513983,[os_4_6108, os_4_6109],.marked⟩) (L0 (e0:=52) (e1:=57) (c:=19) (a:=4) (s0:=77) Leaves.lbank_52_4_15_77 Leaves.lbank_52_4_15_77_ok 474670 16330 Leaves.lf_52_4_15_77)))
-private theorem b52_5 : T 52 57 19 5 0 := (join (O2 52 57 19 5 0 55) (join (PL ⟨52,57,19,5,56,some 78,642479,[os_5_6312, os_5_6313],.marked⟩) (L0 (e0:=52) (e1:=57) (c:=19) (a:=5) (s0:=79) Leaves.lbank_52_5_14_79 Leaves.lbank_52_5_14_79_ok 473687 17313 Leaves.lf_52_5_14_79)))
-private theorem b58_1 : T 58 63 20 1 0 := (join (PL ⟨58,63,20,1,0,some 70,128495,[],.affine⟩) (L0 (e0:=58) (e1:=63) (c:=20) (a:=1) (s0:=71) Leaves.lbank_58_1_19_71 Leaves.lbank_58_1_19_71_ok 477678 13322 Leaves.lf_58_1_19_71))
-private theorem b58_2 : T 58 63 20 2 0 := (join (PL ⟨58,63,20,2,0,some 64,256991,[],.surface⟩) (join (PL ⟨58,63,20,2,65,some 70,256991,[os_2_358, os_2_3221],.surface⟩) (L0 (e0:=58) (e1:=63) (c:=20) (a:=2) (s0:=71) Leaves.lbank_58_2_18_71 Leaves.lbank_58_2_18_71_ok 477393 13607 Leaves.lf_58_2_18_71)))
-private theorem b58_3 : T 58 63 20 3 0 := (join (O2 58 63 20 3 0 55) (join (PL ⟨58,63,20,3,56,some 66,385487,[os_3_1719, os_3_4517],.surface⟩) (L0 (e0:=58) (e1:=63) (c:=20) (a:=3) (s0:=67) Leaves.lbank_58_3_17_67 Leaves.lbank_58_3_17_67_ok 477914 13086 Leaves.lf_58_3_17_67)))
-private theorem b58_4 : T 58 63 20 4 0 := (join (O2 58 63 20 4 0 55) (join (PL ⟨58,63,20,4,56,some 66,513983,[os_4_6108, os_4_6109],.surface⟩) (L0 (e0:=58) (e1:=63) (c:=20) (a:=4) (s0:=67) Leaves.lbank_58_4_16_67 Leaves.lbank_58_4_16_67_ok 477163 13837 Leaves.lf_58_4_16_67)))
-private theorem b58_5 : T 58 63 20 5 0 := (join (O2 58 63 20 5 0 53) (join (PL ⟨58,63,20,5,54,some 64,642479,[os_5_6309, os_5_6310],.surface⟩) (join (PL ⟨58,63,20,5,65,some 66,642479,[os_5_4707, os_5_3916],.marked⟩) (L0 (e0:=58) (e1:=63) (c:=20) (a:=5) (s0:=67) Leaves.lbank_58_5_15_67 Leaves.lbank_58_5_15_67_ok 474410 16590 Leaves.lf_58_5_15_67))))
-private theorem b64_1 : T 64 900 20 1 0 := (join (PL ⟨64,900,20,1,0,some 62,128495,[],.affine⟩) (L0 (e0:=64) (e1:=900) (c:=20) (a:=1) (s0:=63) Leaves.lbank_64_1_19_63 Leaves.lbank_64_1_19_63_ok 479951 11049 Leaves.lf_64_1_19_63))
-private theorem b64_2 : T 64 900 20 2 0 := (join (O2 64 900 20 2 0 55) (join (PL ⟨64,900,20,2,56,some 62,256991,[os_2_594, os_2_811],.surface⟩) (L0 (e0:=64) (e1:=900) (c:=20) (a:=2) (s0:=63) Leaves.lbank_64_2_18_63 Leaves.lbank_64_2_18_63_ok 479718 11282 Leaves.lf_64_2_18_63)))
-private theorem b64_3 : T 64 900 20 3 0 := (join (O2 64 900 20 3 0 55) (join (PL ⟨64,900,20,3,56,some 62,385487,[os_3_1719, os_3_4517],.surface⟩) (L0 (e0:=64) (e1:=900) (c:=20) (a:=3) (s0:=63) Leaves.lbank_64_3_17_63 Leaves.lbank_64_3_17_63_ok 479070 11930 Leaves.lf_64_3_17_63)))
-private theorem b64_4 : T 64 900 20 4 0 := (join (O2 64 900 20 4 0 55) (join (PL ⟨64,900,20,4,56,some 62,513983,[os_4_6108, os_4_6109],.surface⟩) (L0 (e0:=64) (e1:=900) (c:=20) (a:=4) (s0:=63) Leaves.lbank_64_4_16_63 Leaves.lbank_64_4_16_63_ok 477625 13375 Leaves.lf_64_4_16_63)))
-private theorem b45_6 : T 45 49 6 6 0 := (join (O2 45 49 6 6 0 53) (join (PL ⟨45,49,6,6,54,some 90,770975,[os_6_2499, os_6_3759],.marked⟩) (L0 (e0:=45) (e1:=49) (c:=6) (a:=6) (s0:=91) Leaves.lbank_45_6_0_91 Leaves.lbank_45_6_0_91_ok 461097 29903 Leaves.lf_45_6_0_91)))
-private theorem b64_5 : T 64 100 5 5 0 := (join (O2 64 100 5 5 0 55) (join (PL ⟨64,100,5,5,56,some 60,642479,[os_5_6312, os_5_6313],.surface⟩) (L0 (e0:=64) (e1:=100) (c:=5) (a:=5) (s0:=61) Leaves.lbank_64_5_0_61 Leaves.lbank_64_5_0_61_ok 474788 16212 Leaves.lf_64_5_0_61)))
-theorem catalogue : Catalogue book_44 mWidY_44 mDeg_44 where
-  grp34 a lo hi := by
-    interval_cases a
-    · exact b34_1
-    · exact b34_2
-    · exact b34_3
-    · exact b34_4
-    · exact b34_5
-    · exact b34_6
-    · exact b34_7
-  grp38 a lo hi := by
-    interval_cases a
-    · exact b38_1
-    · exact b38_2
-    · exact b38_3
-    · exact b38_4
-    · exact b38_5
-    · exact b38_6
-  grp45 a lo hi := by
-    interval_cases a
-    · exact b45_1
-    · exact b45_2
-    · exact b45_3
-    · exact b45_4
-    · exact b45_5
-  grp52 a lo hi := by
-    interval_cases a
-    · exact b52_1
-    · exact b52_2
-    · exact b52_3
-    · exact b52_4
-    · exact b52_5
-  grp58 a lo hi := by
-    interval_cases a
-    · exact b58_1
-    · exact b58_2
-    · exact b58_3
-    · exact b58_4
-    · exact b58_5
-  grpSix := b45_6
-  grpTall := b64_5
-  grp64 a lo hi := by
-    interval_cases a
-    · exact b64_1
-    · exact b64_2
-    · exact b64_3
-    · exact b64_4
-end Book_44
+    (h6 : bk.shape.B * (131071 - 2394) ≤ bk.shape.m * 179516 := by decide) (h7 : bk.shape.J < 131071 - 2619 := by decide)
+    (h8 : bk.shape.m * 179516 < K1.p := by decide) (h9 : 0 < bk.shape.m * 179516 := by decide) : T e0 e1 c a s0 :=
+  LF ⟨e0,e1,c,a,s0,none⟩ bk rk (a * 128452 - 1) loS shS cert fB h1 h2 h3 h4 h5 h6 h7 h8 h9
+private theorem b33_1 : T 33 37 9 1 0 := (join (PL ⟨33,37,9,1,0,some 146,128451,[],.affine⟩) (L0 (e0:=33) (e1:=37) (c:=9) (a:=1) (s0:=147) Leaves.lbank_33_1_8_147 Leaves.lbank_33_1_8_147_ok 473337 17663 Leaves.lf_33_1_8_147))
+private theorem b33_2 : T 33 37 9 2 0 := (join (O2 33 37 9 2 0 78) (join (PL ⟨33,37,9,2,79,some 184,256903,[os_2_159],.marked⟩) (L0 (e0:=33) (e1:=37) (c:=9) (a:=2) (s0:=185) Leaves.lbank_33_2_7_185 Leaves.lbank_33_2_7_185_ok 469389 21611 Leaves.lf_33_2_7_185)))
+private theorem b33_3 : T 33 37 9 3 0 := (join (O2 33 37 9 3 0 78) (join (PL ⟨33,37,9,3,79,some 238,385355,[os_3_159],.marked⟩) (L0 (e0:=33) (e1:=37) (c:=9) (a:=3) (s0:=239) Leaves.lbank_33_3_6_239 Leaves.lbank_33_3_6_239_ok 463418 27582 Leaves.lf_33_3_6_239)))
+private theorem b33_4 : T 33 37 9 4 0 := (join (O2 33 37 9 4 0 78) (join (PL ⟨33,37,9,4,79,some 310,513807,[os_4_159],.marked⟩) (L0 (e0:=33) (e1:=37) (c:=9) (a:=4) (s0:=311) Leaves.lbank_33_4_5_311 Leaves.lbank_33_4_5_311_ok 453612 37388 Leaves.lf_33_4_5_311)))
+private theorem b33_5 : T 33 37 9 5 0 := (join (O2 33 37 9 5 0 78) (join (PLA ⟨33,37,9,5,79,some 412,642259,[os_5_109, os_5_17601],.marked⟩) (L0 (e0:=33) (e1:=37) (c:=9) (a:=5) (s0:=413) Leaves.lbank_33_5_4_413 Leaves.lbank_33_5_4_413_ok 448569 42431 Leaves.lf_33_5_4_413)))
+private theorem b38_1 : T 38 41 13 1 0 := (join (PL ⟨38,41,13,1,0,some 126,128451,[],.affine⟩) (L0 (e0:=38) (e1:=41) (c:=13) (a:=1) (s0:=127) Leaves.lbank_38_1_12_127 Leaves.lbank_38_1_12_127_ok 473337 17663 Leaves.lf_38_1_12_127))
+private theorem b38_2 : T 38 41 13 2 0 := (join (O2 38 41 13 2 0 78) (join (PL ⟨38,41,13,2,79,some 150,256903,[os_2_159],.marked⟩) (L0 (e0:=38) (e1:=41) (c:=13) (a:=2) (s0:=151) Leaves.lbank_38_2_11_145 Leaves.lbank_38_2_11_145_ok 469389 21611 Leaves.lf_38_2_11_145)))
+private theorem b38_3 : T 38 41 13 3 0 := (join (O2 38 41 13 3 0 78) (join (PL ⟨38,41,13,3,79,some 182,385355,[os_3_159],.marked⟩) (L0 (e0:=38) (e1:=41) (c:=13) (a:=3) (s0:=183) Leaves.lbank_38_3_10_163 Leaves.lbank_38_3_10_163_ok 463418 27582 Leaves.lf_38_3_10_163)))
+private theorem b38_4 : T 38 41 13 4 0 := (join (O2 38 41 13 4 0 78) (join (PL ⟨38,41,13,4,79,some 218,513807,[os_4_159],.marked⟩) (L0 (e0:=38) (e1:=41) (c:=13) (a:=4) (s0:=219) Leaves.lbank_38_4_9_181 Leaves.lbank_38_4_9_181_ok 453612 37388 Leaves.lf_38_4_9_181)))
+private theorem b38_5 : T 38 41 13 5 0 := (join (O2 38 41 13 5 0 78) (join (PL ⟨38,41,13,5,79,some 256,642259,[os_5_159],.marked⟩) (L0 (e0:=38) (e1:=41) (c:=13) (a:=5) (s0:=257) Leaves.lbank_38_5_8_181 Leaves.lbank_38_5_8_181_ok 448569 42431 Leaves.lf_38_5_8_181)))
+private theorem b42_1 : T 42 44 16 1 0 := (join (PL ⟨42,44,16,1,0,some 110,128451,[],.affine⟩) (L0 (e0:=42) (e1:=44) (c:=16) (a:=1) (s0:=111) Leaves.lbank_42_1_15_109 Leaves.lbank_42_1_15_109_ok 472192 18808 Leaves.lf_42_1_15_109))
+private theorem b42_2 : T 42 44 16 2 0 := (join (O2 42 44 16 2 0 78) (join (PL ⟨42,44,16,2,79,some 128,256903,[os_2_159],.marked⟩) (L0 (e0:=42) (e1:=44) (c:=16) (a:=2) (s0:=129) Leaves.lbank_42_2_14_127 Leaves.lbank_42_2_14_127_ok 466615 24385 Leaves.lf_42_2_14_127)))
+private theorem b42_3 : T 42 44 16 3 0 := (join (O2 42 44 16 3 0 78) (join (PL ⟨42,44,16,3,79,some 148,385355,[os_3_159],.marked⟩) (L0 (e0:=42) (e1:=44) (c:=16) (a:=3) (s0:=149) Leaves.lbank_42_3_13_127 Leaves.lbank_42_3_13_127_ok 462082 28918 Leaves.lf_42_3_13_127)))
+private theorem b42_4 : T 42 44 16 4 0 := (join (O2 42 44 16 4 0 78) (join (PL ⟨42,44,16,4,79,some 168,513807,[os_4_159],.marked⟩) (L0 (e0:=42) (e1:=44) (c:=16) (a:=4) (s0:=169) Leaves.lbank_42_4_12_127 Leaves.lbank_42_4_12_127_ok 461840 29160 Leaves.lf_42_4_12_127)))
+private theorem b42_5 : T 42 44 16 5 0 := (join (O2 42 44 16 5 0 78) (join (PL ⟨42,44,16,5,79,some 192,642259,[os_5_159],.marked⟩) (L0 (e0:=42) (e1:=44) (c:=16) (a:=5) (s0:=193) Leaves.lbank_42_5_11_127 Leaves.lbank_42_5_11_127_ok 460386 30614 Leaves.lf_42_5_11_127)))
+private theorem b45_1 : T 45 900 21 1 0 := (join (PL ⟨45,900,21,1,0,some 116,128451,[],.affine⟩) (L0 (e0:=45) (e1:=900) (c:=21) (a:=1) (s0:=117) Leaves.lbank_45_1_20_117 Leaves.lbank_45_1_20_117_ok 472192 18808 Leaves.lf_45_1_20_117))
+private theorem b45_2 : T 45 47 16 2 0 := (join (O2 45 47 16 2 0 78) (join (PL ⟨45,47,16,2,79,some 106,256903,[os_2_159],.marked⟩) (L0 (e0:=45) (e1:=47) (c:=16) (a:=2) (s0:=107) Leaves.lbank_45_2_14_107 Leaves.lbank_45_2_14_107_ok 469389 21611 Leaves.lf_45_2_14_107)))
+private theorem b48_2 : T 48 49 18 2 0 := (join (O2 48 49 18 2 0 78) (join (PL ⟨48,49,18,2,79,some 96,256903,[os_2_159],.surface⟩) (L0 (e0:=48) (e1:=49) (c:=18) (a:=2) (s0:=97) Leaves.lbank_48_2_16_97 Leaves.lbank_48_2_16_97_ok 469389 21611 Leaves.lf_48_2_16_97)))
+private theorem b50_2 : T 50 50 19 2 0 := (join (O2 50 50 19 2 0 78) (join (PL ⟨50,50,19,2,79,some 90,256903,[os_2_159],.surface⟩) (L0 (e0:=50) (e1:=50) (c:=19) (a:=2) (s0:=91) Leaves.lbank_50_2_17_91 Leaves.lbank_50_2_17_91_ok 471241 19759 Leaves.lf_50_2_17_91)))
+private theorem b51_2 : T 51 900 18 2 0 := (join (O2 51 900 18 2 0 78) (join (PL ⟨51,900,18,2,79,some 90,256903,[os_2_159],.surface⟩) (L0 (e0:=51) (e1:=900) (c:=18) (a:=2) (s0:=91) Leaves.lbank_51_2_16_91 Leaves.lbank_51_2_16_91_ok 471241 19759 Leaves.lf_51_2_16_91)))
+private theorem b45_3 : T 45 58 17 3 0 := (join (O2 45 58 17 3 0 78) (join (PLA ⟨45,58,17,3,79,some 118,385355,[os_3_151, os_3_90],.marked⟩) (L0 (e0:=45) (e1:=58) (c:=17) (a:=3) (s0:=119) Leaves.lbank_45_3_14_119 Leaves.lbank_45_3_14_119_ok 463418 27582 Leaves.lf_45_3_14_119)))
+private theorem b59_3 : T 59 900 16 3 0 := (join (O2 59 900 16 3 0 76) (L0 (e0:=59) (e1:=900) (c:=16) (a:=3) (s0:=77) Leaves.lbank_59_3_13_77 Leaves.lbank_59_3_13_77_ok 477651 13349 Leaves.lf_59_3_13_77))
+private theorem b45_4 : T 45 47 14 4 0 := (join (O2 45 47 14 4 0 78) (join (PL ⟨45,47,14,4,79,some 122,513807,[os_4_159],.marked⟩) (L0 (e0:=45) (e1:=47) (c:=14) (a:=4) (s0:=123) Leaves.lbank_45_4_10_123 Leaves.lbank_45_4_10_123_ok 462547 28453 Leaves.lf_45_4_10_123)))
+private theorem b48_4 : T 48 57 12 4 0 := (join (O2 48 57 12 4 0 78) (join (PL ⟨48,57,12,4,79,some 100,513807,[os_4_159],.marked⟩) (L0 (e0:=48) (e1:=57) (c:=12) (a:=4) (s0:=101) Leaves.lbank_48_4_8_101 Leaves.lbank_48_4_8_101_ok 470759 20241 Leaves.lf_48_4_8_101)))
+private theorem b58_4 : T 58 63 10 4 0 := (join (O2 58 63 10 4 0 78) (L0 (e0:=58) (e1:=63) (c:=10) (a:=4) (s0:=79) Leaves.lbank_58_4_6_79 Leaves.lbank_58_4_6_79_ok 476688 14312 Leaves.lf_58_4_6_79))
+private theorem b64_4 : T 64 70 10 4 0 := (join (O2 64 70 10 4 0 72) (L0 (e0:=64) (e1:=70) (c:=10) (a:=4) (s0:=73) Leaves.lbank_64_4_6_73 Leaves.lbank_64_4_6_73_ok 477639 13361 Leaves.lf_64_4_6_73))
+private theorem b71_4 : T 71 900 8 4 0 := (join (O2 71 900 8 4 0 66) (L0 (e0:=71) (e1:=900) (c:=8) (a:=4) (s0:=67) Leaves.lbank_71_4_4_67 Leaves.lbank_71_4_4_67_ok 477639 13361 Leaves.lf_71_4_4_67))
+private theorem b45_5 : T 45 49 11 5 0 := (join (O2 45 49 11 5 0 78) (join (PL ⟨45,49,11,5,79,some 124,642259,[os_5_159],.marked⟩) (L0 (e0:=45) (e1:=49) (c:=11) (a:=5) (s0:=125) Leaves.lbank_45_5_6_125 Leaves.lbank_45_5_6_125_ok 470024 20976 Leaves.lf_45_5_6_125)))
+private theorem b50_5 : T 50 54 9 5 0 := (join (O2 50 54 9 5 0 78) (join (PL ⟨50,54,9,5,79,some 98,642259,[os_5_159],.marked⟩) (L0 (e0:=50) (e1:=54) (c:=9) (a:=5) (s0:=99) Leaves.lbank_50_5_4_99 Leaves.lbank_50_5_4_99_ok 470024 20976 Leaves.lf_50_5_4_99)))
+private theorem b55_5 : T 55 63 8 5 0 := (join (O2 55 63 8 5 0 78) (join (PL ⟨55,63,8,5,79,some 86,642259,[os_5_159],.marked⟩) (L0 (e0:=55) (e1:=63) (c:=8) (a:=5) (s0:=87) Leaves.lbank_55_5_3_87 Leaves.lbank_55_5_3_87_ok 474461 16539 Leaves.lf_55_5_3_87)))
+private theorem b64_5 : T 64 69 7 5 0 := (join (O2 64 69 7 5 0 74) (L0 (e0:=64) (e1:=69) (c:=7) (a:=5) (s0:=75) Leaves.lbank_64_5_2_75 Leaves.lbank_64_5_2_75_ok 475671 15329 Leaves.lf_64_5_2_75))
+private theorem b70_5 : T 70 80 7 5 0 := (join (O2 70 80 7 5 0 68) (L0 (e0:=70) (e1:=80) (c:=7) (a:=5) (s0:=69) Leaves.lbank_70_5_2_69 Leaves.lbank_70_5_2_69_ok 475751 15249 Leaves.lf_70_5_2_69))
+private theorem b81_5 : T 81 900 6 5 0 := (join (O2 81 900 6 5 0 62) (L0 (e0:=81) (e1:=900) (c:=6) (a:=5) (s0:=63) Leaves.lbank_81_5_1_55 Leaves.lbank_81_5_1_55_ok 475702 15298 Leaves.lf_81_5_1_55))
+private theorem b55_6 : T 55 60 7 6 0 := (join (O2 55 60 7 6 0 74) (join (PL ⟨55,60,7,6,75,some 90,770711,[os_6_151],.marked⟩) (L0 (e0:=55) (e1:=60) (c:=7) (a:=6) (s0:=91) Leaves.lbank_55_6_1_91 Leaves.lbank_55_6_1_91_ok 466836 24164 Leaves.lf_55_6_1_91)))
+private theorem b61_6 : T 61 63 6 6 0 := (join (O2 61 63 6 6 0 74) (join (PL ⟨61,63,6,6,75,some 78,770711,[os_6_151],.marked⟩) (L0 (e0:=61) (e1:=63) (c:=6) (a:=6) (s0:=79) Leaves.lbank_61_6_0_79 Leaves.lbank_61_6_0_79_ok 466836 24164 Leaves.lf_61_6_0_79)))
+private theorem b64_6 : T 64 77 6 6 0 := (join (O2 64 77 6 6 0 74) (L0 (e0:=64) (e1:=77) (c:=6) (a:=6) (s0:=75) Leaves.lbank_64_6_0_75 Leaves.lbank_64_6_0_75_ok 466836 24164 Leaves.lf_64_6_0_75))
+private theorem b33_6 : Done env 2394 2619 target book_57 mWidY_57 mDeg_57 ⟨33,54,17,6,0,some 159⟩ := (Koala6978.Band78.OrdinaryRouteS2.seed_split (middle:=73) (O2 33 54 17 6 0 72) (PLA ⟨33,54,17,6,73,some 159,770711,[os_6_141, os_6_17601],.marked⟩))
+theorem catalogue : Catalogue book_57 mWidY_57 mDeg_57 where
+  p33_1 := b33_1
+  p33_2 := b33_2
+  p33_3 := b33_3
+  p33_4 := b33_4
+  p33_5 := b33_5
+  p38_1 := b38_1
+  p38_2 := b38_2
+  p38_3 := b38_3
+  p38_4 := b38_4
+  p38_5 := b38_5
+  p42_1 := b42_1
+  p42_2 := b42_2
+  p42_3 := b42_3
+  p42_4 := b42_4
+  p42_5 := b42_5
+  p45_1 := b45_1
+  p45_2 := b45_2
+  p48_2 := b48_2
+  p50_2 := b50_2
+  p51_2 := b51_2
+  p45_3 := b45_3
+  p59_3 := b59_3
+  p45_4 := b45_4
+  p48_4 := b48_4
+  p58_4 := b58_4
+  p64_4 := b64_4
+  p71_4 := b71_4
+  p45_5 := b45_5
+  p50_5 := b50_5
+  p55_5 := b55_5
+  p64_5 := b64_5
+  p70_5 := b70_5
+  p81_5 := b81_5
+  p55_6 := b55_6
+  p61_6 := b61_6
+  p64_6 := b64_6
+  p33_6 := b33_6
+end Book_57
+end
+end Koala6978.Mid80.Books
+set_option Elab.async false
+set_option autoImplicit true
+set_option maxHeartbeats 0
+set_option maxRecDepth 25000
 
+namespace Koala6978.Mid80.Books
+noncomputable section
 
+open Finset Polynomial
+open K1 (K I p)
+open K1_14 (L Shape)
+open K1_14_1 (PoleData CRTLift poleProduct MarkResidues)
+open _root_.Lower6960 _root_.Research6969 Research6966
+open Far6969RescueGeometry (Model Family)
+open JointLedger (Book)
+open Koala6978.Band78.PacketS2 (Packet)
+open Koala6978.Band78.OrdinaryBoundsS2 (Source)
+open Koala6978.Band78.OrdinaryCellS2 (Row)
+open Koala6978.Band78.OrdinaryRouteS2 (Context Done Tail plain power_rect_bank join)
+open Koala6978.Band78.OrdinaryCompleteS2 (pricesS2 count_small_s2)
+
+open Koala6978.Mid80.OrdSources
+open Koala6978.Mid80
+open scoped Classical
+
+def book_63 : Book := ⟨109839081481100062, 12251, 5000000000000, 1490000000000⟩
+abbrev mWidY_63 : ℕ := 8610
+abbrev mDeg_63 : ℕ := 900
+
+namespace Book_63
+private abbrev T := Tail env 2394 2619 target book_63 mWidY_63 mDeg_63
+private theorem PL (b : Row env 2394 2619)
+    (ok : b.check target book_63 mWidY_63 mDeg_63 := by decide +kernel)
+    (wt : b.weight ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2619 b.graph := by decide)
+    (fr : Koala6978.Band78.OrdinaryRouteS2.Free b.method := by decide) :
+    Done env 2394 2619 target book_63 mWidY_63 mDeg_63 (Koala6978.Band78.OrdinaryRouteS2.region b) := plain b ok wt fr
+private theorem PLA (b : Row env 2394 2619)
+    (ok : b.axisCheck2394 target book_63 mWidY_63 mDeg_63 := by decide +kernel)
+    (wt : b.weight ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2619 b.graph := by decide) :
+    Done env 2394 2619 target book_63 mWidY_63 mDeg_63 (Koala6978.Band78.OrdinaryRouteS2.region b) := Koala6978.Band78.OrdinaryRouteS2.plain_axis2394 b ok wt
+private theorem LF (r : Koala6978.Band78.OrdinaryRouteS2.Region) (bk : P1_7.Bank) (rk : P3_7_1.BankOK bk) (wt loS shS : ℕ) {ends : List ℕ}
+    (cert : PhysicalWindow.Cover (_root_.Research6966.Leaf86.Positive (Koala6978.Band78.RectPowerS2.entryOfBank bk r.gradeLo r.graph (r.content - r.graph) r.lowSeed wt loS shS)) 2619 2394 ends)
+    (fB : Research6966.TerminalBanks.inside bk.shape env := by unfold Research6966.TerminalBanks.inside; decide)
+    (h1 : wt ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2619 r.graph := by decide)
+    (h2 : loS + shS ≤ bk.shape.U := by decide) (h3 : 0 < r.gradeLo := by decide)
+    (h4 : 2 * r.graph - 1 < r.gradeLo - (r.content - r.graph) := by decide) (h5 : r.graph ≤ r.content := by decide)
+    (h6 : bk.shape.B * (131071 - 2394) ≤ bk.shape.m * 179516 := by decide) (h7 : bk.shape.J < 131071 - 2619 := by decide)
+    (h8 : bk.shape.m * 179516 < K1.p := by decide) (h9 : 0 < bk.shape.m * 179516 := by decide) :
+    Done env 2394 2619 target book_63 mWidY_63 mDeg_63 r :=
+  power_rect_bank (env := env) (first := 2394) (last := 2619) (target := target) (m := book_63) (mWidY := mWidY_63) (g := mDeg_63) r bk rk fB wt loS shS h1 h2 cert h3 h4 h5 h6 h7 h8 h9
+private theorem O2 (e0 e1 c a s0 s1 : ℕ)
+    (h1 : 2 ≤ a := by decide) (h2 : a ≤ 7 := by decide) (h3 : 1 ≤ s1 := by decide) (h4 : s1 ≤ 78 := by decide)
+    (h5 : order2Check book_63 mWidY_63 mDeg_63 e0 c a s1 = true := by decide +kernel) :
+    Done env 2394 2619 target book_63 mWidY_63 mDeg_63 ⟨e0, e1, c, a, s0, some s1⟩ :=
+  o2_seg (m := book_63) (mWidY := mWidY_63) (g := mDeg_63) (eLo := e0) (eHi := e1) (ct := c) (a := a) (sLo := s0) (sHi := s1) h1 h2 h3 h4 h5
+private theorem L0 {e0 e1 c a s0 : ℕ} (bk : P1_7.Bank) (rk : P3_7_1.BankOK bk) (loS shS : ℕ) {ends : List ℕ}
+    (cert : PhysicalWindow.Cover (_root_.Research6966.Leaf86.Positive (Koala6978.Band78.RectPowerS2.entryOfBank bk e0 a (c - a) s0 (a * 128452 - 1) loS shS)) 2619 2394 ends)
+    (fB : Research6966.TerminalBanks.inside bk.shape env := by unfold Research6966.TerminalBanks.inside; decide)
+    (h1 : a * 128452 - 1 ≤ Koala6978.Band78.OrdinaryRouteS2.baseline 2619 a := by decide)
+    (h2 : loS + shS ≤ bk.shape.U := by decide) (h3 : 0 < e0 := by decide)
+    (h4 : 2 * a - 1 < e0 - (c - a) := by decide) (h5 : a ≤ c := by decide)
+    (h6 : bk.shape.B * (131071 - 2394) ≤ bk.shape.m * 179516 := by decide) (h7 : bk.shape.J < 131071 - 2619 := by decide)
+    (h8 : bk.shape.m * 179516 < K1.p := by decide) (h9 : 0 < bk.shape.m * 179516 := by decide) : T e0 e1 c a s0 :=
+  LF ⟨e0,e1,c,a,s0,none⟩ bk rk (a * 128452 - 1) loS shS cert fB h1 h2 h3 h4 h5 h6 h7 h8 h9
+private theorem b33_1 : T 33 37 9 1 0 := (join (PL ⟨33,37,9,1,0,some 146,128451,[],.affine⟩) (L0 (e0:=33) (e1:=37) (c:=9) (a:=1) (s0:=147) Leaves.lbank_33_1_8_147 Leaves.lbank_33_1_8_147_ok 473337 17663 Leaves.lf_33_1_8_147))
+private theorem b33_2 : T 33 37 9 2 0 := (join (O2 33 37 9 2 0 78) (join (PL ⟨33,37,9,2,79,some 184,256903,[os_2_159],.marked⟩) (L0 (e0:=33) (e1:=37) (c:=9) (a:=2) (s0:=185) Leaves.lbank_33_2_7_185 Leaves.lbank_33_2_7_185_ok 469389 21611 Leaves.lf_33_2_7_185)))
+private theorem b33_3 : T 33 37 9 3 0 := (join (O2 33 37 9 3 0 78) (join (PL ⟨33,37,9,3,79,some 238,385355,[os_3_159],.marked⟩) (L0 (e0:=33) (e1:=37) (c:=9) (a:=3) (s0:=239) Leaves.lbank_33_3_6_239 Leaves.lbank_33_3_6_239_ok 463418 27582 Leaves.lf_33_3_6_239)))
+private theorem b33_4 : T 33 37 9 4 0 := (join (O2 33 37 9 4 0 78) (join (PL ⟨33,37,9,4,79,some 310,513807,[os_4_159],.marked⟩) (L0 (e0:=33) (e1:=37) (c:=9) (a:=4) (s0:=311) Leaves.lbank_33_4_5_311 Leaves.lbank_33_4_5_311_ok 453612 37388 Leaves.lf_33_4_5_311)))
+private theorem b33_5 : T 33 37 9 5 0 := (join (O2 33 37 9 5 0 78) (join (PL ⟨33,37,9,5,79,some 412,642259,[os_5_159],.marked⟩) (L0 (e0:=33) (e1:=37) (c:=9) (a:=5) (s0:=413) Leaves.lbank_33_5_4_413 Leaves.lbank_33_5_4_413_ok 448569 42431 Leaves.lf_33_5_4_413)))
+private theorem b38_1 : T 38 41 13 1 0 := (join (PL ⟨38,41,13,1,0,some 126,128451,[],.affine⟩) (L0 (e0:=38) (e1:=41) (c:=13) (a:=1) (s0:=127) Leaves.lbank_38_1_12_127 Leaves.lbank_38_1_12_127_ok 473337 17663 Leaves.lf_38_1_12_127))
+private theorem b38_2 : T 38 41 13 2 0 := (join (O2 38 41 13 2 0 78) (join (PL ⟨38,41,13,2,79,some 150,256903,[os_2_159],.marked⟩) (L0 (e0:=38) (e1:=41) (c:=13) (a:=2) (s0:=151) Leaves.lbank_38_2_11_145 Leaves.lbank_38_2_11_145_ok 469389 21611 Leaves.lf_38_2_11_145)))
+private theorem b38_3 : T 38 41 13 3 0 := (join (O2 38 41 13 3 0 78) (join (PL ⟨38,41,13,3,79,some 182,385355,[os_3_159],.marked⟩) (L0 (e0:=38) (e1:=41) (c:=13) (a:=3) (s0:=183) Leaves.lbank_38_3_10_163 Leaves.lbank_38_3_10_163_ok 463418 27582 Leaves.lf_38_3_10_163)))
+private theorem b38_4 : T 38 41 13 4 0 := (join (O2 38 41 13 4 0 78) (join (PL ⟨38,41,13,4,79,some 218,513807,[os_4_159],.marked⟩) (L0 (e0:=38) (e1:=41) (c:=13) (a:=4) (s0:=219) Leaves.lbank_38_4_9_181 Leaves.lbank_38_4_9_181_ok 453612 37388 Leaves.lf_38_4_9_181)))
+private theorem b38_5 : T 38 41 13 5 0 := (join (O2 38 41 13 5 0 78) (join (PL ⟨38,41,13,5,79,some 256,642259,[os_5_159],.marked⟩) (L0 (e0:=38) (e1:=41) (c:=13) (a:=5) (s0:=257) Leaves.lbank_38_5_8_181 Leaves.lbank_38_5_8_181_ok 448569 42431 Leaves.lf_38_5_8_181)))
+private theorem b42_1 : T 42 44 16 1 0 := (join (PL ⟨42,44,16,1,0,some 110,128451,[],.affine⟩) (L0 (e0:=42) (e1:=44) (c:=16) (a:=1) (s0:=111) Leaves.lbank_42_1_15_109 Leaves.lbank_42_1_15_109_ok 472192 18808 Leaves.lf_42_1_15_109))
+private theorem b42_2 : T 42 44 16 2 0 := (join (O2 42 44 16 2 0 78) (join (PL ⟨42,44,16,2,79,some 128,256903,[os_2_159],.marked⟩) (L0 (e0:=42) (e1:=44) (c:=16) (a:=2) (s0:=129) Leaves.lbank_42_2_14_127 Leaves.lbank_42_2_14_127_ok 466615 24385 Leaves.lf_42_2_14_127)))
+private theorem b42_3 : T 42 44 16 3 0 := (join (O2 42 44 16 3 0 78) (join (PL ⟨42,44,16,3,79,some 148,385355,[os_3_159],.marked⟩) (L0 (e0:=42) (e1:=44) (c:=16) (a:=3) (s0:=149) Leaves.lbank_42_3_13_127 Leaves.lbank_42_3_13_127_ok 462082 28918 Leaves.lf_42_3_13_127)))
+private theorem b42_4 : T 42 44 16 4 0 := (join (O2 42 44 16 4 0 78) (join (PL ⟨42,44,16,4,79,some 168,513807,[os_4_159],.marked⟩) (L0 (e0:=42) (e1:=44) (c:=16) (a:=4) (s0:=169) Leaves.lbank_42_4_12_127 Leaves.lbank_42_4_12_127_ok 461840 29160 Leaves.lf_42_4_12_127)))
+private theorem b42_5 : T 42 44 16 5 0 := (join (O2 42 44 16 5 0 78) (join (PL ⟨42,44,16,5,79,some 192,642259,[os_5_159],.marked⟩) (L0 (e0:=42) (e1:=44) (c:=16) (a:=5) (s0:=193) Leaves.lbank_42_5_11_127 Leaves.lbank_42_5_11_127_ok 460386 30614 Leaves.lf_42_5_11_127)))
+private theorem b45_1 : T 45 900 21 1 0 := (join (PL ⟨45,900,21,1,0,some 116,128451,[],.affine⟩) (L0 (e0:=45) (e1:=900) (c:=21) (a:=1) (s0:=117) Leaves.lbank_45_1_20_117 Leaves.lbank_45_1_20_117_ok 472192 18808 Leaves.lf_45_1_20_117))
+private theorem b45_2 : T 45 47 16 2 0 := (join (O2 45 47 16 2 0 78) (join (PL ⟨45,47,16,2,79,some 106,256903,[os_2_159],.marked⟩) (L0 (e0:=45) (e1:=47) (c:=16) (a:=2) (s0:=107) Leaves.lbank_45_2_14_107 Leaves.lbank_45_2_14_107_ok 469389 21611 Leaves.lf_45_2_14_107)))
+private theorem b48_2 : T 48 49 18 2 0 := (join (O2 48 49 18 2 0 78) (join (PL ⟨48,49,18,2,79,some 96,256903,[os_2_159],.surface⟩) (L0 (e0:=48) (e1:=49) (c:=18) (a:=2) (s0:=97) Leaves.lbank_48_2_16_97 Leaves.lbank_48_2_16_97_ok 469389 21611 Leaves.lf_48_2_16_97)))
+private theorem b50_2 : T 50 50 19 2 0 := (join (O2 50 50 19 2 0 78) (join (PL ⟨50,50,19,2,79,some 90,256903,[os_2_159],.surface⟩) (L0 (e0:=50) (e1:=50) (c:=19) (a:=2) (s0:=91) Leaves.lbank_50_2_17_91 Leaves.lbank_50_2_17_91_ok 471241 19759 Leaves.lf_50_2_17_91)))
+private theorem b51_2 : T 51 900 18 2 0 := (join (O2 51 900 18 2 0 78) (join (PL ⟨51,900,18,2,79,some 90,256903,[os_2_159],.surface⟩) (L0 (e0:=51) (e1:=900) (c:=18) (a:=2) (s0:=91) Leaves.lbank_51_2_16_91 Leaves.lbank_51_2_16_91_ok 471241 19759 Leaves.lf_51_2_16_91)))
+private theorem b45_3 : T 45 58 17 3 0 := (join (O2 45 58 17 3 0 78) (join (PLA ⟨45,58,17,3,79,some 118,385355,[os_3_151, os_3_90],.marked⟩) (L0 (e0:=45) (e1:=58) (c:=17) (a:=3) (s0:=119) Leaves.lbank_45_3_14_119 Leaves.lbank_45_3_14_119_ok 463418 27582 Leaves.lf_45_3_14_119)))
+private theorem b59_3 : T 59 900 16 3 0 := (join (O2 59 900 16 3 0 76) (L0 (e0:=59) (e1:=900) (c:=16) (a:=3) (s0:=77) Leaves.lbank_59_3_13_77 Leaves.lbank_59_3_13_77_ok 477651 13349 Leaves.lf_59_3_13_77))
+private theorem b45_4 : T 45 47 14 4 0 := (join (O2 45 47 14 4 0 78) (join (PL ⟨45,47,14,4,79,some 122,513807,[os_4_159],.marked⟩) (L0 (e0:=45) (e1:=47) (c:=14) (a:=4) (s0:=123) Leaves.lbank_45_4_10_123 Leaves.lbank_45_4_10_123_ok 462547 28453 Leaves.lf_45_4_10_123)))
+private theorem b48_4 : T 48 57 12 4 0 := (join (O2 48 57 12 4 0 78) (join (PL ⟨48,57,12,4,79,some 100,513807,[os_4_159],.marked⟩) (L0 (e0:=48) (e1:=57) (c:=12) (a:=4) (s0:=101) Leaves.lbank_48_4_8_101 Leaves.lbank_48_4_8_101_ok 470759 20241 Leaves.lf_48_4_8_101)))
+private theorem b58_4 : T 58 63 10 4 0 := (join (O2 58 63 10 4 0 78) (L0 (e0:=58) (e1:=63) (c:=10) (a:=4) (s0:=79) Leaves.lbank_58_4_6_79 Leaves.lbank_58_4_6_79_ok 476688 14312 Leaves.lf_58_4_6_79))
+private theorem b64_4 : T 64 70 10 4 0 := (join (O2 64 70 10 4 0 72) (L0 (e0:=64) (e1:=70) (c:=10) (a:=4) (s0:=73) Leaves.lbank_64_4_6_73 Leaves.lbank_64_4_6_73_ok 477639 13361 Leaves.lf_64_4_6_73))
+private theorem b71_4 : T 71 900 8 4 0 := (join (O2 71 900 8 4 0 66) (L0 (e0:=71) (e1:=900) (c:=8) (a:=4) (s0:=67) Leaves.lbank_71_4_4_67 Leaves.lbank_71_4_4_67_ok 477639 13361 Leaves.lf_71_4_4_67))
+private theorem b45_5 : T 45 49 11 5 0 := (join (O2 45 49 11 5 0 78) (join (PL ⟨45,49,11,5,79,some 124,642259,[os_5_159],.marked⟩) (L0 (e0:=45) (e1:=49) (c:=11) (a:=5) (s0:=125) Leaves.lbank_45_5_6_125 Leaves.lbank_45_5_6_125_ok 470024 20976 Leaves.lf_45_5_6_125)))
+private theorem b50_5 : T 50 54 9 5 0 := (join (O2 50 54 9 5 0 78) (join (PL ⟨50,54,9,5,79,some 98,642259,[os_5_159],.marked⟩) (L0 (e0:=50) (e1:=54) (c:=9) (a:=5) (s0:=99) Leaves.lbank_50_5_4_99 Leaves.lbank_50_5_4_99_ok 470024 20976 Leaves.lf_50_5_4_99)))
+private theorem b55_5 : T 55 63 8 5 0 := (join (O2 55 63 8 5 0 78) (join (PL ⟨55,63,8,5,79,some 86,642259,[os_5_159],.marked⟩) (L0 (e0:=55) (e1:=63) (c:=8) (a:=5) (s0:=87) Leaves.lbank_55_5_3_87 Leaves.lbank_55_5_3_87_ok 474461 16539 Leaves.lf_55_5_3_87)))
+private theorem b64_5 : T 64 69 7 5 0 := (join (O2 64 69 7 5 0 74) (L0 (e0:=64) (e1:=69) (c:=7) (a:=5) (s0:=75) Leaves.lbank_64_5_2_75 Leaves.lbank_64_5_2_75_ok 475671 15329 Leaves.lf_64_5_2_75))
+private theorem b70_5 : T 70 80 7 5 0 := (join (O2 70 80 7 5 0 68) (L0 (e0:=70) (e1:=80) (c:=7) (a:=5) (s0:=69) Leaves.lbank_70_5_2_69 Leaves.lbank_70_5_2_69_ok 475751 15249 Leaves.lf_70_5_2_69))
+private theorem b81_5 : T 81 900 6 5 0 := (join (O2 81 900 6 5 0 62) (L0 (e0:=81) (e1:=900) (c:=6) (a:=5) (s0:=63) Leaves.lbank_81_5_1_55 Leaves.lbank_81_5_1_55_ok 475702 15298 Leaves.lf_81_5_1_55))
+private theorem b55_6 : T 55 60 7 6 0 := (join (O2 55 60 7 6 0 76) (join (PL ⟨55,60,7,6,77,some 90,770711,[os_6_151],.marked⟩) (L0 (e0:=55) (e1:=60) (c:=7) (a:=6) (s0:=91) Leaves.lbank_55_6_1_91 Leaves.lbank_55_6_1_91_ok 466836 24164 Leaves.lf_55_6_1_91)))
+private theorem b61_6 : T 61 63 6 6 0 := (join (O2 61 63 6 6 0 76) (join (PL ⟨61,63,6,6,77,some 78,770711,[os_6_151],.marked⟩) (L0 (e0:=61) (e1:=63) (c:=6) (a:=6) (s0:=79) Leaves.lbank_61_6_0_79 Leaves.lbank_61_6_0_79_ok 466836 24164 Leaves.lf_61_6_0_79)))
+private theorem b64_6 : T 64 77 6 6 0 := (join (O2 64 77 6 6 0 74) (L0 (e0:=64) (e1:=77) (c:=6) (a:=6) (s0:=75) Leaves.lbank_64_6_0_75 Leaves.lbank_64_6_0_75_ok 466836 24164 Leaves.lf_64_6_0_75))
+private theorem b33_6 : Done env 2394 2619 target book_63 mWidY_63 mDeg_63 ⟨33,54,17,6,0,some 159⟩ := (Koala6978.Band78.OrdinaryRouteS2.seed_split (middle:=75) (O2 33 54 17 6 0 74) (PL ⟨33,54,17,6,75,some 159,770711,[os_6_151],.marked⟩))
+theorem catalogue : Catalogue book_63 mWidY_63 mDeg_63 where
+  p33_1 := b33_1
+  p33_2 := b33_2
+  p33_3 := b33_3
+  p33_4 := b33_4
+  p33_5 := b33_5
+  p38_1 := b38_1
+  p38_2 := b38_2
+  p38_3 := b38_3
+  p38_4 := b38_4
+  p38_5 := b38_5
+  p42_1 := b42_1
+  p42_2 := b42_2
+  p42_3 := b42_3
+  p42_4 := b42_4
+  p42_5 := b42_5
+  p45_1 := b45_1
+  p45_2 := b45_2
+  p48_2 := b48_2
+  p50_2 := b50_2
+  p51_2 := b51_2
+  p45_3 := b45_3
+  p59_3 := b59_3
+  p45_4 := b45_4
+  p48_4 := b48_4
+  p58_4 := b58_4
+  p64_4 := b64_4
+  p71_4 := b71_4
+  p45_5 := b45_5
+  p50_5 := b50_5
+  p55_5 := b55_5
+  p64_5 := b64_5
+  p70_5 := b70_5
+  p81_5 := b81_5
+  p55_6 := b55_6
+  p61_6 := b61_6
+  p64_6 := b64_6
+  p33_6 := b33_6
+end Book_63
 end
 end Koala6978.Mid80.Books

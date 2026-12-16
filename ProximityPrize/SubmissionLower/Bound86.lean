@@ -14,7 +14,7 @@ open K1_13 (Shape InBox)
 open Koala6978.Jet4.Subcase2bCore
 open Proof07.Prefix (rectFast simplexFast)
 
-def SM86 : ℕ := 571316798045808732
+def SM86 : ℕ := 538895203445939281
 
 def mult86 (k:ℕ) : ℕ := 2*K1.p/k+1
 
@@ -77,7 +77,7 @@ def sum86 (c:ℕ → ℕ) (k s:ℕ) : ℕ → ℕ
   | z+1 => sum86 c k s z + s*c (k+z*s+1)
 
 def test86 (c:ℕ → ℕ) (k s z:ℕ) : Bool :=
-  decide (0 < k ∧ k ≤ 444 ∧ c (k+z*s) = 0 ∧
+  decide (0 < k ∧ k ≤ 430 ∧ c (k+z*s) = 0 ∧
     3*k*supportSize + (k+2)*c k + 3*sum86 c k s z <
     3*(SM86 - 3*supportSize) + (k+2)*supportSize)
 
@@ -104,7 +104,7 @@ private theorem add_sum86 {n c:ℕ → ℕ} (hn:Antitone n) {k:ℕ}
     omega
 
 theorem test_bad86 {n c:ℕ → ℕ} {k s z:ℕ} (hn:Antitone n) (h0:n 0=supportSize)
-    (hl:Losses n 444) (hs:∃ t, SM86 - 3*supportSize ≤ prefixMass n t)
+    (hl:Losses n 430) (hs:∃ t, SM86 - 3*supportSize ≤ prefixMass n t)
     (hc:∀ i,0 < i → n i ≤ c i) (h:test86 c k s z = true) : False:=by
   obtain ⟨t,ht⟩:=hs
   unfold test86 at h
@@ -135,13 +135,13 @@ theorem jbound86 (f:Jets F) : (shape4 f).j ≤ 3*(shape4 f).b:=by
   omega
 
 theorem has450_86 (hcard:J.card=supportSize)
-    (hl:Losses (ranks D J) 444)
+    (hl:Losses (ranks D J) 430)
     (hs:∃ t, SM86 - 3*supportSize ≤ prefixMass (ranks D J) t) :
-    ∃ W∈layer D J 444, W ≠ 0:=by
+    ∃ W∈layer D J 430, W ≠ 0:=by
   by_contra! h
-  have he:layer D J 444 = ⊥:=eq_bot_iff.mpr h
-  have h0:(ranks D J) 444 = 0:=by rw [ranks,he,finrank_bot]
-  refine test_bad86 (c:=ranks D J) (k:=444) (z:=0) (s:=1) (ranks_anti D J)
+  have he:layer D J 430 = ⊥:=eq_bot_iff.mpr h
+  have h0:(ranks D J) 430 = 0:=by rw [ranks,he,finrank_bot]
+  refine test_bad86 (c:=ranks D J) (k:=430) (z:=0) (s:=1) (ranks_anti D J)
     ((ranks_zero D J).trans hcard) hl hs (fun _ _ => le_rfl) ?_
   simp only [test86, Nat.zero_mul, Nat.add_zero, h0, sum86]
   decide
@@ -149,7 +149,7 @@ theorem has450_86 (hcard:J.card=supportSize)
 
 theorem chartByTest86 [CharP F K1.p]
     (hd:Down J) (hb:BankColumns J) (hcard:J.card=supportSize)
-    (hht:∀ i ∈ D.T,(D.P i).height=2) (hl:Losses (ranks D J) 444)
+    (hht:∀ i ∈ D.T,(D.P i).height=2) (hl:Losses (ranks D J) 430)
     (hs:∃ t, SM86 - 3*supportSize ≤ prefixMass (ranks D J) t)
     {u:ℕ} {r:Shape} {f:Jets F} {b j lo hi:ℕ}
     (hf:Irreducible f) (hp:f.totalDegree<K1.p)

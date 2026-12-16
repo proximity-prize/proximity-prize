@@ -70,7 +70,7 @@ theorem native_slope (an:A≠0) (B:Equation) :
 
 theorem compressed (geo:Parent q) (whole:ProjectedProduct {q} H)
     (N:Native G) (gp:G.primitive) (owner:N.poly∈q.asIdeal)
-    (hz:3400≤axisDegree H 1) :
+    (hz:2100≤axisDegree H 1) :
     ∃ G':Pade.Row SeedField,G'.primitive ∧
        ∃ N':Native G',N'.poly∈q.asIdeal ∧ 2*axis N'.poly 1≤axisDegree H 1 := by
   obtain ⟨A,B,an,atq,cap⟩:=checked_slope geo whole N gp owner hz

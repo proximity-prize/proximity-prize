@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.PortFoundation
 import ProximityPrize.SubmissionLower.KListTariff6978
 set_option linter.constructorNameAsVariable false
 set_option maxRecDepth 24000
@@ -23,22 +24,22 @@ open P5_8_5 (cp0)
 open P5_8_5 (within mix_mono mix_symm jetCaps_ok repair_ok floor_mix)
 open qTS2oyd (addCaps jetCaps_mul)
 open i4 (aTZ)
-private theorem image_slope {L R:BL 2} (hL:L≠0) (hR:R≠0)
-    (hrel :IsRelPrime L R) (F:ProperCharts6978 L R)
+private theorem image_slope {profile:Jn} {L R:BL 2} (hL:L≠0) (hR:R≠0)
+    (hrel :IsRelPrime L R) (F:ProperCharts6978 profile L R)
     (hd : ∀ i,(affineHilbertPolynomial (F.ideal i)).natDegree=1) :
-    (∑ i,affineDegree (F.ideal i))≤ mix (jetCaps L) (jetCaps R) chartCaps := by
+    (∑ i,affineDegree (F.ideal i))≤ mix (jetCaps L) (jetCaps R) (chartCaps profile) := by
   obtain ⟨shift,hshift⟩:=qIWmIFe_6978 F
-  obtain ⟨hu₁,hu₂,hu₃⟩:=A9_6978
+  obtain ⟨hu₁,hu₂,hu₃⟩:=A9_6978 profile
   have hu:=(tendsto_add_atTop_nat shift).eventually
-    (qTS2oyd.proof L R hL hR hrel chartCaps hu₁ hu₂ hu₃)
+    (qTS2oyd.proof L R hL hR hrel (chartCaps profile) hu₁ hu₂ hu₃)
   have he : ∀ᶠ m:ℕ in atTop,∀ i:Fin F.count,
       (affineHilbertPolynomial (F.ideal i)).eval (m:ℚ) =
         (affineHilbertFunction (F.ideal i) m:ℚ) :=
     eventually_all.mpr fun i=>eventually_eval_affineHilbertPolynomial (F.ideal i)
   let s := ∑ i,affineDegree (F.ideal i)
   let t := ∑ i,(affineHilbertPolynomial (F.ideal i)).coeff 0
-  let M:=mix (jetCaps L) (jetCaps R) chartCaps
-  let B:=boxDifference chartCaps (jetCaps L) (jetCaps R) 0
+  let M:=mix (jetCaps L) (jetCaps R) (chartCaps profile)
+  let B:=boxDifference (chartCaps profile) (jetCaps L) (jetCaps R) 0
   have hle : ∀ᶠ m:ℕ in atTop,s*(m:ℚ)+t≤M*(m:ℚ)+(M*shift+B) := by
     filter_upwards [he,hu] with m hm hq
     have hs :s*(m:ℚ)+t=(∑ i,affineHilbertFunction (F.ideal i) m:ℕ) := by
@@ -76,7 +77,7 @@ private theorem left_ne {Q:Equation} {w:Node→K} (hQ:Q≠0) (d:Companion Q w) :
   rw [d.azo] at hQ
   exact right_ne_zero_of_mul hQ
 theorem ePy {Q:Equation} {w:Node→K} (hQ:Q≠0) (d:Companion Q w)
-    {F:FactorCharts6978 d.left d.right} {T:zJe (Polynomial K)}
+    {F:FactorCharts6978 (P5_8.caps d.common) d.left d.right} {T:zJe (Polynomial K)}
     (ht: (T:Set (Polynomial K))⊆close A w)
     (hcover : ∀ f∈T,∃ i j,Gp f∈(F.charts i).image j) :
     gap A*T.card≤ offCommonFee (caps d.common) := by
@@ -112,22 +113,22 @@ theorem ePy {Q:Equation} {w:Node→K} (hQ:Q≠0) (d:Companion Q w)
         (zkq ..).symm
       _≤_:=Nat.mul_le_mul (ha.1.trans (by rfl)) (hb.1.trans (by rfl))
   have hdeg: (∑ i,affineDegree (C i))≤(properDegree (caps d.common) :ℚ) := by
-    have hsum: (∑ i,affineDegree (C i))≤ mix a b chartCaps := by
-      obtain ⟨_,hc,hj⟩:=A9_6978
+    have hsum: (∑ i,affineDegree (C i))≤ mix a b (chartCaps (P5_8.caps d.common)) := by
+      obtain ⟨_,hc,hj⟩:=A9_6978 (P5_8.caps d.common)
       have h₁:=mix_mono ha (jetCaps_ok d.right) hc.le hj.le
-      have h₂:mix (jetCaps d.right) a chartCaps≤ mix b a chartCaps :=
+      have h₂:mix (jetCaps d.right) a (chartCaps (P5_8.caps d.common))≤ mix b a (chartCaps (P5_8.caps d.common)) :=
         mix_mono hb (repair_ok (smallCaps.wD (caps d.common))) hc.le hj.le
       rw [mix_symm (jetCaps d.right) a,mix_symm b a] at h₂
       calc
         _ = ∑ i,∑ j,affineDegree (C ⟨i,j⟩) :=Fintype.sum_sigma _
-        _ ≤ ∑ i,mix (jetCaps (p i)) (jetCaps d.right) chartCaps :=
+        _ ≤ ∑ i,mix (jetCaps (p i)) (jetCaps d.right) (chartCaps (P5_8.caps d.common)) :=
           sum_le_sum fun i _=>image_slope (hn i) d.right_ne (hrel i) (F.charts i) (fun j=>dim ⟨i,j⟩)
-        _=mix (sumCaps univ (jetCaps ∘ p)) (jetCaps d.right) chartCaps :=
+        _=mix (sumCaps univ (jetCaps ∘ p)) (jetCaps d.right) (chartCaps (P5_8.caps d.common)) :=
           sum_mix _ (jetCaps ∘ p) _ _
         _≤_:=h₁.trans h₂
     choose z hz using fun i:I=>linear_degree_integral (C i) (dim i)
     have hint : (∑ i,affineDegree (C i))=((∑ i,z i:ℤ) :ℚ) := by simp [hz,Int.cast_sum]
-    have hfloor :=(Int.floor_mono hsum).trans_eq (floor_mix a b chartCaps (repair_ok _) (repair_ok _) bct_6978)
+    have hfloor :=(Int.floor_mono hsum).trans_eq (floor_mix a b (chartCaps (P5_8.caps d.common)) (repair_ok _) (repair_ok _) (bct_6978 (P5_8.caps d.common)))
     rw [hint,Int.floor_intCast] at hfloor
     rw [hint]
     exact_mod_cast hfloor
@@ -167,8 +168,8 @@ open scoped Polynomial BigOperators
 open cxa (cVd cfE)
 local instance :StrongNormalizationMonoid Equation :=
   UniqueFactorizationMonoid.strongNormalizationMonoid
-private theorem charts (G:Equation) (R:BL 2) (hG:ato small G) :
-    ∃ F:ProperCharts6978 (initial G) R,∀ f :(Polynomial K),f.degree<k →
+private theorem charts (profile:P5_8.Jn) (G:Equation) (R:BL 2) (hG:ato (residual profile) G) :
+    ∃ F:ProperCharts6978 profile (initial G) R,∀ f :(Polynomial K),f.degree<k →
       differentialSpecialization G f=0 →
       differentialSpecialization (separant G (zym 2)) f≠0 →
       zY9 (ahT f) R=0 → ∃ j,Gp f∈F.image j:= by
@@ -178,7 +179,7 @@ private theorem charts (G:Equation) (R:BL 2) (hG:ato small G) :
   have he (i:Fin S.card) :=Finset.mem_filter.mp (e i).property
   have hm (i:Fin S.card) : (e i).val∈(ke (initial G) R).minimalPrimes :=
     Ideal.mem_minimalPrimesFinset.mp (he i).1
-  let F:ProperCharts6978 (initial G) R := {
+  let F:ProperCharts6978 profile (initial G) R := {
     count:=S.card
     component:= fun i=>(e i).val
     distinct :=Subtype.val_injective.comp e.injective
@@ -188,7 +189,7 @@ private theorem charts (G:Equation) (R:BL 2) (hG:ato small G) :
     bands := fun _=> by
       simp only [bY]
       exact ⟨b0p hG,fun j =>
-        eFC (G:=G) small_shape hG (cxb.proof small small_shape G hG) j⟩
+        eFC (G:=G) (residual_shape profile) hG (cxb.proof (residual profile) (residual_shape profile) G hG) j⟩
     recover := fun _ x hx j=>a2o G (initial G) x (fun hz=>hx.2 (by
       change zY9 x (T4 G^t)=0
       rw [map_pow,hz,zero_pow (by decide :t≠0)])) j }
@@ -216,19 +217,18 @@ private theorem charts (G:Equation) (R:BL 2) (hG:ato small G) :
     exact pow_ne_zero _ hS⟩
 theorem factor_charts {w:Node→K} {Q:Equation} (hQ:ato small Q)
     (d:Companion Q w) :
-    ∃ F:FactorCharts6978 d.left d.right,
+    ∃ F:FactorCharts6978 (P5_8.caps d.common) d.left d.right,
       ∀ f∈close A w,ae8 Q f→differentialSpecialization d.common f≠0 →
         ∃ i j,Gp f∈(F.charts i).image j:= by
   classical
   have hLn:d.leftNative≠0:= fun h =>
     hQ.1 (d.azo.trans (by rw [h,mul_zero]))
-  have hLQ:d.leftNative∣Q:=⟨d.jO,d.azo.trans (mul_comm _ _)⟩
   let S:=(normalizedFactors d.leftNative).toFinset
   let e :Fin S.card ≃ ↥S:=(zFl (Fintype.card_coe S)).symm
   let G (i:Fin S.card) :=(e i).val
-  have hG (i:Fin S.card) :ato small (G i) :=
-    eHq hQ ((dvd_of_mem_normalizedFactors (Multiset.mem_toFinset.mp (e i).property)).trans hLQ)
-  choose C hC using fun i=>charts (G i) d.right (hG i)
+  have hG (i:Fin S.card) :ato (residual (P5_8.caps d.common)) (G i) :=
+    eHq d.left_order (dvd_of_mem_normalizedFactors (Multiset.mem_toFinset.mp (e i).property))
+  choose C hC using fun i=>charts (P5_8.caps d.common) (G i) d.right (hG i)
   have hprod: (∏ i,initial (G i))∣d.left:= by
     have hs : (∏ g∈S,g)∣d.leftNative :=
       (Multiset.toFinset_prod_dvd_prod _).trans (prod_normalizedFactors hLn).dvd
@@ -311,6 +311,12 @@ private theorem ceY {s :Source} (hs :Rz s) {w:Node→K} {T:zJe (Polynomial K)}
     (ht: (T:Set (Polynomial K))⊆close A w) (ha :aRk A) {Q:Equation}
     (hq:ato s Q) (hreg : ∀ f∈T,ae8 Q f) :
     gap A*T.card≤ regularFee s := by
+  unfold regularFee
+  split
+  · rename_i h
+    have hq' : ato ScalarRecover.target Q :=
+      ⟨hq.1,hq.2.1.trans h.2.1,hq.2.2.1.trans h.2.2.1.le,hq.2.2.2.trans h.2.2.2.2⟩
+    exact Nat.mul_le_mul_left _ (ScalarRecover.count hq' ht hreg)
   obtain ⟨F,hF,hcov⟩:=apQ.of_children cxa.proof cxb.proof s hs Q hq
   have hcap:=cOg ht ha (Or.inr rfl) F
     (aFz.of_children cxc.proof cxd.proof s hs F hF)
@@ -320,8 +326,8 @@ private theorem ceY {s :Source} (hs :Rz s) {w:Node→K} {T:zJe (Polynomial K)}
   exact hcast.trans (z3b (zBI _ hF.count) _)
 private theorem tariff_shape {a :Jn} (ha :Allocation a) :Rz (tariffShape a) := by
   obtain ⟨hB,hJ,_,_,hc,_,_⟩:=ha
-  have hbound:max 2 (max a.B a.J)≤105:= by omega
-  have hchar :max N (105*(105-1))<p:= by decide
+  have hbound:max 2 (max a.B a.J)≤112:= by omega
+  have hchar :max N (112*(112-1))<p:= by decide
   refine ⟨Nat.zero_lt_one,?_,?_,?_,?_,?_,?_⟩
   · change 0< max 1 a.C
     omega
@@ -405,8 +411,16 @@ theorem scalar_list_of_interpolation
   have hu:=ePy hQ.1 d (F:=F) (T:=U) (fun f hf=>hs f (mem_filter.mp hf).1)
     (fun f hf=>hF f (hs f (mem_filter.mp hf).1) (mem_filter.mp hf).2
       (mem_filter.mp (mem_filter.mp hf).1).2)
-  have hv :=nonregular_count (T:=V) small_shape (fun f hf=>hs f (mem_filter.mp hf).1)
-    agreement_ok hQ (fun f hf=>⟨hroot f (hs f (mem_filter.mp hf).1),(mem_filter.mp hf).2⟩)
+  have hLQ:d.leftNative∣Q:=⟨d.jO,d.azo.trans (mul_comm _ _)⟩
+  have hv : gap A * V.card ≤ lowFee (residual (P5_8.caps d.common)) := by
+    apply nonregular_count (residual_shape _) (fun f hf=>hs f (mem_filter.mp hf).1) agreement_ok d.left_order
+    intro f hf
+    obtain ⟨ho,hn⟩:=mem_filter.mp hf
+    have hm := (d.roots f (hs f ho) (mem_filter.mp ho).2).1
+    rw [apQ.bHS] at hm
+    refine ⟨(map_eq_zero_iff _ apQ.bch).mp hm, ?_⟩
+    rintro ⟨g,hir,hdv,he,hne⟩
+    exact hn ⟨g,hir,hdv.trans hLQ,he,hne⟩
   have hzs :commonMarks.card+offCommon.card=T.card:=card_filter_add_card_filter_not ..
   have huv :U.card+V.card=offCommon.card:=card_filter_add_card_filter_not ..
   have hcard:gap A*T.card<gap A*(Profile.listCap+1):= by

@@ -112,7 +112,7 @@ def rootStage (prof : Profile) (i : Fin 25) : P1_7.Stage :=
 
 /-- Theorem E's cut shape: envelope of the next free shape and the next ROOT helper shape. -/
 def cutShapeE (prof : Profile) (i : ℕ) : Shape :=
-  if hi : i + 1 < 25 then HighCore82258_3.envelope (rootStage prof ⟨i + 1, hi⟩) else terminalShape
+  if hi : i + 1 < 25 then Profile.withAxis ⟨i+1,hi⟩ (HighCore82258_3.envelope (rootStage prof ⟨i + 1, hi⟩)) else terminalShape
 
 theorem cutShapeE_fit (prof : Profile) (i : ℕ) : (cutShapeE prof i).J ≤ (cutShapeE prof i).B := by
   unfold cutShapeE
@@ -144,7 +144,7 @@ theorem weightE_le (prof : Profile) (i : ℕ) (fee : Fin 3) (k : Fin 4) :
     have hJ := max_le_max (le_refl (freeShape ⟨i + 1, hi⟩).J) eJ
     have hU := max_le_max (le_refl (freeShape ⟨i + 1, hi⟩).U) eU
     have hD := max_le_max (le_refl ((freeShape ⟨i + 1, hi⟩).B - (freeShape ⟨i + 1, hi⟩).J)) eD
-    refine weight_mono_of hU hJ ?_ (Nat.add_le_add hD hJ) fee k
+    refine weight_mono_of (max_le_max (le_refl _) hU) hJ ?_ (Nat.add_le_add hD hJ) fee k
     exact (Nat.le_of_eq (Nat.add_sub_cancel ..)).trans (hD.trans (Nat.le_of_eq (Nat.add_sub_cancel ..).symm))
   · exact Nat.le_refl _
 
@@ -186,17 +186,18 @@ theorem marked_cutter_root {u deleted} {M : Model u deleted} {Γ} {F : Family M 
     refine ⟨C, ?_, proper, zero⟩
     rw [cutShapeE, dite_eq_left hn]
     rcases cap with cap | ⟨eq,haux⟩
-    · exact envelope_caps (s:=rootStage prof j) (free_ode_guard j).jb
+    · apply Profile.axis_caps
+      exact envelope_caps (s:=rootStage prof j) (free_ode_guard j).jb
         (Nat.le_of_mul_le_mul_left (R.valid.moving_ode_guard j).jb (copies_pos j)) cap
-    · change RowCaps C (HighCore82258_3.envelope (rootStage prof j))
+    · change RowCaps C (Profile.withAxis j (HighCore82258_3.envelope (rootStage prof j)))
       rw [eq]
       apply aux_envelope _ _ _ haux
-      · change 5069 ≤ max (3245 - 718) ((prof.helperShape 4).B - (prof.helperShape 4).J) +
-          max 718 (prof.helperShape 4).J
+      · change 5710 ≤ max (3580 - 795) ((prof.helperShape 4).B - (prof.helperShape 4).J) +
+          max 795 (prof.helperShape 4).J
         rw [R.valid.aux_fit.1,R.valid.aux_fit.2]; decide
-      · change 1114 ≤ max 718 (prof.helperShape 4).J
+      · change 1255 ≤ max 795 (prof.helperShape 4).J
         rw [R.valid.aux_fit.2]; decide
-      · exact le_max_left _ _
+      · exact le_max_left 335910 _
   · have eq : i = 24 := by omega
     subst i
     have hf : ¬ TerminalPass Crt (word M) J := fun p =>
@@ -208,7 +209,7 @@ theorem marked_cutter_root {u deleted} {M : Model u deleted} {Γ} {F : Family M 
     exact contact_at_mark R.family Crt noPole
       (fun δ hd => residues δ (mem_filter.mp hd).1) inside
       (by simpa only [Nat.mul_zero, Nat.add_zero] using
-        Nat.sub_lt (Nat.mul_pos sm (by decide : 0 < 179555)) (by decide : 0 < 1)) γ hγ
+        Nat.sub_lt (Nat.mul_pos sm (by decide : 0 < 179516)) (by decide : 0 < 1)) γ hγ
 
 theorem marked_cutter_early {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} {R : Rows prof F Crt} (ini : Initial R)

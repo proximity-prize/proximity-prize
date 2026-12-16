@@ -16,13 +16,13 @@ open Research6966 _root_.Research6969
 open scoped Classical
 
 def envelope : Shape := ⟨2978,4145,900,491000⟩
-def plan : Shape := ⟨2953,4104,900,491000⟩
+def plan : Shape := ⟨2952,4104,900,491000⟩
 def box : Fin 2 → ℕ := ![347189,347189]
-def nodes : ℕ := 780113223614464
+def nodes : ℕ := 779522035679232
 def moment : ℕ := 7866172868362
-def limit : ℕ := 1016136536
+def limit : ℕ := 946000225
 def Pays (e a z : ℕ) : Prop :=
-  ∃ code:ℕ, Mix87Charge.Safe code a (e-z+a) (z-a) ∧ Nat.ble (Mix87Charge.bank87 code 2953 4104 900 179555 2575 e a z) 1016136536 = true
+  ∃ code:ℕ, Mix87Charge.Safe code a (e-z+a) (z-a) ∧ Nat.ble (Mix87Charge.bank87 code 2952 4104 900 179516 2619 e a z) 946000225 = true
 
 private theorem nodes_ok : P1_7_1.nodeRows plan ≤ nodes := by
   have rank := P1_7_1_2.six_nodeRows plan (by decide) (by decide)
@@ -33,21 +33,21 @@ private theorem nodes_ok : P1_7_1.nodeRows plan ≤ nodes := by
 private theorem pole_ok : P1_7_1.groupedPoleMoment plan.B plan.J ≤ moment :=
   _root_.ZPoleFast.certified_of_fast 4104 900 7866172868362 (by decide) (by decide +kernel)
 
-private theorem first : Oct86.rectDebit plan.U 2401 nodes moment box + Oct86.area plan.U box * (2 * 2401) * limit
-  < Oct86.area plan.U box * HelperWindowPrefix.volume (plan.m * 179555) plan.B plan.J (131071 - 2401) := by decide +kernel
-private theorem last : Oct86.rectDebit plan.U 2575 nodes moment box + Oct86.area plan.U box * (2 * 2575) * limit
-  < Oct86.area plan.U box * HelperWindowPrefix.volume (plan.m * 179555) plan.B plan.J (131071 - 2575) := by decide +kernel
+private theorem first : Oct86.rectDebit plan.U 2394 nodes moment box + Oct86.area plan.U box * (2 * 2394) * limit
+  < Oct86.area plan.U box * HelperWindowPrefix.volume (plan.m * 179516) plan.B plan.J (131071 - 2394) := by decide +kernel
+private theorem last : Oct86.rectDebit plan.U 2619 nodes moment box + Oct86.area plan.U box * (2 * 2619) * limit
+  < Oct86.area plan.U box * HelperWindowPrefix.volume (plan.m * 179516) plan.B plan.J (131071 - 2619) := by decide +kernel
 
-theorem ready {h e a z : ℕ} (lower : 2401 ≤ h) (upper : h ≤ 2575)
+theorem ready {h e a z : ℕ} (lower : 2394 ≤ h) (upper : h ≤ 2619)
     {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L) (S : Finset Surface)
     (geo : ∀ q ∈ S, Parent q)
-    (pass : ∀ q ∈ S, TerminalBanks.Pass Crt word 179555 envelope q)
+    (pass : ∀ q ∈ S, TerminalBanks.Pass Crt word 179516 envelope q)
     {f : Equation} (whole : ProjectedProduct S f) (deg : e ≤ f.natDegree)
-    (ep:0<e) (ap:1≤a) (full:2 * 131071 * SpreadInterval.maxOrder plan e < plan.m * 179555)
+    (ep:0<e) (ap:1≤a) (full:2 * 131071 * SpreadInterval.maxOrder plan e < plan.m * 179516)
     (works:Pays e a z) : Mix86.Blocked S e a z := by
   obtain ⟨code,safe,checked⟩:=works
   have fits : TerminalBanks.inside plan envelope := by unfold TerminalBanks.inside; decide
-  have width : plan.B * (131071 - h) ≤ plan.m * 179555 :=
+  have width : plan.B * (131071 - h) ≤ plan.m * 179516 :=
     (Nat.mul_le_mul_left _ (Nat.sub_le_sub_left lower 131071)).trans (by decide)
   exact Mix87OctCharge.charged_block (by omega) (by omega) (by change h < 2130706433; omega)
     Crt word box fits (by decide) (by decide) (by decide) (by decide) width nodes_ok pole_ok

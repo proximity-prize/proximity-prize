@@ -215,7 +215,7 @@ private theorem partial_block (Γ:Finset K) (s:K → Polynomial K)
 
 /-- The vector at a pivot survives differentiation in every occupied direction.
 The previous blocks still vanish because lexicographic order respects addition. -/
-private theorem pivot_le (Γ:Finset K) (s:K → Polynomial K) (n:ℕ) (hn:n < 370)
+private theorem pivot_le (Γ:Finset K) (s:K → Polynomial K) (n:ℕ) (hn:n < 358)
     (m:JetExp) (hm:m ∈ grade n) (i:Fin 4) :
     pivot Γ s (n+1) (m + Finsupp.single i 1) ≤ pivot Γ s n m:=by
   let a:= (m i:Geom) + 1
@@ -224,7 +224,7 @@ private theorem pivot_le (Γ:Finset K) (s:K → Polynomial K) (n:ℕ) (hn:n < 37
     have hlt:m i + 1 < K1.p:=by
       have h1:=Finsupp.le_degree i m
       have h2:=in_grade.mp hm
-      have h3:371 < K1.p:=by decide
+      have h3:359 < K1.p:=by decide
       omega
     unfold a
     rw [← Nat.cast_succ]
@@ -293,7 +293,7 @@ private theorem degree_sum (m:JetExp): (∑ i:Fin 4,m i) = m.degree:=by
   rw [Finsupp.degree_apply]
   exact (Finset.sum_subset (Finset.subset_univ m.support) (fun i _ hi => Finsupp.notMem_support_iff.mp hi)).symm
 
-theorem point_losses (Γ:Finset K) (s:K → Polynomial K) (n:ℕ) (hn:n < 370) :
+theorem point_losses (Γ:Finset K) (s:K → Polynomial K) (n:ℕ) (hn:n < 358) :
     (n+1) * (pointDim Γ s (n+1) - pointDim Γ s (n+2)) ≤
       (n+4) * (pointDim Γ s n - pointDim Γ s (n+1)):=by
   rw [loss_eq Γ s (n+1),loss_eq Γ s n,Finset.mul_sum,Finset.mul_sum]
@@ -316,7 +316,7 @@ theorem point_losses (Γ:Finset K) (s:K → Polynomial K) (n:ℕ) (hn:n < 370) :
 
 theorem point_equation (h:Good w Γ s) :
     ∃ P:Row 4,P ≠ 0 ∧ (∀ m ∈ P.support,m ∈ jetExponents24000) ∧
-      Bounded (wideCut+1) P ∧ ∀ γ ∈ Γ,OrderAt P (extend (s γ)) 371:=by
+      Bounded (wideCut+1) P ∧ ∀ γ ∈ Γ,OrderAt P (extend (s γ)) 359:=by
   obtain ⟨P,hn,hp⟩:=order413_of_losses h (point_losses Γ s)
   exact ⟨P,hn,hp.1,hp.2⟩
 
@@ -325,15 +325,15 @@ end TaylorRanks
 
 /-- Low-window specialization with no use of an earlier agreement threshold. -/
 theorem family_layers {cap:ℕ} {u:P1.Words} {del:Finset I}
-    {M:P1.ModelAt cap u del} (F:P1.FamilyAt 179555 M Γ) (hh:M.overhead ≤ 2400) :
+    {M:P1.ModelAt cap u del} (F:P1.FamilyAt 179516 M Γ) (hh:M.overhead ≤ 2393) :
     Antitone (U M.word) ∧
     mass ≤ (∑ r ∈ Finset.Icc 1 layers,Module.finrank GenericField (U M.word r)) ∧
     (∀ r,Module.finrank GenericField (U M.word r) ≤ slots) ∧
     (∀ r,∀ Q ∈ U M.word r,Q.support ⊆ jetColumns24000 ∧
       ∀ γ ∈ Γ,GenericOrder Q (extend (F.scalar γ)) r) ∧
-    (∃ P:Row 4,P ≠ 0 ∧ P ∈ bank M.word (limit 299) ∧
-      K1_13.TrueWeightLE P 4315751999 ∧ ∀ γ ∈ Γ,OrderAt P (extend (F.scalar γ)) 299) ∧
-    110439685904282655965756058408 ≤
+    (∃ P:Row 4,P ≠ 0 ∧ P ∈ bank M.word (limit 290) ∧
+      K1_13.TrueWeightLE P 4315263839 ∧ ∀ γ ∈ Γ,OrderAt P (extend (F.scalar γ)) 290) ∧
+    100728826422643070497976726665 ≤
       ∑ r ∈ Finset.Icc 1 layers,pointDim Γ F.scalar r:=by
   have h:=good_of_family F hh
   obtain ⟨P,hn,hp,_⟩:=deep_generator M.word

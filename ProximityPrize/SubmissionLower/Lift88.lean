@@ -60,7 +60,7 @@ open K1_14_2_2_4 (pairCap)
 open P1_7_4_1 (caps_iff)
 open K1_14_2_2_2_1 (divisor_caps)
 
-def base88 : Shape := ⟨0,687,151,13776⟩
+def base88 : Shape := ⟨0,760,167,14310⟩
 def tiny88 := ordinaryBudget (retainCap 18 2) (retainCap 18 0)
 def BaseFit88 (prof : Profile) : Prop := Included (prof.movingShape 0) base88
 

@@ -1,7 +1,10 @@
-import ProximityPrize.SubmissionLower.Z6969Pack0795
+import ProximityPrize.SubmissionLower.Pack_K1_14_3_2_7Proof
+import ProximityPrize.SubmissionLower.FrontBranch3
+import ProximityPrize.SubmissionLower.HighCore82258Pairs
+import Mathlib.Tactic
 
 set_option Elab.async false
-/-! Rank-three `(20, 20)` bank (`total ≤ 45`, `jet_quotient = 4395`) for agreement 179,643 (`69.79` bits). -/
+/-! Rank-three `(20, 20)` bank (`total ≤ 45`, `jet_quotient = 4395`) for agreement 179,516 (`69.92` bits). -/
 
 set_option autoImplicit true
 section

@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.TopWeight
 import ProximityPrize.SubmissionLower.Oct86Aux
 import ProximityPrize.SubmissionLower.Band78A1_Banks
 import ProximityPrize.SubmissionLower.Band78_RectHelper
@@ -44,72 +45,72 @@ def helperReserve (k : Fin 5) : ℕ :=
 
 def helperU (k : Fin 5) : ℕ :=
   match k with
-  | ⟨0, _⟩ => 13776
-  | ⟨1, _⟩ => 15080
-  | ⟨2, _⟩ => 18800
-  | ⟨3, _⟩ => 41072
-  | ⟨4, _⟩ => 154348
+  | ⟨0, _⟩ => 14310
+  | ⟨1, _⟩ => 15796
+  | ⟨2, _⟩ => 21120
+  | ⟨3, _⟩ => 43916
+  | ⟨4, _⟩ => 160000
 
-abbrev bankG_455_632_139 (u : ℕ) : P1_7.Bank := ⟨⟨455, 632, 139, u⟩, 2883935272960, 4483689134⟩
-theorem bankG_455_632_139_ok (u : ℕ) : P3_7_1.BankOK (bankG_455_632_139 u) := bank_ok_fast 455 632 139 u 2883935272960 4483689134 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev bankG_494_687_151 (u : ℕ) : P1_7.Bank := ⟨⟨494, 687, 151, u⟩, 3689470230528, 6250595735⟩
-theorem bankG_494_687_151_ok (u : ℕ) : P3_7_1.BankOK (bankG_494_687_151 u) := bank_ok_fast 494 687 151 u 3689470230528 6250595735 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev bankG_638_887_195 (u : ℕ) : P1_7.Bank := ⟨⟨638, 887, 195, u⟩, 7930203602944, 17324923694⟩
-theorem bankG_638_887_195_ok (u : ℕ) : P3_7_1.BankOK (bankG_638_887_195 u) := bank_ok_fast 638 887 195 u 7930203602944 17324923694 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev bankG_1305_1815_399 (u : ℕ) : P1_7.Bank := ⟨⟨1305, 1815, 399, u⟩, 67628013977600, 302261167394⟩
-theorem bankG_1305_1815_399_ok (u : ℕ) : P3_7_1.BankOK (bankG_1305_1815_399 u) := bank_ok_fast 1305 1815 399 u 67628013977600 302261167394 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev bankG_3645_5069_1114 (u : ℕ) : P1_7.Bank := ⟨⟨3645, 5069, 1114, u⟩, 1469759990005760, 18330609979027⟩
-theorem bankG_3645_5069_1114_ok (u : ℕ) : P3_7_1.BankOK (bankG_3645_5069_1114 u) := bank_ok_fast 3645 5069 1114 u 1469759990005760 18330609979027 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev bankG_501_696_153 (u : ℕ) : P1_7.Bank := ⟨⟨501, 696, 153, u⟩, 3845380374528, 6584325494⟩
+theorem bankG_501_696_153_ok (u : ℕ) : P3_7_1.BankOK (bankG_501_696_153 u) := bank_ok_fast 501 696 153 u 3845380374528 6584325494 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev bankG_547_760_167 (u : ℕ) : P1_7.Bank := ⟨⟨547, 760, 167, u⟩, 4999780237312, 9348718619⟩
+theorem bankG_547_760_167_ok (u : ℕ) : P3_7_1.BankOK (bankG_547_760_167 u) := bank_ok_fast 547 760 167 u 4999780237312 9348718619 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev bankG_621_864_190 (u : ℕ) : P1_7.Bank := ⟨⟨621, 864, 190, u⟩, 7320211554304, 15604158292⟩
+theorem bankG_621_864_190_ok (u : ℕ) : P3_7_1.BankOK (bankG_621_864_190 u) := bank_ok_fast 621 864 190 u 7320211554304 15604158292 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev bankG_1420_1975_434 (u : ℕ) : P1_7.Bank := ⟨⟨1420, 1975, 434, u⟩, 87078478807040, 423494014163⟩
+theorem bankG_1420_1975_434_ok (u : ℕ) : P3_7_1.BankOK (bankG_1420_1975_434 u) := bank_ok_fast 1420 1975 434 u 87078478807040 423494014163 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev bankG_4106_5710_1255 (u : ℕ) : P1_7.Bank := ⟨⟨4106, 5710, 1255, u⟩, 2100756248264704, 29511176588747⟩
+theorem bankG_4106_5710_1255_ok (u : ℕ) : P3_7_1.BankOK (bankG_4106_5710_1255 u) := bank_ok_fast 4106 5710 1255 u 2100756248264704 29511176588747 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 def bankAt (k : Fin 5) (u : ℕ) : Bank :=
   match k with
-  | ⟨0, _⟩ => bankG_455_632_139 u
-  | ⟨1, _⟩ => bankG_494_687_151 u
-  | ⟨2, _⟩ => bankG_638_887_195 u
-  | ⟨3, _⟩ => bankG_1305_1815_399 u
-  | ⟨4, _⟩ => bankG_3645_5069_1114 u
+  | ⟨0, _⟩ => bankG_501_696_153 u
+  | ⟨1, _⟩ => bankG_547_760_167 u
+  | ⟨2, _⟩ => bankG_621_864_190 u
+  | ⟨3, _⟩ => bankG_1420_1975_434 u
+  | ⟨4, _⟩ => bankG_4106_5710_1255 u
 
 def helperBank (k : Fin 5) : Bank := bankAt k (helperU k)
 
 def helperCutoff (k : Fin 5) (h : ℕ) : ℕ :=
-  cutoffCount (helperBank k).shape 179555 h (helperReserve k) - 1
+  cutoffCount (helperBank k).shape 179516 h (helperReserve k) - 1
 
 abbrev aux1Reserve : ℕ := 0
-abbrev aux1U : ℕ := 13776
-def auxBank1At (u : ℕ) : Bank := bankG_455_632_139 u
+abbrev aux1U : ℕ := 14310
+def auxBank1At (u : ℕ) : Bank := bankG_501_696_153 u
 def auxBank1 : Bank := auxBank1At aux1U
-def aux1Cutoff (h : ℕ) : ℕ := cutoffCount auxBank1.shape 179555 h aux1Reserve - 1
+def aux1Cutoff (h : ℕ) : ℕ := cutoffCount auxBank1.shape 179516 h aux1Reserve - 1
 
 theorem bankAt_ok (k : Fin 5) (u : ℕ) : P3_7_1.BankOK (bankAt k u) := by
   fin_cases k
-  · exact bankG_455_632_139_ok u
-  · exact bankG_494_687_151_ok u
-  · exact bankG_638_887_195_ok u
-  · exact bankG_1305_1815_399_ok u
-  · exact bankG_3645_5069_1114_ok u
+  · exact bankG_501_696_153_ok u
+  · exact bankG_547_760_167_ok u
+  · exact bankG_621_864_190_ok u
+  · exact bankG_1420_1975_434_ok u
+  · exact bankG_4106_5710_1255_ok u
 
 theorem helper_bank_ok (k : Fin 5) : P3_7_1.BankOK (helperBank k) := bankAt_ok k (helperU k)
-theorem auxBank1At_ok (u : ℕ) : P3_7_1.BankOK (auxBank1At u) := bankG_455_632_139_ok u
+theorem auxBank1At_ok (u : ℕ) : P3_7_1.BankOK (auxBank1At u) := bankG_501_696_153_ok u
 theorem helperU_even (k : Fin 5) : (helperBank k).shape.U % 2 = 0 := by fin_cases k <;> decide
 
-theorem helper_width (k : Fin 5) {h : ℕ} (lo : 2401 ≤ h) (hi : h ≤ 34105) :
-    WidthGuard (helperBank k) 179555 h (helperReserve k) := by
-  have w0 : WidthGuard (helperBank k) 179555 2401 (helperReserve k) := by
+theorem helper_width (k : Fin 5) {h : ℕ} (lo : 2394 ≤ h) (hi : h ≤ 34105) :
+    WidthGuard (helperBank k) 179516 h (helperReserve k) := by
+  have w0 : WidthGuard (helperBank k) 179516 2394 (helperReserve k) := by
     fin_cases k <;> unfold WidthGuard <;> decide +kernel
   have rfit : 2 * helperReserve k ≤ (helperBank k).shape.B := by fin_cases k <;> decide
-  exact width_at_height _ _ 2401 h _ lo (by omega) rfit w0
+  exact width_at_height _ _ 2394 h _ lo (by omega) rfit w0
 
-theorem helper_cutoff_fit (k : Fin 5) {h : ℕ} (lo : 2401 ≤ h) (hi : h ≤ 34105) :
-    helperCutoff k h + 2 * h * helperReserve k < (helperBank k).shape.m * 179555 :=
-  FreeSource.buffered_fit (helperBank k) 179555 h (helperReserve k) (helper_width k lo hi)
+theorem helper_cutoff_fit (k : Fin 5) {h : ℕ} (lo : 2394 ≤ h) (hi : h ≤ 34105) :
+    helperCutoff k h + 2 * h * helperReserve k < (helperBank k).shape.m * 179516 :=
+  FreeSource.buffered_fit (helperBank k) 179516 h (helperReserve k) (helper_width k lo hi)
 
-theorem aux1_width {h : ℕ} (lo : 2401 ≤ h) (hi : h ≤ 34105) :
-    WidthGuard auxBank1 179555 h aux1Reserve := by
-  have w0 : WidthGuard auxBank1 179555 2401 aux1Reserve := by unfold WidthGuard; decide +kernel
-  exact width_at_height _ _ 2401 h _ lo (by omega) (by decide) w0
+theorem aux1_width {h : ℕ} (lo : 2394 ≤ h) (hi : h ≤ 34105) :
+    WidthGuard auxBank1 179516 h aux1Reserve := by
+  have w0 : WidthGuard auxBank1 179516 2394 aux1Reserve := by unfold WidthGuard; decide +kernel
+  exact width_at_height _ _ 2394 h _ lo (by omega) (by decide) w0
 
-theorem aux1_cutoff_fit {h : ℕ} (lo : 2401 ≤ h) (hi : h ≤ 34105) :
-    aux1Cutoff h + 2 * h * aux1Reserve < auxBank1.shape.m * 179555 :=
-  FreeSource.buffered_fit auxBank1 179555 h aux1Reserve (aux1_width lo hi)
+theorem aux1_cutoff_fit {h : ℕ} (lo : 2394 ≤ h) (hi : h ≤ 34105) :
+    aux1Cutoff h + 2 * h * aux1Reserve < auxBank1.shape.m * 179516 :=
+  FreeSource.buffered_fit auxBank1 179516 h aux1Reserve (aux1_width lo hi)
 
 end Computable
 
@@ -131,57 +132,93 @@ abbrev helperSub {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L
 open K1_14_2_2_2_1 (jetDegree_mul seedDegree_mul)
 open Research6969.PhysicalWindow (Request Cover)
 def mainReq (k:Fin 5) (t:HelperTest) : Request :=
-  ⟨helperBank k,helperReserve k,t.slope+t.excess,t.slope,128495*(t.slope+t.excess),1⟩
-private theorem mainOK (k:Fin 5) (t:HelperTest) {h : ℕ} (lo:2401≤h) (hi:h≤2575) :
+  ⟨helperBank k,helperReserve k,t.slope+t.excess,t.slope,(match t with | .twoSlopes => 503329 | .jetBoundary => 1027608),1⟩
+private theorem mainOK (k:Fin 5) (t:HelperTest) {h : ℕ} (lo:2394≤h) (hi:h≤2619) :
     ∃ x y, x≤y ∧ y≤(helperBank k).shape.U ∧ y≤Oct86.side (helperBank k).shape.U ∧
     Oct86.Margin (mainReq k t) x y h := by
   fin_cases k <;> cases t
-  · refine ⟨9741,9741,by decide,by decide,by decide,?_⟩
-    exact Oct86.cert_margin (mainReq 0 .twoSlopes) (ends:=[2414, 2462, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-  · refine ⟨9741,9741,by decide,by decide,by decide,?_⟩
-    exact Oct86.cert_margin (mainReq 0 .jetBoundary) (ends:=[2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-  · refine ⟨10663,10663,by decide,by decide,by decide,?_⟩
-    exact Oct86.cert_margin (mainReq 1 .twoSlopes) (ends:=[2409, 2435, 2546, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-  · refine ⟨10663,10663,by decide,by decide,by decide,?_⟩
-    exact Oct86.cert_margin (mainReq 1 .jetBoundary) (ends:=[2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-  · refine ⟨13293,13293,by decide,by decide,by decide,?_⟩
-    exact Oct86.cert_margin (mainReq 2 .twoSlopes) (ends:=[2404, 2408, 2424, 2489, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-  · refine ⟨13293,13293,by decide,by decide,by decide,?_⟩
-    exact Oct86.cert_margin (mainReq 2 .jetBoundary) (ends:=[2560, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-  · refine ⟨29042,29042,by decide,by decide,by decide,?_⟩
-    exact Oct86.cert_margin (mainReq 3 .twoSlopes) (ends:=[2404, 2408, 2423, 2479, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-  · refine ⟨29042,29042,by decide,by decide,by decide,?_⟩
-    exact Oct86.cert_margin (mainReq 3 .jetBoundary) (ends:=[2544, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-  · refine ⟨77174,77174,by decide,by decide,by decide,?_⟩
-    exact Oct86.cert_margin (mainReq 4 .twoSlopes) (ends:=[2409, 2431, 2509, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-  · refine ⟨77174,77174,by decide,by decide,by decide,?_⟩
-    exact Oct86.cert_margin (mainReq 4 .jetBoundary) (ends:=[2540, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-theorem helper_rect_avoids (k : Fin 5) {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 2401 ≤ h) (hi : h ≤ 2575) (t : HelperTest) {G : Jet} (irr : Irreducible G)
-    (seeded : UsesSeed G) (slope : t.slope ≤ G.natDegree) (seed : t.seed ≤ seedDegree G)
-    (excess : G.natDegree + t.excess ≤ jetDegree G) :
-    ∃ Q ∈ helperSub Crt word k, ¬ G ∣ Q :=
-  by
-  obtain ⟨x,y,xy,yu,hc,hm⟩ := mainOK k t lo hi
-  have hd : 0 < t.slope := by cases t <;> decide
-  obtain ⟨M⟩ := HelperPhysicalModel.exists_model Crt irr (hd.trans_le slope)
-  have gj : t.slope + t.excess ≤ jetDegree G := (Nat.add_le_add_right slope _).trans excess
-  have gw : 128495*(t.slope+t.excess) ≤ RawPhysicalDegree.weight (131071-h) (131071-h-1) M.raw := by
-    have h1 := HelperWeightCap.weight_lower M irr.ne_zero (131071-h) (by omega)
-    have h2 := Nat.mul_le_mul (show 128495 ≤ 131071-h-1 by omega) gj
-    have h3 : (131071-h-1) * jetDegree G + jetDegree G = (131071-h) * jetDegree G := by
-      rw [← Nat.succ_mul, show (131071-h-1).succ = 131071-h by omega]
-    omega
-  exact Oct86.avoid_aux (mainReq k t) xy yu hc (helper_bank_ok k) (by cases t <;> fin_cases k <;> decide)
-    lo hi (helper_width k lo (by omega)) hm Crt word M irr (hd.trans_le slope) seeded gj slope gw seed
+  · refine ⟨10119,10119,by decide,by decide,by decide,?_⟩
+    exact Oct86.cert_margin (mainReq 0 .twoSlopes) (ends:=[2395, 2397, 2401, 2408, 2422, 2450, 2506, 2619]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
+  · refine ⟨10119,10119,by decide,by decide,by decide,?_⟩
+    exact Oct86.cert_margin (mainReq 0 .jetBoundary) (ends:=[2394, 2395, 2397, 2401, 2408, 2422, 2450, 2506, 2619]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
+  · refine ⟨11170,11170,by decide,by decide,by decide,?_⟩
+    exact Oct86.cert_margin (mainReq 1 .twoSlopes) (ends:=[2397, 2401, 2408, 2422, 2450, 2506, 2619]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
+  · refine ⟨11170,11170,by decide,by decide,by decide,?_⟩
+    exact Oct86.cert_margin (mainReq 1 .jetBoundary) (ends:=[2394, 2395, 2397, 2401, 2408, 2422, 2450, 2506, 2619]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
+  · refine ⟨14934,14934,by decide,by decide,by decide,?_⟩
+    exact Oct86.cert_margin (mainReq 2 .twoSlopes) (ends:=[2397, 2401, 2408, 2422, 2450, 2506, 2619]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
+  · refine ⟨14934,14934,by decide,by decide,by decide,?_⟩
+    exact Oct86.cert_margin (mainReq 2 .jetBoundary) (ends:=[2394, 2395, 2397, 2401, 2408, 2422, 2450, 2506, 2619]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
+  · refine ⟨31054,31054,by decide,by decide,by decide,?_⟩
+    exact Oct86.cert_margin (mainReq 3 .twoSlopes) (ends:=[2401, 2408, 2422, 2450, 2506, 2619]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
+  · refine ⟨31054,31054,by decide,by decide,by decide,?_⟩
+    exact Oct86.cert_margin (mainReq 3 .jetBoundary) (ends:=[2394, 2395, 2397, 2401, 2408, 2422, 2450, 2506, 2619]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
+  · refine ⟨80000,80000,by decide,by decide,by decide,?_⟩
+    exact Oct86.cert_margin (mainReq 4 .twoSlopes) (ends:=[2408, 2422, 2450, 2506, 2619]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
+  · refine ⟨80000,80000,by decide,by decide,by decide,?_⟩
+    exact Oct86.cert_margin (mainReq 4 .jetBoundary) (ends:=[2397, 2401, 2408, 2422, 2450, 2506, 2619]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
+
+private def fourReq (k:Fin 5) : Request :=
+  ⟨helperBank k,helperReserve k,4,2,513804,1⟩
+private theorem fourOK (k:Fin 5) {h : ℕ} (lo:2394≤h) (hi:h≤2619) :
+    ∃ x y, x≤y ∧ y≤(helperBank k).shape.U ∧ y≤Oct86.side (helperBank k).shape.U ∧
+    Oct86.Margin (fourReq k) x y h := by
+  fin_cases k
+  · refine ⟨10119,10119,by decide,by decide,by decide,?_⟩
+    exact Oct86.cert_margin (fourReq 0) (ends:=[2408, 2422, 2450, 2506, 2619]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
+  · refine ⟨11170,11170,by decide,by decide,by decide,?_⟩
+    exact Oct86.cert_margin (fourReq 1) (ends:=[2408, 2422, 2450, 2506, 2619]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
+  · refine ⟨14934,14934,by decide,by decide,by decide,?_⟩
+    exact Oct86.cert_margin (fourReq 2) (ends:=[2408, 2422, 2450, 2506, 2619]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
+  · refine ⟨31054,31054,by decide,by decide,by decide,?_⟩
+    exact Oct86.cert_margin (fourReq 3) (ends:=[2408, 2422, 2450, 2506, 2619]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
+  · refine ⟨80000,80000,by decide,by decide,by decide,?_⟩
+    exact Oct86.cert_margin (fourReq 4) (ends:=[2408, 2422, 2450, 2506, 2619]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
 
 theorem helper_rect_nonzero (k : Fin 5) {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 2401 ≤ h) (hi : h ≤ 2575) :
+    (lo : 2394 ≤ h) (hi : h ≤ 2619) :
     ∃ P ∈ helperSub Crt word k, P ≠ 0 :=
   by
   obtain ⟨x,y,xy,yu,hc,hm⟩ := mainOK k .twoSlopes lo hi
   exact Oct86.exists_aux (mainReq k .twoSlopes) x y xy yu hc (by omega) (by omega)
     Crt word (helper_bank_ok k) (helper_width k lo (by omega)) hm
+
+theorem helper_rect_avoids (k : Fin 5) {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
+    (lo : 2394 ≤ h) (hi : h ≤ 2619) (t : HelperTest) {G : Jet} (irr : Irreducible G)
+    (seeded : UsesSeed G) (slope : t.slope ≤ G.natDegree) (seed : t.seed ≤ seedDegree G)
+    (excess : G.natDegree + t.excess ≤ jetDegree G) :
+    ∃ Q ∈ helperSub Crt word k, ¬ G ∣ Q :=
+  by
+  classical
+  have hd : 0 < t.slope := by cases t <;> decide
+  have pos := hd.trans_le slope
+  obtain ⟨M⟩ := HelperPhysicalModel.exists_model Crt irr pos
+  have gw (a : ℕ) (gj : a ≤ jetDegree G) :
+      128451*a ≤ RawPhysicalDegree.weight (131071-h) (131071-h-1) M.raw := by
+    have h1 := HelperWeightCap.weight_lower M irr.ne_zero (131071-h) (by omega)
+    have h2 := Nat.mul_le_mul (show 128451 ≤ 131071-h-1 by omega) gj
+    have h3 : (131071-h-1) * jetDegree G + jetDegree G = (131071-h) * jetDegree G := by
+      rw [← Nat.succ_mul, show (131071-h-1).succ = 131071-h by omega]
+    omega
+  have hchar : (helperBank k).shape.U < K1.p := by fin_cases k <;> decide
+  have hw := helper_width k lo (by omega)
+  have gj : t.slope + t.excess ≤ jetDegree G := (Nat.add_le_add_right slope _).trans excess
+  obtain ⟨x,y,xy,yu,hc,hm⟩ := mainOK k t lo hi
+  cases t with
+  | jetBoundary =>
+    exact Oct86.avoid_aux (mainReq k .jetBoundary) xy yu hc (helper_bank_ok k) hchar
+      lo hi hw hm Crt word M irr pos seeded gj slope (gw _ gj) seed
+  | twoSlopes =>
+    by_cases large : 4 ≤ jetDegree G
+    · obtain ⟨a,b,ab,bu,bc,bm⟩ := fourOK k lo hi
+      exact Oct86.avoid_aux (fourReq k) ab bu bc (helper_bank_ok k) hchar
+        lo hi hw bm Crt word M irr pos seeded large slope (gw 4 large) seed
+    by_contra! common
+    have wt := Oct86.doubleWeight M irr slope (by omega) (by omega) hi
+      (helper_rect_nonzero k Crt word lo hi) common
+    obtain ⟨Q,hQ,hn⟩ := Oct86.avoid_aux (mainReq k .twoSlopes) xy yu hc (helper_bank_ok k) hchar
+      lo hi hw hm Crt word M irr pos seeded gj slope wt seed
+    exact hn (common Q hQ)
 
 private theorem shape_lower_bound {G : Jet} (nz : G ≠ 0) : G.natDegree ≤ jetDegree G := by
   have coeff : ((G.coeff G.natDegree).coeff G.leadingCoeff.natDegree) ≠ 0 := by
@@ -191,7 +228,7 @@ private theorem shape_lower_bound {G : Jet} (nz : G ≠ 0) : G.natDegree ≤ jet
   omega
 
 theorem helper_rect_common_caps (k : Fin 5) {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 2401 ≤ h) (hi : h ≤ 2575) {G : Jet} (irr : Irreducible G)
+    (lo : 2394 ≤ h) (hi : h ≤ 2619) {G : Jet} (irr : Irreducible G)
     (seeded : UsesSeed G) (slope : 0 < G.natDegree)
     (common : ∀ Q ∈ helperSub Crt word k, G ∣ Q) :
     G.natDegree = 1 ∧ 1 ≤ jetDegree G ∧ jetDegree G ≤ 7 ∧ 1 ≤ seedDegree G := by
@@ -214,7 +251,7 @@ theorem helper_rect_common_caps (k : Fin 5) {h : ℕ} {D : PoleData h} (Crt : CR
     (by change G.natDegree + 7 ≤ jetDegree G; omega)
 
 theorem helper_rect_not_two (k : Fin 5) {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 2401 ≤ h) (hi : h ≤ 2575) {G H : Jet} (g : Irreducible G) (i : Irreducible H)
+    (lo : 2394 ≤ h) (hi : h ≤ 2619) {G H : Jet} (g : Irreducible G) (i : Irreducible H)
     (cop : IsRelPrime G H) (gs : 0 < G.natDegree) (hs : 0 < H.natDegree)
     (gu : UsesSeed G) (hu : UsesSeed H)
     (allG : ∀ Q ∈ helperSub Crt word k, G ∣ Q)
@@ -246,20 +283,11 @@ theorem helper_rect_not_two (k : Fin 5) {h : ℕ} {D : PoleData h} (Crt : CRTLif
     have b := (K1_14_2_2_2_1.seedDegree_le G _).1 le_rfl j i
     omega
   have hw1 : 1 ≤ 131071 - h := by omega
-  have hwt1 (F : Jet) (hFnz : F ≠ 0) (hFsl : 0 < F.natDegree) (hFjd : F.natDegree ≤ jetDegree F)
-      (MF : HelperPhysicalModel.Model Crt F) :
-      131071 - h - 1 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) MF.raw := by
-    have h1 := HelperWeightCap.weight_lower MF hFnz (131071 - h) (by omega)
-    have h2 : (131071 - h - 1) * 1 ≤ (131071 - h - 1) * F.natDegree := Nat.mul_le_mul_left _ hFsl
-    have h3 : (131071 - h - 1) * F.natDegree + F.natDegree = (131071 - h) * F.natDegree := by
-      zify [hw1]; ring
-    have h4 : (131071 - h) * F.natDegree ≤ (131071 - h) * jetDegree F := Nat.mul_le_mul_left _ hFjd
-    omega
-  have hwtGH : 2 * (131071 - h - 1) ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) (MG.mul MH).raw := by
+  have hwtGH : 503329 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) (MG.mul MH).raw := by
     change _ ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) (MG.raw * MH.raw)
     rw [RawPhysicalDegree.weight_product _ _ MG.primitive.ne_zero MH.primitive.ne_zero]
-    have hG := hwt1 G g.ne_zero gs hjdG MG
-    have hH := hwt1 H i.ne_zero hs hjdH MH
+    have hG := Oct86.linearWeight MG g gs hp hi (helper_rect_nonzero k Crt word lo hi) allG
+    have hH := Oct86.linearWeight MH i hs hp hi (helper_rect_nonzero k Crt word lo hi) allH
     omega
   have hdegGH : 2 + 0 ≤ jetDegree (G * H) := by
     rw [jetDegree_mul g.ne_zero i.ne_zero]; omega
@@ -269,7 +297,7 @@ theorem helper_rect_not_two (k : Fin 5) {h : ℕ} {D : PoleData h} (Crt : CRTLif
     rw [seedDegree_mul g.ne_zero i.ne_zero]; omega
   apply Oct86.contradiction (mainReq k .twoSlopes) x y xy yu hp hl Crt word (MG.mul MH)
     (mul_ne_zero g.ne_zero i.ne_zero) hsdGH hdegGH hslGH
-    ((Nat.mul_le_mul_left 2 (show 128495 ≤ 131071-h-1 by omega)).trans hwtGH |>.trans' (by decide : 128495 * 2 ≤ 2 * 128495))
+    hwtGH
     hr.moment.2 nz hw.le hr.nodes.le hr.moment.1 hm
   intro ax W hW P inside
   apply HelperPrefix.product_power cop

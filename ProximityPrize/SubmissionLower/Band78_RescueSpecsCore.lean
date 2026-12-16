@@ -37,9 +37,9 @@ open Research6970.Height2313.Lower6960.Prefix6969Main (Band)
 
 /-! ### 1. Computable Mirror of `Prefix6969Rescue.Invoice` -/
 
-abbrev nearLambda : ℚ := ((262144 : ℚ) / 179555) * 133646
-abbrev nearMu : ℚ := (262144 - 133646 : ℚ) / (179555 - 133646 : ℚ)
-abbrev nearInc : ℚ := 2 * (262144 : ℚ) * 133646 / 179555
+abbrev nearLambda : ℚ := ((262144 : ℚ) / 179516) * 133690
+abbrev nearMu : ℚ := (262144 - 133690 : ℚ) / (179516 - 133690 : ℚ)
+abbrev nearInc : ℚ := 2 * (262144 : ℚ) * 133690 / 179516
 
 private theorem nearLambda_eq : nearLambda = Band.lambda .near := by
   unfold nearLambda Band.lambda Band.last; decide +kernel
@@ -49,13 +49,13 @@ private theorem nearInc_eq : nearInc = incidence := by
   unfold nearInc incidence MarkedAdaptive.price Research6970.Height2313.Lower6960.Prefix6969Rates.endpointDegree
   decide +kernel
 
-def fastSeedRate (u : ℕ) : ℕ := (2 * 262144 * 133646 * u + 179555 - 1) / 179555 + 4
+def fastSeedRate (u : ℕ) : ℕ := (2 * 262144 * 133690 * u + 179516 - 1) / 179516 + 4
 
 def fastOrdRate (a : ℕ) : ℕ :=
-  (2 * 262144 * 133646 * (a - 1) * (179555 - 133646) + (262144 - 133646) * 179555 +
-    179555 * (179555 - 133646) - 1) / (179555 * (179555 - 133646)) + 4
+  (2 * 262144 * 133690 * (a - 1) * (179516 - 133690) + (262144 - 133690) * 179516 +
+    179516 * (179516 - 133690) - 1) / (179516 * (179516 - 133690)) + 4
 
-private theorem fastSeedRate_eq {u : ℕ} (hu : u ≤ 74) : fastSeedRate u = seedRate u := by
+private theorem fastSeedRate_eq {u : ℕ} (hu : u ≤ 78) : fastSeedRate u = seedRate u := by
   unfold seedRate; rw [← nearInc_eq]
   interval_cases u <;> decide +kernel
 
@@ -186,7 +186,7 @@ def stageValid (lo hi : ℕ) (st : P1_7.Bank × ℕ) : Bool :=
   Nat.blt st.2 K1.p &&
   Nat.ble st.1.shape.J st.1.shape.B &&
   Nat.blt (Nat.mul st.1.shape.B (Nat.sub 131071 lo))
-    (Nat.sub (Nat.mul st.1.shape.m 179555) (Nat.mul (Nat.mul 2 hi) st.2))
+    (Nat.sub (Nat.mul st.1.shape.m 179516) (Nat.mul (Nat.mul 2 hi) st.2))
 
 def planHeaderOk (lo hi : ℕ) (stages : List (P1_7.Bank × ℕ)) (a s : ℕ) : Bool :=
   let ic := fastInitCap stages a s
@@ -194,7 +194,7 @@ def planHeaderOk (lo hi : ℕ) (stages : List (P1_7.Bank × ℕ)) (a s : ℕ) : 
   Nat.beq (stageRes stages 0) 0 &&
   stages.all (stageValid lo hi) &&
   Nat.ble 2 a && Nat.ble a 7 &&
-  Nat.blt 0 s && Nat.ble s 74 &&
+  Nat.blt 0 s && Nat.ble s 78 &&
   Nat.blt (Nat.mul (Nat.sub (Nat.mul 2 a) 1) s) K1.p &&
   Nat.blt (ic 0) K1.p &&
   Nat.blt (ic 1) K1.p &&
@@ -258,15 +258,15 @@ def simInit (i0 i1 i2 i3 τNum τDen scaleNum scaleDen : ℕ) : SimState :=
   let piv2 := Nat.mul (Nat.mul τNum rB) scaleDen
   let pivN := cond (Nat.ble piv1 piv2) piv1 piv2
   let rw1 : QPos :=
-    (Nat.add (Nat.mul 6433594895499264 (Nat.sub piv2 pivN)) (Nat.mul 23072458390 Dp),
-     Nat.mul 8243190495 Dp)
+    (Nat.add (Nat.mul 6424077732413440 (Nat.sub piv2 pivN)) (Nat.mul 23059548264 Dp),
+     Nat.mul 8226500216 Dp)
   let rw2 : QPos :=
-    (Nat.add (Nat.mul (Nat.mul 140137988096 rJ) (Nat.sub τDen τNum))
-       (Nat.mul (Nat.mul rB 179555) τDen),
-     Nat.mul 179555 τDen)
+    (Nat.add (Nat.mul (Nat.mul 140184125440 rJ) (Nat.sub τDen τNum))
+       (Nat.mul (Nat.mul rB 179516) τDen),
+     Nat.mul 179516 τDen)
   let pivSq : QPos :=
-    (Nat.add (Nat.mul 70068994048 (Nat.mul pivN pivN)) (Nat.mul 179555 (Nat.mul Dp Dp)),
-     Nat.mul 179555 (Nat.mul Dp Dp))
+    (Nat.add (Nat.mul 70092062720 (Nat.mul pivN pivN)) (Nat.mul 179516 (Nat.mul Dp Dp)),
+     Nat.mul 179516 (Nat.mul Dp Dp))
   let rRound := qAdd (qAdd rw1 (qMulNat 2 rw2)) pivSq
   let bill0 := qAdd (qMulNat i1 rw1) (qMulNat i2 rw2)
   { h0 := (i0, 1), h1 := (i1, 1), h2 := (i2, 1), h3 := (i3, 1),
@@ -384,8 +384,8 @@ def EarlySpec.ok (lo hi : ℕ) (sp : EarlySpec) : Bool :=
   Nat.ble (Nat.mul sp.c1 st.r1.2) st.r1.1 &&
   Nat.blt st.h0.1 (Nat.mul (Nat.add sp.eStop 1) st.h0.2) &&
   Nat.blt st.h1.1 (Nat.mul (Nat.add sp.vStop 1) st.h1.2) &&
-  let sw := Nat.add (Nat.div (Nat.sub (Nat.add (Nat.mul 70068994048 sp.s) 179555) 1) 179555) 4
-  let ow := Nat.add (Nat.div (Nat.sub (Nat.add (Nat.add (Nat.mul 3216797447749632 (Nat.sub sp.a 1)) 23072458390) 8243190495) 1) 8243190495) 4
+  let sw := Nat.add (Nat.div (Nat.sub (Nat.add (Nat.mul 70092062720 sp.s) 179516) 1) 179516) 4
+  let ow := Nat.add (Nat.div (Nat.sub (Nat.add (Nat.add (Nat.mul 3212038866206720 (Nat.sub sp.a 1)) 23059548264) 8226500216) 1) 8226500216) 4
   Nat.ble (Nat.add (Nat.add sp.fee
     (Nat.mul (Nat.sub (Nat.mul sw sw) sp.c0) sp.eStop))
     (Nat.mul (Nat.sub (Nat.mul (Nat.mul 2 sw) ow) sp.c1) sp.vStop)) sp.totalCap
@@ -497,14 +497,14 @@ private theorem mkPlan_rankRound_eq {lo hi : ℕ} (stages : List (P1_7.Bank × �
     Research6970.Height2313.Lower6960.Prefix6969Rescue.Plan.first, fastInitCap]
 
 private theorem mkPlan_eventLossWeight_eq (shape : ℕ → Shape) {a s : ℕ}
-    (ha2 : 2 ≤ a) (ha7 : a ≤ 7) (hs56 : s ≤ 74) :
+    (ha2 : 2 ≤ a) (ha7 : a ≤ 7) (hs56 : s ≤ 78) :
     eventLossWeight shape a s = fastEventLossWeight shape a s := by
   funext i k
   unfold eventLossWeight fastEventLossWeight eventCut fastEventCut
   rw [fastSeedRate_eq hs56, fastOrdRate_eq ha2 ha7]
 
 private theorem mkPlan_eventRunning_eq {lo hi : ℕ} (stages : List (P1_7.Bank × ℕ)) (steps : ℕ)
-    (shape : ℕ → Shape) {a s : ℕ} (ha2 : 2 ≤ a) (ha7 : a ≤ 7) (hs56 : s ≤ 74)
+    (shape : ℕ → Shape) {a s : ℕ} (ha2 : 2 ≤ a) (ha7 : a ≤ 7) (hs56 : s ≤ 78)
     (hpos : 0 < stages.length) (hr0 : stageRes stages 0 = 0)
     (hall : ∀ st ∈ stages, stageValid lo hi st = true)
     (hinit : ∀ k : Fin 4, fastInitCap stages a s k < K1.p) (τ scale : ℚ) :
@@ -514,7 +514,7 @@ private theorem mkPlan_eventRunning_eq {lo hi : ℕ} (stages : List (P1_7.Bank �
   rw [fastRunning_eq, fastBeforeCuts_eq, mkPlan_rankWeight_eq, mkPlan_eventLossWeight_eq shape ha2 ha7 hs56]
 
 private theorem mkPlan_eventLossLimit_eq {lo hi : ℕ} (stages : List (P1_7.Bank × ℕ)) (steps : ℕ)
-    (shape : ℕ → Shape) {a s : ℕ} (ha2 : 2 ≤ a) (ha7 : a ≤ 7) (hs56 : s ≤ 74)
+    (shape : ℕ → Shape) {a s : ℕ} (ha2 : 2 ≤ a) (ha7 : a ≤ 7) (hs56 : s ≤ 78)
     (hpos : 0 < stages.length) (hr0 : stageRes stages 0 = 0)
     (hall : ∀ st ∈ stages, stageValid lo hi st = true)
     (hinit : ∀ k : Fin 4, fastInitCap stages a s k < K1.p) (τ scale : ℚ) :
@@ -724,16 +724,16 @@ private structure SimInv (env : Shape) (stages : List (P1_7.Bank × ℕ)) (a s �
     fastPtBill stages k (if isNormal then fastNormalShape env stages else fastCutShape stages) a s
 
 private theorem const_4lam_big :
-    (6433594895499264 : ℚ) / 8243190495 = 4 * ((262144 : ℚ) / 179555 * 133646) := by norm_num
+    (6424077732413440 : ℚ) / 8226500216 = 4 * ((262144 : ℚ) / 179516 * 133690) := by norm_num
 
 private theorem const_mu_big :
-    (23072458390 : ℚ) / 8243190495 = (262144 - 133646 : ℚ) / (179555 - 133646) := by norm_num
+    (23059548264 : ℚ) / 8226500216 = (262144 - 133690 : ℚ) / (179516 - 133690) := by norm_num
 
 private theorem const_4lam_small :
-    (140137988096 : ℚ) / 179555 = 4 * ((262144 : ℚ) / 179555 * 133646) := by norm_num
+    (140184125440 : ℚ) / 179516 = 4 * ((262144 : ℚ) / 179516 * 133690) := by norm_num
 
 private theorem const_2lam_small :
-    (70068994048 : ℚ) / 179555 = 2 * ((262144 : ℚ) / 179555 * 133646) := by norm_num
+    (70092062720 : ℚ) / 179516 = 2 * ((262144 : ℚ) / 179516 * 133690) := by norm_num
 
 private theorem simInit_inv (env : Shape) (stages : List (P1_7.Bank × ℕ)) (a s τNum τDen scaleNum scaleDen : ℕ)
     (isNormal : Bool) (htden : 0 < τDen) (htnum : τNum ≤ τDen) (hsden : 0 < scaleDen) :
@@ -777,45 +777,45 @@ private theorem simInit_inv (env : Shape) (stages : List (P1_7.Bank × ℕ)) (a 
         by_contra h'; push_neg at h'
         rw [Nat.ble_eq_true_of_le h'] at e; exact Bool.noConfusion e
       exact min_eq_right (div_le_div_of_nonneg_right (by exact_mod_cast Nat.le_of_lt hlt) (le_of_lt hDp'))
-  set rw1 : QPos := (Nat.add (Nat.mul 6433594895499264 (Nat.sub piv2 pivN)) (Nat.mul 23072458390 Dp),
-      Nat.mul 8243190495 Dp)
-  set rw2 : QPos := (Nat.add (Nat.mul (Nat.mul 140137988096 rJ) (Nat.sub τDen τNum))
-      (Nat.mul (Nat.mul rB 179555) τDen), Nat.mul 179555 τDen)
-  set pivSq : QPos := (Nat.add (Nat.mul 70068994048 (Nat.mul pivN pivN))
-      (Nat.mul 179555 (Nat.mul Dp Dp)), Nat.mul 179555 (Nat.mul Dp Dp))
+  set rw1 : QPos := (Nat.add (Nat.mul 6424077732413440 (Nat.sub piv2 pivN)) (Nat.mul 23059548264 Dp),
+      Nat.mul 8226500216 Dp)
+  set rw2 : QPos := (Nat.add (Nat.mul (Nat.mul 140184125440 rJ) (Nat.sub τDen τNum))
+      (Nat.mul (Nat.mul rB 179516) τDen), Nat.mul 179516 τDen)
+  set pivSq : QPos := (Nat.add (Nat.mul 70092062720 (Nat.mul pivN pivN))
+      (Nat.mul 179516 (Nat.mul Dp Dp)), Nat.mul 179516 (Nat.mul Dp Dp))
   have hrw1_pos : 0 < rw1.2 := Nat.mul_pos (by decide) hDp_pos
   have hrw2_pos : 0 < rw2.2 := Nat.mul_pos (by decide) htden
   have hpivSq_pos : 0 < pivSq.2 := Nat.mul_pos (by decide) (Nat.mul_pos hDp_pos hDp_pos)
   have hrw1_val : qVal rw1 = fastRankWeight stages a s τ sc 1 := by
     have hsub : ((Nat.sub piv2 pivN : ℕ) : ℚ) = (piv2 : ℚ) - (pivN : ℚ) := by
       simp only [Nat.sub_eq]; exact Nat.cast_sub hpivN_le
-    have hq : qVal rw1 = ((6433594895499264 : ℚ) / 8243190495) * (((piv2 : ℚ) - (pivN : ℚ)) / (Dp : ℚ)) +
-        (23072458390 : ℚ) / 8243190495 := by
+    have hq : qVal rw1 = ((6424077732413440 : ℚ) / 8226500216) * (((piv2 : ℚ) - (pivN : ℚ)) / (Dp : ℚ)) +
+        (23059548264 : ℚ) / 8226500216 := by
       dsimp only [rw1, qVal]; simp only [Nat.add_eq, Nat.mul_eq]; push_cast [hsub]
       rw [add_div, mul_div_mul_comm, mul_div_mul_right _ _ hDp_ne]
     rw [hq, const_4lam_big, const_mu_big, sub_div, hpiv2_div, ← hpiv_eq]
     unfold fastRankWeight nearLambda nearMu
-    change _ = 4 * ((262144 : ℚ) / 179555 * 133646) * (rB : ℚ) * τ +
-      (262144 - 133646 : ℚ) / (179555 - 133646) -
-      4 * ((262144 : ℚ) / 179555 * 133646) * min (sc * (rJ : ℚ)) (τ * (rB : ℚ))
+    change _ = 4 * ((262144 : ℚ) / 179516 * 133690) * (rB : ℚ) * τ +
+      (262144 - 133690 : ℚ) / (179516 - 133690) -
+      4 * ((262144 : ℚ) / 179516 * 133690) * min (sc * (rJ : ℚ)) (τ * (rB : ℚ))
     ring
   have hrw2_val : qVal rw2 = fastRankWeight stages a s τ sc 2 := by
     have hsub : ((Nat.sub τDen τNum : ℕ) : ℚ) = (τDen : ℚ) - (τNum : ℚ) := by
       simp only [Nat.sub_eq]; exact Nat.cast_sub htnum
-    have hq : qVal rw2 = ((140137988096 : ℚ) / 179555) * (rJ : ℚ) * (1 - τ) + (rB : ℚ) := by
+    have hq : qVal rw2 = ((140184125440 : ℚ) / 179516) * (rJ : ℚ) * (1 - τ) + (rB : ℚ) := by
       dsimp only [rw2, qVal, τ]; simp only [Nat.add_eq, Nat.mul_eq]; push_cast [hsub]
-      rw [add_div, show ((140137988096 : ℚ) * (rJ : ℚ) * ((τDen : ℚ) - (τNum : ℚ))) / (179555 * (τDen : ℚ)) =
-          ((140137988096 : ℚ) / 179555) * (rJ : ℚ) * (((τDen : ℚ) - (τNum : ℚ)) / (τDen : ℚ)) by ring,
-        sub_div, div_self htd_ne, mul_div_mul_right _ _ htd_ne, mul_div_cancel_right₀ _ (by norm_num : (179555 : ℚ) ≠ 0)]
+      rw [add_div, show ((140184125440 : ℚ) * (rJ : ℚ) * ((τDen : ℚ) - (τNum : ℚ))) / (179516 * (τDen : ℚ)) =
+          ((140184125440 : ℚ) / 179516) * (rJ : ℚ) * (((τDen : ℚ) - (τNum : ℚ)) / (τDen : ℚ)) by ring,
+        sub_div, div_self htd_ne, mul_div_mul_right _ _ htd_ne, mul_div_cancel_right₀ _ (by norm_num : (179516 : ℚ) ≠ 0)]
     rw [hq, const_4lam_small]
     unfold fastRankWeight nearLambda
-    change _ = 4 * ((262144 : ℚ) / 179555 * 133646) * (rJ : ℚ) * (1 - τ) + (rB : ℚ)
+    change _ = 4 * ((262144 : ℚ) / 179516 * 133690) * (rJ : ℚ) * (1 - τ) + (rB : ℚ)
     ring
   have hpivSq_val : qVal pivSq = 2 * nearLambda * (min (sc * (rJ : ℚ)) (τ * (rB : ℚ))) ^ 2 + 1 := by
     have hDp2_ne : (Dp : ℚ) * (Dp : ℚ) ≠ 0 := mul_ne_zero hDp_ne hDp_ne
-    have hq : qVal pivSq = ((70068994048 : ℚ) / 179555) * ((pivN : ℚ) / (Dp : ℚ)) ^ 2 + 1 := by
+    have hq : qVal pivSq = ((70092062720 : ℚ) / 179516) * ((pivN : ℚ) / (Dp : ℚ)) ^ 2 + 1 := by
       dsimp only [pivSq, qVal]; simp only [Nat.add_eq, Nat.mul_eq]; push_cast
-      rw [add_div, div_self (mul_ne_zero (by norm_num : (179555 : ℚ) ≠ 0) hDp2_ne)]
+      rw [add_div, div_self (mul_ne_zero (by norm_num : (179516 : ℚ) ≠ 0) hDp2_ne)]
       congr 1; ring
     rw [hq, const_2lam_small, ← hpiv_eq]
   have hbill0_pos := qAdd_pos (qMulNat_pos (ic 1) hrw1_pos) (qMulNat_pos (ic 2) hrw2_pos)
@@ -1061,7 +1061,7 @@ private theorem fastHistory_len_eq (stages : List (P1_7.Bank × ℕ)) (a s : ℕ
 
 /-- **Universal `NormalPiece` constructor from ANY kernel-checked `NormalSpec`!** -/
 theorem normal_piece_of_spec {loBound hiBound : ℕ} {env : Shape} (henvJB : env.J ≤ env.B)
-    (hhi2428 : hiBound ≤ 2575)
+    (hhi2428 : hiBound ≤ 2619)
     {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
     (sp : NormalSpec) (hok : sp.ok loBound hiBound env = true)
@@ -1072,7 +1072,7 @@ theorem normal_piece_of_spec {loBound hiBound : ℕ} {env : Shape} (henvJB : env
     (hjd : jetDegree G ≤ sp.a) (hsd : seedDegree G ≤ sp.s)
     (hrows : ∀ st ∈ sp.stages,
       ∃ Q ∈ evaluated Crt (word M) st.1.shape
-        (HelperSource.cutoffCount st.1.shape 179555 M.overhead.toNat st.2 - 1), ¬ G ∣ Q) :
+        (HelperSource.cutoffCount st.1.shape 179516 M.overhead.toNat st.2 - 1), ¬ G ∣ Q) :
     Nonempty (NormalPiece F Crt env
       (Γ.filter (fun γ => jetAt G (M.label γ) (F.scalar γ) = 0)) sp.fee sp.eStop sp.vStop) := by
   unfold NormalSpec.ok planHeaderOk at hok
@@ -1085,7 +1085,7 @@ theorem normal_piece_of_spec {loBound hiBound : ℕ} {env : Shape} (henvJB : env
   replace ha2 : 2 ≤ sp.a := Nat.le_of_ble_eq_true ha2
   replace ha7 : sp.a ≤ 7 := Nat.le_of_ble_eq_true ha7
   replace hs0 : 0 < sp.s := Nat.blt_eq.mp hs0
-  replace hs56 : sp.s ≤ 74 := Nat.le_of_ble_eq_true hs56
+  replace hs56 : sp.s ≤ 78 := Nat.le_of_ble_eq_true hs56
   replace hchar : (2 * sp.a - 1) * sp.s < K1.p := Nat.blt_eq.mp hchar
   replace hi0 : fastInitCap sp.stages sp.a sp.s 0 < K1.p := Nat.blt_eq.mp hi0
   replace hi1 : fastInitCap sp.stages sp.a sp.s 1 < K1.p := Nat.blt_eq.mp hi1
@@ -1155,13 +1155,13 @@ theorem normal_piece_of_spec {loBound hiBound : ℕ} {env : Shape} (henvJB : env
   have hv' : plan.history (plan.count - 1) 1 < (sp.vStop + 1 : ℚ) := by
     rw [mkPlan_history_eq]; exact hvStop
   have hwide : ∀ i : Fin plan.count,
-      HelperSource.WidthGuard (plan.bank i) 179555 M.overhead.toNat (plan.reserve i) := by
+      HelperSource.WidthGuard (plan.bank i) 179516 M.overhead.toNat (plan.reserve i) := by
     intro i
     have hm : sp.stages[i.val]'i.isLt ∈ sp.stages := List.getElem_mem i.isLt
     have hv := hall _ hm
     simp only [stageValid, Bool.and_eq_true] at hv
     have hwg : (sp.stages[i.val]'i.isLt).1.shape.B * (131071 - loBound) <
-        (sp.stages[i.val]'i.isLt).1.shape.m * 179555 - 2 * hiBound * (sp.stages[i.val]'i.isLt).2 := by
+        (sp.stages[i.val]'i.isLt).1.shape.m * 179516 - 2 * hiBound * (sp.stages[i.val]'i.isLt).2 := by
       have h' := Nat.blt_eq.mp hv.2
       simp only [Nat.mul_eq, Nat.sub_eq] at h'
       omega
@@ -1185,8 +1185,145 @@ theorem normal_piece_of_spec {loBound hiBound : ℕ} {env : Shape} (henvJB : env
     ha2 hs0 hchar rfl ht0 ht1 hrb hfee' hcred he' hv' (hi.trans hhi2428) noPole residues
     prime slope hjd hsd hwide hrows'
 
+theorem normal_piece_of_marked_spec {loBound hiBound : ℕ} {env : Shape} (henvJB : env.J ≤ env.B)
+    (hhi2428 : hiBound ≤ 2619)
+    {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
+    {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
+    (sp : NormalSpec) (hok : sp.ok loBound hiBound env = true)
+    (lo : loBound ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ hiBound)
+    (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
+    (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
+    {G : Jet} (prime : Prime G) (slope : G.natDegree = 1)
+    (hjd : jetDegree G ≤ sp.a) (hsd : seedDegree G ≤ sp.s)
+    {T : Finset K} (sub : T ⊆ Γ) (roots : ∀ γ ∈ T, jetAt G (M.label γ) (F.scalar γ) = 0)
+    (hrows : ∀ st ∈ sp.stages,
+      (∃ Q ∈ evaluated Crt (word M) st.1.shape
+        (HelperSource.cutoffCount st.1.shape 179516 M.overhead.toNat st.2 - 1), ¬ G ∣ Q) ∨
+      (∃ Q : Jet, ¬ G ∣ Q ∧ K1_14_2_2.RowCaps Q st.1.shape ∧ ∀ γ ∈ T,
+        DifferentialContact.Native (RingHom.ker (K1_14_2.jetMarkHom (M.label γ) (F.scalar γ))) (st.2 + 1) Q)) :
+    Nonempty (NormalPiece F Crt env T sp.fee sp.eStop sp.vStop) := by
+  unfold NormalSpec.ok planHeaderOk at hok
+  dsimp only at hok
+  simp only [Bool.and_eq_true, List.all_eq_true, and_assoc] at hok
+  obtain ⟨hpos, hr0, hall, ha2, ha7, hs0, hs56, hchar,
+    hi0, hi1, hi2, hi3, hrb, htden, htnum, hsden, hlossB, hptB, hfeeB, heStopB, hvStopB⟩ := hok
+  replace hpos : 0 < sp.stages.length := Nat.blt_eq.mp hpos
+  replace hr0 : stageRes sp.stages 0 = 0 := Nat.eq_of_beq_eq_true hr0
+  replace ha2 : 2 ≤ sp.a := Nat.le_of_ble_eq_true ha2
+  replace ha7 : sp.a ≤ 7 := Nat.le_of_ble_eq_true ha7
+  replace hs0 : 0 < sp.s := Nat.blt_eq.mp hs0
+  replace hs56 : sp.s ≤ 78 := Nat.le_of_ble_eq_true hs56
+  replace hchar : (2 * sp.a - 1) * sp.s < K1.p := Nat.blt_eq.mp hchar
+  replace hi0 : fastInitCap sp.stages sp.a sp.s 0 < K1.p := Nat.blt_eq.mp hi0
+  replace hi1 : fastInitCap sp.stages sp.a sp.s 1 < K1.p := Nat.blt_eq.mp hi1
+  replace hi2 : fastInitCap sp.stages sp.a sp.s 2 < K1.p := Nat.blt_eq.mp hi2
+  replace hi3 : fastInitCap sp.stages sp.a sp.s 3 < K1.p := Nat.blt_eq.mp hi3
+  replace hrb : fastInitCap sp.stages sp.a sp.s 2 + 2 < K1.p := Nat.blt_eq.mp hrb
+  replace htden : 0 < sp.τDen := Nat.blt_eq.mp htden
+  replace htnum : sp.τNum ≤ sp.τDen := Nat.le_of_ble_eq_true htnum
+  replace hsden : 0 < sp.scaleDen := Nat.blt_eq.mp hsden
+  have hfee : sp.lossCap + sp.ptCap + fastFixedTail sp.stages sp.a sp.s ≤ sp.fee :=
+    Nat.le_of_ble_eq_true hfeeB
+  have hsim := simRun_sound env sp.stages sp.a sp.s sp.τNum sp.τDen sp.scaleNum sp.scaleDen true
+    htden htnum hsden sp.stages.length
+  have hloss : fastEventLossLimit sp.stages sp.stages.length (fastNormalShape env sp.stages) sp.a sp.s
+      ((sp.τNum : ℚ) / sp.τDen) ((sp.scaleNum : ℚ) / sp.scaleDen) ≤ (sp.lossCap : ℚ) := by
+    have hv := hsim.vacc; simp only [↓reduceIte] at hv
+    rw [← hv]; exact qVal_le_nat hsim.hacc hlossB
+  have hpt : fastPtBill sp.stages sp.stages.length (fastNormalShape env sp.stages) sp.a sp.s ≤ (sp.ptCap : ℚ) := by
+    have hv := hsim.vpt; simp only [↓reduceIte] at hv
+    rw [← hv]; exact_mod_cast Nat.le_of_ble_eq_true hptB
+  have heStop : fastHistory sp.stages sp.a sp.s (sp.stages.length - 1) 0 < (sp.eStop + 1 : ℚ) := by
+    rw [← congrFun (fastHistory_len_eq sp.stages sp.a sp.s hpos) 0, ← hsim.vh0]
+    simpa [Nat.add_eq] using qVal_lt_nat hsim.hh0 heStopB
+  have hvStop : fastHistory sp.stages sp.a sp.s (sp.stages.length - 1) 1 < (sp.vStop + 1 : ℚ) := by
+    rw [← congrFun (fastHistory_len_eq sp.stages sp.a sp.s hpos) 1, ← hsim.vh1]
+    simpa [Nat.add_eq] using qVal_lt_nat hsim.hh1 hvStopB
+  have hinit : ∀ k : Fin 4, fastInitCap sp.stages sp.a sp.s k < K1.p := by
+    intro k; fin_cases k <;> assumption
+  let plan := mkPlan (lo := loBound) (hi := hiBound) sp.stages sp.a sp.s hpos hr0 hall ha2 hinit
+  let τ : ℚ := (sp.τNum : ℚ) / (sp.τDen : ℚ)
+  let sc : ℚ := (sp.scaleNum : ℚ) / (sp.scaleDen : ℚ)
+  have ht0 : 0 ≤ τ := div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
+  have ht1 : τ ≤ 1 := (div_le_one (by exact_mod_cast htden)).mpr (by exact_mod_cast htnum)
+  have hloss' : (eventLossLimit plan plan.count (normalShapeEnv env plan) plan.history sp.a sp.s τ sc).ceil.toNat ≤
+      sp.lossCap := by
+    apply ceil_toNat_le
+    change eventLossLimit plan sp.stages.length (normalShapeEnv env plan) plan.history sp.a sp.s τ sc ≤ _
+    rw [mkPlan_normalShape_eq env, mkPlan_eventLossLimit_eq _ _ _ ha2 ha7 hs56]
+    exact hloss
+  have hpt' : (P1_7_4.weightedBill plan.count (eventCut (normalShapeEnv env plan) 2)
+      (fun _ k => (plan.initialCap k : ℚ))).ceil.toNat ≤ sp.ptCap := by
+    apply ceil_toNat_le
+    change P1_7_4.weightedBill sp.stages.length (eventCut (normalShapeEnv env plan) 2)
+      (fun _ k => (fastInitCap sp.stages sp.a sp.s k : ℚ)) ≤ _
+    rw [mkPlan_normalShape_eq env, ← fastWeightedBill_eq]
+    exact hpt
+  have hfee' : eventFee plan plan.count (normalShapeEnv env plan) plan.history sp.a sp.s τ sc ≤ sp.fee := by
+    unfold eventFee
+    have htail : ((p + 1) * plan.initialCap 2 + plan.initialCap 3) + plan.initialCap 0 +
+        (2 * sp.a - 1) * ((p + 1) * sp.s) = fastFixedTail sp.stages sp.a sp.s := rfl
+    omega
+  have hcred : ∀ k : Fin 4, (0 : ℚ) ≤ eventRunning plan plan.count (normalShapeEnv env plan) sp.a sp.s τ sc k := by
+    intro k
+    change (0 : ℚ) ≤ eventRunning plan sp.stages.length (normalShapeEnv env plan) sp.a sp.s τ sc k
+    rw [mkPlan_normalShape_eq env, mkPlan_eventRunning_eq _ _ _ ha2 ha7 hs56]
+    fin_cases k
+    · change (0 : ℚ) ≤ fastEventRunning sp.stages sp.stages.length (fastNormalShape env sp.stages) sp.a sp.s τ sc 0
+      have hv := hsim.vr0; simp only [↓reduceIte] at hv; rw [← hv]; unfold qVal; positivity
+    · change (0 : ℚ) ≤ fastEventRunning sp.stages sp.stages.length (fastNormalShape env sp.stages) sp.a sp.s τ sc 1
+      have hv := hsim.vr1; simp only [↓reduceIte] at hv; rw [← hv]; unfold qVal; positivity
+    · change (0 : ℚ) ≤ fastEventRunning sp.stages sp.stages.length (fastNormalShape env sp.stages) sp.a sp.s τ sc 2
+      have hv := hsim.vr2; simp only [↓reduceIte] at hv; rw [← hv]; unfold qVal; positivity
+    · change (0 : ℚ) ≤ fastEventRunning sp.stages sp.stages.length (fastNormalShape env sp.stages) sp.a sp.s τ sc 3
+      have hv := hsim.vr3; simp only [↓reduceIte] at hv; rw [← hv]; unfold qVal; positivity
+  have he' : plan.history (plan.count - 1) 0 < (sp.eStop + 1 : ℚ) := by
+    rw [mkPlan_history_eq]; exact heStop
+  have hv' : plan.history (plan.count - 1) 1 < (sp.vStop + 1 : ℚ) := by
+    rw [mkPlan_history_eq]; exact hvStop
+  have hwide : ∀ i : Fin plan.count,
+      HelperSource.WidthGuard (plan.bank i) 179516 M.overhead.toNat (plan.reserve i) := by
+    intro i
+    have hm : sp.stages[i.val]'i.isLt ∈ sp.stages := List.getElem_mem i.isLt
+    have hv := hall _ hm
+    simp only [stageValid, Bool.and_eq_true] at hv
+    have hwg : (sp.stages[i.val]'i.isLt).1.shape.B * (131071 - loBound) <
+        (sp.stages[i.val]'i.isLt).1.shape.m * 179516 - 2 * hiBound * (sp.stages[i.val]'i.isLt).2 := by
+      have h' := Nat.blt_eq.mp hv.2
+      simp only [Nat.mul_eq, Nat.sub_eq] at h'
+      omega
+    have hb : plan.bank i = (sp.stages[i.val]'i.isLt).1 := by
+      change stageBank sp.stages i.val = _; unfold stageBank; rw [getD_eq_get _ _ i.isLt]
+    have hr : plan.reserve i = (sp.stages[i.val]'i.isLt).2 := by
+      change stageRes sp.stages i.val = _; unfold stageRes; rw [getD_eq_get _ _ i.isLt]
+    rw [hb, hr]
+    exact widthGuard_of_endpoints _ _ _ lo hi hwg
+  have hrows' : ∀ i : Fin plan.count, ∃ Q : Jet, ¬ G ∣ Q ∧ K1_14_2_2.RowCaps Q (plan.bank i).shape ∧
+      ∀ γ ∈ T, DifferentialContact.Native (RingHom.ker (K1_14_2.jetMarkHom (M.label γ) (F.scalar γ)))
+        (plan.reserve i + 1) Q := by
+    intro i
+    have hm : sp.stages[i.val]'i.isLt ∈ sp.stages := List.getElem_mem i.isLt
+    have hb : plan.bank i = (sp.stages[i.val]'i.isLt).1 := by
+      change stageBank sp.stages i.val = _; unfold stageBank; rw [getD_eq_get _ _ i.isLt]
+    have hr : plan.reserve i = (sp.stages[i.val]'i.isLt).2 := by
+      change stageRes sp.stages i.val = _; unfold stageRes; rw [getD_eq_get _ _ i.isLt]
+    rw [hb,hr]
+    rcases hrows _ hm with ⟨Q,hQ,avoid⟩|mark
+    · refine ⟨Q,avoid,K1_14_1.evaluated_shape Crt (word M) hQ,?_⟩
+      have wide := hwide i
+      rw [hb,hr] at wide
+      intro γ hγ
+      exact Far6969RescueGeometry.contact_at_mark F Crt noPole residues hQ
+        (FreeSource.buffered_fit _ 179516 _ _ wide) γ (sub hγ)
+    exact mark
+  exact Koala6978.Band78.RescueCore.normal_piece_of_marked henvJB F Crt plan sp.a sp.s
+    sp.fee sp.eStop sp.vStop τ sc ha2 hs0 hchar rfl ht0 ht1 hrb hfee' hcred he' hv'
+    (hi.trans hhi2428) noPole residues prime slope hjd hsd sub roots hrows'
+
+#print axioms normal_piece_of_marked_spec
+
 /-- **Universal `EarlyPrice` cardinality bound from ANY kernel-checked `EarlySpec`!** -/
-theorem early_card_of_spec {loBound hiBound : ℕ} (hhi2428 : hiBound ≤ 2575)
+theorem early_card_of_spec {loBound hiBound : ℕ} (hhi2428 : hiBound ≤ 2619)
     {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
     (sp : EarlySpec) (hok : sp.ok loBound hiBound = true)
@@ -1197,7 +1334,7 @@ theorem early_card_of_spec {loBound hiBound : ℕ} (hhi2428 : hiBound ≤ 2575)
     (hjd : jetDegree G ≤ sp.a) (hsd : seedDegree G ≤ sp.s)
     (hrows : ∀ st ∈ sp.stages,
       ∃ Q ∈ evaluated Crt (word M) st.1.shape
-        (HelperSource.cutoffCount st.1.shape 179555 M.overhead.toNat st.2 - 1), ¬ G ∣ Q) :
+        (HelperSource.cutoffCount st.1.shape 179516 M.overhead.toNat st.2 - 1), ¬ G ∣ Q) :
     (Γ.filter (fun γ => jetAt G (M.label γ) (F.scalar γ) = 0)).card ≤ sp.totalCap := by
   unfold EarlySpec.ok planHeaderOk at hok
   dsimp only at hok
@@ -1210,7 +1347,7 @@ theorem early_card_of_spec {loBound hiBound : ℕ} (hhi2428 : hiBound ≤ 2575)
   replace ha2 : 2 ≤ sp.a := Nat.le_of_ble_eq_true ha2
   replace ha7 : sp.a ≤ 7 := Nat.le_of_ble_eq_true ha7
   replace hs0 : 0 < sp.s := Nat.blt_eq.mp hs0
-  replace hs56 : sp.s ≤ 74 := Nat.le_of_ble_eq_true hs56
+  replace hs56 : sp.s ≤ 78 := Nat.le_of_ble_eq_true hs56
   replace hchar : (2 * sp.a - 1) * sp.s < K1.p := Nat.blt_eq.mp hchar
   replace hi0 : fastInitCap sp.stages sp.a sp.s 0 < K1.p := Nat.blt_eq.mp hi0
   replace hi1 : fastInitCap sp.stages sp.a sp.s 1 < K1.p := Nat.blt_eq.mp hi1
@@ -1223,15 +1360,15 @@ theorem early_card_of_spec {loBound hiBound : ℕ} (hhi2428 : hiBound ≤ 2575)
   replace hsden : 0 < sp.scaleDen := Nat.blt_eq.mp hsden
   have hfee : sp.lossCap + sp.ptCap + fastFixedTail sp.stages sp.a sp.s ≤ sp.fee :=
     Nat.le_of_ble_eq_true hfeeB
-  let sw := (2 * 262144 * 133646 * sp.s + 179555 - 1) / 179555 + 4
-  let ow := ((2 * 262144 * 133646 * (sp.a - 1) * (179555 - 133646) +
-      (262144 - 133646) * 179555) + 179555 * (179555 - 133646) - 1) /
-      (179555 * (179555 - 133646)) + 4
+  let sw := (2 * 262144 * 133690 * sp.s + 179516 - 1) / 179516 + 4
+  let ow := ((2 * 262144 * 133690 * (sp.a - 1) * (179516 - 133690) +
+      (262144 - 133690) * 179516) + 179516 * (179516 - 133690) - 1) /
+      (179516 * (179516 - 133690)) + 4
   have htot : sp.fee + (sw ^ 2 - sp.c0) * sp.eStop + (2 * sw * ow - sp.c1) * sp.vStop ≤ sp.totalCap := by
     have h' := Nat.le_of_ble_eq_true htotB
-    have hsw : Nat.add (Nat.div (Nat.sub (Nat.add (Nat.mul 70068994048 sp.s) 179555) 1) 179555) 4 = sw := rfl
-    have how : Nat.add (Nat.div (Nat.sub (Nat.add (Nat.add (Nat.mul 3216797447749632 (Nat.sub sp.a 1)) 23072458390) 8243190495) 1) 8243190495) 4 = ow := by
-      change (3216797447749632 * (sp.a - 1) + 23072458390 + 8243190495 - 1) / 8243190495 + 4 = _
+    have hsw : Nat.add (Nat.div (Nat.sub (Nat.add (Nat.mul 70092062720 sp.s) 179516) 1) 179516) 4 = sw := rfl
+    have how : Nat.add (Nat.div (Nat.sub (Nat.add (Nat.add (Nat.mul 3212038866206720 (Nat.sub sp.a 1)) 23059548264) 8226500216) 1) 8226500216) 4 = ow := by
+      change (3212038866206720 * (sp.a - 1) + 23059548264 + 8226500216 - 1) / 8226500216 + 4 = _
       dsimp only [ow]; congr 2; congr 1; ring
     rw [hsw, how] at h'
     simp only [Nat.add_eq, Nat.mul_eq, Nat.sub_eq, pow_two] at h' ⊢
@@ -1301,13 +1438,13 @@ theorem early_card_of_spec {loBound hiBound : ℕ} (hhi2428 : hiBound ≤ 2575)
   have hv' : plan.history x.stop 1 < (sp.vStop + 1 : ℚ) := by
     rw [mkPlan_history_eq]; exact hvStop
   have hwide : ∀ i : Fin plan.count,
-      HelperSource.WidthGuard (plan.bank i) 179555 M.overhead.toNat (plan.reserve i) := by
+      HelperSource.WidthGuard (plan.bank i) 179516 M.overhead.toNat (plan.reserve i) := by
     intro i
     have hm : sp.stages[i.val]'i.isLt ∈ sp.stages := List.getElem_mem i.isLt
     have hv := hall _ hm
     simp only [stageValid, Bool.and_eq_true] at hv
     have hwg : (sp.stages[i.val]'i.isLt).1.shape.B * (131071 - loBound) <
-        (sp.stages[i.val]'i.isLt).1.shape.m * 179555 - 2 * hiBound * (sp.stages[i.val]'i.isLt).2 := by
+        (sp.stages[i.val]'i.isLt).1.shape.m * 179516 - 2 * hiBound * (sp.stages[i.val]'i.isLt).2 := by
       have h' := Nat.blt_eq.mp hv.2
       simp only [Nat.mul_eq, Nat.sub_eq] at h'
       omega

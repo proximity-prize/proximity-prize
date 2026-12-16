@@ -377,8 +377,7 @@ theorem discount_ok {a : Shape} {T q c z : ℕ} (ix : Stored a T q c z)
           unfold Koala6984.Shift.count at hh
           omega
         unfold Koala6986.Promote.gain Koala6986.Promote.credit
-        exact Nat.sub_le_sub_right (Nat.add_le_add hle
-          (Nat.div_le_div_right (Nat.mul_le_mul_left 3 (min_le_min le_rfl hle)))) _
+        exact Nat.sub_le_sub_right hle _
     · exact ⟨by simp [discount,hz],Or.inl (by simp [discount,hz])⟩
 
 theorem layer_tests (a : Shape) (α : Geom) (T t : ℕ) (ht : T≤a.b+a.j)

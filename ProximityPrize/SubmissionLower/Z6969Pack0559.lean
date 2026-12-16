@@ -122,17 +122,17 @@ open HighCore82258_3 (envelope_caps)
 open Lower6960.Far6969RescueGeometry (proper_cut)
 open scoped Classical BigOperators
 
-def terminalCutoff:ℕ:=terminalShape.m*179555-1
+def terminalCutoff:ℕ:=terminalShape.m*179516-1
 def TerminalFits (s:Shape):Prop:=
   0<s.m ∧ s.B≤terminalShape.B ∧ s.J≤terminalShape.J ∧ s.U≤terminalShape.U
 def TerminalPass {h:ℕ} {D:PoleData h} (Crt:CRTLift D) (w:I→L) (J:Ideal Ambient):Prop:=
-  ∀ s,TerminalFits s → ∀ P∈evaluated Crt w s (s.m*179555-1),toJet P∈J
+  ∀ s,TerminalFits s → ∀ P∈evaluated Crt w s (s.m*179516-1),toJet P∈J
 
 /-- A parent that fails any terminal bank provides a proper row inside
 the single envelope used by the geometric cut bill. -/
 theorem terminal_failure {h:ℕ} {D:PoleData h} (Crt:CRTLift D) (w:I→L)
     {J:Ideal Ambient} (failed: ¬ TerminalPass Crt w J) :
-    ∃ (s:Shape) (P:Jet),0<s.m ∧ P∈evaluated Crt w s (s.m*179555-1) ∧
+    ∃ (s:Shape) (P:Jet),0<s.m ∧ P∈evaluated Crt w s (s.m*179516-1) ∧
       RowCaps P terminalShape ∧ toJet P∉J:=by
   classical
   unfold TerminalPass at failed
@@ -144,7 +144,7 @@ theorem terminal_failure {h:ℕ} {D:PoleData h} (Crt:CRTLift D) (w:I→L)
   exact ⟨b.trans sb,v.trans sj,u.trans su⟩
 
 def SurfacePass {h:ℕ} {D:PoleData h} (Crt:CRTLift D) (w:I→L) (q:Surface):Prop:=
-  ∀ s,TerminalFits s → ∀ P∈evaluated Crt w s (s.m*179555-1),P∈q.asIdeal
+  ∀ s,TerminalFits s → ∀ P∈evaluated Crt w s (s.m*179516-1),P∈q.asIdeal
 
 theorem SurfacePass.original {h:ℕ} {D:PoleData h} {Crt:CRTLift D} {w:I→L}
     {q:Surface} (pass:SurfacePass Crt w q) :
@@ -152,8 +152,8 @@ theorem SurfacePass.original {h:ℕ} {D:PoleData h} {Crt:CRTLift D} {w:I→L}
   pass terminalShape ⟨by decide,le_rfl,le_rfl,le_rfl⟩
 
 open Prefix6969Rates (endpointDegree)
-def lambda:ℚ:= ((262144:ℚ) / 179555) * endpointDegree
-def mu:ℚ:= ((262144 - endpointDegree:ℕ):ℚ) / (179555 - endpointDegree:ℕ)
+def lambda:ℚ:= ((262144:ℚ) / 179516) * endpointDegree
+def mu:ℚ:= ((262144 - endpointDegree:ℕ):ℚ) / (179516 - endpointDegree:ℕ)
 open Prefix6969Rates (curveMarks mem_curveMarks curve_tariff rated_curve_count fixedFee fixed_count
   persistentTotal persistentTop siteRatio density endpointDegree)
 open P1_7_4_3 (mix)
@@ -201,7 +201,7 @@ open K1_14_2_5 (clear_equation factor_cover)
 open K1_14_3_6 (power totalCap topCap)
 open scoped Classical BigOperators
 
-private abbrev agreement : ℕ := 179555
+private abbrev agreement : ℕ := 179516
 private abbrev blockLength : ℕ := 262144
 abbrev endpointDegree : ℕ := 133894
 
@@ -301,7 +301,7 @@ private theorem rho_at_endpoint {d : ℕ} (hl : 131071 ≤ d) (hh : d ≤ 133894
     have hp : (0 : ℚ) < ((agreement - d : ℕ) : ℚ) := by exact_mod_cast Nat.sub_pos_of_lt hdA
     apply (div_le_iff₀ hp).mpr
     rw [Nat.cast_sub hdN, Nat.cast_sub hdA.le]
-    change (262144 : ℚ) - d ≤ 17 * ((179555 : ℚ) - d)
+    change (262144 : ℚ) - d ≤ 17 * ((179516 : ℚ) - d)
     have hQ : (d : ℚ) ≤ 133894 := by exact_mod_cast hh
     linarith only [hQ]
   have hDensity : 1 ≤ density := by

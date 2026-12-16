@@ -26,7 +26,7 @@ open K1_13_6 (GenericField)
 open Koala6978.Jet4 (jetPoint5)
 open Proof04 (up chartSlices R₀)
 open Part23 (five Slices Upper)
-variable {s:Scalar} {Δ Γ:Labels} {F:Row 4} {u:Three} {b j:ℕ} {w:I → K}
+variable {s:Scalar} {Δ Γ:Labels} {F:Row 4} {u:Solve14.SectionData} {b j:ℕ} {w:I → K}
 
 theorem point_prime (s:Scalar) (a:K): (point s a).IsPrime:=RingHom.ker_isPrime _
 
@@ -115,7 +115,7 @@ structure Residual (s:Scalar) (Δ:Labels) (F:Row 4)
   long: ∀ a ∈ Δ,∀ P:Ideal Five,P.IsPrime → graph F ≤ P → 4 ≤ P.height →
     P < point s a → ∃ y ∈ W,y ∉ P
 
-theorem section_contains_graph (F:Row 4) (u:Three):graph F ≤ sectionOf F u:=by
+theorem section_contains_graph (F:Row 4) (u:Solve14.SectionData):graph F ≤ sectionOf F u:=by
   intro x hx
   obtain ⟨n,hn⟩:=Proof04.mem_sat.mp hx
   exact Proof04.mem_sat.mpr ⟨n,Ideal.mem_sup_left hn⟩
@@ -131,10 +131,10 @@ theorem isolate {hb:2 ≤ b} {hj:3 ≤ j}
     {p q:ℕ} (hs:Tests (chartSlices GenericField hb hj) s Δ L p)
     (hl:Tests (chartSlices GenericField hb hj) s Δ W q) :
     ∃ x ∈ L,∃ y ∈ W,∀ a ∈ Δ,
-      (inter (lifted F) (derived F) (up (up u)) x y).IsMinimalPrime (point s a):=by
+      (inter (lifted F) (derived F) (u.eqn) x y).IsMinimalPrime (point s a):=by
   let J:=sectionOf F u
   have ht (P:Ideal Five) (hP:J.IsMinimalPrime P):P.height = 3:=
-    (geo.sizes.sectionPrimes P (Ideal.mem_minimalPrimesFinset.mpr hP)).1
+    geo.sizes.sectionPrimes P (Ideal.mem_minimalPrimesFinset.mpr hP)
   have hg:graph F ≤ J:=section_contains_graph F u
   obtain ⟨x,hx,hx'⟩:=choose_test L J (fun P => ∃ a ∈ Δ,P ≤ point s a)
     (fun P hP ⟨a,ha,h⟩ => rest.short a ha P hP.isPrime (hg.trans hP.le) (ht P hP) h)
@@ -183,22 +183,22 @@ theorem pay_residual {hb:2 ≤ b} {hj:3 ≤ j}
     (hm:Part19.Messages6979 w Δ s)
     (geo:Geometry F u hb hj) (inc: ∀ a ∈ Δ,Through s F u a)
     {L W:Submodule GenericField Five} (rest:Residual s Δ F L W)
-    (hs:Tests (chartSlices GenericField hb hj) s Δ L 138730)
-    (hl:Tests (chartSlices GenericField hb hj) s Δ W 145105) :
-    (Δ.card:ℝ) ≤ R₀ b j * 138730 * 145105:=by
+    (hs:Tests (chartSlices GenericField hb hj) s Δ L 139125)
+    (hl:Tests (chartSlices GenericField hb hj) s Δ W 146025) :
+    (Δ.card:ℝ) ≤ u.cost b j * 139125 * 146025:=by
   obtain ⟨x,hx,y,hy,hmin⟩:=isolate geo inc rest hs hl
-  have bound (m:ℕ) (ho: ∀ a ∈ Δ,up (up u) ∈ point s a ^ m):=
+  have bound (m:ℕ) (ho: ∀ a ∈ Δ,u.eqn ∈ point s a ^ m):=
     two_tests (m:=m) (one_chart hb hj) geo.lowerUpper
-      (by decide:0 < 138730) (by decide:0 < 145105) (hs.cost x hx) (hl.cost y hy)
+      (by decide:0 < 139125) (by decide:0 < 146025) (hs.cost x hx) (hl.cost y hy)
       (jets_inj hm) (fun a ha => (inc a ha).2.1) hmin ho
-  have hh: ∀ a ∈ Δ,up (up u) ∈ point s a ^ contactOrder87:=by
+  have hh: ∀ a ∈ Δ,u.eqn ∈ point s a ^ contactOrder87:=by
     unfold Through at inc
     generalize (contactOrder87:ℕ) = n at inc ⊢
     exact fun a ha => (inc a ha).2.2.1
   generalize he: (contactOrder87:ℕ) = m at hh
   have h:=bound m hh
   rw [← he] at h
-  rcases contactOrder87_cases with h87 | h87 <;> rw [h87] at h <;> norm_num only [Nat.cast_ofNat] at h <;> linarith only [h]
+  rcases contactOrder87_cases with h87 | h87 | h87 | h87 | h87 <;> rw [h87] at h <;> norm_num only [Nat.cast_ofNat] at h <;> linarith only [h]
 
 end
 end Koala6979.Solve14

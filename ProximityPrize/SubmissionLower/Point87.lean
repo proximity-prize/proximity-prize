@@ -75,7 +75,7 @@ variable {prof : Profile} {u deleted} {M : Model u deleted} {Γ} {F : Family M �
     {R : Rows prof F Crt}
 
 def ptCap87 (k:Fin 4):ℕ:=
-  if k=1 then 59238 else if k=2 then 264650 else ptCap k
+  if k=1 then 83804 else if k=2 then 370804 else ptCap k
 
 theorem point_bound87 (Xr:Root R) {I} (h:I∈batch Xr) (nd:¬dual I) :
     ∀ k,sectionDegree I k ≤ ptCap87 k:=by
@@ -88,15 +88,15 @@ theorem point_bound87 (Xr:Root R) {I} (h:I∈batch Xr) (nd:¬dual I) :
   intro k
   by_cases h1:k=1
   · subst k
-    have h':9*sectionDegree I 1 ≤ 2*77*3462:=
+    have h':9*sectionDegree I 1 ≤ 2*73*5166:=
       mom 1 1 (Or.inl ⟨rfl,rfl⟩) (by decide) (by decide) (by decide) (by decide)
-    change sectionDegree I 1 ≤ 59238
+    change sectionDegree I 1 ≤ 83804
     omega
   by_cases h2:k=2
   · subst k
-    have h':9*sectionDegree I 2 ≤ 2*344*3462:=
+    have h':9*sectionDegree I 2 ≤ 2*323*5166:=
       mom 2 0 (Or.inr ⟨rfl,rfl⟩) (by decide) (by decide) (by decide) (by decide)
-    change sectionDegree I 2 ≤ 264650
+    change sectionDegree I 2 ≤ 370804
     omega
   simpa only [ptCap87,ite_eq_right h1,ite_eq_right h2] using point_bound Xr h k
 

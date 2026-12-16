@@ -27,14 +27,43 @@ open Koala6978.Mid80
 open scoped Classical
 
 structure Catalogue (m : Book) (mWidY g : ℕ) : Prop where
-  grp34 : ∀ a : ℕ, 0 < a → a ≤ 7 → Tail env 2401 2575 target m mWidY g 34 37 15 a 0
-  grp38 : ∀ a : ℕ, 0 < a → a ≤ 6 → Tail env 2401 2575 target m mWidY g 38 44 16 a 0
-  grp45 : ∀ a : ℕ, 0 < a → a ≤ 5 → Tail env 2401 2575 target m mWidY g 45 51 16 a 0
-  grp52 : ∀ a : ℕ, 0 < a → a ≤ 5 → Tail env 2401 2575 target m mWidY g 52 57 19 a 0
-  grp58 : ∀ a : ℕ, 0 < a → a ≤ 5 → Tail env 2401 2575 target m mWidY g 58 63 20 a 0
-  grpSix : Tail env 2401 2575 target m mWidY g 45 49 6 6 0
-  grpTall : Tail env 2401 2575 target m mWidY g 64 100 5 5 0
-  grp64 : ∀ a : ℕ, 0 < a → a ≤ 4 → Tail env 2401 2575 target m mWidY g 64 g 20 a 0
+  p33_1 : Tail env 2394 2619 target m mWidY g 33 37 9 1 0
+  p33_2 : Tail env 2394 2619 target m mWidY g 33 37 9 2 0
+  p33_3 : Tail env 2394 2619 target m mWidY g 33 37 9 3 0
+  p33_4 : Tail env 2394 2619 target m mWidY g 33 37 9 4 0
+  p33_5 : Tail env 2394 2619 target m mWidY g 33 37 9 5 0
+  p38_1 : Tail env 2394 2619 target m mWidY g 38 41 13 1 0
+  p38_2 : Tail env 2394 2619 target m mWidY g 38 41 13 2 0
+  p38_3 : Tail env 2394 2619 target m mWidY g 38 41 13 3 0
+  p38_4 : Tail env 2394 2619 target m mWidY g 38 41 13 4 0
+  p38_5 : Tail env 2394 2619 target m mWidY g 38 41 13 5 0
+  p42_1 : Tail env 2394 2619 target m mWidY g 42 44 16 1 0
+  p42_2 : Tail env 2394 2619 target m mWidY g 42 44 16 2 0
+  p42_3 : Tail env 2394 2619 target m mWidY g 42 44 16 3 0
+  p42_4 : Tail env 2394 2619 target m mWidY g 42 44 16 4 0
+  p42_5 : Tail env 2394 2619 target m mWidY g 42 44 16 5 0
+  p45_1 : Tail env 2394 2619 target m mWidY g 45 900 21 1 0
+  p45_2 : Tail env 2394 2619 target m mWidY g 45 47 16 2 0
+  p48_2 : Tail env 2394 2619 target m mWidY g 48 49 18 2 0
+  p50_2 : Tail env 2394 2619 target m mWidY g 50 50 19 2 0
+  p51_2 : Tail env 2394 2619 target m mWidY g 51 900 18 2 0
+  p45_3 : Tail env 2394 2619 target m mWidY g 45 58 17 3 0
+  p59_3 : Tail env 2394 2619 target m mWidY g 59 900 16 3 0
+  p45_4 : Tail env 2394 2619 target m mWidY g 45 47 14 4 0
+  p48_4 : Tail env 2394 2619 target m mWidY g 48 57 12 4 0
+  p58_4 : Tail env 2394 2619 target m mWidY g 58 63 10 4 0
+  p64_4 : Tail env 2394 2619 target m mWidY g 64 70 10 4 0
+  p71_4 : Tail env 2394 2619 target m mWidY g 71 900 8 4 0
+  p45_5 : Tail env 2394 2619 target m mWidY g 45 49 11 5 0
+  p50_5 : Tail env 2394 2619 target m mWidY g 50 54 9 5 0
+  p55_5 : Tail env 2394 2619 target m mWidY g 55 63 8 5 0
+  p64_5 : Tail env 2394 2619 target m mWidY g 64 69 7 5 0
+  p70_5 : Tail env 2394 2619 target m mWidY g 70 80 7 5 0
+  p81_5 : Tail env 2394 2619 target m mWidY g 81 900 6 5 0
+  p33_6 : Done env 2394 2619 target m mWidY g ⟨33,54,17,6,0,some 159⟩
+  p55_6 : Tail env 2394 2619 target m mWidY g 55 60 7 6 0
+  p61_6 : Tail env 2394 2619 target m mWidY g 61 63 6 6 0
+  p64_6 : Tail env 2394 2619 target m mWidY g 64 77 6 6 0
 
 end
 end Koala6978.Mid80.Books

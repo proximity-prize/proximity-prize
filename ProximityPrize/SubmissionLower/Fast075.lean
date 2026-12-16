@@ -1250,12 +1250,12 @@ theorem original_kernel {q : ℕ} {g : ℤ} {f : Plane}
     apply bind₁_mem_restrictWeightedOrder _ (hf 0).2
     intro i
     fin_cases i <;> apply X_mem_restrictWeightedOrder <;> decide
-  have hQo : f ∈ restrictWeightedOrder qOrdinary ((residualDegree q : ℤ) - 1134).toNat := by
+  have hQo : f ∈ restrictWeightedOrder qOrdinary ((residualDegree q : ℤ) - 1150).toNat := by
     rw [← undo_Q f]
     apply bind₁_mem_restrictWeightedOrder _ (hf 1).1
     intro i
     fin_cases i <;> apply X_mem_restrictWeightedOrder <;> decide
-  have hQw : f ∈ restrictWeightedOrder qTangent (2 * (residualDegree q : ℤ) - 2268).toNat := by
+  have hQw : f ∈ restrictWeightedOrder qTangent (2 * (residualDegree q : ℤ) - 2300).toNat := by
     rw [← undo_Q f]
     apply bind₁_mem_restrictWeightedOrder _ (hf 1).2
     intro i
@@ -1268,7 +1268,7 @@ theorem original_kernel {q : ℕ} {g : ℤ} {f : Plane}
     have ho := mem_restrictWeightedOrder.mp hQo e he
     have hw := mem_restrictWeightedOrder.mp hQw e he
     change e.weight degreeWeight = residualDegree q ∧ -g ≤ (e.weight Fin.val : ℤ) ∧
-      e.weight Fin.val ≤ 2268 ∧ e 2 ≤ 1134
+      e.weight Fin.val ≤ 2300 ∧ e 2 ≤ 1150
     rw [degree_weight] at hdeg
     simp [Finsupp.weight_eq_sum, Fin.sum_univ_three, smul_eq_mul, Nat.mul_comm] at hn ho hw ⊢
     omega
@@ -4776,7 +4776,7 @@ private def fullPowers (q k : ℕ) : Powers :=
 private theorem sum_powers (n : ℕ) (f : Fin 6 → ℤ) :
     (∑ i, (factorPowers n i : ℤ) * f i) = (n : ℤ) * f 4 := by
   simp [factorPowers]
-private theorem shifted_kernel (q n : ℕ) (g : ℤ) (hq : q < 1135) (hg : 0 ≤ g)
+private theorem shifted_kernel (q n : ℕ) (g : ℤ) (hq : q < 1151) (hg : 0 ≤ g)
     (hn : n ≤ q) (ht : 0 ≤ planeOrder q g - 2 * (n : ℤ)) :
     kernelLower (remainingDegree q (factorPowers n)) (remainingFlag q g (factorPowers n)) =
       triangular ((q : ℤ) - n + 1) - weightCost (planeOrder q g - 2 * (n : ℤ)) := by
@@ -4786,14 +4786,14 @@ private theorem shifted_kernel (q n : ℕ) (g : ℤ) (hq : q < 1135) (hg : 0 ≤
     simp [factorDegree]
   have hP : remainingFlag q g (factorPowers n) 0 = ⟨0, -g⟩ := by
     simp [remainingFlag, sum_powers, initialFlag, factorFlag]
-  have hQ : remainingFlag q g (factorPowers n) 1 = ⟨(q : ℤ) - 1134, 2 * (q : ℤ) - 2268⟩ := by
+  have hQ : remainingFlag q g (factorPowers n) 1 = ⟨(q : ℤ) - 1150, 2 * (q : ℤ) - 2300⟩ := by
     simp [remainingFlag, sum_powers, initialFlag, factorFlag, hd]
   have hO : remainingFlag q g (factorPowers n) 2 = ⟨-(n : ℤ), planeOrder q g - 2 * (n : ℤ)⟩ := by
     simp [remainingFlag, sum_powers, initialFlag, factorFlag, mul_comm]
   rw [kernelLower, hd']
   simp only [show ¬ ((q : ℤ) - n) < 0 by omega, ite_false, Fin.sum_univ_three, hP, hQ, hO,
     colength_zero (a := 0) (w := -g) (by omega) (by omega),
-    colength_zero (a := (q : ℤ) - 1134) (w := 2 * (q : ℤ) - 2268) (by omega) (by omega),
+    colength_zero (a := (q : ℤ) - 1150) (w := 2 * (q : ℤ) - 2300) (by omega) (by omega),
     colength_cost (a := -(n : ℤ)) (by omega) ht, zero_add]
 private theorem cast_toNat_le {a b : ℤ} (hab : a ≤ b) (hb : 0 ≤ b) :
     (a.toNat : ℤ) ≤ b := by
@@ -4815,7 +4815,7 @@ private theorem block_le_of_shifted (q : ℕ) (g : ℤ) (p : Powers) (r : ℤ) (
   simp only [blockBound, ht, ite_false]
   apply cast_toNat_le _ hr
   exact (sub_le_sub_left ((le_max_right _ _).trans (le_max_right _ _)) _).trans h
-private theorem block_le_cumulative (q k : ℕ) (hq : q < 1135) :
+private theorem block_le_cumulative (q k : ℕ) (hq : q < 1151) :
     (blockBound q (offset k) (fullPowers q k) : ℤ) ≤
       cumulative q (planeOrder q (offset k) - 1) - cumulative q (-offset k - 1) := by
   let g := offset k
@@ -4825,11 +4825,11 @@ private theorem block_le_cumulative (q k : ℕ) (hq : q < 1135) :
   have hq0 : (0 : ℤ) ≤ q := by positivity
   have hc : columnCount q g = triangular ((q : ℤ) + 1) - cumulative q (-g - 1) := by
     have hd : residualDegree q = q := min_eq_left (by omega)
-    have hg : -g - 1 ≤ 2268 := by dsimp [g, offset]; omega
+    have hg : -g - 1 ≤ 2300 := by dsimp [g, offset]; omega
     unfold columnCount
     rw [hd, min_eq_right hg]
-    change cumulative (q : ℤ) 2268 - cumulative q (-g - 1) = _
-    rw [cumulative_full hq0 (by omega : 2 * (q : ℤ) ≤ 2268)]
+    change cumulative (q : ℤ) 2300 - cumulative q (-g - 1) = _
+    rw [cumulative_full hq0 (by omega : 2 * (q : ℤ) ≤ 2300)]
   by_cases hhigh : 2 * (q : ℤ) < t
   · rw [cumulative_full hq0 (by omega), ← hc]
     exact block_le_columns _ _ _ (by rw [hc]; exact sub_nonneg.mpr (cumulative_bounds hq0 _).2)
@@ -4879,25 +4879,25 @@ private theorem sum_reverse (d : ℤ) (n N : ℕ) (hn : n ≤ N) :
       congr 1
       omega
 private def gradeLimit (q : ℕ) : ℤ := (5000 - (q : ℤ)) * triangular ((q : ℤ) + 1)
-private theorem grade_le_limit (q : ℕ) (hq : q < 1135) :
+private theorem grade_le_limit (q : ℕ) (hq : q < 1151) :
     (gradeBound fullPowers q : ℤ) ≤ gradeLimit q := by
   rw [gradeBound, Nat.cast_sum]
   calc
-    _ ≤ ∑ k ∈ Finset.range 7268,
+    _ ≤ ∑ k ∈ Finset.range 7300,
         (cumulative (q : ℤ) (planeOrder q (offset k) - 1) - cumulative (q : ℤ) (-offset k - 1)) :=
       Finset.sum_le_sum fun k _ => block_le_cumulative q k hq
     _ = gradeLimit q := by
-      have hp (k : ℕ) : planeOrder q (offset k) - 1 = ((7268 - q : ℕ) : ℤ) - 1 - k := by
+      have hp (k : ℕ) : planeOrder q (offset k) - 1 = ((7300 - q : ℕ) : ℤ) - 1 - k := by
         unfold planeOrder offset
         omega
-      have hm (k : ℕ) : -offset k - 1 = ((2268 : ℕ) : ℤ) - 1 - k := by
+      have hm (k : ℕ) : -offset k - 1 = ((2300 : ℕ) : ℤ) - 1 - k := by
         unfold offset
         omega
       simp_rw [hp, hm]
       rw [Finset.sum_sub_distrib, sum_reverse _ _ _ (Nat.sub_le _ _),
-        sum_reverse _ _ _ (by omega : 2268 ≤ 7268),
-        show 7268 - q = 2268 + (5000 - q) by omega, Finset.sum_range_add, add_sub_cancel_left]
-      have hfull (k : ℕ) : cumulative (q : ℤ) ((2268 + k : ℕ) : ℤ) =
+        sum_reverse _ _ _ (by omega : 2300 ≤ 7300),
+        show 7300 - q = 2300 + (5000 - q) by omega, Finset.sum_range_add, add_sub_cancel_left]
+      have hfull (k : ℕ) : cumulative (q : ℤ) ((2300 + k : ℕ) : ℤ) =
           triangular ((q : ℤ) + 1) := cumulative_full (by omega) (by omega)
       simp_rw [hfull]
       simp [gradeLimit, Nat.cast_sub (show q ≤ 5000 by omega)]
@@ -4912,11 +4912,11 @@ private theorem sum_grade_limit (n : ℕ) :
     linear_combination 12 * (5000 - (n : ℤ)) * ht
 theorem proof : K1_13_4_2_2.c3 := by
   refine ⟨fullPowers, ?_⟩
-  have h : (∑ q ∈ Finset.range 1135, gradeLimit q) = 1013862771140 := by
-    have hs := sum_grade_limit 1135
+  have h : (∑ q ∈ Finset.range 1151, gradeLimit q) = 1054250623200 := by
+    have hs := sum_grade_limit 1151
     norm_num only [Nat.cast_ofNat, Int.reduceAdd, Int.reduceMul, Int.reduceSub] at hs
     omega
-  have hsum := Finset.sum_le_sum (s := Finset.range 1135)
+  have hsum := Finset.sum_le_sum (s := Finset.range 1151)
     (fun q hq => grade_le_limit q (Finset.mem_range.mp hq))
   rw [← Nat.cast_sum, h] at hsum
   exact_mod_cast hsum

@@ -102,7 +102,7 @@ theorem interval (u : ℕ → ℤ) (a l : ℕ) (hc : Curved u a (a+l)) :
   linarith only [hi]
 
 theorem kill526 (u : ℕ → ℤ) (hc : Curved u 0 526)
-    (h0 : u 0 ≤ 1911342284634230) (h1 : u 526 = 0) :
+    (h0 : u 0 ≤ 1857289729142357) (h1 : u 526 = 0) :
     ∑ i ∈ range 526, u i < 693715416538454622 := by
   have h := interval u 0 526 hc
   simp only [Nat.zero_add, t, cost, h1] at h

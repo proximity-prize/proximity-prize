@@ -18,7 +18,7 @@ open scoped Polynomial Classical
   exact UniqueFactorizationMonoid.toNormalizedGCDMonoid Seeds
 
 theorem split89 (n : ℕ) {f : Equation} (pr : f.IsPrimitive)
-    (lo : 34 ≤ f.natDegree) (hi : f.natDegree ≤ 44) (le : f.natDegree ≤ n) :
+    (lo : 34 ≤ f.natDegree) (hi : f.natDegree ≤ 46) (le : f.natDegree ≤ n) :
     ∃ H R : Equation, f=H*R ∧ R.natDegree ≤ 33 ∧
       (H.natDegree ≤ 33 ∨ (34 ≤ H.natDegree ∧ Irreducible H)) := by
   induction n generalizing f with
@@ -57,7 +57,7 @@ theorem split89 (n : ℕ) {f : Equation} (pr : f.IsPrimitive)
 
 theorem projected_factor89 {parents : Finset Surface} (geo : ∀ q ∈ parents, Parent q)
     {f H B : Equation} (pr : ProjectedProduct parents f) (eq : f=H*B)
-    (ir : Irreducible H) (de : 34 ≤ H.natDegree) :
+    (ir : Irreducible H) (de : 33 ≤ H.natDegree) :
     ∃ q ∈ parents, ProjectedProduct {q} H ∧ Irreducible (H.map (algebraMap Seeds SeedField)) := by
   have hp := isPrimitive_of_dvd pr.primitive (show H∣f from ⟨B,eq⟩)
   have bp := isPrimitive_of_dvd pr.primitive (show B∣f from ⟨H,eq.trans (mul_comm ..)⟩)

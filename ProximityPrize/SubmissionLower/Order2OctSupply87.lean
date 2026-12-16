@@ -28,7 +28,7 @@ theorem evaluated2_sum_ge_clip87 {h : ℕ} (hpos : 0 < h) (hchar : h < K1.p) (hh
     (hx : x ≤ U) (hw : rawWidthCond2 h B J W) :
     area3 U x x * rawSlotVolume2 h B J W ≤
       Fintype.card I * (area3 U x x * peelLB 2 m B J) +
-      2 * h * (x + 1) * moment89 B J +
+      2 * h * (x + 1) * momentN B J +
       ∑ k ∈ Finset.range (W + 1), Module.finrank FX (evaluated2 Crt word m B J U k) := by
   let A := contacted2 h word m B J 0 W
   let V := (insertSeeds (h:=h) (m:=m) (B:=B) (J:=J) (U:=U) (W:=W) (x:=x) (word:=word)).range

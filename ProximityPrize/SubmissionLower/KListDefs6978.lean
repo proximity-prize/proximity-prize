@@ -5,12 +5,12 @@ set_option linter.constructorNameAsVariable false
 set_option maxRecDepth 24000
 set_option Elab.async false
 
-/-! Scalar list definitions and chart-geometry helpers at agreement 179,574
-using the Hall-cut order-two source `small6978 = (77, 105, 32, 14)`. -/
+/-! Scalar list definitions and chart-geometry helpers at agreement 179,516
+using the full-box order-two source `small6978 = (82, 112, 35, 16)`. -/
 
 namespace Koala6978.Profile
-abbrev agreement : ℕ := 179555
-abbrev listCap : ℕ := 106671454772509
+abbrev agreement : ℕ := 179516
+abbrev listCap : ℕ := 109467129334998
 end Koala6978.Profile
 
 section Z6978KListDefs
@@ -25,38 +25,50 @@ open P5_8 (Jn Equation bo8 Moments donorCaps donor_shape ke chartOpen tW)
 open scoped BigOperators
 
 abbrev A := Profile.agreement
-abbrev donorMargin : ℕ := 21537833171793340
+abbrev donorMargin : ℕ := 20628476808423340
 abbrev small : Source := Koala6978.ScalarSource.small6978
 abbrev small_shape : Rz small := Koala6978.ScalarSource.small6978_shape
-def smallCaps : Jn := ⟨105, 32, 14⟩
-def chartCaps : Jn := ⟨a₀ small, D small, e small⟩
-def properDegree (a : Jn) : ℕ :=
-  tW (smallCaps.wD a).repair (donorCaps.wD a).repair chartCaps
-def componentCap (a : Jn) : ℕ := (105 - a.B) * (6251 - a.B)
+def smallCaps : Jn := ⟨112, 35, 16⟩
+def residual (a : Jn) : Source :=
+  if 16 ≤ a.B ∧ 6 ≤ a.J ∧ 2 ≤ a.C then ⟨1, 96, 29, 14, ∅⟩ else small
 
-structure ProperCharts6978 (L R : BL 2) where
+theorem residual_shape (a : Jn) : Rz (residual a) := by
+  unfold residual
+  split
+  · refine ⟨by decide, by decide, by decide, by decide, by decide, ?_, ?_⟩
+    · simp
+    · simp
+  · exact small_shape
+
+def chartCaps (a : Jn) : Jn :=
+  ⟨a₀ (residual a), D (residual a), e (residual a)⟩
+def properDegree (a : Jn) : ℕ :=
+  tW (smallCaps.wD a).repair (donorCaps.wD a).repair (chartCaps a)
+def componentCap (a : Jn) : ℕ := (112 - a.B) * (6251 - a.B)
+
+structure ProperCharts6978 (profile : Jn) (L R : BL 2) where
   count : ℕ
   component : Fin count → Ideal (BL 2)
   distinct : Function.Injective component
   minimal : ∀ i, component i ∈ (ke L R).minimalPrimes
   bY : Fin count → Chart 2
   den_reg : ∀ i, (bY i).denominator ∉ component i
-  bands : ∀ i, bHP small (bY i).denominator ∧
-    ∀ j, bHP small ((bY i).numerator j)
+  bands : ∀ i, bHP (residual profile) (bY i).denominator ∧
+    ∀ j, bHP (residual profile) ((bY i).numerator j)
   recover : ∀ i x, x ∈ chartOpen (component i) (bY i) →
     ∀ j : Fin 3, awb ((bY i).output x) j.val = x j
 
-def ProperCharts6978.image {L R : BL 2} (F : ProperCharts6978 L R) (i : Fin F.count) :=
+def ProperCharts6978.image {profile : P5_8.Jn} {L R : BL 2} (F : ProperCharts6978 profile L R) (i : Fin F.count) :=
   (F.bY i).output '' chartOpen (F.component i) (F.bY i)
 
-def ProperCharts6978.ideal {L R : BL 2} (F : ProperCharts6978 L R) (i : Fin F.count) :
+def ProperCharts6978.ideal {profile : P5_8.Jn} {L R : BL 2} (F : ProperCharts6978 profile L R) (i : Fin F.count) :
     Ideal jo := vanishingIdeal nU (F.image i)
 
-structure FactorCharts6978 (L R : BL 2) where
+structure FactorCharts6978 (profile : Jn) (L R : BL 2) where
   count : ℕ
   factor : Fin count → Equation
   bKQ : (∏ i, apQ.initial (factor i)) ∣ L
-  charts : ∀ i, ProperCharts6978 (apQ.initial (factor i)) R
+  charts : ∀ i, ProperCharts6978 profile (apQ.initial (factor i)) R
 
 theorem agreement_ok : aRk A := ⟨by decide, by decide, by decide, by decide⟩
 theorem donor_width : bo8.m ≤ bo8.m * A - N * bo8.B := by decide
@@ -82,17 +94,14 @@ theorem donor_surplus (w : Node → K) :
       bo8.m * A * 0x12e20e912 + 0x5e143ee4d6c := by decide
   omega
 
-theorem A9_6978 :
-    0 < chartCaps.C ∧ 2 * chartCaps.C < chartCaps.J ∧ chartCaps.J < chartCaps.B := by
-  have hB : small.B = 105 := rfl
-  have hJ : small.J = 32 := rfl
-  have hC : small.C = 14 := rfl
-  simp only [chartCaps, a₀, D, e, hB, hJ, hC]
-  decide
+theorem A9_6978 (profile : Jn) :
+    0 < (chartCaps profile).C ∧ 2 * (chartCaps profile).C < (chartCaps profile).J ∧ (chartCaps profile).J < (chartCaps profile).B := by
+  unfold chartCaps residual
+  split <;> decide
 
-theorem bct_6978 : chartCaps.C ≤ chartCaps.B ∧ 2 * chartCaps.C ≤ chartCaps.J ∧
-    chartCaps.J ≤ chartCaps.B + chartCaps.C := by
-  obtain ⟨_, hCJ, hJB⟩ := A9_6978
+theorem bct_6978 (profile : Jn) : (chartCaps profile).C ≤ (chartCaps profile).B ∧ 2 * (chartCaps profile).C ≤ (chartCaps profile).J ∧
+    (chartCaps profile).J ≤ (chartCaps profile).B + (chartCaps profile).C := by
+  obtain ⟨_, hCJ, hJB⟩ := A9_6978 profile
   refine ⟨?_, hCJ.le, ?_⟩ <;> omega
 
 end
@@ -226,8 +235,8 @@ private theorem bDL_6978 {L R : BL 2} (hrel : IsRelPrime L R) :
   rw [← map_mul, ← map_mul, Ideal.Quotient.eq, ← mul_sub] at h
   exact Ideal.Quotient.eq.mpr (cancel_cut_6978 hrel h)
 
-theorem component_count_6978 {L R : BL 2} (hL : L ≠ 0)
-    (hrel : IsRelPrime L R) (F : ProperCharts6978 L R) :
+theorem component_count_6978 {profile : P5_8.Jn} {L R : BL 2} (hL : L ≠ 0)
+    (hrel : IsRelPrime L R) (F : ProperCharts6978 profile L R) :
     F.count ≤ L.totalDegree * R.totalDegree := by
   classical
   by_cases he : F.count = 0
@@ -352,7 +361,7 @@ private theorem dH7_6978 {P : Ideal (BL 2)} {T : Chart 2}
   intro y hy
   rw [map_sub, bfV_6978 hy, aII_6978 hy, d2w_6978, eval_X, hT y hy j, sub_self]
 
-theorem enK_6978 {L R : BL 2} (F : ProperCharts6978 L R) (i : Fin F.count) :
+theorem enK_6978 {profile : P5_8.Jn} {L R : BL 2} (F : ProperCharts6978 profile L R) (i : Fin F.count) :
     (F.ideal i).IsPrime ∧
       (affineHilbertPolynomial (F.ideal i)).natDegree =
         (affineHilbertPolynomial (F.component i)).natDegree := by
@@ -378,22 +387,23 @@ theorem enK_6978 {L R : BL 2} (F : ProperCharts6978 L R) (i : Fin F.count) :
       (qR P T)
       (fun q => ⟨_, DFunLike.congr_fun (dH7_6978 (F.recover i) hD) q⟩) le_rfl
 
-private abbrev kA6978 (m : ℕ) :=
-  GS (m * chartCaps.B) (m * chartCaps.J) (m * chartCaps.C)
+private abbrev kA6978 (profile : P5_8.Jn) (m : ℕ) :=
+  GS (m * (chartCaps profile).B) (m * (chartCaps profile).J) (m * (chartCaps profile).C)
 
-private theorem band_mul_6978 {m n : ℕ} {p q : BL 2}
-    (hp : p ∈ kA6978 m) (hq : q ∈ kA6978 n) : p * q ∈ kA6978 (m + n) := by
+private theorem band_mul_6978 {profile : P5_8.Jn} {m n : ℕ} {p q : BL 2}
+    (hp : p ∈ kA6978 profile m) (hq : q ∈ kA6978 profile n) : p * q ∈ kA6978 profile (m + n) := by
   simpa only [kA6978, Nat.add_mul] using bJy hp hq
 
-private theorem one_band_zero_6978 : (1 : BL 2) ∈ kA6978 0 := by
+private theorem one_band_zero_6978 (profile : P5_8.Jn) : (1 : BL 2) ∈ kA6978 profile 0 := by
   have hw : weightedTotalDegree Fin.val (1 : BL 2) = 0 := by
     rw [← C_1, weightedTotalDegree_C]
+  simp only [kA6978, Nat.zero_mul]
   exact aIz.mpr ⟨totalDegree_one.le, hw.le, (degreeOf_one _).le⟩
 
-private theorem chart_rank_6978 {L R : BL 2} (F : ProperCharts6978 L R)
+private theorem chart_rank_6978 {profile : P5_8.Jn} {L R : BL 2} (F : ProperCharts6978 profile L R)
     (i : Fin F.count) (m : ℕ) :
     affineHilbertFunction (F.ideal i) m ≤
-      Module.finrank nU (aEl (F.component i) chartCaps m) := by
+      Module.finrank nU (aEl (F.component i) (chartCaps profile) m) := by
   let P := F.component i
   let T := F.bY i
   let : P.IsPrime := (F.minimal i).isPrime
@@ -408,22 +418,22 @@ private theorem chart_rank_6978 {L R : BL 2} (F : ProperCharts6978 L R)
   have hy (a : Fin k) : δ * y a = localize P T (T.numerator a) := by
     change localize P T T.denominator * (localize P T (T.numerator a) * aOc P T) = _
     rw [mul_left_comm _ (localize P T (T.numerator a)), cKm, mul_one]
-  let V (n : ℕ) := (aEl P chartCaps n).map j.toLinearMap
+  let V (n : ℕ) := (aEl P (chartCaps profile) n).map j.toLinearMap
   let W (n : ℕ) := (V n).comap (LinearMap.mulLeft nU (δ ^ n))
   have hW (n : ℕ) (z : VF P T) :
-      z ∈ W n ↔ ∃ p ∈ kA6978 n, localize P T p = δ ^ n * z := by
+      z ∈ W n ↔ ∃ p ∈ kA6978 profile n, localize P T p = δ ^ n * z := by
     change δ ^ n * z ∈ V n ↔ _
     simp only [V, aEl, ← Submodule.map_comp, ← AlgHom.comp_toLinearMap,
       Submodule.mem_map, AlgHom.toLinearMap_apply, localize, j]
-  have hD : T.denominator ∈ kA6978 1 := by
+  have hD : T.denominator ∈ kA6978 profile 1 := by
     rw [kA6978, Nat.one_mul, Nat.one_mul, Nat.one_mul]
     exact aIz.mpr (F.bands i).1
-  have hN (a : Fin k) : T.numerator a ∈ kA6978 1 := by
+  have hN (a : Fin k) : T.numerator a ∈ kA6978 profile 1 := by
     rw [kA6978, Nat.one_mul, Nat.one_mul, Nat.one_mul]
     exact aIz.mpr ((F.bands i).2 a)
-  have hpow (n : ℕ) : T.denominator ^ n ∈ kA6978 n := by
+  have hpow (n : ℕ) : T.denominator ^ n ∈ kA6978 profile n := by
     induction n with
-    | zero => simpa only [pow_zero] using one_band_zero_6978
+    | zero => simpa only [pow_zero] using one_band_zero_6978 profile
     | succ n ih => rw [pow_succ]; exact band_mul_6978 ih hD
   have hmono : Monotone W := by
     intro n l hnl z hz
@@ -438,7 +448,7 @@ private theorem chart_rank_6978 {L R : BL 2} (F : ProperCharts6978 L R)
     rw [map_mul, he, ← hy a, pow_succ]
     ac_rfl
   have h0 : (1 : VF P T) ∈ W 0 :=
-    (hW _ _).mpr ⟨1, one_band_zero_6978, by simp⟩
+    (hW _ _).mpr ⟨1, one_band_zero_6978 profile, by simp⟩
   let Q := RingHom.ker (qR P T).toRingHom
   let ι : (jo ⧸ Q) →ₐ[nU] VF P T := Ideal.kerLiftAlg (qR P T)
   have hmem (x : quotientDegreeLE Q m) : δ ^ m * ι x.val ∈ V m := by
@@ -456,10 +466,10 @@ private theorem chart_rank_6978 {L R : BL 2} (F : ProperCharts6978 L R)
     exact Subtype.ext (Ideal.kerLiftAlg_injective (qR P T) ((hδ.pow m).mul_left_cancel h))
   exact (LinearMap.finrank_le_finrank_of_injective hf).trans (Submodule.finrank_map_le _ _)
 
-private theorem component_ranks_6978 {L R : BL 2} (F : ProperCharts6978 L R) :
+private theorem component_ranks_6978 {profile : P5_8.Jn} {L R : BL 2} (F : ProperCharts6978 profile L R) :
     ∃ shift : ℕ, ∀ m : ℕ,
-      (∑ i, Module.finrank nU (aEl (F.component i) chartCaps m)) ≤
-        Module.finrank nU (aEl (ke L R) chartCaps (m + shift)) := by
+      (∑ i, Module.finrank nU (aEl (F.component i) (chartCaps profile) m)) ≤
+        Module.finrank nU (aEl (ke L R) (chartCaps profile) (m + shift)) := by
   classical
   obtain ⟨s, hs⟩ := Ideal.exists_separators_of_pairwise_not_le
     (fun i => (F.minimal i).isPrime) (fun i j hij =>
@@ -467,10 +477,10 @@ private theorem component_ranks_6978 {L R : BL 2} (F : ProperCharts6978 L R) :
   let cost (i : Fin F.count) :=
     (s i).totalDegree + (s i).weightedTotalDegree Fin.val + (s i).degreeOf (Fin.last 2)
   let shift := ∑ i, cost i
-  obtain ⟨hc, hj, hb⟩ := A9_6978
-  have hJ : 0 < chartCaps.J := by omega
-  have hB : 0 < chartCaps.B := by omega
-  have hsBand (i : Fin F.count) : s i ∈ kA6978 shift := by
+  obtain ⟨hc, hj, hb⟩ := A9_6978 profile
+  have hJ : 0 < (chartCaps profile).J := by omega
+  have hB : 0 < (chartCaps profile).B := by omega
+  have hsBand (i : Fin F.count) : s i ∈ kA6978 profile shift := by
     have hcost : cost i ≤ shift :=
       Finset.single_le_sum (fun _ _ => Nat.zero_le _) (Finset.mem_univ i)
     change (s i).totalDegree + (s i).weightedTotalDegree Fin.val +
@@ -480,8 +490,8 @@ private theorem component_ranks_6978 {L R : BL 2} (F : ProperCharts6978 L R) :
        (show (s i).weightedTotalDegree Fin.val ≤ shift by omega).trans (Nat.le_mul_of_pos_right _ hJ),
        (show (s i).degreeOf (Fin.last 2) ≤ shift by omega).trans (Nat.le_mul_of_pos_right _ hc)⟩
   refine ⟨shift, fun m => ?_⟩
-  let U (i : Fin F.count) := aEl (F.component i) chartCaps m
-  let V := aEl (ke L R) chartCaps (m + shift)
+  let U (i : Fin F.count) := aEl (F.component i) (chartCaps profile) m
+  let V := aEl (ke L R) (chartCaps profile) (m + shift)
   let q := LinearMap.pi fun i => (Ideal.Quotient.factorₐ nU (F.minimal i).le).toLinearMap
   let f : ((i : Fin F.count) → U i) →ₗ[nU] ((i : Fin F.count) → BL 2 ⧸ F.component i) :=
     LinearMap.pi fun i =>
@@ -496,7 +506,7 @@ private theorem component_ranks_6978 {L R : BL 2} (F : ProperCharts6978 L R) :
     exact Subtype.ext (mul_left_cancel₀ hne (congrFun he i))
   have hmem (x : (i : Fin F.count) → U i) : f x ∈ V.map q := by
     have hr (i : Fin F.count) :
-        ∃ p ∈ kA6978 m, Ideal.Quotient.mk (F.component i) p = (x i).val :=
+        ∃ p ∈ kA6978 profile m, Ideal.Quotient.mk (F.component i) p = (x i).val :=
       Submodule.mem_map.mp (x i).property
     choose p hp he using hr
     refine Submodule.mem_map.mpr
@@ -516,10 +526,10 @@ private theorem component_ranks_6978 {L R : BL 2} (F : ProperCharts6978 L R) :
   exact (LinearMap.finrank_le_finrank_of_injective (f := f.codRestrict _ hmem)
     (fun _ _ he => hf (congrArg Subtype.val he))).trans (Submodule.finrank_map_le q V)
 
-theorem qIWmIFe_6978 {L R : BL 2} (F : ProperCharts6978 L R) :
+theorem qIWmIFe_6978 {profile : P5_8.Jn} {L R : BL 2} (F : ProperCharts6978 profile L R) :
     ∃ shift : ℕ, ∀ m : ℕ,
       (∑ i, affineHilbertFunction (F.ideal i) m) ≤
-        Module.finrank nU (aEl (ke L R) chartCaps (m + shift)) := by
+        Module.finrank nU (aEl (ke L R) (chartCaps profile) (m + shift)) := by
   obtain ⟨shift, hs⟩ := component_ranks_6978 F
   exact ⟨shift, fun m => (Finset.sum_le_sum fun i _ => chart_rank_6978 F i m).trans (hs m)⟩
 

@@ -29,11 +29,11 @@ open Part29 (Chart word)
 open Part32 (Box Paid middle origins carry extra price)
 open Join04 (Band Context Avoid Book startBook graphShape sum4 CutCheck cut_checked)
 
-abbrev rescueLimit:ℕ:=45895901552392560
-abbrev rescueWidth:ℕ:=5173
+abbrev rescueLimit:ℕ:=46002922436038166
+abbrev rescueWidth:ℕ:=4759
 
-variable {u:P1.Words} {del:Finset I} {M:P1.ModelAt 34105 u del}
-  {Γ Δ:Finset K} {F:P1.FamilyAt 179555 M Γ} {c:Chart F}
+variable {u:P1.Words} {del:Finset I} {M:P1.ModelAt 34183 u del}
+  {Γ Δ:Finset K} {F:P1.FamilyAt 179516 M Γ} {c:Chart F}
   {G:Jet} {a x y r:ℕ}
 
 def Closed (c:Chart F) (Δ:Finset K):Prop:=
@@ -70,51 +70,48 @@ theorem two_rows (ctx:Context c Δ G) (g:Band G a x y)
     h.parents c ctx.hi ctx.sub (cut_checked h.fit finalRate) budget
   exact ⟨P,S,done,bill,(fit 1).trans width⟩
 
-/-- Split the quadratic and cubic cases before charging the first
-intersection. This prevents paying the broadest width at the smallest
-forced-power exclusion. -/
-theorem quad_low (ctx:Context c Δ G) (g:Band G 2 39 55):Closed c Δ:=
-  two_rows ctx g q39 t39 181007088 2110550 100000000 3975397 (by decide +kernel)
+theorem close0 (ctx:Context c Δ G) (g:Band G 2 41 55):Closed c Δ:=
+  two_rows ctx g q0 t0 170143155 2245641 100000000 3978871 (by decide +kernel)
 
-theorem quad_high (ctx:Context c Δ G) (g:Band G 2 56 78):Closed c Δ:=
-  two_rows ctx g q56 t56 100000000 3975397 100000000 3975397 (by decide +kernel)
+theorem close1 (ctx:Context c Δ G) (g:Band G 2 56 78):Closed c Δ:=
+  two_rows ctx g q1 t1 100000000 3978871 100000000 3978871 (by decide +kernel)
 
-theorem cubic_low (ctx:Context c Δ G) (g:Band G 3 29 30):Closed c Δ:=
-  two_rows ctx g q30 t30 160044748 2412460 134260665 2910964 (by decide +kernel)
+theorem close2 (ctx:Context c Δ G) (g:Band G 3 31 33):Closed c Δ:=
+  two_rows ctx g q2 t2 133594765 2928197 161823050 2384821 (by decide +kernel)
 
-theorem cubic_mid (ctx:Context c Δ G) (g:Band G 3 31 46):Closed c Δ:=
-  two_rows ctx g q31 t31 174264732 2192280 114675315 3433636 (by decide +kernel)
+theorem close3 (ctx:Context c Δ G) (g:Band G 3 34 46):Closed c Δ:=
+  two_rows ctx g q3 t3 143566116 2708239 100000000 3978871 (by decide +kernel)
 
-theorem cubic_high (ctx:Context c Δ G) (g:Band G 3 47 70):Closed c Δ:=
-  two_rows ctx g q47 t47 100000000 3975397 100000000 3975397 (by decide +kernel)
+theorem close4 (ctx:Context c Δ G) (g:Band G 3 47 70):Closed c Δ:=
+  two_rows ctx g q4 t4 100000000 3978871 100000000 3978871 (by decide +kernel)
 
-theorem quartic (ctx:Context c Δ G) (g:Band G 4 23 60):Closed c Δ:=
-  two_rows ctx g q23 t23 149087345 2595597 100000000 3975397 (by decide +kernel)
+theorem close5 (ctx:Context c Δ G) (g:Band G 4 24 40):Closed c Δ:=
+  two_rows ctx g q5 t5 140713880 2771156 116750811 3374876 (by decide +kernel)
 
-theorem quintic (ctx:Context c Δ G) (g:Band G 5 19 56):Closed c Δ:=
-  two_rows ctx g q20 t20 100000000 3975397 100000000 3975397 (by decide +kernel)
+theorem close6 (ctx:Context c Δ G) (g:Band G 4 41 60):Closed c Δ:=
+  two_rows ctx g q6 t6 100000000 3978871 100000000 3978871 (by decide +kernel)
 
-theorem sextic (ctx:Context c Δ G) (g:Band G 6 17 56):Closed c Δ:=
-  two_rows ctx g q17 t17 100000000 3975397 100000000 3975397 (by decide +kernel)
+theorem close7 (ctx:Context c Δ G) (g:Band G 5 20 48):Closed c Δ:=
+  two_rows ctx g q7 t7 100000000 3978871 100000000 3978871 (by decide +kernel)
 
-theorem septic (ctx:Context c Δ G) (g:Band G 7 15 56):Closed c Δ:=
-  two_rows ctx g q15 t15 100000000 3975397 100000000 3975397 (by decide +kernel)
+theorem close8 (ctx:Context c Δ G) (g:Band G 6 17 30):Closed c Δ:=
+  two_rows ctx g q8 t8 100000000 3978871 100000000 3978871 (by decide +kernel)
 
 def upperWidth:ℕ → ℕ
   | 1 => 109
   | 2 => 78
   | 3 => 70
   | 4 => 60
-  | 5 => 56
-  | 6 => 56
-  | 7 => 56
+  | 5 => 48
+  | 6 => 30
+  | 7 => 9
   | _ => 0
 
 def singleWidth:ℕ → ℕ
-  | 2 => 38
-  | 3 => 28
-  | 4 => 22
-  | 5 => 18
+  | 2 => 40
+  | 3 => 30
+  | 4 => 23
+  | 5 => 19
   | 6 => 16
   | 7 => 14
   | _ => 0
@@ -128,18 +125,13 @@ private theorem early_width {n:ℕ} (lo:1 ≤ n) (hi:n ≤ 7) :
   interval_cases n <;> decide
 
 private theorem widths {n:ℕ} (lo:2 ≤ n) (hi:n ≤ 7) :
-    56 ≤ upperWidth n ∧ 1 ≤ singleWidth n ∧ singleWidth n ≤ 55:=by
+    1 ≤ singleWidth n ∧ singleWidth n ≤ 55:=by
   interval_cases n <;> decide
 
 theorem eligible_early (h:Join04.Except Join04.mhMax G):Eligible G:=by
   rcases h with unit | ⟨pr,sl,lo,hi,_,seeds⟩
   · exact Or.inl unit
   exact Or.inr ⟨pr,sl,lo,hi,seeds.trans (early_width lo hi)⟩
-
-theorem eligible_band (pr:Prime G) (sl:G.natDegree = 1)
-    (lo:2 ≤ jetDegree G) (hi:jetDegree G ≤ 7) (seeds:seedDegree G ≤ 56) :
-    Eligible G:=
-  Or.inr ⟨pr,sl,by omega,hi,seeds.trans (widths lo hi).1⟩
 
 def Light (G:Jet):Prop:=
   G = 1 ∨ (Prime G ∧ G.natDegree = 1 ∧ jetDegree G = 1 ∧ seedDegree G ≤ 109) ∨
@@ -153,7 +145,7 @@ theorem resolve (ctx:Context c Δ G) (kind:Eligible G):Light G ∨ Closed c Δ:=
     exact Or.inl (Or.inr (Or.inl ⟨pr,sl,one,upper⟩))
   have low:2 ≤ jetDegree G:=by omega
   by_cases cheap:seedDegree G ≤ singleWidth (jetDegree G)
-  · have size:= (widths low hi).2
+  · have size:= widths low hi
     exact Or.inl (Or.inr (Or.inr ⟨jetDegree G,pr,sl,rfl,cheap,low,hi,size.1,size.2⟩))
   right
   have row {n l t:ℕ} (eq:jetDegree G = n) (pos:1 ≤ l)
@@ -161,25 +153,37 @@ theorem resolve (ctx:Context c Δ G) (kind:Eligible G):Light G ∨ Closed c Δ:=
     ⟨pr,sl,eq,by omega,pos,min,max⟩
   generalize e:jetDegree G = n at low hi upper cheap
   interval_cases n
-  · change ¬ seedDegree G ≤ 38 at cheap
-    by_cases half:seedDegree G ≤ 55
-    · exact quad_low ctx (row e (by decide) (by omega) half)
-    exact quad_high ctx (row e (by decide) (by omega) upper)
-  · change ¬ seedDegree G ≤ 28 at cheap
-    by_cases half:seedDegree G ≤ 30
-    · exact cubic_low ctx (row e (by decide) (by omega) half)
-    by_cases nxt:seedDegree G ≤ 46
-    · exact cubic_mid ctx (row e (by decide) (by omega) nxt)
-    exact cubic_high ctx (row e (by decide) (by omega) upper)
-  · exact quartic ctx (row e (by decide) (Nat.lt_of_not_ge cheap) upper)
-  · exact quintic ctx (row e (by decide) (Nat.lt_of_not_ge cheap) upper)
-  · exact sextic ctx (row e (by decide) (Nat.lt_of_not_ge cheap) upper)
-  · exact septic ctx (row e (by decide) (Nat.lt_of_not_ge cheap) upper)
+  · change ¬ seedDegree G ≤ 40 at cheap
+    change seedDegree G ≤ 78 at upper
+    by_cases b0:seedDegree G ≤ 55
+    · exact close0 ctx (row e (by decide) (by omega) b0)
+    exact close1 ctx (row e (by decide) (by omega) (by omega))
+  · change ¬ seedDegree G ≤ 30 at cheap
+    change seedDegree G ≤ 70 at upper
+    by_cases b2:seedDegree G ≤ 33
+    · exact close2 ctx (row e (by decide) (by omega) b2)
+    by_cases b3:seedDegree G ≤ 46
+    · exact close3 ctx (row e (by decide) (by omega) b3)
+    exact close4 ctx (row e (by decide) (by omega) (by omega))
+  · change ¬ seedDegree G ≤ 23 at cheap
+    change seedDegree G ≤ 60 at upper
+    by_cases b5:seedDegree G ≤ 40
+    · exact close5 ctx (row e (by decide) (by omega) b5)
+    exact close6 ctx (row e (by decide) (by omega) (by omega))
+  · change ¬ seedDegree G ≤ 19 at cheap
+    change seedDegree G ≤ 48 at upper
+    exact close7 ctx (row e (by decide) (by omega) (by omega))
+  · change ¬ seedDegree G ≤ 16 at cheap
+    change seedDegree G ≤ 30 at upper
+    exact close8 ctx (row e (by decide) (by omega) (by omega))
+  · change ¬ seedDegree G ≤ 14 at cheap
+    change seedDegree G ≤ 9 at upper
+    omega
 
 def directLimit (d:ℕ):ℕ:=
-  if d = 133513 then 54921036764606345 else 54921036764606345
+  if d = 133513 then 69642670374182228 else 69642670374182228
 
-def Endpoint (d:ℕ):Prop:=d = 133513 ∨ d = 134022
+def Endpoint (d:ℕ):Prop:=d = 133513 ∨ d = 134110
 
 theorem light_fee {d:ℕ} (e:Endpoint d) (lo:2 ≤ a) (hi:a ≤ 7) :
     fee d a (singleWidth a) ≤ directLimit d:=by
