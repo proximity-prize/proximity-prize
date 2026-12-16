@@ -22,17 +22,14 @@ set_option maxRecDepth 6000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 
-def A : ℕ := 1479061
-def W0 : ℕ := 20706853
-def heightCap : ℕ := 194
+def A : ℕ := 1478981
+def W0 : ℕ := 20705733
 
 /-- The lifted multiplicity with a configurable knee. At the two smallest
 knees the flat multiplicity already satisfies the load inequality. -/
 def mult (m d knee k : ℕ) : ℕ :=
   if knee < 2 then m else m - d + (knee - min k knee) * d
 
-theorem mult_five (m d k : ℕ) :
-    mult m d 5 k = B6407WeightedQuadratic.mult m d k := rfl
 
 theorem mult_le (m d knee k : ℕ) (hd : d ≤ m) :
     mult m d knee k ≤ m + (knee - 1) * d := by

@@ -40,8 +40,8 @@ theorem collisionAffine48 (price:Equiv.LayerPrice48) (x:Pin f w g P Az) (hq:q=1�
     (u:v.Equiv w) (ch:Chosen u g B) (U:Finset K) (all:∀y∈U,u.Admit B g y)
     (m k n rate cost:ℕ) (lo:2≤ m) (hi:m< k)
     (first:∀W⊆U,Set.InjOn u.tag47 W → W.card≤ rate)
-    (scarce:∀a h l,m*l≤(x.d a h).D.n0→ LayerBudget47 (x.d a h).D n (l+80))
-    (many:∀a h l,k*l≤(x.d a h).D.n0→ LayerBudget47 (x.d a h).D 12 (l+80))
+    (scarce:∀a h l,m*l≤(x.d a h).D.n0→ LayerBudget47 (x.d a h).D n (l+160))
+    (many:∀a h l,k*l≤(x.d a h).D.n0→ LayerBudget47 (x.d a h).D 12 (l+160))
     (fee:(m-1)*rate+(k-m)*LayerBound47 n ≤ cost) :
     ∃D⊆U,U.card≤ D.card+cost ∧ (D.image u.tag47).card≤90000010000 := by
   by_cases coll:Set.InjOn u.tag47 U

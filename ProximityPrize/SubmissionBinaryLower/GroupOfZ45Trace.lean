@@ -230,46 +230,6 @@ theorem z43_eqnode (D : KerD45Data) {H : L[X]} (hn : H ≠ 0)
   simpa only [z43_site,show (Ndom.map ι).rootMultiplicity (z43_node i) = 1 from
      rootMultiplicity_Ndom_node i,mul_one] using h
 
-theorem z43_charge {D : KerD45Data} (S : KerD45Syzygy D)
-    (mid : D.gj 1 = 0) (cap : ∀ i, D.k i ≤ 3)
-    (R T : E)
-    (normal : (D.f1.map planeMap).eval (planeValue S) / planeMap (D.gj 2) =
-      (planeMap Ndom) ^ 3 * R ^ 4 + (planeMap Ndom) ^ 4 * T ^ 4)
-    {H : L[X]} (hn : H ≠ 0) (eq : z43_rhs D = z43_lhs D * H) :
-    D.n1 + nativeExceptional D + 16 * D.n3 ≤
-      ((z43_sites D 1).filter fun x => H.rootMultiplicity x = 0).card + H.natDegree := by
-  let clean := (z43_sites D 1).filter fun x => H.rootMultiplicity x = 0
-  have pt : ∀ i ∈ (Finset.univ : Finset I),
-      (if D.k i = 1 then 1 else 0) + z43bonus D i ≤
-      (if z43_node i ∈ clean then 1 else 0) + H.rootMultiplicity (z43_node i) := by
-    intro i _
-    have hl := (z43_local S mid cap R T normal i).1
-    have hh := z43_eqnode D hn eq i
-    by_cases hk : D.k i = 1
-    · have nb : z43bonus D i = 0 := by simp [z43bonus,hk]
-      simp only [clean, Finset.mem_filter, z43_site, hk, true_and,nb,↓reduceIte]
-      split_ifs <;> omega
-    · rw [ite_eq_right hk]
-      omega
-  have hb : ∑ i, z43bonus D i = nativeExceptional D + 16 * D.n3 := by
-    simp only [z43bonus, Finset.sum_add_distrib,Finset.sum_ite, Finset.sum_const_zero,add_zero,
-      Finset.sum_const,smul_eq_mul,mul_one]
-    unfold nativeExceptional KerD45Data.n3
-    ring
-  have h := Finset.sum_le_sum pt
-  rw [Finset.sum_add_distrib,Finset.sum_add_distrib,hb] at h
-  have hc : ∑ i, (if z43_node i ∈ clean then (1:ℕ) else 0) ≤ clean.card := by
-    have f : ∑ x ∈ Finset.univ.map z43_node, (if x ∈ clean then (1:ℕ) else 0) ≤ clean.card := by
-      rw [←Finset.sum_filter,Finset.sum_const,smul_eq_mul,mul_one]
-      exact Finset.card_le_card fun _ h => (Finset.mem_filter.mp h).2
-    simpa only [Finset.sum_map] using f
-  have d := sum_multiplicities_le_degree H (Finset.univ.map z43_node)
-  rw [Finset.sum_map] at d
-  have c1 : ∑ i, (if D.k i = 1 then (1:ℕ) else 0) = D.n1 := by
-    unfold KerD45Data.n1
-    rw [Finset.sum_ite,Finset.sum_const_zero,add_zero,Finset.sum_const,smul_eq_mul,mul_one]
-  change D.n1 + nativeExceptional D + 16 * D.n3 ≤ clean.card + _
-  omega
 
 noncomputable abbrev z43J (D : KerD45Data) (H : L[X]) :=
   (Ndom.map ι * (H * z43_poly (z43_sites D 1))).derivative
@@ -389,31 +349,6 @@ theorem z43_rest {D : KerD45Data} (S : KerD45Syzygy D)
     simp only [rootMultiplicity_Ndom_outside x hit,n0,hx,he,↓reduceIte,mul_zero,add_zero] at g r
     exact (z43_out S mid R T normal x hit).2 r.symm _ g
 
-theorem z43_global {D : KerD45Data} (S : KerD45Syzygy D)
-    (mid : D.gj 1 = 0) (cap : ∀ i, D.k i ≤ 3)
-    (R T : E)
-    (normal : (D.f1.map planeMap).eval (planeValue S) / planeMap (D.gj 2) =
-      (planeMap Ndom) ^ 3 * R ^ 4 + (planeMap Ndom) ^ 4 * T ^ 4)
-    (h : ℕ) (upper : 8*(D.W_F-5242874) + 12*D.n0 + 7*D.n1 ≤ h + 2097176)
-    (room : 12*(D.W_F-5242874) + 58 * D.n1 + 70 * h < 4*2097152) :
-    120 * (D.n1 + nativeExceptional D + 16 * D.n3) ≤
-      120 * h + 2097152 + D.n1 + h := by
-  obtain ⟨H,hn,eq⟩ := z43_construct S mid cap R T normal
-  have deg : H.natDegree ≤ h := by
-    have d := z43_factor_deg D hn eq
-    omega
-  have charge := z43_charge S mid cap R T normal hn eq
-  have jn := (z43_gradient_native S mid eq).1
-  obtain ⟨md,nn,_⟩ := B6407ExteriorNative.locator_structure
-  have nn' : ι (Ndom.coeff 1) ≠ 0 := fun z => nn (ι.injective (z.trans (map_zero ι).symm))
-  have md' : (Ndom.map ι).derivative = C (ι (Ndom.coeff 1)) := by
-    rw [derivative_map,md,Polynomial.map_C]
-  have bd := z43_bounded (Ndom.map ι) ((D.gj 2).map ι) H (ι (Ndom.coeff 1))
-    (z43_sites D 1) (D.W_F-5242874) h z43_mn hn nn' z43_linear md' deg (z43_t D)
-    (by rw [z43_first,z43_M]; exact room) (by rw [z43_first,z43_M]; clear * - room upper; omega) jn
-    (z43_good S mid cap R T normal hn eq) (z43_rest S mid R T normal hn eq)
-  rw [z43_first,z43_M] at bd
-  omega
 end ProximityPrize.SubmissionBinaryLower.B6443Zero
 end UnitOfZ43Global
 
@@ -515,6 +450,9 @@ open B6443Zero B6407NativePlace
 theorem probe {F : Type} [Field F] [CharP F 2] [IsAlgClosed F]
     (a J D₀ H : F[X]) (s : Finset F) (b : ℕ) (jn : J ≠ 0)
     (ex : ℕ) (excap : (∑ x∈s,a.rootMultiplicity x)+ex≤ a.natDegree)
+    (exc triples : Finset F) (eCount : exc.card=ex)
+    (excBound : ∀ x∈exc, 0 < a.rootMultiplicity x ∧ 0 < H.rootMultiplicity x)
+    (tripleBound : ∀ x∈triples, 16 ≤ H.rootMultiplicity x)
     (dep : D₀.natDegree ≤ b)
     (cap : ∀ i, (hasseD i J D₀).natDegree ≤ D₀.natDegree+b)
     (good : ∀ x ∈ s, z43clean (a.rootMultiplicity x) (J.rootMultiplicity x) ∧ D₀.eval x ≠ 0)
@@ -522,7 +460,7 @@ theorem probe {F : Type} [Field F] [CharP F 2] [IsAlgClosed F]
     (other : ∀ x ∉ s, H.rootMultiplicity x = 0 →
       z43other (a.rootMultiplicity x) (J.rootMultiplicity x))
     (unit : ∀ x, H.rootMultiplicity x = 0 → 0 < J.rootMultiplicity x → D₀.eval x ≠ 0) :
-    4 * J.natDegree ≤ 12 * a.natDegree + 52 * s.card + 64 * H.natDegree + 5 * (D₀.natDegree+b) ∨
+    4 * J.natDegree + 12 * ex + 192 * triples.card ≤ 12 * a.natDegree + 52 * s.card + 64 * H.natDegree + 5 * (D₀.natDegree+b) ∨
     32 * s.card ≤ 2*b ∨
     (128 * s.card ≤ J.natDegree ∧ ∀ i, i < 7 → hasseD (2^i) J D₀=0) ∨
     (272 * s.card + 16 * ex ≤ 16 * a.natDegree + 6*b ∧
@@ -535,16 +473,37 @@ theorem probe {F : Type} [Field F] [CharP F 2] [IsAlgClosed F]
       intro i hi
       by_contra hn
       exact Nat.find_min some hi ⟨by omega,hn⟩
-    let roots := J.roots.toFinset
-    have pt (x : F) (_ : x ∈ roots) :=
-      z43_loc x J D₀ k (a.rootMultiplicity x) (H.rootMultiplicity x) (x ∈ s) jn hk lt nr
+    let roots := J.roots.toFinset ∪ exc ∪ triples
+    have pt (x : F) (_ : x ∈ roots) :
+        4 * J.rootMultiplicity x + (if x ∈ exc then 12 else 0) +
+          (if x ∈ triples then 192 else 0) ≤
+          12 * a.rootMultiplicity x + (if x ∈ s then 52 else 0) +
+          64 * H.rootMultiplicity x + 5 * (hasseD (2^k) J D₀).rootMultiplicity x := by
+      have loss := order43_R x J D₀ _ nr
+      have top : 2^k ≤ 16 := Nat.pow_le_pow_right (by decide) (show k≤4 by omega)
+      by_cases ht : x ∈ triples
+      · have hb := tripleBound x ht
+        split_ifs <;> omega
+      rw [ite_eq_right ht,add_zero]
+      by_cases he : x ∈ exc
+      · have hb := excBound x he
+        rw [ite_eq_left he]
+        omega
+      rw [ite_eq_right he,add_zero]
+      exact z43_loc x J D₀ k (a.rootMultiplicity x) (H.rootMultiplicity x) (x ∈ s) jn hk lt nr
         (fun hx => (good x hx).1) (other x) (unit x)
     have h := Finset.sum_le_sum pt
     simp only [Finset.sum_add_distrib, ← Finset.mul_sum] at h
+    have exsum : (∑ x ∈ roots, if x ∈ exc then (12:ℕ) else 0) = ex*12 := by
+      have eq : roots.filter (fun x => x ∈ exc)=exc := by ext x; simp [roots];tauto
+      rw [← Finset.sum_filter,eq,Finset.sum_const,smul_eq_mul,eCount]
+    have trsum : (∑ x ∈ roots, if x ∈ triples then (192:ℕ) else 0) = triples.card*192 := by
+      have eq : roots.filter (fun x => x ∈ triples)=triples := by ext x; simp [roots];tauto
+      rw [← Finset.sum_filter,eq,Finset.sum_const,smul_eq_mul]
     have hcard : (∑ x ∈ roots, if x ∈ s then (52:ℕ) else 0) ≤ s.card * 52 := by
       rw [← Finset.sum_filter, Finset.sum_const,smul_eq_mul]
       exact Nat.mul_le_mul_right _ (Finset.card_le_card fun _ h => (Finset.mem_filter.mp h).2)
-    have hJ := sum_multiplicities_eq_degree J roots (by exact Finset.Subset.refl _)
+    have hJ := sum_multiplicities_eq_degree J roots (by intro x hx; exact Finset.mem_union_left _ (Finset.mem_union_left _ hx))
     have ha := sum_multiplicities_le_degree a roots
     have hh := sum_multiplicities_le_degree H roots
     have hr := (sum_multiplicities_le_degree (hasseD (2^k) J D₀) roots).trans (cap _)

@@ -1,5 +1,4 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthGQuot47
-import ProximityPrize.SubmissionBinaryLower.FourthGSpread48
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthVWidth47
 
 -- Source unit FourthParamCross47.lean
@@ -45,7 +44,7 @@ theorem ord_cell47 {a b : K[X]} {x : L₀}
   rw [lift47_ord,lift47_ord,eq]
 
 theorem cross47 {P Q : K → K[X]} {G : K[X]}
-    (hs : 10000000000≤ S.card) (gd : G.natDegree≤619476)
+    (hs : 10000000000≤ S.card) (gd : G.natDegree≤625149)
     (pn : ∀z∈S,P z≠0) (qn : ∀z∈S,Q z≠0)
     (par : Param47 S 344 P) (qar : Param47 S 344 Q)
     (pr : ∀z∈S,Profit47 G (AlphaTerminalLog6430.lift47 (P z)/AlphaTerminalLog6430.lift47 (Q z))) :
@@ -467,15 +466,15 @@ variable {f} (s : f.Span47)
 private theorem times_gcd47 {a b d p : K[X]} (f0 : d∣p*a) (f1 : d∣p*b) :
     d∣p*gcd a b := (dvd_gcd f0 f1).trans (gcd_mul_left' _ _ _).dvd
 
-def Trim47 (A a b c : K[X]) : Prop :=
+def Trim47 (width:ℕ) (A a b c : K[X]) : Prop :=
   ∃u a0 b0 c0 : K[X], u≠0 ∧ a=A*u*a0 ∧ b=u*b0 ∧ c=u*c0 ∧
-    a0.natDegree≤18000 ∧ b0.natDegree≤306000
+    a0.natDegree≤ min width (308000-A.natDegree) ∧ b0.natDegree≤308000
 
-theorem trim47 {A p a b c : K[X]} (an : a≠0) (ad : a.natDegree≤306000)
-    (bd : b.natDegree≤306000) (wide : a.natDegree≤(denominator a).natDegree+18000)
+theorem trim47 {width:ℕ} {A p a b c : K[X]} (an : a≠0) (ad : a.natDegree≤308000)
+    (bd : b.natDegree≤308000) (wide : a.natDegree≤(denominator a).natDegree+width)
     (ap : A∣p) (aa : A∣a) (core : ∀j : K[X], j∣p → j∣a → j∣A)
     (ab : denominator a∣p*b) (ac : denominator a∣p*c) :
-    Trim47 A a b c := by
+    Trim47 width A a b c := by
   let d := denominator a
   obtain ⟨r,ar⟩ := aa
   let u := gcd r (gcd b c)
@@ -498,6 +497,7 @@ theorem trim47 {A p a b c : K[X]} (an : a≠0) (ad : a.natDegree≤306000)
     have eqd:=congrArg natDegree ae
     rw [natDegree_mul au a0n] at eqd
     unfold d at d2
+    have de:=natDegree_mul (left_ne_zero_of_mul au) un
     omega
   · by_cases n : b0=0
     · simp [n]
@@ -565,16 +565,16 @@ private theorem deriv (ha : Bound47 a i) : Bound47 a.derivative i :=
 end Bound47
 
 theorem fix_degree (w : K) (hw : w∈S) : (j.fixP w).natDegree≤40000000 := by
-  have a : Bound47 (f.a w) 306000 := f.ad w hw
-  have b : Bound47 (f.b w) 306000 := f.bd w hw
+  have a : Bound47 (f.a w) 308000 := f.ad w hw
+  have b : Bound47 (f.b w) 308000 := f.bd w hw
   have h : Bound47 f.H 2097152 := f.hu
-  have t : Bound47 g.t 612000 := g.td
+  have t : Bound47 g.t 616000 := g.td
   have M : Bound47 Ndom 2097152 := locator_degree.le
   have μ : Bound47 (C (Ndom.coeff 1)) 0 := (natDegree_C _).le
   have y : Bound47 j.ys 113712 := j.ybound
-  have e : Bound47 j.e 95188 := j.ed ⟨w,hw⟩
-  have m : Bound47 (j.mz w) 95188 := j.mz_deg w
-  have G : Bound47 j.G 619476 := by
+  have e : Bound47 j.e 100861 := j.ed ⟨w,hw⟩
+  have m : Bound47 (j.mz w) 100861 := j.mz_deg w
+  have G : Bound47 j.G 625149 := by
     have d := j.gd
     unfold Bound47 at *
     omega
@@ -658,8 +658,8 @@ theorem test_row (w z : K) (hz : z∈S) (eq : j.num z*j.den w=j.num w*j.den z) :
 
 include j in
 theorem pick (h : f.GHard47) (hq : q=1∨q=2) (hs : 10000000000≤ S.card) (wide : f.Wider) :
-    ∃ U⊆S, 500000000≤ U.card ∧ ∃A : K[X],A≠0 ∧ A.natDegree≤306000 ∧
-       ∀z∈U,Trim47 A (f.a z) (f.b z) (f.c z) := by
+    ∃ U⊆S, 500000000≤ U.card ∧ ∃A : K[X],A≠0 ∧ A.natDegree≤308000 ∧
+       ∀z∈U,Trim47 (peak49 f) A (f.a z) (f.b z) (f.c z) := by
   obtain ⟨T,ts,tc,e⟩ := j.cross h hq hs
   obtain ⟨w,hw⟩ := Finset.card_pos.mp (show 0< T.card by omega)
   have deg := j.fix_degree w (ts hw)
@@ -668,14 +668,15 @@ theorem pick (h : f.GHard47) (hq : q=1∨q=2) (hs : 10000000000≤ S.card) (wide
   have us := ut.trans ts
   obtain ⟨x,hx⟩ := Finset.card_pos.mp (show 0< U.card by omega)
   have ad := (natDegree_le_of_dvd (core x hx).1 (f.an x (us hx))).trans (f.ad x (us hx))
-  refine ⟨U,us,by omega,A,an,ad,?_⟩
+  refine ⟨U,us,by omega,A,an,ad.trans (by decide),?_⟩
   intro z hz
   obtain ⟨b,c⟩ := j.test_row w z (us hz) (e z (ut hz) w hw)
-  have gap : (f.a z).natDegree ≤ (denominator (f.a z)).natDegree + 18000 := by
-    obtain ⟨_,_,_,rows⟩:=h
-    obtain ⟨D,s,input,ae,_⟩:=rows z (us hz)
-    rw [ae];exact g_spread48 input
-  exact trim47 (f.an z (us hz)) (f.ad z (us hz)) (f.bd z (us hz)) gap
+  have gap : (f.a z).natDegree ≤ (denominator (f.a z)).natDegree + peak49 f := by
+    have le : (f.a z).natDegree-(denominator (f.a z)).natDegree ≤ peak49 f :=
+      Finset.le_sup (f:=fun y=>(f.a y).natDegree-(denominator (f.a y)).natDegree) (us hz)
+    omega
+  exact trim47 (f.an z (us hz)) ((f.ad z (us hz)).trans (by decide))
+    ((f.bd z (us hz)).trans (by decide)) gap
     ap (core z hz).1 (core z hz).2 b c
 
 end Square.Frame
@@ -1080,8 +1081,8 @@ theorem det_cover (pr : s.Prim) {d : K[X]} (de : d∣s.D) (du : ∀i,d∣s.u i)
 
 theorem det_bounds {d : K[X]} (A : Matrix (Fin 4) (Fin 4) K[X])
     (an : A.det≠0) (rows : ∀i,∃z∈S,A i=f.row z) (div : s.D*d∣A.det) :
-    (s.D*d).natDegree≤1224000 ∧
-    (∀ i,(d*s.U i).natDegree≤3329000) ∧ (∀ i,(d*s.V i).natDegree≤5419000) := by
+    (s.D*d).natDegree≤1232000 ∧
+    (∀ i,(d*s.U i).natDegree≤3338298) ∧ (∀ i,(d*s.V i).natDegree≤5426300) := by
   choose z hz e using rows
   let B : Fin 4 → K[X] := fun i => f.c (z i)
   have m (i : Fin 4) : A i ⬝ᵥ s.mainV=s.D*B i := by rw [e];exact s.main_eq _ (hz i)
@@ -1091,7 +1092,7 @@ theorem det_bounds {d : K[X]} (A : Matrix (Fin 4) (Fin 4) K[X])
   refine ⟨(natDegree_le_of_dvd div an).trans u.1,?_⟩
   obtain ⟨r,re⟩ := div
   have rn : r≠0 := by intro h;rw [re,h,mul_zero] at an;exact an rfl
-  have deg (j : Fin 4) : (d*s.mainV j).natDegree≤5419000 := by
+  have deg (j : Fin 4) : (d*s.mainV j).natDegree≤5426300 := by
     have g := cramer_value A B s.mainV s.D m j
     rw [re,mul_assoc s.D,mul_assoc s.D] at g
     have g := mul_left_cancel₀ s.dn g
@@ -1101,8 +1102,8 @@ theorem det_bounds {d : K[X]} (A : Matrix (Fin 4) (Fin 4) K[X])
     · simp [h]
     rw [natDegree_mul rn h] at dg
     omega
-  have low (p : K[X]) (h : (d*(f.H*p)).natDegree≤5419000) :
-       (d*p).natDegree≤3329000 := by
+  have low (p : K[X]) (h : (d*(f.H*p)).natDegree≤5426300) :
+       (d*p).natDegree≤3338298 := by
     by_cases n : d*p=0
     · simp [n]
     rw [mul_left_comm,natDegree_mul f.hn n] at h
@@ -1233,8 +1234,8 @@ noncomputable section
 namespace Span47
 variable {f} (s : f.Span47)
 theorem trimmed_cramer47 {U : Finset K} (sub : U⊆S) (nd : ¬(f.restrict sub).Dependent)
-    (A : K[X]) (cut : ∀z∈U,Trim47 A (f.a z) (f.b z) (f.c z)) :
-    ∃D : K[X], D≠0 ∧ D.natDegree≤648000 ∧
+    {width:ℕ} (A : K[X]) (cut : ∀z∈U,Trim47 width A (f.a z) (f.b z) (f.c z)) :
+    ∃D : K[X], D≠0 ∧ D.natDegree≤616000+2*min width (308000-A.natDegree) ∧
        (∀ i,s.D∣D*(A*s.V i)) ∧ (∀i,s.D∣D*(f.H*s.U i)) := by
   obtain ⟨M,mn,row0⟩ := (f.restrict sub).select_rows nd
   change ∀i,∃z∈U,M i=f.row z at row0
@@ -1253,8 +1254,9 @@ theorem trimmed_cramer47 {U : Finset K} (sub : U⊆S) (nd : ¬(f.restrict sub).D
   have bn : B.det≠0 := by
     intro n
     exact mn (by rw [mat,Matrix.det_mul,Matrix.det_mul,n,mul_zero,zero_mul])
-  have dg : B.det.natDegree≤648000 := by
-    apply (det_degree B ![18000,18000,306000,306000] ?_).trans (by decide)
+  have dg : B.det.natDegree≤616000+2*min width (308000-A.natDegree) := by
+    let r := min width (308000-A.natDegree)
+    apply (det_degree B ![r,r,308000,308000] ?_).trans (by simp [Fin.sum_univ_four,r];omega)
     intro i j
     have low (m : ℕ) (p : K[X]) (k : ℕ) (pd : p.natDegree≤ k) :
         (t i^m*p).natDegree≤ k := by
@@ -1378,10 +1380,10 @@ theorem final_bound (z : K) (D A : K[X])
   ring
 
 include j in
-theorem close (D A : K[X]) (dn : D≠0) (an : A≠0) (dd : D.natDegree≤648000)
-    (ad : A.natDegree≤306000) (dv : ∀ i,s.D∣D*(A*s.V i)) (du : ∀i,s.D∣D*(f.H*s.U i)) :
+theorem close (D A : K[X]) (dn : D≠0) (an : A≠0) (dd : D.natDegree≤616000+2*min (peak49 f) (308000-A.natDegree))
+    (ad : A.natDegree≤308000) (dv : ∀ i,s.D∣D*(A*s.V i)) (du : ∀i,s.D∣D*(f.H*s.U i)) :
     False := by
-  obtain ⟨z,hz,b⟩ := j.volume
+  obtain ⟨z,hz,_,b⟩ := j.volume
   have n := j.mz_ne z hz
   have d2 := pow_ne_zero 2 dn
   have da := mul_ne_zero d2 an
@@ -1391,8 +1393,8 @@ theorem close (D A : K[X]) (dn : D≠0) (an : A≠0) (dd : D.natDegree≤648000)
   rw [natDegree_mul (mul_ne_zero da y6) (pow_ne_zero 8 n),
       natDegree_mul da y6,natDegree_mul d2 an,natDegree_pow,natDegree_pow,
       natDegree_pow,natDegree_pow] at d
-  have m := j.mz_deg z
-  change 3*j.ys.natDegree+1048576+2*(j.mz z).natDegree≤55000+2*g.t.natDegree at b
+  have td : g.t.natDegree≤616000 := g.td.trans (by decide)
+  change 3*peak49 f+6*j.ys.natDegree+4194304+8*(j.mz z).natDegree≤175000+8*g.t.natDegree at b
   omega
 
 end Square.Frame

@@ -674,7 +674,7 @@ private theorem V_arith {t l v d u T e c z b g q r R k p y h : ℕ}
     (cdag : 6*d+2*l+4*u≤ q+l+(d+l+u+z))
     (bb : u+2*b≤ max (r+z) (4*d+3*u+c))
     (vp : p≤ max (d+c+k) (t+l+b+c)) : 2*p+z+6*u<2*r := by
-  have co : t≤303245 ∧ l≤5231 ∧ c≤9300 ∧ 2*d+2*u+T≤601000 ∧ z+2*u≤153300 := by
+  have co : t≤305940 ∧ l≤9094 ∧ c≤16151 ∧ 2*d+2*u+T≤602225 ∧ z+2*u≤155874 := by
     clear * - cap cd zd
     rcases cap with ⟨_,_,_,_,_,_,_,_,_,_⟩
     exact ⟨by omega,by omega,by omega,by omega,by omega⟩
@@ -684,10 +684,10 @@ private theorem V_arith {t l v d u T e c z b g q r R k p y h : ℕ}
     omega
   clear kk qq
   rcases le_max_iff.mp za with r1|r2
-  · have L : 734000+z≤3*d+u := by clear * - co rr hh r1;omega
+  · have L : 724000+z≤3*d+u := by clear * - co rr hh r1;omega
     clear * - co L cdag qr a bb
     omega
-  · have L : 880000+z+3*u≤ r := by clear * - co hh rd r2 qr;omega
+  · have L : 871000+z+3*u≤ r := by clear * - co hh rd r2 qr;omega
     clear * - co L cdag qr a bb
     omega
 
@@ -861,7 +861,7 @@ theorem twin47 (S : KerD45Syzygy D) (p q r κ : K[X])
     (p0 : S.P0≠0) (p2 : p^2=(D.gj 2*D.gj 0).derivative)
     (q2 : q^2=(D.gj 2*D.gj 1).derivative) (r2 : r^2=(D.gj 1*D.gj 0).derivative)
     (mid : D.gj 1≠0) (qn : q≠0)
-    (sh : 1000*cost D+1310*(D.n0+D.n1) ≤ 300469000+1195*D.n3)
+    (sh : 1000*cost D+1310*(D.n0+D.n1) ≤ 301115000+1195*D.n3)
     (mh : hasseDeriv 2 Ndom=κ*Ndom.derivative) (kd : κ.natDegree≤0)
     (ne : OpSite S κ≠0) : Nonempty (Twin S) := by
   obtain ⟨md,mn,_⟩ := locator_structure
@@ -1163,7 +1163,7 @@ theorem onSites [CharP F 2] (A B : K[X]) (h : f.H=A^2)
   · intro n l a
     rw [if_pos (marked_site i x n l a)]
 
-theorem noPanel [CharP F 2] [IsAlgClosed F] (i : K →+* F) (small : (tags47 D).card≤120000) :
+theorem noPanel [CharP F 2] [IsAlgClosed F] (i : K →+* F) (small : 23500*(tags47 D).card + 925400*cost D + 1208000*(D.n0+D.n1) ≤ 278850000000+1135000*D.n3) :
     False := by
   obtain ⟨hn,jn,rel⟩ := p.wr_consequence (p.wr_zero i)
   obtain ⟨A,h⟩ := (derivative_eq_zero_iff_sq _).mp f.hflat
@@ -1177,7 +1177,7 @@ theorem noPanel [CharP F 2] [IsAlgClosed F] (i : K →+* F) (small : (tags47 D).
   refine impossible i ((delta S).map i) ((loc (low D)).map i) ((loc (off S)).map i) (f.E.map i)
     ((D.gj 2).map i) (A.map i) (B.map i) (i f.μ) (marked47 i D)
     (mapN i an) (mapN i bn) (mapN i D.g2_ne_zero) (mapN i f.en) ((_root_.map_ne_zero i).mpr f.mn)
-    pell (t:=cost D) (v:=D.n3) (T:=over47 S) ?_ ?_ ?_ ?_ (marked_card i small)
+    pell (t:=cost D) (v:=D.n3) (T:=over47 S) ?_ ?_ ?_ ?_ ?_
     (fun z => p.onSites i z A B h hn rel)
   · simp only [mapD47];exact f.cap
   · rw [mapD47];exact p.boundT
@@ -1185,6 +1185,9 @@ theorem noPanel [CharP F 2] [IsAlgClosed F] (i : K →+* F) (small : (tags47 D).
   · simp only [mapD47]
     have d := p.deg_H
     rw [h,natDegree_pow] at d
+    omega
+  · have less : (marked47 i D).card ≤ (tags47 D).card := Finset.card_image_le
+    rw [mapD47,loc_deg,low_card]
     omega
 
 end Panel

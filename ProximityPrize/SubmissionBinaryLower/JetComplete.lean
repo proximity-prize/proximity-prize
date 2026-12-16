@@ -457,13 +457,6 @@ theorem clear_fourth (s : Coeff F) (u : F)
     (A^5*e*B*g3 s u + A^3*e^2*B^2*g2 s u +
       A*e^3*(A^2*D+B^3+A*B*C)*g1 s u)
 
-/-- Degree arithmetic for the coefficients of A⁷·G₄ and A⁴·D. -/
-theorem coefficient_caps (p z : ℤ) (hp : 2*z ≤ p) :
-    3*p+8*z ≤ 7*p ∧ 2*p+7*z+(p+z) ≤ 7*p ∧ p+6*z+2*(p+z) ≤ 7*p ∧
-    5*z+2*p+(p+3*z) ≤ 7*p ∧ 5*z+3*(p+z) ≤ 7*p ∧
-    5*z+p+(p+z)+(p+2*z) ≤ 7*p ∧
-    6*z+p ≤ 4*p ∧ 4*z+(p+2*z) ≤ 4*p ∧ 5*z+(p+z) ≤ 4*p := by
-  omega
 
 end ProximityPrize.SubmissionBinaryLower.FifthJet
 

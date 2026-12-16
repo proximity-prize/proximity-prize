@@ -51,8 +51,8 @@ theorem second (p : Site d h e n l u a r A B y s) (w : ℤ)
 
 theorem last (p : Site d h e n l u a r A B y s)
     (tri : min (4*A) (n+4*B) ≤ a+e)
-    (flat : B=0 → A%4=0) : 6*d+12*u-4*(e+l)≤5*A := by
-  obtain ⟨d0,d2,hk,e0,nd,l0,u0,dis,ap,rp,An,Bn,df,eq,co,off,pole,out,odd,ev,op,_,_⟩ := p
+    (flat : B=0 → A%4=0) : 25*d+50*u-20*e-10*s≤20*A := by
+  obtain ⟨d0,d2,hk,e0,nd,l0,u0,dis,ap,rp,An,Bn,df,eq,co,off,pole,out,odd,ev,op,sn,mk⟩ := p
   by_cases dd : 0< d
   · have c := co dd
     specialize pole dd
@@ -599,13 +599,13 @@ attribute [local irreducible] Ndom
 variable {F : Type*} [Field F] [CharP F 2] [IsAlgClosed F]
 local notation "K" => BinaryIRSProfile.Field
 
-private theorem caps {t l v D u T e A B : ℤ}
-    (b : Caps t l v D u T e) (top : 2*T≤ t+l)
+private theorem caps {M t l v D u T e A B : ℤ}
+    (b : Caps t l v D u T e) (hw : 23500*M+925400*t+1208000*l ≤ 278850000000+1135000*v) (top : 2*T≤ t+l)
     (da : 2*A≤ D+2*(l+u)+2*t)
     (db : 2*B≤ D+2*(l+u)+2*t-1048576) :
     t+e+8*B < 2*(D+2*u) ∧
     t+e+8*B < 4*(D+2*u-2*120000-2*(e+l)) ∧
-    5*A < 6*D+12*u-4*(e+l) := by
+    20*A < 25*D+50*u-20*e-10*M := by
   obtain ⟨t0,l0,v0,D0,u0,T0,h,s,y,r⟩ := b
   omega
 
@@ -671,8 +671,8 @@ private theorem sum_exact (P : F[X]) (s : Finset F) (ss : P.roots.toFinset ⊆ s
     congrArg (fun n : ℕ => (n : ℤ)) (sum_multiplicities_eq_degree P s ss)
 
 omit [Field F] [CharP F 2] [IsAlgClosed F] in
-private theorem sum_mark (marked s : Finset F) (sm : marked.card ≤ 120000) :
-    (∑ x ∈ s, (if x∈marked then 1 else 0 : ℤ)) ≤ 120000 := by
+private theorem sum_mark (marked s : Finset F) :
+    (∑ x ∈ s, (if x∈marked then 1 else 0 : ℤ)) ≤ (marked.card:ℤ) := by
   rw [← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul, mul_one]
   have ss : (s.filter fun x => x∈marked) ⊆ marked := fun x hx => (Finset.mem_filter.mp hx).2
   have sm' := Finset.card_le_card ss
@@ -705,19 +705,22 @@ theorem impossible (i : K →+* F) (δ L O E a A B : F[X]) (μ : F) (marked : Fi
     (top : 2*T ≤ t+(L.natDegree:ℤ))
     (ad : (a.natDegree : ℤ) ≤ t)
     (upper : 2*(A.natDegree : ℤ) ≤ (δ.natDegree:ℤ)+2*((L.natDegree:ℤ)+O.natDegree)+2*t)
-    (mark : marked.card ≤ 120000)
+    (mark : 23500*(marked.card:ℤ)+925400*t+1208000*(L.natDegree:ℤ) ≤ 278850000000+1135000*v)
     (sites : ∀ x : F, ∃ h r y : ℤ,
       Site (mult x δ) h (mult x E) (mult x (Ndom.map i)) (mult x L)
         (mult x O) (mult x a) r (mult x A) (mult x B) y (if x∈marked then 1 else 0)) :
     False := by
   have db := lower i a E A B μ bn pell cap ad upper
-  obtain ⟨first,second,last⟩ := caps cap top upper db
+  obtain ⟨first,second,last⟩ := caps cap mark top upper db
   let s := δ.roots.toFinset ∪ O.roots.toFinset
   have ds := sum_exact δ s Finset.subset_union_left
   have os := sum_exact O s Finset.subset_union_right
   have ls := sum_bound L s
   have es := sum_bound E s
-  have ms := sum_mark marked s mark
+  have ms := sum_mark marked s
+  have marks : marked.card ≤ 120000 := by
+    obtain ⟨_,_,_,_,_,_,_,_,_,_⟩:=cap
+    omega
   have step1 : hasseD 1 A B = 0 := by
     by_contra hn
     have bd := cost i a E A B μ pell ad 1
@@ -748,7 +751,7 @@ theorem impossible (i : K →+* F) (δ L O E a A B : F[X]) (μ : F) (marked : Fi
     omega
   have su := sum_bound A s
   have est (x : F) (_ : x∈s) :
-      6*mult x δ + 12*mult x O - 4*(mult x E + mult x L) ≤ 5*mult x A := by
+      25*mult x δ + 50*mult x O - 20*mult x E - 10*(if x∈marked then 1 else 0 : ℤ) ≤ 20*mult x A := by
     obtain ⟨h,r,y,p⟩ := sites x
     apply p.last (site_tri i a E A B μ an bn aa en mn pell x)
     refine order_zero x A B an bn 2 ?_

@@ -30,97 +30,11 @@ set_option maxHeartbeats 450000
 namespace Twin.Cool.Link.Root
 variable {S : KerD45Syzygy D} {f : Twin S} {p : Cool f} {v : Link p}
 variable (s : Root v)
-theorem top_shift :
-   loc (low D)*f.E*loc (off S)*p.α^5*s.V+Ndom*f.E*D.gj 2*s.polar=
-     (loc (low D)*f.E*loc (off S))^2*delta S*
-       (p.α^2*(D.Pj 2).comp (X^2)+(D.gj 2*p.α*v.r).derivative) := by
-  let W := loc (low D)*f.E*loc (off S)
-  have e : Ndom*f.E*D.gj 2*(W*p.α*s.V) =
-      W^2*(p.α^2*(D.gj 2*S.R)+f.Δ^2*(D.gj 2*p.α*v.r)) := by
-    rw [loc_split S,f.dd]
-    unfold W
-    linear_combination (loc (low D)*f.E*loc (off S))^2*D.gj 2*p.α*s.mvr
-  have t := congrArg derivative e
-  rw [derivative_mul,p.mea,derivative_mul (f:=W^2),derivative_square,zero_mul,zero_add,
-    derivative_add,derivative_mul (f:=p.α^2),derivative_square,zero_mul,zero_add,
-    derivative_mul (f:=f.Δ^2),derivative_square,zero_mul,zero_add,syzygy_derivative,f.dd] at t
-  change W*p.α^5*s.V+Ndom*f.E*D.gj 2*(W*p.α*s.V).derivative=_
-  unfold W delta at *
-  linear_combination t
 
-theorem top_zero (flat : s.polar=0) :
-   p.α^5*s.V=loc (low D)*f.E*loc (off S)*delta S*
-       (p.α^2*(D.Pj 2).comp (X^2)+(D.gj 2*p.α*v.r).derivative) := by
-  have h := s.top_shift
-  rw [flat,mul_zero,add_zero] at h
-  apply mul_left_cancel₀ (mul_ne_zero (mul_ne_zero (loc_nonzero (low D)) f.en) (loc_nonzero (off S)))
-  linear_combination h
 
 variable {F : Type*} [Field F] (i : K →+* F) (x : F)
-theorem thickV (thin : v4 i x s.V< v4 i x p.α) :
-   2*v4 i x f.Δ≤ v4 i x s.V+v4 i x (loc (highPlaneSites S)) := by
-  have w := vnn i x s.V
-  have z := vnn i x (loc (highPlaneSites S))
-  by_cases d : 0< v4 i x f.Δ
-  case neg => omega
-  have h₁ := (Fourth47.a4 i x p.α).mul (f.vR i x d)
-  have h₂ := (Fourth47.a4 i x (delta S)).mul (a40 i x v.r)
-  have h : At4 i x (loc (highPlaneSites S)*s.V)
-     (min (v4 i x p.α+v4 i x (loc (highPlaneSites S))) (v4 i x (delta S)+0)) := by
-    rw [s.mvr]
-    exact (h₁.weaken (min_le_left _ _)).add (h₂.weaken (min_le_right _ _))
-  have v0 := h (mul_ne_zero (loc_nonzero _) s.vn)
-  rw [vmul i x (loc_nonzero _) s.vn,f.vΔ] at v0
-  omega
 
-theorem thinV (flat : s.polar=0) (sm : 2*v4 i x s.V< v4 i x f.Δ) :
-    v4 i x p.α≤ v4 i x s.V ∧ v4 i x p.n≤ v4 i x f.E+1 := by
-  have w := vnn i x s.V
-  have z := vsplit i x S
-  have m := vnode i x
-  have l := vnn i x (loc (low D))
-  have o := vnn i x (loc (off S))
-  have a : v4 i x p.α≤ v4 i x s.V := by
-    by_contra! h
-    have := s.thickV i x h
-    omega
-  refine ⟨a,?_⟩
-  have r : p.α*(loc (low D)*f.E*p.α) =
-    delta S*loc (low D)*f.E*loc (off S)^2*rootCut p f.Δ+
-    p.α*(loc (off S)*(D.gj 2*(p.n*loc (low D))).derivative*s.V) := by
-    rw [←s.root_cut_eq flat,g1,←mul_add,add_assoc,CharTwo.add_self_eq_zero,add_zero]
-  have h₁ := (((((Fourth47.a4 i x (delta S)).mul (Fourth47.a4 i x (loc (low D)))).mul
-    (Fourth47.a4 i x f.E)).mul (a40 i x (loc (off S)^2))).mul (a40 i x (rootCut p f.Δ)))
-  have h₂ := (Fourth47.a4 i x p.α).mul (((a40 i x (loc (off S))).mul ((a40 i x (D.gj 2)).mul
-    ((Fourth47.a4 i x p.n).mul (Fourth47.a4 i x (loc (low D))))).deriv).mul (Fourth47.a4 i x s.V))
-  have h := (h₁.weaken (min_le_left _ _)).add (h₂.weaken (min_le_right _ _))
-  rw [←r] at h
-  have k := h (mul_ne_zero p.an (mul_ne_zero (mul_ne_zero (loc_nonzero _) f.en) p.an))
-  rw [vmul i x p.an (mul_ne_zero (mul_ne_zero (loc_nonzero _) f.en) p.an),
-      vmul i x (mul_ne_zero (loc_nonzero _) f.en) p.an,vmul i x (loc_nonzero _) f.en,f.vΔ] at k
-  omega
 
-theorem divV (flat : s.polar=0) : f.Δ∣s.V^2 := by
-  let i := algebraMap K (AlgebraicClosure K)
-  apply at4_dvd47 i f.dn
-  intro x _
-  rw [vpow i x s.vn]
-  norm_num
-  by_contra! h
-  obtain ⟨a,n⟩ := s.thinV i x flat h
-  have l := vnn i x (loc (low D))
-  have r : At4 i x v.r (v4 i x p.α) := by
-    intro rn
-    have k := rpbound (v:=v) i x rn
-    omega
-  have h₁ := ((Fourth47.a4 i x p.α).pow 2).mul (a40 i x ((D.Pj 2).comp (X^2)))
-  have h₂ := (((a40 i x (D.gj 2)).mul (Fourth47.a4 i x p.α)).mul r).deriv
-  have b := (h₁.weaken (min_le_left _ _)).add (h₂.weaken (min_le_right _ _))
-  have g := ((a40 i x (loc (low D)*f.E*loc (off S))).mul (Fourth47.a4 i x (delta S))).mul b
-  rw [←s.top_zero flat] at g
-  have u := g (mul_ne_zero (pow_ne_zero _ p.an) s.vn)
-  rw [vmul i x (pow_ne_zero _ p.an) s.vn,vpow i x p.an,f.vΔ] at u
-  omega
 
 end Twin.Cool.Link.Root
 
@@ -244,95 +158,9 @@ variable (s : Root v)
 variable {F : Type*} [Field F] (i : K →+* F) (x : F)
 
 
-theorem halfV (flat : s.polar=0) : ∃ B0 : K[X], B0≠0 ∧ s.V^2=f.Δ*B0 := by
-  obtain ⟨B,h⟩ := s.divV flat
-  exact ⟨B,right_ne_zero_of_mul (show f.Δ*B≠0 by rw [←h];exact pow_ne_zero _ s.vn),h⟩
 
-theorem root_cut_half (B0 : K[X]) (rel : s.V^2=f.Δ*B0) :
-    B0^2*rootCut p f.Δ=s.V^2*rootCut p (B0) := by
-  have e : B0^2*(D.gj 2*loc (low D)*loc (off S)*f.Δ*p.c)=
-      s.V^2*(D.gj 2*loc (low D)*loc (off S)*(B0)*p.c) := by
-    linear_combination -D.gj 2*loc (low D)*loc (off S)*p.c*B0*rel
-  have h := congrArg derivative e
-  rw [derivative_mul,derivative_square,zero_mul,zero_add,derivative_mul (f:=s.V^2),
-      derivative_square,zero_mul,zero_add] at h
-  exact h
 
-theorem root_cut_half_nz (B0 : K[X]) (bn : B0≠0)
-    (tiny : B0.natDegree+(loc (low D)).natDegree+(loc (off S)).natDegree+
-      p.c.natDegree < (denominator (D.gj 2)).natDegree) :
-    rootCut p (B0)≠0 := by
-  intro z
-  unfold rootCut at z
-  rw [show D.gj 2*loc (low D)*loc (off S)*(B0)*p.c =
-    D.gj 2*(loc (low D)*loc (off S)*B0*p.c) by ring] at z
-  have g := core47_div z
-  have g0 := core47_nonzero D.g2_ne_zero
-  have l := mul_ne_zero (loc_nonzero (low D)) (loc_nonzero (off S))
-  have b := l
-  have d := mul_ne_zero b bn
-  have a := natDegree_le_of_dvd g (mul_ne_zero g0 (mul_ne_zero d p.cn))
-  rw [natDegree_mul g0 (mul_ne_zero d p.cn),natDegree_mul d p.cn,natDegree_mul b bn,
-    natDegree_mul (loc_nonzero _) (loc_nonzero _)] at a
-  have := deggcd47 _ D.g2_ne_zero
-  omega
-theorem half_v (flat : s.polar=0) (B0 : K[X]) (bn : B0≠0) (rel : s.V^2=f.Δ*B0)
-    (fn : rootCut p (B0) ≠0) :
-    v4 i x p.α ≤ v4 i x s.V+v4 i x (loc (low D))+v4 i x f.E+2*v4 i x (loc (off S))+
-       v4 i x (rootCut p (B0)) := by
-  have e := vnn i x f.E
-  have l := vnn i x (loc (low D))
-  have o := vnn i x (loc (off S))
-  have f0 := vnn i x (rootCut p (B0))
-  by_cases w : v4 i x s.V< v4 i x p.α
-  case neg => omega
-  have bl := s.thickV i x w
-  have v0 := vnn i x s.V
-  have z := vsplit i x S
-  have m := vnode i x
-  have g : v4 i x f.Δ≤ v4 i x s.V := by omega
-  have degree := congrArg (v4 i x) rel
-  rw [vpow i x s.vn,vmul i x f.dn bn] at degree
-  have eq := s.root_cut_half B0 rel
-  have fn0 := right_ne_zero_of_mul (show B0^2*rootCut p f.Δ ≠0 by rw [eq];exact mul_ne_zero (pow_ne_zero _ s.vn) fn)
-  have der := congrArg (v4 i x) eq
-  rw [vmul i x (pow_ne_zero _ bn) fn0,vpow i x bn,vmul i x (pow_ne_zero _ s.vn) fn,vpow i x s.vn] at der
-  have lb := mul_ne_zero (delta_nonzero S) (loc_nonzero (low D))
-  have eb := mul_ne_zero lb f.en
-  have ub := mul_ne_zero eb (pow_ne_zero 2 (loc_nonzero (off S)))
-  have vg : At4 i x s.g1 (v4 i x s.V) := by
-    unfold g1
-    exact (((a40 i x _).mul (Fourth47.a4 i x p.α)).weaken (by omega)).add
-      (((a40 i x _).mul (Fourth47.a4 i x s.V)).weaken (by omega))
-  have vv := (Fourth47.a4 i x p.α).mul vg
-  rw [s.root_cut_eq flat] at vv
-  have relation := vv (mul_ne_zero ub fn0)
-  rw [vmul i x ub fn0,vmul i x eb (pow_ne_zero _ (loc_nonzero _)),vmul i x lb f.en,
-     vmul i x (delta_nonzero S) (loc_nonzero _),vpow i x (loc_nonzero _),f.vΔ] at relation
-  omega
 
-theorem half_global (flat : s.polar=0) (B0 : K[X]) (bn : B0≠0) (rel : s.V^2=f.Δ*B0)
-    (fn : rootCut p (B0) ≠0) :
-    p.α.natDegree+f.Δ.natDegree ≤ 3*s.V.natDegree+2*(loc (low D)).natDegree+f.E.natDegree+
-      3*(loc (off S)).natDegree+(D.gj 2).natDegree+p.c.natDegree := by
-  let i := algebraMap K (AlgebraicClosure K)
-  let G := (p.α.map i).roots.toFinset
-  have sum := Finset.sum_le_sum (s:=G) (fun x _ => s.half_v i x flat B0 bn rel fn)
-  rw [vFull i p.α G (by exact Finset.Subset.refl _),Finset.sum_add_distrib,
-      Finset.sum_add_distrib,Finset.sum_add_distrib,Finset.sum_add_distrib,←Finset.mul_sum] at sum
-  have hV := vSum i s.V G
-  have hL := vSum i (loc (low D)) G
-  have hE := vSum i f.E G
-  have hO := vSum i (loc (off S)) G
-  have hf := vSum i (rootCut p (B0)) G
-  have d : (rootCut p (B0)).natDegree ≤ (D.gj 2).natDegree+(loc (low D)).natDegree+
-      (loc (off S)).natDegree + B0.natDegree +p.c.natDegree := by
-    unfold rootCut
-    refine (prodD47 _ _).trans (Nat.add_le_add (natDegree_mul_le.trans ?_) le_rfl)
-    exact Nat.add_le_add (natDegree_mul_le.trans (Nat.add_le_add natDegree_mul_le le_rfl)) le_rfl
-  have h := congrArg natDegree rel
-  rw [natDegree_pow,natDegree_mul f.dn bn] at h
-  omega
 end Twin.Cool.Link.Root
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
@@ -393,65 +221,9 @@ theorem off_bound : (loc (off S)).natDegree ≤ f.E.natDegree := by
 namespace Cool.Link.Root
 variable {f : Twin S} {p : Cool f} {v : Link p}
 variable (s : Root v)
-theorem boundNZ :
-    p.n.natDegree+2*s.V.natDegree=f.E.natDegree+f.Δ.natDegree+
-      (loc (low D)).natDegree+(loc (off S)).natDegree+f.Z0.natDegree := by
-  have h := congrArg natDegree s.vnz
-  have d := mul_ne_zero f.en f.dn
-  have l := mul_ne_zero d (loc_nonzero (low D))
-  rw [natDegree_mul p.nn (pow_ne_zero _ s.vn),natDegree_pow,
-      natDegree_mul (mul_ne_zero l (loc_nonzero _)) f.zn,natDegree_mul l (loc_nonzero _),
-      natDegree_mul d (loc_nonzero _),natDegree_mul f.en f.dn] at h
-  exact h
 
-theorem boundMV :
-    (loc (highPlaneSites S)).natDegree+s.V.natDegree ≤
-       max (p.α.natDegree+S.R.natDegree) ((delta S).natDegree+v.r.natDegree) := by
-  rw [←natDegree_mul (loc_nonzero _) s.vn,s.mvr]
-  exact (natDegree_add_le _ _).trans (max_le_max natDegree_mul_le natDegree_mul_le)
 
-theorem boundPr : 4*v.r.natDegree≤2097152+f.E.natDegree+(D.gj 0).natDegree := by
-  have dm : Ndom.natDegree=2097152 := by
-    rw [loc_split S,natDegree_mul (mul_ne_zero (loc_nonzero _) (loc_nonzero _)) (loc_nonzero _),
-        natDegree_mul (loc_nonzero _) (loc_nonzero _),loc_deg,loc_deg,loc_deg]
-    exact loc_sum S
-  rw [←natDegree_pow,←v.mec,←dm]
-  exact (prodD47 _ _).trans (Nat.add_le_add natDegree_mul_le le_rfl)
 
-theorem boundFirst (flat : s.polar=0) :
-    2*p.α.natDegree+(loc (low D)).natDegree+f.E.natDegree ≤
-       max ((delta S).natDegree+2*(loc (low D)).natDegree+3*(loc (off S)).natDegree+
-        f.E.natDegree+(D.gj 2).natDegree+f.Δ.natDegree+p.c.natDegree)
-        (p.α.natDegree+(loc (off S)).natDegree+(D.gj 2).natDegree+
-          p.n.natDegree+(loc (low D)).natDegree+s.V.natDegree) := by
-  have r : p.α*(loc (low D)*f.E*p.α) =
-    delta S*loc (low D)*f.E*loc (off S)^2*rootCut p f.Δ+
-    p.α*(loc (off S)*(D.gj 2*(p.n*loc (low D))).derivative*s.V) := by
-    rw [←s.root_cut_eq flat,g1,←mul_add,add_assoc,CharTwo.add_self_eq_zero,add_zero]
-  have k := natDegree_add_le (delta S*loc (low D)*f.E*loc (off S)^2*rootCut p f.Δ)
-    (p.α*(loc (off S)*(D.gj 2*(p.n*loc (low D))).derivative*s.V))
-  rw [←r,natDegree_mul p.an (mul_ne_zero (mul_ne_zero (loc_nonzero _) f.en) p.an),
-      natDegree_mul (mul_ne_zero (loc_nonzero _) f.en) p.an,natDegree_mul (loc_nonzero _) f.en,
-      show p.α.natDegree+((loc (low D)).natDegree+f.E.natDegree+p.α.natDegree)=
-        2*p.α.natDegree+(loc (low D)).natDegree+f.E.natDegree by ring] at k
-  refine k.trans (max_le_max ?_ ?_)
-  · have d : (rootCut p f.Δ).natDegree ≤ (D.gj 2).natDegree+(loc (low D)).natDegree+
-        (loc (off S)).natDegree + f.Δ.natDegree +p.c.natDegree := by
-      unfold rootCut
-      refine (prodD47 _ _).trans (Nat.add_le_add (natDegree_mul_le.trans ?_) le_rfl)
-      exact Nat.add_le_add (natDegree_mul_le.trans (Nat.add_le_add natDegree_mul_le le_rfl)) le_rfl
-    have q := Nat.add_le_add (Nat.add_le_add (Nat.add_le_add
-       (Nat.add_le_add (le_refl (delta S).natDegree) (le_refl (loc (low D)).natDegree))
-       (le_refl f.E.natDegree)) (le_refl ((loc (off S))^2).natDegree)) d
-    refine natDegree_mul_le.trans ((Nat.add_le_add (natDegree_mul_le.trans
-      (Nat.add_le_add (natDegree_mul_le.trans (Nat.add_le_add natDegree_mul_le le_rfl)) le_rfl)) le_rfl).trans ?_)
-    rw [natDegree_pow]
-    omega
-  · have d : (D.gj 2*(p.n*loc (low D))).derivative.natDegree ≤
-        (D.gj 2).natDegree+(p.n.natDegree+(loc (low D)).natDegree) :=
-      (prodD47 _ _).trans (Nat.add_le_add le_rfl natDegree_mul_le)
-    exact natDegree_mul_le.trans ((Nat.add_le_add le_rfl (natDegree_mul_le.trans
-      (Nat.add_le_add natDegree_mul_le le_rfl))).trans (by omega))
 
 end Cool.Link.Root
 end Twin
@@ -488,51 +260,7 @@ set_option maxHeartbeats 560000
 namespace Twin.Cool.Link.Root
 variable {S : KerD45Syzygy D} {f : Twin S} {p : Cool f} {v : Link p}
 variable (s : Root v)
-theorem boundVisible (unpaid : ¬ FourthRow47 D) (B0 : K[X]) (bn : B0≠0)
-    (rel : s.V^2=f.Δ*B0) :
-    B0.natDegree+(loc (low D)).natDegree+(loc (off S)).natDegree+
-      p.c.natDegree < (denominator (D.gj 2)).natDegree := by
-  obtain ⟨den,_,e,l,w,t,_,_,_⟩ := f.guard47 unpaid
-  have d := congrArg natDegree rel
-  rw [natDegree_pow,natDegree_mul f.dn bn] at d
-  have hz := s.boundNZ
-  have k := f.zd
-  have c := f.cd
-  rw [p.cc,natDegree_pow] at c
-  have h := f.cap.syz
-  have sh := f.cap.short
-  have high := f.cap.high
-  have sl := f.slack
-  have a := (degABC D).1
-  linarith only [den,e,l,w,t,d,hz,k,c,h,sh,high,sl,a,show 0≤ p.n.natDegree from Nat.zero_le _]
 
-theorem polarized (unpaid : ¬ FourthRow47 D) : s.polar≠0 := by
-  intro flat
-  obtain ⟨B0,bn,rel⟩ := s.halfV flat
-  have d := s.half_global flat B0 bn rel (root_cut_half_nz _ bn (s.boundVisible unpaid _ bn rel))
-  obtain ⟨_,_,e,l,w,t,_,_,_⟩ := f.guard47 unpaid
-  obtain ⟨a,_,dc⟩ := degABC D
-  have r : S.R.natDegree ≤ (delta S).natDegree+wY+over47 S := by unfold over47;omega
-  norm_num [wY] at r dc
-  have hz := s.boundNZ
-  have k := f.zd
-  have c := f.cd
-  rw [p.cc,natDegree_pow] at c
-  have h := f.cap.syz
-  have sh := f.cap.short
-  have high := f.cap.high
-  have sl := f.slack
-  have ode := f.off_bound
-  have ld : (loc (low D)).natDegree+(loc (off S)).natDegree+(loc (highPlaneSites S)).natDegree=2097152 :=
-    by rw [loc_deg,loc_deg,loc_deg];exact loc_sum S
-  have dd : (delta S).natDegree=2*f.Δ.natDegree := by rw [←f.dd,natDegree_pow]
-  have aa := (boundA (p:=p)).1
-  have vv := s.boundV
-  have m := s.boundMV
-  have pr := boundPr (v:=v)
-  have f1 := le_max_iff.mp (s.boundFirst flat)
-  have f2 := le_max_iff.mp m
-  rcases f1 with f1|f1 <;> rcases f2 with f2|f2 <;> lia
 end Twin.Cool.Link.Root
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
@@ -1280,12 +1008,6 @@ theorem dz : f.Δ∣p.n*w.z^2 := by
    rw [r,add_pow_char _ _ 2]
    linear_combination w.l^2*hP+(y.g*p.n*loc (off S)*b.H*p.β)^2*hB
 
-theorem dvz : f.Δ∣p.n*s.V*w.z := by
-   obtain ⟨P,hP⟩ := w.dz
-   apply (UniqueFactorizationMonoid.pow_dvd_pow_iff_dvd (by decide : 2≠0)).mp
-   refine ⟨P*f.E*loc (low D)*loc (off S)*f.Z0,?_⟩
-   rw [show (p.n*s.V*w.z)^2=(p.n*s.V^2)*(p.n*w.z^2) by ring,s.vnz,hP]
-   ring
 
 theorem vz : s.V*w.z=C y.θ*weight y*(h.C1+lp p) := by
    apply mul_left_cancel₀ f.dn
@@ -1300,15 +1022,6 @@ structure Park (w : Scale h y) where
    xx : p.n*s.V*w.z=f.Δ*X0
    qx : Q=X0+C y.θ*weight y*p.n*loc (low D)^2*f.E^3*loc (off S)^2*p.c
 
-theorem park : Nonempty (Park w) := by
-   obtain ⟨P,pp⟩ := w.dz
-   obtain ⟨X0,xx⟩ := w.dvz
-   refine ⟨⟨P,X0+C y.θ*weight y*p.n*loc (low D)^2*f.E^3*loc (off S)^2*p.c,
-      X0,pp,?_,xx,rfl⟩⟩
-   have e := w.vz
-   unfold lp at e
-   linear_combination xx-p.n*e-
-      C y.θ*weight y*p.n*loc (low D)^2*f.E^3*loc (off S)^2*f.Δ*p.c*CharTwo.two_eq_zero (R:=K[X])
 
 namespace Park
 variable {w : Scale h y} (r : Park w)

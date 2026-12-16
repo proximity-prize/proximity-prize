@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionBinaryLower.FourthRoofLinear48
+import ProximityPrize.SubmissionBinaryLower.FourthRoofSamples49
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
@@ -78,10 +78,58 @@ theorem energy48 (u:v.Equiv w) (pin:Pin f w g P Az) (hq:q=1∨q=2)
   exact solve48 lo (ud _ _ zx) (cap _ hx) (ud _ _ zy) (cap _ hy)
     (dc.symm ▸ mul_ne_zero hn vn) (by rw [dc];exact dd) a b
 
+
+def Axis49 (D:KerD45Data) (e:ℕ) : Prop :=
+  e=0 ∨ ∃U:K[X],U≠0 ∧ ∀i:Fin 3,
+    (U*D.gj i).derivative.natDegree+(wY+e)+2*i.val*(wY+e)≤ D.W_F+U.natDegree
+
+theorem axis49 (u:v.Equiv w) (pin:Pin f w g P Az) (hq:q=1∨q=2)
+    (pa:Span47.Param47 S 84 f.a)
+    {z:K} (hz:z∈S) (h0:z=u.z ∨ z∈u.V) (h:safe v g z) {e:ℕ} (de:excess v z=e) :
+    Axis49 (pin.d z hz).D e:=by
+  by_cases zero:e=0
+  · exact Or.inl zero
+  have good:p.Good z:= h0.elim (fun h => h.symm ▸ u.hz) (u.good z)
+  let T:=p.r z*v.t
+  have tn:T≠0:=mul_ne_zero good.rn v.tn
+  have vn:v.V≠0:=by
+    intro n
+    unfold excess at de
+    rw [n,natDegree_zero] at de
+    omega
+  have vd:v.V.natDegree=T.natDegree+wY+e:=by
+    unfold T
+    rw [natDegree_mul good.rn v.tn]
+    unfold excess at de
+    omega
+  obtain ⟨U,sz,rd,sm⟩:=samples49 u pin hq pa h0 good
+  obtain ⟨p0,p1,p2⟩:=odd49 U sz _ _ _ _ _ _ _ _ _ _ sm
+  have wide:4*(wY+e)≤ g.WF:=by
+    have :=h.1
+    have lo:=(pin.d z hz).D.hWF_lo
+    rw [(pin.d z hz).weight] at lo
+    simp only [wY] at *
+    omega
+  obtain ⟨c,b,a⟩:=power49 _ _ _ _ _ _ _ _ _ _ tn rfl rd vn vd wide p0 p1 p2
+  right
+  refine ⟨T*v.V,mul_ne_zero tn vn,?_⟩
+  intro i
+  rw [natDegree_mul tn vn,(pin.d z hz).weight]
+  rw [pin.a z hz] at a
+  rw [pin.b z hz] at b
+  rw [pin.c z hz] at c
+  fin_cases i
+  · change (T*v.V*(pin.d z hz).D.gj 0).derivative.natDegree+(wY+e)+0*(wY+e)≤_
+    omega
+  · change (T*v.V*(pin.d z hz).D.gj 1).derivative.natDegree+(wY+e)+2*(wY+e)≤_
+    omega
+  · change (T*v.V*(pin.d z hz).D.gj 2).derivative.natDegree+(wY+e)+4*(wY+e)≤_
+    omega
+
 def JetRoof48 (D:KerD45Data) (e:ℕ) : Prop :=
   (D.gj 2).natDegree+4*e+5242874 ≤ D.W_F ∧
   (D.gj 1).natDegree+2*e+2+5242874≤2097152+D.W_F ∧
-  (Mi D 1).natDegree+2*wY+e≤ D.W_F ∧ (Mi D 2).natDegree+4*wY+3*e≤ D.W_F
+  (Mi D 1).natDegree+2*wY+e≤ D.W_F ∧ (Mi D 2).natDegree+4*wY+3*e≤ D.W_F ∧ Axis49 D e
 
 theorem roof48 (u:v.Equiv w) (pin:Pin f w g P Az) (hq:q=1∨q=2)
     (pa:Span47.Param47 S 84 f.a)
@@ -91,10 +139,9 @@ theorem roof48 (u:v.Equiv w) (pin:Pin f w g P Az) (hq:q=1∨q=2)
   have wf:=(pin.d z hz).D.hWF_lo
   rw [(pin.d z hz).weight] at wf
   unfold JetRoof48
-  rw [←pin.a,←pin.b,←pin.m1,←pin.m2,(pin.d z hz).weight]
-  obtain ⟨a,b⟩:=h
-  simp only [wY] at *
-  exact ⟨by lia,by lia,t⟩
+  refine ⟨?_,?_,?_,?_,axis49 u pin hq pa hz h0 h de⟩
+  all_goals simp only [←pin.a,←pin.b,←pin.m1,←pin.m2,(pin.d z hz).weight]
+  all_goals obtain ⟨a,b⟩:=h; simp only [wY] at *; lia
 
 
 end Roof47

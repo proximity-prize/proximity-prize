@@ -204,9 +204,9 @@ theorem bad_disjoint47 (x:Pin f w g P Az) (hq:q=1∨q=2)
 theorem shifted_fits47 (x:Pin f w g P Az) {a y:K} (ha:a∈u.V) (hy:y∈u.V)
     (sn:IsCoprime (p.r y) Ndom) (td:v.t.natDegree=0)
     {A:K[X]} (move:u.shift47 a y=u.denom y*A) :
-    1479061≤(fitsProjective47 (x.d a (u.good a ha).mem).D A 1 1).card+(u.bad47 x y).card := by
+    1478981≤(fitsProjective47 (x.d a (u.good a ha).mem).D A 1 1).card+(u.bad47 x y).card := by
   let d:=x.d y (u.good y hy).mem
-  have n:1479061≤(Az y).card:=by rw [←d.fitSet];have :=d.D.hAz_card;unfold B6407HybridP64.A at this;omega
+  have n:1478981≤(Az y).card:=by rw [←d.fitSet];have :=d.D.hAz_card;unfold B6407HybridP64.A at this;omega
   have sub:Az y ⊆ fitsProjective47 (x.d a (u.good a ha).mem).D A 1 1 ∪u.bad47 x y:=by
     intro i hi
     by_cases t:u.deviation47 g i=0
@@ -285,16 +285,6 @@ theorem bad_mass47 (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
   have z:=count_mass T (u.bad47 x) G pd hb (u.bad47 x y).card m hit minimal
   exact z.trans e.symm.le
 
-theorem bad_anchor47 (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
-    (all:∀y∈U,u.Admit B g y) (sz:6≤ U.card) (td:v.t.natDegree=0)
-    {a:K} (ha:a∈u.V) : (u.bad47 x a).card≤(x.d a (u.good a ha).mem).D.a0 := by
-  let d:=x.d a (u.good a ha).mem
-  rw [a0,d.fitSet,d.orders]
-  apply Finset.card_le_card
-  intro i hi
-  obtain ⟨h,n⟩:=Finset.mem_filter.mp hi
-  exact Finset.mem_filter.mpr ⟨h,Classical.byContradiction fun e=>
-    n (u.deviation_vanish47 x hq ch all sz td i (Nat.one_le_iff_ne_zero.mpr e))⟩
 
 end Equiv
 

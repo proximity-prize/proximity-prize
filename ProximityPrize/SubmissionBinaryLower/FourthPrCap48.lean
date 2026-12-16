@@ -1,5 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.FourthPrRate48
-import ProximityPrize.SubmissionBinaryLower.FourthABBill48
+import ProximityPrize.SubmissionBinaryLower.FourthABBill49
 import ProximityPrize.SubmissionBinaryLower.FourthABMove48
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
@@ -34,10 +34,13 @@ namespace LinearJet.Pencil.Reduced.Equiv
 open Anchor47 Roof47 B6430Wall1R Sphere47
 variable (u:v.Equiv w)
 variable {B:K→ K[X]} {U V:K[X]} {W:Finset K}
-theorem ab_small48 (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
-    (all:∀y∈W,u.Admit B g y) (sz:6≤ W.card) (inj:Set.InjOn u.tag47 W)
-    (side:AbSide47 x p B) (pa:Span47.Param47 S 84 f.a) : W.card≤280000000000000000 := by
-  obtain ⟨U,V,hu,ur,hc⟩:=separate (p.r u.z) (j.h u.z) (j.hn u.z u.hz.mem) _ u.hz.hw
+theorem ab_ledger49 (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
+    (all:∀y∈W,u.Admit B g y) (sz:6≤ W.card)
+    (side:AbSide47 x p B) (pa:Span47.Param47 S 84 f.a)
+    (hu:j.h u.z=U*V) (ur:U∣p.r u.z^84573) (hc:IsCoprime (p.r u.z) V) :
+    let D:=(x.d u.z u.hz.mem).D
+    D.n0+D.n1+D.n3≤11400 ∧ D.n0+Tloss47 D v.t≤6100 ∧
+    AlphaTerminalLog6430.Ledger48 D v.t (p.r u.z).natDegree U.natDegree (excess v u.z) (p.r u.z) U:=by
   obtain ⟨y,hy⟩:=Finset.card_pos.mp (by omega:0< W.card)
   have a:=all y hy
   obtain ⟨s,t⟩:=side.1 u.z u.hz.mem
@@ -54,27 +57,15 @@ theorem ab_small48 (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
   have cp:=u.hz.cop
   rw [x.high u.z u.hz.mem] at cp
   have un:U≠0:=left_ne_zero_of_mul (show U*V≠0 from hu ▸ j.hn u.z u.hz.mem)
-  obtain ⟨sm,sp,fee⟩:=AbForce48.evaluate t tp (p.r u.z).natDegree U.natDegree (excess v u.z) (by
+  have mir:=Roof47.mirror_lift49 u x hq pa u.hz.mem (.inl rfl) ch.safe rfl H
+  obtain ⟨sm,led⟩:=AbForce48.aledger49 t tp (p.r u.z) U (excess v u.z) (by
     obtain ⟨f,fc,_⟩:=t
     exact AbForce48.limit f fc tp u.hz.rn un ur ch.rt cp
-      (u.op_special48 b a.mem b' f (x.high u.z u.hz.mem) cop hu ur) H)
-  have ls (z:K) (hz:z∈W) :
-      80+(u.lost x z).card≤80+d.D.n0+Tloss47 d.D v.t := by
-    have :=u.lost_sharp x hq ch all sz z hz
-    rw [Motion48.mass_eq (P:=P) (Az:=Az) (x.d z (all z hz).good.mem)] at this
-    have cap:∀i,g.k i≤3:=by rw [←d.orders];exact x.kcap _ _
-    have lm:=(Motion48.mass_low (g:=g) (y:=z) Az).trans (B6407GateOrdinary.same_counts d cap).1.ge
-    change _≤ Motion48.mass g Az z+Tloss47 d.D v.t at this
-    omega
-  have data:=u.pr_data x hq ch all sz inj hu ur hc ls
-  have pair:∀i∈W,∀l∈W,i≠l→ IsCoprime v.t (u.numer i*p.r l+u.numer l*p.r i):=
-    fun _ _ _ _ ne=>u.pr_cop hq ch ne
-  obtain ⟨ha,hb⟩:=u.pr_ha x ch
-  refine le_trans (color_count48 (x.chart u.z u.hz.mem) (x.kcap u.z u.hz.mem) (x.area u.z u.hz.mem)
-    data tp pair sm sp ha hb 501 274000000000000000 (by decide)
-    (.inr (.inl (.inr (.inr (.inl ⟨rfl,le_refl _⟩))))) ?_) (by decide)
-  intro z hz
-  exact ⟨_,fee _,data.many z hz⟩
+      (u.op_special48 b a.mem b' f (x.high u.z u.hz.mem) cop hu ur) H mir)
+  have cut:=t.tag_cap
+  have jsmall:=Tloss47_t (x.d u.z u.hz.mem).D tp.tn
+  have rsmall:=led.small
+  exact ⟨sm,by omega,led⟩
 
 end LinearJet.Pencil.Reduced.Equiv
 end

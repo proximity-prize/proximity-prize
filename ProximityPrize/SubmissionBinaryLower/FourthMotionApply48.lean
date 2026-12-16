@@ -30,9 +30,9 @@ open Tangent47
 namespace Motion48
 
 variable {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q)
-theorem cert (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5550000)
+theorem cert (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5551000)
     (height:mixed q f.F≤42*q) (lower:5*q≤ mixed q f.F) (kcap:∀i,f.k i≤3)
-    (small:count f.k 0+count f.k 1+count f.k 3+exceptional f≤60000)
+    (small:count f.k 0+count f.k 1+count f.k 3+exceptional f≤90000)
     (U:Finset I) (S:Finset K) (P:K→ K[X]) (t:K[X]) (p:Data f U S P t)
     (u1:∀i∈U,f.k i=1) (ed:p.E.natDegree=U.card) (dd:p.D.natDegree+p.E.natDegree≤ t.natDegree)
     (L B o d:ℕ) (E:Type) [Fintype E] (cheap:(2:ℤ)*Fintype.card E≤ graphBill q o d)
@@ -44,7 +44,7 @@ theorem cert (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5550000)
     (gain:K→ℕ) (low:∀ z∈S,4200*L+B≤4200*((Az z).filter fun i=>f.k i=0).card+gain z)
     (unitfit:∀ z∈S,∀ i,f.k i=0 → i∈Az z → (fibre f.F (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) 1).eval z ≠ 0)
     (sz:100000000000≤ S.card) (tl:Toll f t.natDegree (4200*L+B))
-    (tr:t.natDegree≤2000) (eff:effective f U L t.natDegree B≤23562000000)
+    (tr:t.natDegree≤2000) (eff:effective f U L t.natDegree B≤23570500000)
     (mov:Pole48.Travel E f.F BinaryIRSProfile.domain (linePow u₀ u₁ q)
       (high f) S P t 2072 21825 wY (effective f U L t.natDegree B)
       (246247809*q+2072*mixed q f.F) 15392 gain) : Gate2Certificate u₀ u₁ q S P Az := by
@@ -93,8 +93,8 @@ theorem cert (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5550000)
       have h1 : weightedSupportDegree Q wY + 312 * (regular f).card ≤
           W + 2072 * (f.WF - 1048574) := by simpa only [show wY - 1 = 1048574 by decide] using wt
 
-      have hRegLo:2030000≤(regular f).card:=by have:=part f kcap;omega
-      change W+2072*(f.WF-1048574)≤23562000000 at eff
+      have hRegLo:2007000≤(regular f).card:=by have:=part f kcap;omega
+      change W+2072*(f.WF-1048574)≤23570500000 at eff
       omega
     have hRoot : ∀z∈S,z∉E → BCHKSSubstitutionVanish.triEval Q z (P z) = 0 := by
       intro z hz he

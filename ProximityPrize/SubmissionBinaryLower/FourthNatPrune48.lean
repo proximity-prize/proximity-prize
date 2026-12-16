@@ -48,7 +48,7 @@ open B6407Prefix.Sphere47 (Tloss47)
 open Tangent47 (fit_unit)
 variable (u:v.Equiv w) (x:Pin f w g P Az)
 theorem derivative_size :
-    (p.r₀*p.r₁).derivative.natDegree≤306000 := by
+    (p.r₀*p.r₁).derivative.natDegree≤309000 := by
   by_cases a:p.r₀=0
   · simp [a]
   by_cases b:p.r₁=0
@@ -61,9 +61,9 @@ theorem derivative_size :
   have t:=natDegree_mul_le (p:=p.r₀) (q:=p.r₁)
   omega
 
-def Bill (u:v.Equiv w) (x:Pin f w g P Az) (du ix:ℕ) (y:K) :=
-  Sphere47.Graph47.Ledger.color (x.d u.z u.hz.mem).D v.t (p.r u.z).natDegree v.t.natDegree du ix
-    (80+mass g Az y+Tloss47 (x.d u.z u.hz.mem).D v.t) (gap u y).natDegree 510
+def Bill (u:v.Equiv w) (x:Pin f w g P Az) (U₀:K[X]) (ix:ℕ) (y:K) :=
+  Sphere47.Graph47.Ledger.shade49 (x.d u.z u.hz.mem).D (p.r u.z) v.t U₀ ix
+    (160+mass g Az y+Tloss47 (x.d u.z u.hz.mem).D v.t) (gap u y).natDegree 510
 
 def Plan (u:v.Equiv w) (x:Pin f w g P Az) (V:Finset K) (o d:ℕ) (tax:K→ℕ) : Prop :=
   (∀y∈V,tax y≤6640*(p.r u.z).natDegree) ∧
@@ -72,7 +72,7 @@ def Plan (u:v.Equiv w) (x:Pin f w g P Az) (V:Finset K) (o d:ℕ) (tax:K→ℕ) :
    (o=1 ∧ d=(p.r u.z).natDegree ∧ 36≤ d ∧ tax=gain u ∧ p.r₀.derivative=0 ∧ p.r₁.derivative=0 ∧
     ∀y∈V,IsCoprime (p.r y) (x.d u.z u.hz.mem).D.ResY))
 
-theorem prepare (hq:q=1∨q=2) (wh:g.WF≤5550000) {U:Finset K} {B:K→ K[X]}
+theorem prepare (hq:q=1∨q=2) (wh:g.WF≤5551000) {U:Finset K} {B:K→ K[X]}
     (ok:∀y∈U,u.Admit B g y) :
     ∃V⊆U,U.card≤ V.card+30000000 ∧ ∃o d:ℕ,∃tax:K→ℕ,Plan u x V o d tax := by
   by_cases sm:(p.r u.z).natDegree≤36

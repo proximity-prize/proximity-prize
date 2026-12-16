@@ -392,38 +392,29 @@ variable (a : Duo47 f)
 
 namespace Project
 variable {a} {l : a.Link} (b : a.Project l)
-
-private theorem sqA_cap {p g d e c h L A y : ℕ}
-    (sm : p ≤ 24000) (χd : c ≤ 2*p+d) (dg : g+d ≤ 306000) (pe : e+p ≤ 306000)
-    (ma : y ≤ A) (cost : A+h ≤ max (2*g+2*p+4501000) (e+p+2*L) ∨ A=0)
-    (ld : L+d+h ≤ 4501000+p) (hd : 2090000 ≤ h) :
-    g+c+y < 2*h := by
-  omega
-
-private theorem sqA_aux (g χ A H m z : K[X])
-    (lo : A = (g^3 * χ)*m^2+H^2*z)
-    (lt : g.natDegree + χ.natDegree + A.natDegree < 2*H.natDegree) :
-    ∃ n : K[X], g*χ*A=n^2 := by
+theorem sqA (sm : ht a.p ≤ 35000) (i:Bool) :
+    ∃n:K[X],a.g*a.χ*b.A i=n^2 := by
   apply (derivative_eq_zero_iff_sq _).mp
-  have dv : H^2 ∣ (g*χ*A).derivative := by
-    have e : g*χ*A=(g^2*χ*m)^2+H^2*(g*χ*z) := by
-      rw [lo]
-      ring
+  have dv : f.H^2 ∣ (a.g*a.χ*b.A i).derivative := by
+    have e : a.g*a.χ*b.A i = (a.T*msg47 f i)^2 + f.H^2*(a.g*a.χ*b.zz i) := by
+      rw [b.low];unfold T Δ;ring
     rw [e,derivative_add,derivative_square,zero_add,derivative_mul,derivative_square,
       zero_mul,zero_add]
     exact dvd_mul_right _ _
   by_contra n
   have e := natDegree_le_of_dvd dv n
+  have v := natDegree_derivative_le (a.g*a.χ*b.A i)
+  have g := natDegree_mul_le (p:=a.g*a.χ) (q:=b.A i)
+  have m := natDegree_mul_le (p:=a.g) (q:=a.χ)
   rw [natDegree_pow] at e
-  apply lt.not_ge
-  exact e.trans (((natDegree_derivative_le _).trans (Nat.sub_le _ _)).trans
-    (natDegree_mul_le.trans (Nat.add_le_add_right natDegree_mul_le _)))
-
-theorem sqA (sm : ht a.p ≤ 24000) (i:Bool) :
-    ∃n:K[X],a.g*a.χ*b.A i=n^2 :=
-  sqA_aux a.g a.χ (b.A i) f.H (msg47 f i) (b.zz i) (b.low i)
-    (sqA_cap sm a.χd a.dg a.pe (at_le b.A i) (b.costA a.cd) l.ld f.hd)
-
+  have := a.χd
+  have := a.dg
+  have := a.pe
+  have := at_le b.A i
+  have := b.costA a.cd
+  have := l.ld
+  have := f.hd
+  lia
 end Project
 end Duo47
 end Family47
@@ -713,12 +704,12 @@ theorem cubic_flat (κ M P t V e n : K[X]) (mh : hasseDeriv 2 M=κ*M.derivative)
 
 theorem cubic_deg (κ P t V e n : K[X]) (kd : κ.natDegree≤0)
     (mh : hasseDeriv 2 Ndom=κ*Ndom.derivative)
-    (h : Ndom^3*P=n^4+t^2*e^4*V) (vd : V.natDegree≤5419000) (ed : e.natDegree≤7152)
-    (pn : L κ P≠0) : (L κ P).natDegree+843848≤2*t.natDegree := by
+    (h : Ndom^3*P=n^4+t^2*e^4*V) (vd : V.natDegree≤5426300) (ed : e.natDegree≤9150)
+    (pn : L κ P≠0) : (L κ P).natDegree+828556≤2*t.natDegree := by
   have E := congrArg natDegree (cubic_flat κ Ndom P t V e n mh h)
   rw [natDegree_mul (pow_ne_zero _ ndomN) pn,natDegree_pow,locator_degree] at E
   let R := t^2*e^4*V
-  have rd : R.natDegree≤2*t.natDegree+5447608 := by
+  have rd : R.natDegree≤2*t.natDegree+5462900 := by
     have d := natDegree_mul_le (p:=t^2*e^4) (q:=V)
     have d' := natDegree_mul_le (p:=t^2) (q:=e^4)
     rw [natDegree_pow,natDegree_pow] at d'
@@ -1440,7 +1431,7 @@ theorem low_cross (j:Bool) :
   have ld := l.ld
   have pj := at_le a.p j
   apply three_lt
-  · have c : ht (col a.M j) ≤ 4501000 := le_ht (fun i => a.cd i j)
+  · have c : ht (col a.M j) ≤ 4502300 := le_ht (fun i => a.cd i j)
     have u := det_deg (V47.sq a.p) (col a.M j)
     rw [ht_sq] at u
     apply natDegree_mul_le.trans_lt

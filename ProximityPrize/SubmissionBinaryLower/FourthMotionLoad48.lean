@@ -30,7 +30,7 @@ open Tangent47
 namespace Motion48
 
 theorem gate2_load {u₀ u₁ : I → K} {q : ℕ} (f : Model u₀ u₁ q)
-    (U:Finset I) (u1:∀i∈U,f.k i=1) (kcap : ∀ i, f.k i ≤ 3) (wfLo : 5242874 ≤ f.WF) (wfHi : f.WF ≤ 5550000)
+    (U:Finset I) (u1:∀i∈U,f.k i=1) (kcap : ∀ i, f.k i ≤ 3) (wfLo : 5242874 ≤ f.WF) (wfHi : f.WF ≤ 5551000)
     (L:ℕ) (Az : Finset I) (low:L≤(Az.filter fun i=>f.k i=0).card) (many : A48 ≤ Az.card) (forced : three f ⊆ Az) (joint:U ⊆ Az)
     :
     gate2Weight f U L < ∑ i : I, if i ∈ Az then 2 * Pole48.fitted (f.k i) (gate2Depth f U i) 6688 (9761) (i∈U) else 2 * gate2Miss f i := by
@@ -79,7 +79,7 @@ def Gate2Certificate (u₀ u₁ : I → K) (q : ℕ) (S : Finset K) (P : K → K
       2 * (4588 : ℤ) * ((Az z).card - (A48 : ℤ)) ≤ 138824000)
 
 def gateWitness (q : ℕ) : CapWitness :=
-  ⟨true,647,7443547423,200,196,B6407HybridP64.A-wY-196,6604944810,(if q=1 then 7443636157 else 14887272314),0,0⟩
+  ⟨true,647,7443547423,200,196,B6407HybridP64.A-wY-196,6606172478,(if q=1 then 7443636157 else 14887272314),0,0⟩
 
 open B6407NativeLabelAssembly
 theorem pay47 {u₀ u₁ : I → K} {q : ℕ} (hq : q=1 ∨ q=2)

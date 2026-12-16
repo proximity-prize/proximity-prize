@@ -749,49 +749,7 @@ set_option Elab.async false
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 5000
 
-def Window6436.score37 (t : Window6436) (d : FifthJet.Branch)
-    (K r w G e c L X V z v i b joint : ℤ) : ℤ :=
-  match t, d with
-  | .low, .e => 253*K+234*r-137*w-136*G-99*e+20*c+15*L+20*X+4*V+16*z-577*v+734*i-86*b
-  | .low, .d => 287*K+204*r-134*w-141*G-82*e+16*c+15*L+25*X+3*V+21*z-577*v+738*i-86*b
-  | .low, .z => 246*K+237*r-94*w-179*G-109*e+44*c+23*L+18*X-577*v+398*i
-  | .high, .e => 257*K+236*r-138*w-137*G-489*e+26*c+15*L+19*X+5*V+21*z-578*v+730*i-300*b
-  | .high, .d => 288*K+202*r-132*w-141*G-489*e+15*c+15*L+25*X+3*V+21*z-580*v+545*i
-  | .high, .z => 182*K+307*r-11*w-265*G-489*e+130*c+45*L+130*z-577*v+193*i
-  | .special, .e => 105*K+97*r-57*w-56*G-168*e+10*c+6*L+8*X+2*V-239*v+162*i+122*joint
-  | .special, .d => 288*K+203*r-134*w-141*G-489*e+16*c+15*L+25*X+3*V+46*z-578*v+423*i+825*joint
-  | .special, .z => 182*K+307*r-11*w-265*G-489*e+130*c+45*L+130*z-577*v+193*i+599*joint
 
-def Window6436.row37 (t : Window6436) (d : FifthJet.Branch)
-    (degR zDen degK degU degY nLow nOne nThree : ℚ) : Prop :=
-  match t, d with
-  | .low, .e =>
-      1092*524288+532*zDen+324*degY+2308*nThree+344*nOne ≤
-      506*degK+936*degU+548*degR+2936*nLow+0*512
-  | .low, .d =>
-      1100*524288+656*zDen+275*degY+2308*nThree+344*nOne ≤
-      574*degK+816*degU+536*degR+2952*nLow+0*512
-  | .low, .z =>
-      1092*524288+772*zDen+374*degY+2308*nThree+0*nOne ≤
-      492*degK+948*degU+376*degR+1592*nLow+0*512
-  | .high, .e =>
-      1100*524288+440*zDen+1871*degY+2312*nThree+1200*nOne ≤
-      514*degK+944*degU+552*degR+2920*nLow+0*512
-  | .high, .d =>
-      1092*524288+652*zDen+1904*degY+2320*nThree+0*nOne ≤
-      576*degK+808*degU+528*degR+2180*nLow+0*512
-  | .high, .z =>
-      1104*524288+64*zDen+1826*degY+2308*nThree+0*nOne ≤
-      364*degK+1228*degU+44*degR+772*nLow+0*512
-  | .special, .e =>
-      452*524288+220*zDen+638*degY+956*nThree+0*nOne ≤
-      210*degK+388*degU+228*degR+648*nLow+488*512
-  | .special, .d =>
-      1100*524288+556*zDen+1903*degY+2312*nThree+0*nOne ≤
-      576*degK+812*degU+536*degR+1692*nLow+3300*512
-  | .special, .z =>
-      1104*524288+64*zDen+1826*degY+2308*nThree+0*nOne ≤
-      364*degK+1228*degU+44*degR+772*nLow+2396*512
 
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 end UnitOfAlphaWallScore6437
@@ -943,59 +901,7 @@ theorem costMainMult37 {H b L h t : ℤ} (hH : 16 ≤ H)
         by nlinarith only [hH,hh4 (by decide)]⟩)
     · right; right; nlinarith only [hb,high,hH]
 
-theorem costMain37_e {H G b L V h t : ℤ} (hH : 16 ≤ H)
-    (hb : H*b = 4*t) (ht : 0≤ t)
-    (hL0 : b%2=0 → 0 ≤ L)
-    (hh4 : 4 ∣ b → -1 ≤ h)
-    (hh1 : 0 < b → b%4=1 → 0 ≤ h)
-    (p : FifthJet.Local .e (G/H) b 0 (L/H) V) (hg : G=H) :
-    (4*t=0*H ∧ 0≤ L ∧ -H≤ H*h ∧ -4*H≤ H*V) ∨
-       (4*t=1*H ∧ 0≤ H*h ∧ 0≤ H*V) ∨
-       (4*t=2*H ∧ 0≤ L ∧ -2*H≤ H*V) ∨
-       (4*t=3*H ∧ -2*H≤ H*V) ∨
-       (4*t=4*H ∧ 0≤ L ∧ -H≤ H*h ∧ -4*H≤ H*V) ∨
-       (4*t=5*H ∧ 0≤ H*h ∧ 0≤ H*V) ∨
-       (4*t=6*H ∧ 0≤ L ∧ -2*H≤ H*V) ∨ 7*H≤4*t := by
-  have hp : G/H=1 := by rw [hg,Int.ediv_self (by omega : H≠0)]
-  have first : 0≤ b := by by_contra! h'; nlinarith only [hH,h',hb,ht]
-  have types : b=0 ∨ b=1 ∨ b=2 ∨ b=3 ∨ b=4 ∨ b=5 ∨ b=6 ∨ 7≤ b := by omega
-  have hv := p.2.2.2.2 hp
-  rcases types with rfl|rfl|rfl|rfl|rfl|rfl|rfl|hi
-  · exact .inl ⟨by linarith only [hb], hL0 (by decide), by nlinarith only [hH,hh4 (by decide)], by nlinarith only [hH,p.1]⟩
-  · exact .inr (.inl ⟨by linarith only [hb], mul_nonneg (by omega) (hh1 (by decide) (by decide)), mul_nonneg (by omega) (hv.1 (by decide))⟩)
-  · exact .inr (.inr (.inl ⟨by linarith only [hb], hL0 (by decide), by nlinarith only [hH,hv.2.1 (by decide)]⟩))
-  · exact .inr (.inr (.inr (.inl ⟨by linarith only [hb], by nlinarith only [hH,hv.2.2.1 (by decide)]⟩)))
-  · exact .inr (.inr (.inr (.inr (.inl ⟨by linarith only [hb], hL0 (by decide), by nlinarith only [hH,hh4 (by decide)], by nlinarith only [hH,p.1]⟩))))
-  · exact .inr (.inr (.inr (.inr (.inr (.inl ⟨by linarith only [hb], mul_nonneg (by omega) (hh1 (by decide) (by decide)), mul_nonneg (by omega) (hv.1 (by decide))⟩)))))
-  · exact .inr (.inr (.inr (.inr (.inr (.inr (.inl ⟨by linarith only [hb], hL0 (by decide), by nlinarith only [hH,hv.2.1 (by decide)]⟩))))))
-  · exact .inr (.inr (.inr (.inr (.inr (.inr (.inr (by nlinarith only [hH,hi,hb])))))))
 
-theorem costMain37_d {H G b L V h t : ℤ} (hH : 16 ≤ H)
-    (hb : H*b = 4*t) (ht : 0≤ t)
-    (hL0 : b%2=0 → 0 ≤ L)
-    (hh4 : 4 ∣ b → -1 ≤ h)
-    (hh1 : 0 < b → b%4=1 → 0 ≤ h)
-    (p : FifthJet.Local .d (G/H) b 0 (L/H) V) (hg : G=H) :
-    (4*t=0*H ∧ 0≤ L ∧ -H≤ H*h ∧ 2*H≤ H*V) ∨
-       (4*t=1*H ∧ 0≤ H*h ∧ 0≤ H*V) ∨
-       (4*t=2*H ∧ 0≤ L ∧ -2*H≤ H*V) ∨
-       (4*t=3*H ∧ 4*H≤ H*V) ∨
-       (4*t=4*H ∧ 0≤ L ∧ -H≤ H*h ∧ 2*H≤ H*V) ∨
-       (4*t=5*H ∧ 0≤ H*h ∧ 0≤ H*V) ∨
-       (4*t=6*H ∧ 0≤ L ∧ -2*H≤ H*V) ∨ 7*H≤4*t := by
-  have hp : G/H=1 := by rw [hg,Int.ediv_self (by omega : H≠0)]
-  have first : 0≤ b := by by_contra! h'; nlinarith only [hH,h',hb,ht]
-  have types : b=0 ∨ b=1 ∨ b=2 ∨ b=3 ∨ b=4 ∨ b=5 ∨ b=6 ∨ 7≤ b := by omega
-  have hv := p.2.2 hp
-  rcases types with rfl|rfl|rfl|rfl|rfl|rfl|rfl|hi
-  · exact .inl ⟨by linarith only [hb], hL0 (by decide), by nlinarith only [hH,hh4 (by decide)], by nlinarith only [hH,hv.1 (by decide)]⟩
-  · exact .inr (.inl ⟨by linarith only [hb], mul_nonneg (by omega) (hh1 (by decide) (by decide)), mul_nonneg (by omega) (hv.2.1 (by decide))⟩)
-  · exact .inr (.inr (.inl ⟨by linarith only [hb], hL0 (by decide), by nlinarith only [hH,p.1]⟩))
-  · exact .inr (.inr (.inr (.inl ⟨by linarith only [hb], by nlinarith only [hH,hv.2.2 (by decide)]⟩)))
-  · exact .inr (.inr (.inr (.inr (.inl ⟨by linarith only [hb], hL0 (by decide), by nlinarith only [hH,hh4 (by decide)], by nlinarith only [hH,hv.1 (by decide)]⟩))))
-  · exact .inr (.inr (.inr (.inr (.inr (.inl ⟨by linarith only [hb], mul_nonneg (by omega) (hh1 (by decide) (by decide)), mul_nonneg (by omega) (hv.2.1 (by decide))⟩)))))
-  · exact .inr (.inr (.inr (.inr (.inr (.inr (.inl ⟨by linarith only [hb], hL0 (by decide), by nlinarith only [hH,p.1]⟩))))))
-  · exact .inr (.inr (.inr (.inr (.inr (.inr (.inr (by nlinarith only [hH,hi,hb])))))))
 
 theorem costMain37_z {H G b L V h t : ℤ} (hH : 16 ≤ H)
     (hb : H*b = 4*t) (ht : 0≤ t)

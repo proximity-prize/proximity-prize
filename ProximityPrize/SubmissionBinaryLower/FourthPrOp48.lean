@@ -4,7 +4,7 @@ import ProximityPrize.SubmissionBinaryLower.FourthNatPartition48
 import ProximityPrize.SubmissionBinaryLower.FourthColorCount48
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthTNormalize47
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthTNormalize47
-import ProximityPrize.SubmissionBinaryLower.GroupOfFourthTNormalize47
+import ProximityPrize.SubmissionBinaryLower.PackOfFourthTVal47
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
@@ -94,7 +94,7 @@ set_option maxHeartbeats 480000 in
 theorem pr_data (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
     (all:∀y∈W,u.Admit B g y) (sz:6≤ W.card) (inj:Set.InjOn u.tag47 W)
     (hu:j.h u.z=U*V) (ur:U∣p.r u.z^84573) (hc:IsCoprime (p.r u.z) V)
-    {loss:ℕ} (lostB:∀y∈W,80+(u.lost x y).card≤ loss) :
+    {loss:ℕ} (lostB:∀y∈W,160+(u.lost x y).card≤ loss) :
     Projective47 (x.d u.z u.hz.mem).D W u.numer p.r (p.r u.z) v.t U (excess v u.z) loss := by
   obtain ⟨l,hl⟩:=Finset.card_pos.mp (by omega:0< W.card)
   have un:U≠0:=left_ne_zero_of_mul (show U*V≠0 from hu ▸ j.hn u.z u.hz.mem)

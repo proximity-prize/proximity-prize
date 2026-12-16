@@ -971,10 +971,6 @@ theorem read_add (i : ℕ) (w : List BF64) (p q : F[X]) :
   | nil => simp [readVec]
   | cons a w ih => rw [readVec,readVec,readVec,ih,coeff_add];ring
 
-theorem read_sub (i : ℕ) (w : List BF64) (p q : F[X]) :
-    readVec η i w (p-q)=readVec η i w p - readVec η i w q := by
-  apply eq_sub_of_add_eq
-  rw [← read_add,sub_add_cancel]
 
 theorem read_scale (i : ℕ) (w : List BF64) (z : F) (p : F[X]) :
     readVec η i w (C z * p)=z * readVec η i w p := by

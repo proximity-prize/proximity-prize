@@ -19,26 +19,14 @@ namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 set_option autoImplicit false
 
 inductive Prows45 (degR zDen degK degU degY nLow nOne nThree : ℚ) : Prop where
-  | low0 (b0 : 4*zDen+32 ≤ degY)
-      (row : 580*524288+332*zDen+154*degY+1164*nThree+1324*nOne ≤ 240*degK+516*degU+292*degR+2608*nLow) : Prows45 degR zDen degK degU degY nLow nOne nThree
-  | low1 (b0 : 4*zDen+32 ≤ degY)
-      (row : 568*524288+432*zDen+176*degY+1164*nThree+1324*nOne ≤ 240*degK+508*degU+304*degR+2608*nLow) : Prows45 degR zDen degK degU degY nLow nOne nThree
-  | skip (b0 : 4*zDen+64 ≤ degY)
-      (row : 572*524288-32*zDen+300*degY+1164*nThree ≤ 194*degK+600*degU+444*degR+1312*nLow) : Prows45 degR zDen degK degU degY nLow nOne nThree
-  | P4316ZOpenm0 (b0 : 4*zDen+32 ≤ degY)
-      (row : 1189089024+1424*zDen+1006*degY+4736*nThree+5184*nOne ≤ 822*degK+2312*degU+580*degR+10364*nLow) : Prows45 degR zDen degK degU degY nLow nOne nThree
+  | p16m1 (b0 : 4*zDen+32 ≤ degY) (sign : 0≤8*zDen+2*degK-4*degU-4*degR)
+      (row : 30761090304+16464*zDen+23028*degY+118064*nThree+129428*nOne ≤ 24118*degK+50696*degU+14928*degR+258984*nLow) : Prows45 degR zDen degK degU degY nLow nOne nThree
+  | p16m0 (b0 : 4*zDen+32 ≤ degY) (sign : 8*zDen+2*degK-4*degU-4*degR≤0)
+      (row : 30761090304+28112*zDen+23028*degY+118064*nThree+129428*nOne ≤ 21206*degK+56520*degU+20752*degR+258984*nLow) : Prows45 degR zDen degK degU degY nLow nOne nThree
   | p0m0 (b0 : 4*zDen+64 ≤ degY) (b1 : degY ≤ 15104) (sign : 8*zDen+2*degK-4*degU-4*degR≤0)
-      (row0 : 268106478208+229140*zDen+184613*degY+1062588*nThree+1164852*nOne ≤ 202680*degK+484236*degU+168516*degR+2330088*nLow) : Prows45 degR zDen degK degU degY nLow nOne nThree
+      (row0 : 267973829248+229140*zDen+199853*degY+1062588*nThree+1164852*nOne ≤ 202680*degK+484236*degU+168516*degR+2330088*nLow) : Prows45 degR zDen degK degU degY nLow nOne nThree
   | p0m1 (b0 : 4*zDen+64 ≤ degY) (b1 : degY ≤ 15104) (sign : 0≤8*zDen+2*degK-4*degU-4*degR)
-      (row0 : 268106478208+114324*zDen+184613*degY+1062588*nThree+1164852*nOne ≤ 231384*degK+426828*degU+111108*degR+2330088*nLow) : Prows45 degR zDen degK degU degY nLow nOne nThree
-  | p11m0 (b0 : 4*zDen+512 ≤ degY) (b1 : 3072 ≤ degY) (sign : 8*zDen+2*degK-4*degU-4*degR≤0)
-      (row0 : 2948475618304+1668792*zDen+8891289*degY+11806600*nThree+12942800*nOne ≤ 2247674*degK+5384896*degU+1693500*degR+25885840*nLow) : Prows45 degR zDen degK degU degY nLow nOne nThree
-  | p11m1 (b0 : 4*zDen+512 ≤ degY) (b1 : 3072 ≤ degY) (sign : 0≤8*zDen+2*degK-4*degU-4*degR)
-      (row0 : 2948475618304+162168*zDen+8891289*degY+11806600*nThree+12942800*nOne ≤ 2624330*degK+4631584*degU+940188*degR+25885840*nLow) : Prows45 degR zDen degK degU degY nLow nOne nThree
-  | p13m0 (b0 : 4*zDen+1024 ≤ degY) (b1 : degY=2048) (b2 : zDen=0) (sign : 8*zDen+2*degK-4*degU-4*degR≤0)
-      (row0 : 2955196454912+1666936*zDen+8885242*degY+11806600*nThree+12942800*nOne ≤ 2259018*degK+5362208*degU+1696600*degR+25885840*nLow) : Prows45 degR zDen degK degU degY nLow nOne nThree
-  | p13m1 (b0 : 4*zDen+1024 ≤ degY) (b1 : degY=2048) (b2 : zDen=0) (sign : 0≤8*zDen+2*degK-4*degU-4*degR)
-      (row0 : 2955196454912+151096*zDen+8885242*degY+11806600*nThree+12942800*nOne ≤ 2637978*degK+4604288*degU+938680*degR+25885840*nLow) : Prows45 degR zDen degK degU degY nLow nOne nThree
+      (row0 : 267973829248+114324*zDen+199853*degY+1062588*nThree+1164852*nOne ≤ 231384*degK+426828*degU+111108*degR+2330088*nLow) : Prows45 degR zDen degK degU degY nLow nOne nThree
 
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 end UnitOfPEnvelope45
@@ -50,112 +38,54 @@ namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 set_option autoImplicit false
 
 inductive Erows45 (degR zDen degK degU degY nLow nOne nThree : ℚ) : Prop where
-  | low0 (b0 : 4*zDen+32 ≤ degY)
-      (row : 580*524288+332*zDen+154*degY+1164*nThree+1324*nOne ≤ 240*degK+516*degU+292*degR+2608*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
-  | low1 (b0 : 4*zDen+32 ≤ degY)
-      (row : 568*524288+432*zDen+176*degY+1164*nThree+1324*nOne ≤ 240*degK+508*degU+304*degR+2608*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
-  | skip (b0 : 4*zDen+64 ≤ degY)
-      (row : 572*524288-32*zDen+300*degY+1164*nThree ≤ 194*degK+600*degU+444*degR+1312*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
-  | P4316ZOpenm0 (b0 : 4*zDen+32 ≤ degY)
-      (row : 1189089024+1424*zDen+1006*degY+4736*nThree+5184*nOne ≤ 822*degK+2312*degU+580*degR+10364*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
+  | aux16m0 (b0 : 4*zDen+32 ≤ degY)
+      (row : 30813519104+3696*zDen+23719*degY+118064*nThree+129428*nOne ≤ 24760*degK+49520*degU+11572*degR+259096*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
+  | high16m1 (b0 : 4*zDen+32 ≤ degY) (sign : 0≤8*zDen+2*degK-4*degU-4*degR)
+      (row : 30530387200+16984*zDen+18592*degY+118064*nThree+129428*nOne ≤ 28476*degK+42252*degU+20808*degR+259256*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
+  | high16m0 (b0 : 4*zDen+32 ≤ degY) (sign : 8*zDen+2*degK-4*degU-4*degR≤0)
+      (row : 30530387200+39384*zDen+18592*degY+118064*nThree+129428*nOne ≤ 22876*degK+53452*degU+32008*degR+259256*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
+  | flat16m1 (b0 : 4*zDen+32 ≤ degY) (sign : 0≤8*zDen+2*degK-4*degU-4*degR)
+      (row : 30821943552+28696*zDen+22657*degY+118064*nThree+129428*nOne ≤ 26358*degK+46216*degU+10784*degR+258984*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
+  | flat16m0 (b0 : 4*zDen+32 ≤ degY) (sign : 8*zDen+2*degK-4*degU-4*degR≤0)
+      (row : 30821943552+47064*zDen+22657*degY+118064*nThree+129428*nOne ≤ 21766*degK+55400*degU+19968*degR+258984*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
+  | skip (b0 : 4*zDen+32 ≤ degY)
+      (row : 30131888256+6528*zDen+29487*degY+117936*nThree+129300*nOne ≤ 18058*degK+62940*degU+42800*degR+258984*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
+  | znew (b0 : 4*zDen+32 ≤ degY)
+      (row : 29932758592+33792*zDen+25176*degY+118064*nThree+129424*nOne ≤ 21600*degK+55608*degU+10496*degR+258860*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
   | e0m0 (b0 : 4*zDen+64 ≤ degY) (b1 : degY ≤ 15104) (sign : 8*zDen+2*degK-4*degU-4*degR≤0)
-      (row0 : 2678332623104+3239868*zDen+1589848*degY+10625940*nThree+11648520*nOne ≤ 2046270*degK+4803072*degU+3251988*degR+23300640*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
+      (row0 : 8929994381184+10804740*zDen+5300067*degY+35419800*nThree+38828148*nOne ≤ 6818784*degK+16006044*degU+10839960*degR+77660160*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
   | e0m1 (b0 : 4*zDen+64 ≤ degY) (b1 : degY ≤ 15104) (sign : 0≤8*zDen+2*degK-4*degU-4*degR)
-      (row0 : 2678332623104+1444284*zDen+1589848*degY+10625940*nThree+11648520*nOne ≤ 2495166*degK+3905280*degU+2354196*degR+23300640*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
-  | e3m0 (b0 : 4*zDen+128 ≤ degY) (b1 : 65536+zDen ≤ 8*degY) (sign : 8*zDen+2*degK-4*degU-4*degR≤0)
-      (row0 : 2910088247296+3625932*zDen+9019333*degY+11806600*nThree+10384596*nOne ≤ 2333244*degK+5214716*degU+3444656*degR+23328600*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
-  | e3m1 (b0 : 4*zDen+128 ≤ degY) (b1 : 65536+zDen ≤ 8*degY) (sign : 0≤8*zDen+2*degK-4*degU-4*degR)
-      (row0 : 2910088247296+1405644*zDen+9019333*degY+11806600*nThree+10384596*nOne ≤ 2888316*degK+4104572*degU+2334512*degR+23328600*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
+      (row0 : 8929994381184+4821252*zDen+5300067*degY+35419800*nThree+38828148*nOne ≤ 8314656*degK+13014300*degU+7848216*degR+77660160*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
   | e16m0 (b0 : 4*zDen+64 ≤ degY) (b1 : degY ≤ 15104)
-      (row0 : 44673248640+4404*zDen+35907*degY+177096*nThree+194136*nOne ≤ 37098*degK+74196*degU+17508*degR+388476*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
-  | e17m0 (b0 : 4*zDen+64 ≤ degY) (b1 : 15104 ≤ degY)
-      (row0 : 28877846016-13716*zDen+84197*degY+118064*nThree+129428*nOne ≤ 24704*degK+49408*degU+8284*degR+258872*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
-  | e18m0 (b0 : 4*zDen+128 ≤ degY) (b1 : degY ≤ 8320)
-      (row0 : 890707112448-244164*zDen+801933*degY+3541980*nThree+3882840*nOne ≤ 741096*degK+1482192*degU+310380*degR+7766064*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
-  | e22m0 (b0 : 4*zDen+512 ≤ degY) (b1 : degY=512) (b2 : zDen=0)
-      (row0 : 296680928656-80816*zDen+850734*degY+1180660*nThree+1294280*nOne ≤ 246878*degK+494376*degU+96640*degR+2588688*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
-  | e23m0 (b0 : 4*zDen+512 ≤ degY) (b1 : degY=1024) (b2 : zDen=0)
-      (row0 : 88929171456-24440*zDen+255189*degY+354196*nThree+388284*nOne ≤ 74132*degK+148264*degU+28908*degR+776696*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
-  | e24m0 (b0 : 4*zDen+512 ≤ degY) (b1 : degY=1536) (b2 : zDen=256)
-      (row0 : 296133139200-72744*zDen+852538*degY+1180660*nThree+1294280*nOne ≤ 247032*degK+494064*degU+95588*degR+2588688*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
-  | e25m0 (b0 : 4*zDen+512 ≤ degY) (b1 : degY=2048)
-      (row0 : 295860451200-72744*zDen+852538*degY+1180660*nThree+1294280*nOne ≤ 247032*degK+494064*degU+95588*degR+2588688*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
-  | e26m0 (b0 : 4*zDen+512 ≤ degY) (b1 : degY=2560) (b2 : zDen=512)
-      (row0 : 295392906240-74992*zDen+852493*degY+1180660*nThree+1294280*nOne ≤ 247032*degK+494064*degU+93560*degR+2588688*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
-  | e27m0 (b0 : 4*zDen+512 ≤ degY) (b1 : 3072 ≤ degY)
-      (row0 : 88610951168-22516*zDen+255747*degY+354196*nThree+388284*nOne ≤ 74116*degK+148232*degU+28068*degR+776632*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
-  | e28m0 (b0 : 4*zDen+1024 ≤ degY) (b1 : degY=1024) (b2 : zDen=0)
-      (row0 : 88916532320+21440*zDen+255749*degY+354196*nThree+388284*nOne ≤ 74132*degK+148264*degU+28680*degR+776696*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
-  | e29m0 (b0 : 4*zDen+1024 ≤ degY) (b1 : degY=2048) (b2 : zDen=0)
-      (row0 : 88765368320+21440*zDen+255749*degY+354196*nThree+388284*nOne ≤ 74132*degK+148264*degU+28680*degR+776696*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
-  | e30m0 (b0 : 4*zDen+2048 ≤ degY) (b1 : degY=2048) (b2 : zDen=0)
-      (row0 : 88754906684-24172*zDen+255339*degY+354196*nThree+388284*nOne ≤ 74116*degK+148232*degU+28404*degR+776632*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
-  | e31m0 (b0 : 4*zDen+1024 ≤ degY) (b1 : 3072 ≤ degY)
-      (row0 : 29508263936-8276*zDen+85097*degY+118064*nThree+129428*nOne ≤ 24704*degK+49408*degU+9324*degR+258872*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
+      (row0 : 89396828544+8916*zDen+71817*degY+354192*nThree+388284*nOne ≤ 74148*degK+148296*degU+35016*degR+776760*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
   | e32m0 (b0 : 4*zDen+64 ≤ degY) (b1 : degY ≤ 15104) (sign : 8*zDen+2*degK-4*degU-4*degR≤0)
-      (row0 : 89337014272+135672*zDen+63491*degY+354192*nThree+388284*nOne ≤ 69222*degK+158688*degU+62472*degR+777288*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
+      (row0 : 895176346112+1360932*zDen+635398*degY+3541980*nThree+3882840*nOne ≤ 690486*degK+1583424*degU+624720*degR+7766064*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
   | e32m1 (b0 : 4*zDen+64 ≤ degY) (b1 : degY ≤ 15104) (sign : 0≤8*zDen+2*degK-4*degU-4*degR)
-      (row0 : 89337014272+81912*zDen+63491*degY+354192*nThree+388284*nOne ≤ 82662*degK+131808*degU+35592*degR+777288*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
+      (row0 : 895176346112+824676*zDen+635398*degY+3541980*nThree+3882840*nOne ≤ 824550*degK+1315296*degU+356592*degR+7766064*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
   | e33m0 (b0 : 4*zDen+64 ≤ degY) (b1 : 15104 ≤ degY) (sign : 8*zDen+2*degK-4*degU-4*degR≤0)
-      (row0 : 28716374784+39184*zDen+92018*degY+118064*nThree+129428*nOne ≤ 22698*degK+53648*degU+25392*degR+259096*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
+      (row0 : 862843904384+1178520*zDen+2760824*degY+3541980*nThree+2182980*nOne ≤ 679686*degK+1607032*degU+761832*degR+6068224*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
   | e33m1 (b0 : 4*zDen+64 ≤ degY) (b1 : 15104 ≤ degY) (sign : 0≤8*zDen+2*degK-4*degU-4*degR)
-      (row0 : 28716374784+20816*zDen+92018*degY+118064*nThree+129428*nOne ≤ 27290*degK+44464*degU+16208*degR+259096*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
+      (row0 : 862843904384+628376*zDen+2760824*degY+3541980*nThree+2182980*nOne ≤ 817222*degK+1331960*degU+486760*degR+6068224*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
   | e34m0 (b0 : 4*zDen+128 ≤ degY) (b1 : degY ≤ 8320) (sign : 8*zDen+2*degK-4*degU-4*degR≤0)
-      (row0 : 744656472064+1008760*zDen+359471*degY+2951640*nThree+3235700*nOne ≤ 581970*degK+1306720*degU+644340*degR+6472040*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
+      (row0 : 4465761610496+5482560*zDen+2723964*degY+17709900*nThree+19414200*nOne ≤ 3490560*degK+7840100*degU+4782560*degR+38829600*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
   | e34m1 (b0 : 4*zDen+128 ≤ degY) (b1 : degY ≤ 8320) (sign : 0≤8*zDen+2*degK-4*degU-4*degR)
-      (row0 : 744656472064+551800*zDen+359471*degY+2951640*nThree+3235700*nOne ≤ 696210*degK+1078240*degU+415860*degR+6472040*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
+      (row0 : 4465761610496+3354560*zDen+2723964*degY+17709900*nThree+19414200*nOne ≤ 4022560*degK+6776100*degU+3718560*degR+38829600*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
   | e35m0 (b0 : 4*zDen+128 ≤ degY) (b1 : 65536+zDen ≤ 8*degY) (sign : 8*zDen+2*degK-4*degU-4*degR≤0)
-      (row0 : 58317729024+74748*zDen+184944*degY+236132*nThree+258856*nOne ≤ 46180*degK+105484*degU+61292*degR+517952*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
+      (row0 : 291852886272+374468*zDen+924862*degY+1180660*nThree+929076*nOne ≤ 230658*degK+526928*degU+306472*degR+2223600*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
   | e35m1 (b0 : 4*zDen+128 ≤ degY) (b1 : 65536+zDen ≤ 8*degY) (sign : 0≤8*zDen+2*degK-4*degU-4*degR)
-      (row0 : 58317729024+46524*zDen+184944*degY+236132*nThree+258856*nOne ≤ 53236*degK+91372*degU+47180*degR+517952*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
-  | e36m0 (b0 : 4*zDen+256 ≤ degY) (b1 : degY ≤ 4352) (sign : 8*zDen+2*degK-4*degU-4*degR≤0)
-      (row0 : 1486452779504800+2088314000*zDen+740798904*degY+5903300000*nThree+6471400000*nOne ≤ 1165037800*degK+2610084800*degU+1161535200*degR+12942960000*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
-  | e36m1 (b0 : 4*zDen+256 ≤ degY) (b1 : degY ≤ 4352) (sign : 0≤8*zDen+2*degK-4*degU-4*degR)
-      (row0 : 1486452779504800+1144691600*zDen+740798904*degY+5903300000*nThree+6471400000*nOne ≤ 1400943400*degK+2138273600*degU+689724000*degR+12942960000*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
+      (row0 : 291852886272+233796*zDen+924862*degY+1180660*nThree+929076*nOne ≤ 265826*degK+456592*degU+236136*degR+2223600*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
   | e37m0 (b0 : 4*zDen+256 ≤ degY) (b1 : 4608 ≤ degY) (sign : 8*zDen+2*degK-4*degU-4*degR≤0)
       (row0 : 14720259817984+20314976*zDen+45959452*degY+59033000*nThree+64714000*nOne ≤ 11669356*degK+26062892*degU+11950984*degR+129429600*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
   | e37m1 (b0 : 4*zDen+256 ≤ degY) (b1 : 4608 ≤ degY) (sign : 0≤8*zDen+2*degK-4*degU-4*degR)
       (row0 : 14720259817984+11010912*zDen+45959452*degY+59033000*nThree+64714000*nOne ≤ 13995372*degK+21410860*degU+7298952*degR+129429600*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
-  | e38m0 (b0 : 4*zDen+512 ≤ degY) (b1 : degY=512) (b2 : zDen=0) (sign : 8*zDen+2*degK-4*degU-4*degR≤0)
-      (row0 : 890341578176+1228808*zDen+2754644*degY+3541980*nThree+3529524*nOne ≤ 701936*degK+1562532*degU+714768*degR+7414768*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
-  | e38m1 (b0 : 4*zDen+512 ≤ degY) (b1 : degY=512) (b2 : zDen=0) (sign : 0≤8*zDen+2*degK-4*degU-4*degR)
-      (row0 : 890341578176+663880*zDen+2754644*degY+3541980*nThree+3529524*nOne ≤ 843168*degK+1280068*degU+432304*degR+7414768*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
-  | e39m0 (b0 : 4*zDen+512 ≤ degY) (b1 : degY=1024) (b2 : zDen=0) (sign : 8*zDen+2*degK-4*degU-4*degR≤0)
-      (row0 : 889488626688+1228808*zDen+2754644*degY+3541980*nThree+3592712*nOne ≤ 701936*degK+1562532*degU+714768*degR+7477956*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
-  | e39m1 (b0 : 4*zDen+512 ≤ degY) (b1 : degY=1024) (b2 : zDen=0) (sign : 0≤8*zDen+2*degK-4*degU-4*degR)
-      (row0 : 889488626688+663880*zDen+2754644*degY+3541980*nThree+3592712*nOne ≤ 843168*degK+1280068*degU+432304*degR+7477956*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
-  | e40m0 (b0 : 4*zDen+512 ≤ degY) (b1 : degY=1536) (b2 : zDen=256) (sign : 8*zDen+2*degK-4*degU-4*degR≤0)
-      (row0 : 207219380480+290196*zDen+642797*degY+826460*nThree+905996*nOne ≤ 162456*degK+367092*degU+162324*degR+1812392*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
-  | e40m1 (b0 : 4*zDen+512 ≤ degY) (b1 : degY=1536) (b2 : zDen=256) (sign : 0≤8*zDen+2*degK-4*degU-4*degR)
-      (row0 : 207219380480+155796*zDen+642797*degY+826460*nThree+905996*nOne ≤ 196056*degK+299892*degU+95124*degR+1812392*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
-  | e41m0 (b0 : 4*zDen+512 ≤ degY) (b1 : degY=2048) (sign : 8*zDen+2*degK-4*degU-4*degR≤0)
-      (row0 : 887652638528+1264060*zDen+2757623*degY+3541980*nThree+3379700*nOne ≤ 693148*degK+1577836*degU+668952*degR+7262672*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
-  | e41m1 (b0 : 4*zDen+512 ≤ degY) (b1 : degY=2048) (sign : 0≤8*zDen+2*degK-4*degU-4*degR)
-      (row0 : 887652638528+683004*zDen+2757623*degY+3541980*nThree+3379700*nOne ≤ 838412*degK+1287308*degU+378424*degR+7262672*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
-  | e42m0 (b0 : 4*zDen+512 ≤ degY) (b1 : degY=2560) (b2 : zDen=512) (sign : 8*zDen+2*degK-4*degU-4*degR≤0)
-      (row0 : 885995519488+1263836*zDen+2758557*degY+3541980*nThree+3882840*nOne ≤ 692478*degK+1579848*degU+660604*degR+7766480*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
-  | e42m1 (b0 : 4*zDen+512 ≤ degY) (b1 : degY=2560) (b2 : zDen=512) (sign : 0≤8*zDen+2*degK-4*degU-4*degR)
-      (row0 : 885995519488+680988*zDen+2758557*degY+3541980*nThree+3882840*nOne ≤ 838190*degK+1288424*degU+369180*degR+7766480*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
   | e43m0 (b0 : 4*zDen+512 ≤ degY) (b1 : 3072 ≤ degY) (sign : 8*zDen+2*degK-4*degU-4*degR≤0)
-      (row0 : 147594161152+210472*zDen+459752*degY+590328*nThree+647140*nOne ≤ 115472*degK+263460*degU+110008*degR+1294680*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
+      (row0 : 886173137920+1264236*zDen+2758656*degY+3541980*nThree+3882840*nOne ≤ 692254*degK+1579624*degU+660052*degR+7765808*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
   | e43m1 (b0 : 4*zDen+512 ≤ degY) (b1 : 3072 ≤ degY) (sign : 0≤8*zDen+2*degK-4*degU-4*degR)
-      (row0 : 147594161152+113256*zDen+459752*degY+590328*nThree+647140*nOne ≤ 139776*degK+214852*degU+61400*degR+1294680*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
-  | e44m0 (b0 : 4*zDen+1024 ≤ degY) (b1 : degY=1024) (b2 : zDen=0) (sign : 8*zDen+2*degK-4*degU-4*degR≤0)
-      (row0 : 2965507288188+4203160*zDen+9190825*degY+11806600*nThree+11279560*nOne ≤ 2319294*degK+5242216*degU+2234464*degR+24223164*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
-  | e44m1 (b0 : 4*zDen+1024 ≤ degY) (b1 : degY=1024) (b2 : zDen=0) (sign : 0≤8*zDen+2*degK-4*degU-4*degR)
-      (row0 : 2965507288188+2269144*zDen+9190825*degY+11806600*nThree+11279560*nOne ≤ 2802798*degK+4275208*degU+1267456*degR+24223164*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
+      (row0 : 886173137920+681388*zDen+2758656*degY+3541980*nThree+3882840*nOne ≤ 837966*degK+1288200*degU+368628*degR+7765808*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
   | e45m0 (b0 : 4*zDen+1024 ≤ degY) (b1 : degY=2048) (b2 : zDen=0) (sign : 8*zDen+2*degK-4*degU-4*degR≤0)
-      (row0 : 147926955008+209940*zDen+459520*degY+590328*nThree+647140*nOne ≤ 116056*degK+262292*degU+111720*degR+1294680*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
+      (row0 : 29606171745280+42034924*zDen+91908539*degY+118066000*nThree+110024628*nOne ≤ 23191532*degK+52419340*degU+22344660*degR+239455032*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
   | e45m1 (b0 : 4*zDen+1024 ≤ degY) (b1 : degY=2048) (b2 : zDen=0) (sign : 0≤8*zDen+2*degK-4*degU-4*degR)
-      (row0 : 147926955008+113172*zDen+459520*degY+590328*nThree+647140*nOne ≤ 140248*degK+213908*degU+63336*degR+1294680*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
-  | e46m0 (b0 : 4*zDen+2048 ≤ degY) (b1 : degY=2048) (b2 : zDen=0) (sign : 8*zDen+2*degK-4*degU-4*degR≤0)
-      (row0 : 207098127552+291568*zDen+643011*degY+826460*nThree+905996*nOne ≤ 162546*degK+366912*degU+158404*degR+1812392*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
-  | e46m1 (b0 : 4*zDen+2048 ≤ degY) (b1 : degY=2048) (b2 : zDen=0) (sign : 0≤8*zDen+2*degK-4*degU-4*degR)
-      (row0 : 207098127552+155824*zDen+643011*degY+826460*nThree+905996*nOne ≤ 196482*degK+299040*degU+90532*degR+1812392*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
-  | e47m0 (b0 : 4*zDen+1024 ≤ degY) (b1 : 3072 ≤ degY) (sign : 8*zDen+2*degK-4*degU-4*degR≤0)
-      (row0 : 885001662464+1248352*zDen+2756711*degY+3541980*nThree+3394784*nOne ≤ 695816*degK+1574772*degU+676564*degR+7280028*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
-  | e47m1 (b0 : 4*zDen+1024 ≤ degY) (b1 : 3072 ≤ degY) (sign : 0≤8*zDen+2*degK-4*degU-4*degR)
-      (row0 : 885001662464+666848*zDen+2756711*degY+3541980*nThree+3394784*nOne ≤ 841192*degK+1284020*degU+385812*degR+7280028*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
+      (row0 : 29606171745280+22695660*zDen+91908539*degY+118066000*nThree+110024628*nOne ≤ 28026348*degK+42749708*degU+12675028*degR+239455032*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
 
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 end UnitOfEEnvelope45
@@ -238,7 +168,6 @@ structure NativeRows (x : ℕ → ℚ) : Prop where
   row31 : Predicate31 x
 def PriceFailure (x : ℕ → ℚ) : Prop := Predicate19 x ∨ Predicate25 x ∨ Predicate26 x ∨ Predicate27 x ∨ Predicate28 x ∨ Predicate29 x
 def FirstPlaneUpper (x : ℕ → ℚ) : Prop := Predicate20 x ∨ Predicate24 x
-def FourthUpper (x : ℕ → ℚ) : Prop := Predicate21 x ∨ Predicate22 x ∨ Predicate23 x
 
 def Predicate32 (x : ℕ→ℚ) := x 11≤ x 13+x 1-4
 def Predicate33 (x : ℕ→ℚ) := x 11≤2*x 13+2*x 12-2
@@ -270,7 +199,7 @@ def evenObjective47 (x : ℕ → ℚ) (z : ℚ) : ℚ :=
   (1000000*x 1 + 2411625*x 4 + 1205709*x 5 - 1110330*x 6 - 75537*z)/1000000
 
 def terminalPrices (x : ℕ → ℚ) (z : ℚ) : Prop :=
-  285354 ≤ directObjective x z ∨ 282027 ≤ leadingObjective x z ∨ 277832 ≤ evenObjective47 x z
+  286057 ≤ directObjective x z ∨ 282679 ≤ leadingObjective x z ∨ 278476 ≤ evenObjective47 x z
 
 def qDegree (x : ℕ → ℚ) : ℚ := 524288+(x 18-x 19)/2
 def uDegree (x : ℕ → ℚ) : ℚ := x 17+x 15-x 19
@@ -281,8 +210,8 @@ def sRow (x : ℕ → ℚ) : Prop :=
 
 def logRow (x : ℕ → ℚ) : Prop :=
   126*qDegree x-46*x 14-40*x 10-137*uDegree x+57*yDegree x-576*x 4-288*x 5+256*x 6 ≤ 0 ∨
-  124*qDegree x-64*x 14-60*x 10-88*uDegree x+21*yDegree x-408*x 4-176*x 5+192*x 6-
-    12*(qDegree x-524288) ≤ 0 ∨
+  88*qDegree x-44*x 14-46*x 10-56*uDegree x+14*yDegree x-292*x 4-140*x 5+140*x 6-
+    8*(qDegree x-524288) ≤ 0 ∨
   59*qDegree x-10*x 14-25*x 10-50*uDegree x+22*yDegree x-125*x 4-125*x 5+120*x 6 ≤ 0
 
 def smallRow (x : ℕ → ℚ) : Prop :=
@@ -296,9 +225,6 @@ def wall1RowI (x : ℕ → ℚ) : Prop :=
 def wall1Correction (x : ℕ → ℚ) : Prop :=
   qDegree x + 2*yDegree x ≤ x 10/2 + uDegree x + x 14 + 2*x 6 + 2*(x 4 + x 5)
 
-def wall1RowII (x : ℕ → ℚ) : Prop :=
-  104*524288 - 8*x 14 + 44*(qDegree x-524288) ≤
-    32*x 10 + 116*uDegree x - 57*yDegree x + 212*(x 4+x 5) - 200*x 6
 
 def wall1RowIII (x : ℕ → ℚ) : Prop :=
   80*524288-80*x 14+60*(qDegree x-524288)-40*x 10-60*uDegree x+
@@ -371,12 +297,12 @@ theorem cut_disjunction {x : ℕ → ℚ} (row : DegreeRows x) :
 
 theorem derivative_cut {x : ℕ → ℚ} {z : ℚ} (row : DegreeRows x)
     (hz : z ≤ x 8)
-    (short39 : 1000*x 1+1310*(2*x 4+x 5) ≤ 300469000+1195*x 6)
-    (tight42 : 1000*x 1+1317*(x 4+x 5) ≤ 301644000+1142*x 6)
+    (short39 : 1000*x 1+1310*(2*x 4+x 5) ≤ 301115000+1195*x 6)
+    (tight42 : 1000*x 1+1317*(x 4+x 5) ≤ 302325000+1142*x 6)
     (log : logRow x) :
     terminalPrices x z := by
   unfold terminalPrices
-  by_cases direct : 285354 ≤ directObjective x z
+  by_cases direct : 286057 ≤ directObjective x z
   · exact Or.inl direct
   right
   left
@@ -432,7 +358,7 @@ A separable ratio has charge at least −1. At all greater depths the order
 K−r+w, after subtracting the even second denominator, is even. -/
 def gain (j l : ℕ) (i b v K r e w G L : ℤ) : ℤ :=
   if l=0 then 80*K+137*r-46*w-57*e-80*G+80*L-256*v+576*i-288*b
-  else if j=3 then 30*K+22*r-6*e-16*w-15*G+15*L-48*v+102*i-58*b+3*(G-G%16)
+  else if j=3 then 23*K+14*r-4*e-11*w-11*G+11*L-35*v+73*i-38*b+2*(G-G%16)
   else 50*K+50*r-22*e-10*w-49*G+50*L-120*v+125*i
 variable {i b v K r e w G L a : ℤ} {j l : ℕ}
 
@@ -481,7 +407,8 @@ theorem far (s : Site i b v K r e w) (g8 : 8 ≤ G)
   · rename_i hl
     split
     · have c : 0 ≤ G-G%16 := by omega
-      omega
+      have er2 : e≤ r-G := by omega
+      linarith only [c,er2,far,log,so,k,bi,ii,vn,g8]
     · rename_i hj
       have div := j16 hj
       have big : 16 ≤ G := by omega
@@ -512,7 +439,7 @@ theorem near (s : Site i b v K r e w) (three : v=1 → 2 ≤ r)
     · by_cases rr:r≤1
       · clear * - rn ii iu bi bn vn iv en eu er so unit log c rr
         interval_cases r <;> interval_cases i <;> interval_cases b <;> interval_cases e <;> omega
-      have hmain : 0≤19*r-18*e+40*v+123*i-128*b := by omega
+      have hmain : 0≤10*r-12*e+31*v+84*i-80*b := by omega
       linarith only [hmain,log,unit,so,c]
   · rename_i hj
     have big : 16 ≤ G := by omega
@@ -530,13 +457,13 @@ private theorem active48
     (wl:2*G≤ w+r) (wu:w≤2*r+i-4*v)
     (pay:5*w≤4*G+4*r-2*e+5*i+2)
     (ls:-2≤ L) (mod:L<0 → (K-r+w)%4=2) :
-    0≤30*K+22*r-6*e-16*w-15*G+15*L-48*v+102*i-58*b+3*(G-G%16) := by
-  have core : 20*r-6*e+16*v+56*i-43*b-12*G+15*L-3*(G%16) ≤
-      30*K+22*r-6*e-16*w-15*G+15*L-48*v+102*i-58*b+3*(G-G%16) := by
-    linarith only [wu,so]
+    0≤23*K+14*r-4*e-11*w-11*G+11*L-35*v+73*i-38*b+2*(G-G%16) := by
+  have core : 27*r-8*e+22*v+77*i-53*b-16*G+22*L-4*(G%16) ≤
+      2*(23*K+14*r-4*e-11*w-11*G+11*L-35*v+73*i-38*b+2*(G-G%16)) := by
+    linarith only [so,wl]
   have gg : G%16≤8 := by omega
   by_contra! neg
-  have restrict : 20*r+13*i+16*v < 6*e+12*G-15*L+3*(G%16) := by
+  have restrict : 27*r+24*i+22*v < 8*e+16*G-22*L+4*(G%16) := by
     linarith only [neg,core,bi]
   have rg:2*G-i+4*v≤3*r:=by linarith only [wl,wu]
   have live : G=8 ∧ (r=5 ∨ r=6 ∨ r=7) ∨ G=16 ∧ r=11 ∨ G=24 ∧ (r=16 ∨ r=17) := by
@@ -544,11 +471,8 @@ private theorem active48
     have lt : G<48 := by linarith
     have cs : G=8 ∨ G=16 ∨ G=24 ∨ G=32 ∨ G=40 := by omega
     rcases cs with rfl|rfl|rfl|rfl|rfl <;> norm_num at * <;> omega
-  have vu : v=0 := by
-    clear * - rg live vn iv restrict eu ls ii
-    rcases live with ⟨rfl,rfl|rfl|rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl|rfl⟩ <;> omega
-  subst v
-  clear * - live ii bi bn iv en eu er so wl wu pay ls mod neg
+  have vu : v=0 ∨ v=1 := by omega
+  clear * - live ii bi bn vn iv en eu er so wl wu pay ls mod neg vu
   have ib : i=0 ∧ b=0 ∨ i=1 ∧ b=0 ∨ i=1 ∧ b=1 := by omega
   clear ii bi bn iv
   rcases live with ⟨rfl,rfl|rfl|rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl|rfl⟩ <;>
@@ -641,23 +565,6 @@ theorem mainCase (s : Site i b v K r e w) (g8 : 8 ≤ G)
       · omega
 
 -- Residual III at G=8. The fourth-power congruence is essential.
-theorem fourthEight (s : Site i b v K r e w) (an : 0≤ a) (three : v=1 → a=1)
-    (we : w=16+a-r) (wu : w≤2*r+i-4*v) (pay : 5*w≤32+4*r-2*e+5*i+2)
-    (km : (K-r+w)%4=0) :
-    44*v-50*i ≤ 20*K+15*r-20*w-5*e := by
-  rcases s with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k,so⟩
-  by_cases large : 11 ≤ r
-  · linarith only [so,ii,bn,eu,pay,large,iv]
-  have lo : 5 ≤ r := by omega
-  have hi : r ≤ 10 := by omega
-  have aHi : a ≤ 9 := by omega
-  have i01 : i=0 ∨ i=1 := by omega
-  have v01 : v=0 ∨ v=1 := by omega
-  rcases i01 with rfl | rfl <;> rcases v01 with rfl | rfl <;>
-  interval_cases r <;> interval_cases a <;>
-    (have hw : w = 16 + _ - _ := we
-     subst w
-     omega)
 
 theorem pow_two_mod_three (j : ℕ) : ((2 : ℤ)^j) % 3 ≠ 0 := by
   induction j with
@@ -842,8 +749,8 @@ def smallRow47 (x : ℕ → ℚ) (z : ℚ) : Prop :=
 /-- The small and Hasse-flat certificates use the same geometric projection. -/
 theorem complementary_cut {x : ℕ → ℚ} {z : ℚ} (row : DegreeRows x)
     (hz : z ≤ x 8)
-    (short39 : 1000*x 1+1310*(2*x 4+x 5) ≤ 300469000+1195*x 6)
-    (tight42 : 1000*x 1+1317*(x 4+x 5) ≤ 301644000+1142*x 6)
+    (short39 : 1000*x 1+1310*(2*x 4+x 5) ≤ 301115000+1195*x 6)
+    (tight42 : 1000*x 1+1317*(x 4+x 5) ≤ 302325000+1142*x 6)
     (cases : (smallRow x ∧ smallRow47 x z) ∨ wall1RowII48 x) :
     terminalPrices x z := by
   have disj := cut_disjunction row

@@ -88,12 +88,5 @@ theorem surplus (q E F : ℕ) (hq : q=1 ∨ q=2) (_sites : E+F≤2097152) (charg
   rw [c,a,b,f]
   rcases hq with rfl|rfl <;> norm_num [tailFee,seed] <;> omega
 
-theorem tail_sum : (∑ l : Fin s, (s - l.val))=781875 := by
-  rw [show (∑ l : Fin s, (s - l.val))=∑ l ∈ Finset.range s, (s - l) from Fin.sum_univ_eq_sum_range (fun j => s-j) s]
-  have h := sum6 1250 1250 1 1 0 (by intro j hj; simpa using hj.le) (by intro j hj; simp)
-  simp only [one_mul,zero_mul,Nat.sub_zero,mul_one] at h
-  generalize (∑ l ∈ Finset.range s, (s - l)) = x at h ⊢
-  norm_num at h
-  omega
 
 end ProximityPrize.SubmissionBinaryLower.B6407GradedTailPrice

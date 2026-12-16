@@ -20,7 +20,7 @@ structure Caps (t l v D u T e : ℤ) : Prop where
   u0 : 0 ≤ u
   T0 : 0 ≤ T
   high : 3*v ≤ e
-  short : 1000*t+1310*l ≤ 300469000+1195*v
+  short : 1000*t+1310*l ≤ 301115000+1195*v
   syz : D+2*(l+u)+T ≤ 2*t+4*l-4*v-5
   raw : e ≤ 3*t-2097156+2*(D+2*(l+u)+T)
 
@@ -92,7 +92,7 @@ variable {t l v D u T e : ℤ}
 
 private theorem unpack (b : Caps t l v D u T e) :
     0≤ t ∧ 0≤ l ∧ 0≤ v ∧ 0≤ D ∧ 0≤ u ∧ 0≤ T ∧ 3*v≤ e ∧
-    1000*t+1310*l≤300469000+1195*v ∧ D+2*(l+u)+T≤2*t+4*l-4*v-5 ∧
+    1000*t+1310*l≤301115000+1195*v ∧ D+2*(l+u)+T≤2*t+4*l-4*v-5 ∧
     e≤3*t-2097156+2*(D+2*(l+u)+T) :=
   ⟨b.t0,b.l0,b.v0,b.D0,b.u0,b.T0,b.high,b.short,b.syz,b.raw⟩
 
@@ -110,12 +110,6 @@ theorem zeroG_large (b : Caps t l v D u T e) {a h : ℤ}
   have := unpack b
   omega
 
-theorem zeroG (b : Caps t l v D u T e) {a h k : ℤ}
-    (ad : a≤ t) (ee : e≤2*a+t-2097156+2*(D+2*(l+u)+T))
-    (hd : D+2*u≤ h) (hh : 2*h≤ a+e)
-    (kd : 2*k≤2*t-5-T) (ff : 2*a+4*1048575+4*T≤3*2097152+2*k) : False := by
-  have := b.zeroG_large ad ee hd hh
-  omega
 
 end Caps
 

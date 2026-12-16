@@ -1,17 +1,222 @@
-import ProximityPrize.SubmissionBinaryLower.GroupOfGradedShearCapture6407
-import ProximityPrize.SubmissionBinaryLower.HomogeneousShearFast6407
-import Mathlib.Algebra.BigOperators.Intervals
-import ProximityPrize.SubmissionBinaryLower.PackOfH16TotalMomentReceipts6407
-import Mathlib.Tactic
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionNormalized6432
 import ProximityPrize.SubmissionBinaryLower.GroupOfWeightedResultant
 import ProximityPrize.SubmissionBinaryLower.GroupOfGradedShearLine6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfRegularExceptions
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionInfinity6434
+import ProximityPrize.SubmissionBinaryLower.GroupOfGradedShearCapture6407
+import ProximityPrize.SubmissionBinaryLower.HomogeneousShearFast6407
+import Mathlib.Algebra.BigOperators.Intervals
+import ProximityPrize.SubmissionBinaryLower.PackOfH16TotalMomentReceipts6407
+import Mathlib.Tactic
 import ProximityPrize.SubmissionBinaryLower.TotalDegreeCount6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfPrefixFiniteChart6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfExactP0Weight6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfZeroMiddleLabels6407
+
+-- Source unit MixedGradedCleared6407.lean
+section UnitOfMixedGradedCleared6407
+set_option Elab.async false
+
+namespace ProximityPrize.SubmissionBinaryLower.B6407MixedGradedShear
+
+open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
+open B6402MixedDegree B6402SeedCoordinates B6402PrimarySystem B6402RegularSystem B6402FibreSlice
+open B6402ExceptionalSystem B6402ExceptionalFibres P64LineOrder BCHKSSubstitutionVanish
+open scoped BigOperators Classical
+set_option autoImplicit false
+set_option maxHeartbeats 2600000
+set_option maxRecDepth 5500
+set_option Elab.async false
+local notation (priority := high) "X" => Polynomial.X
+
+open P64Caps.Weighted B6402LocatorDivision B6402LocatorOrder
+variable {K : Type} [Field K] [CharP K 2] {I R E : Type*} [Fintype I] [DecidableEq I] [Fintype R]
+
+
+/-- Native capture for mixed primary and miss powers. Regular order-two
+misses use the tested slope resultant. Exceptional misses use the local
+polynomial remainder and can have a different exponent at each site. -/
+theorem cleared_from_solution {w W WF s q T H J : ℕ}
+    (hw : 1< w) (hs : 1≤ s)
+    (x : I↪K) (y : I→ K[X]) (reg : R→ I) (ex : E→ I)
+    (regularSites : Finset I) (depth : ℕ)
+    (k m b : I→ℕ) (br : R→ℕ) (be er : E→ℕ)
+    (cover : ∀ i∈regularSites, ∃ r,reg r=i ∧ br r=depth)
+    (mark : ∀ i,b i≠0 →
+      (∃ r : R,reg r=i ∧ br r=b i) ∨ (∃ r : E,ex r=i ∧ be r=b i))
+    (fc : KerDIdx w WF 1→ K[X]) (F : ContactPoly (Polynomial K))
+    (heq : F=∑ e,cC (fc e)*kerDBasisPoly e.1) (height : mixed q F≤ H)
+    (irr : Irreducible F) (slope : F.natDegree=1) (inv : contactDeriv F=0)
+    (fweight : wdeg w F≤ WF) (hwf : w-1≤ WF)
+    (quartic : (F.coeff 1).natDegree=4)
+    (ord : ∀ i,twOrdGE (localized (x i) (y i) fc) (k i))
+    (kreg : ∀ r,k (reg r)=2)
+    (regF : ∀ r,evalXAt (F.coeff 1) (x (reg r))≠0)
+    (u : Global K w W s q T) (v : Aux K m k s 1 q T H)
+    (proper : resultant F (source q T u) 1 s≠0)
+    (qcap : (resultant F (source q T u) 1 s).natDegree≤ J+4*s)
+    (primary : ∀ i,twOrdGE (localized (x i) (y i) (decode (width q T) u)-
+        localized (x i) (y i) fc*multiplier (decode (localWidth q (T-H)) (v i))) (m i))
+    (regTests : ∀ r,∀ l< br r,∀ j,2*m (reg r)+3*s≤2*l+j → j≤ J+4*s →
+      ((B6402RegularSystem.phi F (x (reg r)) (y (reg r)) u).coeff j).coeff (2*l)=0)
+    (L : E→ Fibre K)
+    (exForm : ∀ r,(localized (x (ex r)) (y (ex r)) fc).coeff 0=
+      (X:Fibre K)^(er r)*L r)
+    (exTests : ∀ r,remainderConditions (localized (x (ex r)) (y (ex r)) fc)
+      ((X:Fibre K)^(er r)) (L r) (be r) (B6402ExceptionalInterpolation.localSource (x (ex r)) (y (ex r)) u)) :
+    ∃ (Q' : BiPoly (Polynomial K)) (excluded : Finset K),Q'≠0 ∧ Q'.natDegree≤ J+4*s ∧
+      excluded.card≤ Fintype.card R*H ∧
+      (∀ j a,((Q'.coeff j).coeff a).natDegree≤ T+s*H) ∧
+      weightedSupportDegree Q' w+2*depth*regularSites.card≤ W+s*(WF-(w-1)) ∧
+      (∀ i,resultantOrder (m i) (k i) s≤
+        lineOrd Q' (x i) (y i)+(if i∈regularSites then 2*depth else 0)) ∧
+      ∀ z∉excluded,∀ (P : K[X]) (fits : Finset I),P.natDegree≤ w → evalContact (evalZContact F z) P=0 →
+        (∀ i,i∈fits ↔ P.eval (x i)=(y i).eval z) →
+        W<(∑ i,if i∈fits then 2*m i else 2*b i) →
+        BCHKSSubstitutionVanish.triEval Q' z P=0 := by
+  classical
+  let G := source q T u
+  let Q := resultant F G 1 s
+  have hw0 : 0< w := by omega
+  obtain ⟨Gi,Gs,Gw,Gz⟩ := source_bounds hw0 u
+  have Ftop : F.coeff 1≠0 := by rw [←slope,coeff_natDegree]; exact leadingCoeff_ne_zero.mpr irr.ne_zero
+  have ordR (i : I) : OrdGE Q (x i) (y i) (resultantOrder (m i) (k i) s) := by
+    change OrdGE (resultant F G 1 s) (x i) (y i) _
+    rw [heq]
+    have p := ordGE_resultant_deg1_ge hw0 hs (x i) (y i) fc (decode (width q T) u)
+      (decode (localWidth q (T-H)) (v i)) (heq ▸ Ftop) (ord i) (primary i)
+    simpa only [G,source,resultantOrder] using p
+  have regOrd (r : R) : OrdGE Q (x (reg r)) (y (reg r)) (2*m (reg r)+3*s) := by
+    simpa only [resultantOrder,kreg r,show (2:ℕ)≠0 by decide,ite_eq_right,ite_false,
+      show (2*2-1:ℕ)=3 from rfl,Nat.mul_comm s 3] using ordR (reg r)
+  have loc (i : I) (hi : i∈regularSites) :
+      C ((X:(Polynomial K)[X])-C (C (x i)))^(2*depth)∣Q := by
+    obtain ⟨r,hr,hb⟩ := cover i hi
+    rw [←hr,←hb]
+    apply B6402RegularLocator.regular_locator F G (x (reg r)) (y (reg r)) (m (reg r)) (br r) s J
+      slope.le Gs inv Gi _ qcap (regOrd r) (regTests r)
+    rintro ⟨a,h⟩
+    exact regF r (by simp [evalXAt,h])
+  obtain ⟨excluded,loss,zcap,_,captures⟩ := capture_from_solution hw hs x y reg ex k m b br be er
+    mark fc F heq height irr slope inv quartic ord kreg regF u v proper qcap primary regTests L exForm exTests
+  obtain ⟨Q',qn,eq⟩ := factored x regularSites depth Q proper loc
+  have ln := loc_ne x regularSites depth
+  have qp : Q'.natDegree≤ J+4*s := by
+    change Q.natDegree≤ J+4*s at qcap
+    rw [eq,natDegree_mul ln qn] at qcap
+    omega
+  have weight : weightedSupportDegree Q' w+2*depth*regularSites.card≤ W+s*(WF-(w-1)) := by
+    have h : weightedSupportDegree Q w≤ W+s*(WF-(w-1)) := by
+      simpa only [one_mul] using
+        weightedSupportDegree_resultant_le F G w WF W 1 s fweight Gw (by simpa using hwf)
+    rw [eq,weightedSupportDegree_mul _ _ _ ln qn,weighted_locator,add_comm] at h
+    exact h
+  refine ⟨Q',excluded,qn,qp,loss,quotient_seed Q _ Q' proper eq _ zcap,weight,?_,?_⟩
+  · intro i
+    have hr := residual_line x regularSites depth i (y i) Q Q' qn eq
+    have ho : resultantOrder (m i) (k i) s≤ lineOrd Q (x i) (y i) :=
+      (ordGE_iff proper _ _ _).mp (ordR i)
+    omega
+  · intro z hz P fits pd onF agree load
+    have load' : W<(∑ i,if P.eval (x i)=(y i).eval z then 2*m i else 2*b i) := by
+      refine load.trans_le (Finset.sum_le_sum ?_)
+      intro i _
+      by_cases h : i∈fits
+      · simp only [ite_eq_left h,ite_eq_left ((agree i).mp h),le_refl]
+      · simp only [ite_eq_right h,ite_eq_right (fun e => h ((agree i).mpr e)),le_refl]
+    have root : BCHKSSubstitutionVanish.triEval Q z P=0 := captures z hz P pd onF load' 
+    rw [eq,P64Cofactor.triEval_mul] at root
+    exact (mul_eq_zero.mp root).resolve_left (curve_ne x regularSites depth z P)
+
+end ProximityPrize.SubmissionBinaryLower.B6407MixedGradedShear
+end UnitOfMixedGradedCleared6407
+
+-- Source unit MixedGradedPricedCapture6407.lean
+section UnitOfMixedGradedPricedCapture6407
+set_option Elab.async false
+
+namespace ProximityPrize.SubmissionBinaryLower.B6407MixedGradedShear
+
+open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
+open B6402MixedDegree B6402SeedCoordinates B6402PrimarySystem B6402RegularSystem B6402FibreSlice
+open B6402ExceptionalSystem B6402ExceptionalFibres B6402ExceptionalSupport P64LineOrder BCHKSSubstitutionVanish
+open scoped BigOperators Classical
+set_option autoImplicit false
+set_option maxHeartbeats 2600000
+set_option maxRecDepth 5500
+set_option Elab.async false
+local notation (priority := high) "X" => Polynomial.X
+
+open B6407GradedShear B6407HomogeneousShear B6407ScaledShearPullback
+open P64Caps.Weighted B6402LocatorDivision B6402LocatorOrder
+variable {K : Type} [Field K] [CharP K 2] {I R E : Type*} [Fintype I] [DecidableEq I] [Fintype R] [Fintype E]
+
+
+private theorem generic_power (n : ℕ) (h : n≤5) :
+    Bounds ((X:Fibre K)^n) 0 5 0 := by
+  have o : B6402LocalSupport.Series (locW : LocalPoly (Polynomial K)) 0 1 0 :=
+    B6402LocalSupport.ordinate
+  have b := (o.pow n) 0
+  change Bounds (((Polynomial.C (X:Fibre K))^n).coeff 0) _ _ _ at b
+  rw [←map_pow,coeff_C_zero] at b
+  exact b.mono (by simp) (by simpa using h) (by simp)
+
+theorem interpolate_cleared {w W WF s q T H J JB : ℕ}
+    (hw : 1< w) (hs : 1≤ s) (hH : H≤ T) (hJB : W/(w-1)≤ JB ∨ J+s≤ JB)
+    (x : I↪K) (y : I→ K[X]) (reg : R→ I) (ex : E→ I)
+    (regularSites : Finset I) (depth : ℕ)
+    (k m b : I→ℕ) (br : R→ℕ) (be er : E→ℕ)
+    (cover : ∀ i∈regularSites, ∃ r,reg r=i ∧ br r=depth)
+    (mark : ∀ i,b i≠0 →
+      (∃ r : R,reg r=i ∧ br r=b i) ∨ (∃ r : E,ex r=i ∧ be r=b i))
+    (fc : KerDIdx w WF 1→ K[X]) (F : ContactPoly (Polynomial K))
+    (heq : F=∑ e,cC (fc e)*kerDBasisPoly e.1) (height : mixed q F≤ H)
+    (irr : Irreducible F) (slope : F.natDegree=1) (inv : contactDeriv F=0)
+    (fweight : wdeg w F≤ WF) (hwf : w-1≤ WF)
+    (quartic : (F.coeff 1).natDegree=4)
+    (ord : ∀ i,twOrdGE (localized (x i) (y i) fc) (k i))
+    (fdeg : ∀ j,(F.coeff j).natDegree≤5)
+    (hirrK : Irreducible (liftCRat F))
+    (exactOrd : ∀ i,∃ a b,a+b=k i ∧ twCoeff (localized (x i) (y i) fc) a b≠0)
+    (hy : ∀ i,(y i).natDegree≤ q)
+    (d : K[X][X]) (dn : d≠0) (dp : (line d d.derivative).IsPrimitive)
+    (cap : (changedOrdinate (shearRatio d) F).natDegree=4)
+    (kreg : ∀ r,k (reg r)=2)
+    (regF : ∀ r,evalXAt (F.coeff 1) (x (reg r))≠0)
+    (L : E→ Fibre K) (db : E→ℕ)
+    (hd : ∀ i,db i≤ JB) (hLne : ∀ i,L i≠0)
+    (er5 : ∀ i,er i≤5) (hL : ∀ i,Bounds (L i) 0 (db i) H)
+    (exForm : ∀ r,(localized (x (ex r)) (y (ex r)) fc).coeff 0=
+      (X:Fibre K)^(er r)*L r)
+    (surplus : (∑ i,Fintype.card (Seeds (m i) s q T))+
+        (∑ r : R,Fintype.card (B6402RegularSystem.Tests (m (reg r)) s (br r) J (T+s*H)))+
+        Fintype.card (ExceptionalRows E s JB T H be)+
+        Fintype.card (GradedSlots w (W-wdeg w F) (s-1) q (T-mixed q F) (J-4) d.natDegree (seedDegree d)) <
+      Fintype.card (GradedSlots w W s q T J d.natDegree (seedDegree d))+
+        (∑ i,Fintype.card (Seeds (m i-k i) (s-1) q (T-H)))+
+        Fintype.card (ExceptionalColumns E s JB T H be db)) :
+    ∃ (Q' : BiPoly (Polynomial K)) (excluded : Finset K),Q'≠0 ∧ Q'.natDegree≤ J+4*s ∧
+      excluded.card≤ Fintype.card R*H ∧
+      (∀ j a,((Q'.coeff j).coeff a).natDegree≤ T+s*H) ∧
+      weightedSupportDegree Q' w+2*depth*regularSites.card≤ W+s*(WF-(w-1)) ∧
+      (∀ i,resultantOrder (m i) (k i) s≤
+        lineOrd Q' (x i) (y i)+(if i∈regularSites then 2*depth else 0)) ∧
+      ∀ z∉excluded,∀ (P : K[X]) (fits : Finset I),P.natDegree≤ w → evalContact (evalZContact F z) P=0 →
+        (∀ i,i∈fits ↔ P.eval (x i)=(y i).eval z) →
+        W<(∑ i,if i∈fits then 2*m i else 2*b i) →
+        BCHKSSubstitutionVanish.triEval Q' z P=0 := by
+  obtain ⟨u,v,proper,capG,primary,rtests,etests⟩  := interpolate_with_support hw hs hH hJB x y hy k m reg ex br be
+    fc F heq height irr slope inv hirrK d dn dp cap fdeg ord exactOrd (fun i => (X:Fibre K)^er i) L db hd hLne
+    (fun i => generic_power (er i) (er5 i)) hL surplus
+  have gs := (source_bounds ((by decide : 0<1).trans hw) u).2.1
+  have bound : (resultant F (source q T u) 1 s).natDegree≤ J+4*s :=
+    B6407GradedShear.native_resultant_cap (R:=K[X][X]) (F:=FractionRing K[X][X])
+      (shearRatio d) F (source q T u) s J slope gs cap.le capG
+  exact cleared_from_solution hw hs x y reg ex regularSites depth k m b br be er cover mark
+    fc F heq height irr slope inv fweight hwf quartic ord kreg regF u v proper bound primary rtests L exForm etests
+
+end ProximityPrize.SubmissionBinaryLower.B6407MixedGradedShear
+end UnitOfMixedGradedPricedCapture6407
 
 -- Source unit GradedShearFastMoments6407.lean
 section UnitOfGradedShearFastMoments6407
@@ -731,211 +936,6 @@ theorem extendPairReceipt (w s J a k : ℕ) (e0 n0 e1 n1 es ns : ℤ)
 end ProximityPrize.SubmissionBinaryLower.B6407GradedShear
 end UnitOfB6410AffineMomentRanges
 
--- Source unit MixedGradedCleared6407.lean
-section UnitOfMixedGradedCleared6407
-set_option Elab.async false
-
-namespace ProximityPrize.SubmissionBinaryLower.B6407MixedGradedShear
-
-open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
-open B6402MixedDegree B6402SeedCoordinates B6402PrimarySystem B6402RegularSystem B6402FibreSlice
-open B6402ExceptionalSystem B6402ExceptionalFibres P64LineOrder BCHKSSubstitutionVanish
-open scoped BigOperators Classical
-set_option autoImplicit false
-set_option maxHeartbeats 2600000
-set_option maxRecDepth 5500
-set_option Elab.async false
-local notation (priority := high) "X" => Polynomial.X
-
-open P64Caps.Weighted B6402LocatorDivision B6402LocatorOrder
-variable {K : Type} [Field K] [CharP K 2] {I R E : Type*} [Fintype I] [DecidableEq I] [Fintype R]
-
-
-/-- Native capture for mixed primary and miss powers. Regular order-two
-misses use the tested slope resultant. Exceptional misses use the local
-polynomial remainder and can have a different exponent at each site. -/
-theorem cleared_from_solution {w W WF s q T H J : ℕ}
-    (hw : 1< w) (hs : 1≤ s)
-    (x : I↪K) (y : I→ K[X]) (reg : R→ I) (ex : E→ I)
-    (regularSites : Finset I) (depth : ℕ)
-    (k m b : I→ℕ) (br : R→ℕ) (be er : E→ℕ)
-    (cover : ∀ i∈regularSites, ∃ r,reg r=i ∧ br r=depth)
-    (mark : ∀ i,b i≠0 →
-      (∃ r : R,reg r=i ∧ br r=b i) ∨ (∃ r : E,ex r=i ∧ be r=b i))
-    (fc : KerDIdx w WF 1→ K[X]) (F : ContactPoly (Polynomial K))
-    (heq : F=∑ e,cC (fc e)*kerDBasisPoly e.1) (height : mixed q F≤ H)
-    (irr : Irreducible F) (slope : F.natDegree=1) (inv : contactDeriv F=0)
-    (fweight : wdeg w F≤ WF) (hwf : w-1≤ WF)
-    (quartic : (F.coeff 1).natDegree=4)
-    (ord : ∀ i,twOrdGE (localized (x i) (y i) fc) (k i))
-    (kreg : ∀ r,k (reg r)=2)
-    (regF : ∀ r,evalXAt (F.coeff 1) (x (reg r))≠0)
-    (u : Global K w W s q T) (v : Aux K m k s 1 q T H)
-    (proper : resultant F (source q T u) 1 s≠0)
-    (qcap : (resultant F (source q T u) 1 s).natDegree≤ J+4*s)
-    (primary : ∀ i,twOrdGE (localized (x i) (y i) (decode (width q T) u)-
-        localized (x i) (y i) fc*multiplier (decode (localWidth q (T-H)) (v i))) (m i))
-    (regTests : ∀ r,∀ l< br r,∀ j,2*m (reg r)+3*s≤2*l+j → j≤ J+4*s →
-      ((B6402RegularSystem.phi F (x (reg r)) (y (reg r)) u).coeff j).coeff (2*l)=0)
-    (L : E→ Fibre K)
-    (exForm : ∀ r,(localized (x (ex r)) (y (ex r)) fc).coeff 0=
-      (X:Fibre K)^(er r)*L r)
-    (exTests : ∀ r,remainderConditions (localized (x (ex r)) (y (ex r)) fc)
-      ((X:Fibre K)^(er r)) (L r) (be r) (B6402ExceptionalInterpolation.localSource (x (ex r)) (y (ex r)) u)) :
-    ∃ (Q' : BiPoly (Polynomial K)) (excluded : Finset K),Q'≠0 ∧ Q'.natDegree≤ J+4*s ∧
-      excluded.card≤ Fintype.card R*H ∧
-      (∀ j a,((Q'.coeff j).coeff a).natDegree≤ T+s*H) ∧
-      weightedSupportDegree Q' w+2*depth*regularSites.card≤ W+s*(WF-(w-1)) ∧
-      (∀ i,resultantOrder (m i) (k i) s≤
-        lineOrd Q' (x i) (y i)+(if i∈regularSites then 2*depth else 0)) ∧
-      ∀ z∉excluded,∀ (P : K[X]) (fits : Finset I),P.natDegree≤ w → evalContact (evalZContact F z) P=0 →
-        (∀ i,i∈fits ↔ P.eval (x i)=(y i).eval z) →
-        W<(∑ i,if i∈fits then 2*m i else 2*b i) →
-        BCHKSSubstitutionVanish.triEval Q' z P=0 := by
-  classical
-  let G := source q T u
-  let Q := resultant F G 1 s
-  have hw0 : 0< w := by omega
-  obtain ⟨Gi,Gs,Gw,Gz⟩ := source_bounds hw0 u
-  have Ftop : F.coeff 1≠0 := by rw [←slope,coeff_natDegree]; exact leadingCoeff_ne_zero.mpr irr.ne_zero
-  have ordR (i : I) : OrdGE Q (x i) (y i) (resultantOrder (m i) (k i) s) := by
-    change OrdGE (resultant F G 1 s) (x i) (y i) _
-    rw [heq]
-    have p := ordGE_resultant_deg1_ge hw0 hs (x i) (y i) fc (decode (width q T) u)
-      (decode (localWidth q (T-H)) (v i)) (heq ▸ Ftop) (ord i) (primary i)
-    simpa only [G,source,resultantOrder] using p
-  have regOrd (r : R) : OrdGE Q (x (reg r)) (y (reg r)) (2*m (reg r)+3*s) := by
-    simpa only [resultantOrder,kreg r,show (2:ℕ)≠0 by decide,ite_eq_right,ite_false,
-      show (2*2-1:ℕ)=3 from rfl,Nat.mul_comm s 3] using ordR (reg r)
-  have loc (i : I) (hi : i∈regularSites) :
-      C ((X:(Polynomial K)[X])-C (C (x i)))^(2*depth)∣Q := by
-    obtain ⟨r,hr,hb⟩ := cover i hi
-    rw [←hr,←hb]
-    apply B6402RegularLocator.regular_locator F G (x (reg r)) (y (reg r)) (m (reg r)) (br r) s J
-      slope.le Gs inv Gi _ qcap (regOrd r) (regTests r)
-    rintro ⟨a,h⟩
-    exact regF r (by simp [evalXAt,h])
-  obtain ⟨excluded,loss,zcap,_,captures⟩ := capture_from_solution hw hs x y reg ex k m b br be er
-    mark fc F heq height irr slope inv quartic ord kreg regF u v proper qcap primary regTests L exForm exTests
-  obtain ⟨Q',qn,eq⟩ := factored x regularSites depth Q proper loc
-  have ln := loc_ne x regularSites depth
-  have qp : Q'.natDegree≤ J+4*s := by
-    change Q.natDegree≤ J+4*s at qcap
-    rw [eq,natDegree_mul ln qn] at qcap
-    omega
-  have weight : weightedSupportDegree Q' w+2*depth*regularSites.card≤ W+s*(WF-(w-1)) := by
-    have h : weightedSupportDegree Q w≤ W+s*(WF-(w-1)) := by
-      simpa only [one_mul] using
-        weightedSupportDegree_resultant_le F G w WF W 1 s fweight Gw (by simpa using hwf)
-    rw [eq,weightedSupportDegree_mul _ _ _ ln qn,weighted_locator,add_comm] at h
-    exact h
-  refine ⟨Q',excluded,qn,qp,loss,quotient_seed Q _ Q' proper eq _ zcap,weight,?_,?_⟩
-  · intro i
-    have hr := residual_line x regularSites depth i (y i) Q Q' qn eq
-    have ho : resultantOrder (m i) (k i) s≤ lineOrd Q (x i) (y i) :=
-      (ordGE_iff proper _ _ _).mp (ordR i)
-    omega
-  · intro z hz P fits pd onF agree load
-    have load' : W<(∑ i,if P.eval (x i)=(y i).eval z then 2*m i else 2*b i) := by
-      refine load.trans_le (Finset.sum_le_sum ?_)
-      intro i _
-      by_cases h : i∈fits
-      · simp only [ite_eq_left h,ite_eq_left ((agree i).mp h),le_refl]
-      · simp only [ite_eq_right h,ite_eq_right (fun e => h ((agree i).mpr e)),le_refl]
-    have root : BCHKSSubstitutionVanish.triEval Q z P=0 := captures z hz P pd onF load' 
-    rw [eq,P64Cofactor.triEval_mul] at root
-    exact (mul_eq_zero.mp root).resolve_left (curve_ne x regularSites depth z P)
-
-end ProximityPrize.SubmissionBinaryLower.B6407MixedGradedShear
-end UnitOfMixedGradedCleared6407
-
--- Source unit MixedGradedPricedCapture6407.lean
-section UnitOfMixedGradedPricedCapture6407
-set_option Elab.async false
-
-namespace ProximityPrize.SubmissionBinaryLower.B6407MixedGradedShear
-
-open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
-open B6402MixedDegree B6402SeedCoordinates B6402PrimarySystem B6402RegularSystem B6402FibreSlice
-open B6402ExceptionalSystem B6402ExceptionalFibres B6402ExceptionalSupport P64LineOrder BCHKSSubstitutionVanish
-open scoped BigOperators Classical
-set_option autoImplicit false
-set_option maxHeartbeats 2600000
-set_option maxRecDepth 5500
-set_option Elab.async false
-local notation (priority := high) "X" => Polynomial.X
-
-open B6407GradedShear B6407HomogeneousShear B6407ScaledShearPullback
-open P64Caps.Weighted B6402LocatorDivision B6402LocatorOrder
-variable {K : Type} [Field K] [CharP K 2] {I R E : Type*} [Fintype I] [DecidableEq I] [Fintype R] [Fintype E]
-
-
-private theorem generic_power (n : ℕ) (h : n≤5) :
-    Bounds ((X:Fibre K)^n) 0 5 0 := by
-  have o : B6402LocalSupport.Series (locW : LocalPoly (Polynomial K)) 0 1 0 :=
-    B6402LocalSupport.ordinate
-  have b := (o.pow n) 0
-  change Bounds (((Polynomial.C (X:Fibre K))^n).coeff 0) _ _ _ at b
-  rw [←map_pow,coeff_C_zero] at b
-  exact b.mono (by simp) (by simpa using h) (by simp)
-
-theorem interpolate_cleared {w W WF s q T H J JB : ℕ}
-    (hw : 1< w) (hs : 1≤ s) (hH : H≤ T) (hJB : W/(w-1)≤ JB ∨ J+s≤ JB)
-    (x : I↪K) (y : I→ K[X]) (reg : R→ I) (ex : E→ I)
-    (regularSites : Finset I) (depth : ℕ)
-    (k m b : I→ℕ) (br : R→ℕ) (be er : E→ℕ)
-    (cover : ∀ i∈regularSites, ∃ r,reg r=i ∧ br r=depth)
-    (mark : ∀ i,b i≠0 →
-      (∃ r : R,reg r=i ∧ br r=b i) ∨ (∃ r : E,ex r=i ∧ be r=b i))
-    (fc : KerDIdx w WF 1→ K[X]) (F : ContactPoly (Polynomial K))
-    (heq : F=∑ e,cC (fc e)*kerDBasisPoly e.1) (height : mixed q F≤ H)
-    (irr : Irreducible F) (slope : F.natDegree=1) (inv : contactDeriv F=0)
-    (fweight : wdeg w F≤ WF) (hwf : w-1≤ WF)
-    (quartic : (F.coeff 1).natDegree=4)
-    (ord : ∀ i,twOrdGE (localized (x i) (y i) fc) (k i))
-    (fdeg : ∀ j,(F.coeff j).natDegree≤5)
-    (hirrK : Irreducible (liftCRat F))
-    (exactOrd : ∀ i,∃ a b,a+b=k i ∧ twCoeff (localized (x i) (y i) fc) a b≠0)
-    (hy : ∀ i,(y i).natDegree≤ q)
-    (d : K[X][X]) (dn : d≠0) (dp : (line d d.derivative).IsPrimitive)
-    (cap : (changedOrdinate (shearRatio d) F).natDegree=4)
-    (kreg : ∀ r,k (reg r)=2)
-    (regF : ∀ r,evalXAt (F.coeff 1) (x (reg r))≠0)
-    (L : E→ Fibre K) (db : E→ℕ)
-    (hd : ∀ i,db i≤ JB) (hLne : ∀ i,L i≠0)
-    (er5 : ∀ i,er i≤5) (hL : ∀ i,Bounds (L i) 0 (db i) H)
-    (exForm : ∀ r,(localized (x (ex r)) (y (ex r)) fc).coeff 0=
-      (X:Fibre K)^(er r)*L r)
-    (surplus : (∑ i,Fintype.card (Seeds (m i) s q T))+
-        (∑ r : R,Fintype.card (B6402RegularSystem.Tests (m (reg r)) s (br r) J (T+s*H)))+
-        Fintype.card (ExceptionalRows E s JB T H be)+
-        Fintype.card (GradedSlots w (W-wdeg w F) (s-1) q (T-mixed q F) (J-4) d.natDegree (seedDegree d)) <
-      Fintype.card (GradedSlots w W s q T J d.natDegree (seedDegree d))+
-        (∑ i,Fintype.card (Seeds (m i-k i) (s-1) q (T-H)))+
-        Fintype.card (ExceptionalColumns E s JB T H be db)) :
-    ∃ (Q' : BiPoly (Polynomial K)) (excluded : Finset K),Q'≠0 ∧ Q'.natDegree≤ J+4*s ∧
-      excluded.card≤ Fintype.card R*H ∧
-      (∀ j a,((Q'.coeff j).coeff a).natDegree≤ T+s*H) ∧
-      weightedSupportDegree Q' w+2*depth*regularSites.card≤ W+s*(WF-(w-1)) ∧
-      (∀ i,resultantOrder (m i) (k i) s≤
-        lineOrd Q' (x i) (y i)+(if i∈regularSites then 2*depth else 0)) ∧
-      ∀ z∉excluded,∀ (P : K[X]) (fits : Finset I),P.natDegree≤ w → evalContact (evalZContact F z) P=0 →
-        (∀ i,i∈fits ↔ P.eval (x i)=(y i).eval z) →
-        W<(∑ i,if i∈fits then 2*m i else 2*b i) →
-        BCHKSSubstitutionVanish.triEval Q' z P=0 := by
-  obtain ⟨u,v,proper,capG,primary,rtests,etests⟩  := interpolate_with_support hw hs hH hJB x y hy k m reg ex br be
-    fc F heq height irr slope inv hirrK d dn dp cap fdeg ord exactOrd (fun i => (X:Fibre K)^er i) L db hd hLne
-    (fun i => generic_power (er i) (er5 i)) hL surplus
-  have gs := (source_bounds ((by decide : 0<1).trans hw) u).2.1
-  have bound : (resultant F (source q T u) 1 s).natDegree≤ J+4*s :=
-    B6407GradedShear.native_resultant_cap (R:=K[X][X]) (F:=FractionRing K[X][X])
-      (shearRatio d) F (source q T u) s J slope gs cap.le capG
-  exact cleared_from_solution hw hs x y reg ex regularSites depth k m b br be er cover mark
-    fc F heq height irr slope inv fweight hwf quartic ord kreg regF u v proper bound primary rtests L exForm etests
-
-end ProximityPrize.SubmissionBinaryLower.B6407MixedGradedShear
-end UnitOfMixedGradedPricedCapture6407
-
 -- Source unit TotalDegreeBudgetBridge6407.lean
 section UnitOfTotalDegreeBudgetBridge6407
 set_option Elab.async false
@@ -966,68 +966,10 @@ theorem seeds_exact (m s q T : ℕ) (room : q*(s+2*m)≤ T+1) :
       exact Nat.sub_add_cancel ((Nat.mul_le_mul_left q (B6402Moments.local_grade_le m s e)).trans room)
     _ = _ := by simp [nsmul_eq_mul,card_localBasisIdx,card_localBasisFinset,Nat.cast_id]
 
-theorem slots_mono (w W W' s q T J : ℕ) (hw : 0< w) (le : W≤ W') :
-    Fintype.card (TotalSlots w W s q T J)≤ Fintype.card (TotalSlots w W' s q T J) := by
-  let lift (e : KerDIdx w W s) : KerDIdx w W' s := ⟨e.val,by
-    rcases e with ⟨⟨k,r,b,a⟩,mem⟩
-    obtain ⟨r0,s0,cap⟩ := (mem_kerDIdxFinset_iff _ _ _ hw _ _ _ _).mp mem
-    exact (mem_kerDIdxFinset_iff _ _ _ hw _ _ _ _).mpr ⟨r0,s0,cap.trans le⟩⟩
-  let f (i : TotalSlots w W s q T J) : TotalSlots w W' s q T J :=
-    ⟨⟨lift i.val.1,i.val.2⟩,i.property⟩
-  apply Fintype.card_le_of_injective f
-  intro i j eq
-  obtain ⟨⟨p,x⟩,hp⟩ := i
-  obtain ⟨⟨r,z⟩,hr⟩ := j
-  have eu := congrArg (fun a : TotalSlots w W' s q T J => a.val.1.val) eq
-  have hpr : p=r := Subtype.ext eu
-  subst r
-  have el := congrArg (fun a : TotalSlots w W' s q T J => a.val.2.val) eq
-  have hz : x=z := Fin.ext el
-  subst z
-  rfl
 
 def feeRows (m s b J : ℕ) : ℕ := b*(J+s-2*m+1)+b*(b-1)
 
-def Arithmetic (n w W WF m s b J q T H : ℕ) : Prop :=
-  n*(rankKerD m s*(T+1)+feeRows m s b J*(T+s*H+1))+
-    (T-H+1)*volume w (W-WF) (s-1) (J-5)+q*moment w W s J+
-      n*(q*localMoment (m-2) (s-1)) <
-  (T+1)*volume w W s J+n*(rankKerD (m-2) (s-1)*(T-H+1))+
-    q*moment w (W-WF) (s-1) (J-5)+n*(q*localMoment m s)
 
-theorem budget_of_arithmetic {K : Type} [Field K] [CharP K 2] {I : Type*} [Fintype I]
-    (F : ContactPoly (Polynomial K)) (w W WF m s b J q T H : ℕ)
-    (hw : 0< w) (size : 2*m≤ J+s) (bm : b≤ m)
-    (slope : F.natDegree=1) (td : totalDegree F=5) (wt : WF≤ wdeg w F) (hz : mixed q F=H)
-    (roomS : q*J≤ T+1) (roomC : q*(J-5)≤ T-H+1)
-    (roomP : q*(s+2*m)≤ T+1) (roomA : q*((s-1)+2*(m-2))≤ T-H+1)
-    (budget : Arithmetic (Fintype.card I) w W WF m s b J q T H) :
-    TotalSurplus (I:=I) F w W s q T H m b J := by
-  unfold TotalSurplus
-  rw [td,hz,card_tests m s b J _ size bm]
-  let n := Fintype.card I
-  let V := Fintype.card (TotalSlots w W s q T J)
-  let C := Fintype.card (TotalSlots w (W-WF) (s-1) q (T-H) (J-5))
-  have hC : Fintype.card (TotalSlots w (W-wdeg w F) (s-1) q (T-H) (J-5))≤ C :=
-    slots_mono w _ _ _ _ _ _ hw (Nat.sub_le_sub_left wt _)
-  have hV := totalSlots_card w W s q T J hw roomS
-  have hG := totalSlots_card w (W-WF) (s-1) q (T-H) (J-5) hw roomC
-  have hP0 := seeds_exact m s q T roomP
-  have hA0 := seeds_exact (m-2) (s-1) q (T-H) roomA
-  have hP := congrArg (n*·) hP0
-  have hA := congrArg (n*·) hA0
-  rw [Nat.mul_add] at hP hA
-  unfold Arithmetic at budget
-  have b0 : n*(Fintype.card (Seeds m s q T)+feeRows m s b J*(T+s*H+1))+C <
-      V+n*Fintype.card (Seeds (m-2) (s-1) q (T-H)) := by
-    rw [Nat.mul_add]
-    rw [Nat.mul_add] at budget
-    change V+q*moment w W s J=(T+1)*volume w W s J at hV
-    change C+q*moment w (W-WF) (s-1) (J-5)=(T-H+1)*volume w (W-WF) (s-1) (J-5) at hG
-    have bn : n=Fintype.card I := rfl
-    simp only [←bn] at budget
-    omega
-  exact (Nat.add_le_add_left hC _).trans_lt b0
 
 end ProximityPrize.SubmissionBinaryLower.B6407TotalDegree
 end UnitOfTotalDegreeBudgetBridge6407
@@ -1101,10 +1043,10 @@ theorem cofactor_moments : affineMoments 1048575 2367 18643 21011 = ![44139670, 
   decide +kernel
 
 def priceWitness (q : ℕ) : CapWitness :=
-  ⟨true, 690, 19147668849, 100, 172, 430314, 7044252817, 19147782978 * q, 0, 0⟩
+  ⟨true, 701, 19154379736, 100, 170, 430236, 7157964146, 19154493905 * q, 0, 0⟩
 
 theorem priced (q : ℕ) (hq : q = 1 ∨ q = 2) :
-    Binary6407NativeCaps.allowance 6388 28119 29918282503 148130434 q (800403508 * q)
+    Binary6407NativeCaps.allowance 6388 28119 29928735751 150505712 q (787688083 * q)
       (5639095020997706554 * q) (priceWitness q) = true := by
   rcases hq with rfl | rfl <;> decide +kernel
 
@@ -1244,26 +1186,26 @@ noncomputable def missDepth {u₀ u₁ : I → K} {q : ℕ} (f : Model u₀ u₁
   (if i ∈ regular f then 1040 else 0) + (if i ∈ excTwo f then 1 else 0)
 
 def affineWeight (n₀ n₁ n₃ E : ℤ) : ℤ :=
-  (23258559495 : ℤ) - 2080 * (n₀ + n₁) + 1514 * n₃ - 2078 * E
+  (23257537415 : ℤ) - 2080 * (n₀ + n₁) + 1514 * n₃ - 2078 * E
 
 def localCost (q T H m k : ℕ) : ℤ :=
   (rankKerD m 2368 : ℤ) * (T + 1) - q * (localMoment m 2368) -
     ((rankKerD (m - k) 2367 : ℤ) * ((T : ℤ) - H + 1) - q * (localMoment (m - k) 2367))
 
 def sourcePart (q h : ℕ) (W tau : ℤ) : ℤ :=
-  let T : ℤ := 800304052 * q
+  let T : ℤ := 787588627 * q
   (W + 1) * ((T + 1) * 44167788 - q * 464081988132 - h * 2214464800) -
     (T + 1) * 486624718421890524 + q * 6476849112159536635224 + h * 46048801280621355920 -
     tau * ((T + 1) * 2214464800 - q * 43915604714240 - h * 2622479588640)
 
 def cofactorPart (q H h : ℕ) (W WF tau : ℤ) : ℤ :=
-  let T : ℤ := 800304052 * q
+  let T : ℤ := 787588627 * q
   (W - WF + 2) * ((T - H + 1) * 44139670 - q * 463676196102 - h * 2211661088) -
     (T - H + 1) * 486199215099387792 + q * 6469700944899943352058 + h * 45980063433822707280 -
     tau * ((T - H + 1) * 2211661088 - q * 43850051126336 - h * 2618053462752)
 
 def groupedDebt (q H : ℕ) (n₀ n₁ n₃ nᵣ nₑ : ℤ) : ℤ :=
-  let T : ℕ := 800304052 * q
+  let T : ℕ := 787588627 * q
   n₀ * localCost q T H 6388 0 +
   n₁ * localCost q T H 6388 1 +
   nₑ * localCost q T H 6389 2 +
@@ -1287,9 +1229,9 @@ def AffinePassH41 (q : ℕ) (t n₀ n₁ n₃ E tau : ℤ) : Prop :=
 attribute [local irreducible] rankKerD localMoment in
 theorem cross_pass (q : ℕ) (hq : q = 1 ∨ q = 2) (t n₀ n₁ n₃ E tau : ℤ)
     (hn0 : 0 ≤ n₀) (hn1 : 0 ≤ n₁) (hv : 0 ≤ n₃) (he : 0 ≤ E) (hz : 0 ≤ tau)
-    (plane : t + 2 * (n₀ + n₁) ≤ 468999) (ec : E + 3*n₃ ≤ 183617)
-    (tight42 : 1000*t+1317*(n₀+n₁) ≤ 301644000+1142*n₃) (upper : t ≤ 367126) (ht : tau ≤ t)
-    (row : 282027 * 1000000 ≤ 1000000*t + 2486881*n₀ + 1243338*n₁ - 1104114*n₃ - 63521*tau) :
+    (plane : t + 2 * (n₀ + n₁) ≤ 471099) (ec : E + 3*n₃ ≤ 187256)
+    (tight42 : 1000*t+1317*(n₀+n₁) ≤ 302325000+1142*n₃) (upper : t ≤ 370126) (ht : tau ≤ t)
+    (row : 282679 * 1000000 ≤ 1000000*t + 2486881*n₀ + 1243338*n₁ - 1104114*n₃ - 63521*tau) :
     AffinePassH41 q t n₀ n₁ n₃ E tau := by
   refine ⟨?_,?_,?_,?_,?_⟩
   · unfold affineWeight
@@ -1308,7 +1250,7 @@ theorem cross_pass (q : ℕ) (hq : q = 1 ∨ q = 2) (t n₀ n₁ n₃ E tau : �
         local_7426_2367.1, local_7426_2367.2,
         local_8185_2368.1, local_8185_2368.2,
         local_8182_2367.1, local_8182_2367.2] <;>
-      linarith only [row,hn0,hn1,hv,he,hz,ec,ht,upper]
+      linarith only [row,hn0,hn1,hv,he,hz,ec,ht,upper,tight42]
 
 theorem raw_margin_positive_H41 (q H h : ℕ) (hq : q = 1 ∨ q = 2)
     (hlo : 5 * q ≤ H) (hhi : H ≤ 42 * q) (hseed : h + 5 * q ≤ H)
@@ -1335,9 +1277,9 @@ theorem raw_margin_positive_H41 (q H h : ℕ) (hq : q = 1 ∨ q = 2)
   · have ap := mul_nonneg a p0.le; have bp := mul_nonneg b p1.le; have cp := mul_pos e p2; omega
 
 private theorem weight_affine (nr n₀ n₁ n₃ E : ℕ) (part : n₀ + n₁ + n₃ + nr + E = 2097152) :
-    ((2 * (6388 * 1479061 + 1040 * nr + 1797 * n₃ + 1 * E) - 1 : ℕ) : ℤ) =
+    ((2 * (6388 * 1478981 + 1040 * nr + 1797 * n₃ + 1 * E) - 1 : ℕ) : ℤ) =
       affineWeight n₀ n₁ n₃ E := by
-  have pos : 1 ≤ 2 * (6388 * 1479061 + 1040 * nr + 1797 * n₃ + 1 * E) := by omega
+  have pos : 1 ≤ 2 * (6388 * 1478981 + 1040 * nr + 1797 * n₃ + 1 * E) := by omega
   zify [pos]; unfold affineWeight; omega
 
 private theorem uniform_load {u₀ u₁ : I → K} {q : ℕ} (f : Model u₀ u₁ q)
@@ -1359,9 +1301,9 @@ private theorem uniform_load {u₀ u₁ : I → K} {q : ℕ} (f : Model u₀ u�
   have hsum (S : Finset I) (c : ℕ) : (∑ i : I, if i ∈ S then c else 0) = S.card * c := by
     rw [Finset.sum_ite_mem, Finset.univ_inter, Finset.sum_const, smul_eq_mul]
   simp only [split, Finset.sum_add_distrib, hsum]
-  unfold weight; have hA : A = 1479061 := rfl; rw [hA] at many ⊢
-  exact (fun a r t e (ha : 1479061 ≤ a) =>
-    (by omega : 2 * (6388 * 1479061 + 1040 * r + 1797 * t + 1 * e) - 1 <
+  unfold weight; have hA : A = 1478981 := rfl; rw [hA] at many ⊢
+  exact (fun a r t e (ha : 1478981 ≤ a) =>
+    (by omega : 2 * (6388 * 1478981 + 1040 * r + 1797 * t + 1 * e) - 1 <
       a * (2 * 6388) + r * (2 * 1040) + t * (2 * 1797) + e * (2 * 1)))
     Az.card (regular f).card (three f).card (excTwo f).card many
 
@@ -1370,33 +1312,33 @@ private theorem order_at (k r t e l : ℕ) (hk : k ≤ 3)
     (2 * 6388 : ℤ) + 2 * (t : ℤ) + 2 * (e : ℤ) + 2368 * (2 * (k : ℤ) - 1) ≤ (l : ℤ) := by
   interval_cases k <;> simp [resultantOrder] at eq <;> omega
 
-private theorem cleaned_weight_numeric (w wf nr nt ne : ℕ) (h1 : wf ≤ 5610000) (h2 : ne + 3 * nt ≤ 183617)
-    (h3 : w + 2 * 1040 * nr ≤ 2 * (6388 * 1479061 + 1040 * nr + 1797 * nt + 1 * ne) - 1 + 2368 * (wf - 1048574)) :
-    w ≤ 29918282503 := by
+private theorem cleaned_weight_numeric (w wf nr nt ne : ℕ) (h1 : wf ≤ 5613000) (h2 : ne + 3 * nt ≤ 187256)
+    (h3 : w + 2 * 1040 * nr ≤ 2 * (6388 * 1478981 + 1040 * nr + 1797 * nt + 1 * ne) - 1 + 2368 * (wf - 1048574)) :
+    w ≤ 29928735751 := by
   have h4 := Nat.sub_le_sub_right h1 1048574
   have h5 := h3.trans (Nat.add_le_add (Nat.sub_le _ _) (Nat.mul_le_mul_left _ h4))
   norm_num at h5
   linarith only [h2,h5,Nat.zero_le ne]
 
 private theorem cleaned_weight {u₀ u₁ : I → K} {q : ℕ} {f : Model u₀ u₁ q} {Q : BiPoly (Polynomial K)}
-    (hi : f.WF ≤ 5610000) (charge : (excTwo f).card + 3 * (three f).card ≤ 183617)
+    (hi : f.WF ≤ 5613000) (charge : (excTwo f).card + 3 * (three f).card ≤ 187256)
     (wt : weightedSupportDegree Q wY + 2 * 1040 * (regular f).card ≤ weight f + 2368 * (f.WF - (wY - 1))) :
-    weightedSupportDegree Q wY ≤ 29918282503 := by
+    weightedSupportDegree Q wY ≤ 29928735751 := by
   have hw : (wY - 1 : ℕ) = 1048574 := by decide
   rw [hw] at wt
   unfold weight at wt
-  have hA : A = 1479061 := rfl
+  have hA : A = 1478981 := rfl
   rw [hA] at wt
   exact cleaned_weight_numeric _ _ _ _ _ hi charge wt
 
 private theorem cleaned_deficit {u₀ u₁ : I → K} {q : ℕ} {f : Model u₀ u₁ q} {Q : BiPoly (Polynomial K)}
-    {Az : Finset I} (kcap : ∀ i, f.k i ≤ 3) (forced : three f ⊆ Az) (hexc : (excTwo f).card ≤ 183617)
+    {Az : Finset I} (kcap : ∀ i, f.k i ≤ 3) (forced : three f ⊆ Az) (hexc : (excTwo f).card ≤ 187256)
     (wt : weightedSupportDegree Q wY + 2 * 1040 * (regular f).card ≤ weight f + 2368 * (f.WF - (wY - 1)))
     (ordQ : ∀ i, resultantOrder (primaryDepth f i) (f.k i) 2368 ≤ lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) + (if i ∈ regular f then 2080 else 0))
-    (gapHi : G_val f.WF f.k Az < 62401) :
+    (gapHi : G_val f.WF f.k Az < 63401) :
     (weightedSupportDegree Q wY : ℤ) -
       (∑ i ∈ Az, (lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) : ℤ)) +
-      2 * (6388 : ℤ) * ((Az.card : ℤ) - (A : ℤ)) ≤ 148130434 := by
+      2 * (6388 : ℤ) * ((Az.card : ℤ) - (A : ℤ)) ≤ 150505712 := by
   classical
   have site (i : I) :
       (12776 : ℤ) + (if i ∈ three f then (3594 : ℤ) else 0) + (if i ∈ excTwo f then (2 : ℤ) else 0) + 2368 * (2 * (f.k i : ℤ) - 1) ≤
@@ -1419,17 +1361,17 @@ private theorem cleaned_deficit {u₀ u₁ : I → K} {q : ℕ} {f : Model u₀ 
   have hw : (wY - 1 : ℕ) = 1048574 := by decide
   rw [hw] at cg
   have wI : (weightedSupportDegree Q wY : ℤ) + 2080 * ((regular f).card : ℤ) ≤
-      2 * (6388 * 1479061 + 1040 * ((regular f).card : ℤ) + 1797 * ((three f).card : ℤ) + 1 * ((excTwo f).card : ℤ)) - 1 + 2368 * ((f.WF : ℤ) - 1048574) := by
+      2 * (6388 * 1478981 + 1040 * ((regular f).card : ℤ) + 1797 * ((three f).card : ℤ) + 1 * ((excTwo f).card : ℤ)) - 1 + 2368 * ((f.WF : ℤ) - 1048574) := by
     have h := Int.ofNat_le.mpr wt; have hwf := f.lower; rw [hw] at h hwf
-    have hpos : 1 ≤ 2 * (6388 * 1479061 + 1040 * (regular f).card + 1797 * (three f).card + 1 * (excTwo f).card) :=
-      (fun r t e => (by omega : 1 ≤ 2 * (6388 * 1479061 + 1040 * r + 1797 * t + 1 * e))) _ _ _
-    have hW : (weight f : ℤ) = 2 * (6388 * 1479061 + 1040 * ((regular f).card : ℤ) + 1797 * ((three f).card : ℤ) + 1 * ((excTwo f).card : ℤ)) - 1 := by
-      unfold weight; have hA : A = 1479061 := rfl; rw [hA]; zify [hpos]
+    have hpos : 1 ≤ 2 * (6388 * 1478981 + 1040 * (regular f).card + 1797 * (three f).card + 1 * (excTwo f).card) :=
+      (fun r t e => (by omega : 1 ≤ 2 * (6388 * 1478981 + 1040 * r + 1797 * t + 1 * e))) _ _ _
+    have hW : (weight f : ℤ) = 2 * (6388 * 1478981 + 1040 * ((regular f).card : ℤ) + 1797 * ((three f).card : ℤ) + 1 * ((excTwo f).card : ℤ)) - 1 := by
+      unfold weight; have hA : A = 1478981 := rfl; rw [hA]; zify [hpos]
     push_cast [Nat.cast_sub hwf] at h; linarith only [h, hW]
-  have hG : (f.WF : ℤ) - 1048574 - (∑ i ∈ Az, (2 * (f.k i : ℤ) - 1)) ≤ 62400 := by omega
-  have hEC : ((excTwo f).card : ℤ) ≤ 183617 := by exact_mod_cast hexc
+  have hG : (f.WF : ℤ) - 1048574 - (∑ i ∈ Az, (2 * (f.k i : ℤ) - 1)) ≤ 63400 := by omega
+  have hEC : ((excTwo f).card : ℤ) ≤ 187256 := by exact_mod_cast hexc
   have hFitExc : (0 : ℤ) ≤ ((Az ∩ excTwo f).card : ℤ) := by positivity
-  change _ - _ + 2 * (6388 : ℤ) * ((Az.card : ℤ) - (1479061 : ℕ)) ≤ (148130434 : ℕ)
+  change _ - _ + 2 * (6388 : ℤ) * ((Az.card : ℤ) - (1478981 : ℕ)) ≤ (150505712 : ℕ)
   push_cast at sumL hG ⊢; linarith only [wI, sumL, hG, hEC, hFitExc]
 
 private theorem local_cost_grouped {u₀ u₁ : I → K} {q : ℕ}
@@ -1538,33 +1480,33 @@ private theorem three_mem {u₀ u₁ : I → K} {q : ℕ} (f : Model u₀ u₁ q
 
 attribute [local irreducible] excTwo regular three count exceptionalCount
 
-private theorem hT_aux {q H : ℕ} (hq : q = 1 ∨ q = 2) (hH : H ≤ 42 * q) : H ≤ 800304052 * q := by
+private theorem hT_aux {q H : ℕ} (hq : q = 1 ∨ q = 2) (hH : H ≤ 42 * q) : H ≤ 787588627 * q := by
   rcases hq with rfl | rfl <;> omega
 
-private theorem wf_le_weight_aux {wf r t e : ℕ} (h : wf ≤ 5610000) :
-    wf ≤ 2 * (6388 * 1479061 + 1040 * r + 1797 * t + 1 * e) - 1 := by omega
+private theorem wf_le_weight_aux {wf r t e : ℕ} (h : wf ≤ 5613000) :
+    wf ≤ 2 * (6388 * 1478981 + 1040 * r + 1797 * t + 1 * e) - 1 := by omega
 
 private theorem sr_bound_aux {q H h : ℕ} (hq : q = 1 ∨ q = 2) (hH : H ≤ 42 * q) (hseed : h + 5 * q ≤ H) :
-    q * (18647 + 2368) + h * 2368 ≤ 800304052 * q + 1 := by
+    q * (18647 + 2368) + h * 2368 ≤ 787588627 * q + 1 := by
   rcases hq with rfl | rfl <;> omega
 
 private theorem cr_bound_aux {q H h : ℕ} (hq : q = 1 ∨ q = 2) (hH : H ≤ 42 * q) (hseed : h + 5 * q ≤ H) :
-    q * (18647 + 2368 - 5) + h * 2367 ≤ 800304052 * q - H + 1 := by
+    q * (18647 + 2368 - 5) + h * 2367 ≤ 787588627 * q - H + 1 := by
   rcases hq with rfl | rfl <;> omega
 
 private theorem nr_eq_aux {a b d r e : ℕ} (h : a + b + d + r + e = 2097152) :
     (r : ℤ) = 2097152 - (a : ℤ) - (b : ℤ) - (d : ℤ) - (e : ℤ) := by omega
 
 private theorem r1_bound_aux {q pd : ℕ} (hq : q = 1 ∨ q = 2) (hd : pd ≤ 9226) :
-    q * (2368 + 2 * pd) ≤ 800304052 * q + 1 := by
+    q * (2368 + 2 * pd) ≤ 787588627 * q + 1 := by
   rcases hq with rfl | rfl <;> omega
 
 private theorem r2_bound_aux {q H pd k : ℕ} (hq : q = 1 ∨ q = 2) (hH : H ≤ 42 * q) (hd : pd ≤ 9226) :
-    q * (2367 + 2 * (pd - k)) ≤ 800304052 * q - H + 1 := by
+    q * (2367 + 2 * (pd - k)) ≤ 787588627 * q - H + 1 := by
   rcases hq with rfl | rfl <;> omega
 
 private theorem upper_bound_aux {q H d : ℕ} (hq : q = 1 ∨ q = 2) (hH : H ≤ 42 * q)
-    (h1 : d ≤ 800304052 * q + 2368 * H) : d ≤ 800403508 * q := by
+    (h1 : d ≤ 787588627 * q + 2368 * H) : d ≤ 787688083 * q := by
   rcases hq with rfl | rfl <;> omega
 
 private theorem card_tests_congr {a b : ℕ} (h : a = b) (s v J T : ℕ) :
@@ -1583,35 +1525,35 @@ private theorem sum_test_card48 {n b : ℕ} (a : Fin n → ℕ) (s v J T : ℕ)
 
 theorem payment_of_affine_H41 {u₀ u₁ : I → K} {q : ℕ} (hq : q = 1 ∨ q = 2)
     (f : Model u₀ u₁ q) (window : ResidualWindow f)
-    (kcap : ∀ i, f.k i ≤ 3) (hi : f.WF ≤ 5610000) (n3 : (three f).card ≤ 61205)
+    (kcap : ∀ i, f.k i ≤ 3) (hi : f.WF ≤ 5613000) (n3 : (three f).card ≤ 62419)
     (d : K[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) d)
     (S : Finset K) (P : K → K[X]) (Az : K → Finset I)
     (native : ∀ z ∈ S, Nonempty (NativeAt f z (P z) (Az z)))
-    (gap : ∀ z ∈ S, G_val f.WF f.k (Az z) < 62401)
+    (gap : ∀ z ∈ S, G_val f.WF f.k (Az z) < 63401)
     (pass : AffinePassH41 q ((f.WF : ℤ) - 5242874) (count f.k 0) (count f.k 1) (count f.k 3) (exceptionalCount f) d.natDegree) :
     FamilyPayment u₀ u₁ q S P Az (5639095020997706554 * q + 2097152 * (42 * q)) := by
   classical
   let H := mixed q f.F
   let h := seedDegree d
-  let T := 800304052 * q
+  let T := 787588627 * q
   have height : H ≤ 42 * q := window.height
   have hT : H ≤ T := hT_aux hq height
   have hseed : h + 5 * q ≤ H :=
     (factor_shear_of_reduction f.F q wY f.slope f.invariant (f.degree 0) f.quartic d red).2.2
   have hlo : 5 * q ≤ H := Nat.le_trans (Nat.le_add_left _ _) hseed
-  have hexc : (excTwo f).card ≤ 183617 := by
+  have hexc : (excTwo f).card ≤ 187256 := by
     have hc := window.charge
     unfold B6407LabelAlphabet.charge at hc
     rw [excTwo_eq_exceptions]
     exact Nat.lt_succ_iff.mp (Nat.lt_of_le_of_lt (Nat.le_add_right _ _) hc)
   obtain ⟨part, h3⟩ := partition_counts f kcap
   have hW_eq : (weight f : ℤ) = affineWeight (count f.k 0) (count f.k 1) (count f.k 3) (exceptionalCount f) := by
-    unfold weight; have hA : A = 1479061 := rfl
+    unfold weight; have hA : A = 1478981 := rfl
     rw [hA, h3, excTwo_card_eq]; exact weight_affine (regular f).card _ _ _ _ part
   have roomS : 1048575 * (18647 + 2368) + 2368 * d.natDegree ≤ weight f := by
     have := pass.1; rw [← hW_eq] at this; exact_mod_cast this
   have hWF_le : f.WF ≤ weight f := by
-    unfold weight; have hA : A = 1479061 := rfl; rw [hA]
+    unfold weight; have hA : A = 1478981 := rfl; rw [hA]
     exact wf_le_weight_aux hi
   have roomC : 1048575 * (18647 + 2368 - 5) + 2367 * d.natDegree ≤ weight f - f.WF := by
     have := pass.2.1; rw [← hW_eq] at this
@@ -1713,16 +1655,16 @@ theorem payment_of_affine_H41 {u₀ u₁ : I → K} {q : ℕ} (hq : q = 1 ∨ q 
     have := Finset.card_le_univ (regular f); rw [BinaryLargeGap.index_card] at this; exact this
   rw [Fintype.card_fin] at ec
   have exc : E.card ≤ 2097152 * (42 * q) := ec.trans (Nat.mul_le_mul rcard height)
-  have upper : ∀ j a, ((Q.coeff j).coeff a).natDegree ≤ 800403508 * q := fun j a =>
+  have upper : ∀ j a, ((Q.coeff j).coeff a).natDegree ≤ 787688083 * q := fun j a =>
     upper_bound_aux hq height (sc j a)
-  have hcharge : (excTwo f).card + 3 * (three f).card ≤ 183617 := by
+  have hcharge : (excTwo f).card + 3 * (three f).card ≤ 187256 := by
     rw [excTwo_eq_exceptions,h3]
     have he : count f.k 3 = (B6407LabelAlphabet.forced f).card := by unfold count B6407LabelAlphabet.forced; rfl
     rw [he]
     have ch := window.charge
     unfold B6407LabelAlphabet.charge at ch
     omega
-  have qw : weightedSupportDegree Q wY ≤ 29918282503 := cleaned_weight hi hcharge wt
+  have qw : weightedSupportDegree Q wY ≤ 29928735751 := cleaned_weight hi hcharge wt
   have forced (z : K) (hz : z ∈ S) : three f ⊆ Az z := by
     obtain ⟨dz⟩ := native z hz; intro i hi'; rw [← dz.fitSet]; apply dz.forcedFits i; rw [dz.orders]; exact three_mem f hi'
   have roots : ∀ z ∈ S \ E, BCHKSSubstitutionVanish.triEval Q z (P z) = 0 := by
@@ -1738,12 +1680,12 @@ theorem payment_of_affine_H41 {u₀ u₁ : I → K} {q : ℕ} (hq : q = 1 ∨ q 
   have deficit (z : K) (hz : z ∈ S \ E) :
       (weightedSupportDegree Q wY : ℤ) -
         (∑ i ∈ Az z, (lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) : ℤ)) +
-        2 * (6388 : ℤ) * ((Az z).card - (A : ℤ)) ≤ 148130434 := by
+        2 * (6388 : ℤ) * ((Az z).card - (A : ℤ)) ≤ 150505712 := by
     have hzS := (Finset.mem_sdiff.mp hz).1
     exact cleaned_deficit kcap (forced z hzS) hexc wt ordQ (gap z hzS)
   let cost := 5639095020997706554 * q
   have ticket : SliceTicket u₀ u₁ q (S \ E) P Az cost :=
-    SliceTicket.lineOrder Q 6388 28119 (800403508 * q) 29918282503 148130434
+    SliceTicket.lineOrder Q 6388 28119 (787688083 * q) 29928735751 150505712
       (priceWitness q) (priced q hq) proper qcap upper qw roots deficit
   refine ⟨E, 1, fun _ => S \ E, fun _ => cost, fun _ => Finset.sdiff_subset, ?_, fun _ => ticket, ?_⟩
   · intro z hz

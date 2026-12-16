@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.FourthRoofArea49
 import ProximityPrize.SubmissionBinaryLower.FourthABForce48
 import ProximityPrize.SubmissionBinaryLower.FourthABRoof48
 set_option Elab.async false
@@ -64,11 +65,11 @@ theorem weighted (f:Twin s) (fc:f.C0.derivative=0) (tp:TInput47 D t)
 theorem limit (f:Twin s) (fc:f.C0.derivative=0) (tp:TInput47 D t)
     {r U:K[X]} (rn:r≠0) (un:U≠0) (ur:U∣r^84573)
     (rt:IsCoprime r t) (cp:IsCoprime r (loc (nativeHighSites D)))
-    (d:r^12*U^3∣f.E*f.C0^2) {ix:ℕ} (H:JetRoof48 D ix) :
-    12*(r.natDegree:ℤ)+3*U.natDegree+16*t.natDegree+14*ix+2*HeightSlack47 D ix+11*D.n3+
+    (d:r^12*U^3∣f.E*f.C0^2) {ix:ℕ} (H:JetRoof48 D ix) (M:Mirror49 D ix) :
+    12*(r.natDegree:ℤ)+3*U.natDegree+16*t.natDegree+18*ix+2*HeightSlack47 D ix+11*D.n3+
       max 0 (4*(Tloss47 D t:ℤ)-2*t.natDegree) ≤ 7*(cost D:ℤ)-2097166+8*((D.n0:ℤ)+D.n1) := by
   have a:=weighted f fc tp rn un ur rt cp d
-  have b:=roof_sum f H
+  have b:=roof_sum49 f H M
   omega
 
 end

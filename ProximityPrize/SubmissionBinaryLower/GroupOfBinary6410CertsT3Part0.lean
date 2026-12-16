@@ -9,6 +9,7 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfBinary6407T4Rows
 import ProximityPrize.SubmissionBinaryLower.GroupOfExactP0Weight6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfLarge1X42Labels6430
 import ProximityPrize.SubmissionBinaryLower.GroupOfUltra0X42Labels6430
+import ProximityPrize.SubmissionBinaryLower.Ultra1X42Labels6430
 import ProximityPrize.SubmissionBinaryLower.Binary6410CertsT1T2
 import ProximityPrize.SubmissionBinaryLower.GroupOfBetaKernelGroupedTail
 import ProximityPrize.SubmissionBinaryLower.GradedTail6410
@@ -39,13 +40,13 @@ local notation "I" => BinaryIRSProfile.Index
 def depth (k : ℕ) : ℕ :=
   if k = 0 then 2962 else if k = 1 then 2960 else if k = 2 then 2958 else 3686
 
-def sourceWeight (t v : ℕ) : ℕ := 8750740643 + 1460 * v - 2 * t
+def sourceWeight (t v : ℕ) : ℕ := 8750269683 + 1460 * v - 2 * t
 
 noncomputable def orderCount (k : I → ℕ) (j : ℕ) : ℕ :=
   (Finset.univ.filter fun i => k i = j).card
 
 theorem sourceWeight_cast (t v : ℕ) (ht : t ≤ 629145) :
-    (sourceWeight t v : ℤ) = 8750740643 - 2 * (t : ℤ) + 1460 * (v : ℤ) := by
+    (sourceWeight t v : ℤ) = 8750269683 - 2 * (t : ℤ) + 1460 * (v : ℤ) := by
   unfold sourceWeight
   rw [Nat.cast_sub (by omega)]
   push_cast
@@ -204,16 +205,16 @@ private def cofactorDimension (q T H : ℕ) (W WF : ℤ) : ℤ :=
     (((T : ℤ) - H + 1) * 39983157076818887 - q * 223412375193127347188)
 
 private def margin (q H : ℕ) (W WF n₀ n₁ v : ℤ) : ℤ :=
-  let T := 40433000 * q
+  let T := 38740000 * q
   sourceDimension q T W - cofactorDimension q T H W WF - 2 * groupedCost q T H n₀ n₁ v
 
 private theorem endpoint_positive (q : ℕ) (hq : q = 1 ∨ q = 2) (upper : Bool)
-    (t n₀ n₁ v : ℕ) (tHigh : t ≤ 629145) (lower : 307125 ≤ t) (gap : 307884 + 2 * v ≤ t + 4 * n₀ + 2 * n₁) :
+    (t n₀ n₁ v : ℕ) (tHigh : t ≤ 629145) (lower : 307125 ≤ t) (gap : 309044 + 2 * v ≤ t + 4 * n₀ + 2 * n₁) :
     0 < margin q ((if upper then 42 else 0) * q)
-      (8750740643 - 2 * (t : ℤ) + 1460 * (v : ℤ)) ((t : ℤ) + 5242874) n₀ n₁ v := by
+      (8750269683 - 2 * (t : ℤ) + 1460 * (v : ℤ)) ((t : ℤ) + 5242874) n₀ n₁ v := by
   have hhigh : (t : ℤ) ≤ 629145 := by exact_mod_cast tHigh
   have hl : (307125 : ℤ) ≤ (t : ℤ) := by exact_mod_cast lower
-  have hg : 307884 + 2 * (v : ℤ) ≤ (t : ℤ) + 4 * (n₀ : ℤ) + 2 * (n₁ : ℤ) := by
+  have hg : 309044 + 2 * (v : ℤ) ≤ (t : ℤ) + 4 * (n₀ : ℤ) + 2 * (n₁ : ℤ) := by
     exact_mod_cast gap
   have hn₀ : 0 ≤ (n₀ : ℤ) := by positivity
   have hn₁ : 0 ≤ (n₁ : ℤ) := by positivity
@@ -227,7 +228,7 @@ private theorem endpoint_positive (q : ℕ) (hq : q = 1 ∨ q = 2) (upper : Bool
     linarith only [hl, hhigh, hg, hn₀, hn₁, hv]
 
 private theorem margin_positive (q H : ℕ) (hq : q = 1 ∨ q = 2) (height : H ≤ 42 * q)
-    (t n₀ n₁ v : ℕ) (ht : t ≤ 629145) (tHigh : t ≤ 629145) (lower : 307125 ≤ t) (gap : 307884 + 2 * v ≤ t + 4 * n₀ + 2 * n₁) :
+    (t n₀ n₁ v : ℕ) (ht : t ≤ 629145) (tHigh : t ≤ 629145) (lower : 307125 ≤ t) (gap : 309044 + 2 * v ≤ t + 4 * n₀ + 2 * n₁) :
     0 < margin q H (sourceWeight t v) (t + 5242874 : ℕ) n₀ n₁ v := by
   let M := fun H => margin q H (sourceWeight t v) (t + 5242874 : ℕ) n₀ n₁ v
   have p0 : 0 < M 0 := by
@@ -278,16 +279,16 @@ private theorem cofactor_linear (W WF q T H : ℕ) (hWF : WF ≤ W) (hT : H ≤ 
 columns than the local tests and the possible multiples of the model. -/
 theorem slot_surplus (q H WF : ℕ) (hq : q = 1 ∨ q = 2) (height : H ≤ 42 * q)
     (lo : 5242874 ≤ WF) (hl : 5549999 ≤ WF) (hi : WF < 5872020) (k : I → ℕ) (cap : ∀ i, k i ≤ 3)
-    (gap : 307884 + 2 * orderCount k 3 ≤ WF - 5242874 + 4 * orderCount k 0 + 2 * orderCount k 1) :
+    (gap : 309044 + 2 * orderCount k 3 ≤ WF - 5242874 + 4 * orderCount k 0 + 2 * orderCount k 1) :
     let W := sourceWeight (WF - 5242874) (orderCount k 3)
-    let T := 40433000 * q
+    let T := 38740000 * q
     (∑ i, Fintype.card (Seeds (depth (k i)) 1104 q T)) +
         Fintype.card (TotalSlots wY (W - WF) 1103 q (T - H) 8337) <
       Fintype.card (TotalSlots wY W 1104 q T 8342) +
         ∑ i, Fintype.card (Seeds (depth (k i) - k i) 1103 q (T - H)) := by
   dsimp only
   let W := sourceWeight (WF - 5242874) (orderCount k 3)
-  let T := 40433000 * q
+  let T := 38740000 * q
   change (∑ i, Fintype.card (Seeds (depth (k i)) 1104 q T)) +
       Fintype.card (TotalSlots wY (W - WF) 1103 q (T - H) 8337) <
     Fintype.card (TotalSlots wY W 1104 q T 8342) +
@@ -387,9 +388,9 @@ theorem gap_eq_charge (WF : ℕ) (k : I → ℕ) (Az : Finset I) :
 /-- The fitted order-zero and order-one counts are bounded by their global
 counts. This gives the profile inequality used in the column surplus. -/
 theorem profile_room (WF : ℕ) (lo : 5242874 ≤ WF) (k : I → ℕ) (cap : ∀ i, k i ≤ 3)
-    (Az : Finset I) (many : 1479061 ≤ Az.card) (forced : ∀ i, k i = 3 → i ∈ Az)
-    (gap : 65001 ≤ G_val WF k Az) :
-    307884 + 2 * orderCount k 3 ≤ WF - 5242874 + 4 * orderCount k 0 + 2 * orderCount k 1 := by
+    (Az : Finset I) (many : 1478981 ≤ Az.card) (forced : ∀ i, k i = 3 → i ∈ Az)
+    (gap : 66401 ≤ G_val WF k Az) :
+    309044 + 2 * orderCount k 3 ≤ WF - 5242874 + 4 * orderCount k 0 + 2 * orderCount k 1 := by
   have term (i : I) : charge (k i) = 3 - (if k i = 0 then 4 else 0) -
       (if k i = 1 then 2 else 0) + (if k i = 3 then 2 else 0) := by
     have h := cap i
@@ -409,9 +410,9 @@ theorem profile_room (WF : ℕ) (lo : 5242874 ≤ WF) (k : I → ℕ) (cap : ∀
 
 /-- The interpolation weight is strictly below the available primary load. -/
 theorem profileUpper43 (WF : ℕ) (lo : 5242874 ≤ WF) (k : I → ℕ) (cap : ∀ i, k i ≤ 3)
-    (Az : Finset I) (many : 1479061 ≤ Az.card) (forced : ∀ i, k i = 3 → i ∈ Az)
-    (narrow43 : WF - 5242874 + 4 * orderCount k 0 + 2 * orderCount k 1 < 432000) :
-    G_val WF k Az ≤ 189116 := by
+    (Az : Finset I) (many : 1478981 ≤ Az.card) (forced : ∀ i, k i = 3 → i ∈ Az)
+    (narrow43 : WF - 5242874 + 4 * orderCount k 0 + 2 * orderCount k 1 < 440000) :
+    G_val WF k Az ≤ 197356 := by
   have term (i : I) : charge (k i) = 3 - (if k i = 0 then 4 else 0) -
       (if k i = 1 then 2 else 0) + (if k i = 3 then 2 else 0) := by
     have h := cap i
@@ -431,8 +432,8 @@ theorem profileUpper43 (WF : ℕ) (lo : 5242874 ≤ WF) (k : I → ℕ) (cap : �
 
 theorem fit_load (WF : ℕ) (lo : 5242874 ≤ WF) (hi : WF < 5872020)
     (k : I → ℕ) (cap : ∀ i, k i ≤ 3)
-    (Az : Finset I) (many : 1479061 ≤ Az.card) (forced : ∀ i, k i = 3 → i ∈ Az)
-    (gap : 65001 ≤ G_val WF k Az) :
+    (Az : Finset I) (many : 1478981 ≤ Az.card) (forced : ∀ i, k i = 3 → i ∈ Az)
+    (gap : 66401 ≤ G_val WF k Az) :
     sourceWeight (WF - 5242874) (orderCount k 3) < ∑ i ∈ Az, 2 * depth (k i) := by
   have term (i : I) : ((2 * depth (k i) : ℕ) : ℤ) =
       5922 - 2 * charge (k i) + (if k i = 3 then 1460 else 0) := by
@@ -476,9 +477,9 @@ theorem fit_order (k : I → ℕ) (cap : ∀ i, k i ≤ 3)
   rw [orderCount, mul_comm 5922 (Az.card : ℤ), mul_comm 1460]
   exact h
 
-theorem weight_cap (WF v W : ℕ) (hi : WF < 5872020) (hv : v ≤ 61205)
+theorem weight_cap (WF v W : ℕ) (hi : WF < 5872020) (hv : v ≤ 62419)
     (hW : W ≤ sourceWeight (WF - 5242874) v + 1104 * (WF - (wY - 1))) :
-    W ≤ 14163924933 := by
+    W ≤ 14165226413 := by
   change W ≤ sourceWeight (WF - 5242874) v + 1104 * (WF - 1048574) at hW
   unfold sourceWeight at hW
   omega
@@ -486,11 +487,11 @@ theorem weight_cap (WF v W : ℕ) (hi : WF < 5872020) (hv : v ≤ 61205)
 theorem deficit (WF W : ℕ) (lo : 5242874 ≤ WF) (hi : WF < 5872020)
     (k : I → ℕ) (Az : Finset I) (ord : I → ℕ)
     (hW : W ≤ sourceWeight (WF - 5242874) (orderCount k 3) + 1104 * (WF - (wY - 1)))
-    (bounded : G_val WF k Az ≤ 189116)
+    (bounded : G_val WF k Az ≤ 197356)
     (hord : 5922 * (Az.card : ℤ) + 1102 * (∑ i ∈ Az, charge (k i)) + 1460 * (orderCount k 3 : ℤ) ≤
       ∑ i ∈ Az, (ord i : ℤ)) :
-    (W : ℤ) - (∑ i ∈ Az, (ord i : ℤ)) + 2 * (2961 : ℤ) * ((Az.card : ℤ) - 1479061) ≤
-      208535834 := by
+    (W : ℤ) - (∑ i ∈ Az, (ord i : ℤ)) + 2 * (2961 : ℤ) * ((Az.card : ℤ) - 1478981) ≤
+      217619114 := by
   have hg := bounded
   rw [gap_eq_charge] at hg
   have hWs := sourceWeight_cast (WF - 5242874) (orderCount k 3) (by omega)
@@ -536,7 +537,7 @@ at every seed. There are no regular or exceptional miss conditions. -/
 structure Capture {u₀ u₁ : I → K} {q : ℕ} (f : Model u₀ u₁ q) (Q : BiPoly (Polynomial K)) : Prop where
   nonzero : Q ≠ 0
   degree : Q.natDegree ≤ 12758
-  seed : ∀ j a, ((Q.coeff j).coeff a).natDegree ≤ 40479368 * q
+  seed : ∀ j a, ((Q.coeff j).coeff a).natDegree ≤ 38786368 * q
   spatial : weightedSupportDegree Q wY ≤
     sourceWeight (f.WF - 5242874) (orderCount f.k 3) + 1104 * (f.WF - (wY - 1))
   order : ∀ i, resultantOrder (depth (f.k i)) (f.k i) 1104 ≤
@@ -544,17 +545,17 @@ structure Capture {u₀ u₁ : I → K} {q : ℕ} (f : Model u₀ u₁ q) (Q : B
   roots : ∀ (z : K) (P : K[X]) (Az : Finset I), P.natDegree ≤ wY →
     evalContact (evalZContact f.F z) P = 0 →
     (∀ i, i ∈ Az ↔ P.eval (BinaryIRSProfile.domain i) = (linePow u₀ u₁ q i).eval z) →
-    1479061 ≤ Az.card → (∀ i, f.k i = 3 → i ∈ Az) →
-    65001 ≤ G_val f.WF f.k Az → triEval Q z P = 0
+    1478981 ≤ Az.card → (∀ i, f.k i = 3 → i ∈ Az) →
+    66401 ≤ G_val f.WF f.k Az → triEval Q z P = 0
 
 theorem capture {u₀ u₁ : I → K} {q : ℕ} (hq : q = 1 ∨ q = 2)
     (f : Model u₀ u₁ q) (lo : 5242874 ≤ f.WF) (hi : f.WF < 5872020) (hl : 5549999 ≤ f.WF) (band : f.WF < 5872020)
     (height : mixed q f.F ≤ 42 * q)
-    (profile : 307884 + 2 * orderCount f.k 3 ≤
+    (profile : 309044 + 2 * orderCount f.k 3 ≤
       f.WF - 5242874 + 4 * orderCount f.k 0 + 2 * orderCount f.k 1) :
     ∃ Q, Capture f Q := by
   let H := mixed q f.F
-  let T := 40433000 * q
+  let T := 38740000 * q
   let W := sourceWeight (f.WF - 5242874) (orderCount f.k 3)
   let m := fun i => depth (f.k i)
   let JB := W / (wY - 1)
@@ -606,7 +607,7 @@ theorem capture {u₀ u₁ : I → K} {q : ℕ} (hq : q = 1 ∨ q = 2)
   have he : E = ∅ := by
     apply Finset.card_eq_zero.mp
     simpa only [Fintype.card_empty, zero_mul, nonpos_iff_eq_zero] using ecard
-  have hseed : T + 1104 * H ≤ 40479368 * q := by
+  have hseed : T + 1104 * H ≤ 38786368 * q := by
     calc
       T + 1104 * H ≤ T + 1104 * (42 * q) := Nat.add_le_add_left (Nat.mul_le_mul_left 1104 height) _
       _ = _ := by unfold T; ring
@@ -636,11 +637,11 @@ namespace ProximityPrize.SubmissionBinaryLower.BLarge2X42
 
 open B6407IntFarkas (CapWitness)
 
-def priceWitness (q : ℕ) : CapWitness := ⟨true, 971, 7554081315, 120, 129, 430357, 12221741845, (if q=1 then 8146429796 else 15108270692), 0, 0⟩
+def priceWitness (q : ℕ) : CapWitness := ⟨true, 1013, 7554780365, 120, 124, 430282, 12755119225, (if q=1 then 8502014716 else 15109668802), 0, 0⟩
 
 theorem allowance_receipt (q : ℕ) (hq : q = 1 ∨ q = 2) :
-    Binary6407NativeCaps.allowance 2961 12758 14163924933 208535834 q
-      (40479368 * q) (495000000000000000 * q) (priceWitness q) = true := by
+    Binary6407NativeCaps.allowance 2961 12758 14165226413 217619114 q
+      (38786368 * q) (495000000000000000 * q) (priceWitness q) = true := by
   rcases hq with rfl | rfl <;> decide +kernel
 
 end ProximityPrize.SubmissionBinaryLower.BLarge2X42
@@ -670,13 +671,13 @@ local notation "I" => BinaryIRSProfile.Index
 /-- Large-gap payment for retained native labels at agreement 1,479,061. -/
 theorem labels {u₀ u₁ : I → K} {q : ℕ} (hq : q = 1 ∨ q = 2)
     (f : Model u₀ u₁ q) (lo : 5242874 ≤ f.WF) (hi : f.WF < 5872020)
-    (height : mixed q f.F ≤ 42 * q) (charge : B6407LabelAlphabet.charge f < 183618)
+    (height : mixed q f.F ≤ 42 * q) (charge : B6407LabelAlphabet.charge f < 187257)
     (S : Finset K) (P : K → K[X]) (Az : K → Finset I)
     (native : ∀ z ∈ S, Nonempty (NativeAt f z (P z) (Az z)))
     (bad : ∀ z ∈ S, BadOn6407 u₀ u₁ (Az z))
     (hl : 5549999 ≤ f.WF) (hu : f.WF < 5872020)
-    (narrow43 : f.WF - 5242874 + 4 * orderCount f.k 0 + 2 * orderCount f.k 1 < 432000)
-    (gap : ∀ z ∈ S, 65001 ≤ G_val f.WF f.k (Az z)) :
+    (narrow43 : f.WF - 5242874 + 4 * orderCount f.k 0 + 2 * orderCount f.k 1 < 440000)
+    (gap : ∀ z ∈ S, 66401 ≤ G_val f.WF f.k (Az z)) :
     S.card ≤ 495000000000000000 * q := by
   by_cases nonempty : S.Nonempty
   · obtain ⟨z₀, hz₀⟩ := nonempty
@@ -695,8 +696,8 @@ theorem labels {u₀ u₁ : I → K} {q : ℕ} (hq : q = 1 ∨ q = 2)
     have forced (z : K) (hz : z ∈ S) (i : I) (h : f.k i = 3) : i ∈ Az z := by
       rw [← (d z hz).fitSet]
       exact (d z hz).forcedFits i ((d z hz).orders ▸ h)
-    have hv : orderCount f.k 3 ≤ 61205 := by
-      change (B6407LabelAlphabet.exceptions f).card + 3 * orderCount f.k 3 < 183618 at charge
+    have hv : orderCount f.k 3 ≤ 62419 := by
+      change (B6407LabelAlphabet.exceptions f).card + 3 * orderCount f.k 3 < 187257 at charge
       omega
     have cap := model_order_cap f
     have profile := profile_room f.WF lo f.k cap (Az z₀) (many z₀ hz₀) (forced z₀ hz₀) (gap z₀ hz₀)
@@ -707,11 +708,11 @@ theorem labels {u₀ u₁ : I → K} {q : ℕ} (hq : q = 1 ∨ q = 2)
     have defBound (z : K) (hz : z ∈ S) :
         (weightedSupportDegree Q wY : ℤ) -
           (∑ i ∈ Az z, (lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) : ℤ)) +
-          2 * (2961 : ℤ) * ((Az z).card - (A : ℤ)) ≤ 208535834 :=
+          2 * (2961 : ℤ) * ((Az z).card - (A : ℤ)) ≤ 217619114 :=
       deficit f.WF _ lo hi f.k (Az z) _ cert.spatial
         (profileUpper43 f.WF lo f.k cap (Az z) (many z hz) (forced z hz) narrow43) (fit_order f.k cap (Az z) (forced z hz) _ cert.order)
     have ticket : SliceTicket u₀ u₁ q S P Az (495000000000000000 * q) :=
-      .lineOrder Q 2961 12758 (40479368 * q) 14163924933 208535834 (priceWitness q)
+      .lineOrder Q 2961 12758 (38786368 * q) 14165226413 217619114 (priceWitness q)
         (allowance_receipt q hq) cert.nonzero cert.degree cert.seed
         (weight_cap f.WF _ _ hi hv cert.spatial) van defBound
     exact ticket.card_le hq deg many agree bad
@@ -744,14 +745,14 @@ local notation "I" => BinaryIRSProfile.Index
 
 theorem labels {u₀ u₁ : I → K} {q : ℕ} (hq : q = 1 ∨ q = 2)
     (f : Model u₀ u₁ q) (lo : 5242874 ≤ f.WF) (hi : f.WF < 5872020)
-    (height : mixed q f.F ≤ 42 * q) (charge : B6407LabelAlphabet.charge f < 183618)
+    (height : mixed q f.F ≤ 42 * q) (charge : B6407LabelAlphabet.charge f < 187257)
     (S : Finset K) (P : K → K[X]) (Az : K → Finset I)
     (native : ∀ z ∈ S, Nonempty (NativeAt f z (P z) (Az z)))
     (bad : ∀ z ∈ S, BadOn6407 u₀ u₁ (Az z))
-    (narrow43 : f.WF - 5242874 + 4 * BLarge0X42.orderCount f.k 0 + 2 * BLarge0X42.orderCount f.k 1 < 432000)
-    (gap : ∀ z ∈ S, (if f.WF < 5534275 then 62401 else 65001) ≤ G_val f.WF f.k (Az z)) :
+    (narrow43 : f.WF - 5242874 + 4 * BLarge0X42.orderCount f.k 0 + 2 * BLarge0X42.orderCount f.k 1 < 440000)
+    (gap : ∀ z ∈ S, (if f.WF < 5534675 then 63401 else 66401) ≤ G_val f.WF f.k (Az z)) :
     S.card ≤ 495000000000000000 * q := by
-  by_cases h0 : f.WF < 5534275
+  by_cases h0 : f.WF < 5534675
   · exact BLarge0X42.labels hq f lo hi height charge S P Az native bad (by omega) (by omega) narrow43 (by simpa only [if_pos h0] using gap)
   by_cases h1 : f.WF < 5549999
   · exact BLarge1X42.labels hq f lo hi height charge S P Az native bad (by omega) (by omega) narrow43 (by simpa only [if_neg h0] using gap)
@@ -805,7 +806,7 @@ private theorem retained_bound (core : JetStabilizedPricing)
     {u₀ u₁ : I → K} {q : ℕ} (hq : q = 1 ∨ q = 2)
     (f : Model u₀ u₁ q) (seed : wYZ q f.F ≤ 1902) (lo : 5242874 ≤ f.WF)
     (hi : f.WF < 5872020) (height : mixed q f.F ≤ 42 * q)
-    (charge : B6407LabelAlphabet.charge f < 183618)
+    (charge : B6407LabelAlphabet.charge f < 187257)
     (S : Finset K) (P : K → K[X]) (Az : K → Finset I)
     (deg : ∀ z ∈ S, (P z).natDegree ≤ wY)
     (onF : ∀ z ∈ S, evalContact (evalZContact f.F z) (P z) = 0)
@@ -817,24 +818,33 @@ private theorem retained_bound (core : JetStabilizedPricing)
   obtain ⟨excluded, loss, native⟩ :=
     retained_supply hq f lo hi.le seed (by omega) S P Az deg onF many agree
   let retained := S \ excluded
-  let ultra : Prop := 429000 ≤ f.WF - 5242874 + 4 * B6407GateOrdinary.count f.k 0 + 2 * B6407GateOrdinary.count f.k 1
-  let threshold : ℤ := if ultra then (43100 - (B6407GateOrdinary.count f.k 3 : ℤ)/3) else (if f.WF < 5534275 then 62401 else 65001)
-  have gt : threshold ≤ (if f.WF < 5534275 then 62401 else 65001) := by unfold threshold; split_ifs <;> omega
+  let very : Prop := 440000 ≤ f.WF - 5242874 + 4 * B6407GateOrdinary.count f.k 0 + 2 * B6407GateOrdinary.count f.k 1
+  let ultra : Prop := 425900 ≤ f.WF - 5242874 + 4 * B6407GateOrdinary.count f.k 0 + 2 * B6407GateOrdinary.count f.k 1
+  let threshold : ℤ := if ultra then ((if very then 39000 else 43100) - (B6407GateOrdinary.count f.k 3 : ℤ)/3) else (if f.WF < 5534675 then 63401 else 66401)
+  have gt : threshold ≤ (if f.WF < 5534675 then 63401 else 66401) := by unfold threshold; split_ifs <;> omega
   let large := retained.filter fun z => threshold ≤ G_val f.WF f.k (Az z)
   let small := retained.filter fun z => G_val f.WF f.k (Az z) < threshold
   have largeBound : large.card ≤ 495_000_000_000_000_000 * q := by
     by_cases hu : ultra
-    · have profile : 429000 + 0 * BUltra0X42.orderCount f.k 3 ≤
-          f.WF - 5242874 + 4 * BUltra0X42.orderCount f.k 0 + 2 * BUltra0X42.orderCount f.k 1 := by
-        simpa only [ultra, B6407GateOrdinary.count, BUltra0X42.orderCount, zero_mul, Nat.add_zero] using hu
-      exact (BUltra0X42.labels hq f lo hi height charge large P Az
-        (fun z hz => native z (Finset.mem_filter.mp hz).1)
-        (fun z hz => bad z (Finset.mem_sdiff.mp (Finset.mem_filter.mp hz).1).1)
-        (by omega) (by omega) profile (fun z hz => by simpa only [threshold, ite_eq_left hu, B6407GateOrdinary.count, BUltra0X42.orderCount] using (Finset.mem_filter.mp hz).2)).trans (Nat.mul_le_mul_right q (by decide))
+    · by_cases hv : very
+      · have profile : 440000 + 0 * BUltra0X42.orderCount f.k 3 ≤
+            f.WF - 5242874 + 4 * BUltra0X42.orderCount f.k 0 + 2 * BUltra0X42.orderCount f.k 1 := by
+          simpa only [very, B6407GateOrdinary.count, BUltra0X42.orderCount, zero_mul, Nat.add_zero] using hv
+        exact (BUltra0X42.labels hq f lo hi height charge large P Az
+          (fun z hz => native z (Finset.mem_filter.mp hz).1)
+          (fun z hz => bad z (Finset.mem_sdiff.mp (Finset.mem_filter.mp hz).1).1)
+          (by omega) (by omega) profile (fun z hz => by simpa only [threshold, if_pos hu, if_pos hv, B6407GateOrdinary.count, BUltra0X42.orderCount] using (Finset.mem_filter.mp hz).2)).trans (Nat.mul_le_mul_right q (by decide))
+      · have profile : 425900 + 0 * BUltra1X42.orderCount f.k 3 ≤
+            f.WF - 5242874 + 4 * BUltra1X42.orderCount f.k 0 + 2 * BUltra1X42.orderCount f.k 1 := by
+          simpa only [ultra, B6407GateOrdinary.count, BUltra1X42.orderCount, zero_mul, Nat.add_zero] using hu
+        exact (BUltra1X42.labels hq f lo hi height charge large P Az
+          (fun z hz => native z (Finset.mem_filter.mp hz).1)
+          (fun z hz => bad z (Finset.mem_sdiff.mp (Finset.mem_filter.mp hz).1).1)
+          (by omega) (by omega) profile (fun z hz => by simpa only [threshold, if_pos hu, if_neg hv, B6407GateOrdinary.count, BUltra1X42.orderCount] using (Finset.mem_filter.mp hz).2)).trans (Nat.mul_le_mul_right q (by decide))
     exact B6430Large.labels hq f lo hi height charge large P Az
         (fun z hz => native z (Finset.mem_filter.mp hz).1)
         (fun z hz => bad z (Finset.mem_sdiff.mp (Finset.mem_filter.mp hz).1).1)
-        (by have z := lt_of_not_ge hu; change _ < 429000 at z; unfold BLarge0X42.orderCount; unfold B6407GateOrdinary.count at z; omega) (fun z hz => by simpa only [threshold, if_neg hu] using (Finset.mem_filter.mp hz).2)
+        (by have z := lt_of_not_ge hu; change _ < 425900 at z; unfold BLarge0X42.orderCount; unfold B6407GateOrdinary.count at z; omega) (fun z hz => by simpa only [threshold, if_neg hu] using (Finset.mem_filter.mp hz).2)
   have back {z : K} (hz : z ∈ small) : z ∈ S :=
     (Finset.mem_sdiff.mp (Finset.mem_filter.mp hz).1).1
   have smallBound : small.card ≤ 5_640_000_000_000_000_000 * q - 500_000_000 * q :=
@@ -844,7 +854,7 @@ private theorem retained_bound (core : JetStabilizedPricing)
         (fun z hz => lt_of_lt_of_le (Finset.mem_filter.mp hz).2 gt)
         (fun hu z hz => by
           have hu' : ultra := hu
-          simpa only [threshold, if_pos hu'] using (Finset.mem_filter.mp hz).2))
+          simpa only [threshold, if_pos hu', very] using (Finset.mem_filter.mp hz).2))
       (fun z hz => deg z (back hz)) (fun z hz => many z (back hz))
       (fun z hz => agree z (back hz)) (fun z hz => bad z (back hz))
   have cover : S ⊆ excluded ∪ (large ∪ small) := by
@@ -878,24 +888,24 @@ private theorem hard_quartic_model_bound (core : JetStabilizedPricing)
   rcases B6410GroupedAlphabet.labels_or_small hq f (by omega) S P Az deg onF many agree bad with
     bound | twiceCharge
   · omega
-  have charge : B6407LabelAlphabet.charge f < 183618 := by
+  have charge : B6407LabelAlphabet.charge f < 187257 := by
     unfold B6407LabelAlphabet.charge B6410GroupedAlphabet.twiceCharge at *
     omega
   by_cases sparse : 42 * q + 1 ≤ mixed q f.F
-  · have threes : (B6407LabelAlphabet.forced f).card ≤ 61205 := by
+  · have threes : (B6407LabelAlphabet.forced f).card ≤ 62419 := by
       unfold B6407LabelAlphabet.charge at charge
       omega
-    by_cases b0 : 5287100 ≤ f.WF
-    · have bound := BinaryHighFactor6410.high_factor_of_order_three_cap43 (q:=q) 61205 5287100 42
+    by_cases b0 : 5282479 ≤ f.WF
+    · have bound := BinaryHighFactor6410.high_factor_of_order_three_cap43 (q:=q) 62419 5282479 42
         (BinaryHighFactor6410.sparse44_0 hq) hq f seed b0 hi.le sparse
         threes S P Az deg many fitted onF bad
       omega
     rcases sparse_width44 f lo hi.le seed S P Az deg onF many agree with small | vn
     · omega
-    have few : (B6407LabelAlphabet.forced f).card ≤ 44226 := by
-      change B6407GateOrdinary.count f.k 3 ≤ 44226
+    have few : (B6407LabelAlphabet.forced f).card ≤ 39605 := by
+      change B6407GateOrdinary.count f.k 3 ≤ 39605
       omega
-    have bound := BinaryHighFactor6410.high_factor_of_order_three_cap43 (q:=q) 44226 5242874 42
+    have bound := BinaryHighFactor6410.high_factor_of_order_three_cap43 (q:=q) 39605 5242874 42
       (BinaryHighFactor6410.sparse44_1 hq) hq f seed lo hi.le sparse
       few S P Az deg many fitted onF bad
     omega
@@ -952,8 +962,8 @@ theorem linear_bound_6410 (core : B6407NativeLabelAssembly.JetStabilizedPricing)
       have h : (W : ℚ) ≤ 20751299 := by exact_mod_cast hnat
       norm_num [wY, B6410CertsT1T2.cMax]
       linarith
-    have seed : wYZ q F ≤ 342 := by omega
-    have ci := B6410CertsT1T2.small_linear (D_ZF := 342) u₀ u₁ hq hW_cMax le_rfl fc
+    have seed : wYZ q F ≤ 349 := by omega
+    have ci := B6410CertsT1T2.small_linear (D_ZF := 349) u₀ u₁ hq hW_cMax le_rfl fc
       (hF_eq ▸ B6401Main.irreducible_liftCRat_of_irred irr (by omega))
       (hF_eq ▸ slope) (by rw [← hF_eq]) (hF_eq ▸ seed) S P Az deg (hF_eq ▸ onF) many agree bad (hF_eq ▸ case4)
     rcases hq with rfl | rfl <;> (simp only [↓reduceIte, show (2 : ℕ) ≠ 1 by decide]; exact ci.trans (by norm_num))
@@ -974,272 +984,272 @@ def checkT3Entry (c : T3Cert) : Bool :=
   B6410TiltedT3.recoveryRow c || B6410PointSurplus.checkT3Cert c
 
 def certsT3_2B : List T3_2BCert := [
-  ⟨11534323, 1048575, 502267341, 44739200, 14, 5, 0, 0, 0, 0, 78266359, 0, 72826954, 30748267, 42078688, 1000000000, 5049443, 10940459, 544948451664, 993754, 841315987, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨502267341, 44739200, 1147, 100, 100, 12, 0, 0, 0, 0, 47003351, 10108248, 25270619, 0, 25270619, 1000000000, 3032475, 6570361, 23285123660000, 286289, 671650979, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩
+  ⟨11534323, 1048575, 502267341, 44739200, 14, 5, 0, 0, 0, 0, 78266359, 0, 72826954, 30748267, 42078688, 1000000000, 5049443, 10940459, 544948451664, 484926, 471166567, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨502267341, 44739200, 1147, 100, 100, 12, 0, 0, 0, 0, 47003351, 10108248, 25270619, 0, 25270619, 1000000000, 3032475, 6570361, 23285123660000, 234711, 784317016, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩
 ]
 
 theorem certsT3_2B_ok : certsT3_2B.all B6410PointSurplus.checkT3_2BCert = true := by decide +kernel
 
 def certsT3_0Block0 : List T3Cert := [
-  ⟨2, 2, 2, false, 0, 0, 4194298, 1048575, 1979, 100, 361, 52, 168380644, 56126882, 56126882, 0, 134222421, 134222421, 0, 0, 0, 1000000000, 0, 279560999872859, 241927, 123185325, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨2, 2, 3, true, 4, 0, 4194298, 1048575, 1979, 100, 170, 12, 0, 0, 0, 0, 0, 56153211, 0, 0, 14038303, 1000000000, 0, 58114344404200, 237120, 58316807, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨2, 2, 3, true, 6, 0, 6291448, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 75112501, 0, 0, 12518751, 1000000000, 0, 21088499970000, 8187313, 905575011, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨2, 2, 3, true, 8, 0, 8388598, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 80120000, 0, 0, 10015000, 1000000000, 0, 21288800000000, 10587529, 422452768, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨2, 2, 3, true, 10, 0, 10485748, 1048575, 1979, 100, 10, 2, 0, 0, 0, 0, 0, 240, 0, 0, 24, 10000, 0, 2118000, 1524671, 392566526, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨2, 2, 3, true, 12, 0, 12582898, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 0, 25836561, 0, 0, 2153047, 1000000000, 0, 138322860608, 10974332, 958999811, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨2, 2, 3, true, 14, 0, 14680048, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 0, 14, 0, 0, 1, 1000, 0, 145296, 64853, 123538824, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨2, 2, 3, true, 16, 0, 16777198, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 125000000, 0, 0, 7812500, 1000000000, 0, 243000000000, 40712027, 253657628, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨2, 2, 3, true, 18, 0, 18874348, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 0, 74, 0, 0, 4, 10000, 0, 1506752, 544790, 963941807, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨2, 2, 4, true, 5, 0, 5242873, 1048575, 1979, 100, 100, 12, 117939153, 39313051, 39313051, 0, 0, 0, 71535715, 0, 14307143, 1000000000, 0, 20945428560000, 3291949, 853583579, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨2, 2, 4, true, 6, 0, 6291448, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 0, 75112500, 0, 12518750, 1000000000, 0, 21088500000000, 4331191, 479061220, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨2, 2, 4, true, 8, 0, 8388598, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 0, 80120000, 0, 10015000, 1000000000, 0, 21288800000000, 5150014, 205490755, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨2, 2, 4, true, 10, 0, 10485748, 1048575, 1979, 100, 10, 2, 0, 0, 0, 0, 0, 0, 240, 0, 24, 10000, 0, 2118000, 3289389, 846940694, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨2, 2, 4, true, 12, 0, 12582898, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 0, 0, 25836561, 0, 2153047, 1000000000, 0, 138322860608, 10615197, 927616982, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨2, 2, 4, true, 14, 0, 14680048, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 0, 0, 14, 0, 1, 1000, 0, 145296, 225481, 429522685, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨2, 2, 4, true, 16, 0, 16777198, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 0, 125000000, 0, 7812500, 1000000000, 0, 243000000000, 55971279, 348730966, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨2, 2, 4, true, 18, 0, 18874348, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 0, 0, 74, 0, 4, 10000, 0, 1506752, 67371, 119205430, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨2, 2, 6, false, 0, 0, 7340023, 1048575, 1979, 100, 100, 12, 82826102, 39838051, 1050000, 0, 99100001, 38788051, 99100000, 0, 0, 1000000000, 0, 22111000000000, 1689046, 741823711, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨2, 2, 8, false, 0, 0, 9437173, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 244444031, 0, 244444031, 0, 0, 1000000000, 0, 212422328064, 3498285, 674350199, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨2, 2, 10, false, 0, 0, 11534323, 1048575, 1979, 100, 10, 2, 0, 0, 0, 0, 28, 0, 28, 0, 0, 1000, 0, 214200, 2283866, 885859633, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨2, 2, 12, false, 0, 0, 13631473, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 28194357, 0, 28194357, 0, 0, 1000000000, 0, 140173366912, 3970325, 441960853, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨2, 2, 14, false, 0, 0, 15728623, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 140625000, 0, 140625000, 0, 0, 1000000000, 0, 247000000000, 73539716, 507608539, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨2, 2, 16, false, 0, 0, 17825773, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 10, 0, 10, 0, 0, 1000, 0, 149600, 32597, 842160474, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨2, 2, 18, false, 0, 0, 19922923, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 8, 0, 8, 0, 0, 1000, 0, 150880, 485824, 142258911, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩
+  ⟨2, 2, 2, false, 0, 0, 4194298, 1048575, 1979, 100, 361, 52, 168380644, 56126882, 56126882, 0, 134222421, 134222421, 0, 0, 0, 1000000000, 0, 279560999872859, 426005, 235710019, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨2, 2, 3, true, 4, 0, 4194298, 1048575, 1979, 100, 170, 12, 0, 0, 0, 0, 0, 56153211, 0, 0, 14038303, 1000000000, 0, 58114344404200, 1358374, 344989337, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨2, 2, 3, true, 6, 0, 6291448, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 75112501, 0, 0, 12518751, 1000000000, 0, 21088499970000, 5601961, 627705810, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨2, 2, 3, true, 8, 0, 8388598, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 80120000, 0, 0, 10015000, 1000000000, 0, 21288800000000, 22614134, 906686025, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨2, 2, 3, true, 10, 0, 10485748, 1048575, 1979, 100, 10, 2, 0, 0, 0, 0, 0, 240, 0, 0, 24, 10000, 0, 2118000, 2877248, 763853753, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨2, 2, 3, true, 12, 0, 12582898, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 0, 25836561, 0, 0, 2153047, 1000000000, 0, 138322860608, 11251393, 994421720, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨2, 2, 3, true, 14, 0, 14680048, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 0, 14, 0, 0, 1, 1000, 0, 145296, 388763, 965025000, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨2, 2, 3, true, 16, 0, 16777198, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 125000000, 0, 0, 7812500, 1000000000, 0, 243000000000, 104327032, 651231891, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨2, 2, 3, true, 18, 0, 18874348, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 0, 74, 0, 0, 4, 10000, 0, 1506752, 260779, 594987965, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨2, 2, 4, true, 5, 0, 5242873, 1048575, 1979, 100, 100, 12, 117939153, 39313051, 39313051, 0, 0, 0, 71535715, 0, 14307143, 1000000000, 0, 20945428560000, 3083170, 830988187, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨2, 2, 4, true, 6, 0, 6291448, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 0, 75112500, 0, 12518750, 1000000000, 0, 21088500000000, 1493493, 167347763, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨2, 2, 4, true, 8, 0, 8388598, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 0, 80120000, 0, 10015000, 1000000000, 0, 21288800000000, 3259039, 130667280, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨2, 2, 4, true, 10, 0, 10485748, 1048575, 1979, 100, 10, 2, 0, 0, 0, 0, 0, 0, 240, 0, 24, 10000, 0, 2118000, 3288736, 873097193, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨2, 2, 4, true, 12, 0, 12582898, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 0, 0, 25836561, 0, 2153047, 1000000000, 0, 138322860608, 9774950, 863931003, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨2, 2, 4, true, 14, 0, 14680048, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 0, 0, 14, 0, 1, 1000, 0, 145296, 329583, 818129477, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨2, 2, 4, true, 16, 0, 16777198, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 0, 125000000, 0, 7812500, 1000000000, 0, 243000000000, 57311887, 357753257, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨2, 2, 4, true, 18, 0, 18874348, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 0, 0, 74, 0, 4, 10000, 0, 1506752, 206761, 471743514, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨2, 2, 6, false, 0, 0, 7340023, 1048575, 1979, 100, 100, 12, 82826102, 39838051, 1050000, 0, 99100001, 38788051, 99100000, 0, 0, 1000000000, 0, 22111000000000, 36397, 17078360, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨2, 2, 8, false, 0, 0, 9437173, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 244444031, 0, 244444031, 0, 0, 1000000000, 0, 212422328064, 4137866, 846667303, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨2, 2, 10, false, 0, 0, 11534323, 1048575, 1979, 100, 10, 2, 0, 0, 0, 0, 28, 0, 28, 0, 0, 1000, 0, 214200, 1289213, 524053224, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨2, 2, 12, false, 0, 0, 13631473, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 28194357, 0, 28194357, 0, 0, 1000000000, 0, 140173366912, 8822702, 996417669, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨2, 2, 14, false, 0, 0, 15728623, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 140625000, 0, 140625000, 0, 0, 1000000000, 0, 247000000000, 100037759, 691946269, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨2, 2, 16, false, 0, 0, 17825773, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 140625000, 0, 140625000, 0, 0, 1000000000, 0, 247000000000, 100037759, 691946269, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨2, 2, 18, false, 0, 0, 19922923, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 8, 0, 8, 0, 0, 1000, 0, 150880, 3153845, 959490167, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩
 ]
 
 theorem certsT3_0Block0_ok : certsT3_0Block0.all checkT3Entry = true := by decide +kernel
 
 def certsT3_0Block1 : List T3Cert := [
-  ⟨4, 2, 2, false, 0, 0, 6291448, 1048575, 1979, 100, 100, 12, 78101102, 39050551, 0, 0, 100150000, 100150000, 0, 0, 0, 1000000000, 0, 21088500000000, 9074847, 541701083, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 2, 3, true, 6, 0, 6291448, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 75112500, 0, 0, 12518750, 1000000000, 0, 21088500000000, 8439775, 933498638, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 2, 3, true, 8, 0, 8388598, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 80120000, 0, 0, 10015000, 1000000000, 0, 21288800000000, 10587529, 422452768, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 2, 3, true, 10, 0, 10485748, 1048575, 1979, 100, 10, 2, 0, 0, 0, 0, 0, 240, 0, 0, 24, 10000, 0, 2118000, 1524671, 392566526, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 2, 3, true, 12, 0, 12582898, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 0, 25836561, 0, 0, 2153047, 1000000000, 0, 138322860608, 8746528, 764321473, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 2, 3, true, 14, 0, 14680048, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 0, 14, 0, 0, 1, 1000, 0, 145296, 64853, 123538824, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 2, 3, true, 16, 0, 16777198, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 125000000, 0, 0, 7812500, 1000000000, 0, 243000000000, 40712027, 253657628, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 2, 3, true, 18, 0, 18874348, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 0, 74, 0, 0, 4, 10000, 0, 1506752, 544790, 963941807, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 2, 4, true, 6, 0, 6291448, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 54627273, 0, 0, 27313637, 9104546, 1000000000, 0, 21361636340000, 1980945, 895306097, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 2, 4, true, 8, 0, 8388598, 1048575, 1979, 100, 50, 7, 0, 0, 0, 0, 0, 0, 0, 22800001, 11400001, 1000000000, 0, 5373999990000, 4398486, 271631039, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 2, 4, true, 10, 0, 10485748, 1048575, 1979, 100, 10, 2, 0, 0, 0, 0, 0, 0, 0, 60, 24, 10000, 0, 2130000, 136617, 154570679, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 2, 4, true, 12, 0, 12582898, 1048575, 1979, 100, 10, 2, 0, 0, 0, 0, 0, 0, 0, 6, 2, 1000, 0, 213800, 7618313, 996191684, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 2, 4, true, 14, 0, 14680048, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 0, 0, 21448438, 6128125, 1000000000, 0, 22091718740000, 26552905, 387070639, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 2, 4, true, 16, 0, 16777198, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 0, 0, 31250000, 7812500, 1000000000, 0, 247000000000, 56865349, 392513513, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 2, 4, true, 18, 0, 18874348, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 0, 0, 31640626, 7031250, 1000000000, 0, 247449999872, 111721298, 780628831, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 2, 5, true, 6, 0, 6291448, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 30891316, 0, 0, 23604894, 10588043, 1000000000, 0, 21406141260000, 787447, 989920194, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 2, 5, true, 8, 0, 8388598, 1048575, 1979, 100, 50, 7, 0, 0, 0, 0, 0, 0, 0, 20019513, 12512196, 1000000000, 0, 5382341455000, 5170727, 527746216, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 2, 5, true, 10, 0, 10485748, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 0, 0, 37867740, 18933870, 1000000000, 0, 216835151360, 18665733, 481599067, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 2, 5, true, 12, 0, 12582898, 1048575, 1979, 100, 10, 2, 2, 2, 2, 2, 2, 2, 2, 4510113, 1879215, 1000000000, 2, 215515275700, 1801420, 428428629, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 2, 5, true, 14, 0, 14680048, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 0, 0, 17158750, 6128125, 1000000000, 0, 22349100000000, 19193194, 308745481, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 2, 5, true, 16, 0, 16777198, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 0, 0, 21693406, 6779190, 1000000000, 0, 258605556736, 122320909, 900986769, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 2, 5, true, 18, 0, 18874348, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 0, 0, 15661528, 4350425, 1000000000, 0, 276233586688, 129030171, 955077880, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 2, 6, true, 7, 0, 7340023, 1048575, 1979, 100, 170, 12, 0, 0, 0, 0, 10191230, 10191230, 0, 9559217, 8193615, 1000000000, 0, 60333886310400, 468374, 925754397, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 2, 6, true, 8, 0, 8388598, 1048575, 1979, 100, 28, 4, 106717687, 21343537, 21343537, 0, 0, 0, 0, 10374150, 7780612, 1000000000, 0, 1711000004544, 745239, 299072815, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩
+  ⟨4, 2, 2, false, 0, 0, 6291448, 1048575, 1979, 100, 100, 12, 78101102, 39050551, 0, 0, 100150000, 100150000, 0, 0, 0, 1000000000, 0, 21088500000000, 12456497, 750080389, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 2, 3, true, 6, 0, 6291448, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 75112500, 0, 0, 12518750, 1000000000, 0, 21088500000000, 7282962, 816063385, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 2, 3, true, 8, 0, 8388598, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 80120000, 0, 0, 10015000, 1000000000, 0, 21288800000000, 22614134, 906686025, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 2, 3, true, 10, 0, 10485748, 1048575, 1979, 100, 10, 2, 0, 0, 0, 0, 0, 240, 0, 0, 24, 10000, 0, 2118000, 2877248, 763853753, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 2, 3, true, 12, 0, 12582898, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 0, 25836561, 0, 0, 2153047, 1000000000, 0, 138322860608, 1294435, 114404866, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 2, 3, true, 14, 0, 14680048, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 0, 14, 0, 0, 1, 1000, 0, 145296, 388763, 965025000, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 2, 3, true, 16, 0, 16777198, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 125000000, 0, 0, 7812500, 1000000000, 0, 243000000000, 104327032, 651231891, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 2, 3, true, 18, 0, 18874348, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 0, 74, 0, 0, 4, 10000, 0, 1506752, 260779, 594987965, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 2, 4, true, 6, 0, 6291448, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 54627273, 0, 0, 27313637, 9104546, 1000000000, 0, 21361636340000, 851237, 406108995, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 2, 4, true, 8, 0, 8388598, 1048575, 1979, 100, 50, 7, 0, 0, 0, 0, 0, 0, 0, 22800001, 11400001, 1000000000, 0, 5373999990000, 7852873, 488626569, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 2, 4, true, 10, 0, 10485748, 1048575, 1979, 100, 10, 2, 0, 0, 0, 0, 0, 0, 0, 60, 24, 10000, 0, 2130000, 502518, 655389815, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 2, 4, true, 12, 0, 12582898, 1048575, 1979, 100, 10, 2, 0, 0, 0, 0, 0, 0, 0, 6, 2, 1000, 0, 213800, 7476023, 993039032, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 2, 4, true, 14, 0, 14680048, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 0, 0, 21448438, 6128125, 1000000000, 0, 22091718740000, 51105724, 746427413, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 2, 4, true, 16, 0, 16777198, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 0, 0, 31250000, 7812500, 1000000000, 0, 247000000000, 113388601, 784291932, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 2, 4, true, 18, 0, 18874348, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 0, 0, 31640626, 7031250, 1000000000, 0, 247449999872, 135556602, 949165225, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 2, 5, true, 6, 0, 6291448, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 30891316, 0, 0, 23604894, 10588043, 1000000000, 0, 21406141260000, 69790, 107148641, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 2, 5, true, 8, 0, 8388598, 1048575, 1979, 100, 50, 7, 0, 0, 0, 0, 0, 0, 0, 20019513, 12512196, 1000000000, 0, 5382341455000, 1169581, 120871917, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 2, 5, true, 10, 0, 10485748, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 0, 0, 37867740, 18933870, 1000000000, 0, 216835151360, 24123551, 627279372, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 2, 5, true, 12, 0, 12582898, 1048575, 1979, 100, 10, 2, 2, 2, 2, 2, 2, 2, 2, 4510113, 1879215, 1000000000, 2, 215515275700, 3541735, 866860053, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 2, 5, true, 14, 0, 14680048, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 0, 0, 17158750, 6128125, 1000000000, 0, 22349100000000, 31950959, 515067474, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 2, 5, true, 16, 0, 16777198, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 0, 0, 21693406, 6779190, 1000000000, 0, 258605556736, 64146427, 473535124, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 2, 5, true, 18, 0, 18874348, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 0, 0, 15661528, 4350425, 1000000000, 0, 276233586688, 132554813, 983353716, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 2, 6, true, 7, 0, 7340023, 1048575, 1979, 100, 170, 12, 0, 0, 0, 0, 10191230, 10191230, 0, 9559217, 8193615, 1000000000, 0, 60333886310400, 300788, 797192655, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 2, 6, true, 8, 0, 8388598, 1048575, 1979, 100, 28, 4, 106717687, 21343537, 21343537, 0, 0, 0, 0, 10374150, 7780612, 1000000000, 0, 1711000004544, 185939, 78346197, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩
 ]
 
 theorem certsT3_0Block1_ok : certsT3_0Block1.all checkT3Entry = true := by decide +kernel
 
 def certsT3_0Block2 : List T3Cert := [
-  ⟨4, 2, 6, true, 10, 0, 10485748, 1048575, 1979, 100, 50, 7, 0, 0, 0, 0, 0, 0, 0, 13944445, 8366667, 1000000000, 0, 5597833315000, 13794980, 624506783, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 2, 6, true, 12, 0, 12582898, 1048575, 1979, 100, 10, 2, 0, 0, 0, 0, 0, 0, 0, 4, 2, 1000, 0, 215000, 2002515, 430886251, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 2, 6, true, 14, 0, 14680048, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 0, 0, 14298959, 6128125, 1000000000, 0, 22520687460000, 41635737, 719402998, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 2, 6, true, 16, 0, 16777198, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 0, 0, 14370371, 5388889, 1000000000, 0, 22647110980000, 10419498, 136616291, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 2, 6, true, 18, 0, 18874348, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 0, 0, 13029696, 4343232, 1000000000, 0, 277304972800, 34269381, 261211129, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 2, 8, true, 9, 0, 9437173, 1048575, 1979, 100, 50, 7, 0, 0, 0, 0, 21265221, 31833642, 0, 10568422, 10568422, 1000000000, 0, 5582421010000, 1047173, 118788809, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 2, 8, true, 10, 0, 10485748, 1048575, 1979, 100, 10, 2, 0, 0, 0, 0, 0, 0, 0, 3645833, 2916667, 1000000000, 0, 212312500800, 20758, 202324643, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 2, 8, true, 12, 0, 12582898, 1048575, 1979, 100, 10, 2, 0, 0, 0, 0, 0, 0, 0, 3, 2, 1000, 0, 215600, 972424, 308957991, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 2, 8, true, 14, 0, 14680048, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 0, 0, 0, 2869085, 1639477, 1000000000, 0, 141923855232, 2414605, 347458091, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 2, 8, true, 16, 0, 16777198, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 0, 0, 10777778, 5388889, 1000000000, 0, 22862666560000, 55225975, 779153542, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 2, 8, true, 18, 0, 18874348, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 0, 0, 9788455, 4350425, 1000000000, 0, 278488846720, 41888486, 331686223, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 2, 10, false, 0, 0, 11534323, 1048575, 1979, 100, 100, 12, 79676102, 39838051, 0, 0, 98050000, 39838051, 0, 9805000, 0, 1000000000, 0, 23525700000000, 4983725, 509508326, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 2, 12, false, 0, 0, 13631473, 1048575, 1979, 100, 100, 12, 78626102, 39313051, 0, 0, 98050000, 39313051, 0, 8170834, 0, 1000000000, 0, 23623749960000, 11850031, 422723438, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 2, 14, false, 0, 0, 15728623, 1048575, 1979, 100, 10, 2, 0, 0, 0, 0, 226, 0, 0, 16, 0, 10000, 0, 2216000, 228787, 99243922, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 2, 16, false, 0, 0, 17825773, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 20357896, 0, 0, 1272368, 0, 1000000000, 0, 145693981696, 4584110, 906229421, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 2, 18, false, 0, 0, 19922923, 1048575, 1979, 100, 8, 6, 171875001, 85937501, 0, 0, 85937500, 85937500, 0, 4774306, 0, 1000000000, 0, 284166666496, 57246912, 535698187, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 4, 4, true, 6, 0, 6291448, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 60090001, 0, 0, 10015001, 1000000000, 0, 21088499950000, 1786091, 197554265, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 4, 4, true, 8, 0, 8388598, 1048575, 1979, 100, 50, 7, 0, 0, 0, 0, 0, 68400001, 0, 0, 8550001, 1000000000, 0, 5373999997500, 14799656, 676003441, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 4, 4, true, 10, 0, 10485748, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 162165067, 0, 0, 16216507, 1000000000, 0, 210652901376, 58323037, 919571974, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 4, 4, true, 12, 0, 12582898, 1048575, 1979, 100, 10, 2, 0, 0, 0, 0, 0, 197, 0, 0, 16, 10000, 0, 2150000, 1703429, 342574298, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 4, 4, true, 14, 0, 14680048, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 76261112, 0, 0, 5447223, 1000000000, 0, 22044055480000, 60867923, 872143176, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 4, 4, true, 16, 0, 16777198, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 112500000, 0, 0, 7031250, 1000000000, 0, 247000000000, 143560137, 990924838, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 4, 4, true, 18, 0, 18874348, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 115056819, 0, 0, 6392046, 1000000000, 0, 247818181312, 38755939, 273547842, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 2, 6, true, 10, 0, 10485748, 1048575, 1979, 100, 50, 7, 0, 0, 0, 0, 0, 0, 0, 13944445, 8366667, 1000000000, 0, 5597833315000, 6276974, 285789175, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 2, 6, true, 12, 0, 12582898, 1048575, 1979, 100, 10, 2, 0, 0, 0, 0, 0, 0, 0, 4, 2, 1000, 0, 215000, 3331210, 735622317, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 2, 6, true, 14, 0, 14680048, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 0, 0, 14298959, 6128125, 1000000000, 0, 22520687460000, 49624637, 859407182, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 2, 6, true, 16, 0, 16777198, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 0, 0, 14370371, 5388889, 1000000000, 0, 22647110980000, 74675835, 980875663, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 2, 6, true, 18, 0, 18874348, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 0, 0, 13029696, 4343232, 1000000000, 0, 277304972800, 25253587, 192931902, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 2, 8, true, 9, 0, 9437173, 1048575, 1979, 100, 50, 7, 0, 0, 0, 0, 21265221, 31833642, 0, 10568422, 10568422, 1000000000, 0, 5582421010000, 8393899, 968251603, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 2, 8, true, 10, 0, 10485748, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 0, 0, 23630751, 18904601, 1000000000, 0, 222369591296, 1145201, 64071713, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 2, 8, true, 12, 0, 12582898, 1048575, 1979, 100, 10, 2, 0, 0, 0, 0, 0, 0, 0, 3, 2, 1000, 0, 215600, 3007846, 993205563, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 2, 8, true, 14, 0, 14680048, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 0, 0, 0, 2869085, 1639477, 1000000000, 0, 141923855232, 1656515, 242878947, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 2, 8, true, 16, 0, 16777198, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 0, 0, 10777778, 5388889, 1000000000, 0, 22862666560000, 16631283, 235094684, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 2, 8, true, 18, 0, 18874348, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 0, 0, 9788455, 4350425, 1000000000, 0, 278488846720, 122720672, 974057871, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 2, 10, false, 0, 0, 11534323, 1048575, 1979, 100, 100, 12, 79676102, 39838051, 0, 0, 98050000, 39838051, 0, 9805000, 0, 1000000000, 0, 23525700000000, 1757111, 182352504, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 2, 12, false, 0, 0, 13631473, 1048575, 1979, 100, 100, 12, 78626102, 39313051, 0, 0, 98050000, 39313051, 0, 8170834, 0, 1000000000, 0, 23623749960000, 18673922, 669629197, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 2, 14, false, 0, 0, 15728623, 1048575, 1979, 100, 10, 2, 0, 0, 0, 0, 226, 0, 0, 16, 0, 10000, 0, 2216000, 937390, 429319897, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 2, 16, false, 0, 0, 17825773, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 20357896, 0, 0, 1272368, 0, 1000000000, 0, 145693981696, 2645690, 536712819, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 2, 18, false, 0, 0, 19922923, 1048575, 1979, 100, 8, 6, 171875001, 85937501, 0, 0, 85937500, 85937500, 0, 4774306, 0, 1000000000, 0, 284166666496, 36005484, 337887917, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 4, 4, true, 6, 0, 6291448, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 60090001, 0, 0, 10015001, 1000000000, 0, 21088499950000, 6921938, 775610289, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 4, 4, true, 8, 0, 8388598, 1048575, 1979, 100, 50, 7, 0, 0, 0, 0, 0, 68400001, 0, 0, 8550001, 1000000000, 0, 5373999997500, 11100015, 509845769, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 4, 4, true, 10, 0, 10485748, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 162165067, 0, 0, 16216507, 1000000000, 0, 210652901376, 9004213, 142643903, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 4, 4, true, 12, 0, 12582898, 1048575, 1979, 100, 10, 2, 0, 0, 0, 0, 0, 197, 0, 0, 16, 10000, 0, 2150000, 1829316, 376912157, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 4, 4, true, 14, 0, 14680048, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 76261112, 0, 0, 5447223, 1000000000, 0, 22044055480000, 56486540, 810904617, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 4, 4, true, 16, 0, 16777198, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 112500000, 0, 0, 7031250, 1000000000, 0, 247000000000, 54215075, 374997489, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 4, 4, true, 18, 0, 18874348, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 115056819, 0, 0, 6392046, 1000000000, 0, 247818181312, 32147741, 227387870, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
   ⟨4, 4, 5, true, 6, 0, 6291448, 1048575, 151, 16, 125, 22, 65658463, 0, 65658463, 0, 0, 92793600, 0, 0, 15465601, 1000000000, 0, 35388400000000, 17314, 217000819, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 4, 5, true, 6, 0, 151, 16, 103, 8, 100, 12, 0, 0, 0, 0, 0, 59460000, 0, 0, 9910000, 1000000000, 0, 21714600000000, 25823680, 857688813, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 4, 5, true, 6, 0, 103, 8, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 58830001, 0, 0, 9805000, 1000000000, 0, 21760800000000, 34168919, 522428475, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩
+  ⟨4, 4, 5, true, 6, 0, 151, 16, 103, 8, 100, 12, 0, 0, 0, 0, 0, 59460000, 0, 0, 9910000, 1000000000, 0, 21714600000000, 16664007, 555743972, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 4, 5, true, 6, 0, 103, 8, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 58830001, 0, 0, 9805000, 1000000000, 0, 21760800000000, 63123913, 967064513, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩
 ]
 
 theorem certsT3_0Block2_ok : certsT3_0Block2.all checkT3Entry = true := by decide +kernel
 
 def certsT3_0Block3 : List T3Cert := [
-  ⟨4, 4, 5, true, 8, 0, 8388598, 1048575, 1979, 100, 28, 4, 15943878, 3188776, 3188776, 0, 0, 51870748, 0, 0, 6483844, 1000000000, 0, 1711000001408, 286037, 126983123, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 4, 5, true, 10, 0, 10485748, 1048575, 1979, 100, 50, 7, 0, 0, 0, 0, 0, 71714286, 0, 0, 7171429, 1000000000, 0, 5627714280000, 10952239, 573376251, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 4, 5, true, 12, 0, 12582898, 1048575, 1979, 100, 10, 2, 0, 0, 0, 0, 0, 197, 0, 0, 16, 10000, 0, 2169200, 167910, 564532457, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 4, 5, true, 14, 0, 14680048, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 0, 20409847, 0, 0, 1457846, 1000000000, 0, 142042994176, 4450297, 688850365, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 4, 5, true, 16, 0, 16777198, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 77600000, 0, 0, 4850000, 1000000000, 0, 22992000000000, 20183774, 298372921, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 4, 5, true, 18, 0, 18874348, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 79363637, 0, 0, 4409091, 1000000000, 0, 23097818140000, 29285270, 344616901, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 4, 6, true, 7, 0, 7340023, 1048575, 1979, 100, 233, 34, 0, 0, 0, 0, 54751878, 54751878, 84906704, 0, 12129530, 1000000000, 0, 122373999891660, 99885, 473434379, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 4, 6, true, 8, 0, 8388598, 1048575, 1979, 100, 28, 4, 15943878, 3188776, 3188776, 0, 0, 0, 51870748, 0, 6483844, 1000000000, 0, 1711000001408, 1318270, 585235079, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 4, 6, true, 10, 0, 10485748, 1048575, 1979, 100, 50, 7, 0, 0, 0, 0, 0, 0, 71714286, 0, 7171429, 1000000000, 0, 5627714280000, 4240589, 222005297, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 4, 6, true, 12, 0, 12582898, 1048575, 1979, 100, 10, 2, 0, 0, 0, 0, 0, 0, 197, 0, 16, 10000, 0, 2169200, 68397, 229962100, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 4, 6, true, 14, 0, 14680048, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 0, 0, 20409847, 0, 1457846, 1000000000, 0, 142042994176, 6431327, 995489804, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 4, 6, true, 16, 0, 16777198, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 0, 77600000, 0, 4850001, 1000000000, 0, 22991999920000, 48453547, 716280343, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 4, 6, true, 18, 0, 18874348, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 0, 79363637, 0, 4409091, 1000000000, 0, 23097818140000, 73131509, 860581430, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 4, 8, true, 9, 0, 9437173, 1048575, 1979, 100, 50, 7, 0, 0, 0, 0, 37117852, 37117852, 69507693, 0, 7723077, 1000000000, 0, 5594615380000, 9789154, 846873573, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 4, 8, true, 10, 0, 10485748, 1048575, 1979, 100, 40, 6, 0, 0, 0, 0, 0, 0, 72098215, 0, 7209822, 1000000000, 0, 3611142851200, 9234572, 482203973, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 4, 8, true, 12, 0, 12582898, 1048575, 1979, 100, 10, 2, 0, 0, 0, 0, 0, 0, 197, 0, 16, 10000, 0, 2169200, 68397, 229962100, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 4, 8, true, 14, 0, 14680048, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 0, 0, 20409847, 0, 1457846, 1000000000, 0, 142042994176, 6431327, 995489804, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 4, 8, true, 16, 0, 16777198, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 0, 77600001, 0, 4850001, 1000000000, 0, 22991999860000, 63888697, 944455333, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 4, 8, true, 18, 0, 18874348, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 0, 79363637, 0, 4409091, 1000000000, 0, 23097818140000, 19387784, 228147443, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 4, 10, false, 0, 0, 11534323, 1048575, 1979, 100, 100, 12, 159352203, 39838051, 0, 0, 98050001, 39838051, 98050000, 0, 0, 1000000000, 0, 24114000000000, 183443, 56417201, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 4, 12, false, 0, 0, 13631473, 1048575, 1979, 100, 100, 12, 161452203, 40363051, 0, 0, 97000000, 40363051, 97000001, 0, 0, 1000000000, 0, 24156000000000, 9333312, 388648825, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 4, 14, false, 0, 0, 15728623, 1048575, 1979, 100, 10, 2, 0, 0, 0, 0, 23, 0, 23, 0, 0, 1000, 0, 222200, 295870, 832737353, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 4, 16, false, 0, 0, 17825773, 1048575, 1979, 100, 8, 2, 190655752, 47663938, 0, 0, 156250000, 47663938, 156250000, 0, 0, 10000000000, 0, 1480000000000, 3368423, 863675518, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨4, 4, 18, false, 0, 0, 19922923, 1048575, 1979, 100, 8, 6, 343750001, 85937500, 0, 0, 85937500, 85937501, 85937500, 0, 0, 1000000000, 0, 286000000064, 98036081, 835464444, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩
+  ⟨4, 4, 5, true, 8, 0, 8388598, 1048575, 1979, 100, 28, 4, 15943878, 3188776, 3188776, 0, 0, 51870748, 0, 0, 6483844, 1000000000, 0, 1711000001408, 2114851, 990210558, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 4, 5, true, 10, 0, 10485748, 1048575, 1979, 100, 50, 7, 0, 0, 0, 0, 0, 71714286, 0, 0, 7171429, 1000000000, 0, 5627714280000, 7913889, 417056834, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 4, 5, true, 12, 0, 12582898, 1048575, 1979, 100, 10, 2, 0, 0, 0, 0, 0, 197, 0, 0, 16, 10000, 0, 2169200, 147916, 829017473, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 4, 5, true, 14, 0, 14680048, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 0, 20409847, 0, 0, 1457846, 1000000000, 0, 142042994176, 4228672, 667882615, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 4, 5, true, 16, 0, 16777198, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 77600000, 0, 0, 4850000, 1000000000, 0, 22992000000000, 46267154, 685341895, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 4, 5, true, 18, 0, 18874348, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 79363637, 0, 0, 4409091, 1000000000, 0, 23097818140000, 13408067, 158041943, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 4, 6, true, 7, 0, 7340023, 1048575, 1979, 100, 171, 48, 0, 0, 0, 0, 104943383, 104943383, 159259571, 0, 22751368, 1000000000, 0, 73008454496624, 64067, 492738750, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 4, 6, true, 8, 0, 8388598, 1048575, 1979, 100, 28, 4, 15943878, 3188776, 3188776, 0, 0, 0, 51870748, 0, 6483844, 1000000000, 0, 1711000001408, 556377, 260506916, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 4, 6, true, 10, 0, 10485748, 1048575, 1979, 100, 50, 7, 0, 0, 0, 0, 0, 0, 71714286, 0, 7171429, 1000000000, 0, 5627714280000, 12223896, 644191963, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 4, 6, true, 12, 0, 12582898, 1048575, 1979, 100, 10, 2, 0, 0, 0, 0, 0, 0, 197, 0, 16, 10000, 0, 2169200, 173050, 969910289, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 4, 6, true, 14, 0, 14680048, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 0, 0, 20409847, 0, 1457846, 1000000000, 0, 142042994176, 5256902, 830283397, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 4, 6, true, 16, 0, 16777198, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 0, 77600000, 0, 4850001, 1000000000, 0, 22991999920000, 35709725, 528958291, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 4, 6, true, 18, 0, 18874348, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 0, 79363637, 0, 4409091, 1000000000, 0, 23097818140000, 57321097, 675648439, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 4, 8, true, 9, 0, 9437173, 1048575, 1979, 100, 50, 7, 0, 0, 0, 0, 37117852, 37117852, 69507693, 0, 7723077, 1000000000, 0, 5594615380000, 4154029, 363977274, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 4, 8, true, 10, 0, 10485748, 1048575, 1979, 100, 40, 6, 0, 0, 0, 0, 0, 0, 72098215, 0, 7209822, 1000000000, 0, 3611142851200, 15422419, 810557123, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 4, 8, true, 12, 0, 12582898, 1048575, 1979, 100, 10, 2, 0, 0, 0, 0, 0, 0, 197, 0, 16, 10000, 0, 2169200, 173050, 969910289, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 4, 8, true, 14, 0, 14680048, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 0, 0, 20409847, 0, 1457846, 1000000000, 0, 142042994176, 5256902, 830283397, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 4, 8, true, 16, 0, 16777198, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 0, 77600001, 0, 4850001, 1000000000, 0, 22991999860000, 37456464, 554832169, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 4, 8, true, 18, 0, 18874348, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 0, 79363637, 0, 4409091, 1000000000, 0, 23097818140000, 10421545, 122839599, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 4, 10, false, 0, 0, 11534323, 1048575, 1979, 100, 100, 12, 159352203, 39838051, 0, 0, 98050001, 39838051, 98050000, 0, 0, 1000000000, 0, 24114000000000, 2175939, 700926046, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 4, 12, false, 0, 0, 13631473, 1048575, 1979, 100, 100, 12, 161452203, 40363051, 0, 0, 97000000, 40363051, 97000001, 0, 0, 1000000000, 0, 24156000000000, 20921157, 876551863, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 4, 14, false, 0, 0, 15728623, 1048575, 1979, 100, 10, 2, 0, 0, 0, 0, 23, 0, 23, 0, 0, 1000, 0, 222200, 112600, 482374959, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 4, 16, false, 0, 0, 17825773, 1048575, 1979, 100, 8, 2, 190655752, 47663938, 0, 0, 156250000, 47663938, 156250000, 0, 0, 10000000000, 0, 1480000000000, 3569228, 946561823, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨4, 4, 18, false, 0, 0, 19922923, 1048575, 1979, 100, 8, 6, 343750001, 85937500, 0, 0, 85937500, 85937501, 85937500, 0, 0, 1000000000, 0, 286000000064, 41885957, 357888729, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩
 ]
 
 theorem certsT3_0Block3_ok : certsT3_0Block3.all checkT3Entry = true := by decide +kernel
 
 def certsT3_0Block4 : List T3Cert := [
-  ⟨6, 2, 2, false, 0, 0, 8388598, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 262259118, 262259118, 0, 0, 0, 1000000000, 0, 191077082240, 25035897, 694328351, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 2, 3, false, 0, 0, 8388598, 1048575, 1979, 100, 100, 12, 79151102, 39575551, 0, 0, 99100000, 0, 39575551, 19820000, 0, 1000000000, 0, 22111000000000, 10632255, 824497889, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 2, 4, true, 8, 0, 8388598, 1048575, 1979, 100, 170, 12, 0, 0, 0, 0, 0, 0, 0, 8901705, 6676279, 1000000000, 0, 60459592524800, 5337916, 925657323, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 2, 4, true, 10, 0, 10485748, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 0, 0, 0, 4713087, 2827853, 1000000000, 0, 138071527680, 1674540, 928600661, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 2, 4, true, 12, 0, 12582898, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 0, 0, 0, 4289711, 2144856, 1000000000, 0, 139469256576, 7074218, 976283693, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 2, 4, true, 14, 0, 14680048, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 0, 0, 0, 3809419, 1632608, 1000000000, 0, 141108572288, 8364850, 804077823, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 2, 4, true, 16, 0, 16777198, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 0, 0, 0, 3472223, 1302084, 1000000000, 0, 142222219776, 3395356, 268993141, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 2, 4, true, 18, 0, 18874348, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 0, 0, 0, 3515626, 1171875, 1000000000, 0, 142299999872, 5756248, 467279337, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 2, 5, true, 8, 0, 8388598, 1048575, 1979, 100, 50, 7, 147257143, 29451429, 29451429, 0, 0, 0, 0, 11474286, 10040000, 1000000000, 0, 5584685710000, 659009, 284983401, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 2, 5, true, 10, 0, 10485748, 1048575, 1979, 100, 50, 7, 0, 0, 0, 0, 0, 0, 0, 11952381, 8366667, 1000000000, 0, 5627714277500, 18566065, 971978792, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 2, 5, true, 12, 0, 12582898, 1048575, 1979, 100, 10, 2, 0, 0, 0, 0, 0, 0, 0, 32, 19, 10000, 0, 2163600, 630166, 382514475, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 2, 5, true, 14, 0, 14680048, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 0, 0, 0, 3277159, 1638579, 1000000000, 0, 141771522688, 2198185, 290015566, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 2, 5, true, 16, 0, 16777198, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 0, 0, 12317461, 5388889, 1000000000, 0, 22770285580000, 70149779, 958474656, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 2, 5, true, 18, 0, 18874348, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 0, 0, 12471429, 4850000, 1000000000, 0, 22825714260000, 82741220, 901499273, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 2, 6, true, 8, 0, 8388598, 1048575, 1979, 100, 361, 52, 201907985, 40381597, 40381597, 0, 31490569, 0, 0, 15745285, 11808964, 1000000000, 0, 301257880572404, 540119, 511993066, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 2, 6, true, 10, 0, 10485748, 1048575, 1979, 100, 40, 6, 0, 0, 0, 0, 0, 0, 0, 11470171, 9176137, 1000000000, 0, 3609045440000, 3342857, 224497134, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 2, 6, true, 12, 0, 12582898, 1048575, 1979, 100, 10, 2, 0, 0, 0, 0, 0, 0, 0, 3, 2, 1000, 0, 216200, 1068520, 648597673, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 2, 6, true, 14, 0, 14680048, 1048575, 1979, 100, 8, 3, 2, 2, 2, 2, 2, 2, 2, 4478521, 2559156, 1000000000, 2, 182164618112, 950336, 602296813, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 2, 6, true, 16, 0, 16777198, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 0, 0, 10777778, 5388889, 1000000000, 0, 23078222120000, 59251744, 904737149, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 2, 6, true, 18, 0, 18874348, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 0, 0, 10912500, 4850000, 1000000000, 0, 23137500000000, 16911276, 201355517, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 2, 7, true, 8, 0, 8388598, 1048575, 1979, 100, 171, 48, 238745385, 47749077, 47749077, 0, 87767579, 0, 0, 29255860, 21941895, 1000000000, 0, 76142940966100, 410223, 205616674, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 2, 7, true, 10, 0, 10485748, 1048575, 1979, 100, 50, 7, 0, 0, 0, 0, 0, 0, 0, 10680852, 9612766, 1000000000, 0, 5641446780000, 5425735, 529264458, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 2, 7, true, 12, 0, 12582898, 1048575, 1979, 100, 40, 6, 0, 0, 0, 0, 0, 0, 0, 9345239, 7008929, 1000000000, 0, 3732523769600, 22423047, 963270253, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 2, 7, true, 14, 0, 14680048, 1048575, 1979, 100, 10, 2, 0, 0, 0, 0, 0, 0, 0, 23, 15, 10000, 0, 2195500, 1042053, 391600196, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 2, 7, true, 16, 0, 16777198, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 0, 0, 0, 2204034, 1239769, 1000000000, 0, 144196457472, 5482695, 772750142, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 2, 7, true, 18, 0, 18874348, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 0, 0, 9700000, 4850000, 1000000000, 0, 23380000000000, 16135528, 207065793, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 2, 8, true, 9, 0, 9437173, 1048575, 1979, 100, 50, 7, 0, 0, 0, 0, 40070793, 1682558, 0, 11811765, 8858824, 1000000000, 0, 5615058810000, 588509, 897128859, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 2, 8, true, 10, 0, 10485748, 1048575, 1979, 100, 40, 6, 0, 0, 0, 0, 0, 0, 0, 10093750, 10093750, 1000000000, 0, 3629600000000, 5207959, 843653965, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 2, 8, true, 12, 0, 12582898, 1048575, 1979, 100, 40, 6, 0, 0, 0, 0, 0, 0, 0, 8410715, 7008929, 1000000000, 0, 3762428537600, 6807303, 365877430, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩
+  ⟨6, 2, 2, false, 0, 0, 8388598, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 262259118, 262259118, 0, 0, 0, 1000000000, 0, 191077082240, 19504926, 545480633, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 2, 3, false, 0, 0, 8388598, 1048575, 1979, 100, 100, 12, 79151102, 39575551, 0, 0, 99100000, 0, 39575551, 19820000, 0, 1000000000, 0, 22111000000000, 8810910, 691062953, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 2, 4, true, 8, 0, 8388598, 1048575, 1979, 100, 170, 12, 0, 0, 0, 0, 0, 0, 0, 8901705, 6676279, 1000000000, 0, 60459592524800, 3371986, 596586737, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 2, 4, true, 10, 0, 10485748, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 0, 0, 0, 4713087, 2827853, 1000000000, 0, 138071527680, 1531045, 914447566, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 2, 4, true, 12, 0, 12582898, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 0, 0, 0, 4289711, 2144856, 1000000000, 0, 139469256576, 645746, 90732153, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 2, 4, true, 14, 0, 14680048, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 0, 0, 0, 3809419, 1632608, 1000000000, 0, 141108572288, 6505967, 633244200, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 2, 4, true, 16, 0, 16777198, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 0, 0, 0, 3472223, 1302084, 1000000000, 0, 142222219776, 10482466, 839036721, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 2, 4, true, 18, 0, 18874348, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 0, 0, 0, 3515626, 1171875, 1000000000, 0, 142299999872, 9518477, 780866481, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 2, 5, true, 8, 0, 8388598, 1048575, 1979, 100, 50, 7, 147257143, 29451429, 29451429, 0, 0, 0, 0, 11474286, 10040000, 1000000000, 0, 5584685710000, 2156180, 985417997, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 2, 5, true, 10, 0, 10485748, 1048575, 1979, 100, 50, 7, 0, 0, 0, 0, 0, 0, 0, 11952381, 8366667, 1000000000, 0, 5627714277500, 6504375, 342776464, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 2, 5, true, 12, 0, 12582898, 1048575, 1979, 100, 10, 2, 0, 0, 0, 0, 0, 0, 0, 32, 19, 10000, 0, 2163600, 1524141, 997199230, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 2, 5, true, 14, 0, 14680048, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 0, 0, 0, 3277159, 1638579, 1000000000, 0, 141771522688, 56909, 7638247, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 2, 5, true, 16, 0, 16777198, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 0, 0, 12317461, 5388889, 1000000000, 0, 22770285580000, 42505954, 581855365, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 2, 5, true, 18, 0, 18874348, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 0, 0, 12471429, 4850000, 1000000000, 0, 22825714260000, 19036917, 207733054, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 2, 6, true, 8, 0, 8388598, 1048575, 1979, 100, 361, 52, 201907985, 40381597, 40381597, 0, 31490569, 0, 0, 15745285, 11808964, 1000000000, 0, 301257880572404, 398142, 443516257, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 2, 6, true, 10, 0, 10485748, 1048575, 1979, 100, 40, 6, 0, 0, 0, 0, 0, 0, 0, 11470171, 9176137, 1000000000, 0, 3609045440000, 11297420, 765065783, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 2, 6, true, 12, 0, 12582898, 1048575, 1979, 100, 10, 2, 0, 0, 0, 0, 0, 0, 0, 3, 2, 1000, 0, 216200, 381239, 249433006, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 2, 6, true, 14, 0, 14680048, 1048575, 1979, 100, 8, 3, 2, 2, 2, 2, 2, 2, 2, 4478521, 2559156, 1000000000, 2, 182164618112, 1143245, 800316366, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 2, 6, true, 16, 0, 16777198, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 0, 0, 10777778, 5388889, 1000000000, 0, 23078222120000, 10068973, 154068139, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 2, 6, true, 18, 0, 18874348, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 0, 0, 10912500, 4850000, 1000000000, 0, 23137500000000, 82500603, 983946818, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 2, 7, true, 8, 0, 8388598, 1048575, 1979, 100, 171, 48, 238745385, 47749077, 47749077, 0, 87767579, 0, 0, 29255860, 21941895, 1000000000, 0, 76142940966100, 1246155, 695741014, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 2, 7, true, 10, 0, 10485748, 1048575, 1979, 100, 50, 7, 0, 0, 0, 0, 0, 0, 0, 10680852, 9612766, 1000000000, 0, 5641446780000, 6969771, 688323820, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 2, 7, true, 12, 0, 12582898, 1048575, 1979, 100, 40, 6, 0, 0, 0, 0, 0, 0, 0, 9345239, 7008929, 1000000000, 0, 3732523769600, 21178680, 914848559, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 2, 7, true, 14, 0, 14680048, 1048575, 1979, 100, 10, 2, 0, 0, 0, 0, 0, 0, 0, 23, 15, 10000, 0, 2195500, 2464039, 970057278, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 2, 7, true, 16, 0, 16777198, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 0, 0, 0, 2204034, 1239769, 1000000000, 0, 144196457472, 4224735, 606476503, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 2, 7, true, 18, 0, 18874348, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 0, 0, 9700000, 4850000, 1000000000, 0, 23380000000000, 52594784, 676163681, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 2, 8, true, 9, 0, 9437173, 1048575, 1979, 100, 50, 7, 0, 0, 0, 0, 40070793, 1682558, 0, 11811765, 8858824, 1000000000, 0, 5615058810000, 508214, 997077463, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 2, 8, true, 10, 0, 10485748, 1048575, 1979, 100, 40, 6, 0, 0, 0, 0, 0, 0, 0, 10093750, 10093750, 1000000000, 0, 3629600000000, 2404776, 397531193, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 2, 8, true, 12, 0, 12582898, 1048575, 1979, 100, 40, 6, 0, 0, 0, 0, 0, 0, 0, 8410715, 7008929, 1000000000, 0, 3762428537600, 10427980, 564366919, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩
 ]
 
 theorem certsT3_0Block4_ok : certsT3_0Block4.all checkT3Entry = true := by decide +kernel
 
 def certsT3_0Block5 : List T3Cert := [
-  ⟨6, 2, 8, true, 14, 0, 14680048, 1048575, 1979, 100, 10, 2, 0, 0, 0, 0, 0, 0, 0, 21, 15, 10000, 0, 2198000, 1874693, 777554626, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 2, 8, true, 16, 0, 16777198, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 0, 0, 0, 1984903, 1240564, 1000000000, 0, 144472467712, 738771, 123354740, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 2, 8, true, 18, 0, 18874348, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 0, 0, 8730000, 4850000, 1000000000, 0, 23574000000000, 17750739, 242912447, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 2, 10, true, 11, 0, 11534323, 1048575, 1979, 100, 28, 4, 0, 0, 0, 0, 0, 23433855, 0, 5407054, 6488465, 1000000000, 0, 1788826092144, 152805, 111206717, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 2, 10, true, 12, 0, 12582898, 1048575, 1979, 100, 40, 6, 0, 0, 0, 0, 0, 0, 0, 7008929, 7008929, 1000000000, 0, 3807285689600, 5197220, 448172077, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 2, 10, true, 14, 0, 14680048, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 0, 0, 11438511, 9804438, 1000000000, 0, 256239472384, 40575749, 587874713, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 2, 10, true, 16, 0, 16777198, 1048575, 1979, 100, 8, 3, 2, 2, 2, 2, 2, 2, 2, 2218360, 1663771, 1000000000, 2, 189956818304, 2051873, 601974470, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 2, 10, true, 18, 0, 18874348, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 0, 0, 7275000, 4850000, 1000000000, 0, 23865000000000, 65542888, 996098137, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 2, 12, false, 0, 0, 13631473, 1048575, 1979, 100, 100, 12, 80726102, 40363051, 0, 0, 97000000, 40363051, 0, 6928572, 0, 1000000000, 0, 24710285600000, 1427217, 762316603, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 2, 14, false, 0, 0, 15728623, 1048575, 1979, 100, 100, 12, 79676102, 39838051, 0, 0, 97000001, 39838051, 0, 6062500, 0, 1000000000, 0, 24883500000000, 15357217, 841754553, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 2, 16, false, 0, 0, 17825773, 1048575, 1979, 100, 50, 7, 78635704, 39317852, 0, 0, 93800001, 39317852, 0, 5211112, 0, 1000000000, 0, 6332444390000, 9673264, 278755487, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 2, 18, false, 0, 0, 19922923, 1048575, 1979, 100, 8, 2, 31250000, 15625000, 0, 0, 15625000, 15625000, 0, 781250, 0, 1000000000, 0, 149000000000, 59291, 39979697, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 4, 4, true, 8, 0, 8388598, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 174839412, 0, 0, 21854927, 1000000000, 0, 196671943424, 7306411, 514435583, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 4, 4, true, 10, 0, 10485748, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 162227689, 0, 0, 16222769, 1000000000, 0, 210628052992, 40239905, 636075518, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 4, 4, true, 12, 0, 12582898, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 143989931, 0, 0, 11999161, 1000000000, 0, 224205370112, 105189083, 972090358, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 4, 4, true, 14, 0, 14680048, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 122010782, 0, 0, 8715056, 1000000000, 0, 239646006656, 50784529, 379443808, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 4, 4, true, 16, 0, 16777198, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 112500001, 0, 0, 7031250, 1000000000, 0, 247000000000, 4818617, 33260538, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 4, 4, true, 18, 0, 18874348, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 115056819, 0, 0, 6392046, 1000000000, 0, 247818181312, 77554037, 547393234, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 4, 5, true, 8, 0, 8388598, 1048575, 1979, 100, 28, 4, 15943878, 3188776, 3188776, 0, 22678409, 51870748, 0, 0, 6483844, 1000000000, 0, 1711000001408, 252333, 153027235, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 4, 5, true, 10, 0, 10485748, 1048575, 1979, 100, 40, 6, 0, 0, 0, 0, 0, 72098215, 0, 0, 7209822, 1000000000, 0, 3611142851200, 10090622, 526904113, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 4, 5, true, 12, 0, 12582898, 1048575, 1979, 100, 10, 2, 0, 0, 0, 0, 0, 197, 0, 0, 16, 10000, 0, 2169200, 167910, 564532457, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 4, 5, true, 14, 0, 14680048, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 0, 20409847, 0, 0, 1457846, 1000000000, 0, 142042994176, 4450297, 688850365, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 4, 5, true, 16, 0, 16777198, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 77600000, 0, 0, 4850001, 1000000000, 0, 22991999920000, 57113028, 844291661, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 4, 5, true, 18, 0, 18874348, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 79363637, 0, 0, 4409091, 1000000000, 0, 23097818140000, 37359433, 439630297, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 2, 8, true, 14, 0, 14680048, 1048575, 1979, 100, 10, 2, 0, 0, 0, 0, 0, 0, 0, 21, 15, 10000, 0, 2198000, 1826602, 797609617, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 2, 8, true, 16, 0, 16777198, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 0, 0, 0, 1984903, 1240564, 1000000000, 0, 144472467712, 1164753, 198763795, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 2, 8, true, 18, 0, 18874348, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 0, 0, 8730000, 4850000, 1000000000, 0, 23574000000000, 61414878, 842059913, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 2, 10, true, 11, 0, 11534323, 1048575, 1979, 100, 28, 4, 0, 0, 0, 0, 0, 23433855, 0, 5407054, 6488465, 1000000000, 0, 1788826092144, 1203402, 972455303, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 2, 10, true, 12, 0, 12582898, 1048575, 1979, 100, 40, 6, 0, 0, 0, 0, 0, 0, 0, 7008929, 7008929, 1000000000, 0, 3807285689600, 4526011, 394651654, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 2, 10, true, 14, 0, 14680048, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 0, 0, 11438511, 9804438, 1000000000, 0, 256239472384, 68449655, 996056084, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 2, 10, true, 16, 0, 16777198, 1048575, 1979, 100, 8, 3, 2, 2, 2, 2, 2, 2, 2, 2218360, 1663771, 1000000000, 2, 189956818304, 2130855, 655232986, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 2, 10, true, 18, 0, 18874348, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 0, 0, 7275000, 4850000, 1000000000, 0, 23865000000000, 62786262, 956246345, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 2, 12, false, 0, 0, 13631473, 1048575, 1979, 100, 100, 12, 80726102, 40363051, 0, 0, 97000000, 40363051, 0, 6928572, 0, 1000000000, 0, 24710285600000, 1100344, 637310283, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 2, 14, false, 0, 0, 15728623, 1048575, 1979, 100, 100, 12, 79676102, 39838051, 0, 0, 97000001, 39838051, 0, 6062500, 0, 1000000000, 0, 24883500000000, 9603678, 530629619, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 2, 16, false, 0, 0, 17825773, 1048575, 1979, 100, 50, 7, 78635704, 39317852, 0, 0, 93800001, 39317852, 0, 5211112, 0, 1000000000, 0, 6332444390000, 17047601, 493363694, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 2, 18, false, 0, 0, 19922923, 1048575, 1979, 100, 8, 2, 31250000, 15625000, 0, 0, 15625000, 15625000, 0, 781250, 0, 1000000000, 0, 149000000000, 1303727, 963282119, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 4, 4, true, 8, 0, 8388598, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 174839412, 0, 0, 21854927, 1000000000, 0, 196671943424, 2146953, 154430690, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 4, 4, true, 10, 0, 10485748, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 162227689, 0, 0, 16222769, 1000000000, 0, 210628052992, 37870124, 601472241, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 4, 4, true, 12, 0, 12582898, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 143989931, 0, 0, 11999161, 1000000000, 0, 224205370112, 105119883, 974155202, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 4, 4, true, 14, 0, 14680048, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 122010782, 0, 0, 8715056, 1000000000, 0, 239646006656, 85507769, 640320600, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 4, 4, true, 16, 0, 16777198, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 112500001, 0, 0, 7031250, 1000000000, 0, 247000000000, 111879969, 773856875, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 4, 4, true, 18, 0, 18874348, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 115056819, 0, 0, 6392046, 1000000000, 0, 247818181312, 118610501, 838957497, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 4, 5, true, 8, 0, 8388598, 1048575, 1979, 100, 28, 4, 15943878, 3188776, 3188776, 0, 22678409, 51870748, 0, 0, 6483844, 1000000000, 0, 1711000001408, 1280311, 846731130, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 4, 5, true, 10, 0, 10485748, 1048575, 1979, 100, 40, 6, 0, 0, 0, 0, 0, 72098215, 0, 0, 7209822, 1000000000, 0, 3611142851200, 16127317, 847603785, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 4, 5, true, 12, 0, 12582898, 1048575, 1979, 100, 10, 2, 0, 0, 0, 0, 0, 197, 0, 0, 16, 10000, 0, 2169200, 147916, 829017473, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 4, 5, true, 14, 0, 14680048, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 0, 20409847, 0, 0, 1457846, 1000000000, 0, 142042994176, 4228672, 667882615, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 4, 5, true, 16, 0, 16777198, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 77600000, 0, 0, 4850001, 1000000000, 0, 22991999920000, 65510039, 970381786, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 4, 5, true, 18, 0, 18874348, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 79363637, 0, 0, 4409091, 1000000000, 0, 23097818140000, 9906049, 116763380, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
   ⟨6, 4, 6, true, 8, 0, 8388598, 1048575, 17, 2, 52, 10, 138529339, 27705868, 27705868, 0, 28965093, 0, 0, 24562377, 12281188, 1000000000, 0, 6433833360288, 226337, 200000000, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 4, 6, true, 8, 0, 17, 2, 1979, 100, 52, 10, 0, 0, 0, 0, 0, 0, 0, 24562377, 12281189, 1000000000, 0, 6433833325920, 2677583, 585271766, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 4, 6, true, 10, 0, 10485748, 1048575, 1979, 100, 40, 6, 0, 0, 0, 0, 0, 0, 0, 18024554, 7209822, 1000000000, 0, 3668821420800, 1797107, 177256039, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 4, 6, true, 12, 0, 12582898, 1048575, 1979, 100, 40, 6, 0, 0, 0, 0, 0, 0, 0, 18398438, 6132813, 1000000000, 0, 3720374982400, 13987333, 555575461, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 4, 6, true, 14, 0, 14680048, 1048575, 1979, 100, 10, 2, 0, 0, 0, 0, 0, 0, 0, 46, 13, 10000, 0, 2197400, 2221997, 884900726, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 4, 6, true, 16, 0, 16777198, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 0, 0, 0, 4462204, 1115551, 1000000000, 0, 144290244096, 6668924, 989735701, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩
+  ⟨6, 4, 6, true, 8, 0, 17, 2, 1979, 100, 52, 10, 0, 0, 0, 0, 0, 0, 0, 24562377, 12281189, 1000000000, 0, 6433833325920, 4284101, 963202989, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 4, 6, true, 10, 0, 10485748, 1048575, 1979, 100, 40, 6, 0, 0, 0, 0, 0, 0, 0, 18024554, 7209822, 1000000000, 0, 3668821420800, 9154498, 914109819, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 4, 6, true, 12, 0, 12582898, 1048575, 1979, 100, 40, 6, 0, 0, 0, 0, 0, 0, 0, 18398438, 6132813, 1000000000, 0, 3720374982400, 23889311, 953734267, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 4, 6, true, 14, 0, 14680048, 1048575, 1979, 100, 10, 2, 0, 0, 0, 0, 0, 0, 0, 46, 13, 10000, 0, 2197400, 1945561, 814009329, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 4, 6, true, 16, 0, 16777198, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 0, 0, 0, 4462204, 1115551, 1000000000, 0, 144290244096, 3065928, 463896631, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩
 ]
 
 theorem certsT3_0Block5_ok : certsT3_0Block5.all checkT3Entry = true := by decide +kernel
 
 def certsT3_0Block6 : List T3Cert := [
-  ⟨6, 4, 6, true, 18, 0, 18874348, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 0, 0, 19840910, 4409091, 1000000000, 0, 23494636260000, 68353791, 910670785, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 4, 6, true, 18, 0, 18874348, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 0, 0, 19840910, 4409091, 1000000000, 0, 23494636260000, 44953643, 600036457, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
   ⟨6, 4, 7, true, 8, 0, 8388598, 1048575, 17, 2, 60, 10, 119791667, 23958333, 23958333, 0, 26397852, 4800630, 0, 21597222, 10798611, 1000000000, 0, 8384500017600, 1446923, 1000000000, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 4, 7, true, 8, 0, 17, 2, 1979, 100, 60, 10, 0, 0, 0, 0, 21597223, 0, 0, 21597223, 10798612, 1000000000, 0, 8384499957600, 556698, 541657811, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 4, 7, true, 10, 0, 10485748, 1048575, 1979, 100, 28, 4, 0, 0, 0, 0, 0, 0, 0, 11115160, 5557580, 1000000000, 0, 1763285720320, 64346, 28331015, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 4, 7, true, 12, 0, 12582898, 1048575, 1979, 100, 40, 6, 0, 0, 0, 0, 0, 0, 0, 14718750, 6132813, 1000000000, 0, 3755699996800, 19455656, 989769455, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 4, 7, true, 14, 0, 14680048, 1048575, 1979, 100, 10, 2, 0, 0, 0, 0, 0, 0, 0, 37, 13, 10000, 0, 2202600, 578043, 520285498, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 4, 7, true, 16, 0, 16777198, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 0, 0, 0, 35751230, 11172259, 10000000000, 0, 1446188775168, 179923, 33386337, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 4, 7, true, 18, 0, 18874348, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 0, 0, 15872728, 4409091, 1000000000, 0, 23732727160000, 13501164, 195367643, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 4, 7, true, 8, 0, 17, 2, 1979, 100, 60, 10, 0, 0, 0, 0, 21597223, 0, 0, 21597223, 10798612, 1000000000, 0, 8384499957600, 143363, 158951154, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 4, 7, true, 10, 0, 10485748, 1048575, 1979, 100, 28, 4, 0, 0, 0, 0, 0, 0, 0, 11115160, 5557580, 1000000000, 0, 1763285720320, 1493955, 694436774, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 4, 7, true, 12, 0, 12582898, 1048575, 1979, 100, 40, 6, 0, 0, 0, 0, 0, 0, 0, 14718750, 6132813, 1000000000, 0, 3755699996800, 4148245, 212418513, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 4, 7, true, 14, 0, 14680048, 1048575, 1979, 100, 10, 2, 0, 0, 0, 0, 0, 0, 0, 37, 13, 10000, 0, 2202600, 466124, 470787093, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 4, 7, true, 16, 0, 16777198, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 0, 0, 0, 35751230, 11172259, 10000000000, 0, 1446188775168, 3690175, 701539407, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 4, 7, true, 18, 0, 18874348, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 0, 0, 15872728, 4409091, 1000000000, 0, 23732727160000, 13552891, 196515810, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
   ⟨6, 4, 8, true, 9, 0, 9437173, 1048575, 19, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 4, 8, true, 9, 0, 19, 2, 120753889, 8388600, 80, 14, 0, 0, 0, 0, 0, 0, 0, 16649640, 11099760, 1000000000, 0, 15594423040000, 85390, 49813493, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 4, 8, true, 9, 0, 120753889, 8388600, 1979, 100, 96, 18, 0, 0, 0, 0, 0, 0, 0, 18154046, 12102698, 1000000000, 0, 22909923247616, 50243419, 593346746, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 4, 8, true, 10, 0, 10485748, 1048575, 1979, 100, 40, 6, 0, 0, 0, 0, 0, 0, 0, 12016370, 7209822, 1000000000, 0, 3726499987200, 1117885, 992622376, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 4, 8, true, 12, 0, 12582898, 1048575, 1979, 100, 40, 6, 0, 0, 0, 0, 0, 0, 0, 12265625, 6132813, 1000000000, 0, 3779249996800, 15976625, 999972483, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 4, 8, true, 14, 0, 14680048, 1048575, 1979, 100, 10, 2, 0, 0, 0, 0, 0, 0, 0, 31, 13, 10000, 0, 2206200, 53299, 873608465, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 4, 8, true, 16, 0, 16777198, 1048575, 1979, 100, 8, 3, 2, 2, 2, 2, 2, 2, 2, 3993047, 1497394, 1000000000, 2, 189900031616, 1296483, 357121280, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 4, 8, true, 18, 0, 18874348, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 0, 0, 13227273, 4409091, 1000000000, 0, 23891454460000, 54871510, 842385179, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 4, 10, true, 11, 0, 11534323, 1048575, 1979, 100, 8, 5, 0, 0, 0, 0, 5887108, 5887108, 0, 15755208, 11458333, 1000000000, 0, 216483334656, 983543, 922551483, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 4, 10, true, 12, 0, 12582898, 1048575, 1979, 100, 40, 6, 0, 0, 0, 0, 0, 0, 0, 9199219, 6132813, 1000000000, 0, 3808687484800, 11219358, 986104423, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 4, 10, true, 14, 0, 14680048, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 0, 0, 15255672, 8717527, 1000000000, 0, 257203144960, 48128935, 738764452, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 4, 10, true, 16, 0, 16777198, 1048575, 1979, 100, 8, 3, 2, 2, 2, 2, 2, 2, 2, 2994786, 1497394, 1000000000, 2, 190283360640, 70257, 32937979, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 4, 10, true, 18, 0, 18874348, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 0, 0, 9920455, 4409091, 1000000000, 0, 24089863540000, 26594067, 441923206, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 4, 12, true, 13, 0, 13631473, 1048575, 1979, 100, 24, 4, 0, 0, 0, 0, 0, 26804431, 0, 6438930, 4953023, 1000000000, 0, 1365452937984, 12892015, 998754671, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 4, 12, true, 14, 0, 14680048, 1048575, 1979, 100, 40, 6, 0, 0, 0, 0, 0, 0, 0, 7631945, 5451389, 1000000000, 0, 3858622211200, 10667629, 447172865, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 4, 12, true, 16, 0, 16777198, 1048575, 1979, 100, 10, 2, 0, 0, 0, 0, 0, 0, 0, 17, 11, 10000, 0, 2230200, 876377, 443826144, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 4, 12, true, 18, 0, 18874348, 1048575, 1979, 100, 50, 7, 0, 0, 0, 0, 0, 0, 0, 7674546, 4263637, 1000000000, 0, 6136790800000, 43200755, 767152181, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 4, 14, false, 0, 0, 15728623, 1048575, 1979, 100, 10, 6, 344943279, 86235820, 0, 0, 130000001, 86235820, 0, 10833334, 0, 1000000000, 0, 421499999200, 28989671, 976795236, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 4, 16, false, 0, 0, 17825773, 1048575, 1979, 100, 10, 6, 254943279, 63735820, 0, 0, 130000000, 63735820, 0, 9285715, 0, 1000000000, 0, 422428571000, 57033731, 741359323, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩
+  ⟨6, 4, 8, true, 9, 0, 19, 2, 120753889, 8388600, 80, 14, 0, 0, 0, 0, 0, 0, 0, 16649640, 11099760, 1000000000, 0, 15594423040000, 562029, 354587938, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 4, 8, true, 9, 0, 120753889, 8388600, 1979, 100, 96, 18, 0, 0, 0, 0, 0, 0, 0, 18154046, 12102698, 1000000000, 0, 22909923247616, 66882185, 791214272, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 4, 8, true, 10, 0, 10485748, 1048575, 1979, 100, 40, 6, 0, 0, 0, 0, 0, 0, 0, 12016370, 7209822, 1000000000, 0, 3726499987200, 808937, 807023223, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 4, 8, true, 12, 0, 12582898, 1048575, 1979, 100, 40, 6, 0, 0, 0, 0, 0, 0, 0, 12265625, 6132813, 1000000000, 0, 3779249996800, 7735801, 488095462, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 4, 8, true, 14, 0, 14680048, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 0, 0, 20300469, 8700201, 1000000000, 0, 255341345152, 11301622, 155064335, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 4, 8, true, 16, 0, 16777198, 1048575, 1979, 100, 8, 3, 2, 2, 2, 2, 2, 2, 2, 3993047, 1497394, 1000000000, 2, 189900031616, 810137, 233209641, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 4, 8, true, 18, 0, 18874348, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 0, 0, 13227273, 4409091, 1000000000, 0, 23891454460000, 59475329, 915037101, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 4, 10, true, 11, 0, 11534323, 1048575, 1979, 100, 8, 5, 0, 0, 0, 0, 5887108, 5887108, 0, 15755208, 11458333, 1000000000, 0, 216483334656, 404431, 498348449, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 4, 10, true, 12, 0, 12582898, 1048575, 1979, 100, 40, 6, 0, 0, 0, 0, 0, 0, 0, 9199219, 6132813, 1000000000, 0, 3808687484800, 2028014, 180278479, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 4, 10, true, 14, 0, 14680048, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 0, 0, 15255672, 8717527, 1000000000, 0, 257203144960, 49929559, 769953760, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 4, 10, true, 16, 0, 16777198, 1048575, 1979, 100, 8, 3, 2, 2, 2, 2, 2, 2, 2, 2994786, 1497394, 1000000000, 2, 190283360640, 1207543, 610951915, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 4, 10, true, 18, 0, 18874348, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 0, 0, 9920455, 4409091, 1000000000, 0, 24089863540000, 51909009, 864609974, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 4, 12, true, 13, 0, 13631473, 1048575, 1979, 100, 24, 4, 0, 0, 0, 0, 0, 26804431, 0, 6438930, 4953023, 1000000000, 0, 1365452937984, 6655347, 521331008, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 4, 12, true, 14, 0, 14680048, 1048575, 1979, 100, 40, 6, 0, 0, 0, 0, 0, 0, 0, 7631945, 5451389, 1000000000, 0, 3858622211200, 14202833, 598686794, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 4, 12, true, 16, 0, 16777198, 1048575, 1979, 100, 10, 2, 0, 0, 0, 0, 0, 0, 0, 17, 11, 10000, 0, 2230200, 915875, 494593866, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 4, 12, true, 18, 0, 18874348, 1048575, 1979, 100, 50, 7, 0, 0, 0, 0, 0, 0, 0, 7674546, 4263637, 1000000000, 0, 6136790800000, 37379957, 665471724, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 4, 14, false, 0, 0, 15728623, 1048575, 1979, 100, 10, 6, 344943279, 86235820, 0, 0, 130000001, 86235820, 0, 10833334, 0, 1000000000, 0, 421499999200, 29379331, 999045385, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 4, 16, false, 0, 0, 17825773, 1048575, 1979, 100, 10, 6, 254943279, 63735820, 0, 0, 130000000, 63735820, 0, 9285715, 0, 1000000000, 0, 422428571000, 45053829, 587693930, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩
 ]
 
 theorem certsT3_0Block6_ok : certsT3_0Block6.all checkT3Entry = true := by decide +kernel
 
 def certsT3_0Block7 : List T3Cert := [
-  ⟨6, 4, 18, false, 0, 0, 19922923, 1048575, 1979, 100, 8, 3, 2, 2, 2, 2, 14280803, 2, 2, 892553, 2, 1000000000, 2, 200345488512, 3767529, 557548612, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 6, 6, true, 8, 0, 8388598, 1048575, 1979, 100, 28, 4, 31887755, 6377551, 0, 0, 22678409, 49016035, 0, 0, 5329810, 1000000000, 0, 1716000018640, 312604, 184862843, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 6, 6, true, 10, 0, 10485748, 1048575, 1979, 100, 10, 2, 0, 0, 0, 0, 0, 21875000, 0, 0, 2187500, 1000000000, 0, 212312500000, 89695, 874148354, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 6, 6, true, 12, 0, 12582898, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 127902905, 0, 0, 10658576, 1000000000, 0, 235513712640, 59096537, 918225853, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 6, 6, true, 14, 0, 14680048, 1048575, 1979, 100, 8, 3, 2, 2, 2, 2, 2, 28662523, 2, 2, 2047325, 1000000000, 2, 182393926528, 375707, 550824486, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 6, 6, true, 16, 0, 16777198, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 0, 16226197, 0, 0, 1014137, 1000000000, 0, 144134475264, 4540073, 617986534, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 6, 6, true, 18, 0, 18874348, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 72750000, 0, 0, 4041667, 1000000000, 0, 23428500000000, 73958843, 964108808, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 4, 18, false, 0, 0, 19922923, 1048575, 1979, 100, 8, 3, 2, 2, 2, 2, 14280803, 2, 2, 892553, 2, 1000000000, 2, 200345488512, 5052689, 766712841, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 6, 6, true, 8, 0, 8388598, 1048575, 1979, 100, 28, 4, 31887755, 6377551, 0, 0, 22678409, 49016035, 0, 0, 5329810, 1000000000, 0, 1716000018640, 450373, 289848443, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 6, 6, true, 10, 0, 10485748, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 141784501, 0, 0, 14178451, 1000000000, 0, 222369592768, 17256409, 965460682, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 6, 6, true, 12, 0, 12582898, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 127902905, 0, 0, 10658576, 1000000000, 0, 235513712640, 765339, 11947393, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 6, 6, true, 14, 0, 14680048, 1048575, 1979, 100, 8, 3, 2, 2, 2, 2, 2, 28662523, 2, 2, 2047325, 1000000000, 2, 182393926528, 460371, 864190712, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 6, 6, true, 16, 0, 16777198, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 0, 16226197, 0, 0, 1014137, 1000000000, 0, 144134475264, 425377, 58936509, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 6, 6, true, 18, 0, 18874348, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 72750000, 0, 0, 4041667, 1000000000, 0, 23428500000000, 50370812, 657826375, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
   ⟨6, 6, 7, true, 8, 0, 8388598, 1048575, 89, 10, 160, 13, 29402050, 0, 29402050, 0, 29402050, 39564733, 0, 0, 4945592, 1000000000, 0, 55904857049600, 1077753, 10000000000, ⟨false, 0, 0, 0, 0, 0, 0, 0, 2088124268254092, 197823385912313382⟩⟩,
-  ⟨6, 6, 7, true, 8, 0, 89, 10, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 56628572, 0, 0, 7078572, 1000000000, 0, 22677285680000, 344036, 854339569, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 6, 7, true, 10, 0, 10485748, 1048575, 1979, 100, 40, 6, 0, 0, 0, 0, 0, 63085938, 0, 0, 6308594, 1000000000, 0, 3726499996800, 631003, 560289311, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 6, 7, true, 12, 0, 12582898, 1048575, 1979, 100, 40, 6, 0, 0, 0, 0, 0, 65416667, 0, 0, 5451389, 1000000000, 0, 3792333331200, 13855778, 994471013, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 6, 7, true, 14, 0, 14680048, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 109684794, 0, 0, 7834629, 1000000000, 0, 256875374080, 60415913, 902082779, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 6, 7, true, 16, 0, 16777198, 1048575, 1979, 100, 10, 2, 0, 0, 0, 0, 0, 16, 0, 0, 1, 1000, 0, 222400, 3139711, 854436045, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 6, 7, true, 18, 0, 18874348, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 72750000, 0, 0, 4041667, 1000000000, 0, 24156000000000, 53636837, 916483372, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 6, 7, true, 8, 0, 89, 10, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 56628572, 0, 0, 7078572, 1000000000, 0, 22677285680000, 135088, 481811935, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 6, 7, true, 10, 0, 10485748, 1048575, 1979, 100, 40, 6, 0, 0, 0, 0, 0, 63085938, 0, 0, 6308594, 1000000000, 0, 3726499996800, 747873, 746092070, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 6, 7, true, 12, 0, 12582898, 1048575, 1979, 100, 40, 6, 0, 0, 0, 0, 0, 65416667, 0, 0, 5451389, 1000000000, 0, 3792333331200, 8413634, 609476111, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 6, 7, true, 14, 0, 14680048, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 109684794, 0, 0, 7834629, 1000000000, 0, 256875374080, 64438373, 966477941, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 6, 7, true, 16, 0, 16777198, 1048575, 1979, 100, 10, 2, 0, 0, 0, 0, 0, 16, 0, 0, 1, 1000, 0, 222400, 628496, 176952553, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 6, 7, true, 18, 0, 18874348, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 72750000, 0, 0, 4041667, 1000000000, 0, 24156000000000, 53649575, 918907706, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
   ⟨6, 6, 8, true, 9, 0, 9437173, 1048575, 19, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 6, 8, true, 9, 0, 19, 2, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 0, 59460000, 0, 6606667, 1000000000, 0, 22903800000000, 533549, 516691141, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 6, 8, true, 10, 0, 10485748, 1048575, 1979, 100, 40, 6, 0, 0, 0, 0, 0, 0, 63085938, 0, 6308594, 1000000000, 0, 3726499996800, 836903, 743124612, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 6, 8, true, 12, 0, 12582898, 1048575, 1979, 100, 40, 6, 0, 0, 0, 0, 0, 0, 65416667, 0, 5451389, 1000000000, 0, 3792333331200, 9737985, 698925349, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 6, 8, true, 14, 0, 14680048, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 0, 109653663, 0, 7832405, 1000000000, 0, 256887897728, 57186773, 853104460, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 6, 8, true, 16, 0, 16777198, 1048575, 1979, 100, 10, 2, 0, 0, 0, 0, 0, 0, 16, 0, 1, 1000, 0, 222400, 2844288, 774040895, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 6, 8, true, 18, 0, 18874348, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 0, 72750000, 0, 4041667, 1000000000, 0, 24156000000000, 57515143, 982751583, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 6, 10, true, 11, 0, 11534323, 1048575, 1979, 100, 40, 6, 0, 0, 0, 0, 37287846, 37287846, 63492648, 0, 5772059, 1000000000, 0, 3767705873600, 6409339, 928181024, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 6, 10, true, 12, 0, 12582898, 1048575, 1979, 100, 20, 4, 0, 0, 0, 0, 0, 0, 64166667, 0, 5347223, 1000000000, 0, 964333332800, 6861302, 508324515, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 6, 10, true, 14, 0, 14680048, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 0, 109653663, 0, 7832405, 1000000000, 0, 256887897728, 34794782, 519063773, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 6, 10, true, 16, 0, 16777198, 1048575, 1979, 100, 10, 2, 0, 0, 0, 0, 0, 0, 16, 0, 1, 1000, 0, 222400, 2844288, 774040895, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩
+  ⟨6, 6, 8, true, 9, 0, 19, 2, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 0, 59460000, 0, 6606667, 1000000000, 0, 22903800000000, 873329, 960644310, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 6, 8, true, 10, 0, 10485748, 1048575, 1979, 100, 40, 6, 0, 0, 0, 0, 0, 0, 63085938, 0, 6308594, 1000000000, 0, 3726499996800, 640951, 639433962, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 6, 8, true, 12, 0, 12582898, 1048575, 1979, 100, 40, 6, 0, 0, 0, 0, 0, 0, 65416667, 0, 5451389, 1000000000, 0, 3792333331200, 13069966, 946777683, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 6, 8, true, 14, 0, 14680048, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 0, 109653663, 0, 7832405, 1000000000, 0, 256887897728, 61548755, 922309062, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 6, 8, true, 16, 0, 16777198, 1048575, 1979, 100, 10, 2, 0, 0, 0, 0, 0, 0, 16, 0, 1, 1000, 0, 222400, 2180374, 613883239, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 6, 8, true, 18, 0, 18874348, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 0, 72750000, 0, 4041667, 1000000000, 0, 24156000000000, 13445590, 230295573, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 6, 10, true, 11, 0, 11534323, 1048575, 1979, 100, 40, 6, 0, 0, 0, 0, 37287846, 37287846, 63492648, 0, 5772059, 1000000000, 0, 3767705873600, 123468, 18263311, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 6, 10, true, 12, 0, 12582898, 1048575, 1979, 100, 20, 4, 0, 0, 0, 0, 0, 0, 64166667, 0, 5347223, 1000000000, 0, 964333332800, 3330086, 249148909, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 6, 10, true, 14, 0, 14680048, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 0, 109653663, 0, 7832405, 1000000000, 0, 256887897728, 55387057, 829975877, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 6, 10, true, 16, 0, 16777198, 1048575, 1979, 100, 10, 2, 0, 0, 0, 0, 0, 0, 16, 0, 1, 1000, 0, 222400, 2180374, 613883239, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩
 ]
 
 theorem certsT3_0Block7_ok : certsT3_0Block7.all checkT3Entry = true := by decide +kernel
 
 def certsT3_0Block8 : List T3Cert := [
-  ⟨6, 6, 10, true, 18, 0, 18874348, 1048575, 1979, 100, 50, 7, 0, 0, 0, 0, 0, 0, 72000001, 0, 4000001, 1000000000, 0, 6090999980000, 56014081, 972598334, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 6, 12, true, 13, 0, 13631473, 1048575, 1979, 100, 20, 4, 0, 0, 0, 0, 28313756, 28313756, 65855264, 0, 5065790, 1000000000, 0, 969736839200, 18537271, 925137684, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 6, 12, true, 14, 0, 14680048, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 0, 109653663, 0, 7832405, 1000000000, 0, 256887897728, 35823217, 534405797, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 6, 12, true, 16, 0, 16777198, 1048575, 1979, 100, 10, 2, 0, 0, 0, 0, 0, 0, 16, 0, 1, 1000, 0, 222400, 2844288, 774040895, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 6, 12, true, 18, 0, 18874348, 1048575, 1979, 100, 40, 6, 0, 0, 0, 0, 0, 0, 71484375, 0, 3971355, 1000000000, 0, 3915000000000, 18318828, 321303799, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 6, 14, false, 0, 0, 15728623, 1048575, 1979, 100, 10, 6, 517414919, 86235820, 0, 0, 130000000, 86235820, 130000000, 0, 0, 1000000000, 0, 428000000000, 15896143, 510635370, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 6, 16, false, 0, 0, 17825773, 1048575, 1979, 100, 10, 3, 1061668, 176947, 2, 2, 55000003, 176947, 55000003, 2, 2, 1000000000, 2, 280999998800, 625218, 351474121, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 6, 18, false, 0, 0, 19922923, 1048575, 1979, 100, 10, 6, 780000000, 130000000, 0, 0, 130000001, 130000001, 130000000, 0, 0, 1000000000, 0, 428000000000, 29537951, 217714161, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨8, 2, 2, false, 0, 0, 10485748, 1048575, 1979, 100, 10, 2, 0, 0, 0, 0, 29, 29, 0, 0, 0, 1000, 0, 210700, 4798733, 723370160, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨8, 2, 3, false, 0, 0, 10485748, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 227118765, 0, 0, 32445538, 0, 1000000000, 0, 216857596160, 32907179, 845321855, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩
+  ⟨6, 6, 10, true, 18, 0, 18874348, 1048575, 1979, 100, 50, 7, 0, 0, 0, 0, 0, 0, 72000001, 0, 4000001, 1000000000, 0, 6090999980000, 49340263, 858843266, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 6, 12, true, 13, 0, 13631473, 1048575, 1979, 100, 20, 4, 0, 0, 0, 0, 28313756, 28313756, 65855264, 0, 5065790, 1000000000, 0, 969736839200, 2059660, 103569689, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 6, 12, true, 14, 0, 14680048, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 0, 109653663, 0, 7832405, 1000000000, 0, 256887897728, 65714171, 984727783, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 6, 12, true, 16, 0, 16777198, 1048575, 1979, 100, 10, 2, 0, 0, 0, 0, 0, 0, 16, 0, 1, 1000, 0, 222400, 2180374, 613883239, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 6, 12, true, 18, 0, 18874348, 1048575, 1979, 100, 40, 6, 0, 0, 0, 0, 0, 0, 71484375, 0, 3971355, 1000000000, 0, 3915000000000, 16677697, 293244273, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 6, 14, false, 0, 0, 15728623, 1048575, 1979, 100, 10, 6, 517414919, 86235820, 0, 0, 130000000, 86235820, 130000000, 0, 0, 1000000000, 0, 428000000000, 11084103, 359221636, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 6, 16, false, 0, 0, 17825773, 1048575, 1979, 100, 10, 3, 1061668, 176947, 2, 2, 55000003, 176947, 55000003, 2, 2, 1000000000, 2, 280999998800, 771705, 474358123, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 6, 18, false, 0, 0, 19922923, 1048575, 1979, 100, 10, 6, 780000000, 130000000, 0, 0, 130000001, 130000001, 130000000, 0, 0, 1000000000, 0, 428000000000, 74897369, 553181525, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨8, 2, 2, false, 0, 0, 10485748, 1048575, 1979, 100, 10, 2, 0, 0, 0, 0, 29, 29, 0, 0, 0, 1000, 0, 210700, 299581, 45970893, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨8, 2, 3, false, 0, 0, 10485748, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 227118765, 0, 0, 32445538, 0, 1000000000, 0, 216857596160, 33212605, 859802466, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩
 ]
 
 theorem certsT3_0Block8_ok : certsT3_0Block8.all checkT3Entry = true := by decide +kernel

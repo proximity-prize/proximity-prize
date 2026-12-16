@@ -9,8 +9,8 @@ set_option maxRecDepth 8000
 /-- The final projection for the P branch. -/
 theorem pc_enough47 {x : ℕ → ℚ} {z : ℚ} (row : DegreeRows x)
     (hz : z ≤ x 8)
-    (short39 : 1000*x 1+1310*(2*x 4+x 5) ≤ 300469000+1195*x 6)
-    (tight42 : 1000*x 1+1317*(x 4+x 5) ≤ 301644000+1142*x 6)
+    (short39 : 1000*x 1+1310*(2*x 4+x 5) ≤ 301115000+1195*x 6)
+    (tight42 : 1000*x 1+1317*(x 4+x 5) ≤ 302325000+1142*x 6)
     (ri : wall1RowI x) (cor : wall1Correction x) (le : lossE x)
     (ar : Prows45 (x 14) ((x 18 - x 19) / 2) (x 10) (x 17 + x 15 - x 19) (x 15 - 2 * x 19)
       (x 4 + x 5) (x 5) (x 6)) : False := by

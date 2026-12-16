@@ -16,11 +16,6 @@ namespace ProximityPrize.SubmissionBinaryLower.BetaKernel.NonzeroP0
 
 
 
-theorem fourth_factor_monotone (H g : ℚ) (hH : 32 ≤ H) (hg : 0 ≤ g) :
-    (31 / 32 : ℚ) * g ≤ ((H - 1) / H) * g := by
-  have Hpos : 0 < H := by linarith
-  have factor : (31 / 32 : ℚ) ≤ (H - 1) / H := (le_div_iff₀ Hpos).2 (by linarith)
-  exact mul_le_mul_of_nonneg_right factor hg
 
 structure Assignment where
   «t» : ℚ

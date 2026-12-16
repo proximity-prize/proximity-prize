@@ -1,5 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.PackOfFourthMoveCharge47
-import ProximityPrize.SubmissionBinaryLower.GroupOfEBook45
+import ProximityPrize.SubmissionBinaryLower.PackOfJEApply45
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 set_option autoImplicit false
 set_option Elab.async false

@@ -72,9 +72,9 @@ private theorem finalize {x y u v W R C cheap paid:ℕ} {ct dt:ℤ}
     (p:(v:ℤ)+2*(((W:ℤ)-R)+C+dt)+ct<(u:ℤ)) :
     W+C+(cheap+paid)+y< x+R := by omega
 
-theorem surplus (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5550000)
+theorem surplus (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5551000)
     (height:mixed q f.F≤42*q) (lower:5*q≤ mixed q f.F) (kcap:∀i,f.k i≤3)
-    (small:count f.k 0+count f.k 1+count f.k 3+exceptional f≤60000)
+    (small:count f.k 0+count f.k 1+count f.k 3+exceptional f≤90000)
     (U:Finset I) (S:Finset K) (P:K→ K[X]) (t:K[X]) (p:Data f U S P t)
     (u1:∀i∈U,f.k i=1) (ed:p.E.natDegree=U.card) (dd:p.D.natDegree+p.E.natDegree≤ t.natDegree)
     (L B o d:ℕ) (E:Type) [Fintype E] (cheap:(2:ℤ)*Fintype.card E≤ graphBill q o d)
@@ -95,7 +95,7 @@ theorem surplus (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5550000)
     let W:=workload f U L t.natDegree B
     have hpos:=positive f hq wfLo U L t.natDegree B o d height lower _ (part f kcap) pass
     have hT : H ≤ T := height.trans (Nat.mul_le_mul_right q (by decide))
-    have hRegLo:2030000≤(regular f).card:=by have:=part f kcap;omega
+    have hRegLo:2007000≤(regular f).card:=by have:=part f kcap;omega
     have hd:1048575*13537≤ W ∧ 1048575*13532≤ W-f.WF ∧ f.WF≤ W := by
       unfold W workload gate2Weight A48
       omega

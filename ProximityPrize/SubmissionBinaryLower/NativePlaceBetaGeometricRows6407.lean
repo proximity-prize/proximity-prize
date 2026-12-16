@@ -432,29 +432,7 @@ theorem native_beta_exterior_orders_and_poles {D : KerD45Data} {S : KerD45Syzygy
   obtain ⟨liftY,flat,row,poles⟩ := native_beta_exterior_orders_and_pole_bounds data bn qn p2 q2 r2 x outside
   exact ⟨liftY,flat,row,fun t p => (poles t p).to_class row.middle_nonnegative p row.source_order⟩
 
-theorem native_beta_exterior_off_numerator_pole_bound {D : KerD45Data} {S : KerD45Syzygy D} {p q r : K[X]}
-    (data : NativeFlatBetaData S p q r) (bn : D.gj 1≠0) (qn : q≠0)
-    (p2 : p^2=(D.gj 2*D.gj 0).derivative) (q2 : q^2=(D.gj 2*D.gj 1).derivative)
-    (r2 : r^2=(D.gj 1*D.gj 0).derivative) (x : L)
-    (outside : ∀ i : BinaryIRSProfile.Index, jK (BinaryIRSProfile.domain i)≠x)
-    (away : (data.d.map jK).rootMultiplicity x=0) (pole : ord x (extend jK data.R)<0) :
-    BetaExteriorPoleBound (((D.gj 2).map jK).rootMultiplicity x) (((D.gj 1).map jK).rootMultiplicity x)
-      (ord x (extend jK data.R)) ((data.source.map jK).rootMultiplicity x) := by
-  obtain ⟨_,_,_,h⟩ := native_beta_exterior_orders_and_pole_bounds data bn qn p2 q2 r2 x outside
-  exact h away pole
 
-theorem native_beta_exterior_orders {D : KerD45Data} {S : KerD45Syzygy D} {p q r : K[X]}
-    (data : NativeFlatBetaData S p q r) (bn : D.gj 1≠0) (qn : q≠0)
-    (p2 : p^2=(D.gj 2*D.gj 0).derivative) (q2 : q^2=(D.gj 2*D.gj 1).derivative)
-    (r2 : r^2=(D.gj 1*D.gj 0).derivative) (x : L)
-    (outside : ∀ i : BinaryIRSProfile.Index, jK (BinaryIRSProfile.domain i)≠x) :
-    ∃ liftY : L[X], liftY.derivative=0 ∧
-      BetaExteriorOrders (((D.gj 2).map jK).rootMultiplicity x) (((D.gj 1).map jK).rootMultiplicity x)
-        (ord x (extend jK data.R)) ((data.d.map jK).rootMultiplicity x)
-        ((data.source.map jK).rootMultiplicity x) ((q.map jK).rootMultiplicity x)
-        (ord x (extend jK data.rootK)) (-ord x (extend jK (planeValue S)+J liftY)) := by
-  obtain ⟨liftY,flat,row,_⟩ := native_beta_exterior_orders_and_poles data bn qn p2 q2 r2 x outside
-  exact ⟨liftY,flat,row⟩
 
 end Native
 

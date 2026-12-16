@@ -1,11 +1,547 @@
-import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionInfinity6434
-import ProximityPrize.SubmissionBinaryLower.GroupOfCrossCompanionPayer6432
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthProjectiveGrid47
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthCollisionMove47
-import ProximityPrize.SubmissionBinaryLower.GroupOfFourthTNormalize47
+import ProximityPrize.SubmissionBinaryLower.PackOfFourthTVal47
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthQuinticCap47
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthQuinticBase47
+import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionInfinity6434
+import ProximityPrize.SubmissionBinaryLower.GroupOfCrossCompanionPayer6432
 set_option Elab.async false
+
+section
+set_option Elab.async false
+namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
+open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
+open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
+open B6407HomogeneousShear (reduced_coprime)
+open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B6407P0Profile
+open B6407ProfileTowerMinors
+open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+open scoped Classical BigOperators
+set_option autoImplicit false
+set_option maxHeartbeats 2400000
+set_option maxRecDepth 6300
+set_option Elab.async false
+local notation "K" => BinaryIRSProfile.Field
+local notation "I" => BinaryIRSProfile.Index
+local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
+local notation (priority := high) "X" => Polynomial.X
+
+variable {D : KerD45Data}
+
+
+attribute [local irreducible] Ndom
+open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
+open B6407Prefix
+section
+namespace Family47
+variable {S : Finset K} {q : ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
+variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
+
+noncomputable section
+namespace LinearJet.Pencil.Reduced
+open Anchor47
+variable {B:K→ K[X]}
+
+
+namespace Equiv
+variable (u:v.Equiv w) {U:Finset K}
+open B6407Prefix.Sphere47
+
+theorem shift_contact47 (x:Pin f w g P Az) {a y:K} (ha:a∈u.V) (hy:y∈u.V) :
+    p.con w a (u.shift47 a y) (u.denom y)=0 := by
+  have E:=u.pull a ha (u.numer y) (u.denom y)
+  rw [u.imagecon x hy,mul_zero,u.shift_compose47 a y] at E
+  exact (mul_eq_zero.mp ((mul_eq_zero.mp (show
+    j.h u.z^2*(u.denom u.z^6*p.con w a (u.shift47 a y) (u.denom y))=0 by
+    rw [←p.con_mul]
+    exact E)).resolve_left (pow_ne_zero 2 (j.hn u.z u.hz.mem)))).resolve_left (pow_ne_zero 6 u.dn0)
+
+theorem joint_comp47 (a₀:K) (hq:q=1∨q=2) (rt:IsCoprime (p.r a₀) v.t) {a b:K} (ne:a≠b) :
+    IsCoprime v.t (u.shift47 a₀ a*p.r b-u.shift47 a₀ b*p.r a) := by
+  have ee : u.shift47 a₀ a*p.r b-u.shift47 a₀ b*p.r a=p.r a₀*u.det47 a b := by
+    apply mul_right_cancel₀ v.tn
+    rw [sub_eq_add_neg,CharTwo.neg_eq,add_mul,mul_assoc,mul_assoc]
+    exact (u.shift_cross47 a₀ a b).trans (by unfold denom;ring)
+  rw [ee]
+  apply rt.symm.mul_right
+  have h : IsUnit (C (a^q)+C (b^q)) := by
+    have e:=(zc47_unit hq ne)
+    unfold zc47 at e
+    rw [sub_eq_add_neg,CharTwo.neg_eq,←add_pow_char _ _ 2,pow_two] at e
+    exact isUnit_of_mul_isUnit_left e
+  have c:IsCoprime v.t (C (a^q)+C (b^q)) := by
+    obtain ⟨x,hx⟩:=isUnit_iff_exists_inv.mp h
+    exact ⟨0,x,by rw [zero_mul,zero_add,mul_comm,hx]⟩
+  have e:u.det47 a b=(C (a^q)+C (b^q))*v.V+v.t*(w.P a*p.r b+w.P b*p.r a) := by
+    unfold det47 denom
+    change _+((C (a^q)+C (b^q))*v.V)=_
+    ring
+  rw [e]
+  exact (c.mul_right v.cop).add_mul_left_right _
+theorem joint_charge47 (x:Pin f w g P Az) {a₀:K} (h₀:a₀∈u.V) (hq:q=1∨q=2) (rt:IsCoprime (p.r a₀) v.t) :
+    v.t^3∣w.M2 a₀ ∧ v.t∣w.M1 a₀ ∧ ∃A B:K[X],f.a a₀=v.t^4*A ∧ f.H*f.b a₀=v.t^2*B ∧
+      v.t∣v.t.derivative*A ∧ v.t∣v.t.derivative*B ∧ v.t∣v.t.derivative*f.c a₀ := by
+  let d:=x.d a₀ (u.good a₀ h₀).mem
+  obtain ⟨A,pa⟩ : v.t^4∣f.a a₀ := by rw [j.ea _ (u.good a₀ h₀).mem];exact dvd_mul_of_dvd_right v.at4 _
+  obtain ⟨B,pb⟩ : v.t^2∣f.H*f.b a₀ := by
+    rw [p.br _ (u.good a₀ h₀).mem]
+    exact dvd_mul_of_dvd_right (dvd_mul_of_dvd_left (dvd_mul_of_dvd_right (g_dvd v) _) _) _
+  have l : 7≤ u.V.card:=le_trans (by decide) u.size
+  let e : Fin 7 ↪ ↥u.V := (Fin.castLEEmb l).trans (Fintype.equivFinOfCardEq (Fintype.card_coe u.V)).symm.toEmbedding
+  let z:=fun l:Fin 7=>(e l).val
+  let m:=fun l:Fin 7=>u.shift47 a₀ (z l)
+  let n:=fun l:Fin 7=>p.r (z l)
+  have cop (i l:Fin 7) (h:i≠l) : IsCoprime (v.t^5) (m l*n i-m i*n l) := by
+    exact (u.joint_comp47 a₀ hq rt (fun w=>h (e.injective (Subtype.ext w.symm)))).pow_left
+  have ok (i:Fin 7) := T47.divis d.D v.t A B m n i
+    ((x.a a₀ (u.good a₀ h₀).mem).symm.trans pa) ((x.b a₀ (u.good a₀ h₀).mem).symm.trans pb)
+    ((x.cform p a₀ (u.good a₀ h₀).mem _ _).symm.trans (u.shift_contact47 x h₀ (e i).property))
+  have sols:=T47.solve m n _ _ cop ok
+  have one (R:K[X]) (h:v.t^5∣v.t^4*R) : v.t∣R :=
+    (mul_dvd_mul_iff_left (pow_ne_zero 4 v.tn)).mp (by rwa [←pow_succ])
+  refine ⟨?_,?_,A,B,pa,pb,one _ (sols 5),one _ (sols 3),?_⟩
+  · rw [x.m2 a₀ (u.good a₀ h₀).mem]
+    exact (mul_dvd_mul_iff_left (pow_ne_zero 2 v.tn)).mp (by rw [←pow_add];exact sols 4)
+  · rw [x.m1 a₀ (u.good a₀ h₀).mem]
+    exact one _ (sols 2)
+  · rw [x.c a₀ (u.good a₀ h₀).mem]
+    exact one _ (sols 1)
+
+end Equiv
+
+end LinearJet.Pencil.Reduced
+end
+end Family47
+end
+section
+namespace Family47
+variable {S : Finset K} {q : ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
+variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
+
+noncomputable section
+namespace LinearJet.Pencil.Reduced
+open Anchor47
+variable {B:K→ K[X]}
+
+
+namespace Equiv
+variable {U:Finset K}
+theorem joint_param47 (hq:q=1∨q=2) (win:ResidualWindow g) (a b:ℕ) (T:Finset K) :
+    Span47.Param47 T 84 (fun z=>((g.F.coeff a).coeff b).map (evalRingHom z)) := by
+  intro k
+  refine ⟨((g.F.coeff a).coeff b).coeff k,?_,?_⟩
+  · by_cases zero : ((g.F.coeff a).coeff b).coeff k=0
+    · simp [zero]
+    have h:=(mixed_le_iff q (42*q) g.F).mp win.height a b k zero
+    rcases hq with rfl|rfl <;> omega
+  · intro z hz
+    rw [Polynomial.coeff_map]
+    rfl
+
+theorem joint_special47 {z:K} {V:K[X]} {A:Finset I} (d:NativeAt g z V A) (j:Fin 3) :
+    d.D.gj j=((g.F.coeff 1).coeff (2*j.val)).map (evalRingHom z) ∧
+    Mi d.D j=((g.F.coeff 0).coeff (2*j.val)).map (evalRingHom z) := by
+  constructor
+  · have eq : d.D.f1=(evalZContact g.F z).coeff 1 := by rw [←d.contact]; unfold KerD45Data.f1; rfl
+    rw [←d.D.f1_coeff_even,eq]
+    simp only [evalZContact,Polynomial.coeff_map,Polynomial.coe_mapRingHom]
+  · have eq : d.D.f0=(evalZContact g.F z).coeff 0 := by rw [←d.contact]; unfold KerD45Data.f0; rfl
+    rw [Mi,←d.D.f0_coeff_even,eq]
+    simp only [evalZContact,Polynomial.coeff_map,Polynomial.coe_mapRingHom]
+
+end Equiv
+
+end LinearJet.Pencil.Reduced
+end
+end Family47
+end
+end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
+end
+
+section
+set_option Elab.async false
+namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
+open Polynomial B6401ContactKerD B6401KerDOrders
+open scoped Classical BigOperators
+set_option autoImplicit false
+set_option maxHeartbeats 3500000
+set_option maxRecDepth 5500
+local notation (priority := high) "X" => Polynomial.X
+
+variable {L:Type*} [Field L] [CharP L 2]
+
+open Quintic47 (dot Pos spread dot_pos square)
+section
+namespace Light47
+noncomputable section
+variable {I J:Type*} (S:Finset I) (Q:Finset J) (f:I→ J→ℝ)
+
+def phi (s x:ℝ):=x^2*(x-s)*(x+s)^2
+
+theorem upper (s:ℝ) (sn:0≤ s) (sl:s≤600)
+    (diag:∀i∈S,dot Q f i i≤610000)
+    (pair:∀i∈S,∀j∈S,i≠j→ dot Q f i j≤ s) :
+    (∑i∈S,∑j∈S,phi s (dot Q f i j)) ≤ (S.card:ℝ)*(610000^3*610600^2) := by
+  have hp (i:I) (hi:i∈S) : (∑j∈S,phi s (dot Q f i j))≤610000^3*610600^2 := by
+    calc
+      _ ≤ ∑j∈S,if i=j then (610000:ℝ)^3*610600^2 else 0 := by
+        refine Finset.sum_le_sum fun j hj=>?_
+        unfold phi
+        split_ifs with h
+        · subst j
+          have a := diag i hi
+          have b : 0≤ dot Q f i i:=Finset.sum_nonneg fun _ _=>mul_self_nonneg _
+          refine mul_le_mul ?_ ?_ (sq_nonneg _) (by norm_num)
+          · calc
+              _ ≤ dot Q f i i^2*dot Q f i i := mul_le_mul_of_nonneg_left (by linarith) (sq_nonneg _)
+              _ = dot Q f i i ^3 := by ring
+              _ ≤ _ := pow_le_pow_left₀ b a _
+          · exact pow_le_pow_left₀ (by linarith) (by linarith) _
+        · exact mul_nonpos_of_nonpos_of_nonneg
+            (mul_nonpos_of_nonneg_of_nonpos (sq_nonneg _) (sub_nonpos.mpr (pair _ hi _ hj h)))
+            (sq_nonneg _)
+      _ = _ := by simp [hi]
+  simpa only [Finset.sum_const,nsmul_eq_mul] using Finset.sum_le_sum hp
+
+theorem lower (T:Finset J) (sub:T⊆Q) (count:T.card≤2097152)
+    (D:ℝ) (diag:∀i∈S,dot T f i i=D)
+    (s:ℝ) (sn:0≤ s) (sq:0≤3*D^2-2097154*s^2) :
+    (3*D^2-2097154*s^2)*s*((S.card:ℝ)^2*D^2) ≤
+      2097152*2097154*(∑i∈S,∑j∈S,phi s (dot Q f i j)) := by
+  let G:=dot Q f
+  let A (i j:I) := 2097154*G i j^3-3*D^2*G i j
+  have ap : Pos S A:=spread S Q f T sub count D diag
+  have ga:=ap.times S Q f
+  have tg:=ga.times S Q f
+  have cg:=((dot_pos S Q f).times S Q f).times S Q f
+  let e:=3*D^2-2097154*s^2
+  have eq (i j:I) : 2097154*phi s (G i j) =
+      A i j*G i j*G i j+s*(A i j*G i j)+e*(G i j*G i j*G i j)+e*s*(G i j)^2 := by
+    unfold A e phi
+    ring
+  have gt := tg (fun _=>1)
+  have gs := ga (fun _=>1)
+  have ct := cg (fun _=>1)
+  simp only [one_mul] at gt gs ct
+  have slice : e*s*(∑i∈S,∑j∈S,G i j^2) ≤ 2097154*(∑i∈S,∑j∈S,phi s (G i j)) := by
+    conv_rhs => rw [Finset.mul_sum]; enter [2,i]; rw [Finset.mul_sum]
+    simp only [eq,Finset.sum_add_distrib,←Finset.mul_sum]
+    exact le_add_of_nonneg_left (add_nonneg (add_nonneg gt (mul_nonneg sn gs)) (mul_nonneg sq ct))
+  have base:=square S Q f T sub count D diag
+  have cost : 0≤ e*s:=mul_nonneg sq sn
+  have bound:=mul_le_mul_of_nonneg_left base cost
+  change e*s*_ ≤ 2097152*2097154*(∑i∈S,∑j∈S,phi s (G i j))
+  unfold G at *
+  linarith only [bound,slice]
+
+end
+end Light47
+
+namespace Light47
+noncomputable section
+variable {I J:Type*} (S:Finset I) (Q:Finset J)
+
+def level (B:ℕ) (D s:ℝ) : Prop :=
+  0< D ∧ 0≤ s ∧ s≤600 ∧ 0≤3*D^2-2097154*s^2 ∧
+  2097152*2097154*(610000^3*610600^2) <
+    (3*D^2-2097154*s^2)*s*D^2*B
+
+theorem size (f:I→ J→ℝ) (T:Finset J) (sub:T⊆Q) (count:T.card≤2097152)
+    (D s:ℝ) (B:ℕ) (hl:level B D s)
+    (diag:∀i∈S,dot T f i i=D)
+    (top:∀i∈S,dot Q f i i≤610000)
+    (pair:∀i∈S,∀j∈S,i≠j→ dot Q f i j≤ s) :
+    S.card≤ B := by
+  obtain ⟨dn,sn,sl,qp,crit⟩:=hl
+  have ub:=upper S Q f s sn sl top pair
+  have lb:=lower S Q f T sub count D diag s sn qp
+  by_contra fail
+  have cap:(B:ℝ)< S.card:=by exact_mod_cast not_le.mp fail
+  rcases Nat.eq_zero_or_pos S.card with z|hz
+  · omega
+  have pz : 0<(S.card:ℝ) := by exact_mod_cast hz
+  have below:=mul_lt_mul_of_pos_right crit (show 0<(S.card:ℝ) by linarith)
+  have above:=mul_le_mul_of_nonneg_left cap.le (show 0≤(3*D^2-2097154*s^2)*s*D^2*S.card
+    from mul_nonneg (mul_nonneg (mul_nonneg qp sn) (sq_nonneg _)) (by positivity))
+  linarith only [ub,lb,below,above]
+
+theorem scale (f:I→ J→ℤ) (T:Finset J) (sub:T⊆Q) (count:T.card≤2097152)
+    (D s:ℤ) (B:ℕ) (hl:level B ((D:ℝ)/10000000000) ((s:ℝ)/10000000000))
+    (diag:∀i∈S,D≤ Sphere47.gram T f i i)
+    (top:∀i∈S,Sphere47.gram Q f i i≤6100000000000000)
+    (pair:∀i∈S,∀j∈S,i≠j→ Sphere47.gram Q f i j≤ s) :
+    S.card≤ B := by
+  let c (i:I) := Real.sqrt ((D:ℝ)/(Sphere47.gram T f i i:ℝ))
+  let p (i:I) (j:J):=c i*(f i j:ℝ)/100000
+  have pos (i:I) (hi:i∈S) : 0<(Sphere47.gram T f i i:ℝ) := by
+    have d:0<(D:ℝ):=by linarith only [hl.1]
+    have b : (D:ℝ)≤(Sphere47.gram T f i i:ℝ):=by exact_mod_cast diag i hi
+    linarith
+  have le (i:I) (hi:i∈S): c i≤1 := by
+    apply Real.sqrt_le_one.mpr
+    rw [div_le_iff₀ (pos i hi),one_mul]
+    exact_mod_cast diag i hi
+  have nonneg (i:I):0≤ c i:=Real.sqrt_nonneg _
+  have eq (R:Finset J) (i j:I) :
+      dot R p i j=c i*c j*(Sphere47.gram R f i j:ℝ)/10000000000 := by
+    unfold dot p Sphere47.gram
+    push_cast
+    rw [Finset.mul_sum,Finset.sum_div]
+    exact Finset.sum_congr rfl fun k _=>by ring
+  have scaled (x m:ℝ) (i j:I) (hi:i∈S) (hj:j∈S) (mn:0≤ m)
+      (xm:x≤ m*10000000000) : c i*c j*x/10000000000≤ m := by
+    rw [div_le_iff₀ (by norm_num : (0:ℝ)<10000000000)]
+    exact (mul_le_mul_of_nonneg_left xm (mul_nonneg (nonneg i) (nonneg j))).trans
+      (mul_le_of_le_one_left (by positivity)
+        (mul_le_one₀ (le i hi) (nonneg j) (le j hj)))
+  apply size S Q p T sub count _ _ _ hl
+  · intro i hi
+    have d:0<(D:ℝ):=by linarith only [hl.1]
+    have t:=pos i hi
+    rw [eq,←sq]
+    unfold c
+    rw [Real.sq_sqrt (by positivity),div_mul_cancel₀ _ t.ne']
+  · intro i hi
+    rw [eq]
+    apply scaled _ _ _ _ hi hi (by norm_num)
+    norm_num
+    exact_mod_cast top i hi
+  · intro i hi j hj ne
+    rw [eq]
+    apply scaled _ _ _ _ hi hj hl.2.1
+    rw [div_mul_cancel₀ _ (by norm_num : (10000000000:ℝ)≠0)]
+    exact_mod_cast pair i hi j hj ne
+
+end
+end Light47
+
+namespace Light47
+noncomputable section
+variable {I J:Type*} (S:Finset I) (Q:Finset J)
+
+private theorem num (D s u b k:ℝ) (B:ℕ)
+    (du:D=435500-0.5*u) (su:s=b-0.0007*u) (n:0≤ u) (l:u≤57222)
+    (lo:380≤ b) (hi:b≤530)
+    (cn:0≤ k) (c0:k≤3*435500^2-2097154*b^2)
+    (c1:k≤3*(435500-0.5*57222)^2-2097154*(b-0.0007*57222)^2)
+    (big:2097152*2097154*(610000^3*610600^2)< k*(b-41)*406000^2*(B:ℝ)) :
+    level B D s := by
+  have a:406000≤ D:=by linarith
+  have hb:0≤ b-41:=by linarith
+  have hbs:b-41≤ s:=by linarith
+  have c:k≤3*D^2-2097154*s^2 := by
+    rw [du,su]
+    linarith only [mul_le_mul_of_nonneg_left c0 (sub_nonneg.mpr l),mul_le_mul_of_nonneg_left c1 n,
+      mul_nonneg n (sub_nonneg.mpr l)]
+  refine ⟨by linarith,by linarith,by linarith,by linarith,?_⟩
+  have p := mul_le_mul c hbs hb (by linarith)
+  have q:=mul_le_mul p (pow_le_pow_left₀ (by norm_num) a 2) (by positivity) (le_trans (mul_nonneg cn hb) p)
+  exact lt_of_lt_of_le big (mul_le_mul_of_nonneg_right q (by positivity))
+
+
+def Tier (s:ℤ) (B:ℕ) : Prop :=
+  (s=516 ∧ 489000000000000000≤ B) ∨
+  (s=510 ∧ 489000000000000000≤ B) ∨
+  (s=501 ∧ 274000000000000000≤ B) ∨
+  (s=486 ∧ 164000000000000000≤ B) ∨
+  (s=452 ∧ 93000000000000000≤ B) ∨
+  (s=427 ∧ 66000000000000000≤ B)
+
+private theorem level_num (u s:ℤ) (B:ℕ) (n:0≤ u) (l:u≤57222) (t:Tier s B) :
+    level B (((4355000000000000-5000000000*u:ℤ):ℝ)/10000000000)
+      (((s*10000000000-7000000*u:ℤ):ℝ)/10000000000) := by
+  have p : 0≤(u:ℝ):=by exact_mod_cast n
+  have q : (u:ℝ)≤57222:=by exact_mod_cast l
+  rcases t with ⟨rfl,z⟩|⟨rfl,z⟩|⟨rfl,z⟩|⟨rfl,z⟩|⟨rfl,z⟩|⟨rfl,z⟩
+  · have c : (489000000000000000:ℝ)≤(B:ℝ):=by exact_mod_cast z
+    apply num _ _ u 516 10600000000 B (by push_cast;ring) (by push_cast;ring) p q <;> first | norm_num1; done | linarith only [c]
+  · have c : (489000000000000000:ℝ)≤(B:ℝ):=by exact_mod_cast z
+    apply num _ _ u 510 23500000000 B (by push_cast;ring) (by push_cast;ring) p q <;> first | norm_num1; done | linarith only [c]
+  · have c : (274000000000000000:ℝ)≤(B:ℝ):=by exact_mod_cast z
+    apply num _ _ u 501 42500000000 B (by push_cast;ring) (by push_cast;ring) p q <;> first | norm_num1; done | linarith only [c]
+  · have c : (164000000000000000:ℝ)≤(B:ℝ):=by exact_mod_cast z
+    apply num _ _ u 486 73600000000 B (by push_cast;ring) (by push_cast;ring) p q <;> first | norm_num1; done | linarith only [c]
+  · have c : (93000000000000000:ℝ)≤(B:ℝ):=by exact_mod_cast z
+    apply num _ _ u 452 140500000000 B (by push_cast;ring) (by push_cast;ring) p q <;> first | norm_num1; done | linarith only [c]
+  · have c : (66000000000000000:ℝ)≤(B:ℝ):=by exact_mod_cast z
+    apply num _ _ u 427 161000000000 B (by push_cast;ring) (by push_cast;ring) p q <;> first | norm_num1; done | linarith only [c]
+
+theorem cardinal (f:I→ J→ℤ) (T:Finset J) (sub:T⊆Q) (count:T.card≤2097152)
+    (s:ℤ) (B:ℕ) (tier:Tier s B) (u:ℤ) (n:0≤ u) (l:u≤57222)
+    (diag:∀i∈S,4355000000000000-5000000000*u≤ Sphere47.gram T f i i)
+    (top:∀i∈S,Sphere47.gram Q f i i≤6100000000000000)
+    (pair:∀i∈S,∀j∈S,i≠j→ Sphere47.gram Q f i j≤ s*10000000000-7000000*u) :
+    S.card≤ B := by
+  exact scale S Q f T sub count _ _ _ (level_num u s B n l tier) diag top pair
+
+end
+end Light47
+end
+end ProximityPrize.SubmissionBinaryLower.B6407Prefix
+end
+
+section
+set_option Elab.async false
+namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
+open Polynomial B6401ContactKerD B6401KerDOrders B6407Table4Common B6401Params
+open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+open N47
+open scoped Classical BigOperators
+set_option autoImplicit false
+set_option maxHeartbeats 3200000
+set_option maxRecDepth 5600
+local notation "K" => BinaryIRSProfile.Field
+local notation "I" => BinaryIRSProfile.Index
+local notation "L" => AlgebraicClosure K
+local notation (priority := high) "X" => Polynomial.X
+
+variable {D:KerD45Data}
+
+open B6430Wall1R B6407NativePlace B6407NativePlace.Fourth47 B6407NativePlace.Fourth47.Family47
+attribute [local irreducible] Ndom
+open B6407NativePlace.Fourth47.Projective47 (zcop zmap zapply)
+variable {U:Finset K} {P S:K→ K[X]} {r t u g:K[X]} {ix loss:ℕ}
+
+section
+namespace Graph47
+noncomputable section
+variable (a:Graph47 D U P S r t u g ix loss)
+variable {M:Finset L} 
+
+namespace Ledger
+variable (b:Ledger U D P S r t u g ix) (w:Ground M U D P S r t u g)
+
+
+def tier (D:KerD45Data) (s:ℤ) (B:ℕ) : Prop :=
+  (s=270 ∧ 90000000000≤ B) ∨ Quintic47.Tier s B ∨ (bad D≤24000 ∧ Light47.Tier s B)
+
+include a b w
+theorem mass (ct:ChartNative47 D) (ar:Area D)
+    (span:3*(r.natDegree+t.natDegree+ix)+2*loss≤ min 20000 (12000+2*(D.n0+D.n1)))
+    (s:ℤ) (B:ℕ) (sl:s≤516) (ts:tier D s B)
+    (ok:rate D t r.natDegree t.natDegree u.natDegree ix loss s) :
+    U.card≤ B+7251 := by
+  let V:=U.filter fun j=>good D P S t j≤1480000
+  let W:=U.filter fun j=>¬good D P S t j≤1480000
+  have split:V.card+W.card=U.card:=Finset.card_filter_add_card_filter_not ..
+  have up:=b.top a w ct ok ar span sl
+  have edge:=b.side a w ct ok
+  have hi:W.card≤7251:=by
+    apply Quintic47.high W (b.sites M) b.row
+    · exact fun i hi=>(up i (Finset.mem_filter.mp hi).1).1
+    intro i hi j hj ne
+    obtain ⟨im,ip⟩:=Finset.mem_filter.mp hi
+    obtain ⟨jm,jp⟩:=Finset.mem_filter.mp hj
+    exact (edge i im j jm ne).2 sl (not_le.mp ip) (not_le.mp jp)
+  have lo:V.card≤ B:=by
+    have regular:=(reg_card ar).2
+    have bound:(targets D).card≤2097152:=Finset.card_image_le.trans regular
+    have small:(bad D:ℤ)≤57222:=by exact_mod_cast (show bad D≤57222 from le_trans (bad_cap ar) (by decide))
+    have lower (j:K) (hj:j∈V) :=b.diag j (Finset.mem_filter.mp hj).1 (Finset.mem_filter.mp hj).2
+    have upper (j:K) (hj:j∈V):=up j (Finset.mem_filter.mp hj).1
+    have pair (i:K) (hi:i∈V) (j:K) (hj:j∈V) (ne:i≠j):=
+      (edge i (Finset.mem_filter.mp hi).1 j (Finset.mem_filter.mp hj).1 ne).1
+    rcases ts with ⟨eq,bb⟩|t|⟨low,t⟩
+    · subst s
+      exact le_trans (Cubic49.cardinal V _ b.row _ (b.sub w) bound (bad D) (by lia) (by lia) lower
+        (fun i hi=>(upper i hi).1.trans (by decide)) pair) bb
+    · exact Quintic47.cardinal V _ b.row _ (b.sub w) bound s B t (bad D) (by lia) small lower
+        (fun i hi=>(upper i hi).1) pair
+    · exact Light47.cardinal V _ b.row _ (b.sub w) bound s B t (bad D) (by lia) small lower
+        (fun i hi=>(upper i hi).2 low) pair
+  lia
+
+end Ledger
+
+end
+end Graph47
+end
+section
+namespace Graph47
+noncomputable section
+variable (a:Graph47 D U P S r t u g ix loss)
+
+theorem ready_zero (ct:ChartNative47 D) : InfReady D 0 := by
+  have gl : ∀j:Fin 3,D.gj j ≠ 0 →
+      (D.gj j).natDegree+2*j.val*1048575≤ N47.H D := by
+    intro j n
+    have eq:(h D).coeff (2*j.val)=(D.gj j).map ι:= by
+      rw [h,coeff_map,D.f1_coeff_even]
+      rfl
+    have m:(h D).coeff (2*j.val)≠0:=eq.symm ▸ (map_ne_zero n (f:=ι))
+    have lw:=ct.hw _ m
+    rw [eq,natDegree_map] at lw
+    exact lw
+  have w:5242875≤ D.W_F+1:=D.hWF_lo
+  apply infReady47 ct (by decide)
+  · have two:=gl 2 D.g2_ne_zero
+    change (D.gj 2).natDegree+4*1048575≤ D.W_F-1048574 at two
+    omega
+  by_cases n:D.gj 1=0
+  · rw [n,natDegree_zero]
+    omega
+  have one:=gl 1 n
+  change (D.gj 1).natDegree+2*1048575≤ D.W_F-1048574 at one
+  omega
+
+theorem scalar (inj:Set.InjOn P U) (deg:∀y∈U,(P y).natDegree≤1048575)
+    (graph:∀y∈U,D.f0.eval (P y)=D.f1.eval (P y)*(P y).derivative ∧ D.f1.eval (P y)≠0)
+    (fits:∀y∈U,1479141≤(fitsProjective47 D (P y) 1 1).card+loss) :
+    Graph47 D U P (fun _=>1) 1 1 1 1 0 loss := by
+  refine ⟨one_ne_zero,one_ne_zero,one_ne_zero,one_ne_zero,one_dvd _,one_dvd _,
+    isCoprime_one_left,isCoprime_one_left,by simp,by simp,by simp,?_,?_,?_,?_,?_,?_,?_,?_⟩
+  · intro j hj
+    exact ⟨one_ne_zero,le_rfl,isCoprime_one_left,isCoprime_one_left,isCoprime_one_left,isCoprime_one_left⟩
+  · exact fun _ _=>isCoprime_one_right
+  · simpa only [natDegree_one,add_zero] using deg
+  · intro j hj
+    obtain ⟨e,n⟩:=graph j hj
+    rw [one_mul,cOne,hOne,e,mul_comm (P j).derivative,CharTwo.add_self_eq_zero]
+    exact ⟨rfl,n⟩
+  · exact fun j _=>⟨liftH D (P j) (1*1),by simp,isCoprime_one_right⟩
+  · exact fun j _=>⟨liftH D (P j) (1*1),by simp,isCoprime_one_right⟩
+  · simpa only [one_mul] using fits
+  · intro j hj k hk ne
+    rw [mul_one,mul_one,←CharTwo.sub_eq_add]
+    exact ⟨sub_ne_zero.mpr (inj.ne hj hk ne),one_dvd _⟩
+
+theorem reach (D:KerD45Data) (m:ℕ) (ar:Area D) :
+    LayerCap47 m≤516 ∧ 7251≤ LayerBound47 m ∧
+    Ledger.tier D (LayerCap47 m) (LayerBound47 m-7251) := by
+  unfold LayerCap47 LayerBound47 Ledger.tier Quintic47.Tier Light47.Tier
+  have := Ledger.bad_cap ar
+  split_ifs <;> omega
+end
+end Graph47
+end
+section
+theorem layer47 (ct:ChartNative47 D) (cap:∀i,D.k i≤3) (ar:Area D)
+    (U:Finset K) (P:K→ K[X]) (inj:Set.InjOn P U) (deg:∀y∈U,(P y).natDegree≤1048575)
+    (graph:∀y∈U,D.f0.eval (P y)=D.f1.eval (P y)*(P y).derivative ∧ D.f1.eval (P y)≠0)
+    (m loss:ℕ)
+    (fits:∀y∈U,1479141≤(fitsProjective47 D (P y) 1 1).card+loss)
+    (lm:loss≤ D.n0+160) (b:LayerBudget47 D m loss) :
+    U.card≤ LayerBound47 m := by
+  obtain ⟨le,lo,tier⟩:=Graph47.reach D m ar
+  have a:=Graph47.scalar inj deg graph fits
+  obtain ⟨e⟩:=a.ledger ct cap (Graph47.ready_zero ct)
+  obtain ⟨M,w⟩:=Graph47.ground (U:=U) (D:=D) (P:=P) (S:=fun _=>1)
+    (r:=1) (t:=1) (u:=1) (g:=1)
+  have pay: Graph47.Ledger.rate D 1 0 0 0 0 loss (LayerCap47 m) := by
+    have hx:HeightSlack47 D 0=0:=by unfold HeightSlack47;omega
+    unfold Graph47.Ledger.rate
+    rw [hx]
+    unfold LayerBudget47 at b
+    omega
+  have sp:3*((1:K[X]).natDegree+(1:K[X]).natDegree+0)+2*loss≤ min 20000 (12000+2*(D.n0+D.n1)):=by
+    simp only [natDegree_one]
+    have :=ar.low
+    omega
+  have h:=e.mass a w ct ar sp _ _ le tier (by simpa only [natDegree_one] using pay)
+  exact h.trans (Nat.sub_add_cancel lo).le
+end
+end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
+end
 
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6407MixedTotal
@@ -253,136 +789,6 @@ namespace Equiv
 variable (u:v.Equiv w) {U:Finset K}
 open B6407Prefix.Sphere47
 
-theorem shift_contact47 (x:Pin f w g P Az) {a y:K} (ha:a∈u.V) (hy:y∈u.V) :
-    p.con w a (u.shift47 a y) (u.denom y)=0 := by
-  have E:=u.pull a ha (u.numer y) (u.denom y)
-  rw [u.imagecon x hy,mul_zero,u.shift_compose47 a y] at E
-  exact (mul_eq_zero.mp ((mul_eq_zero.mp (show
-    j.h u.z^2*(u.denom u.z^6*p.con w a (u.shift47 a y) (u.denom y))=0 by
-    rw [←p.con_mul]
-    exact E)).resolve_left (pow_ne_zero 2 (j.hn u.z u.hz.mem)))).resolve_left (pow_ne_zero 6 u.dn0)
-
-theorem joint_comp47 (a₀:K) (hq:q=1∨q=2) (rt:IsCoprime (p.r a₀) v.t) {a b:K} (ne:a≠b) :
-    IsCoprime v.t (u.shift47 a₀ a*p.r b-u.shift47 a₀ b*p.r a) := by
-  have ee : u.shift47 a₀ a*p.r b-u.shift47 a₀ b*p.r a=p.r a₀*u.det47 a b := by
-    apply mul_right_cancel₀ v.tn
-    rw [sub_eq_add_neg,CharTwo.neg_eq,add_mul,mul_assoc,mul_assoc]
-    exact (u.shift_cross47 a₀ a b).trans (by unfold denom;ring)
-  rw [ee]
-  apply rt.symm.mul_right
-  have h : IsUnit (C (a^q)+C (b^q)) := by
-    have e:=(zc47_unit hq ne)
-    unfold zc47 at e
-    rw [sub_eq_add_neg,CharTwo.neg_eq,←add_pow_char _ _ 2,pow_two] at e
-    exact isUnit_of_mul_isUnit_left e
-  have c:IsCoprime v.t (C (a^q)+C (b^q)) := by
-    obtain ⟨x,hx⟩:=isUnit_iff_exists_inv.mp h
-    exact ⟨0,x,by rw [zero_mul,zero_add,mul_comm,hx]⟩
-  have e:u.det47 a b=(C (a^q)+C (b^q))*v.V+v.t*(w.P a*p.r b+w.P b*p.r a) := by
-    unfold det47 denom
-    change _+((C (a^q)+C (b^q))*v.V)=_
-    ring
-  rw [e]
-  exact (c.mul_right v.cop).add_mul_left_right _
-theorem joint_charge47 (x:Pin f w g P Az) {a₀:K} (h₀:a₀∈u.V) (hq:q=1∨q=2) (rt:IsCoprime (p.r a₀) v.t) :
-    v.t^3∣w.M2 a₀ ∧ v.t∣w.M1 a₀ ∧ ∃A B:K[X],f.a a₀=v.t^4*A ∧ f.H*f.b a₀=v.t^2*B ∧
-      v.t∣v.t.derivative*A ∧ v.t∣v.t.derivative*B ∧ v.t∣v.t.derivative*f.c a₀ := by
-  let d:=x.d a₀ (u.good a₀ h₀).mem
-  obtain ⟨A,pa⟩ : v.t^4∣f.a a₀ := by rw [j.ea _ (u.good a₀ h₀).mem];exact dvd_mul_of_dvd_right v.at4 _
-  obtain ⟨B,pb⟩ : v.t^2∣f.H*f.b a₀ := by
-    rw [p.br _ (u.good a₀ h₀).mem]
-    exact dvd_mul_of_dvd_right (dvd_mul_of_dvd_left (dvd_mul_of_dvd_right (g_dvd v) _) _) _
-  have l : 7≤ u.V.card:=le_trans (by decide) u.size
-  let e : Fin 7 ↪ ↥u.V := (Fin.castLEEmb l).trans (Fintype.equivFinOfCardEq (Fintype.card_coe u.V)).symm.toEmbedding
-  let z:=fun l:Fin 7=>(e l).val
-  let m:=fun l:Fin 7=>u.shift47 a₀ (z l)
-  let n:=fun l:Fin 7=>p.r (z l)
-  have cop (i l:Fin 7) (h:i≠l) : IsCoprime (v.t^5) (m l*n i-m i*n l) := by
-    exact (u.joint_comp47 a₀ hq rt (fun w=>h (e.injective (Subtype.ext w.symm)))).pow_left
-  have ok (i:Fin 7) := T47.divis d.D v.t A B m n i
-    ((x.a a₀ (u.good a₀ h₀).mem).symm.trans pa) ((x.b a₀ (u.good a₀ h₀).mem).symm.trans pb)
-    ((x.cform p a₀ (u.good a₀ h₀).mem _ _).symm.trans (u.shift_contact47 x h₀ (e i).property))
-  have sols:=T47.solve m n _ _ cop ok
-  have one (R:K[X]) (h:v.t^5∣v.t^4*R) : v.t∣R :=
-    (mul_dvd_mul_iff_left (pow_ne_zero 4 v.tn)).mp (by rwa [←pow_succ])
-  refine ⟨?_,?_,A,B,pa,pb,one _ (sols 5),one _ (sols 3),?_⟩
-  · rw [x.m2 a₀ (u.good a₀ h₀).mem]
-    exact (mul_dvd_mul_iff_left (pow_ne_zero 2 v.tn)).mp (by rw [←pow_add];exact sols 4)
-  · rw [x.m1 a₀ (u.good a₀ h₀).mem]
-    exact one _ (sols 2)
-  · rw [x.c a₀ (u.good a₀ h₀).mem]
-    exact one _ (sols 1)
-
-end Equiv
-
-end LinearJet.Pencil.Reduced
-end
-end Family47
-end
-section
-namespace Family47
-variable {S : Finset K} {q : ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
-variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
-
-noncomputable section
-namespace LinearJet.Pencil.Reduced
-open Anchor47
-variable {B:K→ K[X]}
-
-
-namespace Equiv
-variable {U:Finset K}
-theorem joint_param47 (hq:q=1∨q=2) (win:ResidualWindow g) (a b:ℕ) (T:Finset K) :
-    Span47.Param47 T 84 (fun z=>((g.F.coeff a).coeff b).map (evalRingHom z)) := by
-  intro k
-  refine ⟨((g.F.coeff a).coeff b).coeff k,?_,?_⟩
-  · by_cases zero : ((g.F.coeff a).coeff b).coeff k=0
-    · simp [zero]
-    have h:=(mixed_le_iff q (42*q) g.F).mp win.height a b k zero
-    rcases hq with rfl|rfl <;> omega
-  · intro z hz
-    rw [Polynomial.coeff_map]
-    rfl
-
-theorem joint_special47 {z:K} {V:K[X]} {A:Finset I} (d:NativeAt g z V A) (j:Fin 3) :
-    d.D.gj j=((g.F.coeff 1).coeff (2*j.val)).map (evalRingHom z) ∧
-    Mi d.D j=((g.F.coeff 0).coeff (2*j.val)).map (evalRingHom z) := by
-  constructor
-  · have eq : d.D.f1=(evalZContact g.F z).coeff 1 := by rw [←d.contact]; unfold KerD45Data.f1; rfl
-    rw [←d.D.f1_coeff_even,eq]
-    simp only [evalZContact,Polynomial.coeff_map,Polynomial.coe_mapRingHom]
-  · have eq : d.D.f0=(evalZContact g.F z).coeff 0 := by rw [←d.contact]; unfold KerD45Data.f0; rfl
-    rw [Mi,←d.D.f0_coeff_even,eq]
-    simp only [evalZContact,Polynomial.coeff_map,Polynomial.coe_mapRingHom]
-
-theorem joint_cn47 (hq:q=1∨q=2) (win:ResidualWindow g) (a b:ℕ)
-    (sz:1000≤ U.card) (z:K) {M:K[X]}
-    (d:∀y∈U,M∣((g.F.coeff a).coeff b).map (evalRingHom y)) :
-    M∣((g.F.coeff a).coeff b).map (evalRingHom z) := by
-  have E:=(joint_param47 hq win a b (insert z U)).interpolate (Finset.subset_insert z U) (by omega) z (Finset.mem_insert_self _ _)
-  rw [E]
-  exact Finset.dvd_sum fun y hy=>dvd_mul_of_dvd_right (d y hy) _
-end Equiv
-
-end LinearJet.Pencil.Reduced
-end
-end Family47
-end
-section
-namespace Family47
-variable {S : Finset K} {q : ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
-variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
-
-noncomputable section
-namespace LinearJet.Pencil.Reduced
-open Anchor47
-variable {B:K→ K[X]}
-
-
-namespace Equiv
-variable (u:v.Equiv w) {U:Finset K}
-open B6407Prefix.Sphere47
-
 open Fibre47
 theorem joint_force47 {z:K} {V:K[X]} {A:Finset I} (d:NativeAt g z V A)
     (i:I) (hk:g.k i=1) {t:K[X]} (et:t.eval (BinaryIRSProfile.domain i)=0)
@@ -436,389 +842,4 @@ end
 end Family47
 end
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end
-
-section
-set_option Elab.async false
-namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
-open Polynomial B6401ContactKerD B6401KerDOrders
-open scoped Classical BigOperators
-set_option autoImplicit false
-set_option maxHeartbeats 3500000
-set_option maxRecDepth 5500
-local notation (priority := high) "X" => Polynomial.X
-
-variable {L:Type*} [Field L] [CharP L 2]
-
-open Quintic47 (dot Pos spread dot_pos square)
-section
-namespace Light47
-noncomputable section
-variable {I J:Type*} (S:Finset I) (Q:Finset J) (f:I→ J→ℝ)
-
-def phi (s x:ℝ):=x^2*(x-s)*(x+s)^2
-
-theorem upper (s:ℝ) (sn:0≤ s) (sl:s≤600)
-    (diag:∀i∈S,dot Q f i i≤610000)
-    (pair:∀i∈S,∀j∈S,i≠j→ dot Q f i j≤ s) :
-    (∑i∈S,∑j∈S,phi s (dot Q f i j)) ≤ (S.card:ℝ)*(610000^3*610600^2) := by
-  have hp (i:I) (hi:i∈S) : (∑j∈S,phi s (dot Q f i j))≤610000^3*610600^2 := by
-    calc
-      _ ≤ ∑j∈S,if i=j then (610000:ℝ)^3*610600^2 else 0 := by
-        refine Finset.sum_le_sum fun j hj=>?_
-        unfold phi
-        split_ifs with h
-        · subst j
-          have a := diag i hi
-          have b : 0≤ dot Q f i i:=Finset.sum_nonneg fun _ _=>mul_self_nonneg _
-          refine mul_le_mul ?_ ?_ (sq_nonneg _) (by norm_num)
-          · calc
-              _ ≤ dot Q f i i^2*dot Q f i i := mul_le_mul_of_nonneg_left (by linarith) (sq_nonneg _)
-              _ = dot Q f i i ^3 := by ring
-              _ ≤ _ := pow_le_pow_left₀ b a _
-          · exact pow_le_pow_left₀ (by linarith) (by linarith) _
-        · exact mul_nonpos_of_nonpos_of_nonneg
-            (mul_nonpos_of_nonneg_of_nonpos (sq_nonneg _) (sub_nonpos.mpr (pair _ hi _ hj h)))
-            (sq_nonneg _)
-      _ = _ := by simp [hi]
-  simpa only [Finset.sum_const,nsmul_eq_mul] using Finset.sum_le_sum hp
-
-theorem lower (T:Finset J) (sub:T⊆Q) (count:T.card≤2097152)
-    (D:ℝ) (diag:∀i∈S,dot T f i i=D)
-    (s:ℝ) (sn:0≤ s) (sq:0≤3*D^2-2097154*s^2) :
-    (3*D^2-2097154*s^2)*s*((S.card:ℝ)^2*D^2) ≤
-      2097152*2097154*(∑i∈S,∑j∈S,phi s (dot Q f i j)) := by
-  let G:=dot Q f
-  let A (i j:I) := 2097154*G i j^3-3*D^2*G i j
-  have ap : Pos S A:=spread S Q f T sub count D diag
-  have ga:=ap.times S Q f
-  have tg:=ga.times S Q f
-  have cg:=((dot_pos S Q f).times S Q f).times S Q f
-  let e:=3*D^2-2097154*s^2
-  have eq (i j:I) : 2097154*phi s (G i j) =
-      A i j*G i j*G i j+s*(A i j*G i j)+e*(G i j*G i j*G i j)+e*s*(G i j)^2 := by
-    unfold A e phi
-    ring
-  have gt := tg (fun _=>1)
-  have gs := ga (fun _=>1)
-  have ct := cg (fun _=>1)
-  simp only [one_mul] at gt gs ct
-  have slice : e*s*(∑i∈S,∑j∈S,G i j^2) ≤ 2097154*(∑i∈S,∑j∈S,phi s (G i j)) := by
-    conv_rhs => rw [Finset.mul_sum]; enter [2,i]; rw [Finset.mul_sum]
-    simp only [eq,Finset.sum_add_distrib,←Finset.mul_sum]
-    exact le_add_of_nonneg_left (add_nonneg (add_nonneg gt (mul_nonneg sn gs)) (mul_nonneg sq ct))
-  have base:=square S Q f T sub count D diag
-  have cost : 0≤ e*s:=mul_nonneg sq sn
-  have bound:=mul_le_mul_of_nonneg_left base cost
-  change e*s*_ ≤ 2097152*2097154*(∑i∈S,∑j∈S,phi s (G i j))
-  unfold G at *
-  linarith only [bound,slice]
-
-end
-end Light47
-
-namespace Light47
-noncomputable section
-variable {I J:Type*} (S:Finset I) (Q:Finset J)
-
-def level (B:ℕ) (D s:ℝ) : Prop :=
-  0< D ∧ 0≤ s ∧ s≤600 ∧ 0≤3*D^2-2097154*s^2 ∧
-  2097152*2097154*(610000^3*610600^2) <
-    (3*D^2-2097154*s^2)*s*D^2*B
-
-theorem size (f:I→ J→ℝ) (T:Finset J) (sub:T⊆Q) (count:T.card≤2097152)
-    (D s:ℝ) (B:ℕ) (hl:level B D s)
-    (diag:∀i∈S,dot T f i i=D)
-    (top:∀i∈S,dot Q f i i≤610000)
-    (pair:∀i∈S,∀j∈S,i≠j→ dot Q f i j≤ s) :
-    S.card≤ B := by
-  obtain ⟨dn,sn,sl,qp,crit⟩:=hl
-  have ub:=upper S Q f s sn sl top pair
-  have lb:=lower S Q f T sub count D diag s sn qp
-  by_contra fail
-  have cap:(B:ℝ)< S.card:=by exact_mod_cast not_le.mp fail
-  rcases Nat.eq_zero_or_pos S.card with z|hz
-  · omega
-  have pz : 0<(S.card:ℝ) := by exact_mod_cast hz
-  have below:=mul_lt_mul_of_pos_right crit (show 0<(S.card:ℝ) by linarith)
-  have above:=mul_le_mul_of_nonneg_left cap.le (show 0≤(3*D^2-2097154*s^2)*s*D^2*S.card
-    from mul_nonneg (mul_nonneg (mul_nonneg qp sn) (sq_nonneg _)) (by positivity))
-  linarith only [ub,lb,below,above]
-
-theorem scale (f:I→ J→ℤ) (T:Finset J) (sub:T⊆Q) (count:T.card≤2097152)
-    (D s:ℤ) (B:ℕ) (hl:level B ((D:ℝ)/10000000000) ((s:ℝ)/10000000000))
-    (diag:∀i∈S,D≤ Sphere47.gram T f i i)
-    (top:∀i∈S,Sphere47.gram Q f i i≤6100000000000000)
-    (pair:∀i∈S,∀j∈S,i≠j→ Sphere47.gram Q f i j≤ s) :
-    S.card≤ B := by
-  let c (i:I) := Real.sqrt ((D:ℝ)/(Sphere47.gram T f i i:ℝ))
-  let p (i:I) (j:J):=c i*(f i j:ℝ)/100000
-  have pos (i:I) (hi:i∈S) : 0<(Sphere47.gram T f i i:ℝ) := by
-    have d:0<(D:ℝ):=by linarith only [hl.1]
-    have b : (D:ℝ)≤(Sphere47.gram T f i i:ℝ):=by exact_mod_cast diag i hi
-    linarith
-  have le (i:I) (hi:i∈S): c i≤1 := by
-    apply Real.sqrt_le_one.mpr
-    rw [div_le_iff₀ (pos i hi),one_mul]
-    exact_mod_cast diag i hi
-  have nonneg (i:I):0≤ c i:=Real.sqrt_nonneg _
-  have eq (R:Finset J) (i j:I) :
-      dot R p i j=c i*c j*(Sphere47.gram R f i j:ℝ)/10000000000 := by
-    unfold dot p Sphere47.gram
-    push_cast
-    rw [Finset.mul_sum,Finset.sum_div]
-    exact Finset.sum_congr rfl fun k _=>by ring
-  have scaled (x m:ℝ) (i j:I) (hi:i∈S) (hj:j∈S) (mn:0≤ m)
-      (xm:x≤ m*10000000000) : c i*c j*x/10000000000≤ m := by
-    rw [div_le_iff₀ (by norm_num : (0:ℝ)<10000000000)]
-    exact (mul_le_mul_of_nonneg_left xm (mul_nonneg (nonneg i) (nonneg j))).trans
-      (mul_le_of_le_one_left (by positivity)
-        (mul_le_one₀ (le i hi) (nonneg j) (le j hj)))
-  apply size S Q p T sub count _ _ _ hl
-  · intro i hi
-    have d:0<(D:ℝ):=by linarith only [hl.1]
-    have t:=pos i hi
-    rw [eq,←sq]
-    unfold c
-    rw [Real.sq_sqrt (by positivity),div_mul_cancel₀ _ t.ne']
-  · intro i hi
-    rw [eq]
-    apply scaled _ _ _ _ hi hi (by norm_num)
-    norm_num
-    exact_mod_cast top i hi
-  · intro i hi j hj ne
-    rw [eq]
-    apply scaled _ _ _ _ hi hj hl.2.1
-    rw [div_mul_cancel₀ _ (by norm_num : (10000000000:ℝ)≠0)]
-    exact_mod_cast pair i hi j hj ne
-
-end
-end Light47
-
-namespace Light47
-noncomputable section
-variable {I J:Type*} (S:Finset I) (Q:Finset J)
-
-private theorem num (D s u b k:ℝ) (B:ℕ)
-    (du:D=435500-0.5*u) (su:s=b-0.0007*u) (n:0≤ u) (l:u≤57222)
-    (lo:380≤ b) (hi:b≤530)
-    (cn:0≤ k) (c0:k≤3*435500^2-2097154*b^2)
-    (c1:k≤3*(435500-0.5*57222)^2-2097154*(b-0.0007*57222)^2)
-    (big:2097152*2097154*(610000^3*610600^2)< k*(b-41)*406000^2*(B:ℝ)) :
-    level B D s := by
-  have a:406000≤ D:=by linarith
-  have hb:0≤ b-41:=by linarith
-  have hbs:b-41≤ s:=by linarith
-  have c:k≤3*D^2-2097154*s^2 := by
-    rw [du,su]
-    linarith only [mul_le_mul_of_nonneg_left c0 (sub_nonneg.mpr l),mul_le_mul_of_nonneg_left c1 n,
-      mul_nonneg n (sub_nonneg.mpr l)]
-  refine ⟨by linarith,by linarith,by linarith,by linarith,?_⟩
-  have p := mul_le_mul c hbs hb (by linarith)
-  have q:=mul_le_mul p (pow_le_pow_left₀ (by norm_num) a 2) (by positivity) (le_trans (mul_nonneg cn hb) p)
-  exact lt_of_lt_of_le big (mul_le_mul_of_nonneg_right q (by positivity))
-
-
-def Tier (s:ℤ) (B:ℕ) : Prop :=
-  (s=516 ∧ 489000000000000000≤ B) ∨
-  (s=510 ∧ 489000000000000000≤ B) ∨
-  (s=501 ∧ 274000000000000000≤ B) ∨
-  (s=486 ∧ 164000000000000000≤ B) ∨
-  (s=452 ∧ 93000000000000000≤ B) ∨
-  (s=397 ∧ 66000000000000000≤ B)
-
-private theorem level_num (u s:ℤ) (B:ℕ) (n:0≤ u) (l:u≤57222) (t:Tier s B) :
-    level B (((4355000000000000-5000000000*u:ℤ):ℝ)/10000000000)
-      (((s*10000000000-7000000*u:ℤ):ℝ)/10000000000) := by
-  have p : 0≤(u:ℝ):=by exact_mod_cast n
-  have q : (u:ℝ)≤57222:=by exact_mod_cast l
-  rcases t with ⟨rfl,z⟩|⟨rfl,z⟩|⟨rfl,z⟩|⟨rfl,z⟩|⟨rfl,z⟩|⟨rfl,z⟩
-  · have c : (489000000000000000:ℝ)≤(B:ℝ):=by exact_mod_cast z
-    apply num _ _ u 516 10600000000 B (by push_cast;ring) (by push_cast;ring) p q <;> first | norm_num1; done | linarith only [c]
-  · have c : (489000000000000000:ℝ)≤(B:ℝ):=by exact_mod_cast z
-    apply num _ _ u 510 23500000000 B (by push_cast;ring) (by push_cast;ring) p q <;> first | norm_num1; done | linarith only [c]
-  · have c : (274000000000000000:ℝ)≤(B:ℝ):=by exact_mod_cast z
-    apply num _ _ u 501 42500000000 B (by push_cast;ring) (by push_cast;ring) p q <;> first | norm_num1; done | linarith only [c]
-  · have c : (164000000000000000:ℝ)≤(B:ℝ):=by exact_mod_cast z
-    apply num _ _ u 486 73600000000 B (by push_cast;ring) (by push_cast;ring) p q <;> first | norm_num1; done | linarith only [c]
-  · have c : (93000000000000000:ℝ)≤(B:ℝ):=by exact_mod_cast z
-    apply num _ _ u 452 140500000000 B (by push_cast;ring) (by push_cast;ring) p q <;> first | norm_num1; done | linarith only [c]
-  · have c : (66000000000000000:ℝ)≤(B:ℝ):=by exact_mod_cast z
-    apply num _ _ u 397 229400000000 B (by push_cast;ring) (by push_cast;ring) p q <;> first | norm_num1; done | linarith only [c]
-
-theorem cardinal (f:I→ J→ℤ) (T:Finset J) (sub:T⊆Q) (count:T.card≤2097152)
-    (s:ℤ) (B:ℕ) (tier:Tier s B) (u:ℤ) (n:0≤ u) (l:u≤57222)
-    (diag:∀i∈S,4355000000000000-5000000000*u≤ Sphere47.gram T f i i)
-    (top:∀i∈S,Sphere47.gram Q f i i≤6100000000000000)
-    (pair:∀i∈S,∀j∈S,i≠j→ Sphere47.gram Q f i j≤ s*10000000000-7000000*u) :
-    S.card≤ B := by
-  exact scale S Q f T sub count _ _ _ (level_num u s B n l tier) diag top pair
-
-end
-end Light47
-end
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix
-end
-
-section
-set_option Elab.async false
-namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
-open Polynomial B6401ContactKerD B6401KerDOrders B6407Table4Common B6401Params
-open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open N47
-open scoped Classical BigOperators
-set_option autoImplicit false
-set_option maxHeartbeats 3200000
-set_option maxRecDepth 5600
-local notation "K" => BinaryIRSProfile.Field
-local notation "I" => BinaryIRSProfile.Index
-local notation "L" => AlgebraicClosure K
-local notation (priority := high) "X" => Polynomial.X
-
-variable {D:KerD45Data}
-
-open B6430Wall1R B6407NativePlace B6407NativePlace.Fourth47 B6407NativePlace.Fourth47.Family47
-attribute [local irreducible] Ndom
-open B6407NativePlace.Fourth47.Projective47 (zcop zmap zapply)
-variable {U:Finset K} {P S:K→ K[X]} {r t u g:K[X]} {ix loss:ℕ}
-
-section
-namespace Graph47
-noncomputable section
-variable (a:Graph47 D U P S r t u g ix loss)
-variable {M:Finset L} 
-
-namespace Ledger
-variable (b:Ledger U D P S r t u g ix) (w:Ground M U D P S r t u g)
-
-
-def tier (D:KerD45Data) (s:ℤ) (B:ℕ) : Prop :=
-  (s=225 ∧ 90000000000≤ B) ∨ Quintic47.Tier s B ∨ (bad D≤24000 ∧ Light47.Tier s B)
-
-include a b w
-theorem mass (ct:ChartNative47 D) (ar:Area D)
-    (span:3*(r.natDegree+t.natDegree+ix)+2*loss≤ min 20000 (12000+2*(D.n0+D.n1)))
-    (s:ℤ) (B:ℕ) (sl:s≤516) (ts:tier D s B)
-    (ok:rate D t r.natDegree t.natDegree u.natDegree ix loss s) :
-    U.card≤ B+7251 := by
-  let V:=U.filter fun j=>good D P S t j≤1480000
-  let W:=U.filter fun j=>¬good D P S t j≤1480000
-  have split:V.card+W.card=U.card:=Finset.card_filter_add_card_filter_not ..
-  have up:=b.top a w ct ok ar span sl
-  have edge:=b.side a w ct ok
-  have hi:W.card≤7251:=by
-    apply Quintic47.high W (b.sites M) b.row
-    · exact fun i hi=>(up i (Finset.mem_filter.mp hi).1).1
-    intro i hi j hj ne
-    obtain ⟨im,ip⟩:=Finset.mem_filter.mp hi
-    obtain ⟨jm,jp⟩:=Finset.mem_filter.mp hj
-    exact (edge i im j jm ne).2 sl (not_le.mp ip) (not_le.mp jp)
-  have lo:V.card≤ B:=by
-    have regular:=(reg_card ar).2
-    have bound:(targets D).card≤2097152:=Finset.card_image_le.trans regular
-    have small:(bad D:ℤ)≤57222:=by exact_mod_cast bad_cap ar
-    have lower (j:K) (hj:j∈V) :=b.diag j (Finset.mem_filter.mp hj).1 (Finset.mem_filter.mp hj).2
-    have upper (j:K) (hj:j∈V):=up j (Finset.mem_filter.mp hj).1
-    have pair (i:K) (hi:i∈V) (j:K) (hj:j∈V) (ne:i≠j):=
-      (edge i (Finset.mem_filter.mp hi).1 j (Finset.mem_filter.mp hj).1 ne).1
-    rcases ts with ⟨eq,bb⟩|t|⟨low,t⟩
-    · refine le_trans (cardinal V (b.sites M) b.row (targets D) (b.sub w) bound ?_ ?_ ?_) bb
-      · intro j hj; have :=lower j hj; lia
-      · intro j hj; exact (upper j hj).1.trans (by decide)
-      · intro i hi j hj ne; have :=pair i hi j hj ne;lia
-    · exact Quintic47.cardinal V _ b.row _ (b.sub w) bound s B t (bad D) (by lia) small lower
-        (fun i hi=>(upper i hi).1) pair
-    · exact Light47.cardinal V _ b.row _ (b.sub w) bound s B t (bad D) (by lia) small lower
-        (fun i hi=>(upper i hi).2 low) pair
-  lia
-
-end Ledger
-
-end
-end Graph47
-end
-section
-namespace Graph47
-noncomputable section
-variable (a:Graph47 D U P S r t u g ix loss)
-
-theorem ready_zero (ct:ChartNative47 D) : InfReady D 0 := by
-  have gl : ∀j:Fin 3,D.gj j ≠ 0 →
-      (D.gj j).natDegree+2*j.val*1048575≤ N47.H D := by
-    intro j n
-    have eq:(h D).coeff (2*j.val)=(D.gj j).map ι:= by
-      rw [h,coeff_map,D.f1_coeff_even]
-      rfl
-    have m:(h D).coeff (2*j.val)≠0:=eq.symm ▸ (map_ne_zero n (f:=ι))
-    have lw:=ct.hw _ m
-    rw [eq,natDegree_map] at lw
-    exact lw
-  have w:5242875≤ D.W_F+1:=D.hWF_lo
-  apply infReady47 ct (by decide)
-  · have two:=gl 2 D.g2_ne_zero
-    change (D.gj 2).natDegree+4*1048575≤ D.W_F-1048574 at two
-    omega
-  by_cases n:D.gj 1=0
-  · rw [n,natDegree_zero]
-    omega
-  have one:=gl 1 n
-  change (D.gj 1).natDegree+2*1048575≤ D.W_F-1048574 at one
-  omega
-
-theorem scalar (inj:Set.InjOn P U) (deg:∀y∈U,(P y).natDegree≤1048575)
-    (graph:∀y∈U,D.f0.eval (P y)=D.f1.eval (P y)*(P y).derivative ∧ D.f1.eval (P y)≠0)
-    (fits:∀y∈U,1479141≤(fitsProjective47 D (P y) 1 1).card+loss) :
-    Graph47 D U P (fun _=>1) 1 1 1 1 0 loss := by
-  refine ⟨one_ne_zero,one_ne_zero,one_ne_zero,one_ne_zero,one_dvd _,one_dvd _,
-    isCoprime_one_left,isCoprime_one_left,by simp,by simp,by simp,?_,?_,?_,?_,?_,?_,?_,?_⟩
-  · intro j hj
-    exact ⟨one_ne_zero,le_rfl,isCoprime_one_left,isCoprime_one_left,isCoprime_one_left,isCoprime_one_left⟩
-  · exact fun _ _=>isCoprime_one_right
-  · simpa only [natDegree_one,add_zero] using deg
-  · intro j hj
-    obtain ⟨e,n⟩:=graph j hj
-    rw [one_mul,cOne,hOne,e,mul_comm (P j).derivative,CharTwo.add_self_eq_zero]
-    exact ⟨rfl,n⟩
-  · exact fun j _=>⟨liftH D (P j) (1*1),by simp,isCoprime_one_right⟩
-  · exact fun j _=>⟨liftH D (P j) (1*1),by simp,isCoprime_one_right⟩
-  · simpa only [one_mul] using fits
-  · intro j hj k hk ne
-    rw [mul_one,mul_one,←CharTwo.sub_eq_add]
-    exact ⟨sub_ne_zero.mpr (inj.ne hj hk ne),one_dvd _⟩
-
-theorem reach (D:KerD45Data) (m:ℕ) :
-    LayerCap47 m≤516 ∧ 7251≤ LayerBound47 m ∧
-    Ledger.tier D (LayerCap47 m) (LayerBound47 m-7251) := by
-  unfold LayerCap47 LayerBound47 Ledger.tier Quintic47.Tier
-  split_ifs <;> omega
-end
-end Graph47
-end
-section
-theorem layer47 (ct:ChartNative47 D) (cap:∀i,D.k i≤3) (ar:Area D)
-    (U:Finset K) (P:K→ K[X]) (inj:Set.InjOn P U) (deg:∀y∈U,(P y).natDegree≤1048575)
-    (graph:∀y∈U,D.f0.eval (P y)=D.f1.eval (P y)*(P y).derivative ∧ D.f1.eval (P y)≠0)
-    (m loss:ℕ)
-    (fits:∀y∈U,1479141≤(fitsProjective47 D (P y) 1 1).card+loss)
-    (lm:loss≤ D.n0+80) (b:LayerBudget47 D m loss) :
-    U.card≤ LayerBound47 m := by
-  obtain ⟨le,lo,tier⟩:=Graph47.reach D m
-  have a:=Graph47.scalar inj deg graph fits
-  obtain ⟨e⟩:=a.ledger ct cap (Graph47.ready_zero ct)
-  obtain ⟨M,w⟩:=Graph47.ground (U:=U) (D:=D) (P:=P) (S:=fun _=>1)
-    (r:=1) (t:=1) (u:=1) (g:=1)
-  have pay: Graph47.Ledger.rate D 1 0 0 0 0 loss (LayerCap47 m) := by
-    have hx:HeightSlack47 D 0=0:=by unfold HeightSlack47;omega
-    unfold Graph47.Ledger.rate
-    rw [hx]
-    unfold LayerBudget47 at b
-    omega
-  have sp:3*((1:K[X]).natDegree+(1:K[X]).natDegree+0)+2*loss≤ min 20000 (12000+2*(D.n0+D.n1)):=by
-    simp only [natDegree_one]
-    have :=ar.low
-    omega
-  have h:=e.mass a w ct ar sp _ _ le tier (by simpa only [natDegree_one] using pay)
-  exact h.trans (Nat.sub_add_cancel lo).le
-end
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
 end

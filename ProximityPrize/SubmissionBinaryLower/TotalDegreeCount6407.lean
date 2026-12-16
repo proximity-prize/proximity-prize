@@ -69,37 +69,6 @@ def moment (w W s J : ℕ) : ℕ :=
   ∑ k∈Finset.range (s+1),∑ r∈Finset.range 2,∑ i∈Finset.range (J/2+1),
     spatialWidth w W s J k r i*(k+r+2*i)
 
-private theorem convert_ranges (s J : ℕ) (f : ℕ→ℕ→ℕ→ℕ) :
-    (∑ k : Fin (s+1),∑ r : Fin 2,∑ i : Fin (J/2+1),f k.val r.val i.val)=
-      ∑ k∈Finset.range (s+1),∑ r∈Finset.range 2,∑ i∈Finset.range (J/2+1),f k r i := by
-  have inner (k r : ℕ) := Fin.sum_univ_eq_sum_range (f k r) (J/2+1)
-  have mid (k : ℕ) := Fin.sum_univ_eq_sum_range
-    (fun r => ∑ i∈Finset.range (J/2+1),f k r i) 2
-  simp_rw [inner,mid]
-  exact Fin.sum_univ_eq_sum_range (fun k : ℕ =>
-    ∑ r∈Finset.range 2,∑ i∈Finset.range (J/2+1),f k r i) (s+1)
 
-theorem totalSlots_card (w W s q T J : ℕ) (hw : 0< w) (room : q*J≤ T+1) :
-    Fintype.card (TotalSlots w W s q T J)+q*moment w W s J=(T+1)*volume w W s J := by
-  rw [Fintype.card_congr (bookEquiv w W s q T J hw)]
-  simp only [Book,Fintype.card_sigma,Fintype.card_prod,Fintype.card_fin]
-  rw [convert_ranges s J (fun k r i => spatialWidth w W s J k r i*(T+1-q*(k+r+2*i)))]
-  unfold moment volume
-  simp only [Finset.mul_sum,←Finset.sum_add_distrib]
-  apply Finset.sum_congr rfl
-  intro k _
-  apply Finset.sum_congr rfl
-  intro r _
-  apply Finset.sum_congr rfl
-  intro i _
-  let v := spatialWidth w W s J k r i
-  by_cases vn : v=0
-  · simp [v] at vn
-    simp [vn]
-  have g : k+r+2*i≤ J :=
-    ((spatialWidth_iff w W s J k r i 0).mp (Nat.pos_of_ne_zero vn)).2.1
-  have t : q*(k+r+2*i)≤ T+1 := (Nat.mul_le_mul_left _ g).trans room
-  change v*(T+1-q*(k+r+2*i))+q*(v*(k+r+2*i))=(T+1)*v
-  rw [show q*(v*(k+r+2*i))=v*(q*(k+r+2*i)) by ring,←mul_add,Nat.sub_add_cancel t,mul_comm]
 
 end ProximityPrize.SubmissionBinaryLower.B6407TotalDegree

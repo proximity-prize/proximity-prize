@@ -1,3 +1,7 @@
+import ProximityPrize.SubmissionBinaryLower.Local49F
+import ProximityPrize.SubmissionBinaryLower.Local49R
+import ProximityPrize.SubmissionBinaryLower.Local49E
+import ProximityPrize.SubmissionBinaryLower.Local49Q
 import ProximityPrize.SubmissionBinaryLower.Local48F
 import ProximityPrize.SubmissionBinaryLower.Local48R
 import ProximityPrize.SubmissionBinaryLower.GroupOfCutC45
@@ -39,17 +43,17 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 6500
 def score (flag : Bool) (t : Route) (k l pole₀ a d o z i b zd v Ex rho H : ℤ) : ℤ :=
   match t with
-  | .even => if flag then 9*k-4*pole₀+3*a+2*d-z+34*i-6*b+8*v else 9*k-4*pole₀+4*a-2*z+32*i-4*b+8*v+4*Ex
-  | .fourth => if flag then 3*k-l-2*pole₀+a+6*d-3*o-z+10*i+zd+2*H else 12*k-l-13*pole₀+5*a+7*d-3*o-2*z+39*i-12*b+zd+3*rho+H
+  | .even => if flag then 18*k-l-6*pole₀+5*a+4*d-o-z+68*i-12*b+16*v else 9*k-4*pole₀+4*a-2*z+32*i-4*b+8*v+4*Ex
+  | .fourth => if flag then 9*k-l-10*pole₀+2*a+4*d-o-3*z+31*i+3*H else 12*k-l-13*pole₀+5*a+7*d-3*o-2*z+39*i-12*b+zd+3*rho+H
   | .root41 => if flag then 10*k-2*l-10*pole₀+3*a+6*d-2*o-z+34*i-2*b+4*zd+2*v+H else 2*k-3*pole₀+a+2*d-z+8*i-b+2*zd+v
   | .tilt41 => if flag then 3*k-l-2*pole₀+a+4*d-2*o+9*i+zd else 13*k-17*pole₀+4*a+6*d-2*z+42*i-4*b+rho
   | .product => if flag then 12*k-l-6*pole₀+4*a-o-z+40*i-3*b+4*v else 24*k-24*pole₀+6*a+8*d-z+80*i-5*b+4*v
-  | .quotient => if flag then k-2*pole₀+a+2*d-z+6*i-2*b+4*zd+2*v else 109*k-6*l-146*pole₀+34*a+68*d+9*o-19*z+403*i-40*b+76*zd+38*v
+  | .quotient => if flag then k-2*pole₀+a+2*d-z+6*i-2*b+4*zd+2*v else 7*k-4*l-2*pole₀+2*a+4*d-3*o+25*i-3*b+4*zd+2*v
   | .logarithm => k-l+d+5*i-b+zd+v
 def bonus43 (flag : Bool) (t : Route) (k l pole₀ a d z i b zd v H rho T : ℤ) : ℤ :=
   match t with
   | .fourth => if flag then 9*k-12*pole₀+2*a+4*d-2*z+30*i+2*H else 10*k-13*pole₀+3*a+4*d-2*z+33*i-4*b+rho+H
-  | .root41 => if flag then 3*k-l-3*pole₀+2*a+2*d-3*z+13*i-b+6*zd+3*v else 2*k-3*pole₀+2*a+2*d-2*z+9*i-5*b+4*zd+2*v+rho
+  | .root41 => if flag then 3*k-l-3*pole₀+2*a+2*d-3*z+13*i-b+6*zd+3*v else 3*k-5*pole₀+2*a+4*d-2*z+13*i-2*b+7*zd+3*v
   | .product => if flag then 6*k+4*a+2*d-4*z+22*i-2*b+4*v else 9*k-4*pole₀+3*a+2*d-z+30*i-2*b+4*v
   | .tilt41 => if flag then 17*k-6*l+4*a-4*z+58*i+4*zd+8*v+4*T else 10*k-3*l+6*a+2*d-4*z+36*i-13*b+5*zd+8*v+4*rho
   | .even => if flag then 3*k-4*pole₀+2*a+2*d-4*z+12*i else 21*k-20*pole₀+6*a+4*d+68*i-4*b+8*v
@@ -94,13 +98,13 @@ private theorem combine (p : Rows) (bs : 0 ≤ b ∧ b ≤ i)
       have debt := noDebt40 p g0 gg yy (fun e => (at_node e).1) prior even sharp
       cases flag
       · exact row46E (U:=U) p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even eq u
-      · exact even41 p yy bs g0 even tp prior debt boost (fun e => (at_node e).1) ro U eq u
+      · exact row49E (U:=U) p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even eq u
     | fourth =>
       obtain ⟨we0,_,flat,_,go,angle,til⟩ := pt
       have even : (k+2*a)%4=0 := by clear * - we we0; omega
       cases flag
       · exact row48F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost48 tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; omega) (by clear * - til je; omega) pole
-      · exact row46FB p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; omega) (by clear * - til je; omega) pole
+      · exact row49F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; omega) (by clear * - til je; omega) pole
     | root41 =>
       obtain ⟨we0,flat,go,pay⟩ := pt
       have even : (k+2*a)%4=0 := by clear * - we we0; omega
@@ -124,8 +128,7 @@ private theorem combine (p : Rows) (bs : 0 ≤ b ∧ b ≤ i)
       have b1 := rowQuotient p bs g0 gg yy at_node rel par z0 boost tiny even v pt.1 pt.2
       have b2 := cutQuotient37 p bs g0 gg yy at_node rel par z0 boost tiny even v pt.1 pt.2
       cases flag
-      · simp only [score,Bool.false_eq_true,ite_false]
-        linarith only [b1,b2]
+      · exact row49Q p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even pt.1 pt.2
       · exact shortBound41 p bs g0 gg yy at_node rel par z0 boost tiny even v pt.1 pt.2
     | logarithm =>
       have dw : W-W%2-J-g+zd ≤ v := by
@@ -148,7 +151,7 @@ private theorem combine (p : Rows) (bs : 0 ≤ b ∧ b ≤ i)
     obtain ⟨we0,flat,go,pay⟩ := pt
     have even : (k+2*a)%4=0 := by clear * - we we0; omega
     cases flag
-    · exact row46RA p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go pay
+    · exact row49R p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go pay
     · exact row46RB p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go pay
   | product =>
     have ke : k%2=0 := by clear * - we; omega
@@ -238,7 +241,7 @@ theorem site {D : KerD45Data} {s : KerD45Syzygy D}
     (Rn : R≠0) (Tn : T≠0) (Φn : A.secondPhi B≠0)
     (norm : (D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<469000)
+    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<471100)
     (cap : ∀ i,D.k i ≤ 3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x : L) :

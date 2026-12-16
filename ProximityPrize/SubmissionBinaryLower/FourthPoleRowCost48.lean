@@ -15,7 +15,7 @@ open B6407MixedGradedShear B6402ExceptionalSystem B6407TotalDegree P64Caps.Weigh
 namespace Count
 abbrev Rows (q d:ℕ) := rows 2072 1328 21825 q (height d)
 theorem price (q d:ℕ) (lo:36≤ d) :
-    (2:ℤ)*Fintype.card (Rows q d) ≤ q*(320595425562760680+26494120576000000*(d:ℤ)) := by
+    (2:ℤ)*Fintype.card (Rows q d) ≤ q*(321502799245080680+26489497007880000*(d:ℤ)) := by
   have E:Fintype.card (Rows q d)=(∑ k∈Finset.range 21826,(6640-free 2072 1328 k)*height d k)*q := by
     unfold Rows rows
     rw [Fintype.card_sigma,←Fin.sum_univ_eq_sum_range,Finset.sum_mul]
@@ -29,9 +29,9 @@ theorem price (q d:ℕ) (lo:36≤ d) :
 
 theorem force [Fintype K] {ι:Type} {q d:ℕ} (g:Graph K q d)
     (w W j h:ℕ) (B:K→ℕ) (A:K[X]) (x:ι↪K) (y:ι→ K[X]) (U:Finset ι) (yd:∀i,(y i).natDegree≤ q)
-    (lo:36≤ d) (hi:d≤2000) (nz:A≠0) (ad:A.natDegree≤306000)
+    (lo:36≤ d) (hi:d≤2000) (nz:A≠0) (ad:A.natDegree≤309000)
     (sz:100000000000≤ g.S.card) (room:1000000000000000≤ Fintype.card K)
-    (hd:2087600≤ U.card) (hiU:U.card≤2097152) (wc:W≤23562000000)
+    (hd:2085700≤ U.card) (hiU:U.card≤2097152) (wc:W≤23570500000)
     (hw:w=1048575) (jh:j=21825) (hh:h=15392)
     (F:ContactPoly (Polynomial K)) (P:K→ K[X]) (t:K[X])
     (fd:F.natDegree≤1) (df:contactDeriv F=0)
@@ -39,7 +39,7 @@ theorem force [Fintype K] {ι:Type} {q d:ℕ} (g:Graph K q d)
     (top:ℕ) (tt:top≤246334833*q) :
     Travel (Rows q d) F x y U g.S P t 2072 j w W top h B := by
   subst j w h
-  refine g.travel 246400000 2072 1328 21825 1048575 W top 15392 B A (height d) x y U yd
+  refine g.travel 246357000 2072 1328 21825 1048575 W top 15392 B A (height d) x y U yd
     ?_ nz ?_ ?_ (by decide) ?_ F P t fd df (by decide) (by decide) pa
   · omega
   · intro k hk
@@ -50,7 +50,7 @@ theorem force [Fintype K] {ι:Type} {q d:ℕ} (g:Graph K q d)
     omega
   intro k hk
   have:=Nat.mul_le_mul_left (15392-k) hd
-  rw [mul_comm _ 2087600] at this
+  rw [mul_comm _ 2085700] at this
   unfold height
   omega
 end Count

@@ -45,13 +45,13 @@ def LayerPrice48 : Prop :=
     ∀(U:Finset K) (P:K→ K[X]), Set.InjOn P U → (∀y∈U,(P y).natDegree≤1048575) →
     (∀y∈U,D.f0.eval (P y)=D.f1.eval (P y)*(P y).derivative ∧ D.f1.eval (P y)≠0) →
     ∀(m loss:ℕ), (∀y∈U,1479141≤(fitsProjective47 D (P y) 1 1).card+loss) →
-      loss≤ D.n0+80 → LayerBudget47 D m loss → U.card≤ LayerBound47 m
+      loss≤ D.n0+160 → LayerBudget47 D m loss → U.card≤ LayerBound47 m
 
 theorem collision_layer48 (price:LayerPrice48) (x:Pin f w g P Az) (hq:q=1∨q=2)
     (ch:Chosen u g B) (all:∀y∈U,u.Admit B g y) (sz:6≤ U.card)
     (td:v.t.natDegree=0) (cap:v.V.natDegree≤1048575+(p.r u.z).natDegree)
     (m k:ℕ) (lo:2≤ m)
-    (side:∀a h l,m*l≤(x.d a h).D.n0→ LayerBudget47 (x.d a h).D k (l+80)) :
+    (side:∀a h l,m*l≤(x.d a h).D.n0→ LayerBudget47 (x.d a h).D k (l+160)) :
     (hits u.tag47 U m).card ≤ LayerBound47 k := by
   obtain ⟨W,sub,inj,eq,pick⟩:=Layer47.select u.tag47 U m (fun y=>(u.bad47 x y).card)
   rw [←eq]
@@ -74,7 +74,7 @@ theorem collision_layer48 (price:LayerPrice48) (x:Pin f w g P Az) (hq:q=1∨q=2)
   have graph : ∀y∈W,d.f0.eval (Q y)=d.f1.eval (Q y)*(Q y).derivative ∧ d.f1.eval (Q y)≠0 :=
     fun y h=>u.shift_graph47 x ha (sv h) (move y h)
   let loss:=(u.bad47 x a).card
-  have fits:∀y∈W,1479061≤(fitsProjective47 d (Q y) 1 1).card+loss:=by
+  have fits:∀y∈W,1478981≤(fitsProjective47 d (Q y) 1 1).card+loss:=by
     intro y hy
     refine le_trans ?_ ((u.shifted_fits47 x ha (sv hy) (all y (sub hy)).sn td (move y hy)).trans
       (Nat.add_le_add_left (mx y hy) _))
@@ -82,8 +82,8 @@ theorem collision_layer48 (price:LayerPrice48) (x:Pin f w g P Az) (hq:q=1∨q=2)
 
   have lm:m*loss≤ d.n0:=u.bad_mass47 x hq ch all sz td ha m (pick a ma).1 (pick a ma).2
   have sm:loss≤ d.n0:=(Nat.le_mul_of_pos_left _ (by omega:0< m)).trans lm
-  apply price (x.chart a hm) (x.kcap a hm) (x.area a hm) W Q eqQ deg graph k (loss+80)
-    (fun y hy=>by rw [←Nat.add_assoc];exact Nat.add_le_add_right (fits y hy) 80) (Nat.add_le_add_right sm 80)
+  apply price (x.chart a hm) (x.kcap a hm) (x.area a hm) W Q eqQ deg graph k (loss+160)
+    (fun y hy=>by rw [←Nat.add_assoc];exact Nat.add_le_add_right (fits y hy) 160) (Nat.add_le_add_right sm 160)
   exact side a hm loss lm
 
 end Equiv

@@ -1,8 +1,11 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthProjectiveGrid47
+import ProximityPrize.SubmissionBinaryLower.FourthJetRefund49
+import ProximityPrize.SubmissionBinaryLower.FourthJetOutside49
 import ProximityPrize.SubmissionBinaryLower.PackOfFourthCellSums47
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthMoveLoss47
+import ProximityPrize.SubmissionBinaryLower.PackOfFourthGram47
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthExpMiss47
-import ProximityPrize.SubmissionBinaryLower.GroupOfFourthCollisionMove47
+import ProximityPrize.SubmissionBinaryLower.FourthLayerBudget47
 set_option Elab.async false
 
 section
@@ -133,17 +136,55 @@ theorem pilot_sum (D:KerD45Data) (t:K[X]) :
   unfold pilot Tloss47
   exact flag_sum _
 
+
+def gain49 (D:KerD45Data) (r t u:K[X]) (v:L) :=
+  17766125*(refund49 D r (t^2*u) v-(ord v u+9*ord v t))
+
+private theorem re49 (D:KerD45Data) (v:L) :
+    rootMultiplicity v (resultant47 D)=ord v D.ResY := by
+  unfold resultant47 ord h f
+  rw [resultant_map_map]
+  rfl
+
+theorem on_grid49 (D:KerD45Data) (r t u:K[X]) (i:I):
+    gain49 D r t u (x i)≤ Jet49.bump (rootMultiplicity (x i) (resultant47 D)) (D.k i):=by
+  have node:=square_polar_order_locator (x i) ⟨i,rfl⟩
+  rw [extended_polynomial_order] at node
+  have lo:=terminal_allowance_at (D:=D) (x:=x i) (j:=i) rfl
+  unfold gain49 refund49 Jet49.bump
+  rw [re49,lo]
+  unfold ord ι
+  split_ifs <;> omega
+
+theorem off_grid49 (D:KerD45Data) (r t u:K[X]) (v:L):
+    gain49 D r t u v≤ Jet49.bonus (rootMultiplicity v (resultant47 D)):=by
+  unfold gain49 refund49 Jet49.bonus
+  rw [re49]
+  unfold ord ι
+  omega
+
 include a
+theorem covered_fee49 (v:L)
+    (e:fee r t u g v≤ rootMultiplicity v (resultant47 D)):
+    gain49 D r t u v+9425^2*fee r t u g v≤9425^2*rootMultiplicity v (resultant47 D):=by
+  have pole:=ord_add v (mul_ne_zero (pow_ne_zero 2 a.tn) a.un)
+  rw [ord_pow v a.tn] at pole
+  have tg:=ord_dvd v a.tn a.gt
+  unfold gain49 refund49
+  rw [re49] at e ⊢
+  unfold fee at e ⊢
+  unfold ord ι at *
+  omega
 
 theorem finite_grid47 (ct:ChartNative47 D) (i:I) (cap:D.k i≤3) :
     ∃ (d:Slot47) (c:ℕ),
-    d.d.cost+9425^2*fee r t u g (x i)+3104700318*zero D i+1065256734*one D i+2900000000*pilot D t i ≤
+    d.d.cost+gain49 D r t u (x i)+9425^2*fee r t u g (x i)+3104700318*zero D i+1214000000*one D i+2783000000*pilot D t i ≤
       9425^2*rootMultiplicity (x i) (resultant47 D)+3997485086+3426426789*three D i+200000*c ∧
     (i∈regular D → [y D i]∈d.d.keys ∧ ∀j∈U,
       (70531:ℤ)^2 ≤ d.value j [y D i]*d.value j [y D i]+4106200000*(getFit D P S t j i:ℤ)) ∧
     (∀j∈U,9425*ord (x i) (hval D P S t j)+42256*getFit D P S t j i+10619*three D i+c ≤
        d.credit j+9425*take r t u g (x i) ∧
-       d.cnt j j+2*getFit D P S t j i ≤ ord (x i) (hval D P S t j)+4*(zero D i+one D i+exceptional D i)) ∧
+       d.cnt j j+2*getFit D P S t j i ≤ ord (x i) (hval D P S t j)+4*(zero D i+one D i)) ∧
     (∀j∈U,∀k∈U,j≠k→ d.cnt j k+ord (x i) r≤ ord (x i) (dif P S j k)) := by
   have zx (p:K[X]) : zmap (x i) p=ι (p.eval (BinaryIRSProfile.domain i)):=eval_map_apply ι _
   have rn:zmap (x i) r≠0:=by rw [zx];exact (map_ne_zero_iff ι ι.injective).mpr (grid_unit47 a.rc i)
@@ -152,18 +193,20 @@ theorem finite_grid47 (ct:ChartNative47 D) (i:I) (cap:D.k i≤3) :
     obtain ⟨f0,g0,h0⟩:=a.empty (x i) ⟨rn,tt⟩
     simp only [f0,g0,h0,mul_zero,add_zero]
     simp only [show pilot D t i=0 by simp [pilot,flag,tn],mul_zero,add_zero]
-    exact a.at_grid ct i cap tn
+    obtain ⟨d,c,b,m,e,p⟩:=a.at_grid ct i cap tn
+    exact ⟨d,c,by have :=on_grid49 D r t u i; omega,m,e,p⟩
   · have ht:¬openAt r t (x i):=by intro hu;apply hu.2;rw [zx,not_not.mp tn,map_zero]
     have low:D.k i≤1:=Nat.le_of_not_gt fun h=>tn (a.clear i h)
     obtain ⟨fee0,cm⟩:=a.covered (x i) ht
     have th:three D i=0:=by unfold three flag;split_ifs <;> omega
     refine ⟨Slot47.blank,0,?_,?_,?_,?_⟩
-    · rw [Slot47.blank_cost,th]
+    · have h:=a.covered_fee49 _ fee0
+      rw [Slot47.blank_cost,th]
       unfold zero one pilot flag
       have:=not_not.mp tn
       split_ifs <;> omega
     · intro reg
-      have :=(Finset.mem_filter.mp reg).2.1
+      have :=(Finset.mem_filter.mp reg).2
       omega
     · intro j hj
       have get:getFit D P S t j i=0:=by simp [getFit,fitsProjective47,tn,flag]
@@ -174,18 +217,19 @@ theorem finite_grid47 (ct:ChartNative47 D) (i:I) (cap:D.k i≤3) :
       exact Nat.zero_le _
 
 theorem finite_out47 (ct:ChartNative47 D) (v:L) :
-    ∃d:Slot47,d.d.cost+9425^2*fee r t u g v≤9425^2*rootMultiplicity v (resultant47 D) ∧
+    ∃d:Slot47,d.d.cost+gain49 D r t u v+9425^2*fee r t u g v≤9425^2*rootMultiplicity v (resultant47 D) ∧
       (∀i∈U,9425*ord v (hval D P S t i)≤ d.credit i+9425*take r t u g v ∧
         d.cnt i i≤ ord v (hval D P S t i)) ∧
       (∀i∈U,∀j∈U,i≠j→ d.cnt i j+ord v r≤ ord v (dif P S i j)) := by
   by_cases h:openAt r t v
   · obtain ⟨f0,g0,h0⟩:=a.empty v h
     simp only [f0,g0,h0,mul_zero,add_zero]
-    exact a.outside ct v h.2
+    obtain ⟨d,b,e,p⟩:=a.outside49 ct v h.2
+    exact ⟨d,by have :=off_grid49 D r t u v; omega,e,p⟩
   obtain ⟨fee0,cm⟩:=a.covered v h
   refine ⟨Slot47.blank,?_,?_,?_⟩
   · rw [Slot47.blank_cost,zero_add]
-    exact Nat.mul_le_mul_left _ fee0
+    exact a.covered_fee49 _ fee0
   · intro j hj
     rw [Slot47.blank_cnt,Slot47.blank_credit,cm j hj]
     omega
@@ -655,7 +699,7 @@ noncomputable section
 variable (a:Graph47 D U P S r t u g ix loss)
 
 def stones (U:Finset K) (D:KerD45Data) (P S:K→ K[X]) (r t u g:K[X]):Finset K[X] :=
-  insert r (insert t (insert u (insert g (U.image (hval D P S t)))))
+  insert r (insert t (insert u (insert g (insert D.ResY (U.image (hval D P S t))))))
 
 def site (pool0:Finset K[X]) : Finset L :=
   (Finset.univ.image x) ∪ pool0.biUnion (fun p=>(p.map ι).roots.toFinset)
@@ -696,6 +740,7 @@ theorem whole (pool0:Finset K[X]) {p:K[X]} (hp:p∈pool0) :
 
 structure Ground (M:Finset L) (U:Finset K) (D:KerD45Data) (P S:K→ K[X]) (r t u g:K[X]) : Prop where
   grid : Finset.univ.image x⊆M
+  cash : (D.ResY.map ι).roots.toFinset⊆M
   dr : (∑v∈M,ord v r)=r.natDegree
   spend : (∑v∈M,fee r t u g v)=20*r.natDegree+9*u.natDegree+12*t.natDegree+13*g.natDegree
   debit : (∑v∈M,take r t u g v)=4*r.natDegree+u.natDegree+4*t.natDegree+g.natDegree
@@ -707,13 +752,15 @@ theorem ground : ∃M:Finset L,Ground M U D P S r t u g := by
   have b0:=whole V (show t∈V by simp [V,stones])
   have c0:=whole V (show u∈V by simp [V,stones])
   have d0:=whole V (show g∈V by simp [V,stones])
-  refine ⟨site V,Finset.subset_union_left,a0,?_,?_,?_⟩
+  refine ⟨site V,Finset.subset_union_left,?_,a0,?_,?_,?_⟩
+  · intro j hj
+    exact Finset.mem_union.mpr (Or.inr (Finset.mem_biUnion.mpr ⟨D.ResY,by simp [V,stones],hj⟩))
   · simp only [fee,Finset.sum_add_distrib,←Finset.mul_sum,a0,b0,c0,d0]
   · simp only [take,Finset.sum_add_distrib,←Finset.mul_sum,a0,b0,c0,d0]
   intro j hj
   apply whole
   exact Finset.mem_insert_of_mem (Finset.mem_insert_of_mem (Finset.mem_insert_of_mem
-    (Finset.mem_insert_of_mem (Finset.mem_image_of_mem _ hj))))
+    (Finset.mem_insert_of_mem (Finset.mem_insert_of_mem (Finset.mem_image_of_mem _ hj)))))
 
 theorem infReady47 (ct:ChartNative47 D) (sm:ix≤9000)
     (ha:(D.gj 2).natDegree+4*ix+5242874≤ D.W_F)
@@ -757,15 +804,15 @@ structure Ledger (U:Finset K) (D:KerD45Data) (P S:K→ K[X]) (r t u g:K[X]) (ix:
         9425*(heightH D S t ix i-(hval D P S t i).natDegree)≤(d none).credit i+9425*l ∧
         (d none).cnt i i≤ heightH D S t ix i-(hval D P S t i).natDegree
   inp:∀i∈U,∀j∈U,i≠j→(d none).cnt i j≤ width S t ix i j-(dif P S i j).natDegree
-  spend:∀i,(d (some (x i))).d.cost+9425^2*fee r t u g (x i)+3104700318*zero D i+1065256734*one D i+2900000000*pilot D t i ≤
+  spend:∀i,(d (some (x i))).d.cost+gain49 D r t u (x i)+9425^2*fee r t u g (x i)+3104700318*zero D i+1214000000*one D i+2783000000*pilot D t i ≤
       9425^2*rootMultiplicity (x i) (resultant47 D)+3997485086+3426426789*three D i+200000*c i
   mark:∀i,i∈regular D → [y D i]∈(d (some (x i))).d.keys ∧ ∀j∈U,
       (70531:ℤ)^2 ≤ (d (some (x i))).value j [y D i]*(d (some (x i))).value j [y D i]+4106200000*(getFit D P S t j i:ℤ)
   earn:∀i,∀j∈U,9425*ord (x i) (hval D P S t j)+42256*getFit D P S t j i+10619*three D i+c i ≤
        (d (some (x i))).credit j+9425*take r t u g (x i) ∧
-       (d (some (x i))).cnt j j+2*getFit D P S t j i ≤ ord (x i) (hval D P S t j)+4*(zero D i+one D i+exceptional D i)
+       (d (some (x i))).cnt j j+2*getFit D P S t j i ≤ ord (x i) (hval D P S t j)+4*(zero D i+one D i)
   atp:∀i,∀j∈U,∀k∈U,j≠k→(d (some (x i))).cnt j k+ord (x i) r≤ ord (x i) (dif P S j k)
-  out:∀v∉Finset.univ.image x,(d (some v)).d.cost+9425^2*fee r t u g v≤9425^2*rootMultiplicity v (resultant47 D) ∧
+  out:∀v∉Finset.univ.image x,(d (some v)).d.cost+gain49 D r t u v+9425^2*fee r t u g v≤9425^2*rootMultiplicity v (resultant47 D) ∧
       (∀i∈U,9425*ord v (hval D P S t i)≤(d (some v)).credit i+9425*take r t u g v ∧
         (d (some v)).cnt i i≤ ord v (hval D P S t i)) ∧
       (∀i∈U,∀j∈U,i≠j→(d (some v)).cnt i j+ord v r≤ ord v (dif P S i j))
@@ -843,9 +890,9 @@ theorem fits_sum (D:KerD45Data) (P S:K→ K[X]) (t:K[X]) (j:K) :
 
 include w
 
-theorem left (ct:ChartNative47 D) :
-    b.funds M+9425^2*(20*r.natDegree+9*u.natDegree+12*t.natDegree+13*g.natDegree+9*b.l)+
-      3104700318*D.n0+1065256734*D.n1+2900000000*Tloss47 D t ≤
+theorem left49 (ct:ChartNative47 D) :
+    b.funds M+17766125*back49 D r t u+9425^2*(20*r.natDegree+9*u.natDegree+12*t.natDegree+13*g.natDegree+9*b.l)+
+      3104700318*D.n0+1214000000*D.n1+2783000000*Tloss47 D t ≤
     9425^2*(R D+20*ix)+3997485086*2097152+3426426789*D.n3+200000*b.charge := by
   have grid:=Finset.sum_le_sum (s:=Finset.univ) fun i _=>b.spend i
   have far0:=Finset.sum_le_sum (s:=away M) fun v hv=>(b.out v (Finset.mem_sdiff.mp hv).2).1
@@ -856,13 +903,33 @@ theorem left (ct:ChartNative47 D) :
   have deg:(resultant47 D).natDegree≤ R D:=ct.rd
   have inf:=b.inf
   rw [funds,charge,split_inf,split_fin M w.grid]
-  rw [split_fin M w.grid] at ub pay
+  have cash:17766125*back49 D r t u≤∑v∈M,gain49 D r t u v:=by
+    simp only [gain49,←Finset.mul_sum]
+    apply Nat.mul_le_mul_left
+    unfold back49
+    have rr:rebate49 D r (t^2*u)≤∑v∈M,refund49 D r (t^2*u) v:=
+      Finset.sum_le_sum_of_subset w.cash
+    have le (a b:ℕ):a≤ a-b+b:=by omega
+    have de:=Finset.sum_le_sum (s:=M) fun v _=>le
+      (refund49 D r (t^2*u) v) (ord v u+9*ord v t)
+    simp only [Finset.sum_add_distrib,←Finset.mul_sum] at de
+    have ut:=upto_ord M u
+    have tt:=upto_ord M t
+    omega
+  rw [split_fin M w.grid] at ub pay cash
+  omega
+
+theorem left (ct:ChartNative47 D) :
+    b.funds M+9425^2*(20*r.natDegree+9*u.natDegree+12*t.natDegree+13*g.natDegree+9*b.l)+
+      3104700318*D.n0+1214000000*D.n1+2783000000*Tloss47 D t ≤
+    9425^2*(R D+20*ix)+3997485086*2097152+3426426789*D.n3+200000*b.charge := by
+  have :=b.left49 w ct
   omega
 
 theorem right (j:K) (hj:j∈U) :
     9425*heightH D S t ix j+42256*good D P S t j+10619*D.n3+b.charge ≤
       b.reward M j+9425*(4*r.natDegree+u.natDegree+4*t.natDegree+g.natDegree+b.l) ∧
-    b.tally M j j+2*good D P S t j ≤ heightH D S t ix j+4*(D.n0+D.n1+err D) := by
+    b.tally M j j+2*good D P S t j ≤ heightH D S t ix j+4*(D.n0+D.n1) := by
   have g1:=Finset.sum_le_sum (s:=Finset.univ) fun i _=>(b.earn i j hj).1
   have g2:=Finset.sum_le_sum (s:=Finset.univ) fun i _=>(b.earn i j hj).2
   have f1:=Finset.sum_le_sum (s:=away M) fun v hv=>((b.out v (Finset.mem_sdiff.mp hv).2).2.1 j hj).1
@@ -875,7 +942,7 @@ theorem right (j:K) (hj:j∈U) :
   constructor
   · rw [charge,reward,split_inf,split_fin M w.grid]
     omega
-  · rw [tally,split_inf,split_fin M w.grid,err]
+  · rw [tally,split_inf,split_fin M w.grid]
     omega
 
 include a
@@ -928,11 +995,11 @@ variable (b:Ledger U D P S r t u g ix) (w:Ground M U D P S r t u g)
 
 def sites (M:Finset L) := active (places M) fun v=>(b.d v).d
 def row (j:K) (k:Coord L) := (b.d k.1).value j k.2
-def bad (D:KerD45Data) := B6407H16Total.nativeExceptional D+D.n0+D.n1+D.n3
+def bad (D:KerD45Data) := D.n0+D.n1+D.n3
 
-theorem bad_cap (ar:Area D) : bad D≤57222 := by
+theorem bad_cap (ar:Area D) : bad D≤15000 := by
   obtain ⟨l,h,e,_⟩:=ar
-  rw [bad,←err_eq]
+  rw [bad]
   omega
 
 theorem gs (M:Finset L) (i j:K) :
@@ -963,7 +1030,7 @@ theorem diag (j:K) (hj:j∈U) (lim:good D P S t j≤1480000) :
     exact_mod_cast hits.trans lim
   rw [Finset.sum_const,nsmul_eq_mul,Finset.sum_add_distrib,←Finset.mul_sum] at g
   unfold gram targets
-  rw [Finset.sum_image (target_inj D).injOn,bad,←err_eq]
+  rw [Finset.sum_image (target_inj D).injOn,bad]
   change _≤∑i∈regular D,(b.d (some (x i))).value j [y D i]*(b.d (some (x i))).value j [y D i]
   omega
 
@@ -1002,11 +1069,11 @@ variable (b:Ledger U D P S r t u g ix) (w:Ground M U D P S r t u g)
 
 
 def rate (D:KerD45Data) (t:K[X]) (db dt du ix loss:ℕ) (s:ℤ) : Prop :=
-  325223020740072-1085524375*((D.W_F:ℤ)-5242874)-3104700318*(D.n0:ℤ)-1065256734*(D.n1:ℤ)+
+  325223020740072-1085524375*((D.W_F:ℤ)-5242874)-3104700318*(D.n0:ℤ)-1214000000*(D.n1:ℤ)+
     1302626789*(D.n3:ℤ)+
-    7000000*((B6407H16Total.nativeExceptional D:ℤ)+(D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+
+    7000000*((D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+
     8223387500*(db:ℤ)+9665000000*(dt:ℤ)+8580000000*(ix:ℤ)+1086000000*((HeightSlack47 D ix:ℤ)+(du:ℤ))+
-    8451200000*(loss:ℤ) ≤ s*10000000000+2900000000*(Tloss47 D t:ℤ)
+    8451200000*(loss:ℤ) ≤ s*10000000000+2783000000*(Tloss47 D t:ℤ)
 
 def bill (M:Finset L) (j:K):ℤ :=
   (b.funds M:ℤ)+10000000000*((width S t ix j j:ℤ)-(r.natDegree:ℤ))-200000*(b.reward M j:ℤ)
@@ -1055,7 +1122,7 @@ theorem top (ar:Area D) (span:3*(r.natDegree+t.natDegree+ix)+2*loss≤ min 20000
   unfold bill width at jp
   unfold heightH cover at er
   rw [gs]
-  rw [bad,←err_eq] at jp ⊢
+  rw [bad] at jp ⊢
   omega
 
 end Ledger
@@ -1064,90 +1131,4 @@ end
 end Graph47
 end
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
-end
-
-section
-set_option Elab.async false
-namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
-open Polynomial B6401ContactKerD B6401KerDOrders
-open scoped Classical BigOperators
-set_option autoImplicit false
-set_option maxHeartbeats 3500000
-set_option maxRecDepth 5500
-local notation (priority := high) "X" => Polynomial.X
-
-variable {L:Type*} [Field L] [CharP L 2]
-
-section
-namespace Quintic47
-noncomputable section
-variable {I J:Type*} (S:Finset I) (Q:Finset J) (f:I→ J→ℝ)
-
-def dot (Q:Finset J) (f:I→ J→ℝ) (s t:I) : ℝ := ∑k∈Q,f s k*f t k
-
-def Pos (S:Finset I) (G:I→ I→ℝ) : Prop :=
-  ∀w:I→ℝ,0≤∑i∈S,∑j∈S,w i*w j*G i j
-
-theorem form (w:I→ℝ) :
-    (∑i∈S,∑j∈S,w i*w j*dot Q f i j) =
-    ∑a∈Q,(∑i∈S,w i*f i a)^2 := by
-  calc
-    _ = ∑p∈S×ˢS,∑a∈Q,(w p.1*f p.1 a)*(w p.2*f p.2 a) := by
-      rw [Finset.sum_product]
-      refine Finset.sum_congr rfl fun i _=> Finset.sum_congr rfl fun j _=>?_
-      unfold dot
-      rw [Finset.mul_sum]
-      refine Finset.sum_congr rfl fun a _=>?_
-      ring
-    _ = _ := by
-      rw [Finset.sum_comm]
-      refine Finset.sum_congr rfl fun a _=>?_
-      rw [Finset.sum_product,pow_two,Finset.sum_mul]
-      refine Finset.sum_congr rfl fun i _=>?_
-      rw [Finset.mul_sum]
-
-theorem dot_pos : Pos S (dot Q f) := by
-  intro w
-  rw [form]
-  exact Finset.sum_nonneg fun _ _=>sq_nonneg _
-
-theorem Pos.times {G:I→ I→ℝ} (h:Pos S G) :
-    Pos S (fun i j=>G i j*dot Q f i j) := by
-  intro w
-  suffices hh : (∑i∈S,∑j∈S,w i*w j*(G i j*dot Q f i j))=
-      ∑a∈Q,∑i∈S,∑j∈S,(w i*f i a)*(w j*f j a)*G i j by
-    rw [hh]
-    exact Finset.sum_nonneg fun a _=>h (fun i=>w i*f i a)
-  rw [Finset.sum_comm (s:=Q)]
-  refine Finset.sum_congr rfl fun i _=>?_
-  rw [Finset.sum_comm (s:=Q)]
-  refine Finset.sum_congr rfl fun j _=>?_
-  unfold dot
-  rw [Finset.mul_sum,Finset.mul_sum]
-  refine Finset.sum_congr rfl fun a _=>?_
-  ring
-
-theorem cube_form (w:I→ℝ) :
-    (∑i∈S,∑j∈S,w i*w j*dot Q f i j^3) =
-    ∑a∈Q,∑b∈Q,∑c∈Q,(∑i∈S,w i*(f i a*f i b*f i c))^2 := by
-  let h (i:I) (p:J×J×J) := f i p.1*f i p.2.1*f i p.2.2
-  have eq (i j:I) : dot Q f i j^3=dot (Q×ˢ(Q×ˢQ)) h i j := by
-    rw [pow_succ',pow_two]
-    unfold dot
-    rw [Finset.sum_product,Finset.sum_mul]
-    refine Finset.sum_congr rfl fun a _=>?_
-    rw [Finset.sum_product,Finset.sum_mul,Finset.mul_sum]
-    refine Finset.sum_congr rfl fun b _=>?_
-    rw [Finset.mul_sum,Finset.mul_sum]
-    refine Finset.sum_congr rfl fun c _=>?_
-    simp only [h]
-    ring
-  simp_rw [eq]
-  rw [form]
-  simp only [Finset.sum_product,h]
-
-end
-end Quintic47
-end
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix
 end

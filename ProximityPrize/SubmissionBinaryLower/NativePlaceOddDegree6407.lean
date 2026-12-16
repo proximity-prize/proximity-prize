@@ -83,51 +83,6 @@ theorem reduced_leading_degree_eq_odd_sum [IsAlgClosed L] (f : F →+* L) (p : F
   exact Finset.sum_congr rfl (fun x _ => reduced_leading_root_order f p pn x)
 
 
-open scoped Classical in
-/-- The even part of each root multiplicity can pay either a pointwise
-lower order or one unit below the aggregate order, on disjoint places. -/
-theorem reduced_leading_degree_even_budgets [IsAlgClosed L]
-    (f : F →+* L) (p : F[X]) (pn : p≠0) (explicit aggregate : Finset L)
-    (disjoint : Disjoint explicit aggregate) (lower : L → ℕ)
-    (hLower : ∀ x∈explicit, lower x≤(p.map f).rootMultiplicity x)
-    (lowerTotal : ℤ) (hTotal : lowerTotal≤∑ x∈aggregate, ((p.map f).rootMultiplicity x : ℤ)) :
-    ((denominator p).natDegree : ℤ)+
-      (∑ x∈explicit, ((lower x : ℤ)-((lower x%2:ℕ):ℤ)))+
-      (lowerTotal-aggregate.card)≤ p.natDegree := by
-  let a := p.map f
-  let points := explicit ∪ aggregate
-  let all := points ∪ a.roots.toFinset
-  let evenOrder (x : L) : ℤ := (a.rootMultiplicity x : ℤ)-((a.rootMultiplicity x%2:ℕ):ℤ)
-  have direct : (∑ x∈explicit, ((lower x : ℤ)-((lower x%2:ℕ):ℤ))) ≤
-      ∑ x∈explicit, evenOrder x := by
-    apply Finset.sum_le_sum
-    intro x hx
-    have h := hLower x hx
-    change lower x≤ a.rootMultiplicity x at h
-    dsimp only [evenOrder]
-    omega
-  have agg : lowerTotal-aggregate.card ≤ ∑ x∈aggregate, evenOrder x := by
-    have h : (∑ x∈aggregate, ((a.rootMultiplicity x : ℤ)-1)) ≤ ∑ x∈aggregate, evenOrder x := by
-      apply Finset.sum_le_sum
-      intro x _
-      dsimp only [evenOrder]
-      omega
-    simp [Finset.sum_sub_distrib] at h
-    change lowerTotal≤∑ x∈aggregate, (a.rootMultiplicity x : ℤ) at hTotal
-    omega
-  have card : (∑ x∈points, evenOrder x) ≤ ∑ x∈all, evenOrder x := by
-    apply Finset.sum_le_sum_of_subset_of_nonneg (show points⊆all from Finset.subset_union_left)
-    intro x _ _
-    dsimp only [evenOrder]
-    omega
-  rw [show points=explicit∪aggregate from rfl,Finset.sum_union disjoint] at card
-  have degree := sum_multiplicities_eq_degree a all (show a.roots.toFinset⊆all from Finset.subset_union_right)
-  have tau := reduced_leading_degree_eq_odd_sum f p pn all Finset.subset_union_right
-  change (denominator p).natDegree=∑ x∈all,a.rootMultiplicity x%2 at tau
-  have even : (∑ x∈all, evenOrder x)= (p.natDegree : ℤ)-((denominator p).natDegree : ℤ) := by
-    simp only [evenOrder,Finset.sum_sub_distrib,← Nat.cast_sum,degree,← tau,
-      show a.natDegree=p.natDegree from natDegree_map_eq_of_injective f.injective p]
-  omega
 
 
 

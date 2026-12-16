@@ -330,33 +330,6 @@ theorem point (m b s k : ℕ) (hb : b≤ m) (good : Prop) [Decidable good] (hk :
       have h : 2*(m-b)+s*(2*min k 3-1)≤ after := by omega
       rw [←ec]; exact_mod_cast h
 
-theorem cleaned_gap (x : I ↪ K) (y : I → K[X]) (k : I → ℕ) (F : ContactPoly (Polynomial K))
-    (p r : BiPoly (Polynomial K)) (hr : r≠0) (m b s w A W WF D : ℕ)
-    (hb : b≤ m) (hw : 1≤ w) (hwF : w-1≤ WF)
-    (edge : p=locator x (regular k x F) b*r) (fits : Finset I)
-    (ord : ∀ i,OrdGE p (x i) (y i) (if k i=0 then 2*mi m b (k i)-s else 2*mi m b (k i)+s*(2*k i-1)))
-    (weight : weightedSupportDegree p w≤ W+s*(WF-(w-1)))
-    (load : W<2*((m-b)*A+b*(marked k).card))
-    (gap : (s:ℤ)*((WF:ℤ)-(w-1:ℕ)-(∑ i∈fits,charge (k i)))≤ D) :
-    (weightedSupportDegree r w:ℤ)-(∑ i∈fits,(lineOrd r (x i) (y i):ℤ))+
-      2*(m-b:ℕ)*((fits.card:ℤ)-A)≤(D:ℤ)+2*(b:ℤ)*(exceptional k x F).card := by
-  classical
-  have hpart : (regular k x F).card+(exceptional k x F).card=(marked k).card := by
-    unfold regular exceptional
-    simpa only [not_ne_iff] using Finset.card_filter_add_card_filter_not (s:=marked k) (p:=fun i => evalXAt (F.coeff 1) (x i)≠0)
-  have hp : p≠0 := edge ▸ mul_ne_zero (loc_ne x _ _) hr
-  have line (i : I) : 2*(m-b:ℕ)+(s:ℤ)*charge (k i)≤(lineOrd r (x i) (y i):ℤ) :=
-    point m b s (k i) hb (i∈regular k x F) (fun hi => (Finset.mem_filter.mp (Finset.mem_filter.mp hi).1).2) _ _
-      ((ordGE_iff hp _ _ _).mp (ord i)) (residual_line x (regular k x F) b i (y i) p r hr edge)
-  have sumOrd := Finset.sum_le_sum (fun i (_:i∈fits) => line i)
-  simp only [Finset.sum_add_distrib,Finset.sum_const,nsmul_eq_mul,←Finset.mul_sum] at sumOrd
-  rw [edge,weightedSupportDegree_mul _ _ _ (loc_ne x _ _) hr,weighted_locator] at weight
-  have hwQ := Int.ofNat_le.mpr weight
-  have hload := Int.ofNat_lt.mpr load
-  have hparts := congrArg (fun n : ℕ => (n:ℤ)) hpart
-  push_cast [Nat.cast_sub hwF] at hwQ
-  push_cast at hload hparts
-  nlinarith only [hwQ,hload,sumOrd,gap,congrArg (fun t:ℤ => 2*(b:ℤ)*t) hparts]
 
 end ProximityPrize.SubmissionBinaryLower.B6402ResidualGap
 end UnitOfResidualGap
@@ -563,71 +536,7 @@ theorem R_degree_plus_Q2_native {D : KerD45Data} (S : KerD45Syzygy D) :
   rw [natDegree_mul (pow_ne_zero _ hz) qn,natDegree_pow,natDegree_comp_X_sq] at deg
   omega
 
-theorem R_degree_plus_Q2 {D : KerD45Data} (S : KerD45Syzygy D) (wf : D.W_F≤5511799) :
-    S.R.natDegree+S.Q2.natDegree≤5780724 := by
-  have h := R_degree_plus_Q2_native S
-  norm_num [wY] at h
-  omega
 
-theorem plane_degree_budget {D : KerD45Data} (S : KerD45Syzygy D)
-    (wf : D.W_F≤5511799) (uniform : ∀ i,D.k i=2) :
-    let l := 2097152-(planeIndices S).card
-    let e := max (S.p.comp (X^2)).natDegree (S.R.natDegree-1048575)
-    (planeIndices S).card+l=2097152 ∧ e+2*l≤537845 ∧
-      (S.p.comp (X^2)).natDegree≤ e ∧ S.R.natDegree≤1048575+e := by
-  dsimp only
-  let G := planeIndices S
-  let l := 2097152-G.card
-  let e := max (S.p.comp (X^2)).natDegree (S.R.natDegree-1048575)
-  have ng : G.card≤2097152 := by
-    rw [←BinaryIRSProfile.card_index,←Finset.card_univ]
-    exact Finset.card_le_card (Finset.filter_subset _ _)
-  have count : G.card+l=2097152 := by unfold l; omega
-  have filter_none (P : I→ Prop) [DecidablePred P] (hn : ∀ i,¬P i) :
-      ((Finset.univ : Finset I).filter P)=∅ := by
-    ext i
-    simp only [Finset.mem_filter,Finset.mem_univ,true_and,Finset.notMem_empty,iff_false]
-    exact hn i
-  have n1 : D.n1=0 := by
-    unfold KerD45Data.n1
-    rw [filter_none _ (fun i => by rw [uniform i]; decide),Finset.card_empty]
-  have n2 : D.n2=2097152 := by
-    unfold KerD45Data.n2
-    have e : (Finset.univ.filter fun i : I => D.k i=2)=Finset.univ := by
-      ext i
-      simp only [Finset.mem_filter,Finset.mem_univ,uniform i,and_self]
-    rw [e,Finset.card_univ,BinaryIRSProfile.card_index]
-  have n3 : D.n3=0 := by
-    unfold KerD45Data.n3
-    rw [filter_none _ (fun i => by rw [uniform i]; decide),Finset.card_empty]
-  have nt : D.nt=0 := by
-    unfold KerD45Data.nt
-    apply Finset.sum_eq_zero
-    intro i _
-    rw [uniform i]
-    decide
-  have n2U : S.n2U=G.card := by
-    unfold KerD45Syzygy.n2U G planeIndices
-    apply congrArg Finset.card
-    ext i
-    simp only [planeIndices,Finset.mem_filter,Finset.mem_univ,uniform i,true_and,G]
-  have q := S.Q2_U_bound
-  rw [n1,n2,n3,nt,n2U] at q
-  have qlo : 2*2097152+2*l≤ S.Q2.natDegree := by omega
-  have pdeg := S.two_mul_natDegree_p_add_Q2_le
-  norm_num [wY] at pdeg
-  have δbound : (S.p.comp (X^2)).natDegree+2*l≤537845 := by
-    rw [natDegree_comp_X_sq]
-    omega
-  have Rbound := R_degree_plus_Q2 S wf
-  have Rb : (S.R.natDegree-1048575)+2*l≤537845 := by omega
-  have eb : e+2*l≤537845 := by
-    unfold e
-    rw [←max_add_add_right]
-    exact max_le δbound Rb
-  have de : (S.R.natDegree-1048575)≤ e := le_max_right _ _
-  have rb : S.R.natDegree≤1048575+e := by omega
-  exact ⟨count,eb,le_max_left _ _,rb⟩
 
 theorem in_plane_value {D : KerD45Data} (S : KerD45Syzygy D) {i : I}
     (hi : i∈planeIndices S) :
@@ -639,11 +548,6 @@ theorem in_plane_value {D : KerD45Data} (S : KerD45Syzygy D) {i : I}
   have e := CharTwo.add_self_eq_zero (S.p.eval (BinaryIRSProfile.domain i^2)*D.y i)
   linear_combination h-e
 
-private theorem f1_at_scalar (D : KerD45Data) (y : K) :
-    D.f1.eval (C y)=D.gj 2*(C y)^4+D.gj 1*(C y)^2+D.gj 0 := by
-  rw [D.f1_eq_sum,Fin.sum_univ_three]
-  simp [eval_add,eval_mul,eval_C,eval_pow,eval_X]
-  ring
 
 private theorem shifted_constant {L : Type*} [Field L] (p : B6401ContactKerD.BiPoly L) (x y : L) :
     (p.eval (C y)).comp (C x+X)=(shiftBi x y p).coeff 0 := by
@@ -653,71 +557,9 @@ private theorem shifted_constant {L : Type*} [Field L] (p : B6401ContactKerD.BiP
   have e := (Polynomial.eval_map_apply (f:=compRingHom (C x+X)) (p:=p) (C y)).symm
   simpa only [coe_compRingHom,C_comp] using e
 
-theorem receiver_cube (D : KerD45Data) (i : I) (uniform : D.k i=2) :
-    (X-C (BinaryIRSProfile.domain i))^3∣
-      D.gj 2*(C (D.y i))^4+D.gj 1*(C (D.y i))^2+D.gj 0 := by
-  set x := BinaryIRSProfile.domain i
-  set y := D.y i
-  rw [←f1_at_scalar D y]
-  apply pow_dvd_of_shift_coeff_zero _ x _
-  intro j hj
-  rw [shifted_constant D.f1 x y]
-  exact (D.local_biMult_f0_f1 i).2 j 0 (by rw [uniform]; omega)
 
-theorem receiver_middle_zero (D : KerD45Data) (i : I) (uniform : D.k i=2) :
-    (D.gj 1).eval (BinaryIRSProfile.domain i)=0 := by
-  set x := BinaryIRSProfile.domain i
-  set y := D.y i
-  have s := (D.local_biMult_f0_f1 i).2
-  rw [uniform] at s
-  have e := s 0 2 (by decide)
-  change ((shiftBi x y D.f1).coeff 2).coeff 0=0 at e
-  rw [D.shiftBi_f1_eq,Fin.sum_univ_three] at e
-  simp only [Fin.val_zero,Fin.val_one,Fin.val_two,coeff_add,coeff_C_mul_X_pow] at e
-  norm_num at e
-  simpa [coeff_zero_eq_eval_zero,eval_add,eval_mul,eval_comp,
-    KerD45Data.A1sh,KerD45Data.Bsh,KerD45Data.gj] using e
 
-theorem native_op_zero_with_coefficient {D : KerD45Data} (S : KerD45Syzygy D)
-    (wf : D.W_F≤5511799) (uniform : ∀ i,D.k i=2) :
-    ∃ κ : K[X],κ.natDegree≤0 ∧ hasseDeriv 2 Ndom=κ*Ndom.derivative ∧
-      op (D.gj 2) κ (Ndom*(D.gj 1*S.R^2+D.gj 0*(S.p.comp (X^2))^2))=0 := by
-  obtain ⟨κ,κd,κeq⟩ := locator_operator_coefficient
-  obtain ⟨cnt,cap,δD,RD⟩ := plane_degree_budget S wf uniform
-  let good := (planeIndices S).map BinaryIRSProfile.domain
-  let y (x : K) := if h : ∃ i : I,BinaryIRSProfile.domain i=x then D.y (Classical.choose h) else 0
-  have y_eq (i : I) : y (BinaryIRSProfile.domain i)=D.y i := by
-    unfold y
-    have hi : ∃ j : I,BinaryIRSProfile.domain j=BinaryIRSProfile.domain i := ⟨i,rfl⟩
-    rw [dif_pos hi]
-    exact congrArg D.y (BinaryIRSProfile.domain.injective (Classical.choose_spec hi))
-  refine ⟨κ,κd,κeq,?_⟩
-  apply op_zero_band _ _ _ _ _ Ndom κ κeq (derivative_comp_square S.p) good y
-    (2097152-(planeIndices S).card) (max (S.p.comp (X^2)).natDegree (S.R.natDegree-1048575))
-    (by simpa only [good,Finset.card_map] using cnt) cap
-    (by have h := D.natDegree_gj_le 2; norm_num [wY] at h; omega) (by have h := D.natDegree_gj_le 1; norm_num [wY] at h; omega)
-    (by have h := D.natDegree_gj_le 0; norm_num [wY] at h; omega) δD RD locator_degree.le κd
-  · intro x hx
-    obtain ⟨i,_,rfl⟩ := Finset.mem_map.mp hx
-    exact locator_root i
-  · intro x hx
-    obtain ⟨i,hi,rfl⟩ := Finset.mem_map.mp hx
-    rw [y_eq]
-    exact in_plane_value S hi
-  · intro x hx
-    obtain ⟨i,_,rfl⟩ := Finset.mem_map.mp hx
-    exact receiver_middle_zero D i (uniform i)
-  · intro x hx
-    obtain ⟨i,_,rfl⟩ := Finset.mem_map.mp hx
-    rw [y_eq]
-    exact receiver_cube D i (uniform i)
 
-theorem native_op_zero {D : KerD45Data} (S : KerD45Syzygy D)
-    (wf : D.W_F≤5511799) (uniform : ∀ i,D.k i=2) :
-    ∃ κ : K[X],κ.natDegree≤0 ∧
-      op (D.gj 2) κ (Ndom*(D.gj 1*S.R^2+D.gj 0*(S.p.comp (X^2))^2))=0 := by
-  obtain ⟨κ,kd,_,van⟩ := native_op_zero_with_coefficient S wf uniform
-  exact ⟨κ,kd,van⟩
 
 end ProximityPrize.SubmissionBinaryLower.B6407ExteriorNative
 end UnitOfExteriorNativeWeights6407
@@ -928,54 +770,7 @@ local notation (priority := high) "X" => Polynomial.X
 
 variable {K : Type*} [Field K] [CharP K 2]
 
-/-- Irreducibility of a slope-linear graph equation rules out any
-simultaneously vanishing finite spatial fibre. -/
-theorem primitive_finite_fibre (f h : BiPoly K) (hn : h≠0)
-    (ir : Irreducible (C f+C h*X : ContactPoly K)) (x : K) :
-    f.map (evalRingHom x)≠0 ∨ h.map (evalRingHom x)≠0 := by
-  by_contra! z
-  let a : K[X] := X-C x
-  have factor (p : BiPoly K) (pzero : p.map (evalRingHom x)=0) : C a∣p := by
-    apply (C_dvd_iff_dvd_coeff _ _).mpr
-    intro j
-    apply dvd_iff_isRoot.mpr
-    have eq := congrArg (fun q : K[X] => q.coeff j) pzero
-    rw [coeff_map,coeff_zero] at eq
-    exact eq
-  obtain ⟨f',df⟩ := factor f z.1
-  obtain ⟨h',dh⟩ := factor h z.2
-  have hn' : h'≠0 := by intro hz; exact hn (by rw [dh,hz,mul_zero])
-  let a' : ContactPoly K := C (C a : BiPoly K)
-  have eq : (C f+C h*X : ContactPoly K)=a'*(C f'+C h'*X) := by
-    change _=C (C a : BiPoly K)*_
-    rw [df,dh,Polynomial.C_mul,Polynomial.C_mul]
-    ring
-  rcases ir.isUnit_or_isUnit eq with ha | hb
-  · have u := isUnit_C.mp (isUnit_C.mp ha)
-    have d := natDegree_eq_zero_of_isUnit u
-    have e : a.natDegree=1 := natDegree_X_sub_C x
-    omega
-  · have d := natDegree_eq_zero_of_isUnit hb
-    have c : (C f'+C h'*X : ContactPoly K).coeff 1=h' := by
-      rw [coeff_add,coeff_C,coeff_C_mul_X]
-      simp
-    have zero := coeff_eq_zero_of_natDegree_lt (p := (C f'+C h'*X : ContactPoly K))
-      (n := 1) (by omega)
-    exact hn' (c.symm.trans zero)
 
-theorem spatial_shift_primitive (f h : BiPoly K) (hn : h≠0)
-    (ir : Irreducible (C f+C h*X : ContactPoly K)) (x : K) :
-    residue (shiftBi x 0 f)≠0 ∨ residue (shiftBi x 0 h)≠0 := by
-  have e (p : BiPoly K) : residue (shiftBi x 0 p)=p.map (evalRingHom x) := by
-    unfold residue shiftBi
-    simp only [C_0,zero_add,comp_X,map_map]
-    congr 1
-    apply RingHom.ext
-    intro q
-    change (q.comp (C x+X)).eval 0=q.eval x
-    simp [eval_comp]
-  rw [e,e]
-  exact primitive_finite_fibre f h hn ir x
 
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
 end UnitOfPrefixPrimitive6407
@@ -1081,94 +876,8 @@ local notation (priority := high) "X" => Polynomial.X
 
 variable {K : Type*} [Field K] [CharP K 2]
 
-private theorem finite_orders_le (p : K[X]) (ne : p≠0) (S : Finset K) :
-    (∑ x∈S,rootMultiplicity x p)≤ p.natDegree := by
-  have h : (∏ x∈S,(X-C x)^(rootMultiplicity x p))∣p := by
-    apply Finset.prod_dvd_of_coprime
-    · intro x _ y _ ne
-      exact (Polynomial.isCoprime_X_sub_C_of_isUnit_sub
-        (isUnit_iff_ne_zero.mpr (sub_ne_zero.mpr ne))).pow
-    · exact fun x _ => pow_rootMultiplicity_dvd _ _
-  have e := natDegree_le_of_dvd h ne
-  rw [natDegree_prod _ _ (fun _ _ => pow_ne_zero _ (X_sub_C_ne_zero _))] at e
-  simpa only [natDegree_pow,natDegree_X_sub_C,mul_one] using e
 
-/-- Sum finite valuation expenditures together with the padded
-valuation at infinity. -/
-theorem place_orders_budget (p : K[X]) (ne : p≠0) (cap : ℕ)
-    (degree : p.natDegree≤ cap) (sites : Finset K) (cost : K→ℕ) (atInfinity : ℕ)
-    (finite : ∀ x∈sites, (X-C x)^(cost x)∣p)
-    (infinity : X^atInfinity∣reflect cap p) :
-    (∑ x∈sites,cost x)+atInfinity≤ cap := by
-  have e : (∑ x∈sites,cost x)≤ p.natDegree :=
-    (Finset.sum_le_sum fun x hx => (le_rootMultiplicity_iff ne).mpr (finite x hx)).trans
-      (finite_orders_le p ne sites)
-  have infne : reflect cap p≠0 := fun e => ne (reflect_eq_zero_iff.mp e)
-  have le : atInfinity≤ rootMultiplicity 0 (reflect cap p) := by
-    apply (le_rootMultiplicity_iff infne).mpr
-    simpa only [C_0,sub_zero] using infinity
-  rw [reflection_order p cap ne degree] at le
-  omega
 
-/-- A pair of distinct bounded-degree sections shares at most w coordinates
-across finite charts and infinity. Each shared coordinate specifies a
-distinct depth in its own chart. The supplied power divisibility records
-that the pair agrees through that Taylor coefficient. -/
-theorem shared_prefix_count {J : Type*} (P Q : K[X]) (w : ℕ)
-    (p : P.natDegree≤ w) (q : Q.natDegree≤ w) (ne : P≠Q)
-    (coords : Finset J) (chart : J→ Option K) (depth : J→ℕ)
-    (distinct : Set.InjOn (fun j => (chart j,depth j)) (coords : Set J))
-    (share : ∀ j∈coords,match chart j with
-      | some x => X^(depth j+1)∣taylor x (P-Q)
-      | none => X^(depth j+1)∣reflect w (P-Q)) :
-    coords.card≤ w := by
-  let f := P-Q
-  have fn : f≠0 := sub_ne_zero.mpr ne
-  have fw : f.natDegree≤ w := (natDegree_sub_le P Q).trans (max_le p q)
-  let ord : Option K→ℕ := fun b => b.elim (w-f.natDegree) (fun x => rootMultiplicity x f)
-  have ords (j : J) (hj : j∈coords) : depth j< ord (chart j) := by
-    have h := share j hj
-    cases e : chart j with
-    | none =>
-      rw [e] at h
-      have ne' : reflect w f≠0 := fun z => fn (reflect_eq_zero_iff.mp z)
-      have l : depth j+1≤ rootMultiplicity 0 (reflect w f) := by
-        apply (le_rootMultiplicity_iff ne').mpr
-        simpa only [C_0,sub_zero] using h
-      rw [reflection_order f w fn fw] at l
-      exact Nat.lt_of_succ_le l
-    | some x =>
-      rw [e] at h
-      exact Nat.lt_of_succ_le ((le_rootMultiplicity_iff fn).mpr ((taylor_power_dvd x f _).mp h))
-  let charts := coords.image chart
-  have fiber (b : Option K) : (coords.filter fun j => chart j=b).card≤ ord b := by
-    let t := coords.filter fun j => chart j=b
-    have inj : Set.InjOn depth (t : Set J) := by
-      intro i hi j hj e
-      obtain ⟨inI,ci⟩ := Finset.mem_filter.mp hi
-      obtain ⟨inJ,cj⟩ := Finset.mem_filter.mp hj
-      exact distinct inI inJ (Prod.ext (ci.trans cj.symm) e)
-    have emb : t.image depth⊆Finset.range (ord b) := by
-      intro n hn
-      obtain ⟨j,hj,rfl⟩ := Finset.mem_image.mp hn
-      obtain ⟨hc,hb⟩ := Finset.mem_filter.mp hj
-      exact Finset.mem_range.mpr (hb ▸ ords j hc)
-    have c := Finset.card_le_card emb
-    rw [Finset.card_range,Finset.card_image_of_injOn inj] at c
-    exact c
-  have bound : coords.card≤∑ b∈charts,ord b := by
-    rw [Finset.card_eq_sum_card_image chart coords]
-    exact Finset.sum_le_sum fun b _ => fiber b
-  have sub : charts⊆charts.eraseNone.insertNone := by
-    intro b hb
-    cases b with
-    | none => simp
-    | some x => exact Finset.some_mem_insertNone.mpr (Finset.mem_eraseNone.mpr hb)
-  have m := Finset.sum_le_sum_of_subset_of_nonneg sub (fun b _ _ => Nat.zero_le (ord b))
-  rw [Finset.sum_insertNone] at m
-  have finite := finite_orders_le f fn charts.eraseNone
-  change (∑ b∈charts,ord b)≤(w-f.natDegree)+∑ x∈charts.eraseNone,rootMultiplicity x f at m
-  omega
 
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
 end UnitOfPrefixOverlap6407
@@ -1216,50 +925,7 @@ private theorem nonzero_of_resultant (f h : BiPoly L) (hz : resultant f h 5 4≠
     rw [e,resultant_zero_right]
     simp
 
-private theorem rootMultiplicity_taylor0 (p : L[X]) (x : L) (pn : p≠0) :
-    rootMultiplicity 0 (taylor x p)=rootMultiplicity x p := by
-  have tn : taylor x p≠0 := fun z => pn ((taylorEquiv x).injective (by simpa using z))
-  have e (m : ℕ) : m≤ rootMultiplicity 0 (taylor x p) ↔ m≤ rootMultiplicity x p := by
-    rw [le_rootMultiplicity_iff tn,le_rootMultiplicity_iff pn,C_0,sub_zero]
-    exact taylor_power_dvd _ _ _
-  exact le_antisymm ((e _).mp le_rfl) ((e _).mpr le_rfl)
 
-theorem finite_raw_chart (B : ℕ) (f h : BiPoly L) (x : L)
-    (fc : f.natDegree≤5) (hc : h.natDegree=4)
-    (ir : Irreducible (C f+C h*X : ContactPoly L)) (rn : resultant f h 5 4≠0) :
-    ∃ E : ChartEvents (taylor x (resultant f h 5 4)) 0, ∀ P : L[X],
-      h.eval P≠0 → f.eval P=h.eval P*P.derivative → rootMultiplicity x (h.eval P)≤ B →
-      eventReward E.entries (taylor x P)=rootMultiplicity x (h.eval P) := by
-  let fₓ := shiftBi x 0 f
-  let hₓ := shiftBi x 0 h
-  have hd : hₓ.natDegree=4 := (shift_degree h x 0).trans hc
-  have fd : fₓ.natDegree≤5 := (shift_degree f x 0).le.trans fc
-  have en : resultant hₓ fₓ 4 5=taylor x (resultant f h 5 4) := by
-    rw [shift_resultant_exact_left h f x 0 4 5 hc fc,resultant_swapped]
-    simp [taylor_apply,add_comm]
-  have nz : resultant fₓ hₓ 5 4≠0 := by
-    rw [←resultant_swapped,en]
-    exact fun z => rn ((taylorEquiv x).injective (by simpa using z))
-  obtain ⟨fne,hne⟩ := nonzero_of_resultant _ _ nz
-  have hh : h≠0 := (nonzero_of_resultant _ _ rn).2
-  obtain ⟨E⟩ := local_receipt B hₓ fₓ 4 5 (by decide) (by decide) hd.le fd hne fne
-    ((spatial_shift_primitive f h hh ir x).symm)
-  refine ⟨⟨E.events,E.distinct,E.positive,E.nonemptyKey,?_,by simpa using E.weightUpper⟩,?_⟩
-  · simpa only [zero_add,←en] using E.spend
-  · intro P hn graph bound
-    have he : hₓ.eval (taylor x P)=taylor x (h.eval P) := by
-      simpa only [C_0,sub_zero] using shifted_eval P h x 0
-    have fe : fₓ.eval (taylor x P)=taylor x (f.eval P) := by
-      simpa only [C_0,sub_zero] using shifted_eval P f x 0
-    have hn' : hₓ.eval (taylor x P)≠0 := by
-      rw [he]
-      exact fun z => hn ((taylorEquiv x).injective (by simpa using z))
-    have eq : fₓ.eval (taylor x P)=hₓ.eval (taylor x P)*(taylor x P).derivative := by
-      rw [he,fe,graph,taylor_mul,taylor_derivative]
-    have er : commonEvalOrder hₓ fₓ (taylor x P)=rootMultiplicity x (h.eval P) := by
-      rw [graph_reward hₓ fₓ _ _ hn' eq,he]
-      exact rootMultiplicity_taylor0 _ _ hn
-    exact (E.earn _ hn' (by rw [er]; exact bound)).trans er
 
 theorem infinity_cap_primitive (w H : ℕ) (q : BiPoly L)
     (hit : ∃ j,(q.coeff j)≠0 ∧ (q.coeff j).natDegree+j*w=H) :
@@ -1630,68 +1296,7 @@ theorem residual_even (p q : BiPoly L) (m : ℕ)
   · rw [residual_coefficient p q m j h eq,zero j e h]
   · exact coeff_eq_zero_of_natDegree_lt ((reduced_degree_le _ _ _ eq).trans_lt (by omega))
 
-private theorem parity_sum_nonzero (a b : L[X])
-    (ae : ∀ i,i%2=1 → a.coeff i=0)
-    (be : ∀ i,i%2=1 → b.coeff i=0) (nz : a≠0 ∨ b≠0) :
-    a+X*b≠0 := by
-  intro z
-  have eb (i : ℕ) : b.coeff i=0 := by
-    by_cases odd : i%2=1
-    · exact be i odd
-    · have e := congrArg (fun p : L[X] => p.coeff (i+1)) z
-      rw [coeff_add,coeff_X_mul,coeff_zero,ae _ (by omega),zero_add] at e
-      exact e
-  have hb : b=0 := Polynomial.ext fun i => (eb i).trans (coeff_zero _).symm
-  rw [hb,mul_zero,add_zero] at z
-  exact nz.elim (fun n => n z) (fun n => n hb)
 
-/-- The nonzero degree-≤m+1 polynomial defining all fitting tangent
-slopes when a raw site has even common order m. -/
-theorem fitting_tangent_polynomial (m : ℕ) (f h v w : BiPoly L) (x y : L)
-    (dv : blow (shiftBi x y f)=C (X:L[X])^m*v)
-    (dw : blow (shiftBi x y h)=C (X:L[X])^m*w)
-    (ve : ∀ i,i%2=1 → (residue v).coeff i=0)
-    (we : ∀ i,i%2=1 → (residue w).coeff i=0)
-    (primitive : residue v≠0 ∨ residue w≠0) :
-    ∃ G : L[X],G≠0 ∧ G.natDegree≤ m+1 ∧ ∀ P : L[X],
-      P.eval x=y → f.eval P=h.eval P*P.derivative →
-      G.eval ((taylor x P).coeff 1)=0 := by
-  let G := residue v+X*residue w
-  refine ⟨G,parity_sum_nonzero _ _ ve we primitive,?_,?_⟩
-  · apply (natDegree_add_le _ _).trans
-    have u := reduced_degree_le _ _ _ dv
-    have v := reduced_degree_le _ _ _ dw
-    have t := natDegree_mul_le (p := (X:L[X])) (q := residue w)
-    rw [natDegree_X] at t
-    exact max_le (by omega) (t.trans (by omega))
-  · intro P fit eq
-    have candidate : (taylor x P-C y).eval 0=0 := by simp [taylor_eval,fit]
-    obtain ⟨U,u⟩ := X_dvd_iff.mpr (by simpa only [coeff_zero_eq_eval_zero] using candidate)
-    have q (a b : BiPoly L) (d : blow (shiftBi x y a)=C (X:L[X])^m*b) :
-        (X:L[X])^m*b.eval U=taylor x (a.eval P) := by
-      have e : (C (X:L[X])*X : BiPoly L).eval U=taylor x P-C y := by
-        rw [eval_mul,eval_C,eval_X]
-        exact u.symm
-      have t := congrArg (fun a : BiPoly L => a.eval U) d
-      simp only [blow,coe_compRingHom,eval_comp,e,eval_mul,eval_pow,eval_C,shifted_eval] at t
-      exact t.symm
-    have order : v.eval U=w.eval U*(taylor x P).derivative := by
-      apply mul_left_cancel₀ (pow_ne_zero m X_ne_zero)
-      rw [←mul_assoc,q _ _ dv,q _ _ dw,eq,taylor_mul,taylor_derivative]
-    have J := congrArg (eval (0:L)) order
-    have der : (taylor x P).derivative.eval 0=(taylor x P).coeff 1 := by
-      rw [←coeff_zero_eq_eval_zero,coeff_derivative]
-      simp
-    rw [eval_residue v U,eval_mul,eval_residue w U,der] at J
-    have first : U.eval 0=(taylor x P).coeff 1 := by
-      have E := congrArg (fun p : L[X] => p.coeff 1) u
-      rw [coeff_sub,coeff_C] at E
-      have ed : (X*U).coeff 1=U.coeff 0 := by simpa only [Nat.zero_add] using coeff_X_mul U 0
-      rw [if_neg (by decide : (1:ℕ)≠0),sub_zero,ed,coeff_zero_eq_eval_zero] at E
-      exact E.symm
-    rw [first] at J
-    simp only [G,eval_add,eval_mul,eval_X,J,mul_comm ((taylor x P).coeff 1),
-      CharTwo.add_self_eq_zero]
 
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
 
@@ -1857,41 +1462,7 @@ private theorem locBi_shift (x y : L) (p : BiPoly L) :
   change locBi x y p=(locBi 0 0).comp m p
   rw [e]
 
-private theorem map_locContact {M : Type*} [CommRing M] (ι : L→+*M)
-    (x y : L) (P : ContactPoly L) :
-    B6407MixedRegular.mapCPoly ι (locContact x y P)=
-      locContact (ι x) (ι y) (B6407MixedRegular.mapCPoly ι P) := by
-  let phi := B6407MixedRegular.mapCPoly ι
-  have e : phi.comp (locContact x y) = (locContact (ι x) (ι y)).comp phi := by
-    ext <;> simp [phi,B6407MixedRegular.mapCPoly,locContact,locBi,locBase,locScalar,
-      locC,locR,locT,locW,map_mul,map_add]
-  exact congrArg (fun g : ContactPoly L→+*ContactPoly M => g P) e
 
-/-- Exact localization commutes with a constant seed lift. -/
-theorem local_constant_lift {w W : ℕ} (x y : L)
-    (f0 : KerDIdx w W 1→ L) (f1 : KerDIdx w W 1 → Polynomial L)
-    (h :
-      (∑ e,cC (f1 e)*kerDBasisPoly e.val)=
-        B6407MixedRegular.mapCPoly Polynomial.C (∑ e,cC (f0 e)*kerDBasisPoly e.val)) :
-    (∑ e,locC (f1 e)*kerDLocalPoly (C x) (C y) e.val)=
-      B6407MixedRegular.mapCPoly Polynomial.C (∑ e,locC (f0 e)*kerDLocalPoly x y e.val) := by
-  apply Polynomial.expand_injective (R := L[X][X][X]) (by decide : 0<2)
-  let local0 := ∑ e,locC (f0 e)*kerDLocalPoly x y e.val
-  let local1 := ∑ e,locC (f1 e)*kerDLocalPoly (C x) (C y) e.val
-  let factor := ∑ e,cC (f0 e)*kerDBasisPoly e.val
-  let factor' := ∑ e,cC (f1 e)*kerDBasisPoly e.val
-  let seed : ContactPoly L→+*ContactPoly L[X] :=
-    B6407MixedRegular.mapCPoly Polynomial.C
-  change expand _ 2 local1=expand _ 2 (seed local0)
-  have e : expand _ 2 local1=locContact (C x) (C y) factor' := local_expansion _ _ _
-  have e0 : expand _ 2 local0=locContact x y factor := local_expansion _ _ _
-  have eq : factor'=seed factor := h
-  have M : seed (locContact x y factor)=locContact (C x) (C y) (seed factor) :=
-    map_locContact Polynomial.C x y factor
-  have inner : seed (expand _ 2 local0)=expand _ 2 (seed local0) :=
-    Polynomial.map_expand
-  exact e.trans ((congrArg (locContact (C x) (C y)) eq).trans
-    (M.symm.trans ((congrArg seed e0.symm).trans inner)))
 
 end Common
 
@@ -2046,55 +1617,6 @@ theorem shifted_fibre {M : Type*} [Field M] [CharP M 2] (p : BiPoly M) (x y : M)
   rw [eq]
   simp [taylor_apply,add_comm]
 
-theorem third_native_pure (D : KerD45Data) (i : I) (three : D.k i=3)
-    (ir : Irreducible (C D.f0+C D.f1*X : ContactPoly K)) :
-    let sf := shiftBi (BinaryIRSProfile.domain i) (D.y i) D.f0
-    let sh := shiftBi (BinaryIRSProfile.domain i) (D.y i) D.f1
-    OrdinaryOrder sh 5 ∧ ¬OrdinaryOrder sh 6 ∧ OrdinaryOrder (corrected sf sh) 7 := by
-  intro sf sh
-  have raw := D.local_biMult_f0_f1 i
-  have h1 (a b : ℕ) (ab : a+b<5) : (sh.coeff b).coeff a=0 :=
-    raw.2 a b (by rw [three]; exact ab)
-  have f0 (a b : ℕ) (ab : a+b<5) : (sf.coeff b).coeff a=0 :=
-    raw.1 a b (by rw [three]; exact ab)
-  have hcap : sh.natDegree≤4 := (shift_degree _ _ _).le.trans D.f1_natDegree_eq.le
-  have fcap : sf.natDegree≤5 := (shift_degree _ _ _).le.trans D.f0_natDegree_le
-  have zero : residue sh=0 := by
-    apply Polynomial.ext
-    intro j
-    rw [residue,coeff_map,coeff_zero]
-    change (sh.coeff j).eval 0=0
-    by_cases jsmall : j<5
-    · rw [←coeff_zero_eq_eval_zero,h1 0 j (by omega)]
-    · rw [coeff_eq_zero_of_natDegree_lt (by omega),eval_zero]
-  have hne : D.f1≠0 := by
-    intro z
-    have b := D.f1_natDegree_eq
-    rw [z,natDegree_zero] at b
-    omega
-  have fs : residue sf≠0 := by
-    intro e
-    have both := primitive_finite_fibre D.f0 D.f1 hne ir (BinaryIRSProfile.domain i)
-    have h := zero
-    unfold sf at e
-    unfold sh at h
-    rw [shifted_fibre] at e h
-    have ze := (taylorEquiv (D.y i)).injective (by simpa using e)
-    have zh := (taylorEquiv (D.y i)).injective (by simpa using h)
-    exact both.elim (fun v => v ze) (fun v => v zh)
-  have sz : (sf.coeff 5).coeff 0≠0 := by
-    intro s0
-    apply fs
-    apply Polynomial.ext
-    intro j
-    rw [residue,coeff_map,coeff_zero]
-    change (sf.coeff j).eval 0=0
-    by_cases h5 : j=5
-    · rwa [h5,←coeff_zero_eq_eval_zero]
-    by_cases under : j<5
-    · rw [←coeff_zero_eq_eval_zero,f0 0 j (by omega)]
-    · rw [coeff_eq_zero_of_natDegree_lt (by omega),eval_zero]
-  exact native_third_orders D i three sz
 
 /-- At a positive native order the actual raw root has one of exactly
 the two multiplicities used by the elementary nonuniform proof. -/
@@ -2123,68 +1645,8 @@ theorem raw_common_order (D : KerD45Data) (i : I)
     have e : 2*D.k i-1+1=2*D.k i := by omega
     rwa [e,←not_and_or]
 
-theorem zero_native_no_raw_root (D : KerD45Data) (i : I) (zero : D.k i=0)
-    (shape : D.F=(C D.f0+C D.f1*X : ContactPoly K))
-    (exactContact : ¬twOrdGE
-      (∑ e,locC (D.f_coord e)*kerDLocalPoly (BinaryIRSProfile.domain i) (D.y i) e.val) (D.k i+1)) :
-    ¬((residue (shiftBi (BinaryIRSProfile.domain i) (D.y i) D.f0)).eval 0=0 ∧
-      (residue (shiftBi (BinaryIRSProfile.domain i) (D.y i) D.f1)).eval 0=0) := by
-  rintro ⟨f,h⟩
-  have gshape : (∑ e,cC (D.f_coord e)*kerDBasisPoly e.val)=
-      (C D.f0+C D.f1*X : ContactPoly K) := by
-    rw [←shape,KerD45Data.F]
-  have fo := (shift_order_one_iff _ 0).mpr f
-  have ho := (shift_order_one_iff _ 0).mpr h
-  have z (p : BiPoly K) : shiftBi 0 0 p=p := by
-    have e : compRingHom (C (0:K)+X)=RingHom.id (K[X]) := by
-      apply RingHom.ext
-      intro q
-      change q.comp (C (0:K)+X)=q
-      simp
-    unfold shiftBi
-    rw [e,Polynomial.map_id]
-    simp
-  rw [z] at fo ho
-  apply exactContact
-  rw [zero]
-  exact native_order_converse (BinaryIRSProfile.domain i) (D.y i)
-    D.f_coord D.f0 D.f1 gshape fo ho
 
-private theorem exact_constant_local {u : I→ K} (f : Model u (fun _=>0) 1)
-    (W : ℕ) (weight : W=f.WF) (fc : KerDIdx B6401Params.wY W 1→ K)
-    (shape : f.F=mapCPoly C (∑ e,cC (fc e)*kerDBasisPoly e.val))
-    (x y : K) (k : ℕ) (exactOrd : ∃ a b,a+b=k ∧
-      twCoeff (localized x (C y) f.fc) a b≠0) :
-    ¬twOrdGE (∑ e,locC (fc e)*kerDLocalPoly x y e.val) (k+1) := by
-  subst W
-  intro high
-  obtain ⟨a,b,ab,ne⟩ := exactOrd
-  have q : (∑ e,cC (f.fc e)*kerDBasisPoly e.val)=
-      mapCPoly C (∑ e,cC (fc e)*kerDBasisPoly e.val) := f.eq.symm.trans shape
-  have e := local_constant_lift x y fc f.fc q
-  unfold localized at ne
-  rw [e] at ne
-  simp only [twCoeff,mapCPoly,coeff_map,coe_mapRingHom] at ne
-  have zero := high a b (by omega)
-  unfold twCoeff at zero
-  rw [zero,Polynomial.map_zero] at ne
-  exact ne rfl
 
-/-- The exact order of a constant scalar model is its native
-constant-coefficient contact order. -/
-theorem exact_contact_of_model {u : I→ K} (F₀ : ContactPoly K) (f : Model u (fun _=>0) 1)
-    (lift : f.F=cLiftZ F₀) (D : KerD45Data)
-    (wd : D.W_F=f.WF) (fd : D.F=F₀) (kd : D.k=f.k) (yd : D.y=u) (i : I) :
-    ¬twOrdGE (∑ e,locC (D.f_coord e)*kerDLocalPoly (BinaryIRSProfile.domain i) (D.y i) e.val)
-      (D.k i+1) := by
-  apply exact_constant_local f D.W_F wd D.f_coord
-  · rw [←KerD45Data.F,fd,lift]
-    rfl
-  · have y : B6402HybridP64.linePow u (fun _=>0) 1 i=C (D.y i) := by
-      rw [yd]
-      simp [B6402HybridP64.linePow]
-    have e := f.exactOrd i
-    rwa [←y,kd]
 
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
 end UnitOfPrefixRawProfile6407

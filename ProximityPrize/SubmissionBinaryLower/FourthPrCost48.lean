@@ -32,24 +32,24 @@ noncomputable section
 
 open Sphere47
 def Credit48 (D:KerD45Data) : Prop :=
-    D.n0+D.n1≤5000 ∧ D.n3≤4500 ∧ D.n0+D.n1+D.n3+B6407H16Total.nativeExceptional D≤57222 ∧
-    3*(325223020740072-1085524375*((D.W_F:ℤ)-5242874)-3104700318*(D.n0:ℤ)-1065256734*(D.n1:ℤ)+
-      1302626789*(D.n3:ℤ)+7000000*((B6407H16Total.nativeExceptional D:ℤ)+(D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+8451200000*80)+8451200000*(D.n0:ℤ)≤3*3970000000000 ∧
-    8*(325223020740072-1085524375*((D.W_F:ℤ)-5242874)-3104700318*(D.n0:ℤ)-1065256734*(D.n1:ℤ)+
-      1302626789*(D.n3:ℤ)+7000000*((B6407H16Total.nativeExceptional D:ℤ)+(D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+8451200000*80)+8451200000*(D.n0:ℤ)≤8*2250000000000
+    D.n0+D.n1≤6100 ∧ D.n3≤5200 ∧ D.n0+D.n1+D.n3≤15000 ∧
+    3*(325223020740072-1085524375*((D.W_F:ℤ)-5242874)-3104700318*(D.n0:ℤ)-1214000000*(D.n1:ℤ)+
+      1302626789*(D.n3:ℤ)+7000000*((D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+8451200000*160)+8451200000*(D.n0:ℤ)≤3*4270000000000 ∧
+    8*(325223020740072-1085524375*((D.W_F:ℤ)-5242874)-3104700318*(D.n0:ℤ)-1214000000*(D.n1:ℤ)+
+      1302626789*(D.n3:ℤ)+7000000*((D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+8451200000*160)+8451200000*(D.n0:ℤ)≤8*2560000000000
 
 theorem Credit48.least (h:Credit48 D) (l:ℕ) (hl:3*l≤ D.n0) :
-    LayerBudget47 D 7 (l+80) := by
+    LayerBudget47 D 7 (l+160) := by
   obtain ⟨_,_,_,e,_⟩:=h
   unfold LayerBudget47
-  rw [show LayerCap47 7=397 by decide]
+  rw [show LayerCap47 7=427 by decide]
   omega
 
 theorem Credit48.major (h:Credit48 D) (l:ℕ) (hl:8*l≤ D.n0) :
-    LayerBudget47 D 12 (l+80) := by
+    LayerBudget47 D 12 (l+160) := by
   obtain ⟨_,_,_,_,e⟩:=h
   unfold LayerBudget47
-  rw [show LayerCap47 12=225 by decide]
+  rw [show LayerCap47 12=270 by decide]
   omega
 
 open LinearJet.Pencil.Reduced.Roof47
@@ -63,7 +63,7 @@ def Funding48 : Prop :=
     p.d z y=0 → IsCoprime (p.r y) (p.wj47 z m) →
     ∀{T₀ U V:K[X]}, TInput47 D T₀ → IsCoprime (p.r y) T₀ →
     j.h y=U*V → IsCoprime (p.r y) V → U∣p.r y^84573 →
-    ∀ix:ℕ, JetRoof48 D ix → Ledger48 D T₀ (p.r y).natDegree U.natDegree ix
+    ∀ix:ℕ, JetRoof48 D ix → Ledger48 D T₀ (p.r y).natDegree U.natDegree ix (p.r y) U
 end LinearJet.Pencil
 
 def CreditLaw48 := ∀{D:KerD45Data} {s:KerD45Syzygy D},GTame47 s → Credit48 D

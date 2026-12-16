@@ -112,7 +112,7 @@ set_option maxHeartbeats 800000
 Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
 including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
 machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1479061`, and cofactor defect budget `Δ_max`).
+agreement threshold `A = 1478981`, and cofactor defect budget `Δ_max`).
 
 Key improvements over P64's standalone C7 bound:
 1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
@@ -140,7 +140,7 @@ local notation "Tri" => Polynomial (Polynomial (Polynomial Fld))
 local notation "wd" => P64Caps.Weighted.weightedSupportDegree
 local notation "yzd" => P64Caps.YZ.yzSupportDegree
 
-def A : ℕ := 1479061
+def A : ℕ := 1478981
 def BadOn6407 (u₀ u₁ : Idx → Fld) (Az : Finset Idx) : Prop :=
   ¬ ∃ p₀ p₁ : Fld[X], p₀.natDegree ≤ wY ∧ p₁.natDegree ≤ wY ∧
     ∀ i ∈ Az, p₀.eval (BinaryIRSProfile.domain i) = u₀ i ∧
@@ -279,7 +279,7 @@ theorem card_le_of_biPoly_pow
   exact hle.trans (hexcard'.trans (ordinaryUnifiedPowerFactorAtOrHeight_le_pow q B H))
 
 theorem cert220000_6407 :
-    ReedSolomon.HiddenDerivative.IsJohnsonWeightedCertificate 1865986 817409 1247895 24 36 610 := by
+    ReedSolomon.HiddenDerivative.IsJohnsonWeightedCertificate 1865053 816476 1246882 24 36 610 := by
   refine ⟨by norm_num, by norm_num, by norm_num, ?_, ?_⟩
   · simp only [ReedSolomon.HiddenDerivative.johnsonWeightedR,
       ReedSolomon.HiddenDerivative.johnsonWeightedU,
@@ -299,7 +299,7 @@ theorem cert220000_6407 :
     norm_num
 
 theorem count220000_6407 :
-    ReedSolomon.HiddenDerivative.johnsonWeightedRefinedExceptionCount 1865986 817409 1247895 36 610 ≤
+    ReedSolomon.HiddenDerivative.johnsonWeightedRefinedExceptionCount 1865053 816476 1246882 36 610 ≤
       174467966062 := by
   simp only [ReedSolomon.HiddenDerivative.johnsonWeightedRefinedExceptionCount]
   norm_num
@@ -456,24 +456,8 @@ local notation "I" => BinaryIRSProfile.Index
 def fits (u : I → K) (P : K[X]) : Finset I :=
   Finset.univ.filter fun i => P.eval (BinaryIRSProfile.domain i)=u i
 
-def RemainingScalar : Prop :=
-  ∀ (u : I → K) (F₀ : ContactPoly K) (f : Model u (fun _=>0) 1),
-    f.F=cLiftZ F₀ → 5242874≤ f.WF → (f.WF:ℚ)/wY<28/5 →
-    resultant (F₀.coeff 0) (F₀.coeff 1) 5 4≠0 →
-    ∀ (S : Finset (K[X])), (∀ P∈S,P.natDegree≤ wY) →
-      (∀ P∈S,A≤(fits u P).card) → (∀ P∈S,evalContact F₀ P=0) →
-      (∀ P∈S,G_val f.WF f.k (fits u P)<20972) → S.card≤91680
 
-def RemainingScalarOnAt (cap : ℕ) (accept : (I → K) → K[X] → Prop) : Prop :=
-  ∀ (u : I → K) (F₀ : ContactPoly K) (f : Model u (fun _=>0) 1),
-    f.F=cLiftZ F₀ → 5242874≤ f.WF → (f.WF:ℚ)/wY<28/5 →
-    resultant (F₀.coeff 0) (F₀.coeff 1) 5 4≠0 →
-    ∀ (S : Finset (K[X])), (∀ P∈S,P.natDegree≤ wY) →
-      (∀ P∈S,A≤(fits u P).card) → (∀ P∈S,evalContact F₀ P=0) →
-      (∀ P∈S,G_val f.WF f.k (fits u P)<20972) → (∀ P∈S,accept u P) → S.card≤ cap
 
-abbrev RemainingScalarOn (accept : (I → K) → K[X] → Prop) : Prop :=
-  RemainingScalarOnAt 91680 accept
 
 end ProximityPrize.SubmissionBinaryLower.B6407HardScalarResidual
 end UnitOfHardScalarResidual6407

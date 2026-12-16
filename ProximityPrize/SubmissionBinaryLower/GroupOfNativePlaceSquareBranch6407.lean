@@ -22,47 +22,7 @@ local notation (priority := high) "X" => Polynomial.X
 
 variable {L : Type*} [Field L]
 
-private theorem common_dvd_mapped_gcd (f : K →+* L) (p q : K[X]) (s : L[X])
-    (h₁ : s ∣ p.map f) (h₂ : s ∣ q.map f) : s ∣ (EuclideanDomain.gcd p q).map f := by
-  have h := congrArg (Polynomial.map f) (EuclideanDomain.gcd_eq_gcd_ab p q)
-  simp only [Polynomial.map_add, Polynomial.map_mul] at h
-  rw [h]
-  exact dvd_add (dvd_mul_of_dvd_left h₁ _) (dvd_mul_of_dvd_left h₂ _)
 
-/-- Spatial content is invariant under translation by a polynomial ordinate,
-and its fifth power divides the native padded ordinate resultant. -/
-theorem native_content_valuation (D : KerD45Data) (f : K →+* L) (x : L) (liftY : L[X]) :
-    let a := (D.gj 2).map f
-    let b := (D.gj 1).map f
-    let c := a*liftY^4+b*liftY^2+(D.gj 0).map f
-    let m := min (a.rootMultiplicity x) (min (b.rootMultiplicity x) (c.rootMultiplicity x))
-    m ≤ ((spatialContent D).map f).rootMultiplicity x ∧
-      5*m ≤ (D.ResY.map f).rootMultiplicity x := by
-  dsimp only
-  let a := (D.gj 2).map f
-  let b := (D.gj 1).map f
-  let c := a*liftY^4+b*liftY^2+(D.gj 0).map f
-  let m := min (a.rootMultiplicity x) (min (b.rootMultiplicity x) (c.rootMultiplicity x))
-  let z := X-C x
-  have hA : z^m ∣ a := (pow_dvd_pow z (min_le_left _ _)).trans (pow_rootMultiplicity_dvd a x)
-  have hB : z^m ∣ b := (pow_dvd_pow z ((min_le_right _ _).trans (min_le_left _ _))).trans
-    (pow_rootMultiplicity_dvd b x)
-  have hC : z^m ∣ c := (pow_dvd_pow z ((min_le_right _ _).trans (min_le_right _ _))).trans
-    (pow_rootMultiplicity_dvd c x)
-  have hC' : z^m ∣ (D.gj 0).map f := by
-    have dd := dvd_sub hC (dvd_add (dvd_mul_of_dvd_left hA (liftY^4)) (dvd_mul_of_dvd_left hB (liftY^2)))
-    change z^m ∣ _
-    simpa only [c, add_sub_cancel_left] using dd
-  have hcontent : z^m ∣ (spatialContent D).map f :=
-    common_dvd_mapped_gcd f _ _ _ hA (common_dvd_mapped_gcd f _ _ _ hB hC')
-  have cn := (Polynomial.map_ne_zero_iff f.injective).mpr (content_ne D)
-  have rn := (Polynomial.map_ne_zero_iff f.injective).mpr D.ResY_ne_zero
-  have content5 : ((spatialContent D).map f)^5 ∣ D.ResY.map f := by
-    simpa only [coe_mapRingHom, Polynomial.map_pow] using
-      _root_.map_dvd (mapRingHom f) (content_resultant_dvd D)
-  refine ⟨(le_rootMultiplicity_iff cn).mpr hcontent, (le_rootMultiplicity_iff rn).mpr ?_⟩
-  rw [mul_comm, pow_mul]
-  exact (pow_dvd_pow_of_dvd hcontent _).trans content5
 
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
@@ -170,113 +130,6 @@ theorem native_mixed_wronskian_contacts {D : KerD45Data} (S : KerD45Syzygy D)
   dsimp only [x,planeMap] at mixP mixR ⊢
   constructor <;> omega
 
-/-- The local 27-fold charge at a native original coordinate. The branch
-specific determinant normalization and fibre shape are the remaining inputs. -/
-theorem native_original_odd_charge {D : KerD45Data} (S : KerD45Syzygy D)
-    (p0 : S.P0 = 0) (i : I) (site : OddChargeSite) (node : site.isNode = 1)
-    (siteContact : site.contact = (D.k i : ℤ)) (bn : D.gj 1 ≠ 0)
-    (p q r : K[X]) (qn : q ≠ 0) (T rootK : E) (tn : T ≠ 0)
-    (p2 : p^2=(D.gj 2*D.gj 0).derivative) (q2 : q^2=(D.gj 2*D.gj 1).derivative)
-    (r2 : r^2=(D.gj 1*D.gj 0).derivative) (normalize : rootK = planeMap (D.gj 2)*T^2)
-    (det : (planeMap p)^2 + planeMap q*planeMap r = (planeMap Ndom)^2*rootK^2)
-    (fibre : ∀ yLift : K[X], (X-C (BinaryIRSProfile.domain i))^8 ∣ yLift-C (D.y i) → D.f1.eval yLift ≠ 0 →
-      site.fibre ((D.gj 2).rootMultiplicity (BinaryIRSProfile.domain i))
-        ((D.gj 1).rootMultiplicity (BinaryIRSProfile.domain i))
-        ((D.f1.eval yLift).rootMultiplicity (BinaryIRSProfile.domain i))) :
-    let x := BinaryIRSProfile.domain i
-    27*(((D.gj 2).rootMultiplicity x : ℤ)%2) ≤
-      7*((D.gj 2).rootMultiplicity x : ℤ) + 2*((D.ResY.rootMultiplicity x : ℤ)-site.base) +
-        site.allowance := by
-  dsimp only
-  let x := BinaryIRSProfile.domain i
-  let a := D.gj 2
-  let b := D.gj 1
-  let c := D.gj 0
-  let δ := S.p.comp (X^2)
-  have nz (f : K[X]) (hn : f ≠ 0) : planeMap f ≠ 0 :=
-    fun z => hn ((IsFractionRing.injective K[X] E) (by simpa using z))
-  have qne := nz q qn
-  obtain ⟨mLine, mCoeff, _⟩ := locator_structure
-  have mderiv : Ndom.derivative ≠ 0 := by rw [mLine]; exact C_ne_zero.mpr mCoeff
-  have mNon : Ndom ≠ 0 := fun e => mderiv (by rw [e, derivative_zero])
-  have mr : Ndom.rootMultiplicity x = 1 := by
-    have pos := (rootMultiplicity_pos mNon).mpr (locator_root i)
-    have le := rootMultiplicity_sub_one_le_derivative_rootMultiplicity_of_ne_zero Ndom x mderiv
-    rw [mLine, rootMultiplicity_C] at le
-    change 0 < Ndom.rootMultiplicity x at pos
-    omega
-  have ordM : ord x (planeMap Ndom) = site.isNode := by rw [ord_algebraMap, mr, Nat.cast_one, node]
-  have small : D.k i ≤ 4 := by cases site <;> simp [OddChargeSite.contact] at siteContact <;> omega
-  obtain ⟨liftY, yflat, jets, vnon, cnon, pnon, rnon⟩ := exists_flat_quartic_lift x (D.y i)
-    (planeMap a) (planeMap b) (planeMap c) (planeMap p) (planeMap q) (planeMap r)
-    (planeValue S) (nz _ D.g2_ne_zero) qne
-  let V := planeValue S + planeMap liftY
-  let U := S.R+δ*liftY
-  let h := D.f1.eval liftY
-  let p' := p+q*liftY
-  let r' := r+q*liftY^2
-  have he : h = a*liftY^4+b*liftY^2+c := by
-    unfold h
-    rw [D.f1_eq_sum, Fin.sum_univ_three]
-    simp [eval_add, eval_mul, eval_C, eval_pow, eval_X, a,b,c]
-    ring
-  have hn : h ≠ 0 := fun z => cnon (by simpa only [he,map_add,map_mul,map_pow,map_zero] using congrArg planeMap z)
-  have pn' : p' ≠ 0 := fun z => pnon (by simpa only [p',map_add,map_mul,map_zero] using congrArg planeMap z)
-  have rn' : r' ≠ 0 := fun z => rnon (by simpa only [r',map_add,map_mul,map_pow,map_zero] using congrArg planeMap z)
-  have dNon : δ ≠ 0 := fun z => S.hp ((comp_X_sq_eq_zero_iff _).mp z)
-  have Vq : V = planeMap U/planeMap δ := by
-    have := nz δ dNon
-    change planeMap S.R/planeMap δ+planeMap liftY = _
-    simp only [U,map_add,map_mul]
-    field_simp
-  have Un : U ≠ 0 := fun e => vnon (by change V=0; rw [Vq,e,map_zero,zero_div])
-  have pMap : planeMap (a*c).derivative = (planeMap p)^2 := by rw [← p2, map_pow]
-  have qMap : planeMap (a*b).derivative = (planeMap q)^2 := by rw [← q2, map_pow]
-  have rMap : planeMap (b*c).derivative = (planeMap r)^2 := by rw [← r2, map_pow]
-  have centre := native_zero_P0_centre S p0 (planeMap q) (planeMap r) (planeMap Ndom) (nz _ mNon)
-    qMap.symm rMap.symm
-  have centre' : planeMap r' = planeMap q*V^2 := by
-    simp only [r',V,map_add,map_mul,map_pow, add_pow_char _ _ 2]
-    rw [centre]
-    ring
-  have det' : (planeMap p')^2+planeMap q*planeMap r'=(planeMap Ndom)^2*rootK^2 := by
-    simp only [p',r',map_add,map_mul,map_pow,add_pow_char _ _ 2,mul_pow]
-    linear_combination det + CharTwo.two_eq_zero (R := E)*(planeMap q)^2*(planeMap liftY)^2
-  have res := mapped_native_resultant S (planeMap p) (planeMap q) (planeMap r) (planeMap Ndom)
-    (rootK^2) pMap qMap rMap det
-  have res' : planeMap D.ResY = (planeMap a*V^4+planeMap b*V^2+planeMap h)*(planeMap Ndom)^8*rootK^8 := by
-    rw [(mapped_native_contact_forms S).1] at res
-    simp only [quartic, eval_add, eval_mul, eval_X, eval_C, eval_pow, ← pow_mul] at res
-    have shift : planeMap a*V^4+planeMap b*V^2+planeMap h =
-        planeMap a*(planeValue S)^4+planeMap b*(planeValue S)^2+planeMap c := by
-      rw [he,show V^4=(planeValue S)^4+(planeMap liftY)^4 by
-        exact add_pow_char_pow (planeValue S) (planeMap liftY) 2 2,
-        show V^2=(planeValue S)^2+(planeMap liftY)^2 from add_pow_char _ _ 2]
-      simp only [map_add,map_mul,map_pow]
-      linear_combination CharTwo.two_eq_zero (R := E)*(planeMap a*(planeMap liftY)^4+planeMap b*(planeMap liftY)^2)
-    rw [shift]
-    exact res
-  obtain ⟨pS,rS⟩ := native_shifted_wronskians p q r liftY p2 q2 r2
-  obtain ⟨cp,cr⟩ := native_mixed_wronskian_contacts S i small p q r liftY yflat jets Un p2 q2 r2 pn' rn'
-  have longC := (le_rootMultiplicity_iff hn).mpr (native_horizontal_slope_contact_flat_lift i small liftY jets)
-  have longB := (le_rootMultiplicity_iff bn).mpr (native_middle_contact (D := D) i)
-  change 2*D.k i-1 ≤ h.rootMultiplicity x at longC
-  change 2*D.k i-3 ≤ b.rootMultiplicity x at longB
-  have cont := (native_content_valuation D (RingHom.id K) x liftY).2
-  simp only [Polynomial.map_id] at cont
-  change 5*min (a.rootMultiplicity x) (min (b.rootMultiplicity x)
-    ((a*liftY^4+b*liftY^2+c).rootMultiplicity x)) ≤ D.ResY.rootMultiplicity x at cont
-  rw [← he] at cont
-  have base : site.base ≤ (D.ResY.rootMultiplicity x : ℤ) := by
-    have e := (le_rootMultiplicity_iff D.ResY_ne_zero).mpr (D.pow_dvd_ResY_U0 i)
-    change resOrdU0 (D.k i) ≤ D.ResY.rootMultiplicity x at e
-    cases site <;> simp [OddChargeSite.base, OddChargeSite.contact, OddChargeSite.isNode] at siteContact node ⊢ <;>
-      unfold resOrdU0 at e <;> split_ifs at e <;> omega
-  have charge := odd_leading_charge_of_translated_coefficients x site a b h p' q r' D.ResY V T
-    (planeMap Ndom) rootK D.g2_ne_zero bn hn pn' qn rn' vnon tn (nz _ mNon) pS q2 rS
-    centre' normalize det' res' ordM (by omega) (by simpa only [siteContact] using cp)
-    (by simpa only [siteContact] using cr) (by omega) (by omega) (fibre liftY jets hn) base
-  cases site <;> simp [OddChargeSite.content, OddChargeSite.isNode] at node charge ⊢ <;> exact charge
 
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
@@ -518,7 +371,7 @@ squarefree source, with no chosen ratio in the hypotheses. -/
 theorem native_zero_P0_beta_split {D : KerD45Data} (S : KerD45Syzygy D)
     (p0 : S.P0=0) (bn : D.gj 1≠0)
     (highGate : FourthForm47 D)
-    (widthGate : D.W_F+1-5*wY+2*(D.n0+D.n1)<469000)
+    (widthGate : D.W_F+1-5*wY+2*(D.n0+D.n1)<471100)
     (p q r : K[X]) (pd : p^2=(D.gj 2*D.gj 0).derivative) (qd : q^2=(D.gj 2*D.gj 1).derivative)
     (rd : r^2=(D.gj 1*D.gj 0).derivative) :
     (∃ u : E, nativeBetaCoefficient D=u^2) ∨
@@ -556,7 +409,7 @@ This rules out a nonzero derivative of `q*O` without any place estimates. -/
 theorem native_zero_P0_beta_trichotomy {D : KerD45Data} (S : KerD45Syzygy D)
     (p0 : S.P0=0) (bn : D.gj 1≠0)
     (highGate : FourthForm47 D)
-    (widthGate : D.W_F+1-5*wY+2*(D.n0+D.n1)<469000)
+    (widthGate : D.W_F+1-5*wY+2*(D.n0+D.n1)<471100)
     (p q r : K[X]) (pd : p^2=(D.gj 2*D.gj 0).derivative) (qd : q^2=(D.gj 2*D.gj 1).derivative)
     (rd : r^2=(D.gj 1*D.gj 0).derivative) :
     (∃ u : E, nativeBetaCoefficient D=u^2) ∨

@@ -37,9 +37,9 @@ theorem g_small48 (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
     (all:∀y∈W,u.Admit B g y) (sz:6≤ W.card) (inj:Set.InjOn u.tag47 W)
     (hu:j.h u.z=U*V) (ur:U∣p.r u.z^84573) (hc:IsCoprime (p.r u.z) V)
     (led:AlphaTerminalLog6430.Ledger48 (x.d u.z u.hz.mem).D v.t
-      (p.r u.z).natDegree U.natDegree (excess v u.z))
-    (low:(x.d u.z u.hz.mem).D.n0+(x.d u.z u.hz.mem).D.n1≤5000)
-    (bill:∀y∈W,Motion48.Bill u x U.natDegree (excess v u.z) y) :
+      (p.r u.z).natDegree U.natDegree (excess v u.z) (p.r u.z) U)
+    (low:(x.d u.z u.hz.mem).D.n0+Tloss47 (x.d u.z u.hz.mem).D v.t≤6100)
+    (bill:∀y∈W,Motion48.Bill u x U (excess v u.z) y) :
     W.card≤490000000000000000 := by
   let d:=x.d u.z u.hz.mem
   have room:=led.room
@@ -53,17 +53,17 @@ theorem g_small48 (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
     have cp:=x.kcap u.z u.hz.mem
     have cap:∀i,g.k i≤3:=fun i=>by rw [←d.orders];exact cp i
     exact (Motion48.mass_low (g:=g) (y:=y) Az).trans (B6407GateOrdinary.same_counts d cap).1.ge
-  have data:=u.pr_data x hq ch all sz inj hu ur hc (loss:=80+d.D.n0+Tloss47 d.D v.t)
+  have data:=u.pr_data x hq ch all sz inj hu ur hc (loss:=160+d.D.n0+Tloss47 d.D v.t)
     (fun y hy=>by have:=ls y hy;have:=lm y;lia)
   have pair:∀i∈W,∀l∈W,i≠l→ IsCoprime v.t (u.numer i*p.r l+u.numer l*p.r i):=
     fun _ _ _ _ ne=>u.pr_cop hq ch ne
   obtain ⟨ha,hb⟩:=u.pr_ha x ch
-  change d.D.n0+d.D.n1≤5000 at low
-  refine le_trans (color_count48 (x.chart u.z u.hz.mem) (x.kcap u.z u.hz.mem) (x.area u.z u.hz.mem)
+  change d.D.n0+Tloss47 d.D v.t≤6100 at low
+  refine le_trans (shade_count49 (x.chart u.z u.hz.mem) (x.kcap u.z u.hz.mem) (x.area u.z u.hz.mem)
     data (u.pr_t x hq ch) pair (by lia) (by unfold d at *;lia) ha hb 510 489000000000000000
     (by decide) (.inr (.inl (.inr (.inl ⟨rfl,le_refl _⟩)))) ?_) (by decide)
   intro y hy
-  refine ⟨80+Motion48.mass g Az y+Tloss47 d.D v.t,bill y hy,?_⟩
+  refine ⟨160+Motion48.mass g Az y+Tloss47 d.D v.t,bill y hy,?_⟩
   have h:=u.many x y (all y hy).mem
   unfold denom at h
   have :=ls y hy

@@ -29,21 +29,23 @@ namespace Ledger
 variable (b:Ledger U D P S r t u g ix) (w:Ground M U D P S r t u g)
 
 
-def color (D:KerD45Data) (t:K[X]) (db dt du ix loss c:ℕ) (s:ℤ) : Prop :=
-  325223020740072-1085524375*((D.W_F:ℤ)-5242874)-3104700318*(D.n0:ℤ)-1065256734*(D.n1:ℤ)+
+
+def shade49 (D:KerD45Data) (r t u:K[X]) (ix loss c:ℕ) (s:ℤ) : Prop :=
+  325223020740072-1085524375*((D.W_F:ℤ)-5242874)-3104700318*(D.n0:ℤ)-1214000000*(D.n1:ℤ)+
     1302626789*(D.n3:ℤ)+
-    7000000*((B6407H16Total.nativeExceptional D:ℤ)+(D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+
-    8223387500*(db:ℤ)+9665000000*(dt:ℤ)+8580000000*(ix:ℤ)+1086000000*((HeightSlack47 D ix:ℤ)+(du:ℤ))+
-    8451200000*(loss:ℤ) ≤ s*10000000000+12460000000*(c:ℤ)+2900000000*(Tloss47 D t:ℤ)
+    7000000*((D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+
+    8223387500*(r.natDegree:ℤ)+9665000000*(t.natDegree:ℤ)+8580000000*(ix:ℤ)+1086000000*((HeightSlack47 D ix:ℤ)+(u.natDegree:ℤ))+
+    8451200000*(loss:ℤ) ≤ 17766125*(back49 D r t u:ℤ)+s*10000000000+12460000000*(c:ℤ)+2783000000*(Tloss47 D t:ℤ)
+
 
 variable {s:ℤ} (ct:ChartNative47 D) (ok:∀j∈U,∃l c:ℕ,
-    color D t r.natDegree t.natDegree u.natDegree ix l c s ∧
+    shade49 D r t u ix l c s ∧
     c+(S j).natDegree≤ r.natDegree ∧ 1479141≤ good D P S t j+l)
 include a w ct ok
 theorem fee_bound48 (j:K) (hj:j∈U) :
     b.bill M j+8451200000*(max 0 ((good D P S t j:ℤ)-1479141)) ≤
       s*10000000000-7000000*(bad D:ℤ) := by
-  have sp:=b.left w ct
+  have sp:=b.left49 w ct
   have er:=(b.right w j hj).1
   have sz:=D.hWF_lo
   norm_num [wY] at sz
@@ -53,7 +55,7 @@ theorem fee_bound48 (j:K) (hj:j∈U) :
   have gd:=natDegree_le_of_dvd a.gt a.tn
   have sd:=(a.base j hj).2.1
   obtain ⟨l,c,z,c1,c2⟩:=ok j hj
-  unfold color at z
+  unfold shade49 at z
   unfold bill bad width
   lia
 
@@ -83,7 +85,7 @@ theorem top48 (ar:Area D) (span:3*(r.natDegree+t.natDegree+ix)+2*loss≤ min 200
   unfold bill width at jp
   unfold heightH cover at er
   rw [gs]
-  rw [bad,←err_eq] at jp ⊢
+  rw [bad] at jp ⊢
   lia
 
 end Ledger

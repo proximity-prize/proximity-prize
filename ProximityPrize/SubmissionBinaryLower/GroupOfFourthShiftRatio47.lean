@@ -50,13 +50,6 @@ theorem bridge : Nonempty (Bridge v) := by
 namespace Bridge
 variable {v : Link p} (b : Bridge v)
 
-theorem Wrel :
-   f.Δ*b.W=p.n*loc (low D)*f.E*loc (off S)*
-     (f.E*loc (low D)*f.B+loc (off S)*b.H^2*f.Z0) := by
-  have g : v.G*v.w=p.n*loc (low D)*f.E*(p.α*v.w)+loc (off S)*b.H^2*v.w^2 := by rw [G,b.HH];ring
-  rw [b.gw,v.wa,v.ws,«Y»,←f.dd] at g
-  apply mul_left_cancel₀ f.dn
-  linear_combination g
 
 theorem squareW :
    v.G^2=delta S*(D.gj 2*(p.n*loc (low D))*(loc (off S)*b.W)).derivative := by
@@ -79,11 +72,6 @@ theorem squareW :
   linear_combination h+f.Δ^2*(p.n*loc (low D))^2*f.E^2*loc (off S)^2*
     (D.gj 2*loc (low D)*loc (off S)*f.Δ*p.c).derivative*CharTwo.two_eq_zero (R:=K[X])
 
-include b in
-theorem gDiv : f.Δ∣v.G := by
-  apply (UniqueFactorizationMonoid.pow_dvd_pow_iff_dvd (by decide : 2≠0)).mp
-  rw [f.dd,b.squareW]
-  exact dvd_mul_right _ _
 
 theorem ak : f.E*p.α*v.G=delta S*(D.gj 2*b.U^2+
    f.E^2*loc (low D)*loc (off S)^3*f.Δ*p.c*b.H^2) := by
@@ -342,14 +330,6 @@ theorem core47_nonzero {F : Type*} [Field F] {a : F[X]} (an : a≠0) : core47 a�
   have d : core47 a∣a := EuclideanDomain.gcd_dvd_left a a.derivative
   intro h;rw [h] at d;exact an (zero_dvd_iff.mp d)
 
-theorem core47_div {F : Type*} [Field F] [CharP F 2] {a R : F[X]}
-    (d : (a*R).derivative=0) : a∣core47 a*R := by
-  rw [derivative_mul] at d
-  have dv : a∣a.derivative*R := by
-    rw [(eq_neg_of_add_eq_zero_left d).trans (CharTwo.neg_eq _)]
-    exact dvd_mul_right _ _
-  rw [core47,EuclideanDomain.gcd_eq_gcd_ab,add_mul,mul_right_comm a.derivative]
-  exact dvd_add (dvd_mul_of_dvd_left (dvd_mul_right _ _) _) (dvd_mul_of_dvd_left dv _)
 
 theorem core47_square {F : Type*} [Field F] [CharP F 2] {a b c g : F[X]}
     (gs : g^2=core47 a) (dv : c^2∣a*b^2) : c∣g*b := by
@@ -444,21 +424,6 @@ theorem mh :
   linear_combination -Ndom*h+z.g*C z.θ*f.E*b.H*v.mw+
     (z.g*C z.θ*f.E*b.H*p.n*loc (low D)*loc (off S)*p.α*S.R)*CharTwo.two_eq_zero (R:=K[X])
 
-theorem d0sig :
-   b.H^2*(D.gj 2*z.D0).derivative=b.H^2*p.β^2*delta S := by
-  let a := D.gj 2
-  have e : (a*z.h)^2=z.g^2*(p.β^2*delta S*(a*(p.n*loc (low D)))+b.H^2*(a*z.D0)) := by
-    unfold a
-    linear_combination D.gj 2*z.ah
-  have d := congrArg derivative e
-  rw [derivative_square,derivative_mul,derivative_square,zero_mul,zero_add,derivative_add,
-     derivative_mul (f:=p.β^2*delta S),derivative_mul (f:=p.β^2) (g:=delta S),
-     derivative_square,zero_mul,←f.dd,derivative_square,mul_zero,zero_add,zero_mul,zero_add,
-     derivative_mul (f:=b.H^2),derivative_square,zero_mul,zero_add] at d
-  have k := (mul_eq_zero.mp d.symm).resolve_left (pow_ne_zero _ z.gn)
-  unfold a at k
-  rw [←b.HH,f.dd] at k
-  linear_combination k-p.β^2*delta S*b.H^2*CharTwo.two_eq_zero (R:=K[X])
 
 end Fuse
 end Twin.Cool.Link.Bridge
@@ -1003,19 +968,6 @@ theorem lowDelta :
   rw [r.al,r.rt,add_pow_char _ _ 2] at h
   linear_combination h+(r.m*p.β^2*s.V+r.m^2*p.β^2*j.J)*CharTwo.two_eq_zero (R:=K[X])
 
-theorem lowAS :
-  p.α^2*(r.t^2+r.m0*j.J^2)+(r.m^2*r.u^2+r.m0*p.β^2)*s.V^2=
-    C f.γ*delta S*loc (off S)*
-        (p.n*p.α*s.V + f.E*loc (low D)*loc (off S)^2*f.Δ^3*p.c) := by
-  have h := j.form
-  rw [r.rt,r.mm,add_pow_char _ _ 2,mul_pow,add_pow_char _ _ 2,add_pow_char _ _ 2] at h
-  have g : p.α^2=r.u^2+r.m^2*p.β^2 := by rw [r.al,add_pow_char _ _ 2,mul_pow]
-  have v0 := v.wa
-  rw [s.vw,←f.dd] at v0
-  unfold T at h
-  linear_combination h-r.m^2*s.V^2*g-C f.γ*delta S*loc (off S)*v0-
-    (p.α^2*r.m^4*j.J^2+r.m^4*p.β^2*s.V^2+
-       C f.γ*delta S*loc (off S)*f.E*loc (low D)*loc (off S)^2*f.Δ^3*p.c)*CharTwo.two_eq_zero (R:=K[X])
 
 end Low
 end Twin.Cool.Link.Root.Jet
@@ -1068,79 +1020,10 @@ theorem pp :
 
 variable {F : Type*} [Field F] (i : K →+* F) (x : F)
 
-theorem alphap :
-    v4 i x f.Δ+v4 i x (loc (low D))+v4 i x f.E≤ v4 i x p.n+2*v4 i x p.α := by
-  have a : f.Δ*loc (low D)*f.E ∣ p.n*p.α^2 := by
-    have q := p.qh
-    unfold Q at q
-    rw [←q,f.qd]
-    exact ⟨f.q1,by ring⟩
-  have h := vdvd i x (mul_ne_zero p.nn (pow_ne_zero 2 p.an)) a
-  rw [vmul i x (mul_ne_zero f.dn (loc_nonzero _)) f.en,vmul i x f.dn (loc_nonzero _),
-     vmul i x p.nn (pow_ne_zero _ p.an),vpow i x p.an] at h
-  omega
 
-theorem rpbound (rn : v.r≠0) :
-    v4 i x f.Δ+v4 i x (loc (low D))+v4 i x f.E≤ v4 i x p.n+2*v4 i x v.r := by
-  have dv : f.Δ∣f.r := by
-    apply (UniqueFactorizationMonoid.pow_dvd_pow_iff_dvd (by decide : 2≠0)).mp
-    rw [f.dd,f.r2,(native_Wronskians S).2.2]
-    exact dvd_mul_right _ _
-  have g : f.Δ*loc (low D)*f.E ∣ p.n*v.r^2 := by
-    rw [←v.rs]
-    exact mul_dvd_mul_right (mul_dvd_mul_right dv _) _
-  have h := vdvd i x (mul_ne_zero p.nn (pow_ne_zero 2 rn)) g
-  rw [vmul i x (mul_ne_zero f.dn (loc_nonzero _)) f.en,vmul i x f.dn (loc_nonzero _),
-     vmul i x p.nn (pow_ne_zero _ rn),vpow i x rn] at h
-  omega
 
-theorem devEven (P : K[X]) : v4 i x P.derivative%2=0 := by
-  obtain ⟨B,h⟩ := (derivative_eq_zero_iff_sq _).mp (derivative_twice_zero P)
-  by_cases z : B=0
-  · rw [h,z];simp [v4,mult]
-  rw [h,vpow i x z];omega
 
-theorem stag_v :
-    At4 i x (stag f p v.r)
-      (v4 i x f.Δ-v4 i x p.n+(v4 i x (loc (low D))+v4 i x f.E)) := by
-  have g := alphap (p:=p) i x
-  have n := vnn i x p.n
-  have l := vnn i x (loc (low D))
-  have o := vnn i x (loc (off S))
-  have u := vnn i x (loc (highPlaneSites S))
-  have t := vsplit i x S
-  have e := vnn i x f.E
-  unfold stag
-  apply At4.add
-  · exact (((((Fourth47.a4 i x _).pow 2).mul ((Fourth47.a4 i x _).pow 2)).mul
-      ((Fourth47.a4 i x _).pow 2)).mul (a40 i x _)).weaken (by omega)
-  · by_cases rn : v.r=0
-    · intro nz;exfalso;apply nz;rw [rn,mul_zero,map_zero,mul_zero]
-    have r := rpbound (v:=v) i x rn
-    have a := ((((Fourth47.a4 i x Ndom).mul (Fourth47.a4 i x f.E)).mul
-      (Fourth47.a4 i x p.α)).mul (Fourth47.a4 i x v.r)).deriv
-    have k : At4 i x (Ndom*f.E*p.α*v.r).derivative
-        (v4 i x f.Δ-3*v4 i x p.n+(v4 i x (loc (low D))+v4 i x f.E)) := by
-      intro nz
-      have := a nz
-      have := devEven i x (Ndom*f.E*p.α*v.r)
-      rcases lt_trichotomy (v4 i x p.α) (v4 i x v.r) with lt|eq|gt
-      · omega
-      · have q : 2*v4 i x p.α≤ v4 i x (Ndom*f.E*p.α*v.r).derivative := by omega
-        omega
-      · omega
-    exact (((Fourth47.a4 i x p.n).pow 2).mul k).weaken (by omega)
 
-theorem polar_v (nz : s.polar≠0) :
-   3*v4 i x f.Δ+(v4 i x (loc (low D))+v4 i x f.E) ≤
-     3*v4 i x p.n+2*v4 i x (loc (highPlaneSites S))+v4 i x s.polar := by
-  have h := (Fourth47.a4 i x (delta S)).mul (stag_v (v:=v) i x)
-  rw [←s.pp] at h
-  have a := h (mul_ne_zero (mul_ne_zero (pow_ne_zero _ (loc_nonzero _)) (pow_ne_zero _ p.nn)) nz)
-  rw [vmul i x (mul_ne_zero (pow_ne_zero _ (loc_nonzero _)) (pow_ne_zero _ p.nn)) nz,
-      vmul i x (pow_ne_zero _ (loc_nonzero _)) (pow_ne_zero _ p.nn),
-      vpow i x (loc_nonzero _),vpow i x p.nn,f.vΔ] at a
-  omega
 end Twin.Cool.Link.Root
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
@@ -1176,63 +1059,9 @@ variable {S : KerD45Syzygy D} {f : Twin S} {p : Cool f} {v : Link p}
 variable (s : Root v)
 variable {F : Type*} [Field F] (i : K →+* F) (x : F)
 
-theorem v4g (a b : K[X]) (an : a≠0) :
-   min (v4 i x a) (v4 i x b) ≤ v4 i x (EuclideanDomain.gcd a b) := by
-  have n : EuclideanDomain.gcd a b≠0 := fun h => an (EuclideanDomain.gcd_eq_zero_iff.mp h).1
-  have h : At4 i x (EuclideanDomain.gcd a b) (min (v4 i x a) (v4 i x b)) := by
-    rw [EuclideanDomain.gcd_eq_gcd_ab]
-    apply At4.add
-    · exact ((Fourth47.a4 i x a).mul (a40 i x _)).weaken (by omega)
-    · exact ((Fourth47.a4 i x b).mul (a40 i x _)).weaken (by omega)
-  exact h n
 
-theorem pmark (nz : s.polar≠0) :
-   3*v4 i x f.Δ ≤ 3*v4 i x (EuclideanDomain.gcd f.Δ p.n)+
-     2*(if x∈marked47 i D then 1 else 0)+v4 i x s.polar := by
-  have y := vnn i x s.polar
-  have r := v4g i x f.Δ p.n f.dn
-  by_cases h : v4 i x f.Δ≤ v4 i x p.n
-  · split <;> omega
-  have d : 0< v4 i x (delta S) := by have := vnn i x p.n;rw [f.vΔ];omega
-  have g := s.polar_v i x nz
-  have n := vsplit i x S
-  have l := vnn i x (loc (low D))
-  have o := vnn i x (loc (off S))
-  have e := vnn i x f.E
-  have m := vnode i x
-  by_cases p1 : 0< v4 i x (loc (highPlaneSites S))
-  · obtain ⟨rn,r1⟩ := dR_mul i x S d
-    have r0 := f.vR i x (by rw [f.vΔ] at d;omega) rn
-    have an := vnn i x (D.gj 2)
-    have pa := vparity i x S d
-    rw [ite_eq_left (marked_site i x (by omega) (by omega) (by omega))]
-    omega
-  · split <;> omega
 
-theorem polarBound :
-   s.polar.natDegree≤(loc (low D)).natDegree+f.E.natDegree+(loc (off S)).natDegree+
-      p.α.natDegree+s.V.natDegree := by
-  unfold polar
-  refine (natDegree_derivative_le _).trans ((Nat.sub_le _ _).trans (natDegree_mul_le.trans ?_))
-  refine Nat.add_le_add (natDegree_mul_le.trans ?_) le_rfl
-  refine Nat.add_le_add (natDegree_mul_le.trans ?_) le_rfl
-  exact Nat.add_le_add natDegree_mul_le le_rfl
 
-theorem polarGlobal [IsAlgClosed F] (i : K →+* F) (nz : s.polar≠0) :
-   3*f.Δ.natDegree ≤ 3*(EuclideanDomain.gcd f.Δ p.n).natDegree+2*(tags47 D).card+
-     ((loc (low D)).natDegree+f.E.natDegree+(loc (off S)).natDegree+p.α.natDegree+s.V.natDegree) := by
-  let G := (f.Δ.map i).roots.toFinset
-  have e := Finset.sum_le_sum (s:=G) (fun x _ => s.pmark i x nz)
-  rw [←Finset.mul_sum,vFull i f.Δ G (by exact Finset.Subset.refl _),Finset.sum_add_distrib,
-      Finset.sum_add_distrib,←Finset.mul_sum,←Finset.mul_sum] at e
-  have hi : (∑ x∈G,if x∈marked47 i D then (1:ℤ) else 0)≤(tags47 D).card := by
-    rw [←Finset.sum_filter,Finset.sum_const,nsmul_eq_mul,mul_one]
-    exact Int.ofNat_le.mpr ((Finset.card_le_card (show G.filter (fun x => x∈marked47 i D) ⊆ marked47 i D from
-      fun _ h => (Finset.mem_filter.mp h).2)).trans Finset.card_image_le)
-  have := vSum i s.polar G
-  have := vSum i (EuclideanDomain.gcd f.Δ p.n) G
-  have := s.polarBound
-  omega
 end Twin.Cool.Link.Root
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
@@ -1267,60 +1096,11 @@ namespace Twin.Cool.Link.Root
 variable {S : KerD45Syzygy D} {f : Twin S} {p : Cool f} {v : Link p}
 variable (s : Root v)
 noncomputable def ga (p : Cool f) := EuclideanDomain.gcd f.Δ p.n
-noncomputable def rootCut (p : Cool f) (W : K[X]) :=
-  (D.gj 2*loc (low D)*loc (off S)*W*p.c).derivative
 
-theorem gan : ga p≠0 := fun h => f.dn (EuclideanDomain.gcd_eq_zero_iff.mp h).1
 
-theorem normB : ∃ B0 : K[X], B0≠0 ∧ ga p*s.V^2=f.Δ*B0 := by
-  have d : f.Δ∣ga p*s.V^2 := by
-    rw [ga,EuclideanDomain.gcd_eq_gcd_ab,add_mul,mul_right_comm p.n, s.vnz]
-    apply dvd_add (dvd_mul_of_dvd_left (dvd_mul_right _ _) _)
-    exact dvd_mul_of_dvd_left (dvd_mul_of_dvd_left (dvd_mul_of_dvd_left
-      (dvd_mul_of_dvd_left (dvd_mul_left _ _) _) _) _) _
-  obtain ⟨B,h⟩ := d
-  exact ⟨B,right_ne_zero_of_mul (show f.Δ*B≠0 by rw [←h];exact mul_ne_zero gan (pow_ne_zero _ s.vn)),h⟩
 
-theorem root_cut_shift (B0 : K[X]) (rel : ga p*s.V^2=f.Δ*B0) :
-    B0^2*rootCut p f.Δ=s.V^2*rootCut p (ga p*B0) := by
-  have e : B0^2*(D.gj 2*loc (low D)*loc (off S)*f.Δ*p.c)=
-      s.V^2*(D.gj 2*loc (low D)*loc (off S)*(ga p*B0)*p.c) := by
-    linear_combination -D.gj 2*loc (low D)*loc (off S)*p.c*B0*rel
-  have h := congrArg derivative e
-  rw [derivative_mul,derivative_square,zero_mul,zero_add,derivative_mul (f:=s.V^2),
-      derivative_square,zero_mul,zero_add] at h
-  exact h
 
-theorem root_cut_eq (flat : s.polar=0) :
-    p.α*s.g1=delta S*loc (low D)*f.E*loc (off S)^2*rootCut p f.Δ := by
-  have g : (p.n*loc (low D)*f.E*loc (off S)*p.α*v.w).derivative=0 := by
-    rw [s.vw,show p.n*loc (low D)*f.E*loc (off S)*p.α*(p.n*s.V)=
-     p.n^2*(loc (low D)*f.E*loc (off S)*p.α*s.V) by ring,derivative_mul,derivative_square,
-     zero_mul,zero_add,←polar,flat,mul_zero]
-  have h := v.aG
-  rw [g,mul_zero,zero_add,s.gn] at h
-  apply mul_left_cancel₀ (mul_ne_zero p.nn f.en)
-  unfold rootCut
-  linear_combination h
 
-theorem root_cut_nz (B0 : K[X]) (bn : B0≠0)
-    (tiny : (ga p).natDegree+B0.natDegree+(loc (low D)).natDegree+(loc (off S)).natDegree+
-      p.c.natDegree < (denominator (D.gj 2)).natDegree) :
-    rootCut p (ga p*B0)≠0 := by
-  intro z
-  unfold rootCut at z
-  rw [show D.gj 2*loc (low D)*loc (off S)*(ga p*B0)*p.c =
-    D.gj 2*(loc (low D)*loc (off S)*ga p*B0*p.c) by ring] at z
-  have g := core47_div z
-  have g0 := core47_nonzero D.g2_ne_zero
-  have l := mul_ne_zero (loc_nonzero (low D)) (loc_nonzero (off S))
-  have b := mul_ne_zero l (gan (p:=p))
-  have d := mul_ne_zero b bn
-  have a := natDegree_le_of_dvd g (mul_ne_zero g0 (mul_ne_zero d p.cn))
-  rw [natDegree_mul g0 (mul_ne_zero d p.cn),natDegree_mul d p.cn,natDegree_mul b bn,
-    natDegree_mul l gan,natDegree_mul (loc_nonzero _) (loc_nonzero _)] at a
-  have := deggcd47 _ D.g2_ne_zero
-  omega
 end Twin.Cool.Link.Root
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

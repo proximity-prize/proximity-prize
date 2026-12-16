@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.G48MWide
 import ProximityPrize.SubmissionBinaryLower.FourthRoofNative48
 import ProximityPrize.SubmissionBinaryLower.FourthColorBill48
 import ProximityPrize.SubmissionBinaryLower.FourthMotionPay48
@@ -38,22 +39,23 @@ open B6407H16Total (nativeExceptional)
 def Pulse48 (D:KerD45Data) (t:K[X]) (gain o d:ℕ) : Prop :=
   Pressure (D.W_F-5242874) D.n0 D.n1 D.n3 0 (Tloss47 D t) t.natDegree gain o d
 
-structure Ledger48 (D:KerD45Data) (t:K[X]) (db du ix:ℕ) : Prop where
-  room:db+t.natDegree+du+ix≤2500
+structure Ledger48 (D:KerD45Data) (t:K[X]) (db du ix:ℕ) (cut U:K[X]) : Prop where
+  marked:D.n0+D.n1+D.n3+nativeExceptional D≤90000
+  room:db+t.natDegree+ix≤2490
   small:db+t.natDegree≤2000
   toll:2072*(D.W_F-5242874+4*D.n0+2*D.n1)+416*D.n0+8288*t.natDegree+4200*D.n0+6640*db≤
-    2072*(242883+2*D.n3)+138824000
-  eff:9176*1479061+312*(2097152-D.n0-D.n1-D.n3-nativeExceptional D)+2556*D.n3+
-    10346*Tloss47 D t-1+8288*t.natDegree+4200*D.n0+6640*db+2072*(D.W_F-1048574)≤23562000000
+    2072*(242643+2*D.n3)+138824000
+  eff:9176*1478981+312*(2097152-D.n0-D.n1-D.n3-nativeExceptional D)+2556*D.n3+
+    10346*Tloss47 D t-1+8288*t.natDegree+4200*D.n0+6640*db+2072*(D.W_F-1048574)≤23570500000
   offer:∀ (loss gap:ℕ),loss≤ D.n0 →
     ((¬Pulse48 D t (4200*loss) 0 0) ∧ (db≤36 ∨ gap=db) ∨
      (36≤ db ∧ ¬Pulse48 D t (4200*loss+(6640*db-5312*gap)) 1 db)) →
-    Graph47.Ledger.color D t db t.natDegree du ix (80+loss+Tloss47 D t) gap 510
+    Graph47.Ledger.shade49 D cut t U ix (160+loss+Tloss47 D t) gap 510
 
 variable {cut t U:K[X]} {ix db du:ℕ} {x:ℕ→ℚ} {z:ℚ}
 
-def Route48 (D:KerD45Data) (t:K[X]) (db du ix:ℕ) (x:ℕ→ℚ) (z:ℚ) :=
-  Move48 x z (nativeExceptional D) db t.natDegree du ix (HeightSlack47 D ix)
+def Route48 (D:KerD45Data) (t:K[X]) (db du ix:ℕ) (cut U:K[X]) (x:ℕ→ℚ) (z:ℚ) :=
+  Move48 x z (nativeExceptional D) db t.natDegree du ix (HeightSlack47 D ix) (rebate49 D cut (t^2*U))
 
 theorem Move48.need {gain o d:ℕ} {x:ℕ→ℚ}
     (wt:x 1=(D.W_F:ℚ)-5242874) (l0:x 4=D.n0) (l1:x 5=D.n1) (l3:x 6=D.n3)
@@ -68,28 +70,31 @@ theorem Move48.need {gain o d:ℕ} {x:ℕ→ℚ}
 
 theorem Move48.offer {x:ℕ→ℚ}
     (wt:x 1=(D.W_F:ℚ)-5242874) (l0:x 4=D.n0) (l1:x 5=D.n1) (l3:x 6=D.n3)
-    (m:Route48 D t db du ix x z) (tn:t≠0)
+    (m:Route48 D t db du ix cut U x z) (cu:db=cut.natDegree) (uu:du=U.natDegree) (tn:t≠0)
     (loss gap:ℕ) (lm:loss≤ D.n0)
     (win:(¬Pulse48 D t (4200*loss) 0 0) ∧ (db≤36 ∨ gap=db) ∨
      (36≤ db ∧ ¬Pulse48 D t (4200*loss+(6640*db-5312*gap)) 1 db)) :
-    Graph47.Ledger.color D t db t.natDegree du ix (80+loss+Tloss47 D t) gap 510 := by
+    Graph47.Ledger.shade49 D cut t U ix (160+loss+Tloss47 D t) gap 510 := by
   unfold Route48 at m
   have jn:(0:ℚ)≤(Tloss47 D t:ℚ):=by positivity
   have jt:(Tloss47 D t:ℚ)≤(t.natDegree:ℚ):=by exact_mod_cast Tloss47_t D tn
   have jo:(Tloss47 D t:ℚ)≤ x 5:=by rw [l1];exact_mod_cast Tloss47_n D t
   have lq:(loss:ℚ)≤ x 4:=by rw [l0];exact_mod_cast lm
-  unfold Graph47.Ledger.color
+  have reb:(rebate49 D cut (t^2*U):ℚ)≤(back49 D cut t U:ℚ)+(du:ℚ)+9*(t.natDegree:ℚ):=by
+    rw [uu]
+    exact_mod_cast (show rebate49 D cut (t^2*U)≤ back49 D cut t U+U.natDegree+9*t.natDegree by unfold back49;omega)
+  unfold Graph47.Ledger.shade49
   apply (Int.cast_le (R:=ℚ)).mp
   push_cast
-  rw [←wt,←l0,←l1,←l3]
+  rw [←wt,←l0,←l1,←l3,←cu,←uu]
   rcases win with ⟨neg,h⟩|⟨ge,neg⟩
   · have g:=Move48.need wt l0 l1 l3 neg
     push_cast at g
     rcases h with sm|rfl
     · have h:=m.Trim jn jt jo (loss:=loss) (by positivity) lq (by exact_mod_cast sm) g
-      linarith only [h,Nat.cast_nonneg (α:=ℚ) gap]
+      linarith only [h,reb,Nat.cast_nonneg (α:=ℚ) gap]
     · have h:=m.Full jn jt jo (loss:=loss) (by positivity) lq g
-      linarith only [h]
+      linarith only [h,reb]
   · have g:=Move48.need wt l0 l1 l3 neg
     have low:6640*(db:ℚ)-5312*(gap:ℚ)≤((6640*db-5312*gap:ℕ):ℚ):=by
       have a:=Nat.cast_le (α:=ℚ) |>.mpr (show 6640*db≤6640*db-5312*gap+5312*gap by omega)
@@ -100,14 +105,18 @@ theorem Move48.offer {x:ℕ→ℚ}
         unfold Move48.limit at g ⊢
         push_cast at g
         linarith only [g,low])
-    linarith only [h]
+    linarith only [h,reb]
 
 theorem Move48.ledger {x:ℕ→ℚ}
     (wt:x 1=(D.W_F:ℚ)-5242874) (l0:x 4=D.n0) (l1:x 5=D.n1) (l3:x 6=D.n3)
-    (m:Route48 D t db du ix x z) (tn:t≠0)
-    (small:D.n0+D.n1+D.n3+nativeExceptional D≤60000) : Ledger48 D t db du ix := by
-  refine ⟨?_,?_,?_,?_,Move48.offer wt l0 l1 l3 m tn⟩
-  · exact_mod_cast Move48.Room m
+    (m:Route48 D t db du ix cut U x z) (cu:db=cut.natDegree) (uu:du=U.natDegree) (tn:t≠0) : Ledger48 D t db du ix cut U := by
+  have small:D.n0+D.n1+D.n3+nativeExceptional D≤90000:=by
+    have e:=Move48.Wide m
+    rw [l0,l1,l3] at e
+    exact_mod_cast e
+  refine ⟨small,?_,?_,?_,?_,Move48.offer wt l0 l1 l3 m cu uu tn⟩
+  · have h:db+t.natDegree+du+ix≤2490 := by exact_mod_cast Move48.Room m
+    omega
   · exact_mod_cast Move48.Small m
   · have h:=Move48.Toll m
     apply (Nat.cast_le (α:=ℚ)).mp
@@ -125,7 +134,7 @@ theorem Move48.ledger {x:ℕ→ℚ}
       Nat.cast_sub (show D.n3≤2097152-D.n0-D.n1 by omega),
       Nat.cast_sub (show nativeExceptional D≤2097152-D.n0-D.n1-D.n3 by omega),
       Nat.cast_sub (show 1048574≤ D.W_F by omega),
-      Nat.cast_sub (show 1≤9176*1479061+312*(2097152-D.n0-D.n1-D.n3-nativeExceptional D)+2556*D.n3+
+      Nat.cast_sub (show 1≤9176*1478981+312*(2097152-D.n0-D.n1-D.n3-nativeExceptional D)+2556*D.n3+
         10346*Tloss47 D t by omega)]
     linarith only [h]
 

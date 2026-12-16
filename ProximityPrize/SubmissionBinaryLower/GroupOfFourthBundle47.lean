@@ -107,107 +107,6 @@ local notation (priority := high) "X" => Polynomial.X
 
 variable {D:KerD45Data}
 
-theorem high_list47 (D:KerD45Data) (S : Finset (L[X]))
-    (deg : ∀ P ∈ S, P.natDegree ≤ wY) (many : ∀ P ∈ S, 1483000 ≤ (fits D P).card) :
-    S.card ≤ 3402 := by
-  classical
-  by_cases h0 : S.card = 0
-  · omega
-  have hS1 : 1 ≤ S.card := Nat.pos_of_ne_zero h0
-  let m (i : I) : ℕ := (S.filter fun P => P.eval (x i) = y D i).card
-  have hsum_m : ∑ i : I, m i = ∑ P ∈ S, (fits D P).card := by
-    simp only [m, Sphere47.fits, Finset.card_eq_sum_ones, Finset.sum_filter]
-    rw [Finset.sum_comm]
-  have hT_ge : 1483000 * S.card ≤ ∑ i : I, m i := by
-    rw [hsum_m]
-    calc 1483000 * S.card = ∑ _P ∈ S, 1483000 := by simp [Nat.mul_comm]
-      _ ≤ ∑ P ∈ S, (fits D P).card := Finset.sum_le_sum many
-  have hpair_each (P Q : L[X]) (hP : P ∈ S) (hQ : Q ∈ S) (hne : P ≠ Q) :
-      (Finset.univ.filter fun i : I => P.eval (x i) = y D i ∧
-        Q.eval (x i) = y D i).card ≤ wY := by
-    have hDne : P - Q ≠ 0 := sub_ne_zero.mpr hne
-    have hDdeg : (P - Q).natDegree ≤ wY :=
-      (Polynomial.natDegree_sub_le P Q).trans (max_le (deg P hP) (deg Q hQ))
-    let F := Finset.univ.filter fun i : I => P.eval (x i) = y D i ∧
-      Q.eval (x i) = y D i
-    have himg : F.image x ⊆ (P - Q).roots.toFinset := by
-      intro x hx
-      obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp hx
-      have ⟨hp, hq⟩ := (Finset.mem_filter.mp hi).2
-      rw [Multiset.mem_toFinset, Polynomial.mem_roots hDne, Polynomial.IsRoot.def,
-        Polynomial.eval_sub, hp, hq, sub_self]
-    calc F.card = (F.image x).card :=
-          (Finset.card_image_of_injective F x_inj).symm
-      _ ≤ (P - Q).roots.toFinset.card := Finset.card_le_card himg
-      _ ≤ (P - Q).roots.card := Multiset.toFinset_card_le _
-      _ ≤ (P - Q).natDegree := Polynomial.card_roots' _
-      _ ≤ wY := hDdeg
-  have hpair_sum : ∑ i : I, m i * (m i - 1) ≤ S.card * (S.card - 1) * wY := by
-    let offDiag := S.offDiag
-    have h1 (i : I) : m i * (m i - 1) =
-        (offDiag.filter fun pq => pq.1.eval (x i) = y D i ∧
-          pq.2.eval (x i) = y D i).card := by
-      let Fi := S.filter fun P => P.eval (x i) = y D i
-      have hcard : Fi.offDiag.card = m i * m i - m i := Finset.offDiag_card (s := Fi)
-      have heq : Fi.offDiag = offDiag.filter fun pq =>
-          pq.1.eval (x i) = y D i ∧ pq.2.eval (x i) = y D i := by
-        ext ⟨P, Q⟩
-        simp only [Fi, offDiag, Finset.mem_offDiag, Finset.mem_filter]
-        constructor
-        · rintro ⟨⟨hP, hp⟩, ⟨hQ, hq⟩, hne⟩; exact ⟨⟨hP, hQ, hne⟩, hp, hq⟩
-        · rintro ⟨⟨hP, hQ, hne⟩, hp, hq⟩; exact ⟨⟨hP, hp⟩, ⟨hQ, hq⟩, hne⟩
-      rw [← heq, hcard, Nat.mul_sub_one]
-    simp_rw [h1]
-    have hswap : (∑ i : I, (offDiag.filter fun pq =>
-          pq.1.eval (x i) = y D i ∧ pq.2.eval (x i) = y D i).card) =
-        ∑ pq ∈ offDiag, (Finset.univ.filter fun i : I =>
-          pq.1.eval (x i) = y D i ∧ pq.2.eval (x i) = y D i).card := by
-      simp only [Finset.card_eq_sum_ones, Finset.sum_filter]; rw [Finset.sum_comm]
-    rw [hswap]
-    calc ∑ pq ∈ offDiag, (Finset.univ.filter fun i : I =>
-            pq.1.eval (x i) = y D i ∧ pq.2.eval (x i) = y D i).card
-        ≤ ∑ _pq ∈ offDiag, wY := Finset.sum_le_sum fun pq hpq => by
-          obtain ⟨h1', h2', hne⟩ := Finset.mem_offDiag.mp hpq
-          exact hpair_each pq.1 pq.2 h1' h2' hne
-      _ = offDiag.card * wY := by simp
-      _ = S.card * (S.card - 1) * wY := by rw [Finset.offDiag_card (s := S), Nat.mul_sub_one]
-  have hCS : ((∑ i : I, (m i : ℤ)) ^ 2) ≤ (Fintype.card I : ℤ) * ∑ i : I, (m i : ℤ) ^ 2 := by
-    simpa only [Finset.card_univ,one_mul,one_pow,Finset.sum_const,nsmul_eq_mul,mul_one] using
-      Finset.sum_mul_sq_le_sq_mul_sq (Finset.univ : Finset I) (fun _ => (1:ℤ)) (fun i => (m i:ℤ))
-  have hsq (i : I) : (m i : ℤ) ^ 2 = ((m i * (m i - 1) : ℕ) : ℤ) + (m i : ℤ) := by
-    cases hmi : m i with
-    | zero => simp
-    | succ k => push_cast; ring
-  have hsum_sq : ∑ i : I, (m i : ℤ) ^ 2 =
-      ((∑ i : I, m i * (m i - 1) : ℕ) : ℤ) + (∑ i : I, (m i : ℤ)) := by
-    simp_rw [hsq, Finset.sum_add_distrib, Nat.cast_sum]
-  rw [hsum_sq, BinaryIRSProfile.card_index] at hCS
-  let T : ℤ := ∑ i : I, (m i : ℤ)
-  let numLabels : ℤ := (S.card : ℤ)
-  have hCS' : T ^ 2 ≤ 2097152 * (((∑ i : I, m i * (m i - 1) : ℕ) : ℤ) + T) := by
-    simpa only [T, Nat.cast_ofNat] using hCS
-  have hT_geZ : 1483000 * numLabels ≤ T := by
-    have h1 : ((1483000 * S.card : ℕ) : ℤ) ≤ ((∑ i : I, m i : ℕ) : ℤ) := by exact_mod_cast hT_ge
-    simpa only [T, numLabels, Nat.cast_mul, Nat.cast_ofNat, Nat.cast_sum] using h1
-  have hpairZ : ((∑ i : I, m i * (m i - 1) : ℕ) : ℤ) ≤ numLabels * (numLabels - 1) * 1048575 := by
-    have h1 : ((∑ i : I, m i * (m i - 1) : ℕ) : ℤ) ≤ ((S.card * (S.card - 1) * wY : ℕ) : ℤ) := by
-      exact_mod_cast hpair_sum
-    have hsub : ((S.card - 1 : ℕ) : ℤ) = numLabels - 1 := by dsimp [numLabels]; omega
-    have h2 : ((S.card * (S.card - 1) * wY : ℕ) : ℤ) = numLabels * (numLabels - 1) * 1048575 := by
-      push_cast [wY]; rw [hsub]
-    exact h1.trans_eq h2
-  have hLZ : 1 ≤ numLabels := by dsimp [numLabels]; exact_mod_cast hS1
-  have hmono : (1483000 * numLabels) ^ 2 - 2097152 * (1483000 * numLabels) ≤ T ^ 2 - 2097152 * T := by
-    have hdiff : T ^ 2 - 2097152 * T - ((1483000 * numLabels) ^ 2 - 2097152 * (1483000 * numLabels)) =
-        (T - 1483000 * numLabels) * (T + 1483000 * numLabels - 2097152) := by ring
-    have hpos1 : 0 ≤ T - 1483000 * numLabels := by linarith only [hT_geZ]
-    have hpos2 : 0 ≤ T + 1483000 * numLabels - 2097152 := by linarith only [hT_geZ, hLZ]
-    nlinarith only [hdiff, hpos1, hpos2]
-  have hquad : (1483000 * numLabels) ^ 2 - 2097152 * (1483000 * numLabels) ≤ 2097152 * (numLabels * (numLabels - 1) * 1048575) := by
-    linarith only [hCS', hpairZ, hmono]
-  have hfin : numLabels ≤ 3402 := by nlinarith only [hquad, hLZ]
-  dsimp [numLabels] at hfin
-  exact_mod_cast hfin
 
 
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
@@ -237,20 +136,6 @@ structure Outside (D:KerD45Data) (k:Option L) (d:Deck L) : Prop where
     9425*mass ((h D).eval P) (H D) k≤ d.reward (read P k) ∧
     d.count (read P k)≤ mass ((h D).eval P) (H D) k
 
-theorem outside47 (ct:ChartNative47 D) (k:Option L) : ∃d,Outside D k d := by
-  cases k with
-  | none =>
-    have lo:=D.hWF_lo
-    norm_num [wY] at lo
-    obtain ⟨d,c,r⟩:=infinity_deck47 (H D) 1048575 D.W_F (H D) (R D)
-      (f D) (h D) (by decide) (by unfold H;omega) (by unfold R H;omega)
-      ct.fc ct.hc.le ct.fw ct.hw ct.rn ct.rd ct.inf
-    refine ⟨d,c,?_⟩
-    rintro P ⟨dp,hn,eq⟩
-    exact r P dp hn eq (Nat.sub_le _ _)
-  | some z =>
-    obtain ⟨d,c,r⟩:=outside_deck47 (H D) (f D) (h D) z ct.fc ct.hc (ct.prim z) ct.rn
-    exact ⟨d,c,fun P hp=>r P hp.2.1 hp.2.2 (mult_cap ct P hp z)⟩
 
 structure Bundle (D:KerD45Data) where
   d : Option L→ Deck L
@@ -258,22 +143,6 @@ structure Bundle (D:KerD45Data) where
   cell : ∀i,Cell D i (d (stamp i)) (c (stamp i))
   outside : ∀k∉grid,Outside D k (d k)
 
-theorem bundle47 (ct:ChartNative47 D) (exc:ExceptionReady47 D) (cap:∀i,D.k i≤3) :
-    Nonempty (Bundle D) := by
-  have every (k:Option L) : ∃d c,(∀i,stamp i=k→ Cell D i d c) ∧ (k∉grid→ Outside D k d) := by
-    by_cases h:k∈grid
-    · obtain ⟨i,_,rfl⟩:=Finset.mem_image.mp h
-      obtain ⟨d,c,u⟩:=cells47 ct exc cap i
-      refine ⟨d,c,?_,fun n=>(n h).elim⟩
-      intro j eq
-      obtain rfl:=stamp_inj eq
-      exact u
-    · obtain ⟨d,g⟩:=outside47 ct k
-      refine ⟨d,0,?_,fun _=>g⟩
-      rintro i rfl
-      exact (h (Finset.mem_image_of_mem _ (Finset.mem_univ _))).elim
-  choose d c cell out using every
-  exact ⟨⟨d,c,fun i=>cell _ i rfl,out⟩⟩
 
 namespace Bundle
 
@@ -282,8 +151,8 @@ variable (b:Bundle D) (S:Finset L[X])
 noncomputable def fee := ∑i,b.c (stamp i)
 
 theorem spend (ct:ChartNative47 D) :
-    bank (pool D S) b.d+3104700318*D.n0+1065256734*D.n1 ≤
-    9425^2*R D+3997485086*2097152+3426426789*D.n3+7000000*err D+200000*b.fee := by
+    bank (pool D S) b.d+3104700318*D.n0+1214000000*D.n1 ≤
+    9425^2*R D+3997485086*2097152+3426426789*D.n3+200000*b.fee := by
   have gr:=cell_cost47 _ _ b.cell
   have ot:=Finset.sum_le_sum (s:=rest D S) (fun k hk=>(b.outside k (Finset.mem_sdiff.mp hk).2).spend)
   rw [←Finset.mul_sum] at ot
@@ -294,7 +163,7 @@ theorem spend (ct:ChartNative47 D) :
 
 theorem earn (ct:ChartNative47 D) (P:L[X]) (m:Member D P) (hp:P∈S) :
     9425*H D+42256*(fits D P).card+10619*D.n3+b.fee ≤ gain (pool D S) b.d P ∧
-    hits (pool D S) b.d P+2*(fits D P).card≤ H D+4*(D.n0+D.n1+err D) := by
+    hits (pool D S) b.d P+2*(fits D P).card≤ H D+4*(D.n0+D.n1) := by
   obtain ⟨g,c⟩:=cell_gain47 ct _ _ b.cell P m
   have aux (k:Option L) (hk:k∈rest D S):=(b.outside k (Finset.mem_sdiff.mp hk).2).earn P m
   have og:=Finset.sum_le_sum (s:=rest D S) (fun k hk=>(aux k hk).1)

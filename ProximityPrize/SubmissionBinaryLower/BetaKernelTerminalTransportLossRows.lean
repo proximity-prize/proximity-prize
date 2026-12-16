@@ -58,10 +58,7 @@ def PriceFailure (x : ℕ → ℚ) : Prop := Predicate18 x ∨ Predicate21 x ∨
 def FirstPlaneUpper (x : ℕ → ℚ) : Prop := Predicate19 x ∨ Predicate20 x
 
 
-def Predicate1350 (x : ℕ→ℚ) : Prop := 17825792-84*x 4-90*x 5+66*x 6-10*x 10-34*x 14-29*x 15-45*x 17+17*x 18-4*x 19≤0
 
-def Predicate1351 (x : ℕ→ℚ) : Prop := 11534336-56*x 4-52*x 5+34*x 6-6*x 10-22*x 14-19*x 15-30*x 17+11*x 18-3*x 19≤0
 
-def Predicate1352 (x : ℕ→ℚ) : Prop := 9437184-46*x 4-30*x 5+48*x 6-4*x 10-18*x 14-19*x 15-26*x 17+9*x 18+3*x 19≤0
 
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.Table.terminalTransportLoss

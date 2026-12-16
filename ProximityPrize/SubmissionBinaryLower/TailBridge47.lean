@@ -57,20 +57,20 @@ theorem tags_tight47 {u₀ u₁ : I→ K} {q : ℕ} {f : B6402HardFactor.Model u
 
 private theorem tag_row47 (t a b v e τ : ℤ)
     (an : 0 ≤ a) (bn : 0 ≤ b) (vn : 0 ≤ v) (d : τ ≤ t)
-    (tg : 35601 ≤ e+v) (up : 2097163+11*v ≤ 7*t+8*(a+b)) :
-    278132 * 1000000 ≤ 1000000*t + 2417031*a + 1208394*b - 1109437*v - 74473*τ + 23848*e := by
+    (tg : 120001 ≤ e+v) (up : 2097163+11*v ≤ 7*t+8*(a+b)) :
+    278776 * 1000000 ≤ 1000000*t + 2417031*a + 1208394*b - 1109437*v - 74473*τ + 23848*e := by
   linarith
 
 def AbProto48 {D:KerD45Data} (s:KerD45Syzygy D) : Prop :=
   ∃f : Twin s, ¬ CrossObjective6430 D ∧
   2097163+11*D.n3 ≤ 7*cost D+8*(D.n0+D.n1) ∧
-  1000*cost D+1310*(2*D.n0+D.n1) ≤ 300469000+1195*D.n3 ∧ D.gj 1≠0
+  1000*cost D+1310*(2*D.n0+D.n1) ≤ 301115000+1195*D.n3 ∧ D.gj 1≠0
 
 theorem payment_of_tail47 (hq : q=1 ∨ q=2) (window : ResidualWindow f)
-    (plane : f.WF - 5242874 + 2*(count f.k 0 + count f.k 1) ≤ 468999)
-    (tight42 : 1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1) ≤ 301644000+1142*count f.k 3)
+    (plane : f.WF - 5242874 + 2*(count f.k 0 + count f.k 1) ≤ 471099)
+    (tight42 : 1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1) ≤ 302325000+1142*count f.k 3)
     (native : ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
-    (gap : ∀ z∈S,G_val f.WF f.k (Az z)<62401)
+    (gap : ∀ z∈S,G_val f.WF f.k (Az z)<63401)
     (d : NativeAt f z (P z) (Az z)) (low : LowRepresentative d)
     (den : K[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) den)
     (stable : (denominator (d.D.gj 2)).natDegree=den.natDegree)
@@ -103,7 +103,7 @@ theorem payment_of_tail47 (hq : q=1 ∨ q=2) (window : ResidualWindow f)
   left
   unfold abTail48 at sm
   rw [d.weight,counts.1,counts.2.1,counts.2.2.2,stable] at sm
-  have row : 278132 * 1000000 ≤ 1000000*((f.WF:ℤ)-5242874)+2417031*(count f.k 0:ℤ)+1208394*(count f.k 1:ℤ)
+  have row : 278776 * 1000000 ≤ 1000000*((f.WF:ℤ)-5242874)+2417031*(count f.k 0:ℤ)+1208394*(count f.k 1:ℤ)
       -1109437*(count f.k 3:ℤ)-74473*(den.natDegree:ℤ)+23848*(exceptionalCount f:ℤ) := by omega
   have pass := B6447Tail.cross_pass q hq _ _ _ _ (exceptionalCount f) _ (Int.natCast_nonneg _)
       (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)

@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.FourthRoofPlane48
 import ProximityPrize.SubmissionBinaryLower.FourthRoofCuts48
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 
@@ -46,17 +47,19 @@ theorem native_roof_rows48 {ix:ℕ} (H:JetRoof48 D ix) (data : A.TerminalData B 
     omega
   have qdeg := native_nonsquare_q_degree bn q qn q2 width On
   have kN : Kd≠0 := data.det_ne
-  have phiCap : 2*φ+ε+5*ix+3≤2*t := by
-    have u := native_wronskian_cap48 s H 2 1 q qn q2
-    change 2*(q.natDegree:ℤ)+2*(2:ℤ)*ix+2*(1:ℤ)*ix+ε≤2*(D.W_F:ℤ)+1-2*(2:ℤ)*wY-2*(1:ℤ)*wY-2*wY+ix at u
+  have phiPair : 2*φ+max (2*(ix:ℤ)) ε+5*ix+3≤2*t := by
+    have u := native_wronskian_mx49 s H 2 1 q qn q2
+    change 2*(q.natDegree:ℤ)+2*(2:ℤ)*ix+2*(1:ℤ)*ix+max (2*(ix:ℤ)) ε≤2*(D.W_F:ℤ)+1-2*(2:ℤ)*wY-2*(1:ℤ)*wY-2*wY+ix at u
     change (q.natDegree:ℤ)=1048576+φ at qdeg
     unfold t
     omega
-  have kcap : k+ε+3*ix+5≤2*t := by
+  have kPair : k+max (2*(ix:ℤ)) ε+3*ix+5≤2*t := by
     have h := native_wronskian_quotient_cap48 s H kN p2 q2 r2
-    change k+ε+3*ix+5≤2*((D.W_F:ℤ)+1-5242875) at h
+    change k+max (2*(ix:ℤ)) ε+3*ix+5≤2*((D.W_F:ℤ)+1-5242875) at h
     unfold t
     omega
+  have kcap : k+ε+3*ix+5≤2*t := by omega
+  have phiCap : 2*φ+ε+5*ix+3≤2*t := by omega
   have Pn : A.P≠0 := by
     intro z
     have eq := A.cross_eq B
@@ -72,7 +75,7 @@ theorem native_roof_rows48 {ix:ℕ} (H:JetRoof48 D ix) (data : A.TerminalData B 
     have z:=H.2.1
     unfold h t
     omega
-  refine ⟨by positivity,?_,?_,?_,?_,?_,?_⟩
+  refine ⟨by positivity,?_,?_,?_,?_,?_,?_,?_,?_⟩
   · change (k:ℚ)+(ε:ℚ)+3*ix+5≤2*(t:ℚ)
     exact_mod_cast kcap
   · change 2*(φ:ℚ)+(ε:ℚ)+5*ix+3≤2*(t:ℚ)
@@ -108,5 +111,11 @@ theorem native_roof_rows48 {ix:ℕ} (H:JetRoof48 D ix) (data : A.TerminalData B 
     · right
       change (e:ℚ)≤2*(φ:ℚ)+2*(ε:ℚ)-2
       exact_mod_cast second
+  · change (k:ℚ)+5*ix+5≤2*(t:ℚ)
+    have h:k+5*ix+5≤2*t:=by omega
+    exact_mod_cast h
+  · change 2*(φ:ℚ)+7*ix+3≤2*(t:ℚ)
+    have h:2*φ+7*ix+3≤2*t:=by omega
+    exact_mod_cast h
 
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430

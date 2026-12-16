@@ -19,7 +19,7 @@ local notation (priority := high) "X" => Polynomial.X
 
 
 def FourthRow47 (D : KerD45Data) : Prop :=
-  277832*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2411625*(D.n0:ℤ)+1205709*(D.n1:ℤ)-
+  278476*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2411625*(D.n0:ℤ)+1205709*(D.n1:ℤ)-
      1110330*(D.n3:ℤ)-75537*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)
 
 def FourthGate47 {D : KerD45Data} (S : KerD45Syzygy D) : Prop :=
@@ -47,13 +47,6 @@ theorem native_fourth_normal_form_of_47 {D : KerD45Data} (S : KerD45Syzygy D)
   obtain ⟨κ,kd,mh,kill⟩ := fourth_gate47 S gate special
   exact native_fourth_normal_form_of_hasse_gate S κ kd mh kill
 
-def FourthPrice47 {D : KerD45Data} (S : KerD45Syzygy D) : Prop :=
-  (∃ R T : E, (D.f1.map planeMap).eval (planeValue S) / planeMap (D.gj 2) =
-      (planeMap Ndom)^3 * R^4 + (planeMap Ndom)^4 * T^4) ∨ FourthRow47 D
 
-theorem fourth_price47 {D : KerD45Data} (S : KerD45Syzygy D)
-    (gate : FourthGate47 S) : FourthPrice47 S := by
-  obtain ⟨κ,kd,mh,kill⟩ := gate
-  exact Or.inl (native_fourth_normal_form_of_hasse_gate S κ kd mh kill)
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

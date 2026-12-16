@@ -1,5 +1,58 @@
 import ProximityPrize.SubmissionBinaryLower.B6401QuotInterp
 
+-- Source unit FilteredJets.lean
+section UnitOfFilteredJets
+set_option Elab.async false
+
+/-! Refine the global interpolation of PR 694 by retaining the seed degree of
+each local normal-form coefficient. All polynomial spaces below are the ones
+in the promoted binary submission, with its original Lean 4.36 toolchain. -/
+
+namespace ProximityPrize.SubmissionBinaryLower.B6402FilteredJets
+
+open Polynomial B6401ContactKerD B6401QuotInterp
+open scoped BigOperators
+set_option autoImplicit false
+set_option maxHeartbeats 2400000
+set_option maxRecDepth 65536
+
+def localWeight (e : ℕ × ℕ × ℕ × ℕ) : ℕ := e.1 + e.2.1 + 2*e.2.2.2
+
+theorem reduction_preserves_weight (m s q j a b : ℕ) (idx : LocalBasisIdx m s)
+    (hn : reduceMonomialCoords m s q j a b idx ≠ 0) :
+    localWeight idx.1 = q+j+2*b := by
+  induction a generalizing q j b with
+  | zero =>
+    simp only [reduceMonomialCoords] at hn
+    split at hn
+    · rename_i h; rw [h]; rfl
+    · contradiction
+  | succ a ih =>
+    simp only [reduceMonomialCoords] at hn
+    split at hn
+    · contradiction
+    · split at hn
+      · dsimp only at hn
+        split at hn
+        · rename_i h; rw [h]; rfl
+        · contradiction
+      · dsimp only at hn
+        by_cases h : reduceMonomialCoords m s q (j-2) a (b+1) idx = 0
+        · rw [h, zero_add] at hn
+          have := ih _ _ _ hn
+          omega
+        · have := ih _ _ _ h
+          omega
+
+
+
+
+
+
+
+end ProximityPrize.SubmissionBinaryLower.B6402FilteredJets
+end UnitOfFilteredJets
+
 -- Source unit MixedDegree.lean
 section UnitOfMixedDegree
 set_option Elab.async false
@@ -148,59 +201,6 @@ lemma sum_bound {F : Type*} [Field F] [CharP F 2] {wY W s dy D : ℕ} (hwY : 0 <
 
 end ProximityPrize.SubmissionBinaryLower.B6402MixedDegree
 end UnitOfMixedDegree
-
--- Source unit FilteredJets.lean
-section UnitOfFilteredJets
-set_option Elab.async false
-
-/-! Refine the global interpolation of PR 694 by retaining the seed degree of
-each local normal-form coefficient. All polynomial spaces below are the ones
-in the promoted binary submission, with its original Lean 4.36 toolchain. -/
-
-namespace ProximityPrize.SubmissionBinaryLower.B6402FilteredJets
-
-open Polynomial B6401ContactKerD B6401QuotInterp
-open scoped BigOperators
-set_option autoImplicit false
-set_option maxHeartbeats 2400000
-set_option maxRecDepth 65536
-
-def localWeight (e : ℕ × ℕ × ℕ × ℕ) : ℕ := e.1 + e.2.1 + 2*e.2.2.2
-
-theorem reduction_preserves_weight (m s q j a b : ℕ) (idx : LocalBasisIdx m s)
-    (hn : reduceMonomialCoords m s q j a b idx ≠ 0) :
-    localWeight idx.1 = q+j+2*b := by
-  induction a generalizing q j b with
-  | zero =>
-    simp only [reduceMonomialCoords] at hn
-    split at hn
-    · rename_i h; rw [h]; rfl
-    · contradiction
-  | succ a ih =>
-    simp only [reduceMonomialCoords] at hn
-    split at hn
-    · contradiction
-    · split at hn
-      · dsimp only at hn
-        split at hn
-        · rename_i h; rw [h]; rfl
-        · contradiction
-      · dsimp only at hn
-        by_cases h : reduceMonomialCoords m s q (j-2) a (b+1) idx = 0
-        · rw [h, zero_add] at hn
-          have := ih _ _ _ hn
-          omega
-        · have := ih _ _ _ h
-          omega
-
-
-
-
-
-
-
-end ProximityPrize.SubmissionBinaryLower.B6402FilteredJets
-end UnitOfFilteredJets
 
 -- Source unit PrimaryContact.lean
 section UnitOfPrimaryContact

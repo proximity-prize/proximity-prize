@@ -1266,13 +1266,6 @@ def Window.bound (t : Window) (H : ℤ) : Prop :=
 inductive Method where
   | simple | psi0 | psi1 | aux | skip
 
-def Method.uses (m : Method) (k : FifthJet.Trial) : Prop :=
-  match m with
-  | .simple => True
-  | .psi0 => k = .psi
-  | .psi1 => k = .psi
-  | .aux => k = .aux
-  | .skip => k = .skip
 
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 end UnitOfAlphaInterface39
@@ -1404,9 +1397,6 @@ def Point39.Window.row (t : Point39.Window) (degR zDen degK degU degY nLow nOne 
        194*degK+600*degU+444*degR+1312*nLow+0*256) ∨
       (1096*524288+760*zDen+373*degY+2308*nThree+0*nOne ≤ 492*degK+948*degU+376*degR+2104*nLow+0*256)
 
-def Point39.Window.row40 (t : Point39.Window) (count : ℕ)
-    (degR zDen degK degU degY nLow nOne nThree : ℚ) : Prop :=
-  t.row degR zDen degK degU degY nLow nOne nThree
 
 
 inductive Outcome43 (degR zDen degK degU degY nLow nOne nThree : ℚ) : Prop where
@@ -1515,12 +1505,7 @@ inductive Outcome43 (degR zDen degK degU degY nLow nOne nThree : ℚ) : Prop whe
   | P441024AuxOnem0 (b0 : 4*zDen+2048 ≤ degY) (b1 : degY=2048) (b2 : zDen=0)
       (row : 293412639772+10432*zDen+871434*degY+1180660*nThree+1294280*nOne ≤ 217872*degK+552348*degU+144664*degR+2588648*nLow) : Outcome43 degR zDen degK degU degY nLow nOne nThree
 
-def WallRows6436 (_count : ℕ) (degR zDen degK degU degY nLow nOne nThree : ℚ) : Prop :=
-  Outcome43 degR zDen degK degU degY nLow nOne nThree
 
-def WallRows_x36 (count : ℕ) (x : ℕ → ℚ) : Prop :=
-  WallRows6436 count (x 14) ((x 18 - x 19) / 2) (x 10) (x 17 + x 15 - x 19) (x 15 - 2 * x 19)
-    (x 4 + x 5) (x 5) (x 6)
 
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 end UnitOfAlphaWallRows6436
