@@ -669,7 +669,7 @@ namespace LinearJet
 variable {f} (j : f.LinearJet)
 theorem hdeg2 (r : f.Rich) (z : K) (hz : z∈S) (D : KerD45Data)
     (a₀ : f.a z=D.gj 2) (b₀ : f.H*f.b z=D.gj 1) (c₀ : f.c z=D.gj 0) :
-    (j.h z).natDegree+221667≤ cost D := by
+    (j.h z).natDegree+221427≤ cost D := by
   let p := r.P z
   let v := j.A*p^4+f.H*j.B z*p^2+j.Pz z
   have fit : r.J z^3∣v := by
@@ -723,7 +723,7 @@ theorem site_dvd {D : KerD45Data} (s : KerD45Syzygy D) (A : Finset I)
   exact loc_factor i _ (sub hi)
 theorem r_bounds (hard : f.Hard) (z : K) (hz : z∈S)
     (gr : IsCoprime (p.r z) (f.H*p.q0)) :
-    2*(p.r z).natDegree≤188581 ∧ 3*(p.r z).natDegree+(j.h z).natDegree≤360052 := by
+    2*(p.r z).natDegree≤188661 ∧ 3*(p.r z).natDegree+(j.h z).natDegree≤360412 := by
   obtain ⟨_,_,rich,rt⟩ := hard
   obtain ⟨bn,D,s,a,b,c,h,cap,lowd,_⟩ := rt z hz
   have rn : p.r z≠0 := by intro n;apply bn;rw [p.br z hz,n,zero_pow (by decide : 2≠0),mul_zero]
@@ -820,9 +820,9 @@ structure Good (z : K) : Prop where
   mem : z∈S
   cop : IsCoprime (p.r z) f.H
   rn : p.r z≠0
-  rg : 2*(p.r z).natDegree≤188581
-  hr : 3*(p.r z).natDegree+(j.h z).natDegree≤360052
-  hw : (j.h z).natDegree≤84333
+  rg : 2*(p.r z).natDegree≤188661
+  hr : 3*(p.r z).natDegree+(j.h z).natDegree≤360412
+  hw : (j.h z).natDegree≤84573
   bg : (j.h z).natDegree+p.g.natDegree+2*(p.r z).natDegree≤306000
   pw : j.P.natDegree+(j.h z).natDegree≤2411000
 theorem gd : p.g.natDegree≤306000 := by
@@ -983,12 +983,12 @@ theorem dd (z y : K) : (p.d z y).natDegree≤(j.h z).natDegree+(p.r z).natDegree
     ((j.h y).natDegree+(p.r y).natDegree) :=
   ((natDegree_derivative_le _).trans (Nat.sub_le _ _)).trans (natDegree_mul_le.trans
     (Nat.add_le_add natDegree_mul_le natDegree_mul_le))
-theorem xhd {z : K} (hz:p.Good z) : (p.xh z).natDegree≤195166 := by
+theorem xhd {z : K} (hz:p.Good z) : (p.xh z).natDegree≤195286 := by
   have := hz.bg
   have := hz.hw
   apply natDegree_mul_le.trans
   omega
-theorem wtd {z y : K} (hz:p.Good z) (hy:p.Good y) : (p.wt z y).natDegree≤720104 := by
+theorem wtd {z y : K} (hz:p.Good z) (hy:p.Good y) : (p.wt z y).natDegree≤720824 := by
   apply natDegree_mul_le.trans
   have d := (natDegree_mul_le (p:=(p.r z)^2) (q:=(p.r y)^2))
   rw [natDegree_pow,natDegree_pow] at d

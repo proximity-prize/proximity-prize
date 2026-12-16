@@ -23,7 +23,7 @@ variable {F : Type} [Field F] {S : Source F} {a b p : F[X]}
 
 
 private theorem mid47 (f : Frame S 256 8192 a b p)
-    (lo : 4096<S.U.natDegree) (hi : S.U.natDegree<4480) :
+    (lo : 4096< S.U.natDegree) (hi : S.U.natDegree<4480) :
     Cut S ((8192+3*S.U.natDegree)/5) := by
   have t := f.top
   have cc : S.e.natDegree+max S.e.natDegree p.natDegree≤33 := by omega
@@ -48,7 +48,7 @@ private theorem mid47 (f : Frame S 256 8192 a b p)
       · omega
       · decide
   · let T := S.U.natDegree-256*S.e.natDegree
-    have low : 512≤T := by unfold T; omega
+    have low : 512≤ T := by unfold T; omega
     have high : T≤4352 := by unfold T; omega
     have step : S.U.natDegree=256*S.e.natDegree+T := by unfold T; omega
     obtain ⟨u,v⟩ := f.axes rfl step cc

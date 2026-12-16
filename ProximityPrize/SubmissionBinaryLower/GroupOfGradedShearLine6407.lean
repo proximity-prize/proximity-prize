@@ -1,220 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfRegularSystem
-import ProximityPrize.SubmissionBinaryLower.GroupOfRegularExceptions
 import ProximityPrize.SubmissionBinaryLower.GroupOfHomogeneousShearDivisibility6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfPrimaryContact
-
--- Source unit MissWitness.lean
-section UnitOfMissWitness
-set_option Elab.async false
-
-/-! Every seed label satisfying the factor equation receives the missed-site
-roots from the exceptional local system, with its own witness polynomial. -/
-namespace ProximityPrize.SubmissionBinaryLower.B6402MissWitness
-open Polynomial B6401ContactKerD B6401QuotInterp B6402PrimarySystem
-open B6402ExceptionalSystem B6402ExceptionalFibres
-open scoped BigOperators
-set_option autoImplicit false
-set_option maxHeartbeats 2000000
-variable {K : Type*} [Field K] [CharP K 2]
-
-noncomputable def evAt (x : K) (y : K[X]) (z : K) (P : K[X]) :
-    LocalPoly (Polynomial K) →+* K[X] :=
-  (evalLocal x (y.eval z) P).comp
-    (mapRingHom (mapRingHom (mapRingHom (evalRingHom z))))
-
-theorem ev_localized {w W s : ℕ} (x : K) (y : K[X]) (z : K) (P : K[X]) (fc : KerDIdx w W s → K[X]) :
-    evAt x y z P (localized x y fc)=
-      evalContact (evalZContact (∑ e,cC (fc e)*kerDBasisPoly e.1) z) P := by
-  have hZ : ∀ f g : ContactPoly (Polynomial K), evalZContact (f*g) z=evalZContact f z*evalZContact g z := by
-    intro f g; unfold evalZContact; rw [Polynomial.map_mul]
-  rw [show evalZContact (∑ e : KerDIdx w W s,cC (fc e)*kerDBasisPoly e.1) z =
-       ∑ e : KerDIdx w W s,evalZContact (cC (fc e)*kerDBasisPoly e.1) z by
-       unfold evalZContact; rw [Polynomial.map_sum],evalContact_sum]
-  unfold localized
-  rw [map_sum]; apply Finset.sum_congr rfl; intro e _
-  change evalLocal x (y.eval z) P (evalZLocal _ z)=_
-  rw [evalZLocal_mul,evalZLocal_locC,evalZLocal_kerDLocalPoly,map_mul,evalLocal_locC,evalLocal_kerDLocalPoly,
-    hZ,evalZContact_cC,evalZContact_kerDBasisPoly,evalContact_mul,evalContact_cC]
-
-theorem exceptional_miss {w WF W s d : ℕ} (x : K) (y : K[X]) (z : K) (P : K[X])
-    (fc : KerDIdx w WF d → K[X]) (gc : KerDIdx w W s → K[X]) (h b : ℕ) (L : Fibre K)
-    (hF : (localized x y fc).coeff 0=(Polynomial.X : Fibre K)^h * L)
-    (rows : remainderConditions (localized x y fc) ((Polynomial.X : Fibre K)^h) L b (localized x y gc))
-    (onF : evalContact (evalZContact (∑ e,cC (fc e)*kerDBasisPoly e.1) z) P=0)
-    (miss : P.eval x ≠ y.eval z) :
-    ((Polynomial.X : K[X])-C x)^(2*b) ∣ evalContact (evalZContact (∑ e,cC (gc e)*kerDBasisPoly e.1) z) P := by
-  let ev := evAt x y z P
-  have hw : ev locW=P-C (y.eval z)-(Polynomial.X-C x)*P.derivative := by
-    change evalLocal x (y.eval z) P (evalZLocal locW z)=_
-    rw [evalZLocal_locW,evalLocal_locW]
-  have he : ev (Polynomial.X : (Fibre K)[X])=(Polynomial.X-C x)^2 := by
-    change evalLocal x (y.eval z) P (evalZLocal locT z)=_
-    rw [evalZLocal_locT,evalLocal_locT]
-  have hunit : IsCoprime ((Polynomial.X : K[X])-C x) (ev locW) := by
-    apply (irreducible_X_sub_C x).coprime_iff_not_dvd.mpr
-    intro hd
-    have hz := dvd_iff_isRoot.mp hd
-    change (ev locW).eval x=0 at hz
-    rw [hw] at hz
-    exact miss (by simpa [sub_eq_zero] using hz)
-  have hpow : ev (C ((Polynomial.X : Fibre K)^h))=(ev locW)^h := by
-    calc _ = ev ((C (Polynomial.X : Fibre K))^h) := congrArg ev (map_pow _ _ _)
-         _ = _ := map_pow ev _ _
-  rw [←ev_localized x y z P gc]
-  exact miss_dvd ev _ _ _ ((Polynomial.X : Fibre K)^h) L hF b rows
-    ((ev_localized x y z P fc).trans onF) he (hpow ▸ hunit.pow_right)
-
-end ProximityPrize.SubmissionBinaryLower.B6402MissWitness
-end UnitOfMissWitness
-
--- Source unit WitnessRootLoad.lean
-section UnitOfWitnessRootLoad
-set_option Elab.async false
-
-/-! From the primary, regular-miss and exceptional-miss root orders to
-vanishing on the original labelled polynomial. -/
-namespace ProximityPrize.SubmissionBinaryLower.B6402WitnessRootLoad
-open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd B6402PrimarySystem
-open B6402MissWitness B6402MissedFibres BCHKSSubstitutionVanish
-open scoped BigOperators
-set_option autoImplicit false
-set_option maxHeartbeats 1800000
-variable {K I : Type*} [Field K] [CharP K 2] [Fintype I] [DecidableEq I]
-
-theorem specialize_degree (w W : ℕ) (G : ContactPoly (Polynomial K)) (hw : wdeg w G≤W) (z : K) :
-    wdeg w (evalZContact G z)≤W := by
-  rw [wdeg_le_iff] at hw ⊢
-  intro k j i hn
-  apply hw k j i
-  intro h
-  apply hn
-  simp [evalZContact,coeff_map,h]
-
-theorem fitted {w W WF s d : ℕ} (x : K) (y : K[X]) (z : K) (P : K[X])
-    (fc : KerDIdx w WF d → K[X]) (gc : KerDIdx w W s → K[X]) (V : LocalPoly (Polynomial K))
-    (m : ℕ) (hc : twOrdGE (localized x y gc-localized x y fc*V) m)
-    (onF : evalContact (evalZContact (∑ e,cC (fc e)*kerDBasisPoly e.1) z) P=0) (fit : P.eval x=y.eval z) :
-    (Polynomial.X-C x)^(2*m) ∣ evalContact (evalZContact (∑ e,cC (gc e)*kerDBasisPoly e.1) z) P := by
-  have h := pow_two_mul_dvd_evalLocal_of_twOrdGE x (y.eval z) P fit (twOrdGE_evalZLocal hc z)
-  change (Polynomial.X-C x)^(2*m) ∣ evAt x y z P (localized x y gc - localized x y fc*V) at h
-  rwa [map_sub,map_mul,ev_localized,ev_localized,onF,zero_mul,sub_zero] at h
-
-theorem witness_vanish {w W WF s d : ℕ} (hw : 1≤w)
-    (x : I ↪ K) (y : I → K[X]) (z : K) (P : K[X]) (hp : P.natDegree≤w)
-    (fc : KerDIdx w WF d → K[X]) (gc : KerDIdx w W s → K[X]) (V : I → LocalPoly (Polynomial K))
-    (F G : ContactPoly (Polynomial K)) (hf : F=∑ e,cC (fc e)*kerDBasisPoly e.1)
-    (hg : G=∑ e,cC (gc e)*kerDBasisPoly e.1) (sF : F.natDegree=d) (sd : 1≤d)
-    (sG : G.natDegree≤s) (hW : wdeg w G≤W)
-    (marked fits : Finset I) (m b : ℕ) (hb : b≤m)
-    (primary : ∀ i,twOrdGE (localized (x i) (y i) gc - localized (x i) (y i) fc*V i)
-        (if i∈marked then m else m-b))
-    (onF : evalContact (evalZContact F z) P=0) (fit : ∀ i∈fits,P.eval (x i)=(y i).eval z)
-    (misses : ∀ i∈marked,i∉fits → (Polynomial.X-C (x i))^(2*b) ∣ evalContact (evalZContact G z) P)
-    (budget : W<2*((m-b)*fits.card+b*marked.card)) :
-    evalContact (evalZContact G z) P=0 ∧ triEval (resultant F G d s) z P=0 := by
-  have hfit (i : I) (hi : i∈fits) :
-      (Polynomial.X-C (x i))^(2*(if i∈marked then m else m-b)) ∣ evalContact (evalZContact G z) P := by
-    rw [hg]
-    exact fitted (x i) (y i) z P fc gc (V i) _ (primary i) (hf ▸ onF) (fit i hi)
-  have he := (natDegree_evalContact_le w W hw (evalZContact G z) P hp (specialize_degree w W G hW z)).trans_lt budget
-  have hg0 := zero_of_fit_and_miss x fits marked (evalContact (evalZContact G z) P) m b hb hfit misses he
-  exact ⟨hg0,triEval_resultant_eq_zero F G d s sF.le sG (by omega) z P onF hg0⟩
-
-end ProximityPrize.SubmissionBinaryLower.B6402WitnessRootLoad
-end UnitOfWitnessRootLoad
-
--- Source unit MixedRegularCapture6407.lean
-section UnitOfMixedRegularCapture6407
-set_option Elab.async false
-
-namespace ProximityPrize.SubmissionBinaryLower.B6407MixedRegular
-
-open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
-open B6402MixedDegree B6402SeedCoordinates B6402PrimarySystem B6402RegularSystem B6402FibreSlice
-open B6402MissedFibres P64LineOrder BCHKSSubstitutionVanish
-open scoped BigOperators Classical
-set_option autoImplicit false
-set_option maxHeartbeats 2600000
-set_option maxRecDepth 5000
-variable {K : Type} [Field K] [CharP K 2] {I : Type*} [Fintype I]
-local notation (priority := high) "X" => Polynomial.X
-
-def ord (m k s : ℕ) : ℕ := 2*m+s*(2*k-1)
-
-theorem zero_of_root_orders (x : I↪K) (Q : K[X]) (n : I→ℕ)
-    (root : ∀ i,(X-C (x i))^(n i)∣Q) (load : Q.natDegree<∑ i,n i) : Q=0 := by
-  have dv : (∏ i : I,(X-C (x i))^(n i))∣Q := by
-    apply Finset.prod_dvd_of_coprime
-    · intro i _ j _ ne
-      apply IsCoprime.pow
-      exact Polynomial.isCoprime_X_sub_C_of_isUnit_sub (isUnit_iff_ne_zero.mpr
-        (sub_ne_zero.mpr (fun e => ne (x.injective e))))
-    · exact fun i _ => root i
-  by_contra q
-  have d := natDegree_le_of_dvd dv q
-  rw [natDegree_prod _ _ (fun i _ => pow_ne_zero _ (X_sub_C_ne_zero _))] at d
-  simp only [natDegree_pow,natDegree_X_sub_C,mul_one] at d
-  omega
-
-/-- Mixed regular-fibre capture with independently specified primary and
-miss orders at every site. Spatial nodes are indexed in one ambient field.
-Only the nominated seed value is used. -/
-theorem mixed_capture {w W WF s J : ℕ}
-    (hw : 1<w) (hs : 1≤s)
-    (x : I↪K) (y : I→K[X]) (m k b rho : I→ℕ) (kpos : ∀ i,1≤k i)
-    (fc : KerDIdx w WF 1→K[X]) (F : ContactPoly (Polynomial K))
-    (heq : F=∑ e,cC (fc e)*kerDBasisPoly e.1)
-    (Fne : F≠0) (lin : F.natDegree=1) (inv : contactDeriv F=0)
-    (ordF : ∀ i,twOrdGE (localized (x i) (y i) fc) (k i))
-    (z : K) (c : I→K[X])
-    (shape : ∀ i,ordinateHom (x i) (y i) (F.coeff 1)=monomial (rho i) (c i))
-    (retained : ∀ i,(c i).eval z≠0)
-    (u : Global K w W s 0 0) (v : Aux K m k s 1 0 0 0)
-    (qcap : (resultant F (source 0 0 u) 1 s).natDegree≤J+4*s)
-    (prim : ∀ i,twOrdGE (localized (x i) (y i) (decode (width 0 0) u)-
-      localized (x i) (y i) fc*multiplier (decode (localWidth 0 0) (v i))) (m i))
-    (tests : ∀ i,∀ l<b i,∀ j,ord (m i) (k i) s≤2*l+j → j≤J+4*s →
-      ((phi F (x i) (y i) u).coeff j).coeff (2*l)=0)
-    (P : K[X]) (pd : P.natDegree≤w) (onF : evalContact (evalZContact F z) P=0)
-    (load : W<∑ i,if P.eval (x i)=(y i).eval z then 2*m i else 2*b i) :
-    triEval (resultant F (source 0 0 u) 1 s) z P=0 := by
-  let G := source 0 0 u
-  have hw0 : 0<w := by omega
-  obtain ⟨Gi,Gs,Gw,_⟩ := source_bounds hw0 u
-  have Ftop : F.coeff 1≠0 := by rw [←lin,coeff_natDegree]; exact leadingCoeff_ne_zero.mpr Fne
-  have ordR (i : I) : OrdGE (resultant F G 1 s) (x i) (y i) (ord (m i) (k i) s) := by
-    rw [heq]
-    have o := ordGE_resultant_deg1_ge hw0 hs (x i) (y i) fc (decode (width 0 0) u)
-      (decode (localWidth 0 0) (v i)) (heq ▸ Ftop) (ordF i) (prim i)
-    simpa only [G,source,ord,show k i≠0 by have := kpos i; omega,if_false] using o
-  have loc (i : I) : C ((X : (Polynomial K)[X])-C (C (x i)))^(2*b i)∣resultant F G 1 s := by
-    apply B6402RegularLocator.locator_of_tests F G (x i) (y i) (b i) s J (ord (m i) (k i) s)
-      lin.le Gs inv Gi _ qcap (ordR i) (tests i)
-    rintro ⟨a,e⟩
-    have zero : evalXAt (F.coeff 1) (x i)=0 := by simp [evalXAt,e]
-    have mon : monomial (rho i) (c i)=0 := by
-      rw [←shape i]
-      change taylor (y i) (evalXAt (F.coeff 1) (x i))=0
-      simp [zero]
-    apply retained i
-    have hc := congrArg (fun p : (Polynomial K)[X] => p.coeff (rho i)) mon
-    simpa using congrArg (fun p : K[X] => p.eval z) hc
-  let n (i : I) := if P.eval (x i)=(y i).eval z then 2*m i else 2*b i
-  have pow (i : I) : (X-C (x i))^(n i)∣evalContact (evalZContact G z) P := by
-    by_cases fit : P.eval (x i)=(y i).eval z
-    · rw [show n i=2*m i by simp [n,fit]]
-      exact B6402WitnessRootLoad.fitted (x i) (y i) z P fc (decode (width 0 0) u)
-        (multiplier (decode (localWidth 0 0) (v i))) (m i) (prim i) (heq ▸ onF) fit
-    · rw [show n i=2*b i by simp [n,fit]]
-      exact B6402RegularWitness.miss_of_monomial F G (x i) (y i) z P s (b i) lin.le Gs onF
-        (rho i) (c i) (shape i) (retained i) fit (loc i)
-  have dG := natDegree_evalContact_le w W hw.le (evalZContact G z) P pd
-    (B6402WitnessRootLoad.specialize_degree w W G Gw z)
-  have gone := zero_of_root_orders x (evalContact (evalZContact G z) P) n pow (dG.trans_lt load)
-  exact triEval_resultant_eq_zero F G 1 s lin.le Gs (by omega) z P onF gone
-
-end ProximityPrize.SubmissionBinaryLower.B6407MixedRegular
-end UnitOfMixedRegularCapture6407
+import ProximityPrize.SubmissionBinaryLower.GroupOfRegularExceptions
 
 -- Source unit RectangularOrdinate6407.lean
 section UnitOfRectangularOrdinate6407
@@ -245,7 +32,7 @@ private theorem swap_coeff {R : Type*} [CommRing R] (P : Polynomial R[X]) (a b :
       by_cases a=i <;> by_cases b=j <;> simp [*,eq_comm]
 
 theorem ydeg_le_iff {A : Type*} [CommRing A] (P : ContactPoly A) (d : ℕ) :
-    ydeg P≤d ↔ ∀ k,(P.coeff k).natDegree≤d := by
+    ydeg P≤ d ↔ ∀ k,(P.coeff k).natDegree≤ d := by
   constructor
   · intro h k
     apply natDegree_le_iff_coeff_eq_zero.mpr
@@ -272,40 +59,40 @@ theorem ydeg_mul {A : Type*} [CommRing A] [IsDomain A] (P Q : ContactPoly A)
 def ordinate (e : ℕ×ℕ×ℕ×ℕ) : ℕ := 2*e.2.2.1+e.2.1
 
 abbrev CappedSlots (w W s q T d : ℕ) :=
-  {i : Slots w W s q T // ordinate i.1.val≤d}
+  {i : Slots w W s q T // ordinate i.1.val≤ d}
 
 variable {K : Type*} [Field K]
 
 noncomputable def extend (w W s q T d : ℕ) :
-    (CappedSlots w W s q T d→K)→ₗ[K](Slots w W s q T→K) where
-  toFun u i := if h : ordinate i.1.val≤d then u ⟨i,h⟩ else 0
+    (CappedSlots w W s q T d→ K)→ₗ[K](Slots w W s q T→ K) where
+  toFun u i := if h : ordinate i.1.val≤ d then u ⟨i,h⟩ else 0
   map_add' u v := by
     funext i
-    let pos := ordinate i.1.val≤d
+    let pos := ordinate i.1.val≤ d
     change (if h : pos then (u+v) ⟨i,h⟩ else 0) =
       (if h : pos then u ⟨i,h⟩ else 0)+(if h : pos then v ⟨i,h⟩ else 0)
     by_cases h : pos <;> simp [h]
   map_smul' a u := by
     funext i
-    let pos := ordinate i.1.val≤d
+    let pos := ordinate i.1.val≤ d
     change (if h : pos then (a • u) ⟨i,h⟩ else 0) =
       a • (if h : pos then u ⟨i,h⟩ else 0)
     by_cases h : pos <;> simp [h]
 
 noncomputable def restrict (w W s q T d : ℕ) :
-    (Slots w W s q T→K)→ₗ[K](CappedSlots w W s q T d→K) where
+    (Slots w W s q T→ K)→ₗ[K](CappedSlots w W s q T d→ K) where
   toFun u i := u i.val
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
-theorem restrict_extend (w W s q T d : ℕ) (u : CappedSlots w W s q T d→K) :
+theorem restrict_extend (w W s q T d : ℕ) (u : CappedSlots w W s q T d→ K) :
     restrict w W s q T d (extend w W s q T d u)=u := by
   funext ⟨i,hi⟩
-  change (if h : ordinate i.1.val≤d then u ⟨i,h⟩ else 0)=u ⟨i,hi⟩
+  change (if h : ordinate i.1.val≤ d then u ⟨i,h⟩ else 0)=u ⟨i,hi⟩
   rw [dif_pos hi]
 
 private theorem basis_cap {A : Type*} [CommRing A] (e : ℕ×ℕ×ℕ×ℕ) (hr : e.2.1<2) :
-    ∀ k,((kerDBasisPoly (A:=A) e).coeff k).natDegree≤ordinate e := by
+    ∀ k,((kerDBasisPoly (A:=A) e).coeff k).natDegree≤ ordinate e := by
   rcases e with ⟨k,r,b,a⟩
   change r<2 at hr
   intro l
@@ -314,26 +101,26 @@ private theorem basis_cap {A : Type*} [CommRing A] (e : ℕ×ℕ×ℕ×ℕ) (hr 
   apply Polynomial.ext
   intro i
   rw [coeff_kerDBasisPoly k r b a hr,coeff_zero]
-  change 2*b+r<j at hj
+  change 2*b+r< j at hj
   have e0 : j≠2*b := by omega
   rcases (show r=0∨r=1 by omega) with rfl|rfl
   · simp [e0]
   · have e1 : j≠2*b+1 := by omega
     simp [e0,e1]
 
-private theorem decode_zero {w W s q T d : ℕ} (u : CappedSlots w W s q T d→K)
-    (e : KerDIdx w W s) (h : ¬ordinate e.val≤d) :
+private theorem decode_zero {w W s q T d : ℕ} (u : CappedSlots w W s q T d→ K)
+    (e : KerDIdx w W s) (h : ¬ordinate e.val≤ d) :
     decode (width q T) (extend w W s q T d u) e=0 := by
   unfold decode
   have ex : (fun t : Fin (width q T e) => extend w W s q T d u ⟨e,t⟩)=0 := by
     funext i
-    change (if hi : ordinate e.val≤d then u ⟨⟨e,i⟩,hi⟩ else 0)=0
+    change (if hi : ordinate e.val≤ d then u ⟨⟨e,i⟩,hi⟩ else 0)=0
     rw [dif_neg h]
   rw [ex,map_zero]
   rfl
 
-theorem capped_source {w W s q T d : ℕ} (hw : 0<w) (u : CappedSlots w W s q T d→K) :
-    ydeg (source q T (extend w W s q T d u))≤d := by
+theorem capped_source {w W s q T d : ℕ} (hw : 0< w) (u : CappedSlots w W s q T d→ K) :
+    ydeg (source q T (extend w W s q T d u))≤ d := by
   rw [ydeg_le_iff]
   intro k
   unfold source
@@ -341,7 +128,7 @@ theorem capped_source {w W s q T d : ℕ} (hw : 0<w) (u : CappedSlots w W s q T 
   apply natDegree_sum_le_of_forall_le
   intro e _
   classical
-  by_cases h : ordinate e.val≤d
+  by_cases h : ordinate e.val≤ d
   · simp only [cC,coeff_C_mul]
     have hr := ((mem_kerDIdxFinset_iff w W s hw _ _ _ _).mp e.property).1
     exact natDegree_mul_le.trans (by
@@ -350,15 +137,15 @@ theorem capped_source {w W s q T d : ℕ} (hw : 0<w) (u : CappedSlots w W s q T 
   · rw [decode_zero u e h]
     simp [cC]
 
-theorem span_capped [CharP K 2] {w W s q T d : ℕ} (hw : 0<w)
-    (P : ContactPoly (Polynomial K)) (inv : contactDeriv P=0) (sp : P.natDegree≤s)
-    (wg : wdeg w P≤W) (seed : mixed q P≤T) (yc : ydeg P≤d) :
-    ∃ u : CappedSlots w W s q T d→K,source q T (extend w W s q T d u)=P := by
+theorem span_capped [CharP K 2] {w W s q T d : ℕ} (hw : 0< w)
+    (P : ContactPoly (Polynomial K)) (inv : contactDeriv P=0) (sp : P.natDegree≤ s)
+    (wg : wdeg w P≤ W) (seed : mixed q P≤ T) (yc : ydeg P≤ d) :
+    ∃ u : CappedSlots w W s q T d→ K,source q T (extend w W s q T d u)=P := by
   obtain ⟨v,hv⟩ := source_spans hw P inv sp wg seed
   let u := restrict w W s q T d v
   have e : extend w W s q T d u=v := by
     funext i
-    change (if hi : ordinate i.1.val≤d then v i else 0)=v i
+    change (if hi : ordinate i.1.val≤ d then v i else 0)=v i
     split_ifs with hi
     · rfl
     · have rd := read_source hw v
@@ -373,15 +160,15 @@ theorem span_capped [CharP K 2] {w W s q T d : ℕ} (hw : 0<w)
   exact ⟨u,by rw [e]; exact hv⟩
 
 noncomputable def cappedMultiples (F : ContactPoly (Polynomial K)) (w W s q T d : ℕ) :
-    (CappedSlots w (W-wdeg w F) (s-F.natDegree) q (T-mixed q F) (d-ydeg F)→K)→ₗ[K]
-      (CappedSlots w W s q T d→K) :=
+    (CappedSlots w (W-wdeg w F) (s-F.natDegree) q (T-mixed q F) (d-ydeg F)→ K)→ₗ[K]
+      (CappedSlots w W s q T d→ K) :=
   (restrict w W s q T d).comp ((multiples F w W s q T).comp
     (extend w (W-wdeg w F) (s-F.natDegree) q (T-mixed q F) (d-ydeg F)))
 
 theorem proper_capped [CharP K 2] (F : ContactPoly (Polynomial K)) (w W s q T d : ℕ)
-    (hw : 0<w) (hirr : Irreducible F) (hR : 0<F.natDegree) (inv : contactDeriv F=0)
+    (hw : 0< w) (hirr : Irreducible F) (hR : 0< F.natDegree) (inv : contactDeriv F=0)
     (hirrK : Irreducible (liftCRat F))
-    (u : CappedSlots w W s q T d→K)
+    (u : CappedSlots w W s q T d→ K)
     (outside : u∉LinearMap.range (cappedMultiples F w W s q T d)) :
     resultant F (source q T (extend w W s q T d u)) F.natDegree s≠0 := by
   let v := extend w W s q T d u
@@ -400,8 +187,8 @@ theorem proper_capped [CharP K 2] (F : ContactPoly (Polynomial K)) (w W s q T d 
   rintro ⟨c,h⟩
   obtain ⟨P,e,pD,ps,pW,pT⟩ := bounded_cofactor hirr hR Gne inv gD q T w W s gs gW gT ⟨c,h⟩
   have nc : P≠0 := right_ne_zero_of_mul (e ▸ Gne)
-  have yd : ydeg P≤d-ydeg F := by
-    have hc : ydeg G≤d := capped_source hw u
+  have yd : ydeg P≤ d-ydeg F := by
+    have hc : ydeg G≤ d := capped_source hw u
     rw [e,ydeg_mul F P hirr.ne_zero nc] at hc
     omega
   obtain ⟨a,ea⟩ := span_capped hw P pD ps pW pT yd
@@ -435,7 +222,7 @@ local notation "PP" R => Polynomial (Polynomial R)
 section Ring
 variable {R : Type*} [CommRing R]
 
-theorem homogeneous_sum {ι : Type*} (s : Finset ι) (p : ι→PP R) (d : ℕ)
+theorem homogeneous_sum {ι : Type*} (s : Finset ι) (p : ι→ PP R) (d : ℕ)
     (h : ∀ i∈s,Homogeneous d (p i)) : Homogeneous d (∑ i∈s,p i) := by
   intro k j ne
   simp only [finsetSum_coeff]
@@ -482,7 +269,7 @@ theorem homogeneous_shift {p : PP R} {d : ℕ} (hp : Homogeneous d p) (r : R) :
   rw [map_sum]
   apply homogeneous_sum
   intro k hk
-  have kh : k≤d := Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)
+  have kh : k≤ d := Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)
   have ee : shift r (monomial k (monomial (d-k) ((dehom p).coeff k)))=
       C (monomial (d-k) ((dehom p).coeff k))*((X : PP R)+C (C r*X))^k := by
     simp [shift,←C_mul_X_pow_eq_monomial]
@@ -519,7 +306,7 @@ theorem dehom_localize (p : ContactPoly K) :
 
 theorem homogeneous_univariate_cap {R : Type*} [CommRing R] {p : PP R} {d J : ℕ}
     (h : Homogeneous d p) :
-    (∀ k,(p.coeff k).natDegree≤J) ↔ (X : R[X])^(d-J)∣dehom p := by
+    (∀ k,(p.coeff k).natDegree≤ J) ↔ (X : R[X])^(d-J)∣dehom p := by
   rw [X_pow_dvd_iff]
   constructor
   · intro bound k hk
@@ -580,7 +367,7 @@ degree native cofactor after removing precisely the required power of the line. 
 theorem homogeneous_sheared_factor {a b : K[X]} (an : a≠0) (ab : IsCoprime a b)
     {P : ContactPoly K} (d J : ℕ) (H : Homogeneous d P)
     (cap : ∀ k,((shift (algebraMap K[X] (RatFunc K) b / algebraMap K[X] (RatFunc K) a)
-      (localize P)).coeff k).natDegree≤J) :
+      (localize P)).coeff k).natDegree≤ J) :
     ∃ Q : ContactPoly K, Homogeneous (d-(d-J)) Q ∧
       P=nativeLine a b^(d-J)*Q := by
   let ell := d-J
@@ -588,7 +375,7 @@ theorem homogeneous_sheared_factor {a b : K[X]} (an : a≠0) (ab : IsCoprime a b
   have dv := (homogeneous_univariate_cap (homogeneous_shift (homogeneous_localize H) r)).mp cap
   rw [dehom_shift,dehom_localize] at dv
   obtain ⟨q,e⟩ := (shearLine_pow_dvd_iff an ab (dehom P) ell).mpr dv
-  have qd : q.natDegree≤d-ell := by
+  have qd : q.natDegree≤ d-ell := by
     by_cases qn : q=0
     · rw [qn,natDegree_zero]
       exact Nat.zero_le _
@@ -605,7 +392,7 @@ theorem homogeneous_sheared_factor {a b : K[X]} (an : a≠0) (ab : IsCoprime a b
   refine ⟨Q,hQ,?_⟩
   apply dehom_inj_on H
   · have hN := homogeneous_mul (homogeneous_pow (nativeLine_homogeneous a b) ell) hQ
-    simpa only [Nat.mul_one,Nat.add_sub_of_le (show ell≤d from Nat.sub_le d J)] using hN
+    simpa only [Nat.mul_one,Nat.add_sub_of_le (show ell≤ d from Nat.sub_le d J)] using hN
   · rw [map_mul,map_pow,dehom_nativeLine]
     change dehom P=shearLine a b^ell*dehom (homogenize (d-ell) q)
     rw [dehom_homogenize _ _ qd,e]
@@ -701,7 +488,7 @@ degree native cofactor after removing precisely the required power of the line. 
 theorem primitive_homogeneous_factor {a b : R} (an : a≠0) (ab : (line a b).IsPrimitive)
     {P : PP R} (d J : ℕ) (H : Homogeneous d P)
     (cap : ∀ k,((shift (algebraMap R F b / algebraMap R F a)
-      (baseChange (F:=F) P)).coeff k).natDegree≤J) :
+      (baseChange (F:=F) P)).coeff k).natDegree≤ J) :
     ∃ Q : PP R, Homogeneous (d-(d-J)) Q ∧
       P=nativeLinear a b^(d-J)*Q := by
   let ell := d-J
@@ -709,7 +496,7 @@ theorem primitive_homogeneous_factor {a b : R} (an : a≠0) (ab : (line a b).IsP
   have dv := (homogeneous_univariate_cap (homogeneous_shift (homogeneous_baseChange (F:=F) H) r)).mp cap
   rw [dehom_shift,dehom_baseChange] at dv
   obtain ⟨q,e⟩ := (primitive_line_power (F:=F) an ab (dehom P) ell).mpr dv
-  have qd : q.natDegree≤d-ell := by
+  have qd : q.natDegree≤ d-ell := by
     by_cases qn : q=0
     · rw [qn,natDegree_zero]
       exact Nat.zero_le _
@@ -726,7 +513,7 @@ theorem primitive_homogeneous_factor {a b : R} (an : a≠0) (ab : (line a b).IsP
   refine ⟨Q,hQ,?_⟩
   apply dehom_inj_on H
   · have hN := homogeneous_mul (homogeneous_pow (nativeLinear_homogeneous a b) ell) hQ
-    simpa only [Nat.mul_one,Nat.add_sub_of_le (show ell≤d from Nat.sub_le d J)] using hN
+    simpa only [Nat.mul_one,Nat.add_sub_of_le (show ell≤ d from Nat.sub_le d J)] using hN
   · rw [map_mul,map_pow,dehom_nativeLinear]
     change dehom P=line a b^ell*dehom (homogenize (d-ell) q)
     rw [dehom_homogenize _ _ qd,e]
@@ -832,7 +619,7 @@ local notation "R" => Polynomial (Polynomial K)
 noncomputable def seedDegree (a : R) : ℕ := mixed 0 (C (C a) : CP)
 
 theorem seedDegree_le (a : R) (h : ℕ) :
-    seedDegree a≤h ↔ ∀ i,(a.coeff i).natDegree≤h := by
+    seedDegree a≤ h ↔ ∀ i,(a.coeff i).natDegree≤ h := by
   rw [seedDegree,mixed_le_iff]
   constructor
   · intro h i
@@ -853,7 +640,7 @@ theorem seedDegree_mul {a b : R} (an : a≠0) (bn : b≠0) :
   unfold seedDegree
   rw [map_mul,map_mul,mixed_mul _ (C_ne_zero.mpr (C_ne_zero.mpr an)) (C_ne_zero.mpr (C_ne_zero.mpr bn))]
 
-theorem seedDegree_derivative (a : R) : seedDegree a.derivative≤seedDegree a := by
+theorem seedDegree_derivative (a : R) : seedDegree a.derivative≤ seedDegree a := by
   apply (seedDegree_le _ _).mpr
   intro i
   rw [coeff_derivative]
@@ -883,7 +670,7 @@ theorem linear_slope {a b : R} (an : a≠0) : (nativeLinear a b).natDegree=1 := 
     rw [z,coeff_zero] at t
     exact an (by simpa using t.symm)
 
-theorem linear_weight (w : ℕ) (hw : 1≤w) {a : R} (an : a≠0) :
+theorem linear_weight (w : ℕ) (hw : 1≤ w) {a : R} (an : a≠0) :
     wdeg w (nativeLinear a a.derivative)=w-1+a.natDegree := by
   apply Nat.le_antisymm
   · apply (wdeg_le_iff _ _ _).mpr
@@ -918,7 +705,7 @@ theorem linear_mixed (q : ℕ) {a : R} (an : a≠0) :
       have v := (seedDegree_le _ _).mp (seedDegree_derivative a) i
       omega
     · simp at nz
-  · have h : seedDegree a≤mixed q (nativeLinear a a.derivative)-q := by
+  · have h : seedDegree a≤ mixed q (nativeLinear a a.derivative)-q := by
       apply (seedDegree_le _ _).mpr
       intro i
       by_cases z : a.coeff i=0
@@ -953,3 +740,216 @@ end ProximityPrize.SubmissionBinaryLower.B6407GradedShear
 
 end Merged_GradedShearLine6407
 end UnitOfGradedShearLine6407
+
+-- Source unit MissWitness.lean
+section UnitOfMissWitness
+set_option Elab.async false
+
+/-! Every seed label satisfying the factor equation receives the missed-site
+roots from the exceptional local system, with its own witness polynomial. -/
+namespace ProximityPrize.SubmissionBinaryLower.B6402MissWitness
+open Polynomial B6401ContactKerD B6401QuotInterp B6402PrimarySystem
+open B6402ExceptionalSystem B6402ExceptionalFibres
+open scoped BigOperators
+set_option autoImplicit false
+set_option maxHeartbeats 2000000
+variable {K : Type*} [Field K] [CharP K 2]
+
+noncomputable def evAt (x : K) (y : K[X]) (z : K) (P : K[X]) :
+    LocalPoly (Polynomial K) →+* K[X] :=
+  (evalLocal x (y.eval z) P).comp
+    (mapRingHom (mapRingHom (mapRingHom (evalRingHom z))))
+
+theorem ev_localized {w W s : ℕ} (x : K) (y : K[X]) (z : K) (P : K[X]) (fc : KerDIdx w W s → K[X]) :
+    evAt x y z P (localized x y fc)=
+      evalContact (evalZContact (∑ e,cC (fc e)*kerDBasisPoly e.1) z) P := by
+  have hZ : ∀ f g : ContactPoly (Polynomial K), evalZContact (f*g) z=evalZContact f z*evalZContact g z := by
+    intro f g; unfold evalZContact; rw [Polynomial.map_mul]
+  rw [show evalZContact (∑ e : KerDIdx w W s,cC (fc e)*kerDBasisPoly e.1) z =
+       ∑ e : KerDIdx w W s,evalZContact (cC (fc e)*kerDBasisPoly e.1) z by
+       unfold evalZContact; rw [Polynomial.map_sum],evalContact_sum]
+  unfold localized
+  rw [map_sum]; apply Finset.sum_congr rfl; intro e _
+  change evalLocal x (y.eval z) P (evalZLocal _ z)=_
+  rw [evalZLocal_mul,evalZLocal_locC,evalZLocal_kerDLocalPoly,map_mul,evalLocal_locC,evalLocal_kerDLocalPoly,
+    hZ,evalZContact_cC,evalZContact_kerDBasisPoly,evalContact_mul,evalContact_cC]
+
+theorem exceptional_miss {w WF W s d : ℕ} (x : K) (y : K[X]) (z : K) (P : K[X])
+    (fc : KerDIdx w WF d → K[X]) (gc : KerDIdx w W s → K[X]) (h b : ℕ) (L : Fibre K)
+    (hF : (localized x y fc).coeff 0=(Polynomial.X : Fibre K)^h * L)
+    (rows : remainderConditions (localized x y fc) ((Polynomial.X : Fibre K)^h) L b (localized x y gc))
+    (onF : evalContact (evalZContact (∑ e,cC (fc e)*kerDBasisPoly e.1) z) P=0)
+    (miss : P.eval x ≠ y.eval z) :
+    ((Polynomial.X : K[X])-C x)^(2*b) ∣ evalContact (evalZContact (∑ e,cC (gc e)*kerDBasisPoly e.1) z) P := by
+  let ev := evAt x y z P
+  have hw : ev locW=P-C (y.eval z)-(Polynomial.X-C x)*P.derivative := by
+    change evalLocal x (y.eval z) P (evalZLocal locW z)=_
+    rw [evalZLocal_locW,evalLocal_locW]
+  have he : ev (Polynomial.X : (Fibre K)[X])=(Polynomial.X-C x)^2 := by
+    change evalLocal x (y.eval z) P (evalZLocal locT z)=_
+    rw [evalZLocal_locT,evalLocal_locT]
+  have hunit : IsCoprime ((Polynomial.X : K[X])-C x) (ev locW) := by
+    apply (irreducible_X_sub_C x).coprime_iff_not_dvd.mpr
+    intro hd
+    have hz := dvd_iff_isRoot.mp hd
+    change (ev locW).eval x=0 at hz
+    rw [hw] at hz
+    exact miss (by simpa [sub_eq_zero] using hz)
+  have hpow : ev (C ((Polynomial.X : Fibre K)^h))=(ev locW)^h := by
+    calc _ = ev ((C (Polynomial.X : Fibre K))^h) := congrArg ev (map_pow _ _ _)
+         _ = _ := map_pow ev _ _
+  rw [←ev_localized x y z P gc]
+  exact miss_dvd ev _ _ _ ((Polynomial.X : Fibre K)^h) L hF b rows
+    ((ev_localized x y z P fc).trans onF) he (hpow ▸ hunit.pow_right)
+
+end ProximityPrize.SubmissionBinaryLower.B6402MissWitness
+end UnitOfMissWitness
+
+-- Source unit WitnessRootLoad.lean
+section UnitOfWitnessRootLoad
+set_option Elab.async false
+
+/-! From the primary, regular-miss and exceptional-miss root orders to
+vanishing on the original labelled polynomial. -/
+namespace ProximityPrize.SubmissionBinaryLower.B6402WitnessRootLoad
+open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd B6402PrimarySystem
+open B6402MissWitness B6402MissedFibres BCHKSSubstitutionVanish
+open scoped BigOperators
+set_option autoImplicit false
+set_option maxHeartbeats 1800000
+variable {K I : Type*} [Field K] [CharP K 2] [Fintype I] [DecidableEq I]
+
+theorem specialize_degree (w W : ℕ) (G : ContactPoly (Polynomial K)) (hw : wdeg w G≤ W) (z : K) :
+    wdeg w (evalZContact G z)≤ W := by
+  rw [wdeg_le_iff] at hw ⊢
+  intro k j i hn
+  apply hw k j i
+  intro h
+  apply hn
+  simp [evalZContact,coeff_map,h]
+
+theorem fitted {w W WF s d : ℕ} (x : K) (y : K[X]) (z : K) (P : K[X])
+    (fc : KerDIdx w WF d → K[X]) (gc : KerDIdx w W s → K[X]) (V : LocalPoly (Polynomial K))
+    (m : ℕ) (hc : twOrdGE (localized x y gc-localized x y fc*V) m)
+    (onF : evalContact (evalZContact (∑ e,cC (fc e)*kerDBasisPoly e.1) z) P=0) (fit : P.eval x=y.eval z) :
+    (Polynomial.X-C x)^(2*m) ∣ evalContact (evalZContact (∑ e,cC (gc e)*kerDBasisPoly e.1) z) P := by
+  have h := pow_two_mul_dvd_evalLocal_of_twOrdGE x (y.eval z) P fit (twOrdGE_evalZLocal hc z)
+  change (Polynomial.X-C x)^(2*m) ∣ evAt x y z P (localized x y gc - localized x y fc*V) at h
+  rwa [map_sub,map_mul,ev_localized,ev_localized,onF,zero_mul,sub_zero] at h
+
+theorem witness_vanish {w W WF s d : ℕ} (hw : 1≤ w)
+    (x : I ↪ K) (y : I → K[X]) (z : K) (P : K[X]) (hp : P.natDegree≤ w)
+    (fc : KerDIdx w WF d → K[X]) (gc : KerDIdx w W s → K[X]) (V : I → LocalPoly (Polynomial K))
+    (F G : ContactPoly (Polynomial K)) (hf : F=∑ e,cC (fc e)*kerDBasisPoly e.1)
+    (hg : G=∑ e,cC (gc e)*kerDBasisPoly e.1) (sF : F.natDegree=d) (sd : 1≤ d)
+    (sG : G.natDegree≤ s) (hW : wdeg w G≤ W)
+    (marked fits : Finset I) (m b : ℕ) (hb : b≤ m)
+    (primary : ∀ i,twOrdGE (localized (x i) (y i) gc - localized (x i) (y i) fc*V i)
+        (if i∈marked then m else m-b))
+    (onF : evalContact (evalZContact F z) P=0) (fit : ∀ i∈fits,P.eval (x i)=(y i).eval z)
+    (misses : ∀ i∈marked,i∉fits → (Polynomial.X-C (x i))^(2*b) ∣ evalContact (evalZContact G z) P)
+    (budget : W<2*((m-b)*fits.card+b*marked.card)) :
+    evalContact (evalZContact G z) P=0 ∧ triEval (resultant F G d s) z P=0 := by
+  have hfit (i : I) (hi : i∈fits) :
+      (Polynomial.X-C (x i))^(2*(if i∈marked then m else m-b)) ∣ evalContact (evalZContact G z) P := by
+    rw [hg]
+    exact fitted (x i) (y i) z P fc gc (V i) _ (primary i) (hf ▸ onF) (fit i hi)
+  have he := (natDegree_evalContact_le w W hw (evalZContact G z) P hp (specialize_degree w W G hW z)).trans_lt budget
+  have hg0 := zero_of_fit_and_miss x fits marked (evalContact (evalZContact G z) P) m b hb hfit misses he
+  exact ⟨hg0,triEval_resultant_eq_zero F G d s sF.le sG (by omega) z P onF hg0⟩
+
+end ProximityPrize.SubmissionBinaryLower.B6402WitnessRootLoad
+end UnitOfWitnessRootLoad
+
+-- Source unit MixedRegularCapture6407.lean
+section UnitOfMixedRegularCapture6407
+set_option Elab.async false
+
+namespace ProximityPrize.SubmissionBinaryLower.B6407MixedRegular
+
+open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
+open B6402MixedDegree B6402SeedCoordinates B6402PrimarySystem B6402RegularSystem B6402FibreSlice
+open B6402MissedFibres P64LineOrder BCHKSSubstitutionVanish
+open scoped BigOperators Classical
+set_option autoImplicit false
+set_option maxHeartbeats 2600000
+set_option maxRecDepth 5000
+variable {K : Type} [Field K] [CharP K 2] {I : Type*} [Fintype I]
+local notation (priority := high) "X" => Polynomial.X
+
+def ord (m k s : ℕ) : ℕ := 2*m+s*(2*k-1)
+
+theorem zero_of_root_orders (x : I↪K) (Q : K[X]) (n : I→ℕ)
+    (root : ∀ i,(X-C (x i))^(n i)∣Q) (load : Q.natDegree<∑ i,n i) : Q=0 := by
+  have dv : (∏ i : I,(X-C (x i))^(n i))∣Q := by
+    apply Finset.prod_dvd_of_coprime
+    · intro i _ j _ ne
+      apply IsCoprime.pow
+      exact Polynomial.isCoprime_X_sub_C_of_isUnit_sub (isUnit_iff_ne_zero.mpr
+        (sub_ne_zero.mpr (fun e => ne (x.injective e))))
+    · exact fun i _ => root i
+  by_contra q
+  have d := natDegree_le_of_dvd dv q
+  rw [natDegree_prod _ _ (fun i _ => pow_ne_zero _ (X_sub_C_ne_zero _))] at d
+  simp only [natDegree_pow,natDegree_X_sub_C,mul_one] at d
+  omega
+
+/-- Mixed regular-fibre capture with independently specified primary and
+miss orders at every site. Spatial nodes are indexed in one ambient field.
+Only the nominated seed value is used. -/
+theorem mixed_capture {w W WF s J : ℕ}
+    (hw : 1< w) (hs : 1≤ s)
+    (x : I↪K) (y : I→ K[X]) (m k b rho : I→ℕ) (kpos : ∀ i,1≤ k i)
+    (fc : KerDIdx w WF 1→ K[X]) (F : ContactPoly (Polynomial K))
+    (heq : F=∑ e,cC (fc e)*kerDBasisPoly e.1)
+    (Fne : F≠0) (lin : F.natDegree=1) (inv : contactDeriv F=0)
+    (ordF : ∀ i,twOrdGE (localized (x i) (y i) fc) (k i))
+    (z : K) (c : I→ K[X])
+    (shape : ∀ i,ordinateHom (x i) (y i) (F.coeff 1)=monomial (rho i) (c i))
+    (retained : ∀ i,(c i).eval z≠0)
+    (u : Global K w W s 0 0) (v : Aux K m k s 1 0 0 0)
+    (qcap : (resultant F (source 0 0 u) 1 s).natDegree≤ J+4*s)
+    (prim : ∀ i,twOrdGE (localized (x i) (y i) (decode (width 0 0) u)-
+      localized (x i) (y i) fc*multiplier (decode (localWidth 0 0) (v i))) (m i))
+    (tests : ∀ i,∀ l< b i,∀ j,ord (m i) (k i) s≤2*l+j → j≤ J+4*s →
+      ((phi F (x i) (y i) u).coeff j).coeff (2*l)=0)
+    (P : K[X]) (pd : P.natDegree≤ w) (onF : evalContact (evalZContact F z) P=0)
+    (load : W<∑ i,if P.eval (x i)=(y i).eval z then 2*m i else 2*b i) :
+    triEval (resultant F (source 0 0 u) 1 s) z P=0 := by
+  let G := source 0 0 u
+  have hw0 : 0< w := by omega
+  obtain ⟨Gi,Gs,Gw,_⟩ := source_bounds hw0 u
+  have Ftop : F.coeff 1≠0 := by rw [←lin,coeff_natDegree]; exact leadingCoeff_ne_zero.mpr Fne
+  have ordR (i : I) : OrdGE (resultant F G 1 s) (x i) (y i) (ord (m i) (k i) s) := by
+    rw [heq]
+    have o := ordGE_resultant_deg1_ge hw0 hs (x i) (y i) fc (decode (width 0 0) u)
+      (decode (localWidth 0 0) (v i)) (heq ▸ Ftop) (ordF i) (prim i)
+    simpa only [G,source,ord,show k i≠0 by have := kpos i; omega,if_false] using o
+  have loc (i : I) : C ((X : (Polynomial K)[X])-C (C (x i)))^(2*b i)∣resultant F G 1 s := by
+    apply B6402RegularLocator.locator_of_tests F G (x i) (y i) (b i) s J (ord (m i) (k i) s)
+      lin.le Gs inv Gi _ qcap (ordR i) (tests i)
+    rintro ⟨a,e⟩
+    have zero : evalXAt (F.coeff 1) (x i)=0 := by simp [evalXAt,e]
+    have mon : monomial (rho i) (c i)=0 := by
+      rw [←shape i]
+      change taylor (y i) (evalXAt (F.coeff 1) (x i))=0
+      simp [zero]
+    apply retained i
+    have hc := congrArg (fun p : (Polynomial K)[X] => p.coeff (rho i)) mon
+    simpa using congrArg (fun p : K[X] => p.eval z) hc
+  let n (i : I) := if P.eval (x i)=(y i).eval z then 2*m i else 2*b i
+  have pow (i : I) : (X-C (x i))^(n i)∣evalContact (evalZContact G z) P := by
+    by_cases fit : P.eval (x i)=(y i).eval z
+    · rw [show n i=2*m i by simp [n,fit]]
+      exact B6402WitnessRootLoad.fitted (x i) (y i) z P fc (decode (width 0 0) u)
+        (multiplier (decode (localWidth 0 0) (v i))) (m i) (prim i) (heq ▸ onF) fit
+    · rw [show n i=2*b i by simp [n,fit]]
+      exact B6402RegularWitness.miss_of_monomial F G (x i) (y i) z P s (b i) lin.le Gs onF
+        (rho i) (c i) (shape i) (retained i) fit (loc i)
+  have dG := natDegree_evalContact_le w W hw.le (evalZContact G z) P pd
+    (B6402WitnessRootLoad.specialize_degree w W G Gw z)
+  have gone := zero_of_root_orders x (evalContact (evalZContact G z) P) n pow (dG.trans_lt load)
+  exact triEval_resultant_eq_zero F G 1 s lin.le Gs (by omega) z P onF gone
+
+end ProximityPrize.SubmissionBinaryLower.B6407MixedRegular
+end UnitOfMixedRegularCapture6407

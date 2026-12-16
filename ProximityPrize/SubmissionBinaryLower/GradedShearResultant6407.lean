@@ -31,8 +31,8 @@ private theorem swap_coefficient {R : Type*} [CommRing R] (P : Polynomial (Polyn
       by_cases a=i <;> by_cases b=j <;> simp [*,eq_comm]
 
 theorem changedOrdinate_cap (r : F) (P : PP R) (J : ℕ) :
-    (changedOrdinate r P).natDegree≤J ↔ ∀ k,((shift r (baseChange (F:=F) P)).coeff k).natDegree≤J := by
-  change (Polynomial.Bivariate.swap (shift r (baseChange (F:=F) P))).natDegree≤J ↔ _
+    (changedOrdinate r P).natDegree≤ J ↔ ∀ k,((shift r (baseChange (F:=F) P)).coeff k).natDegree≤ J := by
+  change (Polynomial.Bivariate.swap (shift r (baseChange (F:=F) P))).natDegree≤ J ↔ _
   constructor
   · intro wt k
     apply natDegree_le_iff_coeff_eq_zero.mpr
@@ -54,18 +54,18 @@ theorem baseChange_slope (P : PP R) : (baseChange (F:=F) P).natDegree=P.natDegre
   natDegree_map_eq_of_injective (Polynomial.map_injective _ loc_injective) _
 
 theorem native_resultant_cap (r : F) (P G : PP R) (s J : ℕ)
-    (lin : P.natDegree=1) (slG : G.natDegree≤s)
-    (capF : (changedOrdinate r P).natDegree≤4) (capG : (changedOrdinate r G).natDegree≤J) :
-    (resultant P G 1 s).natDegree≤J+4*s := by
+    (lin : P.natDegree=1) (slG : G.natDegree≤ s)
+    (capF : (changedOrdinate r P).natDegree≤4) (capG : (changedOrdinate r G).natDegree≤ J) :
+    (resultant P G 1 s).natDegree≤ J+4*s := by
   let f := shift r (baseChange (F:=F) P)
   let g := shift r (baseChange (F:=F) G)
   have fD := (changedOrdinate_cap r P 4).mp capF
   have gD := (changedOrdinate_cap r G J).mp capG
-  have bound : (resultant f g 1 s).natDegree≤J+4*s := by
+  have bound : (resultant f g 1 s).natDegree≤ J+4*s := by
     rw [resultant_deg1_char2]
     apply natDegree_sum_le_of_forall_le
     intro j hj
-    have z : j≤s := Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)
+    have z : j≤ s := Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)
     have a := natDegree_pow_le_of_le j (fD 0)
     have b := natDegree_pow_le_of_le (s-j) (fD 1)
     have c := natDegree_mul_le (p:=g.coeff j) (q:=f.coeff 0^j)

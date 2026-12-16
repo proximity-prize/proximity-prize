@@ -64,7 +64,7 @@ theorem deg_Q : f.Q.natDegree=1048576+p.g.natDegree := by
      natDegree_mul ndomN (pow_ne_zero _ p.gn),locator_degree,natDegree_pow] at e
   omega
 
-theorem deg_g : p.g.natDegree+2*over47 S≤cost D+(loc (low D)).natDegree := by
+theorem deg_g : p.g.natDegree+2*over47 S≤ cost D+(loc (low D)).natDegree := by
   by_cases z : over47 S=0
   · have v := prodD47 (D.gj 2) p.m
     rw [←p.gg,natDegree_pow] at v
@@ -178,14 +178,14 @@ theorem deg_Q (gn : f.g≠0) : f.Q.natDegree=1048576+f.g.natDegree := by
   omega
 
 
-theorem deg_g : f.g.natDegree≤cost D+(loc (low D)).natDegree := by
+theorem deg_g : f.g.natDegree≤ cost D+(loc (low D)).natDegree := by
   have v := prodD47 (D.gj 2) f.m
   rw [←f.gg,natDegree_pow] at v
   have a := (degABC D).1
   have b := f.deg_m
   omega
 
-theorem degK0 : f.K0.natDegree≤f.g.natDegree+cost D+(loc (low D)).natDegree := by
+theorem degK0 : f.K0.natDegree≤ f.g.natDegree+cost D+(loc (low D)).natDegree := by
   have main : f.K0^2 = hasseDeriv 2 (C f.μ*D.gj 2*f.m*f.g^2) + f.κ*C f.μ*f.g^4 := by
     rw [K0,←hasse2_square,mul_pow,f.Qsq,
       show f.g^2*(C f.μ*D.gj 2*f.m + Ndom*f.g^2) =
@@ -382,7 +382,7 @@ namespace Twin
 variable {S : KerD45Syzygy D} (f : Twin S)
 include f
 
-theorem qsmall (gz : f.g=0) : f.Q.natDegree≤cost D+(loc (low D)).natDegree := by
+theorem qsmall (gz : f.g=0) : f.Q.natDegree≤ cost D+(loc (low D)).natDegree := by
   have v := congrArg natDegree f.Qsq
   rw [gz,zero_pow (by decide : (2:ℕ)≠0),mul_zero,add_zero,natDegree_pow] at v
   have u := natDegree_mul_le (p:=C f.μ*D.gj 2) (q:=f.m)

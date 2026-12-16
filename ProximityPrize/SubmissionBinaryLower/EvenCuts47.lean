@@ -1,4 +1,5 @@
-import ProximityPrize.SubmissionBinaryLower.EvenGlobal47
+import ProximityPrize.SubmissionBinaryLower.EvenShape48
+set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 
 open BetaKernel.Table B6430Wall1R
@@ -8,9 +9,9 @@ set_option maxRecDepth 8000
 
 theorem even_cut47 {x : ℕ → ℚ} {z : ℚ} (row : DegreeRows x)
     (hz : z ≤ x 8)
-    (short39 : 1000*x 1+1310*(2*x 4+x 5) ≤ 299825000+1195*x 6)
-    (tight42 : 1000*x 1+1317*(x 4+x 5) ≤ 301000000+1142*x 6)
-    (cases : (wall1RowIII x ∧ lossEven72 x ∧ wall1Correction x ∧ EvenRows47 x z) ∨
+    (short39 : 1000*x 1+1310*(2*x 4+x 5) ≤ 300469000+1195*x 6)
+    (tight42 : 1000*x 1+1317*(x 4+x 5) ≤ 301644000+1142*x 6)
+    (cases : (wall1RowIII x ∧ lossEven72 x ∧ wall1Correction x ∧ EvenRows48 x z) ∨
       (wall1Fourth x ∧ wall1Correction x ∧ tsA x ∧ FourthRow47 x z)) :
     terminalPrices x z := by
   have disj := cut_disjunction row
@@ -32,19 +33,21 @@ theorem even_cut47 {x : ℕ → ℚ} {z : ℚ} (row : DegreeRows x)
   have r : 524288+4*x 6-x 14-x 10-3*(x 4+x 5) ≤ 0 := by linarith only [s, p14, n1]
   have hzt : z ≤ x 1 := hz.trans p9
   unfold terminalPrices directObjective leadingObjective evenObjective47
-  right
-  right
   rcases cases with ⟨riii,le,mass,row⟩ | ⟨riii,mass,ta,row⟩
   · unfold wall1RowIII qDegree uDegree yDegree at riii
     unfold wall1Correction qDegree uDegree yDegree at mass
     unfold lossEven72 qDegree uDegree yDegree at le
-    unfold EvenRows47 EvenRow47 qDegree uDegree yDegree at row
+    by_contra fail
+    push Not at fail
+    obtain ⟨objD,objL,objE⟩:=fail
     rcases disj with cc | ⟨c, p, bb⟩
-    · rcases row with ⟨fl,h⟩|⟨fl,h⟩|⟨fl,h⟩ <;> linarith only [n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,s,odd,r,cc,riii,le,mass,short39,tight42,hz,hzt,fl,h]
+    · cases row <;> simp only [EvenRow48,EvenRow47,qDegree,uDegree,yDegree] at * <;> linarith
     · unfold terminalSmall.Predicate33 at c
       unfold terminalSmall.Predicate35 at p
-      rcases row with ⟨fl,h⟩|⟨fl,h⟩|⟨fl,h⟩ <;> linarith only [n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,s,odd,r,c,p,bb,riii,le,mass,short39,tight42,hz,hzt,fl,h]
-  · unfold wall1Correction qDegree uDegree yDegree at mass
+      cases row <;> simp only [EvenRow48,EvenRow47,qDegree,uDegree,yDegree] at * <;> linarith
+  · right
+    right
+    unfold wall1Correction qDegree uDegree yDegree at mass
     unfold wall1Fourth qDegree uDegree yDegree at riii
     unfold tsA at ta
     unfold FourthRow47 EvenRow47 qDegree uDegree yDegree at row

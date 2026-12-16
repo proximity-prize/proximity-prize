@@ -44,12 +44,12 @@ private theorem quartic_clean41 (a b c M s R d e V : FractionRing F[X]) (dn : d�
 private theorem quartic_log41 (x : F) (a b c M s R d e V : FractionRing F[X])
     (an : a≠0) (Mn : M≠0) (sn : s≠0) (Rn : R≠0) (dn : d≠0) (en : e≠0)
     (form : s=M*e^8+d^8) (quartic : c=a*V^4+b*V^2+a*M^3*s*R^4/d^8)
-    (da : 0≤ord x (∂ (a*V))) (dl : ∂ (a*s*R)≠0)
+    (da : 0≤ ord x (∂ (a*V))) (dl : ∂ (a*s*R)≠0)
     (α ρ τ δ : ℤ) (δl : 0≤δ) (δh : δ≤1)
     (ha : ord x a=α) (hs : ord x s=δ) (hr : ord x R=ρ)
     (hd : ord x d=τ) (he : ord x e=0)
-    (hb : 0≤ord x b) (hc : 0≤ord x c) (hm : 0≤ord x M)
-    (hv : V=0 ∨ -(2*τ-ρ-δ)≤ord x V)
+    (hb : 0≤ ord x b) (hc : 0≤ ord x c) (hm : 0≤ ord x M)
+    (hv : V=0 ∨ -(2*τ-ρ-δ)≤ ord x V)
     (alo : 0≤α) (ahi : α≤τ) (rlo : 0≤ρ) (win : 2*ρ≤τ) (tlo : 8≤τ) :
     4*τ-2*ρ-α-6 ≤ 4*ord x (∂ (a*s*R)/(a*s*R)) := by
   let wq := V+M*R*e^2/d^2
@@ -64,7 +64,7 @@ private theorem quartic_log41 (x : F) (a b c M s R d e V : FractionRing F[X])
     have eq : a*wq^4=c+b*V^2+a*M^3*R^4 := quartic_clean41 a b c M s R d e V dn form quartic
     have jn : a*wq^4≠0 := mul_ne_zero an (pow_ne_zero _ wn)
     let u := -4*τ+2*ρ+2*δ
-    have lowB : b*V^2=0 ∨ u≤ord x (b*V^2) := by
+    have lowB : b*V^2=0 ∨ u≤ ord x (b*V^2) := by
       by_cases bn : b=0
       · exact Or.inl (by rw [bn,zero_mul])
       rcases hv with zero|hv'
@@ -75,14 +75,14 @@ private theorem quartic_log41 (x : F) (a b c M s R d e V : FractionRing F[X])
       rw [ord_mul _ bn (pow_ne_zero _ vn),ord_pow x vn]
       dsimp only [u]
       omega
-    have lowC : c+b*V^2=0 ∨ u≤ord x (c+b*V^2) := by
+    have lowC : c+b*V^2=0 ∨ u≤ ord x (c+b*V^2) := by
       by_cases cn : c+b*V^2=0
       · exact Or.inl cn
       right
       have hh := general_ord_add_lower x cn (Or.inr hc) lowB
       dsimp only [u] at *
       omega
-    have lowR : 0≤ord x (a*M^3*R^4) := by
+    have lowR : 0≤ ord x (a*M^3*R^4) := by
       rw [ord_mul _ (mul_ne_zero an (pow_ne_zero _ Mn)) (pow_ne_zero _ Rn),
          ord_mul _ an (pow_ne_zero _ Mn),ord_pow _ Mn,ord_pow _ Rn]
       omega
@@ -93,12 +93,12 @@ private theorem quartic_log41 (x : F) (a b c M s R d e V : FractionRing F[X])
     omega
   let auxq := a*R*(d/e)^6
   have jn : auxq≠0 := mul_ne_zero (mul_ne_zero an Rn) (pow_ne_zero _ (div_ne_zero dn en))
-  have j0 : 0≤ord x auxq := by
+  have j0 : 0≤ ord x auxq := by
     unfold auxq
     rw [ord_mul _ (mul_ne_zero an Rn) (pow_ne_zero _ (div_ne_zero dn en)),ord_mul _ an Rn,
       ord_pow _ (div_ne_zero dn en),ord_div _ dn en]
     omega
-  have j1 : ∂ auxq=0 ∨ 0≤ord x (∂ auxq) := by
+  have j1 : ∂ auxq=0 ∨ 0≤ ord x (∂ auxq) := by
     by_cases jz : ∂ auxq=0
     · exact Or.inl jz
     right
@@ -114,12 +114,12 @@ private theorem quartic_log41 (x : F) (a b c M s R d e V : FractionRing F[X])
     have h := congrArg rationalDerivative ident
     rwa [rationalDerivative_mul,rationalDerivative_square,mul_zero,add_zero,
          rationalDerivative_add,rationalDerivative_add] at h
-  have hbase : ∂ (a*V)+∂ auxq=0 ∨ 0≤ord x (∂ (a*V)+∂ auxq) := by
+  have hbase : ∂ (a*V)+∂ auxq=0 ∨ 0≤ ord x (∂ (a*V)+∂ auxq) := by
     by_cases h : ∂ (a*V)+∂ auxq=0
     · exact Or.inl h
     exact Or.inr (by simpa using general_ord_add_lower x h (Or.inr da) j1)
   have lo : 3*α-4*τ+2*ρ+2*δ-4≤4*ord x (∂ baseq*denq^2) := by
-    by_cases fast : 0≤ord x (∂ baseq*denq^2)
+    by_cases fast : 0≤ ord x (∂ baseq*denq^2)
     · omega
     have nn := mul_ne_zero dl (pow_ne_zero 2 zn)
     change ∂ baseq * denq^2 ≠ 0 at nn
@@ -178,7 +178,7 @@ theorem NativeFlatBetaData.logBase41_local (B : NativeFlatBetaData S p q r) (x :
     (dl : ∂ B.logBase41≠0)
     (hs : (B.source.rootMultiplicity x : ℤ)=1)
     (ahi : ((D.gj 2).rootMultiplicity x:ℤ)≤(B.d.rootMultiplicity x:ℤ))
-    (rlo : 0≤ord x B.R) (win : 2*ord x B.R≤(B.d.rootMultiplicity x:ℤ))
+    (rlo : 0≤ ord x B.R) (win : 2*ord x B.R≤(B.d.rootMultiplicity x:ℤ))
     (tlo : 8≤(B.d.rootMultiplicity x:ℤ))
     (hv : -ord x (planeValue S+planeMap liftY)≤2*(B.d.rootMultiplicity x:ℤ)-ord x B.R-1) :
     4*(B.d.rootMultiplicity x:ℤ)-2*ord x B.R-((D.gj 2).rootMultiplicity x:ℤ)-6 ≤
@@ -192,13 +192,13 @@ theorem NativeFlatBetaData.logBase41_local (B : NativeFlatBetaData S p q r) (x :
   have ez := beta_source_root_classification _ _ _ _ _ locator_structure.2.1
     B.coprime B.source_form B.source_derivative x
   have ev := (ez.1 ((rootMultiplicity_pos B.d_ne).mp (by omega))).1
-  have hv' : planeValue S=0 ∨ -(2*(B.d.rootMultiplicity x:ℤ)-ord x B.R-1)≤ord x (planeValue S) := by
+  have hv' : planeValue S=0 ∨ -(2*(B.d.rootMultiplicity x:ℤ)-ord x B.R-1)≤ ord x (planeValue S) := by
     by_cases hn : planeValue S=0
     · exact Or.inl hn
     right
     have eq : planeValue S+planeMap liftY+planeMap liftY=planeValue S := by
       rw [add_assoc,CharTwo.add_self_eq_zero,add_zero]
-    have hy : 0≤ord x (planeMap liftY) := by rw [ord_algebraMap]; positivity
+    have hy : 0≤ ord x (planeMap liftY) := by rw [ord_algebraMap]; positivity
     have h := general_ord_add_lower x (eq.symm ▸ hn :
         planeValue S+planeMap liftY+planeMap liftY≠0)
       (Or.inr (le_refl (ord x (planeValue S+planeMap liftY)))) (Or.inr hy)
@@ -241,14 +241,14 @@ theorem NativeFlatBetaData.logBase46_outside (B : NativeFlatBetaData S p q r) (x
     have c := congrArg (eval x) h
     rw [eval_add,eval_mul,eval_mul,eval_one,dv,bad,mul_zero,mul_zero,add_zero] at c
     exact zero_ne_one c
-  have hv' : ext (planeValue S)=0 ∨ -(2*(16:ℤ)-4-0)≤ord x (ext (planeValue S)) := by
+  have hv' : ext (planeValue S)=0 ∨ -(2*(16:ℤ)-4-0)≤ ord x (ext (planeValue S)) := by
     by_cases hn : ext (planeValue S)=0
     · exact Or.inl hn
     right
     let V := ext (planeValue S)
     let lift46 := algebraMap L[X] G liftY
     have eq : V+lift46+lift46=V := by rw [add_assoc,CharTwo.add_self_eq_zero,add_zero]
-    have hy : 0≤ord x lift46 := by unfold lift46; rw [ord_algebraMap]; positivity
+    have hy : 0≤ ord x lift46 := by unfold lift46; rw [ord_algebraMap]; positivity
     have h := general_ord_add_lower x (eq.symm ▸ hn : V+lift46+lift46≠0)
       (Or.inr (le_refl (ord x (V+lift46)))) (Or.inr hy)
     rw [eq] at h
@@ -292,7 +292,7 @@ theorem log_base_sum41 (f : E) (fn : f≠0) (df : ∂ f≠0) (baseq : Finset L)
     rw [sum_ord_eq_intDegree _ _ (Finset.subset_union_left.trans Finset.subset_union_right)
       (Finset.subset_union_right.trans Finset.subset_union_right)]
     exact terminal_log_degree hfn hdf
-  have point : ∀ x∈V,x∉baseq→0≤ord x g := by
+  have point : ∀ x∈V,x∉baseq→0≤ ord x g := by
     intro x _ hx
     have e := terminal_log_lower x hfn hdf
     rw [support x hx] at e

@@ -1,9 +1,189 @@
+import ProximityPrize.SubmissionBinaryLower.GroupOfFourthPencilData47
+import ProximityPrize.SubmissionBinaryLower.GroupOfExactP0Weight6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthMoveGlobal47
 import ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 import ProximityPrize.SubmissionBinaryLower.GInput47
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthMoveRes47
-import ProximityPrize.SubmissionBinaryLower.GroupOfFourthPencilData47
-import ProximityPrize.SubmissionBinaryLower.GroupOfExactP0Weight6407
+import ProximityPrize.SubmissionBinaryLower.PackOfFourthMoveCharge47
+import ProximityPrize.SubmissionBinaryLower.FourthConPin47
+
+-- Source unit FourthCloseCost47.lean
+section UnitOfFourthCloseCost47
+set_option Elab.async false
+namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
+open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+open scoped Classical BigOperators
+set_option autoImplicit false
+set_option maxHeartbeats 2400000
+set_option maxRecDepth 6300
+set_option Elab.async false
+local notation "K" => BinaryIRSProfile.Field
+local notation "I" => BinaryIRSProfile.Index
+local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
+local notation (priority := high) "X" => Polynomial.X
+
+
+
+
+open B6407NativeLabelAssembly BCHKSSubstitutionVanish
+open B6407HybridP64 (arklibBoundPowQ)
+namespace Pay47
+
+private theorem cost {q:ℕ} (hq : q=1 ∨ q=2) :
+    max (q:ℚ) (arklibBoundPowQ q 1 q) ≤ ((6200000*q:ℕ):ℚ) := by
+  rcases hq with rfl|rfl <;>
+    norm_num [max_le_iff, arklibBoundPowQ, B6401Params.N,B6401Params.wY,B6407HybridP64.A]
+
+private theorem ordinary47 {u₀ u₁ : I→ K} {q : ℕ} {S : Finset K}
+    {P : K→ K[X]} {Az : K→ Finset I} (hq : q=1 ∨ q=2)
+    (R D E : K[X]) (rn : R ≠ 0)
+    (fits : ∀z∈S, R*P z=D+C (z^q)*E) : SliceTicket u₀ u₁ q S P Az (6200000*q) := by
+  let T : K[X][X] := D.map C + C (X^q)* E.map C
+  let Q : K[X][X][X] := C (R.map C)*X-C T
+  have one : Q.coeff 1 = R.map C := by simp [Q,coeff_sub,coeff_C]
+  have zero : Q.coeff 0 = -T := by simp [Q,coeff_sub]
+  refine .ordinary Q 1 q ?_ ?_ ?_ ?_ (cost hq)
+  · intro l
+    rw [l,coeff_zero] at one
+    exact rn ((Polynomial.map_eq_zero_iff (RingHom.injective _) ).mp one.symm)
+  · apply (natDegree_sub_le _ _).trans
+    apply max_le
+    · exact (natDegree_mul_le.trans (by simp))
+    · simp
+  · intro j x
+    rcases Nat.eq_zero_or_pos j with rfl|jp
+    · rw [zero, coeff_neg, natDegree_neg]
+      dsimp only [T]
+      rw [coeff_add, coeff_C_mul, coeff_map, coeff_map]
+      apply (natDegree_add_le _ _).trans
+      apply max_le
+      · simp
+      · exact natDegree_mul_le.trans (by simp)
+    · by_cases eq : j=1
+      · rw [eq, one,coeff_map]
+        simp
+      · have d : Q.natDegree≤1 := (natDegree_sub_le _ _).trans
+          (max_le (natDegree_mul_le.trans (by simp)) (by simp))
+        rw [coeff_eq_zero_of_natDegree_lt (by omega : Q.natDegree < j)]
+        simp
+  · intro z hz
+    have comp : ((Polynomial.evalRingHom z).comp (C : K →+* K[X])) = RingHom.id K := by
+      ext k
+      simp
+    simp [triEval,specializeZ,Q,T,Polynomial.map_map,comp,fits z hz]
+
+
+theorem pool_curve_cost47 {α:Type} [DecidableEq α] {u₀ u₁ : I→ K} {q : ℕ} {S V : Finset K}
+    {P : K→ K[X]} {Az : K→ Finset I} (hq : q=1 ∨ q=2)
+    (sub:V⊆S) (rate cap:ℕ) (hcap:rate+600000000000000000≤ cap) (loss:S.card≤ V.card+rate+30000000000000000)
+    (index:K→α) (size:(V.image index).card≤90000010000)
+    (hit:∀y∈V,∃R D E:K[X],R≠0 ∧ ∀z∈V,index z=index y→ R*P z=D+C (z^q)*E) :
+    FamilyPayment u₀ u₁ q S P Az (cap*q) := by
+  classical
+  let J := V.image index
+  let e := (Fintype.equivFin (↥J)).symm
+  let part := fun i => V.filter (fun z => index z = (e i).val)
+  refine ⟨S\V,_,part,fun _=>6200000*q,?_,?_,?_,?_⟩
+  · intro i
+    exact (Finset.filter_subset _ _).trans sub
+  · intro z hz
+    by_cases v : z∈V
+    · let j : J := ⟨index z,Finset.mem_image_of_mem index v⟩
+      have eq : e (e.symm j)=j := e.apply_symm_apply _
+      refine Finset.mem_union_right _ (Finset.mem_biUnion.mpr
+        ⟨e.symm j,Finset.mem_univ _,Finset.mem_filter.mpr ⟨v,?_⟩⟩)
+      rw [eq]
+    · exact Finset.mem_union_left _ (Finset.mem_sdiff.mpr ⟨hz,v⟩)
+  · intro i
+    obtain ⟨y,hy,eq⟩ := Finset.mem_image.mp (e i).property
+    obtain ⟨R,D,E,rn,fit⟩ := hit y hy
+    apply ordinary47 hq R D E rn
+    intro z hz
+    obtain ⟨vz,ez⟩ := Finset.mem_filter.mp hz
+    exact fit z vz (ez.trans eq.symm)
+  · have j := Finset.card_sdiff_add_card_eq_card sub
+    have sz : Fintype.card (↥J)≤90000010000 := by simpa using size
+    simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,smul_eq_mul]
+    rcases hq with rfl|rfl <;> omega
+
+end Pay47
+
+end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
+
+namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
+open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
+open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
+open B6407HomogeneousShear (reduced_coprime)
+open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B6407P0Profile
+open B6407ProfileTowerMinors
+open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+open scoped Classical BigOperators
+set_option autoImplicit false
+set_option maxHeartbeats 2400000
+set_option maxRecDepth 6300
+set_option Elab.async false
+local notation "K" => BinaryIRSProfile.Field
+local notation "I" => BinaryIRSProfile.Index
+local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
+local notation (priority := high) "X" => Polynomial.X
+
+variable {D : KerD45Data}
+
+
+attribute [local irreducible] Ndom
+open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
+open B6407Prefix
+namespace Family47
+variable {S : Finset K} {q : ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
+variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
+
+theorem pinnedRate47 (hq:q=1∨q=2) (win:ResidualWindow g) (hs:S.Nonempty)
+    (clean : ∀z∈S,N47.Clean g z)
+    (rate:ℕ)
+    (lab : ((∀z∈S,Labels47 g P Az (@GTame47) z) ∧ rate=1700000000000000000) ∨
+      ((∀z∈S,Labels47 g P Az (@AbInput47) z) ∧ rate=280000000000000000)) :
+    ∃f:Family47 S q,f.Hard∧f.Wider∧(f.GHard47∨f.AbHard47)∧∃w:f.Rich, ∃x:Pin f w g P Az,
+    ((∀z h, ∃s : KerD45Syzygy (x.d z h).D, GTame47 s) ∧ rate=1700000000000000000) ∨
+    ((∀z h, ∃s : KerD45Syzygy (x.d z h).D, AbInput47 s) ∧ rate=280000000000000000) := by
+  have start : ∃ T:KerD45Data → Prop, (((∀D,T D→∃s:KerD45Syzygy D,GTame47 s) ∧ rate=1700000000000000000) ∨
+      ((∀D,T D→∃s:KerD45Syzygy D,AbInput47 s) ∧ rate=280000000000000000)) ∧ ∃ f : Family47 S q, f.Hard ∧ f.Wider ∧ (f.GHard47∨f.AbHard47) ∧
+      ∃ r : f.Rich,∀z∈S,∃d:NativeAt g z (P z) (Az z),
+      T d.D ∧ f.a z=d.D.gj 2 ∧ f.H*f.b z=d.D.gj 1 ∧ f.c z=d.D.gj 0 ∧
+      r.M0 z=Mi d.D 0 ∧ r.M1 z=Mi d.D 1 ∧ r.M2 z=Mi d.D 2 ∧ r.P z=d.D.P ∧
+      f.H=loc (nativeHighSites d.D) := by
+    rcases lab with ⟨gl,bud⟩|⟨al,bud⟩
+    · obtain ⟨f,h,b,l,r,m⟩:=nativeHardG47 (g:=g) (P:=P) (Az:=Az) hq win.height hs (fun D=>∃s:KerD45Syzygy D, GTame47 s)
+        (fun z hz => by obtain ⟨d,s,t⟩:=gl z hz; exact ⟨d,s,t.1,s,t⟩)
+      exact ⟨(fun D=>∃s:KerD45Syzygy D, GTame47 s), .inl ⟨fun _ x=>x,bud⟩,f,h,b,.inl l,r,m⟩
+    · obtain ⟨f,h,b,l,r,m⟩:=nativeHardAb47 (g:=g) (P:=P) (Az:=Az) hq win.height hs (fun D=>∃s:KerD45Syzygy D, AbInput47 s)
+        (fun z hz => by obtain ⟨d,s,t⟩:=al z hz; exact ⟨d,s,t,s,t⟩)
+      exact ⟨(fun D=>∃s:KerD45Syzygy D, AbInput47 s), .inr ⟨fun _ x=>x,bud⟩,f,h,b,.inr l,r,m⟩
+  obtain ⟨T,side,f,hard,wide,l,w,pp⟩:=start
+  have s0:=side.imp And.left And.left
+  choose d tag a b c m0 m1 m2 msg high using pp
+  have route (z:K) (h:z∈S) : Route47 (d z h).D := by
+    rcases s0 with a|b
+    · obtain ⟨s,t⟩:=a _ (tag z h)
+      exact ⟨s,.inl t⟩
+    · obtain ⟨s,t⟩:=b _ (tag z h)
+      exact ⟨s,.inr t⟩
+  refine ⟨f,hard,wide,l,w,⟨d,route,s0.imp (fun t z h=>t _ (tag z h)) (fun t z h=>t _ (tag z h)),
+    fun z h=>N47.chart47 (d z h) (clean z h),?_,?_,
+    a,b,c,m0,m1,m2,msg,high⟩,?_⟩
+  · intro z hz
+    obtain ⟨s,t|l⟩:=route z hz
+    · exact Sphere47.Area.g47 t.1 t.2
+    · exact Sphere47.Area.ab47 l
+  · intro z hz i
+    rw [(d z hz).orders]
+    exact BinaryOrderCap.order_le_three (by decide) _ _ g.fc g.F g.eq g.irreducible g.slope g.degree (g.ord i)
+
+  · exact side.imp (fun h => ⟨fun z hz=>h.1 _ (tag z hz),h.2⟩) (fun h => ⟨fun z hz=>h.1 _ (tag z hz),h.2⟩)
+
+end Family47
+
+end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
+end UnitOfFourthCloseCost47
 
 -- Source unit FourthMoveChain47.lean
 section UnitOfFourthMoveChain47
@@ -87,12 +267,16 @@ theorem native_terminal_rows_move47
     unfold MoveRows47
     by_cases g45 : FifthJet.Trial.Zero45 (J.map jK) (e.map jK) root
     · by_cases s45 : FifthJet.Trial.ZeroE45 (J.map jK) (e.map jK) root
-      · exact Or.inr (Or.inr (native_terminal_wall1_window_global_E45 Point39.checkedBookE45
-          data p0 bn qn p2 q2 r2 Tn norm width cap primitive j level J e Jn en df gPow dPow
-          C₄ root cPow ratioPow hdr hRn t range tnsp hrange s45))
-      exact Or.inr (Or.inl (native_terminal_wall1_window_global_P45 data p0 bn qn p2 q2 r2 Tn norm
+      · rcases native_terminal_wall1_window_global_E45 Point39.checkedBookE45
+          data cut pole cn pn moved p0 bn qn p2 q2 r2 Tn norm width cap primitive j level J e Jn en df gPow dPow
+          C₄ root cPow ratioPow hdr hRn t range tnsp hrange s45 with hp48|hg48
+        · exact Or.inr (Or.inr hp48)
+        · exact Or.inl hg48
+      rcases native_terminal_wall1_window_global_P45 data cut pole cn pn moved p0 bn qn p2 q2 r2 Tn norm
         width cap primitive j level J e Jn en df gPow dPow C₄ root cPow ratioPow hdr hRn
-        t range tnsp hrange g45 s45))
+        t range tnsp hrange g45 s45 with hp48|hg48
+      · exact Or.inr (Or.inl hp48)
+      · exact Or.inl hg48
     exact Or.inl (native_terminal_window_move47 data cut pole cn pn moved p0 bn qn p2 q2 r2 Tn norm
       width cap primitive j level J e Jn en df gPow dPow C₄ root cPow ratioPow hdr hRn
       t range tnsp hrange g45)
@@ -225,7 +409,7 @@ private theorem move_complement47 (data : A.TerminalData B r) (cut pole:K[X]) (c
     (gPow : A.secondG B = J^(2^j)) (dPow : B.den = e^(2^j))
     (f : EL) (hf : rho data = f^(2^(j-2))) :
     let x := terminalCoordinates A B r
-    (wall1RowI x ∧ wall1Correction x ∧ lossE x ∧ MoveRowsX47 (cut.natDegree:ℚ) (pole.natDegree:ℚ) (B6407LowTangent.nativeDegreeOne D) x) ∨ wall1RowII x ∨ (wall1RowIII x ∧ lossEven72 x ∧ wall1Correction x ∧ EvenRows47 x ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree : ℚ)) := by
+    (wall1RowI x ∧ wall1Correction x ∧ lossE x ∧ MoveRowsX47 (cut.natDegree:ℚ) (pole.natDegree:ℚ) (B6407LowTangent.nativeDegreeOne D) x) ∨ wall1RowII48 x ∨ (wall1RowIII x ∧ lossEven72 x ∧ wall1Correction x ∧ EvenRows48 x ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree : ℚ)) := by
   obtain ⟨C₄, cp, rp⟩ := rho_power_normalized data j j4 e dPow f hf
   obtain ⟨p0, bn, qn, p2, q2, r2, Tn, norm, width, cap, primitive⟩ := input
   have hw := native_terminal_complete_move47 data cut pole cn pn moved p0 bn qn p2 q2 r2 Tn norm width
@@ -238,7 +422,7 @@ private theorem move_complement47 (data : A.TerminalData B r) (cut pole:K[X]) (c
     u_coordinate (A := A) (B := B) (r := r)] at hw
   change (Wall1RowI_x34 x ∧ MoveRowsX47 (cut.natDegree:ℚ) (pole.natDegree:ℚ) (B6407LowTangent.nativeDegreeOne D) x) ∨ Wall1RowII_x34 x ∨ (Wall1RowIII_x38 x ∧ Wall1RowLossEven72_x x ∧ Wall1RowMass_x35 x ∧ rationalDerivative f = 0) at hw
   have qeq : qDegree x-524288 = (x 18-x 19)/2 := by unfold qDegree; ring
-  change (wall1RowI x ∧ wall1Correction x ∧ lossE x ∧ MoveRowsX47 (cut.natDegree:ℚ) (pole.natDegree:ℚ) (B6407LowTangent.nativeDegreeOne D) x) ∨ wall1RowII x ∨ (wall1RowIII x ∧ lossEven72 x ∧ wall1Correction x ∧ EvenRows47 x ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree : ℚ))
+  change (wall1RowI x ∧ wall1Correction x ∧ lossE x ∧ MoveRowsX47 (cut.natDegree:ℚ) (pole.natDegree:ℚ) (B6407LowTangent.nativeDegreeOne D) x) ∨ wall1RowII48 x ∨ (wall1RowIII x ∧ lossEven72 x ∧ wall1Correction x ∧ EvenRows48 x ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree : ℚ))
   rcases hw with ⟨hI, ar⟩ | hII | ⟨hIII, h72, mass, hdr⟩
   · left
     unfold Wall1RowI_x34 Wall1RowI6434 at hI
@@ -255,7 +439,7 @@ private theorem move_complement47 (data : A.TerminalData B r) (cut pole:K[X]) (c
   · right
     left
     unfold Wall1RowII_x34 Wall1RowII6434 at hII
-    unfold wall1RowII uDegree yDegree
+    unfold wall1RowII48 uDegree yDegree
     rw [qeq]
     linarith only [hII]
   · right
@@ -271,8 +455,8 @@ private theorem move_complement47 (data : A.TerminalData B r) (cut pole:K[X]) (c
 
 /-- The native terminal case yields one of the 64.47 leading objectives or the nonflat Hasse case at the exact maximal level. -/
 theorem terminal_move_reduction47 (cut pole:K[X]) (cn:cut≠0) (pn:pole≠0) (moved:∀data:A.TerminalData B r,ChargeSupport47 data cut pole) (input : NativeInputs A r) (zero : A.secondPhi B = 0)
-    (short39 : 1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+(D.n1:ℤ)) ≤ 299825000+1195*(D.n3:ℤ))
-    (tight42 : 1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ)) ≤ 301000000+1142*(D.n3:ℤ)) :
+    (short39 : 1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+(D.n1:ℤ)) ≤ 300469000+1195*(D.n3:ℤ))
+    (tight42 : 1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ)) ≤ 301644000+1142*(D.n3:ℤ)) :
     terminalPrices (terminalCoordinates A B r)
       ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree : ℚ) ∨
       (let x := terminalCoordinates A B r
@@ -282,13 +466,13 @@ theorem terminal_move_reduction47 (cut pole:K[X]) (cn:cut≠0) (pn:pole≠0) (mo
   have rows := native_degree_rows data input
   have hz := reduced_leading_coordinate (A := A) (B := B) (r := r)
   have hshort : let x := terminalCoordinates A B r
-                1000*x 1+1310*(2*x 4+x 5) ≤ 299825000+1195*x 6 := by
+                1000*x 1+1310*(2*x 4+x 5) ≤ 300469000+1195*x 6 := by
     have c := Int.cast_le (R:=ℚ).mpr short39
     simp only [terminalCoordinates]
     push_cast at c ⊢
     exact c
   have htight : let x := terminalCoordinates A B r
-                1000*x 1+1317*(x 4+x 5) ≤ 301000000+1142*x 6 := by
+                1000*x 1+1317*(x 4+x 5) ≤ 301644000+1142*x 6 := by
     have c := Int.cast_le (R:=ℚ).mpr tight42
     simp only [terminalCoordinates]
     push_cast at c ⊢
@@ -345,158 +529,6 @@ theorem terminal_move_reduction47 (cut pole:K[X]) (cn:cut≠0) (pn:pole≠0) (mo
 
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 end UnitOfFourthMoveChain47
-
--- Source unit FourthMoveArea47.lean
-section UnitOfFourthMoveArea47
-namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
-
-open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
-open B6430Wall1R B6430Wall1Cuts BetaKernel.Table
-open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open scoped Classical BigOperators
-
-set_option autoImplicit false
-attribute [local irreducible] Ndom
-set_option maxHeartbeats 1400000
-set_option maxRecDepth 5500
-
-local notation "K" => BinaryIRSProfile.Field
-local notation "L" => AlgebraicClosure K
-local notation "E" => FractionRing K[X]
-local notation "EL" => FractionRing L[X]
-local notation "ext" => extend (algebraMap K L)
-
-variable {D : KerD45Data} {s : KerD45Syzygy D} {p q r : K[X]} {R T : E}
-variable {A : NativeAlphaData s p q R T}
-variable {B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
-
-open B6407ScaledShearPullback (denominator)
-set_option maxHeartbeats 42000000
-
-theorem move_area47 {x : ℕ → ℚ} {z : ℚ} (row : DegreeRows x)
-    (hz : z ≤ x 8)
-    (short39 : 1000*x 1+1310*(2*x 4+x 5) ≤ 299825000+1195*x 6)
-    (tight42 : 1000*x 1+1317*(x 4+x 5) ≤ 301000000+1142*x 6)
-    (ri : wall1RowI x) (cor : wall1Correction x) (le : lossE x)
-    (db dt du ix sl : ℚ) (dn:0≤ db) (tn:0≤ dt) (un:0 ≤ du) (ixn:0 ≤ ix) (sln:0 ≤ sl)
-    (ht : z+4*dt ≤ x 8)
-    (ha : x 8+4*ix+sl≤ x 1) (hb : x 9+2*ix+sl+2≤ x 1)
-    (hm : x 10+4*ix+sl+5≤2*x 1)
-    (ar : GrowsMove47 db (2*dt+du) (x 14) ((x 18 - x 19) / 2) (x 10) (x 17 + x 15 - x 19) (x 15 - 2 * x 19)
-      (x 4 + x 5) (x 5) (x 6))
-    (cheap : evenObjective47 x z < 277188) (ee : ℚ) (en : 0≤ ee)
-    (tail : 1000000*x 1+2417031*x 4+1208394*x 5-1109437*x 6-74473*z+23848*ee < 277548000000) :
-    2*(db+dt+ix)+du≤1266 ∧ 325223020740072-1085524375*x 1-3104700318*x 4-1065256734*x 5+
-      1302626789*x 6+13500000*ee+7000000*(ee+x 4+x 5+x 6)+8223387500*db+10000000000*dt+8580000000*ix+1086000000*(sl+du) ≤ 5050000000000 := by
-  unfold evenObjective47 at cheap
-  have disj := cut_disjunction row
-  obtain ⟨n0, n1, n3, p8, p9, p10, p11, p12, p13, p14, p15, p16, p17, odd, _, _, _, s⟩ := row
-  unfold terminalSmall.Predicate0 at n0
-  unfold terminalSmall.Predicate1 at n1
-  unfold terminalSmall.Predicate2 at n3
-  unfold terminalSmall.Predicate8 at p8
-  unfold terminalSmall.Predicate9 at p9
-  unfold terminalSmall.Predicate10 at p10
-  unfold terminalSmall.Predicate11 at p11
-  unfold terminalSmall.Predicate12 at p12
-  unfold terminalSmall.Predicate13 at p13
-  unfold terminalSmall.Predicate14 at p14
-  unfold terminalSmall.Predicate15 at p15
-  unfold terminalSmall.Predicate16 at p16
-  unfold terminalSmall.Predicate17 at p17
-  unfold sRow qDegree at s
-  have r : 524288+4*x 6-x 14-x 10-3*(x 4+x 5) ≤ 0 := by linarith only [s, p14, n1]
-  have hzt : z ≤ x 1 := hz.trans p9
-  unfold wall1RowI qDegree uDegree yDegree at ri
-  unfold wall1Correction qDegree uDegree yDegree at cor
-  unfold lossE at le
-  rcases disj with cc | ⟨c, p, bb⟩
-  · cases ar <;> constructor <;> linarith
-  · unfold terminalSmall.Predicate33 at c
-    unfold terminalSmall.Predicate35 at p
-    cases ar <;> constructor <;> linarith
-
-theorem move_area_cap47 (cut T₀ U:K[X]) (cn:cut≠0) (tn:T₀≠0) (un:U≠0)
-    (input:NativeInputs A r)
-    (short39:1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+(D.n1:ℤ))≤299825000+1195*(D.n3:ℤ))
-    (tight42:1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))≤301000000+1142*(D.n3:ℤ))
-    (bad:¬CrossObjective6430 D) (zero:A.secondPhi B=0) (moved:∀data:A.TerminalData B r,ChargeSupport47 data cut (T₀^2*U))
-    (ix sl : ℕ)
-    (ht : (denominator (D.gj 2)).natDegree+4*T₀.natDegree ≤ (D.gj 2).natDegree)
-    (ha : (D.gj 2).natDegree+4*ix+sl+5242874≤ D.W_F)
-    (hb : (D.gj 1).natDegree+2*ix+sl+2+5242874≤2097152+D.W_F)
-    (hm : spatialDegree (nativeDeterminantValue p q r)+4*(ix:ℤ)+(sl:ℤ)+5≤2*((D.W_F:ℤ)-5242874))
-    (tail : 1000000*((D.W_F:ℤ)-5242874)+2417031*(D.n0:ℤ)+1208394*(D.n1:ℤ)-
-     1109437*(D.n3:ℤ)-74473*((denominator (D.gj 2)).natDegree:ℤ)+
-     23848*(B6407H16Total.nativeExceptional D:ℤ) < 277548000000) :
-    2*(cut.natDegree+T₀.natDegree+ix)+U.natDegree≤1266 ∧
-    325223020740072-1085524375*((D.W_F:ℤ)-5242874)-3104700318*(D.n0:ℤ)-1065256734*(D.n1:ℤ)+
-      1302626789*(D.n3:ℤ)+13500000*(B6407H16Total.nativeExceptional D:ℤ)+7000000*((B6407H16Total.nativeExceptional D:ℤ)+
-        (D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+8223387500*(cut.natDegree:ℤ)+10000000000*(T₀.natDegree:ℤ)+8580000000*(ix:ℤ)+1086000000*((sl:ℤ)+(U.natDegree:ℤ)) ≤ 5050000000000 := by
-  have no : ¬ terminalPrices (terminalCoordinates A B r)
-      ((denominator (D.gj 2)).natDegree : ℚ) := by
-    intro obj
-    apply bad
-    unfold terminalPrices directObjective leadingObjective evenObjective47 at obj
-    simp only [terminalCoordinates] at obj
-    unfold CrossObjective6430
-    rcases obj with h₁ | h₂ | h₃
-    · left
-      apply (Int.cast_le (R:=ℚ)).mp
-      push_cast at h₁ ⊢
-      linarith only [h₁]
-    · right; left
-      apply (Int.cast_le (R:=ℚ)).mp
-      push_cast at h₂ ⊢
-      linarith only [h₂]
-    · right; right; right; right; right; right; right; right
-      apply (Int.cast_le (R:=ℚ)).mp
-      push_cast at h₃ ⊢
-      linarith only [h₃]
-
-  obtain ⟨ri,cor,le,proof⟩ := (terminal_move_reduction47 cut (T₀^2*U) cn (mul_ne_zero (pow_ne_zero _ tn) un) moved input zero short39 tight42).resolve_left no
-  have cheap : evenObjective47 (terminalCoordinates A B r)
-      ((denominator (D.gj 2)).natDegree : ℚ) < 277188 :=
-    lt_of_not_ge (fun g => no (Or.inr (Or.inr g)))
-  obtain ⟨data⟩ := A.native_terminal_data B input.p0 input.bn r input.p2 input.q2 input.r2
-    input.Tn zero input.norm input.width
-  have rows := native_degree_rows data input
-  have hz := reduced_leading_coordinate (A := A) (B := B) (r := r)
-  have hshort : let x := terminalCoordinates A B r
-                1000*x 1+1310*(2*x 4+x 5) ≤ 299825000+1195*x 6 := by
-    have c := Int.cast_le (R:=ℚ).mpr short39
-    simp only [terminalCoordinates]
-    push_cast at c ⊢
-    exact c
-  have htight : let x := terminalCoordinates A B r
-                1000*x 1+1317*(x 4+x 5) ≤ 301000000+1142*x 6 := by
-    have c := Int.cast_le (R:=ℚ).mpr tight42
-    simp only [terminalCoordinates]
-    push_cast at c ⊢
-    exact c
-
-  rw [natDegree_mul (pow_ne_zero _ tn) un,natDegree_pow] at proof
-  push_cast at proof
-  have d := move_area47 rows hz hshort htight ri cor le cut.natDegree T₀.natDegree U.natDegree ix sl
-    (by positivity) (by positivity) (by positivity) (by positivity) (by positivity)
-    (by simp only [terminalCoordinates];exact_mod_cast ht)
-    (by simp only [terminalCoordinates];push_cast;have xx:=Nat.cast_le (α:=ℚ) |>.mpr ha;push_cast at xx;linarith only [xx])
-    (by simp only [terminalCoordinates];push_cast;have xx:=Nat.cast_le (α:=ℚ) |>.mpr hb;push_cast at xx;linarith only [xx])
-    (by simp only [terminalCoordinates];have xx:=Int.cast_le (R:=ℚ) |>.mpr hm;push_cast at xx ⊢;exact xx)
-    proof cheap
-    (B6407H16Total.nativeExceptional D) (by positivity) (by
-      have c := Int.cast_lt (R:=ℚ).mpr tail
-      simp only [terminalCoordinates]
-      push_cast at c ⊢
-      exact c)
-  obtain ⟨de,dd⟩:=d
-  refine ⟨by exact_mod_cast de,?_⟩
-  apply (Int.cast_le (R:=ℚ)).mp
-  simp only [terminalCoordinates] at dd
-  push_cast at dd ⊢
-  exact dd
-end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
-end UnitOfFourthMoveArea47
 
 -- Source unit FourthMoveFactors47.lean
 section UnitOfFourthMoveFactors47
@@ -1338,13 +1370,13 @@ theorem Spec47.support47 {u v w:K[X]} {s:KerD45Syzygy D} {wR:f.Rich} {R T:RatK}
     (data:A.TerminalData B w) (g:p.Good y)
     (a:p.Spec47 z m) (flat:p.d z y=0) (c:IsCoprime (p.r y) (p.wj47 z m))
     {T₀ U V:K[X]} (tn:T₀≠0) (cp:IsCoprime (p.r y) T₀)
-    (hu:j.h y=U*V) (cv:IsCoprime (p.r y) V) (du:U∣p.r y^84333)
+    (hu:j.h y=U*V) (cv:IsCoprime (p.r y) V) (du:U∣p.r y^84573)
     (tp:∀ (x:L₀) (m:ℤ) (kind:TerminalSiteKind), TerminalSiteAt D x kind →
       TerminalPointRows kind (data.pointNumbers x m) → ordK x T₀≠0 →
-      MovePrice47 0 (ordK x T₀) kind (data.pointNumbers x m)) :
+      MoveAt48 0 (2*ordK x T₀) kind (data.pointNumbers x m)) :
     ChargeSupport47 data (p.r y) (T₀^2*U) := by
   intro α k kind site pr
-  change MoveCharge47 (ordK α (p.r y)) (ordK α (T₀^2*U)) _ _
+  change MoveAt48 (ordK α (p.r y)) (ordK α (T₀^2*U)) _ _
   have un:U*V≠0:=hu ▸ j.hn y g.mem
   have uu:=left_ne_zero_of_mul un
   have vn:=right_ne_zero_of_mul un
@@ -1352,17 +1384,16 @@ theorem Spec47.support47 {u v w:K[X]} {s:KerD45Syzygy D} {wR:f.Rich} {R T:RatK}
   by_cases e:ordK α (p.r y)=0
   · have u0:ordK α U=0:=by
       obtain ⟨l,hl⟩:=du
-      have nv:U*l≠0:=hl ▸ pow_ne_zero 84333 g.rn
+      have nv:U*l≠0:=hl ▸ pow_ne_zero 84573 g.rn
       have ee:=congrArg (ordK α) hl
       rw [kpw α g.rn,km α uu (right_ne_zero_of_mul nv),e,mul_zero] at ee
       have :=kpos47 α U
       have :=kpos47 α l
       omega
     rw [e,u0,add_zero]
-    apply MovePrice47.charge
     by_cases et:ordK α T₀=0
     · rw [et]
-      exact MovePrice47.free pr
+      exact .inl ⟨rfl,mul_zero 2⟩
     exact tp α k kind site pr et
   obtain ⟨hl,loc⟩:=a.atMotion b h data g flat c e
   have x:=kout47 site loc.nm
@@ -1370,7 +1401,7 @@ theorem Spec47.support47 {u v w:K[X]} {s:KerD45Syzygy D} {wR:f.Rich} {R T:RatK}
   have raw:=loc.raw data h.qn pr
   rw [hu,km α uu vn,kcop47 g.rn cv e,add_zero] at hl
   rw [kcop47 g.rn cp e,mul_zero,zero_add,←hl]
-  exact raw.charge pr
+  exact .inr (.inl ⟨rfl,raw⟩)
 
 end Pencil
 
@@ -1486,8 +1517,8 @@ theorem move_fit47 {s:KerD45Syzygy D} (h:GInput47 s) :
     ∃ (u v w:K[X]) (R T:RatK) (A:NativeAlphaData s u v R T)
       (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q),
       NativeInputs A w ∧
-      1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+(D.n1:ℤ))≤299825000+1195*(D.n3:ℤ) ∧
-      1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))≤301000000+1142*(D.n3:ℤ) ∧
+      1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+(D.n1:ℤ))≤300469000+1195*(D.n3:ℤ) ∧
+      1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))≤301644000+1142*(D.n3:ℤ) ∧
       ¬CrossObjective6430 D ∧ A.secondPhi B=0 ∧ Nonempty (A.TerminalData B w) := by
   obtain ⟨u,v,w,R,T,A,B,input,On,gate,short39,tight42,bad⟩:=h
   have zero : A.secondPhi B=0 := by
@@ -1577,7 +1608,7 @@ structure Projective47 (D:KerD45Data) (V:Finset K) (P S:K→ K[X]) (R T U:K[X]) 
   rn : R≠0
   tn : T≠0
   un : U≠0
-  ur : U∣R^84333
+  ur : U∣R^84573
   rt : IsCoprime R T
   rc : IsCoprime R Ndom
   clear : ∀ i:I,2≤ D.k i→ T.eval (BinaryIRSProfile.domain i)≠0
@@ -1607,181 +1638,3 @@ structure ProjectiveBudget47 (D:KerD45Data) (db dt du ix loss:ℕ) : Prop where
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end UnitOfFourthProjective47
-
--- Source unit FourthCloseCost47.lean
-section UnitOfFourthCloseCost47
-set_option Elab.async false
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open scoped Classical BigOperators
-set_option autoImplicit false
-set_option maxHeartbeats 2400000
-set_option maxRecDepth 6300
-set_option Elab.async false
-local notation "K" => BinaryIRSProfile.Field
-local notation "I" => BinaryIRSProfile.Index
-local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
-local notation (priority := high) "X" => Polynomial.X
-
-
-
-
-open B6407NativeLabelAssembly BCHKSSubstitutionVanish
-open B6407HybridP64 (arklibBoundPowQ)
-namespace Pay47
-
-private theorem cost {q:ℕ} (hq : q=1 ∨ q=2) :
-    max (q:ℚ) (arklibBoundPowQ q 1 q) ≤ ((6200000*q:ℕ):ℚ) := by
-  rcases hq with rfl|rfl <;>
-    norm_num [max_le_iff, arklibBoundPowQ, B6401Params.N,B6401Params.wY,B6407HybridP64.A]
-
-private theorem ordinary47 {u₀ u₁ : I→ K} {q : ℕ} {S : Finset K}
-    {P : K→ K[X]} {Az : K→ Finset I} (hq : q=1 ∨ q=2)
-    (R D E : K[X]) (rn : R ≠ 0)
-    (fits : ∀z∈S, R*P z=D+C (z^q)*E) : SliceTicket u₀ u₁ q S P Az (6200000*q) := by
-  let T : K[X][X] := D.map C + C (X^q)* E.map C
-  let Q : K[X][X][X] := C (R.map C)*X-C T
-  have one : Q.coeff 1 = R.map C := by simp [Q,coeff_sub,coeff_C]
-  have zero : Q.coeff 0 = -T := by simp [Q,coeff_sub]
-  refine .ordinary Q 1 q ?_ ?_ ?_ ?_ (cost hq)
-  · intro l
-    rw [l,coeff_zero] at one
-    exact rn ((Polynomial.map_eq_zero_iff (RingHom.injective _) ).mp one.symm)
-  · apply (natDegree_sub_le _ _).trans
-    apply max_le
-    · exact (natDegree_mul_le.trans (by simp))
-    · simp
-  · intro j x
-    rcases Nat.eq_zero_or_pos j with rfl|jp
-    · rw [zero, coeff_neg, natDegree_neg]
-      dsimp only [T]
-      rw [coeff_add, coeff_C_mul, coeff_map, coeff_map]
-      apply (natDegree_add_le _ _).trans
-      apply max_le
-      · simp
-      · exact natDegree_mul_le.trans (by simp)
-    · by_cases eq : j=1
-      · rw [eq, one,coeff_map]
-        simp
-      · have d : Q.natDegree≤1 := (natDegree_sub_le _ _).trans
-          (max_le (natDegree_mul_le.trans (by simp)) (by simp))
-        rw [coeff_eq_zero_of_natDegree_lt (by omega : Q.natDegree < j)]
-        simp
-  · intro z hz
-    have comp : ((Polynomial.evalRingHom z).comp (C : K →+* K[X])) = RingHom.id K := by
-      ext k
-      simp
-    simp [triEval,specializeZ,Q,T,Polynomial.map_map,comp,fits z hz]
-
-
-theorem pool_curve_cost47 {α:Type} [DecidableEq α] {u₀ u₁ : I→ K} {q : ℕ} {S V : Finset K}
-    {P : K→ K[X]} {Az : K→ Finset I} (hq : q=1 ∨ q=2)
-    (sub:V⊆S) (rate cap:ℕ) (hcap:rate+600000000000000000≤ cap) (loss:S.card≤ V.card+rate+30000000000000000)
-    (index:K→α) (size:(V.image index).card≤90000010000)
-    (hit:∀y∈V,∃R D E:K[X],R≠0 ∧ ∀z∈V,index z=index y→ R*P z=D+C (z^q)*E) :
-    FamilyPayment u₀ u₁ q S P Az (cap*q) := by
-  classical
-  let J := V.image index
-  let e := (Fintype.equivFin (↥J)).symm
-  let part := fun i => V.filter (fun z => index z = (e i).val)
-  refine ⟨S\V,_,part,fun _=>6200000*q,?_,?_,?_,?_⟩
-  · intro i
-    exact (Finset.filter_subset _ _).trans sub
-  · intro z hz
-    by_cases v : z∈V
-    · let j : J := ⟨index z,Finset.mem_image_of_mem index v⟩
-      have eq : e (e.symm j)=j := e.apply_symm_apply _
-      refine Finset.mem_union_right _ (Finset.mem_biUnion.mpr
-        ⟨e.symm j,Finset.mem_univ _,Finset.mem_filter.mpr ⟨v,?_⟩⟩)
-      rw [eq]
-    · exact Finset.mem_union_left _ (Finset.mem_sdiff.mpr ⟨hz,v⟩)
-  · intro i
-    obtain ⟨y,hy,eq⟩ := Finset.mem_image.mp (e i).property
-    obtain ⟨R,D,E,rn,fit⟩ := hit y hy
-    apply ordinary47 hq R D E rn
-    intro z hz
-    obtain ⟨vz,ez⟩ := Finset.mem_filter.mp hz
-    exact fit z vz (ez.trans eq.symm)
-  · have j := Finset.card_sdiff_add_card_eq_card sub
-    have sz : Fintype.card (↥J)≤90000010000 := by simpa using size
-    simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,smul_eq_mul]
-    rcases hq with rfl|rfl <;> omega
-
-end Pay47
-
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
-open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
-open B6407HomogeneousShear (reduced_coprime)
-open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B6407P0Profile
-open B6407ProfileTowerMinors
-open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open scoped Classical BigOperators
-set_option autoImplicit false
-set_option maxHeartbeats 2400000
-set_option maxRecDepth 6300
-set_option Elab.async false
-local notation "K" => BinaryIRSProfile.Field
-local notation "I" => BinaryIRSProfile.Index
-local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
-local notation (priority := high) "X" => Polynomial.X
-
-variable {D : KerD45Data}
-
-
-attribute [local irreducible] Ndom
-open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
-open B6407Prefix
-namespace Family47
-variable {S : Finset K} {q : ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
-variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
-
-theorem pinnedRate47 (hq:q=1∨q=2) (win:ResidualWindow g) (hs:S.Nonempty)
-    (clean : ∀z∈S,N47.Clean g z)
-    (rate:ℕ)
-    (lab : ((∀z∈S,Labels47 g P Az (@GTame47) z) ∧ rate=1700000000000000000) ∨
-      ((∀z∈S,Labels47 g P Az (@AbInput47) z) ∧ rate=280000000000000000)) :
-    ∃f:Family47 S q,f.Hard∧f.Wider∧(f.GHard47∨f.AbHard47)∧∃w:f.Rich, ∃x:Pin f w g P Az,
-    ((∀z h, ∃s : KerD45Syzygy (x.d z h).D, GTame47 s) ∧ rate=1700000000000000000) ∨
-    ((∀z h, ∃s : KerD45Syzygy (x.d z h).D, AbInput47 s) ∧ rate=280000000000000000) := by
-  have start : ∃ T:KerD45Data → Prop, (((∀D,T D→∃s:KerD45Syzygy D,GTame47 s) ∧ rate=1700000000000000000) ∨
-      ((∀D,T D→∃s:KerD45Syzygy D,AbInput47 s) ∧ rate=280000000000000000)) ∧ ∃ f : Family47 S q, f.Hard ∧ f.Wider ∧ (f.GHard47∨f.AbHard47) ∧
-      ∃ r : f.Rich,∀z∈S,∃d:NativeAt g z (P z) (Az z),
-      T d.D ∧ f.a z=d.D.gj 2 ∧ f.H*f.b z=d.D.gj 1 ∧ f.c z=d.D.gj 0 ∧
-      r.M0 z=Mi d.D 0 ∧ r.M1 z=Mi d.D 1 ∧ r.M2 z=Mi d.D 2 ∧ r.P z=d.D.P ∧
-      f.H=loc (nativeHighSites d.D) := by
-    rcases lab with ⟨gl,bud⟩|⟨al,bud⟩
-    · obtain ⟨f,h,b,l,r,m⟩:=nativeHardG47 (g:=g) (P:=P) (Az:=Az) hq win.height hs (fun D=>∃s:KerD45Syzygy D, GTame47 s)
-        (fun z hz => by obtain ⟨d,s,t⟩:=gl z hz; exact ⟨d,s,t.1,s,t⟩)
-      exact ⟨(fun D=>∃s:KerD45Syzygy D, GTame47 s), .inl ⟨fun _ x=>x,bud⟩,f,h,b,.inl l,r,m⟩
-    · obtain ⟨f,h,b,l,r,m⟩:=nativeHardAb47 (g:=g) (P:=P) (Az:=Az) hq win.height hs (fun D=>∃s:KerD45Syzygy D, AbInput47 s)
-        (fun z hz => by obtain ⟨d,s,t⟩:=al z hz; exact ⟨d,s,t,s,t⟩)
-      exact ⟨(fun D=>∃s:KerD45Syzygy D, AbInput47 s), .inr ⟨fun _ x=>x,bud⟩,f,h,b,.inr l,r,m⟩
-  obtain ⟨T,side,f,hard,wide,l,w,pp⟩:=start
-  have s0:=side.imp And.left And.left
-  choose d tag a b c m0 m1 m2 msg high using pp
-  have route (z:K) (h:z∈S) : Route47 (d z h).D := by
-    rcases s0 with a|b
-    · obtain ⟨s,t⟩:=a _ (tag z h)
-      exact ⟨s,.inl t⟩
-    · obtain ⟨s,t⟩:=b _ (tag z h)
-      exact ⟨s,.inr t⟩
-  refine ⟨f,hard,wide,l,w,⟨d,route,s0.imp (fun t z h=>t _ (tag z h)) (fun t z h=>t _ (tag z h)),
-    fun z h=>N47.chart47 (d z h) (clean z h),?_,?_,
-    a,b,c,m0,m1,m2,msg,high⟩,?_⟩
-  · intro z hz
-    obtain ⟨s,t|l⟩:=route z hz
-    · exact Sphere47.Area.g47 t.1 t.2
-    · exact Sphere47.Area.ab47 l
-  · intro z hz i
-    rw [(d z hz).orders]
-    exact BinaryOrderCap.order_le_three (by decide) _ _ g.fc g.F g.eq g.irreducible g.slope g.degree (g.ord i)
-
-  · exact side.imp (fun h => ⟨fun z hz=>h.1 _ (tag z hz),h.2⟩) (fun h => ⟨fun z hz=>h.1 _ (tag z hz),h.2⟩)
-
-end Family47
-
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end UnitOfFourthCloseCost47

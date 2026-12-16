@@ -337,8 +337,8 @@ private theorem derivative_zero_rat : rationalDerivative (0:E)=0 := by
   rw [←map_zero (algebraMap F[X] E),rationalDerivative_algebraMap,derivative_zero,map_zero]
 
 private theorem derivative_order_at_least (x : F) (n : ℤ) (f : E)
-    (b : f=0 ∨ n≤ord x f) :
-    rationalDerivative f=0 ∨ n-1≤ord x (rationalDerivative f) := by
+    (b : f=0 ∨ n≤ ord x f) :
+    rationalDerivative f=0 ∨ n-1≤ ord x (rationalDerivative f) := by
   rcases b with fz | h
   · exact Or.inl (by rw [fz,derivative_zero_rat])
   by_cases dz : rationalDerivative f=0
@@ -348,8 +348,8 @@ private theorem derivative_order_at_least (x : F) (n : ℤ) (f : E)
   exact Or.inr (by omega)
 
 private theorem order_at_least_add (x : F) (n : ℤ) (f g : E)
-    (b : f=0 ∨ n≤ord x f) (c : g=0 ∨ n≤ord x g) :
-    f+g=0 ∨ n≤ord x (f+g) := by
+    (b : f=0 ∨ n≤ ord x f) (c : g=0 ∨ n≤ ord x g) :
+    f+g=0 ∨ n≤ ord x (f+g) := by
   by_cases h : f=0
   · simpa only [h,zero_add] using c
   by_cases h' : g=0
@@ -369,8 +369,8 @@ theorem square_polar_middle_order (x : F) {a b q py M J V lam : E}
     (line : q*V+py=M*J) (ab : lam*(a*b)=M*q^2)
     (lda : rationalDerivative (J/a/lam)=0)
     (unit : ord x lam=0) (dq : rationalDerivative q≠0)
-    (c : ℤ) (contact : rationalDerivative (b*V)=0 ∨ c≤ord x (rationalDerivative (b*V)))
-    (pmin : ℤ) (pOrder : py=0 ∨ pmin≤ord x py) :
+    (c : ℤ) (contact : rationalDerivative (b*V)=0 ∨ c≤ ord x (rationalDerivative (b*V)))
+    (pmin : ℤ) (pOrder : py=0 ∨ pmin≤ ord x py) :
     min (c-2*ord x M-ord x J+ord x a)
       (ord x b+pmin-ord x q-1-2*ord x M-ord x J+ord x a)≤
       ord x (rationalDerivative q) := by
@@ -391,7 +391,7 @@ theorem square_polar_middle_order (x : F) {a b q py M J V lam : E}
     rw [eq,rationalDerivative_add,rationalDerivative_mul,dw,zero_mul,zero_add]
   have moved : w*rationalDerivative q=rationalDerivative (b*V)+rationalDerivative (b*py/q) := by
     rw [ed,add_comm (rationalDerivative (b*py/q)) (w*rationalDerivative q),add_right_twice]
-  have input : b*py/q=0 ∨ ord x b+pmin-ord x q≤ord x (b*py/q) := by
+  have input : b*py/q=0 ∨ ord x b+pmin-ord x q≤ ord x (b*py/q) := by
     by_cases z : py=0
     · exact Or.inl (by rw [z,mul_zero,zero_div])
     rw [ord_div x (mul_ne_zero bn z) qn,ord_mul x bn z]
@@ -421,9 +421,9 @@ theorem square_polar_leading_order (x : F) {a q py M J V : E}
     (an : a≠0) (qn : q≠0) (jn : J≠0)
     (line : q*V+py=M*J) (flat : rationalDerivative (a*J/q)=0)
     (mdn : rationalDerivative M≠0) (mdUnit : ord x (rationalDerivative M)=0)
-    (contact : rationalDerivative (a*V)=0 ∨ 0≤ord x (rationalDerivative (a*V)))
-    (higher : py=0 ∨ ord x J<ord x py-1) :
-    0≤ord x a+ord x J-ord x q := by
+    (contact : rationalDerivative (a*V)=0 ∨ 0≤ ord x (rationalDerivative (a*V)))
+    (higher : py=0 ∨ ord x J< ord x py-1) :
+    0≤ ord x a+ord x J-ord x q := by
   let w := a*J/q
   have wn : w≠0 := div_ne_zero (mul_ne_zero an jn) qn
   have eq : a*V=a*py/q+M*w := by
@@ -446,7 +446,7 @@ theorem square_polar_leading_order (x : F) {a q py M J V : E}
   have d := rational_derivative_lower_order x (div_ne_zero (mul_ne_zero an pn) qn) h
   rw [ord_div x (mul_ne_zero an pn) qn,ord_mul x an pn] at d
   have p := higher.resolve_left pn
-  have order : ord x (rationalDerivative M*w)<ord x (rationalDerivative (a*py/q)) := by
+  have order : ord x (rationalDerivative M*w)< ord x (rationalDerivative (a*py/q)) := by
     rw [zo]
     omega
   have min := ord_add_of_lt x zon h order
@@ -455,7 +455,7 @@ theorem square_polar_leading_order (x : F) {a q py M J V : E}
 
 theorem polar_line_order (x : F) {q py M J V : E}
     (qn : q≠0) (mn : M≠0) (jn : J≠0) (line : q*V+py=M*J)
-    (higher : py=0 ∨ ord x M+ord x J<ord x py) :
+    (higher : py=0 ∨ ord x M+ord x J< ord x py) :
     V≠0 ∧ ord x V=ord x M+ord x J-ord x q := by
   have rel : q*V=M*J+py := by rw [←line,add_right_twice]
   have mjn := mul_ne_zero mn jn
@@ -482,19 +482,19 @@ theorem square_polar_place_charge (x : F) {a b q py M J V v y lam : E}
     (flatJ : rationalDerivative q=0 → rationalDerivative (a*J/q)=0)
     (mdn : rationalDerivative M≠0) (mdUnit : ord x (rationalDerivative M)=0)
     (e low : ℤ) (eDef : ord x M=e) (el : (e=0 ∧ low=0) ∨ (e=1 ∧ (low=0 ∨ low=1)))
-    (aReg : 0≤ord x a) (qReg : 0≤ord x q) (pole : ord x J<0)
-    (pv : py=0 ∨ e-low≤ord x py)
-    (qv : q^2*V=0 ∨ e-low≤ord x (q^2*V))
-    (pa : py=0 ∨ e+1-2*low≤ord x py)
-    (cₐ : rationalDerivative (a*V)=0 ∨ 0≤ord x (rationalDerivative (a*V)))
-    (cᵦ : rationalDerivative (b*V)=0 ∨ 2*(e-low)≤ord x (rationalDerivative (b*V))) :
+    (aReg : 0≤ ord x a) (qReg : 0≤ ord x q) (pole : ord x J<0)
+    (pv : py=0 ∨ e-low≤ ord x py)
+    (qv : q^2*V=0 ∨ e-low≤ ord x (q^2*V))
+    (pa : py=0 ∨ e+1-2*low≤ ord x py)
+    (cₐ : rationalDerivative (a*V)=0 ∨ 0≤ ord x (rationalDerivative (a*V)))
+    (cᵦ : rationalDerivative (b*V)=0 ∨ 2*(e-low)≤ ord x (rationalDerivative (b*V))) :
     let σ := -ord x J
     let θ := ord x q
     let H := ord x b-e
-    σ≤θ+low ∧ σ≤max 0 (-ord x v)+low ∧
+    σ≤θ+low ∧ σ≤ max 0 (-ord x v)+low ∧
       (rationalDerivative q≠0 →
         2*(σ+θ)≤2*ord x (rationalDerivative q)+max 0 H+4*low) ∧
-      (rationalDerivative q=0 → 2*σ≤ord x a+3*low) := by
+      (rationalDerivative q=0 → 2*σ≤ ord x a+3*low) := by
   dsimp only
   have low01 : low=0 ∨ low=1 := by rcases el with h | h <;> omega
   have row : ord x a+(ord x b-e)=2*ord x q := by
@@ -502,14 +502,14 @@ theorem square_polar_place_charge (x : F) {a b q py M J V v y lam : E}
     rw [ord_mul x ln (mul_ne_zero an bn),ord_mul x an bn,unit,zero_add,
       ord_mul x mn (pow_ne_zero _ qn),ord_pow x qn,eDef] at p
     omega
-  have costs : -ord x J≤ord x q+low ∧ -ord x J≤max 0 (-ord x v)+low := by
-    by_cases cheap : -ord x J≤low
+  have costs : -ord x J≤ ord x q+low ∧ -ord x J≤ max 0 (-ord x v)+low := by
+    by_cases cheap : -ord x J≤ low
     · exact ⟨by omega,cheap.trans (le_add_of_nonneg_left (le_max_left _ _))⟩
-    have h : py=0 ∨ ord x M+ord x J<ord x py := pv.imp_right (by rw [eDef]; omega)
+    have h : py=0 ∨ ord x M+ord x J< ord x py := pv.imp_right (by rw [eDef]; omega)
     obtain ⟨Vn,vo⟩ := polar_line_order x qn mn jn line h
     have q2 := qv.resolve_left (mul_ne_zero (pow_ne_zero _ qn) Vn)
     rw [ord_mul x (pow_ne_zero _ qn) Vn,ord_pow x qn,vo,eDef] at q2
-    have tV : -ord x V≤max 0 (-ord x v) := by
+    have tV : -ord x V≤ max 0 (-ord x v) := by
       by_cases vj : v=0
       · have yv : V=y := by rw [translate,vj,zero_add]
         have yn : y≠0 := yv ▸ Vn
@@ -551,9 +551,9 @@ theorem square_polar_place_charge (x : F) {a b q py M J V v y lam : E}
     · rw [min_eq_right hs] at ineq
       omega
   · intro dq
-    by_cases simple : -ord x J≤low
+    by_cases simple : -ord x J≤ low
     · rcases low01 with h|h <;> omega
-    have h : py=0 ∨ ord x J<ord x py-1 := pa.imp_right (by
+    have h : py=0 ∨ ord x J< ord x py-1 := pa.imp_right (by
       rcases el with h|⟨h,f⟩
       · omega
       · rcases f with h|h <;> omega)
@@ -627,9 +627,9 @@ theorem native_high_shifted_contacts {D : KerD45Data} (S : KerD45Syzygy D)
     let y := D.y i
     let V := planeValue S+planeMap (C y)
     (rationalDerivative (planeMap (D.gj 2)*V)=0 ∨
-      (2*D.k i-4:ℕ)≤ord x (rationalDerivative (planeMap (D.gj 2)*V))) ∧
+      (2*D.k i-4:ℕ)≤ ord x (rationalDerivative (planeMap (D.gj 2)*V))) ∧
     (rationalDerivative (planeMap (D.gj 1)*V)=0 ∨
-      (2*D.k i-2:ℕ)≤ord x (rationalDerivative (planeMap (D.gj 1)*V))) := by
+      (2*D.k i-2:ℕ)≤ ord x (rationalDerivative (planeMap (D.gj 1)*V))) := by
   let x := BinaryIRSProfile.domain i
   let y := C (D.y i)
   let δ := S.p.comp (X^2)
@@ -648,11 +648,11 @@ theorem native_high_shifted_contacts {D : KerD45Data} (S : KerD45Syzygy D)
   obtain ⟨_,db,da⟩ := native_derivative_contacts_of_flat_lift S i (by omega) y derivative_C j
   constructor
   · change rationalDerivative (planeMap (D.gj 2)*V)=0 ∨
-      (2*D.k i-4:ℕ)≤ord x (rationalDerivative (planeMap (D.gj 2)*V))
+      (2*D.k i-4:ℕ)≤ ord x (rationalDerivative (planeMap (D.gj 2)*V))
     rw [v,←mul_div_assoc,←map_mul]
     exact rational_derivative_contact_of_dvd x (D.gj 2*U) δ dn (derivative_comp_square _) _ da
   · change rationalDerivative (planeMap (D.gj 1)*V)=0 ∨
-      (2*D.k i-2:ℕ)≤ord x (rationalDerivative (planeMap (D.gj 1)*V))
+      (2*D.k i-2:ℕ)≤ ord x (rationalDerivative (planeMap (D.gj 1)*V))
     rw [v,←mul_div_assoc,←map_mul]
     exact rational_derivative_contact_of_dvd x (D.gj 1*U) δ dn (derivative_comp_square _) _ db
 
@@ -671,14 +671,14 @@ theorem native_shifted_slope_contact {D : KerD45Data} (i : I) :
   rw [shift]
   exact (D.local_biMult_f0_f1 i).2 n 0 (by omega)
 
-theorem native_high_shifted_wronskian_orders {D : KerD45Data} (i : I) (hi : 2≤D.k i)
+theorem native_high_shifted_wronskian_orders {D : KerD45Data} (i : I) (hi : 2≤ D.k i)
     (p q r : K[X]) (p2 : p^2=(D.gj 2*D.gj 0).derivative)
     (q2 : q^2=(D.gj 2*D.gj 1).derivative) (r2 : r^2=(D.gj 1*D.gj 0).derivative) :
     let x := BinaryIRSProfile.domain i
     let y := C (D.y i)
     let P := p+q*y
     let R := r+q*y^2
-    (P=0 ∨ 1≤P.rootMultiplicity x) ∧ (R=0 ∨ 1≤R.rootMultiplicity x) := by
+    (P=0 ∨ 1≤ P.rootMultiplicity x) ∧ (R=0 ∨ 1≤ R.rootMultiplicity x) := by
   let x := BinaryIRSProfile.domain i
   let y := C (D.y i)
   let P := p+q*y
@@ -686,7 +686,7 @@ theorem native_high_shifted_wronskian_orders {D : KerD45Data} (i : I) (hi : 2≤
   let c := D.f1.eval y
   obtain ⟨pe,re⟩ := native_shifted_wronskians p q r y p2 q2 r2
   have cost (a u : K[X]) (u2 : u^2=(a*c).derivative) :
-      u=0 ∨ 1≤u.rootMultiplicity x := by
+      u=0 ∨ 1≤ u.rootMultiplicity x := by
     by_cases un : u=0
     · exact Or.inl un
     have dn : (a*c).derivative≠0 := fun z => pow_ne_zero 2 un (u2.trans z)
@@ -703,10 +703,10 @@ theorem native_high_shifted_p_order_at_pole {D : KerD45Data} {S : KerD45Syzygy D
     (data : NativeNonzeroSquareData S p q r)
     (qn : q≠0) (p2 : p^2=(D.gj 2*D.gj 0).derivative)
     (q2 : q^2=(D.gj 2*D.gj 1).derivative) (r2 : r^2=(D.gj 1*D.gj 0).derivative)
-    (i : I) (hi : 2≤D.k i) (small : D.k i≤3)
+    (i : I) (hi : 2≤ D.k i) (small : D.k i≤3)
     (pole : ord (BinaryIRSProfile.domain i) data.polar<0) :
     let P := p+q*C (D.y i)
-    P=0 ∨ 2≤P.rootMultiplicity (BinaryIRSProfile.domain i) := by
+    P=0 ∨ 2≤ P.rootMultiplicity (BinaryIRSProfile.domain i) := by
   let x := BinaryIRSProfile.domain i
   let y := C (D.y i)
   let P := p+q*y
@@ -724,7 +724,7 @@ theorem native_high_shifted_p_order_at_pole {D : KerD45Data} {S : KerD45Syzygy D
   by_cases pn : P=0
   · exact Or.inl pn
   have Pmin := (native_high_shifted_wronskian_orders i hi p q r p2 q2 r2).1.resolve_left pn
-  change 1≤P.rootMultiplicity x at Pmin
+  change 1≤ P.rootMultiplicity x at Pmin
   have loc : Ndom.rootMultiplicity x=1 := by
     obtain ⟨_,_,_,_,_,_,_,_,_,_,loc,_⟩ := Ndom_decomp
     exact loc i
@@ -735,7 +735,7 @@ theorem native_high_shifted_p_order_at_pole {D : KerD45Data} {S : KerD45Syzygy D
     unfold V P
     simp only [map_add,map_mul]
     linear_combination (planeMap q*planeMap y)*CharTwo.two_eq_zero (R:=E)
-  have h : planeMap P=0 ∨ ord x (planeMap Ndom)+ord x data.polar<ord x (planeMap P) := by
+  have h : planeMap P=0 ∨ ord x (planeMap Ndom)+ord x data.polar< ord x (planeMap P) := by
     right
     rw [ord_algebraMap,ord_algebraMap,loc]
     omega
@@ -751,15 +751,15 @@ theorem native_high_shifted_p_order_at_pole {D : KerD45Data} {S : KerD45Syzygy D
   have cm := mixed_wronskian_contact x (D.gj 2) c U δ P (2*D.k i-4) (2*D.k i)
     un dn pn Py da dc
   rw [←v] at cm
-  have cmin : 2*D.k i-1≤c.rootMultiplicity x :=
+  have cmin : 2*D.k i-1≤ c.rootMultiplicity x :=
     (le_rootMultiplicity_iff cn).mpr (native_shifted_slope_contact i)
   rw [vo,ord_algebraMap,ord_algebraMap,loc] at cm
-  have lower : (3:ℤ)≤min (((D.gj 2).rootMultiplicity x:ℤ)+(2*D.k i:ℕ))
+  have lower : (3:ℤ)≤ min (((D.gj 2).rootMultiplicity x:ℤ)+(2*D.k i:ℕ))
       ((c.rootMultiplicity x:ℤ)+(2*D.k i-4:ℕ)) := by
     apply le_min <;> omega
   have main := lower.trans cm
   refine Or.inr ?_
-  change 2≤P.rootMultiplicity x
+  change 2≤ P.rootMultiplicity x
   omega
 
 

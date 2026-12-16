@@ -670,12 +670,12 @@ def allowance (m B W D q H cap : ℕ) (c : CapWitness) : Bool :=
   if c.useP64 then
     let mb := max (4*W/1048575) (4*B)
     checkSideP64 1 m B W D q c &&
-    decide ((c.Cd+mb+B+1)*H+(c.Cd+mb+B)*q*B+c.Ch*B≤cap)
+    decide ((c.Cd+mb+B+1)*H+(c.Cd+mb+B)*q*B+c.Ch*B≤ cap)
   else
-    let den := 1479141-1048575
+    let den := 1479061-1048575
     let num := 2097152-1048575
     let psi := 1+(2*1048575-1)*(2*B-1)+2*(B-(2*1048575+1))
-    decide (1≤B ∧ (((2*B-1)*den+num*psi)*H+num*q*B+q*(2097152-1048575-1)*B*den ≤ cap*den))
+    decide (1≤ B ∧ (((2*B-1)*den+num*psi)*H+num*q*B+q*(2097152-1048575-1)*B*den ≤ cap*den))
 
 
 end Binary6407NativeCaps
@@ -919,7 +919,7 @@ def buildT4ARows (br : T4ABranch) (cLoNum cLoDen cHiNum cHiDen loGNum loGDen hiG
 /-! ### Part 2: Table 4B (84 `K ≠ 0` branches, `nv = 49, ic = 48`) -/
 
 /-- Branch tag for Table 4B (`2 × 2 × 3 × 7 = 84` branches):
-- `rGt`: `false = "r<=d+0.5"`, `true = "r>d+0.5"`
+- `rGt`: `false = "r<=d+0.5"`, `true = "r> d+0.5"`
 - `vCancel`: `false = "V_no_cancel"`, `true = "V_cancel"`
 - `q1Case`: `0 = "D8g0"`, `1 = "D4r2g2"`, `2 = "r4g4"`
 - `odeCase`:

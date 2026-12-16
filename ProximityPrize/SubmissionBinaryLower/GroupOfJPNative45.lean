@@ -74,8 +74,8 @@ theorem improved_simple45 {A f : F} (hu : u≠0) (us : p.ord u=1) (hg : g s u≠
     (hn : A≠0) (az : p.ord A=0) (fn : f≠0) (fp : f+1≠0)
     (hf : g s u=u/f) (unit : p.ord f=0) :
     (psiV s u A≠0 →
-       (2≤p.ord (f+1) → 1≤p.ord (psiV s u A)) ∧ (3≤p.ord (f+1) → 6≤p.ord (psiV s u A))) ∧
-    (auxV s u A≠0 → 3≤p.ord (f+1) → 4≤p.ord (auxV s u A)) := by
+       (2≤ p.ord (f+1) → 1≤ p.ord (psiV s u A)) ∧ (3≤ p.ord (f+1) → 6≤ p.ord (psiV s u A))) ∧
+    (auxV s u A≠0 → 3≤ p.ord (f+1) → 4≤ p.ord (auxV s u A)) := by
   have gp : p.ord (g s u)=1 := by rw [hf,p.div hu fn,us,unit]; omega
   have lb : p.lb (g s u+u) (1+p.ord (f+1)) := by
     right
@@ -83,7 +83,7 @@ theorem improved_simple45 {A f : F} (hu : u≠0) (us : p.ord u=1) (hg : g s u≠
       p.div (mul_ne_zero hu fp) fn,p.mul hu fp,us,unit]
     omega
   have bound := improved_near45 p s u hu us (p.ord (f+1)) lb
-  have pay {n : ℤ} (h : p.lb (raw s u) n) (nz : psiV s u A≠0) : n-6≤p.ord (psiV s u A) := by
+  have pay {n : ℤ} (h : p.lb (raw s u) n) (nz : psiV s u A≠0) : n-6≤ p.ord (psiV s u A) := by
     have d := (((p.power_lb hn 10).mul h).div (mul_ne_zero (pow_ne_zero 4 hu) (pow_ne_zero 2 hg))).resolve_left nz
     rw [p.mul (pow_ne_zero 4 hu) (pow_ne_zero 2 hg),p.pow hu,p.pow hg,us,gp,az] at d
     unfold psiV
@@ -525,9 +525,9 @@ def Trial.ZeroE45 (J e : F[X]) (f : E) : Prop :=
 
 def Trial.HigherE45 (k : Trial) (m b ν T : ℤ) : Prop :=
   Higher42 k m b ν T ∧
-  (k=.psi → m=1 → (b=6 → 0≤T) ∧ (b=3 → -3≤T)) ∧
-  (k=.psi → m=1 → b=0 → (2≤ν → 1≤T) ∧ (3≤ν → 6≤T)) ∧
-  (k=.aux → m=1 → b=0 → 3≤ν → 7≤T)
+  (k=.psi → m=1 → (b=6 → 0≤ T) ∧ (b=3 → -3≤ T)) ∧
+  (k=.psi → m=1 → b=0 → (2≤ν → 1≤ T) ∧ (3≤ν → 6≤ T)) ∧
+  (k=.aux → m=1 → b=0 → 3≤ν → 7≤ T)
 
 theorem Trial.HigherE45.forget {k : Trial} {m b ν T : ℤ}
     (h : HigherE45 k m b ν T) : HigherE45 k m b 0 T :=

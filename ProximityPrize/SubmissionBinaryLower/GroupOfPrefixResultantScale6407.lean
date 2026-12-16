@@ -32,11 +32,11 @@ theorem JetTree.entries_singleton_weight {h : ℕ} (t : JetTree K[X] h) :
     · obtain ⟨c,_,hc⟩ := List.mem_flatMap.mp mem
       obtain ⟨d,hd,rfl⟩ := List.mem_map.mp hc
       have p := entries_nonempty_key c d hd
-      have l : 0<d.1.length := List.length_pos_iff.mpr p
+      have l : 0< d.1.length := List.length_pos_iff.mpr p
       simp only [List.length_cons] at one
       omega
 
-private theorem list_sum_map_flatMap {A B : Type*} (f : A→List B) (g : B→ℕ) (l : List A) :
+private theorem list_sum_map_flatMap {A B : Type*} (f : A→ List B) (g : B→ℕ) (l : List A) :
     ((l.flatMap f).map g).sum=(l.map (fun a => ((f a).map g).sum)).sum := by
   induction l with
   | nil => rfl
@@ -63,7 +63,7 @@ private theorem singleton_entries {h : ℕ} (t : JetTree K[X] h) :
         apply List.map_congr_left
         intro e he
         have ne := JetTree.entries_nonempty_key c e he
-        have l : 0<e.1.length := List.length_pos_iff.mpr ne
+        have l : 0< e.1.length := List.length_pos_iff.mpr ne
         change (if e.1.length+1=1 then e.2 else 0)=0
         rw [if_neg (by omega)]
       rw [e]
@@ -73,7 +73,7 @@ private theorem singleton_entries {h : ℕ} (t : JetTree K[X] h) :
 
 theorem JetTree.second_key_mass {h : ℕ} (t : JetTree K[X] h)
     (ad : t.admissible (evalRingHom 0 : K[X]→+*K)) :
-    (t.entries.map (fun e => if e.1.length=2 then e.2 else 0)).sum≤t.mass := by
+    (t.entries.map (fun e => if e.1.length=2 then e.2 else 0)).sum≤ t.mass := by
   cases h with
   | zero => simp [JetTree.entries,JetTree.mass]
   | succ h =>
@@ -99,7 +99,7 @@ theorem JetTree.second_key_mass {h : ℕ} (t : JetTree K[X] h)
 
 theorem JetTree.entries_weight_le {h : ℕ} (t : JetTree K[X] h)
     (ad : t.admissible (evalRingHom 0 : K[X]→+*K)) :
-    ∀ e∈t.entries,e.2≤t.mass := by
+    ∀ e∈t.entries,e.2≤ t.mass := by
   induction h with
   | zero =>
     intro e he
@@ -138,7 +138,7 @@ noncomputable def eventCost (L : List (Event K)) : ℕ := (L.map (fun e => e.2^2
 noncomputable def eventReward (L : List (Event K)) (P : K[X]) : ℕ :=
   (L.map (fun e => if keyMatches e.1 P then e.2 else 0)).sum
 
-private theorem sum_map_flatMap {A B : Type*} (L : List A) (f : A→List B) (g : B→ℕ) :
+private theorem sum_map_flatMap {A B : Type*} (L : List A) (f : A→ List B) (g : B→ℕ) :
     ((L.flatMap f).map g).sum=(L.map (fun a => ((f a).map g).sum)).sum := by
   induction L with
   | nil => rfl
@@ -147,15 +147,15 @@ private theorem sum_map_flatMap {A B : Type*} (L : List A) (f : A→List B) (g :
 structure LocalReceipt (B : ℕ) (p q : BiPoly K) (d e : ℕ) where
   events : List (Event K)
   distinct : events.Pairwise (fun x y => x.1≠y.1)
-  positive : ∀ x∈events,0<x.2
+  positive : ∀ x∈events,0< x.2
   nonemptyKey : ∀ x∈events,x.1≠[]
   spend : (Polynomial.X:K[X])^(eventCost events)∣resultant p q d e
-  earn : ∀ s : K[X],p.eval s≠0 → commonEvalOrder p q s≤B →
+  earn : ∀ s : K[X],p.eval s≠0 → commonEvalOrder p q s≤ B →
     eventReward events s=commonEvalOrder p q s
-  weightUpper : ∀ j∈events,j.2≤max d e
+  weightUpper : ∀ j∈events,j.2≤ max d e
 
 theorem local_receipt [Infinite K] (B : ℕ) (p q : BiPoly K) (d e : ℕ)
-    (dp : 0<d) (ep : 0<e) (pd : p.natDegree≤d) (qd : q.natDegree≤e)
+    (dp : 0< d) (ep : 0< e) (pd : p.natDegree≤ d) (qd : q.natDegree≤ e)
     (pn : p≠0) (qn : q≠0) (prim : residue p≠0 ∨ residue q≠0) :
     Nonempty (LocalReceipt B p q d e) := by
   obtain ⟨cap,hcap,Er,spend⟩ := extract_local_budget_roots B p q d e dp ep pd qd pn qn prim
@@ -245,7 +245,7 @@ section Coeff
 variable {K : Type*} [Field K]
 
 def WeightedCap (w W : ℕ) (Q : BiPoly K) : Prop :=
-  ∀ j,Q.coeff j≠0 → (Q.coeff j).natDegree+j*w≤W
+  ∀ j,Q.coeff j≠0 → (Q.coeff j).natDegree+j*w≤ W
 
 noncomputable def infinityChart (w W : ℕ) (Q : BiPoly K) : BiPoly K :=
   ∑ j∈Finset.range (Q.natDegree+1),monomial j (reflect (W-j*w) (Q.coeff j))
@@ -259,26 +259,26 @@ theorem infinity_coeff (w W : ℕ) (Q : BiPoly K) (j : ℕ) :
   · intro i _ ne
     simp [ne]
   · intro out
-    have lt : Q.natDegree<j := by
+    have lt : Q.natDegree< j := by
       by_contra! h
       exact out (Finset.mem_range.mpr (by omega))
     rw [coeff_eq_zero_of_natDegree_lt lt,reflect_zero]
     simp
 
 theorem infinity_ordinate (w W : ℕ) (Q : BiPoly K) :
-    (infinityChart w W Q).natDegree≤Q.natDegree := by
+    (infinityChart w W Q).natDegree≤ Q.natDegree := by
   apply natDegree_le_iff_coeff_eq_zero.mpr
   intro j hj
   rw [infinity_coeff,coeff_eq_zero_of_natDegree_lt hj,reflect_zero]
 
-private theorem reflect_sum {I : Type*} (s : Finset I) (W : ℕ) (f : I→K[X]) :
+private theorem reflect_sum {I : Type*} (s : Finset I) (W : ℕ) (f : I→ K[X]) :
     reflect W (∑ i∈s,f i)=∑ i∈s,reflect W (f i) := by
   induction s using Finset.induction_on with
   | empty => simp only [Finset.sum_empty,reflect_zero]
   | @insert a s h ih =>
     rw [Finset.sum_insert h,reflect_add,ih,Finset.sum_insert h]
 
-private theorem reflect_pow (p : K[X]) (w n : ℕ) (hp : p.natDegree≤w) :
+private theorem reflect_pow (p : K[X]) (w n : ℕ) (hp : p.natDegree≤ w) :
     reflect (n*w) (p^n)=(reflect w p)^n := by
   induction n with
   | zero => simp [reflect_C]
@@ -286,13 +286,13 @@ private theorem reflect_pow (p : K[X]) (w n : ℕ) (hp : p.natDegree≤w) :
     rw [Nat.succ_mul,pow_succ,reflect_mul _ _ (natDegree_pow_le_of_le _ hp) hp,ih,pow_succ]
 
 private theorem eval_sum {R : Type*} [CommSemiring R] (Q : R[X]) (v : R) (s : ℕ)
-    (h : Q.natDegree≤s) : Q.eval v=∑ j∈Finset.range (s+1),Q.coeff j*v^j := by
+    (h : Q.natDegree≤ s) : Q.eval v=∑ j∈Finset.range (s+1),Q.coeff j*v^j := by
   unfold Polynomial.eval
   simpa only [RingHom.id_apply] using
     Q.eval₂_eq_sum_range' (RingHom.id R) (Nat.lt_succ_of_le h) v
 
 theorem infinity_eval (w W : ℕ) (Q : BiPoly K) (P : K[X])
-    (hp : P.natDegree≤w) (cap : WeightedCap w W Q) :
+    (hp : P.natDegree≤ w) (cap : WeightedCap w W Q) :
     (infinityChart w W Q).eval (reflect w P)=reflect W (Q.eval P) := by
   rw [eval_sum _ _ Q.natDegree (infinity_ordinate w W Q),eval_sum Q P Q.natDegree le_rfl,reflect_sum]
   apply Finset.sum_congr rfl
@@ -305,7 +305,7 @@ theorem infinity_eval (w W : ℕ) (Q : BiPoly K) (P : K[X])
   rw [reflect_mul _ _ (by omega) (natDegree_pow_le_of_le _ hp),reflect_pow _ _ _ hp]
 
 theorem eval_degree_le_of_cap (w W : ℕ) (Q : BiPoly K) (P : K[X])
-    (hp : P.natDegree≤w) (cap : WeightedCap w W Q) : (Q.eval P).natDegree≤W := by
+    (hp : P.natDegree≤ w) (cap : WeightedCap w W Q) : (Q.eval P).natDegree≤ W := by
   rw [eval_sum Q P Q.natDegree le_rfl]
   apply natDegree_sum_le_of_forall_le
   intro j _
@@ -313,20 +313,20 @@ theorem eval_degree_le_of_cap (w W : ℕ) (Q : BiPoly K) (P : K[X])
   · simp [e]
   exact natDegree_mul_le.trans ((Nat.add_le_add_left (natDegree_pow_le_of_le j hp) _).trans (cap j e))
 
-theorem reflection_order (P : K[X]) (W : ℕ) (pn : P≠0) (pw : P.natDegree≤W) :
+theorem reflection_order (P : K[X]) (W : ℕ) (pn : P≠0) (pw : P.natDegree≤ W) :
     rootMultiplicity 0 (reflect W P)=W-P.natDegree := by
   have rn : reflect W P≠0 := fun e => pn (reflect_eq_zero_iff.mp e)
-  have lower : W-P.natDegree≤rootMultiplicity 0 (reflect W P) := by
+  have lower : W-P.natDegree≤ rootMultiplicity 0 (reflect W P) := by
     apply (le_rootMultiplicity_iff rn).mpr
     simp only [C_0,sub_zero]
     apply X_pow_dvd_iff.mpr
     intro i il
     rw [coeff_reflect,revAt_le (by omega)]
     exact coeff_eq_zero_of_natDegree_lt (by omega)
-  have upper : rootMultiplicity 0 (reflect W P)≤W-P.natDegree := by
+  have upper : rootMultiplicity 0 (reflect W P)≤ W-P.natDegree := by
     by_contra! high
     have dvd := (le_rootMultiplicity_iff rn).mp
-      (show W-P.natDegree+1≤rootMultiplicity 0 (reflect W P) by omega)
+      (show W-P.natDegree+1≤ rootMultiplicity 0 (reflect W P) by omega)
     simp only [C_0,sub_zero] at dvd
     have zero := (X_pow_dvd_iff.mp dvd) (W-P.natDegree) (by omega)
     rw [coeff_reflect,revAt_le (by omega),show W-(W-P.natDegree)=P.natDegree by omega,
@@ -347,13 +347,13 @@ private theorem coeff_euler (P : K[X]) (i : ℕ) :
     rw [mul_comm,coeff_mul_X,coeff_derivative]
     simp
 
-theorem derivative_at_infinity (P : K[X]) (w : ℕ) (wpos : 0<w) (hp : P.natDegree≤w) :
+theorem derivative_at_infinity (P : K[X]) (w : ℕ) (wpos : 0< w) (hp : P.natDegree≤ w) :
     reflect (w-1) P.derivative=C (w:K)*reflect w P+X*(reflect w P).derivative := by
   apply Polynomial.ext
   intro i
   rw [coeff_add,coeff_C_mul,coeff_euler,coeff_reflect,coeff_reflect]
-  by_cases il : i<w
-  · rw [revAt_le il.le,revAt_le (by omega : i≤w-1),coeff_derivative]
+  by_cases il : i< w
+  · rw [revAt_le il.le,revAt_le (by omega : i≤ w-1),coeff_derivative]
     rw [show w-1-i+1=w-i by omega]
     have num : ((((w-1-i):ℕ):K)+1)=(w:K)+(i:K) := by
       have e : w-1-i+1+i=w := by omega
@@ -372,8 +372,8 @@ theorem derivative_at_infinity (P : K[X]) (w : ℕ) (wpos : 0<w) (hp : P.natDegr
 
 /-- The section at infinity is polynomial, and the quotient of the two
 evaluated equations is the regular contact expression. -/
-theorem infinity_graph (w H : ℕ) (wpos : 0<w) (f h : BiPoly K) (P : K[X])
-    (hp : P.natDegree≤w) (fc : WeightedCap w (H+(w-1)) f) (hc : WeightedCap w H h)
+theorem infinity_graph (w H : ℕ) (wpos : 0< w) (f h : BiPoly K) (P : K[X])
+    (hp : P.natDegree≤ w) (fc : WeightedCap w (H+(w-1)) f) (hc : WeightedCap w H h)
     (root : f.eval P=h.eval P*P.derivative) :
     let P' := reflect w P
     (infinityChart w (H+(w-1)) f).eval P'=
@@ -404,8 +404,8 @@ local notation (priority := high) "X" => Polynomial.X
 variable {K : Type*} [Field K] [CharP K 2]
 
 theorem commonEvalOrder_powers (v w : BiPoly K) (u : K[X]) (nz : v.eval u≠0) (i : ℕ) :
-    i≤commonEvalOrder v w u ↔ X^i∣v.eval u ∧ X^i∣w.eval u := by
-  have e (p : K[X]) (pn : p≠0) : i≤rootMultiplicity 0 p ↔ X^i∣p := by
+    i≤ commonEvalOrder v w u ↔ X^i∣v.eval u ∧ X^i∣w.eval u := by
+  have e (p : K[X]) (pn : p≠0) : i≤ rootMultiplicity 0 p ↔ X^i∣p := by
     simpa only [C_0,sub_zero] using (le_rootMultiplicity_iff (n := i) (a := 0) pn)
   unfold commonEvalOrder
   by_cases z : w.eval u=0
@@ -434,11 +434,11 @@ theorem regular_opening_reward (f h V W : BiPoly K) (P : K[X]) (x y : K)
     intro hf
     rw [hf,mul_zero] at v
     exact nz ((taylorEquiv x).injective (by simpa using v.symm))
-  have cond (j : ℕ) : j≤commonEvalOrder V W U ↔ j+3≤rootMultiplicity x (h.eval P) := by
+  have cond (j : ℕ) : j≤ commonEvalOrder V W U ↔ j+3≤ rootMultiplicity x (h.eval P) := by
     rw [commonEvalOrder_powers V W U vn,each,taylor_power_dvd]
     exact (le_rootMultiplicity_iff nz).symm
   have lo := (cond (commonEvalOrder V W U)).mp le_rfl
-  have hi : rootMultiplicity x (h.eval P)≤commonEvalOrder V W U+3 := by
+  have hi : rootMultiplicity x (h.eval P)≤ commonEvalOrder V W U+3 := by
     by_contra! g
     exact (Nat.not_succ_le_self _) ((cond (commonEvalOrder V W U+1)).mpr (by omega))
   exact ⟨U,u,vn,by omega⟩

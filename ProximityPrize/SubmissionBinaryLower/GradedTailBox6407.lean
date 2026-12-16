@@ -13,11 +13,11 @@ set_option autoImplicit false
 /-- Count a tail constraint by adding free multiplier columns. Injective
 multiplication rules out a nonzero kernel vector with zero source. -/
 theorem exists_source_with_multipliers {K I J B : Type*} [Field K] [Fintype I] [Fintype J] [Fintype B]
-    (source : (I→K)→ₗ[K](J→K)) (multipliers : (B→K)→ₗ[K](J→K))
+    (source : (I→ K)→ₗ[K](J→ K)) (multipliers : (B→ K)→ₗ[K](J→ K))
     (injective : Function.Injective multipliers)
     (surplus : Fintype.card J < Fintype.card I+Fintype.card B) :
-    ∃ u : I→K,u≠0 ∧ ∃ v : B→K,source u=multipliers v := by
-  let L : (I⊕B→K)→ₗ[K](J→K) :=
+    ∃ u : I→ K,u≠0 ∧ ∃ v : B→ K,source u=multipliers v := by
+  let L : (I⊕B→ K)→ₗ[K](J→ K) :=
     { toFun := fun v => source (fun i => v (.inl i))-multipliers (fun b => v (.inr b))
       map_add' := by
         intro a b
@@ -30,7 +30,7 @@ theorem exists_source_with_multipliers {K I J B : Type*} [Field K] [Fintype I] [
         change source (a • fun i => v (.inl i))-multipliers (a • fun b => v (.inr b)) = _
         rw [map_smul,map_smul,smul_sub]
         rfl }
-  have count : Fintype.card J<Fintype.card (I⊕B) := by simpa only [Fintype.card_sum] using surplus
+  have count : Fintype.card J< Fintype.card (I⊕B) := by simpa only [Fintype.card_sum] using surplus
   obtain ⟨w,hn,eq⟩ := exists_ne_zero_ker_linearMap L count
   let u (i : I) := w (.inl i)
   let v (b : B) := w (.inr b)
@@ -61,7 +61,7 @@ set_option autoImplicit false
 variable {K : Type*} [Field K]
 
 def InBox (P : Polynomial K[X]) (D H : ℕ) : Prop :=
-  P.natDegree≤D ∧ ∀ j,(P.coeff j).natDegree≤H
+  P.natDegree≤ D ∧ ∀ j,(P.coeff j).natDegree≤ H
 
 abbrev Box (D H : ℕ) := Fin (D+1) × Fin (H+1)
 
@@ -85,10 +85,10 @@ theorem box_pow {P : Polynomial K[X]} {D H : ℕ} (p : InBox P D H) (e : ℕ) :
   | succ e ih =>
     simpa only [pow_succ,Nat.succ_mul] using box_mul ih p
 
-noncomputable def decode {D H : ℕ} (v : Box D H→K) : Polynomial K[X] :=
+noncomputable def decode {D H : ℕ} (v : Box D H→ K) : Polynomial K[X] :=
   ∑ j : Fin (D+1), monomial j.val (∑ a : Fin (H+1), monomial a.val (v (j,a)))
 
-private theorem decode_coeff {D H : ℕ} (v : Box D H→K) (j : Fin (D+1)) (a : Fin (H+1)) :
+private theorem decode_coeff {D H : ℕ} (v : Box D H→ K) (j : Fin (D+1)) (a : Fin (H+1)) :
     ((decode v).coeff j.val).coeff a.val=v (j,a) := by
   classical
   unfold decode
@@ -104,7 +104,7 @@ private theorem decode_coeff {D H : ℕ} (v : Box D H→K) (j : Fin (D+1)) (a : 
     simp [coeff_monomial,Finsupp.single_apply,h]
   · exact fun n => (n (Finset.mem_univ _)).elim
 
-theorem decode_box {D H : ℕ} (v : Box D H→K) : InBox (decode v) D H := by
+theorem decode_box {D H : ℕ} (v : Box D H→ K) : InBox (decode v) D H := by
   constructor
   · unfold decode
     apply natDegree_sum_le_of_forall_le
@@ -128,11 +128,11 @@ private theorem boxed_ext {D H : ℕ} {P Q : Polynomial K[X]}
     P=Q := by
   apply Polynomial.ext
   intro j
-  by_cases high : D<j
+  by_cases high : D< j
   · rw [coeff_eq_zero_of_natDegree_lt (p.1.trans_lt high),coeff_eq_zero_of_natDegree_lt (q.1.trans_lt high)]
   apply Polynomial.ext
   intro a
-  by_cases h : H<a
+  by_cases h : H< a
   · rw [coeff_eq_zero_of_natDegree_lt ((p.2 j).trans_lt h),coeff_eq_zero_of_natDegree_lt ((q.2 j).trans_lt h)]
   exact same ⟨j,by omega⟩ ⟨a,by omega⟩
 
@@ -143,7 +143,7 @@ theorem decode_injective (D H : ℕ) : Function.Injective (decode (K:=K) (D:=D) 
   rw [←decode_coeff a j i,←decode_coeff b j i,equal]
 
 noncomputable def mulRows (T : Polynomial K[X]) (D H d h : ℕ) :
-    (Box D H→K)→ₗ[K](Box (D+d) (H+h)→K) where
+    (Box D H→ K)→ₗ[K](Box (D+d) (H+h)→ K) where
   toFun v i := ((decode v*T).coeff i.1.val).coeff i.2.val
   map_add' a b := by
     have eq : decode (a+b)=decode a+decode b := by
@@ -171,7 +171,7 @@ theorem mulRows_injective (T : Polynomial K[X]) (D H d h : ℕ) (nz : T≠0) (ca
 
 /-- Row count minus the number of free multiplier columns is at most
 the sum of the ordinate and seed strips. -/
-theorem rectangle_deficit (D H d h : ℕ) (dd : d≤D) (hh : h≤H) :
+theorem rectangle_deficit (D H d h : ℕ) (dd : d≤ D) (hh : h≤ H) :
     (D+1)*(H+1)≤((D-d+1)*(H-h+1))+d*(H+1)+h*(D+1) := by
   obtain ⟨a,rfl⟩ := Nat.exists_eq_add_of_le dd
   obtain ⟨b,rfl⟩ := Nat.exists_eq_add_of_le hh
@@ -179,17 +179,17 @@ theorem rectangle_deficit (D H d h : ℕ) (dd : d≤D) (hh : h≤H) :
   nlinarith only [Nat.zero_le (d*h)]
 
 theorem exists_interpolant_with_tail_boxes {I J L : Type*} [Fintype I] [Fintype J] [Fintype L]
-    (ord : (I→K)→ₗ[K](J→K)) (jet : L→(I→K)→ₗ[K]Polynomial K[X])
-    (tail : L→Polynomial K[X]) (D H d h : L→ℕ)
+    (ord : (I→ K)→ₗ[K](J→ K)) (jet : L→(I→ K)→ₗ[K]Polynomial K[X])
+    (tail : L→ Polynomial K[X]) (D H d h : L→ℕ)
     (ne : ∀ j,tail j≠0) (cap : ∀ j,InBox (tail j) (d j) (h j))
     (jets : ∀ j u,InBox (jet j u) (D j+d j) (H j+h j))
     (surplus : Fintype.card J+(∑ j,(D j+d j+1)*(H j+h j+1)) <
       Fintype.card I+(∑ j,(D j+1)*(H j+1))) :
-    ∃ u : I→K,u≠0 ∧ ord u=0 ∧ ∀ j,tail j∣jet j u := by
+    ∃ u : I→ K,u≠0 ∧ ord u=0 ∧ ∀ j,tail j∣jet j u := by
   classical
   let Rows := J ⊕ (Σ j : L,Box (D j+d j) (H j+h j))
   let Extras := Σ j : L,Box (D j) (H j)
-  let left : (I→K)→ₗ[K](Rows→K) :=
+  let left : (I→ K)→ₗ[K](Rows→ K) :=
     { toFun := fun u r => match r with
         | .inl j => ord u j
         | .inr ⟨j,a⟩ => ((jet j u).coeff a.1.val).coeff a.2.val
@@ -199,7 +199,7 @@ theorem exists_interpolant_with_tail_boxes {I J L : Type*} [Fintype I] [Fintype 
       map_smul' := fun c u => by
         funext r
         cases r <;> simp [Polynomial.coeff_smul] }
-  let right : (Extras→K)→ₗ[K](Rows→K) :=
+  let right : (Extras→ K)→ₗ[K](Rows→ K) :=
     { toFun := fun u r => match r with
         | .inl _ => 0
         | .inr ⟨j,a⟩ => mulRows (tail j) (D j) (H j) (d j) (h j) (fun b => u ⟨j,b⟩) a
@@ -228,14 +228,14 @@ theorem exists_interpolant_with_tail_boxes {I J L : Type*} [Fintype I] [Fintype 
       funext b
       exact congrFun e (.inr ⟨j,b⟩)
     exact congrFun ((mulRows_injective (tail j) (D j) (H j) (d j) (h j) (ne j) (cap j)) equal) a
-  have cards : Fintype.card Rows<Fintype.card I+Fintype.card Extras := by
+  have cards : Fintype.card Rows< Fintype.card I+Fintype.card Extras := by
     simpa only [Rows,Extras,Fintype.card_sum,Fintype.card_sigma,Fintype.card_prod,Fintype.card_fin] using surplus
   obtain ⟨u,hu,v,eq⟩ := B6407GradedTailDimension.exists_source_with_multipliers left right inj cards
   refine ⟨u,hu,?_,?_⟩
   · funext j
     exact congrFun eq (.inl j)
   · intro j
-    let b : Box (D j) (H j)→K := fun a => v ⟨j,a⟩
+    let b : Box (D j) (H j)→ K := fun a => v ⟨j,a⟩
     have equal : jet j u=decode b*tail j := by
       apply boxed_ext (jets j u) (box_mul (decode_box b) (cap j))
       intro k a

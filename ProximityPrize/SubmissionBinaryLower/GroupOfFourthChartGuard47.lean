@@ -1,260 +1,10 @@
-import ProximityPrize.SubmissionBinaryLower.GroupOfFourthLinearEquiv47
-import ProximityPrize.SubmissionBinaryLower.GroupOfWeightedResultant
-import ProximityPrize.SubmissionBinaryLower.GroupOfExactP0Weight6407
-import ProximityPrize.SubmissionBinaryLower.GroupOfSquarePayment6430
+import ProximityPrize.SubmissionBinaryLower.PackOfFourthOverlay47
+import ProximityPrize.SubmissionBinaryLower.NativeJetProtocol6407
 import ProximityPrize.SubmissionBinaryLower.P64C6Res
 import ProximityPrize.SubmissionBinaryLower.GroupOfP64Light
 import ProximityPrize.SubmissionBinaryLower.B6401KerD2
-
--- Source unit FourthLinearEquivalence47.lean
-section UnitOfFourthLinearEquivalence47
-set_option Elab.async false
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
-open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
-open B6407HomogeneousShear (reduced_coprime)
-open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B6407P0Profile
-open B6407ProfileTowerMinors
-open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open scoped Classical BigOperators
-set_option autoImplicit false
-set_option maxHeartbeats 2400000
-set_option maxRecDepth 6300
-set_option Elab.async false
-local notation "K" => BinaryIRSProfile.Field
-local notation "I" => BinaryIRSProfile.Index
-local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
-local notation (priority := high) "X" => Polynomial.X
-
-variable {D : KerD45Data}
-
-
-
-attribute [local irreducible] Ndom
-set_option maxHeartbeats 900000
-namespace Family47
-open Matrix
-variable {S : Finset K} {q : ℕ} (f : Family47 S q)
-
-theorem linear_equiv47 (hq:q=1∨q=2) (sz:100000000≤ S.card) (hard:f.Hard) (wide:f.Wider)
-    (lin:f.Linear) : ∃ U:Finset K,∃sub:U⊆S,S.card≤ U.card+30000000 ∧ ∃j:(f.restrict sub).LinearJet,∃p:j.Pencil,
-      ∃v:p.Reduced,∀w:(f.restrict sub).Rich, Nonempty (v.Equiv w) := by
-  obtain ⟨U,sub,s,loss,⟨j⟩⟩ := f.linearJet hq sz lin
-  obtain ⟨p⟩ := j.pencil (hard.restrict sub) (by omega)
-  obtain ⟨u⟩ := p.flatFamily (hard.restrict sub) hq s
-  obtain ⟨v⟩ := p.reduced
-  exact ⟨U,sub,loss,j,p,v,fun w => v.equiv w (wide.restrict sub) hq u⟩
-
-end Family47
-
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end UnitOfFourthLinearEquivalence47
-
--- Source unit FourthDeck47.lean
-section UnitOfFourthDeck47
-set_option Elab.async false
-namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
-open Polynomial B6401ContactKerD B6401KerDOrders
-open scoped Classical BigOperators
-set_option autoImplicit false
-set_option maxHeartbeats 3500000
-
-structure Deck (L : Type*) where
-  keys : Finset (List L)
-  wt : List L → ℕ
-  pos : ∀e∈keys,e≠[]
-  unit : ∀e∈keys,9000≤ wt e
-
-variable {L:Type*} [Field L] [CharP L 2]
-
-noncomputable def Deck.cost (d : Deck L) : ℕ := ∑k∈d.keys,(d.wt k)^2
-
-noncomputable def Deck.reward (d : Deck L) (P : L[X]) : ℕ :=
-  ∑k∈d.keys,if keyMatches k P then d.wt k else 0
-
-noncomputable def Deck.count (d : Deck L) (P : L[X]) : ℕ :=
-  ∑k∈d.keys,if keyMatches k P then 1 else 0
-
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix
-end UnitOfFourthDeck47
-
--- Source unit FourthRawDeck47.lean
-section UnitOfFourthRawDeck47
-set_option Elab.async false
-namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
-open Polynomial B6401ContactKerD B6401KerDOrders
-open scoped Classical BigOperators
-set_option autoImplicit false
-set_option maxHeartbeats 3500000
-set_option maxRecDepth 5500
-
-variable {L:Type*} [Field L] [CharP L 2]
-
-theorem raw_deck47 (E:List (Event L)) (distinct:E.Pairwise (fun x y=>x.1≠y.1))
-    (pos:∀e∈E,0< e.2) (nonempty:∀e∈E,e.1≠[]) :
-    ∃ d:Deck L, d.cost=9425^2*eventCost E ∧
-      (∀P:L[X],d.reward P=9425*eventReward E P ∧ d.count P ≤ eventReward E P) ∧
-      (∀k, k∈d.keys ↔ ∃ n,(k,n)∈E) ∧ (∀e∈E,d.wt e.1=9425*e.2) := by
-  induction E with
-  | nil =>
-    refine ⟨⟨∅,fun _=>0,by simp,by simp⟩,?_⟩
-    simp [Deck.cost,Deck.count,Deck.reward,eventReward,eventCost]
-  | cons e E ih =>
-    obtain ⟨diff, rest⟩ := List.pairwise_cons.mp distinct
-    obtain ⟨d,c,r,key,wt⟩ := ih rest (fun j hj => pos j (List.mem_cons_of_mem _ hj))
-      (fun j hj => nonempty j (List.mem_cons_of_mem _ hj))
-    have no : e.1 ∉ d.keys := by
-      intro h
-      obtain ⟨n,hn⟩ := (key e.1).mp h
-      exact diff _ hn rfl
-    let w (k:List L) := if k=e.1 then 9425*e.2 else d.wt k
-    have old (k:List L) (hk:k∈d.keys) : w k=d.wt k := by
-      exact if_neg (by rintro rfl; exact no hk)
-    have new : w e.1 = 9425*e.2 := if_pos rfl
-    have base := pos e (List.mem_cons_self ..)
-    let d' : Deck L := {
-      keys := insert e.1 d.keys
-      wt := w
-      pos := by
-        intro k hk
-        rcases Finset.mem_insert.mp hk with rfl | hk
-        · exact nonempty _ (List.mem_cons_self ..)
-        · exact d.pos _ hk
-      unit := by
-        intro k hk
-        rcases Finset.mem_insert.mp hk with rfl | hk
-        · rw [new]
-          omega
-        · rw [old k hk]
-          exact d.unit _ hk }
-    refine ⟨d',?_,?_,?_,?_⟩
-    · have h : (∑k∈d.keys,(w k)^2)=d.cost :=
-        Finset.sum_congr rfl fun k hk => by rw [old k hk]
-      change (∑k∈insert e.1 d.keys,(w k)^2)=_
-      rw [Finset.sum_insert no,h,new,c]
-      simp only [eventCost,List.map_cons,List.sum_cons]
-      ring
-    · intro P
-      have h : (∑k∈d.keys,if keyMatches k P then w k else 0)=d.reward P :=
-        Finset.sum_congr rfl fun k hk => by rw [old k hk]
-      obtain ⟨rr,dc⟩ := r P
-      have z : eventReward (e::E) P=(if keyMatches e.1 P then e.2 else 0)+eventReward E P := rfl
-      constructor
-      · change (∑k∈insert e.1 d.keys,if keyMatches k P then w k else 0)=_
-        rw [Finset.sum_insert no,h,new,rr,z]
-        split_ifs <;> ring
-      · change (∑k∈insert e.1 d.keys,if keyMatches k P then 1 else 0)≤_
-        rw [Finset.sum_insert no,z]
-        unfold Deck.count at dc
-        split_ifs <;> omega
-    · intro k
-      change k∈insert e.1 d.keys ↔ _
-      rw [Finset.mem_insert,key]
-      constructor
-      · rintro (rfl | ⟨n,hn⟩)
-        · exact ⟨e.2,List.mem_cons_self ..⟩
-        · exact ⟨n,List.mem_cons_of_mem _ hn⟩
-      · rintro ⟨n,hn⟩
-        rcases List.mem_cons.mp hn with he | hn
-        · exact Or.inl (congrArg Prod.fst he)
-        · exact Or.inr ⟨n,hn⟩
-    · intro j hj
-      change w j.1=_
-      rcases List.mem_cons.mp hj with rfl | hj
-      · exact new
-      · exact (old _ ((key j.1).mpr ⟨j.2,hj⟩)).trans (wt _ hj)
-
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix
-end UnitOfFourthRawDeck47
-
--- Source unit FourthOverlay47.lean
-section UnitOfFourthOverlay47
-set_option Elab.async false
-namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
-open Polynomial B6401ContactKerD B6401KerDOrders
-open scoped Classical BigOperators
-set_option autoImplicit false
-set_option maxHeartbeats 3500000
-set_option maxRecDepth 5500
-
-variable {L:Type*} [Field L] [CharP L 2]
-
-namespace Deck
-
-noncomputable def overlay (d e:Deck L) : Deck L where
-  keys := d.keys ∪ e.keys
-  wt := fun k => (if k∈d.keys then d.wt k else 0)+(if k∈e.keys then e.wt k else 0)
-  pos := by
-    intro k hk
-    rcases Finset.mem_union.mp hk with h|h
-    · exact d.pos _ h
-    · exact e.pos _ h
-  unit := by
-    intro k hk
-    rcases Finset.mem_union.mp hk with h|h
-    · rw [if_pos h]
-      exact (d.unit _ h).trans (Nat.le_add_right _ _)
-    · rw [if_pos h]
-      exact (e.unit _ h).trans (Nat.le_add_left _ _)
-
-theorem sum_extend {J:Type*} {s t:Finset J} (h:s⊆t) (f:J→ℕ) :
-    (∑k∈t,if k∈s then f k else 0)=∑k∈s,f k := by
-  rw [← Finset.sum_filter]
-  have u : t.filter (fun k=> k∈s)=s := by
-    ext k
-    exact Finset.mem_filter.trans (and_iff_right_of_imp fun x=>h x)
-  rw [u]
-
-theorem overlay_cost (d e:Deck L) :
-    (d.overlay e).cost=d.cost+e.cost+2*(∑ k∈e.keys, if k∈d.keys then d.wt k*e.wt k else 0) := by
-  unfold cost
-  let t := d.keys ∪ e.keys
-  have a : d.keys⊆t := Finset.subset_union_left
-  have b : e.keys⊆t := Finset.subset_union_right
-  conv_rhs =>
-    rw [←sum_extend a (fun k=>(d.wt k)^2), ←sum_extend b (fun k=>(e.wt k)^2),
-      ←sum_extend b (fun k=>if k∈d.keys then d.wt k*e.wt k else 0),Finset.mul_sum,
-      ←Finset.sum_add_distrib,←Finset.sum_add_distrib]
-  apply Finset.sum_congr rfl
-  intro k _
-  simp only [overlay]
-  split_ifs <;> ring
-
-theorem overlay_reward (d e:Deck L) (P:L[X]) :
-    (d.overlay e).reward P=d.reward P+e.reward P := by
-  unfold reward
-  let t := d.keys ∪ e.keys
-  have a : d.keys⊆t := Finset.subset_union_left
-  have b : e.keys⊆t := Finset.subset_union_right
-  conv_rhs =>
-    rw [←sum_extend a (fun k=>if keyMatches k P then d.wt k else 0),
-      ←sum_extend b (fun k=>if keyMatches k P then e.wt k else 0),←Finset.sum_add_distrib]
-  apply Finset.sum_congr rfl
-  intro k _
-  simp only [overlay]
-  split_ifs <;> ring
-
-theorem overlay_count (d e:Deck L) (P:L[X]) :
-    (d.overlay e).count P≤ d.count P+e.count P := by
-  unfold count
-  let t := d.keys ∪ e.keys
-  have a : d.keys⊆t := Finset.subset_union_left
-  have b : e.keys⊆t := Finset.subset_union_right
-  conv_rhs =>
-    rw [←sum_extend a (fun k=>if keyMatches k P then 1 else 0),
-      ←sum_extend b (fun k=>if keyMatches k P then 1 else 0),←Finset.sum_add_distrib]
-  apply Finset.sum_le_sum
-  intro k hk
-  rcases Finset.mem_union.mp hk with h|h
-  · rw [if_pos h]
-    exact Nat.le_add_right _ _
-  · rw [if_pos h]
-    exact Nat.le_add_left _ _
-
-end Deck
-
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix
-end UnitOfFourthOverlay47
+import ProximityPrize.SubmissionBinaryLower.GroupOfFourthLinearEquiv47
+import ProximityPrize.SubmissionBinaryLower.GroupOfExactP0Weight6407
 
 -- Source unit FourthTip47.lean
 section UnitOfFourthTip47
@@ -393,7 +143,7 @@ variable {L:Type*} [Field L] [CharP L 2]
 namespace Deck
 
 theorem tip_spend [Infinite L] {r:L[X]} (E:ChartEvents r 0) (y:L) (m:ℕ)
-    (first:∀e∈E.entries,e.1=[y]→e.2≤ m)
+    (first:∀e∈E.entries,e.1=[y]→ e.2≤ m)
     (second:(E.entries.map (fun e => if e.1.length=2 ∧ e.1.head?=some y then e.2 else 0)).sum≤ m)
     (d:Deck L) (cost:d.cost=9425^2*eventCost E.entries)
     (key:∀k,k∈d.keys ↔ ∃ n,(k,n)∈E.entries)
@@ -464,11 +214,11 @@ variable {L:Type*} [Field L] [CharP L 2]
 
 theorem low_boost47 [Infinite L] {r:L[X]} (E:ChartEvents r 0) (y:L) (k m:ℕ)
     (low:k≤1) (shape:m=2*k-1 ∨ m=2*k)
-    (first:∀e∈E.entries,e.1=[y]→e.2≤ m)
+    (first:∀e∈E.entries,e.1=[y]→ e.2≤ m)
     (second:(E.entries.map (fun e => if e.1.length=2 ∧ e.1.head?=some y then e.2 else 0)).sum≤ m)
     (U:Finset L) (size:U.card≤ m+1) :
     ∃ d:Deck L,d.cost ≤ 9425^2*eventCost E.entries+(if k=0 then 42256^2/2 else 42256^2+4*42256*9425-42256^2/4) ∧
-    ∀ P:L[X], (m≠1 → P.eval 0=y→P.coeff 1∈U) →
+    ∀ P:L[X], (m≠1 → P.eval 0=y→ P.coeff 1∈U) →
       9425*eventReward E.entries P+(if P.eval 0=y then 42256 else 0)≤ d.reward P ∧ d.count P ≤ eventReward E.entries P+2 := by
   obtain ⟨d,c,rwds,keys,wts⟩:=raw_deck47 E.entries E.distinct E.positive E.nonemptyKey
   let a := if m=0 then 21128 else if m=1 then 42256 else 31692
@@ -512,7 +262,7 @@ set_option maxRecDepth 5500
 local notation (priority := high) "X" => Polynomial.X
 
 variable {L : Type*} [Field L] [CharP L 2] [Infinite L]
-private theorem sum_map_flatMap {A B : Type*} (L : List A) (f : A→List B) (g : B→ℕ) :
+private theorem sum_map_flatMap {A B : Type*} (L : List A) (f : A→ List B) (g : B→ℕ) :
     ((L.flatMap f).map g).sum=(L.map (fun a => ((f a).map g).sum)).sum := by
   induction L with
   | nil => rfl
@@ -573,7 +323,7 @@ private theorem low_rec47 (B : ℕ) (p q : BiPoly L) (d e : ℕ)
     (dp : 0< d) (ep : 0< e) (pd : p.natDegree≤ d) (qd : q.natDegree≤ e)
     (pn : p≠0) (qn : q≠0) (prim : residue p≠0 ∨ residue q≠0) :
     ∀ (y:L) (m:ℕ), (¬OrdinaryOrder (shiftBi 0 y p) (m+1) ∨ ¬OrdinaryOrder (shiftBi 0 y q) (m+1)) →
-    ∃ R : LocalReceipt B p q d e, (∀e∈R.events,e.1=[y]→e.2≤ m) ∧
+    ∃ R : LocalReceipt B p q d e, (∀e∈R.events,e.1=[y]→ e.2≤ m) ∧
       (R.events.map (pair47 y)).sum≤ m := by
   obtain ⟨cap,hcap,Er,spend⟩ := extract_local_budget_roots B p q d e dp ep pd qd pn qn prim
   let E := Er.core
@@ -657,7 +407,7 @@ theorem low_chart47 (B : ℕ) (f h : BiPoly L) (x : L)
     (y:L) (m:ℕ)
     (hm:¬OrdinaryOrder (shiftBi x y f) (m+1) ∨ ¬OrdinaryOrder (shiftBi x y h) (m+1)) :
     ∃ E : ChartEvents (taylor x (resultant f h 5 4)) 0,
-    (∀e∈E.entries,e.1=[y]→e.2≤ m) ∧
+    (∀e∈E.entries,e.1=[y]→ e.2≤ m) ∧
     (E.entries.map (fun e => if e.1.length=2 ∧ e.1.head?=some y then e.2 else 0)).sum≤ m ∧ ∀ P : L[X],
       h.eval P≠0 → f.eval P=h.eval P*P.derivative → rootMultiplicity x (h.eval P)≤ B →
       eventReward E.entries (taylor x P)=rootMultiplicity x (h.eval P) := by
@@ -712,7 +462,7 @@ theorem low_slopes47 (f h : BiPoly L) (x y : L)
     (fo : OrdinaryOrder (shiftBi x y f) m) (ho : OrdinaryOrder (shiftBi x y h) m)
     (exactm : ¬OrdinaryOrder (shiftBi x y f) (m+1) ∨ ¬OrdinaryOrder (shiftBi x y h) (m+1))
     (hodd : ∀j:ℕ,j%2=1→ (shiftBi x y h).coeff j=0)
-    (fodd : ∀a b:ℕ,a%2=1→b%2=1→((shiftBi x y f).coeff b).coeff a=0) :
+    (fodd : ∀a b:ℕ,a%2=1→ b%2=1→((shiftBi x y f).coeff b).coeff a=0) :
     ∃ U:Finset L, U.card≤ m+1 ∧ ∀ P : L[X], f.eval P=h.eval P*P.derivative →
       m≠1 → (taylor x P).eval 0=y → (taylor x P).coeff 1∈U := by
   classical
@@ -756,7 +506,7 @@ theorem finite_low_deck47 (B : ℕ) (f h : BiPoly L) (x y : L)
     (fo : OrdinaryOrder (shiftBi x y f) m) (ho : OrdinaryOrder (shiftBi x y h) m)
     (exactm : ¬OrdinaryOrder (shiftBi x y f) (m+1) ∨ ¬OrdinaryOrder (shiftBi x y h) (m+1))
     (hodd : ∀j:ℕ,j%2=1→ (shiftBi x y h).coeff j=0)
-    (fodd : ∀a b:ℕ,a%2=1→b%2=1→((shiftBi x y f).coeff b).coeff a=0) :
+    (fodd : ∀a b:ℕ,a%2=1→ b%2=1→((shiftBi x y f).coeff b).coeff a=0) :
     ∃ d:Deck L, d.cost ≤ 9425^2*(rootMultiplicity x (resultant f h 5 4)) +
       (if k=0 then 42256^2/2 else 42256^2 + 4*42256*9425 - 42256^2/4) ∧
     ∀ P : L[X], h.eval P≠0 → f.eval P=h.eval P*P.derivative →
@@ -781,169 +531,6 @@ theorem finite_low_deck47 (B : ℕ) (f h : BiPoly L) (x y : L)
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
 end UnitOfFourthLowDeck47
 
--- Source unit FourthChartNative47.lean
-section UnitOfFourthChartNative47
-set_option Elab.async false
-namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
-open Polynomial B6401ContactKerD B6401KerDOrders B6407Table4Common
-open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open scoped Classical BigOperators
-set_option autoImplicit false
-set_option maxHeartbeats 3200000
-set_option maxRecDepth 5600
-local notation "K" => BinaryIRSProfile.Field
-local notation "I" => BinaryIRSProfile.Index
-local notation "L" => AlgebraicClosure K
-local notation (priority := high) "X" => Polynomial.X
-
-namespace N47
-noncomputable abbrev ι : K →+* L := algebraMap K L
-noncomputable abbrev x (i:I) := ι (BinaryIRSProfile.domain i)
-noncomputable abbrev y (D:KerD45Data) (i:I) := ι (D.y i)
-noncomputable abbrev a (D:KerD45Data) (i:I) := ι ((D.gj 2).eval (BinaryIRSProfile.domain i))
-noncomputable abbrev f (D:KerD45Data) : BiPoly L := D.f0.map (mapRingHom ι)
-noncomputable abbrev h (D:KerD45Data) : BiPoly L := D.f1.map (mapRingHom ι)
-abbrev H (D:KerD45Data) := D.W_F-1048574
-abbrev R (D:KerD45Data) := 4*D.W_F+5*H D-20*1048575
-
-noncomputable abbrev sf (D:KerD45Data) (i:I) := shiftBi (x i) (y D i) (f D)
-noncomputable abbrev sh (D:KerD45Data) (i:I) := shiftBi (x i) (y D i) (h D)
-end N47
-open N47
-
-structure ChartNative47 (D:KerD45Data) : Prop where
-  fc : (f D).natDegree≤5
-  hc : (h D).natDegree=4
-  rn : resultant (f D) (h D) 5 4≠0
-  rd : (resultant (f D) (h D) 5 4).natDegree≤ R D
-  fw : WeightedCap 1048575 D.W_F (f D)
-  hw : WeightedCap 1048575 (H D) (h D)
-  inf : residue (infinityChart 1048575 D.W_F (f D))≠0 ∨ residue (infinityChart 1048575 (H D) (h D))≠0
-  prim : ∀z:L, residue (shiftBi z 0 (f D))≠0 ∨ residue (shiftBi z 0 (h D))≠0
-  low : ∀i:I, D.k i≤1 → ∃m:ℕ, (m=2*D.k i-1 ∨ m=2*D.k i) ∧
-    OrdinaryOrder (sf D i) m ∧ OrdinaryOrder (sh D i) m ∧
-    (¬OrdinaryOrder (sf D i) (m+1) ∨ ¬OrdinaryOrder (sh D i) (m+1))
-  hodd : ∀(i:I) (j:ℕ), j%2=1 → (sh D i).coeff j=0
-  fodd : ∀(i:I) (a b:ℕ), a%2=1 → b%2=1 → ((sf D i).coeff b).coeff a=0
-  two : ∀i:I, D.k i=2 → residue (sh D i)=monomial 4 (a D i) ∧
-    OrdinaryOrder (sf D i) 3 ∧ OrdinaryOrder (sh D i) 3 ∧
-    OrdinaryOrder (corrected (sf D i) (sh D i)) 5 ∧
-    (¬OrdinaryOrder (sf D i) 5 ∨ ¬OrdinaryOrder (sh D i) 5)
-  fr : ∀i:I, residue (sh D i)=0 → residue (sf D i)≠0
-  fe : ∀(i:I) (j:ℕ), (sf D i).coeff (2*j+1)=((sh D i).coeff (2*j)).derivative
-  ec : ∀(i:I) (j:ℕ), ((sf D i).coeff (2*j)).derivative=0
-  three : ∀i:I, D.k i=3 → OrdinaryOrder (sh D i) 5 ∧ ¬OrdinaryOrder (sh D i) 6 ∧
-    OrdinaryOrder (corrected (sf D i) (sh D i)) 7
-  force : ∀i:I, D.k i=3 → ∀P:L[X], (f D).eval P=(h D).eval P*P.derivative →
-    P.eval (x i)=y D i
-
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix
-end UnitOfFourthChartNative47
-
--- Source unit FourthTickets47.lean
-section UnitOfFourthTickets47
-set_option Elab.async false
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open scoped Classical BigOperators
-set_option autoImplicit false
-set_option maxHeartbeats 2400000
-set_option maxRecDepth 6300
-set_option Elab.async false
-local notation "K" => BinaryIRSProfile.Field
-local notation "I" => BinaryIRSProfile.Index
-local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
-local notation (priority := high) "X" => Polynomial.X
-
-
-
-
-open B6407NativeLabelAssembly BCHKSSubstitutionVanish
-open B6407HybridP64 (arklibBoundPowQ)
-namespace Pay47
-
-private theorem cost {q:ℕ} (hq : q=1 ∨ q=2) :
-    max (q:ℚ) (arklibBoundPowQ q 1 q) ≤ ((6200000*q:ℕ):ℚ) := by
-  rcases hq with rfl|rfl <;>
-    norm_num [max_le_iff, arklibBoundPowQ, B6401Params.N,B6401Params.wY,B6407HybridP64.A]
-
-private theorem ordinary47 {u₀ u₁ : I→K} {q : ℕ} {S : Finset K}
-    {P : K→K[X]} {Az : K→Finset I} (hq : q=1 ∨ q=2)
-    (R D E : K[X]) (rn : R ≠ 0)
-    (fits : ∀z∈S, R*P z=D+C (z^q)*E) : SliceTicket u₀ u₁ q S P Az (6200000*q) := by
-  let T : K[X][X] := D.map C + C (X^q)* E.map C
-  let Q : K[X][X][X] := C (R.map C)*X-C T
-  have one : Q.coeff 1 = R.map C := by simp [Q,coeff_sub,coeff_C]
-  have zero : Q.coeff 0 = -T := by simp [Q,coeff_sub]
-  refine .ordinary Q 1 q ?_ ?_ ?_ ?_ (cost hq)
-  · intro l
-    rw [l,coeff_zero] at one
-    exact rn ((Polynomial.map_eq_zero_iff (RingHom.injective _) ).mp one.symm)
-  · apply (natDegree_sub_le _ _).trans
-    apply max_le
-    · exact (natDegree_mul_le.trans (by simp))
-    · simp
-  · intro j x
-    rcases Nat.eq_zero_or_pos j with rfl|jp
-    · rw [zero, coeff_neg, natDegree_neg]
-      dsimp only [T]
-      rw [coeff_add, coeff_C_mul, coeff_map, coeff_map]
-      apply (natDegree_add_le _ _).trans
-      apply max_le
-      · simp
-      · exact natDegree_mul_le.trans (by simp)
-    · by_cases eq : j=1
-      · rw [eq, one,coeff_map]
-        simp
-      · have d : Q.natDegree≤1 := (natDegree_sub_le _ _).trans
-          (max_le (natDegree_mul_le.trans (by simp)) (by simp))
-        rw [coeff_eq_zero_of_natDegree_lt (by omega : Q.natDegree < j)]
-        simp
-  · intro z hz
-    have comp : ((Polynomial.evalRingHom z).comp (C : K →+* K[X])) = RingHom.id K := by
-      ext k
-      simp
-    simp [triEval,specializeZ,Q,T,Polynomial.map_map,comp,fits z hz]
-
-
-theorem pool_curve47 {α:Type} [DecidableEq α] {u₀ u₁ : I→K} {q : ℕ} {S V : Finset K}
-    {P : K→K[X]} {Az : K→Finset I} (hq : q=1 ∨ q=2)
-    (sub:V⊆S) (loss:S.card≤ V.card+1900000000000000000)
-    (index:K→α) (size:(V.image index).card≤90000010000)
-    (hit:∀y∈V,∃R D E:K[X],R≠0 ∧ ∀z∈V,index z=index y→R*P z=D+C (z^q)*E) :
-    FamilyPayment u₀ u₁ q S P Az (2490000000000000000*q) := by
-  classical
-  let J := V.image index
-  let e := (Fintype.equivFin (↥J)).symm
-  let part := fun i => V.filter (fun z => index z = (e i).val)
-  refine ⟨S\V,_,part,fun _=>6200000*q,?_,?_,?_,?_⟩
-  · intro i
-    exact (Finset.filter_subset _ _).trans sub
-  · intro z hz
-    by_cases v : z∈V
-    · let j : J := ⟨index z,Finset.mem_image_of_mem index v⟩
-      have eq : e (e.symm j)=j := e.apply_symm_apply _
-      refine Finset.mem_union_right _ (Finset.mem_biUnion.mpr
-        ⟨e.symm j,Finset.mem_univ _,Finset.mem_filter.mpr ⟨v,?_⟩⟩)
-      rw [eq]
-    · exact Finset.mem_union_left _ (Finset.mem_sdiff.mpr ⟨hz,v⟩)
-  · intro i
-    obtain ⟨y,hy,eq⟩ := Finset.mem_image.mp (e i).property
-    obtain ⟨R,D,E,rn,fit⟩ := hit y hy
-    apply ordinary47 hq R D E rn
-    intro z hz
-    obtain ⟨vz,ez⟩ := Finset.mem_filter.mp hz
-    exact fit z vz (ez.trans eq.symm)
-  · have j := Finset.card_sdiff_add_card_eq_card sub
-    have sz : Fintype.card (↥J)≤90000010000 := by simpa using size
-    simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,smul_eq_mul]
-    rcases hq with rfl|rfl <;> omega
-
-end Pay47
-
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end UnitOfFourthTickets47
-
 -- Source unit FourthChartGuard47.lean
 section UnitOfFourthChartGuard47
 set_option Elab.async false
@@ -962,7 +549,7 @@ local notation (priority := high) "X" => Polynomial.X
 open B6401KerD2 B6401QuotInterp B6402HardFactor B6407GradedShear B6407NativeLabelAssembly
 open B6401Params (wY)
 namespace N47
-variable {u₀ u₁:I→K} {q:ℕ} (g:Model u₀ u₁ q)
+variable {u₀ u₁:I→ K} {q:ℕ} (g:Model u₀ u₁ q)
 local notation "Q" => K[X][X]
 local notation "CP" => ContactPoly (Polynomial K)
 
@@ -979,8 +566,8 @@ private theorem sep47 (p:Q) (ip:Irreducible p) : ∃ k j, ¬p ∣ (g.F.coeff k).
   rw [ht, natDegree_C,natDegree_eq_zero_of_isUnit ur] at l
   exact (by omega)
 
-theorem boundCoeffs47 (cap:g.WF≤5607000) (k j : ℕ) :
-    ((g.F.coeff k).coeff j).natDegree ≤ 5607000 ∧ seedDegree ((g.F.coeff k).coeff j)≤1811 := by
+theorem boundCoeffs47 (cap:g.WF≤5610000) (k j : ℕ) :
+    ((g.F.coeff k).coeff j).natDegree ≤ 5610000 ∧ seedDegree ((g.F.coeff k).coeff j)≤1811 := by
   let r := (g.F.coeff k).coeff j
   constructor
   · by_cases eq : r=0
@@ -1007,7 +594,7 @@ noncomputable def bad47 (z:K) (v:L) : Prop :=
   ∀ k j:ℕ, (((g.F.coeff k).coeff j).map (spec47 z)).eval v=0
 
 private def Guard (p:Q) : Prop := ∃b:K[X], b≠0 ∧
-  b.natDegree ≤ 5607000*seedDegree p+p.natDegree*1811 ∧
+  b.natDegree ≤ 5610000*seedDegree p+p.natDegree*1811 ∧
   ∀ (z:K) (v:L), (p.map (spec47 z))≠0 → (p.map (spec47 z)).eval v=0 → bad47 g z v → b.eval z=0
 
 private theorem avoidConst47 (p:Q) (dp:p.natDegree=0) : Guard g p := by
@@ -1018,7 +605,7 @@ private theorem avoidConst47 (p:Q) (dp:p.natDegree=0) : Guard g p := by
   rw [he,eval_C] at ev
   exact (nz (he.trans (by rw [ev,C_0]))).elim
 
-private theorem avoidPrime47 (cap:g.WF≤5607000) (p:Q) (ip:Irreducible p) : Guard g p := by
+private theorem avoidPrime47 (cap:g.WF≤5610000) (p:Q) (ip:Irreducible p) : Guard g p := by
   by_cases dz : p.natDegree=0
   · exact avoidConst47 g p dz
   obtain ⟨k,j,nd⟩ := sep47 g p ip
@@ -1037,7 +624,7 @@ private theorem avoidPrime47 (cap:g.WF≤5607000) (p:Q) (ip:Irreducible p) : Gua
     rw [resultant_map_map] at h
     exact ι.injective (h.trans (map_zero ι).symm)
 
-private theorem avoid47 (cap:g.WF≤5607000) (p:Q) : Guard g p := by
+private theorem avoid47 (cap:g.WF≤5610000) (p:Q) : Guard g p := by
   induction p using WfDvdMonoid.induction_on_irreducible with
   | zero => exact avoidConst47 g 0 natDegree_zero
   | unit u hu => exact avoidConst47 g u (natDegree_eq_zero_of_isUnit hu)
@@ -1057,8 +644,8 @@ private theorem avoid47 (cap:g.WF≤5607000) (p:Q) : Guard g p := by
 def Clean (z:K) : Prop :=
   (∀v:L, ¬bad47 g z v) ∧ wdeg wY (evalZContact g.F z)=g.WF
 
-theorem clean47 (l:5242874≤ g.WF) (cap:g.WF≤5607000) :
-    ∃A:Finset K,A.card≤21000000000 ∧ ∀z:K,z∉A→Clean g z := by
+theorem clean47 (l:5242874≤ g.WF) (cap:g.WF≤5610000) :
+    ∃A:Finset K,A.card≤21000000000 ∧ ∀z:K,z∉A→ Clean g z := by
   classical
   have hw := (wdeg_le_iff _ _ _).mp g.fw.le
   have top : ∃k j i:ℕ, ((g.F.coeff k).coeff j).coeff i≠0 ∧ i+j*wY+k*(wY-1)=g.WF := by
@@ -1109,3 +696,151 @@ end N47
 
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
 end UnitOfFourthChartGuard47
+
+-- Source unit FourthLinearEquivalence47.lean
+section UnitOfFourthLinearEquivalence47
+set_option Elab.async false
+namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
+open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
+open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
+open B6407HomogeneousShear (reduced_coprime)
+open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B6407P0Profile
+open B6407ProfileTowerMinors
+open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+open scoped Classical BigOperators
+set_option autoImplicit false
+set_option maxHeartbeats 2400000
+set_option maxRecDepth 6300
+set_option Elab.async false
+local notation "K" => BinaryIRSProfile.Field
+local notation "I" => BinaryIRSProfile.Index
+local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
+local notation (priority := high) "X" => Polynomial.X
+
+variable {D : KerD45Data}
+
+
+
+attribute [local irreducible] Ndom
+set_option maxHeartbeats 900000
+namespace Family47
+open Matrix
+variable {S : Finset K} {q : ℕ} (f : Family47 S q)
+
+theorem linear_equiv47 (hq:q=1∨q=2) (sz:100000000≤ S.card) (hard:f.Hard) (wide:f.Wider)
+    (lin:f.Linear) : ∃ U:Finset K,∃sub:U⊆S,S.card≤ U.card+30000000 ∧ ∃j:(f.restrict sub).LinearJet,∃p:j.Pencil,
+      ∃v:p.Reduced,∀w:(f.restrict sub).Rich, Nonempty (v.Equiv w) := by
+  obtain ⟨U,sub,s,loss,⟨j⟩⟩ := f.linearJet hq sz lin
+  obtain ⟨p⟩ := j.pencil (hard.restrict sub) (by omega)
+  obtain ⟨u⟩ := p.flatFamily (hard.restrict sub) hq s
+  obtain ⟨v⟩ := p.reduced
+  exact ⟨U,sub,loss,j,p,v,fun w => v.equiv w (wide.restrict sub) hq u⟩
+
+end Family47
+
+end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
+end UnitOfFourthLinearEquivalence47
+
+-- Source unit FourthTickets47.lean
+section UnitOfFourthTickets47
+set_option Elab.async false
+namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
+open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+open scoped Classical BigOperators
+set_option autoImplicit false
+set_option maxHeartbeats 2400000
+set_option maxRecDepth 6300
+set_option Elab.async false
+local notation "K" => BinaryIRSProfile.Field
+local notation "I" => BinaryIRSProfile.Index
+local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
+local notation (priority := high) "X" => Polynomial.X
+
+
+
+
+open B6407NativeLabelAssembly BCHKSSubstitutionVanish
+open B6407HybridP64 (arklibBoundPowQ)
+namespace Pay47
+
+private theorem cost {q:ℕ} (hq : q=1 ∨ q=2) :
+    max (q:ℚ) (arklibBoundPowQ q 1 q) ≤ ((6200000*q:ℕ):ℚ) := by
+  rcases hq with rfl|rfl <;>
+    norm_num [max_le_iff, arklibBoundPowQ, B6401Params.N,B6401Params.wY,B6407HybridP64.A]
+
+private theorem ordinary47 {u₀ u₁ : I→ K} {q : ℕ} {S : Finset K}
+    {P : K→ K[X]} {Az : K→ Finset I} (hq : q=1 ∨ q=2)
+    (R D E : K[X]) (rn : R ≠ 0)
+    (fits : ∀z∈S, R*P z=D+C (z^q)*E) : SliceTicket u₀ u₁ q S P Az (6200000*q) := by
+  let T : K[X][X] := D.map C + C (X^q)* E.map C
+  let Q : K[X][X][X] := C (R.map C)*X-C T
+  have one : Q.coeff 1 = R.map C := by simp [Q,coeff_sub,coeff_C]
+  have zero : Q.coeff 0 = -T := by simp [Q,coeff_sub]
+  refine .ordinary Q 1 q ?_ ?_ ?_ ?_ (cost hq)
+  · intro l
+    rw [l,coeff_zero] at one
+    exact rn ((Polynomial.map_eq_zero_iff (RingHom.injective _) ).mp one.symm)
+  · apply (natDegree_sub_le _ _).trans
+    apply max_le
+    · exact (natDegree_mul_le.trans (by simp))
+    · simp
+  · intro j x
+    rcases Nat.eq_zero_or_pos j with rfl|jp
+    · rw [zero, coeff_neg, natDegree_neg]
+      dsimp only [T]
+      rw [coeff_add, coeff_C_mul, coeff_map, coeff_map]
+      apply (natDegree_add_le _ _).trans
+      apply max_le
+      · simp
+      · exact natDegree_mul_le.trans (by simp)
+    · by_cases eq : j=1
+      · rw [eq, one,coeff_map]
+        simp
+      · have d : Q.natDegree≤1 := (natDegree_sub_le _ _).trans
+          (max_le (natDegree_mul_le.trans (by simp)) (by simp))
+        rw [coeff_eq_zero_of_natDegree_lt (by omega : Q.natDegree < j)]
+        simp
+  · intro z hz
+    have comp : ((Polynomial.evalRingHom z).comp (C : K →+* K[X])) = RingHom.id K := by
+      ext k
+      simp
+    simp [triEval,specializeZ,Q,T,Polynomial.map_map,comp,fits z hz]
+
+
+theorem pool_curve47 {α:Type} [DecidableEq α] {u₀ u₁ : I→ K} {q : ℕ} {S V : Finset K}
+    {P : K→ K[X]} {Az : K→ Finset I} (hq : q=1 ∨ q=2)
+    (sub:V⊆S) (loss:S.card≤ V.card+1900000000000000000)
+    (index:K→α) (size:(V.image index).card≤90000010000)
+    (hit:∀y∈V,∃R D E:K[X],R≠0 ∧ ∀z∈V,index z=index y→ R*P z=D+C (z^q)*E) :
+    FamilyPayment u₀ u₁ q S P Az (2490000000000000000*q) := by
+  classical
+  let J := V.image index
+  let e := (Fintype.equivFin (↥J)).symm
+  let part := fun i => V.filter (fun z => index z = (e i).val)
+  refine ⟨S\V,_,part,fun _=>6200000*q,?_,?_,?_,?_⟩
+  · intro i
+    exact (Finset.filter_subset _ _).trans sub
+  · intro z hz
+    by_cases v : z∈V
+    · let j : J := ⟨index z,Finset.mem_image_of_mem index v⟩
+      have eq : e (e.symm j)=j := e.apply_symm_apply _
+      refine Finset.mem_union_right _ (Finset.mem_biUnion.mpr
+        ⟨e.symm j,Finset.mem_univ _,Finset.mem_filter.mpr ⟨v,?_⟩⟩)
+      rw [eq]
+    · exact Finset.mem_union_left _ (Finset.mem_sdiff.mpr ⟨hz,v⟩)
+  · intro i
+    obtain ⟨y,hy,eq⟩ := Finset.mem_image.mp (e i).property
+    obtain ⟨R,D,E,rn,fit⟩ := hit y hy
+    apply ordinary47 hq R D E rn
+    intro z hz
+    obtain ⟨vz,ez⟩ := Finset.mem_filter.mp hz
+    exact fit z vz (ez.trans eq.symm)
+  · have j := Finset.card_sdiff_add_card_eq_card sub
+    have sz : Fintype.card (↥J)≤90000010000 := by simpa using size
+    simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,smul_eq_mul]
+    rcases hq with rfl|rfl <;> omega
+
+end Pay47
+
+end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
+end UnitOfFourthTickets47

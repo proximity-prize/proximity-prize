@@ -1,4 +1,4 @@
--- Keep memory-intensive proofs sequential on the verifier.
+-- Check the largest proofs in sequence.
 import ProximityPrize.SubmissionBinaryLower.B6401IntSmallCerts
 import ProximityPrize.SubmissionBinaryLower.B6401Params
 import ProximityPrize.SubmissionBinaryLower.B6401ContactKerD

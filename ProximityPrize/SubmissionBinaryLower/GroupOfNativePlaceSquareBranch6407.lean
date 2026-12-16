@@ -422,7 +422,7 @@ structure NativeFlatBetaData {D : KerD45Data} (S : KerD45Syzygy D) (p q r : K[X]
   source_derivative : source.derivative=C (Ndom.coeff 1)*e^8
   source_squarefree : Squarefree source
   degree_d : d.natDegree=262144+e.natDegree
-  degree_source : 8*e.natDegree+1≤source.natDegree
+  degree_source : 8*e.natDegree+1≤ source.natDegree
   wronskian_form : planeMap q=(rationalOdd (nativeBetaCoefficient D)/(planeMap e)^4)*(planeMap d)^4
   coefficient_form : planeMap (C (Ndom.coeff 1))*nativeBetaCoefficient D=
     (rationalOdd (nativeBetaCoefficient D)/(planeMap e)^4)^2*planeMap source

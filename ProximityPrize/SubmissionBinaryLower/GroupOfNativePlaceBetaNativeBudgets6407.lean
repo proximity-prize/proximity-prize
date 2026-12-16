@@ -302,7 +302,7 @@ theorem nativeOddSite_contact (D : KerD45Data) (i : I) (small : D.k i≤3) :
   unfold nativeOddSite
   split_ifs <;> simp only [OddChargeSite.contact] <;> omega
 
-theorem slope_fibre_zero_iff_of_positive {D : KerD45Data} (i : I) (pos : 1≤D.k i) (small : D.k i≤4) :
+theorem slope_fibre_zero_iff_of_positive {D : KerD45Data} (i : I) (pos : 1≤ D.k i) (small : D.k i≤4) :
     let x := BinaryIRSProfile.domain i
     D.f1.map (evalRingHom x)=0 ↔ (D.gj 2).eval x=0 ∧ (D.gj 1).eval x=0 := by
   dsimp only
@@ -439,7 +439,7 @@ theorem sum_nativeOddSite_allowance (D : KerD45Data) (small : ∀ i, D.k i≤3) 
   have per (i : I) : (nativeOddSite D i).allowance =
       (if D.k i=0 then (20 : ℤ) else 0)+(if D.k i=1 then -4 else 0)+
         (if i∈nativeFiniteOneSites D then 16 else 0)+
-        (if i∈nativeExceptionalTwoSites D then 16 else 0)+(if 3≤D.k i then 20 else 0) := by
+        (if i∈nativeExceptionalTwoSites D then 16 else 0)+(if 3≤ D.k i then 20 else 0) := by
     have simpl (h0 : D.k i=0) : ¬ 3 ≤ D.k i := by omega
     by_cases h0 : D.k i=0
     · have h1 : D.k i≠1 := by omega

@@ -19,7 +19,7 @@ private theorem y45q47 :
 theorem inverseC47 (du : d.d1 u≠0) (inv : g s u*g y u=1)
     (hu : u≠0) (hs : g s u≠0) (hy : g y u≠0)
     (p : Place F) (A : F) (an : A≠0)
-    {k : ℤ} (uo : p.ord u=0) (aa : 0≤p.ord A) (hk : 0≤k) (go : p.ord (g s u)= -k)
+    {k : ℤ} (uo : p.ord u=0) (aa : 0≤ p.ord A) (hk : 0≤ k) (go : p.ord (g s u)= -k)
     (h1 : p.lb (t1 y u A) (-k))
     (h2 : p.lb (t2 y u A) (-k))
     (h3 : p.lb (t3 y u A) (-k))

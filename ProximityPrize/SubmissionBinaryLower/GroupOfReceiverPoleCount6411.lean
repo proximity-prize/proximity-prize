@@ -25,24 +25,24 @@ private theorem fourth_add (a b:K) : (a+b)^4 = a^4+b^4 := by
   rw [show (4:ℕ)=2*2 by decide, pow_mul, add_pow_char _ _ 2, add_pow_char _ _ 2,
     ← pow_mul, ← pow_mul]
 
-private theorem term_bound (l:K) (c a b : K[X]) (hc:c.natDegree≤4558426)
-    (ha:a.natDegree≤364126) (hb:b.natDegree≤364126) : (C l*c*a*b).natDegree≤5286678 := by
+private theorem term_bound (l:K) (c a b : K[X]) (hc:c.natDegree≤4561426)
+    (ha:a.natDegree≤367126) (hb:b.natDegree≤367126) : (C l*c*a*b).natDegree≤5295678 := by
   have t := natDegree_mul_le (p:=C l*c*a) (q:=b)
   have u := natDegree_mul_le (p:=C l*c) (q:=a)
   have v := natDegree_C_mul_le l c
   omega
 
 private theorem determinant_zero (A B C₀ a b c : K[X]) (l m n : K)
-    (degA : A.natDegree≤4558426) (degB : B.natDegree≤4558426) (degC : C₀.natDegree≤4558426)
-    (dega:a.natDegree≤364126) (degb:b.natDegree≤364126) (degc:c.natDegree≤364126)
-    (T : Finset I) (many:5286678<3*T.card)
+    (degA : A.natDegree≤4561426) (degB : B.natDegree≤4561426) (degC : C₀.natDegree≤4561426)
+    (dega:a.natDegree≤367126) (degb:b.natDegree≤367126) (degc:c.natDegree≤367126)
+    (T : Finset I) (many:5295678<3*T.card)
     (atSite:∀ i∈T, ∃ y₀ y₁ y₂:K,
       (X-C (BinaryIRSProfile.domain i))^3 ∣ A+a*C y₀ ∧
       (X-C (BinaryIRSProfile.domain i))^3 ∣ B+b*C y₁ ∧
       (X-C (BinaryIRSProfile.domain i))^3 ∣ C₀+c*C y₂ ∧ l*y₀+m*y₁+n*y₂=0) :
     C l*A*b*c+C m*B*c*a+C n*C₀*a*b=0 := by
   let Q := C l*A*b*c+C m*B*c*a+C n*C₀*a*b
-  have deg : Q.natDegree≤5286678 :=
+  have deg : Q.natDegree≤5295678 :=
     (natDegree_add_le _ _).trans (max_le ((natDegree_add_le _ _).trans
       (max_le (term_bound l A b c degA degb degc) (term_bound m B c a degB degc dega)))
         (term_bound n C₀ a b degC dega degb))
@@ -63,18 +63,18 @@ private theorem determinant_zero (A B C₀ a b c : K[X]) (l m n : K)
   have exactCount : T.card*3 ≤ Q.natDegree := by simpa using h
   omega
 
-private theorem source_degrees (D : KerD45Data) (hi : D.W_F≤5607000) :
-    (D.gj 0).natDegree≤4558426 ∧ (D.gj 2).natDegree≤364126 := by
+private theorem source_degrees (D : KerD45Data) (hi : D.W_F≤5610000) :
+    (D.gj 0).natDegree≤4561426 ∧ (D.gj 2).natDegree≤367126 := by
   have c:=D.natDegree_gj_le 0
   have a:=D.natDegree_gj_le 2
-  change (D.gj 0).natDegree≤D.W_F+1-1048575 at c
-  change (D.gj 2).natDegree≤D.W_F+1-5242875 at a
+  change (D.gj 0).natDegree≤ D.W_F+1-1048575 at c
+  change (D.gj 2).natDegree≤ D.W_F+1-5242875 at a
   omega
 
 private theorem high_count {A : Type*} [DecidableEq A] (T : Finset A) (k : A→ℕ) :
-    (T.filter fun i => 2≤k i).card=(T.filter fun i => k i=2).card+(T.filter fun i => 3≤k i).card := by
+    (T.filter fun i => 2≤ k i).card=(T.filter fun i => k i=2).card+(T.filter fun i => 3≤ k i).card := by
   rw [←Finset.card_union_of_disjoint (s:=T.filter fun i => k i=2)
-    (t:=T.filter fun i => 3≤k i)]
+    (t:=T.filter fun i => 3≤ k i)]
   · apply congrArg Finset.card
     ext i
     simp only [Finset.mem_union,Finset.mem_filter]
@@ -85,14 +85,14 @@ private theorem high_count {A : Type*} [DecidableEq A] (T : Finset A) (k : A→�
     have b := (Finset.mem_filter.mp y).2
     omega
 
-private theorem local_cube {D : KerD45Data} (mid : D.gj 1=0) (i : I) (hi : 2≤D.k i) :
+private theorem local_cube {D : KerD45Data} (mid : D.gj 1=0) (i : I) (hi : 2≤ D.k i) :
     (X-C (BinaryIRSProfile.domain i))^3 ∣ D.gj 0+D.gj 2*C ((D.y i)^4) := by
   have h := native_receiver_power D mid i
   rw [add_comm,←map_pow] at h
   exact (pow_dvd_pow _ (by omega : 3≤2*D.k i-1)).trans h
 
 /-- Three evaluations of a zero-middle native family share one affine pencil after raising the seed to the fourth power. -/
-theorem zero_middle_seed_secant6411 {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
+theorem zero_middle_seed_secant6411 {u₀ u₁ : I→ K} {q : ℕ} {f : Model u₀ u₁ q}
     {z₀ z₁ z₂ : K} {P₀ P₁ P₂ : K[X]} {A₀ A₁ A₂ : Finset I}
     (d₀ : NativeAt f z₀ P₀ A₀) (d₁ : NativeAt f z₁ P₁ A₁) (d₂ : NativeAt f z₂ P₂ A₂)
     (low : LowRepresentative d₀) (geom : B6407SmallGateOrdinary.Geometry f)
@@ -101,7 +101,7 @@ theorem zero_middle_seed_secant6411 {u₀ u₁ : I→K} {q : ℕ} {f : Model u�
     C ((z₂^q)^4-(z₀^q)^4)*d₁.D.gj 0*d₂.D.gj 2*d₀.D.gj 2+
     C ((z₀^q)^4-(z₁^q)^4)*d₂.D.gj 0*d₀.D.gj 2*d₁.D.gj 2=0 := by
   classical
-  let T := (Finset.univ : Finset I).filter fun i => 2≤d₀.D.k i
+  let T := (Finset.univ : Finset I).filter fun i => 2≤ d₀.D.k i
   have card : T.card=d₀.D.n2+d₀.D.n3 := by
     unfold T KerD45Data.n2 KerD45Data.n3
     exact high_count Finset.univ d₀.D.k
@@ -110,20 +110,20 @@ theorem zero_middle_seed_secant6411 {u₀ u₁ : I→K} {q : ℕ} {f : Model u�
   have part := d₀.D.n_sum_eq_N
   change d₀.D.n0+d₀.D.n1+d₀.D.n2+d₀.D.n3=2097152 at part
   have lo := d₀.D.hWF_lo
-  change 5242875≤d₀.D.W_F+1 at lo
-  have many : 5286678<3*T.card := by omega
+  change 5242875≤ d₀.D.W_F+1 at lo
+  have many : 5295678<3*T.card := by omega
   have hz := d₀.generic_middle_zero clean mid
   have m₁ : d₁.D.gj 1=0 := by rw [d₁.middle_specialization,hz,Polynomial.map_zero]
   have m₂ : d₂.D.gj 1=0 := by rw [d₂.middle_specialization,hz,Polynomial.map_zero]
   have b₀ := source_degrees d₀.D low.degreeHi
-  have cap : f.WF≤5607000 := d₀.weight ▸ low.degreeHi
+  have cap : f.WF≤5610000 := d₀.weight ▸ low.degreeHi
   have b₁ := source_degrees d₁.D (d₁.weight.trans_le cap)
   have b₂ := source_degrees d₂.D (d₂.weight.trans_le cap)
   apply determinant_zero _ _ _ _ _ _ _ _ _ b₀.1 b₁.1 b₂.1 b₀.2 b₁.2 b₂.2 T many
   intro i hi
-  have h₀ : 2≤d₀.D.k i := (Finset.mem_filter.mp hi).2
-  have h₁ : 2≤d₁.D.k i := by rw [d₁.orders,←d₀.orders]; exact h₀
-  have h₂ : 2≤d₂.D.k i := by rw [d₂.orders,←d₀.orders]; exact h₀
+  have h₀ : 2≤ d₀.D.k i := (Finset.mem_filter.mp hi).2
+  have h₁ : 2≤ d₁.D.k i := by rw [d₁.orders,←d₀.orders]; exact h₀
+  have h₂ : 2≤ d₂.D.k i := by rw [d₂.orders,←d₀.orders]; exact h₀
   refine ⟨(d₀.D.y i)^4,(d₁.D.y i)^4,(d₂.D.y i)^4,local_cube mid i h₀,
     local_cube m₁ i h₁,local_cube m₂ i h₂,?_⟩
   rw [d₀.received,d₁.received,d₂.received]
@@ -160,7 +160,7 @@ theorem zero_middle_unshifted_receiver6411 (D : KerD45Data) (mid : D.gj 1=0)
     (κ : K[X]) (kd : κ.natDegree≤0) (mh : hasseDeriv 2 Ndom=κ*Ndom.derivative)
     (kill : op (D.gj 2) κ (Ndom*D.gj 0)=0) : ∃ B : K[X],
     C (Ndom.coeff 1)*B^4=((D.gj 2)^3*(Ndom*D.gj 0)).derivative ∧
-    (∀ i:I, 1≤D.k i → B.eval (BinaryIRSProfile.domain i)=
+    (∀ i:I, 1≤ D.k i → B.eval (BinaryIRSProfile.domain i)=
       (D.gj 2).eval (BinaryIRSProfile.domain i)*D.y i) ∧
     4*B.natDegree≤3*(D.gj 2).natDegree+Ndom.natDegree+(D.gj 0).natDegree := by
   obtain ⟨md,μn,_⟩ := locator_structure
@@ -230,9 +230,9 @@ private lemma q_injective (q:ℕ) (hq:q=1 ∨ q=2) : Function.Injective (fun z:K
   · exact frobenius_inj K 2
 
 private theorem countHigh {A : Type*} [DecidableEq A] (T : Finset A) (k : A→ℕ) :
-    (T.filter fun i => 2≤k i).card=(T.filter fun i => k i=2).card+(T.filter fun i => 3≤k i).card := by
+    (T.filter fun i => 2≤ k i).card=(T.filter fun i => k i=2).card+(T.filter fun i => 3≤ k i).card := by
   rw [←Finset.card_union_of_disjoint (s:=T.filter fun i => k i=2)
-    (t:=T.filter fun i => 3≤k i)]
+    (t:=T.filter fun i => 3≤ k i)]
   · apply congrArg Finset.card
     ext i
     simp only [Finset.mem_union,Finset.mem_filter]
@@ -244,17 +244,17 @@ private theorem countHigh {A : Type*} [DecidableEq A] (T : Finset A) (k : A→�
     omega
 
 /-- Construct the actual rational receiver simultaneously for any retained seed of this factor. -/
-theorem receiver_at_seed {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
+theorem receiver_at_seed {u₀ u₁ : I→ K} {q : ℕ} {f : Model u₀ u₁ q}
     {z z₀ : K} {p p₀ : K[X]} {A A₀ : Finset I} (d₀ : NativeAt f z₀ p₀ A₀)
     (low : LowRepresentative d₀) (geom : B6407SmallGateOrdinary.Geometry f)
     (clean : MiddleStable f z₀) (mid : d₀.D.gj 1=0) (d : NativeAt f z p A) :
     ∃ b : K[X], C (Ndom.coeff 1)*b^4=((d.D.gj 2)^3*(Ndom*d.D.gj 0)).derivative ∧
-      (∀ i : I, 1≤d.D.k i → b.eval (BinaryIRSProfile.domain i)=
+      (∀ i : I, 1≤ d.D.k i → b.eval (BinaryIRSProfile.domain i)=
         (d.D.gj 2).eval (BinaryIRSProfile.domain i)*d.D.y i) ∧
       4*b.natDegree≤3*(d.D.gj 2).natDegree+Ndom.natDegree+(d.D.gj 0).natDegree := by
   classical
   have m : d.D.gj 1=0 := by rw [d.middle_specialization,d₀.generic_middle_zero clean mid,Polynomial.map_zero]
-  have cc : ((Finset.univ : Finset I).filter fun i=>2≤d.D.k i).card=d₀.D.n2+d₀.D.n3 := by
+  have cc : ((Finset.univ : Finset I).filter fun i=>2≤ d.D.k i).card=d₀.D.n2+d₀.D.n3 := by
     rw [d.orders,←d₀.orders]
     unfold KerD45Data.n2 KerD45Data.n3
     exact countHigh _ _
@@ -264,9 +264,9 @@ theorem receiver_at_seed {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
   change d₀.D.n0+d₀.D.n1+d₀.D.n2+d₀.D.n3=2097152 at part
   have wf : d.D.W_F=d₀.D.W_F := d.weight.trans d₀.weight.symm
   have hmin := d.D.hWF_lo
-  change 5242875≤d.D.W_F+1 at hmin
+  change 5242875≤ d.D.W_F+1 at hmin
   have load : 2*(d.D.W_F+1-5*wY)+2097152+(d.D.W_F+1-wY)<
-      4*((Finset.univ : Finset I).filter fun i=>2≤d.D.k i).card := by
+      4*((Finset.univ : Finset I).filter fun i=>2≤ d.D.k i).card := by
     rw [cc]; change 2*(d.D.W_F+1-5*1048575)+2097152+(d.D.W_F+1-1048575)<_; omega
   obtain ⟨k,mh,kill⟩ := native_operator_zero d.D m load
   obtain ⟨κ,kd,krel⟩ := locator_operator_coefficient
@@ -276,13 +276,13 @@ theorem receiver_at_seed {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
   exact zero_middle_unshifted_receiver6411 d.D m k (by rw [eq]; exact kd) mh kill
 
 /-- One reduced spatial denominator for all retained seeds, with its cube dividing each nonexceptional leading form. -/
-theorem native_receiver_pencil_third6411 {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
-    (hq : q=1 ∨ q=2) (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
+theorem native_receiver_pencil_third6411 {u₀ u₁ : I→ K} {q : ℕ} {f : Model u₀ u₁ q}
+    (hq : q=1 ∨ q=2) (S : Finset K) (P : K→ K[X]) (Az : K→ Finset I)
     (native : ∀ z∈S,NativeAt f z (P z) (Az z)) {z₀ z₁ : K} (h₀:z₀∈S) (h₁:z₁∈S)
     (sep : z₀≠z₁) (low : LowRepresentative (native z₀ h₀))
     (geom : B6407SmallGateOrdinary.Geometry f) (clean : MiddleStable f z₀)
-    (mid : (native z₀ h₀).D.gj 1=0) (large : 2*(f.WF-5242874)<S.card) :
-    ∃ (recv : ↥S → K[X]) (d u v : L[X]) (E : Finset (↥S)), d≠0 ∧ 3*d.natDegree≤f.WF-5242874 ∧ E.card≤d.natDegree ∧
+    (mid : (native z₀ h₀).D.gj 1=0) (large : 2*(f.WF-5242874)< S.card) :
+    ∃ (recv : ↥S → K[X]) (d u v : L[X]) (E : Finset (↥S)), d≠0 ∧ 3*d.natDegree≤ f.WF-5242874 ∧ E.card≤ d.natDegree ∧
       (∀ (z:↥S) (i:I),1≤(native z.val z.property).D.k i →
          (recv z).eval (BinaryIRSProfile.domain i)=((native z.val z.property).D.gj 2).eval (BinaryIRSProfile.domain i)*(native z.val z.property).D.y i) ∧
       (∀ z : ↥S,(u+C (jK (z.val^q))*v)*((native z.val z.property).D.gj 2).map jK=
@@ -313,13 +313,13 @@ theorem native_receiver_pencil_third6411 {u₀ u₁ : I→K} {q : ℕ} {f : Mode
   have anz (z:↥S) : a z≠0 := (native z.val z.property).D.g2_ne_zero
   have an (z:↥S) (_:z∈(Finset.univ:Finset (↥S))) : am z≠0 :=
     (Polynomial.map_ne_zero_iff (jK).injective).mpr (anz z)
-  have bound0 (z:↥S) : (a z).natDegree≤f.WF-5242874 := by
+  have bound0 (z:↥S) : (a z).natDegree≤ f.WF-5242874 := by
     have h := (native z.val z.property).D.natDegree_gj_le 2
     change (a z).natDegree≤(native z.val z.property).D.W_F+1-5242875 at h
     rw [(native z.val z.property).weight] at h
     have exactSub (n:ℕ) : n+1-5242875=n-5242874 := by omega
     exact (exactSub f.WF) ▸ h
-  have bound (z:↥S) (_:z∈(Finset.univ:Finset (↥S))) : (am z).natDegree≤f.WF-5242874 :=
+  have bound (z:↥S) (_:z∈(Finset.univ:Finset (↥S))) : (am z).natDegree≤ f.WF-5242874 :=
     natDegree_map_le.trans (bound0 z)
   have dn : D≠0 := mul_ne_zero (mul_ne_zero (C_ne_zero.mpr neq) (anz z0)) (anz z1)
   have size : (D.map jK).natDegree<(Finset.univ : Finset (↥S)).card := by
@@ -393,7 +393,7 @@ variable {F T : Type*} [Field F] [Field T]
 
 /-- A common X-divisor observed on enough labels persists at every label, including exceptional labels. -/
 theorem divisor_interpolate (ι : F →+* T) (A : F[X][X]) (g : T[X]) (s : Finset F)
-    (short : ∀ n : ℕ, (A.coeff n).natDegree<s.card)
+    (short : ∀ n : ℕ, (A.coeff n).natDegree< s.card)
     (good : ∀ z∈s, g ∣ (A.map (evalRingHom z)).map ι) (t : F) :
     g ∣ (A.map (evalRingHom t)).map ι := by
   classical
@@ -459,14 +459,14 @@ set_option maxRecDepth 7000
 
 /-- The common divisor persists through all exceptional and unseen labels. Each native logarithmic
 degree and the fixed rational receiver denominator spend against the same leading degree. -/
-theorem native_receiver_global6411 {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
-    (hq : q=1 ∨ q=2) (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
+theorem native_receiver_global6411 {u₀ u₁ : I→ K} {q : ℕ} {f : Model u₀ u₁ q}
+    (hq : q=1 ∨ q=2) (S : Finset K) (P : K→ K[X]) (Az : K→ Finset I)
     (native : ∀ z∈S,NativeAt f z (P z) (Az z)) {z₀ z₁ : K} (h₀:z₀∈S) (h₁:z₁∈S)
     (sep : z₀≠z₁) (low : LowRepresentative (native z₀ h₀))
     (geom : B6407SmallGateOrdinary.Geometry f) (clean : MiddleStable f z₀)
-    (mid : (native z₀ h₀).D.gj 1=0) (large : 2*(f.WF-5242874)<S.card)
+    (mid : (native z₀ h₀).D.gj 1=0) (large : 2*(f.WF-5242874)< S.card)
     (many : mixed q f.F + (f.WF-5242874)/3 < S.card) :
-    ∃ (recv : ↥S → K[X]) (d u v : L[X]), d≠0 ∧ 3*d.natDegree≤f.WF-5242874 ∧
+    ∃ (recv : ↥S → K[X]) (d u v : L[X]), d≠0 ∧ 3*d.natDegree≤ f.WF-5242874 ∧
       (∀ (z:↥S) (i:I),1≤(native z.val z.property).D.k i →
          (recv z).eval (BinaryIRSProfile.domain i)=((native z.val z.property).D.gj 2).eval (BinaryIRSProfile.domain i)*(native z.val z.property).D.y i) ∧
       (∀ z : ↥S,(u+C (jK (z.val^q))*v)*((native z.val z.property).D.gj 2).map jK=
@@ -482,7 +482,7 @@ theorem native_receiver_global6411 {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀
     rw [show G = ((Finset.univ : Finset (↥S)) \ E).image Subtype.val from rfl,
       Finset.card_image_of_injective _ Subtype.val_injective,Finset.card_sdiff_of_subset (Finset.subset_univ _),
       Finset.card_univ,Fintype.card_coe]
-  have room : mixed q f.F<G.card := by rw [gcard]; omega
+  have room : mixed q f.F< G.card := by rw [gcard]; omega
   have good (z:K) (hz:z∈G) :
       d^3 ∣ ((((f.F.coeff 1).coeff 4).map (evalRingHom z)).map jK) := by
     obtain ⟨s,hs,rs⟩ := Finset.mem_image.mp hz
@@ -513,7 +513,7 @@ local notation "B" => K[X][X]
 local notation (priority := high) "Y" => (Polynomial.X : B)
 
 /-- Maximum ordinate degree of each spatial coefficient in coordinates centered at a fixed root. -/
-def JetCap (p : B) (n : ℕ) : Prop := ∀ (i j:ℕ), n + 4*i<j → (p.coeff j).coeff i=0
+def JetCap (p : B) (n : ℕ) : Prop := ∀ (i j:ℕ), n + 4*i< j → (p.coeff j).coeff i=0
 
 theorem jet_add {p q : B} {n : ℕ} (hp : JetCap p n) (hq : JetCap q n) : JetCap (p+q) n := by
   intro i j e; simp only [coeff_add,hp i j e,hq i j e,zero_add]
@@ -528,7 +528,7 @@ theorem jet_mul {p q : B} {m n : ℕ} (hp : JetCap p m) (hq : JetCap q n) : JetC
   apply Finset.sum_eq_zero
   intro xy hxy
   have eq' := Finset.HasAntidiagonal.mem_antidiagonal.mp hxy
-  by_cases h : m + 4*xy.1<ab.1
+  by_cases h : m + 4*xy.1< ab.1
   · rw [hp _ _ h,zero_mul]
   · rw [hq _ _ (by omega),mul_zero]
 
@@ -578,7 +578,7 @@ theorem jet_scored_block (A B₁ lin : B) (c : K[X]) (J s d e k : ℕ)
 All bounds are on actual coefficients of arbitrary spatial degree. -/
 theorem native_jet_inputs (A B₁ : B) (den dd : K[X])
     (Amax:A.natDegree ≤ 5) (Bmax:B₁.natDegree ≤ 4) (den0 : den.coeff 0=0)
-    (A0 : ∀ j,4<j → (A.coeff j).coeff 0=0) (B0 : ∀ j,0<j → (B₁.coeff j).coeff 0=0) :
+    (A0 : ∀ j,4< j → (A.coeff j).coeff 0=0) (B0 : ∀ j,0< j → (B₁.coeff j).coeff 0=0) :
     JetCap A 4 ∧ JetCap B₁ 0 ∧ JetCap (C den*A+C dd*Y*B₁) 1 := by
   have capA := jet_band A 4 (Amax.trans (by decide)) A0
   have capB := jet_band B₁ 0 (by simpa using Bmax) B0
@@ -605,7 +605,7 @@ set_option maxHeartbeats 1800000
 set_option maxRecDepth 9000
 local notation (priority := high) "X" => Polynomial.X
 
-theorem jet_sum {K ι : Type*} [CommRing K] (s:Finset ι) (p:ι→K[X][X]) (n:ℕ)
+theorem jet_sum {K ι : Type*} [CommRing K] (s:Finset ι) (p:ι→ K[X][X]) (n:ℕ)
     (h:∀ a∈s,JetCap (p a) n) : JetCap (∑ a∈s,p a) n := by
   intro i j b
   rw [finsetSum_coeff,finsetSum_coeff]
@@ -645,7 +645,7 @@ private theorem diagonal_coeff {R:Type*} [CommRing R] (G:R[X][X]) (d k:ℕ) (h:H
   · rw [coeff_monomial,Finsupp.single_apply,if_neg (Ne.symm e),h _ _ (by omega)]
 
 private theorem diagonal_vanish {R:Type*} [CommRing R] (G:R[X][X]) (d k:ℕ)
-    (h:Homogeneous d G) (dk:d<k) : G.coeff k=0 := by
+    (h:Homogeneous d G) (dk:d< k) : G.coeff k=0 := by
   apply Polynomial.ext
   intro j
   rw [h _ _ (by omega),coeff_zero]
@@ -702,8 +702,8 @@ private theorem mapped_line {R B:Type*} [CommRing R] [CommRing B] (φ:R→+*B) (
 /-- The same bound for the entire graded source after an arbitrary spatial coordinate
 homomorphism (in particular after Taylor expansion at a constant algebraic root). -/
 theorem native_graded_jet_cap6411 {K F:Type*} [CommRing K] [CharP K 2] [Field F] [CharP F 2]
-    (φ:F[X][X]→+*K[X]) (f:K[X][X][X]) (a:F[X][X]) (w W s q T J:ℕ) (hw:0<w)
-    (u:GradedSlots w W s q T J a.natDegree (seedDegree a)→F)
+    (φ:F[X][X]→+*K[X]) (f:K[X][X][X]) (a:F[X][X]) (w W s q T J:ℕ) (hw:0< w)
+    (u:GradedSlots w W s q T J a.natDegree (seedDegree a)→ F)
     (linear:f.natDegree ≤ 1) (free:JetCap (f.coeff 0) 4) (slope:JetCap (f.coeff 1) 0)
     (shear:JetCap (C (φ a)*f.coeff 0+C (φ a.derivative)*X*f.coeff 1) 1) :
     JetCap (resultant f ((gradedSource a w W s q T J u).map (Polynomial.mapRingHom φ)) 1 s) (J+3*s) := by
@@ -752,7 +752,7 @@ set_option maxRecDepth 7000
 with the seed an indeterminate over L. -/
 theorem generic_divisor_interpolate6411 {F L : Type*} [Field F] [Field L]
     (ι : F→+*L) (A : F[X][X]) (g : L[X]) (s : Finset F)
-    (short : ∀ i : ℕ, (A.coeff i).natDegree<s.card)
+    (short : ∀ i : ℕ, (A.coeff i).natDegree< s.card)
     (good : ∀ z∈s,g ∣ (A.map (evalRingHom z)).map ι) :
     g.map (C : L→+*L[X]) ∣ A.map (Polynomial.mapRingHom ι) := by
   classical
@@ -821,7 +821,7 @@ set_option maxRecDepth 7000
 coefficients above degree one vanish modulo the square after clearing its spatial denominator. -/
 theorem free_quartic_square_cost (D : KerD45Data) (S : KerD45Syzygy D) (mid : D.gj 1=0)
     (d : L[X]) (multi : d^3 ∣ (D.gj 2).map jK) :
-    ∀ j : ℕ, 2≤j → d^2∣(S.p.comp (X^2)).map jK*(D.f0.coeff j).map jK := by
+    ∀ j : ℕ, 2≤ j → d^2∣(S.p.comp (X^2)).map jK*(D.f0.coeff j).map jK := by
   classical
   obtain ⟨e,ae⟩ := multi
   have ad : d^2∣((D.gj 2).map jK).derivative := by
@@ -834,7 +834,7 @@ theorem free_quartic_square_cost (D : KerD45Data) (S : KerD45Syzygy D) (mid : D.
   rw [c,b,mul_zero,mul_zero,add_zero,add_zero] at hsyz
   have p1 := (mul_eq_zero.mp hsyz).resolve_left S.hp
   intro j hj
-  by_cases upper : 5<j
+  by_cases upper : 5< j
   · rw [coeff_eq_zero_of_natDegree_lt (D.f0_natDegree_le.trans_lt upper),Polynomial.map_zero,mul_zero]
     exact dvd_zero _
   interval_cases j <;> try omega

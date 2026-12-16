@@ -81,10 +81,10 @@ theorem degree_of_uniform_root_orders {L : Type*} [Field L]
     (apart : ∀ x∈outside,∀ i : I,ι (BinaryIRSProfile.domain i)≠x)
     (original : ∀ i : I,(X-C (ι (BinaryIRSProfile.domain i)))^11∣F)
     (exterior : ∀ x∈outside,(X-C x)^r∣F) :
-    11*2097152+r*outside.card≤F.natDegree := by
+    11*2097152+r*outside.card≤ F.natDegree := by
   classical
   let Nodes := I ⊕ (↥outside)
-  let point : Nodes→L := Sum.elim (fun i => ι (BinaryIRSProfile.domain i)) (fun x => x.val)
+  let point : Nodes→ L := Sum.elim (fun i => ι (BinaryIRSProfile.domain i)) (fun x => x.val)
   let order : Nodes→ℕ := Sum.elim (fun _ => 11) (fun _ => r)
   have distinct : Function.Injective point := by
     intro a b e
@@ -372,11 +372,11 @@ theorem uniform_resultant_tail_with_content {L' : Type*} [Field L'] [CharP L' 2]
 
 /-- Native denominator estimate throughout the uniform weight band. -/
 theorem denominator_of_zero_P0_band {D : KerD45Data} (S : KerD45Syzygy D)
-    (p0 : S.P0=0) (low : 5504993≤D.W_F) (high : D.W_F≤5511799)
+    (p0 : S.P0=0) (low : 5504993≤ D.W_F) (high : D.W_F≤5511799)
     (two : ∀ i,D.k i=2)
     (regular : ∀ i,(D.gj 2).eval (BinaryIRSProfile.domain i)≠0) :
     15*(B6407ScaledShearPullback.denominator (D.gj 2)).natDegree≤
-      (9*D.W_F-49283042)+5*(D.W_F-5242874)+5*(D.W_F-5485997) := by
+      (9*D.W_F-49283042)+5*(D.W_F-5242874)+5*(D.W_F-5485757) := by
   obtain ⟨E,lo,sites⟩ := common_exterior_points_band S high two regular
   have room := uniform_resultant_tail_with_content ι ι.injective D two regular E 10
     (fun x hx => (sites x hx).1) (fun x hx => (sites x hx).2.2.2.2.2)
@@ -504,7 +504,7 @@ theorem matched_order_of_simple_contact (a c δ U f : F[X]) (x : F)
     (ax : a.eval x≠0) (cn : c≠0) (cx : c.rootMultiplicity x=1) (dn : δ≠0)
     (origin : f.eval x=0) (linear : δ∣(a*U).derivative)
     (constant : (c*U).derivative=δ*f) :
-    U=0 ∨ δ.rootMultiplicity x<U.rootMultiplicity x := by
+    U=0 ∨ δ.rootMultiplicity x< U.rootMultiplicity x := by
   by_cases un : U=0
   · exact Or.inl un
   right
@@ -522,7 +522,7 @@ theorem matched_order_of_simple_contact (a c δ U f : F[X]) (x : F)
   rw [cx] at cU
   have ⟨ne,ord⟩ := derivative_odd_order (c*U) x (mul_ne_zero cn un) (by rw [cU]; omega)
   have fn : f≠0 := fun z => ne (by rw [constant,z,mul_zero])
-  have fpos : 0<f.rootMultiplicity x := (rootMultiplicity_pos fn).mpr origin
+  have fpos : 0< f.rootMultiplicity x := (rootMultiplicity_pos fn).mpr origin
   rw [constant,rootMultiplicity_mul (mul_ne_zero dn fn),cU] at ord
   omega
 
@@ -563,7 +563,7 @@ theorem native_matched_order_of_simple_contact_at_unit {D : KerD45Data} (S : Ker
     (simple : (D.f1.eval (C (D.y i))).rootMultiplicity (BinaryIRSProfile.domain i)=1) :
     let δ := S.p.comp (X^2)
     let U := S.R+δ*C (D.y i)
-    U=0 ∨ δ.rootMultiplicity (BinaryIRSProfile.domain i)<U.rootMultiplicity (BinaryIRSProfile.domain i) := by
+    U=0 ∨ δ.rootMultiplicity (BinaryIRSProfile.domain i)< U.rootMultiplicity (BinaryIRSProfile.domain i) := by
   dsimp only
   let x := BinaryIRSProfile.domain i
   let y := D.y i
@@ -592,7 +592,7 @@ theorem native_matched_order_of_simple_contact {D : KerD45Data} (S : KerD45Syzyg
     (simple : (D.f1.eval (C (D.y i))).rootMultiplicity (BinaryIRSProfile.domain i)=1) :
     let δ := S.p.comp (X^2)
     let U := S.R+δ*C (D.y i)
-    U=0 ∨ δ.rootMultiplicity (BinaryIRSProfile.domain i)<U.rootMultiplicity (BinaryIRSProfile.domain i) :=
+    U=0 ∨ δ.rootMultiplicity (BinaryIRSProfile.domain i)< U.rootMultiplicity (BinaryIRSProfile.domain i) :=
   native_matched_order_of_simple_contact_at_unit S i one 2 reg cn simple
 
 section NormalForm
@@ -644,7 +644,7 @@ private theorem normal_form_order_mod_four (M A B : F[X]) (x : F)
   have mq : q.rootMultiplicity x=4+4*B.rootMultiplicity x := by
     unfold q
     rw [rootMultiplicity_mul qn,root_pow M Mn,root_pow B nb,M1]
-  by_cases lt : p.rootMultiplicity x<q.rootMultiplicity x
+  by_cases lt : p.rootMultiplicity x< q.rootMultiplicity x
   · right
     have e := (sum_order_of_dvd_above p q x pn ((le_rootMultiplicity_iff qn).mp (by omega))).2
     change (p+q).rootMultiplicity x%4=3
@@ -658,7 +658,7 @@ private theorem normal_form_order_mod_four (M A B : F[X]) (x : F)
 
 theorem matched_contact_numerator_order (a b c δ U : F[X]) (x : F)
     (cn : c≠0) (dn : δ≠0)
-    (matched : U=0 ∨ δ.rootMultiplicity x<U.rootMultiplicity x)
+    (matched : U=0 ∨ δ.rootMultiplicity x< U.rootMultiplicity x)
     (simple : c.rootMultiplicity x=1) :
     let h := δ^4*c+b*δ^2*U^2+a*U^4
     h≠0 ∧ h.rootMultiplicity x=4*δ.rootMultiplicity x+1 := by
@@ -694,7 +694,7 @@ give a simple horizontal zero when the plane displacement vanishes. -/
 theorem normal_form_excludes_simple_contact
     (a b c δ U M A B Q : F[X]) (x : F) (ax : a.eval x≠0)
     (cn : c≠0) (dn : δ≠0) (Qn : Q≠0) (Mn : M≠0) (M1 : M.rootMultiplicity x=1)
-    (matched : U=0 ∨ δ.rootMultiplicity x<U.rootMultiplicity x)
+    (matched : U=0 ∨ δ.rootMultiplicity x< U.rootMultiplicity x)
     (simple : c.rootMultiplicity x=1)
     (form : Q^4*(δ^4*c+b*δ^2*U^2+a*U^4)=a*δ^4*(M^3*A^4+M^4*B^4)) : False := by
   let h := δ^4*c+b*δ^2*U^2+a*U^4
@@ -724,7 +724,7 @@ private theorem native_locator_simple (i : I) :
   have dn : Ndom.derivative≠0 := by rw [line]; exact C_ne_zero.mpr mu
   have nn : Ndom≠0 := fun z => dn (by rw [z,derivative_zero])
   have dm : Ndom.derivative.rootMultiplicity x=0 := by rw [line,rootMultiplicity_C]
-  have lo : 0<Ndom.rootMultiplicity x := (rootMultiplicity_pos nn).mpr (locator_root i)
+  have lo : 0< Ndom.rootMultiplicity x := (rootMultiplicity_pos nn).mpr (locator_root i)
   have hi := rootMultiplicity_sub_one_le_derivative_rootMultiplicity_of_ne_zero Ndom x dn
   rw [dm] at hi
   refine ⟨nn,?_⟩
@@ -758,8 +758,8 @@ theorem order_one_double_of_cleared_normal_form {D : KerD45Data} (S : KerD45Syzy
     have e := (D.local_biMult_f0_f1 i).2 0 0 (by rw [one]; decide)
     rw [←shifted_constant,coeff_zero_eq_eval_zero,eval_comp,eval_add,eval_C,eval_X,add_zero] at e
     exact e
-  have lo : 0<c.rootMultiplicity x := (rootMultiplicity_pos cn).mpr root
-  have hi : ¬2≤c.rootMultiplicity x := fun e => h ((le_rootMultiplicity_iff cn).mp e)
+  have lo : 0< c.rootMultiplicity x := (rootMultiplicity_pos cn).mpr root
+  have hi : ¬2≤ c.rootMultiplicity x := fun e => h ((le_rootMultiplicity_iff cn).mp e)
   have simple : c.rootMultiplicity x=1 := by omega
   obtain ⟨Mn,M1⟩ := native_locator_simple i
   have dn : δ≠0 := fun z => S.hp ((comp_X_sq_eq_zero_iff _).mp z)
@@ -914,8 +914,8 @@ theorem order_one_double_of_zero_P0 {D : KerD45Data} (S : KerD45Syzygy D)
     have e := (D.local_biMult_f0_f1 i).2 0 0 (by rw [one]; decide)
     rw [←shifted_constant,coeff_zero_eq_eval_zero,eval_comp,eval_add,eval_C,eval_X,add_zero] at e
     exact e
-  have lo : 0<c.rootMultiplicity x := (rootMultiplicity_pos cn).mpr root
-  have hi : ¬2≤c.rootMultiplicity x := fun e => bad ((le_rootMultiplicity_iff cn).mp e)
+  have lo : 0< c.rootMultiplicity x := (rootMultiplicity_pos cn).mpr root
+  have hi : ¬2≤ c.rootMultiplicity x := fun e => bad ((le_rootMultiplicity_iff cn).mp e)
   have simple : c.rootMultiplicity x=1 := by omega
   have matched := native_matched_order_of_simple_contact_at_unit S i one 1 bu cn simple
   obtain ⟨derN,derM⟩ := derivative_odd_order c x cn (by rw [simple])
@@ -933,7 +933,7 @@ theorem order_one_double_of_zero_P0 {D : KerD45Data} (S : KerD45Syzygy D)
   rcases matched with z|lt
   · change U=0 at z
     exact ldn (by rw [e,z,zero_pow (by decide : 4≠0),mul_zero])
-  change δ.rootMultiplicity x<U.rootMultiplicity x at lt
+  change δ.rootMultiplicity x< U.rootMultiplicity x at lt
   have rn : (D.gj 2*b).derivative*U^4≠0 := e ▸ ldn
   have Un : U≠0 := fun z => rn (by simp [z])
   have eq := congrArg (Polynomial.rootMultiplicity x) e

@@ -61,7 +61,7 @@ theorem NativeAlphaData.TerminalData.resultant_order {D : KerD45Data} {s : KerD4
 
 theorem terminal_resultant_lower {D : KerD45Data} (i : I) (x : L)
     (ix : x=jK (BinaryIRSProfile.domain i)) :
-    ((KerD45Data.resOrdU0 (D.k i):ℕ):ℤ)≤ord x (ext (planeMap D.ResY)) := by
+    ((KerD45Data.resOrdU0 (D.k i):ℕ):ℤ)≤ ord x (ext (planeMap D.ResY)) := by
   rw [ix,extended_polynomial_order,←eq_rootMultiplicity_map (jK).injective]
   exact_mod_cast (le_rootMultiplicity_iff D.ResY_ne_zero).mpr (D.pow_dvd_ResY_U0 i)
 
@@ -75,17 +75,17 @@ theorem terminal_leading_at_three {D : KerD45Data} (i : I) (three : D.k i=3)
 
 theorem terminal_middle_at_three {D : KerD45Data} (i : I) (three : D.k i=3)
     (bn : D.gj 1≠0) (x : L) (ix : x=jK (BinaryIRSProfile.domain i)) :
-    2≤ord x (ext (planeMap (D.gj 1)))-1 := by
+    2≤ ord x (ext (planeMap (D.gj 1)))-1 := by
   have h := (le_rootMultiplicity_iff bn).mpr (native_middle_contact (D:=D) i)
   rw [three] at h
-  have e : 3≤ord x (ext (planeMap (D.gj 1))) := by
+  have e : 3≤ ord x (ext (planeMap (D.gj 1))) := by
     rw [ix,extended_polynomial_order,←eq_rootMultiplicity_map (jK).injective]
     exact_mod_cast h
   linarith only [e]
 
 theorem terminal_middle_charge_at_two {D : KerD45Data} (i : I) (two : D.k i=2) (x : L)
     (ix : x=jK (BinaryIRSProfile.domain i)) :
-    if terminalExceptional D i then 1≤ord x (ext (planeMap (D.gj 2)))
+    if terminalExceptional D i then 1≤ ord x (ext (planeMap (D.gj 2)))
     else ord x (ext (planeMap (D.gj 2)))=0 := by
   rw [ix,extended_polynomial_order,←eq_rootMultiplicity_map (jK).injective]
   unfold terminalExceptional

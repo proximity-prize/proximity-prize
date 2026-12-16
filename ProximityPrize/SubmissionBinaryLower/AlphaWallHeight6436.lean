@@ -73,12 +73,16 @@ theorem native_terminal_wall1_rows_global_6436
     unfold WallRows45
     by_cases g45 : FifthJet.Trial.Zero45 (J.map jK) (e.map jK) root
     · by_cases s45 : FifthJet.Trial.ZeroE45 (J.map jK) (e.map jK) root
-      · exact Or.inr (Or.inr (native_terminal_wall1_window_global_E45 Point39.checkedBookE45
-          data p0 bn qn p2 q2 r2 Tn norm width cap primitive j level J e Jn en df gPow dPow
-          C₄ root cPow ratioPow hdr hRn t range tnsp hrange s45))
-      exact Or.inr (Or.inl (native_terminal_wall1_window_global_P45 data p0 bn qn p2 q2 r2 Tn norm
+      · rcases native_terminal_wall1_window_global_E45 Point39.checkedBookE45
+          data 1 1 one_ne_zero one_ne_zero (freeSupport48 data) p0 bn qn p2 q2 r2 Tn norm width cap primitive j level J e Jn en df gPow dPow
+          C₄ root cPow ratioPow hdr hRn t range tnsp hrange s45 with hp48|hg48
+        · exact Or.inr (Or.inr hp48)
+        · left; simpa only [Polynomial.natDegree_one,Nat.cast_zero] using hg48
+      rcases native_terminal_wall1_window_global_P45 data 1 1 one_ne_zero one_ne_zero (freeSupport48 data) p0 bn qn p2 q2 r2 Tn norm
         width cap primitive j level J e Jn en df gPow dPow C₄ root cPow ratioPow hdr hRn
-        t range tnsp hrange g45 s45))
+        t range tnsp hrange g45 s45 with hp48|hg48
+      · exact Or.inr (Or.inl hp48)
+      · left; simpa only [Polynomial.natDegree_one,Nat.cast_zero] using hg48
     exact Or.inl (native_terminal_wall1_window_global_G45 data p0 bn qn p2 q2 r2 Tn norm
       width cap primitive j level J e Jn en df gPow dPow C₄ root cPow ratioPow hdr hRn
       t range tnsp hrange g45)
@@ -106,7 +110,7 @@ theorem native_terminal_wall1_rows_global_6436
   by_cases hj9 : j=9
   · left; subst j; norm_num
   right
-  have h1024 : (1024:ℕ) ≤ 2^j := Nat.pow_le_pow_right (by decide : 0 < 2) (by omega : 10≤j)
+  have h1024 : (1024:ℕ) ≤ 2^j := Nat.pow_le_pow_right (by decide : 0 < 2) (by omega : 10≤ j)
   exact_mod_cast h1024
 
 end GlobalBridge

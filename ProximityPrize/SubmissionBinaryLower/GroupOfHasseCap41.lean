@@ -89,7 +89,7 @@ theorem local_z43 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
   have hgh : H ≤ G := by omega
   have hm := charge37 hH hGdiv hc hgh
   have he' := src gp
-  have far : w≤r → (2*G-δ≤r ∨ 2*G+n.leading≤w+r) →
+  have far : w≤ r → (2*G-δ≤ r ∨ 2*G+n.leading≤ w+r) →
       0 ≤ 411*K+578*r-145*w-422*G-299*e+169*c+60*Λ+21*(H*h)-1171*v+2597*δ-1298*bc := by
     intro hw ca
     have py := far_parity6438 (K:=K) (r:=r) (w:=w) hH (by linarith only [hb,zz]) hL0
@@ -119,7 +119,7 @@ theorem local_z43 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
       linarith only [pr.source_lower,pr.first_denominator_nonneg,hr,hMin]
     have hhL : 0 ≤ Λ := hL0 (by rw [hb0]; decide)
     have hhX : -H ≤ H*h := by nlinarith only [hH,hh4 (by rw [hb0]; exact dvd_zero 4)]
-    have haG : G=H ∨ (G=2*H ∧ c=G) ∨ (3*H≤G ∧ 2*G≤3*c) := by
+    have haG : G=H ∨ (G=2*H ∧ c=G) ∨ (3*H≤ G ∧ 2*G≤3*c) := by
       rcases hm with hs'|hs'|hs'|hs'
       · exact .inl hs'
       · exact .inr (.inl hs')
@@ -135,7 +135,7 @@ theorem local_z43 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
     have hw' : r < w := by omega
     have ht0 : 0 ≤ K-r+w := by omega
     have tm := costMainMult37 hH ht hL0 hh4
-    have m2 : 2*H≤G → -2*H ≤ H*V := multiLower37 hH lp
+    have m2 : 2*H≤ G → -2*H ≤ H*V := multiLower37 hH lp
     exact q.main43_z h16m bc0 bci so' he' hz hm hw' hwr h2r h5 m2 (fun _ => tm.1) (fun _ => tm.2)
         (fun hq => costMain37_z hH ht ht0 hL0 hh4 (hh1 hq) lp hq) vl
   have := bad.2.2.2.2.2.1

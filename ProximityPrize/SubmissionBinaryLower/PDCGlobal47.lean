@@ -11,7 +11,7 @@ variable (s : Coeff F) (u : F) (d : Hasse F) (J e : F) (p : Place F)
 theorem poleC47 {t : F} (hc : Coordinate d t) (ht : t≠0) (htv : p.ord t=1)
     (hu : e*u=J) (un : u≠0) (hg : g s u≠0)
     (ns : ∀ z : F, z^2≠u) (zero : tri45 s u=0) (an : e*d.d1 J+J*d.d1 e≠0)
-    {z : ℤ} (hz : 1≤z) (eo : p.ord e=z) (uo : p.ord u= -z)
+    {z : ℤ} (hz : 1≤ z) (eo : p.ord e=z) (uo : p.ord u= -z)
     (a : p.lb (e*d.d1 J+J*d.d1 e) 0)
     (b : p.lb (num2 d J e) 0) (c : p.lb (num3 d J e) 0) (r : p.lb (num4 d J e) 0) :
     let A := e*d.d1 J+J*d.d1 e
@@ -41,7 +41,7 @@ theorem poleC47 {t : F} (hc : Coordinate d t) (ht : t≠0) (htv : p.ord t=1)
 theorem globalC47 {t : F} (hc : Coordinate d t) (ht : t≠0) (htv : p.ord t= -1)
     (hu : e*u=J) (un : u≠0) (hg : g s u≠0)
     (ns : ∀ z : F, z^2≠u) (zero : tri45 s u=0) (an : e*d.d1 J+J*d.d1 e≠0) (u0 : p.ord u ≤ 0) {P z : ℤ}
-    (hz : 2*z≤P) (_z0 : 0≤z) (den : p.lb e (-z))
+    (hz : 2*z≤ P) (_z0 : 0≤ z) (den : p.lb e (-z))
     (a : p.lb (e*d.d1 J+J*d.d1 e) (-P)) (b : p.lb (e*d.d2 J+J*d.d2 e) (-P))
     (c : p.lb (e*d.d3 J+J*d.d3 e) (-P)) (r : p.lb (e*d.d4 J+J*d.d4 e) (-P)) :
     let A := e*d.d1 J+J*d.d1 e
@@ -73,8 +73,8 @@ theorem multipleC47 {t : F} (hc : Coordinate d t) (ht : t≠0) (htv : p.ord t=1)
     (hu : e*u=J) (un : u≠0) (hg : g s u≠0)
     (ns : ∀ z : F, z^2≠u) (zero : tri45 s u=0) (an : e*d.d1 J+J*d.d1 e≠0)
     {f : F} (hf : u/g s u=f) (hp : f+1≠0)
-    {m z : ℤ} (hm : 2≤m) (hz : 0≤z) (eo : p.ord e=z) (uo : p.ord u=m-z)
-    (am : m-1≤p.ord (e*d.d1 J+J*d.d1 e))
+    {m z : ℤ} (hm : 2≤ m) (hz : 0≤ z) (eo : p.ord e=z) (uo : p.ord u=m-z)
+    (am : m-1≤ p.ord (e*d.d1 J+J*d.d1 e))
     (b : p.lb (num2 d J e) 0) (c : p.lb (num3 d J e) 0) (r : p.lb (num4 d J e) 0) :
     let A := e*d.d1 J+J*d.d1 e
     p.lb (jetC47 s u A) (5*p.ord (f+1)-6) := by
@@ -134,7 +134,7 @@ theorem multipleC47 {t : F} (hc : Coordinate d t) (ht : t≠0) (htv : p.ord t=1)
   have cc : p.lb (u⁻¹+g1 s u/g s u) (p.ord (f+1)-p.ord A-1) := by
     rw [shift]
     unfold t1 at q1
-    have ha : m-1≤p.ord A := am
+    have ha : m-1≤ p.ord A := am
     have h := unscaleOne47 p an q1 (k:= -p.ord A-1) (by unfold A; omega)
     exact (((invLower47 p un (q:= -p.ord A-1) (by omega)).add h).mul hratio).weaken (by omega)
   apply directC47 p s u A un hg ns zero

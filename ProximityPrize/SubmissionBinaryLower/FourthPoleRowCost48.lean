@@ -1,0 +1,60 @@
+import ProximityPrize.SubmissionBinaryLower.FourthPoleAccrual48
+set_option Elab.async false
+namespace ProximityPrize.SubmissionBinaryLower.Pole48
+open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
+open B6402MixedDegree B6402SeedCoordinates B6402PrimarySystem B6402RegularSystem
+open P64Found P64LineOrder
+open scoped BigOperators Classical
+set_option autoImplicit false
+set_option maxHeartbeats 520000
+set_option maxRecDepth 5200
+local notation (priority := high) "X" => Polynomial.X
+variable {K : Type} [Field K] [CharP K 2]
+noncomputable section
+open B6407MixedGradedShear B6402ExceptionalSystem B6407TotalDegree P64Caps.Weighted
+namespace Count
+abbrev Rows (q d:ℕ) := rows 2072 1328 21825 q (height d)
+theorem price (q d:ℕ) (lo:36≤ d) :
+    (2:ℤ)*Fintype.card (Rows q d) ≤ q*(320595425562760680+26494120576000000*(d:ℤ)) := by
+  have E:Fintype.card (Rows q d)=(∑ k∈Finset.range 21826,(6640-free 2072 1328 k)*height d k)*q := by
+    unfold Rows rows
+    rw [Fintype.card_sigma,←Fin.sum_univ_eq_sum_range,Finset.sum_mul]
+    exact Finset.sum_congr rfl fun k _=>by rw [Fintype.card_prod,Fintype.card_fin,Fintype.card_prod,
+      Fintype.card_fin,Fintype.card_fin,mul_comm q _,←mul_assoc]
+  rw [E]
+  push_cast
+  have h:=mul_le_mul_of_nonneg_left (total d lo) (Nat.cast_nonneg (α:=ℤ) q)
+  unfold charge at h
+  linarith only [h]
+
+theorem force [Fintype K] {ι:Type} {q d:ℕ} (g:Graph K q d)
+    (w W j h:ℕ) (B:K→ℕ) (A:K[X]) (x:ι↪K) (y:ι→ K[X]) (U:Finset ι) (yd:∀i,(y i).natDegree≤ q)
+    (lo:36≤ d) (hi:d≤2000) (nz:A≠0) (ad:A.natDegree≤306000)
+    (sz:100000000000≤ g.S.card) (room:1000000000000000≤ Fintype.card K)
+    (hd:2087600≤ U.card) (hiU:U.card≤2097152) (wc:W≤23562000000)
+    (hw:w=1048575) (jh:j=21825) (hh:h=15392)
+    (F:ContactPoly (Polynomial K)) (P:K→ K[X]) (t:K[X])
+    (fd:F.natDegree≤1) (df:contactDeriv F=0)
+    (pa:g.Passage A F x P t 1328 B)
+    (top:ℕ) (tt:top≤246334833*q) :
+    Travel (Rows q d) F x y U g.S P t 2072 j w W top h B := by
+  subst j w h
+  refine g.travel 246400000 2072 1328 21825 1048575 W top 15392 B A (height d) x y U yd
+    ?_ nz ?_ ?_ (by decide) ?_ F P t fd df (by decide) (by decide) pa
+  · omega
+  · intro k hk
+    have hc:=Nat.mul_le_mul (show 15392-k≤15392 by omega) hiU
+    unfold height
+    omega
+  · have:=Nat.mul_le_mul_right d sz
+    omega
+  intro k hk
+  have:=Nat.mul_le_mul_left (15392-k) hd
+  rw [mul_comm _ 2087600] at this
+  unfold height
+  omega
+end Count
+
+
+end
+end ProximityPrize.SubmissionBinaryLower.Pole48

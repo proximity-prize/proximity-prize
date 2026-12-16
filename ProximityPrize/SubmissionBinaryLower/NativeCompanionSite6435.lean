@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.Local48N
 import ProximityPrize.SubmissionBinaryLower.CrossLog41
 import ProximityPrize.SubmissionBinaryLower.CrossLog47
 import ProximityPrize.SubmissionBinaryLower.NativeCompanionQuotient6435
@@ -36,7 +37,7 @@ def score (route : Case) (k l pole₀ a d o z i _b P V : ℤ) : ℤ :=
   | .logarithm => 17*k-6*l-14*pole₀+3*a+7*d-2*o-z+62*i+2*V+3*P
 
 def scoreB (route : Case) (k l pole₀ a d o z i b P V : ℤ) : ℤ :=
-  5*k-2*l-4*pole₀+2*d+18*i+2*P
+  4*k-l-4*pole₀+a+d-z+14*i+P
 
 theorem site {D : KerD45Data} {s : KerD45Syzygy D}
     {p q : K[X]} {R T : E} (A : NativeAlphaData s p q R T)
@@ -131,17 +132,18 @@ theorem site {D : KerD45Data} {s : KerD45Syzygy D}
     omega
   have pd : ord x (ext B.next) ≤ ord x (ext A.P) := by clear * - order pos; omega
   have price := logarithm41 data g0 g1 te pd ps pe (pay Pn) par sharp41
+  have gain := location48 data g0 g1 te pd ps pe (pay Pn) par node sharp41
   cases t with
   | product =>
     have hp := product data te ke pe (pay Pn) pt
-    exact ⟨hp,price⟩
+    exact ⟨hp,gain⟩
   | flat =>
     have hp := flat data te ps pe (pay Pn) lower pt.1 pt.2
-    exact ⟨hp,price⟩
+    exact ⟨hp,gain⟩
   | logarithm =>
-    obtain ⟨A47,C47⟩ := logarithm data g0 g1 ke te bs boost par lower pt.1 pt.2.1 pt.2.2
+    obtain ⟨A47,C47⟩ := logarithm data g0 g1 ke te bs (fun b z => boost b (.inl z)) par lower pt.1 pt.2.1 pt.2.2
     exact ⟨logarithm47 data ke g0 g1 te ps pd pe pt.2.1 pt.2.2 pa47
-      (fun hv => (node hv).2) sharp41 (by linarith only [A47,bs.1]) price C47, price⟩
+      (fun hv => (node hv).2) sharp41 (by linarith only [A47,bs.1]) price C47, gain⟩
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion35
 

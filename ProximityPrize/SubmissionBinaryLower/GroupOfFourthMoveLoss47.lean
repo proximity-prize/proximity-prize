@@ -1,17 +1,17 @@
 import ProximityPrize.SubmissionBinaryLower.Binary6407Table4Common
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthCloseCost47
-import ProximityPrize.SubmissionBinaryLower.GroupOfSquarePayment6430
+import ProximityPrize.SubmissionBinaryLower.NativeJetProtocol6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthTNormalize47
-import ProximityPrize.SubmissionBinaryLower.GroupOfFourthChartGuard47
+import ProximityPrize.SubmissionBinaryLower.PackOfFourthOverlay47
 import ProximityPrize.SubmissionBinaryLower.GroupOfCrossCompanionPayer6432
 import ProximityPrize.SubmissionBinaryLower.GroupOfGradedShearDecompose6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfPrefixFiniteChart6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfRegularSystem
 import ProximityPrize.SubmissionBinaryLower.GroupOfExactP0Weight6407
-import ProximityPrize.SubmissionBinaryLower.GroupOfFourthBundle47
+import ProximityPrize.SubmissionBinaryLower.PackOfFourthCellSums47
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthMoveRes47
+import ProximityPrize.SubmissionBinaryLower.GroupOfFourthBundle47
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthPencilData47
-import ProximityPrize.SubmissionBinaryLower.GInput47
 set_option Elab.async false
 
 section
@@ -21,8 +21,8 @@ set_option autoImplicit false
 
 section
 def Fits47 (D:KerD45Data) : Prop :=
-  (D.n0≤680 ∧ 100000*(D.W_F-5242874)+211665*D.n0+130422*D.n1+295459*D.a0≤29987053000+119748*D.n3) ∨
-  (680≤ D.n0 ∧ 100000*(D.W_F-5242874)+227771*D.n0+130566*D.n1+241563*D.a0≤29989006000+119716*D.n3)
+  (D.n0≤680 ∧ 100000*(D.W_F-5242874)+211665*D.n0+130422*D.n1+295459*D.a0≤30051453000+119748*D.n3) ∨
+  (680≤ D.n0 ∧ 100000*(D.W_F-5242874)+227771*D.n0+130566*D.n1+241563*D.a0≤30053406000+119716*D.n3)
 end
 end ProximityPrize.SubmissionBinaryLower.Tangent47
 end
@@ -217,10 +217,10 @@ local notation (priority := high) "X" => Polynomial.X
 variable {D : KerD45Data}
 
 
+section
 attribute [local irreducible] Ndom
 open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
 open B6407Prefix
-section
 namespace Family47
 variable {S : Finset K} {q : ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
@@ -300,10 +300,10 @@ theorem lost_sharp (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
   exact (Finset.card_le_card sub).trans (Finset.card_union_le _ _)
 
 theorem many (x:Pin f w g P Az) (y:K) (hy:y∈u.V) :
-    1479141≤(fitsProjective47 (x.d u.z u.hz.mem).D (u.numer y) (u.denom y) v.t).card+
+    1479061≤(fitsProjective47 (x.d u.z u.hz.mem).D (u.numer y) (u.denom y) v.t).card+
       (u.lost x y).card := by
   let d:=x.d y (u.good y hy).mem
-  have n:1479141≤ d.D.Az.card:=d.D.hAz_card
+  have n:1479061≤ d.D.Az.card:=by have :=d.D.hAz_card;unfold B6407HybridP64.A at this; omega
   have s:d.D.Az⊆fitsProjective47 (x.d u.z u.hz.mem).D (u.numer y) (u.denom y) v.t∪u.lost x y := by
     intro i hi
     by_cases h:v.t.eval (BinaryIRSProfile.domain i)=0 ∨ ¬u.aligned g y i
@@ -323,6 +323,36 @@ end LinearJet.Pencil.Reduced.Equiv
 
 end
 end Family47
+end
+section
+attribute [local irreducible] Ndom
+set_option maxHeartbeats 1550000
+
+local notation "L₀" => AlgebraicClosure K
+local notation "ι₀" => algebraMap K L₀
+
+open B6430Wall1R
+open B6407Prefix
+open B6407NativePlace.Fourth47.Family47
+
+structure ProjectiveLoss47 (D:KerD45Data) (db dt du ix loss:ℕ) : Prop where
+  size : db+dt+du+ix+loss≤9000
+  span : 3*(db+dt+ix)+2*loss≤20000
+  ha : (D.gj 2).natDegree+4*ix+5242874≤ D.W_F
+  hb : (D.gj 1).natDegree+2*ix+2+5242874≤2097152+D.W_F
+  ok : 325223020740072-1085524375*((D.W_F:ℤ)-5242874)-3104700318*(D.n0:ℤ)-1065256734*(D.n1:ℤ)+
+    1302626789*(D.n3:ℤ)+
+    7000000*((B6407H16Total.nativeExceptional D:ℤ)+(D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+
+    8223387500*(db:ℤ)+9665000000*(dt:ℤ)+8580000000*(ix:ℤ)+1086000000*((HeightSlack47 D ix:ℤ)+(du:ℤ))+
+    8451200000*(loss:ℤ) ≤ 5160000000000
+
+
+
+theorem ProjectiveBudget47.loss47 {db dt du ix loss:ℕ}
+    (b:ProjectiveBudget47 D db dt du ix loss) : ProjectiveLoss47 D db dt du ix loss := by
+  refine ⟨le_trans b.size (by decide),by have:=b.size; omega,b.ha,b.hb,?_⟩
+  have bb:=b.ok
+  linarith only [bb,Int.natCast_nonneg dt,Int.natCast_nonneg (B6407H16Total.nativeExceptional D)]
 end
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
@@ -1220,234 +1250,4 @@ theorem projective_cell47 {D:KerD45Data} (ct:ChartNative47 D) (i:I) (cap:D.k i�
 end
 end
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
-end
-
-section
-set_option Elab.async false
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
-open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
-open B6407HomogeneousShear (reduced_coprime)
-open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B6407P0Profile
-open B6407ProfileTowerMinors
-open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open scoped Classical BigOperators
-set_option autoImplicit false
-set_option maxHeartbeats 2400000
-set_option maxRecDepth 6300
-set_option Elab.async false
-local notation "K" => BinaryIRSProfile.Field
-local notation "I" => BinaryIRSProfile.Index
-local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
-local notation (priority := high) "X" => Polynomial.X
-
-variable {D : KerD45Data}
-
-
-
-attribute [local irreducible] Ndom
-set_option maxHeartbeats 1550000
-
-local notation "L₀" => AlgebraicClosure K
-local notation "ι₀" => algebraMap K L₀
-
-open B6430Wall1R
-open B6407Prefix
-open B6407NativePlace.Fourth47.Family47
-
-section
-structure ProjectiveLoss47 (D:KerD45Data) (db dt du ix loss:ℕ) : Prop where
-  size : db+dt+du+ix+loss≤9000
-  span : 3*(db+dt+ix)+2*loss≤20000
-  ha : (D.gj 2).natDegree+4*ix+5242874≤ D.W_F
-  hb : (D.gj 1).natDegree+2*ix+2+5242874≤2097152+D.W_F
-  ok : 325223020740072-1085524375*((D.W_F:ℤ)-5242874)-3104700318*(D.n0:ℤ)-1065256734*(D.n1:ℤ)+
-    1302626789*(D.n3:ℤ)+
-    7000000*((B6407H16Total.nativeExceptional D:ℤ)+(D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+
-    8223387500*(db:ℤ)+9665000000*(dt:ℤ)+8580000000*(ix:ℤ)+1086000000*((HeightSlack47 D ix:ℤ)+(du:ℤ))+
-    8451200000*(loss:ℤ) ≤ 5160000000000
-
-
-
-theorem ProjectiveBudget47.loss47 {db dt du ix loss:ℕ}
-    (b:ProjectiveBudget47 D db dt du ix loss) : ProjectiveLoss47 D db dt du ix loss := by
-  refine ⟨le_trans b.size (by decide),by have:=b.size; omega,b.ha,b.hb,?_⟩
-  have bb:=b.ok
-  linarith only [bb,Int.natCast_nonneg dt,Int.natCast_nonneg (B6407H16Total.nativeExceptional D)]
-end
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end
-
-section
-namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
-open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
-open B6430Wall1R B6430Wall1Cuts BetaKernel.Table
-open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open scoped Classical BigOperators
-
-set_option autoImplicit false
-attribute [local irreducible] Ndom
-set_option maxHeartbeats 1400000
-set_option maxRecDepth 5500
-
-local notation "K" => BinaryIRSProfile.Field
-local notation "L" => AlgebraicClosure K
-local notation "E" => FractionRing K[X]
-local notation "EL" => FractionRing L[X]
-local notation "ext" => extend (algebraMap K L)
-
-variable {D : KerD45Data} {s : KerD45Syzygy D} {p q r : K[X]} {R T : E}
-variable {A : NativeAlphaData s p q R T}
-variable {B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
-
-open B6407ScaledShearPullback (denominator)
-set_option maxHeartbeats 42000000
-
-section
-theorem move_loss47 {x : ℕ → ℚ} {z : ℚ} (row : DegreeRows x)
-    (hz : z ≤ x 8)
-    (short39 : 1000*x 1+1310*(2*x 4+x 5) ≤ 299825000+1195*x 6)
-    (tight42 : 1000*x 1+1317*(x 4+x 5) ≤ 301000000+1142*x 6)
-    (ri : wall1RowI x) (cor : wall1Correction x) (le : lossE x)
-    (db dt du ix sl : ℚ) (dn:0≤ db) (tn:0≤ dt) (un:0 ≤ du) (ixn:0 ≤ ix) (sln:0 ≤ sl)
-    (ht : z+4*dt ≤ x 8)
-    (ha : x 8+4*ix+sl≤ x 1) (hb : x 9+2*ix+sl+2≤ x 1)
-    (hm : x 10+4*ix+sl+5≤2*x 1)
-    (ar : GrowsMove47 db (2*dt+du) (x 14) ((x 18 - x 19) / 2) (x 10) (x 17 + x 15 - x 19) (x 15 - 2 * x 19)
-      (x 4 + x 5) (x 5) (x 6))
-    (cheap : evenObjective47 x z < 277188) (ee : ℚ) (en : 0≤ ee)
-    (tail : 1000000*x 1+2417031*x 4+1208394*x 5-1109437*x 6-74473*z+23848*ee < 277548000000)
-    (loss:ℚ) (ln:0≤ loss) (lm:loss≤ x 4)
-    (gate : (x 4≤680 ∧ 100000*x 1+211665*x 4+130422*x 5+295459*loss ≤29987053000+119748*x 6)
-      ∨ (680≤ x 4 ∧ 100000*x 1+227771*x 4+130566*x 5+241563*loss ≤29989006000+119716*x 6)) :
-    2*(db+dt+ix)+du≤1266 ∧ 325223020740072-1085524375*x 1-3104700318*x 4-1065256734*x 5+
-      1302626789*x 6+7000000*(ee+x 4+x 5+x 6)+8223387500*db+9665000000*dt+8580000000*ix+1086000000*(sl+du) +8451200000*loss ≤ 5160000000000 := by
-  have sz:=move_area47 row hz short39 tight42 ri cor le db dt du ix sl dn tn un ixn sln ht ha hb hm ar cheap ee en tail
-  refine ⟨sz.1,?_⟩
-  clear sz
-  unfold evenObjective47 at cheap
-  have disj := cut_disjunction row
-  obtain ⟨n0, n1, n3, p8, p9, p10, p11, p12, p13, p14, p15, p16, p17, odd, _, _, _, s⟩ := row
-  unfold terminalSmall.Predicate0 at n0
-  unfold terminalSmall.Predicate1 at n1
-  unfold terminalSmall.Predicate2 at n3
-  unfold terminalSmall.Predicate8 at p8
-  unfold terminalSmall.Predicate9 at p9
-  unfold terminalSmall.Predicate10 at p10
-  unfold terminalSmall.Predicate11 at p11
-  unfold terminalSmall.Predicate12 at p12
-  unfold terminalSmall.Predicate13 at p13
-  unfold terminalSmall.Predicate14 at p14
-  unfold terminalSmall.Predicate15 at p15
-  unfold terminalSmall.Predicate16 at p16
-  unfold terminalSmall.Predicate17 at p17
-  unfold sRow qDegree at s
-  have r : 524288+4*x 6-x 14-x 10-3*(x 4+x 5) ≤ 0 := by linarith only [s, p14, n1]
-  have hzt : z ≤ x 1 := hz.trans p9
-  unfold wall1RowI qDegree uDegree yDegree at ri
-  unfold wall1Correction qDegree uDegree yDegree at cor
-  unfold lossE at le
-  rcases disj with cc | ⟨c, p, bb⟩
-  · rcases gate with ⟨g0,g1⟩|⟨g0,g1⟩ <;> cases ar <;> linarith
-  · unfold terminalSmall.Predicate33 at c
-    unfold terminalSmall.Predicate35 at p
-    rcases gate with ⟨g0,g1⟩|⟨g0,g1⟩ <;> cases ar <;> linarith
-
-theorem move_loss_cap47 (cut T₀ U:K[X]) (cn:cut≠0) (tn:T₀≠0) (un:U≠0)
-    (input:NativeInputs A r)
-    (short39:1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+(D.n1:ℤ))≤299825000+1195*(D.n3:ℤ))
-    (tight42:1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))≤301000000+1142*(D.n3:ℤ))
-    (bad:¬CrossObjective6430 D) (zero:A.secondPhi B=0) (moved:∀data:A.TerminalData B r,ChargeSupport47 data cut (T₀^2*U))
-    (ix sl : ℕ)
-    (ht : (denominator (D.gj 2)).natDegree+4*T₀.natDegree ≤ (D.gj 2).natDegree)
-    (ha : (D.gj 2).natDegree+4*ix+sl+5242874≤ D.W_F)
-    (hb : (D.gj 1).natDegree+2*ix+sl+2+5242874≤2097152+D.W_F)
-    (hm : spatialDegree (nativeDeterminantValue p q r)+4*(ix:ℤ)+(sl:ℤ)+5≤2*((D.W_F:ℤ)-5242874))
-    (tail : 1000000*((D.W_F:ℤ)-5242874)+2417031*(D.n0:ℤ)+1208394*(D.n1:ℤ)-
-     1109437*(D.n3:ℤ)-74473*((denominator (D.gj 2)).natDegree:ℤ)+
-     23848*(B6407H16Total.nativeExceptional D:ℤ) < 277548000000)
-    (loss:ℕ) (lm:loss≤ D.n0)
-    (gate : (D.n0≤680 ∧ 100000*((D.W_F:ℤ)-5242874)+211665*(D.n0:ℤ)+130422*(D.n1:ℤ)+295459*(loss:ℤ) ≤29987053000+119748*(D.n3:ℤ))
-      ∨ (680≤ D.n0 ∧ 100000*((D.W_F:ℤ)-5242874)+227771*(D.n0:ℤ)+130566*(D.n1:ℤ)+241563*(loss:ℤ) ≤29989006000+119716*(D.n3:ℤ))) :
-    2*(cut.natDegree+T₀.natDegree+ix)+U.natDegree≤1266 ∧
-    325223020740072-1085524375*((D.W_F:ℤ)-5242874)-3104700318*(D.n0:ℤ)-1065256734*(D.n1:ℤ)+
-      1302626789*(D.n3:ℤ)+7000000*((B6407H16Total.nativeExceptional D:ℤ)+
-        (D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+8223387500*(cut.natDegree:ℤ)+9665000000*(T₀.natDegree:ℤ)+8580000000*(ix:ℤ)+1086000000*((sl:ℤ)+(U.natDegree:ℤ)) +8451200000*(loss:ℤ) ≤ 5160000000000 := by
-  have no : ¬ terminalPrices (terminalCoordinates A B r)
-      ((denominator (D.gj 2)).natDegree : ℚ) := by
-    intro obj
-    apply bad
-    unfold terminalPrices directObjective leadingObjective evenObjective47 at obj
-    simp only [terminalCoordinates] at obj
-    unfold CrossObjective6430
-    rcases obj with h₁ | h₂ | h₃
-    · left
-      apply (Int.cast_le (R:=ℚ)).mp
-      push_cast at h₁ ⊢
-      linarith only [h₁]
-    · right; left
-      apply (Int.cast_le (R:=ℚ)).mp
-      push_cast at h₂ ⊢
-      linarith only [h₂]
-    · right; right; right; right; right; right; right; right
-      apply (Int.cast_le (R:=ℚ)).mp
-      push_cast at h₃ ⊢
-      linarith only [h₃]
-
-  obtain ⟨ri,cor,le,proof⟩ := (terminal_move_reduction47 cut (T₀^2*U) cn (mul_ne_zero (pow_ne_zero _ tn) un) moved input zero short39 tight42).resolve_left no
-  have cheap : evenObjective47 (terminalCoordinates A B r)
-      ((denominator (D.gj 2)).natDegree : ℚ) < 277188 :=
-    lt_of_not_ge (fun g => no (Or.inr (Or.inr g)))
-  obtain ⟨data⟩ := A.native_terminal_data B input.p0 input.bn r input.p2 input.q2 input.r2
-    input.Tn zero input.norm input.width
-  have rows := native_degree_rows data input
-  have hz := reduced_leading_coordinate (A := A) (B := B) (r := r)
-  have hshort : let x := terminalCoordinates A B r
-                1000*x 1+1310*(2*x 4+x 5) ≤ 299825000+1195*x 6 := by
-    have c := Int.cast_le (R:=ℚ).mpr short39
-    simp only [terminalCoordinates]
-    push_cast at c ⊢
-    exact c
-  have htight : let x := terminalCoordinates A B r
-                1000*x 1+1317*(x 4+x 5) ≤ 301000000+1142*x 6 := by
-    have c := Int.cast_le (R:=ℚ).mpr tight42
-    simp only [terminalCoordinates]
-    push_cast at c ⊢
-    exact c
-
-  rw [natDegree_mul (pow_ne_zero _ tn) un,natDegree_pow] at proof
-  push_cast at proof
-  have d := move_loss47 rows hz hshort htight ri cor le cut.natDegree T₀.natDegree U.natDegree ix sl
-    (by positivity) (by positivity) (by positivity) (by positivity) (by positivity)
-    (by simp only [terminalCoordinates];exact_mod_cast ht)
-    (by simp only [terminalCoordinates];push_cast;have xx:=Nat.cast_le (α:=ℚ) |>.mpr ha;push_cast at xx;linarith only [xx])
-    (by simp only [terminalCoordinates];push_cast;have xx:=Nat.cast_le (α:=ℚ) |>.mpr hb;push_cast at xx;linarith only [xx])
-    (by simp only [terminalCoordinates];have xx:=Int.cast_le (R:=ℚ) |>.mpr hm;push_cast at xx ⊢;exact xx)
-    proof cheap
-    (B6407H16Total.nativeExceptional D) (by positivity) (by
-      have c := Int.cast_lt (R:=ℚ).mpr tail
-      simp only [terminalCoordinates]
-      push_cast at c ⊢
-      exact c)
-    loss (by positivity) (by simp only [terminalCoordinates];exact_mod_cast lm) (by
-      simp only [terminalCoordinates]
-      rcases gate with ⟨l,h⟩|⟨l,h⟩
-      · have d:=Int.cast_le (R:=ℚ) |>.mpr h
-        left
-        refine ⟨by exact_mod_cast l,?_⟩
-        push_cast at d ⊢
-        exact d
-      · have d:=Int.cast_le (R:=ℚ) |>.mpr h
-        right
-        refine ⟨by exact_mod_cast l,?_⟩
-        push_cast at d ⊢
-        exact d)
-  obtain ⟨de,dd⟩:=d
-  refine ⟨by exact_mod_cast de,?_⟩
-  apply (Int.cast_le (R:=ℚ)).mp
-  simp only [terminalCoordinates] at dd
-  push_cast at dd ⊢
-  exact dd
-end
-end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 end

@@ -53,131 +53,19 @@ private theorem normalized {n : ℕ} (x : Fin n → ℚ) (r : SparseRow) (t : �
   induction ls with
   | nil => simp
   | cons p tail ih =>
-    by_cases hp : p.1<n
+    by_cases hp : p.1< n
     · simp only [List.map_cons,List.sum_cons,Function.comp_apply,dite_eq_left hp] at ih ⊢
       rw [ih]
       ring
     · simp only [List.map_cons,List.sum_cons,Function.comp_apply,dite_eq_right hp,zero_add]
       exact ih
 
-theorem base_valid {D : KerD45Data} {b : Branch} (x : Fin (arity b) → ℚ)
-    (ub : ∀ r∈(nativeRows b).1.toList,RowValid (arity b) r ∧ RowSatLe x r)
-    (eq : ∀ r∈(nativeRows b).2.toList,RowValid (arity b) r ∧ RowSatEq x r) :
-    ∀ r∈(base b).toList, lhs r x≤r.bound := by
-  intro r hr
-  simp only [base,Array.toList_append,Array.toList_map,List.toList_toArray,List.mem_append,
-    List.mem_map,List.mem_flatMap,List.mem_cons,List.not_mem_nil,or_false] at hr
-  have bd : (0:ℚ)<BASE_DEN := by norm_num [BASE_DEN,N]
-  have pos (a : SparseRow) (h : RowSatLe x a) : lhs (normalize 1 a) x≤(normalize 1 a).bound := by
-    rw [normalized]
-    unfold normalize RowSatLe at *
-    simp only [one_mul]
-    apply (div_le_iff₀ bd).mpr
-    convert h using 1 <;> ring
-  rcases hr with ⟨a,ha,rfl⟩ | ⟨a,ha,h⟩
-  · exact pos a (ub _ ha).2
-  · rcases h with rfl | rfl
-    · exact pos a (le_of_eq (eq _ ha).2)
-    · rw [normalized,(eq _ ha).2]
-      unfold normalize
-      apply le_of_eq
-      field_simp [bd.ne']
 
 def Bank : Prop :=
   ∀ b : Branch, NonP0 b → ∃ w : Weights, certifies (arity b) (source b) w (target b) true=true
 
-theorem routes (D : KerD45Data) (small : D.W_F≤5504992) :
-    EscapeUZero D ∨ (∃ S : KerD45Syzygy D, S.P0≠0) ∨ ∃ b : Branch, NonP0 b ∧ Point D (arity b) (nativeRows b) := by
-  have cLo : (5242874:ℚ)/1048575≤(D.W_F:ℚ)/wY := by
-    change (5242874:ℚ)/1048575≤(D.W_F:ℚ)/1048575
-    have h := D.hWF_lo
-    change 5242875≤D.W_F+1 at h
-    apply div_le_div_of_nonneg_right _ (by decide)
-    exact_mod_cast (show 5242874≤D.W_F by omega)
-  have cHi : (D.W_F:ℚ)/wY≤28/5 := by
-    have b := div_le_div_of_nonneg_right (show (D.W_F:ℚ)≤5504992 by exact_mod_cast small)
-      (by decide : (0:ℚ)≤wY)
-    exact b.trans (by decide +kernel)
-  have gap : ((D.W_F:ℤ)-((wY-1:ℕ):ℤ)-((D.a1+3*D.a2+5*D.a3:ℕ):ℤ)+(D.a0:ℤ))≥0 := by
-    have h := D.a1_3a2_5a3_le
-    have lo := D.hWF_lo
-    have w : wY=1048575 := rfl
-    have wn : wY-1≤D.W_F := by omega
-    have hn : D.a1+3*D.a2+5*D.a3≤D.W_F-(wY-1) := by omega
-    have hz := Int.ofNat_le.mpr hn
-    rw [Nat.cast_sub wn] at hz
-    omega
-  have low : (1:ℤ)*((D.W_F:ℤ)-((wY-1:ℕ):ℤ)-((D.a1+3*D.a2+5*D.a3:ℕ):ℤ)+(D.a0:ℤ))≥(0*N:ℤ) := by
-    simpa only [one_mul,zero_mul] using gap
-  have noUpper : (1:ℕ)<1 → (1:ℤ)*((D.W_F:ℤ)-((wY-1:ℕ):ℤ)-((D.a1+3*D.a2+5*D.a3:ℕ):ℤ)+(D.a0:ℤ))≤(1*N:ℤ) :=
-    fun h => (Nat.lt_irrefl _ h).elim
-  by_cases hdet : D.detM≠0
-  · exact Or.inr (Or.inr ⟨.inl .det,trivial,by decide,D.table4_det_sat hdet 5242874 1048575 28 5 0 1 1 1
-      (by decide) (by decide) (by decide) (by decide) cLo cHi low noUpper⟩)
-  have det : D.detM=0 := by simpa using hdet
-  obtain ⟨p,c,b,hne,hcop,hsyz⟩ := D.exists_coprime_syzygy det
-  by_cases hp : p=0
-  · subst p
-    have hn : c≠0 ∨ b≠0 := hne.resolve_left (not_not.mpr rfl)
-    have hc := fun d hc hb => hcop d (dvd_zero d) hc hb
-    have hs j : c*D.Cj j+b*D.Bj j=0 := by simpa using hsyz j
-    exact Or.inr (Or.inr ⟨.inl .p0Zero,trivial,by decide,D.table4_p0Zero_sat hn hc hs 5242874 1048575 28 5 0 1 1 1
-      (by decide) (by decide) (by decide) (by decide) cLo cHi low noUpper⟩)
-  · by_cases hUP : p.comp (X^2)*D.P+b.comp (X^2)+X*c.comp (X^2)=0
-    · exact Or.inl ⟨p,c,b,hp,hcop,hsyz,hUP⟩
-    · let S : KerD45Syzygy D := ⟨p,c,b,hp,hcop,hsyz,hUP⟩
-      by_cases hP0 : S.P0≠0
-      · exact Or.inr (Or.inl ⟨S,hP0⟩)
-      have hP : S.P0=0 := by simpa using hP0
-      by_cases hM21 : S.M21=0
-      · obtain ⟨r,v,j,ok,x⟩ := table4_b1c1_sat S hP hM21 5242874 1048575 28 5 0 1 1 1
-          (by decide) (by decide) (by decide) (by decide) cLo cHi low noUpper
-        exact Or.inr (Or.inr ⟨.inl (.b1c1 r v j),ok,by change 5<21; decide,x⟩)
-      · obtain ⟨br,hq,ho,x⟩ := table4_K_sat S hP hM21 5242874 1048575 28 5 0 1 1 1
-          (by decide) (by decide) (by decide) (by decide) cLo cHi low noUpper
-        exact Or.inr (Or.inr ⟨.inr br,⟨hq,ho⟩,by change 5<49; decide,x⟩)
 
-/-- The exact unnormalized P₀ estimate excludes that route at small uniform weight. -/
-theorem nonP0_or_escape (D : KerD45Data) (uniform : D.n2=N) (small : D.W_F≤5504992) :
-    EscapeUZero D ∨ ∃ b : Branch, NonP0 b ∧ Point D (arity b) (nativeRows b) := by
-  rcases routes D small with esc | ⟨S,hP⟩ | alt
-  · exact Or.inl esc
-  · have w := B6407ExactP0Weight.uniform_weight S hP uniform
-    omega
-  · exact Or.inr alt
 
-theorem nonescape_weight (bank : Bank) (D : KerD45Data) (uniform : D.n2=N) (noEscape : ¬EscapeUZero D) :
-    5504993≤D.W_F := by
-  by_contra! small
-  have small' : D.W_F≤5504992 := by omega
-  obtain ⟨b,other,point⟩ := (nonP0_or_escape D uniform small').resolve_left noEscape
-  obtain ⟨arityOk,x,nn,_,_,two,_,_,last,ub,eq⟩ := point
-  have two' : x ⟨2,by omega⟩=1 := by
-    rw [two,uniform]
-    exact div_self (by decide)
-  have supplied : ∀ r∈(source b).toList, lhs r x≤r.bound := by
-    intro r hr
-    simp only [source,Array.toList_append,List.mem_append] at hr
-    rcases hr with h | h
-    · exact base_valid (D:=D) x ub eq r h
-    · change r∈[_] at h
-      obtain rfl := List.mem_singleton.mp h
-      rw [B6402PriceRows.row_lhs]
-      have hk : 2<arity b := by omega
-      change (if hd : 2<arity b then -1*x ⟨2,hd⟩ else 0)+0≤-1
-      rw [dite_eq_left hk,two']
-      norm_num
-  obtain ⟨w,cert⟩ := bank b other
-  have imposs := B6402LinearCertificate.sound (source b) w (target b) true cert x nn supplied
-  change lhs (target b) x < (target b).bound at imposs
-  rw [B6402PriceRows.row_lhs] at imposs
-  have hk : arity b-1<arity b := by omega
-  change (if hd : arity b-1<arity b then -1*x ⟨arity b-1,hd⟩ else 0)+0 < -5504992/1048575 at imposs
-  rw [dite_eq_left hk,last] at imposs
-  have hi : (D.W_F:ℚ)/(wY:ℚ)≤5504992/1048575 := by
-    change (D.W_F:ℚ)/1048575≤5504992/1048575
-    exact div_le_div_of_nonneg_right (by exact_mod_cast small') (by decide)
-  linarith only [imposs,hi]
 
 end ProximityPrize.SubmissionBinaryLower.B6407UniformExclusion
 

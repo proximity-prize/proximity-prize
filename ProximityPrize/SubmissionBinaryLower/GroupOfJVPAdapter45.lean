@@ -129,18 +129,18 @@ noncomputable section
 variable {F : Type*} [Field F] [CharP F 2]
 
 def PayP45 (t0 t1 t2 t3 t4 t5 t6 t7 r t w : ℤ) : Prop :=
-  r≤t0 ∧ r≤t2 ∧ r≤t4 ∧ r≤t6 ∧
-  t≤t0+t0+t4 ∧ t≤t0+t1+t1 ∧ t≤t0+t2+t4 ∧ t≤t0+t3+t3 ∧
-  t≤t0+t4+t6 ∧ t≤t1+t1+t2 ∧ t≤t1+t1+t4 ∧ t≤t2+t2+t2 ∧
-  t≤t2+t2+t6 ∧ t≤t2+t4+t6 ∧ t≤t3+t3+t6 ∧ t≤t4+t7+t7 ∧
-  w≤t0+t0+t0 ∧ w≤t0+t0+t2 ∧ w≤t0+t0+t4 ∧ w≤t0+t0+t6 ∧
-  w≤t0+t1+t1 ∧ w≤t0+t3+t5 ∧ w≤t0+t3+t7 ∧ w≤t0+t5+t7 ∧
-  w≤t0+t6+t6 ∧ w≤t1+t1+t4 ∧ w≤t1+t2+t5 ∧ w≤t1+t2+t7 ∧
-  w≤t1+t3+t4 ∧ w≤t1+t3+t6 ∧ w≤t1+t4+t7 ∧ w≤t1+t5+t6 ∧
-  w≤t2+t2+t4 ∧ w≤t2+t2+t6 ∧ w≤t2+t5+t7 ∧ w≤t2+t6+t6 ∧
-  w≤t2+t7+t7 ∧ w≤t3+t4+t7 ∧ w≤t3+t5+t6 ∧ w≤t6+t7+t7 ∧
-  w-1≤t0+t3 ∧ w-1≤t0+t7 ∧ w-1≤t1+t2 ∧ w-1≤t1+t6 ∧
-  w-1≤t2+t7 ∧ w-1≤t3+t6
+  r≤ t0 ∧ r≤ t2 ∧ r≤ t4 ∧ r≤ t6 ∧
+  t≤ t0+t0+t4 ∧ t≤ t0+t1+t1 ∧ t≤ t0+t2+t4 ∧ t≤ t0+t3+t3 ∧
+  t≤ t0+t4+t6 ∧ t≤ t1+t1+t2 ∧ t≤ t1+t1+t4 ∧ t≤ t2+t2+t2 ∧
+  t≤ t2+t2+t6 ∧ t≤ t2+t4+t6 ∧ t≤ t3+t3+t6 ∧ t≤ t4+t7+t7 ∧
+  w≤ t0+t0+t0 ∧ w≤ t0+t0+t2 ∧ w≤ t0+t0+t4 ∧ w≤ t0+t0+t6 ∧
+  w≤ t0+t1+t1 ∧ w≤ t0+t3+t5 ∧ w≤ t0+t3+t7 ∧ w≤ t0+t5+t7 ∧
+  w≤ t0+t6+t6 ∧ w≤ t1+t1+t4 ∧ w≤ t1+t2+t5 ∧ w≤ t1+t2+t7 ∧
+  w≤ t1+t3+t4 ∧ w≤ t1+t3+t6 ∧ w≤ t1+t4+t7 ∧ w≤ t1+t5+t6 ∧
+  w≤ t2+t2+t4 ∧ w≤ t2+t2+t6 ∧ w≤ t2+t5+t7 ∧ w≤ t2+t6+t6 ∧
+  w≤ t2+t7+t7 ∧ w≤ t3+t4+t7 ∧ w≤ t3+t5+t6 ∧ w≤ t6+t7+t7 ∧
+  w-1≤ t0+t3 ∧ w-1≤ t0+t7 ∧ w-1≤ t1+t2 ∧ w-1≤ t1+t6 ∧
+  w-1≤ t2+t7 ∧ w-1≤ t3+t6
 
 variable (p : Place F)
 omit [CharP F 2] in

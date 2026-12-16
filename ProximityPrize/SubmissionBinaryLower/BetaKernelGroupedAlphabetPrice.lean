@@ -36,7 +36,7 @@ theorem select {I : Type*} [DecidableEq I] (E₀ F₀ B₀ : Finset I)
   let b := min B₀.card 10900
   let e := min E₀.card (32700-3*b)
   let h := 32700-3*b-e
-  have f : 2*h≤F₀.card := by
+  have f : 2*h≤ F₀.card := by
     unfold h e b
     omega
   obtain ⟨B,bs,bc⟩ := Finset.exists_subset_card_eq (min_le_left B₀.card 10900)
@@ -65,7 +65,7 @@ private theorem ord_exact (q k : ℕ) (hq : q=1 ∨ q=2) (hk : k≤20000) (val :
         3 * (k:ℤ) * ((k:ℤ) - 1) * ((k:ℤ) * (q:ℤ) + ((seedG q + 1:ℕ):ℤ)) +
         (k:ℤ) * ((k:ℤ) - 1) * (2 * (k:ℤ) - 1) * (q:ℤ)) :
     (ordinaryG q k : ℤ) = val := by
-  have fit (j : ℕ) (h : j<k) : q*j≤seedG q+1 := by
+  have fit (j : ℕ) (h : j< k) : q*j≤ seedG q+1 := by
     unfold seedG; rcases hq with rfl|rfl <;> omega
   have a := sum6 k k 1 (seedG q+1) q (by intro j hj; simpa using hj.le) fit
   simp only [one_mul] at a
@@ -77,8 +77,8 @@ private theorem ord_exact (q k : ℕ) (hq : q=1 ∨ q=2) (hk : k≤20000) (val :
 
 private theorem cols_exact (q : ℕ) (hq : q=1 ∨ q=2) :
     (colsG q : ℤ) = 52710798394822213399000*(q:ℤ)-105422593081750*(q-1) := by
-  have w (j : ℕ) (h : j<dG+1) : 1048575*j≤WG+1 := by unfold dG WG at *; omega
-  have fit (j : ℕ) (h : j<dG+1) : q*j≤seedG q+1 := by unfold dG seedG at *; rcases hq with rfl|rfl <;> omega
+  have w (j : ℕ) (h : j< dG+1) : 1048575*j≤ WG+1 := by unfold dG WG at *; omega
+  have fit (j : ℕ) (h : j< dG+1) : q*j≤ seedG q+1 := by unfold dG seedG at *; rcases hq with rfl|rfl <;> omega
   have a := sum6 (dG+1) (WG+1) 1048575 (seedG q+1) q w fit
   change 6*(colsG q:ℤ)=_ at a
   generalize (colsG q : ℤ)=v at a ⊢
@@ -136,8 +136,8 @@ theorem source_size (q : ℕ) :
   apply Finset.sum_congr rfl
   intro j hj
   have jcap : j≤14179 := Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)
-  have a : 1048575*j≤WG := by change 1048575*j≤14868469999; omega
-  have b : q*j≤seedG q := by
+  have a : 1048575*j≤ WG := by change 1048575*j≤14868469999; omega
+  have b : q*j≤ seedG q := by
     unfold seedG
     rw [Nat.mul_comm 500000000 q]
     exact Nat.mul_le_mul_left q (by omega)
@@ -158,7 +158,7 @@ private theorem primary_fee {I : Type*} [DecidableEq I] [Fintype I] (domain : Fi
     apply Finset.sum_congr rfl
     intro j hj
     have jr := Finset.mem_range.mp hj
-    have b : q*j≤seedG q := by
+    have b : q*j≤ seedG q := by
       unfold seedG
       rw [Nat.mul_comm 500000000 q]
       apply Nat.mul_le_mul_left

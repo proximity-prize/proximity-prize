@@ -286,8 +286,8 @@ noncomputable def equations (F : (Fibre K)[X]) (a L : Fibre K)
 theorem kernel_error (F : (Fibre K)[X]) (a L : Fibre K)
     (g : U →ₗ[K] (Fibre K)[X]) (Q : ℕ → U →ₗ[K] Fibre K)
     (b : ℕ) (rows : ℕ → Finset (ℕ×ℕ×ℕ)) (u : U)
-    (cover : ∀ i<b, errorTerm F a L g Q i u ∈ supp (rows i))
-    (zero : equations F a L g Q b rows u=0) (i : ℕ) (hi : i<b) :
+    (cover : ∀ i< b, errorTerm F a L g Q i u ∈ supp (rows i))
+    (zero : equations F a L g Q b rows u=0) (i : ℕ) (hi : i< b) :
     ((layer F a g Q i) u).coeff 0 = L*(Q i u) := by
   have h : extr3 (rows i) (errorTerm F a L g Q i u)=0 := congrFun zero ⟨i,hi⟩
   have e := comb3_extr3 (cover i hi)
@@ -297,10 +297,10 @@ theorem kernel_error (F : (Fibre K)[X]) (a L : Fibre K)
 theorem kernel_remainder (F : (Fibre K)[X]) (a L : Fibre K)
     (g : U →ₗ[K] (Fibre K)[X]) (Q : ℕ → U →ₗ[K] Fibre K)
     (b : ℕ) (rows : ℕ → Finset (ℕ×ℕ×ℕ)) (u : U)
-    (cover : ∀ i<b, errorTerm F a L g Q i u ∈ supp (rows i))
+    (cover : ∀ i< b, errorTerm F a L g Q i u ∈ supp (rows i))
     (zero : equations F a L g Q b rows u=0) :
     remainderConditions F a L b (g u) := by
-  have go (n i : ℕ) (bound : i+n≤b) : remainderConditions F a L n (layer F a g Q i u) := by
+  have go (n i : ℕ) (bound : i+n≤ b) : remainderConditions F a L n (layer F a g Q i u) := by
     induction n generalizing i with
     | zero => trivial
     | succ n ih =>
@@ -311,10 +311,10 @@ theorem kernel_remainder (F : (Fibre K)[X]) (a L : Fibre K)
 theorem zero_quotients (F : (Fibre K)[X]) (a L : Fibre K) (hn : L≠0)
     (g : U →ₗ[K] (Fibre K)[X]) (Q : ℕ → U →ₗ[K] Fibre K)
     (b : ℕ) (rows : ℕ → Finset (ℕ×ℕ×ℕ)) (u : U)
-    (cover : ∀ i<b, errorTerm F a L g Q i u ∈ supp (rows i))
+    (cover : ∀ i< b, errorTerm F a L g Q i u ∈ supp (rows i))
     (zero : equations F a L g Q b rows u=0) (hg : g u=0) :
-    ∀ i<b, Q i u=0 := by
-  have go (i : ℕ) (hi : i≤b) : layer F a g Q i u=0 := by
+    ∀ i< b, Q i u=0 := by
+  have go (i : ℕ) (hi : i≤ b) : layer F a g Q i u=0 := by
     induction i with
     | zero => exact hg
     | succ i ih =>
@@ -357,7 +357,7 @@ structure Bounds (p : Fibre K) (r w z : ℕ) : Prop where
 theorem in_box (p : Fibre K) (r w z : ℕ) : p∈supp (box r w z) ↔ Bounds p r w z := by
   constructor
   · intro h
-    have limits (a b l : ℕ) (hn : c3 p a b l≠0) : a≤r ∧ b≤w ∧ l≤z := by
+    have limits (a b l : ℕ) (hn : c3 p a b l≠0) : a≤ r ∧ b≤ w ∧ l≤ z := by
       have hp : (a,b,l)∈box r w z := by
         by_contra ha
         exact hn (h a b l ha)
@@ -371,14 +371,14 @@ theorem in_box (p : Fibre K) (r w z : ℕ) : p∈supp (box r w z) ↔ Bounds p r
     have a1 := h.slope a b l hn
     have a2 := h.ordinate a b l hn
     have a3 := h.seed a b l hn
-    simpa [box] using (show a≤r ∧ b≤w ∧ l≤z by simp at a1 a2 a3; exact ⟨a1,a2,a3⟩)
+    simpa [box] using (show a≤ r ∧ b≤ w ∧ l≤ z by simp at a1 a2 a3; exact ⟨a1,a2,a3⟩)
 
 theorem Bounds.mul {p q : Fibre K} {r w z r' w' z' : ℕ} (h : Bounds p r w z)
     (h' : Bounds q r' w' z') : Bounds (p*q) (r+r') (w+w') (z+z') :=
   ⟨h.slope.mul h'.slope,h.ordinate.mul h'.ordinate,h.seed.mul h'.seed⟩
 
 theorem Bounds.mono {p : Fibre K} {r w z r' w' z' : ℕ} (h : Bounds p r w z)
-    (hr : r≤r') (hw : w≤w') (hz : z≤z') : Bounds p r' w' z' :=
+    (hr : r≤ r') (hw : w≤ w') (hz : z≤ z') : Bounds p r' w' z' :=
   ⟨h.slope.mono hr,h.ordinate.mono hw,h.seed.mono hz⟩
 
 theorem Bounds.sub {p q : Fibre K} {r w z : ℕ} (h : Bounds p r w z) (h' : Bounds q r w z) :
@@ -395,13 +395,13 @@ variable {U : Type*} [AddCommGroup U] [Module K U]
 
 theorem covered (F : (Fibre K)[X]) (a L : Fibre K)
     (g : U →ₗ[K] (Fibre K)[X]) (Q : ℕ → U →ₗ[K] Fibre K) (u : U)
-    (mR J T H d b : ℕ) (hT : H≤T) (hd : d≤J)
+    (mR J T H d b : ℕ) (hT : H≤ T) (hd : d≤ J)
     (hF : ∀ j, Bounds (F.coeff (j+1)) (3*(j+1)) 5 H)
     (ha : Bounds a 0 5 0) (hL : Bounds L 0 d H)
     (hG : ∀ j, Bounds ((g u).coeff j) (mR+3*j) J T)
-    (hQ : ∀ i<b, Bounds (Q i u) (mR+3*i) (J+5*i-d) (T+i*H-H)) :
-    ∀ i<b, errorTerm F a L g Q i u ∈ supp (testBox mR J T H i) := by
-  have step (i : ℕ) (hi : i≤b) (j : ℕ) :
+    (hQ : ∀ i< b, Bounds (Q i u) (mR+3*i) (J+5*i-d) (T+i*H-H)) :
+    ∀ i< b, errorTerm F a L g Q i u ∈ supp (testBox mR J T H i) := by
+  have step (i : ℕ) (hi : i≤ b) (j : ℕ) :
       Bounds ((layer F a g Q i u).coeff j) (mR+3*(i+j)) (J+5*i) (T+i*H) := by
     induction i generalizing j with
     | zero => simpa [layer] using hG j

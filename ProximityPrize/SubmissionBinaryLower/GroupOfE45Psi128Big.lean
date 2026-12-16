@@ -1,7 +1,11 @@
+import ProximityPrize.SubmissionBinaryLower.PEMoveE48
+import ProximityPrize.SubmissionBinaryLower.PEMoveD48
+import ProximityPrize.SubmissionBinaryLower.PackOfFourthMoveCharge47
+import ProximityPrize.SubmissionBinaryLower.PDCPole48
 import ProximityPrize.SubmissionBinaryLower.PDCFar47
 import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralDegree6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfEBook45
-import ProximityPrize.SubmissionBinaryLower.GroupOfHasseCap41
+import ProximityPrize.SubmissionBinaryLower.AlphaApplyZ48
 import ProximityPrize.SubmissionBinaryLower.GroupOfJMass46
 import ProximityPrize.SubmissionBinaryLower.GroupOfHasseCap41
 import ProximityPrize.SubmissionBinaryLower.GroupOfTerminalJetNative44
@@ -33,6 +37,9 @@ local notation "EL" => FractionRing L[X]
 local notation "jK" => (algebraMap K L)
 local notation "ext" => extend jK
 
+local notation "SL48" => Finset.subset_union_left
+local notation "SR48" => Finset.subset_union_right
+
 private lemma nzK (f : K[X]) (h : f ≠ 0) : planeMap f ≠ 0 :=
   (_root_.map_ne_zero_iff _ (IsFractionRing.injective K[X] E)).mpr h
 
@@ -41,7 +48,7 @@ variable {A : NativeAlphaData s p q R T}
 variable {B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
 
 theorem native_terminal_wall1_window_global_E45
-    (book : Point39.PriceBookE45) (data : A.TerminalData B r) (p0 : s.P0 ≠ 0) (bn : D.gj 1 ≠ 0) (qn : q ≠ 0)
+    (book : Point39.PriceBookE45) (data : A.TerminalData B r) (cut pole:K[X]) (cn:cut≠0) (pn:pole≠0) (moved:ChargeSupport47 data cut pole) (p0 : s.P0 ≠ 0) (bn : D.gj 1 ≠ 0) (qn : q ≠ 0)
     (p2 : p ^ 2 = (D.gj 2 * D.gj 0).derivative)
     (q2 : q ^ 2 = (D.gj 2 * D.gj 1).derivative) (r2 : r ^ 2 = (D.gj 1 * D.gj 0).derivative)
     (Tn : T ≠ 0) (norm : (D.f1.map planeMap).eval (planeValue s) / planeMap (D.gj 2) =
@@ -68,7 +75,8 @@ theorem native_terminal_wall1_window_global_E45
     let nLow : ℚ := ((D.n0 + D.n1 : ℕ) : ℤ)
     let nOne : ℚ := (D.n1 : ℤ)
     let nThree : ℚ := (D.n3 : ℤ)
-    Erows45 degR zDen degK degU degY nLow nOne nThree := by
+    Erows45 degR zDen degK degU degY nLow nOne nThree ∨
+    GrowsMove48 (cut.natDegree:ℚ) (pole.natDegree:ℚ) degR zDen degK degU degY nLow nOne nThree := by
   let H : ℤ := ((2 ^ j : ℕ) : ℤ)
   let JL := J.map jK
   let eL := e.map jK
@@ -108,9 +116,9 @@ theorem native_terminal_wall1_window_global_E45
       change ord x (ext (planeMap B.den)) = _
       rw [dPow, map_pow, map_pow, ord_pow x (lift _ (nzK _ en)), extended_polynomial_order]
     rw [hx,mul_one] at hg
-    have nz : (data.pointNumbers x m).secondNumerator ≠ 0 := by omega
+    have nz : (data.pointNumbers x m).secondNumerator ≠ 0 := by rw [hg]; exact hHpos.ne'
     have h0 : (data.pointNumbers x m).secondDenominator = 0 := by
-      rcases pr.coprime_second with h|h <;> omega
+      exact pr.coprime_second.resolve_left nz
     rw [h0] at he
     exact (mul_eq_zero.mp he.symm).resolve_left hHpos.ne'
   have denL : (B.den.natDegree : ℤ) = H*(eL.natDegree:ℤ) := by
@@ -142,9 +150,10 @@ theorem native_terminal_wall1_window_global_E45
     have dg := (A.second_G_degree B bn width).2
     rw [gPow, dPow, natDegree_pow, natDegree_pow] at dg
     apply Nat.le_of_mul_le_mul_left _ (by positivity : 0 < 2 ^ j)
+    clear * - dg
     omega
   let YE := if H=256 ∧ Y41=512 ∧ (B.den.natDegree:ℤ)=0 then 0 else Y41
-  have ye : 0≤YE ∧ YE≤Y41 := by
+  have ye : 0≤ YE ∧ YE≤ Y41 := by
     clear * - YE Y41n
     unfold YE
     split <;> omega
@@ -157,6 +166,7 @@ theorem native_terminal_wall1_window_global_E45
     · next eq =>
       rw [eq.1,eq.2.1,eq.2.2] at d
       rw [eq.1,eq.2.2]
+      clear * - d
       omega
     exact d
   obtain ⟨mode,jet,jetNZ,jetCap0,jetLocal,sel,W,Wn,capW0,atW,seven,R2,R2nz,cap20,at2⟩ :=
@@ -166,8 +176,8 @@ theorem native_terminal_wall1_window_global_E45
   let a0 : ℤ := if rationalDerivative W=0 then 0 else if H=64 then 2 else 3
   have rate : Point39.Rate47 a0 := by
     unfold a0 Point39.Rate47
-    split_ifs <;> omega
-  have pair : a0=0 ∨ (a0=(if H=64 then 2 else 3) ∧ H*spatialDegree Wd≤H*spatialDegree W-H) := by
+    split_ifs <;> decide
+  have pair : a0=0 ∨ (a0=(if H=64 then 2 else 3) ∧ H*spatialDegree Wd≤ H*spatialDegree W-H) := by
     unfold a0 Wd
     by_cases hz : rationalDerivative W=0
     · exact .inl (if_pos hz)
@@ -185,54 +195,60 @@ theorem native_terminal_wall1_window_global_E45
     clear * - Y41 ye
     unfold Y41 at ye
     omega
-  let sites : Finset L :=
-    terminalSupport zV ∪
-    ((terminalSupport gV ∪ terminalSupport rV) ∪ (terminalSupport kV ∪ terminalSupport dV)) ∪
-    ((terminalSupport yV ∪ terminalSupport log) ∪ ((terminalSupport Rexpr ∪ terminalSupport root) ∪ alphaThreeSites D)) ∪
-    orderOneSites D ∪ terminalSupport jet ∪ terminalSupport W ∪ terminalSupport R2 ∪ terminalSupport Wd
-  have hsub_Wd : terminalSupport Wd ⊆ sites := by intro x hx; simp [sites,hx]
-  have hsub_2 : terminalSupport R2 ⊆ sites := by intro x hx; simp [sites,hx]
-  have hsub_W : terminalSupport W ⊆ sites := by intro x hx; simp [sites,hx]
-  have hsub_z : terminalSupport zV ⊆ sites := by intro x hx; simp [sites, hx]
-  have hsub_g : terminalSupport gV ⊆ sites := by intro x hx; simp [sites, hx]
-  have hsub_r : terminalSupport rV ⊆ sites := by intro x hx; simp [sites, hx]
-  have hsub_k : terminalSupport kV ⊆ sites := by intro x hx; simp [sites, hx]
-  have hsub_d : terminalSupport dV ⊆ sites := by intro x hx; simp [sites, hx]
-  have hsub_y : terminalSupport yV ⊆ sites := by intro x hx; simp [sites, hx]
-  have hsub_log : terminalSupport log ⊆ sites := by intro x hx; simp [sites, hx]
-  have hsub_R : terminalSupport Rexpr ⊆ sites := by intro x hx; simp [sites, hx]
-  have hsub_root : terminalSupport root ⊆ sites := by intro x hx; simp [sites, hx]
-  have hsub_th : alphaThreeSites D ⊆ sites := by intro x hx; simp [sites, hx]
-  have hsub_jet : terminalSupport jet ⊆ sites := by intro x hx; simp [sites, hx]
-  have hsub_one : orderOneSites D ⊆ sites := by intro x hx; simp [sites, hx]
+  let dp := ext (planeMap pole)
+  let dc := ext (planeMap cut)
+  let sites : Finset L := ((((terminalSupport dp ∪ terminalSupport dc) ∪ (terminalSupport Wd ∪ terminalSupport R2)) ∪ ((terminalSupport W ∪ terminalSupport zV) ∪ (terminalSupport gV ∪ terminalSupport rV))) ∪ (((terminalSupport kV ∪ terminalSupport dV) ∪ (terminalSupport yV ∪ terminalSupport log)) ∪ ((terminalSupport Rexpr ∪ terminalSupport root) ∪ (alphaThreeSites D ∪ (terminalSupport jet ∪ orderOneSites D)))))
+  have hsub_dp : terminalSupport dp ⊆ sites := ((((((SL48).trans SL48)).trans SL48)).trans SL48)
+  have hdP : spatialDegree dp = (pole.natDegree:ℤ) := by
+    unfold dp
+    rw [spatialDegree_extend _ _ (nzK _ pn),spatialDegree_algebraMap]
+  have hsub_dc : terminalSupport dc ⊆ sites := ((((((SR48).trans SL48)).trans SL48)).trans SL48)
+  have hdC : spatialDegree dc = (cut.natDegree:ℤ) := by
+    unfold dc
+    rw [spatialDegree_extend _ _ (nzK _ cn),spatialDegree_algebraMap]
+  have hsub_Wd : terminalSupport Wd ⊆ sites := ((((((SL48).trans SR48)).trans SL48)).trans SL48)
+  have hsub_2 : terminalSupport R2 ⊆ sites := ((((((SR48).trans SR48)).trans SL48)).trans SL48)
+  have hsub_W : terminalSupport W ⊆ sites := ((((((SL48).trans SL48)).trans SR48)).trans SL48)
+  have hsub_z : terminalSupport zV ⊆ sites := ((((((SR48).trans SL48)).trans SR48)).trans SL48)
+  have hsub_g : terminalSupport gV ⊆ sites := ((((((SL48).trans SR48)).trans SR48)).trans SL48)
+  have hsub_r : terminalSupport rV ⊆ sites := ((((((SR48).trans SR48)).trans SR48)).trans SL48)
+  have hsub_k : terminalSupport kV ⊆ sites := ((((((SL48).trans SL48)).trans SL48)).trans SR48)
+  have hsub_d : terminalSupport dV ⊆ sites := ((((((SR48).trans SL48)).trans SL48)).trans SR48)
+  have hsub_y : terminalSupport yV ⊆ sites := ((((((SL48).trans SR48)).trans SL48)).trans SR48)
+  have hsub_log : terminalSupport log ⊆ sites := ((((((SR48).trans SR48)).trans SL48)).trans SR48)
+  have hsub_R : terminalSupport Rexpr ⊆ sites := ((((((SL48).trans SL48)).trans SR48)).trans SR48)
+  have hsub_root : terminalSupport root ⊆ sites := ((((((SR48).trans SL48)).trans SR48)).trans SR48)
+  have hsub_th : alphaThreeSites D ⊆ sites := ((((((SL48).trans SR48)).trans SR48)).trans SR48)
+  have hsub_jet : terminalSupport jet ⊆ sites := ((((((((SL48).trans SR48)).trans SR48)).trans SR48)).trans SR48)
+  have hsub_one : orderOneSites D ⊆ sites := ((((((((SR48).trans SR48)).trans SR48)).trans SR48)).trans SR48)
   have hpoint : ∀ x ∈ sites,
       (Point39.Retained43 t mode sel → 0 ≤ (Point39.table t mode (Point39.selected43 t)).score (ord x kV) (2 * ord x dV + ord x yV) (ord x gV - ord x rV)
         (ord x gV) (ord x yV) (terminalDerivativeCharge j J x) (H * ord x log)
         (H * (ord x Rexpr - |ord x root|)) (H * ord x jet) (ord x zV) (alphaThreeCredit D x)
-        (squarePolarAllowance D x) (orderOneCredit D x) (if 0<ord x gV then ord x yV else 0) (H*ord x W)) ∧
+        (squarePolarAllowance D x) (orderOneCredit D x) (if 0< ord x gV then ord x yV else 0) (H*ord x W)) ∧
       (mode=.z →
         0 ≤ 411*(ord x kV)+578*(2 * ord x dV + ord x yV)-145*(ord x gV - ord x rV)-
           422*(ord x gV)-299*(ord x yV)+169*(terminalDerivativeCharge j J x)+60*(H * ord x log)+
-          21*(H * (ord x Rexpr - |ord x root|))-1171*(alphaThreeCredit D x)+
-          2597*(squarePolarAllowance D x)-1298*(orderOneCredit D x)) ∧
+          21*(H * (ord x Rexpr - |ord x root|))-1184*(alphaThreeCredit D x)+
+          2591*(squarePolarAllowance D x)-1296*(orderOneCredit D x)) ∧
       (∀ (t' : ℤ) (P' : Point39.Weight), Point39.Range43 t' H → (t'= -512 → (B.den.natDegree:ℤ)=0) →
-        P'.V=0 → Point39.Valid43 t' (Point39.specE45 sel) P' →
-      0 ≤ P'.score (ord x kV) (2 * ord x dV + ord x yV) (ord x gV - ord x rV)
+        P'.V=0 → Point39.Valid43 t' (Point39.specE45 sel) P' → 0≤ P'.A ∧ 0≤ P'.B ∧ P'.C≤ P'.B →
+      0 ≤ P'.score (ord x kV-2*ord x dc-ord x dp) (2 * ord x dV + ord x yV-ord x dc-ord x dp) (ord x gV - ord x rV+ord x dc)
         (ord x gV) (ord x yV) (terminalDerivativeCharge j J x) (H * ord x log)
         (H * (ord x Rexpr - |ord x root|)) (H * ord x jet) (ord x zV) (alphaThreeCredit D x)
-        (squarePolarAllowance D x) (orderOneCredit D x) (if 0<ord x gV then ord x yV else 0) (H*ord x W)) ∧
+        (squarePolarAllowance D x) (orderOneCredit D x) (if 0< ord x gV then ord x yV else 0) (H*ord x W)) ∧
       (sel=.psi → ∀ (t' : ℤ) (P' : Point39.Weight), Point39.Range43 t' H → (t'= -512 → (B.den.natDegree:ℤ)=0) →
-        P'.V=0 → Point39.ValidED47 t' a0 (Point39.dSpec47 a0) P' →
-      0 ≤ P'.score (ord x kV) (2 * ord x dV + ord x yV) (ord x gV - ord x rV)
+        P'.V=0 → Point39.ValidED47 t' a0 (Point39.dSpec47 a0) P' → 0≤ P'.A ∧ 0≤ P'.B ∧ P'.C≤ P'.B →
+      0 ≤ P'.score (ord x kV-2*ord x dc-ord x dp) (2 * ord x dV + ord x yV-ord x dc-ord x dp) (ord x gV - ord x rV+ord x dc)
         (ord x gV) (ord x yV) (terminalDerivativeCharge j J x) (H * ord x log)
         (H * (ord x Rexpr - |ord x root|)) (H * ord x jet) (ord x zV) (alphaThreeCredit D x)
-        (squarePolarAllowance D x) (orderOneCredit D x) (if 0<ord x gV then ord x yV else 0)
+        (squarePolarAllowance D x) (orderOneCredit D x) (if 0< ord x gV then ord x yV else 0)
           (H*((14-a0)*ord x W+a0*ord x Wd))) ∧
       (t≠.h16 → mode≠.z → sel=.skip →
       0 ≤ Point39.twoWeight.score (ord x kV) (2 * ord x dV + ord x yV) (ord x gV - ord x rV)
         (ord x gV) (ord x yV) (terminalDerivativeCharge j J x) (H * ord x log)
         (H * (ord x Rexpr - |ord x root|)) (H * ord x jet) (ord x zV) (alphaThreeCredit D x)
-        (squarePolarAllowance D x) (orderOneCredit D x) (if 0<ord x gV then ord x yV else 0) (H*ord x R2)) := by
+        (squarePolarAllowance D x) (orderOneCredit D x) (if 0< ord x gV then ord x yV else 0) (H*ord x R2)) := by
     intro x _
     obtain ⟨kind, atSite⟩ := exists_terminalSiteAt D cap x
     obtain ⟨m, pr⟩ := data.point_rows p0 bn qn p2 q2 r2 Tn norm width cap primitive x atSite
@@ -274,6 +290,7 @@ theorem native_terminal_wall1_window_global_E45
       have hJ0 : JL.rootMultiplicity x = 0 := by
         rw [hG0] at hJmult
         have : (JL.rootMultiplicity x : ℤ) = 0 := by nlinarith only [hJmult, hHpos]
+        clear * - this
         omega
       rw [hord_root x] at h4b ⊢
       exact (hasse_h_four_dvd x hJnL hPn hQn hcopPQ hRn h4b).2 hJ0
@@ -283,6 +300,7 @@ theorem native_terminal_wall1_window_global_E45
       have hJ0 : JL.rootMultiplicity x = 0 := by
         rw [hG0] at hJmult
         have : (JL.rootMultiplicity x : ℤ) = 0 := by nlinarith only [hJmult, hHpos]
+        clear * - this
         omega
       rw [hord_root x] at hb ⊢
       exact hasse_h_simple_pole x hJnL hPn hQn hcopPQ hRn hJ0 hb
@@ -296,6 +314,7 @@ theorem native_terminal_wall1_window_global_E45
       have hJ1 : JL.rootMultiplicity x = 1 := by
         rw [hGH] at hJmult
         have : (JL.rootMultiplicity x : ℤ) = 1 := by nlinarith only [hJmult, hHpos]
+        clear * - this
         omega
       rw [hord_root x] at hbpos hbmod1 ⊢
       exact hasse_h_simple_J_mod1 x hJnL hPn hQn hcopPQ hRn hJ1 hbpos hbmod1
@@ -310,9 +329,9 @@ theorem native_terminal_wall1_window_global_E45
         change ord x (ext (planeMap B.den)) = _
         rw [dPow, map_pow, map_pow, ord_pow x (lift _ (nzK _ en)), extended_polynomial_order]
       by_contra ht
-      have ht' : (eL.rootMultiplicity x : ℤ) = 0 := by omega
+      have ht' : (eL.rootMultiplicity x : ℤ) = 0 := by clear * - ht; omega
       rw [ht',mul_zero] at he
-      omega
+      exact hx.ne' he
     have wloc : FifthJet.Trial.HigherE45 sel ((data.pointNumbers x m).secondNumerator/H)
         (ord x root) (ord x (root+1)) (ord x W) := by
       rw [hJmult,Int.mul_ediv_cancel_left _ hHpos.ne']
@@ -326,9 +345,9 @@ theorem native_terminal_wall1_window_global_E45
         change ord x (ext (planeMap B.den)) = _
         rw [dPow, map_pow, map_pow, ord_pow x (lift _ (nzK _ en)), extended_polynomial_order]
       by_contra ht
-      have ht' : (eL.rootMultiplicity x : ℤ) = 0 := by omega
+      have ht' : (eL.rootMultiplicity x : ℤ) = 0 := by clear * - ht; omega
       rw [ht',mul_zero] at he
-      omega
+      exact hpole.ne' he
     have tloc (hm : mode≠.z) (hk : sel=.skip) :
         FifthJet.Trial.Skip41 ((data.pointNumbers x m).secondNumerator/H)
           (ord x root) (ord x (root+1)) (ord x R2) := by
@@ -355,7 +374,7 @@ theorem native_terminal_wall1_window_global_E45
               (ord x root) ν (ord x R2)) := by
       intro hGpos hLF hLS
       have hz0 : (data.pointNumbers x m).secondDenominator = 0 := by
-        rcases pr.coprime_second with h' | h' <;> omega
+        exact pr.coprime_second.resolve_left hGpos.ne'
       obtain ⟨hb0, hνpos, hHν⟩ :=
         wall1_fourth_error_near data j level e en dPow C₄ root cPow ratioPow rn hr1 x m hz0 hLF hLS
       have hνpos' : 0 < (P + Q).rootMultiplicity x := hνpos
@@ -418,7 +437,7 @@ theorem native_terminal_wall1_window_global_E45
     constructor
     · intro isZ
       subst mode
-      refine local_z43 pr j level (ord x root) (H * ord x log)
+      refine local_z48 pr j level (ord x root) (H * ord x log)
         (ord x Rexpr - |ord x root|) (terminalDerivativeCharge j J x) (orderOneCredit D x)
         (ord x jet) one0 one hs hGdiv hzdiv hc_eq hb_eq hΛ_lo hΛ_ev hh_lo hh_unit hh_4 hh_mod1 hh_pole
         jloc.forget ?_
@@ -426,16 +445,16 @@ theorem native_terminal_wall1_window_global_E45
       obtain ⟨hb0,ν,hν,boundν,hlν,hhν,hnν,vν,_⟩ := hnear h1 h2 h3
       exact ⟨hb0,ν,hν,boundν,hlν,hhν,hnν,vν⟩
     constructor
-    · intro t' P' rg sp vz val
+    · intro t' P' rg sp vz val plus
       have zv : t'= -512 → (data.pointNumbers x m).secondDenominator = 0 := by
         intro h
         exact extended_constant_zero_6436 x B.den (by exact_mod_cast sp h)
-      exact Point39.applyE45 pr j level (ord x root) (H * ord x log)
+      exact (moved x m kind atSite pr).applyE48 pr j level (ord x root) (H * ord x log)
         (ord x Rexpr - |ord x root|) (terminalDerivativeCharge j J x) t' (orderOneCredit D x)
-        mode (ord x jet) sel (ord x W) P' vz val rg one0 one hs zv hGdiv hzdiv hc_eq hb_eq hΛ_lo hΛ_ev
+        mode (ord x jet) sel (ord x W) P' vz val plus (fun eq => zero_site47 (eq ▸ atSite)) rg one0 one hs zv hGdiv hzdiv hc_eq hb_eq hΛ_lo hΛ_ev
         hh_lo hh_unit hh_4 hh_mod1 hh_pole jloc.forget pole wloc.forget strongPole hnear
     constructor
-    · intro psi t' P' rg sp vz val
+    · intro psi t' P' rg sp vz val plus
       have zv : t'= -512 → (data.pointNumbers x m).secondDenominator = 0 := by
         intro h
         exact extended_constant_zero_6436 x B.den (by exact_mod_cast sp h)
@@ -448,16 +467,16 @@ theorem native_terminal_wall1_window_global_E45
         refine ⟨ord x W,ord x Wd,rfl,wn,strongPole psi,?_,?_,?_⟩
         · unfold Wd
           split
-          · omega
+          · clear * - W x; omega
           next nz => exact rational_derivative_lower_order x Wn nz
         · intro z
           have dz : rationalDerivative W=0 := by
             by_contra nu
             unfold a0 at z
             rw [if_neg nu] at z
-            split at z <;> omega
+            split at z <;> clear * - z <;> omega
           by_contra no
-          exact (rational_derivative_odd_order x Wn (by omega)).1 dz
+          exact (rational_derivative_odd_order x Wn (by clear * - no; omega)).1 dz
         · intro nz hj hb
           have dd : rationalDerivative W≠0 := by
             intro eq
@@ -466,16 +485,16 @@ theorem native_terminal_wall1_window_global_E45
           rw [if_neg dd]
           rw [hJmult,Int.mul_ediv_cancel_left _ hHpos.ne'] at hj
           exact seven psi x hj hb dd
-      refine Point39.applyED47 pr j level (ord x root) (H * ord x log)
+      refine (moved x m kind atSite pr).applyD48 pr j level (ord x root) (H * ord x log)
         (ord x Rexpr - |ord x root|) (terminalDerivativeCharge j J x) t' (orderOneCredit D x)
-        (ord x jet) a0 rate ((14-a0)*ord x W+a0*ord x Wd) P' vz val rg one0 one hs zv
-        (AlphaTerminalLog6430.negative_far47 data x m pr) hGdiv hzdiv hc_eq hb_eq hΛ_lo hΛ_ev
+        (ord x jet) a0 rate ((14-a0)*ord x W+a0*ord x Wd) P' vz val plus (fun eq => zero_site47 (eq ▸ atSite)) rg one0 one hs zv
+        (AlphaTerminalLog6430.negative_pole48 data x m pr) hGdiv hzdiv hc_eq hb_eq hΛ_lo hΛ_ev
         hh_lo hh_unit hh_4 hh_mod1 hh_pole (blend 0 wloc.forget) ?_
       intro a b c
       obtain ⟨w,z,wt,jt,yt,xt,uv,_,jj⟩ := hnear a b c
       exact ⟨w,z,wt,jt,yt,xt,uv,blend z jj⟩
     intro n16 md ks
-    have high : ∀ Hh, t.bound Hh → 32≤Hh := by
+    have high : ∀ Hh, t.bound Hh → 32≤ Hh := by
       intro Hh bound
       clear * - n16 bound
       cases t <;> simp only [Point39.Window.bound] at bound <;> first | omega | contradiction
@@ -486,7 +505,7 @@ theorem native_terminal_wall1_window_global_E45
     · rw [ks] at wloc
       exact wloc.1.2
     · obtain ⟨a,b,c⟩ := tloc md ks
-      exact ⟨a,b,fun p => ⟨(c p).1,(c p).2.1,fun _ => by omega⟩⟩
+      exact ⟨a,b,fun p => ⟨(c p).1,(c p).2.1,fun _ => ⟨fun h => False.elim ((by decide : ¬(2:ℤ) ≤ 0) h),fun h => False.elim ((by decide : ¬(4:ℤ) ≤ 0) h)⟩⟩⟩
     · intro a b c
       obtain ⟨w,z,wt,jt,yt,xt,uv,_,_,extra⟩ := hnearAll a b c
       exact ⟨w,z,wt,jt,yt,xt,uv,extra md ks⟩
@@ -536,7 +555,7 @@ theorem native_terminal_wall1_window_global_E45
   rw [heq] at capW0
   rw [mul_assoc] at capW0
   let delta := 8*(B.den.natDegree:ℤ)+2*spatialDegree (nativeDeterminantValue p q r)-4*U-4*spatialDegree R
-  have capW : 2*(H*spatialDegree W)≤sel.price42 (B.den.natDegree:ℤ) Y41 delta := by
+  have capW : 2*(H*spatialDegree W)≤ sel.price42 (B.den.natDegree:ℤ) Y41 delta := by
     refine capW0.trans ?_
     unfold delta
     cases sel <;> simp only [FifthJet.Trial.price42] <;> omega
@@ -555,7 +574,7 @@ theorem native_terminal_wall1_window_global_E45
     exact_mod_cast minY43
   have paid := Point39.rowE45_of_scores book t mode sel H (spatialDegree R) (B.den.natDegree:ℤ)
       (spatialDegree (nativeDeterminantValue p q r)) U ((alphaY (C A.eta) B.num B.den).natDegree:ℤ)
-      ((D.n0+D.n1:ℕ):ℤ) (D.n1:ℤ) (D.n3:ℤ) _ _ _ _ _ _ _ _ hdK hc_cap hlog_le0 hsum_R_mul jetCap hlow_sum
+      ((D.n0+D.n1:ℕ):ℤ) (D.n1:ℤ) (D.n3:ℤ) _ _ _ _ _ _ _ _ (cut.natDegree:ℤ) (pole.natDegree:ℤ) (by positivity) (by positivity) hdK hc_cap hlog_le0 hsum_R_mul jetCap hlow_sum
       (by positivity) capW (fun ret => by
         have hsum := Finset.sum_le_sum (fun x hx => (hpoint x hx).1 ret)
         simp only [Point39.Weight.score,Finset.sum_const_zero,Finset.sum_sub_distrib,
@@ -584,15 +603,15 @@ theorem native_terminal_wall1_window_global_E45
           norm_num
         rw [hYe] at capW0
         exact capW0)
-      (fun psi a t' P' ha rg sp vz val => by
+      (fun psi a t' P' ha rg sp vz val plus => by
         subst a
-        have sum43 := Finset.sum_le_sum (fun x hx => (hpoint x hx).2.2.2.1 psi t' P' rg sp vz val)
+        have sum43 := Finset.sum_le_sum (fun x hx => (hpoint x hx).2.2.2.1 psi t' P' rg sp vz val plus)
         simp only [Point39.Weight.score,Finset.sum_const_zero,Finset.sum_sub_distrib,
           Finset.sum_add_distrib,← Finset.mul_sum,
           terminal_sum_degree zV sites hsub_z,terminal_sum_degree gV sites hsub_g,terminal_sum_degree rV sites hsub_r,
           terminal_sum_degree kV sites hsub_k,terminal_sum_degree dV sites hsub_d,terminal_sum_degree yV sites hsub_y,
           terminal_sum_degree jet sites hsub_jet,terminal_sum_degree log sites hsub_log,terminal_sum_degree W sites hsub_W,
-          terminal_sum_degree Wd sites hsub_Wd,hone_sum,hth_sum,hdZ] at sum43
+          terminal_sum_degree Wd sites hsub_Wd,terminal_sum_degree dc sites hsub_dc,hdC,terminal_sum_degree dp sites hsub_dp,hdP,hone_sum,hth_sum,hdZ] at sum43
         rw [hdG,hdY,hdR,hdD] at sum43
         have hx : H*((14-a0)*spatialDegree W+a0*spatialDegree Wd) =
             (14-a0)*(H*spatialDegree W)+a0*(H*spatialDegree Wd) := by ring
@@ -608,14 +627,14 @@ theorem native_terminal_wall1_window_global_E45
           hone_sum,hth_sum] at sum43
         rw [hdG,hdY,hdR,hdD] at sum43
         exact sum43)
-      (fun t' P' rg sp vz val => by
-        have sum43 := Finset.sum_le_sum (fun x hx => (hpoint x hx).2.2.1 t' P' rg sp vz val)
+      (fun t' P' rg sp vz val plus => by
+        have sum43 := Finset.sum_le_sum (fun x hx => (hpoint x hx).2.2.1 t' P' rg sp vz val plus)
         simp only [Point39.Weight.score,Finset.sum_const_zero,Finset.sum_sub_distrib,
           Finset.sum_add_distrib,← Finset.mul_sum,
           terminal_sum_degree zV sites hsub_z,terminal_sum_degree gV sites hsub_g,terminal_sum_degree rV sites hsub_r,
           terminal_sum_degree kV sites hsub_k,terminal_sum_degree dV sites hsub_d,terminal_sum_degree yV sites hsub_y,
           terminal_sum_degree jet sites hsub_jet,terminal_sum_degree log sites hsub_log,terminal_sum_degree W sites hsub_W,
-          hone_sum,hth_sum,hdZ] at sum43
+          terminal_sum_degree dc sites hsub_dc,hdC,terminal_sum_degree dp sites hsub_dp,hdP,hone_sum,hth_sum,hdZ] at sum43
         rw [hdG,hdY,hdR,hdD] at sum43
         exact sum43)
   dsimp only

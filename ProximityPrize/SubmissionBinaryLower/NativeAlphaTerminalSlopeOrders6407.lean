@@ -69,14 +69,14 @@ vertical contact. The constant term may vanish identically. -/
 theorem terminal_quartic_first_bound
     {F : Type*} [Field F] [CharP F 2] [PerfectRing F 2] (x : F)
     {a b c V H : FractionRing F[X]} (an : a≠0) (bn : b≠0) (vn : V≠0) (hn : H≠0)
-    (eq : H=a*V^4+b*V^2+c) (d : ℤ) (lower : c=0 ∨ d≤ord x c) :
-    min d (min (ord x b+2*ord x V) (ord x H))≤ord x a+4*ord x V := by
+    (eq : H=a*V^4+b*V^2+c) (d : ℤ) (lower : c=0 ∨ d≤ ord x c) :
+    min d (min (ord x b+2*ord x V) (ord x H))≤ ord x a+4*ord x V := by
   have aN : a*V^4≠0 := mul_ne_zero an (pow_ne_zero 4 vn)
   have bN : b*V^2≠0 := mul_ne_zero bn (pow_ne_zero 2 vn)
   have rel : a*V^4=(b*V^2+H)+c := by
     rw [eq]
     linear_combination -((b*V^2)+c)*CharTwo.two_eq_zero (R:=FractionRing F[X])
-  have low : min d (min (ord x (b*V^2)) (ord x H))≤ord x (a*V^4) := by
+  have low : min d (min (ord x (b*V^2)) (ord x H))≤ ord x (a*V^4) := by
     by_cases z : b*V^2+H=0
     · rw [rel,z,zero_add] at aN ⊢
       exact (min_le_left _ _).trans (lower.resolve_left aN)
@@ -90,7 +90,7 @@ theorem terminal_quartic_first_bound
 theorem terminal_node_quartic_R_bound
     {F : Type*} [Field F] (x : F) {R T M : FractionRing F[X]}
     (Rn : R≠0) (Tn : T≠0) (Mn : M≠0) (me : ord x M=1)
-    (n : ℤ) (lower : n≤ord x (R^4+M*T^4)) :
+    (n : ℤ) (lower : n≤ ord x (R^4+M*T^4)) :
     n≤4*ord x R := by
   have lhs := ord_pow x Rn (n:=4)
   have rhs := ord_mul x Mn (pow_ne_zero 4 Tn)

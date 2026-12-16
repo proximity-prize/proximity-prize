@@ -26,13 +26,13 @@ local notation "jK" => (algebraMap K L)
 private noncomputable def geometricNode : I ↪ L :=
   ⟨fun i => jK (BinaryIRSProfile.domain i),(jK).injective.comp BinaryIRSProfile.domain.injective⟩
 
-noncomputable def terminalMarkedSites (mark : I→Prop) : Finset L :=
+noncomputable def terminalMarkedSites (mark : I→ Prop) : Finset L :=
   (Finset.univ.filter mark).map geometricNode
 
-noncomputable def terminalSiteCredit (mark : I→Prop) (x : L) : ℤ :=
+noncomputable def terminalSiteCredit (mark : I→ Prop) (x : L) : ℤ :=
   if x∈terminalMarkedSites mark then 1 else 0
 
-theorem terminalSiteCredit_at (mark : I→Prop) (i : I) (x : L)
+theorem terminalSiteCredit_at (mark : I→ Prop) (i : I) (x : L)
     (ix : x=jK (BinaryIRSProfile.domain i)) :
     terminalSiteCredit mark x=(if mark i then 1 else 0) := by
   have e : x∈terminalMarkedSites mark ↔ mark i := by
@@ -48,7 +48,7 @@ theorem terminalSiteCredit_at (mark : I→Prop) (i : I) (x : L)
       exact ⟨i,Finset.mem_filter.mpr ⟨Finset.mem_univ _,h⟩,ix.symm⟩
   simp only [terminalSiteCredit,e]
 
-theorem terminalSiteCredit_exterior (mark : I→Prop) (x : L)
+theorem terminalSiteCredit_exterior (mark : I→ Prop) (x : L)
     (outside : ¬∃ i : I,x=jK (BinaryIRSProfile.domain i)) :
     terminalSiteCredit mark x=0 := by
   unfold terminalSiteCredit
@@ -57,7 +57,7 @@ theorem terminalSiteCredit_exterior (mark : I→Prop) (x : L)
   obtain ⟨i,_,e⟩ := Finset.mem_map.mp h
   exact outside ⟨i,e.symm⟩
 
-theorem sum_terminalSiteCredit (mark : I→Prop) (s : Finset L) (h : terminalMarkedSites mark⊆s) :
+theorem sum_terminalSiteCredit (mark : I→ Prop) (s : Finset L) (h : terminalMarkedSites mark⊆s) :
     (∑ x∈s,terminalSiteCredit mark x)=((Finset.univ.filter mark).card:ℤ) := by
   unfold terminalSiteCredit
   rw [←Finset.sum_filter]
@@ -109,9 +109,9 @@ private theorem nz (x : K[X]) (h : x≠0) : planeMap x≠0 :=
 
 theorem terminal_order_triangle {F : Type*} [Field F]
     (x : F) {a b c : FractionRing F[X]} (an : a≠0) (bn : b≠0) (cn : c≠0) (e : a+b=c) :
-    min (ord x a) (ord x b)≤ord x c ∧
-    min (ord x a) (ord x c)≤ord x b ∧
-    min (ord x b) (ord x c)≤ord x a := by
+    min (ord x a) (ord x b)≤ ord x c ∧
+    min (ord x a) (ord x c)≤ ord x b ∧
+    min (ord x b) (ord x c)≤ ord x a := by
   have e₁ : c+-a=b := by rw [←e,add_comm a b,add_assoc,add_neg_cancel,add_zero]
   have e₂ : c+-b=a := by rw [←e,add_assoc,add_neg_cancel,add_zero]
   have a := min_le_ord_add x an bn (e.symm ▸ cn)
@@ -180,9 +180,9 @@ theorem TerminalData.order_rows (data : TerminalData A B r) (qn : q≠0)
     let yd := ord x (ext (planeMap A.layer.den))
     xx=e₂+wp ∧ v=κ-2*xx ∧ k=2*κ ∧ sc=k+ord x (ext R)-g₁ ∧ j=a+2*ord x (ext R) ∧
     f=w-o-g ∧ f=wp+ord x (ext R)-g₁ ∧ θ=o+2*g ∧ l=-(o+2*f) ∧
-    (min κ j≤w ∧ min κ w≤j ∧ min j w≤κ) ∧
-    (min (g+zd) (g₁+yd)≤wp ∧ min (g+zd) wp≤g₁+yd ∧ min (g₁+yd) wp≤g+zd) ∧
-    min (yd+ord x (ext R)) (g+ord x (ext T))≤f ∧
+    (min κ j≤ w ∧ min κ w≤ j ∧ min j w≤κ) ∧
+    (min (g+zd) (g₁+yd)≤ wp ∧ min (g+zd) wp≤ g₁+yd ∧ min (g₁+yd) wp≤ g+zd) ∧
+    min (yd+ord x (ext R)) (g+ord x (ext T))≤ f ∧
     zd+ord x (ext R)=g₁+ord x (ext T) := by
   have en (u : E) (hn : u≠0) : ext u≠0 := (_root_.map_ne_zero ext).mpr hn
   have f₁ := en _ A.layer.next_ne

@@ -73,7 +73,7 @@ theorem first_shallow {D : KerD45Data} {s : KerD45Syzygy D}
   have θ := congrArg (ord x) hq
   rw [ord_mul x fn (pow_ne_zero _ gn),ord_pow x gn] at θ
   have q0 : 0 ≤ ord x Q := by unfold Q; rw [extended_polynomial_order]; positivity
-  have qpos (h : ord x f= -1 ∨ ord x f=1) : 1≤ord x Q := by clear * - h θ q0; omega
+  have qpos (h : ord x f= -1 ∨ ord x f=1) : 1≤ ord x Q := by clear * - h θ q0; omega
   have pol : k+Q*u=l*a^2*w^4 := by
     have eq := native_shifted_main_polar_relation s p q r p2 q2 r2 R T norm
     have rel : Q*u=k+l*a^2*w^4 := by
@@ -91,7 +91,7 @@ theorem first_shallow {D : KerD45Data} {s : KerD45Syzygy D}
     have ht := qpos (Or.inl fo)
     have zc : c=0 := by
       have low := (A.factor_orders bn x).1
-      change -squarePolarAllowance D x≤ord x f at low
+      change -squarePolarAllowance D x≤ ord x f at low
       by_contra cn
       have h3 : x∈alphaThreeSites D := by
         by_contra z
@@ -116,11 +116,11 @@ theorem first_shallow {D : KerD45Data} {s : KerD45Syzygy D}
     have ht := qpos (Or.inr fo)
     have nk : k+Q*u≠0 := by rw [pol]; exact mul_ne_zero (mul_ne_zero ln (pow_ne_zero 2 an)) (pow_ne_zero 4 wn)
     have oo := general_ord_add_lower x nk
-      (Or.inr (show 0≤ord x k by clear * - kk cnn; omega)) (Or.inr (show 0≤ord x (Q*u) by clear * - qord lu ht; omega))
-    have rw0 : 0≤ord x w := by clear * - oo ordPol aa; omega
-    have tt : max 0 (-ord x t)+4*c≤ord x k+3*squarePolarAllowance D x :=
+      (Or.inr (show 0≤ ord x k by clear * - kk cnn; omega)) (Or.inr (show 0≤ ord x (Q*u) by clear * - qord lu ht; omega))
+    have rw0 : 0≤ ord x w := by clear * - oo ordPol aa; omega
+    have tt : max 0 (-ord x t)+4*c≤ ord x k+3*squarePolarAllowance D x :=
       native_general_T_place_no_a_three s p0 bn p q r qn p2 q2 r2 R T Tn norm cap x
-    have t0 : 0≤ord x t := by clear * - tt ii kk; omega
+    have t0 : 0≤ ord x t := by clear * - tt ii kk; omega
     have cmp : u=O*w^2+Q*t^2 := by
       have eq : nativeShiftedQuotient s q r =
           rationalOdd (nativeBetaCoefficient D)*R^2+planeMap q*T^2 := by
@@ -132,11 +132,11 @@ theorem first_shallow {D : KerD45Data} {s : KerD45Syzygy D}
       simpa only [O,f,map_mul,map_pow] using congrArg ext A.layer.odd_eq
     have dn := (_root_.map_ne_zero ext).mpr (nz _ A.layer.den_ne)
     have onz : O≠0 := odd.symm ▸ mul_ne_zero fn (pow_ne_zero _ dn)
-    have oo1 : 1≤ord x (O*w^2) := by
+    have oo1 : 1≤ ord x (O*w^2) := by
       have d0 : 0 ≤ ord x (ext (planeMap A.layer.den)) := by rw [extended_polynomial_order]; positivity
       rw [ord_mul x onz (pow_ne_zero _ wn),ord_pow x wn,odd,ord_mul x fn (pow_ne_zero _ dn),ord_pow x dn]
       clear * - rw0 fo d0; omega
-    have oo2 : 1≤ord x (Q*t^2) := by rw [ord_mul x qN (pow_ne_zero _ tn),ord_pow x tn]; clear * - ht t0; omega
+    have oo2 : 1≤ ord x (Q*t^2) := by rw [ord_mul x qN (pow_ne_zero _ tn),ord_pow x tn]; clear * - ht t0; omega
     have final := general_ord_add_lower x (cmp ▸ un) (Or.inr oo1) (Or.inr oo2)
     rw [←cmp] at final
     clear * - lu final; omega
@@ -153,7 +153,7 @@ theorem first_order_one46 {D : KerD45Data} {s : KerD45Syzygy D}
     let a := ord x (ext (planeMap (D.gj 2)))
     let k := ord x (ext (nativeDeterminantValue p q r)) - 4*alphaThreeCredit D x
     let loss := -ord x (ext (nativeShiftedQuotient s q r))
-    orderOneCredit D x=1 → o=1 → k= -2 → loss=2 → 2≤a := by
+    orderOneCredit D x=1 → o=1 → k= -2 → loss=2 → 2≤ a := by
   let a := ext (planeMap (D.gj 2))
   let f := ext A.layer.next
   let k := ext (nativeDeterminantValue p q r)
@@ -180,7 +180,7 @@ theorem first_order_one46 {D : KerD45Data} {s : KerD45Syzygy D}
   have θ := congrArg (ord x) hq
   rw [ord_mul x fn (pow_ne_zero _ gn),ord_pow x gn] at θ
   have q0 : 0 ≤ ord x Q := by unfold Q; rw [extended_polynomial_order]; positivity
-  have qpos (h : ord x f= -1 ∨ ord x f=1) : 1≤ord x Q := by clear * - h θ q0; omega
+  have qpos (h : ord x f= -1 ∨ ord x f=1) : 1≤ ord x Q := by clear * - h θ q0; omega
   have pol : k+Q*u=l*a^2*w^4 := by
     have eq := native_shifted_main_polar_relation s p q r p2 q2 r2 R T norm
     have rel : Q*u=k+l*a^2*w^4 := by
@@ -192,7 +192,7 @@ theorem first_order_one46 {D : KerD45Data} {s : KerD45Syzygy D}
       ord_mul x ln (pow_ne_zero _ an),ord_pow x an,ord_pow x wn,lc]
     simp
   have qord := ord_mul x qN un
-  change orderOneCredit D x=1 → ord x f=1 → ord x k-4*c= -2 → -ord x u=2 → 2≤ord x a
+  change orderOneCredit D x=1 → ord x f=1 → ord x k-4*c= -2 → -ord x u=2 → 2≤ ord x a
   intro b fo k2 lu
   have ht := qpos (Or.inr fo)
   have zc : c=0 := by
@@ -203,7 +203,7 @@ theorem first_order_one46 {D : KerD45Data} {s : KerD45Syzygy D}
     have ix : x=jK (BinaryIRSProfile.domain j) := hx.symm
     have one : D.k j=1 := (Finset.mem_filter.mp hj).2
     exact (alphaThreeCredit_at D j x ix).trans (if_neg (by omega))
-  have an0 : 0≤ord x a := by unfold a;rw [extended_polynomial_order]; positivity
+  have an0 : 0≤ ord x a := by unfold a;rw [extended_polynomial_order]; positivity
   have oo := (ord_add_of_lt x kn (mul_ne_zero qN un) (by clear * - zc qord ht k2 lu;omega)).2
   by_contra! low
   have eq : ord x a=1 := by clear * - k2 zc low oo ordPol an0;omega

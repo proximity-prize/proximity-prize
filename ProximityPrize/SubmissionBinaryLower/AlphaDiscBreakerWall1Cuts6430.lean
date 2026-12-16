@@ -295,43 +295,6 @@ theorem native_terminal_wall1_lossEven72_global_6430
   push_cast
   linarith only [hQ]
 
-/-- Complete unified `j ≥ 4` Wall 1 theorem (including Branch III companion `Wall1RowLossEven72_6430`). -/
-theorem native_terminal_wall1_complete_global_6430
-    (data : A.TerminalData B r) (p0 : s.P0 ≠ 0) (bn : D.gj 1 ≠ 0) (qn : q ≠ 0)
-    (p2 : p ^ 2 = (D.gj 2 * D.gj 0).derivative)
-    (q2 : q ^ 2 = (D.gj 2 * D.gj 1).derivative) (r2 : r ^ 2 = (D.gj 1 * D.gj 0).derivative)
-    (Tn : T ≠ 0) (norm : (D.f1.map planeMap).eval (planeValue s) / planeMap (D.gj 2) =
-      (planeMap Ndom) ^ 3 * R ^ 4 + (planeMap Ndom) ^ 4 * T ^ 4)
-    (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 469000)
-    (cap : ∀ i, D.k i ≤ 3)
-    (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0 ∨
-      D.f1.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0)
-    (j : ℕ) (level : 4 ≤ j) (J e : K[X]) (Jn : J ≠ 0) (en : e ≠ 0) (df : (J * e).derivative ≠ 0)
-    (gPow : A.secondG B = J ^ (2 ^ j)) (dPow : B.den = e ^ (2 ^ j))
-    (C₄ root : EL) (cPow : C₄ ^ 4 = ext (A.terminalV B) * ext data.S * ext (A.terminalY B))
-    (ratioPow : wall1NormalizedV A B j e C₄ = root ^ (2 ^ (j - 4))) :
-    let degR : ℚ := spatialDegree R
-    let zDen : ℚ := (B.den.natDegree : ℤ)
-    let degK : ℚ := spatialDegree (nativeDeterminantValue p q r)
-    let degY : ℚ := ((alphaY (C A.eta) B.num B.den).natDegree : ℤ)
-    let degU : ℚ := (spatialDegree A.P : ℚ) + (spatialDegree B.next : ℚ) + degY
-    let nLow : ℚ := ((D.n0 + D.n1 : ℕ) : ℤ)
-    let nThree : ℚ := (D.n3 : ℤ)
-    Wall1RowI6430 degR zDen degK degU degY nLow nThree ∨
-    Wall1RowII6430 degR zDen degK degU degY nLow nThree ∨
-    (Wall1RowIII6430 degR zDen degK degU degY nLow nThree ∧
-      Wall1RowLossEven72_6430 degR zDen degK degU degY nLow nThree) := by
-  by_cases hdr : rationalDerivative root = 0
-  · exact Or.inr (Or.inr ⟨
-      native_terminal_wall1_III_global_6430 data p0 bn qn p2 q2 r2 Tn norm
-        width cap primitive j level J e Jn en df gPow dPow C₄ root cPow ratioPow hdr,
-      native_terminal_wall1_lossEven72_global_6430 data p0 bn qn p2 q2 r2 Tn norm
-        width cap primitive j level J e Jn en df gPow dPow C₄ root cPow ratioPow hdr⟩)
-  · by_cases hR : hasseR (J.map jK) (e.map jK) (ratModel root).num (ratModel root).denom = 0
-    · exact Or.inr (Or.inl (native_terminal_wall1_II_global_6430 data p0 bn qn p2 q2 r2 Tn norm
-        width cap primitive j level J e Jn en df gPow dPow C₄ root cPow ratioPow hdr hR))
-    · exact Or.inl (native_terminal_wall1_I_global_6430 data p0 bn qn p2 q2 r2 Tn norm
-        width cap primitive j level J e Jn en df gPow dPow C₄ root cPow ratioPow hdr hR)
 
 theorem native_terminal_wall1_complete_global_6436
     (data : A.TerminalData B r) (p0 : s.P0 ≠ 0) (bn : D.gj 1 ≠ 0) (qn : q ≠ 0)
@@ -390,20 +353,12 @@ def Wall1RowII_x34 (x : ℕ → ℚ) : Prop :=
 
 /-! ## Section 2: `terminalCoordinates` LP Bridge & Exact LP-Dual Lower Bounds -/
 
-/-- `Wall1RowI6430` expressed on `terminalCoordinates` `x : ℕ → ℚ`. -/
-def Wall1RowI_x (x : ℕ → ℚ) : Prop :=
-  Wall1RowI6430 (x 14) ((x 18 - x 19) / 2) (x 10) (x 17 + x 15 - x 19) (x 15 - 2 * x 19) (x 4 + x 5) (x 6)
 
-/-- `Wall1RowII6430` expressed on `terminalCoordinates` `x : ℕ → ℚ`. -/
-def Wall1RowII_x (x : ℕ → ℚ) : Prop :=
-  Wall1RowII6430 (x 14) ((x 18 - x 19) / 2) (x 10) (x 17 + x 15 - x 19) (x 15 - 2 * x 19) (x 4 + x 5) (x 6)
 
 /-- `Wall1RowIII6430` expressed on `terminalCoordinates` `x : ℕ → ℚ`. -/
 def Wall1RowIII_x38 (x : ℕ → ℚ) : Prop :=
   Wall1RowIII6438 (x 14) ((x 18 - x 19) / 2) (x 10) (x 17 + x 15 - x 19) (x 15 - 2 * x 19) (x 4 + x 5) (x 6) (x 5)
 
-def Wall1RowIII_x (x : ℕ → ℚ) : Prop :=
-  Wall1RowIII6430 (x 14) ((x 18 - x 19) / 2) (x 10) (x 17 + x 15 - x 19) (x 15 - 2 * x 19) (x 4 + x 5) (x 6)
 
 /-- `Wall1RowLossEven72_6430` expressed on `terminalCoordinates` `x : ℕ → ℚ`. -/
 def Wall1RowLossEven72_x (x : ℕ → ℚ) : Prop :=
@@ -433,219 +388,20 @@ structure Wall1LPBase (x : ℕ → ℚ) : Prop where
   shifted : terminalSmall.ShiftedUpper x
   polar : terminalSmall.PolarUpper x
 
-/-- **Branch I LP Lower Bound:** `5533673 ≤ WF + 1.35*(n₀ + n₁) - 1.106*n₃` (exact min `5533673.2076`). -/
-theorem wall1_branchI_lower_bound_6430 (x : ℕ → ℚ) (h : Wall1LPBase x) (hI : Wall1RowI_x x) :
-    (5533673 : ℚ) ≤ x 2 + (135 / 100 : ℚ) * (x 4 + x 5) - (1106 / 1000 : ℚ) * x 6 := by
-  have hp0 := h.p0; have hp1 := h.p1; have hp2 := h.p2
-  have hp5 := h.p5; have hp8 := h.p8; have hp9 := h.p9; have hp10 := h.p10
-  have hp11 := h.p11; have hp12 := h.p12; have hp13 := h.p13; have hp14 := h.p14
-  have hp15 := h.p15; have hp16 := h.p16; have hLE := h.lossE
-  unfold terminalSmall.Predicate0 at hp0; unfold terminalSmall.Predicate1 at hp1
-  unfold terminalSmall.Predicate2 at hp2; unfold terminalSmall.Predicate5 at hp5
-  unfold terminalSmall.Predicate8 at hp8; unfold terminalSmall.Predicate9 at hp9
-  unfold terminalSmall.Predicate10 at hp10; unfold terminalSmall.Predicate11 at hp11
-  unfold terminalSmall.Predicate12 at hp12; unfold terminalSmall.Predicate13 at hp13
-  unfold terminalSmall.Predicate14 at hp14; unfold terminalSmall.Predicate15 at hp15
-  unfold terminalSmall.Predicate16 at hp16; unfold terminalTransportLoss.Predicate26 at hLE
-  unfold Wall1RowI_x Wall1RowI6430 at hI
-  rcases h.shifted with hs | hs
-  · unfold terminalSmall.Predicate32 at hs
-    linarith only [hp0, hp1, hp2, hp5, hp8, hp9, hp10, hp11, hp13, hp14, hp15, hp16, hLE, hI, hs]
-  · unfold terminalSmall.Predicate33 at hs
-    linarith only [hp0, hp1, hp2, hp5, hp8, hp9, hp10, hp11, hp12, hp13, hp14, hp15, hp16, hLE, hI, hs]
 
-/-- **Branch II LP Lower Bound:** `5533855 ≤ WF + 1.35*(n₀ + n₁) - 1.106*n₃` (exact min `2213542329 / 400`). -/
-theorem wall1_branchII_lower_bound_6430 (x : ℕ → ℚ) (h : Wall1LPBase x) (hII : Wall1RowII_x x) :
-    (5533855 : ℚ) ≤ x 2 + (135 / 100 : ℚ) * (x 4 + x 5) - (1106 / 1000 : ℚ) * x 6 := by
-  have hp0 := h.p0; have hp1 := h.p1; have hp2 := h.p2
-  have hp5 := h.p5; have hp8 := h.p8; have hp9 := h.p9; have hp10 := h.p10
-  have hp11 := h.p11; have hp12 := h.p12; have hp13 := h.p13; have hp14 := h.p14
-  have hp15 := h.p15; have hp16 := h.p16; have hp17 := h.p17
-  unfold terminalSmall.Predicate0 at hp0; unfold terminalSmall.Predicate1 at hp1
-  unfold terminalSmall.Predicate2 at hp2; unfold terminalSmall.Predicate5 at hp5
-  unfold terminalSmall.Predicate8 at hp8; unfold terminalSmall.Predicate9 at hp9
-  unfold terminalSmall.Predicate10 at hp10; unfold terminalSmall.Predicate11 at hp11
-  unfold terminalSmall.Predicate12 at hp12; unfold terminalSmall.Predicate13 at hp13
-  unfold terminalSmall.Predicate14 at hp14; unfold terminalSmall.Predicate15 at hp15
-  unfold terminalSmall.Predicate16 at hp16; unfold terminalSmall.Predicate17 at hp17
-  unfold Wall1RowII_x Wall1RowII6430 at hII
-  rcases h.first with hf | hf <;> rcases h.shifted with hs | hs
-  · unfold terminalSmall.Predicate20 at hf; unfold terminalSmall.Predicate32 at hs
-    linarith only [hp0, hp1, hp2, hp5, hp8, hp9, hp10, hp11, hp12, hp13, hp14, hp15, hp16, hII, hf, hs]
-  · unfold terminalSmall.Predicate20 at hf; unfold terminalSmall.Predicate33 at hs
-    rcases h.polar with hp | hp
-    · unfold terminalSmall.Predicate34 at hp
-      linarith only [hp0, hp1, hp2, hp5, hp9, hp10, hp11, hp13, hp14, hp15, hp16, hp17, hII, hf, hs, hp]
-    · unfold terminalSmall.Predicate35 at hp
-      linarith only [hp0, hp1, hp2, hp5, hp8, hp9, hp10, hp11, hp12, hp13, hp14, hp15, hp16, hII, hf, hp]
-  · unfold terminalSmall.Predicate24 at hf; unfold terminalSmall.Predicate32 at hs
-    linarith only [hp0, hp1, hp2, hp5, hp8, hp9, hp10, hp11, hp13, hp14, hp15, hp16, hII, hf, hs]
-  · unfold terminalSmall.Predicate24 at hf; unfold terminalSmall.Predicate33 at hs
-    rcases h.polar with hp | hp
-    · unfold terminalSmall.Predicate34 at hp
-      linarith only [hp0, hp1, hp2, hp5, hp9, hp10, hp11, hp12, hp13, hp14, hp15, hp16, hII, hf, hs, hp]
-    · unfold terminalSmall.Predicate35 at hp
-      linarith only [hp0, hp1, hp2, hp5, hp9, hp10, hp11, hp13, hp14, hp15, hp16, hp17, hII, hf, hs, hp]
 
-/-- **Branch III LP Lower Bound:** `5534863 ≤ WF + 1.35*(n₀ + n₁) - 1.106*n₃` (exact min `5534863.8674`). -/
-theorem wall1_branchIII_lower_bound_6430 (x : ℕ → ℚ) (h : Wall1LPBase x)
-    (hIII : Wall1RowIII_x x) (hEv : Wall1RowLossEven72_x x) :
-    (5534863 : ℚ) ≤ x 2 + (135 / 100 : ℚ) * (x 4 + x 5) - (1106 / 1000 : ℚ) * x 6 := by
-  have hp1 := h.p1; have hp2 := h.p2
-  have hp5 := h.p5; have hp8 := h.p8; have hp9 := h.p9; have hp10 := h.p10
-  have hp11 := h.p11; have hp12 := h.p12; have hp13 := h.p13
-  have hp15 := h.p15; have hp16 := h.p16; have hp17 := h.p17; have hLE := h.lossE
-  unfold terminalSmall.Predicate1 at hp1; unfold terminalSmall.Predicate2 at hp2
-  unfold terminalSmall.Predicate5 at hp5; unfold terminalSmall.Predicate8 at hp8
-  unfold terminalSmall.Predicate9 at hp9; unfold terminalSmall.Predicate10 at hp10
-  unfold terminalSmall.Predicate11 at hp11; unfold terminalSmall.Predicate12 at hp12
-  unfold terminalSmall.Predicate13 at hp13; unfold terminalSmall.Predicate15 at hp15
-  unfold terminalSmall.Predicate16 at hp16; unfold terminalSmall.Predicate17 at hp17
-  unfold terminalTransportLoss.Predicate26 at hLE
-  unfold Wall1RowIII_x Wall1RowIII6430 at hIII
-  unfold Wall1RowLossEven72_x Wall1RowLossEven72_6430 at hEv
-  rcases h.first with hf | hf <;> rcases h.shifted with hs | hs
-  · unfold terminalSmall.Predicate20 at hf; unfold terminalSmall.Predicate32 at hs
-    linarith only [hp1, hp2, hp5, hp8, hp9, hp10, hp11, hp12, hp13, hp15, hp16, hLE, hIII, hEv, hf, hs]
-  · unfold terminalSmall.Predicate20 at hf; unfold terminalSmall.Predicate33 at hs
-    rcases h.polar with hp | hp
-    · unfold terminalSmall.Predicate34 at hp
-      linarith only [hp1, hp2, hp5, hp9, hp10, hp11, hp12, hp15, hp16, hp17, hLE, hIII, hEv, hf, hs, hp]
-    · unfold terminalSmall.Predicate35 at hp
-      linarith only [hp1, hp2, hp5, hp8, hp9, hp12, hp13, hp16, hp17, hLE, hIII, hEv, hf, hs, hp]
-  · unfold terminalSmall.Predicate24 at hf; unfold terminalSmall.Predicate32 at hs
-    linarith only [hp1, hp2, hp5, hp8, hp9, hp10, hp11, hp13, hp15, hp16, hLE, hIII, hEv, hf, hs]
-  · unfold terminalSmall.Predicate24 at hf; unfold terminalSmall.Predicate33 at hs
-    rcases h.polar with hp | hp
-    · unfold terminalSmall.Predicate34 at hp
-      linarith only [hp1, hp2, hp5, hp9, hp10, hp11, hp13, hp15, hp16, hp17, hLE, hIII, hEv, hf, hs, hp]
-    · unfold terminalSmall.Predicate35 at hp
-      linarith only [hp1, hp2, hp5, hp9, hp10, hp11, hp12, hp13, hp15, hp16, hp17, hLE, hIII, hEv, hf, hs, hp]
 
-/-- **Universal Wall 1 LP Lower Bound (all 3 branches I, II, III):**
-`5533673 ≤ WF + 1.35*(n₀ + n₁) - 1.106*n₃`. -/
-theorem wall1_universal_wf_lower_bound_6430 (x : ℕ → ℚ) (h : Wall1LPBase x)
-    (hw : Wall1RowI_x x ∨ Wall1RowII_x x ∨ (Wall1RowIII_x x ∧ Wall1RowLossEven72_x x)) :
-    (5533673 : ℚ) ≤ x 2 + (135 / 100 : ℚ) * (x 4 + x 5) - (1106 / 1000 : ℚ) * x 6 := by
-  rcases hw with hI | hII | ⟨hIII, hEv⟩
-  · exact wall1_branchI_lower_bound_6430 x h hI
-  · have := wall1_branchII_lower_bound_6430 x h hII; linarith only [this]
-  · have := wall1_branchIII_lower_bound_6430 x h hIII hEv; linarith only [this]
 
 /-! ## Section 3: Direct Exclusion of All 8 Shifted `H16Joint` and `H16Extended` Endpoints Through `64.30` -/
 
-/-- Shifted `H16Joint` endpoint margin at agreement parameter `A` (baseline `A = 1481466` from
-`H16JointEligible6412.encodedMargin`, shifted by exact `2 * 13606 * (A - 1481466) * (P - d)`). -/
-def shiftedJointMargin (A : ℚ) (q : ℕ) (upper : Bool) (x : ℕ → ℚ) : ℚ :=
-  if q = 1 then
-    if upper then
-      (-536542127460153679202354 + 1013649784092510460 * (A - 1481466)) +
-        97160836916965296 * x 2 + 262347545735797630 * x 4 +
-        131169187826908310 * x 5 - 107357212767131644 * x 6 + 1194538885620 * x 7
-    else
-      (-536549129823517680177068 + 1013258220852626836 * (A - 1481466)) +
-        97160851306324398 * x 2 + 262346811194516478 * x 4 +
-        131168433858500570 * x 5 - 107384800280258166 * x 6 + 421144886290 * x 7
-  else if upper then
-    (-1073084254133564455876042 + 2027299566699272932 * (A - 1481466)) +
-      194321673691461690 * x 2 + 524695091086914882 * x 4 +
-      262338375461484030 * x 5 - 214714425376804696 * x 6 + 2389077771240 * x 7
-  else
-    (-1073098258860292457825470 + 2026516440219505684 * (A - 1481466)) +
-      194321702470179894 * x 2 + 524693622004352578 * x 4 +
-      262336867524668550 * x 5 - 214769600403057740 * x 6 + 842289772580 * x 7
 
-/-- Shifted `H16Extended` endpoint margin at agreement parameter `A` (baseline `A = 1481466` from
-`H16ExtendedEligible6412.encodedMargin`, shifted by exact `2 * 16000 * (A - 1481466) * (P - d)`). -/
-def shiftedExtendedMargin (A : ℚ) (q : ℕ) (upper : Bool) (x : ℕ → ℚ) : ℚ :=
-  if q = 1 then
-    if upper then
-      (-982412198537564758411498 + 1969663843670560000 * (A - 1481466)) +
-        177898567021214546 * x 2 + 482752056481741874 * x 4 +
-        241368735608200274 * x 5 - 192267887665847912 * x 6 + 1533442233680 * x 7
-    else
-      (-982422297385808099218762 + 1969078917596896000 * (A - 1481466)) +
-        177898585300154348 * x 2 + 482751154800452556 * x 4 +
-        241367809125138856 * x 5 - 192309215935519136 * x 6 + 582159056360 * x 7
-  else if upper then
-    (-1964824396075703261621342 + 3939327685337952000 * (A - 1481466)) +
-      355797133861449490 * x 2 + 965504112472375946 * x 4 +
-      482737470970854846 * x 5 - 384535775136058120 * x 6 + 3066884467360 * x 7
-  else
-    (-1964844593772189943235870 + 3938157833190624000 * (A - 1481466)) +
-      355797170419329094 * x 2 + 965502309109797310 * x 4 +
-      482735618004732010 * x 5 - 384618431675400568 * x 6 + 1164318112720 * x 7
 
-/-- **Parametric `H16Joint` Wall 1 Exclusion (`A ≥ 1480504`, covering `64.19` through `64.30`):**
-No shifted `H16Joint` endpoint can fail under Wall 1 (`I ∨ II ∨ III`). -/
-theorem exclude_shifted_joint_wall1_6430 (A : ℚ) (hA : (1480504 : ℚ) ≤ A)
-    (q : ℕ) (hq : q = 1 ∨ q = 2) (upper : Bool) (x : ℕ → ℚ)
-    (h : Wall1LPBase x)
-    (hw : Wall1RowI_x x ∨ Wall1RowII_x x ∨ (Wall1RowIII_x x ∧ Wall1RowLossEven72_x x))
-    (hfail : shiftedJointMargin A q upper x ≤ 0) : False := by
-  have hwf := wall1_universal_wf_lower_bound_6430 x h hw
-  have hp0 := h.p0; have hp1 := h.p1; have hp2 := h.p2; have hp3 := h.p3
-  unfold terminalSmall.Predicate0 at hp0; unfold terminalSmall.Predicate1 at hp1
-  unfold terminalSmall.Predicate2 at hp2; unfold terminalSmall.Predicate3 at hp3
-  rcases hq with rfl | rfl <;> cases upper <;>
-    simp only [shiftedJointMargin, ite_true, ite_false, Bool.false_eq_true, show (2 : ℕ) ≠ 1 by decide] at hfail <;>
-    linarith only [hA, hwf, hp0, hp1, hp2, hp3, hfail]
 
-/-- **Parametric `H16Extended` Wall 1 Exclusion (`A ≥ 1480504`, covering `64.19` through `64.30`):**
-No shifted `H16Extended` endpoint can fail under Wall 1 (`I ∨ II ∨ III`). -/
-theorem exclude_shifted_extended_wall1_6430 (A : ℚ) (hA : (1480504 : ℚ) ≤ A)
-    (q : ℕ) (hq : q = 1 ∨ q = 2) (upper : Bool) (x : ℕ → ℚ)
-    (h : Wall1LPBase x)
-    (hw : Wall1RowI_x x ∨ Wall1RowII_x x ∨ (Wall1RowIII_x x ∧ Wall1RowLossEven72_x x))
-    (hfail : shiftedExtendedMargin A q upper x ≤ 0) : False := by
-  have hwf := wall1_universal_wf_lower_bound_6430 x h hw
-  have hp0 := h.p0; have hp1 := h.p1; have hp2 := h.p2; have hp3 := h.p3
-  unfold terminalSmall.Predicate0 at hp0; unfold terminalSmall.Predicate1 at hp1
-  unfold terminalSmall.Predicate2 at hp2; unfold terminalSmall.Predicate3 at hp3
-  rcases hq with rfl | rfl <;> cases upper <;>
-    simp only [shiftedExtendedMargin, ite_true, ite_false, Bool.false_eq_true, show (2 : ℕ) ≠ 1 by decide] at hfail <;>
-    linarith only [hA, hwf, hp0, hp1, hp2, hp3, hfail]
 
-/-- Direct `64.20` (`A = 1481306`) Wall 1 `H16Joint` exclusion. -/
-theorem exclude_joint_wall1_6420 (q : ℕ) (hq : q = 1 ∨ q = 2) (upper : Bool) (x : ℕ → ℚ)
-    (h : Wall1LPBase x)
-    (hw : Wall1RowI_x x ∨ Wall1RowII_x x ∨ (Wall1RowIII_x x ∧ Wall1RowLossEven72_x x))
-    (hfail : shiftedJointMargin 1481306 q upper x ≤ 0) : False :=
-  exclude_shifted_joint_wall1_6430 1481306 (by norm_num) q hq upper x h hw hfail
 
-/-- Direct `64.20` (`A = 1481306`) Wall 1 `H16Extended` exclusion. -/
-theorem exclude_extended_wall1_6420 (q : ℕ) (hq : q = 1 ∨ q = 2) (upper : Bool) (x : ℕ → ℚ)
-    (h : Wall1LPBase x)
-    (hw : Wall1RowI_x x ∨ Wall1RowII_x x ∨ (Wall1RowIII_x x ∧ Wall1RowLossEven72_x x))
-    (hfail : shiftedExtendedMargin 1481306 q upper x ≤ 0) : False :=
-  exclude_shifted_extended_wall1_6430 1481306 (by norm_num) q hq upper x h hw hfail
 
-/-- Direct `64.21` (`A = 1481226`) Wall 1 `H16Joint` exclusion. -/
-theorem exclude_joint_wall1_6421 (q : ℕ) (hq : q = 1 ∨ q = 2) (upper : Bool) (x : ℕ → ℚ)
-    (h : Wall1LPBase x)
-    (hw : Wall1RowI_x x ∨ Wall1RowII_x x ∨ (Wall1RowIII_x x ∧ Wall1RowLossEven72_x x))
-    (hfail : shiftedJointMargin 1481226 q upper x ≤ 0) : False :=
-  exclude_shifted_joint_wall1_6430 1481226 (by norm_num) q hq upper x h hw hfail
 
-/-- Direct `64.21` (`A = 1481226`) Wall 1 `H16Extended` exclusion. -/
-theorem exclude_extended_wall1_6421 (q : ℕ) (hq : q = 1 ∨ q = 2) (upper : Bool) (x : ℕ → ℚ)
-    (h : Wall1LPBase x)
-    (hw : Wall1RowI_x x ∨ Wall1RowII_x x ∨ (Wall1RowIII_x x ∧ Wall1RowLossEven72_x x))
-    (hfail : shiftedExtendedMargin 1481226 q upper x ≤ 0) : False :=
-  exclude_shifted_extended_wall1_6430 1481226 (by norm_num) q hq upper x h hw hfail
 
-/-- Direct `64.30` (`A = 1480504`) Wall 1 `H16Joint` exclusion. -/
-theorem exclude_joint_wall1_6430 (q : ℕ) (hq : q = 1 ∨ q = 2) (upper : Bool) (x : ℕ → ℚ)
-    (h : Wall1LPBase x)
-    (hw : Wall1RowI_x x ∨ Wall1RowII_x x ∨ (Wall1RowIII_x x ∧ Wall1RowLossEven72_x x))
-    (hfail : shiftedJointMargin 1480504 q upper x ≤ 0) : False :=
-  exclude_shifted_joint_wall1_6430 1480504 (by norm_num) q hq upper x h hw hfail
 
-/-- Direct `64.30` (`A = 1480504`) Wall 1 `H16Extended` exclusion. -/
-theorem exclude_extended_wall1_6430 (q : ℕ) (hq : q = 1 ∨ q = 2) (upper : Bool) (x : ℕ → ℚ)
-    (h : Wall1LPBase x)
-    (hw : Wall1RowI_x x ∨ Wall1RowII_x x ∨ (Wall1RowIII_x x ∧ Wall1RowLossEven72_x x))
-    (hfail : shiftedExtendedMargin 1480504 q upper x ≤ 0) : False :=
-  exclude_shifted_extended_wall1_6430 1480504 (by norm_num) q hq upper x h hw hfail
 
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1Cuts

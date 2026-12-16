@@ -71,7 +71,7 @@ theorem Point39.validED47Aux32Big : Valid43 32 auxSpecE45 ⟨12352,12352,2071,11
     simp only [Weight.localPrice]
     norm_num [Range43] at range
     simp only [auxSpecE45,zero_mul,add_zero] at hY
-    have va : v≤a := by
+    have va : v≤ a := by
       clear * - hv hi ha hv1
       by_cases v1 : v=1
       · have := (hv1 v1).1
@@ -80,8 +80,8 @@ theorem Point39.validED47Aux32Big : Valid43 32 auxSpecE45 ⟨12352,12352,2071,11
     have residual : e≤2*K-w+4*i-4*v-b+r-w := by
       clear * - hw he so hp hi b0 bi
       by_cases iv : i=0 <;> omega
-    have rG : G≤r := by clear * - hw hcase ha hG hH hi hv; omega
-    have re : H+e≤r := by
+    have rG : G≤ r := by clear * - hw hcase ha hG hH hi hv; omega
+    have re : H+e≤ r := by
       clear * - evenH hp he hG rG
       obtain ⟨l,hl⟩ := evenH
       omega
@@ -110,7 +110,7 @@ theorem Point39.validED47Aux32Big : Valid43 32 auxSpecE45 ⟨12352,12352,2071,11
           omega
         omega
       by_cases odd : e=1
-      · have ge : 3≤r := by omega
+      · have ge : 3≤ r := by omega
         linarith only [ge,odd,hkw,hs3,b0,bi,hi,hv.1,hv.2]
       have even : e=0 := by omega
       linarith only [sm,even,hkw,hs3,b0,bi,hi,hv.1,hv.2]
@@ -121,7 +121,7 @@ theorem Point39.validED47Aux32Big : Valid43 32 auxSpecE45 ⟨12352,12352,2071,11
       · rcases hM with hm|hm <;> linarith only [hm,u,h,ha,hkw,hs3,hc,hH,hz,bi,b0,hi,hv.1,hv.2,he.1,he.2,hL0,hX0,hf,hr,hre,hrv,hir,lo,hiH]
       · rcases hM with hm|hm <;> linarith only [hm,u,h,ha,hkw,hs3,hc,hH,hz,bi,b0,hi,hv.1,hv.2,he.1,he.2,hL0,hX0,hf,hr,hre,hrv,hir,lo,hiH]
       · have wr : 3*w≤2*r+3*i-4*v-b := by linarith only [so,hkw]
-        have ve : i+v≤e := by
+        have ve : i+v≤ e := by
           have vp := hv3.2
           clear * - hi hv he vp src
           by_cases h : v=1
@@ -162,7 +162,7 @@ theorem Point39.validED47Aux32Big : Valid43 32 auxSpecE45 ⟨12352,12352,2071,11
     simp only [Weight.localPrice]
     norm_num [Range43] at range
     simp only [Main,auxSpecE45] at hmt ht
-    have rlo : 32≤H := by clear * - range; omega
+    have rlo : 32≤ H := by clear * - range; omega
     have rhi : H≤32 := by clear * - range; omega
     let s := 2*K-w+3*i-4*v-b
     let y := 3*r-2*G
@@ -175,7 +175,7 @@ theorem Point39.validED47Aux32Big : Valid43 32 auxSpecE45 ⟨12352,12352,2071,11
       clear_value y
       by_cases h : i=1
       · have := src h
-        have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ 4≤a := by omega
+        have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ 4≤ a := by omega
         rcases av with av|av|av|av|av <;> omega
       have iz : i=0 := by omega
       omega
@@ -187,7 +187,7 @@ theorem Point39.validED47Aux32Big : Valid43 32 auxSpecE45 ⟨12352,12352,2071,11
     have va : v=1 → a=1 := fun h => (hv1 h).1
     have sy : (s-e-a-i-b)%2=0 := by unfold s; clear * - hwr hp; omega
     have yi : (y+2*G)%3=0 := by unfold y; omega
-    have ie : i+v≤e := by
+    have ie : i+v≤ e := by
       clear * - he hi hv src sv
       by_cases vv : v=1
       · have := sv vv; omega
@@ -243,7 +243,7 @@ theorem Point39.validED47Aux32Big : Valid43 32 auxSpecE45 ⟨12352,12352,2071,11
             omega
           by_cases ii : i=1
           · by_cases bb : b=1 <;> omega
-          have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ a=4 ∨ a=5 ∨ a=6 ∨ 7≤a := by omega
+          have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ a=4 ∨ a=5 ∨ a=6 ∨ 7≤ a := by omega
           rcases av with av|av|av|av|av|av|av|av <;> by_cases ee : e=1 <;> omega
         unfold s at cutUM5
         linarith only [cutUM5,hwr,hL,hX,hc,hH,hz,so,h,u]
@@ -256,7 +256,7 @@ theorem Point39.validED47Aux32Big : Valid43 32 auxSpecE45 ⟨12352,12352,2071,11
             omega
           by_cases ii : i=1
           · by_cases bb : b=1 <;> omega
-          have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ a=4 ∨ a=5 ∨ a=6 ∨ 7≤a := by omega
+          have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ a=4 ∨ a=5 ∨ a=6 ∨ 7≤ a := by omega
           rcases av with av|av|av|av|av|av|av|av <;> by_cases ee : e=1 <;> omega
         unfold y at cutWM1
         linarith only [cutWM1,hwr,hL,hX,hc,hH,hz,so,h,u]

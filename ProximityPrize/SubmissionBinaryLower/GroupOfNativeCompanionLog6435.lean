@@ -13,7 +13,7 @@ variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b P V : ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
 
 private theorem cross_budget (p : Rows)
-    (payer : g-i-R-(max 0 (θ-(m+1)/2-h-i)+1)/2≤P) :
+    (payer : g-i-R-(max 0 (θ-(m+1)/2-h-i)+1)/2≤ P) :
     ((m+1)/2-j)/2 ≤ P+d+R+i := by
   have mh := p.middle
   have mt := p.plane_upper
@@ -27,7 +27,7 @@ private theorem cross_budget (p : Rows)
     contribution from the second denominator. -/
 theorem product (p : Rows) (te : T+k+3*i ≥ 0)
     (ke : k%2=0) (pe : (P+d)%2=0)
-    (payer : g-i-R-(max 0 (θ-(m+1)/2-h-i)+1)/2≤P)
+    (payer : g-i-R-(max 0 (θ-(m+1)/2-h-i)+1)/2≤ P)
     (paid : R+T-(R+T)%2 ≤ V) :
     0 ≤ 2*k-8*d+5*o+8*i+2*P+2*V := by
   have h := cross_budget p payer
@@ -39,8 +39,8 @@ theorem product (p : Rows) (te : T+k+3*i ≥ 0)
 /-- The two square conditions force the missing unit when the leading
     multiplicity is odd. -/
 theorem flat (p : Rows) (te : T+k+3*i ≥ 0)
-    (pn : 0≤P+d) (pe : (P+d)%2=0)
-    (payer : g-i-R-(max 0 (θ-(m+1)/2-h-i)+1)/2≤P)
+    (pn : 0≤ P+d) (pe : (P+d)%2=0)
+    (payer : g-i-R-(max 0 (θ-(m+1)/2-h-i)+1)/2≤ P)
     (lower : l+o+2*min R T≤0)
     (rt : (R+T)%2=0) (qt : (θ+T-a)%2=0) :
     0 ≤ k-l-d+o-a%2+5*i+P := by
@@ -53,7 +53,7 @@ theorem flat (p : Rows) (te : T+k+3*i ≥ 0)
   have hj := p.second_source
   have ho := p.wronskian
   have an := p.leading
-  have hi : 0≤i ∧ i≤1 := by have := p.site; omega
+  have hi : 0≤ i ∧ i≤1 := by have := p.site; omega
   have lo : -i ≤ o := by
     have := p.middle
     have := p.source
@@ -64,7 +64,7 @@ theorem flat (p : Rows) (te : T+k+3*i ≥ 0)
     have low : i=0 ∧ k=0 ∧ l=0 ∧ a%2=1 ∧ j=0 ∧ P+d=0 := by
       clear * - fail light hm hk an pn hd hi hj
       omega
-    have pos : 1≤T ∧ 1≤R := by omega
+    have pos : 1≤ T ∧ 1≤ R := by omega
     omega
   · have strong : l≤2*m-θ+2*i := by omega
     have pol : θ-m<(m+1)/2 → θ-m-i-a=2*R := p.polar
@@ -90,15 +90,15 @@ variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b P V : ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
 
 private theorem short (a i m θ k l Z j T R b o V : ℤ)
-    (ha : 0≤a) (hi : 0≤i ∧ i≤1) (hm : 0≤m) (mt : m≤2*θ)
-    (hj : l%2=j) (ht : θ%2=j) (lo : -i≤o) (hk : 2*((m+1)/2)-2*i≤k)
+    (ha : 0≤ a) (hi : 0≤ i ∧ i≤1) (hm : 0≤ m) (mt : m≤2*θ)
+    (hj : l%2=j) (ht : θ%2=j) (lo : -i≤ o) (hk : 2*((m+1)/2)-2*i≤ k)
     (tt : T+k+3*i≥0) (low : l+o+2*min R T≤0) (flat : (R+T)%2=0)
-    (hb : b ≤ i) (boost : b=1 → a=0 → m+1≤k+2*i) (ord : -((θ+T-a)%2) ≤ V)
+    (hb : b ≤ i) (boost : b=1 → a=0 → m+1≤ k+2*i) (ord : -((θ+T-a)%2) ≤ V)
     (pol : min ((m+1)/2) (θ-m)-i ≤ a+2*R)
     (cap : 4*Z≤4*m+3*i ∨ 4*Z≤2*m+a+3*i ∨ 4*Z≤-j-4*T)
     (light : l≤2*i) :
     0 ≤ 4*k-2*l-2*Z+a-j+15*i-2*b+V := by
-  have ml : m≤k+2*i := by omega
+  have ml : m≤ k+2*i := by omega
   have credit : l+j≤2*i := by omega
   by_contra bad
   have force : m=0 ∧ k= -2*i ∧ a=i ∧ j=0 ∧ l=2*i ∧ V= -1 := by
@@ -108,11 +108,11 @@ private theorem short (a i m θ k l Z j T R b o V : ℤ)
   omega
 
 private theorem medium (a i m θ k l Z j T R b V : ℤ)
-    (ha : 0≤a) (hi : 0≤i ∧ i≤1) (ht : θ%2=j) (hk : 2*((m+1)/2)-2*i≤k)
+    (ha : 0≤ a) (hi : 0≤ i ∧ i≤1) (ht : θ%2=j) (hk : 2*((m+1)/2)-2*i≤ k)
     (tt : T+k+3*i≥0) (flat : (R+T)%2=0) (hb : b ≤ i) (ord : -((θ+T-a)%2) ≤ V)
     (pol : θ-m<(m+1)/2 → θ-m-i-a=2*R)
     (cap : 4*Z≤4*m+3*i ∨ 4*Z≤2*m+a+3*i ∨ 4*Z≤-j-4*T)
-    (light : 2*i<l) (strong : l≤2*m-θ+2*i) (me : m≤θ) :
+    (light : 2*i< l) (strong : l≤2*m-θ+2*i) (me : m≤θ) :
     0 ≤ 4*k-2*l-2*Z+a-j+15*i-2*b+V := by
   by_contra bad
   have eq : k=m-2*i ∧ m=θ := by
@@ -127,12 +127,12 @@ private theorem medium (a i m θ k l Z j T R b V : ℤ)
   rcases cap with ca|ca|ca <;> omega
 
 private theorem near (a i m θ k l Z j T R b o V : ℤ)
-    (ha : 0≤a) (hi : 0≤i ∧ i≤1) (mt : m≤2*θ)
-    (ht : θ%2=j) (lo : a≤2*o+1+i) (hg : o≤θ) (hk : 2*((m+1)/2)-2*i≤k)
+    (ha : 0≤ a) (hi : 0≤ i ∧ i≤1) (mt : m≤2*θ)
+    (ht : θ%2=j) (lo : a≤2*o+1+i) (hg : o≤θ) (hk : 2*((m+1)/2)-2*i≤ k)
     (tt : T+k+3*i≥0) (low : l+o+2*min R T≤0) (flat : (R+T)%2=0)
     (hb : b ≤ i) (ord : -((θ+T-a)%2) ≤ V)
     (pol : θ-m-i-a=2*R)
-    (strong : l≤2*m-θ+2*i) (me : θ<m) (near : Z≤-R) :
+    (strong : l≤2*m-θ+2*i) (me : θ< m) (near : Z≤-R) :
     0 ≤ 4*k-2*l-2*Z+a-j+15*i-2*b+V := by
   by_contra bad
   have hit : θ=1 ∧ m=2 ∧ j=1 ∧ l=3+2*i ∧ k=2-2*i ∧ V= -1 := by
@@ -147,14 +147,14 @@ private theorem near (a i m θ k l Z j T R b o V : ℤ)
   omega
 
 private theorem far (a i m θ k l Z j T R b o V g G : ℤ)
-    (ha : 0≤a) (hi : 0≤i ∧ i≤1) (mt : m≤2*θ)
-    (ht : θ%2=j) (lo : a≤2*o+1+i) (hg : θ=o+2*g) (hk : 2*((m+1)/2)-2*i≤k)
-    (tt : T+k+3*i≥0) (hb : b ≤ i) (boost : b=1 → a=0 → m+1≤k+2*i)
+    (ha : 0≤ a) (hi : 0≤ i ∧ i≤1) (mt : m≤2*θ)
+    (ht : θ%2=j) (lo : a≤2*o+1+i) (hg : θ=o+2*g) (hk : 2*((m+1)/2)-2*i≤ k)
+    (tt : T+k+3*i≥0) (hb : b ≤ i) (boost : b=1 → a=0 → m+1≤ k+2*i)
     (ord : min (k/2-a-(k/2-a)%2) (θ+R-a-g-(θ+R-a-g)%2) - (θ+T-a) ≤ V)
     (pol : θ-m-i-a=2*R)
-    (strong : l≤2*m-θ+2*i) (me : θ<m) (far : Z≤-G-T)
+    (strong : l≤2*m-θ+2*i) (me : θ< m) (far : Z≤-G-T)
     (pay : min (m+i+j-a) (m-θ+(m+1)/2+i+j)-1≤4*G)
-    (ke : k%2=0) (gp : 0≤G) :
+    (ke : k%2=0) (gp : 0≤ G) :
     0 ≤ 4*k-2*l-2*Z+a-j+15*i-2*b+V := by
   by_contra fail
   let q := k+2*i-m
@@ -187,7 +187,7 @@ private theorem far (a i m θ k l Z j T R b o V g G : ℤ)
     have eq : q=0 ∧ b=i := by
       clear * - pay ha dd hi hb q0 oo j0 bound
       rcases pay with p|p <;> omega
-    have good : 0≤o := by
+    have good : 0≤ o := by
       clear * - hi eq ha lo boost
       omega
     have de : δ=0 := by
@@ -212,7 +212,7 @@ private theorem far (a i m θ k l Z j T R b o V g G : ℤ)
     where R*T is a square and q*T/a is not. -/
 private theorem initial_logarithm (p : Rows) (g0 : 0 ≤ g) (gp : 0 ≤ G) (ke : k%2=0)
     (te : T+k+3*i ≥ 0) (bs : 0 ≤ b ∧ b ≤ i)
-    (boost : b=1 → a=0 → m+1≤k+2*i)
+    (boost : b=1 → a=0 → m+1≤ k+2*i)
     (par : l%2=j) (low : l+o+2*min R T≤0) (flat : (R+T)%2=0)
     (simple : -((θ+T-a)%2) ≤ V)
     (ord : min (k/2-a-(k/2-a)%2) (θ+R-a-g-(θ+R-a-g)%2) - (θ+T-a) ≤ V) :
@@ -228,11 +228,11 @@ private theorem initial_logarithm (p : Rows) (g0 : 0 ≤ g) (gp : 0 ≤ G) (ke :
   have hg := p.wronskian
   have hd := p.second_factor
   have hk := p.determinant
-  have hi : 0≤i ∧ i≤1 := by omega
+  have hi : 0≤ i ∧ i≤1 := by omega
   have lo : a≤2*o+1+i := by omega
   have ht : θ%2=j := by omega
   have cap : 4*Z≤4*m+3*i ∨ 4*Z≤2*m+a+3*i ∨ 4*Z≤-j-4*T := by
-    by_cases z : 0<Z
+    by_cases z : 0< Z
     · have h := (p.second_companion z).2
       have q := p.quartic
       have den := p.denominator
@@ -252,7 +252,7 @@ private theorem initial_logarithm (p : Rows) (g0 : 0 ≤ g) (gp : 0 ≤ G) (ke :
   · exact near _ _ _ _ _ _ _ _ _ _ _ _ _ ha hi mt ht lo (by omega) hk te low flat bs.2
       simple pol strong (by omega) nr
   have far0 : Z≤-G-T := by
-    have h : 0<Z := by clear * - nr pol me ha hi; omega
+    have h : 0< Z := by clear * - nr pol me ha hi; omega
     have q := (p.second_companion h).1
     have den := p.denominator
     clear * - h q nr den
@@ -269,7 +269,7 @@ private theorem initial_logarithm (p : Rows) (g0 : 0 ≤ g) (gp : 0 ≤ G) (ke :
     where R*T is a square and q*T/a is not. -/
 theorem logarithm (p : Rows) (g0 : 0 ≤ g) (gp : 0 ≤ G) (ke : k%2=0)
     (te : T+k+3*i ≥ 0) (bs : 0 ≤ b ∧ b ≤ i)
-    (boost : b=1 → a=0 → m+1≤k+2*i)
+    (boost : b=1 → a=0 → m+1≤ k+2*i)
     (par : l%2=j) (low : l+o+2*min R T≤0) (flat : (R+T)%2=0)
     (simple : -((θ+T-a)%2) ≤ V)
     (ord : min (k/2-a-(k/2-a)%2) (θ+R-a-g-(θ+R-a-g)%2) - (θ+T-a) ≤ V) :
@@ -288,11 +288,11 @@ theorem logarithm (p : Rows) (g0 : 0 ≤ g) (gp : 0 ≤ G) (ke : k%2=0)
   have hg := p.wronskian
   have hd := p.second_factor
   have hk := p.determinant
-  have hi : 0≤i ∧ i≤1 := by omega
+  have hi : 0≤ i ∧ i≤1 := by omega
   have lo : a≤2*o+1+i := by omega
   have ht : θ%2=j := by omega
   have cap : 4*Z≤4*m+3*i ∨ 4*Z≤2*m+a+3*i ∨ 4*Z≤-j-4*T := by
-    by_cases z : 0<Z
+    by_cases z : 0< Z
     · have h := (p.second_companion z).2
       have q := p.quartic
       have den := p.denominator
@@ -300,19 +300,19 @@ theorem logarithm (p : Rows) (g0 : 0 ≤ g) (gp : 0 ≤ G) (ke : k%2=0)
       omega
     · omega
   have lk : l ≤ max 0 (2*m-θ)+2*i := p.companion
-  have j0 : 0≤j := by omega
-  have m0 : m≤k+2*i := by omega
-  by_cases light : l≤m+2*i
+  have j0 : 0≤ j := by omega
+  have m0 : m≤ k+2*i := by omega
+  by_cases light : l≤ m+2*i
   · clear * - light m0 ha hm cap te j0 hi
     rcases cap with c|c|c <;> omega
   have strong : l≤2*m-θ+2*i := by omega
-  have me : θ<m := by omega
+  have me : θ< m := by omega
   have pol := p.polar (by omega)
   by_cases nr : Z≤-R
   · clear * - nr pol me mt m0 strong lo hg g0 hi
     omega
   have far0 : Z≤-G-T := by
-    have h : 0<Z := by clear * - nr pol me ha hi; omega
+    have h : 0< Z := by clear * - nr pol me ha hi; omega
     have q := (p.second_companion h).1
     have den := p.denominator
     clear * - h q nr den

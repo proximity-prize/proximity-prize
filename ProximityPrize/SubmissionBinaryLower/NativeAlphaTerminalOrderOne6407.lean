@@ -26,7 +26,7 @@ private theorem nz (p : K[X]) (pn : p≠0) : planeMap p≠0 :=
 theorem shifted_wronskian_product_regular {D : KerD45Data} (s : KerD45Syzygy D)
     (i j : Fin 3) (p : K[X]) (pd : p^2=(D.gj i*D.gj j).derivative)
     (y : K[X]) (x : L) :
-    0≤ord x ((ext (planeMap p))^2*ext (planeValue s+planeMap y)) := by
+    0≤ ord x ((ext (planeMap p))^2*ext (planeValue s+planeMap y)) := by
   have h := native_plane_wronskian_product s i j
   rw [←pd,map_pow] at h
   have eq : (planeMap p)^2*(planeValue s+planeMap y)=
@@ -108,7 +108,7 @@ private theorem order_one_mixed_base {D : KerD45Data} (s : KerD45Syzygy D) (i : 
     by_cases wn : w=0
     · exact Or.inl (by rw [wn,map_zero])
     have cn : c≠0 := fun z => pow_ne_zero 2 wn (by rw [sq,z,mul_zero,derivative_zero])
-    have cc : 1≤c.rootMultiplicity x := by
+    have cc : 1≤ c.rootMultiplicity x := by
       have c := (le_rootMultiplicity_iff cn).mpr (native_shifted_slope_contact i)
       rw [one] at c
       exact c

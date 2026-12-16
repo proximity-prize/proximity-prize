@@ -23,7 +23,7 @@ local notation (priority := high) "X" => Polynomial.X
 /-- Padded resultant invariance under translating the slope when the first
 input already has its exact slope degree. -/
 theorem slope_resultant_translation {R : Type*} [CommRing R] (f g : R[X]) (a : R) (d s : ℕ)
-    (df : f.natDegree=d) (dg : g.natDegree≤s) :
+    (df : f.natDegree=d) (dg : g.natDegree≤ s) :
     (taylor a f).resultant (taylor a g) d s=f.resultant g d s := by
   obtain ⟨k,e⟩ := Nat.exists_eq_add_of_le dg
   have tf : (taylor a f).natDegree=d := (natDegree_taylor _ _).trans df
@@ -154,7 +154,7 @@ local notation (priority := high) "X" => Polynomial.X
 variable {K : Type*} [Field K]
 
 theorem add_weight (w B : ℕ) (F G : ContactPoly K)
-    (hf : wdeg w F≤B) (hg : wdeg w G≤B) : wdeg w (F+G)≤B := by
+    (hf : wdeg w F≤ B) (hg : wdeg w G≤ B) : wdeg w (F+G)≤ B := by
   rw [wdeg_le_iff] at hf hg ⊢
   intro k j i ne
   simp only [coeff_add] at ne
@@ -163,8 +163,8 @@ theorem add_weight (w B : ℕ) (F G : ContactPoly K)
     exact hg k j i ne
   · exact hf k j i z
 
-theorem sum_weight {I : Type*} (w B : ℕ) (S : Finset I) (F : I→ContactPoly K)
-    (h : ∀ i∈S,wdeg w (F i)≤B) : wdeg w (∑ i∈S,F i)≤B := by
+theorem sum_weight {I : Type*} (w B : ℕ) (S : Finset I) (F : I→ ContactPoly K)
+    (h : ∀ i∈S,wdeg w (F i)≤ B) : wdeg w (∑ i∈S,F i)≤ B := by
   classical
   induction S using Finset.induction_on with
   | empty => simp [wdeg]
@@ -174,7 +174,7 @@ theorem sum_weight {I : Type*} (w B : ℕ) (S : Finset I) (F : I→ContactPoly K
       (ih fun j hj => h j (Finset.mem_insert_of_mem hj))
 
 theorem mul_weight (w : ℕ) (F G : ContactPoly K) :
-    wdeg w (F*G)≤wdeg w F+wdeg w G := by
+    wdeg w (F*G)≤ wdeg w F+wdeg w G := by
   by_cases f : F=0
   · simp [f,wdeg]
   by_cases g : G=0
@@ -182,14 +182,14 @@ theorem mul_weight (w : ℕ) (F G : ContactPoly K) :
   exact (wdeg_mul w f g).le
 
 theorem pow_weight (w : ℕ) (F : ContactPoly K) (n : ℕ) :
-    wdeg w (F^n)≤n*wdeg w F := by
+    wdeg w (F^n)≤ n*wdeg w F := by
   induction n with
   | zero => simp [wdeg,coeff_one]
   | succ n ih =>
     rw [pow_succ,Nat.succ_mul]
     exact (mul_weight _ _ _).trans (Nat.add_le_add_right ih _)
 
-theorem const_weight (w : ℕ) (p : K[X]) : wdeg w (C (C p) : ContactPoly K)≤p.natDegree := by
+theorem const_weight (w : ℕ) (p : K[X]) : wdeg w (C (C p) : ContactPoly K)≤ p.natDegree := by
   rw [wdeg_le_iff]
   intro k j i ne
   by_cases hk : k=0
@@ -210,20 +210,20 @@ theorem pb_y (a : K[X]) : pullback a cY=C (C a)*cY := by
 theorem pb_r (a : K[X]) : pullback a cR=C (C a)*cR+C (C a.derivative)*cY := by
   simp [pullback,cY,cR,map_mul]
 
-theorem y_weight (w : ℕ) : wdeg w (cY : ContactPoly K)≤w := by
+theorem y_weight (w : ℕ) : wdeg w (cY : ContactPoly K)≤ w := by
   simp [wdeg,cY,coeff_one]
 
-theorem r_weight (w : ℕ) : wdeg w (cR : ContactPoly K)≤w-1 := by
+theorem r_weight (w : ℕ) : wdeg w (cR : ContactPoly K)≤ w-1 := by
   simp [wdeg,cR,coeff_one]
 
-theorem weight_pullback (w : ℕ) (hw : 1≤w) (a : K[X]) (G : ContactPoly K) :
-    wdeg w (pullback a G)≤wdeg (w+a.natDegree) G := by
+theorem weight_pullback (w : ℕ) (hw : 1≤ w) (a : K[X]) (G : ContactPoly K) :
+    wdeg w (pullback a G)≤ wdeg (w+a.natDegree) G := by
   let t := a.natDegree
   let B := wdeg (w+t) G
-  have hy : wdeg w (pullback a cY)≤w+t := by
+  have hy : wdeg w (pullback a cY)≤ w+t := by
     rw [pb_y]
     exact (mul_weight _ _ _).trans (by have c := const_weight w a; have y := y_weight (K:=K) w; omega)
-  have hr : wdeg w (pullback a cR)≤w+t-1 := by
+  have hr : wdeg w (pullback a cR)≤ w+t-1 := by
     rw [pb_r]
     apply add_weight
     · exact (mul_weight _ _ _).trans (by have c := const_weight w a; have y := r_weight (K:=K) w; omega)
@@ -234,10 +234,10 @@ theorem weight_pullback (w : ℕ) (hw : 1≤w) (a : K[X]) (G : ContactPoly K) :
           have c := const_weight w a.derivative
           have y := y_weight (K:=K) w
           have d := natDegree_derivative_le a
-          change a.derivative.natDegree≤t-1 at d
+          change a.derivative.natDegree≤ t-1 at d
           omega)
   have base := (wdeg_le_iff (w+t) B G).mp le_rfl
-  change wdeg w (pullback a G)≤B
+  change wdeg w (pullback a G)≤ B
   rw [G.as_sum_support_C_mul_X_pow,map_sum]
   apply sum_weight
   intro k hk
@@ -250,7 +250,7 @@ theorem weight_pullback (w : ℕ) (hw : 1≤w) (a : K[X]) (G : ContactPoly K) :
   intro j hj
   let p := (G.coeff k).coeff j
   have pn : p≠0 := mem_support_iff.mp hj
-  have bound : p.natDegree+j*(w+t)+k*(w+t-1)≤B :=
+  have bound : p.natDegree+j*(w+t)+k*(w+t-1)≤ B :=
     base k j _ (leadingCoeff_ne_zero.mpr pn)
   simp only [map_mul,map_pow,pb_spatial]
   have hp := const_weight w p
@@ -359,7 +359,7 @@ theorem homogenize_coeff (d k j : ℕ) (p : R[X]) :
   simp only [finsetSum_coeff,coeff_monomial]
   by_cases hk : k∈Finset.range (d+1)
   · rw [Finset.sum_eq_single k]
-    · have h : k≤d := Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)
+    · have h : k≤ d := Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)
       by_cases e : k+j=d
       · have : d-k=j := by omega
         simp [e,this]
@@ -383,11 +383,11 @@ theorem homogeneous_homogenize (d : ℕ) (p : R[X]) : Homogeneous d (homogenize 
 
 theorem eval_coeff_of_homogeneous {d : ℕ} {P : PP R}
     (hP : Homogeneous d P) (k : ℕ) :
-    (dehom P).coeff k=if k≤d then (P.coeff k).coeff (d-k) else 0 := by
+    (dehom P).coeff k=if k≤ d then (P.coeff k).coeff (d-k) else 0 := by
   change (P.map (evalRingHom 1)).coeff k=_
   rw [coeff_map]
   change (P.coeff k).eval 1=_
-  by_cases h : k≤d
+  by_cases h : k≤ d
   · rw [if_pos h]
     have e : P.coeff k=monomial (d-k) ((P.coeff k).coeff (d-k)) := by
       ext j
@@ -405,12 +405,12 @@ theorem eval_coeff_of_homogeneous {d : ℕ} {P : PP R}
       exact hP k j (by omega)
     rw [e,eval_zero]
 
-theorem dehom_degree {P : PP R} {d : ℕ} (hP : Homogeneous d P) : (dehom P).natDegree≤d := by
+theorem dehom_degree {P : PP R} {d : ℕ} (hP : Homogeneous d P) : (dehom P).natDegree≤ d := by
   apply natDegree_le_iff_coeff_eq_zero.mpr
   intro k hk
   rw [eval_coeff_of_homogeneous hP,if_neg (by omega)]
 
-theorem dehom_homogenize (d : ℕ) (p : R[X]) (hp : p.natDegree≤d) :
+theorem dehom_homogenize (d : ℕ) (p : R[X]) (hp : p.natDegree≤ d) :
     dehom (homogenize d p)=p := by
   ext k
   rw [eval_coeff_of_homogeneous (homogeneous_homogenize d p)]

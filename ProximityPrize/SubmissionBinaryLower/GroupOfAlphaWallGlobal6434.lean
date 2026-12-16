@@ -101,7 +101,7 @@ theorem local_wall1_II_6434 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
       b = 0 ∧ ∃ ν : ℤ, 0 < ν ∧
         4 * min (n.leading + 2 * G - w - r) (G + n.firstDenominator - n.crossPolynomial) ≤ H * ν ∧
         H * (ν - ν % 2) ≤ Λ ∧ (G = H → 2 * H ≤ Λ) ∧ (G = H → 4 ≤ ν → 6 * H ≤ Λ)) →
-    50*v - 53*δ ≤ 16*K + 29*r - 2*w - 24*G - 18*e + 15*c + 4*Λ := by
+    51*v - 53*δ ≤ 16*K + 29*r - 2*w - 24*G - 18*e + 15*c + 4*Λ := by
   intro H r w δ v G K e hg hz hc hb hlo hev hno near
   obtain ⟨hH,hd,_,hsize⟩ := H_properties j hj
   have q := wall_point pr H b hH hd hg hz hb
@@ -143,7 +143,7 @@ theorem local_wall1_II_6434 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
     exact (pr.originY1 nd).trans (if_pos hp)
   have close : 0 < n.leading + 2 * G - w - r →
       0 < G + n.firstDenominator - n.crossPolynomial → (v = 1 → 2 ≤ r) →
-      50*v - 53*δ ≤ 16*K + 29*r - 2*w - 24*G - 18*e + 15*c + 4*Λ := by
+      51*v - 53*δ ≤ 16*K + 29*r - 2*w - 24*G - 18*e + 15*c + 4*Λ := by
     intro lf ls vr
     obtain ⟨hb0, ν, hn, hmin, hl, hl2, hl6⟩ := near hp lf ls
     have kr : K = r-w := by rw [hb0,mul_zero] at hb; omega
@@ -170,7 +170,7 @@ theorem local_wall1_II_6434 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
       have he := q.he
       have hi := q.hi
       have k := q.hK
-      by_cases fr : 2*G≤w+r
+      by_cases fr : 2*G≤ w+r
       · linarith only [fr,hr,so,hi.1,hv.2,he.2,hlo,hc0,hgH,hH]
       by_cases hcg : G ≤ n.crossPolynomial
       · have gr := (wall1_caseB_ge pr hp hcg).2.1
@@ -228,7 +228,7 @@ def Wall1RowI6434 (degR zDen degK degU degY nLow nThree : ℚ) : Prop :=
 
 def Wall1RowII6434 (degR zDen degK degU degY nLow nThree : ℚ) : Prop :=
   104 * 524288 - 8 * degR + 44 * zDen ≤
-    32 * degK + 116 * degU - 57 * degY + 212 * nLow - 200 * nThree
+    32 * degK + 116 * degU - 57 * degY + 212 * nLow - 204 * nThree
 
 section GlobalBridge
 
@@ -422,7 +422,7 @@ theorem native_terminal_wall1_II_global_6434
   have hsub_th : alphaThreeSites D ⊆ sites := by intro x hx; simp [sites, hx]
   have hHpos : (0 : ℤ) < H := by dsimp only [H]; positivity
   have hpoint : ∀ x ∈ sites,
-      50 * alphaThreeCredit D x - 53 * squarePolarAllowance D x ≤
+      51 * alphaThreeCredit D x - 53 * squarePolarAllowance D x ≤
         16 * ord x kV + 29 * (2 * ord x dV + ord x yV) -
         2 * (ord x gV - ord x rV) - 24 * ord x gV - 18 * ord x yV +
         15 * terminalDerivativeCharge j J x + 4 * (H * ord x log) := by
@@ -536,7 +536,7 @@ theorem native_terminal_wall1_II_global_6434
         32 * spatialDegree (nativeDeterminantValue p q r) +
         116 * (spatialDegree A.P + spatialDegree B.next + ((alphaY (C A.eta) B.num B.den).natDegree : ℤ)) -
         57 * ((alphaY (C A.eta) B.num B.den).natDegree : ℤ) +
-        212 * ((D.n0 + D.n1 : ℕ) : ℤ) - 200 * (D.n3 : ℤ) := by
+        212 * ((D.n0 + D.n1 : ℕ) : ℤ) - 204 * (D.n3 : ℤ) := by
     rw [hth_sum, hdG, hdY, hdR] at hsum
     linarith only [hsum, hlow_sum, hc_cap, hlog_le0, hdK, hdD]
   have hQ := Int.cast_le (R := ℚ).mpr hInt

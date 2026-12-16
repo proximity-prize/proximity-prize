@@ -59,7 +59,7 @@ theorem alpha_companion_exterior_zero (o g a h yy m k Q loss R T th ep pa g1 zz 
                 by_cases branch7 : ((-(zd + R)) ≤ (-(g1 + T)))
                 · rw [max_eq_right branch7] at premise1_0
                   clear * - premise1_0 premise0 h19 h18 h17 h16 h15 h12 h11 h10 h8 h7 h6 h5 h3 h2 h1 h0
-                  have tB : -m≤T := by
+                  have tB : -m≤ T := by
                     clear * - h18 h19
                     omega
                   have qB : m+ep-1≤2*e2+6*g := by
@@ -1539,7 +1539,7 @@ theorem nonzero_cross (data : AlphaCompanionOrderRows o g a h y m k Q loss R T �
 
 theorem zero_cross (data : AlphaCompanionOrderRows o g a h y m k Q loss R T θ g₁ z d₂ Z piBound zd i e)
     (G_eq : g=g₁) (Y_eq : y=z)
-    (at_node : e=1 → y=(if 0<g then 1 else 0) ∧ z=(if 0<g₁ then 1 else 0)) :
+    (at_node : e=1 → y=(if 0< g then 1 else 0) ∧ z=(if 0< g₁ then 1 else 0)) :
     3*loss+18*Z ≤ 18*k+4*a+6*d₂+60*i := by
   let ep := (m+1)/2
   let pa := (max 0 (θ-ep-a)+1)/2
@@ -1653,12 +1653,12 @@ theorem nonzero_cross_add6430 (p : Rows) (par : l%2 = j) :
       dsimp [r] at c4 strict; omega
   · omega
 
-theorem zero_cross_add6430 (p : Rows) (b : ℤ) (bs : 0≤b ∧ b≤i)
-    (g0 : 0≤g) (gg : g=G) (yy : y=j)
-    (at_node : e=1 → y=(if 0<g then 1 else 0) ∧ j=(if 0<G then 1 else 0))
+theorem zero_cross_add6430 (p : Rows) (b : ℤ) (bs : 0≤ b ∧ b≤ i)
+    (g0 : 0≤ g) (gg : g=G) (yy : y=j)
+    (at_node : e=1 → y=(if 0< g then 1 else 0) ∧ j=(if 0< G then 1 else 0))
     (rel : l≤2*Z-o)
-    (boost : b=1 → a=0 → m+1≤k+2*i)
-    (tiny : i=0 → m=0 → a=3 → h=1 → Z=1 → 2≤k) :
+    (boost : b=1 → a=0 → m+1≤ k+2*i)
+    (tiny : i=0 → m=0 → a=3 → h=1 → Z=1 → 2≤ k) :
     3*l+18*Z+max (4*b) (b+3*(a%2)) ≤ 18*k+4*a+6*d+60*i := by
   have si := p.site
   have hm := p.plane
@@ -1721,8 +1721,8 @@ theorem zero_cross_add6430 (p : Rows) (b : ℤ) (bs : 0≤b ∧ b≤i)
         · omega
       rcases split with ac|⟨wm,br⟩|ac
       · apply first; dsimp [w]; omega
-      · have wm' : w≤m := wm
-        have mp : 0<m := by omega
+      · have wm' : w≤ m := wm
+        have mp : 0< m := by omega
         have pos : 1 ≤ θ := by omega
         rcases br with hr|hg
         · have pl := p.polar_lower
@@ -1743,7 +1743,7 @@ theorem zero_cross_add6430 (p : Rows) (b : ℤ) (bs : 0≤b ∧ b≤i)
             · have := plus a0; omega
             by_cases bb : b=1
             · have hhg := (at_node (by omega)).1
-              by_cases gp : 0<g <;> omega
+              by_cases gp : 0< g <;> omega
             · have save := sb (by omega); omega
           obtain ⟨eq,g4⟩ := polar6430 p (by omega)
           by_cases pa : θ-(m+1)/2 ≤ a

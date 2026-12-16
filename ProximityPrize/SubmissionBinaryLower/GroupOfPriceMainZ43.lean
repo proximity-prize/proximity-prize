@@ -17,9 +17,9 @@ theorem Point6435.zero43_z (q : Point6435 K r w e v i a H 0 c L X)
     (hsp : Window6436.low = .special → z=0)
     (h16 : H%16=0) (hw : w ≤ r+i) (hn : w < 0 → -w ≤ K)
     (hv3 : v=1 → 2 ≤ r ∧ w ≤ 0 ∧ (w < 0 → 1-w ≤ K))
-    (cost : (K-r+w=0 ∧ 0≤L ∧ 0≤X ∧ 0≤V) ∨ (K-r+w=0 ∧ 0≤L ∧ 0≤X ∧ H≤z) ∨
-      (4*(K-r+w)=H ∧ -2*H≤V) ∨ (4*(K-r+w)=H ∧ H≤z) ∨ 2*H≤4*(K-r+w) ∨
-      (4*(K-r+w)= -H ∧ -H≤X) ∨ (4*(K-r+w)= -H ∧ H≤z) ∨ 4*(K-r+w)≤ -2*H)
+    (cost : (K-r+w=0 ∧ 0≤ L ∧ 0≤ X ∧ 0≤ V) ∨ (K-r+w=0 ∧ 0≤ L ∧ 0≤ X ∧ H≤ z) ∨
+      (4*(K-r+w)=H ∧ -2*H≤ V) ∨ (4*(K-r+w)=H ∧ H≤ z) ∨ 2*H≤4*(K-r+w) ∨
+      (4*(K-r+w)= -H ∧ -H≤ X) ∨ (4*(K-r+w)= -H ∧ H≤ z) ∨ 4*(K-r+w)≤ -2*H)
     (hV : V=0) :
     0 ≤ 411*K+578*r-145*w-422*0-299*e+169*c+60*L+21*X-1171*v+2597*i-1298*b := by
   rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
@@ -119,20 +119,20 @@ variable {K r w G e v i a H c L X V b z : ℤ}
 theorem Point6435.main43_z (q : Point6435 K r w e v i a H G c L X)
     (range : H%16=0) (b0 : 0 ≤ b) (bi : b ≤ i) (so : 4*v-3*i+b ≤ 2*K-w)
     (src : i=1 → e=1) (hz : 0 ≤ z)
-    (hmc : G=H ∨ (G=2*H ∧ c=G) ∨ (G=3*H ∧ 2*G≤3*c) ∨ (4*H≤G ∧ 4*G≤5*c))
-    (hw : r<w) (hwr : w=2*G+a-r) (h2r : w≤2*r+i-4*v)
+    (hmc : G=H ∨ (G=2*H ∧ c=G) ∨ (G=3*H ∧ 2*G≤3*c) ∨ (4*H≤ G ∧ 4*G≤5*c))
+    (hw : r< w) (hwr : w=2*G+a-r) (h2r : w≤2*r+i-4*v)
     (h5 : 5*w≤4*G+4*r-2*e+5*i+2)
-    (hmt : 2*H≤G → -2*H ≤ V)
-    (hmt2 : G=2*H → 4*(K-r+w)≤9*H ∨ (4*(K-r+w)=10*H ∧ 0≤L) ∨ 11*H≤4*(K-r+w))
-    (hmt3 : G=3*H → 4*(K-r+w)≤15*H ∨ (4*(K-r+w)=16*H ∧ 0≤L ∧ -H≤X) ∨ 17*H≤4*(K-r+w))
+    (hmt : 2*H≤ G → -2*H ≤ V)
+    (hmt2 : G=2*H → 4*(K-r+w)≤9*H ∨ (4*(K-r+w)=10*H ∧ 0≤ L) ∨ 11*H≤4*(K-r+w))
+    (hmt3 : G=3*H → 4*(K-r+w)≤15*H ∨ (4*(K-r+w)=16*H ∧ 0≤ L ∧ -H≤ X) ∨ 17*H≤4*(K-r+w))
     (ht : G=H →
-       (4*(K-r+w)=0*H ∧ 2*H≤L ∧ -H≤X ∧ 0≤V) ∨
-       (4*(K-r+w)=1*H ∧ 0≤X ∧ 0≤V) ∨
-       (4*(K-r+w)=2*H ∧ 2*H≤L ∧ 0≤V) ∨
-       (4*(K-r+w)=3*H ∧ 0≤V) ∨
-       (4*(K-r+w)=4*H ∧ 2*H≤L ∧ -H≤X ∧ 0≤V) ∨
-       (4*(K-r+w)=5*H ∧ 0≤X ∧ 0≤V) ∨
-       (4*(K-r+w)=6*H ∧ 2*H≤L ∧ 0≤V) ∨ 7*H≤4*(K-r+w))
+       (4*(K-r+w)=0*H ∧ 2*H≤ L ∧ -H≤ X ∧ 0≤ V) ∨
+       (4*(K-r+w)=1*H ∧ 0≤ X ∧ 0≤ V) ∨
+       (4*(K-r+w)=2*H ∧ 2*H≤ L ∧ 0≤ V) ∨
+       (4*(K-r+w)=3*H ∧ 0≤ V) ∨
+       (4*(K-r+w)=4*H ∧ 2*H≤ L ∧ -H≤ X ∧ 0≤ V) ∨
+       (4*(K-r+w)=5*H ∧ 0≤ X ∧ 0≤ V) ∨
+       (4*(K-r+w)=6*H ∧ 2*H≤ L ∧ 0≤ V) ∨ 7*H≤4*(K-r+w))
     (hV : V=0) :
     0 ≤ 411*K+578*r-145*w-422*G-299*e+169*c+60*L+21*X-1171*v+2597*i-1298*b := by
   rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
@@ -147,7 +147,7 @@ theorem Point6435.main43_z (q : Point6435 K r w e v i a H G c L X)
     clear_value y
     by_cases h : i=1
     · have := src h
-      have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ 4≤a := by omega
+      have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ 4≤ a := by omega
       rcases av with av|av|av|av|av <;> omega
     have iz : i=0 := by omega
     omega

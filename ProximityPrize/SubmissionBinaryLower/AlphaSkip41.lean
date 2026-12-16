@@ -15,14 +15,14 @@ theorem twoInfo {m b ν y z : ℤ} (h : FifthJet.Trial.Skip41 m b ν y) (no : m=
   constructor <;> try simp [twoSpec]
   all_goals grind
 
-theorem twoValid (t : Window) (high : ∀ H, t.bound H → 32≤H) : Valid t twoSpec twoWeight := by
+theorem twoValid (t : Window) (high : ∀ H, t.bound H → 32≤ H) : Valid t twoSpec twoWeight := by
   constructor
   · intro K r w e v i a H c L X Y b z q range b0 bi so src hz hsp mod16 hw hn hv3 cost
     rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
     have H64 := high _ range
     simp only [Weight.localPrice,twoWeight,zero_mul,add_zero,zero_add,sub_zero] 
     simp only [Point39.Zero,twoSpec,zero_mul,zero_add,add_zero] at cost
-    have vre : e≤r := by clear * - hr hp he; omega
+    have vre : e≤ r := by clear * - hr hp he; omega
     have vrw : 2*v-i ≤ r-w := by clear * - hi hv hw hv3; omega
     have vk : 2*v-i ≤ K := by clear * - hi hK hv hv1 hv3; omega
     have vw : -i ≤ K+w := by clear * - hi hK hn; omega
@@ -45,7 +45,7 @@ theorem twoValid (t : Window) (high : ∀ H, t.bound H → 32≤H) : Valid t two
     have H64 := high _ range
     simp only [Weight.localPrice,twoWeight,zero_mul,add_zero,zero_add,sub_zero]
     simp only [twoSpec,zero_mul,add_zero] at hY
-    have rG : G≤r := by clear * - hcase ha hw hG hH hi hv; omega
+    have rG : G≤ r := by clear * - hcase ha hw hG hH hi hv; omega
     linarith only [hY,H64,rG,hw,hG,so,hi,hv,hz,hc,b0,he.2]
   · intro K r w G e v i a H c L X Y b z q range b0 bi so src hz hG hkw hs3 hv3 hL0 hX0 hN
     rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
@@ -57,7 +57,7 @@ theorem twoValid (t : Window) (high : ∀ H, t.bound H → 32≤H) : Valid t two
       have hre : e ≤ r := by clear * - he hr hp; omega
       have hrv : 2*v ≤ r := by clear * - hv hi hr hv3; omega
       by_cases vv : v=1
-      · have ge : 3≤r := by clear * - vv hv3 hp;omega
+      · have ge : 3≤ r := by clear * - vv hv3 hp;omega
         linarith only [vv,ge,he.2,hi,hkw,hs3]
       have vi : v=0 := by clear * - vv hv hi;omega
       linarith only [hre,vi,hkw,hr,hs3,hi]
@@ -76,7 +76,7 @@ theorem twoValid (t : Window) (high : ∀ H, t.bound H → 32≤H) : Valid t two
     have H64 := high _ range
     simp only [Weight.localPrice,twoWeight,zero_mul,add_zero,zero_add,sub_zero]
     simp only [Main,twoSpec] at hmt ht
-    have hx : H=32 ∨ H=64 ∨ 128≤H := by
+    have hx : H=32 ∨ H=64 ∨ 128≤ H := by
       clear * - range H64
       cases t <;> simp only [Window.bound] at range <;> omega
     rcases hmc with h|h|h|h

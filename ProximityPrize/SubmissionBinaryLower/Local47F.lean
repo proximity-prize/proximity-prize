@@ -13,23 +13,23 @@ section
 variable {r s D u : ℤ}
 
 theorem heavy47F (ha : 0 ≤ a) (fee : a ≤ 4*d+3*y+i) (hi : 0 ≤ i ∧ i ≤ e ∧ e ≤ 1)
-    (hy : 0 ≤ y ∧ y ≤ 1) (bs : 0 ≤ b ∧ b ≤ i) (boost : b=1 → a=0 → 0<D)
+    (hy : 0 ≤ y ∧ y ≤ 1) (bs : 0 ≤ b ∧ b ≤ i) (boost : b=1 → a=0 → 0< D)
     (cut : r ≤ a-y-i ∨ 3*r ≤ 4*d+2-2*e)
     (se : 0 ≤ s ∧ s ≤ 3) (du : 0 ≤ D ∧ 0 ≤ u) (even : (r+D-2*i+2*a)%4=0)
     (flat : (6*s+r+2*d+y+i-a-2*u)%8=0)
-    (pm : a+e-i<r+4*s → (a+e-i-r)%2=0)
-    (node : e=1 → y=0 → s=0 ∧ 0<r)
+    (pm : a+e-i< r+4*s → (a+e-i-r)%2=0)
+    (node : e=1 → y=0 → s=0 ∧ 0< r)
     (hH : 0 ≤ H ∧ H+i≤1) (angle : (3*r+D+4*H-4*d-2*y)%8=0)
     (loss : 16*D-6*r+20*u+5*a+8*d-2*(a%2)-3*i-16*b+3*s < 0) :
     False := by
   have blo : -i ≤ d := by clear * - ha fee hy hi; omega
-  have apr : a%2≤a := by clear * - ha; omega
+  have apr : a%2≤ a := by clear * - ha; omega
   have ss : s=0 ∨ s=1 ∨ s=2 ∨ s=3 := by clear * - se; omega
   rcases cut with h|h
-  · have cap : d≤5 ∧ a≤24 ∧ u=0 ∧ D=0 ∧ -5≤r ∧ r≤24 := by
+  · have cap : d≤5 ∧ a≤24 ∧ u=0 ∧ D=0 ∧ -5≤ r ∧ r≤24 := by
       clear * - ha fee hi hy bs du h loss blo apr se
       by_cases it : i=0 <;> by_cases yt : y=0 <;> by_cases aa : a=0 <;> omega
-    have ii : i=1 ∧ e=1 ∧ b=1 ∧ H=0 ∧ 0<a := by
+    have ii : i=1 ∧ e=1 ∧ b=1 ∧ H=0 ∧ 0< a := by
       have nn : 5*a+8*d+3*s-6*r < 2+3*i+16*b := by clear * - du loss; omega
       have nn0 : a=0 → 8*d+3*s-6*r < 3*i+16*b := by intro aa; clear * - du loss aa; omega
       clear * - ha fee hi hy bs du h nn nn0 blo apr se hH boost cap
@@ -45,8 +45,8 @@ theorem heavy47F (ha : 0 ≤ a) (fee : a ≤ 4*d+3*y+i) (hi : 0 ≤ i ∧ i ≤ 
       first | grind (liaSteps := 1100) -ring | rcases ss with ns|ns|ns|ns <;> omega
   · have cap : a≤4 ∧ D≤1 ∧ u=0 ∧ -2≤4*d-3*r ∧ 4*d-3*r≤9 := by
       clear * - ha hi hy bs du h loss apr se; omega
-    have par : (a+e-i-r)%2=0 ∨ r+4*s≤a+e-i := by
-      by_cases lt : a+e-i<r+4*s
+    have par : (a+e-i-r)%2=0 ∨ r+4*s≤ a+e-i := by
+      by_cases lt : a+e-i< r+4*s
       · exact Or.inl (pm lt)
       · exact Or.inr (le_of_not_gt lt)
     have a1 := cap.1
@@ -60,13 +60,13 @@ theorem row47F (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
     (rel : l ≤ 2*Z-o) (par : l%2=y) (z0 : 0 ≤ Z)
     (boost : b=1 → a=0 → m+1 ≤ k+2*i)
     (tiny : i=0 → m=0 → a=3 → h=1 → Z=1 → 2 ≤ k)
-    (hn : 0 ≤ H) (hc : H+i≤1) (ex : 0 ≤ Ex) (hex : H≤Ex) (site : e=1 → i=0 → 0<a → 1 ≤ Ex)
+    (hn : 0 ≤ H) (hc : H+i≤1) (ex : 0 ≤ Ex) (hex : H≤ Ex) (site : e=1 → i=0 → 0< a → 1 ≤ Ex)
     (tp : 0 ≤ T+k+3*i) (ro : -π₀-1+e ≤ 4*R)
-    (one : b=1 → a=1 → k= -2 → 0≤R)
+    (one : b=1 → a=1 → k= -2 → 0≤ R)
     (sharp : o+g-a-R-(max 0 (θ-(m+1)/2-a-e+i)+1)/2 ≤ Q)
     (even : (k+2*a)%4=0) (flat : (R-T)%4=0) (go : (g-zd)%4=0)
     (angle : (k+4*H-2*a-4*R)%8=0) (tilt : (o+2*g-l-2*a-4*R)%8=0)
-    (pole : 0<Z → l=2*Z-o) :
+    (pole : 0< Z → l=2*Z-o) :
     0 ≤ 16*k-10*l+7*a+8*d-12*o-2*(a%2)+51*i-16*b+3*zd+4*R := by
   subst G j
   have hm := p.plane
@@ -75,8 +75,8 @@ theorem row47F (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
   have hl := p.companion
   have ha := p.leading
   have hh := p.middle
-  have hy : 0≤y ∧ y≤1 := by have := p.source; omega
-  have hi : 0≤i ∧ i≤e ∧ e≤1 := by have := p.site; omega
+  have hy : 0≤ y ∧ y≤1 := by have := p.source; omega
+  have hi : 0≤ i ∧ i≤ e ∧ e≤1 := by have := p.site; omega
   have ho := p.second_factor
   have hf := p.factor
   have hθ := p.wronskian
@@ -103,18 +103,18 @@ theorem row47F (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
   have rl : -m-2*i-2*a ≤ 4*R := by clear * - pl hu hm; omega
   have low : 0 ≤ k+2*i-m := by clear * - kk; omega
   have hz := p.denominator
-  have apr : a%2≤a := by clear * - ha; omega
-  have cheap : -i≤o := by clear * - fee hy ho hi ha; omega
+  have apr : a%2≤ a := by clear * - ha; omega
+  have cheap : -i≤ o := by clear * - fee hy ho hi ha; omega
   by_contra! bad
   have br : 16*k-20*Z+7*a+4*d-2*y-2*(a%2)+51*i-16*b+3*zd+4*R < 0 := by
     clear * - bad rel ho; omega
-  have gv : g%4≤zd := by clear * - go hz; omega
-  have yi : e=1 → (y=0 ∧ g=0) ∨ (y=1 ∧ 0<g) := by
+  have gv : g%4≤ zd := by clear * - go hz; omega
+  have yi : e=1 → (y=0 ∧ g=0) ∨ (y=1 ∧ 0< g) := by
     intro he
     have := at_node he
     clear * - this g0
     split at this <;> omega
-  have pos : 0<Z := by
+  have pos : 0< Z := by
     by_contra! zz
     have cap : m≤1 ∧ k+2*i≤1 ∧ a≤3 ∧ d≤1 ∧ zd≤2 := by
       clear * - br hm kk ha dd hi bs apr even boost fee hy rl hz zz
@@ -148,7 +148,7 @@ theorem row47F (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
     · clear * - root0 ho eq go tilt h strong cap pos br c4 hm kd ha fee hy hi bs even angle hz hn hc boost one rl kd0 kd1 g0 yi flat tl gv
       interval_cases k <;> by_cases ii : i=0 <;> by_cases yy : y=0 <;>
         first | grind (liaSteps := 1400) -ring | by_cases d0 : d≤1 <;> by_cases a1 : a≤5 <;> grind (liaSteps := 3000) -ring
-  · have hg0 : Z≤m+i := by clear * - h4 mm hi hy; omega
+  · have hg0 : Z≤ m+i := by clear * - h4 mm hi hy; omega
     have right : Z+g≤ -T := by
       rcases le_max_iff.mp h1 with h|h
       · exfalso
@@ -160,30 +160,30 @@ theorem row47F (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
           first | grind (liaSteps := 1700) -ring | by_cases a1 : a=1 <;> by_cases m0 : m=0 <;> grind (liaSteps := 4300) -ring
       · clear * - h; omega
     have tl : -m-i ≤ T := by clear * - mm ft hi; omega
-    have hg : Z+g≤m+i := by clear * - right tl; omega
+    have hg : Z+g≤ m+i := by clear * - right tl; omega
     by_cases heavy : θ-m < (m+1)/2
     · obtain ⟨pp,cut⟩ := hard heavy
-      have m0 : 0<m := by clear * - hu heavy; omega
+      have m0 : 0< m := by clear * - hu heavy; omega
       let r := m-4*g
       let s := g%4
       let D := k+2*i-m
       let u := T+m+i
-      have bt : b=1 → a=0 → 0<D := by
+      have bt : b=1 → a=0 → 0< D := by
         intro h q
         have h1 := boost h q
         unfold D; clear * - h1; omega
-      have cu : r≤a-y-i ∨ 3*r≤4*d+2-2*e := by unfold r; clear * - cut; omega
-      have se : 0≤s ∧ s≤3 := by unfold s; clear * - g; omega
-      have du : 0≤D ∧ 0≤u := by unfold D u; clear * - low tl; omega
+      have cu : r≤ a-y-i ∨ 3*r≤4*d+2-2*e := by unfold r; clear * - cut; omega
+      have se : 0≤ s ∧ s≤3 := by unfold s; clear * - g; omega
+      have du : 0≤ D ∧ 0≤ u := by unfold D u; clear * - low tl; omega
       have ev : (r+D-2*i+2*a)%4=0 := by unfold r D; clear * - even; omega
       have fl : (6*s+r+2*d+y+i-a-2*u)%8=0 := by
         unfold s r u; clear * - pp flat ho hθ; omega
-      have pm : a+e-i<r+4*s → (a+e-i-r)%2=0 := by
+      have pm : a+e-i< r+4*s → (a+e-i-r)%2=0 := by
         have sg : 4*s≤4*g := by unfold s; clear * - g0; omega
         intro lt
         have h := parity m0 (by unfold r at lt; clear * - sg lt; omega)
         unfold r; clear * - h; omega
-      have nd : e=1 → y=0 → s=0 ∧ 0<r := by
+      have nd : e=1 → y=0 → s=0 ∧ 0< r := by
         intro ee yy
         have z : g=0 := by have := at_node ee; clear * - this yy g0; split at this <;> omega
         unfold r s; clear * - z m0; omega
@@ -191,8 +191,8 @@ theorem row47F (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
         unfold r D; clear * - pp angle hθ ho; omega
       apply heavy47F ha fee hi hy bs bt cu se du ev fl pm nd ⟨hn,hc⟩ an
       unfold r s D u; clear * - br gv right pp ho hθ; omega
-    · have r0 : (m+1)/2-i≤a+2*R := by clear * - pl heavy; omega
-      have cap : a≤8 ∧ g≤2 ∧ k+2*i≤m+2 ∧ T+m+i≤2 ∧ zd≤10 := by
+    · have r0 : (m+1)/2-i≤ a+2*R := by clear * - pl heavy; omega
+      have cap : a≤8 ∧ g≤2 ∧ k+2*i≤ m+2 ∧ T+m+i≤2 ∧ zd≤10 := by
         clear * - hg low hm bs hi ha hy ho hθ heavy r0 br g0 pos hz tl right; omega
       have eq := pole pos
       have nn : 16*g+5*a-4*y-2*(a%2)-3*i-16*b+3*zd+16*(k+2*i-m)<0 := by

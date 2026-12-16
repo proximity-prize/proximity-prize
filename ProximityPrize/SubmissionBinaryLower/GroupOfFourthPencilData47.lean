@@ -1,5 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthExpMiss47
-import ProximityPrize.SubmissionBinaryLower.GroupOfSquarePayment6430
+import ProximityPrize.SubmissionBinaryLower.NativeJetProtocol6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthBundle47
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthLinearJet47
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthChartGuard47
@@ -944,7 +944,7 @@ theorem ex_ready47 (ct:ChartNative47 D) : ExceptionReady47 D := by
   intro i two az
   obtain ⟨fib,fo,ho,ko,ex⟩:=ct.two i two
   have hr : residue (sh D i)=0 := by rw [fib,az,map_zero]
-  obtain ⟨d,c,_,sc,r⟩:=exception_deck47 (H D) (f D) (h D) (x i) (y D i)
+  obtain ⟨d,c,_,sc,r⟩:=exception_sharp47 (H D) (f D) (h D) (x i) (y D i)
     ct.fc ct.hc ct.rn hr (ct.fr i hr) fo ho ko ex (ct.hodd i) (ct.fe i) (ct.ec i)
   have zz : zero D i=0:=by simp [zero,flag,two]
   have oo : one D i=0:=by simp [one,flag,two]
@@ -966,7 +966,7 @@ theorem scalar47 (ct:ChartNative47 D) (kcap:∀i,D.k i≤3) (ar:Area D)
     (S:Finset (L[X])) (deg:∀P∈S,P.natDegree≤1048575)
     (graph:∀P∈S,(f D).eval P=(h D).eval P*P.derivative)
     (hn:∀P∈S,(h D).eval P≠0)
-    (many:∀P∈S,1479141≤(Finset.univ.filter fun i=>P.eval (x i)=y D i).card) :
+    (many:∀P∈S,1479061≤(Finset.univ.filter fun i=>P.eval (x i)=y D i).card) :
     S.card≤90000010000 :=
   scalarReady47 ct (ex_ready47 ct) kcap ar S deg graph hn many
 
@@ -974,7 +974,7 @@ theorem scalarK47 (ct:ChartNative47 D) (kcap:∀i,D.k i≤3) (ar:Area D)
     (S:Finset (K[X])) (deg:∀P∈S,P.natDegree≤1048575)
     (graph:∀P∈S,D.f0.eval P=D.f1.eval P*P.derivative)
     (hn:∀P∈S,D.f1.eval P≠0)
-    (many:∀P∈S,1479141≤(Finset.univ.filter fun i=>P.eval (BinaryIRSProfile.domain i)=D.y i).card) :
+    (many:∀P∈S,1479061≤(Finset.univ.filter fun i=>P.eval (BinaryIRSProfile.domain i)=D.y i).card) :
     S.card≤90000010000 :=
   scalarKReady47 ct (ex_ready47 ct) kcap ar S deg graph hn many
 
@@ -1148,11 +1148,11 @@ theorem cohort (y:K) (hy:y∈u.V) :
   linear_combination e
 
 theorem den_degree (wide:f.Wider) {y:K} (hy:y∈u.V) :
-    (u.denom y).natDegree≤99290 := by
+    (u.denom y).natDegree≤100330 := by
   exact natDegree_mul_le.trans (Nat.add_le_add (p.rr y (u.good y hy)) (v.td wide u.hz))
 
 theorem num_degree (wide:f.Wider) {y:K} (hy:y∈u.V) :
-    (u.numer y).natDegree≤(u.denom y).natDegree+1058576 := by
+    (u.numer y).natDegree≤(u.denom y).natDegree+1060576 := by
   have ud:=v.ud wide u.hz (u.good y hy) (u.same y hy)
   have pd:=w.pd y (u.good y hy).mem
   have t:=natDegree_mul_le.trans (Nat.add_le_add (natDegree_mul_le (p:=p.r u.z) (q:=v.t))

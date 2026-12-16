@@ -1,4 +1,4 @@
--- Keep memory-intensive proofs sequential on the verifier.
+-- Check the largest proofs in sequence.
 import ProximityPrize.SubmissionBinaryLower.GroupOfCutC45
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionCuts6430
 import Mathlib.Tactic.IntervalCases
@@ -15,12 +15,12 @@ set_option maxRecDepth 6500
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b : ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
 
-theorem rowBase (p : Rows) (bs : 0≤b ∧ b≤i)
-    (g0 : 0≤g) (gg : g=G) (yy : y=j)
-    (at_node : e=1 → y=(if 0<g then 1 else 0) ∧ j=(if 0<G then 1 else 0))
-    (rel : l≤2*Z-o) (par : l%2=y) (z0 : 0≤Z)
-    (boost : b=1 → a=0 → m+1≤k+2*i)
-    (tiny : i=0 → m=0 → a=3 → h=1 → Z=1 → 2≤k) :
+theorem rowBase (p : Rows) (bs : 0≤ b ∧ b≤ i)
+    (g0 : 0≤ g) (gg : g=G) (yy : y=j)
+    (at_node : e=1 → y=(if 0< g then 1 else 0) ∧ j=(if 0< G then 1 else 0))
+    (rel : l≤2*Z-o) (par : l%2=y) (z0 : 0≤ Z)
+    (boost : b=1 → a=0 → m+1≤ k+2*i)
+    (tiny : i=0 → m=0 → a=3 → h=1 → Z=1 → 2≤ k) :
     0 ≤ 15*k-20*Z+3*a+6*d+2*o-a%2+50*i-2*b := by
   have si := p.site
   have hm := p.plane
@@ -47,12 +47,12 @@ theorem rowBase (p : Rows) (bs : 0≤b ∧ b≤i)
   clear hj par rel hl
   grind (splits := 35) -ring
 
-theorem rowAux6436 (p : Rows) (bs : 0≤b ∧ b≤i)
-    (g0 : 0≤g) (gg : g=G) (yy : y=j)
-    (at_node : e=1 → y=(if 0<g then 1 else 0) ∧ j=(if 0<G then 1 else 0))
-    (rel : l≤2*Z-o) (par : l%2=y) (z0 : 0≤Z)
-    (boost : b=1 → a=0 → m+1≤k+2*i)
-    (tiny : i=0 → m=0 → a=3 → h=1 → Z=1 → 2≤k) :
+theorem rowAux6436 (p : Rows) (bs : 0≤ b ∧ b≤ i)
+    (g0 : 0≤ g) (gg : g=G) (yy : y=j)
+    (at_node : e=1 → y=(if 0< g then 1 else 0) ∧ j=(if 0< G then 1 else 0))
+    (rel : l≤2*Z-o) (par : l%2=y) (z0 : 0≤ Z)
+    (boost : b=1 → a=0 → m+1≤ k+2*i)
+    (tiny : i=0 → m=0 → a=3 → h=1 → Z=1 → 2≤ k) :
     0 ≤ 9*k-12*Z+2*a+6*d+30*i-2*b := by
   have si := p.site
   have hm := p.plane
@@ -142,7 +142,7 @@ theorem cutProduct37 (p : Rows) (bs : 0  ≤  b ∧ b  ≤  i)
   have ft := p.fourth
   have hp := p.quartic
   have lower : 4*Z  ≤  π₀+1-y := by
-    by_cases z : 0<Z
+    by_cases z : 0< Z
     · have hz := p.denominator
       obtain ⟨_,ll⟩ := p.second_companion z
       clear * - ll ft hz hy; omega
@@ -202,7 +202,7 @@ theorem cutProduct37 (p : Rows) (bs : 0  ≤  b ∧ b  ≤  i)
         by_cases dx : d= -1 <;> omega
     have tl : -m-i  ≤  T := by clear * - eq he hi ft; omega
     have zl : Z  ≤  m+i := by clear * - eq he hi lower hy; omega
-    have pos : 0<Z := by clear * - weak tl hm mp ha dd hi rl bs kk; omega
+    have pos : 0< Z := by clear * - weak tl hm mp ha dd hi rl bs kk; omega
     have hz := p.denominator
     obtain ⟨u,_⟩ := p.second_companion pos
     have hg : Z  ≤  m+i-g := by
@@ -381,7 +381,7 @@ theorem cutProduct38 (p : Rows) (bs : 0 ≤ b ∧ b ≤ i)
           clear * - bill pp ho hθ;omega
         rcases f with f|f
         · have cheap : 24*(k+2*i-m)+4*g+4*d+i+2*y ≤ 4 := by clear * - cost f fee bs;omega
-          have kt : k+2*i=m ∧ 2≤m ∧ m%2=0 := by
+          have kt : k+2*i=m ∧ 2≤ m ∧ m%2=0 := by
             clear * - cheap kk hm zero ke dd hi g0 hy;omega
           have constraints : 0 ≤ d ∧ d ≤ 1 ∧ g ≤ 1 := by
             clear * - cheap hi hy ha dd fee cost ex bs kk f g0 kt
@@ -394,7 +394,7 @@ theorem cutProduct38 (p : Rows) (bs : 0 ≤ b ∧ b ≤ i)
           by_cases it : i=0 <;> omega
         · have cheap : 24*(k+2*i-m)+4*g+4*d+4*a+6*i-5*b+2*y-a%2 ≤ 7 := by
             clear * - cost f;omega
-          have kt : k+2*i=m ∧ 2≤m ∧ m%2=0 := by
+          have kt : k+2*i=m ∧ 2≤ m ∧ m%2=0 := by
             clear * - cheap kk hm zero ke dd hi g0 hy ha bs;omega
           have constraints : 0 ≤ d ∧ d ≤ 2 ∧ g ≤ 2 := by
             clear * - cheap hi hy ha dd fee cost ex bs kk f g0 kt
@@ -428,12 +428,12 @@ set_option maxRecDepth 6500
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b : ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
 
-theorem shortBound41 (p : Rows) (bs : 0≤b ∧ b≤i)
-    (g0 : 0≤g) (gg : g=G) (yy : y=j)
-    (at_node : e=1 → y=(if 0<g then 1 else 0) ∧ j=(if 0<G then 1 else 0))
-    (rel : l≤2*Z-o) (par : l%2=y) (z0 : 0≤Z)
-    (boost : b=1 → a=0 → m+1≤k+2*i)
-    (tiny : i=0 → m=0 → a=3 → h=1 → Z=1 → 2≤k)
+theorem shortBound41 (p : Rows) (bs : 0≤ b ∧ b≤ i)
+    (g0 : 0≤ g) (gg : g=G) (yy : y=j)
+    (at_node : e=1 → y=(if 0< g then 1 else 0) ∧ j=(if 0< G then 1 else 0))
+    (rel : l≤2*Z-o) (par : l%2=y) (z0 : 0≤ Z)
+    (boost : b=1 → a=0 → m+1≤ k+2*i)
+    (tiny : i=0 → m=0 → a=3 → h=1 → Z=1 → 2≤ k)
     (ke : k%2=0) (v : ℤ) (prod : (R+T)%2=0) (gd : g-zd-(g-zd)%2 ≤ v) :
     0 ≤ k-2*Z+a+2*d-a%2+6*i-2*b+4*zd+2*v := by
 
@@ -444,8 +444,8 @@ theorem shortBound41 (p : Rows) (bs : 0≤b ∧ b≤i)
   have hl := p.companion
   have ha := p.leading
   have hh := p.middle
-  have hy : 0≤y ∧ y≤1 := by have := p.source; omega
-  have hi : 0≤i ∧ i≤1 := by have := p.site; omega
+  have hy : 0≤ y ∧ y≤1 := by have := p.source; omega
+  have hi : 0≤ i ∧ i≤1 := by have := p.site; omega
   have ho := p.second_factor
   have hf := p.factor
   have hθ := p.wronskian
@@ -475,7 +475,7 @@ theorem shortBound41 (p : Rows) (bs : 0≤b ∧ b≤i)
   have ft := p.fourth
   have hp := p.quartic
   have lower : 4*Z ≤ π₀+1-y := by
-    by_cases z : 0<Z
+    by_cases z : 0< Z
     · have hz := p.denominator
       obtain ⟨_,ll⟩ := p.second_companion z
       clear * - ll ft hz hy; omega
@@ -490,9 +490,9 @@ theorem shortBound41 (p : Rows) (bs : 0≤b ∧ b≤i)
   · rw [eq] at lower
     clear * - lower hi hy ha fee hm kk bs weak
     omega
-  · have he : i≤e ∧ e≤1 := by have := p.site; omega
+  · have he : i≤ e ∧ e≤1 := by have := p.site; omega
     have tl : -m-i ≤ T := by clear * - eq he hi ft; omega
-    by_cases pos : 0<Z
+    by_cases pos : 0< Z
     · have hz := p.denominator
       obtain ⟨u,_⟩ := p.second_companion pos
       have cases : Z≤-R ∨ Z≤-g-T := by clear * - hz u; omega
@@ -543,12 +543,12 @@ theorem shortBound41 (p : Rows) (bs : 0≤b ∧ b≤i)
     clear * - lower hi hy ha fee fac kk ke bs weak
     omega
 
-theorem rowQuotient (p : Rows) (bs : 0≤b ∧ b≤i)
-    (g0 : 0≤g) (gg : g=G) (yy : y=j)
-    (at_node : e=1 → y=(if 0<g then 1 else 0) ∧ j=(if 0<G then 1 else 0))
-    (rel : l≤2*Z-o) (par : l%2=y) (z0 : 0≤Z)
-    (boost : b=1 → a=0 → m+1≤k+2*i)
-    (tiny : i=0 → m=0 → a=3 → h=1 → Z=1 → 2≤k)
+theorem rowQuotient (p : Rows) (bs : 0≤ b ∧ b≤ i)
+    (g0 : 0≤ g) (gg : g=G) (yy : y=j)
+    (at_node : e=1 → y=(if 0< g then 1 else 0) ∧ j=(if 0< G then 1 else 0))
+    (rel : l≤2*Z-o) (par : l%2=y) (z0 : 0≤ Z)
+    (boost : b=1 → a=0 → m+1≤ k+2*i)
+    (tiny : i=0 → m=0 → a=3 → h=1 → Z=1 → 2≤ k)
     (ke : k%2=0) (v : ℤ) (prod : (R+T)%2=0) (gd : g-zd-(g-zd)%2 ≤ v) :
     0 ≤ 8*k-12*Z+3*a+6*d+o-2*(a%2)+31*i-4*b+8*zd+4*v := by
 
@@ -560,8 +560,8 @@ theorem rowQuotient (p : Rows) (bs : 0≤b ∧ b≤i)
   have hl := p.companion
   have ha := p.leading
   have hh := p.middle
-  have hy : 0≤y ∧ y≤1 := by have := p.source; omega
-  have hi : 0≤i ∧ i≤1 := by have := p.site; omega
+  have hy : 0≤ y ∧ y≤1 := by have := p.source; omega
+  have hi : 0≤ i ∧ i≤1 := by have := p.site; omega
   have ho := p.second_factor
   have hf := p.factor
   have hθ := p.wronskian
@@ -591,7 +591,7 @@ theorem rowQuotient (p : Rows) (bs : 0≤b ∧ b≤i)
   have ft := p.fourth
   have hp := p.quartic
   have lower : 4*Z ≤ π₀+1-y := by
-    by_cases z : 0<Z
+    by_cases z : 0< Z
     · have hz := p.denominator
       obtain ⟨_,ll⟩ := p.second_companion z
       clear * - ll ft hz hy; omega
@@ -606,16 +606,16 @@ theorem rowQuotient (p : Rows) (bs : 0≤b ∧ b≤i)
   · rw [eq] at lower
     clear * - lower hi hy ha fee hm kk bs weak ho ke boost
     omega
-  · have he : i≤e ∧ e≤1 := by have := p.site; omega
+  · have he : i≤ e ∧ e≤1 := by have := p.site; omega
     have tl : -m-i ≤ T := by clear * - eq he hi ft; omega
-    by_cases pos : 0<Z
+    by_cases pos : 0< Z
     · have hz := p.denominator
       obtain ⟨u,_⟩ := p.second_companion pos
       have cases : Z≤-R ∨ Z≤-g-T := by clear * - hz u; omega
       rcases cases with hr|hg
-      · have zm : Z≤m+i := by clear * - lower eq he hi hy; omega
+      · have zm : Z≤ m+i := by clear * - lower eq he hi hy; omega
         clear * - hr zm hm hi hy ha fee dd rl kk bs weak ho ke boost
-        by_cases dp : 0<d
+        by_cases dp : 0< d
         · omega
         by_cases dn : d<0
         · by_cases b1 : b=1
@@ -628,10 +628,10 @@ theorem rowQuotient (p : Rows) (bs : 0≤b ∧ b≤i)
         have zy : Z ≤ m+i-g := by clear * - hg tl; omega
         by_cases knot : k= -2
         · have fast : i=1 ∧ m=0 ∧ g=0 ∧ Z=1 := by clear * - knot kk hi hm zy g0 pos; omega
-          have nonneg : 0≤d := by clear * - fast hu hθ ho hy; omega
+          have nonneg : 0≤ d := by clear * - fast hu hθ ho hy; omega
           clear * - fast nonneg boost knot weak ho hy ha bs
           by_cases b1 : b=1
-          · have ap : 0<a := by omega
+          · have ap : 0< a := by omega
             omega
           · omega
         suffices bound : 0≤6*k-8*Z+a+4*d+y+19*i by
@@ -706,7 +706,7 @@ theorem cutQuotient37 (p : Rows) (bs : 0 ≤ b ∧ b ≤ i)
   have ft := p.fourth
   have hp := p.quartic
   have lower : 4*Z  ≤  π₀+1-y := by
-    by_cases z : 0<Z
+    by_cases z : 0< Z
     · have hz := p.denominator
       obtain ⟨_,ll⟩ := p.second_companion z
       clear * - ll ft hz hy; omega
@@ -723,14 +723,14 @@ theorem cutQuotient37 (p : Rows) (bs : 0 ≤ b ∧ b ≤ i)
     by_cases ix : i=0 <;> by_cases yy : y=0 <;> omega
   · have he : i ≤ e ∧ e ≤ 1 := by have := p.site; omega
     have tl : -m-i  ≤  T := by clear * - eq he hi ft; omega
-    by_cases pos : 0<Z
+    by_cases pos : 0< Z
     · have hz := p.denominator
       obtain ⟨u,_⟩ := p.second_companion pos
       have cases : Z ≤ -R ∨ Z ≤ -g-T := by clear * - hz u; omega
       rcases cases with hr|hg
       · have zm : Z ≤ m+i := by clear * - lower eq he hi hy; omega
         clear * - hr zm hm hi hy ha fee dd rl kk bs weak ho ke boost rel
-        by_cases dp : 0<d
+        by_cases dp : 0< d
         · omega
         by_cases dn : d<0
         · by_cases b1 : b=1
@@ -746,7 +746,7 @@ theorem cutQuotient37 (p : Rows) (bs : 0 ≤ b ∧ b ≤ i)
           have nonneg : 0 ≤ d := by clear * - fast hu hθ ho hy; omega
           clear * - fast nonneg boost knot weak ho hy ha bs rel
           by_cases b1 : b=1
-          · have ap : 0<a := by omega
+          · have ap : 0< a := by omega
             omega
           · omega
         suffices bound : 0 ≤ 6*k-8*Z+a+4*d+y+19*i by
@@ -787,15 +787,15 @@ set_option maxRecDepth 6500
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b : ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
 
-theorem rowLog (p : Rows) (bs : 0≤b ∧ b≤i)
-    (g0 : 0≤g) (gg : g=G) (yy : y=j)
-    (at_node : e=1 → y=(if 0<g then 1 else 0) ∧ j=(if 0<G then 1 else 0))
-    (rel : l≤2*Z-o) (par : l%2=y) (z0 : 0≤Z)
-    (boost : b=1 → a=0 → m+1≤k+2*i)
-    (tiny : i=0 → m=0 → a=3 → h=1 → Z=1 → 2≤k)
-    (v J W H : ℤ) (hn : 0≤H)
+theorem rowLog (p : Rows) (bs : 0≤ b ∧ b≤ i)
+    (g0 : 0≤ g) (gg : g=G) (yy : y=j)
+    (at_node : e=1 → y=(if 0< g then 1 else 0) ∧ j=(if 0< G then 1 else 0))
+    (rel : l≤2*Z-o) (par : l%2=y) (z0 : 0≤ Z)
+    (boost : b=1 → a=0 → m+1≤ k+2*i)
+    (tiny : i=0 → m=0 → a=3 → h=1 → Z=1 → 2≤ k)
+    (v J W H : ℤ) (hn : 0≤ H)
     (je : 2*J=o-l+2*zd-2*a) (we : 2*W=k-2*a+4*H)
-    (ge : (g-zd)%2=0) (dw : W-W%2-J-g+zd≤v) (dj : -(J%2)≤v) :
+    (ge : (g-zd)%2=0) (dw : W-W%2-J-g+zd≤ v) (dj : -(J%2)≤ v) :
     0 ≤ k-l+d+5*i-b+zd+v := by
   subst G j
   have hm := p.plane
@@ -804,8 +804,8 @@ theorem rowLog (p : Rows) (bs : 0≤b ∧ b≤i)
   have hl := p.companion
   have ha := p.leading
   have hh := p.middle
-  have hy : 0≤y ∧ y≤1 := by have := p.source; omega
-  have hi : 0≤i ∧ i≤1 := by have := p.site; omega
+  have hy : 0≤ y ∧ y≤1 := by have := p.source; omega
+  have hi : 0≤ i ∧ i≤1 := by have := p.site; omega
   have ho := p.second_factor
   have hf := p.factor
   have hθ := p.wronskian
@@ -838,7 +838,7 @@ theorem rowLog (p : Rows) (bs : 0≤b ∧ b≤i)
     have bound : m+2*i+3*(k+2*i-m)+2*d < 2*b+2 := by
       clear * - high bad den hn je we dw ho hθ
       omega
-    have m0 : 0<m := by clear * - light high hu; omega
+    have m0 : 0< m := by clear * - light high hu; omega
     have dd : 0 ≤ d+y := by
       have he : i ≤ 1 := by omega
       clear * - hh hf ho he ha hy
@@ -863,10 +863,10 @@ set_option maxRecDepth 6500
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b : ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
 
-theorem rowNonzero (p : Rows) (bs : 0≤b ∧ b≤i) (g0 : 0≤g) (G0 : 0≤G)
-    (at_node : e=1 → y=(if 0<g then 1 else 0) ∧ j=(if 0<G then 1 else 0))
-    (par : l%2=j) (z0 : 0≤Z) (boost : b=1 → a=0 → m+1≤k+2*i)
-    (P wp : ℤ) (wp0 : 0≤wp) (cross : P=d+2*wp)
+theorem rowNonzero (p : Rows) (bs : 0≤ b ∧ b≤ i) (g0 : 0≤ g) (G0 : 0≤ G)
+    (at_node : e=1 → y=(if 0< g then 1 else 0) ∧ j=(if 0< G then 1 else 0))
+    (par : l%2=j) (z0 : 0≤ Z) (boost : b=1 → a=0 → m+1≤ k+2*i)
+    (P wp : ℤ) (wp0 : 0≤ wp) (cross : P=d+2*wp)
     (pay : g-i-R-(max 0 (θ-(m+1)/2-h-i)+1)/2 ≤ P) :
     0 ≤ 6*k-4*l-2*Z+a+11*d-4*o-a%2+28*i-6*b+3*P := by
   have si := p.site

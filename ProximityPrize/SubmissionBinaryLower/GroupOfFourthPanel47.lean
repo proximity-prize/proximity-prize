@@ -203,7 +203,7 @@ private theorem order46 (a b c δ R M κ : K[X]) (x y : K)
     (dvd_iff_isRoot.mp mb) rc)
 
 private theorem weight_sum46 {J : Type*} [Fintype J] [DecidableEq J] (G : Finset J) (k : J→ℕ) :
-    (∑ i, ((if i∈G then 4 else 0)+(if 3≤k i then 3 else 0))) =
+    (∑ i, ((if i∈G then 4 else 0)+(if 3≤ k i then 3 else 0))) =
       4*G.card + 3*(Finset.univ.filter fun i => 3 ≤ k i).card := by
   have ge : Finset.univ.filter (fun i => i∈G) = G := by ext; simp
   rw [Finset.sum_add_distrib,← Finset.sum_filter,← Finset.sum_filter,ge,
@@ -225,12 +225,12 @@ theorem get_residual (S : KerD45Syzygy D) (κ : K[X])
   let G := highPlaneSites S
   let H := Ndom*(b*S.R^2+c*δ^2)
   let P := op a κ H
-  let w (i : I) := (if i∈G then 4 else 0)+(if 3≤D.k i then 3 else 0)
+  let w (i : I) := (if i∈G then 4 else 0)+(if 3≤ D.k i then 3 else 0)
   have dv (i : I) (_ : i∈(Finset.univ : Finset I)) :
       (X-C (BinaryIRSProfile.domain i))^(w i) ∣ P := by
     have rb := recv47 D i
     have md := B6407HighThreeProfile.native_middle_contact (D:=D) i
-    by_cases three : 3≤D.k i
+    by_cases three : 3≤ D.k i
     · have ad : (X-C (BinaryIRSProfile.domain i)) ∣ a := by
         simpa only [pow_one] using (pow_dvd_pow _ (by omega : 1≤2*D.k i-5)).trans (D.pow_dvd_g2_of_k i)
       have dd := order46 a b c δ S.R Ndom κ (BinaryIRSProfile.domain i) (D.y i) hκ
@@ -368,7 +368,7 @@ theorem Q2_lower47 (S : KerD45Syzygy D) :
 
 theorem residual_caps (S : KerD45Syzygy D) (κ E : K[X]) (kd : κ.natDegree≤0)
     (en : E≠0) (he : OpSite S κ = loc (highPlaneSites S)^4*E) (eh : 3*D.n3 ≤ E.natDegree)
-    (sh : 1000*cost D+1310*(D.n0+D.n1) ≤ 299825000+1195*D.n3) :
+    (sh : 1000*cost D+1310*(D.n0+D.n1) ≤ 300469000+1195*D.n3) :
     Caps (cost D) (loc (low D)).natDegree D.n3 (delta S).natDegree
       (loc (off S)).natDegree (over47 S) E.natDegree ∧
     (E.natDegree:ℤ) ≤ 2*((D.gj 2).natDegree:ℤ)+cost D-2097156+
@@ -381,7 +381,7 @@ theorem residual_caps (S : KerD45Syzygy D) (κ E : K[X]) (kd : κ.natDegree≤0)
   have af := degABC D
   let e := (delta S).natDegree + over47 S
   have dr : S.R.natDegree ≤ wY+e := by unfold e over47; omega
-  have dd : (delta S).natDegree≤e := Nat.le_add_right _ _
+  have dd : (delta S).natDegree≤ e := Nat.le_add_right _ _
   have tp : (D.gj 1 * S.R^2).natDegree ≤ 4*wY+cost D+2*e := by
     refine natDegree_mul_le.trans ?_
     rw [natDegree_pow]; omega
@@ -1311,7 +1311,7 @@ structure Frame {D : KerD45Data} (S : KerD45Syzygy D) where
 theorem frame47 (S : KerD45Syzygy D) (p q r κ : K[X])
     (p0 : S.P0=0) (p2 : p^2=(D.gj 2*D.gj 0).derivative)
     (q2 : q^2=(D.gj 2*D.gj 1).derivative) (r2 : r^2=(D.gj 1*D.gj 0).derivative)
-    (sh : 1000*cost D+1310*(D.n0+D.n1) ≤ 299825000+1195*D.n3)
+    (sh : 1000*cost D+1310*(D.n0+D.n1) ≤ 300469000+1195*D.n3)
     (mh : hasseDeriv 2 Ndom=κ*Ndom.derivative) (kd : κ.natDegree≤0)
     (ne : OpSite S κ≠0) : Nonempty (Frame S) := by
   obtain ⟨md,mn,_⟩ := locator_structure
@@ -1378,8 +1378,8 @@ variable {D : KerD45Data}
 
 
 theorem polyF_deg (a b c δ R : K[X]) (t T : ℕ)
-    (an : a≠0) (db : b.natDegree≤t+2*wY) (dc : c.natDegree≤t+4*wY)
-    (dr : R.natDegree=δ.natDegree+wY+T) (large : t<a.natDegree+2*T) :
+    (an : a≠0) (db : b.natDegree≤ t+2*wY) (dc : c.natDegree≤ t+4*wY)
+    (dr : R.natDegree=δ.natDegree+wY+T) (large : t< a.natDegree+2*T) :
     (polyF a b c δ R).natDegree = a.natDegree+4*R.natDegree := by
   have rn : R≠0 := by
     intro rn

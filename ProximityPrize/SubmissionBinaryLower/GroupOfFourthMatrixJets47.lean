@@ -48,7 +48,7 @@ theorem zc47_deg (q : ℕ) (z : K) : (zc47 q z).natDegree=0 := by
   rw [zc47_const,natDegree_C]
 
 theorem cubic47_closed {q : ℕ} (hq : q=1∨q=2) {S : Finset K} (hs : 4≤ S.card)
-    (P : K[X]→Prop) (sub : ∀{u v},P u → P v → P (u-v))
+    (P : K[X]→ Prop) (sub : ∀{u v},P u → P v → P (u-v))
     (mul : ∀(x : K[X]) {u},x.natDegree=0 → P u → P (x*u))
     (cancel : ∀ {x u},IsUnit x → P (x*u) → P u)
     {a b c d : K[X]} (f : ∀ z∈S,P (cubic47 (zc47 q z) a b c d)) :
@@ -267,7 +267,7 @@ theorem loc_partition47 (S : KerD45Syzygy D) :
   rw [← Finset.prod_union hd,h]
 
 theorem fits47_size (S : KerD45Syzygy D) :
-    1479141≤(loc (fits47 S)).natDegree+(loc (low D)).natDegree+(loc (off S)).natDegree := by
+    1479061≤(loc (fits47 S)).natDegree+(loc (low D)).natDegree+(loc (off S)).natDegree := by
   have h : D.Az ⊆ fits47 S ∪ low D ∪ off S := by
     intro i hi
     by_cases c : D.k i<2
@@ -276,7 +276,7 @@ theorem fits47_size (S : KerD45Syzygy D) :
     · exact Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_inter.mpr
         ⟨Finset.mem_filter.mpr ⟨u,by omega⟩,hi⟩))
     exact Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨Finset.mem_univ _,by omega,u⟩)
-  have size : 1479141≤ D.Az.card := D.hAz_card
+  have size : 1479061≤ D.Az.card := D.hAz_card
   have h1 := (Finset.card_le_card h).trans (Finset.card_union_le _ _)
   have h2 := Finset.card_union_le (fits47 S) (low D)
   rw [loc_deg,loc_deg,loc_deg]
@@ -437,7 +437,7 @@ theorem reduce47 (a b : K[X]) (an : a≠0 ∨ b≠0) :
       linear_combination -(EuclideanDomain.gcdA a b)*hA - (EuclideanDomain.gcdB a b)*hB
     _ = c := (EuclideanDomain.gcd_eq_gcd_ab a b).symm
 
-theorem sumDiv47 {S : Finset K} (M : K[X]) (mn : M≠0) (d : K→K[X])
+theorem sumDiv47 {S : Finset K} (M : K[X]) (mn : M≠0) (d : K→ K[X])
     (hd : ∀z∈S,d z ∣ M)
     (few : ∀ p : K[X], ¬IsUnit p → (S.filter fun z => p ∣ d z).card≤3) :
     ∑ z∈S,(d z).natDegree ≤ 3*M.natDegree := by
@@ -481,7 +481,7 @@ theorem sumDiv47 {S : Finset K} (M : K[X]) (mn : M≠0) (d : K→K[X])
 termination_by M.natDegree
 decreasing_by omega
 
-theorem manyUnit47 {S : Finset K} {M : K[X]} (mn : M≠0) (d : K→K[X])
+theorem manyUnit47 {S : Finset K} {M : K[X]} (mn : M≠0) (d : K→ K[X])
     (hd : ∀z∈S,d z ∣ M)
     (few : ∀ p : K[X], ¬IsUnit p → (S.filter fun z => p ∣ d z).card≤3) :
     S.card ≤ (S.filter fun z => IsUnit (d z)).card + 3*M.natDegree := by
@@ -836,7 +836,7 @@ def Token47 (H p r u v g a b c d : K[X]) : Prop :=
   a.natDegree≤5419000 ∧ b.natDegree≤5419000 ∧ c.natDegree≤5419000 ∧ d.natDegree≤5419000 ∧
   ∀ x:K[X], H^3 ∣ cubic47 x a b c d + g*cubic47 x p r u v
 
-variable {S : Finset K} {q : ℕ} {f : Family47 S q} {J : Finset K} {h : K→K[X]} {p r u v : K[X]}
+variable {S : Finset K} {q : ℕ} {f : Family47 S q} {J : Finset K} {h : K→ K[X]} {p r u v : K[X]}
 
 theorem mkToken47 (hq : q=1∨q=2) (s : J⊆S) (hs : 4≤ J.card)
     (hn : ∀ z∈J,h z≠0) (hd : ∀ z∈J,(h z).natDegree≤306000)
@@ -922,7 +922,7 @@ set_option maxHeartbeats 850000
 
 namespace Family47
 
-variable {S : Finset K} {q : ℕ} {f : Family47 S q} {J : Finset K} {h : K→K[X]} {p r u v : K[X]}
+variable {S : Finset K} {q : ℕ} {f : Family47 S q} {J : Finset K} {h : K→ K[X]} {p r u v : K[X]}
 
 theorem exactCubic47 (hq : q=1∨q=2) (s : J⊆S) (hs : 4≤ J.card)
     (hn : ∀ z∈J,h z≠0) (hd : ∀ z∈J,(h z).natDegree≤306000)

@@ -1,6 +1,6 @@
+import ProximityPrize.SubmissionBinaryLower.EvenAux48
 import ProximityPrize.SubmissionBinaryLower.EvenSimpleA47
-import ProximityPrize.SubmissionBinaryLower.EvenSimpleB47
-import ProximityPrize.SubmissionBinaryLower.EvenSimpleC47
+import ProximityPrize.SubmissionBinaryLower.EvenDispatch48
 import ProximityPrize.SubmissionBinaryLower.EvenGlobal47
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
@@ -43,14 +43,14 @@ theorem fourth47 (data : A.TerminalData B r) (input : NativeInputs A r)
     rw [← hr,hf,ord_pow x fn]
     exact ⟨ord x f, by norm_num; ring⟩
   apply even_global47 data input 3 (by decide) J e Jn en df gPow dPow he _ _ _ _ _ _ _ _ _ (by decide) (by decide)
-  exact fun st => by rw [zero_mul,add_zero]; exact AstraLog6430.evenMiddle47 (by decide) st
+  exact fun st => by rw [zero_mul,add_zero,one_mul]; exact AstraLog6430.evenAux48 (by decide) st
 
 theorem third47 (data : A.TerminalData B r) (input : NativeInputs A r)
-    (j : ℕ) (level : 4≤j)
+    (j : ℕ) (level : 4≤ j)
     (J e : K[X]) (Jn : J ≠ 0) (en : e ≠ 0) (df : (J*e).derivative ≠ 0)
     (gPow : A.secondG B = J^(2^j)) (dPow : B.den = e^(2^j))
     (f : EL) (hf : rho data = f^(2^(j-2))) (hdr : rationalDerivative f = 0) :
-    EvenRows47 (terminalCoordinates A B r)
+    EvenRows48 (terminalCoordinates A B r)
       ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ) := by
   have fn : f ≠ 0 := by
     intro z
@@ -75,32 +75,25 @@ theorem third47 (data : A.TerminalData B r) (input : NativeInputs A r)
   dsimp only at fl
   by_cases sm : j≤6
   · have ps : ((2^j:ℕ):ℤ)=16 ∨ ((2^j:ℕ):ℤ)=32 ∨ ((2^j:ℕ):ℤ)=64 := by interval_cases j <;> decide
-    left
-    have hs : (16:ℚ)≤((2^j:ℕ):ℚ) := by interval_cases j <;> norm_num
-    exact ⟨by linarith only [fl,hs], row 44 12 13 15 11 4 15 3 4
-      (by decide) (by decide) (fun st => AstraLog6430.evenSmall47 ps st)⟩
-  right
-  have mid : 7≤j := by omega
-  by_cases med : j≤8
-  · have ps : ((2^j:ℕ):ℤ)=8 ∨ ((2^j:ℕ):ℤ)=128 ∨ ((2^j:ℕ):ℤ)=256 := by interval_cases j <;> decide
-    have hs : (128:ℚ)≤((2^j:ℕ):ℚ) := by interval_cases j <;> norm_num
-    left
-    exact ⟨by linarith only [fl,hs], row 173 0 177 86 66 22 87 21 22
-      (by decide) (by decide) (fun st => by rw [zero_mul,add_zero]; exact AstraLog6430.evenMiddle47 ps st)⟩
-  right
-  have big : 9≤j := by omega
-  have hp : (512:ℕ) ≤ 2^j := Nat.pow_le_pow_right (by decide : 0<(2:ℕ)) big
-  have hb : (512:ℚ)≤((2^j:ℕ):ℚ) := by exact_mod_cast hp
-  have ps : ((2^j:ℕ):ℤ)=512 ∨ ((2^j:ℕ):ℤ)=1024 ∨ ((2^j:ℕ):ℤ)=2048 ∨ 4096≤((2^j:ℕ):ℤ) := by
-    by_cases h : j≤11
+    exact .low (row 44 16 38 15 11 4 15 3 4
+      (by decide) (by decide) (fun st => AstraLog6430.evenSmall47 ps st))
+  have mid : 7≤ j := by omega
+  have ps : ((2^j:ℕ):ℤ)=128 ∨ ((2^j:ℕ):ℤ)=256 ∨ ((2^j:ℕ):ℤ)=512 ∨
+      ((2^j:ℕ):ℤ)=1024 ∨ 2048≤((2^j:ℕ):ℤ) := by
+    by_cases h : j≤10
     · interval_cases j <;> decide
-    have hbig : 12≤j := by omega
-    have h2 : (4096:ℕ) ≤ 2^j := Nat.pow_le_pow_right (by decide : 0<(2:ℕ)) hbig
-    exact Or.inr (Or.inr (Or.inr (by exact_mod_cast h2)))
-  have hd : (512:ℤ)∣((2^j:ℕ):ℤ) := by
-    have h : (2:ℕ)^9 ∣ 2^j := pow_dvd_pow _ big
-    exact_mod_cast h
-  exact ⟨by linarith only [fl,hb], row 728 182 499 239 178 294 238 0 59
-    (by decide) (by decide) (fun st => AstraLog6430.evenLarge47 ps hd st)⟩
+    have big : 11≤ j := by omega
+    have hp : (2048:ℕ) ≤ 2^j := Nat.pow_le_pow_right (by decide : 0<(2:ℕ)) big
+    exact Or.inr (Or.inr (Or.inr (Or.inr (by exact_mod_cast hp))))
+  obtain ⟨m,cap,paid⟩ := even_global48 data input j (Or.inr ge) J e Jn en df gPow dPow he
+  have dy : (B.den.natDegree:ℚ) = qDegree (terminalCoordinates A B r)-524288 := by
+    unfold qDegree
+    linarith only [denominator_coordinate (A:=A) (B:=B) (r:=r)]
+  have yy := source_coordinate (A:=A) (B:=B) (r:=r)
+  rw [←dy,←yy] at fl
+  refine ticket_rows48 ps ?_ ?_ ?_ cap paid
+  · exact_mod_cast fl
+  · push_cast; exact dy
+  · push_cast; exact yy
 
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430

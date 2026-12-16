@@ -1,4 +1,4 @@
--- Keep memory-intensive proofs sequential on the verifier.
+-- Check the largest proofs in sequence.
 import ProximityPrize.SubmissionBinaryLower.GroupOfGradedShearDecompose6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaCompanion6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaFirstPayerNative6407
@@ -53,7 +53,7 @@ theorem cross_zero_proportional (A : NativeAlphaData s p q R T)
     apply B.coprime.symm.dvd_of_dvd_mul_right
     rw [mul_comm,←cross,mul_comm]
     exact dvd_mul_right _ _
-  have deg : B.den.natDegree≤A.layer.den.natDegree := natDegree_le_of_dvd d₂ A.layer.den_ne
+  have deg : B.den.natDegree≤ A.layer.den.natDegree := natDegree_le_of_dvd d₂ A.layer.den_ne
   obtain ⟨g, hg⟩ := d₁
   have gn : g≠0 := fun z => B.den_ne (by rw [hg,z,mul_zero])
   have gd : g.natDegree=0 := by
@@ -229,11 +229,11 @@ theorem native_alpha_companion_order_rows40 {D : KerD45Data} {s : KerD45Syzygy D
         (ord x (ext B.next)) pole piBound (ord x (ext (planeMap B.den))) i e ∧
       ord x (ext A.layer.next)+g-a-ρ-(max 0 (θ-(m+1)/2-a-e+i)+1)/2 ≤ ord x (ext A.Q) ∧
       (-piBound-1+e ≤ 4*ρ) ∧
-      (0 < g → m+i-e≤a+2*ord x (ext A.Q)) ∧
+      (0 < g → m+i-e≤ a+2*ord x (ext A.Q)) ∧
       ord x (ext (planeMap Ndom)) = e ∧
       (A.P≠0 → g-i-ρ-(max 0 (θ-(m+1)/2-h-i)+1)/2 ≤ ord x (ext A.P)) ∧
-      (e=1 → y=(if 0<g then 1 else 0) ∧ z=(if 0<g₁ then 1 else 0)) ∧
-      (orderOneCredit D x=1 → a=0 → m+1 ≤ k+2*i) := by
+      (e=1 → y=(if 0< g then 1 else 0) ∧ z=(if 0< g₁ then 1 else 0)) ∧
+      (orderOneCredit D x=1 → (a=0 ∨ 0< m) → m+1 ≤ k+2*i) := by
   let a := ext (planeMap (D.gj 2))
   let b := ext (planeMap (D.gj 1))
   let Q₀ := ext (planeMap q)
@@ -324,6 +324,7 @@ theorem native_alpha_companion_order_rows40 {D : KerD45Data} {s : KerD45Syzygy D
       ord x (ext (planeMap P))=0 ∨ ord x (ext (planeMap P))=1 := by
     rw [extended_polynomial_order]
     have h := rootMultiplicity_le_one_of_separable (sep.map (f:=jK)) x
+    clear * - h
     omega
   obtain ⟨y,e,m,site,me,bh,m0,mθ,kC,uC,vO,pO,positive,aD,bD,cO⟩ :=
     native_alpha_shifted_plane_geometry s p0 bn p q r qn p2 q2 r2 cap primitive x
@@ -342,7 +343,7 @@ theorem native_alpha_companion_order_rows40 {D : KerD45Data} {s : KerD45Syzygy D
   obtain ⟨l₀,b₀,a₀⟩ := A.shifted_odd_plane_equations qn y
   have line : Q₀*V+P=M*a*(γ*R₀)^2 := by
     simpa only [Q₀,V,P,M,a,γ,R₀,map_add,map_mul,map_pow] using congrArg ext l₀
-  have pO' : P=0 ∨ (m+1)/2+(e-i)≤ord x P := by simpa only [add_sub_assoc] using pO
+  have pO' : P=0 ∨ (m+1)/2+(e-i)≤ ord x P := by simpa only [add_sub_assoc] using pO
   have polar := alpha_polar_order_rows (a:=a) (p:=P) (q:=Q₀) (v:=V) (M:=M) (gamma:=γ) (R:=R₀)
     x aN Q₀n MN γN Rne γ0 line e i m me m0 (z0 q) vO pO' positive
   have sh : i ≤ e := by
@@ -365,7 +366,7 @@ theorem native_alpha_companion_order_rows40 {D : KerD45Data} {s : KerD45Syzygy D
   -- The complete shifted order also pays the leading term at high nodes.
   have hard := alpha_leading_payer_order x aN Q₀n gn γN fN Rne Qn γ0 ad i i (m+2*(e-i))
       le_rfl (pO'.imp_right (by intro hp; clear * - hp; omega)) aD
-  rw [show (m+2*(e-i)+1)/2=(m+1)/2+(e-i) by omega,
+  rw [show (m+2*(e-i)+1)/2=(m+1)/2+(e-i) by clear * - m i e; omega,
       show ord x Q₀-((m+1)/2+(e-i))-ord x a = ord x Q₀-(m+1)/2-ord x a-e+i by ring] at hard
   have payB (Pn : A.P≠0) :=
     alpha_middle_payer_order x bN Q₀n MN gn γN Rne ((_root_.map_ne_zero ext).mpr Pn) γ0 bd e i m me
@@ -392,7 +393,7 @@ theorem native_alpha_companion_order_rows40 {D : KerD45Data} {s : KerD45Syzygy D
       omega
   have right41 := right_quartic_order41 x M R₀ T₀ MN Rne Tne e piBound me
     (by clear * - site; omega) Wn Wl To
-  have sharp41 : 0<ord x g → m+i-e≤α+2*ord x (ext A.Q) := by
+  have sharp41 : 0< ord x g → m+i-e≤α+2*ord x (ext A.Q) := by
     intro gp
     let d := ext (planeMap A.layer.den)
     have dn : d≠0 := (_root_.map_ne_zero ext).mpr (nz _ A.layer.den_ne)
@@ -406,18 +407,18 @@ theorem native_alpha_companion_order_rows40 {D : KerD45Data} {s : KerD45Syzygy D
       dsimp only [M,f₁,NativeAlphaData.Q]
       rw [←map_mul,rationalDerivative_extend,←map_pow]
       rfl
-    have mf0 : 0≤ord x M+ord x f₁ := by
+    have mf0 : 0≤ ord x M+ord x f₁ := by
       have hy : ord x yf=0 ∨ ord x yf=1 := bo _ yp
-      have hb : 0≤ord x b := z0 _
-      have hm : 0≤ord x M := mpos
-      change 0≤ord x a at a0
+      have hb : 0≤ ord x b := z0 _
+      have hm : 0≤ ord x M := mpos
+      change 0≤ ord x a at a0
       clear * - abO hy hb hm a0
       omega
-    by_cases mp : 0<m
+    by_cases mp : 0< m
     · obtain ⟨vn,vo⟩ := positive mp
       change V≠0 at vn
       change ord x V=e-i-m at vo
-      have da : 0≤ord x (rationalDerivative (a*V)) := by
+      have da : 0≤ ord x (rationalDerivative (a*V)) := by
         rcases aD with h|h
         · change rationalDerivative (a*V)=0 at h
           rw [h,general_ord_zero]
@@ -430,7 +431,7 @@ theorem native_alpha_companion_order_rows40 {D : KerD45Data} {s : KerD45Syzygy D
       clear * - h
       omega
     · have hq : 0≤2*ord x (ext A.Q) := by
-        have h : 0≤ord x (rationalDerivative (M*f₁)) := by
+        have h : 0≤ ord x (rationalDerivative (M*f₁)) := by
           by_cases h : rationalDerivative (M*f₁)=0
           · rw [h,general_ord_zero]
           have low := rational_derivative_lower_order x (mul_ne_zero MN fN) h
@@ -451,7 +452,7 @@ theorem native_alpha_companion_order_rows40 {D : KerD45Data} {s : KerD45Syzygy D
     exact ⟨node_source_order x A.gamma A.gamma_ne A.layer.den A.Y A.G yp
       (fun z => gn (by dsimp only [g]; rw [z,map_zero,map_zero])) loc₀ order,
       node_source_order x A.gamma A.gamma_ne B.den _ _ y1p g₁n loc₁ order⟩
-  · exact one_determinant6430 s p q r qn p2 q2 r2 R T norm x y e m me m0 mθ positive
+  · exact one_determinant48 s p q r qn p2 q2 r2 R T norm x y e m me m0 mθ positive
 
 theorem native_alpha_companion_order_rows {D : KerD45Data} {s : KerD45Syzygy D}
     {p q : K[X]} {R T : E} (A : NativeAlphaData s p q R T)
@@ -483,11 +484,11 @@ theorem native_alpha_companion_order_rows {D : KerD45Data} {s : KerD45Syzygy D}
         (ord x (ext B.next)) pole piBound (ord x (ext (planeMap B.den))) i e ∧
       ord x (ext (planeMap Ndom)) = e ∧
       (A.P≠0 → g-i-ρ-(max 0 (θ-(m+1)/2-h-i)+1)/2 ≤ ord x (ext A.P)) ∧
-      (e=1 → y=(if 0<g then 1 else 0) ∧ z=(if 0<g₁ then 1 else 0)) ∧
+      (e=1 → y=(if 0< g then 1 else 0) ∧ z=(if 0< g₁ then 1 else 0)) ∧
       (orderOneCredit D x=1 → a=0 → m+1 ≤ k+2*i) := by
-  obtain ⟨e,m,piBound,rows,_,_,_,rest⟩ := native_alpha_companion_order_rows40 A B p0 bn qn r
+  obtain ⟨e,m,piBound,rows,_,_,_,me,pay,node,boost⟩ := native_alpha_companion_order_rows40 A B p0 bn qn r
     p2 q2 r2 Rn Tn Φn norm width cap primitive x
-  exact ⟨e,m,piBound,rows,rest⟩
+  exact ⟨e,m,piBound,rows,me,pay,node,fun b z => boost b (.inl z)⟩
 
 /-- The exceptional odd leading order cannot realize determinant order zero. -/
 theorem tiny_determinant6430 {D : KerD45Data} (s : KerD45Syzygy D)
@@ -579,7 +580,7 @@ theorem native_alpha_nonzero_phi_places6430 {D : KerD45Data} {s : KerD45Syzygy D
     linarith only [h]
   · have fact := data.second_factor
     have src := data.second_source
-    have h := data.nonzero_cross_add6430 (by omega)
+    have h := data.nonzero_cross_add6430 (by clear * - fact src uord; omega)
     try dsimp only
     linarith only [fact,h]
   · intro Pzero
@@ -598,7 +599,7 @@ theorem native_alpha_nonzero_phi_places6430 {D : KerD45Data} {s : KerD45Syzygy D
     have phiEq : ord x (ext (A.secondPhi B))=ord x (ext A.phi) := by
       rw [phiProp,map_mul,ord_mul x uN phin,u0,zero_add]
     have rel : -ord x (ext (nativeShiftedQuotient s q r)) ≤
-        2*max 0 (-ord x (ext (A.secondPhi B)))-ord x (ext A.layer.next) := by omega
+        2*max 0 (-ord x (ext (A.secondPhi B)))-ord x (ext A.layer.next) := by clear * - uord phiEq; omega
     have g0 : 0 ≤ ord x (ext (planeMap A.G)) := by rw [extended_polynomial_order]; positivity
     have h := data.zero_cross_add6430 (orderOneCredit D x) (one_allowance6430 D x) g0 gEq yEq node rel boost
       (by
@@ -607,7 +608,7 @@ theorem native_alpha_nonzero_phi_places6430 {D : KerD45Data} {s : KerD45Syzygy D
         have so := data.source
         have wr := data.wronskian
         have pol := data.polar_lower
-        apply tiny_determinant6430 s p0 p q r qn p2 q2 r2 R T Rn norm primitive x a3 <;> omega)
+        apply tiny_determinant6430 s p0 p q r qn p2 q2 r2 R T Rn norm primitive x a3 <;> clear * - i0 m0 a3 h1 z1 f so wr pol g0 rel <;> omega)
     try dsimp only
     linarith only [h]
 

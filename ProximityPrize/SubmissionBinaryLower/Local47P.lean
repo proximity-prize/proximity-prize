@@ -13,11 +13,11 @@ theorem row47P (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
     (rel : l ≤ 2*Z-o) (par : l%2=y) (z0 : 0 ≤ Z)
     (boost : b=1 → a=0 → m+1 ≤ k+2*i)
     (tiny : i=0 → m=0 → a=3 → h=1 → Z=1 → 2 ≤ k)
-    (hn : 0 ≤ H) (hc : H+i≤1) (ex : 0 ≤ Ex) (hex : H≤Ex) (site : e=1 → i=0 → 0<a → 1 ≤ Ex)
+    (hn : 0 ≤ H) (hc : H+i≤1) (ex : 0 ≤ Ex) (hex : H≤ Ex) (site : e=1 → i=0 → 0< a → 1 ≤ Ex)
     (tp : 0 ≤ T+k+3*i) (ro : -π₀-1+e ≤ 4*R)
-    (one : b=1 → a=1 → k= -2 → 0≤R)
+    (one : b=1 → a=1 → k= -2 → 0≤ R)
     (sharp : o+g-a-R-(max 0 (θ-(m+1)/2-a-e+i)+1)/2 ≤ Q)
-    (even : k%2=0) (pay : R+T-(R+T)%2≤v) :
+    (even : k%2=0) (pay : R+T-(R+T)%2≤ v) :
     0 ≤ 12*k-l-6*Z+4*a-o-a%2+40*i-3*b+4*v := by
   subst G j
   have ha := p.leading
@@ -38,27 +38,27 @@ theorem row47P (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
   have bo := p.leading_odd
   have pc := p.second_companion
   have pe := p.parity37
-  have hy : 0≤y ∧ y≤1 := by have := p.source; omega
-  have hi : 0≤i ∧ i≤e ∧ e≤1 := by have := p.site; omega
+  have hy : 0≤ y ∧ y≤1 := by have := p.source; omega
+  have hi : 0≤ i ∧ i≤ e ∧ e≤1 := by have := p.site; omega
   have fac : a+h=4*d+3*y := by clear * - hf ho; omega
   have fee : a≤4*d+3*y+i := by clear * - fac hh; omega
-  have dd : -i≤d := by clear * - fee ha hi hy; omega
-  have kk : m-2*i≤k := by clear * - kd; omega
-  have az : a%2≤a := by clear * - ha; omega
-  have cheap : a%2≤d+y+i := by clear * - fee ha hi hy; omega
+  have dd : -i≤ d := by clear * - fee ha hi hy; omega
+  have kk : m-2*i≤ k := by clear * - kd; omega
+  have az : a%2≤ a := by clear * - ha; omega
+  have cheap : a%2≤ d+y+i := by clear * - fee ha hi hy; omega
   have rl : -m-2*i-2*a ≤ 4*R := by clear * - pl hu hm; omega
-  have h4 : 0<Z → 4*Z≤π₀+1-y := by
+  have h4 : 0< Z → 4*Z≤π₀+1-y := by
     intro pos
     have := (pc pos).2
     clear * - this ft hz hy; omega
   have base : 4*Z ≤ π₀+1-y := by
-    by_cases q : 0<Z
+    by_cases q : 0< Z
     · exact h4 q
     · clear * - hp ha hi hy q; omega
   have sq : π₀≤2*m+a+3*i ∨ π₀=4*m+4*i-e := by clear * - hm hh hp; omega
   have k2 := even
   have price : 4*R+4*T-4 ≤ 4*v := by clear * - pay; omega
-  have bt : a=0 → b≤k+2*i-m := by clear * - kk boost hi bs; omega
+  have bt : a=0 → b≤ k+2*i-m := by clear * - kk boost hi bs; omega
   by_contra! bad0
   have bad : 12*k-8*Z+4*a-a%2+40*i-3*b+4*v < 0 := by clear * - bad0 rel;omega
   rcases sq with light|heavy
@@ -68,9 +68,9 @@ theorem row47P (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
     clear * - bad mcase base ft ro price light fee hi hy bs ha pay even bt tp tiny fac pc hz
     obtain ⟨eqm,w|w⟩ := mcase <;> subst m <;> rcases (show i=0 ∨ i=1 by clear * - hi; omega) with rfl|rfl <;>
       grind (liaSteps := 3400) -ring
-  have tlo : -m-i≤T := by clear * - heavy ft hi; omega
-  have zz : Z≤m+i := by clear * - heavy base hi hy;omega
-  have nz : 0<Z := by
+  have tlo : -m-i≤ T := by clear * - heavy ft hi; omega
+  have zz : Z≤ m+i := by clear * - heavy base hi hy;omega
+  have nz : 0< Z := by
     clear * - bad kk rl price tlo hi hy dd ha hm bs k2 ro heavy bt pay even tp
     grind (liaSteps := 2300) -ring
   have alt : Z≤ -R ∨ Z≤ -g-T := by
@@ -83,22 +83,22 @@ theorem row47P (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
       clear * - this sharp hθ hq ho
       by_cases pos : 0≤θ-(m+1)/2-a-e+i <;> omega
     · clear * - up hθ ho; omega
-  have ru : 4*R≥4*d+2*y+4*g-2*m-2*i-2*a ∨ 4*R≥m-2*i-2*a := by
+  have ru : 4*R≥4*d+2*y+4*g-2*m-2*i-2*a ∨ 4*R≥ m-2*i-2*a := by
     clear * - po pl ho hθ
     by_cases up : θ-m<(m+1)/2 <;> omega
   have top : k+2*i=m := by
     clear * - bad kk rl price tlo zz alt bound ru hi hy dd ha hm bs k2 g0 fee
     grind (liaSteps := 3500) -ring
-  have narrow : 0≤a ∧ a≤5 := by
+  have narrow : 0≤ a ∧ a≤5 := by
     clear * - bad top rl price tlo zz alt bound ru hi hy dd ha hm bs g0 fee even
     grind (liaSteps := 4400) -ring
   have gr : 4*R ≥ 4*d+4*y-4*g-4*a ∨ 4*R≥2*y-8*g+m-2*a-2 := by
     clear * - bo hθ ho hq
     by_cases h : 0<θ-(m+1)/2-a <;> omega
-  have tight : m+i-1≤Z ∧ m≤10 ∧ k%2=0 := by
+  have tight : m+i-1≤ Z ∧ m≤10 ∧ k%2=0 := by
     clear * - bad top narrow rl price tlo zz alt bound ru hi hy dd ha hm bs g0 fee even gr
     grind (liaSteps := 3400) -ring
-  have gf : 0≤g ∧ (g≤1 ∨ Z≤ -R) := by
+  have gf : 0≤ g ∧ (g≤1 ∨ Z≤ -R) := by
     clear * - tight alt g0 tlo;omega
   clear * - bad top narrow price tlo zz alt bound ru hi hy fee hm bs g0 even pay bt ho hθ hq pl base heavy tight gf gr pc hz tp ro sharp bo
   obtain ⟨nm,am⟩ := narrow

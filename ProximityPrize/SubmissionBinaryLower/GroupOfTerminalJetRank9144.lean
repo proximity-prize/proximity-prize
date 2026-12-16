@@ -56,7 +56,7 @@ theorem Pattern.skip (a : Pattern P E p f) (u v : ℕ)
 
 theorem Pattern.cancel (a : Pattern P E p f) (b : Pattern P E q g)
     (u v : ℕ) (cap : p.natDegree ≤ E.natDegree+v) (dq : q.natDegree=E.natDegree+v)
-    (pos : 0<v) (gap : ∀ i : ℕ, u < i → i < v → ¬P∣i ∧ ¬∃ j,i=2^j) :
+    (pos : 0< v) (gap : ∀ i : ℕ, u < i → i < v → ¬P∣i ∧ ¬∃ j,i=2^j) :
     ∃ z, (p+C z*q).natDegree ≤ E.natDegree+u := by
   let z := -p.coeff (E.natDegree+v)/q.leadingCoeff
   refine ⟨z,(a.add (b.scale z)).skip u v ?_ gap⟩
@@ -102,7 +102,7 @@ theorem pattern_pow (e f : F[X]) (j : ℕ) (sf : Sparse f) :
     obtain ⟨r,hr,_⟩ := support_pow _ _ _ c
     have ud : 2^j∣u := ⟨r,by rwa [Nat.mul_comm]⟩
     have dv : 2^j ∣ E.natDegree-u := Nat.dvd_sub pd ud
-    have ll := Nat.le_of_dvd (show 0<E.natDegree-u by omega) dv
+    have ll := Nat.le_of_dvd (show 0< E.natDegree-u by omega) dv
     obtain ⟨k,hk⟩ := sf v (by omega) d
     have le : j ≤ k := (Nat.pow_le_pow_iff_right (by decide : 1<(2:ℕ))).mp (by omega)
     have vd : 2^j∣v := by rw [hk];exact pow_dvd_pow _ le
@@ -148,14 +148,14 @@ theorem denom_ne (S : Source F) (r : ℕ) (en : S.e≠0) : denom S r≠0 :=
 
 omit [CharP F 2] in
 theorem Frame.jet_deg (f : Frame S P D h l p) {T i r : ℕ}
-    (dt : S.U.natDegree=P*S.e.natDegree+T) (le : i≤r) :
+    (dt : S.U.natDegree=P*S.e.natDegree+T) (le : i≤ r) :
     (jet S r i).natDegree=(denom S r).natDegree+i*T := by
   rw [jet,natDegree_mul (pow_ne_zero _ (pow_ne_zero _ f.en)) (pow_ne_zero _ f.un),natDegree_pow,
     natDegree_pow,natDegree_pow,dt,denom_deg,f.len,Nat.mul_add,← Nat.add_assoc,← Nat.add_mul,
     Nat.sub_add_cancel le]
 
 omit [CharP F 2] in
-theorem Frame.jet_pack (f : Frame S P D h l p) {i r : ℕ} (le : i≤r) :
+theorem Frame.jet_pack (f : Frame S P D h l p) {i r : ℕ} (le : i≤ r) :
     Packed S 0 (r*S.ℓ) 0 (jet S r i) := by
   obtain ⟨_,_,u,e⟩ := f.pack le_rfl
   have t := (e.pow (r-i)).mul (u.pow i)
@@ -175,7 +175,7 @@ theorem Frame.pattern (f : Frame S P D h l p) {q : F[X]} (sq : Sparse q) (r : �
   rw [f.len,hj,←pow_mul,Nat.mul_comm,pow_mul]
   exact pattern_pow _ _ _ sq
 
-theorem Frame.jet_pattern (f : Frame S P D h l p) (sl : Sparse l) (i r : ℕ) (le : 2^i≤r) :
+theorem Frame.jet_pattern (f : Frame S P D h l p) (sl : Sparse l) (i r : ℕ) (le : 2^i≤ r) :
     Pattern P (denom S r) (jet S r (2^i)) (l^(2^i)) := by
   let V := (S.e^(r-2^i))*p^(2^i)
   have eq : jet S r (2^i) = denom S r*l^(2^i)+V^S.ℓ := by
@@ -214,9 +214,9 @@ theorem Frame.start (f : Frame S P D h l p) (sh : Sparse h)
   exact natDegree_mul_le.trans (Nat.add_le_add_left hd _)
 
 theorem Frame.reduce (f : Frame S P D h l p) (sl : Sparse l) {T v : ℕ}
-    (dt : S.U.natDegree=P*S.e.natDegree+T) (i : ℕ) (le : 2^i≤r)
+    (dt : S.U.natDegree=P*S.e.natDegree+T) (i : ℕ) (le : 2^i≤ r)
     (drop : readVec η 6 w (l^(2^i))=0)
-    (u : ℕ) (off : Offset S P r h η w v) (eq : v=2^i*T) (pos : 0<v)
+    (u : ℕ) (off : Offset S P r h η w v) (eq : v=2^i*T) (pos : 0< v)
     (gap : ∀ m : ℕ, u < m → m < v → ¬P∣m ∧ ¬∃ j,m=2^j) :
     Offset S P r h η w u := by
   obtain ⟨q,g,z,pt,rd,d⟩ := off
@@ -251,15 +251,15 @@ open B6444Field
 
 variable {S : Source F} {P D r : ℕ} {h l p : F[X]} {η : BF64 →+* F} {w : List BF64}
 theorem Frame.finish (f : Frame S P D h l p) {d c v : ℕ}
-    (ed : S.e.natDegree=d) (cc : d+max d p.natDegree≤c) (pd : p.natDegree<64)
-    (len : 2^(6+w.length)≤P) (off : Offset S P r h η w v) :
-    ∃ T : ℕ, 64≤T ∧ T≤v ∧ Offset S P r h η w T ∧ Axis S 1 (r*P) c (d+r*(P*d)) T := by
+    (ed : S.e.natDegree=d) (cc : d+max d p.natDegree≤ c) (pd : p.natDegree<64)
+    (len : 2^(6+w.length)≤ P) (off : Offset S P r h η w v) :
+    ∃ T : ℕ, 64≤ T ∧ T≤ v ∧ Offset S P r h η w T ∧ Axis S 1 (r*P) c (d+r*(P*d)) T := by
   obtain ⟨q,g,z,pt,rd,dg⟩ := off
   let E := denom S r
   let H := E*h+q
   have en : E≠0 := denom_ne S r f.en
   have de : E.natDegree=r*(P*d) := by unfold E;rw [denom_deg,f.len,ed]
-  have low : E.natDegree+64≤H.natDegree := by
+  have low : E.natDegree+64≤ H.natDegree := by
     by_contra! sm
     have eq : readVec η 6 w g=readVec η 6 w 0 := by
       apply read_agree
@@ -275,8 +275,8 @@ theorem Frame.finish (f : Frame S P D h l p) {d c v : ℕ}
     exact one_ne_zero eq
   let T := H.natDegree-E.natDegree
   have hd : H.natDegree=E.natDegree+T := by unfold T;omega
-  have tlo : 64≤T := by omega
-  have thi : T≤v := by change H.natDegree≤E.natDegree+v at dg;omega
+  have tlo : 64≤ T := by omega
+  have thi : T≤ v := by change H.natDegree≤ E.natDegree+v at dg;omega
   have hn : H≠0 := by intro z;rw [z,natDegree_zero] at low;omega
   obtain ⟨a,b,_,_⟩ := f.pack (c:=c) (by rwa [ed])
   have base : Packed S 1 (r*P) c (S.e*E) := by
@@ -299,7 +299,7 @@ theorem Offset.skip {u v : ℕ} (a : Offset S P r h η w u) (k : ℕ) (lt : u < 
   obtain ⟨q,g,z,pt,rd,dg⟩ := a
   exact ⟨q,g,z,pt,rd,pt.skip k v (by omega) gap⟩
 
-theorem power_gap (j n : ℕ) (lo : 2^j<n) (hi : n<2^(j+1)) : ¬∃ k,n=2^k := by
+theorem power_gap (j n : ℕ) (lo : 2^j< n) (hi : n<2^(j+1)) : ¬∃ k,n=2^k := by
   rintro ⟨k,rfl⟩
   have hj := (Nat.pow_lt_pow_iff_right (by decide : 1<(2:ℕ))).mp lo
   have hk := (Nat.pow_lt_pow_iff_right (by decide : 1<(2:ℕ))).mp hi
@@ -429,9 +429,9 @@ private theorem wL7_1 : readVec η 6 w7 (Lo^(2^1))=0 := by
   rw [linear_shift,read_linear,show dot 6 w7 (shift 1 low7)=0 by decide +kernel,map_zero]
 
 theorem extra7_2048 (f : Frame S 512 4096 Hi Lo p) {d c : ℕ}
-    (ed : S.e.natDegree=d) (cc : d+max d p.natDegree≤c) (pd : p.natDegree<64)
+    (ed : S.e.natDegree=d) (cc : d+max d p.natDegree≤ c) (pd : p.natDegree<64)
     (dt : S.U.natDegree=512*S.e.natDegree+2048) :
-    ∃ V : ℕ, 64≤V ∧ (V≤1984 ∨ 2112≤V ∧ V≤3584) ∧ Axis S 1 (2*512) c (d+2*(512*d)) V := by
+    ∃ V : ℕ, 64≤ V ∧ (V≤1984 ∨ 2112≤ V ∧ V≤3584) ∧ Axis S 1 (2*512) c (d+2*(512*d)) V := by
   have hd : (Hi).natDegree≤4096 := linear_degree_le η high7 12 (by decide)
   have st := f.start (sparse_linear η high7) hd (wH7 η) 2
   have st1 := f.reduce (sparse_linear η low7) dt 1 (by decide)
@@ -453,9 +453,9 @@ theorem extra7_2048 (f : Frame S 512 4096 Hi Lo p) {d c : ℕ}
     exact ⟨by omega,power_gap 11 m lo (by omega)⟩))
 
 theorem extra7_4096 (f : Frame S 512 4096 Hi Lo p) {d c : ℕ}
-    (ed : S.e.natDegree=d) (cc : d+max d p.natDegree≤c) (pd : p.natDegree<64)
+    (ed : S.e.natDegree=d) (cc : d+max d p.natDegree≤ c) (pd : p.natDegree<64)
     (dt : S.U.natDegree=512*S.e.natDegree+4096) :
-    ∃ V : ℕ, 64≤V ∧ V≤4032 ∧ Axis S 1 (1*512) c (d+1*(512*d)) V := by
+    ∃ V : ℕ, 64≤ V ∧ V≤4032 ∧ Axis S 1 (1*512) c (d+1*(512*d)) V := by
   have hd : (Hi).natDegree≤4096 := linear_degree_le η high7 12 (by decide)
   have st := f.start (sparse_linear η high7) hd (wH7 η) 1
   have st0 := f.reduce (sparse_linear η low7) dt 0 (by decide)
@@ -480,7 +480,7 @@ local notation "Lo" => (linear η low7)
 local notation "Hi" => (linear η high7)
 
 private theorem block7_256 (f : Frame S 512 4096 Hi Lo p)
-    (lo : 2≤S.e.natDegree) (hi : S.e.natDegree≤7)
+    (lo : 2≤ S.e.natDegree) (hi : S.e.natDegree≤7)
     (dt : S.U.natDegree=512*S.e.natDegree+256) : Cut S (430+59*S.U.natDegree/100) := by
   have t := f.top
   have cc : S.e.natDegree+max S.e.natDegree p.natDegree ≤ 14 := by omega
@@ -494,7 +494,7 @@ private theorem block7_256 (f : Frame S 512 4096 Hi Lo p)
   · decide
 
 private theorem block7_512 (f : Frame S 512 4096 Hi Lo p)
-    (lo : 2≤S.e.natDegree) (hi : S.e.natDegree≤7)
+    (lo : 2≤ S.e.natDegree) (hi : S.e.natDegree≤7)
     (dt : S.U.natDegree=512*S.e.natDegree+512) : Cut S (430+59*S.U.natDegree/100) := by
   have t := f.top
   have cc : S.e.natDegree+max S.e.natDegree p.natDegree ≤ 15 := by omega
@@ -508,7 +508,7 @@ private theorem block7_512 (f : Frame S 512 4096 Hi Lo p)
   · decide
 
 private theorem block7_1024 (f : Frame S 512 4096 Hi Lo p)
-    (lo : 1≤S.e.natDegree) (hi : S.e.natDegree≤6)
+    (lo : 1≤ S.e.natDegree) (hi : S.e.natDegree≤6)
     (dt : S.U.natDegree=512*S.e.natDegree+1024) : Cut S (430+59*S.U.natDegree/100) := by
   have t := f.top
   have cc : S.e.natDegree+max S.e.natDegree p.natDegree ≤ 14 := by omega
@@ -522,7 +522,7 @@ private theorem block7_1024 (f : Frame S 512 4096 Hi Lo p)
   · decide
 
 private theorem block7_1536 (f : Frame S 512 4096 Hi Lo p)
-    (lo : 0≤S.e.natDegree) (hi : S.e.natDegree≤5)
+    (lo : 0≤ S.e.natDegree) (hi : S.e.natDegree≤5)
     (dt : S.U.natDegree=512*S.e.natDegree+1536) : Cut S (430+59*S.U.natDegree/100) := by
   have t := f.top
   have cc : S.e.natDegree+max S.e.natDegree p.natDegree ≤ 13 := by omega
@@ -536,7 +536,7 @@ private theorem block7_1536 (f : Frame S 512 4096 Hi Lo p)
   · decide
 
 private theorem block7_2048a (f : Frame S 512 4096 Hi Lo p)
-    (lo : 0≤S.e.natDegree) (hi : S.e.natDegree≤1)
+    (lo : 0≤ S.e.natDegree) (hi : S.e.natDegree≤1)
     (dt : S.U.natDegree=512*S.e.natDegree+2048) : Cut S (430+59*S.U.natDegree/100) := by
   have t := f.top
   have cc : S.e.natDegree+max S.e.natDegree p.natDegree ≤ 6 := by omega
@@ -554,7 +554,7 @@ private theorem block7_2048a (f : Frame S 512 4096 Hi Lo p)
   · decide
 
 private theorem block7_2048b (f : Frame S 512 4096 Hi Lo p)
-    (lo : 2≤S.e.natDegree) (hi : S.e.natDegree≤4)
+    (lo : 2≤ S.e.natDegree) (hi : S.e.natDegree≤4)
     (dt : S.U.natDegree=512*S.e.natDegree+2048) : Cut S (430+59*S.U.natDegree/100) := by
   have t := f.top
   have cc : S.e.natDegree+max S.e.natDegree p.natDegree ≤ 12 := by omega
@@ -568,7 +568,7 @@ private theorem block7_2048b (f : Frame S 512 4096 Hi Lo p)
   · decide
 
 private theorem block7_2560 (f : Frame S 512 4096 Hi Lo p)
-    (lo : 0≤S.e.natDegree) (hi : S.e.natDegree≤3)
+    (lo : 0≤ S.e.natDegree) (hi : S.e.natDegree≤3)
     (dt : S.U.natDegree=512*S.e.natDegree+2560) : Cut S (430+59*S.U.natDegree/100) := by
   have t := f.top
   have cc : S.e.natDegree+max S.e.natDegree p.natDegree ≤ 11 := by omega
@@ -582,7 +582,7 @@ private theorem block7_2560 (f : Frame S 512 4096 Hi Lo p)
   · decide
 
 private theorem block7_3072 (f : Frame S 512 4096 Hi Lo p)
-    (lo : 0≤S.e.natDegree) (hi : S.e.natDegree≤2)
+    (lo : 0≤ S.e.natDegree) (hi : S.e.natDegree≤2)
     (dt : S.U.natDegree=512*S.e.natDegree+3072) : Cut S (430+59*S.U.natDegree/100) := by
   have t := f.top
   have cc : S.e.natDegree+max S.e.natDegree p.natDegree ≤ 10 := by omega
@@ -596,7 +596,7 @@ private theorem block7_3072 (f : Frame S 512 4096 Hi Lo p)
   · decide
 
 private theorem block7_3584 (f : Frame S 512 4096 Hi Lo p)
-    (lo : 0≤S.e.natDegree) (hi : S.e.natDegree≤1)
+    (lo : 0≤ S.e.natDegree) (hi : S.e.natDegree≤1)
     (dt : S.U.natDegree=512*S.e.natDegree+3584) : Cut S (430+59*S.U.natDegree/100) := by
   have t := f.top
   have cc : S.e.natDegree+max S.e.natDegree p.natDegree ≤ 9 := by omega
@@ -610,7 +610,7 @@ private theorem block7_3584 (f : Frame S 512 4096 Hi Lo p)
   · decide
 
 private theorem block7_4096 (f : Frame S 512 4096 Hi Lo p)
-    (lo : 0≤S.e.natDegree) (hi : S.e.natDegree≤0)
+    (lo : 0≤ S.e.natDegree) (hi : S.e.natDegree≤0)
     (dt : S.U.natDegree=512*S.e.natDegree+4096) : Cut S (430+59*S.U.natDegree/100) := by
   have t := f.top
   have cc : S.e.natDegree+max S.e.natDegree p.natDegree ≤ 8 := by omega
@@ -759,9 +759,9 @@ private theorem wL8_2 : readVec η 6 w8 (Lo^(2^2))=0 := by
   rw [linear_shift,read_linear,show dot 6 w8 (shift 2 low8)=0 by decide +kernel,map_zero]
 
 theorem extra8_512 (f : Frame S 1024 2048 Hi Lo p) {d c : ℕ}
-    (ed : S.e.natDegree=d) (cc : d+max d p.natDegree≤c) (pd : p.natDegree<64)
+    (ed : S.e.natDegree=d) (cc : d+max d p.natDegree≤ c) (pd : p.natDegree<64)
     (dt : S.U.natDegree=1024*S.e.natDegree+512) :
-    ∃ V : ℕ, 64≤V ∧ V≤448 ∧ Axis S 1 (4*1024) c (d+4*(1024*d)) V := by
+    ∃ V : ℕ, 64≤ V ∧ V≤448 ∧ Axis S 1 (4*1024) c (d+4*(1024*d)) V := by
   have hd : (Hi).natDegree≤2048 := linear_degree_le η high8 11 (by decide)
   have st := f.start (sparse_linear η high8) hd (wH8 η) 4
   have st2 := f.reduce (sparse_linear η low8) dt 2 (by decide)
@@ -780,9 +780,9 @@ theorem extra8_512 (f : Frame S 1024 2048 Hi Lo p) {d c : ℕ}
   exact ⟨V,l,by omega,a⟩
 
 theorem extra8_1024 (f : Frame S 1024 2048 Hi Lo p) {d c : ℕ}
-    (ed : S.e.natDegree=d) (cc : d+max d p.natDegree≤c) (pd : p.natDegree<64)
+    (ed : S.e.natDegree=d) (cc : d+max d p.natDegree≤ c) (pd : p.natDegree<64)
     (dt : S.U.natDegree=1024*S.e.natDegree+1024) :
-    ∃ V : ℕ, 64≤V ∧ V≤960 ∧ Axis S 1 (2*1024) c (d+2*(1024*d)) V := by
+    ∃ V : ℕ, 64≤ V ∧ V≤960 ∧ Axis S 1 (2*1024) c (d+2*(1024*d)) V := by
   have hd : (Hi).natDegree≤2048 := linear_degree_le η high8 11 (by decide)
   have st := f.start (sparse_linear η high8) hd (wH8 η) 2
   have st1 := f.reduce (sparse_linear η low8) dt 1 (by decide)
@@ -1001,7 +1001,7 @@ local notation "Lo" => (linear η low8)
 local notation "Hi" => (linear η high8)
 
 private theorem block8_512a (f : Frame S 1024 2048 Hi Lo p)
-    (lo : 1≤S.e.natDegree) (hi : S.e.natDegree≤1)
+    (lo : 1≤ S.e.natDegree) (hi : S.e.natDegree≤1)
     (dt : S.U.natDegree=1024*S.e.natDegree+512) : Cut S 480 := by
   have t := f.top
   have cc : S.e.natDegree+max S.e.natDegree p.natDegree ≤ 2 := by omega
@@ -1019,7 +1019,7 @@ private theorem block8_512a (f : Frame S 1024 2048 Hi Lo p)
   · decide
 
 private theorem block8_1024 (f : Frame S 1024 2048 Hi Lo p)
-    (lo : 1≤S.e.natDegree) (hi : S.e.natDegree≤1)
+    (lo : 1≤ S.e.natDegree) (hi : S.e.natDegree≤1)
     (dt : S.U.natDegree=1024*S.e.natDegree+1024) : Cut S 880 := by
   have t := f.top
   have cc : S.e.natDegree+max S.e.natDegree p.natDegree ≤ 3 := by omega
@@ -1037,7 +1037,7 @@ private theorem block8_1024 (f : Frame S 1024 2048 Hi Lo p)
   · decide
 
 private theorem block8_512b (f : Frame S 1024 2048 Hi Lo p)
-    (lo : 2≤S.e.natDegree) (hi : S.e.natDegree≤2)
+    (lo : 2≤ S.e.natDegree) (hi : S.e.natDegree≤2)
     (dt : S.U.natDegree=1024*S.e.natDegree+512) : Cut S 1600 := by
   have t := f.top
   have cc : S.e.natDegree+max S.e.natDegree p.natDegree ≤ 4 := by omega

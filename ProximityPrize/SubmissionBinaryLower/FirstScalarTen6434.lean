@@ -69,8 +69,8 @@ theorem first_ten6434 (i o g a h y m k P Q C loss R : ℤ)
       by_cases az : a=0
       · clear * - site az hr' hcq hs hP hQ e0
         rcases site with h|h <;> omega
-      have ap : 0<a := by omega
-      by_cases xp : 0<x
+      have ap : 0< a := by omega
+      by_cases xp : 0< x
       · have q := extra ap xp
         clear * - ap q hP site hs e0 hcq
         omega
@@ -149,8 +149,8 @@ theorem first_four6436 (i o g a h y m k P Q C loss R : ℤ)
       by_cases az : a=0
       · clear * - site az hr' hcq hcp hs hP hQ e0 bad hp hp' ho hq
         rcases site with h|h <;> omega
-      have ap : 0<a := by omega
-      by_cases xp : 0<x
+      have ap : 0< a := by omega
+      by_cases xp : 0< x
       · have q := extra ap xp
         clear * - ap q hP site hs e0 hcq hcp bad hr'
         rcases site with h|h <;> omega
@@ -248,7 +248,7 @@ theorem first_five6438 (i o g a h y m k P Q C loss R : ℤ)
       have oo : o%2=1 := by clear * - os so; omega
       have aa : a%2=1 := by clear * - ap so; omega
       have bound : sig=1 ∨ sig=3 := by clear * - small ha hs so i0 e0; omega
-      by_cases xp : 0<x
+      by_cases xp : 0< x
       · have inc := extra (by clear * - aa ha; omega) xp
         have tmp : 4*C ≥ 2*sig+2*o-a-1 := by clear * - hcq inc e0 i0; omega
         have d : 4*sig+a < 9 := by clear * - bad hP tmp e0 i0 aa; omega

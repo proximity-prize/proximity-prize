@@ -394,7 +394,7 @@ namespace Project
 variable {a} {l : a.Link} (b : a.Project l)
 
 private theorem sqA_cap {p g d e c h L A y : ℕ}
-    (sm : p ≤ 20000) (χd : c ≤ 2*p+d) (dg : g+d ≤ 306000) (pe : e+p ≤ 306000)
+    (sm : p ≤ 24000) (χd : c ≤ 2*p+d) (dg : g+d ≤ 306000) (pe : e+p ≤ 306000)
     (ma : y ≤ A) (cost : A+h ≤ max (2*g+2*p+4501000) (e+p+2*L) ∨ A=0)
     (ld : L+d+h ≤ 4501000+p) (hd : 2090000 ≤ h) :
     g+c+y < 2*h := by
@@ -419,7 +419,7 @@ private theorem sqA_aux (g χ A H m z : K[X])
   exact e.trans (((natDegree_derivative_le _).trans (Nat.sub_le _ _)).trans
     (natDegree_mul_le.trans (Nat.add_le_add_right natDegree_mul_le _)))
 
-theorem sqA (sm : ht a.p ≤ 20000) (i:Bool) :
+theorem sqA (sm : ht a.p ≤ 24000) (i:Bool) :
     ∃n:K[X],a.g*a.χ*b.A i=n^2 :=
   sqA_aux a.g a.χ (b.A i) f.H (msg47 f i) (b.zz i) (b.low i)
     (sqA_cap sm a.χd a.dg a.pe (at_le b.A i) (b.costA a.cd) l.ld f.hd)
@@ -489,7 +489,7 @@ theorem fourth_div (fl : ∀ i,(a.p i).derivative=0)
     {w:K[X]} (e : ∀i j,b.err i j=f.H^3*a.p j*(a.p i)^2*w)
     (s : ∀i,∃n:K[X],a.g*a.χ*b.A i=n^2)
     (u : K[X]) (hl : f.H*u=Ndom) :
-    ∃y:K[X],a.g^6*a.e^3*u^4∣Ndom^3*((a.g*a.χ)^2*a.e^3*u*w)+y^4 := by
+    ∃y:K[X],a.g^6*a.e^3*u^4*a.χ^3∣Ndom^3*((a.g*a.χ)^2*a.e^3*u*w)+y^4 := by
   apply remove_fourth a.pp fl
   intro i
   obtain ⟨n,dn⟩ := s i
@@ -498,7 +498,7 @@ theorem fourth_div (fl : ∀ i,(a.p i).derivative=0)
   intro j
   have t := e i j
   unfold err Δ at t
-  refine ⟨a.g^2*a.χ^4*a.M i j+f.H*a.d i*a.χ^3*b.A j,?_⟩
+  refine ⟨a.g^2*a.χ*a.M i j+f.H*a.d i*b.A j,?_⟩
   rw [←hl,show (a.e*u*n)^4=(a.e*u)^4*(n^2)^2 by ring,←dn]
   linear_combination -(a.g*a.χ)^2*a.e^3*u^4*t+
     a.p j*(a.e*u)^4*(a.g*a.χ*b.A i)^2*CharTwo.two_eq_zero (R:=K[X])
@@ -595,6 +595,28 @@ theorem shared (e : ∀i j,b.err i j=f.H^3*a.p j*(a.p i)^2*w)
         (a40 ι₀ x (l.err^2))).weaken (by omega)
   have pay:=b.paid_entry e wn x 1 (by decide) g h z
   unfold v4 mult at pay
+  omega
+
+theorem sharedC (e : ∀i j,b.err i j=f.H^3*a.p j*(a.p i)^2*w)
+    (wn : w≠0) (x:L₀) (gg:0< rootMultiplicity x (a.χ.map ι₀))
+    (hh:0< rootMultiplicity x (f.H.map ι₀)) :
+    1≤ rootMultiplicity x (w.map ι₀) := by
+  obtain ⟨i,pn,pu⟩:=a.alive x
+  obtain ⟨v,hv⟩:=b.entry e i i
+  have g : At4 ι₀ x a.χ 1 := by intro nz;unfold v4 mult;omega
+  have h : At4 ι₀ x f.H 1 := by intro nz;unfold v4 mult;omega
+  have d : At4 ι₀ x a.Δ 1 := ((a40 ι₀ x (a.g^3)).mul g).weaken (by omega)
+  have pay : At4 ι₀ x (a.p i*(a.p i)^2*w) 1 := by
+    rw [hv]
+    refine At4.add (At4.add ?_ ?_) ?_
+    · exact ((d.pow 2).mul (a40 ι₀ x v)).weaken (by omega)
+    · exact (((h.mul (a40 ι₀ x a.e)).mul (a40 ι₀ x (a.p i))).mul (a40 ι₀ x ((b.zz i)^2))).weaken (by omega)
+    · exact (((a40 ι₀ x (a.g*a.d i)).mul d).mul (a40 ι₀ x (b.zz i))).weaken (by omega)
+  have o:=pay (mul_ne_zero (mul_ne_zero pn (pow_ne_zero _ pn)) wn)
+  rw [vmul ι₀ x (mul_ne_zero pn (pow_ne_zero _ pn)) wn,
+    vmul ι₀ x pn (pow_ne_zero _ pn),vpow ι₀ x pn,pu] at o
+  simp only [zero_mul,add_zero,zero_add,mul_zero] at o
+  unfold v4 mult at o
   omega
 
 theorem odd (e : ∀i j,b.err i j=f.H^3*a.p j*(a.p i)^2*w)
@@ -901,12 +923,18 @@ theorem delta4 {κ E y:K[X]} (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative)
 private theorem delta_arith (h l g e w c n b : ℤ)
     (h0:0≤ h) (h1:h≤1) (g0:0≤ g) (l0:0≤ l) (e0:0≤ e) (w0:0≤ w) (c0:0≤ c) (b0:0≤ b)
     (node:n=h+l)
+    (sharedC:0< c → 0< h → 1≤ w)
     (shared:0< g → 0< h → 3≤ w) (odd:g%2=1 → c=0 → 2≤ w)
-    (base:3*e-2≤ b) (lo:6*g+3*e+4*l-2≤4*n+b)
-    (strong:(6*g+3*e+4*l)%4=0 → 6*g+3*e+4*l≤4*n+b) :
-    6*g+e≤ b+2*w+2*c := by
+    (base:3*e-2≤ b) (lo:6*g+3*e+4*l+3*c-2≤4*n+b)
+    (strong:(6*g+3*e+4*l+3*c)%4=0 → 6*g+3*e+4*l+3*c≤4*n+b) :
+    6*g+e+c≤ b+2*w := by
   by_cases z : g=0
-  · omega
+  · by_cases cpos : 0< c
+    · by_cases hs : 0< h
+      · have := sharedC cpos hs
+        omega
+      omega
+    omega
   by_cases hs : 0< h
   · have := shared (by omega) hs
     omega
@@ -917,37 +945,39 @@ private theorem delta_arith (h l g e w c n b : ℤ)
     have := odd (by omega) (by omega)
     omega
   have ez : e=0 := by omega
-  have mod : (6*g+3*e+4*l)%4=0 := by
-    rw [show 6*g+3*e+4*l=4*(3*(g/2)+l) by omega]
+  have mod : (6*g+3*e+4*l+3*c)%4=0 := by
+    rw [show 6*g+3*e+4*l+3*c=4*(3*(g/2)+l) by omega]
     simp
   have := strong mod
   omega
 
 theorem delta_value {H l g e w c y κ:K[X]} (hl:H*l=Ndom)
     (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative)
-    (dv:g^6*e^3*l^4∣Ndom^3*((g*c)^2*e^3*l*w)+y^4)
+    (dv:g^6*e^3*l^4*c^3∣Ndom^3*((g*c)^2*e^3*l*w)+y^4)
     (n:L κ ((g*c)^2*e^3*l*w)≠0)
+    (sharedC:0< v4 i x c → 0< v4 i x H → 1≤ v4 i x w)
     (shared:0< v4 i x g → 0< v4 i x H → 3≤ v4 i x w)
     (odd:v4 i x g%2=1 → v4 i x c=0 → 2≤ v4 i x w) :
-    6*v4 i x g+v4 i x e≤ v4 i x (L κ ((g*c)^2*e^3*l*w))+2*v4 i x w+2*v4 i x c := by
+    6*v4 i x g+v4 i x e+v4 i x c≤ v4 i x (L κ ((g*c)^2*e^3*l*w))+2*v4 i x w := by
   have hn := left_ne_zero_of_mul (show H*l≠0 by rw [hl];exact ndomN)
   have ln := right_ne_zero_of_mul (show H*l≠0 by rw [hl];exact ndomN)
   have node : v4 i x Ndom=v4 i x H+v4 i x l := by rw [←hl,vmul i x hn ln]
-  have d : At4 i x (Ndom^3*((g*c)^2*e^3*l*w)+y^4) (6*v4 i x g+3*v4 i x e+4*v4 i x l) := by
+  have d : At4 i x (Ndom^3*((g*c)^2*e^3*l*w)+y^4) (6*v4 i x g+3*v4 i x e+4*v4 i x l+3*v4 i x c) := by
     obtain ⟨r,re⟩ := dv
     rw [re]
-    exact (((((a4 i x g).pow 6).mul ((a4 i x e).pow 3)).mul ((a4 i x l).pow 4)).mul
+    exact ((((((a4 i x g).pow 6).mul ((a4 i x e).pow 3)).mul ((a4 i x l).pow 4)).mul ((a4 i x c).pow 3)).mul
       (a40 i x r)).weaken (by omega)
   obtain ⟨lo,more⟩ := delta4 i x mh n d
   have a : At4 i x ((g*c)^2*e^3*l*w) (3*v4 i x e) := by
     exact ((((a40 i x ((g*c)^2)).mul ((a4 i x e).pow 3)).mul (a40 i x l)).mul
       (a40 i x w)).weaken (by omega)
+  have c0 := vnn i x c
   have g0 := vnn i x g
   have e0 := vnn i x e
   have l0 := vnn i x l
   have h1 := vnode i x
   exact delta_arith _ _ _ _ _ _ _ _ (vnn i x H) (by omega) g0 l0 e0 (vnn i x w)
-    (vnn i x c) (vnn i x _) node shared odd (atL i x κ _ a n) lo (more (by omega))
+    (vnn i x c) (vnn i x _) node sharedC shared odd (atL i x κ _ a n) lo (more (by omega))
 end Rank3
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
@@ -978,7 +1008,7 @@ variable {D : KerD45Data}
 
 
 attribute [local irreducible] Ndom
-set_option maxHeartbeats 460000
+set_option maxHeartbeats 1000000
 
 local notation "L₀" => AlgebraicClosure K
 local notation "ι₀" => algebraMap K L₀
@@ -1037,18 +1067,20 @@ theorem denom_cost (x:F) {l g e w c κ:K[X]}
 
 theorem flat_of_cost [IsAlgClosed F] {H l g e w c y κ:K[X]}
     (hl:H*l=Ndom) (kd:κ.natDegree≤0) (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative)
-    (cap:2*e.natDegree+4*c.natDegree+l.natDegree+3*w.natDegree<4*g.natDegree)
-    (dv:g^6*e^3*l^4∣Ndom^3*((g*c)^2*e^3*l*w)+y^4)
+    (cap:2*e.natDegree+c.natDegree+l.natDegree+3*w.natDegree<4*g.natDegree)
+    (dv:g^6*e^3*l^4*c^3∣Ndom^3*((g*c)^2*e^3*l*w)+y^4)
+    (sharedC:∀x:F,0< v4 i x c → 0< v4 i x H → 1≤ v4 i x w)
     (shared:∀x:F,0< v4 i x g → 0< v4 i x H → 3≤ v4 i x w)
     (odd:∀x:F,v4 i x g%2=1 → v4 i x c=0 → 2≤ v4 i x w) :
     L κ ((g*c)^2*e^3*l*w)=0 := by
   by_contra ne
   let E := (g*c)^2*e^3*l*w
-  let S := (g.map i).roots.toFinset ∪ (e.map i).roots.toFinset
-  have b := Finset.sum_le_sum (s:=S) (fun x _ => delta_value i x hl mh dv ne (shared x) (odd x))
+  let S := (g.map i).roots.toFinset ∪ (e.map i).roots.toFinset ∪ (c.map i).roots.toFinset
+  have b := Finset.sum_le_sum (s:=S) (fun x _ => delta_value i x hl mh dv ne (sharedC x) (shared x) (odd x))
   rw [Finset.sum_add_distrib,Finset.sum_add_distrib,Finset.sum_add_distrib,
-      ←Finset.mul_sum,←Finset.mul_sum,←Finset.mul_sum,
-      vFull i g S Finset.subset_union_left,vFull i e S Finset.subset_union_right] at b
+      ←Finset.mul_sum,←Finset.mul_sum,
+      vFull i g S (Finset.subset_union_left.trans Finset.subset_union_left),
+      vFull i e S (Finset.subset_union_right.trans Finset.subset_union_left),vFull i c S Finset.subset_union_right] at b
   have kl := vSum i (L κ E) S
   have kw := vSum i w S
   have kc := vSum i c S
@@ -1072,13 +1104,14 @@ theorem flat_of_cost [IsAlgClosed F] {H l g e w c y κ:K[X]}
 theorem rank3_impossible [IsAlgClosed F] {H l g e w c y κ:K[X]}
     (hl:H*l=Ndom) (gn:g≠0) (en:e≠0) (wn:w≠0) (cn:c≠0)
     (kd:κ.natDegree≤0) (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative)
-    (cap:2*e.natDegree+4*c.natDegree+l.natDegree+3*w.natDegree<4*g.natDegree)
+    (cap:2*e.natDegree+c.natDegree+l.natDegree+3*w.natDegree<4*g.natDegree)
     (wide:e.natDegree+c.natDegree+l.natDegree+w.natDegree<2*(denominator e).natDegree)
-    (dv:g^6*e^3*l^4∣Ndom^3*((g*c)^2*e^3*l*w)+y^4)
+    (dv:g^6*e^3*l^4*c^3∣Ndom^3*((g*c)^2*e^3*l*w)+y^4)
+    (sharedC:∀x:F,0< v4 i x c → 0< v4 i x H → 1≤ v4 i x w)
     (shared:∀x:F,0< v4 i x g → 0< v4 i x H → 3≤ v4 i x w)
     (odd:∀x:F,v4 i x g%2=1 → v4 i x c=0 → 2≤ v4 i x w) : False := by
   have ln := right_ne_zero_of_mul (show H*l≠0 by rw [hl];exact ndomN)
-  have z := flat_of_cost i hl kd mh cap dv shared odd
+  have z := flat_of_cost i hl kd mh cap dv sharedC shared odd
   let S := ((denominator e).map i).roots.toFinset
   have d := Finset.sum_le_sum (s:=S) (fun x _ => denom_cost i x ln gn en wn cn z (odd x))
   rw [←Finset.mul_sum,Finset.sum_add_distrib,Finset.sum_add_distrib,Finset.sum_add_distrib,
@@ -1093,14 +1126,20 @@ end Rank3
 theorem rank3_value47 (H l g e w c y κ : K[X])
     (hl:H*l=Ndom) (gn:g≠0) (en:e≠0) (wn:w≠0) (cn:c≠0)
     (kd:κ.natDegree≤0) (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative)
-    (cap:2*e.natDegree+4*c.natDegree+l.natDegree+3*w.natDegree<4*g.natDegree)
+    (cap:2*e.natDegree+c.natDegree+l.natDegree+3*w.natDegree<4*g.natDegree)
     (wide:e.natDegree+c.natDegree+l.natDegree+w.natDegree<2*(denominator e).natDegree)
-    (dv:g^6*e^3*l^4∣Ndom^3*((g*c)^2*e^3*l*w)+y^4)
+    (dv:g^6*e^3*l^4*c^3∣Ndom^3*((g*c)^2*e^3*l*w)+y^4)
+    (sharedC:∀x:L₀,0< rootMultiplicity x (c.map ι₀) → 0< rootMultiplicity x (H.map ι₀) →
+      1≤ rootMultiplicity x (w.map ι₀))
     (shared:∀x:L₀,0< rootMultiplicity x (g.map ι₀) → 0< rootMultiplicity x (H.map ι₀) →
       3≤ rootMultiplicity x (w.map ι₀))
     (odd:∀x:L₀,rootMultiplicity x (g.map ι₀)%2=1 → rootMultiplicity x (c.map ι₀)=0 →
       2≤ rootMultiplicity x (w.map ι₀)) : False := by
-  refine Rank3.rank3_impossible ι₀ hl gn en wn cn kd mh cap wide dv ?_ ?_
+  refine Rank3.rank3_impossible ι₀ hl gn en wn cn kd mh cap wide dv ?_ ?_ ?_
+  · intro x
+    have := sharedC x
+    unfold v4 mult
+    omega
   · intro x
     have := shared x
     unfold v4 mult

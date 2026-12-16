@@ -78,7 +78,7 @@ theorem op_eval_at_root (a κ J : K[X]) (x : K) (hx : a.eval x=0) :
   simp [op,hx]
 
 theorem op_degree (a κ J : K[X]) (T D : ℕ)
-    (ha : a.natDegree≤T) (hk : κ.natDegree≤0) (hJ : J.natDegree≤D) :
+    (ha : a.natDegree≤ T) (hk : κ.natDegree≤0) (hJ : J.natDegree≤ D) :
     (op a κ J).natDegree≤2*T+D := by
   have ad := (natDegree_derivative_le a).trans (Nat.sub_le _ _) |>.trans ha
   have hd := (natDegree_hasseDeriv_le a 2).trans (Nat.sub_le _ _) |>.trans ha
@@ -87,7 +87,7 @@ theorem op_degree (a κ J : K[X]) (T D : ℕ)
   have a2 := natDegree_pow_le_of_le 2 ha
   have k2 : (κ*a^2).natDegree≤2*T := natDegree_mul_le.trans (by omega)
   have ka : (κ*a*a.derivative).natDegree≤2*T := by
-    have aa : (κ*a).natDegree≤T := natDegree_mul_le.trans (by omega)
+    have aa : (κ*a).natDegree≤ T := natDegree_mul_le.trans (by omega)
     exact natDegree_mul_le.trans (by omega)
   have mul1 : (a*a.derivative).natDegree≤2*T := natDegree_mul_le.trans (by omega)
   have mul2 : (a*hasseDeriv 2 a).natDegree≤2*T := natDegree_mul_le.trans (by omega)
@@ -201,10 +201,10 @@ theorem op_local_dvd (a b c δ B M κ : K[X]) (hκ : hasseDeriv 2 M=κ*M.derivat
 plane sites contribute four spatial roots, including zeros of the syzygy
 denominator. The degree budget comes from the native syzygy estimates. -/
 theorem op_zero_band (a b c δ B M κ : K[X]) (hκ : hasseDeriv 2 M=κ*M.derivative)
-    (δflat : δ.derivative=0) (good : Finset K) (y : K→K) (l e : ℕ)
+    (δflat : δ.derivative=0) (good : Finset K) (y : K→ K) (l e : ℕ)
     (count : good.card+l=2097152) (low : e+2*l≤537845)
     (aDeg : a.natDegree≤268925) (bDeg : b.natDegree≤2366075) (cDeg : c.natDegree≤4463225)
-    (δDeg : δ.natDegree≤e) (BDeg : B.natDegree≤1048575+e)
+    (δDeg : δ.natDegree≤ e) (BDeg : B.natDegree≤1048575+e)
     (MDeg : M.natDegree≤2097152) (kDeg : κ.natDegree≤0)
     (dom : ∀ x∈good,M.eval x=0)
     (plane : ∀ x∈good,B.eval x=δ.eval x*y x)
@@ -306,7 +306,7 @@ theorem exterior_quadratic (a b c δ B M κ : K[X]) (x : K)
 /-- The slope-free value at the chosen exterior ordinate follows from the
 same syzygy whenever the slope fibre vanishes there. -/
 theorem exterior_slope_free {ι : Type*} [Fintype ι]
-    (h p : ι→K[X]) (ex : ι→ℕ) (δ B : K[X]) (x : K) (denom : δ.eval x≠0)
+    (h p : ι→ K[X]) (ex : ι→ℕ) (δ B : K[X]) (x : K) (denom : δ.eval x≠0)
     (syzygy : ∀ i,(h i*B).derivative=δ*p i)
     (slope : (∑ i,(h i).eval x*(B.eval x/δ.eval x)^(ex i))=0) :
     (∑ i,((p i).eval x+(h i).derivative.eval x*(B.eval x/δ.eval x))*
@@ -340,7 +340,7 @@ local notation (priority := high) "X" => Polynomial.X
 variable {K : Type*} [Field K] [CharP K 2]
 
 theorem flat_roots_card (g : K[X]) (gn : g≠0) (flat : g.derivative=0) :
-    g.roots.toFinset.card≤g.natDegree/2 := by
+    g.roots.toFinset.card≤ g.natDegree/2 := by
   have prod : (∏ x∈g.roots.toFinset,(X-C x)^2)∣g := by
     apply Finset.prod_dvd_of_coprime
     · intro x _ z _ ne
@@ -373,11 +373,11 @@ theorem denominator_factor (a : K[X]) (an : a≠0) :
 
 theorem simple_roots_of_factorization (a D g d : K[X]) (an : a≠0) (Dn : D≠0)
     (gn : g≠0) (dn : d≠0) (flat : g.derivative=0) (fact : g*d=a) (cop : IsCoprime d d.derivative)
-    (T H : ℕ) (aDeg : a.natDegree≤T) (DDeg : D.natDegree≤H)
+    (T H : ℕ) (aDeg : a.natDegree≤ T) (DDeg : D.natDegree≤ H)
     (split : d.Splits) :
-    ∃ S : Finset K,d.natDegree-(T-d.natDegree)/2-H≤S.card ∧
+    ∃ S : Finset K,d.natDegree-(T-d.natDegree)/2-H≤ S.card ∧
       ∀ x∈S,a.eval x=0 ∧ a.derivative.eval x≠0 ∧ D.eval x≠0 := by
-  have gt : g.natDegree≤T-d.natDegree := by
+  have gt : g.natDegree≤ T-d.natDegree := by
     have e := congrArg natDegree fact
     rw [natDegree_mul gn (show d≠0 from dn)] at e
     omega
@@ -399,7 +399,7 @@ theorem simple_roots_of_factorization (a D g d : K[X]) (an : a≠0) (Dn : D≠0)
   have count := (Finset.card_le_card covering).trans (Finset.card_union_le _ _)
   rw [dcard] at count
   refine ⟨S,?_,?_⟩
-  · change d.natDegree-(T-d.natDegree)/2-H≤S.card
+  · change d.natDegree-(T-d.natDegree)/2-H≤ S.card
     omega
   intro x hx
   obtain ⟨dr,notBad⟩ := Finset.mem_sdiff.mp hx

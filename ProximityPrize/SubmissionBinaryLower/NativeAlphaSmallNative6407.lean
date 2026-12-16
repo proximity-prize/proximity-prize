@@ -1,4 +1,4 @@
--- Serialize large native proofs.
+-- Check the largest proofs in sequence.
 import ProximityPrize.SubmissionBinaryLower.GroupOfBetaKernelNativeFrobenius
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaFirstDeep6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaCompanion6407
@@ -97,14 +97,14 @@ private theorem source_coprime_den {F : Type*} [Field F] (c n d : F[X])
 
 private theorem left_of_three_terms (x : L) {a b c v : G}
     (an : a≠0) (bn : b≠0) (cn : c≠0)
-    (eq : v=a+b+c) (n : ℤ) (vv : v=0 ∨ n≤ord x v) :
-    min n (min (ord x b) (ord x c))≤ord x a := by
+    (eq : v=a+b+c) (n : ℤ) (vv : v=0 ∨ n≤ ord x v) :
+    min n (min (ord x b) (ord x c))≤ ord x a := by
   have same : a=v+(b+c) := by
     rw [eq]
     linear_combination -(b+c)*CharTwo.two_eq_zero (R:=G)
   have nz : v+(b+c)≠0 := fun z => an (same.trans z)
   have tot := general_ord_add_lower x nz vv
-    (show b+c=0 ∨ min (ord x b) (ord x c)≤ord x (b+c) from by
+    (show b+c=0 ∨ min (ord x b) (ord x c)≤ ord x (b+c) from by
       by_cases h : b+c=0
       · exact Or.inl h
       · exact Or.inr (min_le_ord_add x bn cn h))
@@ -239,7 +239,7 @@ theorem native_alpha_small_power_place {D : KerD45Data} {s : KerD45Syzygy D}
       simpa only [f₂,WP,map_mul,map_pow] using congrArg ext (A.cross_eq B)
     intro zero
     exact ((_root_.map_ne_zero ext).mpr Pn) (by rw [pEq,zero,zero_pow (by decide),mul_zero])
-  have pO' : P=0 ∨ (m+1)/2+(e-i)≤ord x P := by simpa only [add_sub_assoc] using pO
+  have pO' : P=0 ∨ (m+1)/2+(e-i)≤ ord x P := by simpa only [add_sub_assoc] using pO
   obtain ⟨l₀,b₀,_⟩ := A.shifted_odd_plane_equations qn y
   have line : Q₀*V+P=M*a*(γ*R₀)^2 := by
     simpa only [Q₀,V,P,M,a,γ,R₀,map_add,map_mul,map_pow] using congrArg ext l₀
@@ -255,24 +255,24 @@ theorem native_alpha_small_power_place {D : KerD45Data} {s : KerD45Syzygy D}
     rw [me] at abO
     unfold α h
     linarith only [abO]
-  have k0 : 2*((m+1)/2)-2*i≤ord x (ext (nativeDeterminantValue p q r))-4*c := by
-    change 2*((m+1)/2)-2*i+4*c≤ord x (ext (nativeDeterminantValue p q r)) at kC
+  have k0 : 2*((m+1)/2)-2*i≤ ord x (ext (nativeDeterminantValue p q r))-4*c := by
+    change 2*((m+1)/2)-2*i+4*c≤ ord x (ext (nativeDeterminantValue p q r)) at kC
     linarith only [kC]
   have i0 : 0 ≤ i := by
     change 0 ≤ squarePolarAllowance D x
     rcases site with ⟨_,h⟩ | ⟨_,h⟩ | ⟨_,h⟩ <;> rw [h] <;> decide
-  have ul : max 0 (-ord x (ext (nativeShiftedQuotient s q r)))≤max 0 (2*m-ord x Q₀)+2*i :=
+  have ul : max 0 (-ord x (ext (nativeShiftedQuotient s q r)))≤ max 0 (2*m-ord x Q₀)+2*i :=
     max_le (add_nonneg (le_max_left _ _) (mul_nonneg (by decide) i0)) uC
   have loc₀ : Ndom*A.layer.den^4=(C A.gamma)^4*A.Y+A.G^4 := A.layer.locator
   have loc₁ : Ndom*B.den^4=(C A.gamma)^4*alphaY (C A.eta) B.num B.den+(A.secondG B)^4 := B.locator
   have yroot (en : e=1) :
-      ord x yf=(if 0<ord x g then 1 else 0) ∧ ord x Y₁=(if 0<ord x G₁ then 1 else 0) :=
+      ord x yf=(if 0< ord x g then 1 else 0) ∧ ord x Y₁=(if 0< ord x G₁ then 1 else 0) :=
     ⟨node_source_order x A.gamma A.gamma_ne A.layer.den A.Y A.G yp
       (fun z => gn (by dsimp only [g]; rw [z,map_zero,map_zero])) loc₀ (me.trans en),
      node_source_order x A.gamma A.gamma_ne B.den _ _ y1p g₁n loc₁ (me.trans en)⟩
   have dc := coprime_orders x (alphaY (C A.eta) B.num B.den) B.den y1p.ne_zero B.den_ne
     (source_coprime_den _ _ _ B.coprime)
-  have zunit : 0<ord x zd → ord x Y₁=0 := by
+  have zunit : 0< ord x zd → ord x Y₁=0 := by
     change ord x Y₁=0 ∨ ord x zd=0 at dc
     intro ht
     exact dc.resolve_right (ne_of_gt ht)
@@ -286,12 +286,12 @@ theorem native_alpha_small_power_place {D : KerD45Data} {s : KerD45Syzygy D}
     simp only [map_add,map_mul] at h
     change γ*WP=g*zd+G₁*yd at h
     linear_combination -h-G₁*yd*CharTwo.two_eq_zero (R:=G)
-  have tr : min (ord x WP) (ord x G₁+ord x yd)≤ord x g+ord x zd := by
+  have tr : min (ord x WP) (ord x G₁+ord x yd)≤ ord x g+ord x zd := by
     have nz : γ*WP+G₁*yd≠0 := fun z => mul_ne_zero gn zdN (cross.trans z)
     have h := min_le_ord_add x (mul_ne_zero γN WPn) (mul_ne_zero G₁n ydN) nz
     rwa [←cross,ord_mul x γN WPn,ord_mul x G₁n ydN,ord_mul x gn zdN,γ0,zero_add] at h
   have separate (neq : 4*ord x R₀≠e+4*ord x T₀) :
-      -piBound≤4*ord x R₀ ∧ -piBound≤e+4*ord x T₀ := by
+      -piBound≤4*ord x R₀ ∧ -piBound≤ e+4*ord x T₀ := by
     have a₀ : ord x (R₀^4)=4*ord x R₀ := by rw [ord_pow x Rne] <;> rfl
     have b₀ : ord x (M*T₀^4)=e+4*ord x T₀ := by
       rw [ord_mul x MN (pow_ne_zero 4 Tne),ord_pow x Tne,me] <;> rfl
@@ -315,7 +315,7 @@ theorem native_alpha_small_power_place {D : KerD45Data} {s : KerD45Syzygy D}
     have e := (div_eq_iff aN).mp eq
     rw [Wform] at e
     linear_combination e
-  have minBound (hm : 0<m) :
+  have minBound (hm : 0< m) :
       min (3*(e-i)) (min (e+2*(e-i)+h-2*m) (α+3*e+ord x Y₁+4*(ord x R₀-ord x G₁)))≤
         α+4*(e-i)-4*m := by
     obtain ⟨vn,vo⟩ := positive hm

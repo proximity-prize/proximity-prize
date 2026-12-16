@@ -893,7 +893,7 @@ private theorem native_terminal_loss_E_place_6430
     (cap : ∀ i,D.k i≤3)
     (primitive : ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
-    (j : ℕ) (level : 4≤j) (J e : K[X]) (Jn : J≠0) (en : e≠0)
+    (j : ℕ) (level : 4≤ j) (J e : K[X]) (Jn : J≠0) (en : e≠0)
     (gPow : A.secondG B=J^(2^j)) (dPow : B.den=e^(2^j))
     (C₄ root : G) (cPow : C₄^4=ext (A.terminalV B)*ext data.S*ext (A.terminalY B))
     (ratioPow : wall1NormalizedV A B j e C₄=root^(2^(j-4))) (x : L) :

@@ -74,14 +74,14 @@ theorem second (z:K) (h:z∈l.V) :
   simp only [mul_pow,add_pow_char _ _ 2]
   ring
 
-def μ (u v w a:Fin 4→K[X]) :=
+def μ (u v w a:Fin 4→ K[X]) :=
     (Matrix.of fun j:Fin 4=> ![a j,u j,v j,w j]).det
 
-theorem μd (u v w a:Fin 4→K[X])
-    (ud:∀j,(u j).natDegree≤1928) (vd:∀j,(v j).natDegree≤1928)
-    (wd:∀j,(w j).natDegree≤1928) (ad:∀j,(a j).natDegree≤152567) :
-    (μ u v w a).natDegree≤159000 := by
-  apply (det_degree _ ![152567,1928,1928,1928] ?_).trans (by decide)
+theorem μd (u v w a:Fin 4→ K[X])
+    (ud:∀j,(u j).natDegree≤7444) (vd:∀j,(v j).natDegree≤7444)
+    (wd:∀j,(w j).natDegree≤7444) (ad:∀j,(a j).natDegree≤160336) :
+    (μ u v w a).natDegree≤182668 := by
+  apply (det_degree _ ![160336,7444,7444,7444] ?_).trans (by decide)
   intro j k
   fin_cases k <;> simp
   · exact ad j
@@ -89,13 +89,13 @@ theorem μd (u v w a:Fin 4→K[X])
   · exact vd j
   · exact wd j
 
-theorem μlin (u v w a a':Fin 4→K[X]) (A B Cx E G t:K[X])
+theorem μlin (u v w a a':Fin 4→ K[X]) (A B Cx E G t:K[X])
     (tn:t≠0)
     (e:∀j,t^2∣A*u j+B*v j+Cx*w j+(t*E)*a j+(t*G)*a' j) :
     t∣μ u v w a*E+μ u v w a'*G := by
   choose h eq using e
   let R:=Matrix.of fun j:Fin 4=> ![a j,u j,v j,w j]
-  have mm (y:Fin 4→K[X]) : (R.updateCol 0 y).det=μ u v w y := by
+  have mm (y:Fin 4→ K[X]) : (R.updateCol 0 y).det=μ u v w y := by
     unfold μ
     congr 1;ext j k : 1
     fin_cases k <;> simp [R]
@@ -170,25 +170,25 @@ structure Orth (g:s.Square) (p:Parts (s:=s) r) (m n:K[X]) : Prop where
   bb : m*p.B 0+n*p.B 1=0
   ff : m*p.A 0+n*p.A 1=0
 
-def X0 (w:Fin 4→K) (j:Fin 4) := l.L (w j)^2
-def X1 (w:Fin 4→K) (j:Fin 4) := C ((w j)^q)^2*l.L (w j)^2
-def X2 (w:Fin 4→K) (j:Fin 4) := C ((w j)^q)^4*l.L (w j)^2
-def P0 (w:Fin 4→K) (j:Fin 4) := b.m (w j)
-def P1 (w:Fin 4→K) (j:Fin 4) := C ((w j)^q)*b.m (w j)
+def X0 (w:Fin 4→ K) (j:Fin 4) := l.L (w j)^2
+def X1 (w:Fin 4→ K) (j:Fin 4) := C ((w j)^q)^2*l.L (w j)^2
+def X2 (w:Fin 4→ K) (j:Fin 4) := C ((w j)^q)^4*l.L (w j)^2
+def P0 (w:Fin 4→ K) (j:Fin 4) := b.m (w j)
+def P1 (w:Fin 4→ K) (j:Fin 4) := C ((w j)^q)*b.m (w j)
 
-def m0 (w:Fin 4→K) (c:Fin 4→K[X]) := μ (l.X0 w) (l.X1 w) c (P0 (b:=b) w)
-def m1 (w:Fin 4→K) (c:Fin 4→K[X]) := μ (l.X0 w) (l.X1 w) c (P1 (b:=b) w)
+def m0 (w:Fin 4→ K) (c:Fin 4→ K[X]) := μ (l.X0 w) (l.X1 w) c (P0 (b:=b) w)
+def m1 (w:Fin 4→ K) (c:Fin 4→ K[X]) := μ (l.X0 w) (l.X1 w) c (P1 (b:=b) w)
 
-theorem orth (w:Fin 4→K) (hw:∀j,w j∈l.V) (c:Fin 4→K[X])
-    (cd:∀j,(c j).natDegree≤1928) (ci:∀j,l.u2*c j=l.u2*l.X2 w j) :
+theorem orth (w:Fin 4→ K) (hw:∀j,w j∈l.V) (c:Fin 4→ K[X])
+    (cd:∀j,(c j).natDegree≤7444) (ci:∀j,l.u2*c j=l.u2*l.X2 w j) :
     Orth g p (l.m0 w c) (l.m1 w c) := by
-  have x0 (j:Fin 4) : (l.X0 w j).natDegree≤1928 := by
+  have x0 (j:Fin 4) : (l.X0 w j).natDegree≤7444 := by
     unfold X0;rw [natDegree_pow];have :=l.ld _ (hw j);omega
-  have x1 (j:Fin 4) : (l.X1 w j).natDegree≤1928 := by
+  have x1 (j:Fin 4) : (l.X1 w j).natDegree≤7444 := by
     apply natDegree_mul_le.trans
     rw [natDegree_pow,natDegree_C,natDegree_pow];have:=l.ld _ (hw j);omega
-  have p0 (j:Fin 4) : (P0 (b:=b) w j).natDegree≤152567 := b.mdg (l.sub (hw j))
-  have p1 (j:Fin 4) : (P1 (b:=b) w j).natDegree≤152567 := by
+  have p0 (j:Fin 4) : (P0 (b:=b) w j).natDegree≤160336 := b.mdg (l.sub (hw j))
+  have p1 (j:Fin 4) : (P1 (b:=b) w j).natDegree≤160336 := by
     apply natDegree_mul_le.trans
     rw [natDegree_C,zero_add];exact p0 j
   have md:=μd _ _ c _ x0 x1 cd p0
@@ -201,7 +201,7 @@ theorem orth (w:Fin 4→K) (hw:∀j,w j∈l.V) (c:Fin 4→K[X])
   have e:=p.vanish g (b.row _ (l.sub (hw 0))) _ _ md nd h
   exact ⟨h,e.1,e.2⟩
 
-theorem orth_std (w:Fin 4→K) (hw:∀j,w j∈l.V) :
+theorem orth_std (w:Fin 4→ K) (hw:∀j,w j∈l.V) :
     Orth g p (l.m0 w (l.X2 w)) (l.m1 w (l.X2 w)) := by
   refine l.orth w hw _ ?_ (fun _=>rfl)
   intro j
@@ -262,9 +262,9 @@ variable {g : s.Square} {p : Parts (s:=s) r} (b : Batch g p i)
 namespace Pen
 variable {b : Batch g p i} (l : Pen b)
 
-def mask : Fin 4→K[X] := ![0,0,0,1]
+def mask : Fin 4→ K[X] := ![0,0,0,1]
 
-theorem minor (u v a:Fin 4→K[X]) :
+theorem minor (u v a:Fin 4→ K[X]) :
     μ u v mask a =
     a 0*(u 1*v 2-u 2*v 1)+a 1*(u 2*v 0-u 0*v 2)+a 2*(u 0*v 1-u 1*v 0) := by
   let R:=Matrix.of fun j:Fin 4=> ![a j,u j,v j,mask j]
@@ -287,9 +287,9 @@ def Rz (z:K) := b.m z*p.BB z
 theorem interpolate3 (k:l.a1=0 ∧ l.c1=0)
    {z y v:K} (hz:z∈l.V) (hy:y∈l.V) (hv:v∈l.V) :
    Rz (b:=b) z*l.weight y v+Rz (b:=b) y*l.weight v z+Rz (b:=b) v*l.weight z y=0 := by
-  let w:Fin 4→K:=![z,y,v,z]
+  let w:Fin 4→ K:=![z,y,v,z]
   have hw (j:Fin 4) : w j∈l.V := by fin_cases j <;> simp [w,hz,hy,hv]
-  have md (j:Fin 4) : (mask j).natDegree≤1928 := by fin_cases j <;> simp [mask]
+  have md (j:Fin 4) : (mask j).natDegree≤7444 := by fin_cases j <;> simp [mask]
   have zero : l.u2=0 := by simp [u2,k.1,k.2]
   have eq:=(l.orth w hw mask md (by simp [zero])).bb
   rw [m0,m1,minor,minor] at eq
@@ -370,7 +370,7 @@ def cross (z y:K) := b.A z*b.β y-b.A y*b.β z
 
 theorem cross_degree {z y:K} (hz:z∈b.W) (hy:y∈b.W)
     (le:(b.β y).natDegree≤(b.β z).natDegree) :
-    (b.cross z y).natDegree ≤ 75600+(b.β z).natDegree := by
+    (b.cross z y).natDegree ≤ 77554+(b.β z).natDegree := by
   have e : b.cross z y=b.u z*b.β y-b.u y*b.β z := by
     rw [cross,b.au hz,b.au hy];ring
   rw [e]
@@ -498,7 +498,7 @@ variable {f} (s : f.Span47)
 namespace Six47
 variable {n:ℕ}
 
-theorem unit_vander (x : Fin n→K[X]) (dist:∀i j,i≠j → IsUnit (x i-x j)) :
+theorem unit_vander (x : Fin n→ K[X]) (dist:∀i j,i≠j → IsUnit (x i-x j)) :
     IsUnit (vandermonde x).det := by
   rw [det_vandermonde]
   apply IsUnit.prod_univ_iff.mpr
@@ -507,8 +507,8 @@ theorem unit_vander (x : Fin n→K[X]) (dist:∀i j,i≠j → IsUnit (x i-x j)) 
   intro j hj
   exact dist j i (ne_of_gt (Finset.mem_Ioi.mp hj))
 
-theorem vander_dvd {x : Fin n→K[X]} (dist:∀i j,i≠j → IsUnit (x i-x j))
-    (p:Fin n→K[X]) (T G:K[X])
+theorem vander_dvd {x : Fin n→ K[X]} (dist:∀i j,i≠j → IsUnit (x i-x j))
+    (p:Fin n→ K[X]) (T G:K[X])
     (h:∀i,T∣G*((vandermonde x) i ⬝ᵥ p)) (j:Fin n) : T∣G*p j := by
   choose b e using h
   let V (k:Fin n) := G*p k
@@ -527,24 +527,24 @@ theorem vander_dvd {x : Fin n→K[X]} (dist:∀i j,i≠j → IsUnit (x i-x j))
   exact (unit_vander x dist).dvd_mul_left.mp dvd
 
 def pick (i:Fin 3) : Fin 6 := ⟨i.val,by omega⟩
-def sq (x:Fin 6→K[X]) (i:Fin 3) := x (pick i)^2
-def mass (l:Fin 6→K[X]) := ∏i:Fin 3,l (pick i)^2
-def pivot (x l:Fin 6→K[X]) := mass l*(vandermonde (sq x)).det
+def sq (x:Fin 6→ K[X]) (i:Fin 3) := x (pick i)^2
+def mass (l:Fin 6→ K[X]) := ∏i:Fin 3,l (pick i)^2
+def pivot (x l:Fin 6→ K[X]) := mass l*(vandermonde (sq x)).det
 
-def vec (x l m:Fin 6→K[X]) (i:Fin 6) : Fin 4 → K[X] :=
+def vec (x l m:Fin 6→ K[X]) (i:Fin 6) : Fin 4 → K[X] :=
   ![m i,l i^2,x i^2*l i^2,x i^4*l i^2]
 
-def table (x l m:Fin 6→K[X]) : Matrix (Fin 4) (Fin 4) K[X] :=
+def table (x l m:Fin 6→ K[X]) : Matrix (Fin 4) (Fin 4) K[X] :=
   Matrix.of ![![1,0,0,0],vec x l m 0,vec x l m 1,vec x l m 2]
 
-def co (x l m:Fin 6→K[X]) := (table x l m).transpose.adjugate 0
+def co (x l m:Fin 6→ K[X]) := (table x l m).transpose.adjugate 0
 
 private theorem update_eq (A : Matrix (Fin 4) (Fin 4) K[X]) (i : Fin 4) (r : Fin 4 → K[X]) :
     (A.updateRow i r).det = (A.transpose.adjugate i) ⬝ᵥ r := by
   rw [←cramer_transpose_apply,cramer_eq_adjugate_mulVec]
   rfl
 
-theorem pivot_eq (x l m:Fin 6→K[X]) : co x l m 0=pivot x l := by
+theorem pivot_eq (x l m:Fin 6→ K[X]) : co x l m 0=pivot x l := by
   let A := table x l m
   have a : A.det=co x l m 0 := by
     have e := update_eq A 0 (A 0)
@@ -565,12 +565,12 @@ theorem pivot_eq (x l m:Fin 6→K[X]) : co x l m 0=pivot x l := by
   rw [e0,e1,e2,e3,s,Matrix.det_mul,Matrix.det_diagonal]
   simp [pivot,mass]
 
-def trial (i:Fin 6) : Fin 4→Fin 6 := ![i,0,1,2]
-def eval3 (c:Fin 4→K[X]) (x:K[X]) := c 1+c 2*x^2+c 3*x^4
-def value (x l m:Fin 6→K[X]) (i:Fin 6) :=
+def trial (i:Fin 6) : Fin 4→ Fin 6 := ![i,0,1,2]
+def eval3 (c:Fin 4→ K[X]) (x:K[X]) := c 1+c 2*x^2+c 3*x^4
+def value (x l m:Fin 6→ K[X]) (i:Fin 6) :=
   pivot x l*m i+l i^2*eval3 (co x l m) (x i)
 
-theorem value_eq (x l m:Fin 6→K[X]) (i:Fin 6) :
+theorem value_eq (x l m:Fin 6→ K[X]) (i:Fin 6) :
     (Matrix.of fun k:Fin 4=>vec x l m (trial i k)).det=value x l m i := by
   have eq : (Matrix.of fun k:Fin 4=>vec x l m (trial i k))=
       (table x l m).updateRow 0 (vec x l m i) := by
@@ -581,7 +581,7 @@ theorem value_eq (x l m:Fin 6→K[X]) (i:Fin 6) :
   simp [dotProduct,Fin.sum_univ_four,vec,value,eval3,pivot_eq]
   ring
 
-theorem value_zero (x l m:Fin 6→K[X]) (i:Fin 6) (h:i.val<3) :
+theorem value_zero (x l m:Fin 6→ K[X]) (i:Fin 6) (h:i.val<3) :
     value x l m i=0 := by
   rw [←value_eq]
   fin_cases i <;> norm_num at h
@@ -632,31 +632,31 @@ namespace Span47
 variable {f} (s : f.Span47)
 namespace Six47
 
-def tail (l:Fin 6→K[X]) := l 3^2*l 4^2*l 5^2
-def poly (x l m:Fin 6→K[X]) : Fin 6 → K[X] :=
+def tail (l:Fin 6→ K[X]) := l 3^2*l 4^2*l 5^2
+def poly (x l m:Fin 6→ K[X]) : Fin 6 → K[X] :=
   let a:=co x l m
   let b:=co x l (fun i=>x i*m i)
   ![-b 1,a 1,-b 2,a 2,-b 3,a 3]
 
-theorem combine (x l m:Fin 6→K[X]) (i:Fin 6) :
+theorem combine (x l m:Fin 6→ K[X]) (i:Fin 6) :
     (l i)^2*((vandermonde x) i ⬝ᵥ poly x l m)=
       x i*value x l m i - value x l (fun k=>x k*m k) i := by
   simp [poly,vandermonde_apply,dotProduct,Fin.sum_univ_succ,value,eval3]
   ring
 
-theorem tail_dvd (l:Fin 6→K[X]) (i:Fin 6) (h:¬i.val<3) :
+theorem tail_dvd (l:Fin 6→ K[X]) (i:Fin 6) (h:¬i.val<3) :
     (l i)^2∣tail l := by
   fin_cases i <;> norm_num at h
   · exact dvd_mul_of_dvd_left (dvd_mul_right _ _) _
   · exact dvd_mul_of_dvd_left (dvd_mul_left _ _) _
   · exact dvd_mul_left _ _
 
-theorem mass_tail (l:Fin 6→K[X]) :
+theorem mass_tail (l:Fin 6→ K[X]) :
     (∏i,l i)^2=mass l*tail l := by
   simp [Fin.prod_univ_succ,mass,tail,pick]
   ring
 
-theorem interpolate (x l m:Fin 6→K[X]) (T G:K[X])
+theorem interpolate (x l m:Fin 6→ K[X]) (T G:K[X])
     (dist:∀i j,i≠j → IsUnit (x i-x j)) (ln:∀i,l i≠0)
     (h0:∀i,T∣G*value x l m i)
     (h1:∀i,T∣G*value x l (fun k=>x k*m k) i) :
@@ -689,11 +689,11 @@ theorem interpolate (x l m:Fin 6→K[X]) (T G:K[X])
 end Six47
 open Six47
 
-theorem ab_six47 (hq:q=1∨q=2) (z:Fin 6→K) (inj:Function.Injective z)
-    (m l:Fin 6→K[X]) (T G:K[X])
-    (d0:∀w:Fin 4→Fin 6,T∣G*(Matrix.of fun i:Fin 4=>
+theorem ab_six47 (hq:q=1∨q=2) (z:Fin 6→ K) (inj:Function.Injective z)
+    (m l:Fin 6→ K[X]) (T G:K[X])
+    (d0:∀w:Fin 4→ Fin 6,T∣G*(Matrix.of fun i:Fin 4=>
       ![m (w i),l (w i)^2,C ((z (w i))^q)^2*l (w i)^2,C ((z (w i))^q)^4*l (w i)^2]).det)
-    (d1:∀w:Fin 4→Fin 6,T∣G*(Matrix.of fun i:Fin 4=>
+    (d1:∀w:Fin 4→ Fin 6,T∣G*(Matrix.of fun i:Fin 4=>
       ![C ((z (w i))^q)*m (w i),l (w i)^2,C ((z (w i))^q)^2*l (w i)^2,
       C ((z (w i))^q)^4*l (w i)^2]).det) :
     T∣G*m 0*(∏i:Fin 6,l i)^2 := by
@@ -794,10 +794,10 @@ theorem pierce (hq:q=1∨q=2) {z y v:K} (hz:z∈l.V) (hy:y∈l.V) (hv:v∈l.V)
 
 theorem six (hq:q=1∨q=2) {z y v:K} (hz:z∈l.V) (hy:y∈l.V) (hv:v∈l.V)
     (vy:y≠v) (vz:v≠z) (Q:K[X]) (ok:Q=p.FF z∨Q=p.dd g z)
-    (w:Fin 6→K) (hw:∀j,w j∈l.V) (inj:Function.Injective w) :
+    (w:Fin 6→ K) (hw:∀j,w j∈l.V) (inj:Function.Injective w) :
     g.t∣b.cross z y*b.m (w 0)*(l.L v*(∏j:Fin 6,l.L (w j)))^2*Q := by
   let G:=b.cross z y*l.L v^2*Q
-  have e (k:Fin 4→Fin 6) := l.pierce hq hz hy hv vy vz Q ok _ _
+  have e (k:Fin 4→ Fin 6) := l.pierce hq hz hy hv vy vz Q ok _ _
     (l.orth_std (fun j=>w (k j)) (fun j=>hw _))
   have s:=ab_six47 hq w inj (fun j=>b.m (w j)) (fun j=>l.L (w j)) g.t G
     (fun k=>(e k).2) (fun k=>(e k).1)
@@ -817,7 +817,7 @@ theorem nonconstant (hq:q=1∨q=2) (ok:l.a0*l.c1+l.a1*l.c0≠0) : False := by
   have hw (a:Fin 6) : w a∈l.V := (Finset.mem_erase.mp (j a).prop).2
   have ne (a:Fin 6) : w a≠z := (Finset.mem_erase.mp (j a).prop).1
   have dn:=l.cross_ne hq ok hz (hw 0) (ne 0)
-  have pd : (∏a:Fin 6,l.L (w a)).natDegree ≤ 5784 := by
+  have pd : (∏a:Fin 6,l.L (w a)).natDegree ≤ 22332 := by
     refine (natDegree_prod_le _ _).trans ?_
     have e:=Finset.sum_le_sum (s:=Finset.univ) (fun (a:Fin 6) _=>l.ld _ (hw a))
     simpa using e
@@ -1067,14 +1067,14 @@ namespace Family47
 open Span47
 variable {S : Finset K} {q : ℕ} (f:Family47 S q)
 
-theorem extend_eq47 {u v:K→K[X]} {i j:ℕ} (hu:Param47 S i u) (hv:Param47 S j v)
+theorem extend_eq47 {u v:K→ K[X]} {i j:ℕ} (hu:Param47 S i u) (hv:Param47 S j v)
     {U:Finset K} (sub:U⊆S) (su:i< U.card) (sv:j< U.card)
     (e:∀z∈U,u z=v z) : ∀z∈S,u z=v z := by
   intro z hz
   rw [hu.interpolate sub su z hz,hv.interpolate sub sv z hz]
   exact Finset.sum_congr rfl fun y hy=>by rw [e _ hy]
 
-theorem extendDependent47 (pa : Param47 S 82 f.a) (pb : Param47 S 82 (fun z=>f.H*f.b z))
+theorem extendDependent47 (pa : Param47 S 84 f.a) (pb : Param47 S 84 (fun z=>f.H*f.b z))
     (hq:q=1∨q=2) {U:Finset K} (sub:U⊆S) (hs:100≤ U.card)
     (dep:(f.restrict sub).Dependent) : f.Dependent := by
   obtain ⟨A,B,C0,D0,n,e⟩:=dep
@@ -1092,7 +1092,7 @@ theorem extendDependent47 (pa : Param47 S 82 f.a) (pb : Param47 S 82 (fun z=>f.H
   rw [mul_assoc f.H (f.b y)]
   exact congrArg (fun x:K[X]=>f.H*x) (e y hy)
 
-theorem extendLinear47 (pa : Param47 S 82 f.a) (pb : Param47 S 82 (fun z=>f.H*f.b z))
+theorem extendLinear47 (pa : Param47 S 84 f.a) (pb : Param47 S 84 (fun z=>f.H*f.b z))
     (hq:q=1∨q=2) {U:Finset K} (sub:U⊆S) (hs:100≤ U.card)
     (lin:(f.restrict sub).Linear) : f.Linear := by
   obtain ⟨A,B,C0,n,e⟩:=lin
@@ -1144,7 +1144,7 @@ open V47
 variable {S : Finset K} {q : ℕ} (f : Family47 S q)
 theorem fullLinear47 (hard:f.Hard) (wide:f.Wider) (ready:f.GHard47 ∨ f.AbHard47)
     (hq:q=1∨q=2) (hs : 10000000000≤ S.card) : f.Linear := by
-  have data : Span47.Param47 S 82 f.a ∧ Span47.Param47 S 82 (fun z=>f.H*f.b z) :=
+  have data : Span47.Param47 S 84 f.a ∧ Span47.Param47 S 84 (fun z=>f.H*f.b z) :=
     ready.elim (fun h => ⟨h.1,h.2.1⟩) (fun h => ⟨h.1,h.2.1⟩)
   have part := ready.elim (fun g => f.gReduction47 hard wide g hq hs)
     (fun ab => f.abReduction47 hard wide ab hq hs)

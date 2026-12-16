@@ -154,17 +154,17 @@ private theorem model_exterior_capture_gen {u₀ u₁ : I → K} {q : ℕ}
     exact (Finset.card_le_univ _).trans (le_of_eq BinaryLargeGap.index_card)
   exact ⟨Q, drop, qn, qd, loss.trans (Nat.mul_le_mul_right _ card), seed, wt, ord, capture⟩
 
-/-- Priced `JetCap1` certificate at `A = 1,479,141` (`4,600,0,0,0,0,0 * q` via
+/-- Priced `JetCap1` certificate at `A = 1,479,061` (`4,600,0,0,0,0,0 * q` via
 `jetcap1_allowance_receipt`). -/
 def JetCap1Certificate6430 (u₀ u₁ : I → K) (q : ℕ) (S : Finset K) (P : K → K[X]) (Az : K → Finset I) : Prop :=
-  ∃ (Q : BiPoly (Polynomial K)) (E : Finset K), Q ≠ 0 ∧ Q.natDegree ≤ 14032 ∧
-    E.card ≤ 2097152 * (41 * q) + 10000000000000000 * q ∧
-    (∀ j a, ((Q.coeff j).coeff a).natDegree ≤ 477716096 * q) ∧
-    weightedSupportDegree Q wY ≤ 15042000000 ∧
+  ∃ (Q : BiPoly (Polynomial K)) (E : Finset K), Q ≠ 0 ∧ Q.natDegree ≤ 13842 ∧
+    E.card ≤ 2097152 * (42 * q) + 10000000000000000 * q ∧
+    (∀ j a, ((Q.coeff j).coeff a).natDegree ≤ 477036944 * q) ∧
+    weightedSupportDegree Q wY ≤ 14849000000 ∧
     (∀ z ∈ S, z ∉ E → BCHKSSubstitutionVanish.triEval Q z (P z) = 0) ∧
     (∀ z ∈ S, (weightedSupportDegree Q wY : ℤ) -
       (∑ i ∈ Az z, (lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) : ℤ)) +
-      2 * (2193 : ℤ) * ((Az z).card - (A6430 : ℤ)) ≤ 200736292)
+      2 * (2163 : ℤ) * ((Az z).card - (A6430 : ℤ)) ≤ 200984496)
 
 private theorem native_load6430 {u₀ u₁ : I → K} {q : ℕ} {f : Model u₀ u₁ q}
     {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az) (agreement : A6430 ≤ Az.card) :
@@ -190,45 +190,45 @@ private theorem native_load6430 {u₀ u₁ : I → K} {q : ℕ} {f : Model u₀ 
   dsimp only [plan6430, Plan.base, A6430] at hbase hmul ⊢
   omega
 
-private theorem jetcap1_wmax_aux (w reg ex3 ex2 wf : ℕ) (hwf : wf ≤ 5607000)
-    (hev : ex2 + 3 * ex3 ≤ 179967) (hv : ex3 ≤ 59989)
-    (h : w + 2 * 777 * reg ≤
-      2 * (2193 * 1479141 + (777 * reg + 238 * ex2) + (777 + 0) * ex3) - 1 +
-      1856 * (wf - 1048574)) : w ≤ 15042000000 := by omega
+private theorem jetcap1_wmax_aux (w reg ex3 ex2 wf : ℕ) (hwf : wf ≤ 5610000)
+    (hev : ex2 + 3 * ex3 ≤ 183618) (hv : ex3 ≤ 61206)
+    (h : w + 2 * 768 * reg ≤
+      2 * (2163 * 1479061 + (768 * reg + 236 * ex2) + (768 + 0) * ex3) - 1 +
+      1832 * (wf - 1048574)) : w ≤ 14849000000 := by omega
 
 private theorem jetcap1_wtZ_aux (w reg ex3 ex2 wf : ℕ) (hwf : 1048574 ≤ wf)
-    (h : w + 2 * 777 * reg ≤
-      2 * (2193 * 1479141 + (777 * reg + 238 * ex2) + (777 + 0) * ex3) - 1 +
-      1856 * (wf - 1048574)) :
-    (w : ℤ) + 1554 * (reg : ℤ) ≤
-      2 * (2193 * (1479141 : ℤ) + 777 * (reg : ℤ) + 238 * (ex2 : ℤ) + 777 * (ex3 : ℤ)) - 1 +
-      1856 * ((wf : ℤ) - 1048574) := by
-  have hx : 1 ≤ 2 * (2193 * 1479141 + (777 * reg + 238 * ex2) + (777 + 0) * ex3) := by
+    (h : w + 2 * 768 * reg ≤
+      2 * (2163 * 1479061 + (768 * reg + 236 * ex2) + (768 + 0) * ex3) - 1 +
+      1832 * (wf - 1048574)) :
+    (w : ℤ) + 1536 * (reg : ℤ) ≤
+      2 * (2163 * (1479061 : ℤ) + 768 * (reg : ℤ) + 236 * (ex2 : ℤ) + 768 * (ex3 : ℤ)) - 1 +
+      1832 * ((wf : ℤ) - 1048574) := by
+  have hx : 1 ≤ 2 * (2163 * 1479061 + (768 * reg + 236 * ex2) + (768 + 0) * ex3) := by
     exact Nat.succ_le_of_lt (Nat.mul_pos (by decide)
       (Nat.add_pos_left (Nat.add_pos_left (by decide) _) _))
   zify [hwf, hx] at h
   linarith only [h]
 
-/-- Core `64.47` single `JetCap1` payer: given ANY exterior locator package `(rho, bad, units, jetFactor)`
-and the fourth normal form at anchor `d`, produces the full `JetCap1Certificate6430` at `A = 1,479,141`
+/-- Core `64.48` single `JetCap1` payer: given ANY exterior locator package `(rho, bad, units, jetFactor)`
+and the fourth normal form at anchor `d`, produces the full `JetCap1Certificate6430` at `A = 1,479,061`
 with ZERO `ZeroMiddleCases`, ZERO `Witness`/`Remaining`, ZERO tangent/PM bounds. -/
 theorem exterior_jetcap1_certificate_6430 {u₀ u₁ : I → K} {q : ℕ} (hq : q = 1 ∨ q = 2)
-    (f : Model u₀ u₁ q) (wfLo : 5242874 ≤ f.WF) (wfHi : f.WF ≤ 5607000)
-    (height : mixed q f.F ≤ 41 * q) (kcap : ∀ i, f.k i ≤ 3)
+    (f : Model u₀ u₁ q) (wfLo : 5242874 ≤ f.WF) (wfHi : f.WF ≤ 5610000)
+    (height : mixed q f.F ≤ 42 * q) (kcap : ∀ i, f.k i ≤ 3)
     (plane : (f.WF - 5242874) + 2 * (count f.k 0 + count f.k 1) ≤ 468999)
     (deriv : B6407SmallGateOrdinary.DerivativeGate f)
-    (evCap : B6407H16Total.exceptionalCount f + 3 * (three f).card ≤ 179967)
-    (vCap : (three f).card ≤ 59989)
+    (evCap : B6407H16Total.exceptionalCount f + 3 * (three f).card ≤ 183618)
+    (vCap : (three f).card ≤ 61206)
     (S : Finset K) (P : K → K[X]) (Az : K → Finset I)
     (native : ∀ t ∈ S, Nonempty (NativeAt f t (P t) (Az t)))
     (agreement : ∀ t ∈ S, A6430 ≤ (Az t).card)
-    (gap : ∀ t ∈ S, G_val f.WF f.k (Az t) < 62001)
+    (gap : ∀ t ∈ S, G_val f.WF f.k (Az t) < 62401)
     {z : K} (hz : z ∈ S) (d : NativeAt f z (P z) (Az z))
     (s : KerD45Syzygy d.D) (mid : d.D.gj 1 = 0) (mzero : (f.F.coeff 1).coeff 2 = 0)
     (R T : FractionRing K[X])
     (normal : (d.D.f1.map planeMap).eval (planeValue s) / planeMap (d.D.gj 2) =
       (planeMap Ndom) ^ 3 * R ^ 4 + (planeMap Ndom) ^ 4 * T ^ 4)
-    (band : 3500000 ≤ 50*(8*(((d.D.W_F:ℤ) - 5242874))+12*(d.D.n0:ℤ)+7*(d.D.n1:ℤ)-2097176)+400*(d.D.n0:ℤ)+33*(d.D.n1:ℤ))
+    (band : 14628000 ≤ 200*(8*(((d.D.W_F:ℤ) - 5242874))+12*(d.D.n0:ℤ)+7*(d.D.n1:ℤ)-2097176)+1600*(d.D.n0:ℤ)+133*(d.D.n1:ℤ))
     (den : K[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) den) (stable : tax d.D = den.natDegree)
     (rho : K[X]) (pn : rho ≠ 0) (away : ∀ i : I, rho.eval (BinaryIRSProfile.domain i) ≠ 0)
     (supply : ExteriorLoss6430 d.D rho.natDegree)
@@ -243,7 +243,7 @@ theorem exterior_jetcap1_certificate_6430 {u₀ u₁ : I → K} {q : ℕ} (hq : 
     unfold three count; congr 1
   have hPlaneD : (d.D.W_F - 5242874) + 2 * (d.D.n0 + d.D.n1) ≤ 468999 := by
     rw [d.weight, c0, c1]; exact plane
-  have hEvD : exceptional d.D + 3 * d.D.n3 ≤ 179967 := by
+  have hEvD : exceptional d.D + 3 * d.D.n3 ≤ 183618 := by
     rw [← hExEq, c3, ← h3eq]; exact evCap
   obtain ⟨B,_,countB,common⟩ := supply
   have hZ := B6430ZeroMiddleDirect.zero_middle_exterior_row s mid dcap R T normal B common
@@ -290,21 +290,21 @@ theorem exterior_jetcap1_certificate_6430 {u₀ u₁ : I → K} {q : ℕ} (hq : 
     · simp only [nativeProfile]; unfold exceptional at hEvD; exact_mod_cast hEvD
   have hsurp := surplus_of_exterior_pass6430 hq f height d kcap den red rho hpass
   have hH : mixed q f.F ≤ q * plan6430.seed :=
-    height.trans (by simpa only [Nat.mul_comm 41 q] using Nat.mul_le_mul_left q (by decide : 41 ≤ plan6430.seed))
+    height.trans (by simpa only [Nat.mul_comm 42 q] using Nat.mul_le_mul_left q (by decide : 42 ≤ plan6430.seed))
   have hwf : wY - 1 ≤ f.WF := (by decide : wY - 1 ≤ 5242874).trans wfLo
   obtain ⟨Q, Eold, qn, qd, lossOld, seed, wt, ord, capture⟩ :=
-    model_exterior_capture_gen plan6430 rfl (by decide) (by decide) (spatialCap6430 f) 928
+    model_exterior_capture_gen plan6430 rfl (by decide) (by decide) (spatialCap6430 f) 916
       f mzero den red hH hwf rho pn away jetFactor
-      (by rw [show 2 * 928 = 1856 by decide]; exact hsurp)
-  have qd' : Q.natDegree ≤ 14032 := qd.trans (by decide : plan6430.J + 4 * plan6430.s ≤ 14032)
+      (by rw [show 2 * 916 = 1832 by decide]; exact hsurp)
+  have qd' : Q.natDegree ≤ 13842 := qd.trans (by decide : plan6430.J + 4 * plan6430.s ≤ 13842)
   let E := Eold ∪ bad
-  have hLoss : E.card ≤ 2097152 * (41 * q) + 10000000000000000 * q :=
+  have hLoss : E.card ≤ 2097152 * (42 * q) + 10000000000000000 * q :=
     (Finset.card_union_le Eold bad).trans
       (Nat.add_le_add (lossOld.trans (Nat.mul_le_mul_left 2097152 height)) badCard)
-  have hSeed : ∀ j a, ((Q.coeff j).coeff a).natDegree ≤ 477716096 * q := by
+  have hSeed : ∀ j a, ((Q.coeff j).coeff a).natDegree ≤ 477036944 * q := by
     intro j a
-    have h2 : q * plan6430.seed + plan6430.s * mixed q f.F ≤ 477716096 * q := by
-      change q * 477640000 + 1856 * mixed q f.F ≤ 477716096 * q; omega
+    have h2 : q * plan6430.seed + plan6430.s * mixed q f.F ≤ 477036944 * q := by
+      change q * 476960000 + 1832 * mixed q f.F ≤ 477036944 * q; omega
     exact (seed j a).trans h2
   have hEx2Eq : (ex2 f).card = B6407H16Total.exceptionalCount f := by
     have h1 := (class_counts f kcap).2.2.2.2.1
@@ -316,15 +316,15 @@ theorem exterior_jetcap1_certificate_6430 {u₀ u₁ : I → K} {q : ℕ} (hq : 
       interval_cases h : f.k i <;> by_cases e : B6407LabelFibre.exceptional f i <;>
         simp [pointClass, h, e]
     rw [h2]; exact h1
-  have hms : (∑ i, missed plan6430 f i) = 777 * (regular f).card + 238 * (ex2 f).card := by
+  have hms : (∑ i, missed plan6430 f i) = 768 * (regular f).card + 236 * (ex2 f).card := by
     simpa only [plan6430, Nat.zero_mul, Nat.add_zero] using missed_sum_r0 plan6430 rfl f kcap
-  have hbase3000 : plan6430.base = 2193 := by decide
+  have hbase3000 : plan6430.base = 2163 := by decide
   have hw1 : wY - 1 = 1048574 := by decide
-  have hWmax : weightedSupportDegree Q wY ≤ 15042000000 := by
+  have hWmax : weightedSupportDegree Q wY ≤ 14849000000 := by
     unfold spatialCap6430 at wt
     rw [hms, hbase3000, hw1] at wt
     dsimp only [plan6430, A6430] at wt
-    have hev' : (ex2 f).card + 3 * (three f).card ≤ 179967 := by rw [hEx2Eq]; exact evCap
+    have hev' : (ex2 f).card + 3 * (three f).card ≤ 183618 := by rw [hEx2Eq]; exact evCap
     exact jetcap1_wmax_aux _ _ _ _ _ wfHi hev' vCap wt
   have hRoot : ∀ t ∈ S, t ∉ E → BCHKSSubstitutionVanish.triEval Q t (P t) = 0 := by
     intro t ht he
@@ -340,10 +340,10 @@ theorem exterior_jetcap1_certificate_6430 {u₀ u₁ : I → K} {q : ℕ} (hq : 
       (units t ht (fun h => he (Finset.mem_union_right _ h))) (native_load6430 b (agreement t ht))
   have hDef : ∀ t ∈ S, (weightedSupportDegree Q wY : ℤ) -
       (∑ i ∈ Az t, (lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) : ℤ)) +
-      2 * (2193 : ℤ) * ((Az t).card - (A6430 : ℤ)) ≤ 200736292 := by
+      2 * (2163 : ℤ) * ((Az t).card - (A6430 : ℤ)) ≤ 200984496 := by
     intro t ht
     obtain ⟨b⟩ := native t ht
-    have hg : G_val f.WF f.k (Az t) ≤ 62000 := by have := gap t ht; omega
+    have hg : G_val f.WF f.k (Az t) ≤ 62400 := by have := gap t ht; omega
     have hcharge := B6407BetaMarked.charge_identity b kcap
     have hord := order_sum_zm plan6430 rfl rfl b kcap
       (fun i => lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i)) ord
@@ -351,36 +351,36 @@ theorem exterior_jetcap1_certificate_6430 {u₀ u₁ : I → K} {q : ℕ} (hq : 
     rw [hms, hbase3000, hw1] at wt
     dsimp only [plan6430, A6430] at wt
     have hfl : 1048574 ≤ f.WF := by omega
-    have hwtZ : (weightedSupportDegree Q wY : ℤ) + 1554 * ((regular f).card : ℤ) ≤
-        2 * (2193 * (A6430 : ℤ) + 777 * ((regular f).card : ℤ) + 238 * ((ex2 f).card : ℤ) +
-          777 * ((three f).card : ℤ)) - 1 + 1856 * ((f.WF : ℤ) - 1048574) :=
+    have hwtZ : (weightedSupportDegree Q wY : ℤ) + 1536 * ((regular f).card : ℤ) ≤
+        2 * (2163 * (A6430 : ℤ) + 768 * ((regular f).card : ℤ) + 236 * ((ex2 f).card : ℤ) +
+          768 * ((three f).card : ℤ)) - 1 + 1832 * ((f.WF : ℤ) - 1048574) :=
       jetcap1_wtZ_aux _ _ _ _ _ hfl wt
-    have hE2le : ((ex2 f).card : ℤ) ≤ 179967 := by rw [hEx2Eq]; omega
-    change (2 * (2193 : ℤ)) * ((Az t).card : ℤ) + 2 * (777 : ℤ) * ((three f).card : ℤ) +
-      (1856 : ℤ) * _ ≤ _ at hord
+    have hE2le : ((ex2 f).card : ℤ) ≤ 183618 := by rw [hEx2Eq]; omega
+    change (2 * (2163 : ℤ)) * ((Az t).card : ℤ) + 2 * (768 : ℤ) * ((three f).card : ℤ) +
+      (1832 : ℤ) * _ ≤ _ at hord
     linarith only [hwtZ, hord, hcharge, hg, hE2le]
   exact ⟨Q, E, qn, qd', hLoss, hSeed, hWmax, hRoot, hDef⟩
 
 /-- End-to-end native `JetCap1` certificate using `native_exterior_family6430` +
 `native_exterior_units6411` + `native_exterior_factor_jetcap1` + `ZeroMiddleDirect6430`. -/
 theorem native_jetcap1_certificate_6430 {u₀ u₁ : I → K} {q : ℕ} (hq : q = 1 ∨ q = 2)
-    (f : Model u₀ u₁ q) (wfLo : 5242874 ≤ f.WF) (wfHi : f.WF ≤ 5607000)
-    (height : mixed q f.F ≤ 41 * q)
+    (f : Model u₀ u₁ q) (wfLo : 5242874 ≤ f.WF) (wfHi : f.WF ≤ 5610000)
+    (height : mixed q f.F ≤ 42 * q)
     (plane : (f.WF - 5242874) + 2 * (count f.k 0 + count f.k 1) ≤ 468999)
     (deriv : B6407SmallGateOrdinary.DerivativeGate f)
-    (evCap : B6407H16Total.exceptionalCount f + 3 * (three f).card ≤ 179967)
-    (vCap : (three f).card ≤ 59989)
+    (evCap : B6407H16Total.exceptionalCount f + 3 * (three f).card ≤ 183618)
+    (vCap : (three f).card ≤ 61206)
     (geom : B6407SmallGateOrdinary.Geometry f)
     (S : Finset K) (P : K → K[X]) (Az : K → Finset I)
     (native : ∀ t ∈ S, Nonempty (NativeAt f t (P t) (Az t)))
     (agreement : ∀ t ∈ S, A6430 ≤ (Az t).card)
-    (gap : ∀ t ∈ S, G_val f.WF f.k (Az t) < 62001)
+    (gap : ∀ t ∈ S, G_val f.WF f.k (Az t) < 62401)
     {z : K} (hz : z ∈ S) (d : NativeAt f z (P z) (Az z)) (low : LowRepresentative d)
     (s : KerD45Syzygy d.D) (mid : d.D.gj 1 = 0) (clean : MiddleStable f z)
     (R T : FractionRing K[X])
     (normal : (d.D.f1.map planeMap).eval (planeValue s) / planeMap (d.D.gj 2) =
       (planeMap Ndom) ^ 3 * R ^ 4 + (planeMap Ndom) ^ 4 * T ^ 4)
-    (band : 3500000 ≤ 50*(8*(((d.D.W_F:ℤ) - 5242874))+12*(d.D.n0:ℤ)+7*(d.D.n1:ℤ)-2097176)+400*(d.D.n0:ℤ)+33*(d.D.n1:ℤ))
+    (band : 14628000 ≤ 200*(8*(((d.D.W_F:ℤ) - 5242874))+12*(d.D.n0:ℤ)+7*(d.D.n1:ℤ)-2097176)+1600*(d.D.n0:ℤ)+133*(d.D.n1:ℤ))
     (den : K[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) den) (stable : tax d.D = den.natDegree)
     (large : 1000000 < S.card) :
     JetCap1Certificate6430 u₀ u₁ q S P Az := by
@@ -401,9 +401,9 @@ theorem native_jetcap1_certificate_6430 {u₀ u₁ : I → K} {q : ℕ} (hq : q 
   have dmax := d.D.natDegree_gj_le 2
   change (d.D.gj 2).natDegree ≤ d.D.W_F + 1 - 5242875 at dmax
   rw [d.weight] at dmax
-  have dr : rho.natDegree ≤ 364126 := by omega
-  have cm : rho.natDegree * mixed q f.F ≤ 364126 * (41 * q) := Nat.mul_le_mul dr height
-  have reserve : 364126 * (41 * q) ≤ 10000000000000000 * q := by
+  have dr : rho.natDegree ≤ 367126 := by omega
+  have cm : rho.natDegree * mixed q f.F ≤ 367126 * (42 * q) := Nat.mul_le_mul dr height
+  have reserve : 367126 * (42 * q) ≤ 10000000000000000 * q := by
     rw [← Nat.mul_assoc]; exact Nat.mul_le_mul_right q (by decide)
   have away : ∀ i : I, rho.eval (BinaryIRSProfile.domain i) ≠ 0 := by
     intro i zeros
@@ -414,7 +414,7 @@ theorem native_jetcap1_certificate_6430 {u₀ u₁ : I → K} {q : ℕ} (hq : q 
   have jfac : NativeExteriorFactor6430 f den rho := by
     intro u capU tests
     exact native_exterior_factor_jetcap1 f den red mzero
-      (spatialCap6430 f + 2 * 928 * rho.natDegree) plan6430.s (q * plan6430.seed) plan6430.J 928
+      (spatialCap6430 f + 2 * 916 * rho.natDegree) plan6430.s (q * plan6430.seed) plan6430.J 916
       rho mon simple (fun x hx => (points x hx).2.2) u capU tests
   have kcap : ∀ i, f.k i ≤ 3 := fun i => d.orders ▸ low.orderCap i
   exact exterior_jetcap1_certificate_6430 hq f wfLo wfHi height kcap plane deriv evCap vCap S P Az

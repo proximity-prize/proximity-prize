@@ -236,7 +236,7 @@ def buildT4ARows (br : T4ABranch) (cLoNum cLoDen cHiNum cHiDen loGNum loGDen hiG
 /-! ### Part 2: Table 4B (84 `K ≠ 0` branches, `nv = 49, ic = 48`) -/
 
 /-- Branch tag for Table 4B (`2 × 2 × 3 × 7 = 84` branches):
-- `rGt`: `false = "r<=d+0.5"`, `true = "r>d+0.5"`
+- `rGt`: `false = "r<=d+0.5"`, `true = "r> d+0.5"`
 - `vCancel`: `false = "V_no_cancel"`, `true = "V_cancel"`
 - `q1Case`: `0 = "D8g0"`, `1 = "D4r2g2"`, `2 = "r4g4"`
 - `odeCase`:

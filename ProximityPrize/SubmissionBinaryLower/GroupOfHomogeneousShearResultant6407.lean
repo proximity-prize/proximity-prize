@@ -1,3 +1,6 @@
+import ProximityPrize.SubmissionBinaryLower.HomogeneousShearCoordinates6407
+import ProximityPrize.SubmissionBinaryLower.GroupOfPrefixFiniteChart6407
+import ProximityPrize.SubmissionBinaryLower.GroupOfHomogeneousShearDivisibility6407
 import ProximityPrize.SubmissionBinaryLower.SeedResidue6407
 import ProximityPrize.SubmissionBinaryLower.B6401ResLineOrd
 import ProximityPrize.SubmissionBinaryLower.B6401SmallAlg
@@ -7,9 +10,208 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfTerminalNativeResultant6407
 import ProximityPrize.SubmissionBinaryLower.Binary6407Table4Common
 import ProximityPrize.SubmissionBinaryLower.GroupOfGradedTailInterpolation6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfScalarSecant6407
-import ProximityPrize.SubmissionBinaryLower.HomogeneousShearCoordinates6407
-import ProximityPrize.SubmissionBinaryLower.GroupOfPrefixFiniteChart6407
-import ProximityPrize.SubmissionBinaryLower.GroupOfHomogeneousShearDivisibility6407
+
+-- Source unit HomogeneousShearMultiple6407.lean
+section UnitOfHomogeneousShearMultiple6407
+set_option Elab.async false
+
+namespace ProximityPrize.SubmissionBinaryLower.B6407HomogeneousShear
+
+open Polynomial B6401ContactKerD B6401QuotInterp
+open scoped Classical BigOperators
+set_option autoImplicit false
+set_option maxHeartbeats 1300000
+local notation "PP" R => Polynomial (Polynomial R)
+variable {K : Type*} [Field K] [CharP K 2]
+
+noncomputable def changedOrdinate (r : RatFunc K) : (ContactPoly K)→+*(PP (RatFunc K)) :=
+  (Polynomial.Bivariate.swap.toRingHom).comp ((shift r).comp localize)
+
+theorem changedOrdinate_injective (r : RatFunc K) : Function.Injective (changedOrdinate r) := by
+  apply Polynomial.Bivariate.swap.injective.comp
+  change Function.Injective ((shift r).comp localize)
+  exact (taylorEquiv _).injective.comp
+    (Polynomial.map_injective _ (Polynomial.map_injective _ (IsFractionRing.injective _ _)))
+
+attribute [local irreducible] changedOrdinate
+
+theorem changedOrdinate_product (r : RatFunc K) {F H : ContactPoly K}
+    (f : F≠0) (h : H≠0) :
+    (changedOrdinate r (F*H)).natDegree=(changedOrdinate r F).natDegree+
+      (changedOrdinate r H).natDegree := by
+  have ne (P : ContactPoly K) (nP : P≠0) : changedOrdinate r P≠0 := by
+    intro e
+    apply nP
+    apply changedOrdinate_injective r
+    exact e.trans (map_zero (changedOrdinate r)).symm
+  rw [map_mul,natDegree_mul (ne F f) (ne H h)]
+
+/-- Any native nonzero cofactor of a sheared source satisfies all three
+reduced caps as soon as the factor has the indicated changed ordinate degree. -/
+theorem bounded_native_multiple (r : RatFunc K) (w W s J : ℕ)
+    {F G H : ContactPoly K} (fn : F≠0) (hn : H≠0) (prod : G=F*H)
+    (fi : contactDeriv F=0) (gi : contactDeriv G=0)
+    (gs : G.natDegree≤ s) (gw : wdeg w G≤ W)
+    (fy : (changedOrdinate r F).natDegree=4)
+    (gy : (changedOrdinate r G).natDegree≤ J) :
+    contactDeriv H=0 ∧ H.natDegree≤ s-F.natDegree ∧ wdeg w H≤ W-wdeg w F ∧
+      (changedOrdinate r H).natDegree≤ J-4 := by
+  subst G
+  rw [contactDeriv_mul,fi,zero_mul,zero_add] at gi
+  rw [natDegree_mul fn hn] at gs
+  rw [wdeg_mul w fn hn] at gw
+  rw [changedOrdinate_product r fn hn,fy] at gy
+  exact ⟨(mul_eq_zero.mp gi).resolve_left fn,by omega,by omega,by omega⟩
+
+end ProximityPrize.SubmissionBinaryLower.B6407HomogeneousShear
+end UnitOfHomogeneousShearMultiple6407
+
+-- Source unit HomogeneousShearResultant6407.lean
+section UnitOfHomogeneousShearResultant6407
+set_option Elab.async false
+
+namespace ProximityPrize.SubmissionBinaryLower.B6407HomogeneousShear
+
+open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
+open scoped Classical BigOperators
+set_option autoImplicit false
+set_option maxHeartbeats 1600000
+local notation (priority := high) "X" => Polynomial.X
+variable {K : Type*} [Field K] [CharP K 2]
+private noncomputable abbrev loc : K[X]→+*RatFunc K := algebraMap K[X] (RatFunc K)
+
+private theorem swap_coefficient {R : Type*} [CommRing R] (P : Polynomial (Polynomial R)) (a b : ℕ) :
+    ((Polynomial.Bivariate.swap P).coeff a).coeff b=(P.coeff b).coeff a := by
+  induction P using Polynomial.induction_on' with
+  | add p q hp hq => simp only [map_add,coeff_add,hp,hq]
+  | monomial j p =>
+    induction p using Polynomial.induction_on' with
+    | add u v hu hv => simp only [map_add,coeff_add,hu,hv]
+    | monomial i c =>
+      rw [Polynomial.Bivariate.swap_monomial_monomial]
+      simp only [coeff_monomial,Finsupp.single_apply]
+      by_cases a=i <;> by_cases b=j <;> simp [*,eq_comm]
+
+theorem changedOrdinate_cap (r : RatFunc K) (P : ContactPoly K) (J : ℕ) :
+    (changedOrdinate r P).natDegree≤ J ↔ ∀ k,((shift r (localize P)).coeff k).natDegree≤ J := by
+  change (Polynomial.Bivariate.swap (shift r (localize P))).natDegree≤ J ↔ _
+  constructor
+  · intro wt k
+    apply natDegree_le_iff_coeff_eq_zero.mpr
+    intro j hj
+    rw [←swap_coefficient,coeff_eq_zero_of_natDegree_lt (wt.trans_lt hj),coeff_zero]
+  · intro wt
+    apply natDegree_le_iff_coeff_eq_zero.mpr
+    intro j hj
+    apply Polynomial.ext
+    intro k
+    rw [swap_coefficient,coeff_eq_zero_of_natDegree_lt ((wt k).trans_lt hj),coeff_zero]
+
+private theorem loc_injective : Function.Injective (loc (K:=K)) := IsFractionRing.injective _ _
+
+private theorem coeff_loc (P : ContactPoly K) (j : ℕ) : (localize P).coeff j=(P.coeff j).map loc := by
+  simp [localize,coeff_map]
+
+private theorem localize_slope (P : ContactPoly K) : (localize P).natDegree=P.natDegree :=
+  natDegree_map_eq_of_injective (Polynomial.map_injective _ loc_injective) _
+
+theorem changedOrdinate_factor {F : ContactPoly K} (lin : F.natDegree=1)
+    (f0 : (F.coeff 0).natDegree≤5) (f1 : (F.coeff 1).natDegree=4)
+    (lead : (F.coeff 0).coeff 5=((F.coeff 1).coeff 4).derivative)
+    (a : K[X]) (an : a≠0)
+    (relation : a*((F.coeff 1).coeff 4).derivative=a.derivative*(F.coeff 1).coeff 4) :
+    (changedOrdinate (loc a.derivative / loc a) F).natDegree=4 := by
+  let c := (F.coeff 1).coeff 4
+  have cn : c≠0 := by
+    change (F.coeff 1).coeff 4≠0
+    rw [←f1,coeff_natDegree]
+    apply leadingCoeff_ne_zero.mpr
+    intro z
+    rw [z,natDegree_zero] at f1
+    contradiction
+  have ne_loc (p : K[X]) (ne : p≠0) : loc p≠0 := fun e =>
+    ne (loc_injective (e.trans (map_zero _).symm))
+  have eq : loc a.derivative/loc a=loc c.derivative/loc c := by
+    apply (div_eq_div_iff (ne_loc a an) (ne_loc c cn)).mpr
+    have e := congrArg loc relation
+    simp only [map_mul] at e
+    exact e.symm.trans (mul_comm _ _)
+  rw [eq]
+  let r := loc c.derivative/loc c
+  let Q := shift r (localize F)
+  have eqQ : Q=C ((F.coeff 0).map loc+C r*X*(F.coeff 1).map loc)+
+      C ((F.coeff 1).map loc)*X := by
+    have shape : localize F=C ((F.coeff 0).map loc)+C ((F.coeff 1).map loc)*X := by
+      have sl : (localize F).natDegree=1 := (localize_slope F).trans lin
+      apply Polynomial.ext
+      intro k
+      rcases k with _|(_|k)
+      · rw [coeff_loc]
+        simp [coeff_mul_X]
+      · rw [coeff_loc]
+        simp [coeff_mul_X]
+      · rw [coeff_eq_zero_of_natDegree_lt (by omega : (localize F).natDegree< k+2)]
+        simp [coeff_mul_X]
+    change taylor (C r*X) (localize F)=_
+    rw [shape]
+    simp [taylor_mul,mul_add,C_mul,add_comm,add_left_comm] <;> ring
+  have q0 : Q.coeff 0=(F.coeff 0).map loc+C r*X*(F.coeff 1).map loc := by
+    rw [eqQ]
+    simp [coeff_mul_X]
+  have q1 : Q.coeff 1=(F.coeff 1).map loc := by
+    rw [eqQ]
+    simp [coeff_mul_X]
+  have sl : Q.natDegree=1 := by
+    change (taylor (C r*X) (localize F)).natDegree=1
+    rw [natDegree_taylor,localize_slope,lin]
+  have eq1 : (Q.coeff 1).natDegree=4 := by
+    rw [q1,natDegree_map_eq_of_injective loc_injective,f1]
+  have h0 : (Q.coeff 0).natDegree≤4 := by
+    rw [q0]
+    exact B6407ShearOrdinate.slope_free_cap _ _ f0 f1 lead
+  apply Nat.le_antisymm
+  · apply (changedOrdinate_cap r F 4).mpr
+    intro k
+    change (Q.coeff k).natDegree≤4
+    rcases k with _|(_|k)
+    · exact h0
+    · exact eq1.le
+    · rw [coeff_eq_zero_of_natDegree_lt (by omega),natDegree_zero]
+      decide
+  · have le := (changedOrdinate_cap r F _).mp le_rfl 1
+    change (Q.coeff 1).natDegree≤_ at le
+    simpa only [eq1] using le
+
+theorem native_resultant_cap (r : RatFunc K) (F G : ContactPoly K) (s J : ℕ)
+    (lin : F.natDegree=1) (slG : G.natDegree≤ s)
+    (capF : (changedOrdinate r F).natDegree≤4) (capG : (changedOrdinate r G).natDegree≤ J) :
+    (resultant F G 1 s).natDegree≤ J+4*s := by
+  let f := shift r (localize F)
+  let g := shift r (localize G)
+  have fD := (changedOrdinate_cap r F 4).mp capF
+  have gD := (changedOrdinate_cap r G J).mp capG
+  have bound : (resultant f g 1 s).natDegree≤ J+4*s := by
+    rw [resultant_deg1_char2]
+    apply natDegree_sum_le_of_forall_le
+    intro j hj
+    have z : j≤ s := Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)
+    have a := natDegree_pow_le_of_le j (fD 0)
+    have b := natDegree_pow_le_of_le (s-j) (fD 1)
+    have c := natDegree_mul_le (p:=g.coeff j) (q:=f.coeff 0^j)
+    have d := gD j
+    change (f.coeff 0^j).natDegree≤_ at a
+    change (f.coeff 1^(s-j)).natDegree≤_ at b
+    change (g.coeff j).natDegree≤_ at d
+    exact natDegree_mul_le.trans (by omega)
+  have e : resultant f g 1 s=(resultant F G 1 s).map loc := by
+    change resultant (taylor (C r*X) (localize F)) (taylor (C r*X) (localize G)) 1 s=_
+    rw [B6407ShearOrdinate.slope_resultant_translation _ _ _ _ _
+      ((localize_slope F).trans lin) ((localize_slope G).le.trans slG)]
+    exact resultant_map_map _ _ _ _ _
+  rwa [e,natDegree_map_eq_of_injective loc_injective] at bound
+
+end ProximityPrize.SubmissionBinaryLower.B6407HomogeneousShear
+end UnitOfHomogeneousShearResultant6407
 
 -- Source unit QuarticResidue6407.lean
 section UnitOfQuarticResidue6407
@@ -150,20 +352,20 @@ variable {K : Type*} [Field K]
 local notation (priority := high) "X" => Polynomial.X
 
 private theorem space_residue (m r : ℕ) (p : Polynomial K[X]) :
-    (spatial m r p).natDegree≤p.natDegree := by
+    (spatial m r p).natDegree≤ p.natDegree := by
   apply natDegree_le_iff_coeff_eq_zero.mpr
   intro j hj
   rw [coeff_spatial,coeff_eq_zero_of_natDegree_lt hj,residue_zero]
 
 private theorem degree_minorCoeff (m r s : ℕ) (a b : Polynomial K[X]) :
-    (minorCoeff m r s a b).natDegree≤a.natDegree+b.natDegree := by
+    (minorCoeff m r s a b).natDegree≤ a.natDegree+b.natDegree := by
   unfold minorCoeff
   exact (natDegree_sub_le _ _).trans
     (max_le (natDegree_mul_le.trans (Nat.add_le_add (space_residue m r a) (space_residue m s b)))
       (natDegree_mul_le.trans (Nat.add_le_add (space_residue m s a) (space_residue m r b))))
 
 private theorem seed_mul (a b : Polynomial K[X]) (H : ℕ)
-    (ha : ∀ j,(a.coeff j).natDegree≤H) (hb : ∀ j,(b.coeff j).natDegree≤H) (j : ℕ) :
+    (ha : ∀ j,(a.coeff j).natDegree≤ H) (hb : ∀ j,(b.coeff j).natDegree≤ H) (j : ℕ) :
     ((a*b).coeff j).natDegree≤2*H := by
   rw [coeff_mul]
   apply natDegree_sum_le_of_forall_le
@@ -171,10 +373,10 @@ private theorem seed_mul (a b : Polynomial K[X]) (H : ℕ)
   exact natDegree_mul_le.trans (by have e := ha l.1; have f := hb l.2; omega)
 
 private theorem seed_minorCoeff (m r s : ℕ) (a b : Polynomial K[X]) (H : ℕ)
-    (ha : ∀ j,(a.coeff j).natDegree≤H) (hb : ∀ j,(b.coeff j).natDegree≤H) (j : ℕ) :
+    (ha : ∀ j,(a.coeff j).natDegree≤ H) (hb : ∀ j,(b.coeff j).natDegree≤ H) (j : ℕ) :
     ((minorCoeff m r s a b).coeff j).natDegree≤2*H := by
-  have space (r : ℕ) (a : Polynomial K[X]) (h : ∀ i,(a.coeff i).natDegree≤H) :
-      ∀ i,((spatial m r a).coeff i).natDegree≤H := by
+  have space (r : ℕ) (a : Polynomial K[X]) (h : ∀ i,(a.coeff i).natDegree≤ H) :
+      ∀ i,((spatial m r a).coeff i).natDegree≤ H := by
     intro i
     rw [coeff_spatial]
     exact (residue_natDegree _ _ _).trans (h i)
@@ -189,7 +391,7 @@ theorem minor_degree (m r s : ℕ) (h : BiPoly (Polynomial K)) :
   exact max_le (by simp) (natDegree_mul_le.trans (by simp))
 
 theorem minor_seed (m r s : ℕ) (h : BiPoly (Polynomial K)) (H : ℕ)
-    (cap : ∀ j i,((h.coeff j).coeff i).natDegree≤H) :
+    (cap : ∀ j i,((h.coeff j).coeff i).natDegree≤ H) :
     ∀ j i,(((minor m r s h).coeff j).coeff i).natDegree≤2*H := by
   intro j i
   rcases eq_or_ne j 0 with rfl | h0
@@ -202,7 +404,7 @@ private theorem eval_quadratic (b c : Polynomial K[X]) (z : K) (P : K[X]) :
     triEval (quadratic b c) z P=c.map (evalRingHom z)+b.map (evalRingHom z)*P^2 := by
   simp [quadratic,triEval,specializeZ]
 
-theorem eval_cap (m r s w : ℕ) (h : BiPoly (Polynomial K)) (z : K) (P : K[X]) (hp : P.natDegree≤w) :
+theorem eval_cap (m r s w : ℕ) (h : BiPoly (Polynomial K)) (z : K) (P : K[X]) (hp : P.natDegree≤ w) :
     (triEval (minor m r s h) z P).natDegree≤
       max ((h.coeff 4).natDegree+(h.coeff 0).natDegree) ((h.coeff 4).natDegree+(h.coeff 2).natDegree+2*w) := by
   rw [minor,eval_quadratic]
@@ -216,10 +418,10 @@ theorem eval_cap (m r s w : ℕ) (h : BiPoly (Polynomial K)) (z : K) (P : K[X]) 
 local notation "F" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 
-theorem spatial_cap {u₀ u₁ : I→F} {q : ℕ} (f : B6402HardFactor.Model u₀ u₁ q)
-    (lo : 5242874≤f.WF) (r s : ℕ) (z : F) (P : F[X]) (hp : P.natDegree≤wY) :
+theorem spatial_cap {u₀ u₁ : I→ F} {q : ℕ} (f : B6402HardFactor.Model u₀ u₁ q)
+    (lo : 5242874≤ f.WF) (r s : ℕ) (z : F) (P : F[X]) (hp : P.natDegree≤ wY) :
     (triEval (minor (2*q) r s (f.F.coeff 1)) z P).natDegree≤2*f.WF-6*wY+2 := by
-  have degree (j : ℕ) : ((f.F.coeff 1).coeff j).natDegree≤f.WF-(wY-1+j*wY) := by
+  have degree (j : ℕ) : ((f.F.coeff 1).coeff j).natDegree≤ f.WF-(wY-1+j*wY) := by
     by_cases hx : (f.F.coeff 1).coeff j=0
     · simp [hx]
     have nz := leadingCoeff_ne_zero.mpr hx
@@ -411,9 +613,9 @@ private theorem density_sum (k : I→ℕ) (T : Finset I) (cap : ∀ i,k i≤3) :
   ring
 
 /-- A nonvanishing specialized minor certifies the mild density condition. -/
-theorem mild_of_nonzero {u₀ u₁ : I→K} {q : ℕ} (f : B6402HardFactor.Model u₀ u₁ q)
-    (lo : 5242874≤f.WF) (r s : ℕ) (z : K) (P : K[X]) (T : Finset I)
-    (deg : P.natDegree≤wY) (fit : ∀ i∈T,P.eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
+theorem mild_of_nonzero {u₀ u₁ : I→ K} {q : ℕ} (f : B6402HardFactor.Model u₀ u₁ q)
+    (lo : 5242874≤ f.WF) (r s : ℕ) (z : K) (P : K[X]) (T : Finset I)
+    (deg : P.natDegree≤ wY) (fit : ∀ i∈T,P.eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
     (nonzero : triEval (minor (2*q) r s (f.F.coeff 1)) z P≠0) :
     B6407Density.Mild f.k T f.WF := by
   classical
@@ -427,7 +629,7 @@ theorem mild_of_nonzero {u₀ u₁ : I→K} {q : ℕ} (f : B6402HardFactor.Model
   have orders (i : I) :
       OrdGE G (BinaryIRSProfile.domain i) (y i) (fitOrder (f.k i)) ∧
       C (X^(missOrder (f.k i)) : Polynomial K[X])∣lineShiftHom (BinaryIRSProfile.domain i) (y i) G := by
-    have old := (biOrdGE_sf0_sf1_of_twOrdGE (by decide : 0<wY) (BinaryIRSProfile.domain i) (y i)
+    have old := (biOrdGE_sf0_sf1_of_twOrdGE (by decide : 0< wY) (BinaryIRSProfile.domain i) (y i)
       f.fc (f.ord i)).2
     rw [←f.eq] at old
     have old' : BiOrdGE (lineShiftHom (BinaryIRSProfile.domain i) (y i)
@@ -493,13 +695,13 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
 
-noncomputable def exceptions {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) : Finset I :=
+noncomputable def exceptions {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) : Finset I :=
   Finset.univ.filter fun i => f.k i=2 ∧ exceptional f i
 
-noncomputable def forced {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) : Finset I :=
+noncomputable def forced {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) : Finset I :=
   Finset.univ.filter fun i => f.k i=3
 
-noncomputable def charge {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) : ℕ :=
+noncomputable def charge {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) : ℕ :=
   (exceptions f).card+3*(forced f).card
 
 end ProximityPrize.SubmissionBinaryLower.B6407LabelAlphabet
@@ -543,7 +745,7 @@ private theorem sum6_int (n : ℕ) (A B C D : ℤ) :
     push_cast
     ring
 
-private theorem sum6 (n A B C D : ℕ) (hB : ∀ j<n,B*j≤A) (hD : ∀ j<n,D*j≤C) :
+private theorem sum6 (n A B C D : ℕ) (hB : ∀ j< n,B*j≤ A) (hD : ∀ j< n,D*j≤ C) :
     6*((∑ j∈Finset.range n,(A-B*j)*(C-D*j):ℕ):ℤ)=
       6*n*A*C-3*n*(n-1)*(A*D+B*C)+n*(n-1)*(2*n-1)*B*D := by
   have eq : ((∑ j∈Finset.range n,(A-B*j)*(C-D*j):ℕ):ℤ)=
@@ -563,14 +765,14 @@ private theorem budget (q : ℕ) (hq : q=1 ∨ q=2) :
   have calc_q (r : ℕ) (hr : r=1 ∨ r=2) :
       2097152*(∑ j∈Finset.range m,(m-j)*(T r-r*j+1))<
       ∑ j∈Finset.range (J+1),(W-1048575*j+1)*(T r-r*j+1) := by
-    have qe (j : ℕ) (h : j≤J) : r*j≤T r := by
+    have qe (j : ℕ) (h : j≤ J) : r*j≤ T r := by
       unfold T
       rw [mul_comm 12258079]
       apply Nat.mul_le_mul_left
       exact h.trans (by decide)
-    have early (j : ℕ) (h : j<m) : r*j≤T r :=
+    have early (j : ℕ) (h : j< m) : r*j≤ T r :=
       qe j (h.le.trans (by decide))
-    have w (j : ℕ) (h : j<J+1) : 1048575*j≤W := by
+    have w (j : ℕ) (h : j< J+1) : 1048575*j≤ W := by
       unfold J W at *
       omega
     have hc := sum6 (J+1) (W+1) 1048575 (T r+1) r
@@ -605,15 +807,15 @@ private theorem price (q : ℕ) (hq : q=1 ∨ q=2) :
   rcases hq with rfl|rfl <;> decide +kernel
 
 /-- Price an entire high-agreement family without using a factor or a representative. -/
-theorem card_le {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
-    (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
-    (pd : ∀ z∈S,(P z).natDegree≤wY) (pa : ∀ z∈S,threshold≤(Az z).card)
+theorem card_le {u₀ u₁ : I→ K} {q : ℕ} (hq : q=1 ∨ q=2)
+    (S : Finset K) (P : K→ K[X]) (Az : K→ Finset I)
+    (pd : ∀ z∈S,(P z).natDegree≤ wY) (pa : ∀ z∈S,threshold≤(Az z).card)
     (fits : ∀ z∈S,∀ i∈Az z,(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
     (bad : ∀ z∈S,BadOn6407 u₀ u₁ (Az z)) :
-    S.card≤q*640000000000000000 := by
+    S.card≤ q*640000000000000000 := by
   classical
-  have qpos : 1≤q := by omega
-  have qw : q*J≤T q := by unfold T J; omega
+  have qpos : 1≤ q := by omega
+  have qw : q*J≤ T q := by unfold T J; omega
   have fee : Fintype.card (OrdRows (fun _ : I => m) q (T q))+
       (∅ : Finset I).card*(∑ l : Fin 0,(0-l.val))*(2*(T q+1)+0*(J+1)) <
       Fintype.card (Columns wY q W (T q) J) := by
@@ -634,9 +836,9 @@ theorem card_le {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
       exact fits z hz i hi
     · simpa only [ite_self, Nat.mul_zero, Nat.add_zero] using Gord
     · simp only [zero_mul,add_zero]
-      exact (by decide : W<m*threshold).trans_le (Nat.mul_le_mul_left _ (pa z hz))
+      exact (by decide : W< m*threshold).trans_le (Nat.mul_le_mul_left _ (pa z hz))
   have cap := B6407HybridP64.card_le_of_biPoly_pow u₀ u₁ q qpos G J (T q) Gn Gd Gz
-    S P Az pd roots (fun z hz => (by decide : A≤threshold).trans (pa z hz)) fits bad
+    S P Az pd roots (fun z hz => (by decide : A≤ threshold).trans (pa z hz)) fits bad
   exact (Nat.cast_le (α:=ℚ)).mp (cap.trans (price q hq))
 
 
@@ -697,7 +899,7 @@ theorem local_cost_upper (q k : ℕ) (hk : k≤3) :
       exact Nat.mul_le_mul_left _ (Nat.succ_le_succ (Nat.sub_le ..))
     _=_ := by rw [←Finset.sum_mul,e]
 
-theorem span (wf n₃ : ℕ) (lo : 5242874≤wf) : 1048575*J≤spatial wf n₃ := by
+theorem span (wf n₃ : ℕ) (lo : 5242874≤ wf) : 1048575*J≤ spatial wf n₃ := by
   unfold spatial J
   omega
 
@@ -711,7 +913,7 @@ private theorem line_sum (n : ℕ) (A B : ℤ) :
     ring
 
 theorem source_lower (q T W d : ℕ) (moment : ℤ)
-    (space : 1048575*d≤W) (sh : q*d≤T)
+    (space : 1048575*d≤ W) (sh : q*d≤ T)
     (hm : 2*moment=1048575*(d:ℤ)*(d+1)) :
     (((T:ℤ)-q*d+1)*(((d:ℤ)+1)*((W:ℤ)+1)-moment))≤
       (Fintype.card (Columns 1048575 q (W) (T) d):ℤ) := by
@@ -737,7 +939,7 @@ theorem source_lower (q T W d : ℕ) (moment : ℤ)
     rw [Finset.mul_sum]
     apply Finset.sum_le_sum
     intro j hj
-    have t : q*j≤q*d := Nat.mul_le_mul_left _ (Nat.le_of_lt_succ (Finset.mem_range.mp hj))
+    have t : q*j≤ q*d := Nat.mul_le_mul_left _ (Nat.le_of_lt_succ (Finset.mem_range.mp hj))
     rw [Nat.mul_comm (T-q*d+1)]
     exact Nat.mul_le_mul_left _ (Nat.succ_le_succ (Nat.sub_le_sub_left t _))
   have h' := Int.ofNat_le.mpr h
@@ -745,7 +947,7 @@ theorem source_lower (q T W d : ℕ) (moment : ℤ)
   exact h'
 
 theorem local_triangle_bound (q T m cost : ℕ) (tri : 2*cost=m*(m+1)) :
-    (∑ j∈Finset.range m,(m-j)*(T-q*j+1))≤cost*(T+1) := by
+    (∑ j∈Finset.range m,(m-j)*(T-q*j+1))≤ cost*(T+1) := by
   have rt := sum_triangle m
   have sum : (∑ j∈Finset.range m,(m-j))=cost := by omega
   calc
@@ -755,27 +957,27 @@ theorem local_triangle_bound (q T m cost : ℕ) (tri : 2*cost=m*(m+1)) :
       exact Nat.mul_le_mul_left _ (Nat.succ_le_succ (Nat.sub_le ..))
     _=_ := by rw [←Finset.sum_mul,sum]
 
-private theorem column_lb (q wf n₃ : ℕ) (lo : 5242874≤wf) :
+private theorem column_lb (q wf n₃ : ℕ) (lo : 5242874≤ wf) :
     (((seed q:ℤ)-q*J+1)*(10281*((spatial wf n₃:ℤ)+1)-55411253815500))≤
       (Fintype.card (Columns 1048575 q (spatial wf n₃) (seed q) J):ℤ) := by
-  have h : q*J≤seed q := by
+  have h : q*J≤ seed q := by
     unfold seed
     rw [Nat.mul_comm 55803940]
     exact Nat.mul_le_mul_left q (by decide)
   exact source_lower q (seed q) (spatial wf n₃) J 55411253815500 (span wf n₃ lo) h (by decide)
 
 private theorem exact_margin (q wf n₀ n₁ n₂ n₃ : ℕ) (hq : q=1 ∨ q=2)
-    (lo : 5242874≤wf) (partition : n₀+n₁+n₂+n₃=2097152) :
+    (lo : 5242874≤ wf) (partition : n₀+n₁+n₂+n₃=2097152) :
     (((seed q:ℤ)-q*J+1)*(10281*((spatial wf n₃:ℤ)+1)-55411253815500))-
       ((seed q:ℤ)+1)*((n₀:ℤ)*costs 0+n₁*costs 1+n₂*costs 2+n₃*costs 3)=margin q wf n₀ n₁ n₃ := by
   have z : (n₀:ℤ)+n₁+n₂+n₃=2097152 := by exact_mod_cast partition
-  have w : (1069545:ℕ)≤wf := by omega
+  have w : (1069545:ℕ)≤ wf := by omega
   unfold spatial
   push_cast [Nat.cast_sub w]
   rcases hq with rfl|rfl <;> norm_num [J,seed,costs,margin] <;> linarith only [z]
 
-theorem budget (q wf n₀ n₁ n₂ n₃ : ℕ) (hq : q=1 ∨ q=2) (lo : 5242874≤wf)
-    (partition : n₀+n₁+n₂+n₃=2097152) (positive : 0<margin q wf n₀ n₁ n₃) :
+theorem budget (q wf n₀ n₁ n₂ n₃ : ℕ) (hq : q=1 ∨ q=2) (lo : 5242874≤ wf)
+    (partition : n₀+n₁+n₂+n₃=2097152) (positive : 0< margin q wf n₀ n₁ n₃) :
     (n₀*costs 0+n₁*costs 1+n₂*costs 2+n₃*costs 3)*(seed q+1) <
       Fintype.card (Columns 1048575 q (spatial wf n₃) (seed q) J) := by
   have lb := column_lb q wf n₃ lo
@@ -827,7 +1029,7 @@ private theorem sum6_int (n : ℕ) (A B C D : ℤ) :
     push_cast
     ring
 
-private theorem sum6 (n A B C D : ℕ) (hB : ∀ j<n,B*j≤A) (hD : ∀ j<n,D*j≤C) :
+private theorem sum6 (n A B C D : ℕ) (hB : ∀ j< n,B*j≤ A) (hD : ∀ j< n,D*j≤ C) :
     6*((∑ j∈Finset.range n,(A-B*j)*(C-D*j):ℕ):ℤ)=
       6*n*A*C-3*n*(n-1)*(A*D+B*C)+n*(n-1)*(2*n-1)*B*D := by
   have eq : ((∑ j∈Finset.range n,(A-B*j)*(C-D*j):ℕ):ℤ)=
@@ -840,18 +1042,18 @@ private theorem sum6 (n A B C D : ℕ) (hB : ∀ j<n,B*j≤A) (hD : ∀ j<n,D*j�
   rw [eq,sum6_int]
 
 theorem geometry_of_nonpositive (q wf n₀ n₁ n₃ : ℕ) (hq : q=1 ∨ q=2)
-    (lo : 5242874≤wf) (hi : wf≤5518542+2*n₃) (n3 : n₃≤10999)
+    (lo : 5242874≤ wf) (hi : wf≤5518542+2*n₃) (n3 : n₃≤10999)
     (failed : margin q wf n₀ n₁ n₃≤0) :
     (3*wf+1+4*(n₀+n₁)<4*2097152+8*1048575+6*n₃) ∧
     (7*wf+2097152+8+8*(n₀+n₁)<8*2097152+23*1048575) ∧
     ((wf-5242874)+2*(n₀+n₁)<469000) ∧
     ((wf-5242874)+(n₀+n₁)<524288) ∧
     (5*(wf-5242874)+6*(n₀+n₁)<2*1048576) := by
-  have low : (5242874:ℤ)≤wf := by exact_mod_cast lo
+  have low : (5242874:ℤ)≤ wf := by exact_mod_cast lo
   have high : (wf:ℤ)≤5518542+2*n₃ := by exact_mod_cast hi
   have th : (n₃:ℤ)≤10999 := by exact_mod_cast n3
-  have z0 : (0:ℤ)≤n₀ := by omega
-  have z3 : (0:ℤ)≤n₃ := by omega
+  have z0 : (0:ℤ)≤ n₀ := by omega
+  have z3 : (0:ℤ)≤ n₃ := by omega
   have det : 3*wf+1+4*(n₀+n₁)<4*2097152+8*1048575+6*n₃ := by
     by_contra! h
     have h' : (4*2097152+8*1048575:ℤ)+6*n₃≤3*wf+1+4*((n₀:ℤ)+n₁) := by exact_mod_cast h
@@ -862,54 +1064,54 @@ theorem geometry_of_nonpositive (q wf n₀ n₁ n₃ : ℕ) (hq : q=1 ∨ q=2)
     rcases hq with rfl|rfl <;> simp [margin] at failed <;> linarith only [low,high,th,h',z0,z3,failed]
   have plane : (wf-5242874)+2*(n₀+n₁)<469000 := by
     by_contra! h
-    have hs : 5676648≤wf+2*(n₀+n₁) := by omega
-    have h' : (5676648:ℤ)≤wf+2*((n₀:ℤ)+n₁) := by exact_mod_cast hs
+    have hs : 5676648≤ wf+2*(n₀+n₁) := by omega
+    have h' : (5676648:ℤ)≤ wf+2*((n₀:ℤ)+n₁) := by exact_mod_cast hs
     rcases hq with rfl|rfl <;> simp [margin] at failed <;> linarith only [low,high,th,h',z0,z3,failed]
   have height : (wf-5242874)+(n₀+n₁)<524288 := by
     by_contra! h
-    have hs : 5767162≤wf+(n₀+n₁) := by omega
-    have h' : (5767162:ℤ)≤wf+((n₀:ℤ)+n₁) := by exact_mod_cast hs
+    have hs : 5767162≤ wf+(n₀+n₁) := by omega
+    have h' : (5767162:ℤ)≤ wf+((n₀:ℤ)+n₁) := by exact_mod_cast hs
     rcases hq with rfl|rfl <;> simp [margin] at failed <;> linarith only [low,high,th,h',z0,z3,failed]
   exact ⟨det,fourth,plane,height,by omega⟩
 
 theorem plane6408_of_nonpositive (q wf n₀ n₁ n₃ : ℕ) (hq : q=1 ∨ q=2)
-    (lo : 5242874≤wf) (hi : wf≤5518542+2*n₃) (n3 : n₃≤10999)
+    (lo : 5242874≤ wf) (hi : wf≤5518542+2*n₃) (n3 : n₃≤10999)
     (failed : margin q wf n₀ n₁ n₃≤0) :
     (wf-5242874)+2*(n₀+n₁)<469000 := by
-  have low : (5242874:ℤ)≤wf := by exact_mod_cast lo
+  have low : (5242874:ℤ)≤ wf := by exact_mod_cast lo
   have high : (wf:ℤ)≤5518542+2*n₃ := by exact_mod_cast hi
   have th : (n₃:ℤ)≤10999 := by exact_mod_cast n3
-  have z0 : (0:ℤ)≤n₀ := by omega
-  have z3 : (0:ℤ)≤n₃ := by omega
+  have z0 : (0:ℤ)≤ n₀ := by omega
+  have z3 : (0:ℤ)≤ n₃ := by omega
   by_contra! h
-  have hs : 5676568≤wf+2*(n₀+n₁) := by omega
-  have h' : (5676568:ℤ)≤wf+2*((n₀:ℤ)+n₁) := by exact_mod_cast hs
+  have hs : 5676568≤ wf+2*(n₀+n₁) := by omega
+  have h' : (5676568:ℤ)≤ wf+2*((n₀:ℤ)+n₁) := by exact_mod_cast hs
   rcases hq with rfl|rfl <;> simp [margin] at failed <;> linarith only [low,high,th,h',z0,z3,failed]
 
 theorem derivative_gate_of_nonpositive (q wf n₀ n₁ n₃ : ℕ) (hq : q=1 ∨ q=2)
-    (lo : 5242874≤wf) (hi : wf≤5518542+2*n₃) (n3 : n₃≤10999)
+    (lo : 5242874≤ wf) (hi : wf≤5518542+2*n₃) (n3 : n₃≤10999)
     (failed : margin q wf n₀ n₁ n₃≤0) :
     3*(wf-5242874)+4*(n₀+n₁)<1048576 := by
-  have low : (5242874:ℤ)≤wf := by exact_mod_cast lo
+  have low : (5242874:ℤ)≤ wf := by exact_mod_cast lo
   have high : (wf:ℤ)≤5518542+2*n₃ := by exact_mod_cast hi
   have th : (n₃:ℤ)≤10999 := by exact_mod_cast n3
-  have z0 : (0:ℤ)≤n₀ := by omega
-  have z3 : (0:ℤ)≤n₃ := by omega
+  have z0 : (0:ℤ)≤ n₀ := by omega
+  have z3 : (0:ℤ)≤ n₃ := by omega
   by_contra! h
   have hs : 16777198≤3*wf+4*(n₀+n₁) := by omega
   have h' : (16777198:ℤ)≤3*wf+4*((n₀:ℤ)+n₁) := by exact_mod_cast hs
   rcases hq with rfl|rfl <;> simp [margin] at failed <;>
     linarith only [low,high,th,h',z0,z3,failed]
 
-theorem span (wf n₃ : ℕ) (lo : 5242874≤wf) : 1048575*J≤spatial wf n₃ := by
+theorem span (wf n₃ : ℕ) (lo : 5242874≤ wf) : 1048575*J≤ spatial wf n₃ := by
   unfold spatial J
   omega
 
 private theorem local_cost_exact_aux (q p ec : ℕ) (hq : q=1 ∨ q=2) (hp : p≤4200)
     (h6 : 6*(ec:ℤ) = 6*(p:ℤ)*p*(seed q+1)-3*p*(p-1)*(p*q+(seed q+1))+p*(p-1)*(2*p-1)*q) :
     (∑ j∈Finset.range p,(p-j)*(seed q-q*j+1))=ec := by
-  have h1 : ∀ j<p,1*j≤p := fun j hj => by omega
-  have h2 : ∀ j<p,q*j≤seed q+1 := by
+  have h1 : ∀ j< p,1*j≤ p := fun j hj => by omega
+  have h2 : ∀ j< p,q*j≤ seed q+1 := by
     intro j hj
     rcases hq with rfl|rfl <;> unfold seed <;> omega
   have ho := sum6 p p 1 (seed q+1) q h1 h2
@@ -918,7 +1120,7 @@ private theorem local_cost_exact_aux (q p ec : ℕ) (hq : q=1 ∨ q=2) (hp : p�
     apply Finset.sum_congr rfl
     intro j hj
     have hj' := Finset.mem_range.mp hj
-    have qq : q*j≤seed q := by rcases hq with rfl|rfl <;> unfold seed <;> omega
+    have qq : q*j≤ seed q := by rcases hq with rfl|rfl <;> unfold seed <;> omega
     rw [one_mul,show seed q+1-q*j=seed q-q*j+1 by omega]
   rw [eqs] at ho
   apply Int.ofNat.inj
@@ -934,17 +1136,17 @@ theorem local_cost_exact (q k : ℕ) (hq : q=1 ∨ q=2) (hk : k≤3) :
     (by interval_cases k <;> decide)
     (by rcases hq with rfl|rfl <;> interval_cases k <;> norm_num [primary,seed,exactCost])
 
-theorem budget (q wf n₀ n₁ n₂ n₃ : ℕ) (hq : q=1 ∨ q=2) (lo : 5242874≤wf)
-    (partition : n₀+n₁+n₂+n₃=2097152) (positive : 0<margin q wf n₀ n₁ n₃) :
+theorem budget (q wf n₀ n₁ n₂ n₃ : ℕ) (hq : q=1 ∨ q=2) (lo : 5242874≤ wf)
+    (partition : n₀+n₁+n₂+n₃=2097152) (positive : 0< margin q wf n₀ n₁ n₃) :
     n₀*exactCost q 0+n₁*exactCost q 1+n₂*exactCost q 2+n₃*exactCost q 3 <
       Fintype.card (Columns 1048575 q (spatial wf n₃) (seed q) J) := by
   rw [column_count]
-  have w : ∀ j<J+1,1048575*j≤spatial wf n₃ := by
+  have w : ∀ j< J+1,1048575*j≤ spatial wf n₃ := by
     intro j hj
     have sp := span wf n₃ lo
-    have h : j≤J := by omega
+    have h : j≤ J := by omega
     exact (Nat.mul_le_mul_left 1048575 h).trans sp
-  have qe : ∀ j<J+1,q*j≤seed q := by
+  have qe : ∀ j< J+1,q*j≤ seed q := by
     intro j hj
     rcases hq with rfl|rfl <;> unfold seed J at * <;> omega
   have hc := sum6 (J+1) (spatial wf n₃+1) 1048575 (seed q+1) q
@@ -960,7 +1162,7 @@ theorem budget (q wf n₀ n₁ n₂ n₃ : ℕ) (hq : q=1 ∨ q=2) (lo : 5242874
   rw [Finset.sum_congr rfl cols] at hc
   apply Int.ofNat_lt.mp
   have z : (n₀:ℤ)+n₁+n₂+n₃=2097152 := by exact_mod_cast partition
-  have wlo : (1069545:ℕ)≤wf := by omega
+  have wlo : (1069545:ℕ)≤ wf := by omega
   set v : ℤ := ((∑ j∈Finset.range (J+1),(spatial wf n₃-1048575*j+1)*(seed q-q*j+1):ℕ):ℤ)
   change 6 * v = _ at hc
   unfold spatial at hc
@@ -971,205 +1173,3 @@ end ProximityPrize.SubmissionBinaryLower.B6407SmallGateOrdinary
 
 end Merged_GateOrdinarySmallBudget6407
 end UnitOfGateOrdinarySmallBudget6407
-
--- Source unit HomogeneousShearMultiple6407.lean
-section UnitOfHomogeneousShearMultiple6407
-set_option Elab.async false
-
-namespace ProximityPrize.SubmissionBinaryLower.B6407HomogeneousShear
-
-open Polynomial B6401ContactKerD B6401QuotInterp
-open scoped Classical BigOperators
-set_option autoImplicit false
-set_option maxHeartbeats 1300000
-local notation "PP" R => Polynomial (Polynomial R)
-variable {K : Type*} [Field K] [CharP K 2]
-
-noncomputable def changedOrdinate (r : RatFunc K) : (ContactPoly K)→+*(PP (RatFunc K)) :=
-  (Polynomial.Bivariate.swap.toRingHom).comp ((shift r).comp localize)
-
-theorem changedOrdinate_injective (r : RatFunc K) : Function.Injective (changedOrdinate r) := by
-  apply Polynomial.Bivariate.swap.injective.comp
-  change Function.Injective ((shift r).comp localize)
-  exact (taylorEquiv _).injective.comp
-    (Polynomial.map_injective _ (Polynomial.map_injective _ (IsFractionRing.injective _ _)))
-
-attribute [local irreducible] changedOrdinate
-
-theorem changedOrdinate_product (r : RatFunc K) {F H : ContactPoly K}
-    (f : F≠0) (h : H≠0) :
-    (changedOrdinate r (F*H)).natDegree=(changedOrdinate r F).natDegree+
-      (changedOrdinate r H).natDegree := by
-  have ne (P : ContactPoly K) (nP : P≠0) : changedOrdinate r P≠0 := by
-    intro e
-    apply nP
-    apply changedOrdinate_injective r
-    exact e.trans (map_zero (changedOrdinate r)).symm
-  rw [map_mul,natDegree_mul (ne F f) (ne H h)]
-
-/-- Any native nonzero cofactor of a sheared source satisfies all three
-reduced caps as soon as the factor has the indicated changed ordinate degree. -/
-theorem bounded_native_multiple (r : RatFunc K) (w W s J : ℕ)
-    {F G H : ContactPoly K} (fn : F≠0) (hn : H≠0) (prod : G=F*H)
-    (fi : contactDeriv F=0) (gi : contactDeriv G=0)
-    (gs : G.natDegree≤s) (gw : wdeg w G≤W)
-    (fy : (changedOrdinate r F).natDegree=4)
-    (gy : (changedOrdinate r G).natDegree≤J) :
-    contactDeriv H=0 ∧ H.natDegree≤s-F.natDegree ∧ wdeg w H≤W-wdeg w F ∧
-      (changedOrdinate r H).natDegree≤J-4 := by
-  subst G
-  rw [contactDeriv_mul,fi,zero_mul,zero_add] at gi
-  rw [natDegree_mul fn hn] at gs
-  rw [wdeg_mul w fn hn] at gw
-  rw [changedOrdinate_product r fn hn,fy] at gy
-  exact ⟨(mul_eq_zero.mp gi).resolve_left fn,by omega,by omega,by omega⟩
-
-end ProximityPrize.SubmissionBinaryLower.B6407HomogeneousShear
-end UnitOfHomogeneousShearMultiple6407
-
--- Source unit HomogeneousShearResultant6407.lean
-section UnitOfHomogeneousShearResultant6407
-set_option Elab.async false
-
-namespace ProximityPrize.SubmissionBinaryLower.B6407HomogeneousShear
-
-open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
-open scoped Classical BigOperators
-set_option autoImplicit false
-set_option maxHeartbeats 1600000
-local notation (priority := high) "X" => Polynomial.X
-variable {K : Type*} [Field K] [CharP K 2]
-private noncomputable abbrev loc : K[X]→+*RatFunc K := algebraMap K[X] (RatFunc K)
-
-private theorem swap_coefficient {R : Type*} [CommRing R] (P : Polynomial (Polynomial R)) (a b : ℕ) :
-    ((Polynomial.Bivariate.swap P).coeff a).coeff b=(P.coeff b).coeff a := by
-  induction P using Polynomial.induction_on' with
-  | add p q hp hq => simp only [map_add,coeff_add,hp,hq]
-  | monomial j p =>
-    induction p using Polynomial.induction_on' with
-    | add u v hu hv => simp only [map_add,coeff_add,hu,hv]
-    | monomial i c =>
-      rw [Polynomial.Bivariate.swap_monomial_monomial]
-      simp only [coeff_monomial,Finsupp.single_apply]
-      by_cases a=i <;> by_cases b=j <;> simp [*,eq_comm]
-
-theorem changedOrdinate_cap (r : RatFunc K) (P : ContactPoly K) (J : ℕ) :
-    (changedOrdinate r P).natDegree≤J ↔ ∀ k,((shift r (localize P)).coeff k).natDegree≤J := by
-  change (Polynomial.Bivariate.swap (shift r (localize P))).natDegree≤J ↔ _
-  constructor
-  · intro wt k
-    apply natDegree_le_iff_coeff_eq_zero.mpr
-    intro j hj
-    rw [←swap_coefficient,coeff_eq_zero_of_natDegree_lt (wt.trans_lt hj),coeff_zero]
-  · intro wt
-    apply natDegree_le_iff_coeff_eq_zero.mpr
-    intro j hj
-    apply Polynomial.ext
-    intro k
-    rw [swap_coefficient,coeff_eq_zero_of_natDegree_lt ((wt k).trans_lt hj),coeff_zero]
-
-private theorem loc_injective : Function.Injective (loc (K:=K)) := IsFractionRing.injective _ _
-
-private theorem coeff_loc (P : ContactPoly K) (j : ℕ) : (localize P).coeff j=(P.coeff j).map loc := by
-  simp [localize,coeff_map]
-
-private theorem localize_slope (P : ContactPoly K) : (localize P).natDegree=P.natDegree :=
-  natDegree_map_eq_of_injective (Polynomial.map_injective _ loc_injective) _
-
-theorem changedOrdinate_factor {F : ContactPoly K} (lin : F.natDegree=1)
-    (f0 : (F.coeff 0).natDegree≤5) (f1 : (F.coeff 1).natDegree=4)
-    (lead : (F.coeff 0).coeff 5=((F.coeff 1).coeff 4).derivative)
-    (a : K[X]) (an : a≠0)
-    (relation : a*((F.coeff 1).coeff 4).derivative=a.derivative*(F.coeff 1).coeff 4) :
-    (changedOrdinate (loc a.derivative / loc a) F).natDegree=4 := by
-  let c := (F.coeff 1).coeff 4
-  have cn : c≠0 := by
-    change (F.coeff 1).coeff 4≠0
-    rw [←f1,coeff_natDegree]
-    apply leadingCoeff_ne_zero.mpr
-    intro z
-    rw [z,natDegree_zero] at f1
-    contradiction
-  have ne_loc (p : K[X]) (ne : p≠0) : loc p≠0 := fun e =>
-    ne (loc_injective (e.trans (map_zero _).symm))
-  have eq : loc a.derivative/loc a=loc c.derivative/loc c := by
-    apply (div_eq_div_iff (ne_loc a an) (ne_loc c cn)).mpr
-    have e := congrArg loc relation
-    simp only [map_mul] at e
-    exact e.symm.trans (mul_comm _ _)
-  rw [eq]
-  let r := loc c.derivative/loc c
-  let Q := shift r (localize F)
-  have eqQ : Q=C ((F.coeff 0).map loc+C r*X*(F.coeff 1).map loc)+
-      C ((F.coeff 1).map loc)*X := by
-    have shape : localize F=C ((F.coeff 0).map loc)+C ((F.coeff 1).map loc)*X := by
-      have sl : (localize F).natDegree=1 := (localize_slope F).trans lin
-      apply Polynomial.ext
-      intro k
-      rcases k with _|(_|k)
-      · rw [coeff_loc]
-        simp [coeff_mul_X]
-      · rw [coeff_loc]
-        simp [coeff_mul_X]
-      · rw [coeff_eq_zero_of_natDegree_lt (by omega : (localize F).natDegree<k+2)]
-        simp [coeff_mul_X]
-    change taylor (C r*X) (localize F)=_
-    rw [shape]
-    simp [taylor_mul,mul_add,C_mul,add_comm,add_left_comm] <;> ring
-  have q0 : Q.coeff 0=(F.coeff 0).map loc+C r*X*(F.coeff 1).map loc := by
-    rw [eqQ]
-    simp [coeff_mul_X]
-  have q1 : Q.coeff 1=(F.coeff 1).map loc := by
-    rw [eqQ]
-    simp [coeff_mul_X]
-  have sl : Q.natDegree=1 := by
-    change (taylor (C r*X) (localize F)).natDegree=1
-    rw [natDegree_taylor,localize_slope,lin]
-  have eq1 : (Q.coeff 1).natDegree=4 := by
-    rw [q1,natDegree_map_eq_of_injective loc_injective,f1]
-  have h0 : (Q.coeff 0).natDegree≤4 := by
-    rw [q0]
-    exact B6407ShearOrdinate.slope_free_cap _ _ f0 f1 lead
-  apply Nat.le_antisymm
-  · apply (changedOrdinate_cap r F 4).mpr
-    intro k
-    change (Q.coeff k).natDegree≤4
-    rcases k with _|(_|k)
-    · exact h0
-    · exact eq1.le
-    · rw [coeff_eq_zero_of_natDegree_lt (by omega),natDegree_zero]
-      decide
-  · have le := (changedOrdinate_cap r F _).mp le_rfl 1
-    change (Q.coeff 1).natDegree≤_ at le
-    simpa only [eq1] using le
-
-theorem native_resultant_cap (r : RatFunc K) (F G : ContactPoly K) (s J : ℕ)
-    (lin : F.natDegree=1) (slG : G.natDegree≤s)
-    (capF : (changedOrdinate r F).natDegree≤4) (capG : (changedOrdinate r G).natDegree≤J) :
-    (resultant F G 1 s).natDegree≤J+4*s := by
-  let f := shift r (localize F)
-  let g := shift r (localize G)
-  have fD := (changedOrdinate_cap r F 4).mp capF
-  have gD := (changedOrdinate_cap r G J).mp capG
-  have bound : (resultant f g 1 s).natDegree≤J+4*s := by
-    rw [resultant_deg1_char2]
-    apply natDegree_sum_le_of_forall_le
-    intro j hj
-    have z : j≤s := Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)
-    have a := natDegree_pow_le_of_le j (fD 0)
-    have b := natDegree_pow_le_of_le (s-j) (fD 1)
-    have c := natDegree_mul_le (p:=g.coeff j) (q:=f.coeff 0^j)
-    have d := gD j
-    change (f.coeff 0^j).natDegree≤_ at a
-    change (f.coeff 1^(s-j)).natDegree≤_ at b
-    change (g.coeff j).natDegree≤_ at d
-    exact natDegree_mul_le.trans (by omega)
-  have e : resultant f g 1 s=(resultant F G 1 s).map loc := by
-    change resultant (taylor (C r*X) (localize F)) (taylor (C r*X) (localize G)) 1 s=_
-    rw [B6407ShearOrdinate.slope_resultant_translation _ _ _ _ _
-      ((localize_slope F).trans lin) ((localize_slope G).le.trans slG)]
-    exact resultant_map_map _ _ _ _ _
-  rwa [e,natDegree_map_eq_of_injective loc_injective] at bound
-
-end ProximityPrize.SubmissionBinaryLower.B6407HomogeneousShear
-end UnitOfHomogeneousShearResultant6407

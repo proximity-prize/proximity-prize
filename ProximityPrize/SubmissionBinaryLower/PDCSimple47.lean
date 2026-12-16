@@ -17,12 +17,12 @@ def PayC47 (n o r a b c q : ℤ) : Prop :=
   let t5:=n+(5-n)%8
   let t6:=n+(6-n)%8
   let t7:=n+(7-n)%8
-  o≤t1 ∧ o≤t3 ∧ o≤t5 ∧ o≤t7 ∧ o≤1 ∧
-  r≤t0 ∧ r≤t2 ∧ r≤t4 ∧ r≤t6 ∧
+  o≤ t1 ∧ o≤ t3 ∧ o≤ t5 ∧ o≤ t7 ∧ o≤1 ∧
+  r≤ t0 ∧ r≤ t2 ∧ r≤ t4 ∧ r≤ t6 ∧
   a≤2*o+t4 ∧ a≤2*r+t6 ∧ b≤2*o+t3 ∧ b≤2*r+t5 ∧ b≤2*r+1 ∧
   c≤2*o+t2 ∧ c≤2*r+t4 ∧
-  q≤t6+t0+3*a ∧ q≤2*t7+3*a ∧ q≤t6+t3+3*b ∧ q≤t7+t2+3*b ∧
-  q≤t1+t3+3*c ∧ q≤2*t2+3*c
+  q≤ t6+t0+3*a ∧ q≤2*t7+3*a ∧ q≤ t6+t3+3*b ∧ q≤ t7+t2+3*b ∧
+  q≤ t1+t3+3*c ∧ q≤2*t2+3*c
 
 theorem lowerTerm47 (p : Place F) (L x0 x1 x2 x3 x4 x5 x6 x7 u : F) (z : Gpoly x0 x1 x2 x3 x6 x7=0)
     (zt : oddG47 x0 x1 x2 x3 x6 x7=0)
@@ -68,8 +68,8 @@ theorem lowerTerm47 (p : Place F) (L x0 x1 x2 x3 x4 x5 x6 x7 u : F) (z : Gpoly x
     exact l0.mul ((m.mul (C.power 3 (by decide))).weaken (by omega))
 
 def SimpleC47 (b ν T : ℤ) : Prop :=
-  (-15+11*min 0 b ≤ T) ∧ (b=0 → -10≤T) ∧ (b=1 → -3≤T) ∧ (b=2 → 0≤T) ∧
-  (b=3 → -13≤T) ∧ (b=4 → -2≤T) ∧ (b=5 → -3≤T) ∧ (b=6 → -12≤T) ∧ (b=7 → -9≤T) ∧
+  (-15+11*min 0 b ≤ T) ∧ (b=0 → -10≤ T) ∧ (b=1 → -3≤ T) ∧ (b=2 → 0≤ T) ∧
+  (b=3 → -13≤ T) ∧ (b=4 → -2≤ T) ∧ (b=5 → -3≤ T) ∧ (b=6 → -12≤ T) ∧ (b=7 → -9≤ T) ∧
   (b=0 → (1≤ν → -10 ≤ T) ∧ (2≤ν → -2 ≤ T) ∧ (3≤ν → 6 ≤ T) ∧ (4≤ν → 30 ≤ T))
 
 theorem simpleC47 (s : Coeff F) (u A : F) (p : Place F) (hu : u ≠ 0) (us : p.ord u=1) (hg : g s u ≠ 0)
@@ -99,7 +99,7 @@ theorem simpleC47 (s : Coeff F) (u A : F) (p : Place F) (hu : u ≠ 0) (us : p.o
     omega
   refine ⟨?_,?_,?_,?_,?_,?_,?_,?_,?_,fun b => ⟨?_,?_,?_,?_⟩⟩
   · let d := min (p.ord (g s u)) 1
-    have ld : d≤p.ord (g s u) := min_le_left _ _
+    have ld : d≤ p.ord (g s u) := min_le_left _ _
     have od : d≤1 := min_le_right _ _
     have pr : PayC47 d d d (3*d) (3*d) (3*d) (11*d) := by
       unfold PayC47

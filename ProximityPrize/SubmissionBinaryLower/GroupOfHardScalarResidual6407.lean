@@ -45,7 +45,7 @@ structure Model (u₀ u₁ : I → K) (q : ℕ) where
   lifted : Irreducible (liftCRat F)
   degree : ∀ j,(F.coeff j).natDegree≤5
   quartic : (F.coeff 1).natDegree=4
-  lower : wY-1≤WF
+  lower : wY-1≤ WF
   k : I → ℕ
   ord : ∀ i,twOrdGE (B6402PrimarySystem.localized (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) fc) (k i)
   exactOrd : ∀ i,∃ a b,a+b=k i ∧ twCoeff (B6402PrimarySystem.localized (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) fc) a b≠0
@@ -67,7 +67,7 @@ set_option autoImplicit false
 
 /-- On an irreducible slope-linear factor, a nonzero spatial fibre of
 ordinate degree at most five cannot vanish to ordinate order seven. -/
-theorem order_le_three {K : Type} [Field K] [CharP K 2] {w W k : ℕ} (hw : 0<w)
+theorem order_le_three {K : Type} [Field K] [CharP K 2] {w W k : ℕ} (hw : 0< w)
     (x : K) (y : K[X]) (fc : KerDIdx w W 1 → K[X]) (F : ContactPoly (Polynomial K))
     (he : F=∑ e,cC (fc e)*kerDBasisPoly e.1) (hi : Irreducible F) (hs : F.natDegree=1)
     (hd : ∀ j,(F.coeff j).natDegree≤5) (ord : twOrdGE (localized x y fc) k) : k≤3 := by
@@ -83,7 +83,7 @@ theorem order_le_three {K : Type} [Field K] [CharP K 2] {w W k : ℕ} (hw : 0<w)
       · exact h.1 0 j (by omega)
       · exact h.2 0 j (by omega)
     · apply coeff_eq_zero_of_natDegree_lt
-      change (taylor y (evalXAt (F.coeff l) x)).natDegree<j
+      change (taylor y (evalXAt (F.coeff l) x)).natDegree< j
       rw [natDegree_taylor]
       exact lt_of_le_of_lt (natDegree_map_le.trans (hd l)) (by omega)
   have h1 := van 1 (Or.inr rfl)
@@ -112,7 +112,7 @@ set_option maxHeartbeats 800000
 Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
 including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
 machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1479141`, and cofactor defect budget `Δ_max`).
+agreement threshold `A = 1479061`, and cofactor defect budget `Δ_max`).
 
 Key improvements over P64's standalone C7 bound:
 1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
@@ -140,7 +140,7 @@ local notation "Tri" => Polynomial (Polynomial (Polynomial Fld))
 local notation "wd" => P64Caps.Weighted.weightedSupportDegree
 local notation "yzd" => P64Caps.YZ.yzSupportDegree
 
-def A : ℕ := 1479141
+def A : ℕ := 1479061
 def BadOn6407 (u₀ u₁ : Idx → Fld) (Az : Finset Idx) : Prop :=
   ¬ ∃ p₀ p₁ : Fld[X], p₀.natDegree ≤ wY ∧ p₁.natDegree ≤ wY ∧
     ∀ i ∈ Az, p₀.eval (BinaryIRSProfile.domain i) = u₀ i ∧
@@ -279,7 +279,7 @@ theorem card_le_of_biPoly_pow
   exact hle.trans (hexcard'.trans (ordinaryUnifiedPowerFactorAtOrHeight_le_pow q B H))
 
 theorem cert220000_6407 :
-    ReedSolomon.HiddenDerivative.IsJohnsonWeightedCertificate 1866919 818342 1248908 24 36 610 := by
+    ReedSolomon.HiddenDerivative.IsJohnsonWeightedCertificate 1865986 817409 1247895 24 36 610 := by
   refine ⟨by norm_num, by norm_num, by norm_num, ?_, ?_⟩
   · simp only [ReedSolomon.HiddenDerivative.johnsonWeightedR,
       ReedSolomon.HiddenDerivative.johnsonWeightedU,
@@ -299,7 +299,7 @@ theorem cert220000_6407 :
     norm_num
 
 theorem count220000_6407 :
-    ReedSolomon.HiddenDerivative.johnsonWeightedRefinedExceptionCount 1866919 818342 1248908 36 610 ≤
+    ReedSolomon.HiddenDerivative.johnsonWeightedRefinedExceptionCount 1865986 817409 1247895 36 610 ≤
       174467966062 := by
   simp only [ReedSolomon.HiddenDerivative.johnsonWeightedRefinedExceptionCount]
   norm_num
@@ -458,19 +458,19 @@ def fits (u : I → K) (P : K[X]) : Finset I :=
 
 def RemainingScalar : Prop :=
   ∀ (u : I → K) (F₀ : ContactPoly K) (f : Model u (fun _=>0) 1),
-    f.F=cLiftZ F₀ → 5242874≤f.WF → (f.WF:ℚ)/wY<28/5 →
+    f.F=cLiftZ F₀ → 5242874≤ f.WF → (f.WF:ℚ)/wY<28/5 →
     resultant (F₀.coeff 0) (F₀.coeff 1) 5 4≠0 →
-    ∀ (S : Finset (K[X])), (∀ P∈S,P.natDegree≤wY) →
+    ∀ (S : Finset (K[X])), (∀ P∈S,P.natDegree≤ wY) →
       (∀ P∈S,A≤(fits u P).card) → (∀ P∈S,evalContact F₀ P=0) →
       (∀ P∈S,G_val f.WF f.k (fits u P)<20972) → S.card≤91680
 
 def RemainingScalarOnAt (cap : ℕ) (accept : (I → K) → K[X] → Prop) : Prop :=
   ∀ (u : I → K) (F₀ : ContactPoly K) (f : Model u (fun _=>0) 1),
-    f.F=cLiftZ F₀ → 5242874≤f.WF → (f.WF:ℚ)/wY<28/5 →
+    f.F=cLiftZ F₀ → 5242874≤ f.WF → (f.WF:ℚ)/wY<28/5 →
     resultant (F₀.coeff 0) (F₀.coeff 1) 5 4≠0 →
-    ∀ (S : Finset (K[X])), (∀ P∈S,P.natDegree≤wY) →
+    ∀ (S : Finset (K[X])), (∀ P∈S,P.natDegree≤ wY) →
       (∀ P∈S,A≤(fits u P).card) → (∀ P∈S,evalContact F₀ P=0) →
-      (∀ P∈S,G_val f.WF f.k (fits u P)<20972) → (∀ P∈S,accept u P) → S.card≤cap
+      (∀ P∈S,G_val f.WF f.k (fits u P)<20972) → (∀ P∈S,accept u P) → S.card≤ cap
 
 abbrev RemainingScalarOn (accept : (I → K) → K[X] → Prop) : Prop :=
   RemainingScalarOnAt 91680 accept

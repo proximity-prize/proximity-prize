@@ -42,7 +42,7 @@ theorem rational_derivative_odd_order (x : F) {v : E} (vn : v≠0) (h : ord x v%
   omega
 
 theorem rational_derivative_lower_order (x : F) {v : E} (vn : v≠0) (dn : rationalDerivative v≠0) :
-    ord x v-ord x v%2≤ord x (rationalDerivative v) := by
+    ord x v-ord x v%2≤ ord x (rationalDerivative v) := by
   obtain ⟨p,q,qn,repr⟩ := IsFractionRing.div_surjective F[X] v
   have qne := nonZeroDivisors.ne_zero qn
   have pne : p≠0 := fun z => vn (by rw [← repr,z,map_zero,zero_div])
@@ -69,7 +69,7 @@ theorem rationalDerivative_cube (v : E) : rationalDerivative (v^3)=v^2*rationalD
 corresponding rational lower order, or the differentiated row is zero. -/
 theorem rational_derivative_contact_of_dvd (x : F) (p q : F[X]) (qne : q≠0)
     (flat : q.derivative=0) (n : ℕ) (divides : (X-C x)^n*q ∣ p.derivative) :
-    rationalDerivative (ι p/ι q)=0 ∨ (n : ℤ)≤ord x (rationalDerivative (ι p/ι q)) := by
+    rationalDerivative (ι p/ι q)=0 ∨ (n : ℤ)≤ ord x (rationalDerivative (ι p/ι q)) := by
   have qn : ι q≠0 := fun z => qne ((IsFractionRing.injective F[X] E) (by simpa using z))
   have d : rationalDerivative (ι p/ι q)=ι p.derivative/ι q := by
     rw [rationalDerivative_div _ _ qn,rationalDerivative_algebraMap,rationalDerivative_algebraMap,flat,

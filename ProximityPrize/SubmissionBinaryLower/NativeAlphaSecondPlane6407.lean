@@ -53,11 +53,11 @@ theorem second_Q_degree (A : NativeAlphaData s p q R T) (bn : D.gj 1≠0)
   have yn : planeMap A.Y≠0 := nz _ (alphaY_separable (c:=C A.eta) A.layer.coprime).ne_zero
   rw [fa,spatialDegree_mul (pow_ne_zero _ fn) yn,spatialDegree_pow fn,spatialDegree_algebraMap] at fcap
   have fmin := A.odd_source_degree_lower bn
-  change -((D.n0+D.n1:ℕ):ℤ)≤spatialDegree u at fmin
+  change -((D.n0+D.n1:ℕ):ℤ)≤ spatialDegree u at fmin
   have lo := D.hWF_lo
-  change 5242875≤D.W_F+1 at lo
+  change 5242875≤ D.W_F+1 at lo
   change D.W_F+1-5242875+2*(D.n0+D.n1)<469000 at width
-  have step : spatialDegree (lam*f)<spatialDegree (M*u^2) := by
+  have step : spatialDegree (lam*f)< spatialDegree (M*u^2) := by
     rw [ed,ud]
     omega
   have h := spatialDegree_add_of_lt (mul_ne_zero ln fn) (mul_ne_zero Mn (pow_ne_zero _ un)) step
@@ -95,7 +95,7 @@ theorem second_plane_degree_cap (A : NativeAlphaData s p q R T)
     let phi := spatialDegree (rationalOdd (nativeBetaCoefficient D))
     let e := max 0 (spatialDegree (planeValue s)-wY)
     let x := a+spatialDegree R+fo-d1-dy
-    2*x≤t-2 ∨ 4*x≤2*(a+t-phi)-e-7 := by
+    2*x≤ t-2 ∨ 4*x≤2*(a+t-phi)-e-7 := by
   let a := planeMap (D.gj 2)
   let v := planeValue s
   let v₀ := planeMap p/planeMap q
@@ -137,9 +137,9 @@ theorem second_plane_degree_cap (A : NativeAlphaData s p q R T)
     have h := congrArg spatialDegree ld
     rw [spatialDegree_pow ln,spatialDegree_algebraMap,natDegree_comp_X_sq] at h
     have f := D.two_mul_natDegree_Pj_le 2
-    change 2*(D.Pj 2).natDegree≤D.W_F-4*wY at f
+    change 2*(D.Pj 2).natDegree≤ D.W_F-4*wY at f
     have wf := D.hWF_lo
-    change 5242875≤D.W_F+1 at wf
+    change 5242875≤ D.W_F+1 at wf
     omega
   have p_nonzero (rn : right≠0) : p≠0 := fun z => rn (by
     unfold right v₀
@@ -155,8 +155,8 @@ theorem second_plane_degree_cap (A : NativeAlphaData s p q R T)
       spatialDegree_algebraMap,spatialDegree_algebraMap] at d
     change 2*spatialDegree right+1≤((D.gj 2).natDegree:ℤ)+(p.natDegree-q.natDegree:ℤ) at d
     omega
-  have maxB : (left≠0 ∧ spatialDegree term≤spatialDegree left) ∨
-      (right≠0 ∧ spatialDegree term≤spatialDegree right) := by
+  have maxB : (left≠0 ∧ spatialDegree term≤ spatialDegree left) ∨
+      (right≠0 ∧ spatialDegree term≤ spatialDegree right) := by
     by_cases lz : left=0
     · have rn : right≠0 := fun z => tn (by rw [sum,lz,z,zero_add])
       exact Or.inr ⟨rn,by rw [sum,lz,zero_add]⟩

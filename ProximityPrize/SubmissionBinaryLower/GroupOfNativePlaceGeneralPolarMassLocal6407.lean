@@ -48,12 +48,12 @@ theorem shifted_mixture_of_extension {D : KerD45Data} (S : KerD45Syzygy D)
     (p q r : K[X]) (qn : q≠0) (bn : D.gj 1≠0)
     (p2 : p^2=(D.gj 2*D.gj 0).derivative)
     (q2 : q^2=(D.gj 2*D.gj 1).derivative) (r2 : r^2=(D.gj 1*D.gj 0).derivative)
-    (i : I) (hi : 2≤D.k i) (cap : D.k i≤3) (x : L) (ix : x=jK (BinaryIRSProfile.domain i)) :
+    (i : I) (hi : 2≤ D.k i) (cap : D.k i≤3) (x : L) (ix : x=jK (BinaryIRSProfile.domain i)) :
     let V := ext (planeValue S+planeMap (C (D.y i)))
     let P := ext (planeMap (p+q*C (D.y i)))
     let Q := ext (planeMap q)
     let R := ext (planeMap (r+q*(C (D.y i))^2))
-    (R=0 ∨ 2≤ord x R) ∧
+    (R=0 ∨ 2≤ ord x R) ∧
     (V≠0 → ord x V≤0 → (P=0 ∨ 3≤2*ord x P+ord x V) ∧
       (1≤2*ord x Q+ord x V) ∧ (R=0 ∨ 5≤2*ord x R+ord x V)) := by
   let x₀ := BinaryIRSProfile.domain i
@@ -64,12 +64,12 @@ theorem shifted_mixture_of_extension {D : KerD45Data} (S : KerD45Syzygy D)
   let R := planeMap (r+q*y^2)
   have localOrd (u : E) (un : u≠0) : ord x (ext u)=ord x₀ u := by
     rw [ix,ord_extend jK x₀ u un]
-  have regular : ext R=0 ∨ 2≤ord x (ext R) := by
+  have regular : ext R=0 ∨ 2≤ ord x (ext R) := by
     rw [ix]
     apply extended_order_at_least x₀ R 2
     have gr := native_high_shifted_r_order_two i hi bn p q r p2 q2 r2
     exact gr.imp (by intro z; change planeMap (r+q*y^2)=0; rw [z,map_zero])
-      (by intro h; change (2:ℤ)≤ord x₀ (planeMap (r+q*y^2)); rw [ord_algebraMap]; exact_mod_cast h)
+      (by intro h; change (2:ℤ)≤ ord x₀ (planeMap (r+q*y^2)); rw [ord_algebraMap]; exact_mod_cast h)
   refine ⟨regular,?_⟩
   intro vn _
   change ext V≠0 at vn
@@ -98,12 +98,12 @@ theorem shifted_mixture_three41 {D : KerD45Data} (S : KerD45Syzygy D)
     (p q r : K[X]) (qn : q≠0) (bn : D.gj 1≠0)
     (p2 : p^2=(D.gj 2*D.gj 0).derivative)
     (q2 : q^2=(D.gj 2*D.gj 1).derivative) (r2 : r^2=(D.gj 1*D.gj 0).derivative)
-    (i : I) (hi : 2≤D.k i) (cap : D.k i=3) (x : L) (ix : x=jK (BinaryIRSProfile.domain i)) :
+    (i : I) (hi : 2≤ D.k i) (cap : D.k i=3) (x : L) (ix : x=jK (BinaryIRSProfile.domain i)) :
     let V := ext (planeValue S+planeMap (C (D.y i)))
     let P := ext (planeMap (p+q*C (D.y i)))
     let Q := ext (planeMap q)
     let R := ext (planeMap (r+q*(C (D.y i))^2))
-    (R=0 ∨ 2≤ord x R) ∧
+    (R=0 ∨ 2≤ ord x R) ∧
     (V≠0 → ord x V≤0 → (P=0 ∨ 7≤2*ord x P+ord x V) ∧
       (5≤2*ord x Q+ord x V) ∧ (R=0 ∨ 9≤2*ord x R+ord x V)) := by
   let x₀ := BinaryIRSProfile.domain i
@@ -114,12 +114,12 @@ theorem shifted_mixture_three41 {D : KerD45Data} (S : KerD45Syzygy D)
   let R := planeMap (r+q*y^2)
   have localOrd (u : E) (un : u≠0) : ord x (ext u)=ord x₀ u := by
     rw [ix,ord_extend jK x₀ u un]
-  have regular : ext R=0 ∨ 2≤ord x (ext R) := by
+  have regular : ext R=0 ∨ 2≤ ord x (ext R) := by
     rw [ix]
     apply extended_order_at_least x₀ R 2
     have gr := native_high_shifted_r_order_two i hi bn p q r p2 q2 r2
     exact gr.imp (by intro z; change planeMap (r+q*y^2)=0; rw [z,map_zero])
-      (by intro h; change (2:ℤ)≤ord x₀ (planeMap (r+q*y^2)); rw [ord_algebraMap]; exact_mod_cast h)
+      (by intro h; change (2:ℤ)≤ ord x₀ (planeMap (r+q*y^2)); rw [ord_algebraMap]; exact_mod_cast h)
   refine ⟨regular,?_⟩
   intro vn _
   change ext V≠0 at vn
@@ -158,7 +158,7 @@ theorem translated_sums {F : Type*} [Field F] [CharP F 2] (q p r v y : F) :
 
 private theorem low_odd_bound (x : L) (f O : G) (fn : f≠0) (On : O≠0)
     (fd : rationalDerivative f=O^2) (e : ℤ) (e01 : e=0 ∨ e=1)
-    (lower : -e≤ord x f) : -e≤ord x O := by
+    (lower : -e≤ ord x f) : -e≤ ord x O := by
   have fdn : rationalDerivative f≠0 := fd.symm ▸ pow_ne_zero _ On
   have d := rational_derivative_lower_of_bound x fn fdn (-e) lower
   rw [fd,ord_pow x On] at d
@@ -174,7 +174,7 @@ theorem native_general_differentiated_place_three41 {D : KerD45Data} (S : KerD45
     (R T : E) (norm : (D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
     (Ds : nativeDifferentiatedProduct D q≠0) (i : I) (hk3 : D.k i=3) (x : L) (ix : x=jK (BinaryIRSProfile.domain i)) :
-    1≤ord x (ext (nativeDifferentiatedProduct D q*nativeShiftedQuotient S q r)) := by
+    1≤ ord x (ext (nativeDifferentiatedProduct D q*nativeShiftedQuotient S q r)) := by
   let a := ext (planeMap (D.gj 2))
   let b := ext (planeMap (D.gj 1))
   let v := ext (planeValue S)
@@ -251,31 +251,31 @@ theorem native_general_differentiated_place_three41 {D : KerD45Data} (S : KerD45
   have g0 : ord x g=0 := extended_constant_order x _
   have lin : Q*v+P=M*a*(g*R₀)^2 := by
     simpa only [Q,v,P,M,a,g,R₀,map_add,map_mul,map_pow] using congrArg ext line
-  have a0 : 0≤ord x a := by dsimp only [a]; rw [extended_polynomial_order]; positivity
-  have b0 : 0≤ord x b := by dsimp only [b]; rw [extended_polynomial_order]; positivity
-  have p0' : 0≤ord x P := by dsimp only [P]; rw [extended_polynomial_order]; positivity
-  have q0 : 0≤ord x Q := by dsimp only [Q]; rw [extended_polynomial_order]; positivity
-  have bW : 0≤ord x B := by dsimp only [B]; rw [extended_polynomial_order]; positivity
+  have a0 : 0≤ ord x a := by dsimp only [a]; rw [extended_polynomial_order]; positivity
+  have b0 : 0≤ ord x b := by dsimp only [b]; rw [extended_polynomial_order]; positivity
+  have p0' : 0≤ ord x P := by dsimp only [P]; rw [extended_polynomial_order]; positivity
+  have q0 : 0≤ ord x Q := by dsimp only [Q]; rw [extended_polynomial_order]; positivity
+  have bW : 0≤ ord x B := by dsimp only [B]; rw [extended_polynomial_order]; positivity
   have fDegreeOrder : ord x f=ord x a+ord x b-ord x M := by
     rw [fEq,ord_div x (mul_ne_zero an bn') Mn',ord_mul x an bn']
   rw [map_mul,←DsEq]
-  have hi : 2≤D.k i := by omega
+  have hi : 2≤ D.k i := by omega
   have mo : ord x M=1 := square_polar_order_locator x ⟨i,ix⟩
-  have b3 : 3≤ord x b := by
+  have b3 : 3≤ ord x b := by
     dsimp only [b]
     rw [ix,extended_polynomial_order,←eq_rootMultiplicity_map (jK).injective]
     have h := (le_rootMultiplicity_iff bn).mpr (B6407HighThreeProfile.native_middle_contact i)
     change 2*D.k i-3≤(D.gj 1).rootMultiplicity (BinaryIRSProfile.domain i) at h
     omega
-  have f2 : 2≤ord x f := by rw [fDegreeOrder,mo]; omega
-  have o1 : 1≤ord x O := by
+  have f2 : 2≤ ord x f := by rw [fDegreeOrder,mo]; omega
+  have o1 : 1≤ ord x O := by
     have hd := rational_derivative_lower_of_bound x fn fdn 2 f2
     rw [fd,ord_pow x On] at hd
     change 2≤2*ord x O at hd
     omega
-  have q1 : 1≤ord x Q := by
-    have fa : 2≤ord x (lam*f) := by rw [ord_mul x ln fn,l0]; omega
-    have fb : 3≤ord x (M*O^2) := by
+  have q1 : 1≤ ord x Q := by
+    have fa : 2≤ ord x (lam*f) := by rw [ord_mul x ln fn,l0]; omega
+    have fb : 3≤ ord x (M*O^2) := by
       rw [ord_mul x Mn' (pow_ne_zero _ On), ord_pow x On,mo]
       omega
     have bound := general_ord_add_lower x (qr ▸ pow_ne_zero 2 qn') (Or.inr fa) (Or.inr fb)
@@ -285,13 +285,13 @@ theorem native_general_differentiated_place_three41 {D : KerD45Data} (S : KerD45
   let V := ext (planeValue S+planeMap yy)
   let P₀ := ext (planeMap (p+q*yy))
   let B₀ := ext (planeMap (r+q*yy^2))
-  have b1 : 1≤ord x b := by
+  have b1 : 1≤ ord x b := by
     dsimp only [b]
     rw [ix,extended_polynomial_order,←eq_rootMultiplicity_map (jK).injective]
     have e := (rootMultiplicity_pos bn).mpr (native_middle_root_of_high_site i hi)
     omega
-  have O0 : 0≤ord x O := by
-    have raw : 0≤ord x f := by rw [fDegreeOrder,mo]; linarith only [a0,b1]
+  have O0 : 0≤ ord x O := by
+    have raw : 0≤ ord x f := by rw [fDegreeOrder,mo]; linarith only [a0,b1]
     have hd := rational_derivative_lower_of_bound x fn fdn 0 raw
     rw [fd,ord_pow x On] at hd
     change 0≤2*ord x O at hd
@@ -323,7 +323,7 @@ theorem native_general_differentiated_place {D : KerD45Data} (S : KerD45Syzygy D
     (R T : E) (norm : (D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
     (Ds : nativeDifferentiatedProduct D q≠0) (cap : ∀ i,D.k i≤3) (x : L) :
-    -4*squarePolarAllowance D x≤ord x (ext (nativeDifferentiatedProduct D q*nativeShiftedQuotient S q r)) := by
+    -4*squarePolarAllowance D x≤ ord x (ext (nativeDifferentiatedProduct D q*nativeShiftedQuotient S q r)) := by
   let a := ext (planeMap (D.gj 2))
   let b := ext (planeMap (D.gj 1))
   let v := ext (planeValue S)
@@ -400,25 +400,25 @@ theorem native_general_differentiated_place {D : KerD45Data} (S : KerD45Syzygy D
   have g0 : ord x g=0 := extended_constant_order x _
   have lin : Q*v+P=M*a*(g*R₀)^2 := by
     simpa only [Q,v,P,M,a,g,R₀,map_add,map_mul,map_pow] using congrArg ext line
-  have a0 : 0≤ord x a := by dsimp only [a]; rw [extended_polynomial_order]; positivity
-  have b0 : 0≤ord x b := by dsimp only [b]; rw [extended_polynomial_order]; positivity
-  have p0' : 0≤ord x P := by dsimp only [P]; rw [extended_polynomial_order]; positivity
-  have q0 : 0≤ord x Q := by dsimp only [Q]; rw [extended_polynomial_order]; positivity
-  have bW : 0≤ord x B := by dsimp only [B]; rw [extended_polynomial_order]; positivity
+  have a0 : 0≤ ord x a := by dsimp only [a]; rw [extended_polynomial_order]; positivity
+  have b0 : 0≤ ord x b := by dsimp only [b]; rw [extended_polynomial_order]; positivity
+  have p0' : 0≤ ord x P := by dsimp only [P]; rw [extended_polynomial_order]; positivity
+  have q0 : 0≤ ord x Q := by dsimp only [Q]; rw [extended_polynomial_order]; positivity
+  have bW : 0≤ ord x B := by dsimp only [B]; rw [extended_polynomial_order]; positivity
   have fDegreeOrder : ord x f=ord x a+ord x b-ord x M := by
     rw [fEq,ord_div x (mul_ne_zero an bn') Mn',ord_mul x an bn']
   rw [map_mul,←DsEq]
-  have pP : 0≤ord x (P^2*v) := polynomial_product_regular S 2 0 p p2 x
-  have qP : 0≤ord x (Q^2*v) := polynomial_product_regular S 2 1 q q2 x
-  have bP : 0≤ord x (B^2*v) := polynomial_product_regular S 1 0 r r2 x
-  have areg : rationalDerivative (a*v)=0 ∨ 0≤ord x (rationalDerivative (a*v)) :=
+  have pP : 0≤ ord x (P^2*v) := polynomial_product_regular S 2 0 p p2 x
+  have qP : 0≤ ord x (Q^2*v) := polynomial_product_regular S 2 1 q q2 x
+  have bP : 0≤ ord x (B^2*v) := polynomial_product_regular S 1 0 r r2 x
+  have areg : rationalDerivative (a*v)=0 ∨ 0≤ ord x (rationalDerivative (a*v)) :=
     Or.inr (coefficient_derivative_regular S 2 x)
-  have breg : rationalDerivative (b*v)=0 ∨ 0≤ord x (rationalDerivative (b*v)) :=
+  have breg : rationalDerivative (b*v)=0 ∨ 0≤ ord x (rationalDerivative (b*v)) :=
     Or.inr (coefficient_derivative_regular S 1 x)
   have off (e : ℤ) (e01 : e=0 ∨ e=1) (mo : ord x M=e) (allow : squarePolarAllowance D x=e) :
-      -4*squarePolarAllowance D x≤ord x (rationalDerivative (Q*O)*U) := by
+      -4*squarePolarAllowance D x≤ ord x (rationalDerivative (Q*O)*U) := by
     rw [allow]
-    have lower : -e≤ord x f := by
+    have lower : -e≤ ord x f := by
       rw [fDegreeOrder,mo]
       linarith only [a0,b0]
     exact general_pole_off_high (a:=a) (b:=b) (p:=P) (q:=Q) (r:=B) (v:=v) (M:=M)
@@ -428,7 +428,7 @@ theorem native_general_differentiated_place {D : KerD45Data} (S : KerD45Syzygy D
   by_cases site : ∃ i : I, x=jK (BinaryIRSProfile.domain i)
   · obtain ⟨i,ix⟩ := site
     have mo : ord x M=1 := square_polar_order_locator x ⟨i,ix⟩
-    by_cases hi : 2≤D.k i
+    by_cases hi : 2≤ D.k i
     · have allow : squarePolarAllowance D x=0 := by
         unfold squarePolarAllowance
         apply if_neg
@@ -444,13 +444,13 @@ theorem native_general_differentiated_place {D : KerD45Data} (S : KerD45Syzygy D
       let V := ext (planeValue S+planeMap yy)
       let P₀ := ext (planeMap (p+q*yy))
       let B₀ := ext (planeMap (r+q*yy^2))
-      have b1 : 1≤ord x b := by
+      have b1 : 1≤ ord x b := by
         dsimp only [b]
         rw [ix,extended_polynomial_order,←eq_rootMultiplicity_map (jK).injective]
         have e := (rootMultiplicity_pos bn).mpr (native_middle_root_of_high_site i hi)
         omega
-      have O0 : 0≤ord x O := by
-        have raw : 0≤ord x f := by rw [fDegreeOrder,mo]; linarith only [a0,b1]
+      have O0 : 0≤ ord x O := by
+        have raw : 0≤ ord x f := by rw [fDegreeOrder,mo]; linarith only [a0,b1]
         have hd := rational_derivative_lower_of_bound x fn fdn 0 raw
         rw [fd,ord_pow x On] at hd
         change 0≤2*ord x O at hd
@@ -508,14 +508,14 @@ local notation "E" => FractionRing F[X]
 
 theorem general_determinant_order_off_high (x : F) {p q r v M k : E}
     (qn : q≠0) (Mn : M≠0) (kn : k≠0) (det : M^2*k=p^2+q*r)
-    (p0 : 0≤ord x p) (q0 : 0≤ord x q) (r0 : 0≤ord x r)
-    (p2v : 0≤ord x (p^2*v)) (q2v : 0≤ord x (q^2*v)) (r2v : 0≤ord x (r^2*v)) :
-    max 0 (-ord x v)-2*ord x M≤ord x k := by
+    (p0 : 0≤ ord x p) (q0 : 0≤ ord x q) (r0 : 0≤ ord x r)
+    (p2v : 0≤ ord x (p^2*v)) (q2v : 0≤ ord x (q^2*v)) (r2v : 0≤ ord x (r^2*v)) :
+    max 0 (-ord x v)-2*ord x M≤ ord x k := by
   let m := max 0 (-ord x v)
-  have p2 : p^2=0 ∨ m≤ord x (p^2) := by
+  have p2 : p^2=0 ∨ m≤ ord x (p^2) := by
     by_cases z : p=0
     · exact Or.inl (by rw [z,zero_pow (by decide : (2:ℕ)≠0)])
-    by_cases pole : 0>ord x v
+    by_cases pole : 0> ord x v
     · have vn : v≠0 := fun e => by rw [e,general_ord_zero] at pole; omega
       rw [ord_mul x (pow_ne_zero _ z) vn] at p2v
       refine Or.inr ?_
@@ -527,10 +527,10 @@ theorem general_determinant_order_off_high (x : F) {p q r v M k : E}
       rw [max_eq_left (by omega),ord_pow x z]
       simp only [Nat.cast_ofNat]
       omega
-  have qr : q*r=0 ∨ m≤ord x (q*r) := by
+  have qr : q*r=0 ∨ m≤ ord x (q*r) := by
     by_cases z : r=0
     · exact Or.inl (by rw [z,mul_zero])
-    by_cases pole : 0>ord x v
+    by_cases pole : 0> ord x v
     · have vn : v≠0 := fun e => by rw [e,general_ord_zero] at pole; omega
       rw [ord_mul x (pow_ne_zero _ qn) vn,ord_pow x qn] at q2v
       rw [ord_mul x (pow_ne_zero _ z) vn,ord_pow x z] at r2v
@@ -544,24 +544,24 @@ theorem general_determinant_order_off_high (x : F) {p q r v M k : E}
       omega
   have kmin := general_ord_add_lower x (det ▸ mul_ne_zero (pow_ne_zero _ Mn) kn) p2 qr
   rw [min_self,←det,ord_mul x (pow_ne_zero _ Mn) kn,ord_pow x Mn] at kmin
-  change m-2*ord x M≤ord x k
+  change m-2*ord x M≤ ord x k
   omega
 
 theorem general_determinant_order_high (x : F) {p q r V M k : E}
     (qn : q≠0) (Mn : M≠0) (kn : k≠0) (det : M^2*k=p^2+q*r) (me : ord x M=1)
-    (q0 : 0≤ord x q) (p1 : p=0 ∨ 1≤ord x p) (r2 : r=0 ∨ 2≤ord x r)
+    (q0 : 0≤ ord x q) (p1 : p=0 ∨ 1≤ ord x p) (r2 : r=0 ∨ 2≤ ord x r)
     (mixed : V≠0 → ord x V≤0 →
       (p=0 ∨ 3≤2*ord x p+ord x V) ∧ (1≤2*ord x q+ord x V) ∧
       (r=0 ∨ 5≤2*ord x r+ord x V)) :
-    0≤ord x k ∧ (V≠0 → ord x V≤0 → 1-ord x V≤ord x k) := by
+    0≤ ord x k ∧ (V≠0 → ord x V≤0 → 1-ord x V≤ ord x k) := by
   have cost (m : ℤ) (pB : p=0 ∨ m+2≤2*ord x p)
-      (rB : r=0 ∨ m+2≤ord x q+ord x r) : m≤ord x k := by
-    have p2 : p^2=0 ∨ m+2≤ord x (p^2) := by
+      (rB : r=0 ∨ m+2≤ ord x q+ord x r) : m≤ ord x k := by
+    have p2 : p^2=0 ∨ m+2≤ ord x (p^2) := by
       by_cases z : p=0
       · exact Or.inl (by rw [z,zero_pow (by decide : (2:ℕ)≠0)])
       rw [ord_pow x z]
       exact Or.inr (by simpa only [Nat.cast_ofNat] using pB.resolve_left z)
-    have rb : q*r=0 ∨ m+2≤ord x (q*r) := by
+    have rb : q*r=0 ∨ m+2≤ ord x (q*r) := by
       by_cases z : r=0
       · exact Or.inl (by rw [z,mul_zero])
       rw [ord_mul x qn z]
@@ -579,21 +579,21 @@ denominator orders at low original sites. -/
 theorem general_polar_mass_off_high (x : F) {p q r v M J k : E}
     (qn : q≠0) (Mn : M≠0) (kn : k≠0)
     (line : M*J=q*v+p) (det : M^2*k=p^2+q*r)
-    (e : ℤ) (e0 : 0≤e) (me : ord x M=e)
-    (p0 : 0≤ord x p) (q0 : 0≤ord x q) (r0 : 0≤ord x r)
-    (p2v : 0≤ord x (p^2*v)) (q2v : 0≤ord x (q^2*v)) (r2v : 0≤ord x (r^2*v)) :
-    2*max 0 (-ord x J)≤ord x k+4*e := by
+    (e : ℤ) (e0 : 0≤ e) (me : ord x M=e)
+    (p0 : 0≤ ord x p) (q0 : 0≤ ord x q) (r0 : 0≤ ord x r)
+    (p2v : 0≤ ord x (p^2*v)) (q2v : 0≤ ord x (q^2*v)) (r2v : 0≤ ord x (r^2*v)) :
+    2*max 0 (-ord x J)≤ ord x k+4*e := by
   let m := max 0 (-ord x v)
   let θ := ord x q
-  have m0 : 0≤m := le_max_left _ _
-  have vBound : -m≤ord x v := by have h := le_max_right (0:ℤ) (-ord x v); omega
-  have qV : q*v=0 ∨ θ-m≤ord x (q*v) := by
+  have m0 : 0≤ m := le_max_left _ _
+  have vBound : -m≤ ord x v := by have h := le_max_right (0:ℤ) (-ord x v); omega
+  have qV : q*v=0 ∨ θ-m≤ ord x (q*v) := by
     by_cases z : v=0
     · exact Or.inl (by rw [z,mul_zero])
     rw [ord_mul x qn z]
     exact Or.inr (by unfold θ; omega)
   have kmin := general_determinant_order_off_high x qn Mn kn det p0 q0 r0 p2v q2v r2v
-  change m-2*ord x M≤ord x k at kmin
+  change m-2*ord x M≤ ord x k at kmin
   rw [me] at kmin
   by_cases jz : J=0
   · rw [jz,general_ord_zero,neg_zero,max_self,mul_zero]
@@ -601,7 +601,7 @@ theorem general_polar_mass_off_high (x : F) {p q r v M J k : E}
   have jmin := general_ord_add_lower x (line ▸ mul_ne_zero Mn jz) qV (Or.inr p0)
   rw [←line,ord_mul x Mn jz,me] at jmin
   have q2 : m≤2*θ := by
-    by_cases pole : 0>ord x v
+    by_cases pole : 0> ord x v
     · have vn : v≠0 := fun e => by rw [e,general_ord_zero] at pole; omega
       rw [ord_mul x (pow_ne_zero _ qn) vn,ord_pow x qn] at q2v
       unfold m θ
@@ -610,7 +610,7 @@ theorem general_polar_mass_off_high (x : F) {p q r v M J k : E}
     · unfold m θ
       rw [max_eq_left (by omega)]
       omega
-  by_cases pole : 0>ord x J
+  by_cases pole : 0> ord x J
   · rw [max_eq_right (by omega)]
     rcases le_total (θ-m) 0 with z|z
     · rw [min_eq_left z] at jmin
@@ -624,18 +624,18 @@ theorem general_polar_mass_off_high (x : F) {p q r v M J k : E}
 theorem general_polar_mass_high (x : F) {p q r V M J k : E}
     (qn : q≠0) (Mn : M≠0) (kn : k≠0)
     (line : M*J=q*V+p) (det : M^2*k=p^2+q*r) (me : ord x M=1)
-    (q0 : 0≤ord x q) (p1 : p=0 ∨ 1≤ord x p) (r2 : r=0 ∨ 2≤ord x r)
+    (q0 : 0≤ ord x q) (p1 : p=0 ∨ 1≤ ord x p) (r2 : r=0 ∨ 2≤ ord x r)
     (mixed : V≠0 → ord x V≤0 →
       (p=0 ∨ 3≤2*ord x p+ord x V) ∧ (1≤2*ord x q+ord x V) ∧
       (r=0 ∨ 5≤2*ord x r+ord x V)) :
-    2*max 0 (-ord x J)≤ord x k := by
+    2*max 0 (-ord x J)≤ ord x k := by
   let m := -ord x V
-  have p2min : p^2=0 ∨ 2≤ord x (p^2) := by
+  have p2min : p^2=0 ∨ 2≤ ord x (p^2) := by
     by_cases z : p=0
     · exact Or.inl (by rw [z,zero_pow (by decide : (2:ℕ)≠0)])
     rw [ord_pow x z]
     exact Or.inr (by have p := p1.resolve_left z; omega)
-  have qr2min : q*r=0 ∨ 2≤ord x (q*r) := by
+  have qr2min : q*r=0 ∨ 2≤ ord x (q*r) := by
     by_cases z : r=0
     · exact Or.inl (by rw [z,mul_zero])
     rw [ord_mul x qn z]
@@ -645,8 +645,8 @@ theorem general_polar_mass_high (x : F) {p q r V M J k : E}
   by_cases jz : J=0
   · rw [jz,general_ord_zero,neg_zero,max_self,mul_zero]
     omega
-  have close (h : V=0 ∨ 1≤ord x V) : 0≤ord x J := by
-    have qV : q*V=0 ∨ 1≤ord x (q*V) := by
+  have close (h : V=0 ∨ 1≤ ord x V) : 0≤ ord x J := by
+    have qV : q*V=0 ∨ 1≤ ord x (q*V) := by
       by_cases z : V=0
       · exact Or.inl (by rw [z,mul_zero])
       rw [ord_mul x qn z]
@@ -654,7 +654,7 @@ theorem general_polar_mass_high (x : F) {p q r V M J k : E}
     have o := general_ord_add_lower x (line ▸ mul_ne_zero Mn jz) qV p1
     rw [min_self,←line,ord_mul x Mn jz,me] at o
     omega
-  by_cases e : V=0 ∨ 1≤ord x V
+  by_cases e : V=0 ∨ 1≤ ord x V
   · rw [max_eq_left (by have h := close e; omega),mul_zero]
     omega
   have Vn : V≠0 := fun z => e (Or.inl z)
@@ -662,19 +662,19 @@ theorem general_polar_mass_high (x : F) {p q r V M J k : E}
   obtain ⟨pp,qq,rr⟩ := mixed Vn v0
   have vm : ord x V= -m := by simp only [m,neg_neg]
   rw [vm] at pp qq rr
-  have pmin : p^2=0 ∨ m+3≤ord x (p^2) := by
+  have pmin : p^2=0 ∨ m+3≤ ord x (p^2) := by
     by_cases z : p=0
     · exact Or.inl (by rw [z,zero_pow (by decide : (2:ℕ)≠0)])
     rw [ord_pow x z]
     exact Or.inr (by have p := pp.resolve_left z; omega)
-  have qrmin : q*r=0 ∨ m+3≤ord x (q*r) := by
+  have qrmin : q*r=0 ∨ m+3≤ ord x (q*r) := by
     by_cases z : r=0
     · exact Or.inl (by rw [z,mul_zero])
     rw [ord_mul x qn z]
     exact Or.inr (by have r := rr.resolve_left z; omega)
   have kk := general_ord_add_lower x (det ▸ mul_ne_zero (pow_ne_zero _ Mn) kn) pmin qrmin
   rw [min_self,←det,ord_mul x (pow_ne_zero _ Mn) kn,ord_pow x Mn,me] at kk
-  have qV : q*V=0 ∨ ord x q-m≤ord x (q*V) := by
+  have qV : q*V=0 ∨ ord x q-m≤ ord x (q*V) := by
     rw [ord_mul x qn Vn,vm]
     exact Or.inr (by omega)
   have jj := general_ord_add_lower x (line ▸ mul_ne_zero Mn jz) qV p1

@@ -43,10 +43,10 @@ theorem WallPoint6434.zero (q : WallPoint6434 K r w e v i a H 0)
     (neg : w < 0 → -w ≤ K)
     (vh : v = 1 → 2 ≤ r ∧ w ≤ 0 ∧ (w < 0 → 1-w ≤ K))
     (cost : -4*(K-r+w) ≤ L ∨ 4*(K-r+w) ≤ L) :
-    50*v - 53*i ≤ 16*K + 29*r - 2*w - 18*e + 4*L := by
+    51*v - 53*i ≤ 16*K + 29*r - 2*w - 18*e + 4*L := by
   rcases q with ⟨hH, ha, hi, hv, he, hr, hp, hK, hshift, hv1, hm, _⟩
-  have re : e≤r := by omega
-  have kw : -i≤K+w := by by_cases h : w<0 <;> omega
+  have re : e≤ r := by omega
+  have kw : -i≤ K+w := by by_cases h : w<0 <;> omega
   rcases cost with low|low
   · by_cases hvv : v=1
     · obtain ⟨r2,wn,_⟩ := vh hvv
@@ -67,9 +67,9 @@ theorem WallPoint6434.zero (q : WallPoint6434 K r w e v i a H 0)
       linarith only [kw,hK,low,vv,h,hr,ii]
     have iz : i=0 := by omega
     by_cases rr : r=1
-    · have pos : 1≤K+w+K := by clear * - hm rr hK kw iz; omega
+    · have pos : 1≤ K+w+K := by clear * - hm rr hK kw iz; omega
       linarith only [kw,hK,low,vv,rr,he.2,iz,pos]
-    have re2 : 2*e≤r := by omega
+    have re2 : 2*e≤ r := by omega
     linarith only [kw,hK,low,vv,iz,he.1,re2]
 
 theorem WallPoint6434.near (q : WallPoint6434 K r w e v i a H G)
@@ -81,10 +81,10 @@ theorem WallPoint6434.near (q : WallPoint6434 K r w e v i a H G)
     (l0 : 0 ≤ L) (l1 : G = H → 2 * H ≤ L)
     (l2 : 4*(2*G-w-r) ≤ L+H ∨ 4*G-2*(r+i) ≤ L+H)
     (l3 : G = H → 4*(2*G-w-r) ≤ 3*H ∨ 4*G-2*(r+i) ≤ 3*H ∨ 6*H ≤ L) :
-    50*v - 53*i ≤ 16*K + 29*r - 2*w - 24*G - 18*e + 15*c + 4*L := by
+    51*v - 53*i ≤ 16*K + 29*r - 2*w - 24*G - 18*e + 15*c + 4*L := by
   rcases q with ⟨hH, ha, hi, hv, he, hr, hp, hK, hshift, hv1, hm, _⟩
   have rw : 3*w≤2*r+3*i-4*v := by linarith only [kr,so]
-  have re : e+2*v≤r := by
+  have re : e+2*v≤ r := by
     clear * - hp hr he hv hi sv hvr
     by_cases x : v=1
     · have := sv x; have := hvr x; omega
@@ -93,18 +93,18 @@ theorem WallPoint6434.near (q : WallPoint6434 K r w e v i a H G)
   · have hh := l1 h
     rcases l3 h with h3|h3|h3
     · linarith only [hh,h3,kr,h,rw,hc,re,hH,hv.1,hi.1,he.2]
-    · have ev : v≤e := by by_cases vv:v=1 <;> omega
+    · have ev : v≤ e := by by_cases vv:v=1 <;> omega
       have eo : H+2*e≤2*r+4*i := by
         obtain ⟨n,hn⟩ := hd
         clear * - hn hp h3 h he hi
         omega
       obtain ⟨n,hn⟩ := hd
       clear * - hn hp h3 h he hi hv ev eo kr rw hc hh hH
-      have split : H=16 ∨ 32≤H := by omega
+      have split : H=16 ∨ 32≤ H := by omega
       rcases split with hs|hs
-      · by_cases rr : 10≤r
+      · by_cases rr : 10≤ r
         · linarith only [hs,h,hh,rr,kr,rw,hc,hi.1,hv.1,hv.2,he.2]
-        have ra : 7≤r := by omega
+        have ra : 7≤ r := by omega
         have : r=7 ∨ r=8 ∨ r=9 := by omega
         rcases this with z|z|z <;> by_cases vv : v=1 <;> by_cases i1 : i=1 <;> omega
       by_cases vv : v=1
@@ -128,7 +128,7 @@ theorem WallPoint6434.main (q : WallPoint6434 K r w e v i a H G)
     (l0 : -H ≤ L)
     (g1 : G = H → 4*(K-r+w) ≤ G ∨ (K-r+w = G ∧ 0 ≤ L) ∨
       4*(K-r+w) = 5*G ∨ 2*G ≤ K-r+w) :
-    50*v - 53*i ≤ 16*K + 29*r - 2*w - 24*G - 18*e + 15*c + 4*L := by
+    51*v - 53*i ≤ 16*K + 29*r - 2*w - 24*G - 18*e + 15*c + 4*L := by
   rcases q with ⟨hH, ha, hi, hv, he, hr, hp, hK, hshift, hv1, hm, _⟩
   rcases casesG with h|h
   · rcases g1 h with p|p|p|p
@@ -136,16 +136,16 @@ theorem WallPoint6434.main (q : WallPoint6434 K r w e v i a H G)
     · linarith only [h,p.1,p.2,so,hc,he.1,he.2,ha,hH,we,hv.1,hv.2,hi.1]
     · have low : 7*H+6*a+8*v-6*i ≤ 10*r := by
         linarith only [h,p,we,so]
-      have cut : 50*v - 53*i ≤ 63*r - 44*H - 18*a - 18*e := by
-        have va : v≤a := by
+      have cut : 51*v - 53*i ≤ 63*r - 44*H - 18*a - 18*e := by
+        have va : v≤ a := by
           by_cases h1 : v=1
           · have := (hv1 h1).2.1; omega
           omega
         clear * - low va hp hi hv he ha size hd
         by_cases av : a≥1
-        · linarith only [low,va,he.2,hv.1,hi.1,av,show 16≤H by omega]
+        · linarith only [low,va,he.2,hv.1,hi.1,av,show 16≤ H by omega]
         have := show a=0 by omega
-        by_cases big : 180≤H
+        by_cases big : 180≤ H
         · linarith only [low,va,he.2,hv.1,hi.1,ha,big]
         obtain ⟨d,hd⟩ := hd
         have dlo : 1 ≤ d := by omega

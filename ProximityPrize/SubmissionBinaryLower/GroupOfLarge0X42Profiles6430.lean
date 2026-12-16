@@ -1,519 +1,17 @@
+import ProximityPrize.SubmissionBinaryLower.BetaInfinity48
 import ProximityPrize.SubmissionBinaryLower.GroupOfBetaKernelNativeFrobenius
-import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceBeta6407
 import ProximityPrize.SubmissionBinaryLower.BetaKTwo43
+import ProximityPrize.SubmissionBinaryLower.PackOfBetaSmall42
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceBetaNativeBudgets6407
+import ProximityPrize.SubmissionBinaryLower.PackOfBetaKernelPositiveThree6407
 import ProximityPrize.SubmissionBinaryLower.NativePlaceOddDegree6407
 import ProximityPrize.SubmissionBinaryLower.BetaDirectBase6436
 import ProximityPrize.SubmissionBinaryLower.GroupOfCrossCompanionPayer6432
-import ProximityPrize.SubmissionBinaryLower.GroupOfHomogeneousShearFast6407
+import ProximityPrize.SubmissionBinaryLower.PackOfH16TotalMomentReceipts6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfPrefixFiniteChart6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfRegularExceptions
 import ProximityPrize.SubmissionBinaryLower.GroupOfWeightedResultant
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionNormalized6432
-
--- Source unit BetaKernelJ0PoleLedger.lean
-section UnitOfBetaKernelJ0PoleLedger
-set_option Elab.async false
-
-namespace ProximityPrize.SubmissionBinaryLower.BetaKernel.NativeTypes
-
-open Polynomial B6407NativePlace B6407Table4Common
-open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open scoped Classical BigOperators
-
-set_option maxRecDepth 6500
-set_option maxHeartbeats 3500000
-
-local notation "Fld" => BinaryIRSProfile.Field
-local notation "L" => AlgebraicClosure Fld
-local notation "I" => BinaryIRSProfile.Index
-local notation "jK" => algebraMap Fld L
-
-variable {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[X]}
-
-noncomputable def offRootPoles (data : NativeFlatBetaData S p q r) : Finset L :=
-  (ratModel (extend jK data.R)).denom.roots.toFinset \ betaRoots data
-
-theorem mem_off_root_poles (data : NativeFlatBetaData S p q r) (x : L) :
-    x∈offRootPoles data ↔ tauOrder data x=0 ∧ ROrder data x<0 := by
-  let R := extend jK data.R
-  have non : 0≤tauOrder data x := by unfold tauOrder; exact Int.natCast_nonneg _
-  have t : x∉betaRoots data ↔ tauOrder data x=0 := by
-    rw [mem_betaRoots]
-    omega
-  have p : x∈(ratModel R).denom.roots.toFinset ↔ ROrder data x<0 := by
-    rw [Multiset.mem_toFinset,mem_roots (ratModel R).denom_ne_zero,
-      ←rootMultiplicity_pos (ratModel R).denom_ne_zero,←neg_ord_eq_denom_mult]
-    change 0<(-ROrder data x).toNat ↔ _
-    omega
-  rw [offRootPoles,Finset.mem_sdiff]
-  change (x ∈ (ratModel R).denom.roots.toFinset ∧ x ∉ betaRoots data) ↔ _
-  rw [p,t]
-  exact and_comm
-
-theorem off_root_zeros_nonnegative (data : NativeFlatBetaData S p q r) :
-    0≤∑ x∈offRootZeros data,ROrder data x := by
-  apply Finset.sum_nonneg
-  intro x hx
-  let R := extend jK data.R
-  have ne : R≠0 := (_root_.map_ne_zero (extend jK)).mpr data.R_ne
-  have nn := RatFunc.num_ne_zero ((_root_.map_ne_zero ratModel).mpr ne)
-  have h := (rootMultiplicity_pos nn).mpr
-    ((mem_roots nn).mp (Multiset.mem_toFinset.mp (Finset.mem_sdiff.mp hx).1))
-  rw [←pos_ord_eq_num_mult] at h
-  change 0<(ROrder data x).toNat at h
-  omega
-
-theorem rho_exact_divisor (data : NativeFlatBetaData S p q r) :
-    spatialDegree data.R =
-      (∑ x∈betaRoots data,ROrder data x)+(∑ x∈offRootZeros data,ROrder data x)+
-        ∑ x∈offRootPoles data,ROrder data x := by
-  let R := extend jK data.R
-  let s := betaRoots data ∪ offRootZeros data ∪ offRootPoles data
-  have hn : (ratModel R).num.roots.toFinset⊆s := by
-    intro x hx
-    apply Finset.mem_union.mpr
-    left
-    by_cases h : x∈betaRoots data
-    · exact Finset.mem_union.mpr (Or.inl h)
-    · exact Finset.mem_union.mpr (Or.inr (Finset.mem_sdiff.mpr ⟨hx,h⟩))
-  have hd : (ratModel R).denom.roots.toFinset⊆s := by
-    intro x hx
-    apply Finset.mem_union.mpr
-    by_cases h : x∈betaRoots data
-    · exact Or.inl (Finset.mem_union.mpr (Or.inl h))
-    · exact Or.inr (Finset.mem_sdiff.mpr ⟨hx,h⟩)
-  have disj₁ : Disjoint (betaRoots data) (offRootZeros data) := by
-    apply Finset.disjoint_left.mpr
-    intro x hx h
-    exact (Finset.mem_sdiff.mp h).2 hx
-  have disj₂ : Disjoint (betaRoots data∪offRootZeros data) (offRootPoles data) := by
-    apply Finset.disjoint_left.mpr
-    intro x hx hp
-    rcases Finset.mem_union.mp hx with hx | hx
-    · exact (Finset.mem_sdiff.mp hp).2 hx
-    · have nR : R≠0 := (_root_.map_ne_zero (extend jK)).mpr data.R_ne
-      have nz := RatFunc.num_ne_zero ((_root_.map_ne_zero ratModel).mpr nR)
-      have h := (rootMultiplicity_pos nz).mpr
-        ((mem_roots nz).mp (Multiset.mem_toFinset.mp (Finset.mem_sdiff.mp hx).1))
-      rw [←pos_ord_eq_num_mult] at h
-      have pole := ((mem_off_root_poles data x).mp hp).2
-      change 0<(ROrder data x).toNat at h
-      omega
-  have degree := sum_ord_eq_intDegree R s hn hd
-  change (∑ x∈s,ROrder data x)=spatialDegree (extend jK data.R) at degree
-  rw [spatialDegree_extend jK _ data.R_ne] at degree
-  rw [show s=betaRoots data∪offRootZeros data∪offRootPoles data by rfl,
-    Finset.sum_union disj₂,Finset.sum_union disj₁] at degree
-  exact degree.symm
-
-theorem off_root_poles_partition (data : NativeFlatBetaData S p q r) :
-    offRootPoles data =
-      (exteriorPoles data true∪exteriorPoles data false)∪
-        ((nodePoles data true).map nativeDomainEmbedding∪(nodePoles data false).map nativeDomainEmbedding) := by
-  ext x
-  simp only [Finset.mem_union,Finset.mem_filter,Finset.mem_map,exteriorPoles,nodePoles,
-    Finset.mem_univ,true_and]
-  constructor
-  · intro hx
-    obtain ⟨zero,pole⟩ := (mem_off_root_poles data x).mp hx
-    by_cases outside : Outside x
-    · have h := (Finset.mem_sdiff.mp hx).1
-      by_cases small : -12≤ROrder data x
-      · exact Or.inl (Or.inl ⟨h,outside,zero,decide_eq_true small⟩)
-      · exact Or.inl (Or.inr ⟨h,outside,zero,decide_eq_false small⟩)
-    · unfold Outside at outside
-      push_neg at outside
-      obtain ⟨i,rfl⟩ := outside
-      rw [show jK (BinaryIRSProfile.domain i)=nativeDomainEmbedding i by rfl,node_tau_mapped] at zero
-      rw [show jK (BinaryIRSProfile.domain i)=nativeDomainEmbedding i by rfl,node_rOrder_mapped] at pole
-      by_cases small : -12≤nodeROrder data i
-      · exact Or.inr (Or.inl ⟨i,⟨zero,pole,decide_eq_true small⟩,rfl⟩)
-      · exact Or.inr (Or.inr ⟨i,⟨zero,pole,decide_eq_false small⟩,rfl⟩)
-  · rintro ((⟨h,out,zero,_⟩ | ⟨h,out,zero,_⟩) | (⟨i,h,rfl⟩ | ⟨i,h,rfl⟩))
-    · exact Finset.mem_sdiff.mpr ⟨h,fun e => (by have := (mem_betaRoots data x).mp e; omega)⟩
-    · exact Finset.mem_sdiff.mpr ⟨h,fun e => (by have := (mem_betaRoots data x).mp e; omega)⟩
-    · exact (mem_off_root_poles data _).mpr ⟨(node_tau_mapped data i).trans h.1,
-        (node_rOrder_mapped data i).symm ▸ h.2.1⟩
-    · exact (mem_off_root_poles data _).mpr ⟨(node_tau_mapped data i).trans h.1,
-        (node_rOrder_mapped data i).symm ▸ h.2.1⟩
-
-theorem sum_off_root_poles (data : NativeFlatBetaData S p q r) (f : L → ℤ) :
-    (∑ x∈offRootPoles data,f x)=
-      (∑ x∈exteriorPoles data true,f x)+(∑ x∈exteriorPoles data false,f x)+
-      ((∑ i∈nodePoles data true,f (nativeDomainEmbedding i))+
-        ∑ i∈nodePoles data false,f (nativeDomainEmbedding i)) := by
-  have ext (b : Bool) (x : L) (hx : x∈exteriorPoles data b) : Outside x :=
-    (Finset.mem_filter.mp hx).2.1
-  have s₁ : Disjoint (exteriorPoles data true) (exteriorPoles data false) := by
-    apply Finset.disjoint_left.mpr
-    intro x h₁ h₂
-    have a := (Finset.mem_filter.mp h₁).2.2.2
-    have b := (Finset.mem_filter.mp h₂).2.2.2
-    rw [a] at b
-    cases b
-  have s₂ : Disjoint ((nodePoles data true).map nativeDomainEmbedding)
-      ((nodePoles data false).map nativeDomainEmbedding) := by
-    apply Finset.disjoint_left.mpr
-    intro x h₁ h₂
-    obtain ⟨i,hi,rfl⟩ := Finset.mem_map.mp h₁
-    obtain ⟨k,hk,eq⟩ := Finset.mem_map.mp h₂
-    have same := nativeDomainEmbedding.injective eq
-    subst k
-    have a := (Finset.mem_filter.mp hi).2.2.2
-    have b := (Finset.mem_filter.mp hk).2.2.2
-    rw [a] at b
-    cases b
-  have s₃ : Disjoint (exteriorPoles data true∪exteriorPoles data false)
-      ((nodePoles data true).map nativeDomainEmbedding∪(nodePoles data false).map nativeDomainEmbedding) := by
-    apply Finset.disjoint_left.mpr
-    intro x hx hi
-    have out : Outside x := by
-      rcases Finset.mem_union.mp hx with h | h
-      · exact ext true _ h
-      · exact ext false _ h
-    rcases Finset.mem_union.mp hi with h | h
-    · obtain ⟨i,_,eq⟩ := Finset.mem_map.mp h
-      exact out i eq
-    · obtain ⟨i,_,eq⟩ := Finset.mem_map.mp h
-      exact out i eq
-  rw [off_root_poles_partition,Finset.sum_union s₃,Finset.sum_union s₁,Finset.sum_union s₂,
-    Finset.sum_map,Finset.sum_map]
-
-theorem sum_big_node (data : NativeFlatBetaData S p q r) (f : I → ℤ) :
-    (∑ k, ∑ i∈nodeBigGroup data k,f i)=∑ i∈nodePoles data false,f i :=
-  sum_palette (fun i => nodeKindIndex (D.k i)) (fun _ => f)
-
-theorem rho_totals (data : NativeFlatBetaData S p q r)
-    (ext : ExteriorRootAssignment data (exteriorRoots data))
-    (node : NodeRootAssignment data (nodeRoots data))
-    (esmall : ExteriorAssignment data (exteriorPoles data true))
-    (nsmall : NodeAssignment data (nodePoles data true)) :
-    spatialDegree data.R =
-      (∑ j,(ext.totals j).ROrder)+(∑ k,∑ c,(node.totals k c).ROrder)+
-      (∑ x∈offRootZeros data,ROrder data x)-
-      (∑ i,(exteriorPalette i).order*(count (exteriorPoles data true) esmall.tag i:ℤ))-
-      (exteriorBigTotals data).pole+
-      (∑ i,NodePole.rho (nodePalette.get i).pole*(count (nodePoles data true) nsmall.tag i:ℤ))-
-      (∑ k,(nodeBigTotals data k).pole) := by
-  have dr := (root_totals_exact data ext node).2
-  have es := esmall.budgets.2.2
-  have ns := nsmall.budgets.2.2
-  have nb : (∑ k,(nodeBigTotals data k).pole) = ∑ i∈nodePoles data false,-nodeROrder data i :=
-    by simpa only [nodeBigTotals] using sum_big_node data (fun i => -nodeROrder data i)
-  have d := rho_exact_divisor data
-  rw [sum_off_root_poles] at d
-  simp only [node_rOrder_mapped] at d
-  dsimp only [exteriorBigTotals]
-  simp only [Finset.sum_neg_distrib] at es nb ⊢
-  change (∑ i,NodePole.rho (nodePalette.get i).pole*(count (nodePoles data true) nsmall.tag i:ℤ)) =
-    ∑ i∈nodePoles data true,nodeROrder data i at ns
-  linarith only [dr,es,ns,nb,d]
-
-theorem leading_totals_le (data : NativeFlatBetaData S p q r)
-    (ext : ExteriorRootAssignment data (exteriorRoots data))
-    (node : NodeRootAssignment data (nodeRoots data))
-    (esmall : ExteriorAssignment data (exteriorPoles data true))
-    (nsmall : NodeAssignment data (nodePoles data true)) :
-    (∑ j,(ext.totals j).leading)+(∑ k,∑ c,(node.totals k c).leading)+
-      (∑ i,(exteriorPalette i).leading*(count (exteriorPoles data true) esmall.tag i:ℤ))+
-      (exteriorBigTotals data).leading+
-      (∑ i,(nodePalette.get i).leading*(count (nodePoles data true) nsmall.tag i:ℤ))+
-      (∑ k,(nodeBigTotals data k).leading) ≤ (D.gj 2).natDegree := by
-  have dr : (∑ j,(ext.totals j).leading)+(∑ k,∑ c,(node.totals k c).leading)
-      = ∑ x∈betaRoots data,leadingOrder D x := by
-    simp only [ExteriorRootAssignment.totals,NodeRootAssignment.totals]
-    rw [ext.sum_groups (fun _ => leadingOrder D),node.sum_groups (fun _ _ => nodeLeading D),
-      sum_beta_roots_split]
-    simp only [node_leading_mapped]
-  have es := esmall.budgets.1
-  have ns := nsmall.budgets.1
-  have nb : (∑ k,(nodeBigTotals data k).leading)=∑ i∈nodePoles data false,nodeLeading D i :=
-    by simpa only [nodeBigTotals] using sum_big_node data (nodeLeading D)
-  let all := betaRoots data∪offRootPoles data
-  have disj : Disjoint (betaRoots data) (offRootPoles data) := by
-    apply Finset.disjoint_left.mpr
-    intro x hx hp
-    exact (Finset.mem_sdiff.mp hp).2 hx
-  have deg := sum_multiplicities_le_degree ((D.gj 2).map jK) all
-  rw [natDegree_map_eq_of_injective (jK).injective] at deg
-  have bound : (∑ x∈all,leadingOrder D x)≤(D.gj 2).natDegree := by
-    simp only [leadingOrder,←Nat.cast_sum]
-    exact_mod_cast deg
-  rw [show all=betaRoots data∪offRootPoles data by rfl,Finset.sum_union disj,sum_off_root_poles] at bound
-  simp only [node_leading_mapped] at bound
-  dsimp only [exteriorBigTotals]
-  change (∑ i,(nodePalette.get i).leading*(count (nodePoles data true) nsmall.tag i:ℤ)) ≤
-    ∑ i∈nodePoles data true,nodeLeading D i at ns
-  linarith only [dr,es,ns,nb,bound]
-
-theorem source_count_totals_le (data : NativeFlatBetaData S p q r) (G : PlaceInputs D p q r)
-    (cap : ∀ i,D.k i≤4) (esmall : ExteriorAssignment data (exteriorPoles data true))
-    (node : NodeRootAssignment data (nodeRoots data)) :
-    (∑ i,(exteriorPalette i).sourceOrder*(count (exteriorPoles data true) esmall.tag i:ℤ))+
-      (∑ k,∑ c,(node.totals k c).count)≤data.source.natDegree := by
-  have es : (∑ i,(exteriorPalette i).sourceOrder*(count (exteriorPoles data true) esmall.tag i:ℤ)) =
-      ∑ x∈exteriorPoles data true,sourceOrder data x := by
-    rw [sum_by_palette]
-    exact Finset.sum_congr rfl fun x hx => (esmall.fits x hx).2.1
-  have nd : (∑ k,∑ c,(node.totals k c).count) = ∑ x∈(nodeRoots data).map nativeDomainEmbedding, sourceOrder data x := by
-    have countTerm (k : Fin 3) (c : Fin 7) : (node.totals k c).count = ∑ i∈node.group k c,(1:ℤ) := by
-      simp only [NodeRootAssignment.totals,Finset.sum_const,nsmul_eq_mul,mul_one]
-    simp only [countTerm]
-    rw [node.sum_groups (fun _ _ _ => (1:ℤ)),Finset.sum_map]
-    exact Finset.sum_congr rfl fun i hi => (original_root_source_order data G cap i hi).symm
-  let all := exteriorPoles data true∪(nodeRoots data).map nativeDomainEmbedding
-  have disj : Disjoint (exteriorPoles data true) ((nodeRoots data).map nativeDomainEmbedding) := by
-    apply Finset.disjoint_left.mpr
-    intro x hx hp
-    obtain ⟨i,_,ei⟩ := Finset.mem_map.mp hp
-    exact (Finset.mem_filter.mp hx).2.1 i ei
-  have deg := sum_multiplicities_le_degree (data.source.map jK) all
-  rw [natDegree_map_eq_of_injective (jK).injective] at deg
-  have bound : (∑ x∈all,sourceOrder data x)≤data.source.natDegree := by
-    simp only [sourceOrder,←Nat.cast_sum]
-    exact_mod_cast deg
-  rw [es,nd,←Finset.sum_union disj]
-  exact bound
-
-def nodeKindOfIndex (k : Fin 3) : NodePole.Kind :=
-  match k.val with
-  | 0 => .H
-  | 1 => .T
-  | _ => .B
-
-private theorem nodeKind_compatible (k : ℕ) :
-    nodeKindOfIndex (nodeKindIndex k)=nodeKind k := by
-  rcases k with _ | (_ | _) <;> rfl
-
-private theorem nodeKindOfIndex_injective : Function.Injective nodeKindOfIndex := by
-  intro i j h
-  fin_cases i <;> fin_cases j <;> first | rfl | nomatch h
-
-/-- Original denominator roots and original poles consume distinct sites,
-and the small-pole table preserves the original class of each site. -/
-theorem original_count_total (data : NativeFlatBetaData S p q r)
-    (node : NodeRootAssignment data (nodeRoots data)) (small : NodeAssignment data (nodePoles data true))
-    (k : Fin 3) :
-    (∑ c,(node.totals k c).count)+
-      (∑ i, (if (nodePalette.get i).kind=nodeKindOfIndex k then (1:ℤ) else 0)*
-        (count (nodePoles data true) small.tag i:ℤ))+(nodeBigTotals data k).count ≤
-      ((Finset.univ : Finset I).filter fun i => nodeKindIndex (D.k i)=k).card := by
-  let root := (nodeRoots data).filter fun i => nodeKindIndex (D.k i)=k
-  let near := (nodePoles data true).filter fun i => nodeKindIndex (D.k i)=k
-  let far := nodeBigGroup data k
-  let all := (Finset.univ : Finset I).filter fun i => nodeKindIndex (D.k i)=k
-  have A : (∑ c,(node.totals k c).count) = root.card := by
-    have countTerm (c : Fin 7) : (node.totals k c).count=∑ i∈node.group k c,(1:ℤ) := by
-      simp only [NodeRootAssignment.totals,Finset.sum_const,nsmul_eq_mul,mul_one]
-    simp only [countTerm]
-    have hh := sum_palette (s:=root) node.tag (fun _ _ => (1:ℤ))
-    simpa only [root,NodeRootAssignment.group,Finset.filter_filter,Finset.sum_const,nsmul_eq_mul,mul_one] using hh
-  have B : (∑ i, (if (nodePalette.get i).kind=nodeKindOfIndex k then (1:ℤ) else 0)*
-      (count (nodePoles data true) small.tag i:ℤ)) = near.card := by
-    rw [sum_by_palette]
-    have eq (i : I) (hi : i∈nodePoles data true) :
-        (if (nodePalette.get (small.tag i)).kind=nodeKindOfIndex k then (1:ℤ) else 0) =
-          if nodeKindIndex (D.k i)=k then 1 else 0 := by
-      rw [(small.fits i hi).1,←nodeKind_compatible]
-      by_cases same : nodeKindIndex (D.k i)=k
-      · simp only [same,ite_eq_left rfl]
-      · rw [ite_eq_right (fun h => same (nodeKindOfIndex_injective h)),ite_eq_right same]
-    rw [Finset.sum_congr rfl eq]
-    simp only [near,Finset.sum_ite,Finset.sum_const,nsmul_eq_mul,mul_one,mul_zero,add_zero]
-  have C : (nodeBigTotals data k).count=far.card := rfl
-  have disj : Disjoint root near := by
-    apply Finset.disjoint_left.mpr
-    intro i hr hn
-    have r := (Finset.mem_filter.mp (Finset.mem_filter.mp hr).1).2
-    have n := (Finset.mem_filter.mp (Finset.mem_filter.mp hn).1).2.1
-    omega
-  have disj' : Disjoint (root∪near) far := by
-    apply Finset.disjoint_left.mpr
-    intro i hr hf
-    obtain ⟨zero,neg,big⟩ := (Finset.mem_filter.mp (Finset.mem_filter.mp hf).1).2
-    rcases Finset.mem_union.mp hr with hr | hn
-    · have positive := (Finset.mem_filter.mp (Finset.mem_filter.mp hr).1).2
-      omega
-    · have small := (Finset.mem_filter.mp (Finset.mem_filter.mp hn).1).2.2.2
-      rw [small] at big
-      cases big
-  have sub : root∪near∪far⊆all := by
-    intro i hi
-    refine Finset.mem_filter.mpr ⟨Finset.mem_univ _,?_⟩
-    rcases Finset.mem_union.mp hi with h | h
-    · rcases Finset.mem_union.mp h with h | h
-      · exact (Finset.mem_filter.mp h).2
-      · exact (Finset.mem_filter.mp h).2
-    · exact (Finset.mem_filter.mp h).2
-  have e := Finset.card_le_card sub
-  rw [Finset.card_union_of_disjoint disj',Finset.card_union_of_disjoint disj] at e
-  rw [A,B,C]
-  exact_mod_cast e
-
-
-end ProximityPrize.SubmissionBinaryLower.BetaKernel.NativeTypes
-end UnitOfBetaKernelJ0PoleLedger
-
--- Source unit BetaKernelPositiveThree6407.lean
-section UnitOfBetaKernelPositiveThree6407
-set_option Elab.async false
-
-namespace ProximityPrize.SubmissionBinaryLower.BetaKernel.NativeTypes
-
-open Polynomial B6401Params B6407NativePlace B6407Table4Common B6407TerminalResultant B6407ExteriorNative
-open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open scoped BigOperators
-
-set_option autoImplicit false
-set_option maxHeartbeats 650000
-set_option maxRecDepth 5400
-
-local notation "Fld" => BinaryIRSProfile.Field
-local notation "L" => AlgebraicClosure Fld
-local notation "I" => BinaryIRSProfile.Index
-local notation "E" => FractionRing Fld[X]
-
-variable {D : KerD45Data} {s : KerD45Syzygy D} {p q r : Fld[X]}
-
-private noncomputable def nativeThree (D : KerD45Data) : Finset I :=
-  Finset.univ.filter fun i => 3≤D.k i
-
-private theorem nativeThree_card (D : KerD45Data) : (nativeThree D).card=D.n3 := by
-  unfold nativeThree KerD45Data.n3
-  refine congrArg (Finset.card : Finset I→ℕ) ?_
-  apply Finset.ext
-  intro i
-  constructor <;> intro h <;> exact Finset.mem_filter.mpr (Finset.mem_filter.mp h)
-
-open scoped Classical
-
-/-- At an order-three native site the leading spatial root is simple
-and the actual rational beta factor has a zero. -/
-theorem native_positive_at_three (data : NativeFlatBetaData s p q r)
-    (G : PlaceInputs D p q r) (i : I) (h : D.k i=3)
-    (primitive : D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
-      D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) :
-    nodeLeading D i=1 ∧ 0<nodeROrder data i := by
-  obtain ⟨gamma,g4,form⟩ := data.rootK_form
-  have gn : gamma≠0 := fun z => locator_structure.2.1 (by rw [←g4,z,zero_pow (by decide)])
-  have ge : planeMap (C gamma)≠0 := fun z => C_ne_zero.mpr gn
-    (IsFractionRing.injective Fld[X] E (by simpa [planeMap] using z))
-  have e := beta_order_three_rational_row i h primitive G.middle p q r data.rootK
-    (planeMap (C gamma)*data.R) data.rootK_ne (mul_ne_zero ge data.R_ne)
-    G.pSquare G.qSquare G.rSquare data.determinant form
-  obtain ⟨a,_,rho⟩ := e
-  change 0<ord (BinaryIRSProfile.domain i) (planeMap (C gamma)*data.R) at rho
-  rw [ord_mul _ ge data.R_ne,ord_algebraMap,rootMultiplicity_C,Nat.cast_zero,zero_add] at rho
-  rw [ord_algebraMap] at a
-  exact ⟨a,rho⟩
-
-/-- Bounded high-root columns can supply the order-three tally only if
-their leading order is at most one and their rational order is positive. -/
-noncomputable def eligibleThreeRoots (data : NativeFlatBetaData s p q r) : Finset I :=
-  (nodeRoots data).filter fun i => 2≤D.k i ∧ nodeLeading D i≤1 ∧ 0<nodeROrder data i
-
-theorem mapped_zero_off_root (data : NativeFlatBetaData s p q r) (i : I)
-    (off : i∉nodeRoots data) (positive : 0<nodeROrder data i) :
-    nativeDomainEmbedding i∈offRootZeros data := by
-  let x := nativeDomainEmbedding i
-  let u := extend (algebraMap Fld L) data.R
-  have un : u≠0 := (_root_.map_ne_zero (extend (algebraMap Fld L))).mpr data.R_ne
-  have pn := RatFunc.num_ne_zero ((_root_.map_ne_zero ratModel).mpr un)
-  have p : 0<ord x u := by
-    change 0<ROrder data (nativeDomainEmbedding i)
-    rw [node_rOrder_mapped]
-    exact positive
-  have lm : 0<(ratModel u).num.rootMultiplicity x := by
-    rw [←pos_ord_eq_num_mult]
-    omega
-  apply Finset.mem_sdiff.mpr
-  refine ⟨Multiset.mem_toFinset.mpr ((mem_roots pn).mpr ((rootMultiplicity_pos pn).mp lm)),?_⟩
-  intro root
-  have hit := (mem_betaRoots data (nativeDomainEmbedding i)).mp root
-  rw [node_tau_mapped] at hit
-  exact off (Finset.mem_filter.mpr ⟨Finset.mem_univ _,hit⟩)
-
-/-- The stronger order-three row of the positive-level models. Every missing
-numerator root spends a positive unrepresented zero. Every bounded high
-numerator root counted here has the stronger true column shape. -/
-theorem native_three_eligible_tally (data : NativeFlatBetaData s p q r)
-    (G : PlaceInputs D p q r) (cap : ∀ i,D.k i≤3)
-    (prim : ∀ i,D.k i=3 → D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
-      D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) :
-    (D.n3:ℤ)≤(∑ x∈offRootZeros data,ROrder data x)+(eligibleThreeRoots data).card := by
-  let three := nativeThree D
-  let on := three.filter fun i => i∈nodeRoots data
-  let off := three.filter fun i => i∉nodeRoots data
-  have counts : on.card+off.card=three.card := Finset.card_filter_add_card_filter_not
-    (s:=three) (fun i => i∈nodeRoots data)
-  have th : three.card=D.n3 := nativeThree_card D
-  have k_of_mem (i : I) (hi : i∈three) : D.k i=3 :=
-    Nat.le_antisymm (cap i) (Finset.mem_filter.mp hi).2
-  have onB : on.card≤(eligibleThreeRoots data).card := by
-    apply Finset.card_le_card
-    intro i hi
-    obtain ⟨ht,hr⟩ := Finset.mem_filter.mp hi
-    have k := k_of_mem i ht
-    obtain ⟨al,rp⟩ := native_positive_at_three data G i k (prim i k)
-    exact Finset.mem_filter.mpr ⟨hr,by omega,al.le,rp⟩
-  have contained : off.map nativeDomainEmbedding⊆offRootZeros data := by
-    intro x hx
-    obtain ⟨i,hi,rfl⟩ := Finset.mem_map.mp hx
-    obtain ⟨ht,hr⟩ := Finset.mem_filter.mp hi
-    have k := k_of_mem i ht
-    exact mapped_zero_off_root data i hr (native_positive_at_three data G i k (prim i k)).2
-  have cardB : (off.card:ℤ)≤∑ x∈offRootZeros data,ROrder data x := by
-    have pos (x : L) (hx : x∈off.map nativeDomainEmbedding) : (1:ℤ)≤ROrder data x := by
-      obtain ⟨i,hi,rfl⟩ := Finset.mem_map.mp hx
-      have k := k_of_mem i (Finset.mem_filter.mp hi).1
-      have rp := (native_positive_at_three data G i k (prim i k)).2
-      rw [node_rOrder_mapped]
-      omega
-    have lo := Finset.sum_le_sum pos
-    simp only [Finset.sum_const,nsmul_eq_mul,mul_one,Finset.card_map] at lo
-    refine lo.trans (Finset.sum_le_sum_of_subset_of_nonneg contained ?_)
-    intro x hx _
-    have ne : extend (algebraMap Fld L) data.R≠0 :=
-      (_root_.map_ne_zero (extend (algebraMap Fld L))).mpr data.R_ne
-    have nn := RatFunc.num_ne_zero ((_root_.map_ne_zero ratModel).mpr ne)
-    have h := (rootMultiplicity_pos nn).mpr
-      ((mem_roots nn).mp (Multiset.mem_toFinset.mp (Finset.mem_sdiff.mp hx).1))
-    rw [←pos_ord_eq_num_mult] at h
-    change 0<(ROrder data x).toNat at h
-    omega
-  have onI : (on.card:ℤ)≤(eligibleThreeRoots data).card := by exact_mod_cast onB
-  have hh : (on.card:ℤ)+off.card=(D.n3:ℤ) := by exact_mod_cast counts.trans th
-  omega
-
-/-- Passing to bounded palette columns preserves the strengthened tally.
-The aggregate buckets need only cover the remaining high roots. -/
-theorem native_three_packed_tally (data : NativeFlatBetaData s p q r)
-    (G : PlaceInputs D p q r) (cap : ∀ i,D.k i≤3)
-    (prim : ∀ i,D.k i=3 → D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
-      D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
-    (bounded aggregate : Finset I) (leading rho : I→ℤ)
-    (cover : eligibleThreeRoots data⊆bounded∪aggregate)
-    (column : ∀ i∈bounded, leading i≤nodeLeading D i ∧ rho i=nodeROrder data i) :
-    (D.n3:ℤ)≤(∑ x∈offRootZeros data,ROrder data x)+
-      (bounded.filter fun i => leading i≤1 ∧ 0<rho i).card+aggregate.card := by
-  let counted := bounded.filter fun i => leading i≤1 ∧ 0<rho i
-  have sub : eligibleThreeRoots data⊆counted∪aggregate := by
-    intro i hi
-    rcases Finset.mem_union.mp (cover hi) with hb | ha
-    · have h := (Finset.mem_filter.mp hi).2
-      have ch := column i hb
-      exact Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨hb,ch.1.trans h.2.1,ch.2.symm ▸ h.2.2⟩)
-    · exact Finset.mem_union_right _ ha
-  have b : (eligibleThreeRoots data).card≤counted.card+aggregate.card :=
-    (Finset.card_le_card sub).trans (Finset.card_union_le counted aggregate)
-  have z := native_three_eligible_tally data G cap prim
-  have bi : ((eligibleThreeRoots data).card:ℤ)≤counted.card+aggregate.card := by exact_mod_cast b
-  change (D.n3:ℤ)≤_+counted.card+aggregate.card
-  omega
-
-end ProximityPrize.SubmissionBinaryLower.BetaKernel.NativeTypes
-end UnitOfBetaKernelPositiveThree6407
 
 -- Source unit BetaDirectInequalities6430.lean
 section UnitOfBetaDirectInequalities6430
@@ -1545,7 +1043,7 @@ private theorem locator_simple44 (i : I) :
   exact ⟨nn, by omega⟩
 
 private theorem middle_mult44 {D : KerD45Data} (i : I) (bn : D.gj 1≠0)
-    (hi : 1≤ord (BinaryIRSProfile.domain i) (planeMap (D.gj 1)/planeMap Ndom)) :
+    (hi : 1≤ ord (BinaryIRSProfile.domain i) (planeMap (D.gj 1)/planeMap Ndom)) :
     2≤(D.gj 1).rootMultiplicity (BinaryIRSProfile.domain i) := by
   obtain ⟨mn,ms⟩ := locator_simple44 i
   have nz (P : Fld[X]) (hn : P ≠ 0) : planeMap P ≠ 0 :=
@@ -1560,10 +1058,10 @@ theorem beta_direct_common42 {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[
     (J : Finset I) (hit : ∀ i, ((D.k i=1 ∧ 2≤(D.gj 2).rootMultiplicity (BinaryIRSProfile.domain i)) ∨
       (D.k i=2 ∧ 1≤(D.gj 2).rootMultiplicity (BinaryIRSProfile.domain i))) →
         2≤(D.gj 1).rootMultiplicity (BinaryIRSProfile.domain i) →
-        32≤q.rootMultiplicity (BinaryIRSProfile.domain i) → i∈J)
+        32≤ q.rootMultiplicity (BinaryIRSProfile.domain i) → i∈J)
     (prim : ∀ i, D.k i = 3 → D.f0.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0) :
-    3982200*262144+10000000+700400*((denominator (D.gj 2)).natDegree:ℤ) ≤
+    3987500*262144+10000000+700400*((denominator (D.gj 2)).natDegree:ℤ) ≤
       4000000*betaWeight D+7662000*(D.n0:ℤ)+3826800*(D.n1:ℤ)-4000000*(D.n3:ℤ)+124000*J.card-
         6200*((nativeExceptionalTwoSites D).card:ℤ) := by
   obtain ⟨F⟩ := native_root_level_exists data
@@ -1617,8 +1115,8 @@ theorem beta_direct_common42 {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[
 
     have gain : ((D.k i=1 ∧ 2≤((D.gj 2).rootMultiplicity (BinaryIRSProfile.domain i):ℤ)) ∨
         (D.k i=2 ∧ 1≤((D.gj 2).rootMultiplicity (BinaryIRSProfile.domain i):ℤ))) →
-      1≤ord (BinaryIRSProfile.domain i) (planeMap (D.gj 1)/planeMap Ndom) →
-      8≤(data.d.rootMultiplicity (BinaryIRSProfile.domain i):ℤ) → 124000≤credit i := by
+      1≤ ord (BinaryIRSProfile.domain i) (planeMap (D.gj 1)/planeMap Ndom) →
+      8≤(data.d.rootMultiplicity (BinaryIRSProfile.domain i):ℤ) → 124000≤ credit i := by
       intro hk h ht
       have deep := hit i (by omega) (middle_mult44 i G.middle h) (by
         have sy := row.source_order
@@ -1783,7 +1281,8 @@ theorem beta_direct_common42 {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[
     · simp only [betaLocal42,ite_eq_left sm,small42,ite_eq_left four,smallFour47,betaD,mul_add,mul_sub,
         Finset.sum_add_distrib,Finset.sum_sub_distrib,← Finset.mul_sum] at hsum_all
       rw [hsa,hsr,hsτ] at hsum_all
-      linarith only [hm,hU,hsy,he,hc,hsum_all]
+      rcases beta_infinity48 data G with hb | hb <;>
+        unfold betaWeight at hm hU ⊢ <;> linarith only [hm,hU,hsy,he,hc,hsum_all,hb]
     simp only [betaLocal42,ite_eq_left sm,small42,ite_eq_right four,smallTwo47,betaD,mul_add,mul_sub,
       Finset.sum_add_distrib,Finset.sum_sub_distrib,← Finset.mul_sum] at hsum_all
     rw [hsa,hsr,hsτ] at hsum_all
@@ -1799,11 +1298,13 @@ theorem beta_direct_common42 {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[
       simp only [betaLocal42,ite_eq_right sm,ite_eq_left lev,ite_eq_left dl,constant8,betaD,mul_add,mul_sub,Finset.sum_add_distrib,
         Finset.sum_sub_distrib,← Finset.mul_sum] at hsum_all
       rw [hsa,hsr,hsτ] at hsum_all
-      linarith only [hm,hU,hsy,he,hc,hsum_all]
+      rcases beta_infinity48 data G with hb | hb <;>
+        unfold betaWeight at hm hU ⊢ <;> linarith only [hm,hU,hsy,he,hc,hsum_all,hb]
     simp only [betaLocal42,ite_eq_right sm,ite_eq_right lev,ite_eq_left dl,constant16,betaD,mul_add,mul_sub,Finset.sum_add_distrib,
       Finset.sum_sub_distrib,← Finset.mul_sum] at hsum_all
     rw [hsa,hsr,hsτ] at hsum_all
-    linarith only [hm,hU,hsy,he,hsum_all]
+    rcases beta_infinity48 data G with hb | hb <;>
+      unfold betaWeight at hm hU ⊢ <;> linarith only [hm,hU,hsy,he,hsum_all,hb]
   have support (x : L) (hx : x∉betaPlaceSet data) : ord x (extend jK data.logBase41)=0 := by
     have miss (f : L[X]) (cover : f.roots.toFinset⊆betaPlaceSet data) :
         f.rootMultiplicity x=0 := by
@@ -1885,8 +1386,8 @@ private theorem reduced_den_le_weight {u₀ u₁ : I → Fld} {q : ℕ}
 /-- We only request the credit on the sites that use a high multiplicity of Q.
 The degree budget then fits inside the fixed cap selected before specialization. -/
 private theorem credit_limit46 {D : KerD45Data} {p Q r : Fld[X]}
-    (G : PlaceInputs D p Q r) (wf : D.W_F ≤ 5607000) (J : Finset I)
-    (many : ∀ i∈J,32≤Q.rootMultiplicity (BinaryIRSProfile.domain i)) : J.card ≤ 45000 := by
+    (G : PlaceInputs D p Q r) (wf : D.W_F ≤ 5610000) (J : Finset I)
+    (many : ∀ i∈J,32≤ Q.rootMultiplicity (BinaryIRSProfile.domain i)) : J.card ≤ 45000 := by
   have limits := sum_multiplicities_le_degree Q (J.map BinaryIRSProfile.domain)
   rw [Finset.sum_map] at limits
   have points : J.card * 32 ≤ Q.natDegree := by
@@ -1905,19 +1406,19 @@ private theorem credit_limit46 {D : KerD45Data} {p Q r : Fld[X]}
 /-- Direct payment for each of the three height classes. -/
 theorem beta_direct_close_6430 {u₀ u₁ : I → Fld} {q : ℕ} (hq : q = 1 ∨ q = 2)
     (f : Model u₀ u₁ q)
-    (wfLo : 5242874 ≤ f.WF) (wfHi : f.WF ≤ 5607000) (height : mixed q f.F ≤ 41 * q)
+    (wfLo : 5242874 ≤ f.WF) (wfHi : f.WF ≤ 5610000) (height : mixed q f.F ≤ 42 * q)
     (cap : ∀ i, f.k i ≤ 3)
-    (plane : f.WF - 5242874 + 2*(count f.k 0 + count f.k 1) ≤ 467199)
-    (middle38 : 1000*(f.WF-5242874)+1360*(count f.k 0+count f.k 1) ≤ 306700000+1051*count f.k 3)
-    (ev38 : exceptionalCount f + 3 * (three f).card ≤ 179967)
+    (plane : f.WF - 5242874 + 2*(count f.k 0 + count f.k 1) ≤ 468999)
+    (middle38 : 1000*(f.WF-5242874)+1360*(count f.k 0+count f.k 1) ≤ 307450000+1051*count f.k 3)
+    (ev38 : exceptionalCount f + 3 * (three f).card ≤ 183618)
     (deriv : 3*(f.WF - 5242874) + 4*(count f.k 0 + count f.k 1) < 1048576 + count f.k 3)
-    (h01 : count f.k 0 + count f.k 1 ≤ 234000)
-    (hEn3 : exceptionalCount f + (three f).card ≤ 179967)
-    (hn3 : (three f).card ≤ 59989)
+    (h01 : count f.k 0 + count f.k 1 ≤ 234499)
+    (hEn3 : exceptionalCount f + (three f).card ≤ 183618)
+    (hn3 : (three f).card ≤ 61206)
     (den : Fld[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) den)
     (S : Finset Fld) (P : Fld → Fld[X]) (Az : Fld → Finset I)
     (native : ∀ z ∈ S, Nonempty (NativeAt f z (P z) (Az z)))
-    (gap : ∀ z ∈ S, G_val f.WF f.k (Az z) < 62001)
+    (gap : ∀ z ∈ S, G_val f.WF f.k (Az z) < 62401)
     {z : Fld} (d : NativeAt f z (P z) (Az z))
     (s : KerD45Syzygy d.D) (p0 : s.P0 = 0) (m21 : s.M21 ≠ 0)
     {p Q r : Fld[X]} (data : NativeFlatBetaData s p Q r) (G : PlaceInputs d.D p Q r)
@@ -1985,13 +1486,13 @@ local notation "I" => BinaryIRSProfile.Index
 def depth (k : ℕ) : ℕ :=
   if k = 0 then 5174 else if k = 1 then 4278 else if k = 2 then 3382 else 3948
 
-def sourceWeight (t v : ℕ) : ℕ := 10278300827 + 2924 * v - 896 * t
+def sourceWeight (t v : ℕ) : ℕ := 10277903067 + 2924 * v - 896 * t
 
 noncomputable def orderCount (k : I → ℕ) (j : ℕ) : ℕ :=
   (Finset.univ.filter fun i => k i = j).card
 
 theorem sourceWeight_cast (t v : ℕ) (ht : t ≤ 629145) :
-    (sourceWeight t v : ℤ) = 10278300827 - 896 * (t : ℤ) + 2924 * (v : ℤ) := by
+    (sourceWeight t v : ℤ) = 10277903067 - 896 * (t : ℤ) + 2924 * (v : ℤ) := by
   unfold sourceWeight
   rw [Nat.cast_sub (by omega)]
   push_cast
@@ -2100,14 +1601,14 @@ private theorem grouped_cost (q T H : ℕ) (k : I → ℕ) (cap : ∀ i, k i ≤
 namespace Low35
 
 private theorem source_early :
-    affineMoments 1048575 1322 9555 1323 =
+    affineMoments 1048575 1322 9553 1323 =
       ![875826, 771894648, 0, 809389044579276, 802711584961496973, 0, 0, 0] :=
   earlyVectorReceipt _ _ _ _ (by decide) (by decide) (by decide) _ (by decide +kernel)
 
 private theorem source_full :
-    affineMoments 1048575 1322 9555 9555 =
-      ![11762646, 59979867276, 0, 62893381749517032, 402912412072581543153, 0, 0, 0] := by
-  apply extendPairReceipt 1048575 1322 9555 1323 4116 0 1322 0 1323 0 0 (by decide) _ _ source_early
+    affineMoments 1048575 1322 9553 9553 =
+      ![11760001, 59954598268, 0, 62866885301201116, 402659278247893289458, 0, 0, 0] := by
+  apply extendPairReceipt 1048575 1322 9553 1323 4115 0 1322 0 1323 0 0 (by decide) _ _ source_early
   · intro j hj
     constructor <;> simp only [diagonalWidth, diagonalTop, cut] <;> (try split_ifs) <;> omega
   · intro j hj
@@ -2115,20 +1616,20 @@ private theorem source_full :
   · decide +kernel
 
 private theorem source_moments :
-    moments 1048575 1322 9555 =
-      (11762646, 59979867276, 62893381749517032, 402912412072581543153) := by
+    moments 1048575 1322 9553 =
+      (11760001, 59954598268, 62866885301201116, 402659278247893289458) := by
   rw [moments_eq_affineMoments, source_full]
   rfl
 
 private theorem cofactor_early :
-    affineMoments 1048575 1321 9550 1322 =
+    affineMoments 1048575 1321 9548 1322 =
       ![874503, 770145642, 0, 807555081487329, 800287085753943039, 0, 0, 0] :=
   earlyVectorReceipt _ _ _ _ (by decide) (by decide) (by decide) _ (by decide +kernel)
 
 private theorem cofactor_full :
-    affineMoments 1048575 1321 9550 9550 =
-      ![11747805, 59871980720, 0, 62780254619302505, 401976199165625119815, 0, 0, 0] := by
-  apply extendPairReceipt 1048575 1321 9550 1322 4114 0 1321 0 1322 0 0 (by decide) _ _ cofactor_early
+    affineMoments 1048575 1321 9548 9548 =
+      ![11745162, 59846744034, 0, 62753792063025096, 401723521441311275514, 0, 0, 0] := by
+  apply extendPairReceipt 1048575 1321 9548 1322 4113 0 1321 0 1322 0 0 (by decide) _ _ cofactor_early
   · intro j hj
     constructor <;> simp only [diagonalWidth, diagonalTop, cut] <;> (try split_ifs) <;> omega
   · intro j hj
@@ -2136,30 +1637,30 @@ private theorem cofactor_full :
   · decide +kernel
 
 private theorem cofactor_moments :
-    moments 1048575 1321 9550 =
-      (11747805, 59871980720, 62780254619302505, 401976199165625119815) := by
+    moments 1048575 1321 9548 =
+      (11745162, 59846744034, 62753792063025096, 401723521441311275514) := by
   rw [moments_eq_affineMoments, cofactor_full]
   rfl
 
 private def sourceDimension (q T : ℕ) (W : ℤ) : ℤ :=
-  (W + 1) * (((T : ℤ) + 1) * 11762646 - q * 59979867276) -
-    (((T : ℤ) + 1) * 62893381749517032 - q * 402912412072581543153)
+  (W + 1) * (((T : ℤ) + 1) * 11760001 - q * 59954598268) -
+    (((T : ℤ) + 1) * 62866885301201116 - q * 402659278247893289458)
 
 private def cofactorDimension (q T H : ℕ) (W WF : ℤ) : ℤ :=
-  (W - WF + 2) * (((T : ℤ) - H + 1) * 11747805 - q * 59871980720) -
-    (((T : ℤ) - H + 1) * 62780254619302505 - q * 401976199165625119815)
+  (W - WF + 2) * (((T : ℤ) - H + 1) * 11745162 - q * 59846744034) -
+    (((T : ℤ) - H + 1) * 62753792063025096 - q * 401723521441311275514)
 
 private def margin (q H : ℕ) (W WF n₀ n₁ v : ℤ) : ℤ :=
-  let T := 61916000 * q
+  let T := 61718000 * q
   sourceDimension q T W - cofactorDimension q T H W WF - 2 * groupedCost q T H n₀ n₁ v
 
 private theorem endpoint_positive (q : ℕ) (hq : q = 1 ∨ q = 2) (upper : Bool)
-    (t n₀ n₁ v : ℕ) (tHigh : t ≤ 290000) (lower : 0 ≤ t) (gap : 305124 + 2 * v ≤ t + 4 * n₀ + 2 * n₁) :
-    0 < margin q ((if upper then 41 else 0) * q)
-      (10278300827 - 896 * (t : ℤ) + 2924 * (v : ℤ)) ((t : ℤ) + 5242874) n₀ n₁ v := by
-  have hhigh : (t : ℤ) ≤ 290000 := by exact_mod_cast tHigh
+    (t n₀ n₁ v : ℕ) (tHigh : t ≤ 291400) (lower : 0 ≤ t) (gap : 305284 + 2 * v ≤ t + 4 * n₀ + 2 * n₁) :
+    0 < margin q ((if upper then 42 else 0) * q)
+      (10277903067 - 896 * (t : ℤ) + 2924 * (v : ℤ)) ((t : ℤ) + 5242874) n₀ n₁ v := by
+  have hhigh : (t : ℤ) ≤ 291400 := by exact_mod_cast tHigh
   have hl : (0 : ℤ) ≤ (t : ℤ) := by exact_mod_cast lower
-  have hg : 305124 + 2 * (v : ℤ) ≤ (t : ℤ) + 4 * (n₀ : ℤ) + 2 * (n₁ : ℤ) := by
+  have hg : 305284 + 2 * (v : ℤ) ≤ (t : ℤ) + 4 * (n₀ : ℤ) + 2 * (n₁ : ℤ) := by
     exact_mod_cast gap
   have hn₀ : 0 ≤ (n₀ : ℤ) := by positivity
   have hn₁ : 0 ≤ (n₁ : ℤ) := by positivity
@@ -2172,34 +1673,34 @@ private theorem endpoint_positive (q : ℕ) (hq : q = 1 ∨ q = 2) (upper : Bool
       cofactor_rank3.1, cofactor_rank3.2] <;>
     linarith only [hl, hhigh, hg, hn₀, hn₁, hv]
 
-private theorem margin_positive (q H : ℕ) (hq : q = 1 ∨ q = 2) (height : H ≤ 41 * q)
-    (t n₀ n₁ v : ℕ) (ht : t ≤ 629145) (tHigh : t ≤ 290000) (lower : 0 ≤ t) (gap : 305124 + 2 * v ≤ t + 4 * n₀ + 2 * n₁) :
+private theorem margin_positive (q H : ℕ) (hq : q = 1 ∨ q = 2) (height : H ≤ 42 * q)
+    (t n₀ n₁ v : ℕ) (ht : t ≤ 629145) (tHigh : t ≤ 291400) (lower : 0 ≤ t) (gap : 305284 + 2 * v ≤ t + 4 * n₀ + 2 * n₁) :
     0 < margin q H (sourceWeight t v) (t + 5242874 : ℕ) n₀ n₁ v := by
   let M := fun H => margin q H (sourceWeight t v) (t + 5242874 : ℕ) n₀ n₁ v
   have p0 : 0 < M 0 := by
     simpa only [M, sourceWeight_cast t v ht, Nat.cast_add, Nat.cast_ofNat, Bool.false_eq_true,
       ite_false, zero_mul] using endpoint_positive q hq false t n₀ n₁ v tHigh lower gap
-  have p1 : 0 < M (41 * q) := by
+  have p1 : 0 < M (42 * q) := by
     simpa only [M, sourceWeight_cast t v ht, Nat.cast_add, Nat.cast_ofNat, ite_true] using
       endpoint_positive q hq true t n₀ n₁ v tHigh lower gap
-  have eq : (41 * (q : ℤ)) * M H =
-      (41 * (q : ℤ) - H) * M 0 + (H : ℤ) * M (41 * q) := by
+  have eq : (42 * (q : ℤ)) * M H =
+      (42 * (q : ℤ) - H) * M 0 + (H : ℤ) * M (42 * q) := by
     unfold M margin sourceDimension cofactorDimension groupedCost localCost
     push_cast
     ring
-  have h₀ : 0 ≤ 41 * (q : ℤ) - H := by omega
+  have h₀ : 0 ≤ 42 * (q : ℤ) - H := by omega
   have h₁ : 0 ≤ (H : ℤ) := by positivity
-  have hp : 0 < 41 * (q : ℤ) := by omega
-  have hR : 0 < (41 * (q : ℤ) - H) * M 0 + (H : ℤ) * M (41 * q) := by
-    rcases (show 0 < (H : ℤ) ∨ 0 < 41 * (q : ℤ) - H by omega) with h | h
+  have hp : 0 < 42 * (q : ℤ) := by omega
+  have hR : 0 < (42 * (q : ℤ) - H) * M 0 + (H : ℤ) * M (42 * q) := by
+    rcases (show 0 < (H : ℤ) ∨ 0 < 42 * (q : ℤ) - H by omega) with h | h
     · exact add_pos_of_nonneg_of_pos (mul_nonneg h₀ p0.le) (mul_pos h p1)
     · exact add_pos_of_pos_of_nonneg (mul_pos h p0) (mul_nonneg h₁ p1.le)
-  have hpM : 0 < (41 * (q : ℤ)) * M H := by rw [eq]; exact hR
+  have hpM : 0 < (42 * (q : ℤ)) * M H := by rw [eq]; exact hR
   exact pos_of_mul_pos_right hpM hp.le
 
-private theorem source_linear (W q T : ℕ) (hW : 1048575 * 9554 ≤ W) (r : q * 9554 ≤ T + 1) :
-    (linearDimension 1048575 W 1322 q T 9554 1 : ℤ) = sourceDimension q T W := by
-  have h := dimension_eq_moments 1048575 W 1322 q T 9554 1 (by decide) (by decide) hW r
+private theorem source_linear (W q T : ℕ) (hW : 1048575 * 9552 ≤ W) (r : q * 9552 ≤ T + 1) :
+    (linearDimension 1048575 W 1322 q T 9552 1 : ℤ) = sourceDimension q T W := by
+  have h := dimension_eq_moments 1048575 W 1322 q T 9552 1 (by decide) (by decide) hW r
   dsimp only at h
   rw [source_moments] at h
   dsimp only at h
@@ -2208,10 +1709,10 @@ private theorem source_linear (W q T : ℕ) (hW : 1048575 * 9554 ≤ W) (r : q *
   linear_combination h
 
 private theorem cofactor_linear (W WF q T H : ℕ) (hWF : WF ≤ W) (hT : H ≤ T)
-    (hW : 1048575 * 9549 ≤ W - WF) (r : q * 9549 ≤ T - H + 1) :
-    (linearDimension 1048575 (W - WF) 1321 q (T - H) 9549 2 : ℤ) =
+    (hW : 1048575 * 9547 ≤ W - WF) (r : q * 9547 ≤ T - H + 1) :
+    (linearDimension 1048575 (W - WF) 1321 q (T - H) 9547 2 : ℤ) =
       cofactorDimension q T H W WF := by
-  have h := dimension_eq_moments 1048575 (W - WF) 1321 q (T - H) 9549 2
+  have h := dimension_eq_moments 1048575 (W - WF) 1321 q (T - H) 9547 2
     (by decide) (by decide) hW r
   dsimp only at h
   rw [cofactor_moments] at h
@@ -2222,28 +1723,28 @@ private theorem cofactor_linear (W WF q T H : ℕ) (hWF : WF ≤ W) (hT : H ≤ 
 
 /-- With the large-gap profile inequality, the source has strictly more
 columns than the local tests and the possible multiples of the model. -/
-theorem slot_surplus (q H WF : ℕ) (hq : q = 1 ∨ q = 2) (height : H ≤ 41 * q)
-    (lo : 5242874 ≤ WF) (hl : 5242874 ≤ WF) (hi : WF < 5532875) (k : I → ℕ) (cap : ∀ i, k i ≤ 3)
-    (gap : 305124 + 2 * orderCount k 3 ≤ WF - 5242874 + 4 * orderCount k 0 + 2 * orderCount k 1) :
+theorem slot_surplus (q H WF : ℕ) (hq : q = 1 ∨ q = 2) (height : H ≤ 42 * q)
+    (lo : 5242874 ≤ WF) (hl : 5242874 ≤ WF) (hi : WF < 5534275) (k : I → ℕ) (cap : ∀ i, k i ≤ 3)
+    (gap : 305284 + 2 * orderCount k 3 ≤ WF - 5242874 + 4 * orderCount k 0 + 2 * orderCount k 1) :
     let W := sourceWeight (WF - 5242874) (orderCount k 3)
-    let T := 61916000 * q
+    let T := 61718000 * q
     (∑ i, Fintype.card (Seeds (depth (k i)) 1322 q T)) +
-        Fintype.card (TotalSlots wY (W - WF) 1321 q (T - H) 9549) <
-      Fintype.card (TotalSlots wY W 1322 q T 9554) +
+        Fintype.card (TotalSlots wY (W - WF) 1321 q (T - H) 9547) <
+      Fintype.card (TotalSlots wY W 1322 q T 9552) +
         ∑ i, Fintype.card (Seeds (depth (k i) - k i) 1321 q (T - H)) := by
   dsimp only
   let W := sourceWeight (WF - 5242874) (orderCount k 3)
-  let T := 61916000 * q
+  let T := 61718000 * q
   change (∑ i, Fintype.card (Seeds (depth (k i)) 1322 q T)) +
-      Fintype.card (TotalSlots wY (W - WF) 1321 q (T - H) 9549) <
-    Fintype.card (TotalSlots wY W 1322 q T 9554) +
+      Fintype.card (TotalSlots wY (W - WF) 1321 q (T - H) 9547) <
+    Fintype.card (TotalSlots wY W 1322 q T 9552) +
       ∑ i, Fintype.card (Seeds (depth (k i) - k i) 1321 q (T - H))
   have hT : H ≤ T := height.trans (Nat.mul_le_mul_right q (by decide))
-  have hsW : 1048575 * 9554 ≤ W := by dsimp [W, sourceWeight]; omega
-  have hcW : 1048575 * 9549 ≤ W - WF := by dsimp [W, sourceWeight]; omega
+  have hsW : 1048575 * 9552 ≤ W := by dsimp [W, sourceWeight]; omega
+  have hcW : 1048575 * 9547 ≤ W - WF := by dsimp [W, sourceWeight]; omega
   have hWF : WF ≤ W := by omega
-  have hsT : q * 9554 ≤ T + 1 := by unfold T; rcases hq with rfl | rfl <;> decide
-  have hcT : q * 9549 ≤ T - H + 1 := by unfold T; rcases hq with rfl | rfl <;> omega
+  have hsT : q * 9552 ≤ T + 1 := by unfold T; rcases hq with rfl | rfl <;> decide
+  have hcT : q * 9547 ≤ T - H + 1 := by unfold T; rcases hq with rfl | rfl <;> omega
   have hloc (i : I) :
       localCost q T H (k i) =
         (Fintype.card (Seeds (depth (k i)) 1322 q T) : ℤ) -
@@ -2259,14 +1760,14 @@ theorem slot_surplus (q H WF : ℕ) (hq : q = 1 ∨ q = 2) (height : H ≤ 41 * 
     unfold localCost
     zify [hT] at a b
     linarith only [a, b]
-  have low := (linearDimension_bounds 1048575 W 1322 q T 9554 (by decide) hsW).1
-  have high := (linearDimension_bounds 1048575 (W - WF) 1321 q (T - H) 9549 (by decide) hcW).2
+  have low := (linearDimension_bounds 1048575 W 1322 q T 9552 (by decide) hsW).1
+  have high := (linearDimension_bounds 1048575 (W - WF) 1321 q (T - H) 9547 (by decide) hcW).2
   have hp := margin_positive q H hq height (WF - 5242874) (orderCount k 0) (orderCount k 1)
     (orderCount k 3) (by omega) (by omega) (by omega) gap
   rw [Nat.sub_add_cancel lo] at hp
   change 0 < margin q H W WF (orderCount k 0) (orderCount k 1) (orderCount k 3) at hp
-  have hlin : (linearDimension 1048575 (W - WF) 1321 q (T - H) 9549 2 : ℤ) +
-      2 * (∑ i, localCost q T H (k i)) < (linearDimension 1048575 W 1322 q T 9554 1 : ℤ) := by
+  have hlin : (linearDimension 1048575 (W - WF) 1321 q (T - H) 9547 2 : ℤ) +
+      2 * (∑ i, localCost q T H (k i)) < (linearDimension 1048575 W 1322 q T 9552 1 : ℤ) := by
     rw [source_linear W q T hsW hsT, cofactor_linear W WF q T H hWF hT hcW hcT,
       grouped_cost q T H k cap]
     unfold margin at hp
@@ -2274,8 +1775,8 @@ theorem slot_surplus (q H WF : ℕ) (hq : q = 1 ∨ q = 2) (height : H ≤ 41 * 
     linarith only [hp]
   simp only [hloc, Finset.sum_sub_distrib, ← Nat.cast_sum] at hlin
   change (∑ i, Fintype.card (Seeds (depth (k i)) 1322 q T)) +
-      Fintype.card (TotalSlots 1048575 (W - WF) 1321 q (T - H) 9549) <
-    Fintype.card (TotalSlots 1048575 W 1322 q T 9554) +
+      Fintype.card (TotalSlots 1048575 (W - WF) 1321 q (T - H) 9547) <
+    Fintype.card (TotalSlots 1048575 W 1322 q T 9552) +
       ∑ i, Fintype.card (Seeds (depth (k i) - k i) 1321 q (T - H))
   omega
 
@@ -2333,9 +1834,9 @@ theorem gap_eq_charge (WF : ℕ) (k : I → ℕ) (Az : Finset I) :
 /-- The fitted order-zero and order-one counts are bounded by their global
 counts. This gives the profile inequality used in the column surplus. -/
 theorem profile_room (WF : ℕ) (lo : 5242874 ≤ WF) (k : I → ℕ) (cap : ∀ i, k i ≤ 3)
-    (Az : Finset I) (many : 1479141 ≤ Az.card) (forced : ∀ i, k i = 3 → i ∈ Az)
-    (gap : 62001 ≤ G_val WF k Az) :
-    305124 + 2 * orderCount k 3 ≤ WF - 5242874 + 4 * orderCount k 0 + 2 * orderCount k 1 := by
+    (Az : Finset I) (many : 1479061 ≤ Az.card) (forced : ∀ i, k i = 3 → i ∈ Az)
+    (gap : 62401 ≤ G_val WF k Az) :
+    305284 + 2 * orderCount k 3 ≤ WF - 5242874 + 4 * orderCount k 0 + 2 * orderCount k 1 := by
   have term (i : I) : charge (k i) = 3 - (if k i = 0 then 4 else 0) -
       (if k i = 1 then 2 else 0) + (if k i = 3 then 2 else 0) := by
     have h := cap i
@@ -2355,9 +1856,9 @@ theorem profile_room (WF : ℕ) (lo : 5242874 ≤ WF) (k : I → ℕ) (cap : ∀
 
 /-- The interpolation weight is strictly below the available primary load. -/
 theorem profileUpper43 (WF : ℕ) (lo : 5242874 ≤ WF) (k : I → ℕ) (cap : ∀ i, k i ≤ 3)
-    (Az : Finset I) (many : 1479141 ≤ Az.card) (forced : ∀ i, k i = 3 → i ∈ Az)
+    (Az : Finset I) (many : 1479061 ≤ Az.card) (forced : ∀ i, k i = 3 → i ∈ Az)
     (narrow43 : WF - 5242874 + 4 * orderCount k 0 + 2 * orderCount k 1 < 432000) :
-    G_val WF k Az ≤ 189000 := by
+    G_val WF k Az ≤ 189116 := by
   have term (i : I) : charge (k i) = 3 - (if k i = 0 then 4 else 0) -
       (if k i = 1 then 2 else 0) + (if k i = 3 then 2 else 0) := by
     have h := cap i
@@ -2377,8 +1878,8 @@ theorem profileUpper43 (WF : ℕ) (lo : 5242874 ≤ WF) (k : I → ℕ) (cap : �
 
 theorem fit_load (WF : ℕ) (lo : 5242874 ≤ WF) (hi : WF < 5872020)
     (k : I → ℕ) (cap : ∀ i, k i ≤ 3)
-    (Az : Finset I) (many : 1479141 ≤ Az.card) (forced : ∀ i, k i = 3 → i ∈ Az)
-    (gap : 62001 ≤ G_val WF k Az) :
+    (Az : Finset I) (many : 1479061 ≤ Az.card) (forced : ∀ i, k i = 3 → i ∈ Az)
+    (gap : 62401 ≤ G_val WF k Az) :
     sourceWeight (WF - 5242874) (orderCount k 3) < ∑ i ∈ Az, 2 * depth (k i) := by
   have term (i : I) : ((2 * depth (k i) : ℕ) : ℤ) =
       9452 - 896 * charge (k i) + (if k i = 3 then 2924 else 0) := by
@@ -2422,9 +1923,9 @@ theorem fit_order (k : I → ℕ) (cap : ∀ i, k i ≤ 3)
   rw [orderCount, mul_comm 9452 (Az.card : ℤ), mul_comm 2924]
   exact h
 
-theorem weight_cap (WF v W : ℕ) (hi : WF < 5872020) (hv : v ≤ 59988)
+theorem weight_cap (WF v W : ℕ) (hi : WF < 5872020) (hv : v ≤ 61205)
     (hW : W ≤ sourceWeight (WF - 5242874) v + 1322 * (WF - (wY - 1))) :
-    W ≤ 16266586109 := by
+    W ≤ 16269746857 := by
   change W ≤ sourceWeight (WF - 5242874) v + 1322 * (WF - 1048574) at hW
   unfold sourceWeight at hW
   omega
@@ -2432,11 +1933,11 @@ theorem weight_cap (WF v W : ℕ) (hi : WF < 5872020) (hv : v ≤ 59988)
 theorem deficit (WF W : ℕ) (lo : 5242874 ≤ WF) (hi : WF < 5872020)
     (k : I → ℕ) (Az : Finset I) (ord : I → ℕ)
     (hW : W ≤ sourceWeight (WF - 5242874) (orderCount k 3) + 1322 * (WF - (wY - 1)))
-    (bounded : G_val WF k Az ≤ 189000)
+    (bounded : G_val WF k Az ≤ 189116)
     (hord : 9452 * (Az.card : ℤ) + 426 * (∑ i ∈ Az, charge (k i)) + 2924 * (orderCount k 3 : ℤ) ≤
       ∑ i ∈ Az, (ord i : ℤ)) :
-    (W : ℤ) - (∑ i ∈ Az, (ord i : ℤ)) + 2 * (4726 : ℤ) * ((Az.card : ℤ) - 1479141) ≤
-      136066896 := by
+    (W : ℤ) - (∑ i ∈ Az, (ord i : ℤ)) + 2 * (4726 : ℤ) * ((Az.card : ℤ) - 1479061) ≤
+      136474712 := by
   have hg := bounded
   rw [gap_eq_charge] at hg
   have hWs := sourceWeight_cast (WF - 5242874) (orderCount k 3) (by omega)

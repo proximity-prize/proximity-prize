@@ -1,16 +1,175 @@
+import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionInfinity6434
+import ProximityPrize.SubmissionBinaryLower.GroupOfGradedShearLine6407
+import ProximityPrize.SubmissionBinaryLower.GroupOfRegularExceptions
 import ProximityPrize.SubmissionBinaryLower.GroupOfExactP0Weight6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfGradedShearDecompose6407
 import ProximityPrize.SubmissionBinaryLower.NativePlaceFourth6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceBetaSource6407
-import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionInfinity6434
-import ProximityPrize.SubmissionBinaryLower.GroupOfGradedShearLine6407
-import ProximityPrize.SubmissionBinaryLower.GroupOfRegularExceptions
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceBetaNormal6407
 import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralDegree6407
 import ProximityPrize.SubmissionBinaryLower.NativePlaceRationalContact6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceSquareBranch6407
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaCompanionFinite6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaSecondInfinity6407
+
+-- Source unit MixedGradedCapture6407.lean
+section UnitOfMixedGradedCapture6407
+set_option Elab.async false
+
+namespace ProximityPrize.SubmissionBinaryLower.B6407MixedGradedShear
+
+open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
+open B6402MixedDegree B6402SeedCoordinates B6402PrimarySystem B6402RegularSystem B6402FibreSlice
+open B6402ExceptionalSystem B6402ExceptionalFibres P64LineOrder BCHKSSubstitutionVanish
+open scoped BigOperators Classical
+set_option autoImplicit false
+set_option maxHeartbeats 2600000
+set_option maxRecDepth 5500
+set_option Elab.async false
+local notation (priority := high) "X" => Polynomial.X
+
+variable {K : Type} [Field K] [CharP K 2] {I R E : Type*} [Fintype I] [Fintype R]
+
+def resultantOrder (m k s : ℕ) : ℕ := if k=0 then 2*m-s else 2*m+s*(2*k-1)
+
+/-- Native capture for mixed primary and miss powers. Regular order-two
+misses use the tested slope resultant. Exceptional misses use the local
+polynomial remainder and can have a different exponent at each site. -/
+theorem capture_from_ordered_solution {w W WF s q T H J : ℕ}
+    (hw : 1< w) (hs : 1≤ s)
+    (x : I↪K) (y : I→ K[X]) (reg : R→ I) (ex : E→ I)
+    (k m b : I→ℕ) (br regularPrimary : R→ℕ) (be er : E→ℕ)
+    (mark : ∀ i,b i≠0 →
+      (∃ r : R,reg r=i ∧ br r=b i) ∨ (∃ r : E,ex r=i ∧ be r=b i))
+    (fc : KerDIdx w WF 1→ K[X]) (F : ContactPoly (Polynomial K))
+    (heq : F=∑ e,cC (fc e)*kerDBasisPoly e.1) (height : mixed q F≤ H)
+    (irr : Irreducible F) (slope : F.natDegree=1) (inv : contactDeriv F=0)
+    (quartic : (F.coeff 1).natDegree=4)
+    (ord : ∀ i,twOrdGE (localized (x i) (y i) fc) (k i))
+    (testOrder : ∀ r,2*regularPrimary r+3*s≤ resultantOrder (m (reg r)) (k (reg r)) s)
+    (regForm : ∀ r,ordinateHom (x (reg r)) (y (reg r)) (F.coeff 1)=
+      monomial 4 (B6402RegularWitness.quartic F (x (reg r))))
+    (regF : ∀ r,evalXAt (F.coeff 1) (x (reg r))≠0)
+    (u : Global K w W s q T) (v : Aux K m k s 1 q T H)
+    (proper : resultant F (source q T u) 1 s≠0)
+    (qcap : (resultant F (source q T u) 1 s).natDegree≤ J+4*s)
+    (primary : ∀ i,twOrdGE (localized (x i) (y i) (decode (width q T) u)-
+        localized (x i) (y i) fc*multiplier (decode (localWidth q (T-H)) (v i))) (m i))
+    (regTests : ∀ r,∀ l< br r,∀ j,2*regularPrimary r+3*s≤2*l+j → j≤ J+4*s →
+      ((B6402RegularSystem.phi F (x (reg r)) (y (reg r)) u).coeff j).coeff (2*l)=0)
+    (L : E→ Fibre K)
+    (exForm : ∀ r,(localized (x (ex r)) (y (ex r)) fc).coeff 0=
+      (X:Fibre K)^(er r)*L r)
+    (exTests : ∀ r,remainderConditions (localized (x (ex r)) (y (ex r)) fc)
+      ((X:Fibre K)^(er r)) (L r) (be r) (B6402ExceptionalInterpolation.localSource (x (ex r)) (y (ex r)) u)) :
+    ∃ excluded : Finset K,excluded.card≤ Fintype.card R*H ∧
+      (∀ j a,(((resultant F (source q T u) 1 s).coeff j).coeff a).natDegree≤ T+s*H) ∧
+      (∀ i,OrdGE (resultant F (source q T u) 1 s) (x i) (y i) (resultantOrder (m i) (k i) s)) ∧
+      ∀ z∉excluded,∀ P : K[X],P.natDegree≤ w → evalContact (evalZContact F z) P=0 →
+        W<(∑ i,if P.eval (x i)=(y i).eval z then 2*m i else 2*b i) →
+        triEval (resultant F (source q T u) 1 s) z P=0 := by
+  classical
+  let G := source q T u
+  let Q := resultant F G 1 s
+  have hw0 : 0< w := by omega
+  obtain ⟨Gi,Gs,Gw,Gz⟩ := source_bounds hw0 u
+  have Ftop : F.coeff 1≠0 := by rw [←slope,coeff_natDegree]; exact leadingCoeff_ne_zero.mpr irr.ne_zero
+  have ordR (i : I) : OrdGE Q (x i) (y i) (resultantOrder (m i) (k i) s) := by
+    change OrdGE (resultant F G 1 s) (x i) (y i) _
+    rw [heq]
+    have p := ordGE_resultant_deg1_ge hw0 hs (x i) (y i) fc (decode (width q T) u)
+      (decode (localWidth q (T-H)) (v i)) (heq ▸ Ftop) (ord i) (primary i)
+    simpa only [G,source,resultantOrder] using p
+  have regOrd (r : R) : OrdGE Q (x (reg r)) (y (reg r)) (2*regularPrimary r+3*s) := by
+    intro a j small
+    exact ordR (reg r) a j (small.trans_le (testOrder r))
+  obtain ⟨excluded,count,safe⟩ := B6402RegularExceptions.excluded F q H height
+    (fun r : R => x (reg r)) Finset.univ
+    (fun r _ => B6402RegularExceptions.nonzero_quartic F _ _ (regF r) (regForm r))
+  have loc (r : R) : C ((X:(Polynomial K)[X])-C (C (x (reg r))))^(2*br r)∣Q := by
+    apply B6402RegularLocator.regular_locator F G (x (reg r)) (y (reg r)) (regularPrimary r) (br r) s J
+      slope.le Gs inv Gi _ qcap (regOrd r) (regTests r)
+    rintro ⟨a,h⟩
+    exact regF r (by simp [evalXAt,h])
+  have zcap (j a : ℕ) : ((Q.coeff j).coeff a).natDegree≤ T+s*H := by
+    apply natDegree_le_iff_coeff_eq_zero.mpr
+    intro n hn
+    by_contra ne
+    have h := B6402RegularSystem.resultant_weight F G q H T s height Gz a j n ne
+    simp only [Nat.zero_mul,Nat.zero_add,Nat.one_mul] at h
+    omega
+  refine ⟨excluded,by simpa only [Finset.card_univ] using count,zcap,ordR,?_⟩
+  intro z hz P pd onF load
+  let n (i : I) := if P.eval (x i)=(y i).eval z then 2*m i else 2*b i
+  have pow (i : I) : (X-C (x i))^(n i)∣evalContact (evalZContact G z) P := by
+    by_cases h : P.eval (x i)=(y i).eval z
+    · simp only [n,ite_eq_left h]
+      exact B6402WitnessRootLoad.fitted (x i) (y i) z P fc (decode (width q T) u)
+        (multiplier (decode (localWidth q (T-H)) (v i))) (m i) (primary i) (heq ▸ onF) h
+    simp only [n,ite_eq_right h]
+    by_cases d : b i=0
+    · simp [d]
+    rcases mark i d with ⟨r,hr,dR⟩|⟨r,hr,dE⟩
+    · have dep : br r=b (reg r) := dR.trans (congrArg b hr).symm
+      rw [←hr,←dep]
+      exact B6402RegularWitness.regular_miss F G (x (reg r)) (y (reg r)) z P s (br r)
+        slope.le Gs onF (regForm r) (safe z hz r (Finset.mem_univ _)) (hr.symm ▸ h) (loc r)
+    · have dep : be r=b (ex r) := dE.trans (congrArg b hr).symm
+      rw [←hr,←dep]
+      exact B6402MissWitness.exceptional_miss (x (ex r)) (y (ex r)) z P fc (decode (width q T) u)
+        (er r) (be r) (L r) (exForm r) (exTests r) (heq ▸ onF) (hr.symm ▸ h)
+  have dG := natDegree_evalContact_le w W hw.le (evalZContact G z) P pd
+    (B6402WitnessRootLoad.specialize_degree w W G Gw z)
+  have vanish := B6407MixedRegular.zero_of_root_orders x _ n pow (dG.trans_lt load)
+  exact triEval_resultant_eq_zero F G 1 s slope.le Gs (by omega) z P onF vanish
+
+theorem capture_from_solution {w W WF s q T H J : ℕ}
+    (hw : 1< w) (hs : 1≤ s)
+    (x : I↪K) (y : I→ K[X]) (reg : R→ I) (ex : E→ I)
+    (k m b : I→ℕ) (br : R→ℕ) (be er : E→ℕ)
+    (mark : ∀ i,b i≠0 →
+      (∃ r : R,reg r=i ∧ br r=b i) ∨ (∃ r : E,ex r=i ∧ be r=b i))
+    (fc : KerDIdx w WF 1→ K[X]) (F : ContactPoly (Polynomial K))
+    (heq : F=∑ e,cC (fc e)*kerDBasisPoly e.1) (height : mixed q F≤ H)
+    (irr : Irreducible F) (slope : F.natDegree=1) (inv : contactDeriv F=0)
+    (quartic : (F.coeff 1).natDegree=4)
+    (ord : ∀ i,twOrdGE (localized (x i) (y i) fc) (k i))
+    (kreg : ∀ r,k (reg r)=2)
+    (regF : ∀ r,evalXAt (F.coeff 1) (x (reg r))≠0)
+    (u : Global K w W s q T) (v : Aux K m k s 1 q T H)
+    (proper : resultant F (source q T u) 1 s≠0)
+    (qcap : (resultant F (source q T u) 1 s).natDegree≤ J+4*s)
+    (primary : ∀ i,twOrdGE (localized (x i) (y i) (decode (width q T) u)-
+        localized (x i) (y i) fc*multiplier (decode (localWidth q (T-H)) (v i))) (m i))
+    (regTests : ∀ r,∀ l< br r,∀ j,2*m (reg r)+3*s≤2*l+j → j≤ J+4*s →
+      ((B6402RegularSystem.phi F (x (reg r)) (y (reg r)) u).coeff j).coeff (2*l)=0)
+    (L : E→ Fibre K)
+    (exForm : ∀ r,(localized (x (ex r)) (y (ex r)) fc).coeff 0=
+      (X:Fibre K)^(er r)*L r)
+    (exTests : ∀ r,remainderConditions (localized (x (ex r)) (y (ex r)) fc)
+      ((X:Fibre K)^(er r)) (L r) (be r) (B6402ExceptionalInterpolation.localSource (x (ex r)) (y (ex r)) u)) :
+    ∃ excluded : Finset K,excluded.card≤ Fintype.card R*H ∧
+      (∀ j a,(((resultant F (source q T u) 1 s).coeff j).coeff a).natDegree≤ T+s*H) ∧
+      (∀ i,OrdGE (resultant F (source q T u) 1 s) (x i) (y i) (resultantOrder (m i) (k i) s)) ∧
+      ∀ z∉excluded,∀ P : K[X],P.natDegree≤ w → evalContact (evalZContact F z) P=0 →
+        W<(∑ i,if P.eval (x i)=(y i).eval z then 2*m i else 2*b i) →
+        triEval (resultant F (source q T u) 1 s) z P=0 := by
+  have hw0 : 0< w := by omega
+  have testOrder (r : R) : 2*m (reg r)+3*s≤ resultantOrder (m (reg r)) (k (reg r)) s := by
+    rw [kreg r]
+    simp only [resultantOrder,show (2:ℕ)≠0 by decide,ite_eq_right,ite_false,show (2*2-1:ℕ)=3 from rfl,Nat.mul_comm s 3,le_refl]
+  have regForm (r : R) : ordinateHom (x (reg r)) (y (reg r)) (F.coeff 1)=
+      monomial 4 (B6402RegularWitness.quartic F (x (reg r))) := by
+    have h := ord (reg r)
+    rw [kreg r] at h
+    simpa only [B6402RegularWitness.top F _ _ quartic.le] using
+      B6402OrderTwoFibres.form hw0 (x (reg r)) (y (reg r)) fc F heq h slope inv quartic.le
+  exact capture_from_ordered_solution hw hs x y reg ex k m b br (fun r => m (reg r)) be er mark
+    fc F heq height irr slope inv quartic ord testOrder regForm regF
+    u v proper qcap primary regTests L exForm exTests
+
+end ProximityPrize.SubmissionBinaryLower.B6407MixedGradedShear
+end UnitOfMixedGradedCapture6407
 
 -- Source unit NativePlaneLabels6407.lean
 section UnitOfNativePlaneLabels6407
@@ -137,26 +296,26 @@ private theorem native_minor_exists (D : KerD45Data)
       _=0 := h j
   exact B6407QuarticPencil.zero_first_impossible D load ne cop syz
 
-private theorem coordinate_cap {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q)
+private theorem coordinate_cap {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q)
     (seed : wYZ q f.F≤1902) :
     ∀ e : KerDIdx wY f.WF 1,(f.fc e).natDegree≤1902 := by
   intro e
   by_cases nz : f.fc e=0
   · simp [nz]
-  have h := coord_wYZ_le_of_wYZ_ne (by decide : 0<wY) f.fc
+  have h := coord_wYZ_le_of_wYZ_ne (by decide : 0< wY) f.fc
     (show wYZ q (∑ e,cC (f.fc e)*kerDBasisPoly e.1)≤1902 by rw [←f.eq]; exact seed) e nz
   omega
 
 /-- On the tested determinant/fit branch, all escaping specializations come
 from one generic linear equation. Its cost and the minor drops are bounded
 independently of the number of witnesses. -/
-theorem remove_escapes {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
+theorem remove_escapes {u₀ u₁ : I→ K} {q : ℕ} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (seed : wYZ q f.F≤1902)
-    (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
+    (S : Finset K) (P : K→ K[X]) (Az : K→ Finset I)
     (d : ∀ z∈S,NativeAt f z (P z) (Az z))
     (detLoad : 3*f.WF-8*wY+1<2*(∑ i : I,KerD45Data.detOrd (f.k i)))
     (representative : ∃ (z : K) (hz : z∈S),2*(d z hz).D.W_F-6*wY+2<∑ i∈(d z hz).D.Az,2*(d z hz).D.k i)
-    (pd : ∀ z∈S,(P z).natDegree≤wY)
+    (pd : ∀ z∈S,(P z).natDegree≤ wY)
     (agree : ∀ z∈S,∀ i∈Az z,(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
     (bad : ∀ z∈S,BadOn6407 u₀ u₁ (Az z)) :
     ∃ E : Finset K,E.card≤20000000000*q ∧
@@ -260,7 +419,7 @@ theorem remove_escapes {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
   let E₀ := S.filter fun z => pZ.map (evalRingHom z)=0
   let E₁ := S.filter fun z => triEval Q z (P z)=0
   have ep : E₀.card≤2*1902 := card_evalZ_poly_eq_zero_le pZ pn pb S
-  have qp : 1≤q := by omega
+  have qp : 1≤ q := by omega
   have esc := B6407HybridP64.card_le_of_biPoly_pow u₀ u₁ q qp Q 1 (2*1902)
     (makeEscapeUZ_ne_zero pn) (makeEscapeUZ_natDegree_le pZ cZ bZ) (makeEscapeUZ_degZ_le pb cb bb)
     E₁ P Az (fun z hz => pd z (Finset.mem_filter.mp hz).1)
@@ -305,12 +464,12 @@ theorem remove_escapes {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
 /-- The actual fit set and low signed gap make the first-component test
 automatic. The order-three count may include larger orders. -/
 theorem fit_load_of_low_gap (D : KerD45Data) (upper : D.W_F<5872020)
-    (gap : B6401FactorBound.G_val D.W_F D.k D.Az<62001) :
+    (gap : B6401FactorBound.G_val D.W_F D.k D.Az<62401) :
     2*D.W_F-6*wY+2<∑ i∈D.Az,2*D.k i := by
   have g := B6401FactorBound.sum_2k_sub_1_le_G_val D.W_F D.k D.Az
   have h := D.hWF_lo
   have many := D.hAz_card
-  change 1479141≤D.Az.card at many
+  change 1479061≤ D.Az.card at many
   rw [Finset.sum_sub_distrib,Finset.sum_const] at g
   simp only [nsmul_eq_mul,Nat.cast_id,mul_one] at g
   have cast : ((∑ i∈D.Az,2*D.k i : ℕ):ℤ)=∑ i∈D.Az,2*(D.k i:ℤ) := by
@@ -320,13 +479,13 @@ theorem fit_load_of_low_gap (D : KerD45Data) (upper : D.W_F<5872020)
   norm_num [wY] at h g ⊢
   omega
 
-theorem remove_escapes_of_low_gap {u₀ u₁ : I→K} {q : ℕ} (hq : q=1 ∨ q=2)
+theorem remove_escapes_of_low_gap {u₀ u₁ : I→ K} {q : ℕ} (hq : q=1 ∨ q=2)
     (f : Model u₀ u₁ q) (seed : wYZ q f.F≤1902) (upper : f.WF<5872020)
-    (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
+    (S : Finset K) (P : K→ K[X]) (Az : K→ Finset I)
     (d : ∀ z∈S,NativeAt f z (P z) (Az z))
     (detLoad : 3*f.WF-8*wY+1<2*(∑ i : I,KerD45Data.detOrd (f.k i)))
-    (gap : ∀ z∈S,B6401FactorBound.G_val f.WF f.k (Az z)<62001)
-    (pd : ∀ z∈S,(P z).natDegree≤wY)
+    (gap : ∀ z∈S,B6401FactorBound.G_val f.WF f.k (Az z)<62401)
+    (pd : ∀ z∈S,(P z).natDegree≤ wY)
     (agree : ∀ z∈S,∀ i∈Az z,(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
     (bad : ∀ z∈S,BadOn6407 u₀ u₁ (Az z)) :
     ∃ E : Finset K,E.card≤20000000000*q ∧
@@ -369,10 +528,10 @@ local notation "I" => BinaryIRSProfile.Index
 abbrev escapeReserve (q : ℕ) := 20000000000*q
 
 
-private theorem widen {u₀ u₁ : I→K} {q : ℕ} {S E : Finset K}
-    {P : K→K[X]} {Az : K→Finset I} {cap total : ℕ}
+private theorem widen {u₀ u₁ : I→ K} {q : ℕ} {S E : Finset K}
+    {P : K→ K[X]} {Az : K→ Finset I} {cap total : ℕ}
     (p : FamilyPayment u₀ u₁ q (S\E) P Az cap)
-    (r : E.card+cap≤total) : FamilyPayment u₀ u₁ q S P Az total := by
+    (r : E.card+cap≤ total) : FamilyPayment u₀ u₁ q S P Az total := by
   classical
   obtain ⟨E',n,parts,cost,sub,cov,price,num⟩ := p
   refine ⟨E∪E',n,parts,cost,fun i => (sub i).trans Finset.sdiff_subset,?_,price,?_⟩
@@ -385,8 +544,8 @@ private theorem widen {u₀ u₁ : I→K} {q : ℕ} {S E : Finset K}
   · have h := Finset.card_union_le E E'
     omega
 
-private theorem small_payment {u₀ u₁ : I→K} {q : ℕ} {S : Finset K}
-    {P : K→K[X]} {Az : K→Finset I} {cap : ℕ} (h : S.card≤cap) :
+private theorem small_payment {u₀ u₁ : I→ K} {q : ℕ} {S : Finset K}
+    {P : K→ K[X]} {Az : K→ Finset I} {cap : ℕ} (h : S.card≤ cap) :
     FamilyPayment u₀ u₁ q S P Az cap := by
   exact ⟨S,0,Fin.elim0,Fin.elim0,fun i => Fin.elim0 i,Finset.subset_union_left,
     fun i => Fin.elim0 i,by simpa only [Finset.univ_eq_empty,Finset.sum_empty,add_zero] using h⟩
@@ -395,165 +554,6 @@ private theorem small_payment {u₀ u₁ : I→K} {q : ℕ} {S : Finset K}
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativeLabelAssembly
 end UnitOfNativeNonescapeProtocol6407
-
--- Source unit MixedGradedCapture6407.lean
-section UnitOfMixedGradedCapture6407
-set_option Elab.async false
-
-namespace ProximityPrize.SubmissionBinaryLower.B6407MixedGradedShear
-
-open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
-open B6402MixedDegree B6402SeedCoordinates B6402PrimarySystem B6402RegularSystem B6402FibreSlice
-open B6402ExceptionalSystem B6402ExceptionalFibres P64LineOrder BCHKSSubstitutionVanish
-open scoped BigOperators Classical
-set_option autoImplicit false
-set_option maxHeartbeats 2600000
-set_option maxRecDepth 5500
-set_option Elab.async false
-local notation (priority := high) "X" => Polynomial.X
-
-variable {K : Type} [Field K] [CharP K 2] {I R E : Type*} [Fintype I] [Fintype R]
-
-def resultantOrder (m k s : ℕ) : ℕ := if k=0 then 2*m-s else 2*m+s*(2*k-1)
-
-/-- Native capture for mixed primary and miss powers. Regular order-two
-misses use the tested slope resultant. Exceptional misses use the local
-polynomial remainder and can have a different exponent at each site. -/
-theorem capture_from_ordered_solution {w W WF s q T H J : ℕ}
-    (hw : 1<w) (hs : 1≤s)
-    (x : I↪K) (y : I→K[X]) (reg : R→I) (ex : E→I)
-    (k m b : I→ℕ) (br regularPrimary : R→ℕ) (be er : E→ℕ)
-    (mark : ∀ i,b i≠0 →
-      (∃ r : R,reg r=i ∧ br r=b i) ∨ (∃ r : E,ex r=i ∧ be r=b i))
-    (fc : KerDIdx w WF 1→K[X]) (F : ContactPoly (Polynomial K))
-    (heq : F=∑ e,cC (fc e)*kerDBasisPoly e.1) (height : mixed q F≤H)
-    (irr : Irreducible F) (slope : F.natDegree=1) (inv : contactDeriv F=0)
-    (quartic : (F.coeff 1).natDegree=4)
-    (ord : ∀ i,twOrdGE (localized (x i) (y i) fc) (k i))
-    (testOrder : ∀ r,2*regularPrimary r+3*s≤resultantOrder (m (reg r)) (k (reg r)) s)
-    (regForm : ∀ r,ordinateHom (x (reg r)) (y (reg r)) (F.coeff 1)=
-      monomial 4 (B6402RegularWitness.quartic F (x (reg r))))
-    (regF : ∀ r,evalXAt (F.coeff 1) (x (reg r))≠0)
-    (u : Global K w W s q T) (v : Aux K m k s 1 q T H)
-    (proper : resultant F (source q T u) 1 s≠0)
-    (qcap : (resultant F (source q T u) 1 s).natDegree≤J+4*s)
-    (primary : ∀ i,twOrdGE (localized (x i) (y i) (decode (width q T) u)-
-        localized (x i) (y i) fc*multiplier (decode (localWidth q (T-H)) (v i))) (m i))
-    (regTests : ∀ r,∀ l<br r,∀ j,2*regularPrimary r+3*s≤2*l+j → j≤J+4*s →
-      ((B6402RegularSystem.phi F (x (reg r)) (y (reg r)) u).coeff j).coeff (2*l)=0)
-    (L : E→Fibre K)
-    (exForm : ∀ r,(localized (x (ex r)) (y (ex r)) fc).coeff 0=
-      (X:Fibre K)^(er r)*L r)
-    (exTests : ∀ r,remainderConditions (localized (x (ex r)) (y (ex r)) fc)
-      ((X:Fibre K)^(er r)) (L r) (be r) (B6402ExceptionalInterpolation.localSource (x (ex r)) (y (ex r)) u)) :
-    ∃ excluded : Finset K,excluded.card≤Fintype.card R*H ∧
-      (∀ j a,(((resultant F (source q T u) 1 s).coeff j).coeff a).natDegree≤T+s*H) ∧
-      (∀ i,OrdGE (resultant F (source q T u) 1 s) (x i) (y i) (resultantOrder (m i) (k i) s)) ∧
-      ∀ z∉excluded,∀ P : K[X],P.natDegree≤w → evalContact (evalZContact F z) P=0 →
-        W<(∑ i,if P.eval (x i)=(y i).eval z then 2*m i else 2*b i) →
-        triEval (resultant F (source q T u) 1 s) z P=0 := by
-  classical
-  let G := source q T u
-  let Q := resultant F G 1 s
-  have hw0 : 0<w := by omega
-  obtain ⟨Gi,Gs,Gw,Gz⟩ := source_bounds hw0 u
-  have Ftop : F.coeff 1≠0 := by rw [←slope,coeff_natDegree]; exact leadingCoeff_ne_zero.mpr irr.ne_zero
-  have ordR (i : I) : OrdGE Q (x i) (y i) (resultantOrder (m i) (k i) s) := by
-    change OrdGE (resultant F G 1 s) (x i) (y i) _
-    rw [heq]
-    have p := ordGE_resultant_deg1_ge hw0 hs (x i) (y i) fc (decode (width q T) u)
-      (decode (localWidth q (T-H)) (v i)) (heq ▸ Ftop) (ord i) (primary i)
-    simpa only [G,source,resultantOrder] using p
-  have regOrd (r : R) : OrdGE Q (x (reg r)) (y (reg r)) (2*regularPrimary r+3*s) := by
-    intro a j small
-    exact ordR (reg r) a j (small.trans_le (testOrder r))
-  obtain ⟨excluded,count,safe⟩ := B6402RegularExceptions.excluded F q H height
-    (fun r : R => x (reg r)) Finset.univ
-    (fun r _ => B6402RegularExceptions.nonzero_quartic F _ _ (regF r) (regForm r))
-  have loc (r : R) : C ((X:(Polynomial K)[X])-C (C (x (reg r))))^(2*br r)∣Q := by
-    apply B6402RegularLocator.regular_locator F G (x (reg r)) (y (reg r)) (regularPrimary r) (br r) s J
-      slope.le Gs inv Gi _ qcap (regOrd r) (regTests r)
-    rintro ⟨a,h⟩
-    exact regF r (by simp [evalXAt,h])
-  have zcap (j a : ℕ) : ((Q.coeff j).coeff a).natDegree≤T+s*H := by
-    apply natDegree_le_iff_coeff_eq_zero.mpr
-    intro n hn
-    by_contra ne
-    have h := B6402RegularSystem.resultant_weight F G q H T s height Gz a j n ne
-    simp only [Nat.zero_mul,Nat.zero_add,Nat.one_mul] at h
-    omega
-  refine ⟨excluded,by simpa only [Finset.card_univ] using count,zcap,ordR,?_⟩
-  intro z hz P pd onF load
-  let n (i : I) := if P.eval (x i)=(y i).eval z then 2*m i else 2*b i
-  have pow (i : I) : (X-C (x i))^(n i)∣evalContact (evalZContact G z) P := by
-    by_cases h : P.eval (x i)=(y i).eval z
-    · simp only [n,ite_eq_left h]
-      exact B6402WitnessRootLoad.fitted (x i) (y i) z P fc (decode (width q T) u)
-        (multiplier (decode (localWidth q (T-H)) (v i))) (m i) (primary i) (heq ▸ onF) h
-    simp only [n,ite_eq_right h]
-    by_cases d : b i=0
-    · simp [d]
-    rcases mark i d with ⟨r,hr,dR⟩|⟨r,hr,dE⟩
-    · have dep : br r=b (reg r) := dR.trans (congrArg b hr).symm
-      rw [←hr,←dep]
-      exact B6402RegularWitness.regular_miss F G (x (reg r)) (y (reg r)) z P s (br r)
-        slope.le Gs onF (regForm r) (safe z hz r (Finset.mem_univ _)) (hr.symm ▸ h) (loc r)
-    · have dep : be r=b (ex r) := dE.trans (congrArg b hr).symm
-      rw [←hr,←dep]
-      exact B6402MissWitness.exceptional_miss (x (ex r)) (y (ex r)) z P fc (decode (width q T) u)
-        (er r) (be r) (L r) (exForm r) (exTests r) (heq ▸ onF) (hr.symm ▸ h)
-  have dG := natDegree_evalContact_le w W hw.le (evalZContact G z) P pd
-    (B6402WitnessRootLoad.specialize_degree w W G Gw z)
-  have vanish := B6407MixedRegular.zero_of_root_orders x _ n pow (dG.trans_lt load)
-  exact triEval_resultant_eq_zero F G 1 s slope.le Gs (by omega) z P onF vanish
-
-theorem capture_from_solution {w W WF s q T H J : ℕ}
-    (hw : 1<w) (hs : 1≤s)
-    (x : I↪K) (y : I→K[X]) (reg : R→I) (ex : E→I)
-    (k m b : I→ℕ) (br : R→ℕ) (be er : E→ℕ)
-    (mark : ∀ i,b i≠0 →
-      (∃ r : R,reg r=i ∧ br r=b i) ∨ (∃ r : E,ex r=i ∧ be r=b i))
-    (fc : KerDIdx w WF 1→K[X]) (F : ContactPoly (Polynomial K))
-    (heq : F=∑ e,cC (fc e)*kerDBasisPoly e.1) (height : mixed q F≤H)
-    (irr : Irreducible F) (slope : F.natDegree=1) (inv : contactDeriv F=0)
-    (quartic : (F.coeff 1).natDegree=4)
-    (ord : ∀ i,twOrdGE (localized (x i) (y i) fc) (k i))
-    (kreg : ∀ r,k (reg r)=2)
-    (regF : ∀ r,evalXAt (F.coeff 1) (x (reg r))≠0)
-    (u : Global K w W s q T) (v : Aux K m k s 1 q T H)
-    (proper : resultant F (source q T u) 1 s≠0)
-    (qcap : (resultant F (source q T u) 1 s).natDegree≤J+4*s)
-    (primary : ∀ i,twOrdGE (localized (x i) (y i) (decode (width q T) u)-
-        localized (x i) (y i) fc*multiplier (decode (localWidth q (T-H)) (v i))) (m i))
-    (regTests : ∀ r,∀ l<br r,∀ j,2*m (reg r)+3*s≤2*l+j → j≤J+4*s →
-      ((B6402RegularSystem.phi F (x (reg r)) (y (reg r)) u).coeff j).coeff (2*l)=0)
-    (L : E→Fibre K)
-    (exForm : ∀ r,(localized (x (ex r)) (y (ex r)) fc).coeff 0=
-      (X:Fibre K)^(er r)*L r)
-    (exTests : ∀ r,remainderConditions (localized (x (ex r)) (y (ex r)) fc)
-      ((X:Fibre K)^(er r)) (L r) (be r) (B6402ExceptionalInterpolation.localSource (x (ex r)) (y (ex r)) u)) :
-    ∃ excluded : Finset K,excluded.card≤Fintype.card R*H ∧
-      (∀ j a,(((resultant F (source q T u) 1 s).coeff j).coeff a).natDegree≤T+s*H) ∧
-      (∀ i,OrdGE (resultant F (source q T u) 1 s) (x i) (y i) (resultantOrder (m i) (k i) s)) ∧
-      ∀ z∉excluded,∀ P : K[X],P.natDegree≤w → evalContact (evalZContact F z) P=0 →
-        W<(∑ i,if P.eval (x i)=(y i).eval z then 2*m i else 2*b i) →
-        triEval (resultant F (source q T u) 1 s) z P=0 := by
-  have hw0 : 0<w := by omega
-  have testOrder (r : R) : 2*m (reg r)+3*s≤resultantOrder (m (reg r)) (k (reg r)) s := by
-    rw [kreg r]
-    simp only [resultantOrder,show (2:ℕ)≠0 by decide,ite_eq_right,ite_false,show (2*2-1:ℕ)=3 from rfl,Nat.mul_comm s 3,le_refl]
-  have regForm (r : R) : ordinateHom (x (reg r)) (y (reg r)) (F.coeff 1)=
-      monomial 4 (B6402RegularWitness.quartic F (x (reg r))) := by
-    have h := ord (reg r)
-    rw [kreg r] at h
-    simpa only [B6402RegularWitness.top F _ _ quartic.le] using
-      B6402OrderTwoFibres.form hw0 (x (reg r)) (y (reg r)) fc F heq h slope inv quartic.le
-  exact capture_from_ordered_solution hw hs x y reg ex k m b br (fun r => m (reg r)) be er mark
-    fc F heq height irr slope inv quartic ord testOrder regForm regF
-    u v proper qcap primary regTests L exForm exTests
-
-end ProximityPrize.SubmissionBinaryLower.B6407MixedGradedShear
-end UnitOfMixedGradedCapture6407
 
 -- Source unit H16TotalProfiles6407.lean
 section UnitOfH16TotalProfiles6407
@@ -581,23 +581,23 @@ set_option Elab.async false
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 
-noncomputable def regular {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) : Finset I :=
+noncomputable def regular {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) : Finset I :=
   Finset.univ.filter fun i => f.k i=2 ∧ ¬ exceptional f i
 
-noncomputable def three {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) : Finset I :=
+noncomputable def three {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) : Finset I :=
   Finset.univ.filter fun i => f.k i=3
 
-noncomputable def weight {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) : ℕ :=
+noncomputable def weight {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) : ℕ :=
   2*(2891*A+234*(regular f).card+1484*(three f).card)-1
 
-noncomputable def primaryDepth {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (i : I) : ℕ :=
+noncomputable def primaryDepth {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) (i : I) : ℕ :=
   2891+(if i∈regular f then 234 else 0)+(if i∈three f then 1484 else 0)
 
-noncomputable def missDepth {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (i : I) : ℕ :=
+noncomputable def missDepth {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) (i : I) : ℕ :=
   if i∈regular f then 234 else 0
 
 /-- The dimension inequality for the native mixed total-degree ticket. -/
-def Surplus {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) : Prop :=
+def Surplus {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) : Prop :=
   let H := mixed q f.F
   let T := 54110776*q
   (∑ i,Fintype.card (Seeds (primaryDepth f i) 646 q T))+
@@ -634,17 +634,17 @@ local notation "I" => BinaryIRSProfile.Index
 
 open B6407MixedTotal (regular three)
 
-noncomputable def weight {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) : ℕ :=
+noncomputable def weight {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) : ℕ :=
   2*(3000*A+80*(regular f).card+1050*(three f).card)-1
 
-noncomputable def primaryDepth {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (i : I) : ℕ :=
+noncomputable def primaryDepth {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) (i : I) : ℕ :=
   3000+(if i∈regular f then 80 else 0)+(if i∈three f then 1050 else 0)
 
-noncomputable def missDepth {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (i : I) : ℕ :=
+noncomputable def missDepth {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) (i : I) : ℕ :=
   if i∈regular f then 80 else 0
 
 /-- The dimension inequality for the native mixed total-degree ticket (P64 64.08). -/
-def Surplus {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) : Prop :=
+def Surplus {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) : Prop :=
   let H := mixed q f.F
   let T := 900000000*q
   (∑ i,Fintype.card (Seeds (primaryDepth f i) 520 q T))+
@@ -677,14 +677,14 @@ set_option maxRecDepth 5200
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 
-noncomputable def exceptionalCount {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) : ℕ :=
+noncomputable def exceptionalCount {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) : ℕ :=
   count f.k 2-(regular f).card
 
 noncomputable def nativeExceptional (D : KerD45Data) : ℕ :=
   (Finset.univ.filter fun i : I => D.k i=2 ∧
     D.f1.map (evalRingHom (BinaryIRSProfile.domain i))=0).card
 
-theorem exceptional_eq_native {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
+theorem exceptional_eq_native {u₀ u₁ : I→ K} {q : ℕ} {f : Model u₀ u₁ q}
     {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az) :
     exceptionalCount f=nativeExceptional d.D := by
   classical
@@ -879,12 +879,12 @@ def Route.point (t : Route) (G J W R T v : ℤ) : Prop :=
   match t with
   | .product => R+T-(R+T)%2 ≤ v
   | .quotient => (R+T)%2=0 ∧ G-G%2 ≤ v
-  | .even => W%2=0 ∧ (R+T)%2=0 ∧ ∃ U : ℤ, 2*U=R-T ∧ T+U-U%2≤v
+  | .even => W%2=0 ∧ (R+T)%2=0 ∧ ∃ U : ℤ, 2*U=R-T ∧ T+U-U%2≤ v
   | .fourth => W%2=0 ∧ (R+T)%2=0 ∧ (R-T)%4=0 ∧ v=R ∧ G%4=0 ∧ (W-2*R)%4=0 ∧ (G+J-2*R)%4=0
   | .root41 => W%2=0 ∧ (R-T)%4=0 ∧ G%2=0 ∧ G-G%4 ≤ v
   | .tilt41 => W%2=0 ∧ (R-T)%4=0 ∧ G%4=0 ∧
       ∃ ξ ψ : ℤ, 2*ξ=W-2*R ∧ 2*ψ=G+J-2*R ∧
-        T-ψ%2≤v ∧ T+ξ-ξ%2-ψ≤v
+        T-ψ%2≤ v ∧ T+ξ-ξ%2-ψ≤ v
   | .logarithm => G%2=0 ∧ W-W%2-J-G ≤ v ∧ -(J%2) ≤ v
 
 theorem flat_order {v : E} (vn : v ≠ 0) (d : ∂ v = 0) (x : F) :
@@ -895,9 +895,9 @@ theorem flat_order {v : E} (vn : v ≠ 0) (d : ∂ v = 0) (x : F) :
 /-- The locator has a high fourth-power part. After peeling it from
 the square root of the first quotient, the derivative pays only the low degree. -/
 private theorem derivative_root41 {g ν V : E} {u : ℤ}
-    (gu : g+ν≠0 → deg (g+ν)≤u) (u0 : 0≤u)
+    (gu : g+ν≠0 → deg (g+ν)≤ u) (u0 : 0≤ u)
     (low : ∃ h : E, deg (ν+h^4)<4) (ve : g=V^2) (dv : ∂ V≠0) :
-    deg ((∂ V)^2)≤u+3 := by
+    deg ((∂ V)^2)≤ u+3 := by
   obtain ⟨h,hh⟩ := low
   let L := V+h^2
   have dl : ∂ L=∂ V := by unfold L; rw [rationalDerivative_add,rationalDerivative_square,add_zero]
@@ -907,7 +907,7 @@ private theorem derivative_root41 {g ν V : E} {u : ℤ}
   have form : L^2=(g+ν)+(ν+h^4) := by
     unfold L
     rw [add_pow_char _ _ 2,←pow_mul,←ve,add_assoc,←add_assoc ν,CharTwo.add_self_eq_zero,zero_add]
-  have cap : deg (L^2)≤u+3 := by
+  have cap : deg (L^2)≤ u+3 := by
     have n := pow_ne_zero 2 ln
     rw [form] at n ⊢
     exact cap_add (fun z => by have := gu z; omega) (fun _ => by omega) n
@@ -921,8 +921,8 @@ private theorem fourth_split41 (R T ν g J r w : E) (n u : ℤ)
     (tn : T≠0) (gn : g≠0) (jn : J≠0) (wn : w≠0)
     (rn : R≠0) (r0 : r≠0) (ro : ∀ x : F,ord x r=ord x R)
     (eq : w = r^2+g*J) (low : ∃ h : E, deg (ν+h^4)<4)
-    (gu : g+ν≠0 → deg (g+ν)≤u) (u0 : 0≤u)
-    (td : 4*deg T≤n) (dg : ∂ g=0) (dw : ∂ w=0)
+    (gu : g+ν≠0 → deg (g+ν)≤ u) (u0 : 0≤ u)
+    (td : 4*deg T≤ n) (dg : ∂ g=0) (dw : ∂ w=0)
     (flat : ∀ x : F, (ord x R-ord x T)%4=0) :
     ∃ (t : Route) (v : E), v ≠ 0 ∧ deg v ≤ t.cap (n/2+2*deg T) u (deg R) ∧
       ∀ x : F, t.point (ord x g) (ord x J) (ord x w) (ord x R) (ord x T) (ord x v) := by
@@ -995,7 +995,7 @@ theorem geometry (R T ν g J r w : E) (n u : ℤ)
     (dν : ∂ ν ≠ 0 → deg (∂ ν) ≤ 0) (dg : ∂ g ≠ 0 → deg (∂ g) ≤ u)
     (td : 4*deg T ≤ n) (rd : R+ν*T = 0 ∨ 4*deg (R+ν*T) ≤ n)
     (low : ∃ h : E, deg (ν+h^4) < 4)
-    (gu : g+ν≠0 → deg (g+ν)≤u) (u0 : 0≤u)
+    (gu : g+ν≠0 → deg (g+ν)≤ u) (u0 : 0≤ u)
     (r0 : r≠0) (ro : ∀ x : F,ord x r=ord x R) :
     ∃ (t : Route) (v : E), v ≠ 0 ∧ deg v ≤ t.cap (n/2+2*deg T) u (deg R) ∧
       ∀ x : F, t.point (ord x g) (ord x J) (ord x w) (ord x R) (ord x T) (ord x v) := by
@@ -1117,16 +1117,16 @@ theorem beta_level_zero_excess_root_budget [IsAlgClosed F] (d e : F[X])
   rw [Finset.sum_add_distrib,Finset.sum_const,Nat.nsmul_eq_mul,mul_one,
     sum_multiplicities_eq_degree d roots Finset.Subset.rfl] at s
   have b := sum_multiplicities_le_degree (d*e).derivative roots
-  change d.natDegree≤roots.card+_
+  change d.natDegree≤ roots.card+_
   omega
 
 /-- Removing the locator's large Frobenius power bounds the derivative
 of the reduced ratio at the corresponding beta level. -/
 theorem beta_level_derivative_cap (j : ℕ) (M low high d e Mn : F[X])
-    (small : 0<low.natDegree ∧ low.natDegree<2^j) (en : e≠0)
+    (small : 0< low.natDegree ∧ low.natDegree<2^j) (en : e≠0)
     (linear : high.derivative.natDegree≤0) (split : M=low+high^(2^j))
     (source : Mn=M*e^(2^j)+d^(2^j)) :
-    (d*e).derivative.natDegree≤e.natDegree+Mn.natDegree/(2^j) := by
+    (d*e).derivative.natDegree≤ e.natDegree+Mn.natDegree/(2^j) := by
   let P := d+high*e
   have pos : 0<(2:ℕ)^j := by positivity
   have lo : low≠0 := fun z => (Nat.ne_of_gt small.1) (by rw [z,natDegree_zero])
@@ -1137,7 +1137,7 @@ theorem beta_level_derivative_cap (j : ℕ) (M low high d e Mn : F[X])
     unfold P
     rw [add_pow_char_pow _ _ 2 j,mul_pow]
     ring
-  have pd : 2^j*P.natDegree≤Mn.natDegree ∧ 2^j*e.natDegree≤Mn.natDegree := by
+  have pd : 2^j*P.natDegree≤ Mn.natDegree ∧ 2^j*e.natDegree≤ Mn.natDegree := by
     have pd := natDegree_pow P (2^j)
     have ne : (low*e^(2^j)).natDegree≠(P^(2^j)).natDegree := by
       intro eq
@@ -1151,25 +1151,25 @@ theorem beta_level_derivative_cap (j : ℕ) (M low high d e Mn : F[X])
     · have lt : (low*e^(2^j)).natDegree<(P^(2^j)).natDegree := by omega
       rw [natDegree_add_eq_right_of_natDegree_lt lt]
       omega
-  have pCap : P.natDegree≤Mn.natDegree/(2^j) := (Nat.le_div_iff_mul_le pos).mpr (by simpa only [mul_comm] using pd.1)
-  have eCap : e.natDegree≤Mn.natDegree/(2^j) := (Nat.le_div_iff_mul_le pos).mpr (by simpa only [mul_comm] using pd.2)
+  have pCap : P.natDegree≤ Mn.natDegree/(2^j) := (Nat.le_div_iff_mul_le pos).mpr (by simpa only [mul_comm] using pd.1)
+  have eCap : e.natDegree≤ Mn.natDegree/(2^j) := (Nat.le_div_iff_mul_le pos).mpr (by simpa only [mul_comm] using pd.2)
   have eq : (d*e).derivative=high.derivative*e^2+(P*e).derivative := by
     have exp : P*e=d*e+high*e^2 := by unfold P; ring
     rw [exp,derivative_add,derivative_mul (f:=high),derivative_square,mul_zero,add_zero]
     linear_combination -CharTwo.two_eq_zero (R := F[X])*high.derivative*e^2
   have h : (high.derivative*e^2).natDegree≤2*e.natDegree := by
     exact natDegree_mul_le.trans (by rw [natDegree_pow]; omega)
-  have t : (P*e).derivative.natDegree≤P.natDegree+e.natDegree :=
+  have t : (P*e).derivative.natDegree≤ P.natDegree+e.natDegree :=
     (natDegree_derivative_le (P*e)).trans ((Nat.sub_le _ _).trans natDegree_mul_le)
   have sum := natDegree_add_le (high.derivative*e^2) (P*e).derivative
   rw [←eq] at sum
   omega
 
 theorem beta_level_zero_derivative_cap (M low high d e Mn : F[X])
-    (small : 0<low.natDegree ∧ low.natDegree<8) (en : e≠0)
+    (small : 0< low.natDegree ∧ low.natDegree<8) (en : e≠0)
     (linear : high.derivative.natDegree≤0) (split : M=low+high^8)
     (source : Mn=M*e^8+d^8) :
-    (d*e).derivative.natDegree≤e.natDegree+Mn.natDegree/8 :=
+    (d*e).derivative.natDegree≤ e.natDegree+Mn.natDegree/8 :=
   beta_level_derivative_cap 3 M low high d e Mn small en linear split source
 
 section Native
@@ -1181,22 +1181,22 @@ local notation "K" => BinaryIRSProfile.Field
 
 /-- Split the actual additive locator at exponent eight. The low summand
 contains its nonzero linear term, and the high root is still linearized. -/
-theorem linearized_power_split [PerfectRing F 2] (j : ℕ) (jp : 0<j) (M : F[X])
+theorem linearized_power_split [PerfectRing F 2] (j : ℕ) (jp : 0< j) (M : F[X])
     (linearized : ∀ n : ℕ, M.coeff n≠0 → ∃ j : ℕ, n=2^j) (lc : M.coeff 1≠0) :
-    ∃ low high : F[X], 0<low.natDegree ∧ low.natDegree<2^j ∧ high.derivative.natDegree≤0 ∧
+    ∃ low high : F[X], 0< low.natDegree ∧ low.natDegree<2^j ∧ high.derivative.natDegree≤0 ∧
       M=low+high^(2^j) := by
   have jp' : 0 < (2:ℕ)^j := by positivity
   have jt : 1 < (2:ℕ)^j := Nat.one_lt_pow (Nat.ne_of_gt jp) (by decide)
   let small := M.support.filter (fun n => n<2^j)
-  let large := M.support.filter (fun n => 2^j≤n)
+  let large := M.support.filter (fun n => 2^j≤ n)
   let co (n : ℕ) := ((frobeniusEquiv F 2).symm^[j]) (M.coeff n)
   let low := ∑ n∈small, monomial n (M.coeff n)
   let high := ∑ n∈large, monomial (n/(2^j)) (co n)
   have power (n : ℕ) (hn : n∈large) : ∃ k : ℕ, n=2^j*2^k := by
-    change n∈M.support.filter (fun n => 2^j≤n) at hn
+    change n∈M.support.filter (fun n => 2^j≤ n) at hn
     obtain ⟨hn,ge⟩ := Finset.mem_filter.mp hn
     obtain ⟨k,nform⟩ := linearized n (mem_support_iff.mp hn)
-    have kge : j≤k := by
+    have kge : j≤ k := by
       by_contra! small
       rw [nform] at ge
       exact (not_le_of_gt (pow_lt_pow_right₀ (by decide : 1<(2:ℕ)) small)) ge
@@ -1218,7 +1218,7 @@ theorem linearized_power_split [PerfectRing F 2] (j : ℕ) (jp : 0<j) (M : F[X])
     · intro n _ hn
       rw [coeff_monomial,Finsupp.single_eq_of_ne hn.symm]
     · exact fun h => (h hasLow).elim
-  have lowPos : 0<low.natDegree := by
+  have lowPos : 0< low.natDegree := by
     by_contra! ld
     have e := natDegree_le_iff_coeff_eq_zero.mp ld 1 (by decide)
     exact lc (oneCoeff.symm.trans e)
@@ -1250,7 +1250,7 @@ theorem linearized_power_split [PerfectRing F 2] (j : ℕ) (jp : 0<j) (M : F[X])
     rw [monomial_pow,ex,coeffPow]
   have apart : Disjoint small large := Finset.disjoint_left.mpr (fun n a b => by
     change n∈M.support.filter (fun n => n<2^j) at a
-    change n∈M.support.filter (fun n => 2^j≤n) at b
+    change n∈M.support.filter (fun n => 2^j≤ n) at b
     have lo := (Finset.mem_filter.mp a).2
     have hi := (Finset.mem_filter.mp b).2
     omega)
@@ -1270,20 +1270,20 @@ theorem linearized_power_split [PerfectRing F 2] (j : ℕ) (jp : 0<j) (M : F[X])
   exact M.sum_monomial_eq.symm
 
 theorem native_locator_eighth_split : ∃ low high : K[X],
-    0<low.natDegree ∧ low.natDegree<8 ∧ high.derivative.natDegree≤0 ∧ Ndom=low+high^8 := by
+    0< low.natDegree ∧ low.natDegree<8 ∧ high.derivative.natDegree≤0 ∧ Ndom=low+high^8 := by
   obtain ⟨linearized,lc⟩ := subDomPoly_linearized_and_coeff1 21 le_rfl
   rw [subDomPoly_21] at linearized lc
   exact linearized_power_split 3 (by decide) Ndom linearized lc
 
-theorem native_locator_power_split (j : ℕ) (jp : 0<j) : ∃ low high : K[X],
-    0<low.natDegree ∧ low.natDegree<2^j ∧ high.derivative.natDegree≤0 ∧ Ndom=low+high^(2^j) := by
+theorem native_locator_power_split (j : ℕ) (jp : 0< j) : ∃ low high : K[X],
+    0< low.natDegree ∧ low.natDegree<2^j ∧ high.derivative.natDegree≤0 ∧ Ndom=low+high^(2^j) := by
   obtain ⟨linearized,lc⟩ := subDomPoly_linearized_and_coeff1 21 le_rfl
   rw [subDomPoly_21] at linearized lc
   exact linearized_power_split j jp Ndom linearized lc
 
 theorem native_beta_level_zero_derivative_cap (d e Mn : K[X]) (en : e≠0)
     (source : Mn=Ndom*e^8+d^8) :
-    (d*e).derivative.natDegree≤e.natDegree+Mn.natDegree/8 := by
+    (d*e).derivative.natDegree≤ e.natDegree+Mn.natDegree/8 := by
   obtain ⟨low,high,lo,hi,hd,m⟩ := native_locator_eighth_split
   exact beta_level_zero_derivative_cap Ndom low high d e Mn ⟨lo,hi⟩ en hd m source
 

@@ -27,7 +27,7 @@ theorem negative_far47 (data : A.TerminalData B r) (x : L) (m : ℤ)
     let w := G-n.firstDirection
     let Kx := n.determinantRoot
     let u := 2*n.terminalDenominator+n.finalSource
-    0<G → Kx-u+w<0 → n.leading+2*G≤Kx+2*w ∨ 2*G+u-kind.lowAllowance≤2*Kx+2*w := by
+    0< G → Kx-u+w<0 → n.leading+2*G≤ Kx+2*w ∨ 2*G+u-kind.lowAllowance≤2*Kx+2*w := by
   intro n G w Kx u gp h
   have hz : n.secondDenominator=0 := by
     rcases pr.coprime_second with z|z

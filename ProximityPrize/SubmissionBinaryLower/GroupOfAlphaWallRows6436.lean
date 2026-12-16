@@ -611,9 +611,9 @@ theorem simple_all {A f : F} (hu : u≠0) (us : p.ord u=1) (hg : g s u≠0)
     rw [p.mul (pow_ne_zero 2 hu) (pow_ne_zero 2 hg),p.pow hu,p.pow hg]
     omega
   have base := standard p s u hu us (1-p.ord f) (Or.inr go.ge)
-  have princ (lo : 3≤p.ord f) (hi : p.ord f≤5) :=
+  have princ (lo : 3≤ p.ord f) (hi : p.ord f≤5) :=
     principal p s u hu us (1-p.ord f) (Or.inr go.ge) (by omega) (by omega)
-  have nr (h : p.ord f=0) (e : 1≤p.ord (f+1)) :=
+  have nr (h : p.ord f=0) (e : 1≤ p.ord (f+1)) :=
     near p s u hu us (p.ord (f+1)) (by
       have z : g s u+u = u*(f+1)/f := by rw [hf]; field_simp; ring
       rw [z]
@@ -623,7 +623,7 @@ theorem simple_all {A f : F} (hu : u≠0) (us : p.ord u=1) (hg : g s u≠0)
   refine ⟨?_,?_,fun a b => (s6 b).2 a⟩
   · intro nz
     have v := (p1 _ base.1).resolve_left nz
-    have pc (lo : 3≤p.ord f) (hi : p.ord f≤5) :=
+    have pc (lo : 3≤ p.ord f) (hi : p.ord f≤5) :=
       (p1 _ (princ lo hi).1).resolve_left nz
     refine ⟨by omega,by omega,by omega,fun _ => ⟨?_,?_,?_,?_,?_⟩⟩
     · intro h; have := pc (by omega) (by omega); omega
@@ -637,7 +637,7 @@ theorem simple_all {A f : F} (hu : u≠0) (us : p.ord u=1) (hg : g s u≠0)
       · have := (p1 _ ((nr h (by omega)).2.2.2 x).1).resolve_left nz; omega
   · intro zero nz
     have v := (p2 _ base.2).resolve_left nz
-    have pc (lo : 3≤p.ord f) (hi : p.ord f≤5) :=
+    have pc (lo : 3≤ p.ord f) (hi : p.ord f≤5) :=
       (p2 _ ((princ lo hi).2 zero ns)).resolve_left nz
     refine ⟨by omega,by omega,by omega,fun _ => ⟨?_,?_,?_,?_⟩⟩
     · intro h; have := pc (by omega) (by omega); split_ifs at this <;> omega
@@ -746,7 +746,7 @@ theorem normalized_lowers (hu : u≠0) (hg : g s u≠0)
 
 theorem global39 {t : F} (hc : Coordinate d t) (ht : t≠0) (htv : p.ord t= -1)
     (hu : e*u=J) (un : u≠0) (hg : g s u≠0) (u0 : p.ord u ≤ 0) {P z : ℤ}
-    (hz : 2*z≤P) (z0 : 0≤z) (den : p.lb e (-z))
+    (hz : 2*z≤ P) (z0 : 0≤ z) (den : p.lb e (-z))
     (a : p.lb (e*d.d1 J+J*d.d1 e) (-P)) (b : p.lb (e*d.d2 J+J*d.d2 e) (-P))
     (c : p.lb (e*d.d3 J+J*d.d3 e) (-P)) (r : p.lb (e*d.d4 J+J*d.d4 e) (-P)) :
     let A := e*d.d1 J+J*d.d1 e
@@ -902,13 +902,13 @@ theorem finite39 {t : F} (hc : Coordinate d t) (ht : t≠0) (htv : p.ord t=1)
     (hu : e*u=J) (un : u≠0) (du : d.d1 u≠0) (hg : g s u≠0)
     {f : F} (hf : u/g s u=f) (ns : ∀ z : F, z^2≠u)
     (hn : e*d.d1 J+J*d.d1 e≠0) {m z : ℤ}
-    (hm : 0≤m) (hz : 0≤z) (eo : p.ord e=z) (uo : p.ord u=m-z)
-    (a : 0≤p.ord (e*d.d1 J+J*d.d1 e)) (am : m-1≤p.ord (e*d.d1 J+J*d.d1 e))
+    (hm : 0≤ m) (hz : 0≤ z) (eo : p.ord e=z) (uo : p.ord u=m-z)
+    (a : 0≤ p.ord (e*d.d1 J+J*d.d1 e)) (am : m-1≤ p.ord (e*d.d1 J+J*d.d1 e))
     (b : p.lb (num2 d J e) 0) (c : p.lb (num3 d J e) 0) (r : p.lb (num4 d J e) 0)
     (mm : m≠1) (ν : ℤ) :
     let A := e*d.d1 J+J*d.d1 e
     (psiV s u A≠0 → Trial.Local .psi m (p.ord f) ν (p.ord (psiV s u A)-6*z) ∧
-      (m=0 → 0<z → min 0 (p.ord f)≤p.ord (psiV s u A)-6*z)) ∧
+      (m=0 → 0< z → min 0 (p.ord f)≤ p.ord (psiV s u A)-6*z)) ∧
     (auxV s u A≠0 → Trial.Local .aux m (p.ord f) ν (p.ord (auxV s u A))) := by
   let A := e*d.d1 J+J*d.d1 e
   have ac : p.lb A (p.ord A) := Or.inr (le_refl _)
@@ -927,7 +927,7 @@ theorem finite39 {t : F} (hc : Coordinate d t) (ht : t≠0) (htv : p.ord t=1)
     obtain ⟨l1,l2,l3,l4⟩ := jet_lowers s u d J e p hu hg ac b c r den a1 a2 a3 a4
       (j₁:= -1) (j₂:= -2) (j₃:= -3) (j₄:= -4) (by omega)
     exact normalized_lowers s u A p un hg ac (ac.div un) fv l1 l2 l3 l4 (by omega)
-  have strong (m1 : 1≤p.ord A) :
+  have strong (m1 : 1≤ p.ord A) :
       p.lb (psiV s u A) (min 0 (p.ord f)-2) ∧ p.lb (auxV s u A) (-2) := by
     obtain ⟨l1,l2,l3,l4⟩ := jet_lowers s u d J e p hu hg ac b c r den a1 a2 a3 a4
       (j₁:= -1) (j₂:= -1) (j₃:= -2) (j₄:= -1) (by omega)
@@ -936,10 +936,10 @@ theorem finite39 {t : F} (hc : Coordinate d t) (ht : t≠0) (htv : p.ord t=1)
       (p.ord f=0 → p.lb (psiV s u A) 0 ∧ p.lb (auxV s u A) 0) ∧
       (p.ord f= -1 → p.lb (psiV s u A) (-2) ∧ p.lb (auxV s u A) (-2)) ∧
       (p.ord f=1 → p.lb (psiV s u A) (-3) ∧ p.lb (auxV s u A) (-2)) := by
-    by_cases hz1 : 1≤z
+    by_cases hz1 : 1≤ z
     · obtain ⟨l1,l2,l3,l4⟩ := jet_lowers s u d J e p hu hg ac b c r den a1 a2 a3 a4
         (j₁:=1) (j₂:=2) (j₃:=3) (j₄:=4) (by omega)
-      have pole (f0 : -1≤p.ord f) : p.lb (psiV s u A) 0 ∧ p.lb (auxV s u A) 0 :=
+      have pole (f0 : -1≤ p.ord f) : p.lb (psiV s u A) 0 ∧ p.lb (auxV s u A) 0 :=
         normalized_lowers s u A p un hg ac (ac.div un) fv l1 l2 l3 l4 (by omega)
       exact ⟨fun h => pole (by omega),fun h => ⟨(pole (by omega)).1.weaken (by decide),
         (pole (by omega)).2.weaken (by decide)⟩,
@@ -955,7 +955,7 @@ theorem finite39 {t : F} (hc : Coordinate d t) (ht : t≠0) (htv : p.ord t=1)
     refine ⟨fun h => ⟨(reg (by omega)).1.weaken (by omega),(reg (by omega)).2.weaken (by omega)⟩,
       fun h => ⟨(reg (by omega)).1.weaken (by omega),(reg (by omega)).2.weaken (by omega)⟩,?_⟩
     intro so
-    by_cases hp : 1≤p.ord A
+    by_cases hp : 1≤ p.ord A
     · exact ⟨(strong hp).1.weaken (by omega),(strong hp).2⟩
     have az : p.ord A=0 := by omega
     obtain ⟨y,iy⟩ := eighth_coordinates (move_coordinate hc.split ns) (g s u)⁻¹
@@ -1067,7 +1067,7 @@ theorem finite_jet39 (p : Place E)
     let u := φ J / φ e
     let m := p.ord (φ J)
     (psiV s u A≠0 → Trial.Local .psi m (p.ord f) (p.ord (f+1)) (p.ord (psiV s u A)-6*p.ord (φ e)) ∧
-      (m=0 → 0<p.ord (φ e) → min 0 (p.ord f)≤p.ord (psiV s u A)-6*p.ord (φ e))) ∧
+      (m=0 → 0< p.ord (φ e) → min 0 (p.ord f)≤ p.ord (psiV s u A)-6*p.ord (φ e))) ∧
     (raw s u=0 → auxV s u A≠0 → Trial.Local .aux m (p.ord f) (p.ord (f+1)) (p.ord (auxV s u A))) ∧
     (alt s u=0 → m=1 → p.ord f≠6) := by
   dsimp only
@@ -1260,7 +1260,7 @@ def Window.bound (t : Window) (H : ℤ) : Prop :=
   | .h32 => H=32
   | .h64 => H=64
   | .h128 => H=128 ∨ H=256
-  | .h512 => 512≤H
+  | .h512 => 512≤ H
   | .sp => H=512
 
 inductive Method where

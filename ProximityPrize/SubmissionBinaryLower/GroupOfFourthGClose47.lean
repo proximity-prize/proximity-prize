@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthGQuot47
+import ProximityPrize.SubmissionBinaryLower.FourthGSpread48
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthVWidth47
 
 -- Source unit FourthParamCross47.lean
@@ -46,7 +47,7 @@ theorem ord_cell47 {a b : K[X]} {x : L₀}
 theorem cross47 {P Q : K → K[X]} {G : K[X]}
     (hs : 10000000000≤ S.card) (gd : G.natDegree≤619476)
     (pn : ∀z∈S,P z≠0) (qn : ∀z∈S,Q z≠0)
-    (par : Param47 S 336 P) (qar : Param47 S 336 Q)
+    (par : Param47 S 344 P) (qar : Param47 S 344 Q)
     (pr : ∀z∈S,Profit47 G (AlphaTerminalLog6430.lift47 (P z)/AlphaTerminalLog6430.lift47 (Q z))) :
     ∃ U⊆S, 9000000000≤ U.card ∧ ∀z∈U,∀w∈U,P z*Q w=P w*Q z := by
   by_cases n : ∃z∈S,P z+Q z≠0
@@ -56,7 +57,7 @@ theorem cross47 {P Q : K → K[X]} {G : K[X]}
     intro z hz w hw
     have e (x : K) (h : x∈S) : P x=Q x := add_right_cancel ((n x h).trans (CharTwo.add_self_eq_zero _).symm)
     rw [e z hz,e w hw,mul_comm]
-  have sum : Param47 S 336 (fun z=>P z+Q z) := par.add qar
+  have sum : Param47 S 344 (fun z=>P z+Q z) := par.add qar
   obtain ⟨A,asub,ad,an⟩ := sum.select_nonzero (T:=S) Finset.Subset.rfl n
   obtain ⟨B,ba,bd,be⟩ := par.select_degree asub (Finset.card_pos.mp (by omega))
   have bs := ba.trans asub
@@ -408,7 +409,7 @@ theorem eq_roots_dvd47 {p a b j : K[X]} (pn : p≠0) (an : a≠0) (jp : j∣p) (
         kmp x
     exact h.trans (by rw [z];omega)
 
-theorem Param47.select_gcd {u : K→K[X]} {i : ℕ} {T : Finset K}
+theorem Param47.select_gcd {u : K→ K[X]} {i : ℕ} {T : Finset K}
     (hu : Param47 S i u) (sub : T⊆S) (n : ∀z∈T,u z≠0) (p : K[X]) (pn : p≠0)
     (many : p.natDegree*i< T.card) :
     ∃ U⊆T, T.card≤ U.card+p.natDegree*i ∧ ∃A : K[X],A≠0 ∧ A∣p ∧
@@ -468,10 +469,10 @@ private theorem times_gcd47 {a b d p : K[X]} (f0 : d∣p*a) (f1 : d∣p*b) :
 
 def Trim47 (A a b c : K[X]) : Prop :=
   ∃u a0 b0 c0 : K[X], u≠0 ∧ a=A*u*a0 ∧ b=u*b0 ∧ c=u*c0 ∧
-    a0.natDegree≤20000 ∧ b0.natDegree≤306000
+    a0.natDegree≤18000 ∧ b0.natDegree≤306000
 
 theorem trim47 {A p a b c : K[X]} (an : a≠0) (ad : a.natDegree≤306000)
-    (bd : b.natDegree≤306000) (wide : 286000≤(denominator a).natDegree)
+    (bd : b.natDegree≤306000) (wide : a.natDegree≤(denominator a).natDegree+18000)
     (ap : A∣p) (aa : A∣a) (core : ∀j : K[X], j∣p → j∣a → j∣A)
     (ab : denominator a∣p*b) (ac : denominator a∣p*c) :
     Trim47 A a b c := by
@@ -494,7 +495,8 @@ theorem trim47 {A p a b c : K[X]} (an : a≠0) (ad : a.natDegree≤306000)
   have d1 : d∣A*u := (dvd_gcd_mul_of_dvd_mul dp).trans (mul_dvd_mul_right d0 _)
   refine ⟨u,a0,b0,c0,un,ae,rb,rc,?_,?_⟩
   · have d2 := natDegree_le_of_dvd d1 au
-    rw [ae,natDegree_mul au a0n] at ad
+    have eqd:=congrArg natDegree ae
+    rw [natDegree_mul au a0n] at eqd
     unfold d at d2
     omega
   · by_cases n : b0=0
@@ -669,7 +671,11 @@ theorem pick (h : f.GHard47) (hq : q=1∨q=2) (hs : 10000000000≤ S.card) (wide
   refine ⟨U,us,by omega,A,an,ad,?_⟩
   intro z hz
   obtain ⟨b,c⟩ := j.test_row w z (us hz) (e z (ut hz) w hw)
-  exact trim47 (f.an z (us hz)) (f.ad z (us hz)) (f.bd z (us hz)) (wide z (us hz))
+  have gap : (f.a z).natDegree ≤ (denominator (f.a z)).natDegree + 18000 := by
+    obtain ⟨_,_,_,rows⟩:=h
+    obtain ⟨D,s,input,ae,_⟩:=rows z (us hz)
+    rw [ae];exact g_spread48 input
+  exact trim47 (f.an z (us hz)) (f.ad z (us hz)) (f.bd z (us hz)) gap
     ap (core z hz).1 (core z hz).2 b c
 
 end Square.Frame
@@ -837,7 +843,7 @@ theorem generic_labels {D : K[X]} (dn : D≠0) (F : K → K[X]) (S : Finset K)
     (pair : ∀{z y : K}, z≠y → ∀{x : K[X]},x∣D → x∣F z → x∣F y → IsUnit x) :
     ∃ U⊆S, S.card≤ U.card+D.natDegree ∧ ∀ z∈U, IsCoprime D (F z) := by
   classical
-  let G : K→K[X] := fun z => EuclideanDomain.gcd D (F z)
+  let G : K→ K[X] := fun z => EuclideanDomain.gcd D (F z)
   let E := S.filter fun z => ¬IsCoprime D (F z)
   have gD (z : K) : G z ∣ D := EuclideanDomain.gcd_dvd_left _ _
   have gF (z : K) : G z ∣ F z := EuclideanDomain.gcd_dvd_right _ _
@@ -1228,7 +1234,7 @@ namespace Span47
 variable {f} (s : f.Span47)
 theorem trimmed_cramer47 {U : Finset K} (sub : U⊆S) (nd : ¬(f.restrict sub).Dependent)
     (A : K[X]) (cut : ∀z∈U,Trim47 A (f.a z) (f.b z) (f.c z)) :
-    ∃D : K[X], D≠0 ∧ D.natDegree≤652000 ∧
+    ∃D : K[X], D≠0 ∧ D.natDegree≤648000 ∧
        (∀ i,s.D∣D*(A*s.V i)) ∧ (∀i,s.D∣D*(f.H*s.U i)) := by
   obtain ⟨M,mn,row0⟩ := (f.restrict sub).select_rows nd
   change ∀i,∃z∈U,M i=f.row z at row0
@@ -1247,8 +1253,8 @@ theorem trimmed_cramer47 {U : Finset K} (sub : U⊆S) (nd : ¬(f.restrict sub).D
   have bn : B.det≠0 := by
     intro n
     exact mn (by rw [mat,Matrix.det_mul,Matrix.det_mul,n,mul_zero,zero_mul])
-  have dg : B.det.natDegree≤652000 := by
-    apply (det_degree B ![20000,20000,306000,306000] ?_).trans (by decide)
+  have dg : B.det.natDegree≤648000 := by
+    apply (det_degree B ![18000,18000,306000,306000] ?_).trans (by decide)
     intro i j
     have low (m : ℕ) (p : K[X]) (k : ℕ) (pd : p.natDegree≤ k) :
         (t i^m*p).natDegree≤ k := by
@@ -1372,7 +1378,7 @@ theorem final_bound (z : K) (D A : K[X])
   ring
 
 include j in
-theorem close (D A : K[X]) (dn : D≠0) (an : A≠0) (dd : D.natDegree≤652000)
+theorem close (D A : K[X]) (dn : D≠0) (an : A≠0) (dd : D.natDegree≤648000)
     (ad : A.natDegree≤306000) (dv : ∀ i,s.D∣D*(A*s.V i)) (du : ∀i,s.D∣D*(f.H*s.U i)) :
     False := by
   obtain ⟨z,hz,b⟩ := j.volume
@@ -1386,7 +1392,7 @@ theorem close (D A : K[X]) (dn : D≠0) (an : A≠0) (dd : D.natDegree≤652000)
       natDegree_mul da y6,natDegree_mul d2 an,natDegree_pow,natDegree_pow,
       natDegree_pow,natDegree_pow] at d
   have m := j.mz_deg z
-  change 3*j.ys.natDegree+1048576+2*(j.mz z).natDegree≤52000+2*g.t.natDegree at b
+  change 3*j.ys.natDegree+1048576+2*(j.mz z).natDegree≤55000+2*g.t.natDegree at b
   omega
 
 end Square.Frame

@@ -11,21 +11,21 @@ set_option autoImplicit false
 set_option maxHeartbeats 1500000
 
 def extend {n : ℕ} (x : Fin n → ℚ) (v : ℚ) (j : Fin (n+1)) : ℚ :=
-  if hj : j.val<n then x ⟨j.val,hj⟩ else v
+  if hj : j.val< n then x ⟨j.val,hj⟩ else v
 
 def normalize (t : ℚ) (r : SparseRow) : Row :=
   ⟨r.entries.map (fun e => (e.1,t*(e.2 : ℚ)/(BASE_DEN : ℚ))),
     t*(r.rhsNum : ℚ)/(r.rhsDen : ℚ)⟩
 
 private theorem linearize {n : ℕ} (x : Fin n → ℚ) (ls : List (ℕ × ℚ)) (b : ℚ) :
-    lhs ⟨ls,b⟩ x=(ls.map (fun e => if h : e.1<n then e.2*x ⟨e.1,h⟩ else 0)).sum := by
+    lhs ⟨ls,b⟩ x=(ls.map (fun e => if h : e.1< n then e.2*x ⟨e.1,h⟩ else 0)).sum := by
   induction ls with
   | nil => simp [lhs,dot,coeff]
   | cons e es ih =>
     simp only [lhs,dot,coeff,List.map_cons,List.sum_cons,add_mul,Finset.sum_add_distrib] at ih ⊢
     rw [ih]
     congr 1
-    by_cases hi : e.1<n
+    by_cases hi : e.1< n
     · rw [dif_pos hi,Finset.sum_eq_single (⟨e.1,hi⟩ : Fin n)]
       · simp
       · intro j _ hne
@@ -45,14 +45,14 @@ theorem normalized_lhs {n : ℕ} (r : SparseRow) (x : Fin n → ℚ) (v t : ℚ)
   rw [linearize]
   unfold evalRow
   simp only [List.map_map]
-  have go (ls : List (ℕ×ℤ)) (hv : ∀ z∈ls,z.1<n) :
-      (ls.map (fun z => if h : z.1<n+1 then t*(z.2 : ℚ)/(BASE_DEN : ℚ)*extend x v ⟨z.1,h⟩ else 0)).sum =
-      (t * (ls.map fun z => if h : z.1<n then (z.2 : ℚ)*x ⟨z.1,h⟩ else 0).sum) * (BASE_DEN : ℚ)⁻¹ := by
+  have go (ls : List (ℕ×ℤ)) (hv : ∀ z∈ls,z.1< n) :
+      (ls.map (fun z => if h : z.1< n+1 then t*(z.2 : ℚ)/(BASE_DEN : ℚ)*extend x v ⟨z.1,h⟩ else 0)).sum =
+      (t * (ls.map fun z => if h : z.1< n then (z.2 : ℚ)*x ⟨z.1,h⟩ else 0).sum) * (BASE_DEN : ℚ)⁻¹ := by
     induction ls with
     | nil => simp
     | cons p rest ih =>
       have hp := hv p List.mem_cons_self
-      have hp' : p.1<n+1 := by omega
+      have hp' : p.1< n+1 := by omega
       simp only [List.map_cons,List.sum_cons,dite_eq_left hp',dite_eq_left hp]
       rw [ih (fun z hz => hv z (List.mem_cons_of_mem _ hz))]
       simp only [extend,dite_eq_left hp]
@@ -64,7 +64,7 @@ theorem pos_row {n : ℕ} (r : SparseRow) (x : Fin n → ℚ) (v : ℚ)
     lhs (normalize 1 r) (extend x v) ≤ (normalize 1 r).bound := by
   rw [normalized_lhs _ _ _ _ hvalid]
   change _ ≤ 1*(r.rhsNum : ℚ)/(r.rhsDen : ℚ)
-  have hb : (0:ℚ)<BASE_DEN := by norm_num [BASE_DEN,B6401Params.N]
+  have hb : (0:ℚ)< BASE_DEN := by norm_num [BASE_DEN,B6401Params.N]
   apply (div_le_iff₀ hb).mpr
   unfold RowSatLe at h
   simp only [one_mul]
@@ -97,7 +97,7 @@ theorem baseRows_sound {n : ℕ} (x : Fin n → ℚ) (v : ℚ) (ub eq : Array Sp
     · exact neg_eq_row a x v (he _ ha).1 (he _ ha).2
 
 theorem row_lhs {n : ℕ} (r : Row) (x : Fin n → ℚ) :
-    lhs r x=(r.entries.map (fun e => if hi : e.1<n then e.2*x ⟨e.1,hi⟩ else 0)).sum := by
+    lhs r x=(r.entries.map (fun e => if hi : e.1< n then e.2*x ⟨e.1,hi⟩ else 0)).sum := by
   cases r with | mk l b => exact linearize x l b
 
 end ProximityPrize.SubmissionBinaryLower.B6402PriceRows

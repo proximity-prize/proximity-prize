@@ -1,3 +1,5 @@
+import ProximityPrize.SubmissionBinaryLower.GroupOfSquarePayment6430
+import ProximityPrize.SubmissionBinaryLower.GroupOfShallow45
 import ProximityPrize.SubmissionBinaryLower.TailBridge47
 import ProximityPrize.SubmissionBinaryLower.GroupOfSquarePayment6430
 import ProximityPrize.SubmissionBinaryLower.FirstProjection6430
@@ -5,7 +7,7 @@ import ProximityPrize.SubmissionBinaryLower.NativePlaceNonflatRatioClosure6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfGradedShearDecompose6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaFirstPayers6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfGradedShearDecompose6407
-import ProximityPrize.SubmissionBinaryLower.GroupOfSquarePayment6430
+import ProximityPrize.SubmissionBinaryLower.NativeJetProtocol6407
 set_option Elab.async false
 
 /- Case split adapted from the native positive-band and beta assemblies.
@@ -26,12 +28,12 @@ set_option maxHeartbeats 2300000
 set_option maxRecDepth 12400
 
 def PureSquarePricing : Prop :=
-  ∀ {u₀ u₁ : I→K} {q : ℕ}, q=1 ∨ q=2 → ∀ f : Model u₀ u₁ q,
+  ∀ {u₀ u₁ : I→ K} {q : ℕ}, q=1 ∨ q=2 → ∀ f : Model u₀ u₁ q,
     ResidualWindow f → Geometry f → DerivativeGate f →
     (f.WF - 5242874 + 2*(count f.k 0 + count f.k 1) ≤ 468999) →
-    ∀ (S : Finset K) (P : K→K[X]) (Az : K→Finset I),
+    ∀ (S : Finset K) (P : K→ K[X]) (Az : K→ Finset I),
       (∀ z∈S,Nonempty (NativeAt f z (P z) (Az z))) →
-      (∀ z∈S,G_val f.WF f.k (Az z)<62001) →
+      (∀ z∈S,G_val f.WF f.k (Az z)<62401) →
       ∀ z∈S,∀ d : NativeAt f z (P z) (Az z),LowRepresentative d →
         ∀ s : KerD45Syzygy d.D, s.P0=0 → d.D.gj 1≠0 →
           rationalDerivative (nativeBetaCoefficient d.D)=0 →
@@ -61,15 +63,15 @@ private theorem fourth_ab_make47 {D : KerD45Data} {s : KerD45Syzygy D}
     (wronskians : D.gj 1≠0 → ∃ p qWr r : K[X],qWr≠0 ∧
        p^2=(D.gj 2*D.gj 0).derivative ∧ qWr^2=(D.gj 2*D.gj 1).derivative ∧
        r^2=(D.gj 1*D.gj 0).derivative)
-    (obj : ¬ CrossObjective6430 D) (sm : (tags47 D).card ≤ 179966)
-    (sh : 1000*cost D+1310*(2*D.n0+D.n1) ≤ 299825000+1195*D.n3) : AbProto47 s := by
+    (obj : ¬ CrossObjective6430 D) (sm : (tags47 D).card ≤ 183617)
+    (sh : 1000*cost D+1310*(2*D.n0+D.n1) ≤ 300469000+1195*D.n3) : AbProto48 s := by
   obtain ⟨κ,kd,mh⟩ := locator_operator_coefficient
   obtain ⟨p,Q,r,qn,p2,q2,r2⟩ := wronskians mid
   obtain ⟨twin⟩ := twin47 s p Q r κ p0 p2 q2 r2 mid qn (by omega) mh kd
     (fun h => ng ⟨κ,kd,mh,h⟩)
-  exact ⟨twin,twin.deriv_zero sm,obj,fourth_ab_bound47 ng,sh,mid⟩
+  exact ⟨twin,obj,fourth_ab_bound47 ng,sh,mid⟩
 
-private theorem formOrAb47 {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
+private theorem formOrAb47 {u₀ u₁ : I→ K} {q : ℕ} {f : Model u₀ u₁ q}
     {z : K} {P : K[X]} {Az : Finset I}
     (window : ResidualWindow f) (gates : Geometry f)
     (d : NativeAt f z P Az) (low : LowRepresentative d) (s : KerD45Syzygy d.D)
@@ -77,13 +79,13 @@ private theorem formOrAb47 {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
        p^2=(d.D.gj 2*d.D.gj 0).derivative ∧ qWr^2=(d.D.gj 2*d.D.gj 1).derivative ∧
        r^2=(d.D.gj 1*d.D.gj 0).derivative)
     (obj : ¬ CrossObjective6430 d.D) :
-    FourthGate47 s ∨ AbProto47 s := by
+    FourthGate47 s ∨ AbProto48 s := by
   rcases gates.fourth d low.orderCap s with gate|⟨p0,_,mid,ng⟩
   · exact Or.inl gate
   · right
     have cap (i : I) : f.k i ≤ 3 := d.orders ▸ low.orderCap i
     have hs := B6407GateOrdinary.same_counts d cap
-    have sh : 1000*cost d.D+1310*(2*d.D.n0+d.D.n1) ≤ 299825000+1195*d.D.n3 := by
+    have sh : 1000*cost d.D+1310*(2*d.D.n0+d.D.n1) ≤ 300469000+1195*d.D.n3 := by
       rw [cost,d.weight,hs.1,hs.2.1,hs.2.2.2]
       norm_num [wY]
       have sh := gates.short39
@@ -92,12 +94,12 @@ private theorem formOrAb47 {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
     exact fourth_ab_make47 p0 mid ng wronskians obj (tags_small d low.orderCap window.charge) sh
 
 open B6407GateOrdinary B6407MixedTotal B6407SmallGateOrdinary B6407H16Total B6407HomogeneousShear in
-private theorem payment_of_untame47 {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
-    {S : Finset K} {P : K→K[X]} {Az : K→Finset I} {z : K} (hq : q=1 ∨ q=2) (window : ResidualWindow f)
-    (plane : f.WF - 5242874 + 2*(count f.k 0 + count f.k 1) ≤ 467199)
-    (middle38 : 1000*(f.WF-5242874)+1360*(count f.k 0+count f.k 1) ≤ 306700000+1051*count f.k 3)
+private theorem payment_of_untame47 {u₀ u₁ : I→ K} {q : ℕ} {f : Model u₀ u₁ q}
+    {S : Finset K} {P : K→ K[X]} {Az : K→ Finset I} {z : K} (hq : q=1 ∨ q=2) (window : ResidualWindow f)
+    (plane : f.WF - 5242874 + 2*(count f.k 0 + count f.k 1) ≤ 468999)
+    (tight42 : 1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1) ≤ 301644000+1142*count f.k 3)
     (native : ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
-    (gap : ∀ z∈S,G_val f.WF f.k (Az z)<62001)
+    (gap : ∀ z∈S,G_val f.WF f.k (Az z)<62401)
     (d : NativeAt f z (P z) (Az z)) (low : LowRepresentative d)
     (den : K[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) den)
     (stable : (denominator (d.D.gj 2)).natDegree=den.natDegree)
@@ -114,7 +116,8 @@ private theorem payment_of_untame47 {u₀ u₁ : I→K} {q : ℕ} {f : Model u�
   have wl := window.lower
   unfold Tame47 at untame
   rw [d.weight,counts.1,counts.2.1,counts.2.2.2,stable,←exceptional_eq_native d] at untame
-  have row := le_of_not_gt untame
+  have row : 278132 * 1000000 ≤ 1000000*((f.WF:ℤ)-5242874)+2417031*(count f.k 0:ℤ)+1208394*(count f.k 1:ℤ)
+      -1109437*(count f.k 3:ℤ)-74473*(den.natDegree:ℤ)+23848*(exceptionalCount f:ℤ) := by omega
   have pass := B6447Tail.cross_pass q hq _ _ _ _ (exceptionalCount f) _ (Int.natCast_nonneg _)
       (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
       (by omega) (by omega) (by omega) (by omega) (by omega) row
@@ -129,12 +132,12 @@ theorem native_cases6430 (pureCase : PureSquarePricing) : JetLabel47 := by
     wronskians den red stable clean middle
   have same := stable z hz d
   have pay := payment_of_cross6430 hq window derivativeGate (Nat.le_of_lt_succ gates.plane6408)
-    gates.middle38 native gap d low den red same clean
+    gates.tight42 native gap d low den red same clean
   by_cases obj : CrossObjective6430 d.D
   · exact Or.inl (pay obj)
   rcases formOrAb47 window gates d low s wronskians obj with ⟨κ,kd,mh,kill⟩|ab
   case inr =>
-    rcases payment_of_tail47 hq window (Nat.le_of_lt_succ gates.plane6408) gates.middle38
+    rcases payment_of_tail47 hq window (Nat.le_of_lt_succ gates.plane6408) gates.tight42
         native gap d low den red same s ab with yes|thin
     · exact Or.inl yes
     exact Or.inr (Or.inr thin)
@@ -173,7 +176,7 @@ theorem native_cases6430 (pureCase : PureSquarePricing) : JetLabel47 := by
     · exact payment_of_square_beta6430 hq window (Nat.le_of_lt_succ gates.plane6408) gates.middle38 native gap d low den red same beta
   by_cases tame : Tame47 d.D
   case neg => exact Or.inl (payment_of_untame47 hq window (Nat.le_of_lt_succ gates.plane6408)
-    gates.middle38 native gap d low den red same tame)
+    gates.tight42 native gap d low den red same tame)
   right; left
   refine ⟨?_,tame⟩
   let D := d.D
@@ -187,14 +190,14 @@ theorem native_cases6430 (pureCase : PureSquarePricing) : JetLabel47 := by
     have bound := native_pure_square_derivative_gate d low derivativeGate
     have asI : ((3*(D.W_F-5242874)+4*(D.n0+D.n1):ℕ):ℤ)<1048576+(D.n3:ℤ) := by exact_mod_cast bound
     simpa only [Nat.cast_add,Nat.cast_mul,Nat.cast_sub loD,Nat.cast_ofNat] using asI
-  have short39 : 1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+(D.n1:ℤ)) ≤ 299825000+1195*(D.n3:ℤ) := by
+  have short39 : 1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+(D.n1:ℤ)) ≤ 300469000+1195*(D.n3:ℤ) := by
     have cap (i : I) : f.k i ≤ 3 := d.orders ▸ low.orderCap i
     have hs := B6407GateOrdinary.same_counts d cap
     have b := gates.short39
     unfold D
     rw [d.weight,hs.1,hs.2.1,hs.2.2.2]
     omega
-  have tight42 : 1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ)) ≤ 301000000+1142*(D.n3:ℤ) := by
+  have tight42 : 1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ)) ≤ 301644000+1142*(D.n3:ℤ) := by
     have cap (i : I) : f.k i ≤ 3 := d.orders ▸ low.orderCap i
     have hs := B6407GateOrdinary.same_counts d cap
     have b := gates.tight42

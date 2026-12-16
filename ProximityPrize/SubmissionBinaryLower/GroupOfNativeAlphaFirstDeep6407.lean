@@ -42,13 +42,13 @@ private theorem slope_eval_shifted {D : KerD45Data} (s : KerD45Syzygy D) (y : K)
   simp only [quartic,eval_add,eval_mul,eval_pow,eval_X,eval_C,map_add,map_mul,map_pow]
   exact (quartic_translate_unchanged _ _ _ _ _).symm
 
-private theorem terminal_ordinary_payer (a e i p : ℤ) (a0 : 0≤a)
+private theorem terminal_ordinary_payer (a e i p : ℤ) (a0 : 0≤ a)
     (site : (e=0 ∧ i=0) ∨ (e=1 ∧ i=0) ∨ (e=1 ∧ i=1))
-    (bound : (a+3*(e-i))/2≤p) : a/2+2*(e-i)≤2*p := by
+    (bound : (a+3*(e-i))/2≤ p) : a/2+2*(e-i)≤2*p := by
   rcases site with s|s|s <;> omega
 
-private theorem terminal_ordinary_pole (m i c k : ℤ) (c0 : 0≤c)
-    (bound : 2*((m+1)/2)-2*i+4*c≤k) : m≤k+2*i := by omega
+private theorem terminal_ordinary_pole (m i c k : ℤ) (c0 : 0≤ c)
+    (bound : 2*((m+1)/2)-2*i+4*c≤ k) : m≤ k+2*i := by omega
 
 theorem NativeAlphaData.TerminalData.ordinary_S_order {D : KerD45Data} {s : KerD45Syzygy D}
     {p q : K[X]} {R T : E} (A : NativeAlphaData s p q R T)
@@ -63,7 +63,7 @@ theorem NativeAlphaData.TerminalData.ordinary_S_order {D : KerD45Data} {s : KerD
     (cap : ∀ i,D.k i ≤ 3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x : L) :
-    -3*squarePolarAllowance D x≤ord x (ext data.S) := by
+    -3*squarePolarAllowance D x≤ ord x (ext data.S) := by
   let a := ext (planeMap (D.gj 2))
   let b := ext (planeMap (D.gj 1))
   let Q₀ := ext (planeMap q)
@@ -131,30 +131,30 @@ theorem NativeAlphaData.TerminalData.ordinary_S_order {D : KerD45Data} {s : KerD
   obtain ⟨_,Wl,_⟩ := alpha_second_quartic_orders (a:=a) (b:=b) (c:=cY) (V:=V) (H:=H)
     (M:=M) (R:=R₀) (T:=T₀) x aN bN MN Tne Md Md0 Hnorm Hform e i m me vO cO
   change (e=0 ∧ i=0) ∨ (e=1 ∧ i=0) ∨ (e=1 ∧ i=1) at site
-  have e0 : 0≤e := by rcases site with s|s|s <;> rw [s.1] <;> decide
+  have e0 : 0≤ e := by rcases site with s|s|s <;> rw [s.1] <;> decide
   have i0 : i=0 ∨ i=1 := by
     rcases site with s|s|s
     · exact Or.inl s.2
     · exact Or.inl s.2
     · exact Or.inr s.2
-  have ie : i≤e := by rcases site with s|s|s <;> rw [s.1,s.2] <;> decide
-  have c0 : 0≤c := by unfold c alphaThreeCredit; split <;> decide
+  have ie : i≤ e := by rcases site with s|s|s <;> rw [s.1,s.2] <;> decide
+  have c0 : 0≤ c := by unfold c alphaThreeCredit; split <;> decide
   have α0 : 0≤α := by unfold α a; rw [extended_polynomial_order]; positivity
   have ⟨pd,qd,rd⟩ := shifted_square_derivatives p q r (C y) p2 q2 r2
   change rationalDerivative (a*cY)=P^2 at pd
   change rationalDerivative (a*b)=Q₀^2 at qd
   change rationalDerivative (b*cY)=J^2 at rd
-  have pC : P=0 ∨ (α+3*(e-i))/2≤ord x P := by
+  have pC : P=0 ∨ (α+3*(e-i))/2≤ ord x P := by
     apply terminal_wronskian_order_bound x pd
     by_cases z : cY=0
     · exact Or.inl (by rw [z,mul_zero])
     rw [ord_mul x aN z]
     have cz := cO.resolve_left z
     exact Or.inr (by change _≤α+_; linarith only [cz])
-  have qC : (α+e-i)/2≤ord x Q₀ :=
+  have qC : (α+e-i)/2≤ ord x Q₀ :=
     (terminal_wronskian_order_bound x qd (α+e-i)
       (Or.inr (by rw [ord_mul x aN bN]; change _≤α+_; linarith only [bh]))).resolve_left Q₀n
-  have rC : J=0 ∨ 2*(e-i)≤ord x J := by
+  have rC : J=0 ∨ 2*(e-i)≤ ord x J := by
     have aux := terminal_wronskian_order_bound x rd (4*(e-i)) (by
       by_cases z : cY=0
       · exact Or.inl (by rw [z,mul_zero])
@@ -167,14 +167,14 @@ theorem NativeAlphaData.TerminalData.ordinary_S_order {D : KerD45Data} {s : KerD
     (pC.imp_right (terminal_ordinary_payer α e i _ α0 site))
     (rC.imp_right (fun rO => by
       have le : α≤α+e-i := by linarith only [ie]
-      have qb : α/2≤ord x Q₀ := (Int.ediv_le_ediv (by decide : (0:ℤ)<2) le).trans qC
+      have qb : α/2≤ ord x Q₀ := (Int.ediv_le_ediv (by decide : (0:ℤ)<2) le).trans qC
       linarith only [qb,rO]))
   rw [me] at kL
-  change 2*((m+1)/2)-2*i+4*c≤ord x det at kC
+  change 2*((m+1)/2)-2*i+4*c≤ ord x det at kC
   rw [wOrd] at Wl
   have lower := terminal_S_ordinary_budget α h m (ord x det) (ord x U) (ord x Y₁) e i
     i0 e0 m0 bh (terminal_ordinary_pole m i c (ord x det) c0 kC) (by linarith only [kL]) z1 Wl
-  change -3*i≤ord x (ext ((nativeDeterminantValue p q r)*data.direction))
+  change -3*i≤ ord x (ext ((nativeDeterminantValue p q r)*data.direction))
   rw [map_mul,ord_mul x dn Un]
   exact lower
 
@@ -207,8 +207,8 @@ private theorem half_lower (offset value : ℤ) :
 
 private theorem odd_scaled_quotient (x : F) {a p q : E}
     (an : a≠0) (qn : q≠0) {v : ℤ}
-    (pad : p=0 ∨ v≤ord x p) :
-    rationalOdd (a*p/q)=0 ∨ (ord x a+v-ord x q)/2≤ord x (rationalOdd (a*p/q)) := by
+    (pad : p=0 ∨ v≤ ord x p) :
+    rationalOdd (a*p/q)=0 ∨ (ord x a+v-ord x q)/2≤ ord x (rationalOdd (a*p/q)) := by
   apply alpha_odd_order_regular
   by_cases pz : p=0
   · exact Or.inl (by rw [pz,mul_zero,zero_div])
@@ -216,13 +216,13 @@ private theorem odd_scaled_quotient (x : F) {a p q : E}
   exact Or.inr (by have h := pad.resolve_left pz; omega)
 
 private theorem odd_contact (x : F) (u : E) (h : ℤ)
-    (reg : rationalDerivative u=0 ∨ 2*h≤ord x (rationalDerivative u)) :
-    rationalOdd u=0 ∨ h≤ord x (rationalOdd u) := by
+    (reg : rationalDerivative u=0 ∨ 2*h≤ ord x (rationalDerivative u)) :
+    rationalOdd u=0 ∨ h≤ ord x (rationalOdd u) := by
   by_cases z : rationalOdd u=0
   · exact Or.inl z
   have dn : rationalDerivative u≠0 := pow_ne_zero _ z
   have e := reg.resolve_left dn
-  change 2*h≤ord x ((rationalOdd u)^2) at e
+  change 2*h≤ ord x ((rationalOdd u)^2) at e
   rw [ord_pow x z] at e
   change 2*h≤2*ord x (rationalOdd u) at e
   exact Or.inr (by omega)
@@ -232,14 +232,14 @@ theorem alpha_middle_payer_order (x : F) {b p q v M g R gamma P : E}
     (Rn : R≠0) (pn : P≠0) (γ0 : ord x gamma=0)
     (bEq : rationalOdd (b*v)=rationalOdd (b*p/q)+gamma*M*R/g*P)
     (e i m : ℤ) (me : ord x M=e)
-    (pOrd : p=0 ∨ (m+1)/2+(e-i)≤ord x p)
-    (bD : rationalDerivative (b*v)=0 ∨ 2*(e-i)≤ord x (rationalDerivative (b*v))) :
-    ord x g-i-ord x R-(max 0 (ord x q-(m+1)/2-(ord x b-e)-i)+1)/2≤ord x P := by
+    (pOrd : p=0 ∨ (m+1)/2+(e-i)≤ ord x p)
+    (bD : rationalDerivative (b*v)=0 ∨ 2*(e-i)≤ ord x (rationalDerivative (b*v))) :
+    ord x g-i-ord x R-(max 0 (ord x q-(m+1)/2-(ord x b-e)-i)+1)/2≤ ord x P := by
   let term := gamma*M*R/g*P
   have termN : term≠0 := mul_ne_zero
     (div_ne_zero (mul_ne_zero (mul_ne_zero γn Mn) Rn) gn) pn
   let d := (max 0 (ord x q-(m+1)/2-(ord x b-e)-i)+1)/2
-  have d0 : 0≤d := by unfold d; have h := le_max_left (0:ℤ) (ord x q-(m+1)/2-(ord x b-e)-i); omega
+  have d0 : 0≤ d := by unfold d; have h := le_max_left (0:ℤ) (ord x q-(m+1)/2-(ord x b-e)-i); omega
   have left := odd_contact x (b*v) (e-i) bD
   have right := odd_scaled_quotient x bn qn pOrd
   have row : (e-i)-d≤(ord x b+((m+1)/2+(e-i))-ord x q)/2 := by
@@ -247,7 +247,7 @@ theorem alpha_middle_payer_order (x : F) {b p q v M g R gamma P : E}
     rw [show -(ord x b-e+i+(m+1)/2-ord x q)=ord x q-(m+1)/2-(ord x b-e)-i by ring,
       show 2*(e-i)+(ord x b-e+i+(m+1)/2-ord x q)=ord x b+((m+1)/2+(e-i))-ord x q by ring] at h
     exact h
-  have b₁ : rationalOdd (b*v)=0 ∨ (e-i)-d≤ord x (rationalOdd (b*v)) :=
+  have b₁ : rationalOdd (b*v)=0 ∨ (e-i)-d≤ ord x (rationalOdd (b*v)) :=
     left.imp_right (by omega)
   have b₂ := right.imp_right (row.trans ·)
   have sum : term=rationalOdd (b*v)+rationalOdd (b*p/q) := by
@@ -259,26 +259,26 @@ theorem alpha_middle_payer_order (x : F) {b p q v M g R gamma P : E}
   rw [ord_mul x (div_ne_zero (mul_ne_zero (mul_ne_zero γn Mn) Rn) gn) pn,
     ord_div x (mul_ne_zero (mul_ne_zero γn Mn) Rn) gn,
     ord_mul x (mul_ne_zero γn Mn) Rn,ord_mul x γn Mn,γ0,zero_add,me] at L
-  change ord x g-i-ord x R-d≤ord x P
+  change ord x g-i-ord x R-d≤ ord x P
   omega
 
 theorem alpha_leading_payer_order (x : F) {a p q v g R gamma f Q : E}
     (an : a≠0) (qn : q≠0) (gn : g≠0) (γn : gamma≠0) (fn : f≠0)
     (Rn : R≠0) (Qn : Q≠0) (γ0 : ord x gamma=0)
     (aEq : rationalOdd (a*v)=rationalOdd (a*p/q)+gamma*a*R/(f*g)*Q)
-    (e i m : ℤ) (shift : i≤e)
-    (pOrd : p=0 ∨ (m+1)/2+(e-i)≤ord x p)
-    (aD : rationalDerivative (a*v)=0 ∨ 0≤ord x (rationalDerivative (a*v))) :
-    ord x f+ord x g-ord x a-ord x R-(max 0 (ord x q-(m+1)/2-ord x a)+1)/2≤ord x Q := by
+    (e i m : ℤ) (shift : i≤ e)
+    (pOrd : p=0 ∨ (m+1)/2+(e-i)≤ ord x p)
+    (aD : rationalDerivative (a*v)=0 ∨ 0≤ ord x (rationalDerivative (a*v))) :
+    ord x f+ord x g-ord x a-ord x R-(max 0 (ord x q-(m+1)/2-ord x a)+1)/2≤ ord x Q := by
   let term := gamma*a*R/(f*g)*Q
   have termN : term≠0 := mul_ne_zero
     (div_ne_zero (mul_ne_zero (mul_ne_zero γn an) Rn) (mul_ne_zero fn gn)) Qn
   let d := (max 0 (ord x q-(m+1)/2-ord x a)+1)/2
-  have d0 : 0≤d := by unfold d; have h := le_max_left (0:ℤ) (ord x q-(m+1)/2-ord x a); omega
-  have left : rationalOdd (a*v)=0 ∨ -d≤ord x (rationalOdd (a*v)) := by
-    have reg : rationalDerivative (a*v)=0 ∨ 2*(0:ℤ)≤ord x (rationalDerivative (a*v)) := by simpa using aD
+  have d0 : 0≤ d := by unfold d; have h := le_max_left (0:ℤ) (ord x q-(m+1)/2-ord x a); omega
+  have left : rationalOdd (a*v)=0 ∨ -d≤ ord x (rationalOdd (a*v)) := by
+    have reg : rationalDerivative (a*v)=0 ∨ 2*(0:ℤ)≤ ord x (rationalDerivative (a*v)) := by simpa using aD
     exact (odd_contact x (a*v) 0 reg).imp_right (by omega)
-  have pi : p=0 ∨ (m+1)/2≤ord x p := pOrd.imp_right (by omega)
+  have pi : p=0 ∨ (m+1)/2≤ ord x p := pOrd.imp_right (by omega)
   have right := odd_scaled_quotient x an qn pi
   have row : -d≤(ord x a+(m+1)/2-ord x q)/2 := by
     have h := half_lower 0 (ord x a+(m+1)/2-ord x q)
@@ -294,7 +294,7 @@ theorem alpha_leading_payer_order (x : F) {a p q v g R gamma f Q : E}
   rw [ord_mul x (div_ne_zero (mul_ne_zero (mul_ne_zero γn an) Rn) (mul_ne_zero fn gn)) Qn,
     ord_div x (mul_ne_zero (mul_ne_zero γn an) Rn) (mul_ne_zero fn gn),
     ord_mul x (mul_ne_zero γn an) Rn,ord_mul x γn an,ord_mul x fn gn,γ0,zero_add] at L
-  change ord x f+ord x g-ord x a-ord x R-d≤ord x Q
+  change ord x f+ord x g-ord x a-ord x R-d≤ ord x Q
   omega
 
 /-- Both deep-pole payer inequalities for the first discriminant. The
@@ -306,17 +306,17 @@ theorem alpha_deep_payer_orders (x : F) {a b p q v M g R gamma f P Q : E}
     (line : q*v+p=M*a*(gamma*R)^2)
     (bEq : rationalOdd (b*v)=rationalOdd (b*p/q)+gamma*M*R/g*P)
     (aEq : rationalOdd (a*v)=rationalOdd (a*p/q)+gamma*a*R/(f*g)*Q)
-    (e i m : ℤ) (me : ord x M=e) (shift : i≤e) (m0 : 0≤m)
-    (vOrd : ord x v=e-i-m) (deep : ord x q<m)
-    (pOrd : p=0 ∨ (m+1)/2+(e-i)≤ord x p)
-    (bD : rationalDerivative (b*v)=0 ∨ 2*(e-i)≤ord x (rationalDerivative (b*v)))
-    (aD : rationalDerivative (a*v)=0 ∨ 0≤ord x (rationalDerivative (a*v))) :
+    (e i m : ℤ) (me : ord x M=e) (shift : i≤ e) (m0 : 0≤ m)
+    (vOrd : ord x v=e-i-m) (deep : ord x q< m)
+    (pOrd : p=0 ∨ (m+1)/2+(e-i)≤ ord x p)
+    (bD : rationalDerivative (b*v)=0 ∨ 2*(e-i)≤ ord x (rationalDerivative (b*v)))
+    (aD : rationalDerivative (a*v)=0 ∨ 0≤ ord x (rationalDerivative (a*v))) :
     2*ord x R=ord x q-m-i-ord x a ∧
       ord x g-i-ord x R-
-        (max 0 (ord x q-(m+1)/2-(ord x b-e)-i)+1)/2≤ord x P ∧
+        (max 0 (ord x q-(m+1)/2-(ord x b-e)-i)+1)/2≤ ord x P ∧
       ord x f+ord x g-ord x a-ord x R-
-        (max 0 (ord x q-(m+1)/2-ord x a)+1)/2≤ord x Q := by
-  have dominates : p=0 ∨ ord x q+ord x v<ord x p := pOrd.imp_right (by rw [vOrd]; omega)
+        (max 0 (ord x q-(m+1)/2-ord x a)+1)/2≤ ord x Q := by
+  have dominates : p=0 ∨ ord x q+ord x v< ord x p := pOrd.imp_right (by rw [vOrd]; omega)
   obtain ⟨Rn,rO⟩ := general_ord_polar x qn vn mn an γn γ0 line dominates
   rw [me,vOrd] at rO
   refine ⟨by omega,?_,?_⟩

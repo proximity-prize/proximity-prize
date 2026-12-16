@@ -14,13 +14,13 @@ theorem seed_pencil_generic_denominator6411 {L : Type*} [Field L] [IsAlgClosed L
     {κ : Type*} [DecidableEq κ] (S : Finset κ) (t : κ → L) (inj : Function.Injective t)
     (D U V : L[X]) (dn : D≠0) (primitive : ∀ x:L,D.eval x=0 → U.eval x≠0 ∨ V.eval x≠0)
     (a c : κ → L[X]) (identity : ∀ z∈S,(U+C (t z)*V)*a z=D*c z) :
-    ∃ E : Finset κ, E⊆S ∧ E.card≤D.natDegree ∧
+    ∃ E : Finset κ, E⊆S ∧ E.card≤ D.natDegree ∧
       ∀ z∈S, z∉E → IsCoprime D (U+C (t z)*V) ∧ D∣a z := by
   classical
   let roots := D.roots.toFinset
   let bad := roots.image (fun x => -U.eval x/V.eval x)
   let E := S.filter fun z => t z ∈ bad
-  have ecard : E.card≤bad.card := Finset.card_le_card_of_injOn t
+  have ecard : E.card≤ bad.card := Finset.card_le_card_of_injOn t
     (fun _ hz => (Finset.mem_filter.mp hz).2) (Set.injOn_of_injective inj)
   refine ⟨E,Finset.filter_subset _ _,ecard.trans ((Finset.card_image_le).trans
      ((Multiset.toFinset_card_le _).trans (Polynomial.card_roots' _))),?_⟩
@@ -72,10 +72,10 @@ private theorem remove_common_factors {L : Type*} [Field L] [IsAlgClosed L]
 /-- A large family carrying a rational pencil of bounded degree admits a seed-independent reduced denominator of the original one-label degree. -/
 theorem seed_pencil_primitive_cap6411 {L : Type*} [Field L] [IsAlgClosed L]
     {κ : Type*} [DecidableEq κ] (S : Finset κ) (t : κ → L) (inj : Function.Injective t)
-    (D U V : L[X]) (dn : D≠0) (max : ℕ) (many : D.natDegree<S.card)
+    (D U V : L[X]) (dn : D≠0) (max : ℕ) (many : D.natDegree< S.card)
     (a c : κ → L[X]) (an : ∀ z∈S,a z≠0) (bound : ∀ z∈S,(a z).natDegree≤ max)
     (identity : ∀ z∈S,(U+C (t z)*V)*a z=D*c z) :
-    ∃ (d u v : L[X]) (E:Finset κ),d≠0 ∧ d.natDegree≤ max ∧ E⊆S ∧ E.card≤d.natDegree ∧
+    ∃ (d u v : L[X]) (E:Finset κ),d≠0 ∧ d.natDegree≤ max ∧ E⊆S ∧ E.card≤ d.natDegree ∧
       (∀ z∈S,(u+C (t z)*v)*a z=d*c z) ∧ (∀ z∈S, z∉E → IsCoprime d (u+C (t z)*v) ∧ d∣a z) := by
   classical
   obtain ⟨g,d,u,v,gn,dn',dd,uu,vv,prim⟩ := remove_common_factors D U V dn
@@ -85,7 +85,7 @@ theorem seed_pencil_primitive_cap6411 {L : Type*} [Field L] [IsAlgClosed L]
     apply mul_left_cancel₀ gn
     linear_combination h
   obtain ⟨E,sub,card,good⟩ := seed_pencil_generic_denominator6411 S t inj d u v dn' prim a c rep
-  have le : d.natDegree≤D.natDegree := natDegree_le_of_dvd ⟨g,dd.trans (mul_comm _ _)⟩ dn
+  have le : d.natDegree≤ D.natDegree := natDegree_le_of_dvd ⟨g,dd.trans (mul_comm _ _)⟩ dn
   have alive : ∃ z∈S,z∉E := by
     by_contra! dead
     have all : S⊆E := fun _ hz => dead _ hz

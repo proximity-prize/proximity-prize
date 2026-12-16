@@ -1,12 +1,14 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfGradedShearCapture6407
-import ProximityPrize.SubmissionBinaryLower.GroupOfHomogeneousShearFast6407
+import ProximityPrize.SubmissionBinaryLower.HomogeneousShearFast6407
 import Mathlib.Algebra.BigOperators.Intervals
+import ProximityPrize.SubmissionBinaryLower.PackOfH16TotalMomentReceipts6407
 import Mathlib.Tactic
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionNormalized6432
 import ProximityPrize.SubmissionBinaryLower.GroupOfWeightedResultant
 import ProximityPrize.SubmissionBinaryLower.GroupOfGradedShearLine6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfRegularExceptions
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionInfinity6434
+import ProximityPrize.SubmissionBinaryLower.TotalDegreeCount6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfPrefixFiniteChart6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfExactP0Weight6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfZeroMiddleLabels6407
@@ -29,97 +31,8 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 5500
 set_option Elab.async false
 
-theorem count_upper (w W s q T J t h : ℕ) :
-    Fintype.card (GradedSlots w W s q T J t h)≤
-      Fintype.card (ShearSlots w W s J t)*(T+1) := by
-  let forget (u : GradedSlots w W s q T J t h) : ShearSlots w W s J t × Fin (T+1) := by
-    rcases u with ⟨d,⟨⟨e,k⟩,graded⟩⟩
-    let g : ShearSlots w W s J t := ⟨d.val,⟨e,by
-      change B6402SeedCoordinates.grade e.val=_ at graded
-      unfold legal B6407HomogeneousShear.grade B6402SeedCoordinates.grade at *
-      have hd := d.property
-      exact ⟨by omega,hd.1,hd.2.1⟩⟩⟩
-    have k' := k.isLt
-    unfold width at k'
-    exact ⟨g,⟨k.val,by omega⟩⟩
-  have inj : Function.Injective forget := by
-    rintro ⟨d,⟨⟨e,k⟩,ge⟩⟩ ⟨d',⟨⟨e',k'⟩,ge'⟩⟩ eq
-    have ed0 := congrArg (fun u : ShearSlots w W s J t × Fin (T+1) => u.1.1.val) eq
-    have ed : d=d' := Subtype.ext (Fin.ext ed0)
-    subst d'
-    have ee0 := congrArg (fun u : ShearSlots w W s J t × Fin (T+1) => u.1.2.val.val) eq
-    have ee : e=e' := Subtype.ext ee0
-    subst e'
-    have ek := congrArg (fun u : ShearSlots w W s J t × Fin (T+1) => u.2.val) eq
-    have e : k=k' := Fin.ext ek
-    subst k'
-    rfl
-  simpa only [Fintype.card_prod,Fintype.card_fin] using Fintype.card_le_of_injective forget inj
 
-theorem count_lower (w W s q T J t h delta : ℕ)
-    (head : q*(J+s)+h*s≤delta) (room : delta≤T) :
-    Fintype.card (ShearSlots w W s J t)*(T+1-delta)≤
-      Fintype.card (GradedSlots w W s q T J t h) := by
-  let take (u : ShearSlots w W s J t × Fin (T+1-delta)) : GradedSlots w W s q T J t h := by
-    rcases u with ⟨⟨d,⟨e,raw⟩⟩,z⟩
-    obtain ⟨gradeEq,space,slope⟩ := raw
-    have bd : d.val≤J+s := by unfold cut at slope; omega
-    have ub1 := Nat.mul_le_mul_left q bd
-    have ub2 := Nat.mul_le_mul_left h slope
-    have eq : cut J d.val*(q+h)+q*B6402SeedCoordinates.grade e.val =
-        q*d.val+h*cut J d.val := by
-      have gg : B6402SeedCoordinates.grade e.val=d.val-cut J d.val := by
-        unfold B6402SeedCoordinates.grade B6407HomogeneousShear.grade at *
-        omega
-      rw [gg]
-      calc
-        _ = q*(cut J d.val+(d.val-cut J d.val))+h*cut J d.val := by ring
-        _ = _ := by rw [show cut J d.val+(d.val-cut J d.val)=d.val from by unfold cut; omega]
-    have cost : cut J d.val*(q+h)+q*B6402SeedCoordinates.grade e.val≤delta := by
-      rw [eq]
-      omega
-    have time : cut J d.val*(q+h)≤T := by omega
-    let dd : Grades w W s q T J t h := ⟨d,space,slope,time⟩
-    have z' := z.isLt
-    refine ⟨dd,⟨⟨e,⟨z.val,?_⟩⟩,?_⟩⟩
-    · change z.val < T-cut J d.val*(q+h)+1-q*B6402SeedCoordinates.grade e.val
-      omega
-    · change B6402SeedCoordinates.grade e.val = d.val - cut J d.val
-      change B6407HomogeneousShear.grade e.val = d.val - cut J d.val at gradeEq
-      unfold B6402SeedCoordinates.grade B6407HomogeneousShear.grade at *
-      omega
-  have inj : Function.Injective take := by
-    rintro ⟨⟨d,⟨e,he⟩⟩,k⟩ ⟨⟨d',⟨e',he'⟩⟩,k'⟩ eq
-    have hd := congrArg (fun u : GradedSlots w W s q T J t h => u.1.val.val) eq
-    have dEq : d=d' := Fin.ext hd
-    subst d'
-    have ee := congrArg (fun u : GradedSlots w W s q T J t h => u.2.val.1.val) eq
-    have eeq : e=e' := Subtype.ext ee
-    subst e'
-    have kk := congrArg (fun u : GradedSlots w W s q T J t h => u.2.val.2.val) eq
-    have kEq : k=k' := Fin.ext kk
-    subst k'
-    rfl
-  simpa only [Fintype.card_prod,Fintype.card_fin] using Fintype.card_le_of_injective take inj
 
-theorem spatial_card_compare (w W W' s J t t' : ℕ) (hw : 1<w)
-    (width : W≤W') (tax : t'≤t) :
-    Fintype.card (ShearSlots w W s J t)≤Fintype.card (ShearSlots w W' s J t') := by
-  rw [flatSlots_card _ _ _ _ _ hw,flatSlots_card _ _ _ _ _ hw]
-  let f (z : FlatSlots w W s J t) : FlatSlots w W' s J t' := by
-    rcases z with ⟨⟨⟨k,r,i,x⟩,m⟩,yo,xx⟩
-    obtain ⟨rr,ss,ww⟩ := (mem_kerDIdxFinset_iff _ _ _ (by omega) _ _ _ _).mp m
-    refine ⟨⟨(k,r,i,x),(mem_kerDIdxFinset_iff _ _ _ (by omega) _ _ _ _).mpr
-      ⟨rr,ss,ww.trans width⟩⟩,yo,?_⟩
-    unfold flatCharge at xx ⊢
-    dsimp only at *
-    have e := Nat.mul_le_mul_right (cut J (B6407HomogeneousShear.grade (k,r,i,x))) tax
-    omega
-  apply Fintype.card_le_of_injective f
-  intro a b eq
-  apply Subtype.ext
-  apply Subtype.ext
-  exact congrArg (fun z : FlatSlots w W' s J t' => z.val.val) eq
 
 end ProximityPrize.SubmissionBinaryLower.B6407GradedShear
 
@@ -144,7 +57,7 @@ primitive shear. Width zero covers all omitted grades. -/
 def seedWidth (q T J h d : ℕ) : ℕ := T+1-q*d-h*cut J d
 
 private theorem width_tax (q T J h d v : ℕ) (grade : v=d-cut J d)
-    (room : cut J d*(q+h)≤T) :
+    (room : cut J d*(q+h)≤ T) :
     T-cut J d*(q+h)+1-q*v=seedWidth q T J h d := by
   have eq : cut J d*(q+h)+q*v=q*d+h*cut J d := by
     have e : cut J d+v=d := by unfold cut at *; omega
@@ -166,7 +79,7 @@ noncomputable def gradedWidthEquiv (w W s q T J t h : ℕ) :
       d.property.1,d.property.2.1⟩⟩⟩
     refine ⟨z,⟨k.val,?_⟩⟩
     have hk := k.isLt
-    change k.val<T-cut J d.val.val*(q+h)+1-q*B6402SeedCoordinates.grade e.val at hk
+    change k.val< T-cut J d.val.val*(q+h)+1-q*B6402SeedCoordinates.grade e.val at hk
     rwa [width_tax q T J h _ _ ge d.property.2.2] at hk
   invFun := by
     rintro ⟨⟨d,⟨e,he⟩⟩,k⟩
@@ -174,7 +87,7 @@ noncomputable def gradedWidthEquiv (w W s q T J t h : ℕ) :
     have ek : B6402SeedCoordinates.grade e.val=d.val-cut J d.val := by
       unfold B6402SeedCoordinates.grade B6407HomogeneousShear.grade at *
       omega
-    have time : cut J d.val*(q+h)≤T := by
+    have time : cut J d.val*(q+h)≤ T := by
       have eq : cut J d.val*(q+h)+q*B6402SeedCoordinates.grade e.val=q*d.val+h*cut J d.val := by
         have de : cut J d.val+B6402SeedCoordinates.grade e.val=d.val := by
           unfold cut at *
@@ -183,12 +96,12 @@ noncomputable def gradedWidthEquiv (w W s q T J t h : ℕ) :
           _ = q*(cut J d.val+B6402SeedCoordinates.grade e.val)+h*cut J d.val := by ring
           _ = _ := by rw [de]
       have hk := k.isLt
-      change k.val<seedWidth q T J h d.val at hk
+      change k.val< seedWidth q T J h d.val at hk
       unfold seedWidth at hk
       omega
     let dd : Grades w W s q T J t h := ⟨d,ws,sl,time⟩
     refine ⟨dd,⟨⟨e,⟨k.val,?_⟩⟩,ek⟩⟩
-    change k.val<T-cut J d.val*(q+h)+1-q*B6402SeedCoordinates.grade e.val
+    change k.val< T-cut J d.val*(q+h)+1-q*B6402SeedCoordinates.grade e.val
     rw [width_tax q T J h _ _ ek time]
     exact k.isLt
   left_inv := by rintro ⟨d,⟨⟨e,k⟩,ge⟩⟩; rfl
@@ -206,7 +119,7 @@ def gradedCount (w W s q T J t h : ℕ) : ℕ :=
   ∑ k∈Finset.range (s+1),∑ r∈Finset.range 2,∑ b∈Finset.range (J/2+1),
     flatWidth w W s J t k r b * seedWidth q T J h (k+(2*b+r))
 
-theorem gradedCount_card (w W s q T J t h : ℕ) (hw : 1<w) :
+theorem gradedCount_card (w W s q T J t h : ℕ) (hw : 1< w) :
     Fintype.card (GradedSlots w W s q T J t h)=gradedCount w W s q T J t h := by
   rw [gradedSlots_card]
   let E := (flatSlotsEquiv w W s J t hw).trans (flatToNested w W s J t hw)
@@ -255,99 +168,10 @@ set_option autoImplicit false
 set_option maxHeartbeats 1800000
 set_option Elab.async false
 
-private theorem split_source (f : ℕ→ℕ→ℕ→ℕ) (s J : ℕ) (hJ : 4≤J) :
-    (∑ k∈Finset.range (s+1),∑ r∈Finset.range 2,∑ i∈Finset.range (J/2+1),f k r i)=
-      (∑ r∈Finset.range 2,∑ i∈Finset.range (J/2+1),f 0 r i)+
-      (∑ k∈Finset.range s,∑ r∈Finset.range 2,∑ i∈Finset.range 2,f (k+1) r i)+
-      (∑ k∈Finset.range s,∑ r∈Finset.range 2,
-        ∑ i∈Finset.range ((J-4)/2+1),f (k+1) r (i+2)) := by
-  have first :
-      (∑ k∈Finset.range (s+1),∑ r∈Finset.range 2,∑ i∈Finset.range (J/2+1),f k r i)=
-      (∑ r∈Finset.range 2,∑ i∈Finset.range (J/2+1),f 0 r i)+
-      ∑ k∈Finset.range s,∑ r∈Finset.range 2,∑ i∈Finset.range (J/2+1),f (k+1) r i := by
-    rw [show s+1=1+s by omega,Finset.sum_range_add]
-    simp [Nat.add_comm]
-  have third (k r : ℕ) :
-      (∑ i∈Finset.range (J/2+1),f (k+1) r i)=
-        (∑ i∈Finset.range 2,f (k+1) r i)+
-          ∑ i∈Finset.range ((J-4)/2+1),f (k+1) r (i+2) := by
-    rw [show J/2+1=2+((J-4)/2+1) by omega,Finset.sum_range_add]
-    simp only [Nat.add_comm 2]
-  rw [first]
-  simp_rw [third,Finset.sum_add_distrib]
-  exact (Nat.add_assoc _ _ _).symm
 
-private theorem seed_pair (q T J h H d : ℕ) (hj : 4≤J) (ht : H≤T) (hh : 5*q+h≤H) :
-    seedWidth q (T-H) (J-4) h d≤seedWidth q T J h (d+5) := by
-  have cutLe : cut J (d+5)≤cut (J-4) d+1 := by unfold cut; omega
-  have e := Nat.mul_le_mul_left h cutLe
-  rw [Nat.mul_add,Nat.mul_one] at e
-  unfold seedWidth
-  rw [Nat.mul_add, Nat.mul_comm q 5]
-  omega
 
-private theorem weighted_step (a a' b b' u v : ℕ)
-    (ha : a'≤a) (hb : b'≤b) (h : a'+b≤a+b') (w : v≤u) :
-    a'*u+b*v≤a*u+b'*v := by
-  have del : b-b'≤a-a' := by omega
-  have mul := Nat.mul_le_mul del w
-  have ex : a=(a-a')+a' := (Nat.sub_add_cancel ha).symm
-  have ey : b=(b-b')+b' := (Nat.sub_add_cancel hb).symm
-  conv_lhs => rw [ey,Nat.add_mul]
-  conv_rhs => rw [ex,Nat.add_mul]
-  omega
 
-theorem gradedCount_pair_step (w W WF s q T J t h H : ℕ)
-    (hw : 1≤w) (hW : WF≤W) (hs : 1≤s) (hJ : 4≤J) (bound : t+5*w≤WF)
-    (ht : H≤T) (hh : 5*q+h≤H) :
-    gradedCount w W s q T J (t+1) h+gradedCount w (W-WF) (s-1) q (T-H) (J-4) t h≤
-      gradedCount w W s q T J t h+gradedCount w (W-WF) (s-1) q (T-H) (J-4) (t+1) h := by
-  let f (x k r i : ℕ) := flatWidth w W s J x k r i*seedWidth q T J h (k+(2*i+r))
-  let g (x k r i : ℕ) :=
-    flatWidth w (W-WF) (s-1) (J-4) x k r i*seedWidth q (T-H) (J-4) h (k+(2*i+r))
-  have ant (k r i : ℕ) : f (t+1) k r i≤f t k r i :=
-    Nat.mul_le_mul_right _ (flatWidth_anti _ _ _ _ _ _ _ (by omega))
-  have first :
-      (∑ r∈Finset.range 2,∑ i∈Finset.range (J/2+1),f (t+1) 0 r i)≤
-      ∑ r∈Finset.range 2,∑ i∈Finset.range (J/2+1),f t 0 r i :=
-    Finset.sum_le_sum (fun r _ => Finset.sum_le_sum (fun i _ => ant 0 r i))
-  have second :
-      (∑ k∈Finset.range s,∑ r∈Finset.range 2,∑ i∈Finset.range 2,f (t+1) (k+1) r i)≤
-      ∑ k∈Finset.range s,∑ r∈Finset.range 2,∑ i∈Finset.range 2,f t (k+1) r i :=
-    Finset.sum_le_sum (fun k _ => Finset.sum_le_sum (fun r _ => Finset.sum_le_sum (fun i _ => ant (k+1) r i)))
-  have third :
-      (∑ k∈Finset.range s,∑ r∈Finset.range 2,∑ i∈Finset.range ((J-4)/2+1),f (t+1) (k+1) r (i+2))+
-        (∑ k∈Finset.range s,∑ r∈Finset.range 2,∑ i∈Finset.range ((J-4)/2+1),g t k r i)≤
-      (∑ k∈Finset.range s,∑ r∈Finset.range 2,∑ i∈Finset.range ((J-4)/2+1),f t (k+1) r (i+2))+
-        (∑ k∈Finset.range s,∑ r∈Finset.range 2,∑ i∈Finset.range ((J-4)/2+1),g (t+1) k r i) := by
-    simp_rw [←Finset.sum_add_distrib]
-    refine Finset.sum_le_sum (fun k _ => Finset.sum_le_sum (fun r _ => Finset.sum_le_sum (fun i _ => ?_)))
-    unfold f g
-    have d : k+1+(2*(i+2)+r)=k+(2*i+r)+5 := by omega
-    rw [d]
-    exact weighted_step _ _ _ _ _ _
-      (flatWidth_anti _ _ _ _ _ _ _ (by omega))
-      (flatWidth_anti _ _ _ _ _ _ _ (by omega))
-      (flatWidth_pair_step w W WF s J t k r i hw hW hs hJ bound)
-      (seed_pair q T J h H _ hJ ht hh)
-  change (∑ k∈Finset.range (s+1),∑ r∈Finset.range 2,∑ i∈Finset.range (J/2+1), f (t+1) k r i)+
-      (∑ k∈Finset.range (s-1+1),∑ r∈Finset.range 2,∑ i∈Finset.range ((J-4)/2+1), g t k r i) ≤
-    (∑ k∈Finset.range (s+1),∑ r∈Finset.range 2,∑ i∈Finset.range (J/2+1), f t k r i)+
-      (∑ k∈Finset.range (s-1+1),∑ r∈Finset.range 2,∑ i∈Finset.range ((J-4)/2+1), g (t+1) k r i)
-  rw [split_source _ _ _ hJ,split_source _ _ _ hJ,show s-1+1=s by omega]
-  omega
 
-theorem gradedCount_pair_anti (w W WF s q T J lo hi h H : ℕ) (hl : lo≤hi)
-    (hw : 1≤w) (hW : WF≤W) (hs : 1≤s) (hJ : 4≤J) (bound : hi+5*w≤WF+1)
-    (ht : H≤T) (hh : 5*q+h≤H) :
-    gradedCount w W s q T J hi h+gradedCount w (W-WF) (s-1) q (T-H) (J-4) lo h≤
-      gradedCount w W s q T J lo h+gradedCount w (W-WF) (s-1) q (T-H) (J-4) hi h := by
-  induction hi, hl using Nat.le_induction with
-  | base => exact le_rfl
-  | succ hi hle ih =>
-    have step := gradedCount_pair_step w W WF s q T J hi h H hw hW hs hJ (by omega) ht hh
-    have prev := ih (by omega)
-    omega
 
 end ProximityPrize.SubmissionBinaryLower.B6407GradedShear
 
@@ -366,103 +190,13 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 5500
 set_option Elab.async false
 
-private theorem square_sum (n : ℕ) : (∑ i∈Finset.range n,i^2)=n*(n-1)*(2*n-1)/6 := by
-  have six (m : ℕ) : 6*(∑ i∈Finset.range (m+1),i^2)=m*(m+1)*(2*m+1) := by
-    induction m with
-    | zero => simp
-    | succ m ih =>
-      rw [Finset.sum_range_succ]
-      nlinarith only [ih]
-  cases n with
-  | zero => simp
-  | succ n =>
-    have e := six n
-    rw [Nat.add_sub_cancel]
-    have a : (n+1)*n*(2*(n+1)-1)=n*(n+1)*(2*n+1) := by
-      rw [show 2*(n+1)-1=2*n+1 by omega]
-      ring
-    rw [a,←e,Nat.mul_div_cancel_left _ (by decide)]
 
-def linearFirstMoment (w rem n : ℕ) : ℕ :=
-  let m := min n (rem/(2*w)+1)
-  (rem/2+1)*(m*(m-1)/2)-w*(m*(m-1)*(2*m-1)/6)
 
-theorem linearFirstMoment_eq (w rem n : ℕ) (hw : 0<w) :
-    (∑ i∈Finset.range n,linearWidth w rem i*i)=linearFirstMoment w rem n := by
-  let m := min n (rem/(2*w)+1)
-  have truncate :
-      (∑ i∈Finset.range n,linearWidth w rem i*i)=∑ i∈Finset.range m,linearWidth w rem i*i := by
-    symm
-    apply Finset.sum_subset (Finset.range_subset_range.mpr (min_le_left _ _))
-    intro i hi ni
-    have nn := Finset.mem_range.mp hi
-    have not := not_lt.mp (fun h => ni (Finset.mem_range.mpr h))
-    have nd : rem/(2*w) < i := by unfold m at not; omega
-    have nop : ¬2*i*w≤rem := by
-      intro hp
-      rw [show 2*i*w=i*(2*w) by ring] at hp
-      have lt := (Nat.le_div_iff_mul_le (by omega : 0<2*w)).mpr hp
-      omega
-    simp only [linearWidth,if_neg nop,zero_mul]
-  rw [truncate]
-  have vals (i : ℕ) (hi : i∈Finset.range m) :
-      linearWidth w rem i*i=((rem/2+1)*i)-(w*i^2) := by
-    have le : i≤rem/(2*w) := by have := Finset.mem_range.mp hi; unfold m at this; omega
-    have pot := (Nat.le_div_iff_mul_le (by omega : 0<2*w)).mp le
-    have cap : 2*(w*i)≤rem := by simpa only [show i*(2*w)=2*(w*i) by ring] using pot
-    have width : linearWidth w rem i=rem/2+1-w*i := by
-      unfold linearWidth
-      rw [show 2*i*w=2*(w*i) by ring,if_pos cap]
-      omega
-    rw [width,Nat.sub_mul,show w*i*i=w*i^2 by ring]
-  rw [Finset.sum_congr rfl vals,
-    Finset.sum_tsub_distrib _ (fun i hi => by
-      have le : i≤rem/(2*w) := by have := Finset.mem_range.mp hi; unfold m at this; omega
-      have pot := (Nat.le_div_iff_mul_le (by omega : 0<2*w)).mp le
-      have cap : 2*(w*i)≤rem := by simpa only [show i*(2*w)=2*(w*i) by ring] using pot
-      rw [show w*i^2=(w*i)*i by ring]
-      apply Nat.mul_le_mul_right
-      omega),
-    ←Finset.mul_sum,←Finset.mul_sum,Finset.sum_range_id,square_sum]
-  rfl
 
-def linearAffineMoment (w rem n a b : ℕ) : ℕ :=
-  a*linearCount w rem n+b*linearFirstMoment w rem n
 
-theorem linearAffineMoment_eq (w rem n a b : ℕ) (hw : 0<w) :
-    (∑ i∈Finset.range n, linearWidth w rem i*(a+b*i))=linearAffineMoment w rem n a b := by
-  unfold linearAffineMoment
-  simp only [mul_add,Finset.sum_add_distrib]
-  have e₁ :
-      (∑ i∈Finset.range n,linearWidth w rem i*a)=a*(∑ i∈Finset.range n,linearWidth w rem i) := by
-    rw [Finset.mul_sum]
-    apply Finset.sum_congr rfl
-    intro i _
-    ring
-  have e₂ :
-      (∑ i∈Finset.range n,linearWidth w rem i*(b*i))=b*(∑ i∈Finset.range n,linearWidth w rem i*i) := by
-    rw [Finset.mul_sum]
-    apply Finset.sum_congr rfl
-    intro i _
-    ring
-  rw [e₁,e₂,linearCount_eq w rem n hw,linearFirstMoment_eq w rem n hw]
 
-/-- Count either grade moment, or an arbitrary nonnegative combination of
-both, by two affine-block formulas. -/
-def fastParityMoment (w W s J t k r a b : ℕ) : ℕ :=
-  let cost := k*(w-1)+r*w
-  if k+r≤s ∧ r≤J ∧ cost≤W then
-    let N := (J-r)/2+1
-    let m := min N (if k+r≤J then (J-(k+r))/2+1 else 0)
-    let D := k+(2*m+r)
-    let c := cost+2*m*w+t*cut J D
-    linearAffineMoment w (W-cost) m (a*(k+r)) (2*a)+
-      (if m<N ∧ c≤W then
-        linearAffineMoment (w+t) (W-c) (N-m) (a*D+b*cut J D) (2*(a+b))
-        else 0)
-  else 0
 
-private theorem truncate_ordinate (w W s J t k r : ℕ) (f : ℕ→ℕ) (rj : r≤J) :
+private theorem truncate_ordinate (w W s J t k r : ℕ) (f : ℕ→ℕ) (rj : r≤ J) :
     (∑ i∈Finset.range (J/2+1),flatWidth w W s J t k r i*f i)=
       ∑ i∈Finset.range ((J-r)/2+1),flatWidth w W s J t k r i*f i := by
   symm
@@ -476,155 +210,12 @@ private theorem truncate_ordinate (w W s J t k r : ℕ) (f : ℕ→ℕ) (rj : r�
     omega
   simp only [hz,zero_mul]
 
-theorem fastParityMoment_eq (w W s J t k r a b : ℕ) (hw : 0<w) :
-    (∑ i∈Finset.range (J/2+1),flatWidth w W s J t k r i*
-      (a*(k+(2*i+r))+b*cut J (k+(2*i+r))))=fastParityMoment w W s J t k r a b := by
-  let f (i : ℕ) := a*(k+(2*i+r))+b*cut J (k+(2*i+r))
-  change (∑ i∈Finset.range (J/2+1),flatWidth w W s J t k r i*f i)=_
-  let cost := k*(w-1)+r*w
-  have base (i : ℕ) : flatCharge w t J (k,r,i,0)=cost+2*i*w+t*cut J (k+(2*i+r)) := by
-    simp [flatCharge,grade,cost]
-  have base_le (i : ℕ) : cost≤flatCharge w t J (k,r,i,0) := by rw [base]; omega
-  unfold fastParityMoment
-  change _=if k+r≤s ∧ r≤J ∧ cost≤W then _ else 0
-  by_cases ok : k+r≤s ∧ r≤J ∧ cost≤W
-  · rw [if_pos ok]
-    obtain ⟨ks,rj,cw⟩ := ok
-    rw [truncate_ordinate w W s J t k r f rj]
-    let N := (J-r)/2+1
-    let m := min N (if k+r≤J then (J-(k+r))/2+1 else 0)
-    let q := cost+2*m*w+t*cut J (k+(2*m+r))
-    have mn : m≤N := min_le_left _ _
-    change (∑ i∈Finset.range N,flatWidth w W s J t k r i*f i)=
-      linearAffineMoment w (W-cost) m (a*(k+r)) (2*a)+
-        (if m<N ∧ q≤W then
-          linearAffineMoment (w+t) (W-q) (N-m) (a*(k+(2*m+r))+b*cut J (k+(2*m+r))) (2*(a+b))
-          else 0)
-    conv_lhs => rw [show N=m+(N-m) by omega,Finset.sum_range_add]
-    congr 1
-    · rw [←linearAffineMoment_eq _ _ _ _ _ hw]
-      apply Finset.sum_congr rfl
-      intro i hi
-      have il := Finset.mem_range.mp hi
-      have iN := il.trans_le mn
-      have j0 : 2*i+r≤J := by dsimp only [N] at iN; omega
-      have gf : k+(2*i+r)≤J := by
-        have h : i<(if k+r≤J then (J-(k+r))/2+1 else 0) :=
-          il.trans_le (min_le_right _ _)
-        split_ifs at h <;> omega
-      have e : flatCharge w t J (k,r,i,0)=cost+2*i*w := by
-        rw [base,cut,Nat.sub_eq_zero_of_le gf,mul_zero,add_zero]
-      have size : flatWidth w W s J t k r i=linearWidth w (W-cost) i := by
-        unfold flatWidth linearWidth
-        rw [e]
-        split_ifs <;> omega
-      rw [size]
-      have free : f i = a*(k+r)+2*a*i := by
-        unfold f
-        rw [show cut J (k+(2*i+r))=0 by unfold cut; omega]
-        ring
-      rw [free]
-    · by_cases mn' : m<N
-      · have taxable : J<k+(2*m+r) := by
-          have en : m=(if k+r≤J then (J-(k+r))/2+1 else 0) := by
-            unfold m at mn' ⊢
-            split_ifs at mn' ⊢ <;> omega
-          split_ifs at en <;> omega
-        have e (i : ℕ) : flatCharge w t J (k,r,m+i,0)=q+2*i*(w+t) := by
-          rw [base]
-          have v : cut J (k+(2*(m+i)+r))=cut J (k+(2*m+r))+2*i := by
-            unfold cut
-            omega
-          rw [v]
-          unfold q
-          ring
-        by_cases qw : q≤W
-        · rw [if_pos ⟨mn',qw⟩,←linearAffineMoment_eq _ _ _ _ _ (by omega)]
-          apply Finset.sum_congr rfl
-          intro i hi
-          have il := Finset.mem_range.mp hi
-          have iN : m+i<N := by omega
-          have j0 : 2*(m+i)+r≤J := by dsimp only [N] at iN; omega
-          have size : flatWidth w W s J t k r (m+i)=linearWidth (w+t) (W-q) i := by
-            unfold flatWidth linearWidth
-            rw [e]
-            split_ifs <;> omega
-          rw [size]
-          have paid : f (m+i)=a*(k+(2*m+r))+b*cut J (k+(2*m+r))+2*(a+b)*i := by
-            unfold f
-            have v : cut J (k+(2*(m+i)+r))=cut J (k+(2*m+r))+2*i := by
-              unfold cut
-              omega
-            rw [v]
-            ring
-          rw [paid]
-        · rw [if_neg (fun h => qw h.2)]
-          apply Finset.sum_eq_zero
-          intro i hi
-          have hz : flatWidth w W s J t k r (m+i)=0 := by
-            unfold flatWidth
-            rw [e]
-            apply if_neg
-            intro h
-            omega
-          rw [hz,zero_mul]
-      · have em : N-m=0 := by omega
-        rw [if_neg (fun h => mn' h.1),em]
-        simp
-  · rw [if_neg ok]
-    apply Finset.sum_eq_zero
-    intro i _
-    have hz : flatWidth w W s J t k r i=0 := by
-      unfold flatWidth
-      apply if_neg
-      intro h
-      exact ok ⟨h.1,by omega,(base_le i).trans h.2.2⟩
-    rw [hz,zero_mul]
 
 
-def gradedMoment (w W s J t a b : ℕ) : ℕ :=
-  ∑ k∈Finset.range (s+1),∑ r∈Finset.range 2,∑ i∈Finset.range (J/2+1),
-    flatWidth w W s J t k r i*(a*(k+(2*i+r))+b*cut J (k+(2*i+r)))
 
-def fastGradedMoment (w W s J t a b : ℕ) : ℕ :=
-  ∑ k∈Finset.range (s+1),∑ r∈Finset.range 2,fastParityMoment w W s J t k r a b
 
-theorem fastGradedMoment_eq (w W s J t a b : ℕ) (hw : 0<w) :
-    gradedMoment w W s J t a b=fastGradedMoment w W s J t a b := by
-  unfold gradedMoment fastGradedMoment
-  simp_rw [fastParityMoment_eq _ _ _ _ _ _ _ _ _ hw]
 
-theorem gradedMoment_linear (w W s J t q h : ℕ) :
-    gradedMoment w W s J t q h =
-      q*gradedMoment w W s J t 1 0+h*gradedMoment w W s J t 0 1 := by
-  unfold gradedMoment
-  simp_rw [Finset.mul_sum,←Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl (fun k _ => Finset.sum_congr rfl (fun r _ =>
-    Finset.sum_congr rfl (fun i _ => ?_)))
-  ring
 
-theorem gradedCount_moment (w W s q T J t h : ℕ)
-    (room : q*(J+s)+h*s≤T+1) :
-    gradedCount w W s q T J t h+
-        q*gradedMoment w W s J t 1 0+h*gradedMoment w W s J t 0 1 =
-      shearCount w W s J t*(T+1) := by
-  rw [add_assoc,←gradedMoment_linear]
-  unfold gradedCount gradedMoment shearCount
-  simp_rw [Finset.sum_mul,←Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl (fun k _ => Finset.sum_congr rfl (fun r _ =>
-    Finset.sum_congr rfl (fun i _ => ?_)))
-  set v := flatWidth w W s J t k r i
-  by_cases z : v=0
-  · simp [z]
-  have lim := (flatWidth_iff w W s J t k r i 0).mp (Nat.pos_of_ne_zero (show v≠0 from z))
-  let d := k+(2*i+r)
-  have dmax : d≤J+s := by unfold d; omega
-  have emax : cut J d≤s := by unfold cut; omega
-  have fee := Nat.add_le_add (Nat.mul_le_mul_left q dmax) (Nat.mul_le_mul_left h emax)
-  change v*seedWidth q T J h d+v*(q*d+h*cut J d)=v*(T+1)
-  rw [←Nat.mul_add]
-  have c : seedWidth q T J h d+(q*d+h*cut J d)=T+1 := by unfold seedWidth; omega
-  rw [c]
 
 end ProximityPrize.SubmissionBinaryLower.B6407GradedShear
 
@@ -649,27 +240,27 @@ def diagonalWidth (s J d : ℕ) := diagonalTop s d+1-cut J d
 
 private abbrev ShearBlock (s J : ℕ) :=
   {a : Fin (s+1) × Fin 2 × Fin (J/2+1) //
-    a.1.val+a.2.1.val≤s ∧ 2*a.2.2.val+a.2.1.val≤J}
+    a.1.val+a.2.1.val≤ s ∧ 2*a.2.2.val+a.2.1.val≤ J}
 
 private abbrev GradeBlock (s J : ℕ) := Σ d : Fin (J+s+1), Fin (diagonalWidth s J d.val)
 
-private def shearDiagonalEquiv (s J : ℕ) (hs : 0<s) : ShearBlock s J ≃ GradeBlock s J where
+private def shearDiagonalEquiv (s J : ℕ) (hs : 0< s) : ShearBlock s J ≃ GradeBlock s J where
   toFun a := by
     let k := a.val.1.val
     let r := a.val.2.1.val
     let i := a.val.2.2.val
     let d := k+r+2*i
     have ok := a.property
-    change k+r≤s ∧ 2*i+r≤J at ok
+    change k+r≤ s ∧ 2*i+r≤ J at ok
     have hr : r<2 := a.val.2.1.isLt
     have eq : (d-k)%2=r := by dsimp [d]; omega
-    have kd : k≤d := by dsimp [d]; omega
+    have kd : k≤ d := by dsimp [d]; omega
     have top := (diagonalTop_iff hs).mpr ⟨kd,eq.symm ▸ ok.1⟩
-    have lo : cut J d≤k := by unfold cut; dsimp [d]; omega
+    have lo : cut J d≤ k := by unfold cut; dsimp [d]; omega
     refine ⟨⟨d,?_⟩,⟨k-cut J d,?_⟩⟩
     · dsimp [d]
       omega
-    · change k-cut J d<diagonalTop s d+1-cut J d
+    · change k-cut J d< diagonalTop s d+1-cut J d
       omega
   invFun a := by
     let d := a.1.val
@@ -677,23 +268,23 @@ private def shearDiagonalEquiv (s J : ℕ) (hs : 0<s) : ShearBlock s J ≃ Grade
     let r := (d-k)%2
     let i := (d-k)/2
     have hh := a.2.isLt
-    change a.2.val<diagonalTop s d+1-cut J d at hh
-    have kt : k≤diagonalTop s d := by dsimp [k]; omega
+    change a.2.val< diagonalTop s d+1-cut J d at hh
+    have kt : k≤ diagonalTop s d := by dsimp [k]; omega
     obtain ⟨kd,kr⟩ := (diagonalTop_iff hs).mp kt
-    change k+r≤s at kr
+    change k+r≤ s at kr
     have hr : r<2 := Nat.mod_lt _ (by decide)
     have eq : k+r+2*i=d := by dsimp [r,i]; omega
-    have hj : 2*i+r≤J := by
-      have h : d-J≤k := by change cut J d≤k; dsimp [k]; omega
+    have hj : 2*i+r≤ J := by
+      have h : d-J≤ k := by change cut J d≤ k; dsimp [k]; omega
       omega
     exact ⟨(⟨k,by omega⟩,⟨r,hr⟩,⟨i,by omega⟩),kr,hj⟩
   left_inv a := by
     obtain ⟨⟨k,r,i⟩,p⟩ := a
     apply Subtype.ext
     let d := k.val+r.val+2*i.val
-    have hlo : cut J d≤k.val := by
+    have hlo : cut J d≤ k.val := by
       have h := p.2
-      change 2*i.val+r.val≤J at h
+      change 2*i.val+r.val≤ J at h
       unfold cut
       dsimp [d]
       omega
@@ -716,8 +307,8 @@ private def shearDiagonalEquiv (s J : ℕ) (hs : 0<s) : ShearBlock s J ≃ Grade
     obtain ⟨d,k⟩ := a
     let x := cut J d.val+k.val
     have h := k.isLt
-    change k.val<diagonalTop s d.val+1-cut J d.val at h
-    have ht : x≤diagonalTop s d.val := by dsimp [x]; omega
+    change k.val< diagonalTop s d.val+1-cut J d.val at h
+    have ht : x≤ diagonalTop s d.val := by dsimp [x]; omega
     have kh := (diagonalTop_iff hs).mp ht
     have e : x+(d.val-x)%2+2*((d.val-x)/2)=d.val := by omega
     apply Sigma.ext
@@ -728,7 +319,7 @@ private def shearDiagonalEquiv (s J : ℕ) (hs : 0<s) : ShearBlock s J ≃ Grade
       dsimp [x]
       omega
 
-private theorem convert_rectangles {M : Type} [AddCommMonoid M] (s J : ℕ) (f : ℕ→ℕ→ℕ→M) :
+private theorem convert_rectangles {M : Type} [AddCommMonoid M] (s J : ℕ) (f : ℕ→ℕ→ℕ→ M) :
     (∑ k : Fin (s+1),∑ r : Fin 2,∑ i : Fin (J/2+1),f k.val r.val i.val)=
       ∑ k∈Finset.range (s+1),∑ r∈Finset.range 2,∑ i∈Finset.range (J/2+1),f k r i := by
   have inner (k r : ℕ) := Fin.sum_univ_eq_sum_range (f k r) (J/2+1)
@@ -738,9 +329,9 @@ private theorem convert_rectangles {M : Type} [AddCommMonoid M] (s J : ℕ) (f :
   exact Fin.sum_univ_eq_sum_range (fun k : ℕ =>
     ∑ r∈Finset.range 2,∑ i∈Finset.range (J/2+1),f k r i) (s+1)
 
-theorem shear_diagonal_sum {M : Type} [AddCommMonoid M] (s J : ℕ) (hs : 0<s) (f : ℕ→ℕ→M) :
+theorem shear_diagonal_sum {M : Type} [AddCommMonoid M] (s J : ℕ) (hs : 0< s) (f : ℕ→ℕ→ M) :
     (∑ k∈Finset.range (s+1),∑ r∈Finset.range 2,∑ i∈Finset.range (J/2+1),
-      if k+r≤s ∧ 2*i+r≤J then f (k+r+2*i) k else 0)=
+      if k+r≤ s ∧ 2*i+r≤ J then f (k+r+2*i) k else 0)=
     ∑ d∈Finset.range (J+s+1),∑ k∈Finset.range (diagonalWidth s J d),f d (cut J d+k) := by
   classical
   rw [←convert_rectangles]
@@ -749,18 +340,18 @@ theorem shear_diagonal_sum {M : Type} [AddCommMonoid M] (s J : ℕ) (hs : 0<s) (
     (fun t : GradeBlock s J => f t.1.val (cut J t.1.val+t.2.val))
     (fun t => by
       have hh := t.property.2
-      have h : cut J (t.val.1.val+t.val.2.1.val+2*t.val.2.2.val)≤t.val.1.val := by unfold cut; omega
+      have h : cut J (t.val.1.val+t.val.2.1.val+2*t.val.2.2.val)≤ t.val.1.val := by unfold cut; omega
       let d := t.val.1.val+t.val.2.1.val+2*t.val.2.2.val
       change f d t.val.1.val=f d (cut J d+(t.val.1.val-cut J d))
       rw [Nat.add_sub_of_le h])
   rw [Fintype.sum_sigma] at e
   have old : (∑ t : ShearBlock s J, f (t.val.1.val+t.val.2.1.val+2*t.val.2.2.val) t.val.1.val) =
       ∑ t : Fin (s+1) × Fin 2 × Fin (J/2+1),
-        if t.1.val+t.2.1.val≤s ∧ 2*t.2.2.val+t.2.1.val≤J
+        if t.1.val+t.2.1.val≤ s ∧ 2*t.2.2.val+t.2.1.val≤ J
         then f (t.1.val+t.2.1.val+2*t.2.2.val) t.1.val else 0 := by
     rw [←Finset.sum_filter]
     simpa only [Finset.subtype_univ] using Finset.sum_subtype_eq_sum_filter (s:=Finset.univ)
-      (p:=fun t : Fin (s+1) × Fin 2 × Fin (J/2+1) => t.1.val+t.2.1.val≤s ∧ 2*t.2.2.val+t.2.1.val≤J)
+      (p:=fun t : Fin (s+1) × Fin 2 × Fin (J/2+1) => t.1.val+t.2.1.val≤ s ∧ 2*t.2.2.val+t.2.1.val≤ J)
       (fun t => f (t.1.val+t.2.1.val+2*t.2.2.val) t.1.val)
   rw [old] at e
   simp only [Fintype.sum_prod_type,Prod.fst,Prod.snd,Sigma.fst,Sigma.snd] at e
@@ -791,59 +382,59 @@ def rectangleSeed (q T J h d : ℕ) : ℤ := (T:ℤ)+1-q*d-h*cut J d
 
 def rectangleDimension (w W s q T J tau h : ℕ) (rounding : ℤ) : ℤ :=
   ∑ k∈Finset.range (s+1),∑ r∈Finset.range 2,∑ i∈Finset.range (J/2+1),
-    if k+r≤s ∧ 2*i+r≤J then
+    if k+r≤ s ∧ 2*i+r≤ J then
       ((W:ℤ)+rounding-rectangleCharge w tau J (k+r+2*i) k)*rectangleSeed q T J h (k+r+2*i)
     else 0
 
-private theorem charge_cast (w tau J k r i : ℕ) (hw : 1<w) :
+private theorem charge_cast (w tau J k r i : ℕ) (hw : 1< w) :
     (flatCharge w tau J (k,r,i,0):ℤ)=rectangleCharge w tau J (k+r+2*i) k := by
-  have w1 : 1≤w := hw.le
+  have w1 : 1≤ w := hw.le
   unfold flatCharge rectangleCharge grade
   push_cast [Nat.cast_sub w1]
   rw [show k+(2*i+r)=k+r+2*i by omega]
   ring
 
-theorem rectangle_bounds (w W s q T J tau h : ℕ) (hw : 1<w)
-    (spatialRoom : w*(J+s)+tau*s≤W) (seedRoom : q*(J+s)+h*s≤T+1) :
+theorem rectangle_bounds (w W s q T J tau h : ℕ) (hw : 1< w)
+    (spatialRoom : w*(J+s)+tau*s≤ W) (seedRoom : q*(J+s)+h*s≤ T+1) :
     rectangleDimension w W s q T J tau h 1 ≤ 2*(gradedCount w W s q T J tau h:ℤ) ∧
     2*(gradedCount w W s q T J tau h:ℤ) ≤ rectangleDimension w W s q T J tau h 2 := by
   classical
   unfold rectangleDimension gradedCount
   simp only [Nat.cast_sum,Nat.cast_mul,Finset.mul_sum]
   have bound (k r i : ℕ) :
-      (if k+r≤s ∧ 2*i+r≤J then
+      (if k+r≤ s ∧ 2*i+r≤ J then
         ((W:ℤ)+1-rectangleCharge w tau J (k+r+2*i) k)*rectangleSeed q T J h (k+r+2*i)
         else 0) ≤
         2*((flatWidth w W s J tau k r i:ℤ)*seedWidth q T J h (k+(2*i+r))) ∧
       2*((flatWidth w W s J tau k r i:ℤ)*seedWidth q T J h (k+(2*i+r))) ≤
-        (if k+r≤s ∧ 2*i+r≤J then
+        (if k+r≤ s ∧ 2*i+r≤ J then
         ((W:ℤ)+2-rectangleCharge w tau J (k+r+2*i) k)*rectangleSeed q T J h (k+r+2*i)
         else 0) := by
-    by_cases valid : k+r≤s ∧ 2*i+r≤J
+    by_cases valid : k+r≤ s ∧ 2*i+r≤ J
     · let d := k+r+2*i
       have gradeEq : k+(2*i+r)=d := by dsimp [d]; omega
-      have du : d≤J+s := by dsimp [d]; omega
-      have eu : cut J d≤s := by unfold cut; omega
-      have wbase : k*(w-1)+r*w+2*i*w≤w*d := by
+      have du : d≤ J+s := by dsimp [d]; omega
+      have eu : cut J d≤ s := by unfold cut; omega
+      have wbase : k*(w-1)+r*w+2*i*w≤ w*d := by
         have hk := Nat.mul_le_mul_left k (Nat.sub_le w 1)
         dsimp [d]
         rw [mul_add,mul_add,mul_comm w k,mul_comm w r,mul_comm w (2*i)]
         exact Nat.add_le_add_right (Nat.add_le_add_right hk _) _
-      have wlim : flatCharge w tau J (k,r,i,0)≤W := by
+      have wlim : flatCharge w tau J (k,r,i,0)≤ W := by
         unfold flatCharge grade
         rw [gradeEq]
         simp only [mul_zero,add_zero]
         exact (Nat.add_le_add wbase le_rfl).trans
           ((Nat.add_le_add (Nat.mul_le_mul_left w du) (Nat.mul_le_mul_left tau eu)).trans spatialRoom)
-      have sl : q*d+h*cut J d≤T+1 :=
+      have sl : q*d+h*cut J d≤ T+1 :=
         (Nat.add_le_add (Nat.mul_le_mul_left q du) (Nat.mul_le_mul_left h eu)).trans seedRoom
-      have s1 : q*d≤T+1 := by omega
-      have s2 : h*cut J d≤T+1-q*d := by omega
+      have s1 : q*d≤ T+1 := by omega
+      have s2 : h*cut J d≤ T+1-q*d := by omega
       have seedEq : (seedWidth q T J h d:ℤ)=rectangleSeed q T J h d := by
         unfold seedWidth rectangleSeed
         push_cast [Nat.cast_sub s1,Nat.cast_sub s2] <;> rfl
-      have seedNon : 0≤rectangleSeed q T J h d := by rw [←seedEq]; exact Int.ofNat_zero_le _
-      have fOn : k+r≤s ∧ 2*i+r≤J ∧ flatCharge w tau J (k,r,i,0)≤W :=
+      have seedNon : 0≤ rectangleSeed q T J h d := by rw [←seedEq]; exact Int.ofNat_zero_le _
+      have fOn : k+r≤ s ∧ 2*i+r≤ J ∧ flatCharge w tau J (k,r,i,0)≤ W :=
         ⟨valid.1,valid.2,wlim⟩
       simp only [ite_eq_left valid,flatWidth,ite_eq_left fOn,gradeEq,seedEq,←mul_assoc]
       have exactC := charge_cast w tau J k r i hw
@@ -854,7 +445,7 @@ theorem rectangle_bounds (w W s q T J tau h : ℕ) (hw : 1<w)
       have b : 2*((W-flatCharge w tau J (k,r,i,0))/2+1:ℕ)≤((W:ℤ)+2-rectangleCharge w tau J d k) := by
         omega
       exact ⟨mul_le_mul_of_nonneg_right a seedNon,mul_le_mul_of_nonneg_right b seedNon⟩
-    · have off : ¬(k+r≤s ∧ 2*i+r≤J ∧ flatCharge w tau J (k,r,i,0)≤W) :=
+    · have off : ¬(k+r≤ s ∧ 2*i+r≤ J ∧ flatCharge w tau J (k,r,i,0)≤ W) :=
         fun h0 => valid ⟨h0.1,h0.2.1⟩
       simp [valid,flatWidth,off]
   constructor <;>
@@ -902,8 +493,8 @@ private theorem sum_indices (s J d : ℕ) :
   rw [Finset.sum_add_distrib,Finset.sum_const,Finset.card_range,nsmul_eq_mul,Nat.cast_id,
     Finset.sum_range_id,mul_comm (diagonalWidth s J d) (cut J d)]
 
-private theorem index_bound (w s J d : ℕ) (hw : 1≤w) (hs : 0<s) :
-    diagonalIndexSum s J d≤w*d*diagonalWidth s J d := by
+private theorem index_bound (w s J d : ℕ) (hw : 1≤ w) (hs : 0< s) :
+    diagonalIndexSum s J d≤ w*d*diagonalWidth s J d := by
   rw [←sum_indices]
   calc
     _≤∑ _k ∈ Finset.range (diagonalWidth s J d),w*d := by
@@ -911,11 +502,11 @@ private theorem index_bound (w s J d : ℕ) (hw : 1≤w) (hs : 0<s) :
       intro k hk
       have hi := Finset.mem_range.mp hk
       unfold diagonalWidth at hi
-      have kt : cut J d+k≤diagonalTop s d := by omega
+      have kt : cut J d+k≤ diagonalTop s d := by omega
       exact ((diagonalTop_iff hs).mp kt).1.trans (Nat.le_mul_of_pos_left _ hw)
     _=_ := by simp only [Finset.sum_const,Finset.card_range,nsmul_eq_mul,Nat.cast_id]; ring
 
-theorem rectangle_by_grade (w W s q T J tau h : ℕ) (a : ℤ) (hw : 1≤w) (hs : 0<s) :
+theorem rectangle_by_grade (w W s q T J tau h : ℕ) (a : ℤ) (hw : 1≤ w) (hs : 0< s) :
     rectangleDimension w W s q T J tau h a =
     ∑ d∈Finset.range (J+s+1),
       (((W:ℤ)+a)*diagonalWidth s J d-diagonalChargeSum w s J d-(tau:ℤ)*cut J d*diagonalWidth s J d)*
@@ -940,7 +531,7 @@ theorem rectangle_by_grade (w W s q T J tau h : ℕ) (a : ℤ) (hw : 1≤w) (hs 
     Finset.card_range,nsmul_eq_mul]
   ring
 
-theorem rectangle_moment_formula (w W s q T J tau h : ℕ) (a : ℤ) (hw : 1≤w) (hs : 0<s) :
+theorem rectangle_moment_formula (w W s q T J tau h : ℕ) (a : ℤ) (hw : 1≤ w) (hs : 0< s) :
     let M := affineMoments w s J (J+s+1)
     rectangleDimension w W s q T J tau h a =
       ((W:ℤ)+a)*(((T:ℤ)+1)*M 0-q*M 1-h*M 2) -
@@ -1046,7 +637,7 @@ theorem doubleMoment (w s J d : ℕ) (hw : 1 ≤ w) (i : Fin 8) :
     change e*n+n*(n-1)/2 ≤ w*d*n
     by_cases zero : n=0
     · simp [zero]
-    have rng : e+(n-1)≤d := by omega
+    have rng : e+(n-1)≤ d := by omega
     have upper := Nat.mul_le_mul_right n rng
     have more := Nat.mul_le_mul_right (d*n) hw
     calc
@@ -1064,7 +655,7 @@ theorem doubleMoment (w s J d : ℕ) (hw : 1 ≤ w) (i : Fin 8) :
     · simp [hz]
     have hh : ((n*(n-1)/2:ℕ):ℤ)*2 = (n:ℤ)*(n-1) := by
       have H := congrArg (fun k : ℕ => (k:ℤ)) tri
-      simpa only [Nat.cast_mul, Nat.cast_ofNat, Nat.cast_sub (by omega : 1≤n), Nat.cast_one] using H
+      simpa only [Nat.cast_mul, Nat.cast_ofNat, Nat.cast_sub (by omega : 1≤ n), Nat.cast_one] using H
     linear_combination -hh
   dsimp only [e,n] at charge
   fin_cases i <;> simp [affineMomentAt, doubleRow] <;>
@@ -1097,9 +688,9 @@ theorem momentsNext (w s J a : ℕ) :
   simp [affineMoments, Finset.sum_range_succ]
 
 theorem pairInterval (w s J a k : ℕ) (e0 n0 e1 n1 es ns : ℤ) (i : Fin 8)
-    (h0 : ∀ j<k, 2*((affineMomentAt w s J (a+2*j) i:ℕ):ℤ) =
+    (h0 : ∀ j< k, 2*((affineMomentAt w s J (a+2*j) i:ℕ):ℤ) =
       rowLine w a e0 n0 2 es ns j i)
-    (h1 : ∀ j<k, 2*((affineMomentAt w s J (a+2*j+1) i:ℕ):ℤ) =
+    (h1 : ∀ j< k, 2*((affineMomentAt w s J (a+2*j+1) i:ℕ):ℤ) =
       rowLine w ((a:ℤ)+1) e1 n1 2 es ns j i) :
     48*((affineMoments w s J (a+2*k) i:ℕ):ℤ) =
     48*((affineMoments w s J a i:ℕ):ℤ) +
@@ -1123,9 +714,9 @@ namespace ProximityPrize.SubmissionBinaryLower.B6407GradedShear
 
 theorem extendPairReceipt (w s J a k : ℕ) (e0 n0 e1 n1 es ns : ℤ)
     (hw : 1 ≤ w) (v0 v1 : Fin 8 → ℕ) (hbase : affineMoments w s J a = v0)
-    (h0 : ∀ j<k, (B6407HomogeneousShear.cut J (a+2*j):ℤ) = e0+es*j ∧
+    (h0 : ∀ j< k, (B6407HomogeneousShear.cut J (a+2*j):ℤ) = e0+es*j ∧
       (diagonalWidth s J (a+2*j):ℤ) = n0+ns*j)
-    (h1 : ∀ j<k, (B6407HomogeneousShear.cut J (a+2*j+1):ℤ) = e1+es*j ∧
+    (h1 : ∀ j< k, (B6407HomogeneousShear.cut J (a+2*j+1):ℤ) = e1+es*j ∧
       (diagonalWidth s J (a+2*j+1):ℤ) = n1+ns*j)
     (hv : ∀ i, 48*(v0 i:ℤ) + cubicTotal (fun j => rowLine w a e0 n0 2 es ns j i) k +
       cubicTotal (fun j => rowLine w ((a:ℤ)+1) e1 n1 2 es ns j i) k = 48*(v1 i:ℤ)) :
@@ -1164,47 +755,47 @@ variable {K : Type} [Field K] [CharP K 2] {I R E : Type*} [Fintype I] [Decidable
 misses use the tested slope resultant. Exceptional misses use the local
 polynomial remainder and can have a different exponent at each site. -/
 theorem cleared_from_solution {w W WF s q T H J : ℕ}
-    (hw : 1<w) (hs : 1≤s)
-    (x : I↪K) (y : I→K[X]) (reg : R→I) (ex : E→I)
+    (hw : 1< w) (hs : 1≤ s)
+    (x : I↪K) (y : I→ K[X]) (reg : R→ I) (ex : E→ I)
     (regularSites : Finset I) (depth : ℕ)
     (k m b : I→ℕ) (br : R→ℕ) (be er : E→ℕ)
     (cover : ∀ i∈regularSites, ∃ r,reg r=i ∧ br r=depth)
     (mark : ∀ i,b i≠0 →
       (∃ r : R,reg r=i ∧ br r=b i) ∨ (∃ r : E,ex r=i ∧ be r=b i))
-    (fc : KerDIdx w WF 1→K[X]) (F : ContactPoly (Polynomial K))
-    (heq : F=∑ e,cC (fc e)*kerDBasisPoly e.1) (height : mixed q F≤H)
+    (fc : KerDIdx w WF 1→ K[X]) (F : ContactPoly (Polynomial K))
+    (heq : F=∑ e,cC (fc e)*kerDBasisPoly e.1) (height : mixed q F≤ H)
     (irr : Irreducible F) (slope : F.natDegree=1) (inv : contactDeriv F=0)
-    (fweight : wdeg w F≤WF) (hwf : w-1≤WF)
+    (fweight : wdeg w F≤ WF) (hwf : w-1≤ WF)
     (quartic : (F.coeff 1).natDegree=4)
     (ord : ∀ i,twOrdGE (localized (x i) (y i) fc) (k i))
     (kreg : ∀ r,k (reg r)=2)
     (regF : ∀ r,evalXAt (F.coeff 1) (x (reg r))≠0)
     (u : Global K w W s q T) (v : Aux K m k s 1 q T H)
     (proper : resultant F (source q T u) 1 s≠0)
-    (qcap : (resultant F (source q T u) 1 s).natDegree≤J+4*s)
+    (qcap : (resultant F (source q T u) 1 s).natDegree≤ J+4*s)
     (primary : ∀ i,twOrdGE (localized (x i) (y i) (decode (width q T) u)-
         localized (x i) (y i) fc*multiplier (decode (localWidth q (T-H)) (v i))) (m i))
-    (regTests : ∀ r,∀ l<br r,∀ j,2*m (reg r)+3*s≤2*l+j → j≤J+4*s →
+    (regTests : ∀ r,∀ l< br r,∀ j,2*m (reg r)+3*s≤2*l+j → j≤ J+4*s →
       ((B6402RegularSystem.phi F (x (reg r)) (y (reg r)) u).coeff j).coeff (2*l)=0)
-    (L : E→Fibre K)
+    (L : E→ Fibre K)
     (exForm : ∀ r,(localized (x (ex r)) (y (ex r)) fc).coeff 0=
       (X:Fibre K)^(er r)*L r)
     (exTests : ∀ r,remainderConditions (localized (x (ex r)) (y (ex r)) fc)
       ((X:Fibre K)^(er r)) (L r) (be r) (B6402ExceptionalInterpolation.localSource (x (ex r)) (y (ex r)) u)) :
-    ∃ (Q' : BiPoly (Polynomial K)) (excluded : Finset K),Q'≠0 ∧ Q'.natDegree≤J+4*s ∧
-      excluded.card≤Fintype.card R*H ∧
-      (∀ j a,((Q'.coeff j).coeff a).natDegree≤T+s*H) ∧
-      weightedSupportDegree Q' w+2*depth*regularSites.card≤W+s*(WF-(w-1)) ∧
+    ∃ (Q' : BiPoly (Polynomial K)) (excluded : Finset K),Q'≠0 ∧ Q'.natDegree≤ J+4*s ∧
+      excluded.card≤ Fintype.card R*H ∧
+      (∀ j a,((Q'.coeff j).coeff a).natDegree≤ T+s*H) ∧
+      weightedSupportDegree Q' w+2*depth*regularSites.card≤ W+s*(WF-(w-1)) ∧
       (∀ i,resultantOrder (m i) (k i) s≤
         lineOrd Q' (x i) (y i)+(if i∈regularSites then 2*depth else 0)) ∧
-      ∀ z∉excluded,∀ (P : K[X]) (fits : Finset I),P.natDegree≤w → evalContact (evalZContact F z) P=0 →
+      ∀ z∉excluded,∀ (P : K[X]) (fits : Finset I),P.natDegree≤ w → evalContact (evalZContact F z) P=0 →
         (∀ i,i∈fits ↔ P.eval (x i)=(y i).eval z) →
         W<(∑ i,if i∈fits then 2*m i else 2*b i) →
         BCHKSSubstitutionVanish.triEval Q' z P=0 := by
   classical
   let G := source q T u
   let Q := resultant F G 1 s
-  have hw0 : 0<w := by omega
+  have hw0 : 0< w := by omega
   obtain ⟨Gi,Gs,Gw,Gz⟩ := source_bounds hw0 u
   have Ftop : F.coeff 1≠0 := by rw [←slope,coeff_natDegree]; exact leadingCoeff_ne_zero.mpr irr.ne_zero
   have ordR (i : I) : OrdGE Q (x i) (y i) (resultantOrder (m i) (k i) s) := by
@@ -1228,12 +819,12 @@ theorem cleared_from_solution {w W WF s q T H J : ℕ}
     mark fc F heq height irr slope inv quartic ord kreg regF u v proper qcap primary regTests L exForm exTests
   obtain ⟨Q',qn,eq⟩ := factored x regularSites depth Q proper loc
   have ln := loc_ne x regularSites depth
-  have qp : Q'.natDegree≤J+4*s := by
-    change Q.natDegree≤J+4*s at qcap
+  have qp : Q'.natDegree≤ J+4*s := by
+    change Q.natDegree≤ J+4*s at qcap
     rw [eq,natDegree_mul ln qn] at qcap
     omega
-  have weight : weightedSupportDegree Q' w+2*depth*regularSites.card≤W+s*(WF-(w-1)) := by
-    have h : weightedSupportDegree Q w≤W+s*(WF-(w-1)) := by
+  have weight : weightedSupportDegree Q' w+2*depth*regularSites.card≤ W+s*(WF-(w-1)) := by
+    have h : weightedSupportDegree Q w≤ W+s*(WF-(w-1)) := by
       simpa only [one_mul] using
         weightedSupportDegree_resultant_le F G w WF W 1 s fweight Gw (by simpa using hwf)
     rw [eq,weightedSupportDegree_mul _ _ _ ln qn,weighted_locator,add_comm] at h
@@ -1241,7 +832,7 @@ theorem cleared_from_solution {w W WF s q T H J : ℕ}
   refine ⟨Q',excluded,qn,qp,loss,quotient_seed Q _ Q' proper eq _ zcap,weight,?_,?_⟩
   · intro i
     have hr := residual_line x regularSites depth i (y i) Q Q' qn eq
-    have ho : resultantOrder (m i) (k i) s≤lineOrd Q (x i) (y i) :=
+    have ho : resultantOrder (m i) (k i) s≤ lineOrd Q (x i) (y i) :=
       (ordGE_iff proper _ _ _).mp (ordR i)
     omega
   · intro z hz P fits pd onF agree load
@@ -1289,29 +880,29 @@ private theorem generic_power (n : ℕ) (h : n≤5) :
   exact b.mono (by simp) (by simpa using h) (by simp)
 
 theorem interpolate_cleared {w W WF s q T H J JB : ℕ}
-    (hw : 1<w) (hs : 1≤s) (hH : H≤T) (hJB : W/(w-1)≤JB ∨ J+s≤JB)
-    (x : I↪K) (y : I→K[X]) (reg : R→I) (ex : E→I)
+    (hw : 1< w) (hs : 1≤ s) (hH : H≤ T) (hJB : W/(w-1)≤ JB ∨ J+s≤ JB)
+    (x : I↪K) (y : I→ K[X]) (reg : R→ I) (ex : E→ I)
     (regularSites : Finset I) (depth : ℕ)
     (k m b : I→ℕ) (br : R→ℕ) (be er : E→ℕ)
     (cover : ∀ i∈regularSites, ∃ r,reg r=i ∧ br r=depth)
     (mark : ∀ i,b i≠0 →
       (∃ r : R,reg r=i ∧ br r=b i) ∨ (∃ r : E,ex r=i ∧ be r=b i))
-    (fc : KerDIdx w WF 1→K[X]) (F : ContactPoly (Polynomial K))
-    (heq : F=∑ e,cC (fc e)*kerDBasisPoly e.1) (height : mixed q F≤H)
+    (fc : KerDIdx w WF 1→ K[X]) (F : ContactPoly (Polynomial K))
+    (heq : F=∑ e,cC (fc e)*kerDBasisPoly e.1) (height : mixed q F≤ H)
     (irr : Irreducible F) (slope : F.natDegree=1) (inv : contactDeriv F=0)
-    (fweight : wdeg w F≤WF) (hwf : w-1≤WF)
+    (fweight : wdeg w F≤ WF) (hwf : w-1≤ WF)
     (quartic : (F.coeff 1).natDegree=4)
     (ord : ∀ i,twOrdGE (localized (x i) (y i) fc) (k i))
     (fdeg : ∀ j,(F.coeff j).natDegree≤5)
     (hirrK : Irreducible (liftCRat F))
     (exactOrd : ∀ i,∃ a b,a+b=k i ∧ twCoeff (localized (x i) (y i) fc) a b≠0)
-    (hy : ∀ i,(y i).natDegree≤q)
+    (hy : ∀ i,(y i).natDegree≤ q)
     (d : K[X][X]) (dn : d≠0) (dp : (line d d.derivative).IsPrimitive)
     (cap : (changedOrdinate (shearRatio d) F).natDegree=4)
     (kreg : ∀ r,k (reg r)=2)
     (regF : ∀ r,evalXAt (F.coeff 1) (x (reg r))≠0)
-    (L : E→Fibre K) (db : E→ℕ)
-    (hd : ∀ i,db i≤JB) (hLne : ∀ i,L i≠0)
+    (L : E→ Fibre K) (db : E→ℕ)
+    (hd : ∀ i,db i≤ JB) (hLne : ∀ i,L i≠0)
     (er5 : ∀ i,er i≤5) (hL : ∀ i,Bounds (L i) 0 (db i) H)
     (exForm : ∀ r,(localized (x (ex r)) (y (ex r)) fc).coeff 0=
       (X:Fibre K)^(er r)*L r)
@@ -1322,13 +913,13 @@ theorem interpolate_cleared {w W WF s q T H J JB : ℕ}
       Fintype.card (GradedSlots w W s q T J d.natDegree (seedDegree d))+
         (∑ i,Fintype.card (Seeds (m i-k i) (s-1) q (T-H)))+
         Fintype.card (ExceptionalColumns E s JB T H be db)) :
-    ∃ (Q' : BiPoly (Polynomial K)) (excluded : Finset K),Q'≠0 ∧ Q'.natDegree≤J+4*s ∧
-      excluded.card≤Fintype.card R*H ∧
-      (∀ j a,((Q'.coeff j).coeff a).natDegree≤T+s*H) ∧
-      weightedSupportDegree Q' w+2*depth*regularSites.card≤W+s*(WF-(w-1)) ∧
+    ∃ (Q' : BiPoly (Polynomial K)) (excluded : Finset K),Q'≠0 ∧ Q'.natDegree≤ J+4*s ∧
+      excluded.card≤ Fintype.card R*H ∧
+      (∀ j a,((Q'.coeff j).coeff a).natDegree≤ T+s*H) ∧
+      weightedSupportDegree Q' w+2*depth*regularSites.card≤ W+s*(WF-(w-1)) ∧
       (∀ i,resultantOrder (m i) (k i) s≤
         lineOrd Q' (x i) (y i)+(if i∈regularSites then 2*depth else 0)) ∧
-      ∀ z∉excluded,∀ (P : K[X]) (fits : Finset I),P.natDegree≤w → evalContact (evalZContact F z) P=0 →
+      ∀ z∉excluded,∀ (P : K[X]) (fits : Finset I),P.natDegree≤ w → evalContact (evalZContact F z) P=0 →
         (∀ i,i∈fits ↔ P.eval (x i)=(y i).eval z) →
         W<(∑ i,if i∈fits then 2*m i else 2*b i) →
         BCHKSSubstitutionVanish.triEval Q' z P=0 := by
@@ -1336,7 +927,7 @@ theorem interpolate_cleared {w W WF s q T H J JB : ℕ}
     fc F heq height irr slope inv hirrK d dn dp cap fdeg ord exactOrd (fun i => (X:Fibre K)^er i) L db hd hLne
     (fun i => generic_power (er i) (er5 i)) hL surplus
   have gs := (source_bounds ((by decide : 0<1).trans hw) u).2.1
-  have bound : (resultant F (source q T u) 1 s).natDegree≤J+4*s :=
+  have bound : (resultant F (source q T u) 1 s).natDegree≤ J+4*s :=
     B6407GradedShear.native_resultant_cap (R:=K[X][X]) (F:=FractionRing K[X][X])
       (shearRatio d) F (source q T u) s J slope gs cap.le capG
   exact cleared_from_solution hw hs x y reg ex regularSites depth k m b br be er cover mark
@@ -1358,7 +949,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 5000
 
-theorem seeds_exact (m s q T : ℕ) (room : q*(s+2*m)≤T+1) :
+theorem seeds_exact (m s q T : ℕ) (room : q*(s+2*m)≤ T+1) :
     Fintype.card (Seeds m s q T)+q*localMoment m s=rankKerD m s*(T+1) := by
   have card : Fintype.card (Seeds m s q T)=
       ∑ e : LocalBasisIdx m s,(T+1-q*localWeight e.val) := by
@@ -1375,8 +966,8 @@ theorem seeds_exact (m s q T : ℕ) (room : q*(s+2*m)≤T+1) :
       exact Nat.sub_add_cancel ((Nat.mul_le_mul_left q (B6402Moments.local_grade_le m s e)).trans room)
     _ = _ := by simp [nsmul_eq_mul,card_localBasisIdx,card_localBasisFinset,Nat.cast_id]
 
-theorem slots_mono (w W W' s q T J : ℕ) (hw : 0<w) (le : W≤W') :
-    Fintype.card (TotalSlots w W s q T J)≤Fintype.card (TotalSlots w W' s q T J) := by
+theorem slots_mono (w W W' s q T J : ℕ) (hw : 0< w) (le : W≤ W') :
+    Fintype.card (TotalSlots w W s q T J)≤ Fintype.card (TotalSlots w W' s q T J) := by
   let lift (e : KerDIdx w W s) : KerDIdx w W' s := ⟨e.val,by
     rcases e with ⟨⟨k,r,b,a⟩,mem⟩
     obtain ⟨r0,s0,cap⟩ := (mem_kerDIdxFinset_iff _ _ _ hw _ _ _ _).mp mem
@@ -1406,10 +997,10 @@ def Arithmetic (n w W WF m s b J q T H : ℕ) : Prop :=
 
 theorem budget_of_arithmetic {K : Type} [Field K] [CharP K 2] {I : Type*} [Fintype I]
     (F : ContactPoly (Polynomial K)) (w W WF m s b J q T H : ℕ)
-    (hw : 0<w) (size : 2*m≤J+s) (bm : b≤m)
-    (slope : F.natDegree=1) (td : totalDegree F=5) (wt : WF≤wdeg w F) (hz : mixed q F=H)
-    (roomS : q*J≤T+1) (roomC : q*(J-5)≤T-H+1)
-    (roomP : q*(s+2*m)≤T+1) (roomA : q*((s-1)+2*(m-2))≤T-H+1)
+    (hw : 0< w) (size : 2*m≤ J+s) (bm : b≤ m)
+    (slope : F.natDegree=1) (td : totalDegree F=5) (wt : WF≤ wdeg w F) (hz : mixed q F=H)
+    (roomS : q*J≤ T+1) (roomC : q*(J-5)≤ T-H+1)
+    (roomP : q*(s+2*m)≤ T+1) (roomA : q*((s-1)+2*(m-2))≤ T-H+1)
     (budget : Arithmetic (Fintype.card I) w W WF m s b J q T H) :
     TotalSurplus (I:=I) F w W s q T H m b J := by
   unfold TotalSurplus
@@ -1417,7 +1008,7 @@ theorem budget_of_arithmetic {K : Type} [Field K] [CharP K 2] {I : Type*} [Finty
   let n := Fintype.card I
   let V := Fintype.card (TotalSlots w W s q T J)
   let C := Fintype.card (TotalSlots w (W-WF) (s-1) q (T-H) (J-5))
-  have hC : Fintype.card (TotalSlots w (W-wdeg w F) (s-1) q (T-H) (J-5))≤C :=
+  have hC : Fintype.card (TotalSlots w (W-wdeg w F) (s-1) q (T-H) (J-5))≤ C :=
     slots_mono w _ _ _ _ _ _ hw (Nat.sub_le_sub_left wt _)
   have hV := totalSlots_card w W s q T J hw roomS
   have hG := totalSlots_card w (W-WF) (s-1) q (T-H) (J-5) hw roomC
@@ -1510,10 +1101,10 @@ theorem cofactor_moments : affineMoments 1048575 2367 18643 21011 = ![44139670, 
   decide +kernel
 
 def priceWitness (q : ℕ) : CapWitness :=
-  ⟨true, 685, 19140957963, 100, 174, 430392, 6991871146, 19141072052 * q, 0, 0⟩
+  ⟨true, 690, 19147668849, 100, 172, 430314, 7044252817, 19147782978 * q, 0, 0⟩
 
 theorem priced (q : ℕ) (hq : q = 1 ∨ q = 2) :
-    Binary6407NativeCaps.allowance 6388 28119 29907819783 147175932 q (806400088 * q)
+    Binary6407NativeCaps.allowance 6388 28119 29918282503 148130434 q (800403508 * q)
       (5639095020997706554 * q) (priceWitness q) = true := by
   rcases hq with rfl | rfl <;> decide +kernel
 
@@ -1653,26 +1244,26 @@ noncomputable def missDepth {u₀ u₁ : I → K} {q : ℕ} (f : Model u₀ u₁
   (if i ∈ regular f then 1040 else 0) + (if i ∈ excTwo f then 1 else 0)
 
 def affineWeight (n₀ n₁ n₃ E : ℤ) : ℤ :=
-  (23259581575 : ℤ) - 2080 * (n₀ + n₁) + 1514 * n₃ - 2078 * E
+  (23258559495 : ℤ) - 2080 * (n₀ + n₁) + 1514 * n₃ - 2078 * E
 
 def localCost (q T H m k : ℕ) : ℤ :=
   (rankKerD m 2368 : ℤ) * (T + 1) - q * (localMoment m 2368) -
     ((rankKerD (m - k) 2367 : ℤ) * ((T : ℤ) - H + 1) - q * (localMoment (m - k) 2367))
 
 def sourcePart (q h : ℕ) (W tau : ℤ) : ℤ :=
-  let T : ℤ := 806303000 * q
+  let T : ℤ := 800304052 * q
   (W + 1) * ((T + 1) * 44167788 - q * 464081988132 - h * 2214464800) -
     (T + 1) * 486624718421890524 + q * 6476849112159536635224 + h * 46048801280621355920 -
     tau * ((T + 1) * 2214464800 - q * 43915604714240 - h * 2622479588640)
 
 def cofactorPart (q H h : ℕ) (W WF tau : ℤ) : ℤ :=
-  let T : ℤ := 806303000 * q
+  let T : ℤ := 800304052 * q
   (W - WF + 2) * ((T - H + 1) * 44139670 - q * 463676196102 - h * 2211661088) -
     (T - H + 1) * 486199215099387792 + q * 6469700944899943352058 + h * 45980063433822707280 -
     tau * ((T - H + 1) * 2211661088 - q * 43850051126336 - h * 2618053462752)
 
 def groupedDebt (q H : ℕ) (n₀ n₁ n₃ nᵣ nₑ : ℤ) : ℤ :=
-  let T : ℕ := 806303000 * q
+  let T : ℕ := 800304052 * q
   n₀ * localCost q T H 6388 0 +
   n₁ * localCost q T H 6388 1 +
   nₑ * localCost q T H 6389 2 +
@@ -1690,21 +1281,21 @@ def AffinePassH41 (q : ℕ) (t n₀ n₁ n₃ E tau : ℤ) : Prop :=
   1048575 * (18647 + 2368) + 2368 * tau ≤ affineWeight n₀ n₁ n₃ E ∧
   1048575 * (18647 + 2368 - 5) + 2367 * tau ≤ affineWeight n₀ n₁ n₃ E - (t + 5242874) ∧
   0 < rawMargin q (5*q) 0 t n₀ n₁ n₃ E tau ∧
-  0 < rawMargin q (41*q) 0 t n₀ n₁ n₃ E tau ∧
-  0 < rawMargin q (41*q) (36*q) t n₀ n₁ n₃ E tau
+  0 < rawMargin q (42*q) 0 t n₀ n₁ n₃ E tau ∧
+  0 < rawMargin q (42*q) (37*q) t n₀ n₁ n₃ E tau
 
 attribute [local irreducible] rankKerD localMoment in
 theorem cross_pass (q : ℕ) (hq : q = 1 ∨ q = 2) (t n₀ n₁ n₃ E tau : ℤ)
     (hn0 : 0 ≤ n₀) (hn1 : 0 ≤ n₁) (hv : 0 ≤ n₃) (he : 0 ≤ E) (hz : 0 ≤ tau)
-    (plane : t + 2 * (n₀ + n₁) ≤ 467199) (ec : E + 3*n₃ ≤ 179966)
-    (middle38 : 1000*t+1360*(n₀+n₁) ≤ 306700000+1051*n₃) (upper : t ≤ 364126) (ht : tau ≤ t)
-    (row : 281376 * 1000000 ≤ 1000000*t + 2486881*n₀ + 1243338*n₁ - 1104114*n₃ - 63521*tau) :
+    (plane : t + 2 * (n₀ + n₁) ≤ 468999) (ec : E + 3*n₃ ≤ 183617)
+    (tight42 : 1000*t+1317*(n₀+n₁) ≤ 301644000+1142*n₃) (upper : t ≤ 367126) (ht : tau ≤ t)
+    (row : 282027 * 1000000 ≤ 1000000*t + 2486881*n₀ + 1243338*n₁ - 1104114*n₃ - 63521*tau) :
     AffinePassH41 q t n₀ n₁ n₃ E tau := by
   refine ⟨?_,?_,?_,?_,?_⟩
   · unfold affineWeight
-    linarith only [hn0,hn1,hv,ec,middle38,upper,ht]
+    linarith only [hn0,hn1,hv,ec,tight42,upper,ht]
   · unfold affineWeight
-    linarith only [hn0,hn1,hv,ec,middle38,upper,ht]
+    linarith only [hn0,hn1,hv,ec,tight42,upper,ht]
   all_goals
     rcases hq with rfl | rfl <;>
       norm_num [rawMargin, affineWeight, sourcePart, cofactorPart, groupedDebt,
@@ -1717,36 +1308,36 @@ theorem cross_pass (q : ℕ) (hq : q = 1 ∨ q = 2) (t n₀ n₁ n₃ E tau : �
         local_7426_2367.1, local_7426_2367.2,
         local_8185_2368.1, local_8185_2368.2,
         local_8182_2367.1, local_8182_2367.2] <;>
-      linarith only [row,hn0,hn1,hv,he,hz]
+      linarith only [row,hn0,hn1,hv,he,hz,ec,ht,upper]
 
 theorem raw_margin_positive_H41 (q H h : ℕ) (hq : q = 1 ∨ q = 2)
-    (hlo : 5 * q ≤ H) (hhi : H ≤ 41 * q) (hseed : h + 5 * q ≤ H)
+    (hlo : 5 * q ≤ H) (hhi : H ≤ 42 * q) (hseed : h + 5 * q ≤ H)
     (t n₀ n₁ n₃ E tau : ℤ) (pass : AffinePassH41 q t n₀ n₁ n₃ E tau) :
     0 < rawMargin q H h t n₀ n₁ n₃ E tau := by
   obtain ⟨_, _, c0, c1, c2⟩ := pass
   have p0 : 0 < rawMargin q (5 * q) 0 t n₀ n₁ n₃ E tau := c0
-  have p1 : 0 < rawMargin q (41 * q) 0 t n₀ n₁ n₃ E tau := c1
-  have p2 : 0 < rawMargin q (41 * q) (36 * q) t n₀ n₁ n₃ E tau := c2
-  have eq : 36 * (q : ℤ) * rawMargin q H h t n₀ n₁ n₃ E tau =
-      (41 * (q : ℤ) - H) * rawMargin q (5 * q) 0 t n₀ n₁ n₃ E tau +
-      ((H : ℤ) - 5 * q - h) * rawMargin q (41 * q) 0 t n₀ n₁ n₃ E tau +
-      (h : ℤ) * rawMargin q (41 * q) (36 * q) t n₀ n₁ n₃ E tau := by
+  have p1 : 0 < rawMargin q (42 * q) 0 t n₀ n₁ n₃ E tau := c1
+  have p2 : 0 < rawMargin q (42 * q) (37 * q) t n₀ n₁ n₃ E tau := c2
+  have eq : 37 * (q : ℤ) * rawMargin q H h t n₀ n₁ n₃ E tau =
+      (42 * (q : ℤ) - H) * rawMargin q (5 * q) 0 t n₀ n₁ n₃ E tau +
+      ((H : ℤ) - 5 * q - h) * rawMargin q (42 * q) 0 t n₀ n₁ n₃ E tau +
+      (h : ℤ) * rawMargin q (42 * q) (37 * q) t n₀ n₁ n₃ E tau := by
     unfold rawMargin sourcePart cofactorPart groupedDebt localCost; push_cast; ring
   have qp : 0 < q := by rcases hq with rfl | rfl <;> decide
-  have a : 0 ≤ 41 * (q : ℤ) - H := by omega
+  have a : 0 ≤ 42 * (q : ℤ) - H := by omega
   have b : 0 ≤ (H : ℤ) - 5 * q - h := by omega
   have c : 0 ≤ (h : ℤ) := by omega
   by_contra! bad
-  have left := mul_nonpos_of_nonneg_of_nonpos (by positivity : 0 ≤ 36 * (q : ℤ)) bad
-  rcases (show 0 < 41 * (q : ℤ) - H ∨ 0 < (H : ℤ) - 5 * q - h ∨ 0 < (h : ℤ) by omega) with e | e | e
+  have left := mul_nonpos_of_nonneg_of_nonpos (by positivity : 0 ≤ 37 * (q : ℤ)) bad
+  rcases (show 0 < 42 * (q : ℤ) - H ∨ 0 < (H : ℤ) - 5 * q - h ∨ 0 < (h : ℤ) by omega) with e | e | e
   · have ap := mul_pos e p0; have bp := mul_nonneg b p1.le; have cp := mul_nonneg c p2.le; omega
   · have ap := mul_nonneg a p0.le; have bp := mul_pos e p1; have cp := mul_nonneg c p2.le; omega
   · have ap := mul_nonneg a p0.le; have bp := mul_nonneg b p1.le; have cp := mul_pos e p2; omega
 
 private theorem weight_affine (nr n₀ n₁ n₃ E : ℕ) (part : n₀ + n₁ + n₃ + nr + E = 2097152) :
-    ((2 * (6388 * 1479141 + 1040 * nr + 1797 * n₃ + 1 * E) - 1 : ℕ) : ℤ) =
+    ((2 * (6388 * 1479061 + 1040 * nr + 1797 * n₃ + 1 * E) - 1 : ℕ) : ℤ) =
       affineWeight n₀ n₁ n₃ E := by
-  have pos : 1 ≤ 2 * (6388 * 1479141 + 1040 * nr + 1797 * n₃ + 1 * E) := by omega
+  have pos : 1 ≤ 2 * (6388 * 1479061 + 1040 * nr + 1797 * n₃ + 1 * E) := by omega
   zify [pos]; unfold affineWeight; omega
 
 private theorem uniform_load {u₀ u₁ : I → K} {q : ℕ} (f : Model u₀ u₁ q)
@@ -1768,9 +1359,9 @@ private theorem uniform_load {u₀ u₁ : I → K} {q : ℕ} (f : Model u₀ u�
   have hsum (S : Finset I) (c : ℕ) : (∑ i : I, if i ∈ S then c else 0) = S.card * c := by
     rw [Finset.sum_ite_mem, Finset.univ_inter, Finset.sum_const, smul_eq_mul]
   simp only [split, Finset.sum_add_distrib, hsum]
-  unfold weight; have hA : A = 1479141 := rfl; rw [hA] at many ⊢
-  exact (fun a r t e (ha : 1479141 ≤ a) =>
-    (by omega : 2 * (6388 * 1479141 + 1040 * r + 1797 * t + 1 * e) - 1 <
+  unfold weight; have hA : A = 1479061 := rfl; rw [hA] at many ⊢
+  exact (fun a r t e (ha : 1479061 ≤ a) =>
+    (by omega : 2 * (6388 * 1479061 + 1040 * r + 1797 * t + 1 * e) - 1 <
       a * (2 * 6388) + r * (2 * 1040) + t * (2 * 1797) + e * (2 * 1)))
     Az.card (regular f).card (three f).card (excTwo f).card many
 
@@ -1779,33 +1370,33 @@ private theorem order_at (k r t e l : ℕ) (hk : k ≤ 3)
     (2 * 6388 : ℤ) + 2 * (t : ℤ) + 2 * (e : ℤ) + 2368 * (2 * (k : ℤ) - 1) ≤ (l : ℤ) := by
   interval_cases k <;> simp [resultantOrder] at eq <;> omega
 
-private theorem cleaned_weight_numeric (w wf nr nt ne : ℕ) (h1 : wf ≤ 5607000) (h2 : ne + 3 * nt ≤ 179966)
-    (h3 : w + 2 * 1040 * nr ≤ 2 * (6388 * 1479141 + 1040 * nr + 1797 * nt + 1 * ne) - 1 + 2368 * (wf - 1048574)) :
-    w ≤ 29907819783 := by
+private theorem cleaned_weight_numeric (w wf nr nt ne : ℕ) (h1 : wf ≤ 5610000) (h2 : ne + 3 * nt ≤ 183617)
+    (h3 : w + 2 * 1040 * nr ≤ 2 * (6388 * 1479061 + 1040 * nr + 1797 * nt + 1 * ne) - 1 + 2368 * (wf - 1048574)) :
+    w ≤ 29918282503 := by
   have h4 := Nat.sub_le_sub_right h1 1048574
   have h5 := h3.trans (Nat.add_le_add (Nat.sub_le _ _) (Nat.mul_le_mul_left _ h4))
   norm_num at h5
   linarith only [h2,h5,Nat.zero_le ne]
 
 private theorem cleaned_weight {u₀ u₁ : I → K} {q : ℕ} {f : Model u₀ u₁ q} {Q : BiPoly (Polynomial K)}
-    (hi : f.WF ≤ 5607000) (charge : (excTwo f).card + 3 * (three f).card ≤ 179966)
+    (hi : f.WF ≤ 5610000) (charge : (excTwo f).card + 3 * (three f).card ≤ 183617)
     (wt : weightedSupportDegree Q wY + 2 * 1040 * (regular f).card ≤ weight f + 2368 * (f.WF - (wY - 1))) :
-    weightedSupportDegree Q wY ≤ 29907819783 := by
+    weightedSupportDegree Q wY ≤ 29918282503 := by
   have hw : (wY - 1 : ℕ) = 1048574 := by decide
   rw [hw] at wt
   unfold weight at wt
-  have hA : A = 1479141 := rfl
+  have hA : A = 1479061 := rfl
   rw [hA] at wt
   exact cleaned_weight_numeric _ _ _ _ _ hi charge wt
 
 private theorem cleaned_deficit {u₀ u₁ : I → K} {q : ℕ} {f : Model u₀ u₁ q} {Q : BiPoly (Polynomial K)}
-    {Az : Finset I} (kcap : ∀ i, f.k i ≤ 3) (forced : three f ⊆ Az) (hexc : (excTwo f).card ≤ 179966)
+    {Az : Finset I} (kcap : ∀ i, f.k i ≤ 3) (forced : three f ⊆ Az) (hexc : (excTwo f).card ≤ 183617)
     (wt : weightedSupportDegree Q wY + 2 * 1040 * (regular f).card ≤ weight f + 2368 * (f.WF - (wY - 1)))
     (ordQ : ∀ i, resultantOrder (primaryDepth f i) (f.k i) 2368 ≤ lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) + (if i ∈ regular f then 2080 else 0))
-    (gapHi : G_val f.WF f.k Az < 62001) :
+    (gapHi : G_val f.WF f.k Az < 62401) :
     (weightedSupportDegree Q wY : ℤ) -
       (∑ i ∈ Az, (lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) : ℤ)) +
-      2 * (6388 : ℤ) * ((Az.card : ℤ) - (A : ℤ)) ≤ 147175932 := by
+      2 * (6388 : ℤ) * ((Az.card : ℤ) - (A : ℤ)) ≤ 148130434 := by
   classical
   have site (i : I) :
       (12776 : ℤ) + (if i ∈ three f then (3594 : ℤ) else 0) + (if i ∈ excTwo f then (2 : ℤ) else 0) + 2368 * (2 * (f.k i : ℤ) - 1) ≤
@@ -1828,17 +1419,17 @@ private theorem cleaned_deficit {u₀ u₁ : I → K} {q : ℕ} {f : Model u₀ 
   have hw : (wY - 1 : ℕ) = 1048574 := by decide
   rw [hw] at cg
   have wI : (weightedSupportDegree Q wY : ℤ) + 2080 * ((regular f).card : ℤ) ≤
-      2 * (6388 * 1479141 + 1040 * ((regular f).card : ℤ) + 1797 * ((three f).card : ℤ) + 1 * ((excTwo f).card : ℤ)) - 1 + 2368 * ((f.WF : ℤ) - 1048574) := by
+      2 * (6388 * 1479061 + 1040 * ((regular f).card : ℤ) + 1797 * ((three f).card : ℤ) + 1 * ((excTwo f).card : ℤ)) - 1 + 2368 * ((f.WF : ℤ) - 1048574) := by
     have h := Int.ofNat_le.mpr wt; have hwf := f.lower; rw [hw] at h hwf
-    have hpos : 1 ≤ 2 * (6388 * 1479141 + 1040 * (regular f).card + 1797 * (three f).card + 1 * (excTwo f).card) :=
-      (fun r t e => (by omega : 1 ≤ 2 * (6388 * 1479141 + 1040 * r + 1797 * t + 1 * e))) _ _ _
-    have hW : (weight f : ℤ) = 2 * (6388 * 1479141 + 1040 * ((regular f).card : ℤ) + 1797 * ((three f).card : ℤ) + 1 * ((excTwo f).card : ℤ)) - 1 := by
-      unfold weight; have hA : A = 1479141 := rfl; rw [hA]; zify [hpos]
+    have hpos : 1 ≤ 2 * (6388 * 1479061 + 1040 * (regular f).card + 1797 * (three f).card + 1 * (excTwo f).card) :=
+      (fun r t e => (by omega : 1 ≤ 2 * (6388 * 1479061 + 1040 * r + 1797 * t + 1 * e))) _ _ _
+    have hW : (weight f : ℤ) = 2 * (6388 * 1479061 + 1040 * ((regular f).card : ℤ) + 1797 * ((three f).card : ℤ) + 1 * ((excTwo f).card : ℤ)) - 1 := by
+      unfold weight; have hA : A = 1479061 := rfl; rw [hA]; zify [hpos]
     push_cast [Nat.cast_sub hwf] at h; linarith only [h, hW]
-  have hG : (f.WF : ℤ) - 1048574 - (∑ i ∈ Az, (2 * (f.k i : ℤ) - 1)) ≤ 62000 := by omega
-  have hEC : ((excTwo f).card : ℤ) ≤ 179966 := by exact_mod_cast hexc
+  have hG : (f.WF : ℤ) - 1048574 - (∑ i ∈ Az, (2 * (f.k i : ℤ) - 1)) ≤ 62400 := by omega
+  have hEC : ((excTwo f).card : ℤ) ≤ 183617 := by exact_mod_cast hexc
   have hFitExc : (0 : ℤ) ≤ ((Az ∩ excTwo f).card : ℤ) := by positivity
-  change _ - _ + 2 * (6388 : ℤ) * ((Az.card : ℤ) - (1479141 : ℕ)) ≤ (147175932 : ℕ)
+  change _ - _ + 2 * (6388 : ℤ) * ((Az.card : ℤ) - (1479061 : ℕ)) ≤ (148130434 : ℕ)
   push_cast at sumL hG ⊢; linarith only [wI, sumL, hG, hEC, hFitExc]
 
 private theorem local_cost_grouped {u₀ u₁ : I → K} {q : ℕ}
@@ -1947,33 +1538,33 @@ private theorem three_mem {u₀ u₁ : I → K} {q : ℕ} (f : Model u₀ u₁ q
 
 attribute [local irreducible] excTwo regular three count exceptionalCount
 
-private theorem hT_aux {q H : ℕ} (hq : q = 1 ∨ q = 2) (hH : H ≤ 41 * q) : H ≤ 806303000 * q := by
+private theorem hT_aux {q H : ℕ} (hq : q = 1 ∨ q = 2) (hH : H ≤ 42 * q) : H ≤ 800304052 * q := by
   rcases hq with rfl | rfl <;> omega
 
-private theorem wf_le_weight_aux {wf r t e : ℕ} (h : wf ≤ 5607000) :
-    wf ≤ 2 * (6388 * 1479141 + 1040 * r + 1797 * t + 1 * e) - 1 := by omega
+private theorem wf_le_weight_aux {wf r t e : ℕ} (h : wf ≤ 5610000) :
+    wf ≤ 2 * (6388 * 1479061 + 1040 * r + 1797 * t + 1 * e) - 1 := by omega
 
-private theorem sr_bound_aux {q H h : ℕ} (hq : q = 1 ∨ q = 2) (hH : H ≤ 41 * q) (hseed : h + 5 * q ≤ H) :
-    q * (18647 + 2368) + h * 2368 ≤ 806303000 * q + 1 := by
+private theorem sr_bound_aux {q H h : ℕ} (hq : q = 1 ∨ q = 2) (hH : H ≤ 42 * q) (hseed : h + 5 * q ≤ H) :
+    q * (18647 + 2368) + h * 2368 ≤ 800304052 * q + 1 := by
   rcases hq with rfl | rfl <;> omega
 
-private theorem cr_bound_aux {q H h : ℕ} (hq : q = 1 ∨ q = 2) (hH : H ≤ 41 * q) (hseed : h + 5 * q ≤ H) :
-    q * (18647 + 2368 - 5) + h * 2367 ≤ 806303000 * q - H + 1 := by
+private theorem cr_bound_aux {q H h : ℕ} (hq : q = 1 ∨ q = 2) (hH : H ≤ 42 * q) (hseed : h + 5 * q ≤ H) :
+    q * (18647 + 2368 - 5) + h * 2367 ≤ 800304052 * q - H + 1 := by
   rcases hq with rfl | rfl <;> omega
 
 private theorem nr_eq_aux {a b d r e : ℕ} (h : a + b + d + r + e = 2097152) :
     (r : ℤ) = 2097152 - (a : ℤ) - (b : ℤ) - (d : ℤ) - (e : ℤ) := by omega
 
 private theorem r1_bound_aux {q pd : ℕ} (hq : q = 1 ∨ q = 2) (hd : pd ≤ 9226) :
-    q * (2368 + 2 * pd) ≤ 806303000 * q + 1 := by
+    q * (2368 + 2 * pd) ≤ 800304052 * q + 1 := by
   rcases hq with rfl | rfl <;> omega
 
-private theorem r2_bound_aux {q H pd k : ℕ} (hq : q = 1 ∨ q = 2) (hH : H ≤ 41 * q) (hd : pd ≤ 9226) :
-    q * (2367 + 2 * (pd - k)) ≤ 806303000 * q - H + 1 := by
+private theorem r2_bound_aux {q H pd k : ℕ} (hq : q = 1 ∨ q = 2) (hH : H ≤ 42 * q) (hd : pd ≤ 9226) :
+    q * (2367 + 2 * (pd - k)) ≤ 800304052 * q - H + 1 := by
   rcases hq with rfl | rfl <;> omega
 
-private theorem upper_bound_aux {q H d : ℕ} (hq : q = 1 ∨ q = 2) (hH : H ≤ 41 * q)
-    (h1 : d ≤ 806303000 * q + 2368 * H) : d ≤ 806400088 * q := by
+private theorem upper_bound_aux {q H d : ℕ} (hq : q = 1 ∨ q = 2) (hH : H ≤ 42 * q)
+    (h1 : d ≤ 800304052 * q + 2368 * H) : d ≤ 800403508 * q := by
   rcases hq with rfl | rfl <;> omega
 
 private theorem card_tests_congr {a b : ℕ} (h : a = b) (s v J T : ℕ) :
@@ -1984,37 +1575,43 @@ private theorem card_graded_congr {W₁ W₂ : ℕ} (h : W₁ = W₂) (w s q T J
     Fintype.card (GradedSlots w W₁ s q T J d h₀) =
     Fintype.card (GradedSlots w W₂ s q T J d h₀) := by cases h; rfl
 
+private theorem sum_test_card48 {n b : ℕ} (a : Fin n → ℕ) (s v J T : ℕ)
+    (same : ∀j, a j = b) :
+    (∑j, Fintype.card (B6402RegularSystem.Tests (a j) s v J T)) =
+    n * Fintype.card (B6402RegularSystem.Tests b s v J T) := by
+  simp only [same, Finset.sum_const, Finset.card_univ, nsmul_eq_mul, Nat.cast_id, Fintype.card_fin]
+
 theorem payment_of_affine_H41 {u₀ u₁ : I → K} {q : ℕ} (hq : q = 1 ∨ q = 2)
     (f : Model u₀ u₁ q) (window : ResidualWindow f)
-    (kcap : ∀ i, f.k i ≤ 3) (hi : f.WF ≤ 5607000) (n3 : (three f).card ≤ 59988)
+    (kcap : ∀ i, f.k i ≤ 3) (hi : f.WF ≤ 5610000) (n3 : (three f).card ≤ 61205)
     (d : K[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) d)
     (S : Finset K) (P : K → K[X]) (Az : K → Finset I)
     (native : ∀ z ∈ S, Nonempty (NativeAt f z (P z) (Az z)))
-    (gap : ∀ z ∈ S, G_val f.WF f.k (Az z) < 62001)
+    (gap : ∀ z ∈ S, G_val f.WF f.k (Az z) < 62401)
     (pass : AffinePassH41 q ((f.WF : ℤ) - 5242874) (count f.k 0) (count f.k 1) (count f.k 3) (exceptionalCount f) d.natDegree) :
-    FamilyPayment u₀ u₁ q S P Az (5639095020997706554 * q + 2097152 * (41 * q)) := by
+    FamilyPayment u₀ u₁ q S P Az (5639095020997706554 * q + 2097152 * (42 * q)) := by
   classical
   let H := mixed q f.F
   let h := seedDegree d
-  let T := 806303000 * q
-  have height : H ≤ 41 * q := window.height
+  let T := 800304052 * q
+  have height : H ≤ 42 * q := window.height
   have hT : H ≤ T := hT_aux hq height
   have hseed : h + 5 * q ≤ H :=
     (factor_shear_of_reduction f.F q wY f.slope f.invariant (f.degree 0) f.quartic d red).2.2
   have hlo : 5 * q ≤ H := Nat.le_trans (Nat.le_add_left _ _) hseed
-  have hexc : (excTwo f).card ≤ 179966 := by
+  have hexc : (excTwo f).card ≤ 183617 := by
     have hc := window.charge
     unfold B6407LabelAlphabet.charge at hc
     rw [excTwo_eq_exceptions]
     exact Nat.lt_succ_iff.mp (Nat.lt_of_le_of_lt (Nat.le_add_right _ _) hc)
   obtain ⟨part, h3⟩ := partition_counts f kcap
   have hW_eq : (weight f : ℤ) = affineWeight (count f.k 0) (count f.k 1) (count f.k 3) (exceptionalCount f) := by
-    unfold weight; have hA : A = 1479141 := rfl
+    unfold weight; have hA : A = 1479061 := rfl
     rw [hA, h3, excTwo_card_eq]; exact weight_affine (regular f).card _ _ _ _ part
   have roomS : 1048575 * (18647 + 2368) + 2368 * d.natDegree ≤ weight f := by
     have := pass.1; rw [← hW_eq] at this; exact_mod_cast this
   have hWF_le : f.WF ≤ weight f := by
-    unfold weight; have hA : A = 1479141 := rfl; rw [hA]
+    unfold weight; have hA : A = 1479061 := rfl; rw [hA]
     exact wf_le_weight_aux hi
   have roomC : 1048575 * (18647 + 2368 - 5) + 2367 * d.natDegree ≤ weight f - f.WF := by
     have := pass.2.1; rw [← hW_eq] at this
@@ -2090,10 +1687,7 @@ theorem payment_of_affine_H41 {u₀ u₁ : I → K} {q : ℕ} (hq : q = 1 ∨ q 
         Fintype.card (ExceptionalColumns (Fin (excTwo f).card) 2368 21015 T H (fun _ => 1) (fun _ => 2)) := by
     have tc : (∑ j, Fintype.card (B6402RegularSystem.Tests (primaryDepth f (r j)) 2368 1040 18647 (T + 2368 * H))) =
         (regular f).card * Fintype.card (B6402RegularSystem.Tests 7428 2368 1040 18647 (T + 2368 * H)) := by
-      have eq : ∀ j, Fintype.card (B6402RegularSystem.Tests (primaryDepth f (r j)) 2368 1040 18647 (T + 2368 * H)) =
-          Fintype.card (B6402RegularSystem.Tests 7428 2368 1040 18647 (T + 2368 * H)) :=
-        fun j => card_tests_congr (facts j).2.2.1 _ _ _ _
-      simp only [eq, Finset.sum_const, Finset.card_univ, nsmul_eq_mul, Nat.cast_id, Fintype.card_fin]
+      exact sum_test_card48 (fun j => primaryDepth f (r j)) _ _ _ _ (fun j => (facts j).2.2.1)
     have gc : Fintype.card (GradedSlots wY (weight f - wdeg wY f.F) 2367 q (T - mixed q f.F) 18643 d.natDegree h) =
         Fintype.card (GradedSlots wY (weight f - f.WF) 2367 q (T - H) 18643 d.natDegree h) :=
       card_graded_congr (congrArg (weight f - ·) f.fw) _ _ _ _ _ _ _
@@ -2118,17 +1712,17 @@ theorem payment_of_affine_H41 {u₀ u₁ : I → K} {q : ℕ} (hq : q = 1 ∨ q 
   have rcard : (regular f).card ≤ 2097152 := by
     have := Finset.card_le_univ (regular f); rw [BinaryLargeGap.index_card] at this; exact this
   rw [Fintype.card_fin] at ec
-  have exc : E.card ≤ 2097152 * (41 * q) := ec.trans (Nat.mul_le_mul rcard height)
-  have upper : ∀ j a, ((Q.coeff j).coeff a).natDegree ≤ 806400088 * q := fun j a =>
+  have exc : E.card ≤ 2097152 * (42 * q) := ec.trans (Nat.mul_le_mul rcard height)
+  have upper : ∀ j a, ((Q.coeff j).coeff a).natDegree ≤ 800403508 * q := fun j a =>
     upper_bound_aux hq height (sc j a)
-  have hcharge : (excTwo f).card + 3 * (three f).card ≤ 179966 := by
+  have hcharge : (excTwo f).card + 3 * (three f).card ≤ 183617 := by
     rw [excTwo_eq_exceptions,h3]
     have he : count f.k 3 = (B6407LabelAlphabet.forced f).card := by unfold count B6407LabelAlphabet.forced; rfl
     rw [he]
     have ch := window.charge
     unfold B6407LabelAlphabet.charge at ch
     omega
-  have qw : weightedSupportDegree Q wY ≤ 29907819783 := cleaned_weight hi hcharge wt
+  have qw : weightedSupportDegree Q wY ≤ 29918282503 := cleaned_weight hi hcharge wt
   have forced (z : K) (hz : z ∈ S) : three f ⊆ Az z := by
     obtain ⟨dz⟩ := native z hz; intro i hi'; rw [← dz.fitSet]; apply dz.forcedFits i; rw [dz.orders]; exact three_mem f hi'
   have roots : ∀ z ∈ S \ E, BCHKSSubstitutionVanish.triEval Q z (P z) = 0 := by
@@ -2144,12 +1738,12 @@ theorem payment_of_affine_H41 {u₀ u₁ : I → K} {q : ℕ} (hq : q = 1 ∨ q 
   have deficit (z : K) (hz : z ∈ S \ E) :
       (weightedSupportDegree Q wY : ℤ) -
         (∑ i ∈ Az z, (lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) : ℤ)) +
-        2 * (6388 : ℤ) * ((Az z).card - (A : ℤ)) ≤ 147175932 := by
+        2 * (6388 : ℤ) * ((Az z).card - (A : ℤ)) ≤ 148130434 := by
     have hzS := (Finset.mem_sdiff.mp hz).1
     exact cleaned_deficit kcap (forced z hzS) hexc wt ordQ (gap z hzS)
   let cost := 5639095020997706554 * q
   have ticket : SliceTicket u₀ u₁ q (S \ E) P Az cost :=
-    SliceTicket.lineOrder Q 6388 28119 (806400088 * q) 29907819783 147175932
+    SliceTicket.lineOrder Q 6388 28119 (800403508 * q) 29918282503 148130434
       (priceWitness q) (priced q hq) proper qcap upper qw roots deficit
   refine ⟨E, 1, fun _ => S \ E, fun _ => cost, fun _ => Finset.sdiff_subset, ?_, fun _ => ticket, ?_⟩
   · intro z hz

@@ -32,17 +32,17 @@ noncomputable def nativeRead (w W s q T : ℕ) : (CP K)→ₗ[K]Global K w W s q
   map_smul' _ _ := by funext i; simp [B6402QuotientSpace.read,coord,Polynomial.coeff_smul]
 
 noncomputable def gradedNative (a : R K) (w W s q T J : ℕ) :
-    (GradedSlots w W s q T J a.natDegree (seedDegree a)→K) →ₗ[K] Global K w W s q T :=
+    (GradedSlots w W s q T J a.natDegree (seedDegree a)→ K) →ₗ[K] Global K w W s q T :=
   (nativeRead w W s q T).comp (gradedSource a w W s q T J)
 
 attribute [local irreducible] gradedSource
 
 theorem reconstructed_native {a : R K} (an : a≠0) (ab : (line a a.derivative).IsPrimitive)
-    (w W s q T J : ℕ) (hw : 1<w)
-    (u : GradedSlots w W s q T J a.natDegree (seedDegree a)→K) :
+    (w W s q T J : ℕ) (hw : 1< w)
+    (u : GradedSlots w W s q T J a.natDegree (seedDegree a)→ K) :
     source q T (gradedNative a w W s q T J u)=gradedSource a w W s q T J u := by
   obtain ⟨gi,gs,gw,gm,_⟩ := gradedSource_bounds an ab w W s q T J hw u
-  obtain ⟨v,e⟩ := source_spans (by omega : 0<w) _ gi gs gw gm
+  obtain ⟨v,e⟩ := source_spans (by omega : 0< w) _ gi gs gw gm
   change source q T (B6402QuotientSpace.read w W s q T
     (gradedSource a w W s q T J u))=_
   rw [←e,read_source (by omega)]
@@ -56,10 +56,10 @@ def GradedSurplus (I : Type*) [Fintype I] (a : R K) (F : CP K) (w W s q T H m b 
       Fintype.card I*Fintype.card (Seeds (m-2) (s-1) q (T-H))
 
 theorem interpolate_graded {w W WF s q T H m b J : ℕ}
-    (hw : 1<w) (hs : 1≤s) (hH : H≤T)
-    (x : I→K) (y : I→K[X]) (hy : ∀ i,(y i).natDegree≤q)
-    (fc : KerDIdx w WF 1→K[X]) (F : CP K)
-    (heq : F=∑ e,cC (fc e)*kerDBasisPoly e.1) (height : mixed q F≤H)
+    (hw : 1< w) (hs : 1≤ s) (hH : H≤ T)
+    (x : I→ K) (y : I→ K[X]) (hy : ∀ i,(y i).natDegree≤ q)
+    (fc : KerDIdx w WF 1→ K[X]) (F : CP K)
+    (heq : F=∑ e,cC (fc e)*kerDBasisPoly e.1) (height : mixed q F≤ H)
     (hirr : Irreducible F) (slope : F.natDegree=1) (inv : contactDeriv F=0)
     (hirrK : Irreducible (liftCRat F))
     (ord : ∀ i,twOrdGE (localized (x i) (y i) fc) 2)
@@ -69,23 +69,23 @@ theorem interpolate_graded {w W WF s q T H m b J : ℕ}
     (surplus : GradedSurplus I a F w W s q T H m b J) :
     ∃ (u : Global K w W s q T) (v : Aux K (fun _ : I => m) (fun _ => 2) s 1 q T H),
       resultant F (source q T u) 1 s≠0 ∧
-      (changedOrdinate (shearRatio a) (source q T u)).natDegree≤J ∧
+      (changedOrdinate (shearRatio a) (source q T u)).natDegree≤ J ∧
       (∀ i,twOrdGE (localized (x i) (y i) (decode (width q T) u)-
         localized (x i) (y i) fc*multiplier (decode (localWidth q (T-H)) (v i))) m) ∧
-      (∀ i,∀ l<b,∀ j,2*m+3*s≤2*l+j → j≤J+4*s →
+      (∀ i,∀ l< b,∀ j,2*m+3*s≤2*l+j → j≤ J+4*s →
         ((phi F (x i) (y i) u).coeff j).coeff (2*l)=0) := by
   classical
-  let U := GradedSlots w W s q T J a.natDegree (seedDegree a)→K
+  let U := GradedSlots w W s q T J a.natDegree (seedDegree a)→ K
   let V := Aux K (fun _ : I => m) (fun _ => 2) s 1 q T H
   let L : (U×V)→ₗ[K](Global K w W s q T×V) :=
     ((gradedNative a w W s q T J).comp (LinearMap.fst K U V)).prod (LinearMap.snd K U V)
   let primaryRows := (primary (fun _ : I => m) (fun _ => 2) x y fc).comp L
-  let extraRows : (U×V)→ₗ[K](I→Tests m s b J (T+s*H)→K) :=
+  let extraRows : (U×V)→ₗ[K](I→ Tests m s b J (T+s*H)→ K) :=
     LinearMap.pi (fun i => (equations F (x i) (y i) m b J (T+s*H)).comp
       ((gradedNative a w W s q T J).comp (LinearMap.fst K U V)))
   let rows := primaryRows.prod extraRows
   let out := LinearMap.fst K U V
-  have hw0 : 0<w := by omega
+  have hw0 : 0< w := by omega
   have hfc := heq ▸ height
   have unique : ∀ uv,rows uv=0 → out uv=0 → uv=0 := by
     rintro ⟨u,v⟩ hz hu
@@ -98,8 +98,8 @@ theorem interpolate_graded {w W WF s q T H m b J : ℕ}
     simp [hu,zv]
   obtain ⟨co,inj⟩ := gradedBad_inj an ab w W s q T J hw F hirr.ne_zero slope inv cap
   have sz :
-      Module.finrank K (Rows K (fun _ : I => m) s q T × (I→Tests m s b J (T+s*H)→K))+
-        Module.finrank K (GradedSlots w (W-wdeg w F) (s-1) q (T-mixed q F) (J-4) a.natDegree (seedDegree a)→K) <
+      Module.finrank K (Rows K (fun _ : I => m) s q T × (I→ Tests m s b J (T+s*H)→ K))+
+        Module.finrank K (GradedSlots w (W-wdeg w F) (s-1) q (T-mixed q F) (J-4) a.natDegree (seedDegree a)→ K) <
       Module.finrank K (U×V) := by
     simp only [Rows,U,V,Aux,Module.finrank_prod,Module.finrank_pi,Module.finrank_pi_fintype,
       Finset.sum_const,Finset.card_univ,nsmul_eq_mul]
@@ -134,9 +134,9 @@ open scoped BigOperators
 set_option autoImplicit false
 variable {K : Type} [Field K] [CharP K 2]
 
-theorem graded_ordinate_zero (a : K[X][X]) (w W s q T J : ℕ) (hw : 0<w)
-    (u : GradedSlots w W s q T J a.natDegree (seedDegree a)→K)
-    (k j : ℕ) (hj : J+s<j) : ((gradedSource a w W s q T J u).coeff k).coeff j=0 := by
+theorem graded_ordinate_zero (a : K[X][X]) (w W s q T J : ℕ) (hw : 0< w)
+    (u : GradedSlots w W s q T J a.natDegree (seedDegree a)→ K)
+    (k j : ℕ) (hj : J+s< j) : ((gradedSource a w W s q T J u).coeff k).coeff j=0 := by
   change ((∑ d : Grades w W s q T J a.natDegree (seedDegree a),
     nativeLinear a a.derivative^cut J d.val.val*gradedSlice a w W s q T J u d).coeff k).coeff j=0
   simp only [finsetSum_coeff]
@@ -148,21 +148,21 @@ theorem graded_ordinate_zero (a : K[X][X]) (w W s q T J : ℕ) (hw : 0<w)
   omega
 
 theorem shifted_graded_native {a : K[X][X]} (an : a≠0) (ab : (line a a.derivative).IsPrimitive)
-    {w W s q T J : ℕ} (hw : 1<w) (x : K) (y : K[X]) (hy : y.natDegree≤q)
-    (u : GradedSlots w W s q T J a.natDegree (seedDegree a)→K) (j : ℕ) :
+    {w W s q T J : ℕ} (hw : 1< w) (x : K) (y : K[X]) (hy : y.natDegree≤ q)
+    (u : GradedSlots w W s q T J a.natDegree (seedDegree a)→ K) (j : ℕ) :
     Bounds ((localSource x y (gradedNative a w W s q T J u)).coeff j) (s+3*j) (J+s) T := by
   let v := gradedNative a w W s q T J u
-  have hw0 : 0<w := by omega
+  have hw0 : 0< w := by omega
   have h := B6402LocalSupport.sum (J:=J+s) (T:=T) x y q hy hw0 (decode (width q T) v)
   have wt (e : KerDIdx w W s) (hn : decode (width q T) v e≠0) :
-      (decode (width q T) v e).natDegree+q*(2*e.1.2.2.1+e.1.2.1)≤T := by
+      (decode (width q T) v e).natDegree+q*(2*e.1.2.2.1+e.1.2.1)≤ T := by
     have hg := decode_with_grade (fun e : KerDIdx w W s => q*B6402SeedCoordinates.grade e.1) T v e hn
-    change (decode (width q T) v e).natDegree+q*B6402SeedCoordinates.grade e.1≤T at hg
+    change (decode (width q T) v e).natDegree+q*B6402SeedCoordinates.grade e.1≤ T at hg
     have le := Nat.mul_le_mul_left q (Nat.le_add_right (2*e.1.2.2.1+e.1.2.1) e.1.1)
     unfold B6402SeedCoordinates.grade at hg
     omega
   have wy (e : KerDIdx w W s) (hn : decode (width q T) v e≠0) :
-      2*e.1.2.2.1+e.1.2.1≤J+s := by
+      2*e.1.2.2.1+e.1.2.1≤ J+s := by
     have identity : coord (gradedSource a w W s q T J u) e=decode (width q T) v e := by
       rw [←reconstructed_native an ab w W s q T J hw u]
       change coord (∑ e',cC (decode (width q T) v e')*kerDBasisPoly e'.1) e=_
@@ -206,8 +206,8 @@ noncomputable abbrev BadRows (B : Type*) (s m b J T H : ℕ) :=
 theorem mixed_dims {R B : Type*} [Fintype R] [Fintype B]
     (n s m b J JB T H : ℕ)
     (part : Fintype.card R+Fintype.card B=n)
-    (hH : H≤T) (hJB : 2≤JB) (b1 : 2*m≤J+s) (b2 : 2*m≤JB+s) (hb : b≤m)
-    (charge : exceptionalCost s b*(T+1+(JB+16*b+2)*H)≤regularCost J s m b*(T+s*H+1)) :
+    (hH : H≤ T) (hJB : 2≤ JB) (b1 : 2*m≤ J+s) (b2 : 2*m≤ JB+s) (hb : b≤ m)
+    (charge : exceptionalCost s b*(T+1+(JB+16*b+2)*H)≤ regularCost J s m b*(T+s*H+1)) :
     Fintype.card R*Fintype.card (B6402RegularSystem.Tests m s b J (T+s*H))+
       Fintype.card (BadRows B s m b JB T H)≤
       Fintype.card (Columns B s JB T H b (fun _=>2))+n*Fintype.card (B6402RegularSystem.Tests m s b J (T+s*H)) := by
@@ -226,18 +226,18 @@ theorem mixed_dims {R B : Type*} [Fintype R] [Fintype B]
 /-- Use the ordinary total-degree cap for the regular equations and a separate
 spatially derived ordinate cap for the exceptional equations. -/
 theorem mixed_total_interpolation {w W WF s q T H m b J JB : ℕ}
-    (hw : 1<w) (hs : 1≤s) (hH : H≤T) (hJB : W/(w-1)≤JB)
-    (x : I→K) (y : I→K[X]) (hy : ∀ i,(y i).natDegree≤q)
-    (reg : R→I) (bad : B→I)
-    (fc : KerDIdx w WF 1→K[X]) (F : ContactPoly (Polynomial K))
-    (heq : F=∑ e,cC (fc e)*kerDBasisPoly e.1) (height : mixed q F≤H)
+    (hw : 1< w) (hs : 1≤ s) (hH : H≤ T) (hJB : W/(w-1)≤ JB)
+    (x : I→ K) (y : I→ K[X]) (hy : ∀ i,(y i).natDegree≤ q)
+    (reg : R→ I) (bad : B→ I)
+    (fc : KerDIdx w WF 1→ K[X]) (F : ContactPoly (Polynomial K))
+    (heq : F=∑ e,cC (fc e)*kerDBasisPoly e.1) (height : mixed q F≤ H)
     (hirr : Irreducible F) (slope : F.natDegree=1) (inv : contactDeriv F=0)
     (hirrK : Irreducible (liftCRat F)) (total : totalDegree F=5)
     (fdeg : ∀ j,(F.coeff j).natDegree≤5)
     (ord : ∀ i,twOrdGE (localized (x i) (y i) fc) 2)
     (exactOrd : ∀ i,∃ a b,a+b=2 ∧ twCoeff (localized (x i) (y i) fc) a b≠0)
-    (a L : B→Fibre K) (db : B→ℕ)
-    (hd : ∀ i,db i≤JB) (hLne : ∀ i,L i≠0)
+    (a L : B→ Fibre K) (db : B→ℕ)
+    (hd : ∀ i,db i≤ JB) (hLne : ∀ i,L i≠0)
     (ha : ∀ i,Bounds (a i) 0 5 0) (hL : ∀ i,Bounds (L i) 0 (db i) H)
     (surplus : Fintype.card I*Fintype.card (Seeds m s q T)+
         Fintype.card R*Fintype.card (B6402RegularSystem.Tests m s b J (T+s*H))+
@@ -247,17 +247,17 @@ theorem mixed_total_interpolation {w W WF s q T H m b J JB : ℕ}
         Fintype.card I*Fintype.card (Seeds (m-2) (s-1) q (T-H))+
         Fintype.card (Columns B s JB T H b db)) :
     ∃ (u : Global K w W s q T) (v : Aux K (fun _ : I => m) (fun _ => 2) s 1 q T H),
-      resultant F (source q T u) 1 s≠0 ∧ totalDegree (source q T u)≤J ∧
+      resultant F (source q T u) 1 s≠0 ∧ totalDegree (source q T u)≤ J ∧
       (∀ i,twOrdGE (localized (x i) (y i) (decode (width q T) u)-
         localized (x i) (y i) fc*multiplier (decode (localWidth q (T-H)) (v i))) m) ∧
-      (∀ r : R,∀ l<b,∀ j,2*m+3*s≤2*l+j → j≤J+4*s →
+      (∀ r : R,∀ l< b,∀ j,2*m+3*s≤2*l+j → j≤ J+4*s →
         ((B6402RegularSystem.phi F (x (reg r)) (y (reg r)) u).coeff j).coeff (2*l)=0) ∧
       (∀ r : B,remainderConditions (localized (x (bad r)) (y (bad r)) fc) (a r) (L r) b
         (localSource (x (bad r)) (y (bad r)) u)) := by
   classical
-  let U := TotalSlots w W s q T J→K
+  let U := TotalSlots w W s q T J→ K
   let V := Aux K (fun _ : I => m) (fun _ => 2) s 1 q T H
-  let C := Columns B s JB T H b db→K
+  let C := Columns B s JB T H b db→ K
   let bx := x ∘ bad
   let byv := y ∘ bad
   let bf (r : B) := localized (bx r) (byv r) fc
@@ -269,14 +269,14 @@ theorem mixed_total_interpolation {w W WF s q T H m b J JB : ℕ}
     ((LinearMap.fst K U V).comp (LinearMap.fst K (U×V) C))
   let primaryRows := (primary (fun _ : I => m) (fun _ => 2) x y fc).comp
     (L₁.comp (LinearMap.fst K (U×V) C))
-  let regularRows : ((U×V)×C)→ₗ[K](R→B6402RegularSystem.Tests m s b J (T+s*H)→K) :=
+  let regularRows : ((U×V)×C)→ₗ[K](R→ B6402RegularSystem.Tests m s b J (T+s*H)→ K) :=
     LinearMap.pi (fun i =>
       (B6402RegularSystem.equations F (x (reg i)) (y (reg i)) m b J (T+s*H)).comp sourceRead)
   let BRows := joint (V:=V) (w:=w) (W:=W) (s:=s) (q:=q) (T:=T)
     F Empty.elim Empty.elim bx byv bf a L m b JB H db
   let rows := primaryRows.prod (regularRows.prod (BRows.comp L₂))
   let out := (LinearMap.fst K U V).comp (LinearMap.fst K (U×V) C)
-  have hw0 : 0<w := by omega
+  have hw0 : 0< w := by omega
   have hfc := heq ▸ height
   have hf r j : Bounds ((bf r).coeff (j+1)) (3*(j+1)) 5 H :=
     shifted_factor (by omega) _ _ (hy (bad r)) fc F heq height fdeg j
@@ -295,9 +295,9 @@ theorem mixed_total_interpolation {w W WF s q T H m b J JB : ℕ}
     simp [eu,vz,zz]
   have sz :
       Module.finrank K (Rows K (fun _ : I => m) s q T ×
-        ((R→B6402RegularSystem.Tests m s b J (T+s*H)→K)×(BadRows B s m b JB T H→K)))+
+        ((R→ B6402RegularSystem.Tests m s b J (T+s*H)→ K)×(BadRows B s m b JB T H→ K)))+
         Module.finrank K (TotalSlots w (W-wdeg w F) (s-F.natDegree) q (T-mixed q F)
-          (J-totalDegree F)→K) < Module.finrank K ((U×V)×C) := by
+          (J-totalDegree F)→ K) < Module.finrank K ((U×V)×C) := by
     simp only [Rows,U,V,C,Aux,Module.finrank_prod,Module.finrank_pi,Module.finrank_pi_fintype,
       Finset.sum_const,Finset.card_univ,nsmul_eq_mul,slope,total]
     simpa only [Nat.add_assoc,Nat.cast_id] using surplus
@@ -345,24 +345,24 @@ set_option Elab.async false
 variable {K : Type} [Field K] [CharP K 2] {I : Type*} [Fintype I] [DecidableEq I]
 
 theorem mixed_total_cleared {w W WF s q T H m b J JB : ℕ}
-    (hw : 1<w) (hs : 1≤s) (hH : H≤T) (hb : b≤m)
-    (hJB : W/(w-1)≤JB) (hJ2 : 2≤JB) (regRoom : 2*m≤J+s) (badRoom : 2*m≤JB+s)
-    (x : I↪K) (y : I→K[X]) (hy : ∀ i,(y i).natDegree≤q)
-    (fc : KerDIdx w WF 1→K[X]) (F : ContactPoly (Polynomial K))
-    (heq : F=∑ e,cC (fc e)*kerDBasisPoly e.1) (height : mixed q F≤H)
-    (fweight : wdeg w F≤WF) (hwf : w-1≤WF)
+    (hw : 1< w) (hs : 1≤ s) (hH : H≤ T) (hb : b≤ m)
+    (hJB : W/(w-1)≤ JB) (hJ2 : 2≤ JB) (regRoom : 2*m≤ J+s) (badRoom : 2*m≤ JB+s)
+    (x : I↪K) (y : I→ K[X]) (hy : ∀ i,(y i).natDegree≤ q)
+    (fc : KerDIdx w WF 1→ K[X]) (F : ContactPoly (Polynomial K))
+    (heq : F=∑ e,cC (fc e)*kerDBasisPoly e.1) (height : mixed q F≤ H)
+    (fweight : wdeg w F≤ WF) (hwf : w-1≤ WF)
     (hirr : Irreducible F) (slope : F.natDegree=1) (inv : contactDeriv F=0)
     (hirrK : Irreducible (liftCRat F)) (fdeg : ∀ j,(F.coeff j).natDegree≤5)
     (quarticDeg : (F.coeff 1).natDegree=4)
     (ord : ∀ i,twOrdGE (localized (x i) (y i) fc) 2)
     (exactOrd : ∀ i,∃ a b,a+b=2 ∧ twCoeff (localized (x i) (y i) fc) a b≠0)
-    (charge : exceptionalCost s b*(T+1+(JB+16*b+2)*H)≤regularCost J s m b*(T+s*H+1))
+    (charge : exceptionalCost s b*(T+1+(JB+16*b+2)*H)≤ regularCost J s m b*(T+s*H+1))
     (surplus : TotalSurplus (I:=I) F w W s q T H m b J) :
-    ∃ (Q : BiPoly (Polynomial K)) (E : Finset K), Q≠0 ∧ Q.natDegree≤J+4*s ∧
-      (∀ j a,((Q.coeff j).coeff a).natDegree≤T+s*H) ∧
-      weightedSupportDegree Q w+2*b*(regular (fun _ => 2) x F).card≤W+s*(WF-(w-1)) ∧
-      (∀ i,2*(m-b)+3*s≤lineOrd Q (x i) (y i)) ∧ E.card≤Fintype.card I*H ∧
-      ∀ z∉E,∀ P : K[X],∀ fits : Finset I,P.natDegree≤w →
+    ∃ (Q : BiPoly (Polynomial K)) (E : Finset K), Q≠0 ∧ Q.natDegree≤ J+4*s ∧
+      (∀ j a,((Q.coeff j).coeff a).natDegree≤ T+s*H) ∧
+      weightedSupportDegree Q w+2*b*(regular (fun _ => 2) x F).card≤ W+s*(WF-(w-1)) ∧
+      (∀ i,2*(m-b)+3*s≤ lineOrd Q (x i) (y i)) ∧ E.card≤ Fintype.card I*H ∧
+      ∀ z∉E,∀ P : K[X],∀ fits : Finset I,P.natDegree≤ w →
         (∀ i,i∈fits ↔ P.eval (x i)=(y i).eval z) → evalContact (evalZContact F z) P=0 →
         W<2*((m-b)*fits.card+b*Fintype.card I) → BCHKSSubstitutionVanish.triEval Q z P=0 := by
   classical
@@ -381,7 +381,7 @@ theorem mixed_total_cleared {w W WF s q T H m b J JB : ℕ}
         (s:=(Finset.univ : Finset I)) (p:=fun i => evalXAt (F.coeff 1) (x i)≠0)
   have exf (i : B) : evalXAt (F.coeff 1) (x i.val)=0 := (Finset.mem_filter.mp i.property).2
   have regf (i : I) (hi : i∈reg) : evalXAt (F.coeff 1) (x i)≠0 := (Finset.mem_filter.mp hi).2
-  have bl (i : B) := B6402OrderTwoFibres.bad_site (by omega : 0<w) (x i.val) (y i.val) (hy i.val)
+  have bl (i : B) := B6402OrderTwoFibres.bad_site (by omega : 0< w) (x i.val) (y i.val) (hy i.val)
     fc F heq hirr slope height fdeg (ord i.val) (exf i)
   have total := slope_one_quartic F slope (fdeg 0) quarticDeg
   have fees := mixed_dims (R:=R) (B:=B) (Fintype.card I) s m b J JB T H split hH hJ2 regRoom badRoom hb charge
@@ -405,7 +405,7 @@ theorem mixed_total_cleared {w W WF s q T H m b J JB : ℕ}
     (fun i => (bl i).2.2) paid
   let G := source q T u
   let Q := resultant F G 1 s
-  obtain ⟨ig,dg,wg,hg⟩ := source_bounds (by omega : 0<w) u
+  obtain ⟨ig,dg,wg,hg⟩ := source_bounds (by omega : 0< w) u
   have hf1 : F.coeff 1≠0 := by rw [←slope,coeff_natDegree]; exact leadingCoeff_ne_zero.mpr hirr.ne_zero
   have oR (i : I) : OrdGE Q (x i) (y i) (2*m+3*s) := by
     change OrdGE (resultant F G 1 s) (x i) (y i) _
@@ -415,14 +415,14 @@ theorem mixed_total_cleared {w W WF s q T H m b J JB : ℕ}
         (decode (localWidth q (T-H)) (v i)) (heq ▸ hf1) (ord i) (pr i)
   have quart (i : I) : ordinateHom (x i) (y i) (F.coeff 1)=monomial 4 (quartic F (x i)) := by
     simpa only [top F (x i) (y i) quarticDeg.le] using
-      B6402OrderTwoFibres.form (by omega : 0<w) (x i) (y i) fc F heq (ord i) slope inv quarticDeg.le
+      B6402OrderTwoFibres.form (by omega : 0< w) (x i) (y i) fc F heq (ord i) slope inv quarticDeg.le
   obtain ⟨E,ex,heE⟩ := B6402RegularExceptions.excluded F q H height x reg
     (fun i hi => B6402RegularExceptions.nonzero_quartic F (x i) (y i) (regf i hi) (quart i))
-  have degQ : Q.natDegree≤J+4*s := by
+  have degQ : Q.natDegree≤ J+4*s := by
     apply B6402MissedFibres.resultant_ordinate_degree F G s J (fdeg 0) quarticDeg.le
     intro j _ ne
     exact totalCap_coeff (totalDegree_le.mp tcap) j ne
-  have zcap (j a : ℕ) : ((Q.coeff j).coeff a).natDegree≤T+s*H := by
+  have zcap (j a : ℕ) : ((Q.coeff j).coeff a).natDegree≤ T+s*H := by
     apply natDegree_le_iff_coeff_eq_zero.mpr
     intro n hn
     by_contra ne
@@ -438,24 +438,24 @@ theorem mixed_total_cleared {w W WF s q T H m b J JB : ℕ}
     · exact regTests ⟨i,hi⟩
   obtain ⟨R',rn,eq⟩ := factored x reg b Q proper loc
   have ln := loc_ne x reg b
-  have ycap : R'.natDegree≤J+4*s := by
+  have ycap : R'.natDegree≤ J+4*s := by
     rw [eq,natDegree_mul ln rn] at degQ
     omega
-  have wp : weightedSupportDegree R' w+2*b*reg.card≤W+s*(WF-(w-1)) := by
-    have before : weightedSupportDegree Q w≤W+s*(WF-(w-1)) := by
+  have wp : weightedSupportDegree R' w+2*b*reg.card≤ W+s*(WF-(w-1)) := by
+    have before : weightedSupportDegree Q w≤ W+s*(WF-(w-1)) := by
       simpa only [one_mul] using weightedSupportDegree_resultant_le F G w WF W 1 s fweight wg (by simpa using hwf)
     rw [eq,weightedSupportDegree_mul _ _ _ ln rn,weighted_locator,add_comm] at before
     exact before
-  have order (i : I) : 2*(m-b)+3*s≤lineOrd R' (x i) (y i) := by
+  have order (i : I) : 2*(m-b)+3*s≤ lineOrd R' (x i) (y i) := by
     have o := (ordGE_iff proper _ _ _).mp (oR i)
-    change 2*m+3*s≤lineOrd Q (x i) (y i) at o
+    change 2*m+3*s≤ lineOrd Q (x i) (y i) at o
     have h := residual_line x reg b i (y i) Q R' rn eq
     split_ifs at h <;> omega
   refine ⟨R',E,rn,ycap,quotient_seed Q _ R' proper eq _ zcap,wp,order,
     ex.trans (Nat.mul_le_mul_right H (Finset.card_le_univ _)),?_⟩
   intro z hz P fits hp hfit onF load
   have original : BCHKSSubstitutionVanish.triEval Q z P=0 := by
-    apply (B6402WitnessRootLoad.witness_vanish (d:=1) (by omega : 1≤w) x y z P hp fc (decode (width q T) u)
+    apply (B6402WitnessRootLoad.witness_vanish (d:=1) (by omega : 1≤ w) x y z P hp fc (decode (width q T) u)
       (fun i => multiplier (decode (localWidth q (T-H)) (v i))) F G heq rfl slope le_rfl dg wg (marked k) fits m b hb
       (fun i => by simpa only [mark,Finset.mem_univ,ite_true] using pr i)
       onF (fun i hi => (hfit i).mp hi) ?_ (by simpa [mark] using load)).2
@@ -510,11 +510,11 @@ abbrev ExceptionalRows (B : Type*) (s JB T H : ℕ) (depth : B→ℕ) :=
 /-- Native shear slots with arbitrary primary contact orders and independently
 selected regular and exceptional missed-coordinate rows. -/
 theorem interpolate_with_regular_depths {w W WF s q T H J JB : ℕ}
-    (hw : 1<w) (hs : 1≤s) (hH : H≤T) (hJB : W/(w-1)≤JB ∨ J+s≤JB)
-    (x : I→K) (y : I→K[X]) (hy : ∀ i,(y i).natDegree≤q)
-    (orders primaryOrder : I→ℕ) (reg : R→I) (bad : B→I) (regularDepth regularPrimary : R→ℕ) (exceptionalDepth : B→ℕ)
-    (fc : KerDIdx w WF 1→K[X]) (F : ContactPoly (Polynomial K))
-    (heq : F=∑ e,cC (fc e)*kerDBasisPoly e.1) (height : mixed q F≤H)
+    (hw : 1< w) (hs : 1≤ s) (hH : H≤ T) (hJB : W/(w-1)≤ JB ∨ J+s≤ JB)
+    (x : I→ K) (y : I→ K[X]) (hy : ∀ i,(y i).natDegree≤ q)
+    (orders primaryOrder : I→ℕ) (reg : R→ I) (bad : B→ I) (regularDepth regularPrimary : R→ℕ) (exceptionalDepth : B→ℕ)
+    (fc : KerDIdx w WF 1→ K[X]) (F : ContactPoly (Polynomial K))
+    (heq : F=∑ e,cC (fc e)*kerDBasisPoly e.1) (height : mixed q F≤ H)
     (hirr : Irreducible F) (slope : F.natDegree=1) (inv : contactDeriv F=0)
     (hirrK : Irreducible (liftCRat F))
     (d : K[X][X]) (dn : d≠0) (dp : (line d d.derivative).IsPrimitive)
@@ -522,8 +522,8 @@ theorem interpolate_with_regular_depths {w W WF s q T H J JB : ℕ}
     (fdeg : ∀ j,(F.coeff j).natDegree≤5)
     (ord : ∀ i,twOrdGE (localized (x i) (y i) fc) (orders i))
     (exactOrd : ∀ i,∃ a b,a+b=orders i ∧ twCoeff (localized (x i) (y i) fc) a b≠0)
-    (a L : B→Fibre K) (db : B→ℕ)
-    (hd : ∀ i,db i≤JB) (hLne : ∀ i,L i≠0)
+    (a L : B→ Fibre K) (db : B→ℕ)
+    (hd : ∀ i,db i≤ JB) (hLne : ∀ i,L i≠0)
     (ha : ∀ i,Bounds (a i) 0 5 0) (hL : ∀ i,Bounds (L i) 0 (db i) H)
     (surplus : (∑ i,Fintype.card (Seeds (primaryOrder i) s q T))+
         (∑ r,Fintype.card (B6402RegularSystem.Tests (regularPrimary r) s (regularDepth r) J (T+s*H)))+
@@ -533,17 +533,17 @@ theorem interpolate_with_regular_depths {w W WF s q T H J JB : ℕ}
         (∑ i,Fintype.card (Seeds (primaryOrder i-orders i) (s-1) q (T-H)))+
         Fintype.card (ExceptionalColumns B s JB T H exceptionalDepth db)) :
     ∃ (u : Global K w W s q T) (v : Aux K primaryOrder orders s 1 q T H),
-      resultant F (source q T u) 1 s≠0 ∧ (changedOrdinate (shearRatio d) (source q T u)).natDegree≤J ∧
+      resultant F (source q T u) 1 s≠0 ∧ (changedOrdinate (shearRatio d) (source q T u)).natDegree≤ J ∧
       (∀ i,twOrdGE (localized (x i) (y i) (decode (width q T) u)-
         localized (x i) (y i) fc*multiplier (decode (localWidth q (T-H)) (v i))) (primaryOrder i)) ∧
-      (∀ r : R,∀ l<regularDepth r,∀ j,2*regularPrimary r+3*s≤2*l+j → j≤J+4*s →
+      (∀ r : R,∀ l< regularDepth r,∀ j,2*regularPrimary r+3*s≤2*l+j → j≤ J+4*s →
         ((B6402RegularSystem.phi F (x (reg r)) (y (reg r)) u).coeff j).coeff (2*l)=0) ∧
       (∀ r : B,remainderConditions (localized (x (bad r)) (y (bad r)) fc) (a r) (L r) (exceptionalDepth r)
         (localSource (x (bad r)) (y (bad r)) u)) := by
   classical
-  let U := GradedSlots w W s q T J d.natDegree (seedDegree d)→K
+  let U := GradedSlots w W s q T J d.natDegree (seedDegree d)→ K
   let V := Aux K primaryOrder orders s 1 q T H
-  let C := ExceptionalColumns B s JB T H exceptionalDepth db→K
+  let C := ExceptionalColumns B s JB T H exceptionalDepth db→ K
   let bx := x ∘ bad
   let byv := y ∘ bad
   let bf (r : B) := localized (bx r) (byv r) fc
@@ -553,7 +553,7 @@ theorem interpolate_with_regular_depths {w W WF s q T H J JB : ℕ}
     ((LinearMap.fst K U V).comp (LinearMap.fst K (U×V) C))
   let primaryRows := (primary primaryOrder orders x y fc).comp
     (L₁.comp (LinearMap.fst K (U×V) C))
-  let regularRows : ((U×V)×C)→ₗ[K]((r : R)→B6402RegularSystem.Tests (regularPrimary r) s (regularDepth r) J (T+s*H)→K) :=
+  let regularRows : ((U×V)×C)→ₗ[K]((r : R)→ B6402RegularSystem.Tests (regularPrimary r) s (regularDepth r) J (T+s*H)→ K) :=
     LinearMap.pi (fun i =>
       (B6402RegularSystem.equations F (x (reg i)) (y (reg i)) (regularPrimary i) (regularDepth i) J (T+s*H)).comp sourceRead)
   let zread (i : B) : C→ₗ[K] ACols K s JB T H (db i) (exceptionalDepth i) :=
@@ -561,14 +561,14 @@ theorem interpolate_with_regular_depths {w W WF s q T H J JB : ℕ}
   let btests (i : B) : ((U×V)×C)→ₗ[K] Eqs K s JB T H (exceptionalDepth i) :=
     (B6402ExceptionalInterpolation.tests (bf i) (a i) (L i) (localSource (bx i) (byv i))).comp
       (sourceRead.prod ((zread i).comp (LinearMap.snd K (U×V) C)))
-  let BRows : ((U×V)×C)→ₗ[K](ExceptionalRows B s JB T H exceptionalDepth→K) :=
+  let BRows : ((U×V)×C)→ₗ[K](ExceptionalRows B s JB T H exceptionalDepth→ K) :=
     LinearMap.pi fun r => (LinearMap.proj r.2.2).comp ((LinearMap.proj r.2.1).comp (btests r.1))
   let rows := primaryRows.prod (regularRows.prod BRows)
   have bz (uvz : (U×V)×C) (h : BRows uvz=0) (i : B) : btests i uvz=0 := by
     funext j t
     exact congrFun h ⟨i,j,t⟩
   let out := (LinearMap.fst K U V).comp (LinearMap.fst K (U×V) C)
-  have hw0 : 0<w := by omega
+  have hw0 : 0< w := by omega
   have hfc := heq ▸ height
   have hf r j : Bounds ((bf r).coeff (j+1)) (3*(j+1)) 5 H :=
     shifted_factor (by omega) _ _ (hy (bad r)) fc F heq height fdeg j
@@ -598,9 +598,9 @@ theorem interpolate_with_regular_depths {w W WF s q T H J JB : ℕ}
     simp [eu,vz,zz]
   have sz :
       Module.finrank K (Rows K primaryOrder s q T ×
-        (((r : R)→B6402RegularSystem.Tests (regularPrimary r) s (regularDepth r) J (T+s*H)→K)×(ExceptionalRows B s JB T H exceptionalDepth→K)))+
+        (((r : R)→ B6402RegularSystem.Tests (regularPrimary r) s (regularDepth r) J (T+s*H)→ K)×(ExceptionalRows B s JB T H exceptionalDepth→ K)))+
         Module.finrank K (GradedSlots w (W-wdeg w F) (s-1) q (T-mixed q F)
-          (J-4) d.natDegree (seedDegree d)→K) < Module.finrank K ((U×V)×C) := by
+          (J-4) d.natDegree (seedDegree d)→ K) < Module.finrank K ((U×V)×C) := by
     simp only [Rows,U,V,C,Aux,Module.finrank_prod,Module.finrank_pi,Module.finrank_pi_fintype,
       Finset.card_univ,nsmul_eq_mul]
     simpa only [Nat.add_assoc,Nat.cast_id] using surplus
@@ -632,11 +632,11 @@ theorem interpolate_with_regular_depths {w W WF s q T H J JB : ℕ}
       hH (hd i) (hf i) (ha i) (hL i) gr e
 
 theorem interpolate_with_support {w W WF s q T H J JB : ℕ}
-    (hw : 1<w) (hs : 1≤s) (hH : H≤T) (hJB : W/(w-1)≤JB ∨ J+s≤JB)
-    (x : I→K) (y : I→K[X]) (hy : ∀ i,(y i).natDegree≤q)
-    (orders primaryOrder : I→ℕ) (reg : R→I) (bad : B→I) (regularDepth : R→ℕ) (exceptionalDepth : B→ℕ)
-    (fc : KerDIdx w WF 1→K[X]) (F : ContactPoly (Polynomial K))
-    (heq : F=∑ e,cC (fc e)*kerDBasisPoly e.1) (height : mixed q F≤H)
+    (hw : 1< w) (hs : 1≤ s) (hH : H≤ T) (hJB : W/(w-1)≤ JB ∨ J+s≤ JB)
+    (x : I→ K) (y : I→ K[X]) (hy : ∀ i,(y i).natDegree≤ q)
+    (orders primaryOrder : I→ℕ) (reg : R→ I) (bad : B→ I) (regularDepth : R→ℕ) (exceptionalDepth : B→ℕ)
+    (fc : KerDIdx w WF 1→ K[X]) (F : ContactPoly (Polynomial K))
+    (heq : F=∑ e,cC (fc e)*kerDBasisPoly e.1) (height : mixed q F≤ H)
     (hirr : Irreducible F) (slope : F.natDegree=1) (inv : contactDeriv F=0)
     (hirrK : Irreducible (liftCRat F))
     (d : K[X][X]) (dn : d≠0) (dp : (line d d.derivative).IsPrimitive)
@@ -644,8 +644,8 @@ theorem interpolate_with_support {w W WF s q T H J JB : ℕ}
     (fdeg : ∀ j,(F.coeff j).natDegree≤5)
     (ord : ∀ i,twOrdGE (localized (x i) (y i) fc) (orders i))
     (exactOrd : ∀ i,∃ a b,a+b=orders i ∧ twCoeff (localized (x i) (y i) fc) a b≠0)
-    (a L : B→Fibre K) (db : B→ℕ)
-    (hd : ∀ i,db i≤JB) (hLne : ∀ i,L i≠0)
+    (a L : B→ Fibre K) (db : B→ℕ)
+    (hd : ∀ i,db i≤ JB) (hLne : ∀ i,L i≠0)
     (ha : ∀ i,Bounds (a i) 0 5 0) (hL : ∀ i,Bounds (L i) 0 (db i) H)
     (surplus : (∑ i,Fintype.card (Seeds (primaryOrder i) s q T))+
         (∑ r,Fintype.card (B6402RegularSystem.Tests (primaryOrder (reg r)) s (regularDepth r) J (T+s*H)))+
@@ -655,10 +655,10 @@ theorem interpolate_with_support {w W WF s q T H J JB : ℕ}
         (∑ i,Fintype.card (Seeds (primaryOrder i-orders i) (s-1) q (T-H)))+
         Fintype.card (ExceptionalColumns B s JB T H exceptionalDepth db)) :
     ∃ (u : Global K w W s q T) (v : Aux K primaryOrder orders s 1 q T H),
-      resultant F (source q T u) 1 s≠0 ∧ (changedOrdinate (shearRatio d) (source q T u)).natDegree≤J ∧
+      resultant F (source q T u) 1 s≠0 ∧ (changedOrdinate (shearRatio d) (source q T u)).natDegree≤ J ∧
       (∀ i,twOrdGE (localized (x i) (y i) (decode (width q T) u)-
         localized (x i) (y i) fc*multiplier (decode (localWidth q (T-H)) (v i))) (primaryOrder i)) ∧
-      (∀ r : R,∀ l<regularDepth r,∀ j,2*primaryOrder (reg r)+3*s≤2*l+j → j≤J+4*s →
+      (∀ r : R,∀ l< regularDepth r,∀ j,2*primaryOrder (reg r)+3*s≤2*l+j → j≤ J+4*s →
         ((B6402RegularSystem.phi F (x (reg r)) (y (reg r)) u).coeff j).coeff (2*l)=0) ∧
       (∀ r : B,remainderConditions (localized (x (bad r)) (y (bad r)) fc) (a r) (L r) (exceptionalDepth r)
         (localSource (x (bad r)) (y (bad r)) u)) :=
@@ -667,11 +667,11 @@ theorem interpolate_with_support {w W WF s q T H J JB : ℕ}
     cap fdeg ord exactOrd a L db hd hLne ha hL surplus
 
 theorem interpolate {w W WF s q T H J JB : ℕ}
-    (hw : 1<w) (hs : 1≤s) (hH : H≤T) (hJB : W/(w-1)≤JB)
-    (x : I→K) (y : I→K[X]) (hy : ∀ i,(y i).natDegree≤q)
-    (orders primaryOrder : I→ℕ) (reg : R→I) (bad : B→I) (regularDepth : R→ℕ) (exceptionalDepth : B→ℕ)
-    (fc : KerDIdx w WF 1→K[X]) (F : ContactPoly (Polynomial K))
-    (heq : F=∑ e,cC (fc e)*kerDBasisPoly e.1) (height : mixed q F≤H)
+    (hw : 1< w) (hs : 1≤ s) (hH : H≤ T) (hJB : W/(w-1)≤ JB)
+    (x : I→ K) (y : I→ K[X]) (hy : ∀ i,(y i).natDegree≤ q)
+    (orders primaryOrder : I→ℕ) (reg : R→ I) (bad : B→ I) (regularDepth : R→ℕ) (exceptionalDepth : B→ℕ)
+    (fc : KerDIdx w WF 1→ K[X]) (F : ContactPoly (Polynomial K))
+    (heq : F=∑ e,cC (fc e)*kerDBasisPoly e.1) (height : mixed q F≤ H)
     (hirr : Irreducible F) (slope : F.natDegree=1) (inv : contactDeriv F=0)
     (hirrK : Irreducible (liftCRat F))
     (d : K[X][X]) (dn : d≠0) (dp : (line d d.derivative).IsPrimitive)
@@ -679,8 +679,8 @@ theorem interpolate {w W WF s q T H J JB : ℕ}
     (fdeg : ∀ j,(F.coeff j).natDegree≤5)
     (ord : ∀ i,twOrdGE (localized (x i) (y i) fc) (orders i))
     (exactOrd : ∀ i,∃ a b,a+b=orders i ∧ twCoeff (localized (x i) (y i) fc) a b≠0)
-    (a L : B→Fibre K) (db : B→ℕ)
-    (hd : ∀ i,db i≤JB) (hLne : ∀ i,L i≠0)
+    (a L : B→ Fibre K) (db : B→ℕ)
+    (hd : ∀ i,db i≤ JB) (hLne : ∀ i,L i≠0)
     (ha : ∀ i,Bounds (a i) 0 5 0) (hL : ∀ i,Bounds (L i) 0 (db i) H)
     (surplus : (∑ i,Fintype.card (Seeds (primaryOrder i) s q T))+
         (∑ r,Fintype.card (B6402RegularSystem.Tests (primaryOrder (reg r)) s (regularDepth r) J (T+s*H)))+
@@ -690,10 +690,10 @@ theorem interpolate {w W WF s q T H J JB : ℕ}
         (∑ i,Fintype.card (Seeds (primaryOrder i-orders i) (s-1) q (T-H)))+
         Fintype.card (ExceptionalColumns B s JB T H exceptionalDepth db)) :
     ∃ (u : Global K w W s q T) (v : Aux K primaryOrder orders s 1 q T H),
-      resultant F (source q T u) 1 s≠0 ∧ (changedOrdinate (shearRatio d) (source q T u)).natDegree≤J ∧
+      resultant F (source q T u) 1 s≠0 ∧ (changedOrdinate (shearRatio d) (source q T u)).natDegree≤ J ∧
       (∀ i,twOrdGE (localized (x i) (y i) (decode (width q T) u)-
         localized (x i) (y i) fc*multiplier (decode (localWidth q (T-H)) (v i))) (primaryOrder i)) ∧
-      (∀ r : R,∀ l<regularDepth r,∀ j,2*primaryOrder (reg r)+3*s≤2*l+j → j≤J+4*s →
+      (∀ r : R,∀ l< regularDepth r,∀ j,2*primaryOrder (reg r)+3*s≤2*l+j → j≤ J+4*s →
         ((B6402RegularSystem.phi F (x (reg r)) (y (reg r)) u).coeff j).coeff (2*l)=0) ∧
       (∀ r : B,remainderConditions (localized (x (bad r)) (y (bad r)) fc) (a r) (L r) (exceptionalDepth r)
         (localSource (x (bad r)) (y (bad r)) u)) :=
@@ -726,19 +726,19 @@ variable {K : Type} [Field K] [CharP K 2] {I R B : Type*} [Fintype I] [Fintype R
 
 /-- Total-degree columns with variable primary contact and missed-site depths. -/
 theorem interpolate {w W WF s q T H J JB : ℕ}
-    (hw : 1<w) (hs : 1≤s) (hH : H≤T) (hJB : W/(w-1)≤JB)
-    (x : I→K) (y : I→K[X]) (hy : ∀ i,(y i).natDegree≤q)
-    (orders primaryOrder : I→ℕ) (reg : R→I) (bad : B→I) (regularDepth : R→ℕ) (exceptionalDepth : B→ℕ)
-    (fc : KerDIdx w WF 1→K[X]) (F : ContactPoly (Polynomial K))
-    (heq : F=∑ e,cC (fc e)*kerDBasisPoly e.1) (height : mixed q F≤H)
+    (hw : 1< w) (hs : 1≤ s) (hH : H≤ T) (hJB : W/(w-1)≤ JB)
+    (x : I→ K) (y : I→ K[X]) (hy : ∀ i,(y i).natDegree≤ q)
+    (orders primaryOrder : I→ℕ) (reg : R→ I) (bad : B→ I) (regularDepth : R→ℕ) (exceptionalDepth : B→ℕ)
+    (fc : KerDIdx w WF 1→ K[X]) (F : ContactPoly (Polynomial K))
+    (heq : F=∑ e,cC (fc e)*kerDBasisPoly e.1) (height : mixed q F≤ H)
     (hirr : Irreducible F) (slope : F.natDegree=1) (inv : contactDeriv F=0)
     (hirrK : Irreducible (liftCRat F))
     (total : totalDegree F=5)
     (fdeg : ∀ j,(F.coeff j).natDegree≤5)
     (ord : ∀ i,twOrdGE (localized (x i) (y i) fc) (orders i))
     (exactOrd : ∀ i,∃ a b,a+b=orders i ∧ twCoeff (localized (x i) (y i) fc) a b≠0)
-    (a L : B→Fibre K) (db : B→ℕ)
-    (hd : ∀ i,db i≤JB) (hLne : ∀ i,L i≠0)
+    (a L : B→ Fibre K) (db : B→ℕ)
+    (hd : ∀ i,db i≤ JB) (hLne : ∀ i,L i≠0)
     (ha : ∀ i,Bounds (a i) 0 5 0) (hL : ∀ i,Bounds (L i) 0 (db i) H)
     (surplus : (∑ i,Fintype.card (Seeds (primaryOrder i) s q T))+
         (∑ r,Fintype.card (B6402RegularSystem.Tests (primaryOrder (reg r)) s (regularDepth r) J (T+s*H)))+
@@ -748,17 +748,17 @@ theorem interpolate {w W WF s q T H J JB : ℕ}
         (∑ i,Fintype.card (Seeds (primaryOrder i-orders i) (s-1) q (T-H)))+
         Fintype.card (ExceptionalColumns B s JB T H exceptionalDepth db)) :
     ∃ (u : Global K w W s q T) (v : Aux K primaryOrder orders s 1 q T H),
-      resultant F (source q T u) 1 s≠0 ∧ totalDegree (source q T u)≤J ∧
+      resultant F (source q T u) 1 s≠0 ∧ totalDegree (source q T u)≤ J ∧
       (∀ i,twOrdGE (localized (x i) (y i) (decode (width q T) u)-
         localized (x i) (y i) fc*multiplier (decode (localWidth q (T-H)) (v i))) (primaryOrder i)) ∧
-      (∀ r : R,∀ l<regularDepth r,∀ j,2*primaryOrder (reg r)+3*s≤2*l+j → j≤J+4*s →
+      (∀ r : R,∀ l< regularDepth r,∀ j,2*primaryOrder (reg r)+3*s≤2*l+j → j≤ J+4*s →
         ((B6402RegularSystem.phi F (x (reg r)) (y (reg r)) u).coeff j).coeff (2*l)=0) ∧
       (∀ r : B,remainderConditions (localized (x (bad r)) (y (bad r)) fc) (a r) (L r) (exceptionalDepth r)
         (localSource (x (bad r)) (y (bad r)) u)) := by
   classical
-  let U := TotalSlots w W s q T J→K
+  let U := TotalSlots w W s q T J→ K
   let V := Aux K primaryOrder orders s 1 q T H
-  let C := ExceptionalColumns B s JB T H exceptionalDepth db→K
+  let C := ExceptionalColumns B s JB T H exceptionalDepth db→ K
   let bx := x ∘ bad
   let byv := y ∘ bad
   let bf (r : B) := localized (bx r) (byv r) fc
@@ -768,7 +768,7 @@ theorem interpolate {w W WF s q T H J JB : ℕ}
     ((LinearMap.fst K U V).comp (LinearMap.fst K (U×V) C))
   let primaryRows := (primary primaryOrder orders x y fc).comp
     (L₁.comp (LinearMap.fst K (U×V) C))
-  let regularRows : ((U×V)×C)→ₗ[K]((r : R)→B6402RegularSystem.Tests (primaryOrder (reg r)) s (regularDepth r) J (T+s*H)→K) :=
+  let regularRows : ((U×V)×C)→ₗ[K]((r : R)→ B6402RegularSystem.Tests (primaryOrder (reg r)) s (regularDepth r) J (T+s*H)→ K) :=
     LinearMap.pi (fun i =>
       (B6402RegularSystem.equations F (x (reg i)) (y (reg i)) (primaryOrder (reg i)) (regularDepth i) J (T+s*H)).comp sourceRead)
   let zread (i : B) : C→ₗ[K] ACols K s JB T H (db i) (exceptionalDepth i) :=
@@ -776,14 +776,14 @@ theorem interpolate {w W WF s q T H J JB : ℕ}
   let btests (i : B) : ((U×V)×C)→ₗ[K] Eqs K s JB T H (exceptionalDepth i) :=
     (B6402ExceptionalInterpolation.tests (bf i) (a i) (L i) (localSource (bx i) (byv i))).comp
       (sourceRead.prod ((zread i).comp (LinearMap.snd K (U×V) C)))
-  let BRows : ((U×V)×C)→ₗ[K](ExceptionalRows B s JB T H exceptionalDepth→K) :=
+  let BRows : ((U×V)×C)→ₗ[K](ExceptionalRows B s JB T H exceptionalDepth→ K) :=
     LinearMap.pi fun r => (LinearMap.proj r.2.2).comp ((LinearMap.proj r.2.1).comp (btests r.1))
   let rows := primaryRows.prod (regularRows.prod BRows)
   have bz (uvz : (U×V)×C) (h : BRows uvz=0) (i : B) : btests i uvz=0 := by
     funext j t
     exact congrFun h ⟨i,j,t⟩
   let out := (LinearMap.fst K U V).comp (LinearMap.fst K (U×V) C)
-  have hw0 : 0<w := by omega
+  have hw0 : 0< w := by omega
   have hfc := heq ▸ height
   have hf r j : Bounds ((bf r).coeff (j+1)) (3*(j+1)) 5 H :=
     shifted_factor (by omega) _ _ (hy (bad r)) fc F heq height fdeg j
@@ -813,16 +813,16 @@ theorem interpolate {w W WF s q T H J JB : ℕ}
     simp [eu,vz,zz]
   have sz :
       Module.finrank K (Rows K primaryOrder s q T ×
-        (((r : R)→B6402RegularSystem.Tests (primaryOrder (reg r)) s (regularDepth r) J (T+s*H)→K)×(ExceptionalRows B s JB T H exceptionalDepth→K)))+
+        (((r : R)→ B6402RegularSystem.Tests (primaryOrder (reg r)) s (regularDepth r) J (T+s*H)→ K)×(ExceptionalRows B s JB T H exceptionalDepth→ K)))+
         Module.finrank K (TotalSlots w (W-wdeg w F) (s-1) q (T-mixed q F)
-          (J-5)→K) < Module.finrank K ((U×V)×C) := by
+          (J-5)→ K) < Module.finrank K ((U×V)×C) := by
     simp only [Rows,U,V,C,Aux,Module.finrank_prod,Module.finrank_pi,Module.finrank_pi_fintype,
       Finset.card_univ,nsmul_eq_mul]
     simpa only [Nat.add_assoc,Nat.cast_id] using surplus
   have sz' : Module.finrank K (Rows K primaryOrder s q T ×
-        (((r : R)→B6402RegularSystem.Tests (primaryOrder (reg r)) s (regularDepth r) J (T+s*H)→K)×(ExceptionalRows B s JB T H exceptionalDepth→K)))+
+        (((r : R)→ B6402RegularSystem.Tests (primaryOrder (reg r)) s (regularDepth r) J (T+s*H)→ K)×(ExceptionalRows B s JB T H exceptionalDepth→ K)))+
         Module.finrank K (TotalSlots w (W-wdeg w F) (s-F.natDegree) q (T-mixed q F)
-          (J-totalDegree F)→K) < Module.finrank K ((U×V)×C) := by
+          (J-totalDegree F)→ K) < Module.finrank K ((U×V)×C) := by
     rw [slope,total]
     exact sz
   obtain ⟨⟨⟨u,v⟩,z⟩,zero,notBad⟩ := exists_outside_multiples rows out
@@ -851,7 +851,7 @@ theorem interpolate {w W WF s q T H J JB : ℕ}
 /-- Total degree controls the ordinate cap needed by mixed native capture. -/
 theorem resultant_ordinate_cap (F G : ContactPoly (Polynomial K)) (s J : ℕ)
     (f0 : (F.coeff 0).natDegree≤5) (f1 : (F.coeff 1).natDegree≤4)
-    (cap : totalDegree G≤J) : (resultant F G 1 s).natDegree≤J+4*s := by
+    (cap : totalDegree G≤ J) : (resultant F G 1 s).natDegree≤ J+4*s := by
   apply B6402MissedFibres.resultant_ordinate_degree F G s J f0 f1
   intro j _ ne
   exact totalCap_coeff (totalDegree_le.mp cap) j ne
@@ -883,8 +883,8 @@ local notation "I" => BinaryIRSProfile.Index
 /-- The native local zero-slope fibre, with its ordinary root removed.
 For orders one and two, the remaining ordinate degrees are at most four
 and two respectively. -/
-theorem exceptional_fibre {u₀ u₁ : I→K} {q H : ℕ} (f : Model u₀ u₁ q)
-    (height : mixed q f.F≤H) (i : I) (bad : B6407LabelFibre.exceptional f i) :
+theorem exceptional_fibre {u₀ u₁ : I→ K} {q H : ℕ} (f : Model u₀ u₁ q)
+    (height : mixed q f.F≤ H) (i : I) (bad : B6407LabelFibre.exceptional f i) :
     ∃ L : Fibre K,L≠0 ∧ Bounds L 0 (5-(2*f.k i-1)) H ∧
       (localized (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) f.fc).coeff 0=
         (X:Fibre K)^(2*f.k i-1)*L := by
@@ -900,11 +900,11 @@ theorem exceptional_fibre {u₀ u₁ : I→K} {q H : ℕ} (f : Model u₀ u₁ q
     rw [localized_slice,←f.eq,linear_slice x y f.F f.slope.le,h0,Polynomial.map_zero,zero_mul,add_zero]
   obtain ⟨L,deg,lc,form⟩ := B6407LabelFibre.tail_data f i bad
   have hn : L≠0 := leadingCoeff_ne_zero.mp (lc ▸ B6407LabelFibre.leading_ne f i bad)
-  have hs (b : ℕ) : (L.coeff b).natDegree≤H :=
+  have hs (b : ℕ) : (L.coeff b).natDegree≤ H :=
     B6407LabelFibre.tail_seed_cap f i height bad L form b
   refine ⟨L.map C,(Polynomial.map_ne_zero_iff C_injective).mpr hn,?_,?_⟩
   · have support (a b j : ℕ) (nz : c3 (L.map C : Fibre K) a b j≠0) :
-        a=0 ∧ b≤5-(2*f.k i-1) ∧ j≤H := by
+        a=0 ∧ b≤5-(2*f.k i-1) ∧ j≤ H := by
       have az : a=0 := by
         by_contra n
         apply nz
@@ -951,13 +951,13 @@ open B6407Table4Common B6402PrimarySystem B6402FibreSlice
 open B6402ExceptionalSystem B6402ExceptionalSupport P64Found
 open B6407HybridP64 (linePow)
 
-def CubicJetsStable {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (z : K) : Prop :=
+def CubicJetsStable {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) (z : K) : Prop :=
   ∀ i : I, (seedJet f.F (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) 0 3 0).eval z=0 →
     seedJet f.F (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) 0 3 0=0
 
-private theorem drop40 {J : Type} [Fintype J] (p : J→K[X]) (H : ℕ)
-    (cap : ∀ j,(p j).natDegree≤H) :
-    ∃ E : Finset K,E.card≤Fintype.card J*H ∧ ∀ z∉E,∀ j,(p j).eval z=0 → p j=0 := by
+private theorem drop40 {J : Type} [Fintype J] (p : J→ K[X]) (H : ℕ)
+    (cap : ∀ j,(p j).natDegree≤ H) :
+    ∃ E : Finset K,E.card≤ Fintype.card J*H ∧ ∀ z∉E,∀ j,(p j).eval z=0 → p j=0 := by
   classical
   let E := (Finset.univ : Finset J).biUnion fun ij => (p ij).roots.toFinset
   refine ⟨E,?_,?_⟩
@@ -973,7 +973,7 @@ private theorem drop40 {J : Type} [Fintype J] (p : J→K[X]) (H : ℕ)
     exact ⟨j,Finset.mem_univ _,Multiset.mem_toFinset.mpr ((mem_roots n).mpr root)⟩
 
 
-theorem stable_cubic_jets {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q)
+theorem stable_cubic_jets {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q)
     (height : mixed q f.F≤106*q) :
     ∃ E : Finset K,E.card≤1400000000*q ∧ ∀ z∉E,CubicJetsStable f z := by
   let p (i : I) := seedJet f.F (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) 0 3 0
@@ -984,11 +984,11 @@ theorem stable_cubic_jets {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q)
   rw [BinaryLargeGap.index_card,B6401Params.N]
   omega
 
-noncomputable def degreeOne {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) : Finset I :=
+noncomputable def degreeOne {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) : Finset I :=
   (B6407LabelAlphabet.exceptions f).filter fun i =>
     seedJet f.F (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) 0 3 0 = 0
 
-theorem degreeOne_sub {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) :
+theorem degreeOne_sub {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) :
     degreeOne f ⊆ B6407LabelAlphabet.exceptions f := Finset.filter_subset _ _
 
 noncomputable def nativeDegreeOne (D : KerD45Data) : ℕ :=
@@ -1010,7 +1010,7 @@ private theorem fibre_coeff (p : BiPoly K) (x y : K) (j : ℕ) :
   simpa only [coeff_map,Polynomial.coe_evalRingHom,coeff_zero_eq_eval_zero] using h
 
 private theorem taylor_coeff_sum {R : Type*} [CommRing R] (p : R[X]) (x : R) (n k : ℕ)
-    (d : p.natDegree<n) :
+    (d : p.natDegree< n) :
     (taylor x p).coeff k=∑ j∈Finset.range n,p.coeff j*(x^(j-k)*(j.choose k:R)) := by
   nth_rw 1 [p.as_sum_range' n d]
   simp only [map_sum,Polynomial.finsetSum_coeff,taylor_monomial,coeff_C_mul,coeff_X_add_C_pow]
@@ -1034,7 +1034,7 @@ private theorem shifted_cubic40 (D : KerD45Data) (x y : K) :
     Nat.sub_self,pow_zero,mul_one,zero_add,add_zero,coeff_map,
     Polynomial.coe_evalRingHom,l,KerD45Data.gj,derivative_even_odd_char2]
 
-theorem degreeOne_eq_native {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
+theorem degreeOne_eq_native {u₀ u₁ : I→ K} {q : ℕ} {f : Model u₀ u₁ q}
     {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az) (clean : CubicJetsStable f z) :
     (degreeOne f).card = nativeDegreeOne d.D := by
   have hf : d.D.f0=evalZBiPoly (f.F.coeff 0) z := by
@@ -1050,8 +1050,8 @@ theorem degreeOne_eq_native {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q
   ext i
   simp only [Finset.mem_filter,Finset.mem_univ,true_and,d.orders,d.slopeFibre,test,and_assoc]
 
-theorem degreeOne_tail {u₀ u₁ : I→K} {q H : ℕ} (f : Model u₀ u₁ q)
-    (height : mixed q f.F≤H) (i : I) (hi : i∈degreeOne f) :
+theorem degreeOne_tail {u₀ u₁ : I→ K} {q H : ℕ} (f : Model u₀ u₁ q)
+    (height : mixed q f.F≤ H) (i : I) (hi : i∈degreeOne f) :
     ∃ L : Fibre K,L≠0 ∧ Bounds L 0 1 H ∧
       (localized (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) f.fc).coeff 0=
         (X:Fibre K)^4*L := by
@@ -1086,7 +1086,7 @@ theorem degreeOne_tail {u₀ u₁ : I→K} {q H : ℕ} (f : Model u₀ u₁ q)
     rw [form₀,hdiv,←mul_assoc,←pow_succ]
   have hn₀ : L₀≠0 := leadingCoeff_ne_zero.mp (lc ▸ B6407LabelFibre.leading_ne f i bad)
   have hn : L≠0 := fun h => hn₀ (by rw [hdiv,h,mul_zero])
-  have hs (b : ℕ) : (L.coeff b).natDegree≤H :=
+  have hs (b : ℕ) : (L.coeff b).natDegree≤ H :=
     by
       rw [show L=L₀.divX from rfl,coeff_divX]
       apply B6407LabelFibre.tail_seed_cap f i height bad L₀
@@ -1094,7 +1094,7 @@ theorem degreeOne_tail {u₀ u₁ : I→K} {q H : ℕ} (f : Model u₀ u₁ q)
       exact form₀
   refine ⟨L.map C,(Polynomial.map_ne_zero_iff C_injective).mpr hn,?_,?_⟩
   · have support (a b j : ℕ) (nz : c3 (L.map C : Fibre K) a b j≠0) :
-        a=0 ∧ b≤1 ∧ j≤H := by
+        a=0 ∧ b≤1 ∧ j≤ H := by
       have az : a=0 := by
         by_contra n
         apply nz
@@ -1164,7 +1164,7 @@ theorem cross_degree_split6438 {D : KerD45Data} {s : KerD45Syzygy D}
       spatialDegree_mul (pow_ne_zero 2 A.layer.next_ne) Yne,spatialDegree_pow A.layer.next_ne,
       spatialDegree_algebraMap,spatialDegree_algebraMap,spatialDegree_algebraMap,
       natDegree_mul D.g2_ne_zero bn,locator_degree] at degree
-  have ybound38 : 4*max A.layer.num.natDegree A.layer.den.natDegree≤A.Y.natDegree :=
+  have ybound38 : 4*max A.layer.num.natDegree A.layer.den.natDegree≤ A.Y.natDegree :=
     alphaY_degree_lower (C A.eta) A.layer.num A.layer.den (natDegree_C _) A.layer.den_ne
   have od := congrArg spatialDegree B.odd_eq
   rw [spatialDegree_mul B.next_ne (pow_ne_zero _ (nz38 _ B.den_ne)),
@@ -1320,20 +1320,20 @@ theorem split_infinity_6434 (A : NativeAlphaData s p q R T)
     rw [map_add,map_mul,map_mul]
     unfold d u g n
     ring
-  have first (hn : d*u≠0) : 4*spatialDegree (d*u)≤bound4 D s-2097152+4*(B.den.natDegree:ℤ) := by
+  have first (hn : d*u≠0) : 4*spatialDegree (d*u)≤ bound4 D s-2097152+4*(B.den.natDegree:ℤ) := by
     have un := right_ne_zero_of_mul hn
     rw [spatialDegree_mul (left_ne_zero_of_mul hn) un]
     change 4*(spatialDegree (planeMap B.den)+spatialDegree u)≤_
     rw [spatialDegree_algebraMap]
     have b := pair.2.resolve_left un
-    change 4*spatialDegree u≤bound4 D s-2097152 at b
+    change 4*spatialDegree u≤ bound4 D s-2097152 at b
     omega
-  have second (hn : g*n*T≠0) : spatialDegree (g*n*T)≤spatialDegree R+dz-524288 := by
+  have second (hn : g*n*T≠0) : spatialDegree (g*n*T)≤ spatialDegree R+dz-524288 := by
     have gn' := left_ne_zero_of_mul hn
     rw [spatialDegree_mul gn' Tn,spatialDegree_mul (left_ne_zero_of_mul gn') (right_ne_zero_of_mul gn')]
     change spatialDegree (planeMap (C A.gamma))+spatialDegree (planeMap B.num)+spatialDegree T≤_
     rw [spatialDegree_algebraMap,spatialDegree_algebraMap,natDegree_C]
-    have m : (B.num.natDegree:ℤ)≤dz := le_max_left _ _
+    have m : (B.num.natDegree:ℤ)≤ dz := le_max_left _ _
     omega
   rw [eq] at phi ⊢
   by_cases l : d*u=0

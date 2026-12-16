@@ -287,8 +287,8 @@ def Mass (G U : K[X]) (sites : Finset L) : ℤ :=
   ∑ x ∈ sites, if 0 < ord x (ext (planeMap G)) then ord x (ext (planeMap U)) else 0
 
 def Witness (S : Source K) (B : ℕ) : Prop :=
-  ∃ (r : ℕ), 0<r ∧ ∃ q : L[X], q≠0 ∧ q.natDegree < (B+1)*r ∧
-    ∀ x : L, (S.J.map jK).eval x=0 → (S.U.map jK).eval x=0 → r≤q.rootMultiplicity x
+  ∃ (r : ℕ), 0< r ∧ ∃ q : L[X], q≠0 ∧ q.natDegree < (B+1)*r ∧
+    ∀ x : L, (S.J.map jK).eval x=0 → (S.U.map jK).eval x=0 → r≤ q.rootMultiplicity x
 
 variable {S : Source K} {P D : ℕ} {h l p : K[X]}
 

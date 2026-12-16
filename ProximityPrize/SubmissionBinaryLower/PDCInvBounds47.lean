@@ -9,7 +9,7 @@ variable {F : Type*} [Field F] [CharP F 2]
 
 omit [CharP F 2] in
 theorem inverseBounds47 (p : Place F) (u P Q R S T U V x y A : F)
-    {k : ℤ} (hu : u≠0) (uo : p.ord u=0) (aa : 0≤p.ord A) (hk : 0≤k)
+    {k : ℤ} (hu : u≠0) (uo : p.ord u=0) (aa : 0≤ p.ord A) (hk : 0≤ k)
     (hP : p.lb P (-k-p.ord A))
     (hQ : p.lb Q (-k-3*p.ord A))
     (hR : p.lb R (-k-4*p.ord A))

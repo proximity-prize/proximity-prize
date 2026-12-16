@@ -31,11 +31,11 @@ theorem localForest_resultant_budget_left {B : ℕ} {p q : BiPoly K} {d e : ℕ}
     (trees : List (JetTree K[X] B))
     (adm : ∀ t∈trees,t.admissible (evalRingHom 0 : K[X]→+*K))
     (dist : trees.Pairwise (fun t u => t.center.eval 0≠u.center.eval 0))
-    (mass : (trees.map JetTree.mass).sum≤e)
+    (mass : (trees.map JetTree.mass).sum≤ e)
     (left : ∀ t∈trees,t.satisfies (X:K[X]) p)
     (right : ∀ t∈trees,t.satisfies (X:K[X]) q)
-    (dp : 0<d) (ep : 0<e)
-    (pd : p.natDegree≤d) (qd : q.natDegree≤e) (pn : p≠0)
+    (dp : 0< d) (ep : 0< e)
+    (pd : p.natDegree≤ d) (qd : q.natDegree≤ e) (pn : p≠0)
     (c : K) (reg : (residue q).eval c≠0) :
     (X : K[X])^((trees.map JetTree.squareMass).sum)∣resultant p q d e := by
   classical
@@ -87,16 +87,16 @@ theorem localForest_resultant_budget_left {B : ℕ} {p q : BiPoly K} {d e : ℕ}
     (PowerSeries.X_pow_dvd_iff.mp H) j hj
 
 theorem Extraction.resultant_budget_left {B : ℕ} {p q : BiPoly K} {d e : ℕ}
-    (E : Extraction B p q e) (dp : 0<d) (ep : 0<e)
-    (pd : p.natDegree≤d) (qd : q.natDegree≤e) (pn : p≠0)
+    (E : Extraction B p q e) (dp : 0< d) (ep : 0< e)
+    (pd : p.natDegree≤ d) (qd : q.natDegree≤ e) (pn : p≠0)
     (c : K) (reg : (residue q).eval c≠0) :
     (X : K[X])^((E.trees.map JetTree.squareMass).sum)∣resultant p q d e :=
   localForest_resultant_budget_left E.trees E.admissible E.distinct E.mass E.left E.right
     dp ep pd qd pn c reg
 
 theorem Extraction.resultant_budget_right {B : ℕ} {p q : BiPoly K} {d e : ℕ}
-    (E : Extraction B p q d) (dp : 0<d) (ep : 0<e)
-    (pd : p.natDegree≤d) (qd : q.natDegree≤e) (qn : q≠0)
+    (E : Extraction B p q d) (dp : 0< d) (ep : 0< e)
+    (pd : p.natDegree≤ d) (qd : q.natDegree≤ e) (qn : q≠0)
     (c : K) (reg : (residue p).eval c≠0) :
     (X : K[X])^((E.trees.map JetTree.squareMass).sum)∣resultant p q d e := by
   have H := localForest_resultant_budget_left E.trees E.admissible E.distinct E.mass E.right E.left
@@ -106,9 +106,9 @@ theorem Extraction.resultant_budget_right {B : ℕ} {p q : BiPoly K} {d e : ℕ}
 
 
 theorem extract_local_budget_roots [Infinite K] (B : ℕ) (p q : BiPoly K) (d e : ℕ)
-    (dp : 0<d) (ep : 0<e) (pd : p.natDegree≤d) (qd : q.natDegree≤e)
+    (dp : 0< d) (ep : 0< e) (pd : p.natDegree≤ d) (qd : q.natDegree≤ e)
     (pn : p≠0) (qn : q≠0) (prim : residue p≠0 ∨ residue q≠0) :
-    ∃ cap,cap≤max d e ∧ ∃ E : ExtractionRoots B p q cap,
+    ∃ cap,cap≤ max d e ∧ ∃ E : ExtractionRoots B p q cap,
       (X:K[X])^((E.core.trees.map JetTree.squareMass).sum)∣resultant p q d e := by
   have site (s : K[X]) (ne : s≠0) : ∃ c,s.eval c≠0 := by
     by_contra! all
@@ -139,7 +139,7 @@ variable {K : Type*} [Field K] [CharP K 2]
 
 abbrev Event (K : Type*) := List K × ℕ
 
-noncomputable def JetTree.entries : {h : ℕ}→JetTree K[X] h→List (Event K)
+noncomputable def JetTree.entries : {h : ℕ}→ JetTree K[X] h→ List (Event K)
   | 0,t => [([t.1.eval 0],t.2)]
   | _+1,t =>
     ([t.1.eval 0],t.2.1)::
@@ -167,7 +167,7 @@ theorem matches_cons (y : K) (c : List K) (s : K[X]) :
     | zero => simpa [coeff_zero_eq_eval_zero] using hy.symm
     | succ i => simpa [sectionTail_coeff] using h i
 
-private theorem list_sum_map_flatMap {A B : Type*} (f : A→List B) (g : B→ℕ) (L : List A) :
+private theorem list_sum_map_flatMap {A B : Type*} (f : A→ List B) (g : B→ℕ) (L : List A) :
     ((L.flatMap f).map g).sum=(L.map (fun a => ((f a).map g).sum)).sum := by
   induction L with
   | nil => rfl
@@ -258,7 +258,7 @@ theorem JetTree.entries_head {h : ℕ} (t : JetTree K[X] h) (e : Event K)
 
 theorem JetTree.entries_pos {h : ℕ} (t : JetTree K[X] h)
     (good : t.admissible (evalRingHom 0 : K[X]→+*K)) :
-    ∀ e∈t.entries,0<e.2 := by
+    ∀ e∈t.entries,0< e.2 := by
   induction h with
   | zero =>
     intro e he
@@ -274,8 +274,8 @@ theorem JetTree.entries_pos {h : ℕ} (t : JetTree K[X] h)
       obtain ⟨v,vc,rfl⟩ := List.mem_map.mp hc
       exact ih c (good.2.2.2 _ ct) v vc
 
-private theorem pairwise_concat {A B : Type*} (rel : B→B→Prop)
-    (L : List A) (f : A→List B) (inner : ∀ a∈L,(f a).Pairwise rel)
+private theorem pairwise_concat {A B : Type*} (rel : B→ B→ Prop)
+    (L : List A) (f : A→ List B) (inner : ∀ a∈L,(f a).Pairwise rel)
     (cross : L.Pairwise (fun a b => ∀ x∈f a,∀ y∈f b,rel x y)) :
     (L.flatMap f).Pairwise rel := by
   induction L with

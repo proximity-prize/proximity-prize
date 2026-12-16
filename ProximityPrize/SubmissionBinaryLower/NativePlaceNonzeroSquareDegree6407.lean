@@ -37,12 +37,12 @@ theorem native_square_middle_q_degree {D : KerD45Data} {q : K[X]}
 
 
 theorem three_term_degree {a b c : E} {da db dc : ℤ}
-    (ha : a=0 ∨ spatialDegree a≤da) (hb : b=0 ∨ spatialDegree b≤db)
-    (hc : c=0 ∨ spatialDegree c≤dc) (hn : a+b+c≠0) :
-    spatialDegree (a+b+c)≤max (max da db) dc := by
-  have pair {u v : E} {du dv : ℤ} (hu : u=0 ∨ spatialDegree u≤du)
-      (hv : v=0 ∨ spatialDegree v≤dv) (h : u+v≠0) :
-      spatialDegree (u+v)≤max du dv := by
+    (ha : a=0 ∨ spatialDegree a≤ da) (hb : b=0 ∨ spatialDegree b≤ db)
+    (hc : c=0 ∨ spatialDegree c≤ dc) (hn : a+b+c≠0) :
+    spatialDegree (a+b+c)≤ max (max da db) dc := by
+  have pair {u v : E} {du dv : ℤ} (hu : u=0 ∨ spatialDegree u≤ du)
+      (hv : v=0 ∨ spatialDegree v≤ dv) (h : u+v≠0) :
+      spatialDegree (u+v)≤ max du dv := by
     rcases hu with uz | ub
     · rw [uz,zero_add] at h ⊢
       exact (hv.resolve_left h).trans (le_max_right _ _)

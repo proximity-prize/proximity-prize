@@ -151,11 +151,11 @@ local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
 
 noncomputable def nativeHighSites (D : KerD45Data) : Finset I :=
-  Finset.univ.filter fun i => 2≤D.k i
+  Finset.univ.filter fun i => 2≤ D.k i
 
 theorem nativeHighSites_card (D : KerD45Data) : (nativeHighSites D).card=D.n2+D.n3 := by
   let highTwo := (Finset.univ : Finset I).filter fun i => D.k i=2
-  let highThree := (Finset.univ : Finset I).filter fun i => 3≤D.k i
+  let highThree := (Finset.univ : Finset I).filter fun i => 3≤ D.k i
   have highEq : nativeHighSites D = highTwo ∪ highThree := by
     ext i
     simp only [nativeHighSites,highTwo,highThree,Finset.mem_filter,Finset.mem_univ,true_and,Finset.mem_union]
@@ -177,7 +177,7 @@ theorem nativeHighSites_card (D : KerD45Data) : (nativeHighSites D).card=D.n2+D.
     simp only [highThree,Finset.mem_filter]
   rw [t,h]
 
-theorem native_middle_root_of_high_site {D : KerD45Data} (i : I) (hi : 2≤D.k i) :
+theorem native_middle_root_of_high_site {D : KerD45Data} (i : I) (hi : 2≤ D.k i) :
     (D.gj 1).eval (BinaryIRSProfile.domain i)=0 := by
   apply dvd_iff_isRoot.mp
   rw [← pow_one (X-C (BinaryIRSProfile.domain i))]
@@ -290,7 +290,7 @@ theorem native_beta_source_polynomials {D : KerD45Data} (bn : D.gj 1≠0)
     (flat : rationalDerivative L=0) :
     ∃ d e Mn : K[X], d≠0 ∧ e≠0 ∧ IsCoprime d e ∧ L=(planeMap d/planeMap e)^2 ∧
       Mn=Ndom*e^8+d^8 ∧ Mn.derivative=C (Ndom.coeff 1)*e^8 ∧ Squarefree Mn ∧
-      d.natDegree=262144+e.natDegree ∧ 8*e.natDegree+1≤Mn.natDegree ∧
+      d.natDegree=262144+e.natDegree ∧ 8*e.natDegree+1≤ Mn.natDegree ∧
       let f₁ := rationalOdd (nativeBetaCoefficient D)/(planeMap e)^4
       planeMap q=f₁*(planeMap d)^4 ∧
         planeMap (C (Ndom.coeff 1))*nativeBetaCoefficient D=f₁^2*planeMap Mn ∧
@@ -329,9 +329,9 @@ theorem native_beta_source_polynomials {D : KerD45Data} (bn : D.gj 1≠0)
     have degb := D.natDegree_gj_le 1
     have lo := D.hWF_lo
     have nsum := D.n_sum_eq_N
-    change (D.gj 2).natDegree≤D.W_F+1-5242875 at dega
-    change (D.gj 1).natDegree≤D.W_F+1-3145725 at degb
-    change 5242875≤D.W_F+1 at lo
+    change (D.gj 2).natDegree≤ D.W_F+1-5242875 at dega
+    change (D.gj 1).natDegree≤ D.W_F+1-3145725 at degb
+    change 5242875≤ D.W_F+1 at lo
     change D.n0+D.n1+D.n2+D.n3=2097152 at nsum
     change D.W_F+1-5242875+2*(D.n0+D.n1)<469000 at gate
     change spatialDegree (planeMap (D.gj 2*D.gj 1)/planeMap Ndom) < _

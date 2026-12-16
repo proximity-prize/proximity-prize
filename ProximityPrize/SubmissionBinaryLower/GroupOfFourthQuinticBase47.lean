@@ -1,5 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthProjectiveGrid47
-import ProximityPrize.SubmissionBinaryLower.GroupOfFourthBundle47
+import ProximityPrize.SubmissionBinaryLower.PackOfFourthCellSums47
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthMoveLoss47
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthExpMiss47
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthCollisionMove47
@@ -1043,7 +1043,7 @@ theorem side (j:K) (hj:j∈U) (k:K) (hk:k∈U) (ne:j≠k) :
   rw [gs]
   omega
 
-theorem top (ar:Area D) (span:3*(r.natDegree+t.natDegree+ix)+2*loss≤20000)
+theorem top (ar:Area D) (span:3*(r.natDegree+t.natDegree+ix)+2*loss≤ min 20000 (12000+2*(D.n0+D.n1)))
     (sl:s≤516) (j:K) (hj:j∈U) :
     gram (b.sites M) b.row j j≤7250000000000000 ∧
     (bad D≤24000 → gram (b.sites M) b.row j j≤6100000000000000) := by
@@ -1051,7 +1051,7 @@ theorem top (ar:Area D) (span:3*(r.natDegree+t.natDegree+ix)+2*loss≤20000)
   have js:1479141≤ good D P S t j+loss:=a.many j hj
   have er:=(b.right w j hj).2
   have sd:=(a.base j hj).2.1
-  obtain ⟨low,high,exc,cap,_⟩:=ar
+  obtain ⟨low,high,exc,cap,_,dense⟩:=ar
   unfold bill width at jp
   unfold heightH cover at er
   rw [gs]

@@ -316,26 +316,26 @@ theorem gpoly_expansion (hu : u ≠ 0) :
 omit [CharP F 2] in
 private theorem many (p : Place F) {x0 x1 x2 x3 x6 x7 : F} {n0 n1 n2 n3 n6 n7 q : ℤ}
    (b0 : p.lb x0 n0) (b1 : p.lb x1 n1) (b2 : p.lb x2 n2) (b3 : p.lb x3 n3) (b6 : p.lb x6 n6) (b7 : p.lb x7 n7)
-    (fees : q≤n0+n0+n0 ∧
-      q≤n0+n0+n1 ∧
-      q≤n0+n0+n2 ∧
-      q≤n0+n0+n3 ∧
-      q≤n0+n1+n1 ∧
-      q≤n0+n2+n6 ∧
-      q≤n0+n2+n7 ∧
-      q≤n0+n3+n6 ∧
-      q≤n0+n3+n7 ∧
-      q≤n1+n1+n1 ∧
-      q≤n1+n1+n6 ∧
-      q≤n1+n1+n7 ∧
-      q≤n1+n2+n6 ∧
-      q≤n1+n2+n7 ∧
-      q≤n1+n3+n6 ∧
-      q≤n1+n3+n7 ∧
-      q≤n2+n2+n6 ∧
-      q≤n2+n2+n7 ∧
-      q≤n2+n7+n7 ∧
-      q≤n3+n7+n7) : p.lb (Gpoly x0 x1 x2 x3 x6 x7) q := by
+    (fees : q≤ n0+n0+n0 ∧
+      q≤ n0+n0+n1 ∧
+      q≤ n0+n0+n2 ∧
+      q≤ n0+n0+n3 ∧
+      q≤ n0+n1+n1 ∧
+      q≤ n0+n2+n6 ∧
+      q≤ n0+n2+n7 ∧
+      q≤ n0+n3+n6 ∧
+      q≤ n0+n3+n7 ∧
+      q≤ n1+n1+n1 ∧
+      q≤ n1+n1+n6 ∧
+      q≤ n1+n1+n7 ∧
+      q≤ n1+n2+n6 ∧
+      q≤ n1+n2+n7 ∧
+      q≤ n1+n3+n6 ∧
+      q≤ n1+n3+n7 ∧
+      q≤ n2+n2+n6 ∧
+      q≤ n2+n2+n7 ∧
+      q≤ n2+n7+n7 ∧
+      q≤ n3+n7+n7) : p.lb (Gpoly x0 x1 x2 x3 x6 x7) q := by
   unfold Gpoly
   obtain ⟨v000,v001,v002,v003,v011,v026,v027,v036,v037,v111,v116,v117,v126,v127,v136,v137,v226,v227,v277,v377⟩ := fees
   exact ((((((((((((((((((((((b0.mul b0).mul b0).weaken v000).add
@@ -445,10 +445,10 @@ variable (s : Coeff F) (u A : F)
 variable (p : Place F)
 
 def Simple45 (b ν T : ℤ) : Prop :=
-  -12+3*min 0 b≤T ∧
-  (b=2 → -9≤T) ∧ (b=3 → -6≤T) ∧ (b=4 → -3≤T) ∧ (b=5 → 0≤T) ∧
-  (b=6 → -4≤T) ∧ (b=7 → -8≤T) ∧
-  (b=0 → (1≤ν → -5≤T) ∧ (2≤ν → 2≤T) ∧ (3≤ν → 9≤T))
+  -12+3*min 0 b≤ T ∧
+  (b=2 → -9≤ T) ∧ (b=3 → -6≤ T) ∧ (b=4 → -3≤ T) ∧ (b=5 → 0≤ T) ∧
+  (b=6 → -4≤ T) ∧ (b=7 → -8≤ T) ∧
+  (b=0 → (1≤ν → -5≤ T) ∧ (2≤ν → 2≤ T) ∧ (3≤ν → 9≤ T))
 
 theorem simple45 (hu : u ≠ 0) (us : p.ord u=1) (hg : g s u ≠ 0)
     (an : A≠0) (ao : p.ord A=0) (nn : jet45 s u A ≠ 0) {f : F}
@@ -658,7 +658,7 @@ variable {F : Type*} [Field F] [CharP F 2]
 
 variable (p : Place F)
 omit [CharP F 2] in
-theorem inversePoly45_lb {A P Q R S T U : F} {l : ℤ} (hl : 0≤l)
+theorem inversePoly45_lb {A P Q R S T U : F} {l : ℤ} (hl : 0≤ l)
     (a : p.lb A 0)
     (hP : p.lb (A*P) (-l))
     (hQ : p.lb (A^3*Q) (-l))
@@ -741,7 +741,7 @@ theorem jet_lowers45 {A : F} (hg : g s u ≠ 0)
     (hr : p.lb (A^7*y4 s u/g s u) r)
     (hx : p.lb (A^8*y5 s u/g s u) x)
     (hy : p.lb (A^10*y6 s u/g s u) y)
-    (cap : m≤a+b+r+y ∧ m≤2*a+b+2*x ∧ m≤3*a+2*c+y ∧ m≤3*r) :
+    (cap : m≤ a+b+r+y ∧ m≤2*a+b+2*x ∧ m≤3*a+2*c+y ∧ m≤3*r) :
     p.lb (jet45 s u A) m := by
   rw [reduced45 s u A hg]
   have z1 := (((ha.mul hb).mul hr).mul hy).weaken (m:=m) (by omega)
@@ -828,7 +828,7 @@ theorem tail45 {t : F} (hc : Coordinate d t) (ht : t≠0)
     (ha : p.lb (e*d.d1 J+J*d.d1 e) a) (hb : p.lb (num2 d J e) b)
     (den : p.lb e k)
     (z : p.lb ((e*d.d1 J+J*d.d1 e)^7*y4 s u/g s u) r)
-    (cap : x≤2*k+r-p.ord t ∧ y≤a+4*k+r-2*p.ord t ∧ y≤3*k+b+r-p.ord t) :
+    (cap : x≤2*k+r-p.ord t ∧ y≤ a+4*k+r-2*p.ord t ∧ y≤3*k+b+r-p.ord t) :
     let A := e*d.d1 J+J*d.d1 e
     p.lb (A^8*y5 s u/g s u) x ∧ p.lb (A^10*y6 s u/g s u) y := by
   let A := e*d.d1 J+J*d.d1 e
@@ -849,8 +849,8 @@ theorem tail45 {t : F} (hc : Coordinate d t) (ht : t≠0)
 theorem multiple45 {t : F} (hc : Coordinate d t) (ht : t≠0) (htv : p.ord t=1)
     (hu : e*u=J) (un : u≠0) (hg : g s u≠0)
     {f : F} (hf : u/g s u=f) (hp : f+1≠0)
-    {m z : ℤ} (hm : 2≤m) (hz : 0≤z) (eo : p.ord e=z) (uo : p.ord u=m-z)
-    (am : m-1≤p.ord (e*d.d1 J+J*d.d1 e))
+    {m z : ℤ} (hm : 2≤ m) (hz : 0≤ z) (eo : p.ord e=z) (uo : p.ord u=m-z)
+    (am : m-1≤ p.ord (e*d.d1 J+J*d.d1 e))
     (b : p.lb (num2 d J e) 0) (c : p.lb (num3 d J e) 0) (r : p.lb (num4 d J e) 0) :
     let A := e*d.d1 J+J*d.d1 e
     p.lb (jet45 s u A) (3*p.ord (f+1)-3) := by
@@ -914,7 +914,7 @@ variable (s : Coeff F) (u : F) (d : Hasse F) (J e : F) (p : Place F)
 
 theorem pole45 {t : F} (hc : Coordinate d t) (ht : t≠0) (htv : p.ord t=1)
     (hu : e*u=J) (un : u≠0) (hg : g s u≠0)
-    {z : ℤ} (hz : 1≤z) (eo : p.ord e=z) (uo : p.ord u= -z)
+    {z : ℤ} (hz : 1≤ z) (eo : p.ord e=z) (uo : p.ord u= -z)
     (a : p.lb (e*d.d1 J+J*d.d1 e) 0)
     (b : p.lb (num2 d J e) 0) (c : p.lb (num3 d J e) 0) (r : p.lb (num4 d J e) 0) :
     let A := e*d.d1 J+J*d.d1 e
@@ -939,7 +939,7 @@ theorem pole45 {t : F} (hc : Coordinate d t) (ht : t≠0) (htv : p.ord t=1)
 
 theorem global45 {t : F} (hc : Coordinate d t) (ht : t≠0) (htv : p.ord t= -1)
     (hu : e*u=J) (un : u≠0) (hg : g s u≠0) (u0 : p.ord u ≤ 0) {P z : ℤ}
-    (hz : 2*z≤P) (_z0 : 0≤z) (den : p.lb e (-z))
+    (hz : 2*z≤ P) (_z0 : 0≤ z) (den : p.lb e (-z))
     (a : p.lb (e*d.d1 J+J*d.d1 e) (-P)) (b : p.lb (e*d.d2 J+J*d.d2 e) (-P))
     (c : p.lb (e*d.d3 J+J*d.d3 e) (-P)) (r : p.lb (e*d.d4 J+J*d.d4 e) (-P)) :
     let A := e*d.d1 J+J*d.d1 e
@@ -979,9 +979,9 @@ open Polynomial B6407NativePlace
 noncomputable section
 def Trial.Table45 (m z b ν T : ℤ) : Prop :=
   (m=0 → z=0 → (if b≤0 then 3*b else max (-4*b) (-12)) ≤ T) ∧
-  (m=0 → 0<z → 3*min 0 b ≤ T) ∧
+  (m=0 → 0< z → 3*min 0 b ≤ T) ∧
   (m=1 → Trial.Simple45 b ν T) ∧
-  (2≤m → 3*ν-3 ≤ T)
+  (2≤ m → 3*ν-3 ≤ T)
 
 namespace Native
 open Trial

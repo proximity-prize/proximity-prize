@@ -88,7 +88,7 @@ theorem clear_seed_denominators (R : ContactPoly (RatFunc Fld)) :
   exact clearAll R
 
 theorem true_polynomial_multiple {F G : ContactPoly (Polynomial Fld)} (hirr : Irreducible F)
-    (hR : 0<F.natDegree) (hdiv : liftCRat F ∣ liftCRat G) : F ∣ G := by
+    (hR : 0< F.natDegree) (hdiv : liftCRat F ∣ liftCRat G) : F ∣ G := by
   obtain ⟨C,hC⟩ := hdiv
   obtain ⟨d,H,hd,h⟩ := clear_seed_denominators C
   have hmap : liftCRat (cC d) = cC (algebraMap (Polynomial Fld) (RatFunc Fld) d) := by
@@ -109,11 +109,11 @@ theorem true_polynomial_multiple {F G : ContactPoly (Polynomial Fld)} (hirr : Ir
 /-- A multiple in the generic seed field consumes the seed degree of F
 in the actual polynomial space used by the dimension argument. -/
 theorem bounded_cofactor {F G : ContactPoly (Polynomial Fld)} (hirr : Irreducible F)
-    (hR : 0<F.natDegree) (hn : G≠0) (dF : contactDeriv F=0) (dG : contactDeriv G=0)
-    (q T w W s : ℕ) (hs : G.natDegree≤s) (hw : wdeg w G≤W) (hm : mixed q G≤T)
+    (hR : 0< F.natDegree) (hn : G≠0) (dF : contactDeriv F=0) (dG : contactDeriv G=0)
+    (q T w W s : ℕ) (hs : G.natDegree≤ s) (hw : wdeg w G≤ W) (hm : mixed q G≤ T)
     (hdiv : liftCRat F ∣ liftCRat G) :
-    ∃ H, G=F*H ∧ contactDeriv H=0 ∧ H.natDegree≤s-F.natDegree ∧
-      wdeg w H≤W-wdeg w F ∧ mixed q H≤T-mixed q F := by
+    ∃ H, G=F*H ∧ contactDeriv H=0 ∧ H.natDegree≤ s-F.natDegree ∧
+      wdeg w H≤ W-wdeg w F ∧ mixed q H≤ T-mixed q F := by
   obtain ⟨H,rfl⟩ := true_polynomial_multiple hirr hR hdiv
   have hH : H≠0 := right_ne_zero_of_mul hn
   rw [contactDeriv_mul,dF,zero_mul,zero_add] at dG
@@ -191,7 +191,7 @@ theorem decode_with_grade {ι : Type*} (weight : ι → ℕ) (T : ℕ)
 noncomputable def coord {wY W s : ℕ} (p : ContactPoly (Polynomial K)) (e : KerDIdx wY W s) : K[X] :=
     (((p.coeff e.1.1).coeff (2*e.1.2.2.1+e.1.2.1)).coeff (2*e.1.2.2.2))
 
-theorem coord_sum {wY W s : ℕ} (hw : 0<wY) (f : KerDIdx wY W s → K[X]) (e : KerDIdx wY W s) :
+theorem coord_sum {wY W s : ℕ} (hw : 0< wY) (f : KerDIdx wY W s → K[X]) (e : KerDIdx wY W s) :
     coord (∑ a : KerDIdx wY W s, cC (f a)*kerDBasisPoly a.1) e=f e := by
   rcases e with ⟨⟨k,r,b,a⟩,he⟩
   have hr := ((mem_kerDIdxFinset_iff wY W s hw k r b a).mp he).1
@@ -215,11 +215,11 @@ theorem source_smul {wY W s q T : ℕ} (t : K)
     source q T (t • a)=cC (C t)*source q T a := by
   simp only [source,decode_smul,cC,map_mul,mul_assoc,Finset.mul_sum]
 
-theorem source_bounds [CharP K 2] {wY W s q T : ℕ} (hw : 0<wY)
+theorem source_bounds [CharP K 2] {wY W s q T : ℕ} (hw : 0< wY)
     (a : Indices (width (wY:=wY) (W:=W) (s:=s) q T) → K) :
-    contactDeriv (source q T a)=0 ∧ (source q T a).natDegree≤s ∧ wdeg wY (source q T a)≤W ∧
-    mixed q (source q T a)≤T := by
-  have h1 : contactDeriv (source q T a)=0 ∧ (source q T a).natDegree≤s ∧ wdeg wY (source q T a)≤W := by
+    contactDeriv (source q T a)=0 ∧ (source q T a).natDegree≤ s ∧ wdeg wY (source q T a)≤ W ∧
+    mixed q (source q T a)≤ T := by
+  have h1 : contactDeriv (source q T a)=0 ∧ (source q T a).natDegree≤ s ∧ wdeg wY (source q T a)≤ W := by
     apply (mem_kerD_iff_exists_unique_coords hw _).mpr
     refine ⟨decode (width q T) a,rfl,?_⟩
     intro f hf; funext i
@@ -230,8 +230,8 @@ theorem source_bounds [CharP K 2] {wY W s q T : ℕ} (hw : 0<wY)
   intro e hn
   exact decode_with_grade (fun v : KerDIdx wY W s => q*grade v.1) T a e hn
 
-theorem source_spans [CharP K 2] {wY W s q T : ℕ} (hw : 0<wY) (p : ContactPoly (Polynomial K))
-    (hf : contactDeriv p=0) (hs : p.natDegree≤s) (hW : wdeg wY p≤W) (hm : mixed q p≤T) :
+theorem source_spans [CharP K 2] {wY W s q T : ℕ} (hw : 0< wY) (p : ContactPoly (Polynomial K))
+    (hf : contactDeriv p=0) (hs : p.natDegree≤ s) (hW : wdeg wY p≤ W) (hm : mixed q p≤ T) :
     ∃ u : Indices (width (wY:=wY) (W:=W) (s:=s) q T) → K, source q T u=p := by
   obtain ⟨f,he,_⟩ := (mem_kerD_iff_exists_unique_coords hw p).mp ⟨hf,hs,hW⟩
   have hfc := coordinate_bound hw f (he ▸ hm)

@@ -21,7 +21,7 @@ local notation "Poly" => ContactPoly (Polynomial Fld)
 lemma card_le_of_contactDeriv_ne_zero
     (u₀ u₁ : Idx → Fld) {q₀ : ℕ} (hq₀ : q₀ = 1 ∨ q₀ = 2)
     {F : ContactPoly (Polynomial Fld)} (hirr : Irreducible F) (hFdeg : F.natDegree = 1)
-    (hWF : wdeg wY F ≤ 10374755) (hDZ : ∀ k j i, (((F.coeff k).coeff j).coeff i).natDegree ≤ 335)
+    (hWF : wdeg wY F ≤ 10374755) (hDZ : ∀ k j i, (((F.coeff k).coeff j).coeff i).natDegree ≤ 342)
     (hDne : contactDeriv F ≠ 0)
     (S : Finset Fld) (P : Fld → Polynomial Fld) (Az : Fld → Finset Idx)
     (hP : ∀ z ∈ S, (P z).natDegree ≤ wY)
@@ -97,8 +97,8 @@ lemma card_le_of_contactDeriv_ne_zero
             · simp
       _ = (1 + dD) * 12 := by simp
       _ ≤ 36 := by omega
-  have hRel_H : ∀ j a, ((R_el.coeff j).coeff a).natDegree ≤ 1005 := fun j a =>
-    (degZ_resultant_contact_le F (contactDeriv F) 1 dD 335 hDZ (degZ_contactDeriv_le hDZ) j a).trans
+  have hRel_H : ∀ j a, ((R_el.coeff j).coeff a).natDegree ≤ 1026 := fun j a =>
+    (degZ_resultant_contact_le F (contactDeriv F) 1 dD 342 hDZ (degZ_contactDeriv_le hDZ) j a).trans
       (by omega)
   have hcurve : ∀ z ∈ S, triEval R_el z (P z) = 0 := by
     intro z hz
@@ -107,7 +107,7 @@ lemma card_le_of_contactDeriv_ne_zero
       rw [evalZContact_contactDeriv, evalContact_contactDeriv, hFP, Polynomial.derivative_zero]
     exact triEval_resultant_eq_zero F (contactDeriv F) 1 dD (le_of_eq hFdeg) le_rfl (by omega) z (P z) hFP hDP
   have hark := card_le_of_biPoly_pow u₀ u₁ q₀ (by rcases hq₀ with rfl | rfl <;> omega)
-    R_el 36 1005 hRel_ne hRel_B hRel_H S P Az hP hcurve hcard hmatch hbad
+    R_el 36 1026 hRel_ne hRel_B hRel_H S P Az hP hcurve hcard hmatch hbad
   refine hark.trans (max_le (by norm_num) ?_)
   rcases hq₀ with rfl | rfl <;> (unfold arklibBoundPowQ; norm_num [N, wY, A])
 
@@ -115,9 +115,9 @@ lemma card_le_of_contactDeriv_ne_zero
 def LinearFactorBound (linearCap1 linearCap2 : ℕ) : Prop :=
   ∀ (u₀ u₁ : Idx → Fld) (q : ℕ), (q=1 ∨ q=2) → ∀ (F : ContactPoly (Polynomial Fld)),
     Irreducible F → contactDeriv F=0 → F.natDegree=1 →
-    wdeg wY F≤20707973 → (q=2 → wdeg wY F≤10374755) → wYZ q F≤335 →
+    wdeg wY F≤20706853 → (q=2 → wdeg wY F≤10374755) → wYZ q F≤342 →
     ∀ (S : Finset Fld) (P : Fld → Polynomial Fld) (Az : Fld → Finset Idx),
-      (∀ z∈S,(P z).natDegree≤wY) → (∀ z∈S,evalContact (evalZContact F z) (P z)=0) →
+      (∀ z∈S,(P z).natDegree≤ wY) → (∀ z∈S,evalContact (evalZContact F z) (P z)=0) →
       (∀ z∈S,A≤(Az z).card) →
       (∀ z∈S,∀ i,i∈Az z ↔ (P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i) →
       (∀ z∈S,BadOn6410 u₀ u₁ (Az z)) → (S.card:ℚ)≤(if q = 1 then linearCap1 else linearCap2)
@@ -126,7 +126,7 @@ theorem descended_bound {linearCap1 linearCap2 : ℕ}
     (linear : LinearFactorBound linearCap1 linearCap2) (hlinear2 : 10000000000000 ≤ linearCap2)
     (u₀ u₁ : Idx → Fld) {F : ContactPoly (Polynomial Fld)}
     (hD : contactDeriv F = 0) (hFdeg : F.natDegree = 2) (hf1 : F.coeff 1 = 0)
-    (hWF : wdeg wY F ≤ 20707973) (hWYZ : wYZ 1 F ≤ 335)
+    (hWF : wdeg wY F ≤ 20706853) (hWYZ : wYZ 1 F ≤ 342)
     (S : Finset Fld) (P : Fld → Polynomial Fld) (Az : Fld → Finset Idx)
     (hP : ∀ z ∈ S, (P z).natDegree ≤ wY)
     (hFvan : ∀ z ∈ S, evalContact (evalZContact F z) (P z) = 0)
@@ -301,14 +301,14 @@ theorem descended_bound {linearCap1 linearCap2 : ℕ}
     have h1 := Polynomial.natDegree_mul hH_ne hH_ne
     rw [← sq, ← hH_sq, hF2_deg] at h1; omega
   have hH_wdeg : wdeg wY H ≤ 10374755 := by
-    have hF2_wdeg : wdeg wY F2 ≤ 20707973 := by
+    have hF2_wdeg : wdeg wY F2 ≤ 20706853 := by
       rw [wdeg_le_iff]; intro k j i hnz
       have hnz' : ((F.coeff k).coeff j).coeff i ≠ 0 := fun h => hnz (by simp [F2, h])
       exact (wdeg_le_iff wY _ F).mp hWF k j i hnz'
     have hmul := wdeg_mul wY hH_ne hH_ne
     rw [← sq, ← hH_sq] at hmul
     omega
-  have hH_wYZ : wYZ 2 H ≤ 335 := wYZ_frobenius_descent hH_sq hWYZ
+  have hH_wYZ : wYZ 2 H ≤ 342 := wYZ_frobenius_descent hH_sq hWYZ
   -- Lift `S` via `sqrtF` to `SW` with `P_W w := P (w^2)` and `Az_W w := Az (w^2)`!
   let SW : Finset Fld := S.image sqrtF
   let PW : Fld → Polynomial Fld := fun w => P (w ^ 2)
@@ -408,7 +408,7 @@ theorem descended_bound {linearCap1 linearCap2 : ℕ}
     rcases mul_eq_zero.mp ((mul_eq_zero.mp h0).resolve_right hu_ne) with hG | hH1v
     · exact Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨hw, by simpa [evalZContact, evalContact, triEval] using hG⟩)
     · exact Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨hw, hH1v⟩)
-  -- `G0` bound: `wdegBi G0 ≤ 10374755 ⇒ deg_Y G0 ≤ 12`, `deg_Z G0 ≤ 335`!
+  -- `G0` bound: `wdegBi G0 ≤ 10374755 ⇒ deg_Y G0 ≤ 12`, `deg_Z G0 ≤ 342`!
   have hG0_wdeg : wdeg wY (Polynomial.C G0) ≤ 10374755 := by
     have h1 := wdeg_mul wY (Polynomial.C_ne_zero.mpr hG0_ne) (mul_ne_zero hH1_irr.ne_zero uH.ne_zero)
     rw [← mul_assoc, hH_eq_prod] at h1; omega
@@ -418,11 +418,11 @@ theorem descended_bound {linearCap1 linearCap2 : ℕ}
     have hle := h2.trans h1
     have hw : wY = 1048575 := rfl
     rw [hw] at hle; omega
-  have hG0_wYZ : wYZ 2 (Polynomial.C G0) ≤ 335 := by
+  have hG0_wYZ : wYZ 2 (Polynomial.C G0) ≤ 342 := by
     have h1 := wYZ_mul 2 (Polynomial.C_ne_zero.mpr hG0_ne) (mul_ne_zero hH1_irr.ne_zero uH.ne_zero)
     rw [← mul_assoc, hH_eq_prod] at h1; omega
   have hSW0_card : (SW0.card : ℚ) ≤ (1000000000000 : ℚ) := by
-    have hark := card_le_of_biPoly_pow u₀ u₁ 2 (by omega) G0 9 335 hG0_ne hG0_deg
+    have hark := card_le_of_biPoly_pow u₀ u₁ 2 (by omega) G0 9 342 hG0_ne hG0_deg
       (fun j a => by simpa only [Polynomial.coeff_C_zero] using natDegree_Z_le_of_wYZ hG0_wYZ 0 j a) SW0 PW AzW
       (fun w hw => hP (w ^ 2) (hSW_mem w (Finset.mem_filter.mp hw).1))
       (fun w hw => (Finset.mem_filter.mp hw).2)
@@ -436,7 +436,7 @@ theorem descended_bound {linearCap1 linearCap2 : ℕ}
     have h1 := wdeg_mul wY hH1_irr.ne_zero (mul_ne_zero (Polynomial.C_ne_zero.mpr hG0_ne) uH.ne_zero)
     have hEq : H1 * (Polynomial.C G0 * (uH : ContactPoly (Polynomial Fld))) = H := by rw [← hH_eq_prod]; ring
     rw [hEq] at h1; omega
-  have hH1_wYZ : wYZ 2 H1 ≤ 335 := by
+  have hH1_wYZ : wYZ 2 H1 ≤ 342 := by
     have h1 := wYZ_mul 2 hH1_irr.ne_zero (mul_ne_zero (Polynomial.C_ne_zero.mpr hG0_ne) uH.ne_zero)
     have hEq : H1 * (Polynomial.C G0 * (uH : ContactPoly (Polynomial Fld))) = H := by rw [← hH_eq_prod]; ring
     rw [hEq] at h1; omega
@@ -507,7 +507,7 @@ theorem contactDeriv_eq_zero_of_natDegree_ge_two
 
 def QuadraticCount (quadCap : ℕ) : Prop :=
   ∀ (u₀ u₁ : Idx → Fld) (F : Poly), Irreducible F → contactDeriv F = 0 →
-    F.natDegree = 2 → F.coeff 1 ≠ 0 → wdeg wY F ≤ 20707973 → wYZ 1 F ≤ 335 →
+    F.natDegree = 2 → F.coeff 1 ≠ 0 → wdeg wY F ≤ 20706853 → wYZ 1 F ≤ 342 →
     ∀ (S : Finset Fld) (P : Fld → Polynomial Fld) (Az : Fld → Finset Idx),
       (∀ z ∈ S, (P z).natDegree ≤ wY ∧ A ≤ (Az z).card ∧ BadOn6410 u₀ u₁ (Az z)) →
       (∀ z ∈ S, ∀ i, i ∈ Az z ↔ (P z).eval (BinaryIRSProfile.domain i) = u₀ i + z*u₁ i) →
@@ -515,7 +515,7 @@ def QuadraticCount (quadCap : ℕ) : Prop :=
 
 def CubicCount (cubicCap : ℕ) : Prop :=
   ∀ (u₀ u₁ : Idx → Fld) (F : Poly), Irreducible F → contactDeriv F = 0 →
-    F.natDegree = 3 → wdeg wY F ≤ 20707973 → wYZ 1 F ≤ 335 →
+    F.natDegree = 3 → wdeg wY F ≤ 20706853 → wYZ 1 F ≤ 342 →
     ∀ (S : Finset Fld) (P : Fld → Polynomial Fld) (Az : Fld → Finset Idx),
       (∀ z ∈ S, (P z).natDegree ≤ wY ∧ A ≤ (Az z).card ∧ BadOn6410 u₀ u₁ (Az z)) →
       (∀ z ∈ S, ∀ i, i ∈ Az z ↔ (P z).eval (BinaryIRSProfile.domain i) = u₀ i + z*u₁ i) →
@@ -530,7 +530,7 @@ noncomputable def factorPrice (linearCap1 linearCap2 quadCap cubicCap : ℕ) (F 
 
 def PositiveFactorCount (linearCap1 linearCap2 quadCap cubicCap : ℕ) : Prop :=
   ∀ (u₀ u₁ : Idx → Fld) (Q F : Poly), Q ≠ 0 → contactDeriv Q = 0 →
-    Q.natDegree ≤ 3 → wdeg wY Q ≤ 20707973 → wYZ 1 Q ≤ 335 →
+    Q.natDegree ≤ 3 → wdeg wY Q ≤ 20706853 → wYZ 1 Q ≤ 342 →
     F ∣ Q → Irreducible F → 1 ≤ F.natDegree →
     ∀ (S : Finset Fld) (P : Fld → Polynomial Fld) (Az : Fld → Finset Idx),
       (∀ z ∈ S, (P z).natDegree ≤ wY ∧ A ≤ (Az z).card ∧ BadOn6410 u₀ u₁ (Az z)) →
@@ -554,8 +554,8 @@ theorem positive_s3 {linearCap1 linearCap2 quadCap cubicCap : ℕ}
   have hw := wdeg_mul wY hirr.ne_zero hr
   have hz := wYZ_mul 1 hirr.ne_zero hr
   rw [← eq] at hs hw hz
-  have fw : wdeg wY F ≤ 20707973 := by omega
-  have fz : wYZ 1 F ≤ 335 := by omega
+  have fw : wdeg wY F ≤ 20706853 := by omega
+  have fz : wYZ 1 F ≤ 342 := by omega
   have hmatch1 : ∀ z ∈ S, ∀ i, i ∈ Az z ↔
       (P z).eval (BinaryIRSProfile.domain i) = u₀ i + z^1*u₁ i := by
     simpa only [pow_one] using hmatch
@@ -614,19 +614,19 @@ def tailCost (T d H e s : ℕ) : ℕ :=
 
 /-- A separate depth and ordinate bound at every selected tail site. -/
 theorem interpolate {K I : Type*} [Field K] [CharP K 2] [Fintype I] {w q W T d H : ℕ}
-    (x : I→K) (y : I→K[X]) (hy : ∀ i,(y i).natDegree≤q) (r : I→ℕ)
-    (E : Finset I) (tail : I→Polynomial K[X]) (e s : I→ℕ)
+    (x : I→ K) (y : I→ K[X]) (hy : ∀ i,(y i).natDegree≤ q) (r : I→ℕ)
+    (E : Finset I) (tail : I→ Polynomial K[X]) (e s : I→ℕ)
     (nonzero : ∀ i∈E,tail i≠0) (bounded : ∀ i∈E,InBox (tail i) (e i) H)
-    (span : w*d≤W) (seed : q*d≤T)
-    (width : ∀ i∈E,e i*s i≤d) (height : ∀ i∈E,H*s i≤T)
+    (span : w*d≤ W) (seed : q*d≤ T)
+    (width : ∀ i∈E,e i*s i≤ d) (height : ∀ i∈E,H*s i≤ T)
     (fee : Fintype.card (OrdRows r q T)+(∑ i∈E,tailCost T d H (e i) (s i)) <
       Fintype.card (Columns w q W T d)) :
-    ∃ G : BiPoly (Polynomial K), G≠0 ∧ G.natDegree≤d ∧
-      (∀ j i,((G.coeff j).coeff i).natDegree≤T) ∧
-      (∀ z (P : K[X]),P.natDegree≤w → (triEval G z P).natDegree≤W) ∧
-      P64Caps.Weighted.weightedSupportDegree G w≤W ∧
+    ∃ G : BiPoly (Polynomial K), G≠0 ∧ G.natDegree≤ d ∧
+      (∀ j i,((G.coeff j).coeff i).natDegree≤ T) ∧
+      (∀ z (P : K[X]),P.natDegree≤ w → (triEval G z P).natDegree≤ W) ∧
+      P64Caps.Weighted.weightedSupportDegree G w≤ W ∧
       (∀ i,P64LineOrder.OrdGE G (x i) (y i) (r i)) ∧
-      ∀ i∈E,∀ l<s i, (tail i)^(s i-l)∣
+      ∀ i∈E,∀ l< s i, (tail i)^(s i-l)∣
         (Polynomial.Bivariate.swap (P64LineOrder.lineShift G (x i) (y i))).coeff l := by
   classical
   let C₀ := Columns w q W T d
@@ -637,24 +637,24 @@ theorem interpolate {K I : Type*} [Field K] [CharP K 2] [Fintype I] {w q W T d H
   let sh (j : L) := H*b j
   let D (j : L) := d-dh j
   let ZH (j : L) := T-sh j
-  have bd (j : L) : dh j≤d := (Nat.mul_le_mul_left _ (Nat.sub_le ..)).trans (width j.1 j.1.property)
-  have bs (j : L) : sh j≤T := (Nat.mul_le_mul_left _ (Nat.sub_le ..)).trans (height j.1 j.1.property)
+  have bd (j : L) : dh j≤ d := (Nat.mul_le_mul_left _ (Nat.sub_le ..)).trans (width j.1 j.1.property)
+  have bs (j : L) : sh j≤ T := (Nat.mul_le_mul_left _ (Nat.sub_le ..)).trans (height j.1 j.1.property)
   have completeD (j : L) : D j+dh j=d := Nat.sub_add_cancel (bd j)
   have completeH (j : L) : ZH j+sh j=T := Nat.sub_add_cancel (bs j)
-  let shifted (i : I) : (C₀→K)→ₗ[K]BiPoly (Polynomial K) :=
+  let shifted (i : I) : (C₀→ K)→ₗ[K]BiPoly (Polynomial K) :=
     (P64C6Flat.lineShiftLM (x i) (y i)).comp (polyLinear w q W T d)
-  let O : (C₀→K)→ₗ[K](R₀→K) :=
+  let O : (C₀→ K)→ₗ[K](R₀→ K) :=
     { toFun := fun v ⟨i,j,k,a⟩ => (((shifted i v).coeff j.val).coeff k.val).coeff a.val
       map_add' := fun u v => by funext ⟨i,j,k,a⟩; simp [coeff_add]
       map_smul' := fun a v => by funext ⟨i,j,k,l⟩; simp [Polynomial.coeff_smul] }
-  let J (j : L) : (C₀→K)→ₗ[K]Polynomial K[X] :=
+  let J (j : L) : (C₀→ K)→ₗ[K]Polynomial K[X] :=
     ((Polynomial.lcoeff (Polynomial K[X]) j.2.val).restrictScalars K).comp
       ((swappedShift (x j.1) (y j.1)).comp (polyLinear w q W T d))
   let Q (j : L) := (tail j.1)^(b j)
   have qcap (j : L) : InBox (Q j) (dh j) (sh j) := by
     simpa only [Q,dh,sh,Nat.mul_comm (e j.1.val),Nat.mul_comm H]
       using box_pow (bounded j.1 j.1.property) (b j)
-  have jq (j : L) (v : C₀→K) : InBox (J j v) (D j+dh j) (ZH j+sh j) := by
+  have jq (j : L) (v : C₀→ K) : InBox (J j v) (D j+dh j) (ZH j+sh j) := by
     rw [completeD,completeH]
     exact jet_box v (x j.1) (y j.1) (hy j.1) seed j.2.val
   have growth (j : L) :
@@ -675,11 +675,11 @@ theorem interpolate {K I : Type*} [Field K] [CharP K 2] [Fintype I] {w q W T d H
   rw [fees] at all
   have sc : Fintype.card R₀+(∑ j : L,(D j+dh j+1)*(ZH j+sh j+1)) <
       Fintype.card C₀+(∑ j : L,(D j+1)*(ZH j+1)) := by
-    have fee' : Fintype.card R₀+(∑ i∈E,tailCost T d H (e i) (s i))<Fintype.card C₀ := fee
+    have fee' : Fintype.card R₀+(∑ i∈E,tailCost T d H (e i) (s i))< Fintype.card C₀ := fee
     omega
   obtain ⟨v,vne,vord,vjets⟩ := exists_interpolant_with_tail_boxes O J Q D ZH dh sh
     (fun j => pow_ne_zero _ (nonzero _ j.1.property)) qcap jq sc
-  have pzero : poly (0 : C₀→K)=0 := (polyLinear w q W T d).map_zero
+  have pzero : poly (0 : C₀→ K)=0 := (polyLinear w q W T d).map_zero
   refine ⟨poly v,fun h => vne (poly_injective w q W T d (h.trans pzero.symm)),poly_degree v,
     (poly_solve_degrees v span).1, ?_, ?_, ?_, ?_⟩
   · intro z P hp
@@ -699,18 +699,18 @@ theorem interpolate {K I : Type*} [Field K] [CharP K 2] [Fintype I] {w q W T d H
     exact vjets (⟨⟨i,hi⟩,⟨l,ls⟩⟩ : L)
 
 theorem capture {K I : Type*} [Field K] [Fintype I] [DecidableEq I]
-    (x : I↪K) (y : I→K[X]) (G : BiPoly (Polynomial K)) (z : K) (P : K[X])
+    (x : I↪K) (y : I→ K[X]) (G : BiPoly (Polynomial K)) (z : K) (P : K[X])
     (m boost W : ℕ) (fit tailSites forcedSites : Finset I) (forced : forcedSites⊆fit)
-    (tails : I→Polynomial K[X]) (depth : I→ℕ)
+    (tails : I→ Polynomial K[X]) (depth : I→ℕ)
     (agreement : ∀ i∈fit,P.eval (x i)=(y i).eval z)
     (ord : ∀ i, P64LineOrder.OrdGE G (x i) (y i)
       (m+(if i∈tailSites then depth i else 0)+(if i∈forcedSites then boost else 0)))
-    (jets : ∀ i∈tailSites,∀ l<depth i,(tails i)^(depth i-l)∣
+    (jets : ∀ i∈tailSites,∀ l< depth i,(tails i)^(depth i-l)∣
       (Polynomial.Bivariate.swap (P64LineOrder.lineShift G (x i) (y i))).coeff l)
     (miss : ∀ i∈tailSites,i∉fit →
       ((tails i).map (evalRingHom z)).eval (P.eval (x i)-(y i).eval z)=0)
-    (degree : (triEval G z P).natDegree≤W)
-    (load : W<m*fit.card+(∑ i∈tailSites,depth i)+boost*forcedSites.card) :
+    (degree : (triEval G z P).natDegree≤ W)
+    (load : W< m*fit.card+(∑ i∈tailSites,depth i)+boost*forcedSites.card) :
     triEval G z P=0 := by
   classical
   by_contra ne

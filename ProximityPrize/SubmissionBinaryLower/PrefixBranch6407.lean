@@ -25,7 +25,7 @@ private theorem divide_coefficient_after_blow (P Q : BiPoly K) (m j : ℕ)
   simpa only [blow_coeff,←C_pow,coeff_C_mul] using h
 
 theorem reduced_degree_le (P Q : BiPoly K) (m : ℕ)
-    (divided : blow P=C (X:K[X])^m*Q) : (residue Q).natDegree≤m := by
+    (divided : blow P=C (X:K[X])^m*Q) : (residue Q).natDegree≤ m := by
   apply natDegree_le_iff_coeff_eq_zero.mpr
   intro j past
   have h := divide_coefficient_after_blow P Q m j divided
@@ -126,7 +126,7 @@ theorem ordinaryOrder_exists (p : BiPoly K) (pn : p≠0) :
   have h : ¬OrdinaryOrder p (u+v+1) := fun h => ne (h u v (by omega))
   exact (not_le_of_gt small) (Nat.find_min' ex h)
 
-theorem ordinaryOrder_mono (p : BiPoly K) {m n : ℕ} (le : m≤n)
+theorem ordinaryOrder_mono (p : BiPoly K) {m n : ℕ} (le : m≤ n)
     (h : OrdinaryOrder p n) : OrdinaryOrder p m :=
   fun i j lt => h i j (lt.trans_le le)
 
@@ -134,20 +134,20 @@ theorem ordinaryOrder_mono (p : BiPoly K) {m n : ℕ} (le : m≤n)
 normalized polynomial has nonzero reduction. -/
 theorem common_order_step (p q : BiPoly K) (pn : p≠0) (qn : q≠0)
     (hp : OrdinaryOrder p 1) (hq : OrdinaryOrder q 1) :
-    ∃ (m : ℕ) (v w : BiPoly K),0<m ∧
+    ∃ (m : ℕ) (v w : BiPoly K),0< m ∧
       OrdinaryOrder p m ∧ OrdinaryOrder q m ∧
       (¬OrdinaryOrder p (m+1) ∨ ¬OrdinaryOrder q (m+1)) ∧
       blow p=C (X:K[X])^m*v ∧ blow q=C (X:K[X])^m*w ∧
-      ((residue v≠0 ∧ (residue v).natDegree≤m) ∨
-        (residue w≠0 ∧ (residue w).natDegree≤m)) := by
+      ((residue v≠0 ∧ (residue v).natDegree≤ m) ∨
+        (residue w≠0 ∧ (residue w).natDegree≤ m)) := by
   obtain ⟨a,oa,ea⟩ := ordinaryOrder_exists p pn
   obtain ⟨b,ob,eb⟩ := ordinaryOrder_exists q qn
-  have pa : 0<a := by
+  have pa : 0< a := by
     by_contra le
     have z : a=0 := Nat.eq_zero_of_not_pos le
     subst a
     exact ea hp
-  have pb : 0<b := by
+  have pb : 0< b := by
     by_contra le
     have z : b=0 := Nat.eq_zero_of_not_pos le
     subst b
@@ -255,10 +255,10 @@ theorem eval_residue (p : BiPoly K) (s : K[X]) :
   exact (eval₂_at_apply (p := p) (evalRingHom 0) s).symm
 
 theorem common_eval_positive (p q : BiPoly K) (s : K[X]) (nz : p.eval s≠0) :
-    0<commonEvalOrder p q s ↔
+    0< commonEvalOrder p q s ↔
       (residue p).eval (s.eval 0)=0 ∧ (residue q).eval (s.eval 0)=0 := by
   have e (p : K[X]) (pn : p≠0) :
-      0<rootMultiplicity 0 p ↔ p.eval 0=0 := by
+      0< rootMultiplicity 0 p ↔ p.eval 0=0 := by
     rw [←Nat.succ_le_iff,le_rootMultiplicity_iff pn,pow_one,dvd_iff_isRoot]
     rfl
   rw [←eval_residue,←eval_residue]
@@ -316,7 +316,7 @@ private theorem shift_vertical_ne_zero (p : BiPoly K) (pn : p≠0) (y : K) :
 for all the witness sections passing through that residue. -/
 theorem normalize_common_residue (p q : BiPoly K) (pn : p≠0) (qn : q≠0)
     (y : K) (hy : (residue p).eval y=0) (ky : (residue q).eval y=0) :
-    ∃ (m : ℕ) (v w : BiPoly K), 0<m ∧
+    ∃ (m : ℕ) (v w : BiPoly K), 0< m ∧
       OrdinaryOrder (shiftBi 0 y p) m ∧ OrdinaryOrder (shiftBi 0 y q) m ∧
       (¬OrdinaryOrder (shiftBi 0 y p) (m+1) ∨ ¬OrdinaryOrder (shiftBi 0 y q) (m+1)) ∧
       blow (shiftBi 0 y p)=C (X:K[X])^m*v ∧ blow (shiftBi 0 y q)=C (X:K[X])^m*w ∧

@@ -82,18 +82,18 @@ theorem first_six6441 (i o g a h y m k P Q C loss R : ℤ)
       have test : 4*A+3*i-4*c-a%2+6*((c-A)/2)<0 := by
         unfold c at *; clear * - bad e0 cp form cv; omega
       have posA : a>0 ∧ A≥0 := by clear * - form test hc site ha; omega
-      by_cases xp : 0<x
+      by_cases xp : 0< x
       · have tmp := extra posA.1 xp
         have cv2 : 2*C ≥ sig-c+2*(o/2)+2*((c-A+1)/2) := by
           unfold c at *; clear * - form hcq tmp os e0; omega
         have test2 : 4*A+3*i-4*c-a%2+6*((c-A+1)/2)<0 := by
           unfold c at *; clear * - bad e0 cp form cv2; omega
         have specs : A=1 ∧ a=3 ∧ c=1 ∧ i=0 := by clear * - form test2 hc site ha; omega
-        by_cases more : 0<h+i
+        by_cases more : 0< h+i
         · have mp := moreP more xp
           unfold c at *; clear * - bad mp cv2 specs e0; omega
         · unfold c at *; clear * - more specs hah hy cp hcp bad e0 os; omega
-      · have lim : a≤i-o%2 ∨ 2*o+i+o%2≤a := by
+      · have lim : a≤ i-o%2 ∨ 2*o+i+o%2≤ a := by
           clear * - oddMin ht hP hQ e0 hx xp; omega
         rcases lim with l|l
         · unfold c at *; clear * - l form test site ha; omega
@@ -151,7 +151,7 @@ theorem first_order_bonus46 (i o g a h y m k P Q C loss R : ℤ)
               o + g - a - R - (max 0 (th - e - a) + 1) / 2 ≤ Q)
     (neg : o = -1 → a=0 → k= -2 → loss=2 → False)
     (pos : i=0 → o=1 → a≤1 → k=0 → loss=0 → False)
-    (b : ℤ) (allow : 0≤b ∧ b≤i) (one : b=1 → o=1 → k= -2 → loss=2 → 2≤a) :
+    (b : ℤ) (allow : 0≤ b ∧ b≤ i) (one : b=1 → o=1 → k= -2 → loss=2 → 2≤ a) :
     5*loss+2*o+a%2 ≤ 5*k+2*P+6*C+22*i+a-b := by
   by_cases z : b=0
   · rw [z,sub_zero]
@@ -195,13 +195,13 @@ theorem first_order_bonus46 (i o g a h y m k P Q C loss R : ℤ)
       have e0 : e=0 := by clear * - small hs ha he site; omega
       have os : o%2=sig%2 := by clear * - ht e0; omega
       have ap : a%2=(sig+i)%2 := by clear * - hr'; omega
-      have lim : x=0 → a≤i-o%2 ∨ 2*o+i+o%2≤a := by
+      have lim : x=0 → a≤ i-o%2 ∨ 2*o+i+o%2≤ a := by
         intro xx
         clear * - oddMin ht hP hQ e0 xx
         omega
       clear * - b1 bad lim ho hP hQ ha e0 hx os ap hs extra moreP small hcp hcq hh hah hy hy'
-      by_cases xp : 0<x
-      · by_cases aa : 0<a
+      by_cases xp : 0< x
+      · by_cases aa : 0< a
         · have := extra aa xp
           omega
         · omega

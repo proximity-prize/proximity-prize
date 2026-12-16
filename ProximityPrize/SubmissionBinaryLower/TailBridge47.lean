@@ -1,6 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.TailPayer47
 import ProximityPrize.SubmissionBinaryLower.FourthAb47
-import ProximityPrize.SubmissionBinaryLower.GroupOfShallow45
+import ProximityPrize.SubmissionBinaryLower.WindowCharge48
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativeLabelAssembly
@@ -14,7 +14,6 @@ open B6407GradedShear B6407HomogeneousShear
 open B6407MixedTotal (three regular)
 open B6407GateOrdinary (count same_counts)
 open B6407H16Total (exceptionalCount)
-open B6407TerminalResultant (planeMap planeValue)
 open scoped Classical BigOperators
 set_option autoImplicit false
 set_option maxHeartbeats 2300000
@@ -24,12 +23,12 @@ local notation "I" => BinaryIRSProfile.Index
 local notation "E" => FractionRing K[X]
 
 
-variable {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
-variable {S : Finset K} {P : K→K[X]} {Az : K→Finset I} {z : K}
+variable {u₀ u₁ : I→ K} {q : ℕ} {f : Model u₀ u₁ q}
+variable {S : Finset K} {P : K→ K[X]} {Az : K→ Finset I} {z : K}
 
 
 open B6407NativePlace.Fourth47 B6407ExteriorNative B6407Table4Common.KerD45Syzygy B6401KerDOrders
-theorem tags_tight47 {u₀ u₁ : I→K} {q : ℕ} {f : B6402HardFactor.Model u₀ u₁ q}
+theorem tags_tight47 {u₀ u₁ : I→ K} {q : ℕ} {f : B6402HardFactor.Model u₀ u₁ q}
     {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az)
     (cap : ∀ i,d.D.k i≤3) :
     (tags47 d.D).card ≤ exceptionalCount f + count f.k 3 := by
@@ -58,19 +57,24 @@ theorem tags_tight47 {u₀ u₁ : I→K} {q : ℕ} {f : B6402HardFactor.Model u�
 
 private theorem tag_row47 (t a b v e τ : ℤ)
     (an : 0 ≤ a) (bn : 0 ≤ b) (vn : 0 ≤ v) (d : τ ≤ t)
-    (tg : 11200 ≤ e+v) (up : 2097163+11*v ≤ 7*t+8*(a+b)) :
-    277548 * 1000000 ≤ 1000000*t + 2417031*a + 1208394*b - 1109437*v - 74473*τ + 23848*e := by
+    (tg : 35601 ≤ e+v) (up : 2097163+11*v ≤ 7*t+8*(a+b)) :
+    278132 * 1000000 ≤ 1000000*t + 2417031*a + 1208394*b - 1109437*v - 74473*τ + 23848*e := by
   linarith
 
+def AbProto48 {D:KerD45Data} (s:KerD45Syzygy D) : Prop :=
+  ∃f : Twin s, ¬ CrossObjective6430 D ∧
+  2097163+11*D.n3 ≤ 7*cost D+8*(D.n0+D.n1) ∧
+  1000*cost D+1310*(2*D.n0+D.n1) ≤ 300469000+1195*D.n3 ∧ D.gj 1≠0
+
 theorem payment_of_tail47 (hq : q=1 ∨ q=2) (window : ResidualWindow f)
-    (plane : f.WF - 5242874 + 2*(count f.k 0 + count f.k 1) ≤ 467199)
-    (middle38 : 1000*(f.WF-5242874)+1360*(count f.k 0+count f.k 1) ≤ 306700000+1051*count f.k 3)
+    (plane : f.WF - 5242874 + 2*(count f.k 0 + count f.k 1) ≤ 468999)
+    (tight42 : 1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1) ≤ 301644000+1142*count f.k 3)
     (native : ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
-    (gap : ∀ z∈S,G_val f.WF f.k (Az z)<62001)
+    (gap : ∀ z∈S,G_val f.WF f.k (Az z)<62401)
     (d : NativeAt f z (P z) (Az z)) (low : LowRepresentative d)
     (den : K[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) den)
     (stable : (denominator (d.D.gj 2)).natDegree=den.natDegree)
-    (s : KerD45Syzygy d.D) (ab : AbProto47 s) :
+    (s : KerD45Syzygy d.D) (ab : AbProto48 s) :
     FamilyPayment u₀ u₁ q S P Az (coreBudget6430 q) ∨ AbInput47 s := by
   have ev := window_charge6430 window
   have cap (i : I) : f.k i ≤ 3 := d.orders ▸ low.orderCap i
@@ -80,17 +84,27 @@ theorem payment_of_tail47 (hq : q=1 ∨ q=2) (window : ResidualWindow f)
   change den.natDegree + 4 * 1048575 + (1048575 - 1) ≤ f.WF at w
   have upper := window.weightCap
   have threeCount : (three f).card = count f.k 3 := rfl
-  obtain ⟨t,fl,ng,up,sh,mid⟩ := ab
-  by_cases sm : (tags47 d.D).card ≤ 11199
-  · exact Or.inr ⟨t,fl,ng,up,sh,mid,sm⟩
-  left
+  obtain ⟨t,ng,up,sh,mid⟩ := ab
   have tight := tags_tight47 d low.orderCap
-  rw [cost,d.weight,counts.1,counts.2.1,counts.2.2.2] at up
-  norm_num [wY] at up
+  have wu := up
+  rw [cost,d.weight,counts.1,counts.2.1,counts.2.2.2] at wu
+  norm_num [wY] at wu
   have wl := window.lower
-  have row := tag_row47 ((f.WF:ℤ)-5242874) (count f.k 0) (count f.k 1) (count f.k 3)
-    (exceptionalCount f) den.natDegree (Int.natCast_nonneg _) (Int.natCast_nonneg _)
-      (Int.natCast_nonneg _) (by omega) (by omega) (by omega)
+  by_cases sm : abTail48 d.D
+  · have hs : (tags47 d.D).card ≤ 120000 := by
+      by_contra! lg
+      unfold abTail48 at sm
+      rw [d.weight,counts.1,counts.2.1,counts.2.2.2,stable] at sm
+      have row := tag_row47 ((f.WF:ℤ)-5242874) (count f.k 0) (count f.k 1) (count f.k 3)
+        (((tags47 d.D).card:ℤ)-count f.k 3) den.natDegree (Int.natCast_nonneg _) (Int.natCast_nonneg _)
+        (Int.natCast_nonneg _) (by omega) (by omega) (by omega)
+      omega
+    exact Or.inr ⟨t,t.deriv_zero hs,ng,up,sh,mid,sm⟩
+  left
+  unfold abTail48 at sm
+  rw [d.weight,counts.1,counts.2.1,counts.2.2.2,stable] at sm
+  have row : 278132 * 1000000 ≤ 1000000*((f.WF:ℤ)-5242874)+2417031*(count f.k 0:ℤ)+1208394*(count f.k 1:ℤ)
+      -1109437*(count f.k 3:ℤ)-74473*(den.natDegree:ℤ)+23848*(exceptionalCount f:ℤ) := by omega
   have pass := B6447Tail.cross_pass q hq _ _ _ _ (exceptionalCount f) _ (Int.natCast_nonneg _)
       (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
       (by omega) (by omega) (by omega) (by omega) (by omega) row

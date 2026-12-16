@@ -202,52 +202,52 @@ def fourthSecond (n : TerminalPointNumbers) : ℤ :=
 end TerminalPointNumbers
 
 structure TerminalPointRows (kind : TerminalSiteKind) (n : TerminalPointNumbers) : Prop where
-  leading_nonneg : 0≤n.leading
-  middle_lower : -kind.lowAllowance≤n.middle
-  source_lower : -kind.lowAllowance≤n.firstCoefficient
-  first_numerator_nonneg : 0≤n.firstNumerator
-  second_numerator_nonneg : 0≤n.secondNumerator
-  first_denominator_nonneg : 0≤n.firstDenominator
-  second_denominator_nonneg : 0≤n.secondDenominator
-  cross_nonneg : 0≤n.crossOrder
-  cross_polynomial_nonneg : 0≤n.crossPolynomial
-  effective_pole_nonneg : 0≤n.effectivePole
+  leading_nonneg : 0≤ n.leading
+  middle_lower : -kind.lowAllowance≤ n.middle
+  source_lower : -kind.lowAllowance≤ n.firstCoefficient
+  first_numerator_nonneg : 0≤ n.firstNumerator
+  second_numerator_nonneg : 0≤ n.secondNumerator
+  first_denominator_nonneg : 0≤ n.firstDenominator
+  second_denominator_nonneg : 0≤ n.secondDenominator
+  cross_nonneg : 0≤ n.crossOrder
+  cross_polynomial_nonneg : 0≤ n.crossPolynomial
+  effective_pole_nonneg : 0≤ n.effectivePole
   effective_pole_cap : n.effectivePole≤2*n.wronskianOrder
   first_source_simple : n.initialSource=0 ∨ n.initialSource=1
   second_source_simple : n.finalSource=0 ∨ n.finalSource=1
   first_factor : n.leading+n.middle=2*n.firstCoefficient+n.initialSource
   second_factor : n.firstCoefficient=2*n.secondCoefficient+n.finalSource
   wronskian : n.wronskianOrder=n.firstCoefficient+2*n.firstNumerator
-  determinant_lower : 2*n.halfPole-2*kind.lowAllowance≤n.determinant
-  shift_cap : n.shiftedLoss≤max 0 (2*n.effectivePole-n.wronskianOrder)+2*kind.lowAllowance
-  polar_exact : n.halfPole>n.wronskianOrder-n.effectivePole →
+  determinant_lower : 2*n.halfPole-2*kind.lowAllowance≤ n.determinant
+  shift_cap : n.shiftedLoss≤ max 0 (2*n.effectivePole-n.wronskianOrder)+2*kind.lowAllowance
+  polar_exact : n.halfPole> n.wronskianOrder-n.effectivePole →
     n.wronskianOrder-n.effectivePole-kind.lowAllowance-n.leading=2*n.firstDirection
   middle_plane : n.firstNumerator-kind.lowAllowance-n.firstDirection-
-    n.middlePayment kind.lowAllowance≤n.crossOrder
+    n.middlePayment kind.lowAllowance≤ n.crossOrder
   cross_formula : n.crossOrder=n.secondCoefficient+2*n.crossPolynomial
-  cross_low : min (n.firstNumerator+n.secondDenominator) (n.secondNumerator+n.firstDenominator)≤n.crossPolynomial
-  cross_upper_first : min n.crossPolynomial (n.secondNumerator+n.firstDenominator)≤n.firstNumerator+n.secondDenominator
-  cross_upper_second : min n.crossPolynomial (n.firstNumerator+n.secondDenominator)≤n.secondNumerator+n.firstDenominator
+  cross_low : min (n.firstNumerator+n.secondDenominator) (n.secondNumerator+n.firstDenominator)≤ n.crossPolynomial
+  cross_upper_first : min n.crossPolynomial (n.secondNumerator+n.firstDenominator)≤ n.firstNumerator+n.secondDenominator
+  cross_upper_second : min n.crossPolynomial (n.firstNumerator+n.secondDenominator)≤ n.secondNumerator+n.firstDenominator
   w_eq : n.firstCompanion=n.shiftedRoot-n.firstCoefficient-n.firstNumerator
   phi_eq : n.firstCompanion=n.crossPolynomial+(n.firstDirection-n.secondNumerator)
   det_eq : n.determinant=2*n.determinantRoot
   polar_eq : n.polarOrder=n.leading+2*n.firstDirection
-  polar_triangle : min n.determinantRoot n.shiftedRoot≤n.polarOrder
-  root_triangle : min n.polarOrder n.shiftedRoot≤n.determinantRoot
-  shift_triangle : min n.determinantRoot n.polarOrder≤n.shiftedRoot
+  polar_triangle : min n.determinantRoot n.shiftedRoot≤ n.polarOrder
+  root_triangle : min n.polarOrder n.shiftedRoot≤ n.determinantRoot
+  shift_triangle : min n.determinantRoot n.polarOrder≤ n.shiftedRoot
   loss : n.shiftedLoss=-(n.firstCoefficient+2*n.firstCompanion)
   D_eq : n.terminalDenominator=n.secondCoefficient+n.crossPolynomial
   V_eq : n.terminalVOrder=n.determinantRoot-2*n.terminalDenominator
   S_eq : n.resultantDirection=n.determinant+n.firstDirection-n.secondNumerator
   coprime_second : n.secondNumerator=0 ∨ n.secondDenominator=0
-  originY : kind.isNode=1 → n.initialSource=(if 0<n.firstNumerator then 1 else 0)
-  originY1 : kind.isNode=1 → n.finalSource=(if 0<n.secondNumerator then 1 else 0)
-  exteriorY1 : kind.isNode=0 → 0<n.secondNumerator → n.finalSource=0
+  originY : kind.isNode=1 → n.initialSource=(if 0< n.firstNumerator then 1 else 0)
+  originY1 : kind.isNode=1 → n.finalSource=(if 0< n.secondNumerator then 1 else 0)
+  exteriorY1 : kind.isNode=0 → 0< n.secondNumerator → n.finalSource=0
   quartic_limit : -(max (n.leading+3*kind.lowAllowance)
     (max (4*n.effectivePole+4*kind.lowAllowance-kind.isNode)
       (2*n.effectivePole+n.leading+2*kind.lowAllowance-n.middle)))≤
       n.finalSource+4*(n.firstDirection-n.secondNumerator)
-  quartic_first : 0<n.effectivePole →
+  quartic_first : 0< n.effectivePole →
     min (3*(kind.isNode-kind.lowAllowance))
       (min (n.middle+kind.isNode+2*(kind.isNode-kind.lowAllowance)-2*n.effectivePole)
         (n.leading+3*kind.isNode+n.finalSource+4*(n.firstDirection-n.secondNumerator)))≤
@@ -259,9 +259,9 @@ structure TerminalPointRows (kind : TerminalSiteKind) (n : TerminalPointNumbers)
   polar_lower : min n.halfPole (n.wronskianOrder-n.effectivePole)-kind.lowAllowance≤
     n.leading+2*n.firstDirection
   high_leading : kind=.high → n.leading=0
-  exception_leading : kind=.exception → 1≤n.leading
+  exception_leading : kind=.exception → 1≤ n.leading
   three_leading : kind=.three → n.leading=1
-  three_middle : kind=.three → 2≤n.middle
+  three_middle : kind=.three → 2≤ n.middle
   high_resultant : kind.isNode=1 →
     (kind=.high ∨ kind=.exception ∨ kind=.three) → 11≤11+n.leading+n.finalSource+4*n.resultantDirection
   zero_resultant : kind=.zero → 0≤11+n.leading+n.finalSource+4*n.resultantDirection
@@ -329,8 +329,8 @@ local notation "ext" => (extend jK)
 private theorem nz (p : K[X]) (h : p≠0) : planeMap p≠0 :=
   (_root_.map_ne_zero_iff _ (IsFractionRing.injective K[X] E)).mpr h
 
-private theorem le_drop_credit (m i c k : ℤ) (c0 : 0≤c)
-    (h : 2*m-2*i+4*c≤k) : 2*m-2*i≤k := by omega
+private theorem le_drop_credit (m i c k : ℤ) (c0 : 0≤ c)
+    (h : 2*m-2*i+4*c≤ k) : 2*m-2*i≤ k := by omega
 
 theorem NativeAlphaData.TerminalData.point_rows {D : KerD45Data} {s : KerD45Syzygy D}
     {p q : K[X]} {R T : E} {A : NativeAlphaData s p q R T}
@@ -362,7 +362,7 @@ theorem NativeAlphaData.TerminalData.point_rows {D : KerD45Data} {s : KerD45Syzy
   let R₀ := ext R
   let T₀ := ext T
   let W := R₀^4+M*T₀^4
-  have pol (u : K[X]) : 0≤ord x (ext (planeMap u)) := by rw [extended_polynomial_order]; positivity
+  have pol (u : K[X]) : 0≤ ord x (ext (planeMap u)) := by rw [extended_polynomial_order]; positivity
   have an : a≠0 := (_root_.map_ne_zero ext).mpr (nz _ D.g2_ne_zero)
   have bn' : b≠0 := (_root_.map_ne_zero ext).mpr (nz _ bn)
   have Rn' : R₀≠0 := (_root_.map_ne_zero ext).mpr data.R_ne
@@ -377,14 +377,14 @@ theorem NativeAlphaData.TerminalData.point_rows {D : KerD45Data} {s : KerD45Syzy
     have eq := A.cross_eq B
     rw [z] at eq
     exact mul_ne_zero B.next_ne (pow_ne_zero 2 (nz _ data.cross_ne)) eq.symm
-  have cross0 : 0≤n.crossPolynomial := by
-    change 0≤ord x (ext (A.terminalCross B))
+  have cross0 : 0≤ n.crossPolynomial := by
+    change 0≤ ord x (ext (A.terminalCross B))
     unfold NativeAlphaData.terminalCross
     rw [map_mul,ord_mul x ((_root_.map_ne_zero ext).mpr (nz _ (C_ne_zero.mpr A.gamma_ne)))
       ((_root_.map_ne_zero ext).mpr (nz _ data.cross_ne)),extended_constant_order,zero_add]
     exact pol _
-  have third0 : 0≤alphaThreeCredit D x := by unfold alphaThreeCredit; split <;> decide
-  have kLower : 2*n.halfPole-2*kind.lowAllowance≤n.determinant := by
+  have third0 : 0≤ alphaThreeCredit D x := by unfold alphaThreeCredit; split <;> decide
+  have kLower : 2*n.halfPole-2*kind.lowAllowance≤ n.determinant := by
     have hh := le_drop_credit _ _ _ _ third0 kC
     rw [allow] at hh
     exact hh
@@ -419,12 +419,12 @@ theorem NativeAlphaData.TerminalData.point_rows {D : KerD45Data} {s : KerD45Syzy
   let piLimit := max (n.leading+3*kind.lowAllowance)
     (max (4*n.effectivePole+4*kind.lowAllowance-kind.isNode)
       (2*n.effectivePole+n.leading+2*kind.lowAllowance-n.middle))
-  have Wlower : -piLimit≤ord x W := by
+  have Wlower : -piLimit≤ ord x W := by
     rw [allow] at wL
     unfold piLimit
     dsimp only [n,NativeAlphaData.TerminalData.pointNumbers]
     simpa only [me'] using wL
-  have quartic (hm : 0<n.effectivePole) :
+  have quartic (hm : 0< n.effectivePole) :
       min (3*(kind.isNode-kind.lowAllowance))
         (min (n.middle+kind.isNode+2*(kind.isNode-kind.lowAllowance)-2*n.effectivePole)
           (n.leading+3*kind.isNode+n.finalSource+4*(n.firstDirection-n.secondNumerator)))≤
@@ -554,7 +554,7 @@ theorem NativeAlphaData.TerminalData.point_rows {D : KerD45Data} {s : KerD45Syzy
     subst kind
     cases atSite with
     | three j jx th =>
-      change 2≤ord x b-ord x M
+      change 2≤ ord x b-ord x M
       rw [me']
       exact terminal_middle_at_three j th bn x jx
   · intro h knd

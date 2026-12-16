@@ -190,7 +190,7 @@ variable {F R ι : Type} [Field F] [CommRing R] [Fintype ι]
 
 theorem vanish (M : ι → F[X][X]) (c r : ℕ) (dc : ∀ i, (M i).natDegree ≤ c)
     (dim : (c+1)*r < Fintype.card ι) :
-    ∃ w : ι → F, w≠0 ∧ ∀ j k : ℕ, k<r →
+    ∃ w : ι → F, w≠0 ∧ ∀ j k : ℕ, k< r →
       (((∑ i, C (C (w i)) * M i : F[X][X]).coeff j).coeff k)=0 := by
   let T : (ι → F) →ₗ[F] (Fin (c+1) × Fin r → F) :=
     { toFun := fun w u => ∑ i, w i * ((M i).coeff u.1.val).coeff u.2.val
@@ -211,7 +211,7 @@ theorem vanish (M : ι → F[X][X]) (c r : ℕ) (dc : ∀ i, (M i).natDegree ≤
   obtain ⟨w,hn,h⟩ := ne
   refine ⟨w,hn,?_⟩
   intro j k hk
-  by_cases hj : j<c+1
+  by_cases hj : j< c+1
   · have eq := congrFun h (⟨j,hj⟩,⟨k,hk⟩)
     simp only [finsetSum_coeff,coeff_C_mul]
     exact eq
@@ -249,7 +249,7 @@ def see (σ : F →+* R) (x y : R) : F[X][X] →+* R :=
   eval₂RingHom (eval₂RingHom σ y) x
 
 theorem see_zero (σ : F →+* R) (x y : R) (r : ℕ) (z : y^r=0) (p : F[X][X])
-    (h : ∀ i j : ℕ, j<r → (p.coeff i).coeff j=0) : see σ x y p=0 := by
+    (h : ∀ i j : ℕ, j< r → (p.coeff i).coeff j=0) : see σ x y p=0 := by
   have zero (i : ℕ) : (eval₂RingHom σ y) (p.coeff i)=0 := by
     obtain ⟨v,hv⟩ := X_pow_dvd_iff.mpr (h i)
     rw [hv,map_mul,map_pow]
@@ -564,7 +564,7 @@ def Offers (S : Source F) (a b c d : ℕ) : Prop :=
   ∃ p : F[X], p≠0 ∧ p.natDegree=d ∧ Packed S a b c p
 
 def Cut (S : Source F) (B : ℕ) : Prop :=
-  ∃ r : ℕ, 0<r ∧ ∃ p : F[X], p≠0 ∧ p.natDegree < (B+1)*r ∧ Universal S r p
+  ∃ r : ℕ, 0< r ∧ ∃ p : F[X], p≠0 ∧ p.natDegree < (B+1)*r ∧ Universal S r p
 
 variable {S : Source F} {a b c d a' b' c' d' : ℕ}
 
@@ -580,7 +580,7 @@ theorem Offers.pow (h : Offers S a b c d) (i : ℕ) :
   exact ⟨_,pow_ne_zero i hp,by rw [natDegree_pow,dp],cp.pow i⟩
 
 theorem Offers.mix (h : Offers S a b c d) (g : Offers S a b c (d+d'))
-    (m i : ℕ) (le : i≤m) :
+    (m i : ℕ) (le : i≤ m) :
     Offers S (m*a) (m*b) (m*c) (m*d+i*d') := by
   have t := (h.pow (m-i)).mul (g.pow i)
   rw [Nat.mul_add i d d',← Nat.add_assoc,← Nat.add_mul,← Nat.add_mul,← Nat.add_mul,
@@ -593,13 +593,13 @@ theorem Offers.shift (h : Offers S a b c d) (i : ℕ) :
   exact ⟨_,mul_ne_zero hp (pow_ne_zero i X_ne_zero),
     by rw [natDegree_mul hp (pow_ne_zero _ X_ne_zero),dp,natDegree_X_pow],cp.shift i⟩
 
-theorem Offers.raise (h : Offers S a b c d) (le : c≤c') :
+theorem Offers.raise (h : Offers S a b c d) (le : c≤ c') :
     Offers S a b c' d := by
   obtain ⟨p,hp,dp,cp⟩ := h
   exact ⟨p,hp,dp,cp.raise le⟩
 
 theorem schedule (T : ι → ℕ) (h : ∀ i, Offers S a b c (T i))
-    (r B : ℕ) (pos : 0<r) (low : r ≤ S.ℓ)
+    (r B : ℕ) (pos : 0< r) (low : r ≤ S.ℓ)
     (distinct : Function.Injective T) (high : ∀ i, T i < (B+1)*r)
     (count : (c+1)*r < Fintype.card ι) : Cut S B := by
   unfold Offers at h
@@ -624,7 +624,7 @@ theorem flat (S : Source F) : Axis S 0 0 0 0 0 := by
   exact ⟨o,o⟩
 
 theorem grid {t t' A B C D T : ℕ} (u : Axis S a b c d t) (v : Axis S a' b' c' d' t')
-    (w : Axis S A B C D T) (m n l k r M : ℕ) (pos : 0<r) (low : r≤S.ℓ)
+    (w : Axis S A B C D T) (m n l k r M : ℕ) (pos : 0< r) (low : r≤ S.ℓ)
     (distinct : Function.Injective (fun z : Fin (m+1) × Fin (n+1) × Fin (l+1) × Fin (k+1) =>
       z.1.val*t + z.2.1.val*t' + z.2.2.1.val*T + z.2.2.2.val))
     (high : m*(d+t)+n*(d'+t')+l*(D+T)+k < (M+1)*r)
@@ -742,7 +742,7 @@ theorem square_cut (S : Source F) (c k M : ℕ)
     (pu : Packed S 0 S.ℓ 0 S.U) (pv : Packed S 0 S.ℓ 0 (S.e^S.ℓ))
     (de : S.e.natDegree ≤ S.J.natDegree) (dv : (S.e^S.ℓ).natDegree ≤ S.U.natDegree)
     (dk : k < S.U.natDegree) (du : S.U.natDegree+k < S.J.natDegree)
-    (low : 3≤S.ℓ) (high : S.J.natDegree+S.U.natDegree+k < (M+1)*3)
+    (low : 3≤ S.ℓ) (high : S.J.natDegree+S.U.natDegree+k < (M+1)*3)
     (count : (c+k+1)*3 < 4*(k+1)) : Cut S M := by
   let P := square S.J S.e S.U (S.e^S.ℓ) k
   have pk (z) : Packed S 1 S.ℓ (c+k) (P z) := by
@@ -821,7 +821,7 @@ theorem Frame.axes (f : Frame S P D h l p) {d c T : ℕ}
 theorem Frame.smallSquare (f : Frame S P D h l p) (c k M : ℕ)
     (bound : S.e.natDegree+max S.e.natDegree p.natDegree ≤ c)
     (dk : k < S.U.natDegree) (du : S.U.natDegree+k < S.J.natDegree)
-    (low : 3≤P) (high : S.J.natDegree+S.U.natDegree+k < (M+1)*3)
+    (low : 3≤ P) (high : S.J.natDegree+S.U.natDegree+k < (M+1)*3)
     (count : (c+k+1)*3 < 4*(k+1)) : Cut S M := by
   obtain ⟨a,b,c0,e⟩ := f.pack bound
   exact square_cut S c k M f.red f.redU f.jn f.un a b c0 e
@@ -991,7 +991,7 @@ theorem read_sum (i : ℕ) (w : List BF64) (p : ι → F[X]) (s : Finset ι) :
   | @insert a s ne ih => rw [Finset.sum_insert ne,Finset.sum_insert ne,read_add,ih]
 
 theorem read_agree (i : ℕ) (w : List BF64) (p q : F[X])
-    (same : ∀ j, i≤j → j < i+w.length → p.coeff (2^j) = q.coeff (2^j)) :
+    (same : ∀ j, i≤ j → j < i+w.length → p.coeff (2^j) = q.coeff (2^j)) :
     readVec η i w p = readVec η i w q := by
   induction w generalizing i with
   | nil => rfl
@@ -1014,7 +1014,7 @@ theorem linear_shift (n : ℕ) (xs : List BF64) :
 
 theorem recover [DecidableEq ι] (n : ℕ) (w rows : ι → List BF64) (P : ι → F[X])
     (correct : ∀ i j, dot n (w i) (rows j)=if i=j then 1 else 0)
-    (matchRows : ∀ i j k, n≤k → k<n+(w i).length → (P j).coeff (2^k) =
+    (matchRows : ∀ i j k, n≤ k → k< n+(w i).length → (P j).coeff (2^k) =
       (linear η (rows j)).coeff (2^k))
     (v : ι → F) (ne : v≠0) : (∑ j, C (v j) * P j) ≠ 0 := by
   classical
@@ -1050,7 +1050,7 @@ variable {F R ι : Type} [Field F] [CommRing R] [Fintype ι]
 
 
 open B6444Field
-def Sparse (p : F[X]) : Prop := ∀ n : ℕ, 0<n → p.coeff n≠0 → ∃ j, n=2^j
+def Sparse (p : F[X]) : Prop := ∀ n : ℕ, 0< n → p.coeff n≠0 → ∃ j, n=2^j
 
 variable [CharP F 2]
 
@@ -1169,7 +1169,7 @@ variable {S : Source F} {P D : ℕ} {h l p : F[X]} [CharP F 2]
 
 omit [CharP F 2] in
 theorem normalize (f : Frame S P D h l p) (e0 : S.e.natDegree=0) :
-    ∃ q : F[X], q.natDegree≤p.natDegree ∧
+    ∃ q : F[X], q.natDegree≤ p.natDegree ∧
       (h+q).natDegree=S.J.natDegree ∧ (l+q^P).natDegree=S.U.natDegree ∧
       Universal S 1 (h+q) ∧ Universal S 1 (l+q^P) := by
   obtain ⟨z,hz⟩ := natDegree_eq_zero.mp e0
@@ -1229,11 +1229,11 @@ theorem affine_rank (η : BF64 →+* F) (lo hi : List BF64)
     · change (u^(2^i.val)).natDegree ≤ _
       rw [natDegree_pow,show u.natDegree=S.U.natDegree from du]
       exact (Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide : 0<(2:ℕ))
-        (show i.val≤a by omega))).trans top1
+        (show i.val≤ a by omega))).trans top1
     · change (v^(2^i.val)).natDegree ≤ _
       rw [natDegree_pow,show v.natDegree=S.J.natDegree from dv]
       exact (Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide : 0<(2:ℕ))
-        (show i.val≤b by omega))).trans top2
+        (show i.val≤ b by omega))).trans top2
   · rintro (i|i) R _ _ σ x y nil hJ hU he
     · rw [orbit,map_pow,show eval₂RingHom σ (x+y) u=0 from zu R σ x y nil hJ hU he,
         zero_pow (by positivity)]
@@ -1241,7 +1241,7 @@ theorem affine_rank (η : BF64 →+* F) (lo hi : List BF64)
         zero_pow (by positivity)]
   · apply recover η s w _ _ inv
     rintro i (t|t) n low high
-    · have nj : n<j := high.trans_le (len i)
+    · have nj : n< j := high.trans_le (len i)
       rw [orbit,labels,←linear_shift]
       unfold u
       rw [add_pow_char_pow _ _ 2,coeff_add,add_eq_left]
@@ -1258,7 +1258,7 @@ theorem affine_rank (η : BF64 →+* F) (lo hi : List BF64)
       apply coeff_eq_zero_of_natDegree_lt
       rw [natDegree_pow]
       exact lt_of_le_of_lt (Nat.mul_le_mul (Nat.pow_le_pow_right (by decide : 0<(2:ℕ))
-        (show t.val≤b by omega)) dq) (small.trans_le (Nat.pow_le_pow_right (by decide) low))
+        (show t.val≤ b by omega)) dq) (small.trans_le (Nat.pow_le_pow_right (by decide) low))
   · simpa only [Fintype.card_sum,Fintype.card_fin] using dim
 
 end

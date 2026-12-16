@@ -22,10 +22,10 @@ theorem condense45 (tab : Table45 m z b ν y) (lo : min 0 b≤ν) :
   obtain ⟨l,r,s,t,u,v,w,_⟩ := c h
   exact ⟨l,r,s,t,u,v,w,by omega⟩
 
-theorem gInfo45 (hm : 1≤m) (hb : 0≤b) (hn : 0≤ν)
+theorem gInfo45 (hm : 1≤ m) (hb : 0≤ b) (hn : 0≤ν)
     (p : Table45 m z b ν y) : Info gSpec45 m b ν y z := by
   obtain ⟨_,_,simple,multi⟩ := p
-  have rest : 2≤m → -3+3*ν≤y := by intro h; have := multi h; omega
+  have rest : 2≤ m → -3+3*ν≤ y := by intro h; have := multi h; omega
   have floor : -12 ≤ y := by
     rcases eq_or_lt_of_le hm with h|h
     · have := (simple h.symm).1; omega
@@ -38,15 +38,15 @@ theorem gInfo45 (hm : 1≤m) (hb : 0≤b) (hn : 0≤ν)
     first | omega | (intro hh; exact ⟨h6 hh,trivial⟩)
 
 def Zero45 (H t L xT yT : ℤ) : Prop :=
-  (t=0 ∧ 0≤L ∧ 0≤xT ∧ 0≤yT) ∨ (4*t=H ∧ -4*H≤yT) ∨
-  (4*t=2*H ∧ -8*H≤yT) ∨ (3*H≤4*t ∧ -12*H≤yT) ∨
-  (4*t≤ -H ∧ 3*(4*t)≤yT)
+  (t=0 ∧ 0≤ L ∧ 0≤ xT ∧ 0≤ yT) ∨ (4*t=H ∧ -4*H≤ yT) ∨
+  (4*t=2*H ∧ -8*H≤ yT) ∨ (3*H≤4*t ∧ -12*H≤ yT) ∨
+  (4*t≤ -H ∧ 3*(4*t)≤ yT)
 
-theorem zero45 (t : ℤ) (hH : 16≤H) (hz : 0≤z) (hd : H∣z) (hb : H*b=4*(z+t))
-    (hL0 : b%2=0 → 0 ≤ L) (hh4 : 4∣b → 0≤h)
+theorem zero45 (t : ℤ) (hH : 16≤ H) (hz : 0≤ z) (hd : H∣z) (hb : H*b=4*(z+t))
+    (hL0 : b%2=0 → 0 ≤ L) (hh4 : 4∣b → 0≤ h)
     (p : Table45 (0/H) (z/H) b (min 0 b) y) : Zero45 H t L (H*h) (H*y) := by
   obtain ⟨s,rfl⟩ := hd
-  have hn : 0≤s := by by_contra! h; nlinarith
+  have hn : 0≤ s := by by_contra! h; nlinarith
   rw [Int.zero_ediv,Int.mul_ediv_cancel_left s (by omega : H≠0)] at p
   let v := b-4*s
   have hv : H*v=4*t := by unfold v; linarith
@@ -56,37 +56,37 @@ theorem zero45 (t : ℤ) (hH : 16≤H) (hz : 0≤z) (hd : H∣z) (hb : H*b=4*(z+
     have h1 := p.2.1 rfl (by omega)
     unfold v
     split <;> omega
-  rcases (show v=0 ∨ v=1 ∨ v=2 ∨ 3≤v ∨ v≤ -1 by omega) with x|x|x|x|x
+  rcases (show v=0 ∨ v=1 ∨ v=2 ∨ 3≤ v ∨ v≤ -1 by omega) with x|x|x|x|x
   · have hb4 : 4∣b := ⟨s,by unfold v at x; omega⟩
     have hl := hL0 (by unfold v at x; omega)
     have hx := hh4 hb4
-    have hy : 0≤y := by rw [x] at big; norm_num at big; omega
+    have hy : 0≤ y := by rw [x] at big; norm_num at big; omega
     rw [x,mul_zero] at hv
     exact .inl ⟨by omega,hl,mul_nonneg (by omega) hx,mul_nonneg (by omega) hy⟩
-  · have hy : -4≤y := by rw [x] at big; norm_num at big; omega
+  · have hy : -4≤ y := by rw [x] at big; norm_num at big; omega
     exact .inr (.inl ⟨by rw [x,mul_one] at hv; omega,by nlinarith only [hH,hy]⟩)
-  · have hy : -8≤y := by rw [x] at big; norm_num at big; omega
+  · have hy : -8≤ y := by rw [x] at big; norm_num at big; omega
     exact .inr (.inr (.inl ⟨by rw [x] at hv; omega,by nlinarith only [hH,hy]⟩))
-  · have hy : -12≤y := by split at big <;> omega
+  · have hy : -12≤ y := by split at big <;> omega
     exact .inr (.inr (.inr (.inl ⟨by nlinarith only [hH,hv,x],by nlinarith only [hH,hy]⟩)))
-  have hy : 3*v≤y := by split at big <;> omega
+  have hy : 3*v≤ y := by split at big <;> omega
   exact .inr (.inr (.inr (.inr ⟨by nlinarith only [hH,hv,x],by nlinarith only [hH,hy,hv]⟩)))
 
 def Far45 (H t yT : ℤ) : Prop :=
-  (4*t≤0 ∧ -12*H+3*(4*t)≤yT) ∨ (4*t=H ∧ -12*H≤yT) ∨
-  (2*H≤4*t ∧ 4*t≤4*H ∧ 3*(4*t)-15*H≤yT) ∨
-  (5*H≤4*t ∧ 4*t≤6*H ∧ -4*H≤yT) ∨ (7*H≤4*t ∧ -12*H≤yT)
+  (4*t≤0 ∧ -12*H+3*(4*t)≤ yT) ∨ (4*t=H ∧ -12*H≤ yT) ∨
+  (2*H≤4*t ∧ 4*t≤4*H ∧ 3*(4*t)-15*H≤ yT) ∨
+  (5*H≤4*t ∧ 4*t≤6*H ∧ -4*H≤ yT) ∨ (7*H≤4*t ∧ -12*H≤ yT)
 
-theorem far45 {t : ℤ} (hH : 16≤H) (hb : H*b=4*t)
-    (hm : 1≤m) (p : Table45 m z b (min 0 b) y) : Far45 H t (H*y) := by
-  have h : -12+3*min 0 b≤y ∧ (2≤b → b≤4 → 3*b-15≤y) ∧ (5≤b → b≤6 → -4≤y) := by
+theorem far45 {t : ℤ} (hH : 16≤ H) (hb : H*b=4*t)
+    (hm : 1≤ m) (p : Table45 m z b (min 0 b) y) : Far45 H t (H*y) := by
+  have h : -12+3*min 0 b≤ y ∧ (2≤ b → b≤4 → 3*b-15≤ y) ∧ (5≤ b → b≤6 → -4≤ y) := by
     rcases eq_or_lt_of_le hm with h|h
     · obtain ⟨h0,h2,h3,h4,h5,h6,_,_⟩ := p.2.2.1 h.symm; omega
     have := p.2.2.2 (by omega); omega
-  rcases (show b≤0 ∨ b=1 ∨ (2≤b ∧ b≤4) ∨ (5≤b ∧ b≤6) ∨ 7≤b by omega) with x|x|x|x|x
-  · have hy : -12+3*b≤y := by omega
+  rcases (show b≤0 ∨ b=1 ∨ (2≤ b ∧ b≤4) ∨ (5≤ b ∧ b≤6) ∨ 7≤ b by omega) with x|x|x|x|x
+  · have hy : -12+3*b≤ y := by omega
     exact .inl ⟨by nlinarith only [hb,hH,x],by nlinarith only [hH,hy,hb]⟩
-  · have hy : -12≤y := by omega
+  · have hy : -12≤ y := by omega
     exact .inr (.inl ⟨by rw [x,mul_one] at hb; omega,by nlinarith only [hH,hy]⟩)
   · have hy := h.2.1 x.1 x.2
     exact .inr (.inr (.inl ⟨by nlinarith only [hH,hb,x.1],by nlinarith only [hH,hb,x.2],
@@ -94,7 +94,7 @@ theorem far45 {t : ℤ} (hH : 16≤H) (hb : H*b=4*t)
   · have hy := h.2.2 x.1 x.2
     exact .inr (.inr (.inr (.inl ⟨by nlinarith only [hH,hb,x.1],by nlinarith only [hH,hb,x.2],
       by nlinarith only [hH,hy]⟩)))
-  have hy : -12≤y := by omega
+  have hy : -12≤ y := by omega
   exact .inr (.inr (.inr (.inr ⟨by nlinarith only [hH,hb,x],by nlinarith only [hH,hy]⟩)))
 
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
@@ -115,7 +115,7 @@ open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 
 private theorem threeSource {kind : TerminalSiteKind} {n : TerminalPointNumbers}
     (pr : TerminalPointRows kind n) (hx : kind.threeCredit=1) :
-    n.finalSource=(if 0<n.secondNumerator then 1 else 0) := by
+    n.finalSource=(if 0< n.secondNumerator then 1 else 0) := by
   apply pr.originY1
   cases kind <;> simp [TerminalSiteKind.threeCredit,TerminalSiteKind.isNode] at hx ⊢
 
@@ -162,30 +162,30 @@ namespace Point39
 
 structure Valid45 (t : ℤ) (d : Spec) (P : Weight) : Prop where
   zero : ∀ {K r w e v i a H c L xT yT b z : ℤ}, Point6435 K r w e v i a H 0 c L xT →
-    Range43 t H → 0≤b → b ≤ i → 4*v-3*i+b≤2*K-w → (i=1 → e=0) → 0≤z → (t= -512 → z=0) →
-    H%16=0 → w≤r+i → (e=1 → w<r) → (w<0 → -w≤K) → (v=1 → e=0 ∧ 2≤r ∧ w≤0 ∧ (w<0 → 1-w≤K)) →
-    Zero45 H (K-r+w) L xT yT → 0≤P.localPrice K r w 0 e c L xT yT z v i b 0
+    Range43 t H → 0≤ b → b ≤ i → 4*v-3*i+b≤2*K-w → (i=1 → e=0) → 0≤ z → (t= -512 → z=0) →
+    H%16=0 → w≤ r+i → (e=1 → w< r) → (w<0 → -w≤ K) → (v=1 → e=0 ∧ 2≤ r ∧ w≤0 ∧ (w<0 → 1-w≤ K)) →
+    Zero45 H (K-r+w) L xT yT → 0≤ P.localPrice K r w 0 e c L xT yT z v i b 0
   far : ∀ {K r w G e v i a H c L xT yT b z : ℤ}, Point6435 K r w e v i a H G c L xT →
-    Range43 t H → 0≤b → b ≤ i → 4*v-3*i+b≤2*K-w → (i=1 → e=1) → (v=1 → e=1) → 0≤z → 16∣H → H≤G → (G=H ∨ 2*H≤G) → w≤r →
-    (2*G-i≤r ∨ 2*G+a≤w+r) →
-    (4*(K-r+w)≤H ∨ (4*(K-r+w)=2*H ∧ 0≤L) ∨ 3*H≤4*(K-r+w)) →
+    Range43 t H → 0≤ b → b ≤ i → 4*v-3*i+b≤2*K-w → (i=1 → e=1) → (v=1 → e=1) → 0≤ z → 16∣H → H≤ G → (G=H ∨ 2*H≤ G) → w≤ r →
+    (2*G-i≤ r ∨ 2*G+a≤ w+r) →
+    (4*(K-r+w)≤ H ∨ (4*(K-r+w)=2*H ∧ 0≤ L) ∨ 3*H≤4*(K-r+w)) →
     Far45 H (K-r+w) yT →
-    0≤P.localPrice K r w G e c L xT yT z v i b e
+    0≤ P.localPrice K r w G e c L xT yT z v i b e
   near : ∀ {K r w G e v i a H c L xT yT b z : ℤ}, Point6435 K r w e v i a H G c L xT →
-    Range43 t H → 0≤b → b ≤ i → 4*v-3*i+b≤2*K-w → (i=1 → e=1) → 0≤z →
-    (G=H ∨ (G=2*H ∧ c=G) ∨ (3*H≤G ∧ 2*G≤3*c)) →
-    K=r-w → 3*w≤2*r+3*i-4*v → (16∣H ∧ (v=1 → 2≤r ∧ e=1)) → 0≤L → -H≤xT →
-    Near d G H a r w i L xT yT → 0≤P.localPrice K r w G e c L xT yT z v i b e
+    Range43 t H → 0≤ b → b ≤ i → 4*v-3*i+b≤2*K-w → (i=1 → e=1) → 0≤ z →
+    (G=H ∨ (G=2*H ∧ c=G) ∨ (3*H≤ G ∧ 2*G≤3*c)) →
+    K=r-w → 3*w≤2*r+3*i-4*v → (16∣H ∧ (v=1 → 2≤ r ∧ e=1)) → 0≤ L → -H≤ xT →
+    Near d G H a r w i L xT yT → 0≤ P.localPrice K r w G e c L xT yT z v i b e
   main : ∀ {K r w G e v i a H c L xT yT b z : ℤ}, Point6435 K r w e v i a H G c L xT →
-    Range43 t H → 0≤b → b ≤ i → 4*v-3*i+b≤2*K-w → (i=1 → e=1) → (v=1 → e=1) → 0≤z →
-    (G=H ∨ (G=2*H ∧ c=G) ∨ (G=3*H ∧ 2*G≤3*c) ∨ (4*H≤G ∧ 4*H≤c ∧ G-H≤c)) →
-    r<w → w=2*G+a-r → w≤2*r+i-4*v → 5*w≤4*G+4*r-2*e+5*i+2 →
-    (2*H≤G → d.rest*H≤yT) →
-    (G=2*H → 4*(K-r+w)≤9*H ∨ (4*(K-r+w)=10*H ∧ 0≤L) ∨ 11*H≤4*(K-r+w)) →
-    (G=3*H → (4*(K-r+w)≤15*H ∧ (4*(K-r+w)≤14*H ∨ 4*(K-r+w)=15*H)) ∨ (4*(K-r+w)=16*H ∧ 0≤L ∧ -H≤xT) ∨ 17*H≤4*(K-r+w)) →
+    Range43 t H → 0≤ b → b ≤ i → 4*v-3*i+b≤2*K-w → (i=1 → e=1) → (v=1 → e=1) → 0≤ z →
+    (G=H ∨ (G=2*H ∧ c=G) ∨ (G=3*H ∧ 2*G≤3*c) ∨ (4*H≤ G ∧ 4*H≤ c ∧ G-H≤ c)) →
+    r< w → w=2*G+a-r → w≤2*r+i-4*v → 5*w≤4*G+4*r-2*e+5*i+2 →
+    (2*H≤ G → d.rest*H≤ yT) →
+    (G=2*H → 4*(K-r+w)≤9*H ∨ (4*(K-r+w)=10*H ∧ 0≤ L) ∨ 11*H≤4*(K-r+w)) →
+    (G=3*H → (4*(K-r+w)≤15*H ∧ (4*(K-r+w)≤14*H ∨ 4*(K-r+w)=15*H)) ∨ (4*(K-r+w)=16*H ∧ 0≤ L ∧ -H≤ xT) ∨ 17*H≤4*(K-r+w)) →
     (G=H → Main d H (K-r+w) L xT yT) →
-    (G=H → 7*H≤4*(K-r+w) → (4*(K-r+w)=7*H ∧ -8*H≤yT) ∨ 8*H≤4*(K-r+w)) →
-    0≤P.localPrice K r w G e c L xT yT z v i b e
+    (G=H → 7*H≤4*(K-r+w) → (4*(K-r+w)=7*H ∧ -8*H≤ yT) ∨ 8*H≤4*(K-r+w)) →
+    0≤ P.localPrice K r w G e c L xT yT z v i b e
 
 end Point39
 
@@ -217,13 +217,13 @@ theorem Point39.apply45 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
         4 * min (n.leading + 2 * G - w - r) (G + n.firstDenominator - n.crossPolynomial) ≤ H * ν ∧
         H * (ν - ν % 2) ≤ Λ ∧ ν - 2 ≤ h ∧ (4 ≤ ν → 3 ≤ h) ∧
         FifthJet.Trial.Table45 (G/H) (n.secondDenominator/H) b ν S) →
-    0 ≤ P.score K r w G e c Λ (H*h) (H*V) n.secondDenominator v δ bc (if 0<G then e else 0) (H*S) := by
+    0 ≤ P.score K r w G e c Λ (H*h) (H*V) n.secondDenominator v δ bc (if 0< G then e else 0) (H*S) := by
   intro H r w δ v G K e hGdiv hzdiv hc hb hL hL0 hh hh0 hh4 hh1 fresh hnear
   let spec := gSpec45
   let τ := S
   have eq : P.score K r w G e c Λ (H*h) (H*V) n.secondDenominator v δ bc
-      (if 0<G then e else 0) (H*S) = P.localPrice K r w G e c Λ (H*h) (H*τ)
-      n.secondDenominator v δ bc (if 0<G then e else 0) := by
+      (if 0< G then e else 0) (H*S) = P.localPrice K r w G e c Λ (H*h) (H*τ)
+      n.secondDenominator v δ bc (if 0< G then e else 0) := by
     unfold Weight.score Weight.localPrice τ
     rw [pzero]
     ring
@@ -275,17 +275,17 @@ theorem Point39.apply45 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
   have gp : 0 < G := by clear * - hH hg; omega
   have zz : n.secondDenominator=0 := by rcases pr.coprime_second with h|h <;> clear * - h gp <;> omega
   have hgh : H ≤ G := by clear * - hH hg; omega
-  have mg : 1≤G/H := (Int.le_ediv_iff_mul_le (by omega : 0<H)).mpr (by rw [one_mul]; exact hgh)
+  have mg : 1≤ G/H := (Int.le_ediv_iff_mul_le (by omega : 0< H)).mpr (by rw [one_mul]; exact hgh)
   have hm := charge37 hH hGdiv hc hgh
   rw [ite_eq_left gp]
   have he' := src gp
   have ve44 : v=1 → e=1 := by
     intro hx
     have hY := threeSource pr hx
-    change 0<n.secondNumerator at gp
+    change 0< n.secondNumerator at gp
     rw [ite_eq_left gp] at hY
     exact hY
-  have far : w≤r → (2*G-δ≤r ∨ 2*G+n.leading≤w+r) →
+  have far : w≤ r → (2*G-δ≤ r ∨ 2*G+n.leading≤ w+r) →
       0 ≤ P.localPrice K r w G e c Λ (H*h) (H*τ) n.secondDenominator v δ bc e := by
     intro hw ca
     have py := far_parity6438 (K:=K) (r:=r) (w:=w) hH (by linarith only [hb,zz]) hL0
@@ -316,7 +316,7 @@ theorem Point39.apply45 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
       linarith only [pr.source_lower,pr.first_denominator_nonneg,hr,hMin]
     have hhL : 0 ≤ Λ := hL0 (by rw [hb0]; decide)
     have hhX : -H ≤ H*h := by nlinarith only [hH,hh4 (by rw [hb0]; exact dvd_zero 4)]
-    have haG : G=H ∨ (G=2*H ∧ c=G) ∨ (3*H≤G ∧ 2*G≤3*c) := by
+    have haG : G=H ∨ (G=2*H ∧ c=G) ∨ (3*H≤ G ∧ 2*G≤3*c) := by
       rcases hm with hs'|hs'|hs'|hs'
       · exact .inl hs'
       · exact .inr (.inl hs')
@@ -326,7 +326,7 @@ theorem Point39.apply45 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
     have src3 : v=1 → e=1 := by
       intro hx
       have hY := threeSource pr hx
-      change 0<n.secondNumerator at gp
+      change 0< n.secondNumerator at gp
       rw [ite_eq_left gp] at hY
       exact hY
     exact val.near q range bc0 bci so' he' hz haG hkw h3w ⟨h16,fun h => ⟨hv3 h,src3 h⟩⟩ hhL hhX nw
@@ -341,14 +341,14 @@ theorem Point39.apply45 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
     have bt : 0 ≤ b := by by_contra! h'; nlinarith only [ht,ht0,h',hH]
     have lp := gInfo45 mg bt (by omega) fresh
     rw [min_eq_left bt] at lp
-    have m2 : 2*H≤G → spec.rest*H ≤ H*τ := by
+    have m2 : 2*H≤ G → spec.rest*H ≤ H*τ := by
       intro mg
-      have mt : 2 ≤ G/H := (Int.le_ediv_iff_mul_le (by clear * - hH; omega : 0<H)).mpr mg
+      have mt : 2 ≤ G/H := (Int.le_ediv_iff_mul_le (by clear * - hH; omega : 0< H)).mpr mg
       nlinarith only [lp.mult mt bt,hH]
     have ch : G-H ≤ c := by
       have m0 : (G/H)%2≤1 := by clear * - hH; omega
       nlinarith only [hc,hH,m0]
-    have hm' : G=H ∨ (G=2*H ∧ c=G) ∨ (G=3*H ∧ 2*G≤3*c) ∨ (4*H≤G ∧ 4*H≤c ∧ G-H≤c) := by
+    have hm' : G=H ∨ (G=2*H ∧ c=G) ∨ (G=3*H ∧ 2*G≤3*c) ∨ (4*H≤ G ∧ 4*H≤ c ∧ G-H≤ c) := by
       rcases hm with hs'|hs'|hs'|hs'
       · exact .inl hs'
       · exact .inr (.inl hs')
@@ -358,12 +358,12 @@ theorem Point39.apply45 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
       (fun _ => tm.2.imp (fun le => ⟨le,bucket15 hH ht le⟩) id)
       (fun hq => mainCost hH ht ht0 hL0 hh4 (hh1 hq) lp hq) ?_
     intro hq seven
-    have bg : 7≤b := by by_contra! h'; nlinarith only [ht,h',hH,seven]
+    have bg : 7≤ b := by by_contra! h'; nlinarith only [ht,h',hH,seven]
     rcases eq_or_lt_of_le bg with b7|b8
     · have hp : G/H=1 := by rw [hq,Int.ediv_self (by omega : H≠0)]
       have py := (fresh.2.2.1 hp).2.2.2.2.2.2.1 b7.symm
       exact .inl ⟨by rw [←b7] at ht; omega,by nlinarith only [hH,py]⟩
-    exact .inr (by nlinarith only [ht,hH,show 8≤b by omega])
+    exact .inr (by nlinarith only [ht,hH,show 8≤ b by omega])
   exact False.elim (hLf bad.2.2.2.2.2.1)
 
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
@@ -416,7 +416,7 @@ theorem Point39.validG45256One : Valid45 256 gSpec45 ⟨10884,13847,6756,7316,24
     norm_num [Range43] at range
     clear hstep
     unfold Point39.Far45 at hY
-    have va : v≤a := by
+    have va : v≤ a := by
       clear * - hv hi ha hv1
       by_cases v1 : v=1
       · have := (hv1 v1).1
@@ -425,8 +425,8 @@ theorem Point39.validG45256One : Valid45 256 gSpec45 ⟨10884,13847,6756,7316,24
     have residual : e≤2*K-w+4*i-4*v-b+r-w := by
       clear * - hw he so hp hi b0 bi
       by_cases iv : i=0 <;> omega
-    have rG : G≤r := by clear * - hw hcase ha hG hH hi hv; omega
-    have re : H+e≤r := by
+    have rG : G≤ r := by clear * - hw hcase ha hG hH hi hv; omega
+    have re : H+e≤ r := by
       clear * - evenH hp he hG rG
       obtain ⟨l,hl⟩ := evenH
       omega
@@ -438,15 +438,15 @@ theorem Point39.validG45256One : Valid45 256 gSpec45 ⟨10884,13847,6756,7316,24
     · first | linarith only [h,rG,re,hw,ha,va,residual,hG,hH,hK,so,hi,hv.1,hv.2,he.1,he.2,hc,hL,hX,hY,hz,b0,bi,lo,hiH] | omega
     · have hR : 11*H+6*v-6*i+2*b+8*v≤10*r := by linarith only [h,va,hY.1,so,hG]
       have hW : 6*w≤4*r+H+6*i-2*b-8*v := by linarith only [hY.1,so]
-      have hvv : v+i≤e := by
+      have hvv : v+i≤ e := by
         clear * - src sv hi he hv
         by_cases vv : v=1
         · have := sv vv; omega
         by_cases ii : i=1
         · have := src ii; omega
         omega
-      have rd : 281≤r := by omega
-      rcases (show r=281 ∨ r=282 ∨ r=283 ∨ 284≤r by omega) with rr|rr|rr|rr
+      have rd : 281≤ r := by omega
+      rcases (show r=281 ∨ r=282 ∨ r=283 ∨ 284≤ r by omega) with rr|rr|rr|rr
       all_goals
         by_cases ii : i=1
         · by_cases bb : b=1 <;> omega
@@ -481,13 +481,13 @@ theorem Point39.validG45256One : Valid45 256 gSpec45 ⟨10884,13847,6756,7316,24
           omega
         omega
       by_cases odd : e=1
-      · have ge : 3≤r := by omega
+      · have ge : 3≤ r := by omega
         by_cases vv : v=1
         · have nop : i=0 ∧ b=0 := by omega
           by_cases sm3 : r=3
           · have wd : w≤0 := by omega
             linarith only [wd,nop,sm3,vv,hkw,odd]
-          have ge5 : 5≤r := by omega
+          have ge5 : 5≤ r := by omega
           linarith only [ge5,vv,nop,odd,hkw,hs3]
         have vv0 : v=0 := by omega
         linarith only [vv0,ge,odd,hkw,hs3,b0,bi,hi,hv.1,hv.2]
@@ -500,7 +500,7 @@ theorem Point39.validG45256One : Valid45 256 gSpec45 ⟨10884,13847,6756,7316,24
       · rcases hM with hm|hm <;> first | linarith only [hm,u,h,ha,hkw,hs3,hc,hH,hz,bi,b0,hi,hv.1,hv.2,he.1,he.2,hL0,hX0,hf,hr,hre,hrv,hir,lo,hiH] | omega
       · rcases hM with hm|hm <;> first | linarith only [hm,u,h,ha,hkw,hs3,hc,hH,hz,bi,b0,hi,hv.1,hv.2,he.1,he.2,hL0,hX0,hf,hr,hre,hrv,hir,lo,hiH] | omega
       · have wr : 3*w≤2*r+3*i-4*v-b := by linarith only [so,hkw]
-        have ve : i+v≤e := by
+        have ve : i+v≤ e := by
           have vp := hv3.2
           clear * - hi hv he vp src
           by_cases h : v=1
@@ -541,7 +541,7 @@ theorem Point39.validG45256One : Valid45 256 gSpec45 ⟨10884,13847,6756,7316,24
     simp only [Weight.localPrice]
     norm_num [Range43] at range
     simp only [Main,gSpec45] at hmt ht
-    have rlo : 256≤H := by clear * - range; omega
+    have rlo : 256≤ H := by clear * - range; omega
     have rhi : H≤256 := by clear * - range; omega
     let s := 2*K-w+3*i-4*v-b
     let y := 3*r-2*G
@@ -554,7 +554,7 @@ theorem Point39.validG45256One : Valid45 256 gSpec45 ⟨10884,13847,6756,7316,24
       clear_value y
       by_cases h : i=1
       · have := src h
-        have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ 4≤a := by omega
+        have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ 4≤ a := by omega
         rcases av with av|av|av|av|av <;> omega
       have iz : i=0 := by omega
       omega
@@ -566,7 +566,7 @@ theorem Point39.validG45256One : Valid45 256 gSpec45 ⟨10884,13847,6756,7316,24
     have va : v=1 → a=1 := fun h => (hv1 h).1
     have sy : (s-e-a-i-b)%2=0 := by unfold s; clear * - hwr hp; omega
     have yi : (y+2*G)%3=0 := by unfold y; omega
-    have ie : i+v≤e := by
+    have ie : i+v≤ e := by
       clear * - he hi hv src sv
       by_cases vv : v=1
       · have := sv vv; omega
@@ -623,7 +623,7 @@ theorem Point39.validG45256One : Valid45 256 gSpec45 ⟨10884,13847,6756,7316,24
           rcases opt with ⟨rfl,rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩
           · omega
           all_goals
-            have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ a=4 ∨ a=5 ∨ a=6 ∨ 7≤a := by omega
+            have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ a=4 ∨ a=5 ∨ a=6 ∨ 7≤ a := by omega
             rcases av with av|av|av|av|av|av|av|av <;> omega
         unfold s at cutUM1
         linarith only [cutUM1,hwr,hL,hX,hc,hH,hz,so,h,u]
@@ -645,7 +645,7 @@ theorem Point39.validG45256One : Valid45 256 gSpec45 ⟨10884,13847,6756,7316,24
           rcases opt with ⟨rfl,rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩
           · omega
           all_goals
-            have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ a=4 ∨ a=5 ∨ a=6 ∨ 7≤a := by omega
+            have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ a=4 ∨ a=5 ∨ a=6 ∨ 7≤ a := by omega
             rcases av with av|av|av|av|av|av|av|av <;> omega
         unfold s at cutUM3
         linarith only [cutUM3,hwr,hL,hX,hc,hH,hz,so,h,u]
@@ -667,7 +667,7 @@ theorem Point39.validG45256One : Valid45 256 gSpec45 ⟨10884,13847,6756,7316,24
           rcases opt with ⟨rfl,rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩
           · omega
           all_goals
-            have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ a=4 ∨ a=5 ∨ a=6 ∨ 7≤a := by omega
+            have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ a=4 ∨ a=5 ∨ a=6 ∨ 7≤ a := by omega
             rcases av with av|av|av|av|av|av|av|av <;> omega
         unfold s at cutUM5
         linarith only [cutUM5,hwr,hL,hX,hc,hH,hz,so,h,u]
@@ -685,7 +685,7 @@ theorem Point39.validG45256One : Valid45 256 gSpec45 ⟨10884,13847,6756,7316,24
           rcases opt with ⟨rfl,rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩
           · omega
           all_goals
-            have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ a=4 ∨ a=5 ∨ a=6 ∨ 7≤a := by omega
+            have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ a=4 ∨ a=5 ∨ a=6 ∨ 7≤ a := by omega
             rcases av with av|av|av|av|av|av|av|av <;> omega
         unfold y at cutWM1
         linarith only [cutWM1,hwr,hL,hX,hc,hH,hz,so,h,u]
@@ -704,7 +704,7 @@ theorem Point39.validG45256One : Valid45 256 gSpec45 ⟨10884,13847,6756,7316,24
             rcases opt with ⟨rfl,rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩
             · omega
             all_goals
-              have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ a=4 ∨ a=5 ∨ a=6 ∨ 7≤a := by omega
+              have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ a=4 ∨ a=5 ∨ a=6 ∨ 7≤ a := by omega
               rcases av with av|av|av|av|av|av|av|av <;> omega
           unfold y at cutWM1
           linarith only [cutWM1,hwr,hL,hX,hc,hH,hz,so,h,h7]
@@ -774,7 +774,7 @@ theorem Point39.validG45256Two : Valid45 256 gSpec45 ⟨10832,13885,6778,7296,24
     norm_num [Range43] at range
     clear hstep
     unfold Point39.Far45 at hY
-    have va : v≤a := by
+    have va : v≤ a := by
       clear * - hv hi ha hv1
       by_cases v1 : v=1
       · have := (hv1 v1).1
@@ -783,8 +783,8 @@ theorem Point39.validG45256Two : Valid45 256 gSpec45 ⟨10832,13885,6778,7296,24
     have residual : e≤2*K-w+4*i-4*v-b+r-w := by
       clear * - hw he so hp hi b0 bi
       by_cases iv : i=0 <;> omega
-    have rG : G≤r := by clear * - hw hcase ha hG hH hi hv; omega
-    have re : H+e≤r := by
+    have rG : G≤ r := by clear * - hw hcase ha hG hH hi hv; omega
+    have re : H+e≤ r := by
       clear * - evenH hp he hG rG
       obtain ⟨l,hl⟩ := evenH
       omega
@@ -796,15 +796,15 @@ theorem Point39.validG45256Two : Valid45 256 gSpec45 ⟨10832,13885,6778,7296,24
     · first | linarith only [h,rG,re,hw,ha,va,residual,hG,hH,hK,so,hi,hv.1,hv.2,he.1,he.2,hc,hL,hX,hY,hz,b0,bi,lo,hiH] | omega
     · have hR : 11*H+6*v-6*i+2*b+8*v≤10*r := by linarith only [h,va,hY.1,so,hG]
       have hW : 6*w≤4*r+H+6*i-2*b-8*v := by linarith only [hY.1,so]
-      have hvv : v+i≤e := by
+      have hvv : v+i≤ e := by
         clear * - src sv hi he hv
         by_cases vv : v=1
         · have := sv vv; omega
         by_cases ii : i=1
         · have := src ii; omega
         omega
-      have rd : 281≤r := by omega
-      rcases (show r=281 ∨ r=282 ∨ r=283 ∨ 284≤r by omega) with rr|rr|rr|rr
+      have rd : 281≤ r := by omega
+      rcases (show r=281 ∨ r=282 ∨ r=283 ∨ 284≤ r by omega) with rr|rr|rr|rr
       all_goals
         by_cases ii : i=1
         · by_cases bb : b=1 <;> omega
@@ -839,13 +839,13 @@ theorem Point39.validG45256Two : Valid45 256 gSpec45 ⟨10832,13885,6778,7296,24
           omega
         omega
       by_cases odd : e=1
-      · have ge : 3≤r := by omega
+      · have ge : 3≤ r := by omega
         by_cases vv : v=1
         · have nop : i=0 ∧ b=0 := by omega
           by_cases sm3 : r=3
           · have wd : w≤0 := by omega
             linarith only [wd,nop,sm3,vv,hkw,odd]
-          have ge5 : 5≤r := by omega
+          have ge5 : 5≤ r := by omega
           linarith only [ge5,vv,nop,odd,hkw,hs3]
         have vv0 : v=0 := by omega
         linarith only [vv0,ge,odd,hkw,hs3,b0,bi,hi,hv.1,hv.2]
@@ -858,7 +858,7 @@ theorem Point39.validG45256Two : Valid45 256 gSpec45 ⟨10832,13885,6778,7296,24
       · rcases hM with hm|hm <;> first | linarith only [hm,u,h,ha,hkw,hs3,hc,hH,hz,bi,b0,hi,hv.1,hv.2,he.1,he.2,hL0,hX0,hf,hr,hre,hrv,hir,lo,hiH] | omega
       · rcases hM with hm|hm <;> first | linarith only [hm,u,h,ha,hkw,hs3,hc,hH,hz,bi,b0,hi,hv.1,hv.2,he.1,he.2,hL0,hX0,hf,hr,hre,hrv,hir,lo,hiH] | omega
       · have wr : 3*w≤2*r+3*i-4*v-b := by linarith only [so,hkw]
-        have ve : i+v≤e := by
+        have ve : i+v≤ e := by
           have vp := hv3.2
           clear * - hi hv he vp src
           by_cases h : v=1
@@ -899,7 +899,7 @@ theorem Point39.validG45256Two : Valid45 256 gSpec45 ⟨10832,13885,6778,7296,24
     simp only [Weight.localPrice]
     norm_num [Range43] at range
     simp only [Main,gSpec45] at hmt ht
-    have rlo : 256≤H := by clear * - range; omega
+    have rlo : 256≤ H := by clear * - range; omega
     have rhi : H≤256 := by clear * - range; omega
     let s := 2*K-w+3*i-4*v-b
     let y := 3*r-2*G
@@ -912,7 +912,7 @@ theorem Point39.validG45256Two : Valid45 256 gSpec45 ⟨10832,13885,6778,7296,24
       clear_value y
       by_cases h : i=1
       · have := src h
-        have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ 4≤a := by omega
+        have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ 4≤ a := by omega
         rcases av with av|av|av|av|av <;> omega
       have iz : i=0 := by omega
       omega
@@ -924,7 +924,7 @@ theorem Point39.validG45256Two : Valid45 256 gSpec45 ⟨10832,13885,6778,7296,24
     have va : v=1 → a=1 := fun h => (hv1 h).1
     have sy : (s-e-a-i-b)%2=0 := by unfold s; clear * - hwr hp; omega
     have yi : (y+2*G)%3=0 := by unfold y; omega
-    have ie : i+v≤e := by
+    have ie : i+v≤ e := by
       clear * - he hi hv src sv
       by_cases vv : v=1
       · have := sv vv; omega
@@ -983,7 +983,7 @@ theorem Point39.validG45256Two : Valid45 256 gSpec45 ⟨10832,13885,6778,7296,24
           rcases opt with ⟨rfl,rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩
           · omega
           all_goals
-            have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ 4≤a := by omega
+            have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ 4≤ a := by omega
             rcases av with av|av|av|av|av <;> omega
         unfold s at cutUM3
         linarith only [cutUM3,hwr,hL,hX,hc,hH,hz,so,h,u]
@@ -1005,7 +1005,7 @@ theorem Point39.validG45256Two : Valid45 256 gSpec45 ⟨10832,13885,6778,7296,24
           rcases opt with ⟨rfl,rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩
           · omega
           all_goals
-            have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ 4≤a := by omega
+            have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ 4≤ a := by omega
             rcases av with av|av|av|av|av <;> omega
         unfold s at cutUM5
         linarith only [cutUM5,hwr,hL,hX,hc,hH,hz,so,h,u]
@@ -1023,7 +1023,7 @@ theorem Point39.validG45256Two : Valid45 256 gSpec45 ⟨10832,13885,6778,7296,24
           rcases opt with ⟨rfl,rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩
           · omega
           all_goals
-            have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ a=4 ∨ a=5 ∨ a=6 ∨ 7≤a := by omega
+            have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ a=4 ∨ a=5 ∨ a=6 ∨ 7≤ a := by omega
             rcases av with av|av|av|av|av|av|av|av <;> omega
         unfold y at cutWM1
         linarith only [cutWM1,hwr,hL,hX,hc,hH,hz,so,h,u]
@@ -1042,7 +1042,7 @@ theorem Point39.validG45256Two : Valid45 256 gSpec45 ⟨10832,13885,6778,7296,24
             rcases opt with ⟨rfl,rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩
             · omega
             all_goals
-              have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ a=4 ∨ a=5 ∨ a=6 ∨ 7≤a := by omega
+              have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ a=4 ∨ a=5 ∨ a=6 ∨ 7≤ a := by omega
               rcases av with av|av|av|av|av|av|av|av <;> omega
           unfold y at cutWM1
           linarith only [cutWM1,hwr,hL,hX,hc,hH,hz,so,h,h7]
@@ -1112,7 +1112,7 @@ theorem Point39.validG45256Four : Valid45 256 gSpec45 ⟨10832,13885,6778,7296,2
     norm_num [Range43] at range
     clear hstep
     unfold Point39.Far45 at hY
-    have va : v≤a := by
+    have va : v≤ a := by
       clear * - hv hi ha hv1
       by_cases v1 : v=1
       · have := (hv1 v1).1
@@ -1121,8 +1121,8 @@ theorem Point39.validG45256Four : Valid45 256 gSpec45 ⟨10832,13885,6778,7296,2
     have residual : e≤2*K-w+4*i-4*v-b+r-w := by
       clear * - hw he so hp hi b0 bi
       by_cases iv : i=0 <;> omega
-    have rG : G≤r := by clear * - hw hcase ha hG hH hi hv; omega
-    have re : H+e≤r := by
+    have rG : G≤ r := by clear * - hw hcase ha hG hH hi hv; omega
+    have re : H+e≤ r := by
       clear * - evenH hp he hG rG
       obtain ⟨l,hl⟩ := evenH
       omega
@@ -1134,7 +1134,7 @@ theorem Point39.validG45256Four : Valid45 256 gSpec45 ⟨10832,13885,6778,7296,2
     · first | linarith only [h,rG,re,hw,ha,va,residual,hG,hH,hK,so,hi,hv.1,hv.2,he.1,he.2,hc,hL,hX,hY,hz,b0,bi,lo,hiH] | omega
     · have hR : 11*H+6*v-6*i+2*b+8*v≤10*r := by linarith only [h,va,hY.1,so,hG]
       have hW : 6*w≤4*r+H+6*i-2*b-8*v := by linarith only [hY.1,so]
-      have hvv : v+i≤e := by
+      have hvv : v+i≤ e := by
         clear * - src sv hi he hv
         by_cases vv : v=1
         · have := sv vv; omega
@@ -1168,13 +1168,13 @@ theorem Point39.validG45256Four : Valid45 256 gSpec45 ⟨10832,13885,6778,7296,2
           omega
         omega
       by_cases odd : e=1
-      · have ge : 3≤r := by omega
+      · have ge : 3≤ r := by omega
         by_cases vv : v=1
         · have nop : i=0 ∧ b=0 := by omega
           by_cases sm3 : r=3
           · have wd : w≤0 := by omega
             linarith only [wd,nop,sm3,vv,hkw,odd]
-          have ge5 : 5≤r := by omega
+          have ge5 : 5≤ r := by omega
           linarith only [ge5,vv,nop,odd,hkw,hs3]
         have vv0 : v=0 := by omega
         linarith only [vv0,ge,odd,hkw,hs3,b0,bi,hi,hv.1,hv.2]
@@ -1187,7 +1187,7 @@ theorem Point39.validG45256Four : Valid45 256 gSpec45 ⟨10832,13885,6778,7296,2
       · rcases hM with hm|hm <;> first | linarith only [hm,u,h,ha,hkw,hs3,hc,hH,hz,bi,b0,hi,hv.1,hv.2,he.1,he.2,hL0,hX0,hf,hr,hre,hrv,hir,lo,hiH] | omega
       · rcases hM with hm|hm <;> first | linarith only [hm,u,h,ha,hkw,hs3,hc,hH,hz,bi,b0,hi,hv.1,hv.2,he.1,he.2,hL0,hX0,hf,hr,hre,hrv,hir,lo,hiH] | omega
       · have wr : 3*w≤2*r+3*i-4*v-b := by linarith only [so,hkw]
-        have ve : i+v≤e := by
+        have ve : i+v≤ e := by
           have vp := hv3.2
           clear * - hi hv he vp src
           by_cases h : v=1
@@ -1228,7 +1228,7 @@ theorem Point39.validG45256Four : Valid45 256 gSpec45 ⟨10832,13885,6778,7296,2
     simp only [Weight.localPrice]
     norm_num [Range43] at range
     simp only [Main,gSpec45] at hmt ht
-    have rlo : 256≤H := by clear * - range; omega
+    have rlo : 256≤ H := by clear * - range; omega
     have rhi : H≤256 := by clear * - range; omega
     let s := 2*K-w+3*i-4*v-b
     let y := 3*r-2*G
@@ -1241,7 +1241,7 @@ theorem Point39.validG45256Four : Valid45 256 gSpec45 ⟨10832,13885,6778,7296,2
       clear_value y
       by_cases h : i=1
       · have := src h
-        have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ 4≤a := by omega
+        have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ 4≤ a := by omega
         rcases av with av|av|av|av|av <;> omega
       have iz : i=0 := by omega
       omega
@@ -1253,7 +1253,7 @@ theorem Point39.validG45256Four : Valid45 256 gSpec45 ⟨10832,13885,6778,7296,2
     have va : v=1 → a=1 := fun h => (hv1 h).1
     have sy : (s-e-a-i-b)%2=0 := by unfold s; clear * - hwr hp; omega
     have yi : (y+2*G)%3=0 := by unfold y; omega
-    have ie : i+v≤e := by
+    have ie : i+v≤ e := by
       clear * - he hi hv src sv
       by_cases vv : v=1
       · have := sv vv; omega
@@ -1312,7 +1312,7 @@ theorem Point39.validG45256Four : Valid45 256 gSpec45 ⟨10832,13885,6778,7296,2
           rcases opt with ⟨rfl,rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩
           · omega
           all_goals
-            have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ 4≤a := by omega
+            have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ 4≤ a := by omega
             rcases av with av|av|av|av|av <;> omega
         unfold s at cutUM3
         linarith only [cutUM3,hwr,hL,hX,hc,hH,hz,so,h,u]
@@ -1334,7 +1334,7 @@ theorem Point39.validG45256Four : Valid45 256 gSpec45 ⟨10832,13885,6778,7296,2
           rcases opt with ⟨rfl,rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩
           · omega
           all_goals
-            have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ 4≤a := by omega
+            have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ 4≤ a := by omega
             rcases av with av|av|av|av|av <;> omega
         unfold s at cutUM5
         linarith only [cutUM5,hwr,hL,hX,hc,hH,hz,so,h,u]
@@ -1352,7 +1352,7 @@ theorem Point39.validG45256Four : Valid45 256 gSpec45 ⟨10832,13885,6778,7296,2
           rcases opt with ⟨rfl,rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩
           · omega
           all_goals
-            have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ a=4 ∨ a=5 ∨ a=6 ∨ 7≤a := by omega
+            have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ a=4 ∨ a=5 ∨ a=6 ∨ 7≤ a := by omega
             rcases av with av|av|av|av|av|av|av|av <;> omega
         unfold y at cutWM1
         linarith only [cutWM1,hwr,hL,hX,hc,hH,hz,so,h,u]
@@ -1371,7 +1371,7 @@ theorem Point39.validG45256Four : Valid45 256 gSpec45 ⟨10832,13885,6778,7296,2
             rcases opt with ⟨rfl,rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩
             · omega
             all_goals
-              have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ a=4 ∨ a=5 ∨ a=6 ∨ 7≤a := by omega
+              have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ a=4 ∨ a=5 ∨ a=6 ∨ 7≤ a := by omega
               rcases av with av|av|av|av|av|av|av|av <;> omega
           unfold y at cutWM1
           linarith only [cutWM1,hwr,hL,hX,hc,hH,hz,so,h,h7]
@@ -1441,7 +1441,7 @@ theorem Point39.validG45256Five : Valid45 256 gSpec45 ⟨10832,13885,6778,7296,2
     norm_num [Range43] at range
     clear hstep
     unfold Point39.Far45 at hY
-    have va : v≤a := by
+    have va : v≤ a := by
       clear * - hv hi ha hv1
       by_cases v1 : v=1
       · have := (hv1 v1).1
@@ -1450,8 +1450,8 @@ theorem Point39.validG45256Five : Valid45 256 gSpec45 ⟨10832,13885,6778,7296,2
     have residual : e≤2*K-w+4*i-4*v-b+r-w := by
       clear * - hw he so hp hi b0 bi
       by_cases iv : i=0 <;> omega
-    have rG : G≤r := by clear * - hw hcase ha hG hH hi hv; omega
-    have re : H+e≤r := by
+    have rG : G≤ r := by clear * - hw hcase ha hG hH hi hv; omega
+    have re : H+e≤ r := by
       clear * - evenH hp he hG rG
       obtain ⟨l,hl⟩ := evenH
       omega
@@ -1463,7 +1463,7 @@ theorem Point39.validG45256Five : Valid45 256 gSpec45 ⟨10832,13885,6778,7296,2
     · first | linarith only [h,rG,re,hw,ha,va,residual,hG,hH,hK,so,hi,hv.1,hv.2,he.1,he.2,hc,hL,hX,hY,hz,b0,bi,lo,hiH] | omega
     · have hR : 11*H+6*v-6*i+2*b+8*v≤10*r := by linarith only [h,va,hY.1,so,hG]
       have hW : 6*w≤4*r+H+6*i-2*b-8*v := by linarith only [hY.1,so]
-      have hvv : v+i≤e := by
+      have hvv : v+i≤ e := by
         clear * - src sv hi he hv
         by_cases vv : v=1
         · have := sv vv; omega
@@ -1497,13 +1497,13 @@ theorem Point39.validG45256Five : Valid45 256 gSpec45 ⟨10832,13885,6778,7296,2
           omega
         omega
       by_cases odd : e=1
-      · have ge : 3≤r := by omega
+      · have ge : 3≤ r := by omega
         by_cases vv : v=1
         · have nop : i=0 ∧ b=0 := by omega
           by_cases sm3 : r=3
           · have wd : w≤0 := by omega
             linarith only [wd,nop,sm3,vv,hkw,odd]
-          have ge5 : 5≤r := by omega
+          have ge5 : 5≤ r := by omega
           linarith only [ge5,vv,nop,odd,hkw,hs3]
         have vv0 : v=0 := by omega
         linarith only [vv0,ge,odd,hkw,hs3,b0,bi,hi,hv.1,hv.2]
@@ -1516,7 +1516,7 @@ theorem Point39.validG45256Five : Valid45 256 gSpec45 ⟨10832,13885,6778,7296,2
       · rcases hM with hm|hm <;> first | linarith only [hm,u,h,ha,hkw,hs3,hc,hH,hz,bi,b0,hi,hv.1,hv.2,he.1,he.2,hL0,hX0,hf,hr,hre,hrv,hir,lo,hiH] | omega
       · rcases hM with hm|hm <;> first | linarith only [hm,u,h,ha,hkw,hs3,hc,hH,hz,bi,b0,hi,hv.1,hv.2,he.1,he.2,hL0,hX0,hf,hr,hre,hrv,hir,lo,hiH] | omega
       · have wr : 3*w≤2*r+3*i-4*v-b := by linarith only [so,hkw]
-        have ve : i+v≤e := by
+        have ve : i+v≤ e := by
           have vp := hv3.2
           clear * - hi hv he vp src
           by_cases h : v=1
@@ -1557,7 +1557,7 @@ theorem Point39.validG45256Five : Valid45 256 gSpec45 ⟨10832,13885,6778,7296,2
     simp only [Weight.localPrice]
     norm_num [Range43] at range
     simp only [Main,gSpec45] at hmt ht
-    have rlo : 256≤H := by clear * - range; omega
+    have rlo : 256≤ H := by clear * - range; omega
     have rhi : H≤256 := by clear * - range; omega
     let s := 2*K-w+3*i-4*v-b
     let y := 3*r-2*G
@@ -1570,7 +1570,7 @@ theorem Point39.validG45256Five : Valid45 256 gSpec45 ⟨10832,13885,6778,7296,2
       clear_value y
       by_cases h : i=1
       · have := src h
-        have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ 4≤a := by omega
+        have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ 4≤ a := by omega
         rcases av with av|av|av|av|av <;> omega
       have iz : i=0 := by omega
       omega
@@ -1582,7 +1582,7 @@ theorem Point39.validG45256Five : Valid45 256 gSpec45 ⟨10832,13885,6778,7296,2
     have va : v=1 → a=1 := fun h => (hv1 h).1
     have sy : (s-e-a-i-b)%2=0 := by unfold s; clear * - hwr hp; omega
     have yi : (y+2*G)%3=0 := by unfold y; omega
-    have ie : i+v≤e := by
+    have ie : i+v≤ e := by
       clear * - he hi hv src sv
       by_cases vv : v=1
       · have := sv vv; omega
@@ -1641,7 +1641,7 @@ theorem Point39.validG45256Five : Valid45 256 gSpec45 ⟨10832,13885,6778,7296,2
           rcases opt with ⟨rfl,rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩
           · omega
           all_goals
-            have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ 4≤a := by omega
+            have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ 4≤ a := by omega
             rcases av with av|av|av|av|av <;> omega
         unfold s at cutUM3
         linarith only [cutUM3,hwr,hL,hX,hc,hH,hz,so,h,u]
@@ -1663,7 +1663,7 @@ theorem Point39.validG45256Five : Valid45 256 gSpec45 ⟨10832,13885,6778,7296,2
           rcases opt with ⟨rfl,rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩
           · omega
           all_goals
-            have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ 4≤a := by omega
+            have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ 4≤ a := by omega
             rcases av with av|av|av|av|av <;> omega
         unfold s at cutUM5
         linarith only [cutUM5,hwr,hL,hX,hc,hH,hz,so,h,u]
@@ -1681,7 +1681,7 @@ theorem Point39.validG45256Five : Valid45 256 gSpec45 ⟨10832,13885,6778,7296,2
           rcases opt with ⟨rfl,rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩
           · omega
           all_goals
-            have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ a=4 ∨ a=5 ∨ a=6 ∨ 7≤a := by omega
+            have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ a=4 ∨ a=5 ∨ a=6 ∨ 7≤ a := by omega
             rcases av with av|av|av|av|av|av|av|av <;> omega
         unfold y at cutWM1
         linarith only [cutWM1,hwr,hL,hX,hc,hH,hz,so,h,u]
@@ -1700,7 +1700,7 @@ theorem Point39.validG45256Five : Valid45 256 gSpec45 ⟨10832,13885,6778,7296,2
             rcases opt with ⟨rfl,rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩
             · omega
             all_goals
-              have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ a=4 ∨ a=5 ∨ a=6 ∨ 7≤a := by omega
+              have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ a=4 ∨ a=5 ∨ a=6 ∨ 7≤ a := by omega
               rcases av with av|av|av|av|av|av|av|av <;> omega
           unfold y at cutWM1
           linarith only [cutWM1,hwr,hL,hX,hc,hH,hz,so,h,h7]
@@ -1770,7 +1770,7 @@ theorem Point39.validG45512Two : Valid45 (-512) gSpec45 ⟨10874,13843,6694,7373
     norm_num [Range43] at range
     clear hstep
     unfold Point39.Far45 at hY
-    have va : v≤a := by
+    have va : v≤ a := by
       clear * - hv hi ha hv1
       by_cases v1 : v=1
       · have := (hv1 v1).1
@@ -1779,8 +1779,8 @@ theorem Point39.validG45512Two : Valid45 (-512) gSpec45 ⟨10874,13843,6694,7373
     have residual : e≤2*K-w+4*i-4*v-b+r-w := by
       clear * - hw he so hp hi b0 bi
       by_cases iv : i=0 <;> omega
-    have rG : G≤r := by clear * - hw hcase ha hG hH hi hv; omega
-    have re : H+e≤r := by
+    have rG : G≤ r := by clear * - hw hcase ha hG hH hi hv; omega
+    have re : H+e≤ r := by
       clear * - evenH hp he hG rG
       obtain ⟨l,hl⟩ := evenH
       omega
@@ -1792,7 +1792,7 @@ theorem Point39.validG45512Two : Valid45 (-512) gSpec45 ⟨10874,13843,6694,7373
     · first | linarith only [h,rG,re,hw,ha,va,residual,hG,hH,hK,so,hi,hv.1,hv.2,he.1,he.2,hc,hL,hX,hY,hz,b0,bi,lo,hiH] | omega
     · have hR : 11*H+6*v-6*i+2*b+8*v≤10*r := by linarith only [h,va,hY.1,so,hG]
       have hW : 6*w≤4*r+H+6*i-2*b-8*v := by linarith only [hY.1,so]
-      have hvv : v+i≤e := by
+      have hvv : v+i≤ e := by
         clear * - src sv hi he hv
         by_cases vv : v=1
         · have := sv vv; omega
@@ -1826,13 +1826,13 @@ theorem Point39.validG45512Two : Valid45 (-512) gSpec45 ⟨10874,13843,6694,7373
           omega
         omega
       by_cases odd : e=1
-      · have ge : 3≤r := by omega
+      · have ge : 3≤ r := by omega
         by_cases vv : v=1
         · have nop : i=0 ∧ b=0 := by omega
           by_cases sm3 : r=3
           · have wd : w≤0 := by omega
             linarith only [wd,nop,sm3,vv,hkw,odd]
-          have ge5 : 5≤r := by omega
+          have ge5 : 5≤ r := by omega
           linarith only [ge5,vv,nop,odd,hkw,hs3]
         have vv0 : v=0 := by omega
         linarith only [vv0,ge,odd,hkw,hs3,b0,bi,hi,hv.1,hv.2]
@@ -1845,7 +1845,7 @@ theorem Point39.validG45512Two : Valid45 (-512) gSpec45 ⟨10874,13843,6694,7373
       · rcases hM with hm|hm <;> first | linarith only [hm,u,h,ha,hkw,hs3,hc,hH,hz,bi,b0,hi,hv.1,hv.2,he.1,he.2,hL0,hX0,hf,hr,hre,hrv,hir,lo,hiH] | omega
       · rcases hM with hm|hm <;> first | linarith only [hm,u,h,ha,hkw,hs3,hc,hH,hz,bi,b0,hi,hv.1,hv.2,he.1,he.2,hL0,hX0,hf,hr,hre,hrv,hir,lo,hiH] | omega
       · have wr : 3*w≤2*r+3*i-4*v-b := by linarith only [so,hkw]
-        have ve : i+v≤e := by
+        have ve : i+v≤ e := by
           have vp := hv3.2
           clear * - hi hv he vp src
           by_cases h : v=1
@@ -1886,7 +1886,7 @@ theorem Point39.validG45512Two : Valid45 (-512) gSpec45 ⟨10874,13843,6694,7373
     simp only [Weight.localPrice]
     norm_num [Range43] at range
     simp only [Main,gSpec45] at hmt ht
-    have rlo : 512≤H := by clear * - range; omega
+    have rlo : 512≤ H := by clear * - range; omega
     have rhi : H≤512 := by clear * - range; omega
     let s := 2*K-w+3*i-4*v-b
     let y := 3*r-2*G
@@ -1899,7 +1899,7 @@ theorem Point39.validG45512Two : Valid45 (-512) gSpec45 ⟨10874,13843,6694,7373
       clear_value y
       by_cases h : i=1
       · have := src h
-        have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ 4≤a := by omega
+        have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ 4≤ a := by omega
         rcases av with av|av|av|av|av <;> omega
       have iz : i=0 := by omega
       omega
@@ -1911,7 +1911,7 @@ theorem Point39.validG45512Two : Valid45 (-512) gSpec45 ⟨10874,13843,6694,7373
     have va : v=1 → a=1 := fun h => (hv1 h).1
     have sy : (s-e-a-i-b)%2=0 := by unfold s; clear * - hwr hp; omega
     have yi : (y+2*G)%3=0 := by unfold y; omega
-    have ie : i+v≤e := by
+    have ie : i+v≤ e := by
       clear * - he hi hv src sv
       by_cases vv : v=1
       · have := sv vv; omega
@@ -1970,7 +1970,7 @@ theorem Point39.validG45512Two : Valid45 (-512) gSpec45 ⟨10874,13843,6694,7373
           rcases opt with ⟨rfl,rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩
           · omega
           all_goals
-            have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ a=4 ∨ a=5 ∨ a=6 ∨ 7≤a := by omega
+            have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ a=4 ∨ a=5 ∨ a=6 ∨ 7≤ a := by omega
             rcases av with av|av|av|av|av|av|av|av <;> omega
         unfold s at cutUM3
         linarith only [cutUM3,hwr,hL,hX,hc,hH,hz,so,h,u]
@@ -1992,7 +1992,7 @@ theorem Point39.validG45512Two : Valid45 (-512) gSpec45 ⟨10874,13843,6694,7373
           rcases opt with ⟨rfl,rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩
           · omega
           all_goals
-            have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ 4≤a := by omega
+            have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ 4≤ a := by omega
             rcases av with av|av|av|av|av <;> omega
         unfold s at cutUM5
         linarith only [cutUM5,hwr,hL,hX,hc,hH,hz,so,h,u]

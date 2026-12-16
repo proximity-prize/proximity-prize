@@ -74,9 +74,9 @@ theorem scalar_card_le_ordinate {u : I → K} {F₀ : ContactPoly K}
     (deg : ∀ P ∈ S, P.natDegree ≤ wY)
     (many : ∀ P ∈ S, A ≤ (fits u P).card)
     (roots : ∀ P ∈ S, evalContact F₀ P = 0)
-    (hl : 5242874 ≤ f.WF) (hu : f.WF < 5532875)
-    (gap : ∀ P ∈ S, 62001 ≤ G_val f.WF f.k (fits u P)) :
-    S.card ≤ 14842 := by
+    (hl : 5242874 ≤ f.WF) (hu : f.WF < 5534275)
+    (gap : ∀ P ∈ S, 62401 ≤ G_val f.WF f.k (fits u P)) :
+    S.card ≤ 14840 := by
   by_cases nonempty : S.Nonempty
   · obtain ⟨P₀, hP₀⟩ := nonempty
     have forced (P : K[X]) (hP : P ∈ S) (i : I) (h : f.k i = 3) : i ∈ fits u P :=
@@ -92,7 +92,7 @@ theorem scalar_card_le_ordinate {u : I → K} {F₀ : ContactPoly K}
         exact roots P hP
       exact cert.roots z P (fits u P) (deg P hP) onF
         (fun i => by rw [eval_linePow]; simp [fits]) (many P hP) (forced P hP) (gap P hP)
-    have room : (∅ : Finset K).card + 61970202 * 1 < Fintype.card K := by
+    have room : (∅ : Finset K).card + 61773524 * 1 < Fintype.card K := by
       rw [BF64.card_ext3]
       norm_num
     exact (B6402ScalarEquation.count Q cert.nonzero _ cert.seed ∅ room S vanish).trans cert.degree

@@ -980,7 +980,7 @@ theorem ratio (z : K) {D : KerD45Data} {σ : KerD45Syzygy D} (v : GRecord47 σ)
 theorem basis (z : K) (hz : z∈S) {D : KerD45Data} {σ : KerD45Syzygy D} (v : GRecord47 σ)
     (a : planeMap (l.p.aa z)=planeMap (g.t*r.l)*v.R)
     (b : planeMap (l.p.bb z)=planeMap (g.t*r.l)*v.T) :
-    ∃m : Fin 2→K[X], (∀i,l.p.A i=v.A.secondG v.B*m i) ∧
+    ∃m : Fin 2→ K[X], (∀i,l.p.A i=v.A.secondG v.B*m i) ∧
       (∀i,l.p.B i=v.B.den*m i) ∧ (∀i,(m i).natDegree≤95188) := by
   let G := v.A.secondG v.B
   let e := v.B.den
@@ -1067,7 +1067,7 @@ structure Frame where
   gd : G.natDegree=524288+e.natDegree
   yn : G^4+Ndom*e^4≠0
   volume : ∃ z∈S, 3*(G^4+Ndom*e^4).natDegree+1048576+
-    2*(part m (C (z^q))).natDegree ≤ 52000+2*g.t.natDegree
+    2*(part m (C (z^q))).natDegree ≤ 55000+2*g.t.natDegree
 
 namespace Frame
 variable {l} (j : Frame l)
@@ -1314,7 +1314,7 @@ theorem roots47_count (p : K[X]) : (roots47 p).card≤ p.natDegree := by
   exact (card_roots' _).trans (natDegree_map ι₀).le
 
 namespace Param47
-variable {u : K→K[X]} {i : ℕ} {T : Finset K}
+variable {u : K→ K[X]} {i : ℕ} {T : Finset K}
 
 theorem select_nonzero (hu : Param47 S i u) (sub : T⊆S) (n : ∃z∈S,u z≠0) :
     ∃ U⊆T, T.card≤ U.card+i ∧ ∀z∈U,u z≠0 := by
@@ -1459,7 +1459,7 @@ theorem num_ne (z : K) (hz : z∈S) : j.num z≠0 := by
 theorem den_ne (z : K) (hz : z∈S) : j.den z≠0 := (j.weight z hz).1
 
 theorem param (h : f.GHard47) (hq : q=1∨q=2) :
-    Param47 S 336 j.num ∧ Param47 S 336 j.den := by
+    Param47 S 344 j.num ∧ Param47 S 344 j.den := by
   have a := h.1
   have b := h.2.1
   have m : Param47 S q j.mz := by

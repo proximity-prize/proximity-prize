@@ -30,7 +30,7 @@ private theorem evenSite {kind : TerminalSiteKind} {n : TerminalPointNumbers} {b
     (pr : TerminalPointRows kind n)
     (s : AstraLog6430.Site kind.lowAllowance b kind.threeCredit n.determinantRoot
       (2*n.terminalDenominator+n.finalSource) n.finalSource (n.secondNumerator-n.firstDirection))
-    (p0 : P=8 ∨ 16≤P)
+    (p0 : P=8 ∨ 16≤ P)
     (hg : P ∣ n.secondNumerator)
     (hc : c = n.secondNumerator - P * ((n.secondNumerator/P)%2))
     (hp : P ∣ 2*(n.determinantRoot-(2*n.terminalDenominator+n.finalSource)+
@@ -64,16 +64,16 @@ def EvenRow47 (A0 A1 V D0 U F W AA C0 : ℤ) (x : ℕ → ℚ) (z : ℚ) : Prop 
     F*yDegree x + AA*(x 8-z)+C0*((qDegree x-524288)+yDegree x/4)
 
 def EvenRows47 (x : ℕ → ℚ) (z : ℚ) : Prop :=
-  (32+4*(qDegree x-524288)≤yDegree x ∧ EvenRow47 44 12 13 15 11 4 15 3 4 x z) ∨
-    (256+4*(qDegree x-524288)≤yDegree x ∧ EvenRow47 173 0 177 86 66 22 87 21 22 x z) ∨
-    (1024+4*(qDegree x-524288)≤yDegree x ∧ EvenRow47 728 182 499 239 178 294 238 0 59 x z)
+  (32+4*(qDegree x-524288)≤ yDegree x ∧ EvenRow47 44 16 38 15 11 4 15 3 4 x z) ∨
+    (256+4*(qDegree x-524288)≤ yDegree x ∧ EvenRow47 173 0 177 86 66 22 87 21 22 x z) ∨
+    (1024+4*(qDegree x-524288)≤ yDegree x ∧ EvenRow47 728 182 499 239 178 294 238 0 59 x z)
 
-abbrev FourthRow47 := EvenRow47 173 0 177 86 66 22 87 21 22
+abbrev FourthRow47 := EvenRow47 15 0 12 6 6 2 7 1 2
 
 theorem even_floor47 (input : NativeInputs A r) (j : ℕ) (J e : K[X])
     (gPow : A.secondG B = J^(2^j)) (dPow : B.den = e^(2^j)) :
     let x := terminalCoordinates A B r
-    2*((2^j:ℕ):ℚ)+4*(qDegree x-524288)≤yDegree x := by
+    2*((2^j:ℕ):ℚ)+4*(qDegree x-524288)≤ yDegree x := by
   have hj := A.locator_height_le_6422 B input.bn input.width j J e gPow dPow
   obtain ⟨low, high, ld, _, split⟩ := native_locator_exact_split j hj
   have deg := A.locator_degree_exact_6422 B j J e gPow dPow low high ld split

@@ -34,7 +34,7 @@ theorem locator_structure :
       by_cases h : Ndom.coeff (i+1)=0
       · simp [h]
       obtain ⟨d,e⟩ := hlin (i+1) h
-      have dp : 1≤d := by
+      have dp : 1≤ d := by
         by_contra! q
         have dz : d=0 := by omega
         simp [dz] at e
@@ -54,7 +54,7 @@ theorem locator_structure :
       by_cases h : Ndom.coeff (i+2)=0
       · simp [h]
       obtain ⟨d,e⟩ := hlin (i+2) h
-      have dp : 2≤d := by
+      have dp : 2≤ d := by
         by_contra! q
         interval_cases d <;> norm_num at e <;> omega
       have dd : 4∣i+2 := by

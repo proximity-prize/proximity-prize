@@ -27,15 +27,15 @@ noncomputable section
 structure Caps (H z y m : ℤ) : Prop where
   level32 : H=32 → y≤15104 → 3*m≤17408+y
   level64 : H=64 → y≤7808 → 3*m≤8448+y
-  level128 : H=128 → (y≤4096 ∧ 100*m≤43000+59*y) ∨ 4352≤y
+  level128 : H=128 → (y≤4096 ∧ 100*m≤43000+59*y) ∨ 4352≤ y
   level256 : H=256 →
     (y=512 ∧ z=0 ∧ m≤1) ∨ (y=1024 ∧ z=0 ∧ m≤128) ∨
     (y=1536 ∧ z=256 ∧ m≤480) ∨ (y=2048 ∧ m≤880) ∨
-    (y=2560 ∧ z=512 ∧ m≤1600) ∨ 3072≤y
+    (y=2560 ∧ z=512 ∧ m≤1600) ∨ 3072≤ y
   level512 : H=512 →
-    (y=1024 ∧ z=0 ∧ m≤1) ∨ (y=2048 ∧ z=0 ∧ m≤256) ∨ 3072≤y
-  level1024 : H=1024 → (y=2048 ∧ z=0 ∧ m≤1) ∨ 4096≤y
-  pow : 1024<H → 2048≤H
+    (y=1024 ∧ z=0 ∧ m≤1) ∨ (y=2048 ∧ z=0 ∧ m≤256) ∨ 3072≤ y
+  level1024 : H=1024 → (y=2048 ∧ z=0 ∧ m≤1) ∨ 4096≤ y
+  pow : 1024< H → 2048≤ H
 
 variable {D : KerD45Data} {s : KerD45Syzygy D} {p q : K[X]} {R T : E}
 private theorem pow_eq (j i : ℕ) (h : ((2^j:ℕ):ℤ)=((2^i:ℕ):ℤ)) : j=i := by
@@ -146,7 +146,7 @@ theorem caps (A : NativeAlphaData s p q R T)
       exact Or.inl (by omega)
     exact Or.inr (by omega)
   · intro hi
-    have jj : 11≤j := by
+    have jj : 11≤ j := by
       by_contra! h
       have up : (2:ℕ)^j ≤ 1024 := Nat.pow_le_pow_right (by decide : 0<(2:ℕ)) (show j≤10 by omega)
       omega
@@ -197,14 +197,14 @@ private theorem short46 (f : Frame S 256 8192 a b p)
   · decide
 
 private theorem long46 (f : Frame S 256 8192 a b p)
-    (lt : 7808<S.U.natDegree)
+    (lt : 7808< S.U.natDegree)
     (upper : 8*S.U.natDegree < 65536+64*S.e.natDegree)
     (dt : S.U.natDegree=256*p.natDegree) :
     Cut S ((8448+S.U.natDegree)/3) := by
   have t := f.top
   let T := S.U.natDegree-256*S.e.natDegree
   have cc : S.e.natDegree+max S.e.natDegree p.natDegree≤63 := by omega
-  have low : 256≤T := by unfold T; omega
+  have low : 256≤ T := by unfold T; omega
   have high : T≤7936 := by unfold T; omega
   have step : S.U.natDegree=256*S.e.natDegree+T := by unfold T; omega
   obtain ⟨u,v⟩ := f.axes rfl step cc
@@ -247,7 +247,7 @@ end NewGrid
 
 structure Caps46 (H z y m : ℤ) : Prop extends Caps H z y m where
   level64_46 : H=64 → (y≤8320 ∧ 3*m≤8448+y) ∨ 65536+z≤8*y
-  level128_46 : H=128 → (y≤4352 ∧ 100*m≤43000+59*y) ∨ 4608≤y
+  level128_46 : H=128 → (y≤4352 ∧ 100*m≤43000+59*y) ∨ 4608≤ y
 
 variable {D : KerD45Data} {s : KerD45Syzygy D} {p q : K[X]} {R T : E}
 private theorem pow_eq46 (j i : ℕ) (h : ((2^j:ℕ):ℤ)=((2^i:ℕ):ℤ)) : j=i := by

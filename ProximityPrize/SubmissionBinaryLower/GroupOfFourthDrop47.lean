@@ -17,12 +17,12 @@ namespace Site
 variable {d h e n l u a r A B y s : ℤ}
 
 theorem first (p : Site d h e n l u a r A B y s) (w : ℤ)
-    (wn : 0≤w) (lo : A+B-1≤w) : d+2*u≤2*w := by
+    (wn : 0≤ w) (lo : A+B-1≤ w) : d+2*u≤2*w := by
   obtain ⟨d0,d2,hk,e0,nd,l0,u0,dis,ap,rp,An,Bn,df,eq,co,off,pole,out,_,_,_,_,_⟩ := p
-  by_cases dd : 0<d
+  by_cases dd : 0< d
   · have c := co dd
     specialize pole dd
-    have rr : 0<u → r=0 := fun h => off h dd
+    have rr : 0< u → r=0 := fun h => off h dd
     clear co off out
     omega
   · have de : d=0 := by omega
@@ -32,14 +32,14 @@ theorem first (p : Site d h e n l u a r A B y s) (w : ℤ)
     · omega
 
 theorem second (p : Site d h e n l u a r A B y s) (w : ℤ)
-    (wn : 0≤w) (lo : A+B-2≤w) (even : B=0 → A%2=0) :
-    d+2*u-2*s-2*(e+l)≤w := by
+    (wn : 0≤ w) (lo : A+B-2≤ w) (even : B=0 → A%2=0) :
+    d+2*u-2*s-2*(e+l)≤ w := by
   obtain ⟨d0,d2,hk,e0,nd,l0,u0,dis,ap,rp,An,Bn,df,eq,co,off,pole,out,odd,_,op,sn,mk⟩ := p
-  by_cases dd : 0<d
+  by_cases dd : 0< d
   · have c := co dd
     specialize pole dd
     specialize odd dd
-    have rr : 0<u → r=0 := fun h => off h dd
+    have rr : 0< u → r=0 := fun h => off h dd
     clear co off out
     rcases (show n=0 ∨ n=1 by omega) with rfl | rfl <;>
       rcases (show r=0 ∨ r=1 by omega) with rfl | rfl <;> omega
@@ -53,12 +53,12 @@ theorem last (p : Site d h e n l u a r A B y s)
     (tri : min (4*A) (n+4*B) ≤ a+e)
     (flat : B=0 → A%4=0) : 6*d+12*u-4*(e+l)≤5*A := by
   obtain ⟨d0,d2,hk,e0,nd,l0,u0,dis,ap,rp,An,Bn,df,eq,co,off,pole,out,odd,ev,op,_,_⟩ := p
-  by_cases dd : 0<d
+  by_cases dd : 0< d
   · have c := co dd
     specialize pole dd
     specialize odd dd
     specialize ev dd
-    have rr : 0<u → r=0 := fun h => off h dd
+    have rr : 0< u → r=0 := fun h => off h dd
     clear co off out
     by_cases bh : B=0
     · specialize flat bh
@@ -99,14 +99,14 @@ section CharTwoHasse
 variable {F : Type*} [Field F] [CharP F 2]
 
 private lemma sum_antidiagonal_symm_char2 (n : ℕ) (f : ℕ → F[X]) :
-    (∑ ij ∈ Finset.antidiagonal n, f ij.1 * f ij.2) =
+    (∑ ij ∈ _root_.Finset.HasAntidiagonal.antidiagonal n, f ij.1 * f ij.2) =
       if n % 2 = 0 then (f (n / 2)) ^ 2 else 0 := by
   classical
-  let s := Finset.antidiagonal n
+  let s := _root_.Finset.HasAntidiagonal.antidiagonal n
   let swap : ℕ × ℕ → ℕ × ℕ := fun ij => (ij.2, ij.1)
   have hswap_mem : ∀ ij ∈ s, swap ij ∈ s := by
     intro ij hij
-    rw [Finset.mem_antidiagonal] at hij ⊢
+    rw [_root_.Finset.HasAntidiagonal.mem_antidiagonal] at hij ⊢
     dsimp only [swap]
     omega
   have hswap_inv : ∀ ij, swap (swap ij) = ij := fun ⟨_, _⟩ => rfl
@@ -158,7 +158,7 @@ private lemma sum_antidiagonal_symm_char2 (n : ℕ) (f : ℕ → F[X]) :
   · rw [ite_eq_left hev]
     have heq_single : eqSet = {(n / 2, n / 2)} := by
       ext ⟨a, b⟩
-      simp only [eqSet, s, Finset.mem_filter, Finset.mem_antidiagonal, Finset.mem_singleton,
+      simp only [eqSet, s, Finset.mem_filter, _root_.Finset.HasAntidiagonal.mem_antidiagonal, Finset.mem_singleton,
         Prod.mk.injEq]
       constructor
       · rintro ⟨h1, h2⟩; omega
@@ -167,7 +167,7 @@ private lemma sum_antidiagonal_symm_char2 (n : ℕ) (f : ℕ → F[X]) :
   · rw [ite_eq_right hev]
     have heq_empty : eqSet = ∅ := by
       ext ⟨a, b⟩
-      simp only [eqSet, s, Finset.mem_filter, Finset.mem_antidiagonal, Finset.notMem_empty,
+      simp only [eqSet, s, Finset.mem_filter, _root_.Finset.HasAntidiagonal.mem_antidiagonal, Finset.notMem_empty,
         iff_false]
       rintro ⟨h1, h2⟩
       omega
@@ -303,7 +303,7 @@ theorem hasseD_pow_locator_identity (M J E source : F[X]) (m i : ℕ) :
   have hprod : hasseDeriv (i * ℓ) (M * E ^ ℓ) =
       ∑ k ∈ Finset.range (i + 1), hasseDeriv (k * ℓ) M * (hasseDeriv (i - k) E) ^ ℓ := by
     rw [hasseDeriv_mul]
-    have hzero : ∀ ij ∈ Finset.antidiagonal (i * ℓ), ¬ (ℓ ∣ ij.2) →
+    have hzero : ∀ ij ∈ _root_.Finset.HasAntidiagonal.antidiagonal (i * ℓ), ¬ (ℓ ∣ ij.2) →
         hasseDeriv ij.1 M * hasseDeriv ij.2 (E ^ ℓ) = 0 := by
       intro ij _ hnd
       rw [hasseDeriv_pow_two_pow_of_not_dvd m ij.2 hnd E, mul_zero]
@@ -322,14 +322,14 @@ theorem hasseD_pow_locator_identity (M J E source : F[X]) (m i : ℕ) :
     · refine Finset.sum_bij (fun ij _ => ij.1 / ℓ) ?_ ?_ ?_ ?_
       · intro ij hij
         have ⟨ha, hd⟩ := Finset.mem_filter.mp hij
-        rw [Finset.mem_antidiagonal] at ha
+        rw [_root_.Finset.HasAntidiagonal.mem_antidiagonal] at ha
         obtain ⟨q, hqle, _, ha1⟩ := hstep_dvd ij.1 ij.2 ha hd
         rw [Finset.mem_range, ha1, Nat.mul_div_cancel _ hℓpos]
         omega
       · intro a ha b hb hab
         have ⟨haa, hda⟩ := Finset.mem_filter.mp ha
         have ⟨hbb, hdb⟩ := Finset.mem_filter.mp hb
-        rw [Finset.mem_antidiagonal] at haa hbb
+        rw [_root_.Finset.HasAntidiagonal.mem_antidiagonal] at haa hbb
         obtain ⟨qa, hqale, ha2, ha1⟩ := hstep_dvd a.1 a.2 haa hda
         obtain ⟨qb, hqble, hb2, hb1⟩ := hstep_dvd b.1 b.2 hbb hdb
         rw [ha1, hb1, Nat.mul_div_cancel _ hℓpos, Nat.mul_div_cancel _ hℓpos] at hab
@@ -338,13 +338,13 @@ theorem hasseD_pow_locator_identity (M J E source : F[X]) (m i : ℕ) :
       · intro k hk
         rw [Finset.mem_range] at hk
         refine ⟨(k * ℓ, (i - k) * ℓ), ?_, ?_⟩
-        · rw [Finset.mem_filter, Finset.mem_antidiagonal]
+        · rw [Finset.mem_filter, _root_.Finset.HasAntidiagonal.mem_antidiagonal]
           refine ⟨?_, ⟨i - k, by ring⟩⟩
           rw [← Nat.add_mul, Nat.add_sub_of_le (by omega)]
         · exact Nat.mul_div_cancel k hℓpos
       · intro ij hij
         have ⟨ha, hd⟩ := Finset.mem_filter.mp hij
-        rw [Finset.mem_antidiagonal] at ha
+        rw [_root_.Finset.HasAntidiagonal.mem_antidiagonal] at ha
         obtain ⟨q, hqle, h2eq, h1eq⟩ := hstep_dvd ij.1 ij.2 ha hd
         have hdiv : ij.1 / ℓ = i - q := by rw [h1eq, Nat.mul_div_cancel _ hℓpos]
         have hsub : i - (i - q) = q := by omega
@@ -521,7 +521,7 @@ theorem order43_loss (x : F) (U : F[X]) (n i : ℕ) :
       rw [hasseDeriv_mul]
       apply Finset.dvd_sum
       rintro ⟨a,b⟩ hab
-      have h : a + b = i+1 := Finset.mem_antidiagonal.mp hab
+      have h : a + b = i+1 := _root_.Finset.HasAntidiagonal.mem_antidiagonal.mp hab
       change (X-C x) ^ (n+1-(i+1)) ∣ hasseDeriv a (X-C x) * hasseDeriv b ((X-C x)^n * U)
       rcases a with _|(_|a)
       · have hb : b = i+1 := by omega
@@ -551,12 +551,12 @@ theorem hasseD_loss (x : F) (A B : F[X]) (k : ℕ) (nz : hasseD k A B ≠ 0) :
     apply dvd_add
     · have h : (X-C x)^(p-k) ∣ hasseDeriv k A := by
         simpa only [p,←hP] using order43_loss x P p k
-      apply dvd_trans (pow_dvd_pow _ (show p+q-k≤q+(p-k) by omega))
+      apply dvd_trans (pow_dvd_pow _ (show p+q-k≤ q+(p-k) by omega))
       rw [pow_add]
       exact mul_dvd_mul (pow_rootMultiplicity_dvd B x) h
     · have h : (X-C x)^(q-k) ∣ hasseDeriv k B := by
         simpa only [q,←hQ] using order43_loss x Q q k
-      apply dvd_trans (pow_dvd_pow _ (show p+q-k≤p+(q-k) by omega))
+      apply dvd_trans (pow_dvd_pow _ (show p+q-k≤ p+(q-k) by omega))
       rw [pow_add]
       exact mul_dvd_mul (pow_rootMultiplicity_dvd A x) h
   have := (le_rootMultiplicity_iff nz).mpr bd
@@ -600,11 +600,11 @@ variable {F : Type*} [Field F] [CharP F 2] [IsAlgClosed F]
 local notation "K" => BinaryIRSProfile.Field
 
 private theorem caps {t l v D u T e A B : ℤ}
-    (b : Caps t l v D u T e) (top : 2*T≤t+l)
-    (da : 2*A≤D+2*(l+u)+2*t)
-    (db : 2*B≤D+2*(l+u)+2*t-1048576) :
+    (b : Caps t l v D u T e) (top : 2*T≤ t+l)
+    (da : 2*A≤ D+2*(l+u)+2*t)
+    (db : 2*B≤ D+2*(l+u)+2*t-1048576) :
     t+e+8*B < 2*(D+2*u) ∧
-    t+e+8*B < 4*(D+2*u-2*179966-2*(e+l)) ∧
+    t+e+8*B < 4*(D+2*u-2*120000-2*(e+l)) ∧
     5*A < 6*D+12*u-4*(e+l) := by
   obtain ⟨t0,l0,v0,D0,u0,T0,h,s,y,r⟩ := b
   omega
@@ -628,7 +628,7 @@ omit [CharP F 2] [IsAlgClosed F] in
 private theorem lower (i : K →+* F) (a E A B : F[X]) (μ : F) (bn : B≠0)
     (pell : C μ * a * E = A^4 + Ndom.map i * B^4)
     {t v T D l u : ℤ} (cap : Caps t l v D u T E.natDegree)
-    (ad : (a.natDegree : ℤ) ≤ t) (da : 2*(A.natDegree : ℤ)≤D+2*(l+u)+2*t) :
+    (ad : (a.natDegree : ℤ) ≤ t) (da : 2*(A.natDegree : ℤ)≤ D+2*(l+u)+2*t) :
     2*(B.natDegree:ℤ) ≤ D+2*(l+u)+2*t-1048576 := by
   have ln : Ndom.map i ≠ 0 := by
     intro e
@@ -671,8 +671,8 @@ private theorem sum_exact (P : F[X]) (s : Finset F) (ss : P.roots.toFinset ⊆ s
     congrArg (fun n : ℕ => (n : ℤ)) (sum_multiplicities_eq_degree P s ss)
 
 omit [Field F] [CharP F 2] [IsAlgClosed F] in
-private theorem sum_mark (marked s : Finset F) (sm : marked.card ≤ 179966) :
-    (∑ x ∈ s, (if x∈marked then 1 else 0 : ℤ)) ≤ 179966 := by
+private theorem sum_mark (marked s : Finset F) (sm : marked.card ≤ 120000) :
+    (∑ x ∈ s, (if x∈marked then 1 else 0 : ℤ)) ≤ 120000 := by
   rw [← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul, mul_one]
   have ss : (s.filter fun x => x∈marked) ⊆ marked := fun x hx => (Finset.mem_filter.mp hx).2
   have sm' := Finset.card_le_card ss
@@ -705,7 +705,7 @@ theorem impossible (i : K →+* F) (δ L O E a A B : F[X]) (μ : F) (marked : Fi
     (top : 2*T ≤ t+(L.natDegree:ℤ))
     (ad : (a.natDegree : ℤ) ≤ t)
     (upper : 2*(A.natDegree : ℤ) ≤ (δ.natDegree:ℤ)+2*((L.natDegree:ℤ)+O.natDegree)+2*t)
-    (mark : marked.card ≤ 179966)
+    (mark : marked.card ≤ 120000)
     (sites : ∀ x : F, ∃ h r y : ℤ,
       Site (mult x δ) h (mult x E) (mult x (Ndom.map i)) (mult x L)
         (mult x O) (mult x a) r (mult x A) (mult x B) y (if x∈marked then 1 else 0)) :

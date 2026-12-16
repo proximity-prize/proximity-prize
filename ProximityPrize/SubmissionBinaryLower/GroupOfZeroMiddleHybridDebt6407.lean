@@ -61,7 +61,7 @@ theorem odd_exterior_supply6411 (D : KerD45Data) (mid : D.gj 1=0) :
   let Occ := Finset.univ.filter fun i : I => (D.gj 2).eval (BinaryIRSProfile.domain i)=0
   let Sites₂ := Finset.univ.filter fun i:I=>D.k i=2 ∧ D.f1.map (evalRingHom (BinaryIRSProfile.domain i))=0
   let Sites₀ := Finset.univ.filter fun i:I=>D.k i=0
-  let Sites₃ := Finset.univ.filter fun i:I=>3≤D.k i
+  let Sites₃ := Finset.univ.filter fun i:I=>3≤ D.k i
   have an : a≠0 := (Polynomial.map_ne_zero_iff (jK).injective).mpr D.g2_ne_zero
   have oCard : (denominator (D.gj 2)).natDegree=O.card := by
     have h := reduced_leading_degree_eq_odd_sum jK (D.gj 2) D.g2_ne_zero U (Finset.Subset.refl _)
@@ -83,13 +83,13 @@ theorem odd_exterior_supply6411 (D : KerD45Data) (mid : D.gj 1=0) :
       apply mapsGCD _ _ _ ax
       apply mapsGCD _ _ _ _ cx
       simp [mid]
-  have occBound : Occ.card≤D.n0+(nativeFiniteOneSites D).card+B6407H16Total.nativeExceptional D+D.n3 := by
+  have occBound : Occ.card≤ D.n0+(nativeFiniteOneSites D).card+B6407H16Total.nativeExceptional D+D.n3 := by
     have ineq : Occ⊆Sites₀∪nativeFiniteOneSites D∪Sites₂∪Sites₃ := by
       intro i hi
       have az := (Finset.mem_filter.mp hi).2
       by_cases k0 : D.k i=0
       · exact Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨Finset.mem_univ _,k0⟩)))
-      by_cases k3 : 3≤D.k i
+      by_cases k3 : 3≤ D.k i
       · exact Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨Finset.mem_univ _,k3⟩)
       have fibre : D.f1.map (evalRingHom (BinaryIRSProfile.domain i))=0 :=
         (slope_fibre_zero_iff_of_positive i (by omega) (by omega)).mpr ⟨az,by simp [mid]⟩
@@ -161,9 +161,9 @@ private lemma q_injective (q:ℕ) (hq:q=1 ∨ q=2) : Function.Injective (fun z:K
   · exact frobenius_inj K 2
 
 private theorem countHigh {A : Type*} [DecidableEq A] (T : Finset A) (k : A→ℕ) :
-    (T.filter fun i => 2≤k i).card=(T.filter fun i => k i=2).card+(T.filter fun i => 3≤k i).card := by
+    (T.filter fun i => 2≤ k i).card=(T.filter fun i => k i=2).card+(T.filter fun i => 3≤ k i).card := by
   rw [←Finset.card_union_of_disjoint (s:=T.filter fun i => k i=2)
-    (t:=T.filter fun i => 3≤k i)]
+    (t:=T.filter fun i => 3≤ k i)]
   · apply congrArg Finset.card
     ext i
     simp only [Finset.mem_union,Finset.mem_filter]
@@ -175,13 +175,13 @@ private theorem countHigh {A : Type*} [DecidableEq A] (T : Finset A) (k : A→�
     omega
 
 /-- One reduced spatial denominator for all retained seeds, with its cube dividing each nonexceptional leading form. -/
-theorem native_receiver_pencil_full6411 {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
-    (hq : q=1 ∨ q=2) (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
+theorem native_receiver_pencil_full6411 {u₀ u₁ : I→ K} {q : ℕ} {f : Model u₀ u₁ q}
+    (hq : q=1 ∨ q=2) (S : Finset K) (P : K→ K[X]) (Az : K→ Finset I)
     (native : ∀ z∈S,NativeAt f z (P z) (Az z)) {z₀ z₁ : K} (h₀:z₀∈S) (h₁:z₁∈S)
     (sep : z₀≠z₁) (low : LowRepresentative (native z₀ h₀))
     (geom : B6407SmallGateOrdinary.Geometry f) (clean : MiddleStable f z₀)
-    (mid : (native z₀ h₀).D.gj 1=0) (large : 2*(f.WF-5242874)<S.card) :
-    ∃ (recv : ↥S → K[X]) (d u v : L[X]) (E : Finset (↥S)), d≠0 ∧ 3*d.natDegree≤f.WF-5242874 ∧ E.card≤d.natDegree ∧
+    (mid : (native z₀ h₀).D.gj 1=0) (large : 2*(f.WF-5242874)< S.card) :
+    ∃ (recv : ↥S → K[X]) (d u v : L[X]) (E : Finset (↥S)), d≠0 ∧ 3*d.natDegree≤ f.WF-5242874 ∧ E.card≤ d.natDegree ∧
       (∀ (z:↥S) (i:I),1≤(native z.val z.property).D.k i →
          (recv z).eval (BinaryIRSProfile.domain i)=((native z.val z.property).D.gj 2).eval (BinaryIRSProfile.domain i)*(native z.val z.property).D.y i) ∧
       (∀ z : ↥S,(u+C (jK (z.val^q))*v)*((native z.val z.property).D.gj 2).map jK=
@@ -215,13 +215,13 @@ theorem native_receiver_pencil_full6411 {u₀ u₁ : I→K} {q : ℕ} {f : Model
   have anz (z:↥S) : a z≠0 := (native z.val z.property).D.g2_ne_zero
   have an (z:↥S) (_:z∈(Finset.univ:Finset (↥S))) : am z≠0 :=
     (Polynomial.map_ne_zero_iff (jK).injective).mpr (anz z)
-  have bound0 (z:↥S) : (a z).natDegree≤f.WF-5242874 := by
+  have bound0 (z:↥S) : (a z).natDegree≤ f.WF-5242874 := by
     have h := (native z.val z.property).D.natDegree_gj_le 2
     change (a z).natDegree≤(native z.val z.property).D.W_F+1-5242875 at h
     rw [(native z.val z.property).weight] at h
     have exactSub (n:ℕ) : n+1-5242875=n-5242874 := by omega
     exact (exactSub f.WF) ▸ h
-  have bound (z:↥S) (_:z∈(Finset.univ:Finset (↥S))) : (am z).natDegree≤f.WF-5242874 :=
+  have bound (z:↥S) (_:z∈(Finset.univ:Finset (↥S))) : (am z).natDegree≤ f.WF-5242874 :=
     natDegree_map_le.trans (bound0 z)
   have dn : D≠0 := mul_ne_zero (mul_ne_zero (C_ne_zero.mpr neq) (anz z0)) (anz z1)
   have size : (D.map jK).natDegree<(Finset.univ : Finset (↥S)).card := by
@@ -301,7 +301,7 @@ private lemma mul_orders (x:L) (p:L[X]) (pn:p≠0) (k:ℕ) :
     rw [pow_succ,rootMultiplicity_mul (mul_ne_zero (pow_ne_zero k pn) pn),ih,Nat.succ_mul]
 
 private theorem order_derivative (x:L) (p:L[X]) (dn:p.derivative≠0) :
-    p.rootMultiplicity x≤p.derivative.rootMultiplicity x+1 := by
+    p.rootMultiplicity x≤ p.derivative.rootMultiplicity x+1 := by
   have pn : p≠0 := fun eq => dn (by simp [eq])
   by_cases h : p.rootMultiplicity x%2=1
   · have d := (derivative_local_orders x p pn).1 h; omega
@@ -380,7 +380,7 @@ variable {F L : Type*} [Field F] [Field L] [CharP F 2] [CharP L 2]
 /-- With the seed left formal, the leading form, its spatial derivative, and the graded shear
 denominator all vanish at an exterior anchor. This applies to every seed by specialization. -/
 theorem native_odd_fixed_jet6411 (ι:F→+*L) (a d:F[X][X]) (red:IsReduced a d)
-    (G:Finset F) (short:∀ i:ℕ,(a.coeff i).natDegree<G.card) (z:F) (x:L)
+    (G:Finset F) (short:∀ i:ℕ,(a.coeff i).natDegree< G.card) (z:F) (x:L)
     (an:((a.map (evalRingHom z)).map ι)≠0)
     (m:ℕ) (em:((a.map (evalRingHom z)).map ι).rootMultiplicity x=m)
     (odd:m%2=1) (en:2 ≤ m)
@@ -469,7 +469,7 @@ theorem mapped_source_exterior_high6411 (e:K→+*L) (x:L) (F:ContactPoly (Polyno
     (van:((((F.coeff 1).coeff 4).map (Polynomial.mapRingHom e)).eval (C x))=0 ∧
          (((F.coeff 1).coeff 4).derivative.map (Polynomial.mapRingHom e)).eval (C x)=0 ∧
          (d.map (Polynomial.mapRingHom e)).eval (C x)=0)
-    (w W s q T J:ℕ) (hw:1<w) (u:Global K w W s q T)
+    (w W s q T J:ℕ) (hw:1< w) (u:Global K w W s q T)
     (cap:(changedOrdinate (shearRatio d) (source q T u)).natDegree ≤ J) :
     JetCap (resultant (F.map (Polynomial.mapRingHom (exteriorChart6411 e x)))
       ((source q T u).map (Polynomial.mapRingHom (exteriorChart6411 e x))) 1 s) (J+3*s) := by
@@ -485,14 +485,14 @@ theorem mapped_source_exterior_high6411 (e:K→+*L) (x:L) (F:ContactPoly (Polyno
     simp only [coeff_map,Polynomial.coe_mapRingHom]
     exact natDegree_map_le
   obtain ⟨one,three⟩ := slope_odd_coeffs F lin inv
-  have fa (j:ℕ) (small:4<j) : ((f.coeff 0).coeff j).coeff 0=0 := by
-    by_cases h:5<j
+  have fa (j:ℕ) (small:4< j) : ((f.coeff 0).coeff j).coeff 0=0 := by
+    by_cases h:5< j
     · rw [coeff_eq_zero_of_natDegree_lt ((top 0).trans_lt (f0.trans_lt h)),coeff_zero]
     · have z:j=5:=by omega
       rw [z,Fcoef,contact_leading F lin inv]
       exact van.2.1
-  have fb (j:ℕ) (small:0<j) : ((f.coeff 1).coeff j).coeff 0=0 := by
-    by_cases h:4<j
+  have fb (j:ℕ) (small:0< j) : ((f.coeff 1).coeff j).coeff 0=0 := by
+    by_cases h:4< j
     · rw [coeff_eq_zero_of_natDegree_lt ((top 1).trans_lt (f1.trans_lt h)),coeff_zero]
     · rw [Fcoef]
       have cases : j=1 ∨ j=2 ∨ j=3 ∨ j=4:=by omega
@@ -503,7 +503,7 @@ theorem mapped_source_exterior_high6411 (e:K→+*L) (x:L) (F:ContactPoly (Polyno
       · exact van.1
   obtain ⟨A,B,E⟩:=native_jet_inputs (f.coeff 0) (f.coeff 1) (φ d) (φ d.derivative)
     ((top 0).trans f0) ((top 1).trans f1) ((chart_zero e x d).trans van.2.2) fa fb
-  obtain ⟨ci,cs,cw,ct⟩:=source_bounds (show 0<w by omega) u
+  obtain ⟨ci,cs,cw,ct⟩:=source_bounds (show 0< w by omega) u
   obtain ⟨v,ve⟩:=gradedSource_complete red.1 red.2.1 w W s q T J hw (source q T u) ci cw cs ct cap
   have bound := native_graded_jet_cap6411 φ f d w W s q T J (by omega) v (natDegree_map_le.trans lin) A B E
   rw [ve] at bound
@@ -516,7 +516,7 @@ theorem source_exterior_high6411 (e:K→+*L) (x:L) (F:ContactPoly (Polynomial K)
     (van:((((F.coeff 1).coeff 4).map (Polynomial.mapRingHom e)).eval (C x))=0 ∧
          (((F.coeff 1).coeff 4).derivative.map (Polynomial.mapRingHom e)).eval (C x)=0 ∧
          (d.map (Polynomial.mapRingHom e)).eval (C x)=0)
-    (w W s q T J:ℕ) (hw:1<w) (u:Global K w W s q T)
+    (w W s q T J:ℕ) (hw:1< w) (u:Global K w W s q T)
     (cap:(changedOrdinate (shearRatio d) (source q T u)).natDegree ≤ J) :
     JetCap ((resultant F (source q T u) 1 s).map (exteriorChart6411 e x)) (J+3*s) := by
   have h:=mapped_source_exterior_high6411 e x F d red lin inv f0 f1 mid van w W s q T J hw u cap
@@ -630,13 +630,13 @@ private theorem exterior_swap_coeff6411 {R : Type*} [CommRing R] (P : Polynomial
 
 theorem exteriorTests_low6411 {w W s q T H : ℕ}
     (e : K→+*L) (F : ContactPoly (Polynomial K)) (rho : K[X]) (hr : rho.Monic)
-    (b J : ℕ) (u : Global K w W s q T) (hw : 0<w) (height : B6402MixedDegree.mixed q F≤H)
+    (b J : ℕ) (u : Global K w W s q T) (hw : 0< w) (height : B6402MixedDegree.mixed q F≤ H)
     (hu : exteriorTests6411 F rho b J (T+s*H) u=0) {x : L} (hx : (rho.map e).eval x=0)
-    {h j : ℕ} (hh : h<b) (hj : j≤J+3*s+4*h) :
+    {h j : ℕ} (hh : h< b) (hj : j≤ J+3*s+4*h) :
     ((lineShiftHom x 0 (liftExterior6411 e (resultant F (source q T u) 1 s))).coeff j).coeff (2*h)=0 := by
   ext l
   rw [coeff_zero,exterior_shift_coord6411]
-  by_cases good : l≤T+s*H
+  by_cases good : l≤ T+s*H
   · exact exteriorTests_root6411 e F rho hr b J (T+s*H) u hu hh hj good hx
   · have hz : (Polynomial.Bivariate.swap ((resultant F (source q T u) 1 s).coeff j)).coeff l=0 := by
       ext a
@@ -819,7 +819,7 @@ theorem spatial_eval_seed6411 (p:K[X][X]) (z:K) (x:L) :
   have h:=Polynomial.eval_map_apply (p:=p.map (Polynomial.mapRingHom jK)) (evalRingHom (jK z)) (C x)
   simpa only [Polynomial.coe_evalRingHom,eval_C] using h.symm
 
-theorem NativeAt.constant_specialization6411 {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
+theorem NativeAt.constant_specialization6411 {u₀ u₁ : I→ K} {q : ℕ} {f : Model u₀ u₁ q}
     {z:K} {p:K[X]} {A:Finset I} (h:NativeAt f z p A) :
     h.D.gj 0=((f.F.coeff 1).coeff 0).map (evalRingHom z) := by
   have ev:h.D.f1.coeff 0=h.D.gj 0 := by simpa only [Fin.val_zero,Nat.mul_zero] using h.D.f1_coeff_even 0
@@ -832,12 +832,12 @@ theorem NativeAt.constant_specialization6411 {u₀ u₁ : I→K} {q : ℕ} {f : 
 
 /-- One actual anchor supplies a base-field polynomial with uniformly fixed leading, generic
 shear and free-slope chart data at its roots. -/
-theorem native_exterior_family6430 {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
-    (hq : q=1 ∨ q=2) (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
+theorem native_exterior_family6430 {u₀ u₁ : I→ K} {q : ℕ} {f : Model u₀ u₁ q}
+    (hq : q=1 ∨ q=2) (S : Finset K) (P : K→ K[X]) (Az : K→ Finset I)
     (native : ∀ z∈S,NativeAt f z (P z) (Az z)) {z₀ z₁ : K} (h₀:z₀∈S) (h₁:z₁∈S)
     (sep : z₀≠z₁) (low : LowRepresentative (native z₀ h₀))
     (geom : B6407SmallGateOrdinary.Geometry f) (clean : MiddleStable f z₀)
-    (mid : (native z₀ h₀).D.gj 1=0) (large : 2*(f.WF-5242874)<S.card)
+    (mid : (native z₀ h₀).D.gj 1=0) (large : 2*(f.WF-5242874)< S.card)
     (many : mixed q f.F + (f.WF-5242874)/3 < S.card)
     (d : K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) d) :
     let D:=(native z₀ h₀).D
@@ -862,7 +862,7 @@ theorem native_exterior_family6430 {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀
     rw [show G = ((Finset.univ : Finset (↥S)) \ E).image Subtype.val from rfl,
       Finset.card_image_of_injective _ Subtype.val_injective,Finset.card_sdiff_of_subset (Finset.subset_univ _),
       Finset.card_univ,Fintype.card_coe]
-  have room : mixed q f.F<G.card:=by rw [gcard];omega
+  have room : mixed q f.F< G.card:=by rw [gcard];omega
   have μn : jK (Ndom.coeff 1)≠0 := (_root_.map_ne_zero jK).mpr locator_structure.2.1
   have anz (z:↥S) : ((native z.val z.property).D.gj 2).map jK≠0 :=
     (Polynomial.map_ne_zero_iff (jK).injective).mpr (native z.val z.property).D.g2_ne_zero
@@ -895,12 +895,12 @@ theorem native_exterior_family6430 {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀
     exact cx eq.symm
   exact ⟨away,cx,nz,van⟩
 
-theorem native_exterior_family6411 {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
-    (hq : q=1 ∨ q=2) (S : Finset K) (P : K→K[X]) (Az : K→Finset I)
+theorem native_exterior_family6411 {u₀ u₁ : I→ K} {q : ℕ} {f : Model u₀ u₁ q}
+    (hq : q=1 ∨ q=2) (S : Finset K) (P : K→ K[X]) (Az : K→ Finset I)
     (native : ∀ z∈S,NativeAt f z (P z) (Az z)) {z₀ z₁ : K} (h₀:z₀∈S) (h₁:z₁∈S)
     (sep : z₀≠z₁) (low : LowRepresentative (native z₀ h₀))
     (geom : B6407SmallGateOrdinary.Geometry f) (clean : MiddleStable f z₀)
-    (mid : (native z₀ h₀).D.gj 1=0) (large : 2*(f.WF-5242874)<S.card)
+    (mid : (native z₀ h₀).D.gj 1=0) (large : 2*(f.WF-5242874)< S.card)
     (many : mixed q f.F + (f.WF-5242874)/3 < S.card)
     (d : K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) d) :
     let D:=(native z₀ h₀).D
@@ -942,8 +942,8 @@ set_option maxRecDepth 7000
 
 /-- At each exterior root, at most H seeds lose the native constant. The exceptional set for
 the whole monic base-field locator has cardinality at most H·deg(rho). -/
-theorem native_exterior_units6411 {u₀ u₁ : I→K} {q : ℕ} {f : Model u₀ u₁ q}
-    (S:Finset K) (P:K→K[X]) (Az:K→Finset I) (native:∀ z∈S,NativeAt f z (P z) (Az z))
+theorem native_exterior_units6411 {u₀ u₁ : I→ K} {q : ℕ} {f : Model u₀ u₁ q}
+    (S:Finset K) (P:K→ K[X]) (Az:K→ Finset I) (native:∀ z∈S,NativeAt f z (P z) (Az z))
     (z₀:K) {p₀:K[X]} {A₀:Finset I} (base:NativeAt f z₀ p₀ A₀)
     (mid:(f.F.coeff 1).coeff 2=0)
     (r:K[X]) (mon:r.Monic)
@@ -1601,9 +1601,9 @@ theorem native_exterior_package_jetcap1 {u₀ u₁ : I → K} {q : ℕ} (hq : q 
   have dmax := d.D.natDegree_gj_le 2
   change (d.D.gj 2).natDegree ≤ d.D.W_F + 1 - 5242875 at dmax
   rw [d.weight] at dmax
-  have dr : r.natDegree ≤ 364126 := by omega
-  have cm : r.natDegree * mixed q f.F ≤ 364126 * (41 * q) := Nat.mul_le_mul dr ht
-  have reserve : 364126 * (41 * q) ≤ 10000000000000000 * q := by
+  have dr : r.natDegree ≤ 367126 := by omega
+  have cm : r.natDegree * mixed q f.F ≤ 367126 * (42 * q) := Nat.mul_le_mul dr ht
+  have reserve : 367126 * (42 * q) ≤ 10000000000000000 * q := by
     rw [← Nat.mul_assoc]; exact Nat.mul_le_mul_right q (by decide)
   refine ⟨r, mon.ne_zero, ?_, count, bad, price.trans (cm.trans reserve), units, ?_⟩
   · intro i zeros
@@ -1645,11 +1645,11 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
 
-noncomputable def spatialCap12 {u₀ u₁ : I→K} {q : ℕ} (p : Plan) (f : Model u₀ u₁ q) : ℕ :=
-  2*(p.base*1479141+(∑ i,missed p f i)+(p.b+p.boost)*(three f).card)-1
+noncomputable def spatialCap12 {u₀ u₁ : I→ K} {q : ℕ} (p : Plan) (f : Model u₀ u₁ q) : ℕ :=
+  2*(p.base*1479061+(∑ i,missed p f i)+(p.b+p.boost)*(three f).card)-1
 
 
-def NativeExteriorSurplus641112 {u₀ u₁ : I→K} {q : ℕ} (p : Plan) (f : Model u₀ u₁ q) (d : K[X][X]) (rho : K[X]) : Prop :=
+def NativeExteriorSurplus641112 {u₀ u₁ : I→ K} {q : ℕ} (p : Plan) (f : Model u₀ u₁ q) (d : K[X][X]) (rho : K[X]) : Prop :=
   let S := p.s
   let J := p.J
   let T := q*p.seed
@@ -1666,14 +1666,14 @@ def NativeExteriorSurplus641112 {u₀ u₁ : I→K} {q : ℕ} (p : Plan) (f : Mo
       (∑ i,Fintype.card (Seeds (primary p f i-f.k i) (S-1) q (T-H)))+
     Fintype.card (ExceptionalColumns E S (J+S) T H (fun e => missed p f e.val) (fun e => tailDegree f e.val))
 
-def NativeExteriorFactor641112 {u₀ u₁ : I→K} {q : ℕ} (p : Plan) (f : Model u₀ u₁ q)
+def NativeExteriorFactor641112 {u₀ u₁ : I→ K} {q : ℕ} (p : Plan) (f : Model u₀ u₁ q)
     (d : K[X][X]) (rho : K[X]) : Prop :=
   ∀ u : Global K wY (spatialCap12 p f+1840*rho.natDegree) p.s q (q*p.seed),
-    (changedOrdinate (shearRatio d) (source q (q*p.seed) u)).natDegree≤p.J →
+    (changedOrdinate (shearRatio d) (source q (q*p.seed) u)).natDegree≤ p.J →
     exteriorTests6411 f.F rho 920 p.J (q*p.seed+p.s*mixed q f.F) u=0 →
     spatialEmbed6411 (rho^1840) ∣ resultant f.F (source q (q*p.seed) u) 1 p.s
 
-def NativeExteriorSurplus6419 {u₀ u₁ : I→K} {q : ℕ} (p : Plan) (f : Model u₀ u₁ q) (d : K[X][X]) (rho : K[X]) : Prop :=
+def NativeExteriorSurplus6419 {u₀ u₁ : I→ K} {q : ℕ} (p : Plan) (f : Model u₀ u₁ q) (d : K[X][X]) (rho : K[X]) : Prop :=
   let S := p.s
   let J := p.J
   let T := q*p.seed
@@ -1690,15 +1690,15 @@ def NativeExteriorSurplus6419 {u₀ u₁ : I→K} {q : ℕ} (p : Plan) (f : Mode
       (∑ i,Fintype.card (Seeds (primary p f i-f.k i) (S-1) q (T-H)))+
     Fintype.card (ExceptionalColumns E S (J+S) T H (fun e => missed p f e.val) (fun e => tailDegree f e.val))
 
-def NativeExteriorFactor6419 {u₀ u₁ : I→K} {q : ℕ} (p : Plan) (f : Model u₀ u₁ q)
+def NativeExteriorFactor6419 {u₀ u₁ : I→ K} {q : ℕ} (p : Plan) (f : Model u₀ u₁ q)
     (d : K[X][X]) (rho : K[X]) : Prop :=
   ∀ u : Global K wY (spatialCap12 p f+3190*rho.natDegree) p.s q (q*p.seed),
-    (changedOrdinate (shearRatio d) (source q (q*p.seed) u)).natDegree≤p.J →
+    (changedOrdinate (shearRatio d) (source q (q*p.seed) u)).natDegree≤ p.J →
     exteriorTests2 f.F rho 1595 p.J (q*p.seed+p.s*mixed q f.F) u=0 →
     spatialEmbed6411 (rho^3190) ∣ resultant f.F (source q (q*p.seed) u) 1 p.s
 
-private theorem ext_tail_at6411 {u₀ u₁ : I→K} {q H : ℕ} (f : Model u₀ u₁ q)
-    (height : mixed q f.F≤H) (mid : (f.F.coeff 1).coeff 2=0) (i : I) (hi : i∈exceptionalSites f) :
+private theorem ext_tail_at6411 {u₀ u₁ : I→ K} {q H : ℕ} (f : Model u₀ u₁ q)
+    (height : mixed q f.F≤ H) (mid : (f.F.coeff 1).coeff 2=0) (i : I) (hi : i∈exceptionalSites f) :
     ∃ L : Fibre K,L≠0 ∧ Bounds L 0 (tailDegree f i) H ∧
       (localized (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) f.fc).coeff 0=
         (X:Fibre K)^(tailPower f i)*L := by
@@ -1716,7 +1716,7 @@ private theorem ext_tests_zero_b6411 (m s J cap : ℕ) :
     Fintype.card (B6402RegularSystem.Tests m s 0 J cap)=0 := by
   simp [B6402RegularSystem.Tests,B6402RegularSystem.Slice]
 
-private theorem ext_regular_sum_r06411 {u₀ u₁ : I→K} {q : ℕ} (p : Plan) (hr : p.r=0)
+private theorem ext_regular_sum_r06411 {u₀ u₁ : I→ K} {q : ℕ} (p : Plan) (hr : p.r=0)
     (f : Model u₀ u₁ q) (T H : ℕ) :
     (∑ r : ↥(regular f),Fintype.card (B6402RegularSystem.Tests (primary p f r.val) p.s p.b p.J (T+p.s*H))) =
       (∑ i : ↥(regularSites f),Fintype.card (B6402RegularSystem.Tests (primaryTest p f i.val) p.s (missed p f i.val) p.J (T+p.s*H))) := by
@@ -1743,18 +1743,18 @@ private theorem ext_regular_sum_r06411 {u₀ u₁ : I→K} {q : ℕ} (p : Plan) 
         rw [hm,ext_tests_zero_b6411]
       · exact (hnot (Finset.mem_filter.mpr ⟨Finset.mem_univ _,h2,hreg⟩)).elim
 
-theorem model_exterior_capture_r0641112 {u₀ u₁ : I→K} {q : ℕ} (p : Plan) (hr : p.r=0) (f : Model u₀ u₁ q)
+theorem model_exterior_capture_r0641112 {u₀ u₁ : I→ K} {q : ℕ} (p : Plan) (hr : p.r=0) (f : Model u₀ u₁ q)
     (mid : (f.F.coeff 1).coeff 2=0) (d : K[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) d)
-    (hs : 1≤p.s) (hH : mixed q f.F≤q*p.seed) (room : 4≤p.J+p.s) (wf : wY-1≤f.WF)
+    (hs : 1≤ p.s) (hH : mixed q f.F≤ q*p.seed) (room : 4≤ p.J+p.s) (wf : wY-1≤ f.WF)
     (rho : K[X]) (pn : rho≠0) (away : ∀ i : I,rho.eval (BinaryIRSProfile.domain i)≠0)
     (jetFactor : NativeExteriorFactor641112 p f d rho) (test : NativeExteriorSurplus641112 p f d rho) :
-    ∃ (Q : BiPoly (Polynomial K)) (E : Finset K),Q≠0 ∧ Q.natDegree≤p.J+4*p.s ∧
+    ∃ (Q : BiPoly (Polynomial K)) (E : Finset K),Q≠0 ∧ Q.natDegree≤ p.J+4*p.s ∧
       E.card≤2097152*(mixed q f.F) ∧
-      (∀ j a,((Q.coeff j).coeff a).natDegree≤q*p.seed+p.s*(mixed q f.F)) ∧
+      (∀ j a,((Q.coeff j).coeff a).natDegree≤ q*p.seed+p.s*(mixed q f.F)) ∧
       weightedSupportDegree Q wY+2*p.b*(regular f).card ≤ spatialCap12 p f+p.s*(f.WF-(wY-1)) ∧
       (∀ i,resultantOrder (primary p f i) (f.k i) p.s≤
         lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i)+(if i∈regular f then 2*p.b else 0)) ∧
-      ∀ z∉E,∀ (P : K[X]) (fits : Finset I),P.natDegree≤wY → evalContact (evalZContact f.F z) P=0 →
+      ∀ z∉E,∀ (P : K[X]) (fits : Finset I),P.natDegree≤ wY → evalContact (evalZContact f.F z) P=0 →
         (∀ i,i∈fits ↔ P.eval (BinaryIRSProfile.domain i)=(linePow u₀ u₁ q i).eval z) →
         IsCoprime rho (((evalZContact f.F z).coeff 1).eval P) →
         spatialCap12 p f<(∑ i,if i∈fits then 2*primary p f i else 2*missed p f i) →
@@ -1762,8 +1762,8 @@ theorem model_exterior_capture_r0641112 {u₀ u₁ : I→K} {q : ℕ} (p : Plan)
   classical
   let R := ↥(regular f)
   let E := ↥(exceptionalSites f)
-  let reg : R→I := Subtype.val
-  let ex : E→I := Subtype.val
+  let reg : R→ I := Subtype.val
+  let ex : E→ I := Subtype.val
   choose L Ln Lb Lf using fun e : E => ext_tail_at6411 f le_rfl mid e.val e.property
   have cover (i : I) (hi : i∈regular f) : ∃ r : R,reg r=i ∧ p.b=p.b := ⟨⟨i,hi⟩,rfl,rfl⟩
   have mark (i : I) (n : missed p f i≠0) :
@@ -1806,18 +1806,18 @@ theorem model_exterior_capture_r0641112 {u₀ u₁ : I→K} {q : ℕ} (p : Plan)
     exact (Finset.card_le_univ _).trans (le_of_eq BinaryLargeGap.index_card)
   exact ⟨Q,drop,qn,qd,loss.trans (Nat.mul_le_mul_right _ card),seed,wt,ord,capture⟩
 
-theorem model_exterior_capture_r06419 {u₀ u₁ : I→K} {q : ℕ} (p : Plan) (hr : p.r=0) (f : Model u₀ u₁ q)
+theorem model_exterior_capture_r06419 {u₀ u₁ : I→ K} {q : ℕ} (p : Plan) (hr : p.r=0) (f : Model u₀ u₁ q)
     (mid : (f.F.coeff 1).coeff 2=0) (d : K[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) d)
-    (hs : 1≤p.s) (hH : mixed q f.F≤q*p.seed) (room : 4≤p.J+p.s) (wf : wY-1≤f.WF)
+    (hs : 1≤ p.s) (hH : mixed q f.F≤ q*p.seed) (room : 4≤ p.J+p.s) (wf : wY-1≤ f.WF)
     (rho : K[X]) (pn : rho≠0) (away : ∀ i : I,rho.eval (BinaryIRSProfile.domain i)≠0)
     (jetFactor : NativeExteriorFactor6419 p f d rho) (test : NativeExteriorSurplus6419 p f d rho) :
-    ∃ (Q : BiPoly (Polynomial K)) (E : Finset K),Q≠0 ∧ Q.natDegree≤p.J+4*p.s ∧
+    ∃ (Q : BiPoly (Polynomial K)) (E : Finset K),Q≠0 ∧ Q.natDegree≤ p.J+4*p.s ∧
       E.card≤2097152*(mixed q f.F) ∧
-      (∀ j a,((Q.coeff j).coeff a).natDegree≤q*p.seed+p.s*(mixed q f.F)) ∧
+      (∀ j a,((Q.coeff j).coeff a).natDegree≤ q*p.seed+p.s*(mixed q f.F)) ∧
       weightedSupportDegree Q wY+2*p.b*(regular f).card ≤ spatialCap12 p f+p.s*(f.WF-(wY-1)) ∧
       (∀ i,resultantOrder (primary p f i) (f.k i) p.s≤
         lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i)+(if i∈regular f then 2*p.b else 0)) ∧
-      ∀ z∉E,∀ (P : K[X]) (fits : Finset I),P.natDegree≤wY → evalContact (evalZContact f.F z) P=0 →
+      ∀ z∉E,∀ (P : K[X]) (fits : Finset I),P.natDegree≤ wY → evalContact (evalZContact f.F z) P=0 →
         (∀ i,i∈fits ↔ P.eval (BinaryIRSProfile.domain i)=(linePow u₀ u₁ q i).eval z) →
         IsCoprime rho (((evalZContact f.F z).coeff 1).eval P) →
         spatialCap12 p f<(∑ i,if i∈fits then 2*primary p f i else 2*missed p f i) →
@@ -1825,8 +1825,8 @@ theorem model_exterior_capture_r06419 {u₀ u₁ : I→K} {q : ℕ} (p : Plan) (
   classical
   let R := ↥(regular f)
   let E := ↥(exceptionalSites f)
-  let reg : R→I := Subtype.val
-  let ex : E→I := Subtype.val
+  let reg : R→ I := Subtype.val
+  let ex : E→ I := Subtype.val
   choose L Ln Lb Lf using fun e : E => ext_tail_at6411 f le_rfl mid e.val e.property
   have cover (i : I) (hi : i∈regular f) : ∃ r : R,reg r=i ∧ p.b=p.b := ⟨⟨i,hi⟩,rfl,rfl⟩
   have mark (i : I) (n : missed p f i≠0) :
@@ -1896,14 +1896,14 @@ local notation "I" => BinaryIRSProfile.Index
 
 /-- Order zero, regular one, exceptional one, regular two, exceptional two,
 and forced order three, in that order. -/
-noncomputable def pointClass {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (i : I) : Fin 6 :=
+noncomputable def pointClass {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) (i : I) : Fin 6 :=
   if f.k i=0 then 0 else if f.k i=1 then (if exceptional f i then 2 else 1) else
     if f.k i=2 then (if exceptional f i then 4 else 3) else 5
 
-noncomputable def classSites {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (c : Fin 6) :=
+noncomputable def classSites {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) (c : Fin 6) :=
   Finset.univ.filter fun i => pointClass f i=c
 
-noncomputable def classCount {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (c : Fin 6) :=
+noncomputable def classCount {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) (c : Fin 6) :=
   (classSites f c).card
 
 def classOrder : Fin 6→ℕ := ![0,1,1,2,2,3]
@@ -1911,24 +1911,24 @@ def classMiss (p : Plan) : Fin 6→ℕ := ![0,p.r,p.u,p.b,p.v,0]
 def classPrimary (p : Plan) : Fin 6→ℕ :=
   ![p.base,p.base+p.r,p.base+p.u,p.base+p.b,p.base+p.v,p.base+p.b+p.boost]
 
-theorem classify_site {u₀ u₁ : I→K} {q : ℕ} (p : Plan) (f : Model u₀ u₁ q) (i : I)
+theorem classify_site {u₀ u₁ : I→ K} {q : ℕ} (p : Plan) (f : Model u₀ u₁ q) (i : I)
     (cap : f.k i≤3) :
     classOrder (pointClass f i)=f.k i ∧ classMiss p (pointClass f i)=missed p f i ∧
       classPrimary p (pointClass f i)=primary p f i := by
   interval_cases v : f.k i <;> by_cases e : exceptional f i <;>
     simp [pointClass,classOrder,classMiss,classPrimary,primary,missed,v,e,add_assoc]
 
-private theorem sum_fibers {J M : Type} [Fintype J] [Semiring M] (classes : J→Fin 6) (g : Fin 6→M) :
+private theorem sum_fibers {J M : Type} [Fintype J] [Semiring M] (classes : J→ Fin 6) (g : Fin 6→ M) :
     (∑ i,g (classes i))=∑ c,((Finset.univ.filter fun i => classes i=c).card:M)*g c := by
   classical
   have h := (Finset.sum_fiberwise_eq_sum_filter' Finset.univ Finset.univ classes g).symm
   simpa only [Finset.mem_univ,Finset.filter_true,Finset.sum_const,nsmul_eq_mul] using h
 
-theorem sum_class {M : Type} [Semiring M] {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q)
-    (g : Fin 6→M) : (∑ i,g (pointClass f i))=∑ c,(classCount f c:M)*g c :=
+theorem sum_class {M : Type} [Semiring M] {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q)
+    (g : Fin 6→ M) : (∑ i,g (pointClass f i))=∑ c,(classCount f c:M)*g c :=
   sum_fibers (pointClass f) g
 
-theorem class_counts {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (cap : ∀ i,f.k i≤3) :
+theorem class_counts {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) (cap : ∀ i,f.k i≤3) :
     classCount f 0=count f.k 0 ∧
     classCount f 1=(B6407LowTangent.regularOnes f).card ∧
     classCount f 2=(B6407BetaMarked.finiteOnes f).card ∧
@@ -2013,7 +2013,7 @@ def tailDebt (p : Plan) (q H : ℕ) (c : Fin 6) : ℤ :=
 def classDebt (p : Plan) (q H : ℕ) (n : Fin 6→ℕ) : ℤ :=
   ∑ c,(n c:ℤ)*(primaryDebt p q H c+regularDebt p q H c+tailDebt p q H c)
 
-theorem tail_bill_bound (s J T H depth d : ℕ) (hT : H≤T) (hJ : d≤J) :
+theorem tail_bill_bound (s J T H depth d : ℕ) (hT : H≤ T) (hJ : d≤ J) :
     (∑ i : Fin depth,(((testBox s J T H i.val).card:ℤ)-(auxBox s J T H d i.val).card))≤
       tailBill s J T H depth d := by
   unfold tailBill
@@ -2022,21 +2022,21 @@ theorem tail_bill_bound (s J T H depth d : ℕ) (hT : H≤T) (hJ : d≤J) :
   intro i _
   unfold testBox auxBox
   rw [card_box,card_box]
-  have h : H≤T+i.val*H := hT.trans (Nat.le_add_right ..)
-  have j : d≤J+5*i.val := hJ.trans (Nat.le_add_right ..)
+  have h : H≤ T+i.val*H := hT.trans (Nat.le_add_right ..)
+  have j : d≤ J+5*i.val := hJ.trans (Nat.le_add_right ..)
   push_cast [Nat.cast_sub h,Nat.cast_sub j]
   have nn : 0≤((s:ℤ)+3*(i:ℕ)+1)*((d:ℤ)*H) := by positivity
   nlinarith only [nn]
 
-private theorem class_regular {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (i : I) (cap : f.k i≤3) :
+private theorem class_regular {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) (i : I) (cap : f.k i≤3) :
     i∈regularSites f ↔ pointClass f i=1 ∨ pointClass f i=3 := by
   interval_cases k : f.k i <;> by_cases ex : exceptional f i <;> simp [regularSites,pointClass,k,ex]
 
-private theorem class_exceptional {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (i : I) (cap : f.k i≤3) :
+private theorem class_exceptional {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) (i : I) (cap : f.k i≤3) :
     i∈exceptionalSites f ↔ pointClass f i=2 ∨ pointClass f i=4 := by
   interval_cases k : f.k i <;> by_cases ex : exceptional f i <;> simp [exceptionalSites,pointClass,k,ex]
 
-private theorem class_tail_values {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (i : I)
+private theorem class_tail_values {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) (i : I)
     (cap : f.k i≤3) (ex : i∈exceptionalSites f) :
     (pointClass f i=2 ∧ tailDegree f i=4) ∨ (pointClass f i=4 ∧ tailDegree f i=1) := by
   have h := (Finset.mem_filter.mp ex).2
@@ -2048,10 +2048,10 @@ private theorem cast_sum_sub {J : Type*} [Fintype J] (a b : J→ℕ) :
     ((∑ i,a i:ℕ):ℤ)-(∑ i,b i:ℕ)=∑ i,((a i:ℤ)-b i) := by
   simp only [Nat.cast_sum,Finset.sum_sub_distrib]
 
-theorem native_debt_le {u₀ u₁ : I→K} {q : ℕ} (p : Plan) (f : Model u₀ u₁ q)
-    (cap : ∀ i,f.k i≤3) (H : ℕ) (hT : H≤q*p.seed) (Jroom : 4≤p.J+p.s)
-    (roomA : ∀ i,q*(p.s+2*primary p f i)≤q*p.seed+1)
-    (roomB : ∀ i,q*(p.s-1+2*(primary p f i-f.k i))≤q*p.seed-H+1) :
+theorem native_debt_le {u₀ u₁ : I→ K} {q : ℕ} (p : Plan) (f : Model u₀ u₁ q)
+    (cap : ∀ i,f.k i≤3) (H : ℕ) (hT : H≤ q*p.seed) (Jroom : 4≤ p.J+p.s)
+    (roomA : ∀ i,q*(p.s+2*primary p f i)≤ q*p.seed+1)
+    (roomB : ∀ i,q*(p.s-1+2*(primary p f i-f.k i))≤ q*p.seed-H+1) :
     let T := q*p.seed
     let R := ↥(regularSites f)
     let E := ↥(exceptionalSites f)

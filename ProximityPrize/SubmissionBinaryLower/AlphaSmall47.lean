@@ -23,16 +23,16 @@ private theorem su47 {i b v k r e w g a charge : ℤ}
     0 ≤ 5*(a-a%2)+5*r-16*w-e+22*k+44*i-20*v+5*charge := by
   rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,kn,so⟩
   have iu : i≤1 := by omega
-  have cn : 0≤charge := by rcases level with h|h|h <;> omega
-  have aa : 0≤a-a%2 := by omega
+  have cn : 0≤ charge := by rcases level with h|h|h <;> omega
+  have aa : 0≤ a-a%2 := by omega
   rcases cases with first | ⟨eq,lim,pay⟩
   · have w1 : 5*w≤5*r+5*i := by omega
     by_cases hw : w=r
     · interval_cases i <;> interval_cases e <;> omega
     · omega
   · have uniform (hc : 2*g≤3*charge) : 0 ≤ 5*(a-a%2)+5*r-16*w-e+22*k+44*i-20*v+5*charge := by
-      by_cases hg : 12≤g
-      · have ge : g-4≤charge := by rcases level with h|h|h <;> omega
+      by_cases hg : 12≤ g
+      · have ge : g-4≤ charge := by rcases level with h|h|h <;> omega
         by_cases even : a%2=0 <;> interval_cases e <;> omega
       · interval_cases i <;> interval_cases e <;> omega
     by_cases hc : 2*g≤3*charge
@@ -85,17 +85,17 @@ private theorem s47 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
     have := pr.cross_formula
     have h := pr.D_eq
     dsimp only [r]; omega
-  have cases : w≤r+i ∨ (w=2*n.secondNumerator+n.leading-r ∧ w≤2*r+i ∧
+  have cases : w≤ r+i ∨ (w=2*n.secondNumerator+n.leading-r ∧ w≤2*r+i ∧
       5*w≤4*n.secondNumerator+4*r-2*n.finalSource+5*i+2) := by
-    by_cases hw : w≤r+i
+    by_cases hw : w≤ r+i
     · exact Or.inl hw
     right
-    have gp : 0<n.secondNumerator := by
+    have gp : 0< n.secondNumerator := by
       by_contra! h
       have hh := pr.second_numerator_nonneg
       have := (wall1_caseA_bounds pr (by omega)).2.2.2.1
       dsimp only [r,w,i] at hw; omega
-    have cl : n.crossPolynomial<n.secondNumerator := by
+    have cl : n.crossPolynomial< n.secondNumerator := by
       by_contra! h
       have := (wall1_caseB_ge pr gp h).2.2
       have := st.ii
@@ -111,7 +111,7 @@ private theorem s47 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
       have hk := st.k
       dsimp only [i,w,r] at hw sh ⊢; omega
     have qi : 0 ≤ i ∧ i ≤ 1 := by have := st.ii; have hv := st.vn; have hi := st.iv; unfold i; omega
-    have bound : w-i≤n.effectivePole := by
+    have bound : w-i≤ n.effectivePole := by
       have hp := pr.shift_cap
       dsimp only [r,w,i] at hw loss qi ⊢; omega
     have lim : w≤2*r+i := by

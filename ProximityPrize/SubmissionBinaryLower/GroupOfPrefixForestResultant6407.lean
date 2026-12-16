@@ -48,29 +48,29 @@ theorem one_root_condition (π y : R) (pn : π≠0) (m : ℕ) (p : R[X]) :
   simp only [comp_C_mul_X_coeff]
   constructor
   · intro h j
-    by_cases jle : j≤m
+    by_cases jle : j≤ m
     · have d := h j
       rw [show m=j+(m-j) by omega,pow_add,mul_comm ((taylor y p).coeff j)] at d
       exact (mul_dvd_mul_iff_left (pow_ne_zero _ pn)).mp d
     · rw [Nat.sub_eq_zero_of_le (by omega),pow_zero]
       exact one_dvd _
   · intro h j
-    by_cases jle : j≤m
+    by_cases jle : j≤ m
     · rw [show m=j+(m-j) by omega,pow_add,mul_comm ((taylor y p).coeff j)]
       exact mul_dvd_mul dvd_rfl (h j)
-    · exact dvd_mul_of_dvd_right (pow_dvd_pow _ (by omega : m≤j)) _
+    · exact dvd_mul_of_dvd_right (pow_dvd_pow _ (by omega : m≤ j)) _
 
 noncomputable def oneRootBasis (π y : R) (m D : ℕ) : Matrix (Fin D) (Fin D) R :=
   Matrix.of fun i j => π^(m-j.val)*(((X-C y)^j.val).coeff i.val)
 
-private theorem diagonal_sum (m D : ℕ) (mD : m≤D) :
+private theorem diagonal_sum (m D : ℕ) (mD : m≤ D) :
     (∑ j : Fin D,(m-j.val))=triangle m := by
   rw [Fin.sum_univ_eq_sum_range (fun j : ℕ => m-j)]
   have cut : (∑ j∈Finset.range D,(m-j))=∑ j∈Finset.range m,(m-j) := by
     symm
     apply Finset.sum_subset (Finset.range_subset_range.mpr mD)
     intro j _ not
-    exact Nat.sub_eq_zero_of_le (by have : ¬j<m := fun h => not (Finset.mem_range.mpr h); omega)
+    exact Nat.sub_eq_zero_of_le (by have : ¬j< m := fun h => not (Finset.mem_range.mpr h); omega)
   rw [cut]
   clear cut mD
   induction m with
@@ -83,14 +83,14 @@ private theorem diagonal_sum (m D : ℕ) (mD : m≤D) :
     have v := two_triangle (m+1)
     nlinarith
 
-theorem oneRootBasis_det (π y : R) (m D : ℕ) (mD : m≤D) :
+theorem oneRootBasis_det (π y : R) (m D : ℕ) (mD : m≤ D) :
     (oneRootBasis π y m D).det=π^(triangle m) := by
   have upper : (oneRootBasis π y m D).IsUpperTriangular := by
     intro i j hi
     change j.val < i.val at hi
     unfold oneRootBasis
     rw [Matrix.of_apply]
-    have deg : ((X-C y)^j.val : R[X]).natDegree≤j.val := by
+    have deg : ((X-C y)^j.val : R[X]).natDegree≤ j.val := by
       rw [natDegree_pow,natDegree_X_sub_C,mul_one]
     rw [coeff_eq_zero_of_natDegree_lt (deg.trans_lt hi),mul_zero]
   rw [Matrix.det_of_isUpperTriangular upper]
@@ -114,12 +114,12 @@ theorem oneRootBasis_det (π y : R) (m D : ℕ) (mD : m≤D) :
   rw [powers,diagonal_sum m D mD]
 
 theorem oneRootBasis_span (π y : R) (pn : π≠0) (m D : ℕ)
-    (p : R[X]) (degree : p.natDegree<D) (cap : ClusterCondition π y 1 m p) :
-    ∃ v : Fin D→R,∀ i : Fin D,p.coeff i.val=
+    (p : R[X]) (degree : p.natDegree< D) (cap : ClusterCondition π y 1 m p) :
+    ∃ v : Fin D→ R,∀ i : Fin D,p.coeff i.val=
       ∑ j : Fin D,oneRootBasis π y m D i j*v j := by
   have divis := (one_root_condition π y pn m p).mp cap
   choose v hv using fun j : Fin D => divis j.val
-  have td : (taylor y p).natDegree<D := (natDegree_taylor _ _).trans_lt degree
+  have td : (taylor y p).natDegree< D := (natDegree_taylor _ _).trans_lt degree
   have e := (taylor y p).as_sum_range_C_mul_X_pow' td
   rw [←Fin.sum_univ_eq_sum_range (fun j : ℕ => C ((taylor y p).coeff j)*X^j)] at e
   have ex := congrArg (taylorAlgHom (-y)) e
@@ -159,25 +159,25 @@ variable {R : Type*} [CommRing R] [IsDomain R]
 
 /-- Finite Taylor trees of bounded height. Residues are represented by
 chosen lifts in the coefficient ring. -/
-def JetTree (R : Type*) : ℕ→Type _
+def JetTree (R : Type*) : ℕ→ Type _
   | 0 => R × ℕ
   | h+1 => R × ℕ × List (JetTree R h)
 
-def JetTree.center : {h : ℕ}→JetTree R h→R
+def JetTree.center : {h : ℕ}→ JetTree R h→ R
   | 0,node => node.1
   | _+1,node => node.1
 
-def JetTree.mass : {h : ℕ}→JetTree R h→ℕ
+def JetTree.mass : {h : ℕ}→ JetTree R h→ℕ
   | 0,node => node.2
   | _+1,node => node.2.1
 
-def JetTree.consistent : {h : ℕ}→JetTree R h→Prop
+def JetTree.consistent : {h : ℕ}→ JetTree R h→ Prop
   | 0,_ => True
   | _+1,node =>
-      (node.2.2.map JetTree.mass).sum≤node.2.1 ∧
+      (node.2.2.map JetTree.mass).sum≤ node.2.1 ∧
         ∀ child∈node.2.2,JetTree.consistent child
 
-noncomputable def JetTree.satisfies (π : R) : {h : ℕ}→JetTree R h→R[X]→Prop
+noncomputable def JetTree.satisfies (π : R) : {h : ℕ}→ JetTree R h→ R[X]→ Prop
   | 0,node,p => ClusterCondition π node.1 1 node.2 p
   | _+1,node,p =>
       ∃ q : R[X],p.comp (C node.1+C π*X)=C (π^node.2.1)*q ∧
@@ -268,7 +268,7 @@ theorem linearProduct_chart (π y : R) (roots : List R) :
     rw [mul_comp,one,ih,pow_succ,map_mul]
     ring
 
-private theorem linearProduct_child_dvd {T : Type*} (roots : T→List R) (children : List T) (c : T)
+private theorem linearProduct_child_dvd {T : Type*} (roots : T→ List R) (children : List T) (c : T)
     (here : c∈children) : linearProduct (roots c)∣linearProduct (children.flatMap roots) := by
   induction children with
   | nil => simp at here
@@ -303,7 +303,7 @@ theorem JetTree.monic_annihilator_chart (π : R) {h : ℕ} (T : JetTree R h)
   | succ h ih =>
     change R × ℕ × List (JetTree R h) at T
     rcases T with ⟨y,m,children⟩
-    have gl : (children.map JetTree.mass).sum≤m := good.1
+    have gl : (children.map JetTree.mass).sum≤ m := good.1
     have gc (c : JetTree R h) (hc : c∈children) := ih c (good.2 c hc)
     let sub (c : JetTree R h) : List R :=
       if hc : c∈children then Classical.choose (gc c hc) else []
@@ -359,7 +359,7 @@ variable {R I : Type*} [CommRing R] [IsDomain R] [Fintype I]
 
 /-- Recombine prescribed polynomial remainders with a single polynomial
 below the degree of the product of the monic moduli. -/
-theorem monic_crt (T r : I→R[X]) (mono : ∀ i,(T i).Monic)
+theorem monic_crt (T r : I→ R[X]) (mono : ∀ i,(T i).Monic)
     (cop : Pairwise (fun i j => IsCoprime (T i) (T j)))
     (small : ∀ i,(r i).natDegree<(T i).natDegree)
     (pos : 0<(∏ i,T i).natDegree) :
@@ -388,10 +388,10 @@ theorem monic_crt (T r : I→R[X]) (mono : ∀ i,(T i).Monic)
     rw [←eq,add_sub_assoc]
     exact dvd_add off diag
   let P : R[X] := ∏ i,T i
-  change 0<P.natDegree at pos
+  change 0< P.natDegree at pos
   have monoP : P.Monic := monic_prod_of_monic _ _ fun i _ => mono i
   let p := p₀ %ₘ P
-  have lt : p.natDegree<P.natDegree := natDegree_modByMonic_lt p₀ monoP (fun eq => by rw [eq,natDegree_one] at pos; omega)
+  have lt : p.natDegree< P.natDegree := natDegree_modByMonic_lt p₀ monoP (fun eq => by rw [eq,natDegree_one] at pos; omega)
   have pmd (i : I) : p %ₘ T i=r i := by
     have d : T i∣p-p₀ :=
       (Finset.dvd_prod_of_mem T (Finset.mem_univ i)).trans (dvd_modByMonic_sub p₀ P)
@@ -453,16 +453,16 @@ set_option maxRecDepth 5500
 
 variable {R I : Type*} [CommRing R] [IsDomain R]
 
-noncomputable def vecPoly {d : ℕ} (v : Fin d→R) : R[X] :=
+noncomputable def vecPoly {d : ℕ} (v : Fin d→ R) : R[X] :=
   ∑ j : Fin d,monomial j.val (v j)
 
-theorem vecPoly_zero (d : ℕ) : vecPoly (0 : Fin d→R)=0 := by
+theorem vecPoly_zero (d : ℕ) : vecPoly (0 : Fin d→ R)=0 := by
   unfold vecPoly
   simp
 
-theorem vecPoly_lt {d : ℕ} (v : Fin d→R) (pos : 0<d) :
-    (vecPoly v).natDegree<d := by
-  apply (show (vecPoly v).natDegree≤d-1 from ?_).trans_lt (by omega)
+theorem vecPoly_lt {d : ℕ} (v : Fin d→ R) (pos : 0< d) :
+    (vecPoly v).natDegree< d := by
+  apply (show (vecPoly v).natDegree≤ d-1 from ?_).trans_lt (by omega)
   apply natDegree_sum_le_of_forall_le
   intro i _
   exact (natDegree_monomial_le _).trans (Nat.le_sub_one_of_lt i.isLt)
@@ -472,7 +472,7 @@ theorem vecPoly_lt {d : ℕ} (v : Fin d→R) (pos : 0<d) :
 
 
 
-private theorem coeff_vecPoly_mul (p : R[X]) {d : ℕ} (v : Fin d→R) (i : ℕ) :
+private theorem coeff_vecPoly_mul (p : R[X]) {d : ℕ} (v : Fin d→ R) (i : ℕ) :
     (vecPoly v*p).coeff i=
       ∑ j : Fin d,if j.val ≤ i then p.coeff (i-j.val)*v j else 0 := by
   unfold vecPoly
@@ -486,8 +486,8 @@ private theorem coeff_vecPoly_mul (p : R[X]) {d : ℕ} (v : Fin d→R) (i : ℕ)
   · rw [if_neg h,←C_mul_X_pow_eq_monomial,mul_assoc,coeff_C_mul,coeff_X_pow_mul',if_neg h,mul_zero]
 
 theorem sylvester_coeff (f g : R[X]) (d e : ℕ)
-    (fd : f.natDegree≤d) (gd : g.natDegree≤e)
-    (u : Fin d→R) (v : Fin e→R) (i : Fin (d+e)) :
+    (fd : f.natDegree≤ d) (gd : g.natDegree≤ e)
+    (u : Fin d→ R) (v : Fin e→ R) (i : Fin (d+e)) :
     (vecPoly u*g+vecPoly v*f).coeff i.val=
       ∑ j : Fin (d+e),sylvester f g d e i j*(j.addCases u v) := by
   have e₀ :
@@ -503,7 +503,7 @@ theorem sylvester_coeff (f g : R[X]) (d e : ℕ)
     intro j _
     by_cases past : j.val ≤ i.val
     · rw [if_pos past]
-      by_cases within : i.val≤j.val+e
+      by_cases within : i.val≤ j.val+e
       · rw [if_pos ⟨past,within⟩]
       · rw [if_neg (fun h => within h.2),zero_mul]
         rw [coeff_eq_zero_of_natDegree_lt (by omega : g.natDegree < i.val-j.val),zero_mul]
@@ -512,27 +512,27 @@ theorem sylvester_coeff (f g : R[X]) (d e : ℕ)
     intro j _
     by_cases past : j.val ≤ i.val
     · rw [if_pos past]
-      by_cases within : i.val≤j.val+d
+      by_cases within : i.val≤ j.val+d
       · rw [if_pos ⟨past,within⟩]
       · rw [if_neg (fun h => within h.2),zero_mul]
         rw [coeff_eq_zero_of_natDegree_lt (by omega : f.natDegree < i.val-j.val),zero_mul]
     · rw [if_neg past,if_neg (fun h => past h.1),zero_mul]
 
-structure PolynomialBasisCertificate (π : R) (P : R[X]→Prop) (d idx : ℕ) where
+structure PolynomialBasisCertificate (π : R) (P : R[X]→ Prop) (d idx : ℕ) where
   matrix : Matrix (Fin d) (Fin d) R
   columns : ∀ j,P (vecPoly (fun i => matrix i j))
-  spans : ∀ p : R[X],p.natDegree<d → P p →
-    ∃ v : Fin d→R,∀ i : Fin d,p.coeff i.val=∑ j,matrix i j*v j
+  spans : ∀ p : R[X],p.natDegree< d → P p →
+    ∃ v : Fin d→ R,∀ i : Fin d,p.coeff i.val=∑ j,matrix i j*v j
   unit : R
   unit_isUnit : IsUnit unit
   det_eq : matrix.det=π^idx*unit
 
 theorem budget_from_polynomial_bases (π : R) (pn : π≠0)
-    (P Q : R[X]→Prop) (pzero : P 0)
-    (pq : ∀ a b : R[X],P a→P b→Q (a*b))
-    (qadd : ∀ a b : R[X],Q a→Q b→Q (a+b))
-    (f g : R[X]) (d e : ℕ) (dpos : 0<d) (epos : 0<e)
-    (fd : f.natDegree≤d) (gd : g.natDegree≤e)
+    (P Q : R[X]→ Prop) (pzero : P 0)
+    (pq : ∀ a b : R[X],P a→ P b→ Q (a*b))
+    (qadd : ∀ a b : R[X],Q a→ Q b→ Q (a+b))
+    (f g : R[X]) (d e : ℕ) (dpos : 0< d) (epos : 0< e)
+    (fd : f.natDegree≤ d) (gd : g.natDegree≤ e)
     (fTree : P f) (gTree : P g) (cost gain : ℕ)
     (left : PolynomialBasisCertificate π P d cost)
     (right : PolynomialBasisCertificate π P e cost)
@@ -572,7 +572,7 @@ theorem budget_from_polynomial_bases (π : R) (pn : π≠0)
       rw [r]
       exact right.columns j
   let M (j : Fin (d+e)) := vecPoly (u j)*g+vecPoly (v j)*f
-  have Mp (j : Fin (d+e)) : (M j).natDegree<d+e := by
+  have Mp (j : Fin (d+e)) : (M j).natDegree< d+e := by
     have p := vecPoly_lt (u j) dpos
     have q := vecPoly_lt (v j) epos
     exact (natDegree_add_le _ _).trans_lt (max_lt
@@ -617,7 +617,7 @@ local notation (priority := high) "X" => Polynomial.X
 
 variable {R : Type*} [CommRing R] [IsDomain R]
 
-theorem vecPoly_coeff {d : ℕ} (v : Fin d→R) (i : Fin d) :
+theorem vecPoly_coeff {d : ℕ} (v : Fin d→ R) (i : Fin d) :
     (vecPoly v).coeff i.val=v i := by
   classical
   unfold vecPoly
@@ -629,12 +629,12 @@ theorem vecPoly_coeff {d : ℕ} (v : Fin d→R) (i : Fin d) :
     simp [ne,Ne.symm ne]
   · simp
 
-theorem vecPoly_recover {d : ℕ} (p : R[X]) (lt : p.natDegree<d) :
+theorem vecPoly_recover {d : ℕ} (p : R[X]) (lt : p.natDegree< d) :
     vecPoly (fun j : Fin d => p.coeff j.val)=p := by
   classical
   apply Polynomial.ext
   intro j
-  by_cases small : j<d
+  by_cases small : j< d
   · exact vecPoly_coeff _ ⟨j,small⟩
   · rw [show p.coeff j=0 from coeff_eq_zero_of_natDegree_lt (by omega)]
     unfold vecPoly
@@ -646,7 +646,7 @@ theorem vecPoly_recover {d : ℕ} (p : R[X]) (lt : p.natDegree<d) :
 
 /-- Normalize the constraints below a single root of mass m.
 This identity gives a polynomial inverse for the normalized quotient. -/
-theorem oneRootBasis_substitution (π y : R) (m : ℕ) (v : Fin m→R) :
+theorem oneRootBasis_substitution (π y : R) (m : ℕ) (v : Fin m→ R) :
     (vecPoly ((oneRootBasis π y m m).mulVec v)).comp (C y+C π*X)=
       C (π^m)*vecPoly v := by
   classical
@@ -654,7 +654,7 @@ theorem oneRootBasis_substitution (π y : R) (m : ℕ) (v : Fin m→R) :
       ∑ j : Fin m,C (π^(m-j.val)*v j)*(X-C y)^j.val := by
     apply Polynomial.ext
     intro k
-    by_cases lk : k<m
+    by_cases lk : k< m
     · rw [show (vecPoly ((oneRootBasis π y m m).mulVec v)).coeff k=
           ((oneRootBasis π y m m).mulVec v) ⟨k,lk⟩ from vecPoly_coeff _ ⟨k,lk⟩]
       simp only [finsetSum_coeff,coeff_C_mul,Matrix.mulVec, dotProduct,oneRootBasis,Matrix.of_apply]
@@ -683,10 +683,10 @@ theorem oneRootBasis_substitution (π y : R) (m : ℕ) (v : Fin m→R) :
 
 /-- Span coordinates are equivalent to membership in the child conditions
 after the normalized Taylor substitution. -/
-theorem oneRootBasis_transfer (π y : R) (pn : π≠0) (m : ℕ) (children : R[X]→Prop)
-    (p : R[X]) (degree : p.natDegree<m) :
+theorem oneRootBasis_transfer (π y : R) (pn : π≠0) (m : ℕ) (children : R[X]→ Prop)
+    (p : R[X]) (degree : p.natDegree< m) :
     (∃ q : R[X],p.comp (C y+C π*X)=C (π^m)*q ∧ children q) ↔
-      ∃ v : Fin m→R,
+      ∃ v : Fin m→ R,
         p=vecPoly ((oneRootBasis π y m m).mulVec v) ∧ children (vecPoly v) := by
   constructor
   · rintro ⟨q,eq,child⟩
@@ -723,7 +723,7 @@ set_option autoImplicit false
 
 variable {R : Type*} [CommRing R] [IsDomain R]
 
-noncomputable def vecPolyLinear (d : ℕ) : (Fin d→R) →ₗ[R] R[X] where
+noncomputable def vecPolyLinear (d : ℕ) : (Fin d→ R) →ₗ[R] R[X] where
   toFun := vecPoly
   map_add' u v := by
     unfold vecPoly
@@ -737,33 +737,33 @@ noncomputable def vecPolyLinear (d : ℕ) : (Fin d→R) →ₗ[R] R[X] where
 
 /-- Full-rank CRT coordinate change, with individual polynomial
 remainders in the output blocks. -/
-noncomputable def crtCoordinates {n : ℕ} (T : Fin n→R[X]) :
-    (Fin (∑ i,(T i).natDegree)→R) →ₗ[R] (Fin (∑ i,(T i).natDegree)→R) :=
+noncomputable def crtCoordinates {n : ℕ} (T : Fin n→ R[X]) :
+    (Fin (∑ i,(T i).natDegree)→ R) →ₗ[R] (Fin (∑ i,(T i).natDegree)→ R) :=
   LinearMap.pi fun j =>
     let k := (finSigmaFinEquiv (n := fun i => (T i).natDegree)).symm j
     (lcoeff R k.2.val).comp ((modByMonicHom (T k.1)).comp (vecPolyLinear _))
 
-theorem crtCoordinates_apply {n : ℕ} (T : Fin n→R[X])
-    (v : Fin (∑ i,(T i).natDegree)→R) (i : Fin n) (j : Fin (T i).natDegree) :
+theorem crtCoordinates_apply {n : ℕ} (T : Fin n→ R[X])
+    (v : Fin (∑ i,(T i).natDegree)→ R) (i : Fin n) (j : Fin (T i).natDegree) :
     crtCoordinates T v (finSigmaFinEquiv ⟨i,j⟩) = ((vecPoly v) %ₘ T i).coeff j.val := by
   change ((vecPoly v) %ₘ T ((finSigmaFinEquiv (n := fun i => (T i).natDegree)).symm
     (finSigmaFinEquiv ⟨i,j⟩)).1).coeff _ = _
   rw [Equiv.symm_apply_apply]
 
-theorem crtCoordinates_bijective {n : ℕ} (T : Fin n→R[X])
+theorem crtCoordinates_bijective {n : ℕ} (T : Fin n→ R[X])
     (mon : ∀ i,(T i).Monic) (cop : Pairwise fun i j => IsCoprime (T i) (T j))
-    (pos : ∀ i,0<(T i).natDegree) (np : 0<n) :
+    (pos : ∀ i,0<(T i).natDegree) (np : 0< n) :
     Function.Bijective (crtCoordinates T) := by
   classical
   let d := ∑ i,(T i).natDegree
   have deg : (∏ i,T i).natDegree=d := by
     rw [natDegree_prod Finset.univ T (fun i _ => (mon i).ne_zero)]
-  have dp : 0<d := (pos ⟨0,np⟩).trans_le
+  have dp : 0< d := (pos ⟨0,np⟩).trans_le
     (Finset.single_le_sum (fun i _ => Nat.zero_le ((T i).natDegree)) (Finset.mem_univ (⟨0,np⟩ : Fin n)))
-  have small (v : Fin d→R) (i : Fin n) :
+  have small (v : Fin d→ R) (i : Fin n) :
       ((vecPoly v) %ₘ T i).natDegree<(T i).natDegree :=
     natDegree_modByMonic_lt _ (mon i) (fun e => by have p := pos i; simp [e] at p)
-  have small₀ (v : Fin d→R) : (vecPoly v).natDegree<(∏ i,T i).natDegree := by
+  have small₀ (v : Fin d→ R) : (vecPoly v).natDegree<(∏ i,T i).natDegree := by
     rw [deg]
     exact vecPoly_lt v dp
   constructor
@@ -785,7 +785,7 @@ theorem crtCoordinates_bijective {n : ℕ} (T : Fin n→R[X])
     let r (i : Fin n) : R[X] := vecPoly (fun j : Fin (T i).natDegree => v (finSigmaFinEquiv ⟨i,j⟩))
     obtain ⟨p,prop,_⟩ := monic_crt T r mon cop (fun i => vecPoly_lt _ (pos i))
       (by rw [deg]; exact dp)
-    have lt : p.natDegree<d := by rw [←deg]; exact prop.1
+    have lt : p.natDegree< d := by rw [←deg]; exact prop.1
     refine ⟨fun j : Fin d => p.coeff j.val,?_⟩
     funext j
     obtain ⟨⟨i,k⟩,rfl⟩ := (finSigmaFinEquiv (n := fun i => (T i).natDegree)).surjective j
@@ -813,14 +813,14 @@ variable {R : Type*} [CommRing R] [IsDomain R]
 annihilator T. The associated coordinate change has determinant one. -/
 noncomputable def monicExtensionMatrix (T : R[X]) (d e : ℕ) :
     Matrix (Fin (d+e)) (Fin (d+e)) R :=
-  Matrix.of fun i j => if j.val<d then if j.val=i.val then 1 else 0
+  Matrix.of fun i j => if j.val< d then if j.val=i.val then 1 else 0
     else (T*X^(j.val-d)).coeff i.val
 
 theorem monicExtensionMatrix_det (T : R[X]) (mon : T.Monic)
     (d e : ℕ) (deg : T.natDegree=d) :
     (monicExtensionMatrix T d e).det=1 := by
   classical
-  have degcol (j : Fin (d+e)) (hj : ¬ j.val<d) :
+  have degcol (j : Fin (d+e)) (hj : ¬ j.val< d) :
       (T*X^(j.val-d)).natDegree=j.val := by
     rw [natDegree_mul mon.ne_zero (pow_ne_zero _ X_ne_zero),natDegree_X_pow,deg]
     omega
@@ -843,8 +843,8 @@ theorem monicExtensionMatrix_det (T : R[X]) (mon : T.Monic)
   simp [diag]
 
 theorem monicExtension_decompose (T p : R[X]) (mon : T.Monic)
-    (d e : ℕ) (deg : T.natDegree=d) (pd : p.natDegree<d+e) (dpos : 0<d) :
-    ∃ r v : R[X], r.natDegree<d ∧ (v=0 ∨ v.natDegree<e) ∧ p=r+T*v := by
+    (d e : ℕ) (deg : T.natDegree=d) (pd : p.natDegree< d+e) (dpos : 0< d) :
+    ∃ r v : R[X], r.natDegree< d ∧ (v=0 ∨ v.natDegree< e) ∧ p=r+T*v := by
   refine ⟨p %ₘ T,p /ₘ T,?_,?_,(modByMonic_add_div p T).symm⟩
   · rw [←deg]
     exact natDegree_modByMonic_lt p mon (fun h => by simp [h] at deg; omega)
@@ -878,7 +878,7 @@ variable {R : Type*} [CommRing R] [IsDomain R]
 
 /-- A determinant certificate phrased in coordinates, to compose independent
 CRT blocks and the weighted Taylor-coordinate change. -/
-structure CoordinateBasis (π : R) {d : ℕ} (P : (Fin d→R)→Prop) (total : ℕ) where
+structure CoordinateBasis (π : R) {d : ℕ} (P : (Fin d→ R)→ Prop) (total : ℕ) where
   M : Matrix (Fin d) (Fin d) R
   image : ∀ v,P v ↔ ∃ u,M.mulVec u=v
   unit : R
@@ -886,7 +886,7 @@ structure CoordinateBasis (π : R) {d : ℕ} (P : (Fin d→R)→Prop) (total : �
   determinant : M.det=π^total*unit
 
 noncomputable def CoordinateBasis.transport {π : R} {d total : ℕ}
-    {P Q : (Fin d→R)→Prop} (old : CoordinateBasis π P total)
+    {P Q : (Fin d→ R)→ Prop} (old : CoordinateBasis π P total)
     (A : Matrix (Fin d) (Fin d) R) (a : ℕ) (u : R) (uu : IsUnit u)
     (ad : A.det=π^a*u)
     (e : ∀ v,Q v ↔ ∃ k,P k ∧ A.mulVec k=v) :
@@ -906,10 +906,10 @@ noncomputable def CoordinateBasis.transport {π : R} {d total : ℕ}
     rw [Matrix.det_mul,ad,old.determinant,pow_add]
     ring
 
-noncomputable def CoordinateBasis.root {π y : R} (pn : π≠0) {m total : ℕ} (pos : 0<m)
-    (C₀ : R[X]→Prop) (b : CoordinateBasis π (fun v : Fin m→R => C₀ (vecPoly v)) total) :
+noncomputable def CoordinateBasis.root {π y : R} (pn : π≠0) {m total : ℕ} (pos : 0< m)
+    (C₀ : R[X]→ Prop) (b : CoordinateBasis π (fun v : Fin m→ R => C₀ (vecPoly v)) total) :
     CoordinateBasis π
-      (fun v : Fin m→R => ∃ q : R[X],(vecPoly v).comp
+      (fun v : Fin m→ R => ∃ q : R[X],(vecPoly v).comp
         (C y+C π*Polynomial.X)=C (π^m)*q ∧ C₀ q) (triangle m+total) := by
   apply b.transport (oneRootBasis π y m m) (triangle m) 1 isUnit_one
   · rw [oneRootBasis_det _ _ _ _ le_rfl,mul_one]
@@ -943,7 +943,7 @@ private theorem sigmaBlock_det {n : ℕ} {d : Fin n→ℕ}
 
 private theorem sigmaBlock_vec {n : ℕ} {d : Fin n→ℕ}
     (M : ∀ i,Matrix (Fin (d i)) (Fin (d i)) R)
-    (v : ((i : Fin n) × Fin (d i))→R) (i : Fin n) (j : Fin (d i)) :
+    (v : ((i : Fin n) × Fin (d i))→ R) (i : Fin n) (j : Fin (d i)) :
     (Matrix.blockDiagonal' M).mulVec v ⟨i,j⟩=(M i).mulVec (fun k => v ⟨i,k⟩) j := by
   classical
   unfold Matrix.mulVec dotProduct
@@ -958,13 +958,13 @@ private theorem sigmaBlock_vec {n : ℕ} {d : Fin n→ℕ}
   · simp
 
 noncomputable def CoordinateBasis.blocks {π : R} {n : ℕ} {d : Fin n→ℕ}
-    {P : ∀ i, (Fin (d i)→R)→Prop} {num : Fin n→ℕ}
+    {P : ∀ i, (Fin (d i)→ R)→ Prop} {num : Fin n→ℕ}
     (b : ∀ i,CoordinateBasis π (P i) (num i)) :
     CoordinateBasis π (fun v => ∀ i,P i (fun j => v (finSigmaFinEquiv ⟨i,j⟩)))
       (∑ i,num i) := by
   classical
   let M := (Matrix.blockDiagonal' fun i => (b i).M).reindex finSigmaFinEquiv finSigmaFinEquiv
-  have each (v : Fin (∑ i,d i)→R) (i : Fin n) (j : Fin (d i)) :
+  have each (v : Fin (∑ i,d i)→ R) (i : Fin n) (j : Fin (d i)) :
       M.mulVec v (finSigmaFinEquiv ⟨i,j⟩) =
         (b i).M.mulVec (fun k => v (finSigmaFinEquiv ⟨i,k⟩)) j := by
     unfold Matrix.mulVec dotProduct
@@ -1006,11 +1006,11 @@ noncomputable def CoordinateBasis.blocks {π : R} {n : ℕ} {d : Fin n→ℕ}
     simp only [CoordinateBasis.determinant,Finset.prod_mul_distrib,Finset.prod_pow_eq_pow_sum]
 
 noncomputable def CoordinateBasis.crt {π : R} {n : ℕ}
-    (T : Fin n→R[X]) (mon : ∀ i,(T i).Monic) (cop : Pairwise fun i j => IsCoprime (T i) (T j))
-    (pos : ∀ i,0<(T i).natDegree) (np : 0<n)
-    (P : Fin n→R[X]→Prop) (num : Fin n→ℕ)
-    (b : ∀ i,CoordinateBasis π (fun v : Fin (T i).natDegree→R => P i (vecPoly v)) (num i)) :
-    CoordinateBasis π (fun v : Fin (∑ i,(T i).natDegree)→R =>
+    (T : Fin n→ R[X]) (mon : ∀ i,(T i).Monic) (cop : Pairwise fun i j => IsCoprime (T i) (T j))
+    (pos : ∀ i,0<(T i).natDegree) (np : 0< n)
+    (P : Fin n→ R[X]→ Prop) (num : Fin n→ℕ)
+    (b : ∀ i,CoordinateBasis π (fun v : Fin (T i).natDegree→ R => P i (vecPoly v)) (num i)) :
+    CoordinateBasis π (fun v : Fin (∑ i,(T i).natDegree)→ R =>
       ∀ i,P i (vecPoly v %ₘ T i)) (∑ i,num i) := by
   let e := LinearEquiv.ofBijective (crtCoordinates T) (crtCoordinates_bijective T mon cop pos np)
   let A := e.symm.toLinearMap.toMatrix'
@@ -1061,7 +1061,7 @@ set_option autoImplicit false
 variable {R : Type*} [CommRing R] [IsDomain R]
 
 private theorem monicExtension_coeff (T : R[X]) (d e : ℕ)
-    (u : Fin d→R) (v : Fin e→R) (i : Fin (d+e)) :
+    (u : Fin d→ R) (v : Fin e→ R) (i : Fin (d+e)) :
     ((monicExtensionMatrix T d e).mulVec (fun j => j.addCases u v)) i
       = (vecPoly u+T*vecPoly v).coeff i.val := by
   classical
@@ -1080,18 +1080,18 @@ private theorem monicExtension_coeff (T : R[X]) (d e : ℕ)
     split_ifs <;> simp_all
   · apply Finset.sum_congr rfl
     intro j _
-    rw [if_neg (by omega : ¬ d+j.val<d),Nat.add_sub_cancel_left]
+    rw [if_neg (by omega : ¬ d+j.val< d),Nat.add_sub_cancel_left]
     rw [←C_mul_X_pow_eq_monomial]
     have eq : T*(C (v j)*Polynomial.X^j.val)=C (v j)*(T*Polynomial.X^j.val) := by ring
     rw [eq,coeff_C_mul,mul_comm]
 
 private theorem monicExtension_vec (T : R[X]) (d e : ℕ)
-    (mon : T.Monic) (deg : T.natDegree=d) (pos : 0<d)
-    (u : Fin d→R) (v : Fin e→R) :
+    (mon : T.Monic) (deg : T.natDegree=d) (pos : 0< d)
+    (u : Fin d→ R) (v : Fin e→ R) :
     vecPoly ((monicExtensionMatrix T d e).mulVec (fun j => j.addCases u v))=
       vecPoly u+T*vecPoly v := by
-  have bound : (vecPoly u+T*vecPoly v).natDegree<d+e := by
-    by_cases ep : 0<e
+  have bound : (vecPoly u+T*vecPoly v).natDegree< d+e := by
+    by_cases ep : 0< e
     · apply (natDegree_add_le _ _).trans_lt
       refine max_lt (by have q := vecPoly_lt u pos; omega) ?_
       have p := vecPoly_lt v ep
@@ -1107,17 +1107,17 @@ private theorem monicExtension_vec (T : R[X]) (d e : ℕ)
   exact monicExtension_coeff T d e u v i
 
 noncomputable def CoordinateBasis.extend {π : R} {d total : ℕ}
-    (T : R[X]) (mono : T.Monic) (deg : T.natDegree=d) (pos : 0<d) (e : ℕ)
-    (P : R[X]→Prop) (b : CoordinateBasis π (fun v : Fin d→R => P (vecPoly v)) total)
+    (T : R[X]) (mono : T.Monic) (deg : T.natDegree=d) (pos : 0< d) (e : ℕ)
+    (P : R[X]→ Prop) (b : CoordinateBasis π (fun v : Fin d→ R => P (vecPoly v)) total)
     (stable : ∀ p q : R[X],P (p+T*q)↔P p) :
-    CoordinateBasis π (fun v : Fin (d+e)→R => P (vecPoly v)) total := by
+    CoordinateBasis π (fun v : Fin (d+e)→ R => P (vecPoly v)) total := by
   classical
   let B := (Matrix.fromBlocks b.M (0:Matrix (Fin d) (Fin e) R) (0:Matrix (Fin e) (Fin d) R) (1:Matrix (Fin e) (Fin e) R)).reindex
     finSumFinEquiv finSumFinEquiv
   have detB : B.det=π^total*b.unit := by
     unfold B
     rw [Matrix.det_reindex_self,Matrix.det_fromBlocks_zero₂₁,Matrix.det_one,mul_one,b.determinant]
-  have bi (z : Fin (d+e)→R) (u : Fin d→R) (v : Fin e→R)
+  have bi (z : Fin (d+e)→ R) (u : Fin d→ R) (v : Fin e→ R)
       (zz : z=fun j => j.addCases u v) (i : Fin (d+e)) :
       B.mulVec z i=i.addCases (b.M.mulVec u) v := by
     rw [zz]
@@ -1160,8 +1160,8 @@ noncomputable def CoordinateBasis.extend {π : R} {d total : ℕ}
       exact (vecPoly_coeff _ i).symm.trans
         ((congrArg (fun p : R[X] => p.coeff i.val) pe).trans (vecPoly_coeff _ i))
     · rintro ⟨x,rfl⟩
-      let u : Fin d→R := fun i => x (Fin.castAdd e i)
-      let v : Fin e→R := fun i => x (Fin.natAdd d i)
+      let u : Fin d→ R := fun i => x (Fin.castAdd e i)
+      let v : Fin e→ R := fun i => x (Fin.natAdd d i)
       have xx : x=fun j => j.addCases u v := by
         funext j
         induction j using Fin.addCases <;> simp [u,v]
@@ -1190,19 +1190,19 @@ set_option maxHeartbeats 3500000
 
 variable {R k : Type*} [CommRing R] [IsDomain R] [Field k]
 
-def JetTree.cost : {h : ℕ}→JetTree R h→ℕ
+def JetTree.cost : {h : ℕ}→ JetTree R h→ℕ
   | 0,node => triangle node.2
   | _+1,node => triangle node.2.1+(node.2.2.map JetTree.cost).sum
 
-def JetTree.admissible (red : R→+*k) : {h : ℕ}→JetTree R h→Prop
-  | 0,node => 0<node.2
+def JetTree.admissible (red : R→+*k) : {h : ℕ}→ JetTree R h→ Prop
+  | 0,node => 0< node.2
   | _+1,node =>
-    0<node.2.1 ∧ (node.2.2.map JetTree.mass).sum≤node.2.1 ∧
+    0< node.2.1 ∧ (node.2.2.map JetTree.mass).sum≤ node.2.1 ∧
       node.2.2.Pairwise (fun a b => red a.center≠red b.center) ∧
       ∀ child∈node.2.2,JetTree.admissible red child
 
 theorem JetTree.admissible_mass (red : R→+*k) {h : ℕ} {T : JetTree R h}
-    (good : T.admissible red) : 0<T.mass := by
+    (good : T.admissible red) : 0< T.mass := by
   cases h with
   | zero => exact good
   | succ _ => exact good.1
@@ -1215,7 +1215,7 @@ theorem JetTree.admissible_consistent (red : R→+*k) {h : ℕ} {T : JetTree R h
     exact ⟨good.2.1,fun c hc => ih (good.2.2.2 c hc)⟩
 
 noncomputable def CoordinateBasis.free (π : R) (d : ℕ) :
-    CoordinateBasis π (fun _ : Fin d→R => True) 0 where
+    CoordinateBasis π (fun _ : Fin d→ R => True) 0 where
   M := 1
   image _ := by simp
   unit := 1
@@ -1233,23 +1233,23 @@ private theorem JetTree.add_mul_iff (π : R) {h : ℕ} (node : JetTree R h)
     exact JetTree.add π node _ _ h (JetTree.mul_right π node _ _ ht)
 
 private noncomputable def CoordinateBasis.resize {π : R} {d e idx : ℕ}
-    (P : R[X]→Prop) (eq : d=e)
-    (b : CoordinateBasis π (fun v : Fin d→R => P (vecPoly v)) idx) :
-    CoordinateBasis π (fun v : Fin e→R => P (vecPoly v)) idx := by
+    (P : R[X]→ Prop) (eq : d=e)
+    (b : CoordinateBasis π (fun v : Fin d→ R => P (vecPoly v)) idx) :
+    CoordinateBasis π (fun v : Fin e→ R => P (vecPoly v)) idx := by
   subst e
   exact b
 
 private noncomputable def forest_of_basis (π : R) (red : R→+*k) (redπ : red π=0)
-    (units : ∀ x,red x≠0→IsUnit x) {h n : ℕ} (F : Fin n→JetTree R h)
+    (units : ∀ x,red x≠0→ IsUnit x) {h n : ℕ} (F : Fin n→ JetTree R h)
     (good : ∀ i,(F i).admissible red)
     (distinct : Pairwise fun i j => red (F i).center≠red (F j).center)
-    (D : ℕ) (le : (∑ i,(F i).mass)≤D)
-    (b : ∀ i,CoordinateBasis π (fun v : Fin (F i).mass→R =>
+    (D : ℕ) (le : (∑ i,(F i).mass)≤ D)
+    (b : ∀ i,CoordinateBasis π (fun v : Fin (F i).mass→ R =>
       (F i).satisfies π (vecPoly v)) (F i).cost) :
-    CoordinateBasis π (fun v : Fin D→R => ∀ i,(F i).satisfies π (vecPoly v))
+    CoordinateBasis π (fun v : Fin D→ R => ∀ i,(F i).satisfies π (vecPoly v))
       (∑ i,(F i).cost) := by
   classical
-  by_cases nz : 0<n
+  by_cases nz : 0< n
   · choose roots len satisfies chart using fun i =>
       (F i).monic_annihilator_chart π ((F i).admissible_consistent red (good i))
     let T (i : Fin n) := linearProduct (roots i)
@@ -1270,20 +1270,20 @@ private noncomputable def forest_of_basis (π : R) (red : R→+*k) (redπ : red 
       apply units
       rw [map_sub,lifts i a ha,lifts j b hb]
       exact sub_ne_zero.mpr (distinct ne)
-    have bb (i : Fin n) : CoordinateBasis π (fun v : Fin (T i).natDegree→R =>
+    have bb (i : Fin n) : CoordinateBasis π (fun v : Fin (T i).natDegree→ R =>
         (F i).satisfies π (vecPoly v)) (F i).cost := by
       exact CoordinateBasis.resize ((F i).satisfies π) (deg i).symm (b i)
     let M := ∑ i,(T i).natDegree
-    have bd : M≤D := by simp [M,deg,le]
-    have MP : 0<M := (pos ⟨0,nz⟩).trans_le
+    have bd : M≤ D := by simp [M,deg,le]
+    have MP : 0< M := (pos ⟨0,nz⟩).trans_le
       (Finset.single_le_sum (fun i _ => Nat.zero_le ((T i).natDegree)) (Finset.mem_univ (⟨0,nz⟩ : Fin n)))
-    have col (v : Fin M→R) :
+    have col (v : Fin M→ R) :
         (∀ i,(F i).satisfies π (vecPoly v %ₘ T i)) ↔
           ∀ i,(F i).satisfies π (vecPoly v) :=
       forall_congr' fun i => (F i).remainder_iff π (T i) _ (satisfies i)
     let c := CoordinateBasis.crt T mon (fun _ _ ne => cop _ _ ne) pos nz
       (fun i => (F i).satisfies π) (fun i => (F i).cost) bb
-    let cc : CoordinateBasis π (fun v : Fin M→R => ∀ i,(F i).satisfies π (vecPoly v))
+    let cc : CoordinateBasis π (fun v : Fin M→ R => ∀ i,(F i).satisfies π (vecPoly v))
         (∑ i,(F i).cost) :=
       ⟨c.M,fun v => (col v).symm.trans (c.image v),c.unit,c.isUnit_unit,c.determinant⟩
     let P : R[X] := ∏ i,T i
@@ -1307,11 +1307,11 @@ private noncomputable def forest_of_basis (π : R) (red : R→+*k) (redπ : red 
     simpa using CoordinateBasis.free π D
 
 noncomputable def forestBasis (π : R) (pn : π≠0) (red : R→+*k) (redπ : red π=0)
-    (units : ∀ x,red x≠0→IsUnit x) {h n : ℕ} (F : Fin n→JetTree R h)
+    (units : ∀ x,red x≠0→ IsUnit x) {h n : ℕ} (F : Fin n→ JetTree R h)
     (good : ∀ i,(F i).admissible red)
     (distinct : Pairwise fun i j => red (F i).center≠red (F j).center)
-    (D : ℕ) (le : (∑ i,(F i).mass)≤D) :
-    CoordinateBasis π (fun v : Fin D→R => ∀ i,(F i).satisfies π (vecPoly v))
+    (D : ℕ) (le : (∑ i,(F i).mass)≤ D) :
+    CoordinateBasis π (fun v : Fin D→ R => ∀ i,(F i).satisfies π (vecPoly v))
       (∑ i,(F i).cost) := by
   induction h generalizing n D with
   | zero =>
@@ -1321,9 +1321,9 @@ noncomputable def forestBasis (π : R) (pn : π≠0) (red : R→+*k) (redπ : re
     change R × ℕ at node
     let m := node.2
     let y := node.1
-    have pos : 0<m := good i
+    have pos : 0< m := good i
     let b := CoordinateBasis.root (y := y) pn pos (fun _ => True) (CoordinateBasis.free π m)
-    have e (v : Fin m→R) :
+    have e (v : Fin m→ R) :
         JetTree.satisfies π (h := 0) node (vecPoly v) ↔ ∃ q : R[X],(vecPoly v).comp
           (C y+C π*Polynomial.X)=C (π^m)*q ∧ True := by
       change ClusterCondition π y 1 m (vecPoly v) ↔ _
@@ -1340,7 +1340,7 @@ noncomputable def forestBasis (π : R) (pn : π≠0) (red : R→+*k) (redπ : re
     let kids := node.2.2
     let G (j : Fin kids.length) := kids.get j
     have hi : JetTree.admissible red (h := h+1) node := good i
-    have pos : 0<m := hi.1
+    have pos : 0< m := hi.1
     have inKids (j : Fin kids.length) : G j∈kids := List.get_mem _ _
     have kg (j : Fin kids.length) : (G j).admissible red := hi.2.2.2 _ (inKids j)
     have kpair : kids.Pairwise (fun a b => red a.center≠red b.center) := hi.2.2.1
@@ -1353,11 +1353,11 @@ noncomputable def forestBasis (π : R) (pn : π≠0) (red : R→+*k) (redπ : re
       rw [←List.sum_ofFn]
       congr 1
       apply List.ext_getElem <;> simp [G]
-    have cap : (∑ j,(G j).mass)≤m := by rw [sum_eq]; exact hi.2.1
+    have cap : (∑ j,(G j).mass)≤ m := by rw [sum_eq]; exact hi.2.1
     let childBasis := ih G kg kdis m cap
     let b := CoordinateBasis.root (y := y) pn pos
       (fun q => ∀ j,(G j).satisfies π q) childBasis
-    have e (v : Fin m→R) :
+    have e (v : Fin m→ R) :
         JetTree.satisfies π (h := h+1) node (vecPoly v) ↔ ∃ q : R[X],(vecPoly v).comp
           (C y+C π*Polynomial.X)=C (π^m)*q ∧ ∀ j,(G j).satisfies π q := by
       change (∃ q : R[X],(vecPoly v).comp (C y+C π*Polynomial.X)=C (π^m)*q ∧
@@ -1392,11 +1392,11 @@ set_option maxHeartbeats 2500000
 
 variable {R k : Type*} [CommRing R] [IsDomain R] [Field k]
 
-def JetTree.squareMass : {h : ℕ}→JetTree R h→ℕ
+def JetTree.squareMass : {h : ℕ}→ JetTree R h→ℕ
   | 0,t => t.2^2
   | _+1,t => t.2.1^2+(t.2.2.map JetTree.squareMass).sum
 
-def JetTree.double : {h : ℕ}→JetTree R h→JetTree R h
+def JetTree.double : {h : ℕ}→ JetTree R h→ JetTree R h
   | 0,t => (t.1,2*t.2)
   | _+1,t => (t.1,2*t.2.1,t.2.2.map JetTree.double)
 
@@ -1433,11 +1433,11 @@ theorem JetTree.double_admissible (red : R→+*k) {h : ℕ} (t : JetTree R h)
     (ad : t.admissible red) : t.double.admissible red := by
   induction h with
   | zero =>
-    change 0<t.2 at ad
+    change 0< t.2 at ad
     change 0<2*t.2
     omega
   | succ h ih =>
-    change 0<t.2.1 ∧ _ at ad
+    change 0< t.2.1 ∧ _ at ad
     change 0<2*t.2.1 ∧ ((t.2.2.map JetTree.double).map JetTree.mass).sum≤2*t.2.1 ∧
       (t.2.2.map JetTree.double).Pairwise (fun a b => red a.center≠red b.center) ∧
       ∀ c∈t.2.2.map JetTree.double,c.admissible red
@@ -1482,7 +1482,7 @@ theorem JetTree.satisfies_double_product (π : R) {h : ℕ} (t : JetTree R h) (p
       exact ih s _ _ (hu s hs) (hv s hs)
 
 noncomputable def CoordinateBasis.polynomial {π : R} {n idx : ℕ}
-    (P : R[X]→Prop) (B : CoordinateBasis π (fun v : Fin n→R => P (vecPoly v)) idx) :
+    (P : R[X]→ Prop) (B : CoordinateBasis π (fun v : Fin n→ R => P (vecPoly v)) idx) :
     PolynomialBasisCertificate π P n idx where
   matrix := B.M
   columns j := by
@@ -1499,13 +1499,13 @@ noncomputable def CoordinateBasis.polynomial {π : R} {n idx : ℕ}
 /-- The resultant spends the sum of squared weights of every finite
 admissible forest whose constraints are obeyed by both inputs. -/
 theorem forest_resultant_budget (π : R) (pn : π≠0)
-    (red : R→+*k) (redπ : red π=0) (units : ∀ x,red x≠0→IsUnit x)
-    {h n : ℕ} (F : Fin n→JetTree R h)
+    (red : R→+*k) (redπ : red π=0) (units : ∀ x,red x≠0→ IsUnit x)
+    {h n : ℕ} (F : Fin n→ JetTree R h)
     (ad : ∀ i,(F i).admissible red)
     (separated : Pairwise fun i j => red (F i).center≠red (F j).center)
-    (f g : R[X]) (d e : ℕ) (dp : 0<d) (ep : 0<e)
-    (fd : f.natDegree≤d) (gd : g.natDegree≤e)
-    (fits_d : (∑ i,(F i).mass)≤d) (fits_e : (∑ i,(F i).mass)≤e)
+    (f g : R[X]) (d e : ℕ) (dp : 0< d) (ep : 0< e)
+    (fd : f.natDegree≤ d) (gd : g.natDegree≤ e)
+    (fits_d : (∑ i,(F i).mass)≤ d) (fits_e : (∑ i,(F i).mass)≤ e)
     (hf : ∀ i,(F i).satisfies π f) (hg : ∀ i,(F i).satisfies π g) :
     π^(∑ i,(F i).squareMass)∣resultant f g d e := by
   let P (p : R[X]) := ∀ i,(F i).satisfies π p
@@ -1515,7 +1515,7 @@ theorem forest_resultant_budget (π : R) (pn : π≠0)
   have a₂ (i : Fin n) : (F i).double.admissible red := JetTree.double_admissible red _ (ad i)
   have sep₂ : Pairwise fun i j => red (F i).double.center≠red (F j).double.center := by
     simpa only [JetTree.double_center] using separated
-  have le₂ : (∑ i,(F i).double.mass)≤d+e := by
+  have le₂ : (∑ i,(F i).double.mass)≤ d+e := by
     simp only [JetTree.double_mass,←Finset.mul_sum]
     omega
   have sum₂ : (∑ i,(F i).double.cost)=2*(∑ i,(F i).cost)+(∑ i,(F i).squareMass) := by

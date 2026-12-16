@@ -1,8 +1,94 @@
+import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaFirstPayers6407
+import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceGeneralPolarMassLocal6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaFirstPlaneOrders6407
 import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralCompanionPlaces6407
 import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralPoleContacts6407
-import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaFirstPayers6407
-import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceGeneralPolarMassLocal6407
+
+-- Source unit NativeAlphaCompanion6407.lean
+section UnitOfNativeAlphaCompanion6407
+set_option Elab.async false
+
+namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.NativeAlphaData
+
+open Polynomial B6401Params B6407Table4Common B6407TerminalResultant
+open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+set_option autoImplicit false
+set_option maxHeartbeats 200000
+set_option maxRecDepth 5600
+
+local notation "K" => BinaryIRSProfile.Field
+local notation "E" => FractionRing K[X]
+attribute [local irreducible] Ndom
+
+variable {D : KerD45Data} {s : KerD45Syzygy D} {p q : K[X]} {R T : E}
+
+noncomputable def secondG (A : NativeAlphaData s p q R T)
+    (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q) : K[X] :=
+  alphaG (C A.gamma) A.nu B.num B.den
+
+noncomputable def cross (A : NativeAlphaData s p q R T)
+    (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q) : K[X] :=
+  A.layer.num*B.den+B.num*A.layer.den
+
+noncomputable def secondPhi (A : NativeAlphaData s p q R T)
+    (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q) : E :=
+  planeMap B.den*R+planeMap (A.secondG B)*T
+
+theorem cross_locator (A : NativeAlphaData s p q R T)
+    (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q) :
+    C A.gamma*A.cross B=A.G*B.den+A.secondG B*A.layer.den := by
+  unfold cross G secondG alphaG
+  linear_combination -(A.nu*A.layer.den*B.den)*CharTwo.two_eq_zero (R:=K[X])
+
+theorem cross_eq (A : NativeAlphaData s p q R T)
+    (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q) :
+    A.P=B.next*(planeMap (A.cross B))^2 :=
+  alpha_second_cross A.layer B
+
+theorem phi_ne (A : NativeAlphaData s p q R T) (r : K[X]) (p0 : s.P0≠0)
+    (p2 : p^2=(D.gj 2*D.gj 0).derivative)
+    (q2 : q^2=(D.gj 2*D.gj 1).derivative)
+    (r2 : r^2=(D.gj 1*D.gj 0).derivative)
+    (normal : (D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
+      (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4) : A.phi≠0 := by
+  intro zero
+  apply native_shifted_quotient_nonzero s p0 q r q2 r2
+  rw [A.shifted_eq r p2 q2 r2 normal,zero,zero_pow (by decide),mul_zero]
+
+theorem common_companion_of_secondPhi_zero (A : NativeAlphaData s p q R T)
+    (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
+    (h : A.secondPhi B=0) :
+    ∃ U : E, R=planeMap (A.secondG B)*U ∧ T=planeMap B.den*U ∧
+      A.phi=planeMap (C A.gamma)*planeMap (A.cross B)*U := by
+  have zd : planeMap B.den≠0 := fun e => B.den_ne
+    (IsFractionRing.injective K[X] E (by simpa [planeMap] using e))
+  let U := T/planeMap B.den
+  have t : T=planeMap B.den*U := (mul_div_cancel₀ _ zd).symm
+  have r₀ : planeMap B.den*R=planeMap (A.secondG B)*T :=
+    (eq_neg_of_add_eq_zero_left h).trans (CharTwo.neg_eq _)
+  have rr : R=planeMap (A.secondG B)*U := by
+    unfold U
+    rw [←mul_div_assoc]
+    exact (eq_div_iff zd).mpr ((mul_comm _ _).trans r₀)
+  have eq := congrArg planeMap (A.cross_locator B)
+  simp only [map_add,map_mul] at eq
+  refine ⟨U,rr,t,?_⟩
+  unfold phi
+  linear_combination planeMap A.layer.den*rr+planeMap A.G*t-U*eq
+
+theorem cross_ne_of_secondPhi_zero (A : NativeAlphaData s p q R T)
+    (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
+    (h : A.secondPhi B=0) (ph : A.phi≠0) : A.P≠0 := by
+  obtain ⟨U,_,_,eq⟩ := A.common_companion_of_secondPhi_zero B h
+  intro pz
+  have pz := (A.cross_eq B).symm.trans pz
+  have w : planeMap (A.cross B)=0 :=
+    sq_eq_zero_iff.mp ((mul_eq_zero.mp pz).resolve_left B.next_ne)
+  apply ph
+  rw [eq,w,mul_zero,zero_mul]
+
+end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.NativeAlphaData
+end UnitOfNativeAlphaCompanion6407
 
 -- Source unit NativeAlphaSecondPlaneGeometry6407.lean
 section UnitOfNativeAlphaSecondPlaneGeometry6407
@@ -303,8 +389,8 @@ private theorem polar_square41 (a b c M γ R T q p V g y d f : G)
     _ = γ^4*a^2*(V+M*T)^4+((M*f)^2*d^4)*V^2 := by ring
     _ = _ := by rw [sh]; exact out
 
-private theorem nonnegative_derivative41 (x : L) {u : G} (h : 0≤ord x u) :
-    0≤ord x (∂ u) := by
+private theorem nonnegative_derivative41 (x : L) {u : G} (h : 0≤ ord x u) :
+    0≤ ord x (∂ u) := by
   by_cases z : u=0
   · rw [z,general_derivative_zero,general_ord_zero]
   by_cases dn : ∂ u=0
@@ -312,7 +398,7 @@ private theorem nonnegative_derivative41 (x : L) {u : G} (h : 0≤ord x u) :
   have lo := rational_derivative_lower_order x z dn
   omega
 private theorem nonnegative_mul41 (x : L) {a b : G}
-    (ha : 0≤ord x a) (hb : 0≤ord x b) : 0≤ord x (a*b) := by
+    (ha : 0≤ ord x a) (hb : 0≤ ord x b) : 0≤ ord x (a*b) := by
   by_cases za : a=0
   · rw [za,zero_mul,general_ord_zero]
   by_cases zb : b=0
@@ -320,11 +406,11 @@ private theorem nonnegative_mul41 (x : L) {a b : G}
   rw [ord_mul _ za zb]
   omega
 private theorem nonnegative_add41 (x : L) {a b : G}
-    (ha : 0≤ord x a) (hb : 0≤ord x b) : 0≤ord x (a+b) := by
+    (ha : 0≤ ord x a) (hb : 0≤ ord x b) : 0≤ ord x (a+b) := by
   by_cases z : a+b=0
   · rw [z,general_ord_zero]
   simpa using general_ord_add_lower x z (Or.inr ha) (Or.inr hb)
-private theorem nonnegative_square41 (x : L) {a : G} (ha : 0≤ord x a) : 0≤ord x (a^2) := by
+private theorem nonnegative_square41 (x : L) {a : G} (ha : 0≤ ord x a) : 0≤ ord x (a^2) := by
   rw [pow_two]
   exact nonnegative_mul41 x ha ha
 
@@ -336,18 +422,18 @@ theorem polar_second_order41 (x : L) (a b c M γ R T q p V g y d f Q : G)
     (norm : (a*V^4+b*V^2+c)/a=M^3*R^4+M^4*T^4)
     (line : q*V+p=M*a*(γ*R)^2)
     (dq : ∂ (M*f)=Q^2)
-    (a0 : 0≤ord x a) (m0 : 0≤ord x M) (g0 : 0≤ord x γ)
-    (c0 : 0≤ord x c) (p0 : 0≤ord x p) (d0 : 0≤ord x d)
-    (mf0 : 0≤ord x M+ord x f) (da : 0≤ord x (∂ (a*V))) (vn : V≠0) :
+    (a0 : 0≤ ord x a) (m0 : 0≤ ord x M) (g0 : 0≤ ord x γ)
+    (c0 : 0≤ ord x c) (p0 : 0≤ ord x p) (d0 : 0≤ ord x d)
+    (mf0 : 0≤ ord x M+ord x f) (da : 0≤ ord x (∂ (a*V))) (vn : V≠0) :
     -ord x V ≤ ord x a+2*ord x d+2*ord x Q := by
   let root := γ^2*a*(V+M*T)^2+(M*f)*d^2*V
   let aux := M*f*d^2
   have eq : root^2=γ^4*a*c+M*p^2 := polar_square41 a b c M γ R T q p V g y d f an ab locator wr norm line
-  have nonneg : 0≤ord x root := by
-    have hg : 0≤ord x (γ^4) := by
+  have nonneg : 0≤ ord x root := by
+    have hg : 0≤ ord x (γ^4) := by
       rw [show (4:ℕ)=2*2 by decide,pow_mul]
       exact nonnegative_square41 x (nonnegative_square41 x g0)
-    have h : 0≤ord x (root^2) := by
+    have h : 0≤ ord x (root^2) := by
       rw [eq]
       exact nonnegative_add41 x (nonnegative_mul41 x (nonnegative_mul41 x hg a0) c0)
         (nonnegative_mul41 x m0 (nonnegative_square41 x p0))
@@ -358,7 +444,7 @@ theorem polar_second_order41 (x : L) (a b c M γ R T q p V g y d f Q : G)
   have du : ∂ aux=Q^2*d^2 := by
     dsimp only [aux]
     rw [rationalDerivative_mul,rationalDerivative_square,mul_zero,add_zero,dq]
-  have d0' : 0≤ord x aux := by
+  have d0' : 0≤ ord x aux := by
     dsimp only [aux]
     rw [ord_mul _ (mul_ne_zero Mn fn) (pow_ne_zero _ dn),ord_mul _ Mn fn,ord_pow _ dn]
     omega
@@ -378,9 +464,9 @@ theorem polar_second_order41 (x : L) (a b c M γ R T q p V g y d f Q : G)
 theorem polar_den_unit41 (x : L) (M γ y d g : G)
     (Mn : M≠0) (cn : γ≠0) (yn : y≠0) (dn : d≠0) (gn : g≠0)
     (locator : M*d^4=γ^4*y+g^4)
-    (m0 : 0≤ord x M) (g0 : ord x γ=0) (d0 : 0≤ord x d)
-    (y0 : ord x y=0 ∨ ord x y=1) (pos : 0<ord x g) : ord x d=0 := by
-  have cmp : ord x (γ^4*y)<ord x (g^4) := by
+    (m0 : 0≤ ord x M) (g0 : ord x γ=0) (d0 : 0≤ ord x d)
+    (y0 : ord x y=0 ∨ ord x y=1) (pos : 0< ord x g) : ord x d=0 := by
+  have cmp : ord x (γ^4*y)< ord x (g^4) := by
     rw [ord_mul _ (pow_ne_zero _ cn) yn,ord_pow _ cn,ord_pow _ gn]
     omega
   have h := (ord_add_of_lt x (mul_ne_zero (pow_ne_zero _ cn) yn) (pow_ne_zero _ gn) cmp).2
@@ -401,89 +487,3 @@ theorem right_quartic_order41 (x : L) (M R T : G)
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 end UnitOfCrossPolar41
-
--- Source unit NativeAlphaCompanion6407.lean
-section UnitOfNativeAlphaCompanion6407
-set_option Elab.async false
-
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.NativeAlphaData
-
-open Polynomial B6401Params B6407Table4Common B6407TerminalResultant
-open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-set_option autoImplicit false
-set_option maxHeartbeats 200000
-set_option maxRecDepth 5600
-
-local notation "K" => BinaryIRSProfile.Field
-local notation "E" => FractionRing K[X]
-attribute [local irreducible] Ndom
-
-variable {D : KerD45Data} {s : KerD45Syzygy D} {p q : K[X]} {R T : E}
-
-noncomputable def secondG (A : NativeAlphaData s p q R T)
-    (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q) : K[X] :=
-  alphaG (C A.gamma) A.nu B.num B.den
-
-noncomputable def cross (A : NativeAlphaData s p q R T)
-    (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q) : K[X] :=
-  A.layer.num*B.den+B.num*A.layer.den
-
-noncomputable def secondPhi (A : NativeAlphaData s p q R T)
-    (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q) : E :=
-  planeMap B.den*R+planeMap (A.secondG B)*T
-
-theorem cross_locator (A : NativeAlphaData s p q R T)
-    (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q) :
-    C A.gamma*A.cross B=A.G*B.den+A.secondG B*A.layer.den := by
-  unfold cross G secondG alphaG
-  linear_combination -(A.nu*A.layer.den*B.den)*CharTwo.two_eq_zero (R:=K[X])
-
-theorem cross_eq (A : NativeAlphaData s p q R T)
-    (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q) :
-    A.P=B.next*(planeMap (A.cross B))^2 :=
-  alpha_second_cross A.layer B
-
-theorem phi_ne (A : NativeAlphaData s p q R T) (r : K[X]) (p0 : s.P0≠0)
-    (p2 : p^2=(D.gj 2*D.gj 0).derivative)
-    (q2 : q^2=(D.gj 2*D.gj 1).derivative)
-    (r2 : r^2=(D.gj 1*D.gj 0).derivative)
-    (normal : (D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
-      (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4) : A.phi≠0 := by
-  intro zero
-  apply native_shifted_quotient_nonzero s p0 q r q2 r2
-  rw [A.shifted_eq r p2 q2 r2 normal,zero,zero_pow (by decide),mul_zero]
-
-theorem common_companion_of_secondPhi_zero (A : NativeAlphaData s p q R T)
-    (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
-    (h : A.secondPhi B=0) :
-    ∃ U : E, R=planeMap (A.secondG B)*U ∧ T=planeMap B.den*U ∧
-      A.phi=planeMap (C A.gamma)*planeMap (A.cross B)*U := by
-  have zd : planeMap B.den≠0 := fun e => B.den_ne
-    (IsFractionRing.injective K[X] E (by simpa [planeMap] using e))
-  let U := T/planeMap B.den
-  have t : T=planeMap B.den*U := (mul_div_cancel₀ _ zd).symm
-  have r₀ : planeMap B.den*R=planeMap (A.secondG B)*T :=
-    (eq_neg_of_add_eq_zero_left h).trans (CharTwo.neg_eq _)
-  have rr : R=planeMap (A.secondG B)*U := by
-    unfold U
-    rw [←mul_div_assoc]
-    exact (eq_div_iff zd).mpr ((mul_comm _ _).trans r₀)
-  have eq := congrArg planeMap (A.cross_locator B)
-  simp only [map_add,map_mul] at eq
-  refine ⟨U,rr,t,?_⟩
-  unfold phi
-  linear_combination planeMap A.layer.den*rr+planeMap A.G*t-U*eq
-
-theorem cross_ne_of_secondPhi_zero (A : NativeAlphaData s p q R T)
-    (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
-    (h : A.secondPhi B=0) (ph : A.phi≠0) : A.P≠0 := by
-  obtain ⟨U,_,_,eq⟩ := A.common_companion_of_secondPhi_zero B h
-  intro pz
-  have pz := (A.cross_eq B).symm.trans pz
-  have w : planeMap (A.cross B)=0 :=
-    sq_eq_zero_iff.mp ((mul_eq_zero.mp pz).resolve_left B.next_ne)
-  apply ph
-  rw [eq,w,mul_zero,zero_mul]
-
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.NativeAlphaData
-end UnitOfNativeAlphaCompanion6407

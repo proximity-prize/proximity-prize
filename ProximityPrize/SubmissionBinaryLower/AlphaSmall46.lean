@@ -58,8 +58,8 @@ private theorem smallTriple46 {kind : TerminalSiteKind} {n : TerminalPointNumber
     · have h := wall1_caseA_bounds pr hz
       dsimp only [r]
       omega
-    have hp : 0<n.secondNumerator := by have := pr.second_numerator_nonneg; omega
-    by_cases hlt : n.crossPolynomial<n.secondNumerator
+    have hp : 0< n.secondNumerator := by have := pr.second_numerator_nonneg; omega
+    by_cases hlt : n.crossPolynomial< n.secondNumerator
     · exact (wall1_caseB_lt pr hp hlt).2.2.2.2 hv
     · have := (wall1_caseB_ge pr hp (le_of_not_gt hlt)).2.1
       dsimp only [r]; omega
@@ -67,13 +67,13 @@ private theorem smallTriple46 {kind : TerminalSiteKind} {n : TerminalPointNumber
   · have re : 2 ≤ r-n.finalSource := by dsimp only [r] at rg ⊢; omega
     dsimp only [w] at hw loss
     omega
-  have hp : 0<n.secondNumerator := by
+  have hp : 0< n.secondNumerator := by
     by_contra h
     have hh := pr.second_numerator_nonneg
     have h₀ := wall1_caseA_bounds pr (by omega)
     dsimp only [w] at hw
     omega
-  have cp : n.crossPolynomial<n.secondNumerator := by
+  have cp : n.crossPolynomial< n.secondNumerator := by
     by_contra h
     have hh := (wall1_caseB_ge pr hp (le_of_not_gt h)).2.2
     dsimp only [w,r] at hw
@@ -134,13 +134,15 @@ theorem native_alpha_small_power_place46 {D : KerD45Data} {s : KerD45Syzygy D}
       exact ((wall1_basic pr).2.2.2.2.2.2.2.2.1 hv).1
     have hb : orderOneCredit D x = 0 := by
       have := one_le_allowance (D:=D) x
-      have bn' : 0≤orderOneCredit D x := by unfold orderOneCredit; split <;> decide
+      have bn' : 0≤ orderOneCredit D x := by unfold orderOneCredit; split <;> decide
+      clear * - this hi bn'
       omega
     have hn : n.secondNumerator=(H:ℤ)*nr := by
       change ord x (ext (planeMap (A.secondG B)))=_
       rw [power,map_pow,map_pow,ord_pow x ((_root_.map_ne_zero ext).mpr (nz46 _ Jn))]
     have hc : 0≤(H:ℤ)*(nr-nr%2) ∧ n.secondNumerator-4≤(H:ℤ)*(nr-nr%2) := by
       have np := pr.second_numerator_nonneg
+      clear * - Hcase np hn
       rcases Hcase with he|he|he <;> rw [he] at hn ⊢ <;> norm_num at hn ⊢ <;> omega
     rw [hi,hb,hv]
     rw [av] at hv
@@ -149,6 +151,7 @@ theorem native_alpha_small_power_place46 {D : KerD45Data} {s : KerD45Syzygy D}
   have hz : alphaThreeCredit D x=0 := by unfold alphaThreeCredit at hv ⊢; by_cases hv' : x ∈ alphaThreeSites D <;> simp [hv'] at hv ⊢
   rw [hz] at h ⊢
   dsimp only [nr]
+  clear * - h
   omega
 
 /-- Actual finite-pole bound in the three lower terminal power cases.

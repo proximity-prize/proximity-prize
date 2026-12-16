@@ -17,7 +17,7 @@ theorem ordinaryC47 {t : F} (hc : Coordinate d t) (ht : t≠0) (htv : p.ord t=1)
     {k : ℤ} (go : p.ord (g s u)= -k) :
     p.lb (jetC47 s u (e*d.d1 J+J*d.d1 e)) (if k≤0 then 11*k else -9*k) := by
   let A := e*d.d1 J+J*d.d1 e
-  have aa : 0≤p.ord A := a.resolve_left an
+  have aa : 0≤ p.ord A := a.resolve_left an
   have an0 : A≠0 := an
   have v4 := p.pow un 4
   have a7 := (a.power 7 (by decide)).weaken (m:=0) (by decide)

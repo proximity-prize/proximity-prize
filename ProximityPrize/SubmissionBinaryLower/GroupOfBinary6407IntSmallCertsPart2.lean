@@ -40,20 +40,20 @@ instance (k : Key) (r : Fin 5) : Decidable (coversGap k r) := inferInstanceAs (D
 
 def covered {n : ℕ} (key : Fin n → Key) (tag : Branch) (r : Fin 5) (finish : ℚ) :
     (current : ℚ) → List (Fin n) → Bool
-  | t, [] => decide (finish≤t)
+  | t, [] => decide (finish≤ t)
   | t, i::is => decide ((key i).branch=tag ∧ coversGap (key i) r ∧
-      0<(key i).cLoDen ∧ 0<(key i).cHiDen ∧ lo (key i)≤t ∧ t≤hi (key i)) &&
+      0<(key i).cLoDen ∧ 0<(key i).cHiDen ∧ lo (key i)≤ t ∧ t≤ hi (key i)) &&
       covered key tag r finish (hi (key i)) is
 
 theorem sound {n : ℕ} (key : Fin n → Key) (tag : Branch) (r : Fin 5) (finish start c : ℚ)
-    (ids : List (Fin n)) (h : covered key tag r finish start ids=true) (valid : c≤finish) (inRange : start<c) :
+    (ids : List (Fin n)) (h : covered key tag r finish start ids=true) (valid : c≤ finish) (inRange : start< c) :
     ∃ i : Fin n,(key i).branch=tag ∧ coversGap (key i) r ∧ 0<(key i).cLoDen ∧ 0<(key i).cHiDen ∧
-      lo (key i)≤c ∧ c≤hi (key i) := by
+      lo (key i)≤ c ∧ c≤ hi (key i) := by
   induction ids generalizing start with
   | nil => simp only [covered,decide_eq_true_eq] at h; linarith
   | cons i ids ih =>
     simp only [covered,Bool.and_eq_true,decide_eq_true_eq] at h
-    by_cases hit : c≤hi (key i)
+    by_cases hit : c≤ hi (key i)
     · exact ⟨i,h.1.1,h.1.2.1,h.1.2.2.1,h.1.2.2.2.1,h.1.2.2.2.2.1.trans inRange.le,hit⟩
     · exact ih (hi (key i)) h.2 (lt_of_not_ge hit)
 
@@ -215,7 +215,7 @@ local notation (priority := high) "X" => Polynomial.X
 def charge (d₂ dg d₁ r : ℕ) : ℕ :=
   if d₂=8 ∧ dg=8 ∧ d₁=9 then max (r-dg) (r%2) else r-dg
 
-theorem charge_eq_sub_of_ge (d₂ dg d₁ r : ℕ) (h : dg≤r) :
+theorem charge_eq_sub_of_ge (d₂ dg d₁ r : ℕ) (h : dg≤ r) :
     charge d₂ dg d₁ r = r-dg := by
   unfold charge
   split_ifs with shape
@@ -226,9 +226,9 @@ theorem charge_eq_sub_of_ge (d₂ dg d₁ r : ℕ) (h : dg≤r) :
     · omega
   · rfl
 
-theorem charge_grows (d₂ dg d₁ r₀ r₁ step : ℕ) (hr : r₀≤r₁) (hc : step=r₁-r₀)
-    (hinge : 0<step → dg≤r₀) :
-    charge d₂ dg d₁ r₀+step≤charge d₂ dg d₁ r₁ := by
+theorem charge_grows (d₂ dg d₁ r₀ r₁ step : ℕ) (hr : r₀≤ r₁) (hc : step=r₁-r₀)
+    (hinge : 0< step → dg≤ r₀) :
+    charge d₂ dg d₁ r₀+step≤ charge d₂ dg d₁ r₁ := by
   by_cases zero : step=0
   · have eq : r₀=r₁ := by omega
     rw [zero,add_zero,eq]
@@ -288,7 +288,7 @@ theorem leading_budget {F J : Type*} [Field F] [CharP F 2] [Fintype J] [Decidabl
       apply pow_dvd_leadingCoeff_of_biMultGE (x i) (y i) g _ _ rfl
       intro a b hab
       exact biMultGE_biMult _ _ _ a b (hab.trans_le (Nat.min_le_right _ _))
-  have wd : g.leadingCoeff.natDegree≤wdegBi w g-g.natDegree*w := by
+  have wd : g.leadingCoeff.natDegree≤ wdegBi w g-g.natDegree*w := by
     have hnz := leadingCoeff_ne_zero.mpr lc
     have h := (wdegBi_le_iff w _ g).mp le_rfl g.natDegree _ hnz
     omega
@@ -314,12 +314,12 @@ set_option maxHeartbeats 1000000
 The global weight bounds the range of even ordinate indices. -/
 def upper (w cap s : ℕ) (z : ℚ) : ℚ :=
   ∑ k ∈ Finset.range (s+1), ∑ r ∈ Finset.range 2,
-    if k+r≤s then ∑ b ∈ Finset.range (cap/(2*w)+1),
+    if k+r≤ s then ∑ b ∈ Finset.range (cap/(2*w)+1),
       max 0 ((z-((k*(w-1)+r*w+2*b*w : ℕ):ℚ))/2+1)
     else 0
 
-theorem upper_sound (w cap W s : ℕ) (z : ℚ) (hw : 0<w)
-    (hc : W≤cap) (hz : (W:ℚ)≤z) : (varsKerDExact w W s:ℚ)≤upper w cap s z := by
+theorem upper_sound (w cap W s : ℕ) (z : ℚ) (hw : 0< w)
+    (hc : W≤ cap) (hz : (W:ℚ)≤ z) : (varsKerDExact w W s:ℚ)≤ upper w cap s z := by
   unfold varsKerDExact upper
   rw [Nat.cast_sum]
   apply Finset.sum_le_sum
@@ -329,7 +329,7 @@ theorem upper_sound (w cap W s : ℕ) (z : ℚ) (hw : 0<w)
   intro r _
   split_ifs with span
   · set c := k*(w-1)+r*w
-    by_cases h : c≤W
+    by_cases h : c≤ W
     · simp only [h, ↓reduceIte]
       rw [←sum_parity_block_eq w (W-c) hw,Nat.cast_sum]
       have extend : Finset.range ((W-c)/(2*w)+1) ⊆ Finset.range (cap/(2*w)+1) :=
@@ -339,7 +339,7 @@ theorem upper_sound (w cap W s : ℕ) (z : ℚ) (hw : 0<w)
         exact le_max_left _ _))
       intro b hb
       have hb' : b≤(W-c)/(2*w) := Nat.lt_succ_iff.mp (Finset.mem_range.mp hb)
-      have hbw : 2*b*w≤W-c := by
+      have hbw : 2*b*w≤ W-c := by
         rw [show 2*b*w=b*(2*w) by ring]
         exact (Nat.mul_le_mul_right _ hb').trans (Nat.div_mul_le_self _ _)
       have div := Nat.div_mul_le_self (W-c-2*b*w) 2
@@ -353,7 +353,7 @@ theorem upper_sound (w cap W s : ℕ) (z : ℚ) (hw : 0<w)
       exact Finset.sum_nonneg (fun _ _ => le_max_left _ _)
   · simp
 
-private theorem hinge_convex (c x y t : ℚ) (h0 : 0≤t) (h1 : t≤1) :
+private theorem hinge_convex (c x y t : ℚ) (h0 : 0≤ t) (h1 : t≤1) :
     max 0 ((((1-t)*x+t*y)-c)/2+1) ≤
       (1-t)*max 0 ((x-c)/2+1)+t*max 0 ((y-c)/2+1) := by
   have nh : 0≤1-t := by linarith
@@ -363,7 +363,7 @@ private theorem hinge_convex (c x y t : ℚ) (h0 : 0≤t) (h1 : t≤1) :
     have hy := mul_le_mul_of_nonneg_left (le_max_right (0:ℚ) ((y-c)/2+1)) h0
     nlinarith only [hx,hy]
 
-theorem upper_convex (w cap s : ℕ) (x y t : ℚ) (h0 : 0≤t) (h1 : t≤1) :
+theorem upper_convex (w cap s : ℕ) (x y t : ℚ) (h0 : 0≤ t) (h1 : t≤1) :
     upper w cap s ((1-t)*x+t*y) ≤ (1-t)*upper w cap s x+t*upper w cap s y := by
   unfold upper
   simp only [Finset.mul_sum,←Finset.sum_add_distrib]
@@ -378,14 +378,14 @@ theorem upper_convex (w cap s : ℕ) (x y t : ℚ) (h0 : 0≤t) (h1 : t≤1) :
 
 def upperNum (w cap s : ℕ) (z den : ℤ) : ℤ :=
   4*w*den*(∑ k ∈ Finset.range (s+1), ∑ r ∈ Finset.range 2,
-    if k+r≤s then ∑ b ∈ Finset.range (cap/(2*w)+1),
+    if k+r≤ s then ∑ b ∈ Finset.range (cap/(2*w)+1),
       max 0 (z-((k*(w-1)+r*w+2*b*w : ℕ):ℤ)*den+2*den)
     else 0)
 
-theorem upperNum_eq (w cap s : ℕ) (z den : ℤ) (hw : 0<w) (hd : 0<den) :
+theorem upperNum_eq (w cap s : ℕ) (z den : ℤ) (hw : 0< w) (hd : 0< den) :
     (upperNum w cap s z den:ℚ)/((8*(w:ℤ)*den*den:ℤ):ℚ) = upper w cap s ((z:ℚ)/den) := by
-  have hq : (0:ℚ)<den := by exact_mod_cast hd
-  have qw : (0:ℚ)<w := by exact_mod_cast hw
+  have hq : (0:ℚ)< den := by exact_mod_cast hd
+  have qw : (0:ℚ)< w := by exact_mod_cast hw
   unfold upperNum upper
   push_cast
   rw [show ∀ a : ℚ, 4*(w:ℚ)*(den:ℚ)*a/(8*w*den*den)=a/(2*(den:ℚ)) from by
@@ -412,7 +412,7 @@ def upperSafe (w cap s : ℕ) (z : ℚ) := max 1 (upper w cap s z)
 def upperSafeNum (w cap s : ℕ) (z den : ℤ) :=
   max (8*(w:ℤ)*den*den) (upperNum w cap s z den)
 
-theorem upperSafe_convex (w cap s : ℕ) (x y t : ℚ) (h0 : 0≤t) (h1 : t≤1) :
+theorem upperSafe_convex (w cap s : ℕ) (x y t : ℚ) (h0 : 0≤ t) (h1 : t≤1) :
     upperSafe w cap s ((1-t)*x+t*y) ≤ (1-t)*upperSafe w cap s x+t*upperSafe w cap s y := by
   unfold upperSafe
   have hn := sub_nonneg.mpr h1
@@ -424,7 +424,7 @@ theorem upperSafe_convex (w cap s : ℕ) (x y t : ℚ) (h0 : 0≤t) (h1 : t≤1)
     have b := mul_le_mul_of_nonneg_left (le_max_right (1:ℚ) (upper w cap s y)) h0
     linarith only [upper_convex w cap s x y t h0 h1,a,b]
 
-theorem upperSafeNum_eq (w cap s : ℕ) (z den : ℤ) (hw : 0<w) (hd : 0<den) :
+theorem upperSafeNum_eq (w cap s : ℕ) (z den : ℤ) (hw : 0< w) (hd : 0< den) :
     (upperSafeNum w cap s z den:ℚ)/((8*(w:ℤ)*den*den:ℤ):ℚ) = upperSafe w cap s ((z:ℚ)/den) := by
   have pos : 0<((8*(w:ℤ)*den*den:ℤ):ℚ) := by positivity
   unfold upperSafeNum upperSafe
@@ -445,8 +445,8 @@ def vquotNum (d m s : ℕ) (cNum cDen : ℤ) : ℤ :=
       upperSafeNum wY W (s-d) ((W:ℤ)*cDen-cNum*wY) cDen
   else B6407IntFarkas.vquotNum d m s cNum cDen
 
-theorem vquotLbQ_ge_secant (d m s : ℕ) (hm : 0<m) {lo hi c : ℚ}
-    (hlo : lo≤c) (hhi : c≤hi) (hlt : lo<hi) :
+theorem vquotLbQ_ge_secant (d m s : ℕ) (hm : 0< m) {lo hi c : ℚ}
+    (hlo : lo≤ c) (hhi : c≤ hi) (hlt : lo< hi) :
     let t := (c-lo)/(hi-lo)
     (1-t)*vquotLbQ d m s lo+t*vquotLbQ d m s hi ≤ vquotLbQ d m s c := by
   intro t
@@ -454,11 +454,11 @@ theorem vquotLbQ_ge_secant (d m s : ℕ) (hm : 0<m) {lo hi c : ℚ}
   split_ifs
   · let W := 2*A*m-1
     let D : ℚ := (N:ℚ)*m*m
-    have npos : (0:ℚ)<N := by decide
-    have mpos : (0:ℚ)<m := by exact_mod_cast hm
-    have dpos : 0<D := by dsimp [D]; positivity
-    have hden : 0<hi-lo := sub_pos.mpr hlt
-    have ht0 : 0≤t := div_nonneg (sub_nonneg.mpr hlo) hden.le
+    have npos : (0:ℚ)< N := by decide
+    have mpos : (0:ℚ)< m := by exact_mod_cast hm
+    have dpos : 0< D := by dsimp [D]; positivity
+    have hden : 0< hi-lo := sub_pos.mpr hlt
+    have ht0 : 0≤ t := div_nonneg (sub_nonneg.mpr hlo) hden.le
     have ht1 : t≤1 := (div_le_one hden).mpr (sub_le_sub_right hhi lo)
     have hx : c=(1-t)*lo+t*hi := by dsimp [t]; field_simp [hden.ne']; ring
     have hW : ((W:ℚ)-c*wY)=(1-t)*((W:ℚ)-lo*wY)+t*((W:ℚ)-hi*wY) := by
@@ -473,8 +473,8 @@ theorem vquotLbQ_ge_secant (d m s : ℕ) (hm : 0<m) {lo hi c : ℚ}
     exact div_le_div_of_nonneg_right (sub_le_sub_left hconv _) dpos.le
   · exact B6407FarkasVerifier.vquotLbQ_ge_secant d m s hm hlo hhi hlt
 
-theorem vquotLbQ_le_exact (d m s WF : ℕ) (hm : 0<m) (hW : WF≤2*A*m-1)
-    {c : ℚ} (hc : c*wY≤WF) :
+theorem vquotLbQ_le_exact (d m s WF : ℕ) (hm : 0< m) (hW : WF≤2*A*m-1)
+    {c : ℚ} (hc : c*wY≤ WF) :
     vquotLbQ d m s c ≤
       ((varsKerDExact wY (2*A*m-1) s-varsKerDExact wY (2*A*m-1-WF) (s-d):ℕ):ℚ)/
         ((N:ℚ)*m*m) := by
@@ -485,14 +485,14 @@ theorem vquotLbQ_le_exact (d m s WF : ℕ) (hm : 0<m) (hW : WF≤2*A*m-1)
     have hup := upper_sound wY W (W-WF) (s-d) ((W:ℚ)-c*wY) (by decide) (Nat.sub_le _ _) sub_le
     have exact_cast : (varsKerDExact wY W s:ℚ)-(varsKerDExact wY (W-WF) (s-d):ℚ) ≤
         ((varsKerDExact wY W s-varsKerDExact wY (W-WF) (s-d):ℕ):ℚ) := by
-      by_cases h : varsKerDExact wY (W-WF) (s-d)≤varsKerDExact wY W s
+      by_cases h : varsKerDExact wY (W-WF) (s-d)≤ varsKerDExact wY W s
       · rw [Nat.cast_sub h]
       · rw [Nat.sub_eq_zero_of_le (le_of_not_ge h),Nat.cast_zero]
         exact sub_nonpos_of_le (by exact_mod_cast le_of_not_ge h)
     exact div_le_div_of_nonneg_right ((sub_le_sub_left (hup.trans (le_max_right (1:ℚ) _)) _).trans exact_cast) (by positivity)
   · exact B6407FarkasVerifier.vquotLbQ_le_exact d m s WF hm hW hc
 
-theorem vquotNum_div_eq (d m s : ℕ) (hm : 0<m) (cNum cDen : ℤ) (hDen : 0<cDen) :
+theorem vquotNum_div_eq (d m s : ℕ) (hm : 0< m) (cNum cDen : ℤ) (hDen : 0< cDen) :
     (vquotNum d m s cNum cDen:ℚ)/(B6407IntFarkas.vquotDen m cDen:ℚ)=
       vquotLbQ d m s ((cNum:ℚ)/cDen) := by
   unfold vquotNum vquotLbQ
@@ -500,10 +500,10 @@ theorem vquotNum_div_eq (d m s : ℕ) (hm : 0<m) (cNum cDen : ℤ) (hDen : 0<cDe
   · unfold B6407IntFarkas.vquotDen
     dsimp only
     let W := 2*A*m-1
-    have den : (0:ℚ)<cDen := by exact_mod_cast hDen
-    have wm : (0:ℚ)<wY := by decide
-    have nm : (0:ℚ)<N := by decide
-    have mm : (0:ℚ)<m := by exact_mod_cast hm
+    have den : (0:ℚ)< cDen := by exact_mod_cast hDen
+    have wm : (0:ℚ)< wY := by decide
+    have nm : (0:ℚ)< N := by decide
+    have mm : (0:ℚ)< m := by exact_mod_cast hm
     have hz : (W:ℚ)-(cNum:ℚ)/cDen*wY =
         ((((W:ℤ)*cDen-cNum*wY:ℤ):ℚ))/cDen := by
       push_cast

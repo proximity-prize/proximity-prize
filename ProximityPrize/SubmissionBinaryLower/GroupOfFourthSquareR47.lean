@@ -1,7 +1,10 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthShiftOrder47
+import ProximityPrize.SubmissionBinaryLower.PackOfFourthAbMiddle47
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthGHard47
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthVWidth47
 import ProximityPrize.SubmissionBinaryLower.GInput47
+import ProximityPrize.SubmissionBinaryLower.G48NVolume
+import ProximityPrize.SubmissionBinaryLower.G48NVariation
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthVDeg47
 
 -- Source unit FourthBandsProof47.lean
@@ -59,42 +62,61 @@ private theorem band_row (r:f.Rich) (z:K) (D:KerD45Data) (cap den mid:ℕ)
   rw [a,c]
   omega
 
-theorem GHard47.bands (h : f.GHard47) : Nonempty (f.Bands 306000 286000 286000) := by
+theorem GHard47.bands (h : f.GHard47) : Nonempty (f.Bands 306000 282000 282000) := by
   obtain ⟨_,_,r,w⟩ := h
   have rows (z:K) (hz:z∈S) :
       (f.a z).natDegree+r.l.natDegree≤306000 ∧ (f.b z).natDegree≤306000 ∧
       (f.c z).natDegree+r.l.natDegree≤4194300+306000 ∧
-      286000≤(denominator (f.a z)).natDegree ∧ 286000≤(f.b z).natDegree := by
+      282000≤(denominator (f.a z)).natDegree ∧ 282000≤(f.b z).natDegree := by
     obtain ⟨D,s,input,a,b,c,_,ld,_⟩ := w z hz
     obtain ⟨cap,_,_,wide⟩ := input.bound
-    exact band_row r z D _ _ _ a b c ld input.nonzero cap wide input.middle
+    exact band_row r z D _ _ _ a b c ld input.nonzero cap (by omega) ((by decide : 2097152+282000≤2097152+286000).trans input.middle)
   exact ⟨⟨r,fun z hz=>(rows z hz).1,fun z hz=>(rows z hz).2.1,fun z hz=>(rows z hz).2.2.1,
      fun z hz=>(rows z hz).2.2.2.1,fun z hz=>(rows z hz).2.2.2.2,by omega⟩⟩
 
+private theorem costden (t n m v d : ℤ)
+    (nn : 0≤ n) (mn : 0≤ m) (vn : 0≤ v)
+    (h : 2097163+11*v ≤ 7*t+8*(n+m))
+    (sh : 1000*t+1310*(2*n+m) ≤ 300469000+1195*v)
+    (no : ¬ 277832*1000000 ≤ 1000000*t+2411625*n+1205709*m-1110330*v-75537*d) :
+    19*(t+n+m)≤5*d+4251775 := by
+  push Not at no
+  linarith
+
 theorem AbHard47.bands (h : f.AbHard47) (hs:S.Nonempty) :
-    Nonempty (f.Bands 300560 296000 185000) := by
-  obtain ⟨_,_,r,w⟩ := h
+    ∃ k den, k≤303245 ∧ 288106≤ den ∧ 19*k≤5*den+4251775 ∧ Nonempty (f.Bands k den 173000) := by
+  obtain ⟨_,_,r,wf,w⟩ := h
+  let k := wf-5242874+r.l.natDegree
+  let den := max 288106 ((19*k+4)/5-850355)
   have rows (z:K) (hz:z∈S) :
-      (f.a z).natDegree+r.l.natDegree≤300560 ∧ (f.b z).natDegree≤300560 ∧
-      (f.c z).natDegree+r.l.natDegree≤4194300+300560 ∧
-      296000≤(denominator (f.a z)).natDegree ∧ 185000≤(f.b z).natDegree := by
-    obtain ⟨D,s,input,a,b,c,_,ld,_⟩ := w z hz
+      (f.a z).natDegree+r.l.natDegree≤ k ∧ (f.b z).natDegree≤ k ∧
+      (f.c z).natDegree+r.l.natDegree≤4194300+k ∧
+      den≤(denominator (f.a z)).natDegree ∧ 173000≤(f.b z).natDegree := by
+    obtain ⟨D,s,input,fw,a,b,c,_,ld,_⟩ := w z hz
     obtain ⟨cap,_,_,wide⟩ := input.narrow
-    obtain ⟨x,flat,bad,_,_,bn,small⟩ := input
+    obtain ⟨x,flat,bad,high,sh,bn,small⟩ := input
     have unpaid : ¬FourthRow47 D := by
       intro paid
       apply bad
       unfold CrossObjective6430
       right;right;right;right;right;right;right;right
       exact paid
-    exact band_row r z D _ _ _ a b c ld bn cap wide (x.ab_middle47 flat unpaid small)
-  refine ⟨⟨r,fun z hz=>(rows z hz).1,fun z hz=>(rows z hz).2.1,fun z hz=>(rows z hz).2.2.1,
-     fun z hz=>(rows z hz).2.2.2.1,fun z hz=>(rows z hz).2.2.2.2,?_⟩⟩
+    have lo := D.hWF_lo
+    unfold cost at high sh
+    norm_num [wY] at high sh lo
+    have price := costden ((D.W_F:ℤ)-5242874) D.n0 D.n1 D.n3 (denominator (D.gj 2)).natDegree
+      (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (by omega) (by omega) unpaid
+    exact band_row r z D _ _ _ a b c ld bn (by unfold k;omega)
+      (by unfold den k;omega) (x.ab_middle47 flat unpaid small)
   obtain ⟨z,hz⟩ := hs
-  obtain ⟨_,_,input,_,_,_,_,ld,_⟩ := w z hz
+  obtain ⟨D,s,input,fw,_,_,_,_,ld,_⟩ := w z hz
+  have cap := input.narrow
+  refine ⟨k,den,by unfold k;omega,by unfold den;omega,by unfold den;omega,
+    ⟨⟨r,fun z hz=>(rows z hz).1,fun z hz=>(rows z hz).2.1,fun z hz=>(rows z hz).2.2.1,
+     fun z hz=>(rows z hz).2.2.2.1,fun z hz=>(rows z hz).2.2.2.2,?_⟩⟩⟩
   intro _
   rw [ld]
-  exact input.narrow.2.1
+  exact cap.2.1
 end Family47
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
@@ -139,8 +161,8 @@ theorem lower47 (hq:q=1∨q=2) (hs : 100000001≤ S.card) (dep:f.Dependent)
     rcases choice with g|ab
     · obtain ⟨p⟩ := g.bands
       exact a.impossible p hq (by omega) wide (Or.inr ⟨rfl,rfl,rfl⟩)
-    obtain ⟨p⟩ := ab.bands (Finset.card_pos.mp (by omega))
-    exact a.impossible p hq (by omega) wide (Or.inl ⟨rfl,rfl,rfl⟩)
+    obtain ⟨k,den,hk,hd,hd2,⟨p⟩⟩ := ab.bands (Finset.card_pos.mp (by omega))
+    exact a.impossible p hq (by omega) wide (Or.inl ⟨hk,hd,hd2,rfl⟩)
   · refine ⟨U,sub,big,hard.restrict sub,wide.restrict sub,?_,lin⟩
     exact choice.imp (fun g => g.restrict sub) (fun ab => ab.restrict sub)
 end Family47
@@ -223,134 +245,12 @@ end UnitOfFourthReduction47
 
 -- Source unit FourthGVolume47.lean
 section UnitOfFourthGVolume47
-namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 
-open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
-open B6430Wall1R B6430Wall1Cuts BetaKernel.Table
-open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open scoped Classical BigOperators
-
-set_option autoImplicit false
-attribute [local irreducible] Ndom
-set_option maxHeartbeats 1400000
-set_option maxRecDepth 5500
-
-local notation "K" => BinaryIRSProfile.Field
-local notation "L" => AlgebraicClosure K
-local notation "E" => FractionRing K[X]
-local notation "EL" => FractionRing L[X]
-local notation "ext" => extend (algebraMap K L)
-
-variable {D : KerD45Data} {s : KerD45Syzygy D} {p q r : K[X]} {R T : E}
-variable {A : NativeAlphaData s p q R T}
-variable {B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
-
-set_option maxHeartbeats 42000000
-
-theorem g_volume47 {x : ℕ → ℚ} {z : ℚ} (row : DegreeRows x)
-    (hz : z ≤ x 8)
-    (short39 : 1000*x 1+1310*(2*x 4+x 5) ≤ 299825000+1195*x 6)
-    (tight42 : 1000*x 1+1317*(x 4+x 5) ≤ 301000000+1142*x 6)
-    (ri : wall1RowI x) (cor : wall1Correction x) (le : lossE x)
-    (ar : Grows45 (x 14) ((x 18 - x 19) / 2) (x 10) (x 17 + x 15 - x 19) (x 15 - 2 * x 19)
-      (x 4 + x 5) (x 5) (x 6))
-    (cheap : evenObjective47 x z < 277188) : 2*x 14 + 3*(x 15 - 2*x 19) + 2*x 4 + 2*x 5 ≤ 52000 := by
-  unfold evenObjective47 at cheap
-  have disj := cut_disjunction row
-  obtain ⟨n0, n1, n3, p8, p9, p10, p11, p12, p13, p14, p15, p16, p17, odd, _, _, _, s⟩ := row
-  unfold terminalSmall.Predicate0 at n0
-  unfold terminalSmall.Predicate1 at n1
-  unfold terminalSmall.Predicate2 at n3
-  unfold terminalSmall.Predicate8 at p8
-  unfold terminalSmall.Predicate9 at p9
-  unfold terminalSmall.Predicate10 at p10
-  unfold terminalSmall.Predicate11 at p11
-  unfold terminalSmall.Predicate12 at p12
-  unfold terminalSmall.Predicate13 at p13
-  unfold terminalSmall.Predicate14 at p14
-  unfold terminalSmall.Predicate15 at p15
-  unfold terminalSmall.Predicate16 at p16
-  unfold terminalSmall.Predicate17 at p17
-  unfold sRow qDegree at s
-  have r : 524288+4*x 6-x 14-x 10-3*(x 4+x 5) ≤ 0 := by linarith only [s, p14, n1]
-  have hzt : z ≤ x 1 := hz.trans p9
-  unfold wall1RowI qDegree uDegree yDegree at ri
-  unfold wall1Correction qDegree uDegree yDegree at cor
-  unfold lossE at le
-  rcases disj with cc | ⟨c, p, bb⟩
-  · cases ar <;> linarith
-  · unfold terminalSmall.Predicate33 at c
-    unfold terminalSmall.Predicate35 at p
-    cases ar <;> linarith
-
-end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 end UnitOfFourthGVolume47
 
 -- Source unit FourthGVariation47.lean
 section UnitOfFourthGVariation47
-namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 
-open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
-open B6430Wall1R B6430Wall1Cuts BetaKernel.Table
-open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open scoped Classical BigOperators
-
-set_option autoImplicit false
-attribute [local irreducible] Ndom
-set_option maxHeartbeats 1400000
-set_option maxRecDepth 5500
-
-local notation "K" => BinaryIRSProfile.Field
-local notation "L" => AlgebraicClosure K
-local notation "E" => FractionRing K[X]
-local notation "EL" => FractionRing L[X]
-local notation "ext" => extend (algebraMap K L)
-
-variable {D : KerD45Data} {s : KerD45Syzygy D} {p q r : K[X]} {R T : E}
-variable {A : NativeAlphaData s p q R T}
-variable {B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
-
-set_option maxHeartbeats 42000000
-
-theorem g_variation47 {x : ℕ → ℚ} {z : ℚ} (row : DegreeRows x)
-    (hz : z ≤ x 8)
-    (short39 : 1000*x 1+1310*(2*x 4+x 5) ≤ 299825000+1195*x 6)
-    (tight42 : 1000*x 1+1317*(x 4+x 5) ≤ 301000000+1142*x 6)
-    (ri : wall1RowI x) (cor : wall1Correction x) (le : lossE x)
-    (ar : Grows45 (x 14) ((x 18 - x 19) / 2) (x 10) (x 17 + x 15 - x 19) (x 15 - 2 * x 19)
-      (x 4 + x 5) (x 5) (x 6))
-    (cheap : evenObjective47 x z < 277188) : 2*x 10+4*(x 17+x 15-x 19)+x 14-5*(524288+(x 18-x 19)/2)+4*((x 18-x 19)/2)+10*(x 4+x 5)<0 := by
-  have b1 := g_bound47 row hz short39 tight42 ri cor le ar
-  have b2 := g_wide47 row hz short39 tight42 ri cor le ar cheap
-  unfold evenObjective47 at cheap
-  have disj := cut_disjunction row
-  obtain ⟨n0, n1, n3, p8, p9, p10, p11, p12, p13, p14, p15, p16, p17, odd, _, _, _, s⟩ := row
-  unfold terminalSmall.Predicate0 at n0
-  unfold terminalSmall.Predicate1 at n1
-  unfold terminalSmall.Predicate2 at n3
-  unfold terminalSmall.Predicate8 at p8
-  unfold terminalSmall.Predicate9 at p9
-  unfold terminalSmall.Predicate10 at p10
-  unfold terminalSmall.Predicate11 at p11
-  unfold terminalSmall.Predicate12 at p12
-  unfold terminalSmall.Predicate13 at p13
-  unfold terminalSmall.Predicate14 at p14
-  unfold terminalSmall.Predicate15 at p15
-  unfold terminalSmall.Predicate16 at p16
-  unfold terminalSmall.Predicate17 at p17
-  unfold sRow qDegree at s
-  have r : 524288+4*x 6-x 14-x 10-3*(x 4+x 5) ≤ 0 := by linarith only [s, p14, n1]
-  have hzt : z ≤ x 1 := hz.trans p9
-  unfold wall1RowI qDegree uDegree yDegree at ri
-  unfold wall1Correction qDegree uDegree yDegree at cor
-  unfold lossE at le
-  rcases disj with cc | ⟨c, p, bb⟩
-  · linarith
-  · unfold terminalSmall.Predicate33 at c
-    unfold terminalSmall.Predicate35 at p
-    linarith
-
-end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 end UnitOfFourthGVariation47
 
 -- Source unit FourthGRecord47.lean
@@ -398,7 +298,7 @@ structure GRecord47 {D : KerD45Data} (s : KerD45Syzygy D) where
   data : A.TerminalData B r
   variation : gterm47 A B<0
   volume : 2*spatialDegree R+3*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)+
-    2*(D.n0:ℤ)+2*(D.n1:ℤ) ≤ 52000
+    2*(D.n0:ℤ)+2*(D.n1:ℤ) ≤ 55000
 
 theorem grecord47 (unpaid : GInput47 s) : Nonempty (GRecord47 s) := by
   obtain ⟨p,q,r,R,T,A,B,input,On,gate,short39,tight42,bad⟩:=unpaid
@@ -433,29 +333,11 @@ theorem grecord47 (unpaid : GInput47 s) : Nonempty (GRecord47 s) := by
       push_cast at h₃ ⊢
       linarith only [h₃]
 
-  obtain ⟨ri,cor,le,proof⟩ := (terminal_leading_reduction47 input zero short39 tight42).resolve_left no
-  have cheap : evenObjective47 (terminalCoordinates A B r)
-      ((denominator (D.gj 2)).natDegree : ℚ) < 277188 :=
-    lt_of_not_ge (fun g => no (Or.inr (Or.inr g)))
+  obtain ⟨core,ar⟩:=core_leading48 input zero short39 tight42 no
   obtain ⟨data⟩ := A.native_terminal_data B input.p0 input.bn r input.p2 input.q2 input.r2
     input.Tn zero input.norm input.width
-  have rows := native_degree_rows data input
-  have hz := reduced_leading_coordinate (A := A) (B := B) (r := r)
-  have hshort : let x := terminalCoordinates A B r
-                1000*x 1+1310*(2*x 4+x 5) ≤ 299825000+1195*x 6 := by
-    have c := Int.cast_le (R:=ℚ).mpr short39
-    simp only [terminalCoordinates]
-    push_cast at c ⊢
-    exact c
-  have htight : let x := terminalCoordinates A B r
-                1000*x 1+1317*(x 4+x 5) ≤ 301000000+1142*x 6 := by
-    have c := Int.cast_le (R:=ℚ).mpr tight42
-    simp only [terminalCoordinates]
-    push_cast at c ⊢
-    exact c
-
-  have var := g_variation47 rows hz hshort htight ri cor le proof cheap
-  have vol := g_volume47 rows hz hshort htight ri cor le proof cheap
+  have var:=core.Variation ar
+  have vol:=core.Volume ar
   have cu := u_coordinate (A:=A) (B:=B) (r:=r)
   have cy := source_coordinate (A:=A) (B:=B) (r:=r)
   unfold uDegree yDegree at cu

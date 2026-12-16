@@ -32,24 +32,24 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
 
-noncomputable def exceptional {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (i : I) : Prop :=
+noncomputable def exceptional {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) (i : I) : Prop :=
   evalXAt (f.F.coeff 1) (BinaryIRSProfile.domain i)=0
 
-noncomputable def leading {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (i : I) : K[X] :=
+noncomputable def leading {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) (i : I) : K[X] :=
   (evalXAt (f.F.coeff 0) (BinaryIRSProfile.domain i)).leadingCoeff
 
-private theorem lower {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (i : I) (j : ℕ)
+private theorem lower {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) (i : I) (j : ℕ)
     (small : j<2*f.k i-1) :
     (ordinateHom (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) (f.F.coeff 0)).coeff j=0 ∧
       (ordinateHom (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) (f.F.coeff 1)).coeff j=0 := by
   let x := BinaryIRSProfile.domain i
   let y := linePow u₀ u₁ q i
-  have h := biOrdGE_sf0_sf1_of_twOrdGE (by decide : 0<wY) x y f.fc (f.ord i)
+  have h := biOrdGE_sf0_sf1_of_twOrdGE (by decide : 0< wY) x y f.fc (f.ord i)
   rw [←f.eq] at h
   rw [ordinate_coeff,ordinate_coeff]
   exact ⟨h.1 0 j (by simpa using small),h.2 0 j (by simpa using small)⟩
 
-theorem order_three_exceptional {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (i : I)
+theorem order_three_exceptional {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) (i : I)
     (three : f.k i=3) : exceptional f i := by
   let x := BinaryIRSProfile.domain i
   let y := linePow u₀ u₁ q i
@@ -67,19 +67,19 @@ theorem order_three_exceptional {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u�
     · exact coeff_eq_zero_of_natDegree_lt (degree.trans_lt (by omega))
   exact (taylor_eq_zero _ _).mp zg
 
-theorem leading_ne {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (i : I)
+theorem leading_ne {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) (i : I)
     (exception : exceptional f i) : leading f i≠0 := by
   have h := nonzero_slice (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i)
     f.F f.irreducible f.slope exception
   apply leadingCoeff_ne_zero.mpr
   exact fun z => h ((taylor_eq_zero _ _).mpr z)
 
-theorem leading_seed_cap {u₀ u₁ : I→K} {q H : ℕ} (f : Model u₀ u₁ q)
-    (height : mixed q f.F≤H) (i : I) : (leading f i).natDegree≤H := by
+theorem leading_seed_cap {u₀ u₁ : I→ K} {q H : ℕ} (f : Model u₀ u₁ q)
+    (height : mixed q f.F≤ H) (i : I) : (leading f i).natDegree≤ H := by
   let x := BinaryIRSProfile.domain i
   let g := evalXAt (f.F.coeff 0) x
   let b := (f.F.coeff 0).coeff g.natDegree
-  change g.leadingCoeff.natDegree≤H
+  change g.leadingCoeff.natDegree≤ H
   rw [←coeff_natDegree,show g.coeff g.natDegree=Polynomial.eval (C x) b by
     unfold g at ⊢
     simp only [evalXAt,coeff_map,Polynomial.coe_evalRingHom]
@@ -103,9 +103,9 @@ private theorem map_fibre {E : Type*} [Field E] (g : BiPoly (Polynomial E)) (x z
     (Polynomial.eval_map_apply (p:=g.coeff j) (evalRingHom z) (C x)).symm
 
 private theorem slope_cap (F : ContactPoly (Polynomial K)) (z : K) :
-    (evalZContact F z).natDegree≤F.natDegree := natDegree_map_le
+    (evalZContact F z).natDegree≤ F.natDegree := natDegree_map_le
 
-private theorem root_shift {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (i : I)
+private theorem root_shift {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) (i : I)
     (exception : exceptional f i) (z : K) (P : K[X])
     (van : evalContact (evalZContact f.F z) P=0) :
     (((ordinateHom (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) (f.F.coeff 0)).map (evalRingHom z))).eval
@@ -127,7 +127,7 @@ private theorem root_shift {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q)
   change ((taylor y (evalXAt (f.F.coeff 0) x)).map (evalRingHom z)).eval (P.eval x-y.eval z)=0
   simpa only [map_taylor,Polynomial.coe_evalRingHom,taylor_eval_sub] using h
 
-theorem tail_data {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (i : I)
+theorem tail_data {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) (i : I)
     (exception : exceptional f i) :
     ∃ T : Polynomial K[X], T.natDegree≤5-(2*f.k i-1) ∧ T.leadingCoeff=leading f i ∧
       ordinateHom (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) (f.F.coeff 0)
@@ -156,10 +156,10 @@ theorem tail_data {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (i : I)
     exact gl
   exact ⟨T,td,tL,eq⟩
 
-theorem tail_seed_cap {u₀ u₁ : I→K} {q H : ℕ} (f : Model u₀ u₁ q) (i : I)
-    (height : mixed q f.F≤H) (exception : exceptional f i) (T : Polynomial K[X])
+theorem tail_seed_cap {u₀ u₁ : I→ K} {q H : ℕ} (f : Model u₀ u₁ q) (i : I)
+    (height : mixed q f.F≤ H) (exception : exceptional f i) (T : Polynomial K[X])
     (tail : ordinateHom (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) (f.F.coeff 0)
-      =X^(2*f.k i-1)*T) (j : ℕ) : (T.coeff j).natDegree≤H := by
+      =X^(2*f.k i-1)*T) (j : ℕ) : (T.coeff j).natDegree≤ H := by
   let x := BinaryIRSProfile.domain i
   let y := linePow u₀ u₁ q i
   let g := ordinateHom x y (f.F.coeff 0)
@@ -171,14 +171,14 @@ theorem tail_seed_cap {u₀ u₁ : I→K} {q H : ℕ} (f : Model u₀ u₁ q) (i
     rw [hz,map_zero]
   have ep : (B6402PrimarySystem.localized x y f.fc).coeff 0=g.map Polynomial.C := by
     rw [localized_slice,←f.eq,linear_slice x y f.F f.slope.le,zero,Polynomial.map_zero,zero_mul,add_zero]
-  have support := B6402LocalInput.factor_series (by decide : 0<wY) x y
+  have support := B6402LocalInput.factor_series (by decide : 0< wY) x y
     (B6407HybridP64.linePow_natDegree_le u₀ u₁ q i) f.fc f.F f.eq height f.degree 0
   apply natDegree_le_iff_coeff_eq_zero.mpr
   intro a high
   by_contra hn
   have h3 : P64Found.c3 ((B6402PrimarySystem.localized x y f.fc).coeff 0) 0 (j+n) a≠0 := by
     rw [ep,P64Found.c3,coeff_map,coeff_C_zero,eq,coeff_X_pow_mul',
-      if_pos (by omega : n≤j+n),Nat.add_sub_cancel]
+      if_pos (by omega : n≤ j+n),Nat.add_sub_cancel]
     exact hn
   have sz := support.seed 0 (j+n) a h3
   simp only [one_mul,zero_mul,zero_add] at sz
@@ -186,7 +186,7 @@ theorem tail_seed_cap {u₀ u₁ : I→K} {q H : ℕ} (f : Model u₀ u₁ q) (i
 
 /-- Outside roots of the nonzero leading fibre coefficient, specialization
 gives a nonzero ordinate equation of degree at most 5 minus the local power. -/
-theorem ordinate_alternative {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (i : I)
+theorem ordinate_alternative {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) (i : I)
     (exception : exceptional f i) :
     ∃ T : Polynomial K[X], T.natDegree≤5-(2*f.k i-1) ∧ T.leadingCoeff=leading f i ∧
       ordinateHom (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) (f.F.coeff 0)=X^(2*f.k i-1)*T ∧
@@ -218,7 +218,7 @@ theorem ordinate_alternative {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ 
       simpa only [y,eval_linePow] using
         (mul_eq_zero.mp root).resolve_left (pow_ne_zero _ (sub_ne_zero.mpr fit)))
 
-theorem order_three_fits {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (i : I)
+theorem order_three_fits {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) (i : I)
     (three : f.k i=3) (z : K) (good : (leading f i).eval z≠0)
     (P : K[X]) (root : evalContact (evalZContact f.F z) P=0) :
     P.eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i := by
@@ -232,10 +232,10 @@ theorem order_three_fits {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (
   rw [identity,eval_C] at bad
   exact False.elim (nz (by rw [identity,bad,Polynomial.C_0]))
 
-theorem seed_union_bound {u₀ u₁ : I→K} {q H : ℕ} (f : Model u₀ u₁ q)
-    (height : mixed q f.F≤H) (sites : Finset I) (ex : ∀ i∈sites,exceptional f i)
+theorem seed_union_bound {u₀ u₁ : I→ K} {q H : ℕ} (f : Model u₀ u₁ q)
+    (height : mixed q f.F≤ H) (sites : Finset I) (ex : ∀ i∈sites,exceptional f i)
     (labels : Finset K) :
-    (sites.biUnion fun i => labels.filter fun z => (leading f i).eval z=0).card≤sites.card*H := by
+    (sites.biUnion fun i => labels.filter fun z => (leading f i).eval z=0).card≤ sites.card*H := by
   classical
   calc
     _ ≤ ∑ i∈sites,(labels.filter fun z => (leading f i).eval z=0).card := Finset.card_biUnion_le
@@ -271,12 +271,12 @@ parameter divides the substituted polynomial. The coefficient ring can
 include the ordinate and the seed. -/
 theorem local_tail_root {A R : Type*} [CommSemiring A] [CommSemiring R]
     (Q : Polynomial A) (phi : A→+*R) (x : R) (tail : A) (s : ℕ)
-    (root : x∣phi tail) (jet : ∀ l<s,tail^(s-l)∣Q.coeff l) :
+    (root : x∣phi tail) (jet : ∀ l< s,tail^(s-l)∣Q.coeff l) :
     x^s∣Q.eval₂ phi x := by
   rw [Polynomial.eval₂_eq_sum_range' _ (Nat.lt_succ_self Q.natDegree)]
   apply Finset.dvd_sum
   intro l _
-  by_cases low : l<s
+  by_cases low : l< s
   · have c : x^(s-l)∣phi (Q.coeff l) := by
       apply (pow_dvd_pow_of_dvd root _).trans
       simpa only [map_pow] using _root_.map_dvd phi (jet l low)
@@ -310,7 +310,7 @@ root multiplicity under specialization and substitution. -/
 theorem root_of_shifted_tail {K : Type*} [Field K] (G : BiPoly (Polynomial K)) (x z : K)
     (y P : K[X]) (T : Polynomial K[X]) (s : ℕ)
     (root : (T.map (evalRingHom z)).eval (P.eval x-y.eval z)=0)
-    (jet : ∀ l<s,T^(s-l)∣(Polynomial.Bivariate.swap (P64LineOrder.lineShift G x y)).coeff l) :
+    (jet : ∀ l< s,T^(s-l)∣(Polynomial.Bivariate.swap (P64LineOrder.lineShift G x y)).coeff l) :
     (X-C x)^s∣triEval G z P := by
   let V := P.comp (X+C x)-C (y.eval z)
   let phi : Polynomial K[X]→+*K[X] := eval₂RingHom (Polynomial.C.comp (evalRingHom z)) V
@@ -351,18 +351,18 @@ private theorem sum_on {I : Type*} [Fintype I] [DecidableEq I] (S : Finset I) (a
 /-- An interpolant with ordinary multiplicity at fits and tail multiplicity
 at the other exceptional sites captures every witness at the specified load. -/
 theorem capture {K I : Type*} [Field K] [Fintype I] [DecidableEq I]
-    (x : I↪K) (y : I→K[X]) (G : BiPoly (Polynomial K)) (z : K) (P : K[X])
+    (x : I↪K) (y : I→ K[X]) (G : BiPoly (Polynomial K)) (z : K) (P : K[X])
     (m s W : ℕ) (fit tailSites forcedSites : Finset I) (forced : forcedSites⊆fit)
-    (tails : I→Polynomial K[X])
+    (tails : I→ Polynomial K[X])
     (agreement : ∀ i∈fit,P.eval (x i)=(y i).eval z)
     (ord : ∀ i, P64LineOrder.OrdGE G (x i) (y i)
       (m+(if i∈tailSites then s else 0)+(if i∈forcedSites then 3*s else 0)))
-    (jets : ∀ i∈tailSites,∀ l<s,(tails i)^(s-l)∣
+    (jets : ∀ i∈tailSites,∀ l< s,(tails i)^(s-l)∣
       (Polynomial.Bivariate.swap (P64LineOrder.lineShift G (x i) (y i))).coeff l)
     (miss : ∀ i∈tailSites,i∉fit →
       ((tails i).map (evalRingHom z)).eval (P.eval (x i)-(y i).eval z)=0)
-    (degree : (triEval G z P).natDegree≤W)
-    (load : W<m*fit.card+s*(tailSites.card+3*forcedSites.card)) :
+    (degree : (triEval G z P).natDegree≤ W)
+    (load : W< m*fit.card+s*(tailSites.card+3*forcedSites.card)) :
     triEval G z P=0 := by
   classical
   by_contra ne
@@ -424,11 +424,11 @@ theorem column_count (w q W T d : ℕ) :
 
 variable {K : Type*} [Field K] [CharP K 2]
 
-noncomputable def poly {w q W T d : ℕ} (v : Columns w q W T d→K) : BiPoly (Polynomial K) :=
+noncomputable def poly {w q W T d : ℕ} (v : Columns w q W T d→ K) : BiPoly (Polynomial K) :=
   ∑ j : Fin (d+1),monomial j.val (B6407GradedTailBox.decode
     (D:=W-w*j.val) (H:=T-q*j.val) (fun i => v ⟨j,i⟩))
 
-private theorem poly_coeff {w q W T d : ℕ} (v : Columns w q W T d→K) (j : Fin (d+1)) :
+private theorem poly_coeff {w q W T d : ℕ} (v : Columns w q W T d→ K) (j : Fin (d+1)) :
     (poly v).coeff j.val=B6407GradedTailBox.decode (fun i => v ⟨j,i⟩) := by
   classical
   unfold poly
@@ -446,22 +446,22 @@ theorem poly_injective (w q W T d : ℕ) : Function.Injective (poly (K:=K) (w:=w
   rw [poly_coeff,poly_coeff] at e
   exact congrFun (B6407GradedTailBox.decode_injective _ _ e) i
 
-theorem poly_degree {w q W T d : ℕ} (v : Columns w q W T d→K) : (poly v).natDegree≤d := by
+theorem poly_degree {w q W T d : ℕ} (v : Columns w q W T d→ K) : (poly v).natDegree≤ d := by
   unfold poly
   apply natDegree_sum_le_of_forall_le
   intro j _
   exact (natDegree_monomial_le _).trans (Nat.lt_succ_iff.mp j.isLt)
 
-theorem poly_solve_degrees {w q W T d : ℕ} (v : Columns w q W T d→K) (spatial : w*d≤W) :
-    (∀ y x,(((poly v).coeff y).coeff x).natDegree≤T) ∧
-      (∀ y x,((poly v).coeff y).coeff x≠0 → x+w*y≤W) := by
-  have small (y x : ℕ) (h : y≤d) :
-      ((poly v).coeff y).natDegree≤W-w*y ∧ (((poly v).coeff y).coeff x).natDegree≤T-q*y := by
+theorem poly_solve_degrees {w q W T d : ℕ} (v : Columns w q W T d→ K) (spatial : w*d≤ W) :
+    (∀ y x,(((poly v).coeff y).coeff x).natDegree≤ T) ∧
+      (∀ y x,((poly v).coeff y).coeff x≠0 → x+w*y≤ W) := by
+  have small (y x : ℕ) (h : y≤ d) :
+      ((poly v).coeff y).natDegree≤ W-w*y ∧ (((poly v).coeff y).coeff x).natDegree≤ T-q*y := by
     let j : Fin (d+1) := ⟨y,by omega⟩
     have cap := B6407GradedTailBox.decode_box (D:=W-w*j.val) (H:=T-q*j.val) (fun i => v ⟨j,i⟩)
     rw [←poly_coeff v j] at cap
     exact ⟨cap.1,cap.2 x⟩
-  have large (y : ℕ) (h : d<y) : (poly v).coeff y=0 :=
+  have large (y : ℕ) (h : d< y) : (poly v).coeff y=0 :=
     coeff_eq_zero_of_natDegree_lt ((poly_degree v).trans_lt h)
   constructor
   · intro y x
@@ -469,13 +469,13 @@ theorem poly_solve_degrees {w q W T d : ℕ} (v : Columns w q W T d→K) (spatia
     · exact (small y x h).2.trans (Nat.sub_le ..)
     · simp [large y h]
   · intro y x ne
-    have h : y≤d := by by_contra r; exact ne (by simp [large y (by omega)])
-    have weight : w*y≤W := (Nat.mul_le_mul_left w h).trans spatial
+    have h : y≤ d := by by_contra r; exact ne (by simp [large y (by omega)])
+    have weight : w*y≤ W := (Nat.mul_le_mul_left w h).trans spatial
     have hd := (le_natDegree_of_ne_zero ne).trans (small y x h).1
     omega
 
 noncomputable def polyLinear (w q W T d : ℕ) :
-    (Columns w q W T d→K)→ₗ[K]BiPoly (Polynomial K) where
+    (Columns w q W T d→ K)→ₗ[K]BiPoly (Polynomial K) where
   toFun := poly
   map_add' a b := by
     simp only [poly,B6407GradedTailBox.decode,Pi.add_apply,map_add,Finset.sum_add_distrib]
@@ -483,8 +483,8 @@ noncomputable def polyLinear (w q W T d : ℕ) :
     simp only [poly,B6407GradedTailBox.decode,Pi.smul_apply,Finset.smul_sum,smul_monomial,RingHom.id_apply]
 
 private theorem shift_spatial_seed {D H : ℕ} (p : Polynomial K[X]) (b : InBox p D H) (x : K) (i : ℕ) :
-    ((p.comp (X+C (C x))).coeff i).natDegree≤H := by
-  change ((taylor (C x) p).coeff i).natDegree≤H
+    ((p.comp (X+C (C x))).coeff i).natDegree≤ H := by
+  change ((taylor (C x) p).coeff i).natDegree≤ H
   rw [p.as_sum_range,map_sum,Polynomial.finsetSum_coeff]
   apply natDegree_sum_le_of_forall_le
   intro j _
@@ -494,17 +494,17 @@ private theorem shift_spatial_seed {D H : ℕ} (p : Polynomial K[X]) (b : InBox 
     rw [←map_natCast (Polynomial.C : K→+*K[X]),←C_mul,natDegree_C]
   exact natDegree_mul_le.trans (by rw [r,add_zero]; exact b.2 j)
 
-private theorem shift_term_seed {w q W T d : ℕ} (v : Columns w q W T d→K)
-    (x : K) (y : K[X]) (hy : y.natDegree≤q) (seed : q*d≤T) (j : Fin (d+1)) (l i : ℕ) :
+private theorem shift_term_seed {w q W T d : ℕ} (v : Columns w q W T d→ K)
+    (x : K) (y : K[X]) (hy : y.natDegree≤ q) (seed : q*d≤ T) (j : Fin (d+1)) (l i : ℕ) :
     (((lineShiftHom x y) (monomial j.val (B6407GradedTailBox.decode
-      (D:=W-w*j.val) (H:=T-q*j.val) (fun k => v ⟨j,k⟩)))).coeff l |>.coeff i).natDegree≤T-q*l := by
+      (D:=W-w*j.val) (H:=T-q*j.val) (fun k => v ⟨j,k⟩)))).coeff l |>.coeff i).natDegree≤ T-q*l := by
   let g := B6407GradedTailBox.decode (D:=W-w*j.val) (H:=T-q*j.val) (fun k => v ⟨j,k⟩)
   have h : InBox g (W-w*j.val) (T-q*j.val) := B6407GradedTailBox.decode_box _
   rw [←C_mul_X_pow_eq_monomial,map_mul,map_pow,lineShiftHom_C,lineShiftHom_X,coeff_C_mul,coeff_X_add_C_pow]
   have cchoose (a : ℕ) : (a : Polynomial K[X])=C (C (a:K)) := by
     rw [map_natCast,map_natCast]
   rw [cchoose,←map_pow,←C_mul,coeff_mul_C]
-  by_cases high : j.val<l
+  by_cases high : j.val< l
   · rw [Nat.choose_eq_zero_of_lt high]
     simp
   have le := shift_spatial_seed g h x i
@@ -513,7 +513,7 @@ private theorem shift_term_seed {w q W T d : ℕ} (v : Columns w q W T d→K)
     rw [natDegree_C,add_zero]
     exact natDegree_pow_le.trans (Nat.mul_le_mul_left _ hy)
   apply natDegree_mul_le.trans
-  have jcap : q*j.val≤T := (Nat.mul_le_mul_left q (Nat.lt_succ_iff.mp j.isLt)).trans seed
+  have jcap : q*j.val≤ T := (Nat.mul_le_mul_left q (Nat.lt_succ_iff.mp j.isLt)).trans seed
   have sub := Nat.add_le_add le ye
   have eq : (T-q*j.val)+(j.val-l)*q=T-q*l := by
     rw [mul_comm (j.val-l),Nat.mul_sub_left_distrib]
@@ -521,9 +521,9 @@ private theorem shift_term_seed {w q W T d : ℕ} (v : Columns w q W T d→K)
     omega
   exact sub.trans eq.le
 
-theorem shifted_seed_cap {w q W T d : ℕ} (v : Columns w q W T d→K)
-    (x : K) (y : K[X]) (hy : y.natDegree≤q) (seed : q*d≤T) (l i : ℕ) :
-    ((((P64LineOrder.lineShift (poly v) x y).coeff l).coeff i)).natDegree≤T-q*l := by
+theorem shifted_seed_cap {w q W T d : ℕ} (v : Columns w q W T d→ K)
+    (x : K) (y : K[X]) (hy : y.natDegree≤ q) (seed : q*d≤ T) (l i : ℕ) :
+    ((((P64LineOrder.lineShift (poly v) x y).coeff l).coeff i)).natDegree≤ T-q*l := by
   rw [←lineShiftHom_apply,poly,map_sum,Polynomial.finsetSum_coeff,Polynomial.finsetSum_coeff]
   exact natDegree_sum_le_of_forall_le _ _ (fun j _ => shift_term_seed v x y hy seed j l i)
 
@@ -569,15 +569,15 @@ private theorem coeff_swap {R : Type*} [CommRing R] (P : Polynomial R[X]) (a b :
 
 variable {K : Type*} [Field K] [CharP K 2]
 
-private theorem shifted_degree {w q W T d : ℕ} (v : Columns w q W T d→K)
-    (x : K) (y : K[X]) : (P64LineOrder.lineShift (poly v) x y).natDegree≤d := by
-  change (((taylor (C y) (poly v)).map (Polynomial.compRingHom (X+C (C x))))).natDegree≤d
+private theorem shifted_degree {w q W T d : ℕ} (v : Columns w q W T d→ K)
+    (x : K) (y : K[X]) : (P64LineOrder.lineShift (poly v) x y).natDegree≤ d := by
+  change (((taylor (C y) (poly v)).map (Polynomial.compRingHom (X+C (C x))))).natDegree≤ d
   apply natDegree_map_le.trans
   rw [natDegree_taylor]
   exact poly_degree v
 
-theorem jet_box {w q W T d : ℕ} (v : Columns w q W T d→K)
-    (x : K) (y : K[X]) (hy : y.natDegree≤q) (hseed : q*d≤T) (l : ℕ) :
+theorem jet_box {w q W T d : ℕ} (v : Columns w q W T d→ K)
+    (x : K) (y : K[X]) (hy : y.natDegree≤ q) (hseed : q*d≤ T) (l : ℕ) :
     InBox ((Polynomial.Bivariate.swap (P64LineOrder.lineShift (poly v) x y)).coeff l) d T := by
   constructor
   · apply natDegree_le_iff_coeff_eq_zero.mpr
@@ -592,8 +592,8 @@ noncomputable def swappedShift (x : K) (y : K[X]) :
   ((Polynomial.Bivariate.swap (R:=Polynomial K)).toLinearMap.restrictScalars K).comp
     (P64C6Flat.lineShiftLM x y)
 
-theorem order_from_rows {w q W T d r : ℕ} (v : Columns w q W T d→K)
-    (x : K) (y : K[X]) (hy : y.natDegree≤q) (seed : q*d≤T)
+theorem order_from_rows {w q W T d r : ℕ} (v : Columns w q W T d→ K)
+    (x : K) (y : K[X]) (hy : y.natDegree≤ q) (seed : q*d≤ T)
     (zero : ∀ (j : Fin r) (i : Fin (r-j.val)) (a : Fin (T-q*j.val+1)),
       (((P64LineOrder.lineShift (poly v) x y).coeff j.val).coeff i.val).coeff a.val=0) :
     P64LineOrder.OrdGE (poly v) x y r := by
@@ -601,31 +601,31 @@ theorem order_from_rows {w q W T d r : ℕ} (v : Columns w q W T d→K)
   apply Polynomial.ext
   intro a
   rw [coeff_zero]
-  by_cases large : T-q*j<a
+  by_cases large : T-q*j< a
   · exact coeff_eq_zero_of_natDegree_lt ((shifted_seed_cap v x y hy seed j i).trans_lt large)
-  · have jn : j<r := by omega
-    have in' : i<r-j := by omega
-    have an : a<T-q*j+1 := by omega
+  · have jn : j< r := by omega
+    have in' : i< r-j := by omega
+    have an : a< T-q*j+1 := by omega
     exact zero ⟨j,jn⟩ ⟨i,in'⟩ ⟨a,an⟩
 
 /-- Existence of the graded ordinary interpolant with selected tail sites.
 The multiplicity function already includes the increases at exceptional
 fit sites and forced sites. -/
 theorem interpolate {I : Type*} [Fintype I] {w q W T d s H : ℕ}
-    (x : I→K) (y : I→K[X]) (hy : ∀ i,(y i).natDegree≤q) (r : I→ℕ)
-    (E : Finset I) (tail : I→Polynomial K[X])
+    (x : I→ K) (y : I→ K[X]) (hy : ∀ i,(y i).natDegree≤ q) (r : I→ℕ)
+    (E : Finset I) (tail : I→ Polynomial K[X])
     (nonzero : ∀ i∈E,tail i≠0)
     (bounded : ∀ i∈E,InBox (tail i) 2 H)
-    (span : w*d≤W) (seed : q*d≤T)
-    (width : 2*s≤d) (height : H*s≤T)
+    (span : w*d≤ W) (seed : q*d≤ T)
+    (width : 2*s≤ d) (height : H*s≤ T)
     (fee : Fintype.card (OrdRows r q T)+E.card*(∑ l : Fin s, (s - l.val))*(2*(T+1)+H*(d+1)) <
       Fintype.card (Columns w q W T d)) :
-    ∃ G : BiPoly (Polynomial K), G≠0 ∧ G.natDegree≤d ∧
-      (∀ j i,((G.coeff j).coeff i).natDegree≤T) ∧
-      (∀ z (P : K[X]),P.natDegree≤w → (triEval G z P).natDegree≤W) ∧
-      P64Caps.Weighted.weightedSupportDegree G w≤W ∧
+    ∃ G : BiPoly (Polynomial K), G≠0 ∧ G.natDegree≤ d ∧
+      (∀ j i,((G.coeff j).coeff i).natDegree≤ T) ∧
+      (∀ z (P : K[X]),P.natDegree≤ w → (triEval G z P).natDegree≤ W) ∧
+      P64Caps.Weighted.weightedSupportDegree G w≤ W ∧
       (∀ i,P64LineOrder.OrdGE G (x i) (y i) (r i)) ∧
-      ∀ i∈E,∀ l<s, (tail i)^(s-l)∣(Polynomial.Bivariate.swap (P64LineOrder.lineShift G (x i) (y i))).coeff l := by
+      ∀ i∈E,∀ l< s, (tail i)^(s-l)∣(Polynomial.Bivariate.swap (P64LineOrder.lineShift G (x i) (y i))).coeff l := by
   classical
   let C₀ := Columns w q W T d
   let R₀ := OrdRows r q T
@@ -635,23 +635,23 @@ theorem interpolate {I : Type*} [Fintype I] {w q W T d s H : ℕ}
   let sh (j : L) := H*b j
   let D (j : L) := d-dh j
   let ZH (j : L) := T-sh j
-  have bd (j : L) : dh j≤d := (Nat.mul_le_mul_left 2 (Nat.sub_le ..)).trans width
-  have bs (j : L) : sh j≤T := (Nat.mul_le_mul_left H (Nat.sub_le ..)).trans height
+  have bd (j : L) : dh j≤ d := (Nat.mul_le_mul_left 2 (Nat.sub_le ..)).trans width
+  have bs (j : L) : sh j≤ T := (Nat.mul_le_mul_left H (Nat.sub_le ..)).trans height
   have completeD (j : L) : D j+dh j=d := Nat.sub_add_cancel (bd j)
   have completeH (j : L) : ZH j+sh j=T := Nat.sub_add_cancel (bs j)
-  let shifted (i : I) : (C₀→K)→ₗ[K]BiPoly (Polynomial K) :=
+  let shifted (i : I) : (C₀→ K)→ₗ[K]BiPoly (Polynomial K) :=
     (P64C6Flat.lineShiftLM (x i) (y i)).comp (polyLinear w q W T d)
-  let O : (C₀→K)→ₗ[K](R₀→K) :=
+  let O : (C₀→ K)→ₗ[K](R₀→ K) :=
     { toFun := fun v ⟨i,j,k,a⟩ => (((shifted i v).coeff j.val).coeff k.val).coeff a.val
       map_add' := fun u v => by funext ⟨i,j,k,a⟩; simp [coeff_add]
       map_smul' := fun a v => by funext ⟨i,j,k,l⟩; simp [Polynomial.coeff_smul] }
-  let J (j : L) : (C₀→K)→ₗ[K]Polynomial K[X] :=
+  let J (j : L) : (C₀→ K)→ₗ[K]Polynomial K[X] :=
     ((Polynomial.lcoeff (Polynomial K[X]) j.2.val).restrictScalars K).comp
       ((swappedShift (x j.1) (y j.1)).comp (polyLinear w q W T d))
   let Q (j : L) := (tail j.1)^(b j)
   have qcap (j : L) : InBox (Q j) (dh j) (sh j) := by
     simpa only [Q,dh,sh,Nat.mul_comm 2,Nat.mul_comm H] using box_pow (bounded j.1 j.1.property) (b j)
-  have jq (j : L) (v : C₀→K) : InBox (J j v) (D j+dh j) (ZH j+sh j) := by
+  have jq (j : L) (v : C₀→ K) : InBox (J j v) (D j+dh j) (ZH j+sh j) := by
     rw [completeD,completeH]
     exact jet_box v (x j.1) (y j.1) (hy j.1) seed j.2.val
   have growth (j : L) :
@@ -674,7 +674,7 @@ theorem interpolate {I : Type*} [Fintype I] {w q W T d s H : ℕ}
     omega
   obtain ⟨v,vne,vord,vjets⟩ := exists_interpolant_with_tail_boxes O J Q D ZH dh sh
     (fun j => pow_ne_zero _ (nonzero _ j.1.property)) qcap jq sc
-  have pzero : poly (0 : C₀→K)=0 := (polyLinear w q W T d).map_zero
+  have pzero : poly (0 : C₀→ K)=0 := (polyLinear w q W T d).map_zero
   refine ⟨poly v,fun h => vne (poly_injective w q W T d (h.trans pzero.symm)),poly_degree v,
     (poly_solve_degrees v span).1, ?_, ?_, ?_, ?_⟩
   · intro z P hp

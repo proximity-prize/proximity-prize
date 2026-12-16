@@ -98,11 +98,11 @@ theorem TerminalData.fourth_error_identity (data : TerminalData A B r) :
   exact data.companion
 
 private theorem terminal_second_order_arithmetic (f y l : ℤ)
-    (sum : -l≤2*f+y) (yf : y≤1) (low : 0≤l) : -l≤f := by omega
+    (sum : -l≤2*f+y) (yf : y≤1) (low : 0≤ l) : -l≤ f := by omega
 
 theorem TerminalData.terminalD_order_lower (data : TerminalData A B r)
     (bn : D.gj 1≠0) (x : L) :
-    -squarePolarAllowance D x≤ord x (ext (A.terminalD B)) := by
+    -squarePolarAllowance D x≤ ord x (ext (A.terminalD B)) := by
   have f := (A.factor_orders bn x).1
   have sep := alphaY_separable (c:=C A.eta) B.coprime
   have y : ord x (ext (A.terminalY B))≤1 := by
@@ -115,13 +115,13 @@ theorem TerminalData.terminalD_order_lower (data : TerminalData A B r)
   have n := (_root_.map_ne_zero ext).mpr B.next_ne
   have ny := (_root_.map_ne_zero ext).mpr (A.terminalY_ne B)
   rw [q,ord_mul x (pow_ne_zero 2 n) ny,ord_pow x n] at f
-  have w : 0≤ord x (ext (A.terminalCross B)) := by
+  have w : 0≤ ord x (ext (A.terminalCross B)) := by
     have eq : A.terminalCross B=planeMap (C A.gamma*A.cross B) := by
       unfold terminalCross
       rw [map_mul]
     rw [eq,extended_polynomial_order]
     positivity
-  have low : 0≤squarePolarAllowance D x := by unfold squarePolarAllowance; split <;> decide
+  have low : 0≤ squarePolarAllowance D x := by unfold squarePolarAllowance; split <;> decide
   unfold terminalD
   rw [map_mul,ord_mul x n ((_root_.map_ne_zero ext).mpr data.terminalCross_ne)]
   have b := terminal_second_order_arithmetic _ _ _ f y low

@@ -345,7 +345,7 @@ theorem spatialDegree_pow {u : E} (un : u≠0) (n : ℕ) :
       rw [pow_succ,spatialDegree_mul (pow_ne_zero n un) un,ih,Nat.cast_succ,add_mul,one_mul]
 
 theorem spatialDegree_add_le {u v : E} (hn : u+v ≠ 0) :
-    spatialDegree (u+v)≤max (spatialDegree u) (spatialDegree v) := by
+    spatialDegree (u+v)≤ max (spatialDegree u) (spatialDegree v) := by
   have h := (_root_.map_ne_zero ratModel).mpr hn
   rw [map_add] at h
   simpa only [spatialDegree,map_add] using RatFunc.intDegree_add_le h
@@ -638,7 +638,7 @@ theorem beta_denominator_degree_links (M d e Mn : F[X]) (lam : F) (lam_ne : lam�
     (qId : q^2=ι (C lam)*f+ι M*O^2) (ratio : q/O=(ι d/ι e)^4)
     (Mdeg : M.natDegree=2097152) (Md : Mn.derivative=C lam*e^8)
     (dom : spatialDegree f < (M.natDegree : ℤ)+2*spatialDegree O) :
-    d.natDegree=262144+e.natDegree ∧ 8*e.natDegree+1≤Mn.natDegree ∧
+    d.natDegree=262144+e.natDegree ∧ 8*e.natDegree+1≤ Mn.natDegree ∧
       spatialDegree q=1048576+spatialDegree O := by
   have nz (p : F[X]) (pn : p≠0) : ι p≠0 := fun z => pn
     ((IsFractionRing.injective F[X] E) (by simpa using z))
@@ -654,7 +654,7 @@ theorem beta_denominator_degree_links (M d e Mn : F[X]) (lam : F) (lam_ne : lam�
   rw [spatialDegree_div qn on,spatialDegree_pow (div_ne_zero (nz _ dn) (nz _ en)) 4,
     spatialDegree_div (nz _ dn) (nz _ en),spatialDegree_algebraMap,spatialDegree_algebraMap] at de
   have dMn : Mn.derivative≠0 := by rw [Md]; exact mul_ne_zero (C_ne_zero.mpr lam_ne) (pow_ne_zero 8 en)
-  have mpos : 0<Mn.natDegree := Nat.pos_of_ne_zero (fun h => dMn (derivative_of_natDegree_zero h))
+  have mpos : 0< Mn.natDegree := Nat.pos_of_ne_zero (fun h => dMn (derivative_of_natDegree_zero h))
   have dv := natDegree_derivative_lt (ne_of_gt mpos)
   rw [Md,natDegree_mul (C_ne_zero.mpr lam_ne) (pow_ne_zero 8 en),natDegree_C,natDegree_pow,zero_add] at dv
   norm_num at qDeg de ⊢
@@ -690,7 +690,7 @@ theorem degree_of_quotient_derivative_square_root (p M : F[X]) (Mn : M≠0)
   obtain ⟨b,bn,sd,id⟩ := quotient_derivative_square_root_polynomial p M Mn g gn der
   have mn : ι M≠0 := fun e => Mn ((IsFractionRing.injective F[X] E) (by simpa using e))
   have bn' : ι b≠0 := fun e => bn ((IsFractionRing.injective F[X] E) (by simpa using e))
-  have root (x : F) (hx : x∈s) : 1≤b.rootMultiplicity x := by
+  have root (x : F) (hx : x∈s) : 1≤ b.rootMultiplicity x := by
     have ev := congrArg (eval x) sd
     rw [derivative_mul,eval_add,eval_mul,eval_mul,eval_pow,hp x hx,hm x hx,mul_zero,zero_mul,add_zero] at ev
     exact (rootMultiplicity_pos bn).mpr (sq_eq_zero_iff.mp ev.symm)

@@ -14,7 +14,7 @@ open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 
 private theorem threeSource {kind : TerminalSiteKind} {n : TerminalPointNumbers}
     (pr : TerminalPointRows kind n) (hx : kind.threeCredit=1) :
-    n.finalSource=(if 0<n.secondNumerator then 1 else 0) := by
+    n.finalSource=(if 0< n.secondNumerator then 1 else 0) := by
   apply pr.originY1
   cases kind <;> simp [TerminalSiteKind.threeCredit,TerminalSiteKind.isNode] at hx ⊢
 
@@ -60,7 +60,7 @@ private theorem zero_gap43 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
 namespace Point39
 
 def Range43 (t H : ℤ) : Prop :=
-  if t=0 then H=512 ∨ 1024≤H else if t= -512 then H=512 else if t= -1 then 32≤H else H=t
+  if t=0 then H=512 ∨ 1024≤ H else if t= -512 then H=512 else if t= -1 then 32≤ H else H=t
 
 def spec43 (k : FifthJet.Trial) : Spec :=
   match k with
@@ -70,29 +70,29 @@ def spec43 (k : FifthJet.Trial) : Spec :=
 
 structure Valid43 (t : ℤ) (d : Spec) (P : Weight) : Prop where
   zero : ∀ {K r w e v i a H c L xT yT b z : ℤ}, Point6435 K r w e v i a H 0 c L xT →
-    Range43 t H → 0≤b → b ≤ i → 4*v-3*i+b≤2*K-w → (i=1 → e=0) → 0≤z → (t= -512 → z=0) →
-    H%16=0 → w≤r+i → (e=1 → w<r) → (w<0 → -w≤K) → (v=1 → e=0 ∧ 2≤r ∧ w≤0 ∧ (w<0 → 1-w≤K)) →
-    Zero d H (K-r+w) z L xT yT → 0≤P.localPrice K r w 0 e c L xT yT z v i b 0
+    Range43 t H → 0≤ b → b ≤ i → 4*v-3*i+b≤2*K-w → (i=1 → e=0) → 0≤ z → (t= -512 → z=0) →
+    H%16=0 → w≤ r+i → (e=1 → w< r) → (w<0 → -w≤ K) → (v=1 → e=0 ∧ 2≤ r ∧ w≤0 ∧ (w<0 → 1-w≤ K)) →
+    Zero d H (K-r+w) z L xT yT → 0≤ P.localPrice K r w 0 e c L xT yT z v i b 0
   far : ∀ {K r w G e v i a H c L xT yT b z : ℤ}, Point6435 K r w e v i a H G c L xT →
-    Range43 t H → 0≤b → b ≤ i → 4*v-3*i+b≤2*K-w → (i=1 → e=1) → (v=1 → e=1) → 0≤z → 16∣H → H≤G → w≤r →
-    (2*G-i≤r ∨ 2*G+a≤w+r) →
-    (4*(K-r+w)≤H ∨ (4*(K-r+w)=2*H ∧ 0≤L) ∨ 3*H≤4*(K-r+w)) →
-    d.low*H+d.penalty*min 0 (4*(K-r+w))≤yT →
-    0≤P.localPrice K r w G e c L xT yT z v i b e
+    Range43 t H → 0≤ b → b ≤ i → 4*v-3*i+b≤2*K-w → (i=1 → e=1) → (v=1 → e=1) → 0≤ z → 16∣H → H≤ G → w≤ r →
+    (2*G-i≤ r ∨ 2*G+a≤ w+r) →
+    (4*(K-r+w)≤ H ∨ (4*(K-r+w)=2*H ∧ 0≤ L) ∨ 3*H≤4*(K-r+w)) →
+    d.low*H+d.penalty*min 0 (4*(K-r+w))≤ yT →
+    0≤ P.localPrice K r w G e c L xT yT z v i b e
   near : ∀ {K r w G e v i a H c L xT yT b z : ℤ}, Point6435 K r w e v i a H G c L xT →
-    Range43 t H → 0≤b → b ≤ i → 4*v-3*i+b≤2*K-w → (i=1 → e=1) → 0≤z →
-    (G=H ∨ (G=2*H ∧ c=G) ∨ (3*H≤G ∧ 2*G≤3*c)) →
-    K=r-w → 3*w≤2*r+3*i-4*v → (16∣H ∧ (v=1 → 2≤r ∧ e=1)) → 0≤L → -H≤xT →
-    Near d G H a r w i L xT yT → 0≤P.localPrice K r w G e c L xT yT z v i b e
+    Range43 t H → 0≤ b → b ≤ i → 4*v-3*i+b≤2*K-w → (i=1 → e=1) → 0≤ z →
+    (G=H ∨ (G=2*H ∧ c=G) ∨ (3*H≤ G ∧ 2*G≤3*c)) →
+    K=r-w → 3*w≤2*r+3*i-4*v → (16∣H ∧ (v=1 → 2≤ r ∧ e=1)) → 0≤ L → -H≤ xT →
+    Near d G H a r w i L xT yT → 0≤ P.localPrice K r w G e c L xT yT z v i b e
   main : ∀ {K r w G e v i a H c L xT yT b z : ℤ}, Point6435 K r w e v i a H G c L xT →
-    Range43 t H → 0≤b → b ≤ i → 4*v-3*i+b≤2*K-w → (i=1 → e=1) → (v=1 → e=1) → 0≤z →
-    (G=H ∨ (G=2*H ∧ c=G) ∨ (G=3*H ∧ 2*G≤3*c) ∨ (4*H≤G ∧ 4*H≤c ∧ G-H≤c)) →
-    r<w → w=2*G+a-r → w≤2*r+i-4*v → 5*w≤4*G+4*r-2*e+5*i+2 →
-    (2*H≤G → d.rest*H≤yT) →
-    (G=2*H → 4*(K-r+w)≤9*H ∨ (4*(K-r+w)=10*H ∧ 0≤L) ∨ 11*H≤4*(K-r+w)) →
-    (G=3*H → (4*(K-r+w)≤15*H ∧ (4*(K-r+w)≤14*H ∨ 4*(K-r+w)=15*H)) ∨ (4*(K-r+w)=16*H ∧ 0≤L ∧ -H≤xT) ∨ 17*H≤4*(K-r+w)) →
+    Range43 t H → 0≤ b → b ≤ i → 4*v-3*i+b≤2*K-w → (i=1 → e=1) → (v=1 → e=1) → 0≤ z →
+    (G=H ∨ (G=2*H ∧ c=G) ∨ (G=3*H ∧ 2*G≤3*c) ∨ (4*H≤ G ∧ 4*H≤ c ∧ G-H≤ c)) →
+    r< w → w=2*G+a-r → w≤2*r+i-4*v → 5*w≤4*G+4*r-2*e+5*i+2 →
+    (2*H≤ G → d.rest*H≤ yT) →
+    (G=2*H → 4*(K-r+w)≤9*H ∨ (4*(K-r+w)=10*H ∧ 0≤ L) ∨ 11*H≤4*(K-r+w)) →
+    (G=3*H → (4*(K-r+w)≤15*H ∧ (4*(K-r+w)≤14*H ∨ 4*(K-r+w)=15*H)) ∨ (4*(K-r+w)=16*H ∧ 0≤ L ∧ -H≤ xT) ∨ 17*H≤4*(K-r+w)) →
     (G=H → Main d H (K-r+w) L xT yT) →
-    0≤P.localPrice K r w G e c L xT yT z v i b e
+    0≤ P.localPrice K r w G e c L xT yT z v i b e
 
 end Point39
 
@@ -122,19 +122,19 @@ theorem Point39.apply43 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
     FifthJet.Local d (G/H) b 0 (Λ/H) V →
     (0 < n.secondDenominator → 0 ≤ V) →
     FifthJet.Trial.Higher42 k (G/H) b 0 S →
-    (k=.psi → G/H=0 → 0<n.secondDenominator → min 0 b≤S) →
+    (k=.psi → G/H=0 → 0< n.secondDenominator → min 0 b≤ S) →
     (0 < G → 0 < n.leading + 2 * G - w - r → 0 < G + n.firstDenominator - n.crossPolynomial →
       b = 0 ∧ ∃ ν : ℤ, 0 < ν ∧
         4 * min (n.leading + 2 * G - w - r) (G + n.firstDenominator - n.crossPolynomial) ≤ H * ν ∧
         H * (ν - ν % 2) ≤ Λ ∧ ν - 2 ≤ h ∧ (4 ≤ ν → 3 ≤ h) ∧
         FifthJet.Local d (G/H) b ν (Λ/H) V ∧ FifthJet.Trial.Higher42 k (G/H) b ν S) →
-    0 ≤ P.score K r w G e c Λ (H*h) (H*V) n.secondDenominator v δ bc (if 0<G then e else 0) (H*S) := by
+    0 ≤ P.score K r w G e c Λ (H*h) (H*V) n.secondDenominator v δ bc (if 0< G then e else 0) (H*S) := by
   intro H r w δ v G K e hGdiv hzdiv hc hb hL hL0 hh hh0 hh4 hh1 hp old pole fresh strong hnear
   let spec := spec43 k
   let τ := S
   have eq : P.score K r w G e c Λ (H*h) (H*V) n.secondDenominator v δ bc
-      (if 0<G then e else 0) (H*S) = P.localPrice K r w G e c Λ (H*h) (H*τ)
-      n.secondDenominator v δ bc (if 0<G then e else 0) := by
+      (if 0< G then e else 0) (H*S) = P.localPrice K r w G e c Λ (H*h) (H*τ)
+      n.secondDenominator v δ bc (if 0< G then e else 0) := by
     unfold Weight.score Weight.localPrice τ
     rw [pzero]
     ring
@@ -200,10 +200,10 @@ theorem Point39.apply43 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
   have ve44 : v=1 → e=1 := by
     intro hx
     have hY := threeSource pr hx
-    change 0<n.secondNumerator at gp
+    change 0< n.secondNumerator at gp
     rw [ite_eq_left gp] at hY
     exact hY
-  have far : w≤r → (2*G-δ≤r ∨ 2*G+n.leading≤w+r) →
+  have far : w≤ r → (2*G-δ≤ r ∨ 2*G+n.leading≤ w+r) →
       0 ≤ P.localPrice K r w G e c Λ (H*h) (H*τ) n.secondDenominator v δ bc e := by
     intro hw ca
     have py := far_parity6438 (K:=K) (r:=r) (w:=w) hH (by linarith only [hb,zz]) hL0
@@ -234,7 +234,7 @@ theorem Point39.apply43 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
       linarith only [pr.source_lower,pr.first_denominator_nonneg,hr,hMin]
     have hhL : 0 ≤ Λ := hL0 (by rw [hb0]; decide)
     have hhX : -H ≤ H*h := by nlinarith only [hH,hh4 (by rw [hb0]; exact dvd_zero 4)]
-    have haG : G=H ∨ (G=2*H ∧ c=G) ∨ (3*H≤G ∧ 2*G≤3*c) := by
+    have haG : G=H ∨ (G=2*H ∧ c=G) ∨ (3*H≤ G ∧ 2*G≤3*c) := by
       rcases hm with hs'|hs'|hs'|hs'
       · exact .inl hs'
       · exact .inr (.inl hs')
@@ -244,7 +244,7 @@ theorem Point39.apply43 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
     have src3 : v=1 → e=1 := by
       intro hx
       have hY := threeSource pr hx
-      change 0<n.secondNumerator at gp
+      change 0< n.secondNumerator at gp
       rw [ite_eq_left gp] at hY
       exact hY
     exact val.near q range bc0 bci so' he' hz haG hkw h3w ⟨h16,fun h => ⟨hv3 h,src3 h⟩⟩ hhL hhX nw
@@ -256,15 +256,15 @@ theorem Point39.apply43 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
     have hw' : r < w := lt_of_not_ge hw
     have ht0 : 0 ≤ K-r+w := by clear * - hw' hK hi; omega
     have tm := costMainMult37 hH ht hL0 hh4
-    have m2 : 2*H≤G → spec.rest*H ≤ H*τ := by
+    have m2 : 2*H≤ G → spec.rest*H ≤ H*τ := by
       intro mg
-      have mt : 2 ≤ G/H := (Int.le_ediv_iff_mul_le (by clear * - hH; omega : 0<H)).mpr mg
+      have mt : 2 ≤ G/H := (Int.le_ediv_iff_mul_le (by clear * - hH; omega : 0< H)).mpr mg
       have bt : 0 ≤ b := by by_contra! h'; nlinarith only [ht,ht0,h',hH]
       nlinarith only [lp.mult mt bt,hH]
     have ch : G-H ≤ c := by
       have m0 : (G/H)%2≤1 := by clear * - hH; omega
       nlinarith only [hc,hH,m0]
-    have hm' : G=H ∨ (G=2*H ∧ c=G) ∨ (G=3*H ∧ 2*G≤3*c) ∨ (4*H≤G ∧ 4*H≤c ∧ G-H≤c) := by
+    have hm' : G=H ∨ (G=2*H ∧ c=G) ∨ (G=3*H ∧ 2*G≤3*c) ∨ (4*H≤ G ∧ 4*H≤ c ∧ G-H≤ c) := by
       rcases hm with hs'|hs'|hs'|hs'
       · exact .inl hs'
       · exact .inr (.inl hs')

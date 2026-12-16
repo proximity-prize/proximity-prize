@@ -14,7 +14,7 @@ open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 
 private theorem threeSource {kind : TerminalSiteKind} {n : TerminalPointNumbers}
     (pr : TerminalPointRows kind n) (hx : kind.threeCredit=1) :
-    n.finalSource=(if 0<n.secondNumerator then 1 else 0) := by
+    n.finalSource=(if 0< n.secondNumerator then 1 else 0) := by
   apply pr.originY1
   cases kind <;> simp [TerminalSiteKind.threeCredit,TerminalSiteKind.isNode] at hx ⊢
 
@@ -37,7 +37,7 @@ def Point39.Ready (t : Point39.Window) (d : FifthJet.Branch) (m : Method)
     (k : FifthJet.Trial) : Prop :=
   let P := table t d m
   P=⟨0,0,0,0,0,0,0,0,0,0,0,0,0,0,0⟩ ∨ ∃ q : Spec, Valid t q P ∧
-  ∀ (V S H G b L z : ℤ), (0<z → 0≤V) → (k=.psi → G/H=0 → 0<z → min 0 b≤S) → ∃ y : ℤ,
+  ∀ (V S H G b L z : ℤ), (0< z → 0≤ V) → (k=.psi → G/H=0 → 0< z → min 0 b≤ S) → ∃ y : ℤ,
     (∀ K r w e c χ v i bc J : ℤ, P.score K r w G e c L χ (H*V) z v i bc J (H*S) =
        P.localPrice K r w G e c L χ (H*y) z v i bc J) ∧
     ∀ ν : ℤ, FifthJet.Local d (G/H) b ν (L/H) V →
@@ -69,13 +69,13 @@ theorem Point39.apply39 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
     FifthJet.Local d (G/H) b 0 (Λ/H) V →
     (0 < n.secondDenominator → 0 ≤ V) →
     FifthJet.Trial.Higher42 k (G/H) b 0 S →
-    (k=.psi → G/H=0 → 0<n.secondDenominator → min 0 b≤S) →
+    (k=.psi → G/H=0 → 0< n.secondDenominator → min 0 b≤ S) →
     (0 < G → 0 < n.leading + 2 * G - w - r → 0 < G + n.firstDenominator - n.crossPolynomial →
       b = 0 ∧ ∃ ν : ℤ, 0 < ν ∧
         4 * min (n.leading + 2 * G - w - r) (G + n.firstDenominator - n.crossPolynomial) ≤ H * ν ∧
         H * (ν - ν % 2) ≤ Λ ∧ ν - 2 ≤ h ∧ (4 ≤ ν → 3 ≤ h) ∧
         FifthJet.Local d (G/H) b ν (Λ/H) V ∧ FifthJet.Trial.Higher42 k (G/H) b ν S) →
-    0 ≤ (Point39.table t d m).score K r w G e c Λ (H*h) (H*V) n.secondDenominator v δ bc (if 0<G then e else 0) (H*S) := by
+    0 ≤ (Point39.table t d m).score K r w G e c Λ (H*h) (H*V) n.secondDenominator v δ bc (if 0< G then e else 0) (H*S) := by
   intro H r w δ v G K e hGdiv hzdiv hc hb hL hL0 hh hh0 hh4 hh1 hp old pole fresh strong hnear
   rcases ready with zero|⟨spec,val,facts⟩
   · rw [zero]; simp [Weight.score]
@@ -132,7 +132,7 @@ theorem Point39.apply39 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
   have hm := charge37 hH hGdiv hc hgh
   rw [if_pos gp]
   have he' := src gp
-  have far : w≤r → (2*G-δ≤r ∨ 2*G+n.leading≤w+r) →
+  have far : w≤ r → (2*G-δ≤ r ∨ 2*G+n.leading≤ w+r) →
       0 ≤ (table t d m).localPrice K r w G e c Λ (H*h) (H*τ) n.secondDenominator v δ bc e := by
     intro hw ca
     have py := far_parity6438 (K:=K) (r:=r) (w:=w) hH (by linarith only [hb,zz]) hL0
@@ -163,7 +163,7 @@ theorem Point39.apply39 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
       linarith only [pr.source_lower,pr.first_denominator_nonneg,hr,hMin]
     have hhL : 0 ≤ Λ := hL0 (by rw [hb0]; decide)
     have hhX : -H ≤ H*h := by nlinarith only [hH,hh4 (by rw [hb0]; exact dvd_zero 4)]
-    have haG : G=H ∨ (G=2*H ∧ c=G) ∨ (3*H≤G ∧ 2*G≤3*c) := by
+    have haG : G=H ∨ (G=2*H ∧ c=G) ∨ (3*H≤ G ∧ 2*G≤3*c) := by
       rcases hm with hs'|hs'|hs'|hs'
       · exact .inl hs'
       · exact .inr (.inl hs')
@@ -173,7 +173,7 @@ theorem Point39.apply39 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
     have src3 : v=1 → e=1 := by
       intro hx
       have hY := threeSource pr hx
-      change 0<n.secondNumerator at gp
+      change 0< n.secondNumerator at gp
       rw [ite_eq_left gp] at hY
       exact hY
     exact val.near q range bc0 bci so' he' hz haG hkw h3w ⟨h16,fun h => ⟨hv3 h,src3 h⟩⟩ hhL hhX nw
@@ -185,15 +185,15 @@ theorem Point39.apply39 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
     have hw' : r < w := lt_of_not_ge hw
     have ht0 : 0 ≤ K-r+w := by clear * - hw' hK hi; omega
     have tm := costMainMult37 hH ht hL0 hh4
-    have m2 : 2*H≤G → spec.rest*H ≤ H*τ := by
+    have m2 : 2*H≤ G → spec.rest*H ≤ H*τ := by
       intro mg
-      have mt : 2 ≤ G/H := (Int.le_ediv_iff_mul_le (by clear * - hH; omega : 0<H)).mpr mg
+      have mt : 2 ≤ G/H := (Int.le_ediv_iff_mul_le (by clear * - hH; omega : 0< H)).mpr mg
       have bt : 0 ≤ b := by by_contra! h'; nlinarith only [ht,ht0,h',hH]
       nlinarith only [lp.mult mt bt,hH]
     have ch : G-H ≤ c := by
       have m0 : (G/H)%2≤1 := by clear * - hH; omega
       nlinarith only [hc,hH,m0]
-    have hm' : G=H ∨ (G=2*H ∧ c=G) ∨ (G=3*H ∧ 2*G≤3*c) ∨ (4*H≤G ∧ 4*H≤c ∧ G-H≤c) := by
+    have hm' : G=H ∨ (G=2*H ∧ c=G) ∨ (G=3*H ∧ 2*G≤3*c) ∨ (4*H≤ G ∧ 4*H≤ c ∧ G-H≤ c) := by
       rcases hm with hs'|hs'|hs'|hs'
       · exact .inl hs'
       · exact .inr (.inl hs')

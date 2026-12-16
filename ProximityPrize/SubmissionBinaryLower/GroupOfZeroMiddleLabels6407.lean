@@ -46,7 +46,7 @@ theorem factor_cap (r : F) (P : PP R) (lin : P.natDegree=1)
         simp [coeff_mul_X]
       · rw [baseCoeff]
         simp [coeff_mul_X]
-      · rw [coeff_eq_zero_of_natDegree_lt (by omega : (baseChange (F:=F) P).natDegree<k+2)]
+      · rw [coeff_eq_zero_of_natDegree_lt (by omega : (baseChange (F:=F) P).natDegree< k+2)]
         simp [coeff_mul_X]
     change taylor (C r*X) (baseChange (F:=F) P)=_
     rw [shape]
@@ -165,7 +165,7 @@ theorem factor_shear_of_reduction (P : CP K) (q w : ℕ)
     (f0 : (P.coeff 0).natDegree≤5) (f1 : (P.coeff 1).natDegree=4)
     (d : R K) (reduced : IsReduced ((P.coeff 1).coeff 4) d) :
     (changedOrdinate (shearRatio d) P).natDegree=4 ∧
-      d.natDegree+4*w+(w-1)≤wdeg w P ∧ seedDegree d+5*q≤mixed q P := by
+      d.natDegree+4*w+(w-1)≤ wdeg w P ∧ seedDegree d+5*q≤ mixed q P := by
   let a := (P.coeff 1).coeff 4
   have an : a≠0 := by
     change (P.coeff 1).coeff 4≠0
@@ -191,16 +191,16 @@ theorem factor_shear_of_reduction (P : CP K) (q w : ℕ)
     exact CharTwo.add_self_eq_zero _
   · have z : a.coeff a.natDegree≠0 := by rw [coeff_natDegree]; exact leadingCoeff_ne_zero.mpr an
     have wt := (wdeg_le_iff w _ P).mp le_rfl 1 4 a.natDegree z
-    have da : d.natDegree≤a.natDegree := natDegree_le_of_dvd ⟨g,ad.trans (mul_comm _ _)⟩ an
+    have da : d.natDegree≤ a.natDegree := natDegree_le_of_dvd ⟨g,ad.trans (mul_comm _ _)⟩ an
     omega
-  · have low : 5*q≤mixed q P := quartic_lower q P f1
-    have bd : seedDegree a≤mixed q P-5*q := by
+  · have low : 5*q≤ mixed q P := quartic_lower q P f1
+    have bd : seedDegree a≤ mixed q P-5*q := by
       apply (seedDegree_le _ _).mpr
       intro i
       by_cases e : a.coeff i=0
       · simp [e]
       · have v := (mixed_le_iff q _ P).mp le_rfl 1 4 i e
-        change (a.coeff i).natDegree+q*(4+1)≤mixed q P at v
+        change (a.coeff i).natDegree+q*(4+1)≤ mixed q P at v
         omega
     rw [ad,seedDegree_mul gn dn] at bd
     omega
@@ -349,7 +349,7 @@ private theorem sum_exponents {E : Type*} [DecidableEq E] (J U : Finset E) (sub 
 
 private theorem const_bound {E : Type*} [DecidableEq E] (axis : E ↪ K) (U : Finset E)
     (P : K[X]) (hn : P≠0) (h : ∀ i∈U,(X-C (axis i))^3∣P) :
-    3*U.card≤P.natDegree := by
+    3*U.card≤ P.natDegree := by
   have bound := sum_ord_le_natDegree_of_dvd U axis axis.injective P hn (fun _ => 3) h
   simpa only [Finset.sum_const,nsmul_eq_mul,Nat.cast_id,Nat.mul_comm 3] using bound
 
@@ -368,7 +368,7 @@ theorem escape_affine (D : KerD45Data) (escape : EscapeUZero D) :
   have orders (i : I) (hi : i∈U) : (X-C (BinaryIRSProfile.domain i))^3 ∣ D.f1.eval D.P := by
     have e : 2*D.k i-1=3 := by rw [order i (sub hi)] <;> decide
     simpa only [e] using fit_dvd D i (agree i hi)
-  have fitBound : 3*U.card≤D.W_F-wY+1 :=
+  have fitBound : 3*U.card≤ D.W_F-wY+1 :=
     (const_bound BinaryIRSProfile.domain U (D.f1.eval D.P) D.f1_eval_P_ne_zero orders).trans D.natDegree_f1_eval_P_le
   have rdvd (i : I) (hi : i∈J) :
       (X-C (BinaryIRSProfile.domain i))^(if i∈U then 11 else 16) ∣ D.ResY := by
@@ -391,7 +391,7 @@ theorem escape_affine (D : KerD45Data) (escape : EscapeUZero D) :
   omega
 
 theorem escape_weight (D : KerD45Data) (uniform : D.n2=N) (escape : EscapeUZero D) :
-    5767165≤D.W_F := by
+    5767165≤ D.W_F := by
   have b := escape_affine D escape
   rw [uniform] at b
   change 48*2097152+80*1048575≤32*D.W_F+20 at b
@@ -426,10 +426,10 @@ local notation "I" => BinaryIRSProfile.Index
 local notation "R" => Polynomial K
 local notation (priority := high) "X" => Polynomial.X
 
-def ZeroMiddle {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) : Prop :=
+def ZeroMiddle {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) : Prop :=
   (f.F.coeff 1).coeff 2=0
 
-theorem slope_form {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (mid : ZeroMiddle f) :
+theorem slope_form {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) (mid : ZeroMiddle f) :
     f.F.coeff 1=monomial 4 ((f.F.coeff 1).coeff 4)+C ((f.F.coeff 1).coeff 0) := by
   have hf2 : f.F.coeff 2=0 := coeff_eq_zero_of_natDegree_lt (by rw [f.slope]; decide)
   have dz : dXBi (0 : BiPoly (Polynomial K))=0 := by
@@ -448,7 +448,7 @@ theorem slope_form {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (mid : 
   have mid' : (f.F.coeff 1).coeff 2=0 := mid
   apply Polynomial.ext
   intro j
-  by_cases h : 4<j
+  by_cases h : 4< j
   · have hz : (f.F.coeff 1).coeff j=0 := coeff_eq_zero_of_natDegree_lt (f.quartic.symm ▸ h)
     rw [hz,coeff_add,coeff_monomial,Finsupp.single_apply,if_neg (by omega : 4≠j),
       coeff_C,if_neg (by omega : j≠0),zero_add]
@@ -470,7 +470,7 @@ private theorem cube_from_shift (p : R[X]) (x : K)
   simp only [comp_assoc,add_comp,mul_comp,pow_comp,X_comp,C_comp,sub_add_cancel,comp_X] at hb
   exact hb
 
-theorem local_cube {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (mid : ZeroMiddle f)
+theorem local_cube {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) (mid : ZeroMiddle f)
     (uniform : ∀ i,f.k i=2) (i : I) :
     (X-C (C (BinaryIRSProfile.domain i)))^3∣
       ((f.F.coeff 1).coeff 4)*(C (linePow u₀ u₁ q i))^4+(f.F.coeff 1).coeff 0 := by
@@ -485,10 +485,10 @@ theorem local_cube {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (mid : 
   intro j hj
   rw [shifted_constant]
   have o : twOrdGE (localized x y f.fc) 2 := by rw [←uniform i]; exact f.ord i
-  have e := (biOrdGE_sf0_sf1_of_twOrdGE (k:=2) (by decide : 0<wY) x y f.fc o).2 j 0 (by omega)
+  have e := (biOrdGE_sf0_sf1_of_twOrdGE (k:=2) (by decide : 0< wY) x y f.fc o).2 j 0 (by omega)
   rwa [←f.eq] at e
 
-theorem regular_leading {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (mid : ZeroMiddle f)
+theorem regular_leading {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) (mid : ZeroMiddle f)
     (uniform : ∀ i,f.k i=2) (i : I)
     (regular : evalXAt (f.F.coeff 1) (BinaryIRSProfile.domain i)≠0) :
     ((f.F.coeff 1).coeff 4).eval (C (BinaryIRSProfile.domain i))≠0 := by
@@ -503,10 +503,10 @@ theorem regular_leading {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) (m
   rw [slope_form f mid]
   simp [evalXAt,Polynomial.map_add,ha,hc]
 
-theorem spatial_degrees {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q) :
-    ((f.F.coeff 1).coeff 4).natDegree≤f.WF-(5*wY-1) ∧
-    ((f.F.coeff 1).coeff 0).natDegree≤f.WF-(wY-1) := by
-  have aux j : ((f.F.coeff 1).coeff j).natDegree≤f.WF-(wY-1+j*wY) := by
+theorem spatial_degrees {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) :
+    ((f.F.coeff 1).coeff 4).natDegree≤ f.WF-(5*wY-1) ∧
+    ((f.F.coeff 1).coeff 0).natDegree≤ f.WF-(wY-1) := by
+  have aux j : ((f.F.coeff 1).coeff j).natDegree≤ f.WF-(wY-1+j*wY) := by
     by_cases hz : (f.F.coeff 1).coeff j=0
     · simp [hz]
     have b := (wdeg_le_iff wY f.WF f.F).mp f.fw.le 1 j _
@@ -523,12 +523,12 @@ private theorem line_relprime (d : R[X]) (p : (line d d.derivative).IsPrimitive)
   unfold line
   exact dvd_add (dvd_mul_of_dvd_left (_root_.map_dvd Polynomial.C hd) _) (_root_.map_dvd Polynomial.C hd')
 
-theorem native_reduced_bound {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q)
+theorem native_reduced_bound {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q)
     (wf : f.WF≤5512419) (mid : ZeroMiddle f) (uniform : ∀ i,f.k i=2)
     (regular : ∀ i,evalXAt (f.F.coeff 1) (BinaryIRSProfile.domain i)≠0) :
     ∃ d e : R[X],IsReduced ((f.F.coeff 1).coeff 4) d ∧ e≠0 ∧
       e∣(f.F.coeff 1).coeff 4 ∧ e∣(f.F.coeff 1).coeff 0 ∧
-      3*d.natDegree≤f.WF-(5*wY-1)+2*e.natDegree := by
+      3*d.natDegree≤ f.WF-(5*wY-1)+2*e.natDegree := by
   classical
   let a := (f.F.coeff 1).coeff 4
   let c := (f.F.coeff 1).coeff 0
@@ -585,8 +585,8 @@ theorem native_reduced_bound {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ 
   have ea : e∣a := ed.trans ⟨g,by rw [ad,mul_comm]⟩
   refine ⟨d,e,⟨dn,prim,g,gn,ad,ade⟩,en,ea,ec,?_⟩
   rw [←ad] at b
-  change 3*d.natDegree≤a.natDegree+2*e.natDegree at b
-  have da : a.natDegree≤f.WF-(5*wY-1) := degree.1
+  change 3*d.natDegree≤ a.natDegree+2*e.natDegree at b
+  have da : a.natDegree≤ f.WF-(5*wY-1) := degree.1
   exact b.trans (Nat.add_le_add_right da (2*e.natDegree))
 
 end ProximityPrize.SubmissionBinaryLower.B6407ZeroMiddle
@@ -615,10 +615,10 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
 
-noncomputable def retained_data {u₀ u₁ : I→K} {q : ℕ} (f : Model u₀ u₁ q)
-    (lo : 5242874≤f.WF) (hi : f.WF≤5872020)
+noncomputable def retained_data {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q)
+    (lo : 5242874≤ f.WF) (hi : f.WF≤5872020)
     (z : K) (P : K[X]) (Az : Finset I)
-    (deg : P.natDegree≤wY) (many : A≤Az.card)
+    (deg : P.natDegree≤ wY) (many : A≤ Az.card)
     (fit : ∀ i∈Az,P.eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
     (van : evalContact (evalZContact f.F z) P=0)
     (quart : (evalZBiPoly (f.F.coeff 1) z).natDegree=4)

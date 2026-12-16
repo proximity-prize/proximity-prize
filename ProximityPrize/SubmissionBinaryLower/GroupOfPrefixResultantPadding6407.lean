@@ -16,7 +16,7 @@ set_option autoImplicit false
 variable {R S k : Type*} [CommRing R] [IsDomain R]
   [CommRing S] [IsDomain S] [Field k]
 
-def JetTree.map (φ : R→+*S) : {h : ℕ}→JetTree R h→JetTree S h
+def JetTree.map (φ : R→+*S) : {h : ℕ}→ JetTree R h→ JetTree S h
   | 0,t => (φ t.1,t.2)
   | _+1,t => (φ t.1,t.2.1,t.2.2.map (JetTree.map φ))
 
@@ -44,7 +44,7 @@ theorem JetTree.map_admissible (φ : R→+*S) (r : S→+*k) {h : ℕ} (t : JetTr
   induction h with
   | zero => exact good
   | succ h ih =>
-    change 0<t.2.1 ∧ ((t.2.2.map (JetTree.map φ)).map JetTree.mass).sum≤t.2.1 ∧
+    change 0< t.2.1 ∧ ((t.2.2.map (JetTree.map φ)).map JetTree.mass).sum≤ t.2.1 ∧
       (t.2.2.map (JetTree.map φ)).Pairwise (fun a b => r a.center≠r b.center) ∧
       ∀ c∈t.2.2.map (JetTree.map φ),c.admissible r
     refine ⟨good.1,?_,?_,?_⟩
@@ -102,7 +102,7 @@ variable {R k : Type*} [CommRing R] [IsDomain R] [Field k]
 /-- Adding a regular linear factor to one input has no effect on the
 valuation of the original padded resultant. -/
 theorem padded_resultant_mul_linear (f g : R[X]) (d e : ℕ) (fn : f≠0)
-    (fd : f.natDegree≤d) (gd : g.natDegree≤e) (c : R) (l : ℕ) :
+    (fd : f.natDegree≤ d) (gd : g.natDegree≤ e) (c : R) (l : ℕ) :
     resultant (f*(X-C c)^l) g (d+l) e =
       resultant f g d e * (g.eval c)^l := by
   let p : R[X] := (X-C c)^l
@@ -127,19 +127,19 @@ theorem padded_resultant_mul_linear (f g : R[X]) (d e : ℕ) (fn : f≠0)
 /-- The forest may require a higher cap on the first input than the original
 Sylvester determinant uses. Pad on a residue where the second input is a unit. -/
 theorem forest_resultant_budget_pad_left (π : R) (pn : π≠0)
-    (red : R→+*k) (redπ : red π=0) (units : ∀ x,red x≠0→IsUnit x)
-    {h n : ℕ} (F : Fin n→JetTree R h)
+    (red : R→+*k) (redπ : red π=0) (units : ∀ x,red x≠0→ IsUnit x)
+    {h n : ℕ} (F : Fin n→ JetTree R h)
     (ad : ∀ i,(F i).admissible red)
     (separated : Pairwise fun i j => red (F i).center≠red (F j).center)
-    (f g : R[X]) (d e : ℕ) (dp : 0<d) (ep : 0<e)
-    (fd : f.natDegree≤d) (gd : g.natDegree≤e)
+    (f g : R[X]) (d e : ℕ) (dp : 0< d) (ep : 0< e)
+    (fd : f.natDegree≤ d) (gd : g.natDegree≤ e)
     (fne : f≠0) (c : R) (reg : IsUnit (g.eval c))
-    (fits_e : (∑ i,(F i).mass)≤e)
+    (fits_e : (∑ i,(F i).mass)≤ e)
     (hf : ∀ i,(F i).satisfies π f) (hg : ∀ i,(F i).satisfies π g) :
     π^(∑ i,(F i).squareMass)∣resultant f g d e := by
   let p : R[X] := (X-C c)^e
   have pd : p.natDegree=e := by simp [p,natDegree_pow]
-  have le : (f*p).natDegree≤d+e := natDegree_mul_le.trans (by rw [pd]; omega)
+  have le : (f*p).natDegree≤ d+e := natDegree_mul_le.trans (by rw [pd]; omega)
   have H := forest_resultant_budget π pn red redπ units F ad separated
     (f*p) g (d+e) e (by omega) ep le gd (by omega) fits_e
     (fun i => JetTree.mul_right π _ _ p (hf i)) hg

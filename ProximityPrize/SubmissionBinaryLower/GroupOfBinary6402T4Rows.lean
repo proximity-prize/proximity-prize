@@ -19,26 +19,26 @@ open scoped BigOperators
 set_option autoImplicit false
 set_option maxHeartbeats 1200000
 
-theorem vars_mono (w a b s : ℕ) (hw : 0<w) (h : a≤b) : varsKerDExact w a s≤varsKerDExact w b s := by
+theorem vars_mono (w a b s : ℕ) (hw : 0< w) (h : a≤ b) : varsKerDExact w a s≤ varsKerDExact w b s := by
   rw [←card_kerDIdxFinset _ _ _ hw,←card_kerDIdxFinset _ _ _ hw]
   apply Finset.card_le_card
   rintro ⟨k,r,n,j⟩ ha
   have he := (mem_kerDIdxFinset_iff w a s hw k r n j).mp ha
   exact (mem_kerDIdxFinset_iff w b s hw k r n j).mpr ⟨he.1,he.2.1,he.2.2.trans h⟩
 
-theorem source_budget (w W WF WFhi s q T H : ℕ) (hw : 0<w) (hH : H≤T) (hh : WF≤WFhi)
+theorem source_budget (w W WF WFhi s q T H : ℕ) (hw : 0< w) (hH : H≤ T) (hh : WF≤ WFhi)
     (gap : ℚ) (hgap : gap≤(varsKerDExact w W s : ℚ) - varsKerDExact w (W-WF) (s-1)) :
     gap*(T+1)+(H:ℚ)*varsKerDExact w (W-WFhi) (s-1) -
        (q:ℚ)*((gMoment w W s:ℚ)-gMoment w (W-WFhi) (s-1)) ≤
       (sourceSize w W s q T:ℚ) - (sourceSize w (W-WF) (s-1) q (T-H):ℚ) := by
-  have leW : W-WFhi≤W-WF := by omega
-  have hV : (varsKerDExact w (W-WFhi) (s-1):ℚ)≤varsKerDExact w (W-WF) (s-1) := by
+  have leW : W-WFhi≤ W-WF := by omega
+  have hV : (varsKerDExact w (W-WFhi) (s-1):ℚ)≤ varsKerDExact w (W-WF) (s-1) := by
     exact_mod_cast vars_mono w _ _ _ hw leW
-  have hM : (gMoment w (W-WFhi) (s-1):ℚ)≤gMoment w (W-WF) (s-1) := by
+  have hM : (gMoment w (W-WFhi) (s-1):ℚ)≤ gMoment w (W-WF) (s-1) := by
     exact_mod_cast global_moment_mono w _ _ _ hw leW
   unfold sourceSize
   push_cast [Nat.cast_sub hH]
-  have ht : (0:ℚ)≤T+1 := by positivity
+  have ht : (0:ℚ)≤ T+1 := by positivity
   nlinarith only [mul_le_mul_of_nonneg_right hgap ht,
     mul_le_mul_of_nonneg_left hV (Nat.cast_nonneg H),mul_le_mul_of_nonneg_left hM (Nat.cast_nonneg q)]
 
@@ -47,14 +47,14 @@ def secant (W m s : ℕ) (lo hi c : ℚ) : ℚ :=
   let vh := B6402ProfileSecant.vquotLbQ W 1 m s hi
   vl+((vh-vl)/(hi-lo))*(c-lo)
 
-theorem gap_from_endpoints (W WF m s : ℕ) (hm : 0<m) (hF : WF≤W)
-    (lo hi c : ℚ) (cl : lo≤c) (ch : c≤hi) (proper : lo<hi) (hc : c*wY≤WF) :
+theorem gap_from_endpoints (W WF m s : ℕ) (hm : 0< m) (hF : WF≤ W)
+    (lo hi c : ℚ) (cl : lo≤ c) (ch : c≤ hi) (proper : lo< hi) (hc : c*wY≤ WF) :
     secant W m s lo hi c *((N:ℚ)*m*m)≤(varsKerDExact wY W s : ℚ)-varsKerDExact wY (W-WF) (s-1) := by
   have h1 := B6402ProfileSecant.vquotLbQ_ge_secant W 1 m s hm cl ch proper
   have h2 := B6402ProfileSecant.vquotLbQ_le_exact W 1 m s WF hm hF hc
   have den : (0:ℚ)<(N:ℚ)*m*m := by
-    have hn : (0:ℚ)<N := by decide
-    have hmq : (0:ℚ)<m := by exact_mod_cast hm
+    have hn : (0:ℚ)< N := by decide
+    have hmq : (0:ℚ)< m := by exact_mod_cast hm
     exact mul_pos (mul_pos hn hmq) hmq
   apply (le_div_iff₀ den).mp
   apply le_trans _ (h1.trans h2)
@@ -119,15 +119,15 @@ def rhs (p : Plan) (h : ℚ) : ℚ :=
      (p.q:ℚ)*((gMoment wY p.W p.s:ℚ)-gMoment wY (p.W-p.WFhi) (p.s-1)))/((N:ℚ)*p.m*p.m)
 
 theorem between (p : Plan) (x0 x1 x2 x3 xt c v h h0 h1 : ℚ)
-    (lo : h0≤h) (hi : h≤h1)
-    (sourceL : lhs p h0 x0 x1 x2 x3 xt c v<rhs p h0) (sourceH : lhs p h1 x0 x1 x2 x3 xt c v<rhs p h1) :
-    lhs p h x0 x1 x2 x3 xt c v<rhs p h := by
+    (lo : h0≤ h) (hi : h≤ h1)
+    (sourceL : lhs p h0 x0 x1 x2 x3 xt c v< rhs p h0) (sourceH : lhs p h1 x0 x1 x2 x3 xt c v< rhs p h1) :
+    lhs p h x0 x1 x2 x3 xt c v< rhs p h := by
   by_cases eq : h0=h1
   · have he : h=h0 := by linarith
     simpa only [he] using sourceL
   let t := (h-h0)/(h1-h0)
-  have pos : 0<h1-h0 := sub_pos.mpr (lt_of_le_of_ne (lo.trans hi) eq)
-  have t0 : 0≤t := div_nonneg (by linarith) pos.le
+  have pos : 0< h1-h0 := sub_pos.mpr (lt_of_le_of_ne (lo.trans hi) eq)
+  have t0 : 0≤ t := div_nonneg (by linarith) pos.le
   have t1 : t≤1 := (div_le_one pos).mpr (by linarith)
   have he : h=(1-t)*h0+t*h1 := by dsimp [t]; field_simp; ring
   let f (z : ℚ) := rhs p z-lhs p z x0 x1 x2 x3 xt c v
@@ -135,16 +135,16 @@ theorem between (p : Plan) (x0 x1 x2 x3 xt c v h h0 h1 : ℚ)
     rw [he]
     unfold f rhs lhs cost regCost badCost excess
     ring
-  have h0p : 0<f h0 := sub_pos.mpr sourceL
-  have h1p : 0<f h1 := sub_pos.mpr sourceH
+  have h0p : 0< f h0 := sub_pos.mpr sourceL
+  have h1p : 0< f h1 := sub_pos.mpr sourceH
   apply sub_pos.mp
-  change 0<f h
+  change 0< f h
   rw [aff]
   by_cases z : t=0
   · simpa only [z,sub_zero,one_mul,zero_mul,add_zero] using h0p
   · exact add_pos_of_nonneg_of_pos (mul_nonneg (by linarith) h0p.le) (mul_pos (lt_of_le_of_ne t0 (Ne.symm z)) h1p)
 
-theorem cost_nat (p : Plan) (T H k : ℕ) (ht : H≤T) :
+theorem cost_nat (p : Plan) (T H k : ℕ) (ht : H≤ T) :
     cost p T H k=(fee (primaryOrder p.m p.b k) p.s p.q T H k : ℚ) := by
   rw [fee_formula _ _ _ _ _ _ ht]
   unfold cost; push_cast; rfl
@@ -1434,12 +1434,12 @@ def allowance (m B W D q H cap : ℕ) (c : CapWitness) : Bool :=
   if c.useP64 then
     let mb := max (4*W/1048575) (4*B)
     checkSideP64 1 m B W D q c &&
-    decide ((c.Cd+mb+B+1)*H+(c.Cd+mb+B)*q*B+c.Ch*B≤cap)
+    decide ((c.Cd+mb+B+1)*H+(c.Cd+mb+B)*q*B+c.Ch*B≤ cap)
   else
     let den := 1482750-1048575
     let num := 2097152-1048575
     let psi := 1+(2*1048575-1)*(2*B-1)+2*(B-(2*1048575+1))
-    decide (1≤B ∧ (((2*B-1)*den+num*psi)*H+num*q*B+q*(2097152-1048575-1)*B*den ≤ cap*den))
+    decide (1≤ B ∧ (((2*B-1)*den+num*psi)*H+num*q*B+q*(2097152-1048575-1)*B*den ≤ cap*den))
 
 def witness1 : CapWitness := ⟨false,0,0,0,0,0,0,0,0,0⟩
 theorem cap1 : allowance 40 149 157207567 55364784 2 2775333 4174807647121513 witness1=true := by decide +kernel
@@ -1686,7 +1686,7 @@ def buildT4ARows (br : T4ABranch) (cLoNum cLoDen cHiNum cHiDen loGNum loGDen hiG
 /-! ### Part 2: Table 4B (84 `K ≠ 0` branches, `nv = 49, ic = 48`) -/
 
 /-- Branch tag for Table 4B (`2 × 2 × 3 × 7 = 84` branches):
-- `rGt`: `false = "r<=d+0.5"`, `true = "r>d+0.5"`
+- `rGt`: `false = "r<=d+0.5"`, `true = "r> d+0.5"`
 - `vCancel`: `false = "V_no_cancel"`, `true = "V_cancel"`
 - `q1Case`: `0 = "D8g0"`, `1 = "D4r2g2"`, `2 = "r4g4"`
 - `odeCase`:

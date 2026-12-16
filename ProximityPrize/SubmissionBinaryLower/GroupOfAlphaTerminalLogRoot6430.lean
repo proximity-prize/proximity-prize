@@ -27,7 +27,7 @@ private theorem nz (p : F[X]) (pn : p≠0) : ι p≠0 :=
 
 theorem terminal_power_or_derivative (A : E) (j : ℕ) :
     (∃ B : E, A=B^(2^j)) ∨
-      ∃ i<j, ∃ B : E, rationalDerivative B≠0 ∧ A=B^(2^i) := by
+      ∃ i< j, ∃ B : E, rationalDerivative B≠0 ∧ A=B^(2^i) := by
   induction j generalizing A with
   | zero => exact Or.inl ⟨A,by simp⟩
   | succ j ih =>
@@ -57,14 +57,14 @@ theorem terminal_log_degree {B : E} (Bn : B≠0) (dB : rationalDerivative B≠0)
   omega
 
 theorem terminal_log_lower (x : F) {B : E} (Bn : B≠0) (dB : rationalDerivative B≠0) :
-    -(ord x B%2)≤ord x (rationalDerivative B/B) := by
+    -(ord x B%2)≤ ord x (rationalDerivative B/B) := by
   rw [ord_div x dB Bn]
   have h := rational_derivative_lower_order x Bn dB
   omega
 
 theorem terminal_log_near (x : F) {B : E} (Bn : B≠0) (dB : rationalDerivative B≠0)
-    (ne : B+1≠0) (h : 0<ord x (B+1)) :
-    ord x (B+1)-1≤ord x (rationalDerivative B/B) := by
+    (ne : B+1≠0) (h : 0< ord x (B+1)) :
+    ord x (B+1)-1≤ ord x (rationalDerivative B/B) := by
   have unit : ord x B=0 := by
     have e : 1+(B+1)=B := by rw [add_comm 1,add_assoc,CharTwo.add_self_eq_zero,add_zero]
     have a := ord_add_of_lt x (one_ne_zero : (1:E)≠0) ne (by simpa only [ord_one] using h)
@@ -103,17 +103,17 @@ companion left after the denominator contribution. -/
 theorem terminal_log_site (x : F) {U v : E} (vn : v≠0)
     (dv : rationalDerivative v≠0) (j : ℕ) (eq : U=v^(2^j))
     (g target denOrder sigma : ℤ)
-    (gn : 0≤g) (denDiv : 8*((2^j:ℕ):ℤ)∣denOrder)
+    (gn : 0≤ g) (denDiv : 8*((2^j:ℕ):ℤ)∣denOrder)
     (order : 4*ord x U=denOrder+sigma)
-    (near : 0<g → 0<target → target≤4*ord x (U+1))
+    (near : 0< g → 0< target → target≤4*ord x (U+1))
     (away : g=0 → target+|sigma|≤0) :
-    target-(if 0<g then 4*((2^j:ℕ):ℤ) else 0)≤
+    target-(if 0< g then 4*((2^j:ℕ):ℤ) else 0)≤
       4*((2^j:ℕ):ℤ)*ord x (rationalDerivative v/v) := by
   let I : ℤ := (2^j:ℕ)
   let m := ord x (rationalDerivative v/v)
-  have ip : 0<I := by dsimp only [I]; positivity
-  have vl : -(ord x v%2)≤m := terminal_log_lower x vn dv
-  have min : -1≤m := by omega
+  have ip : 0< I := by dsimp only [I]; positivity
+  have vl : -(ord x v%2)≤ m := terminal_log_lower x vn dv
+  have min : -1≤ m := by omega
   have mn := mul_le_mul_of_nonneg_left min (show 0≤4*I by omega)
   have n : v+1≠0 := by
     intro z
@@ -123,13 +123,13 @@ theorem terminal_log_site (x : F) {U v : E} (vn : v≠0)
   have uz : U+1=(v+1)^(2^j) := by rw [eq,add_pow_char_pow _ _ 2 j,one_pow]
   have od : ord x U=I*ord x v := by rw [eq,ord_pow x vn] <;> rfl
   have ou : ord x (U+1)=I*ord x (v+1) := by rw [uz,ord_pow x n] <;> rfl
-  by_cases gp : 0<g
+  by_cases gp : 0< g
   · rw [ite_eq_left gp]
     change target-4*I≤4*I*m
-    by_cases tp : 0<target
+    by_cases tp : 0< target
     · have a := near gp tp
       rw [ou] at a
-      have vpos : 0<ord x (v+1) := by
+      have vpos : 0< ord x (v+1) := by
         by_contra! lo
         have cp := mul_nonpos_of_nonneg_of_nonpos ip.le lo
         linarith only [cp,a,tp]
@@ -142,7 +142,7 @@ theorem terminal_log_site (x : F) {U v : E} (vn : v≠0)
     rw [ite_eq_right gp,sub_zero]
     have a := away gz
     change target≤4*I*m
-    by_cases mz : 0≤m
+    by_cases mz : 0≤ m
     · have abs := abs_nonneg sigma
       have b := mul_nonneg (show 0≤4*I by omega) mz
       linarith only [a,abs,b]
@@ -176,13 +176,13 @@ theorem terminal_sum_degree [IsAlgClosed F] (v : E) (S : Finset F)
 /-- The summed stronger logarithmic row forces the required power. It uses
 the actual finite signed degrees and the root multiplicity floor H. -/
 theorem terminal_power_of_log_budget [IsAlgClosed F] (U : E)
-    (j : ℕ) (hi : 5≤j) (G D K C : E) (bonus denOrder sigma : F→ℤ)
-    (gn : ∀ x,0≤ord x G)
+    (j : ℕ) (hi : 5≤ j) (G D K C : E) (bonus denOrder sigma : F→ℤ)
+    (gn : ∀ x,0≤ ord x G)
     (gdiv : ∀ x, ((2^j:ℕ):ℤ)∣ord x G)
     (ddiv : ∀ x, ((2^j:ℕ):ℤ)∣denOrder x)
     (order : ∀ x,4*ord x U=denOrder x+sigma x)
     (near : ∀ x, let target := ord x G+bonus x-3*ord x D-(ord x K-ord x C);
-      0<ord x G → 0<target → target≤4*ord x (U+1))
+      0< ord x G → 0< target → target≤4*ord x (U+1))
     (away : ∀ x, ord x G=0 → bonus x-3*ord x D-(ord x K-ord x C)+|sigma x|≤0)
     (markers : Finset F) (bonus_zero : ∀ x∉markers,bonus x=0)
     (lower : ℤ)
@@ -209,20 +209,20 @@ theorem terminal_power_of_log_budget [IsAlgClosed F] (U : E)
     Finset.subset_union_left.trans (Finset.subset_union_right.trans Finset.subset_union_right)
   have ms : markers⊆sites :=
     Finset.subset_union_right.trans (Finset.subset_union_right.trans Finset.subset_union_right)
-  have ip : 0<I := by dsimp only [I]; positivity
-  have hpos : 0<H := by dsimp only [H]; positivity
-  have jd : i+5≤j := by omega
-  have h32 : 32*I≤H := by
+  have ip : 0< I := by dsimp only [I]; positivity
+  have hpos : 0< H := by dsimp only [H]; positivity
+  have jd : i+5≤ j := by omega
+  have h32 : 32*I≤ H := by
     calc
       32*I=((2^(i+5):ℕ):ℤ) := by unfold I; rw [pow_add,Nat.cast_mul]; ring
-      _≤H := by unfold H; exact_mod_cast (Nat.pow_le_pow_right (by decide : 0<(2:ℕ)) jd)
+      _≤ H := by unfold H; exact_mod_cast (Nat.pow_le_pow_right (by decide : 0<(2:ℕ)) jd)
   have hdvd : 8*I∣H := by
     have eq₁ : 8*I=((2^(i+3):ℕ):ℤ) := by unfold I; rw [pow_add,Nat.cast_mul]; ring
     rw [eq₁]
     unfold H
-    exact_mod_cast pow_dvd_pow 2 (show i+3≤j by omega)
-  have hnear (x : F) (g : 0<ord x G)
-      (t : 0<ord x G+bonus x-3*ord x D-(ord x K-ord x C)) :
+    exact_mod_cast pow_dvd_pow 2 (show i+3≤ j by omega)
+  have hnear (x : F) (g : 0< ord x G)
+      (t : 0< ord x G+bonus x-3*ord x D-(ord x K-ord x C)) :
       ord x G+bonus x-3*ord x D-(ord x K-ord x C)≤4*ord x (U+1) :=
     near x g t
   have haway (x : F) (zero : ord x G=0) :
@@ -231,11 +231,11 @@ theorem terminal_power_of_log_budget [IsAlgClosed F] (U : E)
     exact away x zero
   have localProof (x : F) (_ : x∈sites) :
       ord x G+bonus x-3*ord x D-(ord x K-ord x C)-
-        (if 0<ord x G then 4*I else 0)≤4*I*ord x log :=
+        (if 0< ord x G then 4*I else 0)≤4*I*ord x log :=
     terminal_log_site x vn dv i eq _ _ _ _ (gn x) (hdvd.trans (ddiv x))
       (order x) (hnear x) (haway x)
-  have allowance (x : F) (_ : x∈sites) : 8*(if 0<ord x G then 4*I else 0)≤ord x G := by
-    by_cases gp : 0<ord x G
+  have allowance (x : F) (_ : x∈sites) : 8*(if 0< ord x G then 4*I else 0)≤ ord x G := by
+    by_cases gp : 0< ord x G
     · rw [ite_eq_left gp]
       have dv : H∣ord x G := gdiv x
       have h := Int.le_of_dvd gp dv
@@ -287,8 +287,8 @@ theorem terminal_pole_mass (v : E) (sites : Finset F)
 theorem terminal_den_degree_bound (V D cost : E) (sites : Finset F)
     (hv : terminalSupport V⊆sites) (hd : terminalSupport D⊆sites)
     (hc : terminalSupport cost⊆sites) (bonus : F→ℤ)
-    (upper : ℤ) (credits : (∑ x∈sites,bonus x)≤upper)
-    (row : ∀ x∈sites,2*max 0 (-ord x V)-2*ord x D+ord x cost≤bonus x) :
+    (upper : ℤ) (credits : (∑ x∈sites,bonus x)≤ upper)
+    (row : ∀ x∈sites,2*max 0 (-ord x V)-2*ord x D+ord x cost≤ bonus x) :
     2*((ratModel V).denom.natDegree:ℤ)≤2*spatialDegree D-spatialDegree cost+upper := by
   have sum := Finset.sum_le_sum row
   simp only [Finset.sum_add_distrib,Finset.sum_sub_distrib,←Finset.mul_sum,
@@ -301,8 +301,8 @@ summed without dropping negative orders of the rational functions. -/
 theorem terminal_loss_degree_bound (D cost : E) (sites : Finset F)
     (hd : terminalSupport D⊆sites) (hc : terminalSupport cost⊆sites)
     (weight bonus : F→ℤ) (y upper : ℤ)
-    (credits : (∑ x∈sites,bonus x)≤upper)
-    (rootMass : 2*(∑ x∈sites,weight x)≤y)
+    (credits : (∑ x∈sites,bonus x)≤ upper)
+    (rootMass : 2*(∑ x∈sites,weight x)≤ y)
     (row : ∀ x∈sites,28*ord x cost≤48*ord x D+7*weight x+bonus x) :
     56*spatialDegree cost≤96*spatialDegree D+7*y+2*upper := by
   have sum := Finset.sum_le_sum row

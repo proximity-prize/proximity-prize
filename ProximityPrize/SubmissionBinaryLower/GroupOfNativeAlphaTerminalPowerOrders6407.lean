@@ -1,10 +1,149 @@
+import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaCompanion6407
+import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionNormalized6432
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaTerminalCoreOrders6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaTerminalSLowerLocal6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaFirstDeep6407
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaSecondPlane6407
-import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaCompanion6407
-import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionNormalized6432
 import Mathlib.Data.Nat.Find
+
+-- Source unit NativeAlphaDerivativeCap6407.lean
+section UnitOfNativeAlphaDerivativeCap6407
+set_option Elab.async false
+
+namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
+
+open Polynomial B6401Params B6407Table4Common B6407ExteriorNative
+open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+open scoped BigOperators
+set_option autoImplicit false
+set_option maxHeartbeats 500000
+set_option maxRecDepth 5200
+
+private theorem locator_source_degree {F : Type*} [Field F] [CharP F 2]
+    (j : ℕ) (M low high d e source : F[X]) (en : e≠0)
+    (small : 0< low.natDegree ∧ low.natDegree<2^j) (split : M=low+high^(2^j))
+    (eq : source=M*e^(2^j)+d^(2^j)) :
+    2^j*e.natDegree≤ source.natDegree := by
+  let A := low*e^(2^j)
+  let B := (d+high*e)^(2^j)
+  have an : low≠0 := fun z => (Nat.ne_of_gt small.1) (by rw [z,natDegree_zero])
+  have da : A.natDegree=low.natDegree+2^j*e.natDegree := by
+    unfold A
+    rw [natDegree_mul an (pow_ne_zero _ en),natDegree_pow]
+  have db : B.natDegree=2^j*(d+high*e).natDegree := natDegree_pow _ _
+  have form : source=A+B := by
+    rw [eq,split]
+    unfold A B
+    rw [add_pow_char_pow _ _ 2 j,mul_pow]
+    ring
+  have diff : A.natDegree≠B.natDegree := by
+    intro h
+    have e := congrArg (fun n : ℕ => n%(2^j)) h
+    rw [da,db,Nat.add_mul_mod_self_left,Nat.mod_eq_of_lt small.2,Nat.mul_mod_right] at e
+    exact (Nat.ne_of_gt small.1) e
+  rw [form]
+  rcases lt_or_gt_of_ne diff with h|h
+  · rw [natDegree_add_eq_right_of_natDegree_lt h]
+    omega
+  · rw [natDegree_add_eq_left_of_natDegree_lt h]
+    omega
+
+/-- Sum the largest even integer at most each true numerator multiplicity. -/
+theorem even_root_mass_le_derivative {F : Type*} [Field F] [CharP F 2]
+    (a b : F[X]) (an : a≠0) (bn : b≠0) (dn : (a*b).derivative≠0) (S : Finset F) :
+    (∑ x∈S,((a.rootMultiplicity x:ℤ)-(a.rootMultiplicity x:ℤ)%2))≤(a*b).derivative.natDegree := by
+  have point (x : F) (_ : x∈S) :
+      ((a.rootMultiplicity x:ℤ)-(a.rootMultiplicity x:ℤ)%2)≤
+        ((a*b).derivative.rootMultiplicity x:ℤ) := by
+    have d := (derivative_order_at_place x (a*b) (mul_ne_zero an bn) dn).1
+    rw [rootMultiplicity_mul (mul_ne_zero an bn)] at d
+    push_cast at d
+    omega
+  have d := sum_multiplicities_le_degree (a*b).derivative S
+  have e : (∑ x∈S,((a*b).derivative.rootMultiplicity x:ℤ))≤(a*b).derivative.natDegree := by exact_mod_cast d
+  exact (Finset.sum_le_sum point).trans e
+
+local notation "K" => BinaryIRSProfile.Field
+local notation "E" => FractionRing K[X]
+attribute [local irreducible] Ndom
+
+namespace NativeAlphaData
+
+variable {D : KerD45Data} {s : KerD45Syzygy D} {p q : K[X]} {R T : E}
+
+theorem second_ratio_derivative_cap (A : NativeAlphaData s p q R T)
+    (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
+    (j : ℕ) (a e : K[X]) (gd : A.secondG B=a^(2^j)) (ed : B.den=e^(2^j)) :
+    2*((2^j)*(a*e).derivative.natDegree)≤(alphaY (C A.eta) B.num B.den).natDegree := by
+  let H := (2:ℕ)^j
+  let Y₁ := alphaY (C A.eta) B.num B.den
+  let source := (C A.gamma)^4*Y₁
+  have en : e≠0 := fun z => B.den_ne (by rw [ed,z,zero_pow (by positivity)])
+  have Y_ne : Y₁≠0 := (alphaY_separable (c:=C A.eta) B.coprime).ne_zero
+  have sd : source.natDegree=Y₁.natDegree := by
+    unfold source
+    rw [natDegree_mul (pow_ne_zero 4 (C_ne_zero.mpr A.gamma_ne)) Y_ne,natDegree_pow,natDegree_C]
+    omega
+  have powEq : (2:ℕ)^(j+2)=H*4 := by
+    unfold H
+    rw [pow_add]
+    rfl
+  have eq : source=Ndom*e^(2^(j+2))+a^(2^(j+2)) := by
+    have loc : Ndom*B.den^4=source+(A.secondG B)^4 := B.locator
+    rw [gd,ed,←pow_mul,←pow_mul,←powEq] at loc
+    linear_combination -loc-((a^(2^(j+2))))*CharTwo.two_eq_zero (R:=K[X])
+  obtain ⟨low,high,lo,hi,lin,split⟩ := native_locator_power_split (j+2) (by omega)
+  have cap := beta_level_derivative_cap (j+2) Ndom low high a e source ⟨lo,hi⟩ en lin split eq
+  have ecap := locator_source_degree (j+2) Ndom low high a e source en ⟨lo,hi⟩ split eq
+  let k := source.natDegree/(2^(j+2))
+  have scale : (2:ℕ)^(j+2)=4*H := powEq.trans (mul_comm _ _)
+  have a₁ : 4*(H*e.natDegree)≤ source.natDegree := by
+    calc
+      _ = (2^(j+2))*e.natDegree := by rw [scale,Nat.mul_assoc]
+      _ ≤ _ := ecap
+  have a₂ : 4*(H*k)≤ source.natDegree := by
+    calc
+      _ = (2^(j+2))*k := by rw [scale,Nat.mul_assoc]
+      _ ≤ _ := Nat.mul_div_le _ _
+  have a₃ : H*(a*e).derivative.natDegree≤ H*e.natDegree+H*k := by
+    have b := Nat.mul_le_mul_left H cap
+    rw [Nat.mul_add] at b
+    simpa only [k] using b
+  change 2*(H*(a*e).derivative.natDegree)≤ Y₁.natDegree
+  omega
+
+/-- On actual algebraic-closure places, the even-rounded root mass of the
+reduced numerator is bounded by the second source degree. -/
+theorem second_ratio_even_root_cap (A : NativeAlphaData s p q R T)
+    (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
+    (j : ℕ) (a e : K[X]) (an : a≠0) (en : e≠0) (df : (a*e).derivative≠0)
+    (gd : A.secondG B=a^(2^j)) (ed : B.den=e^(2^j))
+    (sites : Finset (AlgebraicClosure K)) :
+    let f := algebraMap K (AlgebraicClosure K)
+    2*((2^j:ℕ):ℤ)*(∑ x∈sites,(((a.map f).rootMultiplicity x:ℤ)-
+      ((a.map f).rootMultiplicity x:ℤ)%2))≤(alphaY (C A.eta) B.num B.den).natDegree := by
+  dsimp only
+  let f := algebraMap K (AlgebraicClosure K)
+  have a₀ := (Polynomial.map_ne_zero_iff f.injective).mpr an
+  have e₀ := (Polynomial.map_ne_zero_iff f.injective).mpr en
+  have diff : (a.map f*e.map f).derivative=((a*e).derivative).map f := by
+    rw [←Polynomial.map_mul,derivative_map]
+  have nz : (a.map f*e.map f).derivative≠0 := by
+    rw [diff]
+    exact (Polynomial.map_ne_zero_iff f.injective).mpr df
+  have h := even_root_mass_le_derivative (a.map f) (e.map f) a₀ e₀ nz sites
+  rw [diff,natDegree_map_eq_of_injective f.injective] at h
+  have w := A.second_ratio_derivative_cap B j a e gd ed
+  have q :
+      2*((2^j:ℕ):ℤ)*((a*e).derivative.natDegree:ℤ)≤(alphaY (C A.eta) B.num B.den).natDegree := by
+    exact_mod_cast (show 2*(2^j)*(a*e).derivative.natDegree≤(alphaY (C A.eta) B.num B.den).natDegree by
+      rwa [Nat.mul_assoc])
+  exact (mul_le_mul_of_nonneg_left h (by positivity)).trans q
+
+end NativeAlphaData
+
+end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
+end UnitOfNativeAlphaDerivativeCap6407
 
 -- Source unit NativeAlphaTerminalPlaneOrders6407.lean
 section UnitOfNativeAlphaTerminalPlaneOrders6407
@@ -107,18 +246,18 @@ theorem native_alpha_terminal_plane_orders_credit {D : KerD45Data} {s : KerD45Sy
       let cY := ext (planeMap (D.f1.eval (C y)))
       ((e=0 ∧ i=0) ∨ (e=1 ∧ i=0) ∨ (e=1 ∧ i=1)) ∧
       ord x (ext (planeMap Ndom))=e ∧
-      0≤a ∧ -i≤h ∧ -i≤o ∧ a+h=2*o+y₁ ∧ θ=o+2*g ∧
-      0≤m ∧ m+4*alphaThreeCredit D x≤2*θ ∧ 2*((m+1)/2)-2*i+4*alphaThreeCredit D x≤k ∧
-      loss≤max 0 (2*m-θ)+2*i ∧
-      (V=0 ∨ e-i-m≤ord x V) ∧ (0<m→V≠0 ∧ ord x V=e-i-m) ∧
-      (cY=0 ∨ 3*(e-i)≤ord x cY) ∧
+      0≤ a ∧ -i≤ h ∧ -i≤ o ∧ a+h=2*o+y₁ ∧ θ=o+2*g ∧
+      0≤ m ∧ m+4*alphaThreeCredit D x≤2*θ ∧ 2*((m+1)/2)-2*i+4*alphaThreeCredit D x≤ k ∧
+      loss≤ max 0 (2*m-θ)+2*i ∧
+      (V=0 ∨ e-i-m≤ ord x V) ∧ (0< m→ V≠0 ∧ ord x V=e-i-m) ∧
+      (cY=0 ∨ 3*(e-i)≤ ord x cY) ∧
       (z=0 ∨ z=1) ∧ (y₁=0 ∨ y₁=1) ∧ o=2*ord x (ext B.next)+z ∧
       ((m+1)/2>θ-m → θ-m-i-a=2*ρ) ∧
-      min ((m+1)/2) (θ-m)-i≤a+2*ρ ∧
-      g-i-ρ-(max 0 (θ-(m+1)/2-h-i)+1)/2≤ord x (ext A.P) ∧
-      (-piLimit≤ord x (ext R^4+ext (planeMap Ndom)*ext T^4)) ∧
+      min ((m+1)/2) (θ-m)-i≤ a+2*ρ ∧
+      g-i-ρ-(max 0 (θ-(m+1)/2-h-i)+1)/2≤ ord x (ext A.P) ∧
+      (-piLimit≤ ord x (ext R^4+ext (planeMap Ndom)*ext T^4)) ∧
       (-(piLimit+1)≤4*ord x (ext T)) ∧
-      (e=1 → y₁=(if 0<g then 1 else 0) ∧ z=(if 0<g₁ then 1 else 0)) := by
+      (e=1 → y₁=(if 0< g then 1 else 0) ∧ z=(if 0< g₁ then 1 else 0)) := by
   let a := ext (planeMap (D.gj 2))
   let b := ext (planeMap (D.gj 1))
   let Q₀ := ext (planeMap q)
@@ -215,7 +354,7 @@ theorem native_alpha_terminal_plane_orders_credit {D : KerD45Data} {s : KerD45Sy
   obtain ⟨l₀,b₀,_⟩ := A.shifted_odd_plane_equations qn y
   have line : Q₀*V+P=M*a*(γ*R₀)^2 := by
     simpa only [Q₀,V,P,M,a,γ,R₀,map_add,map_mul,map_pow] using congrArg ext l₀
-  have pO' : P=0 ∨ (m+1)/2+(e-i)≤ord x P := by simpa only [add_sub_assoc] using pO
+  have pO' : P=0 ∨ (m+1)/2+(e-i)≤ ord x P := by simpa only [add_sub_assoc] using pO
   have polar := alpha_polar_order_rows (a:=a) (p:=P) (q:=Q₀) (v:=V) (M:=M) (gamma:=γ) (R:=R₀)
     x aN Q₀n MN γN Rne γ0 line e i m me m0 (z0 q) vO pO' positive
   have sh : i ≤ e := by
@@ -284,18 +423,18 @@ theorem native_alpha_terminal_plane_orders {D : KerD45Data} {s : KerD45Syzygy D}
       let cY := ext (planeMap (D.f1.eval (C y)))
       ((e=0 ∧ i=0) ∨ (e=1 ∧ i=0) ∨ (e=1 ∧ i=1)) ∧
       ord x (ext (planeMap Ndom))=e ∧
-      0≤a ∧ -i≤h ∧ -i≤o ∧ a+h=2*o+y₁ ∧ θ=o+2*g ∧
-      0≤m ∧ m≤2*θ ∧ 2*((m+1)/2)-2*i+4*alphaThreeCredit D x≤k ∧
-      loss≤max 0 (2*m-θ)+2*i ∧
-      (V=0 ∨ e-i-m≤ord x V) ∧ (0<m→V≠0 ∧ ord x V=e-i-m) ∧
-      (cY=0 ∨ 3*(e-i)≤ord x cY) ∧
+      0≤ a ∧ -i≤ h ∧ -i≤ o ∧ a+h=2*o+y₁ ∧ θ=o+2*g ∧
+      0≤ m ∧ m≤2*θ ∧ 2*((m+1)/2)-2*i+4*alphaThreeCredit D x≤ k ∧
+      loss≤ max 0 (2*m-θ)+2*i ∧
+      (V=0 ∨ e-i-m≤ ord x V) ∧ (0< m→ V≠0 ∧ ord x V=e-i-m) ∧
+      (cY=0 ∨ 3*(e-i)≤ ord x cY) ∧
       (z=0 ∨ z=1) ∧ (y₁=0 ∨ y₁=1) ∧ o=2*ord x (ext B.next)+z ∧
       ((m+1)/2>θ-m → θ-m-i-a=2*ρ) ∧
-      min ((m+1)/2) (θ-m)-i≤a+2*ρ ∧
-      g-i-ρ-(max 0 (θ-(m+1)/2-h-i)+1)/2≤ord x (ext A.P) ∧
-      (-piLimit≤ord x (ext R^4+ext (planeMap Ndom)*ext T^4)) ∧
+      min ((m+1)/2) (θ-m)-i≤ a+2*ρ ∧
+      g-i-ρ-(max 0 (θ-(m+1)/2-h-i)+1)/2≤ ord x (ext A.P) ∧
+      (-piLimit≤ ord x (ext R^4+ext (planeMap Ndom)*ext T^4)) ∧
       (-(piLimit+1)≤4*ord x (ext T)) ∧
-      (e=1 → y₁=(if 0<g then 1 else 0) ∧ z=(if 0<g₁ then 1 else 0)) := by
+      (e=1 → y₁=(if 0< g then 1 else 0) ∧ z=(if 0< g₁ then 1 else 0)) := by
   obtain ⟨y,e,m,site,me,aReg,bh,ol,factor,qOrd,m0,mθ,rest⟩ :=
     native_alpha_terminal_plane_orders_credit A B p0 bn qn r p2 q2 r2 Rn Tn data norm width cap primitive x
   have c0 : 0 ≤ alphaThreeCredit D x := by unfold alphaThreeCredit; split <;> decide
@@ -303,145 +442,6 @@ theorem native_alpha_terminal_plane_orders {D : KerD45Data} {s : KerD45Syzygy D}
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 end UnitOfNativeAlphaTerminalPlaneOrders6407
-
--- Source unit NativeAlphaDerivativeCap6407.lean
-section UnitOfNativeAlphaDerivativeCap6407
-set_option Elab.async false
-
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
-open Polynomial B6401Params B6407Table4Common B6407ExteriorNative
-open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open scoped BigOperators
-set_option autoImplicit false
-set_option maxHeartbeats 500000
-set_option maxRecDepth 5200
-
-private theorem locator_source_degree {F : Type*} [Field F] [CharP F 2]
-    (j : ℕ) (M low high d e source : F[X]) (en : e≠0)
-    (small : 0<low.natDegree ∧ low.natDegree<2^j) (split : M=low+high^(2^j))
-    (eq : source=M*e^(2^j)+d^(2^j)) :
-    2^j*e.natDegree≤source.natDegree := by
-  let A := low*e^(2^j)
-  let B := (d+high*e)^(2^j)
-  have an : low≠0 := fun z => (Nat.ne_of_gt small.1) (by rw [z,natDegree_zero])
-  have da : A.natDegree=low.natDegree+2^j*e.natDegree := by
-    unfold A
-    rw [natDegree_mul an (pow_ne_zero _ en),natDegree_pow]
-  have db : B.natDegree=2^j*(d+high*e).natDegree := natDegree_pow _ _
-  have form : source=A+B := by
-    rw [eq,split]
-    unfold A B
-    rw [add_pow_char_pow _ _ 2 j,mul_pow]
-    ring
-  have diff : A.natDegree≠B.natDegree := by
-    intro h
-    have e := congrArg (fun n : ℕ => n%(2^j)) h
-    rw [da,db,Nat.add_mul_mod_self_left,Nat.mod_eq_of_lt small.2,Nat.mul_mod_right] at e
-    exact (Nat.ne_of_gt small.1) e
-  rw [form]
-  rcases lt_or_gt_of_ne diff with h|h
-  · rw [natDegree_add_eq_right_of_natDegree_lt h]
-    omega
-  · rw [natDegree_add_eq_left_of_natDegree_lt h]
-    omega
-
-/-- Sum the largest even integer at most each true numerator multiplicity. -/
-theorem even_root_mass_le_derivative {F : Type*} [Field F] [CharP F 2]
-    (a b : F[X]) (an : a≠0) (bn : b≠0) (dn : (a*b).derivative≠0) (S : Finset F) :
-    (∑ x∈S,((a.rootMultiplicity x:ℤ)-(a.rootMultiplicity x:ℤ)%2))≤(a*b).derivative.natDegree := by
-  have point (x : F) (_ : x∈S) :
-      ((a.rootMultiplicity x:ℤ)-(a.rootMultiplicity x:ℤ)%2)≤
-        ((a*b).derivative.rootMultiplicity x:ℤ) := by
-    have d := (derivative_order_at_place x (a*b) (mul_ne_zero an bn) dn).1
-    rw [rootMultiplicity_mul (mul_ne_zero an bn)] at d
-    push_cast at d
-    omega
-  have d := sum_multiplicities_le_degree (a*b).derivative S
-  have e : (∑ x∈S,((a*b).derivative.rootMultiplicity x:ℤ))≤(a*b).derivative.natDegree := by exact_mod_cast d
-  exact (Finset.sum_le_sum point).trans e
-
-local notation "K" => BinaryIRSProfile.Field
-local notation "E" => FractionRing K[X]
-attribute [local irreducible] Ndom
-
-namespace NativeAlphaData
-
-variable {D : KerD45Data} {s : KerD45Syzygy D} {p q : K[X]} {R T : E}
-
-theorem second_ratio_derivative_cap (A : NativeAlphaData s p q R T)
-    (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
-    (j : ℕ) (a e : K[X]) (gd : A.secondG B=a^(2^j)) (ed : B.den=e^(2^j)) :
-    2*((2^j)*(a*e).derivative.natDegree)≤(alphaY (C A.eta) B.num B.den).natDegree := by
-  let H := (2:ℕ)^j
-  let Y₁ := alphaY (C A.eta) B.num B.den
-  let source := (C A.gamma)^4*Y₁
-  have en : e≠0 := fun z => B.den_ne (by rw [ed,z,zero_pow (by positivity)])
-  have Y_ne : Y₁≠0 := (alphaY_separable (c:=C A.eta) B.coprime).ne_zero
-  have sd : source.natDegree=Y₁.natDegree := by
-    unfold source
-    rw [natDegree_mul (pow_ne_zero 4 (C_ne_zero.mpr A.gamma_ne)) Y_ne,natDegree_pow,natDegree_C]
-    omega
-  have powEq : (2:ℕ)^(j+2)=H*4 := by
-    unfold H
-    rw [pow_add]
-    rfl
-  have eq : source=Ndom*e^(2^(j+2))+a^(2^(j+2)) := by
-    have loc : Ndom*B.den^4=source+(A.secondG B)^4 := B.locator
-    rw [gd,ed,←pow_mul,←pow_mul,←powEq] at loc
-    linear_combination -loc-((a^(2^(j+2))))*CharTwo.two_eq_zero (R:=K[X])
-  obtain ⟨low,high,lo,hi,lin,split⟩ := native_locator_power_split (j+2) (by omega)
-  have cap := beta_level_derivative_cap (j+2) Ndom low high a e source ⟨lo,hi⟩ en lin split eq
-  have ecap := locator_source_degree (j+2) Ndom low high a e source en ⟨lo,hi⟩ split eq
-  let k := source.natDegree/(2^(j+2))
-  have scale : (2:ℕ)^(j+2)=4*H := powEq.trans (mul_comm _ _)
-  have a₁ : 4*(H*e.natDegree)≤source.natDegree := by
-    calc
-      _ = (2^(j+2))*e.natDegree := by rw [scale,Nat.mul_assoc]
-      _ ≤ _ := ecap
-  have a₂ : 4*(H*k)≤source.natDegree := by
-    calc
-      _ = (2^(j+2))*k := by rw [scale,Nat.mul_assoc]
-      _ ≤ _ := Nat.mul_div_le _ _
-  have a₃ : H*(a*e).derivative.natDegree≤H*e.natDegree+H*k := by
-    have b := Nat.mul_le_mul_left H cap
-    rw [Nat.mul_add] at b
-    simpa only [k] using b
-  change 2*(H*(a*e).derivative.natDegree)≤Y₁.natDegree
-  omega
-
-/-- On actual algebraic-closure places, the even-rounded root mass of the
-reduced numerator is bounded by the second source degree. -/
-theorem second_ratio_even_root_cap (A : NativeAlphaData s p q R T)
-    (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
-    (j : ℕ) (a e : K[X]) (an : a≠0) (en : e≠0) (df : (a*e).derivative≠0)
-    (gd : A.secondG B=a^(2^j)) (ed : B.den=e^(2^j))
-    (sites : Finset (AlgebraicClosure K)) :
-    let f := algebraMap K (AlgebraicClosure K)
-    2*((2^j:ℕ):ℤ)*(∑ x∈sites,(((a.map f).rootMultiplicity x:ℤ)-
-      ((a.map f).rootMultiplicity x:ℤ)%2))≤(alphaY (C A.eta) B.num B.den).natDegree := by
-  dsimp only
-  let f := algebraMap K (AlgebraicClosure K)
-  have a₀ := (Polynomial.map_ne_zero_iff f.injective).mpr an
-  have e₀ := (Polynomial.map_ne_zero_iff f.injective).mpr en
-  have diff : (a.map f*e.map f).derivative=((a*e).derivative).map f := by
-    rw [←Polynomial.map_mul,derivative_map]
-  have nz : (a.map f*e.map f).derivative≠0 := by
-    rw [diff]
-    exact (Polynomial.map_ne_zero_iff f.injective).mpr df
-  have h := even_root_mass_le_derivative (a.map f) (e.map f) a₀ e₀ nz sites
-  rw [diff,natDegree_map_eq_of_injective f.injective] at h
-  have w := A.second_ratio_derivative_cap B j a e gd ed
-  have q :
-      2*((2^j:ℕ):ℤ)*((a*e).derivative.natDegree:ℤ)≤(alphaY (C A.eta) B.num B.den).natDegree := by
-    exact_mod_cast (show 2*(2^j)*(a*e).derivative.natDegree≤(alphaY (C A.eta) B.num B.den).natDegree by
-      rwa [Nat.mul_assoc])
-  exact (mul_le_mul_of_nonneg_left h (by positivity)).trans q
-
-end NativeAlphaData
-
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-end UnitOfNativeAlphaDerivativeCap6407
 
 -- Source unit NativeAlphaSecondPowers6407.lean
 section UnitOfNativeAlphaSecondPowers6407
@@ -513,7 +513,7 @@ theorem second_exact_level (A : NativeAlphaData s p q R T)
     · rw [h₁,aR,←pow_mul,pow_succ,Nat.mul_comm 2]
     · rw [h₂,eR,←pow_mul,pow_succ,Nat.mul_comm 2]
   have h := Nat.le_findGreatest (bound _ next) next
-  change j+1≤j at h
+  change j+1≤ j at h
   omega
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.NativeAlphaData
@@ -551,43 +551,43 @@ theorem terminal_power_order (j : ℕ) (a : K[X]) (an : a≠0) (x : L) :
     let H := ((2^j:ℕ):ℤ)
     let g := ord x (ext (planeMap (a^(2^j))))
     let charge := terminalDerivativeCharge j a x
-    0≤g ∧ g%H=0 ∧ charge=H*(g/H-(g/H)%2) ∧
-      0≤charge ∧ g-H≤charge ∧ (g≤0 ∨ H≤g) ∧ (g≤H ∨ 2*H≤g) := by
+    0≤ g ∧ g%H=0 ∧ charge=H*(g/H-(g/H)%2) ∧
+      0≤ charge ∧ g-H≤ charge ∧ (g≤0 ∨ H≤ g) ∧ (g≤ H ∨ 2*H≤ g) := by
   let H : ℤ := ((2^j:ℕ):ℤ)
   let n : ℤ := (a.map jK).rootMultiplicity x
-  have hn : 0≤n := by positivity
-  have hp : 0<H := by positivity
+  have hn : 0≤ n := by positivity
+  have hp : 0< H := by positivity
   have g : ord x (ext (planeMap (a^(2^j))))=H*n := by
     rw [pow_ord_extended a an,extended_polynomial_order]
-  change 0≤ord x (ext (planeMap (a^(2^j)))) ∧
+  change 0≤ ord x (ext (planeMap (a^(2^j)))) ∧
     ord x (ext (planeMap (a^(2^j))))%H=0 ∧
     terminalDerivativeCharge j a x=H*(ord x (ext (planeMap (a^(2^j))))/H-
       (ord x (ext (planeMap (a^(2^j))))/H)%2) ∧ _
   rw [g]
   have div : H*n/H=n := Int.mul_ediv_cancel_left _ (ne_of_gt hp)
   have mod : (H*n)%H=0 := by rw [Int.mul_emod_right]
-  have e0 : 0≤n-n%2 := by omega
-  have e1 : n-1≤n-n%2 := by omega
+  have e0 : 0≤ n-n%2 := by omega
+  have e1 : n-1≤ n-n%2 := by omega
   refine ⟨mul_nonneg hp.le hn,mod,?_,mul_nonneg hp.le e0,?_,?_,?_⟩
   · rw [div]
     rfl
   · have b := mul_le_mul_of_nonneg_left e1 hp.le
-    change H*n-H≤H*(n-n%2)
+    change H*n-H≤ H*(n-n%2)
     linarith only [b]
   · rcases eq_or_lt_of_le hn with e|e
     · left
       rw [←e,mul_zero]
     · right
-      have h : 1≤n := by omega
+      have h : 1≤ n := by omega
       simpa only [mul_one] using mul_le_mul_of_nonneg_left h hp.le
   · by_cases h : n≤1
     · left
       simpa only [mul_one] using mul_le_mul_of_nonneg_left h hp.le
     · right
-      have e : 2≤n := by omega
+      have e : 2≤ n := by omega
       simpa only [mul_comm H (2:ℤ)] using mul_le_mul_of_nonneg_left e hp.le
 
-theorem terminal_power_multiple (j k : ℕ) (level : k≤j) (a : K[X])
+theorem terminal_power_multiple (j k : ℕ) (level : k≤ j) (a : K[X])
     (an : a≠0) (x : L) :
     ord x (ext (planeMap (a^(2^j))))%((2^k:ℕ):ℤ)=0 := by
   have e : (2:ℕ)^j=2^k*2^(j-k) := by
@@ -600,7 +600,7 @@ theorem terminal_small_power_charge (j : ℕ) (level : j=3 ∨ j=4)
     (a : K[X]) (an : a≠0) (x : L) :
     let g := ord x (ext (planeMap (a^(2^j))))
     let charge := terminalDerivativeCharge j a x
-    g%8=0 ∧ 0≤charge ∧ g-16≤charge ∧ (g%16≠0→g-8≤charge) := by
+    g%8=0 ∧ 0≤ charge ∧ g-16≤ charge ∧ (g%16≠0→ g-8≤ charge) := by
   have orders := terminal_power_order j a an x
   have h8 := terminal_power_multiple j 3 (by omega) a an x
   have lower := orders.2.2.2.2.1
@@ -608,8 +608,8 @@ theorem terminal_small_power_charge (j : ℕ) (level : j=3 ∨ j=4)
   refine ⟨h8,orders.2.2.2.1,?_,?_⟩
   · rcases level with e|e
     · subst j
-      change ord x (ext (planeMap (a^8)))-8≤terminalDerivativeCharge 3 a x at lower
-      change ord x (ext (planeMap (a^8)))-16≤terminalDerivativeCharge 3 a x
+      change ord x (ext (planeMap (a^8)))-8≤ terminalDerivativeCharge 3 a x at lower
+      change ord x (ext (planeMap (a^8)))-16≤ terminalDerivativeCharge 3 a x
       linarith only [lower]
     · subst j
       exact lower
@@ -620,7 +620,7 @@ theorem terminal_small_power_charge (j : ℕ) (level : j=3 ∨ j=4)
     · subst j
       exact (nd orders.2.1).elim
 
-theorem terminal_power_ratio_gap (j : ℕ) (level : 4≤j) (az z : ℤ)
+theorem terminal_power_ratio_gap (j : ℕ) (level : 4≤ j) (az z : ℤ)
     (p : az=((2^(j-4):ℕ):ℤ)*z) :
     16*az≤5*((2^j:ℕ):ℤ) ∨ 6*((2^j:ℕ):ℤ)≤16*az := by
   have e : (2:ℕ)^j=16*2^(j-4) := by

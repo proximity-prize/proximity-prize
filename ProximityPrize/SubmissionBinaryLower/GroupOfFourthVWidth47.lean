@@ -238,8 +238,8 @@ theorem good_labels {D r t : K[X]} (dn : D≠0) (cop : IsCoprime r t)
     (hq : q=1∨q=2) (S : Finset K) :
     ∃ U⊆S, S.card≤ U.card+D.natDegree ∧ ∀ z∈U, IsCoprime D (r+zc47 q z*t) := by
   classical
-  let F : K→K[X] := fun z => r+zc47 q z*t
-  let G : K→K[X] := fun z => EuclideanDomain.gcd D (F z)
+  let F : K→ K[X] := fun z => r+zc47 q z*t
+  let G : K→ K[X] := fun z => EuclideanDomain.gcd D (F z)
   let E := S.filter fun z => ¬IsCoprime D (F z)
   have gD (z : K) : G z ∣ D := EuclideanDomain.gcd_dvd_left _ _
   have gF (z : K) : G z ∣ F z := EuclideanDomain.gcd_dvd_right _ _
@@ -492,7 +492,7 @@ structure Rich where
   P : K → K[X]
   J : K → K[X]
   pd : ∀ z∈S, (P z).natDegree≤1048575
-  jd : ∀ z∈S, 1471989≤(J z).natDegree
+  jd : ∀ z∈S, 1471909≤(J z).natDegree
   jh : ∀ z∈S, J z∣f.H
   jy : ∀ z∈S, J z∣P z+f.msg z
   fp : ∀ z∈S, J z^3∣f.a z*(P z)^4+f.H*f.b z*(P z)^2+f.c z
@@ -747,12 +747,12 @@ namespace Family47
 open Matrix
 variable {S : Finset K} {q : ℕ} (f : Family47 S q)
 
-def Wider : Prop := ∀z∈S,286000≤(denominator (f.a z)).natDegree
+def Wider : Prop := ∀z∈S,282000≤(denominator (f.a z)).natDegree
 theorem Wider.restrict {f : Family47 S q} (w : f.Wider) {U : Finset K} (sub : U⊆S) :
     (f.restrict sub).Wider := fun z hz => w z (sub hz)
 
 def Seed47 : Prop :=
-  ∀ (T : Finset K), T⊆S → 83≤ T.card → ∀ A : K[X],
+  ∀ (T : Finset K), T⊆S → 85≤ T.card → ∀ A : K[X],
     (∀z∈T,A∣f.a z) → ∀z∈S,A∣f.a z
 
 def Hard : Prop := f.Wide ∧ f.Seed47 ∧ ∃ r : f.Rich, ∀z∈S, f.b z≠0 ∧
@@ -1235,7 +1235,7 @@ theorem linearDeg (p : Vec) {n : ℕ} (hq : q=1∨q=2) {J : Finset K}
 
 theorem psmall (flat : ∀i,(a.p i).derivative=0) (wide : f.Wider)
     (hq : q=1∨q=2) (hs : 100000000≤ S.card) :
-    ht a.p ≤ 20000 := by
+    ht a.p ≤ 24000 := by
   have := a.t.card
   apply linearDeg _ hq (by omega : 4≤ a.t.I₀.card)
   intro z hz

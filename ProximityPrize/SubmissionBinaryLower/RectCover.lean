@@ -20,7 +20,7 @@ def Interval.Holds (i : Interval) (x : ℚ) : Prop := (i.lo ≤ x) ∧ (x ≤ i.
 def Contains (B : Box) (p c v : ℚ) := B.p.Holds p ∧ B.c.Holds c ∧ B.v.Holds v
 
 def leBox (a b : Box) : Bool :=
-  decide (b.p.lo≤a.p.lo ∧ a.p.hi≤b.p.hi ∧ b.c.lo≤a.c.lo ∧ a.c.hi≤b.c.hi ∧ b.v.lo≤a.v.lo ∧ a.v.hi≤b.v.hi)
+  decide (b.p.lo≤ a.p.lo ∧ a.p.hi≤ b.p.hi ∧ b.c.lo≤ a.c.lo ∧ a.c.hi≤ b.c.hi ∧ b.v.lo≤ a.v.lo ∧ a.v.hi≤ b.v.hi)
 
 inductive Axis | p | c | v deriving Repr
 inductive Subdivision
@@ -35,7 +35,7 @@ def cutBox (b : Box) (a : Axis) (k : ℚ) : Box × Box :=
   | .v => (⟨b.p,b.c,⟨b.v.lo,k⟩⟩,⟨b.p,b.c,⟨k,b.v.hi⟩⟩)
 
 def check (boxes : Array Box) (b : Box) : Subdivision → Bool
-| .leaf i => if h : i<boxes.size then leBox b boxes[i] else false
+| .leaf i => if h : i< boxes.size then leBox b boxes[i] else false
 | .split a k l r => check boxes (cutBox b a k).1 l && check boxes (cutBox b a k).2 r
 
 theorem sound (boxes : Array Box) (b : Box) (t : Subdivision) (ok : check boxes b t=true)

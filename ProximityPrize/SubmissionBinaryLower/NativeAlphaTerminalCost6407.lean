@@ -41,11 +41,11 @@ theorem NativeAlphaData.TerminalData.cross_order {D : KerD45Data} {s : KerD45Syz
   exact o
 
 private theorem high_adjust (loss k P f₂ c x : ℤ)
-    (h : loss≤k-4*c+P+f₂+0) (px : P+f₂=2*x) :
+    (h : loss≤ k-4*c+P+f₂+0) (px : P+f₂=2*x) :
     loss-k≤2*x-4*c := by omega
 
 private theorem low_adjust (loss k P f₂ c x : ℤ)
-    (h : loss≤k+P+f₂+5) (px : P+f₂=2*x) (cz : c=0) :
+    (h : loss≤ k+P+f₂+5) (px : P+f₂=2*x) (cz : c=0) :
     loss-k≤2*x+5-4*c := by omega
 
 theorem NativeAlphaData.TerminalData.cost_bound {D : KerD45Data} {s : KerD45Syzygy D}
@@ -100,19 +100,19 @@ theorem NativeAlphaData.TerminalData.cost_bound {D : KerD45Data} {s : KerD45Syzy
   have pd : P+f₂=2*xx := by linarith only [Pord,xxEq]
   change (e=0 ∧ i=0) ∨ (e=1 ∧ i=0) ∨ (e=1 ∧ i=1) at site
   by_cases low : i=0
-  · have ol' : o≥0 := by change -i≤o at ol; rw [low] at ol; linarith only [ol]
-    have bh' : h≥0 := by change -i≤h at bh; rw [low] at bh; linarith only [bh]
-    change 2*ep-2*i+4*c≤k at kC
+  · have ol' : o≥0 := by change -i≤ o at ol; rw [low] at ol; linarith only [ol]
+    have bh' : h≥0 := by change -i≤ h at bh; rw [low] at bh; linarith only [bh]
+    change 2*ep-2*i+4*c≤ k at kC
     rw [low,mul_zero,sub_zero] at kC
     have kl : k-4*c≥2*ep-0 := by linarith only [kC]
-    change loss≤max 0 (2*m-θ)+2*i at uC
+    change loss≤ max 0 (2*m-θ)+2*i at uC
     rw [low,mul_zero] at uC
     have polar' : ep>θ-m → θ-m-0-a₀=2*ρ := by
       change (ep>θ-m→θ-m-i-a₀=2*ρ) at polar
       rwa [low] at polar
     have pb' : pb=((max 0 (θ-ep-h-0)+1)/2) := by unfold pb; rw [low]
-    have pp : P≥g-0-ρ-pb := by
-      change P≥g-i-ρ-pb at payer
+    have pp : P≥ g-0-ρ-pb := by
+      change P≥ g-i-ρ-pb at payer
       rwa [low] at payer
     have kP := terminal_high_signed_cost o g a₀ h m (k-4*c) P loss ρ θ ep pb z f₂
       aReg ol' bh' qOrd m0 mθ rfl kl uC zB oB pb' polar' plt pp
@@ -125,7 +125,7 @@ theorem NativeAlphaData.TerminalData.cost_bound {D : KerD45Data} {s : KerD45Syzy
       · exact (low h.2).elim
       · exact h
     obtain ⟨e1,i1⟩ := eOne
-    have hl : h≥ -1 := by change -i≤h at bh; rwa [i1] at bh
+    have hl : h≥ -1 := by change -i≤ h at bh; rwa [i1] at bh
     have c0 : c=0 := by
       unfold c alphaThreeCredit
       apply if_neg
@@ -142,13 +142,13 @@ theorem NativeAlphaData.TerminalData.cost_bound {D : KerD45Data} {s : KerD45Syzy
       have lk := (Finset.mem_filter.mp jl).2
       subst j'
       omega
-    change 2*ep-2*i+4*c≤k at kC
+    change 2*ep-2*i+4*c≤ k at kC
     rw [i1,c0,mul_zero,add_zero] at kC
-    change loss≤max 0 (2*m-θ)+2*i at uC
+    change loss≤ max 0 (2*m-θ)+2*i at uC
     rw [i1,mul_one] at uC
     change (ep>θ-m→θ-m-i-a₀=2*ρ) at polar
     rw [i1] at polar
-    have ca : ∀ hm : 0<m, a₀+0-4*m≥min 0 (min (1+h-2*m) (a₀+3+z+4*(ρ-g₁))) := by
+    have ca : ∀ hm : 0< m, a₀+0-4*m≥ min 0 (min (1+h-2*m) (a₀+3+z+4*(ρ-g₁))) := by
       intro hm
       let V := ext (planeValue s+planeMap (C y))
       let cY := ext (planeMap (D.f1.eval (C y)))
@@ -163,9 +163,9 @@ theorem NativeAlphaData.TerminalData.cost_bound {D : KerD45Data} {s : KerD45Syzy
       obtain ⟨Vn,ordV⟩ := pos hm
       change ord x V=e-i-m at ordV
       rw [e1,i1] at ordV
-      have co : cY=0 ∨ 0≤ord x cY := by
+      have co : cY=0 ∨ 0≤ ord x cY := by
         right
-        change 0≤ord x (ext (planeMap _))
+        change 0≤ ord x (ext (planeMap _))
         rw [extended_polynomial_order]
         positivity
       obtain ⟨hn,ho⟩ := data.slope_order x
@@ -179,8 +179,8 @@ theorem NativeAlphaData.TerminalData.cost_bound {D : KerD45Data} {s : KerD45Syzy
       have va : ord x a+4*(1-1-m)=a₀+0-4*m := by dsimp only [a₀]; ring
       have vb : 1+h+2*(1-1-m)=1+h-2*m := by ring
       rwa [va,vb] at lb
-    have zd0 : 0≤zd := by dsimp only [zd]; rw [extended_polynomial_order]; positivity
-    have yd0 : 0≤yd := by dsimp only [yd]; rw [extended_polynomial_order]; positivity
+    have zd0 : 0≤ zd := by dsimp only [zd]; rw [extended_polynomial_order]; positivity
+    have yd0 : 0≤ yd := by dsimp only [yd]; rw [extended_polynomial_order]; positivity
     have kP := terminal_low_signed_cost o g a₀ h y₁ m k P loss ρ θ ep g₁ z f₂ wp zd yd
       aReg hl factor qOrd m0 mθ rfl kC uC yB zB zd0 oB polar Pord plt yd0 wpC.1 ca
     change loss-k≤2*xx+5*i-4*c

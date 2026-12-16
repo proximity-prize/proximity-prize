@@ -43,7 +43,7 @@ theorem native_general_companion_budgets {D : KerD45Data} (S : KerD45Syzygy D)
     let k := spatialDegree (nativeDeterminantValue p q r)
     let U := spatialDegree (nativeShiftedQuotient S q r)
     let l : ℤ := (D.n0+D.n1:ℕ)
-    (-4*l≤k+J+U ∧
+    (-4*l≤ k+J+U ∧
       2*((ratModel (ext T)).denom.natDegree:ℤ)≤2*k+((D.gj 2).natDegree:ℤ)+6*l) := by
   let a := ext (planeMap (D.gj 2))
   let k := ext (nativeDeterminantValue p q r)
@@ -59,9 +59,9 @@ theorem native_general_companion_budgets {D : KerD45Data} (S : KerD45Syzygy D)
   constructor
   · let A := (Jden∪support k)∪support U
     have row (x : L) (_ : x∈A) :
-        -4*squarePolarAllowance D x≤ord x k+((-ord x J).toNat:ℤ)+ord x U := by
+        -4*squarePolarAllowance D x≤ ord x k+((-ord x J).toNat:ℤ)+ord x U := by
       have h := (place x).1
-      change -4*squarePolarAllowance D x≤ord x k+max 0 (-ord x J)+ord x U at h
+      change -4*squarePolarAllowance D x≤ ord x k+max 0 (-ord x J)+ord x U at h
       omega
     have res := Finset.sum_le_sum row
     have jc : Jden⊆A := Finset.subset_union_left.trans Finset.subset_union_left
@@ -70,7 +70,7 @@ theorem native_general_companion_budgets {D : KerD45Data} (S : KerD45Syzygy D)
       sum_neg_ord_eq_denom_degree J A jc,support_sum k A kc,support_sum U A Finset.subset_union_right] at res
     have lo := sum_allowance_le D A
     rw [spatialDegree_extend jK _ kN,spatialDegree_extend jK _ uN] at res
-    change -4*((D.n0+D.n1:ℕ):ℤ)≤spatialDegree (nativeDeterminantValue p q r)+
+    change -4*((D.n0+D.n1:ℕ):ℤ)≤ spatialDegree (nativeDeterminantValue p q r)+
       ((ratModel J).denom.natDegree:ℤ)+spatialDegree (nativeShiftedQuotient S q r)
     omega
   · let A := (Tden∪support k)∪support a
@@ -164,7 +164,7 @@ theorem native_T_degree_lower_no_a {D : KerD45Data} (S : KerD45Syzygy D)
     (R T : E) (Tn : T≠0) (norm : (D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
     (cap : ∀ i,D.k i≤3) :
-    -spatialDegree T≤spatialDegree (nativeDeterminantValue p q r)+
+    -spatialDegree T≤ spatialDegree (nativeDeterminantValue p q r)+
       3*((D.n0+D.n1:ℕ):ℤ) := by
   let k := ext (nativeDeterminantValue p q r)
   let t := ext T
@@ -172,9 +172,9 @@ theorem native_T_degree_lower_no_a {D : KerD45Data} (S : KerD45Syzygy D)
   have kN := native_determinant_nonzero S p q r p2 q2 r2
   let A := Tden∪support k
   have row (x : L) (_ : x∈A) :
-      ((-ord x t).toNat:ℤ)≤ord x k+3*squarePolarAllowance D x := by
+      ((-ord x t).toNat:ℤ)≤ ord x k+3*squarePolarAllowance D x := by
     have h := native_general_T_place_no_a S p0 bn p q r qn p2 q2 r2 R T Tn norm cap x
-    change max 0 (-ord x t)≤ord x k+3*squarePolarAllowance D x at h
+    change max 0 (-ord x t)≤ ord x k+3*squarePolarAllowance D x at h
     omega
   have res := Finset.sum_le_sum row
   rw [←Nat.cast_sum,sum_neg_ord_eq_denom_degree t A Finset.subset_union_left,Finset.sum_add_distrib,
@@ -193,7 +193,7 @@ theorem native_T_degree_lower_no_a_three {D : KerD45Data} (S : KerD45Syzygy D)
     (R T : E) (Tn : T≠0) (norm : (D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
     (cap : ∀ i,D.k i≤3) :
-    -spatialDegree T+4*(D.n3:ℤ)≤spatialDegree (nativeDeterminantValue p q r)+
+    -spatialDegree T+4*(D.n3:ℤ)≤ spatialDegree (nativeDeterminantValue p q r)+
       3*((D.n0+D.n1:ℕ):ℤ) := by
   let k := ext (nativeDeterminantValue p q r)
   let t := ext T
@@ -201,9 +201,9 @@ theorem native_T_degree_lower_no_a_three {D : KerD45Data} (S : KerD45Syzygy D)
   have kN := native_determinant_nonzero S p q r p2 q2 r2
   let A := (Tden∪support k)∪threePolarNodes D
   have row (x : L) (_ : x∈A) :
-      ((-ord x t).toNat:ℤ)+4*threeSiteIndicator D x≤ord x k+3*squarePolarAllowance D x := by
+      ((-ord x t).toNat:ℤ)+4*threeSiteIndicator D x≤ ord x k+3*squarePolarAllowance D x := by
     have h := native_general_T_place_no_a_three S p0 bn p q r qn p2 q2 r2 R T Tn norm cap x
-    change max 0 (-ord x t)+4*threeSiteIndicator D x≤ord x k+3*squarePolarAllowance D x at h
+    change max 0 (-ord x t)+4*threeSiteIndicator D x≤ ord x k+3*squarePolarAllowance D x at h
     omega
   have res := Finset.sum_le_sum row
   have tc : Tden⊆A := Finset.subset_union_left.trans Finset.subset_union_left

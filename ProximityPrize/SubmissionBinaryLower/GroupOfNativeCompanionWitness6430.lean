@@ -50,72 +50,7 @@ theorem sum_three_credit (D : KerD45Data) (cap : ∀ i,D.k i≤3)
     exact ⟨fun a => a.2,fun a => ⟨h a,a⟩⟩
   rw [eq,Finset.sum_const,nsmul_eq_mul,mul_one,alphaThreeSites_card D cap]
 
-/-- Summation of the native first-discriminant order estimate over the
-complete signed supports, with the actual three-site credit. -/
-theorem native_first_discriminant_signed_sum {D : KerD45Data} {s : KerD45Syzygy D}
-    {p q : K[X]} {R T : E} (A : NativeAlphaData s p q R T)
-    (p0 : s.P0≠0) (bn : D.gj 1≠0) (qn : q≠0) (r : K[X])
-    (p2 : p^2=(D.gj 2*D.gj 0).derivative)
-    (q2 : q^2=(D.gj 2*D.gj 1).derivative) (r2 : r^2=(D.gj 1*D.gj 0).derivative)
-    (Cn : A.discriminant≠0) (cap : ∀ i,D.k i≤3)
-    (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
-      D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) :
-    -5*spatialDegree (nativeShiftedQuotient s q r)≤
-      5*spatialDegree (nativeDeterminantValue p q r)+4*spatialDegree A.P+
-        2*spatialDegree A.discriminant+spatialDegree A.layer.next+
-        23*((D.n0+D.n1:ℕ):ℤ)-21*(D.n3:ℤ) := by
-  let u := nativeShiftedQuotient s q r
-  let k := nativeDeterminantValue p q r
-  let a := support (ext u)∪support (ext k)
-  let b := support (ext A.P)∪support (ext A.discriminant)
-  let c := support (ext A.layer.next)∪alphaThreeSites D
-  let set := (a∪b)∪c
-  have uw : support (ext u)⊆set :=
-    Finset.subset_union_left.trans (Finset.subset_union_left.trans Finset.subset_union_left)
-  have kw : support (ext k)⊆set :=
-    Finset.subset_union_right.trans (Finset.subset_union_left.trans Finset.subset_union_left)
-  have pw : support (ext A.P)⊆set :=
-    Finset.subset_union_left.trans (Finset.subset_union_right.trans Finset.subset_union_left)
-  have cw : support (ext A.discriminant)⊆set :=
-    Finset.subset_union_right.trans (Finset.subset_union_right.trans Finset.subset_union_left)
-  have fw : support (ext A.layer.next)⊆set := Finset.subset_union_left.trans Finset.subset_union_right
-  have tw : alphaThreeSites D⊆set := Finset.subset_union_right.trans Finset.subset_union_right
-  have h := Finset.sum_le_sum (s:=set) (fun x _ =>
-    native_first_discriminant_place A p0 bn qn r p2 q2 r2 Cn cap primitive x)
-  change (∑ x∈set,-5*ord x (ext u))≤
-      ∑ x∈set,(5*ord x (ext k)+4*ord x (ext A.P)+2*ord x (ext A.discriminant)+
-        ord x (ext A.layer.next)+23*squarePolarAllowance D x-21*alphaThreeCredit D x) at h
-  rw [←Finset.mul_sum,Finset.sum_sub_distrib,Finset.sum_add_distrib,Finset.sum_add_distrib,
-    Finset.sum_add_distrib,Finset.sum_add_distrib,←Finset.mul_sum,←Finset.mul_sum,←Finset.mul_sum,
-    ←Finset.mul_sum,←Finset.mul_sum] at h
-  rw [sum_extension u (native_shifted_quotient_nonzero s p0 q r q2 r2) set uw,
-    sum_extension k (native_determinant_nonzero s p q r p2 q2 r2) set kw,
-    sum_extension A.P (A.P_ne_of_discriminant_ne Cn) set pw,
-    sum_extension A.discriminant Cn set cw,sum_extension _ A.layer.next_ne _ fw,
-    sum_three_credit D cap set tw] at h
-  have hlow := sum_allowance_le D set
-  linarith only [h,hlow]
 
-theorem native_first_discriminant_pole_degree {D : KerD45Data} {s : KerD45Syzygy D}
-    {p q : K[X]} {R T : E} (A : NativeAlphaData s p q R T)
-    (p0 : s.P0≠0) (bn : D.gj 1≠0) (qn : q≠0) (r : K[X])
-    (p2 : p^2=(D.gj 2*D.gj 0).derivative)
-    (q2 : q^2=(D.gj 2*D.gj 1).derivative) (r2 : r^2=(D.gj 1*D.gj 0).derivative)
-    (Cn : A.discriminant≠0) (cap : ∀ i,D.k i≤3)
-    (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
-      D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
-    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<469000)
-    (On : rationalOdd (nativeBetaCoefficient D)≠0) :
-    5*(1048576+spatialDegree (rationalOdd (nativeBetaCoefficient D)))≤
-      5*spatialDegree (planeMap q*nativeShiftedQuotient s q r)+
-      5*spatialDegree (nativeDeterminantValue p q r)+4*spatialDegree A.P+
-        2*spatialDegree A.discriminant+spatialDegree A.layer.next+
-        23*((D.n0+D.n1:ℕ):ℤ)-21*(D.n3:ℤ) := by
-  have h := native_first_discriminant_signed_sum A p0 bn qn r p2 q2 r2 Cn cap primitive
-  have un := native_shifted_quotient_nonzero s p0 q r q2 r2
-  rw [spatialDegree_mul (nz _ qn) un,spatialDegree_algebraMap,
-    native_nonsquare_q_degree bn q qn q2 width On]
-  linarith only [h]
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 end UnitOfNativeAlphaFirstFinite6407
@@ -195,14 +130,14 @@ theorem NativeAlphaData.TerminalData.S_order_lower {D : KerD45Data} {s : KerD45S
     (cap : ∀ i,D.k i ≤ 3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x : L) :
-    4*alphaThreeCredit D x-3*squarePolarAllowance D x+orderOneCredit D x≤ord x (ext data.S) := by
+    4*alphaThreeCredit D x-3*squarePolarAllowance D x+orderOneCredit D x≤ ord x (ext data.S) := by
   have lower := data.ordinary_S_order A B p0 bn qn p2 q2 r2 Tn norm cap primitive x
   by_cases node : ∃ j : I, x=jK (BinaryIRSProfile.domain j)
   · obtain ⟨j,ix⟩ := node
     rw [alphaThreeCredit_at D j x ix,credit_at_node D j x ix]
     by_cases three : D.k j=3
     · have lower := data.order_three_S_order A B p2 q2 r2 j three (primitive j) x ix
-      have nonneg : 0≤squarePolarAllowance D x := by unfold squarePolarAllowance; split <;> omega
+      have nonneg : 0≤ squarePolarAllowance D x := by unfold squarePolarAllowance; split <;> omega
       simp only [three,show (3:ℕ)≠1 by decide,ite_true,ite_false]
       omega
     by_cases one : D.k j=1
@@ -238,9 +173,9 @@ theorem NativeAlphaData.TerminalData.S_order_lower_basic {D : KerD45Data} {s : K
     (cap : ∀ i,D.k i ≤ 3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x : L) :
-    4*alphaThreeCredit D x-3*squarePolarAllowance D x≤ord x (ext data.S) := by
+    4*alphaThreeCredit D x-3*squarePolarAllowance D x≤ ord x (ext data.S) := by
   have h := data.S_order_lower A B p0 bn qn p2 q2 r2 Tn norm cap primitive x
-  have z : 0≤orderOneCredit D x := by unfold orderOneCredit; split <;> decide
+  have z : 0≤ orderOneCredit D x := by unfold orderOneCredit; split <;> decide
   linarith only [h,z]
 
 theorem NativeAlphaData.TerminalData.S_degree_lower {D : KerD45Data} {s : KerD45Syzygy D}
@@ -256,7 +191,7 @@ theorem NativeAlphaData.TerminalData.S_degree_lower {D : KerD45Data} {s : KerD45
     (cap : ∀ i,D.k i ≤ 3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) :
-    4*(D.n3:ℤ)-2*(D.n1:ℤ)-3*(D.n0:ℤ)≤spatialDegree data.S := by
+    4*(D.n3:ℤ)-2*(D.n1:ℤ)-3*(D.n0:ℤ)≤ spatialDegree data.S := by
   classical
   let u := ext data.S
   let support := (ratModel u).num.roots.toFinset∪(ratModel u).denom.roots.toFinset
@@ -347,14 +282,14 @@ private theorem double_shift6430 (x : L) (u : K) (ix : x=jK u) (a c w : K[X])
 private theorem determinant_budget6430 (x : L) {p q r M k : FractionRing L[X]}
     (qn : q≠0) (Mn : M≠0) (kn : k≠0)
     (det : M^2*k=p^2+q*r) (s : ℤ)
-    (pB : p=0 ∨ s≤2*ord x p) (rB : r=0 ∨ s≤ord x q+ord x r) :
-    s-2*ord x M≤ord x k := by
-  have pb : p^2=0 ∨ s≤ord x (p^2) := by
+    (pB : p=0 ∨ s≤2*ord x p) (rB : r=0 ∨ s≤ ord x q+ord x r) :
+    s-2*ord x M≤ ord x k := by
+  have pb : p^2=0 ∨ s≤ ord x (p^2) := by
     by_cases z : p=0
     · exact Or.inl (by rw [z,zero_pow (by decide : (2:ℕ)≠0)])
     rw [ord_pow x z]
     exact Or.inr (by simpa only [Nat.cast_ofNat] using pB.resolve_left z)
-  have qb : q*r=0 ∨ s≤ord x (q*r) := by
+  have qb : q*r=0 ∨ s≤ ord x (q*r) := by
     by_cases z : r=0
     · exact Or.inl (by rw [z,mul_zero])
     rw [ord_mul x qn z]
@@ -365,18 +300,18 @@ private theorem determinant_budget6430 (x : L) {p q r M k : FractionRing L[X]}
 
 /-- At a one-site with regular leading coefficient the determinant pays one more than
 the pole order. The shift used in the pole witness need not be the node value. -/
-theorem one_determinant6430 {D : KerD45Data} (s : KerD45Syzygy D)
+theorem one_determinant48 {D : KerD45Data} (s : KerD45Syzygy D)
     (p q r : K[X]) (qn : q≠0)
     (p2 : p^2=(D.gj 2*D.gj 0).derivative)
     (q2 : q^2=(D.gj 2*D.gj 1).derivative) (r2 : r^2=(D.gj 1*D.gj 0).derivative)
     (R T : E) (norm : (D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
     (x : L) (y : K) (e m : ℤ)
-    (me : ord x (ext (planeMap Ndom))=e) (m0 : 0≤m)
+    (me : ord x (ext (planeMap Ndom))=e) (m0 : 0≤ m)
     (mq : m ≤ 2*ord x (ext (planeMap q)))
     (positive : 0 < m → ext (planeValue s+planeMap (C y))≠0 ∧
       ord x (ext (planeValue s+planeMap (C y)))=e-squarePolarAllowance D x-m)
-    (b : orderOneCredit D x=1) (a : ord x (ext (planeMap (D.gj 2)))=0) :
+    (b : orderOneCredit D x=1) (cond : ord x (ext (planeMap (D.gj 2)))=0 ∨ 0< m) :
     m+1 ≤ ord x (ext (nativeDeterminantValue p q r))-4*alphaThreeCredit D x+
       2*squarePolarAllowance D x := by
   have mem : x ∈ orderOneSites D := by
@@ -397,8 +332,8 @@ theorem one_determinant6430 {D : KerD45Data} (s : KerD45Syzygy D)
   let P := ext (planeMap (p+q*z))
   let J := ext (planeMap (r+q*z^2))
   have both : (P=0 ∨ m+1≤2*ord x P) ∧
-      (J=0 ∨ m+1≤ord x (ext (planeMap q))+ord x J) := by
-    by_cases hm : 0<m
+      (J=0 ∨ m+1≤ ord x (ext (planeMap q))+ord x J) := by
+    by_cases hm : 0< m
     · obtain ⟨vn,vo⟩ := positive hm
       have ee : e=1 := me.symm.trans loc
       rw [ee,ic,sub_self,zero_sub] at vo
@@ -407,7 +342,8 @@ theorem one_determinant6430 {D : KerD45Data} (s : KerD45Syzygy D)
       rw [vo'] at hp hr
       dsimp only [P,J,z]
       exact ⟨hp.imp_right (by omega),hr.imp_right (by omega)⟩
-    · have reg : (D.gj 2).eval (BinaryIRSProfile.domain j)≠0 := by
+    · have a:=cond.resolve_right hm
+      have reg : (D.gj 2).eval (BinaryIRSProfile.domain j)≠0 := by
         rw [ix,extended_polynomial_order,←eq_rootMultiplicity_map (jK).injective] at a
         intro h
         have hj' : 0 < (D.gj 2).rootMultiplicity (BinaryIRSProfile.domain j) :=
@@ -423,6 +359,22 @@ theorem one_determinant6430 {D : KerD45Data} (s : KerD45Syzygy D)
     (native_terminal_shifted_determinant p q r z) (m+1) both.1 both.2
   rw [cc,ic]
   omega
+
+theorem one_determinant6430 {D : KerD45Data} (s : KerD45Syzygy D)
+    (p q r : K[X]) (qn : q≠0)
+    (p2 : p^2=(D.gj 2*D.gj 0).derivative)
+    (q2 : q^2=(D.gj 2*D.gj 1).derivative) (r2 : r^2=(D.gj 1*D.gj 0).derivative)
+    (R T : E) (norm : (D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
+      (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
+    (x : L) (y : K) (e m : ℤ)
+    (me : ord x (ext (planeMap Ndom))=e) (m0 : 0≤ m)
+    (mq : m ≤ 2*ord x (ext (planeMap q)))
+    (positive : 0 < m → ext (planeValue s+planeMap (C y))≠0 ∧
+      ord x (ext (planeValue s+planeMap (C y)))=e-squarePolarAllowance D x-m)
+    (b : orderOneCredit D x=1) (a : ord x (ext (planeMap (D.gj 2)))=0) :
+    m+1 ≤ ord x (ext (nativeDeterminantValue p q r))-4*alphaThreeCredit D x+
+      2*squarePolarAllowance D x := by
+  exact one_determinant48 s p q r qn p2 q2 r2 R T norm x y e m me m0 mq positive b (.inl a)
 
 /-- A one-site at the lowest determinant order forces the shifted plane to fit.
 The polar equation then rules out a pole of R at a simple leading root. -/
@@ -452,7 +404,7 @@ theorem one_regular39 {D : KerD45Data} {s : KerD45Syzygy D} {p q : K[X]} {R T : 
   let Q := ext (planeMap q)
   have q0 : 0 ≤ ord x Q := by unfold Q; rw [extended_polynomial_order]; positivity
   have qn' := extended_ne6430 _ qn
-  have fit : Q*V=0 ∨ 1≤ord x (Q*V) := by
+  have fit : Q*V=0 ∨ 1≤ ord x (Q*V) := by
     by_cases zero : V=0
     · left; rw [zero,mul_zero]
     right
@@ -464,10 +416,10 @@ theorem one_regular39 {D : KerD45Data} {s : KerD45Syzygy D} {p q : K[X]} {R T : 
     change _ = 0 ∨ 1 ≤ 2*ord x (ext (planeMap (r+q*z^2))) + ord x V at hr
     have h := determinant_budget6430 x qn' mn kn (native_terminal_shifted_determinant p q r z)
       1 (hp.imp_right (by intro w; change 1≤2*ord x P; omega))
-      (hr.imp_right (by intro w; change 1≤ord x Q + ord x (ext (planeMap (r+q*z^2))); omega))
+      (hr.imp_right (by intro w; change 1≤ ord x Q + ord x (ext (planeMap (r+q*z^2))); omega))
     clear * - h k cc loc
     omega
-  have ph : P=0 ∨ 1≤ord x P := by
+  have ph : P=0 ∨ 1≤ ord x P := by
     by_cases zero : p+q*z=0
     · left; unfold P; rw [zero,map_zero,map_zero]
     right

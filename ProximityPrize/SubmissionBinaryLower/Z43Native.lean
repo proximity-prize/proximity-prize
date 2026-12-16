@@ -1,4 +1,4 @@
--- Keep memory-intensive proofs sequential on the verifier.
+-- Check the largest proofs in sequence.
 import ProximityPrize.SubmissionBinaryLower.GroupOfGateMiddle41
 import ProximityPrize.SubmissionBinaryLower.GroupOfZ43Test
 namespace ProximityPrize.SubmissionBinaryLower.B6443Zero
@@ -119,19 +119,15 @@ theorem z43_first (D : KerD45Data) : (z43_sites D 1).card = D.n1 := by
   rw [Finset.card_map]
 
 theorem z43_M : (Ndom.map ι).natDegree = 2097152 := by
-  rw [natDegree_map_eq_of_injective ι.injective]
-  unfold Ndom
-  rw [natDegree_prod_of_monic _ _ (fun i _ => monic_X_sub_C _)]
-  simp only [natDegree_X_sub_C, Finset.sum_const, Finset.card_univ, smul_eq_mul, mul_one,
-    BinaryIRSProfile.card_index]
- 
-theorem z43_linear : ∀ i, (Ndom.map ι).coeff i ≠ 0 → ∃ k : ℕ, i = 2^k := by
-  intro i hi
-  have ⟨h, _⟩ := B6401Params.subDomPoly_linearized_and_coeff1 21 le_rfl
-  rw [B6401Params.subDomPoly_21] at h
-  apply h
-  intro z
-  exact hi (by rw [coeff_map,z,map_zero])
+  rw [natDegree_map,locator_degree]
+
+private theorem map_linear48 (M:K[X]) (h:B6401Params.IsLinearized M)
+    (i:ℕ) (nz:(M.map ι).coeff i ≠ 0) : ∃ k : ℕ, i=2^k :=
+  h i (fun e => nz (by rw [coeff_map,e,map_zero]))
+
+theorem z43_linear : ∀ i, (Ndom.map ι).coeff i ≠ 0 → ∃ k : ℕ, i = 2^k :=
+  map_linear48 Ndom (Eq.mp (congrArg B6401Params.IsLinearized B6401Params.subDomPoly_21)
+    (B6401Params.subDomPoly_linearized_and_coeff1 21 le_rfl).1)
 
 theorem z43_out_num (A c w f : ℕ) (hmod : w % 4 = (2*A) % 4)
     (hlo : A+c-1 ≤ w) (h1 : A+c = 1 → w = 0)

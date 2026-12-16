@@ -606,17 +606,17 @@ private theorem shift_dvd_iff (x : K) (y : K[X]) (n : ℕ) (p : BiPoly (Polynomi
     exact dvd_mul_right _ _
 
 theorem locator_of_tests (F G : ContactPoly (Polynomial K)) (x : K) (y : K[X]) (b s J order : ℕ)
-    (hF : F.natDegree≤1) (hG : G.natDegree≤s) (dF : contactDeriv F=0) (dG : contactDeriv G=0)
+    (hF : F.natDegree≤1) (hG : G.natDegree≤ s) (dF : contactDeriv F=0) (dG : contactDeriv G=0)
     (hreg : ¬C ((Polynomial.X : (Polynomial K)[X])-C (C x)) ∣ F.coeff 1)
-    (hdeg : (resultant F G 1 s).natDegree≤J+4*s)
+    (hdeg : (resultant F G 1 s).natDegree≤ J+4*s)
     (hord : OrdGE (resultant F G 1 s) x y (order))
-    (htest : ∀ i<b, ∀ j, order≤2*i+j → j≤J+4*s →
+    (htest : ∀ i< b, ∀ j, order≤2*i+j → j≤ J+4*s →
         (((lineShiftHom x y (resultant F G 1 s)).coeff j).coeff (2*i))=0) :
     C ((Polynomial.X : (Polynomial K)[X])-C (C x))^(2*b) ∣ resultant F G 1 s := by
   let r := resultant F G 1 s
   let p := lineShiftHom x y r
-  have hcap : p.natDegree≤J+4*s := (P64C7Auxiliary.lineShift_degree_le r x y).trans hdeg
-  have step (i : ℕ) (hi : i<b) (ih : C (Polynomial.X : (Polynomial K)[X])^(2*i) ∣ p) :
+  have hcap : p.natDegree≤ J+4*s := (P64C7Auxiliary.lineShift_degree_le r x y).trans hdeg
+  have step (i : ℕ) (hi : i< b) (ih : C (Polynomial.X : (Polynomial K)[X])^(2*i) ∣ p) :
       C (Polynomial.X : (Polynomial K)[X])^(2*(i+1)) ∣ p := by
     have middle : C (Polynomial.X : (Polynomial K)[X])^(2*i+1) ∣ p := by
       rw [←map_pow,C_dvd_iff_dvd_coeff] at ih ⊢
@@ -625,9 +625,9 @@ theorem locator_of_tests (F G : ContactPoly (Polynomial K)) (x : K) (y : K[X]) (
       intro n hn
       rcases lt_or_eq_of_le (show n≤2*i by omega) with lt|rfl
       · exact X_pow_dvd_iff.mp (ih j) n lt
-      by_cases high : J+4*s<j
+      by_cases high : J+4*s< j
       · simp only [coeff_eq_zero_of_natDegree_lt (hcap.trans_lt high),coeff_zero]
-      by_cases low : 2*i+j<order
+      by_cases low : 2*i+j< order
       · exact hord (2*i) j low
       · exact htest i hi j (by omega) (by omega)
     have un := (shift_dvd_iff x y _ r).mp middle
@@ -635,30 +635,30 @@ theorem locator_of_tests (F G : ContactPoly (Polynomial K)) (x : K) (y : K[X]) (
     apply (shift_dvd_iff x y _ r).mpr
     simpa only [Nat.mul_add,Nat.mul_one] using hnext
   apply (shift_dvd_iff x y _ r).mp
-  have all (j : ℕ) (hj : j≤b) : C (Polynomial.X : (Polynomial K)[X])^(2*j) ∣ p := by
+  have all (j : ℕ) (hj : j≤ b) : C (Polynomial.X : (Polynomial K)[X])^(2*j) ∣ p := by
     induction j with
     | zero => simp
     | succ j ih => exact step j (by omega) (ih (by omega))
   exact all b le_rfl
 
 theorem regular_locator (F G : ContactPoly (Polynomial K)) (x : K) (y : K[X]) (m b s J : ℕ)
-    (hF : F.natDegree≤1) (hG : G.natDegree≤s) (dF : contactDeriv F=0) (dG : contactDeriv G=0)
+    (hF : F.natDegree≤1) (hG : G.natDegree≤ s) (dF : contactDeriv F=0) (dG : contactDeriv G=0)
     (hreg : ¬C ((Polynomial.X : (Polynomial K)[X])-C (C x)) ∣ F.coeff 1)
-    (hdeg : (resultant F G 1 s).natDegree≤J+4*s)
+    (hdeg : (resultant F G 1 s).natDegree≤ J+4*s)
     (hord : OrdGE (resultant F G 1 s) x y (2*m+3*s))
-    (htest : ∀ i<b, ∀ j, 2*m+3*s≤2*i+j → j≤J+4*s →
+    (htest : ∀ i< b, ∀ j, 2*m+3*s≤2*i+j → j≤ J+4*s →
         (((lineShiftHom x y (resultant F G 1 s)).coeff j).coeff (2*i))=0) :
     C ((Polynomial.X : (Polynomial K)[X])-C (C x))^(2*b) ∣ resultant F G 1 s :=
   locator_of_tests F G x y b s J (2*m+3*s) hF hG dF dG hreg hdeg hord htest
 
-theorem ordinate_cap {w W s J : ℕ} (hw : 1<w) (hJ : W/(w-1)≤J)
-    (F G : ContactPoly (Polynomial K)) (gW : wdeg w G≤W)
+theorem ordinate_cap {w W s J : ℕ} (hw : 1< w) (hJ : W/(w-1)≤ J)
+    (F G : ContactPoly (Polynomial K)) (gW : wdeg w G≤ W)
     (h0 : (F.coeff 0).natDegree≤5) (h1 : (F.coeff 1).natDegree≤4) :
-    (resultant F G 1 s).natDegree≤J+4*s := by
+    (resultant F G 1 s).natDegree≤ J+4*s := by
   apply resultant_ordinate_degree F G s J h0 h1
   intro j _ hn
   apply le_trans _ hJ
-  apply (Nat.le_div_iff_mul_le (by omega : 0<w-1)).mpr
+  apply (Nat.le_div_iff_mul_le (by omega : 0< w-1)).mpr
   have e := wdegBiDom_coeff_le_of_wdeg gW j hn
   have a := wdegBiDom_ge_natDegree_mul w (G.coeff j) hn
   have t := Nat.mul_le_mul_left (G.coeff j).natDegree (Nat.sub_le w 1)
@@ -743,7 +743,7 @@ theorem nonzero_slice (x : K) (y : A) (F : ContactPoly A) (hirr : Irreducible F)
       rcases j with _|(_|j)
       · exact hzero0
       · exact bad
-      · simp [coeff_eq_zero_of_natDegree_lt (by omega : F.natDegree<j+2),evalXAt]
+      · simp [coeff_eq_zero_of_natDegree_lt (by omega : F.natDegree< j+2),evalXAt]
     apply dvd_iff_isRoot.mpr
     have hh := congrArg (fun p : Polynomial A => p.coeff k) hzero
     simpa [evalXAt,coeff_map,IsRoot.def] using hh
@@ -773,10 +773,10 @@ set_option autoImplicit false
 set_option maxHeartbeats 1800000
 variable {K I : Type*} [Field K] [Fintype I] [DecidableEq I]
 
-theorem quartic_sites (w WF : ℕ) (hw : 0<w) (x : I ↪ K) (F : ContactPoly (Polynomial K))
-    (hF : wdeg w F≤WF) (h4 : (F.coeff 1).natDegree=4)
+theorem quartic_sites (w WF : ℕ) (hw : 0< w) (x : I ↪ K) (F : ContactPoly (Polynomial K))
+    (hF : wdeg w F≤ WF) (h4 : (F.coeff 1).natDegree=4)
     (bad : Finset I) (zero : ∀ i∈bad,evalXAt (F.coeff 1) (x i)=0) :
-    bad.card+5*w≤WF+1 := by
+    bad.card+5*w≤ WF+1 := by
   classical
   let P := (F.coeff 1).coeff 4
   have hf1 : F.coeff 1≠0 := by intro h; simp [h] at h4
@@ -792,23 +792,23 @@ theorem quartic_sites (w WF : ℕ) (hw : 0<w) (x : I ↪ K) (F : ContactPoly (Po
     have he := congrArg (fun p : Polynomial (Polynomial K) => p.coeff 4) (zero i hi)
     change P.eval (C (x i))=0
     simpa only [P,evalXAt,coeff_map,coe_evalRingHom,coeff_zero] using he
-  have hc : bad.card≤P.natDegree := calc
+  have hc : bad.card≤ P.natDegree := calc
     _ = (bad.map xx).card := (Finset.card_map _).symm
     _ ≤ P.roots.toFinset.card := Finset.card_le_card hroot
     _ ≤ P.roots.card := Multiset.toFinset_card_le _
     _ ≤ _ := card_roots' P
   have upper := wdegBiDom_coeff_le_of_wdeg hF 1 hf1
-  have hh : P.natDegree+4*w≤wdegBiDom w (F.coeff 1) :=
+  have hh : P.natDegree+4*w≤ wdegBiDom w (F.coeff 1) :=
     Finset.le_sup (f:=fun j => ((F.coeff 1).coeff j).natDegree+j*w) (mem_support_iff.mpr hp)
   omega
 
-theorem normalized {N w WF n2 nb : ℕ} (hN : N≠0) (hw : w≠0) (sub : nb≤n2)
-    (roots : nb+5*w≤WF+1) :
+theorem normalized {N w WF n2 nb : ℕ} (hN : N≠0) (hw : w≠0) (sub : nb≤ n2)
+    (roots : nb+5*w≤ WF+1) :
     (nb : ℚ)/N≤(n2 : ℚ)/N ∧
     (N : ℚ)*((nb : ℚ)/N)≤((WF : ℚ)/w-5)*w+1 := by
   have hn : (N:ℚ)≠0 := Nat.cast_ne_zero.mpr hN
   have wne : (w:ℚ)≠0 := Nat.cast_ne_zero.mpr hw
-  have hh : (nb:ℚ)+5*w≤WF+1 := by exact_mod_cast roots
+  have hh : (nb:ℚ)+5*w≤ WF+1 := by exact_mod_cast roots
   constructor
   · exact div_le_div_of_nonneg_right (by exact_mod_cast sub) (Nat.cast_nonneg _)
   · rw [mul_div_cancel₀ _ hn,sub_mul,div_mul_cancel₀ _ wne]; linarith
@@ -839,7 +839,7 @@ noncomputable local instance : CommRing (Polynomial K) := AddMonoidAlgebra.commR
 noncomputable local instance : CommRing (Polynomial (Polynomial K)) := AddMonoidAlgebra.commRing
 noncomputable local instance : CommRing (Fibre K) := AddMonoidAlgebra.commRing
 
-theorem lower_slices {w WF : ℕ} (hw : 0<w) (x : K) (y : K[X])
+theorem lower_slices {w WF : ℕ} (hw : 0< w) (x : K) (y : K[X])
     (fc : KerDIdx w WF 1 → K[X]) (F : ContactPoly (Polynomial K))
     (he : F=∑ e,cC (fc e)*kerDBasisPoly e.1) (hord : twOrdGE (localized x y fc) 2) :
     ∀ j<3,(ordinateHom x y (F.coeff 0)).coeff j=0 ∧ (ordinateHom x y (F.coeff 1)).coeff j=0 := by
@@ -848,7 +848,7 @@ theorem lower_slices {w WF : ℕ} (hw : 0<w) (x : K) (y : K[X])
   rw [he,ordinate_coeff,ordinate_coeff]
   exact ⟨h.1 0 j (by omega),h.2 0 j (by omega)⟩
 
-theorem form {w WF : ℕ} (hw : 0<w) (x : K) (y : K[X]) (fc : KerDIdx w WF 1 → K[X])
+theorem form {w WF : ℕ} (hw : 0< w) (x : K) (y : K[X]) (fc : KerDIdx w WF 1 → K[X])
     (F : ContactPoly (Polynomial K)) (he : F=∑ e,cC (fc e)*kerDBasisPoly e.1)
     (hord : twOrdGE (localized x y fc) 2) (slope : F.natDegree=1) (dF : contactDeriv F=0)
     (hd4 : (F.coeff 1).natDegree≤4) :
@@ -879,17 +879,17 @@ theorem form {w WF : ℕ} (hw : 0<w) (x : K) (y : K[X]) (fc : KerDIdx w WF 1 →
   by_cases hj : 4=j
   · subst j; simp
   · rw [if_neg hj]
-    by_cases big : 4<j
+    by_cases big : 4< j
     · exact coeff_eq_zero_of_natDegree_lt (hdeg.trans_lt big)
     by_cases low : j<3
     · exact (lower_slices hw x y fc F he hord j low).2
     · have e : j=3 := by omega
       exact e ▸ h3
 
-theorem bad_site {w WF q H : ℕ} (hw : 0<w) (x : K) (y : K[X]) (hy : y.natDegree≤q)
+theorem bad_site {w WF q H : ℕ} (hw : 0< w) (x : K) (y : K[X]) (hy : y.natDegree≤ q)
     (fc : KerDIdx w WF 1 → K[X]) (F : ContactPoly (Polynomial K))
     (he : F=∑ e,cC (fc e)*kerDBasisPoly e.1) (hirr : Irreducible F) (hs : F.natDegree=1)
-    (height : mixed q F≤H) (ordeg : ∀ j,(F.coeff j).natDegree≤5)
+    (height : mixed q F≤ H) (ordeg : ∀ j,(F.coeff j).natDegree≤5)
     (hord : twOrdGE (localized x y fc) 2) (bad : evalXAt (F.coeff 1) x=0) :
     let p := (localized x y fc).coeff 0
     p=(Polynomial.X : Fibre K)^3*tail p ∧ tail p≠0 ∧ Bounds (tail p) 0 2 H := by
@@ -945,8 +945,8 @@ theorem top (F : ContactPoly (Polynomial K)) (x : K) (y : K[X]) (h : (F.coeff 1)
   · have h' : (taylor y p).natDegree<4 := by rw [natDegree_taylor]; omega
     rw [coeff_eq_zero_of_natDegree_lt h',coeff_eq_zero_of_natDegree_lt (by omega : p.natDegree<4)]
 
-theorem quartic_degree {q H : ℕ} (F : ContactPoly (Polynomial K)) (x : K) (hf : mixed q F≤H) :
-    (quartic F x).natDegree≤H := by
+theorem quartic_degree {q H : ℕ} (F : ContactPoly (Polynomial K)) (x : K) (hf : mixed q F≤ H) :
+    (quartic F x).natDegree≤ H := by
   unfold quartic
   apply P64Resultant.natDegree_eval_C_le_of_coeff ((F.coeff 1).coeff 4) x H
   intro a; by_cases hz : ((F.coeff 1).coeff 4).coeff a=0
@@ -986,7 +986,7 @@ theorem unit_at_miss (F : ContactPoly (Polynomial K)) (x : K) (y : K[X]) (z : K)
   unit_at_miss_of_monomial F x y z P 4 (quartic F x) quart retained miss
 
 theorem regular_miss (F G : ContactPoly (Polynomial K)) (x : K) (y : K[X]) (z : K) (P : K[X]) (s b : ℕ)
-    (hF : F.natDegree≤1) (hG : G.natDegree≤s) (onF : evalContact (evalZContact F z) P=0)
+    (hF : F.natDegree≤1) (hG : G.natDegree≤ s) (onF : evalContact (evalZContact F z) P=0)
     (quart : ordinateHom x y (F.coeff 1)=monomial 4 (quartic F x))
     (retained : (quartic F x).eval z≠0) (miss : P.eval x≠y.eval z)
     (hd : C ((Polynomial.X : (Polynomial K)[X])-C (C x))^(2*b) ∣ resultant F G 1 s) :
@@ -1004,7 +1004,7 @@ theorem regular_miss (F G : ContactPoly (Polynomial K)) (x : K) (y : K[X]) (z : 
   exact (Polynomial.resultant_map_map F G 1 s φ).trans he
 
 theorem miss_of_monomial (F G : ContactPoly (Polynomial K)) (x : K) (y : K[X]) (z : K) (P : K[X]) (s b : ℕ)
-    (hF : F.natDegree≤1) (hG : G.natDegree≤s) (onF : evalContact (evalZContact F z) P=0)
+    (hF : F.natDegree≤1) (hG : G.natDegree≤ s) (onF : evalContact (evalZContact F z) P=0)
     (r : ℕ) (c : K[X])
     (quart : ordinateHom x y (F.coeff 1)=monomial r c)
     (retained : c.eval z≠0) (miss : P.eval x≠y.eval z)
@@ -1045,9 +1045,9 @@ theorem nonzero_quartic (F : ContactPoly (Polynomial K)) (x : K) (y : K[X])
   change taylor y (evalXAt (F.coeff 1) x)=0 at form
   exact reg ((taylor_eq_zero _ _).mp form)
 
-theorem excluded (F : ContactPoly (Polynomial K)) (q H : ℕ) (height : mixed q F≤H)
+theorem excluded (F : ContactPoly (Polynomial K)) (q H : ℕ) (height : mixed q F≤ H)
     (x : I → K) (good : Finset I) (nonzero : ∀ i∈good,quartic F (x i)≠0) :
-    ∃ E : Finset K,E.card≤good.card*H ∧ ∀ z∉E,∀ i∈good,(quartic F (x i)).eval z≠0 := by
+    ∃ E : Finset K,E.card≤ good.card*H ∧ ∀ z∉E,∀ i∈good,(quartic F (x i)).eval z≠0 := by
   classical
   let E := good.biUnion fun i => (quartic F (x i)).roots.toFinset
   refine ⟨E,?_,?_⟩

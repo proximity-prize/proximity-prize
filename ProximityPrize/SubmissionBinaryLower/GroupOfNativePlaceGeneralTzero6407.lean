@@ -604,15 +604,15 @@ private theorem mn₀ : Ndom≠0 := fun z => by
 private theorem mn : planeMap Ndom≠0 := nz _ mn₀
 
 private theorem pure_polar_arithmetic (t l a φ ρ k Δ v : ℤ)
-    (strict : 3*t+4*l<1048576+v) (v0 : 0≤v) (l0 : 0≤l) (aCap : a≤t)
-    (φMin : v-l≤φ) (kMin : -2*l≤k) (Jmin : -Δ≤a+2*ρ)
-    (mass : 2*Δ≤k+4*l) (res : a+4*ρ+4*k+2097152≤9*t-24)
-    (degree : 1048576+2*φ+2*ρ≤k ∨ 1048576+2*φ+2*ρ≤2*a+4*ρ) : False := by
+    (strict : 3*t+4*l<1048576+v) (v0 : 0≤ v) (l0 : 0≤ l) (aCap : a≤ t)
+    (φMin : v-l≤φ) (kMin : -2*l≤ k) (Jmin : -Δ≤ a+2*ρ)
+    (mass : 2*Δ≤ k+4*l) (res : a+4*ρ+4*k+2097152≤9*t-24)
+    (degree : 1048576+2*φ+2*ρ≤ k ∨ 1048576+2*φ+2*ρ≤2*a+4*ρ) : False := by
   rcases degree with h|h <;> omega
 
 theorem native_odd_degree_lower41 {D : KerD45Data}
     (bn : D.gj 1≠0) (cap : ∀ i,D.k i≤3) (O₀ : rationalOdd (nativeBetaCoefficient D)≠0) :
-    (D.n3:ℤ)-((D.n0+D.n1:ℕ):ℤ)≤spatialDegree (rationalOdd (nativeBetaCoefficient D)) := by
+    (D.n3:ℤ)-((D.n0+D.n1:ℕ):ℤ)≤ spatialDegree (rationalOdd (nativeBetaCoefficient D)) := by
   let a := ext (planeMap (D.gj 2))
   let b := ext (planeMap (D.gj 1))
   let M := ext (planeMap Ndom)
@@ -634,18 +634,18 @@ theorem native_odd_degree_lower41 {D : KerD45Data}
   let A := polarSupport41 O ∪ threePolarNodes D
   have row (x : L) (_ : x∈A) :
       threeSiteIndicator D x ≤ ord x O + squarePolarAllowance D x := by
-    have a0 : 0≤ord x a := by dsimp only [a]; rw [extended_polynomial_order]; positivity
-    have b0 : 0≤ord x b := by dsimp only [b]; rw [extended_polynomial_order]; positivity
+    have a0 : 0≤ ord x a := by dsimp only [a]; rw [extended_polynomial_order]; positivity
+    have b0 : 0≤ ord x b := by dsimp only [b]; rw [extended_polynomial_order]; positivity
     have fdeg : ord x f=ord x a+ord x b-ord x M := by
       rw [fEq,ord_div x (mul_ne_zero an bn') Mn',ord_mul x an bn']
     have contact (i : I) (ix : x=jK (BinaryIRSProfile.domain i)) :
-        ((2*D.k i-3:ℕ):ℤ)≤ord x b := by
+        ((2*D.k i-3:ℕ):ℤ)≤ ord x b := by
       dsimp only [b]
       rw [ix,extended_polynomial_order,←eq_rootMultiplicity_map (jK).injective]
       have h := (le_rootMultiplicity_iff bn).mpr (B6407HighThreeProfile.native_middle_contact i)
       change 2*D.k i-3≤(D.gj 1).rootMultiplicity (BinaryIRSProfile.domain i) at h
       omega
-    have nn : 0≤squarePolarAllowance D x := by
+    have nn : 0≤ squarePolarAllowance D x := by
       unfold squarePolarAllowance
       split <;> omega
     let m := 2*(threeSiteIndicator D x - squarePolarAllowance D x)
@@ -663,7 +663,7 @@ theorem native_odd_degree_lower41 {D : KerD45Data}
       by_cases site : ∃ i : I, x=jK (BinaryIRSProfile.domain i)
       · obtain ⟨i,ix⟩ := site
         have mo : ord x M=1 := square_polar_order_locator x ⟨i,ix⟩
-        by_cases hi : 2≤D.k i
+        by_cases hi : 2≤ D.k i
         · have u := contact i ix
           omega
         · have allow : squarePolarAllowance D x=1 := by
@@ -688,7 +688,7 @@ theorem native_odd_degree_lower41 {D : KerD45Data}
 
 theorem native_odd_degree_lower {D : KerD45Data}
     (On : rationalOdd (nativeBetaCoefficient D)≠0) :
-    -((D.n0+D.n1:ℕ):ℤ)≤spatialDegree (rationalOdd (nativeBetaCoefficient D)) := by
+    -((D.n0+D.n1:ℕ):ℤ)≤ spatialDegree (rationalOdd (nativeBetaCoefficient D)) := by
   let a := D.gj 2
   let b := D.gj 1
   let O := rationalOdd (nativeBetaCoefficient D)
@@ -705,13 +705,13 @@ theorem native_odd_degree_lower {D : KerD45Data}
   have part := D.n_sum_eq_N
   change D.n0+D.n1+D.n2+D.n3=2097152 at part
   change ((D.n2+D.n3:ℕ):ℤ)≤2097152+spatialDegree O at e
-  change -((D.n0+D.n1:ℕ):ℤ)≤spatialDegree O
+  change -((D.n0+D.n1:ℕ):ℤ)≤ spatialDegree O
   omega
 
 theorem native_determinant_degree_lower {D : KerD45Data} (S : KerD45Syzygy D)
     (p q r : K[X]) (p2 : p^2=(D.gj 2*D.gj 0).derivative)
     (q2 : q^2=(D.gj 2*D.gj 1).derivative) (r2 : r^2=(D.gj 1*D.gj 0).derivative) :
-    -2*((D.n0+D.n1:ℕ):ℤ)≤spatialDegree (nativeDeterminantValue p q r) := by
+    -2*((D.n0+D.n1:ℕ):ℤ)≤ spatialDegree (nativeDeterminantValue p q r) := by
   have h := BetaKernel.Table.NonzeroFields.determinant_degree S p q r p2 q2 r2
   change (S.Q2.natDegree:ℤ)=spatialDegree (nativeDeterminantValue p q r)+4194304-2*S.p.natDegree at h
   have p := D.n_sum_eq_N
@@ -766,14 +766,14 @@ theorem native_nonsquare_Tzero_excluded {D : KerD45Data} (S : KerD45Syzygy D)
   rw [spatialDegree_algebraMap,spatialDegree_algebraMap,locator_degree] at dRes
   have rp := D.natDegree_ResY_le
   have wf := D.hWF_lo
-  change 5242875≤D.W_F+1 at wf
+  change 5242875≤ D.W_F+1 at wf
   change D.ResY.natDegree≤9*D.W_F-26214375+5 at rp
   have resCap : ((D.gj 2).natDegree:ℤ)+4*spatialDegree R+4*spatialDegree k+2097152≤9*t-24 := by
     unfold t
     omega
   have aB := D.natDegree_gj_le 2
-  change (D.gj 2).natDegree≤D.W_F+1-5242875 at aB
-  have aCap : ((D.gj 2).natDegree:ℤ)≤t := by unfold t; omega
+  change (D.gj 2).natDegree≤ D.W_F+1-5242875 at aB
+  have aCap : ((D.gj 2).natDegree:ℤ)≤ t := by unfold t; omega
   have norm0 : H/a=M^3*R^4+M^4*(0:E)^4 := by
     change (D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2)=_
     rw [norm,zero_pow (by decide : (4:ℕ)≠0),mul_zero,add_zero]
@@ -799,9 +799,9 @@ theorem native_nonsquare_Tzero_excluded {D : KerD45Data} (S : KerD45Syzygy D)
       ((ratModel (ext J)).num.natDegree:ℤ)-(ratModel (ext J)).denom.natDegree
     have n : 0≤((ratModel (ext J)).num.natDegree:ℤ) := by positivity
     omega
-  have mass : 2*Δ≤spatialDegree k+4*l := native_polar_mass_signed_degree S p q r bn qn p2 q2 r2 cap
-  have kMin : -2*l≤spatialDegree k := native_determinant_degree_lower S p q r p2 q2 r2
-  have φMin : (D.n3:ℤ)-l≤spatialDegree O := native_odd_degree_lower41 bn cap O_ne
+  have mass : 2*Δ≤ spatialDegree k+4*l := native_polar_mass_signed_degree S p q r bn qn p2 q2 r2 cap
+  have kMin : -2*l≤ spatialDegree k := native_determinant_degree_lower S p q r p2 q2 r2
+  have φMin : (D.n3:ℤ)-l≤ spatialDegree O := native_odd_degree_lower41 bn cap O_ne
   have uq := (native_general_companion S p q r p2 q2 r2 R 0 norm0).1
   have uEq : u=O*R^2 := by
     unfold u nativeShiftedQuotient

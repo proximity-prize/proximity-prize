@@ -1,13 +1,18 @@
+import ProximityPrize.SubmissionBinaryLower.PEMoveP48
+import ProximityPrize.SubmissionBinaryLower.PackOfFourthMoveCharge47
+import ProximityPrize.SubmissionBinaryLower.PDCPole48
 import ProximityPrize.SubmissionBinaryLower.GroupOfPBook45
 import ProximityPrize.SubmissionBinaryLower.PDCNative47
 import ProximityPrize.SubmissionBinaryLower.PDCFar47
-import ProximityPrize.SubmissionBinaryLower.GroupOfHasseCap41
+import ProximityPrize.SubmissionBinaryLower.AlphaApplyZ48
 import ProximityPrize.SubmissionBinaryLower.GroupOfJMass46
+import ProximityPrize.SubmissionBinaryLower.GroupOfHasseCap41
 import ProximityPrize.SubmissionBinaryLower.GroupOfTerminalJetNative44
 import ProximityPrize.SubmissionBinaryLower.GroupOfGGlobal45
 import ProximityPrize.SubmissionBinaryLower.GroupOfAlphaWallRows6436
 import ProximityPrize.SubmissionBinaryLower.AlphaApply43
 import ProximityPrize.SubmissionBinaryLower.GroupOfJPNative45
+import ProximityPrize.SubmissionBinaryLower.G48Envelope
 import ProximityPrize.SubmissionBinaryLower.EDApplyFast47
 import ProximityPrize.SubmissionBinaryLower.JMass47
 import ProximityPrize.SubmissionBinaryLower.GroupOfG45128Mid
@@ -37,6 +42,9 @@ local notation "EL" => FractionRing L[X]
 local notation "jK" => (algebraMap K L)
 local notation "ext" => extend jK
 
+local notation "SL48" => Finset.subset_union_left
+local notation "SR48" => Finset.subset_union_right
+
 private lemma nzK (f : K[X]) (h : f ≠ 0) : planeMap f ≠ 0 :=
   (_root_.map_ne_zero_iff _ (IsFractionRing.injective K[X] E)).mpr h
 
@@ -45,7 +53,7 @@ variable {A : NativeAlphaData s p q R T}
 variable {B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
 
 theorem native_terminal_wall1_window_global_P45
-    (data : A.TerminalData B r) (p0 : s.P0 ≠ 0) (bn : D.gj 1 ≠ 0) (qn : q ≠ 0)
+    (data : A.TerminalData B r) (cut pole:K[X]) (cn:cut≠0) (pn:pole≠0) (moved:ChargeSupport47 data cut pole) (p0 : s.P0 ≠ 0) (bn : D.gj 1 ≠ 0) (qn : q ≠ 0)
     (p2 : p ^ 2 = (D.gj 2 * D.gj 0).derivative)
     (q2 : q ^ 2 = (D.gj 2 * D.gj 1).derivative) (r2 : r ^ 2 = (D.gj 1 * D.gj 0).derivative)
     (Tn : T ≠ 0) (norm : (D.f1.map planeMap).eval (planeValue s) / planeMap (D.gj 2) =
@@ -73,7 +81,8 @@ theorem native_terminal_wall1_window_global_P45
     let nLow : ℚ := ((D.n0 + D.n1 : ℕ) : ℤ)
     let nOne : ℚ := (D.n1 : ℤ)
     let nThree : ℚ := (D.n3 : ℤ)
-    Prows45 degR zDen degK degU degY nLow nOne nThree := by
+    Prows45 degR zDen degK degU degY nLow nOne nThree ∨
+    GrowsMove48 (cut.natDegree:ℚ) (pole.natDegree:ℚ) degR zDen degK degU degY nLow nOne nThree := by
   let H : ℤ := ((2 ^ j : ℕ) : ℤ)
   let JL := J.map jK
   let eL := e.map jK
@@ -113,9 +122,9 @@ theorem native_terminal_wall1_window_global_P45
       change ord x (ext (planeMap B.den)) = _
       rw [dPow, map_pow, map_pow, ord_pow x (lift _ (nzK _ en)), extended_polynomial_order]
     rw [hx,mul_one] at hg
-    have nz : (data.pointNumbers x m).secondNumerator ≠ 0 := by omega
+    have nz : (data.pointNumbers x m).secondNumerator ≠ 0 := by rw [hg]; exact hHpos.ne'
     have h0 : (data.pointNumbers x m).secondDenominator = 0 := by
-      rcases pr.coprime_second with h|h <;> omega
+      exact pr.coprime_second.resolve_left nz
     rw [h0] at he
     exact (mul_eq_zero.mp he.symm).resolve_left hHpos.ne'
   have denL : (B.den.natDegree : ℤ) = H*(eL.natDegree:ℤ) := by
@@ -147,6 +156,7 @@ theorem native_terminal_wall1_window_global_P45
     have dg := (A.second_G_degree B bn width).2
     rw [gPow, dPow, natDegree_pow, natDegree_pow] at dg
     apply Nat.le_of_mul_le_mul_left _ (by positivity : 0 < 2 ^ j)
+    clear * - dg
     omega
   obtain ⟨mode,jet,jetNZ,jetCap0,jetLocal,sel,W,Wn,capW,atW,R2,R2nz,cap20,at2⟩ :=
     FifthJet.Trial.native_certificate41 JL eL hJnL henL dfL copL root rn hr1 hdr H (B.den.natDegree:ℤ)
@@ -166,47 +176,53 @@ theorem native_terminal_wall1_window_global_P45
     clear * - Y41
     unfold Y41
     omega
-  let sites : Finset L :=
-    terminalSupport zV ∪
-    ((terminalSupport gV ∪ terminalSupport rV) ∪ (terminalSupport kV ∪ terminalSupport dV)) ∪
-    ((terminalSupport yV ∪ terminalSupport log) ∪ ((terminalSupport Rexpr ∪ terminalSupport root) ∪ alphaThreeSites D)) ∪
-    orderOneSites D ∪ terminalSupport jet ∪ terminalSupport W ∪ terminalSupport R2 ∪ terminalSupport Wg
-  have hsub_Wg : terminalSupport Wg ⊆ sites := by intro x hx; simp [sites,hx]
-  have hsub_2 : terminalSupport R2 ⊆ sites := by intro x hx; simp [sites,hx]
-  have hsub_W : terminalSupport W ⊆ sites := by intro x hx; simp [sites,hx]
-  have hsub_z : terminalSupport zV ⊆ sites := by intro x hx; simp [sites, hx]
-  have hsub_g : terminalSupport gV ⊆ sites := by intro x hx; simp [sites, hx]
-  have hsub_r : terminalSupport rV ⊆ sites := by intro x hx; simp [sites, hx]
-  have hsub_k : terminalSupport kV ⊆ sites := by intro x hx; simp [sites, hx]
-  have hsub_d : terminalSupport dV ⊆ sites := by intro x hx; simp [sites, hx]
-  have hsub_y : terminalSupport yV ⊆ sites := by intro x hx; simp [sites, hx]
-  have hsub_log : terminalSupport log ⊆ sites := by intro x hx; simp [sites, hx]
-  have hsub_R : terminalSupport Rexpr ⊆ sites := by intro x hx; simp [sites, hx]
-  have hsub_root : terminalSupport root ⊆ sites := by intro x hx; simp [sites, hx]
-  have hsub_th : alphaThreeSites D ⊆ sites := by intro x hx; simp [sites, hx]
-  have hsub_jet : terminalSupport jet ⊆ sites := by intro x hx; simp [sites, hx]
-  have hsub_one : orderOneSites D ⊆ sites := by intro x hx; simp [sites, hx]
+  let dp := ext (planeMap pole)
+  let dc := ext (planeMap cut)
+  let sites : Finset L := ((((terminalSupport dp ∪ terminalSupport dc) ∪ (terminalSupport Wg ∪ terminalSupport R2)) ∪ ((terminalSupport W ∪ terminalSupport zV) ∪ (terminalSupport gV ∪ terminalSupport rV))) ∪ (((terminalSupport kV ∪ terminalSupport dV) ∪ (terminalSupport yV ∪ terminalSupport log)) ∪ ((terminalSupport Rexpr ∪ terminalSupport root) ∪ (alphaThreeSites D ∪ (terminalSupport jet ∪ orderOneSites D)))))
+  have hsub_dp : terminalSupport dp ⊆ sites := ((((((SL48).trans SL48)).trans SL48)).trans SL48)
+  have hdP : spatialDegree dp = (pole.natDegree:ℤ) := by
+    unfold dp
+    rw [spatialDegree_extend _ _ (nzK _ pn),spatialDegree_algebraMap]
+  have hsub_dc : terminalSupport dc ⊆ sites := ((((((SR48).trans SL48)).trans SL48)).trans SL48)
+  have hdC : spatialDegree dc = (cut.natDegree:ℤ) := by
+    unfold dc
+    rw [spatialDegree_extend _ _ (nzK _ cn),spatialDegree_algebraMap]
+  have hsub_Wg : terminalSupport Wg ⊆ sites := ((((((SL48).trans SR48)).trans SL48)).trans SL48)
+  have hsub_2 : terminalSupport R2 ⊆ sites := ((((((SR48).trans SR48)).trans SL48)).trans SL48)
+  have hsub_W : terminalSupport W ⊆ sites := ((((((SL48).trans SL48)).trans SR48)).trans SL48)
+  have hsub_z : terminalSupport zV ⊆ sites := ((((((SR48).trans SL48)).trans SR48)).trans SL48)
+  have hsub_g : terminalSupport gV ⊆ sites := ((((((SL48).trans SR48)).trans SR48)).trans SL48)
+  have hsub_r : terminalSupport rV ⊆ sites := ((((((SR48).trans SR48)).trans SR48)).trans SL48)
+  have hsub_k : terminalSupport kV ⊆ sites := ((((((SL48).trans SL48)).trans SL48)).trans SR48)
+  have hsub_d : terminalSupport dV ⊆ sites := ((((((SR48).trans SL48)).trans SL48)).trans SR48)
+  have hsub_y : terminalSupport yV ⊆ sites := ((((((SL48).trans SR48)).trans SL48)).trans SR48)
+  have hsub_log : terminalSupport log ⊆ sites := ((((((SR48).trans SR48)).trans SL48)).trans SR48)
+  have hsub_R : terminalSupport Rexpr ⊆ sites := ((((((SL48).trans SL48)).trans SR48)).trans SR48)
+  have hsub_root : terminalSupport root ⊆ sites := ((((((SR48).trans SL48)).trans SR48)).trans SR48)
+  have hsub_th : alphaThreeSites D ⊆ sites := ((((((SL48).trans SR48)).trans SR48)).trans SR48)
+  have hsub_jet : terminalSupport jet ⊆ sites := ((((((((SL48).trans SR48)).trans SR48)).trans SR48)).trans SR48)
+  have hsub_one : orderOneSites D ⊆ sites := ((((((((SR48).trans SR48)).trans SR48)).trans SR48)).trans SR48)
   have hpoint : ∀ x ∈ sites,
       (Point39.Retained43 t mode sel → 0 ≤ (Point39.table t mode (Point39.selected43 t)).score (ord x kV) (2 * ord x dV + ord x yV) (ord x gV - ord x rV)
         (ord x gV) (ord x yV) (terminalDerivativeCharge j J x) (H * ord x log)
         (H * (ord x Rexpr - |ord x root|)) (H * ord x jet) (ord x zV) (alphaThreeCredit D x)
-        (squarePolarAllowance D x) (orderOneCredit D x) (if 0<ord x gV then ord x yV else 0) (H*ord x W)) ∧
+        (squarePolarAllowance D x) (orderOneCredit D x) (if 0< ord x gV then ord x yV else 0) (H*ord x W)) ∧
       (mode=.z →
         0 ≤ 411*(ord x kV)+578*(2 * ord x dV + ord x yV)-145*(ord x gV - ord x rV)-
           422*(ord x gV)-299*(ord x yV)+169*(terminalDerivativeCharge j J x)+60*(H * ord x log)+
-          21*(H * (ord x Rexpr - |ord x root|))-1171*(alphaThreeCredit D x)+
-          2597*(squarePolarAllowance D x)-1298*(orderOneCredit D x)) ∧
+          21*(H * (ord x Rexpr - |ord x root|))-1184*(alphaThreeCredit D x)+
+          2591*(squarePolarAllowance D x)-1296*(orderOneCredit D x)) ∧
       (∀ (t' : ℤ) (P' : Point39.Weight), Point39.Range43 t' H → (t'= -512 → (B.den.natDegree:ℤ)=0) →
-        P'.V=0 → Point39.ValidP45 t' Point39.pSpec45 P' →
-      0 ≤ P'.score (ord x kV) (2 * ord x dV + ord x yV) (ord x gV - ord x rV)
+        P'.V=0 → Point39.ValidP45 t' Point39.pSpec45 P' → 0≤ P'.A ∧ 0≤ P'.B ∧ P'.C≤ P'.B →
+      0 ≤ P'.score (ord x kV-2*ord x dc-ord x dp) (2 * ord x dV + ord x yV-ord x dc-ord x dp) (ord x gV - ord x rV+ord x dc)
         (ord x gV) (ord x yV) (terminalDerivativeCharge j J x) (H * ord x log)
         (H * (ord x Rexpr - |ord x root|)) (H * ord x jet) (ord x zV) (alphaThreeCredit D x)
-        (squarePolarAllowance D x) (orderOneCredit D x) (if 0<ord x gV then ord x yV else 0) (H*ord x Wg)) ∧
+        (squarePolarAllowance D x) (orderOneCredit D x) (if 0< ord x gV then ord x yV else 0) (H*ord x Wg)) ∧
       (t≠.h16 → mode≠.z → sel=.skip →
       0 ≤ Point39.twoWeight.score (ord x kV) (2 * ord x dV + ord x yV) (ord x gV - ord x rV)
         (ord x gV) (ord x yV) (terminalDerivativeCharge j J x) (H * ord x log)
         (H * (ord x Rexpr - |ord x root|)) (H * ord x jet) (ord x zV) (alphaThreeCredit D x)
-        (squarePolarAllowance D x) (orderOneCredit D x) (if 0<ord x gV then ord x yV else 0) (H*ord x R2)) := by
+        (squarePolarAllowance D x) (orderOneCredit D x) (if 0< ord x gV then ord x yV else 0) (H*ord x R2)) := by
     intro x _
     obtain ⟨kind, atSite⟩ := exists_terminalSiteAt D cap x
     obtain ⟨m, pr⟩ := data.point_rows p0 bn qn p2 q2 r2 Tn norm width cap primitive x atSite
@@ -248,6 +264,7 @@ theorem native_terminal_wall1_window_global_P45
       have hJ0 : JL.rootMultiplicity x = 0 := by
         rw [hG0] at hJmult
         have : (JL.rootMultiplicity x : ℤ) = 0 := by nlinarith only [hJmult, hHpos]
+        clear * - this
         omega
       rw [hord_root x] at h4b ⊢
       exact (hasse_h_four_dvd x hJnL hPn hQn hcopPQ hRn h4b).2 hJ0
@@ -257,6 +274,7 @@ theorem native_terminal_wall1_window_global_P45
       have hJ0 : JL.rootMultiplicity x = 0 := by
         rw [hG0] at hJmult
         have : (JL.rootMultiplicity x : ℤ) = 0 := by nlinarith only [hJmult, hHpos]
+        clear * - this
         omega
       rw [hord_root x] at hb ⊢
       exact hasse_h_simple_pole x hJnL hPn hQn hcopPQ hRn hJ0 hb
@@ -270,6 +288,7 @@ theorem native_terminal_wall1_window_global_P45
       have hJ1 : JL.rootMultiplicity x = 1 := by
         rw [hGH] at hJmult
         have : (JL.rootMultiplicity x : ℤ) = 1 := by nlinarith only [hJmult, hHpos]
+        clear * - this
         omega
       rw [hord_root x] at hbpos hbmod1 ⊢
       exact hasse_h_simple_J_mod1 x hJnL hPn hQn hcopPQ hRn hJ1 hbpos hbmod1
@@ -284,9 +303,9 @@ theorem native_terminal_wall1_window_global_P45
         change ord x (ext (planeMap B.den)) = _
         rw [dPow, map_pow, map_pow, ord_pow x (lift _ (nzK _ en)), extended_polynomial_order]
       by_contra ht
-      have ht' : (eL.rootMultiplicity x : ℤ) = 0 := by omega
+      have ht' : (eL.rootMultiplicity x : ℤ) = 0 := by clear * - ht; omega
       rw [ht',mul_zero] at he
-      omega
+      exact hx.ne' he
     have gloc : FifthJet.Trial.TableC47 ((data.pointNumbers x m).secondNumerator/H)
         ((data.pointNumbers x m).secondDenominator/H) (ord x root) (ord x (root+1)) (ord x Wg) := by
       have he : (data.pointNumbers x m).secondDenominator = H * (eL.rootMultiplicity x : ℤ) := by
@@ -312,9 +331,9 @@ theorem native_terminal_wall1_window_global_P45
         change ord x (ext (planeMap B.den)) = _
         rw [dPow, map_pow, map_pow, ord_pow x (lift _ (nzK _ en)), extended_polynomial_order]
       by_contra ht
-      have ht' : (eL.rootMultiplicity x : ℤ) = 0 := by omega
+      have ht' : (eL.rootMultiplicity x : ℤ) = 0 := by clear * - ht; omega
       rw [ht',mul_zero] at he
-      omega
+      exact hpole.ne' he
     have tloc (hm : mode≠.z) (hk : sel=.skip) :
         FifthJet.Trial.Skip41 ((data.pointNumbers x m).secondNumerator/H)
           (ord x root) (ord x (root+1)) (ord x R2) := by
@@ -343,7 +362,7 @@ theorem native_terminal_wall1_window_global_P45
               (ord x root) ν (ord x R2)) := by
       intro hGpos hLF hLS
       have hz0 : (data.pointNumbers x m).secondDenominator = 0 := by
-        rcases pr.coprime_second with h' | h' <;> omega
+        exact pr.coprime_second.resolve_left hGpos.ne'
       obtain ⟨hb0, hνpos, hHν⟩ :=
         wall1_fourth_error_near data j level e en dPow C₄ root cPow ratioPow rn hr1 x m hz0 hLF hLS
       have hνpos' : 0 < (P + Q).rootMultiplicity x := hνpos
@@ -403,7 +422,7 @@ theorem native_terminal_wall1_window_global_P45
     constructor
     · intro isZ
       subst mode
-      refine local_z43 pr j level (ord x root) (H * ord x log)
+      refine local_z48 pr j level (ord x root) (H * ord x log)
         (ord x Rexpr - |ord x root|) (terminalDerivativeCharge j J x) (orderOneCredit D x)
         (ord x jet) one0 one hs hGdiv hzdiv hc_eq hb_eq hΛ_lo hΛ_ev hh_lo hh_unit hh_4 hh_mod1 hh_pole
         jloc.forget ?_
@@ -411,19 +430,19 @@ theorem native_terminal_wall1_window_global_P45
       obtain ⟨hb0,ν,hν,boundν,hlν,hhν,hnν,vν,_⟩ := hnear h1 h2 h3
       exact ⟨hb0,ν,hν,boundν,hlν,hhν,hnν,vν⟩
     constructor
-    · intro t' P' rg sp vz val
+    · intro t' P' rg sp vz val plus
       have zv : t'= -512 → (data.pointNumbers x m).secondDenominator = 0 := by
         intro h
         exact extended_constant_zero_6436 x B.den (by exact_mod_cast sp h)
-      refine Point39.applyP45 pr j level (ord x root) (H * ord x log)
+      refine (moved x m kind atSite pr).applyP48 pr j level (ord x root) (H * ord x log)
         (ord x Rexpr - |ord x root|) (terminalDerivativeCharge j J x) t' (orderOneCredit D x)
-        (ord x jet) (ord x Wg) P' vz val rg one0 one hs zv (AlphaTerminalLog6430.negative_far47 data x m pr) hGdiv hzdiv hc_eq hb_eq hΛ_lo hΛ_ev
+        (ord x jet) (ord x Wg) P' vz val plus (fun eq => zero_site47 (eq ▸ atSite)) rg one0 one hs zv (AlphaTerminalLog6430.negative_pole48 data x m pr) hGdiv hzdiv hc_eq hb_eq hΛ_lo hΛ_ev
         hh_lo hh_unit hh_4 hh_mod1 (Point39.condenseP45 gloc lowg) ?_
       intro h1 h2 h3
       obtain ⟨w,z,wt,jt,yt,xt,uv,_,_,fresh,_⟩ := hnearAll h1 h2 h3
       exact ⟨w,z,wt,jt,yt,xt,uv,fresh⟩
     intro n16 md ks
-    have high : ∀ Hh, t.bound Hh → 32≤Hh := by
+    have high : ∀ Hh, t.bound Hh → 32≤ Hh := by
       intro Hh bound
       clear * - n16 bound
       cases t <;> simp only [Point39.Window.bound] at bound <;> first | omega | contradiction
@@ -434,7 +453,7 @@ theorem native_terminal_wall1_window_global_P45
     · rw [ks] at wloc
       exact wloc.2
     · obtain ⟨a,b,c⟩ := tloc md ks
-      exact ⟨a,b,fun p => ⟨(c p).1,(c p).2.1,fun _ => by omega⟩⟩
+      exact ⟨a,b,fun p => ⟨(c p).1,(c p).2.1,fun _ => ⟨fun h => False.elim ((by decide : ¬(2:ℤ) ≤ 0) h),fun h => False.elim ((by decide : ¬(4:ℤ) ≤ 0) h)⟩⟩⟩
     · intro a b c
       obtain ⟨w,z,wt,jt,yt,xt,uv,_,_,_,extra⟩ := hnearAll a b c
       exact ⟨w,z,wt,jt,yt,xt,uv,extra md ks⟩
@@ -494,7 +513,7 @@ theorem native_terminal_wall1_window_global_P45
     exact_mod_cast minY43
   have paid := Point39.rowP45_of_scores t mode sel H (spatialDegree R) (B.den.natDegree:ℤ)
       (spatialDegree (nativeDeterminantValue p q r)) U ((alphaY (C A.eta) B.num B.den).natDegree:ℤ)
-      ((D.n0+D.n1:ℕ):ℤ) (D.n1:ℤ) (D.n3:ℤ) _ _ _ _ _ _ _ _ _ hdK hc_cap hlog_le0 hsum_R_mul jetCap hlow_sum
+      ((D.n0+D.n1:ℕ):ℤ) (D.n1:ℤ) (D.n3:ℤ) _ _ _ _ _ _ _ _ _ (cut.natDegree:ℤ) (pole.natDegree:ℤ) (by positivity) (by positivity) hdK hc_cap hlog_le0 hsum_R_mul jetCap hlow_sum
       (by positivity) capG (fun ret => by
         have hsum := Finset.sum_le_sum (fun x hx => (hpoint x hx).1 ret)
         simp only [Point39.Weight.score,Finset.sum_const_zero,Finset.sum_sub_distrib,
@@ -526,14 +545,14 @@ theorem native_terminal_wall1_window_global_P45
           hone_sum,hth_sum] at sum43
         rw [hdG,hdY,hdR,hdD] at sum43
         exact sum43)
-      (fun t' P' rg sp vz val => by
-        have sum43 := Finset.sum_le_sum (fun x hx => (hpoint x hx).2.2.1 t' P' rg sp vz val)
+      (fun t' P' rg sp vz val plus => by
+        have sum43 := Finset.sum_le_sum (fun x hx => (hpoint x hx).2.2.1 t' P' rg sp vz val plus)
         simp only [Point39.Weight.score,Finset.sum_const_zero,Finset.sum_sub_distrib,
           Finset.sum_add_distrib,← Finset.mul_sum,
           terminal_sum_degree zV sites hsub_z,terminal_sum_degree gV sites hsub_g,terminal_sum_degree rV sites hsub_r,
           terminal_sum_degree kV sites hsub_k,terminal_sum_degree dV sites hsub_d,terminal_sum_degree yV sites hsub_y,
           terminal_sum_degree jet sites hsub_jet,terminal_sum_degree log sites hsub_log,terminal_sum_degree Wg sites hsub_Wg,
-          hone_sum,hth_sum,hdZ] at sum43
+          terminal_sum_degree dc sites hsub_dc,hdC,terminal_sum_degree dp sites hsub_dp,hdP,hone_sum,hth_sum,hdZ] at sum43
         rw [hdG,hdY,hdR,hdD] at sum43
         exact sum43)
   dsimp only
@@ -561,7 +580,7 @@ open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 
 private theorem threeSource {kind : TerminalSiteKind} {n : TerminalPointNumbers}
     (pr : TerminalPointRows kind n) (hx : kind.threeCredit=1) :
-    n.finalSource=(if 0<n.secondNumerator then 1 else 0) := by
+    n.finalSource=(if 0< n.secondNumerator then 1 else 0) := by
   apply pr.originY1
   cases kind <;> simp [TerminalSiteKind.threeCredit,TerminalSiteKind.isNode] at hx ⊢
 
@@ -619,7 +638,7 @@ def specE45 (k : FifthJet.Trial) : Spec :=
 variable {m b ν y z : ℤ}
 
 private theorem psiInfoE45 (h : FifthJet.Trial.HigherE45 .psi m b ν y)
-    (pole : m=0 → 0<z → min 0 b≤y) : Info psiSpecE45 m b ν y z := by
+    (pole : m=0 → 0< z → min 0 b≤ y) : Info psiSpecE45 m b ν y z := by
   have x := psiInfo h.1 pole
   exact ⟨x.floor,x.mult,x.plain,x.pole,x.left,x.right,x.n1,
     fun a b => (h.2.2.1 rfl a b).1,x.n4,x.m0,x.m1,x.m2,fun a => (h.2.1 rfl a).2,x.m4,x.m5,
@@ -659,19 +678,19 @@ theorem Point39.applyE45 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
     FifthJet.Local branch (G/H) b 0 (Λ/H) V →
     (0 < n.secondDenominator → 0 ≤ V) →
     FifthJet.Trial.HigherE45 k (G/H) b 0 S →
-    (k=.psi → G/H=0 → 0<n.secondDenominator → min 0 b≤S) →
+    (k=.psi → G/H=0 → 0< n.secondDenominator → min 0 b≤ S) →
     (0 < G → 0 < n.leading + 2 * G - w - r → 0 < G + n.firstDenominator - n.crossPolynomial →
       b = 0 ∧ ∃ ν : ℤ, 0 < ν ∧
         4 * min (n.leading + 2 * G - w - r) (G + n.firstDenominator - n.crossPolynomial) ≤ H * ν ∧
         H * (ν - ν % 2) ≤ Λ ∧ ν - 2 ≤ h ∧ (4 ≤ ν → 3 ≤ h) ∧
         FifthJet.Local branch (G/H) b ν (Λ/H) V ∧ FifthJet.Trial.HigherE45 k (G/H) b ν S) →
-    0 ≤ P.score K r w G e c Λ (H*h) (H*V) n.secondDenominator v δ bc (if 0<G then e else 0) (H*S) := by
+    0 ≤ P.score K r w G e c Λ (H*h) (H*V) n.secondDenominator v δ bc (if 0< G then e else 0) (H*S) := by
   intro H r w δ v G K e hGdiv hzdiv hc hb hL hL0 hh hh0 hh4 hh1 hp old pole fresh strong hnear
   let spec := specE45 k
   let τ := S
   have eq : P.score K r w G e c Λ (H*h) (H*V) n.secondDenominator v δ bc
-      (if 0<G then e else 0) (H*S) = P.localPrice K r w G e c Λ (H*h) (H*τ)
-      n.secondDenominator v δ bc (if 0<G then e else 0) := by
+      (if 0< G then e else 0) (H*S) = P.localPrice K r w G e c Λ (H*h) (H*τ)
+      n.secondDenominator v δ bc (if 0< G then e else 0) := by
     unfold Weight.score Weight.localPrice τ
     rw [pzero]
     ring
@@ -737,10 +756,10 @@ theorem Point39.applyE45 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
   have ve44 : v=1 → e=1 := by
     intro hx
     have hY := threeSource pr hx
-    change 0<n.secondNumerator at gp
+    change 0< n.secondNumerator at gp
     rw [ite_eq_left gp] at hY
     exact hY
-  have far : w≤r → (2*G-δ≤r ∨ 2*G+n.leading≤w+r) →
+  have far : w≤ r → (2*G-δ≤ r ∨ 2*G+n.leading≤ w+r) →
       0 ≤ P.localPrice K r w G e c Λ (H*h) (H*τ) n.secondDenominator v δ bc e := by
     intro hw ca
     have py := far_parity6438 (K:=K) (r:=r) (w:=w) hH (by linarith only [hb,zz]) hL0
@@ -771,7 +790,7 @@ theorem Point39.applyE45 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
       linarith only [pr.source_lower,pr.first_denominator_nonneg,hr,hMin]
     have hhL : 0 ≤ Λ := hL0 (by rw [hb0]; decide)
     have hhX : -H ≤ H*h := by nlinarith only [hH,hh4 (by rw [hb0]; exact dvd_zero 4)]
-    have haG : G=H ∨ (G=2*H ∧ c=G) ∨ (3*H≤G ∧ 2*G≤3*c) := by
+    have haG : G=H ∨ (G=2*H ∧ c=G) ∨ (3*H≤ G ∧ 2*G≤3*c) := by
       rcases hm with hs'|hs'|hs'|hs'
       · exact .inl hs'
       · exact .inr (.inl hs')
@@ -781,7 +800,7 @@ theorem Point39.applyE45 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
     have src3 : v=1 → e=1 := by
       intro hx
       have hY := threeSource pr hx
-      change 0<n.secondNumerator at gp
+      change 0< n.secondNumerator at gp
       rw [ite_eq_left gp] at hY
       exact hY
     exact val.near q range bc0 bci so' he' hz haG hkw h3w ⟨h16,fun h => ⟨hv3 h,src3 h⟩⟩ hhL hhX nw
@@ -793,15 +812,15 @@ theorem Point39.applyE45 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
     have hw' : r < w := lt_of_not_ge hw
     have ht0 : 0 ≤ K-r+w := by clear * - hw' hK hi; omega
     have tm := costMainMult37 hH ht hL0 hh4
-    have m2 : 2*H≤G → spec.rest*H ≤ H*τ := by
+    have m2 : 2*H≤ G → spec.rest*H ≤ H*τ := by
       intro mg
-      have mt : 2 ≤ G/H := (Int.le_ediv_iff_mul_le (by clear * - hH; omega : 0<H)).mpr mg
+      have mt : 2 ≤ G/H := (Int.le_ediv_iff_mul_le (by clear * - hH; omega : 0< H)).mpr mg
       have bt : 0 ≤ b := by by_contra! h'; nlinarith only [ht,ht0,h',hH]
       nlinarith only [lp.mult mt bt,hH]
     have ch : G-H ≤ c := by
       have m0 : (G/H)%2≤1 := by clear * - hH; omega
       nlinarith only [hc,hH,m0]
-    have hm' : G=H ∨ (G=2*H ∧ c=G) ∨ (G=3*H ∧ 2*G≤3*c) ∨ (4*H≤G ∧ 4*H≤c ∧ G-H≤c) := by
+    have hm' : G=H ∨ (G=2*H ∧ c=G) ∨ (G=3*H ∧ 2*G≤3*c) ∨ (4*H≤ G ∧ 4*H≤ c ∧ G-H≤ c) := by
       rcases hm with hs'|hs'|hs'|hs'
       · exact .inl hs'
       · exact .inr (.inl hs')
@@ -824,57 +843,60 @@ set_option maxHeartbeats 28000000
 set_option maxRecDepth 8000
 
 structure PriceBookE45 : Prop where
-  ED47D32Mid : ValidED47 32 3 (dSpec47 3) ⟨56916,66785,45166,28317,112068,13279,1376,1406,0,0,147582,323770,161785,235569,223⟩
-  ED47D32Big : ValidED47 32 3 (dSpec47 3) ⟨597577,637624,421337,258614,1235000,40911,0,27420,0,0,1475825,3235900,1617850,0,2101⟩
-  ED47D64Mid : ValidED47 64 2 (dSpec47 2) ⟨16933577,20116484,13605805,7713691,35483224,3017813,0,450021,0,0,44274750,97071060,48535500,41993873,75758⟩
-  ED47D64Big : ValidED47 64 2 (dSpec47 2) ⟨81684,91277,60281,36833,172900,9103,0,2575,0,0,206615,453058,226499,0,347⟩
-  ED47D128Mid : ValidED47 128 3 (dSpec47 3) ⟨1656402,2049199,1347238,775969,3650644,280606,3980,6910,0,0,4427475,9707700,4853550,4373120,8806⟩
-  ED47D128Big : ValidED47 128 3 (dSpec47 3) ⟨2178786,2761515,1786104,1008689,4940000,313610,0,10714,0,0,5903300,12943100,6471400,0,11628⟩
-  ED47D256One : ValidED47 256 3 (dSpec47 3) ⟨109789998,137210303,89900029,51156186,247000000,18060620,0,107626,0,0,295165000,647140300,323570000,294310124,605161⟩
-  ED47D256Two : ValidED47 256 3 (dSpec47 3) ⟨549600,685601,449450,255718,1235000,90265,0,838,0,0,1475825,3235900,1617850,1385172,3016⟩
-  ED47D256Three : ValidED47 256 3 (dSpec47 3) ⟨1641226,2063807,1353573,760724,3705000,269852,293,7884,0,0,4427475,9707132,4853550,2994783,8761⟩
-  ED47D256Four : ValidED47 256 3 (dSpec47 3) ⟨1094240,1375961,902382,507060,2470000,179902,196,5256,0,0,2951650,6471600,3235700,1996522,5841⟩
-  ED47D256Five : ValidED47 256 3 (dSpec47 3) ⟨7695959,9594342,6189972,3638076,17290000,1139016,21961,0,0,0,20661550,45300100,22649900,0,42267⟩
-  ED47D256Big : ValidED47 256 3 (dSpec47 3) ⟨164007,206594,134367,76107,370500,25115,76,705,0,0,442747,970810,485355,0,878⟩
-  ED47D512One : ValidED47 (-512) 3 (dSpec47 3) ⟨221132,272969,178298,103691,494000,35200,449,528,0,0,590330,1294380,647140,988001,1195⟩
-  ED47D512Two : ValidED47 (-512) 3 (dSpec47 3) ⟨221132,272969,178298,103691,494000,35200,449,528,0,0,590330,1294380,647140,988001,1195⟩
-  ED47D1024One : ValidED47 1024 3 (dSpec47 3) ⟨1110041,1360160,895420,510683,2470000,172148,0,9802,0,0,2951650,6471600,3235700,2934640,5731⟩
-  ED47D512Big : ValidED47 0 3 (dSpec47 3) ⟨330341,410692,267118,153868,741000,49711,0,364,0,0,885495,1941452,970710,0,1819⟩
+  PE48High32MidR0 : ValidED47 32 3 (dSpec47 3) ⟨341045,400256,270999,170353,672412,79669,8254,8439,0,0,885495,1941720,970710,1413413,1336⟩
+  PE48High32BigR0 : ValidED47 32 3 (dSpec47 3) ⟨334387,406814,256829,151356,741000,25086,0,6196,0,0,1038635,1495732,754531,0,1582⟩
+  PE48High64MidR0 : ValidED47 64 2 (dSpec47 2) ⟨338821,402480,272116,154124,709664,60357,0,9000,0,0,1109867,1336132,699134,839878,1516⟩
+  PE48High64BigR0 : ValidED47 64 2 (dSpec47 2) ⟨1166622,1303679,861164,526473,2470000,130036,0,36791,0,0,2951650,5832150,2596149,0,4956⟩
+  PE48High128MidR0 : ValidED47 128 3 (dSpec47 3) ⟨33108,40995,27039,15398,74100,5623,33,162,0,0,95907,133353,52999,89249,176⟩
+  PE48High128MidR1 : ValidED47 128 3 (dSpec47 3) ⟨33092,41109,27057,15275,74100,5557,0,129,0,0,148200,193758,96833,130580,178⟩
+  PE48High128MidR2 : ValidED47 128 3 (dSpec47 3) ⟨1104368,1366233,898158,517212,2433763,187071,2653,4607,0,0,2951650,5664524,3193923,2915414,5871⟩
+  PE48High128BigR0 : ValidED47 128 3 (dSpec47 3) ⟨3311518,4098783,2648968,1533736,7410000,444415,0,15571,0,0,10965549,13311590,6971917,0,17705⟩
+  PE48High256OneR0 : ValidED47 256 3 (dSpec47 3) ⟨329470,411731,269700,153369,741000,54182,0,323,0,0,1111004,1352880,717783,882931,1816⟩
+  PE48High256TwoR0 : ValidED47 256 3 (dSpec47 3) ⟨32986,41147,26967,15333,74100,5416,0,50,0,0,111098,134287,69165,83111,181⟩
+  PE48High256ThreeR0 : ValidED47 256 3 (dSpec47 3) ⟨32980,41137,26961,15346,74100,5413,2,49,0,0,111098,134269,68742,82690,181⟩
+  PE48High256FourR0 : ValidED47 256 3 (dSpec47 3) ⟨32980,41137,26961,15346,74100,5413,2,49,0,0,111098,134269,68742,82690,181⟩
+  PE48High256FiveR0 : ValidED47 256 3 (dSpec47 3) ⟨1098206,1371995,887558,515222,2470000,163010,1466,347,0,0,3512413,4981639,2511438,0,6053⟩
+  PE48High256BigR0 : ValidED47 256 3 (dSpec47 3) ⟨329482,411619,266267,154546,741000,48903,440,104,0,0,1053724,1495632,754531,0,1816⟩
+  PE48High512OneR0 : ValidED47 (-512) 3 (dSpec47 3) ⟨110691,136610,89149,51720,247000,17600,225,264,0,0,398754,451288,235539,494000,598⟩
+  PE48High512TwoR0 : ValidED47 (-512) 3 (dSpec47 3) ⟨110691,136610,89149,51720,247000,17600,225,264,0,0,388611,454829,236257,494000,598⟩
+  PE48High1024OneR0 : ValidED47 1024 3 (dSpec47 3) ⟨33114,41087,26814,15348,74100,5193,0,43,0,0,111115,136467,72899,88322,182⟩
+  PE48High512BigR0 : ValidED47 0 3 (dSpec47 3) ⟨330519,410782,267018,153827,741000,50167,35,364,0,0,1070709,1484318,743017,0,1819⟩
   ED47Aux32Mid : Valid43 32 auxSpecE45 ⟨6183,6183,1459,5903,12350,3299,489,0,0,1584,14758,32373,16178,23619,264⟩
   ED47Aux32Big : Valid43 32 auxSpecE45 ⟨12352,12352,2071,11699,24700,8113,492,0,0,3894,29516,64718,32357,0,649⟩
-  ED47Aux64Mid : Valid43 64 auxSpecE45 ⟨24716,24716,5173,23449,40225,15427,1239,0,0,7410,59033,129460,64714,59753,1235⟩
-  ED47Aux64Big : Valid43 64 auxSpecE45 ⟨37052,37052,6525,35192,74100,23200,1839,0,0,11136,88549,194146,97071,0,1856⟩
-  ED47Aux128Mid : Valid43 128 auxSpecE45 ⟨6176,6176,1209,5870,12350,3800,328,0,0,1824,14758,32359,16178,12389,304⟩
-  ED47Aux128Big : Valid43 128 auxSpecE45 ⟨24716,24716,4577,23451,49400,15403,1247,0,0,7398,59033,129460,64714,0,1233⟩
-  ED47Aux256One : Valid43 256 auxSpecE45 ⟨24716,24716,4818,23462,49400,15264,1291,0,0,7332,59033,129460,64714,69282,1222⟩
-  ED47Aux256Two : Valid43 256 auxSpecE45 ⟨12366,12366,2409,11723,24700,7632,646,0,0,3666,29516,64746,32357,34641,611⟩
-  ED47Aux256Three : Valid43 256 auxSpecE45 ⟨24716,24716,4779,23479,49400,15051,1359,0,0,7230,59033,129460,64714,34086,1205⟩
-  ED47Aux256Four : Valid43 256 auxSpecE45 ⟨24716,24716,4779,23479,49400,15051,1359,0,0,7230,59033,129460,64714,34086,1205⟩
-  ED47Aux256Five : Valid43 256 auxSpecE45 ⟨24716,24716,4678,23479,49400,15056,1358,0,0,7230,59033,129460,64714,0,1205⟩
-  ED47Aux256Big : Valid43 256 auxSpecE45 ⟨12366,12366,2339,11731,24700,7528,679,0,0,3618,29516,64746,32357,0,603⟩
-  ED47Aux512One : Valid43 (-512) auxSpecE45 ⟨12366,12366,2390,11731,24700,7527,679,0,0,0,29516,64746,32357,49400,603⟩
-  ED47Aux512Two : Valid43 (-512) auxSpecE45 ⟨12366,12366,2390,11731,24700,7527,679,0,0,0,29516,64746,32357,49400,603⟩
-  ED47Aux1024One : Valid43 1024 auxSpecE45 ⟨12366,12366,2367,11725,24700,7604,655,0,0,3654,29516,64746,32357,34683,609⟩
+  PE48Aux64MidR0 : Valid43 64 auxSpecE45 ⟨123516,123516,25865,117313,201125,77131,6194,0,0,37026,295165,647172,323570,298761,6171⟩
+  PE48Aux64BigR0 : Valid43 64 auxSpecE45 ⟨12358,12358,2175,11723,24700,7734,613,0,0,3714,37221,44517,23573,0,619⟩
+  PE48Aux128MidR0 : Valid43 128 auxSpecE45 ⟨123516,123516,24038,117363,247000,76503,6395,0,0,36726,367032,442913,227111,278231,6121⟩
+  PE48Aux128BigR0 : Valid43 128 auxSpecE45 ⟨123516,123516,22380,117355,247000,76604,6362,0,0,36774,367032,442913,227111,0,6129⟩
+  PE48Aux256OneR0 : Valid43 256 auxSpecE45 ⟨123439,123594,24160,117306,247000,76256,6454,0,0,36606,295165,647172,323570,346268,6101⟩
+  PE48Aux256TwoR0 : Valid43 256 auxSpecE45 ⟨37066,37066,7227,35202,74100,22891,1938,0,0,10992,88549,194174,97071,103272,1832⟩
+  PE48Aux256ThreeR0 : Valid43 256 auxSpecE45 ⟨123516,123516,23897,117463,247000,75252,6795,0,0,36126,295165,647172,323570,170430,6021⟩
+  PE48Aux256FourR0 : Valid43 256 auxSpecE45 ⟨123516,123516,23897,117463,247000,75252,6795,0,0,36126,295165,647172,323570,170430,6021⟩
+  PE48Aux256FiveR0 : Valid43 256 auxSpecE45 ⟨123516,123516,23390,117461,247000,75277,6787,0,0,36138,295165,647172,323570,0,6023⟩
+  PE48Aux256BigR0 : Valid43 256 auxSpecE45 ⟨37058,37058,7017,35235,74100,22583,2036,0,0,10842,88549,194158,97071,0,1807⟩
+  PE48Aux512OneR0 : Valid43 (-512) auxSpecE45 ⟨37066,37066,7170,35227,74100,22581,2037,0,0,0,88549,194174,97071,148200,1807⟩
+  PE48Aux512TwoR0 : Valid43 (-512) auxSpecE45 ⟨37066,37066,7170,35227,74100,22581,2037,0,0,0,88549,194174,97071,148200,1807⟩
+  PE48Aux1024OneR0 : Valid43 1024 auxSpecE45 ⟨37058,37058,7101,35217,74100,22811,1964,0,0,10950,88549,194158,97071,104049,1825⟩
   ED47Aux512Big : Valid43 0 auxSpecE45 ⟨12352,12352,2331,11739,24700,7613,652,0,0,3654,29516,64718,32357,0,609⟩
-  ED47Flat32Mid : ValidED47 32 0 (dSpec47 0) ⟨34635,39666,15284,28885,62405,2124,4370,428,0,0,88549,194342,97071,136506,122⟩
+  PE48Flat32MidR0 : ValidED47 32 0 (dSpec47 0) ⟨11537,13224,5206,9519,22766,843,1424,168,0,0,29516,64774,32357,47467,40⟩
   ED47Flat32Big : ValidED47 32 0 (dSpec47 0) ⟨11349,13412,6348,7345,24700,483,566,559,0,0,29516,64774,32357,0,41⟩
   ED47Flat64Mid : ValidED47 64 0 (dSpec47 0) ⟨58197,65336,32217,39267,116804,4348,3560,2637,0,0,147582,323602,161785,149907,204⟩
   ED47Flat64Big : ValidED47 64 0 (dSpec47 0) ⟨23090,26371,15323,12485,49400,2079,493,1757,0,0,59033,129488,64714,0,63⟩
   ED47Flat128Mid : ValidED47 128 0 (dSpec47 0) ⟨5825189,6525212,2903838,4194253,10079210,281468,450178,208155,0,0,14758250,32357400,16178500,12487461,21063⟩
   ED47Flat128Big : ValidED47 128 0 (dSpec47 0) ⟨5834678,6515723,2987746,4031326,12350000,288736,388545,244292,0,0,14758250,32357400,16178500,0,20768⟩
-  ED47Flat256One : ValidED47 256 0 (dSpec47 0) ⟨175634,195467,89346,122749,370500,9480,12335,6928,0,0,442747,971310,485355,741000,631⟩
-  ED47Flat256Two : ValidED47 256 0 (dSpec47 0) ⟨175634,195467,89346,122749,370500,9480,12335,6928,0,0,442747,971310,485355,741000,631⟩
+  PE48Flat256OneR0 : ValidED47 256 0 (dSpec47 0) ⟨350968,390633,178692,245799,741000,18959,24669,13857,0,0,885495,1853692,882381,1482000,1261⟩
+  PE48Flat256TwoR0 : ValidED47 256 0 (dSpec47 0) ⟨350968,390633,178692,245799,741000,18959,24669,13857,0,0,885495,1869489,898178,1482000,1261⟩
   ED47Flat256Three : ValidED47 256 0 (dSpec47 0) ⟨81228,91773,40581,58431,172900,3943,6179,2860,0,0,206615,453098,226499,224042,300⟩
-  ED47Flat256Four : ValidED47 256 0 (dSpec47 0) ⟨80964,92137,39022,59841,172900,3297,6764,2490,0,0,206615,453198,226499,119886,303⟩
-  ED47Flat256Five : ValidED47 256 0 (dSpec47 0) ⟨57740,65861,27525,42868,123500,2144,4872,1740,0,0,147582,323670,161785,5390,217⟩
+  PE48Flat256FourR0 : ValidED47 256 0 (dSpec47 0) ⟨346574,394459,167238,256876,741000,14127,28985,10670,0,0,885495,1815668,844925,513797,1297⟩
+  PE48Flat256FiveR0 : ValidED47 256 0 (dSpec47 0) ⟨346239,394962,165151,257409,741000,12861,29232,10442,0,0,885495,1941620,970710,32338,1301⟩
   ED47Flat256Big : ValidED47 256 0 (dSpec47 0) ⟨57736,65865,27502,42874,123500,2130,4875,1738,0,0,147582,323670,161785,0,217⟩
-  ED47Flat512One : ValidED47 (-512) 0 (dSpec47 0) ⟨58028,65573,27930,42723,123500,2408,4787,1832,0,0,147582,323670,161785,247000,216⟩
+  PE48Flat512OneR0 : ValidED47 (-512) 0 (dSpec47 0) ⟨1159647,1310554,558616,855364,2470000,48152,95734,36643,0,0,2951650,6055791,2819890,4940001,4317⟩
   ED47Flat512Two : ValidED47 (-512) 0 (dSpec47 0) ⟨58028,65573,27930,42723,123500,2408,4787,1832,0,0,147582,323670,161785,247001,216⟩
   ED47Flat1024One : ValidED47 1024 0 (dSpec47 0) ⟨81273,91728,39601,59139,172900,3458,6406,2711,0,0,206615,453098,226499,224976,303⟩
-  ED47Flat512Big : ValidED47 0 0 (dSpec47 0) ⟨81212,91889,39493,58939,172900,3264,6364,2720,0,0,206615,453198,226499,0,303⟩
+  PE48Flat512BigR0 : ValidED47 0 0 (dSpec47 0) ⟨347908,393693,169141,252834,741000,13939,27318,11630,0,0,885495,1820007,848696,0,1298⟩
 
 theorem rowE45_of_scores (book : PriceBookE45) (t : Window) (d : FifthJet.Branch) (k : FifthJet.Trial)
     (H degR zDen degK degU degY nLow nOne nThree K c Λ xT V low joint S : ℤ)
+    (db dt:ℤ) (dbn:0≤ db) (dtn:0≤ dt)
     (hk : 2*K=degK)
     (hc : 4*c ≤ 4*zDen+degY)
     (hl : Λ ≤ -H)
@@ -886,30 +908,31 @@ theorem rowE45_of_scores (book : PriceBookE45) (t : Window) (d : FifthJet.Branch
     (h : Retained43 t d k → 0 ≤ (table t d (selected43 t)).score K degU (524288+zDen-degR) (524288+zDen) degY c Λ xT V zDen
       nThree low nOne joint S)
     (skip41 : t≠.h16 → d≠.z → k=.skip → 572*524288-32*zDen+300*degY+1164*nThree+0*nOne ≤ 194*degK+600*degU+444*degR+1312*nLow+0*256)
-    (range : t.bound H) (hrange : t=.h512 → H=512 ∨ 1024≤H)
-    (minY : 4*zDen+2*H≤degY)
+    (range : t.bound H) (hrange : t=.h512 → H=512 ∨ 1024≤ H)
+    (minY : 4*zDen+2*H≤ degY)
     (caps : B6444Jet.Caps47 H zDen degY joint)
     (a0 S2 : ℤ)
-    (pair : a0=0 ∨ (a0=(if H=64 then 2 else 3) ∧ S2≤S-H))
+    (pair : a0=0 ∨ (a0=(if H=64 then 2 else 3) ∧ S2≤ S-H))
     (cdv : H∣c)
     (hs256 : H=256 → degY=512 → zDen=0 →
       2*S ≤ k.price42 zDen (degY-4*zDen-512) (8*zDen+2*degK-4*degU-4*degR))
     (allD : k=.psi → ∀ (a t' : ℤ) (P : Weight), a=a0 →
       Range43 t' H → (t'= -512 → zDen=0) → P.V=0 →
-      ValidED47 t' a (dSpec47 a) P → 0≤P.score K degU (524288+zDen-degR)
+      ValidED47 t' a (dSpec47 a) P → 0≤ P.A ∧ 0≤ P.B ∧ P.C≤ P.B → 0≤ P.score (K-2*db-dt) (degU-db-dt) (524288+zDen-degR+db)
         (524288+zDen) degY c Λ xT V zDen nThree low nOne joint ((14-a)*S+a*S2))
-    (zscore : d=.z → 0≤411*K+578*degU-145*(524288+zDen-degR)-422*(524288+zDen)-299*degY+169*c+60*Λ+21*xT-1171*nThree+2597*low-1298*nOne)
+    (zscore : d=.z → 0≤411*K+578*degU-145*(524288+zDen-degR)-422*(524288+zDen)-299*degY+169*c+60*Λ+21*xT-1184*nThree+2591*low-1296*nOne)
     (all : ∀ (t' : ℤ) (P : Weight), Range43 t' H → (t'= -512 → zDen=0) → P.V=0 →
-      Valid43 t' (specE45 k) P → 0≤P.score K degU (524288+zDen-degR) (524288+zDen) degY c Λ xT V zDen nThree low nOne joint S) :
-    Erows45 degR zDen degK degU degY nLow nOne nThree := by
-  have hH : 16≤H := by
+      Valid43 t' (specE45 k) P → 0≤ P.A ∧ 0≤ P.B ∧ P.C≤ P.B → 0≤ P.score (K-2*db-dt) (degU-db-dt) (524288+zDen-degR+db) (524288+zDen) degY c Λ xT V zDen nThree low nOne joint S) :
+    Erows45 degR zDen degK degU degY nLow nOne nThree ∨
+    GrowsMove48 db dt degR zDen degK degU degY nLow nOne nThree := by
+  have hH : 16≤ H := by
     clear * - range
     cases t <;> simp only [Window.bound] at range <;> omega
   have hzeta : 4*zDen+32 ≤ degY := by linarith only [hH,minY]
   by_cases z : d=.z
-  · have amount : 1189089024+1424*zDen+1006*degY+4684*nThree+5192*nOne ≤ 822*degK+2312*degU+580*degR+10388*nLow := by
+  · have amount : 1189089024+1424*zDen+1006*degY+4736*nThree+5184*nOne ≤ 822*degK+2312*degU+580*degR+10364*nLow := by
       linarith only [hk,hc,hl,hx,hi,hH,zscore z]
-    exact .P4316ZOpenm0 (by exact_mod_cast hzeta) (by exact_mod_cast amount)
+    exact .inl (.P4316ZOpenm0 (by exact_mod_cast hzeta) (by exact_mod_cast amount))
   by_cases t16 : t=.h16
   · specialize h ⟨z,t16⟩
     subst t
@@ -918,27 +941,27 @@ theorem rowE45_of_scores (book : PriceBookE45) (t : Window) (d : FifthJet.Branch
       simp only [FifthJet.Price] at hv
       have amount : 580*524288+332*zDen+154*degY+1164*nThree+1324*nOne ≤ 240*degK+516*degU+292*degR+2608*nLow := by
         linarith only [hk,hc,hl,hx,hi,hH,hzz,hv,h]
-      exact .low0 (by exact_mod_cast hzeta) (by exact_mod_cast amount)
+      exact .inl (.low0 (by exact_mod_cast hzeta) (by exact_mod_cast amount))
     · simp only [selected43,table,Weight.score] at h
       simp only [FifthJet.Price] at hv
       have amount : 568*524288+432*zDen+176*degY+1164*nThree+1324*nOne ≤ 240*degK+508*degU+304*degR+2608*nLow := by
         linarith only [hk,hc,hl,hx,hi,hH,hzz,hv,h]
-      exact .low1 (by exact_mod_cast hzeta) (by exact_mod_cast amount)
+      exact .inl (.low1 (by exact_mod_cast hzeta) (by exact_mod_cast amount))
     · exact (z rfl).elim
-  have h32 : 32≤H := by
+  have h32 : 32≤ H := by
     clear * - range t16
     cases t <;> simp [Window.bound] at range t16 <;> omega
   by_cases ks : k=.skip
   · have amount : 572*524288-32*zDen+300*degY+1164*nThree ≤ 194*degK+600*degU+444*degR+1312*nLow := by linarith only [skip41 t16 z ks]
     have b : 4*zDen+64 ≤ degY := by linarith only [minY,h32]
-    exact .skip (by exact_mod_cast b) (by exact_mod_cast amount)
-  have sizes : H=32 ∨ H=64 ∨ H=128 ∨ H=256 ∨ H=512 ∨ 1024≤H := by
+    exact .inl (.skip (by exact_mod_cast b) (by exact_mod_cast amount))
+  have sizes : H=32 ∨ H=64 ∨ H=128 ∨ H=256 ∨ H=512 ∨ 1024≤ H := by
     clear * - range h32 hrange
     cases t <;> simp [Window.bound] at range hrange <;> omega
-  have high44 : (H=512 ∨ 1024≤H) →
+  have high44 : (H=512 ∨ 1024≤ H) →
       (H=512 ∧ degY=1024 ∧ zDen=0 ∧ joint≤1) ∨
       (H=512 ∧ degY=2048 ∧ zDen=0 ∧ joint≤256) ∨
-      (H=1024 ∧ degY=2048 ∧ zDen=0 ∧ joint≤1) ∨ 3072≤degY := by
+      (H=1024 ∧ degY=2048 ∧ zDen=0 ∧ joint≤1) ∨ 3072≤ degY := by
     clear * - caps minY hzz
     rintro (hh|hh)
     · have := caps.level512 hh
@@ -953,643 +976,653 @@ theorem rowE45_of_scores (book : PriceBookE45) (t : Window) (d : FifthJet.Branch
     · rcases sizes with hh|hh|hh|hh|hg
       · by_cases dy : degY≤15104
         · have cm := caps.level32 hh dy
-          have paid := allD rfl 0 32 ⟨34635,39666,15284,28885,62405,2124,4370,428,0,0,88549,194342,97071,136506,122⟩ hα.symm (by simpa [Range43] using hh) (fun h => by omega) rfl book.ED47Flat32Mid
-          simp only [Weight.score] at paid
+          have paid0 := allD rfl 0 32 ⟨11537,13224,5206,9519,22766,843,1424,168,0,0,29516,64774,32357,47467,40⟩ hα.symm (by simpa [Range43] using hh) (fun h => by omega) rfl book.PE48Flat32MidR0 (by decide)
+          simp only [Weight.score] at paid0
           simp only [FifthJet.Trial.price42] at hs41
           have b0 : 4*zDen+64 ≤ degY := by linarith only [minY,hh]
           have b1 : degY ≤ 15104 := by exact dy
           rcases le_total (8*zDen+2*degK-4*degU-4*degR) 0 with cut|cut
           · rw [max_eq_left cut] at hs41
-            have amount : 268383812352+412284*zDen+143940*degY+1062588*nThree+1164852*nOne ≤ 207810*degK+475992*degU+183408*degR+2332104*nLow := by
-              linarith only [hk,hc,hl,hx,hi,paid,hs41,hh,cm]
-            exact .e32m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast amount)
+            have amount0 : 89337014272+135672*zDen+63491*degY+354192*nThree+388284*nOne ≤ 69222*degK+158688*degU+62472*degR+777288*nLow := by
+              linarith only [hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh,cm]
+            exact .inl (.e32m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast amount0))
           · rw [max_eq_right cut] at hs41
-            have amount : 268383812352+248316*zDen+143940*degY+1062588*nThree+1164852*nOne ≤ 248802*degK+394008*degU+101424*degR+2332104*nLow := by
-              linarith only [hk,hc,hl,hx,hi,paid,hs41,hh,cm]
-            exact .e32m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast amount)
-        have dy : 15104≤degY := le_of_not_ge dy
-        have paid := allD rfl 0 32 ⟨11349,13412,6348,7345,24700,483,566,559,0,0,29516,64774,32357,0,41⟩ hα.symm (by simpa [Range43] using hh) (fun h => by omega) rfl book.ED47Flat32Big
-        simp only [Weight.score] at paid
+            have amount0 : 89337014272+81912*zDen+63491*degY+354192*nThree+388284*nOne ≤ 82662*degK+131808*degU+35592*degR+777288*nLow := by
+              linarith only [hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh,cm]
+            exact .inl (.e32m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast amount0))
+        have dy : 15104≤ degY := le_of_not_ge dy
+        have paid0 := allD rfl 0 32 ⟨11349,13412,6348,7345,24700,483,566,559,0,0,29516,64774,32357,0,41⟩ hα.symm (by simpa [Range43] using hh) (fun h => by omega) rfl book.ED47Flat32Big (by decide)
+        simp only [Weight.score] at paid0
         simp only [FifthJet.Trial.price42] at hs41
         have b0 : 4*zDen+64 ≤ degY := by linarith only [minY,hh]
         have b1 : 15104 ≤ degY := by exact dy
         rcases le_total (8*zDen+2*degK-4*degU-4*degR) 0 with cut|cut
         · rw [max_eq_left cut] at hs41
-          have amount : 28716374784+39184*zDen+92018*degY+118064*nThree+129428*nOne ≤ 22698*degK+53648*degU+25392*degR+259096*nLow := by
-            linarith only [hk,hc,hl,hx,hi,paid,hs41,hh]
-          exact .e33m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast amount)
+          have amount0 : 28716374784+39184*zDen+92018*degY+118064*nThree+129428*nOne ≤ 22698*degK+53648*degU+25392*degR+259096*nLow := by
+            linarith only [hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh]
+          exact .inl (.e33m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast amount0))
         · rw [max_eq_right cut] at hs41
-          have amount : 28716374784+20816*zDen+92018*degY+118064*nThree+129428*nOne ≤ 27290*degK+44464*degU+16208*degR+259096*nLow := by
-            linarith only [hk,hc,hl,hx,hi,paid,hs41,hh]
-          exact .e33m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast amount)
+          have amount0 : 28716374784+20816*zDen+92018*degY+118064*nThree+129428*nOne ≤ 27290*degK+44464*degU+16208*degR+259096*nLow := by
+            linarith only [hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh]
+          exact .inl (.e33m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast amount0))
       · by_cases dy : degY≤8320 ∧ 5*joint≤8192+3*degY
         · obtain ⟨dy,cm⟩ := dy
-          have paid := allD rfl 0 64 ⟨58197,65336,32217,39267,116804,4348,3560,2637,0,0,147582,323602,161785,149907,204⟩ hα.symm (by simpa [Range43] using hh) (fun h => by omega) rfl book.ED47Flat64Mid
-          simp only [Weight.score] at paid
+          have paid0 := allD rfl 0 64 ⟨58197,65336,32217,39267,116804,4348,3560,2637,0,0,147582,323602,161785,149907,204⟩ hα.symm (by simpa [Range43] using hh) (fun h => by omega) rfl book.ED47Flat64Mid (by decide)
+          simp only [Weight.score] at paid0
           simp only [FifthJet.Trial.price42] at hs41
           have b0 : 4*zDen+128 ≤ degY := by linarith only [minY,hh]
           have b1 : degY ≤ 8320 := by exact dy
           rcases le_total (8*zDen+2*degK-4*degU-4*degR) 0 with cut|cut
           · rw [max_eq_left cut] at hs41
-            have amount : 744656472064+1008760*zDen+359471*degY+2951640*nThree+3235700*nOne ≤ 581970*degK+1306720*degU+644340*degR+6472040*nLow := by
-              linarith only [hk,hc,hl,hx,hi,paid,hs41,hh,cm]
-            exact .e34m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast amount)
+            have amount0 : 744656472064+1008760*zDen+359471*degY+2951640*nThree+3235700*nOne ≤ 581970*degK+1306720*degU+644340*degR+6472040*nLow := by
+              linarith only [hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh,cm]
+            exact .inl (.e34m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast amount0))
           · rw [max_eq_right cut] at hs41
-            have amount : 744656472064+551800*zDen+359471*degY+2951640*nThree+3235700*nOne ≤ 696210*degK+1078240*degU+415860*degR+6472040*nLow := by
-              linarith only [hk,hc,hl,hx,hi,paid,hs41,hh,cm]
-            exact .e34m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast amount)
+            have amount0 : 744656472064+551800*zDen+359471*degY+2951640*nThree+3235700*nOne ≤ 696210*degK+1078240*degU+415860*degR+6472040*nLow := by
+              linarith only [hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh,cm]
+            exact .inl (.e34m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast amount0))
         have dy : 65536+zDen≤8*degY := (caps.level64_47 hh).resolve_left dy
-        have paid := allD rfl 0 64 ⟨23090,26371,15323,12485,49400,2079,493,1757,0,0,59033,129488,64714,0,63⟩ hα.symm (by simpa [Range43] using hh) (fun h => by omega) rfl book.ED47Flat64Big
-        simp only [Weight.score] at paid
+        have paid0 := allD rfl 0 64 ⟨23090,26371,15323,12485,49400,2079,493,1757,0,0,59033,129488,64714,0,63⟩ hα.symm (by simpa [Range43] using hh) (fun h => by omega) rfl book.ED47Flat64Big (by decide)
+        simp only [Weight.score] at paid0
         simp only [FifthJet.Trial.price42] at hs41
         have b0 : 4*zDen+128 ≤ degY := by linarith only [minY,hh]
         have b1 : 65536+zDen ≤ 8*degY := by exact dy
         rcases le_total (8*zDen+2*degK-4*degU-4*degR) 0 with cut|cut
         · rw [max_eq_left cut] at hs41
-          have amount : 58317729024+74748*zDen+184944*degY+236132*nThree+258856*nOne ≤ 46180*degK+105484*degU+61292*degR+517952*nLow := by
-            linarith only [hk,hc,hl,hx,hi,paid,hs41,hh]
-          exact .e35m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast amount)
+          have amount0 : 58317729024+74748*zDen+184944*degY+236132*nThree+258856*nOne ≤ 46180*degK+105484*degU+61292*degR+517952*nLow := by
+            linarith only [hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh]
+          exact .inl (.e35m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast amount0))
         · rw [max_eq_right cut] at hs41
-          have amount : 58317729024+46524*zDen+184944*degY+236132*nThree+258856*nOne ≤ 53236*degK+91372*degU+47180*degR+517952*nLow := by
-            linarith only [hk,hc,hl,hx,hi,paid,hs41,hh]
-          exact .e35m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast amount)
+          have amount0 : 58317729024+46524*zDen+184944*degY+236132*nThree+258856*nOne ≤ 53236*degK+91372*degU+47180*degR+517952*nLow := by
+            linarith only [hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh]
+          exact .inl (.e35m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast amount0))
       · rcases caps.level128_46 hh with ⟨dy,cm⟩|dy
-        · have paid := allD rfl 0 128 ⟨5825189,6525212,2903838,4194253,10079210,281468,450178,208155,0,0,14758250,32357400,16178500,12487461,21063⟩ hα.symm (by simpa [Range43] using hh) (fun h => by omega) rfl book.ED47Flat128Mid
-          simp only [Weight.score] at paid
+        · have paid0 := allD rfl 0 128 ⟨5825189,6525212,2903838,4194253,10079210,281468,450178,208155,0,0,14758250,32357400,16178500,12487461,21063⟩ hα.symm (by simpa [Range43] using hh) (fun h => by omega) rfl book.ED47Flat128Mid (by decide)
+          simp only [Weight.score] at paid0
           simp only [FifthJet.Trial.price42] at hs41
           have b0 : 4*zDen+256 ≤ degY := by linarith only [minY,hh]
           have b1 : degY ≤ 4352 := by exact dy
           rcases le_total (8*zDen+2*degK-4*degU-4*degR) 0 with cut|cut
           · rw [max_eq_left cut] at hs41
-            have amount : 1486452779504800+2088314000*zDen+740798904*degY+5903300000*nThree+6471400000*nOne ≤ 1165037800*degK+2610084800*degU+1161535200*degR+12942960000*nLow := by
-              linarith only [hk,hc,hl,hx,hi,paid,hs41,hh,cm]
-            exact .e36m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast amount)
+            have amount0 : 1486452779504800+2088314000*zDen+740798904*degY+5903300000*nThree+6471400000*nOne ≤ 1165037800*degK+2610084800*degU+1161535200*degR+12942960000*nLow := by
+              linarith only [hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh,cm]
+            exact .inl (.e36m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast amount0))
           · rw [max_eq_right cut] at hs41
-            have amount : 1486452779504800+1144691600*zDen+740798904*degY+5903300000*nThree+6471400000*nOne ≤ 1400943400*degK+2138273600*degU+689724000*degR+12942960000*nLow := by
-              linarith only [hk,hc,hl,hx,hi,paid,hs41,hh,cm]
-            exact .e36m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast amount)
-        · have paid := allD rfl 0 128 ⟨5834678,6515723,2987746,4031326,12350000,288736,388545,244292,0,0,14758250,32357400,16178500,0,20768⟩ hα.symm (by simpa [Range43] using hh) (fun h => by omega) rfl book.ED47Flat128Big
-          simp only [Weight.score] at paid
+            have amount0 : 1486452779504800+1144691600*zDen+740798904*degY+5903300000*nThree+6471400000*nOne ≤ 1400943400*degK+2138273600*degU+689724000*degR+12942960000*nLow := by
+              linarith only [hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh,cm]
+            exact .inl (.e36m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast amount0))
+        · have paid0 := allD rfl 0 128 ⟨5834678,6515723,2987746,4031326,12350000,288736,388545,244292,0,0,14758250,32357400,16178500,0,20768⟩ hα.symm (by simpa [Range43] using hh) (fun h => by omega) rfl book.ED47Flat128Big (by decide)
+          simp only [Weight.score] at paid0
           simp only [FifthJet.Trial.price42] at hs41
           have b0 : 4*zDen+256 ≤ degY := by linarith only [minY,hh]
           have b1 : 4608 ≤ degY := by exact dy
           rcases le_total (8*zDen+2*degK-4*degU-4*degR) 0 with cut|cut
           · rw [max_eq_left cut] at hs41
-            have amount : 14720259817984+20314976*zDen+45959452*degY+59033000*nThree+64714000*nOne ≤ 11669356*degK+26062892*degU+11950984*degR+129429600*nLow := by
-              linarith only [hk,hc,hl,hx,hi,paid,hs41,hh]
-            exact .e37m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast amount)
+            have amount0 : 14720259817984+20314976*zDen+45959452*degY+59033000*nThree+64714000*nOne ≤ 11669356*degK+26062892*degU+11950984*degR+129429600*nLow := by
+              linarith only [hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh]
+            exact .inl (.e37m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast amount0))
           · rw [max_eq_right cut] at hs41
-            have amount : 14720259817984+11010912*zDen+45959452*degY+59033000*nThree+64714000*nOne ≤ 13995372*degK+21410860*degU+7298952*degR+129429600*nLow := by
-              linarith only [hk,hc,hl,hx,hi,paid,hs41,hh]
-            exact .e37m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast amount)
+            have amount0 : 14720259817984+11010912*zDen+45959452*degY+59033000*nThree+64714000*nOne ≤ 13995372*degK+21410860*degU+7298952*degR+129429600*nLow := by
+              linarith only [hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh]
+            exact .inl (.e37m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast amount0))
       · rcases caps.level256 hh with ⟨dy,zz,cm⟩|⟨dy,zz,cm⟩|⟨dy,zz,cm⟩|⟨dy,cm⟩|⟨dy,zz,cm⟩|dy
-        · have paid := allD rfl 0 256 ⟨175634,195467,89346,122749,370500,9480,12335,6928,0,0,442747,971310,485355,741000,631⟩ hα.symm (by simpa [Range43] using hh) (fun h => by omega) rfl book.ED47Flat256One
+        · have paid0 := allD rfl 0 256 ⟨350968,390633,178692,245799,741000,18959,24669,13857,0,0,885495,1853692,882381,1482000,1261⟩ hα.symm (by simpa [Range43] using hh) (fun h => by omega) rfl book.PE48Flat256OneR0 (by decide)
           have hs41 := hs256 hh dy zz
           have hc : 4*c≤4*zDen+degY-512 := by
             clear * - cdv hh dy zz hc
             rw [hh] at cdv
             omega
-          simp only [Weight.score] at paid
+          simp only [Weight.score] at paid0
           simp only [FifthJet.Trial.price42] at hs41
           have b0 : 4*zDen+512 ≤ degY := by linarith only [minY,hh]
           have b1 : degY=512 := by exact dy
           have b2 : zDen=0 := by exact zz
           rcases le_total (8*zDen+2*degK-4*degU-4*degR) 0 with cut|cut
           · rw [max_eq_left cut] at hs41
-            have amount : 444855204320+613692*zDen+1377252*degY+1770988*nThree+1941420*nOne ≤ 351268*degK+781868*degU+357384*degR+3885240*nLow := by
-              linarith only [hk,hc,hl,hx,hi,paid,hs41,hh,cm]
-            exact .e38m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast amount)
+            have amount0 : 890341578176+1228808*zDen+2754644*degY+3541980*nThree+3529524*nOne ≤ 701936*degK+1562532*degU+714768*degR+7414768*nLow := by
+              linarith only [hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh,cm]
+            exact .inl (.e38m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast cut) (by exact_mod_cast amount0))
           · rw [max_eq_right cut] at hs41
-            have amount : 444855204320+331004*zDen+1377252*degY+1770988*nThree+1941420*nOne ≤ 421940*degK+640524*degU+216040*degR+3885240*nLow := by
-              linarith only [hk,hc,hl,hx,hi,paid,hs41,hh,cm]
-            exact .e38m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast amount)
-        · have paid := allD rfl 0 256 ⟨175634,195467,89346,122749,370500,9480,12335,6928,0,0,442747,971310,485355,741000,631⟩ hα.symm (by simpa [Range43] using hh) (fun h => by omega) rfl book.ED47Flat256Two
-          simp only [Weight.score] at paid
+            have amount0 : 890341578176+663880*zDen+2754644*degY+3541980*nThree+3529524*nOne ≤ 843168*degK+1280068*degU+432304*degR+7414768*nLow := by
+              linarith only [hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh,cm]
+            exact .inl (.e38m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast cut) (by exact_mod_cast amount0))
+        · have paid0 := allD rfl 0 256 ⟨350968,390633,178692,245799,741000,18959,24669,13857,0,0,885495,1869489,898178,1482000,1261⟩ hα.symm (by simpa [Range43] using hh) (fun h => by omega) rfl book.PE48Flat256TwoR0 (by decide)
+          simp only [Weight.score] at paid0
           simp only [FifthJet.Trial.price42] at hs41
           have b0 : 4*zDen+512 ≤ degY := by linarith only [minY,hh]
           have b1 : degY=1024 := by exact dy
           have b2 : zDen=0 := by exact zz
           rcases le_total (8*zDen+2*degK-4*degU-4*degR) 0 with cut|cut
           · rw [max_eq_left cut] at hs41
-            have amount : 444428692480+613692*zDen+1377252*degY+1770988*nThree+1941420*nOne ≤ 351268*degK+781868*degU+357384*degR+3885240*nLow := by
-              linarith only [hk,hc,hl,hx,hi,paid,hs41,hh,cm]
-            exact .e39m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast amount)
+            have amount0 : 889488626688+1228808*zDen+2754644*degY+3541980*nThree+3592712*nOne ≤ 701936*degK+1562532*degU+714768*degR+7477956*nLow := by
+              linarith only [hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh,cm]
+            exact .inl (.e39m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast cut) (by exact_mod_cast amount0))
           · rw [max_eq_right cut] at hs41
-            have amount : 444428692480+331004*zDen+1377252*degY+1770988*nThree+1941420*nOne ≤ 421940*degK+640524*degU+216040*degR+3885240*nLow := by
-              linarith only [hk,hc,hl,hx,hi,paid,hs41,hh,cm]
-            exact .e39m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast amount)
-        · have paid := allD rfl 0 256 ⟨81228,91773,40581,58431,172900,3943,6179,2860,0,0,206615,453098,226499,224042,300⟩ hα.symm (by simpa [Range43] using hh) (fun h => by omega) rfl book.ED47Flat256Three
-          simp only [Weight.score] at paid
+            have amount0 : 889488626688+663880*zDen+2754644*degY+3541980*nThree+3592712*nOne ≤ 843168*degK+1280068*degU+432304*degR+7477956*nLow := by
+              linarith only [hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh,cm]
+            exact .inl (.e39m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast cut) (by exact_mod_cast amount0))
+        · have paid0 := allD rfl 0 256 ⟨81228,91773,40581,58431,172900,3943,6179,2860,0,0,206615,453098,226499,224042,300⟩ hα.symm (by simpa [Range43] using hh) (fun h => by omega) rfl book.ED47Flat256Three (by decide)
+          simp only [Weight.score] at paid0
           simp only [FifthJet.Trial.price42] at hs41
           have b0 : 4*zDen+512 ≤ degY := by linarith only [minY,hh]
           have b1 : degY=1536 := by exact dy
           have b2 : zDen=256 := by exact zz
           rcases le_total (8*zDen+2*degK-4*degU-4*degR) 0 with cut|cut
           · rw [max_eq_left cut] at hs41
-            have amount : 207219380480+290196*zDen+642797*degY+826460*nThree+905996*nOne ≤ 162456*degK+367092*degU+162324*degR+1812392*nLow := by
-              linarith only [hk,hc,hl,hx,hi,paid,hs41,hh,cm]
-            exact .e40m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast amount)
+            have amount0 : 207219380480+290196*zDen+642797*degY+826460*nThree+905996*nOne ≤ 162456*degK+367092*degU+162324*degR+1812392*nLow := by
+              linarith only [hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh,cm]
+            exact .inl (.e40m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast cut) (by exact_mod_cast amount0))
           · rw [max_eq_right cut] at hs41
-            have amount : 207219380480+155796*zDen+642797*degY+826460*nThree+905996*nOne ≤ 196056*degK+299892*degU+95124*degR+1812392*nLow := by
-              linarith only [hk,hc,hl,hx,hi,paid,hs41,hh,cm]
-            exact .e40m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast amount)
-        · have paid := allD rfl 0 256 ⟨80964,92137,39022,59841,172900,3297,6764,2490,0,0,206615,453198,226499,119886,303⟩ hα.symm (by simpa [Range43] using hh) (fun h => by omega) rfl book.ED47Flat256Four
-          simp only [Weight.score] at paid
+            have amount0 : 207219380480+155796*zDen+642797*degY+826460*nThree+905996*nOne ≤ 196056*degK+299892*degU+95124*degR+1812392*nLow := by
+              linarith only [hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh,cm]
+            exact .inl (.e40m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast cut) (by exact_mod_cast amount0))
+        · have paid0 := allD rfl 0 256 ⟨346574,394459,167238,256876,741000,14127,28985,10670,0,0,885495,1815668,844925,513797,1297⟩ hα.symm (by simpa [Range43] using hh) (fun h => by omega) rfl book.PE48Flat256FourR0 (by decide)
+          simp only [Weight.score] at paid0
           simp only [FifthJet.Trial.price42] at hs41
           have b0 : 4*zDen+512 ≤ degY := by linarith only [minY,hh]
           have b1 : degY=2048 := by exact dy
           rcases le_total (8*zDen+2*degK-4*degU-4*degR) 0 with cut|cut
           · rw [max_eq_left cut] at hs41
-            have amount : 206915665792+294472*zDen+643393*degY+826460*nThree+905996*nOne ≤ 161928*degK+368548*degU+156088*degR+1812792*nLow := by
-              linarith only [hk,hc,hl,hx,hi,paid,hs41,hh,cm]
-            exact .e41m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast amount)
+            have amount0 : 887652638528+1264060*zDen+2757623*degY+3541980*nThree+3379700*nOne ≤ 693148*degK+1577836*degU+668952*degR+7262672*nLow := by
+              linarith only [hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh,cm]
+            exact .inl (.e41m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast amount0))
           · rw [max_eq_right cut] at hs41
-            have amount : 206915665792+158728*zDen+643393*degY+826460*nThree+905996*nOne ≤ 195864*degK+300676*degU+88216*degR+1812792*nLow := by
-              linarith only [hk,hc,hl,hx,hi,paid,hs41,hh,cm]
-            exact .e41m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast amount)
-        · have paid := allD rfl 0 256 ⟨57740,65861,27525,42868,123500,2144,4872,1740,0,0,147582,323670,161785,5390,217⟩ hα.symm (by simpa [Range43] using hh) (fun h => by omega) rfl book.ED47Flat256Five
-          simp only [Weight.score] at paid
+            have amount0 : 887652638528+683004*zDen+2757623*degY+3541980*nThree+3379700*nOne ≤ 838412*degK+1287308*degU+378424*degR+7262672*nLow := by
+              linarith only [hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh,cm]
+            exact .inl (.e41m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast amount0))
+        · have paid0 := allD rfl 0 256 ⟨346239,394962,165151,257409,741000,12861,29232,10442,0,0,885495,1941620,970710,32338,1301⟩ hα.symm (by simpa [Range43] using hh) (fun h => by omega) rfl book.PE48Flat256FiveR0 (by decide)
+          simp only [Weight.score] at paid0
           simp only [FifthJet.Trial.price42] at hs41
           have b0 : 4*zDen+512 ≤ degY := by linarith only [minY,hh]
           have b1 : degY=2560 := by exact dy
           have b2 : zDen=512 := by exact zz
           rcases le_total (8*zDen+2*degK-4*degU-4*degR) 0 with cut|cut
           · rw [max_eq_left cut] at hs41
-            have amount : 147595313664+210468*zDen+459736*degY+590328*nThree+647140*nOne ≤ 115480*degK+263444*degU+110100*degR+1294680*nLow := by
-              linarith only [hk,hc,hl,hx,hi,paid,hs41,hh,cm]
-            exact .e42m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast amount)
+            have amount0 : 885995519488+1263836*zDen+2758557*degY+3541980*nThree+3882840*nOne ≤ 692478*degK+1579848*degU+660604*degR+7766480*nLow := by
+              linarith only [hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh,cm]
+            exact .inl (.e42m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast cut) (by exact_mod_cast amount0))
           · rw [max_eq_right cut] at hs41
-            have amount : 147595313664+113252*zDen+459736*degY+590328*nThree+647140*nOne ≤ 139784*degK+214836*degU+61492*degR+1294680*nLow := by
-              linarith only [hk,hc,hl,hx,hi,paid,hs41,hh,cm]
-            exact .e42m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast amount)
-        · have paid := allD rfl 0 256 ⟨57736,65865,27502,42874,123500,2130,4875,1738,0,0,147582,323670,161785,0,217⟩ hα.symm (by simpa [Range43] using hh) (fun h => by omega) rfl book.ED47Flat256Big
-          simp only [Weight.score] at paid
+            have amount0 : 885995519488+680988*zDen+2758557*degY+3541980*nThree+3882840*nOne ≤ 838190*degK+1288424*degU+369180*degR+7766480*nLow := by
+              linarith only [hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh,cm]
+            exact .inl (.e42m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast cut) (by exact_mod_cast amount0))
+        · have paid0 := allD rfl 0 256 ⟨57736,65865,27502,42874,123500,2130,4875,1738,0,0,147582,323670,161785,0,217⟩ hα.symm (by simpa [Range43] using hh) (fun h => by omega) rfl book.ED47Flat256Big (by decide)
+          simp only [Weight.score] at paid0
           simp only [FifthJet.Trial.price42] at hs41
           have b0 : 4*zDen+512 ≤ degY := by linarith only [minY,hh]
           have b1 : 3072 ≤ degY := by exact dy
           rcases le_total (8*zDen+2*degK-4*degU-4*degR) 0 with cut|cut
           · rw [max_eq_left cut] at hs41
-            have amount : 147594161152+210472*zDen+459752*degY+590328*nThree+647140*nOne ≤ 115472*degK+263460*degU+110008*degR+1294680*nLow := by
-              linarith only [hk,hc,hl,hx,hi,paid,hs41,hh]
-            exact .e43m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast amount)
+            have amount0 : 147594161152+210472*zDen+459752*degY+590328*nThree+647140*nOne ≤ 115472*degK+263460*degU+110008*degR+1294680*nLow := by
+              linarith only [hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh]
+            exact .inl (.e43m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast amount0))
           · rw [max_eq_right cut] at hs41
-            have amount : 147594161152+113256*zDen+459752*degY+590328*nThree+647140*nOne ≤ 139776*degK+214852*degU+61400*degR+1294680*nLow := by
-              linarith only [hk,hc,hl,hx,hi,paid,hs41,hh]
-            exact .e43m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast amount)
+            have amount0 : 147594161152+113256*zDen+459752*degY+590328*nThree+647140*nOne ≤ 139776*degK+214852*degU+61400*degR+1294680*nLow := by
+              linarith only [hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh]
+            exact .inl (.e43m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast amount0))
       · rcases high44 hg with ⟨hh,dy,zz,cm⟩|⟨hh,dy,zz,cm⟩|⟨hh,dy,zz,cm⟩|dy
-        · have paid := allD rfl 0 (-512) ⟨58028,65573,27930,42723,123500,2408,4787,1832,0,0,147582,323670,161785,247000,216⟩ hα.symm (by simpa [Range43] using hh) (fun _ => zz) rfl book.ED47Flat512One
-          simp only [Weight.score] at paid
+        · have paid0 := allD rfl 0 (-512) ⟨1159647,1310554,558616,855364,2470000,48152,95734,36643,0,0,2951650,6055791,2819890,4940001,4317⟩ hα.symm (by simpa [Range43] using hh) (fun _ => zz) rfl book.PE48Flat512OneR0 (by decide)
+          simp only [Weight.score] at paid0
           simp only [FifthJet.Trial.price42] at hs41
           have b0 : 4*zDen+1024 ≤ degY := by linarith only [minY,hh]
           have b1 : degY=1024 := by exact dy
           have b2 : zDen=0 := by exact zz
           rcases le_total (8*zDen+2*degK-4*degU-4*degR) 0 with cut|cut
           · rw [max_eq_left cut] at hs41
-            have amount : 148178896032+209940*zDen+459520*degY+590328*nThree+647140*nOne ≤ 116056*degK+262292*degU+111720*degR+1294680*nLow := by
-              linarith only [hk,hc,hl,hx,hi,paid,hs41,hh,cm]
-            exact .e44m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast amount)
+            have amount0 : 2965507288188+4203160*zDen+9190825*degY+11806600*nThree+11279560*nOne ≤ 2319294*degK+5242216*degU+2234464*degR+24223164*nLow := by
+              linarith only [hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh,cm]
+            exact .inl (.e44m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast cut) (by exact_mod_cast amount0))
           · rw [max_eq_right cut] at hs41
-            have amount : 148178896032+113172*zDen+459520*degY+590328*nThree+647140*nOne ≤ 140248*degK+213908*degU+63336*degR+1294680*nLow := by
-              linarith only [hk,hc,hl,hx,hi,paid,hs41,hh,cm]
-            exact .e44m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast amount)
-        · have paid := allD rfl 0 (-512) ⟨58028,65573,27930,42723,123500,2408,4787,1832,0,0,147582,323670,161785,247001,216⟩ hα.symm (by simpa [Range43] using hh) (fun _ => zz) rfl book.ED47Flat512Two
-          simp only [Weight.score] at paid
+            have amount0 : 2965507288188+2269144*zDen+9190825*degY+11806600*nThree+11279560*nOne ≤ 2802798*degK+4275208*degU+1267456*degR+24223164*nLow := by
+              linarith only [hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh,cm]
+            exact .inl (.e44m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast cut) (by exact_mod_cast amount0))
+        · have paid0 := allD rfl 0 (-512) ⟨58028,65573,27930,42723,123500,2408,4787,1832,0,0,147582,323670,161785,247001,216⟩ hα.symm (by simpa [Range43] using hh) (fun _ => zz) rfl book.ED47Flat512Two (by decide)
+          simp only [Weight.score] at paid0
           simp only [FifthJet.Trial.price42] at hs41
           have b0 : 4*zDen+1024 ≤ degY := by linarith only [minY,hh]
           have b1 : degY=2048 := by exact dy
           have b2 : zDen=0 := by exact zz
           rcases le_total (8*zDen+2*degK-4*degU-4*degR) 0 with cut|cut
           · rw [max_eq_left cut] at hs41
-            have amount : 147926955008+209940*zDen+459520*degY+590328*nThree+647140*nOne ≤ 116056*degK+262292*degU+111720*degR+1294680*nLow := by
-              linarith only [hk,hc,hl,hx,hi,paid,hs41,hh,cm]
-            exact .e45m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast amount)
+            have amount0 : 147926955008+209940*zDen+459520*degY+590328*nThree+647140*nOne ≤ 116056*degK+262292*degU+111720*degR+1294680*nLow := by
+              linarith only [hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh,cm]
+            exact .inl (.e45m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast cut) (by exact_mod_cast amount0))
           · rw [max_eq_right cut] at hs41
-            have amount : 147926955008+113172*zDen+459520*degY+590328*nThree+647140*nOne ≤ 140248*degK+213908*degU+63336*degR+1294680*nLow := by
-              linarith only [hk,hc,hl,hx,hi,paid,hs41,hh,cm]
-            exact .e45m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast amount)
-        · have paid := allD rfl 0 1024 ⟨81273,91728,39601,59139,172900,3458,6406,2711,0,0,206615,453098,226499,224976,303⟩ hα.symm (by simpa [Range43] using hh) (fun h => by omega) rfl book.ED47Flat1024One
-          simp only [Weight.score] at paid
+            have amount0 : 147926955008+113172*zDen+459520*degY+590328*nThree+647140*nOne ≤ 140248*degK+213908*degU+63336*degR+1294680*nLow := by
+              linarith only [hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh,cm]
+            exact .inl (.e45m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast cut) (by exact_mod_cast amount0))
+        · have paid0 := allD rfl 0 1024 ⟨81273,91728,39601,59139,172900,3458,6406,2711,0,0,206615,453098,226499,224976,303⟩ hα.symm (by simpa [Range43] using hh) (fun h => by omega) rfl book.ED47Flat1024One (by decide)
+          simp only [Weight.score] at paid0
           simp only [FifthJet.Trial.price42] at hs41
           have b0 : 4*zDen+2048 ≤ degY := by linarith only [minY,hh]
           have b1 : degY=2048 := by exact dy
           have b2 : zDen=0 := by exact zz
           rcases le_total (8*zDen+2*degK-4*degU-4*degR) 0 with cut|cut
           · rw [max_eq_left cut] at hs41
-            have amount : 207098127552+291568*zDen+643011*degY+826460*nThree+905996*nOne ≤ 162546*degK+366912*degU+158404*degR+1812392*nLow := by
-              linarith only [hk,hc,hl,hx,hi,paid,hs41,hh,cm]
-            exact .e46m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast amount)
+            have amount0 : 207098127552+291568*zDen+643011*degY+826460*nThree+905996*nOne ≤ 162546*degK+366912*degU+158404*degR+1812392*nLow := by
+              linarith only [hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh,cm]
+            exact .inl (.e46m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast cut) (by exact_mod_cast amount0))
           · rw [max_eq_right cut] at hs41
-            have amount : 207098127552+155824*zDen+643011*degY+826460*nThree+905996*nOne ≤ 196482*degK+299040*degU+90532*degR+1812392*nLow := by
-              linarith only [hk,hc,hl,hx,hi,paid,hs41,hh,cm]
-            exact .e46m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast amount)
-        · have hh : 512≤H := by clear * - hg;omega
-          have paid := allD rfl 0 0 ⟨81212,91889,39493,58939,172900,3264,6364,2720,0,0,206615,453198,226499,0,303⟩ hα.symm (by simpa [Range43] using hg) (fun h => by omega) rfl book.ED47Flat512Big
-          simp only [Weight.score] at paid
+            have amount0 : 207098127552+155824*zDen+643011*degY+826460*nThree+905996*nOne ≤ 196482*degK+299040*degU+90532*degR+1812392*nLow := by
+              linarith only [hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh,cm]
+            exact .inl (.e46m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast cut) (by exact_mod_cast amount0))
+        · have hh : 512≤ H := by clear * - hg;omega
+          have paid0 := allD rfl 0 0 ⟨347908,393693,169141,252834,741000,13939,27318,11630,0,0,885495,1820007,848696,0,1298⟩ hα.symm (by simpa [Range43] using hg) (fun h => by omega) rfl book.PE48Flat512BigR0 (by decide)
+          simp only [Weight.score] at paid0
           simp only [FifthJet.Trial.price42] at hs41
           have b0 : 4*zDen+1024 ≤ degY := by linarith only [minY,hh]
           have b1 : 3072 ≤ degY := by exact dy
           rcases le_total (8*zDen+2*degK-4*degU-4*degR) 0 with cut|cut
           · rw [max_eq_left cut] at hs41
-            have amount : 206439899136+291040*zDen+643196*degY+826460*nThree+905996*nOne ≤ 162424*degK+367556*degU+157972*degR+1812792*nLow := by
-              linarith only [hk,hc,hl,hx,hi,paid,hs41,hh]
-            exact .e47m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast amount)
+            have amount0 : 885001662464+1248352*zDen+2756711*degY+3541980*nThree+3394784*nOne ≤ 695816*degK+1574772*degU+676564*degR+7280028*nLow := by
+              linarith only [hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh]
+            exact .inl (.e47m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast amount0))
           · rw [max_eq_right cut] at hs41
-            have amount : 206439899136+155296*zDen+643196*degY+826460*nThree+905996*nOne ≤ 196360*degK+299684*degU+90100*degR+1812792*nLow := by
-              linarith only [hk,hc,hl,hx,hi,paid,hs41,hh]
-            exact .e47m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast amount)
+            have amount0 : 885001662464+666848*zDen+2756711*degY+3541980*nThree+3394784*nOne ≤ 841192*degK+1284020*degU+385812*degR+7280028*nLow := by
+              linarith only [hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh]
+            exact .inl (.e47m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast amount0))
     · rcases sizes with hh|hh|hh|hh|hg
       · by_cases dy : degY≤15104
         · have cm := caps.level32 hh dy
-          have paid := allD rfl 3 32 ⟨56916,66785,45166,28317,112068,13279,1376,1406,0,0,147582,323770,161785,235569,223⟩ (by clear * - hh hα; split at hα <;> omega) (by simpa [Range43] using hh) (fun h => by omega) rfl book.ED47D32Mid
-          simp only [Weight.score] at paid
+          have paid0 := allD rfl 3 32 ⟨341045,400256,270999,170353,672412,79669,8254,8439,0,0,885495,1941720,970710,1413413,1336⟩ (by clear * - hh hα; split at hα <;> omega) (by simpa [Range43] using hh) (fun h => by omega) rfl book.PE48High32MidR0 (by decide)
+          simp only [Weight.score] at paid0
           simp only [FifthJet.Trial.price42] at hs41
           have b0 : 4*zDen+64 ≤ degY := by linarith only [minY,hh]
           have b1 : degY ≤ 15104 := by exact dy
           rcases le_total (8*zDen+2*degK-4*degU-4*degR) 0 with cut|cut
           · rw [max_eq_left cut] at hs41
-            have amount : 445912705920+538848*zDen+264825*degY+1770984*nThree+1941420*nOne ≤ 341496*degK+801420*degU+541992*degR+3885240*nLow := by
-              linarith only [hs2,hk,hc,hl,hx,hi,paid,hs41,hh,cm]
-            exact .e0m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast amount)
+            have amount0 : 2678332623104+3239868*zDen+1589848*degY+10625940*nThree+11648520*nOne ≤ 2046270*degK+4803072*degU+3251988*degR+23300640*nLow := by
+              linarith only [hs2,hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh,cm]
+            exact .inl (.e0m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast amount0))
           · rw [max_eq_right cut] at hs41
-            have amount : 445912705920+239136*zDen+264825*degY+1770984*nThree+1941420*nOne ≤ 416424*degK+651564*degU+392136*degR+3885240*nLow := by
-              linarith only [hs2,hk,hc,hl,hx,hi,paid,hs41,hh,cm]
-            exact .e0m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast amount)
-        have dy : 15104≤degY := le_of_not_ge dy
-        have paid := allD rfl 3 32 ⟨597577,637624,421337,258614,1235000,40911,0,27420,0,0,1475825,3235900,1617850,0,2101⟩ (by clear * - hh hα; split at hα <;> omega) (by simpa [Range43] using hh) (fun h => by omega) rfl book.ED47D32Big
-        simp only [Weight.score] at paid
+            have amount0 : 2678332623104+1444284*zDen+1589848*degY+10625940*nThree+11648520*nOne ≤ 2495166*degK+3905280*degU+2354196*degR+23300640*nLow := by
+              linarith only [hs2,hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh,cm]
+            exact .inl (.e0m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast amount0))
+        have dy : 15104≤ degY := le_of_not_ge dy
+        have paid0 := allD rfl 3 32 ⟨334387,406814,256829,151356,741000,25086,0,6196,0,0,1038635,1495732,754531,0,1582⟩ (by clear * - hh hα; split at hα <;> omega) (by simpa [Range43] using hh) (fun h => by omega) rfl book.PE48High32BigR0 (by decide)
+        simp only [Weight.score] at paid0
         simp only [FifthJet.Trial.price42] at hs41
         have b0 : 4*zDen+64 ≤ degY := by linarith only [minY,hh]
         have b1 : 15104 ≤ degY := by exact dy
         rcases le_total (8*zDen+2*degK-4*degU-4*degR) 0 with cut|cut
         · rw [max_eq_left cut] at hs41
-          have amount : 1425961406336+1866176*zDen+4577529*degY+5903300*nThree+6471400*nOne ≤ 1195154*degK+2550496*degU+1685348*degR+12943600*nLow := by
-            linarith only [hs2,hk,hc,hl,hx,hi,paid,hs41,hh]
-          exact .e1m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast amount)
+          have amount0 : 856026596608+1128460*zDen+2711238*degY+4154540*nThree+3018124*nOne ≤ 668774*(degK-4*db-2*dt)+1627256*(degU-db-dt)+1027316*(degR-db)+5982928*nLow := by
+            linarith only [hs2,hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh]
+          exact .inr (.pee1m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast amount0))
         · rw [max_eq_right cut] at hs41
-          have amount : 1425961406336+924928*zDen+4577529*degY+5903300*nThree+6471400*nOne ≤ 1430466*degK+2079872*degU+1214724*degR+12943600*nLow := by
-            linarith only [hs2,hk,hc,hl,hx,hi,paid,hs41,hh]
-          exact .e1m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast amount)
+          have amount0 : 856026596608+419724*zDen+2711238*degY+4154540*nThree+3018124*nOne ≤ 845958*(degK-4*db-2*dt)+1272888*(degU-db-dt)+672948*(degR-db)+5982928*nLow := by
+            linarith only [hs2,hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh]
+          exact .inr (.pee1m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast amount0))
       · by_cases dy : degY≤8320 ∧ 5*joint≤8192+3*degY
         · obtain ⟨dy,cm⟩ := dy
-          have paid := allD rfl 2 64 ⟨16933577,20116484,13605805,7713691,35483224,3017813,0,450021,0,0,44274750,97071060,48535500,41993873,75758⟩ (by clear * - hh hα; split at hα <;> omega) (by simpa [Range43] using hh) (fun h => by omega) rfl book.ED47D64Mid
-          simp only [Weight.score] at paid
+          have paid0 := allD rfl 2 64 ⟨338821,402480,272116,154124,709664,60357,0,9000,0,0,1109867,1336132,699134,839878,1516⟩ (by clear * - hh hα; split at hα <;> omega) (by simpa [Range43] using hh) (fun h => by omega) rfl book.PE48High64MidR0 (by decide)
+          simp only [Weight.score] at paid0
           simp only [FifthJet.Trial.price42] at hs41
           have b0 : 4*zDen+128 ≤ degY := by linarith only [minY,hh]
           have b1 : degY ≤ 8320 := by exact dy
           rcases le_total (8*zDen+2*degK-4*degU-4*degR) 0 with cut|cut
           · rw [max_eq_left cut] at hs41
-            have amount : 222175257086976+263183860*zDen+135368234*degY+885495000*nThree+970710000*nOne ≤ 169335770*degK+402329680*degU+272116100*degR+1941421200*nLow := by
-              linarith only [hs2,hk,hc,hl,hx,hi,paid,hs41,hh,cm]
-            exact .e2m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast amount)
+            have amount0 : 4441933101056+5259740*zDen+2706759*degY+22197340*nThree+13982680*nOne ≤ 3388210*(degK-4*db-2*dt)+8049600*(degU-db-dt)+5442320*(degR-db)+26722640*nLow := by
+              linarith only [hs2,hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh,cm]
+            exact .inr (.pee2m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast amount0))
           · rw [max_eq_right cut] at hs41
-            have amount : 222175257086976+93485940*zDen+135368234*degY+885495000*nThree+970710000*nOne ≤ 211760250*degK+317480720*degU+187267140*degR+1941421200*nLow := by
-              linarith only [hs2,hk,hc,hl,hx,hi,paid,hs41,hh,cm]
-            exact .e2m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast amount)
+            have amount0 : 4441933101056+1863900*zDen+2706759*degY+22197340*nThree+13982680*nOne ≤ 4237170*(degK-4*db-2*dt)+6351680*(degU-db-dt)+3744400*(degR-db)+26722640*nLow := by
+              linarith only [hs2,hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh,cm]
+            exact .inr (.pee2m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast amount0))
         have dy : 65536+zDen≤8*degY := (caps.level64_47 hh).resolve_left dy
-        have paid := allD rfl 2 64 ⟨81684,91277,60281,36833,172900,9103,0,2575,0,0,206615,453058,226499,0,347⟩ (by clear * - hh hα; split at hα <;> omega) (by simpa [Range43] using hh) (fun h => by omega) rfl book.ED47D64Big
-        simp only [Weight.score] at paid
+        have paid0 := allD rfl 2 64 ⟨1166622,1303679,861164,526473,2470000,130036,0,36791,0,0,2951650,5832150,2596149,0,4956⟩ (by clear * - hh hα; split at hα <;> omega) (by simpa [Range43] using hh) (fun h => by omega) rfl book.PE48High64BigR0 (by decide)
+        simp only [Weight.score] at paid0
         simp only [FifthJet.Trial.price42] at hs41
         have b0 : 4*zDen+128 ≤ degY := by linarith only [minY,hh]
         have b1 : 65536+zDen ≤ 8*degY := by exact dy
         rcases le_total (8*zDen+2*degK-4*degU-4*degR) 0 with cut|cut
         · rw [max_eq_left cut] at hs41
-          have amount : 203662996992+253716*zDen+631342*degY+826460*nThree+905996*nOne ≤ 163368*degK+365108*degU+241124*degR+1812232*nLow := by
-            linarith only [hs2,hk,hc,hl,hx,hi,paid,hs41,hh]
-          exact .e3m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast amount)
+          have amount0 : 2910088247296+3625932*zDen+9019333*degY+11806600*nThree+10384596*nOne ≤ 2333244*degK+5214716*degU+3444656*degR+23328600*nLow := by
+            linarith only [hs2,hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh]
+          exact .inl (.e3m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast amount0))
         · rw [max_eq_right cut] at hs41
-          have amount : 203662996992+98260*zDen+631342*degY+826460*nThree+905996*nOne ≤ 202232*degK+287380*degU+163396*degR+1812232*nLow := by
-            linarith only [hs2,hk,hc,hl,hx,hi,paid,hs41,hh]
-          exact .e3m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast amount)
+          have amount0 : 2910088247296+1405644*zDen+9019333*degY+11806600*nThree+10384596*nOne ≤ 2888316*degK+4104572*degU+2334512*degR+23328600*nLow := by
+            linarith only [hs2,hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh]
+          exact .inl (.e3m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast amount0))
       · rcases caps.level128_46 hh with ⟨dy,cm⟩|dy
-        · have paid := allD rfl 3 128 ⟨1656402,2049199,1347238,775969,3650644,280606,3980,6910,0,0,4427475,9707700,4853550,4373120,8806⟩ (by clear * - hh hα; split at hα <;> omega) (by simpa [Range43] using hh) (fun h => by omega) rfl book.ED47D128Mid
-          simp only [Weight.score] at paid
+        · have paid0 := allD rfl 3 128 ⟨33108,40995,27039,15398,74100,5623,33,162,0,0,95907,133353,52999,89249,176⟩ (by clear * - hh hα; split at hα <;> omega) (by simpa [Range43] using hh) (fun h => by omega) rfl book.PE48High128MidR0 (by decide)
+          have paid1 := allD rfl 3 128 ⟨33092,41109,27057,15275,74100,5557,0,129,0,0,148200,193758,96833,130580,178⟩ (by clear * - hh hα; split at hα <;> omega) (by simpa [Range43] using hh) (fun h => by omega) rfl book.PE48High128MidR1 (by decide)
+          have paid2 := allD rfl 3 128 ⟨1104368,1366233,898158,517212,2433763,187071,2653,4607,0,0,2951650,5664524,3193923,2915414,5871⟩ (by clear * - hh hα; split at hα <;> omega) (by simpa [Range43] using hh) (fun h => by omega) rfl book.PE48High128MidR2 (by decide)
+          simp only [Weight.score] at paid0 paid1 paid2
           simp only [FifthJet.Trial.price42] at hs41
           have b0 : 4*zDen+256 ≤ degY := by linarith only [minY,hh]
           have b1 : degY ≤ 4352 := by exact dy
           rcases le_total (8*zDen+2*degK-4*degU-4*degR) 0 with cut|cut
           · rw [max_eq_left cut] at hs41
-            have amount : 444518160384000+534258000*zDen+276165680*degY+1770990000*nThree+1941420000*nOne ≤ 331280400*degK+819679600*degU+538895200*degR+3883080000*nLow := by
-              linarith only [hs2,hk,hc,hl,hx,hi,paid,hs41,hh,cm]
-            exact .e4m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast amount)
+            have amount0 : 8884361837600+10653600*zDen+5534736*degY+38362800*nThree+21199600*nOne ≤ 6621600*(degK-4*db-2*dt)+16398000*(degU-db-dt)+10815600*(degR-db)+53341200*nLow := by
+              linarith only [hs2,hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh,cm]
+            have amount1 : 8855231427200+10619600*zDen-4237480*degY+59280000*nThree+38733200*nOne ≤ 6618400*(degK-4*db-2*dt)+16443600*(degU-db-dt)+10822800*(degR-db)+77503200*nLow := by
+              linarith only [hs2,hk,hc,hl,hx,hi,paid1,dbn,dtn,hs41,hh,cm]
+            have amount2 : 296324189035200+356123600*zDen+184105696*degY+1180660000*nThree+1277569200*nOne ≤ 220873600*(degK-4*db-2*dt)+546493200*(degU-db-dt)+359263200*(degR-db)+2265809600*nLow := by
+              linarith only [hs2,hk,hc,hl,hx,hi,paid2,dbn,dtn,hs41,hh,cm]
+            exact .inr (.pee4m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast amount0) (by exact_mod_cast amount1) (by exact_mod_cast amount2))
           · rw [max_eq_right cut] at hs41
-            have amount : 444518160384000+139749200*zDen+276165680*degY+1770990000*nThree+1941420000*nOne ≤ 429907600*degK+622425200*degU+341640800*degR+3883080000*nLow := by
-              linarith only [hs2,hk,hc,hl,hx,hi,paid,hs41,hh,cm]
-            exact .e4m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast amount)
-        · have paid := allD rfl 3 128 ⟨2178786,2761515,1786104,1008689,4940000,313610,0,10714,0,0,5903300,12943100,6471400,0,11628⟩ (by clear * - hh hα; split at hα <;> omega) (by simpa [Range43] using hh) (fun h => by omega) rfl book.ED47D128Big
-          simp only [Weight.score] at paid
+            have amount0 : 8884361837600+2768800*zDen+5534736*degY+38362800*nThree+21199600*nOne ≤ 8592800*(degK-4*db-2*dt)+12455600*(degU-db-dt)+6873200*(degR-db)+53341200*nLow := by
+              linarith only [hs2,hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh,cm]
+            have amount1 : 8855231427200+2645200*zDen-4237480*degY+59280000*nThree+38733200*nOne ≤ 8612000*(degK-4*db-2*dt)+12456400*(degU-db-dt)+6835600*(degR-db)+77503200*nLow := by
+              linarith only [hs2,hk,hc,hl,hx,hi,paid1,dbn,dtn,hs41,hh,cm]
+            have amount2 : 296324189035200+93102800*zDen+184105696*degY+1180660000*nThree+1277569200*nOne ≤ 286628800*(degK-4*db-2*dt)+414982800*(degU-db-dt)+227752800*(degR-db)+2265809600*nLow := by
+              linarith only [hs2,hk,hc,hl,hx,hi,paid2,dbn,dtn,hs41,hh,cm]
+            exact .inr (.pee4m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast amount0) (by exact_mod_cast amount1) (by exact_mod_cast amount2))
+        · have paid0 := allD rfl 3 128 ⟨3311518,4098783,2648968,1533736,7410000,444415,0,15571,0,0,10965549,13311590,6971917,0,17705⟩ (by clear * - hh hα; split at hα <;> omega) (by simpa [Range43] using hh) (fun h => by omega) rfl book.PE48High128BigR0 (by decide)
+          simp only [Weight.score] at paid0
           simp only [FifthJet.Trial.price42] at hs41
           have b0 : 4*zDen+256 ≤ degY := by linarith only [minY,hh]
           have b1 : 4608 ≤ degY := by exact dy
           rcases le_total (8*zDen+2*degK-4*degU-4*degR) 0 with cut|cut
           · rw [max_eq_left cut] at hs41
-            have amount : 5861123590144+7234348*zDen+17807756*degY+23613200*nThree+25885600*nOne ≤ 4357572*degK+11046060*degU+7144416*degR+51772400*nLow := by
-              linarith only [hs2,hk,hc,hl,hx,hi,paid,hs41,hh]
-            exact .e5m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast amount)
+            have amount0 : 8771793253888+10862668*zDen+26701314*degY+43862196*nThree+27887668*nOne ≤ 6623036*(degK-4*db-2*dt)+16395132*(degU-db-dt)+10595872*(degR-db)+53246360*nLow := by
+              linarith only [hs2,hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh]
+            exact .inr (.pee5m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast amount0))
           · rw [max_eq_right cut] at hs41
-            have amount : 5861123590144+2025004*zDen+17807756*degY+23613200*nThree+25885600*nOne ≤ 5659908*degK+8441388*degU+4539744*degR+51772400*nLow := by
-              linarith only [hs2,hk,hc,hl,hx,hi,paid,hs41,hh]
-            exact .e5m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast amount)
+            have amount0 : 8771793253888+2930828*zDen+26701314*degY+43862196*nThree+27887668*nOne ≤ 8605996*(degK-4*db-2*dt)+12429212*(degU-db-dt)+6629952*(degR-db)+53246360*nLow := by
+              linarith only [hs2,hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh]
+            exact .inr (.pee5m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast amount0))
       · rcases caps.level256 hh with ⟨dy,zz,cm⟩|⟨dy,zz,cm⟩|⟨dy,zz,cm⟩|⟨dy,cm⟩|⟨dy,zz,cm⟩|dy
-        · have paid := allD rfl 3 256 ⟨109789998,137210303,89900029,51156186,247000000,18060620,0,107626,0,0,295165000,647140300,323570000,294310124,605161⟩ (by clear * - hh hα; split at hα <;> omega) (by simpa [Range43] using hh) (fun h => by omega) rfl book.ED47D256One
+        · have paid0 := allD rfl 3 256 ⟨329470,411731,269700,153369,741000,54182,0,323,0,0,1111004,1352880,717783,882931,1816⟩ (by clear * - hh hα; split at hα <;> omega) (by simpa [Range43] using hh) (fun h => by omega) rfl book.PE48High256OneR0 (by decide)
           have hs41 := hs256 hh dy zz
           have hc : 4*c≤4*zDen+degY-512 := by
             clear * - cdv hh dy zz hc
             rw [hh] at cdv
             omega
-          simp only [Weight.score] at paid
+          simp only [Weight.score] at paid0
           simp only [FifthJet.Trial.price42] at hs41
           have b0 : 4*zDen+512 ≤ degY := by linarith only [minY,hh]
           have b1 : degY=512 := by exact dy
           have b2 : zDen=0 := by exact zz
           rcases le_total (8*zDen+2*degK-4*degU-4*degR) 0 with cut|cut
           · rw [max_eq_left cut] at hs41
-            have amount : 295869630191696+355565308*zDen+885109214*degY+1180660000*nThree+1294280000*nOne ≤ 219579996*degK+548841212*degU+359600116*degR+2588561200*nLow := by
-              linarith only [hs2,hk,hc,hl,hx,hi,paid,hs41,hh,cm]
-            exact .e6m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast amount)
+            have amount0 : 887399958580+1066180*zDen+2655255*degY+4444016*nThree+2871132*nOne ≤ 658940*(degK-4*db-2*dt)+1646924*(degU-db-dt)+1078800*(degR-db)+5411520*nLow := by
+              linarith only [hs2,hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh,cm]
+            exact .inr (.pee6m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast cut) (by exact_mod_cast amount0))
           · rw [max_eq_right cut] at hs41
-            have amount : 295869630191696+84453180*zDen+885109214*degY+1180660000*nThree+1294280000*nOne ≤ 287358028*degK+413285148*degU+224044052*degR+2588561200*nLow := by
-              linarith only [hs2,hk,hc,hl,hx,hi,paid,hs41,hh,cm]
-            exact .e6m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast amount)
-        · have paid := allD rfl 3 256 ⟨549600,685601,449450,255718,1235000,90265,0,838,0,0,1475825,3235900,1617850,1385172,3016⟩ (by clear * - hh hα; split at hα <;> omega) (by simpa [Range43] using hh) (fun h => by omega) rfl book.ED47D256Two
-          simp only [Weight.score] at paid
+            have amount0 : 887399958580+252612*zDen+2655255*degY+4444016*nThree+2871132*nOne ≤ 862332*(degK-4*db-2*dt)+1240140*(degU-db-dt)+672016*(degR-db)+5411520*nLow := by
+              linarith only [hs2,hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh,cm]
+            exact .inr (.pee6m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast cut) (by exact_mod_cast amount0))
+        · have paid0 := allD rfl 3 256 ⟨32986,41147,26967,15333,74100,5416,0,50,0,0,111098,134287,69165,83111,181⟩ (by clear * - hh hα; split at hα <;> omega) (by simpa [Range43] using hh) (fun h => by omega) rfl book.PE48High256TwoR0 (by decide)
+          simp only [Weight.score] at paid0
           simp only [FifthJet.Trial.price42] at hs41
           have b0 : 4*zDen+512 ≤ degY := by linarith only [minY,hh]
           have b1 : degY=1024 := by exact dy
           have b2 : zDen=0 := by exact zz
           rcases le_total (8*zDen+2*degK-4*degU-4*degR) 0 with cut|cut
           · rw [max_eq_left cut] at hs41
-            have amount : 1478144538624+1777324*zDen+4426657*degY+5903300*nThree+6471400*nOne ≤ 1099200*degK+2742404*degU+1797800*degR+12943600*nLow := by
-              linarith only [hs2,hk,hc,hl,hx,hi,paid,hs41,hh,cm]
-            exact .e7m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast amount)
+            have amount0 : 88667532800+106592*zDen+265594*degY+444392*nThree+276660*nOne ≤ 65972*(degK-4*db-2*dt)+164588*(degU-db-dt)+107868*(degR-db)+537148*nLow := by
+              linarith only [hs2,hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh,cm]
+            exact .inr (.pee7m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast cut) (by exact_mod_cast amount0))
           · rw [max_eq_right cut] at hs41
-            have amount : 1478144538624+426156*zDen+4426657*degY+5903300*nThree+6471400*nOne ≤ 1436992*degK+2066820*degU+1122216*degR+12943600*nLow := by
-              linarith only [hs2,hk,hc,hl,hx,hi,paid,hs41,hh,cm]
-            exact .e7m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast amount)
-        · have paid := allD rfl 3 256 ⟨1641226,2063807,1353573,760724,3705000,269852,293,7884,0,0,4427475,9707132,4853550,2994783,8761⟩ (by clear * - hh hα; split at hα <;> omega) (by simpa [Range43] using hh) (fun h => by omega) rfl book.ED47D256Three
-          simp only [Weight.score] at paid
+            have amount0 : 88667532800+25504*zDen+265594*degY+444392*nThree+276660*nOne ≤ 86244*(degK-4*db-2*dt)+124044*(degU-db-dt)+67324*(degR-db)+537148*nLow := by
+              linarith only [hs2,hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh,cm]
+            exact .inr (.pee7m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast cut) (by exact_mod_cast amount0))
+        · have paid0 := allD rfl 3 256 ⟨32980,41137,26961,15346,74100,5413,2,49,0,0,111098,134269,68742,82690,181⟩ (by clear * - hh hα; split at hα <;> omega) (by simpa [Range43] using hh) (fun h => by omega) rfl book.PE48High256ThreeR0 (by decide)
+          simp only [Weight.score] at paid0
           simp only [FifthJet.Trial.price42] at hs41
           have b0 : 4*zDen+512 ≤ degY := by linarith only [minY,hh]
           have b1 : degY=1536 := by exact dy
           have b2 : zDen=256 := by exact zz
           rcases le_total (8*zDen+2*degK-4*degU-4*degR) 0 with cut|cut
           · rw [max_eq_left cut] at hs41
-            have amount : 4428279412608+5352244*zDen+13315724*degY+17709900*nThree+19414200*nOne ≤ 3282452*degK+8255228*degU+5414292*degR+38828528*nLow := by
-              linarith only [hs2,hk,hc,hl,hx,hi,paid,hs41,hh,cm]
-            exact .e8m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast amount)
+            have amount0 : 88566002944+106640*zDen+265598*degY+444392*nThree+274968*nOne ≤ 65960*(degK-4*db-2*dt)+164548*(degU-db-dt)+107844*(degR-db)+537076*nLow := by
+              linarith only [hs2,hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh,cm]
+            exact .inr (.pee8m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast cut) (by exact_mod_cast amount0))
           · rw [max_eq_right cut] at hs41
-            have amount : 4428279412608+1427316*zDen+13315724*degY+17709900*nThree+19414200*nOne ≤ 4263684*degK+6292764*degU+3451828*degR+38828528*nLow := by
-              linarith only [hs2,hk,hc,hl,hx,hi,paid,hs41,hh,cm]
-            exact .e8m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast amount)
-        · have paid := allD rfl 3 256 ⟨1094240,1375961,902382,507060,2470000,179902,196,5256,0,0,2951650,6471600,3235700,1996522,5841⟩ (by clear * - hh hα; split at hα <;> omega) (by simpa [Range43] using hh) (fun h => by omega) rfl book.ED47D256Four
-          simp only [Weight.score] at paid
+            have amount0 : 88566002944+25552*zDen+265598*degY+444392*nThree+274968*nOne ≤ 86232*(degK-4*db-2*dt)+124004*(degU-db-dt)+67300*(degR-db)+537076*nLow := by
+              linarith only [hs2,hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh,cm]
+            exact .inr (.pee8m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast cut) (by exact_mod_cast amount0))
+        · have paid0 := allD rfl 3 256 ⟨32980,41137,26961,15346,74100,5413,2,49,0,0,111098,134269,68742,82690,181⟩ (by clear * - hh hα; split at hα <;> omega) (by simpa [Range43] using hh) (fun h => by omega) rfl book.PE48High256FourR0 (by decide)
+          simp only [Weight.score] at paid0
           simp only [FifthJet.Trial.price42] at hs41
           have b0 : 4*zDen+512 ≤ degY := by linarith only [minY,hh]
           have b1 : degY=2048 := by exact dy
           rcases le_total (8*zDen+2*degK-4*degU-4*degR) 0 with cut|cut
           · rw [max_eq_left cut] at hs41
-            have amount : 2948804496000+3567728*zDen+8877102*degY+11806600*nThree+12942800*nOne ≤ 2188480*degK+5503844*degU+3609528*degR+25886400*nLow := by
-              linarith only [hs2,hk,hc,hl,hx,hi,paid,hs41,hh,cm]
-            exact .e9m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast amount)
+            have amount0 : 88433698944+106640*zDen+265598*degY+444392*nThree+274968*nOne ≤ 65960*(degK-4*db-2*dt)+164548*(degU-db-dt)+107844*(degR-db)+537076*nLow := by
+              linarith only [hs2,hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh,cm]
+            exact .inr (.pee9m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast amount0))
           · rw [max_eq_right cut] at hs41
-            have amount : 2948804496000+950960*zDen+8877102*degY+11806600*nThree+12942800*nOne ≤ 2842672*degK+4195460*degU+2301144*degR+25886400*nLow := by
-              linarith only [hs2,hk,hc,hl,hx,hi,paid,hs41,hh,cm]
-            exact .e9m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast amount)
-        · have paid := allD rfl 3 256 ⟨7695959,9594342,6189972,3638076,17290000,1139016,21961,0,0,0,20661550,45300100,22649900,0,42267⟩ (by clear * - hh hα; split at hα <;> omega) (by simpa [Range43] using hh) (fun h => by omega) rfl book.ED47D256Five
-          simp only [Weight.score] at paid
+            have amount0 : 88433698944+25552*zDen+265598*degY+444392*nThree+274968*nOne ≤ 86232*(degK-4*db-2*dt)+124004*(degU-db-dt)+67300*(degR-db)+537076*nLow := by
+              linarith only [hs2,hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh,cm]
+            exact .inr (.pee9m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast amount0))
+        · have paid0 := allD rfl 3 256 ⟨1098206,1371995,887558,515222,2470000,163010,1466,347,0,0,3512413,4981639,2511438,0,6053⟩ (by clear * - hh hα; split at hα <;> omega) (by simpa [Range43] using hh) (fun h => by omega) rfl book.PE48High256FiveR0 (by decide)
+          simp only [Weight.score] at paid0
           simp only [FifthJet.Trial.price42] at hs41
           have b0 : 4*zDen+512 ≤ degY := by linarith only [minY,hh]
           have b1 : degY=2560 := by exact dy
           have b2 : zDen=512 := by exact zz
           rcases le_total (8*zDen+2*degK-4*degU-4*degR) 0 with cut|cut
           · rw [max_eq_left cut] at hs41
-            have amount : 20611062851584+25288320*zDen+62103604*degY+82646200*nThree+90599600*nOne ≤ 15391918*degK+38377368*degU+24759888*degR+181200400*nLow := by
-              linarith only [hs2,hk,hc,hl,hx,hi,paid,hs41,hh,cm]
-            exact .e10m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast amount)
+            have amount0 : 2941862978560+3600432*zDen+8869223*degY+14049652*nThree+10045752*nOne ≤ 2196412*(degK-4*db-2*dt)+5487980*(degU-db-dt)+3550232*(degR-db)+19926556*nLow := by
+              linarith only [hs2,hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh,cm]
+            exact .inr (.pee10m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast cut) (by exact_mod_cast amount0))
           · rw [max_eq_right cut] at hs41
-            have amount : 20611062851584+6352704*zDen+62103604*degY+82646200*nThree+90599600*nOne ≤ 20125822*degK+28909560*degU+15292080*degR+181200400*nLow := by
-              linarith only [hs2,hk,hc,hl,hx,hi,paid,hs41,hh,cm]
-            exact .e10m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast amount)
-        · have paid := allD rfl 3 256 ⟨164007,206594,134367,76107,370500,25115,76,705,0,0,442747,970810,485355,0,878⟩ (by clear * - hh hα; split at hα <;> omega) (by simpa [Range43] using hh) (fun h => by omega) rfl book.ED47D256Big
-          simp only [Weight.score] at paid
+            have amount0 : 2941862978560+888688*zDen+8869223*degY+14049652*nThree+10045752*nOne ≤ 2874348*(degK-4*db-2*dt)+4132108*(degU-db-dt)+2194360*(degR-db)+19926556*nLow := by
+              linarith only [hs2,hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh,cm]
+            exact .inr (.pee10m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast cut) (by exact_mod_cast amount0))
+        · have paid0 := allD rfl 3 256 ⟨329482,411619,266267,154546,741000,48903,440,104,0,0,1053724,1495632,754531,0,1816⟩ (by clear * - hh hα; split at hα <;> omega) (by simpa [Range43] using hh) (fun h => by omega) rfl book.PE48High256BigR0 (by decide)
+          simp only [Weight.score] at paid0
           simp only [FifthJet.Trial.price42] at hs41
           have b0 : 4*zDen+512 ≤ degY := by linarith only [minY,hh]
           have b1 : 3072 ≤ degY := by exact dy
           rcases le_total (8*zDen+2*degK-4*degU-4*degR) 0 with cut|cut
           · rw [max_eq_left cut] at hs41
-            have amount : 441398745088+539124*zDen+1333260*degY+1770988*nThree+1941420*nOne ≤ 328014*degK+826376*degU+537468*degR+3883240*nLow := by
-              linarith only [hs2,hk,hc,hl,hx,hi,paid,hs41,hh]
-            exact .e11m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast amount)
+            have amount0 : 882514853888+1080024*zDen+2660753*degY+4214896*nThree+3018124*nOne ≤ 658964*(degK-4*db-2*dt)+1646476*(degU-db-dt)+1065068*(degR-db)+5982528*nLow := by
+              linarith only [hs2,hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh]
+            exact .inr (.pee11m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast amount0))
           · rw [max_eq_right cut] at hs41
-            have amount : 441398745088+145780*zDen+1333260*degY+1770988*nThree+1941420*nOne ≤ 426350*degK+629704*degU+340796*degR+3883240*nLow := by
-              linarith only [hs2,hk,hc,hl,hx,hi,paid,hs41,hh]
-            exact .e11m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast amount)
+            have amount0 : 882514853888+266456*zDen+2660753*degY+4214896*nThree+3018124*nOne ≤ 862356*(degK-4*db-2*dt)+1239692*(degU-db-dt)+658284*(degR-db)+5982528*nLow := by
+              linarith only [hs2,hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh]
+            exact .inr (.pee11m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast amount0))
       · rcases high44 hg with ⟨hh,dy,zz,cm⟩|⟨hh,dy,zz,cm⟩|⟨hh,dy,zz,cm⟩|dy
-        · have paid := allD rfl 3 (-512) ⟨221132,272969,178298,103691,494000,35200,449,528,0,0,590330,1294380,647140,988001,1195⟩ (by clear * - hh hα; split at hα <;> omega) (by simpa [Range43] using hh) (fun _ => zz) rfl book.ED47D512One
-          simp only [Weight.score] at paid
+        · have paid0 := allD rfl 3 (-512) ⟨110691,136610,89149,51720,247000,17600,225,264,0,0,398754,451288,235539,494000,598⟩ (by clear * - hh hα; split at hα <;> omega) (by simpa [Range43] using hh) (fun _ => zz) rfl book.PE48High512OneR0 (by decide)
+          simp only [Weight.score] at paid0
           simp only [FifthJet.Trial.price42] at hs41
           have b0 : 4*zDen+1024 ≤ degY := by linarith only [minY,hh]
           have b1 : degY=1024 := by exact dy
           have b2 : zDen=0 := by exact zz
           rcases le_total (8*zDen+2*degK-4*degU-4*degR) 0 with cut|cut
           · rw [max_eq_left cut] at hs41
-            have amount : 591378104956+715252*zDen+1772972*degY+2361320*nThree+2588560*nOne ≤ 442264*degK+1091876*degU+713192*degR+5177520*nLow := by
-              linarith only [hs2,hk,hc,hl,hx,hi,paid,hs41,hh,cm]
-            exact .e12m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast amount)
+            have amount0 : 295425864000+357012*zDen+886416*degY+1595016*nThree+942156*nOne ≤ 221382*(degK-4*db-2*dt)+546440*(degU-db-dt)+356596*(degR-db)+1805152*nLow := by
+              linarith only [hs2,hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh,cm]
+            exact .inr (.pee12m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast cut) (by exact_mod_cast amount0))
           · rw [max_eq_right cut] at hs41
-            have amount : 591378104956+179892*zDen+1772972*degY+2361320*nThree+2588560*nOne ≤ 576104*degK+824196*degU+445512*degR+5177520*nLow := by
-              linarith only [hs2,hk,hc,hl,hx,hi,paid,hs41,hh,cm]
-            exact .e12m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast amount)
-        · have paid := allD rfl 3 (-512) ⟨221132,272969,178298,103691,494000,35200,449,528,0,0,590330,1294380,647140,988001,1195⟩ (by clear * - hh hα; split at hα <;> omega) (by simpa [Range43] using hh) (fun _ => zz) rfl book.ED47D512Two
-          simp only [Weight.score] at paid
+            have amount0 : 295425864000+89108*zDen+886416*degY+1595016*nThree+942156*nOne ≤ 288358*(degK-4*db-2*dt)+412488*(degU-db-dt)+222644*(degR-db)+1805152*nLow := by
+              linarith only [hs2,hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh,cm]
+            exact .inr (.pee12m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast cut) (by exact_mod_cast amount0))
+        · have paid0 := allD rfl 3 (-512) ⟨110691,136610,89149,51720,247000,17600,225,264,0,0,388611,454829,236257,494000,598⟩ (by clear * - hh hα; split at hα <;> omega) (by simpa [Range43] using hh) (fun _ => zz) rfl book.PE48High512TwoR0 (by decide)
+          simp only [Weight.score] at paid0
           simp only [FifthJet.Trial.price42] at hs41
           have b0 : 4*zDen+1024 ≤ degY := by linarith only [minY,hh]
           have b1 : degY=2048 := by exact dy
           have b2 : zDen=0 := by exact zz
           rcases le_total (8*zDen+2*degK-4*degU-4*degR) 0 with cut|cut
           · rw [max_eq_left cut] at hs41
-            have amount : 590370343936+715252*zDen+1772972*degY+2361320*nThree+2588560*nOne ≤ 442264*degK+1091876*degU+713192*degR+5177520*nLow := by
-              linarith only [hs2,hk,hc,hl,hx,hi,paid,hs41,hh,cm]
-            exact .e13m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast amount)
+            have amount0 : 294921984000+357012*zDen+886416*degY+1554444*nThree+945028*nOne ≤ 221382*(degK-4*db-2*dt)+546440*(degU-db-dt)+356596*(degR-db)+1819316*nLow := by
+              linarith only [hs2,hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh,cm]
+            exact .inr (.pee13m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast cut) (by exact_mod_cast amount0))
           · rw [max_eq_right cut] at hs41
-            have amount : 590370343936+179892*zDen+1772972*degY+2361320*nThree+2588560*nOne ≤ 576104*degK+824196*degU+445512*degR+5177520*nLow := by
-              linarith only [hs2,hk,hc,hl,hx,hi,paid,hs41,hh,cm]
-            exact .e13m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast amount)
-        · have paid := allD rfl 3 1024 ⟨1110041,1360160,895420,510683,2470000,172148,0,9802,0,0,2951650,6471600,3235700,2934640,5731⟩ (by clear * - hh hα; split at hα <;> omega) (by simpa [Range43] using hh) (fun h => by omega) rfl book.ED47D1024One
-          simp only [Weight.score] at paid
+            have amount0 : 294921984000+89108*zDen+886416*degY+1554444*nThree+945028*nOne ≤ 288358*(degK-4*db-2*dt)+412488*(degU-db-dt)+222644*(degR-db)+1819316*nLow := by
+              linarith only [hs2,hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh,cm]
+            exact .inr (.pee13m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast cut) (by exact_mod_cast amount0))
+        · have paid0 := allD rfl 3 1024 ⟨33114,41087,26814,15348,74100,5193,0,43,0,0,111115,136467,72899,88322,182⟩ (by clear * - hh hα; split at hα <;> omega) (by simpa [Range43] using hh) (fun h => by omega) rfl book.PE48High1024OneR0 (by decide)
+          simp only [Weight.score] at paid0
           simp only [FifthJet.Trial.price42] at hs41
           have b0 : 4*zDen+2048 ≤ degY := by linarith only [minY,hh]
           have b1 : degY=2048 := by exact dy
           have b2 : zDen=0 := by exact zz
           rcases le_total (8*zDen+2*degK-4*degU-4*degR) 0 with cut|cut
           · rw [max_eq_left cut] at hs41
-            have amount : 2948870402624+3573660*zDen+8895710*degY+11806600*nThree+12942800*nOne ≤ 2220082*degK+5440640*degU+3581680*degR+25886400*nLow := by
-              linarith only [hs2,hk,hc,hl,hx,hi,paid,hs41,hh,cm]
-            exact .e14m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast amount)
+            have amount0 : 88422005752+106764*zDen+265684*degY+444460*nThree+291596*nOne ≤ 66228*(degK-4*db-2*dt)+164348*(degU-db-dt)+107256*(degR-db)+545868*nLow := by
+              linarith only [hs2,hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh,cm]
+            exact .inr (.pee14m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast cut) (by exact_mod_cast amount0))
           · rw [max_eq_right cut] at hs41
-            have amount : 2948870402624+1006172*zDen+8895710*degY+11806600*nThree+12942800*nOne ≤ 2861954*degK+4156896*degU+2297936*degR+25886400*nLow := by
-              linarith only [hs2,hk,hc,hl,hx,hi,paid,hs41,hh,cm]
-            exact .e14m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast amount)
-        · have hh : 512≤H := by clear * - hg;omega
-          have paid := allD rfl 3 0 ⟨330341,410692,267118,153868,741000,49711,0,364,0,0,885495,1941452,970710,0,1819⟩ (by clear * - hh hα; split at hα <;> omega) (by simpa [Range43] using hg) (fun h => by omega) rfl book.ED47D512Big
-          simp only [Weight.score] at paid
+            have amount0 : 88422005752+25228*zDen+265684*degY+444460*nThree+291596*nOne ≤ 86612*(degK-4*db-2*dt)+123580*(degU-db-dt)+66488*(degR-db)+545868*nLow := by
+              linarith only [hs2,hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh,cm]
+            exact .inr (.pee14m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast cut) (by exact_mod_cast amount0))
+        · have hh : 512≤ H := by clear * - hg;omega
+          have paid0 := allD rfl 3 0 ⟨330519,410782,267018,153827,741000,50167,35,364,0,0,1070709,1484318,743017,0,1819⟩ (by clear * - hh hα; split at hα <;> omega) (by simpa [Range43] using hg) (fun h => by omega) rfl book.PE48High512BigR0 (by decide)
+          simp only [Weight.score] at paid0
           simp only [FifthJet.Trial.price42] at hs41
           have b0 : 4*zDen+1024 ≤ degY := by linarith only [minY,hh]
           have b1 : 3072 ≤ degY := by exact dy
           rcases le_total (8*zDen+2*degK-4*degU-4*degR) 0 with cut|cut
           · rw [max_eq_left cut] at hs41
-            have amount : 882882807808+1074732*zDen+2659265*degY+3541980*nThree+3882840*nOne ≤ 660682*degK+1642768*degU+1068472*degR+7765808*nLow := by
-              linarith only [hs2,hk,hc,hl,hx,hi,paid,hs41,hh]
-            exact .e15m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast amount)
+            have amount0 : 882587181056+1072344*zDen+2658809*degY+4282836*nThree+2972068*nOne ≤ 661038*(degK-4*db-2*dt)+1643128*(degU-db-dt)+1068072*(degR-db)+5937272*nLow := by
+              linarith only [hs2,hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh]
+            exact .inr (.pee15m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast amount0))
           · rw [max_eq_right cut] at hs41
-            have amount : 882882807808+259820*zDen+2659265*degY+3541980*nThree+3882840*nOne ≤ 864410*degK+1235312*degU+661016*degR+7765808*nLow := by
-              linarith only [hs2,hk,hc,hl,hx,hi,paid,hs41,hh]
-            exact .e15m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast amount)
+            have amount0 : 882587181056+257432*zDen+2658809*degY+4282836*nThree+2972068*nOne ≤ 864766*(degK-4*db-2*dt)+1235672*(degU-db-dt)+660616*(degR-db)+5937272*nLow := by
+              linarith only [hs2,hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh]
+            exact .inr (.pee15m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast amount0))
   · rcases sizes with hh|hh|hh|hh|hg
     · by_cases dy : degY≤15104
       · have cm := caps.level32 hh dy
-        have paid := all 32 ⟨6183,6183,1459,5903,12350,3299,489,0,0,1584,14758,32373,16178,23619,264⟩ (by simpa [Range43] using hh) (fun h => by omega) rfl book.ED47Aux32Mid
-        simp only [Weight.score] at paid
+        have paid0 := all 32 ⟨6183,6183,1459,5903,12350,3299,489,0,0,1584,14758,32373,16178,23619,264⟩ (by simpa [Range43] using hh) (fun h => by omega) rfl book.ED47Aux32Mid (by decide)
+        simp only [Weight.score] at paid0
         simp only [FifthJet.Trial.price42] at hs41
         have b0 : 4*zDen+64 ≤ degY := by linarith only [minY,hh]
         have b1 : degY ≤ 15104 := by exact dy
-        have amount : 44673248640+4404*zDen+35907*degY+177096*nThree+194136*nOne ≤ 37098*degK+74196*degU+17508*degR+388476*nLow := by
-          linarith only [hk,hc,hl,hx,hi,paid,hs41,hh,cm]
-        exact .e16m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast amount)
-      have dy : 15104≤degY := le_of_not_ge dy
-      have paid := all 32 ⟨12352,12352,2071,11699,24700,8113,492,0,0,3894,29516,64718,32357,0,649⟩ (by simpa [Range43] using hh) (fun h => by omega) rfl book.ED47Aux32Big
-      simp only [Weight.score] at paid
+        have amount0 : 44673248640+4404*zDen+35907*degY+177096*nThree+194136*nOne ≤ 37098*degK+74196*degU+17508*degR+388476*nLow := by
+          linarith only [hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh,cm]
+        exact .inl (.e16m0 (by exact_mod_cast b0) (by exact_mod_cast b1)  (by exact_mod_cast amount0))
+      have dy : 15104≤ degY := le_of_not_ge dy
+      have paid0 := all 32 ⟨12352,12352,2071,11699,24700,8113,492,0,0,3894,29516,64718,32357,0,649⟩ (by simpa [Range43] using hh) (fun h => by omega) rfl book.ED47Aux32Big (by decide)
+      simp only [Weight.score] at paid0
       simp only [FifthJet.Trial.price42] at hs41
       have b0 : 4*zDen+64 ≤ degY := by linarith only [minY,hh]
       have b1 : 15104 ≤ degY := by exact dy
-      have amount : 28877846016-13716*zDen+84197*degY+118064*nThree+129428*nOne ≤ 24704*degK+49408*degU+8284*degR+258872*nLow := by
-        linarith only [hk,hc,hl,hx,hi,paid,hs41,hh]
-      exact .e17m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast amount)
+      have amount0 : 28877846016-13716*zDen+84197*degY+118064*nThree+129428*nOne ≤ 24704*degK+49408*degU+8284*degR+258872*nLow := by
+        linarith only [hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh]
+      exact .inl (.e17m0 (by exact_mod_cast b0) (by exact_mod_cast b1)  (by exact_mod_cast amount0))
     · by_cases dy : degY≤8320 ∧ 3*joint≤8448+degY
       · obtain ⟨dy,cm⟩ := dy
-        have paid := all 64 ⟨24716,24716,5173,23449,40225,15427,1239,0,0,7410,59033,129460,64714,59753,1235⟩ (by simpa [Range43] using hh) (fun h => by omega) rfl book.ED47Aux64Mid
-        simp only [Weight.score] at paid
+        have paid0 := all 64 ⟨123516,123516,25865,117313,201125,77131,6194,0,0,37026,295165,647172,323570,298761,6171⟩ (by simpa [Range43] using hh) (fun h => by omega) rfl book.PE48Aux64MidR0 (by decide)
+        simp only [Weight.score] at paid0
         simp only [FifthJet.Trial.price42] at hs41
         have b0 : 4*zDen+128 ≤ degY := by linarith only [minY,hh]
         have b1 : degY ≤ 8320 := by exact dy
-        have amount : 178055831808-49140*zDen+160357*degY+708396*nThree+776568*nOne ≤ 148296*degK+296592*degU+62076*degR+1553520*nLow := by
-          linarith only [hk,hc,hl,hx,hi,paid,hs41,hh,cm]
-        exact .e18m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast amount)
+        have amount0 : 890707112448-244164*zDen+801933*degY+3541980*nThree+3882840*nOne ≤ 741096*degK+1482192*degU+310380*degR+7766064*nLow := by
+          linarith only [hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh,cm]
+        exact .inl (.e18m0 (by exact_mod_cast b0) (by exact_mod_cast b1)  (by exact_mod_cast amount0))
       have dy : 65536+zDen≤8*degY := (caps.level64_46 hh).resolve_left dy
-      have paid := all 64 ⟨37052,37052,6525,35192,74100,23200,1839,0,0,11136,88549,194146,97071,0,1856⟩ (by simpa [Range43] using hh) (fun h => by omega) rfl book.ED47Aux64Big
-      simp only [Weight.score] at paid
+      have paid0 := all 64 ⟨12358,12358,2175,11723,24700,7734,613,0,0,3714,37221,44517,23573,0,619⟩ (by simpa [Range43] using hh) (fun h => by omega) rfl book.PE48Aux64BigR0 (by decide)
+      simp only [Weight.score] at paid0
       simp only [FifthJet.Trial.price42] at hs41
       have b0 : 4*zDen+128 ≤ degY := by linarith only [minY,hh]
       have b1 : 65536+zDen ≤ 8*degY := by exact dy
-      have amount : 87487360768-29868*zDen+254640*degY+354196*nThree+388284*nOne ≤ 74104*degK+148208*degU+26100*degR+776584*nLow := by
-        linarith only [hk,hc,hl,hx,hi,paid,hs41,hh]
-      exact .e19m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast amount)
+      have amount0 : 29146375424-10008*zDen+84876*degY+148884*nThree+94292*nOne ≤ 24716*(degK-4*db-2*dt)+49432*(degU-db-dt)+8700*(degR-db)+178068*nLow := by
+        linarith only [hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh]
+      exact .inr (.pee19m0 (by exact_mod_cast b0) (by exact_mod_cast b1)  (by exact_mod_cast amount0))
     · rcases caps.level128_46 hh with ⟨dy,cm⟩|dy
-      · have paid := all 128 ⟨6176,6176,1209,5870,12350,3800,328,0,0,1824,14758,32359,16178,12389,304⟩ (by simpa [Range43] using hh) (fun h => by omega) rfl book.ED47Aux128Mid
-        simp only [Weight.score] at paid
+      · have paid0 := all 128 ⟨123516,123516,24038,117363,247000,76503,6395,0,0,36726,367032,442913,227111,278231,6121⟩ (by simpa [Range43] using hh) (fun h => by omega) rfl book.PE48Aux128MidR0 (by decide)
+        simp only [Weight.score] at paid0
         simp only [FifthJet.Trial.price42] at hs41
         have b0 : 4*zDen+256 ≤ degY := by linarith only [minY,hh]
         have b1 : degY ≤ 4352 := by exact dy
-        have amount : 1482459786400-390800*zDen+1332196*degY+5903200*nThree+6471200*nOne ≤ 1235200*degK+2470400*degU+483600*degR+12943600*nLow := by
-          linarith only [hk,hc,hl,hx,hi,paid,hs41,hh,cm]
-        exact .e20m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast amount)
-      · have paid := all 128 ⟨24716,24716,4577,23451,49400,15403,1247,0,0,7398,59033,129460,64714,0,1233⟩ (by simpa [Range43] using hh) (fun h => by omega) rfl book.ED47Aux128Big
-        simp only [Weight.score] at paid
+        have amount0 : 29606410687200-8318400*zDen+19366184*degY+146812800*nThree+90844400*nOne ≤ 24703200*(degK-4*db-2*dt)+49406400*(degU-db-dt)+9615200*(degR-db)+177165200*nLow := by
+          linarith only [hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh,cm]
+        exact .inr (.pee20m0 (by exact_mod_cast b0) (by exact_mod_cast b1)  (by exact_mod_cast amount0))
+      · have paid0 := all 128 ⟨123516,123516,22380,117355,247000,76604,6362,0,0,36774,367032,442913,227111,0,6129⟩ (by simpa [Range43] using hh) (fun h => by omega) rfl book.PE48Aux128BigR0 (by decide)
+        simp only [Weight.score] at paid0
         simp only [FifthJet.Trial.price42] at hs41
         have b0 : 4*zDen+256 ≤ degY := by linarith only [minY,hh]
         have b1 : 4608 ≤ degY := by exact dy
-        have amount : 58779614720-18548*zDen+169867*degY+236132*nThree+258856*nOne ≤ 49432*degK+98864*degU+18308*degR+517840*nLow := by
-          linarith only [hk,hc,hl,hx,hi,paid,hs41,hh]
-        exact .e21m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast amount)
+        have amount0 : 293048792064-90700*zDen+850106*degY+1468128*nThree+908444*nOne ≤ 247032*(degK-4*db-2*dt)+494064*(degU-db-dt)+89520*(degR-db)+1771652*nLow := by
+          linarith only [hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh]
+        exact .inr (.pee21m0 (by exact_mod_cast b0) (by exact_mod_cast b1)  (by exact_mod_cast amount0))
     · rcases caps.level256 hh with ⟨dy,zz,cm⟩|⟨dy,zz,cm⟩|⟨dy,zz,cm⟩|⟨dy,cm⟩|⟨dy,zz,cm⟩|dy
-      · have paid := all 256 ⟨24716,24716,4818,23462,49400,15264,1291,0,0,7332,59033,129460,64714,69282,1222⟩ (by simpa [Range43] using hh) (fun h => by omega) rfl book.ED47Aux256One
-        simp only [Weight.score] at paid
+      · have paid0 := all 256 ⟨123439,123594,24160,117306,247000,76256,6454,0,0,36606,295165,647172,323570,346268,6101⟩ (by simpa [Range43] using hh) (fun h => by omega) rfl book.PE48Aux256OneR0 (by decide)
+        simp only [Weight.score] at paid0
         simp only [FifthJet.Trial.price42] at hs41
         have b0 : 4*zDen+512 ≤ degY := by linarith only [minY,hh]
         have b1 : degY=512 := by exact dy
         have b2 : zDen=0 := by exact zz
-        have amount : 59308503416-16368*zDen+170116*degY+236132*nThree+258856*nOne ≤ 49432*degK+98864*degU+19272*degR+517840*nLow := by
-          linarith only [hk,hc,hl,hx,hi,paid,hs41,hh,cm]
-        exact .e22m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast amount)
-      · have paid := all 256 ⟨12366,12366,2409,11723,24700,7632,646,0,0,3666,29516,64746,32357,34641,611⟩ (by simpa [Range43] using hh) (fun h => by omega) rfl book.ED47Aux256Two
-        simp only [Weight.score] at paid
+        have amount0 : 296680928656-80816*zDen+850734*degY+1180660*nThree+1294280*nOne ≤ 246878*degK+494376*degU+96640*degR+2588688*nLow := by
+          linarith only [hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh,cm]
+        exact .inl (.e22m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2)  (by exact_mod_cast amount0))
+      · have paid0 := all 256 ⟨37066,37066,7227,35202,74100,22891,1938,0,0,10992,88549,194174,97071,103272,1832⟩ (by simpa [Range43] using hh) (fun h => by omega) rfl book.PE48Aux256TwoR0 (by decide)
+        simp only [Weight.score] at paid0
         simp only [FifthJet.Trial.price42] at hs41
         have b0 : 4*zDen+512 ≤ degY := by linarith only [minY,hh]
         have b1 : degY=1024 := by exact dy
         have b2 : zDen=0 := by exact zz
-        have amount : 29619877376-8216*zDen+85058*degY+118064*nThree+129428*nOne ≤ 24732*degK+49464*degU+9636*degR+258984*nLow := by
-          linarith only [hk,hc,hl,hx,hi,paid,hs41,hh,cm]
-        exact .e23m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast amount)
-      · have paid := all 256 ⟨24716,24716,4779,23479,49400,15051,1359,0,0,7230,59033,129460,64714,34086,1205⟩ (by simpa [Range43] using hh) (fun h => by omega) rfl book.ED47Aux256Three
-        simp only [Weight.score] at paid
+        have amount0 : 88929171456-24440*zDen+255189*degY+354196*nThree+388284*nOne ≤ 74132*degK+148264*degU+28908*degR+776696*nLow := by
+          linarith only [hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh,cm]
+        exact .inl (.e23m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2)  (by exact_mod_cast amount0))
+      · have paid0 := all 256 ⟨123516,123516,23897,117463,247000,75252,6795,0,0,36126,295165,647172,323570,170430,6021⟩ (by simpa [Range43] using hh) (fun h => by omega) rfl book.PE48Aux256ThreeR0 (by decide)
+        simp only [Weight.score] at paid0
         simp only [FifthJet.Trial.price42] at hs41
         have b0 : 4*zDen+512 ≤ degY := by linarith only [minY,hh]
         have b1 : degY=1536 := by exact dy
         have b2 : zDen=256 := by exact zz
-        have amount : 59197267712-14652*zDen+170499*degY+236132*nThree+258856*nOne ≤ 49432*degK+98864*degU+19116*degR+517840*nLow := by
-          linarith only [hk,hc,hl,hx,hi,paid,hs41,hh,cm]
-        exact .e24m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast amount)
-      · have paid := all 256 ⟨24716,24716,4779,23479,49400,15051,1359,0,0,7230,59033,129460,64714,34086,1205⟩ (by simpa [Range43] using hh) (fun h => by omega) rfl book.ED47Aux256Four
-        simp only [Weight.score] at paid
+        have amount0 : 296133139200-72744*zDen+852538*degY+1180660*nThree+1294280*nOne ≤ 247032*degK+494064*degU+95588*degR+2588688*nLow := by
+          linarith only [hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh,cm]
+        exact .inl (.e24m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2)  (by exact_mod_cast amount0))
+      · have paid0 := all 256 ⟨123516,123516,23897,117463,247000,75252,6795,0,0,36126,295165,647172,323570,170430,6021⟩ (by simpa [Range43] using hh) (fun h => by omega) rfl book.PE48Aux256FourR0 (by decide)
+        simp only [Weight.score] at paid0
         simp only [FifthJet.Trial.price42] at hs41
         have b0 : 4*zDen+512 ≤ degY := by linarith only [minY,hh]
         have b1 : degY=2048 := by exact dy
-        have amount : 59142730112-14652*zDen+170499*degY+236132*nThree+258856*nOne ≤ 49432*degK+98864*degU+19116*degR+517840*nLow := by
-          linarith only [hk,hc,hl,hx,hi,paid,hs41,hh,cm]
-        exact .e25m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast amount)
-      · have paid := all 256 ⟨24716,24716,4678,23479,49400,15056,1358,0,0,7230,59033,129460,64714,0,1205⟩ (by simpa [Range43] using hh) (fun h => by omega) rfl book.ED47Aux256Five
-        simp only [Weight.score] at paid
+        have amount0 : 295860451200-72744*zDen+852538*degY+1180660*nThree+1294280*nOne ≤ 247032*degK+494064*degU+95588*degR+2588688*nLow := by
+          linarith only [hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh,cm]
+        exact .inl (.e25m0 (by exact_mod_cast b0) (by exact_mod_cast b1)  (by exact_mod_cast amount0))
+      · have paid0 := all 256 ⟨123516,123516,23390,117461,247000,75277,6787,0,0,36138,295165,647172,323570,0,6023⟩ (by simpa [Range43] using hh) (fun h => by omega) rfl book.PE48Aux256FiveR0 (by decide)
+        simp only [Weight.score] at paid0
         simp only [FifthJet.Trial.price42] at hs41
         have b0 : 4*zDen+512 ≤ degY := by linarith only [minY,hh]
         have b1 : degY=2560 := by exact dy
         have b2 : zDen=512 := by exact zz
-        have amount : 59050899456-15076*zDen+170494*degY+236132*nThree+258856*nOne ≤ 49432*degK+98864*degU+18712*degR+517840*nLow := by
-          linarith only [hk,hc,hl,hx,hi,paid,hs41,hh,cm]
-        exact .e26m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast amount)
-      · have paid := all 256 ⟨12366,12366,2339,11731,24700,7528,679,0,0,3618,29516,64746,32357,0,603⟩ (by simpa [Range43] using hh) (fun h => by omega) rfl book.ED47Aux256Big
-        simp only [Weight.score] at paid
+        have amount0 : 295392906240-74992*zDen+852493*degY+1180660*nThree+1294280*nOne ≤ 247032*degK+494064*degU+93560*degR+2588688*nLow := by
+          linarith only [hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh,cm]
+        exact .inl (.e26m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2)  (by exact_mod_cast amount0))
+      · have paid0 := all 256 ⟨37058,37058,7017,35235,74100,22583,2036,0,0,10842,88549,194158,97071,0,1807⟩ (by simpa [Range43] using hh) (fun h => by omega) rfl book.PE48Aux256BigR0 (by decide)
+        simp only [Weight.score] at paid0
         simp only [FifthJet.Trial.price42] at hs41
         have b0 : 4*zDen+512 ≤ degY := by linarith only [minY,hh]
         have b1 : 3072 ≤ degY := by exact dy
-        have amount : 29507623936-7600*zDen+85242*degY+118064*nThree+129428*nOne ≤ 24732*degK+49464*degU+9356*degR+258984*nLow := by
-          linarith only [hk,hc,hl,hx,hi,paid,hs41,hh]
-        exact .e27m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast amount)
+        have amount0 : 88610951168-22516*zDen+255747*degY+354196*nThree+388284*nOne ≤ 74116*degK+148232*degU+28068*degR+776632*nLow := by
+          linarith only [hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh]
+        exact .inl (.e27m0 (by exact_mod_cast b0) (by exact_mod_cast b1)  (by exact_mod_cast amount0))
     · rcases high44 hg with ⟨hh,dy,zz,cm⟩|⟨hh,dy,zz,cm⟩|⟨hh,dy,zz,cm⟩|dy
-      · have paid := all (-512) ⟨12366,12366,2390,11731,24700,7527,679,0,0,0,29516,64746,32357,49400,603⟩ (by simpa [Range43] using hh) (fun _ => zz) rfl book.ED47Aux512One
-        simp only [Weight.score] at paid
+      · have paid0 := all (-512) ⟨37066,37066,7170,35227,74100,22581,2037,0,0,0,88549,194174,97071,148200,1807⟩ (by simpa [Range43] using hh) (fun _ => zz) rfl book.PE48Aux512OneR0 (by decide)
+        simp only [Weight.score] at paid0
         simp only [FifthJet.Trial.price42] at hs41
         have b0 : 4*zDen+1024 ≤ degY := by linarith only [minY,hh]
         have b1 : degY=1024 := by exact dy
         have b2 : zDen=0 := by exact zz
-        have amount : 29615076384+7080*zDen+85243*degY+118064*nThree+129428*nOne ≤ 24732*degK+49464*degU+9560*degR+258984*nLow := by
-          linarith only [hk,hc,hl,hx,hi,paid,hs41,hh,cm]
-        exact .e28m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast amount)
-      · have paid := all (-512) ⟨12366,12366,2390,11731,24700,7527,679,0,0,0,29516,64746,32357,49400,603⟩ (by simpa [Range43] using hh) (fun _ => zz) rfl book.ED47Aux512Two
-        simp only [Weight.score] at paid
+        have amount0 : 88916532320+21440*zDen+255749*degY+354196*nThree+388284*nOne ≤ 74132*degK+148264*degU+28680*degR+776696*nLow := by
+          linarith only [hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh,cm]
+        exact .inl (.e28m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2)  (by exact_mod_cast amount0))
+      · have paid0 := all (-512) ⟨37066,37066,7170,35227,74100,22581,2037,0,0,0,88549,194174,97071,148200,1807⟩ (by simpa [Range43] using hh) (fun _ => zz) rfl book.PE48Aux512TwoR0 (by decide)
+        simp only [Weight.score] at paid0
         simp only [FifthJet.Trial.price42] at hs41
         have b0 : 4*zDen+1024 ≤ degY := by linarith only [minY,hh]
         have b1 : degY=2048 := by exact dy
         have b2 : zDen=0 := by exact zz
-        have amount : 29564688384+7080*zDen+85243*degY+118064*nThree+129428*nOne ≤ 24732*degK+49464*degU+9560*degR+258984*nLow := by
-          linarith only [hk,hc,hl,hx,hi,paid,hs41,hh,cm]
-        exact .e29m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast amount)
-      · have paid := all 1024 ⟨12366,12366,2367,11725,24700,7604,655,0,0,3654,29516,64746,32357,34683,609⟩ (by simpa [Range43] using hh) (fun h => by omega) rfl book.ED47Aux1024One
-        simp only [Weight.score] at paid
+        have amount0 : 88765368320+21440*zDen+255749*degY+354196*nThree+388284*nOne ≤ 74132*degK+148264*degU+28680*degR+776696*nLow := by
+          linarith only [hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh,cm]
+        exact .inl (.e29m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2)  (by exact_mod_cast amount0))
+      · have paid0 := all 1024 ⟨37058,37058,7101,35217,74100,22811,1964,0,0,10950,88549,194158,97071,104049,1825⟩ (by simpa [Range43] using hh) (fun h => by omega) rfl book.PE48Aux1024OneR0 (by decide)
+        simp only [Weight.score] at paid0
         simp only [FifthJet.Trial.price42] at hs41
         have b0 : 4*zDen+2048 ≤ degY := by linarith only [minY,hh]
         have b1 : degY=2048 := by exact dy
         have b2 : zDen=0 := by exact zz
-        have amount : 29555610132-8152*zDen+85106*degY+118064*nThree+129428*nOne ≤ 24732*degK+49464*degU+9468*degR+258984*nLow := by
-          linarith only [hk,hc,hl,hx,hi,paid,hs41,hh,cm]
-        exact .e30m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast amount)
-      · have hh : 512≤H := by clear * - hg;omega
-        have paid := all 0 ⟨12352,12352,2331,11739,24700,7613,652,0,0,3654,29516,64718,32357,0,609⟩ (by simpa [Range43] using hg) (fun h => by omega) rfl book.ED47Aux512Big
-        simp only [Weight.score] at paid
+        have amount0 : 88754906684-24172*zDen+255339*degY+354196*nThree+388284*nOne ≤ 74116*degK+148232*degU+28404*degR+776632*nLow := by
+          linarith only [hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh,cm]
+        exact .inl (.e30m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2)  (by exact_mod_cast amount0))
+      · have hh : 512≤ H := by clear * - hg;omega
+        have paid0 := all 0 ⟨12352,12352,2331,11739,24700,7613,652,0,0,3654,29516,64718,32357,0,609⟩ (by simpa [Range43] using hg) (fun h => by omega) rfl book.ED47Aux512Big (by decide)
+        simp only [Weight.score] at paid0
         simp only [FifthJet.Trial.price42] at hs41
         have b0 : 4*zDen+1024 ≤ degY := by linarith only [minY,hh]
         have b1 : 3072 ≤ degY := by exact dy
-        have amount : 29508263936-8276*zDen+85097*degY+118064*nThree+129428*nOne ≤ 24704*degK+49408*degU+9324*degR+258872*nLow := by
-          linarith only [hk,hc,hl,hx,hi,paid,hs41,hh]
-        exact .e31m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast amount)
+        have amount0 : 29508263936-8276*zDen+85097*degY+118064*nThree+129428*nOne ≤ 24704*degK+49408*degU+9324*degR+258872*nLow := by
+          linarith only [hk,hc,hl,hx,hi,paid0,dbn,dtn,hs41,hh]
+        exact .inl (.e31m0 (by exact_mod_cast b0) (by exact_mod_cast b1)  (by exact_mod_cast amount0))
   · exact (ks rfl).elim
 
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39

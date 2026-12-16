@@ -1,8 +1,14 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthBundle47
+import ProximityPrize.SubmissionBinaryLower.G48NDense
+import ProximityPrize.SubmissionBinaryLower.G48NArea
+import ProximityPrize.SubmissionBinaryLower.G48NLayer3
+import ProximityPrize.SubmissionBinaryLower.G48NLayer8
 import ProximityPrize.SubmissionBinaryLower.GInput47
+import ProximityPrize.SubmissionBinaryLower.FourthTagPrice48
+import ProximityPrize.SubmissionBinaryLower.PackOfFourthCellSums47
 import ProximityPrize.SubmissionBinaryLower.FourthAb47
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceBetaNativeBudgets6407
-import ProximityPrize.SubmissionBinaryLower.GroupOfFourthChartGuard47
+import ProximityPrize.SubmissionBinaryLower.PackOfFourthOverlay47
 
 -- Source unit FourthVariation47.lean
 section UnitOfFourthVariation47
@@ -65,12 +71,12 @@ theorem variation47 (b:Bundle D) (ar:Area D) (P:L[X]) (lim:(fits D P).card≤148
   omega
 
 theorem bank_bound47 (b:Bundle D) (ar:Area D) (ct:ChartNative47 D)
-    (S:Finset L[X]) (P:L[X]) (m:Member D P) (hp:P∈S) (many:1479141≤(fits D P).card) :
+    (S:Finset L[X]) (P:L[X]) (m:Member D P) (hp:P∈S) (many:1479061≤(fits D P).card) :
     bank (pool D S) b.d+10000000000*1048575≤200000*gain (pool D S) b.d P+2250000000000 ∧
     hits (pool D S) b.d P≤1848350 := by
   have c:=b.spend S ct
   obtain ⟨g,k⟩:=b.earn S ct P m hp
-  obtain ⟨l,r,e,d,ok⟩:=ar
+  obtain ⟨l,r,e,d,ok,_⟩:=ar
   have w:=D.hWF_lo
   norm_num [wY] at w
   unfold R at c
@@ -79,7 +85,7 @@ theorem bank_bound47 (b:Bundle D) (ar:Area D) (ct:ChartNative47 D)
 
 theorem low_list47 (ct:ChartNative47 D) (exc:ExceptionReady47 D) (cap:∀i,D.k i≤3) (ar:Area D)
     (S:Finset L[X]) (valid:∀P∈S,Member D P)
-    (many:∀P∈S,1479141≤(fits D P).card) (lim:∀P∈S,(fits D P).card≤1483000) :
+    (many:∀P∈S,1479061≤(fits D P).card) (lim:∀P∈S,(fits D P).card≤1483000) :
     S.card≤90000000000 := by
   obtain ⟨b⟩:=bundle47 ct exc cap
   have c (P:L[X]) (hp:P∈S):=bank_bound47 b ar ct S P (valid P hp) hp (many P hp)
@@ -118,52 +124,16 @@ variable {B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
 open B6407ScaledShearPullback (denominator)
 set_option maxHeartbeats 42000000
 
-theorem g_area47 {x : ℕ → ℚ} {z : ℚ} (row : DegreeRows x)
-    (hz : z ≤ x 8)
-    (short39 : 1000*x 1+1310*(2*x 4+x 5) ≤ 299825000+1195*x 6)
-    (tight42 : 1000*x 1+1317*(x 4+x 5) ≤ 301000000+1142*x 6)
-    (ri : wall1RowI x) (cor : wall1Correction x) (le : lossE x)
-    (ar : Grows45 (x 14) ((x 18 - x 19) / 2) (x 10) (x 17 + x 15 - x 19) (x 15 - 2 * x 19)
-      (x 4 + x 5) (x 5) (x 6))
-    (cheap : evenObjective47 x z < 277188) (ee : ℚ) (en : 0≤ ee)
-    (tail : 1000000*x 1+2417031*x 4+1208394*x 5-1109437*x 6-74473*z+23848*ee < 277548000000) :
-    ee≤45000 ∧ 325223020740072-1085524375*x 1-3104700318*x 4-1065256734*x 5+
-      1302626789*x 6+13500000*ee ≤ 2250000000000 := by
-  unfold evenObjective47 at cheap
-  have disj := cut_disjunction row
-  obtain ⟨n0, n1, n3, p8, p9, p10, p11, p12, p13, p14, p15, p16, p17, odd, _, _, _, s⟩ := row
-  unfold terminalSmall.Predicate0 at n0
-  unfold terminalSmall.Predicate1 at n1
-  unfold terminalSmall.Predicate2 at n3
-  unfold terminalSmall.Predicate8 at p8
-  unfold terminalSmall.Predicate9 at p9
-  unfold terminalSmall.Predicate10 at p10
-  unfold terminalSmall.Predicate11 at p11
-  unfold terminalSmall.Predicate12 at p12
-  unfold terminalSmall.Predicate13 at p13
-  unfold terminalSmall.Predicate14 at p14
-  unfold terminalSmall.Predicate15 at p15
-  unfold terminalSmall.Predicate16 at p16
-  unfold terminalSmall.Predicate17 at p17
-  unfold sRow qDegree at s
-  have r : 524288+4*x 6-x 14-x 10-3*(x 4+x 5) ≤ 0 := by linarith only [s, p14, n1]
-  have hzt : z ≤ x 1 := hz.trans p9
-  unfold wall1RowI qDegree uDegree yDegree at ri
-  unfold wall1Correction qDegree uDegree yDegree at cor
-  unfold lossE at le
-  rcases disj with cc | ⟨c, p, bb⟩
-  · cases ar <;> constructor <;> linarith
-  · unfold terminalSmall.Predicate33 at c
-    unfold terminalSmall.Predicate35 at p
-    cases ar <;> constructor <;> linarith
-
-theorem g_area_cap47 (unpaid : GInput47 s)
+theorem g_billed48 (unpaid : GInput47 s)
     (tail : 1000000*((D.W_F:ℤ)-5242874)+2417031*(D.n0:ℤ)+1208394*(D.n1:ℤ)-
      1109437*(D.n3:ℤ)-74473*((denominator (D.gj 2)).natDegree:ℤ)+
-     23848*(B6407H16Total.nativeExceptional D:ℤ) < 277548000000) :
-    B6407H16Total.nativeExceptional D≤45000 ∧
-    325223020740072-1085524375*((D.W_F:ℤ)-5242874)-3104700318*(D.n0:ℤ)-1065256734*(D.n1:ℤ)+
-      1302626789*(D.n3:ℤ)+13500000*(B6407H16Total.nativeExceptional D:ℤ) ≤ 2250000000000 := by
+     23848*(B6407H16Total.nativeExceptional D:ℤ) < 278192000000) :
+    D.n0+D.n1≤5000 ∧ D.n3≤4500 ∧ D.n0+D.n1+D.n3+B6407H16Total.nativeExceptional D≤57222 ∧
+    3*(325223020740072-1085524375*((D.W_F:ℤ)-5242874)-3104700318*(D.n0:ℤ)-1065256734*(D.n1:ℤ)+
+      1302626789*(D.n3:ℤ)+7000000*((B6407H16Total.nativeExceptional D:ℤ)+(D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+8451200000*80)+8451200000*(D.n0:ℤ)≤3*3970000000000 ∧
+    8*(325223020740072-1085524375*((D.W_F:ℤ)-5242874)-3104700318*(D.n0:ℤ)-1065256734*(D.n1:ℤ)+
+      1302626789*(D.n3:ℤ)+7000000*((B6407H16Total.nativeExceptional D:ℤ)+(D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+8451200000*80)+8451200000*(D.n0:ℤ)≤8*2250000000000 ∧
+    ((D.W_F:ℤ)-5242874+4*(B6407H16Total.nativeExceptional D:ℤ)+6*((D.n0:ℤ)+D.n1)≤522700) := by
   obtain ⟨p,q,r,R,T,A,B,input,On,gate,short39,tight42,bad⟩:=unpaid
   by_cases zero : A.secondPhi B = 0
   swap
@@ -196,39 +166,56 @@ theorem g_area_cap47 (unpaid : GInput47 s)
       push_cast at h₃ ⊢
       linarith only [h₃]
 
-  obtain ⟨ri,cor,le,proof⟩ := (terminal_leading_reduction47 input zero short39 tight42).resolve_left no
-  have cheap : evenObjective47 (terminalCoordinates A B r)
-      ((denominator (D.gj 2)).natDegree : ℚ) < 277188 :=
-    lt_of_not_ge (fun g => no (Or.inr (Or.inr g)))
-  obtain ⟨data⟩ := A.native_terminal_data B input.p0 input.bn r input.p2 input.q2 input.r2
-    input.Tn zero input.norm input.width
-  have rows := native_degree_rows data input
-  have hz := reduced_leading_coordinate (A := A) (B := B) (r := r)
-  have hshort : let x := terminalCoordinates A B r
-                1000*x 1+1310*(2*x 4+x 5) ≤ 299825000+1195*x 6 := by
-    have c := Int.cast_le (R:=ℚ).mpr short39
+  obtain ⟨core,ar⟩:=core_leading48 input zero short39 tight42 no
+  have ta:Core48.tail (terminalCoordinates A B r)
+      ((denominator (D.gj 2)).natDegree:ℚ) (B6407H16Total.nativeExceptional D):=by
+    refine ⟨by positivity,?_⟩
+    have c := Int.cast_lt (R:=ℚ).mpr tail
     simp only [terminalCoordinates]
     push_cast at c ⊢
     exact c
-  have htight : let x := terminalCoordinates A B r
-                1000*x 1+1317*(x 4+x 5) ≤ 301000000+1142*x 6 := by
-    have c := Int.cast_le (R:=ℚ).mpr tight42
-    simp only [terminalCoordinates]
-    push_cast at c ⊢
-    exact c
+  have lo:=core.Low ar
+  have hi:=core.High ar
+  have de:=core.Area ar ta
+  have db:=core.Dense ar ta
+  have l3:=core.Layer3 ar ta
+  have l8:=core.Layer8 ar ta
+  simp only [terminalCoordinates] at lo hi de l3 l8 db
+  refine ⟨by exact_mod_cast lo,by exact_mod_cast hi,by exact_mod_cast de,?_,?_,?_⟩
+  · apply (Int.cast_le (R:=ℚ)).mp
+    push_cast at l3 ⊢
+    linarith only [l3]
+  · apply (Int.cast_le (R:=ℚ)).mp
+    push_cast at l8 ⊢
+    linarith only [l8]
 
-  have d := g_area47 rows hz hshort htight ri cor le proof cheap
-    (B6407H16Total.nativeExceptional D) (by positivity) (by
-      have c := Int.cast_lt (R:=ℚ).mpr tail
-      simp only [terminalCoordinates]
-      push_cast at c ⊢
-      exact c)
-  obtain ⟨de,dd⟩:=d
-  refine ⟨by exact_mod_cast de,?_⟩
-  apply (Int.cast_le (R:=ℚ)).mp
-  simp only [terminalCoordinates] at dd
-  push_cast at dd ⊢
-  exact dd
+  · apply (Int.cast_le (R:=ℚ)).mp
+    push_cast at db ⊢
+    linarith only [db]
+
+theorem g_layers_cap48 (unpaid : GInput47 s)
+    (tail : 1000000*((D.W_F:ℤ)-5242874)+2417031*(D.n0:ℤ)+1208394*(D.n1:ℤ)-
+     1109437*(D.n3:ℤ)-74473*((denominator (D.gj 2)).natDegree:ℤ)+
+     23848*(B6407H16Total.nativeExceptional D:ℤ) < 278192000000) :
+    D.n0+D.n1≤5000 ∧ D.n3≤4500 ∧ D.n0+D.n1+D.n3+B6407H16Total.nativeExceptional D≤57222 ∧
+    3*(325223020740072-1085524375*((D.W_F:ℤ)-5242874)-3104700318*(D.n0:ℤ)-1065256734*(D.n1:ℤ)+
+      1302626789*(D.n3:ℤ)+7000000*((B6407H16Total.nativeExceptional D:ℤ)+(D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+8451200000*80)+8451200000*(D.n0:ℤ)≤3*3970000000000 ∧
+    8*(325223020740072-1085524375*((D.W_F:ℤ)-5242874)-3104700318*(D.n0:ℤ)-1065256734*(D.n1:ℤ)+
+      1302626789*(D.n3:ℤ)+7000000*((B6407H16Total.nativeExceptional D:ℤ)+(D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+8451200000*80)+8451200000*(D.n0:ℤ)≤8*2250000000000 := by
+  obtain ⟨l,h,d,aa,b,_⟩:=g_billed48 unpaid tail
+  exact ⟨l,h,d,aa,b⟩
+
+theorem g_area_cap47 (unpaid : GInput47 s)
+    (tail : 1000000*((D.W_F:ℤ)-5242874)+2417031*(D.n0:ℤ)+1208394*(D.n1:ℤ)-
+     1109437*(D.n3:ℤ)-74473*((denominator (D.gj 2)).natDegree:ℤ)+
+     23848*(B6407H16Total.nativeExceptional D:ℤ) < 278192000000) :
+    D.n0+D.n1+D.n3+B6407H16Total.nativeExceptional D≤57222 ∧
+    325223020740072-1085524375*((D.W_F:ℤ)-5242874)-3104700318*(D.n0:ℤ)-1065256734*(D.n1:ℤ)+
+      1302626789*(D.n3:ℤ)+7000000*((B6407H16Total.nativeExceptional D:ℤ)+(D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+8451200000*80≤2250000000000 ∧
+    ((D.W_F:ℤ)-5242874+4*(B6407H16Total.nativeExceptional D:ℤ)+6*((D.n0:ℤ)+D.n1)≤522700) := by
+  obtain ⟨_,_,cap,_,l8,db⟩:=g_billed48 unpaid tail
+  exact ⟨cap,by omega,db⟩
+
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 end UnitOfFourthGArea47
 
@@ -275,27 +262,28 @@ theorem err_le (D:KerD45Data) : err D ≤ (tags47 D).card := by
 theorem Area.g47 {s:KerD45Syzygy D} (unpaid:GInput47 s)
     (tail : 1000000*((D.W_F:ℤ)-5242874)+2417031*(D.n0:ℤ)+1208394*(D.n1:ℤ)-
      1109437*(D.n3:ℤ)-74473*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+
-     23848*(B6407H16Total.nativeExceptional D:ℤ) < 277548000000) : Area D := by
+     23848*(B6407H16Total.nativeExceptional D:ℤ) < 278192000000) : Area D := by
   obtain ⟨u,l,r,_⟩:=unpaid.bound
-  obtain ⟨en,ee⟩:=AlphaTerminalLog6430.g_area_cap47 unpaid tail
-  rw [←err_eq] at en ee
-  exact ⟨l,r,en,by unfold H;omega,ee⟩
+  obtain ⟨en,ee,db⟩:=AlphaTerminalLog6430.g_area_cap47 unpaid tail
+  rw [←err_eq] at en ee db
+  exact ⟨l,r,en,by unfold H;omega,ee,by unfold H;omega⟩
 
 private theorem ab_bound (t n m r e:ℤ)
-    (pn:0≤ n) (pm:0≤ m) (pr:0≤ r) (pe:e≤11199)
-    (big:2097163+11*r≤7*t+8*(n+m)) (cnt:n+m≤1380) :
+    (pn:0≤ n) (pm:0≤ m) (pr:0≤ r) (pe:e≤35600)
+    (big:2097163+11*r≤7*t+8*(n+m)) (cnt:n+m≤5231) :
     325223020740072-1085524375*t-3104700318*n-1065256734*m+
-      1302626789*r+13500000*e ≤ 2250000000000 := by
+      1302626789*r+7000000*(e+n+m+r)+8451200000*80 ≤ 2250000000000 := by
   linarith
 
 theorem Area.ab47 {s:KerD45Syzygy D} (unpaid:AbInput47 s) : Area D := by
   obtain ⟨u,l,r,_⟩:=unpaid.narrow
+  have price := unpaid.tag_cap
   obtain ⟨_,_,_,high,_,_,small⟩:=unpaid
-  have en := (err_le D).trans small
+  have en := err_le D
   have lo := D.hWF_lo
   unfold cost at high
   norm_num [wY] at high lo
-  refine ⟨by omega,by omega,by omega,by unfold H;omega,?_⟩
+  refine ⟨by omega,by omega,by omega,by unfold H;omega,?_,by unfold H;omega⟩
   apply ab_bound _ _ _ _ _ (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
 
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
@@ -323,7 +311,7 @@ theorem scalarReady47 (ct:ChartNative47 D) (exc:ExceptionReady47 D) (kcap:∀i,D
     (S:Finset (L[X])) (deg:∀P∈S,P.natDegree≤1048575)
     (graph:∀P∈S,(f D).eval P=(h D).eval P*P.derivative)
     (hn:∀P∈S,(h D).eval P≠0)
-    (many:∀P∈S,1479141≤(Finset.univ.filter fun i=>P.eval (x i)=y D i).card) :
+    (many:∀P∈S,1479061≤(Finset.univ.filter fun i=>P.eval (x i)=y D i).card) :
     S.card≤90000010000 := by
   let T:=S.filter fun P=>(fits D P).card≤1483000
   have sm : T.card≤90000000000 := by
@@ -344,7 +332,7 @@ theorem scalarKReady47 (ct:ChartNative47 D) (exc:ExceptionReady47 D) (kcap:∀i,
     (S:Finset (K[X])) (deg:∀P∈S,P.natDegree≤1048575)
     (graph:∀P∈S,D.f0.eval P=D.f1.eval P*P.derivative)
     (hn:∀P∈S,D.f1.eval P≠0)
-    (many:∀P∈S,1479141≤(Finset.univ.filter fun i=>P.eval (BinaryIRSProfile.domain i)=D.y i).card) :
+    (many:∀P∈S,1479061≤(Finset.univ.filter fun i=>P.eval (BinaryIRSProfile.domain i)=D.y i).card) :
     S.card≤90000010000 := by
   let j := mapRingHom ι
   have J : Function.Injective j := Polynomial.map_injective ι ι.injective

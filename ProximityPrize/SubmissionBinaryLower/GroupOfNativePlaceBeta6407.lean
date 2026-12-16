@@ -192,7 +192,7 @@ theorem beta_order_three_rational_row {D : KerD45Data} (i : I) (three : D.k i=3)
     (shape : rootK=planeMap (D.gj 2)*T^2) :
     let x := BinaryIRSProfile.domain i
     ord x (planeMap (D.gj 2))=1 ∧
-      2≤ord x (planeMap (D.gj 1)/planeMap Ndom) ∧ 0<ord x T := by
+      2≤ ord x (planeMap (D.gj 1)/planeMap Ndom) ∧ 0< ord x T := by
   dsimp only
   let x := BinaryIRSProfile.domain i
   have a1 := (order_three_fibre i three primitive).2.2.2

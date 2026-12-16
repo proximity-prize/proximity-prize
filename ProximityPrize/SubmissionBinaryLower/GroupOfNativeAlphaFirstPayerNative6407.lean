@@ -32,20 +32,20 @@ private theorem mn : Ndom≠0 := fun z => by
 
 
 theorem native_alpha_source_order_lower (D : KerD45Data) (bn : D.gj 1≠0) (x : L) :
-    -squarePolarAllowance D x≤ord x (ext (nativeBetaCoefficient D)) := by
+    -squarePolarAllowance D x≤ ord x (ext (nativeBetaCoefficient D)) := by
   have an : ext (planeMap (D.gj 2))≠0 := (_root_.map_ne_zero ext).mpr (nz _ D.g2_ne_zero)
   have bn' : ext (planeMap (D.gj 1))≠0 := (_root_.map_ne_zero ext).mpr (nz _ bn)
   have M : ext (planeMap Ndom)≠0 := (_root_.map_ne_zero ext).mpr (nz _ mn)
-  have apos : 0≤ord x (ext (planeMap (D.gj 2))) := by rw [extended_polynomial_order]; positivity
-  have bpos : 0≤ord x (ext (planeMap (D.gj 1))) := by rw [extended_polynomial_order]; positivity
-  have nonneg : 0≤squarePolarAllowance D x := by unfold squarePolarAllowance; split <;> omega
+  have apos : 0≤ ord x (ext (planeMap (D.gj 2))) := by rw [extended_polynomial_order]; positivity
+  have bpos : 0≤ ord x (ext (planeMap (D.gj 1))) := by rw [extended_polynomial_order]; positivity
+  have nonneg : 0≤ squarePolarAllowance D x := by unfold squarePolarAllowance; split <;> omega
   unfold nativeBetaCoefficient
   rw [map_div₀,map_mul,map_mul,ord_div x (mul_ne_zero an bn') M,ord_mul x an bn']
   by_cases loc : ∃ i : I,x=jK (BinaryIRSProfile.domain i)
   · obtain ⟨i,ix⟩ := loc
     have mo := square_polar_order_locator x ⟨i,ix⟩
-    by_cases high : 2≤D.k i
-    · have hpos : 1≤ord x (ext (planeMap (D.gj 1))) := by
+    by_cases high : 2≤ D.k i
+    · have hpos : 1≤ ord x (ext (planeMap (D.gj 1))) := by
         rw [ix,extended_polynomial_order,←eq_rootMultiplicity_map (jK).injective]
         exact_mod_cast (rootMultiplicity_pos bn).mpr (native_middle_root_of_high_site i high)
       omega
@@ -62,13 +62,13 @@ namespace NativeAlphaData
 variable {D : KerD45Data} {s : KerD45Syzygy D} {p q : K[X]} {R T : E}
 
 theorem factor_orders (A : NativeAlphaData s p q R T) (bn : D.gj 1≠0) (x : L) :
-    -squarePolarAllowance D x≤ord x (ext A.layer.next) ∧
-    0≤ord x (ext (A.layer.next*planeMap A.Y)) := by
+    -squarePolarAllowance D x≤ ord x (ext A.layer.next) ∧
+    0≤ ord x (ext (A.layer.next*planeMap A.Y)) := by
   have sep : A.Y.Separable := alphaY_separable A.layer.coprime
   have yb : ord x (ext (planeMap A.Y))≤1 := by
     rw [extended_polynomial_order]
     exact_mod_cast rootMultiplicity_le_one_of_separable (sep.map (f:=jK)) x
-  have yz : 0≤ord x (ext (planeMap A.Y)) := by rw [extended_polynomial_order]; positivity
+  have yz : 0≤ ord x (ext (planeMap A.Y)) := by rw [extended_polynomial_order]; positivity
   have yne : ext (planeMap A.Y)≠0 := (_root_.map_ne_zero ext).mpr (nz _ sep.ne_zero)
   have fne : ext A.layer.next≠0 := (_root_.map_ne_zero ext).mpr A.layer.next_ne
   have fac : ext (nativeBetaCoefficient D)=(ext A.layer.next)^2*ext (planeMap A.Y) := by
@@ -86,7 +86,7 @@ theorem factor_orders (A : NativeAlphaData s p q R T) (bn : D.gj 1≠0) (x : L) 
   omega
 
 theorem cross_order_nonnegative (A : NativeAlphaData s p q R T) (bn : D.gj 1≠0)
-    (x : L) (pn : A.P≠0) : 0≤ord x (ext A.P) := by
+    (x : L) (pn : A.P≠0) : 0≤ ord x (ext A.P) := by
   let f := ext (A.layer.next*planeMap A.Y)
   have n : ext A.P≠0 := (_root_.map_ne_zero ext).mpr pn
   have fD : rationalDerivative f=(ext A.P)^2 := by
@@ -102,12 +102,12 @@ theorem cross_order_nonnegative (A : NativeAlphaData s p q R T) (bn : D.gj 1≠0
   have low := rational_derivative_lower_order x fn fDn
   rw [fD,ord_pow x n] at low
   have flo := (A.factor_orders bn x).2
-  change 0≤ord x f at flo
+  change 0≤ ord x f at flo
   omega
 
 
 theorem odd_source_order_lower (A : NativeAlphaData s p q R T) (bn : D.gj 1≠0) (x : L) :
-    -squarePolarAllowance D x≤ord x (ext (rationalOdd A.layer.next)) := by
+    -squarePolarAllowance D x≤ ord x (ext (rationalOdd A.layer.next)) := by
   let u := ext (rationalOdd A.layer.next)
   let f := ext A.layer.next
   have un : u≠0 := (_root_.map_ne_zero ext).mpr A.nextOdd_ne
@@ -120,9 +120,9 @@ theorem odd_source_order_lower (A : NativeAlphaData s p q R T) (bn : D.gj 1≠0)
   have low := rational_derivative_lower_order x fn dn
   rw [fd,ord_pow x un] at low
   have fpos := (A.factor_orders bn x).1
-  change -squarePolarAllowance D x≤ord x f at fpos
-  change -squarePolarAllowance D x≤ord x u
-  have n : 0≤squarePolarAllowance D x := by unfold squarePolarAllowance; split <;> omega
+  change -squarePolarAllowance D x≤ ord x f at fpos
+  change -squarePolarAllowance D x≤ ord x u
+  have n : 0≤ squarePolarAllowance D x := by unfold squarePolarAllowance; split <;> omega
   omega
 
 theorem G_degree (A : NativeAlphaData s p q R T) (bn : D.gj 1≠0)
@@ -150,16 +150,16 @@ theorem G_degree (A : NativeAlphaData s p q R T) (bn : D.gj 1≠0)
 
 
 private theorem degree_ge_minus_low (D : KerD45Data) (v : E) (vn : v≠0)
-    (h : ∀ x : L,-squarePolarAllowance D x≤ord x (ext v)) :
-    -((D.n0+D.n1:ℕ):ℤ)≤spatialDegree v := by
+    (h : ∀ x : L,-squarePolarAllowance D x≤ ord x (ext v)) :
+    -((D.n0+D.n1:ℕ):ℤ)≤ spatialDegree v := by
   let V := ext v
   let sites := (ratModel V).denom.roots.toFinset
   have hsum := sum_neg_ord_eq_denom_degree V sites Finset.Subset.rfl
-  have point : ∀ x∈sites, ((-ord x V).toNat:ℤ)≤squarePolarAllowance D x := by
+  have point : ∀ x∈sites, ((-ord x V).toNat:ℤ)≤ squarePolarAllowance D x := by
     intro x _
     have hx := h x
-    change -squarePolarAllowance D x≤ord x V at hx
-    have low : 0≤squarePolarAllowance D x := by unfold squarePolarAllowance; split <;> omega
+    change -squarePolarAllowance D x≤ ord x V at hx
+    have low : 0≤ squarePolarAllowance D x := by unfold squarePolarAllowance; split <;> omega
     omega
   have m := Finset.sum_le_sum point
   rw [←Nat.cast_sum,hsum] at m
@@ -170,7 +170,7 @@ private theorem degree_ge_minus_low (D : KerD45Data) (v : E) (vn : v≠0)
 
 
 theorem odd_source_degree_lower (A : NativeAlphaData s p q R T) (bn : D.gj 1≠0) :
-    -((D.n0+D.n1:ℕ):ℤ)≤spatialDegree (rationalOdd A.layer.next) :=
+    -((D.n0+D.n1:ℕ):ℤ)≤ spatialDegree (rationalOdd A.layer.next) :=
   degree_ge_minus_low D _ A.nextOdd_ne (A.odd_source_order_lower bn)
 
 end NativeAlphaData
@@ -251,9 +251,9 @@ variable {D : KerD45Data} {s : KerD45Syzygy D} {p q : K[X]} {R T : E}
 theorem discriminant_payer_orders (A : NativeAlphaData s p q R T) (Cn : A.discriminant≠0) (x : L) :
     ext A.P≠0 ∧ ext A.Q≠0 ∧
     let d := ord x (ext A.layer.next)/2
-    d≤ord x (ext A.P) ∧ d≤ord x (ext A.Q) ∧
-    d+(ord x (ext A.P)-d)/2≤ord x (ext A.discriminant) ∧
-    d+(ord x (ext A.Q)-d)/2≤ord x (ext A.discriminant) := by
+    d≤ ord x (ext A.P) ∧ d≤ ord x (ext A.Q) ∧
+    d+(ord x (ext A.P)-d)/2≤ ord x (ext A.discriminant) ∧
+    d+(ord x (ext A.Q)-d)/2≤ ord x (ext A.discriminant) := by
   let V := rationalEven A.layer.next+planeMap (C A.eta)*planeMap (X:K[X])*rationalOdd A.layer.next
   let f := ext A.layer.next
   let v := ext V
@@ -265,7 +265,7 @@ theorem discriminant_payer_orders (A : NativeAlphaData s p q R T) (Cn : A.discri
   have gn : g≠0 := (_root_.map_ne_zero ext).mpr
     (fun z => (C_ne_zero.mpr A.gamma_ne) ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z)))
   have go : ord x g=0 := extended_constant_order x _
-  have pol (p : K[X]) : 0≤ord x (ext (planeMap p)) := by rw [extended_polynomial_order]; positivity
+  have pol (p : K[X]) : 0≤ ord x (ext (planeMap p)) := by rw [extended_polynomial_order]; positivity
   have xx : ext (planeMap (X:K[X]))=ι (X:L[X]) := by
     change ext (algebraMap K[X] E (X:K[X]))=_
     rw [extend_algebraMap,Polynomial.map_X]

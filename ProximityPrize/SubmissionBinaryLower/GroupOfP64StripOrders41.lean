@@ -7,9 +7,9 @@ set_option Elab.async false
 set_option autoImplicit false
 
 /-!
-For the missing-line interpolation, retain only the strip a+b≥s.
+For the missing-line interpolation, retain only the strip a+b≥ s.
 The power V^s already lies there. Multiplication by the equation of order μ
-takes the strip a+b≥s−μ to the required strip, even after truncation modulo U^s.
+takes the strip a+b≥ s−μ to the required strip, even after truncation modulo U^s.
 This cuts the quadratic d·s² error to d·s²/2.
 -/
 
@@ -30,7 +30,7 @@ def strip (s B μ : ℕ) (L : ℕ → ℕ) :=
   (box B (fun b => min s (b+μ)) L).image (flipA s)
 
 theorem mem_strip (s B μ : ℕ) (L : ℕ → ℕ) (a b l : ℕ) :
-    (a,b,l) ∈ strip s B μ L ↔ a<s ∧ b<B ∧ l<L b ∧ s≤a+b+μ := by
+    (a,b,l) ∈ strip s B μ L ↔ a< s ∧ b< B ∧ l< L b ∧ s≤ a+b+μ := by
   rw [strip,Finset.mem_image]
   constructor
   · rintro ⟨⟨a',b',l'⟩,hp,eq⟩
@@ -57,12 +57,12 @@ def wide (s h q e : ℕ) := strip s (s+h) 0 (fun b => e+q*s+1-q*b)
 def mult (s μ q d e : ℕ) := strip s s μ (fun b => e+q*s+1-(d+q*b))
 
 theorem mem_wide (s h q e a b l : ℕ) :
-    (a,b,l) ∈ wide s h q e ↔ (a,b,l) ∈ broadBox s h q e ∧ s≤a+b := by
+    (a,b,l) ∈ wide s h q e ↔ (a,b,l) ∈ broadBox s h q e ∧ s≤ a+b := by
   rw [wide,mem_strip,mem_broad]
   omega
 
 theorem mem_mult (s μ q d e a b l : ℕ) :
-    (a,b,l) ∈ mult s μ q d e ↔ (a,b,l) ∈ multiplesBox s q d e ∧ s≤a+b+μ := by
+    (a,b,l) ∈ mult s μ q d e ↔ (a,b,l) ∈ multiplesBox s q d e ∧ s≤ a+b+μ := by
   rw [mult,mem_strip,mem_multiples]
   omega
 
@@ -104,7 +104,7 @@ theorem rank_vs_boxes (S : Tri) (s μ h q d e : ℕ) (hS : OrdAtLeast μ S)
     rintro _ ⟨G, rfl⟩
     refine ⟨⟨_,?_⟩,rfl⟩
     intro a b l hn
-    by_cases ha : s≤a+b
+    by_cases ha : s≤ a+b
     · exact Vpow_support G.1 s h q e G.2 a b l
         (fun hb => hn ((mem_wide s h q e a b l).mpr ⟨hb,ha⟩))
     · have hbs : ¬ s ≤ b := by omega
@@ -123,15 +123,15 @@ theorem split_wide (s h q e : ℕ) :
     rw [add_zero,min_eq_right (Finset.mem_range.mp hb).le]
   · apply Finset.sum_congr rfl
     intro b _
-    rw [add_zero,min_eq_left (by omega : s≤s+b),Nat.mul_add]
+    rw [add_zero,min_eq_left (by omega : s≤ s+b),Nat.mul_add]
     congr 1
     omega
 
-theorem strip_budget (s μ h q d e : ℕ) (hm : μ≤s) :
+theorem strip_budget (s μ h q d e : ℕ) (hm : μ≤ s) :
     (wide s h q e).card + (s-μ)*(μ*e) ≤
       (mult s μ q d e).card + (inputBox s h q e).card + s*(μ*d) + (s*s/2)*d := by
   have bound : ∀ b∈Finset.range s,
-      b*(e+q*s+1-q*b) + (if b<s-μ then μ*e else 0) ≤
+      b*(e+q*s+1-q*b) + (if b< s-μ then μ*e else 0) ≤
       min s (b+μ)*(e+q*s+1-(d+q*b)) + (μ*d + b*d) := by
     intro b hb
     have le := Nat.mul_le_mul_left q (Finset.mem_range.mp hb).le
@@ -139,7 +139,7 @@ theorem strip_budget (s μ h q d e : ℕ) (hm : μ≤s) :
     have he : e ≤ (e+q*s+1-(d+q*b))+d := by omega
     have h1 := Nat.mul_le_mul_left b hu
     split_ifs with h
-    · rw [min_eq_right (by omega : b+μ≤s)]
+    · rw [min_eq_right (by omega : b+μ≤ s)]
       have h2 := Nat.mul_le_mul_left μ he
       nlinarith only [h1,h2]
     · have h2 := Nat.mul_le_mul_right (e+q*s+1-(d+q*b)) (show b ≤ min s (b+μ) by
@@ -147,7 +147,7 @@ theorem strip_budget (s μ h q d e : ℕ) (hm : μ≤s) :
         omega)
       nlinarith only [h1,h2,Nat.zero_le (μ*d)]
   have hs := Finset.sum_le_sum bound
-  have cut : (Finset.range s).filter (fun b => b<s-μ) = Finset.range (s-μ) := by
+  have cut : (Finset.range s).filter (fun b => b< s-μ) = Finset.range (s-μ) := by
     ext b; simp only [Finset.mem_filter,Finset.mem_range]; omega
   have hd : (∑ b∈Finset.range s, b) ≤ s*s/2 := by
     rw [Finset.sum_range_id]
@@ -165,7 +165,7 @@ def upper (s h d μ e : ℕ) :=
 
 theorem rank_upper (S : Tri) (s μ h q d e : ℕ) (hS : OrdAtLeast μ S)
     (h0 : S.map (Polynomial.constantCoeff (R := Polynomial F)) ≠ 0)
-    (hY : S.natDegree ≤ h) (hW : WtLE 0 q 1 d S) (hμh : μ ≤ h) (hμs : μ≤s) :
+    (hY : S.natDegree ≤ h) (hW : WtLE 0 q 1 d S) (hμh : μ ≤ h) (hμs : μ≤ s) :
     finrank F (LinearMap.range (phi S s h q e)) ≤ upper s h d μ e := by
   have hr := rank_vs_boxes S s μ h q d e hS h0 hY hW
   have hc := strip_budget s μ h q d e hμs

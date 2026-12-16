@@ -9,9 +9,9 @@ open Polynomial B6407NativePlace
 noncomputable section
 def Trial.TableC47 (m z b ν T : ℤ) : Prop :=
   (m=0 → z=0 → (if b≤0 then 11*b else -9*b) ≤ T) ∧
-  (m=0 → 0<z → 2*min 0 b ≤ T) ∧
+  (m=0 → 0< z → 2*min 0 b ≤ T) ∧
   (m=1 → Trial.SimpleC47 b ν T) ∧
-  (2≤m → 5*ν-6 ≤ T)
+  (2≤ m → 5*ν-6 ≤ T)
 
 namespace Native
 open Trial

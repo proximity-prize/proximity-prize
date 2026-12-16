@@ -205,45 +205,45 @@ def derivativeOrd (u du : ℤ) : Prop :=
   u - u % 2 ≤ du ∧ (u % 2 = 1 → du = u - 1)
 
 private theorem exterior1B (q j R res : ℤ) (j_eq : j=1+2*R)
-    (resultant : res=10*j-2*q) (dq : 2*q=0) (base : 0≤res) : 10≤res := by omega
+    (resultant : res=10*j-2*q) (dq : 2*q=0) (base : 0≤ res) : 10≤ res := by omega
 
 private theorem exterior1C (b q p V j R v res : ℤ)
     (j_eq : j=1+2*R) (v_eq : v=p-q)
     (tri : min 0 (1+4*V) ≤ b+2*v) (resultant : res=b+10*j-2*q)
     (dq : derivativeOrd (1+b) (2*q)) (dp : p=0) (cp : 0≤2*p+V)
-    (base : 0≤res) : 10≤res := by
+    (base : 0≤ res) : 10≤ res := by
   unfold derivativeOrd at dq
   omega
 
-private theorem exterior3B (c q p r V j v res : ℤ) (cn : 0≤c) (rn : 0≤r)
+private theorem exterior3B (c q p r V j v res : ℤ) (cn : 0≤ c) (rn : 0≤ r)
     (r_eq : r=q+2*V) (v_eq : v=p-q) (k : min (q+V) p ≤ j)
     (t₁ : min (3+4*V) (2*v) ≤ c) (t₂ : min c (3+4*V) ≤ 2*v)
     (resultant : res=10*j-2*q) (dq : 2≤2*q)
     (dp : 3+c-(3+c)%2≤2*p) (dr : derivativeOrd c (2*r))
-    (cr : 0≤2*r+V) : 3≤res := by
+    (cr : 0≤2*r+V) : 3≤ res := by
   unfold derivativeOrd at dr
   omega
 
-private theorem exterior3C (b q p r V j v res : ℤ) (bn : 0≤b) (rn : 0≤r)
+private theorem exterior3C (b q p r V j v res : ℤ) (bn : 0≤ b) (rn : 0≤ r)
     (r_eq : r=q+2*V) (v_eq : v=p-q) (k : min (q+V) p ≤ j) (t : min 0 (3+4*V) ≤ b+2*v)
     (resultant : res=b+10*j-2*q) (dq : 3+b-(3+b)%2≤2*q) (dp : 2≤2*p)
-    (cp : 0≤2*p+V) : 3≤res := by omega
+    (cp : 0≤2*p+V) : 3≤ res := by omega
 
-private theorem tangent_charge (b c q p r V j v res : ℤ) (bn : 0≤b) (qn : 0≤q) (cn : 2≤c)
+private theorem tangent_charge (b c q p r V j v res : ℤ) (bn : 0≤ b) (qn : 0≤ q) (cn : 2≤ c)
     (r_eq : r=q+2*V) (v_eq : v=p-q) (k : min (q+V) p ≤ 1+j) (t : min c (4*V) ≤ b+2*v)
     (resultant : res=b+10+10*j-2*q) (dp : c-c%2≤2*p) (dr : b+c-(b+c)%2≤2*r)
-    (cp : 2≤2*p+V) : 3≤res := by omega
+    (cp : 2≤2*p+V) : 3≤ res := by omega
 
-private theorem tangent_leading3_charge (c q p r V j v res : ℤ) (cn : 2≤c)
+private theorem tangent_leading3_charge (c q p r V j v res : ℤ) (cn : 2≤ c)
     (r_eq : r=q+2*V) (v_eq : v=p-q) (k : min (q+V) p ≤ 1+j) (t : min c (3+4*V) ≤ 2*v)
-    (resultant : res=10+10*j-2*q) (dq : 2≤2*q) (cr : 2≤2*r+V) : 6≤res := by omega
+    (resultant : res=10+10*j-2*q) (dq : 2≤2*q) (cr : 2≤2*r+V) : 6≤ res := by omega
 
-private theorem exception_charge (b c q p r V j v res : ℤ) (bn : 1≤b) (cn : 3≤c)
+private theorem exception_charge (b c q p r V j v res : ℤ) (bn : 1≤ b) (cn : 3≤ c)
     (r_eq : r=q+2*V) (v_eq : v=p-q) (k : min (q+V) p ≤ 1+j)
     (t₁ : min c (b+2*v) ≤ 1+4*V) (t₂ : min c (1+4*V) ≤ b+2*v)
     (resultant : res=b+10+10*j-2*q) (dq : 1+b-(1+b)%2≤2*q)
     (dp : 1+c-(1+c)%2≤2*p) (dr : b+c-(b+c)%2≤2*r)
-    (cp : min 5 c ≤ 2*p+V) (cr : min (b+4) (c+2) ≤ 2*r+V) : 13≤res := by omega
+    (cp : min 5 c ≤ 2*p+V) (cr : min (b+4) (c+2) ≤ 2*r+V) : 13≤ res := by omega
 
 set_option maxHeartbeats 1700000 in
 /-- Local comparison for the 27-fold bound. All coefficient and Wronskian
@@ -266,7 +266,7 @@ theorem odd_leading_charge (site : OddChargeSite) (a b c q p r V R v₀ res j : 
     OddChargeSite.allowance, OddChargeSite.content, OddChargeSite.fibre, orderTriangle] at *
   case exterior =>
     have k : min (q+V) p ≤ j := by simpa using triK.1
-    have cpos : 0 ≤ (if 0<a ∧ 0<b ∧ 0<c then (10:ℤ) else 0) := by split <;> omega
+    have cpos : 0 ≤ (if 0< a ∧ 0< b ∧ 0< c then (10:ℤ) else 0) := by split <;> omega
     by_cases a₁ : a = 1
     · subst a
       by_cases b₀ : b = 0

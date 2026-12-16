@@ -16,9 +16,9 @@ variable (p : Place F) (s : Coeff F) (u : F)
 /-- A second derivative still has a useful price when the two older
 higher-order tests vanish. -/
 def Skip41 (m b ν T : ℤ) : Prop :=
-  -2 ≤ T ∧ (m=0 → b=0 → 0≤T) ∧
-  (m=1 → (b=4 → -1≤T) ∧ (b=5 → 1≤T) ∧
-    (b=0 → (2≤ν → 0≤T) ∧ (4≤ν → 3≤T)))
+  -2 ≤ T ∧ (m=0 → b=0 → 0≤ T) ∧
+  (m=1 → (b=4 → -1≤ T) ∧ (b=5 → 1≤ T) ∧
+    (b=0 → (2≤ν → 0≤ T) ∧ (4≤ν → 3≤ T)))
 
 theorem simple_two41 {A f : F} (hu : u≠0) (us : p.ord u=1) (hg : g s u≠0)
     (hn : A≠0) (az : p.ord A=0) (fn : f≠0) (fp : f+1≠0)
@@ -26,7 +26,7 @@ theorem simple_two41 {A f : F} (hu : u≠0) (us : p.ord u=1) (hg : g s u≠0)
     Skip41 1 (p.ord f) (p.ord (f+1)) (p.ord (t2 s u A)) := by
   have go : p.ord (g s u)=1-p.ord f := by rw [hf,p.div hu fn,us]
   have pay {n : ℤ} (ha : p.lb (g2 s u) n) :
-      n-(1-p.ord f)≤p.ord (t2 s u A) := by
+      n-(1-p.ord f)≤ p.ord (t2 s u A) := by
     have z := (((p.power_lb hn 3).mul ha).div hg).resolve_left tw
     unfold t2
     omega
@@ -34,7 +34,7 @@ theorem simple_two41 {A f : F} (hu : u≠0) (us : p.ord u=1) (hg : g s u≠0)
   have z2 := p.power_lb hu 2
   have z3 := p.power_lb hu 3
   have z4 := p.power_lb hu 4
-  have simple {n : ℤ} (lo : -4≤n) (glo : p.lb (g s u) n) :
+  have simple {n : ℤ} (lo : -4≤ n) (glo : p.lb (g s u) n) :
       p.lb (c1 s u) (-4) ∧ p.lb (c2 s u) (-4) ∧ p.lb (c3 s u) (-4) := by
     obtain ⟨_,b,c,d,_,t,i,j⟩ := p.weight_lower s u hu (Or.inl us) n glo
     have b0 := improve p (b:=0) b (by omega)
@@ -116,7 +116,7 @@ variable {F : Type*} [Field F] [CharP F 2]
 variable (s : Coeff F) (u : F) (d : Hasse F) (J e : F) (p : Place F)
 theorem global41 {t : F} (hc : Coordinate d t) (ht : t≠0) (htv : p.ord t= -1)
     (hu : e*u=J) (un : u≠0) (hg : g s u≠0) (u0 : p.ord u ≤ 0) {P z : ℤ}
-    (hz : 2*z≤P) (z0 : 0≤z) (den : p.lb e (-z))
+    (hz : 2*z≤ P) (z0 : 0≤ z) (den : p.lb e (-z))
     (a : p.lb (e*d.d1 J+J*d.d1 e) (-P)) (b : p.lb (e*d.d2 J+J*d.d2 e) (-P))
     (c : p.lb (e*d.d3 J+J*d.d3 e) (-P)) (r : p.lb (e*d.d4 J+J*d.d4 e) (-P)) :
     let A := e*d.d1 J+J*d.d1 e
@@ -219,7 +219,7 @@ theorem finite_jet41 (p : Place E)
     (j₁:= -1) (j₂:= -2) (j₃:= -3) (j₄:= -4) (by omega)
   refine ⟨base2.resolve_left tw,?_,fun h => False.elim (hm h)⟩
   intro hz hf0
-  by_cases hp : 1≤p.ord (φ e)
+  by_cases hp : 1≤ p.ord (φ e)
   · obtain ⟨_,pole,_,_⟩ := jet_lowers s u d (φ J) (φ e) p hu hg az b c r den1 a1 a2 a3 a4
       (j₁:= -1) (j₂:= 0) (j₃:= -3) (j₄:= -4) (by omega)
     exact pole.resolve_left tw
@@ -273,8 +273,8 @@ variable (d : Hasse F) (J e : F) (p : Place F)
 theorem multiple42 {t : F} (hc : Coordinate d t) (ht : t≠0) (htv : p.ord t=1)
     (hu : e*u=J) (un : u≠0) (hg : g s u≠0)
     {f : F} (hf : u/g s u=f) (hp : f+1≠0)
-    {m z : ℤ} (hm : 2≤m) (hz : 0≤z) (eo : p.ord e=z) (uo : p.ord u=m-z)
-    (am : m-1≤p.ord (e*d.d1 J+J*d.d1 e))
+    {m z : ℤ} (hm : 2≤ m) (hz : 0≤ z) (eo : p.ord e=z) (uo : p.ord u=m-z)
+    (am : m-1≤ p.ord (e*d.d1 J+J*d.d1 e))
     (b : p.lb (num2 d J e) 0) (c : p.lb (num3 d J e) 0) (r : p.lb (num4 d J e) 0) :
     let A := e*d.d1 J+J*d.d1 e
     p.lb (psiV s u A) (2*p.ord (f+1)-2+6*z) ∧
@@ -326,9 +326,9 @@ variable (p : Place F) (s : Coeff F) (u : F)
 
 /-- Unconditional local certificate for the second relative Hasse coefficient. -/
 def Second42 (m b ν T : ℤ) : Prop :=
-  -2 ≤ T ∧ (m=0 → b=0 → 0≤T) ∧
-  (m=1 → (b=4 → -1≤T) ∧ (b=5 → 0≤T) ∧
-    (b=0 → (2≤ν → 0≤T) ∧ (3≤ν → 3≤T)))
+  -2 ≤ T ∧ (m=0 → b=0 → 0≤ T) ∧
+  (m=1 → (b=4 → -1≤ T) ∧ (b=5 → 0≤ T) ∧
+    (b=0 → (2≤ν → 0≤ T) ∧ (3≤ν → 3≤ T)))
 
 theorem simple_two42 {A f : F} (hu : u≠0) (us : p.ord u=1) (hg : g s u≠0)
     (hn : A≠0) (az : p.ord A=0) (fn : f≠0) (fp : f+1≠0)
@@ -336,7 +336,7 @@ theorem simple_two42 {A f : F} (hu : u≠0) (us : p.ord u=1) (hg : g s u≠0)
     Second42 1 (p.ord f) (p.ord (f+1)) (p.ord (t2 s u A)) := by
   have go : p.ord (g s u)=1-p.ord f := by rw [hf,p.div hu fn,us]
   have pay {n : ℤ} (ha : p.lb (g2 s u) n) :
-      n-(1-p.ord f)≤p.ord (t2 s u A) := by
+      n-(1-p.ord f)≤ p.ord (t2 s u A) := by
     have z := (((p.power_lb hn 3).mul ha).div hg).resolve_left tw
     unfold t2
     omega
@@ -344,7 +344,7 @@ theorem simple_two42 {A f : F} (hu : u≠0) (us : p.ord u=1) (hg : g s u≠0)
   have z2 := p.power_lb hu 2
   have z3 := p.power_lb hu 3
   have z4 := p.power_lb hu 4
-  have simple {n : ℤ} (lo : -4≤n) (glo : p.lb (g s u) n) :
+  have simple {n : ℤ} (lo : -4≤ n) (glo : p.lb (g s u) n) :
       p.lb (c1 s u) (-4) ∧ p.lb (c2 s u) (-4) ∧ p.lb (c3 s u) (-4) := by
     obtain ⟨_,b,c,d,_,t,i,j⟩ := p.weight_lower s u hu (Or.inl us) n glo
     have b0 := improve p (b:=0) b (by omega)
@@ -396,9 +396,9 @@ theorem simple_two42 {A f : F} (hu : u≠0) (us : p.ord u=1) (hg : g s u≠0)
 
 def Higher42 (d : Trial) (m b ν T : ℤ) : Prop :=
   match d with
-  | .psi => Trial.Local .psi m b ν T ∧ (2≤m → 0<ν → 2*ν-2≤T)
+  | .psi => Trial.Local .psi m b ν T ∧ (2≤ m → 0<ν → 2*ν-2≤ T)
   | .aux => ∃ a c : ℤ, T=a+c ∧ Trial.Local .aux m b ν a ∧
-        (2≤m → 0<ν → 2*ν-2≤a) ∧ Second42 m b ν c
+        (2≤ m → 0<ν → 2*ν-2≤ a) ∧ Second42 m b ν c
   | .skip => Trial.Local .skip m b ν T
 
 theorem Higher42.forget {k : Trial} {m b ν T : ℤ}
@@ -474,7 +474,7 @@ theorem finite_two42 (p : Place E)
     (j₁:= -1) (j₂:= -2) (j₃:= -3) (j₄:= -4) (by omega)
   refine ⟨base2.resolve_left tw,?_,fun h => False.elim (hm h)⟩
   intro hz hf0
-  by_cases hp : 1≤p.ord (φ e)
+  by_cases hp : 1≤ p.ord (φ e)
   · obtain ⟨_,pole,_,_⟩ := jet_lowers s u d (φ J) (φ e) p hu hg az b c r den1 a1 a2 a3 a4
       (j₁:= -1) (j₂:= 0) (j₃:= -3) (j₄:= -4) (by omega)
     exact pole.resolve_left tw
@@ -498,7 +498,7 @@ theorem finite_multiple42 (p : Place E)
     let A := φ ((J*e).derivative)
     let u := φ J / φ e
     let m := p.ord (φ J)
-    2≤m → p.lb (psiV s u A) (2*p.ord (f+1)-2+6*p.ord (φ e)) ∧
+    2≤ m → p.lb (psiV s u A) (2*p.ord (f+1)-2+6*p.ord (φ e)) ∧
       p.lb (auxV s u A) (2*p.ord (f+1)-2) := by
   dsimp only
   intro hm
@@ -830,7 +830,7 @@ theorem multiLower37 {d : FifthJet.Branch} {H G b ν L V : ℤ}
 
 theorem zlog37 {H G b ν L V : ℤ} (hH : 16 ≤ H)
     (p : FifthJet.Local .z (G/H) b ν (L/H) V) (hg : G=H) :
-    (0≤L → 2*H ≤ L) ∧ (4*H ≤ L → 6*H ≤ L) := by
+    (0≤ L → 2*H ≤ L) ∧ (4*H ≤ L → 6*H ≤ L) := by
   have hpos : 0 < H := by omega
   have ho : G/H = 1 := by rw [hg,Int.ediv_self (by omega : H ≠ 0)]
   have h := p.2 ho
@@ -842,11 +842,11 @@ theorem zlog37 {H G b ν L V : ℤ} (hH : 16 ≤ H)
 
 theorem charge37 {H G c : ℤ} (hH : 16 ≤ H) (hd : H ∣ G)
     (hc : c = G - H*((G/H)%2)) (hg : H ≤ G) :
-    G=H ∨ (G=2*H ∧ c=G) ∨ (G=3*H ∧ 2*G≤3*c) ∨ (4*H≤G ∧ 4*G≤5*c) := by
+    G=H ∨ (G=2*H ∧ c=G) ∨ (G=3*H ∧ 2*G≤3*c) ∨ (4*H≤ G ∧ 4*G≤5*c) := by
   obtain ⟨m,rfl⟩ := hd
   rw [Int.mul_ediv_cancel_left m (by omega : H≠0)] at hc
   have hp : 1 ≤ m := by by_contra! h; nlinarith only [h,hg,hH]
-  have types : m=1 ∨ m=2 ∨ m=3 ∨ m=4 ∨ 5≤m := by omega
+  have types : m=1 ∨ m=2 ∨ m=3 ∨ m=4 ∨ 5≤ m := by omega
   rcases types with rfl|rfl|rfl|rfl|hm
   · left; ring
   · norm_num at hc; right; left; omega
@@ -861,37 +861,37 @@ theorem costZero37 (H b L h z t V : ℤ) (d : FifthJet.Branch)
     (hL0 : b%2=0 → 0 ≤ L)
     (hh4 : 4 ∣ b → 0 ≤ h) (hp : b = -1 → -1 ≤ h)
     (p : FifthJet.Local d (0/H) b 0 (L/H) V) :
-    (t=0 ∧ 0≤L ∧ 0≤H*h ∧ 0≤H*V) ∨ (t=0 ∧ 0≤L ∧ 0≤H*h ∧ H≤z) ∨
-    (4*t=H ∧ -2*H≤H*V) ∨ (4*t=H ∧ H≤z) ∨ 2*H≤4*t ∨
-    (4*t= -H ∧ -H≤H*h) ∨ (4*t= -H ∧ H≤z) ∨ 4*t≤ -2*H := by
+    (t=0 ∧ 0≤ L ∧ 0≤ H*h ∧ 0≤ H*V) ∨ (t=0 ∧ 0≤ L ∧ 0≤ H*h ∧ H≤ z) ∨
+    (4*t=H ∧ -2*H≤ H*V) ∨ (4*t=H ∧ H≤ z) ∨ 2*H≤4*t ∨
+    (4*t= -H ∧ -H≤ H*h) ∨ (4*t= -H ∧ H≤ z) ∨ 4*t≤ -2*H := by
   rw [Int.zero_ediv] at p
   obtain ⟨s,hs⟩ := hd
   let u := b-4*s
   have hu : 4*t=H*u := by unfold u; linarith only [hs,hb]
-  have hz' : z=0 ∨ H≤z := by
+  have hz' : z=0 ∨ H≤ z := by
     by_cases h : z=0
     · exact .inl h
     · exact .inr (Int.le_of_dvd (by omega) ⟨s,hs⟩)
   have hz0 : z=0 → s=0 := by
     intro h
     exact (mul_eq_zero.mp (by omega : H*s=0)).resolve_left (by omega)
-  have types : u≤ -2 ∨ u= -1 ∨ u=0 ∨ u=1 ∨ 2≤u := by omega
+  have types : u≤ -2 ∨ u= -1 ∨ u=0 ∨ u=1 ∨ 2≤ u := by omega
   rcases types with h'|h'|h'|h'|h'
   · have : 4*t≤ -2*H := by nlinarith only [hu,h',hH]
     omega
   · rw [h',mul_neg_one] at hu
     rcases hz' with h0|h1
     · have hb' : b= -1 := by have := hz0 h0; unfold u at h'; omega
-      have : -H≤H*h := by nlinarith only [hp hb',hH]
+      have : -H≤ H*h := by nlinarith only [hp hb',hH]
       omega
     omega
   · rw [h',mul_zero] at hu
     have d4 : 4 ∣ b := ⟨s,by unfold u at h'; omega⟩
     have hl := hL0 (by omega)
-    have hx : 0≤H*h := mul_nonneg (by omega) (hh4 d4)
+    have hx : 0≤ H*h := mul_nonneg (by omega) (hh4 d4)
     rcases hz' with h0|h1
     · have hb' : b=0 := by have := hz0 h0; unfold u at h'; omega
-      have hv : 0≤V := by
+      have hv : 0≤ V := by
         cases d <;> simp only [FifthJet.Local] at p
         · exact p.2.2.1 True.intro hb'
         · exact p.2.1 True.intro hb'
@@ -901,12 +901,12 @@ theorem costZero37 (H b L h z t V : ℤ) (d : FifthJet.Branch)
   · rw [h',mul_one] at hu
     rcases hz' with h0|h1
     · have hb' : b=1 := by have := hz0 h0; unfold u at h'; omega
-      have hv : -2≤V := by
+      have hv : -2≤ V := by
         cases d <;> simp only [FifthJet.Local] at p
         · exact p.2.2.2.1 True.intro (by omega) (by omega)
         · exact p.1
         · omega
-      have : -2*H≤H*V := by nlinarith only [hH,hv]
+      have : -2*H≤ H*V := by nlinarith only [hH,hv]
       omega
     omega
   · have : 2*H≤4*t := by nlinarith only [hu,h',hH]
@@ -928,15 +928,15 @@ theorem costMainMult37 {H b L h t : ℤ} (hH : 16 ≤ H)
     (hb : H*b = 4*t)
     (hL0 : b%2=0 → 0 ≤ L)
     (hh4 : 4 ∣ b → -1 ≤ h) :
-    (4*t≤9*H ∨ (4*t=10*H ∧ 0≤L) ∨ 11*H≤4*t) ∧
-    (4*t≤15*H ∨ (4*t=16*H ∧ 0≤L ∧ -H≤H*h) ∨ 17*H≤4*t) := by
+    (4*t≤9*H ∨ (4*t=10*H ∧ 0≤ L) ∨ 11*H≤4*t) ∧
+    (4*t≤15*H ∨ (4*t=16*H ∧ 0≤ L ∧ -H≤ H*h) ∨ 17*H≤4*t) := by
   constructor
-  · have casesb : b≤9 ∨ b=10 ∨ 11≤b := by omega
+  · have casesb : b≤9 ∨ b=10 ∨ 11≤ b := by omega
     rcases casesb with low|rfl|high
     · left; nlinarith only [hb,low,hH]
     · exact .inr (.inl ⟨by linarith only [hb], hL0 (by decide)⟩)
     · right; right; nlinarith only [hb,high,hH]
-  · have casesb : b≤15 ∨ b=16 ∨ 17≤b := by omega
+  · have casesb : b≤15 ∨ b=16 ∨ 17≤ b := by omega
     rcases casesb with low|rfl|high
     · left; nlinarith only [hb,low,hH]
     · exact .inr (.inl ⟨by linarith only [hb], hL0 (by decide),
@@ -944,21 +944,21 @@ theorem costMainMult37 {H b L h t : ℤ} (hH : 16 ≤ H)
     · right; right; nlinarith only [hb,high,hH]
 
 theorem costMain37_e {H G b L V h t : ℤ} (hH : 16 ≤ H)
-    (hb : H*b = 4*t) (ht : 0≤t)
+    (hb : H*b = 4*t) (ht : 0≤ t)
     (hL0 : b%2=0 → 0 ≤ L)
     (hh4 : 4 ∣ b → -1 ≤ h)
     (hh1 : 0 < b → b%4=1 → 0 ≤ h)
     (p : FifthJet.Local .e (G/H) b 0 (L/H) V) (hg : G=H) :
-    (4*t=0*H ∧ 0≤L ∧ -H≤H*h ∧ -4*H≤H*V) ∨
-       (4*t=1*H ∧ 0≤H*h ∧ 0≤H*V) ∨
-       (4*t=2*H ∧ 0≤L ∧ -2*H≤H*V) ∨
-       (4*t=3*H ∧ -2*H≤H*V) ∨
-       (4*t=4*H ∧ 0≤L ∧ -H≤H*h ∧ -4*H≤H*V) ∨
-       (4*t=5*H ∧ 0≤H*h ∧ 0≤H*V) ∨
-       (4*t=6*H ∧ 0≤L ∧ -2*H≤H*V) ∨ 7*H≤4*t := by
+    (4*t=0*H ∧ 0≤ L ∧ -H≤ H*h ∧ -4*H≤ H*V) ∨
+       (4*t=1*H ∧ 0≤ H*h ∧ 0≤ H*V) ∨
+       (4*t=2*H ∧ 0≤ L ∧ -2*H≤ H*V) ∨
+       (4*t=3*H ∧ -2*H≤ H*V) ∨
+       (4*t=4*H ∧ 0≤ L ∧ -H≤ H*h ∧ -4*H≤ H*V) ∨
+       (4*t=5*H ∧ 0≤ H*h ∧ 0≤ H*V) ∨
+       (4*t=6*H ∧ 0≤ L ∧ -2*H≤ H*V) ∨ 7*H≤4*t := by
   have hp : G/H=1 := by rw [hg,Int.ediv_self (by omega : H≠0)]
-  have first : 0≤b := by by_contra! h'; nlinarith only [hH,h',hb,ht]
-  have types : b=0 ∨ b=1 ∨ b=2 ∨ b=3 ∨ b=4 ∨ b=5 ∨ b=6 ∨ 7≤b := by omega
+  have first : 0≤ b := by by_contra! h'; nlinarith only [hH,h',hb,ht]
+  have types : b=0 ∨ b=1 ∨ b=2 ∨ b=3 ∨ b=4 ∨ b=5 ∨ b=6 ∨ 7≤ b := by omega
   have hv := p.2.2.2.2 hp
   rcases types with rfl|rfl|rfl|rfl|rfl|rfl|rfl|hi
   · exact .inl ⟨by linarith only [hb], hL0 (by decide), by nlinarith only [hH,hh4 (by decide)], by nlinarith only [hH,p.1]⟩
@@ -971,21 +971,21 @@ theorem costMain37_e {H G b L V h t : ℤ} (hH : 16 ≤ H)
   · exact .inr (.inr (.inr (.inr (.inr (.inr (.inr (by nlinarith only [hH,hi,hb])))))))
 
 theorem costMain37_d {H G b L V h t : ℤ} (hH : 16 ≤ H)
-    (hb : H*b = 4*t) (ht : 0≤t)
+    (hb : H*b = 4*t) (ht : 0≤ t)
     (hL0 : b%2=0 → 0 ≤ L)
     (hh4 : 4 ∣ b → -1 ≤ h)
     (hh1 : 0 < b → b%4=1 → 0 ≤ h)
     (p : FifthJet.Local .d (G/H) b 0 (L/H) V) (hg : G=H) :
-    (4*t=0*H ∧ 0≤L ∧ -H≤H*h ∧ 2*H≤H*V) ∨
-       (4*t=1*H ∧ 0≤H*h ∧ 0≤H*V) ∨
-       (4*t=2*H ∧ 0≤L ∧ -2*H≤H*V) ∨
-       (4*t=3*H ∧ 4*H≤H*V) ∨
-       (4*t=4*H ∧ 0≤L ∧ -H≤H*h ∧ 2*H≤H*V) ∨
-       (4*t=5*H ∧ 0≤H*h ∧ 0≤H*V) ∨
-       (4*t=6*H ∧ 0≤L ∧ -2*H≤H*V) ∨ 7*H≤4*t := by
+    (4*t=0*H ∧ 0≤ L ∧ -H≤ H*h ∧ 2*H≤ H*V) ∨
+       (4*t=1*H ∧ 0≤ H*h ∧ 0≤ H*V) ∨
+       (4*t=2*H ∧ 0≤ L ∧ -2*H≤ H*V) ∨
+       (4*t=3*H ∧ 4*H≤ H*V) ∨
+       (4*t=4*H ∧ 0≤ L ∧ -H≤ H*h ∧ 2*H≤ H*V) ∨
+       (4*t=5*H ∧ 0≤ H*h ∧ 0≤ H*V) ∨
+       (4*t=6*H ∧ 0≤ L ∧ -2*H≤ H*V) ∨ 7*H≤4*t := by
   have hp : G/H=1 := by rw [hg,Int.ediv_self (by omega : H≠0)]
-  have first : 0≤b := by by_contra! h'; nlinarith only [hH,h',hb,ht]
-  have types : b=0 ∨ b=1 ∨ b=2 ∨ b=3 ∨ b=4 ∨ b=5 ∨ b=6 ∨ 7≤b := by omega
+  have first : 0≤ b := by by_contra! h'; nlinarith only [hH,h',hb,ht]
+  have types : b=0 ∨ b=1 ∨ b=2 ∨ b=3 ∨ b=4 ∨ b=5 ∨ b=6 ∨ 7≤ b := by omega
   have hv := p.2.2 hp
   rcases types with rfl|rfl|rfl|rfl|rfl|rfl|rfl|hi
   · exact .inl ⟨by linarith only [hb], hL0 (by decide), by nlinarith only [hH,hh4 (by decide)], by nlinarith only [hH,hv.1 (by decide)]⟩
@@ -998,21 +998,21 @@ theorem costMain37_d {H G b L V h t : ℤ} (hH : 16 ≤ H)
   · exact .inr (.inr (.inr (.inr (.inr (.inr (.inr (by nlinarith only [hH,hi,hb])))))))
 
 theorem costMain37_z {H G b L V h t : ℤ} (hH : 16 ≤ H)
-    (hb : H*b = 4*t) (ht : 0≤t)
+    (hb : H*b = 4*t) (ht : 0≤ t)
     (hL0 : b%2=0 → 0 ≤ L)
     (hh4 : 4 ∣ b → -1 ≤ h)
     (hh1 : 0 < b → b%4=1 → 0 ≤ h)
     (p : FifthJet.Local .z (G/H) b 0 (L/H) V) (hg : G=H) :
-    (4*t=0*H ∧ 2*H≤L ∧ -H≤H*h ∧ 0≤H*V) ∨
-       (4*t=1*H ∧ 0≤H*h ∧ 0≤H*V) ∨
-       (4*t=2*H ∧ 2*H≤L ∧ 0≤H*V) ∨
-       (4*t=3*H ∧ 0≤H*V) ∨
-       (4*t=4*H ∧ 2*H≤L ∧ -H≤H*h ∧ 0≤H*V) ∨
-       (4*t=5*H ∧ 0≤H*h ∧ 0≤H*V) ∨
-       (4*t=6*H ∧ 2*H≤L ∧ 0≤H*V) ∨ 7*H≤4*t := by
+    (4*t=0*H ∧ 2*H≤ L ∧ -H≤ H*h ∧ 0≤ H*V) ∨
+       (4*t=1*H ∧ 0≤ H*h ∧ 0≤ H*V) ∨
+       (4*t=2*H ∧ 2*H≤ L ∧ 0≤ H*V) ∨
+       (4*t=3*H ∧ 0≤ H*V) ∨
+       (4*t=4*H ∧ 2*H≤ L ∧ -H≤ H*h ∧ 0≤ H*V) ∨
+       (4*t=5*H ∧ 0≤ H*h ∧ 0≤ H*V) ∨
+       (4*t=6*H ∧ 2*H≤ L ∧ 0≤ H*V) ∨ 7*H≤4*t := by
   have hp : G/H=1 := by rw [hg,Int.ediv_self (by omega : H≠0)]
-  have first : 0≤b := by by_contra! h'; nlinarith only [hH,h',hb,ht]
-  have types : b=0 ∨ b=1 ∨ b=2 ∨ b=3 ∨ b=4 ∨ b=5 ∨ b=6 ∨ 7≤b := by omega
+  have first : 0≤ b := by by_contra! h'; nlinarith only [hH,h',hb,ht]
+  have types : b=0 ∨ b=1 ∨ b=2 ∨ b=3 ∨ b=4 ∨ b=5 ∨ b=6 ∨ 7≤ b := by omega
   have hl := (zlog37 hH p hg).1
   rcases types with rfl|rfl|rfl|rfl|rfl|rfl|rfl|hi
   · exact .inl ⟨by linarith only [hb], hl (hL0 (by decide)), by nlinarith only [hH,hh4 (by decide)], by rw [p.1,mul_zero]⟩
@@ -1050,11 +1050,11 @@ theorem detNear37 {H G b L V ν : ℤ} (hH : 16 ≤ H)
   nlinarith only [hv,hH]
 
 theorem costNear37 {H G b L V h ν a w r i : ℤ} {d : FifthJet.Branch}
-    (hH : 16 ≤ H) (hdiv : H ∣ G) (hg : G=H ∨ 2*H≤G)
+    (hH : 16 ≤ H) (hdiv : H ∣ G) (hg : G=H ∨ 2*H≤ G)
     (p : FifthJet.Local d (G/H) b ν (L/H) V) (hb : b=0)
     (hν : 0 < ν)
     (hM : 4*(a+2*G-w-r) ≤ H*ν ∨ 4*G-2*(r+i) ≤ H*ν)
-    (hL : H*(ν-ν%2) ≤ L) (hx : ν-2 ≤ h) (hx4 : 4≤ν → 3≤h) :
+    (hL : H*(ν-ν%2) ≤ L) (hx : ν-2 ≤ h) (hx4 : 4≤ν → 3≤ h) :
     ∃ M : ℤ, (4*(a+2*G-w-r) ≤ M ∨ 4*G-2*(r+i) ≤ M) ∧
       M-H ≤ L ∧ M-2*H ≤ H*h ∧ (4*G-H < M → 4*G ≤ L) ∧ (G≠H → -2*H ≤ H*V) ∧
       (G=H → ((M ≤ H ∧ -4*H ≤ H*V) ∨
@@ -1078,7 +1078,7 @@ theorem costNear37 {H G b L V h ν a w r i : ℤ} {d : FifthJet.Branch}
   have one : G/H=1 := by rw [hg',Int.ediv_self (by omega : H≠0)]
   have lv : -4 ≤ V := by
     cases d <;> simp only [FifthJet.Local] at p <;> omega
-  have mv : 2≤ν → -2≤V := by
+  have mv : 2≤ν → -2≤ V := by
     intro ht
     cases d <;> simp only [FifthJet.Local] at p
     · exact (p.2.2.2.2 one).2.2.2.1 hb ht
@@ -1119,8 +1119,8 @@ set_option autoImplicit false
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 
 theorem far_parity6438 {H b K r w L : ℤ} (pos : 16 ≤ H)
-    (hb : H*b = 4*(K-r+w)) (hL : b%2=0 → 0≤L) :
-    4*(K-r+w)≤H ∨ (4*(K-r+w)=2*H ∧ 0≤L) ∨ 3*H≤4*(K-r+w) := by
+    (hb : H*b = 4*(K-r+w)) (hL : b%2=0 → 0≤ L) :
+    4*(K-r+w)≤ H ∨ (4*(K-r+w)=2*H ∧ 0≤ L) ∨ 3*H≤4*(K-r+w) := by
   rcases lt_trichotomy b 2 with l|m|g
   · left
     rw [← hb]
@@ -1131,7 +1131,7 @@ theorem far_parity6438 {H b K r w L : ℤ} (pos : 16 ≤ H)
   · right
     right
     rw [← hb]
-    nlinarith only [pos,show 3≤b by omega]
+    nlinarith only [pos,show 3≤ b by omega]
 
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 end UnitOfParity6438
@@ -1174,29 +1174,29 @@ def skipSpec : Spec := ⟨0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,true,0,0⟩
 
 structure Info (d : Spec) (m b ν y z : ℤ) : Prop where
   floor : d.low + d.penalty * min 0 b ≤ y
-  mult : 2≤m → 0≤b → d.rest ≤ y
-  plain : m=0 → b=0 → 0≤y
-  pole : m=0 → 0<z → d.zero + d.penalty*min 0 b ≤ y
+  mult : 2≤ m → 0≤ b → d.rest ≤ y
+  plain : m=0 → b=0 → 0≤ y
+  pole : m=0 → 0< z → d.zero + d.penalty*min 0 b ≤ y
   left : m=0 → b= -1 → d.minus ≤ y
   right : m=0 → b=1 → d.one ≤ y
-  n1 : m=1 → b=0 → 1≤ν → d.near1≤y
-  n2 : m=1 → b=0 → 2≤ν → d.near2≤y
-  n4 : m=1 → b=0 → 4≤ν → d.near4≤y
-  m0 : m=1 → b=0 → d.main0≤y
-  m1 : m=1 → b=1 → d.main1≤y
-  m2 : m=1 → b=2 → d.main2≤y
-  m3 : m=1 → b=3 → d.main3≤y
-  m4 : m=1 → b=4 → d.main4≤y
-  m5 : m=1 → b=5 → d.main5≤y
-  m6 : m=1 → b=6 → d.main6≤y ∧ d.skip=false
-  m7 : m=1 → 7≤b → d.main7≤y
+  n1 : m=1 → b=0 → 1≤ν → d.near1≤ y
+  n2 : m=1 → b=0 → 2≤ν → d.near2≤ y
+  n4 : m=1 → b=0 → 4≤ν → d.near4≤ y
+  m0 : m=1 → b=0 → d.main0≤ y
+  m1 : m=1 → b=1 → d.main1≤ y
+  m2 : m=1 → b=2 → d.main2≤ y
+  m3 : m=1 → b=3 → d.main3≤ y
+  m4 : m=1 → b=4 → d.main4≤ y
+  m5 : m=1 → b=5 → d.main5≤ y
+  m6 : m=1 → b=6 → d.main6≤ y ∧ d.skip=false
+  m7 : m=1 → 7≤ b → d.main7≤ y
   pos : d.penalty=0 ∨ d.penalty=1
-  mn : 2≤m → b=0 → 0<ν → d.rest+d.multi*ν≤y
-  n3 : m=1 → b=0 → 3≤ν → d.near3≤y
+  mn : 2≤ m → b=0 → 0<ν → d.rest+d.multi*ν≤ y
+  n3 : m=1 → b=0 → 3≤ν → d.near3≤ y
 
 variable {m b ν y z l : ℤ}
 
-theorem eInfo (h : FifthJet.Local .e m b ν l y) (p : 0<z → 0≤y) : Info eSpec m b ν y z := by
+theorem eInfo (h : FifthJet.Local .e m b ν l y) (p : 0< z → 0≤ y) : Info eSpec m b ν y z := by
   refine ⟨?_,fun a _ => h.2.1 a,h.2.2.1,?_,fun _ _ => h.1,?_,fun _ _ _ => h.1,
     fun a => (h.2.2.2.2 a).2.2.2.1,fun a => (h.2.2.2.2 a).2.2.2.2,fun _ _ => h.1,
     ?_,?_,?_,fun _ _ => h.1,?_,?_,fun _ _ => h.1,Or.inl rfl,fun a _ _ => by simpa [eSpec] using h.2.1 a,
@@ -1210,7 +1210,7 @@ theorem eInfo (h : FifthJet.Local .e m b ν l y) (p : 0<z → 0≤y) : Info eSpe
   · intro a h1; exact (h.2.2.2.2 a).1 (by omega)
   · intro a h1; exact ⟨(h.2.2.2.2 a).2.1 (by omega),rfl⟩
 
-theorem dInfo (h : FifthJet.Local .d m b ν l y) (p : 0<z → 0≤y) : Info dSpec m b ν y z := by
+theorem dInfo (h : FifthJet.Local .d m b ν l y) (p : 0< z → 0≤ y) : Info dSpec m b ν y z := by
   have b0 (a : m=1) (c : b=0) := (h.2.2 a).1 (by omega)
   refine ⟨?_,fun _ _ => h.1,h.2.1,?_,fun _ _ => h.1,fun _ _ => h.1,
     fun a x _ => b0 a x,fun a x _ => b0 a x,fun a x _ => b0 a x,b0,
@@ -1223,9 +1223,9 @@ theorem dInfo (h : FifthJet.Local .d m b ν l y) (p : 0<z → 0≤y) : Info dSpe
   · intro a h1; exact (h.2.2 a).1 (by omega)
   · intro a h1; exact (h.2.2 a).2.1 (by omega)
 
-theorem psiInfo (h42 : FifthJet.Trial.Higher42 .psi m b ν y) (pole : m=0 → 0<z → min 0 b≤y) : Info psiSpec m b ν y z := by
+theorem psiInfo (h42 : FifthJet.Trial.Higher42 .psi m b ν y) (pole : m=0 → 0< z → min 0 b≤ y) : Info psiSpec m b ν y z := by
   have h := h42.1
-  have lo (x : 0≤b) : -6≤y := by have v:=h.1; omega
+  have lo (x : 0≤ b) : -6≤ y := by have v:=h.1; omega
   refine ⟨?_,?_,fun a => (h.2.2.1 a).1,?_,fun a => (h.2.2.1 a).2.1,fun a => (h.2.2.1 a).2.2,
     fun a x => ((h.2.2.2 a).2.2.2.2 x).1,fun a x => ((h.2.2.2 a).2.2.2.2 x).2.1,
     fun a x => ((h.2.2.2 a).2.2.2.2 x).2.2,fun _ x => lo x.ge,fun _ x => lo (by omega),
@@ -1235,7 +1235,7 @@ theorem psiInfo (h42 : FifthJet.Trial.Higher42 .psi m b ν y) (pole : m=0 → 0<
     fun a _ n => by have := h42.2 a n; simp only [psiSpec]; omega,
     fun a x n => ((h.2.2.2 a).2.2.2.2 x).2.1 (by omega)⟩
   · simp [psiSpec]; have := h.1; omega
-  · intro a x; have := h.2.1 a; change -2≤y; omega
+  · intro a x; have := h.2.1 a; change -2≤ y; omega
   · intro hm hz; simpa [psiSpec] using pole hm hz
 
 theorem auxInfo (h : FifthJet.Trial.Higher42 .aux m b ν y) : Info auxSpec m b ν y z := by
@@ -1250,35 +1250,36 @@ theorem skipInfo (h : FifthJet.Trial.Higher42 .skip m b ν y) : Info skipSpec m 
 variable {H G L h K r w a i : ℤ} {d : Spec}
 
 def Zero (d : Spec) (H t z L X Y : ℤ) : Prop :=
-  (t=0 ∧ 0≤L ∧ 0≤X ∧ 0≤Y) ∨ (t=0 ∧ 0≤L ∧ 0≤X ∧ H≤z ∧ d.zero*H≤Y) ∨
-  (4*t=H ∧ d.one*H≤Y) ∨ (4*t=H ∧ H≤z ∧ d.zero*H≤Y) ∨ (2*H≤4*t ∧ d.low*H≤Y) ∨
-  (4*t= -H ∧ -H≤X ∧ d.minus*H≤Y) ∨ (4*t= -H ∧ H≤z ∧ d.zero*H≤Y) ∨
-  (4*t≤ -2*H ∧ d.low*H+d.penalty*(4*t)≤Y)
+  (t=0 ∧ 0≤ L ∧ 0≤ X ∧ 0≤ Y) ∨ (t=0 ∧ 0≤ L ∧ 0≤ X ∧ H≤ z ∧ d.zero*H≤ Y) ∨
+  (4*t=H ∧ d.one*H≤ Y) ∨ (4*t=H ∧ H≤ z ∧ d.zero*H≤ Y) ∨ (2*H≤4*t ∧ d.low*H≤ Y) ∨
+  (4*t= -H ∧ -H≤ X ∧ d.minus*H≤ Y) ∨ (4*t= -H ∧ H≤ z ∧ d.zero*H≤ Y) ∨
+  (4*t≤ -2*H ∧ d.low*H+d.penalty*(4*t)≤ Y)
 
-theorem zeroCost (t : ℤ) (hH : 16≤H) (hz : 0≤z) (hd : H∣z) (hb : H*b=4*(z+t))
-    (hL0 : b%2=0 → 0 ≤ L) (hh4 : 4∣b → 0≤h) (hp : b= -1 → -1≤h)
+theorem zeroCost (t : ℤ) (hH : 16≤ H) (hz : 0≤ z) (hd : H∣z) (hb : H*b=4*(z+t))
+    (hL0 : b%2=0 → 0 ≤ L) (hh4 : 4∣b → 0≤ h) (hp : b= -1 → -1≤ h)
     (p : Info d (0/H) b 0 y z) : Zero d H t z L (H*h) (H*y) := by
   rw [Int.zero_ediv] at p
   obtain ⟨s,hs⟩ := hd
   let u := b-4*s
-  have hn : 0≤s := by by_contra! h; nlinarith only [h,hH,hs,hz]
+  have hn : 0≤ s := by by_contra! h; nlinarith only [h,hH,hs,hz]
   have hu : 4*t=H*u := by unfold u; linarith only [hs,hb]
-  have hz' : z=0 ∨ H≤z := by
+  have hz' : z=0 ∨ H≤ z := by
     by_cases h : z=0
     · exact .inl h
     · exact .inr (Int.le_of_dvd (by omega) ⟨s,hs⟩)
   have hz0 : z=0 → s=0 := fun h => (mul_eq_zero.mp (by omega : H*s=0)).resolve_left (by omega)
-  have hz1 : H≤z → 1≤s := fun h => by have : s≠0 := by intro e; rw [e,mul_zero] at hs; omega
-                                      omega
-  have m0 (eq : 0≤b) : d.low*H≤H*y := by
+  have hz1 : H≤ z → 1≤ s := fun h => by
+    have : s ≠ 0 := by intro e; rw [e,mul_zero] at hs; omega
+    omega
+  have m0 (eq : 0≤ b) : d.low*H≤ H*y := by
     have := p.floor
     rw [min_eq_left eq,mul_zero,add_zero] at this
     nlinarith only [this,hH]
-  have m1 (hh : H≤z) (eq : 0≤b) : d.zero*H≤H*y := by
+  have m1 (hh : H≤ z) (eq : 0≤ b) : d.zero*H≤ H*y := by
     have := p.pole rfl (by omega)
     rw [min_eq_left eq,mul_zero,add_zero] at this
     nlinarith only [this,hH]
-  have types : u≤ -2 ∨ u= -1 ∨ u=0 ∨ u=1 ∨ 2≤u := by omega
+  have types : u≤ -2 ∨ u= -1 ∨ u=0 ∨ u=1 ∨ 2≤ u := by omega
   unfold Zero
   rcases types with hu'|hu'|hu'|hu'|hu'
   · have l : d.low + d.penalty*u ≤ y := by
@@ -1290,25 +1291,25 @@ theorem zeroCost (t : ℤ) (hH : 16≤H) (hz : 0≤z) (hd : H∣z) (hb : H*b=4*(
   · rw [hu',mul_neg_one] at hu
     rcases hz' with h0|h1
     · have he : b= -1 := by have := hz0 h0; unfold u at hu'; omega
-      have : -H≤H*h := by nlinarith only [hp he,hH]
-      have : d.minus*H≤H*y := by nlinarith only [p.left rfl he,hH]
+      have : -H≤ H*h := by nlinarith only [hp he,hH]
+      have : d.minus*H≤ H*y := by nlinarith only [p.left rfl he,hH]
       omega
     have := m1 h1 (by have := hz1 h1; unfold u at hu'; omega)
     omega
   · rw [hu',mul_zero] at hu
     have d4 : 4∣b := ⟨s,by unfold u at hu'; omega⟩
     have l := hL0 (by omega)
-    have x : 0≤H*h := mul_nonneg (by omega) (hh4 d4)
+    have x : 0≤ H*h := mul_nonneg (by omega) (hh4 d4)
     rcases hz' with h0|h1
     · have he : b=0 := by have := hz0 h0; unfold u at hu'; omega
-      have : 0≤H*y := mul_nonneg (by omega) (p.plain rfl he)
+      have : 0≤ H*y := mul_nonneg (by omega) (p.plain rfl he)
       omega
     have := m1 h1 (by unfold u at hu'; omega)
     omega
   · rw [hu',mul_one] at hu
     rcases hz' with h0|h1
     · have he : b=1 := by have := hz0 h0; unfold u at hu'; omega
-      have : d.one*H≤H*y := by nlinarith only [p.right rfl he,hH]
+      have : d.one*H≤ H*y := by nlinarith only [p.right rfl he,hH]
       omega
     have := m1 h1 (by unfold u at hu'; omega)
     omega
@@ -1336,10 +1337,10 @@ def Near (d : Spec) (G H a r w i L X Y : ℤ) : Prop :=
       (M ≤ 3*H ∧ 2*H ≤ L ∧ H ≤ X ∧ d.near3*H ≤ Y) ∨
       (4*H ≤ L ∧ 3*H ≤ X ∧ d.near4*H ≤ Y)))
 
-theorem nearCost (hH : 16 ≤ H) (hdiv : H ∣ G) (hg : G=H ∨ 2*H≤G)
+theorem nearCost (hH : 16 ≤ H) (hdiv : H ∣ G) (hg : G=H ∨ 2*H≤ G)
     (p : Info d (G/H) b ν y z) (hb : b=0) (hν : 0 < ν)
     (hM : 4*(a+2*G-w-r) ≤ H*ν ∨ 4*G-2*(r+i) ≤ H*ν)
-    (hL : H*(ν-ν%2) ≤ L) (hx : ν-2 ≤ h) (hx4 : 4≤ν → 3≤h) :
+    (hL : H*(ν-ν%2) ≤ L) (hx : ν-2 ≤ h) (hx4 : 4≤ν → 3≤ h) :
     Near d G H a r w i L (H*h) (H*y) := by
   have hpos : 0 < H := by omega
   refine ⟨H*ν,hM,?_,?_,?_,?_,?_⟩
@@ -1354,7 +1355,7 @@ theorem nearCost (hH : 16 ≤ H) (hdiv : H ∣ G) (hg : G=H ∨ 2*H≤G)
     have a2 : 4*m ≤ ν-ν%2 := by omega
     constructor <;> nlinarith only [a2,hH,hm',hL,show 0≤ν%2 by omega]
   · intro no
-    have hq : 2≤G/H := (Int.le_ediv_iff_mul_le hpos).mpr (by omega)
+    have hq : 2≤ G/H := (Int.le_ediv_iff_mul_le hpos).mpr (by omega)
     have pos := mul_le_mul_of_nonneg_left (p.mn hq hb hν) (by omega : 0 ≤ H)
     linarith only [pos]
   intro hg'
@@ -1373,25 +1374,25 @@ theorem nearCost (hH : 16 ≤ H) (hdiv : H ∣ G) (hg : G=H ∨ 2*H≤G)
       by nlinarith only [hH,hx4 h4],by nlinarith only [hH,p.n4 one hb h4]⟩))
 
 def Main (d : Spec) (H t L X Y : ℤ) : Prop :=
-  (4*t=0*H ∧ 0≤L ∧ -H≤X ∧ d.main0*H≤Y) ∨
-  (4*t=1*H ∧ 0≤X ∧ d.main1*H≤Y) ∨
-  (4*t=2*H ∧ 0≤L ∧ d.main2*H≤Y) ∨
-  (4*t=3*H ∧ d.main3*H≤Y) ∨
-  (4*t=4*H ∧ 0≤L ∧ -H≤X ∧ d.main4*H≤Y) ∨
-  (4*t=5*H ∧ 0≤X ∧ d.main5*H≤Y) ∨
-  (4*t=6*H ∧ 0≤L ∧ d.main6*H≤Y ∧ d.skip=false) ∨
-  (7*H≤4*t ∧ d.main7*H≤Y)
+  (4*t=0*H ∧ 0≤ L ∧ -H≤ X ∧ d.main0*H≤ Y) ∨
+  (4*t=1*H ∧ 0≤ X ∧ d.main1*H≤ Y) ∨
+  (4*t=2*H ∧ 0≤ L ∧ d.main2*H≤ Y) ∨
+  (4*t=3*H ∧ d.main3*H≤ Y) ∨
+  (4*t=4*H ∧ 0≤ L ∧ -H≤ X ∧ d.main4*H≤ Y) ∨
+  (4*t=5*H ∧ 0≤ X ∧ d.main5*H≤ Y) ∨
+  (4*t=6*H ∧ 0≤ L ∧ d.main6*H≤ Y ∧ d.skip=false) ∨
+  (7*H≤4*t ∧ d.main7*H≤ Y)
 
 theorem mainCost {t : ℤ} (hH : 16 ≤ H)
-    (hb : H*b = 4*t) (ht : 0≤t)
+    (hb : H*b = 4*t) (ht : 0≤ t)
     (hL0 : b%2=0 → 0 ≤ L)
     (hh4 : 4 ∣ b → -1 ≤ h)
     (hh1 : 0 < b → b%4=1 → 0 ≤ h)
     (p : Info d (G/H) b 0 y z) (hg : G=H) :
     Main d H t L (H*h) (H*y) := by
   have hp : G/H=1 := by rw [hg,Int.ediv_self (by omega : H≠0)]
-  have first : 0≤b := by by_contra! h'; nlinarith only [hH,h',hb,ht]
-  have types : b=0 ∨ b=1 ∨ b=2 ∨ b=3 ∨ b=4 ∨ b=5 ∨ b=6 ∨ 7≤b := by omega
+  have first : 0≤ b := by by_contra! h'; nlinarith only [hH,h',hb,ht]
+  have types : b=0 ∨ b=1 ∨ b=2 ∨ b=3 ∨ b=4 ∨ b=5 ∨ b=6 ∨ 7≤ b := by omega
   rcases types with rfl|rfl|rfl|rfl|rfl|rfl|rfl|hi
   · exact .inl ⟨by linarith only [hb], hL0 (by decide), by nlinarith only [hH,hh4 (by decide)], by nlinarith only [hH,p.m0 hp rfl]⟩
   · exact .inr (.inl ⟨by linarith only [hb], mul_nonneg (by omega) (hh1 (by decide) (by decide)), by nlinarith only [hH,p.m1 hp rfl]⟩)
@@ -1402,8 +1403,8 @@ theorem mainCost {t : ℤ} (hH : 16 ≤ H)
   · exact .inr (.inr (.inr (.inr (.inr (.inr (.inl ⟨by linarith only [hb], hL0 (by decide), by nlinarith only [hH,(p.m6 hp rfl).1],(p.m6 hp rfl).2⟩))))))
   · exact .inr (.inr (.inr (.inr (.inr (.inr (.inr ⟨by nlinarith only [hH,hi,hb],by nlinarith only [hH,p.m7 hp hi]⟩))))))
 
-theorem farCost (hH : 16≤H) (hb : H*b=4*(K-r+w)) (p : Info d m b 0 y z) :
-    d.low*H+d.penalty*min 0 (4*(K-r+w))≤H*y := by
+theorem farCost (hH : 16≤ H) (hb : H*b=4*(K-r+w)) (p : Info d m b 0 y z) :
+    d.low*H+d.penalty*min 0 (4*(K-r+w))≤ H*y := by
   have := p.floor
   have h : min 0 (4*(K-r+w))=H*min 0 b := by
     rw [←hb]
@@ -1419,29 +1420,29 @@ def Weight.localPrice (t : Weight) (K r w G e c L X Y z v i b joint : ℤ) : ℤ
 
 structure Valid (t : Window) (d : Spec) (P : Weight) : Prop where
   zero : ∀ {K r w e v i a H c L X Y b z : ℤ}, Point6435 K r w e v i a H 0 c L X →
-    t.bound H → 0≤b → b ≤ i → 4*v-3*i+b≤2*K-w → (i=1 → e=0) → 0≤z → (t=.sp → z=0) →
-    H%16=0 → w≤r+i → (w<0 → -w≤K) → (v=1 → e=0 ∧ 2≤r ∧ w≤0 ∧ (w<0 → 1-w≤K)) →
-    Zero d H (K-r+w) z L X Y → 0≤P.localPrice K r w 0 e c L X Y z v i b 0
+    t.bound H → 0≤ b → b ≤ i → 4*v-3*i+b≤2*K-w → (i=1 → e=0) → 0≤ z → (t=.sp → z=0) →
+    H%16=0 → w≤ r+i → (w<0 → -w≤ K) → (v=1 → e=0 ∧ 2≤ r ∧ w≤0 ∧ (w<0 → 1-w≤ K)) →
+    Zero d H (K-r+w) z L X Y → 0≤ P.localPrice K r w 0 e c L X Y z v i b 0
   far : ∀ {K r w G e v i a H c L X Y b z : ℤ}, Point6435 K r w e v i a H G c L X →
-    t.bound H → 0≤b → b ≤ i → 4*v-3*i+b≤2*K-w → (i=1 → e=1) → 0≤z → 16∣H → H≤G → w≤r →
-    (2*G-i≤r ∨ 2*G+a≤w+r) →
-    (4*(K-r+w)≤H ∨ (4*(K-r+w)=2*H ∧ 0≤L) ∨ 3*H≤4*(K-r+w)) →
-    d.low*H+d.penalty*min 0 (4*(K-r+w))≤Y →
-    0≤P.localPrice K r w G e c L X Y z v i b e
+    t.bound H → 0≤ b → b ≤ i → 4*v-3*i+b≤2*K-w → (i=1 → e=1) → 0≤ z → 16∣H → H≤ G → w≤ r →
+    (2*G-i≤ r ∨ 2*G+a≤ w+r) →
+    (4*(K-r+w)≤ H ∨ (4*(K-r+w)=2*H ∧ 0≤ L) ∨ 3*H≤4*(K-r+w)) →
+    d.low*H+d.penalty*min 0 (4*(K-r+w))≤ Y →
+    0≤ P.localPrice K r w G e c L X Y z v i b e
   near : ∀ {K r w G e v i a H c L X Y b z : ℤ}, Point6435 K r w e v i a H G c L X →
-    t.bound H → 0≤b → b ≤ i → 4*v-3*i+b≤2*K-w → (i=1 → e=1) → 0≤z →
-    (G=H ∨ (G=2*H ∧ c=G) ∨ (3*H≤G ∧ 2*G≤3*c)) →
-    K=r-w → 3*w≤2*r+3*i-4*v → (16∣H ∧ (v=1 → 2≤r ∧ e=1)) → 0≤L → -H≤X →
-    Near d G H a r w i L X Y → 0≤P.localPrice K r w G e c L X Y z v i b e
+    t.bound H → 0≤ b → b ≤ i → 4*v-3*i+b≤2*K-w → (i=1 → e=1) → 0≤ z →
+    (G=H ∨ (G=2*H ∧ c=G) ∨ (3*H≤ G ∧ 2*G≤3*c)) →
+    K=r-w → 3*w≤2*r+3*i-4*v → (16∣H ∧ (v=1 → 2≤ r ∧ e=1)) → 0≤ L → -H≤ X →
+    Near d G H a r w i L X Y → 0≤ P.localPrice K r w G e c L X Y z v i b e
   main : ∀ {K r w G e v i a H c L X Y b z : ℤ}, Point6435 K r w e v i a H G c L X →
-    t.bound H → 0≤b → b ≤ i → 4*v-3*i+b≤2*K-w → (i=1 → e=1) → 0≤z →
-    (G=H ∨ (G=2*H ∧ c=G) ∨ (G=3*H ∧ 2*G≤3*c) ∨ (4*H≤G ∧ 4*H≤c ∧ G-H≤c)) →
-    r<w → w=2*G+a-r → w≤2*r+i-4*v → 5*w≤4*G+4*r-2*e+5*i+2 →
-    (2*H≤G → d.rest*H≤Y) →
-    (G=2*H → 4*(K-r+w)≤9*H ∨ (4*(K-r+w)=10*H ∧ 0≤L) ∨ 11*H≤4*(K-r+w)) →
-    (G=3*H → (4*(K-r+w)≤15*H ∧ (4*(K-r+w)≤14*H ∨ 4*(K-r+w)=15*H)) ∨ (4*(K-r+w)=16*H ∧ 0≤L ∧ -H≤X) ∨ 17*H≤4*(K-r+w)) →
+    t.bound H → 0≤ b → b ≤ i → 4*v-3*i+b≤2*K-w → (i=1 → e=1) → 0≤ z →
+    (G=H ∨ (G=2*H ∧ c=G) ∨ (G=3*H ∧ 2*G≤3*c) ∨ (4*H≤ G ∧ 4*H≤ c ∧ G-H≤ c)) →
+    r< w → w=2*G+a-r → w≤2*r+i-4*v → 5*w≤4*G+4*r-2*e+5*i+2 →
+    (2*H≤ G → d.rest*H≤ Y) →
+    (G=2*H → 4*(K-r+w)≤9*H ∨ (4*(K-r+w)=10*H ∧ 0≤ L) ∨ 11*H≤4*(K-r+w)) →
+    (G=3*H → (4*(K-r+w)≤15*H ∧ (4*(K-r+w)≤14*H ∨ 4*(K-r+w)=15*H)) ∨ (4*(K-r+w)=16*H ∧ 0≤ L ∧ -H≤ X) ∨ 17*H≤4*(K-r+w)) →
     (G=H → Main d H (K-r+w) L X Y) →
-    0≤P.localPrice K r w G e c L X Y z v i b e
+    0≤ P.localPrice K r w G e c L X Y z v i b e
 
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 end UnitOfAlphaCost39

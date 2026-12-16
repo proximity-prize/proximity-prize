@@ -56,7 +56,7 @@ theorem low_roots [IsAlgClosed F] (f : Split S η p) (t : Link S a b c Zp W) :
   have ex := (rootMultiplicity_pos f.en).mpr hx
   have le := hb x
   have sm : B.rootMultiplicity x≤1 := small x
-  have hB := (rootMultiplicity_pos bn).mp (show 0<B.rootMultiplicity x by omega)
+  have hB := (rootMultiplicity_pos bn).mp (show 0< B.rootMultiplicity x by omega)
   rw [map_pow,hu]
   refine ⟨hB,by omega,?_⟩
   rw [on_e f t x hx,ea,eb,rootMultiplicity_mul (mul_ne_zero gn bn),
@@ -227,7 +227,7 @@ theorem no_link [IsAlgClosed F] (f : Split S η p) (t : Link S a b c Zp W) : Fal
   let B:= linear η low5*C z+w^(2^7)
   let T:= B-C k*linear η right5
   let U:= T*d-C k*r
-  obtain ⟨tl,th⟩ : 32≤T.natDegree ∧ T.natDegree≤64 := skewer η z zn w wd
+  obtain ⟨tl,th⟩ : 32≤ T.natDegree ∧ T.natDegree≤64 := skewer η z zn w wd
   have tn : T≠0 := by intro n;rw [n,natDegree_zero] at tl;omega
   have ud : U.natDegree=T.natDegree+d.natDegree := by
     have low := (natDegree_C_mul_le k r).trans rd
@@ -236,7 +236,7 @@ theorem no_link [IsAlgClosed F] (f : Split S η p) (t : Link S a b c Zp W) : Fal
       natDegree_mul tn dn]
   have un : U≠0 := by intro n;rw [n,natDegree_zero] at ud;omega
   let R:= S.e.roots.toFinset
-  have pt (x : F) (_ : x∈R) : S.e.rootMultiplicity x≤U.rootMultiplicity x := by
+  have pt (x : F) (_ : x∈R) : S.e.rootMultiplicity x≤ U.rootMultiplicity x := by
     by_cases ex : S.e.IsRoot x
     · obtain ⟨hb,sm,ord⟩ := hlo x ex
       have hh := hhi x ex ord
@@ -274,7 +274,7 @@ open B6407NativePlace (sum_multiplicities_le_degree sum_multiplicities_eq_degree
 
 theorem three_terms [IsAlgClosed F] (f : Split S η p) (ad : a.natDegree≤900)
     (bd : b.natDegree≤900) (cd : c.natDegree≤900)
-    (large : 15104≤S.U.natDegree)
+    (large : 15104≤ S.U.natDegree)
     (eq : a*S.J*S.U+b*S.J*S.e^(2^7)+c*S.e*S.U=0) :
     a=0 ∧ b=0 ∧ c=0 := by
   by_cases az : a=0
@@ -336,7 +336,7 @@ theorem vanish_on (r : F[X]) (R : Finset F)
   omega
 
 theorem four_terms [IsAlgClosed F] (f : Split S η p) {R : Finset F} (rt : Joint S R)
-    (m : 900<R.card) (large : 15104≤S.U.natDegree)
+    (m : 900< R.card) (large : 15104≤ S.U.natDegree)
     (d : F[X]) (ad : a.natDegree≤900) (bd : b.natDegree≤900)
     (cd : c.natDegree≤900) (dd : d.natDegree≤900)
     (eq : a*S.J*S.U+b*S.J*S.e^(2^7)+c*S.e*S.U+d*S.e*S.e^(2^7)=0) :
@@ -372,7 +372,7 @@ variable {a b c Zp W : F[X]}
 open B6407NativePlace (sum_multiplicities_le_degree sum_multiplicities_eq_degree)
 
 theorem full_square [IsAlgClosed F] (f : Split S η p) {R : Finset F} (rt : Joint S R)
-    (k : ℕ) (hk : k≤900) (m : 900<R.card) (large : 15104≤S.U.natDegree)
+    (k : ℕ) (hk : k≤900) (m : 900< R.card) (large : 15104≤ S.U.natDegree)
     (w : Bool × Bool × Fin (k+1) → F) (hn : w≠0) :
     (∑ i, C (w i)*square S.J S.e S.U (S.e^S.ℓ) k i)≠0 := by
   let r (i j : Bool) := row (fun t => w (i,j,t))
@@ -412,7 +412,7 @@ theorem full_square [IsAlgClosed F] (f : Split S η p) {R : Finset F} (rt : Join
 
 omit [CharP F 2] in
 theorem reversed_square (f : Split S η p) (k : ℕ)
-    (sm : k<S.J.natDegree) (gap : S.J.natDegree+k<S.U.natDegree)
+    (sm : k< S.J.natDegree) (gap : S.J.natDegree+k< S.U.natDegree)
     (w : Bool × Bool × Fin (k+1) → F) (hn : w≠0) :
     (∑ i, C (w i)*square S.J S.e S.U (S.e^S.ℓ) k i)≠0 := by
   let u : Bool × Bool × Fin (k+1) → F := fun z => w (z.2.1,z.1,z.2.2)
@@ -444,7 +444,7 @@ theorem new_square_cut (S : Source F) (c k M : ℕ)
     (de : S.e.natDegree ≤ S.J.natDegree) (dv : (S.e^S.ℓ).natDegree ≤ S.U.natDegree)
     (ind : ∀ (w : Bool × Bool × Fin (k+1) → F), w≠0 →
         (∑ i, C (w i)*square S.J S.e S.U (S.e^S.ℓ) k i)≠0)
-    (low : 3≤S.ℓ) (high : S.J.natDegree+S.U.natDegree+k < (M+1)*3)
+    (low : 3≤ S.ℓ) (high : S.J.natDegree+S.U.natDegree+k < (M+1)*3)
     (count : (c+k+1)*3 < 4*(k+1)) : Cut S M := by
   let P := square S.J S.e S.U (S.e^S.ℓ) k
   have pk (z) : Packed S 1 S.ℓ (c+k) (P z) := by
@@ -485,7 +485,7 @@ variable {S : Source F} {η : BF64 →+* F} {p : F[X]}
 variable {a b c Zp W : F[X]}
 open B6407NativePlace (sum_multiplicities_le_degree sum_multiplicities_eq_degree)
 
-theorem cut_card {M : ℕ} (a : Cut S M) {R : Finset F} (rt : Joint S R) : R.card≤M := by
+theorem cut_card {M : ℕ} (a : Cut S M) {R : Finset F} (rt : Joint S R) : R.card≤ M := by
   obtain ⟨r,rp,q,qn,qd,eq⟩ := a
   have cut (x : F) (hx : x∈R) : r ≤ q.rootMultiplicity x := by
     obtain ⟨j,u,e⟩ := rt x hx
@@ -543,7 +543,7 @@ theorem finish_joint [IsAlgClosed F] (f : Split S η p) {R : Finset F} (rt : Joi
     3*R.card≤23000+S.U.natDegree := by
   by_cases small : S.U.natDegree≤29000
   · exact joint_128 f rt small
-  have high : R.card≤S.J.natDegree := by
+  have high : R.card≤ S.J.natDegree := by
     by_contra! h
     exact f.jn (vanish_on S.J R h (fun x hx => (rt _ hx).1))
   have top := f.top

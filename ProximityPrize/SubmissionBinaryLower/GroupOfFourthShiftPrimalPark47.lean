@@ -532,24 +532,7 @@ theorem polarized (unpaid : ¬ FourthRow47 D) : s.polar≠0 := by
   have pr := boundPr (v:=v)
   have f1 := le_max_iff.mp (s.boundFirst flat)
   have f2 := le_max_iff.mp m
-  have V : s.V.natDegree+(loc (off S)).natDegree ≤ 151000 := by
-    linarith only [vv,e,l,sh,high, Nat.zero_le D.n3]
-  have C : p.c.natDegree ≤ 1221 := by
-    linarith only [a,c,h,e,sl,sh,high,Nat.zero_le (loc (low D)).natDegree,Nat.zero_le D.n3]
-  have K0 : f.Z0.natDegree+2*(loc (off S)).natDegree ≤ 150714 := by
-    linarith only [k,h,sh,high, Nat.zero_le (loc (low D)).natDegree,Nat.zero_le D.n3]
-  have B : f.Δ.natDegree+p.β.natDegree ≤ 236000 := by
-    linarith only [d,V,C,aa,a,l,e,t]
-  have g : p.α.natDegree+f.E.natDegree ≤ (loc (off S)).natDegree+(D.gj 2).natDegree+
-      p.n.natDegree+s.V.natDegree := by
-    rcases f1 with h1|h1
-    · linarith only [h1,aa,dd,B,l,ode,e,t,a,C,Nat.zero_le p.β.natDegree]
-    · linarith only [h1]
-  have gv : 130000+p.β.natDegree ≤ s.V.natDegree := by
-    linarith only [g,hz,K0,d,aa,a,t,C,l,e,ode]
-  rcases f2 with m1 | m2
-  · linarith only [m1,gv,r,h,l,ode,e,t,ld,aa,Nat.zero_le D.n3,Nat.zero_le (loc (off S)).natDegree]
-  · linarith only [m2,gv,ld,dc,dd,pr,e,t,l,ode,B,Nat.zero_le p.β.natDegree]
+  rcases f1 with f1|f1 <;> rcases f2 with f2|f2 <;> lia
 end Twin.Cool.Link.Root
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

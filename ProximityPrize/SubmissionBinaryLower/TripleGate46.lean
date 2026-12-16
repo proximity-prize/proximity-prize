@@ -76,7 +76,7 @@ private theorem order46 (a b c δ R M κ : K[X]) (x y : K)
     (dvd_iff_isRoot.mp mb) rc)
 
 private theorem weight_sum46 {J : Type*} [Fintype J] [DecidableEq J] (G : Finset J) (k : J→ℕ) :
-    (∑ i, ((if i∈G then 4 else 0)+(if 3≤k i then 3 else 0))) =
+    (∑ i, ((if i∈G then 4 else 0)+(if 3≤ k i then 3 else 0))) =
       4*G.card + 3*(Finset.univ.filter fun i => 3 ≤ k i).card := by
   have ge : Finset.univ.filter (fun i => i∈G) = G := by ext; simp
   rw [Finset.sum_add_distrib,← Finset.sum_filter,← Finset.sum_filter,ge,
@@ -100,12 +100,12 @@ theorem order46_profile {D : KerD45Data} (S : KerD45Syzygy D)
   refine ⟨κ,kd,hκ,?_⟩
   change P=0
   by_contra pn
-  let w (i : I) := (if i∈G then 4 else 0)+(if 3≤D.k i then 3 else 0)
+  let w (i : I) := (if i∈G then 4 else 0)+(if 3≤ D.k i then 3 else 0)
   have dv (i : I) (_ : i∈(Finset.univ : Finset I)) :
       (X-C (BinaryIRSProfile.domain i))^(w i) ∣ P := by
     have rb := receiverOrder46 D i
     have md := B6407HighThreeProfile.native_middle_contact (D:=D) i
-    by_cases three : 3≤D.k i
+    by_cases three : 3≤ D.k i
     · have ad : (X-C (BinaryIRSProfile.domain i)) ∣ a := by
         simpa only [pow_one] using (pow_dvd_pow _ (by omega : 1≤2*D.k i-5)).trans (D.pow_dvd_g2_of_k i)
       have dd := order46 a b c δ S.R Ndom κ (BinaryIRSProfile.domain i) (D.y i) hκ

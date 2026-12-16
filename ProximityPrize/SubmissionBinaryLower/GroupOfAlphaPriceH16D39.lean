@@ -21,7 +21,7 @@ theorem Point39.validH16E : Valid .h16 eSpec ⟨120,129,73,72,48,14,10,8,2,0,291
     rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
     simp only [Window.bound,Weight.localPrice] at range ⊢
     simp only [eSpec,zero_mul,add_zero,one_mul] at hY
-    have va : v≤a := by
+    have va : v≤ a := by
       clear * - hv hi ha hv1
       by_cases v1 : v=1
       · have := (hv1 v1).1
@@ -30,8 +30,8 @@ theorem Point39.validH16E : Valid .h16 eSpec ⟨120,129,73,72,48,14,10,8,2,0,291
     have residual : e≤2*K-w+4*i-4*v-b+r-w := by
       clear * - hw he so hp hi b0 bi
       by_cases iv : i=0 <;> omega
-    have rG : G≤r := by clear * - hw hcase ha hG hH hi hv; omega
-    have re : H+e≤r := by
+    have rG : G≤ r := by clear * - hw hcase ha hG hH hi hv; omega
+    have re : H+e≤ r := by
       clear * - evenH hp he hG rG
       obtain ⟨l,hl⟩ := evenH
       omega
@@ -59,7 +59,7 @@ theorem Point39.validH16E : Valid .h16 eSpec ⟨120,129,73,72,48,14,10,8,2,0,291
           omega
         omega
       by_cases odd : e=1
-      · have ge : 3≤r := by omega
+      · have ge : 3≤ r := by omega
         first | linarith only [ge,odd,hkw,hs3,b0,bi,hi,hv.1,hv.2] | omega
       have even : e=0 := by omega
       first | linarith only [sm,even,hkw,hs3,b0,bi,hi,hv.1,hv.2] | omega
@@ -93,7 +93,7 @@ theorem Point39.validH16E : Valid .h16 eSpec ⟨120,129,73,72,48,14,10,8,2,0,291
     rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
     simp only [Window.bound,Weight.localPrice] at range ⊢
     simp only [Main,eSpec] at hmt ht
-    have rlo : 16≤H := by clear * - range; omega
+    have rlo : 16≤ H := by clear * - range; omega
     have rhi : H≤16 := by clear * - range; omega
     let s := 2*K-w+3*i-4*v-b
     let y := 3*r-2*G
@@ -106,7 +106,7 @@ theorem Point39.validH16E : Valid .h16 eSpec ⟨120,129,73,72,48,14,10,8,2,0,291
       clear_value y
       by_cases h : i=1
       · have := src h
-        have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ 4≤a := by omega
+        have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ 4≤ a := by omega
         rcases av with av|av|av|av|av <;> omega
       have iz : i=0 := by omega
       omega
@@ -322,7 +322,7 @@ theorem Point39.validH16D : Valid .h16 dSpec ⟨120,127,76,66,50,14,9,10,0,0,291
     rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
     simp only [Window.bound,Weight.localPrice] at range ⊢
     simp only [dSpec,zero_mul,add_zero,one_mul] at hY
-    have va : v≤a := by
+    have va : v≤ a := by
       clear * - hv hi ha hv1
       by_cases v1 : v=1
       · have := (hv1 v1).1
@@ -331,8 +331,8 @@ theorem Point39.validH16D : Valid .h16 dSpec ⟨120,127,76,66,50,14,9,10,0,0,291
     have residual : e≤2*K-w+4*i-4*v-b+r-w := by
       clear * - hw he so hp hi b0 bi
       by_cases iv : i=0 <;> omega
-    have rG : G≤r := by clear * - hw hcase ha hG hH hi hv; omega
-    have re : H+e≤r := by
+    have rG : G≤ r := by clear * - hw hcase ha hG hH hi hv; omega
+    have re : H+e≤ r := by
       clear * - evenH hp he hG rG
       obtain ⟨l,hl⟩ := evenH
       omega
@@ -360,7 +360,7 @@ theorem Point39.validH16D : Valid .h16 dSpec ⟨120,127,76,66,50,14,9,10,0,0,291
           omega
         omega
       by_cases odd : e=1
-      · have ge : 3≤r := by omega
+      · have ge : 3≤ r := by omega
         first | linarith only [ge,odd,hkw,hs3,b0,bi,hi,hv.1,hv.2] | omega
       have even : e=0 := by omega
       first | linarith only [sm,even,hkw,hs3,b0,bi,hi,hv.1,hv.2] | omega
@@ -394,7 +394,7 @@ theorem Point39.validH16D : Valid .h16 dSpec ⟨120,127,76,66,50,14,9,10,0,0,291
     rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
     simp only [Window.bound,Weight.localPrice] at range ⊢
     simp only [Main,dSpec] at hmt ht
-    have rlo : 16≤H := by clear * - range; omega
+    have rlo : 16≤ H := by clear * - range; omega
     have rhi : H≤16 := by clear * - range; omega
     let s := 2*K-w+3*i-4*v-b
     let y := 3*r-2*G
@@ -407,7 +407,7 @@ theorem Point39.validH16D : Valid .h16 dSpec ⟨120,127,76,66,50,14,9,10,0,0,291
       clear_value y
       by_cases h : i=1
       · have := src h
-        have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ 4≤a := by omega
+        have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ 4≤ a := by omega
         rcases av with av|av|av|av|av <;> omega
       have iz : i=0 := by omega
       omega

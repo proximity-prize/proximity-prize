@@ -16,7 +16,7 @@ local notation (priority := high) "X" => Polynomial.X
 variable {K : Type*} [Field K] [CharP K 2]
 
 /-- The received congruences kill the second-order operator globally. -/
-theorem operator_zero {I : Type*} [Fintype I] (x : I↪K) (y : I→K)
+theorem operator_zero {I : Type*} [Fintype I] (x : I↪K) (y : I→ K)
     (a c M κ : K[X]) (hκ : hasseDeriv 2 M=κ*M.derivative)
     (kDeg : κ.natDegree≤0)
     (localCube : ∀ i,(X-C (x i))^3∣a*(C (y i))^4+c)
@@ -69,7 +69,7 @@ theorem dvd_of_mapped_op {R : Type*} [CommRing R] (j : R→+*K) (inj : Function.
   exact ⟨-b,by linear_combination o⟩
 
 theorem operator_dvd {R I : Type*} [CommRing R] [IsDomain R] [CharP R 2] [Fintype I]
-    (x : I↪R) (y : I→R) (a c M κ : R[X]) (hκ : hasseDeriv 2 M=κ*M.derivative)
+    (x : I↪R) (y : I→ R) (a c M κ : R[X]) (hκ : hasseDeriv 2 M=κ*M.derivative)
     (kDeg : κ.natDegree≤0)
     (localCube : ∀ i,(X-C (x i))^3∣a*(C (y i))^4+c)
     (dom : ∀ i,M.eval (x i)=0)
@@ -141,7 +141,7 @@ theorem reduced_bound_of_dvd {R : Type*} [CommRing R] [IsDomain R]
   rw [natDegree_pow] at deg
   refine ⟨e,en,gcd_dvd_left d c,gcd_dvd_right d c,?_⟩
   rw [natDegree_mul gn dn]
-  change 3*d.natDegree≤g.natDegree+d.natDegree+2*e.natDegree
+  change 3*d.natDegree≤ g.natDegree+d.natDegree+2*e.natDegree
   have redDeg : d.natDegree=e.natDegree+v.natDegree := by rw [dv,natDegree_mul en vn]
   omega
 
@@ -164,26 +164,26 @@ variable {R : Type*} [CommRing R] [IsDomain R] [CharP R 2]
 
 noncomputable def numerator (a b c d p : R[X]) : R[X] := a*p^4+b*p^2*d^2+c*d^4
 
-theorem numerator_degree (a b c d p : R[X]) (W w e : ℕ) (hw : 1≤w) (hW : 5*w-1≤W)
-    (ad : a.natDegree≤W-(5*w-1)) (bd : b.natDegree≤W-(3*w-1))
-    (cd : c.natDegree≤W-(w-1)) (dd : d.natDegree≤e) (pd : p.natDegree≤w+e) :
-    (numerator a b c d p).natDegree≤W-(w-1)+4*e := by
+theorem numerator_degree (a b c d p : R[X]) (W w e : ℕ) (hw : 1≤ w) (hW : 5*w-1≤ W)
+    (ad : a.natDegree≤ W-(5*w-1)) (bd : b.natDegree≤ W-(3*w-1))
+    (cd : c.natDegree≤ W-(w-1)) (dd : d.natDegree≤ e) (pd : p.natDegree≤ w+e) :
+    (numerator a b c d p).natDegree≤ W-(w-1)+4*e := by
   have p4 := natDegree_pow_le_of_le 4 pd
   have p2 := natDegree_pow_le_of_le 2 pd
   have d4 := natDegree_pow_le_of_le 4 dd
   have d2 := natDegree_pow_le_of_le 2 dd
-  have fi : (a*p^4).natDegree≤W-(w-1)+4*e := natDegree_mul_le.trans (by omega)
-  have sec : (b*p^2*d^2).natDegree≤W-(w-1)+4*e := by
-    have h : (b*p^2).natDegree≤b.natDegree+(p^2).natDegree := natDegree_mul_le
+  have fi : (a*p^4).natDegree≤ W-(w-1)+4*e := natDegree_mul_le.trans (by omega)
+  have sec : (b*p^2*d^2).natDegree≤ W-(w-1)+4*e := by
+    have h : (b*p^2).natDegree≤ b.natDegree+(p^2).natDegree := natDegree_mul_le
     exact natDegree_mul_le.trans (by omega)
-  have th : (c*d^4).natDegree≤W-(w-1)+4*e := natDegree_mul_le.trans (by omega)
+  have th : (c*d^4).natDegree≤ W-(w-1)+4*e := natDegree_mul_le.trans (by omega)
   unfold numerator
   exact (natDegree_add_le _ _).trans (max_le ((natDegree_add_le _ _).trans (max_le fi sec)) th)
 
 theorem local_load (a b c d p : R[X]) (x y : R) (m : ℕ) (hm : m≤3)
     (fit : p.eval x=d.eval x*y)
     (root : (X-C x)^m∣a*(C y)^4+b*(C y)^2+c)
-    (high : 2<m → b.eval x=0) :
+    (high : 2< m → b.eval x=0) :
     (X-C x)^m∣numerator a b c d p := by
   let ℓ := X-C x
   let v := p-d*C y
@@ -210,7 +210,7 @@ theorem local_load (a b c d p : R[X]) (x y : R) (m : ℕ) (hm : m≤3)
 
 theorem numerator_zero {I : Type*} [Fintype I] (x : I↪R)
     (distinct : ∀ i j : I,i≠j → IsUnit (x i-x j))
-    (a b c d p : R[X]) (W : ℕ) (cap : (numerator a b c d p).natDegree≤W)
+    (a b c d p : R[X]) (W : ℕ) (cap : (numerator a b c d p).natDegree≤ W)
     (sites : Finset I) (m : I→ℕ)
     (load : W<∑ i∈sites,m i)
     (powers : ∀ i∈sites,(X-C (x i))^(m i)∣numerator a b c d p) :

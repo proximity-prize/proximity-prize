@@ -53,7 +53,7 @@ private theorem locator_simple42 (i : I) :
 private theorem odd_plane42 (x : K) (a b c M R V W : E)
     (an : a≠0) (bn : b≠0) (Mn : M≠0) (Rn : R≠0) (vn : V≠0)
     (corr : a*W^4=c+b*V^2+a*M^3*R^4)
-    (hb : ord x b=ord x a) (hc : 0≤ord x c) (hm : ord x M=1)
+    (hb : ord x b=ord x a) (hc : 0≤ ord x c) (hm : ord x M=1)
     (odd : ord x V%2=1) (neg : ord x a+2*ord x V<0 ∨ ord x a+3+4*ord x R<0) : False := by
   let U := b*V^2
   let T := a*M^3*R^4
@@ -66,10 +66,10 @@ private theorem odd_plane42 (x : K) (a b c M R V W : E)
     rw [ord_mul _ (mul_ne_zero an (pow_ne_zero _ Mn)) (pow_ne_zero _ Rn),
          ord_mul _ an (pow_ne_zero _ Mn),ord_pow _ Mn,ord_pow _ Rn,hm]; ring
   have low : U+T≠0 ∧ ord x (U+T)=min (ord x U) (ord x T) := by
-    by_cases hl : ord x U<ord x T
+    by_cases hl : ord x U< ord x T
     · rw [min_eq_left hl.le]
       exact ord_add_of_lt x un tn hl
-    have hr : ord x T<ord x U := by omega
+    have hr : ord x T< ord x U := by omega
     rw [add_comm,min_eq_right hr.le]
     exact ord_add_of_lt x tn un hr
   have sum : U+T+c≠0 ∧ ord x (U+T+c)=ord x (U+T) := by
@@ -88,7 +88,7 @@ private theorem odd_plane42 (x : K) (a b c M R V W : E)
 
 private theorem k1_shape42 {a H ρ τ y θ γ m : ℤ}
     (B : BetaNodeOrders 1 a H ρ τ y θ γ m)
-    (D : 8*a+20*ρ-8*τ = -8) (lo : H≤a) : H+1=a ∧ m%2=1 ∧ 0<m ∧ (a<2*m ∨ a+3+4*ρ<0) := by
+    (D : 8*a+20*ρ-8*τ = -8) (lo : H≤ a) : H+1=a ∧ m%2=1 ∧ 0< m ∧ (a<2*m ∨ a+3+4*ρ<0) := by
   have hp := B.off_numerator_pole
   have ha := B.leading_nonnegative
   have ht := B.numerator_order
@@ -119,7 +119,7 @@ theorem NativeFlatBetaData.k1_lower42 (B : NativeFlatBetaData S p q r) (i : I)
         (ord (BinaryIRSProfile.domain i) B.rootK) (-ord (BinaryIRSProfile.domain i) (planeValue S+planeMap liftY))) :
     let x := BinaryIRSProfile.domain i
     D.k i=1 → 8*((D.gj 2).rootMultiplicity x:ℤ)+20*ord x B.R-8*(B.d.rootMultiplicity x:ℤ) = -8 →
-      ((D.gj 2).rootMultiplicity x:ℤ)+1≤ord x (planeMap (D.gj 1)/planeMap Ndom) := by
+      ((D.gj 2).rootMultiplicity x:ℤ)+1≤ ord x (planeMap (D.gj 1)/planeMap Ndom) := by
   intro x one hard
   rw [one] at row
   generalize hx : BinaryIRSProfile.domain i = x' at row
@@ -145,7 +145,7 @@ theorem NativeFlatBetaData.k1_lower42 (B : NativeFlatBetaData S p q r) (i : I)
       simp [ord] at odd
       rw [← C_1,rootMultiplicity_C] at odd
       omega
-    have y : 0≤ord x (planeMap liftY) := by rw [ord_algebraMap]; positivity
+    have y : 0≤ ord x (planeMap liftY) := by rw [ord_algebraMap]; positivity
     have h' := min_le_ord_add x vn z h
     exact (ord_add_of_lt x vn z (by omega)).2
   rw [ve] at odd neg

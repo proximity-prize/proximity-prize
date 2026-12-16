@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.NativeCompanionDegrees48
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionInfinity6434
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionInfinity6434
 import ProximityPrize.SubmissionBinaryLower.NativeCompanionFinite6432
@@ -38,25 +39,25 @@ theorem native_companion_bound6430 {D : KerD45Data}
     (Φn : A.secondPhi B≠0)
     (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<469000)
     (gateI : 3*((D.W_F:ℤ)-5242874)+4*((D.n0+D.n1:ℕ):ℤ)<1048576+(D.n3:ℤ))
-    (short46 : 1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+(D.n1:ℤ)) ≤ 299825000+1195*(D.n3:ℤ))
+    (short46 : 1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+(D.n1:ℤ)) ≤ 300469000+1195*(D.n3:ℤ))
     (cap : ∀ i,D.k i≤3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) :
-  284650*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2501795*(D.n0:ℤ)+1250811*(D.n1:ℤ)-
+  285354*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2501795*(D.n0:ℤ)+1250811*(D.n1:ℤ)-
       1061750*(D.n3:ℤ)-56231*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ) ∨
-  281376*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2486881*(D.n0:ℤ)+1243338*(D.n1:ℤ)-
+  282027*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2486881*(D.n0:ℤ)+1243338*(D.n1:ℤ)-
       1104114*(D.n3:ℤ)-63521*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ) ∨
-  266587*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2156902*(D.n0:ℤ)+1078262*(D.n1:ℤ)-
+  267007*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2156902*(D.n0:ℤ)+1078262*(D.n1:ℤ)-
       1072722*(D.n3:ℤ)-131563*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+60*(B6407H16Total.nativeExceptional D:ℤ) ∨
-  276124*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2418971*(D.n0:ℤ)+1209370*(D.n1:ℤ)-
+  276680*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2418971*(D.n0:ℤ)+1209370*(D.n1:ℤ)-
       1148532*(D.n3:ℤ)-81618*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+124*(B6407H16Total.nativeExceptional D:ℤ) ∨
-  284956*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2557810*(D.n0:ℤ)+1278825*(D.n1:ℤ)-
+  285651*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2557810*(D.n0:ℤ)+1278825*(D.n1:ℤ)-
       1148120*(D.n3:ℤ)-59318*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+147*(B6407H16Total.nativeExceptional D:ℤ) ∨
-  279085*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2468949*(D.n0:ℤ)+1234373*(D.n1:ℤ)-
+  279692*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2468949*(D.n0:ℤ)+1234373*(D.n1:ℤ)-
       1135797*(D.n3:ℤ)-71136*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+141*(B6407H16Total.nativeExceptional D:ℤ) ∨
-  284665*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2548253*(D.n0:ℤ)+1274035*(D.n1:ℤ)-
+  285367*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2548253*(D.n0:ℤ)+1274035*(D.n1:ℤ)-
       1122040*(D.n3:ℤ)-57958*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+167*(B6407H16Total.nativeExceptional D:ℤ) ∨
-  285123*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2557551*(D.n0:ℤ)+1278677*(D.n1:ℤ)-
+  285827*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2557551*(D.n0:ℤ)+1278677*(D.n1:ℤ)-
       1131422*(D.n3:ℤ)-58328*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+34683*(B6407H16Total.nativeExceptional D:ℤ) := by
   let t : ℤ := (D.W_F:ℤ)-5242874
   let l : ℤ := (D.n0+D.n1:ℕ)
@@ -78,9 +79,9 @@ theorem native_companion_bound6430 {D : KerD45Data}
   let pole : ℤ := A.secondPhiPoleDegree B
   let z : ℤ := (B6407ScaledShearPullback.denominator (D.gj 2)).natDegree
   have bn : D.gj 1≠0 := fun z => p0 (native_P0_zero_of_middle_zero s z)
-  have w0 : 5242874≤D.W_F := by
+  have w0 : 5242874≤ D.W_F := by
     have h := D.hWF_lo
-    change 5242875≤D.W_F+1 at h
+    change 5242875≤ D.W_F+1 at h
     omega
   have w : (wY:ℤ)=1048575 := by decide
   have qdeg := native_nonsquare_q_degree bn q qn q2 width On
@@ -103,19 +104,19 @@ theorem native_companion_bound6430 {D : KerD45Data}
     have dn := nz _ A.layer.den_ne
     rw [spatialDegree_mul A.layer.next_ne (pow_ne_zero _ dn),spatialDegree_pow dn,spatialDegree_algebraMap] at eq
     exact eq
-  have aCap : a≤t := by
+  have aCap : a≤ t := by
     have e := D.natDegree_gj_le 2
-    change (D.gj 2).natDegree≤D.W_F+1-5242875 at e
+    change (D.gj 2).natDegree≤ D.W_F+1-5242875 at e
     unfold a t
     omega
-  have hCap : h+2≤t := by
+  have hCap : h+2≤ t := by
     have e := D.natDegree_gj_le 1
-    change (D.gj 1).natDegree≤D.W_F+1-3145725 at e
+    change (D.gj 1).natDegree≤ D.W_F+1-3145725 at e
     unfold h t
     omega
   have ⟨Rn,Rlo⟩ := native_R_degree_lower_no_a_three s p0 bn p q r qn p2 q2 r2 R T Tn norm cap gateI
   have Rlo' : 524288+4*(D.n3:ℤ)≤ρ+k+3*l := Rlo
-  have poleLower : -spatialDegree (A.secondPhi B)≤pole := by
+  have poleLower : -spatialDegree (A.secondPhi B)≤ pole := by
     let Φ := extend (algebraMap K (AlgebraicClosure K)) (A.secondPhi B)
     rw [←spatialDegree_extend (algebraMap K (AlgebraicClosure K)) _ Φn]
     change -(((ratModel Φ).num.natDegree:ℤ)-(ratModel Φ).denom.natDegree)≤
@@ -126,14 +127,14 @@ theorem native_companion_bound6430 {D : KerD45Data}
     have h := A.second_phi_infinity B Tn Φn norm
     change 2097152-NativeAlphaData.bound4 D s-4*dz≤ -4*spatialDegree (A.secondPhi B) at h
     linarith only [h,poleLower]
-  have degreeBudget : 4*dz+2*d₂≤d₁ := A.second_layer_degree_lower B
+  have degreeBudget : 4*dz+2*d₂≤ d₁ := A.second_layer_degree_lower B
   have loss : (1048576+φ)-e= -spatialDegree (nativeShiftedQuotient s q r) := by
     unfold e E₀
     rw [spatialDegree_mul (nz _ qn) uN,spatialDegree_algebraMap,qdeg]
     ring
   have finite := native_alpha_nonzero_phi_signed_bounds6430 A B p0 bn qn r p2 q2 r2 Rn Tn Φn
     norm width cap primitive
-  have polar : e ≤ k ∨ e ≤ 2*a+4*ρ := by
+  have polar : (e ≤ k ∨ e ≤ 2*a+4*ρ) ∧ (2*a+4*ρ≤ k ∨ 2*a+4*ρ≤ e) := by
     let b := planeMap (C (Ndom.coeff 1))*(planeMap (D.gj 2))^2*R^4
     have cn' := nz _ (C_ne_zero.mpr locator_structure.2.1)
     have an := nz _ D.g2_ne_zero
@@ -147,16 +148,28 @@ theorem native_companion_bound6430 {D : KerD45Data}
       simp only [a,ρ,zero_add]
     have hd := spatialDegree_add_le (rel ▸ EN)
     rw [←rel,bdeg] at hd
-    exact le_max_iff.mp hd
+    have bn' : b≠0:=mul_ne_zero (mul_ne_zero cn' (pow_ne_zero 2 an)) (pow_ne_zero 4 Rn)
+    have rev : b=E₀+Kd := by
+      rw [rel,add_comm Kd b,add_assoc,CharTwo.add_self_eq_zero,add_zero]
+    have hr:=spatialDegree_add_le (rev ▸ bn')
+    rw [←rev,bdeg] at hr
+    exact ⟨le_max_iff.mp hd, (le_max_iff.mp hr).symm⟩
   have comp := native_shifted_degree_max s q r qn uN qdeg (native_r_wronskian_degree_cap s r r2)
-  have zCap : z ≤ t := by
+  have zCap : z ≤ a := by
     obtain ⟨g,gn,_,fact⟩ := B6407ExteriorHasse.denominator_factor (D.gj 2) D.g2_ne_zero
     have hdn : B6407ScaledShearPullback.denominator (D.gj 2) ≠ 0 :=
       fun h => D.g2_ne_zero (by simpa [h] using fact.symm)
     have hd := congrArg Polynomial.natDegree fact
     rw [Polynomial.natDegree_mul gn hdn] at hd
     unfold z
-    unfold a at aCap
+    unfold a
+    omega
+  have qcap : 2*φ+1≤ a+h := by
+    have dep : (D.gj 2*D.gj 1).derivative≠0 := by rw [←q2]; exact pow_ne_zero _ qn
+    have deg := natDegree_derivative_lt (fun z => dep (derivative_of_natDegree_zero z))
+    rw [←q2,natDegree_pow,natDegree_mul D.g2_ne_zero bn] at deg
+    change (q.natDegree:ℤ)=1048576+φ at qdeg
+    unfold a h
     omega
   have extra : (1048576+φ)-e+2*pole+d₁-2*d₂≤3*k+10*l-12*(D.n3:ℤ)+a-z := by
     rw [loss]
@@ -181,16 +194,16 @@ theorem native_companion_bound6430 {D : KerD45Data}
     omega
   obtain ⟨ts,ru⟩ := A.companion_T_degree39 B Rn Tn Φn norm large
   refine companion_projection6430 t l D.n3 z D.n0 D.n1 a h k e ε φ ρ d₁ dy dz d₂ dp fo
-    (NativeAlphaData.bound4 D s) pole (B6407H16Total.nativeExceptional D) (by positivity) (by unfold z; positivity) zCap (by positivity) (by positivity)
+    (NativeAlphaData.bound4 D s) pole (B6407H16Total.nativeExceptional D) (by positivity) (by unfold z; positivity) (zCap.trans aCap) zCap qcap (by positivity) (by positivity)
     (by positivity) (by simp [l]) (by unfold dz; positivity) (by unfold dy; positivity)
     aCap hCap (le_max_left _ _)
-    kcap phiCap fdeg poleBudget degreeBudget comp polar rfl
+    kcap phiCap fdeg poleBudget degreeBudget comp polar.1 polar.2 rfl
     (A.second_plane_degree_cap bn qn Rn p2 q2 width) Rlo' extra den ru short46 ?_
   by_cases Pzero : A.P=0
   · left
     have inf := A.second_phi_cross_zero_infinity B Pzero Φn bn qn r p2 q2 r2 width norm
     change -2*spatialDegree (A.secondPhi B)=2*(524288+d₁+dy)-e at inf
-    refine ⟨(A.second_phi_cross_zero B Pzero Φn).2.2.2,by linarith only [inf,poleLower],?_,?_,(total.2 Pzero).2.1,?_⟩
+    refine ⟨A.source_balance48 B bn Pzero,(A.second_phi_cross_zero B Pzero Φn).2.2.2,by linarith only [inf,poleLower],?_,?_,(total.2 Pzero).2.1,?_⟩
     · have f : -3*spatialDegree (nativeShiftedQuotient s q r)+18*pole+
           max (4*(D.n1:ℤ)) ((D.n1:ℤ)+3*z) ≤ 18*k+4*a+6*d₂+60*l-72*(D.n3:ℤ) :=
         finite.2.2 Pzero
@@ -255,7 +268,7 @@ theorem native_companion_bound6430 {D : KerD45Data}
       | quotient => exact Or.inr (Or.inr (Or.inl ⟨row,aux40⟩))
       | logarithm => exact Or.inr (Or.inr (Or.inr row))
   · right
-    have degP : 2*dp+d₁+1≤a+h := by
+    have degP : 2*dp+d₁+1≤ a+h := by
       have hb := A.first_cross_degree bn Pzero
       unfold a h dp d₁
       linarith only [hb]
