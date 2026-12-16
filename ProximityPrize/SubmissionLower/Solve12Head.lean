@@ -2,7 +2,7 @@ import ProximityPrize.SubmissionLower.HeadLedger85
 import ProximityPrize.SubmissionLower.Proof04
 
 /-!
-Head prices at orders 12110 and 13444. Each of the three volume formulae
+Head prices at orders 9058, 11197, 11809, 12301 and 12790. Each of the three volume formulae
 is converted to an integer numerator over the same denominator.
 -/
 set_option autoImplicit false
@@ -144,15 +144,15 @@ theorem R_eq (b j:ℕ):Proof04.R₀ b j = (r b j:ℝ)/34560/contactOrder87:=by
   unfold Proof04.R₀ Proof04.pol5Third
   rw [Represents.last_eq (repThird (graphDirection b j) (firstCap b j) (graphCap b j) lowerCap)] <;> rfl
 
-def denominator:ℤ:=1544357506832073828115776591583615488
+def denominator:ℤ:=48663437324603218363668322837842696231168
 def common (b j:ℕ):ℤ:=
-  601974994029511800450485209675922993945088*((b:ℤ)^2-1)*(b:ℤ)^2 + 203682797535926061307326115555590704988160000*y b j
+  18970630447633764949380608094371557373397850368*((b:ℤ)^2-1)*(b:ℤ)^2 + 6419571477845022278120962462566955742385930240000*y b j
 def first (b j:ℕ):ℤ:=
-  common b j + 17344982467300786761811044503602026360937500*z b j
+  common b j + 547261108681078881912213935586579310208560156250*z b j
 def second (b j:ℕ):ℤ:=
-  common b j + 68454244008865909011905203501584252928000000*z b j + (if 7 ≤ b then 66930000830534738988144630689804015625 else 74302801912940464984031082988746918750)*r b j
+  common b j + 2157417450339705694501115155727383779950592000000*z b j + (if 21 ≤ b then 2216836830363030440363535745175055786909375 else if 17 ≤ b then 2304962446983428935228812468969105236531250 else if 13 ≤ b then 2400994416152354926941283951290453341906250 else if 9 ≤ b then 2532226762556323955724713957380455793031250 else 3130199057224901670595012384719470469703125)*r b j
 def third (b j:ℕ):ℤ:=
-  common b j + 6371279068550446246096388740590530354400000*z b j
+  common b j + 200762024504261506593029575624245831691188400000*z b j
 
 def surcharge (_ : ℕ) : ℕ := 0
 
@@ -184,8 +184,8 @@ theorem numerator {b j:ℕ} (h:State b j) (hb:2 ≤ b) :
   rw [if_pos (And.intro hb hi)] at htest
   exact of_decide_eq_true htest
 
-def lam:ℝ:=262144*133500/179565
-def rho:ℝ:= (262144-133499:ℝ)/(179565-133499)
+def lam:ℝ:=262144*133500/179545
+def rho:ℝ:= (262144-133499:ℝ)/(179545-133499)
 def edge (b:ℕ):= ((b:ℝ)^2-1)*((b:ℝ)^2*(2*lam+1))
 def singular (b j:ℕ):=3*lam^2*Proof04.Y b j
 def g₁ (b j:ℕ):=Proof04.Z b j*rho^3*(133500:ℝ)^2
@@ -200,13 +200,15 @@ theorem first_eq (b j:ℕ) :
   push_cast
   ring
 
-theorem second_eq (b j:ℕ) (which : regime87.strong = decide (7 ≤ b)) :
+theorem second_eq (b j:ℕ) (which : regime87.tier = tier88 ( b)) :
     g₂ b j + singular b j + edge b = (second b j:ℝ)/(denominator:ℝ):=by
   unfold g₂ singular edge second common denominator lam
   rw [Y_eq,Z_eq,R_eq]
   unfold contactOrder87
   rw [which]
-  by_cases big:7 ≤ b <;> simp only [big,decide_true,decide_false,if_true,if_false,Bool.false_eq_true] <;> push_cast <;> ring
+  unfold tier88
+  split_ifs <;> try omega
+  all_goals norm_num <;> first | contradiction | (push_cast; ring)
 
 theorem third_eq (b j:ℕ) :
     g₃ b j + singular b j + edge b = (third b j:ℝ)/(denominator:ℝ):=by
@@ -215,7 +217,7 @@ theorem third_eq (b j:ℕ) :
   push_cast
   ring
 
-theorem bound {b j:ℕ} (h:State b j) (hb:2 ≤ b) (which : regime87.strong = decide (7 ≤ b)) :
+theorem bound {b j:ℕ} (h:State b j) (hb:2 ≤ b) (which : regime87.tier = tier88 ( b)) :
     max (g₁ b j) (g₂ b j) + singular b j + edge b <
       (price b j:ℝ) + (surcharge j:ℝ) + 1 ∧
     edge b + singular b j + max (g₃ b j) (g₂ b j) <

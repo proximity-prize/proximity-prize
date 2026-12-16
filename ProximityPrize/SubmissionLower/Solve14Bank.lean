@@ -60,10 +60,10 @@ structure Pair (Γ E:Labels) (s:Scalar) where
   h:Three
   nr:r ≠ 0
   nh:h ≠ 0
-  rb:r.totalDegree ≤ 194503300
-  rj:idx r ≤ 65780000
-  hb:h.totalDegree ≤ 346
-  hj:idx h ≤ 104
+  rb:r.totalDegree ≤ 163928000
+  rj:idx r ≤ 55430000
+  hb:h.totalDegree ≤ 586
+  hj:idx h ≤ 186
   contact: ∀ a ∈ Γ \ E,h ∉ mark3 (extend (s a)) → r ∈ mark3 (extend (s a)) ^ contactOrder87
 
 def Pair.u (A:Pair Γ E s):=Proof04.lowerProduct A.r A.h
@@ -73,10 +73,10 @@ theorem Pair.sharp_index (A:Pair Γ E s):idx A.u ≤ 141162598:=by
   exact (MvPolynomial.weightedTotalDegree_mul_le Fin.val _ _).trans
     ((Nat.add_le_add A.rj
       ((MvPolynomial.weightedTotalDegree_pow_le Fin.val A.h contactOrder87).trans
-        (Nat.mul_le_mul_left contactOrder87 A.hj))).trans (by rcases contactOrder87_cases with h87 | h87 <;> rw [h87] <;> decide))
+        (Nat.mul_le_mul_left contactOrder87 A.hj))).trans (by rcases contactOrder87_cases with h87 | h87 | h87 | h87 | h87 <;> rw [h87] <;> decide))
 
 theorem Pair.sizes (A:Pair Γ E s) :
-    A.u ≠ 0 ∧ A.u.totalDegree ≤ 199154924 ∧ idx A.u ≤ 67178178:=
+    A.u ≠ 0 ∧ A.u.totalDegree ≤ 171422940 ∧ idx A.u ≤ 57808942:=
   Proof04.lower_product_bounds A.nr A.nh A.rb A.rj A.hb A.hj
 
 theorem Pair.order (A:Pair Γ E s) {a:K} (ha:a ∈ Γ \ E) :
@@ -123,7 +123,7 @@ theorem Pair.through_iff (A:Pair Γ E s) {F:Row 4} {a:K} (ha:a ∈ Γ \ E) :
   ·
     unfold point sectionOf openCoord lifted derived
     have ho:=A.order ha
-    have hn:1 ≤ (contactOrder87:ℕ):=by rcases contactOrder87_cases with h87 | h87 <;> omega
+    have hn:1 ≤ (contactOrder87:ℕ):=by rcases contactOrder87_cases with h87 | h87 | h87 | h87 | h87 <;> omega
     generalize (contactOrder87:ℕ) = n at ho hn ⊢
     exact Proof04.marked_section hn hf hs ho
   rw [pairIdeal,sup_le_iff,Ideal.span_singleton_le_iff_mem,Ideal.span_singleton_le_iff_mem]
@@ -167,7 +167,7 @@ theorem Pair.geometry (A:Pair Γ E s) {F:Row 4} {q:Four}
   · unfold sectionOf openCoord lifted derived
     rw [Proof04.rowMap_lift,Proof04.rowMap_lift,Proof04.flow_eq]
     intro a ha
-    exact (h a ha).trans_eq (by unfold Proof04.R₀; rcases contactOrder87_cases with h87 | h87 <;> rw [h87] <;> norm_num <;> ring)
+    exact (h a ha).trans_eq (by unfold Proof04.R₀; rcases contactOrder87_cases with h87 | h87 | h87 | h87 | h87 <;> rw [h87] <;> norm_num <;> ring)
 
 end
 end Koala6979.Solve14

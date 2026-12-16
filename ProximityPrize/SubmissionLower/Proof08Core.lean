@@ -330,17 +330,18 @@ theorem certify {b j e p q r:ℕ}
   rw [show Part41.prefixMass d 0 = 0 by simp [Part41.prefixMass]] at a
   omega
 
-theorem row35:RowCheck 36 6 15 608 681 893:=by unfold RowCheck; decide
+theorem row35:RowCheck 37 6 15 588 660 869:=by unfold RowCheck; decide
 
 
 
-theorem row26:RowCheck 27 9 15 1013 1067 1191:=by unfold RowCheck; decide
-theorem row30:RowCheck 31 8 15 793 861 1037:=by unfold RowCheck; decide
-theorem row33:RowCheck 34 7 15 675 747 945:=by unfold RowCheck; decide
+theorem row26:RowCheck 29 9 17 912 970 1108:=by unfold RowCheck; decide
+theorem row30:RowCheck 32 8 15 760 828 1005:=by unfold RowCheck; decide
+theorem row33:RowCheck 35 7 15 651 722 918:=by unfold RowCheck; decide
 
 /-- A small table of sufficient delays, extended by dominance in b and j. -/
 def corner (b j:ℕ):ℕ:=
-  if (36 ≤ b ∧ 6 ≤ j) ∨ (34 ≤ b ∧ 7 ≤ j) ∨ (31 ≤ b ∧ 8 ≤ j) ∨ (27 ≤ b ∧ 9 ≤ j) then 15 else 0
+  if 29 ≤ b ∧ 9 ≤ j then 17 else
+  if (37 ≤ b ∧ 6 ≤ j) ∨ (35 ≤ b ∧ 7 ≤ j) ∨ (32 ≤ b ∧ 8 ≤ j) then 15 else 0
 
 /-- The bound holds for every length, including a truncated family of layers. -/
 theorem corner_le {b j n d:ℕ}
@@ -353,15 +354,16 @@ theorem corner_le {b j n d:ℕ}
       (Nat.mul_le_mul_right supportSize (by omega:d ≤ e-1)) _))
   unfold corner
   split
+  · rename_i h29
+    exact force 17 (certify row26 (by intros;omega) (by intros;omega) (early_caps h29.1 h29.2) n)
+  split
   · rename_i h35
-    rcases h35 with hh | hh | hh | hh
+    rcases h35 with hh | hh | hh
     · exact force 15 (certify row35 (by intros; omega) (by intros; omega)
         (early_caps hh.1 hh.2) n)
     · exact force 15 (certify row33 (by intros; omega) (by intros; omega)
         (early_caps hh.1 hh.2) n)
     · exact force 15 (certify row30 (by intros; omega) (by intros; omega)
-        (early_caps hh.1 hh.2) n)
-    · exact force 15 (certify row26 (by intros; omega) (by intros; omega)
         (early_caps hh.1 hh.2) n)
   · exact Nat.zero_le _
 
@@ -403,7 +405,7 @@ private theorem mass_split (n k:ℕ) :
 
 /-- For a legal early weight, inversion agrees in both directions with the
 truncated charge, even when k is so large that the charge on n vanishes. -/
-theorem delay_exact {n v k:ℕ} (hn:0 < n) (hv:v ≤ 72) :
+theorem delay_exact {n v k:ℕ} (hn:0 < n) (hv:v ≤ 73) :
     delay n v ≤ k ↔ 14 ≤ k ∧ 10*131^3*
       (n*(mass-k*supportSize) + v*(mass-14*supportSize)) ≤ 81*101794^5:=by
   rw [delay_iff hn,allowance_iff]
@@ -445,7 +447,7 @@ theorem delay_of_budget {α:Type*} [DecidableEq α] {s:Finset α} {a:α}
 
 /-- The full case uses v=0, the divided case v=22. The prefix case can
 use its exact v and omit the corner term when computing its residual box. -/
-def floor85 (j:ℕ):ℕ:=if 12 ≤ j then 15 else 14
+def floor85 (j:ℕ):ℕ:=if 9 ≤ j ∧ j≠11 then 15 else 14
 
 def certifiedDelay (b j v:ℕ):ℕ:=max (delay (b+5*j) v) (max (corner b j) (floor85 j))
 
@@ -798,7 +800,7 @@ theorem EarlySet.product {s:Finset (Jets F)} (hs:EarlySet U s) :
   · exact fun f hf => hs.early f hf i W hW
 
 theorem EarlySet.weight {s:Finset (Jets F)} (hs:EarlySet U s) (hu:Source U) :
-    (∑ f ∈ s,Part42.weight f) ≤ 72:=
+    (∑ f ∈ s,Part42.weight f) ≤ 73:=
   Part28.early_weight s Part42.weight (fun _ => 14)
     (delay_budget hu s id (fun _ => 14) (fun f hf => (hs.irr f hf).ne_zero)
       hs.rel hs.early) (fun _ _ => le_rfl)
@@ -814,11 +816,11 @@ theorem positive_weight (ht:0 < (shape4 f).t):0 < Part42.weight f:=by
   omega
 
 /-- No enumeration of the prime factors of a deep generator is needed.
-Maximize the integral weight, which is at most 72 by the budget. -/
+Maximize the integral weight, which is at most 73 by the budget. -/
 theorem early_product_exists (hu:Source U) :
     ∃ s:Finset (Jets F),EarlySet U s ∧ Complete U (∏ g ∈ s,g):=by
   classical
-  let A:= (range 73).filter fun n =>
+  let A:= (range 74).filter fun n =>
     ∃ s:Finset (Jets F),EarlySet U s ∧ (∑ g ∈ s,Part42.weight g) = n
   have mem {s:Finset (Jets F)} (hs:EarlySet U s) :
       (∑ g ∈ s,Part42.weight g) ∈ A:=
@@ -862,7 +864,7 @@ theorem early_product_exists (hu:Source U) :
 
 /-- A single early divisor also satisfies the sharp weight limit. -/
 theorem early_weight (hu:Source U) (hE:E ≠ 0) (he:ByDelay U E 14) :
-    Part42.weight E ≤ 72:=by
+    Part42.weight E ≤ 73:=by
   have h:=delay_budget hu ({()}:Finset Unit) (fun _ => E) (fun _ => 14)
     (fun _ _ => hE) (by simp) (fun _ _ => he)
   simpa using Part28.early_weight {()} (fun _ => Part42.weight E) (fun _ => 14)
@@ -1010,7 +1012,7 @@ theorem Retained.direct (R:Retained U E D)
     (hv:v ≤ Part42.weight E) (hlo:10 < e)
     (hup:e ≤ certifiedDelay (shape4 f).b (shape4 f).j v)
     {u cost:ℕ}
-    (hcost:u * B_A (Part41.chart (shape4 f)) (Part41.ch (shape4 f))
+    (hcost:u * B_A (Part41.chart (shape4 f)) (shape4 f)
       (Part41.clip (Part41.residual (shape4 E) (e-14))) ≤ (e-3)*cost) :
     Part41.DirectInput D u f cost:=by
   by_cases h: ∀ i ∈ D.T,f ∉ D.P i

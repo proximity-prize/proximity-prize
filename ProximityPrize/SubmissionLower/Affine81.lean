@@ -37,14 +37,14 @@ def affineCap (k : Fin 5) : ℕ :=
 
 def affineFeeOf (k : Fin 5) : ℕ :=
   match k with
-  | ⟨0, _⟩ => 2373619665557988
-  | ⟨1, _⟩ => 2511188332261817
-  | ⟨2, _⟩ => 2652632052408623
-  | ⟨3, _⟩ => 2511188332261817
-  | ⟨4, _⟩ => 2652632052408623
+  | ⟨0, _⟩ => 2384783938755339
+  | ⟨1, _⟩ => 2522999677596366
+  | ⟨2, _⟩ => 2665108697263869
+  | ⟨3, _⟩ => 2522999677596366
+  | ⟨4, _⟩ => 2665108697263869
 
 theorem affine_roots_k (k : Fin 5) {u deleted} {M : Model u deleted} {Γ T : Finset K}
-    (F : Family M Γ) (sub : T ⊆ Γ) (hi : M.overhead.toNat ≤ 2559)
+    (F : Family M Γ) (sub : T ⊆ Γ) (hi : M.overhead.toNat ≤ 2599)
     {G : Jet} (prime : Prime G) (slope : G.natDegree = 1) (affine : jetDegree G = 1)
     (width : seedDegree G ≤ affineCap k) (roots : ∀ γ ∈ T, jetAt G (M.label γ) (F.scalar γ) = 0) :
     T.card ≤ affineFeeOf k := by
@@ -63,9 +63,9 @@ theorem affine_roots_k (k : Fin 5) {u deleted} {M : Model u deleted} {Γ T : Fin
     intro m hm
     rw [← Finsupp.degree_eq_weight_one]
     exact (MvPolynomial.le_totalDegree hm).trans ((K1_14_2_2_2_1.seedDegree_le G (affineCap k)).mp width j i)
-  have hle := price_floor_tight F sub N gp (deg.trans affine) (affineCap k) cap (by fin_cases k <;> decide) 133630
+  have hle := price_floor_tight F sub N gp (deg.trans affine) (affineCap k) cap (by fin_cases k <;> decide) 133670
     (by omega) (by decide) (by decide) (by decide) own
-  have hfee : tightAffineFee 179565 133630 (affineCap k) ≤ affineFeeOf k := by fin_cases k <;> decide +kernel
+  have hfee : tightAffineFee 179545 133670 (affineCap k) ≤ affineFeeOf k := by fin_cases k <;> decide +kernel
   exact hle.trans hfee
 
 end

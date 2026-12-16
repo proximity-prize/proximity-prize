@@ -452,6 +452,169 @@ theorem axes_map {P Q:V → Prop} (h: ∀ x,P x → Q x) (k:axes P):axes Q:=
 
 variable {p q:Shape} {c d e:BentCap}
 
+def Wide (x:Shape) := x.j ≤ 2*x.b+x.t ∧ 3*x.t ≤ x.j
+abbrev v2:V:=(1,2,0,0)
+abbrev v3:V:=(1,3,1,0)
+def wideP (P:V → Prop):= P r0 ∧ P r1 ∧ P v2 ∧ P v3
+
+theorem wideMap {P Q:V → Prop} (h: ∀ x,P x → Q x) (k:wideP P):wideP Q:=
+  ⟨h _ k.1,h _ k.2.1,h _ k.2.2.1,h _ k.2.2.2⟩
+
+theorem wideFace (h:Ad f) {x:Shape} (hx:Wide x)
+    (test:wideP (fun y => Good (f y))):Good (f (vec (x,0))):=by
+  obtain ⟨a,b,c,d⟩:=test
+  let k:=min (x.b-x.t) (x.j-3*x.t)
+  have he: (x.b-x.t-k) • r0 + (2*k-(x.j-3*x.t)) • r1 +
+      (x.j-3*x.t-k) • v2 + x.t • v3 = vec (x,0):=by
+    simp only [k,r0,r1,v2,v3,vec,scaled,Prod.mk_add_mk,Prod.mk.injEq,Wide] at *
+    omega
+  rw [← he]
+  exact four h _ _ _ _ a b c d _ _ _ _
+
+private theorem wideTest030:row r0 r3 r0:=by
+  simp only [row,rays,plain,Good]
+  decide +kernel
+private theorem wideTest031:row r0 r3 (0,1,0,0):=by
+  simp only [row,rays,plain,Good]
+  decide +kernel
+private theorem wideTest032:row r0 r3 (0,0,1,0):=by
+  simp only [row,rays,plain,Good]
+  decide +kernel
+private theorem wideTest033:row r0 r3 (0,0,0,1):=by
+  simp only [row,rays,plain,Good]
+  decide +kernel
+private theorem wideTest130:row r1 r3 r0:=by
+  simp only [row,rays,plain,Good]
+  decide +kernel
+private theorem wideTest131:row r1 r3 (0,1,0,0):=by
+  simp only [row,rays,plain,Good]
+  decide +kernel
+private theorem wideTest132:row r1 r3 (0,0,1,0):=by
+  simp only [row,rays,plain,Good]
+  decide +kernel
+private theorem wideTest133:row r1 r3 (0,0,0,1):=by
+  simp only [row,rays,plain,Good]
+  decide +kernel
+private theorem wideTest200:row v2 r0 r0:=by
+  simp only [row,rays,plain,Good]
+  decide +kernel
+private theorem wideTest201:row v2 r0 (0,1,0,0):=by
+  simp only [row,rays,plain,Good]
+  decide +kernel
+private theorem wideTest202:row v2 r0 (0,0,1,0):=by
+  simp only [row,rays,plain,Good]
+  decide +kernel
+private theorem wideTest203:row v2 r0 (0,0,0,1):=by
+  simp only [row,rays,plain,Good]
+  decide +kernel
+private theorem wideTest210:row v2 r1 r0:=by
+  simp only [row,rays,plain,Good]
+  decide +kernel
+private theorem wideTest211:row v2 r1 (0,1,0,0):=by
+  simp only [row,rays,plain,Good]
+  decide +kernel
+private theorem wideTest212:row v2 r1 (0,0,1,0):=by
+  simp only [row,rays,plain,Good]
+  decide +kernel
+private theorem wideTest213:row v2 r1 (0,0,0,1):=by
+  simp only [row,rays,plain,Good]
+  decide +kernel
+private theorem wideTest220:row v2 r2 r0:=by
+  simp only [row,rays,plain,Good]
+  decide +kernel
+private theorem wideTest221:row v2 r2 (0,1,0,0):=by
+  simp only [row,rays,plain,Good]
+  decide +kernel
+private theorem wideTest222:row v2 r2 (0,0,1,0):=by
+  simp only [row,rays,plain,Good]
+  decide +kernel
+private theorem wideTest223:row v2 r2 (0,0,0,1):=by
+  simp only [row,rays,plain,Good]
+  decide +kernel
+private theorem wideTest230:row v2 r3 r0:=by
+  simp only [row,rays,plain,Good]
+  decide +kernel
+private theorem wideTest231:row v2 r3 (0,1,0,0):=by
+  simp only [row,rays,plain,Good]
+  decide +kernel
+private theorem wideTest232:row v2 r3 (0,0,1,0):=by
+  simp only [row,rays,plain,Good]
+  decide +kernel
+private theorem wideTest233:row v2 r3 (0,0,0,1):=by
+  simp only [row,rays,plain,Good]
+  decide +kernel
+private theorem wideTest300:row v3 r0 r0:=by
+  simp only [row,rays,plain,Good]
+  decide +kernel
+private theorem wideTest301:row v3 r0 (0,1,0,0):=by
+  simp only [row,rays,plain,Good]
+  decide +kernel
+private theorem wideTest302:row v3 r0 (0,0,1,0):=by
+  simp only [row,rays,plain,Good]
+  decide +kernel
+private theorem wideTest303:row v3 r0 (0,0,0,1):=by
+  simp only [row,rays,plain,Good]
+  decide +kernel
+private theorem wideTest310:row v3 r1 r0:=by
+  simp only [row,rays,plain,Good]
+  decide +kernel
+private theorem wideTest311:row v3 r1 (0,1,0,0):=by
+  simp only [row,rays,plain,Good]
+  decide +kernel
+private theorem wideTest312:row v3 r1 (0,0,1,0):=by
+  simp only [row,rays,plain,Good]
+  decide +kernel
+private theorem wideTest313:row v3 r1 (0,0,0,1):=by
+  simp only [row,rays,plain,Good]
+  decide +kernel
+private theorem wideTest320:row v3 r2 r0:=by
+  simp only [row,rays,plain,Good]
+  decide +kernel
+private theorem wideTest321:row v3 r2 (0,1,0,0):=by
+  simp only [row,rays,plain,Good]
+  decide +kernel
+private theorem wideTest322:row v3 r2 (0,0,1,0):=by
+  simp only [row,rays,plain,Good]
+  decide +kernel
+private theorem wideTest323:row v3 r2 (0,0,0,1):=by
+  simp only [row,rays,plain,Good]
+  decide +kernel
+private theorem wideTest330:row v3 r3 r0:=by
+  simp only [row,rays,plain,Good]
+  decide +kernel
+private theorem wideTest331:row v3 r3 (0,1,0,0):=by
+  simp only [row,rays,plain,Good]
+  decide +kernel
+private theorem wideTest332:row v3 r3 (0,0,1,0):=by
+  simp only [row,rays,plain,Good]
+  decide +kernel
+private theorem wideTest333:row v3 r3 (0,0,0,1):=by
+  simp only [row,rays,plain,Good]
+  decide +kernel
+
+theorem wideGrid:wideP (fun a => rays (fun b => axes (fun c => row a b c))):=
+  ⟨⟨⟨⟨test000,test001,test002,test003⟩,⟨test010,test011,test012,test013⟩,⟨test020,test021,test022,test023⟩⟩,⟨wideTest030,wideTest031,wideTest032,wideTest033⟩⟩,
+    ⟨⟨⟨test100,test101,test102,test103⟩,⟨test110,test111,test112,test113⟩,⟨test120,test121,test122,test123⟩⟩,⟨wideTest130,wideTest131,wideTest132,wideTest133⟩⟩,
+    ⟨⟨⟨wideTest200,wideTest201,wideTest202,wideTest203⟩,⟨wideTest210,wideTest211,wideTest212,wideTest213⟩,⟨wideTest220,wideTest221,wideTest222,wideTest223⟩⟩,⟨wideTest230,wideTest231,wideTest232,wideTest233⟩⟩,
+    ⟨⟨⟨wideTest300,wideTest301,wideTest302,wideTest303⟩,⟨wideTest310,wideTest311,wideTest312,wideTest313⟩,⟨wideTest320,wideTest321,wideTest322,wideTest323⟩⟩,⟨wideTest330,wideTest331,wideTest332,wideTest333⟩⟩⟩
+
+theorem widePos (hp:Wide p) {q:BentCap} (hq:Chamber q)
+    (x:V) (hd:Chamber d) (he:Chamber e) :
+    Good (five (vec (p,0)) (vec q) x (vec d) (vec e)):=by
+  refine wideFace (f:=fun a => five a (vec q) x (vec d) (vec e))
+    (fun _ _ => add1 _ _ _ _ _ _) hp (wideMap ?_ wideGrid)
+  intro a ha
+  refine cone (f:=fun b => five a b x (vec d) (vec e))
+    (fun _ _ => add2 _ _ _ _ _ _) hq (rays_map ?_ ha)
+  intro b hb
+  refine orthant (f:=fun c => five a b c (vec d) (vec e))
+    (fun _ _ => add3 _ _ _ _ _ _) x (axes_map ?_ hb)
+  intro u hu
+  refine cone (f:=fun t => five a b u t (vec e))
+    (fun _ _ => add4 _ _ _ _ _ _) hd (rays_map ?_ hu)
+  intro t ht
+  exact cone (f:=fun y => five a b u t y) (fun _ _ => add5 _ _ _ _ _ _) he ht
+
 theorem positive (hp:p.j ≤ p.b ∧ 3*p.t ≤ p.j) (hq:q.j ≤ q.b ∧ 3*q.t ≤ q.j)
     (x:V) (hd:Chamber d) (he:Chamber e) :
     Good (five (vec (p,0)) (vec (q,0)) x (vec d) (vec e)):=by
@@ -505,6 +668,46 @@ theorem mono {c' d' e' :BentCap}
       rw [swap (vec d') x,swap (vec c') x]
       exact (positive hp hq x hc' hd').1
 
+theorem mono89 {c' d' e' :BentCap}
+    (hp:Wide p) (hq:q.j ≤ q.b ∧ 3*q.t ≤ q.j)
+    (hd:Chamber d) (he:Chamber e) (hc' :Chamber c') (hd' :Chamber d')
+    (h₁:Below c c') (h₂:Below d d') (h₃:Below e e') :
+    ambientMixZ (p,0) (q,0) c d e ≤ ambientMixZ (p,0) (q,0) c' d' e' :=by
+  rw [expand,expand]
+  let a:=vec (p,0)
+  let b:=vec (q,0)
+  calc
+    _ ≤ five a b (vec c') (vec d) (vec e):=by
+      obtain ⟨x,hx⟩:=h₁.gain
+      rw [hx,add3]
+      exact le_add_of_nonneg_right (widePos hp (q:=(q,0)) ⟨hq.1,hq.2,Nat.zero_le _⟩ x hd he).1
+    _ ≤ five a b (vec c') (vec d') (vec e):=by
+      obtain ⟨x,hx⟩:=h₂.gain
+      rw [hx,add4]
+      apply le_add_of_nonneg_right
+      unfold five
+      rw [swap (vec c') x]
+      exact (widePos hp (q:=(q,0)) ⟨hq.1,hq.2,Nat.zero_le _⟩ x hc' he).1
+    _ ≤ _:=by
+      obtain ⟨x,hx⟩:=h₃.gain
+      rw [hx,add5]
+      apply le_add_of_nonneg_right
+      unfold five
+      rw [swap (vec d') x,swap (vec c') x]
+      exact (widePos hp (q:=(q,0)) ⟨hq.1,hq.2,Nat.zero_le _⟩ x hc' hd').1
+
+theorem right89 {q' :Shape} (hp:Wide p) (hq:InBox q q')
+    (hc:Chamber c) (hd:Chamber d) (he:Chamber e) :
+    ambientMixZ (p,0) (q,0) c d e ≤ ambientMixZ (p,0) (q',0) c d e :=by
+  rw [expand,expand]
+  have hb:Below (q,0) (q',0):=⟨hq,le_rfl⟩
+  obtain ⟨x,hx⟩:=hb.gain
+  rw [hx,add2]
+  apply le_add_of_nonneg_right
+  unfold five
+  rw [swap x (vec c)]
+  exact (widePos hp hc x hd he).1
+
 end Polar
 
 def Valid (g:Shape):=g.j ≤ g.b ∧ 1 ≤ g.t ∧ 3*g.t+3 ≤ g.j
@@ -548,6 +751,46 @@ theorem price_multiple {g p q:Shape} (hg:Valid g) (hp:Ok p) (hq:Ok q) :
   rw [ambientMix_eq_toNat,Polar.expand]
   unfold Polar.Good at h
   omega
+
+theorem price_mono89 {g g' p q:Shape} (hg:Valid g) (hg' :Valid g')
+    (hp:Polar.Wide p) (hq:Ok q) (h:InBox g g'):B_A g p q ≤ B_A g' p q:=by
+  have hgph:Polar.Below (bentGraph77 g) (bentGraph77 g'):=
+    ⟨⟨max_le_max h.1 (Nat.succ_le_succ h.2.1),Nat.succ_le_succ h.2.1,
+      Nat.succ_le_succ h.2.2⟩,le_rfl⟩
+  have hl (k:ℕ):Polar.Below (bentLift77 k g) (bentLift77 k g'):=by
+    have hb:=Nat.mul_le_mul_left k (Nat.sub_le_sub_right h.1 1)
+    have hj:=Nat.mul_le_mul_left k (Nat.sub_le_sub_right h.2.1 2)
+    have ht:=Nat.add_le_add_left (Nat.mul_le_mul_left k h.2.2) 2
+    exact ⟨⟨Nat.add_le_add_left hb 1,Nat.add_le_add_left hj 4,ht⟩,
+      min_le_min le_rfl (Nat.div_le_div_right ht)⟩
+  unfold B_A
+  rw [ambientMix_eq_toNat,ambientMix_eq_toNat]
+  refine Int.toNat_le_toNat (Polar.mono89 hp hq ?_ ?_ ?_ ?_ hgph (hl _) (hl _))
+  · exact Contact83Low48BentSupport.lifted_chamber hg.1 hg.2.2 (by decide)
+  · exact Contact83Low48BentSupport.lifted_chamber hg.1 hg.2.2 (by decide)
+  · exact Contact83Low48BentSupport.graph_chamber hg'.2.1 hg'.2.2
+  · exact Contact83Low48BentSupport.lifted_chamber hg'.1 hg'.2.2 (by decide)
+
+theorem price_multiple89 {g p q:Shape} (hg:Valid g) (hp:Polar.Wide p) (hq:Ok q) :
+    B_A g p q % 480 = 0:=by
+  have h:=Polar.widePos (p:=p) (q:=(q,0)) hp ⟨hq.1,hq.2,Nat.zero_le _⟩ (Polar.vec (bentGraph77 g))
+    (d:=bentLift77 (K1_13.taylorLength-4) g)
+    (e:=bentLift77 (K1_13.taylorLength-3) g)
+    (Contact83Low48BentSupport.lifted_chamber hg.1 hg.2.2 (by decide))
+    (Contact83Low48BentSupport.lifted_chamber hg.1 hg.2.2 (by decide))
+  unfold B_A
+  rw [ambientMix_eq_toNat,Polar.expand]
+  unfold Polar.Good at h
+  omega
+
+theorem price_right89 {g p q q':Shape} (hg:Valid g) (hp:Polar.Wide p) (h:InBox q q') :
+    B_A g p q ≤ B_A g p q' := by
+  unfold B_A
+  rw [ambientMix_eq_toNat,ambientMix_eq_toNat]
+  refine Int.toNat_le_toNat (Polar.right89 hp h ?_ ?_ ?_)
+  · exact Contact83Low48BentSupport.graph_chamber hg.2.1 hg.2.2
+  · exact Contact83Low48BentSupport.lifted_chamber hg.1 hg.2.2 (by decide)
+  · exact Contact83Low48BentSupport.lifted_chamber hg.1 hg.2.2 (by decide)
 
 end
 end Koala6979.Solve12

@@ -879,22 +879,22 @@ set_option autoImplicit false
 
 namespace Research6969.JointRouted
 
-theorem ordWeight_eq (d r : ℕ) (hd : d < 179565) :
+theorem ordWeight_eq (d r : ℕ) (hd : d < 179545) :
     ordWeight d r =
-      (((2 * 262144 * d * r * (179565 - d) + (262144 - d) * 179565 : ℕ)) + 179565 * (179565 - d) - 1) /
-        (179565 * (179565 - d)) + 4 := by
+      (((2 * 262144 * d * r * (179545 - d) + (262144 - d) * 179545 : ℕ)) + 179545 * (179545 - d) - 1) /
+        (179545 * (179545 - d)) + 4 := by
   unfold ordWeight
   rw [show Fintype.card K1.I = 262144 from Fintype.card_fin (2^18)]
   unfold Research6969.MarkedAdaptive.price
-  have hy : ((179565 - d : ℕ) : ℚ) ≠ 0 := by
-    have : 0 < 179565 - d := by omega
+  have hy : ((179545 - d : ℕ) : ℚ) ≠ 0 := by
+    have : 0 < 179545 - d := by omega
     exact_mod_cast this.ne'
-  have : (2 * ((262144 : ℕ) : ℚ) * d / (179565 : ℕ) * r + ((262144 - d : ℕ) : ℚ) / ((179565 - d : ℕ) : ℚ)) =
-      ((2 * 262144 * d * r * (179565 - d) + (262144 - d) * 179565 : ℕ) : ℚ) / ((179565 * (179565 - d) : ℕ) : ℚ) := by
+  have : (2 * ((262144 : ℕ) : ℚ) * d / (179545 : ℕ) * r + ((262144 - d : ℕ) : ℚ) / ((179545 - d : ℕ) : ℚ)) =
+      ((2 * 262144 * d * r * (179545 - d) + (262144 - d) * 179545 : ℕ) : ℚ) / ((179545 * (179545 - d) : ℕ) : ℚ) := by
     push_cast
     field_simp
     ring
-  have hpos : 0 < 179565 * (179565 - d) := Nat.mul_pos (by norm_num) (by omega)
+  have hpos : 0 < 179545 * (179545 - d) := Nat.mul_pos (by norm_num) (by omega)
   rw [this, natCeil_div _ _ hpos]
 
 end Research6969.JointRouted
@@ -906,16 +906,16 @@ open Research6969
 lemma (instead of unfolding `Exit.extra` and letting the kernel evaluate `Nat.ceil` over
 `Fintype.card K1.I`) avoids a 14 s kernel evaluation per use. -/
 theorem extra_eq (x : Exit) (band : Prefix6969Main.Band) (rp : Prefix6969Rescue.EarlyPrice)
-    (hd : 131071 + band.last < 179565) :
+    (hd : 131071 + band.last < 179545) :
     x.extra band rp =
       if x.marked then
         (JointLedger.coefficient x.rDegree - rp.credit 1) * x.rWidth + 2 * x.rDegree ^ 2
       else
-        (((2 * 262144 * (131071 + band.last) * rp.seed + 179565 - 1) / 179565 + 4) ^ 2 - rp.credit 0) * x.rDegree +
-          (2 * ((2 * 262144 * (131071 + band.last) * rp.seed + 179565 - 1) / 179565 + 4) *
-              ((((2 * 262144 * (131071 + band.last) * (rp.degree - 1) * (179565 - (131071 + band.last)) +
-                  (262144 - (131071 + band.last)) * 179565 : ℕ)) + 179565 * (179565 - (131071 + band.last)) - 1) /
-                (179565 * (179565 - (131071 + band.last))) + 4) - rp.credit 1) * x.rWidth := by
+        (((2 * 262144 * (131071 + band.last) * rp.seed + 179545 - 1) / 179545 + 4) ^ 2 - rp.credit 0) * x.rDegree +
+          (2 * ((2 * 262144 * (131071 + band.last) * rp.seed + 179545 - 1) / 179545 + 4) *
+              ((((2 * 262144 * (131071 + band.last) * (rp.degree - 1) * (179545 - (131071 + band.last)) +
+                  (262144 - (131071 + band.last)) * 179545 : ℕ)) + 179545 * (179545 - (131071 + band.last)) - 1) /
+                (179545 * (179545 - (131071 + band.last))) + 4) - rp.credit 1) * x.rWidth := by
   unfold Exit.extra
   dsimp only
   rw [JointRouted.seedWeight_eq, JointRouted.ordWeight_eq _ _ hd]

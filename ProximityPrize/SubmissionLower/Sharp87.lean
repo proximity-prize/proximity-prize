@@ -113,12 +113,12 @@ theorem iv_top (f:GenericRow) : 3*sd f ≤ f.weightedTotalDegree iv :=
   (Nat.le_add_left _ _).trans (coeff_iv f _ le_rfl)
 
 theorem index_bound {f g:GenericRow} (hf:f.weightedTotalDegree iv ≤ 12)
-    (hg:g.weightedTotalDegree iv ≤ 15) (hg':sd g ≤ 3) :
-    (res f g).weightedTotalDegree Fin.val ≤ 60 := by
-  have hv := resultant_weight Fin.val 3 (asPoly f) (asPoly g) (sd f) (sd g) 12 15
+    (hg:g.weightedTotalDegree iv ≤ 40) (hg':sd g ≤ 8) :
+    (res f g).weightedTotalDegree Fin.val ≤ 160 := by
+  have hv := resultant_weight Fin.val 3 (asPoly f) (asPoly g) (sd f) (sd g) 12 40
     (fun i hi => (coeff_iv f i hi).trans hf) (fun i hi => (coeff_iv g i hi).trans hg)
   have ht := iv_top f
-  change (res f g).weightedTotalDegree Fin.val + 3*(sd f*sd g) ≤ sd g * 12 + sd f * 15 at hv
+  change (res f g).weightedTotalDegree Fin.val + 3*(sd f*sd g) ≤ sd g * 12 + sd f * 40 at hv
   have h : sd f ≤ 4 := by omega
   interval_cases hd:sd f <;> omega
 

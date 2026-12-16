@@ -1,7 +1,7 @@
 import ProximityPrize.SubmissionLower.MidGlue
 
 /-!
-Nine seed intervals for the first exceptional divisor at heights 2560 through 2934.
+Nine seed intervals for the first exceptional divisor at heights 2600 through 2983.
 There are two quadratic intervals, three cubic intervals and one for each
 degree from four through seven. Each pair of avoiding banks charges the loss
 at the lower seed endpoint. The first bank has reserve zero. The order of
@@ -78,26 +78,26 @@ private theorem ok1920:BankOK r1920:=
   checked r1920 rfl rfl rfl rfl rfl (by decide) (by decide) (by decide +kernel)
     (by decide) (MiscMom.moment_of_fast _ _ _ (by decide +kernel))
 
-theorem q30:Avoid 3 28 (withSeeds r990 16974) 0:=by
-  refine avoid_of_loss 4842261337281102 (withSeeds_ok ok990 _) (by decide)
+theorem q30:Avoid 3 28 (withSeeds r990 16288) 0:=by
+  refine avoid_of_loss 4401664863139404 (withSeeds_ok ok990 _) (by decide)
     (by decide +kernel) ?_
   intro h lo hi
   norm_num [withSeeds,r990,WidthGuard,cutoffCount,debit,triangle,fullVolume] <;> omega
 
-theorem t30:Avoid 3 28 (withSeeds r1920 33402) 9:=by
-  refine avoid_of_loss 137650036460121990 (withSeeds_ok ok1920 _) (by decide)
+theorem t30:Avoid 3 28 (withSeeds r1920 32527) 9:=by
+  refine avoid_of_loss 129479935951814490 (withSeeds_ok ok1920 _) (by decide)
     (by decide +kernel) ?_
   intro h lo hi
   norm_num [withSeeds,r1920,WidthGuard,cutoffCount,debit,triangle,fullVolume] <;> omega
 
-theorem q31:Avoid 3 31 (withSeeds r1000 13599) 0:=by
-  refine avoid_of_loss 2782421068770580 (withSeeds_ok ok1000 _) (by decide)
+theorem q31:Avoid 3 30 (withSeeds r1000 12543) 0:=by
+  refine avoid_of_loss 2318705146610500 (withSeeds_ok ok1000 _) (by decide)
     (by decide +kernel) ?_
   intro h lo hi
   norm_num [withSeeds,r1000,WidthGuard,cutoffCount,debit,triangle,fullVolume] <;> omega
 
-theorem t31:Avoid 3 31 (withSeeds r1800 31500) 10:=by
-  refine avoid_of_loss 95591752201438615 (withSeeds_ok ok1800 _) (by decide)
+theorem t31:Avoid 3 30 (withSeeds r1800 27733) 10:=by
+  refine avoid_of_loss 71733507884157255 (withSeeds_ok ok1800 _) (by decide)
     (by decide +kernel) ?_
   intro h lo hi
   norm_num [withSeeds,r1800,WidthGuard,cutoffCount,debit,triangle,fullVolume] <;> omega
@@ -114,14 +114,14 @@ theorem t47:Avoid 3 47 (withSeeds r800 10400) 10:=by
   intro h lo hi
   norm_num [withSeeds,r800,WidthGuard,cutoffCount,debit,triangle,fullVolume] <;> omega
 
-theorem q23:Avoid 4 23 (withSeeds r600 19473) 0:=by
-  refine avoid_of_loss 1489323923356269 (withSeeds_ok ok600 _) (by decide)
+theorem q23:Avoid 4 22 (withSeeds r600 15129) 0:=by
+  refine avoid_of_loss 874670321941689 (withSeeds_ok ok600 _) (by decide)
     (by decide +kernel) ?_
   intro h lo hi
   norm_num [withSeeds,r600,WidthGuard,cutoffCount,debit,triangle,fullVolume] <;> omega
 
-theorem t23:Avoid 4 23 (withSeeds r1400 35000) 11:=by
-  refine avoid_of_loss 59138144251193469 (withSeeds_ok ok1400 _) (by decide)
+theorem t23:Avoid 4 22 (withSeeds r1400 31287) 11:=by
+  refine avoid_of_loss 46750499981940139 (withSeeds_ok ok1400 _) (by decide)
     (by decide +kernel) ?_
   intro h lo hi
   norm_num [withSeeds,r1400,WidthGuard,cutoffCount,debit,triangle,fullVolume] <;> omega
@@ -138,26 +138,26 @@ theorem t20:Avoid 5 19 (withSeeds r800 24800) 10:=by
   intro h lo hi
   norm_num [withSeeds,r800,WidthGuard,cutoffCount,debit,triangle,fullVolume] <;> omega
 
-theorem q17:Avoid 6 17 (withSeeds r600 7935) 0:=by
-  refine avoid_of_loss 183761644529421 (withSeeds_ok ok600 _) (by decide)
+theorem q17:Avoid 6 16 (withSeeds r600 7935) 0:=by
+  refine avoid_of_loss 185587440500112 (withSeeds_ok ok600 _) (by decide)
     (by decide +kernel) ?_
   intro h lo hi
   norm_num [withSeeds,r600,WidthGuard,cutoffCount,debit,triangle,fullVolume] <;> omega
 
-theorem t17:Avoid 6 17 (withSeeds r600 16350) 9:=by
-  refine avoid_of_loss 850095757049211 (withSeeds_ok ok600 _) (by decide)
+theorem t17:Avoid 6 16 (withSeeds r600 16350) 9:=by
+  refine avoid_of_loss 854132291582352 (withSeeds_ok ok600 _) (by decide)
     (by decide +kernel) ?_
   intro h lo hi
   norm_num [withSeeds,r600,WidthGuard,cutoffCount,debit,triangle,fullVolume] <;> omega
 
-theorem q15:Avoid 7 15 (withSeeds r600 6793) 0:=by
-  refine avoid_of_loss 121458495714825 (withSeeds_ok ok600 _) (by decide)
+theorem q15:Avoid 7 14 (withSeeds r600 6525) 0:=by
+  refine avoid_of_loss 112550826989634 (withSeeds_ok ok600 _) (by decide)
     (by decide +kernel) ?_
   intro h lo hi
   norm_num [withSeeds,r600,WidthGuard,cutoffCount,debit,triangle,fullVolume] <;> omega
 
-theorem t15:Avoid 7 15 (withSeeds r600 15600) 13:=by
-  refine avoid_of_loss 697505259192535 (withSeeds_ok ok600 _) (by decide)
+theorem t15:Avoid 7 14 (withSeeds r600 13923) 13:=by
+  refine avoid_of_loss 553954756338834 (withSeeds_ok ok600 _) (by decide)
     (by decide +kernel) ?_
   intro h lo hi
   norm_num [withSeeds,r600,WidthGuard,cutoffCount,debit,triangle,fullVolume] <;> omega

@@ -22,9 +22,9 @@ open Koala6978.Jet4.Subcase2bCore (B_A)
 
 namespace Packs
 
-def Ray (a:Shape):Prop:=a = ⟨1,0,0⟩ ∨ a = ⟨1,1,0⟩ ∨ a = ⟨3,3,1⟩
+def Ray (a:Shape):Prop:=a = ⟨1,0,0⟩ ∨ a = ⟨1,2,0⟩ ∨ a = ⟨1,3,1⟩
 
-def Three (P:Shape → Prop):=P ⟨1,0,0⟩ ∧ P ⟨1,1,0⟩ ∧ P ⟨3,3,1⟩
+def Three (P:Shape → Prop):=P ⟨1,0,0⟩ ∧ P ⟨1,2,0⟩ ∧ P ⟨1,3,1⟩
 
 theorem Three.atRay {P:Shape → Prop} (h:Three P) {a:Shape} (ha:Ray a):P a:=by
   rcases ha with rfl | rfl | rfl
@@ -32,7 +32,7 @@ theorem Three.atRay {P:Shape → Prop} (h:Three P) {a:Shape} (ha:Ray a):P a:=by
   · exact h.2.1
   · exact h.2.2
 
-theorem Ray.ok {a:Shape} (ha:Ray a):Ok a:=by
+theorem Ray.ok {a:Shape} (ha:Ray a):Polar.Wide a:=by
   rcases ha with rfl | rfl | rfl <;> exact ⟨by decide,by decide⟩
 
 def bound (r:Shape) (b j:ℕ) (a:Shape):=
@@ -49,7 +49,7 @@ theorem below (hx:Eligible r x) (hb:x.b ≤ b) (hj:x.j ≤ j) (ha:Ray a) :
   rw [← naturalCost_eq,← naturalCost_eq]
   by_cases ht:x.t = 0
   · refine le_trans ?_ (le_max_left _ _)
-    refine price_mono hv (chart_valid (s:= ⟨b+1,j+1,1⟩) le_rfl) ha.ok hbk
+    refine price_mono89 hv (chart_valid (s:= ⟨b+1,j+1,1⟩) le_rfl) ha.ok hbk
       (chart_mono (s:=coverBox r x) ?_)
     simp only [coverBox,if_pos ht,Part41.lowerBox,InBox]
     exact ⟨Nat.succ_le_succ hb,Nat.succ_le_succ hj,le_rfl⟩
@@ -58,12 +58,12 @@ theorem below (hx:Eligible r x) (hb:x.b ≤ b) (hj:x.j ≤ j) (ha:Ray a) :
       have:=hx.1.2.2
       have:=hx.2.2.2.1
       omega
-    refine price_mono hv (chart_valid (s:= ⟨b,j,min r.t (j/3)⟩) hm) ha.ok hbk
+    refine price_mono89 hv (chart_valid (s:= ⟨b,j,min r.t (j/3)⟩) hm) ha.ok hbk
       (chart_mono (s:=coverBox r x) ?_)
     simp only [coverBox,if_neg ht,InBox]
     exact ⟨hb,hj,min_le_min le_rfl (Nat.div_le_div_right hj)⟩
 
-def rate (t a:Shape):=if a.t = 1 then t.t else if a.j = 1 then t.j else t.b
+def rate (t a:Shape):=if a.t = 1 then t.t else if a.j = 2 then t.j else t.b
 
 /-- In a range of indices we can use a fixed upper bound on each
 of the three costs, or on each cost divided by index. -/

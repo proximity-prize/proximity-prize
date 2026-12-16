@@ -153,12 +153,13 @@ structure Root (R : Rows prof F Crt) extends InitialC R where
   factors : Finset Jet
   good : IntroFactors (free R 0) factors
   trace : Traces (free R) factors introIndices cs
+  lift : ∀ J ∈ ini.rankExit ∪ ini.parents, Lift88 prof J
   clean : ∀ J ∈ ini.rankExit, R.Clean J
 
 theorem get_root (R : Rows prof F Crt) : Nonempty (Root R) := by
-  obtain ⟨A,total,cs,g,tr,le,sp,fit,ct,cn,cc,cover⟩ := sections_traced R
+  obtain ⟨A,total,cs,g,tr,lift,le,sp,fit,ct,cn,cc,cover⟩ := sections_traced R
   obtain ⟨ini,sub,clean⟩ := clean_initial R (unionAll cs) (split_geom sp) fit ct cn cc cover
-  exact ⟨⟨⟨ini,total,le,cs,sp,sub⟩,A,g,tr,clean⟩⟩
+  exact ⟨⟨⟨ini,total,le,cs,sp,sub⟩,A,g,tr,fun I h => lift I (sub h),clean⟩⟩
 
 variable {R : Rows prof F Crt}
 
@@ -215,7 +216,7 @@ theorem batch_bound (Xr : Root R) : Fits (dualBatch Xr) dualCap := by
   exact sys.dual_bound (by decide) (free_nz R 19) (free_cap R 19) (by decide) (by decide) live k
 
 def ptCap (k : Fin 4) :=
-  max (pairCap (⟨0,55,12,538⟩ : Shape) (freeShape 4) k)
+  max (pairCap (⟨0,55,12,638⟩ : Shape) (freeShape 4) k)
     (pairCap (freeShape 14) (freeShape 19) k / 10)
 theorem point_bound (Xr : Root R) {I} (h : I ∈ batch Xr) : ∀ k, sectionDegree I k ≤ ptCap k := by
   have sys := root_system Xr (S := batch Xr) (fun _ m => m)
@@ -225,7 +226,7 @@ theorem point_bound (Xr : Root R) {I} (h : I ∈ batch Xr) : ∀ k, sectionDegre
     (free_nz R 14) (free_cap R 14) (by decide) (free_seed_small 14)
     (R.fixedFree 14) (live.2.1 14).1 (free_nz R 19) (free_cap R 19)
     (by decide) (free_seed_small 19) (by decide) (m.2.2 14 (by decide)) (m.2.2 19 (by decide))
-    ⟨0,55,12,538⟩ (by decide) (by intro j;fin_cases j <;> decide +kernel)
+    ⟨0,55,12,638⟩ (by decide) (by intro j;fin_cases j <;> decide +kernel)
 
 theorem pre_cut {I} (fail : ¬ Pre R I) :
     ∃ C : Jet, RowCaps C (freeShape 19) ∧ toJet C ∉ I ∧
@@ -258,7 +259,7 @@ theorem mini_system (Xr : Root R) {S : Finset (Ideal Ambient)} (sub : S ⊆ mini
   exact test [] (by simp)
 
 def miniCap (k : Fin 4) :=
-  max (pairCap (⟨0,68,15,595⟩ : Shape) (freeShape 4) k)
+  max (pairCap (⟨0,68,15,692⟩ : Shape) (freeShape 4) k)
     (pairCap (freeShape 4) (freeShape 14) k / 6)
 theorem mini_bound (Xr : Root R) {I} (h : I ∈ miniBatch Xr) : ∀ k, sectionDegree I k ≤ miniCap k := by
   have sys := mini_system Xr (S := miniBatch Xr) (fun _ m => m)
@@ -268,7 +269,7 @@ theorem mini_bound (Xr : Root R) {I} (h : I ∈ miniBatch Xr) : ∀ k, sectionDe
     (free_nz R 4) (free_cap R 4) (by decide) (free_seed_small 4)
     (R.fixedFree 4) (live.2.1 4).1 (free_nz R 14) (free_cap R 14)
     (by decide) (free_seed_small 14) (by decide) (m.2.2 4 (by decide)) (m.2.2 14 (by decide))
-    ⟨0,68,15,595⟩ (by decide) (by intro j;fin_cases j <;> decide +kernel)
+    ⟨0,68,15,692⟩ (by decide) (by intro j;fin_cases j <;> decide +kernel)
 
 theorem mini_cut {I} (fail : ¬ MiniPre R I) :
     ∃ C : Jet, RowCaps C (freeShape 14) ∧ toJet C ∉ I ∧

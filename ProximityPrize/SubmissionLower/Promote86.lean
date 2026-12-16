@@ -13,9 +13,9 @@ open Koala6984 Koala6984.Shift
 open scoped Polynomial BigOperators
 noncomputable section
 
-def credit (J a : ℕ) := a+3*min J a/4-J
+def credit (J a : ℕ) := a-J/5
 def gain (v q J s:ℕ) := credit J (q+v-(J+s))
-def delta (J T q:ℕ) := 3*min J q/4+min J (T-q)-J
+def delta (J T q:ℕ) := min J (T-q)-J/5
 def surplus {a:Shape} (T:ℕ) {q:ℕ} (x:JetCoeff a q) :=
   x.1.val - (weight (exponent a q x.2)+count a T q)
 def initial (a:Shape) (_T q:ℕ) (x:JetCoeff a q) :=
@@ -36,11 +36,9 @@ private theorem expense {l T q J w ix f j:ℕ}
     l≤q-f-j+(delta J T q-(ix-(w+(T-q-J)))-(J-(f+j))) := by
   let a:=T+w-(J+ix)
   have ha:a ≤ q := by unfold a;omega
-  have hh : min J a ≤ min J q := min_le_min le_rfl ha
   change l ≤ credit J a at hg
   unfold credit at hg
   unfold delta
-  have hm : 3*min J a/4 ≤ 3*min J q/4 := Nat.div_le_div_right (Nat.mul_le_mul_left 3 hh)
   unfold a at *
   omega
 

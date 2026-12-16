@@ -74,7 +74,7 @@ def booksS2 : List BookS2 := [
 
 theorem packet_split_s2 {prof : Profile} {u del} {M : Model u del} {Γ : Finset K}
     {F : Family M Γ} {D : PoleData M.overhead.toNat} {Crt : CRTLift D}
-    (R : Rows prof F Crt) (hi : M.overhead.toNat ≤ 2559)
+    (R : Rows prof F Crt) (lo : 2404 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2599)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {rc : Fin 4 → ℕ} {newLoss newPrefix : ℕ} (cell : Early80.Cert prof rc newLoss)
@@ -87,7 +87,7 @@ theorem packet_split_s2 {prof : Profile} {u del} {M : Model u del} {Γ : Finset 
       (newPrefix + feeP + rc 0 * eP + (rc 1 + rc 2) * vP)
       (rc 0) (rc 1 + rc 2) (prof.degCap + eP) (prof.widCap + vP) (prof.widCap / 2 + vP)) := by
   obtain ⟨ini, C, S, hbill, hmass, hgt, horg, hcov⟩ :=
-    Early80.main R (hi.trans (by decide)) noPole residues cell fee
+    Early80.main R lo (hi.trans (by decide)) noPole residues cell fee
   have hact : ∀ J ∈ ini.final, Active J := fun J hJ => (ini.kept_geom (mem_filter.mp hJ).1).1
   have hmix : mass ini.final 1 ≤ mass ini.final 2 :=
     _root_.Research6969.MixedSectionCredit.mass_le _ hact
