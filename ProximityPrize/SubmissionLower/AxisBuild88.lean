@@ -67,23 +67,23 @@ theorem AxisSlot88.ofKnown {u deleted} {M : Model u deleted} {Γ} {F : Family M 
     (P : Ext → Jet) (nz : ∀ i, P i ≠ 0) (pcaps : ∀ i, RowCaps (P i) (allShape i))
     (pax : ∀ i (ax : Fin 2), (axisRowMap ax (P i)).degreeOf 0 ≤ axBox i ax)
     (ax : Fin 2) (x : ℕ) {G : Jet}
-    (lo : 2401 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2575)
+    (lo : 2407 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2599)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     (hshr : Common (KoalaRect.rectEvaluated Crt (word M) Profile.axisShape
-        (helperCutoff 4 M.overhead.toNat) (Oct86.byAxis ax x 77174)) G ∧
+        (helperCutoff 4 M.overhead.toNat) (Oct86.byAxis ax x 91900)) G ∧
       (∃ H ∈ KoalaRect.rectEvaluated Crt (word M) Profile.axisShape
-        (helperCutoff 4 M.overhead.toNat) (Oct86.byAxis ax x 77174), H ≠ 0) ∧
+        (helperCutoff 4 M.overhead.toNat) (Oct86.byAxis ax x 91900), H ≠ 0) ∧
       (∀ Q₁ Q₂,
         Common (KoalaRect.rectEvaluated Crt (word M) Profile.axisShape
-          (helperCutoff 4 M.overhead.toNat) (Oct86.byAxis ax x 77174)) Q₁ →
+          (helperCutoff 4 M.overhead.toNat) (Oct86.byAxis ax x 91900)) Q₁ →
         Common (KoalaRect.rectEvaluated Crt (word M) Profile.axisShape
-          (helperCutoff 4 M.overhead.toNat) (Oct86.byAxis ax x 77174)) Q₂ →
+          (helperCutoff 4 M.overhead.toNat) (Oct86.byAxis ax x 91900)) Q₂ →
         IsRelPrime Q₁ Q₂ → False)) :
     ∃ sl : AxisSlot88 F P ax x,
       sl.full.exception = G := by
   let s := Profile.axisShape
-  let V := KoalaRect.rectEvaluated Crt (word M) s (helperCutoff 4 M.overhead.toNat) (Oct86.byAxis ax x 77174)
+  let V := KoalaRect.rectEvaluated Crt (word M) s (helperCutoff 4 M.overhead.toNat) (Oct86.byAxis ax x 91900)
   have hle : V ≤ evaluated Crt (word M) s (helperCutoff 4 M.overhead.toNat) :=
     KoalaRect.rectEvaluated_le Crt (word M) _ _ _
   obtain ⟨out, hout⟩ := Prefix6969KnownHelper.prepare_known P allShape allCopies V s
@@ -100,7 +100,7 @@ theorem AxisSlot88.ofKnown {u deleted} {M : Model u deleted} {Γ} {F : Family M 
 
 def AxisSlot88.ofRaw {u del} {M : Model u del} {Γ} {F : Family M Γ} {P : Ext → Jet}
     (a : HelperSlot F P (helperBank 4).shape (helperReserve 4)) (ax:Fin 2) :
-    AxisSlot88 F P ax 77174 where
+    AxisSlot88 F P ax 91900 where
   V := a.V
   full := a.full
   contact := a.contact

@@ -1,9 +1,8 @@
 import ProximityPrize.SubmissionLower.MidGlue
 
 /-!
-Nine seed intervals for the first exceptional divisor at heights 2576 through 2951.
-There are two quadratic intervals, three cubic intervals and one for each
-degree from four through seven. Each pair of avoiding banks charges the loss
+Nine seed intervals for the first exceptional divisor at heights 2600 through 3017.
+The two avoiding banks charge the loss
 at the lower seed endpoint. The first bank has reserve zero. The order of
 the second bank is one more than its stated reserve.
 -/
@@ -20,7 +19,7 @@ open P3_7_1 (BankOK checked)
 open K1_14 (triangle)
 open Part29 (fullVolume withSeeds withSeeds_ok)
 open Lower6960.HelperSource (WidthGuard cutoffCount)
-open Join04 (Avoid avoid_of_loss)
+open Join04 (Avoid)
 
 def r600:Bank:= ⟨⟨600,835,182,0⟩,6561258536960,13523494720⟩
 def r800:Bank:= ⟨⟨800,1113,243,0⟩,15538148868096,42638292041⟩
@@ -44,113 +43,141 @@ private theorem ok1800:BankOK r1800:=
   checked r1800 rfl rfl rfl rfl rfl (by decide) (by decide) (by decide +kernel)
     (by decide) (MiscMom.moment_of_fast _ _ _ (by decide +kernel))
 
-theorem q39:Avoid 2 39 (withSeeds r1800 13371) 0:=by
-  refine avoid_of_loss 9947544194091744 (withSeeds_ok ok1800 _) (by decide)
-    (by decide +kernel) ?_
-  intro h lo hi
-  norm_num [withSeeds,r1800,WidthGuard,cutoffCount,debit,triangle,fullVolume] <;> omega
+def r990:Bank:= ⟨⟨990,1376,306,0⟩,29804138594304,100895626174⟩
+private theorem ok990:BankOK r990:=
+  checked r990 rfl rfl rfl rfl rfl (by decide) (by decide) (by decide +kernel)
+    (by decide) (MiscMom.moment_of_fast _ _ _ (by decide +kernel))
 
-theorem t39:Avoid 2 39 (withSeeds r1400 14700) 8:=by
-  refine avoid_of_loss 7269514783626588 (withSeeds_ok ok1400 _) (by decide)
-    (by decide +kernel) ?_
-  intro h lo hi
-  norm_num [withSeeds,r1400,WidthGuard,cutoffCount,debit,triangle,fullVolume] <;> omega
+def r1920:Bank:= ⟨⟨1920,2666,595,0⟩,217337359237120,1421597134697⟩
+private theorem ok1920:BankOK r1920:=
+  checked r1920 rfl rfl rfl rfl rfl (by decide) (by decide) (by decide +kernel)
+    (by decide) (MiscMom.moment_of_fast _ _ _ (by decide +kernel))
 
-theorem q56:Avoid 2 56 (withSeeds r1400 8371) 0:=by
-  refine avoid_of_loss 1131875261793430 (withSeeds_ok ok1400 _) (by decide)
-    (by decide +kernel) ?_
+set_option maxHeartbeats 18000000 in
+theorem q0:Avoid 2 41 (withSeeds r1800 10850) 0:=by
+  refine ⟨withSeeds_ok ok1800 _,by decide,?_⟩
   intro h lo hi
-  norm_num [withSeeds,r1400,WidthGuard,cutoffCount,debit,triangle,fullVolume] <;> omega
+  exact ⟨by change 547 < 131071-h; omega, by change 2504 * (131071-h) < 1800 * 179526 - 2*h*0; omega,
+    Part29.certified (withSeeds r1800 10850) 0 2 1 41 8137 [2609,2640,2738,3017] (by decide) (by decide) (by decide) (Oct86.cover (by decide +kernel)) lo hi⟩
 
-theorem t56:Avoid 2 56 (withSeeds r600 6600) 7:=by
-  refine avoid_of_loss 91313217442629 (withSeeds_ok ok600 _) (by decide)
-    (by decide +kernel) ?_
+set_option maxHeartbeats 18000000 in
+theorem t0:Avoid 2 41 (withSeeds r1400 13100) 13:=by
+  refine ⟨withSeeds_ok ok1400 _,by decide,?_⟩
   intro h lo hi
-  norm_num [withSeeds,r600,WidthGuard,cutoffCount,debit,triangle,fullVolume] <;> omega
+  exact ⟨by change 426 < 131071-h; omega, by change 1947 * (131071-h) < 1400 * 179526 - 2*h*13; omega,
+    Part29.certified (withSeeds r1400 13100) 13 2 1 41 10480 [2601,2607,2626,2687,2881,3017] (by decide) (by decide) (by decide) (Oct86.cover (by decide +kernel)) lo hi⟩
 
-theorem q30:Avoid 3 29 (withSeeds r1000 16426) 0:=by
-  refine avoid_of_loss 4464320454687180 (withSeeds_ok ok1000 _) (by decide)
-    (by decide +kernel) ?_
+set_option maxHeartbeats 18000000 in
+theorem q1:Avoid 2 56 (withSeeds r1400 7250) 0:=by
+  refine ⟨withSeeds_ok ok1400 _,by decide,?_⟩
   intro h lo hi
-  norm_num [withSeeds,r1000,WidthGuard,cutoffCount,debit,triangle,fullVolume] <;> omega
+  exact ⟨by change 426 < 131071-h; omega, by change 1947 * (131071-h) < 1400 * 179526 - 2*h*0; omega,
+    Part29.certified (withSeeds r1400 7250) 0 2 1 56 5437 [2616,2670,2843,3017] (by decide) (by decide) (by decide) (Oct86.cover (by decide +kernel)) lo hi⟩
 
-theorem t30:Avoid 3 29 (withSeeds r1800 30150) 8:=by
-  refine avoid_of_loss 88224254836302448 (withSeeds_ok ok1800 _) (by decide)
-    (by decide +kernel) ?_
+set_option maxHeartbeats 18000000 in
+theorem t1:Avoid 2 56 (withSeeds r600 5750) 8:=by
+  refine ⟨withSeeds_ok ok600 _,by decide,?_⟩
   intro h lo hi
-  norm_num [withSeeds,r1800,WidthGuard,cutoffCount,debit,triangle,fullVolume] <;> omega
+  exact ⟨by change 182 < 131071-h; omega, by change 835 * (131071-h) < 600 * 179526 - 2*h*8; omega,
+    Part29.certified (withSeeds r600 5750) 8 2 1 56 4600 [2602,2613,2651,2782,3017] (by decide) (by decide) (by decide) (Oct86.cover (by decide +kernel)) lo hi⟩
 
-theorem q31:Avoid 3 31 (withSeeds r1000 13599) 0:=by
-  refine avoid_of_loss 2782421068770580 (withSeeds_ok ok1000 _) (by decide)
-    (by decide +kernel) ?_
+set_option maxHeartbeats 18000000 in
+theorem q2:Avoid 3 31 (withSeeds r1000 11750) 0:=by
+  refine ⟨withSeeds_ok ok1000 _,by decide,?_⟩
   intro h lo hi
-  norm_num [withSeeds,r1000,WidthGuard,cutoffCount,debit,triangle,fullVolume] <;> omega
+  exact ⟨by change 304 < 131071-h; omega, by change 1391 * (131071-h) < 1000 * 179526 - 2*h*0; omega,
+    Part29.certified (withSeeds r1000 11750) 0 3 1 31 9693 [2600,2603,2613,2646,2753,3017] (by decide) (by decide) (by decide) (Oct86.cover (by decide +kernel)) lo hi⟩
 
-theorem t31:Avoid 3 31 (withSeeds r1800 31500) 10:=by
-  refine avoid_of_loss 95591752201438615 (withSeeds_ok ok1800 _) (by decide)
-    (by decide +kernel) ?_
+set_option maxHeartbeats 18000000 in
+theorem t2:Avoid 3 31 (withSeeds r1800 23300) 8:=by
+  refine ⟨withSeeds_ok ok1800 _,by decide,?_⟩
   intro h lo hi
-  norm_num [withSeeds,r1800,WidthGuard,cutoffCount,debit,triangle,fullVolume] <;> omega
+  exact ⟨by change 547 < 131071-h; omega, by change 2504 * (131071-h) < 1800 * 179526 - 2*h*8; omega,
+    Part29.certified (withSeeds r1800 23300) 8 3 1 31 19222 [2600,2603,2612,2641,2732,3017] (by decide) (by decide) (by decide) (Oct86.cover (by decide +kernel)) lo hi⟩
 
-theorem q47:Avoid 3 47 (withSeeds r800 5752) 0:=by
-  refine avoid_of_loss 130967933373200 (withSeeds_ok ok800 _) (by decide)
-    (by decide +kernel) ?_
+set_option maxHeartbeats 18000000 in
+theorem q3:Avoid 3 34 (withSeeds r990 9800) 0:=by
+  refine ⟨withSeeds_ok ok990 _,by decide,?_⟩
   intro h lo hi
-  norm_num [withSeeds,r800,WidthGuard,cutoffCount,debit,triangle,fullVolume] <;> omega
+  exact ⟨by change 306 < 131071-h; omega, by change 1376 * (131071-h) < 990 * 179526 - 2*h*0; omega,
+    Part29.certified (withSeeds r990 9800) 0 3 1 34 8085 [2667,2893,3017] (by decide) (by decide) (by decide) (Oct86.cover (by decide +kernel)) lo hi⟩
 
-theorem t47:Avoid 3 47 (withSeeds r800 10400) 10:=by
-  refine avoid_of_loss 654920349313230 (withSeeds_ok ok800 _) (by decide)
-    (by decide +kernel) ?_
+set_option maxHeartbeats 18000000 in
+theorem t3:Avoid 3 34 (withSeeds r1920 19600) 15:=by
+  refine ⟨withSeeds_ok ok1920 _,by decide,?_⟩
   intro h lo hi
-  norm_num [withSeeds,r800,WidthGuard,cutoffCount,debit,triangle,fullVolume] <;> omega
+  exact ⟨by change 595 < 131071-h; omega, by change 2666 * (131071-h) < 1920 * 179526 - 2*h*15; omega,
+    Part29.certified (withSeeds r1920 19600) 15 3 1 34 15680 [2601,2608,2629,2695,2900,3017] (by decide) (by decide) (by decide) (Oct86.cover (by decide +kernel)) lo hi⟩
 
-theorem q23:Avoid 4 23 (withSeeds r600 19473) 0:=by
-  refine avoid_of_loss 1489323923356269 (withSeeds_ok ok600 _) (by decide)
-    (by decide +kernel) ?_
+set_option maxHeartbeats 18000000 in
+theorem q4:Avoid 3 47 (withSeeds r800 4950) 0:=by
+  refine ⟨withSeeds_ok ok800 _,by decide,?_⟩
   intro h lo hi
-  norm_num [withSeeds,r600,WidthGuard,cutoffCount,debit,triangle,fullVolume] <;> omega
+  exact ⟨by change 243 < 131071-h; omega, by change 1113 * (131071-h) < 800 * 179526 - 2*h*0; omega,
+    Part29.certified (withSeeds r800 4950) 0 3 1 47 3712 [2621,2695,2943,3017] (by decide) (by decide) (by decide) (Oct86.cover (by decide +kernel)) lo hi⟩
 
-theorem t23:Avoid 4 23 (withSeeds r1400 35000) 11:=by
-  refine avoid_of_loss 59138144251193469 (withSeeds_ok ok1400 _) (by decide)
-    (by decide +kernel) ?_
+set_option maxHeartbeats 18000000 in
+theorem t4:Avoid 3 47 (withSeeds r800 9600) 11:=by
+  refine ⟨withSeeds_ok ok800 _,by decide,?_⟩
   intro h lo hi
-  norm_num [withSeeds,r1400,WidthGuard,cutoffCount,debit,triangle,fullVolume] <;> omega
+  exact ⟨by change 243 < 131071-h; omega, by change 1113 * (131071-h) < 800 * 179526 - 2*h*11; omega,
+    Part29.certified (withSeeds r800 9600) 11 3 1 47 7920 [2600,2604,2617,2660,2803,3017] (by decide) (by decide) (by decide) (Oct86.cover (by decide +kernel)) lo hi⟩
 
-theorem q20:Avoid 5 19 (withSeeds r600 10039) 0:=by
-  refine avoid_of_loss 333072768900326 (withSeeds_ok ok600 _) (by decide)
-    (by decide +kernel) ?_
+set_option maxHeartbeats 18000000 in
+theorem q5:Avoid 4 24 (withSeeds r600 19900) 0:=by
+  refine ⟨withSeeds_ok ok600 _,by decide,?_⟩
   intro h lo hi
-  norm_num [withSeeds,r600,WidthGuard,cutoffCount,debit,triangle,fullVolume] <;> omega
+  exact ⟨by change 182 < 131071-h; omega, by change 835 * (131071-h) < 600 * 179526 - 2*h*0; omega,
+    Part29.certified (withSeeds r600 19900) 0 4 1 24 14925 [2600,2604,2617,2662,2817,3017] (by decide) (by decide) (by decide) (Oct86.cover (by decide +kernel)) lo hi⟩
 
-theorem t20:Avoid 5 19 (withSeeds r800 24800) 10:=by
-  refine avoid_of_loss 5212491311829186 (withSeeds_ok ok800 _) (by decide)
-    (by decide +kernel) ?_
+set_option maxHeartbeats 18000000 in
+theorem t5:Avoid 4 24 (withSeeds r1400 37100) 11:=by
+  refine ⟨withSeeds_ok ok1400 _,by decide,?_⟩
   intro h lo hi
-  norm_num [withSeeds,r800,WidthGuard,cutoffCount,debit,triangle,fullVolume] <;> omega
+  exact ⟨by change 426 < 131071-h; omega, by change 1947 * (131071-h) < 1400 * 179526 - 2*h*11; omega,
+    Part29.certified (withSeeds r1400 37100) 11 4 1 24 27825 [2601,2607,2626,2686,2877,3017] (by decide) (by decide) (by decide) (Oct86.cover (by decide +kernel)) lo hi⟩
 
-theorem q17:Avoid 6 17 (withSeeds r600 7935) 0:=by
-  refine avoid_of_loss 183761644529421 (withSeeds_ok ok600 _) (by decide)
-    (by decide +kernel) ?_
+set_option maxHeartbeats 18000000 in
+theorem q6:Avoid 4 41 (withSeeds r600 6100) 0:=by
+  refine ⟨withSeeds_ok ok600 _,by decide,?_⟩
   intro h lo hi
-  norm_num [withSeeds,r600,WidthGuard,cutoffCount,debit,triangle,fullVolume] <;> omega
+  exact ⟨by change 182 < 131071-h; omega, by change 835 * (131071-h) < 600 * 179526 - 2*h*0; omega,
+    Part29.certified (withSeeds r600 6100) 0 4 1 41 5032 [2765,3017] (by decide) (by decide) (by decide) (Oct86.cover (by decide +kernel)) lo hi⟩
 
-theorem t17:Avoid 6 17 (withSeeds r600 16350) 9:=by
-  refine avoid_of_loss 850095757049211 (withSeeds_ok ok600 _) (by decide)
-    (by decide +kernel) ?_
+set_option maxHeartbeats 18000000 in
+theorem t6:Avoid 4 41 (withSeeds r800 14900) 10:=by
+  refine ⟨withSeeds_ok ok800 _,by decide,?_⟩
   intro h lo hi
-  norm_num [withSeeds,r600,WidthGuard,cutoffCount,debit,triangle,fullVolume] <;> omega
+  exact ⟨by change 243 < 131071-h; omega, by change 1113 * (131071-h) < 800 * 179526 - 2*h*10; omega,
+    Part29.certified (withSeeds r800 14900) 10 4 1 41 13037 [2606,2629,2706,2962,3017] (by decide) (by decide) (by decide) (Oct86.cover (by decide +kernel)) lo hi⟩
 
-theorem q15:Avoid 7 15 (withSeeds r600 6793) 0:=by
-  refine avoid_of_loss 121458495714825 (withSeeds_ok ok600 _) (by decide)
-    (by decide +kernel) ?_
+set_option maxHeartbeats 18000000 in
+theorem q7:Avoid 5 20 (withSeeds r600 9300) 0:=by
+  refine ⟨withSeeds_ok ok600 _,by decide,?_⟩
   intro h lo hi
-  norm_num [withSeeds,r600,WidthGuard,cutoffCount,debit,triangle,fullVolume] <;> omega
+  exact ⟨by change 182 < 131071-h; omega, by change 835 * (131071-h) < 600 * 179526 - 2*h*0; omega,
+    Part29.certified (withSeeds r600 9300) 0 5 1 20 6575 [2605,2626,2698,2947,3017] (by decide) (by decide) (by decide) (Oct86.cover (by decide +kernel)) lo hi⟩
 
-theorem t15:Avoid 7 15 (withSeeds r600 15600) 13:=by
-  refine avoid_of_loss 697505259192535 (withSeeds_ok ok600 _) (by decide)
-    (by decide +kernel) ?_
+set_option maxHeartbeats 18000000 in
+theorem t7:Avoid 5 20 (withSeeds r800 22100) 9:=by
+  refine ⟨withSeeds_ok ok800 _,by decide,?_⟩
   intro h lo hi
-  norm_num [withSeeds,r600,WidthGuard,cutoffCount,debit,triangle,fullVolume] <;> omega
+  exact ⟨by change 243 < 131071-h; omega, by change 1113 * (131071-h) < 800 * 179526 - 2*h*9; omega,
+    Part29.certified (withSeeds r800 22100) 9 5 1 20 15624 [2601,2607,2627,2694,2916,3017] (by decide) (by decide) (by decide) (Oct86.cover (by decide +kernel)) lo hi⟩
+
+set_option maxHeartbeats 18000000 in
+theorem q8:Avoid 6 17 (withSeeds r600 7200) 0:=by
+  refine ⟨withSeeds_ok ok600 _,by decide,?_⟩
+  intro h lo hi
+  exact ⟨by change 182 < 131071-h; omega, by change 835 * (131071-h) < 600 * 179526 - 2*h*0; omega,
+    Part29.certified (withSeeds r600 7200) 0 6 1 17 5090 [2612,2656,2809,3017] (by decide) (by decide) (by decide) (Oct86.cover (by decide +kernel)) lo hi⟩
+
+set_option maxHeartbeats 18000000 in
+theorem t8:Avoid 6 17 (withSeeds r600 18000) 10:=by
+  refine ⟨withSeeds_ok ok600 _,by decide,?_⟩
+  intro h lo hi
+  exact ⟨by change 182 < 131071-h; omega, by change 835 * (131071-h) < 600 * 179526 - 2*h*10; omega,
+    Part29.certified (withSeeds r600 18000) 10 6 1 17 12726 [2603,2616,2661,2816,3017] (by decide) (by decide) (by decide) (Oct86.cover (by decide +kernel)) lo hi⟩
 
 end
 end Koala6980.Link08

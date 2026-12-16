@@ -19,87 +19,87 @@ open HelperPrefix (timesShape)
 open P1_7_4 (ODEGuard)
 
 abbrev count : ℕ := 25
-abbrev firstHeight : ℕ := 2401
-abbrev lastHeight : ℕ := 2575
-abbrev agreement : ℕ := 179555
+abbrev firstHeight : ℕ := 2407
+abbrev lastHeight : ℕ := 2599
+abbrev agreement : ℕ := 179526
 
-abbrev bankW81_0 (u : ℕ) : P1_7.Bank := ⟨⟨124, 172, 38, u⟩, 60131901440, 25559185⟩
-theorem bankW81_0_ok (u : ℕ) : P3_7_1.BankOK (bankW81_0 u) := bank_ok_fast 124 172 38 u 60131901440 25559185 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev bankwideFree0 : P1_7.Bank := bankW81_0 2074
-abbrev bankW81_1 (u : ℕ) : P1_7.Bank := ⟨⟨140, 194, 43, u⟩, 86317203456, 41244492⟩
-theorem bankW81_1_ok (u : ℕ) : P3_7_1.BankOK (bankW81_1 u) := bank_ok_fast 140 194 43 u 86317203456 41244492 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev bankwideFree1 : P1_7.Bank := bankW81_1 2164
-abbrev bankW81_2 (u : ℕ) : P1_7.Bank := ⟨⟨155, 215, 47, u⟩, 115657932800, 61311840⟩
-theorem bankW81_2_ok (u : ℕ) : P3_7_1.BankOK (bankW81_2 u) := bank_ok_fast 155 215 47 u 115657932800 61311840 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev bankwideFree2 : P1_7.Bank := bankW81_2 3956
-abbrev bankW81_3 (u : ℕ) : P1_7.Bank := ⟨⟨153, 212, 47, u⟩, 112361209856, 58616088⟩
-theorem bankW81_3_ok (u : ℕ) : P3_7_1.BankOK (bankW81_3 u) := bank_ok_fast 153 212 47 u 112361209856 58616088 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev bankwideFree3 : P1_7.Bank := bankW81_3 2342
-abbrev bankW81_4 (u : ℕ) : P1_7.Bank := ⟨⟨185, 257, 57, u⟩, 198036684800, 125775629⟩
-theorem bankW81_4_ok (u : ℕ) : P3_7_1.BankOK (bankW81_4 u) := bank_ok_fast 185 257 57 u 198036684800 125775629 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev bankwideFree4 : P1_7.Bank := bankW81_4 3044
-abbrev bankW81_5 (u : ℕ) : P1_7.Bank := ⟨⟨164, 227, 51, u⟩, 139361517568, 77637159⟩
-theorem bankW81_5_ok (u : ℕ) : P3_7_1.BankOK (bankW81_5 u) := bank_ok_fast 164 227 51 u 139361517568 77637159 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev bankwideFree5 : P1_7.Bank := bankW81_5 4322
-abbrev bankW81_6 (u : ℕ) : P1_7.Bank := ⟨⟨310, 430, 97, u⟩, 933129093120, 985806433⟩
-theorem bankW81_6_ok (u : ℕ) : P3_7_1.BankOK (bankW81_6 u) := bank_ok_fast 310 430 97 u 933129093120 985806433 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev bankwideFree6 : P1_7.Bank := bankW81_6 4378
-abbrev bankW81_7 (u : ℕ) : P1_7.Bank := ⟨⟨214, 297, 66, u⟩, 305712857088, 223698864⟩
-theorem bankW81_7_ok (u : ℕ) : P3_7_1.BankOK (bankW81_7 u) := bank_ok_fast 214 297 66 u 305712857088 223698864 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev bankwideFree7 : P1_7.Bank := bankW81_7 3300
-abbrev bankW81_8 (u : ℕ) : P1_7.Bank := ⟨⟨423, 587, 131, u⟩, 2343027343360, 3377922880⟩
-theorem bankW81_8_ok (u : ℕ) : P3_7_1.BankOK (bankW81_8 u) := bank_ok_fast 423 587 131 u 2343027343360 3377922880 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev bankwideFree8 : P1_7.Bank := bankW81_8 8508
-abbrev bankW81_9 (u : ℕ) : P1_7.Bank := ⟨⟨178, 247, 55, u⟩, 176946151424, 107778015⟩
-theorem bankW81_9_ok (u : ℕ) : P3_7_1.BankOK (bankW81_9 u) := bank_ok_fast 178 247 55 u 176946151424 107778015 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev bankwideFree9 : P1_7.Bank := bankW81_9 5916
+abbrev bankW81_0 (u : ℕ) : P1_7.Bank := ⟨⟨131, 182, 40, u⟩, 70570737664, 31831953⟩
+theorem bankW81_0_ok (u : ℕ) : P3_7_1.BankOK (bankW81_0 u) := bank_ok_fast 131 182 40 u 70570737664 31831953 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev bankwideFree0 : P1_7.Bank := bankW81_0 2140
+abbrev bankW81_1 (u : ℕ) : P1_7.Bank := ⟨⟨144, 200, 44, u⟩, 93483171840, 46266068⟩
+theorem bankW81_1_ok (u : ℕ) : P3_7_1.BankOK (bankW81_1 u) := bank_ok_fast 144 200 44 u 93483171840 46266068 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev bankwideFree1 : P1_7.Bank := bankW81_1 2342
+abbrev bankW81_2 (u : ℕ) : P1_7.Bank := ⟨⟨178, 247, 55, u⟩, 176946151424, 107778015⟩
+theorem bankW81_2_ok (u : ℕ) : P3_7_1.BankOK (bankW81_2 u) := bank_ok_fast 178 247 55 u 176946151424 107778015 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev bankwideFree2 : P1_7.Bank := bankW81_2 3062
+abbrev bankW81_3 (u : ℕ) : P1_7.Bank := ⟨⟨154, 214, 47, u⟩, 114003279872, 60404080⟩
+theorem bankW81_3_ok (u : ℕ) : P3_7_1.BankOK (bankW81_3 u) := bank_ok_fast 154 214 47 u 114003279872 60404080 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev bankwideFree3 : P1_7.Bank := bankW81_3 2638
+abbrev bankW81_4 (u : ℕ) : P1_7.Bank := ⟨⟨193, 268, 59, u⟩, 223309987840, 147695211⟩
+theorem bankW81_4_ok (u : ℕ) : P3_7_1.BankOK (bankW81_4 u) := bank_ok_fast 193 268 59 u 223309987840 147695211 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev bankwideFree4 : P1_7.Bank := bankW81_4 3232
+abbrev bankW81_5 (u : ℕ) : P1_7.Bank := ⟨⟨210, 291, 65, u⟩, 289785774080, 207093695⟩
+theorem bankW81_5_ok (u : ℕ) : P3_7_1.BankOK (bankW81_5 u) := bank_ok_fast 210 291 65 u 289785774080 207093695 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev bankwideFree5 : P1_7.Bank := bankW81_5 2836
+abbrev bankW81_6 (u : ℕ) : P1_7.Bank := ⟨⟨283, 393, 87, u⟩, 701587521536, 679182041⟩
+theorem bankW81_6_ok (u : ℕ) : P3_7_1.BankOK (bankW81_6 u) := bank_ok_fast 283 393 87 u 701587521536 679182041 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev bankwideFree6 : P1_7.Bank := bankW81_6 6130
+abbrev bankW81_7 (u : ℕ) : P1_7.Bank := ⟨⟨229, 318, 71, u⟩, 375555883008, 294521735⟩
+theorem bankW81_7_ok (u : ℕ) : P3_7_1.BankOK (bankW81_7 u) := bank_ok_fast 229 318 71 u 375555883008 294521735 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev bankwideFree7 : P1_7.Bank := bankW81_7 3338
+abbrev bankW81_8 (u : ℕ) : P1_7.Bank := ⟨⟨467, 648, 146, u⟩, 3172086579200, 5046844986⟩
+theorem bankW81_8_ok (u : ℕ) : P3_7_1.BankOK (bankW81_8 u) := bank_ok_fast 467 648 146 u 3172086579200 5046844986 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev bankwideFree8 : P1_7.Bank := bankW81_8 7778
+abbrev bankW81_9 (u : ℕ) : P1_7.Bank := ⟨⟨204, 283, 63, u⟩, 265373614080, 184912224⟩
+theorem bankW81_9_ok (u : ℕ) : P3_7_1.BankOK (bankW81_9 u) := bank_ok_fast 204 283 63 u 265373614080 184912224 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev bankwideFree9 : P1_7.Bank := bankW81_9 4198
 abbrev bankW81_10 (u : ℕ) : P1_7.Bank := ⟨⟨284, 394, 88, u⟩, 713223045120, 690787896⟩
 theorem bankW81_10_ok (u : ℕ) : P3_7_1.BankOK (bankW81_10 u) := bank_ok_fast 284 394 88 u 713223045120 690787896 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev bankwideFree10 : P1_7.Bank := bankW81_10 3656
-abbrev bankW81_11 (u : ℕ) : P1_7.Bank := ⟨⟨579, 803, 182, u⟩, 6058556260352, 11926331232⟩
-theorem bankW81_11_ok (u : ℕ) : P3_7_1.BankOK (bankW81_11 u) := bank_ok_fast 579 803 182 u 6058556260352 11926331232 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev bankwideFree11 : P1_7.Bank := bankW81_11 5714
-abbrev bankW81_12 (u : ℕ) : P1_7.Bank := ⟨⟨198, 274, 62, u⟩, 245325889536, 164683648⟩
-theorem bankW81_12_ok (u : ℕ) : P3_7_1.BankOK (bankW81_12 u) := bank_ok_fast 198 274 62 u 245325889536 164683648 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev bankwideFree12 : P1_7.Bank := bankW81_12 10920
-abbrev bankW81_13 (u : ℕ) : P1_7.Bank := ⟨⟨287, 398, 89, u⟩, 736375603200, 719781707⟩
-theorem bankW81_13_ok (u : ℕ) : P3_7_1.BankOK (bankW81_13 u) := bank_ok_fast 287 398 89 u 736375603200 719781707 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev bankwideFree13 : P1_7.Bank := bankW81_13 10546
-abbrev bankW81_14 (u : ℕ) : P1_7.Bank := ⟨⟨248, 344, 77, u⟩, 476771516416, 403309091⟩
-theorem bankW81_14_ok (u : ℕ) : P3_7_1.BankOK (bankW81_14 u) := bank_ok_fast 248 344 77 u 476771516416 403309091 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev bankwideFree14 : P1_7.Bank := bankW81_14 3462
-abbrev bankW81_15 (u : ℕ) : P1_7.Bank := ⟨⟨352, 488, 110, u⟩, 1362357911552, 1630636495⟩
-theorem bankW81_15_ok (u : ℕ) : P3_7_1.BankOK (bankW81_15 u) := bank_ok_fast 352 488 110 u 1362357911552 1630636495 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev bankwideFree15 : P1_7.Bank := bankW81_15 3630
-abbrev bankW81_16 (u : ℕ) : P1_7.Bank := ⟨⟨166, 230, 51, u⟩, 143178334208, 80971087⟩
-theorem bankW81_16_ok (u : ℕ) : P3_7_1.BankOK (bankW81_16 u) := bank_ok_fast 166 230 51 u 143178334208 80971087 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev bankwideFree16 : P1_7.Bank := bankW81_16 6058
-abbrev bankW81_17 (u : ℕ) : P1_7.Bank := ⟨⟨416, 577, 130, u⟩, 2244209803264, 3177562648⟩
-theorem bankW81_17_ok (u : ℕ) : P3_7_1.BankOK (bankW81_17 u) := bank_ok_fast 416 577 130 u 2244209803264 3177562648 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev bankwideFree17 : P1_7.Bank := bankW81_17 4724
-abbrev bankW81_18 (u : ℕ) : P1_7.Bank := ⟨⟨423, 587, 132, u⟩, 2356465893376, 3397791115⟩
-theorem bankW81_18_ok (u : ℕ) : P3_7_1.BankOK (bankW81_18 u) := bank_ok_fast 423 587 132 u 2356465893376 3397791115 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev bankwideFree18 : P1_7.Bank := bankW81_18 4948
-abbrev bankW81_19 (u : ℕ) : P1_7.Bank := ⟨⟨320, 444, 100, u⟩, 1024907018240, 1118563842⟩
-theorem bankW81_19_ok (u : ℕ) : P3_7_1.BankOK (bankW81_19 u) := bank_ok_fast 320 444 100 u 1024907018240 1118563842 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev bankwideFree19 : P1_7.Bank := bankW81_19 5104
-abbrev bankW81_20 (u : ℕ) : P1_7.Bank := ⟨⟨1115, 1548, 346, u⟩, 42683750416384, 162143269335⟩
-theorem bankW81_20_ok (u : ℕ) : P3_7_1.BankOK (bankW81_20 u) := bank_ok_fast 1115 1548 346 u 42683750416384 162143269335 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev bankwideFree20 : P1_7.Bank := bankW81_20 18628
-abbrev bankW81_21 (u : ℕ) : P1_7.Bank := ⟨⟨876, 1216, 270, u⟩, 20616886616064, 61511494615⟩
-theorem bankW81_21_ok (u : ℕ) : P3_7_1.BankOK (bankW81_21 u) := bank_ok_fast 876 1216 270 u 20616886616064 61511494615 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev bankwideFree21 : P1_7.Bank := bankW81_21 84980
-abbrev bankW81_22 (u : ℕ) : P1_7.Bank := ⟨⟨1586, 2202, 491, u⟩, 122470667911168, 661584671902⟩
-theorem bankW81_22_ok (u : ℕ) : P3_7_1.BankOK (bankW81_22 u) := bank_ok_fast 1586 2202 491 u 122470667911168 661584671902 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev bankwideFree22 : P1_7.Bank := bankW81_22 209692
+abbrev bankwideFree10 : P1_7.Bank := bankW81_10 4068
+abbrev bankW81_11 (u : ℕ) : P1_7.Bank := ⟨⟨625, 867, 196, u⟩, 7602427920384, 16163248589⟩
+theorem bankW81_11_ok (u : ℕ) : P3_7_1.BankOK (bankW81_11 u) := bank_ok_fast 625 867 196 u 7602427920384 16163248589 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev bankwideFree11 : P1_7.Bank := bankW81_11 6034
+abbrev bankW81_12 (u : ℕ) : P1_7.Bank := ⟨⟨237, 329, 74, u⟩, 418217984000, 339056834⟩
+theorem bankW81_12_ok (u : ℕ) : P3_7_1.BankOK (bankW81_12 u) := bank_ok_fast 237 329 74 u 418217984000 339056834 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev bankwideFree12 : P1_7.Bank := bankW81_12 5020
+abbrev bankW81_13 (u : ℕ) : P1_7.Bank := ⟨⟨340, 472, 105, u⟩, 1217429504000, 1413470837⟩
+theorem bankW81_13_ok (u : ℕ) : P3_7_1.BankOK (bankW81_13 u) := bank_ok_fast 340 472 105 u 1217429504000 1413470837 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev bankwideFree13 : P1_7.Bank := bankW81_13 6520
+abbrev bankW81_14 (u : ℕ) : P1_7.Bank := ⟨⟨240, 333, 74, u⟩, 430132428800, 352462234⟩
+theorem bankW81_14_ok (u : ℕ) : P3_7_1.BankOK (bankW81_14 u) := bank_ok_fast 240 333 74 u 430132428800 352462234 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev bankwideFree14 : P1_7.Bank := bankW81_14 4144
+abbrev bankW81_15 (u : ℕ) : P1_7.Bank := ⟨⟨359, 498, 112, u⟩, 1443078602752, 1764781247⟩
+theorem bankW81_15_ok (u : ℕ) : P3_7_1.BankOK (bankW81_15 u) := bank_ok_fast 359 498 112 u 1443078602752 1764781247 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev bankwideFree15 : P1_7.Bank := bankW81_15 3908
+abbrev bankW81_16 (u : ℕ) : P1_7.Bank := ⟨⟨198, 275, 61, u⟩, 242371788800, 164561019⟩
+theorem bankW81_16_ok (u : ℕ) : P3_7_1.BankOK (bankW81_16 u) := bank_ok_fast 198 275 61 u 242371788800 164561019 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev bankwideFree16 : P1_7.Bank := bankW81_16 3680
+abbrev bankW81_17 (u : ℕ) : P1_7.Bank := ⟨⟨443, 615, 138, u⟩, 2701878886400, 4084590698⟩
+theorem bankW81_17_ok (u : ℕ) : P3_7_1.BankOK (bankW81_17 u) := bank_ok_fast 443 615 138 u 2701878886400 4084590698 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev bankwideFree17 : P1_7.Bank := bankW81_17 4960
+abbrev bankW81_18 (u : ℕ) : P1_7.Bank := ⟨⟨332, 460, 104, u⟩, 1146054246400, 1291682639⟩
+theorem bankW81_18_ok (u : ℕ) : P3_7_1.BankOK (bankW81_18 u) := bank_ok_fast 332 460 104 u 1146054246400 1291682639 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev bankwideFree18 : P1_7.Bank := bankW81_18 9450
+abbrev bankW81_19 (u : ℕ) : P1_7.Bank := ⟨⟨325, 451, 101, u⟩, 1069003833344, 1185247335⟩
+theorem bankW81_19_ok (u : ℕ) : P3_7_1.BankOK (bankW81_19 u) := bank_ok_fast 325 451 101 u 1069003833344 1185247335 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev bankwideFree19 : P1_7.Bank := bankW81_19 5664
+abbrev bankW81_20 (u : ℕ) : P1_7.Bank := ⟨⟨1218, 1691, 380, u⟩, 55845915459584, 231741054783⟩
+theorem bankW81_20_ok (u : ℕ) : P3_7_1.BankOK (bankW81_20 u) := bank_ok_fast 1218 1691 380 u 55845915459584 231741054783 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev bankwideFree20 : P1_7.Bank := bankW81_20 18068
+abbrev bankW81_21 (u : ℕ) : P1_7.Bank := ⟨⟨908, 1262, 278, u⟩, 22839711498240, 70905367064⟩
+theorem bankW81_21_ok (u : ℕ) : P3_7_1.BankOK (bankW81_21 u) := bank_ok_fast 908 1262 278 u 22839711498240 70905367064 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev bankwideFree21 : P1_7.Bank := bankW81_21 97000
+abbrev bankW81_22 (u : ℕ) : P1_7.Bank := ⟨⟨1644, 2285, 503, u⟩, 135178396631040, 759389511695⟩
+theorem bankW81_22_ok (u : ℕ) : P3_7_1.BankOK (bankW81_22 u) := bank_ok_fast 1644 2285 503 u 135178396631040 759389511695 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev bankwideFree22 : P1_7.Bank := bankW81_22 248000
 abbrev bankW81_23 (u : ℕ) : P1_7.Bank := ⟨⟨2863, 3977, 883, u⟩, 717416557445120, 7004262221485⟩
 theorem bankW81_23_ok (u : ℕ) : P3_7_1.BankOK (bankW81_23 u) := bank_ok_fast 2863 3977 883 u 717416557445120 7004262221485 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-abbrev bankwideFree23 : P1_7.Bank := bankW81_23 57306
-abbrev bankW81_24 (u : ℕ) : P1_7.Bank := ⟨⟨2336, 3245, 718, u⟩, 388828550135808, 3097715442643⟩
-theorem bankW81_24_ok (u : ℕ) : P3_7_1.BankOK (bankW81_24 u) := bank_ok_fast 2336 3245 718 u 388828550135808 3097715442643 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev bankwideFree23 : P1_7.Bank := bankW81_23 68166
+abbrev bankW81_24 (u : ℕ) : P1_7.Bank := ⟨⟨2429, 3376, 743, u⟩, 435513783746560, 3613616590303⟩
+theorem bankW81_24_ok (u : ℕ) : P3_7_1.BankOK (bankW81_24 u) := bank_ok_fast 2429 3376 743 u 435513783746560 3613616590303 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev bankwideFree24 : P1_7.Bank := bankW81_24 335910
-abbrev bankW81_25 (u : ℕ) : P1_7.Bank := ⟨⟨3081, 4280, 950, u⟩, 893820894183424, 9391897301440⟩
-theorem bankW81_25_ok (u : ℕ) : P3_7_1.BankOK (bankW81_25 u) := bank_ok_fast 3081 4280 950 u 893820894183424 9391897301440 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+abbrev bankW81_25 (u : ℕ) : P1_7.Bank := ⟨⟨3029, 4209, 930, u⟩, 846607300689920, 8753296837733⟩
+theorem bankW81_25_ok (u : ℕ) : P3_7_1.BankOK (bankW81_25 u) := bank_ok_fast 3029 4209 930 u 846607300689920 8753296837733 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
 abbrev bankwideFree25 : P1_7.Bank := bankW81_25 335910
 def bank (i : Fin count) : P1_7.Bank :=
   match i.val with
@@ -307,11 +307,11 @@ theorem allPos (i:Ext) : 0 < allCopies i := by
   · exact (by decide : 0 < (3:ℕ))
 
 def sideA (i:Ext) : ℕ := match i with
-  | .inr _ => 14924
-  | .inl j => ![1467, 1530, 2797, 1656, 2152, 3056, 3096, 2333, 6016, 4183, 2585, 4040, 7722, 7457, 2448, 2567, 4284, 3340, 3499, 3609, 13172, 60090, 148275, 40521, 237524] j
+  | .inr _ => 18100
+  | .inl j => ![1514, 1657, 2166, 1866, 2286, 2006, 4335, 2361, 5501, 2969, 2877, 4267, 3550, 4611, 2931, 2764, 2603, 3508, 6683, 4006, 12777, 68590, 175363, 48201, 237525] j
 def sideB (i:Ext) : ℕ := match i with
-  | .inr _ => 320986
-  | .inl j => ![1467, 1530, 2797, 1656, 2152, 3056, 3096, 2333, 6016, 4183, 2585, 4040, 7722, 7457, 2448, 2567, 4284, 3340, 3499, 3609, 13172, 60090, 148275, 40521, 237524] j
+  | .inr _ => 317810
+  | .inl j => ![1514, 1657, 2166, 1866, 2286, 2006, 4335, 2361, 5501, 2969, 2877, 4267, 3550, 4611, 2931, 2764, 2603, 3508, 6683, 4006, 12777, 68590, 175363, 48201, 237525] j
 def axBox (i:Ext) := Oct86.byAxis (axisOf i) (sideA i) (sideB i)
 theorem axOK (i:Ext) : sideA i ≤ sideB i ∧ sideB i ≤ (allShape i).U := by
   rcases i with i|i <;> fin_cases i <;> decide +kernel
@@ -319,30 +319,30 @@ theorem allMargin (i:Ext) {h:ℕ} (lo : firstHeight ≤ h) (hi : h ≤ lastHeigh
     Oct86.Margin (ask i) (sideA i) (sideB i) h := by
   rcases i with i|i
   · fin_cases i
-    · exact Oct86.cert_margin (ask (.inl 0)) (x:=1467) (y:=1467) (ends:=[2405, 2433, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-    · exact Oct86.cert_margin (ask (.inl 1)) (x:=1530) (y:=1530) (ends:=[2405, 2425, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-    · exact Oct86.cert_margin (ask (.inl 2)) (x:=2797) (y:=2797) (ends:=[2404, 2413, 2491, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-    · exact Oct86.cert_margin (ask (.inl 3)) (x:=1656) (y:=1656) (ends:=[2405, 2423, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-    · exact Oct86.cert_margin (ask (.inl 4)) (x:=2152) (y:=2152) (ends:=[2405, 2418, 2508, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-    · exact Oct86.cert_margin (ask (.inl 5)) (x:=3056) (y:=3056) (ends:=[2404, 2412, 2475, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-    · exact Oct86.cert_margin (ask (.inl 6)) (x:=3096) (y:=3096) (ends:=[2404, 2409, 2433, 2551, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-    · exact Oct86.cert_margin (ask (.inl 7)) (x:=2333) (y:=2333) (ends:=[2404, 2410, 2447, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-    · exact Oct86.cert_margin (ask (.inl 8)) (x:=6016) (y:=6016) (ends:=[2404, 2408, 2426, 2505, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-    · exact Oct86.cert_margin (ask (.inl 9)) (x:=4183) (y:=4183) (ends:=[2404, 2411, 2461, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-    · exact Oct86.cert_margin (ask (.inl 10)) (x:=2585) (y:=2585) (ends:=[2404, 2409, 2435, 2568, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-    · exact Oct86.cert_margin (ask (.inl 11)) (x:=4040) (y:=4040) (ends:=[2404, 2408, 2424, 2490, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-    · exact Oct86.cert_margin (ask (.inl 12)) (x:=7722) (y:=7722) (ends:=[2404, 2410, 2449, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-    · exact Oct86.cert_margin (ask (.inl 13)) (x:=7457) (y:=7457) (ends:=[2404, 2409, 2434, 2561, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-    · exact Oct86.cert_margin (ask (.inl 14)) (x:=2448) (y:=2448) (ends:=[2404, 2410, 2443, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-    · exact Oct86.cert_margin (ask (.inl 15)) (x:=2567) (y:=2567) (ends:=[2404, 2409, 2432, 2540, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-    · exact Oct86.cert_margin (ask (.inl 16)) (x:=4284) (y:=4284) (ends:=[2404, 2412, 2474, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-    · exact Oct86.cert_margin (ask (.inl 17)) (x:=3340) (y:=3340) (ends:=[2404, 2408, 2426, 2506, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-    · exact Oct86.cert_margin (ask (.inl 18)) (x:=3499) (y:=3499) (ends:=[2404, 2408, 2426, 2505, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-    · exact Oct86.cert_margin (ask (.inl 19)) (x:=3609) (y:=3609) (ends:=[2404, 2409, 2433, 2549, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-    · exact Oct86.cert_margin (ask (.inl 20)) (x:=13172) (y:=13172) (ends:=[2404, 2407, 2419, 2464, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-    · exact Oct86.cert_margin (ask (.inl 21)) (x:=60090) (y:=60090) (ends:=[2404, 2407, 2419, 2465, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-    · exact Oct86.cert_margin (ask (.inl 22)) (x:=148275) (y:=148275) (ends:=[2404, 2407, 2418, 2458, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-    · exact Oct86.cert_margin (ask (.inl 23)) (x:=40521) (y:=40521) (ends:=[2404, 2407, 2418, 2457, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-    · exact Oct86.cert_margin (ask (.inl 24)) (x:=237524) (y:=237524) (ends:=[2404, 2408, 2422, 2472, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
-  · exact Oct86.cert_margin (ask (.inr 0)) (x:=14924) (y:=320986) (ends:=[2404, 2407, 2418, 2457, 2575]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
+    · exact Oct86.cert_margin (ask (.inl 0)) (x:=1514) (y:=1514) (ends:=[2419, 2431, 2455, 2503, 2599]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
+    · exact Oct86.cert_margin (ask (.inl 1)) (x:=1657) (y:=1657) (ends:=[2413, 2419, 2431, 2455, 2503, 2599]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
+    · exact Oct86.cert_margin (ask (.inl 2)) (x:=2166) (y:=2166) (ends:=[2413, 2419, 2431, 2455, 2503, 2599]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
+    · exact Oct86.cert_margin (ask (.inl 3)) (x:=1866) (y:=1866) (ends:=[2413, 2419, 2431, 2455, 2503, 2599]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
+    · exact Oct86.cert_margin (ask (.inl 4)) (x:=2286) (y:=2286) (ends:=[2413, 2419, 2431, 2455, 2503, 2599]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
+    · exact Oct86.cert_margin (ask (.inl 5)) (x:=2006) (y:=2006) (ends:=[2413, 2419, 2431, 2455, 2503, 2599]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
+    · exact Oct86.cert_margin (ask (.inl 6)) (x:=4335) (y:=4335) (ends:=[2410, 2413, 2419, 2431, 2455, 2503, 2599]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
+    · exact Oct86.cert_margin (ask (.inl 7)) (x:=2361) (y:=2361) (ends:=[2410, 2413, 2419, 2431, 2455, 2503, 2599]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
+    · exact Oct86.cert_margin (ask (.inl 8)) (x:=5501) (y:=5501) (ends:=[2410, 2413, 2419, 2431, 2455, 2503, 2599]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
+    · exact Oct86.cert_margin (ask (.inl 9)) (x:=2969) (y:=2969) (ends:=[2410, 2413, 2419, 2431, 2455, 2503, 2599]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
+    · exact Oct86.cert_margin (ask (.inl 10)) (x:=2877) (y:=2877) (ends:=[2410, 2413, 2419, 2431, 2455, 2503, 2599]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
+    · exact Oct86.cert_margin (ask (.inl 11)) (x:=4267) (y:=4267) (ends:=[2410, 2413, 2419, 2431, 2455, 2503, 2599]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
+    · exact Oct86.cert_margin (ask (.inl 12)) (x:=3550) (y:=3550) (ends:=[2410, 2413, 2419, 2431, 2455, 2503, 2599]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
+    · exact Oct86.cert_margin (ask (.inl 13)) (x:=4611) (y:=4611) (ends:=[2410, 2413, 2419, 2431, 2455, 2503, 2599]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
+    · exact Oct86.cert_margin (ask (.inl 14)) (x:=2931) (y:=2931) (ends:=[2410, 2413, 2419, 2431, 2455, 2503, 2599]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
+    · exact Oct86.cert_margin (ask (.inl 15)) (x:=2764) (y:=2764) (ends:=[2410, 2413, 2419, 2431, 2455, 2503, 2599]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
+    · exact Oct86.cert_margin (ask (.inl 16)) (x:=2603) (y:=2603) (ends:=[2413, 2419, 2431, 2455, 2503, 2599]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
+    · exact Oct86.cert_margin (ask (.inl 17)) (x:=3508) (y:=3508) (ends:=[2410, 2413, 2419, 2431, 2455, 2503, 2599]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
+    · exact Oct86.cert_margin (ask (.inl 18)) (x:=6683) (y:=6683) (ends:=[2410, 2413, 2419, 2431, 2455, 2503, 2599]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
+    · exact Oct86.cert_margin (ask (.inl 19)) (x:=4006) (y:=4006) (ends:=[2410, 2413, 2419, 2431, 2455, 2503, 2599]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
+    · exact Oct86.cert_margin (ask (.inl 20)) (x:=12777) (y:=12777) (ends:=[2408, 2410, 2413, 2419, 2431, 2455, 2503, 2599]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
+    · exact Oct86.cert_margin (ask (.inl 21)) (x:=68590) (y:=68590) (ends:=[2413, 2419, 2431, 2455, 2503, 2599]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
+    · exact Oct86.cert_margin (ask (.inl 22)) (x:=175363) (y:=175363) (ends:=[2410, 2413, 2419, 2431, 2455, 2503, 2599]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
+    · exact Oct86.cert_margin (ask (.inl 23)) (x:=48201) (y:=48201) (ends:=[2408, 2410, 2413, 2419, 2431, 2455, 2503, 2599]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
+    · exact Oct86.cert_margin (ask (.inl 24)) (x:=237525) (y:=237525) (ends:=[2410, 2413, 2419, 2431, 2455, 2503, 2599]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
+  · exact Oct86.cert_margin (ask (.inr 0)) (x:=18100) (y:=317810) (ends:=[2410, 2413, 2419, 2431, 2455, 2503, 2599]) (Oct86.cover (by decide +kernel)) (by decide) (by decide) lo hi
 end Koala6978.Band78A1.WideData

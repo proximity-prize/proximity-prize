@@ -30,6 +30,7 @@ structure Companion (Q:Equation) (w:Node→K) where
   allocation :Allocation (caps common)
   jO:Equation
   leftNative :Equation
+  left_order : ato (residual (caps common)) leftNative
   azo:Q=jO*leftNative
   removed_support : ∃ l:ℕ,apQ.initial jO∣apQ.initial common^l
   right:BL 2
@@ -112,7 +113,7 @@ private theorem avr (P:af 3) (S U:(Polynomial ao)) (T:ℕ)
     have hu: (jet U i).natDegree≤weight i+step:= by
       refine (natDegree_hasseDeriv_le U i.val).trans ((zIu hU _).trans ?_)
       have hi:=i.isLt
-      change 179557 - i.val≤(131071 - i.val)+48486
+      change 179528 - i.val≤(131071 - i.val)+48457
       omega
     change ((z1z (jet S i)+Polynomial.C (jet U i) *
       Polynomial.X).coeff k).natDegree≤weight i+step*k
@@ -329,7 +330,21 @@ theorem companion_exists (w : Node → K) (Q : Equation) (hQ : ato small Q)
       ((sum_le_sum fun T _=>bound_cost (caps d.common) (powerAt T)).trans (cutoff_cost _ hb))
   have hl:=(congrArg apQ.initial d.azo).trans (initial_mul _ _)
   have hr :=(congrArg apQ.initial d.az7).trans (initial_mul _ _)
-  refine ⟨⟨d.common,hG,halloc,d.divisor,d.left,d.azo,d.support,
+  have horder : ato (residual (caps d.common)) d.left := by
+    have hu := c54 (s:=smallCaps) hQ.1 d.common_dvd d.azo hQ.2
+    refine ⟨right_ne_zero_of_mul (d.azo ▸ hQ.1), ?_⟩
+    unfold residual
+    change (caps d.left).B ≤ _ ∧ (caps d.left).J ≤ _ ∧ (caps d.left).C ≤ _
+    have hb : small.B = 105 := rfl
+    have hj : small.J = 32 := rfl
+    have hc : small.C = 14 := rfl
+    simp only [dM, smallCaps, Jn.wD] at hu
+    split
+    · dsimp only
+      omega
+    · rw [hb,hj,hc]
+      omega
+  refine ⟨⟨d.common,hG,halloc,d.divisor,d.left,horder,d.azo,d.support,
     apQ.initial d.right,apQ.b6j hR,q0KdFsb.proof _ _ d.coprime,?_,?_,?_⟩⟩
   · apply repair_band
     rw [initial_caps]

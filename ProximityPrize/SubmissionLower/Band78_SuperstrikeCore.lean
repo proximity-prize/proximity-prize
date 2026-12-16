@@ -22,21 +22,21 @@ open Koala6978.Band2429.ExactRank (rank)
 
 /-! ## Section 1: Exact Near-Band Constants (`A = 179,652`, `d = 133,499`) -/
 
-def P4 : ℤ := 6433594895499264
-def P2 : ℤ := 3216797447749632
-def Qn : ℤ := 23072458390
-def Dn : ℤ := 8243190495
-def K0n : ℤ := 1560959
+def P4 : ℤ := 6427321586155520
+def P2 : ℤ := 3213660793077760
+def Qn : ℤ := 23064423324
+def Dn : ℤ := 8232344256
+def K0n : ℤ := 1561491
 
-def lamNear : ℚ := (35034497024 : ℚ) / 179555
-def muNear : ℚ := (128498 : ℚ) / 45909
+def lamNear : ℚ := (35040788480 : ℚ) / 179526
+def muNear : ℚ := (128474 : ℚ) / 45856
 
-theorem lamNear_eq_near : ((262144 : ℚ) / 179555) * (131071 + 2575 : ℕ) = lamNear := by
+theorem lamNear_eq_near : ((262144 : ℚ) / 179526) * (131071 + 2599 : ℕ) = lamNear := by
   unfold lamNear
   norm_num
 
 theorem muNear_eq_near :
-    ((262144 - (131071 + 2575) : ℕ) : ℚ) / ((179555 - (131071 + 2575) : ℕ) : ℚ) = muNear := by
+    ((262144 - (131071 + 2599) : ℕ) : ℚ) / ((179526 - (131071 + 2599) : ℕ) : ℚ) = muNear := by
   unfold muNear
   norm_num
 
@@ -58,7 +58,7 @@ theorem mu_eq : muNear = (Qn : ℚ) / (Dn : ℚ) := by
 
 theorem rank_zero_le_near (x : ℚ) : rank lamNear muNear x 0 ≤ (K0n : ℚ) := by
   unfold rank lamNear muNear K0n
-  have hsq : (0 : ℚ) ≤ (x + 1 - 12867212863456918 / 6433594895499264) ^ 2 := sq_nonneg _
+  have hsq : (0 : ℚ) ≤ (x + 1 - 12854666236734364 / 6427321586155520) ^ 2 := sq_nonneg _
   nlinarith
 
 /-! ## Section 2: Integer Ceiling Division and Segment Convexity -/

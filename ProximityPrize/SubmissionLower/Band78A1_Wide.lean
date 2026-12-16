@@ -37,7 +37,7 @@ theorem axis_cap86 {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : I → L)
     (fun j i => KoalaRect.rectEvaluated_axis Crt word hP j i ax) le_rfl).1
 
 theorem free_rect_rows {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 2401 ≤ h) (hi : h ≤ 2575) (i : Ext) :
+    (lo : 2407 ≤ h) (hi : h ≤ 2599) (i : Ext) :
     ∃ P ∈ KoalaRect.rectEvaluated Crt word (allShape i) (allCutoff h i) (axBox i), P ≠ 0 :=
   Oct86.exists_single (ask i) (sideA i) (sideB i) (axOK i).1 (axOK i).2 (axisOf i)
     (by omega) (by omega) Crt word (allOK i) (allWide i lo hi) (allMargin i lo hi)
@@ -47,11 +47,11 @@ def TerminalFits (s : Shape) : Prop :=
 abbrev TerminalPass {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I → L) (J : Ideal Ambient) : Prop :=
   Koala6978.Band78.RescueCore.TerminalPass terminalShape Crt w J
 abbrev SurfacePass {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I → L) (q : Surface) : Prop :=
-  TerminalBanks.Pass Crt w 179555 terminalShape q
+  TerminalBanks.Pass Crt w 179526 terminalShape q
 
 theorem terminal_failure {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I → L)
     {J : Ideal Ambient} (failed : ¬ TerminalPass Crt w J) :
-    ∃ (s : Shape) (P : Jet), 0 < s.m ∧ P ∈ evaluated Crt w s (s.m * 179555 - 1) ∧
+    ∃ (s : Shape) (P : Jet), 0 < s.m ∧ P ∈ evaluated Crt w s (s.m * 179526 - 1) ∧
       RowCaps P terminalShape ∧ toJet P ∉ J :=
   Koala6978.Band78.RescueCore.terminal_failure Crt w failed
 
@@ -72,7 +72,7 @@ def affineFeeOf (k : Fin 5) : ℕ :=
   | ⟨4, _⟩ => 2762530962356184
 
 theorem affine_roots_k (k : Fin 5) {u deleted} {M : Model u deleted} {Γ T : Finset K}
-    (F : Family M Γ) (sub : T ⊆ Γ) (hi : M.overhead.toNat ≤ 2575)
+    (F : Family M Γ) (sub : T ⊆ Γ) (hi : M.overhead.toNat ≤ 2599)
     {G : Jet} (prime : Prime G) (slope : G.natDegree = 1) (affine : jetDegree G = 1)
     (width : seedDegree G ≤ affineCap k) (roots : ∀ γ ∈ T, jetAt G (M.label γ) (F.scalar γ) = 0) :
     T.card ≤ affineFeeOf k := by
@@ -91,9 +91,9 @@ theorem affine_roots_k (k : Fin 5) {u deleted} {M : Model u deleted} {Γ T : Fin
     intro m hm
     rw [← Finsupp.degree_eq_weight_one]
     exact (MvPolynomial.le_totalDegree hm).trans ((K1_14_2_2_2_1.seedDegree_le G (affineCap k)).mp width j i)
-  have hle := price_floor_tight F sub N gp (deg.trans affine) (affineCap k) cap (by fin_cases k <;> decide) 133646
+  have hle := price_floor_tight F sub N gp (deg.trans affine) (affineCap k) cap (by fin_cases k <;> decide) 133670
     (by omega) (by decide) (by decide) (by decide) own
-  have hfee : tightAffineFee 179555 133646 (affineCap k) ≤ affineFeeOf k := by fin_cases k <;> decide +kernel
+  have hfee : tightAffineFee 179526 133670 (affineCap k) ≤ affineFeeOf k := by fin_cases k <;> decide +kernel
   exact hle.trans hfee
 
 end

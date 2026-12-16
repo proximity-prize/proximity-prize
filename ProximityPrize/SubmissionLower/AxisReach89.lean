@@ -16,26 +16,26 @@ open PadeNativeQuotient (Native)
 open scoped Polynomial Classical
 abbrev view89 : Shape := ⟨2978,4145,900,491000⟩
 structure ThinLaw89 : Prop where
-  single : ∀ {h : ℕ} (lo : 2401 ≤ h) (hi : h ≤ 2575)
+  single : ∀ {h : ℕ} (lo : 2407 ≤ h) (hi : h ≤ 2599)
     {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
     {q : Surface} (geo : Parent q)
-    (pass : TerminalBanks.Pass Crt word 179555 view89 q)
+    (pass : TerminalBanks.Pass Crt word 179526 view89 q)
     {H : Equation} (prod : ProjectedProduct {q} H)
     (irr : Irreducible H) (de : 34 ≤ H.natDegree)
-    (hz : 3400 ≤ KoalaRect.axisDegree H 1) (hm : KoalaRect.axisDegree H 1 ≤ 12000)
+    (hz : 2500 ≤ KoalaRect.axisDegree H 1) (hm : KoalaRect.axisDegree H 1 ≤ 12000)
     {G : Pade.Row SeedField} (gp : G.primitive) (N : Native G)
     (owner : N.poly ∈ q.asIdeal),
-    ∃ G' : Pade.Row SeedField, G'.primitive ∧ G'.graphDegree ≤ 6 ∧
+    ∃ G' : Pade.Row SeedField, G'.primitive ∧ G'.graphDegree ≤ 5 ∧
       ∃ N' : Native G', N'.poly ∈ q.asIdeal
 
-  multiple : ∀ {h : ℕ} (lo : 2401 ≤ h) (hi : h ≤ 2575)
+  multiple : ∀ {h : ℕ} (lo : 2407 ≤ h) (hi : h ≤ 2599)
     {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
     {q r : Surface} (geo : Parent q) (geo' : Parent r)
-    (pass : TerminalBanks.Pass Crt word 179555 view89 q)
-    (pass' : TerminalBanks.Pass Crt word 179555 view89 r)
+    (pass : TerminalBanks.Pass Crt word 179526 view89 q)
+    (pass' : TerminalBanks.Pass Crt word 179526 view89 r)
     {H : Equation} (prod : ProjectedProduct {q} H)
     (irr : Irreducible (H.map (algebraMap K1_14.Seeds SeedField)))
-    (de : 34 ≤ H.natDegree) (hz : 3400 ≤ KoalaRect.axisDegree H 1)
+    (de : 34 ≤ H.natDegree) (hz : 2500 ≤ KoalaRect.axisDegree H 1)
     {y v w : SeedClosure} (hit : OnSeedFibre q y v) (bad : OnSeedFibre r y w)
     (neq : v ≠ w), False
 
@@ -43,18 +43,18 @@ theorem narrow89 (law : ThinLaw89)
     {b : Book} {w t g : ℕ} (d : dual89 b w t)
     {u del} {M : Model u del} {Γ} (F : Family M Γ) {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
     (P : Packet F Crt view89 b.fee b.ordinateCredit b.seedCredit g b.seedMass w)
-    (loH : 2401 ≤ M.overhead.toNat) (hiH : M.overhead.toNat ≤ 2575)
+    (loH : 2407 ≤ M.overhead.toNat) (hiH : M.overhead.toNat ≤ 2599)
     (pr : ProjectedProduct P.parents P.projected)
-    (lo : 34 ≤ P.projected.natDegree) (hi : P.projected.natDegree ≤ 44) :
-    Γ.card ≤ t ∨ ∃ G : Pade.Row SeedField, G.primitive ∧ G.graphDegree ≤ 6 ∧
+    (lo : 34 ≤ P.projected.natDegree) (hi : P.projected.natDegree ≤ 46) :
+    Γ.card ≤ t ∨ ∃ G : Pade.Row SeedField, G.primitive ∧ G.graphDegree ≤ 5 ∧
       Pade.Controls (G.map (algebraMap SeedField Pade.Native.Sep)) (Pade.Native.sheets P.parents)
         (P.projected.natDegree-34+G.graphDegree) := by
   obtain ⟨H,R,eq,rm,large⟩ := split89 _ pr.primitive lo hi le_rfl
-  by_cases cash : H.natDegree ≤ 33 ∨ axisDegree H 1 < 3400
+  by_cases cash : H.natDegree ≤ 33 ∨ axisDegree H 1 < 2500
   · exact Or.inl (price_pair89 d F Crt P (by omega) pr lo hi eq rm cash)
   obtain ⟨h,ir⟩ := large.resolve_left (by omega)
   obtain ⟨q,hq,pq,iq⟩ := projected_factor89 P.geo pr eq ir h
-  have hz : 3400 ≤ axisDegree H 1 := by omega
+  have hz : 2500 ≤ axisDegree H 1 := by omega
   have hr := right_ne_zero_of_mul (eq ▸ pr.primitive.ne_zero : H*R ≠ 0)
   have hc := P.axis_cap 1
   rw [eq,KoalaRect.axisDegree_mul ir.ne_zero hr] at hc

@@ -48,12 +48,12 @@ inductive HelperKind {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I �
       (prime : Prime G) (slope : G.natDegree = 1)
       (jd2 : 2 ≤ jetDegree G) (jd7 : jetDegree G ≤ 7)
       (sd1 : 1 ≤ seedDegree G) (sdLt : seedDegree G < forbidCutoff k (jetDegree G))
-      (wtConst : jetDegree G * 128496 - 1 ≤
+      (wtConst : jetDegree G * 128452 - 1 ≤
         RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw)
 
-def classifyHelper {h : ℕ} (lo81 : 2401 ≤ h) (hi : h ≤ 2575) {D : PoleData h}
+def classifyHelper {h : ℕ} (lo81 : 2407 ≤ h) (hi : h ≤ 2599) {D : PoleData h}
     (Crt : CRTLift D) (word : K1.I → L) (k : Fin 5) : HelperKind Crt word k :=
-  have lo : 2401 ≤ h := by omega
+  have lo : 2407 ≤ h := by omega
   if hex : ∃ G : Jet, Common (helperSub Crt word k) G then
     let G := Classical.choose hex
     let com : Common (helperSub Crt word k) G := Classical.choose_spec hex
@@ -64,15 +64,15 @@ def classifyHelper {h : ℕ} (lo81 : 2401 ≤ h) (hi : h ≤ 2575) {D : PoleData
       Classical.choice (HelperPhysicalModel.exists_model Crt com.1 com.2.1)
     have hraw : 0 < 131071 - h := by omega
     have hlower := HelperWeightCap.weight_lower phys com.1.ne_zero (131071 - h) hraw
-    have hwtConst : jetDegree G * 128496 - 1 ≤
+    have hwtConst : jetDegree G * 128452 - 1 ≤
         RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw := by
       rw [hcaps.1] at hlower
-      have hend : 128496 ≤ 131071 - h := by omega
+      have hend : 128452 ≤ 131071 - h := by omega
       have hm := Nat.mul_le_mul_left (jetDegree G) hend
       rw [Nat.mul_comm (jetDegree G) (131071 - h)] at hm
       omega
     if hjd1 : jetDegree G = 1 then
-      have hw1 : 128495 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw := by
+      have hw1 : 128451 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw := by
         rw [hjd1] at hwtConst; omega
       have hsdCap : seedDegree G ≤ affineCap k :=
         forbid_a1_k lo81 hi Crt word phys k com (by omega) hw1
@@ -191,13 +191,13 @@ structure SlotData {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I →
       Prime (canon k) ∧ (canon k).natDegree = 1 ∧
       2 ≤ jetDegree (canon k) ∧ jetDegree (canon k) ≤ 7 ∧
       1 ≤ seedDegree (canon k) ∧ seedDegree (canon k) < forbidCutoff k (jetDegree (canon k)) ∧
-      jetDegree (canon k) * 128496 - 1 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw
+      jetDegree (canon k) * 128452 - 1 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw
 
 private def slotOfRaw {u del} {M : Model u del} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D}
     (P : Ext → Jet) (nz : ∀ i, P i ≠ 0) (pcaps : ∀ i, RowCaps (P i) (allShape i))
     (pax : ∀ i (ax : Fin 2), (Koala6978.ShaveS2Core.axisRowMap ax (P i)).degreeOf 0 ≤ axBox i ax)
-    (lo : 2401 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2575)
+    (lo : 2407 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2599)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     (k : Fin 5) (hk : HelperKind Crt (word M) k) (ex : Jet) (hc : hk.CanonProp ex) :
@@ -237,7 +237,7 @@ private theorem prof_slot_fits (pid : ProfId) (k : Fin 5) :
   cases pid <;> fin_cases k <;> decide
 
 
-private theorem has89 (pid:ProfId) (j:Fin 5) : 2≤j.val →
+private theorem has89 (pid:ProfId) (j:Fin 5) : (profOf pid).usesTier j →
     slotSource pid j = j ∧
     ((profOf pid).tr j).val = slotTier pid j ∧
     let a:=(profOf pid).helperShape j
@@ -252,10 +252,10 @@ private theorem eq89 {s t:K1_14.Shape} (b:s.m=t.m ∧ s.B=t.B ∧ s.J=t.J ∧ s.
 
 private theorem axisLimitSource (pid:ProfId) :
     (profOf pid).xLimit =
-      if ((profDpMask pid >>> (4:ℕ)) &&& 1) == 1 then 32945
-      else if ((profHvyMask pid >>> (4:ℕ)) &&& 1) == 1 then 40745
-      else if ((profNaMask pid >>> (4:ℕ)) &&& 1) == 1 then 49945
-      else 77174 := by
+      if ((profDpMask pid >>> (4:ℕ)) &&& 1) == 1 then 39100
+      else if ((profHvyMask pid >>> (4:ℕ)) &&& 1) == 1 then 49100
+      else if ((profNaMask pid >>> (4:ℕ)) &&& 1) == 1 then 61100
+      else 91900 := by
   cases pid <;> decide
 
 private theorem slotFourSource (pid:ProfId) : slotSource pid 4 = 4 := by
@@ -263,7 +263,7 @@ private theorem slotFourSource (pid:ProfId) : slotSource pid 4 = 4 := by
 
 theorem buildRows_general {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2401 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2575)
+    (lo : 2407 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2599)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     (sd : SlotData Crt (word M)) (pid : ProfId)
@@ -305,8 +305,8 @@ theorem buildRows_general {u del} {M : Model u del} {Γ : Finset K} (F : Family 
         · rw [if_pos h1]
           have hna := hNa k (beq_iff_eq.mp h1)
           obtain ⟨phys, _, _, jd2, _, sd1, _, hwt⟩ := sd.nonaffSpec k hna
-          have hw2 : 256991 ≤ RawPhysicalDegree.weight (131071 - M.overhead.toNat) (131071 - M.overhead.toNat - 1) phys.raw := by
-            have := Nat.mul_le_mul_right 128496 jd2; omega
+          have hw2 : 256903 ≤ RawPhysicalDegree.weight (131071 - M.overhead.toNat) (131071 - M.overhead.toNat - 1) phys.raw := by
+            have := Nat.mul_le_mul_right 128452 jd2; omega
           exact HelperSlot.ofShrunk P nz pcaps pax k (naU k) (by fin_cases k <;> decide) lo hi noPole residues
             (shr_na k lo hi Crt (word M) phys (hcom k hna) jd2 sd1 hw2)
         · rw [if_neg h1]
@@ -322,23 +322,23 @@ theorem buildRows_general {u del} {M : Model u del} {Γ : Finset K} (F : Family 
     · rw [if_pos h3]
       obtain ⟨hna, hdp⟩ := hDp 4 (beq_iff_eq.mp h3)
       obtain ⟨phys, _, _, _, _, sd1, _, hwt⟩ := sd.nonaffSpec 4 hna
-      exact AxisSlot88.ofKnown P nz pcaps pax ax 32945 lo hi noPole residues
+      exact AxisSlot88.ofKnown P nz pcaps pax ax 39100 lo hi noPole residues
         (Axis88.shr_deep ax lo hi Crt (word M) phys (hcom 4 hna) sd1 hwt hdp)
     · rw [if_neg h3]
       by_cases h2 : (((profHvyMask pid >>> (4:ℕ)) &&& 1) == 1) = true
       · rw [if_pos h2]
         obtain ⟨hna, hhv⟩ := hHvy 4 (beq_iff_eq.mp h2)
         obtain ⟨phys, _, _, _, _, sd1, _, hwt⟩ := sd.nonaffSpec 4 hna
-        exact AxisSlot88.ofKnown P nz pcaps pax ax 40745 lo hi noPole residues
+        exact AxisSlot88.ofKnown P nz pcaps pax ax 49100 lo hi noPole residues
           (Axis88.shr_heavy ax lo hi Crt (word M) phys (hcom 4 hna) sd1 hwt hhv)
       · rw [if_neg h2]
         by_cases h1 : (((profNaMask pid >>> (4:ℕ)) &&& 1) == 1) = true
         · rw [if_pos h1]
           have hna := hNa 4 (beq_iff_eq.mp h1)
           obtain ⟨phys, _, _, jd2, _, sd1, _, hwt⟩ := sd.nonaffSpec 4 hna
-          have hw2 : 256991 ≤ RawPhysicalDegree.weight (131071 - M.overhead.toNat) (131071 - M.overhead.toNat - 1) phys.raw := by
-            have := Nat.mul_le_mul_right 128496 jd2; omega
-          exact AxisSlot88.ofKnown P nz pcaps pax ax 49945 lo hi noPole residues
+          have hw2 : 256903 ≤ RawPhysicalDegree.weight (131071 - M.overhead.toNat) (131071 - M.overhead.toNat - 1) phys.raw := by
+            have := Nat.mul_le_mul_right 128452 jd2; omega
+          exact AxisSlot88.ofKnown P nz pcaps pax ax 61100 lo hi noPole residues
             (Axis88.shr_na ax lo hi Crt (word M) phys (hcom 4 hna) jd2 sd1 hw2)
         · rw [if_neg h1]
           obtain ⟨a,ae⟩:=slotOfRaw P nz pcaps pax lo hi noPole residues 4 (sd.hk 4) (sd.canon 4) (sd.hcanon 4)
@@ -348,7 +348,7 @@ theorem buildRows_general {u del} {M : Model u del} {Γ : Finset K} (F : Family 
     have e:(sl 4).out.exception=sd.canon (slotSource pid 4):=hbaseEx (slotSource pid 4)
     rw [slotFourSource] at e
     exact (aeq ax).trans e.symm
-  have key (j:Fin 5) (act:2≤j.val) :
+  have key (j:Fin 5) (act:(profOf pid).usesTier j) :
       (profOf pid).helperShape j=(Layer89.deck j ((profOf pid).tr j)).shape ∧
       Layer89.Key Crt (word M) j ((profOf pid).tr j) (sl j).out.exception:=by
     obtain ⟨eq,tier,shape⟩:=has89 pid j act

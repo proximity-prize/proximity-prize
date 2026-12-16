@@ -306,7 +306,7 @@ theorem rect_avoiding_of_virt_tri_cover (req : Request) (lo0 hi0 : ℕ) (ends : 
     (hr : P3_7_1.BankOK req.bank) (hsl : req.slope = 1)
     (hJ : req.shape.J < 131071 - hi0) (hU : req.shape.U < p) (hloPos : 0 < lo0) (hhiMax : hi0 ≤ 131070)
     (hres : 2 * req.reserve ≤ req.shape.B)
-    (hw : WidthGuard req.bank 179555 lo0 req.reserve)
+    (hw : WidthGuard req.bank 179526 lo0 req.reserve)
     (hcov : Cover (Triangular (virtReq req)) hi0 lo0 ends)
     {h : ℕ} (lo : lo0 ≤ h) (hi : h ≤ hi0)
     {D : PoleData h} (Crt : CRTLift D) (word : I → L)
@@ -319,7 +319,7 @@ theorem rect_avoiding_of_virt_tri_cover (req : Request) (lo0 hi0 : ℕ) (ends : 
   obtain ⟨a, b, ha, hb, _, htri⟩ := covered hcov lo hi
   have hp : 0 < h := by omega
   have hl : h ≤ 131070 := by omega
-  have hwide := HelperSource.width_at_height req.bank 179555 lo0 h req.reserve lo (by omega) hres hw
+  have hwide := HelperSource.width_at_height req.bank 179526 lo0 h req.reserve lo (by omega) hres hw
   have hnz : 0 < req.top h := (Nat.zero_le _).trans_lt hwide
   have hvirt := triangle_positive (virtReq req) hp ha hb (hJ.trans_le (by omega)) (by dsimp [virtReq]; omega) htri
   have hpos := rect_positive_of_virt_tri req.bank hUeven (PadeNativeQuotient.axis G)
@@ -334,29 +334,29 @@ theorem rect_shrunk_of_virt_tri_cover (bank : P1_7.Bank) (reserve deg wt sd othe
     (ends : List ℕ) (hUeven : bank.shape.U % 2 = 0)
     (hr : P3_7_1.BankOK bank) (hJ : bank.shape.J < 131071 - hi0) (hU : bank.shape.U < p)
     (hloPos : 0 < lo0) (hhiMax : hi0 ≤ 131070) (hres : 2 * reserve ≤ bank.shape.B)
-    (hw : WidthGuard bank 179555 lo0 reserve)
+    (hw : WidthGuard bank 179526 lo0 reserve)
     (hcov : Cover (Triangular (virtReq ⟨bank, reserve, deg + 1, 2, wt + otherWt, sd + 1⟩)) hi0 lo0 ends)
     {h : ℕ} (lo : lo0 ≤ h) (hi : h ≤ hi0)
     {D : PoleData h} (Crt : CRTLift D) (word : I → L)
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G)
-    (hcom : Common (KoalaRect.rectEvaluated Crt word bank.shape (cutoffCount bank.shape 179555 h reserve - 1)
+    (hcom : Common (KoalaRect.rectEvaluated Crt word bank.shape (cutoffCount bank.shape 179526 h reserve - 1)
         (squareBox bank.shape.U)) G)
     (jd : deg ≤ jetDegree G)
     (wd : wt ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw)
     (ud : sd ≤ seedDegree G) (other : otherWt ≤ 131071 - h - 1) :
-    (∃ H ∈ KoalaRect.rectEvaluated Crt word bank.shape (cutoffCount bank.shape 179555 h reserve - 1)
+    (∃ H ∈ KoalaRect.rectEvaluated Crt word bank.shape (cutoffCount bank.shape 179526 h reserve - 1)
         (squareBox bank.shape.U), H ≠ 0) ∧
     (∀ Q₁ Q₂,
-      Common (KoalaRect.rectEvaluated Crt word bank.shape (cutoffCount bank.shape 179555 h reserve - 1)
+      Common (KoalaRect.rectEvaluated Crt word bank.shape (cutoffCount bank.shape 179526 h reserve - 1)
           (squareBox bank.shape.U)) Q₁ →
-      Common (KoalaRect.rectEvaluated Crt word bank.shape (cutoffCount bank.shape 179555 h reserve - 1)
+      Common (KoalaRect.rectEvaluated Crt word bank.shape (cutoffCount bank.shape 179526 h reserve - 1)
           (squareBox bank.shape.U)) Q₂ →
       IsRelPrime Q₁ Q₂ → False) := by
   obtain ⟨a, b, ha, hb, _, htri⟩ := covered hcov lo hi
   have hp : 0 < h := by omega
   have hl : h ≤ 131070 := by omega
-  have hwide := HelperSource.width_at_height bank 179555 lo0 h reserve lo (by omega) hres hw
-  have hnz : 0 < cutoffCount bank.shape 179555 h reserve := (Nat.zero_le _).trans_lt hwide
+  have hwide := HelperSource.width_at_height bank 179526 lo0 h reserve lo (by omega) hres hw
+  have hnz : 0 < cutoffCount bank.shape 179526 h reserve := (Nat.zero_le _).trans_lt hwide
   have hvirt := triangle_positive (virtReq ⟨bank, reserve, deg + 1, 2, wt + otherWt, sd + 1⟩)
     hp ha hb (hJ.trans_le (by omega)) (by dsimp [virtReq]; omega) htri
   constructor
@@ -439,27 +439,27 @@ theorem cells_card_le_eligiblePositions (s : Shape) (h W t b c : ℕ) (hl : h �
       ext <;> omega
   · simp
 
-/-- Converts `ZVol` surplus `P1_7.debit h (virtBank bank) < gain (virtBank bank).shape 179555 h r d c v`
+/-- Converts `ZVol` surplus `P1_7.debit h (virtBank bank) < gain (virtBank bank).shape 179526 h r d c v`
 directly into `HelperAvoidance` positivity on `virtBank bank`! -/
 theorem virt_positive_of_surplus {h r d c v : ℕ} (bank : P1_7.Bank)
     (hp : 0 < h) (hl : h ≤ 131070) (hd : 0 < d)
-    (hsurp : P1_7.debit h (virtBank bank) < gain (virtBank bank).shape 179555 h r d c v) :
-    let N := cutoffCount (virtBank bank).shape 179555 h r
+    (hsurp : P1_7.debit h (virtBank bank) < gain (virtBank bank).shape 179526 h r d c v) :
+    let N := cutoffCount (virtBank bank).shape 179526 h r
     P1_7.debit h (virtBank bank) +
         ∑ W ∈ range N, debitAt (virtBank bank).shape h N W (d + c) d (d * (131071 - h - 1))
           (triSlots (virtBank bank).shape.U v) <
       triangle (virtBank bank).shape.U *
         shapeSum (virtBank bank).shape (fun q j => N + j - q * (131071 - h)) := by
   dsimp only
-  let N := cutoffCount (virtBank bank).shape 179555 h r
-  have htot := HelperSource.cutoff_total (virtBank bank).shape 179555 h r d c v hp (by omega) hd
+  let N := cutoffCount (virtBank bank).shape 179526 h r
+  have htot := HelperSource.cutoff_total (virtBank bank).shape 179526 h r d c v hp (by omega) hd
   dsimp only at htot
   have hsum_le :
-      ∑ W ∈ range (cutoffCount (virtBank bank).shape 179555 h r),
-        debitAt (virtBank bank).shape h (cutoffCount (virtBank bank).shape 179555 h r) W (d + c) d
+      ∑ W ∈ range (cutoffCount (virtBank bank).shape 179526 h r),
+        debitAt (virtBank bank).shape h (cutoffCount (virtBank bank).shape 179526 h r) W (d + c) d
           (d * (131071 - h - 1)) (triSlots (virtBank bank).shape.U v) ≤
-      ∑ W ∈ range (cutoffCount (virtBank bank).shape 179555 h r),
-        PowerLayers.layerCost (virtBank bank).shape h (cutoffCount (virtBank bank).shape 179555 h r) W d c v := by
+      ∑ W ∈ range (cutoffCount (virtBank bank).shape 179526 h r),
+        PowerLayers.layerCost (virtBank bank).shape h (cutoffCount (virtBank bank).shape 179526 h r) W d c v := by
     refine Finset.sum_le_sum fun W _ => ?_
     unfold debitAt PowerLayers.layerCost triSlots power
     dsimp only
@@ -471,11 +471,11 @@ on `squareBox bank.shape.U` directly from `ZVol` surplus on `virtBank bank`! -/
 theorem rect_helper_avoids_of_virt_surplus {h r d c v : ℕ} (hp : 0 < h) (hl : h ≤ 131070) (hd : 0 < d)
     {D : PoleData h} (Crt : CRTLift D) (word : I → L) (bank : P1_7.Bank)
     (hUeven : bank.shape.U % 2 = 0) (hr : P3_7_1.BankOK bank)
-    (hU : bank.shape.U < p) (hwide : WidthGuard bank 179555 h r)
-    (hsurp : P1_7.debit h (virtBank bank) < gain (virtBank bank).shape 179555 h r d c v)
+    (hU : bank.shape.U < p) (hwide : WidthGuard bank 179526 h r)
+    (hsurp : P1_7.debit h (virtBank bank) < gain (virtBank bank).shape 179526 h r d c v)
     {G : Jet} (irr : Irreducible G) (seeded : UsesSeed G)
     (hslope : d ≤ G.natDegree) (hseed : v ≤ seedDegree G) (hexcess : G.natDegree + c ≤ jetDegree G) :
-    ∃ Q ∈ KoalaRect.rectEvaluated Crt word bank.shape (cutoffCount bank.shape 179555 h r - 1)
+    ∃ Q ∈ KoalaRect.rectEvaluated Crt word bank.shape (cutoffCount bank.shape 179526 h r - 1)
         (squareBox bank.shape.U), ¬ G ∣ Q := by
   obtain ⟨M⟩ := HelperPhysicalModel.exists_model Crt irr (hd.trans_le hslope)
   have hwt : d * (131071 - h - 1) ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) M.raw := by
@@ -491,7 +491,7 @@ theorem rect_helper_avoids_of_virt_surplus {h r d c v : ℕ} (hp : 0 < h) (hl : 
   have hvirt := virt_positive_of_surplus bank hp hl hd hsurp
   have hpos := rect_positive_of_virt_tri bank hUeven (PadeNativeQuotient.axis G)
     (hseed.trans (seedDegree_le_axis_sum G)) hvirt
-  have hnz : 0 < cutoffCount bank.shape 179555 h r := (Nat.zero_le _).trans_lt hwide
+  have hnz : 0 < cutoffCount bank.shape 179526 h r := (Nat.zero_le _).trans_lt hwide
   exact HelperAvoidance.rect_avoiding hp hl Crt word bank.shape (squareBox bank.shape.U)
     (PadeNativeQuotient.axis G) M irr (hd.trans_le hslope) seeded hU (by omega) hslope hwt
     (fun _ => le_rfl) (squareBox_sum_le bank.shape.U) hr.moment.2 hnz hwide.le hr.nodes.le hr.moment.1 hpos
@@ -501,13 +501,13 @@ theorem rect_helper_avoids_of_virt_surplus {h r d c v : ℕ} (hp : 0 < h) (hl : 
 theorem rect_helper_not_two_of_virt_surplus {h r : ℕ} (hp : 0 < h) (hl : h ≤ 131070)
     {D : PoleData h} (Crt : CRTLift D) (word : I → L) (bank : P1_7.Bank)
     (hUeven : bank.shape.U % 2 = 0) (hr : P3_7_1.BankOK bank)
-    (hU : bank.shape.U < p) (hwide : WidthGuard bank 179555 h r)
-    (hsurp : P1_7.debit h (virtBank bank) < gain (virtBank bank).shape 179555 h r 2 0 1)
+    (hU : bank.shape.U < p) (hwide : WidthGuard bank 179526 h r)
+    (hsurp : P1_7.debit h (virtBank bank) < gain (virtBank bank).shape 179526 h r 2 0 1)
     {G H : Jet} (g : Irreducible G) (hi : Irreducible H) (cop : IsRelPrime G H)
     (gs : 0 < G.natDegree) (hs : 0 < H.natDegree) (gu : UsesSeed G) (hu : UsesSeed H)
-    (allG : ∀ Q ∈ KoalaRect.rectEvaluated Crt word bank.shape (cutoffCount bank.shape 179555 h r - 1)
+    (allG : ∀ Q ∈ KoalaRect.rectEvaluated Crt word bank.shape (cutoffCount bank.shape 179526 h r - 1)
         (squareBox bank.shape.U), G ∣ Q)
-    (allH : ∀ Q ∈ KoalaRect.rectEvaluated Crt word bank.shape (cutoffCount bank.shape 179555 h r - 1)
+    (allH : ∀ Q ∈ KoalaRect.rectEvaluated Crt word bank.shape (cutoffCount bank.shape 179526 h r - 1)
         (squareBox bank.shape.U), H ∣ Q) : False := by
   obtain ⟨MG⟩ := HelperPhysicalModel.exists_model Crt g gs
   obtain ⟨MH⟩ := HelperPhysicalModel.exists_model Crt hi hs
@@ -552,7 +552,7 @@ theorem rect_helper_not_two_of_virt_surplus {h r : ℕ} (hp : 0 < h) (hl : h ≤
   have hvirt := virt_positive_of_surplus bank hp hl (by decide : 0 < (2 : ℕ)) hsurp
   have hpos := rect_positive_of_virt_tri bank hUeven (PadeNativeQuotient.axis (G * H))
     (hsdGH.trans (seedDegree_le_axis_sum (G * H))) hvirt
-  have hnz : 0 < cutoffCount bank.shape 179555 h r := (Nat.zero_le _).trans_lt hwide
+  have hnz : 0 < cutoffCount bank.shape 179526 h r := (Nat.zero_le _).trans_lt hwide
   apply HelperAvoidance.rect_contradiction hp hl Crt word bank.shape (squareBox bank.shape.U)
     (PadeNativeQuotient.axis (G * H)) (MG.mul MH) (mul_ne_zero g.ne_zero hi.ne_zero)
     hdegGH hslGH hwtGH (fun _ => le_rfl) (squareBox_sum_le bank.shape.U) hr.moment.2 hnz hwide.le
@@ -564,17 +564,17 @@ theorem rect_helper_not_two_of_virt_surplus {h r : ℕ} (hp : 0 < h) (hl : h ≤
   · exact RectangularHelperShift.common_power hp hW Crt word bank.shape (squareBox bank.shape.U)
       hi hs hu hU allH P inside
 
-/-- Nonzero row in `rectEvaluated Crt word bank.shape (cutoffCount bank.shape 179555 h r - 1)
+/-- Nonzero row in `rectEvaluated Crt word bank.shape (cutoffCount bank.shape 179526 h r - 1)
 (squareBox bank.shape.U)` directly from `ZVol` surplus on `virtBank bank`. -/
 theorem rect_helper_nonzero_of_virt_surplus {h r d c v : ℕ} (hp : 0 < h) (hl : h ≤ 131070) (hd : 0 < d)
     {D : PoleData h} (Crt : CRTLift D) (word : I → L) (bank : P1_7.Bank)
     (hUeven : bank.shape.U % 2 = 0) (hr : P3_7_1.BankOK bank)
-    (hwide : WidthGuard bank 179555 h r)
-    (hsurp : P1_7.debit h (virtBank bank) < gain (virtBank bank).shape 179555 h r d c v) :
-    ∃ P ∈ KoalaRect.rectEvaluated Crt word bank.shape (cutoffCount bank.shape 179555 h r - 1)
+    (hwide : WidthGuard bank 179526 h r)
+    (hsurp : P1_7.debit h (virtBank bank) < gain (virtBank bank).shape 179526 h r d c v) :
+    ∃ P ∈ KoalaRect.rectEvaluated Crt word bank.shape (cutoffCount bank.shape 179526 h r - 1)
         (squareBox bank.shape.U), P ≠ 0 := by
   have hvirt := virt_positive_of_surplus bank hp hl hd hsurp
-  have hnz : 0 < cutoffCount bank.shape 179555 h r := (Nat.zero_le _).trans_lt hwide
+  have hnz : 0 < cutoffCount bank.shape 179526 h r := (Nat.zero_le _).trans_lt hwide
   exact rect_nonzero_of_virt_positive hp hl Crt word bank hUeven hr hnz hwide.le
     ((Nat.le_add_right _ _).trans_lt hvirt)
 
@@ -637,7 +637,7 @@ theorem rect_avoiding_of_subrect_cover (req : Request) (sh lo0 hi0 : ℕ) (ends 
     (hr : P3_7_1.BankOK req.bank) (hsl : req.slope = 1)
     (hJ : req.shape.J < 131071 - hi0) (hU : req.shape.U < p) (hloPos : 0 < lo0) (hhiMax : hi0 ≤ 131070)
     (hres : 2 * req.reserve ≤ req.shape.B)
-    (hw : WidthGuard req.bank 179555 lo0 req.reserve)
+    (hw : WidthGuard req.bank 179526 lo0 req.reserve)
     (hcov : Cover (PhysicalWindow.Rectangle (subRectReq req sh) sh) hi0 lo0 ends)
     {h : ℕ} (lo : lo0 ≤ h) (hi : h ≤ hi0)
     {D : PoleData h} (Crt : CRTLift D) (word : I → L)
@@ -650,7 +650,7 @@ theorem rect_avoiding_of_subrect_cover (req : Request) (sh lo0 hi0 : ℕ) (ends 
   obtain ⟨a, b, ha, hb, _, hrect⟩ := covered hcov lo hi
   have hp : 0 < h := by omega
   have hl : h ≤ 131070 := by omega
-  have hwide := HelperSource.width_at_height req.bank 179555 lo0 h req.reserve lo (by omega) hres hw
+  have hwide := HelperSource.width_at_height req.bank 179526 lo0 h req.reserve lo (by omega) hres hw
   have hnz : 0 < req.top h := (Nat.zero_le _).trans_lt hwide
   have hUsub : req.shape.U / 2 + sh ≤ req.shape.U := by omega
   have hpos := PhysicalWindow.rectangle_positive (subRectReq req sh) sh hp ha hb

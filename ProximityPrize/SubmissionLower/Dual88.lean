@@ -154,14 +154,14 @@ private theorem cmp_pair (k:Fin 4) (jb:b.J≤b.B) (c:RowCaps P s) :
 
 private theorem tariff (k:Fin 4) (jb:b.J≤b.B)
     (act:Active I) (du:dual I) (nz:P≠0) (cap:RowCaps P s)
-    (contact:orderOn I P 10)
+    (contact:orderOn I P 17)
     (unit:ℕ)
     (one:∀ f:Jet, Irreducible f → f∣P → ∀ a:ℕ,0<a → orderOn I f a →
       unit*a<pairCap (ownShape f) b k) :
-    unit*10 < pairCap s b k := by
+    unit*17 < pairCap s b k := by
   letI := act.prime
   let size (Q:Jet):=pairCap (ownShape Q) b k
-  let m:=10
+  let m:=17
   have h2:m<K1.p:=by decide
   have all (D:Jet) (dvd:D∣P) (n:ℕ) (le:n ≤ m) (test:orderOn I D n)
       (pos:0<n) : unit*n < size D:=by
@@ -185,15 +185,15 @@ private theorem tariff (k:Fin 4) (jb:b.J≤b.B)
         exact (ha (by omega)).trans_le (Nat.le_add_right _ _)
       exact Nat.add_lt_add (ha (by omega)) (hb (by omega))
 
-  exact (all P (dvd_refl P) 10 le_rfl contact (by decide)).trans_le (cmp_pair k jb cap)
+  exact (all P (dvd_refl P) 17 le_rfl contact (by decide)).trans_le (cmp_pair k jb cap)
 
 private theorem ordinary_energy (u b:ℕ) (large:215000<u*b+u*b) :
-    3*215000<u*432+5490*b:=by
+    2*215000<u*492+7862*b:=by
   by_contra! h
-  by_cases small:u≤750
-  · have := Nat.mul_le_mul small (by omega:b≤117)
+  by_cases small:u≤498
+  · have := Nat.mul_le_mul small (by omega:b≤57)
     omega
-  · have := Nat.mul_le_mul (by omega:u≤1494) (by omega:b≤58)
+  · have := Nat.mul_le_mul (by omega:u≤874) (by omega:b≤24)
     omega
 
 private theorem dualCap (k:Fin 4) (N:ℕ)
@@ -201,34 +201,34 @@ private theorem dualCap (k:Fin 4) (N:ℕ)
     (ctx:Context M F D) (fit:BaseFit88 prof) (nc:¬Cut88 R I test88)
     (act:Active I) (clean:R.Clean I) (du:dual I) (lift:Lift88 prof I) :
     sectionDegree I k ≤ N := by
-  obtain ⟨nt,compat⟩:=Cut88.freedom nc
-  have P:=free_cap R 14
+  obtain ⟨nt,compat⟩:=Cut88.extra19 nc
+  have P:=free_cap R 19
   by_contra! h
   have sys:System {I} base88:=by
     rcases lift.system fit with sys|low
     · exact sys
     · exact (h.not_ge ((low k).trans (by
         rcases cases0 with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> decide))).elim
-  have main:=HelperPrefix.dual_order_of_tests act du (free R 14) 9 (by decide)
+  have main:=HelperPrefix.dual_order_of_tests act du (free R 19) 16 (by decide)
     (fun w hw=>nt w (Nat.lt_succ_of_le hw))
-  have b : pairCap (freeShape 14) dualBank.shape k ≤ 3*N*10:=by
+  have b : pairCap (freeShape 19) dualBank.shape k ≤ 2*N*17:=by
     rcases cases0 with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> decide +kernel
   apply b.not_gt
-  apply tariff k (by decide) act du (free_nz R 14) P main
+  apply tariff k (by decide) act du (free_nz R 19) P main
   intro f ir dvd a pos hf
   have onf := mem act du pos hf
   have uses:UsesSeed f:=by
     by_contra no
     obtain ⟨g,hg⟩:=K1_14_3R.fixed_of_no_seed f no
-    change f ∣ (R.slot (helperIdx 14)).out.free 14 at dvd
-    rw [(R.fixedFree 14).factorization] at dvd
+    change f ∣ (R.slot (helperIdx 19)).out.free 19 at dvd
+    rw [(R.fixedFree 19).factorization] at dvd
     rcases ir.prime.dvd_or_dvd dvd with dl | dr
-    · exact (clean.1 14).1 (I.mem_of_dvd (map_dvd toJet dl) onf)
+    · exact (clean.1 19).1 (I.mem_of_dvd (map_dvd toJet dl) onf)
     · rw [←hg] at ir dr
-      exact (R.fixedFree 14).stripped g ir dr
+      exact (R.fixedFree 19).stripped g ir dr
   by_cases z:f.natDegree=0
-  · have c:=divisor_caps (free_nz R 14) P dvd
-    have low:Included (ownShape f) (freeShape 14):= (caps_iff _ _).mp c
+  · have c:=divisor_caps (free_nz R 19) P dvd
+    have low:Included (ownShape f) (freeShape 19):= (caps_iff _ _).mp c
     have sm : (ownShape f).B<K1.p:=(low 0).trans_lt (by decide)
     obtain ⟨bd,ch⟩:=ordinary act compat ir dvd z sm onf
     have sb:=single (show (chainShape (ownShape f)).J ≤ (chainShape (ownShape f)).B from bd)
@@ -237,8 +237,8 @@ private theorem dualCap (k:Fin 4) (N:ℕ)
     obtain rfl:a=1:=by omega
     let B:=(ownShape f).B
     let U:=(ownShape f).U
-    have cb:B≤344:=low 0
-    have cu:U≤3462:=low 2
+    have cb:B≤451:=low 0
+    have cu:U≤5664:=low 2
     have jz:(ownShape f).J=0:=z
     have m:=h.trans_le sb
     rcases cases0 with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩
@@ -260,8 +260,8 @@ private theorem dualCap (k:Fin 4) (N:ℕ)
     · exact Or.inr (Or.inr pl))
   obtain ⟨Q,nd,c,n⟩:=Cut88.power dualWide (by decide) ctx
     (fun h=>nc (h.mono (by intro j;fin_cases j <;> decide +kernel))) act du (by decide) sup
-  rw [mul_comm (3*N) a,←mul_assoc]
-  exact (Nat.mul_lt_mul_of_pos_left h (Nat.mul_pos pos (by decide : 0<3))).trans_le
+  rw [mul_comm (2*N) a,←mul_assoc]
+  exact (Nat.mul_lt_mul_of_pos_left h (Nat.mul_pos pos (by decide : 0<2))).trans_le
     (pair k act du (irreducible_cut ir nd) (own_J_le_B ir.ne_zero) (by decide)
       (own_caps f) c pos (by decide) hf n)
 

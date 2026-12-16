@@ -48,8 +48,8 @@ theorem reduced (N:Native G) (gp:G.primitive) (t:ℕ)
   refine ⟨by omega,by omega,by omega,?_,?_,?_,?_⟩ <;>omega
 
 theorem small_once (N:Native G) (gp:G.primitive) (h:NativeWitnessBank.witnessed N {q} H)
-    (hz:3400≤axisDegree H 1) (tiny:axis N.poly 1≤160) (sh:Rows P 4104 900 401000 90000)
-    (ord:OrderAt q P k) (hard:68<k) : N.poly∣P := by
+    {e r:ℕ} (hz:e≤axisDegree H 1) (tiny:60000+900*axis N.poly 1<(r+1)*e) (sh:Rows P 4145 900 431000 60000)
+    (ord:OrderAt q P k) (hard:r<k) : N.poly∣P := by
   apply proj_zero N gp sh.top
   by_contra nz
   have pc: H^k ∣ proj N 900 P :=
@@ -59,11 +59,12 @@ theorem small_once (N:Native G) (gp:G.primitive) (h:NativeWitnessBank.witnessed 
   have cut := (proj_width N gp sh le_rfl).2.2
   rw [eq,axisDegree_mul (pow_ne_zero _ h.1.primitive.ne_zero) dn,axisDegree_pow h.1.primitive.ne_zero] at cut
   have cost:=Nat.mul_le_mul_left k hz
+  have rcost:=Nat.mul_le_mul_right e (show r+1≤k from hard)
   omega
 
 theorem power_small (N:Native G) (gp:G.primitive) (h:NativeWitnessBank.witnessed N {q} H)
-    (hz:3400≤axisDegree H 1) (tiny:axis N.poly 1≤160) (sh:Rows P 4104 900 401000 90000)
-    (ord:OrderAt q P k) (t:ℕ) (less:t≤k-68) : N.poly^t∣P := by
+    {e r:ℕ} (hz:e≤axisDegree H 1) (tiny:60000+900*axis N.poly 1<(r+1)*e) (sh:Rows P 4145 900 431000 60000)
+    (ord:OrderAt q P k) (t:ℕ) (less:t≤k-r) : N.poly^t∣P := by
   induction t with
   | zero=>simp
   | succ t ih=>
@@ -77,37 +78,55 @@ theorem power_small (N:Native G) (gp:G.primitive) (h:NativeWitnessBank.witnessed
     exact mul_dvd_mul_left _ d
 
 theorem small_cut (N:Native G) (gp:G.primitive) (h:NativeWitnessBank.witnessed N {q} H)
-    (hz:3400≤axisDegree H 1) (tiny:axis N.poly 1≤160) (grade:7≤G.graphDegree)
-    (V:Submodule FX Jet) (shape:∀ P∈V,Rows P 4104 900 401000 90000)
+    {e r c a l:ℕ} (hz:e≤axisDegree H 1)
+    (tiny:60000+900*axis N.poly 1<(r+1)*e) (minA:a≤axis N.poly 0)
+    (minD:l≤axis N.poly 1) (grade:c≤G.graphDegree)
+    (V:Submodule FX Jet) (shape:∀ P∈V,Rows P 4145 900 431000 60000)
     (ord:∀ P∈V,OrderAt q P k) :
-    finrank FX V ≤ area*low k := by
-  let t:=k-68
+    finrank FX V ≤ low c r a l k := by
+  let t:=k-r
   obtain ⟨f,inj,eq⟩:= quotient_map V.subtype V.subtype_injective (pow_ne_zero t N.primitive.ne_zero)
     (fun p=>power_small N gp h hz tiny (shape p.val p.property) (ord p.val p.property) t le_rfl)
   rw [←LinearMap.finrank_range_of_inj inj]
-  by_cases out:900<t
+  have bnd (p:V) (pn:f p≠0) : a*t + axis (f p) 0 ≤ 431000 ∧ l*t + axis (f p) 1 ≤ 60000 := by
+    have fst:=(shape p.val p.property).fst
+    have snd:=(shape p.val p.property).snd
+    change axis (V.subtype p) 0 ≤ 431000 at fst
+    change axis (V.subtype p) 1 ≤ 60000 at snd
+    rw [eq p,axis_mul (pow_ne_zero _ N.primitive.ne_zero) pn,
+       PadeNativeQuotient.axis_pow N.primitive.ne_zero] at fst snd
+    have lb:=Nat.mul_le_mul_left t minD
+    have ac:=Nat.mul_le_mul_left t minA
+    rw [Nat.mul_comm t l] at lb
+    rw [Nat.mul_comm t a] at ac
+    omega
+  by_cases out:900<t ∨ 60000<l*t ∨ 431000<a*t
   · have z:∀ Q∈f.range,Q=0 := by
       rintro _ ⟨p,rfl⟩
       by_contra pn
-      exact out.not_ge (reduced N gp t (shape p.val p.property) (eq p) pn).1
+      have:=bnd p pn
+      have:=(reduced N gp t (shape p.val p.property) (eq p) pn).1
+      omega
     rw [done_zero z];omega
-  have cap:∀ Q∈f.range,Rows Q (4104-7*t) (900-t) 401000 90000:=by
+  have cap:∀ Q∈f.range,Rows Q (4145-c*t) (900-t) (431000-a*t) (60000-l*t):=by
     rintro _ ⟨p,rfl⟩
     by_cases pn:f p=0
     · rw [pn];exact Rows.zero
     have m:=(reduced N gp t (shape p.val p.property) (eq p) pn).2.2.2
     have lb:=Nat.mul_le_mul_left t grade
-    rw [Nat.mul_comm t 7] at lb
-    exact m.mono (by omega) le_rfl le_rfl (by omega)
-  change finrank FX f.range ≤ area*(∑ i∈range (901-t),(4105-7*t-i))
-  refine grade_bound f.range cap (901-t) (by omega) (fun i=>4105-7*t-i) ?_
+    rw [Nat.mul_comm t c] at lb
+    have:=bnd p pn
+    exact ⟨m.tot.trans (by omega),m.top,by omega,by omega⟩
+  change finrank FX f.range ≤ (431001-a*t)*(60001-l*t)*(∑ i∈range (901-t),(4146-c*t-i))
+  rw [show 431001-a*t=431000-a*t+1 by omega,show 60001-l*t=60000-l*t+1 by omega]
+  refine grade_bound f.range cap (901-t) (by omega) (fun i=>4146-c*t-i) ?_
   rintro _ ⟨p,rfl⟩ i _ nz
   have pn:f p≠0:=by intro he;rw [he] at nz;simp at nz
   have d:=(reduced N gp t (shape p.val p.property) (eq p) pn).2.1
   have lb:=Nat.mul_le_mul_left t grade
+  rw [Nat.mul_comm t c] at lb
   have m:=(cap _ ⟨p,rfl⟩).cap i nz
   omega
 
 end Research6966.AxisWitness89
 end
-

@@ -6,8 +6,8 @@ set_option maxHeartbeats 6000000
 set_option autoImplicit true
 set_option linter.constructorNameAsVariable false
 
-/-! Trimmed 69.88 order-two scalar source (`m = 77, B = 105, J = 32, C = 14`,
-constant cap, prefix rank ≤ 572781, surplus = +909255). -/
+/-! Certified 69.91 order-two scalar source (`m = 77, B = 105, J = 32, C = 14`,
+trimmed cap and explicit kernel vectors, prefix rank ≤ 580047, surplus = +21137). -/
 
 namespace Koala6978.ScalarSource
 open Koala6978.ScalarCore (source native_shape moments prefix_bound)
@@ -22,30 +22,30 @@ theorem small6978_shape : i4.Rz small6978 :=
 
 theorem small_equation (w : i4.Node → i4.K) :
     ∃ Q : P5_8.Equation, i4.ato small6978 Q ∧
-      ∀ f ∈ i4.close 179555 w, PolynomialDifferential.differentialSpecialization Q f = 0 := by
+      ∀ f ∈ i4.close 179526 w, PolynomialDifferential.differentialSpecialization Q f = 0 := by
   have hs : i4.Rz small6978 := small6978_shape
-  have hw : small6978.m ≤ small6978.m * 179555 - i4.N * small6978.B := by decide
+  have hw : small6978.m ≤ small6978.m * 179526 - i4.N * small6978.B := by decide
   have silent : i4.axY small6978 106 := by
     intro x hx hq
     have hb : x.q ≤ 105 := (native_shape.support x hx).1
     omega
-  have pre : i4.aWw small6978 106 ≤ 572781 := prefix_bound
-  have hrank := (a9M.proof 179555 small6978 106 hs hw le_rfl silent).trans pre
-  have hr := (cw9.proof 179555 small6978 hs hw w).trans (Nat.mul_le_mul_left i4.n hrank)
-  have hdim := i4.cqa 179555 small6978 hs hw
-  have hc : small6978.E.card = 25234 := moments.1
-  have hq : (∑ j ∈ small6978.E, j.q) = 1516179 := moments.2.1
-  have hv : (∑ j ∈ small6978.E, j.v) = 512438 := moments.2.2
+  have pre : i4.aWw small6978 106 ≤ 580047 := prefix_bound
+  have hrank := (a9M.proof 179526 small6978 106 hs hw le_rfl silent).trans pre
+  have hr := (cw9.proof 179526 small6978 hs hw w).trans (Nat.mul_le_mul_left i4.n hrank)
+  have hdim := i4.cqa 179526 small6978 hs hw
+  have hc : small6978.E.card = 25580 := moments.1
+  have hq : (∑ j ∈ small6978.E, j.q) = 1537715 := moments.2.1
+  have hv : (∑ j ∈ small6978.E, j.v) = 523510 := moments.2.2
   have hm : small6978.m = 77 := rfl
-  have surplus : i4.n * 572781 + i4.N * (∑ j ∈ small6978.E, j.q) <
-      small6978.m * 179555 * small6978.E.card + ∑ j ∈ small6978.E, j.v := by
+  have surplus : i4.n * 580047 + i4.N * (∑ j ∈ small6978.E, j.q) <
+      small6978.m * 179526 * small6978.E.card + ∑ j ∈ small6978.E, j.v := by
     rw [hc, hq, hv, hm]
     decide +kernel
   rw [← hdim] at surplus
-  have hlt : i4.Vv 179555 small6978 w < Fintype.card (i4.apU 179555 small6978) :=
+  have hlt : i4.Vv 179526 small6978 w < Fintype.card (i4.apU 179526 small6978) :=
     hr.trans_lt (Nat.lt_of_add_lt_add_right surplus)
   obtain ⟨Q, hQ, hwt, hlocal⟩ := i4.interpolant hs hw w hlt
-  exact ⟨Q, hQ, i4.specializes (A := 179555) (s := small6978) (w := w) hwt hlocal⟩
+  exact ⟨Q, hQ, i4.specializes (A := 179526) (s := small6978) (w := w) hwt hlocal⟩
 
 #print axioms small_equation
 end Koala6978.ScalarSource

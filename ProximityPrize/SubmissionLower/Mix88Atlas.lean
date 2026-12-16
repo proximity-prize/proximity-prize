@@ -20,9 +20,9 @@ def plan : Shape := ⟨2953,4104,900,491000⟩
 def box : Fin 2 → ℕ := ![347189,347189]
 def nodes : ℕ := 780113223614464
 def moment : ℕ := 7866172868362
-def limit : ℕ := 1016136536
+def limit : ℕ := 981108317
 def Pays (e a z : ℕ) : Prop :=
-  ∃ code:ℕ, Mix87Charge.Safe code a (e-z+a) (z-a) ∧ Nat.ble (Mix87Charge.bank87 code 2953 4104 900 179555 2575 e a z) 1016136536 = true
+  ∃ code:ℕ, Mix87Charge.Safe code a (e-z+a) (z-a) ∧ Nat.ble (Mix87Charge.bank87 code 2953 4104 900 179526 2599 e a z) 981108317 = true
 
 private theorem nodes_ok : P1_7_1.nodeRows plan ≤ nodes := by
   have rank := P1_7_1_2.six_nodeRows plan (by decide) (by decide)
@@ -33,21 +33,21 @@ private theorem nodes_ok : P1_7_1.nodeRows plan ≤ nodes := by
 private theorem pole_ok : P1_7_1.groupedPoleMoment plan.B plan.J ≤ moment :=
   _root_.ZPoleFast.certified_of_fast 4104 900 7866172868362 (by decide) (by decide +kernel)
 
-private theorem first : Oct86.rectDebit plan.U 2401 nodes moment box + Oct86.area plan.U box * (2 * 2401) * limit
-  < Oct86.area plan.U box * HelperWindowPrefix.volume (plan.m * 179555) plan.B plan.J (131071 - 2401) := by decide +kernel
-private theorem last : Oct86.rectDebit plan.U 2575 nodes moment box + Oct86.area plan.U box * (2 * 2575) * limit
-  < Oct86.area plan.U box * HelperWindowPrefix.volume (plan.m * 179555) plan.B plan.J (131071 - 2575) := by decide +kernel
+private theorem first : Oct86.rectDebit plan.U 2407 nodes moment box + Oct86.area plan.U box * (2 * 2407) * limit
+  < Oct86.area plan.U box * HelperWindowPrefix.volume (plan.m * 179526) plan.B plan.J (131071 - 2407) := by decide +kernel
+private theorem last : Oct86.rectDebit plan.U 2599 nodes moment box + Oct86.area plan.U box * (2 * 2599) * limit
+  < Oct86.area plan.U box * HelperWindowPrefix.volume (plan.m * 179526) plan.B plan.J (131071 - 2599) := by decide +kernel
 
-theorem ready {h e a z : ℕ} (lower : 2401 ≤ h) (upper : h ≤ 2575)
+theorem ready {h e a z : ℕ} (lower : 2407 ≤ h) (upper : h ≤ 2599)
     {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L) (S : Finset Surface)
     (geo : ∀ q ∈ S, Parent q)
-    (pass : ∀ q ∈ S, TerminalBanks.Pass Crt word 179555 envelope q)
+    (pass : ∀ q ∈ S, TerminalBanks.Pass Crt word 179526 envelope q)
     {f : Equation} (whole : ProjectedProduct S f) (deg : e ≤ f.natDegree)
-    (ep:0<e) (ap:1≤a) (full:2 * 131071 * SpreadInterval.maxOrder plan e < plan.m * 179555)
+    (ep:0<e) (ap:1≤a) (full:2 * 131071 * SpreadInterval.maxOrder plan e < plan.m * 179526)
     (works:Pays e a z) : Mix86.Blocked S e a z := by
   obtain ⟨code,safe,checked⟩:=works
   have fits : TerminalBanks.inside plan envelope := by unfold TerminalBanks.inside; decide
-  have width : plan.B * (131071 - h) ≤ plan.m * 179555 :=
+  have width : plan.B * (131071 - h) ≤ plan.m * 179526 :=
     (Nat.mul_le_mul_left _ (Nat.sub_le_sub_left lower 131071)).trans (by decide)
   exact Mix87OctCharge.charged_block (by omega) (by omega) (by change h < 2130706433; omega)
     Crt word box fits (by decide) (by decide) (by decide) (by decide) width nodes_ok pole_ok

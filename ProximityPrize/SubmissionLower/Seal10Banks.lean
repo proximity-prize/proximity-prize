@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.Oct86Aux
 import ProximityPrize.SubmissionLower.MiscMomFast
 import ProximityPrize.SubmissionLower.R6960ExceptionalStage
 import ProximityPrize.SubmissionLower.Far6978Chart
@@ -292,9 +293,9 @@ open Lower6960.DifferentialContact (Native)
 open Lower6960.HelperSource (cutoffCount)
 open scoped BigOperators Classical
 
-abbrev Model (u : P1.Words) (del : Finset I) := P1.ModelAt 34105 u del
+abbrev Model (u : P1.Words) (del : Finset I) := P1.ModelAt 34163 u del
 abbrev Family {u : P1.Words} {del : Finset I} (M : Model u del) (Γ : Finset K) :=
-  P1.FamilyAt 179555 M Γ
+  P1.FamilyAt 179526 M Γ
 
 variable {u : P1.Words} {del : Finset I} {M : Model u del} {Γ T : Finset K}
 
@@ -311,7 +312,7 @@ theorem scalar_degree (F : Family M Γ) (γ : K) (hγ : γ ∈ Γ) :
     omega
 
 theorem subset_word (F : Family M Γ) (sub : T ⊆ Γ) {A d : ℕ}
-    (ha : A ≤ 179555) (hd : 131071 + M.overhead.toNat ≤ d) :
+    (ha : A ≤ 179526) (hd : 131071 + M.overhead.toNat ≤ d) :
     RetainedShortening.Word A d M.word F.scalar T where
   distinct := F.distinct.mono sub
   degree γ hγ := (scalar_degree F γ (sub hγ)).trans hd
@@ -344,7 +345,7 @@ theorem chart_exists (F : Family M Γ) : Nonempty (Chart F) := by
 variable {F : Family M Γ}
 
 theorem Chart.native (c : Chart F) {A W r : ℕ} {s : Shape} {P : Jet}
-    (ha : A ≤ 179555) (inside : P ∈ evaluated c.crt (word M) s W)
+    (ha : A ≤ 179526) (inside : P ∈ evaluated c.crt (word M) s W)
     (width : W + 2 * M.overhead.toNat * r < s.m * A) (γ : K) (hγ : γ ∈ Γ) :
     Native (RingHom.ker (jetMarkHom (M.label γ) (F.scalar γ))) (r+1) P :=
   Lower6960.PrefixRows.contact_of_crt c.crt (word M) s P inside width c.regular
@@ -386,26 +387,48 @@ theorem triangle_rank {h «Z» : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I 
   rw [fullVolume_eq b.shape fit narrow wide]
   exact floor
 
+open Research6969.PhysicalWindow (Request Cover covered)
+
+abbrev thirdRequest (b : Bank) (r a d v : ℕ) : Request := ⟨b,r,a,d,0,v⟩
+
+def Surplus (b : Bank) (h «Z» a d v : ℕ) : Prop :=
+  ∃ r y : ℕ, «Z» = (thirdRequest b r a d v).top h ∧ y ≤ b.shape.U ∧
+    Oct86.Margin (thirdRequest b r a d v) y y h
+
+theorem certified (b : Bank) (r a d v y : ℕ) (ends : List ℕ)
+    (yu : y ≤ b.shape.U) (hn : b.shape.J < 131071-3017) (hd : 0 < d)
+    (checked : Cover (Oct86.Check (thirdRequest b r a d v) y y) 3017 2600 ends)
+    {h : ℕ} (lo : 2600 ≤ h) (hi : h ≤ 3017) :
+    Surplus b h (cutoffCount b.shape 179526 h r) a d v := by
+  obtain ⟨l,u,lh,hu,ul,ck⟩ := covered checked lo hi
+  refine ⟨r,y,rfl,yu,?_⟩
+  exact Oct86.positive (thirdRequest b r a d v) y y (by omega) lh hu
+    (hn.trans_le (Nat.sub_le_sub_left ul _)) hd ck
+
 /-- A positive margin gives a nonzero row and the reserved order on every
 mark, including marks outside any subset subsequently selected. -/
 theorem Chart.free_row (c : Chart F) (b : Bank) (ok : BankOK b) {A r : ℕ}
-    (ha : A ≤ 179555) (hp : 0 < M.overhead.toNat) (fit : b.shape.J ≤ b.shape.B)
+    (ha : A ≤ 179526) (hp : 0 < M.overhead.toNat) (fit : b.shape.J ≤ b.shape.B)
     (narrow : b.shape.J < 131071-M.overhead.toNat)
     (wide : Lower6960.HelperSource.WidthGuard b A M.overhead.toNat r)
-    (positive : debit M.overhead.toNat b <
-      triangle b.shape.U * fullVolume b.shape.B b.shape.J
-        (cutoffCount b.shape A M.overhead.toNat r) (131071-M.overhead.toNat)) :
+    {a d v : ℕ}
+    (positive : Surplus b M.overhead.toNat (cutoffCount b.shape A M.overhead.toNat r) a d v) :
     ∃ P ∈ evaluated c.crt (word M) b.shape (cutoffCount b.shape A M.overhead.toNat r-1),
       P ≠ 0 ∧ K1_14_3.RowCaps P b.shape ∧
         ∀ γ ∈ Γ, Native (RingHom.ker (jetMarkHom (M.label γ) (F.scalar γ))) (r+1) P := by
-  have floor := triangle_rank c.crt (word M) b ok hp fit narrow
-    («Z» := cutoffCount b.shape A M.overhead.toNat r) wide
-  obtain ⟨P, mem, ne⟩ := Lower6960.HelperSource.nonzero_of_supply c.crt (word M)
-    b.shape (cutoffCount b.shape A M.overhead.toNat r) (by omega)
+  obtain ⟨r',y,eq,yu,margin⟩ := positive
+  let q := thirdRequest b r' a d v
+  have hw : b.shape.B * (131071 - M.overhead.toNat) < q.top M.overhead.toNat :=
+    lt_of_lt_of_eq wide eq
+  obtain ⟨P,mem',ne⟩ := Oct86.exists_single q y y le_rfl yu 0 hp (by omega)
+    c.crt (word M) ok hw margin
+  have mem : P ∈ evaluated c.crt (word M) b.shape (cutoffCount b.shape A M.overhead.toNat r-1) := by
+    rw [eq]
+    exact KoalaRect.rectEvaluated_le c.crt (word M) _ _ _ mem'
   exact ⟨P, mem, ne, evaluated_shape c.crt (word M) mem,
     c.native ha mem (Lower6960.FreeSource.buffered_fit b A _ r wide)⟩
 
-def middle : Bank := ⟨⟨2103,2921,644,277280⟩,282967413882880,2028725625756⟩
+def middle : Bank := ⟨⟨2103,2921,644,352000⟩,282967413882880,2028725625756⟩
 
 set_option maxHeartbeats 4000000 in
 theorem middle_ok : BankOK middle := by
@@ -520,28 +543,23 @@ theorem quotient_layer {h W k a d v : ℕ} {D : PoleData h}
     rw [trivial, finrank_bot]
     exact Nat.zero_le _
 
-/-- Numerical hypotheses for the paper's forced-power subtraction.
-Here a is a bound on the total jet degree, not on the excess over slope. -/
-def Surplus (b : Bank) (h «Z» a d v : ℕ) : Prop :=
-  debit h b + 2*h*avoidLoss b.shape a d v <
-    triangle b.shape.U * fullVolume b.shape.B b.shape.J «Z» (131071-h)
-
 theorem no_forced_powers {h «Z» a d v : ℕ} {D : PoleData h}
     (Crt : CRTLift D) (w : I → L) (b : Bank) (ok : BankOK b) (hp : 0 < h)
     (fit : b.shape.J ≤ b.shape.B) (narrow : b.shape.J < 131071-h)
     (wide : b.shape.B*(131071-h) < «Z») (hd : 0 < d) (margin : Surplus b h «Z» a d v)
     {G : Jet} (nz : G ≠ 0) (ja : a ≤ jetDegree G) (sd : d ≤ G.natDegree)
-    (sv : v ≤ seedDegree G) :
+    (sv : v ≤ seedDegree G) (physical : Research6966.HelperPhysicalModel.Model Crt G) :
     ¬ (∀ W < «Z», ∀ R ∈ evaluated Crt w b.shape W, G^((«Z»-1-W)/(2*h)+1) ∣ R) := by
   intro force
-  have floor := triangle_rank Crt w b ok hp fit narrow wide
-  have cost := K1_13_4_4.cutoff_sum_le (W := «Z»-1) (n := b.shape.J)
-    (by omega : 0 < 2*h) (fun W => Module.finrank FX (evaluated Crt w b.shape W))
-    (fun i => layerLoss b.shape a d v (i+1))
-    (fun W hw => quotient_layer Crt w b.shape hp (by omega) nz ja sd sv (force W (by omega)))
-    (fun _ hi => layer_empty b.shape hd hi)
-  rw [show «Z»-1+1 = «Z» by omega] at cost
-  exact (Nat.not_lt_of_ge (floor.trans (Nat.add_le_add_left cost (debit h b)))) margin
+  obtain ⟨r,y,rfl,yu,margin⟩ := margin
+  let q := thirdRequest b r a d v
+  have pos : 0 < q.top h := (Nat.zero_le _).trans_lt wide
+  apply Oct86.contradiction q y y le_rfl yu hp (by omega) Crt w physical nz sv ja sd
+    (Nat.zero_le _) ok.moment.2 pos wide.le ok.nodes.le ok.moment.1 margin
+  intro i W hw P mem
+  unfold Research6966.HelperAvoidance.power
+  rw [Nat.add_comm 1]
+  exact force W hw _ (Submodule.subset_span ⟨P,mem.1,rfl⟩)
 
 theorem common_power {h «Z» : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I → L)
     (s : Shape) (hp : 0 < h) (small : s.U < p) {G : Jet}
@@ -564,11 +582,12 @@ theorem avoiding_row {h «Z» a d v : ℕ} {D : PoleData h} (Crt : CRTLift D) (w
     (ja : a ≤ jetDegree G) (sd : d ≤ G.natDegree) (sv : v ≤ seedDegree G) :
     ∃ Q ∈ evaluated Crt w b.shape («Z»-1), ¬G ∣ Q := by
   by_contra! common
-  exact no_forced_powers Crt w b ok hp fit narrow wide hd margin irr.ne_zero ja sd sv
+  obtain ⟨physical⟩ := Research6966.HelperPhysicalModel.exists_model Crt irr (hd.trans_le sd)
+  exact no_forced_powers Crt w b ok hp fit narrow wide hd margin irr.ne_zero ja sd sv physical
     (common_power Crt w b.shape hp small irr (hd.trans_le sd) seeded common)
 
 theorem Chart.avoiding_contact (c : Chart F) (b : Bank) (ok : BankOK b) {A r a d v : ℕ}
-    (ha : A ≤ 179555) (hp : 0 < M.overhead.toNat) (fit : b.shape.J ≤ b.shape.B)
+    (ha : A ≤ 179526) (hp : 0 < M.overhead.toNat) (fit : b.shape.J ≤ b.shape.B)
     (narrow : b.shape.J < 131071-M.overhead.toNat)
     (wide : Lower6960.HelperSource.WidthGuard b A M.overhead.toNat r)
     (small : b.shape.U < p) (hd : 0 < d)
@@ -609,7 +628,9 @@ theorem no_two_common {h «Z» : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I 
     have h := (seedDegree_le G _).mp le_rfl j i
     rw [seedDegree_mul ig.ne_zero ih.ne_zero]
     omega
-  apply no_forced_powers Crt w b ok hp fit narrow wide (by decide : 0 < 2) margin nz ja sd sv
+  obtain ⟨MG⟩ := Research6966.HelperPhysicalModel.exists_model Crt ig sg
+  obtain ⟨MH⟩ := Research6966.HelperPhysicalModel.exists_model Crt ih sh
+  apply no_forced_powers Crt w b ok hp fit narrow wide (by decide : 0 < 2) margin nz ja sd sv (MG.mul MH)
   intro W hw R mem
   exact Lower6960.HelperPrefix.product_power cop
     (common_power Crt w b.shape hp small ig sg ug cg W hw R mem)
@@ -716,57 +737,41 @@ theorem TailTest.exclude {h A U a v r e : ℕ} {b : Bank} {D : PoleData h}
   rw [deg] at lim
   exact (Nat.not_lt_of_ge ((Nat.mul_le_mul_left (r+1) many).trans lim)) bound
 
-theorem middle_tail_1 {h : ℕ} (lo : 2576 ≤ h) (hi : h ≤ 2951) :
-    TailTest middle h 179555 45000 1 160 116 25 := by
-  have loss := computed_loss (withSeeds middle 45000).shape 1 160 139219670286847878 (by decide +kernel)
+set_option maxHeartbeats 18000000 in
+theorem middle_tail_1 {h : ℕ} (lo : 2600 ≤ h) (hi : h ≤ 3017) :
+    TailTest middle h 179526 45000 1 160 116 27 := by
   refine ⟨⟨by decide, by decide, by decide, by decide⟩, by decide, ?_, ?_,
     by decide, by decide, by decide, ?_, by decide⟩
-  · change 644 < 131071-h
-    omega
-  · change 2921*(131071-h) < 2103*179555-2*h*116
-    omega
-  · unfold Surplus
-    rw [loss]
-    norm_num [debit, fullVolume, cutoffCount, triangle, withSeeds, middle] <;> omega
+  · exact by change 644 < 131071-h; omega
+  · exact by change 2921 * (131071-h) < 2103 * 179526 - 2*h*116; omega
+  · exact Part29.certified (withSeeds middle 45000) 116 1 1 160 39375 [2716,3017] (by decide) (by decide) (by decide) (Oct86.cover (by decide +kernel)) lo hi
 
-theorem middle_tail_2 {h : ℕ} (lo : 2576 ≤ h) (hi : h ≤ 2951) :
-    TailTest middle h 179555 45000 2 161 127 28 := by
-  have loss := computed_loss (withSeeds middle 45000).shape 2 161 134950494258421398 (by decide +kernel)
+set_option maxHeartbeats 18000000 in
+theorem middle_tail_2 {h : ℕ} (lo : 2600 ≤ h) (hi : h ≤ 3017) :
+    TailTest middle h 179526 45000 2 161 127 30 := by
   refine ⟨⟨by decide, by decide, by decide, by decide⟩, by decide, ?_, ?_,
     by decide, by decide, by decide, ?_, by decide⟩
-  · change 644 < 131071-h
-    omega
-  · change 2921*(131071-h) < 2103*179555-2*h*127
-    omega
-  · unfold Surplus
-    rw [loss]
-    norm_num [debit, fullVolume, cutoffCount, triangle, withSeeds, middle] <;> omega
+  · exact by change 644 < 131071-h; omega
+  · exact by change 2921 * (131071-h) < 2103 * 179526 - 2*h*127; omega
+  · exact Part29.certified (withSeeds middle 45000) 127 2 1 161 38250 [2628,2719,3005,3017] (by decide) (by decide) (by decide) (Oct86.cover (by decide +kernel)) lo hi
 
-theorem middle_tail_3 {h : ℕ} (lo : 2576 ≤ h) (hi : h ≤ 2951) :
-    TailTest middle h 179555 45000 3 176 135 31 := by
-  have loss := computed_loss (withSeeds middle 45000).shape 3 176 122051478886021080 (by decide +kernel)
+set_option maxHeartbeats 18000000 in
+theorem middle_tail_3 {h : ℕ} (lo : 2600 ≤ h) (hi : h ≤ 3017) :
+    TailTest middle h 179526 45000 3 176 135 33 := by
   refine ⟨⟨by decide, by decide, by decide, by decide⟩, by decide, ?_, ?_,
     by decide, by decide, by decide, ?_, by decide⟩
-  · change 644 < 131071-h
-    omega
-  · change 2921*(131071-h) < 2103*179555-2*h*135
-    omega
-  · unfold Surplus
-    rw [loss]
-    norm_num [debit, fullVolume, cutoffCount, triangle, withSeeds, middle] <;> omega
+  · exact by change 644 < 131071-h; omega
+  · exact by change 2921 * (131071-h) < 2103 * 179526 - 2*h*135; omega
+  · exact Part29.certified (withSeeds middle 45000) 135 3 1 176 38250 [2626,2711,2978,3017] (by decide) (by decide) (by decide) (Oct86.cover (by decide +kernel)) lo hi
 
-theorem middle_tail_4 {h : ℕ} (lo : 2576 ≤ h) (hi : h ≤ 2951) :
-    TailTest middle h 179555 45000 4 211 147 33 := by
-  have loss := computed_loss (withSeeds middle 45000).shape 4 211 102374819577856818 (by decide +kernel)
+set_option maxHeartbeats 18000000 in
+theorem middle_tail_4 {h : ℕ} (lo : 2600 ≤ h) (hi : h ≤ 3017) :
+    TailTest middle h 179526 45000 4 211 147 35 := by
   refine ⟨⟨by decide, by decide, by decide, by decide⟩, by decide, ?_, ?_,
     by decide, by decide, by decide, ?_, by decide⟩
-  · change 644 < 131071-h
-    omega
-  · change 2921*(131071-h) < 2103*179555-2*h*147
-    omega
-  · unfold Surplus
-    rw [loss]
-    norm_num [debit, fullVolume, cutoffCount, triangle, withSeeds, middle] <;> omega
+  · exact by change 644 < 131071-h; omega
+  · exact by change 2921 * (131071-h) < 2103 * 179526 - 2*h*147; omega
+  · exact Part29.certified (withSeeds middle 45000) 147 4 1 211 37125 [2626,2711,2978,3017] (by decide) (by decide) (by decide) (Oct86.cover (by decide +kernel)) lo hi
 
 end Owners
 end FirstOrder

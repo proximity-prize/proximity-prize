@@ -1683,7 +1683,7 @@ def stages : HighBand → List Stage
   | .h3200 =>
     [⟨0, ⟨⟨44,61,13,369⟩,2798387200,428950⟩, ⟨⟨137,191,38,1822⟩,75017486336,35709156⟩⟩,
      ⟨1, ⟨⟨47,65,14,465⟩,3407872000,552788⟩, ⟨⟨153,213,43,2057⟩,105135472640,55592342⟩⟩,
-     ⟨2, ⟨⟨52,72,16,527⟩,4679270400,841239⟩, ⟨⟨171,238,48,2271⟩,146151047168,86226612⟩⟩,
+     ⟨2, ⟨⟨52,72,16,527⟩,4679270400,841239⟩, ⟨⟨171,238,48,2303⟩,146151047168,86226612⟩⟩,
      ⟨4, ⟨⟨63,87,19,638⟩,8079278080,1737013⟩, ⟨⟨208,290,58,2804⟩,260378460160,187629114⟩⟩,
      ⟨5, ⟨⟨70,97,21,657⟩,10960502784,2641452⟩, ⟨⟨239,333,67,2994⟩,395393892352,326459980⟩⟩,
      ⟨6, ⟨⟨76,105,23,700⟩,14043578368,3635193⟩, ⟨⟨254,354,72,3226⟩,478049206272,419800747⟩⟩,
@@ -1697,7 +1697,7 @@ def stages : HighBand → List Stage
     [⟨0, ⟨⟨50,69,15,267⟩,4099932160,701658⟩, ⟨⟨122,169,35,1424⟩,54567370752,22700544⟩⟩,
      ⟨1, ⟨⟨56,77,17,307⟩,5752750080,1087341⟩, ⟨⟨141,196,41,1626⟩,84641579008,41100650⟩⟩,
      ⟨2, ⟨⟨58,80,17,366⟩,6215172096,1227093⟩, ⟨⟨148,205,42,1858⟩,95960170496,48317762⟩⟩,
-     ⟨4, ⟨⟨73,101,22,427⟩,12438470656,3108650⟩, ⟨⟨189,262,55,2213⟩,202217881600,130167655⟩⟩,
+     ⟨4, ⟨⟨73,101,22,427⟩,12438470656,3108650⟩, ⟨⟨189,262,55,2245⟩,202217881600,130167655⟩⟩,
      ⟨5, ⟨⟨78,108,23,477⟩,14874050560,3975609⟩, ⟨⟨203,282,58,2437⟩,246690611200,171576630⟩⟩,
      ⟨6, ⟨⟨84,116,26,508⟩,19164561408,5468512⟩, ⟨⟨208,289,59,2694⟩,263771914240,188037891⟩⟩,
      ⟨10, ⟨⟨106,147,32,681⟩,37385666560,13594640⟩, ⟨⟨267,371,79,3611⟩,573046784000,524154366⟩⟩,
@@ -3322,7 +3322,7 @@ theorem cut_large (b : Bank) : 131071 * b.box.b ≤ cut b + 1 := by
   cases b <;> decide
 def rawBase (b : Bank) : ℕ := cut b + 1 - 131071 * b.box.b
 def width (b : Bank) (h q k l : ℕ) : ℕ :=
-  rawBase b + 131071 * (b.box.b - q) + (l + 2 * k) + (2268 + (b.box.b - q)) * h
+  rawBase b + 131071 * (b.box.b - q) + (l + 2 * k) + (2300 + (b.box.b - q)) * h
 end P0_9_4_1
 end
 section
@@ -3333,8 +3333,8 @@ open scoped BigOperators Polynomial
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 abbrev Column (b : Bank) (h : ℕ) :=
-  Σ q : Fin (b.box.b + 1), Σ k : Fin (min q.val 1134 + 1),
-    Σ l : Fin (min (q.val - k.val) (2268 - 2 * k.val) + 1),
+  Σ q : Fin (b.box.b + 1), Σ k : Fin (min q.val 1150 + 1),
+    Σ l : Fin (min (q.val - k.val) (2300 - 2 * k.val) + 1),
       Fin (width b h q.val k.val l.val) × Fin 70001
 private def exponent (u i l k : ℕ) : SeedVar →₀ ℕ :=
   Finsupp.equivFunOnFinite.symm (fun j => j.elim u (![i, l, k] ·))
@@ -3426,12 +3426,12 @@ theorem column_bounds {b : Bank} {h : ℕ} (c : Column b h) :
   have hu := u.isLt
   simp only [Nat.lt_succ_iff, le_min_iff] at hq hk hl
   have hs : q.val - k.val - l.val + l.val + k.val = q.val := by omega
-  have hi : l.val + 2 * k.val ≤ 2268 := by omega
+  have hi : l.val + 2 * k.val ≤ 2300 := by omega
   have hraw : rawBase b + 131071 * b.box.b = cut b + 1 := by
     unfold rawBase
     have := cut_large b
     omega
-  have hcredit : (2268 + (b.box.b - q.val)) * h + h * q.val = (b.box.b + 2268) * h := by
+  have hcredit : (2300 + (b.box.b - q.val)) * h + h * q.val = (b.box.b + 2300) * h := by
     rw [mul_comm h q.val, ← Nat.add_mul]
     congr 1
     omega

@@ -35,7 +35,7 @@ theorem curved_of_shadow (hv : Antitone V)
 
 theorem tightest_B (u : ℕ → ℤ)
     (hc : Curved u 0 442) (hd : Curved u 442 750)
-    (h0 : u 0 ≤ 1911342284634230) (h1 : u 442 ≤ 411414780973513)
+    (h0 : u 0 ≤ 1857289729142357) (h1 : u 442 ≤ 411414780973513)
     (h2 : u 750 = 0) :
     (∑ i ∈ range 750, u i) < 693715416538454622 := by
   have f := interval u 0 442 hc

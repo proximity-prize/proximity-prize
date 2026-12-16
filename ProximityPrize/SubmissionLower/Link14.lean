@@ -1,6 +1,5 @@
 import ProximityPrize.SubmissionLower.Link14Boundary
 import ProximityPrize.SubmissionLower.Link14Whole
-
 /-! Allocation 01. The early proof uses the actual lower product and the
 fixed set of early factors. All three estimates are independent of
 the deletion table and the later point-factor payments. -/
@@ -46,7 +45,7 @@ theorem earlyCounts (hm:Messages6979 w Γ s) (banks:LowerBanks Γ seed s r h)
     (Solve14.row_deg rep).symm (Solve14.row_idx rep).symm b j
   have sub:earlyOpen Γ seed s f ⊆ Γ \ seed:=
     (filter_subset _ _).trans (filter_subset _ _)
-  have inc (a:K) (ha:a ∈ earlyOpen Γ seed s f):Solve14.Through s F B.u a:=
+  have inc (a:K) (ha:a ∈ earlyOpen Γ seed s f):Solve14.Through s F (Solve14.original B.u) a:=
     (B.through_iff (sub ha)).mpr ⟨(marks a ha).1,(marks a ha).2.1⟩
   have pay:=regular (hm.mono (sub.trans sdiff_subset)) geo inc light
   rw [Solve14.row_deg rep,Solve14.row_idx rep] at pay

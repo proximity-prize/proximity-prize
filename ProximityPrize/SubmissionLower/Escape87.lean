@@ -44,21 +44,21 @@ variable {w:Word} {Γ:Finset K} {s:Messages}
 open Part41
 variable {T:Finset Surface}
 private theorem mixbad87 {n:ℕ → ℕ} (hn:Antitone n) (h0:n 0=supportSize)
-    (hl:Losses n 428) (hs:∃ t,sourceMass - 14*supportSize ≤ prefixMass n t)
-    (hvol:∀ i≥378,quarticDen * n i ≤ 84 * tailCoord 350 281 i ^ 4):False:=by
+    (hl:Losses n 413) (hs:∃ t,sourceMass - 14*supportSize ≤ prefixMass n t)
+    (hvol:∀ i≥360,quarticDen * n i ≤ 84 * tailCoord 337 263 i ^ 4):False:=by
   obtain ⟨t,ht⟩:=hs
   have hm:Monotone (prefixMass n):=fun _ _ hle=>sum_le_sum_of_subset (range_mono hle)
-  have tail:= (ht.trans (hm (Nat.le_add_left t 378))).trans
-    (quartic_tail (show 0<350 by decide) (show 281 ≤ 378 by decide) hvol t)
-  have hpre:=prefix_bound hn (k:=378) (fun i hi=>hl i (by omega))
+  have tail:= (ht.trans (hm (Nat.le_add_left t 360))).trans
+    (quartic_tail (show 0<337 by decide) (show 263 ≤ 360 by decide) hvol t)
+  have hpre:=prefix_bound hn (k:=360) (fun i hi=>hl i (by omega))
   rw [h0] at hpre
-  have hcap:n 378 ≤ quartic 350 281 378:=by
+  have hcap:n 360 ≤ quartic 337 263 360:=by
     apply (Nat.le_div_iff_mul_le (show 0 < quarticDen by decide)).mpr
     rw [mul_comm]
-    exact hvol 378 le_rfl
-  have hc:=Nat.mul_le_mul_left (378+2) hcap
-  have comp:3*378*supportSize + (378+2)*quartic 350 281 378 + 3*tailBound 350 281 378 <
-      3*(sourceMass - 14*supportSize) + (378+2)*supportSize:=by decide
+    exact hvol 360 le_rfl
+  have hc:=Nat.mul_le_mul_left (360+2) hcap
+  have comp:3*360*supportSize + (360+2)*quartic 337 263 360 + 3*tailBound 337 263 360 <
+      3*(sourceMass - 14*supportSize) + (360+2)*supportSize:=by decide
   omega
 
 
@@ -80,9 +80,9 @@ private theorem principal_extract87 (f:Jets) (hf:Irreducible f)
   (mem_maxPow_span_irred_iff hf r W).mp mem
 
 theorem escape87 (wt:Surface → ℕ) (hb: ∀ P ∈ T,Branch w P)
-    (H:Head w) (hsize:44 ≤ weight H.product) (hmax:weight H.product ≤ 72)
-    (f:Jets) (hf:Irreducible f) (hpf:f.totalDegree < K1.p) (hbig:306 ≤ weight f) :
-    ∃ W∈layer (data wt hb) jetColumns24000 321,¬ f ∣ W:=by
+    (H:Head w) (hsize:41 ≤ weight H.product) (hmax:weight H.product ≤ 77)
+    (f:Jets) (hf:Irreducible f) (hpf:f.totalDegree < K1.p) (hbig:300 ≤ weight f) :
+    ∃ W∈layer (data wt hb) jetColumns24000 300,¬ f ∣ W:=by
   by_contra! h
   let S:=T ∪ H.factors.image principal
   have hp (P:Surface) (hP:P ∈ S):P.IsPrime:=by
@@ -118,14 +118,14 @@ theorem escape87 (wt:Surface → ℕ) (hb: ∀ P ∈ T,Branch w P)
     unfold weight at hbig hmax
     unfold InBox at hfit
     omega
-  have hcom:∀ W∈layer D jetColumns24000 321,f ∣ W:=by
+  have hcom:∀ W∈layer D jetColumns24000 300,f ∣ W:=by
     intro W hW
     obtain ⟨supp,mem⟩:=(mem_layer D).mp hW
     exact h W ((mem_layer _).mpr ⟨supp,fun P hP => mem P (mem_union_left _ hP)⟩)
   apply mixbad87 (ranks_anti D jetColumns24000) ((ranks_zero D jetColumns24000).trans columns_card)
     (mixed_losses (wt:=wt) S hp test) hs
   intro i hi
-  let d:=i+1-321
+  let d:=i+1-300
   have hd:∀ W∈layer D jetColumns24000 i,(f^d * H.product^i)^1 ∣ W:=by
     intro W hW
     rw [pow_one]
@@ -137,7 +137,7 @@ theorem escape87 (wt:Surface → ℕ) (hb: ∀ P ∈ T,Branch w P)
     exact principal_extract87 g (H.irr g hg) i W (((mem_layer D).mp hW).2 _ hg')
   have hf':=pow_ne_zero d hf.ne_zero
   have hH':=pow_ne_zero i H.ne
-  have hw:(i+1-281)*350 ≤ weight (f^d * H.product^i):=by
+  have hw:(i+1-263)*337 ≤ weight (f^d * H.product^i):=by
     have hf'' := Nat.mul_le_mul_left d hbig
     have hH'' := Nat.mul_le_mul_left i hsize
     unfold weight at hf'' hH'' ⊢

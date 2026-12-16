@@ -23,8 +23,8 @@ open scoped Polynomial
 set_option maxRecDepth 15000
 set_option maxHeartbeats 2500000
 
-abbrev agreement : ℕ := 179555
-abbrev wordDegree : ℕ := 134022
+abbrev agreement : ℕ := 179526
+abbrev wordDegree : ℕ := 134088
 abbrev rate := MarkedEvaluation.rate
 
 private theorem node_coefficient_6971 (P : Ordinate) (i : I) (j : ℕ) :
@@ -49,7 +49,7 @@ private theorem root_at_node_6971 {P : Ordinate} {z : L} {S : (Polynomial K)}
   rw [commute,coe_evalRingHom,value] at eq
   exact eq.trans (h.trans eval_zero)
 
-private theorem pure_node_price_6971 {w s T} (W : Word 179555 134022 w s T)
+private theorem pure_node_price_6971 {w s T} (W : Word 179526 134088 w s T)
     (z : K → L) (inj : Set.InjOn z (T:Set K)) (P : Ordinate) (irr : Irreducible P)
     (pos : 0<P.natDegree) (pure : RetainedCompression.PureNodes w P)
     (marks : ∀ γ∈T, MarkedFiber P (z γ) (liftPoly (s γ))) :
@@ -234,8 +234,8 @@ noncomputable section
 
 /-- A retained root of degree at most 63 can use the same field-theoretic
 price at every transition height, including roots reassigned across packets. -/
-theorem count64_80 {u deleted} {M:P1.ModelAt 34105 u deleted} {Γ T:Finset K}
-    (F:P1.FamilyAt 179555 M Γ) (sub:T⊆Γ) (hi:M.overhead.toNat≤2951)
+theorem count64_80 {u deleted} {M:P1.ModelAt 34163 u deleted} {Γ T:Finset K}
+    (F:P1.FamilyAt 179526 M Γ) (sub:T⊆Γ) (hi:M.overhead.toNat≤3017)
     {f:Equation} (positive:0<f.natDegree) (separable:(f.map (algebraMap Seeds SeedField)).Separable)
     (n v x y:ℕ) (large:3≤n) (legal:n<64) (deg:f.natDegree≤n)
     (total:∀ i,(f.coeff i).totalDegree≤v) (xc:axisDegree f 0≤x) (yc:axisDegree f 1≤y)
@@ -247,7 +247,7 @@ theorem count64_80 {u deleted} {M:P1.ModelAt 34105 u deleted} {Γ T:Finset K}
   obtain ⟨S,P,inside,pn,pe,wide,marks,split⟩:=Research6966.NativeMarkedTariff.split M.label F.scalar
     inject.injOn positive separable (Research6966.NativeMarkedTariff.coeff_cap total xc yc) small roots
   have domain:S⊆Γ:=inside.trans sub
-  have words:RetainedShortening.Word 179555 134022 M.word F.scalar S:=by
+  have words:RetainedShortening.Word 179526 134088 M.word F.scalar S:=by
     refine ⟨F.distinct.mono domain,?_,?_⟩
     · intro γ hγ
       rcases (F.mark γ (domain hγ)).scalar_degree with zero|bd
@@ -283,8 +283,8 @@ open K1_14_3 (Surface ProjectedProduct SeedField)
 open Finset Polynomial
 open scoped Classical
 
-theorem owned_count80 {u del} {M:P1.ModelAt 34105 u del} {Γ S:Finset K}
-    (F:P1.FamilyAt 179555 M Γ) (sub:S⊆Γ) (hi:M.overhead.toNat≤2951) (f:Equation)
+theorem owned_count80 {u del} {M:P1.ModelAt 34163 u del} {Γ S:Finset K}
+    (F:P1.FamilyAt 179526 M Γ) (sub:S⊆Γ) (hi:M.overhead.toNat≤3017) (f:Equation)
     (prim:f.IsPrimitive) (sep:(f.map (algebraMap Seeds SeedField)).Separable) (grade:f.natDegree<64)
     {v:ℕ} (cap:K1_14_4.seedDegree f≤v) (small:(2*f.natDegree-1)*v<p)
     (roots:∀γ∈S,(f.map (graphEval (M.label γ))).eval (atX (F.scalar γ))=0) :

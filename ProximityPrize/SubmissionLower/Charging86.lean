@@ -63,6 +63,24 @@ theorem raw86 (src:D.Source86 J) {u:ℕ} {r v:Shape}
     ⟨le_max_right _ _,(index_range H).2⟩)
 
 
+theorem raw89 (src:D.Source86 J) {u:ℕ} {r v:Shape}
+    (hn:H≠0) (esc:Free86 D J H u) (chart:Chart85 D.data r)
+    (hp:r.b < K1.p) (ht:r.t < K1.p) (pack:Packing r v) :
+    1920*u*mass D.data D.T H ≤ dot v (shape4 H):=by
+  by_cases hunit:IsUnit H
+  · have e:mass D.data D.T H=0:=mass_unit D.data hunit
+    rw [e,mul_zero]
+    exact Nat.zero_le _
+  obtain ⟨G,hg,hbox,hon⟩:=chart
+  obtain ⟨A,part,fit,he,dis,cover⟩:=D.charts hg hbox hp ht hon
+  obtain ⟨Q,hQ,hQ0,hcop⟩:=avoid_product hn hunit esc
+  have hbig:=D.price_on_charts89 A part (fun f => coverChart r (shape4 f))
+    he dis cover hn hQ0 hcop (mem_box4Submodule_iff.mp (layer_box D.data src.box u hQ))
+    ((mem_layer D.data).mp hQ).2
+  exact hbig.trans (packing89 A shape4 fit pack (shape4 H)
+    (index_range H))
+
+
 def Open86 (D:Retained hm) (J:Columns) (W:GenJets) (u:ℕ):Prop:=
   ∀ f:GenJets, Irreducible f → f∣W → 335 ≤ weight f →
     ∃ Q∈layer D.data J u, ¬f∣Q
@@ -140,6 +158,32 @@ theorem affine86 (src:D.Source86 J) {u:ℕ} {g:Tag}
     exact Nat.add_le_add_right ((Nat.mul_le_mul_right _ (le_max_right _ _)).trans
       (Nat.le_add_left _ _)) _
 
+theorem affine89 (src:D.Source86 J) {u:ℕ} {g:Tag}
+    (hn:W≠0) (sm:D.Modest86 W) (esc:D.Open86 J W u)
+    (hg:Chart85 D.data g.root) (hp:g.root.b<K1.p) (ht:g.root.t<K1.p)
+    (pack:Packing g.root g.vector) :
+    1920*u*mass D.data D.T W ≤ dot (v1 u g) (shape4 W):=by
+  obtain ⟨H,n,a,sp⟩:=Proof05.split_at 335 hn
+  have dvd:H∣W:=by rw [sp.eq];exact dvd_mul_right _ _
+  have openH:D.Free86 J H u:=by
+    intro f hf hd
+    refine esc f hf (hd.trans dvd) ?_
+    exact (sp.large _ hf hd).resolve_right (by intro h;have:=h.1;omega)
+  have nz:H≠0:=fun z => hn (by rw [sp.eq,z,zero_mul])
+  have raw:=raw89 src nz openH hg hp ht pack
+  have fit:InBox g.vector (v1 u g):=⟨le_max_left _ _,le_max_left _ _,le_rfl⟩
+  have hv:=raw.trans (dot_mono86 fit ⟨le_rfl,le_rfl,le_rfl⟩)
+  refine add_small86 sp hn sm _ ?_ ?_
+  · intro x
+    refine (Nat.mul_le_mul_left _ (min_le_left _ _)).trans ?_
+    unfold dot
+    rw [mul_add,mul_add,←mul_assoc,←mul_assoc,←mul_assoc]
+    exact Nat.add_le_add (Nat.add_le_add
+      (Nat.mul_le_mul_right _ (le_max_right _ _))
+      (Nat.mul_le_mul_right _ (le_max_right _ _)))
+      (by simp [floorV])
+  exact hv
+
 theorem direct86 (src:D.Source86 J) {u:ℕ} {f:GenJets} (hf:Irreducible f)
     (hp:(shape4 f).b<K1.p)
     (esc:∃ Q∈layer D.data J u, ¬f∣Q) {x:Shape}
@@ -179,7 +223,7 @@ theorem direct86 (src:D.Source86 J) {u:ℕ} {f:GenJets} (hf:Irreducible f)
     · exact (f.degreeOf_le_totalDegree 3).trans_lt hp
     intro P hP
     exact ((mem_through D.data).mp hP).2
-  have charge:=price_of_companion D.data D.mixed hsub hchart hf.ne_zero hn (s:=bank)
+  have charge:=exact89 D.data D.mixed hsub hchart hf.ne_zero hn (s:=bank)
     (hf.isRelPrime_iff_not_dvd.mpr hrel)
     (mem_box4Submodule_iff.mp (layer_box D.data src.box u hQ)) (r:=u)
     (fun P hP => ((mem_layer D.data).mp hQ).2 P (hsub hP))
@@ -190,7 +234,7 @@ theorem direct86 (src:D.Source86 J) {u:ℕ} {f:GenJets} (hf:Irreducible f)
   unfold Pass86.direct
   rw [←Proof08.naturalCost_eq]
   exact B_A_mono_left hchart.1 hchart.2.1 hchart.2.2.1
-    ⟨by decide,by decide⟩ ⟨max_le_max hu.1 hu.2.1,hu.2.1,hu.2.2⟩
+    ⟨by decide,by decide⟩ hu
 
 end Retained
 end

@@ -1,0 +1,231 @@
+import ProximityPrize.SubmissionLower.Runs2407_0
+import ProximityPrize.SubmissionLower.Runs2407_1
+import ProximityPrize.SubmissionLower.Runs2407_2
+import ProximityPrize.SubmissionLower.Runs2407_3
+import ProximityPrize.SubmissionLower.Runs2407_4
+import ProximityPrize.SubmissionLower.Runs2407_5
+import ProximityPrize.SubmissionLower.Runs2407_6
+import ProximityPrize.SubmissionLower.Runs2407_7
+import ProximityPrize.SubmissionLower.Runs2407_8
+import ProximityPrize.SubmissionLower.Runs2407_9
+import ProximityPrize.SubmissionLower.Runs2407_10
+import ProximityPrize.SubmissionLower.Runs2407_11
+
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxRecDepth 32000
+set_option maxHeartbeats 50000000
+namespace Koala6980.Quick
+open Koala6978.Band78A1.RescueTables
+private theorem cons {x : List Nat} {xs : List (List Nat)} (h : Solved x)
+    (t : ∀ y ∈ xs, Solved y) : ∀ y ∈ x::xs, Solved y := by
+  intro y hy
+  rcases List.mem_cons.mp hy with rfl|h'
+  · exact h
+  · exact t _ h'
+theorem all_solved : ∀ p ∈ allParts, Solved p :=
+  cons solved0 (
+  cons solved1 (
+  cons solved2 (
+  cons solved3 (
+  cons solved4 (
+  cons solved5 (
+  cons solved6 (
+  cons solved7 (
+  cons solved8 (
+  cons solved9 (
+  cons solved10 (
+  cons solved11 (
+  cons solved12 (
+  cons solved13 (
+  cons solved14 (
+  cons solved15 (
+  cons solved16 (
+  cons solved17 (
+  cons solved18 (
+  cons solved19 (
+  cons solved20 (
+  cons solved21 (
+  cons solved22 (
+  cons solved23 (
+  cons solved24 (
+  cons solved25 (
+  cons solved26 (
+  cons solved27 (
+  cons solved28 (
+  cons solved29 (
+  cons solved30 (
+  cons solved31 (
+  cons solved32 (
+  cons solved33 (
+  cons solved34 (
+  cons solved35 (
+  cons solved36 (
+  cons solved37 (
+  cons solved38 (
+  cons solved39 (
+  cons solved40 (
+  cons solved41 (
+  cons solved42 (
+  cons solved43 (
+  cons solved44 (
+  cons solved45 (
+  cons solved46 (
+  cons solved47 (
+  cons solved48 (
+  cons solved49 (
+  cons solved50 (
+  cons solved51 (
+  cons solved52 (
+  cons solved53 (
+  cons solved54 (
+  cons solved55 (
+  cons solved56 (
+  cons solved57 (
+  cons solved58 (
+  cons solved59 (
+  cons solved60 (
+  cons solved61 (
+  cons solved62 (
+  cons solved63 (
+  cons solved64 (
+  cons solved65 (
+  cons solved66 (
+  cons solved67 (
+  cons solved68 (
+  cons solved69 (
+  cons solved70 (
+  cons solved71 (
+  cons solved72 (
+  cons solved73 (
+  cons solved74 (
+  cons solved75 (
+  cons solved76 (
+  cons solved77 (
+  cons solved78 (
+  cons solved79 (
+  cons solved80 (
+  cons solved81 (
+  cons solved82 (
+  cons solved83 (
+  cons solved84 (
+  cons solved85 (
+  cons solved86 (
+  cons solved87 (
+  cons solved88 (
+  cons solved89 (
+  cons solved90 (
+  cons solved91 (
+  cons solved92 (
+  cons solved93 (
+  cons solved94 (
+  cons solved95 (
+  cons solved96 (
+  cons solved97 (
+  cons solved98 (
+  cons solved99 (
+  cons solved100 (
+  cons solved101 (
+  cons solved102 (
+  cons solved103 (
+  cons solved104 (
+  cons solved105 (
+  cons solved106 (
+  cons solved107 (
+  cons solved108 (
+  cons solved109 (
+  cons solved110 (
+  cons solved111 (
+  cons solved112 (
+  cons solved113 (
+  cons solved114 (
+  cons solved115 (
+  cons solved116 (
+  cons solved117 (
+  cons solved118 (
+  cons solved119 (
+  cons solved120 (
+  cons solved121 (
+  cons solved122 (
+  cons solved123 (
+  cons solved124 (
+  cons solved125 (
+  cons solved126 (
+  cons solved127 (
+  cons solved128 (
+  cons solved129 (
+  cons solved130 (
+  cons solved131 (
+  cons solved132 (
+  cons solved133 (
+  cons solved134 (
+  cons solved135 (
+  cons solved136 (
+  cons solved137 (
+  cons solved138 (
+  cons solved139 (
+  cons solved140 (
+  cons solved141 (
+  cons solved142 (
+  cons solved143 (
+  cons solved144 (
+  cons solved145 (
+  cons solved146 (
+  cons solved147 (
+  cons solved148 (
+  cons solved149 (
+  cons solved150 (
+  cons solved151 (
+  cons solved152 (
+  cons solved153 (
+  cons solved154 (
+  cons solved155 (
+  cons solved156 (
+  cons solved157 (
+  cons solved158 (
+  cons solved159 (
+  cons solved160 (
+  cons solved161 (
+  cons solved162 (
+  cons solved163 (
+  cons solved164 (
+  cons solved165 (
+  cons solved166 (
+  cons solved167 (
+  cons solved168 (
+  cons solved169 (
+  cons solved170 (
+  cons solved171 (
+  cons solved172 (
+  cons solved173 (
+  cons solved174 (
+  cons solved175 (
+  cons solved176 (
+  cons solved177 (
+  cons solved178 (
+  cons solved179 (
+  cons solved180 (
+  cons solved181 (
+  cons solved182 (
+  cons solved183 (
+  cons solved184 (
+  cons solved185 (
+  cons solved186 (
+  cons solved187 (
+  cons solved188 (
+  cons solved189 (
+  cons solved190 (
+  cons solved191 (
+  cons solved192 (
+  cons solved193 (
+  cons solved194 (
+  cons solved195 (
+  cons solved196 (
+  cons solved197 (
+  cons solved198 (
+  cons solved199 (
+  cons solved200 (
+  cons solved201 (
+  fun _ h => by cases h))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+#print axioms all_solved
+end Koala6980.Quick

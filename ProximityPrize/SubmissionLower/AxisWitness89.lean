@@ -20,19 +20,19 @@ variable {q : Surface} {H F : Equation} {P Q : Jet}
 open K1_14_2_2_2_1 (jetDegree jetDegree_le jetDegree_mul jetDegree_C)
 open KoalaRect (rectPower rectEvaluated)
 
-theorem single {h : ℕ} (lo : 2401 ≤ h) (hi : h ≤ 2575)
+theorem single {h : ℕ} (lo : 2407 ≤ h) (hi : h ≤ 2599)
     {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
     {q : Surface} (geo : Parent q)
-    (pass : TerminalBanks.Pass Crt word 179555 envelope q)
+    (pass : TerminalBanks.Pass Crt word 179526 envelope q)
     {H : Equation} (prod : ProjectedProduct {q} H)
     (irr : Irreducible H) (de : 34 ≤ H.natDegree)
-    (hz : 3400 ≤ KoalaRect.axisDegree H 1) (hm : KoalaRect.axisDegree H 1 ≤ 12000)
+    (hz : 2500 ≤ KoalaRect.axisDegree H 1) (hm : KoalaRect.axisDegree H 1 ≤ 12000)
     {G : Pade.Row SeedField} (gp : G.primitive) (N : Native G)
     (owner : N.poly ∈ q.asIdeal) :
-    ∃ G' : Pade.Row SeedField, G'.primitive ∧ G'.graphDegree ≤ 6 ∧
+    ∃ G' : Pade.Row SeedField, G'.primitive ∧ G'.graphDegree ≤ 5 ∧
       ∃ N' : Native G', N'.poly ∈ q.asIdeal := by
-  obtain ⟨G',pp,N',own,dd⟩:=compressed geo prod N gp owner hz
-  by_cases small:G'.graphDegree≤6
+  obtain ⟨G',pp,N',own,dd⟩:=compressed geo prod N gp owner (le_trans (by decide : 2100 ≤ 2500) hz)
+  by_cases small:G'.graphDegree≤5
   · exact ⟨G',pp,small,N',own⟩
   exfalso
   obtain ⟨F,witness⟩:=NativeWitnessBank.exists_witnessed N' pp
@@ -46,21 +46,25 @@ theorem single {h : ℕ} (lo : 2401 ≤ h) (hi : h ≤ 2575)
     intro P j k cap ord
     exact assoc.symm.pow_pow.dvd.trans (witness.2 P j k cap ord)
   by_cases flat:axis N'.poly 1≤160
-  · refine charged lo hi Crt word geo pass prod de area low ?_ (Nat.mul_le_mul_left _ lowBound)
-    intro W win _
-    exact small_cut N' pp wh hz flat (by omega) _
-      (fun P p=>source Crt word p) (fun P p=>retained (by omega) Crt word geo pass win p)
+  · obtain ⟨r,l,tiny,minD,pay⟩:=lowMenu (axis N'.poly 1) flat
+    refine charged lo hi Crt word geo pass prod de 1 (low 6 r 0 l) ?_ ?_
+    · intro W win _
+      rw [one_mul]
+      exact small_cut N' pp wh hz tiny (Nat.zero_le _) minD (by omega) _
+        (fun P p=>source Crt word p) (fun P p=>retained (by omega) Crt word geo pass win p)
+    · rw [one_mul]
+      exact lowBound 6 r 0 l pay
   · let d:=axis N'.poly 1
     have level:e0 d≤axisDegree H 1:=by
       rcases (e0_cap d).2.2 with a|a
       · rwa [a]
       · rw [a];exact dd
     have low:160≤d:=by unfold d;omega
-    refine charged lo hi Crt word geo pass prod de (4105*401001) (high d (e0 d)) ?_ ?_
+    refine charged lo hi Crt word geo pass prod de (4146*431001) (high d (e0 d)) ?_ ?_
     · intro W win _
       exact high_cut N' pp rfl wh level low _ (fun P p=>source Crt word p)
         (fun P p=>retained (by omega) Crt word geo pass win p)
-    · exact (Nat.mul_le_mul_left _ (highBound d 1021 low (by unfold d;omega))).trans (by decide)
+    · exact (Nat.mul_le_mul_left _ (highBound d 1022 low (by unfold d;omega))).trans (by decide)
 
 end Research6966.AxisWitness89
 end

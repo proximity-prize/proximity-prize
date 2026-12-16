@@ -67,7 +67,7 @@ private theorem line_factor {S V : Polynomial Geom} (hS : S.natDegree ≤ degree
   have h1 : (jet V i).natDegree ≤ degreeCap - i.val + width := by
     refine (Polynomial.natDegree_hasseDeriv_le V i.val).trans ((Nat.sub_le_sub_right hV _).trans ?_)
     have hi : i.val < 4 := i.isLt
-    change 179555 + 3 - i.val ≤ 133471 - i.val + 46087
+    change 179526 + 3 - i.val ≤ 133477 - i.val + 46052
     omega
   intro j
   rw [Polynomial.coeff_add, Polynomial.coeff_C, Polynomial.coeff_C_mul_X]
@@ -95,8 +95,8 @@ theorem line_degree {P : Row 4} {r : ℕ} (hw : Bounded (limit r) P)
     line_product m.support (fun i => F i ^ m i) (fun i => (degreeCap - i.val) * m i)
       (fun i => line_power (line_factor hS hV i) (m i))
   refine (line_mul hc hprod j).trans ?_
-  have hb : (P.coeff m).natDegree + wt m < 4309320000 - (r-1) * 46087 := hw m hm
-  change (P.coeff m).natDegree + wt m + 46087 * j ≤ 4309319999
+  have hb : (P.coeff m).natDegree + wt m < 4307187792 - (r-1) * 46052 := hw m hm
+  change (P.coeff m).natDegree + wt m + 46052 * j ≤ 4307187791
   omega
 
 /-- Cubic perturbations times the locator preserve all selected hits. Their
@@ -122,7 +122,7 @@ theorem order_of_contact {w : I → K} {r : ℕ} {P : Row 4}
   intro V hV j hj
   have hLV : (L * V).natDegree ≤ agreement + 3 :=
     Polynomial.natDegree_mul_le.trans (by rw [hdeg]; exact Nat.add_le_add_left hV _)
-  refine line_contacts_zero (line P S (L * V)) A x hx 24000 ?_ j ?_
+  refine line_contacts_zero (line P S (L * V)) A x hx 23992 ?_ j ?_
   · intro i hi c
     rw [eval_line]
     apply hc
