@@ -19,19 +19,19 @@ open Koala6978.Band78A1.WideShrink
   (Profile weightedBill_eq_of_table running_eq_table_fast history_step_of_fast)
 
 section Prof_p_31_25_0_0_0
-def p_31_25_0_0_0 : Profile := ⟨HS132, ML254, [], [], ![0, 0, 0, 0], 0, 0, 270, 5228⟩
+def p_31_25_0_0_0 : Profile := ⟨HS132, ML254, [], [], ![0, 0, 0, 0], 0, 0, 214, 3472⟩
 private def p_31_25_0_0_0_seedTab (i : ℕ) : Mass := ML251.getD i (fun _ => 0)
 private theorem p_31_25_0_0_0_seedRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_31_25_0_0_0.cutWeight 0) i k = p_31_25_0_0_0_seedTab i k := running_eq_table_fast 25 (p_31_25_0_0_0.cutWeight 0) p_31_25_0_0_0_seedTab (by decide) (by decide +kernel)
-theorem p_31_25_0_0_0_seedLimit_eq : p_31_25_0_0_0.seedLimit = (4984237895269250787034131879032604162974275877 / 4660210827331688182350298811346265725 : ℚ) := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_31_25_0_0_0.cutWeight 0) p_31_25_0_0_0.history p_31_25_0_0_0_seedTab p_31_25_0_0_0_seedRun]; decide +kernel
+theorem p_31_25_0_0_0_seedLimit_eq : p_31_25_0_0_0.seedLimit = 1342456460 := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_31_25_0_0_0.cutWeight 0) p_31_25_0_0_0.history p_31_25_0_0_0_seedTab p_31_25_0_0_0_seedRun]; decide +kernel
 private def p_31_25_0_0_0_pointTab (i : ℕ) : Mass := ML252.getD i (fun _ => 0)
 private theorem p_31_25_0_0_0_pointRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_31_25_0_0_0.cutWeight 2) i k = p_31_25_0_0_0_pointTab i k := running_eq_table_fast 25 (p_31_25_0_0_0.cutWeight 2) p_31_25_0_0_0_pointTab (by decide) (by decide +kernel)
-theorem p_31_25_0_0_0_pointLimit_eq : p_31_25_0_0_0.pointLimit = 566477862269 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_31_25_0_0_0.cutWeight 2) (fun _ => p_31_25_0_0_0.initialMass) p_31_25_0_0_0_pointTab p_31_25_0_0_0_pointRun]; decide +kernel
+theorem p_31_25_0_0_0_pointLimit_eq : p_31_25_0_0_0.pointLimit = 754595796520 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_31_25_0_0_0.cutWeight 2) (fun _ => p_31_25_0_0_0.initialMass) p_31_25_0_0_0_pointTab p_31_25_0_0_0_pointRun]; decide +kernel
 theorem p_31_25_0_0_0_valid : p_31_25_0_0_0.Valid where
   initial_small := by decide +kernel
   moving_ode_guard := fun i => by fin_cases i <;> exact ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
   moving_seed_small := by decide +kernel
   history_zero := by decide +kernel
-  history_step_le := history_step_of_fast p_31_25_0_0_0 W84 (by decide +kernel)
+  history_step_le := history_step_of_fast p_31_25_0_0_0 W0 (by decide +kernel)
   rank_guard := by decide +kernel
   seed_limit_small := by rw [p_31_25_0_0_0_seedLimit_eq]; decide +kernel
   deg_bound := by decide +kernel
@@ -42,19 +42,19 @@ theorem p_31_25_0_0_0_valid : p_31_25_0_0_0.Valid where
 end Prof_p_31_25_0_0_0
 
 section Prof_p_31_25_25_0_0
-def p_31_25_25_0_0 : Profile := ⟨HS133, ML255, [], [], ![0, 0, 0, 0], 0, 0, 270, 4549⟩
-private def p_31_25_25_0_0_seedTab (i : ℕ) : Mass := ML202.getD i (fun _ => 0)
+def p_31_25_25_0_0 : Profile := ⟨HS133, ML255, [], [], ![0, 0, 0, 0], 0, 0, 215, 2966⟩
+private def p_31_25_25_0_0_seedTab (i : ℕ) : Mass := ML201.getD i (fun _ => 0)
 private theorem p_31_25_25_0_0_seedRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_31_25_25_0_0.cutWeight 0) i k = p_31_25_25_0_0_seedTab i k := running_eq_table_fast 25 (p_31_25_25_0_0.cutWeight 0) p_31_25_25_0_0_seedTab (by decide) (by decide +kernel)
-theorem p_31_25_25_0_0_seedLimit_eq : p_31_25_25_0_0.seedLimit = (4048044877677253604610887841784674044478830648591 / 3899393687123582724908967651408089330175 : ℚ) := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_31_25_25_0_0.cutWeight 0) p_31_25_25_0_0.history p_31_25_25_0_0_seedTab p_31_25_25_0_0_seedRun]; decide +kernel
-private def p_31_25_25_0_0_pointTab (i : ℕ) : Mass := ML203.getD i (fun _ => 0)
+theorem p_31_25_25_0_0_seedLimit_eq : p_31_25_25_0_0.seedLimit = 1318643196 := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_31_25_25_0_0.cutWeight 0) p_31_25_25_0_0.history p_31_25_25_0_0_seedTab p_31_25_25_0_0_seedRun]; decide +kernel
+private def p_31_25_25_0_0_pointTab (i : ℕ) : Mass := ML202.getD i (fun _ => 0)
 private theorem p_31_25_25_0_0_pointRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_31_25_25_0_0.cutWeight 2) i k = p_31_25_25_0_0_pointTab i k := running_eq_table_fast 25 (p_31_25_25_0_0.cutWeight 2) p_31_25_25_0_0_pointTab (by decide) (by decide +kernel)
-theorem p_31_25_25_0_0_pointLimit_eq : p_31_25_25_0_0.pointLimit = 566477862269 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_31_25_25_0_0.cutWeight 2) (fun _ => p_31_25_25_0_0.initialMass) p_31_25_25_0_0_pointTab p_31_25_25_0_0_pointRun]; decide +kernel
+theorem p_31_25_25_0_0_pointLimit_eq : p_31_25_25_0_0.pointLimit = 733733283520 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_31_25_25_0_0.cutWeight 2) (fun _ => p_31_25_25_0_0.initialMass) p_31_25_25_0_0_pointTab p_31_25_25_0_0_pointRun]; decide +kernel
 theorem p_31_25_25_0_0_valid : p_31_25_25_0_0.Valid where
   initial_small := by decide +kernel
   moving_ode_guard := fun i => by fin_cases i <;> exact ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
   moving_seed_small := by decide +kernel
   history_zero := by decide +kernel
-  history_step_le := history_step_of_fast p_31_25_25_0_0 W86 (by decide +kernel)
+  history_step_le := history_step_of_fast p_31_25_25_0_0 W0 (by decide +kernel)
   rank_guard := by decide +kernel
   seed_limit_small := by rw [p_31_25_25_0_0_seedLimit_eq]; decide +kernel
   deg_bound := by decide +kernel
@@ -65,19 +65,19 @@ theorem p_31_25_25_0_0_valid : p_31_25_25_0_0.Valid where
 end Prof_p_31_25_25_0_0
 
 section Prof_p_31_25_8_0_0
-def p_31_25_8_0_0 : Profile := ⟨HS134, ML256, [], [], ![0, 0, 0, 0], 0, 0, 270, 5228⟩
-private def p_31_25_8_0_0_seedTab (i : ℕ) : Mass := ML205.getD i (fun _ => 0)
+def p_31_25_8_0_0 : Profile := ⟨HS134, ML256, [], [], ![0, 0, 0, 0], 0, 0, 214, 3472⟩
+private def p_31_25_8_0_0_seedTab (i : ℕ) : Mass := ML204.getD i (fun _ => 0)
 private theorem p_31_25_8_0_0_seedRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_31_25_8_0_0.cutWeight 0) i k = p_31_25_8_0_0_seedTab i k := running_eq_table_fast 25 (p_31_25_8_0_0.cutWeight 0) p_31_25_8_0_0_seedTab (by decide) (by decide +kernel)
-theorem p_31_25_8_0_0_seedLimit_eq : p_31_25_8_0_0.seedLimit = (4063358011013112442383784357448095530652714492241 / 3899393687123582724908967651408089330175 : ℚ) := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_31_25_8_0_0.cutWeight 0) p_31_25_8_0_0.history p_31_25_8_0_0_seedTab p_31_25_8_0_0_seedRun]; decide +kernel
-private def p_31_25_8_0_0_pointTab (i : ℕ) : Mass := ML206.getD i (fun _ => 0)
+theorem p_31_25_8_0_0_seedLimit_eq : p_31_25_8_0_0.seedLimit = 1327012656 := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_31_25_8_0_0.cutWeight 0) p_31_25_8_0_0.history p_31_25_8_0_0_seedTab p_31_25_8_0_0_seedRun]; decide +kernel
+private def p_31_25_8_0_0_pointTab (i : ℕ) : Mass := ML205.getD i (fun _ => 0)
 private theorem p_31_25_8_0_0_pointRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_31_25_8_0_0.cutWeight 2) i k = p_31_25_8_0_0_pointTab i k := running_eq_table_fast 25 (p_31_25_8_0_0.cutWeight 2) p_31_25_8_0_0_pointTab (by decide) (by decide +kernel)
-theorem p_31_25_8_0_0_pointLimit_eq : p_31_25_8_0_0.pointLimit = 566477862269 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_31_25_8_0_0.cutWeight 2) (fun _ => p_31_25_8_0_0.initialMass) p_31_25_8_0_0_pointTab p_31_25_8_0_0_pointRun]; decide +kernel
+theorem p_31_25_8_0_0_pointLimit_eq : p_31_25_8_0_0.pointLimit = 754595796520 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_31_25_8_0_0.cutWeight 2) (fun _ => p_31_25_8_0_0.initialMass) p_31_25_8_0_0_pointTab p_31_25_8_0_0_pointRun]; decide +kernel
 theorem p_31_25_8_0_0_valid : p_31_25_8_0_0.Valid where
   initial_small := by decide +kernel
   moving_ode_guard := fun i => by fin_cases i <;> exact ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
   moving_seed_small := by decide +kernel
   history_zero := by decide +kernel
-  history_step_le := history_step_of_fast p_31_25_8_0_0 W85 (by decide +kernel)
+  history_step_le := history_step_of_fast p_31_25_8_0_0 W11 (by decide +kernel)
   rank_guard := by decide +kernel
   seed_limit_small := by rw [p_31_25_8_0_0_seedLimit_eq]; decide +kernel
   deg_bound := by decide +kernel
@@ -88,19 +88,19 @@ theorem p_31_25_8_0_0_valid : p_31_25_8_0_0.Valid where
 end Prof_p_31_25_8_0_0
 
 section Prof_p_31_27_24_0_0
-def p_31_27_24_0_0 : Profile := ⟨HS135, ML257, [], [], ![0, 0, 0, 0], 0, 0, 270, 4549⟩
+def p_31_27_24_0_0 : Profile := ⟨HS135, ML257, [], [], ![0, 0, 0, 0], 0, 0, 215, 2966⟩
 private def p_31_27_24_0_0_seedTab (i : ℕ) : Mass := ML258.getD i (fun _ => 0)
 private theorem p_31_27_24_0_0_seedRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_31_27_24_0_0.cutWeight 0) i k = p_31_27_24_0_0_seedTab i k := running_eq_table_fast 25 (p_31_27_24_0_0.cutWeight 0) p_31_27_24_0_0_seedTab (by decide) (by decide +kernel)
-theorem p_31_27_24_0_0_seedLimit_eq : p_31_27_24_0_0.seedLimit = (2728956228812033974913964698691665877172568086967 / 2776768692308760840588263621147821308450 : ℚ) := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_31_27_24_0_0.cutWeight 0) p_31_27_24_0_0.history p_31_27_24_0_0_seedTab p_31_27_24_0_0_seedRun]; decide +kernel
+theorem p_31_27_24_0_0_seedLimit_eq : p_31_27_24_0_0.seedLimit = 1228662575 := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_31_27_24_0_0.cutWeight 0) p_31_27_24_0_0.history p_31_27_24_0_0_seedTab p_31_27_24_0_0_seedRun]; decide +kernel
 private def p_31_27_24_0_0_pointTab (i : ℕ) : Mass := ML259.getD i (fun _ => 0)
 private theorem p_31_27_24_0_0_pointRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_31_27_24_0_0.cutWeight 2) i k = p_31_27_24_0_0_pointTab i k := running_eq_table_fast 25 (p_31_27_24_0_0.cutWeight 2) p_31_27_24_0_0_pointTab (by decide) (by decide +kernel)
-theorem p_31_27_24_0_0_pointLimit_eq : p_31_27_24_0_0.pointLimit = 566477862269 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_31_27_24_0_0.cutWeight 2) (fun _ => p_31_27_24_0_0.initialMass) p_31_27_24_0_0_pointTab p_31_27_24_0_0_pointRun]; decide +kernel
+theorem p_31_27_24_0_0_pointLimit_eq : p_31_27_24_0_0.pointLimit = 754595796520 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_31_27_24_0_0.cutWeight 2) (fun _ => p_31_27_24_0_0.initialMass) p_31_27_24_0_0_pointTab p_31_27_24_0_0_pointRun]; decide +kernel
 theorem p_31_27_24_0_0_valid : p_31_27_24_0_0.Valid where
   initial_small := by decide +kernel
   moving_ode_guard := fun i => by fin_cases i <;> exact ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
   moving_seed_small := by decide +kernel
   history_zero := by decide +kernel
-  history_step_le := history_step_of_fast p_31_27_24_0_0 W87 (by decide +kernel)
+  history_step_le := history_step_of_fast p_31_27_24_0_0 W35 (by decide +kernel)
   rank_guard := by decide +kernel
   seed_limit_small := by rw [p_31_27_24_0_0_seedLimit_eq]; decide +kernel
   deg_bound := by decide +kernel
@@ -111,19 +111,19 @@ theorem p_31_27_24_0_0_valid : p_31_27_24_0_0.Valid where
 end Prof_p_31_27_24_0_0
 
 section Prof_p_31_27_3_0_0
-def p_31_27_3_0_0 : Profile := ⟨HS136, ML260, [], [], ![0, 0, 0, 0], 0, 0, 270, 5228⟩
+def p_31_27_3_0_0 : Profile := ⟨HS136, ML260, [], [], ![0, 0, 0, 0], 0, 0, 214, 3472⟩
 private def p_31_27_3_0_0_seedTab (i : ℕ) : Mass := ML261.getD i (fun _ => 0)
 private theorem p_31_27_3_0_0_seedRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_31_27_3_0_0.cutWeight 0) i k = p_31_27_3_0_0_seedTab i k := running_eq_table_fast 25 (p_31_27_3_0_0.cutWeight 0) p_31_27_3_0_0_seedTab (by decide) (by decide +kernel)
-theorem p_31_27_3_0_0_seedLimit_eq : p_31_27_3_0_0.seedLimit = (847485902719613727979105066600803705851273 / 891339713089893951289960663892475 : ℚ) := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_31_27_3_0_0.cutWeight 0) p_31_27_3_0_0.history p_31_27_3_0_0_seedTab p_31_27_3_0_0_seedRun]; decide +kernel
+theorem p_31_27_3_0_0_seedLimit_eq : p_31_27_3_0_0.seedLimit = 1123770645 := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_31_27_3_0_0.cutWeight 0) p_31_27_3_0_0.history p_31_27_3_0_0_seedTab p_31_27_3_0_0_seedRun]; decide +kernel
 private def p_31_27_3_0_0_pointTab (i : ℕ) : Mass := ML262.getD i (fun _ => 0)
 private theorem p_31_27_3_0_0_pointRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_31_27_3_0_0.cutWeight 2) i k = p_31_27_3_0_0_pointTab i k := running_eq_table_fast 25 (p_31_27_3_0_0.cutWeight 2) p_31_27_3_0_0_pointTab (by decide) (by decide +kernel)
-theorem p_31_27_3_0_0_pointLimit_eq : p_31_27_3_0_0.pointLimit = 566477862269 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_31_27_3_0_0.cutWeight 2) (fun _ => p_31_27_3_0_0.initialMass) p_31_27_3_0_0_pointTab p_31_27_3_0_0_pointRun]; decide +kernel
+theorem p_31_27_3_0_0_pointLimit_eq : p_31_27_3_0_0.pointLimit = 733733283520 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_31_27_3_0_0.cutWeight 2) (fun _ => p_31_27_3_0_0.initialMass) p_31_27_3_0_0_pointTab p_31_27_3_0_0_pointRun]; decide +kernel
 theorem p_31_27_3_0_0_valid : p_31_27_3_0_0.Valid where
   initial_small := by decide +kernel
   moving_ode_guard := fun i => by fin_cases i <;> exact ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
   moving_seed_small := by decide +kernel
   history_zero := by decide +kernel
-  history_step_le := history_step_of_fast p_31_27_3_0_0 W88 (by decide +kernel)
+  history_step_le := history_step_of_fast p_31_27_3_0_0 W36 (by decide +kernel)
   rank_guard := by decide +kernel
   seed_limit_small := by rw [p_31_27_3_0_0_seedLimit_eq]; decide +kernel
   deg_bound := by decide +kernel
@@ -134,19 +134,19 @@ theorem p_31_27_3_0_0_valid : p_31_27_3_0_0.Valid where
 end Prof_p_31_27_3_0_0
 
 section Prof_p_31_27_9_0_0
-def p_31_27_9_0_0 : Profile := ⟨HS137, ML263, [], [], ![0, 0, 0, 0], 0, 0, 270, 5228⟩
+def p_31_27_9_0_0 : Profile := ⟨HS137, ML263, [], [], ![0, 0, 0, 0], 0, 0, 214, 3472⟩
 private def p_31_27_9_0_0_seedTab (i : ℕ) : Mass := ML264.getD i (fun _ => 0)
 private theorem p_31_27_9_0_0_seedRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_31_27_9_0_0.cutWeight 0) i k = p_31_27_9_0_0_seedTab i k := running_eq_table_fast 25 (p_31_27_9_0_0.cutWeight 0) p_31_27_9_0_0_seedTab (by decide) (by decide +kernel)
-theorem p_31_27_9_0_0_seedLimit_eq : p_31_27_9_0_0.seedLimit = (2739860752089222843912530557164631666137248206067 / 2776768692308760840588263621147821308450 : ℚ) := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_31_27_9_0_0.cutWeight 0) p_31_27_9_0_0.history p_31_27_9_0_0_seedTab p_31_27_9_0_0_seedRun]; decide +kernel
+theorem p_31_27_9_0_0_seedLimit_eq : p_31_27_9_0_0.seedLimit = 1219982935 := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_31_27_9_0_0.cutWeight 0) p_31_27_9_0_0.history p_31_27_9_0_0_seedTab p_31_27_9_0_0_seedRun]; decide +kernel
 private def p_31_27_9_0_0_pointTab (i : ℕ) : Mass := ML265.getD i (fun _ => 0)
 private theorem p_31_27_9_0_0_pointRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_31_27_9_0_0.cutWeight 2) i k = p_31_27_9_0_0_pointTab i k := running_eq_table_fast 25 (p_31_27_9_0_0.cutWeight 2) p_31_27_9_0_0_pointTab (by decide) (by decide +kernel)
-theorem p_31_27_9_0_0_pointLimit_eq : p_31_27_9_0_0.pointLimit = 566477862269 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_31_27_9_0_0.cutWeight 2) (fun _ => p_31_27_9_0_0.initialMass) p_31_27_9_0_0_pointTab p_31_27_9_0_0_pointRun]; decide +kernel
+theorem p_31_27_9_0_0_pointLimit_eq : p_31_27_9_0_0.pointLimit = 733733283520 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_31_27_9_0_0.cutWeight 2) (fun _ => p_31_27_9_0_0.initialMass) p_31_27_9_0_0_pointTab p_31_27_9_0_0_pointRun]; decide +kernel
 theorem p_31_27_9_0_0_valid : p_31_27_9_0_0.Valid where
   initial_small := by decide +kernel
   moving_ode_guard := fun i => by fin_cases i <;> exact ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
   moving_seed_small := by decide +kernel
   history_zero := by decide +kernel
-  history_step_le := history_step_of_fast p_31_27_9_0_0 W89 (by decide +kernel)
+  history_step_le := history_step_of_fast p_31_27_9_0_0 W9 (by decide +kernel)
   rank_guard := by decide +kernel
   seed_limit_small := by rw [p_31_27_9_0_0_seedLimit_eq]; decide +kernel
   deg_bound := by decide +kernel
@@ -157,19 +157,19 @@ theorem p_31_27_9_0_0_valid : p_31_27_9_0_0.Valid where
 end Prof_p_31_27_9_0_0
 
 section Prof_p_31_31_0_0_0
-def p_31_31_0_0_0 : Profile := ⟨HS138, ML266, [], [], ![0, 0, 0, 0], 0, 0, 270, 5228⟩
+def p_31_31_0_0_0 : Profile := ⟨HS138, ML266, [], [], ![0, 0, 0, 0], 0, 0, 214, 3472⟩
 private def p_31_31_0_0_0_seedTab (i : ℕ) : Mass := ML267.getD i (fun _ => 0)
 private theorem p_31_31_0_0_0_seedRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_31_31_0_0_0.cutWeight 0) i k = p_31_31_0_0_0_seedTab i k := running_eq_table_fast 25 (p_31_31_0_0_0.cutWeight 0) p_31_31_0_0_0_seedTab (by decide) (by decide +kernel)
-theorem p_31_31_0_0_0_seedLimit_eq : p_31_31_0_0_0.seedLimit = (3332359767230870243075118200677166412241219061 / 3318548616320521056399397618320162150 : ℚ) := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_31_31_0_0_0.cutWeight 0) p_31_31_0_0_0.history p_31_31_0_0_0_seedTab p_31_31_0_0_0_seedRun]; decide +kernel
+theorem p_31_31_0_0_0_seedLimit_eq : p_31_31_0_0_0.seedLimit = 1231617197 := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_31_31_0_0_0.cutWeight 0) p_31_31_0_0_0.history p_31_31_0_0_0_seedTab p_31_31_0_0_0_seedRun]; decide +kernel
 private def p_31_31_0_0_0_pointTab (i : ℕ) : Mass := ML268.getD i (fun _ => 0)
 private theorem p_31_31_0_0_0_pointRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_31_31_0_0_0.cutWeight 2) i k = p_31_31_0_0_0_pointTab i k := running_eq_table_fast 25 (p_31_31_0_0_0.cutWeight 2) p_31_31_0_0_0_pointTab (by decide) (by decide +kernel)
-theorem p_31_31_0_0_0_pointLimit_eq : p_31_31_0_0_0.pointLimit = 566477862269 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_31_31_0_0_0.cutWeight 2) (fun _ => p_31_31_0_0_0.initialMass) p_31_31_0_0_0_pointTab p_31_31_0_0_0_pointRun]; decide +kernel
+theorem p_31_31_0_0_0_pointLimit_eq : p_31_31_0_0_0.pointLimit = 754595796520 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_31_31_0_0_0.cutWeight 2) (fun _ => p_31_31_0_0_0.initialMass) p_31_31_0_0_0_pointTab p_31_31_0_0_0_pointRun]; decide +kernel
 theorem p_31_31_0_0_0_valid : p_31_31_0_0_0.Valid where
   initial_small := by decide +kernel
   moving_ode_guard := fun i => by fin_cases i <;> exact ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
   moving_seed_small := by decide +kernel
   history_zero := by decide +kernel
-  history_step_le := history_step_of_fast p_31_31_0_0_0 W90 (by decide +kernel)
+  history_step_le := history_step_of_fast p_31_31_0_0_0 W35 (by decide +kernel)
   rank_guard := by decide +kernel
   seed_limit_small := by rw [p_31_31_0_0_0_seedLimit_eq]; decide +kernel
   deg_bound := by decide +kernel
@@ -180,19 +180,19 @@ theorem p_31_31_0_0_0_valid : p_31_31_0_0_0.Valid where
 end Prof_p_31_31_0_0_0
 
 section Prof_p_31_31_11_0_0
-def p_31_31_11_0_0 : Profile := ⟨HS139, ML269, [], [], ![0, 0, 0, 0], 0, 0, 270, 5228⟩
+def p_31_31_11_0_0 : Profile := ⟨HS139, ML269, [], [], ![0, 0, 0, 0], 0, 0, 214, 3472⟩
 private def p_31_31_11_0_0_seedTab (i : ℕ) : Mass := ML270.getD i (fun _ => 0)
 private theorem p_31_31_11_0_0_seedRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_31_31_11_0_0.cutWeight 0) i k = p_31_31_11_0_0_seedTab i k := running_eq_table_fast 25 (p_31_31_11_0_0.cutWeight 0) p_31_31_11_0_0_seedTab (by decide) (by decide +kernel)
-theorem p_31_31_11_0_0_seedLimit_eq : p_31_31_11_0_0.seedLimit = (681150999630713119702569738879086631463452473 / 745821289869703532133300059275600425 : ℚ) := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_31_31_11_0_0.cutWeight 0) p_31_31_11_0_0.history p_31_31_11_0_0_seedTab p_31_31_11_0_0_seedRun]; decide +kernel
+theorem p_31_31_11_0_0_seedLimit_eq : p_31_31_11_0_0.seedLimit = 1090806913 := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_31_31_11_0_0.cutWeight 0) p_31_31_11_0_0.history p_31_31_11_0_0_seedTab p_31_31_11_0_0_seedRun]; decide +kernel
 private def p_31_31_11_0_0_pointTab (i : ℕ) : Mass := ML271.getD i (fun _ => 0)
 private theorem p_31_31_11_0_0_pointRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_31_31_11_0_0.cutWeight 2) i k = p_31_31_11_0_0_pointTab i k := running_eq_table_fast 25 (p_31_31_11_0_0.cutWeight 2) p_31_31_11_0_0_pointTab (by decide) (by decide +kernel)
-theorem p_31_31_11_0_0_pointLimit_eq : p_31_31_11_0_0.pointLimit = 566477862269 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_31_31_11_0_0.cutWeight 2) (fun _ => p_31_31_11_0_0.initialMass) p_31_31_11_0_0_pointTab p_31_31_11_0_0_pointRun]; decide +kernel
+theorem p_31_31_11_0_0_pointLimit_eq : p_31_31_11_0_0.pointLimit = 733733283520 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_31_31_11_0_0.cutWeight 2) (fun _ => p_31_31_11_0_0.initialMass) p_31_31_11_0_0_pointTab p_31_31_11_0_0_pointRun]; decide +kernel
 theorem p_31_31_11_0_0_valid : p_31_31_11_0_0.Valid where
   initial_small := by decide +kernel
   moving_ode_guard := fun i => by fin_cases i <;> exact ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
   moving_seed_small := by decide +kernel
   history_zero := by decide +kernel
-  history_step_le := history_step_of_fast p_31_31_11_0_0 W91 (by decide +kernel)
+  history_step_le := history_step_of_fast p_31_31_11_0_0 W7 (by decide +kernel)
   rank_guard := by decide +kernel
   seed_limit_small := by rw [p_31_31_11_0_0_seedLimit_eq]; decide +kernel
   deg_bound := by decide +kernel
@@ -203,19 +203,19 @@ theorem p_31_31_11_0_0_valid : p_31_31_11_0_0.Valid where
 end Prof_p_31_31_11_0_0
 
 section Prof_p_31_31_15_0_0
-def p_31_31_15_0_0 : Profile := ⟨HS140, ML272, [], [], ![0, 0, 0, 0], 0, 0, 270, 5228⟩
+def p_31_31_15_0_0 : Profile := ⟨HS140, ML272, [], [], ![0, 0, 0, 0], 0, 0, 214, 3472⟩
 private def p_31_31_15_0_0_seedTab (i : ℕ) : Mass := ML273.getD i (fun _ => 0)
 private theorem p_31_31_15_0_0_seedRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_31_31_15_0_0.cutWeight 0) i k = p_31_31_15_0_0_seedTab i k := running_eq_table_fast 25 (p_31_31_15_0_0.cutWeight 0) p_31_31_15_0_0_seedTab (by decide) (by decide +kernel)
-theorem p_31_31_15_0_0_seedLimit_eq : p_31_31_15_0_0.seedLimit = (672383067230907336795925414115909652184644377 / 745821289869703532133300059275600425 : ℚ) := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_31_31_15_0_0.cutWeight 0) p_31_31_15_0_0.history p_31_31_15_0_0_seedTab p_31_31_15_0_0_seedRun]; decide +kernel
+theorem p_31_31_15_0_0_seedLimit_eq : p_31_31_15_0_0.seedLimit = 1075440625 := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_31_31_15_0_0.cutWeight 0) p_31_31_15_0_0.history p_31_31_15_0_0_seedTab p_31_31_15_0_0_seedRun]; decide +kernel
 private def p_31_31_15_0_0_pointTab (i : ℕ) : Mass := ML274.getD i (fun _ => 0)
 private theorem p_31_31_15_0_0_pointRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_31_31_15_0_0.cutWeight 2) i k = p_31_31_15_0_0_pointTab i k := running_eq_table_fast 25 (p_31_31_15_0_0.cutWeight 2) p_31_31_15_0_0_pointTab (by decide) (by decide +kernel)
-theorem p_31_31_15_0_0_pointLimit_eq : p_31_31_15_0_0.pointLimit = 566477862269 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_31_31_15_0_0.cutWeight 2) (fun _ => p_31_31_15_0_0.initialMass) p_31_31_15_0_0_pointTab p_31_31_15_0_0_pointRun]; decide +kernel
+theorem p_31_31_15_0_0_pointLimit_eq : p_31_31_15_0_0.pointLimit = 733733283520 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_31_31_15_0_0.cutWeight 2) (fun _ => p_31_31_15_0_0.initialMass) p_31_31_15_0_0_pointTab p_31_31_15_0_0_pointRun]; decide +kernel
 theorem p_31_31_15_0_0_valid : p_31_31_15_0_0.Valid where
   initial_small := by decide +kernel
   moving_ode_guard := fun i => by fin_cases i <;> exact ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
   moving_seed_small := by decide +kernel
   history_zero := by decide +kernel
-  history_step_le := history_step_of_fast p_31_31_15_0_0 W92 (by decide +kernel)
+  history_step_le := history_step_of_fast p_31_31_15_0_0 W7 (by decide +kernel)
   rank_guard := by decide +kernel
   seed_limit_small := by rw [p_31_31_15_0_0_seedLimit_eq]; decide +kernel
   deg_bound := by decide +kernel
@@ -226,19 +226,19 @@ theorem p_31_31_15_0_0_valid : p_31_31_15_0_0.Valid where
 end Prof_p_31_31_15_0_0
 
 section Prof_p_31_31_16_0_0
-def p_31_31_16_0_0 : Profile := ⟨HS141, ML275, [], [], ![0, 0, 0, 0], 0, 0, 270, 4549⟩
+def p_31_31_16_0_0 : Profile := ⟨HS141, ML275, [], [], ![0, 0, 0, 0], 0, 0, 215, 2966⟩
 private def p_31_31_16_0_0_seedTab (i : ℕ) : Mass := ML276.getD i (fun _ => 0)
 private theorem p_31_31_16_0_0_seedRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_31_31_16_0_0.cutWeight 0) i k = p_31_31_16_0_0_seedTab i k := running_eq_table_fast 25 (p_31_31_16_0_0.cutWeight 0) p_31_31_16_0_0_seedTab (by decide) (by decide +kernel)
-theorem p_31_31_16_0_0_seedLimit_eq : p_31_31_16_0_0.seedLimit = (3319327644413660726038961221220257607877751361 / 3318548616320521056399397618320162150 : ℚ) := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_31_31_16_0_0.cutWeight 0) p_31_31_16_0_0.history p_31_31_16_0_0_seedTab p_31_31_16_0_0_seedRun]; decide +kernel
+theorem p_31_31_16_0_0_seedLimit_eq : p_31_31_16_0_0.seedLimit = 1231772287 := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_31_31_16_0_0.cutWeight 0) p_31_31_16_0_0.history p_31_31_16_0_0_seedTab p_31_31_16_0_0_seedRun]; decide +kernel
 private def p_31_31_16_0_0_pointTab (i : ℕ) : Mass := ML277.getD i (fun _ => 0)
 private theorem p_31_31_16_0_0_pointRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_31_31_16_0_0.cutWeight 2) i k = p_31_31_16_0_0_pointTab i k := running_eq_table_fast 25 (p_31_31_16_0_0.cutWeight 2) p_31_31_16_0_0_pointTab (by decide) (by decide +kernel)
-theorem p_31_31_16_0_0_pointLimit_eq : p_31_31_16_0_0.pointLimit = 566477862269 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_31_31_16_0_0.cutWeight 2) (fun _ => p_31_31_16_0_0.initialMass) p_31_31_16_0_0_pointTab p_31_31_16_0_0_pointRun]; decide +kernel
+theorem p_31_31_16_0_0_pointLimit_eq : p_31_31_16_0_0.pointLimit = 754595796520 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_31_31_16_0_0.cutWeight 2) (fun _ => p_31_31_16_0_0.initialMass) p_31_31_16_0_0_pointTab p_31_31_16_0_0_pointRun]; decide +kernel
 theorem p_31_31_16_0_0_valid : p_31_31_16_0_0.Valid where
   initial_small := by decide +kernel
   moving_ode_guard := fun i => by fin_cases i <;> exact ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
   moving_seed_small := by decide +kernel
   history_zero := by decide +kernel
-  history_step_le := history_step_of_fast p_31_31_16_0_0 W93 (by decide +kernel)
+  history_step_le := history_step_of_fast p_31_31_16_0_0 W37 (by decide +kernel)
   rank_guard := by decide +kernel
   seed_limit_small := by rw [p_31_31_16_0_0_seedLimit_eq]; decide +kernel
   deg_bound := by decide +kernel
@@ -249,19 +249,19 @@ theorem p_31_31_16_0_0_valid : p_31_31_16_0_0.Valid where
 end Prof_p_31_31_16_0_0
 
 section Prof_p_31_31_17_0_0
-def p_31_31_17_0_0 : Profile := ⟨HS142, ML275, [], [], ![0, 0, 0, 0], 0, 0, 270, 4549⟩
+def p_31_31_17_0_0 : Profile := ⟨HS142, ML278, [], [], ![0, 0, 0, 0], 0, 0, 215, 2966⟩
 private def p_31_31_17_0_0_seedTab (i : ℕ) : Mass := ML276.getD i (fun _ => 0)
 private theorem p_31_31_17_0_0_seedRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_31_31_17_0_0.cutWeight 0) i k = p_31_31_17_0_0_seedTab i k := running_eq_table_fast 25 (p_31_31_17_0_0.cutWeight 0) p_31_31_17_0_0_seedTab (by decide) (by decide +kernel)
-theorem p_31_31_17_0_0_seedLimit_eq : p_31_31_17_0_0.seedLimit = (3319327644413660726038961221220257607877751361 / 3318548616320521056399397618320162150 : ℚ) := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_31_31_17_0_0.cutWeight 0) p_31_31_17_0_0.history p_31_31_17_0_0_seedTab p_31_31_17_0_0_seedRun]; decide +kernel
+theorem p_31_31_17_0_0_seedLimit_eq : p_31_31_17_0_0.seedLimit = 1223247737 := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_31_31_17_0_0.cutWeight 0) p_31_31_17_0_0.history p_31_31_17_0_0_seedTab p_31_31_17_0_0_seedRun]; decide +kernel
 private def p_31_31_17_0_0_pointTab (i : ℕ) : Mass := ML277.getD i (fun _ => 0)
 private theorem p_31_31_17_0_0_pointRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_31_31_17_0_0.cutWeight 2) i k = p_31_31_17_0_0_pointTab i k := running_eq_table_fast 25 (p_31_31_17_0_0.cutWeight 2) p_31_31_17_0_0_pointTab (by decide) (by decide +kernel)
-theorem p_31_31_17_0_0_pointLimit_eq : p_31_31_17_0_0.pointLimit = 566477862269 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_31_31_17_0_0.cutWeight 2) (fun _ => p_31_31_17_0_0.initialMass) p_31_31_17_0_0_pointTab p_31_31_17_0_0_pointRun]; decide +kernel
+theorem p_31_31_17_0_0_pointLimit_eq : p_31_31_17_0_0.pointLimit = 733733283520 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_31_31_17_0_0.cutWeight 2) (fun _ => p_31_31_17_0_0.initialMass) p_31_31_17_0_0_pointTab p_31_31_17_0_0_pointRun]; decide +kernel
 theorem p_31_31_17_0_0_valid : p_31_31_17_0_0.Valid where
   initial_small := by decide +kernel
   moving_ode_guard := fun i => by fin_cases i <;> exact ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
   moving_seed_small := by decide +kernel
   history_zero := by decide +kernel
-  history_step_le := history_step_of_fast p_31_31_17_0_0 W93 (by decide +kernel)
+  history_step_le := history_step_of_fast p_31_31_17_0_0 W37 (by decide +kernel)
   rank_guard := by decide +kernel
   seed_limit_small := by rw [p_31_31_17_0_0_seedLimit_eq]; decide +kernel
   deg_bound := by decide +kernel
@@ -272,19 +272,19 @@ theorem p_31_31_17_0_0_valid : p_31_31_17_0_0.Valid where
 end Prof_p_31_31_17_0_0
 
 section Prof_p_31_31_23_0_0
-def p_31_31_23_0_0 : Profile := ⟨HS143, ML278, [], [], ![0, 0, 0, 0], 0, 0, 270, 4549⟩
-private def p_31_31_23_0_0_seedTab (i : ℕ) : Mass := ML279.getD i (fun _ => 0)
+def p_31_31_23_0_0 : Profile := ⟨HS143, ML279, [], [], ![0, 0, 0, 0], 0, 0, 215, 2966⟩
+private def p_31_31_23_0_0_seedTab (i : ℕ) : Mass := ML280.getD i (fun _ => 0)
 private theorem p_31_31_23_0_0_seedRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_31_31_23_0_0.cutWeight 0) i k = p_31_31_23_0_0_seedTab i k := running_eq_table_fast 25 (p_31_31_23_0_0.cutWeight 0) p_31_31_23_0_0_seedTab (by decide) (by decide +kernel)
-theorem p_31_31_23_0_0_seedLimit_eq : p_31_31_23_0_0.seedLimit = (824568196106121931441537805476629218833919 / 891339713089893951289960663892475 : ℚ) := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_31_31_23_0_0.cutWeight 0) p_31_31_23_0_0.history p_31_31_23_0_0_seedTab p_31_31_23_0_0_seedRun]; decide +kernel
-private def p_31_31_23_0_0_pointTab (i : ℕ) : Mass := ML280.getD i (fun _ => 0)
+theorem p_31_31_23_0_0_seedLimit_eq : p_31_31_23_0_0.seedLimit = 1094915687 := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_31_31_23_0_0.cutWeight 0) p_31_31_23_0_0.history p_31_31_23_0_0_seedTab p_31_31_23_0_0_seedRun]; decide +kernel
+private def p_31_31_23_0_0_pointTab (i : ℕ) : Mass := ML281.getD i (fun _ => 0)
 private theorem p_31_31_23_0_0_pointRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_31_31_23_0_0.cutWeight 2) i k = p_31_31_23_0_0_pointTab i k := running_eq_table_fast 25 (p_31_31_23_0_0.cutWeight 2) p_31_31_23_0_0_pointTab (by decide) (by decide +kernel)
-theorem p_31_31_23_0_0_pointLimit_eq : p_31_31_23_0_0.pointLimit = 566477862269 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_31_31_23_0_0.cutWeight 2) (fun _ => p_31_31_23_0_0.initialMass) p_31_31_23_0_0_pointTab p_31_31_23_0_0_pointRun]; decide +kernel
+theorem p_31_31_23_0_0_pointLimit_eq : p_31_31_23_0_0.pointLimit = 733733283520 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_31_31_23_0_0.cutWeight 2) (fun _ => p_31_31_23_0_0.initialMass) p_31_31_23_0_0_pointTab p_31_31_23_0_0_pointRun]; decide +kernel
 theorem p_31_31_23_0_0_valid : p_31_31_23_0_0.Valid where
   initial_small := by decide +kernel
   moving_ode_guard := fun i => by fin_cases i <;> exact ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
   moving_seed_small := by decide +kernel
   history_zero := by decide +kernel
-  history_step_le := history_step_of_fast p_31_31_23_0_0 W94 (by decide +kernel)
+  history_step_le := history_step_of_fast p_31_31_23_0_0 W38 (by decide +kernel)
   rank_guard := by decide +kernel
   seed_limit_small := by rw [p_31_31_23_0_0_seedLimit_eq]; decide +kernel
   deg_bound := by decide +kernel
@@ -295,19 +295,19 @@ theorem p_31_31_23_0_0_valid : p_31_31_23_0_0.Valid where
 end Prof_p_31_31_23_0_0
 
 section Prof_p_31_31_27_0_0
-def p_31_31_27_0_0 : Profile := ⟨HS144, ML281, [], [], ![0, 0, 0, 0], 0, 0, 270, 4549⟩
-private def p_31_31_27_0_0_seedTab (i : ℕ) : Mass := ML282.getD i (fun _ => 0)
+def p_31_31_27_0_0 : Profile := ⟨HS144, ML282, [], [], ![0, 0, 0, 0], 0, 0, 215, 2966⟩
+private def p_31_31_27_0_0_seedTab (i : ℕ) : Mass := ML283.getD i (fun _ => 0)
 private theorem p_31_31_27_0_0_seedRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_31_31_27_0_0.cutWeight 0) i k = p_31_31_27_0_0_seedTab i k := running_eq_table_fast 25 (p_31_31_27_0_0.cutWeight 0) p_31_31_27_0_0_seedTab (by decide) (by decide +kernel)
-theorem p_31_31_27_0_0_seedLimit_eq : p_31_31_27_0_0.seedLimit = (678222118432025618380629034121766073265829323 / 745821289869703532133300059275600425 : ℚ) := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_31_31_27_0_0.cutWeight 0) p_31_31_27_0_0.history p_31_31_27_0_0_seedTab p_31_31_27_0_0_seedRun]; decide +kernel
-private def p_31_31_27_0_0_pointTab (i : ℕ) : Mass := ML283.getD i (fun _ => 0)
+theorem p_31_31_27_0_0_seedLimit_eq : p_31_31_27_0_0.seedLimit = 1090962003 := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_31_31_27_0_0.cutWeight 0) p_31_31_27_0_0.history p_31_31_27_0_0_seedTab p_31_31_27_0_0_seedRun]; decide +kernel
+private def p_31_31_27_0_0_pointTab (i : ℕ) : Mass := ML284.getD i (fun _ => 0)
 private theorem p_31_31_27_0_0_pointRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_31_31_27_0_0.cutWeight 2) i k = p_31_31_27_0_0_pointTab i k := running_eq_table_fast 25 (p_31_31_27_0_0.cutWeight 2) p_31_31_27_0_0_pointTab (by decide) (by decide +kernel)
-theorem p_31_31_27_0_0_pointLimit_eq : p_31_31_27_0_0.pointLimit = 566477862269 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_31_31_27_0_0.cutWeight 2) (fun _ => p_31_31_27_0_0.initialMass) p_31_31_27_0_0_pointTab p_31_31_27_0_0_pointRun]; decide +kernel
+theorem p_31_31_27_0_0_pointLimit_eq : p_31_31_27_0_0.pointLimit = 733733283520 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_31_31_27_0_0.cutWeight 2) (fun _ => p_31_31_27_0_0.initialMass) p_31_31_27_0_0_pointTab p_31_31_27_0_0_pointRun]; decide +kernel
 theorem p_31_31_27_0_0_valid : p_31_31_27_0_0.Valid where
   initial_small := by decide +kernel
   moving_ode_guard := fun i => by fin_cases i <;> exact ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
   moving_seed_small := by decide +kernel
   history_zero := by decide +kernel
-  history_step_le := history_step_of_fast p_31_31_27_0_0 W95 (by decide +kernel)
+  history_step_le := history_step_of_fast p_31_31_27_0_0 W36 (by decide +kernel)
   rank_guard := by decide +kernel
   seed_limit_small := by rw [p_31_31_27_0_0_seedLimit_eq]; decide +kernel
   deg_bound := by decide +kernel
@@ -318,19 +318,19 @@ theorem p_31_31_27_0_0_valid : p_31_31_27_0_0.Valid where
 end Prof_p_31_31_27_0_0
 
 section Prof_p_31_31_30_0_0
-def p_31_31_30_0_0 : Profile := ⟨HS145, ML284, [], [], ![0, 0, 0, 0], 0, 0, 270, 4549⟩
-private def p_31_31_30_0_0_seedTab (i : ℕ) : Mass := ML285.getD i (fun _ => 0)
+def p_31_31_30_0_0 : Profile := ⟨HS145, ML285, [], [], ![0, 0, 0, 0], 0, 0, 215, 2966⟩
+private def p_31_31_30_0_0_seedTab (i : ℕ) : Mass := ML286.getD i (fun _ => 0)
 private theorem p_31_31_30_0_0_seedRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_31_31_30_0_0.cutWeight 0) i k = p_31_31_30_0_0_seedTab i k := running_eq_table_fast 25 (p_31_31_30_0_0.cutWeight 0) p_31_31_30_0_0_seedTab (by decide) (by decide +kernel)
-theorem p_31_31_30_0_0_seedLimit_eq : p_31_31_30_0_0.seedLimit = (669454186032219835473984709358589093987021227 / 745821289869703532133300059275600425 : ℚ) := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_31_31_30_0_0.cutWeight 0) p_31_31_30_0_0.history p_31_31_30_0_0_seedTab p_31_31_30_0_0_seedRun]; decide +kernel
-private def p_31_31_30_0_0_pointTab (i : ℕ) : Mass := ML286.getD i (fun _ => 0)
+theorem p_31_31_30_0_0_seedLimit_eq : p_31_31_30_0_0.seedLimit = 1084120265 := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_31_31_30_0_0.cutWeight 0) p_31_31_30_0_0.history p_31_31_30_0_0_seedTab p_31_31_30_0_0_seedRun]; decide +kernel
+private def p_31_31_30_0_0_pointTab (i : ℕ) : Mass := ML287.getD i (fun _ => 0)
 private theorem p_31_31_30_0_0_pointRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_31_31_30_0_0.cutWeight 2) i k = p_31_31_30_0_0_pointTab i k := running_eq_table_fast 25 (p_31_31_30_0_0.cutWeight 2) p_31_31_30_0_0_pointTab (by decide) (by decide +kernel)
-theorem p_31_31_30_0_0_pointLimit_eq : p_31_31_30_0_0.pointLimit = 566477862269 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_31_31_30_0_0.cutWeight 2) (fun _ => p_31_31_30_0_0.initialMass) p_31_31_30_0_0_pointTab p_31_31_30_0_0_pointRun]; decide +kernel
+theorem p_31_31_30_0_0_pointLimit_eq : p_31_31_30_0_0.pointLimit = 754595796520 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_31_31_30_0_0.cutWeight 2) (fun _ => p_31_31_30_0_0.initialMass) p_31_31_30_0_0_pointTab p_31_31_30_0_0_pointRun]; decide +kernel
 theorem p_31_31_30_0_0_valid : p_31_31_30_0_0.Valid where
   initial_small := by decide +kernel
   moving_ode_guard := fun i => by fin_cases i <;> exact ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
   moving_seed_small := by decide +kernel
   history_zero := by decide +kernel
-  history_step_le := history_step_of_fast p_31_31_30_0_0 W96 (by decide +kernel)
+  history_step_le := history_step_of_fast p_31_31_30_0_0 W36 (by decide +kernel)
   rank_guard := by decide +kernel
   seed_limit_small := by rw [p_31_31_30_0_0_seedLimit_eq]; decide +kernel
   deg_bound := by decide +kernel
@@ -341,19 +341,19 @@ theorem p_31_31_30_0_0_valid : p_31_31_30_0_0.Valid where
 end Prof_p_31_31_30_0_0
 
 section Prof_p_31_31_31_0_0
-def p_31_31_31_0_0 : Profile := ⟨HS146, ML284, [], [], ![0, 0, 0, 0], 0, 0, 270, 4549⟩
-private def p_31_31_31_0_0_seedTab (i : ℕ) : Mass := ML285.getD i (fun _ => 0)
+def p_31_31_31_0_0 : Profile := ⟨HS146, ML288, [], [], ![0, 0, 0, 0], 0, 0, 215, 2966⟩
+private def p_31_31_31_0_0_seedTab (i : ℕ) : Mass := ML286.getD i (fun _ => 0)
 private theorem p_31_31_31_0_0_seedRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_31_31_31_0_0.cutWeight 0) i k = p_31_31_31_0_0_seedTab i k := running_eq_table_fast 25 (p_31_31_31_0_0.cutWeight 0) p_31_31_31_0_0_seedTab (by decide) (by decide +kernel)
-theorem p_31_31_31_0_0_seedLimit_eq : p_31_31_31_0_0.seedLimit = (669454186032219835473984709358589093987021227 / 745821289869703532133300059275600425 : ℚ) := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_31_31_31_0_0.cutWeight 0) p_31_31_31_0_0.history p_31_31_31_0_0_seedTab p_31_31_31_0_0_seedRun]; decide +kernel
-private def p_31_31_31_0_0_pointTab (i : ℕ) : Mass := ML286.getD i (fun _ => 0)
+theorem p_31_31_31_0_0_seedLimit_eq : p_31_31_31_0_0.seedLimit = 1075595715 := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_31_31_31_0_0.cutWeight 0) p_31_31_31_0_0.history p_31_31_31_0_0_seedTab p_31_31_31_0_0_seedRun]; decide +kernel
+private def p_31_31_31_0_0_pointTab (i : ℕ) : Mass := ML287.getD i (fun _ => 0)
 private theorem p_31_31_31_0_0_pointRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_31_31_31_0_0.cutWeight 2) i k = p_31_31_31_0_0_pointTab i k := running_eq_table_fast 25 (p_31_31_31_0_0.cutWeight 2) p_31_31_31_0_0_pointTab (by decide) (by decide +kernel)
-theorem p_31_31_31_0_0_pointLimit_eq : p_31_31_31_0_0.pointLimit = 566477862269 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_31_31_31_0_0.cutWeight 2) (fun _ => p_31_31_31_0_0.initialMass) p_31_31_31_0_0_pointTab p_31_31_31_0_0_pointRun]; decide +kernel
+theorem p_31_31_31_0_0_pointLimit_eq : p_31_31_31_0_0.pointLimit = 733733283520 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_31_31_31_0_0.cutWeight 2) (fun _ => p_31_31_31_0_0.initialMass) p_31_31_31_0_0_pointTab p_31_31_31_0_0_pointRun]; decide +kernel
 theorem p_31_31_31_0_0_valid : p_31_31_31_0_0.Valid where
   initial_small := by decide +kernel
   moving_ode_guard := fun i => by fin_cases i <;> exact ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
   moving_seed_small := by decide +kernel
   history_zero := by decide +kernel
-  history_step_le := history_step_of_fast p_31_31_31_0_0 W96 (by decide +kernel)
+  history_step_le := history_step_of_fast p_31_31_31_0_0 W36 (by decide +kernel)
   rank_guard := by decide +kernel
   seed_limit_small := by rw [p_31_31_31_0_0_seedLimit_eq]; decide +kernel
   deg_bound := by decide +kernel
@@ -364,19 +364,19 @@ theorem p_31_31_31_0_0_valid : p_31_31_31_0_0.Valid where
 end Prof_p_31_31_31_0_0
 
 section Prof_p_31_31_7_0_0
-def p_31_31_7_0_0 : Profile := ⟨HS147, ML287, [], [], ![0, 0, 0, 0], 0, 0, 270, 5228⟩
-private def p_31_31_7_0_0_seedTab (i : ℕ) : Mass := ML288.getD i (fun _ => 0)
+def p_31_31_7_0_0 : Profile := ⟨HS147, ML289, [], [], ![0, 0, 0, 0], 0, 0, 214, 3472⟩
+private def p_31_31_7_0_0_seedTab (i : ℕ) : Mass := ML290.getD i (fun _ => 0)
 private theorem p_31_31_7_0_0_seedRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_31_31_7_0_0.cutWeight 0) i k = p_31_31_7_0_0_seedTab i k := running_eq_table_fast 25 (p_31_31_7_0_0.cutWeight 0) p_31_31_7_0_0_seedTab (by decide) (by decide +kernel)
-theorem p_31_31_7_0_0_seedLimit_eq : p_31_31_7_0_0.seedLimit = (828068536151079060585685626504657542576969 / 891339713089893951289960663892475 : ℚ) := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_31_31_7_0_0.cutWeight 0) p_31_31_7_0_0.history p_31_31_7_0_0_seedTab p_31_31_7_0_0_seedRun]; decide +kernel
-private def p_31_31_7_0_0_pointTab (i : ℕ) : Mass := ML289.getD i (fun _ => 0)
+theorem p_31_31_7_0_0_seedLimit_eq : p_31_31_7_0_0.seedLimit = 1094760597 := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_31_31_7_0_0.cutWeight 0) p_31_31_7_0_0.history p_31_31_7_0_0_seedTab p_31_31_7_0_0_seedRun]; decide +kernel
+private def p_31_31_7_0_0_pointTab (i : ℕ) : Mass := ML291.getD i (fun _ => 0)
 private theorem p_31_31_7_0_0_pointRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_31_31_7_0_0.cutWeight 2) i k = p_31_31_7_0_0_pointTab i k := running_eq_table_fast 25 (p_31_31_7_0_0.cutWeight 2) p_31_31_7_0_0_pointTab (by decide) (by decide +kernel)
-theorem p_31_31_7_0_0_pointLimit_eq : p_31_31_7_0_0.pointLimit = 566477862269 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_31_31_7_0_0.cutWeight 2) (fun _ => p_31_31_7_0_0.initialMass) p_31_31_7_0_0_pointTab p_31_31_7_0_0_pointRun]; decide +kernel
+theorem p_31_31_7_0_0_pointLimit_eq : p_31_31_7_0_0.pointLimit = 733733283520 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_31_31_7_0_0.cutWeight 2) (fun _ => p_31_31_7_0_0.initialMass) p_31_31_7_0_0_pointTab p_31_31_7_0_0_pointRun]; decide +kernel
 theorem p_31_31_7_0_0_valid : p_31_31_7_0_0.Valid where
   initial_small := by decide +kernel
   moving_ode_guard := fun i => by fin_cases i <;> exact ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
   moving_seed_small := by decide +kernel
   history_zero := by decide +kernel
-  history_step_le := history_step_of_fast p_31_31_7_0_0 W97 (by decide +kernel)
+  history_step_le := history_step_of_fast p_31_31_7_0_0 W36 (by decide +kernel)
   rank_guard := by decide +kernel
   seed_limit_small := by rw [p_31_31_7_0_0_seedLimit_eq]; decide +kernel
   deg_bound := by decide +kernel
@@ -387,19 +387,19 @@ theorem p_31_31_7_0_0_valid : p_31_31_7_0_0.Valid where
 end Prof_p_31_31_7_0_0
 
 section Prof_p_31_3_0_0_0
-def p_31_3_0_0_0 : Profile := ⟨HS148, ML290, [], [], ![0, 0, 0, 0], 0, 0, 270, 5829⟩
-private def p_31_3_0_0_0_seedTab (i : ℕ) : Mass := ML291.getD i (fun _ => 0)
+def p_31_3_0_0_0 : Profile := ⟨HS148, ML292, [], [], ![0, 0, 0, 0], 0, 0, 213, 4054⟩
+private def p_31_3_0_0_0_seedTab (i : ℕ) : Mass := ML293.getD i (fun _ => 0)
 private theorem p_31_3_0_0_0_seedRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_31_3_0_0_0.cutWeight 0) i k = p_31_3_0_0_0_seedTab i k := running_eq_table_fast 25 (p_31_3_0_0_0.cutWeight 0) p_31_3_0_0_0_seedTab (by decide) (by decide +kernel)
-theorem p_31_3_0_0_0_seedLimit_eq : p_31_3_0_0_0.seedLimit = (4064445261131121059706772190236282692830309383723 / 3902827448422208221079315208947753368050 : ℚ) := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_31_3_0_0_0.cutWeight 0) p_31_3_0_0_0.history p_31_3_0_0_0_seedTab p_31_3_0_0_0_seedRun]; decide +kernel
-private def p_31_3_0_0_0_pointTab (i : ℕ) : Mass := ML292.getD i (fun _ => 0)
+theorem p_31_3_0_0_0_seedLimit_eq : p_31_3_0_0_0.seedLimit = 1261280869 := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_31_3_0_0_0.cutWeight 0) p_31_3_0_0_0.history p_31_3_0_0_0_seedTab p_31_3_0_0_0_seedRun]; decide +kernel
+private def p_31_3_0_0_0_pointTab (i : ℕ) : Mass := ML294.getD i (fun _ => 0)
 private theorem p_31_3_0_0_0_pointRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_31_3_0_0_0.cutWeight 2) i k = p_31_3_0_0_0_pointTab i k := running_eq_table_fast 25 (p_31_3_0_0_0.cutWeight 2) p_31_3_0_0_0_pointTab (by decide) (by decide +kernel)
-theorem p_31_3_0_0_0_pointLimit_eq : p_31_3_0_0_0.pointLimit = 566477862269 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_31_3_0_0_0.cutWeight 2) (fun _ => p_31_3_0_0_0.initialMass) p_31_3_0_0_0_pointTab p_31_3_0_0_0_pointRun]; decide +kernel
+theorem p_31_3_0_0_0_pointLimit_eq : p_31_3_0_0_0.pointLimit = 754595796520 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_31_3_0_0_0.cutWeight 2) (fun _ => p_31_3_0_0_0.initialMass) p_31_3_0_0_0_pointTab p_31_3_0_0_0_pointRun]; decide +kernel
 theorem p_31_3_0_0_0_valid : p_31_3_0_0_0.Valid where
   initial_small := by decide +kernel
   moving_ode_guard := fun i => by fin_cases i <;> exact ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
   moving_seed_small := by decide +kernel
   history_zero := by decide +kernel
-  history_step_le := history_step_of_fast p_31_3_0_0_0 W98 (by decide +kernel)
+  history_step_le := history_step_of_fast p_31_3_0_0_0 W35 (by decide +kernel)
   rank_guard := by decide +kernel
   seed_limit_small := by rw [p_31_3_0_0_0_seedLimit_eq]; decide +kernel
   deg_bound := by decide +kernel
@@ -410,19 +410,19 @@ theorem p_31_3_0_0_0_valid : p_31_3_0_0_0.Valid where
 end Prof_p_31_3_0_0_0
 
 section Prof_p_31_3_1_0_0
-def p_31_3_1_0_0 : Profile := ⟨HS149, ML290, [], [], ![0, 0, 0, 0], 0, 0, 270, 5829⟩
-private def p_31_3_1_0_0_seedTab (i : ℕ) : Mass := ML291.getD i (fun _ => 0)
+def p_31_3_1_0_0 : Profile := ⟨HS149, ML295, [], [], ![0, 0, 0, 0], 0, 0, 213, 4054⟩
+private def p_31_3_1_0_0_seedTab (i : ℕ) : Mass := ML293.getD i (fun _ => 0)
 private theorem p_31_3_1_0_0_seedRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_31_3_1_0_0.cutWeight 0) i k = p_31_3_1_0_0_seedTab i k := running_eq_table_fast 25 (p_31_3_1_0_0.cutWeight 0) p_31_3_1_0_0_seedTab (by decide) (by decide +kernel)
-theorem p_31_3_1_0_0_seedLimit_eq : p_31_3_1_0_0.seedLimit = (4064445261131121059706772190236282692830309383723 / 3902827448422208221079315208947753368050 : ℚ) := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_31_3_1_0_0.cutWeight 0) p_31_3_1_0_0.history p_31_3_1_0_0_seedTab p_31_3_1_0_0_seedRun]; decide +kernel
-private def p_31_3_1_0_0_pointTab (i : ℕ) : Mass := ML292.getD i (fun _ => 0)
+theorem p_31_3_1_0_0_seedLimit_eq : p_31_3_1_0_0.seedLimit = 1252756319 := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_31_3_1_0_0.cutWeight 0) p_31_3_1_0_0.history p_31_3_1_0_0_seedTab p_31_3_1_0_0_seedRun]; decide +kernel
+private def p_31_3_1_0_0_pointTab (i : ℕ) : Mass := ML294.getD i (fun _ => 0)
 private theorem p_31_3_1_0_0_pointRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_31_3_1_0_0.cutWeight 2) i k = p_31_3_1_0_0_pointTab i k := running_eq_table_fast 25 (p_31_3_1_0_0.cutWeight 2) p_31_3_1_0_0_pointTab (by decide) (by decide +kernel)
-theorem p_31_3_1_0_0_pointLimit_eq : p_31_3_1_0_0.pointLimit = 566477862269 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_31_3_1_0_0.cutWeight 2) (fun _ => p_31_3_1_0_0.initialMass) p_31_3_1_0_0_pointTab p_31_3_1_0_0_pointRun]; decide +kernel
+theorem p_31_3_1_0_0_pointLimit_eq : p_31_3_1_0_0.pointLimit = 733733283520 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_31_3_1_0_0.cutWeight 2) (fun _ => p_31_3_1_0_0.initialMass) p_31_3_1_0_0_pointTab p_31_3_1_0_0_pointRun]; decide +kernel
 theorem p_31_3_1_0_0_valid : p_31_3_1_0_0.Valid where
   initial_small := by decide +kernel
   moving_ode_guard := fun i => by fin_cases i <;> exact ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
   moving_seed_small := by decide +kernel
   history_zero := by decide +kernel
-  history_step_le := history_step_of_fast p_31_3_1_0_0 W98 (by decide +kernel)
+  history_step_le := history_step_of_fast p_31_3_1_0_0 W35 (by decide +kernel)
   rank_guard := by decide +kernel
   seed_limit_small := by rw [p_31_3_1_0_0_seedLimit_eq]; decide +kernel
   deg_bound := by decide +kernel
@@ -433,19 +433,19 @@ theorem p_31_3_1_0_0_valid : p_31_3_1_0_0.Valid where
 end Prof_p_31_3_1_0_0
 
 section Prof_p_31_3_3_0_0
-def p_31_3_3_0_0 : Profile := ⟨HS150, ML293, [], [], ![0, 0, 0, 0], 0, 0, 270, 5829⟩
-private def p_31_3_3_0_0_seedTab (i : ℕ) : Mass := ML294.getD i (fun _ => 0)
+def p_31_3_3_0_0 : Profile := ⟨HS150, ML296, [], [], ![0, 0, 0, 0], 0, 0, 213, 4054⟩
+private def p_31_3_3_0_0_seedTab (i : ℕ) : Mass := ML297.getD i (fun _ => 0)
 private theorem p_31_3_3_0_0_seedRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_31_3_3_0_0.cutWeight 0) i k = p_31_3_3_0_0_seedTab i k := running_eq_table_fast 25 (p_31_3_3_0_0.cutWeight 0) p_31_3_3_0_0_seedTab (by decide) (by decide +kernel)
-theorem p_31_3_3_0_0_seedLimit_eq : p_31_3_3_0_0.seedLimit = (1025232388487844835163192208059939263551126721 / 1048273055578469299114715572199631825 : ℚ) := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_31_3_3_0_0.cutWeight 0) p_31_3_3_0_0.history p_31_3_3_0_0_seedTab p_31_3_3_0_0_seedRun]; decide +kernel
-private def p_31_3_3_0_0_pointTab (i : ℕ) : Mass := ML295.getD i (fun _ => 0)
+theorem p_31_3_3_0_0_seedLimit_eq : p_31_3_3_0_0.seedLimit = 1140634529 := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_31_3_3_0_0.cutWeight 0) p_31_3_3_0_0.history p_31_3_3_0_0_seedTab p_31_3_3_0_0_seedRun]; decide +kernel
+private def p_31_3_3_0_0_pointTab (i : ℕ) : Mass := ML298.getD i (fun _ => 0)
 private theorem p_31_3_3_0_0_pointRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_31_3_3_0_0.cutWeight 2) i k = p_31_3_3_0_0_pointTab i k := running_eq_table_fast 25 (p_31_3_3_0_0.cutWeight 2) p_31_3_3_0_0_pointTab (by decide) (by decide +kernel)
-theorem p_31_3_3_0_0_pointLimit_eq : p_31_3_3_0_0.pointLimit = 566477862269 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_31_3_3_0_0.cutWeight 2) (fun _ => p_31_3_3_0_0.initialMass) p_31_3_3_0_0_pointTab p_31_3_3_0_0_pointRun]; decide +kernel
+theorem p_31_3_3_0_0_pointLimit_eq : p_31_3_3_0_0.pointLimit = 733733283520 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_31_3_3_0_0.cutWeight 2) (fun _ => p_31_3_3_0_0.initialMass) p_31_3_3_0_0_pointTab p_31_3_3_0_0_pointRun]; decide +kernel
 theorem p_31_3_3_0_0_valid : p_31_3_3_0_0.Valid where
   initial_small := by decide +kernel
   moving_ode_guard := fun i => by fin_cases i <;> exact ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
   moving_seed_small := by decide +kernel
   history_zero := by decide +kernel
-  history_step_le := history_step_of_fast p_31_3_3_0_0 W99 (by decide +kernel)
+  history_step_le := history_step_of_fast p_31_3_3_0_0 W36 (by decide +kernel)
   rank_guard := by decide +kernel
   seed_limit_small := by rw [p_31_3_3_0_0_seedLimit_eq]; decide +kernel
   deg_bound := by decide +kernel
@@ -456,19 +456,19 @@ theorem p_31_3_3_0_0_valid : p_31_3_3_0_0.Valid where
 end Prof_p_31_3_3_0_0
 
 section Prof_p_31_8_0_0_0
-def p_31_8_0_0_0 : Profile := ⟨HS151, ML296, [], [], ![0, 0, 0, 0], 0, 0, 270, 5829⟩
-private def p_31_8_0_0_0_seedTab (i : ℕ) : Mass := ML297.getD i (fun _ => 0)
+def p_31_8_0_0_0 : Profile := ⟨HS151, ML299, [], [], ![0, 0, 0, 0], 0, 0, 213, 4054⟩
+private def p_31_8_0_0_0_seedTab (i : ℕ) : Mass := ML300.getD i (fun _ => 0)
 private theorem p_31_8_0_0_0_seedRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_31_8_0_0_0.cutWeight 0) i k = p_31_8_0_0_0_seedTab i k := running_eq_table_fast 25 (p_31_8_0_0_0.cutWeight 0) p_31_8_0_0_0_seedTab (by decide) (by decide +kernel)
-theorem p_31_8_0_0_0_seedLimit_eq : p_31_8_0_0_0.seedLimit = (5037991271980156528304993645361620153966464127 / 4660210827331688182350298811346265725 : ℚ) := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_31_8_0_0_0.cutWeight 0) p_31_8_0_0_0.history p_31_8_0_0_0_seedTab p_31_8_0_0_0_seedRun]; decide +kernel
-private def p_31_8_0_0_0_pointTab (i : ℕ) : Mass := ML298.getD i (fun _ => 0)
+theorem p_31_8_0_0_0_seedLimit_eq : p_31_8_0_0_0.seedLimit = 1354793490 := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_31_8_0_0_0.cutWeight 0) p_31_8_0_0_0.history p_31_8_0_0_0_seedTab p_31_8_0_0_0_seedRun]; decide +kernel
+private def p_31_8_0_0_0_pointTab (i : ℕ) : Mass := ML301.getD i (fun _ => 0)
 private theorem p_31_8_0_0_0_pointRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_31_8_0_0_0.cutWeight 2) i k = p_31_8_0_0_0_pointTab i k := running_eq_table_fast 25 (p_31_8_0_0_0.cutWeight 2) p_31_8_0_0_0_pointTab (by decide) (by decide +kernel)
-theorem p_31_8_0_0_0_pointLimit_eq : p_31_8_0_0_0.pointLimit = 584871487195 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_31_8_0_0_0.cutWeight 2) (fun _ => p_31_8_0_0_0.initialMass) p_31_8_0_0_0_pointTab p_31_8_0_0_0_pointRun]; decide +kernel
+theorem p_31_8_0_0_0_pointLimit_eq : p_31_8_0_0_0.pointLimit = 785558643400 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_31_8_0_0_0.cutWeight 2) (fun _ => p_31_8_0_0_0.initialMass) p_31_8_0_0_0_pointTab p_31_8_0_0_0_pointRun]; decide +kernel
 theorem p_31_8_0_0_0_valid : p_31_8_0_0_0.Valid where
   initial_small := by decide +kernel
   moving_ode_guard := fun i => by fin_cases i <;> exact ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
   moving_seed_small := by decide +kernel
   history_zero := by decide +kernel
-  history_step_le := history_step_of_fast p_31_8_0_0_0 W100 (by decide +kernel)
+  history_step_le := history_step_of_fast p_31_8_0_0_0 W0 (by decide +kernel)
   rank_guard := by decide +kernel
   seed_limit_small := by rw [p_31_8_0_0_0_seedLimit_eq]; decide +kernel
   deg_bound := by decide +kernel
@@ -479,19 +479,19 @@ theorem p_31_8_0_0_0_valid : p_31_8_0_0_0.Valid where
 end Prof_p_31_8_0_0_0
 
 section Prof_p_31_8_8_0_0
-def p_31_8_8_0_0 : Profile := ⟨HS152, ML299, [], [], ![0, 0, 0, 0], 0, 0, 270, 5829⟩
-private def p_31_8_8_0_0_seedTab (i : ℕ) : Mass := ML208.getD i (fun _ => 0)
+def p_31_8_8_0_0 : Profile := ⟨HS152, ML302, [], [], ![0, 0, 0, 0], 0, 0, 213, 4054⟩
+private def p_31_8_8_0_0_seedTab (i : ℕ) : Mass := ML207.getD i (fun _ => 0)
 private theorem p_31_8_8_0_0_seedRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_31_8_8_0_0.cutWeight 0) i k = p_31_8_8_0_0_seedTab i k := running_eq_table_fast 25 (p_31_8_8_0_0.cutWeight 0) p_31_8_8_0_0_seedTab (by decide) (by decide +kernel)
-theorem p_31_8_8_0_0_seedLimit_eq : p_31_8_8_0_0.seedLimit = (4108335713862684206581176834661924461718427866991 / 3899393687123582724908967651408089330175 : ℚ) := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_31_8_8_0_0.cutWeight 0) p_31_8_8_0_0.history p_31_8_8_0_0_seedTab p_31_8_8_0_0_seedRun]; decide +kernel
-private def p_31_8_8_0_0_pointTab (i : ℕ) : Mass := ML209.getD i (fun _ => 0)
+theorem p_31_8_8_0_0_seedLimit_eq : p_31_8_8_0_0.seedLimit = 1339349686 := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_31_8_8_0_0.cutWeight 0) p_31_8_8_0_0.history p_31_8_8_0_0_seedTab p_31_8_8_0_0_seedRun]; decide +kernel
+private def p_31_8_8_0_0_pointTab (i : ℕ) : Mass := ML208.getD i (fun _ => 0)
 private theorem p_31_8_8_0_0_pointRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_31_8_8_0_0.cutWeight 2) i k = p_31_8_8_0_0_pointTab i k := running_eq_table_fast 25 (p_31_8_8_0_0.cutWeight 2) p_31_8_8_0_0_pointTab (by decide) (by decide +kernel)
-theorem p_31_8_8_0_0_pointLimit_eq : p_31_8_8_0_0.pointLimit = 584871487195 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_31_8_8_0_0.cutWeight 2) (fun _ => p_31_8_8_0_0.initialMass) p_31_8_8_0_0_pointTab p_31_8_8_0_0_pointRun]; decide +kernel
+theorem p_31_8_8_0_0_pointLimit_eq : p_31_8_8_0_0.pointLimit = 785558643400 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_31_8_8_0_0.cutWeight 2) (fun _ => p_31_8_8_0_0.initialMass) p_31_8_8_0_0_pointTab p_31_8_8_0_0_pointRun]; decide +kernel
 theorem p_31_8_8_0_0_valid : p_31_8_8_0_0.Valid where
   initial_small := by decide +kernel
   moving_ode_guard := fun i => by fin_cases i <;> exact ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
   moving_seed_small := by decide +kernel
   history_zero := by decide +kernel
-  history_step_le := history_step_of_fast p_31_8_8_0_0 W101 (by decide +kernel)
+  history_step_le := history_step_of_fast p_31_8_8_0_0 W11 (by decide +kernel)
   rank_guard := by decide +kernel
   seed_limit_small := by rw [p_31_8_8_0_0_seedLimit_eq]; decide +kernel
   deg_bound := by decide +kernel
@@ -502,19 +502,19 @@ theorem p_31_8_8_0_0_valid : p_31_8_8_0_0.Valid where
 end Prof_p_31_8_8_0_0
 
 section Prof_p_31_9_1_0_0
-def p_31_9_1_0_0 : Profile := ⟨HS153, ML300, [], [], ![0, 0, 0, 0], 0, 0, 270, 5829⟩
-private def p_31_9_1_0_0_seedTab (i : ℕ) : Mass := ML297.getD i (fun _ => 0)
+def p_31_9_1_0_0 : Profile := ⟨HS153, ML303, [], [], ![0, 0, 0, 0], 0, 0, 213, 4054⟩
+private def p_31_9_1_0_0_seedTab (i : ℕ) : Mass := ML300.getD i (fun _ => 0)
 private theorem p_31_9_1_0_0_seedRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_31_9_1_0_0.cutWeight 0) i k = p_31_9_1_0_0_seedTab i k := running_eq_table_fast 25 (p_31_9_1_0_0.cutWeight 0) p_31_9_1_0_0_seedTab (by decide) (by decide +kernel)
-theorem p_31_9_1_0_0_seedLimit_eq : p_31_9_1_0_0.seedLimit = (5001317798796999736134246157069316451998765327 / 4660210827331688182350298811346265725 : ℚ) := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_31_9_1_0_0.cutWeight 0) p_31_9_1_0_0.history p_31_9_1_0_0_seedTab p_31_9_1_0_0_seedRun]; decide +kernel
-private def p_31_9_1_0_0_pointTab (i : ℕ) : Mass := ML298.getD i (fun _ => 0)
+theorem p_31_9_1_0_0_seedLimit_eq : p_31_9_1_0_0.seedLimit = 1333617332 := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_31_9_1_0_0.cutWeight 0) p_31_9_1_0_0.history p_31_9_1_0_0_seedTab p_31_9_1_0_0_seedRun]; decide +kernel
+private def p_31_9_1_0_0_pointTab (i : ℕ) : Mass := ML301.getD i (fun _ => 0)
 private theorem p_31_9_1_0_0_pointRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_31_9_1_0_0.cutWeight 2) i k = p_31_9_1_0_0_pointTab i k := running_eq_table_fast 25 (p_31_9_1_0_0.cutWeight 2) p_31_9_1_0_0_pointTab (by decide) (by decide +kernel)
-theorem p_31_9_1_0_0_pointLimit_eq : p_31_9_1_0_0.pointLimit = 566477862269 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_31_9_1_0_0.cutWeight 2) (fun _ => p_31_9_1_0_0.initialMass) p_31_9_1_0_0_pointTab p_31_9_1_0_0_pointRun]; decide +kernel
+theorem p_31_9_1_0_0_pointLimit_eq : p_31_9_1_0_0.pointLimit = 733733283520 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_31_9_1_0_0.cutWeight 2) (fun _ => p_31_9_1_0_0.initialMass) p_31_9_1_0_0_pointTab p_31_9_1_0_0_pointRun]; decide +kernel
 theorem p_31_9_1_0_0_valid : p_31_9_1_0_0.Valid where
   initial_small := by decide +kernel
   moving_ode_guard := fun i => by fin_cases i <;> exact ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
   moving_seed_small := by decide +kernel
   history_zero := by decide +kernel
-  history_step_le := history_step_of_fast p_31_9_1_0_0 W100 (by decide +kernel)
+  history_step_le := history_step_of_fast p_31_9_1_0_0 W0 (by decide +kernel)
   rank_guard := by decide +kernel
   seed_limit_small := by rw [p_31_9_1_0_0_seedLimit_eq]; decide +kernel
   deg_bound := by decide +kernel
@@ -542,19 +542,19 @@ open Koala6978.Band78A1.WideShrink
   (Profile weightedBill_eq_of_table running_eq_table_fast history_step_of_fast)
 
 section Prof_p_31_9_8_0_0
-def p_31_9_8_0_0 : Profile := ⟨HS154, ML301, [], [], ![0, 0, 0, 0], 0, 0, 270, 5829⟩
-private def p_31_9_8_0_0_seedTab (i : ℕ) : Mass := ML208.getD i (fun _ => 0)
+def p_31_9_8_0_0 : Profile := ⟨HS154, ML304, [], [], ![0, 0, 0, 0], 0, 0, 213, 4054⟩
+private def p_31_9_8_0_0_seedTab (i : ℕ) : Mass := ML207.getD i (fun _ => 0)
 private theorem p_31_9_8_0_0_seedRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_31_9_8_0_0.cutWeight 0) i k = p_31_9_8_0_0_seedTab i k := running_eq_table_fast 25 (p_31_9_8_0_0.cutWeight 0) p_31_9_8_0_0_seedTab (by decide) (by decide +kernel)
-theorem p_31_9_8_0_0_seedLimit_eq : p_31_9_8_0_0.seedLimit = (4077649482034589417810498412636780319631687666591 / 3899393687123582724908967651408089330175 : ℚ) := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_31_9_8_0_0.cutWeight 0) p_31_9_8_0_0.history p_31_9_8_0_0_seedTab p_31_9_8_0_0_seedRun]; decide +kernel
-private def p_31_9_8_0_0_pointTab (i : ℕ) : Mass := ML209.getD i (fun _ => 0)
+theorem p_31_9_8_0_0_seedLimit_eq : p_31_9_8_0_0.seedLimit = 1326698078 := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_31_9_8_0_0.cutWeight 0) p_31_9_8_0_0.history p_31_9_8_0_0_seedTab p_31_9_8_0_0_seedRun]; decide +kernel
+private def p_31_9_8_0_0_pointTab (i : ℕ) : Mass := ML208.getD i (fun _ => 0)
 private theorem p_31_9_8_0_0_pointRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_31_9_8_0_0.cutWeight 2) i k = p_31_9_8_0_0_pointTab i k := running_eq_table_fast 25 (p_31_9_8_0_0.cutWeight 2) p_31_9_8_0_0_pointTab (by decide) (by decide +kernel)
-theorem p_31_9_8_0_0_pointLimit_eq : p_31_9_8_0_0.pointLimit = 566477862269 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_31_9_8_0_0.cutWeight 2) (fun _ => p_31_9_8_0_0.initialMass) p_31_9_8_0_0_pointTab p_31_9_8_0_0_pointRun]; decide +kernel
+theorem p_31_9_8_0_0_pointLimit_eq : p_31_9_8_0_0.pointLimit = 754595796520 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_31_9_8_0_0.cutWeight 2) (fun _ => p_31_9_8_0_0.initialMass) p_31_9_8_0_0_pointTab p_31_9_8_0_0_pointRun]; decide +kernel
 theorem p_31_9_8_0_0_valid : p_31_9_8_0_0.Valid where
   initial_small := by decide +kernel
   moving_ode_guard := fun i => by fin_cases i <;> exact ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
   moving_seed_small := by decide +kernel
   history_zero := by decide +kernel
-  history_step_le := history_step_of_fast p_31_9_8_0_0 W101 (by decide +kernel)
+  history_step_le := history_step_of_fast p_31_9_8_0_0 W11 (by decide +kernel)
   rank_guard := by decide +kernel
   seed_limit_small := by rw [p_31_9_8_0_0_seedLimit_eq]; decide +kernel
   deg_bound := by decide +kernel
@@ -565,19 +565,19 @@ theorem p_31_9_8_0_0_valid : p_31_9_8_0_0.Valid where
 end Prof_p_31_9_8_0_0
 
 section Prof_p_31_9_9_0_0
-def p_31_9_9_0_0 : Profile := ⟨HS155, ML301, [], [], ![0, 0, 0, 0], 0, 0, 270, 5829⟩
-private def p_31_9_9_0_0_seedTab (i : ℕ) : Mass := ML208.getD i (fun _ => 0)
+def p_31_9_9_0_0 : Profile := ⟨HS155, ML305, [], [], ![0, 0, 0, 0], 0, 0, 213, 4054⟩
+private def p_31_9_9_0_0_seedTab (i : ℕ) : Mass := ML207.getD i (fun _ => 0)
 private theorem p_31_9_9_0_0_seedRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_31_9_9_0_0.cutWeight 0) i k = p_31_9_9_0_0_seedTab i k := running_eq_table_fast 25 (p_31_9_9_0_0.cutWeight 0) p_31_9_9_0_0_seedTab (by decide) (by decide +kernel)
-theorem p_31_9_9_0_0_seedLimit_eq : p_31_9_9_0_0.seedLimit = (4077649482034589417810498412636780319631687666591 / 3899393687123582724908967651408089330175 : ℚ) := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_31_9_9_0_0.cutWeight 0) p_31_9_9_0_0.history p_31_9_9_0_0_seedTab p_31_9_9_0_0_seedRun]; decide +kernel
-private def p_31_9_9_0_0_pointTab (i : ℕ) : Mass := ML209.getD i (fun _ => 0)
+theorem p_31_9_9_0_0_seedLimit_eq : p_31_9_9_0_0.seedLimit = 1318173528 := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_31_9_9_0_0.cutWeight 0) p_31_9_9_0_0.history p_31_9_9_0_0_seedTab p_31_9_9_0_0_seedRun]; decide +kernel
+private def p_31_9_9_0_0_pointTab (i : ℕ) : Mass := ML208.getD i (fun _ => 0)
 private theorem p_31_9_9_0_0_pointRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_31_9_9_0_0.cutWeight 2) i k = p_31_9_9_0_0_pointTab i k := running_eq_table_fast 25 (p_31_9_9_0_0.cutWeight 2) p_31_9_9_0_0_pointTab (by decide) (by decide +kernel)
-theorem p_31_9_9_0_0_pointLimit_eq : p_31_9_9_0_0.pointLimit = 566477862269 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_31_9_9_0_0.cutWeight 2) (fun _ => p_31_9_9_0_0.initialMass) p_31_9_9_0_0_pointTab p_31_9_9_0_0_pointRun]; decide +kernel
+theorem p_31_9_9_0_0_pointLimit_eq : p_31_9_9_0_0.pointLimit = 733733283520 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_31_9_9_0_0.cutWeight 2) (fun _ => p_31_9_9_0_0.initialMass) p_31_9_9_0_0_pointTab p_31_9_9_0_0_pointRun]; decide +kernel
 theorem p_31_9_9_0_0_valid : p_31_9_9_0_0.Valid where
   initial_small := by decide +kernel
   moving_ode_guard := fun i => by fin_cases i <;> exact ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
   moving_seed_small := by decide +kernel
   history_zero := by decide +kernel
-  history_step_le := history_step_of_fast p_31_9_9_0_0 W101 (by decide +kernel)
+  history_step_le := history_step_of_fast p_31_9_9_0_0 W11 (by decide +kernel)
   rank_guard := by decide +kernel
   seed_limit_small := by rw [p_31_9_9_0_0_seedLimit_eq]; decide +kernel
   deg_bound := by decide +kernel
@@ -588,19 +588,19 @@ theorem p_31_9_9_0_0_valid : p_31_9_9_0_0.Valid where
 end Prof_p_31_9_9_0_0
 
 section Prof_p_3_1_0_0_0
-def p_3_1_0_0_0 : Profile := ⟨HS156, ML302, [], [], ![0, 0, 0, 0], 0, 0, 270, 6632⟩
-private def p_3_1_0_0_0_seedTab (i : ℕ) : Mass := ML303.getD i (fun _ => 0)
+def p_3_1_0_0_0 : Profile := ⟨HS156, ML306, [], [], ![0, 0, 0, 0], 0, 0, 274, 7170⟩
+private def p_3_1_0_0_0_seedTab (i : ℕ) : Mass := ML307.getD i (fun _ => 0)
 private theorem p_3_1_0_0_0_seedRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_3_1_0_0_0.cutWeight 0) i k = p_3_1_0_0_0_seedTab i k := running_eq_table_fast 25 (p_3_1_0_0_0.cutWeight 0) p_3_1_0_0_0_seedTab (by decide) (by decide +kernel)
-theorem p_3_1_0_0_0_seedLimit_eq : p_3_1_0_0_0.seedLimit = (5101740342031865257762494872217980826226312168 / 4448048650450467548829503452684857675 : ℚ) := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_3_1_0_0_0.cutWeight 0) p_3_1_0_0_0.history p_3_1_0_0_0_seedTab p_3_1_0_0_0_seedRun]; decide +kernel
-private def p_3_1_0_0_0_pointTab (i : ℕ) : Mass := ML304.getD i (fun _ => 0)
+theorem p_3_1_0_0_0_seedLimit_eq : p_3_1_0_0_0.seedLimit = 1491005611 := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_3_1_0_0_0.cutWeight 0) p_3_1_0_0_0.history p_3_1_0_0_0_seedTab p_3_1_0_0_0_seedRun]; decide +kernel
+private def p_3_1_0_0_0_pointTab (i : ℕ) : Mass := ML308.getD i (fun _ => 0)
 private theorem p_3_1_0_0_0_pointRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_3_1_0_0_0.cutWeight 2) i k = p_3_1_0_0_0_pointTab i k := running_eq_table_fast 25 (p_3_1_0_0_0.cutWeight 2) p_3_1_0_0_0_pointTab (by decide) (by decide +kernel)
-theorem p_3_1_0_0_0_pointLimit_eq : p_3_1_0_0_0.pointLimit = 566477862269 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_3_1_0_0_0.cutWeight 2) (fun _ => p_3_1_0_0_0.initialMass) p_3_1_0_0_0_pointTab p_3_1_0_0_0_pointRun]; decide +kernel
+theorem p_3_1_0_0_0_pointLimit_eq : p_3_1_0_0_0.pointLimit = 754595796520 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_3_1_0_0_0.cutWeight 2) (fun _ => p_3_1_0_0_0.initialMass) p_3_1_0_0_0_pointTab p_3_1_0_0_0_pointRun]; decide +kernel
 theorem p_3_1_0_0_0_valid : p_3_1_0_0_0.Valid where
   initial_small := by decide +kernel
   moving_ode_guard := fun i => by fin_cases i <;> exact ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
   moving_seed_small := by decide +kernel
   history_zero := by decide +kernel
-  history_step_le := history_step_of_fast p_3_1_0_0_0 W102 (by decide +kernel)
+  history_step_le := history_step_of_fast p_3_1_0_0_0 W39 (by decide +kernel)
   rank_guard := by decide +kernel
   seed_limit_small := by rw [p_3_1_0_0_0_seedLimit_eq]; decide +kernel
   deg_bound := by decide +kernel
@@ -611,19 +611,19 @@ theorem p_3_1_0_0_0_valid : p_3_1_0_0_0.Valid where
 end Prof_p_3_1_0_0_0
 
 section Prof_p_9_0_0_0_0
-def p_9_0_0_0_0 : Profile := ⟨HS157, ML305, [], [], ![0, 0, 0, 0], 0, 0, 270, 6632⟩
-private def p_9_0_0_0_0_seedTab (i : ℕ) : Mass := ML306.getD i (fun _ => 0)
+def p_9_0_0_0_0 : Profile := ⟨HS157, ML309, [], [], ![0, 0, 0, 0], 0, 0, 274, 7170⟩
+private def p_9_0_0_0_0_seedTab (i : ℕ) : Mass := ML310.getD i (fun _ => 0)
 private theorem p_9_0_0_0_0_seedRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_9_0_0_0_0.cutWeight 0) i k = p_9_0_0_0_0_seedTab i k := running_eq_table_fast 25 (p_9_0_0_0_0.cutWeight 0) p_9_0_0_0_0_seedTab (by decide) (by decide +kernel)
-theorem p_9_0_0_0_0_seedLimit_eq : p_9_0_0_0_0.seedLimit = (6822015910120395630455183334025592377720838213233 / 5724483955836949687324392735675484303575 : ℚ) := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_9_0_0_0_0.cutWeight 0) p_9_0_0_0_0.history p_9_0_0_0_0_seedTab p_9_0_0_0_0_seedRun]; decide +kernel
-private def p_9_0_0_0_0_pointTab (i : ℕ) : Mass := ML307.getD i (fun _ => 0)
+theorem p_9_0_0_0_0_seedLimit_eq : p_9_0_0_0_0.seedLimit = 1695958412 := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_9_0_0_0_0.cutWeight 0) p_9_0_0_0_0.history p_9_0_0_0_0_seedTab p_9_0_0_0_0_seedRun]; decide +kernel
+private def p_9_0_0_0_0_pointTab (i : ℕ) : Mass := ML311.getD i (fun _ => 0)
 private theorem p_9_0_0_0_0_pointRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_9_0_0_0_0.cutWeight 2) i k = p_9_0_0_0_0_pointTab i k := running_eq_table_fast 25 (p_9_0_0_0_0.cutWeight 2) p_9_0_0_0_0_pointTab (by decide) (by decide +kernel)
-theorem p_9_0_0_0_0_pointLimit_eq : p_9_0_0_0_0.pointLimit = 584871487195 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_9_0_0_0_0.cutWeight 2) (fun _ => p_9_0_0_0_0.initialMass) p_9_0_0_0_0_pointTab p_9_0_0_0_0_pointRun]; decide +kernel
+theorem p_9_0_0_0_0_pointLimit_eq : p_9_0_0_0_0.pointLimit = 785558643400 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_9_0_0_0_0.cutWeight 2) (fun _ => p_9_0_0_0_0.initialMass) p_9_0_0_0_0_pointTab p_9_0_0_0_0_pointRun]; decide +kernel
 theorem p_9_0_0_0_0_valid : p_9_0_0_0_0.Valid where
   initial_small := by decide +kernel
   moving_ode_guard := fun i => by fin_cases i <;> exact ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
   moving_seed_small := by decide +kernel
   history_zero := by decide +kernel
-  history_step_le := history_step_of_fast p_9_0_0_0_0 W103 (by decide +kernel)
+  history_step_le := history_step_of_fast p_9_0_0_0_0 W40 (by decide +kernel)
   rank_guard := by decide +kernel
   seed_limit_small := by rw [p_9_0_0_0_0_seedLimit_eq]; decide +kernel
   deg_bound := by decide +kernel
@@ -634,19 +634,19 @@ theorem p_9_0_0_0_0_valid : p_9_0_0_0_0.Valid where
 end Prof_p_9_0_0_0_0
 
 section Prof_p_9_1_1_0_0
-def p_9_1_1_0_0 : Profile := ⟨HS158, ML308, [], [], ![0, 0, 0, 0], 0, 0, 270, 6632⟩
-private def p_9_1_1_0_0_seedTab (i : ℕ) : Mass := ML306.getD i (fun _ => 0)
+def p_9_1_1_0_0 : Profile := ⟨HS158, ML312, [], [], ![0, 0, 0, 0], 0, 0, 274, 7170⟩
+private def p_9_1_1_0_0_seedTab (i : ℕ) : Mass := ML310.getD i (fun _ => 0)
 private theorem p_9_1_1_0_0_seedRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_9_1_1_0_0.cutWeight 0) i k = p_9_1_1_0_0_seedTab i k := running_eq_table_fast 25 (p_9_1_1_0_0.cutWeight 0) p_9_1_1_0_0_seedTab (by decide) (by decide +kernel)
-theorem p_9_1_1_0_0_seedLimit_eq : p_9_1_1_0_0.seedLimit = (6776967152323744224934180273284906982099666393633 / 5724483955836949687324392735675484303575 : ℚ) := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_9_1_1_0_0.cutWeight 0) p_9_1_1_0_0.history p_9_1_1_0_0_seedTab p_9_1_1_0_0_seedRun]; decide +kernel
-private def p_9_1_1_0_0_pointTab (i : ℕ) : Mass := ML307.getD i (fun _ => 0)
+theorem p_9_1_1_0_0_seedLimit_eq : p_9_1_1_0_0.seedLimit = 1674782254 := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_9_1_1_0_0.cutWeight 0) p_9_1_1_0_0.history p_9_1_1_0_0_seedTab p_9_1_1_0_0_seedRun]; decide +kernel
+private def p_9_1_1_0_0_pointTab (i : ℕ) : Mass := ML311.getD i (fun _ => 0)
 private theorem p_9_1_1_0_0_pointRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_9_1_1_0_0.cutWeight 2) i k = p_9_1_1_0_0_pointTab i k := running_eq_table_fast 25 (p_9_1_1_0_0.cutWeight 2) p_9_1_1_0_0_pointTab (by decide) (by decide +kernel)
-theorem p_9_1_1_0_0_pointLimit_eq : p_9_1_1_0_0.pointLimit = 566477862269 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_9_1_1_0_0.cutWeight 2) (fun _ => p_9_1_1_0_0.initialMass) p_9_1_1_0_0_pointTab p_9_1_1_0_0_pointRun]; decide +kernel
+theorem p_9_1_1_0_0_pointLimit_eq : p_9_1_1_0_0.pointLimit = 733733283520 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_9_1_1_0_0.cutWeight 2) (fun _ => p_9_1_1_0_0.initialMass) p_9_1_1_0_0_pointTab p_9_1_1_0_0_pointRun]; decide +kernel
 theorem p_9_1_1_0_0_valid : p_9_1_1_0_0.Valid where
   initial_small := by decide +kernel
   moving_ode_guard := fun i => by fin_cases i <;> exact ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
   moving_seed_small := by decide +kernel
   history_zero := by decide +kernel
-  history_step_le := history_step_of_fast p_9_1_1_0_0 W103 (by decide +kernel)
+  history_step_le := history_step_of_fast p_9_1_1_0_0 W40 (by decide +kernel)
   rank_guard := by decide +kernel
   seed_limit_small := by rw [p_9_1_1_0_0_seedLimit_eq]; decide +kernel
   deg_bound := by decide +kernel
@@ -657,19 +657,19 @@ theorem p_9_1_1_0_0_valid : p_9_1_1_0_0.Valid where
 end Prof_p_9_1_1_0_0
 
 section Prof_p_9_8_8_0_0
-def p_9_8_8_0_0 : Profile := ⟨HS159, ML309, [], [], ![0, 0, 0, 0], 0, 0, 270, 6632⟩
-private def p_9_8_8_0_0_seedTab (i : ℕ) : Mass := ML310.getD i (fun _ => 0)
+def p_9_8_8_0_0 : Profile := ⟨HS159, ML313, [], [], ![0, 0, 0, 0], 0, 0, 274, 7170⟩
+private def p_9_8_8_0_0_seedTab (i : ℕ) : Mass := ML314.getD i (fun _ => 0)
 private theorem p_9_8_8_0_0_seedRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_9_8_8_0_0.cutWeight 0) i k = p_9_8_8_0_0_seedTab i k := running_eq_table_fast 25 (p_9_8_8_0_0.cutWeight 0) p_9_8_8_0_0_seedTab (by decide) (by decide +kernel)
-theorem p_9_8_8_0_0_seedLimit_eq : p_9_8_8_0_0.seedLimit = (12880973266466390683105986374658147087526754387 / 11282088287866164863905492528878563175 : ℚ) := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_9_8_8_0_0.cutWeight 0) p_9_8_8_0_0.history p_9_8_8_0_0_seedTab p_9_8_8_0_0_seedRun]; decide +kernel
-private def p_9_8_8_0_0_pointTab (i : ℕ) : Mass := ML311.getD i (fun _ => 0)
+theorem p_9_8_8_0_0_seedLimit_eq : p_9_8_8_0_0.seedLimit = 1663135716 := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_9_8_8_0_0.cutWeight 0) p_9_8_8_0_0.history p_9_8_8_0_0_seedTab p_9_8_8_0_0_seedRun]; decide +kernel
+private def p_9_8_8_0_0_pointTab (i : ℕ) : Mass := ML315.getD i (fun _ => 0)
 private theorem p_9_8_8_0_0_pointRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_9_8_8_0_0.cutWeight 2) i k = p_9_8_8_0_0_pointTab i k := running_eq_table_fast 25 (p_9_8_8_0_0.cutWeight 2) p_9_8_8_0_0_pointTab (by decide) (by decide +kernel)
-theorem p_9_8_8_0_0_pointLimit_eq : p_9_8_8_0_0.pointLimit = 584871487195 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_9_8_8_0_0.cutWeight 2) (fun _ => p_9_8_8_0_0.initialMass) p_9_8_8_0_0_pointTab p_9_8_8_0_0_pointRun]; decide +kernel
+theorem p_9_8_8_0_0_pointLimit_eq : p_9_8_8_0_0.pointLimit = 785558643400 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_9_8_8_0_0.cutWeight 2) (fun _ => p_9_8_8_0_0.initialMass) p_9_8_8_0_0_pointTab p_9_8_8_0_0_pointRun]; decide +kernel
 theorem p_9_8_8_0_0_valid : p_9_8_8_0_0.Valid where
   initial_small := by decide +kernel
   moving_ode_guard := fun i => by fin_cases i <;> exact ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
   moving_seed_small := by decide +kernel
   history_zero := by decide +kernel
-  history_step_le := history_step_of_fast p_9_8_8_0_0 W104 (by decide +kernel)
+  history_step_le := history_step_of_fast p_9_8_8_0_0 W21 (by decide +kernel)
   rank_guard := by decide +kernel
   seed_limit_small := by rw [p_9_8_8_0_0_seedLimit_eq]; decide +kernel
   deg_bound := by decide +kernel
@@ -680,19 +680,19 @@ theorem p_9_8_8_0_0_valid : p_9_8_8_0_0.Valid where
 end Prof_p_9_8_8_0_0
 
 section Prof_p_9_9_0_0_0
-def p_9_9_0_0_0 : Profile := ⟨HS160, ML312, [], [], ![0, 0, 0, 0], 0, 0, 270, 6632⟩
-private def p_9_9_0_0_0_seedTab (i : ℕ) : Mass := ML313.getD i (fun _ => 0)
+def p_9_9_0_0_0 : Profile := ⟨HS160, ML316, [], [], ![0, 0, 0, 0], 0, 0, 274, 7170⟩
+private def p_9_9_0_0_0_seedTab (i : ℕ) : Mass := ML314.getD i (fun _ => 0)
 private theorem p_9_9_0_0_0_seedRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_9_9_0_0_0.cutWeight 0) i k = p_9_9_0_0_0_seedTab i k := running_eq_table_fast 25 (p_9_9_0_0_0.cutWeight 0) p_9_9_0_0_0_seedTab (by decide) (by decide +kernel)
-theorem p_9_9_0_0_0_seedLimit_eq : p_9_9_0_0_0.seedLimit = (5647756092404024663265139807454746831864420679 / 4867491212933746218048608621832337725 : ℚ) := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_9_9_0_0_0.cutWeight 0) p_9_9_0_0_0.history p_9_9_0_0_0_seedTab p_9_9_0_0_0_seedRun]; decide +kernel
-private def p_9_9_0_0_0_pointTab (i : ℕ) : Mass := ML314.getD i (fun _ => 0)
+theorem p_9_9_0_0_0_seedLimit_eq : p_9_9_0_0_0.seedLimit = (104942905582 / 63 : ℚ) := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_9_9_0_0_0.cutWeight 0) p_9_9_0_0_0.history p_9_9_0_0_0_seedTab p_9_9_0_0_0_seedRun]; decide +kernel
+private def p_9_9_0_0_0_pointTab (i : ℕ) : Mass := ML315.getD i (fun _ => 0)
 private theorem p_9_9_0_0_0_pointRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_9_9_0_0_0.cutWeight 2) i k = p_9_9_0_0_0_pointTab i k := running_eq_table_fast 25 (p_9_9_0_0_0.cutWeight 2) p_9_9_0_0_0_pointTab (by decide) (by decide +kernel)
-theorem p_9_9_0_0_0_pointLimit_eq : p_9_9_0_0_0.pointLimit = 566477862269 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_9_9_0_0_0.cutWeight 2) (fun _ => p_9_9_0_0_0.initialMass) p_9_9_0_0_0_pointTab p_9_9_0_0_0_pointRun]; decide +kernel
+theorem p_9_9_0_0_0_pointLimit_eq : p_9_9_0_0_0.pointLimit = 754595796520 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_9_9_0_0_0.cutWeight 2) (fun _ => p_9_9_0_0_0.initialMass) p_9_9_0_0_0_pointTab p_9_9_0_0_0_pointRun]; decide +kernel
 theorem p_9_9_0_0_0_valid : p_9_9_0_0_0.Valid where
   initial_small := by decide +kernel
   moving_ode_guard := fun i => by fin_cases i <;> exact ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
   moving_seed_small := by decide +kernel
   history_zero := by decide +kernel
-  history_step_le := history_step_of_fast p_9_9_0_0_0 W105 (by decide +kernel)
+  history_step_le := history_step_of_fast p_9_9_0_0_0 W41 (by decide +kernel)
   rank_guard := by decide +kernel
   seed_limit_small := by rw [p_9_9_0_0_0_seedLimit_eq]; decide +kernel
   deg_bound := by decide +kernel
@@ -703,19 +703,19 @@ theorem p_9_9_0_0_0_valid : p_9_9_0_0_0.Valid where
 end Prof_p_9_9_0_0_0
 
 section Prof_p_9_9_8_0_0
-def p_9_9_8_0_0 : Profile := ⟨HS161, ML315, [], [], ![0, 0, 0, 0], 0, 0, 270, 6632⟩
-private def p_9_9_8_0_0_seedTab (i : ℕ) : Mass := ML310.getD i (fun _ => 0)
+def p_9_9_8_0_0 : Profile := ⟨HS161, ML317, [], [], ![0, 0, 0, 0], 0, 0, 274, 7170⟩
+private def p_9_9_8_0_0_seedTab (i : ℕ) : Mass := ML314.getD i (fun _ => 0)
 private theorem p_9_9_8_0_0_seedRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_9_9_8_0_0.cutWeight 0) i k = p_9_9_8_0_0_seedTab i k := running_eq_table_fast 25 (p_9_9_8_0_0.cutWeight 0) p_9_9_8_0_0_seedTab (by decide) (by decide +kernel)
-theorem p_9_9_8_0_0_seedLimit_eq : p_9_9_8_0_0.seedLimit = (12792189008070087353103460468068047581163849987 / 11282088287866164863905492528878563175 : ℚ) := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_9_9_8_0_0.cutWeight 0) p_9_9_8_0_0.history p_9_9_8_0_0_seedTab p_9_9_8_0_0_seedRun]; decide +kernel
-private def p_9_9_8_0_0_pointTab (i : ℕ) : Mass := ML311.getD i (fun _ => 0)
+theorem p_9_9_8_0_0_seedLimit_eq : p_9_9_8_0_0.seedLimit = 1650484108 := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (p_9_9_8_0_0.cutWeight 0) p_9_9_8_0_0.history p_9_9_8_0_0_seedTab p_9_9_8_0_0_seedRun]; decide +kernel
+private def p_9_9_8_0_0_pointTab (i : ℕ) : Mass := ML315.getD i (fun _ => 0)
 private theorem p_9_9_8_0_0_pointRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (p_9_9_8_0_0.cutWeight 2) i k = p_9_9_8_0_0_pointTab i k := running_eq_table_fast 25 (p_9_9_8_0_0.cutWeight 2) p_9_9_8_0_0_pointTab (by decide) (by decide +kernel)
-theorem p_9_9_8_0_0_pointLimit_eq : p_9_9_8_0_0.pointLimit = 566477862269 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_9_9_8_0_0.cutWeight 2) (fun _ => p_9_9_8_0_0.initialMass) p_9_9_8_0_0_pointTab p_9_9_8_0_0_pointRun]; decide +kernel
+theorem p_9_9_8_0_0_pointLimit_eq : p_9_9_8_0_0.pointLimit = 754595796520 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (p_9_9_8_0_0.cutWeight 2) (fun _ => p_9_9_8_0_0.initialMass) p_9_9_8_0_0_pointTab p_9_9_8_0_0_pointRun]; decide +kernel
 theorem p_9_9_8_0_0_valid : p_9_9_8_0_0.Valid where
   initial_small := by decide +kernel
   moving_ode_guard := fun i => by fin_cases i <;> exact ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
   moving_seed_small := by decide +kernel
   history_zero := by decide +kernel
-  history_step_le := history_step_of_fast p_9_9_8_0_0 W104 (by decide +kernel)
+  history_step_le := history_step_of_fast p_9_9_8_0_0 W21 (by decide +kernel)
   rank_guard := by decide +kernel
   seed_limit_small := by rw [p_9_9_8_0_0_seedLimit_eq]; decide +kernel
   deg_bound := by decide +kernel
@@ -726,19 +726,19 @@ theorem p_9_9_8_0_0_valid : p_9_9_8_0_0.Valid where
 end Prof_p_9_9_8_0_0
 
 section Prof_pk1_10_10_0_0
-def pk1_10_10_0_0 : Profile := ⟨HS162, ML316, [], [], ![0, 0, 0, 0], 0, 0, 270, 6632⟩
-private def pk1_10_10_0_0_seedTab (i : ℕ) : Mass := ML317.getD i (fun _ => 0)
+def pk1_10_10_0_0 : Profile := ⟨HS162, ML318, [], [], ![0, 0, 0, 0], 0, 0, 274, 7170⟩
+private def pk1_10_10_0_0_seedTab (i : ℕ) : Mass := ML319.getD i (fun _ => 0)
 private theorem pk1_10_10_0_0_seedRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (pk1_10_10_0_0.cutWeight 0) i k = pk1_10_10_0_0_seedTab i k := running_eq_table_fast 25 (pk1_10_10_0_0.cutWeight 0) pk1_10_10_0_0_seedTab (by decide) (by decide +kernel)
-theorem pk1_10_10_0_0_seedLimit_eq : pk1_10_10_0_0.seedLimit = (709399180695325631934662017716643762856784109 / 663709723264104211279879523664032430 : ℚ) := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (pk1_10_10_0_0.cutWeight 0) pk1_10_10_0_0.history pk1_10_10_0_0_seedTab pk1_10_10_0_0_seedRun]; decide +kernel
-private def pk1_10_10_0_0_pointTab (i : ℕ) : Mass := ML318.getD i (fun _ => 0)
+theorem pk1_10_10_0_0_seedLimit_eq : pk1_10_10_0_0.seedLimit = (82692170257 / 63 : ℚ) := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (pk1_10_10_0_0.cutWeight 0) pk1_10_10_0_0.history pk1_10_10_0_0_seedTab pk1_10_10_0_0_seedRun]; decide +kernel
+private def pk1_10_10_0_0_pointTab (i : ℕ) : Mass := ML320.getD i (fun _ => 0)
 private theorem pk1_10_10_0_0_pointRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (pk1_10_10_0_0.cutWeight 2) i k = pk1_10_10_0_0_pointTab i k := running_eq_table_fast 25 (pk1_10_10_0_0.cutWeight 2) pk1_10_10_0_0_pointTab (by decide) (by decide +kernel)
-theorem pk1_10_10_0_0_pointLimit_eq : pk1_10_10_0_0.pointLimit = 614918330021 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (pk1_10_10_0_0.cutWeight 2) (fun _ => pk1_10_10_0_0.initialMass) pk1_10_10_0_0_pointTab pk1_10_10_0_0_pointRun]; decide +kernel
+theorem pk1_10_10_0_0_pointLimit_eq : pk1_10_10_0_0.pointLimit = 776635303800 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (pk1_10_10_0_0.cutWeight 2) (fun _ => pk1_10_10_0_0.initialMass) pk1_10_10_0_0_pointTab pk1_10_10_0_0_pointRun]; decide +kernel
 theorem pk1_10_10_0_0_valid : pk1_10_10_0_0.Valid where
   initial_small := by decide +kernel
   moving_ode_guard := fun i => by fin_cases i <;> exact ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
   moving_seed_small := by decide +kernel
   history_zero := by decide +kernel
-  history_step_le := history_step_of_fast pk1_10_10_0_0 W106 (by decide +kernel)
+  history_step_le := history_step_of_fast pk1_10_10_0_0 W42 (by decide +kernel)
   rank_guard := by decide +kernel
   seed_limit_small := by rw [pk1_10_10_0_0_seedLimit_eq]; decide +kernel
   deg_bound := by decide +kernel
@@ -749,19 +749,19 @@ theorem pk1_10_10_0_0_valid : pk1_10_10_0_0.Valid where
 end Prof_pk1_10_10_0_0
 
 section Prof_pk1_10_10_2_0
-def pk1_10_10_2_0 : Profile := ⟨HS163, ML319, [], [], ![0, 0, 0, 0], 0, 0, 270, 6632⟩
-private def pk1_10_10_2_0_seedTab (i : ℕ) : Mass := ML320.getD i (fun _ => 0)
+def pk1_10_10_2_0 : Profile := ⟨HS163, ML321, [], [], ![0, 0, 0, 0], 0, 0, 274, 7170⟩
+private def pk1_10_10_2_0_seedTab (i : ℕ) : Mass := ML8.getD i (fun _ => 0)
 private theorem pk1_10_10_2_0_seedRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (pk1_10_10_2_0.cutWeight 0) i k = pk1_10_10_2_0_seedTab i k := running_eq_table_fast 25 (pk1_10_10_2_0.cutWeight 0) pk1_10_10_2_0_seedTab (by decide) (by decide +kernel)
-theorem pk1_10_10_2_0_seedLimit_eq : pk1_10_10_2_0.seedLimit = (882279017283310289418313558298542094706287 / 891339713089893951289960663892475 : ℚ) := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (pk1_10_10_2_0.cutWeight 0) pk1_10_10_2_0.history pk1_10_10_2_0_seedTab pk1_10_10_2_0_seedRun]; decide +kernel
-private def pk1_10_10_2_0_pointTab (i : ℕ) : Mass := ML321.getD i (fun _ => 0)
+theorem pk1_10_10_2_0_seedLimit_eq : pk1_10_10_2_0.seedLimit = 1179520067 := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (pk1_10_10_2_0.cutWeight 0) pk1_10_10_2_0.history pk1_10_10_2_0_seedTab pk1_10_10_2_0_seedRun]; decide +kernel
+private def pk1_10_10_2_0_pointTab (i : ℕ) : Mass := ML9.getD i (fun _ => 0)
 private theorem pk1_10_10_2_0_pointRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (pk1_10_10_2_0.cutWeight 2) i k = pk1_10_10_2_0_pointTab i k := running_eq_table_fast 25 (pk1_10_10_2_0.cutWeight 2) pk1_10_10_2_0_pointTab (by decide) (by decide +kernel)
-theorem pk1_10_10_2_0_pointLimit_eq : pk1_10_10_2_0.pointLimit = 583701864253 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (pk1_10_10_2_0.cutWeight 2) (fun _ => pk1_10_10_2_0.initialMass) pk1_10_10_2_0_pointTab pk1_10_10_2_0_pointRun]; decide +kernel
+theorem pk1_10_10_2_0_pointLimit_eq : pk1_10_10_2_0.pointLimit = 741212195520 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (pk1_10_10_2_0.cutWeight 2) (fun _ => pk1_10_10_2_0.initialMass) pk1_10_10_2_0_pointTab pk1_10_10_2_0_pointRun]; decide +kernel
 theorem pk1_10_10_2_0_valid : pk1_10_10_2_0.Valid where
   initial_small := by decide +kernel
   moving_ode_guard := fun i => by fin_cases i <;> exact ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
   moving_seed_small := by decide +kernel
   history_zero := by decide +kernel
-  history_step_le := history_step_of_fast pk1_10_10_2_0 W107 (by decide +kernel)
+  history_step_le := history_step_of_fast pk1_10_10_2_0 W43 (by decide +kernel)
   rank_guard := by decide +kernel
   seed_limit_small := by rw [pk1_10_10_2_0_seedLimit_eq]; decide +kernel
   deg_bound := by decide +kernel
@@ -772,19 +772,19 @@ theorem pk1_10_10_2_0_valid : pk1_10_10_2_0.Valid where
 end Prof_pk1_10_10_2_0
 
 section Prof_pk1_10_10_8_0
-def pk1_10_10_8_0 : Profile := ⟨HS164, ML322, [], [], ![0, 0, 0, 0], 0, 0, 270, 6632⟩
-private def pk1_10_10_8_0_seedTab (i : ℕ) : Mass := ML323.getD i (fun _ => 0)
+def pk1_10_10_8_0 : Profile := ⟨HS164, ML322, [], [], ![0, 0, 0, 0], 0, 0, 274, 7170⟩
+private def pk1_10_10_8_0_seedTab (i : ℕ) : Mass := ML319.getD i (fun _ => 0)
 private theorem pk1_10_10_8_0_seedRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (pk1_10_10_8_0.cutWeight 0) i k = pk1_10_10_8_0_seedTab i k := running_eq_table_fast 25 (pk1_10_10_8_0.cutWeight 0) pk1_10_10_8_0_seedTab (by decide) (by decide +kernel)
-theorem pk1_10_10_8_0_seedLimit_eq : pk1_10_10_8_0.seedLimit = (1603584189072783270827522343806491187758556587 / 1538376006819258083428400898142837290 : ℚ) := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (pk1_10_10_8_0.cutWeight 0) pk1_10_10_8_0.history pk1_10_10_8_0_seedTab pk1_10_10_8_0_seedRun]; decide +kernel
-private def pk1_10_10_8_0_pointTab (i : ℕ) : Mass := ML324.getD i (fun _ => 0)
+theorem pk1_10_10_8_0_seedLimit_eq : pk1_10_10_8_0.seedLimit = 1297300653 := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (pk1_10_10_8_0.cutWeight 0) pk1_10_10_8_0.history pk1_10_10_8_0_seedTab pk1_10_10_8_0_seedRun]; decide +kernel
+private def pk1_10_10_8_0_pointTab (i : ℕ) : Mass := ML320.getD i (fun _ => 0)
 private theorem pk1_10_10_8_0_pointRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (pk1_10_10_8_0.cutWeight 2) i k = pk1_10_10_8_0_pointTab i k := running_eq_table_fast 25 (pk1_10_10_8_0.cutWeight 2) pk1_10_10_8_0_pointTab (by decide) (by decide +kernel)
-theorem pk1_10_10_8_0_pointLimit_eq : pk1_10_10_8_0.pointLimit = 614918330021 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (pk1_10_10_8_0.cutWeight 2) (fun _ => pk1_10_10_8_0.initialMass) pk1_10_10_8_0_pointTab pk1_10_10_8_0_pointRun]; decide +kernel
+theorem pk1_10_10_8_0_pointLimit_eq : pk1_10_10_8_0.pointLimit = 776635303800 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (pk1_10_10_8_0.cutWeight 2) (fun _ => pk1_10_10_8_0.initialMass) pk1_10_10_8_0_pointTab pk1_10_10_8_0_pointRun]; decide +kernel
 theorem pk1_10_10_8_0_valid : pk1_10_10_8_0.Valid where
   initial_small := by decide +kernel
   moving_ode_guard := fun i => by fin_cases i <;> exact ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
   moving_seed_small := by decide +kernel
   history_zero := by decide +kernel
-  history_step_le := history_step_of_fast pk1_10_10_8_0 W108 (by decide +kernel)
+  history_step_le := history_step_of_fast pk1_10_10_8_0 W28 (by decide +kernel)
   rank_guard := by decide +kernel
   seed_limit_small := by rw [pk1_10_10_8_0_seedLimit_eq]; decide +kernel
   deg_bound := by decide +kernel
@@ -795,19 +795,19 @@ theorem pk1_10_10_8_0_valid : pk1_10_10_8_0.Valid where
 end Prof_pk1_10_10_8_0
 
 section Prof_pk1_10_2_0_0
-def pk1_10_2_0_0 : Profile := ⟨HS165, ML325, [], [], ![0, 0, 0, 0], 0, 0, 270, 6632⟩
-private def pk1_10_2_0_0_seedTab (i : ℕ) : Mass := ML12.getD i (fun _ => 0)
+def pk1_10_2_0_0 : Profile := ⟨HS165, ML323, [], [], ![0, 0, 0, 0], 0, 0, 274, 7170⟩
+private def pk1_10_2_0_0_seedTab (i : ℕ) : Mass := ML13.getD i (fun _ => 0)
 private theorem pk1_10_2_0_0_seedRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (pk1_10_2_0_0.cutWeight 0) i k = pk1_10_2_0_0_seedTab i k := running_eq_table_fast 25 (pk1_10_2_0_0.cutWeight 0) pk1_10_2_0_0_seedTab (by decide) (by decide +kernel)
-theorem pk1_10_2_0_0_seedLimit_eq : pk1_10_2_0_0.seedLimit = (852685611532061923453978939383432221816981438063 / 780565489684441644215863041789550673610 : ℚ) := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (pk1_10_2_0_0.cutWeight 0) pk1_10_2_0_0.history pk1_10_2_0_0_seedTab pk1_10_2_0_0_seedRun]; decide +kernel
-private def pk1_10_2_0_0_pointTab (i : ℕ) : Mass := ML13.getD i (fun _ => 0)
+theorem pk1_10_2_0_0_seedLimit_eq : pk1_10_2_0_0.seedLimit = 1330363049 := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (pk1_10_2_0_0.cutWeight 0) pk1_10_2_0_0.history pk1_10_2_0_0_seedTab pk1_10_2_0_0_seedRun]; decide +kernel
+private def pk1_10_2_0_0_pointTab (i : ℕ) : Mass := ML14.getD i (fun _ => 0)
 private theorem pk1_10_2_0_0_pointRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (pk1_10_2_0_0.cutWeight 2) i k = pk1_10_2_0_0_pointTab i k := running_eq_table_fast 25 (pk1_10_2_0_0.cutWeight 2) pk1_10_2_0_0_pointTab (by decide) (by decide +kernel)
-theorem pk1_10_2_0_0_pointLimit_eq : pk1_10_2_0_0.pointLimit = 614918330021 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (pk1_10_2_0_0.cutWeight 2) (fun _ => pk1_10_2_0_0.initialMass) pk1_10_2_0_0_pointTab pk1_10_2_0_0_pointRun]; decide +kernel
+theorem pk1_10_2_0_0_pointLimit_eq : pk1_10_2_0_0.pointLimit = 776635303800 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (pk1_10_2_0_0.cutWeight 2) (fun _ => pk1_10_2_0_0.initialMass) pk1_10_2_0_0_pointTab pk1_10_2_0_0_pointRun]; decide +kernel
 theorem pk1_10_2_0_0_valid : pk1_10_2_0_0.Valid where
   initial_small := by decide +kernel
   moving_ode_guard := fun i => by fin_cases i <;> exact ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
   moving_seed_small := by decide +kernel
   history_zero := by decide +kernel
-  history_step_le := history_step_of_fast pk1_10_2_0_0 W4 (by decide +kernel)
+  history_step_le := history_step_of_fast pk1_10_2_0_0 W3 (by decide +kernel)
   rank_guard := by decide +kernel
   seed_limit_small := by rw [pk1_10_2_0_0_seedLimit_eq]; decide +kernel
   deg_bound := by decide +kernel
@@ -818,19 +818,19 @@ theorem pk1_10_2_0_0_valid : pk1_10_2_0_0.Valid where
 end Prof_pk1_10_2_0_0
 
 section Prof_pk1_14_10_0_0
-def pk1_14_10_0_0 : Profile := ⟨HS166, ML326, [], [], ![0, 0, 0, 0], 0, 0, 270, 6632⟩
+def pk1_14_10_0_0 : Profile := ⟨HS166, ML324, [], [], ![0, 0, 0, 0], 0, 0, 274, 7170⟩
 private def pk1_14_10_0_0_seedTab (i : ℕ) : Mass := ML28.getD i (fun _ => 0)
 private theorem pk1_14_10_0_0_seedRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (pk1_14_10_0_0.cutWeight 0) i k = pk1_14_10_0_0_seedTab i k := running_eq_table_fast 25 (pk1_14_10_0_0.cutWeight 0) pk1_14_10_0_0_seedTab (by decide) (by decide +kernel)
-theorem pk1_14_10_0_0_seedLimit_eq : pk1_14_10_0_0.seedLimit = (3503109409451486144226375947898353321299654049 / 3318548616320521056399397618320162150 : ℚ) := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (pk1_14_10_0_0.cutWeight 0) pk1_14_10_0_0.history pk1_14_10_0_0_seedTab pk1_14_10_0_0_seedRun]; decide +kernel
+theorem pk1_14_10_0_0_seedLimit_eq : pk1_14_10_0_0.seedLimit = 1274679895 := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (pk1_14_10_0_0.cutWeight 0) pk1_14_10_0_0.history pk1_14_10_0_0_seedTab pk1_14_10_0_0_seedRun]; decide +kernel
 private def pk1_14_10_0_0_pointTab (i : ℕ) : Mass := ML29.getD i (fun _ => 0)
 private theorem pk1_14_10_0_0_pointRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (pk1_14_10_0_0.cutWeight 2) i k = pk1_14_10_0_0_pointTab i k := running_eq_table_fast 25 (pk1_14_10_0_0.cutWeight 2) pk1_14_10_0_0_pointTab (by decide) (by decide +kernel)
-theorem pk1_14_10_0_0_pointLimit_eq : pk1_14_10_0_0.pointLimit = 614918330021 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (pk1_14_10_0_0.cutWeight 2) (fun _ => pk1_14_10_0_0.initialMass) pk1_14_10_0_0_pointTab pk1_14_10_0_0_pointRun]; decide +kernel
+theorem pk1_14_10_0_0_pointLimit_eq : pk1_14_10_0_0.pointLimit = 776635303800 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (pk1_14_10_0_0.cutWeight 2) (fun _ => pk1_14_10_0_0.initialMass) pk1_14_10_0_0_pointTab pk1_14_10_0_0_pointRun]; decide +kernel
 theorem pk1_14_10_0_0_valid : pk1_14_10_0_0.Valid where
   initial_small := by decide +kernel
   moving_ode_guard := fun i => by fin_cases i <;> exact ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
   moving_seed_small := by decide +kernel
   history_zero := by decide +kernel
-  history_step_le := history_step_of_fast pk1_14_10_0_0 W9 (by decide +kernel)
+  history_step_le := history_step_of_fast pk1_14_10_0_0 W8 (by decide +kernel)
   rank_guard := by decide +kernel
   seed_limit_small := by rw [pk1_14_10_0_0_seedLimit_eq]; decide +kernel
   deg_bound := by decide +kernel
@@ -841,19 +841,19 @@ theorem pk1_14_10_0_0_valid : pk1_14_10_0_0.Valid where
 end Prof_pk1_14_10_0_0
 
 section Prof_pk1_14_10_10_0
-def pk1_14_10_10_0 : Profile := ⟨HS167, ML327, [], [], ![0, 0, 0, 0], 0, 0, 270, 6632⟩
+def pk1_14_10_10_0 : Profile := ⟨HS167, ML325, [], [], ![0, 0, 0, 0], 0, 0, 274, 7170⟩
 private def pk1_14_10_10_0_seedTab (i : ℕ) : Mass := ML25.getD i (fun _ => 0)
 private theorem pk1_14_10_10_0_seedRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (pk1_14_10_10_0.cutWeight 0) i k = pk1_14_10_10_0_seedTab i k := running_eq_table_fast 25 (pk1_14_10_10_0.cutWeight 0) pk1_14_10_10_0_seedTab (by decide) (by decide +kernel)
-theorem pk1_14_10_10_0_seedLimit_eq : pk1_14_10_10_0.seedLimit = (707880056680437966862652671373642283650481659 / 745821289869703532133300059275600425 : ℚ) := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (pk1_14_10_10_0.cutWeight 0) pk1_14_10_10_0.history pk1_14_10_10_0_seedTab pk1_14_10_10_0_seedRun]; decide +kernel
+theorem pk1_14_10_10_0_seedLimit_eq : pk1_14_10_10_0.seedLimit = 1131543955 := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (pk1_14_10_10_0.cutWeight 0) pk1_14_10_10_0.history pk1_14_10_10_0_seedTab pk1_14_10_10_0_seedRun]; decide +kernel
 private def pk1_14_10_10_0_pointTab (i : ℕ) : Mass := ML26.getD i (fun _ => 0)
 private theorem pk1_14_10_10_0_pointRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (pk1_14_10_10_0.cutWeight 2) i k = pk1_14_10_10_0_pointTab i k := running_eq_table_fast 25 (pk1_14_10_10_0.cutWeight 2) pk1_14_10_10_0_pointTab (by decide) (by decide +kernel)
-theorem pk1_14_10_10_0_pointLimit_eq : pk1_14_10_10_0.pointLimit = 583701864253 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (pk1_14_10_10_0.cutWeight 2) (fun _ => pk1_14_10_10_0.initialMass) pk1_14_10_10_0_pointTab pk1_14_10_10_0_pointRun]; decide +kernel
+theorem pk1_14_10_10_0_pointLimit_eq : pk1_14_10_10_0.pointLimit = 741212195520 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (pk1_14_10_10_0.cutWeight 2) (fun _ => pk1_14_10_10_0.initialMass) pk1_14_10_10_0_pointTab pk1_14_10_10_0_pointRun]; decide +kernel
 theorem pk1_14_10_10_0_valid : pk1_14_10_10_0.Valid where
   initial_small := by decide +kernel
   moving_ode_guard := fun i => by fin_cases i <;> exact ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
   moving_seed_small := by decide +kernel
   history_zero := by decide +kernel
-  history_step_le := history_step_of_fast pk1_14_10_10_0 W8 (by decide +kernel)
+  history_step_le := history_step_of_fast pk1_14_10_10_0 W7 (by decide +kernel)
   rank_guard := by decide +kernel
   seed_limit_small := by rw [pk1_14_10_10_0_seedLimit_eq]; decide +kernel
   deg_bound := by decide +kernel
@@ -864,19 +864,19 @@ theorem pk1_14_10_10_0_valid : pk1_14_10_10_0.Valid where
 end Prof_pk1_14_10_10_0
 
 section Prof_pk1_14_14_0_0
-def pk1_14_14_0_0 : Profile := ⟨HS168, ML328, [], [], ![0, 0, 0, 0], 0, 0, 270, 6632⟩
-private def pk1_14_14_0_0_seedTab (i : ℕ) : Mass := ML329.getD i (fun _ => 0)
+def pk1_14_14_0_0 : Profile := ⟨HS168, ML326, [], [], ![0, 0, 0, 0], 0, 0, 274, 7170⟩
+private def pk1_14_14_0_0_seedTab (i : ℕ) : Mass := ML327.getD i (fun _ => 0)
 private theorem pk1_14_14_0_0_seedRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (pk1_14_14_0_0.cutWeight 0) i k = pk1_14_14_0_0_seedTab i k := running_eq_table_fast 25 (pk1_14_14_0_0.cutWeight 0) pk1_14_14_0_0_seedTab (by decide) (by decide +kernel)
-theorem pk1_14_14_0_0_seedLimit_eq : pk1_14_14_0_0.seedLimit = (3469829686844534627762162825775685129767048161 / 3318548616320521056399397618320162150 : ℚ) := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (pk1_14_14_0_0.cutWeight 0) pk1_14_14_0_0.history pk1_14_14_0_0_seedTab pk1_14_14_0_0_seedRun]; decide +kernel
-private def pk1_14_14_0_0_pointTab (i : ℕ) : Mass := ML330.getD i (fun _ => 0)
+theorem pk1_14_14_0_0_seedLimit_eq : pk1_14_14_0_0.seedLimit = 1261880107 := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (pk1_14_14_0_0.cutWeight 0) pk1_14_14_0_0.history pk1_14_14_0_0_seedTab pk1_14_14_0_0_seedRun]; decide +kernel
+private def pk1_14_14_0_0_pointTab (i : ℕ) : Mass := ML328.getD i (fun _ => 0)
 private theorem pk1_14_14_0_0_pointRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (pk1_14_14_0_0.cutWeight 2) i k = pk1_14_14_0_0_pointTab i k := running_eq_table_fast 25 (pk1_14_14_0_0.cutWeight 2) pk1_14_14_0_0_pointTab (by decide) (by decide +kernel)
-theorem pk1_14_14_0_0_pointLimit_eq : pk1_14_14_0_0.pointLimit = 614918330021 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (pk1_14_14_0_0.cutWeight 2) (fun _ => pk1_14_14_0_0.initialMass) pk1_14_14_0_0_pointTab pk1_14_14_0_0_pointRun]; decide +kernel
+theorem pk1_14_14_0_0_pointLimit_eq : pk1_14_14_0_0.pointLimit = 776635303800 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (pk1_14_14_0_0.cutWeight 2) (fun _ => pk1_14_14_0_0.initialMass) pk1_14_14_0_0_pointTab pk1_14_14_0_0_pointRun]; decide +kernel
 theorem pk1_14_14_0_0_valid : pk1_14_14_0_0.Valid where
   initial_small := by decide +kernel
   moving_ode_guard := fun i => by fin_cases i <;> exact ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
   moving_seed_small := by decide +kernel
   history_zero := by decide +kernel
-  history_step_le := history_step_of_fast pk1_14_14_0_0 W109 (by decide +kernel)
+  history_step_le := history_step_of_fast pk1_14_14_0_0 W8 (by decide +kernel)
   rank_guard := by decide +kernel
   seed_limit_small := by rw [pk1_14_14_0_0_seedLimit_eq]; decide +kernel
   deg_bound := by decide +kernel
@@ -887,19 +887,19 @@ theorem pk1_14_14_0_0_valid : pk1_14_14_0_0.Valid where
 end Prof_pk1_14_14_0_0
 
 section Prof_pk1_14_14_10_0
-def pk1_14_14_10_0 : Profile := ⟨HS169, ML331, [], [], ![0, 0, 0, 0], 0, 0, 270, 6632⟩
-private def pk1_14_14_10_0_seedTab (i : ℕ) : Mass := ML332.getD i (fun _ => 0)
+def pk1_14_14_10_0 : Profile := ⟨HS169, ML329, [], [], ![0, 0, 0, 0], 0, 0, 274, 7170⟩
+private def pk1_14_14_10_0_seedTab (i : ℕ) : Mass := ML330.getD i (fun _ => 0)
 private theorem pk1_14_14_10_0_seedRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (pk1_14_14_10_0.cutWeight 0) i k = pk1_14_14_10_0_seedTab i k := running_eq_table_fast 25 (pk1_14_14_10_0.cutWeight 0) pk1_14_14_10_0_seedTab (by decide) (by decide +kernel)
-theorem pk1_14_14_10_0_seedLimit_eq : pk1_14_14_10_0.seedLimit = (700400664780269640361794419721954239202226523 / 745821289869703532133300059275600425 : ℚ) := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (pk1_14_14_10_0.cutWeight 0) pk1_14_14_10_0.history pk1_14_14_10_0_seedTab pk1_14_14_10_0_seedRun]; decide +kernel
-private def pk1_14_14_10_0_pointTab (i : ℕ) : Mass := ML333.getD i (fun _ => 0)
+theorem pk1_14_14_10_0_seedLimit_eq : pk1_14_14_10_0.seedLimit = 1114489723 := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (pk1_14_14_10_0.cutWeight 0) pk1_14_14_10_0.history pk1_14_14_10_0_seedTab pk1_14_14_10_0_seedRun]; decide +kernel
+private def pk1_14_14_10_0_pointTab (i : ℕ) : Mass := ML331.getD i (fun _ => 0)
 private theorem pk1_14_14_10_0_pointRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (pk1_14_14_10_0.cutWeight 2) i k = pk1_14_14_10_0_pointTab i k := running_eq_table_fast 25 (pk1_14_14_10_0.cutWeight 2) pk1_14_14_10_0_pointTab (by decide) (by decide +kernel)
-theorem pk1_14_14_10_0_pointLimit_eq : pk1_14_14_10_0.pointLimit = 583701864253 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (pk1_14_14_10_0.cutWeight 2) (fun _ => pk1_14_14_10_0.initialMass) pk1_14_14_10_0_pointTab pk1_14_14_10_0_pointRun]; decide +kernel
+theorem pk1_14_14_10_0_pointLimit_eq : pk1_14_14_10_0.pointLimit = 741212195520 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (pk1_14_14_10_0.cutWeight 2) (fun _ => pk1_14_14_10_0.initialMass) pk1_14_14_10_0_pointTab pk1_14_14_10_0_pointRun]; decide +kernel
 theorem pk1_14_14_10_0_valid : pk1_14_14_10_0.Valid where
   initial_small := by decide +kernel
   moving_ode_guard := fun i => by fin_cases i <;> exact ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
   moving_seed_small := by decide +kernel
   history_zero := by decide +kernel
-  history_step_le := history_step_of_fast pk1_14_14_10_0 W110 (by decide +kernel)
+  history_step_le := history_step_of_fast pk1_14_14_10_0 W7 (by decide +kernel)
   rank_guard := by decide +kernel
   seed_limit_small := by rw [pk1_14_14_10_0_seedLimit_eq]; decide +kernel
   deg_bound := by decide +kernel
@@ -910,19 +910,19 @@ theorem pk1_14_14_10_0_valid : pk1_14_14_10_0.Valid where
 end Prof_pk1_14_14_10_0
 
 section Prof_pk1_14_14_12_0
-def pk1_14_14_12_0 : Profile := ⟨HS170, ML334, [], [], ![0, 0, 0, 0], 0, 0, 270, 6632⟩
-private def pk1_14_14_12_0_seedTab (i : ℕ) : Mass := ML335.getD i (fun _ => 0)
+def pk1_14_14_12_0 : Profile := ⟨HS170, ML332, [], [], ![0, 0, 0, 0], 0, 0, 274, 7170⟩
+private def pk1_14_14_12_0_seedTab (i : ℕ) : Mass := ML333.getD i (fun _ => 0)
 private theorem pk1_14_14_12_0_seedRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (pk1_14_14_12_0.cutWeight 0) i k = pk1_14_14_12_0_seedTab i k := running_eq_table_fast 25 (pk1_14_14_12_0.cutWeight 0) pk1_14_14_12_0_seedTab (by decide) (by decide +kernel)
-theorem pk1_14_14_12_0_seedLimit_eq : pk1_14_14_12_0.seedLimit = (2794397149913848073645562643111421207496618410519 / 2776768692308760840588263621147821308450 : ℚ) := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (pk1_14_14_12_0.cutWeight 0) pk1_14_14_12_0.history pk1_14_14_12_0_seedTab pk1_14_14_12_0_seedRun]; decide +kernel
-private def pk1_14_14_12_0_pointTab (i : ℕ) : Mass := ML336.getD i (fun _ => 0)
+theorem pk1_14_14_12_0_seedLimit_eq : pk1_14_14_12_0.seedLimit = 1239033155 := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (pk1_14_14_12_0.cutWeight 0) pk1_14_14_12_0.history pk1_14_14_12_0_seedTab pk1_14_14_12_0_seedRun]; decide +kernel
+private def pk1_14_14_12_0_pointTab (i : ℕ) : Mass := ML334.getD i (fun _ => 0)
 private theorem pk1_14_14_12_0_pointRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (pk1_14_14_12_0.cutWeight 2) i k = pk1_14_14_12_0_pointTab i k := running_eq_table_fast 25 (pk1_14_14_12_0.cutWeight 2) pk1_14_14_12_0_pointTab (by decide) (by decide +kernel)
-theorem pk1_14_14_12_0_pointLimit_eq : pk1_14_14_12_0.pointLimit = 614918330021 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (pk1_14_14_12_0.cutWeight 2) (fun _ => pk1_14_14_12_0.initialMass) pk1_14_14_12_0_pointTab pk1_14_14_12_0_pointRun]; decide +kernel
+theorem pk1_14_14_12_0_pointLimit_eq : pk1_14_14_12_0.pointLimit = 776635303800 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (pk1_14_14_12_0.cutWeight 2) (fun _ => pk1_14_14_12_0.initialMass) pk1_14_14_12_0_pointTab pk1_14_14_12_0_pointRun]; decide +kernel
 theorem pk1_14_14_12_0_valid : pk1_14_14_12_0.Valid where
   initial_small := by decide +kernel
   moving_ode_guard := fun i => by fin_cases i <;> exact ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
   moving_seed_small := by decide +kernel
   history_zero := by decide +kernel
-  history_step_le := history_step_of_fast pk1_14_14_12_0 W111 (by decide +kernel)
+  history_step_le := history_step_of_fast pk1_14_14_12_0 W9 (by decide +kernel)
   rank_guard := by decide +kernel
   seed_limit_small := by rw [pk1_14_14_12_0_seedLimit_eq]; decide +kernel
   deg_bound := by decide +kernel
@@ -933,19 +933,19 @@ theorem pk1_14_14_12_0_valid : pk1_14_14_12_0.Valid where
 end Prof_pk1_14_14_12_0
 
 section Prof_pk1_14_14_8_0
-def pk1_14_14_8_0 : Profile := ⟨HS171, ML337, [], [], ![0, 0, 0, 0], 0, 0, 270, 6632⟩
-private def pk1_14_14_8_0_seedTab (i : ℕ) : Mass := ML338.getD i (fun _ => 0)
+def pk1_14_14_8_0 : Profile := ⟨HS171, ML335, [], [], ![0, 0, 0, 0], 0, 0, 274, 7170⟩
+private def pk1_14_14_8_0_seedTab (i : ℕ) : Mass := ML333.getD i (fun _ => 0)
 private theorem pk1_14_14_8_0_seedRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (pk1_14_14_8_0.cutWeight 0) i k = pk1_14_14_8_0_seedTab i k := running_eq_table_fast 25 (pk1_14_14_8_0.cutWeight 0) pk1_14_14_8_0_seedTab (by decide) (by decide +kernel)
-theorem pk1_14_14_8_0_seedLimit_eq : pk1_14_14_8_0.seedLimit = (2827041056054303925611356351695465819425031320663 / 2776768692308760840588263621147821308450 : ℚ) := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (pk1_14_14_8_0.cutWeight 0) pk1_14_14_8_0.history pk1_14_14_8_0_seedTab pk1_14_14_8_0_seedRun]; decide +kernel
-private def pk1_14_14_8_0_pointTab (i : ℕ) : Mass := ML339.getD i (fun _ => 0)
+theorem pk1_14_14_8_0_seedLimit_eq : pk1_14_14_8_0.seedLimit = 1243393015 := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (pk1_14_14_8_0.cutWeight 0) pk1_14_14_8_0.history pk1_14_14_8_0_seedTab pk1_14_14_8_0_seedRun]; decide +kernel
+private def pk1_14_14_8_0_pointTab (i : ℕ) : Mass := ML334.getD i (fun _ => 0)
 private theorem pk1_14_14_8_0_pointRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (pk1_14_14_8_0.cutWeight 2) i k = pk1_14_14_8_0_pointTab i k := running_eq_table_fast 25 (pk1_14_14_8_0.cutWeight 2) pk1_14_14_8_0_pointTab (by decide) (by decide +kernel)
-theorem pk1_14_14_8_0_pointLimit_eq : pk1_14_14_8_0.pointLimit = 614918330021 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (pk1_14_14_8_0.cutWeight 2) (fun _ => pk1_14_14_8_0.initialMass) pk1_14_14_8_0_pointTab pk1_14_14_8_0_pointRun]; decide +kernel
+theorem pk1_14_14_8_0_pointLimit_eq : pk1_14_14_8_0.pointLimit = 776635303800 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (pk1_14_14_8_0.cutWeight 2) (fun _ => pk1_14_14_8_0.initialMass) pk1_14_14_8_0_pointTab pk1_14_14_8_0_pointRun]; decide +kernel
 theorem pk1_14_14_8_0_valid : pk1_14_14_8_0.Valid where
   initial_small := by decide +kernel
   moving_ode_guard := fun i => by fin_cases i <;> exact ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
   moving_seed_small := by decide +kernel
   history_zero := by decide +kernel
-  history_step_le := history_step_of_fast pk1_14_14_8_0 W112 (by decide +kernel)
+  history_step_le := history_step_of_fast pk1_14_14_8_0 W9 (by decide +kernel)
   rank_guard := by decide +kernel
   seed_limit_small := by rw [pk1_14_14_8_0_seedLimit_eq]; decide +kernel
   deg_bound := by decide +kernel
@@ -956,19 +956,19 @@ theorem pk1_14_14_8_0_valid : pk1_14_14_8_0.Valid where
 end Prof_pk1_14_14_8_0
 
 section Prof_pk1_14_2_2_0
-def pk1_14_2_2_0 : Profile := ⟨HS172, ML340, [], [], ![0, 0, 0, 0], 0, 0, 270, 6632⟩
-private def pk1_14_2_2_0_seedTab (i : ℕ) : Mass := ML43.getD i (fun _ => 0)
+def pk1_14_2_2_0 : Profile := ⟨HS172, ML336, [], [], ![0, 0, 0, 0], 0, 0, 274, 7170⟩
+private def pk1_14_2_2_0_seedTab (i : ℕ) : Mass := ML44.getD i (fun _ => 0)
 private theorem pk1_14_2_2_0_seedRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (pk1_14_2_2_0.cutWeight 0) i k = pk1_14_2_2_0_seedTab i k := running_eq_table_fast 25 (pk1_14_2_2_0.cutWeight 0) pk1_14_2_2_0_seedTab (by decide) (by decide +kernel)
-theorem pk1_14_2_2_0_seedLimit_eq : pk1_14_2_2_0.seedLimit = (1048446368195815550932350639007393905229991521 / 1048273055578469299114715572199631825 : ℚ) := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (pk1_14_2_2_0.cutWeight 0) pk1_14_2_2_0.history pk1_14_2_2_0_seedTab pk1_14_2_2_0_seedRun]; decide +kernel
-private def pk1_14_2_2_0_pointTab (i : ℕ) : Mass := ML44.getD i (fun _ => 0)
+theorem pk1_14_2_2_0_seedLimit_eq : pk1_14_2_2_0.seedLimit = 1163920765 := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (pk1_14_2_2_0.cutWeight 0) pk1_14_2_2_0.history pk1_14_2_2_0_seedTab pk1_14_2_2_0_seedRun]; decide +kernel
+private def pk1_14_2_2_0_pointTab (i : ℕ) : Mass := ML45.getD i (fun _ => 0)
 private theorem pk1_14_2_2_0_pointRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (pk1_14_2_2_0.cutWeight 2) i k = pk1_14_2_2_0_pointTab i k := running_eq_table_fast 25 (pk1_14_2_2_0.cutWeight 2) pk1_14_2_2_0_pointTab (by decide) (by decide +kernel)
-theorem pk1_14_2_2_0_pointLimit_eq : pk1_14_2_2_0.pointLimit = 583701864253 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (pk1_14_2_2_0.cutWeight 2) (fun _ => pk1_14_2_2_0.initialMass) pk1_14_2_2_0_pointTab pk1_14_2_2_0_pointRun]; decide +kernel
+theorem pk1_14_2_2_0_pointLimit_eq : pk1_14_2_2_0.pointLimit = 741212195520 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (pk1_14_2_2_0.cutWeight 2) (fun _ => pk1_14_2_2_0.initialMass) pk1_14_2_2_0_pointTab pk1_14_2_2_0_pointRun]; decide +kernel
 theorem pk1_14_2_2_0_valid : pk1_14_2_2_0.Valid where
   initial_small := by decide +kernel
   moving_ode_guard := fun i => by fin_cases i <;> exact ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
   moving_seed_small := by decide +kernel
   history_zero := by decide +kernel
-  history_step_le := history_step_of_fast pk1_14_2_2_0 W14 (by decide +kernel)
+  history_step_le := history_step_of_fast pk1_14_2_2_0 W10 (by decide +kernel)
   rank_guard := by decide +kernel
   seed_limit_small := by rw [pk1_14_2_2_0_seedLimit_eq]; decide +kernel
   deg_bound := by decide +kernel
@@ -979,19 +979,19 @@ theorem pk1_14_2_2_0_valid : pk1_14_2_2_0.Valid where
 end Prof_pk1_14_2_2_0
 
 section Prof_pk1_18_18_0_0
-def pk1_18_18_0_0 : Profile := ⟨HS173, ML341, [], [], ![0, 0, 0, 0], 0, 0, 270, 5228⟩
-private def pk1_18_18_0_0_seedTab (i : ℕ) : Mass := ML79.getD i (fun _ => 0)
+def pk1_18_18_0_0 : Profile := ⟨HS173, ML337, [], [], ![0, 0, 0, 0], 0, 0, 214, 3472⟩
+private def pk1_18_18_0_0_seedTab (i : ℕ) : Mass := ML80.getD i (fun _ => 0)
 private theorem pk1_18_18_0_0_seedRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (pk1_18_18_0_0.cutWeight 0) i k = pk1_18_18_0_0_seedTab i k := running_eq_table_fast 25 (pk1_18_18_0_0.cutWeight 0) pk1_18_18_0_0_seedTab (by decide) (by decide +kernel)
-theorem pk1_18_18_0_0_seedLimit_eq : pk1_18_18_0_0.seedLimit = (100530281144524773310878560754100840912374461 / 90499067477539427155427806067042670 : ℚ) := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (pk1_18_18_0_0.cutWeight 0) pk1_18_18_0_0.history pk1_18_18_0_0_seedTab pk1_18_18_0_0_seedRun]; decide +kernel
-private def pk1_18_18_0_0_pointTab (i : ℕ) : Mass := ML80.getD i (fun _ => 0)
+theorem pk1_18_18_0_0_seedLimit_eq : pk1_18_18_0_0.seedLimit = 1387695882 := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (pk1_18_18_0_0.cutWeight 0) pk1_18_18_0_0.history pk1_18_18_0_0_seedTab pk1_18_18_0_0_seedRun]; decide +kernel
+private def pk1_18_18_0_0_pointTab (i : ℕ) : Mass := ML81.getD i (fun _ => 0)
 private theorem pk1_18_18_0_0_pointRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (pk1_18_18_0_0.cutWeight 2) i k = pk1_18_18_0_0_pointTab i k := running_eq_table_fast 25 (pk1_18_18_0_0.cutWeight 2) pk1_18_18_0_0_pointTab (by decide) (by decide +kernel)
-theorem pk1_18_18_0_0_pointLimit_eq : pk1_18_18_0_0.pointLimit = 614918330021 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (pk1_18_18_0_0.cutWeight 2) (fun _ => pk1_18_18_0_0.initialMass) pk1_18_18_0_0_pointTab pk1_18_18_0_0_pointRun]; decide +kernel
+theorem pk1_18_18_0_0_pointLimit_eq : pk1_18_18_0_0.pointLimit = 776635303800 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (pk1_18_18_0_0.cutWeight 2) (fun _ => pk1_18_18_0_0.initialMass) pk1_18_18_0_0_pointTab pk1_18_18_0_0_pointRun]; decide +kernel
 theorem pk1_18_18_0_0_valid : pk1_18_18_0_0.Valid where
   initial_small := by decide +kernel
   moving_ode_guard := fun i => by fin_cases i <;> exact ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
   moving_seed_small := by decide +kernel
   history_zero := by decide +kernel
-  history_step_le := history_step_of_fast pk1_18_18_0_0 W27 (by decide +kernel)
+  history_step_le := history_step_of_fast pk1_18_18_0_0 W14 (by decide +kernel)
   rank_guard := by decide +kernel
   seed_limit_small := by rw [pk1_18_18_0_0_seedLimit_eq]; decide +kernel
   deg_bound := by decide +kernel
@@ -1002,19 +1002,19 @@ theorem pk1_18_18_0_0_valid : pk1_18_18_0_0.Valid where
 end Prof_pk1_18_18_0_0
 
 section Prof_pk1_18_18_18_0
-def pk1_18_18_18_0 : Profile := ⟨HS174, ML342, [], [], ![0, 0, 0, 0], 0, 0, 270, 4549⟩
-private def pk1_18_18_18_0_seedTab (i : ℕ) : Mass := ML76.getD i (fun _ => 0)
+def pk1_18_18_18_0 : Profile := ⟨HS174, ML338, [], [], ![0, 0, 0, 0], 0, 0, 215, 2966⟩
+private def pk1_18_18_18_0_seedTab (i : ℕ) : Mass := ML77.getD i (fun _ => 0)
 private theorem pk1_18_18_18_0_seedRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (pk1_18_18_18_0.cutWeight 0) i k = pk1_18_18_18_0_seedTab i k := running_eq_table_fast 25 (pk1_18_18_18_0.cutWeight 0) pk1_18_18_18_0_seedTab (by decide) (by decide +kernel)
-theorem pk1_18_18_18_0_seedLimit_eq : pk1_18_18_18_0.seedLimit = (875509959875687239080162953126231658767671 / 850760309952007798634453151452925 : ℚ) := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (pk1_18_18_18_0.cutWeight 0) pk1_18_18_18_0.history pk1_18_18_18_0_seedTab pk1_18_18_18_0_seedRun]; decide +kernel
-private def pk1_18_18_18_0_pointTab (i : ℕ) : Mass := ML77.getD i (fun _ => 0)
+theorem pk1_18_18_18_0_seedLimit_eq : pk1_18_18_18_0.seedLimit = 1254276940 := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (pk1_18_18_18_0.cutWeight 0) pk1_18_18_18_0.history pk1_18_18_18_0_seedTab pk1_18_18_18_0_seedRun]; decide +kernel
+private def pk1_18_18_18_0_pointTab (i : ℕ) : Mass := ML78.getD i (fun _ => 0)
 private theorem pk1_18_18_18_0_pointRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (pk1_18_18_18_0.cutWeight 2) i k = pk1_18_18_18_0_pointTab i k := running_eq_table_fast 25 (pk1_18_18_18_0.cutWeight 2) pk1_18_18_18_0_pointTab (by decide) (by decide +kernel)
-theorem pk1_18_18_18_0_pointLimit_eq : pk1_18_18_18_0.pointLimit = 583701864253 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (pk1_18_18_18_0.cutWeight 2) (fun _ => pk1_18_18_18_0.initialMass) pk1_18_18_18_0_pointTab pk1_18_18_18_0_pointRun]; decide +kernel
+theorem pk1_18_18_18_0_pointLimit_eq : pk1_18_18_18_0.pointLimit = 741212195520 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (pk1_18_18_18_0.cutWeight 2) (fun _ => pk1_18_18_18_0.initialMass) pk1_18_18_18_0_pointTab pk1_18_18_18_0_pointRun]; decide +kernel
 theorem pk1_18_18_18_0_valid : pk1_18_18_18_0.Valid where
   initial_small := by decide +kernel
   moving_ode_guard := fun i => by fin_cases i <;> exact ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
   moving_seed_small := by decide +kernel
   history_zero := by decide +kernel
-  history_step_le := history_step_of_fast pk1_18_18_18_0 W26 (by decide +kernel)
+  history_step_le := history_step_of_fast pk1_18_18_18_0 W15 (by decide +kernel)
   rank_guard := by decide +kernel
   seed_limit_small := by rw [pk1_18_18_18_0_seedLimit_eq]; decide +kernel
   deg_bound := by decide +kernel
@@ -1025,19 +1025,19 @@ theorem pk1_18_18_18_0_valid : pk1_18_18_18_0.Valid where
 end Prof_pk1_18_18_18_0
 
 section Prof_pk1_18_18_2_0
-def pk1_18_18_2_0 : Profile := ⟨HS175, ML343, [], [], ![0, 0, 0, 0], 0, 0, 270, 5228⟩
-private def pk1_18_18_2_0_seedTab (i : ℕ) : Mass := ML344.getD i (fun _ => 0)
+def pk1_18_18_2_0 : Profile := ⟨HS175, ML339, [], [], ![0, 0, 0, 0], 0, 0, 214, 3472⟩
+private def pk1_18_18_2_0_seedTab (i : ℕ) : Mass := ML340.getD i (fun _ => 0)
 private theorem pk1_18_18_2_0_seedRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (pk1_18_18_2_0.cutWeight 0) i k = pk1_18_18_2_0_seedTab i k := running_eq_table_fast 25 (pk1_18_18_2_0.cutWeight 0) pk1_18_18_2_0_seedTab (by decide) (by decide +kernel)
-theorem pk1_18_18_2_0_seedLimit_eq : pk1_18_18_2_0.seedLimit = (125406749932353256312506090429370533948103 / 121537187136001114090636164493275 : ℚ) := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (pk1_18_18_2_0.cutWeight 0) pk1_18_18_2_0.history pk1_18_18_2_0_seedTab pk1_18_18_2_0_seedRun]; decide +kernel
-private def pk1_18_18_2_0_pointTab (i : ℕ) : Mass := ML345.getD i (fun _ => 0)
+theorem pk1_18_18_2_0_seedLimit_eq : pk1_18_18_2_0.seedLimit = 1254121850 := by unfold Profile.seedLimit; rw [weightedBill_eq_of_table 25 (pk1_18_18_2_0.cutWeight 0) pk1_18_18_2_0.history pk1_18_18_2_0_seedTab pk1_18_18_2_0_seedRun]; decide +kernel
+private def pk1_18_18_2_0_pointTab (i : ℕ) : Mass := ML341.getD i (fun _ => 0)
 private theorem pk1_18_18_2_0_pointRun : ∀ i ≤ 25, ∀ k : Fin 4, P1_7_4.running (pk1_18_18_2_0.cutWeight 2) i k = pk1_18_18_2_0_pointTab i k := running_eq_table_fast 25 (pk1_18_18_2_0.cutWeight 2) pk1_18_18_2_0_pointTab (by decide) (by decide +kernel)
-theorem pk1_18_18_2_0_pointLimit_eq : pk1_18_18_2_0.pointLimit = 583701864253 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (pk1_18_18_2_0.cutWeight 2) (fun _ => pk1_18_18_2_0.initialMass) pk1_18_18_2_0_pointTab pk1_18_18_2_0_pointRun]; decide +kernel
+theorem pk1_18_18_2_0_pointLimit_eq : pk1_18_18_2_0.pointLimit = 741212195520 := by unfold Profile.pointLimit; rw [weightedBill_eq_of_table 25 (pk1_18_18_2_0.cutWeight 2) (fun _ => pk1_18_18_2_0.initialMass) pk1_18_18_2_0_pointTab pk1_18_18_2_0_pointRun]; decide +kernel
 theorem pk1_18_18_2_0_valid : pk1_18_18_2_0.Valid where
   initial_small := by decide +kernel
   moving_ode_guard := fun i => by fin_cases i <;> exact ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
   moving_seed_small := by decide +kernel
   history_zero := by decide +kernel
-  history_step_le := history_step_of_fast pk1_18_18_2_0 W113 (by decide +kernel)
+  history_step_le := history_step_of_fast pk1_18_18_2_0 W15 (by decide +kernel)
   rank_guard := by decide +kernel
   seed_limit_small := by rw [pk1_18_18_2_0_seedLimit_eq]; decide +kernel
   deg_bound := by decide +kernel
@@ -1058,708 +1058,1766 @@ open Band78A1.C10 (totalFee)
 open Koala6978.Band78A1.WideData (introIndices)
 open Koala6978.Band78A1.WideProfiles
 
+private def quote90 (z x y q t f n : Nat) (v w : List (Nat × Nat)) : Ticket :=
+  ⟨z,x,y,q,t,f,n,v.map Prod.fst,v.map Prod.snd,w.map Prod.fst,w.map Prod.snd⟩
+private def vx0:Vec:=![0,0,0,0]
+private def vx1:Vec:=![5000000000000,1490000000000,0,0]
+private def vx2:Vec:=![1032521344331,87647904617,15551151904,488401234]
+private def vx3:Vec:=![25641829913,23328747909,1141339892,379893564]
+private def vx4:Vec:=![1338519965037,95737736321,16617081488,456014154]
+private def vx5:Vec:=![308363763001,33952894410,2414065640,317616893]
+private def vx6:Vec:=![1338519965037,95737736321,16617081489,456014154]
+private def vx7:Vec:=![1338519965038,95737736321,16617081675,456013698]
+private def vx8:Vec:=![718212127114,77543387789,14326504375,532028191]
+private def vx9:Vec:=![0,23967624814,0,263923013]
+private def vx10:Vec:=![588141858073,42300503528,3521843132,272713145]
+private def vx11:Vec:=![1338519965038,95737736321,16617081510,456013817]
+private def vx12:Vec:=![1338519965038,95737736321,16617081509,456013510]
+private def vx13:Vec:=![1032521267967,87647904617,15551151520,488400659]
+private def vx14:Vec:=![585363812853,51513487354,11046669256,249721276]
+private def vx15:Vec:=![1032521267966,87647904617,15551151741,488401182]
+private def vx16:Vec:=![1032521267967,87647904617,15551151742,488401182]
+private def vx17:Vec:=![1032521267966,87647904617,15551151621,488401361]
+private def vx18:Vec:=![1032521267965,87647904617,15551151621,488401361]
+private def vx19:Vec:=![1032521225875,87647904617,15551151903,488401154]
+private def vx20:Vec:=![1032521234471,87647904617,15551151903,488400647]
+private def vx21:Vec:=![1032521238893,87647904617,15551151904,488401154]
+private def vx22:Vec:=![1032521231060,87647904617,15551151904,488401154]
+private def vx23:Vec:=![1032521344331,87647904617,15551151903,488401234]
+private def vx24:Vec:=![1032521267966,87647904617,15551151904,488401239]
+private def vx25:Vec:=![0,0,0,1504443913]
+private def vx26:Vec:=![133681522815,37361075810,0,333890205]
+private def vx27:Vec:=![1032521267966,87647904617,15551151520,488400352]
+private def vx28:Vec:=![1416134715,21031497789,0,283057177]
+private def vx29:Vec:=![718212132174,77543387789,14326504858,532028408]
+private def vx30:Vec:=![0,15915512977,0,297389453]
+private def vx31:Vec:=![718212127114,77543387789,14326504858,532028409]
+private def vx32:Vec:=![718212132174,77543387789,14326504401,532028191]
+private def vx33:Vec:=![718212139531,77543387789,14326504495,532028672]
+private def vx34:Vec:=![136230175122,26071585324,0,174097107]
+private def vx35:Vec:=![1807852646607,105928267619,18080706584,417307301]
+private def vx36:Vec:=![1807852646607,105928267619,18080706582,417306539]
+private def vx37:Vec:=![1807852646606,105928267619,18080706583,417306554]
+private def vx38:Vec:=![1807852646607,105928267619,18080706583,417307429]
+private def vx39:Vec:=![1807852646606,105928267619,18080706583,417306922]
+private def vx40:Vec:=![718212128782,77543387789,14326504489,532028409]
+private def vx41:Vec:=![718212132174,77543387789,14326504429,532028776]
+private def vx42:Vec:=![718212193436,77543387789,14326504607,532028974]
+private def vx43:Vec:=![718212128718,77543387789,14326504650,532028568]
+private def vx44:Vec:=![0,361068772691,0,0]
+private def vx45:Vec:=![24319682783795,223613574594,0,0]
+private def vx46:Vec:=![585363813137,51513487353,11046669220,249721464]
+private def vx47:Vec:=![1582229779037,95737736321,16617081490,456014154]
+private def vx48:Vec:=![1963380459038,95737736321,16617081490,456014154]
+private def vx49:Vec:=![195455276147,63064012932,0,525739630]
+private def vx50:Vec:=![718212133858,77543387789,14326504433,532028453]
+private def vx51:Vec:=![52830326375,0,0,0]
+private def vx52:Vec:=![718212133859,77543387789,14326504506,532028819]
+private def vx53:Vec:=![718212133858,77543387789,14326504446,532028454]
+private def vx54:Vec:=![585363813137,51513487353,11046669221,249721464]
+private def vx55:Vec:=![1338519965038,95737744307,16617081460,456013298]
+private def vx56:Vec:=![0,0,0,3328]
+private def vx57:Vec:=![0,0,0,1388343873]
+private def vx58:Vec:=![15021219562310,0,0,0]
+private def vx59:Vec:=![635935335964,51513251478,12004901499,249721277]
+private def vx60:Vec:=![24282261553196,0,0,0]
+private def vx61:Vec:=![1240277826965,87647904617,15551151904,488401234]
+private def vx62:Vec:=![1211761180967,87647904617,15551151904,488401234]
+private def vx63:Vec:=![575806903350,0,8297567832,0]
+private def vx64:Vec:=![151524193602,37121422081,0,373270624]
+private def vx65:Vec:=![24237805783349,0,0,0]
+private def vx66:Vec:=![635935335964,51513247379,12004901819,249721244]
+private def vx67:Vec:=![308363763000,33952894410,2414065640,317616893]
+private def vx68:Vec:=![24615451164691,188342189533,0,0]
+private def vx69:Vec:=![17700784218660,0,0,0]
+private def vx70:Vec:=![2931087252771,475619925920,117644120958,0]
+private def vx71:Vec:=![1023401594641,52743908790,5042928470,238468906]
+private def vx72:Vec:=![718212176877,77543387789,14326504396,532029230]
+private def rt0:Nat×Nat:=(170456489,1529432)
+private def rt1:Nat×Nat:=(146945252,1797921)
+private def rt2:Nat×Nat:=(202924386,1260521)
+private def rt3:Nat×Nat:=(129133709,2066143)
+private def rt4:Nat×Nat:=(93120600,2924548)
+private def rt5:Nat×Nat:=(85787400,3185793)
+private def rt6:Nat×Nat:=(250671290,990891)
+private def rt7:Nat×Nat:=(99503400,2730614)
+private def rt8:Nat×Nat:=(57330238,4835516)
+private def rt9:Nat×Nat:=(108267600,2498837)
+private def rt10:Nat×Nat:=(80603135,3397230)
+private def rt11:Nat×Nat:=(72982039,3770144)
+private def rt12:Nat×Nat:=(115173309,2334183)
+private def rt13:Nat×Nat:=(54700749,5073695)
+private def rt14:Nat×Nat:=(60063227,4609874)
+private def rt15:Nat×Nat:=(87236519,3128345)
+private def rt16:Nat×Nat:=(103936890,2602094)
+private def rt17:Nat×Nat:=(55343022,5010828)
+private def rt18:Nat×Nat:=(52610033,5278340)
+private def rt19:Nat×Nat:=(76052258,3611778)
+private def rt20:Nat×Nat:=(57426661,4827010)
+private def rt21:Nat×Nat:=(50134267,5545839)
+private def rt22:Nat×Nat:=(54950895,5049210)
+private def rt23:Nat×Nat:=(83849937,3264811)
+private def rt24:Nat×Nat:=(73947473,3717442)
+private def rt25:Nat×Nat:=(87689786,3112646)
+private def rt26:Nat×Nat:=(77487858,3543679)
+private def rt27:Nat×Nat:=(54839195,5060144)
+private def rt28:Nat×Nat:=(46897133,5941121)
+private def rt29:Nat×Nat:=(107666592,2513166)
+private def rt30:Nat×Nat:=(59109266,4685293)
+private def rt31:Nat×Nat:=(96344795,2822176)
+private def rt32:Nat×Nat:=(94698056,2869912)
+private def rt33:Nat×Nat:=(106514685,2540632)
+private def rt34:Nat×Nat:=(55061675,5038367)
+private def rt35:Nat×Nat:=(47119614,5912224)
+private def rt36:Nat×Nat:=(98126691,2770522)
+private def rt37:Nat×Nat:=(113565841,2372510)
+private def rt38:Nat×Nat:=(114707781,2345282)
+private def rt39:Nat×Nat:=(113815575,2366555)
+private def rt40:Nat×Nat:=(120343851,2234908)
+private def rt41:Nat×Nat:=(327800896,719879)
+private def rt42:Nat×Nat:=(113599186,2371715)
+private def rt43:Nat×Nat:=(113637495,2370801)
+private def rt44:Nat×Nat:=(66261519,4164546)
+private def rt45:Nat×Nat:=(71335542,3860023)
+private def rt46:Nat×Nat:=(58252131,4754187)
+private def rt47:Nat×Nat:=(81180681,3373675)
+private def rt48:Nat×Nat:=(101381676,2676166)
+private def rt49:Nat×Nat:=(125561559,2134728)
+private def rt50:Nat×Nat:=(60270430,4593493)
+private def rt51:Nat×Nat:=(104949426,2577952)
+private def rt52:Nat×Nat:=(86967603,3137659)
+private def rt53:Nat×Nat:=(201781705,1269985)
+private def rt54:Nat×Nat:=(119124712,2258316)
+private def rt55:Nat×Nat:=(107760627,2510924)
+private def rt56:Nat×Nat:=(54817941,5062224)
+private def rt57:Nat×Nat:=(111933515,2411429)
+private def rt58:Nat×Nat:=(126889145,2109238)
+private def rt59:Nat×Nat:=(127225223,2102786)
+private def rt60:Nat×Nat:=(113835247,2366086)
+private def rt61:Nat×Nat:=(127171820,2103811)
+private def rt62:Nat×Nat:=(142806635,1860244)
+private def rt63:Nat×Nat:=(42192205,6615745)
+private def rt64:Nat×Nat:=(79303505,3457554)
+private def rt65:Nat×Nat:=(53838460,5158098)
+private def rt66:Nat×Nat:=(73088256,3764346)
+private def rt67:Nat×Nat:=(47008833,5926613)
+private def rt68:Nat×Nat:=(122454652,2194381)
+private def rt69:Nat×Nat:=(113566017,2372505)
+private def rt70:Nat×Nat:=(178748801,1460752)
+private def rt71:Nat×Nat:=(66810429,4130380)
+private def rt72:Nat×Nat:=(123791723,2168709)
+private def rt73:Nat×Nat:=(143094502,1855909)
+private def rt74:Nat×Nat:=(89626866,3045554)
+private def rt75:Nat×Nat:=(78194142,3510177)
+private def rt76:Nat×Nat:=(81940337,3342693)
+private def rt77:Nat×Nat:=(59909504,4622027)
+private def rt78:Nat×Nat:=(87975409,3102753)
+private def rt79:Nat×Nat:=(68112058,4049362)
+private def rt80:Nat×Nat:=(121548886,2211771)
+private def rt81:Nat×Nat:=(121549024,2211769)
+private def rt82:Nat×Nat:=(113599324,2371711)
+private def rt83:Nat×Nat:=(65477182,4214042)
+private def rt84:Nat×Nat:=(86212632,3168450)
+private def rt85:Nat×Nat:=(99404472,2733481)
+private def rt86:Nat×Nat:=(123856055,2167474)
+private def rt87:Nat×Nat:=(75998061,3614348)
+private def rt88:Nat×Nat:=(45247868,6162028)
+private def rt89:Nat×Nat:=(60159650,4602251)
+private def rt90:Nat×Nat:=(69359666,3971707)
+private def rt91:Nat×Nat:=(132917560,2009162)
+private def rt92:Nat×Nat:=(126945615,2108154)
+private def rt93:Nat×Nat:=(51912919,5353661)
+private def rt94:Nat×Nat:=(127107488,2105046)
+private def rt95:Nat×Nat:=(123766744,2169188)
+private def rt96:Nat×Nat:=(123840401,2167774)
+private def rt97:Nat×Nat:=(113520056,2373601)
+private def rt98:Nat×Nat:=(137311173,1942999)
+private def rt99:Nat×Nat:=(42575870,6556766)
+private def rt100:Nat×Nat:=(84830077,3224837)
+private def rt101:Nat×Nat:=(123573380,2172901)
+private def rt102:Nat×Nat:=(144404925,1836176)
+private def rt103:Nat×Nat:=(113637688,2370797)
+private def rt104:Nat×Nat:=(140733199,1891468)
+private def rt105:Nat×Nat:=(113637633,2370798)
+private def rt106:Nat×Nat:=(57006880,4864043)
+private def rt107:Nat×Nat:=(44277046,6299450)
+private def rt108:Nat×Nat:=(85495456,3197699)
+private def rt109:Nat×Nat:=(59851940,4626578)
+private def rt110:Nat×Nat:=(161410423,1632735)
+private def rt111:Nat×Nat:=(44006732,6337714)
+private def rt112:Nat×Nat:=(85389729,3202011)
+private def rt113:Nat×Nat:=(58870247,4704189)
+private def rt114:Nat×Nat:=(161512265,1631572)
+private def rt115:Nat×Nat:=(43681091,6386865)
+private def rt116:Nat×Nat:=(85262361,3207206)
+private def rt117:Nat×Nat:=(41238842,6774385)
+private def rt118:Nat×Nat:=(43089250,6477846)
+private def rt119:Nat×Nat:=(71038897,3876217)
+private def rt120:Nat×Nat:=(57314961,4836864)
+private def rt121:Nat×Nat:=(66676457,4138719)
+private def rt122:Nat×Nat:=(87458230,3120666)
+private def rt123:Nat×Nat:=(114007340,2361983)
+private def rt124:Nat×Nat:=(107347440,2520776)
+private def rt125:Nat×Nat:=(107838685,2509063)
+private def rt126:Nat×Nat:=(220407716,1161792)
+private def rt127:Nat×Nat:=(62759741,4405350)
+private def rt128:Nat×Nat:=(87786368,3109301)
+private def rt129:Nat×Nat:=(78709768,3485718)
+private def rt130:Nat×Nat:=(128325126,2081667)
+private def rt131:Nat×Nat:=(128325264,2081665)
+private def rt132:Nat×Nat:=(113520194,2373598)
+private def rt133:Nat×Nat:=(161457816,1632193)
+private def rt134:Nat×Nat:=(95573626,2844531)
+private def rt135:Nat×Nat:=(94205547,2886970)
+private def rt136:Nat×Nat:=(199284291,1290670)
+private def rt137:Nat×Nat:=(187507789,1388207)
+private def rt138:Nat×Nat:=(106819167,2533372)
+private def rt139:Nat×Nat:=(128249983,2083110)
+private def rt140:Nat×Nat:=(88226231,3094066)
+private def rt141:Nat×Nat:=(121677108,2209309)
+private def rt142:Nat×Nat:=(113929282,2363844)
+private def rt143:Nat×Nat:=(189118390,1374867)
+private def rt144:Nat×Nat:=(60006644,4614347)
+private def rt145:Nat×Nat:=(48869693,5695962)
+private def rt146:Nat×Nat:=(156343198,1690600)
+private def rt147:Nat×Nat:=(43817006,6365971)
+private def rt148:Nat×Nat:=(108001094,2505191)
+private def rt149:Nat×Nat:=(112697047,2393224)
+private def rt150:Nat×Nat:=(126992142,2107261)
+private def rt151:Nat×Nat:=(159090413,1659228)
+private def rt152:Nat×Nat:=(51798125,5366064)
+private def rt153:Nat×Nat:=(128314315,2081875)
+private def rt154:Nat×Nat:=(91890137,2967165)
+private def rt155:Nat×Nat:=(52342175,5307281)
+private def rt156:Nat×Nat:=(44400114,6282030)
+private def rt157:Nat×Nat:=(42639026,6547057)
+private def rt158:Nat×Nat:=(44489433,6269386)
+private def rt159:Nat×Nat:=(56715303,4889766)
+private def rt160:Nat×Nat:=(118711525,2266249)
+private def rt161:Nat×Nat:=(132069125,2021939)
+private def rt162:Nat×Nat:=(119030677,2260121)
+private def rt163:Nat×Nat:=(121972019,2203647)
+private def rt164:Nat×Nat:=(132122528,2021134)
+private def rt165:Nat×Nat:=(79262130,3459516)
+private def rt166:Nat×Nat:=(111933653,2411426)
+private def rt167:Nat×Nat:=(127294618,2101453)
+private def rt168:Nat×Nat:=(116426073,2310129)
+private def rt169:Nat×Nat:=(72439080,3799783)
+private def rt170:Nat×Nat:=(57537441,4817237)
+private def rt171:Nat×Nat:=(78877048,3477783)
+private def rt172:Nat×Nat:=(83804456,3266666)
+private def rt173:Nat×Nat:=(68598562,4019081)
+private def rt174:Nat×Nat:=(62886244,4396445)
+private def rt175:Nat×Nat:=(179513002,1454423)
+private def rt176:Nat×Nat:=(53815573,5160339)
+private def rt177:Nat×Nat:=(97396616,2791686)
+private def rt178:Nat×Nat:=(101623336,2669160)
+private def rt179:Nat×Nat:=(120631843,2229379)
+private def rt180:Nat×Nat:=(180163399,1449036)
+private def rt181:Nat×Nat:=(121922369,2204600)
+private def rt182:Nat×Nat:=(170409859,1529964)
+private def rt183:Nat×Nat:=(97530162,2787814)
+private def rt184:Nat×Nat:=(153025573,1728486)
+private def rt185:Nat×Nat:=(156631110,1687313)
+private def rt186:Nat×Nat:=(128031640,2087302)
+private def rt187:Nat×Nat:=(139838443,1904942)
+private def rt188:Nat×Nat:=(191000869,1359276)
+private def rt189:Nat×Nat:=(70985427,3879135)
+private def rt190:Nat×Nat:=(158101821,1670518)
+private def rt191:Nat×Nat:=(171662053,1519447)
+private def rt192:Nat×Nat:=(105131842,2573603)
+private def rt193:Nat×Nat:=(125519498,2135536)
+private def rt194:Nat×Nat:=(78816021,3480678)
+private def rt195:Nat×Nat:=(89431776,3052311)
+private def rt196:Nat×Nat:=(104336375,2592569)
+private def rt197:Nat×Nat:=(115880741,2320600)
+private def rt198:Nat×Nat:=(93996495,2894211)
+private def rt199:Nat×Nat:=(137995298,1932697)
+private def rt200:Nat×Nat:=(132997272,2007962)
+private def rt201:Nat×Nat:=(181062026,1441593)
+private def rt202:Nat×Nat:=(92196762,2956545)
+private def rt203:Nat×Nat:=(75402597,3642595)
+private def rt204:Nat×Nat:=(45518182,6123764)
+private def rt205:Nat×Nat:=(87384708,3123212)
+private def rt206:Nat×Nat:=(60772188,4553824)
+private def rt207:Nat×Nat:=(103083422,2626835)
+private def rt208:Nat×Nat:=(154721023,1709125)
+private def rt209:Nat×Nat:=(87278981,3126874)
+private def rt210:Nat×Nat:=(107631182,2514011)
+private def rt211:Nat×Nat:=(48670605,5719596)
+private def rt212:Nat×Nat:=(83184534,3291949)
+private def rt213:Nat×Nat:=(46736360,5962002)
+private def rt214:Nat×Nat:=(123017123,2183581)
+private def rt215:Nat×Nat:=(60767639,4554184)
+private def rt216:Nat×Nat:=(90801279,3004878)
+private def rt217:Nat×Nat:=(107200395,2524282)
+private def rt218:Nat×Nat:=(68271628,4039430)
+private def rt219:Nat×Nat:=(76429002,3593907)
+private def rt220:Nat×Nat:=(88391960,3088326)
+private def rt221:Nat×Nat:=(145267610,1823185)
+private def rt222:Nat×Nat:=(89114795,3063290)
+private def rt223:Nat×Nat:=(180299578,1447908)
+private def rt224:Nat×Nat:=(58375516,4743302)
+private def rt225:Nat×Nat:=(244206889,1027396)
+private def rt226:Nat×Nat:=(44922227,6208123)
+private def rt227:Nat×Nat:=(164798855,1594040)
+private def rt228:Nat×Nat:=(61759603,4475760)
+private def rt229:Nat×Nat:=(81848088,3346455)
+private def rt230:Nat×Nat:=(56837733,4878965)
+private def rt231:Nat×Nat:=(131786450,2026195)
+private def rt232:Nat×Nat:=(145534522,1819165)
+private def rt233:Nat×Nat:=(95161493,2856478)
+private def rt234:Nat×Nat:=(119883215,2243752)
+private def rt235:Nat×Nat:=(132634885,2013419)
+private def rt236:Nat×Nat:=(119883353,2243750)
+private def rt237:Nat×Nat:=(172756653,1510381)
+private def rt238:Nat×Nat:=(136205021,1959657)
+private def rt239:Nat×Nat:=(103459629,2615929)
+private def rt240:Nat×Nat:=(102342814,2648304)
+private def rt241:Nat×Nat:=(43097224,6476620)
+private def rt242:Nat×Nat:=(85033994,3216520)
+private def rt243:Nat×Nat:=(148187903,1783731)
+private def rt244:Nat×Nat:=(162085644,1625024)
+private def rt245:Nat×Nat:=(99784279,2722471)
+private def rt246:Nat×Nat:=(86719329,3147785)
+private def rt247:Nat×Nat:=(195103137,1325300)
+private def rt248:Nat×Nat:=(123676377,2170923)
+private def rt249:Nat×Nat:=(113566033,2372505)
+private def rt250:Nat×Nat:=(234250528,1083620)
+private def rt251:Nat×Nat:=(110810535,2438205)
+private def rt252:Nat×Nat:=(115619379,2325618)
+private def rt253:Nat×Nat:=(68835227,4004350)
+private def rt254:Nat×Nat:=(87749088,3110592)
+private def rt255:Nat×Nat:=(109504687,2469340)
+private def rt256:Nat×Nat:=(111411634,2423873)
+private def rt257:Nat×Nat:=(94526221,2875864)
+private def rt258:Nat×Nat:=(121587195,2211036)
+private def rt259:Nat×Nat:=(121587333,2211033)
+private def rt260:Nat×Nat:=(128442565,2079413)
+private def rt261:Nat×Nat:=(128442703,2079410)
+private def rt262:Nat×Nat:=(121021840,2221891)
+private def rt263:Nat×Nat:=(95713588,2840474)
+private def rt264:Nat×Nat:=(112340537,2401725)
+private def rt265:Nat×Nat:=(112340748,2401720)
+private def rt266:Nat×Nat:=(121060150,2221155)
+private def rt267:Nat×Nat:=(121060342,2221151)
+private def rt268:Nat×Nat:=(161793055,1628365)
+private def rt269:Nat×Nat:=(171043698,1524569)
+private def rt270:Nat×Nat:=(186852020,1393638)
+private def rt271:Nat×Nat:=(69549827,3959871)
+private def rt272:Nat×Nat:=(113516095,2373696)
+private def rt273:Nat×Nat:=(83641544,3273310)
+private def rt274:Nat×Nat:=(107497990,2517186)
+private def rt275:Nat×Nat:=(116493732,2308830)
+private def rt276:Nat×Nat:=(60086210,4608057)
+private def rt277:Nat×Nat:=(111933707,2411425)
+private def rt278:Nat×Nat:=(65587307,4206511)
+private def rt279:Nat×Nat:=(45821642,6080808)
+private def rt280:Nat×Nat:=(143365669,1851826)
+private def rt281:Nat×Nat:=(113599378,2371710)
+private def rt282:Nat×Nat:=(172816771,1509883)
+private def rt283:Nat×Nat:=(124769989,2149926)
+private def rt284:Nat×Nat:=(68708705,4012225)
+private def rt285:Nat×Nat:=(169310946,1542514)
+private def rt286:Nat×Nat:=(177730849,1469183)
+private def rt287:Nat×Nat:=(80990837,3381417)
+private def rt288:Nat×Nat:=(126738585,2112129)
+private def rt289:Nat×Nat:=(137589825,1938803)
+private def rt290:Nat×Nat:=(126738723,2112126)
+private def rt291:Nat×Nat:=(95765507,2838969)
+private def rt292:Nat×Nat:=(90339788,3020862)
+private def rt293:Nat×Nat:=(84455813,3240101)
+private def rt294:Nat×Nat:=(161345349,1633478)
+private def rt295:Nat×Nat:=(121469756,2213291)
+private def rt296:Nat×Nat:=(121469894,2213288)
+private def rt297:Nat×Nat:=(47578034,5852684)
+private def rt298:Nat×Nat:=(128404256,2080148)
+private def rt299:Nat×Nat:=(128404394,2080145)
+private def rt300:Nat×Nat:=(81848108,3346454)
+private def rt301:Nat×Nat:=(121022033,2221887)
+private def rt302:Nat×Nat:=(98446995,2761237)
+private def rt303:Nat×Nat:=(167454098,1563718)
+private def rt304:Nat×Nat:=(91335014,2986392)
+private def rt305:Nat×Nat:=(112991302,2386209)
+private def rt306:Nat×Nat:=(85077144,3214760)
+private def rt307:Nat×Nat:=(127159123,2104055)
+private def rt308:Nat×Nat:=(115660304,2324832)
+private def rt309:Nat×Nat:=(155262284,1702944)
+private def rt310:Nat×Nat:=(87151613,3131286)
+private def rt311:Nat×Nat:=(101664903,2667955)
+private def rt312:Nat×Nat:=(242822054,1035216)
+private def rt313:Nat×Nat:=(97390900,2791851)
+private def rt314:Nat×Nat:=(74203335,3703475)
+private def rt315:Nat×Nat:=(184672963,1411686)
+private def rt316:Nat×Nat:=(44338360,6290771)
+private def rt317:Nat×Nat:=(141502302,1879886)
+private def rt318:Nat×Nat:=(128367718,2080850)
+private def rt319:Nat×Nat:=(138971971,1917990)
+private def rt320:Nat×Nat:=(123909458,2166448)
+private def rt321:Nat×Nat:=(160175614,1646836)
+private def rt322:Nat×Nat:=(58339512,4746479)
+private def rt323:Nat×Nat:=(58033105,4773510)
+private def rt324:Nat×Nat:=(101057510,2685563)
+private def rt325:Nat×Nat:=(202249824,1266108)
+private def rt326:Nat×Nat:=(83479463,3279920)
+private def rt327:Nat×Nat:=(55557339,4991921)
+private def rt328:Nat×Nat:=(56542007,4905054)
+private def rt329:Nat×Nat:=(91126596,2993611)
+private def rt330:Nat×Nat:=(55553777,4992235)
+private def rt331:Nat×Nat:=(37711617,7418105)
+private def rt332:Nat×Nat:=(39562025,7066885)
+private def rt333:Nat×Nat:=(45305498,6153870)
+private def rt334:Nat×Nat:=(119250878,2255893)
+private def rt335:Nat×Nat:=(89977411,3033413)
+private def rt336:Nat×Nat:=(92717050,2938525)
+private def rt337:Nat×Nat:=(59411482,4661400)
+private def rt338:Nat×Nat:=(61777549,4474497)
+private def rt339:Nat×Nat:=(86965896,3137729)
+private def rt340:Nat×Nat:=(86081074,3173815)
+private def rt341:Nat×Nat:=(147953500,1786408)
+private def rt342:Nat×Nat:=(152879578,1730154)
+private def rt343:Nat×Nat:=(60375270,4585204)
+private def rt344:Nat×Nat:=(188139609,1382974)
+private def rt345:Nat×Nat:=(80634411,3395954)
+private def rt346:Nat×Nat:=(182387662,1430614)
+private def rt347:Nat×Nat:=(84399589,3242394)
+private def rt348:Nat×Nat:=(85225005,3208730)
+private def rt349:Nat×Nat:=(129879513,2054912)
+private def rt350:Nat×Nat:=(112697185,2393221)
+private def rt351:Nat×Nat:=(44628313,6249728)
+private def rt352:Nat×Nat:=(85632847,3192096)
+private def rt353:Nat×Nat:=(74497125,3687438)
+private def rt354:Nat×Nat:=(78057938,3516638)
+private def rt355:Nat×Nat:=(138440770,1925989)
+private def rt356:Nat×Nat:=(74715698,3675506)
+private def rt357:Nat×Nat:=(73627660,3734900)
+private def rt358:Nat×Nat:=(78444288,3498311)
+private def rt359:Nat×Nat:=(67511672,4086732)
+private def rt360:Nat×Nat:=(78174092,3511128)
+private def rt361:Nat×Nat:=(82990720,3299853)
+private def rt362:Nat×Nat:=(137872500,1934547)
+private def rt363:Nat×Nat:=(156343159,1690601)
+private def rt364:Nat×Nat:=(149528529,1768421)
+private def rt365:Nat×Nat:=(99223056,2738740)
+private def rt366:Nat×Nat:=(115544108,2327063)
+private def rt367:Nat×Nat:=(84993036,3218190)
+private def rt368:Nat×Nat:=(89809664,3039223)
+private def rt369:Nat×Nat:=(79963715,3426236)
+private def rt370:Nat×Nat:=(82098736,3336232)
+private def rt371:Nat×Nat:=(106199550,2548145)
+private def rt372:Nat×Nat:=(83687513,3271435)
+private def rt373:Nat×Nat:=(207088185,1237008)
+private def rt374:Nat×Nat:=(133030864,2007456)
+private def rt375:Nat×Nat:=(130289170,2048743)
+private def rt376:Nat×Nat:=(123881067,2166993)
+private def rt377:Nat×Nat:=(133210813,2004746)
+private def rt378:Nat×Nat:=(263155332,947026)
+private def rt379:Nat×Nat:=(128134637,2085325)
+private def rt380:Nat×Nat:=(125044292,2144659)
+private def rt381:Nat×Nat:=(244740579,1024382)
+private def rt382:Nat×Nat:=(210691599,1216659)
+private def rt383:Nat×Nat:=(189587768,1370980)
+private def rt384:Nat×Nat:=(108620962,2490411)
+private def rt385:Nat×Nat:=(82305141,3327814)
+private def rt386:Nat×Nat:=(130289141,2048743)
+private def rt387:Nat×Nat:=(144860410,1829317)
+private def rt388:Nat×Nat:=(94136084,2889376)
+private def rt389:Nat×Nat:=(109649291,2465893)
+private def rt390:Nat×Nat:=(174436514,1496468)
+private def rt391:Nat×Nat:=(94687371,2870282)
+private def rt392:Nat×Nat:=(105962612,2553795)
+private def rt393:Nat×Nat:=(118754111,2265431)
+private def rt394:Nat×Nat:=(133456112,2001052)
+private def rt395:Nat×Nat:=(111933691,2411425)
+private def rt396:Nat×Nat:=(131753181,2026696)
+private def rt397:Nat×Nat:=(47357941,5881270)
+private def rt398:Nat×Nat:=(124653217,2152168)
+private def rt399:Nat×Nat:=(208055886,1231543)
+private def rt400:Nat×Nat:=(163740922,1606121)
+private def rt401:Nat×Nat:=(180757050,1444119)
+private def rt402:Nat×Nat:=(133040358,2007313)
+private def rt403:Nat×Nat:=(44034038,6333849)
+private def rt404:Nat×Nat:=(152816647,1730872)
+private def rt405:Nat×Nat:=(165574203,1585186)
+private def rt406:Nat×Nat:=(139824599,1905150)
+private def rt407:Nat×Nat:=(98759997,2752163)
+private def rt408:Nat×Nat:=(155062124,1705230)
+private def rt409:Nat×Nat:=(109228229,2475932)
+private def rt410:Nat×Nat:=(185158283,1407666)
+private def rt411:Nat×Nat:=(164465451,1597847)
+private def rt412:Nat×Nat:=(212934959,1203991)
+private def rt413:Nat×Nat:=(185950406,1401106)
+private def rt414:Nat×Nat:=(143987822,1842457)
+private def rt415:Nat×Nat:=(122545389,2192638)
+private def rt416:Nat×Nat:=(63207591,4373822)
+private def rt417:Nat×Nat:=(92874184,2933083)
+private def rt418:Nat×Nat:=(165454874,1586549)
+private def rt419:Nat×Nat:=(119498681,2251135)
+private def rt420:Nat×Nat:=(111311161,2426268)
+private def rt421:Nat×Nat:=(61248885,4516137)
+private def rt422:Nat×Nat:=(78065862,3516262)
+private def rt423:Nat×Nat:=(76445605,3593119)
+private def rt424:Nat×Nat:=(65248723,4230126)
+private def rt425:Nat×Nat:=(61542040,4492960)
+private def rt426:Nat×Nat:=(82971976,3300618)
+private def rt427:Nat×Nat:=(70784794,3890088)
+private def rt428:Nat×Nat:=(124137728,2162066)
+private def rt429:Nat×Nat:=(123878738,2167038)
+private def rt430:Nat×Nat:=(124244942,2160007)
+private def rt431:Nat×Nat:=(131889447,2024644)
+private def rt432:Nat×Nat:=(46410719,6004297)
+private def rt433:Nat×Nat:=(132004793,2022907)
+private def rt434:Nat×Nat:=(122159987,2200038)
+private def rt435:Nat×Nat:=(155163640,1704071)
+private def rt436:Nat×Nat:=(184937837,1409492)
+private def rt437:Nat×Nat:=(110202672,2452698)
+private def rt438:Nat×Nat:=(142287388,1868063)
+private def rt439:Nat×Nat:=(120646747,2229092)
+private def rt440:Nat×Nat:=(132737882,2011868)
+private def rt441:Nat×Nat:=(120646885,2229090)
+private def rt442:Nat×Nat:=(170389250,1530200)
+private def rt443:Nat×Nat:=(147921663,1786771)
+private def rt444:Nat×Nat:=(132853228,2010131)
+private def rt445:Nat×Nat:=(137808168,1935515)
+private def rt446:Nat×Nat:=(61421885,4502460)
+private def rt447:Nat×Nat:=(123517444,2173975)
+private def rt448:Nat×Nat:=(128022754,2087473)
+private def rt449:Nat×Nat:=(106347514,2544617)
+private def rt450:Nat×Nat:=(86923246,3139468)
+private def rt451:Nat×Nat:=(224130916,1140766)
+private def rt452:Nat×Nat:=(188894684,1376720)
+private def rt453:Nat×Nat:=(162037648,1625572)
+private def rt454:Nat×Nat:=(118796582,2264616)
+private def rt455:Nat×Nat:=(121522427,2212279)
+private def rt456:Nat×Nat:=(137197124,1944717)
+private def rt457:Nat×Nat:=(112538712,2397000)
+private def rt458:Nat×Nat:=(153270167,1725693)
+private def rt459:Nat×Nat:=(188487385,1380094)
+private def rt460:Nat×Nat:=(187336659,1389624)
+private def rt461:Nat×Nat:=(68835210,4004351)
+private def rt462:Nat×Nat:=(156631071,1687313)
+private def rt463:Nat×Nat:=(165087215,1590747)
+private def rt464:Nat×Nat:=(192739923,1344873)
+private def rt465:Nat×Nat:=(215778519,1187933)
+private def rt466:Nat×Nat:=(173165112,1506998)
+private def rt467:Nat×Nat:=(97933907,2776110)
+private def rt468:Nat×Nat:=(101565900,2670825)
+private def rt469:Nat×Nat:=(103378838,2618271)
+private def rt470:Nat×Nat:=(111173973,2429539)
+private def rt471:Nat×Nat:=(94415112,2879712)
+private def rt472:Nat×Nat:=(48698290,5716310)
+private def rt473:Nat×Nat:=(123606285,2172269)
+private def rt474:Nat×Nat:=(98512443,2759340)
+private def rt475:Nat×Nat:=(139916231,1903770)
+private def rt476:Nat×Nat:=(50811651,5472650)
+private def rt477:Nat×Nat:=(189546370,1371323)
+private def rt478:Nat×Nat:=(169177296,1544040)
+private def rt479:Nat×Nat:=(103704696,2608825)
+private def rt480:Nat×Nat:=(82733090,3310361)
+private def rt481:Nat×Nat:=(65713830,4198636)
+private def rt482:Nat×Nat:=(182554578,1429231)
+private def rt483:Nat×Nat:=(159668909,1652622)
+private def rt484:Nat×Nat:=(217791452,1176566)
+private def rt485:Nat×Nat:=(172062018,1516134)
+private def rt486:Nat×Nat:=(113666645,2370106)
+private def rt487:Nat×Nat:=(121382672,2214963)
+private def rt488:Nat×Nat:=(144834631,1829705)
+private def rt489:Nat×Nat:=(62607874,4416042)
+private def rt490:Nat×Nat:=(138388999,1926769)
+private def rt491:Nat×Nat:=(112697239,2393220)
+private def rt492:Nat×Nat:=(127721577,2093256)
+private def rt493:Nat×Nat:=(128497851,2078351)
+private def rt494:Nat×Nat:=(127497262,2097562)
+private def rt495:Nat×Nat:=(108114378,2502490)
+private def rt496:Nat×Nat:=(181245478,1440074)
+private def rt497:Nat×Nat:=(48695011,5716699)
+private def rt498:Nat×Nat:=(112131267,2406714)
+private def rt499:Nat×Nat:=(61565655,4491094)
+private def rt500:Nat×Nat:=(54340444,5108963)
+private def rt501:Nat×Nat:=(64556684,4278845)
+private def rt502:Nat×Nat:=(127594950,2095687)
+private def rt503:Nat×Nat:=(116472368,2309241)
+private def rt504:Nat×Nat:=(129137463,2066086)
+private def rt505:Nat×Nat:=(127536871,2096802)
+private def rt506:Nat×Nat:=(136027088,1962336)
+private def rt507:Nat×Nat:=(111011717,2433408)
+private def rt508:Nat×Nat:=(194270525,1332196)
+private def rt509:Nat×Nat:=(57258645,4841832)
+private def rt510:Nat×Nat:=(161926705,1626839)
+private def rt511:Nat×Nat:=(145178955,1824520)
+private def rt512:Nat×Nat:=(149321899,1770781)
+private def rt513:Nat×Nat:=(111011679,2433409)
+private def rt514:Nat×Nat:=(194270457,1332196)
+private def rt515:Nat×Nat:=(57258625,4841834)
+private def rt516:Nat×Nat:=(127453493,2098403)
+private def rt517:Nat×Nat:=(213364165,1201567)
+private def rt518:Nat×Nat:=(127194503,2103375)
+private def rt519:Nat×Nat:=(89160364,3061712)
+private def rt520:Nat×Nat:=(116099002,2316409)
+private def rt521:Nat×Nat:=(128791490,2072713)
+private def rt522:Nat×Nat:=(127560707,2096344)
+private def rt523:Nat×Nat:=(93425685,2913981)
+private def rt524:Nat×Nat:=(156936272,1683828)
+private def rt525:Nat×Nat:=(132691560,2012565)
+private def rt526:Nat×Nat:=(111452771,2422892)
+private def rt527:Nat×Nat:=(48187954,5776893)
+private def rt528:Nat×Nat:=(78945388,3474541)
+private def rt529:Nat×Nat:=(71070024,3874517)
+private def rt530:Nat×Nat:=(86120698,3172199)
+private def rt531:Nat×Nat:=(134096833,1991404)
+private def rt532:Nat×Nat:=(107793783,2510134)
+private def rt533:Nat×Nat:=(124906178,2147311)
+private def rt534:Nat×Nat:=(108329062,2497371)
+private def rt535:Nat×Nat:=(122545421,2192638)
+private def rt536:Nat×Nat:=(63207608,4373821)
+private def rt537:Nat×Nat:=(143825733,1844898)
+private def rt538:Nat×Nat:=(117459041,2290296)
+private def rt539:Nat×Nat:=(189197974,1374208)
+private def rt540:Nat×Nat:=(119475057,2251589)
+private def rt541:Nat×Nat:=(60316664,4589837)
+private def rt542:Nat×Nat:=(123085160,2182275)
+private def rt543:Nat×Nat:=(125719121,2131703)
+private def rt544:Nat×Nat:=(127502117,2097469)
+private def rt545:Nat×Nat:=(137692822,1937252)
+private def rt546:Nat×Nat:=(127502255,2097467)
+private def rt547:Nat×Nat:=(180132726,1449290)
+private def rt548:Nat×Nat:=(174929215,1492387)
+private def rt549:Nat×Nat:=(273208433,911702)
+private def rt550:Nat×Nat:=(104503268,2588590)
+private def rt551:Nat×Nat:=(262595681,948992)
+private def rt552:Nat×Nat:=(90572986,3012785)
+private def rt553:Nat×Nat:=(49859103,5578505)
+private def rt554:Nat×Nat:=(143238054,1853748)
+private def rt555:Nat×Nat:=(89591669,3046773)
+private def rt556:Nat×Nat:=(63209522,4373686)
+private def rt557:Nat×Nat:=(61923256,4464239)
+private def rt558:Nat×Nat:=(147126714,1795849)
+private def rt559:Nat×Nat:=(188254989,1382018)
+private def rt560:Nat×Nat:=(83474497,3280123)
+private def rt561:Nat×Nat:=(94784190,2867415)
+private def rt562:Nat×Nat:=(68708688,4012226)
+private def rt563:Nat×Nat:=(53689051,5172723)
+private def rt564:Nat×Nat:=(62759721,4405352)
+private def rt565:Nat×Nat:=(119356170,2253872)
+private def rt566:Nat×Nat:=(119356362,2253868)
+private def rt567:Nat×Nat:=(102572168,2641655)
+private def rt568:Nat×Nat:=(172007568,1516585)
+private def rt569:Nat×Nat:=(182940302,1426037)
+private def rt570:Nat×Nat:=(180602821,1445396)
+private def rt571:Nat×Nat:=(153159224,1726960)
+private def rt572:Nat×Nat:=(90042697,3031152)
+private def rt573:Nat×Nat:=(133456079,2001053)
+private def rt574:Nat×Nat:=(61750762,4476459)
+private def rt575:Nat×Nat:=(90673455,3009305)
+private def rt576:Nat×Nat:=(247253394,1010192)
+private def rt577:Nat×Nat:=(132432114,2016472)
+private def rt578:Nat×Nat:=(45432516,6135890)
+private def rt579:Nat×Nat:=(85947394,3179267)
+private def rt580:Nat×Nat:=(44121549,6321462)
+private def rt581:Nat×Nat:=(85434637,3200180)
+private def rt582:Nat×Nat:=(45975218,6060861)
+private def rt583:Nat×Nat:=(86159661,3170610)
+private def rt584:Nat×Nat:=(286398559,865355)
+private def rt585:Nat×Nat:=(39375475,7100385)
+private def rt586:Nat×Nat:=(44190017,6311770)
+private def rt587:Nat×Nat:=(73042051,3766868)
+private def rt588:Nat×Nat:=(56612667,4898820)
+private def rt589:Nat×Nat:=(88963057,3068546)
+private def rt590:Nat×Nat:=(41225883,6776541)
+private def rt591:Nat×Nat:=(45969765,6061570)
+private def rt592:Nat×Nat:=(74892458,3666793)
+private def rt593:Nat×Nat:=(45826852,6080131)
+private def rt594:Nat×Nat:=(120623159,2229545)
+private def rt595:Nat×Nat:=(143825749,1844898)
+private def rt596:Nat×Nat:=(59494686,4654822)
+private def rt597:Nat×Nat:=(87167741,3130727)
+private def rt598:Nat×Nat:=(62017840,4457580)
+private def rt599:Nat×Nat:=(123750539,2169500)
+private def rt600:Nat×Nat:=(129264913,2064167)
+private def rt601:Nat×Nat:=(123000723,2183896)
+private def rt602:Nat×Nat:=(272405663,914522)
+private def rt603:Nat×Nat:=(74816299,3670406)
+private def rt604:Nat×Nat:=(172644186,1511313)
+private def rt605:Nat×Nat:=(79853157,3431481)
+private def rt606:Nat×Nat:=(81945542,3342480)
+private def rt607:Nat×Nat:=(131267613,2034008)
+private def rt608:Nat×Nat:=(75291518,3647864)
+private def rt609:Nat×Nat:=(78985161,3472654)
+private def rt610:Nat×Nat:=(115383530,2330146)
+private def rt611:Nat×Nat:=(69175530,3983168)
+private def rt612:Nat×Nat:=(172811102,1509930)
+private def rt613:Nat×Nat:=(73946199,3717512)
+private def rt614:Nat×Nat:=(102842106,2633830)
+private def rt615:Nat×Nat:=(74001107,3714515)
+private def rt616:Nat×Nat:=(73646398,3733878)
+private def rt617:Nat×Nat:=(116719105,2304503)
+private def rt618:Nat×Nat:=(79546373,3446033)
+private def rt619:Nat×Nat:=(215676638,1188508)
+private def rt620:Nat×Nat:=(83531593,3277794)
+private def rt621:Nat×Nat:=(115548120,2326986)
+private def rt622:Nat×Nat:=(97098892,2800316)
+private def rt623:Nat×Nat:=(127404422,2099345)
+private def rt624:Nat×Nat:=(59017774,4692526)
+private def rt625:Nat×Nat:=(93602362,2907862)
+private def rt626:Nat×Nat:=(55558885,4991785)
+private def rt627:Nat×Nat:=(104091076,2598418)
+private def rt628:Nat×Nat:=(127542923,2096686)
+private def rt629:Nat×Nat:=(47921684,5808503)
+private def rt630:Nat×Nat:=(47615277,5847846)
+private def rt631:Nat×Nat:=(90639682,3010475)
+private def rt632:Nat×Nat:=(121677070,2209310)
+private def rt633:Nat×Nat:=(55863746,4964890)
+private def rt634:Nat×Nat:=(98581744,2757331)
+private def rt635:Nat×Nat:=(86079703,3173871)
+private def rt636:Nat×Nat:=(61747526,4476715)
+private def rt637:Nat×Nat:=(123644812,2171530)
+private def rt638:Nat×Nat:=(128701494,2074441)
+private def rt639:Nat×Nat:=(90350537,3020490)
+private def rt640:Nat×Nat:=(116073291,2316903)
+private def rt641:Nat×Nat:=(85104646,3213638)
+private def rt642:Nat×Nat:=(85068454,3215114)
+private def rt643:Nat×Nat:=(128803681,2072479)
+private def rt644:Nat×Nat:=(174049980,1499669)
+private def rt645:Nat×Nat:=(149120874,1773077)
+private def rt646:Nat×Nat:=(147240658,1794548)
+private def rt647:Nat×Nat:=(116831974,2302336)
+private def rt648:Nat×Nat:=(129459696,2061234)
+private def rt649:Nat×Nat:=(108379115,2496178)
+private def rt650:Nat×Nat:=(124279185,2159350)
+private def rt651:Nat×Nat:=(87802404,3108745)
+private def rt652:Nat×Nat:=(109614117,2466731)
+private def rt653:Nat×Nat:=(108294222,2498202)
+private def rt654:Nat×Nat:=(124221106,2160465)
+private def rt655:Nat×Nat:=(86182147,3169693)
+private def rt656:Nat×Nat:=(128595988,2076467)
+private def rt657:Nat×Nat:=(128336998,2081439)
+private def rt658:Nat×Nat:=(128703202,2074408)
+private def rt659:Nat×Nat:=(113808904,2366714)
+private def rt660:Nat×Nat:=(128376795,2080675)
+private def rt661:Nat×Nat:=(47389687,5877147)
+private def rt662:Nat×Nat:=(56900799,4873401)
+private def rt663:Nat×Nat:=(47095703,5915330)
+private def rt664:Nat×Nat:=(56099153,4944122)
+private def rt665:Nat×Nat:=(157668769,1675463)
+private def rt666:Nat×Nat:=(71727918,3838604)
+private def rt667:Nat×Nat:=(62954376,4391648)
+private def rt668:Nat×Nat:=(114149419,2358595)
+private def rt669:Nat×Nat:=(128224045,2083608)
+private def rt670:Nat×Nat:=(124037224,2163995)
+private def rt671:Nat×Nat:=(52205264,5322074)
+private def rt672:Nat×Nat:=(88596413,3081245)
+private def rt673:Nat×Nat:=(75359912,3644619)
+private def rt674:Nat×Nat:=(89371915,3054385)
+private def rt675:Nat×Nat:=(115387209,2330076)
+private def rt676:Nat×Nat:=(163494967,1608930)
+private def rt677:Nat×Nat:=(194761231,1328131)
+private def rt678:Nat×Nat:=(126485373,2116991)
+private def rt679:Nat×Nat:=(143726218,1846396)
+private def rt680:Nat×Nat:=(202474555,1264247)
+private def rt681:Nat×Nat:=(103664067,2610003)
+private def rt682:Nat×Nat:=(236125880,1073030)
+private def rt683:Nat×Nat:=(126896607,2109095)
+private def rt684:Nat×Nat:=(86141377,3171356)
+private def rt685:Nat×Nat:=(176241540,1481518)
+private def rt686:Nat×Nat:=(108172347,2501108)
+private def rt687:Nat×Nat:=(107802911,2509916)
+private def rt688:Nat×Nat:=(123884983,2166918)
+private def rt689:Nat×Nat:=(106726144,2535590)
+private def rt690:Nat×Nat:=(150603721,1756143)
+private def rt691:Nat×Nat:=(107935225,2506761)
+private def rt692:Nat×Nat:=(90368098,3019882)
+private def rt693:Nat×Nat:=(118862075,2263358)
+private def rt694:Nat×Nat:=(89417759,3052797)
+private def rt695:Nat×Nat:=(135571088,1969203)
+private def rt696:Nat×Nat:=(83236848,3289815)
+private def rt697:Nat×Nat:=(138806184,1920486)
+private def rt698:Nat×Nat:=(194136860,1333303)
+private def rt699:Nat×Nat:=(133950831,1993602)
+private def rt700:Nat×Nat:=(131624755,2028630)
+private def rt701:Nat×Nat:=(124399543,2157039)
+private def rt702:Nat×Nat:=(141113030,1885748)
+private def rt703:Nat×Nat:=(134615784,1983589)
+private def rt704:Nat×Nat:=(112697223,2393220)
+private def rt705:Nat×Nat:=(114462591,2351128)
+private def rt706:Nat×Nat:=(188520983,1379815)
+private def rt707:Nat×Nat:=(180696484,1444621)
+private def rt708:Nat×Nat:=(183183390,1424023)
+private def rt709:Nat×Nat:=(134034250,1992346)
+private def rt710:Nat×Nat:=(88621535,3080374)
+private def rt711:Nat×Nat:=(141664948,1877437)
+private def rt712:Nat×Nat:=(170268402,1531580)
+private def rt713:Nat×Nat:=(101114057,2683923)
+private def rt714:Nat×Nat:=(117224989,2294790)
+private def rt715:Nat×Nat:=(102431616,2645730)
+private def rt716:Nat×Nat:=(45869449,6074599)
+private def rt717:Nat×Nat:=(146388651,1806303)
+private def rt718:Nat×Nat:=(199281608,1290692)
+private def rt719:Nat×Nat:=(100939969,2688970)
+private def rt720:Nat×Nat:=(133340690,2002790)
+private def rt721:Nat×Nat:=(121864565,2205710)
+private def rt722:Nat×Nat:=(121864703,2205708)
+private def rt723:Nat×Nat:=(80568298,3398650)
+private def rt724:Nat×Nat:=(134323094,1987996)
+private def rt725:Nat×Nat:=(135219667,1974495)
+private def rt726:Nat×Nat:=(134323232,1987994)
+private def rt727:Nat×Nat:=(133282611,2003665)
+private def rt728:Nat×Nat:=(46315107,6016716)
+private def rt729:Nat×Nat:=(92555244,2944129)
+private def rt730:Nat×Nat:=(56532668,4905878)
+private def rt731:Nat×Nat:=(50796821,5474252)
+private def rt732:Nat×Nat:=(58907143,4701273)
+private def rt733:Nat×Nat:=(54131893,5129376)
+private def rt734:Nat×Nat:=(70168575,3923726)
+private def rt735:Nat×Nat:=(113915003,2364185)
+private def rt736:Nat×Nat:=(94571100,2874309)
+private def rt737:Nat×Nat:=(128687601,2074708)
+private def rt738:Nat×Nat:=(129944594,2053932)
+private def rt739:Nat×Nat:=(182500129,1429682)
+private def rt740:Nat×Nat:=(133210780,2004747)
+private def rt741:Nat×Nat:=(70845915,3886751)
+private def rt742:Nat×Nat:=(107378136,2520044)
+private def rt743:Nat×Nat:=(178412536,1463537)
+private def rt744:Nat×Nat:=(167855272,1559137)
+private def rt745:Nat×Nat:=(204986091,1248879)
+private def rt746:Nat×Nat:=(172336987,1513857)
+private def rt747:Nat×Nat:=(89166336,3061505)
+private def rt748:Nat×Nat:=(89072280,3064763)
+private def rt749:Nat×Nat:=(127434329,2098771)
+private def rt750:Nat×Nat:=(65729255,4197675)
+private def rt751:Nat×Nat:=(232745245,1092121)
+private def rt752:Nat×Nat:=(155428178,1701050)
+private def rt753:Nat×Nat:=(234043354,1084790)
+private def rt754:Nat×Nat:=(195685966,1320472)
+private def rt755:Nat×Nat:=(46789520,5955098)
+private def rt756:Nat×Nat:=(86478158,3157621)
+private def rt757:Nat×Nat:=(68438236,4029060)
+private def rt758:Nat×Nat:=(50718908,5482670)
+private def rt759:Nat×Nat:=(88015056,3101380)
+private def rt760:Nat×Nat:=(147832807,1787786)
+private def rt761:Nat×Nat:=(45654071,6104528)
+private def rt762:Nat×Nat:=(86034051,3175733)
+private def rt763:Nat×Nat:=(46148551,6038348)
+private def rt764:Nat×Nat:=(86227456,3167845)
+private def rt765:Nat×Nat:=(136797060,1950741)
+private def rt766:Nat×Nat:=(108317402,2497649)
+private def rt767:Nat×Nat:=(53956532,5146541)
+private def rt768:Nat×Nat:=(89281384,3057520)
+private def rt769:Nat×Nat:=(130835024,2040523)
+private def rt770:Nat×Nat:=(45854567,6076532)
+private def rt771:Nat×Nat:=(86112470,3172535)
+private def rt772:Nat×Nat:=(189546323,1371323)
+private def rt773:Nat×Nat:=(102527130,2642961)
+private def rt774:Nat×Nat:=(176649771,1478137)
+private def rt775:Nat×Nat:=(136027059,1962337)
+private def rt776:Nat×Nat:=(247253307,1010193)
+private def rt777:Nat×Nat:=(143260013,1853417)
+private def rt778:Nat×Nat:=(89839345,3038195)
+private def rt779:Nat×Nat:=(102737172,2636872)
+private def rt780:Nat×Nat:=(157668824,1675462)
+private def rt781:Nat×Nat:=(173890393,1500991)
+private def rt782:Nat×Nat:=(89850043,3037825)
+private def rt783:Nat×Nat:=(235974782,1073883)
+private def rt784:Nat×Nat:=(116765907,2303605)
+private def rt785:Nat×Nat:=(125474297,2136403)
+private def rt786:Nat×Nat:=(262799597,948276)
+private def rt787:Nat×Nat:=(171474451,1521001)
+private def rt788:Nat×Nat:=(263398451,946171)
+private def rt789:Nat×Nat:=(132568528,2014418)
+private def rt790:Nat×Nat:=(147839507,1787709)
+private def rt791:Nat×Nat:=(179592761,1453762)
+private def rt792:Nat×Nat:=(185567220,1404279)
+private def rt793:Nat×Nat:=(112375014,2400903)
+private def rt794:Nat×Nat:=(178018043,1466804)
+private def rt795:Nat×Nat:=(255492803,973950)
+private def rt796:Nat×Nat:=(106206359,2547983)
+private def rt797:Nat×Nat:=(222154846,1151925)
+private def rt798:Nat×Nat:=(123348633,2177216)
+private def rt799:Nat×Nat:=(55587630,4989249)
+private def rt800:Nat×Nat:=(89919354,3035424)
+private def rt801:Nat×Nat:=(246349913,1015294)
+private def rt802:Nat×Nat:=(199182985,1291509)
+private def rt803:Nat×Nat:=(112675282,2393743)
+private def rt804:Nat×Nat:=(305925739,796742)
+private def rt805:Nat×Nat:=(106094956,2550639)
+private def rt806:Nat×Nat:=(285073717,870010)
+private def rt807:Nat×Nat:=(50106141,5549178)
+private def rt808:Nat×Nat:=(87775384,3109681)
+private def rt809:Nat×Nat:=(83233318,3289959)
+private def rt810:Nat×Nat:=(121098482,2220419)
+private def rt811:Nat×Nat:=(112894799,2388509)
+private def rt812:Nat×Nat:=(159371203,1656022)
+private def rt813:Nat×Nat:=(46673652,5970147)
+private def rt814:Nat×Nat:=(114341002,2354027)
+private def rt815:Nat×Nat:=(45362685,6145775)
+private def rt816:Nat×Nat:=(113962438,2363054)
+private def rt817:Nat×Nat:=(115467320,2328538)
+private def rt818:Nat×Nat:=(129366540,2062636)
+private def rt819:Nat×Nat:=(78783951,3482199)
+private def rt820:Nat×Nat:=(114347171,2353880)
+private def rt821:Nat×Nat:=(54887451,5055420)
+private def rt822:Nat×Nat:=(116712883,2304623)
+private def rt823:Nat×Nat:=(130218673,2049804)
+private def rt824:Nat×Nat:=(124349122,2158007)
+private def rt825:Nat×Nat:=(47216354,5899660)
+private def rt826:Nat×Nat:=(114497717,2350291)
+private def rt827:Nat×Nat:=(113971566,2362836)
+private def rt828:Nat×Nat:=(128343243,2081320)
+private def rt829:Nat×Nat:=(54514661,5091910)
+private def rt830:Nat×Nat:=(182902650,1426348)
+private def rt831:Nat×Nat:=(115900658,2320217)
+private def rt832:Nat×Nat:=(202826170,1261335)
+private def rt833:Nat×Nat:=(59780309,4632241)
+private def rt834:Nat×Nat:=(112263611,2403559)
+private def rt835:Nat×Nat:=(128737445,2073751)
+private def rt836:Nat×Nat:=(151240368,1748873)
+private def rt837:Nat×Nat:=(63802314,4331953)
+private def rt838:Nat×Nat:=(83233334,3289959)
+private def rt839:Nat×Nat:=(104948244,2577980)
+private def rt840:Nat×Nat:=(128679366,2074866)
+private def rt841:Nat×Nat:=(115900619,2320218)
+private def rt842:Nat×Nat:=(202826102,1261335)
+private def rt843:Nat×Nat:=(138294774,1928188)
+private def rt844:Nat×Nat:=(59780289,4632243)
+private def rt845:Nat×Nat:=(183464881,1421692)
+private def rt846:Nat×Nat:=(78783967,3482198)
+private def rt847:Nat×Nat:=(146941592,1797977)
+private def rt848:Nat×Nat:=(179238398,1456697)
+private def rt849:Nat×Nat:=(117054024,2298073)
+private def rt850:Nat×Nat:=(126109541,2124207)
+private def rt851:Nat×Nat:=(44153160,6316987)
+private def rt852:Nat×Nat:=(85447001,3199676)
+private def rt853:Nat×Nat:=(127200748,2103255)
+private def rt854:Nat×Nat:=(63165927,4376755)
+private def rt855:Nat×Nat:=(98314625,2765074)
+private def rt856:Nat×Nat:=(165191463,1589557)
+private def rt857:Nat×Nat:=(172050613,1516229)
+private def rt858:Nat×Nat:=(117315430,2293054)
+private def rt859:Nat×Nat:=(50709618,5483674)
+private def rt860:Nat×Nat:=(199663319,1287530)
+private def rt861:Nat×Nat:=(49322302,5642231)
+private def rt862:Nat×Nat:=(87468802,3120300)
+private def rt863:Nat×Nat:=(86884229,3141059)
+private def rt864:Nat×Nat:=(122402586,2195380)
+private def rt865:Nat×Nat:=(88102047,3098367)
+private def rt866:Nat×Nat:=(109221597,2476090)
+private def rt867:Nat×Nat:=(125061136,2144336)
+private def rt868:Nat×Nat:=(83225198,3290290)
+private def rt869:Nat×Nat:=(144373406,1836650)
+private def rt870:Nat×Nat:=(87994855,3102080)
+private def rt871:Nat×Nat:=(111125618,2430692)
+private def rt872:Nat×Nat:=(126158162,2123273)
+private def rt873:Nat×Nat:=(100560576,2699968)
+private def rt874:Nat×Nat:=(98005174,2774044)
+private def rt875:Nat×Nat:=(85263623,3207155)
+private def rt876:Nat×Nat:=(165226465,1589157)
+private def rt877:Nat×Nat:=(109295592,2474326)
+private def rt878:Nat×Nat:=(144849507,1829481)
+private def rt879:Nat×Nat:=(108202951,2500378)
+private def rt880:Nat×Nat:=(110128099,2454476)
+private def rt881:Nat×Nat:=(125475725,2136376)
+private def rt882:Nat×Nat:=(120138445,2238852)
+private def rt883:Nat×Nat:=(102814018,2634644)
+private def rt884:Nat×Nat:=(183889892,1418172)
+private def rt885:Nat×Nat:=(127434362,2098770)
+private def rt886:Nat×Nat:=(65729272,4197674)
+private def rt887:Nat×Nat:=(149563651,1768020)
+private def rt888:Nat×Nat:=(118222573,2275637)
+private def rt889:Nat×Nat:=(166943544,1569548)
+private def rt890:Nat×Nat:=(119743200,2246441)
+private def rt891:Nat×Nat:=(132492255,2015567)
+private def rt892:Nat×Nat:=(119440391,2252255)
+private def rt893:Nat×Nat:=(108321996,2497540)
+private def rt894:Nat×Nat:=(120587449,2230231)
+private def rt895:Nat×Nat:=(133274054,2003794)
+private def rt896:Nat×Nat:=(119334965,2254279)
+private def rt897:Nat×Nat:=(122811753,2187524)
+private def rt898:Nat×Nat:=(134591557,1983954)
+private def rt899:Nat×Nat:=(136631634,1953233)
+private def rt900:Nat×Nat:=(130383606,2047321)
+private def rt901:Nat×Nat:=(119658307,2248071)
+private def rt902:Nat×Nat:=(132434176,2016441)
+private def rt903:Nat×Nat:=(117326697,2292837)
+private def rt904:Nat×Nat:=(78845138,3479296)
+private def rt905:Nat×Nat:=(112035628,2408995)
+private def rt906:Nat×Nat:=(168723687,1549220)
+private def rt907:Nat×Nat:=(132618882,2013660)
+private def rt908:Nat×Nat:=(121240425,2217694)
+private def rt909:Nat×Nat:=(133395156,2001970)
+private def rt910:Nat×Nat:=(124172280,2161402)
+private def rt911:Nat×Nat:=(134741688,1981693)
+private def rt912:Nat×Nat:=(135220954,1974476)
+private def rt913:Nat×Nat:=(132394567,2017038)
+private def rt914:Nat×Nat:=(131088847,2036700)
+private def rt915:Nat×Nat:=(60838018,4548620)
+private def rt916:Nat×Nat:=(123289077,2178360)
+private def rt917:Nat×Nat:=(126805788,2110839)
+private def rt918:Nat×Nat:=(147462255,1792017)
+private def rt919:Nat×Nat:=(152543500,1733992)
+private def rt920:Nat×Nat:=(52932145,5246811)
+private def rt921:Nat×Nat:=(143902196,1843746)
+private def rt922:Nat×Nat:=(201060185,1275961)
+private def rt923:Nat×Nat:=(181217927,1440302)
+private def rt924:Nat×Nat:=(90525748,3014421)
+private def rt925:Nat×Nat:=(138601440,1923570)
+private def rt926:Nat×Nat:=(154157471,1715561)
+private def rt927:Nat×Nat:=(128515204,2078018)
+private def rt928:Nat×Nat:=(128515342,2078015)
+private def rt929:Nat×Nat:=(129876627,2054955)
+private def rt930:Nat×Nat:=(138037369,1932064)
+private def rt931:Nat×Nat:=(129876765,2054953)
+private def rt932:Nat×Nat:=(139328893,1912615)
+private def rt933:Nat×Nat:=(144242923,1838615)
+private def rt934:Nat×Nat:=(141388912,1881593)
+private def rt935:Nat×Nat:=(162848325,1616314)
+private def rt936:Nat×Nat:=(215891738,1187294)
+private def rt937:Nat×Nat:=(144243061,1838613)
+private def rt938:Nat×Nat:=(185667878,1403446)
+private def rt939:Nat×Nat:=(138114952,1930895)
+private def rt940:Nat×Nat:=(143383201,1851562)
+private def rt941:Nat×Nat:=(107531852,2516379)
+private def rt942:Nat×Nat:=(153582205,1722130)
+private def rt943:Nat×Nat:=(79216054,3461702)
+private def rt944:Nat×Nat:=(127900760,2089815)
+private def rt945:Nat×Nat:=(113710272,2369066)
+private def rt946:Nat×Nat:=(115331289,2331149)
+private def rt947:Nat×Nat:=(128628213,2075848)
+private def rt948:Nat×Nat:=(117123488,2296739)
+private def rt949:Nat×Nat:=(129759849,2056714)
+private def rt950:Nat×Nat:=(135823055,1965409)
+private def rt951:Nat×Nat:=(127414272,2099156)
+private def rt952:Nat×Nat:=(119944491,2242576)
+private def rt953:Nat×Nat:=(135998858,1962761)
+private def rt954:Nat×Nat:=(150105423,1761833)
+private def rt955:Nat×Nat:=(191343856,1356435)
+private def rt956:Nat×Nat:=(175449628,1488077)
+private def rt957:Nat×Nat:=(160400948,1644262)
+private def rt958:Nat×Nat:=(263027965,947473)
+private def rt959:Nat×Nat:=(140299182,1898004)
+private def rt960:Nat×Nat:=(272965314,912556)
+private def rt961:Nat×Nat:=(143825694,1844898)
+private def rt962:Nat×Nat:=(121759139,2207734)
+private def rt963:Nat×Nat:=(134122489,1991017)
+private def rt964:Nat×Nat:=(121759277,2207732)
+private def rt965:Nat×Nat:=(136723168,1951854)
+private def rt966:Nat×Nat:=(287055203,863048)
+private def rt967:Nat×Nat:=(114149557,2358592)
+private def rt968:Nat×Nat:=(126109486,2124208)
+private def rt969:Nat×Nat:=(127345091,2100484)
+private def rt970:Nat×Nat:=(58541496,4730180)
+private def rt971:Nat×Nat:=(86705591,3148345)
+private def rt972:Nat×Nat:=(113809042,2366711)
+private def rt973:Nat×Nat:=(103026643,2628481)
+private def rt974:Nat×Nat:=(120119701,2239212)
+private def rt975:Nat×Nat:=(120119894,2239208)
+private def rt976:Nat×Nat:=(169640166,1538754)
+private def rt977:Nat×Nat:=(90085969,3029653)
+private def rt978:Nat×Nat:=(110636556,2442353)
+private def rt979:Nat×Nat:=(110636768,2442348)
+private def rt980:Nat×Nat:=(101387876,2675986)
+private def rt981:Nat×Nat:=(180447309,1446684)
+
 namespace p_31_25_0_0_0_v
-private def lg : Ledger := ⟨![5000000000000,1490000000000,0,0],![495974260272,0,383637353,442378947],fun i => ([![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![59159716400,20254677523,0,182573633],
-![0,0,0,0],
-![525611502717,0,9970790731,0],
-![0,5246431923,0,0],
-![0,0,0,0],
-![0,77710497852,0,919928132],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,8607480542,0,0],
-![0,0,0,300865561],
-![233569003416,457812366627,72020565255,854605984],
-![6386292467792,0,0,883228111],
-![0,0,0,0],
-![40905757438183,709492998108,47699036406,0],
-![38408058643610,240634962683,19470853006,0]] : List Vec).getD i (fun _ => 0)⟩
+private def lg : Ledger := ⟨vx1,vx10,fun i => ([vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx9,
+vx0,
+![508590161004,119801322290,9450389899,0],
+vx0,
+vx0,
+vx57,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+![2568153850957,694219552902,45901170698,856013672],
+![17256144161001,0,71110665450,0],
+![16624797967360,0,0,0],
+![0,371259946359,1432298053,0],
+![24732343923640,229238311992,0,0]] : List Vec).getD i (fun _ => 0)⟩
 private def mn : Menu
-  | none => ![1463714559682,107006727334,18511625876,542365265]
+  | none => vx11
   | some i => match i.val with
-    | 1 => ![379918035610,109993588299,10693793100,451680090]
-    | 3 => ![375235368612,110232289773,10640318590,457173596]
-    | 4 => ![375235368612,110232289773,10640318590,457173596]
-    | 5 => ![1387025992451,106106965227,17541746398,579727170]
-    | 7 => ![1516963990882,106904294380,18434749678,524877933]
-    | 9 => ![1393648447379,106070700787,17625499918,576501175]
-    | 10 => ![1638928910692,107416151645,18818888341,514115583]
-    | 12 => ![1399906775632,106133742489,17704648048,573451775]
-    | 13 => ![1537567823882,108251286586,19445649169,509319805]
-    | 15 => ![2255994908872,104904293745,15703720108,633079125]
-    | 16 => ![2726480344747,139843163873,37776296788,350388918]
-    | 17 => ![1722871811962,106355615418,17983133538,538202209]
-    | 18 => ![1678489367302,106192069597,17777591433,545353870]
+    | 1 => ![635935335965,51513249772,12004901908,249721230]
+    | 3 => ![585363821985,51513481147,11046669345,249721316]
+    | 4 => ![585363821985,51513481147,11046669345,249721316]
+    | 5 => ![1582229779038,95737736321,16617081510,456013817]
+    | 7 => vx11
+    | 9 => vx11
+    | 10 => vx11
+    | 12 => ![1338519965038,95737736321,17742281973,456013817]
+    | 13 => vx11
+    | 15 => ![1963380459038,95737736321,16617081510,456013817]
+    | 16 => ![2624527525038,133524096434,35287846191,356969217]
+    | 17 => ![1472091219038,95737736321,16617081510,456013817]
+    | 18 => vx11
     | _ => fun _ => 0
 private def tickets : List Ticket := [
-⟨50956,109992597863,10692785015,127574842,3058623,88188923,4516796,[70556801, 70556801, 70556801, 70556801, 70556801, 70556801, 64403580, 64403580, 117662587, 117662587, 100624369, 65164701, 65164701, 65164701, 100624369, 65164701, 65164701, 65164701, 100624369, 60832943, 41806058, 96444250, 96444266, 145831568, 177992547],[5694639, 5694639, 5694639, 5694639, 5694639, 5694639, 6259487, 6259487, 3336334, 3336334, 3937138, 6181298, 6181298, 6181298, 3937138, 6181298, 6181298, 6181298, 3937138, 6638004, 9747562, 4113957, 4113957, 2648028, 2140693]⟩,
-⟨50956,110231502110,10639310157,126002473,3102676,87101988,4571730,[70179605, 70179605, 70179605, 70179605, 70179605, 70179605, 64092679, 64092679, 117285390, 117285390, 100301793, 64999144, 64999144, 64999144, 100301793, 64999144, 64999144, 64999144, 100301793, 60678392, 41690515, 96388836, 96388852, 145817628, 177983010],[5724685, 5724685, 5724685, 5724685, 5724685, 5724685, 6291426, 6291426, 3346902, 3346902, 3950783, 6198306, 6198306, 6198306, 3950783, 6198306, 6198306, 6198306, 3950783, 6655833, 9775617, 4116301, 4116301, 2648334, 2140808]⟩,
-⟨50956,110231502110,10639310157,126002473,3102676,87101988,4571730,[70179605, 70179605, 70179605, 70179605, 70179605, 70179605, 64092679, 64092679, 117285390, 117285390, 100301793, 64999144, 64999144, 64999144, 100301793, 64999144, 64999144, 64999144, 100301793, 60678392, 41690515, 96388836, 96388852, 145817628, 177983010],[5724685, 5724685, 5724685, 5724685, 5724685, 5724685, 6291426, 6291426, 3346902, 3346902, 3950783, 6198306, 6198306, 6198306, 3950783, 6198306, 6198306, 6198306, 3950783, 6655833, 9775617, 4116301, 4116301, 2648334, 2140808]⟩,
-⟨51339,106106160840,12494572037,0,0,0,0,[111730786, 111730786, 111730786, 111730786, 111730786, 111730786, 99627011, 99627011, 158836571, 158836571, 135836125, 85178062, 85178062, 85178062, 129133695, 85178062, 85178062, 85178062, 135836125, 79515936, 54418550, 102545338, 103143039, 147353207, 179033552],[3525850, 3525850, 3525850, 3525850, 3525850, 3525850, 3979326, 3979326, 2425402, 2425402, 2867669, 4685023, 4685023, 4685023, 3014949, 4685023, 4685023, 4685023, 2867669, 5030613, 7443924, 3855880, 3830598, 2616758, 2128111]⟩,
-⟨50434,106903511253,11569048328,0,0,0,0,[117418705, 117418705, 117418705, 117418705, 117418705, 117418705, 107178689, 107178689, 169303611, 169303611, 144787478, 87942778, 87942778, 87942778, 144787478, 87942778, 87942778, 87942778, 144787478, 82096871, 57624834, 104068415, 104068431, 147740030, 179298192],[3343167, 3343167, 3343167, 3343167, 3343167, 3343167, 3684228, 3684228, 2250983, 2250983, 2670971, 4529236, 4529236, 4529236, 2670971, 4529236, 4529236, 4529236, 2670971, 4868395, 7018139, 3792442, 3792441, 2610312, 2124913]⟩,
-⟨53259,106069891178,13843494292,0,0,0,0,[112264250, 112264250, 112264250, 112264250, 112264250, 112264250, 100083226, 100083226, 159370035, 159370035, 136292341, 85437362, 85437362, 85437362, 136292341, 85437362, 85437362, 85437362, 115173298, 79757999, 54581962, 102624380, 103229830, 147372922, 179047040],[3507289, 3507289, 3507289, 3507289, 3507289, 3507289, 3960028, 3960028, 2416513, 2416513, 2857644, 4669591, 4669591, 4669591, 2857644, 4669591, 4669591, 4669591, 3406077, 5013858, 7420583, 3852537, 3826926, 2616429, 2127948]⟩,
-⟨49792,107415363509,11737517013,0,0,0,0,[119865450, 119865450, 119865450, 119865450, 119865450, 119865450, 109412055, 109412055, 179128402, 170456466, 153189583, 89132063, 89132063, 89132063, 146945235, 89132063, 89132063, 89132063, 153189583, 83207099, 60634382, 104466486, 104466502, 148103119, 179546593],[3274617, 3274617, 3274617, 3274617, 3274617, 3274617, 3606524, 3606524, 2126965, 2231772, 2519502, 4469129, 4469129, 4469129, 2623556, 4469129, 4469129, 4469129, 2519502, 4802321, 6660910, 3778592, 3778591, 2604261, 2121911]⟩,
-⟨56174,106132951327,17324293330,0,0,0,0,[112768376, 112768376, 112768376, 112768376, 112768376, 112768376, 100514352, 100514352, 159874161, 159874161, 136723466, 85682401, 85682401, 85682401, 136723466, 85682401, 85682401, 85682401, 136723466, 79986750, 54736387, 102699074, 103311849, 147391553, 179059786],[3489750, 3489750, 3489750, 3489750, 3489750, 3489750, 3941791, 3941791, 2408112, 2408112, 2848170, 4655008, 4655008, 4655008, 2848170, 4655008, 4655008, 4655008, 2848170, 4998024, 7398526, 3849377, 3823457, 2616119, 2127794]⟩,
-⟨60565,108250501202,19034735303,0,0,0,0,[123857557, 123857557, 123857557, 123857557, 123857557, 123857557, 109997756, 109997756, 170456466, 170456466, 146206870, 91072499, 91072499, 91072499, 146206870, 91072499, 91072499, 91072499, 146206870, 85018546, 58133245, 104342122, 105115995, 147801368, 179340155],[3162770, 3162770, 3162770, 3162770, 3162770, 3162770, 3586146, 3586146, 2231772, 2231772, 2639781, 4371059, 4371059, 4371059, 2639781, 4371059, 4371059, 4371059, 2639781, 4694516, 6952690, 3782919, 3755994, 2609290, 2124406]⟩,
-⟨42118,104903458046,6545508638,0,0,0,0,[100023614, 100023614, 100023614, 100023614, 100023614, 100023614, 91300612, 91300612, 163531835, 163531835, 141068659, 79487579, 79487579, 79487579, 149270326, 79487579, 79487579, 79487579, 149270326, 74203722, 75860805, 101238333, 101238348, 149940117, 180803346],[3962550, 3962550, 3962550, 3962550, 3962550, 3962550, 4359530, 4359530, 2347162, 2347162, 2752689, 5032576, 5032576, 5032576, 2584811, 5032576, 5032576, 5032576, 2584811, 5404139, 5283615, 3911167, 3911166, 2573650, 2106722]⟩,
-⟨0,139842377930,0,0,0,0,0,[170456466, 170456466, 202924353, 202924353, 202924353, 202924353, 191901352, 191901352, 129133695, 170456466, 228110466, 147823729, 147823729, 147823729, 228110466, 147823729, 147823729, 147823729, 202924353, 137997296, 87470279, 118532332, 124111485, 151340746, 181761565],[2231772, 2231772, 1839373, 1839373, 1839373, 1839373, 1972594, 1972594, 3014949, 2231772, 1631832, 2608917, 2608917, 2608917, 1631832, 2608917, 2608917, 2608917, 1839373, 2820179, 4553116, 3311967, 3155656, 2550311, 2095141]⟩,
-⟨46734,106354831674,9612523774,0,0,0,0,[114542169, 114542169, 114542169, 114542169, 114542169, 114542169, 104553014, 104553014, 178050390, 178050390, 153592907, 86544585, 86544585, 86544585, 158972370, 86544585, 86544585, 86544585, 158972370, 80791622, 62705717, 103600419, 103600435, 148353016, 179717556],[3428035, 3428035, 3428035, 3428035, 3428035, 3428035, 3775581, 3775581, 2139994, 2139994, 2512781, 4603697, 4603697, 4603697, 2423140, 4603697, 4603697, 4603697, 2423140, 4946074, 6433907, 3811250, 3811250, 2600097, 2119845]⟩,
-⟨44896,106191068246,8497561625,0,0,0,0,[113232984, 113232984, 113232984, 113232984, 113232984, 113232984, 103358002, 103358002, 170456466, 146945235, 152463555, 85908232, 85908232, 85908232, 146945235, 85908232, 85908232, 85908232, 155914889, 80197569, 61610559, 103387422, 103387438, 148220890, 179001978],[3473585, 3473585, 3473585, 3473585, 3473585, 3473585, 3821505, 3821505, 2231772, 2623556, 2531600, 4641568, 4641568, 4641568, 2623556, 4641568, 4641568, 4641568, 2474088, 4983432, 6548295, 3820260, 3820259, 2602299, 2128493]⟩,
-⟨52591,107005946764,15229020209,0,0,0,0,[117908365, 117908365, 117908365, 117908365, 117908365, 117908365, 104910041, 104910041, 115173298, 115173298, 141119155, 88180786, 88180786, 88180786, 141119155, 88180786, 88180786, 88180786, 141119155, 82319057, 56310878, 103460650, 104148095, 147581508, 179189741],[3329448, 3329448, 3329448, 3329448, 3329448, 3329448, 3763159, 3763159, 3406077, 3406077, 2751579, 4517207, 4517207, 4517207, 2751579, 4517207, 4517207, 4517207, 2751579, 4855172, 7187286, 3817163, 3789669, 2612953, 2126224]⟩]
+quote90 12055 51512460826 7076422806 162228344 1623394 109372908 2472482 [rt0,rt2,rt1,rt1,rt2,rt0,rt0,rt449,rt6,rt1,rt749,rt6,rt1,rt6,rt2,rt1,rt0,rt0,rt0,rt750,rt316,rt450,(160802839,1639673),rt486,rt379] [rt15,rt15,rt15,rt15,rt15,rt15,rt271,rt271,rt643,rt643,rt302,rt106,rt106,rt106,rt302,rt106,rt106,rt106,rt302,rt106,rt317,(113138546,2382698),(113138546,2382698),rt486,rt379],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt6,rt6,rt6,rt2,rt451,rt303,rt2,rt245,rt6,rt0,rt415,rt6,rt3,rt2,rt2,rt1,rt644,rt0,rt0,rt416,rt147,rt246,(159717638,1652066),rt272,rt186] [rt15,rt15,rt15,rt15,rt15,rt15,rt121,rt121,rt380,rt380,rt134,rt17,rt17,rt17,rt134,rt17,rt17,rt17,rt134,rt17,rt3,rt793,rt793,rt272,rt186],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt2,rt0,rt6,rt0,rt0,rt303,rt3,rt245,rt41,rt2,rt415,rt2,rt0,(324579705,731197),rt1,rt2,rt1,rt1,rt0,rt416,rt147,rt246,(159717638,1652066),rt272,rt186] [rt15,rt15,rt15,rt15,rt15,rt15,rt121,rt121,rt380,rt380,rt134,rt17,rt17,rt17,rt134,rt17,rt17,rt17,rt134,rt17,rt187,rt793,rt793,rt272,rt186],
+quote90 12055 95736942237 4898115191 152450219 1735057 0 0 [rt3,rt2,rt0,rt3,rt1,rt188,rt1,rt39,rt2,rt0,rt200,rt2,rt0,rt6,rt751,rt0,rt452,rt1,rt2,rt173,(48030656,5795567),(88367410,3089176),rt453,(114732861,2344684),(128864072,2071320)] [rt7,rt7,rt7,rt7,rt7,rt7,rt122,rt122,rt752,rt752,rt454,rt14,rt14,rt14,rt454,rt14,rt14,rt14,rt454,rt14,(153285967,1725513),rt123,rt123,(114732861,2344684),(128864072,2071320)],
+quote90 12055 95736942237 5147999947 152450219 1735057 0 0 [rt1,rt1,rt0,rt0,rt0,rt0,rt3,rt39,rt0,rt0,rt200,rt3,rt1,rt2,rt1,rt0,rt452,rt0,rt0,rt173,rt204,rt205,rt453,rt123,rt318] [rt7,rt7,rt7,rt7,rt7,rt7,rt19,rt19,rt98,rt98,rt51,rt14,rt14,rt14,rt51,rt14,rt14,rt14,rt51,rt14,rt221,rt123,rt123,rt123,rt318],
+quote90 12055 95736942237 4861717899 152450219 1735057 0 0 [rt2,rt1,rt1,rt1,rt0,rt0,rt3,rt39,rt2,rt6,rt200,rt6,rt3,rt6,rt0,rt0,rt1,rt1,rt0,rt173,rt204,rt205,rt453,rt123,rt318] [rt7,rt7,rt7,rt7,rt7,rt7,rt19,rt19,rt98,rt98,rt51,rt14,rt14,rt14,rt51,rt14,rt14,rt14,rt51,rt14,rt221,rt123,rt123,rt123,rt318],
+quote90 12055 95736942237 5275673070 152450219 1735057 0 0 [rt1,rt0,rt0,rt0,rt3,rt0,rt753,rt39,rt6,rt2,rt200,rt2,rt3,rt2,rt751,rt0,rt1,rt0,rt0,rt173,rt204,rt205,rt453,rt123,rt318] [rt7,rt7,rt7,rt7,rt7,rt7,rt19,rt19,rt98,rt98,rt51,rt14,rt14,rt14,rt51,rt14,rt14,rt14,rt51,rt14,rt221,rt123,rt123,rt123,rt318],
+quote90 12055 95736942237 4690458545 162773159 1617173 0 0 [rt1,rt0,rt3,rt0,rt0,rt1,rt1,rt455,rt6,rt2,(138738091,1921512),rt6,rt3,rt6,rt0,rt2,(197048311,1309189),rt3,rt0,(71559616,3847791),rt204,rt205,(163311941,1611020),rt123,rt318] [rt7,rt7,rt7,rt7,rt7,rt7,rt19,rt19,rt98,rt98,rt51,rt206,rt206,rt206,rt51,rt206,rt206,rt206,rt51,rt206,rt221,(114903914,2340606),(114903914,2340606),rt123,rt318],
+quote90 12055 95736942237 5351968051 152450219 1735057 0 0 [rt0,rt0,rt0,rt1,rt1,rt3,rt16,rt39,rt3,rt16,rt200,rt32,rt1,rt0,rt3,rt2,rt16,rt0,rt1,rt173,rt204,rt205,rt453,rt123,rt318] [rt7,rt7,rt7,rt7,rt7,rt7,rt19,rt19,rt12,rt3,rt32,rt14,rt14,rt14,rt51,rt14,rt14,rt14,rt51,rt14,rt221,rt123,rt123,rt123,rt318],
+quote90 12055 95736942237 4585502711 152450219 1735057 0 0 [rt2,rt2,rt0,rt0,rt0,rt0,rt1,rt39,rt1,rt6,rt200,rt6,rt0,rt0,rt2,rt0,rt452,rt0,rt3,rt173,(51960044,5348569),(89904308,3035945),rt453,(115148421,2334776),(129640346,2058513)] [rt7,rt7,rt7,rt7,rt7,rt7,rt122,rt122,(156092561,1693463),(156092561,1693463),rt456,rt14,rt14,rt14,rt456,rt14,rt14,rt14,rt456,rt14,(165826293,1582307),rt123,rt123,(115148421,2334776),(129640346,2058513)],
+quote90 0 133523302147 0 202924386 1260521 0 0 [rt0,rt2,rt12,rt0,rt2,rt0,rt2,(241697525,1041567),rt1,rt0,rt0,rt0,rt0,rt0,rt0,rt0,rt3,rt0,rt1,(117732154,2285053),(58775993,4711641),(92570223,2943610),(183182342,1424032),(117835769,2283063),(130986878,2038236)] [rt247,rt247,rt247,rt247,rt247,rt247,rt645,rt645,rt2,rt0,rt0,rt207,rt207,rt207,rt794,rt207,rt207,rt207,rt794,rt207,rt1,(128884443,2070929),(128884443,2070929),(117835769,2283063),(130986878,2038236)],
+quote90 12055 95736942237 5089945554 152450219 1735057 0 0 [rt6,rt3,rt0,rt3,rt1,rt1,rt753,rt39,rt41,rt0,rt200,rt2,rt2,rt6,rt751,rt2,rt1,rt2,rt1,rt173,(46895207,5941371),(87923303,3104558),rt453,(114404980,2352502),(128639757,2075626)] [rt7,rt7,rt7,rt7,rt7,rt7,rt273,rt273,rt646,rt646,rt457,rt14,rt14,rt14,rt457,rt14,rt14,rt14,rt457,rt14,(149662274,1766894),rt123,rt123,(114404980,2352502),(128639757,2075626)],
+quote90 12055 95736942237 5351968051 152450219 1735057 0 0 [rt0,rt2,rt0,rt0,rt2,rt0,rt0,rt39,rt6,rt0,rt200,rt41,rt0,rt6,rt0,rt0,rt3,rt3,rt0,rt173,rt204,rt205,rt453,rt123,rt318] [rt7,rt7,rt7,rt7,rt7,rt7,rt19,rt19,rt98,rt98,rt51,rt14,rt14,rt14,rt51,rt14,rt14,rt14,rt51,rt14,rt221,rt123,rt123,rt123,rt318],
+quote90 12055 95736942237 5351968051 152450219 1735057 0 0 [rt12,rt12,rt1,rt3,rt1,rt3,rt0,rt32,rt0,rt0,rt12,rt2,rt1,rt2,rt2,rt2,rt0,rt0,rt0,rt173,rt204,rt205,rt453,rt123,rt318] [rt7,rt7,rt7,rt7,rt7,rt7,rt19,rt19,rt98,rt98,rt51,rt14,rt14,rt14,rt51,rt14,rt14,rt14,rt51,rt14,rt221,rt123,rt123,rt123,rt318]]
 private theorem success : checkAll p_31_25_0_0_0 lg mn introIndices startCap tickets = true := by decide +kernel
-private theorem amount : price p_31_25_0_0_0 lg mn ≤ 97809110075738110 := by decide +kernel
-theorem cert : Cert p_31_25_0_0_0 ![5000000000000,1490000000000,0,0] 97809110075738110 := approve _ lg mn tickets _ success amount
-theorem total : totalFee p_31_25_0_0_0 97809110075738110 ≤ 100084235522760168 := by decide +kernel
+private theorem amount : price p_31_25_0_0_0 lg mn ≤ 89226801911486471 := by decide +kernel
+theorem cert : Cert p_31_25_0_0_0 vx1 89226801911486471 := approve _ lg mn tickets _ success amount
+theorem total : totalFee p_31_25_0_0_0 89226801911486471 ≤ 92121849159239287 := by decide +kernel
 end p_31_25_0_0_0_v
 
 namespace p_31_25_25_0_0_v
-private def lg : Ledger := ⟨![5000000000000,1490000000000,0,0],![495974260272,0,379178661,443303094],fun i => ([![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![58180585361,20308303023,0,182841317],
-![0,0,0,0],
-![76814477094,51720855355,8311181499,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,1097636559],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,6774705416,0,325697029],
-![0,0,0,0],
-![568272028864,492857997888,65867058241,885916386],
-![5790673600102,0,0,986903180],
-![39488882833686,0,0,0],
-![0,732482652054,49405838500,0],
-![37615316822011,231608838416,20230004605,0]] : List Vec).getD i (fun _ => 0)⟩
+private def lg : Ledger := ⟨vx1,vx10,fun i => ([vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx9,
+vx0,
+![25266567190,0,7922789345,0],
+![0,0,341475897,0],
+![0,83562929966,0,0],
+vx25,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+![2931087252771,475619925920,50187129720,0],
+![16907999857001,270653930373,60269144907,924499339],
+vx58,
+![0,377368402134,1432322207,0],
+![24615451164690,207313945152,0,0]] : List Vec).getD i (fun _ => 0)⟩
 private def mn : Menu
-  | none => ![1423691890913,105906326578,17014856103,571891745]
+  | none => vx12
   | some i => match i.val with
-    | 1 => ![379918035610,110025415878,10686650267,451680096]
-    | 3 => ![375235368612,110238032465,10639032342,457173671]
-    | 4 => ![375235368612,110238032465,10639032342,457173671]
-    | 5 => ![1387025992451,106107375958,17541746103,593234650]
-    | 7 => ![1516963990882,106904294380,18434749383,524877933]
-    | 9 => ![1393648447379,106071111518,17625499848,589379475]
-    | 10 => ![1638928910693,107416151645,18818888383,514115583]
-    | 12 => ![1399906775633,106133742489,17704647753,585736600]
-    | 13 => ![1537567823882,108251286586,19445649099,514839980]
-    | 15 => ![2088655421882,104904255990,15703720253,638156365]
-    | 16 => ![2519102931055,194715647019,35927596778,290506390]
-    | 17 => ![1581276805853,106355615180,17983133243,538202209]
-    | 18 => ![1539039841882,106191856835,17777591494,545353559]
+    | 1 => ![635935335965,51513249772,12004901907,249721230]
+    | 3 => ![585363813137,51513487353,11046669503,249721464]
+    | 4 => ![585363813137,51513487353,11046669503,249721464]
+    | 5 => ![1582229779038,95737736321,16617081509,456013510]
+    | 7 => vx12
+    | 9 => vx12
+    | 10 => vx12
+    | 12 => ![1338519965038,95737736321,17742282008,456013510]
+    | 13 => vx12
+    | 15 => ![1963380459038,95737736321,16617081509,456013510]
+    | 16 => ![2435646511018,126762091047,38608233159,358280385]
+    | 17 => ![1472091219038,95737736321,16617081509,456013510]
+    | 18 => vx12
     | _ => fun _ => 0
 private def tickets : List Ticket := [
-⟨50956,110024510041,10685641989,127574842,3058623,88188923,4516796,[70482905, 70482905, 70482905, 70482905, 70482905, 70482905, 64336128, 64336128, 81431222, 81431222, 69639514, 59990690, 59990690, 59990690, 69639514, 59990690, 59990690, 59990690, 69639514, 56002870, 38966569, 87962293, 88335769, 139497828, 172044872],[5700525, 5700525, 5700525, 5700525, 5700525, 5700525, 6266417, 6266417, 4908009, 4908009, 5770160, 6735169, 6735169, 6735169, 5770160, 6735169, 6735169, 6735169, 5770160, 7226937, 10470719, 4528250, 4509374, 2787206, 2212575]⟩,
-⟨50956,110237248587,10638023901,126002473,3102676,87101988,4571730,[70179605, 70179605, 70179605, 70179605, 70179605, 70179605, 64025227, 64025227, 81054026, 81054026, 69316938, 59843266, 59843266, 59843266, 69316938, 59843266, 59843266, 59843266, 69316938, 55865245, 38851026, 87906405, 88286424, 139483888, 172035335],[5724685, 5724685, 5724685, 5724685, 5724685, 5724685, 6298355, 6298355, 4930458, 4930458, 5799459, 6752177, 6752177, 6752177, 5799459, 6752177, 6752177, 6752177, 5799459, 7244653, 10503302, 4531074, 4511868, 2787512, 2212690]⟩,
-⟨50956,110237248587,10638023901,126002473,3102676,87101988,4571730,[70179605, 70179605, 70179605, 70179605, 70179605, 70179605, 64025227, 64025227, 81054026, 81054026, 69316938, 59843266, 59843266, 59843266, 69316938, 59843266, 59843266, 59843266, 69316938, 55865245, 38851026, 87906405, 88286424, 139483888, 172035335],[5724685, 5724685, 5724685, 5724685, 5724685, 5724685, 6298355, 6298355, 4930458, 4930458, 5799459, 6752177, 6752177, 6752177, 5799459, 6752177, 6752177, 6752177, 5799459, 7244653, 10503302, 4531074, 4511868, 2787512, 2212690]⟩,
-⟨51339,106106160840,12494572037,0,0,0,0,[111730786, 111730786, 111730786, 111730786, 111730786, 111730786, 99559559, 99559559, 122605207, 122605207, 104851270, 80039970, 80039970, 80039970, 104851270, 80039970, 80039970, 80039970, 104851270, 74719394, 51579061, 94062907, 95046564, 141019467, 173085877],[3525850, 3525850, 3525850, 3525850, 3525850, 3525850, 3982179, 3982179, 3197857, 3197857, 3765204, 4994340, 4994340, 4994340, 3765204, 4994340, 4994340, 4994340, 3765204, 5363063, 7864784, 4219922, 4173080, 2753769, 2199994]⟩,
-⟨50434,106903511253,11569048328,0,0,0,0,[117418705, 117418705, 117418705, 117418705, 117418705, 117418705, 107178689, 107178689, 133072247, 133072247, 113802623, 82804686, 82804686, 82804686, 113802623, 82804686, 82804686, 82804686, 113802623, 77300328, 54785345, 95613774, 95971956, 141406290, 173350517],[3343167, 3343167, 3343167, 3343167, 3343167, 3343167, 3684228, 3684228, 2928402, 2928402, 3453766, 4826270, 4826270, 4826270, 3453766, 4826270, 4826270, 4826270, 3453766, 5183974, 7391534, 4149086, 4133935, 2745269, 2196795]⟩,
-⟨53259,106069891178,13843494292,0,0,0,0,[112264250, 112264250, 112264250, 112264250, 112264250, 112264250, 100015775, 100015775, 123138671, 123138671, 105307486, 80299270, 80299270, 80299270, 105307486, 80299270, 80299270, 80299270, 105307486, 74961457, 51742473, 94141949, 95133355, 141039182, 173099365],[3507289, 3507289, 3507289, 3507289, 3507289, 3507289, 3962881, 3962881, 3182911, 3182911, 3749331, 4976392, 4976392, 4976392, 3749331, 4976392, 4976392, 4976392, 3749331, 5345867, 7839020, 4215927, 4169408, 2753336, 2199831]⟩,
-⟨49792,107415363509,11737517013,0,0,0,0,[119865450, 119865450, 119865450, 119865450, 119865450, 119865450, 109412055, 109412055, 142897038, 142897038, 122204728, 83993971, 83993971, 83993971, 122204728, 83993971, 83993971, 83993971, 122204728, 78410557, 57794893, 96369993, 96370027, 141769379, 173598918],[3274617, 3274617, 3274617, 3274617, 3274617, 3274617, 3606524, 3606524, 2712512, 2712512, 3209077, 4755492, 4755492, 4755492, 3209077, 4755492, 4755492, 4755492, 3209077, 5107126, 6996247, 4117098, 4117097, 2737291, 2193793]⟩,
-⟨56174,106132951327,17324293330,0,0,0,0,[112768376, 112768376, 112768376, 112768376, 112768376, 112768376, 100446900, 100446900, 123642797, 123642797, 105738611, 80544309, 80544309, 80544309, 105738611, 80544309, 80544309, 80544309, 105738611, 75190208, 51896898, 94216643, 95215374, 141057813, 173112111],[3489750, 3489750, 3489750, 3489750, 3489750, 3489750, 3944645, 3944645, 3168787, 3168787, 3734332, 4960792, 4960792, 4960792, 3734332, 4960792, 4960792, 4960792, 3734332, 5330033, 7814673, 4212152, 4165939, 2752927, 2199677]⟩,
-⟨60565,108250501202,19034735303,0,0,0,0,[123857557, 123857557, 123857557, 123857557, 123857557, 123857557, 109930304, 109930304, 134731978, 134731978, 115222015, 85934407, 85934407, 85934407, 115222015, 85934407, 85934407, 85934407, 115222015, 80222004, 55293756, 95859691, 97019520, 141467628, 173392480],[3162770, 3162770, 3162770, 3162770, 3162770, 3162770, 3588493, 3588493, 2891931, 2891931, 3404712, 4640011, 4640011, 4640011, 3404712, 4640011, 4640011, 4640011, 3404712, 4981740, 7318917, 4138684, 4089623, 2743922, 2196288]⟩,
-⟨42118,104903458046,6545508638,0,0,0,0,[100023614, 100023614, 100023614, 100023614, 100023614, 100023614, 91300612, 91300612, 152961076, 152961076, 131949927, 74349487, 74349487, 74349487, 139621435, 74349487, 74349487, 74349487, 139621435, 69407180, 68892128, 93141839, 93141874, 143108209, 174514858],[3962550, 3962550, 3962550, 3962550, 3962550, 3962550, 4359530, 4359530, 2523310, 2523310, 2953064, 5392528, 5392528, 5392528, 2784490, 5392528, 5392528, 5392528, 2784490, 5791262, 5838043, 4266473, 4266472, 2707871, 2182723]⟩,
-⟨0,194714866676,0,0,0,0,0,[202924353, 202924353, 202924353, 202924353, 202924353, 202924353, 177547775, 177547775, 129133695, 146945235, 182839486, 136962108, 136962108, 136962108, 182839486, 136962108, 136962108, 136962108, 170456466, 127857690, 79513645, 107574758, 114099259, 144389646, 175391533],[1839373, 1839373, 1839373, 1839373, 1839373, 1839373, 2146068, 2146068, 3014949, 2623556, 2082114, 2842926, 2842926, 2842926, 2082114, 2842926, 2842926, 2842926, 2231772, 3050698, 5030772, 3670448, 3443445, 2679713, 2172128]⟩,
-⟨46734,106354831674,9612523774,0,0,0,0,[114542169, 114542169, 114542169, 114542169, 114542169, 114542169, 104553014, 104553014, 138252928, 138252928, 118233112, 81406494, 81406494, 81406494, 118233112, 81406494, 81406494, 81406494, 103936881, 75995079, 56372300, 95503925, 95503960, 141597749, 173481500],[3428035, 3428035, 3428035, 3428035, 3428035, 3428035, 3775581, 3775581, 2814562, 2814562, 3320350, 4909481, 4909481, 4909481, 3320350, 4909481, 4909481, 4909481, 3797018, 5274321, 7179379, 4153733, 4153732, 2741062, 2195212]⟩,
-⟨44896,106191068246,8497561625,0,0,0,0,[113232984, 113232984, 113232984, 113232984, 113232984, 113232984, 103358002, 103358002, 134850558, 134850558, 115323424, 80770141, 80770141, 80770141, 115323424, 80770141, 80770141, 80770141, 115323424, 75401027, 55330080, 95290929, 95290963, 141472010, 173395478],[3473585, 3473585, 3473585, 3473585, 3473585, 3473585, 3821505, 3821505, 2889326, 2889326, 3401871, 4947352, 4947352, 4947352, 3401871, 4947352, 4947352, 4947352, 3401871, 5315441, 7313728, 4162743, 4162741, 2743825, 2196252]⟩,
-⟨45487,105905350008,10422421407,0,0,0,0,[108374797, 108374797, 108374797, 108374797, 108374797, 108374797, 98923494, 98923494, 125558787, 125558787, 107377155, 78408731, 78408731, 78408731, 107377155, 78408731, 78408731, 78408731, 107377155, 73196590, 52483808, 94500529, 94500564, 141128621, 173160553],[3642612, 3642612, 3642612, 3642612, 3642612, 3642612, 4009085, 4009085, 3115107, 3115107, 3677323, 5107252, 5107252, 5107252, 3677323, 5107252, 5107252, 5107252, 3677323, 5484363, 7722138, 4197805, 4197803, 2751371, 2199091]⟩]
+quote90 12055 51512460826 7076422806 162228344 1623394 109372908 2472482 [rt1,rt1,rt1,rt0,rt2,rt0,rt0,rt449,rt6,rt2,rt487,(266271000,936078),rt1,rt6,rt1,rt1,rt0,rt488,rt0,rt489,rt241,rt242,(152035357,1739794),rt274,rt248] [rt15,rt15,rt15,rt15,rt15,rt15,rt271,rt271,rt417,rt417,rt189,rt56,rt56,rt56,rt189,rt56,rt56,rt56,rt189,rt56,rt0,(106969891,2529778),(106969891,2529778),rt274,rt248],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt6,(264881988,940959),rt6,rt0,rt451,rt303,rt0,rt245,rt6,rt0,rt275,rt795,rt0,rt6,rt0,rt0,rt3,rt3,rt0,rt276,rt99,rt100,(150950157,1752187),rt124,rt101] [rt15,rt15,rt15,rt15,rt15,rt15,rt121,rt121,rt222,rt222,rt79,rt18,rt18,rt18,rt79,rt18,rt18,rt18,rt79,rt18,rt1,rt796,rt796,rt124,rt101],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt2,rt2,rt6,rt2,rt0,rt303,rt3,rt245,rt6,rt0,rt275,rt795,rt754,rt6,rt2,rt0,rt418,rt319,rt2,rt276,rt99,rt100,(150950157,1752187),rt124,rt101] [rt15,rt15,rt15,rt15,rt15,rt15,rt121,rt121,rt222,rt222,rt79,rt18,rt18,rt18,rt79,rt18,rt18,rt18,rt79,rt18,rt3,rt796,rt796,rt124,rt101],
+quote90 12055 95736942237 4898115191 152450219 1735057 0 0 [rt0,rt0,rt2,rt1,rt0,rt188,rt0,rt39,rt1,rt3,rt92,rt2,rt1,rt3,rt2,rt0,rt223,(186354772,1397757),rt2,rt83,rt755,rt756,rt458,(108564206,2491764),(124405812,2156918)] [rt7,rt7,rt7,rt7,rt7,rt7,rt122,rt122,rt419,rt419,rt304,rt8,rt8,rt8,rt304,rt8,rt8,rt8,rt304,rt8,rt0,rt125,rt125,(108564206,2491764),(124405812,2156918)],
+quote90 12055 95736942237 5147999947 152450219 1735057 0 0 [rt1,rt1,rt2,rt0,rt1,rt188,rt2,rt39,rt3,rt1,rt92,rt2,rt1,rt2,rt0,rt2,rt223,rt190,rt1,rt83,rt107,rt108,rt458,rt125,rt320] [rt7,rt7,rt7,rt7,rt7,rt7,rt19,rt19,rt48,rt48,rt26,rt8,rt8,rt8,rt26,rt8,rt8,rt8,rt26,rt8,rt0,rt125,rt125,rt125,rt320],
+quote90 12055 95736942237 4861717899 152450219 1735057 0 0 [rt1,rt3,rt1,rt0,rt0,rt0,rt1,rt39,rt0,rt2,rt92,rt6,rt1,rt6,rt1,rt2,rt1,rt190,rt2,rt83,rt107,rt108,rt458,rt125,rt320] [rt7,rt7,rt7,rt7,rt7,rt7,rt19,rt19,rt48,rt48,rt26,rt8,rt8,rt8,rt26,rt8,rt8,rt8,rt26,rt8,rt0,rt125,rt125,rt125,rt320],
+quote90 12055 95736942237 5275673070 152450219 1735057 0 0 [rt0,rt1,rt0,rt2,rt0,rt1,rt0,rt39,rt0,rt2,rt92,(290662044,850374),rt2,rt6,rt797,rt2,rt1,rt190,rt0,rt83,rt107,rt108,rt458,rt125,rt320] [rt7,rt7,rt7,rt7,rt7,rt7,rt19,rt19,rt48,rt48,rt26,rt8,rt8,rt8,rt26,rt8,rt8,rt8,rt26,rt8,rt0,rt125,rt125,rt125,rt320],
+quote90 12055 95736942237 4690458545 162773159 1617173 0 0 [rt3,rt3,rt32,rt0,rt3,rt16,rt2,rt455,rt0,rt0,rt3,rt2,rt3,rt6,rt12,rt0,rt3,rt12,rt16,rt757,rt107,rt108,rt1,rt125,rt320] [rt7,rt7,rt7,rt7,rt7,rt7,rt19,rt19,rt48,rt48,rt26,rt109,rt109,rt109,rt26,rt109,rt109,rt109,rt26,rt109,rt0,(108735259,2487686),(108735259,2487686),rt125,rt320],
+quote90 12055 95736942237 5351968051 152450219 1735057 0 0 [rt2,rt1,rt1,rt2,rt2,rt0,rt2,rt39,rt6,rt1,rt92,rt6,rt0,rt2,rt1,rt0,rt3,rt190,rt1,rt83,rt107,rt108,rt458,rt125,rt320] [rt7,rt7,rt7,rt7,rt7,rt7,rt19,rt19,rt48,rt48,rt26,rt8,rt8,rt8,rt26,rt8,rt8,rt8,rt26,rt8,rt1,rt125,rt125,rt125,rt320],
+quote90 12055 95736942237 4585502711 152450219 1735057 0 0 [rt1,rt2,rt1,rt0,rt3,rt0,rt2,rt39,rt2,(282742531,878201),rt92,rt0,rt2,rt0,rt0,rt1,rt12,rt2,rt0,rt83,rt758,rt759,rt458,(108979766,2481856),(125182086,2142014)] [rt7,rt7,rt7,rt7,rt7,rt7,rt122,rt122,rt1,rt760,rt305,rt8,rt8,rt8,rt305,rt8,rt8,rt8,rt305,rt8,rt0,rt125,rt125,(108979766,2481856),(125182086,2142014)],
+quote90 0 126761304877 0 202924386 1260521 0 0 [rt3,rt0,rt2,rt2,rt0,rt0,rt3,rt6,rt2,rt0,rt1,rt2,rt2,rt2,rt2,rt2,rt1,rt1,rt3,rt798,rt799,rt800,(178175208,1465503),(111104818,2431188),(126143931,2123546)] [rt201,rt201,rt201,rt201,rt201,rt201,rt490,rt490,rt569,rt569,rt406,rt148,rt148,rt148,rt406,rt148,rt148,rt148,rt406,rt148,rt0,(125361515,2138569),(125361515,2138569),(111104818,2431188),(126143931,2123546)],
+quote90 12055 95736942237 5089945554 152450219 1735057 0 0 [rt3,rt1,rt0,rt3,rt0,rt188,rt2,rt39,rt0,rt6,rt92,rt1,rt3,rt0,rt2,rt0,rt223,(173586569,1503508),rt1,rt83,rt761,rt762,rt458,(108236325,2499582),(124181497,2161225)] [rt7,rt7,rt7,rt7,rt7,rt7,rt273,rt273,rt420,rt420,rt306,rt8,rt8,rt8,rt306,rt8,rt8,rt8,rt306,rt8,rt0,rt125,rt125,(108236325,2499582),(124181497,2161225)],
+quote90 12055 95736942237 5351968051 152450219 1735057 0 0 [rt2,rt6,rt0,rt0,rt3,rt0,rt0,rt39,rt6,rt0,rt92,rt6,rt0,rt6,rt2,rt1,rt1,rt190,rt1,rt83,rt107,rt108,rt458,rt125,rt320] [rt7,rt7,rt7,rt7,rt7,rt7,rt19,rt19,rt48,rt48,rt26,rt8,rt8,rt8,rt26,rt8,rt8,rt8,rt26,rt8,rt3,rt125,rt125,rt125,rt320],
+quote90 12055 95736942237 5351968051 152450219 1735057 0 0 [rt12,rt12,rt32,rt16,rt3,rt16,rt2,rt39,rt0,rt1,rt32,rt6,rt16,rt2,rt0,rt0,rt0,rt1,rt2,rt83,rt107,rt108,rt458,rt125,rt320] [rt7,rt7,rt7,rt7,rt7,rt7,rt19,rt19,rt48,rt48,rt26,rt8,rt8,rt8,rt26,rt8,rt8,rt8,rt26,rt8,rt0,rt125,rt125,rt125,rt320]]
 private theorem success : checkAll p_31_25_25_0_0 lg mn introIndices startCap tickets = true := by decide +kernel
-private theorem amount : price p_31_25_25_0_0 lg mn ≤ 93574088287497928 := by decide +kernel
-theorem cert : Cert p_31_25_25_0_0 ![5000000000000,1490000000000,0,0] 93574088287497928 := approve _ lg mn tickets _ success amount
-theorem total : totalFee p_31_25_25_0_0 93574088287497928 ≤ 95849213734519986 := by decide +kernel
+private theorem amount : price p_31_25_25_0_0 lg mn ≤ 84942331259941008 := by decide +kernel
+theorem cert : Cert p_31_25_25_0_0 vx1 84942331259941008 := approve _ lg mn tickets _ success amount
+theorem total : totalFee p_31_25_25_0_0 84942331259941008 ≤ 87772477633920424 := by decide +kernel
 end p_31_25_25_0_0_v
 
 namespace p_31_25_8_0_0_v
-private def lg : Ledger := ⟨![5000000000000,1490000000000,0,0],![495974260272,0,379178661,443303094],fun i => ([![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![58180585361,20308303023,0,182841317],
-![0,0,0,0],
-![76814477094,0,8311181499,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,51720855355,0,1097636559],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,325697029],
-![0,6774705416,0,0],
-![568272028864,492592184000,0,1872819565],
-![5790673600102,0,66184333459,0],
-![0,0,0,0],
-![41616449437086,707696492603,74671475387,0],
-![38408058643611,240666874861,0,0]] : List Vec).getD i (fun _ => 0)⟩
+private def lg : Ledger := ⟨vx1,vx10,fun i => ([vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx9,
+vx0,
+![25266567190,0,8071011014,0],
+![0,83562929966,0,0],
+![0,0,193254228,0],
+vx25,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+![2931087252771,746273856293,61564092079,753118926],
+![16907999857001,0,56080028879,0],
+![16945028558206,0,0,5754],
+vx44,
+vx45] : List Vec).getD i (fun _ => 0)⟩
 private def mn : Menu
-  | none => ![1463714559683,107006727334,18511626316,550821936]
+  | none => vx4
   | some i => match i.val with
-    | 1 => ![379918035610,110025500477,10686650043,451680096]
-    | 3 => ![375235368612,110238032465,10639031896,457173671]
-    | 4 => ![375235368612,110238032465,10639031896,457173671]
-    | 5 => ![1387025992451,106106965227,17541746311,593234651]
-    | 7 => ![1516963990882,106904294380,18434749591,524877933]
-    | 9 => ![1393648447379,106070700787,17625499848,589379476]
-    | 10 => ![1638928910693,107416151645,18818888631,514115583]
-    | 12 => ![1399906775633,106133742489,17704647961,585736601]
-    | 13 => ![1537567823882,108251286586,19445649099,514839981]
-    | 15 => ![2255994908873,104904249255,15703720021,622121064]
-    | 16 => ![2612203950173,211549333358,39152146543,351913486]
-    | 17 => ![1722871811963,106355615180,17983133451,538202209]
-    | 18 => ![1678489367303,106192069597,17777591346,545353559]
+    | 1 => ![635935335964,51513249772,12004901818,249721230]
+    | 3 => vx46
+    | 4 => vx46
+    | 5 => vx47
+    | 7 => vx4
+    | 9 => vx4
+    | 10 => vx4
+    | 12 => ![1338519965037,95737736321,17742282008,456014154]
+    | 13 => vx4
+    | 15 => vx48
+    | 16 => ![2435646487082,126762091047,38608233268,367945784]
+    | 17 => ![1472091219038,95737736321,16617081488,456014154]
+    | 18 => vx4
     | _ => fun _ => 0
 private def tickets : List Ticket := [
-⟨50956,110024510041,10685641989,127574842,3058623,88188923,4516796,[70482905, 70482905, 70482905, 70482905, 70482905, 70482905, 64336128, 64336128, 81431222, 81431222, 69639514, 59990690, 59990690, 59990690, 69639514, 59990690, 59990690, 59990690, 69639514, 56002870, 38966569, 87962293, 88664532, 145831568, 177992547],[5700525, 5700525, 5700525, 5700525, 5700525, 5700525, 6266417, 6266417, 4908009, 4908009, 5770160, 6735169, 6735169, 6735169, 5770160, 6735169, 6735169, 6735169, 5770160, 7226937, 10470719, 4528250, 4492758, 2648028, 2140693]⟩,
-⟨50956,110237248587,10638023901,126002473,3102676,87101988,4571730,[70179605, 70179605, 70179605, 70179605, 70179605, 70179605, 64025227, 64025227, 81054026, 81054026, 69316938, 59843266, 59843266, 59843266, 69316938, 59843266, 59843266, 59843266, 69316938, 55865245, 38851026, 87906405, 88615187, 145817628, 177983010],[5724685, 5724685, 5724685, 5724685, 5724685, 5724685, 6298355, 6298355, 4930458, 4930458, 5799459, 6752177, 6752177, 6752177, 5799459, 6752177, 6752177, 6752177, 5799459, 7244653, 10503302, 4531074, 4495252, 2648334, 2140808]⟩,
-⟨50956,110237248587,10638023901,126002473,3102676,87101988,4571730,[70179605, 70179605, 70179605, 70179605, 70179605, 70179605, 64025227, 64025227, 81054026, 81054026, 69316938, 59843266, 59843266, 59843266, 69316938, 59843266, 59843266, 59843266, 69316938, 55865245, 38851026, 87906405, 88615187, 145817628, 177983010],[5724685, 5724685, 5724685, 5724685, 5724685, 5724685, 6298355, 6298355, 4930458, 4930458, 5799459, 6752177, 6752177, 6752177, 5799459, 6752177, 6752177, 6752177, 5799459, 7244653, 10503302, 4531074, 4495252, 2648334, 2140808]⟩,
-⟨51339,106106160840,12494572037,0,0,0,0,[111730786, 111730786, 111730786, 111730786, 111730786, 111730786, 99559559, 99559559, 122605207, 122605207, 104851270, 80039970, 80039970, 80039970, 104851270, 80039970, 80039970, 80039970, 104851270, 74719394, 51579061, 94062907, 95375328, 147353207, 179033552],[3525850, 3525850, 3525850, 3525850, 3525850, 3525850, 3982179, 3982179, 3197857, 3197857, 3765204, 4994340, 4994340, 4994340, 3765204, 4994340, 4994340, 4994340, 3765204, 5363063, 7864784, 4219922, 4159173, 2616758, 2128111]⟩,
-⟨50434,106903511253,11569048328,0,0,0,0,[117418705, 117418705, 117418705, 117418705, 117418705, 117418705, 107178689, 107178689, 133072247, 133072247, 113802623, 82804686, 82804686, 82804686, 113802623, 82804686, 82804686, 82804686, 113802623, 77300328, 54785345, 95613774, 96300720, 147740030, 179298192],[3343167, 3343167, 3343167, 3343167, 3343167, 3343167, 3684228, 3684228, 2928402, 2928402, 3453766, 4826270, 4826270, 4826270, 3453766, 4826270, 4826270, 4826270, 3453766, 5183974, 7391534, 4149086, 4120029, 2610312, 2124913]⟩,
-⟨53259,106069891178,13843494292,0,0,0,0,[112264250, 112264250, 112264250, 112264250, 112264250, 112264250, 100015775, 100015775, 123138671, 123138671, 105307486, 80299270, 80299270, 80299270, 105307486, 80299270, 80299270, 80299270, 105307486, 74961457, 51742473, 94141949, 95462119, 147372922, 179047040],[3507289, 3507289, 3507289, 3507289, 3507289, 3507289, 3962881, 3962881, 3182911, 3182911, 3749331, 4976392, 4976392, 4976392, 3749331, 4976392, 4976392, 4976392, 3749331, 5345867, 7839020, 4215927, 4155502, 2616429, 2127948]⟩,
-⟨49792,107415363509,11737517013,0,0,0,0,[119865450, 119865450, 119865450, 119865450, 119865450, 119865450, 109412055, 109412055, 142897038, 142897038, 122204728, 83993971, 83993971, 83993971, 122204728, 83993971, 83993971, 83993971, 122204728, 78410557, 57794893, 96698776, 96698791, 148103119, 179546593],[3274617, 3274617, 3274617, 3274617, 3274617, 3274617, 3606524, 3606524, 2712512, 2712512, 3209077, 4755492, 4755492, 4755492, 3209077, 4755492, 4755492, 4755492, 3209077, 5107126, 6996247, 4103191, 4103190, 2604261, 2121911]⟩,
-⟨56174,106132951327,17324293330,0,0,0,0,[112768376, 112768376, 112768376, 112768376, 112768376, 112768376, 100446900, 100446900, 123642797, 123642797, 105738611, 80544309, 80544309, 80544309, 105738611, 80544309, 80544309, 80544309, 105738611, 75190208, 51896898, 94216643, 95544138, 147391553, 179059786],[3489750, 3489750, 3489750, 3489750, 3489750, 3489750, 3944645, 3944645, 3168787, 3168787, 3734332, 4960792, 4960792, 4960792, 3734332, 4960792, 4960792, 4960792, 3734332, 5330033, 7814673, 4212152, 4152032, 2616119, 2127794]⟩,
-⟨60565,108250501202,19034735303,0,0,0,0,[123857557, 123857557, 123857557, 123857557, 123857557, 123857557, 109930304, 109930304, 134731978, 134731978, 115222015, 85934407, 85934407, 85934407, 115222015, 85934407, 85934407, 85934407, 115222015, 80222004, 55293756, 95859691, 97348284, 147801368, 179340155],[3162770, 3162770, 3162770, 3162770, 3162770, 3162770, 3588493, 3588493, 2891931, 2891931, 3404712, 4640011, 4640011, 4640011, 3404712, 4640011, 4640011, 4640011, 3404712, 4981740, 7318917, 4138684, 4075716, 2609290, 2124406]⟩,
-⟨42118,104903458046,6545508638,0,0,0,0,[100023614, 100023614, 100023614, 100023614, 100023614, 100023614, 91300612, 91300612, 152961076, 152961076, 131949927, 74349487, 74349487, 74349487, 139621435, 74349487, 74349487, 74349487, 139621435, 69407180, 73021316, 93470622, 93470637, 149940117, 180803346],[3962550, 3962550, 3962550, 3962550, 3962550, 3962550, 4359530, 4359530, 2523310, 2523310, 2953064, 5392528, 5392528, 5392528, 2784490, 5392528, 5392528, 5392528, 2784490, 5791262, 5498325, 4249856, 4249856, 2573650, 2106722]⟩,
-⟨0,211548553015,0,0,0,0,0,[170456466, 202924353, 210424022, 170456466, 170456466, 202924353, 170456466, 146945235, 115173298, 146945235, 189253160, 146945235, 146945235, 146945235, 189253160, 146945235, 146945235, 146945235, 189253160, 137177199, 81810958, 108685960, 117769525, 151000547, 181528823],[2231772, 1839373, 1777574, 2231772, 2231772, 1839373, 2231772, 2623556, 3406077, 2623556, 2004600, 2623556, 2623556, 2623556, 2004600, 2623556, 2623556, 2623556, 2004600, 2838200, 4885410, 3631786, 3333338, 2555980, 2097954]⟩,
-⟨46734,106354831674,9612523774,0,0,0,0,[114542169, 114542169, 114542169, 114542169, 114542169, 114542169, 104553014, 104553014, 149658996, 149658996, 127987515, 81406494, 81406494, 81406494, 127987515, 81406494, 81406494, 81406494, 127987515, 75995079, 59866228, 95832708, 95832724, 148353016, 179717556],[3428035, 3428035, 3428035, 3428035, 3428035, 3428035, 3775581, 3775581, 2578335, 2578335, 3047061, 4909481, 4909481, 4909481, 3047061, 4909481, 4909481, 4909481, 3047061, 5274321, 6749528, 4139826, 4139825, 2600097, 2119845]⟩,
-⟨44896,106191068246,8497561625,0,0,0,0,[113232984, 113232984, 113232984, 113232984, 113232984, 113232984, 103358002, 103358002, 146083807, 146083807, 124930034, 80770141, 80770141, 80770141, 124930034, 80770141, 80770141, 80770141, 124930034, 75401027, 58771070, 95619711, 95619727, 148220890, 179001978],[3473585, 3473585, 3473585, 3473585, 3473585, 3473585, 3821505, 3821505, 2642485, 2642485, 3132723, 4947352, 4947352, 4947352, 3132723, 4947352, 4947352, 4947352, 3132723, 5315441, 6875869, 4148835, 4148835, 2602299, 2128493]⟩,
-⟨52591,107005946764,15229020209,0,0,0,0,[117908365, 117908365, 117908365, 117908365, 117908365, 117908365, 104842589, 104842589, 128782786, 115173298, 110134300, 83042694, 83042694, 83042694, 110134300, 83042694, 83042694, 83042694, 110134300, 77522515, 53471389, 94978219, 96380385, 147581508, 179189741],[3329448, 3329448, 3329448, 3329448, 3329448, 3329448, 3765506, 3765506, 3024780, 3406077, 3581395, 4812106, 4812106, 4812106, 3581395, 4812106, 4812106, 4812106, 3581395, 5168595, 7579208, 4175971, 4116659, 2612953, 2126224]⟩]
+quote90 12055 51512460826 7076422806 162228344 1623394 109372908 2472482 [rt2,rt0,rt0,rt2,rt0,rt1,rt0,rt449,rt6,rt2,rt487,rt6,rt2,rt6,rt0,rt2,rt1,rt488,rt0,rt489,rt241,rt242,rt321,rt149,rt150] [rt15,rt15,rt15,rt15,rt15,rt15,rt271,rt271,rt417,rt417,rt189,rt56,rt56,rt56,rt189,rt56,rt56,rt56,rt189,rt56,rt1,rt491,rt491,rt149,rt150],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt6,rt2,rt6,rt2,rt451,rt303,(205190268,1247726),rt245,rt6,rt2,rt275,rt6,rt754,rt2,rt3,rt1,rt3,rt319,rt0,rt276,rt99,rt100,rt151,rt57,rt58] [rt15,rt15,rt15,rt15,rt15,rt15,rt121,rt121,rt222,rt222,rt79,rt18,rt18,rt18,rt79,rt18,rt18,rt18,rt79,rt18,rt0,rt277,rt277,rt57,rt58],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt2,rt2,rt6,rt0,rt2,rt3,rt2,rt245,rt6,rt2,rt275,rt2,rt0,rt2,rt2,rt0,rt1,rt319,rt0,rt276,rt99,rt100,rt151,rt57,rt58] [rt15,rt15,rt15,rt15,rt15,rt15,rt121,rt121,rt222,rt222,rt79,rt18,rt18,rt18,rt79,rt18,rt18,rt18,rt79,rt18,rt1,rt277,rt277,rt57,rt58],
+quote90 12055 95736942237 4898115191 152450219 1735057 0 0 [rt0,rt2,rt2,rt0,rt2,rt188,rt0,rt39,rt3,rt3,rt92,rt1,rt2,rt2,rt0,rt0,rt223,rt3,rt801,rt83,rt755,rt756,rt110,rt37,rt492] [rt7,rt7,rt7,rt7,rt7,rt7,rt122,rt122,rt419,rt419,rt304,rt8,rt8,rt8,rt304,rt8,rt8,rt8,rt304,rt8,rt802,rt249,rt249,rt37,rt492],
+quote90 12055 95736942237 5147999947 152450219 1735057 0 0 [rt2,rt0,rt0,rt0,rt3,rt188,rt3,rt39,rt1,rt0,rt92,rt0,rt0,rt0,rt0,rt1,rt223,rt190,rt2,rt83,rt107,rt108,rt110,rt37,rt59] [rt7,rt7,rt7,rt7,rt7,rt7,rt19,rt19,rt48,rt48,rt26,rt8,rt8,rt8,rt26,rt8,rt8,rt8,rt26,rt8,rt459,rt249,rt249,rt37,rt59],
+quote90 12055 95736942237 4861717899 152450219 1735057 0 0 [rt1,rt1,rt1,rt0,rt0,rt0,rt1,rt39,rt41,rt0,rt92,rt6,rt1,rt0,rt1,rt0,rt0,rt190,rt0,rt83,rt107,rt108,rt110,rt37,rt59] [rt7,rt7,rt7,rt7,rt7,rt7,rt19,rt19,rt48,rt48,rt26,rt8,rt8,rt8,rt26,rt8,rt8,rt8,rt26,rt8,rt0,rt249,rt249,rt37,rt59],
+quote90 12055 95736942237 5275673070 152450219 1735057 0 0 [rt0,rt2,rt2,rt1,rt0,rt0,rt753,rt39,rt41,rt6,rt92,rt6,rt2,rt2,rt797,rt1,rt0,rt1,rt1,rt83,rt107,rt108,rt110,rt37,rt59] [rt7,rt7,rt7,rt7,rt7,rt7,rt19,rt19,rt48,rt48,rt26,rt8,rt8,rt8,rt26,rt8,rt8,rt8,rt26,rt8,rt0,rt249,rt249,rt37,rt59],
+quote90 12055 95736942237 4690458545 162773159 1617173 0 0 [rt1,rt1,rt0,rt1,rt1,rt1,rt2,rt455,rt6,rt2,rt3,(290662044,850374),rt0,rt2,rt0,rt0,rt1,rt190,rt1,rt757,rt107,rt108,(162684716,1618183),rt37,rt59] [rt7,rt7,rt7,rt7,rt7,rt7,rt19,rt19,rt48,rt48,rt26,rt109,rt109,rt109,rt26,rt109,rt109,rt109,rt26,rt109,rt3,(114462607,2351128),(114462607,2351128),rt37,rt59],
+quote90 12055 95736942237 5351968051 152450219 1735057 0 0 [rt2,rt2,rt0,rt0,rt2,rt16,rt3,rt39,rt12,rt32,rt92,rt12,rt0,rt32,rt3,rt0,rt12,rt190,rt1,rt83,rt107,rt108,rt110,rt37,rt59] [rt7,rt7,rt7,rt7,rt7,rt7,rt19,rt19,rt48,rt32,rt26,rt8,rt8,rt8,rt26,rt8,rt8,rt8,rt26,rt8,rt459,rt249,rt249,rt37,rt59],
+quote90 12055 95736942237 4585502711 152450219 1735057 0 0 [rt1,rt1,rt0,rt0,rt2,rt1,rt1,rt39,rt1,rt6,rt92,rt6,rt0,rt0,rt0,rt2,rt223,rt0,rt0,rt83,rt758,rt759,rt110,rt37,rt493] [rt7,rt7,rt7,rt7,rt7,rt7,rt122,rt122,rt760,rt760,rt305,rt8,rt8,rt8,rt305,rt8,rt8,rt8,rt305,rt8,rt0,rt249,rt249,rt37,rt493],
+quote90 0 126761304877 0 250671290 990891 0 0 [rt0,rt2,rt16,rt1,rt3,rt0,rt2,rt2,rt2,rt2,rt1,rt3,rt0,rt2,rt3,rt3,rt1,rt0,rt3,rt798,rt799,rt800,(186315465,1398082),rt647,rt648] [rt201,rt201,rt201,rt201,rt0,rt201,rt490,rt490,rt569,rt1,rt406,rt148,rt148,rt148,rt406,rt148,rt148,rt148,rt3,rt148,(236636540,1070146),(131088863,2036700),(131088863,2036700),rt647,rt648],
+quote90 12055 95736942237 5089945554 152450219 1735057 0 0 [rt2,rt0,rt2,rt2,rt3,rt1,rt0,rt39,rt41,rt0,rt92,rt6,rt3,rt41,rt2,rt3,rt223,(173586569,1503508),rt0,rt83,rt761,rt762,rt110,rt37,rt494] [rt7,rt7,rt7,rt7,rt7,rt7,rt273,rt273,rt420,rt420,rt306,rt8,rt8,rt8,rt306,rt8,rt8,rt8,rt306,rt8,rt1,rt249,rt249,rt37,rt494],
+quote90 12055 95736942237 5351968051 152450219 1735057 0 0 [rt2,rt2,rt0,rt2,rt0,rt188,rt0,rt39,rt6,rt0,rt92,rt6,rt1,rt2,rt0,rt0,rt223,rt190,rt1,rt83,rt107,rt108,rt110,rt37,rt59] [rt7,rt7,rt7,rt7,rt7,rt7,rt19,rt19,rt48,rt48,rt26,rt8,rt8,rt8,rt26,rt8,rt8,rt8,rt26,rt8,rt3,rt249,rt249,rt37,rt59],
+quote90 12055 95736942237 5351968051 152450219 1735057 0 0 [rt1,rt12,rt52,rt16,rt12,rt1,rt0,rt16,rt1,rt3,rt12,rt0,rt12,rt0,rt2,rt1,rt223,rt190,rt1,rt83,rt107,rt108,rt1,rt37,rt59] [rt7,rt7,rt7,rt7,rt7,rt7,rt19,rt19,rt48,rt48,rt26,rt8,rt8,rt8,rt26,rt8,rt8,rt8,rt26,rt8,rt3,rt249,rt249,rt37,rt59]]
 private theorem success : checkAll p_31_25_8_0_0 lg mn introIndices startCap tickets = true := by decide +kernel
-private theorem amount : price p_31_25_8_0_0 lg mn ≤ 96257080705228800 := by decide +kernel
-theorem cert : Cert p_31_25_8_0_0 ![5000000000000,1490000000000,0,0] 96257080705228800 := approve _ lg mn tickets _ success amount
-theorem total : totalFee p_31_25_8_0_0 96257080705228800 ≤ 98532206152250858 := by decide +kernel
+private theorem amount : price p_31_25_8_0_0 lg mn ≤ 87738233876854294 := by decide +kernel
+theorem cert : Cert p_31_25_8_0_0 vx1 87738233876854294 := approve _ lg mn tickets _ success amount
+theorem total : totalFee p_31_25_8_0_0 87738233876854294 ≤ 90633281124607110 := by decide +kernel
 end p_31_25_8_0_0_v
 
 namespace p_31_27_24_0_0_v
-private def lg : Ledger := ⟨![5000000000000,1490000000000,0,0],![282976484236,0,0,526367802],fun i => ([![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![189167108459,33740679443,0,206957936],
-![0,0,0,0],
-![158825730032,0,6935783357,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,46031354652,0,1001976690],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,6790300215,0,319668985],
-![568272028864,493599435260,0,880422973],
-![5790673600102,0,66379363260,1125148276],
-![39488882833686,0,0,0],
-![0,732455891000,48906985376,0],
-![37615316822010,232987588270,20216552711,0]] : List Vec).getD i (fun _ => 0)⟩
+private def lg : Ledger := ⟨vx1,vx5,fun i => ([vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx26,
+vx0,
+![171363139447,0,7293968752,0],
+![0,0,1431551449,0],
+![0,78517088088,646522533,0],
+![0,0,0,1389572973],
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+![2931087252771,746273856293,56380939118,0],
+![16907999857001,0,53935525308,939351800],
+vx58,
+![0,377368402134,1572132407,0],
+![24615451164691,198966336033,0,0]] : List Vec).getD i (fun _ => 0)⟩
 private def mn : Menu
-  | none => ![1119842216727,97845292738,17189609901,569596251]
+  | none => ![1032521267966,87647904617,15551151496,488400352]
   | some i => match i.val with
-    | 1 => ![379917954011,102399297232,12393609116,451680073]
-    | 3 => ![375235368837,102399297232,12393609116,457173630]
-    | 4 => ![375235368837,102399297232,12393609116,457173630]
-    | 5 => ![1059475219847,96882546330,16262973476,604736726]
-    | 7 => ![1229270945607,97554212014,16962410657,573715452]
-    | 9 => ![1068396928407,96833966195,16399923381,599543096]
-    | 10 => ![1390513511819,97964581339,17282714066,562571435]
-    | 12 => ![1083368437107,109493638151,16629737166,590828181]
-    | 13 => ![1184513961297,105284715250,19670733946,531950636]
-    | 15 => ![1765907852847,98211990763,17475826006,555852620]
-    | 16 => ![2031412665847,187994559104,34774417265,296963074]
-    | 17 => ![1400752700837,96932524446,16477161016,590598447]
-    | 18 => ![1364166355227,96672402614,16246908156,599144551]
+    | 1 => vx59
+    | 3 => ![585363813384,51513487353,11046669168,249721464]
+    | 4 => ![585363813384,51513487353,11046669168,249721464]
+    | 5 => ![1240277826965,87647904617,15551151523,488400352]
+    | 7 => vx27
+    | 9 => vx27
+    | 10 => vx27
+    | 12 => ![1032521267966,87647904617,15947328954,488400352]
+    | 13 => vx27
+    | 15 => ![1624163858967,87874613324,15814348773,482125352]
+    | 16 => ![1997651785967,122903807368,34486940318,402426577]
+    | 17 => ![1211761180967,87647904617,15551151523,488400352]
+    | 18 => vx27
     | _ => fun _ => 0
 private def tickets : List Ticket := [
-⟨50956,102398502146,12392600703,127574842,3058623,88188923,4516796,[64811728, 64811728, 64811728, 64811728, 64811728, 64811728, 58698089, 58698089, 98835275, 98835275, 69639514, 59843266, 59843266, 59843266, 69639514, 59843266, 59843266, 59843266, 69639514, 55865245, 38966569, 87962293, 88817310, 139497828, 172035335],[6217559, 6217559, 6217559, 6217559, 6217559, 6217559, 6884289, 6884289, 4012817, 4012817, 5770160, 6752177, 6752177, 6752177, 5770160, 6752177, 6752177, 6752177, 5770160, 7244653, 10470719, 4528250, 4485037, 2787206, 2212690]⟩,
-⟨50956,102398502146,12392600703,126002473,3102676,87101988,4571730,[64353915, 64353915, 64353915, 64353915, 64353915, 64353915, 58375513, 58375513, 98377462, 98377462, 69316938, 59843266, 59843266, 59843266, 69316938, 59843266, 59843266, 59843266, 69316938, 55865245, 38851026, 87906405, 88817310, 139483888, 172035335],[6264590, 6264590, 6264590, 6264590, 6264590, 6264590, 6921502, 6921502, 4032182, 4032182, 5799459, 6752177, 6752177, 6752177, 5799459, 6752177, 6752177, 6752177, 5799459, 7244653, 10503302, 4531074, 4485037, 2787512, 2212690]⟩,
-⟨50956,102398502146,12392600703,126002473,3102676,87101988,4571730,[64353915, 64353915, 64353915, 64353915, 64353915, 64353915, 58375513, 58375513, 98377462, 98377462, 69316938, 59843266, 59843266, 59843266, 69316938, 59843266, 59843266, 59843266, 69316938, 55865245, 38851026, 87906405, 88817310, 139483888, 172035335],[6264590, 6264590, 6264590, 6264590, 6264590, 6264590, 6921502, 6921502, 4032182, 4032182, 5799459, 6752177, 6752177, 6752177, 5799459, 6752177, 6752177, 6752177, 5799459, 7244653, 10503302, 4531074, 4485037, 2787512, 2212690]⟩,
-⟨51339,96881648534,14510592152,0,0,0,0,[103585750, 103585750, 103585750, 103585750, 103585750, 103585750, 86018335, 86018335, 137609297, 137609297, 96959761, 71822722, 71822722, 71822722, 96959761, 71822722, 71822722, 71822722, 96959761, 67048380, 48752403, 92695663, 92827014, 140678444, 172852572],[3811871, 3811871, 3811871, 3811871, 3811871, 3811871, 4635016, 4635016, 2828705, 2828705, 4092151, 5593800, 5593800, 5593800, 4092151, 5593800, 5593800, 5593800, 4092151, 6005503, 8331956, 4289023, 4282385, 2761263, 2202813]⟩,
-⟨50434,97553428694,13621540216,0,0,0,0,[108040765, 108040765, 108040765, 108040765, 108040765, 108040765, 97715484, 97715484, 152217729, 152217729, 108656909, 73988163, 73988163, 73988163, 108656909, 73988163, 73988163, 73988163, 108656909, 69069875, 52942202, 93551785, 93551819, 141183924, 173198388],[3654234, 3654234, 3654234, 3654234, 3654234, 3654234, 4060184, 4060184, 2535697, 2535697, 3632797, 5421310, 5421310, 5421310, 3632797, 5421310, 5421310, 5421310, 3632797, 5821899, 7654793, 4245754, 4245753, 2750156, 2198634]⟩,
-⟨53259,96832785519,15861795948,0,0,0,0,[104458044, 104458044, 104458044, 104458044, 104458044, 104458044, 86632955, 86632955, 138481591, 138481591, 97574381, 72246717, 72246717, 72246717, 97574381, 72246717, 72246717, 72246717, 97574381, 67444189, 48972554, 92802149, 92968931, 140705004, 172870742],[3778885, 3778885, 3778885, 3778885, 3778885, 3778885, 4598438, 4598438, 2809537, 2809537, 4066153, 5560027, 5560027, 5560027, 4066153, 5560027, 5560027, 5560027, 4066153, 5969554, 8293819, 4283641, 4275212, 2760680, 2202594]⟩,
-⟨49792,97963792619,13758128838,0,0,0,0,[110080914, 110080914, 110080914, 110080914, 110080914, 110080914, 100480809, 100480809, 154257878, 154257878, 119764834, 74979815, 74979815, 74979815, 119764834, 74979815, 74979815, 74979815, 115173298, 69995607, 56920948, 93883705, 93883740, 141663941, 173526784],[3583253, 3583253, 3583253, 3583253, 3583253, 3583253, 3943210, 3943210, 2501700, 2501700, 3277436, 5344596, 5344596, 5344596, 3277436, 5344596, 5344596, 5344596, 3406077, 5739341, 7108751, 4228979, 4228977, 2739608, 2194665]⟩,
-⟨56174,109492857808,16628685079,0,0,0,0,[105921824, 105921824, 105921824, 105921824, 105921824, 105921824, 87664337, 87664337, 139945371, 139945371, 98605763, 72958214, 72958214, 72958214, 98605763, 72958214, 72958214, 72958214, 98605763, 68108390, 49341984, 92980841, 93207080, 140749574, 172901234],[3727957, 3727957, 3727957, 3727957, 3727957, 3727957, 4543309, 4543309, 2777372, 2777372, 4022525, 5503352, 5503352, 5503352, 4022525, 5503352, 5503352, 5503352, 4022525, 5909227, 8229823, 4274610, 4263176, 2759700, 2202225]⟩,
-⟨60565,105283934907,19669670271,0,0,0,0,[115810891, 115810891, 115810891, 115810891, 115810891, 115810891, 94632192, 94632192, 149834438, 149834438, 105573617, 82373064, 82373064, 82373064, 105573617, 82373064, 82373064, 82373064, 105573617, 76897398, 51837799, 94188057, 96358372, 141050683, 173107233],[3388213, 3388213, 3388213, 3388213, 3388213, 3388213, 4191150, 4191150, 2575411, 2575411, 3740072, 4851957, 4851957, 4851957, 3740072, 4851957, 4851957, 4851957, 3740072, 5211864, 7823991, 4213597, 4117590, 2753084, 2199736]⟩,
-⟨42118,98211202189,7997220794,0,0,0,0,[111310926, 111310926, 111310926, 111310926, 111310926, 111310926, 101603552, 101603552, 155487890, 155487890, 134129639, 75577684, 75577684, 75577684, 141927874, 75577684, 75577684, 75577684, 141927874, 70553734, 66183994, 94083821, 94083856, 142781485, 174291335],[3540458, 3540458, 3540458, 3540458, 3540458, 3540458, 3895718, 3895718, 2481204, 2481204, 2905167, 5303213, 5303213, 5303213, 2733808, 5303213, 5303213, 5303213, 2733808, 5694883, 6084012, 4218865, 4218863, 2715051, 2185425]⟩,
-⟨0,187993778761,0,0,0,0,0,[198612885, 198612885, 198612885, 198612885, 198612885, 198612885, 152974627, 146945235, 146945235, 146945235, 163916052, 129133695, 129133695, 129133695, 163916052, 129133695, 129133695, 129133695, 163916052, 120549663, 72735464, 104296178, 112009857, 143571890, 174832078],[1891480, 1891480, 1891480, 1891480, 1891480, 1891480, 2523084, 2623556, 2623556, 2623556, 2340760, 3014949, 3014949, 3014949, 2340760, 3014949, 3014949, 3014949, 2340760, 3255447, 5521095, 3784517, 3516140, 2697682, 2178889]⟩,
-⟨46734,96931739765,11643725614,0,0,0,0,[104950001, 104950001, 104950001, 104950001, 104950001, 104950001, 95797360, 95797360, 149126965, 149126965, 120470207, 72485841, 72485841, 72485841, 120470207, 72485841, 72485841, 72485841, 120470207, 67667418, 57173605, 93048935, 93048970, 141694423, 173547638],[3761769, 3761769, 3761769, 3761769, 3761769, 3761769, 4141321, 4141321, 2587200, 2587200, 3257673, 5540979, 5540979, 5540979, 3257673, 5540979, 5540979, 5540979, 3257673, 5949279, 7076226, 4271169, 4271167, 2738938, 2194413]⟩,
-⟨44896,96671567401,10539585887,0,0,0,0,[103483424, 103483424, 103483424, 103483424, 103483424, 103483424, 94458682, 94458682, 115173298, 115173298, 117949790, 71772985, 71772985, 71772985, 117949790, 71772985, 71772985, 71772985, 117949790, 67001948, 56270818, 92810331, 92810366, 141585506, 173473124],[3816199, 3816199, 3816199, 3816199, 3816199, 3816199, 4199919, 4199919, 3406077, 3406077, 3328288, 5597762, 5597762, 5597762, 3328288, 5597762, 5597762, 5597762, 3328288, 6009721, 7192443, 4283228, 4283226, 2741331, 2195313]⟩,
-⟨52591,97844509946,17083201943,0,0,0,0,[109487893, 109487893, 109487893, 109487893, 109487893, 109487893, 90176996, 90176996, 143511440, 143511440, 101118421, 74691566, 74691566, 74691566, 101118421, 74691566, 74691566, 74691566, 101118421, 69726520, 50241993, 93416172, 93787259, 140858156, 172975519],[3603885, 3603885, 3603885, 3603885, 3603885, 3603885, 4416318, 4416318, 2699011, 2699011, 3916239, 5365280, 5365280, 5365280, 3916239, 5365280, 5365280, 5365280, 3916239, 5762258, 8075592, 4252608, 4233853, 2757314, 2201327]⟩]
+quote90 12055 51512460826 7076422806 162228344 1623394 109372908 2472482 [rt0,rt3,rt2,rt3,rt0,rt1,rt0,rt407,rt6,rt0,rt487,rt2,rt2,rt2,rt2,rt1,rt1,rt488,rt2,rt489,rt241,rt242,(151877022,1741602),rt274,rt248] [rt10,rt10,rt10,rt10,rt10,rt10,rt421,rt421,rt803,rt803,rt189,rt56,rt56,rt56,rt189,rt56,rt56,rt56,rt189,rt56,rt1,(106858488,2532434),(106858488,2532434),rt274,rt248],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt804,rt381,rt2,rt3,rt373,rt208,rt0,rt202,rt2,rt0,rt275,rt6,rt0,rt6,rt0,rt0,rt3,rt3,rt2,rt276,rt99,rt100,(150791821,1753995),rt124,rt101] [rt10,rt10,rt10,rt10,rt10,rt10,rt224,rt224,rt495,rt495,rt79,rt18,rt18,rt18,rt79,rt18,rt18,rt18,rt79,rt18,rt3,rt805,rt805,rt124,rt101],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt6,rt1,rt6,rt3,rt2,rt208,rt3,rt202,rt6,rt0,rt275,rt0,rt754,rt6,rt0,rt2,rt418,rt319,rt2,rt276,rt99,rt100,(150791821,1753995),rt124,rt101] [rt10,rt10,rt10,rt10,rt10,rt10,rt224,rt224,rt495,rt495,rt79,rt18,rt18,rt18,rt79,rt18,rt18,rt18,rt79,rt18,rt496,rt805,rt805,rt124,rt101],
+quote90 12055 87647116147 5261728299 142671045 1862286 0 0 [rt1,rt0,rt0,rt0,rt3,rt70,rt0,rt33,rt1,rt0,rt307,rt3,rt0,rt2,rt0,rt1,rt570,(179147034,1457454),(246764245,1012955),rt278,rt763,rt764,rt571,rt649,rt650] [rt4,rt4,rt4,rt4,rt4,rt4,rt422,rt422,rt765,(139368896,1912013),rt651,rt20,rt20,rt20,rt651,rt20,rt20,rt20,rt651,rt20,rt3,rt55,rt55,rt649,rt650],
+quote90 12055 87647116147 5491487033 138593452 1923690 0 0 [rt2,rt0,rt2,rt0,rt1,rt70,rt1,rt33,rt0,rt1,rt307,rt3,rt0,rt2,rt2,rt1,rt570,rt408,rt1,rt278,rt111,rt112,rt571,rt55,rt86] [rt4,rt4,rt4,rt4,rt4,rt4,rt44,rt44,rt179,rt179,rt87,rt20,rt20,rt20,rt87,rt20,rt20,rt20,rt87,rt20,rt0,rt55,rt55,rt55,rt86],
+quote90 12055 87647116147 5228262489 138593452 1923690 0 0 [rt3,rt1,rt6,rt1,rt2,rt70,rt0,rt33,rt2,rt6,rt307,rt806,rt0,rt6,rt0,rt1,rt570,rt408,rt1,rt278,rt111,rt112,rt571,rt55,rt86] [rt4,rt4,rt4,rt4,rt4,rt4,rt44,rt44,rt179,rt179,rt87,rt20,rt20,rt20,rt87,rt20,rt20,rt20,rt87,rt20,rt460,rt55,rt55,rt55,rt86],
+quote90 12055 87647116147 5608877208 138593452 1923690 0 0 [rt1,rt0,rt1,rt12,rt0,rt0,(219030256,1169570),rt33,rt6,rt2,rt307,rt806,rt0,rt6,(222528485,1149815),rt3,rt1,rt408,rt1,rt278,rt111,rt112,rt571,rt55,rt86] [rt4,rt4,rt4,rt4,rt4,rt4,rt44,rt44,rt179,rt179,rt87,rt20,rt20,rt20,rt87,rt20,rt20,rt20,rt87,rt20,rt460,rt55,rt55,rt55,rt86],
+quote90 12055 87647116147 5070796571 138593452 1923690 0 0 [rt12,rt3,rt3,rt2,rt2,rt1,rt2,rt409,rt2,rt16,(129180437,2065439),rt0,rt16,rt3,rt3,rt3,rt16,rt12,rt16,(66629879,4141618),rt111,rt112,(153607896,1721837),rt55,rt86] [rt4,rt4,rt4,rt4,rt4,rt4,rt44,rt44,rt179,rt179,rt87,rt322,rt322,rt322,rt87,rt322,rt322,rt322,rt87,rt322,rt1,(108076306,2503398),(108076306,2503398),rt55,rt86],
+quote90 12055 87647116147 5679027299 138593452 1923690 0 0 [rt1,rt2,rt2,rt1,rt1,rt1,rt1,rt33,rt6,rt2,rt307,rt6,rt3,rt6,rt2,rt0,rt0,rt408,rt1,rt278,rt111,rt112,rt571,rt55,rt86] [rt4,rt4,rt4,rt4,rt4,rt4,rt44,rt44,rt179,rt179,rt87,rt20,rt20,rt20,rt87,rt20,rt20,rt20,rt87,rt20,rt0,rt55,rt55,rt55,rt86],
+quote90 12055 87873830457 4963398278 145085694 1825924 0 0 [rt1,rt1,rt0,rt0,rt2,rt3,rt0,rt766,rt0,rt6,(128501964,2078272),rt2,rt3,rt0,(224878456,1136545),rt2,rt0,rt2,rt1,(66279930,4163400),rt807,rt808,(153457295,1723556),(109222829,2476061),(125061030,2144338)] [rt135,rt135,rt135,rt135,rt135,rt135,rt809,rt809,rt3,rt1,rt652,rt323,rt323,rt323,rt652,rt323,rt323,rt323,rt652,rt323,rt0,(107970346,2505924),(107970346,2505924),(109222829,2476061),(125061030,2144338)],
+quote90 0 122903019346 0 250671290 990891 0 0 [rt0,rt1,rt41,rt3,rt2,rt0,rt0,rt2,rt2,rt0,rt0,rt6,rt2,rt2,rt0,rt0,rt1,rt2,rt1,(115418329,2329478),rt767,rt768,(174604058,1495080),(110633809,2442419),(125821698,2129733)] [rt180,rt180,rt180,rt180,rt180,rt180,rt810,rt810,(207674642,1233696),(207674642,1233696),rt769,rt324,rt324,rt324,rt769,rt324,rt324,rt324,rt769,rt324,rt2,(122848905,2186811),(122848905,2186811),(110633809,2442419),(125821698,2129733)],
+quote90 12055 87647116147 5438108411 142671045 1862286 0 0 [rt1,rt0,rt0,rt1,rt0,rt70,rt2,rt33,rt1,rt0,rt307,rt1,rt2,rt2,rt0,rt0,rt0,rt0,rt1,rt278,rt770,rt771,rt571,rt653,rt654] [rt4,rt4,rt4,rt4,rt4,rt4,rt423,rt423,rt765,rt765,rt655,rt20,rt20,rt20,rt655,rt20,rt20,rt20,rt655,rt20,rt3,rt55,rt55,rt653,rt654],
+quote90 12055 87647116147 5679027299 138593452 1923690 0 0 [rt0,rt1,rt6,rt2,rt0,rt0,rt1,rt33,rt41,rt1,rt307,rt6,rt0,rt6,rt3,rt1,rt570,rt408,rt2,rt278,rt111,rt112,rt571,rt55,rt86] [rt4,rt4,rt4,rt4,rt4,rt4,rt44,rt44,rt179,rt179,rt87,rt20,rt20,rt20,rt87,rt20,rt20,rt20,rt87,rt20,rt0,rt55,rt55,rt55,rt86],
+quote90 12055 87647116147 5679027299 138593452 1923690 0 0 [rt12,rt3,rt12,rt12,rt32,rt1,rt3,rt16,rt3,rt2,rt307,rt1,rt52,rt0,rt0,rt0,rt1,rt408,rt0,rt278,rt111,rt112,rt1,rt55,rt86] [rt4,rt4,rt4,rt4,rt4,rt4,rt44,rt44,rt179,rt179,rt87,rt20,rt20,rt20,rt87,rt20,rt20,rt20,rt87,rt20,rt0,rt55,rt55,rt55,rt86]]
 private theorem success : checkAll p_31_27_24_0_0 lg mn introIndices startCap tickets = true := by decide +kernel
-private theorem amount : price p_31_27_24_0_0 lg mn ≤ 90619914566334809 := by decide +kernel
-theorem cert : Cert p_31_27_24_0_0 ![5000000000000,1490000000000,0,0] 90619914566334809 := approve _ lg mn tickets _ success amount
-theorem total : totalFee p_31_27_24_0_0 90619914566334809 ≤ 92895040013356867 := by decide +kernel
+private theorem amount : price p_31_27_24_0_0 lg mn ≤ 81835828951157105 := by decide +kernel
+theorem cert : Cert p_31_27_24_0_0 vx1 81835828951157105 := approve _ lg mn tickets _ success amount
+theorem total : totalFee p_31_27_24_0_0 81835828951157105 ≤ 84730876198909921 := by decide +kernel
 end p_31_27_24_0_0_v
 
 namespace p_31_27_3_0_0_v
-private def lg : Ledger := ⟨![5000000000000,1490000000000,0,0],![165474995212,0,0,445609500],fun i => ([![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![194749918049,52830823890,0,474735119],
-![0,0,0,0],
-![315607058057,0,6987780242,0],
-![0,0,0,0],
-![404913508072,0,0,0],
-![0,74270534377,0,804122489],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,8260060828,0,0],
-![0,0,0,298575851],
-![233569003416,454832998486,72638765231,1674757547],
-![6386292467793,0,0,0],
-![0,0,0,0],
-![40905757438182,711273482065,66370471339,0],
-![38408058643611,241500257986,0,0]] : List Vec).getD i (fun _ => 0)⟩
+private def lg : Ledger := ⟨vx1,vx3,fun i => ([vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx49,
+vx0,
+![483107811968,0,11830893139,0],
+![392527101050,0,0,0],
+vx0,
+![0,99676689791,0,1019346837],
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+![2568153850957,694219552902,43249113709,892328720],
+![17256144161001,0,73456820157,0],
+![16624797967360,0,0,0],
+![0,371259946359,1738200335,0],
+![24732343923641,210266556374,0,0]] : List Vec).getD i (fun _ => 0)⟩
 private def mn : Menu
-  | none => ![699468148021,87339327437,14188184561,704580295]
+  | none => ![764002902487,77543387789,14326504396,532028453]
   | some i => match i.val with
-    | 1 => ![379918035608,93840676566,14309316626,451680044]
-    | 3 => ![375235368612,94381851874,14188184090,457173548]
-    | 4 => ![375235368612,94381851874,14188184090,457173548]
-    | 5 => ![730001695201,95528379027,14807535511,660524520]
-    | 7 => ![1123907061502,86794025072,15984582266,610240360]
-    | 9 => ![739738195820,85361538326,18369453160,651675372]
-    | 10 => ![1067671863601,86975248736,16108504182,604998480]
-    | 12 => ![759521630107,115402925787,15406325291,634701180]
-    | 13 => ![825490861578,118956955998,16744460438,581299045]
-    | 15 => ![1212737757935,94047748476,19713004491,489064977]
-    | 16 => ![1525715774820,116494712359,28210390696,332880121]
-    | 17 => ![1043537403887,85050221246,14763135421,662768521]
-    | 18 => ![1015681729261,84777625568,14504758188,675827135]
+    | 1 => ![635935335963,51513247379,12004901708,249721244]
+    | 3 => ![585363821984,51513481147,11046669345,249721296]
+    | 4 => ![585363821984,51513481147,11046669345,249721296]
+    | 5 => ![888100506876,77543387789,14326504433,532028453]
+    | 7 => vx50
+    | 9 => vx50
+    | 10 => vx50
+    | 12 => ![718212128547,77543387789,14326504433,532028453]
+    | 13 => ![760936716007,77543387789,14326504433,532028453]
+    | 15 => ![1266441862877,78221676128,14968968512,516709923]
+    | 16 => ![1684838942877,111071024488,27521417324,454892388]
+    | 17 => ![940742580876,77543387789,14326504433,532028453]
+    | 18 => vx50
     | _ => fun _ => 0
 private def tickets : List Ticket := [
-⟨50956,93839887482,14308308382,127574842,3058623,88188923,4516796,[70464195, 70464195, 70464195, 70464195, 70464195, 70464195, 50988067, 50988067, 135650247, 135650247, 100624369, 65208185, 65208185, 65208185, 100624369, 65208185, 65208185, 65208185, 100624369, 61552237, 41806058, 96444724, 97342790, 145831568, 177992547],[5702015, 5702015, 5702015, 5702015, 5702015, 5702015, 7957963, 7957963, 2871753, 2871753, 3937138, 6176831, 6176831, 6176831, 3937138, 6176831, 6176831, 6176831, 3937138, 6555023, 9747562, 4113937, 4075949, 2648028, 2140693]⟩,
-⟨50956,94381058026,14187176095,126002473,3102676,87101988,4571730,[69859219, 69859219, 69859219, 69859219, 69859219, 69859219, 50665491, 50665491, 134878703, 134878703, 100301793, 64999144, 64999144, 64999144, 100301793, 64999144, 64999144, 64999144, 100301793, 61202143, 41690515, 96388836, 97217264, 145817628, 177983010],[5750205, 5750205, 5750205, 5750205, 5750205, 5750205, 8008822, 8008822, 2888707, 2888707, 3950783, 6198306, 6198306, 6198306, 3950783, 6198306, 6198306, 6198306, 3950783, 6595411, 9775617, 4116301, 4081259, 2648334, 2140808]⟩,
-⟨50956,94381058026,14187176095,126002473,3102676,87101988,4571730,[69859219, 69859219, 69859219, 69859219, 69859219, 69859219, 50665491, 50665491, 134878703, 134878703, 100301793, 64999144, 64999144, 64999144, 100301793, 64999144, 64999144, 64999144, 100301793, 61202143, 41690515, 96388836, 97217264, 145817628, 177983010],[5750205, 5750205, 5750205, 5750205, 5750205, 5750205, 8008822, 8008822, 2888707, 2888707, 3950783, 6198306, 6198306, 6198306, 3950783, 6198306, 6198306, 6198306, 3950783, 6595411, 9775617, 4116301, 4081259, 2648334, 2140808]⟩,
-⟨51339,95527598684,14806520180,0,0,0,0,[94315462, 94315462, 94315462, 94315462, 94315462, 94315462, 63705676, 63705676, 138823616, 138823616, 113341978, 67477687, 67477687, 67477687, 113341978, 67477687, 67477687, 67477687, 113341978, 62992176, 46361376, 97859063, 97859079, 146381146, 178368532],[4207158, 4207158, 4207158, 4207158, 4207158, 4207158, 6331182, 6331182, 2802021, 2802021, 3469793, 5966511, 5966511, 5966511, 3469793, 5966511, 5966511, 5966511, 3469793, 6404479, 8770918, 4054110, 4054110, 2635951, 2136149]⟩,
-⟨50434,86793243373,15983572096,0,0,0,0,[101812575, 101812575, 101812575, 101812575, 101812575, 101812575, 90841620, 90841620, 146320730, 146320730, 126221691, 71121795, 71121795, 71121795, 133560161, 71121795, 71121795, 71121795, 133560161, 66394045, 56081195, 99078801, 99078816, 147553797, 179170783],[3886876, 3886876, 3886876, 3886876, 3886876, 3886876, 4382727, 4382727, 2637279, 2637279, 3096534, 5649634, 5649634, 5649634, 2917681, 5649634, 5649634, 5649634, 2917681, 6064934, 7216854, 4002515, 4002515, 2613415, 2126453]⟩,
-⟨53259,85360747159,18368428964,0,0,0,0,[95573396, 95573396, 95573396, 95573396, 95573396, 95573396, 64376412, 64376412, 161510990, 161510990, 114012714, 73884310, 73884310, 73884310, 114012714, 73884310, 73884310, 73884310, 114012714, 73286736, 46601627, 98764322, 101550185, 146410131, 178388362],[4150794, 4150794, 4150794, 4150794, 4150794, 4150794, 6262278, 6262278, 2380837, 2380837, 3446456, 5429582, 5429582, 5429582, 3446456, 5429582, 5429582, 5429582, 3446456, 5477183, 8725384, 4015818, 3897975, 2635314, 2135909]⟩,
-⟨49792,86974466854,16107490849,0,0,0,0,[102601887, 102601887, 102601887, 102601887, 102601887, 102601887, 86967597, 86967597, 147110041, 147110041, 126902580, 71505454, 71505454, 71505454, 134280638, 71505454, 71505454, 71505454, 134280638, 66752201, 54693559, 99207217, 99207233, 147386386, 179056251],[3853488, 3853488, 3853488, 3853488, 3853488, 3853488, 4578522, 4578522, 2620810, 2620810, 3077458, 5619073, 5619073, 5619073, 2901849, 5619073, 5619073, 5619073, 2901849, 6032404, 7404644, 3997083, 3997083, 2616205, 2127837]⟩,
-⟨56174,115402145444,15405273279,0,0,0,0,[98129408, 98129408, 98129408, 98129408, 98129408, 98129408, 65739290, 65739290, 142637562, 142637562, 115375592, 69331525, 69331525, 69331525, 115375592, 69331525, 69331525, 69331525, 115173298, 64722782, 47089796, 98479571, 98479586, 146469026, 178428654],[4042675, 4042675, 4042675, 4042675, 4042675, 4042675, 6124403, 6124403, 2718213, 2718213, 3400409, 5798134, 5798134, 5798134, 3400409, 5798134, 5798134, 5798134, 3406077, 6226696, 8632863, 4027863, 4027862, 2634020, 2135422]⟩,
-⟨60565,118956175655,16743396970,0,0,0,0,[106652563, 106652563, 106652563, 106652563, 106652563, 106652563, 70283876, 70283876, 151160717, 151160717, 119920179, 73474359, 73474359, 73474359, 119920179, 73474359, 73474359, 73474359, 119920179, 68590225, 48717621, 99787820, 99866255, 146665416, 178563011],[3702533, 3702533, 3702533, 3702533, 3702533, 3702533, 5716379, 5716379, 2553311, 2553311, 3273084, 5462237, 5462237, 5462237, 3273084, 5462237, 5462237, 5462237, 3273084, 5865463, 8337981, 3972524, 3969206, 2629705, 2133798]⟩,
-⟨42118,94046965297,8900544493,0,0,0,0,[125560487, 125560487, 125560487, 125560487, 125560487, 125560487, 96961123, 96961123, 170068641, 170068641, 146597425, 82664897, 82664897, 82664897, 146597425, 82664897, 82664897, 82664897, 146597425, 77169832, 58273138, 102942451, 102942466, 147818245, 179351701],[3115059, 3115059, 3115059, 3115059, 3115059, 3115059, 4092093, 4092093, 2238235, 2238235, 2631199, 4834589, 4834589, 4834589, 2631199, 4834589, 4834589, 4834589, 2631199, 5193007, 6934681, 3839082, 3839082, 2609008, 2124266]⟩,
-⟨0,116493926079,0,0,0,0,0,[179683966, 179683966, 179683966, 179683966, 179683966, 179683966, 118522015, 118522015, 129133695, 115173298, 168158317, 108972595, 108972595, 108972595, 168158317, 108972595, 108972595, 108972595, 168158317, 101728752, 65996030, 108145321, 111748048, 148749977, 179989131],[2120251, 2120251, 2120251, 2120251, 2120251, 2120251, 3312256, 3312256, 3014949, 3406077, 2270068, 3621814, 3621814, 3621814, 2270068, 3621814, 3621814, 3621814, 2270068, 3890422, 6101084, 3650596, 3525249, 2593482, 2116563]⟩,
-⟨46734,85049436807,14205024587,0,0,0,0,[94032657, 94032657, 94032657, 94032657, 94032657, 94032657, 85304995, 85304995, 138540811, 138540811, 119510443, 67340225, 67340225, 67340225, 126458724, 67340225, 67340225, 67340225, 126458724, 62863851, 54098032, 97813053, 97813068, 147314538, 178621844],[4221451, 4221451, 4221451, 4221451, 4221451, 4221451, 4677469, 4677469, 2808236, 2808236, 3284563, 5978996, 5978996, 5978996, 3089893, 5978996, 5978996, 5978996, 3089893, 6417662, 7489704, 4056057, 4056056, 2617402, 2133087]⟩,
-⟨44896,84776549462,13091181356,0,0,0,0,[92386944, 92386944, 92386944, 92386944, 92386944, 92386944, 83386021, 83386021, 136895098, 136895098, 118090789, 66540296, 66540296, 66540296, 124956533, 66540296, 66540296, 66540296, 124956533, 62117097, 53410675, 97545304, 97545320, 147231612, 178334759],[4304626, 4304626, 4304626, 4304626, 4304626, 4304626, 4791673, 4791673, 2844399, 2844399, 3324338, 6051651, 6051651, 6051651, 3131980, 6051651, 6051651, 6051651, 3131980, 6494375, 7587880, 4067382, 4067382, 2618784, 2136557]⟩,
-⟨45487,87338547094,14187179416,0,0,0,0,[90370549, 90370549, 90370549, 90370549, 90370549, 90370549, 61602229, 61602229, 134878703, 115173298, 111238532, 65560191, 65560191, 65560191, 111238532, 65560191, 65560191, 65560191, 111238532, 61202143, 45607943, 97217249, 97217264, 146290248, 177983010],[4406535, 4406535, 4406535, 4406535, 4406535, 4406535, 6549256, 6549256, 2888707, 3406077, 3542976, 6140670, 6140670, 6140670, 3542976, 6140670, 6140670, 6140670, 3542976, 6595411, 8917353, 4081259, 4081259, 2637949, 2140808]⟩]
+quote90 12055 51512460826 7076422806 162228344 1623394 109372908 2472482 [rt0,rt1,rt6,rt2,rt325,rt308,rt410,rt572,rt2,rt3,rt749,rt2,rt0,rt2,rt2,rt0,rt3,rt1,rt0,rt750,rt316,rt450,(160456404,1643629),rt486,rt379] [rt11,rt11,rt11,rt11,rt11,rt11,rt497,rt497,rt1,rt3,rt302,rt106,rt106,rt106,rt302,rt106,rt106,rt106,rt302,rt106,rt317,rt811,rt811,rt486,rt379],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [(274485910,907213),rt382,rt2,rt136,rt137,rt138,rt191,rt326,rt41,rt1,rt415,rt2,rt0,(324579705,731197),rt0,rt1,rt1,rt3,rt0,rt416,rt147,rt246,rt812,rt272,rt186] [rt11,rt11,rt11,rt11,rt11,rt11,rt279,rt279,rt3,(143825710,1844898),rt134,rt17,rt17,rt17,rt134,rt17,rt17,rt17,rt134,rt17,rt187,rt498,rt498,rt272,rt186],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt6,rt1,rt225,rt136,rt137,rt138,rt191,rt326,rt41,rt2,rt415,rt6,rt1,(324579705,731197),rt2,rt3,rt1,(195002993,1326129),rt2,rt416,rt147,rt246,rt812,rt272,rt186] [rt11,rt11,rt11,rt11,rt11,rt11,rt279,rt279,(143825710,1844898),(143825710,1844898),rt134,rt17,rt17,rt17,rt134,rt17,rt17,rt17,rt134,rt17,rt187,rt498,rt498,rt272,rt186],
+quote90 12055 77542600340 5715895589 119208089 2256715 0 0 [rt6,rt1,rt3,rt12,rt2,rt309,rt0,rt36,rt0,rt1,rt573,rt0,rt1,rt2,rt2,rt1,rt772,rt0,rt2,rt461,rt813,(87836646,3107559),rt268,rt814,rt656] [rt5,rt5,rt5,rt5,rt5,rt5,rt499,rt499,rt462,rt462,(111317639,2426114),rt50,rt50,rt50,(111317639,2426114),rt50,rt50,rt50,(111317639,2426114),rt50,(148955198,1774969),rt60,rt60,rt814,rt656],
+quote90 12055 77542600340 5920516119 96404311 2820451 0 0 [rt0,rt1,rt0,rt2,rt0,rt49,rt0,rt36,rt1,rt2,rt573,rt0,rt0,rt3,rt0,rt2,rt772,rt0,rt0,rt461,rt226,rt310,rt268,rt60,rt139] [rt5,rt5,rt5,rt5,rt5,rt5,rt93,rt93,rt462,rt3,rt311,rt113,rt113,rt113,rt311,rt113,rt113,rt113,rt311,rt113,rt280,rt60,rt60,rt60,rt139],
+quote90 12055 77542600340 5686091317 96404311 2820451 0 0 [rt2,rt1,rt2,rt0,rt1,rt49,rt0,rt36,rt1,rt6,rt573,rt6,rt2,rt6,rt2,rt1,rt772,rt1,rt2,rt461,rt226,rt310,rt268,rt60,rt139] [rt5,rt5,rt5,rt5,rt5,rt5,rt93,rt93,rt462,rt1,rt311,rt113,rt113,rt113,rt311,rt113,rt113,rt113,rt311,rt113,rt280,rt60,rt60,rt60,rt139],
+quote90 12055 77542600340 6025062481 96404311 2820451 0 0 [rt0,rt2,rt2,rt250,rt0,rt49,rt53,rt36,rt6,rt0,rt573,rt41,rt3,rt6,rt2,rt0,rt772,rt1,rt1,rt461,rt226,rt310,rt268,rt60,rt139] [rt5,rt5,rt5,rt5,rt5,rt5,rt93,rt93,rt462,rt3,rt311,rt113,rt113,rt113,rt311,rt113,rt113,rt113,rt311,rt113,rt280,rt60,rt60,rt60,rt139],
+quote90 12055 77542600340 5545853952 96404311 2820451 0 0 [rt12,rt2,rt16,rt1,rt3,rt12,rt53,rt36,rt0,rt3,rt16,rt1,rt32,rt3,rt12,rt0,rt16,rt12,rt12,rt461,rt226,rt310,rt268,rt60,rt139] [rt5,rt5,rt5,rt5,rt5,rt5,rt93,rt93,rt3,rt462,rt311,rt113,rt113,rt113,rt311,rt113,rt113,rt113,rt311,rt113,rt3,rt60,rt60,rt60,rt139],
+quote90 12055 77542600340 6087537359 102139133 2654208 0 0 [rt1,rt0,rt6,rt312,rt126,rt374,rt53,rt36,rt2,rt2,rt573,rt6,rt2,rt6,rt2,rt2,rt0,rt1,rt0,rt461,rt815,(87323889,3125319),rt268,rt816,rt657] [rt5,rt5,rt5,rt5,rt5,rt5,rt500,rt500,rt462,rt462,(104092427,2598386),rt50,rt50,rt50,(104092427,2598386),rt50,rt50,rt50,(104092427,2598386),rt50,(144771355,1830658),rt60,rt60,rt816,rt657],
+quote90 12055 78220890194 5427311731 137329917 1942717 0 0 [rt1,rt0,rt3,rt0,rt1,(172057042,1516176),rt2,rt773,rt0,(304543837,801598),(136733957,1951692),rt6,rt3,rt1,rt0,rt1,rt0,rt1,rt0,(70525905,3904220),(50574079,5498319),(89362217,3054721),(162520647,1620056),rt817,rt818] [rt140,rt140,rt140,rt140,rt140,rt140,rt819,rt819,(160478162,1643381),rt1,(132814314,2010717),rt574,rt574,rt574,(132814314,2010717),rt574,rt574,rt574,(132814314,2010717),rt574,(161403098,1632818),rt820,rt820,rt817,rt818],
+quote90 12055 111070239516 537426023 226152863 1129348 0 0 [rt0,rt1,rt3,rt2,rt3,rt1,rt3,rt1,rt0,rt0,rt0,rt2,rt0,rt0,rt1,rt2,rt0,rt1,rt0,(103558665,2613058),rt821,(91049302,2996288),(176736331,1477420),rt822,rt823] [rt227,rt227,rt227,rt227,rt227,rt3,(106834892,2532997),(106834892,2532997),rt0,rt2,(156586876,1687818),rt575,rt575,rt575,(156586876,1687818),rt575,rt575,rt575,rt1,rt575,(175168877,1490402),rt824,rt824,rt822,rt823],
+quote90 12055 77542600340 5872977722 126274145 2121046 0 0 [rt3,rt0,(304819187,800630),rt312,rt2,rt411,rt53,rt36,rt41,rt0,rt573,rt2,rt0,rt6,rt0,rt2,rt772,rt0,rt0,rt461,rt825,(88048913,3100207),rt268,rt826,rt658] [rt5,rt5,rt5,rt5,rt5,rt5,rt501,rt501,rt1,rt3,(114308668,2354798),rt50,rt50,rt50,(114308668,2354798),rt50,rt50,rt50,(114308668,2354798),rt50,(150687188,1755190),rt60,rt60,rt826,rt658],
+quote90 12055 77542600340 6087537359 96404311 2820451 0 0 [rt0,rt2,rt6,rt2,rt126,rt49,rt53,rt36,rt6,rt0,rt573,rt41,rt2,rt6,rt0,rt0,rt0,rt0,rt0,rt461,rt226,rt310,rt268,rt60,rt139] [rt5,rt5,rt5,rt5,rt5,rt5,rt93,rt93,rt1,rt1,rt311,rt113,rt113,rt113,rt311,rt113,rt113,rt113,rt311,rt113,rt280,rt60,rt60,rt60,rt139],
+quote90 12055 77542600340 6087537359 102550706 2642277 0 0 [rt16,rt1,rt12,rt16,rt3,rt12,rt53,rt36,rt2,rt12,rt3,rt3,rt12,rt2,rt1,rt0,rt0,rt2,rt1,rt461,(45394296,6141300),(87336253,3124891),rt1,rt827,rt828] [rt5,rt5,rt5,rt5,rt5,rt5,rt829,rt829,rt1,rt462,(104266644,2594232),rt50,rt50,rt50,(104266644,2594232),rt50,rt50,rt50,(104266644,2594232),rt50,(144872237,1829139),rt60,rt60,rt827,rt828]]
 private theorem success : checkAll p_31_27_3_0_0 lg mn introIndices startCap tickets = true := by decide +kernel
-private theorem amount : price p_31_27_3_0_0 lg mn ≤ 91186023454560735 := by decide +kernel
-theorem cert : Cert p_31_27_3_0_0 ![5000000000000,1490000000000,0,0] 91186023454560735 := approve _ lg mn tickets _ success amount
-theorem total : totalFee p_31_27_3_0_0 91186023454560735 ≤ 93461148901582793 := by decide +kernel
+private theorem amount : price p_31_27_3_0_0 lg mn ≤ 76792410615489138 := by decide +kernel
+theorem cert : Cert p_31_27_3_0_0 vx1 76792410615489138 := approve _ lg mn tickets _ success amount
+theorem total : totalFee p_31_27_3_0_0 76792410615489138 ≤ 79622556989468554 := by decide +kernel
 end p_31_27_3_0_0_v
 
 namespace p_31_27_9_0_0_v
-private def lg : Ledger := ⟨![5000000000000,1490000000000,0,0],![282976484236,0,0,526367802],fun i => ([![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![189167108459,33740679443,0,206957936],
-![0,0,0,0],
-![158825730032,0,6935783357,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,46031354652,0,1001976690],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,6790300215,0,0],
-![0,0,0,319668985],
-![568272028864,493599435260,0,880422973],
-![5790673600102,0,66379363260,1125148276],
-![41616449437086,0,0,0],
-![0,949449542375,55019044476,0],
-![38408058643611,0,19457401111,0]] : List Vec).getD i (fun _ => 0)⟩
+private def lg : Ledger := ⟨vx1,vx5,fun i => ([vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx26,
+vx0,
+![171363139447,0,9372042733,0],
+vx0,
+![0,78517088088,0,0],
+![0,0,0,1389572973],
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+![2931087252771,475619925920,56380939118,0],
+![16907999857001,270653930373,61263181840,764637869],
+![16982449788805,0,0,0],
+![0,576334738167,0,5754],
+vx60] : List Vec).getD i (fun _ => 0)⟩
 private def mn : Menu
-  | none => ![1022333033846,97136560862,15692839727,643279013]
+  | none => vx2
   | some i => match i.val with
-    | 1 => ![379917954011,102399297232,12393608947,451680073]
-    | 3 => ![375235368837,102399297232,12393608947,457173630]
-    | 4 => ![375235368837,102399297232,12393608947,457173630]
-    | 5 => ![1059475219846,96882613815,16262973307,604736726]
-    | 7 => ![1229270945607,97554212014,16962410657,573715452]
-    | 9 => ![1068396928407,96834046465,16399923371,599543096]
-    | 10 => ![1390513511819,97964581339,17282714025,562571435]
-    | 12 => ![1083368437107,109493638151,16629736997,590828181]
-    | 13 => ![1184513961297,112238934185,18182320672,531950636]
-    | 15 => ![1664317006846,98277861519,17527241037,554063762]
-    | 16 => ![2067682992501,131510308363,31738984459,290234368]
-    | 17 => ![1316073450297,96932524446,16477160847,590598447]
-    | 18 => ![1280770078649,96672402614,16246907992,599144551]
+    | 1 => ![635935335964,51513251478,12004901819,249721277]
+    | 3 => ![585363813384,51513487353,11046669221,249721464]
+    | 4 => ![585363813384,51513487353,11046669221,249721464]
+    | 5 => vx61
+    | 7 => vx2
+    | 9 => vx2
+    | 10 => vx2
+    | 12 => ![1032521344331,87647904617,15947329086,488401234]
+    | 13 => vx2
+    | 15 => ![1624163858967,87874613324,15814348403,482125713]
+    | 16 => ![1997651909951,122903807368,34486940132,409996364]
+    | 17 => vx62
+    | 18 => vx2
     | _ => fun _ => 0
 private def tickets : List Ticket := [
-⟨50956,102398502146,12392600703,127574842,3058623,88188923,4516796,[64811728, 64811728, 64811728, 64811728, 64811728, 64811728, 58698089, 58698089, 98835275, 98835275, 69639514, 59843266, 59843266, 59843266, 69639514, 59843266, 59843266, 59843266, 69639514, 55865245, 38966569, 87962293, 88817291, 145831568, 177983010],[6217559, 6217559, 6217559, 6217559, 6217559, 6217559, 6884289, 6884289, 4012817, 4012817, 5770160, 6752177, 6752177, 6752177, 5770160, 6752177, 6752177, 6752177, 5770160, 7244653, 10470719, 4528250, 4485038, 2648028, 2140808]⟩,
-⟨50956,102398502146,12392600703,126002473,3102676,87101988,4571730,[64353915, 64353915, 64353915, 64353915, 64353915, 64353915, 58375513, 58375513, 98377462, 98377462, 69316938, 59843266, 59843266, 59843266, 69316938, 59843266, 59843266, 59843266, 69316938, 55865245, 38851026, 87906405, 88817291, 145817628, 177983010],[6264590, 6264590, 6264590, 6264590, 6264590, 6264590, 6921502, 6921502, 4032182, 4032182, 5799459, 6752177, 6752177, 6752177, 5799459, 6752177, 6752177, 6752177, 5799459, 7244653, 10503302, 4531074, 4485038, 2648334, 2140808]⟩,
-⟨50956,102398502146,12392600703,126002473,3102676,87101988,4571730,[64353915, 64353915, 64353915, 64353915, 64353915, 64353915, 58375513, 58375513, 98377462, 98377462, 69316938, 59843266, 59843266, 59843266, 69316938, 59843266, 59843266, 59843266, 69316938, 55865245, 38851026, 87906405, 88817291, 145817628, 177983010],[6264590, 6264590, 6264590, 6264590, 6264590, 6264590, 6921502, 6921502, 4032182, 4032182, 5799459, 6752177, 6752177, 6752177, 5799459, 6752177, 6752177, 6752177, 5799459, 7244653, 10503302, 4531074, 4485038, 2648334, 2140808]⟩,
-⟨51339,96881648534,14510592152,0,0,0,0,[103585750, 103585750, 103585750, 103585750, 103585750, 103585750, 86018335, 86018335, 137609297, 137609297, 96959761, 71822722, 71822722, 71822722, 96959761, 71822722, 71822722, 71822722, 96959761, 67048380, 48752403, 92695663, 92826995, 147012184, 178800247],[3811871, 3811871, 3811871, 3811871, 3811871, 3811871, 4635016, 4635016, 2828705, 2828705, 4092151, 5593800, 5593800, 5593800, 4092151, 5593800, 5593800, 5593800, 4092151, 6005503, 8331956, 4289023, 4282386, 2622440, 2130931]⟩,
-⟨50434,97553428694,13621540216,0,0,0,0,[108040765, 108040765, 108040765, 108040765, 108040765, 108040765, 97715484, 97715484, 152217729, 152217729, 108656909, 73988163, 73988163, 73988163, 108656909, 73988163, 73988163, 73988163, 108656909, 69069875, 52942202, 93551785, 93551800, 147517664, 179146063],[3654234, 3654234, 3654234, 3654234, 3654234, 3654234, 4060184, 4060184, 2535697, 2535697, 3632797, 5421310, 5421310, 5421310, 3632797, 5421310, 5421310, 5421310, 3632797, 5821899, 7654793, 4245754, 4245754, 2614017, 2126752]⟩,
-⟨53259,96832785519,15861795948,0,0,0,0,[104458044, 104458044, 104458044, 104458044, 104458044, 104458044, 86632955, 86632955, 138481591, 138481591, 97574381, 72246717, 72246717, 72246717, 97574381, 72246717, 72246717, 72246717, 97574381, 67444189, 48972554, 92802149, 92968912, 147038744, 178818417],[3778885, 3778885, 3778885, 3778885, 3778885, 3778885, 4598438, 4598438, 2809537, 2809537, 4066153, 5560027, 5560027, 5560027, 4066153, 5560027, 5560027, 5560027, 4066153, 5969554, 8293819, 4283641, 4275213, 2621998, 2130712]⟩,
-⟨49792,97963792619,13758128838,0,0,0,0,[110080914, 110080914, 110080914, 110080914, 110080914, 110080914, 100480809, 100480809, 154257878, 154257878, 119764834, 74979815, 74979815, 74979815, 119764834, 74979815, 74979815, 74979815, 119764834, 69995607, 56920948, 93883705, 93883721, 147997681, 179474459],[3583253, 3583253, 3583253, 3583253, 3583253, 3583253, 3943210, 3943210, 2501700, 2501700, 3277436, 5344596, 5344596, 5344596, 3277436, 5344596, 5344596, 5344596, 3277436, 5739341, 7108751, 4228979, 4228978, 2606018, 2122783]⟩,
-⟨56174,109492857808,16628685079,0,0,0,0,[105921824, 105921824, 105921824, 105921824, 105921824, 105921824, 87664337, 87664337, 139945371, 139945371, 98605763, 72958214, 72958214, 72958214, 98605763, 72958214, 72958214, 72958214, 98605763, 68108390, 49341984, 92980841, 93207061, 147083314, 178848909],[3727957, 3727957, 3727957, 3727957, 3727957, 3727957, 4543309, 4543309, 2777372, 2777372, 4022525, 5503352, 5503352, 5503352, 4022525, 5503352, 5503352, 5503352, 4022525, 5909227, 8229823, 4274610, 4263177, 2621255, 2130343]⟩,
-⟨60565,112238153842,18181256954,0,0,0,0,[115810891, 115810891, 115810891, 115810891, 115810891, 115810891, 94632192, 94632192, 149834438, 149834438, 105573617, 77764974, 77764974, 77764974, 105573617, 77764974, 77764974, 77764974, 105573617, 72595626, 51837799, 94188057, 94815956, 147384423, 179054908],[3388213, 3388213, 3388213, 3388213, 3388213, 3388213, 4191150, 4191150, 2575411, 2575411, 3740072, 5151812, 5151812, 5151812, 3740072, 5151812, 5151812, 5151812, 3740072, 5532234, 7823991, 4213597, 4182834, 2616238, 2127853]⟩,
-⟨42118,98277073788,7982931651,0,0,0,0,[111638410, 111638410, 111638410, 111638410, 111638410, 111638410, 101902477, 101902477, 155815374, 146945235, 134412140, 75736864, 75736864, 75736864, 138627010, 75736864, 75736864, 75736864, 138627010, 70702332, 63677187, 94137101, 94137117, 148812790, 180032104],[3529064, 3529064, 3529064, 3529064, 3529064, 3529064, 3883073, 3883073, 2475747, 2623556, 2898960, 5292194, 5292194, 5292194, 2806342, 5292194, 5292194, 5292194, 2806342, 5683046, 6334109, 4216172, 4216172, 2592436, 2116043]⟩,
-⟨0,131509523030,0,0,0,0,0,[202159070, 202159070, 202159070, 202159070, 202159070, 202159070, 155473276, 155473276, 170456466, 170456466, 166414701, 119736070, 119736070, 119736070, 166414701, 119736070, 119736070, 119736070, 129133695, 111776736, 73630455, 104729081, 108864312, 150013606, 180853623],[1848622, 1848622, 1848622, 1848622, 1848622, 1848622, 2481447, 2481447, 2231772, 2231772, 2299123, 3278242, 3278242, 3278242, 2299123, 3278242, 3278242, 3278242, 3014949, 3524251, 5449803, 3769455, 3625581, 2572426, 2106115]⟩,
-⟨46734,96931739765,11643725614,0,0,0,0,[104950001, 104950001, 104950001, 104950001, 104950001, 104950001, 95797360, 95797360, 149126965, 149126965, 114636695, 72485841, 72485841, 72485841, 114636695, 72485841, 72485841, 72485841, 114636695, 67667418, 55084101, 93048935, 93048951, 147776074, 179322850],[3761769, 3761769, 3761769, 3761769, 3761769, 3761769, 4141321, 4141321, 2587200, 2587200, 3424746, 5540979, 5540979, 5540979, 3424746, 5540979, 5540979, 5540979, 3424746, 5949279, 7348862, 4271169, 4271168, 2609711, 2124615]⟩,
-⟨44896,96671567401,10539585887,0,0,0,0,[103483424, 103483424, 103483424, 103483424, 103483424, 103483424, 94458682, 94458682, 146945235, 147660388, 112204664, 71772985, 71772985, 71772985, 112204664, 71772985, 71772985, 71772985, 112204664, 67001948, 54212972, 92810331, 92810347, 147670976, 179250949],[3816199, 3816199, 3816199, 3816199, 3816199, 3816199, 4199919, 4199919, 2623556, 2611639, 3509362, 5597762, 5597762, 5597762, 3509362, 5597762, 5597762, 5597762, 3509362, 6009721, 7473287, 4283228, 4283227, 2611463, 2125484]⟩,
-⟨45487,97135767267,12200614294,0,0,0,0,[99954325, 99954325, 99954325, 99954325, 99954325, 99954325, 83459627, 83459627, 129133695, 115173298, 94401052, 70057603, 70057603, 70057603, 94401052, 70057603, 70057603, 70057603, 94401052, 65400594, 47835900, 92236167, 92236183, 146901612, 178724601],[3965481, 3965481, 3965481, 3965481, 3965481, 3965481, 4787293, 4787293, 3014949, 3406077, 4202832, 5734403, 5734403, 5734403, 4202832, 5734403, 5734403, 5734403, 4202832, 6157065, 8491456, 4312246, 4312246, 2624515, 2131845]⟩]
+quote90 12055 51512460826 7076422806 162228344 1623394 109372908 2472482 [rt0,rt0,(306786480,793718),rt1,rt0,rt463,rt0,rt407,rt6,rt0,rt487,rt0,rt0,rt6,rt0,rt2,rt1,rt488,rt1,rt489,rt241,rt242,rt321,rt149,rt150] [rt10,rt10,rt10,rt10,rt10,rt10,rt421,rt421,rt803,rt803,rt189,rt56,rt56,rt56,rt189,rt56,rt56,rt56,rt189,rt56,rt0,rt491,rt491,rt149,rt150],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt6,rt2,rt6,rt1,rt2,rt208,rt383,rt202,rt6,rt0,rt275,rt6,rt3,rt6,rt2,rt0,rt418,rt319,rt1,rt276,rt99,rt100,rt151,rt57,rt58] [rt10,rt10,rt10,rt10,rt10,rt10,rt224,rt224,rt495,rt495,rt79,rt18,rt18,rt18,rt79,rt18,rt18,rt18,rt79,rt18,rt0,rt277,rt277,rt57,rt58],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt6,rt2,rt6,rt0,rt0,rt1,rt1,rt202,rt6,rt2,rt275,rt6,rt0,rt2,rt0,rt6,rt418,rt319,rt0,rt276,rt99,rt100,rt151,rt57,rt58] [rt10,rt10,rt10,rt10,rt10,rt10,rt224,rt224,rt495,rt495,rt79,rt18,rt18,rt18,rt79,rt18,rt18,rt18,rt79,rt18,rt0,rt277,rt277,rt57,rt58],
+quote90 12055 87647116147 5261728299 142671045 1862286 0 0 [rt0,rt2,rt0,rt1,rt1,rt70,rt2,rt33,rt1,rt2,rt307,rt0,rt0,rt0,rt1,rt0,rt570,(179147034,1457454),(246764245,1012955),rt278,rt763,rt764,rt133,rt42,rt502] [rt4,rt4,rt4,rt4,rt4,rt4,rt422,rt422,(139368896,1912013),(139368896,1912013),rt651,rt20,rt20,rt20,rt651,rt20,rt20,rt20,rt651,rt20,rt1,rt281,rt281,rt42,rt502],
+quote90 12055 87647116147 5491487033 138593452 1923690 0 0 [rt1,rt0,rt2,rt0,rt2,rt70,rt0,rt33,rt0,rt0,rt307,rt3,rt0,rt1,rt1,rt2,rt570,rt408,rt0,rt278,rt111,rt112,rt133,rt42,rt61] [rt4,rt4,rt4,rt4,rt4,rt4,rt44,rt44,rt179,rt179,rt87,rt20,rt20,rt20,rt87,rt20,rt20,rt20,rt87,rt20,rt460,rt281,rt281,rt42,rt61],
+quote90 12055 87647116147 5228262489 138593452 1923690 0 0 [rt0,rt0,rt0,rt2,rt0,rt1,rt2,rt33,rt2,rt6,rt307,rt806,rt1,rt2,rt0,rt1,rt570,rt3,rt0,rt278,rt111,rt112,rt133,rt42,rt61] [rt4,rt4,rt4,rt4,rt4,rt4,rt44,rt44,rt179,rt179,rt87,rt20,rt20,rt20,rt87,rt20,rt20,rt20,rt87,rt20,rt0,rt281,rt281,rt42,rt61],
+quote90 12055 87647116147 5608877208 138593452 1923690 0 0 [rt0,rt1,rt41,rt2,rt3,rt1,rt2,rt33,rt6,rt2,rt307,rt2,rt0,rt6,(222528485,1149815),rt1,rt3,rt12,rt2,rt278,rt111,rt112,rt133,rt42,rt61] [rt4,rt4,rt4,rt4,rt4,rt4,rt44,rt44,rt179,rt179,rt87,rt20,rt20,rt20,rt87,rt20,rt20,rt20,rt87,rt20,rt460,rt281,rt281,rt42,rt61],
+quote90 12055 87647116147 5070796571 138593452 1923690 0 0 [rt0,rt2,rt2,rt0,(245343478,1020978),rt3,rt1,rt409,rt2,rt12,(129180437,2065439),rt6,rt0,rt6,rt0,rt1,rt0,rt408,rt0,(66629879,4141618),rt111,rt112,(161906488,1627070),rt42,rt61] [rt4,rt4,rt4,rt4,rt4,rt4,rt44,rt44,rt179,rt179,rt87,rt322,rt322,rt322,rt87,rt322,rt322,rt322,rt87,rt322,rt0,(113915057,2364183),(113915057,2364183),rt42,rt61],
+quote90 12055 87647116147 5679027299 138593452 1923690 0 0 [rt0,rt0,rt3,rt0,rt2,rt16,rt12,rt33,rt16,rt16,rt307,rt16,rt1,rt16,rt12,rt0,rt16,rt408,rt2,rt278,rt111,rt112,rt133,rt42,rt61] [rt4,rt4,rt4,rt4,rt4,rt4,rt44,rt44,rt52,rt12,rt87,rt20,rt20,rt20,rt87,rt20,rt20,rt20,rt87,rt20,rt0,rt281,rt281,rt42,rt61],
+quote90 12055 87873830457 4963398278 145085694 1825924 0 0 [rt1,rt2,rt1,rt3,rt2,rt1,rt2,rt766,rt6,rt6,(128501964,2078272),rt6,rt0,rt2,rt2,rt1,(182510044,1429600),rt0,rt0,(66279930,4163400),rt807,rt808,(161755887,1628790),rt659,rt660] [rt135,rt135,rt135,rt135,rt135,rt135,rt809,rt809,(150816645,1753712),(150816645,1753712),rt652,rt323,rt323,rt323,rt652,rt323,rt323,rt323,rt652,rt323,rt3,(113809096,2366710),(113809096,2366710),rt659,rt660],
+quote90 0 122903019346 0 202924386 1260521 0 0 [rt3,rt6,rt16,rt0,rt0,rt1,rt2,rt3,rt0,rt6,rt3,rt0,rt2,rt2,rt2,rt2,rt0,rt0,rt2,(115418329,2329478),rt767,rt768,rt830,rt503,rt504] [rt180,rt180,rt180,rt0,rt1,rt3,rt810,rt810,rt1,rt1,rt3,rt324,rt324,rt324,rt769,rt324,rt324,rt324,rt769,rt324,(229692955,1109357),(128687655,2074707),(128687655,2074707),rt503,rt504],
+quote90 12055 87647116147 5438108411 142671045 1862286 0 0 [rt0,rt2,rt6,rt0,rt1,rt0,rt0,rt33,rt6,rt0,rt307,rt6,rt0,rt6,rt1,rt0,rt0,rt3,rt0,rt278,rt770,rt771,rt133,rt42,rt505] [rt4,rt4,rt4,rt4,rt4,rt4,rt423,rt423,rt765,rt765,rt655,rt20,rt20,rt20,rt655,rt20,rt20,rt20,rt655,rt20,rt1,rt281,rt281,rt42,rt505],
+quote90 12055 87647116147 5679027299 138593452 1923690 0 0 [rt2,rt0,rt6,rt0,rt1,rt0,rt2,rt33,rt6,rt0,rt307,rt806,rt1,rt6,rt1,rt2,rt3,rt408,rt1,rt278,rt111,rt112,rt133,rt42,rt61] [rt4,rt4,rt4,rt4,rt4,rt4,rt44,rt44,rt179,rt179,rt87,rt20,rt20,rt20,rt87,rt20,rt20,rt20,rt87,rt20,rt1,rt281,rt281,rt42,rt61],
+quote90 12055 87647116147 5679027299 138593452 1923690 0 0 [rt3,rt3,rt32,rt12,rt32,rt32,rt0,rt33,rt0,rt2,rt12,rt0,rt16,rt1,(222528485,1149815),rt1,rt1,rt408,rt0,rt278,rt111,rt112,rt133,rt42,rt61] [rt4,rt4,rt4,rt4,rt4,rt4,rt44,rt44,rt179,rt179,rt87,rt20,rt20,rt20,rt87,rt20,rt20,rt20,rt87,rt20,rt3,rt281,rt281,rt42,rt61]]
 private theorem success : checkAll p_31_27_9_0_0 lg mn introIndices startCap tickets = true := by decide +kernel
-private theorem amount : price p_31_27_9_0_0 lg mn ≤ 92491815883526810 := by decide +kernel
-theorem cert : Cert p_31_27_9_0_0 ![5000000000000,1490000000000,0,0] 92491815883526810 := approve _ lg mn tickets _ success amount
-theorem total : totalFee p_31_27_9_0_0 92491815883526810 ≤ 94766941330548868 := by decide +kernel
+private theorem amount : price p_31_27_9_0_0 lg mn ≤ 80604766993331346 := by decide +kernel
+theorem cert : Cert p_31_27_9_0_0 vx1 80604766993331346 := approve _ lg mn tickets _ success amount
+theorem total : totalFee p_31_27_9_0_0 80604766993331346 ≤ 83434913367310762 := by decide +kernel
 end p_31_27_9_0_0_v
 
 namespace p_31_31_0_0_0_v
-private def lg : Ledger := ⟨![5000000000000,1490000000000,0,0],![282976484236,0,0,526367802],fun i => ([![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![80556498674,11269074730,0,139808813],
-![0,0,0,0],
-![537000514632,4336027262,7680072854,0],
-![82300193047,0,0,0],
-![0,98564907905,0,0],
-![0,0,0,1028360091],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,588946508,0],
-![0,6573897328,0,246467411],
-![331480792216,218650693019,0,1769233404],
-![6386292467793,238494008034,72972678658,0],
-![0,0,0,0],
-![40905757438182,709796503360,47569635461,0],
-![38408058643610,241926200308,19470853006,0]] : List Vec).getD i (fun _ => 0)⟩
+private def lg : Ledger := ⟨vx1,vx5,fun i => ([vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx28,
+vx0,
+vx63,
+vx51,
+![0,139319495317,0,0],
+![0,0,0,1556500787],
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+![2726468742593,413834010806,47007996220,638671307],
+![17256144161000,272151105213,72124629286,0],
+vx0,
+![16624797967360,371259946359,1572108253,0],
+![24732343923641,220890702874,0,0]] : List Vec).getD i (fun _ => 0)⟩
 private def mn : Menu
-  | none => ![1119842216726,97845292738,17189609824,565810659]
+  | none => vx13
   | some i => match i.val with
-    | 1 => ![379918035610,104379208632,11950438588,451680254]
-    | 3 => ![375235370758,104591076150,11903014619,457173601]
-    | 4 => ![375235370758,104591076150,11903014619,457173601]
-    | 5 => ![1059475219846,96882613814,16262973399,598464717]
-    | 7 => ![1229270945606,97554212014,16962410749,573715452]
-    | 9 => ![1068396928406,96834046464,16399923352,593285659]
-    | 10 => ![1390513511819,97964581339,17282713989,562571435]
-    | 12 => ![1083368437106,109493638151,16629737089,585289963]
-    | 13 => ![1184513961296,105284715250,19670733869,531950162]
-    | 15 => ![1765907852846,98211990763,17475825929,555852620]
-    | 16 => ![2147460104186,135167346249,33377246469,288782275]
-    | 17 => ![1400752689401,96932524446,16477160939,590598447]
-    | 18 => ![1364166355226,96672361600,16246908120,599144077]
+    | 1 => ![635935335965,51513251478,12004901532,249721277]
+    | 3 => ![585363814151,51513481146,11046669444,249721277]
+    | 4 => ![585363814151,51513481146,11046669444,249721277]
+    | 5 => ![1240277826966,87647904617,15551151520,488400659]
+    | 7 => vx13
+    | 9 => vx13
+    | 10 => vx13
+    | 12 => ![1032521267967,87647904617,15947329309,488400659]
+    | 13 => vx13
+    | 15 => ![1624163858967,87874613324,15814348774,482125659]
+    | 16 => ![2162855533966,190425717753,31582782494,400068739]
+    | 17 => ![1211761180967,87647904617,15551151520,488400659]
+    | 18 => vx13
     | _ => fun _ => 0
 private def tickets : List Ticket := [
-⟨50956,104378409354,11949430448,127574842,3058623,88188923,4516796,[64811728, 64811728, 64811728, 64811728, 64811728, 64811728, 62102522, 62151049, 125035038, 125035038, 107859885, 60775506, 60775506, 60775506, 113923387, 60775506, 60775506, 60775506, 113923387, 58437674, 41806058, 96444724, 96572090, 145831568, 177992547],[6217559, 6217559, 6217559, 6217559, 6217559, 6217559, 6495873, 6490888, 3129781, 3129781, 3660527, 6644630, 6644630, 6644630, 3449564, 6644630, 6644630, 6644630, 3449564, 6914331, 9747562, 4113937, 4108550, 2648028, 2140693]⟩,
-⟨50956,104590280913,11902006422,126002473,3102676,87101988,4571730,[64353915, 64353915, 64353915, 64353915, 64353915, 64353915, 61759600, 61759600, 124732974, 124732974, 107599314, 60628082, 60628082, 60628082, 113531938, 60628082, 60628082, 60628082, 113531938, 58300610, 41690515, 96388836, 96522946, 145817628, 177983010],[6264590, 6264590, 6264590, 6264590, 6264590, 6264590, 6531101, 6531101, 3138244, 3138244, 3669593, 6661637, 6661637, 6661637, 3463184, 6661637, 6661637, 6661637, 3463184, 6931145, 9775617, 4116301, 4110628, 2648334, 2140808]⟩,
-⟨50956,104590280913,11902006422,126002473,3102676,87101988,4571730,[64353915, 64353915, 64353915, 64353915, 64353915, 64353915, 61759600, 61759600, 124732974, 124732974, 107599314, 60628082, 60628082, 60628082, 113531938, 60628082, 60628082, 60628082, 113531938, 58300610, 41690515, 96388836, 96522946, 145817628, 177983010],[6264590, 6264590, 6264590, 6264590, 6264590, 6264590, 6531101, 6531101, 3138244, 3138244, 3669593, 6661637, 6661637, 6661637, 3463184, 6661637, 6661637, 6661637, 3463184, 6931145, 9775617, 4116301, 4110628, 2648334, 2140808]⟩,
-⟨51339,96881648534,14510592152,0,0,0,0,[103585750, 103585750, 103585750, 103585750, 103585750, 103585750, 94552099, 94552099, 152503411, 152503411, 131555131, 74127007, 74127007, 74127007, 139203685, 74127007, 74127007, 74127007, 142627793, 70901647, 51591892, 101041022, 101041038, 147012184, 178800247],[3811871, 3811871, 3811871, 3811871, 3811871, 3811871, 4195198, 4195198, 2530936, 2530936, 2961740, 5410250, 5410250, 5410250, 2793670, 5410250, 5410250, 5410250, 2718428, 5667170, 7862761, 3919513, 3919512, 2622440, 2130931]⟩,
-⟨50434,97553428694,13621540216,0,0,0,0,[108040765, 108040765, 108040765, 108040765, 108040765, 108040765, 98618595, 98618595, 156958426, 156958426, 135398193, 76292448, 76292448, 76292448, 143270181, 76292448, 76292448, 76292448, 129133695, 72923142, 55781691, 101765828, 101765843, 147517664, 179146063],[3654234, 3654234, 3654234, 3654234, 3654234, 3654234, 4021982, 4021982, 2456699, 2456699, 2877292, 5253738, 5253738, 5253738, 2704312, 5253738, 5253738, 5253738, 3014949, 5506145, 7255409, 3888854, 3888853, 2614017, 2126752]⟩,
-⟨53259,96832785519,15861795948,0,0,0,0,[104458044, 104458044, 104458044, 104458044, 104458044, 104458044, 95348321, 95348321, 153375705, 153375705, 132307604, 74551001, 74551001, 74551001, 129133695, 74551001, 74551001, 74551001, 143424015, 71297456, 51812043, 101182939, 101182955, 147038744, 178818417],[3778885, 3778885, 3778885, 3778885, 3778885, 3778885, 4160315, 4160315, 2516401, 2516401, 2945205, 5376476, 5376476, 5376476, 3014949, 5376476, 5376476, 5376476, 2700932, 5635641, 7828051, 3913510, 3913509, 2621998, 2130712]⟩,
-⟨49792,97963792619,13758128838,0,0,0,0,[110080914, 110080914, 110080914, 110080914, 110080914, 110080914, 100480824, 100480824, 158998575, 158998575, 137158102, 77284099, 77284099, 77284099, 145132410, 77284099, 77284099, 77284099, 148556518, 73848874, 59760437, 102097748, 102097764, 147997681, 179474459],[3583253, 3583253, 3583253, 3583253, 3583253, 3583253, 3943210, 3943210, 2422703, 2422703, 2838620, 5185097, 5185097, 5185097, 2663391, 5185097, 5185097, 5185097, 2596706, 5432405, 6761732, 3874813, 3874813, 2606018, 2122783]⟩,
-⟨56174,109492857808,16628685079,0,0,0,0,[105921824, 105921824, 105921824, 105921824, 105921824, 105921824, 96684445, 96684445, 154839485, 154839485, 133570316, 75262498, 75262498, 75262498, 141336032, 75262498, 75262498, 75262498, 129133695, 71961657, 52181473, 101421088, 101421104, 147083314, 178848909],[3727957, 3727957, 3727957, 3727957, 3727957, 3727957, 4103797, 4103797, 2492009, 2492009, 2917458, 5325029, 5325029, 5325029, 2746813, 5325029, 5325029, 5325029, 3014949, 5582733, 7769806, 3903436, 3903436, 2621255, 2130343]⟩,
-⟨60565,105283934907,19669670271,0,0,0,0,[115810891, 115810891, 115810891, 115810891, 115810891, 115810891, 105757423, 105757423, 170456466, 170456466, 150279090, 84123705, 84123705, 84123705, 157529761, 84123705, 84123705, 84123705, 146945235, 80750665, 54677288, 102670488, 104572396, 147384423, 179054908],[3388213, 3388213, 3388213, 3388213, 3388213, 3388213, 3733677, 3733677, 2231772, 2231772, 2568002, 4747771, 4747771, 4747771, 2447179, 4747771, 4747771, 4747771, 2623556, 4948512, 7406968, 3850586, 3774907, 2616238, 2127853]⟩,
-⟨42118,98211202189,7997220794,0,0,0,0,[111310926, 111310926, 111310926, 111310926, 111310926, 111310926, 101603567, 101603567, 160228587, 160228587, 138219156, 77881969, 77881969, 77881969, 146255154, 77881969, 77881969, 77881969, 149679261, 74407001, 69023483, 102297864, 102297880, 149115225, 180239010],[3540458, 3540458, 3540458, 3540458, 3540458, 3540458, 3895717, 3895717, 2402206, 2402206, 2815304, 5143714, 5143714, 5143714, 2638720, 5143714, 5143714, 5143714, 2577997, 5387947, 5826112, 3866349, 3866348, 2587396, 2113543]⟩,
-⟨0,135166561278,0,0,0,0,0,[209958932, 209958932, 209958932, 209958932, 209958932, 202924353, 154851758, 186257855, 146945235, 202924353, 170456466, 127112373, 127112373, 127112373, 170456466, 127112373, 127112373, 127112373, 170456466, 120364864, 78438482, 114163687, 118776036, 150251102, 181016102],[1781406, 1781406, 1781406, 1781406, 1781406, 1839373, 2491804, 2040800, 2623556, 1839373, 2231772, 3071580, 3071580, 3071580, 2231772, 3071580, 3071580, 3071580, 2231772, 3260625, 5105193, 3441204, 3305139, 2568468, 2104151]⟩,
-⟨46734,96931739765,11643725614,0,0,0,0,[104950001, 104950001, 104950001, 104950001, 104950001, 104950001, 95797374, 95797374, 153867662, 153867662, 132731985, 74790126, 74790126, 74790126, 140448961, 74790126, 74790126, 74790126, 143873068, 71520685, 60013094, 101262978, 101262994, 148028163, 179495313],[3761769, 3761769, 3761769, 3761769, 3761769, 3761769, 4141320, 4141320, 2508203, 2508203, 2935879, 5357726, 5357726, 5357726, 2766306, 5357726, 5357726, 5357726, 2691064, 5617860, 6732585, 3910124, 3910124, 2605510, 2122531]⟩,
-⟨44896,96671567401,10539585887,0,0,0,0,[103483424, 103483424, 103483424, 103483424, 103483424, 103483424, 92553016, 92553016, 152401085, 115173298, 131466861, 74077270, 74077270, 74077270, 139110283, 74077270, 74077270, 74077270, 115173298, 70855216, 59110307, 101024374, 101024390, 147919246, 179420799],[3816199, 3816199, 3816199, 3816199, 3816199, 3816199, 4296233, 4296233, 2532641, 3406077, 2963679, 5414212, 5414212, 5414212, 2795722, 5414212, 5414212, 5414212, 3406077, 5670868, 6836734, 3920217, 3920217, 2607325, 2123431]⟩,
-⟨52591,97844509946,17083201943,0,0,0,0,[109487893, 109487893, 109487893, 109487893, 109487893, 109487893, 99939520, 99939520, 146945235, 115173298, 136646540, 76995851, 76995851, 76995851, 144591106, 76995851, 76995851, 76995851, 148015214, 73579787, 53081482, 101898603, 102001283, 147191896, 178923194],[3603885, 3603885, 3603885, 3603885, 3603885, 3603885, 3966107, 3966107, 2623556, 3406077, 2849861, 5205049, 5205049, 5205049, 2675286, 5205049, 5205049, 5205049, 2605726, 5453839, 7634899, 3883237, 3878894, 2619446, 2129445]⟩]
+quote90 12055 51512460826 7076422806 162228344 1623394 109372908 2472482 [rt3,rt1,(306786480,793718),rt3,rt2,rt1,rt3,rt407,rt2,rt2,rt831,rt2,rt0,rt1,rt832,rt3,(164612536,1596168),rt0,rt0,rt833,rt316,rt450,(160644503,1641481),rt486,rt379] [rt10,rt10,rt10,rt10,rt10,rt10,rt424,rt424,rt506,rt506,rt384,rt152,rt152,rt152,rt384,rt152,rt152,rt152,rt384,rt152,rt317,(113027143,2385354),(113027143,2385354),rt486,rt379],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt6,rt2,rt2,rt0,rt373,rt208,rt383,rt202,rt1,rt576,rt507,rt0,rt2,rt2,rt508,rt1,rt1,rt774,rt0,rt509,rt147,rt246,(159559303,1653874),rt272,rt186] [rt10,rt10,rt10,rt10,rt10,rt10,rt228,rt228,rt375,rt3,rt192,rt21,rt21,rt21,rt192,rt21,rt21,rt21,rt192,rt21,rt187,rt834,rt834,rt272,rt186],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt2,rt1,rt2,rt0,rt2,rt1,rt383,rt202,rt1,rt0,rt507,rt2,rt3,rt3,rt508,rt0,rt3,rt774,rt0,rt509,rt147,rt246,(159559303,1653874),rt272,rt186] [rt10,rt10,rt10,rt10,rt10,rt10,rt228,rt228,rt375,rt3,rt192,rt21,rt21,rt21,rt192,rt21,rt21,rt21,rt192,rt21,rt187,rt834,rt834,rt272,rt186],
+quote90 12055 87647116147 5261728299 142671045 1862286 0 0 [rt0,rt0,rt0,rt0,rt0,rt70,rt0,rt33,rt0,rt2,rt141,rt0,rt2,rt2,rt3,rt2,rt282,rt0,rt2,rt127,rt661,(88116708,3097859),rt510,(114547770,2349097),rt835] [rt4,rt4,rt4,rt4,rt4,rt4,rt229,rt229,rt62,rt3,rt193,rt22,rt22,rt22,rt193,rt22,rt22,rt22,rt193,rt22,rt836,rt142,rt142,(114547770,2349097),rt835],
+quote90 12055 87647116147 5491487033 138593452 1923690 0 0 [rt2,rt2,rt0,rt1,rt3,rt70,rt0,rt33,rt0,rt0,rt141,rt3,rt2,rt0,rt3,rt1,rt282,rt0,rt2,rt127,rt88,rt209,rt510,rt142,rt153] [rt4,rt4,rt4,rt4,rt4,rt4,rt45,rt45,rt62,rt62,rt38,rt13,rt13,rt13,rt38,rt13,rt13,rt13,rt38,rt13,rt102,rt142,rt142,rt142,rt153],
+quote90 12055 87647116147 5228262489 138593452 1923690 0 0 [rt0,rt2,rt0,rt2,rt0,rt70,(219030256,1169570),rt33,rt0,rt2,rt141,rt0,rt0,rt0,rt0,rt0,rt282,rt0,rt0,rt127,rt88,rt209,rt510,rt142,rt153] [rt4,rt4,rt4,rt4,rt4,rt4,rt45,rt45,rt62,rt62,rt38,rt13,rt13,rt13,rt38,rt13,rt13,rt13,rt38,rt13,rt102,rt142,rt142,rt142,rt153],
+quote90 12055 87647116147 5608877208 138593452 1923690 0 0 [rt2,rt0,rt2,rt0,rt0,rt0,rt0,rt33,rt0,rt6,rt141,rt1,rt2,rt1,rt412,rt3,rt1,rt0,rt2,rt127,rt88,rt209,rt510,rt142,rt153] [rt4,rt4,rt4,rt4,rt4,rt4,rt45,rt45,rt62,rt62,rt38,rt13,rt13,rt13,rt38,rt13,rt13,rt13,rt38,rt13,rt102,rt142,rt142,rt142,rt153],
+quote90 12055 87647116147 5070796571 138593452 1923690 0 0 [rt2,rt0,rt2,rt2,rt2,rt1,rt2,rt409,rt1,rt2,(123698422,2170500),rt0,rt1,rt2,rt2,rt1,(175687622,1486106),rt1,rt0,rt837,rt88,rt209,(162375378,1621715),rt142,rt153] [rt4,rt4,rt4,rt4,rt4,rt4,rt45,rt45,rt511,rt511,rt38,rt13,rt13,rt13,rt38,rt13,rt13,rt13,rt38,rt13,rt3,(114244961,2356317),(114244961,2356317),rt142,rt153],
+quote90 12055 87647116147 5679027299 138593452 1923690 0 0 [rt0,rt2,rt2,rt0,rt0,rt16,rt1,rt33,rt0,rt1,rt141,rt1,rt0,rt3,rt3,rt3,rt12,rt464,rt1,rt127,rt88,rt209,rt510,rt142,rt153] [rt4,rt4,rt4,rt4,rt4,rt4,rt45,rt45,rt3,rt62,rt38,rt13,rt13,rt13,rt38,rt13,rt13,rt13,rt16,rt13,rt102,rt142,rt142,rt142,rt153],
+quote90 12055 87873830457 4963398278 145085694 1825924 0 0 [rt0,rt0,rt1,rt6,rt2,rt1,rt0,rt766,rt1,rt2,(123019949,2183527),rt1,rt1,rt0,(215284930,1190720),rt2,rt0,rt1,rt0,(63452364,4356590),(51347277,5414777),(89664636,3044246),(162224777,1623435),(115391484,2329994),(129519290,2060336)] [rt135,rt135,rt135,rt135,rt135,rt135,rt838,rt838,(144382663,1836511),(144382663,1836511),(126904744,2108939),rt327,rt327,rt327,(126904744,2108939),rt327,rt327,rt327,(126904744,2108939),rt327,(163870695,1604639),(114139001,2358844),(114139001,2358844),(115391484,2329994),(129519290,2060336)],
+quote90 0 190424936934 0 170456489 1529432 0 0 [rt1,rt2,rt32,rt0,rt2,rt0,rt2,rt1,rt1,rt0,rt0,rt2,rt3,rt0,rt0,rt0,rt2,rt1,rt1,rt839,rt662,(91836780,2969013),(180082573,1449705),(117294273,2293460),(130616422,2043815)] [rt143,rt143,rt143,rt143,rt143,rt143,rt512,rt512,rt0,rt1,(192694138,1345252),rt154,rt154,rt154,rt3,rt154,rt154,rt154,rt1,rt154,rt3,(126703490,2112803),(126703490,2112803),(117294273,2293460),(130616422,2043815)],
+quote90 12055 87647116147 5438108411 142671045 1862286 0 0 [rt2,rt0,rt6,rt0,rt1,rt70,rt2,rt33,rt1,(271008129,919433),rt141,rt2,rt0,rt0,rt2,rt1,rt0,rt0,rt2,rt127,rt663,(88001722,3101842),rt510,(114462877,2351122),rt840] [rt4,rt4,rt4,rt4,rt4,rt4,rt229,rt229,rt62,rt62,rt193,rt22,rt22,rt22,rt193,rt22,rt22,rt22,rt193,rt22,rt1,rt142,rt142,(114462877,2351122),rt840],
+quote90 12055 87647116147 5679027299 138593452 1923690 0 0 [rt2,rt0,rt6,rt2,rt3,rt70,rt2,rt33,rt0,rt6,rt141,rt0,rt1,rt2,rt412,rt1,rt0,rt0,rt1,rt127,rt88,rt209,rt510,rt142,rt153] [rt4,rt4,rt4,rt4,rt4,rt4,rt45,rt45,rt62,rt62,rt38,rt13,rt13,rt13,rt38,rt13,rt13,rt13,rt38,rt13,rt102,rt142,rt142,rt142,rt153],
+quote90 12055 87647116147 5679027299 138593452 1923690 0 0 [rt16,rt16,rt32,rt0,rt12,rt1,rt2,rt33,rt1,rt1,rt16,rt1,rt16,rt2,rt2,rt1,rt282,rt0,rt1,rt127,rt88,rt209,rt510,rt142,rt153] [rt4,rt4,rt4,rt4,rt4,rt4,rt45,rt45,rt62,rt62,rt38,rt13,rt13,rt13,rt38,rt13,rt13,rt13,rt38,rt13,rt102,rt142,rt142,rt142,rt153]]
 private theorem success : checkAll p_31_31_0_0_0 lg mn introIndices startCap tickets = true := by decide +kernel
-private theorem amount : price p_31_31_0_0_0 lg mn ≤ 93610524432109790 := by decide +kernel
-theorem cert : Cert p_31_31_0_0_0 ![5000000000000,1490000000000,0,0] 93610524432109790 := approve _ lg mn tickets _ success amount
-theorem total : totalFee p_31_31_0_0_0 93610524432109790 ≤ 95885649879131848 := by decide +kernel
+private theorem amount : price p_31_31_0_0_0 lg mn ≤ 83534802986555173 := by decide +kernel
+theorem cert : Cert p_31_31_0_0_0 vx1 83534802986555173 := approve _ lg mn tickets _ success amount
+theorem total : totalFee p_31_31_0_0_0 83534802986555173 ≤ 86429850234307989 := by decide +kernel
 end p_31_31_0_0_0_v
 
 namespace p_31_31_11_0_0_v
-private def lg : Ledger := ⟨![5000000000000,1490000000000,0,0],![132200515432,0,0,506912459],fun i => ([![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![92270203528,30305856765,0,427838076],
-![0,0,0,0],
-![333003567299,0,5443609950,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,65568993496,0,1005881813],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,6587587198,0,321654648],
-![0,0,0,0],
-![641767065332,492056968986,0,1850674818],
-![5790673600103,0,66674306767,0],
-![41616449437086,0,0,0],
-![0,946611083203,74494137329,0],
-![38408058643611,0,0,0]] : List Vec).getD i (fun _ => 0)⟩
+private def lg : Ledger := ⟨vx1,vx3,fun i => ([vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx64,
+vx0,
+![379829594280,0,9570285972,0],
+![0,91660976449,0,0],
+vx0,
+![0,0,0,1404010669],
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+![2987500060239,743993768161,118718603467,0],
+![16907999857001,0,0,666051264],
+vx0,
+![17026905558652,565710591666,0,0],
+vx65] : List Vec).getD i (fun _ => 0)⟩
 private def mn : Menu
-  | none => ![699468057000,87339327437,14188184462,712348168]
+  | none => ![764002790878,77543387789,14326504858,532028408]
   | some i => match i.val with
-    | 1 => ![379918035609,96630490458,13684859895,451680044]
-    | 3 => ![375235370932,97129585835,13573146855,457173492]
-    | 4 => ![375235370932,97129585835,13573146855,457173492]
-    | 5 => ![730001788202,95528379027,14807535497,660524976]
-    | 7 => ![1110838550041,86794025072,15984582667,610240246]
-    | 9 => ![739738295041,86288848692,18166884750,651675372]
-    | 10 => ![1112690950712,86975248736,16108504547,604998330]
-    | 12 => ![759521667041,115402925787,15406325192,634700689]
-    | 13 => ![825490954041,118956955998,16744460336,581298476]
-    | 15 => ![1198211509041,90514563523,20205882527,534754803]
-    | 16 => ![1441023157022,119504726725,29230061285,320556563]
-    | 17 => ![1043537494922,85050221246,14763135322,662768601]
-    | 18 => ![1015681768041,84777676427,14504758502,675827204]
+    | 1 => vx66
+    | 3 => vx14
+    | 4 => vx14
+    | 5 => ![888100506877,77543387789,14326504858,532028408]
+    | 7 => vx29
+    | 9 => vx29
+    | 10 => vx29
+    | 12 => vx29
+    | 13 => ![760936559361,77543387789,14326504858,532028408]
+    | 15 => ![1266441862878,78221676128,14968968571,516709878]
+    | 16 => ![1545057033877,171161543271,29978680373,463766448]
+    | 17 => ![940742580877,77543387789,14326504858,532028408]
+    | 18 => vx29
     | _ => fun _ => 0
 private def tickets : List Ticket := [
-⟨50956,96629708948,13683851900,127574842,3058623,88188923,4516796,[66165167, 66165167, 66165167, 66165167, 65945431, 65945431, 50525714, 50525714, 121110098, 121110098, 78364166, 55750693, 55750693, 55750693, 78364166, 55750693, 55750693, 55750693, 78364166, 55284545, 38966569, 87962293, 88914722, 145831568, 177992547],[6085722, 6085722, 6085722, 6085722, 6105680, 6105680, 8030859, 8030859, 3239746, 3239746, 5110337, 7259400, 7259400, 7259400, 5110337, 7259400, 7259400, 7259400, 5110337, 7320232, 10470719, 4528250, 4480114, 2648028, 2140693]⟩,
-⟨50956,97128798069,13572138860,126002473,3102676,87101988,4571730,[65560191, 65560191, 65560191, 65560191, 65560191, 65560191, 50134265, 50134265, 120505122, 120505122, 77972717, 55472204, 55472204, 55472204, 77972717, 55472204, 55472204, 55472204, 77972717, 54961675, 38851026, 87906405, 88798957, 145817628, 177983010],[6140670, 6140670, 6140670, 6140670, 6140670, 6140670, 8092577, 8092577, 3256695, 3256695, 5137432, 7295250, 7295250, 7295250, 5137432, 7295250, 7295250, 7295250, 5137432, 7366348, 10503302, 4531074, 4485964, 2648334, 2140808]⟩,
-⟨50956,97128798069,13572138860,126002473,3102676,87101988,4571730,[65560191, 65560191, 65560191, 65560191, 65560191, 65560191, 50134265, 50134265, 120505122, 120505122, 77972717, 55472204, 55472204, 55472204, 77972717, 55472204, 55472204, 55472204, 77972717, 54961675, 38851026, 87906405, 88798957, 145817628, 177983010],[6140670, 6140670, 6140670, 6140670, 6140670, 6140670, 8092577, 8092577, 3256695, 3256695, 5137432, 7295250, 7295250, 7295250, 5137432, 7295250, 7295250, 7295250, 5137432, 7366348, 10503302, 4531074, 4485964, 2648334, 2140808]⟩,
-⟨51339,95527598684,14806520180,0,0,0,0,[94315462, 94315462, 94315462, 94315462, 94315462, 94315462, 68740334, 68740334, 128988137, 128988137, 96578786, 62696991, 62696991, 62696991, 96578786, 62696991, 62696991, 62696991, 96578786, 58529272, 44342952, 90078101, 90078116, 146480204, 178436301],[4207158, 4207158, 4207158, 4207158, 4207158, 4207158, 5851830, 5851830, 3019027, 3019027, 4108266, 6434804, 6434804, 6434804, 4108266, 6434804, 6434804, 6434804, 4108266, 6903764, 9178645, 4421316, 4421315, 2633775, 2135330]⟩,
-⟨50434,86793243373,15983572096,0,0,0,0,[101812575, 101812575, 101812575, 101812575, 101812575, 101812575, 92933547, 92933547, 136485250, 136485250, 117737253, 66341099, 66341099, 66341099, 124582442, 66341099, 66341099, 66341099, 124582442, 61931142, 53740293, 91297839, 91297854, 147613950, 179211936],[3886876, 3886876, 3886876, 3886876, 3886876, 3886876, 4277000, 4277000, 2853405, 2853405, 3334243, 6069743, 6069743, 6069743, 3142461, 6069743, 6069743, 6069743, 3142461, 6513478, 7540800, 4359670, 4359669, 2612413, 2125956]⟩,
-⟨53259,86287835955,18165860657,0,0,0,0,[95573396, 95573396, 95573396, 95573396, 95573396, 95573396, 69554279, 69554279, 150385266, 150385266, 97392731, 69288203, 69288203, 69288203, 97392731, 69288203, 69288203, 69288203, 97392731, 68238374, 44583203, 90679037, 93559307, 146509189, 178456131],[4150794, 4150794, 4150794, 4150794, 4150794, 4150794, 5777902, 5777902, 2566232, 2566232, 4073836, 5802069, 5802069, 5802069, 4073836, 5802069, 5802069, 5802069, 4073836, 5897421, 9129019, 4390944, 4245374, 2633138, 2135090]⟩,
-⟨49792,86974466854,16107490849,0,0,0,0,[102601887, 102601887, 102601887, 102601887, 102601887, 102601887, 93654023, 93654023, 137274561, 137274561, 118418142, 66724758, 66724758, 66724758, 125302918, 66724758, 66724758, 66724758, 125302918, 62289297, 53786005, 91426255, 91426271, 147619465, 179215708],[3853488, 3853488, 3853488, 3853488, 3853488, 3853488, 4240587, 4240587, 2836060, 2836060, 3315166, 6034897, 6034897, 6034897, 3122275, 6034897, 6034897, 6034897, 3122275, 6476685, 7534271, 4353180, 4353179, 2612321, 2125910]⟩,
-⟨56174,115402145444,15405273279,0,0,0,0,[98129408, 98129408, 98129408, 98129408, 98129408, 98129408, 71208144, 71208144, 132802083, 132802083, 99046596, 64550829, 64550829, 64550829, 99046596, 64550829, 64550829, 64550829, 99046596, 60259878, 45071372, 90698608, 90698624, 146568084, 178496423],[4042675, 4042675, 4042675, 4042675, 4042675, 4042675, 5642755, 5642755, 2934339, 2934339, 4003878, 6244361, 6244361, 6244361, 4003878, 6244361, 6244361, 6244361, 4003878, 6704115, 9028185, 4389955, 4389954, 2631844, 2134603]⟩,
-⟨60565,118956175655,16743396970,0,0,0,0,[106652563, 106652563, 106652563, 106652563, 106652563, 106652563, 76723043, 76723043, 141325238, 141325238, 104561495, 68693663, 68693663, 68693663, 104561495, 68693663, 68693663, 68693663, 104561495, 64127321, 46699197, 91702535, 92085292, 146764474, 178630780],[3702533, 3702533, 3702533, 3702533, 3702533, 3702533, 5223933, 5223933, 2747050, 2747050, 3775286, 5856069, 5856069, 5856069, 3775286, 5856069, 5856069, 5856069, 3775286, 6287867, 8706892, 4339216, 4319872, 2627528, 2132979]⟩,
-⟨42118,90513777885,9666978298,0,0,0,0,[115173298, 115173298, 115173298, 115173298, 115173298, 115173298, 107881750, 107881750, 163372511, 163372511, 135720203, 79410139, 79410139, 79410139, 135720203, 79410139, 79410139, 79410139, 135720203, 74131431, 55896267, 95672243, 95672258, 147874058, 179389885],[3406077, 3406077, 3406077, 3406077, 3406077, 3406077, 3659767, 3659767, 2349817, 2349817, 2870216, 5037936, 5037936, 5037936, 2870216, 5037936, 5037936, 5037936, 2870216, 5409898, 7240660, 4146613, 4146613, 2608078, 2123805]⟩,
-⟨0,119503943311,0,0,0,0,0,[186178684, 186178684, 186178684, 186178684, 186178684, 186178684, 128180339, 128180339, 170456466, 115173298, 156018791, 107348774, 107348774, 107348774, 156018791, 107348774, 107348774, 107348774, 156018791, 100212873, 61887771, 99049190, 105023739, 148596906, 179884409],[2041757, 2041757, 2041757, 2041757, 2041757, 2041757, 3041659, 3041659, 2231772, 3406077, 2472357, 3678310, 3678310, 3678310, 2472357, 3678310, 3678310, 3678310, 2472357, 3954544, 6517934, 4003768, 3759204, 2596033, 2117828]⟩,
-⟨46734,85049436807,14205024587,0,0,0,0,[94032657, 94032657, 94032657, 94032657, 94032657, 94032657, 85832110, 85832110, 128705332, 128705332, 111026005, 62559529, 62559529, 62559529, 117481005, 62559529, 62559529, 62559529, 117481005, 58400948, 52079608, 90032090, 90032106, 147413596, 179074866],[4221451, 4221451, 4221451, 4221451, 4221451, 4221451, 4646099, 4646099, 3026950, 3026950, 3550371, 6448925, 6448925, 6448925, 3341422, 6448925, 6448925, 6448925, 3341422, 6918568, 7785866, 4423641, 4423641, 2615751, 2127612]⟩,
-⟨44896,84776549462,13091181356,0,0,0,0,[92386944, 92386944, 92386944, 92386944, 92386944, 92386944, 84329918, 84329918, 127059619, 127059619, 109606351, 61759600, 61759600, 61759600, 115978813, 61759600, 61759600, 61759600, 115978813, 57654193, 51392251, 89764342, 89764358, 147330669, 179018134],[4304626, 4304626, 4304626, 4304626, 4304626, 4304626, 4735499, 4735499, 3073058, 3073058, 3599764, 6531101, 6531101, 6531101, 3383509, 6531101, 6531101, 6531101, 3383509, 7014359, 7894238, 4437173, 4437173, 2617133, 2128298]⟩,
-⟨45487,87338547094,14187179416,0,0,0,0,[90370549, 90370549, 90370549, 90370549, 90370549, 90370549, 66187782, 66187782, 125043224, 125043224, 94026234, 60779495, 60779495, 60779495, 94026234, 60779495, 60779495, 60779495, 94026234, 56739240, 43589519, 89436286, 89436302, 146389305, 178374114],[4406535, 4406535, 4406535, 4406535, 4406535, 4406535, 6083668, 6083668, 3129551, 3129551, 4221776, 6644169, 6644169, 6644169, 4221776, 6644169, 6644169, 6644169, 4221776, 7132142, 9340356, 4453754, 4453753, 2635772, 2136081]⟩]
+quote90 12055 51512460826 7076422806 162228344 1623394 109372908 2472482 [rt6,rt0,rt6,rt465,rt325,rt308,rt0,rt572,rt2,rt6,rt841,rt0,rt0,rt0,rt842,rt3,(164612481,1596168),rt843,rt1,rt844,rt241,rt242,rt321,rt149,rt150] [rt11,rt11,rt11,rt11,rt11,rt11,rt664,rt664,rt3,rt775,rt385,rt155,rt155,rt155,rt385,rt155,rt155,rt155,rt385,rt155,rt845,rt491,rt491,rt149,rt150],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt6,rt2,rt225,rt136,rt137,rt138,rt191,rt326,rt1,rt776,rt513,rt0,rt3,rt1,rt514,rt0,rt665,rt577,rt0,rt515,rt99,rt100,rt151,rt57,rt58] [rt11,rt11,rt11,rt11,rt11,rt11,rt18,rt18,rt386,rt386,rt194,rt21,rt21,rt21,rt194,rt21,rt21,rt21,rt194,rt21,rt496,rt277,rt277,rt57,rt58],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt2,rt1,rt225,rt136,rt137,rt138,rt191,rt326,rt2,rt776,rt513,rt0,rt0,rt3,rt514,rt3,rt665,rt577,rt1,rt515,rt99,rt100,rt151,rt57,rt58] [rt11,rt11,rt11,rt11,rt11,rt11,rt18,rt18,rt386,rt386,rt194,rt21,rt21,rt21,rt194,rt21,rt21,rt21,rt194,rt21,rt3,rt277,rt277,rt57,rt58],
+quote90 12055 77542600340 5715895589 119208089 2256715 0 0 [rt1,rt2,rt2,rt2,rt2,rt309,rt0,rt36,rt0,rt0,rt181,rt0,rt1,rt0,rt3,rt0,rt466,rt1,(236601830,1070342),rt174,rt578,rt579,rt114,rt43,rt516] [rt5,rt5,rt5,rt5,rt5,rt5,rt666,rt666,rt73,rt73,rt467,rt34,rt34,rt34,rt467,rt34,rt34,rt34,rt467,rt34,rt0,rt103,rt103,rt43,rt516],
+quote90 12055 77542600340 5920516119 96404311 2820451 0 0 [rt0,rt0,rt1,rt0,rt2,rt49,rt0,rt36,rt0,rt1,rt181,rt0,rt3,rt0,rt0,rt0,rt466,rt387,(233476439,1087992),rt174,rt115,rt116,rt114,rt43,rt94] [rt5,rt5,rt5,rt5,rt5,rt5,rt144,rt144,rt73,rt73,rt84,rt27,rt27,rt27,rt84,rt27,rt27,rt27,rt84,rt27,rt0,rt103,rt103,rt43,rt94],
+quote90 12055 77542600340 5686091317 96404311 2820451 0 0 [rt3,rt2,rt0,rt1,rt3,rt49,rt0,rt36,rt0,rt6,rt181,rt0,rt0,rt3,rt1,rt3,rt0,rt387,rt0,rt174,rt115,rt116,rt114,rt43,rt94] [rt5,rt5,rt5,rt5,rt5,rt5,rt144,rt144,rt73,rt73,rt84,rt27,rt27,rt27,rt84,rt27,rt27,rt27,rt84,rt27,rt0,rt103,rt103,rt43,rt94],
+quote90 12055 77542600340 6025062481 96404311 2820451 0 0 [rt0,rt2,rt6,rt2,rt126,rt49,rt53,rt36,rt0,rt6,rt181,rt2,rt0,rt2,rt517,rt6,rt466,rt387,rt0,rt174,rt115,rt116,rt114,rt43,rt94] [rt5,rt5,rt5,rt5,rt5,rt5,rt144,rt144,rt73,rt73,rt84,rt27,rt27,rt27,rt84,rt27,rt27,rt27,rt84,rt27,rt1,rt103,rt103,rt43,rt94],
+quote90 12055 77542600340 5545853952 96404311 2820451 0 0 [rt1,rt0,rt6,rt2,rt126,rt49,rt53,rt36,rt2,rt6,rt181,rt2,rt0,rt3,rt517,rt0,rt0,rt387,rt1,rt174,rt115,rt116,rt114,rt43,rt94] [rt5,rt5,rt5,rt5,rt5,rt5,rt144,rt144,rt73,rt3,rt84,rt27,rt27,rt27,rt84,rt27,rt27,rt27,rt84,rt27,rt1,rt103,rt103,rt43,rt94],
+quote90 12055 77542600340 6087537359 102139133 2654208 0 0 [rt0,rt0,rt1,rt0,rt1,rt12,rt3,rt36,rt12,rt3,rt181,rt3,rt2,rt12,rt32,rt2,rt12,(149813393,1765168),rt0,rt174,rt580,rt581,rt114,rt43,rt518] [rt5,rt5,rt5,rt5,rt5,rt5,rt667,rt667,rt73,rt73,rt519,rt34,rt34,rt34,rt52,rt34,rt34,rt34,rt519,rt34,(187825436,1385576),rt103,rt103,rt43,rt518],
+quote90 12055 78220890194 5427311731 137329917 1942717 0 0 [rt0,rt1,rt2,rt0,rt0,rt0,rt1,rt773,rt0,rt6,(125200247,2141665),rt0,rt1,rt0,rt2,rt3,(177820649,1468439),rt0,rt0,(64576939,4277420),(49332943,5640967),(87472965,3120156),(162239857,1623263),rt668,rt669] [rt140,rt140,rt140,rt140,rt140,rt140,rt846,rt846,rt847,rt847,rt670,rt328,rt328,rt328,rt670,rt328,rt328,rt328,rt670,rt328,rt1,(114149611,2358591),(114149611,2358591),rt668,rt669],
+quote90 0 171160762452 0 202924386 1260521 0 0 [rt1,rt2,rt3,rt0,rt0,rt2,rt1,rt0,rt2,rt0,rt1,rt1,rt2,rt1,rt0,rt0,rt0,rt0,rt6,(104076180,2598773),rt671,rt672,rt848,rt520,rt521] [rt175,rt175,rt1,rt0,rt175,rt1,rt849,rt849,rt3,rt0,rt777,rt329,rt329,rt329,rt3,rt329,rt329,rt329,rt777,rt329,(222237807,1151457),rt850,rt850,rt520,rt521],
+quote90 12055 77542600340 5872977722 126274145 2121046 0 0 [rt3,rt0,rt6,rt2,rt2,rt411,rt53,rt36,rt0,rt6,rt181,rt0,rt0,rt3,rt2,rt0,rt466,rt1,rt2,rt174,rt582,rt583,rt114,rt43,rt522] [rt5,rt5,rt5,rt5,rt5,rt5,rt673,rt673,rt73,rt73,rt468,rt34,rt34,rt34,rt468,rt34,rt34,rt34,rt468,rt34,(195716502,1320219),rt103,rt103,rt43,rt522],
+quote90 12055 77542600340 6087537359 96404311 2820451 0 0 [rt0,rt0,rt2,rt2,rt126,rt49,rt53,rt36,rt0,rt2,rt181,rt0,(203977457,1254574),rt0,rt517,rt6,rt0,rt387,rt1,rt174,rt115,rt116,rt114,rt43,rt94] [rt5,rt5,rt5,rt5,rt5,rt5,rt144,rt144,rt73,rt73,rt84,rt27,rt27,rt27,rt84,rt27,rt27,rt27,rt84,rt27,rt413,rt103,rt103,rt43,rt94],
+quote90 12055 77542600340 6087537359 102550706 2642277 0 0 [rt1,rt12,rt3,rt12,rt1,rt3,rt3,rt36,rt1,rt3,rt181,rt0,rt3,rt1,rt1,rt6,rt1,rt3,rt1,rt174,rt851,rt852,rt114,rt43,rt853] [rt5,rt5,rt5,rt5,rt5,rt5,rt854,rt854,rt73,rt73,rt674,rt34,rt34,rt34,rt674,rt34,rt34,rt34,rt674,rt34,rt0,rt103,rt103,rt43,rt853]]
 private theorem success : checkAll p_31_31_11_0_0 lg mn introIndices startCap tickets = true := by decide +kernel
-private theorem amount : price p_31_31_11_0_0 lg mn ≤ 89262732569704833 := by decide +kernel
-theorem cert : Cert p_31_31_11_0_0 ![5000000000000,1490000000000,0,0] 89262732569704833 := approve _ lg mn tickets _ success amount
-theorem total : totalFee p_31_31_11_0_0 89262732569704833 ≤ 91537858016726891 := by decide +kernel
+private theorem amount : price p_31_31_11_0_0 lg mn ≤ 74904152023725909 := by decide +kernel
+theorem cert : Cert p_31_31_11_0_0 vx1 74904152023725909 := approve _ lg mn tickets _ success amount
+theorem total : totalFee p_31_31_11_0_0 74904152023725909 ≤ 77734298397705325 := by decide +kernel
 end p_31_31_11_0_0_v
 
 namespace p_31_31_15_0_0_v
-private def lg : Ledger := ⟨![5000000000000,1490000000000,0,0],![76591109792,0,0,629503138],fun i => ([![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![6385593430,8912782202,0,279217837],
-![0,0,0,0],
-![386496453023,5972006176,3926548010,0],
-![0,0,0,0],
-![0,85008392431,0,0],
-![0,0,0,1335184270],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,7280932975,0,343902160],
-![0,0,0,0],
-![729768195346,269522019037,68831861838,347586980],
-![5790673600102,217286667045,0,1267787311],
-![0,0,0,0],
-![41616449437086,706438497185,73046320912,0],
-![38408058643611,243121391519,0,0]] : List Vec).getD i (fun _ => 0)⟩
+private def lg : Ledger := ⟨vx1,vx3,fun i => ([vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx30,
+vx0,
+![350385968210,0,6123431161,0],
+![0,125007040666,0,0],
+vx0,
+![0,0,0,1944230933],
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+![3168467879911,731853613047,122165458278,201712170],
+![16907999857000,0,0,0],
+![17026905558652,0,0,0],
+vx44,
+![24237805783349,204641818975,0,0]] : List Vec).getD i (fun _ => 0)⟩
 private def mn : Menu
-  | none => ![699468064063,86391022869,14380470451,691826845]
+  | none => ![764002790879,77543387789,14326504858,532028409]
   | some i => match i.val with
-    | 1 => ![379918035610,93103946962,14474220641,451680044]
-    | 3 => ![375235372763,93522812000,14380470142,457173631]
-    | 4 => ![375235372763,93522812000,14380470142,457173631]
-    | 5 => ![730001683945,95528379027,14807535501,660524848]
-    | 7 => ![1123907278402,86794025072,15984582671,610240246]
-    | 9 => ![739738129507,85361700337,18369453110,651675372]
-    | 10 => ![1112690874402,86975248736,16108504168,604998330]
-    | 12 => ![759521717953,115402925787,15406325281,634700689]
-    | 13 => ![825490885939,118956955998,16744460398,581298395]
-    | 15 => ![1198211444293,90514563523,20205882531,534754803]
-    | 16 => ![1441023065402,119504726725,29230061696,320556563]
-    | 17 => ![1043537405001,85050221776,14763135411,662768521]
-    | 18 => ![1015681645303,84777559135,14504758340,675827818]
+    | 1 => ![635935335965,51513247379,12004901819,249721244]
+    | 3 => ![585363813149,51513487355,11046669243,249721355]
+    | 4 => ![585363813149,51513487355,11046669243,249721355]
+    | 5 => ![888100506878,77543387789,14326504858,532028409]
+    | 7 => vx31
+    | 9 => vx31
+    | 10 => vx31
+    | 12 => vx31
+    | 13 => ![760936551040,77543387789,14326504858,532028409]
+    | 15 => ![1265409542879,77840270320,14999634755,523990134]
+    | 16 => ![1545057033878,118627640135,29978680373,463766449]
+    | 17 => ![940742580878,77543387789,14326504858,532028409]
+    | 18 => vx31
     | _ => fun _ => 0
 private def tickets : List Ticket := [
-⟨50956,93103163322,14473212188,127574842,3058623,88188923,4516796,[58980489, 58980489, 58980489, 58980489, 58980489, 58980489, 51616255, 51616255, 109740443, 109740443, 94713540, 50516892, 50516892, 50516892, 94713540, 50516892, 50516892, 50516892, 94713540, 50516892, 38966569, 87962293, 90396436, 145831568, 177992547],[6851710, 6851710, 6851710, 6851710, 6851710, 6851710, 7858920, 7858920, 3595098, 3595098, 4187167, 8032250, 8032250, 8032250, 4187167, 8032250, 8032250, 8032250, 4187167, 8032250, 10470719, 4528250, 4405227, 2648028, 2140693]⟩,
-⟨50956,93522000960,14379462147,126002473,3102676,87101988,4571730,[58375513, 58375513, 58375513, 58375513, 58375513, 58375513, 51094119, 51094119, 109135467, 109135467, 94191405, 50238403, 50238403, 50238403, 94191405, 50238403, 50238403, 50238403, 94191405, 50238403, 38851026, 87906405, 90299285, 145817628, 177983010],[6921502, 6921502, 6921502, 6921502, 6921502, 6921502, 7941242, 7941242, 3616147, 3616147, 4213428, 8076158, 8076158, 8076158, 4213428, 8076158, 8076158, 8076158, 4213428, 8076158, 10503302, 4531074, 4410137, 2648334, 2140808]⟩,
-⟨50956,93522000960,14379462147,126002473,3102676,87101988,4571730,[58375513, 58375513, 58375513, 58375513, 58375513, 58375513, 51094119, 51094119, 109135467, 109135467, 94191405, 50238403, 50238403, 50238403, 94191405, 50238403, 50238403, 50238403, 94191405, 50238403, 38851026, 87906405, 90299285, 145817628, 177983010],[6921502, 6921502, 6921502, 6921502, 6921502, 6921502, 7941242, 7941242, 3616147, 3616147, 4213428, 8076158, 8076158, 8076158, 4213428, 8076158, 8076158, 8076158, 4213428, 8076158, 10503302, 4531074, 4410137, 2648334, 2140808]⟩,
-⟨51339,95527598684,14806520180,0,0,0,0,[94315462, 94315462, 94315462, 94315462, 94315462, 94315462, 82112764, 82112764, 119325322, 119325322, 102934474, 58000205, 58000205, 58000205, 108919037, 58000205, 58000205, 58000205, 108919037, 54144700, 45715143, 90741824, 90741840, 146645752, 178457527],[4207158, 4207158, 4207158, 4207158, 4207158, 4207158, 4867449, 4867449, 3289750, 3289750, 3839420, 6969816, 6969816, 6969816, 3623677, 6969816, 6969816, 6969816, 3623677, 7483038, 8895210, 4387771, 4387770, 2630137, 2135073]⟩,
-⟨50434,86793243373,15983572096,0,0,0,0,[101812575, 101812575, 101812575, 101812575, 101812575, 101812575, 92933564, 92933564, 126822435, 126822435, 109401764, 61644313, 61644313, 61644313, 115762332, 61644313, 61644313, 61644313, 115762332, 57546569, 55434962, 91961562, 91961578, 147818404, 179351810],[3886876, 3886876, 3886876, 3886876, 3886876, 3886876, 4277000, 4277000, 3079703, 3079703, 3606882, 6544401, 6544401, 6544401, 3389574, 6544401, 6544401, 6544401, 3389574, 7028214, 7300044, 4326125, 4326124, 2609006, 2124265]⟩,
-⟨53259,85360747159,18368428964,0,0,0,0,[95573396, 95573396, 95573396, 95573396, 95573396, 95573396, 83198448, 83198448, 142012695, 142012695, 122505450, 67361730, 67361730, 67361730, 126295733, 67361730, 67361730, 67361730, 126295733, 64439260, 45955394, 91342761, 94432946, 146674737, 178569388],[4150794, 4150794, 4150794, 4150794, 4150794, 4150794, 4802836, 4802836, 2731944, 2731944, 3200652, 5977043, 5977043, 5977043, 3094460, 5977043, 5977043, 5977043, 3094460, 6255822, 8847862, 4357399, 4201220, 2629500, 2133721]⟩,
-⟨49792,86974466854,16107490849,0,0,0,0,[102601887, 102601887, 102601887, 102601887, 102601887, 102601887, 93654040, 93654040, 127611747, 127611747, 110082654, 62027972, 62027972, 62027972, 116482808, 62027972, 62027972, 62027972, 116482808, 57904725, 55158196, 92089978, 92089994, 147785013, 179328966],[3853488, 3853488, 3853488, 3853488, 3853488, 3853488, 4240586, 4240586, 3057589, 3057589, 3583192, 6503531, 6503531, 6503531, 3369388, 6503531, 6503531, 6503531, 3369388, 6982108, 7338279, 4319635, 4319634, 2609562, 2124541]⟩,
-⟨56174,115402145444,15405273279,0,0,0,0,[98129408, 98129408, 98129408, 98129408, 98129408, 98129408, 85404461, 85404461, 123139268, 123139268, 106224526, 59854043, 59854043, 59854043, 112400371, 59854043, 59854043, 59854043, 112400371, 55875306, 46443563, 91362332, 91362347, 146733633, 178609680],[4042675, 4042675, 4042675, 4042675, 4042675, 4042675, 4671549, 4671549, 3182894, 3182894, 3717425, 6750933, 6750933, 6750933, 3502553, 6750933, 6750933, 6750933, 3502553, 7243358, 8755341, 4356410, 4356410, 2628206, 2133234]⟩,
-⟨60565,118956175655,16743396970,0,0,0,0,[106652563, 106652563, 106652563, 106652563, 106652563, 106652563, 92760530, 92760530, 129133695, 131662423, 113576918, 63996877, 63996877, 63996877, 120180228, 63996877, 63996877, 63996877, 120180228, 59742749, 48071387, 92366259, 92749016, 146930022, 178744037],[3702533, 3702533, 3702533, 3702533, 3702533, 3702533, 4285745, 4285745, 3014949, 2959382, 3461619, 6301268, 6301268, 6301268, 3265798, 6301268, 6301268, 6301268, 3265798, 6763773, 8449927, 4305671, 4286327, 2623890, 2131610]⟩,
-⟨42118,90513777885,9666978298,0,0,0,0,[115173298, 115173298, 115173298, 115173298, 115173298, 115173298, 110192278, 110192278, 153709696, 153709696, 132595720, 74713353, 74713353, 74713353, 140304773, 74713353, 74713353, 74713353, 140304773, 69746858, 57268457, 96335966, 96335982, 148039607, 179503142],[3406077, 3406077, 3406077, 3406077, 3406077, 3406077, 3579378, 3579378, 2510835, 2510835, 2938874, 5363544, 5363544, 5363544, 2769474, 5363544, 5363544, 5363544, 2769474, 5760411, 7064016, 4118538, 4118537, 2605320, 2122436]⟩,
-⟨0,119503943311,0,0,0,0,0,[186178684, 186178684, 186178684, 186178684, 186178684, 186178684, 161397034, 161397034, 170456466, 146945235, 170456466, 102651988, 102651988, 102651988, 146945235, 102651988, 102651988, 102651988, 146945235, 95828301, 63259962, 99712914, 105687463, 148762454, 179997667],[2041757, 2041757, 2041757, 2041757, 2041757, 2041757, 2382736, 2382736, 2231772, 2623556, 2231772, 3851369, 3851369, 3851369, 2623556, 3851369, 3851369, 3851369, 2623556, 4140012, 6376970, 3975692, 3736111, 2593274, 2116459]⟩,
-⟨46734,85049436807,14205024587,0,0,0,0,[94032657, 94032657, 94032657, 94032657, 94032657, 94032657, 83934893, 83934893, 119042517, 119042517, 102690516, 57862743, 57862743, 57862743, 108660895, 57862743, 57862743, 57862743, 108660895, 54016375, 53451799, 90695814, 90695829, 147579144, 178408193],[4221451, 4221451, 4221451, 4221451, 4221451, 4221451, 4759008, 4759008, 3297673, 3297673, 3849739, 6987512, 6987512, 6987512, 3632658, 6987512, 6987512, 6987512, 3632658, 7501367, 7582006, 4390096, 4390096, 2612993, 2135669]⟩,
-⟨44896,84776549462,13091181356,0,0,0,0,[92386944, 92386944, 92386944, 92386944, 92386944, 92386944, 80404005, 80404005, 117396804, 117396804, 101270862, 57062814, 57062814, 57062814, 107158703, 57062814, 57062814, 57062814, 107158703, 53269621, 52764442, 90428065, 90428081, 147496218, 178121108],[4304626, 4304626, 4304626, 4304626, 4304626, 4304626, 4969142, 4969142, 3343781, 3343781, 3909791, 7090488, 7090488, 7090488, 3684923, 7090488, 7090488, 7090488, 3684923, 7608027, 7680183, 4403629, 4403628, 2614375, 2139139]⟩,
-⟨45487,86390242526,14379465468,0,0,0,0,[90370549, 90370549, 90370549, 90370549, 90370549, 90370549, 78708033, 78708033, 116605161, 116605161, 100587962, 56678022, 56678022, 56678022, 106436099, 56678022, 56678022, 56678022, 106436099, 52910407, 44961710, 90299270, 90299285, 146554854, 177983010],[4406535, 4406535, 4406535, 4406535, 4406535, 4406535, 5086535, 5086535, 3365960, 3365960, 3938678, 7140023, 7140023, 7140023, 3710064, 7140023, 7140023, 7140023, 3710064, 7659334, 9050836, 4410138, 4410137, 2632134, 2140808]⟩]
+quote90 12055 51512460826 7076422806 162228344 1623394 109372908 2472482 [rt0,rt0,rt6,rt465,rt325,rt308,rt410,rt778,rt0,rt2,rt855,rt2,rt856,rt0,rt857,rt3,rt3,rt858,(189081260,1375175),rt859,rt241,rt242,rt321,rt149,rt150] [rt11,rt11,rt11,rt11,rt11,rt11,rt425,rt425,rt675,rt675,rt388,rt156,rt156,rt156,rt388,rt156,rt156,rt156,rt388,rt156,rt0,rt491,rt491,rt149,rt150],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt6,rt382,rt2,rt136,rt137,rt138,rt191,rt426,(244380174,1026418),rt1,rt523,rt0,rt524,rt1,rt676,rt2,rt525,rt526,(179632213,1453435),rt527,rt99,rt100,rt151,rt57,rt58] [rt11,rt11,rt11,rt11,rt11,rt11,rt230,rt230,rt389,rt389,rt195,rt63,rt63,rt63,rt195,rt63,rt63,rt63,rt195,rt63,rt496,rt277,rt277,rt57,rt58],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt2,rt1,rt225,rt136,rt137,rt138,rt191,rt426,rt2,rt2,rt523,rt1,rt524,rt0,rt676,rt0,rt525,rt526,rt1,rt527,rt99,rt100,rt151,rt57,rt58] [rt11,rt11,rt11,rt11,rt11,rt11,rt230,rt230,rt389,rt389,rt195,rt63,rt63,rt63,rt195,rt63,rt63,rt63,rt195,rt63,rt496,rt277,rt277,rt57,rt58],
+quote90 12055 77542600340 5715895589 119208089 2256715 0 0 [rt1,rt1,rt0,rt0,rt2,rt309,rt1,rt36,rt3,rt1,rt196,rt0,rt677,rt0,rt1,rt0,rt243,(143575960,1848659),rt3,rt176,rt578,rt579,rt114,rt43,rt516] [rt5,rt5,rt5,rt5,rt5,rt5,rt203,rt203,rt68,rt68,rt210,rt35,rt35,rt35,rt210,rt35,rt35,rt35,rt210,rt35,rt0,rt103,rt103,rt43,rt516],
+quote90 12055 77542600340 5920516119 96404311 2820451 0 0 [rt3,rt0,rt0,rt0,rt0,rt49,rt1,rt183,rt1,rt0,rt196,rt1,rt390,rt2,rt1,rt0,rt243,rt376,rt1,rt176,rt115,rt116,rt114,rt43,rt94] [rt5,rt5,rt5,rt5,rt5,rt5,rt71,rt71,rt68,rt68,rt85,rt28,rt28,rt28,rt85,rt28,rt28,rt28,rt85,rt28,rt413,rt103,rt103,rt43,rt94],
+quote90 12055 77542600340 5686091317 96404311 2820451 0 0 [rt6,rt0,rt2,rt3,rt0,rt49,rt0,rt183,rt2,rt1,rt196,rt1,rt390,rt1,rt0,rt3,rt243,rt376,rt860,rt176,rt115,rt116,rt114,rt43,rt94] [rt5,rt5,rt5,rt5,rt5,rt5,rt71,rt71,rt68,rt68,rt85,rt28,rt28,rt28,rt85,rt28,rt28,rt28,rt85,rt28,rt0,rt103,rt103,rt43,rt94],
+quote90 12055 77542600340 6025062481 96404311 2820451 0 0 [rt1,rt0,rt2,rt250,rt126,rt49,rt53,rt183,rt0,rt3,rt196,rt2,rt390,rt1,rt0,rt2,rt243,rt376,rt860,rt176,rt115,rt116,rt114,rt43,rt94] [rt5,rt5,rt5,rt5,rt5,rt5,rt71,rt71,rt68,rt68,rt85,rt28,rt28,rt28,rt85,rt28,rt28,rt28,rt85,rt28,rt1,rt103,rt103,rt43,rt94],
+quote90 12055 77542600340 5545853952 96404311 2820451 0 0 [rt16,rt2,rt3,rt1,rt1,rt49,rt0,rt183,rt2,rt3,rt196,rt2,rt12,rt0,rt16,rt0,rt1,rt376,rt32,rt176,rt115,rt116,rt114,rt43,rt94] [rt5,rt5,rt5,rt5,rt5,rt5,rt71,rt71,rt68,rt68,rt85,rt28,rt28,rt28,rt85,rt28,rt28,rt28,rt85,rt28,rt3,rt103,rt103,rt43,rt94],
+quote90 12055 77542600340 6087537359 102139133 2654208 0 0 [rt0,rt1,rt2,rt312,rt2,rt374,rt53,rt36,rt2,rt1,rt196,rt2,(181410792,1438704),rt1,rt0,rt3,rt243,(128834049,2071896),rt0,rt176,rt580,rt581,rt114,rt43,rt518] [rt5,rt5,rt5,rt5,rt5,rt5,rt427,rt427,rt68,rt68,rt469,rt35,rt35,rt35,rt469,rt35,rt35,rt35,rt469,rt35,rt1,rt103,rt103,rt43,rt518],
+quote90 12055 77839484370 5445641824 137611257 1938481 0 0 [rt0,rt0,rt0,rt0,rt1,rt0,rt1,rt779,rt0,rt1,(107770713,2510684),rt0,(201171996,1275035),rt1,rt0,rt0,(153065658,1728029),rt1,(209139211,1225426),(55586969,4989307),rt861,rt862,(162274587,1622866),(113906128,2364396),(128221943,2083649)] [rt52,rt52,rt52,rt52,rt52,rt52,rt528,rt528,rt678,rt678,rt470,rt211,rt211,rt211,rt470,rt211,rt211,rt211,rt470,rt211,rt3,(114174046,2358008),(114174046,2358008),(113906128,2364396),(128221943,2083649)],
+quote90 5328 118626852359 70490037 202924386 1260521 0 0 [rt2,rt0,rt3,rt2,rt2,rt6,rt1,rt0,rt1,rt2,rt0,rt1,rt0,rt1,rt0,rt1,rt0,rt0,rt1,(95005509,2861000),rt671,rt672,rt848,rt520,rt521] [rt175,rt175,rt175,rt1,rt175,rt175,rt679,rt679,rt0,rt0,rt0,rt212,rt212,rt212,(176320261,1480866),rt212,rt212,rt212,rt0,rt212,(222237807,1151457),rt850,rt850,rt520,rt521],
+quote90 12055 77542600340 5872977722 126274145 2121046 0 0 [rt0,rt1,(304819187,800630),rt312,rt126,rt1,rt53,rt36,rt2,rt1,rt196,rt0,rt677,rt2,rt1,rt2,rt1,(149678686,1766707),rt680,rt176,rt582,rt583,rt114,rt43,rt522] [rt5,rt5,rt5,rt5,rt5,rt5,rt203,rt203,rt68,rt68,rt210,rt35,rt35,rt35,rt210,rt35,rt35,rt35,rt210,rt35,rt0,rt103,rt103,rt43,rt522],
+quote90 12055 77542600340 6087537359 96404311 2820451 0 0 [rt2,rt0,rt6,rt2,rt2,rt49,rt53,rt183,rt0,rt2,rt196,(227748952,1120335),rt390,rt0,rt0,rt0,rt243,rt376,rt0,rt176,rt115,rt116,rt114,rt43,rt94] [rt5,rt5,rt5,rt5,rt5,rt5,rt71,rt71,rt68,rt68,rt85,rt28,rt28,rt28,rt85,rt28,rt28,rt28,rt85,rt28,rt413,rt103,rt103,rt43,rt94],
+quote90 12055 77542600340 6087537359 102550706 2642277 0 0 [rt16,rt1,rt3,rt16,rt3,rt12,rt0,rt36,rt1,rt0,rt16,rt0,rt16,rt0,rt0,rt1,rt243,(129189512,2065302),rt680,rt176,rt851,rt852,rt114,rt43,rt853] [rt5,rt5,rt5,rt5,rt5,rt5,rt529,rt529,rt68,rt68,rt681,rt35,rt35,rt35,rt681,rt35,rt35,rt35,rt681,rt35,(187960001,1384462),rt103,rt103,rt43,rt853]]
 private theorem success : checkAll p_31_31_15_0_0 lg mn introIndices startCap tickets = true := by decide +kernel
-private theorem amount : price p_31_31_15_0_0 lg mn ≤ 88718452970953900 := by decide +kernel
-theorem cert : Cert p_31_31_15_0_0 ![5000000000000,1490000000000,0,0] 88718452970953900 := approve _ lg mn tickets _ success amount
-theorem total : totalFee p_31_31_15_0_0 88718452970953900 ≤ 90993578417975958 := by decide +kernel
+private theorem amount : price p_31_31_15_0_0 lg mn ≤ 74346850196702728 := by decide +kernel
+theorem cert : Cert p_31_31_15_0_0 vx1 74346850196702728 := approve _ lg mn tickets _ success amount
+theorem total : totalFee p_31_31_15_0_0 74346850196702728 ≤ 77176996570682144 := by decide +kernel
 end p_31_31_15_0_0_v
 
 namespace p_31_31_16_0_0_v
-private def lg : Ledger := ⟨![5000000000000,1490000000000,0,0],![282976484236,0,0,526367802],fun i => ([![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![80556498674,11269074730,0,139808813],
-![0,0,0,0],
-![537000514632,4336027262,7680072854,0],
-![0,0,0,0],
-![82300193047,5693670014,0,0],
-![0,92871237892,0,1028360091],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,588946508,0],
-![0,6573897328,0,246467411],
-![331480792216,457160534238,0,1774707083],
-![6386292467793,0,72843277712,0],
-![0,0,0,0],
-![38778190834782,734713219107,61816981911,0],
-![37615316822010,232987588270,0,0]] : List Vec).getD i (fun _ => 0)⟩
+private def lg : Ledger := ⟨vx1,vx67,fun i => ([vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx28,
+vx0,
+vx63,
+vx51,
+![0,7090736881,0,0],
+![0,132228758436,0,1556500787],
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+![2726468742593,685985116019,41789631174,1574219319],
+![17256144161001,0,44533613413,0],
+![14552685066310,0,0,0],
+![0,393184313199,26639827148,0],
+![24615451164691,198966336033,0,0]] : List Vec).getD i (fun _ => 0)⟩
 private def mn : Menu
-  | none => ![1119842216726,97845292738,17189609742,565810659]
+  | none => vx15
   | some i => match i.val with
-    | 1 => ![379918035610,104379208631,11950438588,451680254]
-    | 3 => ![375235370758,104591075196,11903014449,457173601]
-    | 4 => ![375235370758,104591075196,11903014449,457173601]
-    | 5 => ![1059475219846,96882546329,16262973246,598464518]
-    | 7 => ![1229270945606,97554212014,16962410629,573715452]
-    | 9 => ![1068396928406,96833966194,16399923709,593285659]
-    | 10 => ![1390513511819,97964581339,17282713883,562571435]
-    | 12 => ![1083368437106,109493638151,16629736885,585289963]
-    | 13 => ![1184513961296,105284715250,19670733670,531950155]
-    | 15 => ![1765907852846,98211990939,17475825856,555852620]
-    | 16 => ![2147460104186,135167346249,33377246348,408912708]
-    | 17 => ![1400752689401,96932524446,16477160735,590598447]
-    | 18 => ![1364166355226,96672538679,16246908120,599144843]
+    | 1 => ![635935335965,51513251478,12004901735,249721277]
+    | 3 => ![585363814152,51513468655,11046669634,249721279]
+    | 4 => ![585363814152,51513468655,11046669634,249721279]
+    | 5 => ![1240277826965,87647904617,15551151741,488401182]
+    | 7 => vx15
+    | 9 => vx15
+    | 10 => vx15
+    | 12 => ![1032521267966,87647904617,15947329117,488400276]
+    | 13 => vx15
+    | 15 => ![1624215850967,87975302052,15812802309,479338827]
+    | 16 => ![2162855533965,127391731159,31582782458,255415904]
+    | 17 => ![1211761180967,87647904617,15551151741,488401182]
+    | 18 => vx15
     | _ => fun _ => 0
 private def tickets : List Ticket := [
-⟨50956,104378409354,11949430448,127574842,3058623,88188923,4516796,[64811728, 64811728, 64811728, 64811728, 64811728, 64811728, 62102522, 62151049, 125035038, 125035038, 107859885, 60775506, 60775506, 60775506, 113923387, 60775506, 60775506, 60775506, 113923387, 58437674, 41806058, 96437980, 96438014, 139497828, 172044872],[6217559, 6217559, 6217559, 6217559, 6217559, 6217559, 6495873, 6490888, 3129781, 3129781, 3660527, 6644630, 6644630, 6644630, 3449564, 6644630, 6644630, 6644630, 3449564, 6914331, 9747562, 4114222, 4114221, 2787206, 2212575]⟩,
-⟨50956,104590280913,11902006422,126002473,3102676,87101988,4571730,[64353915, 64353915, 64353915, 64353915, 64353915, 64353915, 61759600, 61759600, 124732974, 124732974, 107599314, 60628082, 60628082, 60628082, 113531938, 60628082, 60628082, 60628082, 113531938, 58300610, 41690515, 96388836, 96388870, 139483888, 172035335],[6264590, 6264590, 6264590, 6264590, 6264590, 6264590, 6531101, 6531101, 3138244, 3138244, 3669593, 6661637, 6661637, 6661637, 3463184, 6661637, 6661637, 6661637, 3463184, 6931145, 9775617, 4116301, 4116300, 2787512, 2212690]⟩,
-⟨50956,104590280913,11902006422,126002473,3102676,87101988,4571730,[64353915, 64353915, 64353915, 64353915, 64353915, 64353915, 61759600, 61759600, 124732974, 124732974, 107599314, 60628082, 60628082, 60628082, 113531938, 60628082, 60628082, 60628082, 113531938, 58300610, 41690515, 96388836, 96388870, 139483888, 172035335],[6264590, 6264590, 6264590, 6264590, 6264590, 6264590, 6531101, 6531101, 3138244, 3138244, 3669593, 6661637, 6661637, 6661637, 3463184, 6661637, 6661637, 6661637, 3463184, 6931145, 9775617, 4116301, 4116300, 2787512, 2212690]⟩,
-⟨51339,96881648534,14510592152,0,0,0,0,[103585750, 103585750, 103585750, 103585750, 103585750, 103585750, 94552099, 94552099, 146945235, 152503411, 131555131, 74127007, 74127007, 74127007, 139203685, 74127007, 74127007, 74127007, 129133695, 70901647, 51591892, 100906928, 100906962, 140678444, 172852572],[3811871, 3811871, 3811871, 3811871, 3811871, 3811871, 4195198, 4195198, 2623556, 2530936, 2961740, 5410250, 5410250, 5410250, 2793670, 5410250, 5410250, 5410250, 3014949, 5667170, 7862761, 3925185, 3925184, 2761263, 2202813]⟩,
-⟨50434,97553428694,13621540216,0,0,0,0,[108040765, 108040765, 108040765, 108040765, 108040765, 108040765, 98618595, 98618595, 156958426, 156958426, 135398193, 76292448, 76292448, 76292448, 143270181, 76292448, 76292448, 76292448, 146694289, 72923142, 55781691, 101631733, 101631768, 141183924, 173198388],[3654234, 3654234, 3654234, 3654234, 3654234, 3654234, 4021982, 4021982, 2456699, 2456699, 2877292, 5253738, 5253738, 5253738, 2704312, 5253738, 5253738, 5253738, 2629070, 5506145, 7255409, 3894526, 3894524, 2750156, 2198634]⟩,
-⟨53259,96832785519,15861795948,0,0,0,0,[104458044, 104458044, 104458044, 104458044, 104458044, 104458044, 95348321, 95348321, 153375705, 153375705, 132307604, 74551001, 74551001, 74551001, 115173298, 74551001, 74551001, 74551001, 143424015, 71297456, 51812043, 101048845, 101048880, 140705004, 172870742],[3778885, 3778885, 3778885, 3778885, 3778885, 3778885, 4160315, 4160315, 2516401, 2516401, 2945205, 5376476, 5376476, 5376476, 3406077, 5376476, 5376476, 5376476, 2700932, 5635641, 7828051, 3919182, 3919181, 2760680, 2202594]⟩,
-⟨49792,97963792619,13758128838,0,0,0,0,[110080914, 110080914, 110080914, 110080914, 110080914, 110080914, 100480824, 100480824, 158998575, 158998575, 137158102, 77284099, 77284099, 77284099, 145132410, 77284099, 77284099, 77284099, 129133695, 73848874, 59760437, 101963654, 101963688, 141663941, 173526784],[3583253, 3583253, 3583253, 3583253, 3583253, 3583253, 3943210, 3943210, 2422703, 2422703, 2838620, 5185097, 5185097, 5185097, 2663391, 5185097, 5185097, 5185097, 3014949, 5432405, 6761732, 3880486, 3880484, 2739608, 2194665]⟩,
-⟨56174,109492857808,16628685079,0,0,0,0,[105921824, 105921824, 105921824, 105921824, 105921824, 105921824, 96684445, 96684445, 154839485, 154839485, 133570316, 75262498, 75262498, 75262498, 141336032, 75262498, 75262498, 75262498, 144760139, 71961657, 52181473, 101286994, 101287028, 140749574, 172901234],[3727957, 3727957, 3727957, 3727957, 3727957, 3727957, 4103797, 4103797, 2492009, 2492009, 2917458, 5325029, 5325029, 5325029, 2746813, 5325029, 5325029, 5325029, 2671572, 5582733, 7769806, 3909108, 3909107, 2759700, 2202225]⟩,
-⟨60565,105283934907,19669670271,0,0,0,0,[115810891, 115810891, 115810891, 115810891, 115810891, 115810891, 105757423, 105757423, 174208892, 174208892, 150279090, 84123705, 84123705, 84123705, 157529761, 84123705, 84123705, 84123705, 157529761, 80750665, 54677288, 102670488, 104438320, 141050683, 173107233],[3388213, 3388213, 3388213, 3388213, 3388213, 3388213, 3733677, 3733677, 2186421, 2186421, 2568002, 4747771, 4747771, 4747771, 2447179, 4747771, 4747771, 4747771, 2447179, 4948512, 7406968, 3850586, 3779572, 2753084, 2199736]⟩,
-⟨42118,98211202189,7997220794,0,0,0,0,[111310926, 111310926, 111310926, 111310926, 111310926, 111310926, 101603567, 101603567, 160228587, 160228587, 138219156, 77881969, 77881969, 77881969, 146255154, 77881969, 77881969, 77881969, 149679261, 74407001, 69023483, 102163770, 102163804, 142781485, 174291335],[3540458, 3540458, 3540458, 3540458, 3540458, 3540458, 3895717, 3895717, 2402206, 2402206, 2815304, 5143714, 5143714, 5143714, 2638720, 5143714, 5143714, 5143714, 2577997, 5387947, 5826112, 3872021, 3872019, 2715051, 2185425]⟩,
-⟨0,135166561278,0,0,0,0,0,[202924353, 202924353, 209958932, 202924353, 209958932, 209958932, 186257855, 186257855, 202924353, 129133695, 129133695, 127112373, 127112373, 127112373, 202924353, 127112373, 127112373, 127112373, 202924353, 120364864, 78438482, 114163687, 118641960, 143917362, 175068427],[1839373, 1839373, 1781406, 1839373, 1781406, 1781406, 2040800, 2040800, 1839373, 3014949, 3014949, 3071580, 3071580, 3071580, 1839373, 3071580, 3071580, 3071580, 1839373, 3260625, 5105193, 3441204, 3308895, 2690091, 2176033]⟩,
-⟨46734,96931739765,11643725614,0,0,0,0,[104950001, 104950001, 104950001, 104950001, 104950001, 104950001, 95797374, 95797374, 153867662, 153867662, 132731985, 74790126, 74790126, 74790126, 140448961, 74790126, 74790126, 74790126, 143873068, 71520685, 60013094, 101128884, 101128918, 141694423, 173547638],[3761769, 3761769, 3761769, 3761769, 3761769, 3761769, 4141320, 4141320, 2508203, 2508203, 2935879, 5357726, 5357726, 5357726, 2766306, 5357726, 5357726, 5357726, 2691064, 5617860, 6732585, 3915797, 3915795, 2738938, 2194413]⟩,
-⟨44896,96671567401,10539585887,0,0,0,0,[103483424, 103483424, 103483424, 103483424, 103483424, 103483424, 92553016, 92553016, 146945235, 146945235, 131466861, 74077270, 74077270, 74077270, 139110283, 74077270, 74077270, 74077270, 142534391, 70855216, 59110307, 100890280, 100890314, 141585506, 172930695],[3816199, 3816199, 3816199, 3816199, 3816199, 3816199, 4296233, 4296233, 2623556, 2623556, 2963679, 5414212, 5414212, 5414212, 2795722, 5414212, 5414212, 5414212, 2720480, 5670868, 6836734, 3925890, 3925888, 2741331, 2201869]⟩,
-⟨52591,97844509946,17083201943,0,0,0,0,[109487893, 109487893, 109487893, 109487893, 109487893, 109487893, 99939520, 99939520, 129133695, 115173298, 115173298, 76995851, 76995851, 76995851, 144591106, 76995851, 76995851, 76995851, 148015214, 73579787, 53081482, 101867173, 101867207, 140858156, 172975519],[3603885, 3603885, 3603885, 3603885, 3603885, 3603885, 3966107, 3966107, 3014949, 3406077, 3406077, 5205049, 5205049, 5205049, 2675286, 5205049, 5205049, 5205049, 2605726, 5453839, 7634899, 3884567, 3884565, 2757314, 2201327]⟩]
+quote90 12055 51512460826 7076422806 162228344 1623394 109372908 2472482 [rt0,rt2,rt6,(244389220,1026366),rt2,rt3,rt3,rt407,rt2,(258142397,964640),rt831,rt1,rt1,rt0,rt832,rt0,(164612536,1596168),(182512431,1429580),rt0,rt833,rt316,rt450,(123487787,2174544),rt274,rt248] [rt10,rt10,rt10,rt10,rt10,rt10,rt424,rt424,rt506,rt506,rt384,rt152,rt152,rt152,rt384,rt152,rt152,rt152,rt384,rt152,rt317,rt863,rt863,rt274,rt248],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt6,rt2,rt6,rt1,rt373,rt1,rt383,rt202,rt1,rt576,rt507,rt2,rt1,rt0,rt508,rt0,rt780,rt1,rt2,rt509,rt147,rt246,rt864,rt124,rt101] [rt10,rt10,rt10,rt10,rt10,rt10,rt228,rt228,rt375,rt375,rt192,rt21,rt21,rt21,rt192,rt21,rt21,rt21,rt192,rt21,rt3,rt530,rt530,rt124,rt101],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt6,rt3,rt2,rt2,rt0,rt208,rt0,rt202,rt0,rt576,rt507,rt3,rt0,rt2,rt508,rt0,rt780,rt774,rt3,rt509,rt147,rt246,rt864,rt124,rt101] [rt10,rt10,rt10,rt10,rt10,rt10,rt228,rt228,rt375,rt375,rt192,rt21,rt21,rt21,rt192,rt21,rt21,rt21,rt192,rt21,rt187,rt530,rt530,rt124,rt101],
+quote90 12055 87647116147 5261728299 142671045 1862286 0 0 [rt0,rt2,rt2,rt0,rt2,rt70,rt2,rt33,rt1,rt2,rt141,rt2,rt0,rt1,rt3,rt0,rt282,rt2,rt682,rt127,rt661,(88116708,3097859),rt283,rt649,rt650] [rt4,rt4,rt4,rt4,rt4,rt4,rt229,rt229,rt62,rt62,rt193,rt22,rt22,rt22,rt193,rt22,rt22,rt22,rt193,rt22,rt836,rt128,rt128,rt649,rt650],
+quote90 12055 87647116147 5491487033 138593452 1923690 0 0 [rt3,rt2,rt1,rt0,rt0,rt70,rt3,rt33,rt0,rt2,rt141,rt0,rt0,rt2,rt1,rt3,rt282,rt464,rt682,rt127,rt88,rt209,rt283,rt55,rt86] [rt4,rt4,rt4,rt4,rt4,rt4,rt45,rt45,rt62,rt62,rt38,rt13,rt13,rt13,rt38,rt13,rt13,rt13,rt38,rt13,rt102,rt128,rt128,rt55,rt86],
+quote90 12055 87647116147 5228262489 138593452 1923690 0 0 [rt1,rt2,rt1,rt1,rt2,rt0,rt1,rt33,rt0,rt6,rt141,rt1,rt0,rt0,rt1,rt1,rt282,rt1,rt0,rt127,rt88,rt209,rt283,rt55,rt86] [rt4,rt4,rt4,rt4,rt4,rt4,rt45,rt45,rt62,rt62,rt38,rt13,rt13,rt13,rt38,rt13,rt13,rt13,rt38,rt13,rt102,rt128,rt128,rt55,rt86],
+quote90 12055 87647116147 5608877208 138593452 1923690 0 0 [rt1,rt2,rt6,rt1,rt0,rt0,rt2,rt33,rt3,rt2,rt141,rt2,rt0,rt2,rt412,rt0,rt282,rt1,rt0,rt127,rt88,rt209,rt283,rt55,rt86] [rt4,rt4,rt4,rt4,rt4,rt4,rt45,rt45,rt62,rt3,rt38,rt13,rt13,rt13,rt38,rt13,rt13,rt13,rt38,rt13,rt102,rt128,rt128,rt55,rt86],
+quote90 12055 87647116147 5070796571 138593452 1923690 0 0 [rt12,rt0,rt1,rt3,rt0,rt32,rt2,rt409,rt0,rt12,rt12,rt0,rt32,rt3,rt12,rt1,rt12,rt32,rt32,rt837,rt88,rt209,(125218661,2141312),rt55,rt86] [rt4,rt4,rt4,rt4,rt4,rt4,rt45,rt45,rt511,rt511,rt38,rt13,rt13,rt13,rt16,rt13,rt13,rt13,rt38,rt13,rt102,rt865,rt865,rt55,rt86],
+quote90 12055 87647116147 5679027299 138593452 1923690 0 0 [rt0,rt3,rt41,rt1,rt0,rt0,rt1,rt33,rt2,rt2,rt141,rt0,rt1,rt1,rt412,rt1,rt1,rt0,rt0,rt127,rt88,rt209,rt283,rt55,rt86] [rt4,rt4,rt4,rt4,rt4,rt4,rt45,rt45,rt62,rt62,rt38,rt13,rt13,rt13,rt38,rt13,rt13,rt13,rt38,rt13,rt3,rt128,rt128,rt55,rt86],
+quote90 12055 87974514089 4958559494 145071511 1826138 0 0 [rt2,rt0,rt0,rt3,(243273838,1032665),rt3,rt0,(108306813,2497902),rt2,(273981433,908986),(123012061,2183678),rt6,rt0,rt1,(215271127,1190798),rt2,rt3,rt0,rt3,(63448296,4356876),(51347813,5414719),(89664846,3044239),(125066309,2144237),rt866,rt867] [rt391,rt391,rt391,rt391,rt391,rt391,rt868,rt868,rt869,rt869,rt683,rt330,rt330,rt330,rt683,rt330,rt330,rt330,rt683,rt330,rt1,rt870,rt870,rt866,rt867],
+quote90 0 127390948846 0 202924386 1260521 0 0 [rt2,rt2,rt3,rt2,rt1,rt1,rt3,rt3,rt1,rt0,rt1,rt1,rt0,rt1,rt2,rt0,rt0,rt2,rt0,rt839,rt662,(91836780,2969013),(142925856,1858449),rt871,rt872] [rt143,rt143,rt143,rt143,rt0,rt143,rt512,rt512,rt1,rt0,rt0,rt154,rt154,rt154,rt3,rt154,rt154,rt154,rt1,rt154,rt0,rt873,rt873,rt871,rt872],
+quote90 12055 87647116147 5438108411 142671045 1862286 0 0 [rt2,rt2,rt2,rt1,rt0,rt0,rt3,rt33,rt0,rt2,rt141,rt0,rt3,rt0,rt2,rt1,rt1,rt0,rt2,rt127,rt663,(88001722,3101842),rt283,rt653,rt654] [rt4,rt4,rt4,rt4,rt4,rt4,rt229,rt229,rt62,rt62,rt193,rt22,rt22,rt22,rt193,rt22,rt22,rt22,rt193,rt22,rt3,rt128,rt128,rt653,rt654],
+quote90 12055 87647116147 5679027299 138593452 1923690 0 0 [rt1,rt0,rt2,rt1,rt1,rt1,rt3,rt33,rt0,rt6,rt141,rt1,rt1,rt1,rt2,rt1,rt1,rt464,rt2,rt127,rt88,rt209,rt283,rt55,rt86] [rt4,rt4,rt4,rt4,rt4,rt4,rt45,rt45,rt62,rt62,rt38,rt13,rt13,rt13,rt38,rt13,rt13,rt13,rt38,rt13,rt102,rt128,rt128,rt55,rt86],
+quote90 12055 87647116147 5679027299 138593452 1923690 0 0 [rt0,rt3,rt3,rt3,rt16,rt32,rt0,rt33,rt2,rt3,rt141,rt2,rt12,rt1,rt2,rt0,rt0,rt0,rt1,rt127,rt88,rt209,rt283,rt55,rt86] [rt4,rt4,rt4,rt4,rt4,rt4,rt45,rt45,rt62,rt62,rt38,rt13,rt13,rt13,rt38,rt13,rt13,rt13,rt38,rt13,rt102,rt128,rt128,rt55,rt86]]
 private theorem success : checkAll p_31_31_16_0_0 lg mn introIndices startCap tickets = true := by decide +kernel
-private theorem amount : price p_31_31_16_0_0 lg mn ≤ 91685261045495994 := by decide +kernel
-theorem cert : Cert p_31_31_16_0_0 ![5000000000000,1490000000000,0,0] 91685261045495994 := approve _ lg mn tickets _ success amount
-theorem total : totalFee p_31_31_16_0_0 91685261045495994 ≤ 93960386492518052 := by decide +kernel
+private theorem amount : price p_31_31_16_0_0 lg mn ≤ 82518146663308738 := by decide +kernel
+theorem cert : Cert p_31_31_16_0_0 vx1 82518146663308738 := approve _ lg mn tickets _ success amount
+theorem total : totalFee p_31_31_16_0_0 82518146663308738 ≤ 85413193911061554 := by decide +kernel
 end p_31_31_16_0_0_v
 
 namespace p_31_31_17_0_0_v
-private def lg : Ledger := ⟨![5000000000000,1490000000000,0,0],![282976484236,0,0,526367802],fun i => ([![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![80556498674,11269074730,0,139808813],
-![0,0,0,0],
-![537000514632,4396749340,7680072854,0],
-![0,0,0,0],
-![82300193047,98504185828,0,0],
-![0,0,0,1028360091],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,588946508,0],
-![0,6573897328,0,246467411],
-![331480792216,457160534238,0,759348139],
-![6386292467792,0,72843277712,1015358944],
-![38778190834782,0,0,0],
-![0,734947146156,61816981911,0],
-![37615316822010,232753661221,0,0]] : List Vec).getD i (fun _ => 0)⟩
+private def lg : Ledger := ⟨vx1,vx5,fun i => ([vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx28,
+vx0,
+![575806903350,139319495317,8297567832,0],
+vx51,
+vx0,
+![0,0,0,1556500787],
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+![2726468742593,413834010806,47010285224,1574219319],
+![17256144161000,272151105213,39312959362,0],
+![14552685066310,0,0,0],
+![0,592150649232,26639827148,0],
+![24615451164691,0,0,0]] : List Vec).getD i (fun _ => 0)⟩
 private def mn : Menu
-  | none => ![1022333033847,97086327274,15692839615,624758085]
+  | none => vx16
   | some i => match i.val with
-    | 1 => ![379918035611,104379208631,11950438588,451680254]
-    | 3 => ![375235370758,104591075196,11903014449,457173601]
-    | 4 => ![375235370758,104591075196,11903014449,457173601]
-    | 5 => ![1059475219847,96882533544,16262973246,598464518]
-    | 7 => ![1229270945607,97554212014,16962410629,573715452]
-    | 9 => ![1068396928407,96833966194,16399923709,593285659]
-    | 10 => ![1390513511819,97964581339,17282713883,562571435]
-    | 12 => ![1083368437107,109493638151,16629736885,585289963]
-    | 13 => ![1184513961297,112238934185,18182320362,531950155]
-    | 15 => ![1664317006847,98277861519,17527240925,554063762]
-    | 16 => ![2049243330847,130728960981,31960994539,293655241]
-    | 17 => ![1316073450297,96932524446,16477160735,590598447]
-    | 18 => ![1280770076443,96672429002,16246908120,599144843]
+    | 1 => ![635935335965,51513251478,12004901736,249721277]
+    | 3 => ![585363814151,51513468655,11046669635,249721279]
+    | 4 => ![585363814151,51513468655,11046669635,249721279]
+    | 5 => ![1240277826966,87647904617,15551151742,488401182]
+    | 7 => vx16
+    | 9 => vx16
+    | 10 => vx16
+    | 12 => ![1032521267967,87647904617,15947329118,488400276]
+    | 13 => vx16
+    | 15 => ![1624215861719,87975298412,15812802410,479338827]
+    | 16 => ![2162855533966,127391731159,31582782458,300253567]
+    | 17 => ![1211761180967,87647904617,15551151742,488401182]
+    | 18 => vx16
     | _ => fun _ => 0
 private def tickets : List Ticket := [
-⟨50956,104378409354,11949430448,127574842,3058623,88188923,4516796,[64811728, 64811728, 64811728, 64811728, 64811728, 64811728, 62102522, 62151049, 125035038, 125035038, 107859885, 60775506, 60775506, 60775506, 113923387, 60775506, 60775506, 60775506, 113923387, 58437674, 41806058, 96437980, 96438014, 139497828, 172044872],[6217559, 6217559, 6217559, 6217559, 6217559, 6217559, 6495873, 6490888, 3129781, 3129781, 3660527, 6644630, 6644630, 6644630, 3449564, 6644630, 6644630, 6644630, 3449564, 6914331, 9747562, 4114222, 4114221, 2787206, 2212575]⟩,
-⟨50956,104590280913,11902006422,126002473,3102676,87101988,4571730,[64353915, 64353915, 64353915, 64353915, 64353915, 64353915, 61759600, 61759600, 124732974, 124732974, 107599314, 60628082, 60628082, 60628082, 113531938, 60628082, 60628082, 60628082, 113531938, 58300610, 41690515, 96388836, 96388870, 139483888, 172035335],[6264590, 6264590, 6264590, 6264590, 6264590, 6264590, 6531101, 6531101, 3138244, 3138244, 3669593, 6661637, 6661637, 6661637, 3463184, 6661637, 6661637, 6661637, 3463184, 6931145, 9775617, 4116301, 4116300, 2787512, 2212690]⟩,
-⟨50956,104590280913,11902006422,126002473,3102676,87101988,4571730,[64353915, 64353915, 64353915, 64353915, 64353915, 64353915, 61759600, 61759600, 124732974, 124732974, 107599314, 60628082, 60628082, 60628082, 113531938, 60628082, 60628082, 60628082, 113531938, 58300610, 41690515, 96388836, 96388870, 139483888, 172035335],[6264590, 6264590, 6264590, 6264590, 6264590, 6264590, 6531101, 6531101, 3138244, 3138244, 3669593, 6661637, 6661637, 6661637, 3463184, 6661637, 6661637, 6661637, 3463184, 6931145, 9775617, 4116301, 4116300, 2787512, 2212690]⟩,
-⟨51339,96881648534,14510592152,0,0,0,0,[103585750, 103585750, 103585750, 103585750, 103585750, 103585750, 94552099, 94552099, 152503411, 152503411, 131555131, 74127007, 74127007, 74127007, 139203685, 74127007, 74127007, 74127007, 115173298, 70901647, 51591892, 100906928, 100906962, 140678444, 172852572],[3811871, 3811871, 3811871, 3811871, 3811871, 3811871, 4195198, 4195198, 2530936, 2530936, 2961740, 5410250, 5410250, 5410250, 2793670, 5410250, 5410250, 5410250, 3406077, 5667170, 7862761, 3925185, 3925184, 2761263, 2202813]⟩,
-⟨50434,97553428694,13621540216,0,0,0,0,[108040765, 108040765, 108040765, 108040765, 108040765, 108040765, 98618595, 98618595, 156958426, 156958426, 135398193, 76292448, 76292448, 76292448, 143270181, 76292448, 76292448, 76292448, 146694289, 72923142, 55781691, 101631733, 101631768, 141183924, 173198388],[3654234, 3654234, 3654234, 3654234, 3654234, 3654234, 4021982, 4021982, 2456699, 2456699, 2877292, 5253738, 5253738, 5253738, 2704312, 5253738, 5253738, 5253738, 2629070, 5506145, 7255409, 3894526, 3894524, 2750156, 2198634]⟩,
-⟨53259,96832785519,15861795948,0,0,0,0,[104458044, 104458044, 104458044, 104458044, 104458044, 104458044, 95348321, 95348321, 153375705, 153375705, 132307604, 74551001, 74551001, 74551001, 129133695, 74551001, 74551001, 74551001, 143424015, 71297456, 51812043, 101048845, 101048880, 140705004, 172870742],[3778885, 3778885, 3778885, 3778885, 3778885, 3778885, 4160315, 4160315, 2516401, 2516401, 2945205, 5376476, 5376476, 5376476, 3014949, 5376476, 5376476, 5376476, 2700932, 5635641, 7828051, 3919182, 3919181, 2760680, 2202594]⟩,
-⟨49792,97963792619,13758128838,0,0,0,0,[110080914, 110080914, 110080914, 110080914, 110080914, 110080914, 100480824, 100480824, 158998575, 158998575, 137158102, 77284099, 77284099, 77284099, 145132410, 77284099, 77284099, 77284099, 146945235, 73848874, 59760437, 101963654, 101963688, 141663941, 173526784],[3583253, 3583253, 3583253, 3583253, 3583253, 3583253, 3943210, 3943210, 2422703, 2422703, 2838620, 5185097, 5185097, 5185097, 2663391, 5185097, 5185097, 5185097, 2623556, 5432405, 6761732, 3880486, 3880484, 2739608, 2194665]⟩,
-⟨56174,109492857808,16628685079,0,0,0,0,[105921824, 105921824, 105921824, 105921824, 105921824, 105921824, 96684445, 96684445, 154839485, 154839485, 133570316, 75262498, 75262498, 75262498, 141336032, 75262498, 75262498, 75262498, 115173298, 71961657, 52181473, 101286994, 101287028, 140749574, 172901234],[3727957, 3727957, 3727957, 3727957, 3727957, 3727957, 4103797, 4103797, 2492009, 2492009, 2917458, 5325029, 5325029, 5325029, 2746813, 5325029, 5325029, 5325029, 3406077, 5582733, 7769806, 3909108, 3909107, 2759700, 2202225]⟩,
-⟨60565,112238153842,18181256954,0,0,0,0,[115810891, 115810891, 115810891, 115810891, 115810891, 115810891, 105711094, 105711094, 164728552, 164728552, 142100994, 80069258, 80069258, 80069258, 150362680, 80069258, 80069258, 80069258, 153786788, 76448893, 54677288, 102670488, 102895923, 141050683, 173107233],[3388213, 3388213, 3388213, 3388213, 3388213, 3388213, 3735289, 3735289, 2327220, 2327220, 2730004, 4992313, 4992313, 4992313, 2566609, 4992313, 4992313, 4992313, 2509550, 5242909, 7406968, 3850586, 3841051, 2753084, 2199736]⟩,
-⟨42118,98277073788,7982931651,0,0,0,0,[111638410, 111638410, 111638410, 111638410, 111638410, 111638410, 101902492, 101902492, 160556072, 160556072, 138501657, 78041148, 78041148, 78041148, 146554079, 78041148, 78041148, 78041148, 149978186, 74555599, 66516676, 102217050, 102217084, 142479050, 174084429],[3529064, 3529064, 3529064, 3529064, 3529064, 3529064, 3883073, 3883073, 2396749, 2396749, 2809096, 5132696, 5132696, 5132696, 2632151, 5132696, 5132696, 5132696, 2573016, 5376110, 6053796, 3869767, 3869766, 2721696, 2187925]⟩,
-⟨0,130728177761,0,0,0,0,0,[200356188, 200356188, 200356188, 200356188, 200356188, 200356188, 178047115, 170456466, 146945235, 202924353, 170456466, 122727691, 122727691, 122727691, 202924353, 122727691, 122727691, 122727691, 170456466, 116271650, 76014930, 112991424, 117174342, 143624971, 174868393],[1870411, 1870411, 1870411, 1870411, 1870411, 1870411, 2140033, 2231772, 2623556, 1839373, 2231772, 3194426, 3194426, 3194426, 1839373, 3194426, 3194426, 3194426, 2231772, 3375304, 5272947, 3481989, 3350014, 2696516, 2178451]⟩,
-⟨46734,96931739765,11643725614,0,0,0,0,[104950001, 104950001, 104950001, 104950001, 104950001, 104950001, 95797374, 95797374, 153867662, 153867662, 132731985, 74790126, 74790126, 74790126, 140448961, 74790126, 74790126, 74790126, 129133695, 71520685, 57923590, 101128884, 101128918, 141442334, 173375175],[3761769, 3761769, 3761769, 3761769, 3761769, 3761769, 4141320, 4141320, 2508203, 2508203, 2935879, 5357726, 5357726, 5357726, 2766306, 5357726, 5357726, 5357726, 3014949, 5617860, 6979679, 3915797, 3915795, 2744477, 2196497]⟩,
-⟨44896,96671567401,10539585887,0,0,0,0,[103483424, 103483424, 103483424, 103483424, 103483424, 103483424, 92553016, 92553016, 129133695, 152401085, 129133695, 74077270, 74077270, 74077270, 115173298, 74077270, 74077270, 74077270, 142534391, 70855216, 57052461, 100890280, 100890314, 141337236, 173303274],[3816199, 3816199, 3816199, 3816199, 3816199, 3816199, 4296233, 4296233, 3014949, 2532641, 3014949, 5414212, 5414212, 5414212, 3406077, 5414212, 5414212, 5414212, 2720480, 5670868, 7091821, 3925890, 3925888, 2746787, 2197366]⟩,
-⟨45487,97085068911,12210894310,0,0,0,0,[99954325, 99954325, 99954325, 99954325, 99954325, 99954325, 91237368, 91237368, 146945235, 146945235, 128422528, 72361887, 72361887, 72361887, 135888954, 72361887, 72361887, 72361887, 139313062, 69253861, 50675389, 100316116, 100316150, 140567872, 172776926],[3965481, 3965481, 3965481, 3965481, 3965481, 3965481, 4362726, 4362726, 2623556, 2623556, 3034873, 5550853, 5550853, 5550853, 2866508, 5550853, 5550853, 5550853, 2791266, 5805188, 8007261, 3950177, 3950175, 2763693, 2203728]⟩]
+quote90 12055 51512460826 7076422806 162228344 1623394 109372908 2472482 [rt1,rt0,rt2,rt1,rt0,rt463,rt2,rt407,rt1,rt6,rt831,rt2,rt0,rt0,rt832,rt0,rt3,(182512431,1429580),rt2,rt833,rt316,rt450,(123487787,2174544),rt274,rt248] [rt10,rt10,rt10,rt10,rt10,rt10,rt424,rt424,rt506,rt506,rt384,rt152,rt152,rt152,rt384,rt152,rt152,rt152,rt384,rt152,rt317,rt863,rt863,rt274,rt248],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt6,rt381,rt584,rt1,rt373,rt208,rt383,rt202,rt3,rt576,rt507,rt2,rt0,rt2,rt508,rt1,rt780,rt0,rt0,rt509,rt147,rt246,rt864,rt124,rt101] [rt10,rt10,rt10,rt10,rt10,rt10,rt228,rt228,rt375,rt375,rt192,rt21,rt21,rt21,rt192,rt21,rt21,rt21,rt192,rt21,rt187,rt530,rt530,rt124,rt101],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt804,rt0,rt0,rt1,rt0,rt208,rt0,rt202,rt1,rt576,rt507,rt0,rt1,rt2,rt508,rt0,rt780,rt0,rt1,rt509,rt147,rt246,rt864,rt124,rt101] [rt10,rt10,rt10,rt10,rt10,rt10,rt228,rt228,rt3,rt375,rt192,rt21,rt21,rt21,rt192,rt21,rt21,rt21,rt192,rt21,rt187,rt530,rt530,rt124,rt101],
+quote90 12055 87647116147 5261728299 142671045 1862286 0 0 [rt1,rt3,rt1,rt1,rt0,rt70,rt2,rt33,rt3,rt1,rt141,rt3,rt0,rt2,rt2,rt0,rt282,(216824834,1182024),rt682,rt127,rt661,(88116708,3097859),rt283,rt649,rt650] [rt4,rt4,rt4,rt4,rt4,rt4,rt229,rt229,rt62,rt62,rt193,rt22,rt22,rt22,rt193,rt22,rt22,rt22,rt193,rt22,rt836,rt128,rt128,rt649,rt650],
+quote90 12055 87647116147 5491487033 138593452 1923690 0 0 [rt2,rt1,rt3,rt1,rt0,rt70,rt0,rt33,rt1,rt3,rt141,rt0,rt0,rt0,rt2,rt1,rt282,rt0,rt2,rt127,rt88,rt209,rt283,rt55,rt86] [rt4,rt4,rt4,rt4,rt4,rt4,rt45,rt45,rt62,rt62,rt38,rt13,rt13,rt13,rt38,rt13,rt13,rt13,rt38,rt13,rt3,rt128,rt128,rt55,rt86],
+quote90 12055 87647116147 5228262489 138593452 1923690 0 0 [rt1,rt2,rt2,rt1,rt0,rt1,rt2,rt33,rt3,rt2,rt141,rt2,rt0,rt2,rt0,rt1,rt0,rt464,rt682,rt127,rt88,rt209,rt283,rt55,rt86] [rt4,rt4,rt4,rt4,rt4,rt4,rt45,rt45,rt62,rt62,rt38,rt13,rt13,rt13,rt38,rt13,rt13,rt13,rt38,rt13,rt102,rt128,rt128,rt55,rt86],
+quote90 12055 87647116147 5608877208 138593452 1923690 0 0 [rt0,rt0,rt2,rt2,rt0,rt1,rt2,rt33,rt1,rt6,rt141,rt1,rt1,rt6,rt412,rt1,rt282,rt1,rt1,rt127,rt88,rt209,rt283,rt55,rt86] [rt4,rt4,rt4,rt4,rt4,rt4,rt45,rt45,rt62,rt62,rt38,rt13,rt13,rt13,rt38,rt13,rt13,rt13,rt38,rt13,rt102,rt128,rt128,rt55,rt86],
+quote90 12055 87647116147 5070796571 138593452 1923690 0 0 [rt1,rt0,rt12,rt0,rt2,rt3,rt0,rt409,rt1,rt1,rt12,rt6,rt1,rt2,rt1,rt0,rt3,rt3,rt32,rt837,rt88,rt209,(125218661,2141312),rt55,rt86] [rt4,rt4,rt4,rt4,rt4,rt4,rt45,rt45,rt511,rt511,rt32,rt13,rt13,rt13,rt38,rt13,rt13,rt13,rt16,rt13,rt102,rt865,rt865,rt55,rt86],
+quote90 12055 87647116147 5679027299 138593452 1923690 0 0 [rt6,rt1,rt2,rt1,rt1,rt70,rt1,rt33,rt2,rt2,rt141,rt1,(227130601,1123827),rt0,rt412,rt0,rt0,rt464,rt1,rt127,rt88,rt209,rt283,rt55,rt86] [rt4,rt4,rt4,rt4,rt4,rt4,rt45,rt45,rt62,rt62,rt38,rt13,rt13,rt13,rt38,rt13,rt13,rt13,rt38,rt13,rt102,rt128,rt128,rt55,rt86],
+quote90 12055 87974514089 4958559494 145071511 1826138 0 0 [rt0,rt0,rt2,rt3,rt0,rt0,rt0,(108306813,2497902),rt1,rt2,(123012061,2183678),rt2,rt1,rt1,rt0,rt2,rt0,rt2,rt0,(63448296,4356876),(51347813,5414719),(89664846,3044239),(125066309,2144237),rt866,rt867] [rt391,rt391,rt391,rt391,rt391,rt391,rt868,rt868,rt869,rt869,rt683,rt330,rt330,rt330,rt683,rt330,rt330,rt330,rt683,rt330,(163872407,1604620),rt870,rt870,rt866,rt867],
+quote90 0 127390948846 0 250671290 990891 0 0 [rt0,rt2,rt3,rt2,rt0,rt0,rt0,rt1,rt2,rt2,rt0,rt1,rt2,rt3,rt2,rt0,rt0,rt1,rt1,rt839,rt662,(91836780,2969013),(142925856,1858449),rt871,rt872] [rt143,rt143,rt143,rt143,rt1,rt143,rt512,rt512,rt0,rt2,rt1,rt154,rt154,rt154,rt1,rt154,rt154,rt154,(192694138,1345252),rt154,rt0,rt873,rt873,rt871,rt872],
+quote90 12055 87647116147 5438108411 142671045 1862286 0 0 [rt0,rt0,rt6,rt2,rt0,rt0,rt2,rt33,rt2,rt6,rt141,rt0,rt0,rt1,rt412,rt1,rt282,rt0,rt1,rt127,rt663,(88001722,3101842),rt283,rt653,rt654] [rt4,rt4,rt4,rt4,rt4,rt4,rt229,rt229,rt62,rt62,rt193,rt22,rt22,rt22,rt193,rt22,rt22,rt22,rt193,rt22,rt3,rt128,rt128,rt653,rt654],
+quote90 12055 87647116147 5679027299 138593452 1923690 0 0 [rt2,rt0,rt2,rt2,rt2,rt70,rt3,rt33,rt3,rt2,rt141,rt1,rt0,rt2,rt412,rt0,rt1,rt1,rt682,rt127,rt88,rt209,rt283,rt55,rt86] [rt4,rt4,rt4,rt4,rt4,rt4,rt45,rt45,rt62,rt62,rt38,rt13,rt13,rt13,rt38,rt13,rt13,rt13,rt38,rt13,rt102,rt128,rt128,rt55,rt86],
+quote90 12055 87647116147 5679027299 138593452 1923690 0 0 [rt16,rt3,rt12,rt3,rt1,rt3,rt1,rt32,rt0,rt1,rt12,rt0,rt16,rt0,rt2,rt1,rt0,rt464,rt2,rt127,rt88,rt209,rt283,rt55,rt86] [rt4,rt4,rt4,rt4,rt4,rt4,rt45,rt45,rt62,rt62,rt38,rt13,rt13,rt13,rt38,rt13,rt13,rt13,rt38,rt13,rt102,rt128,rt128,rt55,rt86]]
 private theorem success : checkAll p_31_31_17_0_0 lg mn introIndices startCap tickets = true := by decide +kernel
-private theorem amount : price p_31_31_17_0_0 lg mn ≤ 91606084140654040 := by decide +kernel
-theorem cert : Cert p_31_31_17_0_0 ![5000000000000,1490000000000,0,0] 91606084140654040 := approve _ lg mn tickets _ success amount
-theorem total : totalFee p_31_31_17_0_0 91606084140654040 ≤ 93881209587676098 := by decide +kernel
+private theorem amount : price p_31_31_17_0_0 lg mn ≤ 80564782849535164 := by decide +kernel
+theorem cert : Cert p_31_31_17_0_0 vx1 80564782849535164 := approve _ lg mn tickets _ success amount
+theorem total : totalFee p_31_31_17_0_0 80564782849535164 ≤ 83394929223514580 := by decide +kernel
 end p_31_31_17_0_0_v
 end
 end Band78A1.Early80
@@ -1773,707 +2831,707 @@ open Koala6978.Band78A1.WideData (introIndices)
 open Koala6978.Band78A1.WideProfiles
 
 namespace p_31_31_23_0_0_v
-private def lg : Ledger := ⟨![5000000000000,1490000000000,0,0],![89178537356,0,0,600047665],fun i => ([![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,8912782202,0,289919655],
-![0,0,0,0],
-![498524899818,8771373927,5027729288,0],
-![0,0,0,0],
-![277893111015,3970759247,0,0],
-![0,112553101230,0,1191778537],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,665462854,0],
-![0,6223665981,0,237316126],
-![448717934616,210586466456,0,1580383311],
-![6386292467792,239312818619,72817361244,0],
-![38778190834782,0,0,0],
-![0,969577017452,43170655383,0],
-![37615316822010,0,18646326529,0]] : List Vec).getD i (fun _ => 0)⟩
+private def lg : Ledger := ⟨vx1,vx3,fun i => ([vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx30,
+vx0,
+![209493687819,0,4178863577,0],
+![325707592397,3183978560,0,0],
+vx0,
+![0,189637985327,0,2292455108],
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+![3104042759905,648222778762,46141218747,0],
+![17256144161001,0,44497826698,815894375],
+vx0,
+![14552685066310,393184313199,27715456293,0],
+vx68] : List Vec).getD i (fun _ => 0)⟩
 private def mn : Menu
-  | none => ![715074986617,85778067104,14504758156,675826998]
+  | none => ![764002902488,77543387789,14326504535,532028819]
   | some i => match i.val with
-    | 1 => ![379918035611,92604505275,14586013820,451680044]
-    | 3 => ![375235371424,92967527351,14504758105,457173465]
-    | 4 => ![375235371424,92967527351,14504758105,457173465]
-    | 5 => ![730001819287,95528379027,14807535538,660524520]
-    | 7 => ![1123907039651,86794025072,15984582352,610240572]
-    | 9 => ![739738227967,85361533898,18369453437,651675372]
-    | 10 => ![1112691025967,86975248736,16108504190,604998692]
-    | 12 => ![759521644303,115402925787,15406325402,634701392]
-    | 13 => ![825490954987,118956955998,16744460390,581298395]
-    | 15 => ![1204334283907,92003802023,19998134473,515496555]
-    | 16 => ![1527308789455,116438089580,28191210416,333111853]
-    | 17 => ![1043537526007,85050221776,14763135128,662768521]
-    | 18 => ![1015681586657,84777470206,14504758156,675826998]
+    | 1 => ![635935335964,51513247379,12004901781,249721244]
+    | 3 => ![585363811771,51513468655,11046669654,249721420]
+    | 4 => ![585363811771,51513468655,11046669654,249721420]
+    | 5 => ![888100506877,77543387789,14326504535,532028819]
+    | 7 => vx52
+    | 9 => vx52
+    | 10 => vx52
+    | 12 => vx52
+    | 13 => ![760936716008,77543387789,14326504535,532028819]
+    | 15 => ![1265409542879,77840270320,14999634991,523990544]
+    | 16 => ![1684838942878,111071024488,27521417571,266205440]
+    | 17 => ![940742580877,77543387789,14326504535,532028819]
+    | 18 => ![718212124400,77543387789,14326504506,532028819]
     | _ => fun _ => 0
 private def tickets : List Ticket := [
-⟨50956,92603714502,14585005741,127574842,3058623,88188923,4516796,[60606772, 60606772, 60606772, 60606772, 60606772, 60606772, 52307807, 52307807, 124928249, 124928249, 107767769, 55603322, 55603322, 55603322, 114033337, 55603322, 55603322, 55603322, 117902307, 55603322, 41806058, 96444724, 96473073, 139497828, 172044872],[6664096, 6664096, 6664096, 6664096, 6664096, 6664096, 7749887, 7749887, 3132773, 3132773, 3663732, 7278371, 7278371, 7278371, 3445739, 7278371, 7278371, 7278371, 3329618, 7278371, 9747562, 4113937, 4112738, 2787206, 2212575]⟩,
-⟨50956,92966732116,14503750110,126002473,3102676,87101988,4571730,[60001796, 60001796, 60001796, 60001796, 60001796, 60001796, 51785671, 51785671, 124410697, 124410697, 107321309, 55394281, 55394281, 55394281, 113560920, 55394281, 55394281, 55394281, 115173298, 55394281, 41690515, 96388836, 96388870, 139483888, 172035335],[6733888, 6733888, 6733888, 6733888, 6733888, 6733888, 7832209, 7832209, 3147273, 3147273, 3679266, 7305281, 7305281, 7305281, 3462175, 7305281, 7305281, 7305281, 3406077, 7305281, 9775617, 4116301, 4116300, 2787512, 2212690]⟩,
-⟨50956,92966732116,14503750110,126002473,3102676,87101988,4571730,[60001796, 60001796, 60001796, 60001796, 60001796, 60001796, 51785671, 51785671, 124410697, 124410697, 107321309, 55394281, 55394281, 55394281, 113560920, 55394281, 55394281, 55394281, 117429890, 55394281, 41690515, 96388836, 96388870, 139483888, 172035335],[6733888, 6733888, 6733888, 6733888, 6733888, 6733888, 7832209, 7832209, 3147273, 3147273, 3679266, 7305281, 7305281, 7305281, 3462175, 7305281, 7305281, 7305281, 3342854, 7305281, 9775617, 4116301, 4116300, 2787512, 2212690]⟩,
-⟨51339,95527598684,14806520180,0,0,0,0,[94315462, 94315462, 94315462, 94315462, 94315462, 94315462, 81400722, 81400722, 126339215, 126339215, 108984921, 61409418, 61409418, 61409418, 115321253, 61409418, 61409418, 61409418, 119190223, 59250592, 48244031, 96702595, 96702629, 140274540, 172371754],[4207158, 4207158, 4207158, 4207158, 4207158, 4207158, 4909825, 4909825, 3093242, 3093242, 3621385, 6571499, 6571499, 6571499, 3401932, 6571499, 6571499, 6571499, 3293535, 6820550, 8420020, 4103029, 4103028, 2770139, 2208624]⟩,
-⟨50434,86793243373,15983572096,0,0,0,0,[101812575, 101812575, 101812575, 101812575, 101812575, 101812575, 92933564, 92933564, 133836329, 133836329, 115452211, 65053526, 65053526, 65053526, 122164548, 65053526, 65053526, 65053526, 115173298, 62652461, 57963849, 97922332, 97922367, 141447191, 173378498],[3886876, 3886876, 3886876, 3886876, 3886876, 3886876, 4277000, 4277000, 2911612, 2911612, 3398262, 6192719, 6192719, 6192719, 3210203, 6192719, 6192719, 6192719, 3406077, 6439378, 6974497, 4051434, 4051433, 2744371, 2196457]⟩,
-⟨53259,85360747159,18368428964,0,0,0,0,[95573396, 95573396, 95573396, 95573396, 95573396, 95573396, 82486405, 82486405, 149026589, 149026589, 128555897, 67685539, 67685539, 67685539, 136030077, 67685539, 67685539, 67685539, 129133695, 67685539, 48484282, 99674955, 100393736, 140303525, 172596077],[4150794, 4150794, 4150794, 4150794, 4150794, 4150794, 4845212, 4845212, 2588873, 2588873, 3031137, 5947633, 5947633, 5947633, 2863407, 5947633, 5947633, 5947633, 3014949, 5947633, 8378402, 3977298, 3946893, 2769502, 2205913]⟩,
-⟨49792,86974466854,16107490849,0,0,0,0,[102601887, 102601887, 102601887, 102601887, 102601887, 102601887, 93654040, 93654040, 134625640, 134625640, 116133100, 65437185, 65437185, 65437185, 122885025, 65437185, 65437185, 65437185, 126753995, 63010617, 57687084, 98050749, 98050783, 141413801, 173355655],[3853488, 3853488, 3853488, 3853488, 3853488, 3853488, 4240586, 4240586, 2894268, 2894268, 3379186, 6153306, 6153306, 6153306, 3190018, 6153306, 6153306, 6153306, 3081621, 6402585, 7010125, 4046002, 4046001, 2745104, 2196733]⟩,
-⟨56174,115402145444,15405273279,0,0,0,0,[98129408, 98129408, 98129408, 98129408, 98129408, 98129408, 84692419, 84692419, 129133695, 129133695, 112274973, 63263255, 63263255, 63263255, 118802588, 63263255, 63263255, 63263255, 122671558, 60981198, 48972451, 97323102, 97323137, 140362420, 172636369],[4042675, 4042675, 4042675, 4042675, 4042675, 4042675, 4713925, 4713925, 3014949, 3014949, 3506916, 6376632, 6376632, 6376632, 3304395, 6376632, 6376632, 6376632, 3195998, 6620900, 8293837, 4076782, 4076780, 2768207, 2205426]⟩,
-⟨60565,118956175655,16743396970,0,0,0,0,[106652563, 106652563, 106652563, 106652563, 106652563, 106652563, 92048488, 92048488, 138676316, 129133695, 119627365, 67406089, 67406089, 67406089, 126582444, 67406089, 67406089, 67406089, 130451414, 64848641, 50600275, 98709771, 98709805, 140558810, 172770726],[3702533, 3702533, 3702533, 3702533, 3702533, 3702533, 4321732, 4321732, 2805258, 3014949, 3281287, 5973014, 5973014, 5973014, 3086427, 5973014, 5973014, 5973014, 2985993, 6213767, 8019104, 4018125, 4018124, 2763892, 2203802]⟩,
-⟨42118,92003015530,9343926633,0,0,0,0,[119551496, 119551496, 119551496, 119551496, 119551496, 119551496, 115173298, 115173298, 146945235, 159400355, 137504695, 77479383, 77479383, 77479383, 145499154, 77479383, 77479383, 77479383, 149368124, 74252323, 59948431, 102081454, 102081488, 141686622, 173542301],[3283413, 3283413, 3283413, 3283413, 3283413, 3283413, 3406077, 3406077, 2623556, 2416008, 2831003, 5171580, 5171580, 5171580, 2655332, 5171580, 5171580, 5171580, 2583182, 5400268, 6740044, 3875503, 3875501, 2739109, 2194477]⟩,
-⟨0,116437306800,0,0,0,0,0,[179561799, 179561799, 179561799, 179561799, 179561799, 179561799, 163902333, 163902333, 170456466, 170456466, 146945235, 102844944, 102844944, 102844944, 115173298, 102844944, 102844944, 102844944, 146945235, 97931733, 67917995, 109074968, 110571722, 142648113, 174200090],[2121727, 2121727, 2121727, 2121727, 2121727, 2121727, 2340988, 2340988, 2231772, 2231772, 2623556, 3843207, 3843207, 3843207, 3406077, 3843207, 3843207, 3843207, 2623556, 4051036, 5926520, 3618252, 3566176, 2717981, 2186528]⟩,
-⟨46734,85049436807,14205024587,0,0,0,0,[94032657, 94032657, 94032657, 94032657, 94032657, 94032657, 83934893, 83934893, 126056410, 126056410, 108740963, 61271955, 61271955, 61271955, 115063112, 61271955, 61271955, 61271955, 118932082, 59122267, 55980687, 96656584, 96656618, 141207932, 172322420],[4221451, 4221451, 4221451, 4221451, 4221451, 4221451, 4759008, 4759008, 3101165, 3101165, 3629873, 6587357, 6587357, 6587357, 3409910, 6587357, 6587357, 6587357, 3300767, 6835354, 7229792, 4104975, 4104974, 2749628, 2209221]⟩,
-⟨44896,84776549462,13091181356,0,0,0,0,[92386944, 92386944, 92386944, 92386944, 92386944, 92386944, 80404005, 80404005, 124410697, 124410697, 107321309, 60472027, 60472027, 60472027, 113560920, 60472027, 60472027, 60472027, 117429890, 58375513, 55293330, 96388836, 96388870, 141125005, 172035335],[4304626, 4304626, 4304626, 4304626, 4304626, 4304626, 4969142, 4969142, 3147273, 3147273, 3679266, 6679640, 6679640, 6679640, 3462175, 6679640, 6679640, 6679640, 3342854, 6921502, 7318977, 4116301, 4116300, 2751450, 2212690]⟩,
-⟨45487,85777286761,14503753431,0,0,0,0,[92386944, 92386944, 92386944, 92386944, 92386944, 92386944, 79736278, 79736278, 115173298, 124410697, 107321309, 60472027, 60472027, 60472027, 113560920, 60472027, 60472027, 60472027, 117429890, 58375513, 47875706, 96388836, 96388870, 140230103, 172035335],[4304626, 4304626, 4304626, 4304626, 4304626, 4304626, 5015361, 5015361, 3406077, 3147273, 3679266, 6679640, 6679640, 6679640, 3462175, 6679640, 6679640, 6679640, 3342854, 6921502, 8483912, 4116301, 4116300, 2771115, 2212690]⟩]
+quote90 12055 51512460826 7076422806 162228344 1623394 109372908 2472482 [rt2,rt2,rt6,rt2,rt325,rt308,rt410,rt778,rt1,rt0,(88393362,3088277),rt1,(165000940,1591732),rt0,(154688402,1709498),rt1,(125544203,2135061),(138740808,1921471),rt0,(45592335,6113267),rt316,rt450,(122269634,2197933),rt274,rt248] [rt11,rt11,rt11,rt11,rt11,rt11,rt425,rt425,(103743092,2607712),(103743092,2607712),(91184705,2991598),rt585,rt585,rt585,(91184705,2991598),rt585,rt585,rt585,(91184705,2991598),rt585,rt317,(86027154,3176014),(86027154,3176014),rt274,rt248],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt0,rt382,rt225,rt136,rt137,rt138,rt191,rt426,rt1,rt1,(83504421,3278903),rt0,rt3,rt2,(146132757,1810157),rt0,(118600491,2268381),(132878149,2009756),rt3,(43070671,6480702),rt147,rt246,(121184433,2218769),rt124,rt101] [rt11,rt11,rt11,rt11,rt11,rt11,rt230,rt230,rt874,rt874,rt684,rt331,rt331,rt331,rt684,rt331,rt331,rt331,rt684,rt331,rt187,rt875,rt875,rt124,rt101],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt6,rt3,rt225,rt136,rt137,rt138,rt191,rt426,rt0,rt0,(83504421,3278903),rt0,rt1,rt0,(146132757,1810157),rt2,(118600491,2268381),(132878149,2009756),rt3,(43070671,6480702),rt147,rt246,(121184433,2218769),rt124,rt101] [rt11,rt11,rt11,rt11,rt11,rt11,rt230,rt230,rt874,rt874,rt684,rt331,rt331,rt331,rt684,rt331,rt331,rt331,rt684,rt331,rt187,rt875,rt875,rt124,rt101],
+quote90 12055 77542600340 5715895589 119208089 2256715 0 0 [rt1,rt1,rt6,rt1,rt2,rt309,rt0,rt36,rt1,rt0,rt471,rt3,rt685,rt1,rt876,rt0,rt531,rt1,rt0,rt472,rt813,(87836646,3107559),rt473,rt686,rt428] [rt5,rt5,rt5,rt5,rt5,rt5,rt203,rt203,rt251,rt251,rt177,rt157,rt157,rt157,rt177,rt157,rt157,rt157,rt177,rt157,(148955198,1774969),rt52,rt52,rt686,rt428],
+quote90 12055 77542600340 5920516119 96404311 2820451 0 0 [rt1,rt0,rt1,rt3,rt2,rt49,rt0,rt183,rt0,rt0,rt471,rt3,rt685,rt1,rt3,rt2,rt531,(145306445,1822600),rt0,rt472,rt226,rt310,rt473,rt29,rt72] [rt5,rt5,rt5,rt5,rt5,rt5,rt71,rt71,rt251,rt251,rt177,rt117,rt117,rt117,rt177,rt117,rt117,rt117,rt177,rt117,rt280,rt52,rt52,rt29,rt72],
+quote90 12055 77542600340 5686091317 96404311 2820451 0 0 [rt2,rt1,rt0,rt0,rt0,rt49,rt53,rt183,rt1,rt2,rt471,rt2,rt685,rt1,rt876,rt0,rt531,(145306445,1822600),rt0,rt472,rt226,rt310,rt473,rt29,rt72] [rt5,rt5,rt5,rt5,rt5,rt5,rt71,rt71,rt251,rt251,rt177,rt117,rt117,rt117,rt177,rt117,rt117,rt117,rt177,rt117,rt280,rt52,rt52,rt29,rt72],
+quote90 12055 77542600340 6025062481 96404311 2820451 0 0 [rt1,rt0,rt6,rt2,rt126,rt49,rt53,rt183,rt2,rt0,rt471,rt0,rt0,rt0,rt3,rt1,rt531,rt3,rt0,rt472,rt226,rt310,rt473,rt29,rt72] [rt5,rt5,rt5,rt5,rt5,rt5,rt71,rt71,rt251,rt251,rt177,rt117,rt117,rt117,rt177,rt117,rt117,rt117,rt177,rt117,rt280,rt52,rt52,rt29,rt72],
+quote90 12055 77542600340 5545853952 96404311 2820451 0 0 [rt3,rt0,rt0,rt0,rt0,rt12,rt1,rt183,rt0,rt12,rt471,rt0,rt16,rt1,rt16,rt1,rt12,rt12,rt1,rt472,rt226,rt310,rt473,rt29,rt72] [rt5,rt5,rt5,rt5,rt5,rt5,rt71,rt71,rt251,rt251,rt177,rt117,rt117,rt117,rt177,rt117,rt117,rt117,rt177,rt117,rt280,rt52,rt52,rt29,rt72],
+quote90 12055 77542600340 6087537359 102139133 2654208 0 0 [rt1,rt1,(304131313,803047),rt2,rt2,rt374,rt53,rt36,rt1,rt0,rt471,rt0,rt685,rt0,rt1,rt0,rt531,(150259427,1760075),(183221411,1423708),rt472,rt815,(87323889,3125319),rt473,rt532,rt429] [rt5,rt5,rt5,rt5,rt5,rt5,rt427,rt427,rt251,rt251,rt177,rt157,rt157,rt157,rt177,rt157,rt157,rt157,rt177,rt157,rt3,rt52,rt52,rt532,rt429],
+quote90 12055 77839484370 5445641824 137611257 1938481 0 0 [rt0,rt1,rt0,rt1,rt2,rt1,rt0,rt779,rt1,rt0,(97849450,2778559),rt1,rt0,rt0,rt3,rt3,(138974589,1917950),rt0,rt0,(50469686,5509598),(50563438,5499469),(89358054,3054865),(124368607,2157633),rt877,rt533] [rt52,rt52,rt52,rt52,rt52,rt52,rt528,rt528,(114841255,2342100),(114841255,2342100),(100939407,2688986),rt586,rt586,rt586,(100939407,2688986),rt586,rt586,rt586,(100939407,2688986),rt586,rt1,(87503962,3119082),(87152531,3131254),rt877,rt533],
+quote90 12055 111070239516 537426023 202924386 1260521 0 0 [rt1,rt2,rt1,rt0,rt2,rt2,rt0,rt1,rt2,rt1,(161736096,1629016),rt0,rt0,rt1,rt2,rt2,rt0,rt0,rt0,(83421745,3282274),rt821,(91049302,2996288),(138549561,1924351),(110544228,2444554),(125760413,2130910)] [rt227,rt227,rt227,rt227,rt227,rt227,rt878,rt878,rt1,rt0,(166843526,1570691),rt587,rt587,rt587,(166843526,1570691),rt587,rt587,rt587,rt1,rt587,rt0,(97481478,2789226),(97481478,2789226),(110544228,2444554),(125760413,2130910)],
+quote90 12055 77542600340 5872977722 126274145 2121046 0 0 [rt1,rt2,rt0,rt312,rt126,rt3,rt53,rt36,rt0,rt0,rt471,rt1,rt685,rt0,rt876,rt0,rt531,rt1,(183221411,1423708),rt472,rt825,(88048913,3100207),rt473,rt534,rt430] [rt5,rt5,rt5,rt5,rt5,rt5,rt203,rt203,rt251,rt251,rt177,rt157,rt157,rt157,rt177,rt157,rt157,rt157,rt177,rt157,rt1,rt52,rt52,rt534,rt430],
+quote90 12055 77542600340 6087537359 96404311 2820451 0 0 [rt0,rt2,rt2,rt250,rt126,rt49,rt53,rt183,rt3,rt1,rt471,rt2,rt685,rt1,rt876,rt0,rt531,(145306445,1822600),rt1,rt472,rt226,rt310,rt473,rt29,rt72] [rt5,rt5,rt5,rt5,rt5,rt5,rt71,rt71,rt251,rt251,rt177,rt117,rt117,rt117,rt177,rt117,rt117,rt117,rt177,rt117,rt3,rt52,rt52,rt29,rt72],
+quote90 12055 77542600340 6087537359 102550706 2642277 0 0 [rt3,rt3,rt12,rt1,rt12,(133566916,1999384),rt0,rt36,rt0,rt2,rt471,rt0,rt3,rt1,rt1,rt3,rt531,rt1,(183221411,1423708),rt472,(45394296,6141300),(87336253,3124891),rt473,rt687,rt688] [rt5,rt5,rt5,rt5,rt5,rt5,rt529,rt529,rt251,rt251,rt177,rt157,rt157,rt157,rt177,rt157,rt157,rt157,rt177,rt157,(144872237,1829139),rt52,rt52,rt687,rt688]]
 private theorem success : checkAll p_31_31_23_0_0 lg mn introIndices startCap tickets = true := by decide +kernel
-private theorem amount : price p_31_31_23_0_0 lg mn ≤ 88198101162227647 := by decide +kernel
-theorem cert : Cert p_31_31_23_0_0 ![5000000000000,1490000000000,0,0] 88198101162227647 := approve _ lg mn tickets _ success amount
-theorem total : totalFee p_31_31_23_0_0 88198101162227647 ≤ 90473226609249705 := by decide +kernel
+private theorem amount : price p_31_31_23_0_0 lg mn ≤ 74688996559597875 := by decide +kernel
+theorem cert : Cert p_31_31_23_0_0 vx1 74688996559597875 := approve _ lg mn tickets _ success amount
+theorem total : totalFee p_31_31_23_0_0 74688996559597875 ≤ 77519142933577291 := by decide +kernel
 end p_31_31_23_0_0_v
 
 namespace p_31_31_27_0_0_v
-private def lg : Ledger := ⟨![5000000000000,1490000000000,0,0],![132200515432,0,0,506912459],fun i => ([![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![92270203528,30305856765,0,427838076],
-![0,0,0,0],
-![333003567299,0,5443609950,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,65568993496,0,1005881813],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,321654648],
-![0,6587587198,0,0],
-![641767065332,270626898253,66674306767,673107390],
-![5790673600103,221430070734,0,1177567428],
-![39488882833686,0,0,0],
-![0,962605020098,69141229829,0],
-![37615316822010,0,0,0]] : List Vec).getD i (fun _ => 0)⟩
+private def lg : Ledger := ⟨vx1,vx3,fun i => ([vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx64,
+vx0,
+![328250861233,0,9570285972,0],
+![51578733047,0,0,0],
+vx0,
+![0,91660976449,0,1404010669],
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+![2987500060239,743993768161,63499286211,0],
+![16907999857001,0,47725568643,844719601],
+![15021219562311,0,0,0],
+![0,377368402134,1738224489,0],
+vx68] : List Vec).getD i (fun _ => 0)⟩
 private def mn : Menu
-  | none => ![699468057000,87339327437,14188184250,712348168]
+  | none => ![764002902487,77543387789,14326504401,532028191]
   | some i => match i.val with
-    | 1 => ![379918035610,96630490458,13684859931,451680044]
-    | 3 => ![375235370932,97129609109,13573146855,457173630]
-    | 4 => ![375235370932,97129609109,13573146855,457173630]
-    | 5 => ![730001788202,95528379027,14807535497,660524976]
-    | 7 => ![1110838550042,86794025072,15984582667,610240246]
-    | 9 => ![739738295042,86288768421,18166884750,651675372]
-    | 10 => ![1112690950712,86975248736,16108504156,604998330]
-    | 12 => ![759521667042,115402925787,15406325361,634700689]
-    | 13 => ![825490954042,118956955998,16744460336,581298476]
-    | 15 => ![1212737763342,94047748476,19713004561,489064977]
-    | 16 => ![1441023157022,119504726725,29230061336,320556563]
-    | 17 => ![1043537494922,85050221246,14763135491,662768601]
-    | 18 => ![1015681768042,84777596156,14504758454,675827204]
+    | 1 => ![635935335963,51513247379,12004901705,249721244]
+    | 3 => vx14
+    | 4 => vx14
+    | 5 => ![888100506876,77543387789,14326504401,532028191]
+    | 7 => vx32
+    | 9 => vx32
+    | 10 => vx32
+    | 12 => vx32
+    | 13 => ![760936716007,77543387789,14326504401,532028191]
+    | 15 => ![1265409542879,77840270320,14999634798,523989871]
+    | 16 => ![1598470860397,115683300294,29039704667,453614491]
+    | 17 => ![940742580876,77543387789,14326504401,532028191]
+    | 18 => vx32
     | _ => fun _ => 0
 private def tickets : List Ticket := [
-⟨50956,96629708948,13683851900,127574842,3058623,88188923,4516796,[66165167, 66165167, 66165167, 66165167, 66165167, 66165167, 50525714, 50525714, 121110098, 121110098, 78364166, 55750693, 55750693, 55750693, 78364166, 55750693, 55750693, 55750693, 78364166, 55284545, 38966569, 87962293, 88914741, 139497828, 172044872],[6085722, 6085722, 6085722, 6085722, 6085722, 6085722, 8030859, 8030859, 3239746, 3239746, 5110337, 7259400, 7259400, 7259400, 5110337, 7259400, 7259400, 7259400, 5110337, 7320232, 10470719, 4528250, 4480113, 2787206, 2212575]⟩,
-⟨50956,97128798069,13572138860,126002473,3102676,87101988,4571730,[65560191, 65560191, 65560191, 65560191, 65560191, 65560191, 50134265, 50134265, 120505122, 120505122, 77972717, 55472204, 55472204, 55472204, 77972717, 55472204, 55472204, 55472204, 77972717, 54961675, 38851026, 87906405, 88798976, 139483888, 172035335],[6140670, 6140670, 6140670, 6140670, 6140670, 6140670, 8092577, 8092577, 3256695, 3256695, 5137432, 7295250, 7295250, 7295250, 5137432, 7295250, 7295250, 7295250, 5137432, 7366348, 10503302, 4531074, 4485963, 2787512, 2212690]⟩,
-⟨50956,97128798069,13572138860,126002473,3102676,87101988,4571730,[65560191, 65560191, 65560191, 65560191, 65560191, 65560191, 50134265, 50134265, 120505122, 120505122, 77972717, 55472204, 55472204, 55472204, 77972717, 55472204, 55472204, 55472204, 77972717, 54961675, 38851026, 87906405, 88798976, 139483888, 172035335],[6140670, 6140670, 6140670, 6140670, 6140670, 6140670, 8092577, 8092577, 3256695, 3256695, 5137432, 7295250, 7295250, 7295250, 5137432, 7295250, 7295250, 7295250, 5137432, 7366348, 10503302, 4531074, 4485963, 2787512, 2212690]⟩,
-⟨51339,95527598684,14806520180,0,0,0,0,[94315462, 94315462, 94315462, 94315462, 94315462, 94315462, 68740334, 68740334, 128988137, 128988137, 96578786, 62696991, 62696991, 62696991, 96578786, 62696991, 62696991, 62696991, 96578786, 58529272, 44342952, 90078101, 90078135, 140146464, 172488626],[4207158, 4207158, 4207158, 4207158, 4207158, 4207158, 5851830, 5851830, 3019027, 3019027, 4108266, 6434804, 6434804, 6434804, 4108266, 6434804, 6434804, 6434804, 4108266, 6903764, 9178645, 4421316, 4421314, 2772953, 2207212]⟩,
-⟨50434,86793243373,15983572096,0,0,0,0,[101812575, 101812575, 101812575, 101812575, 101812575, 101812575, 92933547, 92933547, 136485250, 136485250, 117737253, 66341099, 66341099, 66341099, 124582442, 66341099, 66341099, 66341099, 124582442, 61931142, 53740293, 91297839, 91297873, 141280210, 173264261],[3886876, 3886876, 3886876, 3886876, 3886876, 3886876, 4277000, 4277000, 2853405, 2853405, 3334243, 6069743, 6069743, 6069743, 3142461, 6069743, 6069743, 6069743, 3142461, 6513478, 7540800, 4359670, 4359668, 2748040, 2197838]⟩,
-⟨53259,86287835955,18165860657,0,0,0,0,[95573396, 95573396, 95573396, 95573396, 95573396, 95573396, 69554279, 69554279, 150385266, 150385266, 97392731, 69288203, 69288203, 69288203, 97392731, 69288203, 69288203, 69288203, 97392731, 68238374, 44583203, 90679037, 93559326, 140175449, 172508456],[4150794, 4150794, 4150794, 4150794, 4150794, 4150794, 5777902, 5777902, 2566232, 2566232, 4073836, 5802069, 5802069, 5802069, 4073836, 5802069, 5802069, 5802069, 4073836, 5897421, 9129019, 4390944, 4245373, 2772316, 2206972]⟩,
-⟨49792,86974466854,16107490849,0,0,0,0,[102601887, 102601887, 102601887, 102601887, 102601887, 102601887, 93654023, 93654023, 137274561, 137274561, 118418142, 66724758, 66724758, 66724758, 125302918, 66724758, 66724758, 66724758, 125302918, 62289297, 53786005, 91426255, 91426289, 141285725, 173268033],[3853488, 3853488, 3853488, 3853488, 3853488, 3853488, 4240587, 4240587, 2836060, 2836060, 3315166, 6034897, 6034897, 6034897, 3122275, 6034897, 6034897, 6034897, 3122275, 6476685, 7534271, 4353180, 4353178, 2747919, 2197792]⟩,
-⟨56174,115402145444,15405273279,0,0,0,0,[98129408, 98129408, 98129408, 98129408, 98129408, 98129408, 71208144, 71208144, 132802083, 132802083, 99046596, 64550829, 64550829, 64550829, 99046596, 64550829, 64550829, 64550829, 99046596, 60259878, 45071372, 90698608, 90698643, 140234344, 172548748],[4042675, 4042675, 4042675, 4042675, 4042675, 4042675, 5642755, 5642755, 2934339, 2934339, 4003878, 6244361, 6244361, 6244361, 4003878, 6244361, 6244361, 6244361, 4003878, 6704115, 9028185, 4389955, 4389953, 2771022, 2206485]⟩,
-⟨60565,118956175655,16743396970,0,0,0,0,[106652563, 106652563, 106652563, 106652563, 106652563, 106652563, 76723043, 76723043, 141325238, 141325238, 104561495, 68693663, 68693663, 68693663, 104561495, 68693663, 68693663, 68693663, 104561495, 64127321, 46699197, 91702535, 92085311, 140430734, 172683105],[3702533, 3702533, 3702533, 3702533, 3702533, 3702533, 5223933, 5223933, 2747050, 2747050, 3775286, 5856069, 5856069, 5856069, 3775286, 5856069, 5856069, 5856069, 3775286, 6287867, 8706892, 4339216, 4319871, 2766706, 2204861]⟩,
-⟨42118,94046965297,8900544493,0,0,0,0,[125560487, 125560487, 125560487, 125560487, 125560487, 125560487, 109096134, 109096134, 160233162, 160233162, 136934586, 77884202, 77884202, 77884202, 136934586, 77884202, 77884202, 77884202, 115173298, 72706928, 56254714, 95161488, 95161523, 141583563, 173471795],[3115059, 3115059, 3115059, 3115059, 3115059, 3115059, 3617515, 3617515, 2402130, 2402130, 2843531, 5143559, 5143559, 5143559, 2843531, 5143559, 5143559, 5143559, 3406077, 5523368, 7194516, 4168218, 4168217, 2741374, 2195330]⟩,
-⟨0,119503943311,0,0,0,0,0,[186178684, 186178684, 186178684, 186178684, 186178684, 186178684, 128180339, 128180339, 146945235, 146945235, 156018791, 107348774, 107348774, 107348774, 156018791, 107348774, 107348774, 107348774, 156018791, 100212873, 61887771, 99049190, 105023758, 142263166, 173936734],[2041757, 2041757, 2041757, 2041757, 2041757, 2041757, 3041659, 3041659, 2623556, 2623556, 2472357, 3678310, 3678310, 3678310, 2472357, 3678310, 3678310, 3678310, 2472357, 3954544, 6517934, 4003768, 3759203, 2726440, 2189710]⟩,
-⟨46734,85049436807,14205024587,0,0,0,0,[94032657, 94032657, 94032657, 94032657, 94032657, 94032657, 85832110, 85832110, 128705332, 128705332, 111026005, 62559529, 62559529, 62559529, 117481005, 62559529, 62559529, 62559529, 117481005, 58400948, 52079608, 90032090, 90032125, 141079856, 173127191],[4221451, 4221451, 4221451, 4221451, 4221451, 4221451, 4646099, 4646099, 3026950, 3026950, 3550371, 6448925, 6448925, 6448925, 3341422, 6448925, 6448925, 6448925, 3341422, 6918568, 7785866, 4423641, 4423640, 2752442, 2199494]⟩,
-⟨44896,84776549462,13091181356,0,0,0,0,[92386944, 92386944, 92386944, 92386944, 92386944, 92386944, 84329918, 84329918, 127059619, 127059619, 109606351, 61759600, 61759600, 61759600, 115978813, 61759600, 61759600, 61759600, 115978813, 57654193, 51392251, 89764342, 89764376, 140996929, 173070459],[4304626, 4304626, 4304626, 4304626, 4304626, 4304626, 4735499, 4735499, 3073058, 3073058, 3599764, 6531101, 6531101, 6531101, 3383509, 6531101, 6531101, 6531101, 3383509, 7014359, 7894238, 4437173, 4437172, 2754265, 2200180]⟩,
-⟨45487,87338547094,14187179416,0,0,0,0,[90370549, 90370549, 90370549, 90370549, 90370549, 90370549, 66187782, 66187782, 125043224, 125043224, 94026234, 60779495, 60779495, 60779495, 94026234, 60779495, 60779495, 60779495, 94026234, 56739240, 43589519, 89436286, 89436320, 140055565, 172426439],[4406535, 4406535, 4406535, 4406535, 4406535, 4406535, 6083668, 6083668, 3129551, 3129551, 4221776, 6644169, 6644169, 6644169, 4221776, 6644169, 6644169, 6644169, 4221776, 7132142, 9340356, 4453754, 4453752, 2774950, 2207963]⟩]
+quote90 12055 51512460826 7076422806 162228344 1623394 109372908 2472482 [rt1,rt0,rt6,rt465,rt325,rt308,rt410,rt572,rt2,rt6,rt841,rt2,rt1,rt0,rt842,rt0,(164612481,1596168),rt843,rt0,rt844,rt241,rt242,(151688922,1743750),rt274,rt248] [rt11,rt11,rt11,rt11,rt11,rt11,rt664,rt664,rt775,rt775,rt385,rt155,rt155,rt155,rt385,rt155,rt155,rt155,rt385,rt155,rt0,rt689,rt689,rt274,rt248],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [(274485910,907213),rt2,rt225,rt136,rt137,rt138,rt191,rt326,rt0,rt2,rt513,rt0,rt1,rt0,rt514,rt0,rt665,rt577,rt1,rt515,rt99,rt100,rt690,rt124,rt101] [rt11,rt11,rt11,rt11,rt11,rt11,rt18,rt18,rt386,rt386,rt194,rt21,rt21,rt21,rt194,rt21,rt21,rt21,rt194,rt21,rt0,rt392,rt392,rt124,rt101],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt6,rt1,rt2,rt136,rt137,rt138,rt191,rt326,rt3,rt776,rt513,rt0,rt3,rt2,rt514,rt3,rt665,rt577,rt0,rt515,rt99,rt100,rt690,rt124,rt101] [rt11,rt11,rt11,rt11,rt11,rt11,rt18,rt18,rt386,rt386,rt194,rt21,rt21,rt21,rt194,rt21,rt21,rt21,rt194,rt21,rt0,rt392,rt392,rt124,rt101],
+quote90 12055 77542600340 5715895589 119208089 2256715 0 0 [rt1,rt0,rt2,rt0,rt1,rt309,rt1,rt36,rt0,rt1,rt181,rt1,rt1,rt0,rt0,rt0,rt0,(164555304,1596821),rt2,rt174,rt578,rt579,rt184,rt686,rt428] [rt5,rt5,rt5,rt5,rt5,rt5,rt666,rt666,rt73,rt73,rt467,rt34,rt34,rt34,rt467,rt34,rt34,rt34,rt467,rt34,rt0,rt29,rt29,rt686,rt428],
+quote90 12055 77542600340 5920516119 96404311 2820451 0 0 [rt2,rt1,rt2,rt0,rt2,rt49,rt53,rt36,rt1,rt0,rt181,rt1,rt2,rt1,rt0,rt1,rt466,rt387,(233476439,1087992),rt174,rt115,rt116,rt184,rt29,rt72] [rt5,rt5,rt5,rt5,rt5,rt5,rt144,rt144,rt3,rt73,rt84,rt27,rt27,rt27,rt84,rt27,rt27,rt27,rt84,rt27,rt0,rt29,rt29,rt29,rt72],
+quote90 12055 77542600340 5686091317 96404311 2820451 0 0 [rt1,rt2,rt2,rt250,rt126,rt12,rt53,rt36,rt0,(271554390,917514),rt181,rt1,rt3,rt1,rt2,rt0,rt0,rt3,rt2,rt174,rt115,rt116,rt184,rt29,rt72] [rt5,rt5,rt5,rt5,rt5,rt5,rt144,rt144,rt73,rt73,rt84,rt27,rt27,rt27,rt84,rt27,rt27,rt27,rt84,rt27,rt413,rt29,rt29,rt29,rt72],
+quote90 12055 77542600340 6025062481 96404311 2820451 0 0 [rt0,rt2,rt2,rt3,rt2,rt49,rt53,rt36,rt0,rt2,rt181,rt2,rt1,rt2,rt2,rt0,rt0,rt3,rt1,rt174,rt115,rt116,rt184,rt29,rt72] [rt5,rt5,rt5,rt5,rt5,rt5,rt144,rt144,rt73,rt73,rt84,rt27,rt27,rt27,rt84,rt27,rt27,rt27,rt84,rt27,rt413,rt29,rt29,rt29,rt72],
+quote90 12055 77542600340 5545853952 96404311 2820451 0 0 [rt3,(247659351,1007900),rt3,rt1,rt2,rt16,rt0,rt36,rt0,rt12,rt32,rt0,rt16,rt0,rt16,rt0,rt1,rt12,rt12,rt174,rt115,rt116,rt1,rt29,rt72] [rt5,rt5,rt5,rt5,rt5,rt5,rt144,rt144,rt73,rt73,rt84,rt27,rt27,rt27,rt84,rt27,rt27,rt27,rt84,rt27,rt0,rt29,rt29,rt29,rt72],
+quote90 12055 77542600340 6087537359 102139133 2654208 0 0 [rt0,rt1,rt6,rt2,rt126,rt374,rt53,rt36,rt2,rt6,rt181,rt1,rt1,rt2,rt2,rt1,rt1,rt1,rt2,rt174,rt580,rt581,rt184,rt532,rt429] [rt5,rt5,rt5,rt5,rt5,rt5,rt667,rt667,rt3,rt73,rt519,rt34,rt34,rt34,rt519,rt34,rt34,rt34,rt519,rt34,(187825436,1385576),rt29,rt29,rt532,rt429],
+quote90 12055 77839484370 5445641824 137611257 1938481 0 0 [rt2,rt1,rt2,rt2,rt0,rt1,rt0,rt779,rt2,rt2,(125356707,2138661),rt3,rt1,rt2,rt0,rt0,rt1,rt2,rt0,(64657640,4271738),rt861,rt862,(153787895,1719781),rt877,rt533] [rt52,rt52,rt52,rt52,rt52,rt52,(78945368,3474542),(78945368,3474542),(147125222,1795866),(147125222,1795866),(123966005,2165363),rt588,rt588,rt588,(123966005,2165363),rt588,rt588,rt588,(123966005,2165363),rt588,rt2,rt879,rt691,rt877,rt533],
+quote90 9099 115682516565 205546975 202924386 1260521 0 0 [rt0,rt2,rt16,rt2,rt0,rt0,rt2,rt0,rt1,rt0,rt1,rt0,rt3,rt1,rt1,rt1,rt1,rt2,rt2,(101605191,2669686),(52755922,5264060),(88811791,3073785),(169688314,1538204),(110287112,2450685),(125584510,2134287)] [rt781,rt781,rt0,rt781,rt781,rt781,(120739264,2227316),(120739264,2227316),rt2,rt1,rt1,rt589,rt589,rt589,rt1,rt589,rt589,rt589,rt1,rt589,(224581960,1138219),(119390258,2253217),(119390258,2253217),(110287112,2450685),(125584510,2134287)],
+quote90 12055 77542600340 5872977722 126274145 2121046 0 0 [rt0,rt0,rt6,rt312,rt126,rt3,rt53,rt36,rt3,rt2,rt181,rt1,rt2,rt0,rt517,rt2,rt0,(170658030,1527763),rt0,rt174,rt582,rt583,rt184,rt534,rt430] [rt5,rt5,rt5,rt5,rt5,rt5,rt673,rt673,rt73,rt3,rt468,rt34,rt34,rt34,rt468,rt34,rt34,rt34,rt468,rt34,rt0,rt29,rt29,rt534,rt430],
+quote90 12055 77542600340 6087537359 96404311 2820451 0 0 [rt0,rt1,rt2,rt250,rt126,rt49,rt53,rt36,rt6,rt2,rt181,rt1,rt2,rt2,rt2,rt0,rt466,rt387,rt2,rt174,rt115,rt116,rt184,rt29,rt72] [rt5,rt5,rt5,rt5,rt5,rt5,rt144,rt144,rt73,rt73,rt84,rt27,rt27,rt27,rt84,rt27,rt27,rt27,rt84,rt27,rt0,rt29,rt29,rt29,rt72],
+quote90 12055 77542600340 6087537359 102550706 2642277 0 0 [rt16,rt16,rt32,rt3,rt32,rt12,rt0,rt36,rt1,rt0,rt181,rt1,rt32,rt0,rt3,rt0,rt0,(150168855,1761109),rt0,rt174,rt851,rt852,rt1,rt687,rt688] [rt5,rt5,rt5,rt5,rt5,rt5,rt854,rt854,rt73,rt73,rt674,rt34,rt34,rt34,rt674,rt34,rt34,rt34,rt674,rt34,rt3,rt29,rt29,rt687,rt688]]
 private theorem success : checkAll p_31_31_27_0_0 lg mn introIndices startCap tickets = true := by decide +kernel
-private theorem amount : price p_31_31_27_0_0 lg mn ≤ 87314546864766036 := by decide +kernel
-theorem cert : Cert p_31_31_27_0_0 ![5000000000000,1490000000000,0,0] 87314546864766036 := approve _ lg mn tickets _ success amount
-theorem total : totalFee p_31_31_27_0_0 87314546864766036 ≤ 89589672311788094 := by decide +kernel
+private theorem amount : price p_31_31_27_0_0 lg mn ≤ 74187505334040738 := by decide +kernel
+theorem cert : Cert p_31_31_27_0_0 vx1 74187505334040738 := approve _ lg mn tickets _ success amount
+theorem total : totalFee p_31_31_27_0_0 74187505334040738 ≤ 77017651708020154 := by decide +kernel
 end p_31_31_27_0_0_v
 
 namespace p_31_31_30_0_0_v
-private def lg : Ledger := ⟨![5000000000000,1490000000000,0,0],![102783945950,0,0,568210044],fun i => ([![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![15030707833,6778941760,0,241208079],
-![0,0,0,0],
-![351658502463,93784454090,1696534351,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,1545810903],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,598682209,264471429],
-![0,5488763974,0,0],
-![729768195346,485016116688,0,315693930],
-![5790673600102,0,69991902574,1221741331],
-![0,0,0,0],
-![39488882833686,963198138377,48301275241,0],
-![37615316822011,0,19713412073,0]] : List Vec).getD i (fun _ => 0)⟩
+private def lg : Ledger := ⟨vx1,vx3,fun i => ([vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx30,
+vx0,
+![306978237572,0,6123431161,0],
+![0,125007040666,0,0],
+![43407730638,0,0,0],
+![0,0,0,1944230933],
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+![3168467879911,461199682675,60354108867,380380508],
+![16907999857001,270653930373,54317600798,0],
+vx0,
+![15021219562310,565710591666,1738224489,0],
+![24615451164691,0,0,0]] : List Vec).getD i (fun _ => 0)⟩
 private def mn : Menu
-  | none => ![823917262500,99681860190,16712539429,582409013]
+  | none => ![834087208879,77543387789,14326504535,532028191]
   | some i => match i.val with
-    | 1 => ![379918035609,92522751344,14604310883,451680097]
-    | 3 => ![375235372762,92852574150,14530487219,457173631]
-    | 4 => ![375235372762,92852574150,14530487219,457173631]
-    | 5 => ![730001684815,95528379027,14807535824,790762391]
-    | 7 => ![1076073517559,87143546516,15907871640,613485809]
-    | 9 => ![739738216500,88985707271,17577613240,651675372]
-    | 10 => ![1112690840608,86975248736,16108504434,604998330]
-    | 12 => ![759521635950,115402925787,15406325079,692561017]
-    | 13 => ![825491000850,108236875784,19038882299,581299199]
-    | 15 => ![1356034352559,90778150566,20085285839,531346176]
-    | 16 => ![1564957029060,126925653873,31743968079,307513442]
-    | 17 => ![1137299889374,86911233308,15907871640,613485809]
-    | 18 => ![1097893557559,87024087316,15907871640,613485809]
+    | 1 => ![635935335964,51513247379,12004901705,249721244]
+    | 3 => ![585363813149,51513487354,11046669243,249721355]
+    | 4 => ![585363813149,51513487354,11046669243,249721355]
+    | 5 => ![888100506877,77543387789,14326504535,532028191]
+    | 7 => vx8
+    | 9 => vx8
+    | 10 => vx8
+    | 12 => vx8
+    | 13 => ![760936716008,77543387789,14326504535,532028191]
+    | 15 => ![1265409542879,77840270320,14999634669,523989871]
+    | 16 => ![1545057033877,118627640135,29978679873,458372196]
+    | 17 => ![940742580877,77543387789,14326504535,532028191]
+    | 18 => vx8
     | _ => fun _ => 0
 private def tickets : List Ticket := [
-⟨50956,92521970176,14603302888,127574842,3058623,88188923,4516796,[62100205, 62100205, 62100205, 62100205, 62100205, 62100205, 55500951, 55500951, 103826989, 103826989, 89565033, 50466960, 50466960, 50466960, 94698049, 50466960, 50466960, 50466960, 94713540, 48842515, 38966569, 87962293, 90042879, 139497828, 172044872],[6496111, 6496111, 6496111, 6496111, 6496111, 6496111, 7291549, 7291549, 3801666, 3801666, 4447247, 8040123, 8040123, 8040123, 4187822, 8040123, 8040123, 8040123, 4187167, 8316346, 10470719, 4528250, 4423096, 2787206, 2212575]⟩,
-⟨50956,92851785918,14529478960,126002473,3102676,87101988,4571730,[61759600, 61759600, 61759600, 61759600, 61759600, 61759600, 54978815, 54978815, 103356773, 103356773, 89159407, 50238403, 50238403, 50238403, 94191405, 50238403, 50238403, 50238403, 94191405, 48629151, 38851026, 87906405, 89966378, 139483888, 172035335],[6531101, 6531101, 6531101, 6531101, 6531101, 6531101, 7363900, 7363900, 3821557, 3821557, 4467747, 8076158, 8076158, 8076158, 4213428, 8076158, 8076158, 8076158, 4213428, 8353306, 10503302, 4531074, 4426962, 2787512, 2212690]⟩,
-⟨50956,92851785918,14529478960,126002473,3102676,87101988,4571730,[61759600, 61759600, 61759600, 61759600, 61759600, 61759600, 54978815, 54978815, 103356773, 103356773, 89159407, 50238403, 50238403, 50238403, 94191405, 50238403, 50238403, 50238403, 94191405, 48629151, 38851026, 87906405, 89966378, 139483888, 172035335],[6531101, 6531101, 6531101, 6531101, 6531101, 6531101, 7363900, 7363900, 3821557, 3821557, 4467747, 8076158, 8076158, 8076158, 4213428, 8076158, 8076158, 8076158, 4213428, 8353306, 10503302, 4531074, 4426962, 2787512, 2212690]⟩,
-⟨51339,95527598684,14806520180,0,0,0,0,[94315462, 94315462, 94315462, 94315462, 94315462, 94315462, 83076760, 83076760, 105121413, 105121413, 90681652, 51096138, 51096138, 51096138, 95953841, 51096138, 51096138, 51096138, 99434551, 49429869, 45068821, 90253440, 90253475, 140234036, 172343167],[4207158, 4207158, 4207158, 4207158, 4207158, 4207158, 4810078, 4810078, 3755805, 3755805, 4390812, 7940924, 7940924, 7940924, 4134702, 7940924, 7940924, 7940924, 3987467, 8214599, 9028712, 4412454, 4412452, 2771029, 2208970]⟩,
-⟨50434,87142698451,15906861146,0,0,0,0,[101323970, 101323970, 101323970, 101323970, 101323970, 101323970, 83409844, 83409844, 112129922, 112129922, 96727453, 54502751, 54502751, 54502751, 102351142, 54502751, 54502751, 54502751, 105831853, 52610031, 53608321, 91393685, 91393719, 141264288, 173253368],[3907544, 3907544, 3907544, 3907544, 3907544, 3907544, 4790255, 4790255, 3511963, 3511963, 4101978, 7431897, 7431897, 7431897, 3864095, 7431897, 7431897, 7431897, 3731087, 7702237, 7559650, 4354826, 4354824, 2748390, 2197969]⟩,
-⟨53259,88984739023,17576589068,0,0,0,0,[95573396, 95573396, 95573396, 95573396, 95573396, 95573396, 84162443, 84162443, 122765220, 122765220, 105901859, 59672230, 59672230, 59672230, 112058944, 59672230, 59672230, 59672230, 115539655, 57435874, 45309072, 91030137, 93124021, 140263022, 172568367],[4150794, 4150794, 4150794, 4150794, 4150794, 4150794, 4745466, 4745466, 3193374, 3193374, 3728652, 6771908, 6771908, 6771908, 3514432, 6771908, 6771908, 6771908, 3395813, 7042464, 8979086, 4373200, 4267374, 2770392, 2206248]⟩,
-⟨49792,86974466854,16107490849,0,0,0,0,[102601887, 102601887, 102601887, 102601887, 102601887, 102601887, 81233097, 81233097, 113407838, 113407838, 97829831, 55123905, 55123905, 55123905, 103517612, 55123905, 55123905, 55123905, 106998323, 53189895, 54511874, 91601594, 91601629, 141373297, 173327945],[3853488, 3853488, 3853488, 3853488, 3853488, 3853488, 4919800, 4919800, 3467501, 3467501, 4055347, 7343177, 7343177, 7343177, 3814753, 7343177, 7343177, 7343177, 3690503, 7619414, 7430594, 4344318, 4344316, 2745994, 2197068]⟩,
-⟨56174,115402145444,15405273279,0,0,0,0,[98129408, 98129408, 98129408, 98129408, 98129408, 98129408, 86368457, 86368457, 108935359, 108935359, 93971704, 52949976, 52949976, 52949976, 99435175, 52949976, 52949976, 52949976, 102915886, 51160475, 45797241, 90873947, 90873982, 140321917, 172608659],[4042675, 4042675, 4042675, 4042675, 4042675, 4042675, 4614179, 4614179, 3623109, 3623109, 4224532, 7653682, 7653682, 7653682, 3987441, 7653682, 7653682, 7653682, 3840206, 7930780, 8878252, 4381094, 4381092, 2769098, 2205761]⟩,
-⟨60565,108236095441,19037818571,0,0,0,0,[106652563, 106652563, 106652563, 106652563, 106652563, 106652563, 93724525, 93724525, 132072665, 132072665, 113930808, 64196282, 64196282, 64196282, 115173298, 64196282, 64196282, 64196282, 124035403, 61659194, 47425066, 92053635, 94638290, 140518307, 172743016],[3702533, 3702533, 3702533, 3702533, 3702533, 3702533, 4237024, 4237024, 2950367, 2950367, 3449306, 6280783, 6280783, 6280783, 3406077, 6280783, 6280783, 6280783, 3157787, 6542684, 8569320, 4321472, 4190842, 2764782, 2204137]⟩,
-⟨42118,90777364645,9609799954,0,0,0,0,[115948215, 115948215, 115948215, 115948215, 115948215, 115948215, 103936881, 103936881, 138737655, 138737655, 119680278, 67435921, 67435921, 67435921, 126638434, 67435921, 67435921, 67435921, 130119144, 64683482, 60516497, 95722611, 95722646, 142097728, 173823553],[3384366, 3384366, 3384366, 3384366, 3384366, 3384366, 3797018, 3797018, 2803910, 2803910, 3279805, 5970305, 5970305, 5970305, 3084858, 5970305, 5970305, 5970305, 2993294, 6230733, 6674510, 4144483, 4144481, 2730076, 2191078]⟩,
-⟨0,126924871216,0,0,0,0,0,[202190828, 202190828, 202190828, 202190828, 202190828, 202190828, 176180610, 176180610, 115173298, 129133695, 129133695, 103530914, 103530914, 103530914, 115173298, 103530914, 103530914, 103530914, 115173298, 98379096, 65671776, 100879499, 107804182, 142719688, 174249057],[1848238, 1848238, 1848238, 1848238, 1848238, 1848238, 2162591, 2162591, 3406077, 3014949, 3014949, 3814190, 3814190, 3814190, 3406077, 3814190, 3814190, 3814190, 3406077, 4032113, 6130535, 3926346, 3662465, 2716409, 2185936]⟩,
-⟨46734,86910389904,13803885408,0,0,0,0,[101323970, 101323970, 101323970, 101323970, 101323970, 101323970, 80404005, 80404005, 112129922, 112129922, 96727453, 54502751, 54502751, 54502751, 102351142, 54502751, 54502751, 54502751, 105831853, 52610031, 55119115, 91393685, 91393719, 141446558, 173378065],[3907544, 3907544, 3907544, 3907544, 3907544, 3907544, 4969142, 4969142, 3511963, 3511963, 4101978, 7431897, 7431897, 7431897, 3864095, 7431897, 7431897, 7431897, 3731087, 7702237, 7343861, 4354826, 4354824, 2744385, 2196462]⟩,
-⟨44896,87023194710,12609254396,0,0,0,0,[101323970, 101323970, 101323970, 101323970, 101323970, 101323970, 81863586, 81863586, 112129922, 112129922, 96727453, 54502751, 54502751, 54502751, 102351142, 54502751, 54502751, 54502751, 105831853, 52610031, 54146741, 91393685, 91393719, 141329246, 173297808],[3907544, 3907544, 3907544, 3907544, 3907544, 3907544, 4882278, 4882278, 3511963, 3511963, 4101978, 7431897, 7431897, 7431897, 3864095, 7431897, 7431897, 7431897, 3731087, 7702237, 7482747, 4354826, 4354824, 2746962, 2197432]⟩,
-⟨52591,99681079847,16711498854,0,0,0,0,[106449243, 106449243, 106449243, 106449243, 106449243, 106449243, 93549046, 93549046, 117255194, 117255194, 101148705, 56993982, 56993982, 56993982, 107029443, 56993982, 56993982, 56993982, 110510154, 54935660, 47386234, 92030863, 92227572, 140513622, 172739811],[3709607, 3709607, 3709607, 3709607, 3709607, 3709607, 4245893, 4245893, 3347748, 3347748, 3914958, 7099349, 7099349, 7099349, 3689420, 7099349, 7099349, 7099349, 3568318, 7370064, 8576680, 4322622, 4312681, 2764885, 2204176]⟩]
+quote90 12055 51512460826 7076422806 162228344 1623394 109372908 2472482 [rt2,rt0,rt0,rt465,rt325,rt308,rt410,rt778,rt1,rt1,rt855,rt3,rt856,rt0,rt857,rt3,(139635272,1908001),rt858,rt0,rt859,rt241,rt242,(151688922,1743750),rt274,rt248] [rt11,rt11,rt11,rt11,rt11,rt11,rt425,rt425,rt675,rt675,rt388,rt156,rt156,rt156,rt388,rt156,rt156,rt156,rt388,rt156,rt845,rt689,rt689,rt274,rt248],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt6,rt382,rt2,rt136,rt137,rt138,rt191,rt426,rt0,rt3,rt523,rt0,rt524,rt2,rt1,rt3,rt525,rt526,rt1,rt527,rt99,rt100,rt690,rt124,rt101] [rt11,rt11,rt11,rt11,rt11,rt11,rt230,rt230,rt389,rt389,rt195,rt63,rt63,rt63,rt195,rt63,rt63,rt63,rt195,rt63,rt0,rt392,rt392,rt124,rt101],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt6,rt0,rt225,rt136,rt137,rt138,rt191,rt426,rt0,rt0,rt523,rt0,rt524,rt1,rt676,rt3,rt525,rt526,rt0,rt527,rt99,rt100,rt690,rt124,rt101] [rt11,rt11,rt11,rt11,rt11,rt11,rt230,rt230,rt389,rt389,rt195,rt63,rt63,rt63,rt195,rt63,rt63,rt63,rt195,rt63,rt0,rt392,rt392,rt124,rt101],
+quote90 12055 77542600340 5715895589 119208089 2256715 0 0 [rt0,rt1,rt2,rt0,rt1,rt309,rt53,rt36,rt0,rt1,rt196,rt0,rt677,rt2,rt0,rt3,rt243,(143575960,1848659),rt680,rt176,rt578,rt579,rt184,rt686,rt428] [rt5,rt5,rt5,rt5,rt5,rt5,rt203,rt203,rt68,rt68,rt210,rt35,rt35,rt35,rt210,rt35,rt35,rt35,rt210,rt35,rt1,rt29,rt29,rt686,rt428],
+quote90 12055 77542600340 5920516119 96404311 2820451 0 0 [rt2,rt2,rt1,rt0,rt3,rt49,rt3,rt183,rt0,rt2,rt196,rt0,rt390,rt0,rt0,rt0,rt243,rt376,rt860,rt176,rt115,rt116,rt184,rt29,rt72] [rt5,rt5,rt5,rt5,rt5,rt5,rt71,rt71,rt68,rt68,rt85,rt28,rt28,rt28,rt85,rt28,rt28,rt28,rt85,rt28,rt0,rt29,rt29,rt29,rt72],
+quote90 12055 77542600340 5686091317 96404311 2820451 0 0 [rt0,rt0,rt0,rt0,rt0,rt49,rt53,rt183,rt0,rt1,rt196,rt2,rt390,rt0,rt0,rt2,rt243,rt376,rt0,rt176,rt115,rt116,rt184,rt29,rt72] [rt5,rt5,rt5,rt5,rt5,rt5,rt71,rt71,rt68,rt68,rt85,rt28,rt28,rt28,rt85,rt28,rt28,rt28,rt85,rt28,rt3,rt29,rt29,rt29,rt72],
+quote90 12055 77542600340 6025062481 96404311 2820451 0 0 [rt0,rt2,rt6,rt2,rt126,rt49,rt53,rt183,rt2,rt0,rt196,rt0,rt390,rt1,rt1,rt2,rt243,rt376,rt860,rt176,rt115,rt116,rt184,rt29,rt72] [rt5,rt5,rt5,rt5,rt5,rt5,rt71,rt71,rt68,rt68,rt85,rt28,rt28,rt28,rt85,rt28,rt28,rt28,rt85,rt28,rt413,rt29,rt29,rt29,rt72],
+quote90 12055 77542600340 5545853952 96404311 2820451 0 0 [rt3,rt2,rt1,rt1,rt0,rt49,rt3,rt183,rt0,rt32,rt196,rt1,rt3,rt1,rt12,rt2,rt12,rt12,rt3,rt176,rt115,rt116,rt184,rt29,rt72] [rt5,rt5,rt5,rt5,rt5,rt5,rt71,rt71,rt68,rt68,rt85,rt28,rt28,rt28,rt85,rt28,rt28,rt28,rt85,rt28,rt0,rt29,rt29,rt29,rt72],
+quote90 12055 77542600340 6087537359 102139133 2654208 0 0 [rt0,rt1,rt2,rt2,rt2,rt374,rt53,rt36,rt0,rt1,rt196,rt2,(181410792,1438704),rt0,rt1,rt2,rt1,(128834049,2071896),rt680,rt176,rt580,rt581,rt184,rt532,rt429] [rt5,rt5,rt5,rt5,rt5,rt5,rt427,rt427,rt68,rt68,rt469,rt35,rt35,rt35,rt469,rt35,rt35,rt35,rt469,rt35,rt0,rt29,rt29,rt532,rt429],
+quote90 12055 77839484370 5445641824 137611257 1938481 0 0 [rt2,rt0,rt0,rt0,rt1,rt0,rt2,rt779,rt0,rt2,(107770713,2510684),rt1,(201171996,1275035),rt0,rt0,rt0,(153065658,1728029),rt1,rt3,(55586969,4989307),rt861,rt862,(153787895,1719781),rt691,rt533] [rt52,rt52,rt52,rt52,rt52,rt52,rt528,rt528,rt678,rt678,rt470,rt211,rt211,rt211,rt470,rt211,rt211,rt211,rt470,rt211,rt0,rt879,rt879,rt691,rt533],
+quote90 5328 118626852359 70490037 207390180 1235302 0 0 [rt2,rt3,rt6,rt6,rt41,rt0,rt6,rt1,rt0,rt0,rt0,rt1,rt2,rt0,rt0,rt0,rt0,rt2,rt2,(95005509,2861000),rt671,rt672,(170751706,1526987),rt880,rt881] [rt175,rt175,rt175,rt175,rt0,rt3,rt679,rt679,rt0,rt2,rt0,rt212,rt212,rt212,(176320261,1480866),rt212,rt212,rt212,rt1,rt212,(222237807,1151457),rt882,rt882,rt880,rt881],
+quote90 12055 77542600340 5872977722 126274145 2121046 0 0 [rt0,rt1,rt0,rt1,rt2,rt411,rt1,rt36,rt0,rt0,rt196,rt0,rt677,rt0,rt0,rt0,rt243,(149678686,1766707),rt0,rt176,rt582,rt583,rt184,rt534,rt430] [rt5,rt5,rt5,rt5,rt5,rt5,rt203,rt203,rt68,rt68,rt210,rt35,rt35,rt35,rt210,rt35,rt35,rt35,rt210,rt35,rt0,rt29,rt29,rt534,rt430],
+quote90 12055 77542600340 6087537359 96404311 2820451 0 0 [rt1,rt2,rt6,rt250,rt126,rt49,rt53,rt183,rt1,rt2,rt196,rt0,rt390,rt0,rt1,rt1,rt243,rt376,rt0,rt176,rt115,rt116,rt184,rt29,rt72] [rt5,rt5,rt5,rt5,rt5,rt5,rt71,rt71,rt68,rt68,rt85,rt28,rt28,rt28,rt85,rt28,rt28,rt28,rt85,rt28,rt413,rt29,rt29,rt29,rt72],
+quote90 12055 77542600340 6087537359 111958008 2410846 0 0 [rt3,rt12,rt12,rt32,rt32,rt12,rt1,rt36,rt2,rt0,rt16,rt2,rt16,rt1,rt0,rt1,rt243,(137314297,1942952),rt0,rt176,(44875680,6214712),(85729599,3188150),rt184,rt29,(124027721,2164178)] [rt5,rt5,rt5,rt5,rt5,rt5,rt203,rt203,rt68,rt68,rt210,rt35,rt35,rt35,rt210,rt35,rt35,rt35,rt210,rt35,rt0,rt29,rt29,rt29,(124027721,2164178)]]
 private theorem success : checkAll p_31_31_30_0_0 lg mn introIndices startCap tickets = true := by decide +kernel
-private theorem amount : price p_31_31_30_0_0 lg mn ≤ 87007666718726680 := by decide +kernel
-theorem cert : Cert p_31_31_30_0_0 ![5000000000000,1490000000000,0,0] 87007666718726680 := approve _ lg mn tickets _ success amount
-theorem total : totalFee p_31_31_30_0_0 87007666718726680 ≤ 89282792165748738 := by decide +kernel
+private theorem amount : price p_31_31_30_0_0 lg mn ≤ 75825180661730590 := by decide +kernel
+theorem cert : Cert p_31_31_30_0_0 vx1 75825180661730590 := approve _ lg mn tickets _ success amount
+theorem total : totalFee p_31_31_30_0_0 75825180661730590 ≤ 78720227909483406 := by decide +kernel
 end p_31_31_30_0_0_v
 
 namespace p_31_31_31_0_0_v
-private def lg : Ledger := ⟨![5000000000000,1490000000000,0,0],![82976703222,0,0,614560397],fun i => ([![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,8912782202,0,294160578],
-![0,0,0,0],
-![386496453023,90980398606,3926548010,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,1320241528],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,7280932975,0,343902160],
-![0,0,0,0],
-![729768195346,269522019037,0,362529722],
-![5790673600102,217348285245,68758314410,1256561688],
-![0,0,0,0],
-![39488882833686,965492207399,49014162935,0],
-![37615316822010,0,18752797905,0]] : List Vec).getD i (fun _ => 0)⟩
+private def lg : Ledger := ⟨vx1,![25641829912,23328747909,1141339892,379893564],fun i => ([vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx30,
+vx0,
+![350385968210,0,6123431161,0],
+![0,7293023247,0,0],
+vx0,
+![0,117714017420,0,1944230933],
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+![3168467879911,461199682675,63488386589,0],
+![16907999857001,270653930373,51183323077,380380508],
+vx58,
+![0,377368402134,1738224489,0],
+vx68] : List Vec).getD i (fun _ => 0)⟩
 private def mn : Menu
-  | none => ![699468057000,86391022869,14380470404,691826846]
+  | none => ![764002902488,77543387789,14326504535,532028191]
   | some i => match i.val with
-    | 1 => ![379918035611,93103946963,14474220183,451680044]
-    | 3 => ![375235372763,93522812001,14380470142,457173631]
-    | 4 => ![375235372763,93522812001,14380470142,457173631]
-    | 5 => ![730001683864,95528379027,14807535623,660524910]
-    | 7 => ![1123907088893,86794025072,15984582234,610240246]
-    | 9 => ![739738242833,85361527689,18369453110,651675372]
-    | 10 => ![1112691012833,86975248736,16108504233,604998330]
-    | 12 => ![759521662283,115402925787,15406325234,634700689]
-    | 13 => ![825490881809,118956955998,16744460463,581298410]
-    | 15 => ![1204334356103,92003802023,19998134558,515496555]
-    | 16 => ![1406552057833,117440666941,29645081722,329007245]
-    | 17 => ![1043537397663,85050221776,14763135364,662768535]
-    | 18 => ![1015681589633,84777478866,14504758544,675826996]
+    | 1 => ![635935335965,51513247379,12004901704,249721244]
+    | 3 => ![585363813150,51513487353,11046669243,249721355]
+    | 4 => ![585363813150,51513487353,11046669243,249721355]
+    | 5 => ![888100506877,77543387789,14326504535,532028191]
+    | 7 => vx8
+    | 9 => vx8
+    | 10 => vx8
+    | 12 => vx8
+    | 13 => ![760936716008,77543387789,14326504535,532028191]
+    | 15 => ![1265409542879,77840270320,14999634669,523989871]
+    | 16 => ![1545057033877,118627640135,29978679873,458372196]
+    | 17 => ![940742580877,77543387789,14326504535,532028191]
+    | 18 => vx8
     | _ => fun _ => 0
 private def tickets : List Ticket := [
-⟨50956,93103163322,14473212188,127574842,3058623,88188923,4516796,[59805501, 59805501, 59805501, 59805501, 59805501, 59805501, 51616255, 51616255, 109740443, 109740443, 94713540, 50516892, 50516892, 50516892, 94713540, 50516892, 50516892, 50516892, 94713540, 50516892, 38966569, 87962293, 90320239, 139497828, 172044872],[6756533, 6756533, 6756533, 6756533, 6756533, 6756533, 7858920, 7858920, 3595098, 3595098, 4187167, 8032250, 8032250, 8032250, 4187167, 8032250, 8032250, 8032250, 4187167, 8032250, 10470719, 4528250, 4409078, 2787206, 2212575]⟩,
-⟨50956,93522000960,14379462147,126002473,3102676,87101988,4571730,[59200525, 59200525, 59200525, 59200525, 59200525, 59200525, 51094119, 51094119, 109135467, 109135467, 94191405, 50238403, 50238403, 50238403, 94191405, 50238403, 50238403, 50238403, 94191405, 50238403, 38851026, 87906405, 90223089, 139483888, 172035335],[6826326, 6826326, 6826326, 6826326, 6826326, 6826326, 7941242, 7941242, 3616147, 3616147, 4213428, 8076158, 8076158, 8076158, 4213428, 8076158, 8076158, 8076158, 4213428, 8076158, 10503302, 4531074, 4413988, 2787512, 2212690]⟩,
-⟨50956,93522000960,14379462147,126002473,3102676,87101988,4571730,[59200525, 59200525, 59200525, 59200525, 59200525, 59200525, 51094119, 51094119, 109135467, 109135467, 94191405, 50238403, 50238403, 50238403, 94191405, 50238403, 50238403, 50238403, 94191405, 50238403, 38851026, 87906405, 90223089, 139483888, 172035335],[6826326, 6826326, 6826326, 6826326, 6826326, 6826326, 7941242, 7941242, 3616147, 3616147, 4213428, 8076158, 8076158, 8076158, 4213428, 8076158, 8076158, 8076158, 4213428, 8076158, 10503302, 4531074, 4413988, 2787512, 2212690]⟩,
-⟨51339,95527598684,14806520180,0,0,0,0,[94315462, 94315462, 94315462, 94315462, 94315462, 94315462, 81400722, 81400722, 119325322, 119325322, 102934474, 58000205, 58000205, 58000205, 108919037, 58000205, 58000205, 58000205, 108919037, 54144700, 45557575, 90665609, 90665644, 140293002, 172509852],[4207158, 4207158, 4207158, 4207158, 4207158, 4207158, 4909825, 4909825, 3289750, 3289750, 3839420, 6969816, 6969816, 6969816, 3623677, 6969816, 6969816, 6969816, 3623677, 7483038, 8927756, 4391623, 4391621, 2769733, 2206955]⟩,
-⟨50434,86793243373,15983572096,0,0,0,0,[101812575, 101812575, 101812575, 101812575, 101812575, 101812575, 92933564, 92933564, 126822435, 126822435, 109401764, 61644313, 61644313, 61644313, 115762332, 61644313, 61644313, 61644313, 115762332, 57546569, 55277394, 91885347, 91885381, 141465654, 173391129],[3886876, 3886876, 3886876, 3886876, 3886876, 3886876, 4277000, 4277000, 3079703, 3079703, 3606882, 6544401, 6544401, 6544401, 3389574, 6544401, 6544401, 6544401, 3389574, 7028214, 7321254, 4329977, 4329975, 2743965, 2196304]⟩,
-⟨53259,85360747159,18368428964,0,0,0,0,[95573396, 95573396, 95573396, 95573396, 95573396, 95573396, 82486405, 82486405, 142012695, 142012695, 122505450, 66981951, 66981951, 66981951, 125583691, 66981951, 66981951, 66981951, 125583691, 64439260, 45797826, 91266546, 94356750, 140321988, 172608708],[4150794, 4150794, 4150794, 4150794, 4150794, 4150794, 4845212, 4845212, 2731944, 2731944, 3200652, 6011537, 6011537, 6011537, 3114409, 6011537, 6011537, 6011537, 3114409, 6255822, 8878131, 4361251, 4205071, 2769096, 2205761]⟩,
-⟨49792,86974466854,16107490849,0,0,0,0,[102601887, 102601887, 102601887, 102601887, 102601887, 102601887, 93654040, 93654040, 127611747, 115173298, 110082654, 62027972, 62027972, 62027972, 116482808, 62027972, 62027972, 62027972, 116482808, 57904725, 55000628, 92013763, 92013798, 141432263, 173368286],[3853488, 3853488, 3853488, 3853488, 3853488, 3853488, 4240586, 4240586, 3057589, 3406077, 3583192, 6503531, 6503531, 6503531, 3369388, 6503531, 6503531, 6503531, 3369388, 6982108, 7360784, 4323487, 4323485, 2744699, 2196580]⟩,
-⟨56174,115402145444,15405273279,0,0,0,0,[98129408, 98129408, 98129408, 98129408, 98129408, 98129408, 84692419, 84692419, 123139268, 123139268, 106224526, 59854043, 59854043, 59854043, 112400371, 59854043, 59854043, 59854043, 112400371, 55875306, 46285995, 91286117, 91286151, 140380883, 172649000],[4042675, 4042675, 4042675, 4042675, 4042675, 4042675, 4713925, 4713925, 3182894, 3182894, 3717425, 6750933, 6750933, 6750933, 3502553, 6750933, 6750933, 6750933, 3502553, 7243358, 8785204, 4360262, 4360261, 2767802, 2205274]⟩,
-⟨60565,118956175655,16743396970,0,0,0,0,[106652563, 106652563, 106652563, 106652563, 106652563, 106652563, 92048488, 92048488, 131662423, 129133695, 113576918, 63996877, 63996877, 63996877, 115173298, 63996877, 63996877, 63996877, 120180228, 59742749, 47913820, 92290044, 92672820, 140577272, 172783357],[3702533, 3702533, 3702533, 3702533, 3702533, 3702533, 4321732, 4321732, 2959382, 3014949, 3461619, 6301268, 6301268, 6301268, 3406077, 6301268, 6301268, 6301268, 3265798, 6763773, 8477223, 4309523, 4290178, 2763486, 2203650]⟩,
-⟨42118,92003015530,9343926633,0,0,0,0,[119551496, 119551496, 119551496, 119551496, 119551496, 119551496, 115173298, 115173298, 152386461, 152386461, 131454248, 74070171, 74070171, 74070171, 139096937, 74070171, 74070171, 74070171, 139096937, 69146431, 57261975, 96044468, 96044503, 141705085, 173554932],[3283413, 3283413, 3283413, 3283413, 3283413, 3283413, 3406077, 3406077, 2532885, 2532885, 2963957, 5414777, 5414777, 5414777, 2796015, 5414777, 5414777, 5414777, 2796015, 5814945, 7064850, 4130868, 4130867, 2738704, 2194325]⟩,
-⟨0,117439879911,0,0,0,0,0,[181725052, 181725052, 181725052, 181725052, 181725052, 181725052, 156841202, 156841202, 146945235, 129133695, 170456466, 103936881, 103936881, 103936881, 146945235, 103936881, 103936881, 103936881, 129133695, 97027782, 62251802, 99225271, 106041339, 142307084, 173966781],[2095583, 2095583, 2095583, 2095583, 2095583, 2095583, 2458653, 2458653, 2623556, 3014949, 2231772, 3797018, 3797018, 3797018, 2623556, 3797018, 3797018, 3797018, 3014949, 4089274, 6480537, 3996320, 3723799, 2725475, 2189347]⟩,
-⟨46734,85049436807,14205024587,0,0,0,0,[94032657, 94032657, 94032657, 94032657, 94032657, 94032657, 83934893, 83934893, 103936881, 119042517, 102690516, 57862743, 57862743, 57862743, 108660895, 57862743, 57862743, 57862743, 108660895, 54016375, 53294231, 90619599, 90619633, 141226394, 172460518],[4221451, 4221451, 4221451, 4221451, 4221451, 4221451, 4759008, 4759008, 3797018, 3297673, 3849739, 6987512, 6987512, 6987512, 3632658, 6987512, 6987512, 6987512, 3632658, 7501367, 7604512, 4393948, 4393947, 2749222, 2207552]⟩,
-⟨44896,84776549462,13091181356,0,0,0,0,[92386944, 92386944, 92386944, 92386944, 92386944, 92386944, 80404005, 80404005, 117396804, 115173298, 101270862, 57062814, 57062814, 57062814, 107158703, 57062814, 57062814, 57062814, 107158703, 53269621, 52606874, 90351851, 90351885, 141143468, 172173433],[4304626, 4304626, 4304626, 4304626, 4304626, 4304626, 4969142, 4969142, 3343781, 3406077, 3909791, 7090488, 7090488, 7090488, 3684923, 7090488, 7090488, 7090488, 3684923, 7608027, 7702735, 4407480, 4407479, 2751045, 2211021]⟩,
-⟨45487,86390242526,14379465468,0,0,0,0,[90370549, 90370549, 90370549, 90370549, 90370549, 90370549, 77995991, 77995991, 116605161, 116605161, 100587962, 56678022, 56678022, 56678022, 106436099, 56678022, 56678022, 56678022, 106436099, 52910407, 44804142, 90223055, 90223089, 140202104, 172035335],[4406535, 4406535, 4406535, 4406535, 4406535, 4406535, 5135821, 5135821, 3365960, 3365960, 3938678, 7140023, 7140023, 7140023, 3710064, 7140023, 7140023, 7140023, 3710064, 7659334, 9083383, 4413990, 4413988, 2771730, 2212690]⟩]
+quote90 12055 51512460826 7076422806 162228344 1623394 109372908 2472482 [rt2,rt0,rt2,rt2,rt325,rt308,rt410,rt778,rt0,rt1,rt855,rt0,rt856,rt2,rt857,rt2,(139635272,1908001),rt858,(189081260,1375175),rt859,rt241,rt242,(151688922,1743750),rt274,rt248] [rt11,rt11,rt11,rt11,rt11,rt11,rt425,rt425,rt675,rt675,rt388,rt156,rt156,rt156,rt388,rt156,rt156,rt156,rt388,rt156,rt0,rt689,rt689,rt274,rt248],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt6,rt382,rt225,rt136,rt137,rt138,rt191,rt426,rt2,rt0,rt523,rt0,rt524,rt2,rt676,rt2,rt525,rt526,rt1,rt527,rt99,rt100,rt690,rt124,rt101] [rt11,rt11,rt11,rt11,rt11,rt11,rt230,rt230,rt389,rt389,rt195,rt63,rt63,rt63,rt195,rt63,rt63,rt63,rt195,rt63,rt1,rt392,rt392,rt124,rt101],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [(274485910,907213),rt3,rt225,rt136,rt137,rt138,rt191,rt426,rt1,rt1,rt523,rt3,rt524,rt3,rt676,rt2,rt525,rt526,rt0,rt527,rt99,rt100,rt690,rt124,rt101] [rt11,rt11,rt11,rt11,rt11,rt11,rt230,rt230,rt389,rt389,rt195,rt63,rt63,rt63,rt195,rt63,rt63,rt63,rt195,rt63,rt0,rt392,rt392,rt124,rt101],
+quote90 12055 77542600340 5715895589 119208089 2256715 0 0 [rt2,rt3,rt0,rt0,rt1,rt309,rt0,rt36,rt0,rt1,rt196,rt1,rt677,rt1,(182588675,1428949),rt0,rt243,(143575960,1848659),rt680,rt176,rt578,rt579,rt184,rt29,rt428] [rt5,rt5,rt5,rt5,rt5,rt5,rt203,rt203,rt68,rt68,rt210,rt35,rt35,rt35,rt210,rt35,rt35,rt35,rt210,rt35,(193406219,1339354),rt29,rt29,rt29,rt428],
+quote90 12055 77542600340 5920516119 96404311 2820451 0 0 [rt1,rt2,rt1,rt2,rt1,rt49,rt1,rt183,rt3,rt2,rt196,rt2,rt390,rt0,rt0,rt1,rt243,rt376,rt1,rt176,rt115,rt116,rt184,rt29,rt72] [rt5,rt5,rt5,rt5,rt5,rt5,rt71,rt71,rt68,rt68,rt85,rt28,rt28,rt28,rt85,rt28,rt28,rt28,rt85,rt28,rt413,rt29,rt29,rt29,rt72],
+quote90 12055 77542600340 5686091317 96404311 2820451 0 0 [rt0,rt0,rt0,rt2,rt3,rt49,rt3,rt183,rt0,rt0,rt196,rt1,rt390,rt2,rt1,rt0,rt243,rt376,rt0,rt176,rt115,rt116,rt184,rt29,rt72] [rt5,rt5,rt5,rt5,rt5,rt5,rt71,rt71,rt68,rt68,rt85,rt28,rt28,rt28,rt85,rt28,rt28,rt28,rt85,rt28,rt0,rt29,rt29,rt29,rt72],
+quote90 12055 77542600340 6025062481 96404311 2820451 0 0 [rt1,rt1,rt6,rt250,rt126,rt49,rt53,rt183,rt2,rt0,rt196,rt1,rt390,rt2,rt3,rt1,rt243,rt376,rt0,rt176,rt115,rt116,rt184,rt29,rt72] [rt5,rt5,rt5,rt5,rt5,rt5,rt71,rt71,rt68,rt68,rt85,rt28,rt28,rt28,rt85,rt28,rt28,rt28,rt85,rt28,rt0,rt29,rt29,rt29,rt72],
+quote90 12055 77542600340 5545853952 96404311 2820451 0 0 [rt12,rt0,rt12,rt0,rt0,rt49,rt53,rt183,rt0,rt3,rt196,rt3,rt16,rt1,rt12,rt0,rt12,rt12,rt12,rt176,rt115,rt116,rt184,rt29,rt72] [rt5,rt5,rt5,rt5,rt5,rt5,rt71,rt71,rt68,rt68,rt85,rt28,rt28,rt28,rt85,rt28,rt28,rt28,rt85,rt28,rt0,rt29,rt29,rt29,rt72],
+quote90 12055 77542600340 6087537359 102139133 2654208 0 0 [rt0,rt2,(304131313,803047),rt312,rt2,rt374,rt0,rt36,rt0,rt1,rt196,rt0,(181410792,1438704),rt1,rt3,rt0,rt1,(128834049,2071896),rt680,rt176,rt580,rt581,rt184,rt532,rt429] [rt5,rt5,rt5,rt5,rt5,rt5,rt427,rt427,rt68,rt68,rt469,rt35,rt35,rt35,rt469,rt35,rt35,rt35,rt469,rt35,(187825436,1385576),rt29,rt29,rt532,rt429],
+quote90 12055 77839484370 5445641824 137611257 1938481 0 0 [rt0,rt1,rt2,rt0,rt1,rt0,rt1,rt779,rt1,rt0,(107770713,2510684),rt1,(201171996,1275035),rt0,rt3,rt2,(153065658,1728029),(187316887,1389788),rt3,(55586969,4989307),rt861,rt862,(153787895,1719781),rt691,rt533] [rt52,rt52,rt52,rt52,rt52,rt52,rt528,rt528,rt678,rt678,rt470,rt211,rt211,rt211,rt470,rt211,rt211,rt211,rt470,rt211,rt0,rt879,rt691,rt691,rt533],
+quote90 5328 118626852359 70490037 207390180 1235302 0 0 [rt2,rt2,rt2,rt2,rt6,rt2,rt6,rt1,rt2,rt1,rt0,rt2,rt6,rt0,rt1,rt2,rt0,rt1,rt2,(95005509,2861000),rt671,rt672,(170751706,1526987),rt880,rt881] [rt175,rt175,rt175,rt175,rt175,rt0,rt679,rt679,rt1,rt0,rt0,rt212,rt212,rt212,rt1,rt212,rt212,rt212,rt1,rt212,rt2,rt882,rt882,rt880,rt881],
+quote90 12055 77542600340 5872977722 126274145 2121046 0 0 [rt0,rt0,rt2,rt3,rt0,rt411,rt0,rt36,rt0,rt0,rt196,rt0,rt677,rt0,(182588675,1428949),rt0,rt243,(149678686,1766707),rt1,rt176,rt582,rt583,rt184,rt534,rt430] [rt5,rt5,rt5,rt5,rt5,rt5,rt203,rt203,rt68,rt68,rt210,rt35,rt35,rt35,rt210,rt35,rt35,rt35,rt210,rt35,rt0,rt29,rt29,rt534,rt430],
+quote90 12055 77542600340 6087537359 96404311 2820451 0 0 [rt1,rt1,rt6,rt2,rt126,rt49,rt53,rt183,rt1,rt2,rt196,rt2,rt390,rt1,rt1,rt2,rt1,rt376,rt0,rt176,rt115,rt116,rt184,rt29,rt72] [rt5,rt5,rt5,rt5,rt5,rt5,rt71,rt71,rt68,rt68,rt85,rt28,rt28,rt28,rt85,rt28,rt28,rt28,rt85,rt28,rt413,rt29,rt29,rt29,rt72],
+quote90 12055 77542600340 6087537359 102550706 2642277 0 0 [rt1,rt16,rt3,rt0,rt32,(133566916,1999384),rt53,rt36,rt0,rt2,rt52,rt1,rt1,rt0,rt0,rt0,rt3,(129189512,2065302),rt0,rt176,rt851,rt852,rt184,rt687,rt688] [rt5,rt5,rt5,rt5,rt5,rt5,rt529,rt529,rt68,rt68,rt681,rt35,rt35,rt35,rt681,rt35,rt35,rt35,rt681,rt35,rt1,rt29,rt29,rt687,rt688]]
 private theorem success : checkAll p_31_31_31_0_0 lg mn introIndices startCap tickets = true := by decide +kernel
-private theorem amount : price p_31_31_31_0_0 lg mn ≤ 86773158745111431 := by decide +kernel
-theorem cert : Cert p_31_31_31_0_0 ![5000000000000,1490000000000,0,0] 86773158745111431 := approve _ lg mn tickets _ success amount
-theorem total : totalFee p_31_31_31_0_0 86773158745111431 ≤ 89048284192133489 := by decide +kernel
+private theorem amount : price p_31_31_31_0_0 lg mn ≤ 73630203569881647 := by decide +kernel
+theorem cert : Cert p_31_31_31_0_0 vx1 73630203569881647 := approve _ lg mn tickets _ success amount
+theorem total : totalFee p_31_31_31_0_0 73630203569881647 ≤ 76460349943861063 := by decide +kernel
 end p_31_31_31_0_0_v
 
 namespace p_31_31_7_0_0_v
-private def lg : Ledger := ⟨![5000000000000,1490000000000,0,0],![82258078074,0,0,616242031],fun i => ([![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,8912782202,0,294651987],
-![0,0,0,0],
-![505473337644,124675624891,5166986394,0],
-![277865132471,0,0,0],
-![0,0,0,0],
-![0,0,0,1170980948],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,6843275493,526205747,0],
-![0,0,0,255235327],
-![448717934616,209966856943,0,363241964],
-![6386292467792,239678602174,74891821833,1127537428],
-![40905757438182,0,0,0],
-![0,953422516308,65234118405,0],
-![38408058643611,0,0,0]] : List Vec).getD i (fun _ => 0)⟩
+private def lg : Ledger := ⟨vx1,![25641829912,23328747909,1141339892,379893564],fun i => ([vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx30,
+vx0,
+![374238755131,184998468757,4981940504,0],
+vx0,
+vx0,
+![217203815675,0,0,2140025733],
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+![3047801469316,383895168678,50098066344,0],
+![17256144161000,272151105213,73456820157,0],
+vx0,
+![16624797967360,581526502732,1738200335,0],
+![24732343923640,0,0,0]] : List Vec).getD i (fun _ => 0)⟩
 private def mn : Menu
-  | none => ![699468073259,86462047894,14366068655,691827009]
+  | none => ![764002902488,77543387789,14326504446,532028454]
   | some i => match i.val with
-    | 1 => ![379918035610,93224114788,14447324550,451680044]
-    | 3 => ![375235368612,93587136865,14366068655,457173504]
-    | 4 => ![375235368612,93587136865,14366068655,457173504]
-    | 5 => ![730001777825,95528379027,14807535890,660524520]
-    | 7 => ![1123907124684,86794025072,15984582620,610240246]
-    | 9 => ![739738129175,85361527689,18369453180,651675372]
-    | 10 => ![1112690940335,86975248736,16108504500,604998330]
-    | 12 => ![759521785684,115402925787,15406325145,634701022]
-    | 13 => ![825491072684,118956955998,16744460730,581298887]
-    | 15 => ![1205587920684,92308707863,19955599555,511553500]
-    | 16 => ![1528800460565,116385082112,28173252131,333328984]
-    | 17 => ![1043537484545,85050221776,14763135275,662768521]
-    | 18 => ![1015681590291,84777753184,14504758521,675827204]
+    | 1 => ![635935335966,51513247379,12004901708,249721244]
+    | 3 => ![585363817526,51513468656,11046669334,249721315]
+    | 4 => ![585363817526,51513468656,11046669334,249721315]
+    | 5 => ![888100506878,77543387789,14326504446,532028454]
+    | 7 => vx53
+    | 9 => vx53
+    | 10 => vx53
+    | 12 => ![718212124400,77543387789,14326504446,532028454]
+    | 13 => ![760936716008,77543387789,14326504446,532028454]
+    | 15 => ![1266441862878,78221676128,14968968566,516709924]
+    | 16 => ![1684838942878,111071024488,27521417346,454892389]
+    | 17 => ![940742580878,77543387789,14326504446,532028454]
+    | 18 => vx53
     | _ => fun _ => 0
 private def tickets : List Ticket := [
-⟨50956,93223324015,14446316157,127574842,3058623,88188923,4516796,[59712655, 59712655, 59712655, 59712655, 59712655, 59712655, 51536123, 51536123, 124931864, 115173298, 107770887, 55603322, 55603322, 55603322, 114036636, 55603322, 55603322, 55603322, 117095972, 55603322, 41806058, 96444724, 98479035, 145831568, 177992547],[6767244, 6767244, 6767244, 6767244, 6767244, 6767244, 7871554, 7871554, 3132671, 3406077, 3663624, 7278371, 7278371, 7278371, 3445624, 7278371, 7278371, 7278371, 3352209, 7278371, 9747562, 4113937, 4027886, 2648028, 2140693]⟩,
-⟨50956,93586341628,14365060527,126002473,3102676,87101988,4571730,[59107679, 59107679, 59107679, 59107679, 59107679, 59107679, 51013987, 51013987, 124414312, 124414312, 107324427, 55394281, 55394281, 55394281, 113564220, 55394281, 55394281, 55394281, 116623555, 55394281, 41690515, 96388836, 98394832, 145817628, 177983010],[6837037, 6837037, 6837037, 6837037, 6837037, 6837037, 7953876, 7953876, 3147172, 3147172, 3679157, 7305281, 7305281, 7305281, 3462060, 7305281, 7305281, 7305281, 3365445, 7305281, 9775617, 4116301, 4031447, 2648334, 2140808]⟩,
-⟨50956,93586341628,14365060527,126002473,3102676,87101988,4571730,[59107679, 59107679, 59107679, 59107679, 59107679, 59107679, 51013987, 51013987, 124414312, 115173298, 107324427, 55394281, 55394281, 55394281, 113564220, 55394281, 55394281, 55394281, 116623555, 55394281, 41690515, 96388836, 98394832, 145817628, 177983010],[6837037, 6837037, 6837037, 6837037, 6837037, 6837037, 7953876, 7953876, 3147172, 3406077, 3679157, 7305281, 7305281, 7305281, 3462060, 7305281, 7305281, 7305281, 3365445, 7305281, 9775617, 4116301, 4031447, 2648334, 2140808]⟩,
-⟨51339,95527598684,14806520180,0,0,0,0,[94315462, 94315462, 94315462, 94315462, 94315462, 94315462, 81400722, 81400722, 127226203, 127226203, 109750070, 61840554, 61840554, 61840554, 116130888, 61840554, 61840554, 61840554, 119190223, 59250592, 48414797, 98852295, 98852311, 146628882, 178473529],[4207158, 4207158, 4207158, 4207158, 4207158, 4207158, 4909825, 4909825, 3068391, 3068391, 3594764, 6522784, 6522784, 6522784, 3379248, 6522784, 6522784, 6522784, 3293535, 6820550, 8390439, 4012097, 4012096, 2630508, 2134880]⟩,
-⟨50434,86793243373,15983572096,0,0,0,0,[101812575, 101812575, 101812575, 101812575, 101812575, 101812575, 92933564, 92933564, 134723316, 129133695, 116217360, 65484662, 65484662, 65484662, 122974183, 65484662, 65484662, 65484662, 126033519, 62652461, 58134615, 100072033, 100072048, 147801533, 179340268],[3886876, 3886876, 3886876, 3886876, 3886876, 3886876, 4277000, 4277000, 2892122, 3014949, 3376825, 6148429, 6148429, 6148429, 3187520, 6148429, 6148429, 6148429, 3101806, 6439378, 6952514, 3960501, 3960501, 2609287, 2124405]⟩,
-⟨53259,85360747159,18368428964,0,0,0,0,[95573396, 95573396, 95573396, 95573396, 95573396, 95573396, 82486405, 82486405, 146945235, 115173298, 129321046, 67994488, 67994488, 67994488, 136839711, 67994488, 67994488, 67994488, 129133695, 67994488, 48655048, 99757554, 102543417, 146657867, 178557846],[4150794, 4150794, 4150794, 4150794, 4150794, 4150794, 4845212, 4845212, 2623556, 3406077, 3010832, 5919572, 5919572, 5919572, 2845616, 5919572, 5919572, 5919572, 3014949, 5919572, 8348820, 3973804, 3855962, 2629871, 2133861]⟩,
-⟨49792,86974466854,16107490849,0,0,0,0,[102601887, 102601887, 102601887, 102601887, 102601887, 102601887, 93654040, 93654040, 135512628, 115173298, 116898249, 65868321, 65868321, 65868321, 123694659, 65868321, 65868321, 65868321, 126753995, 63010617, 57857849, 100200449, 100200465, 147768143, 179317424],[3853488, 3853488, 3853488, 3853488, 3853488, 3853488, 4240586, 4240586, 2874777, 3406077, 3357749, 6112684, 6112684, 6112684, 3167334, 6112684, 6112684, 6112684, 3081621, 6402585, 6988142, 3955069, 3955069, 2609843, 2124681]⟩,
-⟨56174,115402145444,15405273279,0,0,0,0,[98129408, 98129408, 98129408, 98129408, 98129408, 98129408, 84692419, 84692419, 131040149, 131040149, 113040122, 63694392, 63694392, 63694392, 119612222, 63694392, 63694392, 63694392, 115173298, 60981198, 49143216, 99472802, 99472818, 146716762, 178598139],[4042675, 4042675, 4042675, 4042675, 4042675, 4042675, 4713925, 4713925, 2973056, 2973056, 3480295, 6332342, 6332342, 6332342, 3281712, 6332342, 6332342, 6332342, 3406077, 6620900, 8264255, 3985849, 3985848, 2628577, 2133374]⟩,
-⟨60565,118956175655,16743396970,0,0,0,0,[106652563, 106652563, 106652563, 106652563, 106652563, 106652563, 92048488, 92048488, 129133695, 129133695, 120392514, 67837226, 67837226, 67837226, 115173298, 67837226, 67837226, 67837226, 129133695, 64848641, 50771041, 100781052, 100859487, 146913152, 178732496],[3702533, 3702533, 3702533, 3702533, 3702533, 3702533, 4321732, 4321732, 3014949, 3014949, 3259850, 5933856, 5933856, 5933856, 3406077, 5933856, 5933856, 5933856, 3014949, 6213767, 7992180, 3930510, 3927192, 2624261, 2131750]⟩,
-⟨42118,92307925562,9277784273,0,0,0,0,[120447898, 120447898, 120447898, 120447898, 120447898, 120447898, 116020874, 116020874, 160016420, 160016420, 138036136, 77778833, 77778833, 77778833, 146061493, 77778833, 77778833, 77778833, 149120828, 74129390, 60150130, 104187076, 104187092, 148044696, 179506624],[3258298, 3258298, 3258298, 3258298, 3258298, 3258298, 3382330, 3382330, 2405742, 2405742, 2819325, 5150853, 5150853, 5150853, 2642975, 5150853, 5150853, 5150853, 2587303, 5410060, 6716776, 3788313, 3788312, 2605235, 2122394]⟩,
-⟨0,116384294808,0,0,0,0,0,[179447415, 179447415, 179447415, 179447415, 179447415, 179447415, 146945235, 163797924, 170456466, 202924353, 146945235, 103220482, 103220482, 103220482, 115173298, 103220482, 103220482, 103220482, 115173298, 97879831, 68125567, 109175369, 112702794, 149006896, 180164898],[2123110, 2123110, 2123110, 2123110, 2123110, 2123110, 2623556, 2342728, 2231772, 1839373, 2623556, 3827322, 3827322, 3827322, 3406077, 3827322, 3827322, 3827322, 3406077, 4053232, 5907667, 3614759, 3492031, 2589201, 2114438]⟩,
-⟨46734,85049436807,14205024587,0,0,0,0,[94032657, 94032657, 94032657, 94032657, 94032657, 94032657, 83934893, 83934893, 126943398, 126943398, 109506111, 61703092, 61703092, 61703092, 115872746, 61703092, 61703092, 61703092, 118932082, 59122267, 56151452, 98806284, 98806300, 147562274, 178424195],[4221451, 4221451, 4221451, 4221451, 4221451, 4221451, 4759008, 4759008, 3076314, 3076314, 3603251, 6537620, 6537620, 6537620, 3386480, 6537620, 6537620, 6537620, 3300767, 6835354, 7207809, 4014043, 4014042, 2613274, 2135476]⟩,
-⟨44896,84776549462,13091181356,0,0,0,0,[92386944, 92386944, 92386944, 92386944, 92386944, 92386944, 80404005, 80404005, 125297685, 125297685, 108086458, 60903163, 60903163, 60903163, 114370554, 60903163, 60903163, 60903163, 117429890, 58375513, 55464096, 98538536, 98538552, 147479347, 178137110],[4304626, 4304626, 4304626, 4304626, 4304626, 4304626, 4969142, 4969142, 3122422, 3122422, 3652644, 6629903, 6629903, 6629903, 3434006, 6629903, 6629903, 6629903, 3342854, 6921502, 7296294, 4025369, 4025368, 2614656, 2138946]⟩,
-⟨45487,86461267551,14365063848,0,0,0,0,[90370549, 90370549, 90370549, 90370549, 90370549, 90370549, 77995991, 77995991, 124414312, 115173298, 107324427, 60473784, 60473784, 60473784, 113564220, 60473784, 60473784, 60473784, 116623555, 57974676, 47661364, 98394816, 98394832, 146537983, 177983010],[4406535, 4406535, 4406535, 4406535, 4406535, 4406535, 5135821, 5135821, 3147172, 3406077, 3679157, 6679438, 6679438, 6679438, 3462060, 6679438, 6679438, 6679438, 3365445, 6973103, 8524535, 4031448, 4031447, 2632505, 2140808]⟩]
+quote90 12055 51512460826 7076422806 162228344 1623394 109372908 2472482 [rt0,rt0,rt6,rt2,rt325,rt308,rt410,rt778,rt2,rt0,(92490693,2946365),rt3,rt0,rt0,(161858732,1627615),rt0,(131363601,2032563),(145260782,1823288),(179486895,1454639),(47705695,5836103),rt316,rt450,(160456404,1643629),rt486,rt379] [rt11,rt11,rt11,rt11,rt11,rt11,rt425,rt425,(108551936,2492057),(108551936,2492057),(95411426,2849233),rt590,rt590,rt590,(95411426,2849233),rt590,rt590,rt590,(95411426,2849233),rt590,rt317,rt811,rt811,rt486,rt379],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt6,rt382,rt2,rt136,rt137,rt138,rt191,rt426,rt2,rt0,(87601753,3115695),rt1,(163523270,1608607),rt0,(153303086,1725317),rt2,(124419889,2156648),(139398122,1911572),rt1,(45184032,6171064),rt147,rt246,rt812,rt272,rt186] [rt11,rt11,rt11,rt11,rt11,rt11,rt230,rt230,rt883,rt883,rt692,rt332,rt332,rt332,rt692,rt332,rt332,rt332,rt692,rt332,rt187,rt498,rt498,rt272,rt186],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt6,rt0,rt225,rt136,rt137,rt138,rt191,rt426,rt0,rt1,(87601753,3115695),rt2,rt3,rt2,(153303086,1725317),rt3,(124419889,2156648),(139398122,1911572),(169999447,1534651),(45184032,6171064),rt147,rt246,rt812,rt272,rt186] [rt11,rt11,rt11,rt11,rt11,rt11,rt230,rt230,rt883,rt883,rt692,rt332,rt332,rt332,rt692,rt332,rt332,rt332,rt692,rt332,rt187,rt498,rt498,rt272,rt186],
+quote90 12055 77542600340 5715895589 119208089 2256715 0 0 [rt0,rt0,rt1,rt0,rt0,rt309,rt53,rt36,rt1,rt0,rt474,rt2,rt884,rt2,rt3,rt0,rt475,rt1,rt1,rt476,rt813,(87836646,3107559),rt268,rt814,rt656] [rt5,rt5,rt5,rt5,rt5,rt5,rt203,rt203,rt252,rt252,rt178,rt158,rt158,rt158,rt178,rt158,rt158,rt158,rt178,rt158,rt1,rt60,rt60,rt814,rt656],
+quote90 12055 77542600340 5920516119 96404311 2820451 0 0 [rt2,rt0,rt0,rt2,rt1,rt49,rt53,rt183,rt0,rt1,rt474,rt0,rt884,rt1,rt0,rt0,rt475,rt1,(191172667,1357853),rt476,rt226,rt310,rt268,rt60,rt139] [rt5,rt5,rt5,rt5,rt5,rt5,rt71,rt71,rt252,rt252,rt178,rt118,rt118,rt118,rt178,rt118,rt118,rt118,rt178,rt118,rt280,rt60,rt60,rt60,rt139],
+quote90 12055 77542600340 5686091317 96404311 2820451 0 0 [rt3,rt0,rt6,rt2,rt126,rt49,rt53,rt183,rt0,rt1,rt474,rt0,rt0,rt0,(172396794,1513362),rt1,rt475,(151826418,1742180),rt0,rt476,rt226,rt310,rt268,rt60,rt139] [rt5,rt5,rt5,rt5,rt5,rt5,rt71,rt71,rt252,rt252,rt178,rt118,rt118,rt118,rt178,rt118,rt118,rt118,rt178,rt118,rt280,rt60,rt60,rt60,rt139],
+quote90 12055 77542600340 6025062481 96404311 2820451 0 0 [rt0,rt0,rt6,rt2,rt1,rt49,rt53,rt183,rt0,rt1,rt474,rt0,rt884,rt0,rt0,rt2,rt475,(151826418,1742180),rt0,rt476,rt226,rt310,rt268,rt60,rt139] [rt5,rt5,rt5,rt5,rt5,rt5,rt71,rt71,rt252,rt252,rt178,rt118,rt118,rt118,rt178,rt118,rt118,rt118,rt178,rt118,rt280,rt60,rt60,rt60,rt139],
+quote90 12055 77542600340 5545853952 96404311 2820451 0 0 [rt12,rt0,rt12,rt2,rt3,rt12,rt0,rt183,rt3,rt3,rt474,rt2,rt12,rt2,rt12,rt1,rt475,rt3,rt3,rt476,rt226,rt310,rt268,rt60,rt139] [rt5,rt5,rt5,rt5,rt5,rt5,rt71,rt71,rt252,rt252,rt178,rt118,rt118,rt118,rt178,rt118,rt118,rt118,rt178,rt118,rt3,rt60,rt60,rt60,rt139],
+quote90 12055 77542600340 6087537359 102139133 2654208 0 0 [rt3,rt1,rt6,rt312,rt126,rt374,rt53,rt36,rt2,rt1,rt474,rt0,rt884,rt0,rt3,rt0,rt475,rt3,(191172667,1357853),rt476,rt815,(87323889,3125319),rt268,rt816,rt657] [rt5,rt5,rt5,rt5,rt5,rt5,rt427,rt427,rt252,rt252,rt178,rt158,rt158,rt158,rt178,rt158,rt158,rt158,rt178,rt158,(144771355,1830658),rt60,rt60,rt816,rt657],
+quote90 12055 78220890194 5427311731 137329917 1942717 0 0 [rt1,rt1,rt2,rt2,rt1,rt0,(210830496,1215875),rt773,rt2,rt0,(101790321,2664320),rt0,rt1,rt0,(178133081,1465852),rt1,(144571769,1833663),rt3,rt0,(52502346,5289975),(50574079,5498319),(89362217,3054721),(162520647,1620056),rt817,rt818] [rt140,rt140,rt140,rt140,rt140,rt140,(78783987,3482197),(78783987,3482197),(119466470,2251754),(119466470,2251754),(105004727,2576634),rt591,rt591,rt591,(105004727,2576634),rt591,rt591,rt591,(105004727,2576634),rt591,(161403098,1632818),rt820,rt820,rt817,rt818],
+quote90 12055 111070239516 537426023 226152863 1129348 0 0 [rt2,rt1,rt3,rt0,rt1,rt0,rt2,rt1,rt0,rt0,rt3,rt3,rt2,rt0,rt0,rt0,rt1,rt2,rt2,(85535106,3196082),rt821,(91049302,2996288),(176736331,1477420),rt822,rt823] [rt227,rt227,rt227,rt3,rt227,rt227,rt878,rt878,rt0,rt0,rt0,rt592,rt592,rt592,rt0,rt592,rt592,rt592,rt0,rt592,rt1,rt824,rt824,rt822,rt823],
+quote90 12055 77542600340 5872977722 126274145 2121046 0 0 [rt2,rt0,rt6,rt312,rt0,rt1,rt53,rt36,rt0,rt0,rt474,rt0,rt0,rt2,rt0,rt1,rt475,rt0,rt1,rt476,rt825,(88048913,3100207),rt268,rt826,rt658] [rt5,rt5,rt5,rt5,rt5,rt5,rt203,rt203,rt252,rt252,rt178,rt158,rt158,rt158,rt178,rt158,rt158,rt158,rt178,rt158,rt1,rt60,rt60,rt826,rt658],
+quote90 12055 77542600340 6087537359 96404311 2820451 0 0 [rt1,rt0,rt6,rt2,rt126,rt49,rt53,rt183,rt2,rt0,rt474,rt0,rt3,rt0,rt0,rt1,rt475,rt1,rt1,rt476,rt226,rt310,rt268,rt60,rt139] [rt5,rt5,rt5,rt5,rt5,rt5,rt71,rt71,rt252,rt252,rt178,rt118,rt118,rt118,rt178,rt118,rt118,rt118,rt178,rt118,rt280,rt60,rt60,rt60,rt139],
+quote90 12055 77542600340 6087537359 102550706 2642277 0 0 [rt3,rt3,rt52,rt3,rt16,rt16,rt1,rt36,rt1,rt0,rt474,rt0,rt3,rt1,rt0,rt0,rt475,rt3,rt1,rt476,(45394296,6141300),(87336253,3124891),rt268,rt827,rt828] [rt5,rt5,rt5,rt5,rt5,rt5,rt529,rt529,rt252,rt252,rt178,rt158,rt158,rt158,rt178,rt158,rt158,rt158,rt178,rt158,(144872237,1829139),rt60,rt60,rt827,rt828]]
 private theorem success : checkAll p_31_31_7_0_0 lg mn introIndices startCap tickets = true := by decide +kernel
-private theorem amount : price p_31_31_7_0_0 lg mn ≤ 90122042997152767 := by decide +kernel
-theorem cert : Cert p_31_31_7_0_0 ![5000000000000,1490000000000,0,0] 90122042997152767 := approve _ lg mn tickets _ success amount
-theorem total : totalFee p_31_31_7_0_0 90122042997152767 ≤ 92397168444174825 := by decide +kernel
+private theorem amount : price p_31_31_7_0_0 lg mn ≤ 75699812941582454 := by decide +kernel
+theorem cert : Cert p_31_31_7_0_0 vx1 75699812941582454 := approve _ lg mn tickets _ success amount
+theorem total : totalFee p_31_31_7_0_0 75699812941582454 ≤ 78529959315561870 := by decide +kernel
 end p_31_31_7_0_0_v
 
 namespace p_31_3_0_0_0_v
-private def lg : Ledger := ⟨![5000000000000,1490000000000,0,0],![282976484236,0,0,526367802],fun i => ([![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![189167108459,36220614241,0,206957936],
-![0,0,0,0],
-![612881545067,0,9466335502,0],
-![0,0,0,0],
-![337357785877,0,0,0],
-![87463262739,100798257226,0,816740805],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,9904447882,0,243905983],
-![0,0,0,0],
-![0,160777925443,0,572435324],
-![7066471756426,278977569067,78336744578,1094977268],
-![70934878162,0,0,0],
-![41945440108975,688165607170,45682328997,0],
-![39148176997451,239834694300,18748650271,0]] : List Vec).getD i (fun _ => 0)⟩
+private def lg : Ledger := ⟨vx1,vx5,fun i => ([vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx26,
+vx0,
+![1012091973029,0,10558173849,0],
+![0,147115405142,0,0],
+vx0,
+![0,0,0,1273472933],
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+![2355132335189,370566608360,33983688363,0],
+![17780971077001,272439444732,89408615868,738427791],
+vx69,
+![0,611004224314,1572088163,0],
+![24830758742341,0,0,0]] : List Vec).getD i (fun _ => 0)⟩
 private def mn : Menu
-  | none => ![1119842216725,97845292738,17189609748,565811180]
+  | none => vx17
   | some i => match i.val with
-    | 1 => ![379917954009,99919367797,12948702258,451680044]
-    | 3 => ![375235374034,99919367797,12948702101,457173542]
-    | 4 => ![375235374034,99919367797,12948702101,457173542]
-    | 5 => ![1059475219844,96882782456,16262973323,598464461]
-    | 7 => ![1229270945605,97554212014,16962410566,573715495]
-    | 9 => ![1068396928405,96833724106,16399923358,593285695]
-    | 10 => ![1390513517242,97964581339,17282713960,562571675]
-    | 12 => ![1083368437105,109493638151,16629737013,585290670]
-    | 13 => ![1184513961295,105284715250,19670733793,531950155]
-    | 15 => ![1765907852844,98211990763,17475825853,555853345]
-    | 16 => ![2261134890142,132292124154,32008639348,350388918]
-    | 17 => ![1400752694824,96932524446,16477160863,590599135]
-    | 18 => ![1364166355225,96672374661,16246908025,599144210]
+    | 1 => vx59
+    | 3 => ![585363824751,51513383226,11046669505,249721296]
+    | 4 => ![585363824751,51513383226,11046669505,249721296]
+    | 5 => ![1240277826965,87647904617,15551151621,488401361]
+    | 7 => vx17
+    | 9 => vx17
+    | 10 => vx17
+    | 12 => ![1032521267966,87647904617,15947328981,488401361]
+    | 13 => vx17
+    | 15 => ![1624141257967,87830933696,15815019417,483334926]
+    | 16 => ![2271035267608,121684695154,29681063397,399557401]
+    | 17 => ![1211761180967,87647904617,15551151621,488401361]
+    | 18 => vx17
     | _ => fun _ => 0
 private def tickets : List Ticket := [
-⟨50956,99918567348,12947694059,127574842,3058623,88188923,4516796,[64811728, 64811728, 64811728, 64811728, 64811728, 64811728, 58698089, 58698089, 142770874, 142770874, 123159466, 69396316, 69396316, 69396316, 130184903, 69396316, 69396316, 69396316, 130184903, 64783266, 46630904, 104405902, 104405902, 151744844, 183535855],[6217559, 6217559, 6217559, 6217559, 6217559, 6217559, 6884289, 6884289, 2715284, 2715284, 3182328, 5792249, 5792249, 5792249, 2991849, 5792249, 5792249, 5792249, 2991849, 6220483, 8719835, 3780700, 3780700, 2543577, 2073698]⟩,
-⟨50956,99918567348,12947694059,126002473,3102676,87101988,4571730,[64353915, 64353915, 64353915, 64353915, 64353915, 64353915, 58375513, 58375513, 142770874, 142770874, 123159466, 69396316, 69396316, 69396316, 129862327, 69396316, 69396316, 69396316, 129862327, 64783266, 46515361, 104405902, 104405902, 151730904, 183535855],[6264590, 6264590, 6264590, 6264590, 6264590, 6264590, 6921502, 6921502, 2715284, 2715284, 3182328, 5792249, 5792249, 5792249, 2998938, 5792249, 5792249, 5792249, 2998938, 6220483, 8741733, 3780700, 3780700, 2543809, 2073698]⟩,
-⟨50956,99918567348,12947694059,126002473,3102676,87101988,4571730,[64353915, 64353915, 64353915, 64353915, 64353915, 64353915, 58375513, 58375513, 142770874, 142770874, 123159466, 69396316, 69396316, 69396316, 129862327, 69396316, 69396316, 69396316, 129862327, 64783266, 46515361, 104405902, 104405902, 151730904, 183535855],[6264590, 6264590, 6264590, 6264590, 6264590, 6264590, 6921502, 6921502, 2715284, 2715284, 3182328, 5792249, 5792249, 5792249, 2998938, 5792249, 5792249, 5792249, 2998938, 6220483, 8741733, 3780700, 3780700, 2543809, 2073698]⟩,
-⟨51339,96881648534,14510592152,0,0,0,0,[103585750, 103585750, 103585750, 103585750, 103585750, 103585750, 86018335, 86018335, 163880881, 163880881, 141369747, 79657217, 79657217, 79657217, 149588918, 79657217, 79657217, 79657217, 146945235, 74362084, 56416738, 107840380, 107840380, 152925460, 184353092],[3811871, 3811871, 3811871, 3811871, 3811871, 3811871, 4635016, 4635016, 2341346, 2341346, 2746072, 5020834, 5020834, 5020834, 2579503, 5020834, 5020834, 5020834, 2623556, 5391525, 7173659, 3661206, 3661206, 2523903, 2063821]⟩,
-⟨50434,97553428694,13621540216,0,0,0,0,[108040765, 108040765, 108040765, 108040765, 108040765, 108040765, 97715484, 97715484, 168335896, 168335896, 145212809, 81822658, 81822658, 81822658, 153655415, 81822658, 81822658, 81822658, 153655415, 76383579, 60606537, 108565185, 108565185, 153430940, 184698908],[3654234, 3654234, 3654234, 3654234, 3654234, 3654234, 4060184, 4060184, 2267109, 2267109, 2661625, 4884714, 4884714, 4884714, 2511740, 4884714, 4884714, 4884714, 2511740, 5247430, 6664123, 3635988, 3635988, 2515480, 2059641]⟩,
-⟨53259,96832785519,15861795948,0,0,0,0,[104458044, 104458044, 104458044, 104458044, 104458044, 104458044, 86632955, 86632955, 164753175, 164753175, 142122220, 80081211, 80081211, 80081211, 150385140, 80081211, 80081211, 80081211, 150385140, 74757894, 56636889, 107982297, 107982297, 152952020, 184371262],[3778885, 3778885, 3778885, 3778885, 3778885, 3778885, 4598438, 4598438, 2326810, 2326810, 2729537, 4991486, 4991486, 4991486, 2566235, 4991486, 4991486, 4991486, 2566235, 5359996, 7145318, 3656268, 3656268, 2523461, 2063601]⟩,
-⟨49792,97963792619,13758128838,0,0,0,0,[110080914, 110080914, 110080914, 110080914, 110080914, 110080914, 100480809, 100480809, 170376045, 170376045, 146972718, 82814309, 82814309, 82814309, 129133695, 82814309, 82814309, 82814309, 155517644, 77309312, 64585283, 108897106, 108897106, 153910957, 185027304],[3583253, 3583253, 3583253, 3583253, 3583253, 3583253, 3943210, 3943210, 2233112, 2233112, 2623098, 4825698, 4825698, 4825698, 3014949, 4825698, 4825698, 4825698, 2480708, 5183352, 6240821, 3624440, 3624440, 2507481, 2055672]⟩,
-⟨56174,109492857808,16628685079,0,0,0,0,[105921824, 105921824, 105921824, 105921824, 105921824, 105921824, 87664337, 87664337, 166216955, 166216955, 143384932, 80792708, 80792708, 80792708, 151721265, 80792708, 80792708, 80792708, 115173298, 75422095, 57006319, 108220446, 108220446, 152996590, 184401754],[3727957, 3727957, 3727957, 3727957, 3727957, 3727957, 4543309, 4543309, 2302418, 2302418, 2701791, 4946009, 4946009, 4946009, 2543970, 4946009, 4946009, 4946009, 3406077, 5313982, 7097761, 3647983, 3647983, 2522718, 2063233]⟩,
-⟨60565,105283934907,19669670271,0,0,0,0,[115810891, 115810891, 115810891, 115810891, 115810891, 115810891, 94632192, 94632192, 170456466, 185586361, 160093705, 88771296, 88771296, 88771296, 166119006, 88771296, 88771296, 88771296, 166119006, 84211103, 59502134, 110544393, 111371738, 153297699, 184607753],[3388213, 3388213, 3388213, 3388213, 3388213, 3388213, 4191150, 4191150, 2231772, 2048916, 2404454, 4487362, 4487362, 4487362, 2304050, 4487362, 4487362, 4487362, 2304050, 4742570, 6791531, 3567127, 3538342, 2517701, 2060743]⟩,
-⟨42118,98211202189,7997220794,0,0,0,0,[111310926, 111310926, 111310926, 111310926, 111310926, 111310926, 101603552, 101603552, 171606056, 171606056, 148033772, 83412179, 83412179, 83412179, 156640387, 83412179, 83412179, 83412179, 156640387, 77867438, 73848329, 109097222, 109097222, 155028501, 185791855],[3540458, 3540458, 3540458, 3540458, 3540458, 3540458, 3895718, 3895718, 2217878, 2217878, 2605417, 4790116, 4790116, 4790116, 2461999, 4790116, 4790116, 4790116, 2461999, 5144720, 5432448, 3617478, 3617478, 2488859, 2046432]⟩,
-⟨0,132291339399,0,0,0,0,0,[203876617, 170456466, 202924353, 203876617, 202924353, 202924353, 168800080, 168800080, 129133695, 170456466, 146945235, 128405409, 128405409, 128405409, 240286894, 128405409, 128405409, 128405409, 170456466, 119869790, 86068315, 123101498, 123928843, 156502786, 186800464],[1831526, 2231772, 1839373, 1831526, 1839373, 1839373, 2259374, 2259374, 3014949, 2231772, 2623556, 3035353, 3035353, 3035353, 1531495, 3035353, 3035353, 3035353, 2231772, 3274495, 4632041, 3183953, 3160773, 2464292, 2034242]⟩,
-⟨46734,96931739765,11643725614,0,0,0,0,[104950001, 104950001, 104950001, 104950001, 104950001, 104950001, 95797360, 95797360, 165245132, 165245132, 142546601, 80320336, 80320336, 80320336, 150834194, 80320336, 80320336, 80320336, 150834194, 74981123, 64837940, 108062336, 108062336, 153941439, 185048158],[3761769, 3761769, 3761769, 3761769, 3761769, 3761769, 4141321, 4141321, 2318612, 2318612, 2720212, 4974934, 4974934, 4974934, 2558752, 4974934, 4974934, 4974934, 2558752, 5344506, 6214866, 3653484, 3653484, 2506973, 2055420]⟩,
-⟨44896,96671567401,10539585887,0,0,0,0,[103483424, 103483424, 103483424, 103483424, 103483424, 103483424, 94458682, 94458682, 163778555, 115173298, 141281477, 79607480, 79607480, 79607480, 146945235, 79607480, 79607480, 79607480, 149495516, 74315653, 63935153, 107807812, 107807812, 153832522, 184973644],[3816199, 3816199, 3816199, 3816199, 3816199, 3816199, 4199919, 4199919, 2343051, 3406077, 2748012, 5024277, 5024277, 5024277, 2623556, 5024277, 5024277, 5024277, 2581059, 5395223, 6307608, 3662339, 3662339, 2508788, 2056321]⟩,
-⟨52591,97844509946,17083201943,0,0,0,0,[109487893, 109487893, 109487893, 109487893, 109487893, 109487893, 90176996, 90176996, 129133695, 115173298, 146461156, 82526061, 82526061, 82526061, 154976340, 82526061, 82526061, 82526061, 154976340, 77040224, 57906328, 108800625, 108800625, 153105172, 184476039],[3603885, 3603885, 3603885, 3603885, 3603885, 3603885, 4416318, 4416318, 3014949, 3406077, 2634193, 4842852, 4842852, 4842852, 2489728, 4842852, 4842852, 4842852, 2489728, 5201978, 6981901, 3627797, 3627797, 2520909, 2062335]⟩]
+quote90 12055 51512460826 7076422806 162228344 1623394 109372908 2472482 [rt2,rt0,rt6,rt3,rt2,rt463,rt0,rt407,rt6,rt0,rt885,rt6,rt0,rt41,rt0,rt1,(180993739,1442159),rt2,rt0,rt886,rt593,(89621676,3045734),(168028744,1557156),rt693,rt431] [rt10,rt10,rt10,rt10,rt10,rt10,rt421,rt421,rt887,rt887,rt393,rt159,rt159,rt159,rt393,rt159,rt159,rt159,rt393,rt159,rt594,rt888,rt888,rt693,rt431],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt804,rt381,rt6,rt2,rt373,rt1,rt383,rt202,rt2,rt2,rt535,rt6,rt1,rt2,rt3,rt2,(174050027,1499669),rt2,rt0,rt536,rt333,rt694,rt889,rt160,rt231] [rt10,rt10,rt10,rt10,rt10,rt10,rt224,rt224,rt537,rt537,rt197,rt17,rt17,rt17,rt197,rt17,rt17,rt17,rt197,rt17,rt334,rt538,rt538,rt160,rt231],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt2,rt1,rt6,rt3,rt0,rt1,rt0,rt202,rt2,rt2,rt535,rt6,rt3,rt2,rt1,rt1,rt0,rt0,rt2,rt536,rt333,rt694,rt889,rt160,rt231] [rt10,rt10,rt10,rt10,rt10,rt10,rt224,rt224,rt537,rt537,rt197,rt17,rt17,rt17,rt197,rt17,rt17,rt17,rt197,rt17,rt334,rt538,rt538,rt160,rt231],
+quote90 12055 87647116147 5261728299 142671045 1862286 0 0 [rt1,rt2,rt0,rt0,rt1,rt70,rt3,rt33,rt0,rt3,rt377,rt2,rt0,rt2,rt2,rt0,rt539,rt6,rt6,rt284,(48878179,5694954),(90815138,3004398),rt285,rt890,rt891] [rt4,rt4,rt4,rt4,rt4,rt4,rt422,rt422,rt146,rt146,rt695,rt89,rt89,rt89,rt695,rt89,rt89,rt89,rt695,rt89,(128654712,2075339),rt54,rt54,rt890,rt891],
+quote90 12055 87647116147 5491487033 138593452 1923690 0 0 [rt2,rt3,rt0,rt1,rt1,rt70,rt0,rt33,rt1,rt1,rt377,rt2,(248660182,1002248),rt1,rt0,rt0,rt539,rt0,rt0,rt284,rt213,rt335,rt285,rt54,rt161] [rt4,rt4,rt4,rt4,rt4,rt4,rt44,rt44,rt1,rt146,rt95,rt30,rt30,rt30,rt95,rt30,rt30,rt30,rt95,rt30,rt214,rt54,rt54,rt54,rt161],
+quote90 12055 87647116147 5228262489 138593452 1923690 0 0 [rt0,rt0,rt0,rt1,rt0,rt0,rt0,rt33,rt0,rt6,rt377,rt2,rt0,rt2,rt3,rt1,rt3,rt0,rt0,rt284,rt213,rt335,rt285,rt54,rt161] [rt4,rt4,rt4,rt4,rt4,rt4,rt44,rt44,rt146,rt146,rt95,rt30,rt30,rt30,rt95,rt30,rt30,rt30,rt95,rt30,rt214,rt54,rt54,rt54,rt161],
+quote90 12055 87647116147 5608877208 138593452 1923690 0 0 [rt0,rt1,rt41,rt3,rt3,rt0,rt0,rt33,rt6,rt2,rt3,rt2,rt2,rt41,rt0,rt0,rt0,rt2,rt1,rt284,rt213,rt335,rt285,rt54,rt161] [rt4,rt4,rt4,rt4,rt4,rt4,rt44,rt44,rt146,rt146,rt95,rt30,rt30,rt30,rt95,rt30,rt30,rt30,rt95,rt30,rt214,rt54,rt54,rt54,rt161],
+quote90 12055 87647116147 5070796571 138593452 1923690 0 0 [rt16,rt2,rt1,rt0,rt3,rt1,rt0,rt409,rt1,rt16,rt16,rt0,rt3,rt0,rt16,rt2,rt3,rt0,rt0,(69751277,3947332),rt213,rt335,rt1,rt54,rt161] [rt4,rt4,rt4,rt4,rt4,rt4,rt44,rt44,rt1,(158715518,1663509),rt32,rt30,rt30,rt30,rt95,rt30,rt30,rt30,rt95,rt30,rt214,rt892,rt892,rt54,rt161],
+quote90 12055 87647116147 5679027299 138593452 1923690 0 0 [rt0,rt0,rt6,rt0,rt1,rt70,rt0,rt33,rt2,rt2,rt377,rt2,rt0,rt6,rt3,rt2,rt0,rt1,rt0,rt284,rt213,rt335,rt285,rt54,rt161] [rt4,rt4,rt4,rt4,rt4,rt4,rt44,rt44,rt146,rt146,rt95,rt30,rt30,rt30,rt95,rt30,rt30,rt30,rt95,rt30,rt214,rt54,rt54,rt54,rt161],
+quote90 12055 87830146096 4965497717 145091848 1825832 0 0 [rt2,rt3,rt3,rt0,rt0,(181781760,1435632),rt2,rt893,rt2,rt6,(134557075,1984473),rt6,rt0,rt1,rt2,rt0,(191110057,1358372),rt2,rt1,(69403093,3969004),(52835536,5256267),(92362975,2950788),(169609777,1539101),rt894,rt895] [rt198,rt198,rt198,rt198,rt198,rt198,rt696,rt696,(157923243,1672557),(157923243,1672557),rt697,rt215,rt215,rt215,rt697,rt215,rt215,rt215,rt697,rt215,(139071069,1916497),rt896,rt896,rt894,rt895],
+quote90 1413 121683910002 4958077 202924386 1260521 0 0 [rt0,rt1,rt41,rt3,rt1,rt0,rt0,(203294901,1258429),rt0,rt0,rt2,rt6,rt2,rt2,rt1,rt3,rt3,rt1,rt0,(105892682,2555462),(59504546,4654043),(94971419,2861988),(185313111,1406384),rt897,rt898] [rt286,rt286,rt286,rt286,rt286,rt0,rt899,rt899,rt2,rt0,rt698,rt336,rt336,rt336,rt698,rt336,rt336,rt336,rt698,rt336,rt3,rt900,rt900,rt897,rt898],
+quote90 12055 87647116147 5438108411 142671045 1862286 0 0 [rt2,rt1,rt1,rt3,rt12,rt70,rt2,rt33,rt2,rt0,rt377,rt0,rt0,rt1,rt0,rt2,rt0,rt0,rt1,rt284,(48584195,5729854),(90700152,3008381),rt285,rt901,rt902] [rt4,rt4,rt4,rt4,rt4,rt4,rt423,rt423,rt146,rt1,rt699,rt89,rt89,rt89,rt699,rt89,rt89,rt89,rt699,rt89,(127880900,2090197),rt54,rt54,rt901,rt902],
+quote90 12055 87647116147 5679027299 138593452 1923690 0 0 [rt3,rt0,rt6,rt0,rt1,rt3,rt0,rt33,rt6,rt0,rt377,rt2,rt1,rt6,rt2,rt3,rt539,rt2,rt2,rt284,rt213,rt335,rt285,rt54,rt161] [rt4,rt4,rt4,rt4,rt4,rt4,rt44,rt44,rt146,rt146,rt95,rt30,rt30,rt30,rt95,rt30,rt30,rt30,rt95,rt30,rt214,rt54,rt54,rt54,rt161],
+quote90 12055 87647116147 5679027299 138593452 1923690 0 0 [rt3,rt1,rt32,rt12,rt3,rt1,rt2,rt33,rt0,rt0,rt3,rt1,rt3,rt1,rt0,rt2,rt0,rt0,rt0,rt284,rt213,rt335,rt285,rt54,rt161] [rt4,rt4,rt4,rt4,rt4,rt4,rt44,rt44,rt146,rt1,rt95,rt30,rt30,rt30,rt95,rt30,rt30,rt30,rt95,rt30,rt214,rt54,rt54,rt54,rt161]]
 private theorem success : checkAll p_31_3_0_0_0 lg mn introIndices startCap tickets = true := by decide +kernel
-private theorem amount : price p_31_3_0_0_0 lg mn ≤ 97306853979978063 := by decide +kernel
-theorem cert : Cert p_31_3_0_0_0 ![5000000000000,1490000000000,0,0] 97306853979978063 := approve _ lg mn tickets _ success amount
-theorem total : totalFee p_31_3_0_0_0 97306853979978063 ≤ 99581979427000121 := by decide +kernel
+private theorem amount : price p_31_3_0_0_0 lg mn ≤ 85959241002155878 := by decide +kernel
+theorem cert : Cert p_31_3_0_0_0 vx1 85959241002155878 := approve _ lg mn tickets _ success amount
+theorem total : totalFee p_31_3_0_0_0 85959241002155878 ≤ 88854288249908694 := by decide +kernel
 end p_31_3_0_0_0_v
 
 namespace p_31_3_1_0_0_v
-private def lg : Ledger := ⟨![5000000000000,1490000000000,0,0],![282976484236,0,0,526367802],fun i => ([![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![189167108459,36220614241,0,206957936],
-![0,0,0,0],
-![612881545067,0,9466335502,0],
-![0,0,0,0],
-![424821048616,0,0,0],
-![0,100798257226,0,816740805],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,9904447882,0,0],
-![0,0,0,249689182],
-![0,439755494510,0,566652126],
-![7066471756426,0,78336744578,1094977268],
-![84376153817,0,0,0],
-![41931998833320,688202293945,64430979267,0],
-![39148176997450,239798007525,0,0]] : List Vec).getD i (fun _ => 0)⟩
+private def lg : Ledger := ⟨vx1,vx5,fun i => ([vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx26,
+vx0,
+![580381372845,0,10558173849,0],
+![431710600185,0,0,0],
+![0,2163916806,0,0],
+![0,144951488337,0,1273472933],
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+![2355132335189,370566608360,33983688363,738427791],
+![17780971077001,272439444732,89408615868,0],
+vx69,
+![0,377166625382,1572088163,0],
+![24830758742340,233837598933,0,0]] : List Vec).getD i (fun _ => 0)⟩
 private def mn : Menu
-  | none => ![1022333033845,97086085186,15692839743,637495928]
+  | none => vx18
   | some i => match i.val with
-    | 1 => ![379917954009,99919367797,12948702101,451680044]
-    | 3 => ![375235374034,99919367797,12948702101,457173542]
-    | 4 => ![375235374034,99919367797,12948702101,457173542]
-    | 5 => ![1059475219845,96882782456,16262973323,598464461]
-    | 7 => ![1229270945605,97554212014,16962410566,573715494]
-    | 9 => ![1068396928405,96833724106,16399923358,593285694]
-    | 10 => ![1390513517242,97964581339,17282713960,562571674]
-    | 12 => ![1083368437105,109493638151,16629737013,585290669]
-    | 13 => ![1184513961295,112238934185,18182320688,531950155]
-    | 15 => ![1664317006845,98277861519,17527241053,554064234]
-    | 16 => ![2152538727475,191413951536,30717350521,350388918]
-    | 17 => ![1316073455720,96932524446,16477160863,590599134]
-    | 18 => ![1280770081866,96672787591,16246908025,599144209]
+    | 1 => vx59
+    | 3 => ![585363824750,51513496083,11046669505,249721296]
+    | 4 => ![585363824750,51513496083,11046669505,249721296]
+    | 5 => ![1240277826965,87647904617,15551151621,488401361]
+    | 7 => vx18
+    | 9 => vx18
+    | 10 => vx18
+    | 12 => ![1032521267965,87647904617,15947328981,488401361]
+    | 13 => vx18
+    | 15 => ![1624141257966,87830933696,15815019417,483334926]
+    | 16 => ![2271035278582,121684695154,29681063397,399557401]
+    | 17 => ![1211761180966,87647904617,15551151621,488401361]
+    | 18 => vx18
     | _ => fun _ => 0
 private def tickets : List Ticket := [
-⟨50956,99918567348,12947694059,127574842,3058623,88188923,4516796,[64811728, 64811728, 64811728, 64811728, 64811728, 64811728, 58698089, 58698089, 142770874, 142770874, 123159466, 69396316, 69396316, 69396316, 130184903, 69396316, 69396316, 69396316, 130184903, 64783266, 46630904, 104405902, 104405902, 151744844, 183535855],[6217559, 6217559, 6217559, 6217559, 6217559, 6217559, 6884289, 6884289, 2715284, 2715284, 3182328, 5792249, 5792249, 5792249, 2991849, 5792249, 5792249, 5792249, 2991849, 6220483, 8719835, 3780700, 3780700, 2543577, 2073698]⟩,
-⟨50956,99918567348,12947694059,126002473,3102676,87101988,4571730,[64353915, 64353915, 64353915, 64353915, 64353915, 64353915, 58375513, 58375513, 142770874, 142770874, 123159466, 69396316, 69396316, 69396316, 129862327, 69396316, 69396316, 69396316, 129862327, 64783266, 46515361, 104405902, 104405902, 151730904, 183535855],[6264590, 6264590, 6264590, 6264590, 6264590, 6264590, 6921502, 6921502, 2715284, 2715284, 3182328, 5792249, 5792249, 5792249, 2998938, 5792249, 5792249, 5792249, 2998938, 6220483, 8741733, 3780700, 3780700, 2543809, 2073698]⟩,
-⟨50956,99918567348,12947694059,126002473,3102676,87101988,4571730,[64353915, 64353915, 64353915, 64353915, 64353915, 64353915, 58375513, 58375513, 142770874, 142770874, 123159466, 69396316, 69396316, 69396316, 129862327, 69396316, 69396316, 69396316, 129862327, 64783266, 46515361, 104405902, 104405902, 151730904, 183535855],[6264590, 6264590, 6264590, 6264590, 6264590, 6264590, 6921502, 6921502, 2715284, 2715284, 3182328, 5792249, 5792249, 5792249, 2998938, 5792249, 5792249, 5792249, 2998938, 6220483, 8741733, 3780700, 3780700, 2543809, 2073698]⟩,
-⟨51339,96881648534,14510592152,0,0,0,0,[103585750, 103585750, 103585750, 103585750, 103585750, 103585750, 86018335, 86018335, 163880881, 163880881, 141369747, 79657217, 79657217, 79657217, 149588918, 79657217, 79657217, 79657217, 146945235, 74362084, 56416738, 107840380, 107840380, 152925460, 184353092],[3811871, 3811871, 3811871, 3811871, 3811871, 3811871, 4635016, 4635016, 2341346, 2341346, 2746072, 5020834, 5020834, 5020834, 2579503, 5020834, 5020834, 5020834, 2623556, 5391525, 7173659, 3661206, 3661206, 2523903, 2063821]⟩,
-⟨50434,97553428694,13621540216,0,0,0,0,[108040765, 108040765, 108040765, 108040765, 108040765, 108040765, 97715484, 97715484, 168335896, 146945235, 145212809, 81822658, 81822658, 81822658, 153655415, 81822658, 81822658, 81822658, 153655415, 76383579, 60606537, 108565185, 108565185, 153430940, 184698908],[3654234, 3654234, 3654234, 3654234, 3654234, 3654234, 4060184, 4060184, 2267109, 2623556, 2661625, 4884714, 4884714, 4884714, 2511740, 4884714, 4884714, 4884714, 2511740, 5247430, 6664123, 3635988, 3635988, 2515480, 2059641]⟩,
-⟨53259,96832785519,15861795948,0,0,0,0,[104458044, 104458044, 104458044, 104458044, 104458044, 104458044, 86632955, 86632955, 164753175, 164753175, 142122220, 80081211, 80081211, 80081211, 150385140, 80081211, 80081211, 80081211, 150385140, 74757894, 56636889, 107982297, 107982297, 152952020, 184371262],[3778885, 3778885, 3778885, 3778885, 3778885, 3778885, 4598438, 4598438, 2326810, 2326810, 2729537, 4991486, 4991486, 4991486, 2566235, 4991486, 4991486, 4991486, 2566235, 5359996, 7145318, 3656268, 3656268, 2523461, 2063601]⟩,
-⟨49792,97963792619,13758128838,0,0,0,0,[110080914, 110080914, 110080914, 110080914, 110080914, 110080914, 100480809, 100480809, 170376045, 170376045, 146972718, 82814309, 82814309, 82814309, 129133695, 82814309, 82814309, 82814309, 155517644, 77309312, 64585283, 108897106, 108897106, 153910957, 185027304],[3583253, 3583253, 3583253, 3583253, 3583253, 3583253, 3943210, 3943210, 2233112, 2233112, 2623098, 4825698, 4825698, 4825698, 3014949, 4825698, 4825698, 4825698, 2480708, 5183352, 6240821, 3624440, 3624440, 2507481, 2055672]⟩,
-⟨56174,109492857808,16628685079,0,0,0,0,[105921824, 105921824, 105921824, 105921824, 105921824, 105921824, 87664337, 87664337, 166216955, 146945235, 143384932, 80792708, 80792708, 80792708, 151721265, 80792708, 80792708, 80792708, 129133695, 75422095, 57006319, 108220446, 108220446, 152996590, 184401754],[3727957, 3727957, 3727957, 3727957, 3727957, 3727957, 4543309, 4543309, 2302418, 2623556, 2701791, 4946009, 4946009, 4946009, 2543970, 4946009, 4946009, 4946009, 3014949, 5313982, 7097761, 3647983, 3647983, 2522718, 2063233]⟩,
-⟨60565,112238153842,18181256954,0,0,0,0,[115810891, 115810891, 115810891, 115810891, 115810891, 115810891, 94632192, 94632192, 176106022, 176106022, 151915610, 85599468, 85599468, 85599468, 160747913, 85599468, 85599468, 85599468, 160747913, 79909330, 59502134, 109829341, 109829341, 153297699, 184607753],[3388213, 3388213, 3388213, 3388213, 3388213, 3388213, 4191150, 4191150, 2163493, 2163493, 2540731, 4659944, 4659944, 4659944, 2393552, 4659944, 4659944, 4659944, 2393552, 5003383, 6791531, 3592005, 3592005, 2517701, 2060743]⟩,
-⟨42118,98277073788,7982931651,0,0,0,0,[111638410, 111638410, 111638410, 111638410, 111638410, 111638410, 101902477, 101902477, 171933541, 170456466, 148316272, 83571359, 83571359, 83571359, 146945235, 83571359, 83571359, 83571359, 156939312, 78016037, 71341522, 109150502, 109150502, 154726066, 185584949],[3529064, 3529064, 3529064, 3529064, 3529064, 3529064, 3883073, 3883073, 2213920, 2231772, 2600709, 4780643, 4780643, 4780643, 2623556, 4780643, 4780643, 4780643, 2457018, 5134434, 5632131, 3615624, 3615624, 2493899, 2048933]⟩,
-⟨0,191413171193,0,0,0,0,0,[195651848, 195651848, 195651848, 170456466, 195651848, 195651848, 161318943, 146945235, 170456466, 170456466, 202924353, 124407611, 124407611, 124407611, 232805757, 124407611, 124407611, 124407611, 170456466, 116137741, 83388648, 121834893, 122819009, 156179497, 186579290],[1927267, 1927267, 1927267, 2231772, 1927267, 1927267, 2384037, 2623556, 2231772, 2231772, 1839373, 3147359, 3147359, 3147359, 1593142, 3147359, 3147359, 3147359, 2231772, 3379056, 4791517, 3219439, 3191867, 2469679, 2036915]⟩,
-⟨46734,96931739765,11643725614,0,0,0,0,[104950001, 104950001, 104950001, 104950001, 104950001, 104950001, 95797360, 95797360, 165245132, 165245132, 142546601, 80320336, 80320336, 80320336, 150834194, 80320336, 80320336, 80320336, 150834194, 74981123, 62748436, 108062336, 108062336, 153689350, 184875695],[3761769, 3761769, 3761769, 3761769, 3761769, 3761769, 4141321, 4141321, 2318612, 2318612, 2720212, 4974934, 4974934, 4974934, 2558752, 4974934, 4974934, 4974934, 2558752, 5344506, 6429519, 3653484, 3653484, 2511174, 2057505]⟩,
-⟨44896,96671567401,10539585887,0,0,0,0,[103483424, 103483424, 103483424, 103483424, 103483424, 103483424, 94458682, 94458682, 163778555, 146945235, 141281477, 79607480, 79607480, 79607480, 146945235, 79607480, 79607480, 79607480, 146945235, 74315653, 61877307, 107807812, 107807812, 153584252, 184431215],[3816199, 3816199, 3816199, 3816199, 3816199, 3816199, 4199919, 4199919, 2343051, 2623556, 2748012, 5024277, 5024277, 5024277, 2623556, 5024277, 5024277, 5024277, 2623556, 5395223, 6519009, 3662339, 3662339, 2512925, 2062877]⟩,
-⟨45487,97085068911,12210894310,0,0,0,0,[99954325, 99954325, 99954325, 99954325, 99954325, 99954325, 83459627, 83459627, 146945235, 115173298, 138237144, 77892097, 77892097, 77892097, 146274187, 77892097, 77892097, 77892097, 146274187, 72714299, 55500235, 107249568, 107249568, 152814888, 184277446],[3965481, 3965481, 3965481, 3965481, 3965481, 3965481, 4787293, 4787293, 2623556, 3406077, 2814909, 5143013, 5143013, 5143013, 2638302, 5143013, 5143013, 5143013, 2638302, 5522781, 7291642, 3681762, 3681762, 2525746, 2064735]⟩]
+quote90 12055 51512460826 7076422806 162228344 1623394 109372908 2472482 [rt3,rt2,rt6,rt1,rt0,rt463,rt2,rt407,rt6,rt6,rt885,rt6,rt3,rt6,rt0,rt2,rt1,rt0,rt0,rt886,rt593,(89621676,3045734),(168028744,1557156),rt693,rt431] [rt10,rt10,rt10,rt10,rt10,rt10,rt421,rt421,rt887,rt887,rt393,rt159,rt159,rt159,rt393,rt159,rt159,rt159,rt393,rt159,rt594,rt888,rt888,rt693,rt431],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt6,rt381,rt2,rt1,rt2,rt208,rt383,rt202,rt6,rt3,rt535,rt6,rt0,(324579793,731197),rt1,rt1,rt1,rt1,rt0,rt536,rt333,rt694,rt889,rt160,rt231] [rt10,rt10,rt10,rt10,rt10,rt10,rt224,rt224,rt537,rt537,rt197,rt17,rt17,rt17,rt197,rt17,rt17,rt17,rt197,rt17,rt334,rt538,rt538,rt160,rt231],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt2,rt0,rt584,rt0,rt2,rt1,rt0,rt202,rt0,rt0,rt535,rt6,rt0,rt6,rt2,rt2,rt0,rt0,rt0,rt536,rt333,rt694,rt889,rt160,rt231] [rt10,rt10,rt10,rt10,rt10,rt10,rt224,rt224,rt537,rt537,rt197,rt17,rt17,rt17,rt197,rt17,rt17,rt17,rt197,rt17,rt334,rt538,rt538,rt160,rt231],
+quote90 12055 87647116147 5261728299 142671045 1862286 0 0 [rt1,rt2,rt1,rt0,rt0,rt70,rt0,rt33,rt0,rt2,rt377,rt0,rt1,rt0,rt2,rt1,rt539,rt1,rt6,rt284,(48878179,5694954),(90815138,3004398),rt285,rt890,rt891] [rt4,rt4,rt4,rt4,rt4,rt4,rt422,rt422,rt146,rt146,rt695,rt89,rt89,rt89,rt695,rt89,rt89,rt89,rt695,rt89,(128654712,2075339),rt54,rt54,rt890,rt891],
+quote90 12055 87647116147 5491487033 138593452 1923690 0 0 [rt0,rt1,rt0,rt0,rt2,rt70,rt1,rt33,rt2,rt0,rt377,rt1,rt1,rt0,rt0,rt1,rt539,rt2,rt3,rt284,rt213,rt335,rt285,rt54,rt161] [rt4,rt4,rt4,rt4,rt4,rt4,rt44,rt44,rt146,rt146,rt95,rt30,rt30,rt30,rt95,rt30,rt30,rt30,rt95,rt30,rt214,rt54,rt54,rt54,rt161],
+quote90 12055 87647116147 5228262489 138593452 1923690 0 0 [rt2,rt0,rt0,rt3,rt0,rt1,rt1,rt33,rt0,rt6,rt377,rt6,rt2,rt6,rt0,rt2,rt539,rt1,rt0,rt284,rt213,rt335,rt285,rt54,rt161] [rt4,rt4,rt4,rt4,rt4,rt4,rt44,rt44,rt146,rt146,rt95,rt30,rt30,rt30,rt95,rt30,rt30,rt30,rt95,rt30,rt214,rt54,rt54,rt54,rt161],
+quote90 12055 87647116147 5608877208 138593452 1923690 0 0 [rt0,rt1,rt6,rt2,rt2,rt0,rt1,rt33,rt6,rt0,rt377,rt0,rt0,rt6,rt0,rt2,rt0,rt0,rt0,rt284,rt213,rt335,rt285,rt54,rt161] [rt4,rt4,rt4,rt4,rt4,rt4,rt44,rt44,rt146,rt146,rt95,rt30,rt30,rt30,rt95,rt30,rt30,rt30,rt95,rt30,rt214,rt54,rt54,rt54,rt161],
+quote90 12055 87647116147 5070796571 138593452 1923690 0 0 [rt12,rt2,rt12,rt2,rt1,rt3,rt2,rt409,rt2,rt3,rt3,rt0,rt12,rt0,rt16,rt0,rt32,rt12,rt12,(69751277,3947332),rt213,rt335,(169759618,1537390),rt54,rt161] [rt4,rt4,rt4,rt4,rt4,rt4,rt44,rt44,(157520212,1677159),(158715518,1663509),rt95,rt30,rt30,rt30,rt12,rt30,rt30,rt30,rt95,rt30,rt214,rt892,rt892,rt54,rt161],
+quote90 12055 87647116147 5679027299 138593452 1923690 0 0 [rt0,rt1,rt6,rt1,rt1,rt0,rt0,rt33,rt0,rt3,rt377,rt6,rt0,rt6,rt3,rt1,rt539,rt1,rt0,rt284,rt213,rt335,rt285,rt54,rt161] [rt4,rt4,rt4,rt4,rt4,rt4,rt44,rt44,rt146,rt146,rt95,rt30,rt30,rt30,rt95,rt30,rt30,rt30,rt95,rt30,rt214,rt54,rt54,rt54,rt161],
+quote90 12055 87830146096 4965497717 145091848 1825832 0 0 [rt0,rt0,rt0,rt2,rt1,rt1,rt1,rt893,rt0,rt2,(134557075,1984473),rt2,rt6,rt0,(235474901,1076706),rt3,(191110057,1358372),rt0,rt0,(69403093,3969004),(52835536,5256267),(92362975,2950788),(169609777,1539101),rt894,rt895] [rt198,rt198,rt198,rt198,rt198,rt198,rt696,rt696,(157923243,1672557),rt3,rt697,rt215,rt215,rt215,rt697,rt215,rt215,rt215,rt697,rt215,(139071069,1916497),rt896,rt896,rt894,rt895],
+quote90 1413 121683910002 4958077 250671290 990891 0 0 [rt2,rt1,rt41,rt1,rt0,rt0,rt2,(203294901,1258429),rt6,rt2,rt1,rt2,rt0,rt41,rt0,rt0,rt0,rt0,rt1,(105892682,2555462),(59504546,4654043),(94971419,2861988),(185313111,1406384),rt897,rt898] [rt286,rt286,rt286,rt286,rt286,rt286,rt899,rt899,(240953447,1045768),rt2,rt698,rt336,rt336,rt336,rt698,rt336,rt336,rt336,rt698,rt336,(156624907,1687383),rt900,rt900,rt897,rt898],
+quote90 12055 87647116147 5438108411 142671045 1862286 0 0 [rt0,rt0,rt0,rt0,rt2,rt0,rt2,rt33,rt0,rt0,rt377,rt2,rt0,rt1,rt3,rt0,rt539,rt1,rt0,rt284,(48584195,5729854),(90700152,3008381),rt285,rt901,rt902] [rt4,rt4,rt4,rt4,rt4,rt4,rt423,rt423,rt146,rt146,rt699,rt89,rt89,rt89,rt699,rt89,rt89,rt89,rt699,rt89,(127880900,2090197),rt54,rt54,rt901,rt902],
+quote90 12055 87647116147 5679027299 138593452 1923690 0 0 [rt0,rt0,rt41,rt0,rt2,rt1,rt1,rt33,rt41,rt3,rt377,rt6,rt3,rt2,rt0,rt0,rt0,rt3,rt0,rt284,rt213,rt335,rt285,rt54,rt161] [rt4,rt4,rt4,rt4,rt4,rt4,rt44,rt44,rt146,rt146,rt95,rt30,rt30,rt30,rt95,rt30,rt30,rt30,rt95,rt30,rt214,rt54,rt54,rt54,rt161],
+quote90 12055 87647116147 5679027299 138593452 1923690 0 0 [rt3,rt3,rt1,rt1,rt32,rt12,rt0,rt33,rt0,rt1,rt12,rt2,rt3,rt0,rt1,rt0,rt0,rt1,rt0,rt284,rt213,rt335,rt285,rt54,rt161] [rt4,rt4,rt4,rt4,rt4,rt4,rt44,rt44,rt146,rt146,rt95,rt30,rt30,rt30,rt95,rt30,rt30,rt30,rt95,rt30,rt214,rt54,rt54,rt54,rt161]]
 private theorem success : checkAll p_31_3_1_0_0 lg mn introIndices startCap tickets = true := by decide +kernel
-private theorem amount : price p_31_3_1_0_0 lg mn ≤ 97228445152636965 := by decide +kernel
-theorem cert : Cert p_31_3_1_0_0 ![5000000000000,1490000000000,0,0] 97228445152636965 := approve _ lg mn tickets _ success amount
-theorem total : totalFee p_31_3_1_0_0 97228445152636965 ≤ 99503570599659023 := by decide +kernel
+private theorem amount : price p_31_3_1_0_0 lg mn ≤ 84005884771798314 := by decide +kernel
+theorem cert : Cert p_31_3_1_0_0 vx1 84005884771798314 := approve _ lg mn tickets _ success amount
+theorem total : totalFee p_31_3_1_0_0 84005884771798314 ≤ 86836031145777730 := by decide +kernel
 end p_31_3_1_0_0_v
 
 namespace p_31_3_3_0_0_v
-private def lg : Ledger := ⟨![5000000000000,1490000000000,0,0],![165474995212,0,0,445609500],fun i => ([![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![194749918049,52830823890,0,474735119],
-![0,0,0,0],
-![376692578782,0,8226853465,0],
-![0,0,0,0],
-![680608750287,98193058559,0,0],
-![92319944049,0,0,693448572],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,9632653146,0,281390611],
-![0,152582218519,78452178580,471224047],
-![7066471756426,283828114504,0,1051753704],
-![42016374987136,0,0,0],
-![0,690605812145,46608643297,0],
-![39148176997450,240363280252,17706901970,0]] : List Vec).getD i (fun _ => 0)⟩
+private def lg : Ledger := ⟨vx1,vx3,fun i => ([vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx49,
+vx0,
+![1233040152786,0,11830899597,0],
+![0,132036614520,0,0],
+vx0,
+![0,0,0,1019346837],
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+![2355132335189,370566608360,32657780665,759342426],
+![17780971077000,272439444732,90568431484,0],
+vx69,
+![0,377166625382,1738180245,0],
+![24830758742341,223213452432,0,0]] : List Vec).getD i (fun _ => 0)⟩
 private def mn : Menu
-  | none => ![699468148021,87339327437,14188184353,702714364]
+  | none => ![764002902488,77543387789,14326504495,532028672]
   | some i => match i.val with
-    | 1 => ![379918035609,93840676566,14309316413,451680044]
-    | 3 => ![375235374033,94381851874,14188184353,457173548]
-    | 4 => ![375235374033,94381851874,14188184353,457173548]
-    | 5 => ![730001695201,95528379027,14807535828,660524520]
-    | 7 => ![1123907066925,86794025072,15984582244,610240246]
-    | 9 => ![739738195821,85361756805,18369453064,651675372]
-    | 10 => ![1112690993821,86975248736,16108504438,604998768]
-    | 12 => ![759521631051,115402925787,15406325083,634700689]
-    | 13 => ![825490854821,118745639172,16789688535,581298395]
-    | 15 => ![1215816235441,94045003782,19711735482,489100616]
-    | 16 => ![1601278747643,112218167399,26761673083,350388918]
-    | 17 => ![1046110539079,85050229000,14763135131,662768521]
-    | 18 => ![1018215834301,84777794210,14504758413,675827838]
+    | 1 => ![635935335964,51513247379,12004901770,249721244]
+    | 3 => ![585363824750,51513496085,11046669345,249721296]
+    | 4 => ![585363824750,51513496085,11046669345,249721296]
+    | 5 => ![888100506877,77543387789,14326504495,532028672]
+    | 7 => vx33
+    | 9 => vx33
+    | 10 => vx33
+    | 12 => vx33
+    | 13 => ![760936716008,77543387789,14326504495,532028672]
+    | 15 => ![1266050518878,78077086001,14980594152,519469887]
+    | 16 => ![1776371819588,106278521525,25912336553,456122507]
+    | 17 => ![940742580877,77543387789,14326504495,532028672]
+    | 18 => vx33
     | _ => fun _ => 0
 private def tickets : List Ticket := [
-⟨50956,93839887482,14308308382,127574842,3058623,88188923,4516796,[70464195, 70464195, 70464195, 70464195, 70464195, 70464195, 50988067, 50988067, 143542433, 143542433, 123825028, 69568695, 69568695, 69568695, 130184903, 69568695, 69568695, 69568695, 130184903, 65133359, 46630904, 104460516, 104651048, 151744844, 183545392],[5702015, 5702015, 5702015, 5702015, 5702015, 5702015, 7957963, 7957963, 2698330, 2698330, 3163681, 5776593, 5776593, 5776593, 2991849, 5776593, 5776593, 5776593, 2991849, 6184518, 8719835, 3778799, 3772170, 2543577, 2073582]⟩,
-⟨50956,94381058026,14187176095,126002473,3102676,87101988,4571730,[69859219, 69859219, 69859219, 69859219, 69859219, 69859219, 50665491, 50665491, 142770890, 142770890, 123159466, 69396316, 69396316, 69396316, 129862327, 69396316, 69396316, 69396316, 129862327, 64783266, 46515361, 104405902, 104525523, 151730904, 183535855],[5750205, 5750205, 5750205, 5750205, 5750205, 5750205, 8008822, 8008822, 2715284, 2715284, 3182328, 5792249, 5792249, 5792249, 2998938, 5792249, 5792249, 5792249, 2998938, 6220483, 8741733, 3780700, 3776538, 2543809, 2073698]⟩,
-⟨50956,94381058026,14187176095,126002473,3102676,87101988,4571730,[69859219, 69859219, 69859219, 69859219, 69859219, 69859219, 50665491, 50665491, 142770890, 142770890, 123159466, 69396316, 69396316, 69396316, 129862327, 69396316, 69396316, 69396316, 129862327, 64783266, 46515361, 104405902, 104525523, 151730904, 183535855],[5750205, 5750205, 5750205, 5750205, 5750205, 5750205, 8008822, 8008822, 2715284, 2715284, 3182328, 5792249, 5792249, 5792249, 2998938, 5792249, 5792249, 5792249, 2998938, 6220483, 8741733, 3780700, 3776538, 2543809, 2073698]⟩,
-⟨51339,95527598684,14806520180,0,0,0,0,[94315462, 94315462, 94315462, 94315462, 94315462, 94315462, 63705676, 63705676, 146715803, 146715803, 126562496, 71313812, 71313812, 71313812, 133920780, 71313812, 71313812, 71313812, 129133695, 66573299, 51186222, 105167338, 105167338, 152294422, 183921377],[4207158, 4207158, 4207158, 4207158, 4207158, 4207158, 6331182, 6331182, 2628598, 2628598, 3086986, 5634338, 5634338, 5634338, 2909757, 5634338, 5634338, 5634338, 3014949, 6048653, 7926721, 3754207, 3754207, 2534419, 2069038]⟩,
-⟨50434,86793243373,15983572096,0,0,0,0,[101812575, 101812575, 101812575, 101812575, 101812575, 101812575, 90841620, 90841620, 154212916, 146945235, 133029785, 74957920, 74957920, 74957920, 140764075, 74957920, 74957920, 74957920, 140764075, 69975168, 60906041, 106387075, 106387075, 153467073, 184723628],[3886876, 3886876, 3886876, 3886876, 3886876, 3886876, 4382727, 4382727, 2502450, 2623556, 2929336, 5346112, 5346112, 5346112, 2759381, 5346112, 5346112, 5346112, 2759381, 5740969, 6629571, 3711770, 3711770, 2514878, 2059343]⟩,
-⟨53259,85360747159,18368428964,0,0,0,0,[95573396, 95573396, 95573396, 95573396, 95573396, 95573396, 64376412, 64376412, 169403176, 169403176, 137213373, 76723209, 76723209, 76723209, 143573248, 76723209, 76723209, 76723209, 143573248, 76723209, 51426473, 105724705, 105724705, 152323407, 183941207],[4150794, 4150794, 4150794, 4150794, 4150794, 4150794, 6262278, 6262278, 2249324, 2249324, 2837405, 5223921, 5223921, 5223921, 2697652, 5223921, 5223921, 5223921, 2697652, 5223921, 7888842, 3734815, 3734815, 2533936, 2068799]⟩,
-⟨49792,86974466854,16107490849,0,0,0,0,[102601887, 102601887, 102601887, 102601887, 102601887, 102601887, 90068941, 90068941, 155002227, 155002227, 133710675, 75341579, 75341579, 75341579, 141484552, 75341579, 75341579, 75341579, 141484552, 70333324, 60629275, 106515492, 106515492, 153433683, 184700785],[3853488, 3853488, 3853488, 3853488, 3853488, 3853488, 4421779, 4421779, 2489297, 2489297, 2914374, 5319555, 5319555, 5319555, 2743550, 5319555, 5319555, 5319555, 2743550, 5712440, 6661499, 3707302, 3707302, 2515435, 2059619]⟩,
-⟨56174,115402145444,15405273279,0,0,0,0,[98129408, 98129408, 98129408, 98129408, 98129408, 98129408, 65739290, 65739290, 150529749, 150529749, 129852548, 73167650, 73167650, 73167650, 137402115, 73167650, 73167650, 73167650, 137402115, 68303904, 51914642, 105787845, 105787845, 152382302, 183981499],[4042675, 4042675, 4042675, 4042675, 4042675, 4042675, 6124403, 6124403, 2563825, 2563825, 2999152, 5486669, 5486669, 5486669, 2833258, 5486669, 5486669, 5486669, 2833258, 5891469, 7811875, 3732619, 3732619, 2532954, 2068312]⟩,
-⟨60565,118744858829,16788625166,0,0,0,0,[106652563, 106652563, 106652563, 106652563, 106652563, 106652563, 70283876, 70283876, 159340981, 159340981, 137453446, 77450509, 77450509, 77450509, 145444926, 77450509, 77450509, 77450509, 145444926, 72302065, 53542466, 107221382, 107221382, 152578692, 184115856],[3702533, 3702533, 3702533, 3702533, 3702533, 3702533, 5716379, 5716379, 2416997, 2416997, 2832130, 5173579, 5173579, 5173579, 2656524, 5173579, 5173579, 5173579, 2656524, 5555618, 7569056, 3682742, 3682742, 2529682, 2066688]⟩,
-⟨42118,94044216150,8901140850,0,0,0,0,[125552405, 125552405, 125552405, 125552405, 125552405, 125552405, 97173191, 97173191, 177952745, 177952745, 153508649, 86497094, 86497094, 86497094, 146945235, 86497094, 86497094, 86497094, 162433571, 80747287, 63173945, 110249410, 110249410, 153740686, 184910816],[3115286, 3115286, 3115286, 3115286, 3115286, 3115286, 4083123, 4083123, 2141174, 2141174, 2514185, 4606523, 4606523, 4606523, 2623556, 4606523, 4606523, 4606523, 2365463, 4948713, 6385807, 3577390, 3577390, 2510319, 2057080]⟩,
-⟨0,112217383443,0,0,0,0,0,[170456466, 170456466, 170456466, 170456466, 170456466, 170456466, 123727517, 123727517, 170456466, 146945235, 192244570, 108323526, 108323526, 108323526, 202924353, 108323526, 108323526, 108323526, 170456466, 101122829, 72685434, 116775777, 117555045, 154888203, 185695872],[2231772, 2231772, 2231772, 2231772, 2231772, 2231772, 3166413, 3166413, 2231772, 2623556, 1968446, 3644396, 3644396, 3644396, 1839373, 3644396, 3644396, 3644396, 2231772, 3916053, 5525080, 3361180, 3339347, 2491197, 2047592]⟩,
-⟨46734,85049436807,14205024587,0,0,0,0,[94032657, 94032657, 94032657, 94032657, 94032657, 94032657, 85482257, 85482257, 146432998, 146432998, 126318537, 71176350, 71176350, 71176350, 133662639, 71176350, 71176350, 71176350, 133662639, 66444974, 58986371, 105021934, 105021934, 153235474, 184174689],[4221451, 4221451, 4221451, 4221451, 4221451, 4221451, 4666919, 4666919, 2634812, 2634812, 3093821, 5645288, 5645288, 5645288, 2915429, 5645288, 5645288, 5645288, 2915429, 6060309, 6851031, 3759266, 3759266, 2518737, 2065977]⟩,
-⟨44896,84776549462,13091181356,0,0,0,0,[92386944, 92386944, 92386944, 92386944, 92386944, 92386944, 83560597, 83560597, 144787285, 129133695, 124898884, 70376421, 70376421, 70376421, 132160447, 70376421, 70376421, 70376421, 132160447, 65698220, 58298053, 104405902, 104405902, 153152432, 183887604],[4304626, 4304626, 4304626, 4304626, 4304626, 4304626, 4781284, 4781284, 2670975, 3014949, 3133595, 5709007, 5709007, 5709007, 2948438, 5709007, 5709007, 5709007, 2948438, 6128133, 6931474, 3780700, 3780700, 2520121, 2069447]⟩,
-⟨45487,87338547094,14187179416,0,0,0,0,[90370549, 90370549, 90370549, 90370549, 90370549, 90370549, 61602229, 61602229, 142770890, 115173298, 123159466, 69396316, 69396316, 69396316, 130319900, 69396316, 69396316, 69396316, 130319900, 64783266, 50432789, 104525523, 104525523, 152203524, 183535855],[4406535, 4406535, 4406535, 4406535, 4406535, 4406535, 6549256, 6549256, 2715284, 3406077, 3182328, 5792249, 5792249, 5792249, 2988883, 5792249, 5792249, 5792249, 2988883, 6220483, 8045510, 3776538, 3776538, 2535934, 2073698]⟩]
+quote90 12055 51512460826 7076422806 162228344 1623394 109372908 2472482 [rt0,rt0,rt2,rt465,rt325,rt308,rt410,rt572,rt6,rt2,rt885,rt6,rt0,rt6,rt1,rt2,rt0,rt0,rt0,rt886,rt593,(89621676,3045734),(167840645,1559304),rt693,rt431] [rt11,rt11,rt11,rt11,rt11,rt11,rt497,rt497,(149563667,1768020),(149563667,1768020),rt393,rt159,rt159,rt159,rt393,rt159,rt159,rt159,rt393,rt159,rt594,(118090229,2278178),(118090229,2278178),rt693,rt431],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt6,rt2,rt2,rt136,rt137,rt138,rt191,rt326,rt2,rt1,rt535,rt6,rt0,rt6,rt2,rt0,rt1,rt0,rt0,rt536,rt333,rt694,(166755444,1571697),rt160,rt231] [rt11,rt11,rt11,rt11,rt11,rt11,rt279,rt279,rt595,rt595,rt197,rt17,rt17,rt17,rt197,rt17,rt17,rt17,rt197,rt17,rt334,rt903,rt903,rt160,rt231],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt6,rt0,rt225,rt136,rt137,rt138,rt191,rt326,rt2,rt2,rt535,rt2,rt0,rt6,rt0,rt0,rt0,rt3,rt2,rt536,rt333,rt694,(166755444,1571697),rt160,rt231] [rt11,rt11,rt11,rt11,rt11,rt11,rt279,rt279,rt595,rt3,rt197,rt17,rt17,rt17,rt197,rt17,rt17,rt17,rt197,rt17,rt334,rt903,rt903,rt160,rt231],
+quote90 12055 77542600340 5715895589 119208089 2256715 0 0 [rt2,rt0,rt0,rt2,rt2,rt309,rt0,rt36,rt0,rt0,rt394,rt0,rt3,rt3,rt0,rt1,rt477,rt0,rt2,rt253,(48162144,5779958),(90535076,3014098),rt478,(119536432,2250411),(132350798,2017697)] [rt5,rt5,rt5,rt5,rt5,rt5,rt499,rt499,rt185,rt185,rt700,rt50,rt50,rt50,rt700,rt50,rt50,rt50,rt700,rt50,(126769999,2111526),rt162,rt162,(119536432,2250411),(132350798,2017697)],
+quote90 12055 77542600340 5920516119 96404311 2820451 0 0 [rt2,rt0,rt0,rt3,rt0,rt49,rt0,rt36,rt2,rt2,rt394,rt2,rt0,rt0,rt0,rt2,rt477,rt2,rt2,rt253,rt432,rt782,rt478,rt162,rt433] [rt5,rt5,rt5,rt5,rt5,rt5,rt93,rt93,rt185,rt185,rt163,rt46,rt46,rt46,rt163,rt46,rt46,rt46,rt163,rt46,rt434,rt162,rt162,rt162,rt433],
+quote90 12055 77542600340 5686091317 96404311 2820451 0 0 [rt1,rt0,rt2,rt250,rt126,rt49,rt0,rt36,rt41,rt1,rt3,rt41,rt0,rt2,(233548215,1087586),rt1,rt0,rt0,rt0,rt253,rt432,rt782,rt478,rt162,rt433] [rt5,rt5,rt5,rt5,rt5,rt5,rt93,rt93,rt185,rt1,rt163,rt46,rt46,rt46,rt163,rt46,rt46,rt46,rt163,rt46,rt434,rt162,rt162,rt162,rt433],
+quote90 12055 77542600340 6025062481 96404311 2820451 0 0 [rt2,rt2,rt2,rt0,rt0,rt49,rt53,rt36,rt2,rt2,rt394,rt6,rt2,rt41,(233548215,1087586),rt3,rt477,rt0,rt0,rt253,rt432,rt782,rt478,rt162,rt433] [rt5,rt5,rt5,rt5,rt5,rt5,rt93,rt93,rt1,rt185,rt163,rt46,rt46,rt46,rt163,rt46,rt46,rt46,rt163,rt46,rt434,rt162,rt162,rt162,rt433],
+quote90 12055 77542600340 5545853952 96404311 2820451 0 0 [rt3,rt3,rt3,rt1,rt0,rt12,rt0,rt36,rt2,rt32,rt16,rt0,rt32,rt0,rt12,rt0,rt3,rt3,rt3,rt253,rt432,rt782,rt478,rt162,rt433] [rt5,rt5,rt5,rt5,rt5,rt5,rt93,rt93,rt1,rt185,rt12,rt46,rt46,rt46,rt163,rt46,rt46,rt46,rt163,rt46,rt434,rt162,rt162,rt162,rt433],
+quote90 12055 77542600340 6087537359 102139133 2654208 0 0 [rt0,rt1,rt2,rt2,rt126,rt374,rt53,rt36,rt6,rt0,rt3,rt2,rt0,rt6,rt0,rt0,rt0,rt3,rt1,rt253,(46851177,5947090),(90022319,3031858),rt478,(119157868,2257679),(132091808,2021597)] [rt5,rt5,rt5,rt5,rt5,rt5,rt500,rt500,rt185,rt185,rt701,rt337,rt337,rt337,rt701,rt337,rt337,rt337,rt701,rt337,(123319339,2177779),rt162,rt162,(119157868,2257679),(132091808,2021597)],
+quote90 12055 78076300108 5434260628 137436572 1941111 0 0 [rt2,rt0,rt2,rt0,rt0,(172190668,1515069),rt3,(102606756,2640653),rt3,rt2,(136793304,1950798),rt2,rt0,rt1,rt2,rt2,(194286149,1332066),rt2,rt0,(70556516,3902549),(52058537,5337927),(92059069,2961314),(169918054,1535581),(120661585,2228808),(133120553,2006105)] [rt254,rt254,rt254,rt254,rt254,rt254,rt904,rt904,(160547814,1642585),rt1,rt702,rt338,rt338,rt338,rt702,rt338,rt338,rt338,rt702,rt338,(137025892,1947295),(119551864,2250114),(119551864,2250114),(120661585,2228808),(133120553,2006105)],
+quote90 12055 106277732654 904814470 202924386 1260521 0 0 [rt0,rt2,rt12,rt2,rt6,rt0,rt1,rt1,rt2,rt0,rt1,rt1,rt0,rt3,rt2,rt1,rt2,rt1,rt1,(99324259,2735807),(57319582,4836457),(94116816,2890044),(182298283,1431354),(122180806,2199638),(134159904,1990454)] [rt435,rt435,rt1,rt435,rt435,rt435,rt905,rt905,rt1,rt2,rt1,rt339,rt339,rt339,rt0,rt339,rt339,rt339,rt3,rt339,(150873752,1753059),(128262416,2082871),(128262416,2082871),(122180806,2199638),(134159904,1990454)],
+quote90 12055 77542600340 5872977722 126274145 2121046 0 0 [rt0,rt3,rt6,rt312,rt2,rt411,rt53,rt36,rt0,rt2,rt394,rt0,rt1,rt0,rt2,rt0,rt477,rt2,rt3,rt253,(48704846,5715531),(90747343,3006746),rt478,(119693147,2247402),(132458012,2016082)] [rt5,rt5,rt5,rt5,rt5,rt5,rt501,rt501,rt185,rt185,rt703,rt50,rt50,rt50,rt703,rt50,rt50,rt50,rt703,rt50,(128198473,2084099),rt162,rt162,(119693147,2247402),(132458012,2016082)],
+quote90 12055 77542600340 6087537359 96404311 2820451 0 0 [rt0,rt2,rt2,rt250,rt126,rt49,rt53,rt36,rt6,rt0,rt394,rt2,rt1,rt6,rt2,rt2,rt0,rt2,rt0,rt253,rt432,rt782,rt478,rt162,rt433] [rt5,rt5,rt5,rt5,rt5,rt5,rt93,rt93,rt185,rt3,rt163,rt46,rt46,rt46,rt163,rt46,rt46,rt46,rt163,rt46,rt434,rt162,rt162,rt162,rt433],
+quote90 12055 77542600340 6087537359 102550706 2642277 0 0 [rt12,rt3,rt12,rt52,rt1,rt12,rt3,rt36,rt0,rt0,rt32,rt0,rt1,rt0,rt1,rt2,rt477,rt0,rt2,rt253,(46882788,5942984),(90034683,3031430),rt478,(119166996,2257504),(132098053,2021503)] [rt5,rt5,rt5,rt5,rt5,rt5,rt829,rt829,rt185,rt185,(124573760,2153694),rt596,rt596,rt596,(124573760,2153694),rt596,rt596,rt596,(124573760,2153694),rt596,(123402542,2176181),rt162,rt162,(119166996,2257504),(132098053,2021503)]]
 private theorem success : checkAll p_31_3_3_0_0 lg mn introIndices startCap tickets = true := by decide +kernel
-private theorem amount : price p_31_3_3_0_0 lg mn ≤ 94332812608792584 := by decide +kernel
-theorem cert : Cert p_31_3_3_0_0 ![5000000000000,1490000000000,0,0] 94332812608792584 := approve _ lg mn tickets _ success amount
-theorem total : totalFee p_31_3_3_0_0 94332812608792584 ≤ 96607938055814642 := by decide +kernel
+private theorem amount : price p_31_3_3_0_0 lg mn ≤ 78700230768398191 := by decide +kernel
+theorem cert : Cert p_31_3_3_0_0 vx1 78700230768398191 := approve _ lg mn tickets _ success amount
+theorem total : totalFee p_31_3_3_0_0 78700230768398191 ≤ 81530377142377607 := by decide +kernel
 end p_31_3_3_0_0_v
 
 namespace p_31_8_0_0_0_v
-private def lg : Ledger := ⟨![5000000000000,1490000000000,0,0],![495974260272,0,383637353,442378947],fun i => ([![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![59159716400,20254677523,0,182573633],
-![0,0,0,0],
-![525611502717,0,9970790731,0],
-![0,5246431923,0,0],
-![0,0,0,0],
-![0,77710497852,0,919928132],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,8607480542,0,300865561],
-![233569003416,221934291208,2613630178,1710318512],
-![6641314011986,243364388707,70157409811,0],
-![42637064435148,0,0,0],
-![0,687761608089,53317605377,0],
-![39148176997450,239947842797,18099369801,0]] : List Vec).getD i (fun _ => 0)⟩
+private def lg : Ledger := ⟨vx1,vx10,fun i => ([vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx9,
+vx0,
+![508590161004,0,9450389899,0],
+![0,119801322290,0,0],
+vx0,
+vx57,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+![2568153850957,422068447690,40458669205,0],
+![17256144161000,272151105213,84505508428,696534666],
+vx0,
+![18753295401306,600498258351,221218,0],
+![24447458199695,0,0,0]] : List Vec).getD i (fun _ => 0)⟩
 private def mn : Menu
-  | none => ![1567803663203,108760810208,19828042293,504970123]
+  | none => ![1338519965038,95737736321,16617081460,456013698]
   | some i => match i.val with
-    | 1 => ![379918035611,109993400448,10693793095,451680090]
-    | 3 => ![375235368612,110232297346,10640318294,457173596]
-    | 4 => ![375235368612,110232297346,10640318294,457173596]
-    | 5 => ![1387025989818,106107214450,17541746018,581225388]
-    | 7 => ![1516963990883,106904294380,18434749381,524878073]
-    | 9 => ![1393648436423,106070869429,17625500238,578072733]
-    | 10 => ![1638928910693,107416151645,18818888341,514115583]
-    | 12 => ![1399906775633,106133742489,17704647608,575092813]
-    | 13 => ![1537567823883,108251286586,19445649463,516809708]
-    | 15 => ![2730896787175,104904250581,15703720108,628849103]
-    | 16 => ![3192562375373,239932822608,44497032395,411899006]
-    | 17 => ![2124712006883,106355615418,17983133227,538202209]
-    | 18 => ![2074241134883,106191856835,17777591059,545353559]
+    | 1 => ![635935335965,51513249772,12004901818,249721230]
+    | 3 => ![585363821985,51513468655,11046669345,249721316]
+    | 4 => ![585363821985,51513468655,11046669345,249721316]
+    | 5 => ![1582229779038,95737736321,16617081675,456013698]
+    | 7 => vx7
+    | 9 => vx7
+    | 10 => vx7
+    | 12 => ![1338519965038,95737736321,17742281973,456013698]
+    | 13 => vx7
+    | 15 => ![1963380459039,95737736321,16617081675,456013698]
+    | 16 => ![2624527525038,133524096434,35287846477,363763668]
+    | 17 => ![1472091219039,95737736321,16617081675,456013698]
+    | 18 => vx7
     | _ => fun _ => 0
 private def tickets : List Ticket := [
-⟨50956,109992597863,10692785015,127574842,3058623,88188923,4516796,[70556801, 70556801, 70556801, 70556801, 70556801, 70556801, 64403580, 64403580, 117662587, 117662587, 100624369, 65164701, 65164701, 65164701, 100624369, 65164701, 65164701, 65164701, 100624369, 60832943, 41806058, 97221142, 97221942, 151744844, 183545392],[5694639, 5694639, 5694639, 5694639, 5694639, 5694639, 6259487, 6259487, 3336334, 3336334, 3937138, 6181298, 6181298, 6181298, 3937138, 6181298, 6181298, 6181298, 3937138, 6638004, 9747562, 4081095, 4081061, 2543577, 2073582]⟩,
-⟨50956,110231502110,10639310157,126002473,3102676,87101988,4571730,[70179605, 70179605, 70179605, 70179605, 70179605, 70179605, 64092679, 64092679, 117285390, 117285390, 100301793, 64999144, 64999144, 64999144, 100301793, 64999144, 64999144, 64999144, 100301793, 60678392, 41690515, 97166528, 97166528, 151730904, 183535855],[5724685, 5724685, 5724685, 5724685, 5724685, 5724685, 6291426, 6291426, 3346902, 3346902, 3950783, 6198306, 6198306, 6198306, 3950783, 6198306, 6198306, 6198306, 3950783, 6655833, 9775617, 4083405, 4083405, 2543809, 2073698]⟩,
-⟨50956,110231502110,10639310157,126002473,3102676,87101988,4571730,[70179605, 70179605, 70179605, 70179605, 70179605, 70179605, 64092679, 64092679, 117285390, 117285390, 100301793, 64999144, 64999144, 64999144, 100301793, 64999144, 64999144, 64999144, 100301793, 60678392, 41690515, 97166528, 97166528, 151730904, 183535855],[5724685, 5724685, 5724685, 5724685, 5724685, 5724685, 6291426, 6291426, 3346902, 3346902, 3950783, 6198306, 6198306, 6198306, 3950783, 6198306, 6198306, 6198306, 3950783, 6655833, 9775617, 4083405, 4083405, 2543809, 2073698]⟩,
-⟨51339,106106160840,12494572037,0,0,0,0,[111730786, 111730786, 111730786, 111730786, 111730786, 111730786, 99627011, 99627011, 158836571, 158836571, 135836125, 85178062, 85178062, 85178062, 129133695, 85178062, 85178062, 85178062, 115173298, 79515936, 54418550, 103182721, 103920715, 153266483, 184586397],[3525850, 3525850, 3525850, 3525850, 3525850, 3525850, 3979326, 3979326, 2425402, 2425402, 2867669, 4685023, 4685023, 4685023, 3014949, 4685023, 4685023, 4685023, 3406077, 5030613, 7443924, 3828919, 3797702, 2518221, 2061001]⟩,
-⟨50434,106903511253,11569048328,0,0,0,0,[117418705, 117418705, 117418705, 117418705, 117418705, 117418705, 107178689, 107178689, 146945235, 169303611, 144787478, 87942778, 87942778, 87942778, 144787478, 87942778, 87942778, 87942778, 144787478, 82096871, 57624834, 104698243, 104846107, 153653306, 184851037],[3343167, 3343167, 3343167, 3343167, 3343167, 3343167, 3684228, 3684228, 2623556, 2250983, 2670971, 4529236, 4529236, 4529236, 2670971, 4529236, 4529236, 4529236, 2670971, 4868395, 7018139, 3770528, 3765384, 2511775, 2057803]⟩,
-⟨53259,106069891178,13843494292,0,0,0,0,[112264250, 112264250, 112264250, 112264250, 112264250, 112264250, 100083226, 100083226, 159370035, 159370035, 136292341, 85437362, 85437362, 85437362, 136292341, 85437362, 85437362, 85437362, 115173298, 79757999, 54581962, 103259961, 104007507, 153286198, 184599885],[3507289, 3507289, 3507289, 3507289, 3507289, 3507289, 3960028, 3960028, 2416513, 2416513, 2857644, 4669591, 4669591, 4669591, 2857644, 4669591, 4669591, 4669591, 3406077, 5013858, 7420583, 3825652, 3794561, 2517892, 2060838]⟩,
-⟨49792,107415363509,11737517013,0,0,0,0,[119865450, 119865450, 119865450, 119865450, 119865450, 119865450, 109412055, 109412055, 170456466, 179128402, 153189583, 89132063, 89132063, 89132063, 153189583, 89132063, 89132063, 89132063, 153189583, 83207099, 60634382, 105244178, 105244178, 154016395, 185099438],[3274617, 3274617, 3274617, 3274617, 3274617, 3274617, 3606524, 3606524, 2231772, 2126965, 2519502, 4469129, 4469129, 4469129, 2519502, 4469129, 4469129, 4469129, 2519502, 4802321, 6660910, 3751534, 3751534, 2505724, 2054801]⟩,
-⟨56174,106132951327,17324293330,0,0,0,0,[112768376, 112768376, 112768376, 112768376, 112768376, 112768376, 100514352, 100514352, 159874161, 159874161, 136723466, 85682401, 85682401, 85682401, 136723466, 85682401, 85682401, 85682401, 136723466, 79986750, 54736387, 103332954, 104089525, 153304829, 184612631],[3489750, 3489750, 3489750, 3489750, 3489750, 3489750, 3941791, 3941791, 2408112, 2408112, 2848170, 4655008, 4655008, 4655008, 2848170, 4655008, 4655008, 4655008, 2848170, 4998024, 7398526, 3822564, 3791707, 2517582, 2060684]⟩,
-⟨60565,108250501202,19034735303,0,0,0,0,[123857557, 123857557, 123857557, 123857557, 123857557, 123857557, 109997756, 109997756, 170963342, 170963342, 146206870, 91072499, 91072499, 91072499, 146206870, 91072499, 91072499, 91072499, 146206870, 85018546, 58133245, 104938556, 105893672, 153714644, 184893000],[3162770, 3162770, 3162770, 3162770, 3162770, 3162770, 3586146, 3586146, 2225646, 2225646, 2639781, 4371059, 4371059, 4371059, 2639781, 4371059, 4371059, 4371059, 2639781, 4694516, 6952690, 3762167, 3728937, 2510753, 2057296]⟩,
-⟨42118,104903458046,6545508638,0,0,0,0,[100023614, 100023614, 100023614, 100023614, 100023614, 100023614, 91300612, 91300612, 163531835, 163531835, 141068659, 79487579, 79487579, 79487579, 149270326, 79487579, 79487579, 79487579, 149270326, 74203722, 87579257, 102016025, 102016025, 157267170, 187323405],[3962550, 3962550, 3962550, 3962550, 3962550, 3962550, 4359530, 4359530, 2347162, 2347162, 2752689, 5032576, 5032576, 5032576, 2584811, 5032576, 5032576, 5032576, 2584811, 5404139, 4547609, 3878270, 3878270, 2451554, 2027922]⟩,
-⟨0,239932042265,0,0,0,0,0,[202924353, 250671239, 146945235, 202924353, 170456466, 250671239, 202924353, 170456466, 202924353, 170456466, 170456466, 168630961, 168630961, 168630961, 202924353, 168630961, 168630961, 168630961, 146945235, 157421388, 98971093, 124241485, 131853654, 158641543, 188263661],[1839373, 1445925, 2623556, 1839373, 2231772, 1445925, 1839373, 2231772, 1839373, 2231772, 2231772, 2262192, 2262192, 2262192, 1839373, 2262192, 2262192, 2262192, 2623556, 2448985, 4007071, 3152014, 2955180, 2428652, 2016559]⟩,
-⟨46734,106354831674,9612523774,0,0,0,0,[114542169, 114542169, 114542169, 114542169, 114542169, 114542169, 104553014, 104553014, 170456466, 178050390, 153592907, 86544585, 86544585, 86544585, 162522728, 86544585, 86544585, 86544585, 162522728, 80791622, 72621331, 104378111, 104378111, 155462565, 186088813],[3428035, 3428035, 3428035, 3428035, 3428035, 3428035, 3775581, 3775581, 2231772, 2139994, 2512781, 4603697, 4603697, 4603697, 2363977, 4603697, 4603697, 4603697, 2363977, 4946074, 5530186, 3781666, 3781666, 2481626, 2042843]⟩,
-⟨44896,106191068246,8497561625,0,0,0,0,[113232984, 113232984, 113232984, 113232984, 113232984, 113232984, 103358002, 103358002, 176741205, 176741205, 152463555, 85908232, 85908232, 85908232, 129133695, 85908232, 85908232, 85908232, 146945235, 80197569, 71375936, 104165114, 104165114, 155312314, 185986021],[3473585, 3473585, 3473585, 3473585, 3473585, 3473585, 3821505, 3821505, 2155816, 2155816, 2531600, 4641568, 4641568, 4641568, 3014949, 4641568, 4641568, 4641568, 2623556, 4983432, 5629390, 3789077, 3789077, 2484130, 2044086]⟩,
-⟨58839,108760026975,19289976942,0,0,0,0,[126293181, 126293181, 126293181, 126293181, 126293181, 126293181, 112080688, 112080688, 103936881, 129133695, 148289802, 92256378, 92256378, 92256378, 148289802, 92256378, 92256378, 92256378, 115173298, 86123728, 58879330, 105291209, 106289934, 153804656, 184954580],[3094531, 3094531, 3094531, 3094531, 3094531, 3094531, 3513676, 3513676, 3797018, 3014949, 2601151, 4311225, 4311225, 4311225, 2601151, 4311225, 4311225, 4311225, 3406077, 4628743, 6863380, 3749898, 3715150, 2509253, 2056551]⟩]
+quote90 12055 51512460826 7076422806 162228344 1623394 109372908 2472482 [rt1,rt1,rt0,rt1,rt2,rt1,rt2,rt449,rt6,rt0,rt749,rt6,rt1,rt6,rt2,rt1,rt0,rt1,rt0,rt750,rt316,rt450,(169808888,1536827),rt540,rt431] [rt15,rt15,rt15,rt15,rt15,rt15,rt271,rt271,rt643,rt643,rt302,rt106,rt106,rt106,rt302,rt106,rt106,rt106,rt302,rt106,rt317,rt540,rt540,rt540,rt431],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt6,rt2,rt2,rt0,rt451,rt3,rt0,rt245,rt2,rt0,rt415,rt6,rt1,rt2,rt0,rt2,rt644,rt1,rt0,rt416,rt147,rt246,rt906,rt160,rt231] [rt15,rt15,rt15,rt15,rt15,rt15,rt121,rt121,rt380,rt380,rt134,rt17,rt17,rt17,rt134,rt17,rt17,rt17,rt134,rt17,rt3,rt160,rt160,rt160,rt231],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt6,rt1,rt6,rt0,rt2,rt303,rt0,rt245,rt6,rt1,rt415,rt2,rt0,rt6,rt0,rt0,rt644,(195002993,1326129),rt0,rt416,rt147,rt246,rt906,rt160,rt231] [rt15,rt15,rt15,rt15,rt15,rt15,rt121,rt121,rt380,rt380,rt134,rt17,rt17,rt17,rt134,rt17,rt17,rt17,rt134,rt17,rt3,rt160,rt160,rt160,rt231],
+quote90 12055 95736942237 4898115191 152450219 1735057 0 0 [rt1,rt0,rt0,rt6,rt0,rt188,rt0,rt39,rt2,rt0,rt200,rt0,rt0,rt0,rt0,rt3,rt452,rt0,rt6,rt173,(48030656,5795567),(88367410,3089176),rt269,rt40,rt907] [rt7,rt7,rt7,rt7,rt7,rt7,rt122,rt122,rt752,rt752,rt454,rt14,rt14,rt14,rt454,rt14,rt14,rt14,rt454,rt14,(153285967,1725513),rt40,rt40,rt40,rt907],
+quote90 12055 95736942237 5147999947 152450219 1735057 0 0 [rt2,rt3,rt1,rt2,rt2,rt188,rt3,rt39,rt0,rt0,rt200,rt6,rt2,rt0,rt0,rt2,rt452,rt3,rt0,rt173,rt204,rt205,rt269,rt40,rt164] [rt7,rt7,rt7,rt7,rt7,rt7,rt19,rt19,rt98,rt98,rt51,rt14,rt14,rt14,rt51,rt14,rt14,rt14,rt51,rt14,rt3,rt40,rt40,rt40,rt164],
+quote90 12055 95736942237 4861717899 152450219 1735057 0 0 [rt0,rt0,rt0,rt1,rt2,rt0,rt0,rt39,rt0,rt2,rt200,rt6,rt2,rt41,rt1,rt0,rt1,rt1,rt2,rt173,rt204,rt205,rt269,rt40,rt164] [rt7,rt7,rt7,rt7,rt7,rt7,rt19,rt19,rt98,rt98,rt51,rt14,rt14,rt14,rt51,rt14,rt14,rt14,rt51,rt14,rt221,rt40,rt40,rt40,rt164],
+quote90 12055 95736942237 5275673070 152450219 1735057 0 0 [rt2,rt0,rt0,rt0,rt0,rt0,rt1,rt39,rt6,rt0,rt200,rt6,rt0,rt6,rt751,rt0,rt3,rt2,rt3,rt173,rt204,rt205,rt269,rt40,rt164] [rt7,rt7,rt7,rt7,rt7,rt7,rt19,rt19,rt98,rt98,rt51,rt14,rt14,rt14,rt51,rt14,rt14,rt14,rt51,rt14,rt221,rt40,rt40,rt40,rt164],
+quote90 12055 95736942237 4690458545 162773159 1617173 0 0 [rt16,rt3,rt12,rt0,rt2,rt16,rt2,rt455,rt0,rt3,(138738091,1921512),rt0,rt3,rt2,rt16,rt1,rt3,rt1,rt3,(71559616,3847791),rt204,rt205,rt1,rt40,rt164] [rt7,rt7,rt7,rt7,rt7,rt7,rt19,rt19,rt98,rt98,rt51,rt206,rt206,rt206,rt51,rt206,rt206,rt206,rt51,rt206,rt221,rt908,rt908,rt40,rt164],
+quote90 12055 95736942237 5351968051 152450219 1735057 0 0 [rt1,rt0,rt1,rt2,rt1,rt1,rt3,rt39,rt6,rt2,rt200,rt41,rt0,rt41,rt0,rt0,rt1,rt0,rt2,rt173,rt204,rt205,rt269,rt40,rt164] [rt7,rt7,rt7,rt7,rt7,rt7,rt19,rt19,rt98,rt98,rt51,rt14,rt14,rt14,rt51,rt14,rt14,rt14,rt51,rt14,rt221,rt40,rt40,rt40,rt164],
+quote90 12055 95736942237 4585502711 152450219 1735057 0 0 [rt0,rt3,rt1,rt2,rt0,rt0,rt0,rt39,rt2,rt6,rt200,rt2,rt0,rt1,rt751,rt0,rt452,rt0,rt2,rt173,(51960044,5348569),(89904308,3035945),rt269,rt40,rt909] [rt7,rt7,rt7,rt7,rt7,rt7,rt122,rt122,rt1,rt1,rt456,rt14,rt14,rt14,rt456,rt14,rt14,rt14,rt456,rt14,rt3,rt40,rt40,rt40,rt909],
+quote90 0 133523302147 0 202924386 1260521 0 0 [rt0,rt0,rt3,rt1,rt0,rt2,rt3,rt2,rt1,rt0,rt2,rt1,rt2,rt0,rt0,rt0,rt0,rt1,rt1,(117732154,2285053),(58775993,4711641),(92570223,2943610),(192188392,1349440),rt910,rt911] [rt247,rt247,rt247,rt247,rt247,rt247,rt645,rt645,rt0,rt0,rt0,rt207,rt207,rt207,rt794,rt207,rt207,rt207,rt0,rt207,rt1,rt912,rt912,rt910,rt911],
+quote90 12055 95736942237 5089945554 152450219 1735057 0 0 [rt2,rt0,rt0,rt2,rt0,rt1,rt0,rt39,rt6,rt2,rt200,rt6,rt2,rt6,rt0,rt2,rt1,rt0,rt0,rt173,(46895207,5941371),(87923303,3104558),rt269,rt40,rt913] [rt7,rt7,rt7,rt7,rt7,rt7,rt273,rt273,rt646,rt646,rt457,rt14,rt14,rt14,rt457,rt14,rt14,rt14,rt457,rt14,rt1,rt40,rt40,rt40,rt913],
+quote90 12055 95736942237 5351968051 152450219 1735057 0 0 [rt0,rt1,rt0,rt2,rt0,rt188,rt753,rt39,rt6,rt2,rt200,rt6,rt2,rt2,rt3,rt1,rt3,rt1,rt0,rt173,rt204,rt205,rt269,rt40,rt164] [rt7,rt7,rt7,rt7,rt7,rt7,rt19,rt19,rt98,rt98,rt51,rt14,rt14,rt14,rt51,rt14,rt14,rt14,rt51,rt14,rt221,rt40,rt40,rt40,rt164],
+quote90 12055 95736942237 5351968051 152450219 1735057 0 0 [rt1,rt16,rt3,rt3,rt3,rt1,rt3,rt39,rt0,rt0,rt3,rt1,rt12,rt0,rt1,rt2,rt0,rt1,rt0,rt173,rt204,rt205,rt1,rt40,rt164] [rt7,rt7,rt7,rt7,rt7,rt7,rt19,rt19,rt3,rt98,rt51,rt14,rt14,rt14,rt51,rt14,rt14,rt14,rt51,rt14,rt221,rt40,rt40,rt40,rt164]]
 private theorem success : checkAll p_31_8_0_0_0 lg mn introIndices startCap tickets = true := by decide +kernel
-private theorem amount : price p_31_8_0_0_0 lg mn ≤ 101603174528279104 := by decide +kernel
-theorem cert : Cert p_31_8_0_0_0 ![5000000000000,1490000000000,0,0] 101603174528279104 := approve _ lg mn tickets _ success amount
-theorem total : totalFee p_31_8_0_0_0 101603174528279104 ≤ 103940790681874430 := by decide +kernel
+private theorem amount : price p_31_8_0_0_0 lg mn ≤ 91834306446532730 := by decide +kernel
+theorem cert : Cert p_31_8_0_0_0 vx1 91834306446532730 := approve _ lg mn tickets _ success amount
+theorem total : totalFee p_31_8_0_0_0 91834306446532730 ≤ 94825675542809930 := by decide +kernel
 end p_31_8_0_0_0_v
 
 namespace p_31_8_8_0_0_v
-private def lg : Ledger := ⟨![5000000000000,1490000000000,0,0],![495974260272,0,383637353,442378947],fun i => ([![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![59159716400,20280843224,0,182573633],
-![0,0,0,0],
-![75835346055,0,8299579781,0],
-![0,0,0,0],
-![0,1934496639,0,0],
-![0,49845730694,0,1098828391],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,325697029],
-![0,6774705416,0,0],
-![568272028864,500407352833,66682181213,1847320434],
-![6029120474122,0,0,0],
-![43345917861666,0,0,0],
-![0,925723708291,79124460133,0],
-![39141097520011,0,0,0]] : List Vec).getD i (fun _ => 0)⟩
+private def lg : Ledger := ⟨vx1,vx10,fun i => ([vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx9,
+vx0,
+![25266567190,0,4948261543,0],
+![0,83562929966,3316003699,0],
+vx0,
+vx25,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+![2931087252771,475619925920,117644120958,753124680],
+![16907999857001,270653930373,0,0],
+![16945028558206,0,0,0],
+vx44,
+vx45] : List Vec).getD i (fun _ => 0)⟩
 private def mn : Menu
-  | none => ![1567803663203,108760810208,19828042324,500674074]
+  | none => vx4
   | some i => match i.val with
-    | 1 => ![379918035610,109993393687,10693793095,451680090]
-    | 3 => ![375235368612,110206124072,10646174922,457173670]
-    | 4 => ![375235368612,110206124072,10646174922,457173670]
-    | 5 => ![1387025989818,106107383013,17541745989,586741459]
-    | 7 => ![1516963990882,106904294380,18434749269,524878204]
-    | 9 => ![1393648436423,106071118573,17625500269,583588804]
-    | 10 => ![1638928910693,107416151645,18818888375,514115583]
-    | 12 => ![1399906775633,106133742489,17704647649,580608884]
-    | 13 => ![1537567823882,108251286586,19445649494,515068979]
-    | 15 => ![2730896787175,104904268292,15703720139,622121254]
-    | 16 => ![3134466272882,242387786969,45196491437,352181170]
-    | 17 => ![2124712006882,106355617884,17983133177,538202209]
-    | 18 => ![2074241134882,106191856835,17777591113,545353559]
+    | 1 => ![635935335964,51513249772,12004901818,249721230]
+    | 3 => vx46
+    | 4 => vx46
+    | 5 => vx47
+    | 7 => vx4
+    | 9 => vx4
+    | 10 => vx4
+    | 12 => ![1338519965037,95737736321,17742282008,456014154]
+    | 13 => vx4
+    | 15 => vx48
+    | 16 => ![2435646487082,126762091047,38608233268,367945784]
+    | 17 => ![1472091219038,95737736321,16617081488,456014154]
+    | 18 => vx4
     | _ => fun _ => 0
 private def tickets : List Ticket := [
-⟨50956,109992597863,10692785015,127574842,3058623,88188923,4516796,[70556801, 70556801, 70556801, 70556801, 70556801, 70556801, 64403580, 64403580, 81431222, 81431222, 69639514, 59990690, 59990690, 59990690, 69639514, 59990690, 59990690, 59990690, 69639514, 56002870, 38966569, 88738711, 89180419, 151690028, 183493472],[5694639, 5694639, 5694639, 5694639, 5694639, 5694639, 6259487, 6259487, 4908009, 4908009, 5770160, 6735169, 6735169, 6735169, 5770160, 6735169, 6735169, 6735169, 5770160, 7226937, 10470719, 4489009, 4466685, 2544490, 2074210]⟩,
-⟨50956,110205336409,10645166927,126002473,3102676,87101988,4571730,[70179605, 70179605, 70179605, 70179605, 70179605, 70179605, 64092679, 64092679, 81054026, 81054026, 69316938, 59843266, 59843266, 59843266, 69316938, 59843266, 59843266, 59843266, 69316938, 55865245, 38851026, 88684097, 89131074, 151676088, 183483935],[5724685, 5724685, 5724685, 5724685, 5724685, 5724685, 6291426, 6291426, 4930458, 4930458, 5799459, 6752177, 6752177, 6752177, 5799459, 6752177, 6752177, 6752177, 5799459, 7244653, 10503302, 4491769, 4469179, 2544723, 2074325]⟩,
-⟨50956,110205336409,10645166927,126002473,3102676,87101988,4571730,[70179605, 70179605, 70179605, 70179605, 70179605, 70179605, 64092679, 64092679, 81054026, 81054026, 69316938, 59843266, 59843266, 59843266, 69316938, 59843266, 59843266, 59843266, 69316938, 55865245, 38851026, 88684097, 89131074, 151676088, 183483935],[5724685, 5724685, 5724685, 5724685, 5724685, 5724685, 6291426, 6291426, 4930458, 4930458, 5799459, 6752177, 6752177, 6752177, 5799459, 6752177, 6752177, 6752177, 5799459, 7244653, 10503302, 4491769, 4469179, 2544723, 2074325]⟩,
-⟨51339,106106160840,12494572037,0,0,0,0,[111730786, 111730786, 111730786, 111730786, 111730786, 111730786, 99627011, 99627011, 122605207, 122605207, 104851270, 80004051, 80004051, 80004051, 104851270, 80004051, 80004051, 80004051, 104851270, 74685863, 51579061, 94700290, 95879192, 153211667, 184534477],[3525850, 3525850, 3525850, 3525850, 3525850, 3525850, 3979326, 3979326, 3197857, 3197857, 3765204, 4996827, 4996827, 4996827, 3765204, 4996827, 4996827, 4996827, 3765204, 5365734, 7864784, 4187727, 4137859, 2519134, 2061629]⟩,
-⟨50434,106903511253,11569048328,0,0,0,0,[117418705, 117418705, 117418705, 117418705, 117418705, 117418705, 107178689, 107178689, 133072247, 133072247, 113802623, 82768767, 82768767, 82768767, 113802623, 82768767, 82768767, 82768767, 113802623, 77266797, 54785345, 96215812, 96804584, 153598490, 184799117],[3343167, 3343167, 3343167, 3343167, 3343167, 3343167, 3684228, 3684228, 2928402, 2928402, 3453766, 4828408, 4828408, 4828408, 3453766, 4828408, 4828408, 4828408, 3453766, 5186295, 7391534, 4123620, 4098715, 2512688, 2058430]⟩,
-⟨53259,106069891178,13843494292,0,0,0,0,[112264250, 112264250, 112264250, 112264250, 112264250, 112264250, 100083226, 100083226, 123138671, 123138671, 105307486, 80263351, 80263351, 80263351, 105307486, 80263351, 80263351, 80263351, 105307486, 74927926, 51742473, 94777530, 95965984, 153231382, 184547965],[3507289, 3507289, 3507289, 3507289, 3507289, 3507289, 3960028, 3960028, 3182911, 3182911, 3749331, 4978878, 4978878, 4978878, 3749331, 4978878, 4978878, 4978878, 3749331, 5348188, 7839020, 4184460, 4134188, 2518806, 2061466]⟩,
-⟨49792,107415363509,11737517013,0,0,0,0,[119865450, 119865450, 119865450, 119865450, 119865450, 119865450, 109412055, 109412055, 142897038, 142897038, 122204728, 83958052, 83958052, 83958052, 122204728, 83958052, 83958052, 83958052, 115173298, 78377026, 57794893, 97202655, 97202655, 153961579, 185047518],[3274617, 3274617, 3274617, 3274617, 3274617, 3274617, 3606524, 3606524, 2712512, 2712512, 3209077, 4757630, 4757630, 4757630, 3209077, 4757630, 4757630, 4757630, 3406077, 5109447, 6996247, 4081877, 4081877, 2506638, 2055428]⟩,
-⟨56174,106132951327,17324293330,0,0,0,0,[112768376, 112768376, 112768376, 112768376, 112768376, 112768376, 100514352, 100514352, 123642797, 123642797, 105738611, 80508391, 80508391, 80508391, 105738611, 80508391, 80508391, 80508391, 105738611, 75156677, 51896898, 94850523, 96048002, 153250013, 184560711],[3489750, 3489750, 3489750, 3489750, 3489750, 3489750, 3941791, 3941791, 3168787, 3168787, 3734332, 4962930, 4962930, 4962930, 3734332, 4962930, 4962930, 4962930, 3734332, 5332354, 7814673, 4181372, 4130719, 2518495, 2061312]⟩,
-⟨60565,108250501202,19034735303,0,0,0,0,[123857557, 123857557, 123857557, 123857557, 123857557, 123857557, 109997756, 109997756, 134731978, 134731978, 115222015, 85898488, 85898488, 85898488, 115222015, 85898488, 85898488, 85898488, 115222015, 80188473, 55293756, 96456125, 97852149, 153659828, 184841080],[3162770, 3162770, 3162770, 3162770, 3162770, 3162770, 3586146, 3586146, 2891931, 2891931, 3404712, 4642148, 4642148, 4642148, 3404712, 4642148, 4642148, 4642148, 3404712, 4984061, 7318917, 4113455, 4054403, 2511666, 2057923]⟩,
-⟨42118,104903458046,6545508638,0,0,0,0,[100023614, 100023614, 100023614, 100023614, 100023614, 100023614, 91300612, 91300612, 152887179, 152887179, 131886182, 74313568, 74313568, 74313568, 139553983, 74313568, 74313568, 74313568, 139553983, 69373649, 84739768, 93974502, 93974502, 157212354, 187271485],[3962550, 3962550, 3962550, 3962550, 3962550, 3962550, 4359530, 4359530, 2524541, 2524541, 2954465, 5395389, 5395389, 5395389, 2785972, 5395389, 5395389, 5395389, 2785972, 5794308, 4711107, 4224390, 4224390, 2452468, 2028550]⟩,
-⟨0,242387006626,0,0,0,0,0,[250671239, 250671239, 250671239, 202924353, 202924353, 202924353, 202924353, 202924353, 170456466, 115173298, 202924353, 165622458, 165622458, 165622458, 202924353, 165622458, 165622458, 165622458, 202924353, 154612873, 94698049, 115081452, 124536959, 158413775, 188093419],[1445925, 1445925, 1445925, 1839373, 1839373, 1839373, 1839373, 1839373, 2231772, 3406077, 1839373, 2312324, 2312324, 2312324, 1839373, 2312324, 2312324, 2312324, 1839373, 2495785, 4187822, 3409272, 3143735, 2432448, 2018616]⟩,
-⟨46734,106354831674,9612523774,0,0,0,0,[114542169, 114542169, 114542169, 114542169, 114542169, 114542169, 104553014, 104553014, 167405734, 167405734, 144410430, 81370575, 81370575, 81370575, 152806385, 81370575, 81370575, 81370575, 152806385, 75961548, 69781842, 96336588, 96336588, 155407749, 186036893],[3428035, 3428035, 3428035, 3428035, 3428035, 3428035, 3775581, 3775581, 2282609, 2282609, 2679256, 4911619, 4911619, 4911619, 2525888, 4911619, 4911619, 4911619, 2525888, 5276642, 5757233, 4118511, 4118511, 2482539, 2043471]⟩,
-⟨44896,106191068246,8497561625,0,0,0,0,[113232984, 113232984, 113232984, 113232984, 113232984, 113232984, 103358002, 103358002, 166096549, 166096549, 143281078, 80734222, 80734222, 80734222, 146945235, 80734222, 80734222, 80734222, 129133695, 75367496, 68536447, 96123591, 96123591, 155257498, 185934101],[3473585, 3473585, 3473585, 3473585, 3473585, 3473585, 3821505, 3821505, 2304424, 2304424, 2704073, 4949490, 4949490, 4949490, 2623556, 4949490, 4949490, 4949490, 3014949, 5317762, 5870348, 4127521, 4127521, 2485043, 2044713]⟩,
-⟨58839,108760026975,19289976942,0,0,0,0,[126293181, 126293181, 126293181, 126293181, 126293181, 126293181, 112080688, 112080688, 137167602, 137167602, 117304947, 87082367, 87082367, 87082367, 117304947, 87082367, 87082367, 87082367, 117304947, 81293655, 56039841, 96808778, 98248411, 153749840, 184902660],[3094531, 3094531, 3094531, 3094531, 3094531, 3094531, 3513676, 3513676, 2838411, 2838411, 3346354, 4572722, 4572722, 4572722, 3346354, 4572722, 4572722, 4572722, 3346354, 4916196, 7222177, 4098538, 4037641, 2510166, 2057179]⟩]
+quote90 12055 51512460826 7076422806 162228344 1623394 109372908 2472482 [rt2,rt3,rt2,rt2,rt2,rt0,rt2,rt449,rt6,rt0,rt487,rt6,rt1,rt2,rt0,rt2,rt1,rt488,rt0,rt489,rt241,rt242,rt321,rt149,rt150] [rt15,rt15,rt15,rt15,rt15,rt15,rt271,rt271,rt417,rt417,rt189,rt56,rt56,rt56,rt189,rt56,rt56,rt56,rt189,rt56,rt0,rt704,rt704,rt149,rt150],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt6,rt6,rt6,rt0,rt451,rt303,rt0,rt245,rt6,rt0,rt275,rt6,rt1,rt6,(203864050,1255215),rt1,rt3,rt319,rt2,rt276,rt99,rt100,rt151,rt57,rt58] [rt15,rt15,rt15,rt15,rt15,rt15,rt121,rt121,rt222,rt222,rt79,rt18,rt18,rt18,rt79,rt18,rt18,rt18,rt79,rt18,rt1,rt395,rt395,rt57,rt58],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt41,rt1,rt6,rt0,rt3,rt303,rt0,rt245,rt6,rt1,rt275,rt2,rt1,rt2,rt1,rt1,rt1,rt319,rt2,rt276,rt99,rt100,rt151,rt57,rt58] [rt15,rt15,rt15,rt15,rt15,rt15,rt121,rt121,rt222,rt222,rt79,rt18,rt18,rt18,rt79,rt18,rt18,rt18,rt79,rt18,rt1,rt395,rt395,rt57,rt58],
+quote90 12055 95736942237 4898115191 152450219 1735057 0 0 [rt2,rt1,rt2,rt1,rt1,rt188,rt0,rt39,rt0,rt0,rt92,rt2,rt0,rt2,rt0,rt2,rt223,rt0,rt801,rt83,rt755,rt756,rt110,rt37,rt492] [rt7,rt7,rt7,rt7,rt7,rt7,rt122,rt122,rt419,rt419,rt304,rt8,rt8,rt8,rt304,rt8,rt8,rt8,rt304,rt8,rt802,rt69,rt69,rt37,rt492],
+quote90 12055 95736942237 5147999947 152450219 1735057 0 0 [rt0,rt0,rt0,rt2,rt2,rt188,rt0,rt39,rt0,rt0,rt92,rt2,rt0,rt1,rt0,rt0,rt223,rt190,rt2,rt83,rt107,rt108,rt110,rt37,rt59] [rt7,rt7,rt7,rt7,rt7,rt7,rt19,rt19,rt48,rt48,rt26,rt8,rt8,rt8,rt26,rt8,rt8,rt8,rt26,rt8,rt0,rt69,rt69,rt37,rt59],
+quote90 12055 95736942237 4861717899 152450219 1735057 0 0 [rt2,rt2,rt2,rt2,rt2,rt0,rt0,rt39,rt2,(282742531,878201),rt92,rt6,rt0,rt2,rt0,rt0,rt0,rt190,rt1,rt83,rt107,rt108,rt110,rt37,rt59] [rt7,rt7,rt7,rt7,rt7,rt7,rt19,rt19,rt48,rt48,rt26,rt8,rt8,rt8,rt26,rt8,rt8,rt8,rt26,rt8,rt459,rt69,rt69,rt37,rt59],
+quote90 12055 95736942237 5275673070 152450219 1735057 0 0 [rt0,rt2,rt1,rt3,rt2,rt0,rt1,rt39,rt2,rt0,rt92,rt6,rt0,rt41,rt0,rt0,rt1,rt1,rt2,rt83,rt107,rt108,rt110,rt37,rt59] [rt7,rt7,rt7,rt7,rt7,rt7,rt19,rt19,rt48,rt48,rt26,rt8,rt8,rt8,rt26,rt8,rt8,rt8,rt26,rt8,rt459,rt69,rt69,rt37,rt59],
+quote90 12055 95736942237 4690458545 162773159 1617173 0 0 [rt3,rt32,rt16,rt0,rt2,rt1,rt2,rt455,rt3,rt3,rt12,rt0,rt12,rt6,rt16,rt1,rt3,rt32,rt3,rt757,rt107,rt108,(162684716,1618183),rt37,rt59] [rt7,rt7,rt7,rt7,rt7,rt7,rt19,rt19,rt48,rt48,rt26,rt109,rt109,rt109,rt26,rt109,rt109,rt109,rt26,rt109,rt1,rt705,rt705,rt37,rt59],
+quote90 12055 95736942237 5351968051 152450219 1735057 0 0 [rt0,rt0,rt0,rt0,rt2,rt0,rt0,rt39,rt6,rt3,rt92,rt6,rt0,rt0,rt0,rt0,rt223,rt1,rt0,rt83,rt107,rt108,rt110,rt37,rt59] [rt7,rt7,rt7,rt7,rt7,rt7,rt19,rt19,rt48,rt48,rt26,rt8,rt8,rt8,rt26,rt8,rt8,rt8,rt26,rt8,rt0,rt69,rt69,rt37,rt59],
+quote90 12055 95736942237 4585502711 152450219 1735057 0 0 [rt0,rt0,rt0,rt3,rt1,rt0,rt2,rt39,rt0,rt6,rt92,rt2,rt2,rt2,rt797,rt2,rt223,(230541030,1104568),rt2,rt83,rt758,rt759,rt110,rt37,rt493] [rt7,rt7,rt7,rt7,rt7,rt7,rt122,rt122,rt3,rt1,rt305,rt8,rt8,rt8,rt305,rt8,rt8,rt8,rt305,rt8,rt0,rt69,rt69,rt37,rt493],
+quote90 0 126761304877 0 202924386 1260521 0 0 [rt0,rt0,rt0,rt1,rt2,rt0,rt2,rt6,rt41,rt2,rt3,rt2,rt0,rt6,rt2,rt2,rt1,rt1,rt0,rt798,rt799,rt800,(186315465,1398082),rt647,rt648] [rt201,rt201,rt201,rt201,rt201,rt201,rt490,rt490,rt569,rt569,rt406,rt148,rt148,rt148,rt406,rt148,rt148,rt148,rt406,rt148,rt1,rt914,rt914,rt647,rt648],
+quote90 12055 95736942237 5089945554 152450219 1735057 0 0 [rt0,rt1,rt1,rt2,rt1,rt188,rt1,rt39,rt0,rt2,rt92,rt1,rt3,rt0,rt2,rt1,rt223,(173586569,1503508),rt1,rt83,rt761,rt762,rt110,rt37,rt494] [rt7,rt7,rt7,rt7,rt7,rt7,rt273,rt273,rt420,rt420,rt306,rt8,rt8,rt8,rt306,rt8,rt8,rt8,rt306,rt8,rt0,rt69,rt69,rt37,rt494],
+quote90 12055 95736942237 5351968051 152450219 1735057 0 0 [rt2,rt1,rt3,rt2,rt0,rt3,rt1,rt39,rt6,rt0,rt92,rt6,rt3,rt2,rt0,rt0,rt223,rt190,rt1,rt83,rt107,rt108,rt110,rt37,rt59] [rt7,rt7,rt7,rt7,rt7,rt7,rt19,rt19,rt48,rt48,rt26,rt8,rt8,rt8,rt26,rt8,rt8,rt8,rt26,rt8,rt1,rt69,rt69,rt37,rt59],
+quote90 12055 95736942237 5351968051 152450219 1735057 0 0 [rt3,rt12,rt3,rt32,rt3,rt12,rt0,rt39,rt2,rt2,rt92,rt2,rt12,rt1,rt3,rt0,rt0,rt1,rt0,rt83,rt107,rt108,rt110,rt37,rt59] [rt7,rt7,rt7,rt7,rt7,rt7,rt19,rt19,rt48,rt48,rt26,rt8,rt8,rt8,rt26,rt8,rt8,rt8,rt26,rt8,rt3,rt69,rt69,rt37,rt59]]
 private theorem success : checkAll p_31_8_8_0_0 lg mn introIndices startCap tickets = true := by decide +kernel
-private theorem amount : price p_31_8_8_0_0 lg mn ≤ 100040750281991222 := by decide +kernel
-theorem cert : Cert p_31_8_8_0_0 ![5000000000000,1490000000000,0,0] 100040750281991222 := approve _ lg mn tickets _ success amount
-theorem total : totalFee p_31_8_8_0_0 100040750281991222 ≤ 102378366435586548 := by decide +kernel
+private theorem amount : price p_31_8_8_0_0 lg mn ≤ 89488653223150055 := by decide +kernel
+theorem cert : Cert p_31_8_8_0_0 vx1 89488653223150055 := approve _ lg mn tickets _ success amount
+theorem total : totalFee p_31_8_8_0_0 89488653223150055 ≤ 92480022319427255 := by decide +kernel
 end p_31_8_8_0_0_v
 
 namespace p_31_9_1_0_0_v
-private def lg : Ledger := ⟨![5000000000000,1490000000000,0,0],![495974260272,0,383637353,442378947],fun i => ([![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![59159716400,20254677523,0,182573633],
-![0,0,0,0],
-![525611502717,4032995740,9970790731,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,78923934035,0,919928132],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,8607480542,0,0],
-![0,0,0,300865561],
-![233569003416,221934291208,72771039988,854605984],
-![6641314011986,243364388707,0,855712528],
-![475438430540,0,0,0],
-![42161626004609,927709450886,52654873013,0],
-![39148176997450,0,18762102165,0]] : List Vec).getD i (fun _ => 0)⟩
+private def lg : Ledger := ⟨vx1,![588141858072,42300503528,3521843131,272713145],fun i => ([vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx9,
+vx0,
+![508590161004,0,9450389899,0],
+![0,119801322290,0,0],
+vx0,
+vx57,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+![2568153850957,694219552902,40458669205,0],
+![17256144161000,0,84505508428,696534666],
+vx0,
+![18753295401306,600498258351,221218,0],
+![24447458199695,0,0,0]] : List Vec).getD i (fun _ => 0)⟩
 private def mn : Menu
-  | none => ![1403487240322,106017070739,17014855959,573388623]
+  | none => vx7
   | some i => match i.val with
-    | 1 => ![379918035610,109993400448,10693793095,451680090]
-    | 3 => ![375235368612,110232297346,10640318294,457173596]
-    | 4 => ![375235368612,110232297346,10640318294,457173596]
-    | 5 => ![1387025989818,106107133869,17541746018,581225388]
-    | 7 => ![1516963990882,106904294380,18434749381,524878073]
-    | 9 => ![1393648436422,106070869429,17625500239,578072733]
-    | 10 => ![1638928910692,107416151645,18818888341,514115583]
-    | 12 => ![1399906775632,106133742489,17704647609,575092813]
-    | 13 => ![1537567823882,108251286586,19445649464,516809708]
-    | 15 => ![2088655421882,104904250581,15703720109,628849103]
-    | 16 => ![2562248980882,192892441274,35408135415,411899006]
-    | 17 => ![1581276804371,106355615180,17983133227,538202209]
-    | 18 => ![1539039773363,106192238239,17777591059,545353559]
+    | 1 => ![635935335966,51513249772,12004901819,249721230]
+    | 3 => ![585363821986,51513468656,11046669346,249721316]
+    | 4 => ![585363821986,51513468656,11046669346,249721316]
+    | 5 => ![1582229779038,95737736321,16617081675,456013698]
+    | 7 => vx7
+    | 9 => vx7
+    | 10 => vx7
+    | 12 => ![1338519965038,95737736321,17742281973,456013698]
+    | 13 => vx7
+    | 15 => ![1963380459039,95737736321,16617081675,456013698]
+    | 16 => ![2624527525038,133524096434,35287846191,363763668]
+    | 17 => ![1472091219039,95737736321,16617081675,456013698]
+    | 18 => vx7
     | _ => fun _ => 0
 private def tickets : List Ticket := [
-⟨50956,109992597863,10692785015,127574842,3058623,88188923,4516796,[70556801, 70556801, 70556801, 70556801, 70556801, 70556801, 64403580, 64403580, 117662587, 117662587, 100624369, 65164701, 65164701, 65164701, 100624369, 65164701, 65164701, 65164701, 100624369, 60832943, 41806058, 97221142, 97221942, 151744844, 183545392],[5694639, 5694639, 5694639, 5694639, 5694639, 5694639, 6259487, 6259487, 3336334, 3336334, 3937138, 6181298, 6181298, 6181298, 3937138, 6181298, 6181298, 6181298, 3937138, 6638004, 9747562, 4081095, 4081061, 2543577, 2073582]⟩,
-⟨50956,110231502110,10639310157,126002473,3102676,87101988,4571730,[70179605, 70179605, 70179605, 70179605, 70179605, 70179605, 64092679, 64092679, 117285390, 117285390, 100301793, 64999144, 64999144, 64999144, 100301793, 64999144, 64999144, 64999144, 100301793, 60678392, 41690515, 97166528, 97166528, 151730904, 183535855],[5724685, 5724685, 5724685, 5724685, 5724685, 5724685, 6291426, 6291426, 3346902, 3346902, 3950783, 6198306, 6198306, 6198306, 3950783, 6198306, 6198306, 6198306, 3950783, 6655833, 9775617, 4083405, 4083405, 2543809, 2073698]⟩,
-⟨50956,110231502110,10639310157,126002473,3102676,87101988,4571730,[70179605, 70179605, 70179605, 70179605, 70179605, 70179605, 64092679, 64092679, 117285390, 117285390, 100301793, 64999144, 64999144, 64999144, 100301793, 64999144, 64999144, 64999144, 100301793, 60678392, 41690515, 97166528, 97166528, 151730904, 183535855],[5724685, 5724685, 5724685, 5724685, 5724685, 5724685, 6291426, 6291426, 3346902, 3346902, 3950783, 6198306, 6198306, 6198306, 3950783, 6198306, 6198306, 6198306, 3950783, 6655833, 9775617, 4083405, 4083405, 2543809, 2073698]⟩,
-⟨51339,106106160840,12494572037,0,0,0,0,[111730786, 111730786, 111730786, 111730786, 111730786, 111730786, 99627011, 99627011, 158836571, 158836571, 135836125, 85178062, 85178062, 85178062, 103936881, 85178062, 85178062, 85178062, 129133695, 79515936, 54418550, 103182721, 103920715, 153266483, 184586397],[3525850, 3525850, 3525850, 3525850, 3525850, 3525850, 3979326, 3979326, 2425402, 2425402, 2867669, 4685023, 4685023, 4685023, 3797018, 4685023, 4685023, 4685023, 3014949, 5030613, 7443924, 3828919, 3797702, 2518221, 2061001]⟩,
-⟨50434,106903511253,11569048328,0,0,0,0,[117418705, 117418705, 117418705, 117418705, 117418705, 117418705, 107178689, 107178689, 169303611, 169303611, 144787478, 87942778, 87942778, 87942778, 144787478, 87942778, 87942778, 87942778, 144787478, 82096871, 57624834, 104698243, 104846107, 153653306, 184851037],[3343167, 3343167, 3343167, 3343167, 3343167, 3343167, 3684228, 3684228, 2250983, 2250983, 2670971, 4529236, 4529236, 4529236, 2670971, 4529236, 4529236, 4529236, 2670971, 4868395, 7018139, 3770528, 3765384, 2511775, 2057803]⟩,
-⟨53259,106069891178,13843494292,0,0,0,0,[112264250, 112264250, 112264250, 112264250, 112264250, 112264250, 100083226, 100083226, 159370035, 159370035, 136292341, 85437362, 85437362, 85437362, 136292341, 85437362, 85437362, 85437362, 115173298, 79757999, 54581962, 103259961, 104007507, 153286198, 184599885],[3507289, 3507289, 3507289, 3507289, 3507289, 3507289, 3960028, 3960028, 2416513, 2416513, 2857644, 4669591, 4669591, 4669591, 2857644, 4669591, 4669591, 4669591, 3406077, 5013858, 7420583, 3825652, 3794561, 2517892, 2060838]⟩,
-⟨49792,107415363509,11737517013,0,0,0,0,[119865450, 119865450, 119865450, 119865450, 119865450, 119865450, 109412055, 109412055, 170456466, 179128402, 153189583, 89132063, 89132063, 89132063, 153189583, 89132063, 89132063, 89132063, 153189583, 83207099, 60634382, 105244178, 105244178, 154016395, 185099438],[3274617, 3274617, 3274617, 3274617, 3274617, 3274617, 3606524, 3606524, 2231772, 2126965, 2519502, 4469129, 4469129, 4469129, 2519502, 4469129, 4469129, 4469129, 2519502, 4802321, 6660910, 3751534, 3751534, 2505724, 2054801]⟩,
-⟨56174,106132951327,17324293330,0,0,0,0,[112768376, 112768376, 112768376, 112768376, 112768376, 112768376, 100514352, 100514352, 159874161, 159874161, 136723466, 85682401, 85682401, 85682401, 136723466, 85682401, 85682401, 85682401, 136723466, 79986750, 54736387, 103332954, 104089525, 153304829, 184612631],[3489750, 3489750, 3489750, 3489750, 3489750, 3489750, 3941791, 3941791, 2408112, 2408112, 2848170, 4655008, 4655008, 4655008, 2848170, 4655008, 4655008, 4655008, 2848170, 4998024, 7398526, 3822564, 3791707, 2517582, 2060684]⟩,
-⟨60565,108250501202,19034735303,0,0,0,0,[123857557, 123857557, 123857557, 123857557, 123857557, 123857557, 109997756, 109997756, 170963342, 170963342, 146206870, 91072499, 91072499, 91072499, 146206870, 91072499, 91072499, 91072499, 146206870, 85018546, 58133245, 104938556, 105893672, 153714644, 184893000],[3162770, 3162770, 3162770, 3162770, 3162770, 3162770, 3586146, 3586146, 2225646, 2225646, 2639781, 4371059, 4371059, 4371059, 2639781, 4371059, 4371059, 4371059, 2639781, 4694516, 6952690, 3762167, 3728937, 2510753, 2057296]⟩,
-⟨42118,104903458046,6545508638,0,0,0,0,[100023614, 100023614, 100023614, 100023614, 100023614, 100023614, 91300612, 91300612, 163531835, 163531835, 141068659, 79487579, 79487579, 79487579, 149270326, 79487579, 79487579, 79487579, 146945235, 74203722, 71731617, 102016025, 102016025, 155355225, 186015378],[3962550, 3962550, 3962550, 3962550, 3962550, 3962550, 4359530, 4359530, 2347162, 2347162, 2752689, 5032576, 5032576, 5032576, 2584811, 5032576, 5032576, 5032576, 2623556, 5404139, 5601058, 3878270, 3878270, 2483415, 2043731]⟩,
-⟨0,192891660931,0,0,0,0,0,[206399930, 170456466, 146945235, 202924353, 206399930, 202924353, 180587520, 180587520, 170456466, 115173298, 202924353, 140491961, 140491961, 140491961, 216796634, 140491961, 140491961, 140491961, 202924353, 131152900, 83417779, 116889861, 122435108, 156765107, 186979927],[1810733, 2231772, 2623556, 1839373, 1810733, 1839373, 2109331, 2109331, 2231772, 3406077, 1839373, 2765361, 2765361, 2765361, 1725061, 2765361, 2765361, 2765361, 1839373, 2970578, 4789783, 3357984, 3202623, 2459921, 2032073]⟩,
-⟨46734,106354831674,9612523774,0,0,0,0,[114542169, 114542169, 114542169, 114542169, 114542169, 114542169, 104553014, 104553014, 170456466, 174484292, 149217967, 86544585, 86544585, 86544585, 149217967, 86544585, 86544585, 86544585, 149217967, 80791622, 59211789, 104378111, 104378111, 153844765, 184982020],[3428035, 3428035, 3428035, 3428035, 3428035, 3428035, 3775581, 3775581, 2231772, 2183093, 2585684, 4603697, 4603697, 4603697, 2585684, 4603697, 4603697, 4603697, 2585684, 4946074, 6825026, 3781666, 3781666, 2508584, 2056220]⟩,
-⟨44896,106191068246,8497561625,0,0,0,0,[113232984, 113232984, 113232984, 113232984, 113232984, 113232984, 103358002, 103358002, 171081922, 171081922, 146308279, 85908232, 85908232, 85908232, 146308279, 85908232, 85908232, 85908232, 146308279, 80197569, 58169569, 104165114, 104165114, 153719026, 184554823],[3473585, 3473585, 3473585, 3473585, 3473585, 3473585, 3821505, 3821505, 2224213, 2224213, 2637553, 4641568, 4641568, 4641568, 2637553, 4641568, 4641568, 4641568, 2637553, 4983432, 6948014, 3789077, 3789077, 2510680, 2061383]⟩,
-⟨45487,106016006444,10399983796,0,0,0,0,[108374797, 108374797, 108374797, 108374797, 108374797, 108374797, 98923494, 98923494, 160162587, 115173298, 136970126, 83546823, 83546823, 83546823, 136970126, 83546823, 83546823, 83546823, 129133695, 77993132, 54824738, 103374715, 103374715, 153315488, 184619923],[3642612, 3642612, 3642612, 3642612, 3642612, 3642612, 4009085, 4009085, 2403306, 3406077, 2842750, 4782103, 4782103, 4782103, 2842750, 4782103, 4782103, 4782103, 3014949, 5136019, 7385907, 3820798, 3820798, 2517404, 2060596]⟩]
+quote90 12055 51512460826 7076422806 162228344 1623394 109372908 2472482 [rt0,rt1,rt1,rt0,rt1,rt0,rt0,rt449,rt6,rt2,rt749,rt6,rt0,rt41,rt0,rt1,rt0,rt1,rt2,rt750,rt316,rt450,(169808888,1536827),rt540,rt431] [rt15,rt15,rt15,rt15,rt15,rt15,rt271,rt271,rt643,rt643,rt302,rt106,rt106,rt106,rt302,rt106,rt106,rt106,rt302,rt106,rt317,rt540,rt540,rt540,rt431],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt6,rt2,rt6,rt0,rt451,rt303,rt2,rt245,rt6,rt2,rt415,rt2,rt0,rt6,rt1,rt2,rt0,rt0,rt2,rt416,rt147,rt246,rt906,rt160,rt231] [rt15,rt15,rt15,rt15,rt15,rt15,rt121,rt121,rt380,rt380,rt134,rt17,rt17,rt17,rt134,rt17,rt17,rt17,rt134,rt17,rt187,rt160,rt160,rt160,rt231],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt2,rt1,rt6,rt0,rt0,rt303,rt2,rt245,rt6,rt1,rt415,rt2,rt0,rt6,rt3,rt2,rt644,(195002993,1326129),rt2,rt416,rt147,rt246,rt906,rt160,rt231] [rt15,rt15,rt15,rt15,rt15,rt15,rt121,rt121,rt380,rt380,rt134,rt17,rt17,rt17,rt134,rt17,rt17,rt17,rt134,rt17,rt187,rt160,rt160,rt160,rt231],
+quote90 12055 95736942237 4898115191 152450219 1735057 0 0 [rt0,rt0,rt1,rt2,rt0,rt188,rt2,rt39,rt0,rt1,rt3,rt0,rt2,rt2,rt1,rt1,rt452,rt0,rt2,rt173,(48030656,5795567),(88367410,3089176),rt269,rt40,rt907] [rt7,rt7,rt7,rt7,rt7,rt7,rt122,rt122,rt1,rt752,rt454,rt14,rt14,rt14,rt454,rt14,rt14,rt14,rt454,rt14,(153285967,1725513),rt40,rt40,rt40,rt907],
+quote90 12055 95736942237 5147999947 152450219 1735057 0 0 [rt1,rt1,rt2,rt0,rt2,rt188,rt2,rt39,rt0,rt2,rt200,rt2,rt0,rt0,rt0,rt0,rt452,rt1,rt0,rt173,rt204,rt205,rt269,rt40,rt164] [rt7,rt7,rt7,rt7,rt7,rt7,rt19,rt19,rt98,rt98,rt51,rt14,rt14,rt14,rt51,rt14,rt14,rt14,rt51,rt14,rt221,rt40,rt40,rt40,rt164],
+quote90 12055 95736942237 4861717899 152450219 1735057 0 0 [rt0,rt0,rt0,rt0,rt0,rt0,rt1,rt39,rt0,rt2,rt200,rt41,rt0,rt2,rt0,rt0,rt3,rt2,rt0,rt173,rt204,rt205,rt269,rt40,rt164] [rt7,rt7,rt7,rt7,rt7,rt7,rt19,rt19,rt98,rt98,rt51,rt14,rt14,rt14,rt51,rt14,rt14,rt14,rt51,rt14,rt221,rt40,rt40,rt40,rt164],
+quote90 12055 95736942237 5275673070 152450219 1735057 0 0 [rt0,rt2,rt2,rt3,rt3,rt0,rt0,rt39,rt41,rt1,rt200,rt6,rt2,rt6,rt0,rt1,rt1,rt0,rt2,rt173,rt204,rt205,rt269,rt40,rt164] [rt7,rt7,rt7,rt7,rt7,rt7,rt19,rt19,rt98,rt98,rt51,rt14,rt14,rt14,rt51,rt14,rt14,rt14,rt51,rt14,rt221,rt40,rt40,rt40,rt164],
+quote90 12055 95736942237 4690458545 162773159 1617173 0 0 [rt16,rt12,rt3,rt2,rt1,rt1,(249891248,995296),rt455,rt2,rt3,(138738091,1921512),rt0,rt32,rt2,rt3,rt2,rt12,rt1,rt3,(71559616,3847791),rt204,rt205,(172317990,1514014),rt40,rt164] [rt7,rt7,rt7,rt7,rt7,rt7,rt19,rt19,rt98,rt98,rt51,rt206,rt206,rt206,rt51,rt206,rt206,rt206,rt51,rt206,rt221,rt908,rt908,rt40,rt164],
+quote90 12055 95736942237 5351968051 152450219 1735057 0 0 [rt0,rt3,rt0,rt2,rt2,rt188,rt1,rt39,rt2,rt0,rt200,rt2,rt1,rt0,rt2,rt2,rt452,rt0,rt3,rt173,rt204,rt205,rt269,rt40,rt164] [rt7,rt7,rt7,rt7,rt7,rt7,rt19,rt19,rt98,rt98,rt51,rt14,rt14,rt14,rt51,rt14,rt14,rt14,rt51,rt14,rt221,rt40,rt40,rt40,rt164],
+quote90 12055 95736942237 4585502711 152450219 1735057 0 0 [rt1,rt0,rt0,rt0,rt2,rt0,rt2,rt39,rt1,rt6,rt200,rt2,rt2,rt0,rt2,rt1,rt0,rt0,rt0,rt173,(51960044,5348569),(89904308,3035945),rt269,rt40,rt909] [rt7,rt7,rt7,rt7,rt7,rt7,rt122,rt122,(156092561,1693463),rt1,rt456,rt14,rt14,rt14,rt456,rt14,rt14,rt14,rt456,rt14,rt1,rt40,rt40,rt40,rt909],
+quote90 0 133523302147 0 250671290 990891 0 0 [rt1,rt0,rt3,rt0,rt2,rt2,rt3,(241697525,1041567),rt0,rt0,rt0,rt1,rt0,rt2,rt2,rt0,rt1,rt0,rt0,(117732154,2285053),(58775993,4711641),(92570223,2943610),rt0,rt910,rt911] [rt247,rt247,rt247,rt247,rt247,rt247,rt645,rt645,rt2,rt1,rt794,rt207,rt207,rt207,rt0,rt207,rt207,rt207,rt0,rt207,rt0,rt912,rt912,rt910,rt911],
+quote90 12055 95736942237 5089945554 152450219 1735057 0 0 [rt2,rt0,rt0,rt2,rt1,rt0,rt1,rt39,rt41,rt1,rt200,rt6,rt0,rt6,rt1,rt2,rt0,rt0,rt2,rt173,(46895207,5941371),(87923303,3104558),rt269,rt40,rt913] [rt7,rt7,rt7,rt7,rt7,rt7,rt273,rt273,rt646,rt646,rt457,rt14,rt14,rt14,rt457,rt14,rt14,rt14,rt457,rt14,(149662274,1766894),rt40,rt40,rt40,rt913],
+quote90 12055 95736942237 5351968051 152450219 1735057 0 0 [rt2,rt0,rt1,rt0,rt2,rt0,rt753,rt39,rt2,rt3,rt200,rt2,(248261572,1004499),rt6,rt2,rt0,rt1,rt1,rt2,rt173,rt204,rt205,rt269,rt40,rt164] [rt7,rt7,rt7,rt7,rt7,rt7,rt19,rt19,rt98,rt98,rt51,rt14,rt14,rt14,rt51,rt14,rt14,rt14,rt51,rt14,rt221,rt40,rt40,rt40,rt164],
+quote90 12055 95736942237 5351968051 152450219 1735057 0 0 [rt12,rt16,rt1,rt32,rt12,rt32,rt0,rt32,rt0,rt2,rt16,rt0,rt12,rt3,rt1,rt0,rt1,rt1,rt1,rt173,rt204,rt205,rt269,rt40,rt164] [rt7,rt7,rt7,rt7,rt7,rt7,rt19,rt19,rt98,rt98,rt51,rt14,rt14,rt14,rt51,rt14,rt14,rt14,rt51,rt14,rt221,rt40,rt40,rt40,rt164]]
 private theorem success : checkAll p_31_9_1_0_0 lg mn introIndices startCap tickets = true := by decide +kernel
-private theorem amount : price p_31_9_1_0_0 lg mn ≤ 98917680852127810 := by decide +kernel
-theorem cert : Cert p_31_9_1_0_0 ![5000000000000,1490000000000,0,0] 98917680852127810 := approve _ lg mn tickets _ success amount
-theorem total : totalFee p_31_9_1_0_0 98917680852127810 ≤ 101192806299149868 := by decide +kernel
+private theorem amount : price p_31_9_1_0_0 lg mn ≤ 87956512132510675 := by decide +kernel
+theorem cert : Cert p_31_9_1_0_0 vx1 87956512132510675 := approve _ lg mn tickets _ success amount
+theorem total : totalFee p_31_9_1_0_0 87956512132510675 ≤ 90786658506490091 := by decide +kernel
 end p_31_9_1_0_0_v
 end
 end Band78A1.Early80
@@ -2487,707 +3545,707 @@ open Koala6978.Band78A1.WideData (introIndices)
 open Koala6978.Band78A1.WideProfiles
 
 namespace p_31_9_8_0_0_v
-private def lg : Ledger := ⟨![5000000000000,1490000000000,0,0],![495974260272,0,383637353,442378947],fun i => ([![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![59159716400,20280843224,0,182573633],
-![0,0,0,0],
-![75835346055,51780227333,8299579781,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,1098828391],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,325697029],
-![0,6774705416,0,0],
-![568272028864,500407352833,66682181213,885916386],
-![6029120474122,0,0,961404048],
-![43345917861666,925723708291,0,0],
-![0,0,60356188528,0],
-![39141097520011,0,18768271605,0]] : List Vec).getD i (fun _ => 0)⟩
+private def lg : Ledger := ⟨vx1,vx10,fun i => ([vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx9,
+vx0,
+![25266567190,83562929966,8264265241,0],
+vx0,
+vx0,
+vx25,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx70,
+![16907999857001,270653930373,0,753119405],
+![16945028558206,0,0,0],
+![0,361068772691,0,5275],
+vx45] : List Vec).getD i (fun _ => 0)⟩
 private def mn : Menu
-  | none => ![1463714559683,107006727334,18511626004,550230684]
+  | none => vx6
   | some i => match i.val with
-    | 1 => ![379918035610,109993393687,10693793095,451680090]
-    | 3 => ![375235368612,110206124072,10646174922,457173670]
-    | 4 => ![375235368612,110206124072,10646174922,457173670]
-    | 5 => ![1387025989818,106107383013,17541745989,586741459]
-    | 7 => ![1516963990882,106904294380,18434749269,524878204]
-    | 9 => ![1393648436423,106071118573,17625500269,583588804]
-    | 10 => ![1638928910693,107416151645,18818888375,514115583]
-    | 12 => ![1399906775633,106133742489,17704647649,580608884]
-    | 13 => ![1537567823882,108251286586,19445649494,515068979]
-    | 15 => ![2255994908873,104904268292,15703720139,622121254]
-    | 16 => ![2555185673994,142408719069,39838625864,290774074]
-    | 17 => ![1722871811963,106355615180,17983133129,538202209]
-    | 18 => ![1678489367303,106191856835,17777591062,545353559]
+    | 1 => ![635935335964,51513249772,12004901819,249721230]
+    | 3 => vx54
+    | 4 => vx54
+    | 5 => vx47
+    | 7 => vx6
+    | 9 => vx6
+    | 10 => vx6
+    | 12 => ![1338519965037,95737736321,17742282009,456014154]
+    | 13 => vx6
+    | 15 => vx48
+    | 16 => ![2535984513037,130354214892,36844368363,360748359]
+    | 17 => ![1472091219038,95737736321,16617081489,456014154]
+    | 18 => vx6
     | _ => fun _ => 0
 private def tickets : List Ticket := [
-⟨50956,109992597863,10692785015,127574842,3058623,88188923,4516796,[70556801, 70556801, 70556801, 70556801, 70556801, 70556801, 64403580, 64403580, 81431222, 81431222, 69639514, 59990690, 59990690, 59990690, 69639514, 59990690, 59990690, 59990690, 69639514, 56002870, 38966569, 88738711, 89180419, 151690028, 183493472],[5694639, 5694639, 5694639, 5694639, 5694639, 5694639, 6259487, 6259487, 4908009, 4908009, 5770160, 6735169, 6735169, 6735169, 5770160, 6735169, 6735169, 6735169, 5770160, 7226937, 10470719, 4489009, 4466685, 2544490, 2074210]⟩,
-⟨50956,110205336409,10645166927,126002473,3102676,87101988,4571730,[70179605, 70179605, 70179605, 70179605, 70179605, 70179605, 64092679, 64092679, 81054026, 81054026, 69316938, 59843266, 59843266, 59843266, 69316938, 59843266, 59843266, 59843266, 69316938, 55865245, 38851026, 88684097, 89131074, 151676088, 183483935],[5724685, 5724685, 5724685, 5724685, 5724685, 5724685, 6291426, 6291426, 4930458, 4930458, 5799459, 6752177, 6752177, 6752177, 5799459, 6752177, 6752177, 6752177, 5799459, 7244653, 10503302, 4491769, 4469179, 2544723, 2074325]⟩,
-⟨50956,110205336409,10645166927,126002473,3102676,87101988,4571730,[70179605, 70179605, 70179605, 70179605, 70179605, 70179605, 64092679, 64092679, 81054026, 81054026, 69316938, 59843266, 59843266, 59843266, 69316938, 59843266, 59843266, 59843266, 69316938, 55865245, 38851026, 88684097, 89131074, 151676088, 183483935],[5724685, 5724685, 5724685, 5724685, 5724685, 5724685, 6291426, 6291426, 4930458, 4930458, 5799459, 6752177, 6752177, 6752177, 5799459, 6752177, 6752177, 6752177, 5799459, 7244653, 10503302, 4491769, 4469179, 2544723, 2074325]⟩,
-⟨51339,106106160840,12494572037,0,0,0,0,[111730786, 111730786, 111730786, 111730786, 111730786, 111730786, 99627011, 99627011, 122605207, 122605207, 104851270, 80004051, 80004051, 80004051, 104851270, 80004051, 80004051, 80004051, 104851270, 74685863, 51579061, 94700290, 95879192, 153211667, 184534477],[3525850, 3525850, 3525850, 3525850, 3525850, 3525850, 3979326, 3979326, 3197857, 3197857, 3765204, 4996827, 4996827, 4996827, 3765204, 4996827, 4996827, 4996827, 3765204, 5365734, 7864784, 4187727, 4137859, 2519134, 2061629]⟩,
-⟨50434,106903511253,11569048328,0,0,0,0,[117418705, 117418705, 117418705, 117418705, 117418705, 117418705, 107178689, 107178689, 133072247, 133072247, 113802623, 82768767, 82768767, 82768767, 113802623, 82768767, 82768767, 82768767, 113802623, 77266797, 54785345, 96215812, 96804584, 153598490, 184799117],[3343167, 3343167, 3343167, 3343167, 3343167, 3343167, 3684228, 3684228, 2928402, 2928402, 3453766, 4828408, 4828408, 4828408, 3453766, 4828408, 4828408, 4828408, 3453766, 5186295, 7391534, 4123620, 4098715, 2512688, 2058430]⟩,
-⟨53259,106069891178,13843494292,0,0,0,0,[112264250, 112264250, 112264250, 112264250, 112264250, 112264250, 100083226, 100083226, 123138671, 123138671, 105307486, 80263351, 80263351, 80263351, 105307486, 80263351, 80263351, 80263351, 105307486, 74927926, 51742473, 94777530, 95965984, 153231382, 184547965],[3507289, 3507289, 3507289, 3507289, 3507289, 3507289, 3960028, 3960028, 3182911, 3182911, 3749331, 4978878, 4978878, 4978878, 3749331, 4978878, 4978878, 4978878, 3749331, 5348188, 7839020, 4184460, 4134188, 2518806, 2061466]⟩,
-⟨49792,107415363509,11737517013,0,0,0,0,[119865450, 119865450, 119865450, 119865450, 119865450, 119865450, 109412055, 109412055, 142897038, 142897038, 122204728, 83958052, 83958052, 83958052, 122204728, 83958052, 83958052, 83958052, 122204728, 78377026, 57794893, 97202655, 97202655, 153961579, 185047518],[3274617, 3274617, 3274617, 3274617, 3274617, 3274617, 3606524, 3606524, 2712512, 2712512, 3209077, 4757630, 4757630, 4757630, 3209077, 4757630, 4757630, 4757630, 3209077, 5109447, 6996247, 4081877, 4081877, 2506638, 2055428]⟩,
-⟨56174,106132951327,17324293330,0,0,0,0,[112768376, 112768376, 112768376, 112768376, 112768376, 112768376, 100514352, 100514352, 123642797, 123642797, 105738611, 80508391, 80508391, 80508391, 105738611, 80508391, 80508391, 80508391, 105738611, 75156677, 51896898, 94850523, 96048002, 153250013, 184560711],[3489750, 3489750, 3489750, 3489750, 3489750, 3489750, 3941791, 3941791, 3168787, 3168787, 3734332, 4962930, 4962930, 4962930, 3734332, 4962930, 4962930, 4962930, 3734332, 5332354, 7814673, 4181372, 4130719, 2518495, 2061312]⟩,
-⟨60565,108250501202,19034735303,0,0,0,0,[123857557, 123857557, 123857557, 123857557, 123857557, 123857557, 109997756, 109997756, 134731978, 134731978, 115222015, 85898488, 85898488, 85898488, 115222015, 85898488, 85898488, 85898488, 115222015, 80188473, 55293756, 96456125, 97852149, 153659828, 184841080],[3162770, 3162770, 3162770, 3162770, 3162770, 3162770, 3586146, 3586146, 2891931, 2891931, 3404712, 4642148, 4642148, 4642148, 3404712, 4642148, 4642148, 4642148, 3404712, 4984061, 7318917, 4113455, 4054403, 2511666, 2057923]⟩,
-⟨42118,104903458046,6545508638,0,0,0,0,[100023614, 100023614, 100023614, 100023614, 100023614, 100023614, 91300612, 91300612, 152887179, 152887179, 131886182, 74313568, 74313568, 74313568, 139553983, 74313568, 74313568, 74313568, 139553983, 69373649, 73021316, 93974502, 93974502, 155798577, 186304271],[3962550, 3962550, 3962550, 3962550, 3962550, 3962550, 4359530, 4359530, 2524541, 2524541, 2954465, 5395389, 5395389, 5395389, 2785972, 5395389, 5395389, 5395389, 2785972, 5794308, 5498325, 4224390, 4224390, 2476027, 2040239]⟩,
-⟨0,142407927588,0,0,0,0,0,[202924353, 202924353, 202924353, 202924353, 202924353, 205830970, 170456466, 180100949, 129133695, 170456466, 185325208, 149034639, 149034639, 149034639, 185325208, 149034639, 149034639, 149034639, 185325208, 139127712, 80404005, 108325050, 118984767, 156689264, 186913621],[1839373, 1839373, 1839373, 1839373, 1839373, 1815422, 2231772, 2115211, 3014949, 2231772, 2052072, 2588739, 2588739, 2588739, 2052072, 2588739, 2588739, 2588739, 2052072, 2795339, 4969142, 3644343, 3299291, 2461185, 2032875]⟩,
-⟨46734,106354831674,9612523774,0,0,0,0,[114542169, 114542169, 114542169, 114542169, 114542169, 114542169, 104553014, 104553014, 149658996, 149658996, 127987515, 81370575, 81370575, 81370575, 127987515, 81370575, 81370575, 81370575, 127987515, 75961548, 59866228, 96336588, 96336588, 154211476, 185218481],[3428035, 3428035, 3428035, 3428035, 3428035, 3428035, 3775581, 3775581, 2578335, 2578335, 3047061, 4911619, 4911619, 4911619, 3047061, 4911619, 4911619, 4911619, 3047061, 5276642, 6749528, 4118511, 4118511, 2502474, 2053362]⟩,
-⟨44896,106191068246,8497561625,0,0,0,0,[113232984, 113232984, 113232984, 113232984, 113232984, 113232984, 103358002, 103358002, 146083807, 146083807, 124930034, 80734222, 80734222, 80734222, 124930034, 80734222, 80734222, 80734222, 124930034, 75367496, 58771070, 96123591, 96123591, 154079350, 185128089],[3473585, 3473585, 3473585, 3473585, 3473585, 3473585, 3821505, 3821505, 2642485, 2642485, 3132723, 4949490, 4949490, 4949490, 3132723, 4949490, 4949490, 4949490, 3132723, 5317762, 6875869, 4127521, 4127521, 2504675, 2054454]⟩,
-⟨52591,107005946764,15229020209,0,0,0,0,[117908365, 117908365, 117908365, 117908365, 117908365, 117908365, 104910041, 104910041, 128782786, 128782786, 110134300, 83006776, 83006776, 83006776, 110134300, 83006776, 83006776, 83006776, 110134300, 77488984, 53471389, 95594741, 96884249, 153439968, 184690666],[3329448, 3329448, 3329448, 3329448, 3329448, 3329448, 3763159, 3763159, 3024780, 3024780, 3581395, 4814243, 4814243, 4814243, 3581395, 4814243, 4814243, 4814243, 3581395, 5170915, 7579208, 4149892, 4095345, 2515330, 2059741]⟩]
+quote90 12055 51512460826 7076422806 162228344 1623394 109372908 2472482 [rt0,rt0,rt0,rt3,rt0,rt0,rt0,rt449,rt6,rt0,rt487,rt6,rt2,rt2,rt1,rt1,rt0,rt488,rt1,rt489,rt241,rt242,rt321,rt149,rt150] [rt15,rt15,rt15,rt15,rt15,rt15,rt271,rt271,rt417,rt417,rt189,rt56,rt56,rt56,rt189,rt56,rt56,rt56,rt189,rt56,rt0,rt704,rt704,rt149,rt150],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt2,rt2,rt6,rt0,rt451,rt303,rt0,rt245,rt6,rt0,rt275,rt6,rt1,rt6,rt1,rt2,rt418,rt319,rt1,rt276,rt99,rt100,rt151,rt57,rt58] [rt15,rt15,rt15,rt15,rt15,rt15,rt121,rt121,rt222,rt222,rt79,rt18,rt18,rt18,rt79,rt18,rt18,rt18,rt79,rt18,rt0,rt395,rt395,rt57,rt58],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt6,rt0,rt6,rt0,rt0,rt3,rt0,rt245,rt6,rt2,rt275,rt795,rt754,rt2,rt2,rt2,rt418,rt319,rt2,rt276,rt99,rt100,rt151,rt57,rt58] [rt15,rt15,rt15,rt15,rt15,rt15,rt121,rt121,rt222,rt222,rt79,rt18,rt18,rt18,rt79,rt18,rt18,rt18,rt79,rt18,rt496,rt395,rt395,rt57,rt58],
+quote90 12055 95736942237 4898115191 152450219 1735057 0 0 [rt0,rt1,rt0,rt1,rt2,rt188,rt1,rt39,rt1,rt2,rt92,rt1,rt3,rt0,rt3,rt0,rt223,rt1,rt801,rt83,rt755,rt756,rt110,rt37,rt492] [rt7,rt7,rt7,rt7,rt7,rt7,rt122,rt122,rt419,rt419,rt304,rt8,rt8,rt8,rt304,rt8,rt8,rt8,rt304,rt8,rt802,rt69,rt69,rt37,rt492],
+quote90 12055 95736942237 5147999947 152450219 1735057 0 0 [rt0,rt2,rt0,rt1,rt2,rt188,rt2,rt39,rt2,rt2,rt92,rt2,rt2,rt0,rt0,rt3,rt223,rt190,rt1,rt83,rt107,rt108,rt110,rt37,rt59] [rt7,rt7,rt7,rt7,rt7,rt7,rt19,rt19,rt48,rt48,rt26,rt8,rt8,rt8,rt26,rt8,rt8,rt8,rt26,rt8,rt0,rt69,rt69,rt37,rt59],
+quote90 12055 95736942237 4861717899 152450219 1735057 0 0 [rt2,rt1,rt1,rt1,rt3,rt3,rt1,rt39,rt3,rt2,rt92,rt6,rt0,rt2,rt0,rt2,rt1,rt190,rt1,rt83,rt107,rt108,rt110,rt37,rt59] [rt7,rt7,rt7,rt7,rt7,rt7,rt19,rt19,rt48,rt48,rt26,rt8,rt8,rt8,rt26,rt8,rt8,rt8,rt26,rt8,rt0,rt69,rt69,rt37,rt59],
+quote90 12055 95736942237 5275673070 152450219 1735057 0 0 [rt0,rt2,rt6,rt3,rt1,rt0,rt1,rt39,rt6,rt0,rt92,rt2,rt3,rt6,rt0,rt0,rt0,rt3,rt1,rt83,rt107,rt108,rt110,rt37,rt59] [rt7,rt7,rt7,rt7,rt7,rt7,rt19,rt19,rt48,rt48,rt26,rt8,rt8,rt8,rt26,rt8,rt8,rt8,rt26,rt8,rt1,rt69,rt69,rt37,rt59],
+quote90 12055 95736942237 4690458545 162773159 1617173 0 0 [rt12,rt3,rt12,rt0,rt1,rt16,rt1,rt455,rt1,rt3,rt3,rt0,rt52,rt2,rt1,rt2,rt3,rt3,rt3,rt757,rt107,rt108,(162684716,1618183),rt37,rt59] [rt7,rt7,rt7,rt7,rt7,rt7,rt19,rt19,rt48,rt48,rt26,rt109,rt109,rt109,rt26,rt109,rt109,rt109,rt26,rt109,rt0,rt705,rt705,rt37,rt59],
+quote90 12055 95736942237 5351968051 152450219 1735057 0 0 [rt0,rt1,rt0,rt1,rt2,rt1,rt0,rt39,rt41,rt0,rt92,rt6,rt2,rt6,rt0,rt1,rt0,rt190,rt0,rt83,rt107,rt108,rt110,rt37,rt59] [rt7,rt7,rt7,rt7,rt7,rt7,rt19,rt19,rt48,rt48,rt26,rt8,rt8,rt8,rt26,rt8,rt8,rt8,rt26,rt8,rt0,rt69,rt69,rt37,rt59],
+quote90 12055 95736942237 4585502711 152450219 1735057 0 0 [rt2,rt2,rt0,rt6,rt2,rt1,rt2,rt39,rt2,rt6,rt92,rt6,rt3,rt0,rt797,rt2,rt3,rt0,rt3,rt83,rt758,rt759,rt110,rt37,rt493] [rt7,rt7,rt7,rt7,rt7,rt7,rt122,rt122,rt760,rt760,rt305,rt8,rt8,rt8,rt305,rt8,rt8,rt8,rt305,rt8,rt0,rt69,rt69,rt37,rt493],
+quote90 0 130353431388 0 250671290 990891 0 0 [rt1,rt2,rt1,rt0,rt0,rt1,rt0,rt2,rt2,rt0,rt0,rt6,rt1,rt2,rt0,rt1,rt2,rt0,rt0,(118706884,2266338),(56622041,4897993),(90323942,3021411),(184317883,1414627),(117130678,2296601),(129664051,2058156)] [rt706,rt706,rt706,rt706,rt706,rt706,(144090015,1840918),(144090015,1840918),(190399259,1364259),(190399259,1364259),(145525615,1819299),rt16,rt16,rt16,(145525615,1819299),rt16,rt16,rt16,(145525615,1819299),rt16,rt0,(129683377,2057865),(129683377,2057865),(117130678,2296601),(129664051,2058156)],
+quote90 12055 95736942237 5089945554 152450219 1735057 0 0 [rt0,rt0,rt0,rt0,rt1,rt188,rt2,rt39,rt0,rt0,rt92,rt2,rt2,rt1,rt0,rt1,rt1,rt0,rt0,rt83,rt761,rt762,rt110,rt37,rt494] [rt7,rt7,rt7,rt7,rt7,rt7,rt273,rt273,rt420,rt420,rt306,rt8,rt8,rt8,rt306,rt8,rt8,rt8,rt306,rt8,rt1,rt69,rt69,rt37,rt494],
+quote90 12055 95736942237 5351968051 152450219 1735057 0 0 [rt1,rt6,rt3,rt0,rt0,rt188,rt0,rt39,rt41,rt1,rt92,rt6,rt0,rt6,rt0,rt3,rt0,rt190,rt2,rt83,rt107,rt108,rt110,rt37,rt59] [rt7,rt7,rt7,rt7,rt7,rt7,rt19,rt19,rt48,rt48,rt26,rt8,rt8,rt8,rt26,rt8,rt8,rt8,rt26,rt8,rt0,rt69,rt69,rt37,rt59],
+quote90 12055 95736942237 5351968051 152450219 1735057 0 0 [rt16,rt16,rt3,rt32,rt3,rt1,rt1,rt16,rt3,rt1,rt32,rt0,rt1,rt0,rt2,rt0,rt0,rt190,rt0,rt83,rt107,rt108,rt110,rt37,rt59] [rt7,rt7,rt7,rt7,rt7,rt7,rt19,rt19,rt48,rt48,rt26,rt8,rt8,rt8,rt26,rt8,rt8,rt8,rt26,rt8,rt459,rt69,rt69,rt37,rt59]]
 private theorem success : checkAll p_31_9_8_0_0 lg mn introIndices startCap tickets = true := by decide +kernel
-private theorem amount : price p_31_9_8_0_0 lg mn ≤ 98088277771156386 := by decide +kernel
-theorem cert : Cert p_31_9_8_0_0 ![5000000000000,1490000000000,0,0] 98088277771156386 := approve _ lg mn tickets _ success amount
-theorem total : totalFee p_31_9_8_0_0 98088277771156386 ≤ 100363403218178444 := by decide +kernel
+private theorem amount : price p_31_9_8_0_0 lg mn ≤ 87680024138152629 := by decide +kernel
+theorem cert : Cert p_31_9_8_0_0 vx1 87680024138152629 := approve _ lg mn tickets _ success amount
+theorem total : totalFee p_31_9_8_0_0 87680024138152629 ≤ 90575071385905445 := by decide +kernel
 end p_31_9_8_0_0_v
 
 namespace p_31_9_9_0_0_v
-private def lg : Ledger := ⟨![5000000000000,1490000000000,0,0],![495974260272,0,383637353,442378947],fun i => ([![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![59159716400,20280843224,0,182573633],
-![0,0,0,0],
-![75835346055,0,8299579781,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,51780227333,0,1098828391],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,325697029],
-![0,6774705416,0,0],
-![568272028864,1426131061124,0,885916386],
-![6029120474122,0,66682181213,961404048],
-![43345917861666,0,0,0],
-![0,0,60356188528,0],
-![39141097520010,0,18768271605,0]] : List Vec).getD i (fun _ => 0)⟩
+private def lg : Ledger := ⟨vx1,vx10,fun i => ([vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx9,
+vx0,
+![25266567190,83562929966,8264265241,0],
+vx0,
+vx0,
+vx25,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx70,
+![16907999857001,270653930373,0,753119405],
+vx0,
+![16945028558206,361068772691,0,5275],
+vx45] : List Vec).getD i (fun _ => 0)⟩
 private def mn : Menu
-  | none => ![1418217565643,105936440128,17014855989,571891074]
+  | none => vx6
   | some i => match i.val with
-    | 1 => ![379918035611,109993393687,10693793095,451680090]
-    | 3 => ![375235368612,110206124072,10646174922,457173670]
-    | 4 => ![375235368612,110206124072,10646174922,457173670]
-    | 5 => ![1387025989818,106107383013,17541745989,586741459]
-    | 7 => ![1516963990883,106904294380,18434749269,524878204]
-    | 9 => ![1393648436423,106071118573,17625500269,583588804]
-    | 10 => ![1638928910693,107416151645,18818888375,514115583]
-    | 12 => ![1399906775633,106133742489,17704647649,580608884]
-    | 13 => ![1537567823883,108251286586,19445649494,515068979]
-    | 15 => ![2088655421883,104904249255,15703720139,622121254]
-    | 16 => ![2339351183883,202311396255,38091748543,350388918]
-    | 17 => ![1581276805853,106355615180,17983133129,538202209]
-    | 18 => ![1539039841883,106191856835,17777591062,545353559]
+    | 1 => ![635935335964,51513249772,12004901819,249721230]
+    | 3 => vx54
+    | 4 => vx54
+    | 5 => vx47
+    | 7 => vx6
+    | 9 => vx6
+    | 10 => vx6
+    | 12 => ![1338519965037,95737736321,17742282009,456014154]
+    | 13 => vx6
+    | 15 => vx48
+    | 16 => ![2435646487082,126762091047,38608233269,367945784]
+    | 17 => ![1472091219038,95737736321,16617081489,456014154]
+    | 18 => vx6
     | _ => fun _ => 0
 private def tickets : List Ticket := [
-⟨50956,109992597863,10692785015,127574842,3058623,88188923,4516796,[70556801, 70556801, 70556801, 70556801, 70556801, 70556801, 64403580, 64403580, 81431222, 81431222, 69639514, 59990690, 59990690, 59990690, 69639514, 59990690, 59990690, 59990690, 69639514, 56002870, 38966569, 88738711, 89180419, 151690028, 183493472],[5694639, 5694639, 5694639, 5694639, 5694639, 5694639, 6259487, 6259487, 4908009, 4908009, 5770160, 6735169, 6735169, 6735169, 5770160, 6735169, 6735169, 6735169, 5770160, 7226937, 10470719, 4489009, 4466685, 2544490, 2074210]⟩,
-⟨50956,110205336409,10645166927,126002473,3102676,87101988,4571730,[70179605, 70179605, 70179605, 70179605, 70179605, 70179605, 64092679, 64092679, 81054026, 81054026, 69316938, 59843266, 59843266, 59843266, 69316938, 59843266, 59843266, 59843266, 69316938, 55865245, 38851026, 88684097, 89131074, 151676088, 183483935],[5724685, 5724685, 5724685, 5724685, 5724685, 5724685, 6291426, 6291426, 4930458, 4930458, 5799459, 6752177, 6752177, 6752177, 5799459, 6752177, 6752177, 6752177, 5799459, 7244653, 10503302, 4491769, 4469179, 2544723, 2074325]⟩,
-⟨50956,110205336409,10645166927,126002473,3102676,87101988,4571730,[70179605, 70179605, 70179605, 70179605, 70179605, 70179605, 64092679, 64092679, 81054026, 81054026, 69316938, 59843266, 59843266, 59843266, 69316938, 59843266, 59843266, 59843266, 69316938, 55865245, 38851026, 88684097, 89131074, 151676088, 183483935],[5724685, 5724685, 5724685, 5724685, 5724685, 5724685, 6291426, 6291426, 4930458, 4930458, 5799459, 6752177, 6752177, 6752177, 5799459, 6752177, 6752177, 6752177, 5799459, 7244653, 10503302, 4491769, 4469179, 2544723, 2074325]⟩,
-⟨51339,106106160840,12494572037,0,0,0,0,[111730786, 111730786, 111730786, 111730786, 111730786, 111730786, 99627011, 99627011, 122605207, 122605207, 104851270, 80004051, 80004051, 80004051, 104851270, 80004051, 80004051, 80004051, 104851270, 74685863, 51579061, 94700290, 95879192, 153211667, 184534477],[3525850, 3525850, 3525850, 3525850, 3525850, 3525850, 3979326, 3979326, 3197857, 3197857, 3765204, 4996827, 4996827, 4996827, 3765204, 4996827, 4996827, 4996827, 3765204, 5365734, 7864784, 4187727, 4137859, 2519134, 2061629]⟩,
-⟨50434,106903511253,11569048328,0,0,0,0,[117418705, 117418705, 117418705, 117418705, 117418705, 117418705, 107178689, 107178689, 133072247, 133072247, 113802623, 82768767, 82768767, 82768767, 113802623, 82768767, 82768767, 82768767, 113802623, 77266797, 54785345, 96215812, 96804584, 153598490, 184799117],[3343167, 3343167, 3343167, 3343167, 3343167, 3343167, 3684228, 3684228, 2928402, 2928402, 3453766, 4828408, 4828408, 4828408, 3453766, 4828408, 4828408, 4828408, 3453766, 5186295, 7391534, 4123620, 4098715, 2512688, 2058430]⟩,
-⟨53259,106069891178,13843494292,0,0,0,0,[112264250, 112264250, 112264250, 112264250, 112264250, 112264250, 100083226, 100083226, 123138671, 123138671, 105307486, 80263351, 80263351, 80263351, 105307486, 80263351, 80263351, 80263351, 105307486, 74927926, 51742473, 94777530, 95965984, 153231382, 184547965],[3507289, 3507289, 3507289, 3507289, 3507289, 3507289, 3960028, 3960028, 3182911, 3182911, 3749331, 4978878, 4978878, 4978878, 3749331, 4978878, 4978878, 4978878, 3749331, 5348188, 7839020, 4184460, 4134188, 2518806, 2061466]⟩,
-⟨49792,107415363509,11737517013,0,0,0,0,[119865450, 119865450, 119865450, 119865450, 119865450, 119865450, 109412055, 109412055, 142897038, 142897038, 122204728, 83958052, 83958052, 83958052, 122204728, 83958052, 83958052, 83958052, 122204728, 78377026, 57794893, 97202655, 97202655, 153961579, 185047518],[3274617, 3274617, 3274617, 3274617, 3274617, 3274617, 3606524, 3606524, 2712512, 2712512, 3209077, 4757630, 4757630, 4757630, 3209077, 4757630, 4757630, 4757630, 3209077, 5109447, 6996247, 4081877, 4081877, 2506638, 2055428]⟩,
-⟨56174,106132951327,17324293330,0,0,0,0,[112768376, 112768376, 112768376, 112768376, 112768376, 112768376, 100514352, 100514352, 123642797, 123642797, 105738611, 80508391, 80508391, 80508391, 105738611, 80508391, 80508391, 80508391, 105738611, 75156677, 51896898, 94850523, 96048002, 153250013, 184560711],[3489750, 3489750, 3489750, 3489750, 3489750, 3489750, 3941791, 3941791, 3168787, 3168787, 3734332, 4962930, 4962930, 4962930, 3734332, 4962930, 4962930, 4962930, 3734332, 5332354, 7814673, 4181372, 4130719, 2518495, 2061312]⟩,
-⟨60565,108250501202,19034735303,0,0,0,0,[123857557, 123857557, 123857557, 123857557, 123857557, 123857557, 109997756, 109997756, 134731978, 134731978, 115222015, 85898488, 85898488, 85898488, 115222015, 85898488, 85898488, 85898488, 115173298, 80188473, 55293756, 96456125, 97852149, 153659828, 184841080],[3162770, 3162770, 3162770, 3162770, 3162770, 3162770, 3586146, 3586146, 2891931, 2891931, 3404712, 4642148, 4642148, 4642148, 3404712, 4642148, 4642148, 4642148, 3406077, 4984061, 7318917, 4113455, 4054403, 2511666, 2057923]⟩,
-⟨42118,104903458046,6545508638,0,0,0,0,[100023614, 100023614, 100023614, 100023614, 100023614, 100023614, 91300612, 91300612, 152887179, 152887179, 131886182, 74313568, 74313568, 74313568, 139553983, 74313568, 74313568, 74313568, 129133695, 69373649, 68892128, 93974502, 93974502, 155300409, 185963458],[3962550, 3962550, 3962550, 3962550, 3962550, 3962550, 4359530, 4359530, 2524541, 2524541, 2954465, 5395389, 5395389, 5395389, 2785972, 5395389, 5395389, 5395389, 3014949, 5794308, 5838043, 4224390, 4224390, 2484328, 2044358]⟩,
-⟨0,202310615912,0,0,0,0,0,[170456466, 188444579, 188444579, 188444579, 188444579, 188444579, 165232207, 165232207, 146945235, 146945235, 170456466, 143626350, 143626350, 143626350, 170456466, 143626350, 143626350, 143626350, 170456466, 134078934, 75078174, 105807676, 117174531, 156046727, 186474040],[2231772, 2014372, 2014372, 2014372, 2014372, 2014372, 2318828, 2318828, 2623556, 2623556, 2231772, 2696486, 2696486, 2696486, 2231772, 2696486, 2696486, 2696486, 2231772, 2906281, 5337788, 3731929, 3350008, 2471892, 2038188]⟩,
-⟨46734,106354831674,9612523774,0,0,0,0,[114542169, 114542169, 114542169, 114542169, 114542169, 114542169, 104553014, 104553014, 138252928, 138252928, 118233112, 81370575, 81370575, 81370575, 118233112, 81370575, 81370575, 81370575, 118233112, 75961548, 56372300, 96336588, 96336588, 153789949, 184930100],[3428035, 3428035, 3428035, 3428035, 3428035, 3428035, 3775581, 3775581, 2814562, 2814562, 3320350, 4911619, 4911619, 4911619, 3320350, 4911619, 4911619, 4911619, 3320350, 5276642, 7179379, 4118511, 4118511, 2509498, 2056847]⟩,
-⟨44896,106191068246,8497561625,0,0,0,0,[113232984, 113232984, 113232984, 113232984, 113232984, 113232984, 103358002, 103358002, 134850558, 134850558, 115323424, 80734222, 80734222, 80734222, 115323424, 80734222, 80734222, 80734222, 115323424, 75367496, 55330080, 96123591, 96123591, 153664210, 184844078],[3473585, 3473585, 3473585, 3473585, 3473585, 3473585, 3821505, 3821505, 2889326, 2889326, 3401871, 4949490, 4949490, 4949490, 3401871, 4949490, 4949490, 4949490, 3401871, 5317762, 7313728, 4127521, 4127521, 2511593, 2057887]⟩,
-⟨45487,105935331584,10416342096,0,0,0,0,[108374797, 108374797, 108374797, 108374797, 108374797, 108374797, 98923494, 98923494, 125117810, 125117810, 107000034, 78372812, 78372812, 78372812, 107000034, 78372812, 78372812, 78372812, 107000034, 73163059, 52348727, 95064090, 95333192, 153304524, 184598004],[3642612, 3642612, 3642612, 3642612, 3642612, 3642612, 4009085, 4009085, 3127462, 3127462, 3690444, 5109738, 5109738, 5109738, 3690444, 5109738, 5109738, 5109738, 3690444, 5487034, 7743436, 4172338, 4160955, 2517587, 2060861]⟩]
+quote90 12055 51512460826 7076422806 162228344 1623394 109372908 2472482 [rt3,rt1,rt6,rt2,rt2,rt1,rt0,rt449,rt6,rt0,rt487,rt2,rt0,rt6,rt2,rt2,rt0,rt488,rt0,rt489,rt241,rt242,rt321,rt149,rt150] [rt15,rt15,rt15,rt15,rt15,rt15,rt271,rt271,rt417,rt417,rt189,rt56,rt56,rt56,rt189,rt56,rt56,rt56,rt189,rt56,rt1,rt704,rt704,rt149,rt150],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt6,rt6,rt6,rt1,rt451,rt303,rt0,rt245,rt2,rt1,rt275,rt795,rt1,rt6,rt2,rt0,rt418,rt319,rt2,rt276,rt99,rt100,rt151,rt57,rt58] [rt15,rt15,rt15,rt15,rt15,rt15,rt121,rt121,rt222,rt222,rt79,rt18,rt18,rt18,rt79,rt18,rt18,rt18,rt79,rt18,rt0,rt395,rt395,rt57,rt58],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt2,rt2,rt6,rt0,rt0,rt303,rt0,rt245,rt6,rt0,rt275,rt2,rt0,rt2,rt0,rt2,rt418,rt319,rt0,rt276,rt99,rt100,rt151,rt57,rt58] [rt15,rt15,rt15,rt15,rt15,rt15,rt121,rt121,rt222,rt222,rt79,rt18,rt18,rt18,rt79,rt18,rt18,rt18,rt79,rt18,rt0,rt395,rt395,rt57,rt58],
+quote90 12055 95736942237 4898115191 152450219 1735057 0 0 [rt0,rt3,rt1,rt1,rt0,rt188,rt2,rt39,rt0,rt0,rt92,rt2,rt3,rt2,rt1,rt1,rt223,rt0,rt801,rt83,rt755,rt756,rt110,rt37,rt492] [rt7,rt7,rt7,rt7,rt7,rt7,rt122,rt122,rt419,rt419,rt304,rt8,rt8,rt8,rt304,rt8,rt8,rt8,rt304,rt8,rt802,rt69,rt69,rt37,rt492],
+quote90 12055 95736942237 5147999947 152450219 1735057 0 0 [rt0,rt0,rt0,rt0,rt3,rt0,rt0,rt39,rt1,rt0,rt92,rt1,rt1,rt2,rt0,rt0,rt223,rt190,rt3,rt83,rt107,rt108,rt110,rt37,rt59] [rt7,rt7,rt7,rt7,rt7,rt7,rt19,rt19,rt48,rt48,rt26,rt8,rt8,rt8,rt26,rt8,rt8,rt8,rt26,rt8,rt0,rt69,rt69,rt37,rt59],
+quote90 12055 95736942237 4861717899 152450219 1735057 0 0 [rt0,rt0,rt1,rt2,rt0,rt0,rt1,rt39,rt1,rt2,rt92,rt6,rt2,rt6,rt0,rt1,rt0,rt190,rt2,rt83,rt107,rt108,rt110,rt37,rt59] [rt7,rt7,rt7,rt7,rt7,rt7,rt19,rt19,rt48,rt48,rt26,rt8,rt8,rt8,rt26,rt8,rt8,rt8,rt26,rt8,rt459,rt69,rt69,rt37,rt59],
+quote90 12055 95736942237 5275673070 152450219 1735057 0 0 [rt0,rt1,rt0,rt0,rt0,rt1,rt1,rt39,rt6,rt0,rt92,rt6,rt0,rt2,rt1,rt2,rt0,rt1,rt0,rt83,rt107,rt108,rt110,rt37,rt59] [rt7,rt7,rt7,rt7,rt7,rt7,rt19,rt19,rt48,rt48,rt26,rt8,rt8,rt8,rt26,rt8,rt8,rt8,rt26,rt8,rt0,rt69,rt69,rt37,rt59],
+quote90 12055 95736942237 4690458545 162773159 1617173 0 0 [rt12,rt3,rt12,rt2,rt2,rt12,rt1,rt455,rt1,rt16,rt16,rt2,rt12,rt1,rt32,rt1,rt12,rt3,rt3,rt757,rt107,rt108,rt1,rt37,rt59] [rt7,rt7,rt7,rt7,rt7,rt7,rt19,rt19,rt48,rt48,rt26,rt109,rt109,rt109,rt26,rt109,rt109,rt109,rt26,rt109,rt0,rt705,rt705,rt37,rt59],
+quote90 12055 95736942237 5351968051 152450219 1735057 0 0 [rt0,rt2,rt0,rt3,rt2,rt188,rt1,rt39,rt6,rt1,rt92,rt2,rt2,rt6,rt0,rt2,rt3,rt190,rt0,rt83,rt107,rt108,rt110,rt37,rt59] [rt7,rt7,rt7,rt7,rt7,rt7,rt19,rt19,rt48,rt48,rt26,rt8,rt8,rt8,rt26,rt8,rt8,rt8,rt26,rt8,rt459,rt69,rt69,rt37,rt59],
+quote90 12055 95736942237 4585502711 152450219 1735057 0 0 [rt0,rt0,rt3,rt0,rt2,rt3,rt1,rt39,rt1,(282742531,878201),rt92,rt6,rt1,rt3,rt2,rt2,rt1,rt0,rt2,rt83,rt758,rt759,rt110,rt37,rt493] [rt7,rt7,rt7,rt7,rt7,rt7,rt122,rt122,rt3,rt1,rt305,rt8,rt8,rt8,rt305,rt8,rt8,rt8,rt305,rt8,rt0,rt69,rt69,rt37,rt493],
+quote90 0 126761304877 0 250671290 990891 0 0 [rt3,rt1,rt1,rt1,rt0,rt1,rt1,rt6,rt6,rt2,rt0,rt41,rt0,rt2,rt0,rt3,rt1,rt3,rt0,rt798,rt799,rt800,(186315465,1398082),rt647,rt648] [rt201,rt201,rt201,rt201,rt201,rt201,rt490,rt490,rt569,rt569,rt406,rt148,rt148,rt148,rt406,rt148,rt148,rt148,rt406,rt148,(236636540,1070146),rt914,rt914,rt647,rt648],
+quote90 12055 95736942237 5089945554 152450219 1735057 0 0 [rt2,rt0,rt1,rt1,rt0,rt188,rt2,rt39,rt2,rt1,rt92,rt3,rt1,rt2,rt1,rt2,rt1,rt0,rt3,rt83,rt761,rt762,rt110,rt37,rt494] [rt7,rt7,rt7,rt7,rt7,rt7,rt273,rt273,rt420,rt420,rt306,rt8,rt8,rt8,rt306,rt8,rt8,rt8,rt306,rt8,rt3,rt69,rt69,rt37,rt494],
+quote90 12055 95736942237 5351968051 152450219 1735057 0 0 [rt3,rt2,rt0,rt0,rt0,rt0,rt3,rt39,rt41,rt0,rt92,rt6,rt0,rt6,rt2,rt0,rt3,rt190,rt2,rt83,rt107,rt108,rt110,rt37,rt59] [rt7,rt7,rt7,rt7,rt7,rt7,rt19,rt19,rt48,rt48,rt26,rt8,rt8,rt8,rt26,rt8,rt8,rt8,rt26,rt8,rt459,rt69,rt69,rt37,rt59],
+quote90 12055 95736942237 5351968051 152450219 1735057 0 0 [rt1,rt12,rt16,rt16,rt16,rt3,rt2,rt39,rt0,rt2,rt12,rt2,rt3,rt1,rt2,rt0,rt223,rt190,rt1,rt83,rt107,rt108,rt110,rt37,rt59] [rt7,rt7,rt7,rt7,rt7,rt7,rt19,rt19,rt48,rt48,rt26,rt8,rt8,rt8,rt26,rt8,rt8,rt8,rt26,rt8,rt459,rt69,rt69,rt37,rt59]]
 private theorem success : checkAll p_31_9_9_0_0 lg mn introIndices startCap tickets = true := by decide +kernel
-private theorem amount : price p_31_9_9_0_0 lg mn ≤ 97355644142801459 := by decide +kernel
-theorem cert : Cert p_31_9_9_0_0 ![5000000000000,1490000000000,0,0] 97355644142801459 := approve _ lg mn tickets _ success amount
-theorem total : totalFee p_31_9_9_0_0 97355644142801459 ≤ 99630769589823517 := by decide +kernel
+private theorem amount : price p_31_9_9_0_0 lg mn ≤ 85610858334097919 := by decide +kernel
+theorem cert : Cert p_31_9_9_0_0 vx1 85610858334097919 := approve _ lg mn tickets _ success amount
+theorem total : totalFee p_31_9_9_0_0 85610858334097919 ≤ 88441004708077335 := by decide +kernel
 end p_31_9_9_0_0_v
 
 namespace p_3_1_0_0_0_v
-private def lg : Ledger := ⟨![5000000000000,1490000000000,0,0],![495974260272,0,383637353,442378947],fun i => ([![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![280956394368,41113450541,40045697,178460129],
-![0,0,0,0],
-![918148198564,3812423024,15102284859,0],
-![0,0,0,0],
-![639126967065,0,0,0],
-![0,102742906097,0,571659009],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,10212387306,0,185900088],
-![0,52731343977,94640115766,111929668],
-![11578258553436,470487948999,0,1300933701],
-![40003926329514,0,0,0],
-![0,562292754925,52721682076,0],
-![40386598359171,236448202641,0,0]] : List Vec).getD i (fun _ => 0)⟩
+private def lg : Ledger := ⟨vx1,![588141858072,42300503528,3521843132,272713145],fun i => ([vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+![0,58184302085,0,474460520],
+vx0,
+![1835813030826,10794753167,22790720796,0],
+![996722370485,0,0,0],
+vx0,
+![0,117561134119,0,391298727],
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+![1844675436650,661867318627,22520487567,0],
+![24674403423000,0,120717699177,961285242],
+![19008926484960,0,0,0],
+![0,590079250360,4468047359,0],
+![25364812578041,0,0,0]] : List Vec).getD i (fun _ => 0)⟩
 private def mn : Menu
-  | none => ![1463714559683,107006749644,18511625876,546645290]
+  | none => vx55
   | some i => match i.val with
-    | 1 => ![379918035610,109993403211,10693793081,451680121]
-    | 3 => ![375235371458,110156280132,10657332191,457173444]
-    | 4 => ![375235371458,110156280132,10657332191,457173444]
-    | 5 => ![1387026019973,106107125723,17541745973,577993732]
-    | 7 => ![1516963990882,106904337852,18434749370,524878286]
-    | 9 => ![1393648436423,106070763516,17625499860,575286346]
-    | 10 => ![1638928910693,107416214460,18818888258,514115583]
-    | 12 => ![1399906775633,106133794650,17704647603,572728186]
-    | 13 => ![1537567823882,108251340444,19445649020,520020476]
-    | 15 => ![2255994908873,104904315276,15703720000,622121064]
-    | 16 => ![3132247719413,136599889175,32890995784,350388918]
-    | 17 => ![1722871811963,106355623356,17983133244,538202209]
-    | 18 => ![1678489367303,106192063195,17777591224,545353559]
+    | 1 => ![635935335966,51513334439,12004901462,249721230]
+    | 3 => ![585363818748,51513260661,11046669212,249721289]
+    | 4 => ![585363818748,51513260661,11046669212,249721289]
+    | 5 => ![1582229779038,95737744307,16617081460,456013298]
+    | 7 => vx55
+    | 9 => vx55
+    | 10 => vx55
+    | 12 => ![1338519965038,95737744307,17742281893,456013298]
+    | 13 => ![1338519965038,95737744307,16617081500,456013298]
+    | 15 => ![1963380459039,95737744307,16617081545,456013298]
+    | 16 => ![2891672293039,127783708259,30591639958,348638006]
+    | 17 => ![1472091219039,95737744307,16617081500,456013298]
+    | 18 => ![1338519965038,95737744307,16617081500,456013298]
     | _ => fun _ => 0
 private def tickets : List Ticket := [
-⟨50956,109992597863,10692785015,127574842,3058623,88188923,4516796,[70556801, 70556801, 70556801, 70556801, 70556801, 70556801, 64636384, 64636384, 167004767, 167004767, 144064521, 81175626, 81175626, 81175626, 151762675, 81175626, 81175626, 81175626, 151762675, 75779558, 66972404, 125243276, 125243276, 161639452, 192836877],[5694639, 5694639, 5694639, 5694639, 5694639, 5694639, 6235572, 6235572, 2289290, 2289290, 2686857, 4923221, 4923221, 4923221, 2543280, 4923221, 4923221, 4923221, 2543280, 5289239, 6012404, 3123946, 3123946, 2378696, 1961288]⟩,
-⟨50956,110155490375,10656324156,126002473,3102676,87101988,4571730,[70179605, 70179605, 70179605, 70179605, 70179605, 70179605, 64424402, 64424402, 166772532, 166772532, 143864187, 81062744, 81062744, 81062744, 151500848, 81062744, 81062744, 81062744, 151500848, 75674180, 66856861, 125205493, 125205493, 161625512, 192827340],[5724685, 5724685, 5724685, 5724685, 5724685, 5724685, 6257348, 6257348, 2293160, 2293160, 2691259, 4929939, 4929939, 4929939, 2547643, 4929939, 4929939, 4929939, 2547643, 5296533, 6022898, 3125005, 3125005, 2378928, 1961403]⟩,
-⟨50956,110155490375,10656324156,126002473,3102676,87101988,4571730,[70179605, 70179605, 70179605, 70179605, 70179605, 70179605, 64424402, 64424402, 166772532, 166772532, 143864187, 81062744, 81062744, 81062744, 151500848, 81062744, 81062744, 81062744, 151500848, 75674180, 66856861, 125205493, 125205493, 161625512, 192827340],[5724685, 5724685, 5724685, 5724685, 5724685, 5724685, 6257348, 6257348, 2293160, 2293160, 2691259, 4929939, 4929939, 4929939, 2547643, 4929939, 4929939, 4929939, 2547643, 5296533, 6022898, 3125005, 3125005, 2378928, 1961403]⟩,
-⟨51339,106106160840,12494572037,0,0,0,0,[111730786, 111730786, 111730786, 111730786, 111730786, 111730786, 93266739, 93266739, 202924353, 208178751, 170456466, 96495258, 96495258, 96495258, 180343186, 96495258, 96495258, 96495258, 180343186, 94462551, 79584896, 129725678, 129947641, 163161091, 193877882],[3525850, 3525850, 3525850, 3525850, 3525850, 3525850, 4260161, 4260161, 1839373, 1796075, 2231772, 4111800, 4111800, 4111800, 2112284, 4111800, 4111800, 4111800, 2112284, 4199724, 5025840, 3001940, 2997063, 2353340, 1948706]⟩,
-⟨50434,106903511253,11569048328,0,0,0,0,[117418705, 117418705, 117418705, 117418705, 117418705, 117418705, 100532331, 100532331, 213866670, 213866670, 184489350, 100382819, 100382819, 100382819, 187608777, 100382819, 100382819, 100382819, 187608777, 97043486, 82791180, 130815791, 130815791, 163547914, 194142522],[3343167, 3343167, 3343167, 3343167, 3343167, 3343167, 3941031, 3941031, 1749205, 1749205, 2062174, 3947355, 3947355, 3947355, 2024473, 3947355, 3947355, 3947355, 2024473, 4088609, 4827074, 2977986, 2977986, 2346894, 1945508]⟩,
-⟨53259,106069891178,13843494292,0,0,0,0,[112264250, 112264250, 112264250, 112264250, 112264250, 112264250, 93637038, 93637038, 202924353, 208712215, 180042925, 96693392, 96693392, 96693392, 180713484, 96693392, 96693392, 96693392, 170456466, 94704614, 79748308, 129783711, 129908150, 163180806, 193891370],[3507289, 3507289, 3507289, 3507289, 3507289, 3507289, 4241446, 4241446, 1839373, 1791679, 2115912, 4103418, 4103418, 4103418, 2107808, 4103418, 4103418, 4103418, 2231772, 4187544, 5014529, 3000665, 2997931, 2353011, 1948543]⟩,
-⟨49792,107415363509,11737517013,0,0,0,0,[119865450, 119865450, 119865450, 119865450, 119865450, 119865450, 107352111, 107352111, 216313415, 216313415, 186600004, 104031842, 104031842, 104031842, 194428557, 104031842, 104031842, 104031842, 194428557, 98153714, 85800728, 131373093, 131373093, 163911003, 194390923],[3274617, 3274617, 3274617, 3274617, 3274617, 3274617, 3678194, 3678194, 1729043, 1729043, 2036665, 3793714, 3793714, 3793714, 1942051, 3793714, 3793714, 3793714, 1942051, 4041647, 4647966, 2965740, 2965740, 2340844, 1942506]⟩,
-⟨56174,106132951327,17324293330,0,0,0,0,[112768376, 112768376, 112768376, 112768376, 112768376, 112768376, 93986972, 93986972, 202924353, 202924353, 170456466, 96880629, 96880629, 96880629, 170456466, 96880629, 96880629, 96880629, 181063418, 94933365, 79902733, 129838553, 129976810, 163199437, 193904116],[3489750, 3489750, 3489750, 3489750, 3489750, 3489750, 4223760, 4223760, 1839373, 1839373, 2231772, 4095498, 4095498, 4095498, 2231772, 4095498, 4095498, 4095498, 2103579, 4177868, 5003840, 2999460, 2996422, 2352701, 1948389]⟩,
-⟨60565,108250501202,19034735303,0,0,0,0,[123857557, 123857557, 123857557, 123857557, 123857557, 123857557, 101684416, 101684416, 220305522, 220305522, 188760863, 100999260, 100999260, 100999260, 188760863, 100999260, 100999260, 100999260, 188760863, 99965161, 83299591, 131044900, 132282386, 163609252, 194184485],[3162770, 3162770, 3162770, 3162770, 3162770, 3162770, 3892297, 3892297, 1696147, 1696147, 2010550, 3921280, 3921280, 3921280, 2010550, 3921280, 3921280, 3921280, 2010550, 3965022, 4796817, 2972952, 2945759, 2345872, 1945001]⟩,
-⟨42118,104903458046,6545508638,0,0,0,0,[100023614, 100023614, 100023614, 100023614, 100023614, 100023614, 91533416, 91533416, 196471579, 196471579, 169483695, 95498504, 95498504, 95498504, 179337398, 95498504, 95498504, 95498504, 179337398, 89150337, 101027151, 127145073, 127145073, 165748001, 195647676],[3962550, 3962550, 3962550, 3962550, 3962550, 3962550, 4347764, 4347764, 1917360, 1917360, 2247982, 4153962, 4153962, 4153962, 2124439, 4153962, 4153962, 4153962, 2124439, 4468206, 3920100, 3070664, 3070664, 2310232, 1927317]⟩,
-⟨0,136599095910,0,0,0,0,0,[204545274, 202924353, 202924353, 170456466, 202924353, 202924353, 170456466, 170456466, 146945235, 129133695, 250671239, 148709884, 148709884, 148709884, 250671239, 148709884, 148709884, 148709884, 202924353, 138824545, 122649143, 145019346, 147848007, 168356595, 197432305],[1826016, 1839373, 1839373, 2231772, 1839373, 1839373, 2231772, 2231772, 2623556, 3014949, 1445925, 2594150, 2594150, 2594150, 1445925, 2594150, 2594150, 2594150, 1839373, 2802001, 3196626, 2665876, 2608513, 2266764, 1905749]⟩,
-⟨46734,106354831674,9612523774,0,0,0,0,[114542169, 114542169, 114542169, 114542169, 114542169, 114542169, 104785818, 104785818, 210990134, 210990134, 182007943, 102555511, 102555511, 102555511, 192589800, 102555511, 102555511, 102555511, 170456466, 95738237, 87872063, 130218392, 130218392, 164160900, 194561886],[3428035, 3428035, 3428035, 3428035, 3428035, 3428035, 3767481, 3767481, 1772909, 1772909, 2092164, 3855450, 3855450, 3855450, 1964274, 3855450, 3855450, 3855450, 2231772, 4143822, 4532810, 2991113, 2991113, 2336679, 1940440]⟩,
-⟨44896,106191068246,8497561625,0,0,0,0,[113232984, 113232984, 113232984, 113232984, 113232984, 113232984, 103590806, 103590806, 170456466, 202924353, 170456466, 101919157, 101919157, 101919157, 191394788, 101919157, 101919157, 101919157, 191394788, 95144185, 86776905, 130040087, 130040087, 164028774, 193846308],[3473585, 3473585, 3473585, 3473585, 3473585, 3473585, 3811657, 3811657, 2231772, 1839373, 2231772, 3882368, 3882368, 3882368, 1978717, 3882368, 3882368, 3882368, 1978717, 4168950, 4589871, 2995031, 2995031, 2338881, 1949088]⟩,
-⟨52591,107005946764,15229020209,0,0,0,0,[117908365, 117908365, 117908365, 117908365, 117908365, 117908365, 97554844, 97554844, 146945235, 129133695, 184631290, 98789672, 98789672, 98789672, 184631290, 98789672, 98789672, 98789672, 184631290, 97265672, 81477224, 130397712, 130927322, 163389392, 194034071],[3329448, 3329448, 3329448, 3329448, 3329448, 3329448, 4066979, 4066979, 2623556, 3014949, 2060459, 4014746, 4014746, 4014746, 2060459, 4014746, 4014746, 4014746, 2060459, 4079211, 4905272, 2987173, 2975535, 2349536, 1946819]⟩]
+quote90 12055 51512460826 7076422806 162228344 1623394 109372908 2472482 [rt3,rt0,rt0,rt0,rt0,rt0,rt1,rt449,rt2,rt0,rt0,rt0,rt2,rt0,rt0,rt1,rt0,rt0,rt1,(100835389,2692001),rt915,rt916,rt2,(147612805,1790298),(152646497,1732815)] [rt15,rt15,rt15,rt15,rt15,rt15,(55213214,5023534),(55213214,5023534),rt0,rt2,(182977553,1425728),rt597,rt597,rt597,(182977553,1425728),rt597,rt597,rt597,(182977553,1425728),rt597,rt917,(144575646,1833605),(144575646,1833605),(147612805,1790298),(152646497,1732815)],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt2,(264881988,940959),(309968292,782537),rt2,rt451,rt303,rt0,rt245,rt2,rt1,rt3,rt1,rt0,rt0,rt1,rt0,rt0,rt2,rt1,(98313725,2765100),rt541,rt542,(204527017,1251471),rt918,rt919] [rt15,rt15,rt15,rt15,rt15,rt15,rt920,rt920,(223707901,1143155),(223707901,1143155),rt707,rt340,rt340,rt340,rt707,rt340,rt340,rt340,rt707,rt340,rt543,rt921,rt921,rt918,rt919],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt41,rt3,(309968292,782537),rt0,rt1,rt303,rt2,rt245,rt3,rt0,rt0,rt0,rt2,rt0,rt2,rt1,rt1,rt2,rt0,(98313725,2765100),rt541,rt542,(204527017,1251471),rt918,rt919] [rt15,rt15,rt15,rt15,rt15,rt15,rt920,rt920,rt0,(223707901,1143155),rt707,rt340,rt340,rt340,rt707,rt340,rt340,rt340,rt707,rt340,rt543,rt921,rt921,rt918,rt919],
+quote90 12055 95736942237 4898115191 152450219 1735057 0 0 [rt2,rt2,rt1,rt1,rt0,rt188,rt0,rt39,rt0,rt0,rt1,rt0,rt2,rt0,rt0,rt1,rt2,rt3,rt2,rt479,(64530314,4280702),(124733241,2150632),(206847027,1238370),(148679021,1778122),(153375932,1724485)] [rt7,rt7,rt7,rt7,rt7,rt7,(71368050,3858249),(71368050,3858249),rt1,rt0,rt1,rt216,rt216,rt216,(199132390,1291928),rt216,rt216,rt216,rt0,rt216,(134501708,1985307),rt232,rt232,(148679021,1778122),(153375932,1724485)],
+quote90 12055 95736942237 5147999947 152450219 1735057 0 0 [rt0,rt0,rt0,rt1,rt6,rt0,rt0,rt39,rt0,rt0,rt0,rt0,rt2,rt3,rt0,rt0,rt2,rt0,rt0,rt479,rt598,rt599,rt0,rt341,rt342] [rt7,rt7,rt7,rt7,rt7,rt7,rt343,rt343,rt0,rt1,rt1,rt74,rt74,rt74,rt0,rt74,rt74,rt74,rt344,rt74,rt600,rt232,rt232,rt341,rt342],
+quote90 12055 95736942237 4861717899 152450219 1735057 0 0 [rt1,rt0,rt0,rt0,rt2,rt0,rt1,rt39,rt3,rt6,rt0,rt6,rt0,rt0,rt0,rt0,rt0,rt0,rt0,rt479,rt598,rt599,rt2,rt341,rt342] [rt7,rt7,rt7,rt7,rt7,rt7,rt343,rt343,rt1,rt2,rt0,rt74,rt74,rt74,rt344,rt74,rt74,rt74,rt344,rt74,rt600,rt232,rt232,rt341,rt342],
+quote90 12055 95736942237 5275673070 152450219 1735057 0 0 [rt1,rt0,rt0,rt0,rt1,rt0,rt0,rt39,rt0,rt0,rt0,rt1,rt0,rt0,rt3,rt0,rt2,rt0,rt0,rt479,rt598,rt599,rt0,rt341,rt342] [rt7,rt7,rt7,rt7,rt7,rt7,rt343,rt343,rt783,rt783,rt344,rt74,rt74,rt74,rt344,rt74,rt74,rt74,rt344,rt74,rt600,rt232,rt232,rt341,rt342],
+quote90 12055 95736942237 4690458545 162773159 1617173 0 0 [rt1,rt0,rt0,rt2,rt0,rt0,rt0,rt455,rt2,rt0,rt3,rt0,rt0,rt0,rt3,rt0,rt2,rt1,rt1,(106665750,2537030),rt598,rt599,(208121320,1231174),rt341,rt342] [rt7,rt7,rt7,rt7,rt7,rt7,rt343,rt343,rt2,(242712509,1035835),rt344,rt74,rt74,rt74,rt344,rt74,rt74,rt74,rt344,rt74,rt600,rt232,rt232,rt341,rt342],
+quote90 12055 95736942237 5351968051 152450219 1735057 0 0 [rt1,rt0,rt0,rt1,rt1,rt3,rt3,rt39,rt12,rt3,rt922,rt16,rt0,rt3,rt16,rt0,rt12,rt1,rt0,rt479,rt598,rt599,rt2,rt341,rt342] [rt7,rt7,rt7,rt7,rt7,rt7,rt343,rt343,rt1,rt1,rt0,rt74,rt74,rt74,rt344,rt74,rt74,rt74,rt0,rt74,rt600,rt232,rt232,rt341,rt342],
+quote90 12055 95736942237 4585502711 152450219 1735057 0 0 [rt0,rt0,rt1,rt0,rt0,rt0,rt2,rt39,rt2,rt6,rt922,rt6,rt1,rt2,rt2,rt0,rt0,rt3,rt2,rt479,(68459702,4027724),(126270139,2121123),(206847027,1238370),(149094581,1773377),(154152206,1715621)] [rt7,rt7,rt7,rt7,rt7,rt7,(87458206,3120667),(87458206,3120667),rt2,rt0,rt2,rt216,rt216,rt216,rt0,rt216,rt216,rt216,rt2,rt216,(142691804,1861973),rt232,rt232,(149094581,1773377),(154152206,1715621)],
+quote90 0 127782923123 0 202924386 1260521 0 0 [rt0,rt1,rt1,rt2,rt0,rt2,rt1,(209531728,1223209),rt0,rt0,rt0,rt0,rt2,rt0,rt0,rt0,rt1,rt0,rt0,(140479850,1895283),(78029722,3517976),(130013251,2052898),(222673254,1148998),(152577216,1733607),(156042821,1694031)] [rt708,rt708,rt708,rt708,rt708,rt708,(130431766,2046595),(130431766,2046595),rt0,rt1,rt2,rt601,rt601,rt601,rt6,rt601,rt601,rt601,rt2,rt601,(162638770,1618707),(156669628,1686873),(156669628,1686873),(152577216,1733607),(156042821,1694031)],
+quote90 12055 95736942237 5089945554 152450219 1735057 0 0 [rt0,rt2,rt0,rt0,rt0,rt1,rt2,rt39,rt0,rt0,rt922,rt0,rt1,rt2,rt1,rt0,rt0,rt1,rt1,rt479,(63394865,4360638),(124289134,2159159),rt2,(148351140,1781867),(153151617,1727047)] [rt7,rt7,rt7,rt7,rt7,rt7,(66400143,4155917),(66400143,4155917),rt783,rt783,(194164482,1333074),rt216,rt216,rt216,(194164482,1333074),rt216,rt216,rt216,rt0,rt216,(132135072,2020946),rt232,rt232,(148351140,1781867),(153151617,1727047)],
+quote90 12055 95736942237 5351968051 152450219 1735057 0 0 [rt0,rt0,rt3,rt3,rt0,rt0,rt0,rt39,rt1,rt2,rt922,rt2,rt1,rt1,rt0,rt0,rt2,rt1,rt2,rt479,rt598,rt599,rt2,rt341,rt342] [rt7,rt7,rt7,rt7,rt7,rt7,rt343,rt343,rt2,rt783,rt344,rt74,rt74,rt74,rt344,rt74,rt74,rt74,rt344,rt74,rt600,rt232,rt232,rt341,rt342],
+quote90 12055 95736942237 5351968051 152450219 1735057 0 0 [rt3,rt1,rt1,rt3,rt12,rt3,rt0,rt39,rt0,rt0,rt1,rt3,rt3,rt2,rt2,rt1,rt1,rt0,rt1,rt479,rt598,rt599,(206847027,1238370),rt341,rt342] [rt7,rt7,rt7,rt7,rt7,rt7,rt343,rt343,rt2,rt0,rt1,rt74,rt74,rt74,rt344,rt74,rt74,rt74,rt3,rt74,rt600,rt232,rt232,rt341,rt342]]
 private theorem success : checkAll p_3_1_0_0_0 lg mn introIndices startCap tickets = true := by decide +kernel
-private theorem amount : price p_3_1_0_0_0 lg mn ≤ 107290384193895998 := by decide +kernel
-theorem cert : Cert p_3_1_0_0_0 ![5000000000000,1490000000000,0,0] 107290384193895998 := approve _ lg mn tickets _ success amount
-theorem total : totalFee p_3_1_0_0_0 107290384193895998 ≤ 109565509640918056 := by decide +kernel
+private theorem amount : price p_3_1_0_0_0 lg mn ≤ 108492028086583452 := by decide +kernel
+theorem cert : Cert p_3_1_0_0_0 vx1 108492028086583452 := approve _ lg mn tickets _ success amount
+theorem total : totalFee p_3_1_0_0_0 108492028086583452 ≤ 111387075334336268 := by decide +kernel
 end p_3_1_0_0_0_v
 
 namespace p_9_0_0_0_0_v
-private def lg : Ledger := ⟨![5000000000000,1490000000000,0,0],![792800520240,7441206344,2319619995,361739485],fun i => ([![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![81326403994,24196897420,0,172029320],
-![0,0,0,0],
-![795673063615,0,12174120376,0],
-![0,0,0,0],
-![0,85438193828,0,0],
-![0,0,0,734039183],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,258479481],
-![0,8805534598,0,0],
-![0,143979634342,87333174571,613737244],
-![11157903206355,406350765003,0,835345014],
-![1242924547097,0,0,0],
-![39845762961920,563266887525,61894917071,0],
-![40386598359170,236592725238,0,0]] : List Vec).getD i (fun _ => 0)⟩
+private def lg : Ledger := ⟨vx1,vx71,fun i => ([vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx34,
+vx0,
+![1175972472882,119304283292,18310204076,0],
+vx0,
+vx0,
+![0,0,0,839144678],
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+![1473665351388,390876206315,25420042688,184729643],
+![63161971163001,902234683426,99237416947,997216556],
+vx0,
+vx56,
+vx0] : List Vec).getD i (fun _ => 0)⟩
 private def mn : Menu
-  | none => ![2063648536329,119150907392,21453650747,447426065]
+  | none => vx35
   | some i => match i.val with
-    | 1 => ![379917954009,113882559642,9823265889,451680169]
-    | 3 => ![375235384581,113882568085,9823265889,457173568]
-    | 4 => ![375235384581,113882568085,9823265889,457173568]
-    | 5 => ![1838612350029,116470323911,19114180348,505842468]
-    | 7 => ![1947406324389,117434659960,20245200701,474358709]
-    | 9 => ![1840376549349,116485783341,19716810937,505328607]
-    | 10 => ![1991907587500,118081361381,20707834570,463815119]
-    | 12 => ![1830169028849,116516700454,19273596352,508301716]
-    | 13 => ![2019924139359,118499045230,20999092748,457414562]
-    | 15 => ![3320552207499,115426867993,17270246078,563005539]
-    | 16 => ![4228570011279,161460240030,48534892779,362725483]
-    | 17 => ![2603231936125,117084789098,19834942377,485648814]
-    | 18 => ![2541925927989,116935430921,19659785227,490556320]
+    | 1 => ![635935335966,51513250086,12004901819,249721133]
+    | 3 => ![585363914966,51513296317,11046669264,249721282]
+    | 4 => ![585363914966,51513296317,11046669264,249721282]
+    | 5 => ![2105468589607,105928267619,18080706584,417307301]
+    | 7 => vx35
+    | 9 => ![1807852646607,105928267619,18319255222,417306539]
+    | 10 => vx35
+    | 12 => ![1828509507607,106169319304,20027840339,412380540]
+    | 13 => vx35
+    | 15 => ![2462647867608,105928267619,18080706584,417307301]
+    | 16 => ![3474117212298,143941446005,38057542300,205668441]
+    | 17 => ![1866602954304,105928267619,18080706584,417307301]
+    | 18 => vx35
     | _ => fun _ => 0
 private def tickets : List Ticket := [
-⟨50956,113881764388,9822257894,127574842,3058623,88188923,4516796,[77343125, 77343125, 77343125, 77343125, 77343125, 77343125, 70121046, 70121046, 135724928, 135724928, 114611824, 75284764, 75284764, 75284764, 114611824, 75284764, 75284764, 75284764, 114611824, 70280285, 50577847, 115699550, 115699550, 161639452, 192827340],[5181012, 5181012, 5181012, 5181012, 5181012, 5181012, 5729349, 5729349, 2870112, 2870112, 3425612, 5323488, 5323488, 5323488, 3425612, 5323488, 5323488, 5323488, 3425612, 5716665, 8022640, 3391333, 3391333, 2378696, 1961403]⟩,
-⟨50956,113881764388,9822257894,126002473,3102676,87101988,4571730,[77343125, 77343125, 77343125, 77343125, 77343125, 77343125, 69859219, 69859219, 135414868, 135414868, 114349997, 75284764, 75284764, 75284764, 114349997, 75284764, 75284764, 75284764, 114349997, 70280285, 50462304, 115699550, 115699550, 161625512, 192827340],[5181012, 5181012, 5181012, 5181012, 5181012, 5181012, 5750205, 5750205, 2876926, 2876926, 3434721, 5323488, 5323488, 5323488, 3434721, 5323488, 5323488, 5323488, 3434721, 5716665, 8040857, 3391333, 3391333, 2378928, 1961403]⟩,
-⟨50956,113881764388,9822257894,126002473,3102676,87101988,4571730,[77343125, 77343125, 77343125, 77343125, 77343125, 77343125, 69859219, 69859219, 135414868, 135414868, 114349997, 75284764, 75284764, 75284764, 114349997, 75284764, 75284764, 75284764, 114349997, 70280285, 50462304, 115699550, 115699550, 161625512, 192827340],[5181012, 5181012, 5181012, 5181012, 5181012, 5181012, 5750205, 5750205, 2876926, 2876926, 3434721, 5323488, 5323488, 5323488, 3434721, 5323488, 5323488, 5323488, 3434721, 5716665, 8040857, 3391333, 3391333, 2378928, 1961403]⟩,
-⟨51339,116469351295,10229693448,0,0,0,0,[121746274, 121746274, 121746274, 121746274, 121746274, 121746274, 107355101, 107355101, 179818017, 179818017, 146945235, 96867719, 96867719, 96867719, 151845879, 96867719, 96867719, 96867719, 129133695, 90428535, 67009122, 121575922, 122923689, 163621810, 194193076],[3221922, 3221922, 3221922, 3221922, 3221922, 3221922, 3678090, 3678090, 2118631, 2118631, 2623556, 4096044, 4096044, 4096044, 2541893, 4096044, 4096044, 4096044, 3014949, 4403605, 6009069, 3226695, 3188934, 2345663, 1944897]⟩,
-⟨50434,117433870873,9257466846,0,0,0,0,[128950225, 128950225, 128950225, 128950225, 128950225, 128950225, 113438420, 113438420, 187021968, 187021968, 157929197, 100369330, 100369330, 100369330, 157929197, 100369330, 100369330, 100369330, 157929197, 93697380, 69693672, 122529303, 124095731, 163945688, 194414652],[3020089, 3020089, 3020089, 3020089, 3020089, 3020089, 3466437, 3466437, 2031565, 2031565, 2440523, 3947926, 3947926, 3947926, 2440523, 3947926, 3947926, 3947926, 2440523, 4238396, 5765241, 3199984, 3156097, 2340266, 1942219]⟩,
-⟨53259,116484992577,11567801323,0,0,0,0,[121863098, 121863098, 121863098, 121863098, 121863098, 121863098, 107453752, 107453752, 179934841, 179934841, 151944530, 98733447, 98733447, 98733447, 151944530, 98733447, 98733447, 98733447, 151944530, 92170241, 67052656, 121591383, 123548177, 163627062, 194196669],[3218649, 3218649, 3218649, 3218649, 3218649, 3218649, 3674658, 3674658, 2117219, 2117219, 2540249, 4017124, 4017124, 4017124, 2540249, 4017124, 4017124, 4017124, 2540249, 4315578, 6005115, 3226261, 3171438, 2345575, 1944854]⟩,
-⟨49792,118080571369,9457446814,0,0,0,0,[131896938, 131896938, 131896938, 131896938, 131896938, 131896938, 115926748, 115926748, 189968681, 189968681, 160417525, 101801633, 101801633, 101801633, 160417525, 101801633, 101801633, 101801633, 160417525, 95034472, 70791763, 122919275, 124575144, 164078168, 194505286],[2954229, 2954229, 2954229, 2954229, 2954229, 2954229, 3384967, 3384967, 1995952, 1995952, 2399058, 3887339, 3887339, 3887339, 2399058, 3887339, 3887339, 3887339, 2399058, 4173591, 5675923, 3189058, 3142665, 2338058, 1941124]⟩,
-⟨56174,116515593297,15174753913,0,0,0,0,[121187192, 121187192, 121187192, 121187192, 121187192, 121187192, 106882989, 106882989, 179258935, 179258935, 151373766, 97361267, 97361267, 97361267, 151373766, 97361267, 97361267, 97361267, 129133695, 90889275, 66800780, 121501933, 123088887, 163596674, 194175880],[3237586, 3237586, 3237586, 3237586, 3237586, 3237586, 3694516, 3694516, 2125388, 2125388, 2549760, 4075167, 4075167, 4075167, 2549760, 4075167, 4075167, 4075167, 3014949, 4380319, 6027992, 3228768, 3184306, 2346082, 1945105]⟩,
-⟨60565,118498252344,16841406418,0,0,0,0,[133752085, 133752085, 133752085, 133752085, 133752085, 133752085, 117493312, 117493312, 191823828, 191823828, 161984089, 102703361, 102703361, 102703361, 161984089, 102703361, 102703361, 102703361, 146945235, 95876259, 71483083, 123164788, 124876966, 164161573, 194562346],[2913464, 2913464, 2913464, 2913464, 2913464, 2913464, 3341077, 3341077, 1973531, 1973531, 2372953, 3849196, 3849196, 3849196, 2372953, 3849196, 3849196, 3849196, 2623556, 4137983, 5620855, 3182179, 3134209, 2336668, 1940434]⟩,
-⟨42118,115426055996,4262902641,0,0,0,0,[110001470, 110001470, 110001470, 110001470, 110001470, 110001470, 100408302, 100408302, 187543638, 187543638, 161782134, 91158944, 91158944, 91158944, 171188072, 91158944, 91158944, 91158944, 171188072, 85099245, 103576754, 119250489, 119250489, 168033527, 197211283],[3586017, 3586017, 3586017, 3586017, 3586017, 3586017, 3946277, 3946277, 2025261, 2025261, 2376318, 4366690, 4366690, 4366690, 2222930, 4366690, 4366690, 4366690, 2222930, 4689714, 3812251, 3291846, 3291846, 2272147, 1908420]⟩,
-⟨0,161459448788,0,0,0,0,0,[170456466, 202924353, 202924353, 170456466, 250671239, 250671239, 202924353, 202924353, 115173298, 115173298, 250671239, 187953516, 187953516, 187953516, 202924353, 187953516, 187953516, 187953516, 202924353, 175459496, 125982562, 142519519, 153411474, 170736685, 199060607],[2231772, 1839373, 1839373, 2231772, 1445925, 1445925, 1839373, 1839373, 3406077, 3406077, 1445925, 2020307, 2020307, 2020307, 1839373, 2020307, 2020307, 2020307, 1839373, 2171307, 3103234, 2720807, 2515805, 2228385, 1886069]⟩,
-⟨46734,117084007627,7299787982,0,0,0,0,[126337113, 126337113, 126337113, 126337113, 126337113, 126337113, 115319325, 115319325, 203879281, 203879281, 175873870, 99099179, 99099179, 99099179, 170456466, 99099179, 99099179, 99099179, 186099095, 92511661, 85876508, 123670593, 123670593, 165898073, 195750346],[3093300, 3093300, 3093300, 3093300, 3093300, 3093300, 3401986, 3401986, 1831504, 1831504, 2166299, 4001653, 4001653, 4001653, 2231772, 4001653, 4001653, 4001653, 2042719, 4298323, 4643456, 3168008, 3168008, 2307732, 1926076]⟩,
-⟨44896,116934636080,6192963250,0,0,0,0,[125221464, 125221464, 125221464, 125221464, 125221464, 125221464, 114300971, 114300971, 146945235, 202763632, 170456466, 98556898, 98556898, 98556898, 115173298, 98556898, 98556898, 98556898, 146945235, 92005428, 84363748, 123489083, 123489083, 165715566, 195625486],[3124558, 3124558, 3124558, 3124558, 3124558, 3124558, 3436427, 3436427, 2623556, 1841315, 2231772, 4024592, 4024592, 4024592, 3406077, 4024592, 4024592, 4024592, 2623556, 4323908, 4733485, 3173094, 3173094, 2310773, 1927585]⟩,
-⟨58839,119150114451,17189793641,0,0,0,0,[136647357, 136647357, 136647357, 136647357, 136647357, 136647357, 119938201, 119938201, 146945235, 129133695, 164428978, 104110660, 104110660, 104110660, 164428978, 104110660, 104110660, 104110660, 164428978, 97190009, 72562005, 123547952, 125348011, 164291740, 194651398],[2849843, 2849843, 2849843, 2849843, 2849843, 2849843, 3272579, 3272579, 2623556, 3014949, 2332212, 3790972, 3790972, 3790972, 2332212, 3790972, 3790972, 3790972, 2332212, 4082412, 5534912, 3171444, 3121012, 2334499, 1939358]⟩]
+quote90 12055 51512460826 7076422806 162228344 1623394 109372908 2472482 [rt1,rt2,rt1,rt0,rt1,(195952001,1318269),rt0,rt784,rt1,rt0,rt1,rt3,rt2,rt0,rt3,rt1,rt0,rt0,rt1,(93047412,2927083),rt593,(272609579,913806),rt923,rt544,rt545] [rt31,rt31,rt31,rt31,rt31,rt31,rt287,rt287,(177957800,1467303),(177957800,1467303),rt709,rt345,rt345,rt345,rt709,rt345,rt345,rt345,rt709,rt345,rt594,rt546,rt546,rt544,rt545],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt6,rt6,rt6,rt0,rt0,rt436,rt1,rt437,rt2,rt2,rt0,rt3,rt3,rt3,rt2,rt2,rt0,rt0,rt3,rt924,rt333,rt602,rt547,rt288,rt289] [rt31,rt31,rt31,rt31,rt31,rt31,rt129,rt129,rt548,rt548,rt396,rt165,rt165,rt165,rt396,rt165,rt165,rt165,rt396,rt165,rt334,rt290,rt290,rt288,rt289],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt2,rt6,rt0,rt0,rt0,rt436,rt0,rt437,rt1,rt0,(175509162,1487584),rt1,rt0,rt1,rt0,rt0,rt0,rt0,rt6,rt924,rt333,rt602,rt547,rt288,rt289] [rt31,rt31,rt31,rt31,rt31,rt31,rt129,rt129,rt548,rt548,rt396,rt165,rt165,rt165,rt396,rt165,rt165,rt165,rt396,rt165,rt334,rt290,rt290,rt288,rt289],
+quote90 12055 105927470216 4440081915 165877968 1581717 0 0 [rt1,rt1,rt2,rt1,rt1,rt0,rt3,rt96,rt0,rt0,rt0,rt1,rt0,rt0,rt1,rt2,rt6,rt0,rt6,rt291,(50426148,5514302),(274408498,907485),rt346,rt130,rt925] [rt9,rt9,rt9,rt9,rt9,rt9,rt233,rt233,rt0,rt0,rt926,rt23,rt23,rt23,rt3,rt23,rt23,rt23,rt3,rt23,(132729200,2011999),rt131,rt131,rt130,rt925],
+quote90 12055 105927470216 4715318858 165877968 1581717 0 0 [rt2,rt0,rt1,rt0,rt0,rt1,rt1,rt96,rt1,rt2,rt1,rt1,rt2,rt1,rt3,rt3,rt6,rt1,rt0,rt291,rt397,rt6,rt346,rt130,rt199] [rt9,rt9,rt9,rt9,rt9,rt9,rt25,rt25,rt0,rt0,rt104,rt23,rt23,rt23,rt104,rt23,rt23,rt23,rt104,rt23,rt398,rt131,rt131,rt130,rt199],
+quote90 12055 105927470216 4399991917 168066489 1556725 0 0 [rt0,rt1,rt0,rt2,rt1,(210566081,1217368),rt0,rt785,rt0,rt2,(186884964,1393365),rt6,rt2,rt41,rt3,rt2,rt2,rt2,rt2,(96393267,2820771),rt397,rt549,(182657820,1428376),rt927,rt199] [rt9,rt9,rt9,rt9,rt9,rt9,rt25,rt25,rt270,rt0,rt104,rt347,rt347,rt347,rt104,rt347,rt347,rt347,rt104,rt347,rt398,rt928,rt928,rt927,rt199],
+quote90 12055 105927470216 4855945124 165877968 1581717 0 0 [rt0,rt0,rt0,rt0,rt0,rt0,rt3,rt96,rt0,rt0,rt1,rt2,rt1,rt1,rt0,rt0,rt0,rt1,rt0,rt291,rt397,rt549,rt0,rt130,rt199] [rt9,rt9,rt9,rt9,rt9,rt9,rt25,rt25,rt270,rt270,rt104,rt23,rt23,rt23,rt104,rt23,rt23,rt23,rt104,rt23,rt398,rt131,rt131,rt130,rt199],
+quote90 12055 106168537391 4200023737 183741584 1419400 0 0 [rt16,rt1,rt3,rt2,rt0,rt0,rt2,(137176936,1945021),rt1,rt1,rt32,rt2,rt3,rt3,rt12,rt0,rt3,rt1,rt3,(100889544,2690432),(47570899,5853610),rt2,rt0,rt929,rt930] [rt255,rt255,rt255,rt255,rt255,rt255,rt710,rt710,(188089107,1383392),(188089107,1383392),rt711,rt348,rt348,rt348,rt711,rt348,rt348,rt348,rt711,rt348,(125213753,2141406),rt931,rt931,rt929,rt930],
+quote90 12055 105927470216 4939980652 165877968 1581717 0 0 [rt0,rt1,rt0,rt3,rt2,rt2,rt1,rt96,rt0,rt0,rt0,rt2,rt0,rt0,rt0,rt0,rt0,rt2,rt0,rt291,rt397,rt549,rt346,rt130,rt199] [rt9,rt9,rt9,rt9,rt9,rt9,rt25,rt25,rt270,rt270,rt104,rt23,rt23,rt23,rt104,rt23,rt23,rt23,rt104,rt23,rt398,rt131,rt131,rt130,rt199],
+quote90 12055 105927470216 4095753174 165877968 1581717 0 0 [rt2,rt2,rt2,rt2,rt0,rt1,rt1,rt96,rt1,rt2,rt0,rt6,rt2,rt0,rt2,rt2,rt0,rt1,rt2,rt291,(54108410,5131675),(275848737,902424),rt346,rt130,rt932] [rt9,rt9,rt9,rt9,rt9,rt9,rt233,rt233,rt1,rt2,rt712,rt23,rt23,rt23,rt712,rt23,rt23,rt23,rt712,rt23,(142421464,1866044),rt131,rt131,rt130,rt932],
+quote90 0 143940659853 0 250671290 990891 0 0 [rt2,rt1,rt0,rt0,rt2,rt1,rt0,(260668044,955765),rt0,rt0,rt0,rt2,rt1,rt0,rt0,rt3,rt1,rt0,rt2,(148336127,1782038),(64535929,4280307),(279927242,888094),(205011486,1248735),rt933,rt934] [rt399,rt399,rt399,rt399,rt399,rt399,rt935,rt935,rt2,rt2,rt936,rt349,rt349,rt349,rt936,rt349,rt349,rt349,rt936,rt349,(169868261,1536149),rt937,rt937,rt933,rt934],
+quote90 12055 105927470216 4651374526 165877968 1581717 0 0 [rt1,rt2,rt1,rt1,rt0,rt2,rt1,rt96,rt2,rt0,rt938,rt0,rt3,rt2,rt2,rt2,rt2,rt1,rt0,rt291,(47963617,5803525),(273445330,910869),rt346,rt130,rt939] [rt9,rt9,rt9,rt9,rt9,rt9,rt292,rt292,rt0,rt1,rt940,rt23,rt23,rt23,rt940,rt23,rt23,rt23,rt940,rt23,(126247447,2121559),rt131,rt131,rt130,rt939],
+quote90 12055 105927470216 4939980652 165877968 1581717 0 0 [rt0,rt3,rt0,rt1,rt1,rt0,rt0,rt96,rt2,rt0,rt938,rt0,rt2,rt1,rt2,rt3,rt1,rt0,rt3,rt291,rt397,rt6,rt346,rt130,rt199] [rt9,rt9,rt9,rt9,rt9,rt9,rt25,rt25,rt270,rt270,rt104,rt23,rt23,rt23,rt104,rt23,rt23,rt23,rt104,rt23,rt398,rt131,rt131,rt130,rt199],
+quote90 12055 105927470216 4939980652 165877968 1581717 0 0 [rt3,rt16,rt0,rt3,rt32,rt0,rt2,rt96,rt0,rt0,rt1,rt2,rt16,rt0,rt1,rt0,rt1,rt0,rt2,rt291,rt397,rt2,rt346,rt130,rt199] [rt9,rt9,rt9,rt9,rt9,rt9,rt25,rt25,rt270,rt1,rt104,rt23,rt23,rt23,rt104,rt23,rt23,rt23,rt104,rt23,rt398,rt131,rt131,rt130,rt199]]
 private theorem success : checkAll p_9_0_0_0_0 lg mn introIndices startCap tickets = true := by decide +kernel
-private theorem amount : price p_9_0_0_0_0 lg mn ≤ 112675104544939288 := by decide +kernel
-theorem cert : Cert p_9_0_0_0_0 ![5000000000000,1490000000000,0,0] 112675104544939288 := approve _ lg mn tickets _ success amount
-theorem total : totalFee p_9_0_0_0_0 112675104544939288 ≤ 115012720698534614 := by decide +kernel
+private theorem amount : price p_9_0_0_0_0 lg mn ≤ 107371122138913149 := by decide +kernel
+theorem cert : Cert p_9_0_0_0_0 vx1 107371122138913149 := approve _ lg mn tickets _ success amount
+theorem total : totalFee p_9_0_0_0_0 107371122138913149 ≤ 110362491235190349 := by decide +kernel
 end p_9_0_0_0_0_v
 
 namespace p_9_1_1_0_0_v
-private def lg : Ledger := ⟨![5000000000000,1490000000000,0,0],![792800520240,7441206344,2319619995,361739485],fun i => ([![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![81326403994,24196897420,0,172029320],
-![0,0,0,0],
-![795673063615,0,12174120376,0],
-![0,0,0,0],
-![0,3341042612,0,0],
-![0,82097151216,0,734039183],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,8805534598,0,0],
-![0,0,0,258479481],
-![0,143979634342,0,613737244],
-![11157903206354,406350765003,87333174570,835345014],
-![41088687509016,0,0,0],
-![0,799859612762,61894917072,0],
-![40386598359171,0,0,0]] : List Vec).getD i (fun _ => 0)⟩
+private def lg : Ledger := ⟨vx1,vx71,fun i => ([vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx34,
+vx0,
+![1175972472882,119304283292,13711173993,0],
+![0,0,2096509295,0],
+![0,0,2502520790,0],
+![0,0,0,839144678],
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+![1473665351388,661182867560,25420042688,1181949526],
+![63161971163001,0,99237416947,0],
+![0,631928022181,0,0],
+vx0,
+vx0] : List Vec).getD i (fun _ => 0)⟩
 private def mn : Menu
-  | none => ![1793045009850,116720073687,18640464413,519114620]
+  | none => vx36
   | some i => match i.val with
-    | 1 => ![379917954011,113882559642,9823265889,451680169]
-    | 3 => ![375235384581,113882568085,9823265889,457173568]
-    | 4 => ![375235384581,113882568085,9823265889,457173568]
-    | 5 => ![1838612350031,116470323912,19114180348,505842468]
-    | 7 => ![1947406324389,117434659960,20245200701,474358709]
-    | 9 => ![1840376549351,116485783341,19716810938,505328607]
-    | 10 => ![1991907587501,118081361381,20707834570,463815119]
-    | 12 => ![1830169028850,116516650892,19273596352,508301716]
-    | 13 => ![2019924139361,118499045230,20999092748,457414562]
-    | 15 => ![2539554739301,115426867993,17270246078,563005539]
-    | 16 => ![3381076227585,211369858175,38457568348,350388918]
-    | 17 => ![1942388060850,117084789098,19834942378,485648814]
-    | 18 => ![1891094763850,116935430921,19659785228,490556320]
+    | 1 => ![635935335966,51513250086,12004901817,249721133]
+    | 3 => ![585363914966,51513258252,11046669262,249721271]
+    | 4 => ![585363914966,51513258252,11046669262,249721271]
+    | 5 => ![2105468589607,105928267619,18080706582,417306539]
+    | 7 => vx36
+    | 9 => ![1807852646607,105928267619,18319255220,417306539]
+    | 10 => vx36
+    | 12 => ![1828509507607,106169394342,20027840337,412380540]
+    | 13 => vx36
+    | 15 => ![2462647867608,105928267619,18080706582,417306539]
+    | 16 => ![3474117214980,143941446005,38057542298,205668441]
+    | 17 => ![1866602954304,105928267619,18080706582,417306539]
+    | 18 => vx36
     | _ => fun _ => 0
 private def tickets : List Ticket := [
-⟨50956,113881764388,9822257894,127574842,3058623,88188923,4516796,[77343125, 77343125, 77343125, 77343125, 77343125, 77343125, 70121046, 70121046, 135724928, 135724928, 114611824, 75284764, 75284764, 75284764, 114611824, 75284764, 75284764, 75284764, 114611824, 70280285, 50577847, 115699550, 115699550, 161639452, 192827340],[5181012, 5181012, 5181012, 5181012, 5181012, 5181012, 5729349, 5729349, 2870112, 2870112, 3425612, 5323488, 5323488, 5323488, 3425612, 5323488, 5323488, 5323488, 3425612, 5716665, 8022640, 3391333, 3391333, 2378696, 1961403]⟩,
-⟨50956,113881764388,9822257894,126002473,3102676,87101988,4571730,[77343125, 77343125, 77343125, 77343125, 77343125, 77343125, 69859219, 69859219, 135414868, 135414868, 114349997, 75284764, 75284764, 75284764, 114349997, 75284764, 75284764, 75284764, 114349997, 70280285, 50462304, 115699550, 115699550, 161625512, 192827340],[5181012, 5181012, 5181012, 5181012, 5181012, 5181012, 5750205, 5750205, 2876926, 2876926, 3434721, 5323488, 5323488, 5323488, 3434721, 5323488, 5323488, 5323488, 3434721, 5716665, 8040857, 3391333, 3391333, 2378928, 1961403]⟩,
-⟨50956,113881764388,9822257894,126002473,3102676,87101988,4571730,[77343125, 77343125, 77343125, 77343125, 77343125, 77343125, 69859219, 69859219, 135414868, 135414868, 114349997, 75284764, 75284764, 75284764, 114349997, 75284764, 75284764, 75284764, 114349997, 70280285, 50462304, 115699550, 115699550, 161625512, 192827340],[5181012, 5181012, 5181012, 5181012, 5181012, 5181012, 5750205, 5750205, 2876926, 2876926, 3434721, 5323488, 5323488, 5323488, 3434721, 5323488, 5323488, 5323488, 3434721, 5716665, 8040857, 3391333, 3391333, 2378928, 1961403]⟩,
-⟨51339,116469351295,10229693448,0,0,0,0,[121746274, 121746274, 121746274, 121746274, 121746274, 121746274, 107355101, 107355101, 179818017, 170456466, 151845879, 96867719, 96867719, 96867719, 151845879, 96867719, 96867719, 96867719, 151845879, 90428535, 67009122, 121575922, 122923689, 163621810, 194193076],[3221922, 3221922, 3221922, 3221922, 3221922, 3221922, 3678090, 3678090, 2118631, 2231772, 2541893, 4096044, 4096044, 4096044, 2541893, 4096044, 4096044, 4096044, 2541893, 4403605, 6009069, 3226695, 3188934, 2345663, 1944897]⟩,
-⟨50434,117433870873,9257466846,0,0,0,0,[128950225, 128950225, 128950225, 128950225, 128950225, 128950225, 113438420, 113438420, 187021968, 187021968, 157929197, 100369330, 100369330, 100369330, 157929197, 100369330, 100369330, 100369330, 157929197, 93697380, 69693672, 122529303, 124095731, 163945688, 194414652],[3020089, 3020089, 3020089, 3020089, 3020089, 3020089, 3466437, 3466437, 2031565, 2031565, 2440523, 3947926, 3947926, 3947926, 2440523, 3947926, 3947926, 3947926, 2440523, 4238396, 5765241, 3199984, 3156097, 2340266, 1942219]⟩,
-⟨53259,116484992577,11567801323,0,0,0,0,[121863098, 121863098, 121863098, 121863098, 121863098, 121863098, 107453752, 107453752, 179934841, 179934841, 151944530, 98733447, 98733447, 98733447, 151944530, 98733447, 98733447, 98733447, 151944530, 92170241, 67052656, 121591383, 123548177, 163627062, 194196669],[3218649, 3218649, 3218649, 3218649, 3218649, 3218649, 3674658, 3674658, 2117219, 2117219, 2540249, 4017124, 4017124, 4017124, 2540249, 4017124, 4017124, 4017124, 2540249, 4315578, 6005115, 3226261, 3171438, 2345575, 1944854]⟩,
-⟨49792,118080571369,9457446814,0,0,0,0,[131896938, 131896938, 131896938, 131896938, 131896938, 131896938, 115926748, 115926748, 189968681, 189968681, 160417525, 101801633, 101801633, 101801633, 160417525, 101801633, 101801633, 101801633, 146945235, 95034472, 70791763, 122919275, 124575144, 164078168, 194505286],[2954229, 2954229, 2954229, 2954229, 2954229, 2954229, 3384967, 3384967, 1995952, 1995952, 2399058, 3887339, 3887339, 3887339, 2399058, 3887339, 3887339, 3887339, 2623556, 4173591, 5675923, 3189058, 3142665, 2338058, 1941124]⟩,
-⟨56174,116515593297,15174753913,0,0,0,0,[121187192, 121187192, 121187192, 121187192, 121187192, 121187192, 106882989, 106882989, 170456466, 179258935, 151373766, 97361267, 97361267, 97361267, 151373766, 97361267, 97361267, 97361267, 129133695, 90889275, 66800780, 121501933, 123088887, 163596674, 194175880],[3237586, 3237586, 3237586, 3237586, 3237586, 3237586, 3694516, 3694516, 2231772, 2125388, 2549760, 4075167, 4075167, 4075167, 2549760, 4075167, 4075167, 4075167, 3014949, 4380319, 6027992, 3228768, 3184306, 2346082, 1945105]⟩,
-⟨60565,118498252344,16841406418,0,0,0,0,[133752085, 133752085, 133752085, 133752085, 133752085, 133752085, 117493312, 117493312, 191823828, 191823828, 161984089, 102703361, 102703361, 102703361, 161984089, 102703361, 102703361, 102703361, 161984089, 95876259, 71483083, 123164788, 124876966, 164161573, 194562346],[2913464, 2913464, 2913464, 2913464, 2913464, 2913464, 3341077, 3341077, 1973531, 1973531, 2372953, 3849196, 3849196, 3849196, 2372953, 3849196, 3849196, 3849196, 2372953, 4137983, 5620855, 3182179, 3134209, 2336668, 1940434]⟩,
-⟨42118,115426055996,4262902641,0,0,0,0,[110001470, 110001470, 110001470, 110001470, 110001470, 110001470, 100408302, 100408302, 187543638, 187543638, 161782134, 91158944, 91158944, 91158944, 171188072, 91158944, 91158944, 91158944, 171188072, 85099245, 84305237, 119250489, 119250489, 165708507, 195620657],[3586017, 3586017, 3586017, 3586017, 3586017, 3586017, 3946277, 3946277, 2025261, 2025261, 2376318, 4366690, 4366690, 4366690, 2222930, 4366690, 4366690, 4366690, 2222930, 4689714, 4736968, 3291846, 3291846, 2310891, 1927644]⟩,
-⟨0,211369077832,0,0,0,0,0,[170456466, 202924353, 223882678, 202924353, 202924353, 202924353, 170456466, 170456466, 146945235, 146945235, 238094144, 156754368, 156754368, 156754368, 170456466, 156754368, 156754368, 156754368, 202924353, 146334280, 105070218, 135092791, 142968651, 168213706, 197334550],[2231772, 1839373, 1666670, 1839373, 1839373, 1839373, 2231772, 2231772, 2623556, 2623556, 1549564, 2460100, 2460100, 2460100, 2231772, 2460100, 2460100, 2460100, 1839373, 2636981, 3757586, 2884003, 2710938, 2269145, 1906930]⟩,
-⟨46734,117084007627,7299787982,0,0,0,0,[126337113, 126337113, 126337113, 126337113, 126337113, 126337113, 113157811, 113157811, 186689667, 186689667, 157648588, 99099179, 99099179, 99099179, 157648588, 99099179, 99099179, 99099179, 157648588, 92511661, 69569840, 122485326, 123670593, 163930749, 194404432],[3093300, 3093300, 3093300, 3093300, 3093300, 3093300, 3476200, 3476200, 2035581, 2035581, 2445199, 4001653, 4001653, 4001653, 2445199, 4001653, 4001653, 4001653, 2445199, 4298323, 5776489, 3201216, 3168008, 2340515, 1942343]⟩,
-⟨44896,116934636080,6192963250,0,0,0,0,[125221464, 125221464, 125221464, 125221464, 125221464, 125221464, 110289698, 110289698, 183293207, 183293207, 154780475, 98556898, 98556898, 98556898, 146945235, 98556898, 98556898, 98556898, 154780475, 92005428, 68304150, 122035834, 123489083, 163778049, 194299965],[3124558, 3124558, 3124558, 3124558, 3124558, 3124558, 3575989, 3575989, 2076630, 2076630, 2492992, 4024592, 4024592, 4024592, 2623556, 4024592, 4024592, 4024592, 2492992, 4323908, 5891447, 3213809, 3173094, 2343059, 1943605]⟩,
-⟨45487,116718914043,8229774025,0,0,0,0,[118728973, 118728973, 118728973, 118728973, 118728973, 118728973, 104807166, 104807166, 170456466, 170456466, 149297943, 95401105, 95401105, 95401105, 149297943, 95401105, 95401105, 95401105, 129133695, 89059413, 65884726, 121176609, 122432792, 163486156, 194100271],[3306458, 3306458, 3306458, 3306458, 3306458, 3306458, 3766739, 3766739, 2231772, 2231772, 2584351, 4158082, 4158082, 4158082, 2584351, 4158082, 4158082, 4158082, 3014949, 4472801, 6111194, 3237882, 3202688, 2347923, 1946019]⟩]
+quote90 12055 51512460826 7076422806 162228344 1623394 109372908 2472482 [rt0,rt2,rt1,rt0,rt0,(195952001,1318269),rt1,rt784,rt0,rt2,(180398102,1447092),rt0,rt0,rt2,rt2,rt2,rt2,rt1,rt2,(93047412,2927083),rt593,rt6,rt923,rt544,rt545] [rt31,rt31,rt31,rt31,rt31,rt31,rt287,rt287,(177957800,1467303),rt0,rt709,rt345,rt345,rt345,rt709,rt345,rt345,rt345,rt709,rt345,rt594,rt546,rt546,rt544,rt545],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt2,rt6,rt6,rt1,rt2,rt436,rt0,rt437,rt1,rt1,(175509162,1487584),rt1,rt0,rt2,rt3,rt0,rt0,rt1,rt2,rt924,rt333,rt602,rt547,rt288,rt289] [rt31,rt31,rt31,rt31,rt31,rt31,rt129,rt129,rt548,rt548,rt396,rt165,rt165,rt165,rt396,rt165,rt165,rt165,rt396,rt165,rt334,rt290,rt290,rt288,rt289],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt2,rt2,rt1,rt0,rt0,rt436,rt1,rt437,rt2,rt0,rt1,rt1,rt1,rt1,rt3,rt1,rt2,rt0,rt0,rt924,rt333,rt602,rt547,rt288,rt289] [rt31,rt31,rt31,rt31,rt31,rt31,rt129,rt129,rt548,rt548,rt396,rt165,rt165,rt165,rt396,rt165,rt165,rt165,rt396,rt165,rt334,rt290,rt290,rt288,rt289],
+quote90 12055 105927470216 4440081915 165877968 1581717 0 0 [rt0,rt1,rt0,rt0,rt0,rt2,rt2,rt96,rt0,rt0,rt0,rt2,rt3,rt3,rt1,rt0,rt6,rt3,rt41,rt291,(50426148,5514302),(274408498,907485),rt346,rt130,rt925] [rt9,rt9,rt9,rt9,rt9,rt9,rt233,rt233,rt0,rt1,rt926,rt23,rt23,rt23,rt926,rt23,rt23,rt23,rt926,rt23,(132729200,2011999),rt131,rt131,rt130,rt925],
+quote90 12055 105927470216 4715318858 165877968 1581717 0 0 [rt0,rt3,rt1,rt1,rt2,rt0,rt2,rt96,rt0,rt1,rt1,rt1,rt3,rt0,rt0,rt1,rt6,rt1,rt1,rt291,rt397,rt549,rt346,rt130,rt199] [rt9,rt9,rt9,rt9,rt9,rt9,rt25,rt25,rt1,rt1,rt104,rt23,rt23,rt23,rt104,rt23,rt23,rt23,rt104,rt23,rt398,rt131,rt131,rt130,rt199],
+quote90 12055 105927470216 4399991917 168066489 1556725 0 0 [rt2,rt0,rt1,rt2,rt1,(210566081,1217368),rt0,rt785,rt0,rt6,rt0,rt41,rt2,rt6,rt0,rt0,rt3,rt0,rt2,(96393267,2820771),rt397,rt549,(182657820,1428376),rt927,rt199] [rt9,rt9,rt9,rt9,rt9,rt9,rt25,rt25,rt270,rt270,rt104,rt347,rt347,rt347,rt104,rt347,rt347,rt347,rt104,rt347,rt398,rt928,rt928,rt927,rt199],
+quote90 12055 105927470216 4855945124 165877968 1581717 0 0 [rt0,rt0,rt2,rt0,rt0,rt2,rt3,rt96,rt3,rt1,rt0,rt0,rt2,rt2,rt0,rt2,rt0,rt0,rt1,rt291,rt397,rt549,rt346,rt130,rt199] [rt9,rt9,rt9,rt9,rt9,rt9,rt25,rt25,rt270,rt270,rt104,rt23,rt23,rt23,rt104,rt23,rt23,rt23,rt104,rt23,rt398,rt131,rt131,rt130,rt199],
+quote90 12055 106168537391 4200023737 183741584 1419400 0 0 [rt1,rt12,rt0,rt2,rt1,rt0,rt1,(137176936,1945021),rt2,rt12,rt3,rt0,rt12,rt0,rt12,rt2,rt16,rt3,rt16,(100889544,2690432),(47570899,5853610),rt6,rt0,rt929,rt930] [rt255,rt255,rt255,rt255,rt255,rt255,rt710,rt710,rt3,(188089107,1383392),rt711,rt348,rt348,rt348,rt711,rt348,rt348,rt348,rt711,rt348,(125213753,2141406),rt931,rt931,rt929,rt930],
+quote90 12055 105927470216 4939980652 165877968 1581717 0 0 [rt0,rt2,rt2,rt0,rt0,rt0,rt2,rt96,rt2,rt1,rt0,rt0,rt1,rt2,rt3,rt2,rt1,rt1,rt0,rt291,rt397,rt549,rt346,rt130,rt199] [rt9,rt9,rt9,rt9,rt9,rt9,rt25,rt25,rt270,rt270,rt104,rt23,rt23,rt23,rt104,rt23,rt23,rt23,rt104,rt23,rt398,rt131,rt131,rt130,rt199],
+quote90 12055 105927470216 4095753174 165877968 1581717 0 0 [rt1,rt0,rt2,rt0,rt0,rt2,rt2,rt96,rt2,rt6,rt938,rt6,rt1,rt0,rt6,rt1,rt0,rt0,rt1,rt291,(54108410,5131675),(275848737,902424),rt0,rt130,rt932] [rt9,rt9,rt9,rt9,rt9,rt9,rt233,rt233,rt0,rt2,rt712,rt23,rt23,rt23,rt712,rt23,rt23,rt23,rt712,rt23,(142421464,1866044),rt131,rt131,rt130,rt932],
+quote90 0 143940659853 0 202924386 1260521 0 0 [rt2,rt3,rt3,rt0,rt0,rt3,rt0,rt6,rt1,rt0,rt0,rt1,rt2,rt2,rt3,rt0,rt0,rt2,rt0,(148336127,1782038),(64535929,4280307),(279927242,888094),(205011486,1248735),rt933,rt934] [rt399,rt399,rt399,rt399,rt399,rt399,rt935,rt935,rt6,(286640307,864506),rt2,rt349,rt349,rt349,rt2,rt349,rt349,rt349,rt936,rt349,(169868261,1536149),rt937,rt937,rt933,rt934],
+quote90 12055 105927470216 4651374526 165877968 1581717 0 0 [rt0,rt0,rt0,rt2,rt0,rt1,rt1,rt96,rt1,rt1,rt1,rt0,rt1,rt1,rt0,rt1,rt3,rt0,rt1,rt291,(47963617,5803525),(273445330,910869),rt346,rt130,rt939] [rt9,rt9,rt9,rt9,rt9,rt9,rt292,rt292,(190370438,1364497),rt0,rt3,rt23,rt23,rt23,rt940,rt23,rt23,rt23,rt3,rt23,(126247447,2121559),rt131,rt131,rt130,rt939],
+quote90 12055 105927470216 4939980652 165877968 1581717 0 0 [rt0,rt1,rt0,rt1,rt0,rt3,rt3,rt96,rt2,rt0,rt938,rt2,rt1,rt1,rt0,rt0,rt1,rt0,rt0,rt291,rt397,rt549,rt346,rt130,rt199] [rt9,rt9,rt9,rt9,rt9,rt9,rt25,rt25,rt270,rt270,rt104,rt23,rt23,rt23,rt104,rt23,rt23,rt23,rt104,rt23,rt398,rt131,rt131,rt130,rt199],
+quote90 12055 105927470216 4939980652 165877968 1581717 0 0 [rt16,rt1,rt16,rt32,rt32,rt0,rt2,rt96,rt1,rt0,rt0,rt0,rt16,rt0,rt0,rt1,rt0,rt0,rt0,rt291,rt397,rt6,rt346,rt130,rt199] [rt9,rt9,rt9,rt9,rt9,rt9,rt25,rt25,rt1,rt270,rt104,rt23,rt23,rt23,rt104,rt23,rt23,rt23,rt104,rt23,rt398,rt131,rt131,rt130,rt199]]
 private theorem success : checkAll p_9_1_1_0_0 lg mn introIndices startCap tickets = true := by decide +kernel
-private theorem amount : price p_9_1_1_0_0 lg mn ≤ 109424085387692089 := by decide +kernel
-theorem cert : Cert p_9_1_1_0_0 ![5000000000000,1490000000000,0,0] 109424085387692089 := approve _ lg mn tickets _ success amount
-theorem total : totalFee p_9_1_1_0_0 109424085387692089 ≤ 111699210834714147 := by decide +kernel
+private theorem amount : price p_9_1_1_0_0 lg mn ≤ 103205935043485538 := by decide +kernel
+theorem cert : Cert p_9_1_1_0_0 vx1 103205935043485538 := approve _ lg mn tickets _ success amount
+theorem total : totalFee p_9_1_1_0_0 103205935043485538 ≤ 106036081417464954 := by decide +kernel
 end p_9_1_1_0_0_v
 
 namespace p_9_8_8_0_0_v
-private def lg : Ledger := ⟨![5000000000000,1490000000000,0,0],![792800520240,7289793157,2368299288,358369982],fun i => ([![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![54939024612,25692049912,0,197945814],
-![0,0,0,0],
-![0,0,9073686980,0],
-![0,33596723548,0,0],
-![0,0,0,58604380],
-![0,0,0,908727426],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,296384793],
-![0,4206897409,0,0],
-![351501806738,285399492180,144154962641,1631929355],
-![9834383786842,1144143654441,0,0],
-![10463252799215,0,0,0],
-![29177565073082,0,0,0],
-![39177481296660,0,0,0]] : List Vec).getD i (fun _ => 0)⟩
+private def lg : Ledger := ⟨vx1,![1023401594641,52743908790,5042928469,238468906],fun i => ([vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx34,
+vx0,
+![0,0,6459167945,0],
+![0,0,1452035671,0],
+![0,0,6101317019,0],
+![0,67053815980,0,1061435466],
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+![2384863908270,750235604506,51478309790,72832333],
+![16907999857001,0,58896470437,1253203505],
+![16895575865799,0,0,0],
+![0,595125752547,0,0],
+![24369135476202,0,0,0]] : List Vec).getD i (fun _ => 0)⟩
 private def mn : Menu
-  | none => ![2063648536331,119150907392,21453650334,447426065]
+  | none => vx37
   | some i => match i.val with
-    | 1 => ![379918035611,113882554988,9823265974,451680247]
-    | 3 => ![375235368612,114033988615,9789374650,457173444]
-    | 4 => ![375235368612,114033988615,9789374650,457173444]
-    | 5 => ![1838612350031,116485776559,19114180413,506164668]
-    | 7 => ![1947406322694,117434663363,20245200943,474154687]
-    | 9 => ![1840376549351,116485783341,19716810368,505645498]
-    | 10 => ![1991907587502,118081361381,20707834532,463814667]
-    | 12 => ![1830169028851,116486007630,19273596483,508648578]
-    | 13 => ![2019924139361,118499045230,20999092718,457414562]
-    | 15 => ![3320552207501,116485776559,17270246138,563005383]
-    | 16 => ![3785637081024,196786129012,53867653128,227010939]
-    | 17 => ![2603231939286,117084803875,19834942000,485648814]
-    | 18 => ![2541925927991,116935430921,19659785107,490556320]
+    | 1 => ![635935335965,51513252455,12004901819,249721334]
+    | 3 => ![585363815999,51513487354,11046669221,249721334]
+    | 4 => ![585363815999,51513487354,11046669221,249721334]
+    | 5 => ![2105468493516,105928267619,18080706583,417306554]
+    | 7 => vx37
+    | 9 => ![1807852646606,105928267619,18319255055,417306554]
+    | 10 => vx37
+    | 12 => ![1807852646606,107291996163,20353630684,417306554]
+    | 13 => vx37
+    | 15 => ![2462647867608,105928267619,18080706583,417306554]
+    | 16 => ![3018281383798,164097412161,46070797014,320844744]
+    | 17 => ![1866603067607,105928267619,18080706583,417306554]
+    | 18 => vx37
     | _ => fun _ => 0
 private def tickets : List Ticket := [
-⟨50956,113881764388,9822257894,127574842,3058623,88188923,4516796,[77653184, 77653184, 77653184, 77653184, 77653184, 77653184, 68645572, 68645572, 81291048, 81291048, 68645572, 65836641, 65836641, 65836641, 68645572, 65836641, 65836641, 65836641, 68645572, 61460217, 38966569, 100018779, 171419792, 151988213, 183771572],[5159550, 5159550, 5159550, 5159550, 5159550, 5159550, 5860436, 5860436, 4916352, 4916352, 5860436, 6115561, 6115561, 6115561, 5860436, 6115561, 6115561, 6115561, 5860436, 6565639, 10470719, 3962754, 2220130, 2539521, 2070849]⟩,
-⟨50956,114033177575,9788366498,126002473,3102676,87101988,4571730,[77343125, 77343125, 77343125, 77343125, 77343125, 77343125, 68383745, 68383745, 80980989, 80980989, 68383745, 65731714, 65731714, 65731714, 68383745, 65731714, 65731714, 65731714, 68383745, 61362265, 38851026, 99977745, 171384672, 151974273, 183762035],[5181012, 5181012, 5181012, 5181012, 5181012, 5181012, 5884217, 5884217, 4934804, 4934804, 5884217, 6125091, 6125091, 6125091, 5884217, 6125091, 6125091, 6125091, 5884217, 6576939, 10503302, 3964490, 2220554, 2539754, 2070964]⟩,
-⟨50956,114033177575,9788366498,126002473,3102676,87101988,4571730,[77343125, 77343125, 77343125, 77343125, 77343125, 77343125, 68383745, 68383745, 80980989, 80980989, 68383745, 65731714, 65731714, 65731714, 68383745, 65731714, 65731714, 65731714, 68383745, 61362265, 38851026, 99977745, 171384672, 151974273, 183762035],[5181012, 5181012, 5181012, 5181012, 5181012, 5181012, 5884217, 5884217, 4934804, 4934804, 5884217, 6125091, 6125091, 6125091, 5884217, 6125091, 6125091, 6125091, 5884217, 6576939, 10503302, 3964490, 2220554, 2539754, 2070964]⟩,
-⟨51339,116484992577,10226275040,0,0,0,0,[121746274, 121746274, 121746274, 121746274, 121746274, 121746274, 105879627, 105879627, 125384138, 125384138, 105879627, 80404005, 80404005, 80404005, 105879627, 80404005, 80404005, 80404005, 103936881, 74761620, 55397844, 105854117, 178593487, 153970571, 185127771],[3221922, 3221922, 3221922, 3221922, 3221922, 3221922, 3729425, 3729425, 3120000, 3120000, 3729425, 4969142, 4969142, 4969142, 3729425, 4969142, 4969142, 4969142, 3797018, 5359699, 7304823, 3730313, 2133430, 2506488, 2054458]⟩,
-⟨50434,117433870873,9257466846,0,0,0,0,[128950225, 128950225, 128950225, 128950225, 128950225, 128950225, 111962946, 111962946, 132588089, 132588089, 111962946, 86887835, 86887835, 86887835, 111962946, 86887835, 86887835, 86887835, 111962946, 84047275, 58082394, 106807498, 179765529, 154294449, 185349347],[3020089, 3020089, 3020089, 3020089, 3020089, 3020089, 3517772, 3517772, 2939041, 2939041, 3517772, 4583269, 4583269, 4583269, 3517772, 4583269, 4583269, 4583269, 3517772, 4752320, 6959236, 3697142, 2119265, 2501091, 2051780]⟩,
-⟨53259,116484992577,11567801323,0,0,0,0,[121863098, 121863098, 121863098, 121863098, 121863098, 121863098, 105978278, 105978278, 125500962, 125500962, 105978278, 80404005, 80404005, 80404005, 105978278, 80404005, 80404005, 80404005, 105978278, 74761620, 55441379, 105869578, 179217974, 153975823, 185131364],[3218649, 3218649, 3218649, 3218649, 3218649, 3218649, 3725993, 3725993, 3116727, 3116727, 3725993, 4969142, 4969142, 4969142, 3725993, 4969142, 4969142, 4969142, 3725993, 5359699, 7299218, 3729775, 2125883, 2506400, 2054415]⟩,
-⟨49792,118080571369,9457446814,0,0,0,0,[131896938, 131896938, 131896938, 131896938, 131896938, 131896938, 114451274, 114451274, 135534802, 135534802, 114451274, 89104203, 89104203, 89104203, 114451274, 89104203, 89104203, 89104203, 114451274, 86073712, 59180486, 107197470, 180244942, 154426929, 185439981],[2954229, 2954229, 2954229, 2954229, 2954229, 2954229, 3431198, 3431198, 2874290, 2874290, 3431198, 4470537, 4470537, 4470537, 3431198, 4470537, 4470537, 4470537, 3431198, 4631720, 6828638, 3683574, 2113471, 2498883, 2050685]⟩,
-⟨56174,116484992577,15181089242,0,0,0,0,[121187192, 121187192, 121187192, 121187192, 121187192, 121187192, 105407515, 105407515, 124825056, 124825056, 105407515, 80404005, 80404005, 80404005, 105407515, 80404005, 80404005, 80404005, 105407515, 74761620, 55189503, 105780128, 178758685, 153945435, 185110575],[3237586, 3237586, 3237586, 3237586, 3237586, 3237586, 3745851, 3745851, 3135664, 3135664, 3745851, 4969142, 4969142, 4969142, 3745851, 4969142, 4969142, 4969142, 3745851, 5359699, 7333807, 3732887, 2131433, 2506907, 2054666]⟩,
-⟨60565,118498252344,16841406418,0,0,0,0,[133752085, 133752085, 133752085, 133752085, 133752085, 133752085, 116017838, 116017838, 137389949, 137389949, 116017838, 90509527, 90509527, 90509527, 116017838, 90509527, 90509527, 90509527, 115173298, 86915498, 59871806, 107442983, 180546764, 154510334, 185497041],[2913464, 2913464, 2913464, 2913464, 2913464, 2913464, 3382415, 3382415, 2833525, 2833525, 3382415, 4399511, 4399511, 4399511, 3382415, 4399511, 4399511, 4399511, 3406077, 4581623, 6748884, 3675032, 2109823, 2497494, 2049995]⟩,
-⟨42118,116484992577,4033193685,0,0,0,0,[110001470, 110001470, 110001470, 110001470, 110001470, 110001470, 100408302, 100408302, 167795655, 146945235, 144746786, 80404005, 80404005, 80404005, 153162296, 80404005, 80404005, 80404005, 146945235, 74761620, 91965477, 118840603, 176682674, 158382288, 188145978],[3586017, 3586017, 3586017, 3586017, 3586017, 3586017, 3946277, 3946277, 2276111, 2623556, 2671865, 4969142, 4969142, 4969142, 2519957, 4969142, 4969142, 4969142, 2623556, 5359699, 4325927, 3303330, 2156524, 2432972, 2017981]⟩,
-⟨0,196785342158,0,0,0,0,0,[250671239, 250671239, 250671239, 250671239, 250671239, 250671239, 214749278, 170456466, 254309104, 250671239, 214749278, 194864777, 194864777, 194864777, 202924353, 194864777, 194864777, 194864777, 170456466, 181911338, 103441688, 122916220, 214607448, 159766840, 189093198],[1445925, 1445925, 1445925, 1445925, 1445925, 1445925, 1741932, 2231772, 1427272, 1445925, 1741932, 1936779, 1936779, 1936779, 1839373, 1936779, 1936779, 1936779, 2231772, 2093331, 3817965, 3189144, 1743101, 2409901, 2006533]⟩,
-⟨46734,117084007627,7299787982,0,0,0,0,[126337113, 126337113, 126337113, 126337113, 126337113, 126337113, 115319325, 115319325, 176014498, 170456466, 148634027, 84497166, 84497166, 84497166, 148634027, 84497166, 84497166, 84497166, 148634027, 82309647, 74265230, 112554607, 179340390, 156246834, 186685041],[3093300, 3093300, 3093300, 3093300, 3093300, 3093300, 3401986, 3401986, 2164599, 2231772, 2595415, 4725545, 4725545, 4725545, 2595415, 4725545, 4725545, 4725545, 2595415, 4855732, 5399240, 3497187, 2124403, 2468557, 2035637]⟩,
-⟨44896,116934636080,6192963250,0,0,0,0,[125221464, 125221464, 125221464, 125221464, 125221464, 125221464, 114300971, 114300971, 146945235, 171955027, 145206040, 83476488, 83476488, 83476488, 145206040, 83476488, 83476488, 83476488, 145206040, 81567780, 72752470, 112017371, 170456466, 156064327, 186560181],[3124558, 3124558, 3124558, 3124558, 3124558, 3124558, 3436427, 3436427, 2623556, 2213661, 2661773, 4786289, 4786289, 4786289, 2661773, 4786289, 4786289, 4786289, 2661773, 4899882, 5519740, 3515879, 2231772, 2471598, 2037146]⟩,
-⟨58839,119150114451,17189793641,0,0,0,0,[136647357, 136647357, 136647357, 136647357, 136647357, 136647357, 118462727, 118462727, 140285221, 140285221, 118462727, 92702775, 92702775, 92702775, 115173298, 92702775, 92702775, 92702775, 115173298, 88229249, 60950728, 107826147, 181017808, 154640501, 185586093],[2849843, 2849843, 2849843, 2849843, 2849843, 2849843, 3313917, 3313917, 2769904, 2769904, 3313917, 4288664, 4288664, 4288664, 3406077, 4288664, 4288664, 4288664, 3406077, 4514758, 6624415, 3661701, 2104130, 2495324, 2048919]⟩]
+quote90 12055 51512460826 7076422806 162228344 1623394 109372908 2472482 [rt0,rt0,rt0,rt0,rt1,rt1,rt2,rt784,rt0,rt0,(158471145,1666300),rt2,rt0,rt0,rt3,rt0,rt0,rt0,rt0,(81737718,3350956),rt241,rt242,rt321,rt149,rt150] [rt31,rt31,rt31,rt31,rt31,rt31,rt287,rt287,rt941,rt941,rt287,rt90,rt90,rt90,rt287,rt90,rt90,rt90,rt287,rt90,rt845,rt350,rt350,rt149,rt150],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt6,rt2,rt6,rt1,rt2,rt436,rt0,rt437,rt1,rt0,rt942,rt1,rt2,rt0,rt2,rt0,rt2,rt1,rt3,rt943,rt99,rt100,rt151,rt57,rt58] [rt31,rt31,rt31,rt31,rt31,rt31,rt129,rt129,rt550,rt550,rt129,rt90,rt90,rt90,rt129,rt90,rt90,rt90,rt129,rt90,rt496,rt166,rt166,rt57,rt58],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt2,rt1,rt1,rt1,rt1,rt436,rt0,rt437,rt2,rt0,rt942,rt0,rt0,rt3,rt1,rt0,rt3,(202294872,1265735),rt0,rt943,rt99,rt100,rt151,rt57,rt58] [rt31,rt31,rt31,rt31,rt31,rt31,rt129,rt129,rt550,rt550,rt129,rt90,rt90,rt90,rt129,rt90,rt90,rt90,rt129,rt90,rt0,rt166,rt166,rt57,rt58],
+quote90 12055 105927470216 4440081915 165877968 1581717 0 0 [rt1,rt3,rt2,rt2,rt2,rt2,rt1,rt96,rt1,rt2,rt1,rt1,rt3,rt1,rt1,rt1,rt2,rt0,rt2,rt293,(47696520,5837294),(86832912,3143152),rt294,rt97,rt944] [rt9,rt9,rt9,rt9,rt9,rt9,rt233,rt233,rt3,(134249530,1989104),rt713,rt24,rt24,rt24,rt713,rt24,rt24,rt24,rt713,rt24,rt1,rt132,rt132,rt97,rt944],
+quote90 12055 105927470216 4715318858 165877968 1581717 0 0 [rt0,rt3,rt2,rt0,rt1,rt1,rt0,rt96,rt3,rt1,rt400,rt0,rt0,rt3,rt2,rt2,(232559578,1093169),rt0,rt2,rt293,rt351,rt352,rt294,rt97,rt167] [rt9,rt9,rt9,rt9,rt9,rt9,rt25,rt25,rt168,rt168,rt25,rt24,rt24,rt24,rt25,rt24,rt24,rt24,rt25,rt24,rt0,rt132,rt132,rt97,rt167],
+quote90 12055 105927470216 4399991917 168066489 1556725 0 0 [rt0,rt0,rt3,rt2,rt2,rt0,rt0,rt785,rt0,rt6,(164958008,1592223),rt2,rt2,rt6,rt0,rt2,rt1,(225374747,1133742),rt0,(85083574,3214498),rt351,rt352,(161615506,1630393),rt97,rt167] [rt9,rt9,rt9,rt9,rt9,rt9,rt25,rt25,rt168,rt168,rt25,rt353,rt353,rt353,rt25,rt353,rt353,rt353,rt25,rt353,rt1,rt945,rt945,rt97,rt167],
+quote90 12055 105927470216 4855945124 165877968 1581717 0 0 [rt0,rt1,rt0,rt0,rt2,rt0,rt0,rt96,rt2,rt2,rt3,rt0,rt2,rt1,rt2,rt1,rt0,rt1,rt0,rt293,rt351,rt352,rt294,rt97,rt167] [rt9,rt9,rt9,rt9,rt9,rt9,rt25,rt25,rt168,rt168,rt25,rt24,rt24,rt24,rt25,rt24,rt24,rt24,rt25,rt24,rt0,rt132,rt132,rt97,rt167],
+quote90 12055 107291193391 4147242780 186730486 1394645 0 0 [rt3,rt0,rt2,rt2,rt1,rt2,rt2,(139408377,1911418),rt0,rt0,(175337475,1489006),rt0,rt2,rt1,rt3,rt1,rt1,rt0,rt0,(90437194,3017488),rt351,rt352,(163919442,1604083),rt97,rt167] [rt9,rt9,rt9,rt9,rt9,rt9,rt25,rt25,rt168,rt168,rt25,rt354,rt354,rt354,rt25,rt354,rt354,rt354,rt25,rt354,rt3,rt946,rt946,rt97,rt167],
+quote90 12055 105927470216 4939980652 165877968 1581717 0 0 [rt0,rt2,rt0,rt0,rt0,rt0,rt3,rt96,rt16,rt12,rt1,rt12,rt0,rt12,rt32,rt1,rt16,rt1,rt1,rt293,rt351,rt352,rt294,rt97,rt167] [rt9,rt9,rt9,rt9,rt9,rt9,rt25,rt25,rt168,rt168,rt25,rt24,rt24,rt24,rt25,rt24,rt24,rt24,rt25,rt24,rt0,rt132,rt132,rt97,rt167],
+quote90 12055 105927470216 4095753174 165877968 1581717 0 0 [rt0,rt0,rt2,rt2,rt1,rt0,rt1,rt96,rt0,rt2,rt400,rt41,rt0,rt2,rt6,rt0,rt0,rt0,rt0,rt293,(51378782,5411373),(88273151,3092441),rt294,rt97,rt947] [rt9,rt9,rt9,rt9,rt9,rt9,rt233,rt233,rt1,(155640077,1698630),rt714,rt24,rt24,rt24,rt714,rt24,rt24,rt24,rt714,rt24,rt1,rt132,rt132,rt97,rt947],
+quote90 0 164096621165 0 202924386 1260521 0 0 [rt0,rt0,rt12,rt0,rt2,rt2,rt1,rt6,rt2,rt1,rt2,rt1,rt0,rt0,rt2,rt1,rt2,rt0,rt1,(158113947,1670379),(57106961,4855214),(90513609,3014842),(193044206,1342352),rt948,rt949] [rt401,rt401,rt401,rt401,rt401,rt401,rt438,rt438,rt0,rt3,rt438,rt355,rt355,rt355,rt438,rt355,rt355,rt355,rt438,rt355,rt2,rt950,rt950,rt948,rt949],
+quote90 12055 105927470216 4651374526 165877968 1581717 0 0 [rt2,rt1,rt0,rt1,rt0,rt0,rt2,rt96,rt0,rt2,rt400,rt1,rt0,rt0,rt3,rt3,rt0,rt1,rt0,rt293,(45233989,6163992),(85869745,3182434),rt294,rt97,rt951] [rt9,rt9,rt9,rt9,rt9,rt9,rt292,rt292,rt952,rt952,rt292,rt24,rt24,rt24,rt292,rt24,rt24,rt24,rt292,rt24,(192561090,1346354),rt132,rt132,rt97,rt951],
+quote90 12055 105927470216 4939980652 165877968 1581717 0 0 [rt2,rt2,rt0,rt2,rt2,rt0,rt0,rt96,rt1,rt0,rt400,rt1,rt0,rt2,rt0,rt1,rt0,rt0,rt1,rt293,rt351,rt352,rt294,rt97,rt167] [rt9,rt9,rt9,rt9,rt9,rt9,rt25,rt25,rt168,rt168,rt25,rt24,rt24,rt24,rt25,rt24,rt24,rt24,rt25,rt24,rt0,rt132,rt132,rt97,rt167],
+quote90 12055 105927470216 4939980652 165877968 1581717 0 0 [rt32,rt16,rt1,rt16,rt3,rt1,rt2,rt96,rt0,rt0,rt400,rt0,rt3,rt0,rt0,rt0,rt0,rt2,rt1,rt293,rt351,rt352,rt294,rt97,rt167] [rt9,rt9,rt9,rt9,rt9,rt9,rt25,rt25,rt168,rt168,rt25,rt24,rt24,rt24,rt25,rt24,rt24,rt24,rt25,rt24,rt3,rt132,rt132,rt97,rt167]]
 private theorem success : checkAll p_9_8_8_0_0 lg mn introIndices startCap tickets = true := by decide +kernel
-private theorem amount : price p_9_8_8_0_0 lg mn ≤ 106632206631594475 := by decide +kernel
-theorem cert : Cert p_9_8_8_0_0 ![5000000000000,1490000000000,0,0] 106632206631594475 := approve _ lg mn tickets _ success amount
-theorem total : totalFee p_9_8_8_0_0 106632206631594475 ≤ 108969822785189801 := by decide +kernel
+private theorem amount : price p_9_8_8_0_0 lg mn ≤ 101640808542566891 := by decide +kernel
+theorem cert : Cert p_9_8_8_0_0 vx1 101640808542566891 := approve _ lg mn tickets _ success amount
+theorem total : totalFee p_9_8_8_0_0 101640808542566891 ≤ 104632177638844091 := by decide +kernel
 end p_9_8_8_0_0_v
 
 namespace p_9_9_0_0_0_v
-private def lg : Ledger := ⟨![5000000000000,1490000000000,0,0],![792800520240,7441206344,2319619995,361739485],fun i => ([![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![81326403994,24196897420,0,172029320],
-![0,0,0,0],
-![338519790355,0,10753829055,0],
-![0,0,0,0],
-![0,820521312,0,0],
-![0,61936567505,0,845409960],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,7564436997,0,0],
-![0,0,0,274480662],
-![101667768217,228143487193,0,1517436801],
-![10687274786762,1148925898603,90437514460,0],
-![41522187138372,0,59221152002,0],
-![0,0,0,0],
-![40239267319450,0,0,0]] : List Vec).getD i (fun _ => 0)⟩
+private def lg : Ledger := ⟨vx1,vx71,fun i => ([vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx34,
+vx0,
+![525913376677,96521480763,10385544500,0],
+![0,0,5951501631,0],
+vx0,
+![0,0,0,932884366],
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+![1979340723594,432800923445,33364653128,149105761],
+![60873479347000,883092768825,84662475103,1104291252],
+vx0,
+vx0,
+vx0] : List Vec).getD i (fun _ => 0)⟩
 private def mn : Menu
-  | none => ![1937020939850,117342590206,20137234235,477179606]
+  | none => vx38
   | some i => match i.val with
-    | 1 => ![379917954010,113882558062,9823265902,451680153]
-    | 3 => ![375235375867,113882559623,9823265902,457173444]
-    | 4 => ![375235375867,113882559623,9823265902,457173444]
-    | 5 => ![1838612350030,116470556010,19114180517,505842468]
-    | 7 => ![1947406322692,117434659960,20245201047,474358333]
-    | 9 => ![1840376549350,116485783341,19716810673,505328607]
-    | 10 => ![1991907587500,118081361381,20707834599,463814743]
-    | 12 => ![1830169028850,116516391990,19273596587,508301716]
-    | 13 => ![2019924139360,118499045230,20999092822,457414562]
-    | 15 => ![2799618347356,115426852280,17270246389,563005383]
-    | 16 => ![3456430825690,238157236097,44303632452,350388918]
-    | 17 => ![2162441985850,117084789098,19834942000,485648814]
-    | 18 => ![2107814319040,116935430921,19659785166,490556320]
+    | 1 => ![635935335966,51513263387,12004901818,249721133]
+    | 3 => ![585363918966,51513258252,11046669229,249721271]
+    | 4 => ![585363918966,51513258252,11046669229,249721271]
+    | 5 => ![2105468593607,105928267619,18080706583,417307429]
+    | 7 => vx38
+    | 9 => ![1807852646607,105928267619,18319255263,417306539]
+    | 10 => vx38
+    | 12 => ![1828509507607,106169319304,20027840338,412380540]
+    | 13 => vx38
+    | 15 => ![2462647867607,105928267619,18080706583,417307429]
+    | 16 => ![3327604409607,243580756475,40633129373,215546324]
+    | 17 => ![1866602954135,105928267619,18080706583,417307429]
+    | 18 => vx38
     | _ => fun _ => 0
 private def tickets : List Ticket := [
-⟨50956,113881764388,9822257894,127574842,3058623,88188923,4516796,[77343125, 77343125, 77343125, 77343125, 77343125, 77343125, 70121046, 70121046, 105453886, 105453886, 89049686, 70887592, 70887592, 70887592, 89049686, 70887592, 70887592, 70887592, 89049686, 66175411, 41806058, 108501210, 178813747, 160470644, 191727655],[5181012, 5181012, 5181012, 5181012, 5181012, 5181012, 5729349, 5729349, 3744238, 3744238, 4473292, 5668289, 5668289, 5668289, 4473292, 5668289, 5668289, 5668289, 4473292, 6084792, 9747562, 3638214, 2130768, 2398173, 1974694]⟩,
-⟨50956,113881764388,9822257894,126002473,3102676,87101988,4571730,[77343125, 77343125, 77343125, 77343125, 77343125, 77343125, 69859219, 69859219, 105143827, 105143827, 88787859, 70887592, 70887592, 70887592, 88787859, 70887592, 70887592, 70887592, 88787859, 66175411, 41690515, 108460176, 178813747, 160456704, 191727655],[5181012, 5181012, 5181012, 5181012, 5181012, 5181012, 5750205, 5750205, 3755025, 3755025, 4486525, 5668289, 5668289, 5668289, 4486525, 5668289, 5668289, 5668289, 4486525, 6084792, 9775617, 3639642, 2130768, 2398405, 1974694]⟩,
-⟨50956,113881764388,9822257894,126002473,3102676,87101988,4571730,[77343125, 77343125, 77343125, 77343125, 77343125, 77343125, 69859219, 69859219, 105143827, 105143827, 88787859, 70887592, 70887592, 70887592, 88787859, 70887592, 70887592, 70887592, 88787859, 66175411, 41690515, 108460176, 178813747, 160456704, 191727655],[5181012, 5181012, 5181012, 5181012, 5181012, 5181012, 5750205, 5750205, 3755025, 3755025, 4486525, 5668289, 5668289, 5668289, 4486525, 5668289, 5668289, 5668289, 4486525, 6084792, 9775617, 3639642, 2130768, 2398405, 1974694]⟩,
-⟨51339,116469351295,10229693448,0,0,0,0,[121746274, 121746274, 121746274, 121746274, 121746274, 121746274, 107355101, 107355101, 149546976, 149546976, 126283741, 92470547, 92470547, 92470547, 126283741, 92470547, 92470547, 92470547, 126283741, 86323661, 58237333, 114336548, 186037887, 162453002, 193093391],[3221922, 3221922, 3221922, 3221922, 3221922, 3221922, 3678090, 3678090, 2580201, 2580201, 3094796, 4300401, 4300401, 4300401, 3094796, 4300401, 4300401, 4300401, 3094796, 4616845, 6939291, 3435189, 2043459, 2365139, 1958188]⟩,
-⟨50434,117433870873,9257466846,0,0,0,0,[128950225, 128950225, 128950225, 128950225, 128950225, 128950225, 113438420, 113438420, 156750927, 156750927, 132367059, 95972158, 95972158, 95972158, 132367059, 95972158, 95972158, 95972158, 132367059, 89592505, 60921883, 115289929, 187209929, 162776880, 193314967],[3020089, 3020089, 3020089, 3020089, 3020089, 3020089, 3466437, 3466437, 2460157, 2460157, 2943898, 4133927, 4133927, 4133927, 2943898, 4133927, 4133927, 4133927, 2943898, 4445858, 6627743, 3402809, 2029294, 2359742, 1955510]⟩,
-⟨53259,116484992577,11567801323,0,0,0,0,[121863098, 121863098, 121863098, 121863098, 121863098, 121863098, 107453752, 107453752, 149663800, 149663800, 126382392, 94336275, 94336275, 94336275, 126382392, 94336275, 94336275, 94336275, 126382392, 88065367, 58280868, 114352009, 186662374, 162458254, 193096984],[3218649, 3218649, 3218649, 3218649, 3218649, 3218649, 3674658, 3674658, 2578255, 2578255, 3092032, 4206106, 4206106, 4206106, 3092032, 4206106, 4206106, 4206106, 3092032, 4523040, 6933686, 3434651, 2035911, 2365052, 1958144]⟩,
-⟨49792,118080571369,9457446814,0,0,0,0,[131896938, 131896938, 131896938, 131896938, 131896938, 131896938, 115926748, 115926748, 159697640, 159697640, 134855387, 97404461, 97404461, 97404461, 134855387, 97404461, 97404461, 97404461, 134855387, 90929598, 62019975, 115679901, 187689342, 162909360, 193405601],[2954229, 2954229, 2954229, 2954229, 2954229, 2954229, 3384967, 3384967, 2411054, 2411054, 2889220, 4073340, 4073340, 4073340, 2889220, 4073340, 4073340, 4073340, 2889220, 4378281, 6504353, 3391883, 2023500, 2357535, 1954414]⟩,
-⟨56174,116515593297,15174753913,0,0,0,0,[121187192, 121187192, 121187192, 121187192, 121187192, 121187192, 106882989, 106882989, 148987894, 148987894, 125811629, 92964095, 92964095, 92964095, 125811629, 92964095, 92964095, 92964095, 125811629, 86784401, 58028992, 114262559, 186203085, 162427866, 193076195],[3237586, 3237586, 3237586, 3237586, 3237586, 3237586, 3694516, 3694516, 2589518, 2589518, 3108023, 4275457, 4275457, 4275457, 3108023, 4275457, 4275457, 4275457, 3108023, 4589425, 6966111, 3437764, 2041462, 2365558, 1958395]⟩,
-⟨60565,118498252344,16841406418,0,0,0,0,[133752085, 133752085, 133752085, 133752085, 133752085, 133752085, 117493312, 117493312, 161552787, 161552787, 136421951, 98306189, 98306189, 98306189, 136421951, 98306189, 98306189, 98306189, 136421951, 91771384, 62711295, 115925414, 187991164, 162992765, 193462661],[2913464, 2913464, 2913464, 2913464, 2913464, 2913464, 3341077, 3341077, 2380140, 2380140, 2854796, 4035197, 4035197, 4035197, 2854796, 4035197, 4035197, 4035197, 2854796, 4335737, 6433334, 3385005, 2019852, 2356145, 1953725]⟩,
-⟨42118,115426055996,4262902641,0,0,0,0,[110001470, 110001470, 110001470, 110001470, 110001470, 110001470, 100408302, 100408302, 178497196, 178497196, 153978335, 86761772, 86761772, 86761772, 162930564, 86761772, 86761772, 86761772, 162930564, 80994371, 81950655, 122758005, 184127074, 165313905, 195050633],[3586017, 3586017, 3586017, 3586017, 3586017, 3586017, 3946277, 3946277, 2134594, 2134594, 2506359, 4590771, 4590771, 4590771, 2357181, 4590771, 4590771, 4590771, 2357181, 4934008, 4877096, 3193576, 2066552, 2317466, 1934533]⟩,
-⟨0,238156455754,0,0,0,0,0,[170456466, 170456466, 228872380, 228872380, 170456466, 202924353, 197816880, 197816880, 146945235, 146945235, 216745520, 170456466, 170456466, 170456466, 202924353, 170456466, 170456466, 170456466, 216745520, 159125545, 98157840, 128513761, 212140946, 167269228, 196388337],[2231772, 2231772, 1625554, 1625554, 2231772, 1839373, 1901101, 1901101, 2623556, 2623556, 1725483, 2231772, 2231772, 2231772, 1839373, 2231772, 2231772, 2231772, 1725483, 2420587, 4041472, 3032317, 1763426, 2284883, 1918366]⟩,
-⟨46734,117084007627,7299787982,0,0,0,0,[126337113, 126337113, 126337113, 126337113, 126337113, 126337113, 115319325, 115319325, 170989801, 170989801, 144390963, 94702007, 94702007, 94702007, 144390963, 94702007, 94702007, 94702007, 144390963, 88406787, 66227995, 117174321, 186784790, 163417038, 193752922],[3093300, 3093300, 3093300, 3093300, 3093300, 3093300, 3401986, 3401986, 2225326, 2225326, 2679684, 4187654, 4187654, 4187654, 2679684, 4187654, 4187654, 4187654, 2679684, 4505785, 6080016, 3350014, 2034432, 2349075, 1950217]⟩,
-⟨44896,116934636080,6192963250,0,0,0,0,[125221464, 125221464, 125221464, 125221464, 125221464, 125221464, 114300971, 114300971, 167372566, 167372566, 141336417, 94159726, 94159726, 94159726, 129133695, 94159726, 94159726, 94159726, 141336417, 87900553, 64880033, 116695611, 186603280, 163254413, 193641664],[3124558, 3124558, 3124558, 3124558, 3124558, 3124558, 3436427, 3436427, 2283161, 2283161, 2746805, 4215029, 4215029, 4215029, 3014949, 4215029, 4215029, 4215029, 2746805, 4531370, 6210542, 3363426, 2036626, 2351785, 1951561]⟩,
-⟨52591,117341798526,13137148821,0,0,0,0,[128262541, 128262541, 128262541, 128262541, 128262541, 128262541, 112857711, 112857711, 156063243, 156063243, 131786350, 95637896, 95637896, 95637896, 131786350, 95637896, 95637896, 95637896, 131786350, 89280464, 60665618, 115198920, 187098046, 162745963, 193293816],[3039356, 3039356, 3039356, 3039356, 3039356, 3039356, 3486641, 3486641, 2471616, 2471616, 2956659, 4148066, 4148066, 4148066, 2956659, 4148066, 4148066, 4148066, 2956659, 4461629, 6657307, 3405359, 2030646, 2360258, 1955765]⟩]
+quote90 12055 51512460826 7076422806 162228344 1623394 109372908 2472482 [rt2,rt0,rt0,rt0,rt0,rt0,rt2,rt784,rt2,rt0,(170330969,1530865),rt0,rt1,rt0,rt2,rt2,rt2,rt2,rt0,(87854891,3106927),rt316,rt786,rt787,rt439,rt440] [rt31,rt31,rt31,rt31,rt31,rt31,rt287,rt287,(139027443,1917154),(139027443,1917154),(104712685,2583597),rt603,rt603,rt603,(104712685,2583597),rt603,rt603,rt603,(104712685,2583597),rt603,rt317,rt441,rt441,rt439,rt440],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt6,rt6,rt6,rt3,(247532228,1008618),rt436,rt1,rt437,rt0,rt2,(165442029,1586695),rt1,rt0,rt0,rt6,rt2,rt3,rt3,rt0,(85333227,3204316),rt147,rt551,rt442,rt234,rt235] [rt31,rt31,rt31,rt31,rt31,rt31,rt129,rt129,rt953,rt953,rt715,rt356,rt356,rt356,rt715,rt356,rt356,rt356,rt715,rt356,rt187,rt236,rt236,rt234,rt235],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt2,rt0,rt0,rt3,rt1,rt436,rt2,rt437,rt0,rt1,(165442029,1586695),rt1,rt3,rt3,rt0,rt0,rt0,rt2,rt0,(85333227,3204316),rt147,rt551,rt442,rt234,rt235] [rt31,rt31,rt31,rt31,rt31,rt31,rt129,rt129,rt953,rt953,rt715,rt356,rt356,rt356,rt715,rt356,rt356,rt356,rt715,rt356,rt187,rt236,rt236,rt234,rt235],
+quote90 12055 105927470216 4440081915 165877968 1581717 0 0 [rt0,rt1,rt1,rt0,rt1,rt3,rt0,rt96,rt1,rt0,rt0,rt6,rt2,rt2,rt0,rt1,(249403966,998048),rt1,rt6,rt552,(48937656,5687893),(264598516,941955),rt604,rt295,(133646500,1998185)] [rt9,rt9,rt9,rt9,rt9,rt9,rt233,rt233,rt1,(165745121,1583234),(124835906,2148660),rt64,rt64,rt64,(124835906,2148660),rt64,rt64,rt64,(124835906,2148660),rt64,(156180586,1692457),rt296,rt296,rt295,(133646500,1998185)],
+quote90 12055 105927470216 4715318858 165877968 1581717 0 0 [rt2,rt1,rt1,rt0,rt0,rt1,rt0,rt96,rt1,rt0,rt1,rt1,rt0,rt1,rt6,rt0,rt2,rt0,rt2,rt552,rt716,rt788,rt604,rt295,rt402] [rt9,rt9,rt9,rt9,rt9,rt9,rt25,rt25,rt3,rt443,rt256,rt64,rt64,rt64,rt256,rt64,rt64,rt64,rt256,rt64,rt717,rt296,rt296,rt295,rt402],
+quote90 12055 105927470216 4399991917 168066489 1556725 0 0 [rt0,rt1,rt0,rt0,rt1,rt0,rt0,rt785,rt3,rt1,rt0,rt0,rt0,rt0,rt1,rt2,rt1,rt3,rt0,(91200746,2991043),rt716,rt788,(172914344,1509075),(121659834,2209641),rt402] [rt9,rt9,rt9,rt9,rt9,rt9,rt25,rt25,rt443,rt443,rt256,rt605,rt605,rt605,rt256,rt605,rt605,rt605,rt256,rt605,rt717,(121659972,2209638),(121659972,2209638),(121659834,2209641),rt402],
+quote90 12055 105927470216 4855945124 165877968 1581717 0 0 [rt1,rt2,rt1,rt1,rt2,(207824141,1232852),rt6,rt96,rt6,rt1,rt1,rt0,rt0,rt6,rt2,rt0,rt0,rt0,rt1,rt552,rt716,rt788,rt604,rt295,rt402] [rt9,rt9,rt9,rt9,rt9,rt9,rt25,rt25,rt443,rt443,rt256,rt64,rt64,rt64,rt256,rt64,rt64,rt64,rt256,rt64,rt717,rt296,rt296,rt295,rt402],
+quote90 12055 106168537391 4200023737 183741584 1419400 0 0 [rt16,rt1,rt3,rt0,rt2,rt0,rt0,(137176936,1945021),rt1,rt16,rt3,rt0,rt1,rt3,rt1,rt0,rt32,rt3,rt3,(95697023,2840954),(46082407,6046939),rt6,rt0,(123021257,2183502),(133082429,2006679)] [rt255,rt255,rt255,rt255,rt255,rt255,rt710,rt710,(149158750,1772644),(149158750,1772644),(112343383,2401657),rt606,rt606,rt606,(112343383,2401657),rt606,rt606,rt606,(112343383,2401657),rt606,rt3,(123021395,2183499),(123021395,2183499),(123021257,2183502),(133082429,2006679)],
+quote90 12055 105927470216 4939980652 165877968 1581717 0 0 [rt1,rt1,rt2,rt2,rt1,rt1,rt2,rt96,rt2,rt0,rt1,rt0,rt0,rt0,rt6,rt2,rt0,rt0,rt1,rt552,rt716,rt788,rt604,rt295,rt402] [rt9,rt9,rt9,rt9,rt9,rt9,rt25,rt25,rt443,rt443,rt256,rt64,rt64,rt64,rt256,rt64,rt64,rt64,rt256,rt64,rt717,rt296,rt296,rt295,rt402],
+quote90 12055 105927470216 4095753174 165877968 1581717 0 0 [rt1,rt0,rt1,rt0,rt0,rt0,rt1,rt96,rt1,rt2,rt3,rt6,rt1,rt0,rt6,rt2,rt3,rt0,rt0,rt552,(52619918,5277372),(266038755,936894),rt604,rt295,(134373953,1987231)] [rt9,rt9,rt9,rt9,rt9,rt9,rt233,rt233,rt0,rt0,(140946837,1888251),rt64,rt64,rt64,rt3,rt64,rt64,rt64,(140946837,1888251),rt64,rt1,rt296,rt296,rt295,(134373953,1987231)],
+quote90 0 243579975656 0 202924386 1260521 0 0 [rt1,rt2,rt12,rt0,rt0,rt0,rt1,rt2,rt2,rt1,rt0,rt0,rt2,rt2,rt0,rt0,rt3,rt0,rt0,(149921467,1763934),(61536995,4493359),(269526483,924639),(198184869,1299775),(139439814,1910945),(136135575,1960703)] [rt718,rt718,rt718,rt718,rt718,rt718,(156239714,1691782),(156239714,1691782),rt0,rt2,(179961563,1450708),rt607,rt607,rt607,(179961563,1450708),rt607,rt607,rt607,(179961563,1450708),rt607,(196390359,1314638),(139439952,1910943),(139439952,1910943),(139439814,1910945),(136135575,1960703)],
+quote90 12055 105927470216 4651374526 165877968 1581717 0 0 [rt2,rt2,rt0,rt1,rt2,rt1,rt1,rt96,rt0,rt0,rt1,rt0,rt2,rt1,rt2,rt0,rt2,rt0,rt2,rt552,(46475125,5995932),(263635348,945339),rt604,rt295,(133160012,2005511)] [rt9,rt9,rt9,rt9,rt9,rt9,rt292,rt292,(151440082,1746592),(151440082,1746592),(114061636,2360688),rt64,rt64,rt64,(114061636,2360688),rt64,rt64,rt64,(114061636,2360688),rt64,(148321616,1782204),rt296,rt296,rt295,(133160012,2005511)],
+quote90 12055 105927470216 4939980652 165877968 1581717 0 0 [rt3,rt1,rt0,rt1,rt1,rt1,rt1,rt96,rt0,rt0,(175600746,1486825),rt2,rt0,rt0,rt0,rt0,rt3,rt1,rt0,rt552,rt716,rt788,rt604,rt295,rt402] [rt9,rt9,rt9,rt9,rt9,rt9,rt25,rt25,rt443,rt443,rt256,rt64,rt64,rt64,rt256,rt64,rt64,rt64,rt256,rt64,rt717,rt296,rt296,rt295,rt402],
+quote90 12055 105927470216 4939980652 165877968 1581717 0 0 [rt1,rt3,rt3,rt1,rt16,rt2,rt0,rt96,rt0,rt0,rt3,rt2,rt32,rt1,rt0,rt0,rt1,rt1,rt0,rt552,rt716,rt2,rt0,rt295,rt402] [rt9,rt9,rt9,rt9,rt9,rt9,rt25,rt25,rt443,rt1,rt256,rt64,rt64,rt64,rt256,rt64,rt64,rt64,rt256,rt64,rt717,rt296,rt296,rt295,rt402]]
 private theorem success : checkAll p_9_9_0_0_0 lg mn introIndices startCap tickets = true := by decide +kernel
-private theorem amount : price p_9_9_0_0_0 lg mn ≤ 108630671263554004 := by decide +kernel
-theorem cert : Cert p_9_9_0_0_0 ![5000000000000,1490000000000,0,0] 108630671263554004 := approve _ lg mn tickets _ success amount
-theorem total : totalFee p_9_9_0_0_0 108630671263554004 ≤ 110905796710576062 := by decide +kernel
+private theorem amount : price p_9_9_0_0_0 lg mn ≤ 102687030274021847 := by decide +kernel
+theorem cert : Cert p_9_9_0_0_0 vx1 102687030274021847 := approve _ lg mn tickets _ success amount
+theorem total : totalFee p_9_9_0_0_0 102687030274021847 ≤ 105582077521774663 := by decide +kernel
 end p_9_9_0_0_0_v
 
 namespace p_9_9_8_0_0_v
-private def lg : Ledger := ⟨![5000000000000,1490000000000,0,0],![792800520240,7289793157,2368299288,358369982],fun i => ([![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![54939024612,25692049912,0,197945814],
-![0,0,0,0],
-![0,0,9073686980,0],
-![0,0,0,58604380],
-![0,33596723548,0,0],
-![0,0,0,908727426],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,4206897409,0,296384793],
-![351501806738,285399492180,0,1631929355],
-![9834383786842,391919321535,83932110621,0],
-![39640817872296,0,60222852021,0],
-![0,752224332906,0,0],
-![39177481296661,0,0,0]] : List Vec).getD i (fun _ => 0)⟩
+private def lg : Ledger := ⟨vx1,![1023401594640,52743908790,5042928470,238468906],fun i => ([vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx34,
+vx0,
+![0,0,7911203616,0],
+vx0,
+![0,67053815980,6101317019,0],
+![0,0,0,1061435466],
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+![2384863908271,479581674134,110374780227,1326031705],
+![16907999857000,270653930373,0,0],
+vx0,
+![16895575865799,361068772691,0,4133],
+![24369135476202,234056979856,0,0]] : List Vec).getD i (fun _ => 0)⟩
 private def mn : Menu
-  | none => ![1937020939851,117342590206,20137234196,477210808]
+  | none => vx39
   | some i => match i.val with
-    | 1 => ![379918035611,113882554988,9823265974,451680247]
-    | 3 => ![375235368612,114033988615,9789374649,457173444]
-    | 4 => ![375235368612,114033988615,9789374649,457173444]
-    | 5 => ![1838612350032,116485776559,19114180412,506164668]
-    | 7 => ![1947406322694,117434663363,20245200942,474154687]
-    | 9 => ![1840376549352,116485783341,19716810367,505645498]
-    | 10 => ![1991907587502,118081361381,20707834532,463814667]
-    | 12 => ![1830169028851,116486007630,19273596482,508648578]
-    | 13 => ![2019924139362,118499074128,20999092717,457414562]
-    | 15 => ![2799618347358,116485776559,17270246388,563005383]
-    | 16 => ![3574160275851,165437063198,42886209980,245127326]
-    | 17 => ![2162441985851,117084803875,19834942000,485648814]
-    | 18 => ![2107814319042,116935430921,19659785107,490556320]
+    | 1 => ![635935335966,51513252455,12004901818,249721334]
+    | 3 => ![585363816000,51513487353,11046669220,249721334]
+    | 4 => ![585363816000,51513487353,11046669220,249721334]
+    | 5 => ![2105468493516,105928267619,18080706583,417306922]
+    | 7 => vx39
+    | 9 => ![1807852646606,105928267619,18319255055,417306554]
+    | 10 => vx39
+    | 12 => ![1807852646606,107291996163,20353630684,417306554]
+    | 13 => vx39
+    | 15 => ![2462647867607,105928267619,18080706583,417306922]
+    | 16 => ![3018281383798,164097412161,46070797014,320844744]
+    | 17 => ![1866603067607,105928267619,18080706583,417306922]
+    | 18 => vx39
     | _ => fun _ => 0
 private def tickets : List Ticket := [
-⟨50956,113881764388,9822257894,127574842,3058623,88188923,4516796,[77653184, 77653184, 77653184, 77653184, 77653184, 77653184, 68645572, 68645572, 81291048, 81291048, 68645572, 65836641, 65836641, 65836641, 68645572, 65836641, 65836641, 65836641, 68645572, 61460217, 38966569, 100018779, 171419792, 151988213, 183771572],[5159550, 5159550, 5159550, 5159550, 5159550, 5159550, 5860436, 5860436, 4916352, 4916352, 5860436, 6115561, 6115561, 6115561, 5860436, 6115561, 6115561, 6115561, 5860436, 6565639, 10470719, 3962754, 2220130, 2539521, 2070849]⟩,
-⟨50956,114033177575,9788366498,126002473,3102676,87101988,4571730,[77343125, 77343125, 77343125, 77343125, 77343125, 77343125, 68383745, 68383745, 80980989, 80980989, 68383745, 65731714, 65731714, 65731714, 68383745, 65731714, 65731714, 65731714, 68383745, 61362265, 38851026, 99977745, 171384672, 151974273, 183762035],[5181012, 5181012, 5181012, 5181012, 5181012, 5181012, 5884217, 5884217, 4934804, 4934804, 5884217, 6125091, 6125091, 6125091, 5884217, 6125091, 6125091, 6125091, 5884217, 6576939, 10503302, 3964490, 2220554, 2539754, 2070964]⟩,
-⟨50956,114033177575,9788366498,126002473,3102676,87101988,4571730,[77343125, 77343125, 77343125, 77343125, 77343125, 77343125, 68383745, 68383745, 80980989, 80980989, 68383745, 65731714, 65731714, 65731714, 68383745, 65731714, 65731714, 65731714, 68383745, 61362265, 38851026, 99977745, 171384672, 151974273, 183762035],[5181012, 5181012, 5181012, 5181012, 5181012, 5181012, 5884217, 5884217, 4934804, 4934804, 5884217, 6125091, 6125091, 6125091, 5884217, 6125091, 6125091, 6125091, 5884217, 6576939, 10503302, 3964490, 2220554, 2539754, 2070964]⟩,
-⟨51339,116484992577,10226275040,0,0,0,0,[121746274, 121746274, 121746274, 121746274, 121746274, 121746274, 105879627, 105879627, 125384138, 125384138, 105879627, 80404005, 80404005, 80404005, 105879627, 80404005, 80404005, 80404005, 105879627, 74761620, 55397844, 105854117, 178593487, 153970571, 185127771],[3221922, 3221922, 3221922, 3221922, 3221922, 3221922, 3729425, 3729425, 3120000, 3120000, 3729425, 4969142, 4969142, 4969142, 3729425, 4969142, 4969142, 4969142, 3729425, 5359699, 7304823, 3730313, 2133430, 2506488, 2054458]⟩,
-⟨50434,117433870873,9257466846,0,0,0,0,[128950225, 128950225, 128950225, 128950225, 128950225, 128950225, 111962946, 111962946, 132588089, 132588089, 111962946, 86887835, 86887835, 86887835, 111962946, 86887835, 86887835, 86887835, 111962946, 84047275, 58082394, 106807498, 179765529, 154294449, 185349347],[3020089, 3020089, 3020089, 3020089, 3020089, 3020089, 3517772, 3517772, 2939041, 2939041, 3517772, 4583269, 4583269, 4583269, 3517772, 4583269, 4583269, 4583269, 3517772, 4752320, 6959236, 3697142, 2119265, 2501091, 2051780]⟩,
-⟨53259,116484992577,11567801323,0,0,0,0,[121863098, 121863098, 121863098, 121863098, 121863098, 121863098, 105978278, 105978278, 125500962, 125500962, 105978278, 80404005, 80404005, 80404005, 105978278, 80404005, 80404005, 80404005, 105978278, 74761620, 55441379, 105869578, 179217974, 153975823, 185131364],[3218649, 3218649, 3218649, 3218649, 3218649, 3218649, 3725993, 3725993, 3116727, 3116727, 3725993, 4969142, 4969142, 4969142, 3725993, 4969142, 4969142, 4969142, 3725993, 5359699, 7299218, 3729775, 2125883, 2506400, 2054415]⟩,
-⟨49792,118080571369,9457446814,0,0,0,0,[131896938, 131896938, 131896938, 131896938, 131896938, 131896938, 114451274, 114451274, 135534802, 135534802, 114451274, 89104203, 89104203, 89104203, 114451274, 89104203, 89104203, 89104203, 114451274, 86073712, 59180486, 107197470, 180244942, 154426929, 185439981],[2954229, 2954229, 2954229, 2954229, 2954229, 2954229, 3431198, 3431198, 2874290, 2874290, 3431198, 4470537, 4470537, 4470537, 3431198, 4470537, 4470537, 4470537, 3431198, 4631720, 6828638, 3683574, 2113471, 2498883, 2050685]⟩,
-⟨56174,116484992577,15181089242,0,0,0,0,[121187192, 121187192, 121187192, 121187192, 121187192, 121187192, 105407515, 105407515, 124825056, 124825056, 105407515, 80404005, 80404005, 80404005, 105407515, 80404005, 80404005, 80404005, 105407515, 74761620, 55189503, 105780128, 178758685, 153945435, 185110575],[3237586, 3237586, 3237586, 3237586, 3237586, 3237586, 3745851, 3745851, 3135664, 3135664, 3745851, 4969142, 4969142, 4969142, 3745851, 4969142, 4969142, 4969142, 3745851, 5359699, 7333807, 3732887, 2131433, 2506907, 2054666]⟩,
-⟨60565,118498252344,16841406418,0,0,0,0,[133752085, 133752085, 133752085, 133752085, 133752085, 133752085, 116017838, 116017838, 137389949, 137389949, 116017838, 90509527, 90509527, 90509527, 116017838, 90509527, 90509527, 90509527, 116017838, 86915498, 59871806, 107442983, 180546764, 154510334, 185497041],[2913464, 2913464, 2913464, 2913464, 2913464, 2913464, 3382415, 3382415, 2833525, 2833525, 3382415, 4399511, 4399511, 4399511, 3382415, 4399511, 4399511, 4399511, 3382415, 4581623, 6748884, 3675032, 2109823, 2497494, 2049995]⟩,
-⟨42118,116484992577,4033193685,0,0,0,0,[110001470, 110001470, 110001470, 110001470, 110001470, 110001470, 100408302, 100408302, 167795655, 167795655, 144746786, 80404005, 80404005, 80404005, 153162296, 80404005, 80404005, 80404005, 115173298, 74761620, 79111166, 114275574, 176682674, 156831474, 187085013],[3586017, 3586017, 3586017, 3586017, 3586017, 3586017, 3946277, 3946277, 2276111, 2276111, 2671865, 4969142, 4969142, 4969142, 2519957, 4969142, 4969142, 4969142, 3406077, 5359699, 5058631, 3437311, 2156524, 2458815, 2030803]⟩,
-⟨0,165436279345,0,0,0,0,0,[236667998, 236667998, 236667998, 236667998, 236667998, 236667998, 202924353, 202924353, 240305862, 240305862, 202924353, 160866501, 160866501, 160866501, 170456466, 160866501, 160866501, 160866501, 170456466, 150173063, 98223385, 121063013, 203227714, 159137276, 188662492],[1561316, 1561316, 1561316, 1561316, 1561316, 1561316, 1839373, 1839373, 1531338, 1531338, 1839373, 2391576, 2391576, 2391576, 2231772, 2391576, 2391576, 2391576, 2231772, 2569768, 4038700, 3241065, 1836873, 2420392, 2011738]⟩,
-⟨46734,117084007627,7299787982,0,0,0,0,[126337113, 126337113, 126337113, 126337113, 126337113, 126337113, 115319325, 115319325, 146826964, 146826964, 123986849, 84497166, 84497166, 84497166, 123986849, 84497166, 84497166, 84497166, 123986849, 82309647, 63388506, 108691890, 179340390, 154934607, 185787302],[3093300, 3093300, 3093300, 3093300, 3093300, 3093300, 3401986, 3401986, 2626155, 2626155, 3159148, 4725545, 4725545, 4725545, 3159148, 4725545, 4725545, 4725545, 3159148, 4855732, 6363765, 3631580, 2124403, 2490424, 2046487]⟩,
-⟨44896,116934636080,6192963250,0,0,0,0,[125221464, 125221464, 125221464, 125221464, 125221464, 125221464, 114300971, 114300971, 143209728, 143209728, 120932303, 83476488, 83476488, 83476488, 120932303, 83476488, 83476488, 83476488, 120932303, 81567780, 62040544, 108213180, 179158880, 154771982, 185676044],[3124558, 3124558, 3124558, 3124558, 3124558, 3124558, 3436427, 3436427, 2705640, 2705640, 3244727, 4786289, 4786289, 4786289, 3244727, 4786289, 4786289, 4786289, 3244727, 4899882, 6502240, 3648235, 2126597, 2493134, 2047832]⟩,
-⟨52591,117341798526,13137148821,0,0,0,0,[128262541, 128262541, 128262541, 128262541, 128262541, 128262541, 111382236, 111382236, 131900405, 131900405, 111382236, 86258691, 86258691, 86258691, 111382236, 86258691, 86258691, 86258691, 111382236, 83589989, 57826129, 106716489, 179653646, 154263532, 185328196],[3039356, 3039356, 3039356, 3039356, 3039356, 3039356, 3537977, 3537977, 2954153, 2954153, 3537977, 4620711, 4620711, 4620711, 3537977, 4620711, 4620711, 4620711, 3537977, 4779534, 6992226, 3700309, 2120617, 2501606, 2052036]⟩]
+quote90 12055 51512460826 7076422806 162228344 1623394 109372908 2472482 [rt0,rt1,rt0,rt0,rt2,rt0,rt0,rt784,rt1,rt0,rt3,rt0,rt1,rt0,rt0,rt0,rt2,rt2,rt1,(81737718,3350956),rt241,rt242,rt321,rt149,rt150] [rt31,rt31,rt31,rt31,rt31,rt31,rt287,rt287,rt941,rt941,rt287,rt90,rt90,rt90,rt287,rt90,rt90,rt90,rt287,rt90,rt0,rt350,rt350,rt149,rt150],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt6,rt6,rt41,rt0,rt2,rt436,rt2,rt437,rt0,rt2,rt942,rt2,rt0,rt1,rt0,rt0,rt2,rt0,rt0,rt943,rt99,rt100,rt151,rt57,rt58] [rt31,rt31,rt31,rt31,rt31,rt31,rt129,rt129,rt550,rt550,rt129,rt90,rt90,rt90,rt129,rt90,rt90,rt90,rt129,rt90,rt1,rt166,rt166,rt57,rt58],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt41,rt0,rt0,rt2,rt0,rt436,rt3,rt437,rt1,rt1,rt942,rt0,rt2,rt0,rt0,rt0,rt0,(202294872,1265735),rt0,rt943,rt99,rt100,rt151,rt57,rt58] [rt31,rt31,rt31,rt31,rt31,rt31,rt129,rt129,rt550,rt550,rt129,rt90,rt90,rt90,rt129,rt90,rt90,rt90,rt129,rt90,rt1,rt166,rt166,rt57,rt58],
+quote90 12055 105927470216 4440081915 165877968 1581717 0 0 [rt2,rt1,rt1,rt0,rt0,rt2,rt0,rt96,rt0,rt0,rt400,rt0,rt2,rt6,rt0,rt0,(232559578,1093169),rt2,rt6,rt293,(47696520,5837294),(86832912,3143152),rt294,rt97,rt944] [rt9,rt9,rt9,rt9,rt9,rt9,rt233,rt233,(134249530,1989104),(134249530,1989104),rt713,rt24,rt24,rt24,rt713,rt24,rt24,rt24,rt713,rt24,rt1,rt132,rt132,rt97,rt944],
+quote90 12055 105927470216 4715318858 165877968 1581717 0 0 [rt2,rt0,rt1,rt0,rt1,rt3,rt0,rt96,rt0,rt0,rt3,rt0,rt2,rt0,rt1,rt2,(232559578,1093169),rt3,rt0,rt293,rt351,rt352,rt294,rt97,rt167] [rt9,rt9,rt9,rt9,rt9,rt9,rt25,rt25,rt168,rt168,rt25,rt24,rt24,rt24,rt25,rt24,rt24,rt24,rt25,rt24,rt0,rt132,rt132,rt97,rt167],
+quote90 12055 105927470216 4399991917 168066489 1556725 0 0 [rt0,rt0,rt1,rt3,rt0,(210566081,1217368),rt1,rt785,rt1,rt2,(164958008,1592223),rt0,rt1,rt6,rt1,rt1,rt1,rt1,rt0,(85083574,3214498),rt351,rt352,(161615506,1630393),rt97,rt167] [rt9,rt9,rt9,rt9,rt9,rt9,rt25,rt25,rt168,rt168,rt25,rt353,rt353,rt353,rt25,rt353,rt353,rt353,rt25,rt353,rt0,rt945,rt945,rt97,rt167],
+quote90 12055 105927470216 4855945124 165877968 1581717 0 0 [rt2,rt3,rt1,rt0,rt0,rt0,rt1,rt96,rt1,rt2,rt400,rt0,rt2,rt3,rt2,rt0,rt1,rt1,rt1,rt293,rt351,rt352,rt294,rt97,rt167] [rt9,rt9,rt9,rt9,rt9,rt9,rt25,rt25,rt168,rt168,rt25,rt24,rt24,rt24,rt25,rt24,rt24,rt24,rt25,rt24,(189982729,1367709),rt132,rt132,rt97,rt167],
+quote90 12055 107291193391 4147242780 186730486 1394645 0 0 [rt0,rt1,rt1,rt0,rt3,rt2,rt1,(139408377,1911418),rt0,rt1,(175337475,1489006),rt0,rt0,rt2,rt1,rt2,rt2,rt1,rt0,(90437194,3017488),rt351,rt352,(163919442,1604083),rt97,rt167] [rt9,rt9,rt9,rt9,rt9,rt9,rt25,rt25,rt168,rt168,rt25,rt354,rt354,rt354,rt25,rt354,rt354,rt354,rt25,rt354,rt1,rt946,rt946,rt97,rt167],
+quote90 12055 105927470216 4939980652 165877968 1581717 0 0 [rt3,rt0,rt1,rt2,rt2,rt0,rt12,rt96,rt3,rt1,rt400,rt3,rt0,rt3,rt3,rt2,rt3,rt0,rt1,rt293,rt351,rt352,rt294,rt97,rt167] [rt9,rt9,rt9,rt9,rt9,rt9,rt25,rt25,rt168,rt168,rt25,rt24,rt24,rt24,rt25,rt24,rt24,rt24,rt25,rt24,rt0,rt132,rt132,rt97,rt167],
+quote90 12055 105927470216 4095753174 165877968 1581717 0 0 [rt0,rt1,rt1,rt0,rt2,rt2,rt1,rt96,rt2,rt2,rt400,rt6,rt0,rt0,rt6,rt2,rt2,rt1,rt0,rt293,(51378782,5411373),(88273151,3092441),rt294,rt97,rt947] [rt9,rt9,rt9,rt9,rt9,rt9,rt233,rt233,(155640077,1698630),(155640077,1698630),rt714,rt24,rt24,rt24,rt714,rt24,rt24,rt24,rt714,rt24,rt0,rt132,rt132,rt97,rt947],
+quote90 0 164096621165 0 250671290 990891 0 0 [rt0,rt1,rt12,rt1,rt0,rt0,rt2,rt2,rt0,rt1,rt2,rt0,rt0,rt0,rt1,rt0,rt2,rt2,rt0,(158113947,1670379),(57106961,4855214),(90513609,3014842),(193044206,1342352),rt948,rt949] [rt401,rt401,rt401,rt401,rt401,rt401,rt438,rt438,(188915522,1376548),rt0,rt438,rt355,rt355,rt355,rt438,rt355,rt355,rt355,rt438,rt355,(243104331,1033622),rt950,rt950,rt948,rt949],
+quote90 12055 105927470216 4651374526 165877968 1581717 0 0 [rt1,rt0,rt2,rt2,rt3,rt0,rt3,rt96,rt0,rt2,rt400,rt2,rt2,rt2,rt0,rt0,rt2,rt0,rt2,rt293,(45233989,6163992),(85869745,3182434),rt294,rt97,rt951] [rt9,rt9,rt9,rt9,rt9,rt9,rt292,rt292,rt952,rt952,rt292,rt24,rt24,rt24,rt292,rt24,rt24,rt24,rt292,rt24,rt0,rt132,rt132,rt97,rt951],
+quote90 12055 105927470216 4939980652 165877968 1581717 0 0 [rt1,rt2,rt1,rt1,rt0,rt1,rt0,rt96,rt0,rt1,rt400,rt1,rt3,rt1,rt0,rt0,rt2,rt2,rt1,rt293,rt351,rt352,rt294,rt97,rt167] [rt9,rt9,rt9,rt9,rt9,rt9,rt25,rt25,rt168,rt168,rt25,rt24,rt24,rt24,rt25,rt24,rt24,rt24,rt25,rt24,rt0,rt132,rt132,rt97,rt167],
+quote90 12055 105927470216 4939980652 165877968 1581717 0 0 [rt3,rt32,rt16,rt12,rt12,rt0,rt2,rt96,rt2,rt2,rt400,rt0,rt3,rt0,rt0,rt0,rt0,rt2,rt1,rt293,rt351,rt352,rt294,rt97,rt167] [rt9,rt9,rt9,rt9,rt9,rt9,rt25,rt25,rt168,rt168,rt25,rt24,rt24,rt24,rt25,rt24,rt24,rt24,rt25,rt24,rt0,rt132,rt132,rt97,rt167]]
 private theorem success : checkAll p_9_9_8_0_0 lg mn introIndices startCap tickets = true := by decide +kernel
-private theorem amount : price p_9_9_8_0_0 lg mn ≤ 104474773239397472 := by decide +kernel
-theorem cert : Cert p_9_9_8_0_0 ![5000000000000,1490000000000,0,0] 104474773239397472 := approve _ lg mn tickets _ success amount
-theorem total : totalFee p_9_9_8_0_0 104474773239397472 ≤ 106749898686419530 := by decide +kernel
+private theorem amount : price p_9_9_8_0_0 lg mn ≤ 99698141583902661 := by decide +kernel
+theorem cert : Cert p_9_9_8_0_0 vx1 99698141583902661 := approve _ lg mn tickets _ success amount
+theorem total : totalFee p_9_9_8_0_0 99698141583902661 ≤ 102593188831655477 := by decide +kernel
 end p_9_9_8_0_0_v
 
 namespace pk1_10_10_0_0_v
-private def lg : Ledger := ⟨![5000000000000,1490000000000,0,0],![282976484236,0,0,526367802],fun i => ([![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![425292397464,56323512545,0,229076167],
-![0,0,0,0],
-![408135850224,0,9948012886,0],
-![0,0,0,0],
-![96241982665,0,0,0],
-![0,52034877074,0,746305863],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,7564436997,0,0],
-![0,0,0,237882852],
-![101667768216,1376727658657,149658666461,1644179174],
-![10687274786763,0,0,0],
-![41522187138372,0,0,0],
-![0,0,0,0],
-![40239267319450,0,0,0]] : List Vec).getD i (fun _ => 0)⟩
+private def lg : Ledger := ⟨vx1,vx5,fun i => ([vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+![161077463982,76355444412,2246513395,544672636],
+![0,0,16247187074,0],
+![1066815654517,0,0,0],
+![116218437968,65157194792,0,0],
+![0,0,0,508937904],
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+![2012410550566,432672364709,36853999842,1233764111],
+![60873479347000,240271739122,81645336881,0],
+vx0,
+![0,624030015323,0,3328],
+vx0] : List Vec).getD i (fun _ => 0)⟩
 private def mn : Menu
-  | none => ![1562162001846,110919896237,28942583665,396755530]
+  | none => vx19
   | some i => match i.val with
-    | 1 => ![379917954010,99919359408,12948702130,451680044]
-    | 3 => ![375235373651,99919361649,12948702130,457173542]
-    | 4 => ![375235373651,99919361649,12948702130,457173542]
-    | 5 => ![1059475219846,96882839512,16262973135,617419898]
-    | 7 => ![1229270945606,97554212014,16962410647,573715489]
-    | 9 => ![1068396928406,96833781162,16399923727,607940536]
-    | 10 => ![1390513514159,97964581339,17282713982,562571435]
-    | 12 => ![1083368437106,109493638151,16629736900,593514097]
-    | 13 => ![1184513961296,99161309408,20981328051,531950155]
-    | 15 => ![4407039337586,98153980982,17430553553,557427644]
-    | 16 => ![5467071253846,184559068083,61960228832,227010939]
-    | 17 => ![3579021542061,96932524446,16477160588,602594490]
-    | 18 => ![3479387722645,96672351097,16246908025,618531942]
+    | 1 => ![635935335966,51513357325,12004901818,249721277]
+    | 3 => ![585363918966,51513261048,11046669201,249721295]
+    | 4 => ![585363918966,51513261048,11046669201,249721295]
+    | 5 => ![1240277826967,87647904617,15551151903,488401154]
+    | 7 => vx19
+    | 9 => vx19
+    | 10 => vx19
+    | 12 => ![1032521225875,87647904617,15947329061,488400276]
+    | 13 => vx19
+    | 15 => ![1625121841967,87941629678,15785890744,483893631]
+    | 16 => ![2162855533967,127391731159,31582782943,229603549]
+    | 17 => ![1211761180967,87647904617,15551151903,488401154]
+    | 18 => vx19
     | _ => fun _ => 0
 private def tickets : List Ticket := [
-⟨50956,99918567348,12947694059,127574842,3058623,88188923,4516796,[64811728, 64811728, 64811728, 64811728, 64811728, 64811728, 60846944, 60846944, 145838883, 145838883, 89049686, 70887592, 70887592, 70887592, 89049686, 70887592, 70887592, 70887592, 89049686, 66175411, 41806058, 108501210, 178813747, 160470644, 191727655],[6217559, 6217559, 6217559, 6217559, 6217559, 6217559, 6636388, 6636388, 2647867, 2647867, 4473292, 5668289, 5668289, 5668289, 4473292, 5668289, 5668289, 5668289, 4473292, 6084792, 9747562, 3638214, 2130768, 2398173, 1974694]⟩,
-⟨50956,99918567348,12947694059,126002473,3102676,87101988,4571730,[64353915, 64353915, 64353915, 64353915, 64353915, 64353915, 60585117, 60585117, 145838883, 145838883, 88787859, 70887592, 70887592, 70887592, 88787859, 70887592, 70887592, 70887592, 88787859, 66175411, 41690515, 108460176, 178813747, 160456704, 191727655],[6264590, 6264590, 6264590, 6264590, 6264590, 6264590, 6666594, 6666594, 2647867, 2647867, 4486525, 5668289, 5668289, 5668289, 4486525, 5668289, 5668289, 5668289, 4486525, 6084792, 9775617, 3639642, 2130768, 2398405, 1974694]⟩,
-⟨50956,99918567348,12947694059,126002473,3102676,87101988,4571730,[64353915, 64353915, 64353915, 64353915, 64353915, 64353915, 60585117, 60585117, 145838883, 145838883, 88787859, 70887592, 70887592, 70887592, 88787859, 70887592, 70887592, 70887592, 88787859, 66175411, 41690515, 108460176, 178813747, 160456704, 191727655],[6264590, 6264590, 6264590, 6264590, 6264590, 6264590, 6666594, 6666594, 2647867, 2647867, 4486525, 5668289, 5668289, 5668289, 4486525, 5668289, 5668289, 5668289, 4486525, 6084792, 9775617, 3639642, 2130768, 2398405, 1974694]⟩,
-⟨51339,96881648534,14510592152,0,0,0,0,[103585750, 103585750, 103585750, 103585750, 103585750, 103585750, 83022111, 83022111, 166948889, 166948889, 111224853, 81148493, 81148493, 81148493, 111224853, 81148493, 81148493, 81148493, 111224853, 75754229, 51591892, 111976512, 182248225, 161651260, 192544892],[3811871, 3811871, 3811871, 3811871, 3811871, 3811871, 4813331, 4813331, 2290221, 2290221, 3543452, 4924836, 4924836, 4924836, 3543452, 4924836, 4924836, 4924836, 3543452, 5290992, 7862761, 3517300, 2089260, 2378499, 1964817]⟩,
-⟨50434,97553428694,13621540216,0,0,0,0,[108040765, 108040765, 108040765, 108040765, 108040765, 108040765, 92516397, 92516397, 171403904, 171403904, 120719139, 83313934, 83313934, 83313934, 120719139, 83313934, 83313934, 83313934, 120719139, 77775724, 55781691, 113464461, 182973031, 162156740, 192890708],[3654234, 3654234, 3654234, 3654234, 3654234, 3654234, 4298083, 4298083, 2220322, 2220322, 3250699, 4795963, 4795963, 4795963, 3250699, 4795963, 4795963, 4795963, 3250699, 5151068, 7255409, 3465531, 2080500, 2370076, 1960637]⟩,
-⟨53259,96832785519,15861795948,0,0,0,0,[104458044, 104458044, 104458044, 104458044, 104458044, 104458044, 83520983, 83520983, 167821183, 167821183, 111723725, 81572487, 81572487, 81572487, 111723725, 81572487, 81572487, 81572487, 111723725, 76150039, 51812043, 112054696, 182390143, 161677820, 192563062],[3778885, 3778885, 3778885, 3778885, 3778885, 3778885, 4783641, 4783641, 2275686, 2275686, 3526095, 4899602, 4899602, 4899602, 3526095, 4899602, 4899602, 4899602, 3526095, 5263595, 7828051, 3514580, 2087545, 2378057, 1964597]⟩,
-⟨49792,97963792619,13758128838,0,0,0,0,[110080914, 110080914, 110080914, 110080914, 110080914, 110080914, 100480790, 100480790, 173444053, 173444053, 129735167, 84305585, 84305585, 84305585, 129735167, 84305585, 84305585, 84305585, 129735167, 78701457, 59760437, 114877457, 183304951, 162636757, 193219104],[3583253, 3583253, 3583253, 3583253, 3583253, 3583253, 3943211, 3943211, 2195665, 2195665, 3001732, 4736947, 4736947, 4736947, 3001732, 4736947, 4736947, 4736947, 3001732, 5086990, 6761732, 3416370, 2076488, 2362077, 1956668]⟩,
-⟨56174,109492857808,16628685079,0,0,0,0,[105921824, 105921824, 105921824, 105921824, 105921824, 105921824, 84358130, 84358130, 169284963, 169284963, 112560872, 82283984, 82283984, 82283984, 112560872, 82283984, 82283984, 82283984, 112560872, 76814240, 52181473, 112185894, 182628291, 161722390, 192593554],[3727957, 3727957, 3727957, 3727957, 3727957, 3727957, 4733820, 4733820, 2251294, 2251294, 3496969, 4857259, 4857259, 4857259, 3496969, 4857259, 4857259, 4857259, 3496969, 5217620, 7769806, 3510016, 2084666, 2377314, 1964229]⟩,
-⟨60565,99160527704,20980264733,0,0,0,0,[115810891, 115810891, 115810891, 115810891, 115810891, 115810891, 90013766, 90013766, 197002105, 197002105, 118216507, 94383215, 94383215, 94383215, 118216507, 94383215, 94383215, 94383215, 118216507, 89391093, 54677288, 113072248, 187137712, 162023499, 192799553],[3388213, 3388213, 3388213, 3388213, 3388213, 3388213, 4424567, 4424567, 1910948, 1910948, 3320815, 4203734, 4203734, 4203734, 3320815, 4203734, 4203734, 4203734, 3320815, 4456038, 7406968, 3479177, 2030167, 2372296, 1961739]⟩,
-⟨42118,98153200185,8009802832,0,0,0,0,[111022565, 111022565, 111022565, 111022565, 111022565, 111022565, 101340320, 101340320, 174385705, 174385705, 150431582, 84763292, 84763292, 84763292, 146945235, 84763292, 84763292, 84763292, 159177604, 79128738, 134194767, 141311775, 183458153, 171616918, 196707490],[3550490, 3550490, 3550490, 3550490, 3550490, 3550490, 3906853, 3906853, 2184284, 2184284, 2565461, 4709707, 4709707, 4709707, 2623556, 4709707, 4709707, 4709707, 2419720, 5057414, 2903736, 2747346, 2074637, 2217747, 1914509]⟩,
-⟨0,184558279841,0,0,0,0,0,[310419105, 310419105, 250671239, 250671239, 310419105, 250671239, 250671239, 250671239, 327800809, 327800809, 327800809, 222626065, 222626065, 222626065, 250671239, 222626065, 222626065, 222626065, 250671239, 207827222, 160351606, 150601012, 229602894, 174772620, 201521666],[1139580, 1139580, 1445925, 1445925, 1139580, 1445925, 1445925, 1445925, 1050459, 1050459, 1050459, 1677025, 1677025, 1677025, 1445925, 1677025, 1677025, 1677025, 1445925, 1798972, 2400156, 2562637, 1619534, 2179608, 1856326]⟩,
-⟨46734,96931739765,11643725614,0,0,0,0,[104950001, 104950001, 104950001, 104950001, 104950001, 104950001, 95797340, 95797340, 168313140, 168313140, 145193161, 81811612, 81811612, 81811612, 153634624, 81811612, 81811612, 81811612, 153634624, 76373268, 113763004, 134055718, 182470181, 169151919, 195648164],[3761769, 3761769, 3761769, 3761769, 3761769, 3761769, 4141322, 4141322, 2267488, 2267488, 2662056, 4885371, 4885371, 4885371, 2512086, 4885371, 4885371, 4885371, 2512086, 5248144, 3455144, 2906792, 2086577, 2253511, 1927311]⟩,
-⟨44896,96671567401,10539585887,0,0,0,0,[103483424, 103483424, 103483424, 103483424, 103483424, 103483424, 94458662, 94458662, 166846563, 166846563, 143928037, 81098756, 81098756, 81098756, 146945235, 81098756, 81098756, 81098756, 152295946, 75707798, 111304488, 133182610, 182231577, 168855310, 195392328],[3816199, 3816199, 3816199, 3816199, 3816199, 3816199, 4199920, 4199920, 2291926, 2291926, 2689856, 4927796, 4927796, 4927796, 2623556, 4927796, 4927796, 4927796, 2534393, 5294206, 3540682, 2925977, 2089461, 2258453, 1930403]⟩,
-⟨73618,110919113041,28941442683,0,0,0,0,[152733856, 152733856, 152733856, 152733856, 152733856, 152733856, 111130299, 111130299, 115173298, 146945235, 139333041, 111242504, 111242504, 111242504, 129133695, 111242504, 111242504, 111242504, 129133695, 111242504, 63995949, 116381641, 195387718, 163147752, 193568694],[2527096, 2527096, 2527096, 2527096, 2527096, 2527096, 3546742, 3546742, 3406077, 2623556, 2790827, 3542838, 3542838, 3542838, 3014949, 3542838, 3542838, 3542838, 3014949, 3542838, 6301363, 3372223, 1930459, 2353562, 1952443]⟩]
+quote90 12055 51512460826 7076422806 162228344 1623394 109372908 2472482 [rt1,rt2,rt2,rt0,rt2,rt3,rt2,rt954,rt2,rt0,rt1,rt3,rt0,rt0,rt0,rt0,rt0,rt0,rt0,(86612237,3152152),rt316,rt786,rt787,rt439,rt440] [rt10,rt10,rt10,rt10,rt10,rt10,rt553,rt553,rt0,(197081774,1308912),(103221038,2622846),rt608,rt608,rt608,(103221038,2622846),rt608,rt608,rt608,(103221038,2622846),rt608,rt317,rt441,rt441,rt439,rt440],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt2,rt381,rt6,rt1,rt373,rt208,rt1,rt554,rt0,rt1,(163032802,1614208),rt0,rt3,rt0,rt0,rt2,rt1,rt2,rt0,(84090573,3254997),rt147,rt551,rt442,rt234,rt235] [rt10,rt10,rt10,rt10,rt10,rt10,rt297,rt297,rt955,rt955,rt719,rt357,rt357,rt357,rt719,rt357,rt357,rt357,rt719,rt357,rt187,rt236,rt236,rt234,rt235],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt6,rt1,rt584,rt0,rt1,rt208,rt0,rt554,rt2,rt2,(163032802,1614208),rt0,rt0,rt2,rt1,rt1,rt0,rt0,rt2,(84090573,3254997),rt147,rt551,rt442,rt234,rt235] [rt10,rt10,rt10,rt10,rt10,rt10,rt297,rt297,rt955,rt955,rt719,rt357,rt357,rt357,rt719,rt357,rt357,rt357,rt719,rt357,rt187,rt236,rt236,rt234,rt235],
+quote90 12055 87647116147 5261728299 142671045 1862286 0 0 [rt1,rt2,rt0,rt2,rt2,rt70,rt1,rt1,rt3,rt0,(173698193,1502583),rt2,rt3,rt0,rt1,rt2,(246701790,1013307),rt0,rt6,rt555,rt661,(263993060,944082),rt237,rt80,rt720] [rt4,rt4,rt4,rt4,rt4,rt4,rt556,rt556,rt0,rt0,(116571457,2307338),rt358,rt358,rt358,(116571457,2307338),rt358,rt358,rt358,(116571457,2307338),rt358,rt1,rt81,rt81,rt80,rt720],
+quote90 12055 87647116147 5491487033 138593452 1923690 0 0 [rt1,rt0,rt1,rt1,rt1,rt70,rt0,rt1,rt0,rt0,(173698193,1502583),rt2,rt1,rt2,rt0,rt0,rt2,rt2,rt2,rt555,rt88,rt378,rt237,rt80,rt91] [rt4,rt4,rt4,rt4,rt4,rt4,rt65,rt65,rt2,rt0,rt217,rt75,rt75,rt75,rt217,rt75,rt75,rt75,rt217,rt75,rt102,rt81,rt81,rt80,rt91],
+quote90 12055 87647116147 5228262489 138593452 1923690 0 0 [rt3,rt0,rt2,rt2,rt0,rt70,rt0,rt244,rt0,rt0,rt0,rt2,rt0,rt0,rt2,rt2,rt2,rt0,rt0,rt555,rt88,rt378,rt237,rt80,rt91] [rt4,rt4,rt4,rt4,rt4,rt4,rt65,rt65,rt2,(203861321,1255230),rt217,rt75,rt75,rt75,rt217,rt75,rt75,rt75,rt217,rt75,rt102,rt81,rt81,rt80,rt91],
+quote90 12055 87647116147 5608877208 138593452 1923690 0 0 [rt0,rt2,rt0,rt1,rt2,rt0,rt6,rt244,rt2,rt1,(173698193,1502583),rt0,rt0,rt6,rt6,rt2,rt0,rt0,rt1,rt555,rt88,rt378,rt237,rt80,rt91] [rt4,rt4,rt4,rt4,rt4,rt4,rt65,rt65,(203861321,1255230),rt2,rt217,rt75,rt75,rt75,rt217,rt75,rt75,rt75,rt217,rt75,rt102,rt81,rt81,rt80,rt91],
+quote90 12055 87647116147 5070796571 138593452 1923690 0 0 [rt3,rt2,rt16,rt2,rt0,rt12,rt0,rt1,rt1,rt12,rt1,rt1,rt3,rt2,rt12,rt0,rt16,rt3,rt32,(90634242,3010664),rt88,rt2,rt3,rt721,rt91] [rt4,rt4,rt4,rt4,rt4,rt4,rt65,rt65,rt1,rt2,rt217,rt75,rt75,rt75,rt217,rt75,rt75,rt75,rt217,rt75,rt3,rt722,rt722,rt721,rt91],
+quote90 12055 87647116147 5679027299 138593452 1923690 0 0 [rt1,rt3,rt41,rt2,rt0,rt0,rt0,rt244,rt0,rt2,rt0,rt6,rt1,rt0,rt0,rt0,rt1,rt0,rt2,rt555,rt88,rt378,rt0,rt80,rt91] [rt4,rt4,rt4,rt4,rt4,rt4,rt65,rt65,rt2,rt2,rt217,rt75,rt75,rt75,rt217,rt75,rt75,rt75,rt217,rt75,rt102,rt81,rt81,rt80,rt91],
+quote90 12055 87940839594 4960177866 144824611 1829856 0 0 [rt0,rt2,rt0,rt0,rt2,rt3,rt0,rt1,rt2,rt6,rt0,rt6,rt0,rt2,rt6,rt0,rt1,rt1,rt0,(90209403,3025378),(51357152,5413710),(265544851,938629),(173022495,1508179),(121735928,2208180),(134124486,1990987)] [rt257,rt257,rt257,rt257,rt257,rt257,rt723,rt723,rt0,rt1,(133930233,1993913),rt609,rt609,rt609,(133930233,1993913),rt609,rt609,rt609,rt3,rt609,(163902211,1604279),(121736067,2208177),(121736067,2208177),(121735928,2208180),(134124486,1990987)],
+quote90 0 127390948846 0 202924386 1260521 0 0 [rt0,rt0,rt2,rt0,rt2,rt0,rt2,rt2,rt2,rt12,rt0,rt0,rt0,rt0,rt3,rt0,rt2,rt0,rt2,(131780172,2026290),rt662,(267713132,931011),(190912521,1360008),rt724,rt725] [rt143,rt143,rt143,rt143,rt143,rt143,(104823317,2580959),(104823317,2580959),rt2,rt6,(158185251,1669565),rt610,rt610,rt610,(158185251,1669565),rt610,rt610,rt610,(158185251,1669565),rt610,(181594313,1437184),rt726,rt726,rt724,rt725],
+quote90 12055 87647116147 5438108411 142671045 1862286 0 0 [rt0,rt0,rt2,rt1,rt3,rt70,rt2,rt3,rt0,rt2,rt1,rt2,rt2,rt0,rt2,rt3,rt0,rt0,rt1,rt555,rt663,(263878074,944486),rt237,rt80,rt727] [rt4,rt4,rt4,rt4,rt4,rt4,rt557,rt557,rt2,rt2,(115285191,2332034),rt358,rt358,rt358,(115285191,2332034),rt358,rt358,rt358,(115285191,2332034),rt358,rt1,rt81,rt81,rt80,rt727],
+quote90 12055 87647116147 5679027299 138593452 1923690 0 0 [rt0,rt1,rt6,rt2,rt3,rt1,rt0,rt244,rt1,rt1,rt0,rt1,rt0,rt2,rt2,rt1,rt0,rt3,rt2,rt555,rt88,rt378,rt237,rt80,rt91] [rt4,rt4,rt4,rt4,rt4,rt4,rt65,rt65,rt0,(203861321,1255230),rt217,rt75,rt75,rt75,rt217,rt75,rt75,rt75,rt217,rt75,rt102,rt81,rt81,rt80,rt91],
+quote90 12055 87647116147 5679027299 138593452 1923690 0 0 [rt1,rt3,rt16,rt1,rt3,rt12,rt1,rt244,rt0,rt0,rt1,rt2,rt12,rt2,rt0,rt0,rt3,rt2,rt2,rt555,rt88,rt378,rt1,rt80,rt91] [rt4,rt4,rt4,rt4,rt4,rt4,rt65,rt65,rt1,rt0,rt217,rt75,rt75,rt75,rt217,rt75,rt75,rt75,rt217,rt75,rt102,rt81,rt81,rt80,rt91]]
 private theorem success : checkAll pk1_10_10_0_0 lg mn introIndices startCap tickets = true := by decide +kernel
-private theorem amount : price pk1_10_10_0_0 lg mn ≤ 112462559726200427 := by decide +kernel
-theorem cert : Cert pk1_10_10_0_0 ![5000000000000,1490000000000,0,0] 112462559726200427 := approve _ lg mn tickets _ success amount
-theorem total : totalFee pk1_10_10_0_0 112462559726200427 ≤ 114914469098193605 := by decide +kernel
+private theorem amount : price pk1_10_10_0_0 lg mn ≤ 91225003856353920 := by decide +kernel
+theorem cert : Cert pk1_10_10_0_0 vx1 91225003856353920 := approve _ lg mn tickets _ success amount
+theorem total : totalFee pk1_10_10_0_0 91225003856353920 ≤ 94197824026819256 := by decide +kernel
 end pk1_10_10_0_0_v
 
 namespace pk1_10_10_2_0_v
-private def lg : Ledger := ⟨![5000000000000,1490000000000,0,0],![165474995212,0,0,445609500],fun i => ([![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![462969260545,76735321375,0,377785064],
-![0,0,0,0],
-![122720810124,0,6902058818,0],
-![78008211071,0,0,0],
-![380107680839,0,0,0],
-![0,45110103344,0,839006686],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,7585453675,0,275022784],
-![105033525017,571100387352,149707199472,762928222],
-![10687274786762,0,0,642479323],
-![9625268746487,804671214723,0,0],
-![31896918391886,0,0,0],
-![40239267319450,0,0,0]] : List Vec).getD i (fun _ => 0)⟩
+private def lg : Ledger := ⟨vx1,vx3,fun i => ([vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+![365229005750,95258374184,17112087425,573817388],
+![0,58147244100,0,0],
+![492629652417,0,0,0],
+![583085492116,0,0,0],
+![0,0,0,576434318],
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+![2198299889838,671675271251,37950706226,1092571936],
+![60873479347000,0,83202969289,0],
+vx0,
+![0,613405868823,0,3328],
+vx0] : List Vec).getD i (fun _ => 0)⟩
 private def mn : Menu
-  | none => ![975030572879,94188042413,25306014861,487251542]
+  | none => ![834875124879,77543387789,14326504345,532028920]
   | some i => match i.val with
-    | 1 => ![379917954007,86528517251,15946123126,451680044]
-    | 3 => ![375235369399,86528517251,15946123126,457173505]
-    | 4 => ![375235369399,86528517251,15946123126,457173505]
-    | 5 => ![730001695199,90318651215,15946123126,660524520]
-    | 7 => ![1121900314585,86694284428,16006478010,613125522]
-    | 9 => ![739738195819,85438475491,18352736144,652005347]
-    | 10 => ![1153322939652,86975248736,16108504254,604998519]
-    | 12 => ![759521676540,112795608627,15946123126,634723819]
-    | 13 => ![825490865826,88304492289,23305015196,581298395]
-    | 15 => ![2583799661819,90514563523,19966192984,534754803]
-    | 16 => ![2805349172819,181763435995,48601403229,288782275]
-    | 17 => ![2037508212366,86528517251,15946123132,617933089]
-    | 18 => ![1966692318029,86528517251,15946123132,617933089]
+    | 1 => ![635935335966,51513357326,12004901818,249721244]
+    | 3 => ![585363918966,51513254308,11046669233,249721244]
+    | 4 => ![585363811047,51513254308,11046669233,249721244]
+    | 5 => ![888100506879,77543387789,14326504419,532028920]
+    | 7 => ![718212180879,77543387789,14326504377,532028920]
+    | 9 => ![718212180879,77543387789,14326504345,532028920]
+    | 10 => ![718212180879,77543387789,14326504419,532028920]
+    | 12 => ![718212133859,77543387789,14326504345,532028920]
+    | 13 => ![760936628879,77543387789,14326504345,532028920]
+    | 15 => ![1266050435380,78077086001,14980594196,519470135]
+    | 16 => ![1684838849875,162540982563,27521417590,300253567]
+    | 17 => ![940742580879,77543387789,14326504419,532028920]
+    | 18 => ![718212180879,77543387789,14326504419,532028920]
     | _ => fun _ => 0
 private def tickets : List Ticket := [
-⟨50956,86527290540,15945115116,127574842,3058623,88188923,4516796,[70464195, 70464195, 70464195, 70464195, 70464195, 70464195, 56383478, 56383478, 145529771, 145529771, 88861486, 70737335, 70737335, 70737335, 88861486, 70737335, 70737335, 70737335, 88861486, 66035142, 41806058, 108501210, 178813747, 160470644, 191727655],[5702015, 5702015, 5702015, 5702015, 5702015, 5702015, 7177940, 7177940, 2654660, 2654660, 4482804, 5680258, 5680258, 5680258, 4482804, 5680258, 5680258, 5680258, 4482804, 6097532, 9747562, 3638214, 2130768, 2398173, 1974694]⟩,
-⟨50956,86527290540,15945115116,126002473,3102676,87101988,4571730,[69859219, 69859219, 69859219, 69859219, 69859219, 69859219, 56121651, 56121651, 145529771, 145529771, 88599659, 70737335, 70737335, 70737335, 88599659, 70737335, 70737335, 70737335, 88599659, 66035142, 41690515, 108460176, 178813747, 160456704, 191727655],[5750205, 5750205, 5750205, 5750205, 5750205, 5750205, 7211646, 7211646, 2654660, 2654660, 4496037, 5680258, 5680258, 5680258, 4496037, 5680258, 5680258, 5680258, 4496037, 6097532, 9775617, 3639642, 2130768, 2398405, 1974694]⟩,
-⟨50956,86527290540,15945115116,126002473,3102676,87101988,4571730,[69859219, 69859219, 69859219, 69859219, 69859219, 69859219, 56121651, 56121651, 145529771, 145529771, 88599659, 70737335, 70737335, 70737335, 88599659, 70737335, 70737335, 70737335, 88599659, 66035142, 41690515, 108460176, 178813747, 160456704, 191727655],[5750205, 5750205, 5750205, 5750205, 5750205, 5750205, 7211646, 7211646, 2654660, 2654660, 4496037, 5680258, 5680258, 5680258, 4496037, 5680258, 5680258, 5680258, 4496037, 6097532, 9775617, 3639642, 2130768, 2398405, 1974694]⟩,
-⟨51339,90317870872,15945107860,0,0,0,0,[94315462, 94315462, 94315462, 94315462, 94315462, 94315462, 66706046, 66706046, 145529771, 145529771, 99184054, 70737335, 70737335, 70737335, 99184054, 70737335, 70737335, 70737335, 99184054, 66035142, 46361376, 110118967, 178813747, 161020222, 191727655],[4207158, 4207158, 4207158, 4207158, 4207158, 4207158, 6036596, 6036596, 2654660, 2654660, 3998063, 5680258, 5680258, 5680258, 3998063, 5680258, 5680258, 5680258, 3998063, 6097532, 8770918, 3581929, 2130768, 2389015, 1974694]⟩,
-⟨50434,86693499131,16005467544,0,0,0,0,[101378143, 101378143, 101378143, 101378143, 101378143, 101378143, 88619411, 88619411, 145914195, 145914195, 121097420, 70924191, 70924191, 70924191, 121097420, 70924191, 70924191, 70924191, 115173298, 66209577, 56031677, 113553240, 178876291, 162186899, 191794716],[3905253, 3905253, 3905253, 3905253, 3905253, 3905253, 4495039, 4495039, 2646212, 2646212, 3240101, 5665374, 5665374, 5665374, 3240101, 5665374, 5665374, 5665374, 3406077, 6081689, 7223228, 3462442, 2130012, 2369574, 1973883]⟩,
-⟨53259,85437256039,18351711823,0,0,0,0,[95573396, 95573396, 95573396, 95573396, 95573396, 95573396, 67250466, 67250466, 160858515, 160858515, 99728474, 78188149, 78188149, 78188149, 99728474, 78188149, 78188149, 78188149, 99728474, 72990670, 46601627, 110204289, 181307647, 161049207, 192133007],[4150794, 4150794, 4150794, 4150794, 4150794, 4150794, 5987149, 5987149, 2391709, 2391709, 3975034, 5122520, 5122520, 5122520, 3975034, 5122520, 5122520, 5122520, 3975034, 5500766, 8725384, 3578960, 2100627, 2388532, 1969795]⟩,
-⟨49792,86974466854,16107490849,0,0,0,0,[102601887, 102601887, 102601887, 102601887, 102601887, 102601887, 90376435, 90376435, 146564045, 146564045, 122854444, 71240063, 71240063, 71240063, 122854444, 71240063, 71240063, 71240063, 122854444, 66504451, 56807047, 113828602, 178982018, 162280444, 191908078],[3853488, 3853488, 3853488, 3853488, 3853488, 3853488, 4406238, 4406238, 2631932, 2631932, 3190874, 5640213, 5640213, 5640213, 3190874, 5640213, 5640213, 5640213, 3190874, 6054907, 7123414, 3452862, 2128734, 2368015, 1972513]⟩,
-⟨56174,112794828284,15945071437,0,0,0,0,[98129408, 98129408, 98129408, 98129408, 98129408, 98129408, 68356680, 68356680, 145529771, 145529771, 100834689, 70737335, 70737335, 70737335, 100834689, 70737335, 70737335, 70737335, 100834689, 66035142, 47089796, 110377656, 178813747, 161108102, 191727655],[4042675, 4042675, 4042675, 4042675, 4042675, 4042675, 5886675, 5886675, 2654660, 2654660, 3928241, 5680258, 5680258, 5680258, 3928241, 5680258, 5680258, 5680258, 3928241, 6097532, 8632863, 3572928, 2130768, 2387550, 1974694]⟩,
-⟨60565,88303711946,23303951878,0,0,0,0,[106652563, 106652563, 106652563, 106652563, 106652563, 106652563, 72045409, 72045409, 170456466, 192401695, 104523417, 83450749, 83450749, 83450749, 104523417, 83450749, 83450749, 83450749, 104523417, 83450749, 48717621, 110955755, 186439542, 161304492, 192307656],[3702533, 3702533, 3702533, 3702533, 3702533, 3702533, 5576062, 5576062, 2231772, 1966547, 3776611, 4787821, 4787821, 4787821, 3776611, 4787821, 4787821, 4787821, 3776611, 4787821, 8337981, 3552815, 2038604, 2384278, 1967684]⟩,
-⟨42118,90513777885,9666978298,0,0,0,0,[115173298, 115173298, 115173298, 115173298, 115173298, 115173298, 116082411, 116082411, 171135310, 171135310, 147627657, 83183371, 83183371, 83183371, 156210660, 83183371, 83183371, 83183371, 156210660, 77653841, 92104795, 126364106, 182979623, 166538956, 195888733],[3406077, 3406077, 3406077, 3406077, 3406077, 3406077, 3380606, 3380606, 2223568, 2223568, 2612184, 4803733, 4803733, 4803733, 2469160, 4803733, 4803733, 4803733, 2469160, 5159504, 4318886, 3092544, 2080420, 2297052, 1924404]⟩,
-⟨0,181762655652,0,0,0,0,0,[202924353, 309563025, 250671239, 309563025, 309563025, 250671239, 170456466, 182750962, 250671239, 202924353, 215228970, 171837272, 171837272, 171837272, 170456466, 171837272, 171837272, 171837272, 170456466, 160414563, 97571643, 128305581, 212653416, 167198506, 196339954],[1839373, 1143969, 1445925, 1143969, 1143969, 1445925, 2231772, 2083184, 1445925, 1839373, 1737979, 2215084, 2215084, 2215084, 2231772, 2215084, 2215084, 2215084, 2231772, 2399107, 4066268, 3038150, 1759203, 2286062, 1918950]⟩,
-⟨46734,86527290540,13886464687,0,0,0,0,[100654228, 100654228, 100654228, 100654228, 100654228, 100654228, 92709913, 92709913, 145529771, 145529771, 125539362, 70737335, 70737335, 70737335, 132838162, 70737335, 70737335, 70737335, 132838162, 66035142, 78624775, 121576865, 178813747, 164912653, 191727655],[3935875, 3935875, 3935875, 3935875, 3935875, 3935875, 4288303, 4288303, 2654660, 2654660, 3115651, 5680258, 5680258, 5680258, 2933546, 5680258, 5680258, 5680258, 2933546, 6097532, 5092298, 3226668, 2130768, 2324152, 1974694]⟩,
-⟨44896,86527290540,12715630598,0,0,0,0,[100654228, 100654228, 100654228, 100654228, 100654228, 100654228, 92709913, 92709913, 145529771, 145529771, 125539362, 70737335, 70737335, 70737335, 129133695, 70737335, 70737335, 70737335, 132838162, 66035142, 76877356, 120956293, 178813747, 164701835, 191727655],[3935875, 3935875, 3935875, 3935875, 3935875, 3935875, 4288303, 4288303, 2654660, 2654660, 3115651, 5680258, 5680258, 5680258, 3014949, 5680258, 5680258, 5680258, 2933546, 6097532, 5213251, 3244055, 2130768, 2327665, 1974694]⟩,
-⟨63666,94187256566,25304923639,0,0,0,0,[125972928, 125972928, 125972928, 125972928, 125972928, 125972928, 80407052, 80407052, 129133695, 146945235, 112885060, 90126625, 90126625, 90126625, 112885060, 90126625, 90126625, 90126625, 112885060, 90126625, 52407588, 112266195, 188513117, 161749670, 192612217],[3103504, 3103504, 3103504, 3103504, 3103504, 3103504, 4968961, 4968961, 3014949, 2623556, 3485690, 4418863, 4418863, 4418863, 3485690, 4418863, 4418863, 4418863, 3485690, 4418863, 7734155, 3507222, 2013544, 2376859, 1964003]⟩]
+quote90 12055 51512460826 7076422806 162228344 1623394 109372908 2472482 [rt1,rt2,rt2,rt465,rt325,rt308,rt6,(139435896,1911004),rt2,rt0,(154379198,1713029),rt0,rt3,rt0,rt2,rt6,rt0,rt2,rt0,(79627135,3442202),rt316,rt786,rt787,rt439,rt440] [rt11,rt11,rt11,rt11,rt11,rt11,rt728,rt728,(181187546,1440553),(181187546,1440553),(94836314,2865904),rt611,rt611,rt611,(94836314,2865904),rt611,rt611,rt611,(94836314,2865904),rt611,rt317,rt441,rt441,rt439,rt440],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt2,rt382,rt225,rt136,rt137,rt138,rt6,rt789,rt6,rt1,rt1,rt2,rt0,rt0,rt6,rt2,rt1,rt3,rt0,(77105471,3561818),rt147,rt551,rt442,rt234,rt235] [rt11,rt11,rt11,rt11,rt11,rt11,rt403,rt403,rt956,rt956,rt729,rt359,rt359,rt359,rt729,rt359,rt359,rt359,rt729,rt359,rt187,rt236,rt236,rt234,rt235],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt2,rt0,rt225,rt136,rt137,rt138,rt2,rt3,rt6,rt2,(149490257,1768858),rt2,rt0,rt0,rt6,rt6,rt2,rt2,rt3,(77105471,3561818),rt147,rt6,rt442,rt234,rt235] [rt11,rt11,rt11,rt11,rt11,rt11,rt403,rt403,rt956,rt956,rt729,rt359,rt359,rt359,rt729,rt359,rt359,rt359,rt729,rt359,rt187,rt236,rt236,rt234,rt235],
+quote90 12055 77542600340 5715895589 119208089 2256715 0 0 [rt0,rt1,rt0,rt1,rt1,rt309,rt0,rt3,rt0,rt1,rt957,rt0,rt0,rt0,rt0,rt3,(227815847,1119957),rt2,rt6,rt480,rt813,(263712998,945066),rt612,rt258,(133199233,2004921)] [rt5,rt5,rt5,rt5,rt5,rt5,rt730,rt730,rt1,rt3,(105053875,2575462),rt169,rt169,rt169,(105053875,2575462),rt169,rt169,rt169,(105053875,2575462),rt169,(148955198,1774969),rt259,rt259,rt258,(133199233,2004921)],
+quote90 12055 77542600340 5920516119 96404311 2820451 0 0 [rt0,rt2,rt2,rt0,rt0,rt49,rt1,rt558,rt1,rt1,rt1,rt2,rt1,rt1,rt2,rt2,(227815847,1119957),rt2,rt0,rt480,rt226,rt958,rt612,rt258,rt444] [rt5,rt5,rt5,rt5,rt5,rt5,rt145,rt145,rt0,rt3,rt313,rt119,rt119,rt119,rt313,rt119,rt119,rt119,rt313,rt119,rt3,rt259,rt259,rt258,rt444],
+quote90 12055 77542600340 5686091317 96404311 2820451 0 0 [rt2,rt1,rt0,rt0,rt0,rt49,rt2,rt1,rt0,rt6,rt3,rt6,rt0,rt6,rt1,rt3,rt0,rt3,rt1,rt480,rt226,rt958,rt612,rt258,rt444] [rt5,rt5,rt5,rt5,rt5,rt5,rt145,rt145,rt0,rt0,rt313,rt119,rt119,rt119,rt313,rt119,rt119,rt119,rt313,rt119,rt280,rt259,rt259,rt258,rt444],
+quote90 12055 77542600340 6025062481 96404311 2820451 0 0 [rt0,rt2,rt2,rt250,rt126,rt49,rt6,rt1,rt0,rt1,rt957,rt2,rt0,rt0,rt1,rt41,rt0,rt1,rt0,rt480,rt226,rt958,rt612,rt258,rt444] [rt5,rt5,rt5,rt5,rt5,rt5,rt145,rt145,rt559,rt559,rt313,rt119,rt119,rt119,rt313,rt119,rt119,rt119,rt313,rt119,rt280,rt259,rt259,rt258,rt444],
+quote90 12055 77542600340 5545853952 96404311 2820451 0 0 [rt16,rt2,rt16,rt0,rt2,rt49,rt1,rt558,rt2,rt12,rt16,rt0,rt12,rt2,rt12,rt2,rt16,rt3,rt1,rt480,rt226,rt2,rt0,rt258,rt444] [rt5,rt5,rt5,rt5,rt5,rt5,rt145,rt145,rt1,rt0,rt313,rt119,rt119,rt119,rt313,rt119,rt119,rt119,rt313,rt119,rt280,rt259,rt259,rt258,rt444],
+quote90 12055 77542600340 6087537359 102139133 2654208 0 0 [rt1,rt1,rt6,rt312,rt126,rt374,rt2,(152928510,1729595),rt6,rt0,rt3,rt0,rt2,rt1,rt1,rt0,rt2,rt2,rt2,rt480,rt815,(263200241,946868),rt612,rt258,(132940243,2008821)] [rt5,rt5,rt5,rt5,rt5,rt5,rt731,rt731,rt559,rt559,(99318028,2735987),rt169,rt169,rt169,(99318028,2735987),rt169,rt169,rt169,(99318028,2735987),rt169,(144771355,1830658),rt259,rt259,rt258,(132940243,2008821)],
+quote90 12055 78076300108 5434260628 137436572 1941111 0 0 [rt0,rt1,rt0,rt0,rt0,rt1,rt2,rt0,rt0,rt41,(163738139,1606153),rt2,rt0,rt1,rt6,rt0,rt2,rt0,rt0,(84454378,3240159),(50570045,5498755),rt6,(173551861,1503795),(122108382,2201029),(133968988,1993329)] [rt254,rt254,rt254,rt254,rt254,rt254,(73580488,3737476),(73580488,3737476),(192171694,1349579),rt0,(122101694,2201157),rt613,rt613,rt613,(122101694,2201157),rt613,rt613,rt613,(122101694,2201157),rt613,(161390223,1632965),(122108520,2201026),(122108520,2201026),(122108382,2201029),(133968988,1993329)],
+quote90 0 162540201744 0 226152863 1129348 0 0 [rt0,rt1,rt16,rt1,rt1,rt0,rt0,rt0,rt1,rt0,rt0,rt0,rt1,rt1,rt2,rt3,rt1,rt1,rt1,(117456545,2290344),rt821,rt6,(187754379,1386165),(132101070,2021458),(134821918,1980485)] [rt227,rt227,rt1,rt1,rt227,rt227,(92470357,2947069),(92470357,2947069),rt0,rt1,(140991564,1887577),rt614,rt614,rt614,(140991564,1887577),rt614,rt614,rt614,(140991564,1887577),rt614,rt0,(132101208,2021456),(132101208,2021456),(132101070,2021458),(134821918,1980485)],
+quote90 12055 77542600340 5872977722 126274145 2121046 0 0 [rt0,rt1,rt6,rt2,rt2,rt411,rt6,rt1,rt6,rt0,rt957,rt1,rt1,rt2,rt2,rt2,rt2,rt0,rt0,rt480,rt825,(263925264,944320),rt612,rt258,(133306447,2003306)] [rt5,rt5,rt5,rt5,rt5,rt5,rt732,rt732,rt559,rt559,(107428350,2518847),rt169,rt169,rt169,(107428350,2518847),rt169,rt169,rt169,(107428350,2518847),rt169,(150687188,1755190),rt259,rt259,rt258,(133306447,2003306)],
+quote90 12055 77542600340 6087537359 96404311 2820451 0 0 [rt0,rt1,rt6,rt250,rt2,rt49,rt6,rt558,rt2,rt2,rt957,rt2,rt0,rt2,rt0,rt2,rt2,rt1,rt2,rt480,rt226,rt958,rt612,rt258,rt444] [rt5,rt5,rt5,rt5,rt5,rt5,rt145,rt145,rt559,rt559,rt313,rt119,rt119,rt119,rt313,rt119,rt119,rt119,rt313,rt119,rt280,rt259,rt259,rt258,rt444],
+quote90 12055 77542600340 6087537359 112063768 2408324 0 0 [rt1,rt1,rt16,rt0,rt3,rt16,rt1,rt32,rt2,rt0,rt32,rt0,rt3,rt0,rt3,rt3,rt1,rt1,rt2,rt480,(46124938,6041415),rt6,rt0,rt258,(133090831,2006553)] [rt5,rt5,rt5,rt5,rt5,rt5,rt733,rt733,rt1,rt1,(102653099,2639309),rt169,rt169,rt169,(102653099,2639309),rt169,rt169,rt169,(102653099,2639309),rt169,rt3,rt259,rt259,rt258,(133090831,2006553)]]
 private theorem success : checkAll pk1_10_10_2_0 lg mn introIndices startCap tickets = true := by decide +kernel
-private theorem amount : price pk1_10_10_2_0 lg mn ≤ 102942887773369824 := by decide +kernel
-theorem cert : Cert pk1_10_10_2_0 ![5000000000000,1490000000000,0,0] 102942887773369824 := approve _ lg mn tickets _ success amount
-theorem total : totalFee pk1_10_10_2_0 102942887773369824 ≤ 105288741976226378 := by decide +kernel
+private theorem amount : price pk1_10_10_2_0 lg mn ≤ 83408837822417648 := by decide +kernel
+theorem cert : Cert pk1_10_10_2_0 vx1 83408837822417648 := approve _ lg mn tickets _ success amount
+theorem total : totalFee pk1_10_10_2_0 83408837822417648 ≤ 86271460785138080 := by decide +kernel
 end pk1_10_10_2_0_v
 
 namespace pk1_10_10_8_0_v
-private def lg : Ledger := ⟨![5000000000000,1490000000000,0,0],![294419494587,0,0,508323426],fun i => ([![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![413849387114,56875872979,0,234638321],
-![0,0,0,0],
-![21708805699,0,8159021742,0],
-![0,0,0,33403484],
-![0,0,0,0],
-![0,22138693885,0,811022159],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,5960530594,0,255147911],
-![0,0,0,0],
-![469263664192,285876829408,144154962642,1092859085],
-![9834383786842,1143281637195,0,710633638],
-![9132724678303,0,0,0],
-![30508093193994,0,0,0],
-![39177481296661,0,0,0]] : List Vec).getD i (fun _ => 0)⟩
+private def lg : Ledger := ⟨vx1,vx5,fun i => ([vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+![161077463982,76355444412,0,544672636],
+![0,0,16169174972,0],
+![500832302445,0,0,0],
+![0,35427440206,0,0],
+![0,0,0,641103717],
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+![2574222148606,750369135573,56106646934,1302326315],
+![16907999857001,0,54740341785,0],
+![16982449788805,0,0,0],
+![0,576334738167,0,4133],
+vx60] : List Vec).getD i (fun _ => 0)⟩
 private def mn : Menu
-  | none => ![1562162022726,110919896237,28942583722,396755113]
+  | none => vx2
   | some i => match i.val with
-    | 1 => ![379917954009,99366998620,13072339175,451680044]
-    | 3 => ![375235373065,99367017955,13072339175,457173630]
-    | 4 => ![375235373065,99367017955,13072339175,457173630]
-    | 5 => ![1059475067643,96882727854,16262973264,635391905]
-    | 7 => ![1229270878467,97554212014,16962410534,584742483]
-    | 9 => ![1068396945195,96833672749,16399923585,624482871]
-    | 10 => ![1390513567195,97964581339,17282714270,562571440]
-    | 12 => ![1083368517195,109493638151,16629736753,607769476]
-    | 13 => ![1184514026195,99161309408,20981328208,531950294]
-    | 15 => ![4407039237876,98153980982,17430553235,557427644]
-    | 16 => ![5847037751195,184666884796,57385561845,350388918]
-    | 17 => ![3579021549999,96932524446,16477160604,618330645]
-    | 18 => ![3477766406901,96841556150,16246908360,636671759]
+    | 1 => ![635935335964,51513253241,12004901819,249721349]
+    | 3 => ![585363811676,51513487353,11046669338,249721349]
+    | 4 => ![585363811676,51513487353,11046669338,249721349]
+    | 5 => vx61
+    | 7 => vx2
+    | 9 => vx2
+    | 10 => vx2
+    | 12 => ![1032521344331,87647904617,15947328925,488401234]
+    | 13 => vx2
+    | 15 => ![1624869515966,87951001085,15793385100,482625724]
+    | 16 => ![1997651909951,122903807368,34486940132,409996364]
+    | 17 => vx62
+    | 18 => vx2
     | _ => fun _ => 0
 private def tickets : List Ticket := [
-⟨50956,99366206914,13071331022,127574842,3058623,88188923,4516796,[65930521, 65930521, 65930521, 65930521, 65930521, 65930521, 60846944, 60846944, 108515405, 108515405, 62060811, 65731714, 65731714, 65731714, 62060811, 65731714, 65731714, 65731714, 62060811, 61362265, 38966569, 100018779, 171384672, 151988213, 183762035],[6107034, 6107034, 6107034, 6107034, 6107034, 6107034, 6636388, 6636388, 3637720, 3637720, 6500158, 6125091, 6125091, 6125091, 6500158, 6125091, 6125091, 6125091, 6500158, 6576939, 10470719, 3962754, 2220554, 2539521, 2070964]⟩,
-⟨50956,99366206914,13071331022,126002473,3102676,87101988,4571730,[65472708, 65472708, 65472708, 65472708, 65472708, 65472708, 60585117, 60585117, 108057591, 108057591, 61798984, 65731714, 65731714, 65731714, 61798984, 65731714, 65731714, 65731714, 61798984, 61362265, 38851026, 99977745, 171384672, 151974273, 183762035],[6149657, 6149657, 6149657, 6149657, 6149657, 6149657, 6666594, 6666594, 3653649, 3653649, 6527055, 6125091, 6125091, 6125091, 6527055, 6125091, 6125091, 6125091, 6527055, 6576939, 10503302, 3964490, 2220554, 2539754, 2070964]⟩,
-⟨50956,99366206914,13071331022,126002473,3102676,87101988,4571730,[65472708, 65472708, 65472708, 65472708, 65472708, 65472708, 60585117, 60585117, 108057591, 108057591, 61798984, 65731714, 65731714, 65731714, 61798984, 65731714, 65731714, 65731714, 61798984, 61362265, 38851026, 99977745, 171384672, 151974273, 183762035],[6149657, 6149657, 6149657, 6149657, 6149657, 6149657, 6666594, 6666594, 3653649, 3653649, 6527055, 6125091, 6125091, 6125091, 6527055, 6125091, 6125091, 6125091, 6527055, 6576939, 10503302, 3964490, 2220554, 2539754, 2070964]⟩,
-⟨51339,96881648534,14510592152,0,0,0,0,[103585750, 103585750, 103585750, 103585750, 103585750, 103585750, 82382265, 82382265, 146170634, 146170634, 83596133, 75609838, 75609838, 75609838, 83596133, 75609838, 75609838, 75609838, 83596133, 70583751, 48470041, 103393804, 174691028, 153134763, 184555966],[3811871, 3811871, 3811871, 3811871, 3811871, 3811871, 4851410, 4851410, 2640577, 2640577, 4779169, 5300987, 5300987, 5300987, 4779169, 5300987, 5300987, 5300987, 4779169, 5692492, 8380869, 3819990, 2180594, 2520416, 2061369]⟩,
-⟨50434,97553428694,13621540216,0,0,0,0,[108040765, 108040765, 108040765, 108040765, 108040765, 108040765, 91876551, 91876551, 160009056, 160009056, 93090419, 77775279, 77775279, 77775279, 93090419, 77775279, 77775279, 77775279, 93090419, 72605246, 52659840, 104881753, 175415834, 153640243, 184901782],[3654234, 3654234, 3654234, 3654234, 3654234, 3654234, 4330421, 4330421, 2405865, 2405865, 4269072, 5151099, 5151099, 5151099, 4269072, 5151099, 5151099, 5151099, 4269072, 5531468, 7695123, 3764144, 2171834, 2511992, 2057189]⟩,
-⟨53259,96832785519,15861795948,0,0,0,0,[104458044, 104458044, 104458044, 104458044, 104458044, 104458044, 82881137, 82881137, 147042928, 147042928, 84095004, 76033833, 76033833, 76033833, 84095004, 76033833, 76033833, 76033833, 84095004, 70979560, 48690192, 103471988, 174832946, 153161323, 184574137],[3778885, 3778885, 3778885, 3778885, 3778885, 3778885, 4821720, 4821720, 2621928, 2621928, 4749479, 5271639, 5271639, 5271639, 4749479, 5271639, 5271639, 5271639, 4749479, 5660963, 8342732, 3816683, 2178879, 2519973, 2061149]⟩,
-⟨49792,97963792619,13758128838,0,0,0,0,[110080914, 110080914, 110080914, 110080914, 110080914, 110080914, 100480790, 100480790, 162049205, 162049205, 102106446, 78766930, 78766930, 78766930, 102106446, 78766930, 78766930, 78766930, 102106446, 73530978, 56638586, 106294749, 175747755, 154120260, 185230179],[3583253, 3583253, 3583253, 3583253, 3583253, 3583253, 3943211, 3943211, 2371868, 2371868, 3874446, 5082458, 5082458, 5082458, 3874446, 5082458, 5082458, 5082458, 3874446, 5457727, 7145100, 3714982, 2167823, 2503994, 2053221]⟩,
-⟨56174,109492857808,16628685079,0,0,0,0,[105921824, 105921824, 105921824, 105921824, 105921824, 105921824, 83718284, 83718284, 148506708, 148506708, 84932152, 76745329, 76745329, 76745329, 84932152, 76745329, 76745329, 76745329, 84932152, 71643761, 49059622, 103603186, 175071094, 153205893, 184604629],[3727957, 3727957, 3727957, 3727957, 3727957, 3727957, 4771899, 4771899, 2597536, 2597536, 4699658, 5222390, 5222390, 5222390, 4699658, 5222390, 5222390, 5222390, 4699658, 5608056, 8278736, 3811133, 2176001, 2519230, 2060781]⟩,
-⟨60565,99160527704,20980264733,0,0,0,0,[115810891, 115810891, 115810891, 115810891, 115810891, 115810891, 89373919, 89373919, 158395775, 158395775, 90587787, 90217748, 90217748, 90217748, 90587787, 90217748, 90217748, 90217748, 90587787, 84220615, 51555437, 104489540, 179580515, 153507002, 184810628],[3388213, 3388213, 3388213, 3388213, 3388213, 3388213, 4456906, 4456906, 2432748, 2432748, 4395556, 4414258, 4414258, 4414258, 4395556, 4414258, 4414258, 4414258, 4395556, 4742004, 7868509, 3777790, 2121501, 2514213, 2058291]⟩,
-⟨42118,98153200185,8009802832,0,0,0,0,[111022565, 111022565, 111022565, 111022565, 111022565, 111022565, 101340320, 101340320, 162990856, 162990856, 140601960, 79224637, 79224637, 79224637, 148776493, 79224637, 79224637, 79224637, 148776493, 73958259, 131072916, 132729067, 175900956, 163100421, 188604495],[3550490, 3550490, 3550490, 3550490, 3550490, 3550490, 3906853, 3906853, 2356177, 2356177, 2762944, 5050776, 5050776, 5050776, 2593041, 5050776, 5050776, 5050776, 2593041, 5423692, 2972336, 2935944, 2165971, 2354351, 2012439]⟩,
-⟨0,184666096098,0,0,0,0,0,[170456466, 202924353, 170456466, 250671239, 170456466, 170456466, 146945235, 170456466, 146945235, 202924353, 250671239, 170456466, 202924353, 202924353, 202924353, 202924353, 202924353, 202924353, 250671239, 170456466, 166605625, 145348014, 217305110, 167387279, 194306603],[2231772, 1839373, 2231772, 1445925, 2231772, 2231772, 2623556, 2231772, 2623556, 1839373, 1445925, 2231772, 1839373, 1839373, 1839373, 1839373, 1839373, 1839373, 1445925, 2231772, 2295941, 2658654, 1720871, 2282916, 1943525]⟩,
-⟨46734,96931739765,11643725614,0,0,0,0,[104950001, 104950001, 104950001, 104950001, 104950001, 104950001, 95797340, 95797340, 156918292, 156918292, 135363540, 76272957, 76272957, 76272957, 143233513, 76272957, 76272957, 76272957, 129133695, 71202789, 110641153, 125473010, 174912984, 160635422, 187545170],[3761769, 3761769, 3761769, 3761769, 3761769, 3761769, 4141322, 4141322, 2457368, 2457368, 2878053, 5255087, 5255087, 5255087, 2705118, 5255087, 5255087, 5255087, 3014949, 5643182, 3563761, 3117510, 2177912, 2395427, 2025242]⟩,
-⟨44896,96840762362,10503291944,0,0,0,0,[103483424, 103483424, 103483424, 103483424, 103483424, 103483424, 94458662, 94458662, 155451715, 155451715, 134098416, 75560101, 75560101, 75560101, 129133695, 75560101, 75560101, 75560101, 115173298, 70537319, 108142630, 124585694, 174674381, 160333987, 187289334],[3816199, 3816199, 3816199, 3816199, 3816199, 3816199, 4199920, 4199920, 2481807, 2481807, 2905853, 5304430, 5304430, 5304430, 3014949, 5304430, 5304430, 5304430, 3406077, 5696191, 3650690, 3142370, 2180795, 2400450, 2028334]⟩,
-⟨73618,110919113041,28941442683,0,0,0,0,[152733856, 152733856, 152733856, 152733856, 152733856, 152733856, 110490453, 110490453, 146945235, 146945235, 111704320, 114865598, 114865598, 114865598, 111704320, 114865598, 114865598, 114865598, 111704320, 107230024, 60874098, 107798933, 187830521, 154631256, 185579768],[2527096, 2527096, 2527096, 2527096, 2527096, 2527096, 3569004, 3569004, 2623556, 2623556, 3526771, 3416782, 3416782, 3416782, 3526771, 3416782, 3416782, 3416782, 3526771, 3682442, 6633256, 3662648, 2021793, 2495479, 2048995]⟩]
+quote90 12055 51512460826 7076422806 162228344 1623394 109372908 2472482 [rt0,rt2,rt6,rt0,rt0,rt1,rt0,rt954,rt2,rt0,rt3,rt1,rt2,rt2,rt0,rt6,rt0,rt1,rt2,(80495064,3401637),rt241,rt242,rt321,rt149,rt150] [rt10,rt10,rt10,rt10,rt10,rt10,rt553,rt553,(144860086,1829322),(144860086,1829322),(72449645,3799206),rt218,rt218,rt218,(72449645,3799206),rt218,rt218,rt218,(72449645,3799206),rt218,rt1,rt350,rt350,rt149,rt150],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt2,rt381,rt584,rt1,rt373,rt208,rt0,rt554,rt1,rt0,(151172978,1749642),rt3,rt1,rt2,rt1,rt6,rt0,rt0,rt0,(77973401,3520648),rt99,rt100,rt151,rt57,rt58] [rt10,rt10,rt10,rt10,rt10,rt10,rt297,rt297,rt959,rt959,rt734,rt218,rt218,rt218,rt734,rt218,rt218,rt218,rt734,rt218,rt0,rt166,rt166,rt57,rt58],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt804,rt1,rt6,rt1,rt0,rt208,rt383,rt554,rt1,rt0,rt1,rt0,rt0,rt0,rt0,rt2,rt0,rt3,rt2,(77973401,3520648),rt99,rt100,rt151,rt57,rt58] [rt10,rt10,rt10,rt10,rt10,rt10,rt297,rt297,rt959,rt959,rt734,rt218,rt218,rt218,rt734,rt218,rt218,rt218,rt734,rt218,rt0,rt166,rt166,rt57,rt58],
+quote90 12055 87647116147 5261728299 142671045 1862286 0 0 [rt2,rt6,rt1,rt3,rt0,rt70,rt1,(190298088,1365097),rt1,rt2,rt3,rt0,rt3,rt2,rt0,rt2,(229857402,1108429),rt2,rt2,rt560,rt763,rt764,rt133,rt42,rt502] [rt4,rt4,rt4,rt4,rt4,rt4,rt556,rt556,rt0,rt0,(85800063,3185276),rt66,rt66,rt66,(85800063,3185276),rt66,rt66,rt66,(85800063,3185276),rt66,rt3,rt82,rt82,rt42,rt502],
+quote90 12055 87647116147 5491487033 138593452 1923690 0 0 [rt1,rt1,rt3,rt1,rt1,rt70,(219030256,1169570),rt244,rt2,rt0,(161838369,1627848),rt1,rt1,rt0,rt1,rt2,(229857402,1108429),(196432991,1314285),rt2,rt560,rt111,rt112,rt133,rt42,rt61] [rt4,rt4,rt4,rt4,rt4,rt4,rt65,rt65,rt404,rt1,rt219,rt66,rt66,rt66,rt219,rt66,rt66,rt66,rt219,rt66,rt460,rt82,rt82,rt42,rt61],
+quote90 12055 87647116147 5228262489 138593452 1923690 0 0 [rt0,rt0,rt0,rt2,rt2,rt1,rt0,rt244,rt0,rt41,rt1,rt2,rt0,rt6,rt3,rt0,rt1,rt1,rt2,rt560,rt111,rt112,rt133,rt42,rt61] [rt4,rt4,rt4,rt4,rt4,rt4,rt65,rt65,rt1,rt404,rt219,rt66,rt66,rt66,rt219,rt66,rt66,rt66,rt219,rt66,rt0,rt82,rt82,rt42,rt61],
+quote90 12055 87647116147 5608877208 138593452 1923690 0 0 [rt2,rt0,rt2,rt2,rt3,rt1,rt1,rt244,rt1,rt0,rt1,rt2,rt2,rt0,rt0,rt6,rt0,rt1,rt0,rt560,rt111,rt112,rt133,rt42,rt61] [rt4,rt4,rt4,rt4,rt4,rt4,rt65,rt65,rt404,rt404,rt219,rt66,rt66,rt66,rt219,rt66,rt66,rt66,rt219,rt66,rt460,rt82,rt82,rt42,rt61],
+quote90 12055 87647116147 5070796571 138593452 1923690 0 0 [rt12,rt0,rt12,rt2,rt3,rt12,rt1,rt244,rt1,rt32,rt3,rt0,rt16,rt0,rt1,rt3,rt0,rt32,rt12,(84517069,3237602),rt111,rt112,rt1,rt42,rt61] [rt4,rt4,rt4,rt4,rt4,rt4,rt65,rt65,rt404,rt404,rt219,rt615,rt615,rt615,rt219,rt615,rt615,rt615,rt219,rt615,rt1,rt735,rt735,rt42,rt61],
+quote90 12055 87647116147 5679027299 138593452 1923690 0 0 [rt0,rt0,rt2,rt0,rt1,rt0,rt1,rt244,rt1,rt2,rt1,rt0,rt0,rt0,rt1,rt2,rt0,rt3,rt1,rt560,rt111,rt112,rt133,rt42,rt61] [rt4,rt4,rt4,rt4,rt4,rt4,rt65,rt65,rt404,rt404,rt219,rt66,rt66,rt66,rt219,rt66,rt66,rt66,rt219,rt66,rt0,rt82,rt82,rt42,rt61],
+quote90 12055 87950217584 4959727167 144893370 1828820 0 0 [rt1,rt0,rt0,rt2,rt0,rt0,rt0,rt1,rt0,rt2,(163074254,1613734),rt2,rt0,rt2,rt2,rt1,rt2,rt0,rt0,(84111953,3254125),(50113415,5548315),(87778230,3109583),(161732146,1629061),(113792200,2367113),(128378232,2080648)] [rt736,rt736,rt736,rt736,rt736,rt736,(80556919,3399115),(80556919,3399115),rt0,rt0,(103147460,2624979),rt616,rt616,rt616,(103147460,2624979),rt616,rt616,rt616,(103147460,2624979),rt616,rt2,(113792338,2367109),(113792338,2367109),(113792200,2367113),(128378232,2080648)],
+quote90 0 122903019346 0 250671290 990891 0 0 [rt2,rt1,rt6,rt0,rt1,rt3,rt3,rt6,rt1,rt2,rt1,rt2,rt2,rt0,rt2,rt2,rt1,rt0,rt2,(133305519,2003320),rt767,rt768,rt830,rt503,rt504] [rt180,rt180,rt180,rt180,rt180,rt180,(97371638,2792410),(97371638,2792410),(239859446,1051946),(239859446,1051946),(119962180,2242236),rt617,rt617,rt617,(119962180,2242236),rt617,rt617,rt617,(119962180,2242236),rt617,rt0,rt737,rt737,rt503,rt504],
+quote90 12055 87647116147 5438108411 142671045 1862286 0 0 [rt2,rt0,rt1,rt1,rt1,rt70,rt3,rt1,rt0,rt0,(161838369,1627848),rt0,rt0,rt0,rt2,rt0,rt0,rt0,rt6,rt560,rt770,rt771,rt133,rt42,rt505] [rt4,rt4,rt4,rt4,rt4,rt4,rt557,rt557,rt1,(168981863,1546272),(84513797,3237736),rt66,rt66,rt66,(84513797,3237736),rt66,rt66,rt66,(84513797,3237736),rt66,rt0,rt82,rt82,rt42,rt505],
+quote90 12055 87647116147 5679027299 138593452 1923690 0 0 [rt1,rt1,rt6,rt1,rt2,rt1,rt0,rt244,rt0,rt1,(161838369,1627848),rt0,rt0,rt2,rt2,rt2,rt3,rt0,rt2,rt560,rt111,rt112,rt133,rt42,rt61] [rt4,rt4,rt4,rt4,rt4,rt4,rt65,rt65,rt404,rt404,rt219,rt66,rt66,rt66,rt219,rt66,rt66,rt66,rt219,rt66,rt1,rt82,rt82,rt42,rt61],
+quote90 12055 87647116147 5679027299 138593452 1923690 0 0 [rt1,rt12,rt3,rt2,rt12,rt12,rt0,rt1,rt1,rt0,rt1,rt1,rt12,rt1,rt3,rt1,rt2,rt1,rt1,rt560,rt111,rt112,rt1,rt42,rt61] [rt4,rt4,rt4,rt4,rt4,rt4,rt65,rt65,rt404,rt404,rt219,rt66,rt66,rt66,rt219,rt66,rt66,rt66,rt219,rt66,rt0,rt82,rt82,rt42,rt61]]
 private theorem success : checkAll pk1_10_10_8_0 lg mn introIndices startCap tickets = true := by decide +kernel
-private theorem amount : price pk1_10_10_8_0 lg mn ≤ 108203968355357477 := by decide +kernel
-theorem cert : Cert pk1_10_10_8_0 ![5000000000000,1490000000000,0,0] 108203968355357477 := approve _ lg mn tickets _ success amount
-theorem total : totalFee pk1_10_10_8_0 108203968355357477 ≤ 110655877727350655 := by decide +kernel
+private theorem amount : price pk1_10_10_8_0 lg mn ≤ 88190319468177085 := by decide +kernel
+theorem cert : Cert pk1_10_10_8_0 vx1 88190319468177085 := approve _ lg mn tickets _ success amount
+theorem total : totalFee pk1_10_10_8_0 88190319468177085 ≤ 91163139638642421 := by decide +kernel
 end pk1_10_10_8_0_v
 end
 end Band78A1.Early80
@@ -3201,707 +4259,707 @@ open Koala6978.Band78A1.WideData (introIndices)
 open Koala6978.Band78A1.WideProfiles
 
 namespace pk1_10_2_0_0_v
-private def lg : Ledger := ⟨![5000000000000,1490000000000,0,0],![295314272473,0,0,506912459],fun i => ([![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![412954609228,56919064402,0,235073249],
-![0,0,0,0],
-![501311803792,74715982086,11234999540,0],
-![0,0,0,0],
-![460219302357,0,0,0],
-![0,0,0,664675120],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,8805534598,0,225392403],
-![0,143979634342,87333174570,507971482],
-![11157903206355,402131375135,0,1031528424],
-![41088687509016,0,0,0],
-![0,566959282635,50704390860,0],
-![40386598359171,236250012563,11190526212,0]] : List Vec).getD i (fun _ => 0)⟩
+private def lg : Ledger := ⟨vx1,vx5,fun i => ([vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+![161077463983,76355444412,946899874,544672636],
+![0,0,19519958541,0],
+![1826066639286,0,0,0],
+![0,88036757346,0,0],
+vx0,
+![0,0,0,417657594],
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+![1513761727765,390650887554,24115679711,1159857245],
+![63161971163001,883443669045,101013988416,0],
+vx56,
+vx0,
+vx0] : List Vec).getD i (fun _ => 0)⟩
 private def mn : Menu
-  | none => ![1562161942081,110919896237,28942583665,396754803]
+  | none => vx20
   | some i => match i.val with
-    | 1 => ![379917954009,99323810746,13082006720,451680044]
-    | 3 => ![375235384580,99323838820,13082006720,457173568]
-    | 4 => ![375235384580,99323838820,13082006720,457173568]
-    | 5 => ![1059475160081,96882759489,16262973194,616461464]
-    | 7 => ![1229270879663,97554279457,16962410549,573715470]
-    | 9 => ![1068397121081,96833704384,16399923443,608000058]
-    | 10 => ![1390513743081,97964581339,17282714038,562571435]
-    | 12 => ![1083368586952,109493638151,16629736812,592555414]
-    | 13 => ![1184513847838,99161309408,20981328106,531950182]
-    | 15 => ![4407039157113,98153980982,17430553409,557427644]
-    | 16 => ![5337086940832,177422872204,63525196959,227010939]
-    | 17 => ![3579021673342,96932530063,16477160644,601635710]
-    | 18 => ![3477842894062,96833645125,16246908024,617573162]
+    | 1 => ![635935335964,51513251478,12004901818,249721277]
+    | 3 => ![585363914964,51513296316,11046669235,249721295]
+    | 4 => ![585363914964,51513296316,11046669241,249721295]
+    | 5 => ![1240277826965,87647904617,15551151903,488400647]
+    | 7 => vx20
+    | 9 => vx20
+    | 10 => vx20
+    | 12 => ![1032521234471,87647904617,15947329048,488400507]
+    | 13 => vx20
+    | 15 => ![1625121837965,87941629678,15785890744,483893942]
+    | 16 => ![2271035278582,121684695154,29681063038,300253567]
+    | 17 => ![1211761180966,87647904617,15551151903,488400647]
+    | 18 => vx20
     | _ => fun _ => 0
 private def tickets : List Ticket := [
-⟨50956,99323015490,13080998725,127574842,3058623,88188923,4516796,[66018004, 66018004, 66018004, 66018004, 66018004, 66018004, 60846944, 60846944, 154885324, 154885324, 114611824, 75284764, 75284764, 75284764, 114611824, 75284764, 75284764, 75284764, 114611824, 70280285, 50577847, 115699550, 115699550, 161639452, 192827340],[6099089, 6099089, 6099089, 6099089, 6099089, 6099089, 6636388, 6636388, 2491245, 2491245, 3425612, 5323488, 5323488, 5323488, 3425612, 5323488, 5323488, 5323488, 3425612, 5716665, 8022640, 3391333, 3391333, 2378696, 1961403]⟩,
-⟨50956,99323015490,13080998725,126002473,3102676,87101988,4571730,[65560191, 65560191, 65560191, 65560191, 65560191, 65560191, 60585117, 60585117, 154885324, 154885324, 114349997, 75284764, 75284764, 75284764, 114349997, 75284764, 75284764, 75284764, 114349997, 70280285, 50462304, 115699550, 115699550, 161625512, 192827340],[6140670, 6140670, 6140670, 6140670, 6140670, 6140670, 6666594, 6666594, 2491245, 2491245, 3434721, 5323488, 5323488, 5323488, 3434721, 5323488, 5323488, 5323488, 3434721, 5716665, 8040857, 3391333, 3391333, 2378928, 1961403]⟩,
-⟨50956,99323015490,13080998725,126002473,3102676,87101988,4571730,[65560191, 65560191, 65560191, 65560191, 65560191, 65560191, 60585117, 60585117, 154885324, 154885324, 114349997, 75284764, 75284764, 75284764, 114349997, 75284764, 75284764, 75284764, 114349997, 70280285, 50462304, 115699550, 115699550, 161625512, 192827340],[6140670, 6140670, 6140670, 6140670, 6140670, 6140670, 6666594, 6666594, 2491245, 2491245, 3434721, 5323488, 5323488, 5323488, 3434721, 5323488, 5323488, 5323488, 3434721, 5716665, 8040857, 3391333, 3391333, 2378928, 1961403]⟩,
-⟨51339,96881648534,14510592152,0,0,0,0,[103585750, 103585750, 103585750, 103585750, 103585750, 103585750, 82332233, 82332233, 175146257, 175146257, 136097112, 85132957, 85132957, 85132957, 136097112, 85132957, 85132957, 85132957, 136097112, 79473830, 60059239, 115913046, 115913046, 162783338, 193619449],[3811871, 3811871, 3811871, 3811871, 3811871, 3811871, 4854387, 4854387, 2175092, 2175092, 2861934, 4687707, 4687707, 4687707, 2861934, 4687707, 4687707, 4687707, 2861934, 5033528, 6727261, 3385351, 3385351, 2359635, 1951830]⟩,
-⟨50434,97553428694,13621540216,0,0,0,0,[108040765, 108040765, 108040765, 108040765, 108040765, 108040765, 91826519, 91826519, 179601272, 179601272, 145591398, 87298398, 87298398, 87298398, 145591398, 87298398, 87298398, 87298398, 145591398, 81495325, 64249039, 118848245, 118848245, 163288818, 193965265],[3654234, 3654234, 3654234, 3654234, 3654234, 3654234, 4332950, 4332950, 2121250, 2121250, 2653305, 4561803, 4561803, 4561803, 2653305, 4561803, 4561803, 4561803, 2653305, 4904194, 6275363, 3303116, 3303116, 2351212, 1947650]⟩,
-⟨53259,96832785519,15861795948,0,0,0,0,[104458044, 104458044, 104458044, 104458044, 104458044, 104458044, 82831105, 82831105, 176018551, 170456466, 136595984, 85556952, 85556952, 85556952, 136595984, 85556952, 85556952, 85556952, 136595984, 79869640, 60279390, 115699550, 115699550, 162809898, 193637620],[3778885, 3778885, 3778885, 3778885, 3778885, 3778885, 4824698, 4824698, 2164550, 2231772, 2850972, 4662474, 4662474, 4662474, 2850972, 4662474, 4662474, 4662474, 2850972, 5006130, 6701864, 3391333, 3391333, 2359192, 1951610]⟩,
-⟨49792,97963792619,13758128838,0,0,0,0,[110080914, 110080914, 110080914, 110080914, 110080914, 110080914, 100480790, 100480790, 181641421, 181641421, 154607426, 88290049, 88290049, 88290049, 154607426, 88290049, 88290049, 88290049, 154607426, 82421058, 68227784, 120052614, 120052614, 163768836, 194293662],[3583253, 3583253, 3583253, 3583253, 3583253, 3583253, 3943211, 3943211, 2096593, 2096593, 2495876, 4511685, 4511685, 4511685, 2495876, 4511685, 4511685, 4511685, 2495876, 4849101, 5898383, 3269373, 3269373, 2343213, 1943681]⟩,
-⟨56174,109492857808,16628685079,0,0,0,0,[105921824, 105921824, 105921824, 105921824, 105921824, 105921824, 83668252, 83668252, 177482331, 177482331, 137433131, 86268448, 86268448, 86268448, 137433131, 86268448, 86268448, 86268448, 129133695, 80533840, 60648821, 119317150, 119375954, 162854469, 193668111],[3727957, 3727957, 3727957, 3727957, 3727957, 3727957, 4774877, 4774877, 2146859, 2146859, 2832576, 4620131, 4620131, 4620131, 2832576, 4620131, 4620131, 4620131, 3014949, 4961415, 6659245, 3289979, 3288331, 2358449, 1951242]⟩,
-⟨60565,99160527704,20980264733,0,0,0,0,[115810891, 115810891, 115810891, 115810891, 115810891, 115810891, 89323887, 89323887, 205199473, 205199473, 143088767, 94205547, 94205547, 94205547, 143088767, 94205547, 94205547, 94205547, 143088767, 93110694, 63144635, 120203504, 123885375, 163155577, 193874110],[3388213, 3388213, 3388213, 3388213, 3388213, 3388213, 4459434, 4459434, 1820625, 1820625, 2708298, 4212713, 4212713, 4212713, 2708298, 4212713, 4212713, 4212713, 2708298, 4268047, 6388818, 3265146, 3161991, 2353432, 1948752]⟩,
-⟨42118,98153200185,8009802832,0,0,0,0,[111022565, 111022565, 111022565, 111022565, 111022565, 111022565, 101340320, 101340320, 182583072, 182583072, 157502937, 88747756, 88747756, 88747756, 166660085, 88747756, 88747756, 88747756, 166660085, 82848339, 142662114, 120205816, 120205816, 172748996, 197659058],[3550490, 3550490, 3550490, 3550490, 3550490, 3550490, 3906853, 3906853, 2085213, 2085213, 2447626, 4488552, 4488552, 4488552, 2295034, 4488552, 4488552, 4488552, 2295034, 4823672, 2717674, 3265081, 3265081, 2204065, 1903008]⟩,
-⟨0,177422077625,0,0,0,0,0,[296275633, 250671239, 250671239, 296275633, 250671239, 296275633, 250671239, 202924353, 327800809, 327800809, 327800809, 231455631, 231455631, 231455631, 202924353, 231455631, 231455631, 231455631, 250671239, 216069852, 165611521, 156593193, 167972286, 175517737, 202331489],[1212098, 1445925, 1445925, 1212098, 1445925, 1212098, 1445925, 1839373, 1050459, 1050459, 1050459, 1604267, 1604267, 1604267, 1839373, 1604267, 1604267, 1604267, 1445925, 1731050, 2312507, 2462785, 2273168, 2170603, 1846538]⟩,
-⟨46734,96931739765,11643725614,0,0,0,0,[104950001, 104950001, 104950001, 104950001, 104950001, 104950001, 95797340, 95797340, 146945235, 170456466, 152264517, 85796076, 85796076, 85796076, 161117105, 85796076, 85796076, 85796076, 161117105, 80092869, 122230352, 116131909, 116131909, 170283998, 196599733],[3761769, 3761769, 3761769, 3761769, 3761769, 3761769, 4141322, 4141322, 2623556, 2231772, 2534917, 4648243, 4648243, 4648243, 2387400, 4648243, 4648243, 4648243, 2387400, 4990679, 3208359, 3379219, 3379219, 2234646, 1915811]⟩,
-⟨44896,96832785519,10505003054,0,0,0,0,[103483424, 103483424, 103483424, 103483424, 103483424, 103483424, 94458662, 94458662, 175043931, 175043931, 150999392, 85083220, 85083220, 85083220, 146945235, 85083220, 85083220, 85083220, 129133695, 79427399, 119733715, 115699550, 115699550, 169982790, 196343897],[3816199, 3816199, 3816199, 3816199, 3816199, 3816199, 4199920, 4199920, 2176329, 2176329, 2555999, 4690667, 4690667, 4690667, 2623556, 4690667, 4690667, 4690667, 3014949, 5036741, 3278308, 3391333, 3391333, 2239665, 1918903]⟩,
-⟨73618,110919113041,28941442683,0,0,0,0,[152733856, 152733856, 152733856, 152733856, 152733856, 152733856, 110440421, 110440421, 146945235, 129133695, 164205300, 108108069, 108108069, 108108069, 164205300, 108108069, 108108069, 108108069, 164205300, 108108069, 72463297, 123512897, 132135381, 164279831, 194643251],[2527096, 2527096, 2527096, 2527096, 2527096, 2527096, 3570745, 3570745, 2623556, 3014949, 2335940, 3651893, 3651893, 3651893, 2335940, 3651893, 3651893, 3651893, 2335940, 3651893, 5542775, 3172426, 2948989, 2334698, 1939456]⟩]
+quote90 12055 51512460826 7076422806 162228344 1623394 109372908 2472482 [rt1,rt1,rt2,rt2,rt2,rt463,rt1,rt954,rt3,rt0,(177988875,1467046),rt0,rt0,rt0,rt0,rt1,rt0,rt1,rt2,(91804758,2970122),rt593,(272609579,913806),rt923,rt544,rt545] [rt10,rt10,rt10,rt10,rt10,rt10,rt553,rt553,(208897091,1226793),rt2,(132225663,2019581),rt618,rt618,rt618,(132225663,2019581),rt618,rt618,rt618,(132225663,2019581),rt618,rt594,rt546,rt546,rt544,rt545],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt2,rt381,rt6,rt1,rt373,rt208,rt2,rt554,rt3,rt0,rt1,rt2,rt1,rt1,rt2,rt41,rt2,rt1,rt0,(89283094,3057461),rt333,rt602,rt547,rt288,rt289] [rt10,rt10,rt10,rt10,rt10,rt10,rt297,rt297,rt2,rt0,rt738,rt360,rt360,rt360,rt738,rt360,rt360,rt360,rt738,rt360,rt334,rt290,rt290,rt288,rt289],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt6,rt381,rt584,rt2,rt1,rt208,rt3,rt554,rt1,rt1,(173099935,1507538),rt0,rt0,rt1,rt1,rt1,rt2,rt3,rt3,(89283094,3057461),rt333,rt602,rt547,rt288,rt289] [rt10,rt10,rt10,rt10,rt10,rt10,rt297,rt297,(203159173,1259195),rt2,rt738,rt360,rt360,rt360,rt738,rt360,rt360,rt360,rt738,rt360,rt334,rt290,rt290,rt288,rt289],
+quote90 12055 87647116147 5261728299 142671045 1862286 0 0 [rt0,rt1,rt2,rt1,rt0,rt70,rt1,(190298088,1365097),rt0,rt1,rt1,rt0,rt0,rt2,rt1,rt3,rt6,rt0,rt41,rt561,(48878179,5694954),(273803042,909612),rt739,rt298,(138295630,1928175)] [rt4,rt4,rt4,rt4,rt4,rt4,rt556,rt556,rt0,rt1,(145576082,1818540),rt361,rt361,rt361,(145576082,1818540),rt361,rt361,rt361,(145576082,1818540),rt361,(128654712,2075339),rt299,rt299,rt298,(138295630,1928175)],
+quote90 12055 87647116147 5491487033 138593452 1923690 0 0 [rt1,rt2,rt1,rt3,rt0,rt70,rt1,rt1,rt3,rt3,rt0,rt1,rt0,rt3,rt2,rt1,rt0,rt1,rt1,rt561,rt213,rt960,rt739,rt298,rt362] [rt4,rt4,rt4,rt4,rt4,rt4,rt65,rt65,rt2,rt0,rt238,rt76,rt76,rt76,rt238,rt76,rt76,rt76,rt238,rt76,rt214,rt299,rt299,rt298,rt362],
+quote90 12055 87647116147 5228262489 138593452 1923690 0 0 [rt1,rt0,rt0,rt0,rt1,rt70,rt0,rt3,rt0,rt2,rt1,rt6,rt3,rt6,rt2,rt1,rt1,rt0,rt0,rt561,rt213,rt960,rt739,rt298,rt362] [rt4,rt4,rt4,rt4,rt4,rt4,rt65,rt65,rt2,rt1,rt238,rt76,rt76,rt76,rt238,rt76,rt76,rt76,rt238,rt76,rt214,rt299,rt299,rt298,rt362],
+quote90 12055 87647116147 5608877208 138593452 1923690 0 0 [rt2,rt1,rt41,rt3,rt1,rt3,rt0,rt244,rt0,rt2,rt3,rt2,rt0,rt0,rt0,rt0,rt2,rt0,rt1,rt561,rt213,rt6,rt0,rt298,rt362] [rt4,rt4,rt4,rt4,rt4,rt4,rt65,rt65,rt619,rt619,rt238,rt76,rt76,rt76,rt238,rt76,rt76,rt76,rt238,rt76,rt214,rt299,rt299,rt298,rt362],
+quote90 12055 87647116147 5070796571 138593452 1923690 0 0 [rt12,rt0,rt3,rt0,(245343478,1020978),rt16,rt1,rt3,rt0,rt12,rt32,rt2,rt16,rt1,rt16,rt0,rt12,rt1,rt12,(95826762,2837193),rt213,rt6,(182948801,1425966),(128719935,2074087),rt362] [rt4,rt4,rt4,rt4,rt4,rt4,rt65,rt65,rt2,rt0,rt238,rt76,rt76,rt76,rt238,rt76,rt76,rt76,rt238,rt76,rt214,(128720073,2074084),(128720073,2074084),(128719935,2074087),rt362],
+quote90 12055 87647116147 5679027299 138593452 1923690 0 0 [rt2,rt0,rt6,rt0,rt2,rt1,rt1,rt244,rt0,rt3,rt1,rt1,rt0,rt2,rt0,rt2,rt2,rt1,rt0,rt561,rt213,rt960,rt739,rt298,rt362] [rt4,rt4,rt4,rt4,rt4,rt4,rt65,rt65,rt619,rt619,rt238,rt76,rt76,rt76,rt238,rt76,rt76,rt76,rt238,rt76,rt214,rt299,rt299,rt298,rt362],
+quote90 12055 87940839594 4960177866 144824611 1829856 0 0 [rt2,rt3,rt0,rt0,rt2,rt1,rt1,rt0,rt1,rt41,rt1,rt6,rt2,rt2,rt2,rt1,rt1,rt0,rt1,(95401924,2849508),(52845644,5255278),(275354833,904160),(182765972,1427480),(128591298,2076557),(139079426,1916372)] [rt257,rt257,rt257,rt257,rt257,rt257,rt723,rt723,rt1,rt2,(162934858,1615326),rt620,rt620,rt620,rt1,rt620,rt620,rt620,(162934858,1615326),rt620,(139097675,1916097),(128591437,2076554),(128591437,2076554),(128591298,2076557),(139079426,1916372)],
+quote90 1413 121683910002 4958077 202924386 1260521 0 0 [rt1,rt0,rt16,rt0,rt1,rt1,rt2,rt0,rt1,rt1,rt0,rt2,rt0,rt1,rt1,rt2,rt3,rt0,rt2,(131968168,2023459),(59504546,4654043),rt6,(198502294,1297146),(139663149,1907581),(140394932,1896562)] [rt286,rt286,rt286,rt286,rt1,rt286,(109702873,2464615),(109702873,2464615),rt1,rt0,(192069434,1350426),rt621,rt621,rt621,(192069434,1350426),rt621,rt621,rt621,(192069434,1350426),rt621,(156624907,1687383),(139663287,1907579),(139663287,1907579),(139663149,1907581),(140394932,1896562)],
+quote90 12055 87647116147 5438108411 142671045 1862286 0 0 [rt3,rt0,rt2,rt0,rt0,rt0,rt1,(186425666,1397169),rt0,rt1,rt1,rt0,rt2,rt1,rt0,rt1,rt0,rt1,rt1,rt561,(48584195,5729854),(273688056,910016),rt0,rt298,(138237551,1929049)] [rt4,rt4,rt4,rt4,rt4,rt4,rt557,rt557,rt2,rt619,(144289816,1837909),rt361,rt361,rt361,(144289816,1837909),rt361,rt361,rt361,(144289816,1837909),rt361,(127880900,2090197),rt299,rt299,rt298,(138237551,1929049)],
+quote90 12055 87647116147 5679027299 138593452 1923690 0 0 [rt3,rt2,rt2,rt1,rt0,rt0,rt0,rt244,rt0,rt0,rt1,rt2,rt1,rt0,rt0,rt2,rt2,rt3,rt1,rt561,rt213,rt960,rt739,rt298,rt362] [rt4,rt4,rt4,rt4,rt4,rt4,rt65,rt65,rt619,rt619,rt238,rt76,rt76,rt76,rt238,rt76,rt76,rt76,rt238,rt76,rt214,rt299,rt299,rt298,rt362],
+quote90 12055 87647116147 5679027299 138593452 1923690 0 0 [rt16,rt3,rt12,rt2,rt12,rt3,rt3,rt12,rt1,rt2,rt3,rt2,rt1,rt3,rt2,rt3,rt1,rt1,rt0,rt561,rt213,rt6,rt739,rt298,rt362] [rt4,rt4,rt4,rt4,rt4,rt4,rt65,rt65,rt0,rt1,rt12,rt76,rt76,rt76,rt238,rt76,rt76,rt76,rt238,rt76,rt214,rt299,rt299,rt298,rt362]]
 private theorem success : checkAll pk1_10_2_0_0 lg mn introIndices startCap tickets = true := by decide +kernel
-private theorem amount : price pk1_10_2_0_0 lg mn ≤ 114356654866453418 := by decide +kernel
-theorem cert : Cert pk1_10_2_0_0 ![5000000000000,1490000000000,0,0] 114356654866453418 := approve _ lg mn tickets _ success amount
-theorem total : totalFee pk1_10_2_0_0 114356654866453418 ≤ 116808564238446596 := by decide +kernel
+private theorem amount : price pk1_10_2_0_0 lg mn ≤ 93954605800019431 := by decide +kernel
+theorem cert : Cert pk1_10_2_0_0 vx1 93954605800019431 := approve _ lg mn tickets _ success amount
+theorem total : totalFee pk1_10_2_0_0 93954605800019431 ≤ 96927425970484767 := by decide +kernel
 end pk1_10_2_0_0_v
 
 namespace pk1_14_10_0_0_v
-private def lg : Ledger := ⟨![5000000000000,1490000000000,0,0],![282976484236,0,0,526367802],fun i => ([![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![189167108459,36220614241,0,206957936],
-![0,0,0,0],
-![520354541112,0,8046044182,0],
-![0,0,0,0],
-![88247345583,0,0,0],
-![0,77256097254,0,890953332],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,8630020949,0,256327195],
-![233569003416,664945161864,17868353336,819745992],
-![10687274786762,0,133692281830,683459602],
-![9015699498490,0,0,0],
-![32506487639883,468844434644,0,0],
-![40239267319450,236754156323,0,0]] : List Vec).getD i (fun _ => 0)⟩
+private def lg : Ledger := ⟨vx1,vx5,fun i => ([vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx26,
+vx0,
+![593634496691,114755480412,10558167391,0],
+vx0,
+![61052236571,0,0,0],
+![0,0,0,1273472933],
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+![2568153850957,1050195692090,126434869800,0],
+![60873479347000,0,0,680011513],
+vx56,
+vx0,
+![0,236174510044,0,0]] : List Vec).getD i (fun _ => 0)⟩
 private def mn : Menu
-  | none => ![1562162001845,110919896237,28942583665,396755529]
+  | none => vx21
   | some i => match i.val with
-    | 1 => ![379917954009,99919362220,12948702196,451680044]
-    | 3 => ![375235368612,99919362220,12948702196,457173542]
-    | 4 => ![375235368612,99919362220,12948702196,457173542]
-    | 5 => ![1059475219845,96882839510,16262973224,624365123]
-    | 7 => ![1229270945605,97554212014,16962410646,573715655]
-    | 9 => ![1068396928405,96833781160,16399923726,613456089]
-    | 10 => ![1390513511818,97964581339,17282713956,562571435]
-    | 12 => ![1083368437105,109493638151,16629736753,596742648]
-    | 13 => ![1184513961295,99161309408,20981328168,531950155]
-    | 15 => ![4407039337585,98153980982,17430553552,557427644]
-    | 16 => ![5449996334330,184017575100,62165804766,227010939]
-    | 17 => ![3579021542060,96932524446,16477160608,607303863]
-    | 18 => ![3479387722644,96672351097,16246908098,625644977]
+    | 1 => ![635935335965,51513251478,12004901819,249721277]
+    | 3 => ![585363918965,51513318878,11046669345,249721296]
+    | 4 => ![585363918965,51513318878,11046669345,249721296]
+    | 5 => ![1240277826966,87647904617,15551151904,488401154]
+    | 7 => vx21
+    | 9 => vx21
+    | 10 => vx21
+    | 12 => ![1032521238893,87647904617,15947329049,488400276]
+    | 13 => vx21
+    | 15 => ![1624141257966,87830933696,15815019419,483334719]
+    | 16 => ![2162855533966,190425717753,31582782944,300253567]
+    | 17 => ![1211761180966,87647904617,15551151904,488401154]
+    | 18 => vx21
     | _ => fun _ => 0
 private def tickets : List Ticket := [
-⟨50956,99918567348,12947694059,127574842,3058623,88188923,4516796,[64811728, 64811728, 64811728, 64811728, 64811728, 64811728, 58698089, 58698089, 133724432, 133724432, 100624369, 64999144, 64999144, 64999144, 100624369, 64999144, 64999144, 64999144, 100624369, 60678392, 41806058, 108501210, 178813747, 160470644, 191727655],[6217559, 6217559, 6217559, 6217559, 6217559, 6217559, 6884289, 6884289, 2914071, 2914071, 3937138, 6198306, 6198306, 6198306, 3937138, 6198306, 6198306, 6198306, 3937138, 6655833, 9747562, 3638214, 2130768, 2398173, 1974694]⟩,
-⟨50956,99918567348,12947694059,126002473,3102676,87101988,4571730,[64353915, 64353915, 64353915, 64353915, 64353915, 64353915, 58375513, 58375513, 133724432, 133724432, 100301793, 64999144, 64999144, 64999144, 100301793, 64999144, 64999144, 64999144, 100301793, 60678392, 41690515, 108460176, 178813747, 160456704, 191727655],[6264590, 6264590, 6264590, 6264590, 6264590, 6264590, 6921502, 6921502, 2914071, 2914071, 3950783, 6198306, 6198306, 6198306, 3950783, 6198306, 6198306, 6198306, 3950783, 6655833, 9775617, 3639642, 2130768, 2398405, 1974694]⟩,
-⟨50956,99918567348,12947694059,126002473,3102676,87101988,4571730,[64353915, 64353915, 64353915, 64353915, 64353915, 64353915, 58375513, 58375513, 133724432, 133724432, 100301793, 64999144, 64999144, 64999144, 100301793, 64999144, 64999144, 64999144, 100301793, 60678392, 41690515, 108460176, 178813747, 160456704, 191727655],[6264590, 6264590, 6264590, 6264590, 6264590, 6264590, 6921502, 6921502, 2914071, 2914071, 3950783, 6198306, 6198306, 6198306, 3950783, 6198306, 6198306, 6198306, 3950783, 6655833, 9775617, 3639642, 2130768, 2398405, 1974694]⟩,
-⟨51339,96881648534,14510592152,0,0,0,0,[103585750, 103585750, 103585750, 103585750, 103585750, 103585750, 86018335, 86018335, 154834439, 154834439, 127944616, 75260045, 75260045, 75260045, 127944616, 75260045, 75260045, 75260045, 127944616, 70257210, 51591892, 111976512, 182248225, 161651260, 192544892],[3811871, 3811871, 3811871, 3811871, 3811871, 3811871, 4635016, 4635016, 2492093, 2492093, 3048263, 5325199, 5325199, 5325199, 3048263, 5325199, 5325199, 5325199, 3048263, 5718503, 7862761, 3517300, 2089260, 2378499, 1964817]⟩,
-⟨50434,97553428694,13621540216,0,0,0,0,[108040765, 108040765, 108040765, 108040765, 108040765, 108040765, 97715484, 97715484, 159289454, 159289454, 137409011, 77425486, 77425486, 77425486, 139641764, 77425486, 77425486, 77425486, 139641764, 72278705, 55781691, 113464461, 182973031, 162156740, 192890708],[3654234, 3654234, 3654234, 3654234, 3654234, 3654234, 4060184, 4060184, 2417856, 2417856, 2833106, 5175311, 5175311, 5175311, 2784043, 5175311, 5175311, 5175311, 2784043, 5557479, 7255409, 3465531, 2080500, 2370076, 1960637]⟩,
-⟨53259,96832785519,15861795948,0,0,0,0,[104458044, 104458044, 104458044, 104458044, 104458044, 104458044, 86632955, 86632955, 155706733, 155706733, 128559236, 75684039, 75684039, 75684039, 128559236, 75684039, 75684039, 75684039, 128559236, 70653019, 51812043, 112054696, 182390143, 161677820, 192563062],[3778885, 3778885, 3778885, 3778885, 3778885, 3778885, 4598438, 4598438, 2477557, 2477557, 3031043, 5295851, 5295851, 5295851, 3031043, 5295851, 5295851, 5295851, 3031043, 5686974, 7828051, 3514580, 2087545, 2378057, 1964597]⟩,
-⟨49792,97963792619,13758128838,0,0,0,0,[110080914, 110080914, 110080914, 110080914, 110080914, 110080914, 100480809, 100480809, 161329603, 161329603, 139168920, 78417137, 78417137, 78417137, 147260136, 78417137, 78417137, 78417137, 147260136, 73204437, 59760437, 114877457, 183304951, 162636757, 193219104],[3583253, 3583253, 3583253, 3583253, 3583253, 3583253, 3943210, 3943210, 2383859, 2383859, 2794434, 5106670, 5106670, 5106670, 2618309, 5106670, 5106670, 5106670, 2618309, 5483738, 6761732, 3416370, 2076488, 2362077, 1956668]⟩,
-⟨56174,109492857808,16628685079,0,0,0,0,[105921824, 105921824, 105921824, 105921824, 105921824, 105921824, 87664337, 87664337, 157170513, 157170513, 129590618, 76395536, 76395536, 76395536, 129590618, 76395536, 76395536, 76395536, 129590618, 71317220, 52181473, 112185894, 182628291, 161722390, 192593554],[3727957, 3727957, 3727957, 3727957, 3727957, 3727957, 4543309, 4543309, 2453165, 2453165, 3004908, 5246602, 5246602, 5246602, 3004908, 5246602, 5246602, 5246602, 3004908, 5634067, 7769806, 3510016, 2084666, 2377314, 1964229]⟩,
-⟨60565,99160527704,20980264733,0,0,0,0,[115810891, 115810891, 115810891, 115810891, 115810891, 115810891, 94632192, 94632192, 170456466, 184887655, 136558472, 88494767, 88494767, 88494767, 136558472, 88494767, 88494767, 88494767, 136558472, 83894074, 54677288, 113072248, 187137712, 162023499, 192799553],[3388213, 3388213, 3388213, 3388213, 3388213, 3388213, 4191150, 4191150, 2231772, 2057360, 2851796, 4501338, 4501338, 4501338, 2851796, 4501338, 4501338, 4501338, 2851796, 4761437, 7406968, 3479177, 2030167, 2372296, 1961739]⟩,
-⟨42118,98153200185,8009802832,0,0,0,0,[111022565, 111022565, 111022565, 111022565, 111022565, 111022565, 101340340, 101340340, 146945235, 162271254, 139981223, 78874844, 78874844, 78874844, 148119666, 78874844, 78874844, 78874844, 148119666, 73631718, 134194767, 141311775, 183458153, 171616918, 196707490],[3550490, 3550490, 3550490, 3550490, 3550490, 3550490, 3906852, 3906852, 2623556, 2368168, 2776584, 5074988, 5074988, 5074988, 2603986, 5074988, 5074988, 5074988, 2603986, 5449703, 2903736, 2747346, 2074637, 2217747, 1914509]⟩,
-⟨0,184016794153,0,0,0,0,0,[250671239, 250671239, 309345916, 309345916, 309345916, 309345916, 202924353, 202924353, 146945235, 202924353, 250671239, 217374075, 217374075, 217374075, 250671239, 217374075, 217374075, 217374075, 170456466, 202924353, 159930274, 150451382, 229457459, 174721788, 201486890],[1445925, 1445925, 1145082, 1145082, 1145082, 1145082, 1839373, 1839373, 2623556, 1839373, 1445925, 1720303, 1720303, 1720303, 1445925, 1720303, 1720303, 1720303, 2231772, 1839373, 2407177, 2565131, 1620732, 2180222, 1856746]⟩,
-⟨46734,96931739765,11643725614,0,0,0,0,[104950001, 104950001, 104950001, 104950001, 104950001, 104950001, 95797360, 95797360, 156198690, 156198690, 134742802, 75923164, 75923164, 75923164, 142576686, 75923164, 75923164, 75923164, 142576686, 70876248, 113763004, 134055718, 182470181, 169151919, 195648164],[3761769, 3761769, 3761769, 3761769, 3761769, 3761769, 4141321, 4141321, 2469359, 2469359, 2891694, 5279299, 5279299, 5279299, 2719551, 5279299, 5279299, 5279299, 2719551, 5669193, 3455144, 2906792, 2086577, 2253511, 1927311]⟩,
-⟨44896,96671567401,10539585887,0,0,0,0,[103483424, 103483424, 103483424, 103483424, 103483424, 103483424, 94458682, 94458682, 146945235, 129133695, 133477678, 75210308, 75210308, 75210308, 141238008, 75210308, 75210308, 75210308, 141238008, 70210779, 111304488, 133182610, 182231577, 168855310, 195392328],[3816199, 3816199, 3816199, 3816199, 3816199, 3816199, 4199919, 4199919, 2623556, 3014949, 2919494, 5328642, 5328642, 5328642, 2748967, 5328642, 5328642, 5328642, 2748967, 5722202, 3540682, 2925977, 2089461, 2258453, 1930403]⟩,
-⟨73618,110919113041,28941442683,0,0,0,0,[152733856, 152733856, 152733856, 152733856, 152733856, 152733856, 120648180, 120648180, 146945235, 146945235, 162574461, 105354056, 105354056, 105354056, 162574461, 105354056, 105354056, 105354056, 146945235, 105354056, 63995949, 116381641, 195387718, 163147752, 193568694],[2527096, 2527096, 2527096, 2527096, 2527096, 2527096, 3252687, 3252687, 2623556, 2623556, 2363115, 3747711, 3747711, 3747711, 2363115, 3747711, 3747711, 3747711, 2623556, 3747711, 6301363, 3372223, 1930459, 2353562, 1952443]⟩]
+quote90 12055 51512460826 7076422806 162228344 1623394 109372908 2472482 [rt0,rt0,rt6,rt0,rt2,rt463,rt0,rt407,rt6,rt3,rt749,rt6,rt1,rt2,rt2,rt2,rt1,rt0,rt0,rt750,rt316,rt786,rt787,rt439,rt440] [rt10,rt10,rt10,rt10,rt10,rt10,rt421,rt421,(149563612,1768021),(149563612,1768021),rt302,rt106,rt106,rt106,rt302,rt106,rt106,rt106,rt302,rt106,rt317,rt441,rt441,rt439,rt440],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt6,rt381,rt6,rt0,rt373,rt1,rt383,rt202,rt41,rt0,rt415,rt6,rt0,rt2,rt0,rt0,rt644,rt1,rt2,rt416,rt147,rt551,rt442,rt234,rt235] [rt10,rt10,rt10,rt10,rt10,rt10,rt224,rt224,rt961,rt961,rt134,rt17,rt17,rt17,rt134,rt17,rt17,rt17,rt134,rt17,rt187,rt236,rt236,rt234,rt235],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt6,rt0,rt6,rt0,rt0,rt208,rt0,rt202,rt2,rt0,rt415,rt2,rt0,rt2,rt0,rt0,rt644,rt0,rt3,rt416,rt147,rt551,rt442,rt234,rt235] [rt10,rt10,rt10,rt10,rt10,rt10,rt224,rt224,rt961,rt961,rt134,rt17,rt17,rt17,rt134,rt17,rt17,rt17,rt134,rt17,rt187,rt236,rt236,rt234,rt235],
+quote90 12055 87647116147 5261728299 142671045 1862286 0 0 [rt0,rt0,rt0,rt2,rt1,rt70,rt0,rt33,rt3,rt2,rt740,rt2,rt0,rt2,rt0,rt2,(189197927,1374209),rt0,rt6,rt562,rt661,(263993060,944082),rt237,rt80,rt720] [rt4,rt4,rt4,rt4,rt4,rt4,rt422,rt422,rt3,rt1,(115263972,2332442),rt89,rt89,rt89,(115263972,2332442),rt89,rt89,rt89,(115263972,2332442),rt89,rt836,rt81,rt81,rt80,rt720],
+quote90 12055 87647116147 5491487033 138593452 1923690 0 0 [rt2,rt1,rt2,rt0,rt0,rt70,rt0,rt33,rt1,rt1,rt740,rt0,rt0,rt2,rt0,rt3,(189197927,1374209),rt0,rt0,rt562,rt88,rt378,rt237,rt80,rt91] [rt4,rt4,rt4,rt4,rt4,rt4,rt44,rt44,rt363,rt363,rt239,rt77,rt77,rt77,rt239,rt77,rt77,rt77,rt239,rt77,rt102,rt81,rt81,rt80,rt91],
+quote90 12055 87647116147 5228262489 138593452 1923690 0 0 [rt0,rt0,rt2,rt1,rt0,rt1,rt1,rt33,rt2,rt2,rt740,rt6,rt3,rt6,rt0,rt3,rt0,rt1,rt0,rt562,rt88,rt378,rt237,rt80,rt91] [rt4,rt4,rt4,rt4,rt4,rt4,rt44,rt44,rt363,rt363,rt239,rt77,rt77,rt77,rt239,rt77,rt77,rt77,rt239,rt77,rt3,rt81,rt81,rt80,rt91],
+quote90 12055 87647116147 5608877208 138593452 1923690 0 0 [rt0,rt2,rt6,rt0,rt2,rt0,rt2,rt33,rt41,rt1,rt740,rt2,rt1,rt6,rt0,rt0,rt0,rt0,rt3,rt562,rt88,rt378,rt237,rt80,rt91] [rt4,rt4,rt4,rt4,rt4,rt4,rt44,rt44,rt363,rt363,rt239,rt77,rt77,rt77,rt239,rt77,rt77,rt77,rt239,rt77,rt102,rt81,rt81,rt80,rt91],
+quote90 12055 87647116147 5070796571 138593452 1923690 0 0 [rt12,rt2,rt12,rt0,rt2,rt1,rt0,rt409,rt2,rt12,rt12,rt0,rt12,rt3,rt52,rt0,rt16,rt16,rt12,(69751260,3947333),rt88,rt2,(173205325,1506665),rt721,rt91] [rt4,rt4,rt4,rt4,rt4,rt4,rt44,rt44,(158715479,1663510),(158715479,1663510),rt239,rt77,rt77,rt77,rt239,rt77,rt77,rt77,rt239,rt77,rt102,rt722,rt722,rt721,rt91],
+quote90 12055 87647116147 5679027299 138593452 1923690 0 0 [rt1,rt1,rt41,rt1,rt0,rt3,rt0,rt33,rt6,rt1,rt3,rt6,rt3,rt41,rt0,rt2,rt0,rt0,rt0,rt562,rt88,rt6,rt237,rt80,rt91] [rt4,rt4,rt4,rt4,rt4,rt4,rt44,rt44,rt363,rt363,rt239,rt77,rt77,rt77,rt239,rt77,rt77,rt77,rt239,rt77,rt102,rt81,rt81,rt80,rt91],
+quote90 12055 87830146096 4965497717 145091848 1825832 0 0 [rt1,rt0,rt0,rt0,rt0,rt1,rt2,rt893,rt2,rt2,(134557042,1984473),rt41,rt1,rt0,(235474843,1076707),rt1,rt1,rt1,rt0,(69403076,3969005),(51347044,5414802),(265540897,938643),(173055484,1507906),rt962,rt963] [rt198,rt198,rt198,rt198,rt198,rt198,rt696,rt696,(157923204,1672557),(157923204,1672557),(137074402,1946565),rt215,rt215,rt215,(137074402,1946565),rt215,rt215,rt215,(137074402,1946565),rt215,rt3,rt964,rt964,rt962,rt963],
+quote90 0 190424936934 0 250671290 990891 0 0 [rt0,rt3,rt16,rt0,rt2,rt0,rt2,rt2,rt1,rt0,rt0,rt0,rt0,rt1,rt1,rt1,rt2,rt1,rt2,(110897190,2436139),rt662,rt6,(190912521,1360008),rt724,rt725] [rt143,rt143,rt143,rt0,rt1,rt0,(130485056,2045793),(130485056,2045793),rt0,rt2,(167683166,1561102),rt622,rt622,rt622,(167683166,1561102),rt622,rt622,rt622,rt1,rt622,rt0,rt726,rt726,rt724,rt725],
+quote90 12055 87647116147 5438108411 142671045 1862286 0 0 [rt2,rt2,rt6,rt0,rt2,rt0,rt0,rt33,rt6,rt0,rt740,rt6,rt2,rt6,rt0,rt0,rt0,rt3,rt0,rt562,rt663,rt6,rt237,rt80,rt727] [rt4,rt4,rt4,rt4,rt4,rt4,rt423,rt423,rt363,rt363,(113643715,2370653),rt89,rt89,rt89,(113643715,2370653),rt89,rt89,rt89,(113643715,2370653),rt89,rt1,rt81,rt81,rt80,rt727],
+quote90 12055 87647116147 5679027299 138593452 1923690 0 0 [rt2,rt3,rt41,rt0,rt0,rt0,rt0,rt33,rt6,rt1,rt740,rt2,rt3,rt6,rt2,rt3,rt1,rt3,rt1,rt562,rt88,rt378,rt237,rt80,rt91] [rt4,rt4,rt4,rt4,rt4,rt4,rt44,rt44,rt363,rt363,rt239,rt77,rt77,rt77,rt239,rt77,rt77,rt77,rt239,rt77,rt102,rt81,rt81,rt80,rt91],
+quote90 12055 87647116147 5679027299 138593452 1923690 0 0 [rt1,rt0,rt3,rt0,rt1,rt12,rt0,rt33,rt3,rt0,rt52,rt1,rt12,rt1,rt0,rt1,rt1,rt2,rt2,rt562,rt88,rt378,rt0,rt80,rt91] [rt4,rt4,rt4,rt4,rt4,rt4,rt44,rt44,rt363,rt363,rt239,rt77,rt77,rt77,rt239,rt77,rt77,rt77,rt32,rt77,rt102,rt81,rt81,rt80,rt91]]
 private theorem success : checkAll pk1_14_10_0_0 lg mn introIndices startCap tickets = true := by decide +kernel
-private theorem amount : price pk1_14_10_0_0 lg mn ≤ 111837486760255670 := by decide +kernel
-theorem cert : Cert pk1_14_10_0_0 ![5000000000000,1490000000000,0,0] 111837486760255670 := approve _ lg mn tickets _ success amount
-theorem total : totalFee pk1_14_10_0_0 111837486760255670 ≤ 114289396132248848 := by decide +kernel
+private theorem amount : price pk1_14_10_0_0 lg mn ≤ 89515806808982663 := by decide +kernel
+theorem cert : Cert pk1_14_10_0_0 vx1 89515806808982663 := approve _ lg mn tickets _ success amount
+theorem total : totalFee pk1_14_10_0_0 89515806808982663 ≤ 92488626979447999 := by decide +kernel
 end pk1_14_10_0_0_v
 
 namespace pk1_14_10_10_0_v
-private def lg : Ledger := ⟨![5000000000000,1490000000000,0,0],![148002251575,0,0,477800263],fun i => ([![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![212222661686,58302469080,0,442544357],
-![0,0,0,0],
-![270744409467,0,3916468552,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,35236840251,0,1054134642],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,6512114289,0,0],
-![0,0,0,315430896],
-![568272028864,281257297325,5067060757,645484227],
-![9834383786842,386047444871,140989870589,719281308],
-![8941710900930,0,0,0],
-![30699106971367,756884600099,0,0],
-![39177481296660,0,0,0]] : List Vec).getD i (fun _ => 0)⟩
+private def lg : Ledger := ⟨vx1,vx3,fun i => ([vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx49,
+vx0,
+![392311319203,0,10644768481,0],
+![0,63438297466,0,0],
+vx0,
+![0,0,0,1135446876],
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx70,
+![16907999857001,270653930373,0,782146050],
+![17026905558652,0,0,0],
+![0,565710591666,0,0],
+vx65] : List Vec).getD i (fun _ => 0)⟩
 private def mn : Menu
-  | none => ![975030523804,94188107018,25306014881,487251331]
+  | none => ![834875124877,77543387789,14326504489,532028409]
   | some i => match i.val with
-    | 1 => ![379917954009,88910364905,15412923661,451680044]
-    | 3 => ![375235370825,88910364905,15412923661,457173631]
-    | 4 => ![375235370825,88910364905,15412923661,457173631]
-    | 5 => ![730001690355,92758362157,15412923661,694541591]
-    | 7 => ![1085344375534,86975258336,16108504346,604998522]
-    | 9 => ![739738178184,87724669715,17853153080,651675372]
-    | 10 => ![1113187619524,86975258336,16108504346,604998522]
-    | 12 => ![759521752834,115371053661,15412923661,694541591]
-    | 13 => ![825490862315,90611110448,22811329102,581298395]
-    | 15 => ![2583267896297,90514563523,19984229986,534754803]
-    | 16 => ![3155776837184,166955469950,44382372311,227010939]
-    | 17 => ![2033330548529,86975258336,16108504346,604998522]
-    | 18 => ![1962407400994,86975568655,16108504156,604998522]
+    | 1 => vx66
+    | 3 => ![585363813137,51513487354,11046669222,249721465]
+    | 4 => ![585363813137,51513487354,11046669222,249721465]
+    | 5 => ![888100506877,77543387789,14326504489,532028409]
+    | 7 => vx40
+    | 9 => vx40
+    | 10 => vx40
+    | 12 => vx40
+    | 13 => ![760936555853,77543387789,14326504489,532028409]
+    | 15 => ![1266441862878,78221676128,14968968655,516709879]
+    | 16 => ![1545057033877,118627640135,29978679873,463766449]
+    | 17 => ![940742580877,77543387789,14326504489,532028409]
+    | 18 => vx40
     | _ => fun _ => 0
 private def tickets : List Ticket := [
-⟨50956,88909412835,15411915509,127574842,3058623,88188923,4516796,[68206735, 68206735, 68206735, 68206735, 68206735, 68206735, 50988067, 50988067, 123117097, 123117097, 69639514, 59843266, 59843266, 59843266, 69639514, 59843266, 59843266, 59843266, 69639514, 55865245, 38966569, 100018779, 171384672, 151988213, 183762035],[5900294, 5900294, 5900294, 5900294, 5900294, 5900294, 7957963, 7957963, 3183516, 3183516, 5770160, 6752177, 6752177, 6752177, 5770160, 6752177, 6752177, 6752177, 5770160, 7244653, 10470719, 3962754, 2220554, 2539521, 2070964]⟩,
-⟨50956,88909412835,15411915509,126002473,3102676,87101988,4571730,[67601759, 67601759, 67601759, 67601759, 67601759, 67601759, 50665491, 50665491, 123117097, 123117097, 69316938, 59843266, 59843266, 59843266, 69316938, 59843266, 59843266, 59843266, 69316938, 55865245, 38851026, 99977745, 171384672, 151974273, 183762035],[5955242, 5955242, 5955242, 5955242, 5955242, 5955242, 8008822, 8008822, 3183516, 3183516, 5799459, 6752177, 6752177, 6752177, 5799459, 6752177, 6752177, 6752177, 5799459, 7244653, 10503302, 3964490, 2220554, 2539754, 2070964]⟩,
-⟨50956,88909412835,15411915509,126002473,3102676,87101988,4571730,[67601759, 67601759, 67601759, 67601759, 67601759, 67601759, 50665491, 50665491, 123117097, 123117097, 69316938, 59843266, 59843266, 59843266, 69316938, 59843266, 59843266, 59843266, 69316938, 55865245, 38851026, 99977745, 171384672, 151974273, 183762035],[5955242, 5955242, 5955242, 5955242, 5955242, 5955242, 8008822, 8008822, 3183516, 3183516, 5799459, 6752177, 6752177, 6752177, 5799459, 6752177, 6752177, 6752177, 5799459, 7244653, 10503302, 3964490, 2220554, 2539754, 2070964]⟩,
-⟨51339,92757581814,15411908253,0,0,0,0,[94315462, 94315462, 94315462, 94315462, 94315462, 94315462, 64909364, 64909364, 123117097, 123117097, 83560812, 59843266, 59843266, 59843266, 83560812, 59843266, 59843266, 59843266, 83560812, 55865245, 43953036, 101789653, 171384672, 152589807, 183762035],[4207158, 4207158, 4207158, 4207158, 4207158, 4207158, 6207529, 6207529, 3183516, 3183516, 4781271, 6752177, 6752177, 6752177, 4781271, 6752177, 6752177, 6752177, 4781271, 7244653, 9259184, 3887846, 2220554, 2529497, 2070964]⟩,
-⟨50434,86974466854,15943790658,0,0,0,0,[102601887, 102601887, 102601887, 102601887, 102601887, 102601887, 89388742, 89388742, 127547546, 127547546, 108040189, 61996766, 61996766, 61996766, 108040189, 61996766, 61996766, 61996766, 108040189, 57875594, 52721300, 104903580, 172105481, 153647658, 184534902],[3853488, 3853488, 3853488, 3853488, 3853488, 3853488, 4456156, 4456156, 3059388, 3059388, 3654254, 6506737, 6506737, 6506737, 3654254, 6506737, 6506737, 6506737, 3654254, 6985858, 7686345, 3763384, 2211842, 2511869, 2061623]⟩,
-⟨53259,87723683662,17852128855,0,0,0,0,[95573396, 95573396, 95573396, 95573396, 95573396, 95573396, 65580101, 65580101, 138659959, 138659959, 84231548, 67398156, 67398156, 67398156, 84231548, 67398156, 67398156, 67398156, 84231548, 62917932, 44193287, 101874975, 173913407, 152618792, 184202973],[4150794, 4150794, 4150794, 4150794, 4150794, 4150794, 6138862, 6138862, 2805618, 2805618, 4741353, 5973735, 5973735, 5973735, 4741353, 5973735, 5973735, 5973735, 4741353, 6412106, 9209559, 3884237, 2189992, 2529014, 2065635]⟩,
-⟨49792,86974466854,16107490849,0,0,0,0,[102601887, 102601887, 102601887, 102601887, 102601887, 102601887, 91306846, 91306846, 127547546, 127547546, 109958294, 61996766, 61996766, 61996766, 109958294, 61996766, 61996766, 61996766, 109958294, 57875594, 53408345, 105147574, 172105481, 153730547, 184534902],[3853488, 3853488, 3853488, 3853488, 3853488, 3853488, 4359215, 4359215, 3059388, 3059388, 3587519, 6506737, 6506737, 6506737, 3587519, 6506737, 6506737, 6506737, 3587519, 6985858, 7588213, 3754895, 2211842, 2510488, 2061623]⟩,
-⟨56174,115370273318,15411871830,0,0,0,0,[98129408, 98129408, 98129408, 98129408, 98129408, 98129408, 66942978, 66942978, 123117097, 123117097, 85594426, 59843266, 59843266, 59843266, 85594426, 59843266, 59843266, 59843266, 85594426, 55865245, 44681456, 102048341, 171384672, 152677688, 183762035],[4042675, 4042675, 4042675, 4042675, 4042675, 4042675, 6015077, 6015077, 3183516, 3183516, 4660244, 6752177, 6752177, 6752177, 4660244, 6752177, 6752177, 6752177, 4660244, 7244653, 9108724, 3876903, 2220554, 2528032, 2070964]⟩,
-⟨60565,90610330105,22810265784,0,0,0,0,[106652563, 106652563, 106652563, 106652563, 106652563, 106652563, 71487565, 71487565, 169051409, 169051409, 90139012, 77819549, 77819549, 77819549, 90139012, 77819549, 77819549, 77819549, 90139012, 77247920, 46309281, 102626440, 179051413, 152874077, 184377622],[3702533, 3702533, 3702533, 3702533, 3702533, 3702533, 5620498, 5620498, 2255185, 2255185, 4418237, 5148034, 5148034, 5148034, 4418237, 5148034, 5148034, 5148034, 4418237, 5187602, 8780791, 3852450, 2127896, 2524760, 2063524]⟩,
-⟨42118,90513777885,9666978298,0,0,0,0,[115173298, 115173298, 115173298, 115173298, 115173298, 115173298, 116187296, 116187296, 152233696, 152233696, 131322436, 73995916, 73995916, 73995916, 138957462, 73995916, 73995916, 73995916, 129133695, 69077113, 89683338, 118030133, 176121777, 158106958, 187957616],[3406077, 3406077, 3406077, 3406077, 3406077, 3406077, 3377668, 3377668, 2535431, 2535431, 2966853, 5420692, 5420692, 5420692, 2799080, 5420692, 5420692, 5420692, 3014949, 5821241, 4441267, 3326037, 2163302, 2437560, 2020257]⟩,
-⟨0,166954686241,0,0,0,0,0,[250671239, 250671239, 250671239, 281871069, 281871069, 281871069, 202924353, 202924353, 170456466, 115173298, 202924353, 149531962, 149531962, 149531962, 250671239, 149531962, 149531962, 149531962, 170456466, 139591976, 103810288, 123047123, 201404826, 159811310, 189123622],[1445925, 1445925, 1445925, 1285954, 1285954, 1285954, 1839373, 1839373, 2231772, 3406077, 1839373, 2580452, 2580452, 2580452, 1445925, 2580452, 2580452, 2580452, 2231772, 2785137, 3802373, 3185476, 1857738, 2409160, 2006165]⟩,
-⟨46734,86974466854,13790073252,0,0,0,0,[102601887, 102601887, 102601887, 102601887, 102601887, 102601887, 93654008, 93654008, 127547546, 127547546, 110027241, 61996766, 61996766, 61996766, 116424174, 61996766, 61996766, 61996766, 116424174, 57875594, 76113349, 113210941, 172105481, 156469801, 184534902],[3853488, 3853488, 3853488, 3853488, 3853488, 3853488, 4240588, 4240588, 3059388, 3059388, 3585120, 6506737, 6506737, 6506737, 3371031, 6506737, 6506737, 6506737, 3371031, 6985858, 5266135, 3474352, 2211842, 2464842, 2061623]⟩,
-⟨44896,86974466854,12619706989,0,0,0,0,[102601887, 102601887, 102601887, 102601887, 102601887, 102601887, 93654008, 93654008, 127547546, 127547546, 110027241, 61996766, 61996766, 61996766, 116424174, 61996766, 61996766, 61996766, 116424174, 57875594, 74363281, 112589428, 170456466, 156258664, 184481585],[3853488, 3853488, 3853488, 3853488, 3853488, 3853488, 4240588, 4240588, 3059388, 3059388, 3585120, 6506737, 6506737, 6506737, 3371031, 6506737, 6506737, 6506737, 3371031, 6985858, 5391429, 3495976, 2231772, 2468360, 2062268]⟩,
-⟨63666,94187256566,25304923639,0,0,0,0,[125972928, 125972928, 125972928, 125972928, 125972928, 125972928, 81789275, 81789275, 170456466, 146945235, 100440722, 86713306, 86713306, 86713306, 100440722, 86713306, 86713306, 86713306, 100440722, 84457995, 49999248, 103936881, 181636580, 153319255, 184682183],[3103504, 3103504, 3103504, 3103504, 3103504, 3103504, 4886701, 4886701, 2231772, 2623556, 3944906, 4593656, 4593656, 4593656, 3944906, 4593656, 4593656, 4593656, 3944906, 4727877, 8115966, 3797018, 2096652, 2517341, 2059843]⟩]
+quote90 12055 51512460826 7076422806 162228344 1623394 109372908 2472482 [rt1,rt2,rt2,rt2,rt0,rt308,rt410,rt572,rt6,rt0,rt487,rt2,rt0,rt6,rt0,rt1,rt0,rt488,rt0,rt489,rt241,rt242,rt321,rt149,rt150] [rt11,rt11,rt11,rt11,rt11,rt11,rt497,rt497,(142461086,1865448),(142461086,1865448),rt189,rt56,rt56,rt56,rt189,rt56,rt56,rt56,rt189,rt56,rt0,rt350,rt350,rt149,rt150],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt2,rt382,rt225,rt136,rt137,rt138,rt191,rt326,rt6,rt0,rt275,rt2,rt0,rt2,rt0,rt0,rt418,rt319,rt0,rt276,rt99,rt100,rt151,rt57,rt58] [rt11,rt11,rt11,rt11,rt11,rt11,rt279,rt279,rt965,rt965,rt79,rt18,rt18,rt18,rt79,rt18,rt18,rt18,rt79,rt18,rt0,rt166,rt166,rt57,rt58],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt6,rt2,rt225,rt136,rt137,rt138,rt191,rt326,rt6,rt3,rt275,rt2,rt754,rt6,rt0,rt0,rt418,rt319,rt2,rt276,rt99,rt100,rt151,rt57,rt58] [rt11,rt11,rt11,rt11,rt11,rt11,rt279,rt279,rt965,rt965,rt79,rt18,rt18,rt18,rt79,rt18,rt18,rt18,rt79,rt18,rt496,rt166,rt166,rt57,rt58],
+quote90 12055 77542600340 5715895589 119208089 2256715 0 0 [rt2,rt2,rt0,rt0,rt1,rt309,rt53,rt36,rt1,rt2,rt623,rt2,rt3,rt1,rt2,rt0,(180951217,1442511),(171095161,1524142),(247240271,1010266),rt481,rt578,rt579,rt114,rt43,rt516] [rt5,rt5,rt5,rt5,rt5,rt5,rt499,rt499,rt364,rt364,(83856071,3264561),rt170,rt170,rt170,(83856071,3264561),rt170,rt170,rt170,(83856071,3264561),rt170,rt1,rt105,rt105,rt43,rt516],
+quote90 12055 77542600340 5920516119 96404311 2820451 0 0 [rt1,rt0,rt2,rt1,rt0,rt49,rt53,rt36,rt1,rt0,rt623,rt0,rt0,rt0,rt2,rt1,rt0,rt1,rt1,rt481,rt115,rt116,rt114,rt43,rt94] [rt5,rt5,rt5,rt5,rt5,rt5,rt93,rt93,rt364,rt364,rt314,rt120,rt120,rt120,rt314,rt120,rt120,rt120,rt314,rt120,rt0,rt105,rt105,rt43,rt94],
+quote90 12055 77542600340 5686091317 96404311 2820451 0 0 [rt0,rt0,rt3,rt1,rt0,rt49,rt1,rt36,rt1,rt6,rt623,rt2,rt2,rt2,rt0,rt1,rt1,rt1,rt1,rt481,rt115,rt116,rt114,rt43,rt94] [rt5,rt5,rt5,rt5,rt5,rt5,rt93,rt93,rt364,rt1,rt314,rt120,rt120,rt120,rt314,rt120,rt120,rt120,rt314,rt120,rt0,rt105,rt105,rt43,rt94],
+quote90 12055 77542600340 6025062481 96404311 2820451 0 0 [rt0,rt1,rt966,rt250,rt126,rt49,rt53,rt36,rt6,rt1,rt623,rt6,rt2,rt2,rt0,rt12,(180951217,1442511),rt3,rt0,rt481,rt115,rt116,rt114,rt43,rt94] [rt5,rt5,rt5,rt5,rt5,rt5,rt93,rt93,rt364,rt364,rt314,rt120,rt120,rt120,rt314,rt120,rt120,rt120,rt314,rt120,rt0,rt105,rt105,rt43,rt94],
+quote90 12055 77542600340 5545853952 96404311 2820451 0 0 [rt3,rt0,rt12,rt1,rt0,rt12,rt3,rt36,rt1,rt16,rt12,rt2,rt1,rt2,rt3,rt1,rt0,rt16,rt12,rt481,rt115,rt116,rt114,rt43,rt94] [rt5,rt5,rt5,rt5,rt5,rt5,rt93,rt93,rt364,rt3,rt314,rt120,rt120,rt120,rt314,rt120,rt120,rt120,rt314,rt120,rt0,rt105,rt105,rt43,rt94],
+quote90 12055 77542600340 6087537359 102139133 2654208 0 0 [rt0,rt2,rt6,rt312,rt2,rt374,rt53,rt36,rt6,rt0,rt623,rt6,rt1,rt2,rt2,rt1,rt1,rt1,rt2,rt481,rt580,rt581,rt114,rt43,rt518] [rt5,rt5,rt5,rt5,rt5,rt5,rt500,rt500,rt364,rt364,(76630859,3584332),rt170,rt170,rt170,(76630859,3584332),rt170,rt170,rt170,(76630859,3584332),rt170,rt3,rt105,rt105,rt43,rt518],
+quote90 12055 78220890194 5427311731 137329917 1942717 0 0 [rt0,rt1,rt1,rt1,rt2,rt0,rt2,rt773,rt1,rt2,(130682301,2042823),rt6,rt1,rt2,rt2,rt6,rt0,rt3,rt3,(67404525,4093401),(49332943,5640967),(87472965,3120156),(162239857,1623263),rt668,rt669] [rt140,rt140,rt140,rt140,rt140,rt140,rt819,rt819,(153375619,1724489),(153375619,1724489),(105352746,2568336),rt624,rt624,rt624,(105352746,2568336),rt624,rt624,rt624,(105352746,2568336),rt624,rt0,rt967,rt967,rt668,rt669],
+quote90 5328 118626852359 70490037 207390180 1235302 0 0 [rt1,rt2,rt6,rt6,rt6,rt1,rt2,rt1,rt0,rt1,rt3,rt2,rt2,rt6,rt2,rt2,rt1,rt2,rt1,(106903765,2531355),rt671,rt672,rt848,rt520,rt521] [rt175,rt175,rt175,rt175,rt0,rt175,(98892733,2748316),(98892733,2748316),rt3,rt0,(121183149,2218794),rt625,rt625,rt625,(121183149,2218794),rt625,rt625,rt625,(121183149,2218794),rt625,rt0,rt968,rt968,rt520,rt521],
+quote90 12055 77542600340 5872977722 126274145 2121046 0 0 [rt1,rt0,rt0,rt1,rt1,rt411,rt0,rt36,rt0,rt2,rt623,rt3,rt2,rt2,rt2,rt1,rt0,rt1,rt0,rt481,rt582,rt583,rt114,rt43,rt522] [rt5,rt5,rt5,rt5,rt5,rt5,rt501,rt501,rt364,rt364,(86847100,3142574),rt170,rt170,rt170,(86847100,3142574),rt170,rt170,rt170,(86847100,3142574),rt170,rt0,rt105,rt105,rt43,rt522],
+quote90 12055 77542600340 6087537359 96404311 2820451 0 0 [rt0,rt1,rt6,rt250,rt2,rt49,rt53,rt36,rt2,rt0,rt623,(278341584,893665),rt1,rt6,rt2,rt1,rt1,rt1,rt1,rt481,rt115,rt116,rt114,rt43,rt94] [rt5,rt5,rt5,rt5,rt5,rt5,rt93,rt93,rt364,rt364,rt314,rt120,rt120,rt120,rt314,rt120,rt120,rt120,rt314,rt120,rt0,rt105,rt105,rt43,rt94],
+quote90 12055 77542600340 6087537359 112063768 2408324 0 0 [rt3,rt3,rt12,rt1,rt12,rt12,rt0,rt32,rt1,rt0,rt16,rt2,rt3,rt1,rt2,rt1,rt0,(164924840,1592601),rt0,rt481,(44883802,6213562),(85732776,3188021),rt3,rt43,rt969] [rt5,rt5,rt5,rt5,rt5,rt5,rt970,rt970,rt3,rt1,(80831912,3387899),rt170,rt170,rt170,(80831912,3387899),rt170,rt170,rt170,(80831912,3387899),rt170,rt0,rt105,rt105,rt43,rt969]]
 private theorem success : checkAll pk1_14_10_10_0 lg mn introIndices startCap tickets = true := by decide +kernel
-private theorem amount : price pk1_14_10_10_0 lg mn ≤ 98310381416590169 := by decide +kernel
-theorem cert : Cert pk1_14_10_10_0 ![5000000000000,1490000000000,0,0] 98310381416590169 := approve _ lg mn tickets _ success amount
-theorem total : totalFee pk1_14_10_10_0 98310381416590169 ≤ 100656235619446723 := by decide +kernel
+private theorem amount : price pk1_14_10_10_0 lg mn ≤ 79595809765325474 := by decide +kernel
+theorem cert : Cert pk1_14_10_10_0 vx1 79595809765325474 := approve _ lg mn tickets _ success amount
+theorem total : totalFee pk1_14_10_10_0 79595809765325474 ≤ 82458432728045906 := by decide +kernel
 end pk1_14_10_10_0_v
 
 namespace pk1_14_14_0_0_v
-private def lg : Ledger := ⟨![5000000000000,1490000000000,0,0],![282976484236,0,0,526367802],fun i => ([![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![92809644018,13981709589,0,121709384],
-![0,0,0,0],
-![524749158351,4627793756,6931260634,0],
-![0,0,0,0],
-![82298403984,98906022340,0,0],
-![0,0,0,1077790450],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,585251531,0],
-![0,6591721742,0,215608607],
-![331480792216,680749809096,18182648957,1442335615],
-![10687274786762,0,134204366181,0],
-![41522187138372,0,0,0],
-![0,687793428751,0,0],
-![40239267319450,0,0,0]] : List Vec).getD i (fun _ => 0)⟩
+private def lg : Ledger := ⟨vx1,vx5,fun i => ([vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx28,
+vx0,
+vx63,
+vx51,
+![0,7239721623,0,0],
+![0,132079773695,0,1556500787],
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+![2726468742593,1278135765250,41382440002,0],
+![60873479347000,0,87313029357,447816687],
+vx0,
+vx56,
+vx0] : List Vec).getD i (fun _ => 0)⟩
 private def mn : Menu
-  | none => ![1562162001847,112342668845,28652149036,396755530]
+  | none => vx22
   | some i => match i.val with
-    | 1 => ![379918035611,101003711515,12705989314,451680044]
-    | 3 => ![375235373988,101245554316,12651854144,457173542]
-    | 4 => ![375235373988,101245554316,12651854144,457173542]
-    | 5 => ![1059475219847,96882839511,16262973376,610052559]
-    | 7 => ![1229270945607,97554212014,16962410617,573715452]
-    | 9 => ![1068396928407,96833781161,16399923374,597613859]
-    | 10 => ![1390513511819,97964581339,17282713966,562571435]
-    | 12 => ![1083368437107,109493638151,16629737066,585289963]
-    | 13 => ![1184513961297,99161312790,20981328331,531950155]
-    | 15 => ![4380034028919,98153980982,17430553497,557427644]
-    | 16 => ![5218477305897,173241679597,64251949561,227010939]
-    | 17 => ![3611576685751,96932524446,16477160916,590598709]
-    | 18 => ![3511370593137,96672351097,16246908107,611511641]
+    | 1 => ![635935335966,51513251478,12004901819,249721277]
+    | 3 => ![585363814151,51513251478,11046669234,249721277]
+    | 4 => ![585363918966,51513251478,11046669234,249721277]
+    | 5 => ![1240277826967,87647904617,15551151904,488401154]
+    | 7 => vx22
+    | 9 => vx22
+    | 10 => vx22
+    | 12 => ![1032521231060,87647904617,15947329058,488400276]
+    | 13 => vx22
+    | 15 => ![1624141257967,87830934212,15815019419,483334719]
+    | 16 => ![2162855533967,127391731159,31582782944,345046641]
+    | 17 => ![1211761180967,87647904617,15551151904,488401154]
+    | 18 => vx22
     | _ => fun _ => 0
 private def tickets : List Ticket := [
-⟨50956,101002911003,12704981243,127574842,3058623,88188923,4516796,[64811728, 64811728, 64811728, 64811728, 64811728, 64811728, 63175389, 63175389, 125077959, 125077959, 107896911, 60796369, 60796369, 60796369, 113923387, 60796369, 60796369, 60796369, 113923387, 58446470, 41806058, 108501210, 178869846, 160470644, 191737192],[6217559, 6217559, 6217559, 6217559, 6217559, 6217559, 6385658, 6385658, 3128578, 3128578, 3659239, 6642223, 6642223, 6642223, 3449564, 6642223, 6642223, 6642223, 3449564, 6913317, 9747562, 3638214, 2130090, 2398173, 1974578]⟩,
-⟨50956,101244765125,12650846104,126002473,3102676,87101988,4571730,[64353915, 64353915, 64353915, 64353915, 64353915, 64353915, 62783940, 62783940, 124733149, 124733149, 107599465, 60628082, 60628082, 60628082, 113531938, 60628082, 60628082, 60628082, 113531938, 58290010, 41690515, 108460176, 178813747, 160456704, 191727655],[6264590, 6264590, 6264590, 6264590, 6264590, 6264590, 6425871, 6425871, 3138239, 3138239, 3669588, 6661637, 6661637, 6661637, 3463184, 6661637, 6661637, 6661637, 3463184, 6932509, 9775617, 3639642, 2130768, 2398405, 1974694]⟩,
-⟨50956,101244765125,12650846104,126002473,3102676,87101988,4571730,[64353915, 64353915, 64353915, 64353915, 64353915, 64353915, 62783940, 62783940, 124733149, 124733149, 107599465, 60628082, 60628082, 60628082, 113531938, 60628082, 60628082, 60628082, 113531938, 58290010, 41690515, 108460176, 178813747, 160456704, 191727655],[6264590, 6264590, 6264590, 6264590, 6264590, 6264590, 6425871, 6425871, 3138239, 3138239, 3669588, 6661637, 6661637, 6661637, 3463184, 6661637, 6661637, 6661637, 3463184, 6932509, 9775617, 3639642, 2130768, 2398405, 1974694]⟩,
-⟨51339,96881648534,14510592152,0,0,0,0,[103585750, 103585750, 103585750, 103585750, 103585750, 103585750, 94552099, 94552099, 147733907, 147733907, 127440778, 71808703, 71808703, 71808703, 129133695, 71808703, 71808703, 71808703, 138252751, 68726770, 51591892, 111976512, 182555840, 161651260, 192544892],[3811871, 3811871, 3811871, 3811871, 3811871, 3811871, 4195198, 4195198, 2610414, 2610414, 3062379, 5594917, 5594917, 5594917, 3014949, 5594917, 5594917, 5594917, 2814566, 5853062, 7862761, 3517300, 2085542, 2378499, 1964817]⟩,
-⟨50434,97553428694,13621540216,0,0,0,0,[108040765, 108040765, 108040765, 108040765, 108040765, 108040765, 98618595, 98618595, 152188922, 152188922, 131283841, 73974144, 73974144, 73974144, 138916622, 73974144, 73974144, 73974144, 115173298, 70748266, 55781691, 113464461, 183280645, 162156740, 192890708],[3654234, 3654234, 3654234, 3654234, 3654234, 3654234, 4021982, 4021982, 2536177, 2536177, 2967701, 5422427, 5422427, 5422427, 2799978, 5422427, 5422427, 5422427, 3406077, 5679387, 7255409, 3465531, 2076782, 2370076, 1960637]⟩,
-⟨53259,96832785519,15861795948,0,0,0,0,[104458044, 104458044, 104458044, 104458044, 104458044, 104458044, 95348321, 95348321, 148606201, 148606201, 128193252, 72232697, 72232697, 72232697, 103936881, 72232697, 72232697, 72232697, 129133695, 69122580, 51812043, 112054696, 182697757, 161677820, 192563062],[3778885, 3778885, 3778885, 3778885, 3778885, 3778885, 4160315, 4160315, 2595878, 2595878, 3041297, 5561143, 5561143, 5561143, 3797018, 5561143, 5561143, 5561143, 3014949, 5817112, 7828051, 3514580, 2083827, 2378057, 1964597]⟩,
-⟨49792,97963792619,13758128838,0,0,0,0,[110080914, 110080914, 110080914, 110080914, 110080914, 110080914, 100480824, 100480824, 154229071, 154229071, 133043749, 74965795, 74965795, 74965795, 140778851, 74965795, 74965795, 74965795, 129133695, 71673998, 59760437, 114877457, 183612566, 162636757, 193219104],[3583253, 3583253, 3583253, 3583253, 3583253, 3583253, 3943210, 3943210, 2502180, 2502180, 2929029, 5345567, 5345567, 5345567, 2759057, 5345567, 5345567, 5345567, 3014949, 5605647, 6761732, 3416370, 2072771, 2362077, 1956668]⟩,
-⟨56174,109492857808,16628685079,0,0,0,0,[105921824, 105921824, 105921824, 105921824, 105921824, 105921824, 96684445, 96684445, 150069981, 150069981, 129455963, 72944194, 72944194, 72944194, 136982472, 72944194, 72944194, 72944194, 140385098, 69786781, 52181473, 112185894, 182935906, 161722390, 192593554],[3727957, 3727957, 3727957, 3727957, 3727957, 3727957, 4103797, 4103797, 2571486, 2571486, 3007867, 5504468, 5504468, 5504468, 2842479, 5504468, 5504468, 5504468, 2767709, 5756785, 7769806, 3510016, 2080949, 2377314, 1964229]⟩,
-⟨60565,99160527704,20980264733,0,0,0,0,[115810891, 115810891, 115810891, 115810891, 115810891, 115810891, 106781762, 106781762, 170456466, 170456466, 153365805, 84123705, 84123705, 84123705, 157529761, 84123705, 84123705, 84123705, 157529761, 82363634, 54677288, 113072248, 187445327, 162023499, 192799553],[3388213, 3388213, 3388213, 3388213, 3388213, 3388213, 3698038, 3698038, 2231772, 2231772, 2516566, 4747771, 4747771, 4747771, 2447179, 4747771, 4747771, 4747771, 2447179, 4852519, 7406968, 3479177, 2026449, 2372296, 1961739]⟩,
-⟨42118,98153200185,8009802832,0,0,0,0,[111022565, 111022565, 111022565, 111022565, 111022565, 111022565, 101340355, 101340355, 155170722, 155170722, 133856053, 75423502, 75423502, 75423502, 141638381, 75423502, 75423502, 75423502, 145041007, 72101279, 133528401, 141075124, 183765767, 171536523, 197037321],[3550490, 3550490, 3550490, 3550490, 3550490, 3550490, 3906851, 3906851, 2486489, 2486489, 2911179, 5313885, 5313885, 5313885, 2740169, 5313885, 5313885, 5313885, 2665400, 5571612, 2918379, 2752546, 2070919, 2218719, 1910522]⟩,
-⟨0,173240824838,0,0,0,0,0,[287988672, 250671239, 287988672, 287988672, 250671239, 250671239, 187363393, 187363393, 250671239, 250671239, 202924353, 220381385, 220381385, 220381385, 250671239, 220381385, 220381385, 220381385, 129133695, 207423234, 154217419, 148422541, 232285349, 174032559, 201015364],[1254587, 1445925, 1254587, 1254587, 1445925, 1445925, 2027439, 2027439, 1445925, 1445925, 1839373, 1695522, 1695522, 1695522, 1445925, 1695522, 1695522, 1695522, 3014949, 1802301, 2502375, 2598939, 1597430, 2188552, 1862445]⟩,
-⟨46734,96931739765,11643725614,0,0,0,0,[104950001, 104950001, 104950001, 104950001, 104950001, 104950001, 95797374, 95797374, 149098158, 149098158, 128617632, 72471822, 72471822, 72471822, 136095401, 72471822, 72471822, 72471822, 139498027, 69345809, 114566319, 134341004, 182777796, 169248835, 195977995],[3761769, 3761769, 3761769, 3761769, 3761769, 3761769, 4141320, 4141320, 2587680, 2587680, 3029407, 5542096, 5542096, 5542096, 2861971, 5542096, 5542096, 5542096, 2787202, 5796837, 3427195, 2900523, 2082859, 2251896, 1923325]⟩,
-⟨44896,96671567401,10539585887,0,0,0,0,[103483424, 103483424, 103483424, 103483424, 103483424, 103483424, 94458697, 94458697, 146945235, 146945235, 115173298, 71659002, 71758966, 71758966, 134756724, 71758966, 71758966, 71758966, 138159349, 68680339, 112093678, 133462880, 170456466, 168950523, 195722159],[3816199, 3816199, 3816199, 3816199, 3816199, 3816199, 4199919, 4199919, 2623556, 2623556, 3406077, 5606842, 5598879, 5598879, 2891388, 5598879, 5598879, 5598879, 2816618, 5857279, 3513224, 2919819, 2231772, 2256867, 1926417]⟩,
-⟨73618,112341888502,28651007721,0,0,0,0,[152733856, 152733856, 152733856, 152733856, 152733856, 152733856, 138352409, 138352409, 170456466, 129133695, 146945235, 100982994, 100982994, 100982994, 189100408, 100982994, 100982994, 100982994, 146945235, 100982994, 63995949, 116381641, 195394364, 163147752, 193568694],[2527096, 2527096, 2527096, 2527096, 2527096, 2527096, 2812376, 2812376, 2231772, 3014949, 2623556, 3921968, 3921968, 3921968, 2006446, 3921968, 3921968, 3921968, 2623556, 3921968, 6301363, 3372223, 1930379, 2353562, 1952443]⟩]
+quote90 12055 51512460826 7076422806 162228344 1623394 109372908 2472482 [rt0,rt0,rt6,rt0,rt2,rt463,rt0,rt407,rt1,(258142397,964640),rt831,rt2,rt0,rt0,rt832,rt1,(164612536,1596168),rt3,rt1,rt833,rt316,rt786,rt787,rt439,rt440] [rt10,rt10,rt10,rt10,rt10,rt10,rt424,rt424,rt506,rt506,rt384,rt152,rt152,rt152,rt384,rt152,rt152,rt152,rt384,rt152,rt317,rt441,rt441,rt439,rt440],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt6,rt381,rt6,rt0,rt373,rt1,rt383,rt202,rt3,rt576,rt507,rt2,rt1,rt0,rt508,rt0,rt1,rt774,rt3,rt509,rt147,rt6,rt442,rt234,rt235] [rt10,rt10,rt10,rt10,rt10,rt10,rt228,rt228,rt375,rt375,rt192,rt21,rt21,rt21,rt192,rt21,rt21,rt21,rt192,rt21,rt187,rt236,rt236,rt234,rt235],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt6,rt2,rt6,rt2,rt0,rt208,rt1,rt202,rt2,rt576,rt507,rt0,rt0,rt3,rt508,rt1,rt780,rt774,rt0,rt509,rt147,rt551,rt442,rt234,rt235] [rt10,rt10,rt10,rt10,rt10,rt10,rt228,rt228,rt375,rt375,rt192,rt21,rt21,rt21,rt192,rt21,rt21,rt21,rt192,rt21,rt187,rt236,rt236,rt234,rt235],
+quote90 12055 87647116147 5261728299 142671045 1862286 0 0 [rt0,rt1,rt0,rt3,rt0,rt70,rt2,rt33,rt0,rt3,rt141,rt2,rt2,rt0,rt412,rt0,rt282,rt0,rt682,rt127,rt661,(263993060,944082),rt237,rt80,rt720] [rt4,rt4,rt4,rt4,rt4,rt4,rt229,rt229,rt62,rt62,rt193,rt22,rt22,rt22,rt193,rt22,rt22,rt22,rt193,rt22,rt1,rt81,rt81,rt80,rt720],
+quote90 12055 87647116147 5491487033 138593452 1923690 0 0 [rt3,rt3,rt0,rt2,rt2,rt70,rt1,rt33,rt2,rt2,rt141,rt2,(227130601,1123827),rt0,rt1,rt1,rt282,rt0,rt2,rt127,rt88,rt6,rt237,rt80,rt91] [rt4,rt4,rt4,rt4,rt4,rt4,rt45,rt45,rt3,rt62,rt38,rt13,rt13,rt13,rt38,rt13,rt13,rt13,rt38,rt13,rt102,rt81,rt81,rt80,rt91],
+quote90 12055 87647116147 5228262489 138593452 1923690 0 0 [rt2,rt2,rt2,rt2,rt3,rt70,rt1,rt33,rt0,(271008129,919433),rt141,rt1,(227130601,1123827),rt0,rt0,rt1,rt282,rt3,rt0,rt127,rt88,rt378,rt237,rt80,rt91] [rt4,rt4,rt4,rt4,rt4,rt4,rt45,rt45,rt62,rt62,rt38,rt13,rt13,rt13,rt38,rt13,rt13,rt13,rt38,rt13,rt102,rt81,rt81,rt80,rt91],
+quote90 12055 87647116147 5608877208 138593452 1923690 0 0 [rt1,rt0,rt6,rt0,rt0,rt3,rt0,rt33,rt2,rt6,rt141,rt3,rt0,rt1,rt412,rt1,rt1,rt464,rt1,rt127,rt88,rt378,rt237,rt80,rt91] [rt4,rt4,rt4,rt4,rt4,rt4,rt45,rt45,rt62,rt62,rt38,rt13,rt13,rt13,rt38,rt13,rt13,rt13,rt38,rt13,rt102,rt81,rt81,rt80,rt91],
+quote90 12055 87647116147 5070796571 138593452 1923690 0 0 [rt2,rt0,rt6,rt0,rt1,(180510702,1446159),rt0,rt409,rt0,rt2,(123698422,2170500),rt0,rt0,rt2,(216472257,1184015),rt1,(175687622,1486106),rt464,rt2,rt837,rt88,rt6,(173205325,1506665),rt721,rt91] [rt4,rt4,rt4,rt4,rt4,rt4,rt45,rt45,rt511,rt511,rt38,rt13,rt13,rt13,rt38,rt13,rt13,rt13,rt38,rt13,rt102,rt722,rt722,rt721,rt91],
+quote90 12055 87647116147 5679027299 138593452 1923690 0 0 [rt0,rt1,rt3,rt1,rt0,rt3,rt12,rt33,rt12,rt1,rt141,rt32,rt0,rt1,rt1,rt0,rt16,rt0,rt1,rt127,rt88,rt6,rt237,rt80,rt91] [rt4,rt4,rt4,rt4,rt4,rt4,rt45,rt45,rt32,rt12,rt38,rt13,rt13,rt13,rt38,rt13,rt13,rt13,rt38,rt13,rt102,rt81,rt81,rt80,rt91],
+quote90 12055 87830146096 4965497717 145091848 1825832 0 0 [rt1,rt0,rt1,rt2,rt0,rt0,rt3,rt893,rt2,rt2,(123023371,2183461),rt2,rt0,rt1,rt2,rt6,rt1,rt2,rt0,(63454130,4356465),(51347044,5414802),rt6,(173055484,1507906),rt962,rt963] [rt198,rt198,rt198,rt198,rt198,rt198,(83236865,3289815),(83236865,3289815),(144386680,1836451),(144386680,1836451),(126908274,2108871),rt626,rt626,rt626,(126908274,2108871),rt626,rt626,rt626,(126908274,2108871),rt626,rt1,rt964,rt964,rt962,rt963],
+quote90 0 127390948846 0 202924386 1260521 0 0 [rt0,rt0,rt1,rt0,rt3,rt1,rt0,rt2,rt0,rt2,rt0,rt0,rt2,rt1,rt0,rt0,rt2,rt0,rt0,rt839,rt662,(267713132,931011),(190912521,1360008),rt724,rt725] [rt143,rt143,rt143,rt143,rt143,rt3,rt512,rt512,rt1,rt12,rt0,rt154,rt154,rt154,rt0,rt154,rt154,rt154,rt0,rt154,rt0,rt726,rt726,rt724,rt725],
+quote90 12055 87647116147 5438108411 142671045 1862286 0 0 [rt1,rt0,rt6,rt3,rt0,rt70,rt1,rt33,rt0,rt2,rt141,rt1,rt1,rt1,rt2,rt0,rt0,rt1,rt0,rt127,rt663,(263878074,944486),rt237,rt80,rt727] [rt4,rt4,rt4,rt4,rt4,rt4,rt229,rt229,rt3,rt3,rt193,rt22,rt22,rt22,rt193,rt22,rt22,rt22,rt193,rt22,(150302139,1759587),rt81,rt81,rt80,rt727],
+quote90 12055 87647116147 5679027299 138593452 1923690 0 0 [rt1,rt1,rt6,rt1,rt3,rt70,rt1,rt33,rt1,(271008129,919433),rt141,rt2,rt0,rt0,rt412,rt1,rt1,rt464,rt0,rt127,rt88,rt6,rt237,rt80,rt91] [rt4,rt4,rt4,rt4,rt4,rt4,rt45,rt45,rt62,rt62,rt38,rt13,rt13,rt13,rt38,rt13,rt13,rt13,rt38,rt13,rt3,rt81,rt81,rt80,rt91],
+quote90 12055 87647116147 5679027299 138593452 1923690 0 0 [rt1,rt52,rt0,rt1,rt3,rt12,rt1,rt33,rt3,rt0,rt141,rt3,rt3,rt2,rt2,rt2,rt282,rt0,rt0,rt127,rt88,rt6,rt0,rt80,rt91] [rt4,rt4,rt4,rt4,rt4,rt4,rt45,rt45,rt62,rt62,rt38,rt13,rt13,rt13,rt38,rt13,rt13,rt13,rt38,rt13,rt102,rt81,rt81,rt80,rt91]]
 private theorem success : checkAll pk1_14_14_0_0 lg mn introIndices startCap tickets = true := by decide +kernel
-private theorem amount : price pk1_14_14_0_0 lg mn ≤ 111314781033579101 := by decide +kernel
-theorem cert : Cert pk1_14_14_0_0 ![5000000000000,1490000000000,0,0] 111314781033579101 := approve _ lg mn tickets _ success amount
-theorem total : totalFee pk1_14_14_0_0 111314781033579101 ≤ 113766690405572279 := by decide +kernel
+private theorem amount : price pk1_14_14_0_0 lg mn ≤ 89004752963549045 := by decide +kernel
+theorem cert : Cert pk1_14_14_0_0 vx1 89004752963549045 := approve _ lg mn tickets _ success amount
+theorem total : totalFee pk1_14_14_0_0 89004752963549045 ≤ 91977573134014381 := by decide +kernel
 end pk1_14_14_0_0_v
 
 namespace pk1_14_14_10_0_v
-private def lg : Ledger := ⟨![5000000000000,1490000000000,0,0],![132200515432,0,0,506912459],fun i => ([![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![92270203528,37022830196,0,427838076],
-![0,0,0,0],
-![333003567299,0,2943709974,0],
-![0,0,0,0],
-![0,58853509824,0,0],
-![0,0,0,1180094343],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,7219016058,0,330762706],
-![0,0,0,0],
-![641767065332,276710953065,91104602174,489786802],
-![9834383786842,324708585908,0,743744321],
-![10522092170357,63554571312,56261378369,0],
-![29118725701940,515435061445,0,0],
-![39177481296661,239588059063,0,0]] : List Vec).getD i (fun _ => 0)⟩
+private def lg : Ledger := ⟨vx1,vx3,fun i => ([vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx64,
+vx0,
+![379829594280,0,9570285972,0],
+vx0,
+![0,91660976449,0,0],
+![0,0,0,1404010669],
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+![2987500060239,473339837788,63529952354,0],
+![16907999857001,270653930373,55188651113,666047131],
+![0,0,0,4133],
+![17026905558652,565710591666,0,0],
+vx65] : List Vec).getD i (fun _ => 0)⟩
 private def mn : Menu
-  | none => ![975030473851,94188078191,25306015182,487251143]
+  | none => ![834875124877,77543387789,14326504429,532028776]
   | some i => match i.val with
-    | 1 => ![379917954010,90412613196,15076633042,451680044]
-    | 3 => ![375235370932,90412674605,15076633042,457173630]
-    | 4 => ![375235370932,90412674605,15076633042,457173630]
-    | 5 => ![730001788202,94297095294,15076633042,755092883]
-    | 7 => ![1070379168041,86975718329,16108504483,604998576]
-    | 9 => ![739738295041,88786362202,17621186537,651675372]
-    | 10 => ![1112690950712,86975718329,16108504483,604998576]
-    | 12 => ![759521626962,115402925787,15406325383,705291719]
-    | 13 => ![825490954041,90639655738,22805219612,581298395]
-    | 15 => ![2583261291699,90514563523,19984453202,534754803]
-    | 16 => ![2513618049842,189140906821,52113746062,288782275]
-    | 17 => ![2033330572742,86975718329,16108504483,604998576]
-    | 18 => ![1962407299941,86975718329,16108504483,604998576]
+    | 1 => vx66
+    | 3 => vx14
+    | 4 => vx14
+    | 5 => ![888100506877,77543387789,14326504429,532028776]
+    | 7 => vx41
+    | 9 => vx41
+    | 10 => vx41
+    | 12 => vx41
+    | 13 => ![760936548300,77543387789,14326504429,532028776]
+    | 15 => ![1266441862878,78221676128,14968968571,516710246]
+    | 16 => ![1545057033877,118627640135,29978679998,463766448]
+    | 17 => ![940742580877,77543387789,14326504429,532028776]
+    | 18 => vx41
     | _ => fun _ => 0
 private def tickets : List Ticket := [
-⟨50956,90411824637,15075624890,127574842,3058623,88188923,4516796,[65945431, 65945431, 65945431, 65945431, 65945431, 65945431, 50525714, 50525714, 114779204, 114779204, 78364166, 55750693, 55750693, 55750693, 78364166, 55750693, 55750693, 55750693, 78364166, 52081866, 38966569, 100018779, 171384672, 151988213, 183762035],[6105680, 6105680, 6105680, 6105680, 6105680, 6105680, 8030859, 8030859, 3419788, 3419788, 5110337, 7259400, 7259400, 7259400, 5110337, 7259400, 7259400, 7259400, 5110337, 7785510, 10470719, 3962754, 2220554, 2539521, 2070964]⟩,
-⟨50956,90411824637,15075624890,126002473,3102676,87101988,4571730,[65560191, 65560191, 65560191, 65560191, 65560191, 65560191, 50134265, 50134265, 114779204, 114779204, 77972717, 55472204, 55472204, 55472204, 77972717, 55472204, 55472204, 55472204, 77972717, 52081866, 38851026, 99977745, 171384672, 151974273, 183762035],[6140670, 6140670, 6140670, 6140670, 6140670, 6140670, 8092577, 8092577, 3419788, 3419788, 5137432, 7295250, 7295250, 7295250, 5137432, 7295250, 7295250, 7295250, 5137432, 7785510, 10503302, 3964490, 2220554, 2539754, 2070964]⟩,
-⟨50956,90411824637,15075624890,126002473,3102676,87101988,4571730,[65560191, 65560191, 65560191, 65560191, 65560191, 65560191, 50134265, 50134265, 114779204, 114779204, 77972717, 55472204, 55472204, 55472204, 77972717, 55472204, 55472204, 55472204, 77972717, 52081866, 38851026, 99977745, 171384672, 151974273, 183762035],[6140670, 6140670, 6140670, 6140670, 6140670, 6140670, 8092577, 8092577, 3419788, 3419788, 5137432, 7295250, 7295250, 7295250, 5137432, 7295250, 7295250, 7295250, 5137432, 7785510, 10503302, 3964490, 2220554, 2539754, 2070964]⟩,
-⟨51339,94296314951,15075617634,0,0,0,0,[94315462, 94315462, 94315462, 94315462, 94315462, 94315462, 68740334, 68740334, 114779204, 114779204, 96578786, 55790482, 55790482, 55790482, 96578786, 55790482, 55790482, 55790482, 96578786, 52081866, 44342952, 101928126, 171384672, 152636849, 183762035],[4207158, 4207158, 4207158, 4207158, 4207158, 4207158, 5851830, 5851830, 3419788, 3419788, 4108266, 7254278, 7254278, 7254278, 4108266, 7254278, 7254278, 7254278, 4108266, 7785510, 9178645, 3881988, 2220554, 2528713, 2070964]⟩,
-⟨50434,86974466854,15943790658,0,0,0,0,[102601887, 102601887, 102601887, 102601887, 102601887, 102601887, 93654023, 93654023, 121351632, 121351632, 104682428, 58985130, 58985130, 58985130, 110768616, 58985130, 58985130, 58985130, 110768616, 55064153, 52741937, 104910909, 172453968, 153650148, 184908559],[3853488, 3853488, 3853488, 3853488, 3853488, 3853488, 4240587, 4240587, 3232979, 3232979, 3771079, 6851175, 6851175, 6851175, 3559326, 6851175, 6851175, 6851175, 3559326, 7351711, 7683397, 3763129, 2207631, 2511827, 2057108]⟩,
-⟨53259,88785319803,17620162040,0,0,0,0,[95573396, 95573396, 95573396, 95573396, 95573396, 95573396, 69554279, 69554279, 130986549, 130986549, 97392731, 63668356, 63668356, 63668356, 97392731, 63668356, 63668356, 63668356, 97392731, 59436066, 44583203, 102013448, 174021515, 152665834, 184235156],[4150794, 4150794, 4150794, 4150794, 4150794, 4150794, 5777902, 5777902, 2974234, 2974234, 4073836, 6335016, 6335016, 6335016, 4073836, 6335016, 6335016, 6335016, 4073836, 6799153, 9129019, 3878379, 2188686, 2528230, 2065246]⟩,
-⟨49792,86974466854,16107490849,0,0,0,0,[102601887, 102601887, 102601887, 102601887, 102601887, 102601887, 93654023, 93654023, 121351632, 121351632, 104682428, 58985130, 58985130, 58985130, 110768616, 58985130, 58985130, 58985130, 110768616, 55064153, 53786005, 105281695, 172453968, 153776110, 184908559],[3853488, 3853488, 3853488, 3853488, 3853488, 3853488, 4240587, 4240587, 3232979, 3232979, 3771079, 6851175, 6851175, 6851175, 3559326, 6851175, 6851175, 6851175, 3559326, 7351711, 7534271, 3750229, 2207631, 2509728, 2057108]⟩,
-⟨56174,115402145444,15405273279,0,0,0,0,[98129408, 98129408, 98129408, 98129408, 98129408, 98129408, 71208144, 71208144, 116879153, 116879153, 99046596, 56811201, 56811201, 56811201, 99046596, 56811201, 56811201, 56811201, 99046596, 53034733, 45071372, 102186814, 171726322, 152724729, 184128360],[4042675, 4042675, 4042675, 4042675, 4042675, 4042675, 5642755, 5642755, 3358284, 3358284, 4003878, 7122879, 7122879, 7122879, 4003878, 7122879, 7122879, 7122879, 4003878, 7641576, 9028185, 3871046, 2216425, 2527248, 2066537]⟩,
-⟨60565,90638875395,22804156228,0,0,0,0,[106652563, 106652563, 106652563, 106652563, 106652563, 106652563, 76723043, 76723043, 161597495, 161597495, 104561495, 74388284, 74388284, 74388284, 104561495, 74388284, 74388284, 74388284, 104561495, 74388284, 46699197, 102764914, 179393570, 152921119, 184409805],[3702533, 3702533, 3702533, 3702533, 3702533, 3702533, 5223933, 5223933, 2379395, 2379395, 3775286, 5389438, 5389438, 5389438, 3775286, 5389438, 5389438, 5389438, 3775286, 5389438, 8706892, 3846592, 2123760, 2523976, 2063135]⟩,
-⟨42118,90513777885,9666978298,0,0,0,0,[115173298, 115173298, 115173298, 115173298, 115173298, 115173298, 116188608, 116188608, 146039203, 146039203, 125978850, 70984971, 70984971, 70984971, 133303201, 70984971, 70984971, 70984971, 133303201, 66266317, 90073091, 118168549, 176470496, 158153980, 187989785],[3406077, 3406077, 3406077, 3406077, 3406077, 3406077, 3377631, 3377631, 2643465, 2643465, 3103338, 5660532, 5660532, 5660532, 2923327, 5660532, 5660532, 5660532, 2923327, 6076535, 4421569, 3322159, 2159088, 2436777, 2019869]⟩,
-⟨0,189140124308,0,0,0,0,0,[250671239, 324756832, 250671239, 202924353, 250671239, 324756832, 202924353, 202924353, 115173298, 170456466, 202924353, 146945235, 170456466, 170456466, 202924353, 170456466, 170456466, 170456466, 245685642, 159125545, 88354604, 117558252, 209765100, 157946653, 187847945],[1445925, 1066066, 1445925, 1839373, 1445925, 1066066, 1839373, 1839373, 3406077, 2231772, 1839373, 2623556, 2231772, 2231772, 1839373, 2231772, 2231772, 2231772, 1487008, 2420587, 4508422, 3339258, 1783003, 2440232, 2021583]⟩,
-⟨46734,86974466854,13790073252,0,0,0,0,[102601887, 102601887, 102601887, 102601887, 102601887, 102601887, 93654023, 93654023, 121351632, 121351632, 104682428, 58985130, 58985130, 58985130, 110768616, 58985130, 58985130, 58985130, 110768616, 55064153, 76503265, 113349414, 172453968, 156516843, 184908559],[3853488, 3853488, 3853488, 3853488, 3853488, 3853488, 4240587, 4240587, 3232979, 3232979, 3771079, 6851175, 6851175, 6851175, 3559326, 6851175, 6851175, 6851175, 3559326, 7351711, 5239145, 3469534, 2207631, 2464058, 2057108]⟩,
-⟨44896,86974466854,12619706989,0,0,0,0,[102601887, 102601887, 102601887, 102601887, 102601887, 102601887, 93654023, 93654023, 121351632, 121351632, 104682428, 58985130, 58985130, 58985130, 110768616, 58985130, 58985130, 58985130, 110768616, 55064153, 74753197, 112727902, 172453968, 156305705, 184908559],[3853488, 3853488, 3853488, 3853488, 3853488, 3853488, 4240587, 4240587, 3232979, 3232979, 3771079, 6851175, 6851175, 6851175, 3559326, 6851175, 6851175, 6851175, 3559326, 7351711, 5360370, 3491158, 2207631, 2467576, 2057108]⟩,
-⟨63666,94187256566,25304923639,0,0,0,0,[125972928, 125972928, 125972928, 125972928, 125972928, 125972928, 89224265, 89224265, 146945235, 170456466, 117062718, 83282040, 83282040, 83282040, 115173298, 83282040, 83282040, 83282040, 117062718, 81646554, 50389164, 104075354, 181985068, 153366296, 184714366],[3103504, 3103504, 3103504, 3103504, 3103504, 3103504, 4464469, 4464469, 2623556, 2231772, 3353141, 4797861, 4797861, 4797861, 3406077, 4797861, 4797861, 4797861, 3353141, 4895194, 8052388, 3792200, 2092440, 2516557, 2059455]⟩]
+quote90 12055 51512460826 7076422806 162228344 1623394 109372908 2472482 [rt0,rt0,rt6,rt465,rt325,rt308,rt410,rt572,rt0,rt2,rt841,rt2,rt0,rt0,rt842,rt1,rt1,rt843,rt0,rt844,rt241,rt242,rt321,rt149,rt150] [rt11,rt11,rt11,rt11,rt11,rt11,rt664,rt664,rt775,rt775,rt385,rt155,rt155,rt155,rt385,rt155,rt155,rt155,rt385,rt155,rt0,rt350,rt350,rt149,rt150],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt6,rt382,rt2,rt136,rt137,rt138,rt191,rt326,rt2,rt776,rt513,rt0,(186477215,1396743),rt0,rt514,rt1,rt3,rt577,rt0,rt515,rt99,rt100,rt151,rt57,rt58] [rt11,rt11,rt11,rt11,rt11,rt11,rt18,rt18,rt386,rt386,rt194,rt21,rt21,rt21,rt194,rt21,rt21,rt21,rt194,rt21,rt1,rt166,rt166,rt57,rt58],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt6,rt2,rt225,rt136,rt137,rt138,rt191,rt326,rt1,rt2,rt513,rt2,rt0,rt0,rt514,rt2,rt665,rt3,rt0,rt515,rt99,rt100,rt151,rt57,rt58] [rt11,rt11,rt11,rt11,rt11,rt11,rt18,rt18,rt386,rt386,rt194,rt21,rt21,rt21,rt194,rt21,rt21,rt21,rt194,rt21,rt1,rt166,rt166,rt57,rt58],
+quote90 12055 77542600340 5715895589 119208089 2256715 0 0 [rt2,rt0,rt2,rt0,rt0,rt309,rt1,rt36,rt1,rt0,rt181,rt0,rt2,rt1,rt2,rt3,rt466,(164555304,1596821),rt2,rt174,rt578,rt579,rt114,rt43,rt516] [rt5,rt5,rt5,rt5,rt5,rt5,rt666,rt666,rt73,rt73,rt467,rt34,rt34,rt34,rt467,rt34,rt34,rt34,rt467,rt34,rt1,rt105,rt105,rt43,rt516],
+quote90 12055 77542600340 5920516119 96404311 2820451 0 0 [rt2,rt1,rt3,rt0,rt0,rt49,rt0,rt36,rt2,rt0,rt181,rt6,rt0,rt0,rt0,rt1,rt466,rt387,rt2,rt174,rt115,rt116,rt114,rt43,rt94] [rt5,rt5,rt5,rt5,rt5,rt5,rt144,rt144,rt73,rt73,rt84,rt27,rt27,rt27,rt84,rt27,rt27,rt27,rt84,rt27,rt413,rt105,rt105,rt43,rt94],
+quote90 12055 77542600340 5686091317 96404311 2820451 0 0 [rt2,(247659351,1007900),rt6,rt2,rt126,rt49,rt53,rt36,rt3,rt2,rt181,rt0,rt2,rt2,rt517,rt0,rt0,rt387,rt0,rt174,rt115,rt116,rt114,rt43,rt94] [rt5,rt5,rt5,rt5,rt5,rt5,rt144,rt144,rt73,rt3,rt84,rt27,rt27,rt27,rt84,rt27,rt27,rt27,rt84,rt27,rt413,rt105,rt105,rt43,rt94],
+quote90 12055 77542600340 6025062481 96404311 2820451 0 0 [rt2,rt3,rt0,rt0,rt3,rt49,rt53,rt36,rt0,rt2,rt181,rt3,rt0,rt0,rt517,rt0,rt0,rt387,rt2,rt174,rt115,rt116,rt114,rt43,rt94] [rt5,rt5,rt5,rt5,rt5,rt5,rt144,rt144,rt73,rt73,rt84,rt27,rt27,rt27,rt84,rt27,rt27,rt27,rt84,rt27,rt0,rt105,rt105,rt43,rt94],
+quote90 12055 77542600340 5545853952 96404311 2820451 0 0 [rt0,rt0,rt966,rt250,rt0,rt49,rt53,rt36,rt0,rt6,rt181,rt0,rt2,rt1,rt517,rt0,rt466,rt387,rt1,rt174,rt115,rt116,rt114,rt43,rt94] [rt5,rt5,rt5,rt5,rt5,rt5,rt144,rt144,rt73,rt73,rt84,rt27,rt27,rt27,rt84,rt27,rt27,rt27,rt84,rt27,rt0,rt105,rt105,rt43,rt94],
+quote90 12055 77542600340 6087537359 102139133 2654208 0 0 [rt0,rt3,rt0,rt0,rt2,rt12,rt1,rt36,rt1,rt3,rt181,rt3,rt2,rt12,rt16,rt0,rt3,rt1,rt2,rt174,rt580,rt581,rt114,rt43,rt518] [rt5,rt5,rt5,rt5,rt5,rt5,rt667,rt667,rt73,rt73,rt519,rt34,rt34,rt34,rt519,rt34,rt34,rt34,rt519,rt34,rt0,rt105,rt105,rt43,rt518],
+quote90 12055 78220890194 5427311731 137329917 1942717 0 0 [rt0,rt1,rt0,rt0,rt0,(172057042,1516176),rt1,rt773,rt1,rt6,(125200247,2141665),rt12,rt2,rt0,(219100452,1169174),rt2,rt1,rt1,rt3,(64576939,4277420),(49332943,5640967),(87472965,3120156),(162239857,1623263),rt668,rt669] [rt140,rt140,rt140,rt140,rt140,rt140,rt846,rt846,rt847,rt847,rt670,rt328,rt328,rt328,rt670,rt328,rt328,rt328,rt670,rt328,rt2,rt967,rt967,rt668,rt669],
+quote90 5328 118626852359 70490037 207390180 1235302 0 0 [rt0,rt0,rt0,rt41,rt6,rt3,rt6,rt0,rt3,rt41,(201780407,1269996),rt1,rt2,rt0,rt6,rt0,rt2,rt1,rt0,(104076180,2598773),rt671,rt672,rt848,rt520,rt521] [rt175,rt175,rt175,rt175,rt175,rt0,rt849,rt849,rt1,rt2,rt777,rt329,rt329,rt329,rt777,rt329,rt329,rt329,rt777,rt329,rt0,rt968,rt968,rt520,rt521],
+quote90 12055 77542600340 5872977722 126274145 2121046 0 0 [rt0,rt0,rt1,rt2,rt1,rt411,rt53,rt36,rt1,rt0,rt181,rt0,rt2,rt0,rt3,rt2,rt1,(170658030,1527763),rt0,rt174,rt582,rt583,rt114,rt43,rt522] [rt5,rt5,rt5,rt5,rt5,rt5,rt673,rt673,rt73,rt73,rt468,rt34,rt34,rt34,rt468,rt34,rt34,rt34,rt468,rt34,(195716502,1320219),rt105,rt105,rt43,rt522],
+quote90 12055 77542600340 6087537359 96404311 2820451 0 0 [rt0,rt1,rt2,rt250,rt2,rt49,rt53,rt36,rt2,rt2,rt181,rt1,rt2,rt2,rt517,rt0,rt3,rt387,rt0,rt174,rt115,rt116,rt114,rt43,rt94] [rt5,rt5,rt5,rt5,rt5,rt5,rt144,rt144,rt73,rt73,rt84,rt27,rt27,rt27,rt84,rt27,rt27,rt27,rt84,rt27,rt0,rt105,rt105,rt43,rt94],
+quote90 12055 77542600340 6087537359 112063768 2408324 0 0 [rt32,rt3,rt12,rt1,rt12,(145957181,1812801),rt1,rt36,rt0,rt3,rt181,rt2,rt1,rt2,rt0,rt3,rt0,rt3,rt2,rt174,(44883802,6213562),(85732776,3188021),rt114,rt43,rt969] [rt5,rt5,rt5,rt5,rt5,rt5,(68055696,4052870),(68055696,4052870),rt73,rt73,(94261684,2885026),rt34,rt34,rt34,(94261684,2885026),rt34,rt34,rt34,(94261684,2885026),rt34,rt1,rt105,rt105,rt43,rt969]]
 private theorem success : checkAll pk1_14_14_10_0 lg mn introIndices startCap tickets = true := by decide +kernel
-private theorem amount : price pk1_14_14_10_0 lg mn ≤ 97949047861580351 := by decide +kernel
-theorem cert : Cert pk1_14_14_10_0 ![5000000000000,1490000000000,0,0] 97949047861580351 := approve _ lg mn tickets _ success amount
-theorem total : totalFee pk1_14_14_10_0 97949047861580351 ≤ 100294902064436905 := by decide +kernel
+private theorem amount : price pk1_14_14_10_0 lg mn ≤ 79194309650275699 := by decide +kernel
+theorem cert : Cert pk1_14_14_10_0 vx1 79194309650275699 := approve _ lg mn tickets _ success amount
+theorem total : totalFee pk1_14_14_10_0 79194309650275699 ≤ 82056932612996131 := by decide +kernel
 end pk1_14_14_10_0_v
 
 namespace pk1_14_14_12_0_v
-private def lg : Ledger := ⟨![5000000000000,1490000000000,0,0],![282976484236,0,0,526367802],fun i => ([![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,118066090],
-![0,0,0,0],
-![186496672009,7072518976,3278319253,0],
-![0,86424095444,0,0],
-![0,0,0,0],
-![0,0,0,1506993074],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,2977738146,1106560808,193665666],
-![0,0,0,0],
-![729768195346,1417596540448,20612362511,1315613008],
-![9834383786842,0,127440378777,0],
-![9231645430688,0,0,0],
-![30409172441609,0,0,0],
-![39177481296660,0,0,0]] : List Vec).getD i (fun _ => 0)⟩
+private def lg : Ledger := ⟨vx1,vx5,fun i => ([vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+![0,4066581045,0,171145470],
+vx0,
+![67664035122,5495329965,4850705413,0],
+vx0,
+![0,120736496133,0,0],
+![0,0,0,2132751588],
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+![3168467879911,731853613047,122165458278,184209743],
+![16907999857001,0,0,0],
+vx0,
+![16982449788805,576334738167,0,0],
+vx60] : List Vec).getD i (fun _ => 0)⟩
 private def mn : Menu
-  | none => ![1562162001846,110919900571,28942583699,396754988]
+  | none => vx2
   | some i => match i.val with
-    | 1 => ![379918035610,99763694090,12983544709,451680112]
-    | 3 => ![375235373555,99919360688,12948702213,457173642]
-    | 4 => ![375235373555,99919360688,12948702213,457173642]
-    | 5 => ![1059475219846,96882564871,16262973480,603508577]
-    | 7 => ![1229270945606,97554212014,16962410579,573715452]
-    | 9 => ![1068396928406,96833997521,16399923385,597508701]
-    | 10 => ![1390513511819,97964581339,17282714070,562571435]
-    | 12 => ![1083368437106,109493638151,16629737170,587787605]
-    | 13 => ![1184513961296,99161312194,20981328435,531950155]
-    | 15 => ![4407039337586,98153980982,17430553551,557427644]
-    | 16 => ![5427371179779,170721665517,62438204232,359421905]
-    | 17 => ![3579021542061,96932524446,16477161020,594241561]
-    | 18 => ![3479387722645,96672351097,16246908160,604320589]
+    | 1 => ![635935335964,51513251478,12004901819,249721277]
+    | 3 => ![585363813149,51513487354,11046669243,249721354]
+    | 4 => ![585363813149,51513487354,11046669243,249721354]
+    | 5 => vx61
+    | 7 => vx2
+    | 9 => vx2
+    | 10 => vx2
+    | 12 => ![1032521344331,87647904617,15947329086,488401234]
+    | 13 => vx2
+    | 15 => ![1624163858967,87874619712,15814348403,482124979]
+    | 16 => ![1997651909951,133728493577,34486940132,409996364]
+    | 17 => vx62
+    | 18 => vx2
     | _ => fun _ => 0
 private def tickets : List Ticket := [
-⟨50956,99762904992,12982536564,127574842,3058623,88188923,4516796,[64694519, 64811728, 64811728, 64811728, 64811728, 64811728, 73917747, 73917747, 83045662, 83045662, 89350850, 50346275, 50346275, 50346275, 94545667, 50346275, 50346275, 50346275, 94713540, 50197709, 38966569, 100018779, 171420778, 151988213, 183771572],[6229600, 6217559, 6217559, 6217559, 6217559, 6217559, 5426919, 5426919, 4811929, 4811929, 4458071, 8059150, 8059150, 8059150, 4195523, 8059150, 8059150, 8059150, 4187167, 8082574, 10470719, 3962754, 2220118, 2539521, 2070849]⟩,
-⟨50956,99918567348,12947694059,126002473,3102676,87101988,4571730,[64353915, 64353915, 64353915, 64353915, 64353915, 64353915, 73395611, 73395611, 82587849, 82587849, 89159407, 50238403, 50238403, 50238403, 94191405, 50238403, 50238403, 50238403, 94191405, 50097009, 38851026, 99977745, 171384672, 151974273, 183762035],[6264590, 6264590, 6264590, 6264590, 6264590, 6264590, 5468510, 5468510, 4839175, 4839175, 4467747, 8076158, 8076158, 8076158, 4213428, 8076158, 8076158, 8076158, 4213428, 8099031, 10503302, 3964490, 2220554, 2539754, 2070964]⟩,
-⟨50956,99918567348,12947694059,126002473,3102676,87101988,4571730,[64353915, 64353915, 64353915, 64353915, 64353915, 64353915, 73395611, 73395611, 82587849, 82587849, 89159407, 50238403, 50238403, 50238403, 94191405, 50238403, 50238403, 50238403, 94191405, 50097009, 38851026, 99977745, 171384672, 151974273, 183762035],[6264590, 6264590, 6264590, 6264590, 6264590, 6264590, 5468510, 5468510, 4839175, 4839175, 4467747, 8076158, 8076158, 8076158, 4213428, 8076158, 8076158, 8076158, 4213428, 8099031, 10503302, 3964490, 2220554, 2539754, 2070964]⟩,
-⟨51339,96881648534,14510592152,0,0,0,0,[103585750, 103585750, 103585750, 103585750, 103585750, 103585750, 94552116, 94552116, 121819684, 121819684, 107369688, 60499304, 60499304, 60499304, 113612112, 60499304, 60499304, 60499304, 120045605, 59675827, 48752403, 103494081, 174819150, 153168829, 184579272],[3811871, 3811871, 3811871, 3811871, 3811871, 3811871, 4195197, 4195197, 3219865, 3219865, 3677583, 6676493, 6676493, 6676493, 3460394, 6676493, 6676493, 6676493, 3269569, 6771493, 8331956, 3815748, 2179046, 2519848, 2061087]⟩,
-⟨50434,97553428694,13621540216,0,0,0,0,[108040765, 108040765, 108040765, 108040765, 108040765, 108040765, 98618612, 98618612, 128921779, 128921779, 111212751, 62664745, 62664745, 62664745, 117678608, 62664745, 62664745, 62664745, 124112101, 61697322, 52942202, 104982030, 175543955, 153674309, 184925088],[3654234, 3654234, 3654234, 3654234, 3654234, 3654234, 4021981, 4021981, 3020886, 3020886, 3543873, 6438116, 6438116, 6438116, 3335886, 6438116, 6438116, 6438116, 3155639, 6538285, 7654793, 3760655, 2170286, 2511425, 2056908]⟩,
-⟨53259,96832785519,15861795948,0,0,0,0,[104458044, 104458044, 104458044, 104458044, 104458044, 104458044, 95348338, 95348338, 122691978, 122691978, 108122162, 60923298, 60923298, 60923298, 114408334, 60923298, 60923298, 60923298, 120841827, 60071636, 48972554, 103572265, 174961067, 153195389, 184597442],[3778885, 3778885, 3778885, 3778885, 3778885, 3778885, 4160314, 4160314, 3195426, 3195426, 3651402, 6627580, 6627580, 6627580, 3432692, 6627580, 6627580, 6627580, 3247262, 6725831, 8293819, 3812441, 2177331, 2519405, 2060868]⟩,
-⟨49792,97963792619,13758128838,0,0,0,0,[110080914, 110080914, 110080914, 110080914, 110080914, 110080914, 100480842, 100480842, 130961928, 130961928, 112972659, 63656396, 63656396, 63656396, 119540837, 63656396, 63656396, 63656396, 125974330, 62623054, 56920948, 106395026, 175875876, 154154326, 185253484],[3583253, 3583253, 3583253, 3583253, 3583253, 3583253, 3943209, 3943209, 2974775, 2974775, 3482642, 6336245, 6336245, 6336245, 3283712, 6336245, 6336245, 6336245, 3103465, 6442399, 7108751, 3711493, 2166274, 2503426, 2052939]⟩,
-⟨56174,109492857808,16628685079,0,0,0,0,[105921824, 105921824, 105921824, 105921824, 105921824, 105921824, 96684463, 96684463, 124155758, 124155758, 109384873, 61634795, 61634795, 61634795, 115744459, 61634795, 61634795, 61634795, 122177952, 60735837, 49341984, 103703463, 175199216, 153239959, 184627934],[3727957, 3727957, 3727957, 3727957, 3727957, 3727957, 4103796, 4103796, 3154415, 3154415, 3607470, 6545499, 6545499, 6545499, 3390075, 6545499, 6545499, 6545499, 3209828, 6649206, 8229823, 3806891, 2174452, 2518663, 2060499]⟩,
-⟨60565,99160527704,20980264733,0,0,0,0,[115810891, 115810891, 115810891, 115810891, 115810891, 115810891, 109302485, 109302485, 134044825, 134044825, 133294715, 75107214, 75107214, 75107214, 141044408, 75107214, 75107214, 75107214, 146945235, 73312691, 51837799, 104589817, 179708637, 153541068, 184833933],[3388213, 3388213, 3388213, 3388213, 3388213, 3388213, 3610336, 3610336, 2907031, 2907031, 2923514, 5335778, 5335778, 5335778, 2753221, 5335778, 5335778, 5335778, 2623556, 5475115, 7823991, 3774301, 2119953, 2513645, 2058009]⟩,
-⟨42118,98153200185,8009802832,0,0,0,0,[111022565, 111022565, 111022565, 111022565, 111022565, 111022565, 101340372, 101340372, 131903579, 131903579, 113784963, 64114103, 64114103, 64114103, 115173298, 64114103, 64114103, 64114103, 126833861, 63050335, 131355278, 132829344, 176029077, 163134487, 188741870],[3550490, 3550490, 3550490, 3550490, 3550490, 3550490, 3906851, 3906851, 2954083, 2954083, 3454380, 6289225, 6289225, 6289225, 3406077, 6289225, 6289225, 6289225, 3079383, 6398505, 2966131, 2933740, 2164423, 2353783, 2010779]⟩,
-⟨0,170720868868,0,0,0,0,0,[202924353, 202924353, 202924353, 170456466, 202924353, 170456466, 250671239, 202924353, 202924353, 202924353, 146945235, 203456676, 203456676, 202924353, 129133695, 203456676, 203456676, 203456676, 146945235, 170456466, 156532497, 141770683, 222669130, 166172002, 193475190],[1839373, 1839373, 1839373, 2231772, 1839373, 2231772, 1445925, 1839373, 1839373, 1839373, 2623556, 1834987, 1834987, 1839373, 3014949, 1834987, 1834987, 1834987, 2623556, 2231772, 2463797, 2737262, 1676670, 2303167, 1953573]⟩,
-⟨46734,96931739765,11643725614,0,0,0,0,[104950001, 104950001, 104950001, 104950001, 104950001, 104950001, 95797392, 95797392, 125831015, 125831015, 108546542, 61162423, 61162423, 61162423, 114857388, 61162423, 61162423, 61162423, 115173298, 60294865, 110923515, 125573287, 175041106, 160669488, 187682544],[3761769, 3761769, 3761769, 3761769, 3761769, 3761769, 4141319, 4141319, 3107480, 3107480, 3636637, 6599993, 6599993, 6599993, 3417068, 6599993, 6599993, 6599993, 3406077, 6700078, 3553937, 3114701, 2176363, 2394859, 2023582]⟩,
-⟨44896,96671567401,10539585887,0,0,0,0,[103483424, 103483424, 103483424, 103483424, 103483424, 103483424, 94458714, 94458714, 124364438, 124364438, 107281418, 60449567, 60449567, 60449567, 113518710, 60449567, 60449567, 60449567, 119952203, 59629396, 108464999, 124700179, 174802502, 160372879, 187426708],[3816199, 3816199, 3816199, 3816199, 3816199, 3816199, 4199918, 4199918, 3148569, 3148569, 3680654, 6682231, 6682231, 6682231, 3463644, 6682231, 6682231, 6682231, 3272186, 6776850, 3639474, 3139162, 2179247, 2399802, 2026674]⟩,
-⟨73618,110919113041,28941442683,0,0,0,0,[152733856, 152733856, 152733856, 152733856, 152733856, 152733856, 141167312, 141167312, 170967790, 170967790, 137610340, 99755064, 99755064, 99755064, 129133695, 99755064, 99755064, 99755064, 146945235, 96322100, 61156460, 107899210, 187958642, 154665321, 185603074],[2527096, 2527096, 2527096, 2527096, 2527096, 2527096, 2750521, 2750521, 2225592, 2225592, 2828682, 3973909, 3973909, 3973909, 3014949, 3973909, 3973909, 3973909, 2623556, 4119124, 6600681, 3659159, 2020245, 2494911, 2048714]⟩]
+quote90 12055 51512460826 7076422806 162228344 1623394 109372908 2472482 [rt1,rt0,(306786480,793718),rt0,rt2,rt463,rt1,rt407,rt0,rt0,rt855,rt1,rt856,rt1,rt857,rt2,(139635272,1908001),rt858,rt1,rt859,rt241,rt242,rt321,rt149,rt150] [rt10,rt10,rt10,rt10,rt10,rt10,rt741,rt741,(91266495,2988765),(91266495,2988765),rt388,rt156,rt156,rt156,rt388,rt156,rt156,rt156,rt388,rt156,rt3,rt350,rt350,rt149,rt150],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt2,rt2,rt584,rt0,rt373,rt1,rt383,rt202,rt2,rt2,rt523,rt0,rt524,rt3,rt676,rt3,rt525,rt526,rt1,rt527,rt99,rt100,rt151,rt57,rt58] [rt10,rt10,rt10,rt10,rt10,rt10,rt741,rt741,rt971,rt971,rt195,rt63,rt63,rt63,rt195,rt63,rt63,rt63,rt195,rt63,rt3,rt166,rt166,rt57,rt58],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt2,rt0,rt2,rt0,rt2,rt208,rt0,rt202,rt1,rt2,rt523,rt2,rt524,rt2,rt3,rt0,rt525,rt526,rt3,rt527,rt99,rt100,rt151,rt57,rt58] [rt10,rt10,rt10,rt10,rt10,rt10,rt741,rt741,rt971,rt971,rt195,rt63,rt63,rt63,rt195,rt63,rt63,rt63,rt195,rt63,rt0,rt166,rt166,rt57,rt58],
+quote90 12055 87647116147 5261728299 142671045 1862286 0 0 [rt0,rt0,rt0,rt3,rt2,rt0,rt1,rt33,rt2,rt0,rt627,rt1,(194303339,1331924),rt2,rt0,rt1,rt790,rt1,rt1,rt563,rt763,rt764,rt133,rt42,rt502] [rt4,rt4,rt4,rt4,rt4,rt4,rt300,rt300,(117960109,2280676),(117960109,2280676),rt742,rt67,rt67,rt67,rt742,rt67,rt67,rt67,rt742,rt67,rt1,rt82,rt82,rt42,rt502],
+quote90 12055 87647116147 5491487033 138593452 1923690 0 0 [rt2,rt0,rt1,rt3,rt0,rt70,rt0,rt33,rt0,rt2,rt627,rt0,rt791,rt1,rt3,rt0,rt790,rt628,rt0,rt563,rt111,rt112,rt133,rt42,rt61] [rt4,rt4,rt4,rt4,rt4,rt4,rt300,rt300,rt365,rt365,rt240,rt67,rt67,rt67,rt240,rt67,rt67,rt67,rt240,rt67,rt1,rt82,rt82,rt42,rt61],
+quote90 12055 87647116147 5228262489 138593452 1923690 0 0 [rt0,rt1,rt0,rt0,rt0,rt70,rt1,rt33,rt1,rt0,rt627,rt12,rt791,rt0,rt0,rt2,rt790,rt628,rt3,rt563,rt111,rt112,rt133,rt42,rt61] [rt4,rt4,rt4,rt4,rt4,rt4,rt300,rt300,rt365,rt365,rt240,rt67,rt67,rt67,rt240,rt67,rt67,rt67,rt240,rt67,rt460,rt82,rt82,rt42,rt61],
+quote90 12055 87647116147 5608877208 138593452 1923690 0 0 [rt0,rt0,rt6,rt1,rt3,rt70,rt0,rt33,rt2,rt3,rt627,rt0,rt791,rt2,rt0,rt1,rt1,rt628,rt1,rt563,rt111,rt112,rt133,rt42,rt61] [rt4,rt4,rt4,rt4,rt4,rt4,rt300,rt300,rt365,rt365,rt240,rt67,rt67,rt67,rt240,rt67,rt67,rt67,rt240,rt67,rt0,rt82,rt82,rt42,rt61],
+quote90 12055 87647116147 5070796571 138593452 1923690 0 0 [rt1,rt0,rt2,rt0,rt0,rt0,rt0,rt409,rt0,rt1,(106112389,2550224),rt1,rt791,rt2,rt0,rt0,rt3,rt628,rt1,(54731623,5070673),rt111,rt112,(161906488,1627070),rt42,rt61] [rt4,rt4,rt4,rt4,rt4,rt4,(83933252,3261413),(83933252,3261413),rt365,rt365,rt240,rt629,rt629,rt629,rt240,rt629,rt629,rt629,rt240,rt629,rt0,rt735,rt735,rt42,rt61],
+quote90 12055 87647116147 5679027299 138593452 1923690 0 0 [rt2,rt2,rt0,rt0,rt0,rt12,rt3,rt33,rt3,rt16,rt627,rt3,rt0,rt3,rt1,rt0,rt3,rt628,rt1,rt563,rt111,rt112,rt133,rt42,rt61] [rt4,rt4,rt4,rt4,rt4,rt4,rt300,rt300,rt365,rt365,rt240,rt67,rt67,rt67,rt32,rt67,rt67,rt67,rt240,rt67,rt0,rt82,rt82,rt42,rt61],
+quote90 12055 87873830457 4963398278 145085694 1825924 0 0 [rt0,rt0,rt2,rt1,rt1,(181774050,1435696),rt2,rt766,rt2,rt2,(105433916,2566400),rt1,(196809975,1311163),rt0,(184509373,1413041),rt3,(149746730,1765930),rt3,rt1,(54381674,5104927),rt807,rt808,(161755887,1628790),rt659,rt660] [rt135,rt135,rt135,rt135,rt135,rt135,(83233354,3289958),(83233354,3289958),(123742769,2169649),(123742769,2169649),(108763382,2487015),rt630,rt630,rt630,(108763382,2487015),rt630,rt630,rt630,(108763382,2487015),rt630,rt1,rt972,rt972,rt659,rt660],
+quote90 0 133727702391 0 202924386 1260521 0 0 [rt0,rt2,rt32,rt1,rt0,rt0,rt0,rt0,rt2,rt3,rt0,rt0,rt3,rt1,rt0,rt2,rt1,rt2,rt0,(103520073,2614177),rt767,rt768,rt830,rt503,rt504] [rt180,rt180,rt180,rt180,rt0,rt180,(181510152,1437882),(181510152,1437882),rt0,rt3,rt1,rt631,rt631,rt631,rt3,rt631,rt631,rt631,rt0,rt631,(229692955,1109357),rt737,rt737,rt503,rt504],
+quote90 12055 87647116147 5438108411 142671045 1862286 0 0 [rt0,rt3,rt2,rt0,rt3,rt0,rt1,rt33,rt1,rt0,rt627,rt6,(194303339,1331924),rt0,(182159402,1432504),rt0,rt790,rt1,rt1,rt563,rt770,rt771,rt133,rt42,rt505] [rt4,rt4,rt4,rt4,rt4,rt4,rt300,rt300,(115388273,2330055),(115388273,2330055),rt742,rt67,rt67,rt67,rt742,rt67,rt67,rt67,rt742,rt67,(195202889,1324473),rt82,rt82,rt42,rt505],
+quote90 12055 87647116147 5679027299 138593452 1923690 0 0 [rt1,rt0,rt6,rt2,rt0,rt3,rt0,rt33,rt3,rt2,rt627,rt0,rt791,rt1,(182159402,1432504),rt1,rt3,rt628,(201998529,1268189),rt563,rt111,rt112,rt133,rt42,rt61] [rt4,rt4,rt4,rt4,rt4,rt4,rt300,rt300,rt365,rt365,rt240,rt67,rt67,rt67,rt240,rt67,rt67,rt67,rt240,rt67,rt1,rt82,rt82,rt42,rt61],
+quote90 12055 87647116147 5679027299 138593452 1923690 0 0 [rt3,rt3,rt3,rt2,rt16,rt1,rt1,rt16,rt3,rt2,rt32,rt0,rt3,rt6,rt1,rt0,rt790,rt628,rt3,rt563,rt111,rt112,rt133,rt42,rt61] [rt4,rt4,rt4,rt4,rt4,rt4,rt300,rt300,rt365,rt365,rt240,rt67,rt67,rt67,rt240,rt67,rt67,rt67,rt240,rt67,rt1,rt82,rt82,rt42,rt61]]
 private theorem success : checkAll pk1_14_14_12_0 lg mn introIndices startCap tickets = true := by decide +kernel
-private theorem amount : price pk1_14_14_12_0 lg mn ≤ 106688614556985986 := by decide +kernel
-theorem cert : Cert pk1_14_14_12_0 ![5000000000000,1490000000000,0,0] 106688614556985986 := approve _ lg mn tickets _ success amount
-theorem total : totalFee pk1_14_14_12_0 106688614556985986 ≤ 109140523928979164 := by decide +kernel
+private theorem amount : price pk1_14_14_12_0 lg mn ≤ 85873597981802877 := by decide +kernel
+theorem cert : Cert pk1_14_14_12_0 vx1 85873597981802877 := approve _ lg mn tickets _ success amount
+theorem total : totalFee pk1_14_14_12_0 85873597981802877 ≤ 88846418152268213 := by decide +kernel
 end pk1_14_14_12_0_v
 
 namespace pk1_14_14_8_0_v
-private def lg : Ledger := ⟨![5000000000000,1490000000000,0,0],![282976484236,0,0,526367802],fun i => ([![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![92809644018,15307907367,0,121709384],
-![0,0,0,0],
-![181688158005,0,4976667865,0],
-![0,0,0,0],
-![0,1074875448,0,0],
-![0,70008050008,0,1251116501],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,7605254708,0,0],
-![0,0,0,352394588],
-![641767065332,276303478903,20020574706,1409117365],
-![9834383786842,1143771326582,127440378777,0],
-![9135902091166,0,0,0],
-![30504915781131,0,0,0],
-![39177481296661,0,0,0]] : List Vec).getD i (fun _ => 0)⟩
+private def lg : Ledger := ⟨vx1,vx67,fun i => ([vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx28,
+vx0,
+![247215720079,7194624433,6444316980,0],
+![0,0,1853243245,0],
+vx0,
+![0,89932129809,0,1556500787],
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+![2987500060239,743993768161,60869365539,648544704],
+![16907999857001,0,57849237928,0],
+![16982449788805,0,0,4133],
+vx44,
+![24282261553196,215265965476,0,0]] : List Vec).getD i (fun _ => 0)⟩
 private def mn : Menu
-  | none => ![1562162001845,110919896237,28942583802,396754988]
+  | none => vx23
   | some i => match i.val with
-    | 1 => ![379918035609,99763701166,12983544632,451680272]
-    | 3 => ![375235373988,99919378387,12948702211,457173575]
-    | 4 => ![375235373988,99919378387,12948702211,457173575]
-    | 5 => ![1059475219845,96882564869,16262973481,604828034]
-    | 7 => ![1229270945606,97554212014,16962410519,573715452]
-    | 9 => ![1068396928406,96833997519,16399923386,593865579]
-    | 10 => ![1390513511819,97964581339,17282714071,562571435]
-    | 12 => ![1083368437106,109493638151,16629737171,585289963]
-    | 13 => ![1184513961296,99161309408,20981328436,531950155]
-    | 15 => ![4407039337586,98153982000,17430553552,557427644]
-    | 16 => ![5558621640845,178196290703,60857994486,351638324]
-    | 17 => ![3579021542061,96932524446,16477161021,590598447]
-    | 18 => ![3479387722645,96672351097,16246908161,606287075]
+    | 1 => ![635935335965,51513251478,12004901818,249721277]
+    | 3 => ![585363812854,51513487352,11046669255,249721277]
+    | 4 => ![585363812854,51513487352,11046669255,249721277]
+    | 5 => ![1240277826965,87647904617,15551151903,488401234]
+    | 7 => vx23
+    | 9 => vx23
+    | 10 => vx23
+    | 12 => ![1032521344331,87647904617,15947328944,488401234]
+    | 13 => vx23
+    | 15 => ![1624163858967,87874625308,15814348402,482125347]
+    | 16 => ![1997651909951,122903807368,34486940131,409996364]
+    | 17 => ![1211761180967,87647904617,15551151903,488401234]
+    | 18 => vx23
     | _ => fun _ => 0
 private def tickets : List Ticket := [
-⟨50956,99762904992,12982536564,127574842,3058623,88188923,4516796,[64811728, 64811728, 64811728, 64811728, 64811728, 64811728, 63175389, 63175389, 91649605, 91649605, 78364166, 55604320, 55604320, 55604320, 78364166, 55604320, 55604320, 55604320, 78364166, 51908079, 38966569, 100018779, 171420778, 151988213, 183771572],[6217559, 6217559, 6217559, 6217559, 6217559, 6217559, 6385658, 6385658, 4341891, 4341891, 5110337, 7278243, 7278243, 7278243, 5110337, 7278243, 7278243, 7278243, 5110337, 7812910, 10470719, 3962754, 2220118, 2539521, 2070849]⟩,
-⟨50956,99918567348,12947694059,126002473,3102676,87101988,4571730,[64353915, 64353915, 64353915, 64353915, 64353915, 64353915, 62783940, 62783940, 91191792, 91191792, 77972717, 55472204, 55472204, 55472204, 77972717, 55472204, 55472204, 55472204, 77972717, 51807378, 38851026, 99977745, 171384672, 151974273, 183762035],[6264590, 6264590, 6264590, 6264590, 6264590, 6264590, 6425871, 6425871, 4365030, 4365030, 5137432, 7295250, 7295250, 7295250, 5137432, 7295250, 7295250, 7295250, 5137432, 7828787, 10503302, 3964490, 2220554, 2539754, 2070964]⟩,
-⟨50956,99918567348,12947694059,126002473,3102676,87101988,4571730,[64353915, 64353915, 64353915, 64353915, 64353915, 64353915, 62783940, 62783940, 91191792, 91191792, 77972717, 55472204, 55472204, 55472204, 77972717, 55472204, 55472204, 55472204, 77972717, 51807378, 38851026, 99977745, 171384672, 151974273, 183762035],[6264590, 6264590, 6264590, 6264590, 6264590, 6264590, 6425871, 6425871, 4365030, 4365030, 5137432, 7295250, 7295250, 7295250, 5137432, 7295250, 7295250, 7295250, 5137432, 7828787, 10503302, 3964490, 2220554, 2539754, 2070964]⟩,
-⟨51339,96881648534,14510592152,0,0,0,0,[103585750, 103585750, 103585750, 103585750, 103585750, 103585750, 94552099, 94552099, 130423627, 130423627, 111517543, 65757349, 65757349, 65757349, 111517543, 65757349, 65757349, 65757349, 111517543, 61386196, 48752403, 103494081, 174819150, 153168829, 184579272],[3811871, 3811871, 3811871, 3811871, 3811871, 3811871, 4195198, 4195198, 2986604, 2986604, 3533269, 6122763, 6122763, 6122763, 3533269, 6122763, 6122763, 6122763, 3533269, 6574178, 8331956, 3815748, 2179046, 2519848, 2061087]⟩,
-⟨50434,97553428694,13621540216,0,0,0,0,[108040765, 108040765, 108040765, 108040765, 108040765, 108040765, 98618595, 98618595, 139739286, 139739286, 120544320, 67922790, 67922790, 67922790, 125712144, 67922790, 67922790, 67922790, 125712144, 63407691, 52942202, 104982030, 175543955, 153674309, 184925088],[3654234, 3654234, 3654234, 3654234, 3654234, 3654234, 4021982, 4021982, 2781900, 2781900, 3255597, 5926084, 5926084, 5926084, 3110810, 5926084, 5926084, 5926084, 3110810, 6361794, 7654793, 3760655, 2170286, 2511425, 2056908]⟩,
-⟨53259,96832785519,15861795948,0,0,0,0,[104458044, 104458044, 104458044, 104458044, 104458044, 104458044, 95348321, 95348321, 131295921, 131295921, 112263390, 66181344, 66181344, 66181344, 112263390, 66181344, 66181344, 66181344, 112263390, 61782006, 48972554, 103572265, 174961067, 153195389, 184597442],[3778885, 3778885, 3778885, 3778885, 3778885, 3778885, 4160315, 4160315, 2967436, 2967436, 3507319, 6084253, 6084253, 6084253, 3507319, 6084253, 6084253, 6084253, 3507319, 6528799, 8293819, 3812441, 2177331, 2519405, 2060868]⟩,
-⟨49792,97963792619,13758128838,0,0,0,0,[110080914, 110080914, 110080914, 110080914, 110080914, 110080914, 100480824, 100480824, 141779435, 141779435, 122304229, 68914442, 68914442, 68914442, 115173298, 68914442, 68914442, 68914442, 129414940, 64333424, 56920948, 106395026, 175875876, 154154326, 185253484],[3583253, 3583253, 3583253, 3583253, 3583253, 3583253, 3943210, 3943210, 2737070, 2737070, 3206290, 5836016, 5836016, 5836016, 3406077, 5836016, 5836016, 5836016, 3008769, 6266695, 7108751, 3711493, 2166274, 2503426, 2052939]⟩,
-⟨56174,109492857808,16628685079,0,0,0,0,[105921824, 105921824, 105921824, 105921824, 105921824, 105921824, 96684445, 96684445, 132759701, 132759701, 113514982, 66892840, 66892840, 66892840, 113514982, 66892840, 66892840, 66892840, 113514982, 62446207, 49341984, 103703463, 175199216, 153239959, 184627934],[3727957, 3727957, 3727957, 3727957, 3727957, 3727957, 4103797, 4103797, 2935270, 2935270, 3463773, 6019631, 6019631, 6019631, 3463773, 6019631, 6019631, 6019631, 3463773, 6460566, 8229823, 3806891, 2174452, 2518663, 2060499]⟩,
-⟨60565,99160527704,20980264733,0,0,0,0,[115810891, 115810891, 115810891, 115810891, 115810891, 115810891, 106781762, 106781762, 142648768, 142648768, 121970539, 80365259, 80365259, 80365259, 121970539, 80365259, 80365259, 80365259, 121970539, 75023060, 51837799, 104589817, 179708637, 153541068, 184833933],[3388213, 3388213, 3388213, 3388213, 3388213, 3388213, 3698038, 3698038, 2717967, 2717967, 3215639, 4971824, 4971824, 4971824, 3215639, 4971824, 4971824, 4971824, 3215639, 5341603, 7823991, 3774301, 2119953, 2513645, 2058009]⟩,
-⟨42118,98153200185,8009802832,0,0,0,0,[111022565, 111022565, 111022565, 111022565, 111022565, 111022565, 101340355, 101340355, 142721087, 142721087, 123116532, 69372148, 69372148, 69372148, 130274470, 69372148, 69372148, 69372148, 115173298, 64760705, 131355278, 132829344, 176029077, 163134487, 188741870],[3550490, 3550490, 3550490, 3550490, 3550490, 3550490, 3906851, 3906851, 2716378, 2716378, 3183531, 5794444, 5794444, 5794444, 2989881, 5794444, 5794444, 5794444, 3406077, 6222800, 2966131, 2933740, 2164423, 2353783, 2010779]⟩,
-⟨0,178195494461,0,0,0,0,0,[169978925, 250671239, 250671239, 202924353, 170456466, 250671239, 170456466, 250671239, 129133695, 146945235, 202924353, 170456466, 202924353, 203822431, 170456466, 203822431, 203822431, 203822431, 250671239, 190273541, 159771168, 142920852, 221031607, 166562733, 193742503],[2239730, 1445925, 1445925, 1839373, 2231772, 1445925, 2231772, 1445925, 3014949, 2623556, 1839373, 2231772, 1839373, 1831973, 2231772, 1831973, 1831973, 1831973, 1445925, 1992268, 2409829, 2711988, 1690164, 2296656, 1950343]⟩,
-⟨46734,96931739765,11643725614,0,0,0,0,[104950001, 104950001, 104950001, 104950001, 104950001, 104950001, 95797374, 95797374, 136648522, 136648522, 117878111, 66420468, 66420468, 66420468, 124731490, 66420468, 66420468, 66420468, 124731490, 62005235, 110923515, 125573287, 175041106, 160669488, 187682544],[3761769, 3761769, 3761769, 3761769, 3761769, 3761769, 4141320, 4141320, 2849817, 2849817, 3330296, 6062534, 6062534, 6062534, 3138285, 6062534, 6062534, 6062534, 3138285, 6505867, 3553937, 3114701, 2176363, 2394859, 2023582]⟩,
-⟨44896,96671567401,10539585887,0,0,0,0,[103483424, 103483424, 103483424, 103483424, 103483424, 103483424, 93813385, 94458697, 135181945, 135181945, 116612987, 65707612, 65707612, 65707612, 123392812, 65707612, 65707612, 65707612, 123392812, 61339765, 108464999, 124700179, 174802502, 160372879, 187426708],[3816199, 3816199, 3816199, 3816199, 3816199, 3816199, 4232533, 4199919, 2882044, 2882044, 3365741, 6127280, 6127280, 6127280, 3175791, 6127280, 6127280, 6127280, 3175791, 6579535, 3639474, 3139162, 2179247, 2399802, 2026674]⟩,
-⟨73618,110919113041,28941442683,0,0,0,0,[152733856, 152733856, 152733856, 152733856, 152733856, 152733856, 138352409, 138352409, 146945235, 170456466, 136699354, 105013110, 105013110, 105013110, 146945235, 105013110, 105013110, 105013110, 129133695, 98032469, 61156460, 107899210, 187958642, 154665321, 185603074],[2527096, 2527096, 2527096, 2527096, 2527096, 2527096, 2812376, 2812376, 2623556, 2231772, 2848700, 3759573, 3759573, 3759573, 2623556, 3759573, 3759573, 3759573, 3014949, 4046775, 6600681, 3659159, 2020245, 2494911, 2048714]⟩]
+quote90 12055 51512460826 7076422806 162228344 1623394 109372908 2472482 [rt2,rt1,rt6,rt3,rt2,rt3,rt0,rt407,rt0,rt0,rt841,rt0,rt0,rt2,rt842,rt0,(164612481,1596168),rt843,rt0,rt844,rt241,rt242,rt321,rt149,rt150] [rt10,rt10,rt10,rt10,rt10,rt10,rt424,rt424,(107587547,2515051),(107587547,2515051),rt385,rt155,rt155,rt155,rt385,rt155,rt155,rt155,rt385,rt155,rt845,rt350,rt350,rt149,rt150],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt6,rt381,rt6,rt3,rt373,rt208,rt383,rt202,rt1,rt776,rt513,rt0,rt1,rt0,rt514,rt3,rt665,rt577,rt2,rt515,rt99,rt100,rt151,rt57,rt58] [rt10,rt10,rt10,rt10,rt10,rt10,rt228,rt228,rt973,rt973,rt194,rt21,rt21,rt21,rt194,rt21,rt21,rt21,rt194,rt21,rt496,rt166,rt166,rt57,rt58],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt2,rt0,rt2,rt0,rt3,rt208,rt1,rt202,rt0,rt2,rt513,rt2,rt1,rt0,rt514,rt1,rt1,rt577,rt1,rt515,rt99,rt100,rt151,rt57,rt58] [rt10,rt10,rt10,rt10,rt10,rt10,rt228,rt228,rt973,rt973,rt194,rt21,rt21,rt21,rt194,rt21,rt21,rt21,rt194,rt21,rt3,rt166,rt166,rt57,rt58],
+quote90 12055 87647116147 5261728299 142671045 1862286 0 0 [rt0,rt0,rt6,rt2,rt0,rt70,rt3,rt33,rt3,rt0,rt632,rt2,rt2,rt0,rt2,rt0,(172816716,1509884),(172607177,1511619),(236125804,1073030),rt564,rt763,rt764,rt133,rt42,rt502] [rt4,rt4,rt4,rt4,rt4,rt4,rt229,rt229,rt3,(134281160,1988628),(102725921,2637198),rt22,rt22,rt22,(102725921,2637198),rt22,rt22,rt22,(102725921,2637198),rt22,rt0,rt82,rt82,rt42,rt502],
+quote90 12055 87647116147 5491487033 138593452 1923690 0 0 [rt1,rt0,rt3,rt3,rt0,rt70,rt0,rt33,rt2,rt0,rt632,rt1,rt0,rt0,rt2,rt0,(172816716,1509884),rt3,(236125804,1073030),rt564,rt111,rt112,rt133,rt42,rt61] [rt4,rt4,rt4,rt4,rt4,rt4,rt45,rt45,rt366,rt366,rt220,rt22,rt22,rt22,rt220,rt22,rt22,rt22,rt220,rt22,rt0,rt82,rt82,rt42,rt61],
+quote90 12055 87647116147 5228262489 138593452 1923690 0 0 [rt2,rt0,rt41,rt1,rt0,rt70,rt3,rt33,rt0,rt6,rt632,rt1,rt0,rt2,(212934891,1203991),rt0,rt0,rt1,rt2,rt564,rt111,rt112,rt133,rt42,rt61] [rt4,rt4,rt4,rt4,rt4,rt4,rt45,rt45,rt366,rt366,rt220,rt22,rt22,rt22,rt220,rt22,rt22,rt22,rt220,rt22,rt460,rt82,rt82,rt42,rt61],
+quote90 12055 87647116147 5608877208 138593452 1923690 0 0 [rt1,rt0,rt1,rt0,rt1,rt1,rt2,rt33,rt3,(271008042,919433),rt632,rt2,rt2,rt1,rt2,rt1,rt1,rt1,rt1,rt564,rt111,rt112,rt133,rt42,rt61] [rt4,rt4,rt4,rt4,rt4,rt4,rt45,rt45,rt366,rt366,rt220,rt22,rt22,rt22,rt220,rt22,rt22,rt22,rt220,rt22,rt1,rt82,rt82,rt42,rt61],
+quote90 12055 87647116147 5070796571 138593452 1923690 0 0 [rt12,rt2,rt32,rt1,rt2,rt12,rt2,rt409,rt2,rt12,rt32,rt0,rt32,rt0,rt12,rt1,rt12,rt3,rt16,(63802293,4331955),rt111,rt112,rt1,rt42,rt61] [rt4,rt4,rt4,rt4,rt4,rt4,rt45,rt45,rt366,rt366,rt220,rt633,rt633,rt633,rt220,rt633,rt633,rt633,rt220,rt633,rt460,rt735,rt735,rt42,rt61],
+quote90 12055 87647116147 5679027299 138593452 1923690 0 0 [rt0,rt0,rt6,rt0,rt2,rt1,rt3,rt33,rt1,rt2,rt632,rt2,rt1,rt0,rt2,rt1,rt1,(148522266,1779913),rt2,rt564,rt111,rt112,rt133,rt42,rt61] [rt4,rt4,rt4,rt4,rt4,rt4,rt45,rt45,rt366,rt366,rt220,rt22,rt22,rt22,rt220,rt22,rt22,rt22,rt220,rt22,rt1,rt82,rt82,rt42,rt61],
+quote90 12055 87873830457 4963398278 145085694 1825924 0 0 [rt2,rt1,rt0,rt0,rt0,rt0,rt0,rt766,rt2,rt6,(123019910,2183528),rt0,rt0,rt0,(215284862,1190721),rt1,rt0,rt2,rt1,(63452344,4356591),rt807,rt808,(161755887,1628790),rt659,rt660] [rt135,rt135,rt135,rt135,rt135,rt135,rt838,rt838,rt3,(144382618,1836512),(126904704,2108940),rt327,rt327,rt327,(126904704,2108940),rt327,rt327,rt327,(126904704,2108940),rt327,rt1,rt972,rt972,rt659,rt660],
+quote90 0 122903019346 0 268141178 929507 0 0 [rt0,rt0,rt6,rt1,rt0,rt12,rt2,rt2,rt0,rt6,rt1,rt0,rt0,rt2,rt2,rt0,rt0,rt0,rt1,(112590743,2395759),rt767,rt768,rt830,rt503,rt504] [rt180,rt180,rt180,rt180,rt180,rt180,(137923824,1933774),(137923824,1933774),rt0,rt0,(154980242,1706165),rt634,rt634,rt634,rt1,rt634,rt634,rt634,(154980242,1706165),rt634,rt0,rt737,rt737,rt503,rt504],
+quote90 12055 87647116147 5438108411 142671045 1862286 0 0 [rt3,rt0,rt1,rt2,rt0,rt70,rt2,rt33,rt3,rt3,rt632,rt0,rt2,rt2,rt1,rt2,rt1,(169301297,1542624),rt0,rt564,rt770,rt771,rt133,rt42,rt505] [rt4,rt4,rt4,rt4,rt4,rt4,rt229,rt229,(131709324,2027357),(131709324,2027357),(100758451,2694232),rt22,rt22,rt22,(100758451,2694232),rt22,rt22,rt22,(100758451,2694232),rt22,(195202889,1324473),rt82,rt82,rt42,rt505],
+quote90 12055 87647116147 5679027299 138593452 1923690 0 0 [rt2,rt0,rt2,rt2,(239248441,1055397),rt0,rt2,rt33,rt0,rt6,rt632,rt2,rt0,rt2,(212934891,1203991),rt3,rt1,(148522266,1779913),rt3,rt564,rt111,rt112,rt133,rt42,rt61] [rt4,rt4,rt4,rt4,rt4,rt4,rt45,rt45,rt366,rt366,rt220,rt22,rt22,rt22,rt220,rt22,rt22,rt22,rt220,rt22,rt1,rt82,rt82,rt42,rt61],
+quote90 12055 87647116147 5679027299 138593452 1923690 0 0 [rt1,rt3,rt16,rt0,rt12,rt3,rt0,rt33,rt0,rt2,rt16,rt0,rt3,rt2,rt0,rt0,rt0,(148522266,1779913),rt1,rt564,rt111,rt112,rt133,rt42,rt61] [rt4,rt4,rt4,rt4,rt4,rt4,rt45,rt45,rt366,rt366,rt220,rt22,rt22,rt22,rt220,rt22,rt22,rt22,rt220,rt22,rt0,rt82,rt82,rt42,rt61]]
 private theorem success : checkAll pk1_14_14_8_0 lg mn introIndices startCap tickets = true := by decide +kernel
-private theorem amount : price pk1_14_14_8_0 lg mn ≤ 107201265841475562 := by decide +kernel
-theorem cert : Cert pk1_14_14_8_0 ![5000000000000,1490000000000,0,0] 107201265841475562 := approve _ lg mn tickets _ success amount
-theorem total : totalFee pk1_14_14_8_0 107201265841475562 ≤ 109653175213468740 := by decide +kernel
+private theorem amount : price pk1_14_14_8_0 lg mn ≤ 86396407541902628 := by decide +kernel
+theorem cert : Cert pk1_14_14_8_0 vx1 86396407541902628 := approve _ lg mn tickets _ success amount
+theorem total : totalFee pk1_14_14_8_0 86396407541902628 ≤ 89369227712367964 := by decide +kernel
 end pk1_14_14_8_0_v
 
 namespace pk1_14_2_2_0_v
-private def lg : Ledger := ⟨![5000000000000,1490000000000,0,0],![165474995212,0,0,445609500],fun i => ([![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![194749918049,59226556632,0,474735119],
-![0,0,0,0],
-![448786936330,0,6795271976,0],
-![0,0,0,0],
-![700834336787,0,0,0],
-![0,89725556899,0,755192456],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,9904447882,0,275786069],
-![0,537734571296,89235143274,415084705],
-![11317857007827,0,0,761689981],
-![1022430750282,0,0,0],
-![40066256758735,568257430695,48246811487,0],
-![40386598359171,236040758653,13648105585,0]] : List Vec).getD i (fun _ => 0)⟩
+private def lg : Ledger := ⟨vx1,vx3,fun i => ([vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx49,
+vx0,
+![397648265283,0,11830899597,0],
+![835391887503,0,0,0],
+vx0,
+![0,132036614520,0,1019346837],
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+![2355132335189,370566608360,32657780665,0],
+![63161971163001,268552913592,102380572028,532553328],
+![0,604266608953,0,0],
+vx0,
+vx0] : List Vec).getD i (fun _ => 0)⟩
 private def mn : Menu
-  | none => ![975030572880,94188042413,25306014861,487251561]
+  | none => ![834875124877,77543387789,14326504379,532029230]
   | some i => match i.val with
-    | 1 => ![379917954008,87986125733,15619765651,451680044]
-    | 3 => ![375235374034,87986148614,15619765651,457173548]
-    | 4 => ![375235374034,87986148614,15619765651,457173548]
-    | 5 => ![730001695200,91811934463,15619765651,660524520]
-    | 7 => ![1103713998870,86794230728,15984582378,610240524]
-    | 9 => ![739738195819,86794230728,18056453616,651675372]
-    | 10 => ![1128757097100,86975248736,16108504304,604998330]
-    | 12 => ![759521631052,114371971162,15619765651,646575022]
-    | 13 => ![825490865827,89716312926,23002842852,581298395]
-    | 15 => ![2585279535819,90953664471,19915978716,529076584]
-    | 16 => ![3058308152527,171074182925,45555860479,227010939]
-    | 17 => ![2035023581472,86794230728,15984582378,610240524]
-    | 18 => ![1964143810102,86794230728,15984582378,610240524]
+    | 1 => ![635935335964,51513397499,12004901818,249721244]
+    | 3 => ![585363824750,51513296317,11046669345,249721296]
+    | 4 => ![585363914964,51513296317,11046669345,249721296]
+    | 5 => ![888100506877,77543387789,14326504396,532029230]
+    | 7 => ![718212139531,77543387789,14326504396,532029230]
+    | 9 => vx72
+    | 10 => vx72
+    | 12 => ![718212139531,77543387789,14326504396,532029230]
+    | 13 => ![760936624877,77543387789,14326504396,532029230]
+    | 15 => ![1266050444714,78077086001,14980594154,519470445]
+    | 16 => ![1776371880877,106278521525,25912336553,353967320]
+    | 17 => ![940742580877,77543387789,14326504396,532029230]
+    | 18 => vx72
     | _ => fun _ => 0
 private def tickets : List Ticket := [
-⟨50956,87985325284,15618757585,127574842,3058623,88188923,4516796,[70464195, 70464195, 70464195, 70464195, 70464195, 70464195, 50988067, 50988067, 142770890, 142770890, 123159466, 69396316, 69396316, 69396316, 130184903, 69396316, 69396316, 69396316, 130184903, 64783266, 46630904, 115699550, 115699550, 161639452, 192827340],[5702015, 5702015, 5702015, 5702015, 5702015, 5702015, 7957963, 7957963, 2715284, 2715284, 3182328, 5792249, 5792249, 5792249, 2991849, 5792249, 5792249, 5792249, 2991849, 6220483, 8719835, 3391333, 3391333, 2378696, 1961403]⟩,
-⟨50956,87985325284,15618757585,126002473,3102676,87101988,4571730,[69859219, 69859219, 69859219, 69859219, 69859219, 69859219, 50665491, 50665491, 142770890, 142770890, 123159466, 69396316, 69396316, 69396316, 129862327, 69396316, 69396316, 69396316, 129862327, 64783266, 46515361, 115699550, 115699550, 161625512, 192827340],[5750205, 5750205, 5750205, 5750205, 5750205, 5750205, 8008822, 8008822, 2715284, 2715284, 3182328, 5792249, 5792249, 5792249, 2998938, 5792249, 5792249, 5792249, 2998938, 6220483, 8741733, 3391333, 3391333, 2378928, 1961403]⟩,
-⟨50956,87985325284,15618757585,126002473,3102676,87101988,4571730,[69859219, 69859219, 69859219, 69859219, 69859219, 69859219, 50665491, 50665491, 142770890, 142770890, 123159466, 69396316, 69396316, 69396316, 129862327, 69396316, 69396316, 69396316, 129862327, 64783266, 46515361, 115699550, 115699550, 161625512, 192827340],[5750205, 5750205, 5750205, 5750205, 5750205, 5750205, 8008822, 8008822, 2715284, 2715284, 3182328, 5792249, 5792249, 5792249, 2998938, 5792249, 5792249, 5792249, 2998938, 6220483, 8741733, 3391333, 3391333, 2378928, 1961403]⟩,
-⟨51339,91811154120,15618750329,0,0,0,0,[94315462, 94315462, 94315462, 94315462, 94315462, 94315462, 63705676, 63705676, 142770890, 142770890, 123159466, 69396316, 69396316, 69396316, 130319900, 69396316, 69396316, 69396316, 130319900, 64783266, 51186222, 115699550, 115699550, 162189030, 192827340],[4207158, 4207158, 4207158, 4207158, 4207158, 4207158, 6331182, 6331182, 2715284, 2715284, 3182328, 5792249, 5792249, 5792249, 2988883, 5792249, 5792249, 5792249, 2988883, 6220483, 7926721, 3391333, 3391333, 2369538, 1961403]⟩,
-⟨50434,86793243373,15983572096,0,0,0,0,[101812575, 101812575, 101812575, 101812575, 101812575, 101812575, 89450520, 89450520, 145094562, 145094562, 125163953, 70525779, 70525779, 70525779, 132440927, 70525779, 70525779, 70525779, 132440927, 65837649, 60407763, 115699550, 115699550, 163301567, 193232692],[3886876, 3886876, 3886876, 3886876, 3886876, 3886876, 4453034, 4453034, 2664223, 2664223, 3126169, 5697110, 5697110, 5697110, 2942275, 5697110, 5697110, 5697110, 2942275, 6115470, 6687054, 3391333, 3391333, 2350999, 1956504]⟩,
-⟨53259,86793243373,18055429461,0,0,0,0,[95573396, 95573396, 95573396, 95573396, 95573396, 95573396, 64376412, 64376412, 158291195, 158291195, 136547862, 76723209, 76723209, 76723209, 143573248, 76723209, 76723209, 76723209, 143573248, 71825717, 51426473, 115699550, 115699550, 162218015, 193232692],[4150794, 4150794, 4150794, 4150794, 4150794, 4150794, 6262278, 6262278, 2434490, 2434490, 2852029, 5223921, 5223921, 5223921, 2697652, 5223921, 5223921, 5223921, 2697652, 5593562, 7888842, 3391333, 3391333, 2369055, 1956504]⟩,
-⟨49792,86974466854,16107490849,0,0,0,0,[102601887, 102601887, 102601887, 102601887, 102601887, 102601887, 91175737, 91175737, 145883874, 145883874, 125844843, 70909438, 70909438, 70909438, 133161403, 70909438, 70909438, 70909438, 133161403, 66195805, 61025718, 116206015, 116206015, 163376120, 193370383],[3853488, 3853488, 3853488, 3853488, 3853488, 3853488, 4365841, 4365841, 2646878, 2646878, 3107092, 5666549, 5666549, 5666549, 2926443, 5666549, 5666549, 5666549, 2926443, 6082940, 6615764, 3377143, 3377143, 2349757, 1954840]⟩,
-⟨56174,114371190819,15618713906,0,0,0,0,[98129408, 98129408, 98129408, 98129408, 98129408, 98129408, 65739290, 65739290, 142770890, 142770890, 123159466, 69396316, 69396316, 69396316, 130319900, 69396316, 69396316, 69396316, 130319900, 64783266, 51914642, 115699550, 115699550, 162276910, 192827340],[4042675, 4042675, 4042675, 4042675, 4042675, 4042675, 6124403, 6124403, 2715284, 2715284, 3182328, 5792249, 5792249, 5792249, 2988883, 5792249, 5792249, 5792249, 2988883, 6220483, 7811875, 3391333, 3391333, 2368074, 1961403]⟩,
-⟨60565,89715532583,23001779534,0,0,0,0,[106652563, 106652563, 106652563, 106652563, 106652563, 106652563, 70283876, 70283876, 189796859, 189796859, 149480712, 79880062, 79880062, 79880062, 149480712, 79880062, 79880062, 79880062, 149480712, 79880062, 53542466, 118195129, 123350407, 162473300, 193407341],[3702533, 3702533, 3702533, 3702533, 3702533, 3702533, 5716379, 5716379, 1998029, 1998029, 2581306, 5005409, 5005409, 5005409, 2581306, 5005409, 5005409, 5005409, 2581306, 5005409, 7569056, 3321414, 3176979, 2364801, 1954393]⟩,
-⟨42118,90952876762,9571727131,0,0,0,0,[116464202, 116464202, 116464202, 116464202, 116464202, 116464202, 115790488, 115790488, 146945235, 170135303, 146765032, 82697285, 82697285, 82697285, 155297883, 82697285, 82697285, 82697285, 155297883, 77200067, 96966159, 120151584, 120151584, 167712169, 196991432],[3369910, 3369910, 3369910, 3369910, 3369910, 3369910, 3388785, 3388785, 2623556, 2237124, 2627516, 4832662, 4832662, 4832662, 2484370, 4832662, 4832662, 4832662, 2484370, 5190914, 4091880, 3266600, 3266600, 2277502, 1911077]⟩,
-⟨0,171073398792,0,0,0,0,0,[289832784, 250671239, 250671239, 289832784, 289832784, 289832784, 224101545, 202924353, 129133695, 146945235, 202924353, 162077724, 162077724, 162077724, 202924353, 162077724, 162077724, 162077724, 250671239, 151303771, 108638387, 137761679, 146721410, 169120370, 197954830],[1245132, 1445925, 1445925, 1245132, 1245132, 1245132, 1664867, 1839373, 3014949, 2623556, 1839373, 2371393, 2371393, 2371393, 1839373, 2371393, 2371393, 2371393, 1445925, 2550927, 3633442, 2825356, 2628474, 2254036, 1899433]⟩,
-⟨46734,86793243373,13829137019,0,0,0,0,[101812575, 101812575, 101812575, 101812575, 101812575, 101812575, 92933532, 92933532, 145094562, 145094562, 125163953, 70525779, 70525779, 70525779, 132440927, 70525779, 70525779, 70525779, 132440927, 65837649, 83388312, 115699550, 115699550, 166074064, 193232692],[3886876, 3886876, 3886876, 3886876, 3886876, 3886876, 4277001, 4277001, 2664223, 2664223, 3126169, 5697110, 5697110, 5697110, 2942275, 5697110, 5697110, 5697110, 2942275, 6115470, 4791537, 3391333, 3391333, 2304799, 1956504]⟩,
-⟨44896,86793243373,12658581164,0,0,0,0,[101812575, 101812575, 101812575, 101812575, 101812575, 101812575, 92933532, 92933532, 145094562, 145094562, 125163953, 70525779, 70525779, 70525779, 132440927, 70525779, 70525779, 70525779, 129133695, 65837649, 81639317, 115699550, 115699550, 165863056, 193232692],[3886876, 3886876, 3886876, 3886876, 3886876, 3886876, 4277001, 4277001, 2664223, 2664223, 3126169, 5697110, 5697110, 5697110, 2942275, 5697110, 5697110, 5697110, 3014949, 6115470, 4895625, 3391333, 3391333, 2308315, 1956504]⟩,
-⟨63666,94187256566,25304923639,0,0,0,0,[125972928, 125972928, 125972928, 125972928, 125972928, 125972928, 80585587, 80585587, 170456466, 170456466, 159782423, 85385129, 85385129, 85385129, 159782423, 85385129, 85385129, 85385129, 129133695, 85385129, 57232434, 119505569, 125737114, 162918478, 193711902],[3103504, 3103504, 3103504, 3103504, 3103504, 3103504, 4958336, 4958336, 2231772, 2231772, 2409641, 4672700, 4672700, 4672700, 2409641, 4672700, 4672700, 4672700, 3014949, 4672700, 7068653, 3284700, 3110111, 2357383, 1950712]⟩]
+quote90 12055 51512460826 7076422806 162228344 1623394 109372908 2472482 [rt2,rt1,rt6,rt2,rt325,rt308,rt410,rt572,rt0,rt2,rt885,rt41,rt0,rt2,rt0,rt0,(180993739,1442159),rt2,rt3,rt886,rt593,(272609579,913806),rt923,rt544,rt545] [rt11,rt11,rt11,rt11,rt11,rt11,rt497,rt497,(149563667,1768020),rt1,rt393,rt159,rt159,rt159,rt393,rt159,rt159,rt159,rt393,rt159,rt594,rt546,rt546,rt544,rt545],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt6,rt382,rt2,rt136,rt137,rt138,rt191,rt326,rt6,rt3,rt535,rt6,rt0,rt6,rt3,rt0,rt0,rt0,rt0,rt536,rt333,rt6,rt547,rt288,rt289] [rt11,rt11,rt11,rt11,rt11,rt11,rt279,rt279,rt595,rt595,rt197,rt17,rt17,rt17,rt197,rt17,rt17,rt17,rt197,rt17,rt334,rt290,rt290,rt288,rt289],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt2,rt0,rt225,rt136,rt137,rt138,rt191,rt326,rt6,rt0,rt535,rt6,rt0,rt2,rt0,rt0,rt3,rt2,rt0,rt536,rt333,rt602,rt547,rt288,rt289] [rt11,rt11,rt11,rt11,rt11,rt11,rt279,rt279,rt595,rt595,rt197,rt17,rt17,rt17,rt197,rt17,rt17,rt17,rt197,rt17,rt334,rt290,rt290,rt288,rt289],
+quote90 12055 77542600340 5715895589 119208089 2256715 0 0 [rt0,rt2,rt0,rt0,rt2,rt309,rt0,rt36,rt1,rt0,rt394,rt0,rt0,rt0,rt0,rt0,rt0,rt0,rt2,rt253,(48162144,5779958),(273522980,910596),rt482,rt260,(138154173,1930305)] [rt5,rt5,rt5,rt5,rt5,rt5,rt499,rt499,rt185,rt185,rt700,rt50,rt50,rt50,rt700,rt50,rt50,rt50,rt700,rt50,(126769999,2111526),rt261,rt261,rt260,(138154173,1930305)],
+quote90 12055 77542600340 5920516119 96404311 2820451 0 0 [rt2,rt2,rt0,rt0,rt2,rt49,rt3,rt36,rt3,rt1,rt394,rt0,rt1,rt0,rt1,rt2,rt477,rt1,rt1,rt253,rt432,rt6,rt482,rt260,rt445] [rt5,rt5,rt5,rt5,rt5,rt5,rt93,rt93,rt185,rt1,rt163,rt46,rt46,rt46,rt163,rt46,rt46,rt46,rt163,rt46,rt434,rt261,rt261,rt260,rt445],
+quote90 12055 77542600340 5686091317 96404311 2820451 0 0 [rt0,rt0,rt6,rt2,rt2,rt49,rt53,rt36,rt6,rt1,rt394,rt6,rt2,rt6,rt1,rt2,rt477,rt2,rt0,rt253,rt432,(272837947,913004),rt482,rt260,rt445] [rt5,rt5,rt5,rt5,rt5,rt5,rt93,rt93,rt185,rt1,rt163,rt46,rt46,rt46,rt163,rt46,rt46,rt46,rt163,rt46,rt434,rt261,rt261,rt260,rt445],
+quote90 12055 77542600340 6025062481 96404311 2820451 0 0 [rt0,rt3,rt3,rt0,rt1,rt49,rt53,rt36,rt6,rt6,rt3,rt6,rt1,rt2,rt2,rt3,rt3,rt1,rt0,rt253,rt432,(272837947,913004),rt482,rt260,rt445] [rt5,rt5,rt5,rt5,rt5,rt5,rt93,rt93,rt185,rt185,rt163,rt46,rt46,rt46,rt163,rt46,rt46,rt46,rt163,rt46,rt434,rt261,rt261,rt260,rt445],
+quote90 12055 77542600340 5545853952 96404311 2820451 0 0 [rt12,rt0,rt16,rt0,rt0,rt49,rt53,rt36,rt0,rt32,rt394,rt1,rt12,rt1,rt3,rt0,rt3,rt32,rt16,rt253,rt432,rt6,rt482,rt260,rt445] [rt5,rt5,rt5,rt5,rt5,rt5,rt93,rt93,rt1,rt3,rt163,rt46,rt46,rt46,rt163,rt46,rt46,rt46,rt16,rt46,rt434,rt261,rt261,rt260,rt445],
+quote90 12055 77542600340 6087537359 102139133 2654208 0 0 [rt1,rt1,rt6,rt312,rt2,rt374,rt53,rt36,rt2,rt1,rt394,rt6,rt1,rt6,rt0,rt2,rt477,rt0,rt1,rt253,(46851177,5947090),(273010223,912398),rt482,rt260,(137895183,1934205)] [rt5,rt5,rt5,rt5,rt5,rt5,rt500,rt500,rt1,rt1,rt701,rt337,rt337,rt337,rt701,rt337,rt337,rt337,rt701,rt337,(123319339,2177779),rt261,rt261,rt260,(137895183,1934205)],
+quote90 12055 78076300108 5434260628 137436572 1941111 0 0 [rt1,rt3,rt1,rt0,rt0,rt0,rt1,(102606756,2640653),rt0,rt2,(136793304,1950798),rt6,rt1,rt0,rt2,rt2,rt1,rt0,rt2,(70556516,3902549),(52058537,5337927),(275046972,905242),(183295337,1423096),(128963752,2069406),(138923928,1918713)] [rt254,rt254,rt254,rt254,rt254,rt254,rt904,rt904,(160547814,1642585),(160547814,1642585),rt702,rt338,rt338,rt338,rt702,rt338,rt338,rt338,rt702,rt338,(137025892,1947295),(128963890,2069403),(128963890,2069403),(128963752,2069406),(138923928,1918713)],
+quote90 12055 106277732654 904814470 202924386 1260521 0 0 [rt0,rt1,rt12,rt2,rt0,rt1,rt0,rt0,rt3,rt2,rt1,rt2,rt2,rt0,rt6,rt2,rt1,rt2,rt0,(99324259,2735807),(57319582,4836457),(277104720,898011),(195675566,1320558),(137674304,1937531),(139963279,1903062)] [rt435,rt435,rt435,rt1,rt435,rt435,rt905,rt905,rt2,rt2,(182094728,1433040),rt339,rt339,rt339,rt1,rt339,rt339,rt339,(182094728,1433040),rt339,(150873752,1753059),(137674442,1937529),(137674442,1937529),(137674304,1937531),(139963279,1903062)],
+quote90 12055 77542600340 5872977722 126274145 2121046 0 0 [rt0,rt0,rt2,rt312,rt126,rt411,rt0,rt36,rt6,rt0,rt394,rt2,rt2,rt2,rt0,rt0,rt1,rt0,rt1,rt253,(48704846,5715531),(273735246,909851),rt482,rt260,(138261387,1928690)] [rt5,rt5,rt5,rt5,rt5,rt5,rt501,rt501,rt185,rt185,rt703,rt50,rt50,rt50,rt703,rt50,rt50,rt50,rt703,rt50,(128198473,2084099),rt261,rt261,rt260,(138261387,1928690)],
+quote90 12055 77542600340 6087537359 96404311 2820451 0 0 [rt0,rt0,rt966,rt250,rt2,rt49,rt53,rt36,rt2,rt1,rt394,rt6,rt0,rt6,rt0,rt1,rt0,rt2,rt1,rt253,rt432,(272837947,913004),rt482,rt260,rt445] [rt5,rt5,rt5,rt5,rt5,rt5,rt93,rt93,rt185,rt185,rt163,rt46,rt46,rt46,rt163,rt46,rt46,rt46,rt163,rt46,rt434,rt261,rt261,rt260,rt445],
+quote90 12055 77542600340 6087537359 112063768 2408324 0 0 [rt32,rt3,rt16,rt2,rt12,(145957181,1812801),rt1,rt32,rt6,rt0,rt3,rt1,rt0,rt3,rt0,rt0,rt477,rt0,rt2,rt253,(47613430,5848086),rt2,rt482,rt260,(138045771,1931937)] [rt5,rt5,rt5,rt5,rt5,rt5,rt970,rt970,rt185,rt1,rt12,rt50,rt50,rt50,rt12,rt50,rt50,rt50,rt12,rt50,(125325703,2139256),rt261,rt261,rt260,(138045771,1931937)]]
 private theorem success : checkAll pk1_14_2_2_0 lg mn introIndices startCap tickets = true := by decide +kernel
-private theorem amount : price pk1_14_2_2_0 lg mn ≤ 104259359736688161 := by decide +kernel
-theorem cert : Cert pk1_14_2_2_0 ![5000000000000,1490000000000,0,0] 104259359736688161 := approve _ lg mn tickets _ success amount
-theorem total : totalFee pk1_14_2_2_0 104259359736688161 ≤ 106605213939544715 := by decide +kernel
+private theorem amount : price pk1_14_2_2_0 lg mn ≤ 84628852060038304 := by decide +kernel
+theorem cert : Cert pk1_14_2_2_0 vx1 84628852060038304 := approve _ lg mn tickets _ success amount
+theorem total : totalFee pk1_14_2_2_0 84628852060038304 ≤ 87491475022758736 := by decide +kernel
 end pk1_14_2_2_0_v
 
 namespace pk1_18_18_0_0_v
-private def lg : Ledger := ⟨![5000000000000,1490000000000,0,0],![295314272473,0,0,506912459],fun i => ([![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![412954609228,56919064402,0,235073249],
-![0,0,0,0],
-![1625936938568,0,13101293340,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,101514363238,0,570352150],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,10234455482,0,210997162],
-![0,0,0,0],
-![0,52777102707,82991242335,75996690],
-![6769390769857,363044712339,0,1568459361],
-![0,0,0,0],
-![39502767798654,705359473110,51010658507,0],
-![38408058643610,239829712233,0,0]] : List Vec).getD i (fun _ => 0)⟩
+private def lg : Ledger := ⟨vx1,vx67,fun i => ([vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+![161077463982,76355444412,0,544672636],
+![0,0,23426289796,0],
+![1394315956725,0,0,0],
+![1506284963232,0,0,0],
+vx0,
+![0,118920807930,0,313523857],
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+![1895310549095,222496418873,22170737080,1441876549],
+![24674403423000,252502669450,90734568492,0],
+vx0,
+![9988533152710,768211417693,0,4634],
+![22349882650291,0,0,0]] : List Vec).getD i (fun _ => 0)⟩
 private def mn : Menu
-  | none => ![1562161942083,110919896237,28942584074,396754786]
+  | none => vx24
   | some i => match i.val with
-    | 1 => ![379917954010,99323822011,13082007159,451680044]
-    | 3 => ![375235371303,99323899616,13082007159,457173445]
-    | 4 => ![375235371303,99323899616,13082007159,457173445]
-    | 5 => ![1059475160083,96882765889,16262973329,610987219]
-    | 7 => ![1229270874452,97554265088,16962410560,573716034]
-    | 9 => ![1068397121083,96833710784,16399923443,602836843]
-    | 10 => ![1390513743083,97964633132,17282713936,563430099]
-    | 12 => ![1083368586953,109493638151,16629737019,590529099]
-    | 13 => ![1184513803764,99220509848,20968670379,531950834]
-    | 15 => ![4407357068146,98140171901,17419768044,559590364]
-    | 16 => ![5454314156273,173262245648,62113821209,350388918]
-    | 17 => ![3579021673343,96932558648,16477160869,598240401]
-    | 18 => ![2628621567478,96672771024,16246908009,611943563]
+    | 1 => ![635935335965,51513251478,12004901819,249721277]
+    | 3 => ![585363810038,51513400548,11046669507,249721295]
+    | 4 => ![585363810038,51513400548,11046669507,249721295]
+    | 5 => ![1240277826965,87647904617,15551151904,488401239]
+    | 7 => vx24
+    | 9 => vx24
+    | 10 => vx24
+    | 12 => ![1032521267966,87647904617,15947329308,488401239]
+    | 13 => vx24
+    | 15 => ![1625121753034,87941629678,15785890418,483894148]
+    | 16 => ![2340140494968,118039040586,28466245209,394600029]
+    | 17 => ![1211761180966,87647904617,15551151904,488401239]
+    | 18 => vx24
     | _ => fun _ => 0
 private def tickets : List Ticket := [
-⟨50956,99323015490,13080998725,127574842,3058623,88188923,4516796,[66018004, 66018004, 66018004, 66018004, 66018004, 66018004, 60846944, 60846944, 166772546, 166772546, 143864187, 81062744, 81062744, 81062744, 151762675, 81062744, 81062744, 81062744, 151762675, 75674180, 66972404, 113134153, 113134169, 145831568, 177983010],[6099089, 6099089, 6099089, 6099089, 6099089, 6099089, 6636388, 6636388, 2293160, 2293160, 2691259, 4929939, 4929939, 4929939, 2543280, 4929939, 4929939, 4929939, 2543280, 5296533, 6012404, 3477023, 3477023, 2648028, 2140808]⟩,
-⟨50956,99323015490,13080998725,126002473,3102676,87101988,4571730,[65560191, 65560191, 65560191, 65560191, 65560191, 65560191, 60585117, 60585117, 166772546, 166772546, 143864187, 81062744, 81062744, 81062744, 151500848, 81062744, 81062744, 81062744, 151500848, 75674180, 66856861, 113134153, 113134169, 145817628, 177983010],[6140670, 6140670, 6140670, 6140670, 6140670, 6140670, 6666594, 6666594, 2293160, 2293160, 2691259, 4929939, 4929939, 4929939, 2547643, 4929939, 4929939, 4929939, 2547643, 5296533, 6022898, 3477023, 3477023, 2648334, 2140808]⟩,
-⟨50956,99323015490,13080998725,126002473,3102676,87101988,4571730,[65560191, 65560191, 65560191, 65560191, 65560191, 65560191, 60585117, 60585117, 166772546, 166772546, 143864187, 81062744, 81062744, 81062744, 151500848, 81062744, 81062744, 81062744, 151500848, 75674180, 66856861, 113134153, 113134169, 145817628, 177983010],[6140670, 6140670, 6140670, 6140670, 6140670, 6140670, 6666594, 6666594, 2293160, 2293160, 2691259, 4929939, 4929939, 4929939, 2547643, 4929939, 4929939, 4929939, 2547643, 5296533, 6022898, 3477023, 3477023, 2648334, 2140808]⟩,
-⟨51339,96881648534,14510592152,0,0,0,0,[103585750, 103585750, 103585750, 103585750, 103585750, 103585750, 82332233, 82332233, 187033478, 187033478, 161342024, 90910937, 90910937, 90910937, 170456466, 90910937, 90910937, 90910937, 170722375, 84867725, 76453797, 116430491, 116430507, 146975454, 178775119],[3811871, 3811871, 3811871, 3811871, 3811871, 3811871, 4854387, 4854387, 2031426, 2031426, 2383652, 4379224, 4379224, 4379224, 2231772, 4379224, 4379224, 4379224, 2228558, 4703492, 5242569, 3370854, 3370854, 2623052, 2131235]⟩,
-⟨50434,97553428694,13621540216,0,0,0,0,[108040765, 108040765, 108040765, 108040765, 108040765, 108040765, 91826519, 91826519, 191488493, 191488493, 165185087, 93076378, 93076378, 93076378, 174788871, 93076378, 93076378, 93076378, 174788871, 86889220, 80643596, 117106767, 117155312, 147480934, 179120935],[3654234, 3654234, 3654234, 3654234, 3654234, 3654234, 4332950, 4332950, 1977584, 1977584, 2319613, 4269782, 4269782, 4269782, 2179412, 4269782, 4269782, 4269782, 2179412, 4583187, 4954884, 3351907, 3350547, 2614629, 2127055]⟩,
-⟨53259,96832785519,15861795948,0,0,0,0,[104458044, 104458044, 104458044, 104458044, 104458044, 104458044, 82831105, 82831105, 187905772, 187905772, 162094498, 91334932, 91334932, 91334932, 171518596, 91334932, 91334932, 91334932, 170456466, 85263534, 76673947, 116438654, 116572424, 147002014, 178793290],[3778885, 3778885, 3778885, 3778885, 3778885, 3778885, 4824698, 4824698, 2020884, 2020884, 2371113, 4357795, 4357795, 4357795, 2218935, 4357795, 4357795, 4357795, 2231772, 4679936, 5227331, 3370625, 3366878, 2622610, 2131015]⟩,
-⟨49792,97963792619,13758128838,0,0,0,0,[110080914, 110080914, 110080914, 110080914, 110080914, 110080914, 100480790, 100480790, 193528642, 193528642, 166944995, 94068029, 94068029, 94068029, 146945235, 94068029, 94068029, 94068029, 176651100, 87814952, 84622342, 117487217, 117487233, 147960952, 179449332],[3583253, 3583253, 3583253, 3583253, 3583253, 3583253, 3943211, 3943211, 1952927, 1952927, 2290286, 4219663, 4219663, 4219663, 2623556, 4219663, 4219663, 4219663, 2156905, 4535696, 4718096, 3341248, 3341247, 2606630, 2123086]⟩,
-⟨56174,109492857808,16628685079,0,0,0,0,[105921824, 105921824, 105921824, 105921824, 105921824, 105921824, 83668252, 83668252, 189369552, 189369552, 163357209, 92046428, 92046428, 92046428, 170456466, 92046428, 92046428, 92046428, 172854721, 85927735, 77043378, 116810557, 116810573, 147046585, 178823781],[3727957, 3727957, 3727957, 3727957, 3727957, 3727957, 4774877, 4774877, 2003193, 2003193, 2350072, 4321836, 4321836, 4321836, 2231772, 4321836, 4321836, 4321836, 2202787, 4640408, 5201760, 3360206, 3360205, 2621867, 2130647]⟩,
-⟨60565,99219667902,20967606940,0,0,0,0,[115810891, 115810891, 115810891, 115810891, 115810891, 115810891, 89323887, 89323887, 217006071, 217006071, 180239618, 96439843, 96439843, 96439843, 180239618, 96439843, 96439843, 96439843, 180239618, 96439843, 79539192, 118651547, 121306877, 147347693, 179029780],[3388213, 3388213, 3388213, 3388213, 3388213, 3388213, 4459434, 4459434, 1723336, 1723336, 2113535, 4114144, 4114144, 4114144, 2113535, 4114144, 4114144, 4114144, 2113535, 4114144, 5029003, 3308627, 3234232, 2616850, 2128157]⟩,
-⟨42118,98139382173,8012800293,0,0,0,0,[110953868, 110953868, 110953868, 110953868, 110953868, 110953868, 101277614, 101277614, 194401596, 194401596, 167698038, 94492344, 94492344, 94492344, 177447924, 94492344, 94492344, 94492344, 177447924, 88211061, 159064516, 117629242, 117629258, 156942058, 182802744],[3552881, 3552881, 3552881, 3552881, 3552881, 3552881, 3909505, 3909505, 1942377, 1942377, 2277738, 4198218, 4198218, 4198218, 2147275, 4198218, 4198218, 4198218, 2147275, 4515677, 2421604, 3337269, 3337268, 2456972, 2082558]⟩,
-⟨0,173261457978,0,0,0,0,0,[170456466, 250671239, 202924353, 202924353, 202924353, 250671239, 202924353, 170456466, 146945235, 202924353, 327800809, 224186380, 224186380, 224186380, 170456466, 224186380, 224186380, 224186380, 170456466, 217384625, 184898721, 163944323, 163944339, 160058837, 187725911],[2231772, 1445925, 1839373, 1839373, 1839373, 1445925, 1839373, 2231772, 2623556, 1839373, 1050459, 1664168, 1664168, 1664168, 2231772, 1664168, 1664168, 1664168, 2231772, 1720216, 2057226, 2340288, 2340288, 2405035, 2023058]⟩,
-⟨46734,96931739765,11643725614,0,0,0,0,[104950001, 104950001, 104950001, 104950001, 104950001, 104950001, 95797340, 95797340, 188397729, 188397729, 162518878, 91574056, 91574056, 91574056, 170456466, 91574056, 91574056, 91574056, 171967650, 85486763, 138624909, 116530395, 116652463, 154476114, 181755403],[3761769, 3761769, 3761769, 3761769, 3761769, 3761769, 4141322, 4141322, 2014938, 2014938, 2364042, 4345710, 4345710, 4345710, 2231772, 4345710, 4345710, 4345710, 2213508, 4666651, 2806388, 3368055, 3364635, 2498064, 2095216]⟩,
-⟨44896,96671567401,10539585887,0,0,0,0,[103483424, 103483424, 103483424, 103483424, 103483424, 103483424, 94458662, 94458662, 186931152, 170456466, 161253754, 90861200, 90861200, 90861200, 170628972, 90861200, 90861200, 90861200, 146945235, 84821293, 115173298, 116289188, 116413859, 151646784, 178853242],[3816199, 3816199, 3816199, 3816199, 3816199, 3816199, 4199920, 4199920, 2032663, 2231772, 2385123, 4381738, 4381738, 4381738, 2229687, 4381738, 4381738, 4381738, 2623556, 4706256, 3406077, 3374813, 3371320, 2545211, 2130291]⟩,
-⟨73618,110919113041,28941442683,0,0,0,0,[152733856, 152733856, 152733856, 152733856, 152733856, 152733856, 110440421, 110440421, 170456466, 170456466, 201356152, 107738553, 107738553, 107738553, 201356152, 107738553, 107738553, 107738553, 146945235, 107738553, 88857854, 123775949, 129570000, 148471947, 179798921],[2527096, 2527096, 2527096, 2527096, 2527096, 2527096, 3570745, 3570745, 2231772, 2231772, 1858326, 3664749, 3664749, 3664749, 1858326, 3664749, 3664749, 3664749, 2623556, 3664749, 4482988, 3165057, 3005361, 2598115, 2118861]⟩]
+quote90 12055 51512460826 7076422806 162228344 1623394 109372908 2472482 [rt0,rt2,rt2,rt0,rt2,rt463,rt0,rt954,rt2,rt2,rt1,rt0,rt1,rt2,rt2,rt3,rt0,rt2,rt0,(99592735,2728024),rt915,rt916,(170725366,1527205),rt974,rt379] [rt10,rt10,rt10,rt10,rt10,rt10,rt553,rt553,rt2,(226618237,1126720),(180693606,1444644),rt635,rt635,rt635,(180693606,1444644),rt635,rt635,rt635,(180693606,1444644),rt635,rt917,rt975,rt975,rt974,rt379],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt2,rt381,rt2,rt2,rt373,rt208,rt0,rt554,rt0,rt2,(188199074,1382481),rt0,rt2,rt0,rt2,rt2,rt3,rt1,rt2,(97071071,2801123),rt541,rt542,rt976,rt565,rt186] [rt10,rt10,rt10,rt10,rt10,rt10,rt297,rt297,rt2,rt2,rt743,rt367,rt367,rt367,rt743,rt367,rt367,rt367,rt743,rt367,rt543,rt566,rt566,rt565,rt186],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt6,rt2,rt584,rt2,rt2,rt208,rt0,rt554,rt2,rt0,(188199074,1382481),rt0,rt1,rt1,rt1,rt0,rt0,rt0,rt1,(97071071,2801123),rt541,rt542,rt976,rt565,rt186] [rt10,rt10,rt10,rt10,rt10,rt10,rt297,rt297,(220880319,1159123),(220880319,1159123),rt743,rt367,rt367,rt367,rt743,rt367,rt367,rt367,rt743,rt367,rt543,rt566,rt566,rt565,rt186],
+quote90 12055 87647116147 5261728299 142671045 1862286 0 0 [rt2,rt1,rt0,rt3,rt1,rt70,rt2,(190298088,1365097),rt3,rt2,rt0,rt2,rt0,rt0,rt0,rt2,rt6,rt3,rt2,rt567,(63889345,4325826),(124482539,2155445),rt568,rt262,rt835] [rt4,rt4,rt4,rt4,rt4,rt4,rt556,rt556,rt2,rt1,rt1,rt368,rt368,rt368,rt0,rt368,rt368,rt368,rt0,rt368,(133165726,2005425),rt301,rt301,rt262,rt835],
+quote90 12055 87647116147 5491487033 138593452 1923690 0 0 [rt0,rt1,rt2,rt3,rt0,rt70,rt2,rt244,rt1,rt2,rt0,rt2,rt0,rt0,rt1,rt2,(282445191,879246),rt3,rt2,rt567,rt636,rt637,rt568,rt262,rt153] [rt4,rt4,rt4,rt4,rt4,rt4,rt65,rt65,rt2,rt1,rt1,rt78,rt78,rt78,rt315,rt78,rt78,rt78,rt0,rt78,rt638,rt301,rt301,rt262,rt153],
+quote90 12055 87647116147 5228262489 138593452 1923690 0 0 [rt1,rt2,rt3,rt0,rt0,rt0,rt3,rt3,rt0,rt41,rt0,rt0,rt1,rt6,rt0,rt1,rt0,rt3,rt1,rt567,rt636,rt637,rt568,rt262,rt153] [rt4,rt4,rt4,rt4,rt4,rt4,rt65,rt65,rt2,rt1,rt315,rt78,rt78,rt78,rt315,rt78,rt78,rt78,rt315,rt78,rt638,rt301,rt301,rt262,rt153],
+quote90 12055 87647116147 5608877208 138593452 1923690 0 0 [rt0,rt0,rt2,rt2,rt0,rt0,rt1,rt244,rt2,rt6,rt0,rt1,rt0,rt3,rt1,rt2,rt0,rt0,rt0,rt567,rt636,rt637,rt568,rt262,rt153] [rt4,rt4,rt4,rt4,rt4,rt4,rt65,rt65,(233397784,1088436),rt2,rt315,rt78,rt78,rt78,rt315,rt78,rt78,rt78,rt315,rt78,rt638,rt301,rt301,rt262,rt153],
+quote90 12055 87647116147 5070796571 138593452 1923690 0 0 [rt52,rt2,rt1,rt1,rt1,rt12,rt0,rt244,rt0,rt12,rt16,rt2,rt32,rt1,rt12,rt2,rt3,rt3,rt1,(103614740,2611433),rt636,rt637,(172456241,1512869),rt262,rt153] [rt4,rt4,rt4,rt4,rt4,rt4,rt65,rt65,rt2,rt0,rt0,rt78,rt78,rt78,rt315,rt78,rt78,rt78,rt315,rt78,rt638,(121337712,2215826),(121337712,2215826),rt262,rt153],
+quote90 12055 87647116147 5679027299 138593452 1923690 0 0 [rt0,rt1,rt41,rt2,rt0,rt0,rt0,rt244,rt0,rt0,rt1,rt0,rt0,rt0,rt0,rt1,rt2,rt0,rt0,rt567,rt636,rt637,rt568,rt262,rt153] [rt4,rt4,rt4,rt4,rt4,rt4,rt65,rt65,rt2,(233397784,1088436),rt315,rt78,rt78,rt78,rt315,rt78,rt78,rt78,rt315,rt78,rt638,rt301,rt301,rt262,rt153],
+quote90 12055 87940839594 4960177866 144824611 1829856 0 0 [rt1,rt2,rt1,rt1,rt3,(181446947,1438405),rt1,rt2,rt0,rt6,rt1,rt6,rt2,rt1,rt6,rt0,rt1,rt2,rt0,(103189901,2623748),(67856810,4065250),(126034330,2125651),(172273411,1514384),(121208883,2218299),(129521241,2060307)] [rt257,rt257,rt257,rt257,rt257,rt257,rt723,rt723,rt0,rt1,rt0,rt639,rt639,rt639,rt1,rt639,rt639,rt639,rt1,rt639,(141435185,1880897),(121209075,2218296),(121209075,2218296),(121208883,2218299),(129521241,2060307)],
+quote90 6082 118038254256 91838046 261158141 954043 0 0 [rt0,rt2,rt2,rt0,rt1,rt2,rt0,rt2,rt0,rt2,rt0,rt0,rt2,rt0,rt1,rt0,rt0,rt2,rt1,(136559256,1954322),(75228137,3650870),(128917470,2070294),(186633948,1395444),(124914607,2147149),(130977491,2038377)] [rt0,rt0,rt0,rt0,rt0,rt0,(112819934,2390294),(112819934,2390294),rt6,rt6,(243654436,1030516),rt640,rt640,rt640,(243654436,1030516),rt640,rt640,rt640,(243654436,1030516),rt640,(156799376,1685391),(131312944,2033326),(131312944,2033326),(124914607,2147149),(130977491,2038377)],
+quote90 12055 87647116147 5438108411 142671045 1862286 0 0 [rt3,rt0,rt0,rt1,rt0,rt70,rt0,rt0,rt1,rt1,rt12,rt0,rt2,rt1,rt0,rt0,rt3,rt3,rt0,rt567,(63595361,4346523),(124367553,2157653),rt568,rt262,rt840] [rt4,rt4,rt4,rt4,rt4,rt4,rt557,rt557,rt3,rt2,(192757759,1344725),rt368,rt368,rt368,rt0,rt368,rt368,rt368,rt0,rt368,(132552968,2014653),rt301,rt301,rt262,rt840],
+quote90 12055 87647116147 5679027299 138593452 1923690 0 0 [rt1,rt0,rt6,rt2,rt0,rt0,rt1,rt244,rt0,rt2,rt0,rt2,rt0,rt1,rt3,rt0,rt1,rt3,rt0,rt567,rt636,rt637,rt568,rt262,rt153] [rt4,rt4,rt4,rt4,rt4,rt4,rt65,rt65,rt2,rt2,rt315,rt78,rt78,rt78,rt315,rt78,rt78,rt78,rt0,rt78,rt638,rt301,rt301,rt262,rt153],
+quote90 12055 87647116147 5679027299 138593452 1923690 0 0 [rt3,rt3,rt1,rt0,rt1,rt16,rt0,rt12,rt2,rt2,rt0,rt0,rt3,rt3,rt3,rt0,rt0,rt2,rt0,rt567,rt636,rt637,rt568,rt262,rt153] [rt4,rt4,rt4,rt4,rt4,rt4,rt65,rt65,rt2,rt1,rt1,rt78,rt78,rt78,rt0,rt78,rt78,rt78,rt315,rt78,rt638,rt301,rt301,rt262,rt153]]
 private theorem success : checkAll pk1_18_18_0_0 lg mn introIndices startCap tickets = true := by decide +kernel
-private theorem amount : price pk1_18_18_0_0 lg mn ≤ 110940163478254372 := by decide +kernel
-theorem cert : Cert pk1_18_18_0_0 ![5000000000000,1490000000000,0,0] 110940163478254372 := approve _ lg mn tickets _ success amount
-theorem total : totalFee pk1_18_18_0_0 110940163478254372 ≤ 113392072850247550 := by decide +kernel
+private theorem amount : price pk1_18_18_0_0 lg mn ≤ 95787239607411763 := by decide +kernel
+theorem cert : Cert pk1_18_18_0_0 vx1 95787239607411763 := approve _ lg mn tickets _ success amount
+theorem total : totalFee pk1_18_18_0_0 95787239607411763 ≤ 98760059777877099 := by decide +kernel
 end pk1_18_18_0_0_v
 
 namespace pk1_18_18_18_0_v
-private def lg : Ledger := ⟨![5000000000000,1490000000000,0,0],![165474995212,0,0,445609500],fun i => ([![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![462969260545,76515754945,0,377785064],
-![0,0,0,602020907],
-![282174394026,0,10185599619,0],
-![1418564980519,0,52190718,0],
-![0,0,0,0],
-![0,94620372947,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,10263830407,0,240701418],
-![0,0,0,0],
-![0,410768902317,7881137875,0],
-![6774412959825,0,75158637472,1521535883],
-![37375201195254,0,0,0],
-![0,735308442520,45657751006,0],
-![37615316822010,230460374469,0,0]] : List Vec).getD i (fun _ => 0)⟩
+private def lg : Ledger := ⟨vx1,vx3,fun i => ([vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+![365229005750,95258374184,5609655798,573817388],
+![0,0,9126525437,0],
+![739908921003,0,7308495519,0],
+![0,113298199910,0,358331160],
+![1954636540730,0,0,0],
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+![2179936398639,219840243621,104616529739,0],
+![24674403423001,252502669450,0,1549986788],
+![7103983637021,0,0,0],
+![0,557555046115,0,6330],
+![23045426505980,200032225078,0,0]] : List Vec).getD i (fun _ => 0)⟩
 private def mn : Menu
-  | none => ![975030572881,94188042413,25306014889,487250842]
+  | none => ![834875124876,77543387789,14326504607,532028974]
   | some i => match i.val with
-    | 1 => ![379917954009,86747777715,15896976733,451680044]
-    | 3 => ![375235374560,86747777715,15896976733,457173444]
-    | 4 => ![375235374560,86747777715,15896976733,457173444]
-    | 5 => ![730001695201,90543525741,15896976733,660524520]
-    | 7 => ![1092359278544,86794078706,15984582305,610240844]
-    | 9 => ![739738195821,86747646020,18066589015,652005347]
-    | 10 => ![1149425975311,86949664130,16113974330,605739119]
-    | 12 => ![759521631578,113032994118,15896976733,634723819]
-    | 13 => ![825490854821,88517131502,23259510861,581298395]
-    | 15 => ![2564164471948,93415551126,19563169005,497240309]
-    | 16 => ![3303870801821,160697479916,42599370247,227010939]
-    | 17 => ![2035456926516,86747777715,15896976733,615454237]
-    | 18 => ![1360740241458,86747777715,15896976733,615454237]
+    | 1 => ![635935335963,51513247379,12004901818,249721244]
+    | 3 => ![585363811893,51513400549,11046669174,249721244]
+    | 4 => ![585363811893,51513400549,11046669174,249721244]
+    | 5 => ![888100506876,77543387789,14326504607,532028974]
+    | 7 => vx42
+    | 9 => vx42
+    | 10 => vx42
+    | 12 => vx42
+    | 13 => ![760936556477,77543387789,14326504607,532028974]
+    | 15 => ![1269073426878,78506557701,14890787090,518574119]
+    | 16 => ![1882540326877,100809829043,24045974918,432000399]
+    | 17 => ![940742580876,77543387789,14326504607,532028974]
+    | 18 => vx42
     | _ => fun _ => 0
 private def tickets : List Ticket := [
-⟨50956,86746856970,15895968717,127574842,3058623,88188923,4516796,[70464195, 70464195, 70464195, 70464195, 70464195, 70464195, 56383478, 56383478, 166131009, 166463434, 143597522, 80912487, 80912487, 80912487, 151481855, 80912487, 80912487, 80912487, 151481855, 75533911, 66848479, 113134153, 113134187, 139497828, 172035335],[5702015, 5702015, 5702015, 5702015, 5702015, 5702015, 7177940, 7177940, 2303850, 2298311, 2697119, 4938881, 4938881, 4938881, 2547959, 4938881, 4938881, 4938881, 2547959, 5306243, 6023660, 3477023, 3477022, 2787206, 2212690]⟩,
-⟨50956,86746856970,15895968717,126002473,3102676,87101988,4571730,[69859219, 69859219, 69859219, 69859219, 69859219, 69859219, 56121651, 56121651, 166131009, 166463434, 143597522, 80912487, 80912487, 80912487, 151220028, 80912487, 80912487, 80912487, 151220028, 75533911, 66732936, 113134153, 113134187, 139483888, 172035335],[5750205, 5750205, 5750205, 5750205, 5750205, 5750205, 7211646, 7211646, 2303850, 2298311, 2697119, 4938881, 4938881, 4938881, 2552322, 4938881, 4938881, 4938881, 2552322, 5306243, 6034154, 3477023, 3477022, 2787512, 2212690]⟩,
-⟨50956,86746856970,15895968717,126002473,3102676,87101988,4571730,[69859219, 69859219, 69859219, 69859219, 69859219, 69859219, 56121651, 56121651, 166131009, 166463434, 143597522, 80912487, 80912487, 80912487, 151220028, 80912487, 80912487, 80912487, 151220028, 75533911, 66732936, 113134153, 113134187, 139483888, 172035335],[5750205, 5750205, 5750205, 5750205, 5750205, 5750205, 7211646, 7211646, 2303850, 2298311, 2697119, 4938881, 4938881, 4938881, 2552322, 4938881, 4938881, 4938881, 2552322, 5306243, 6034154, 3477023, 3477022, 2787512, 2212690]⟩,
-⟨51339,90542745398,15895961461,0,0,0,0,[94315462, 94315462, 94315462, 94315462, 94315462, 94315462, 66706046, 66706046, 166131009, 166463434, 143597522, 80912487, 80912487, 80912487, 151946215, 80912487, 80912487, 80912487, 151946215, 75533911, 71403797, 113134153, 113134187, 140047406, 172035335],[4207158, 4207158, 4207158, 4207158, 4207158, 4207158, 6036596, 6036596, 2303850, 2298311, 2697119, 4938881, 4938881, 4938881, 2540221, 4938881, 4938881, 4938881, 2540221, 5306243, 5627170, 3477023, 3477022, 2775130, 2212690]⟩,
-⟨50434,86793243373,15983572096,0,0,0,0,[101812575, 101812575, 101812575, 101812575, 101812575, 101812575, 86967597, 86967597, 166689006, 167021431, 144078871, 81183711, 81183711, 81183711, 152455549, 81183711, 81183711, 81183711, 152455549, 75787106, 80345158, 113224936, 113224970, 141126140, 172132674],[3886876, 3886876, 3886876, 3886876, 3886876, 3886876, 4578522, 4578522, 2294552, 2289012, 2686542, 4922740, 4922740, 4922740, 2531734, 4922740, 4922740, 4922740, 2531734, 5288717, 4973216, 3473865, 3473864, 2751425, 2211514]⟩,
-⟨53259,86746856970,18065564860,0,0,0,0,[95573396, 95573396, 95573396, 95573396, 95573396, 95573396, 67250466, 67250466, 179950195, 180282620, 155518468, 86867122, 86867122, 86867122, 162348843, 86867122, 86867122, 86867122, 162348843, 81804467, 71644048, 113134153, 115382490, 140076391, 172440687],[4150794, 4150794, 4150794, 4150794, 4150794, 4150794, 5987149, 5987149, 2117033, 2113016, 2480694, 4584502, 4584502, 4584502, 2366875, 4584502, 4584502, 4584502, 2366875, 4885796, 5608033, 3477023, 3400216, 2774493, 2207791]⟩,
-⟨49792,86948881048,16112960731,0,0,0,0,[102490449, 102490449, 102490449, 102490449, 102490449, 102490449, 90158528, 90158528, 167513157, 167845582, 144789815, 81584305, 81584305, 81584305, 153207827, 81584305, 81584305, 81584305, 153207827, 76161071, 81753306, 113359021, 113359055, 141296027, 172276443],[3858202, 3858202, 3858202, 3858202, 3858202, 3858202, 4417251, 4417251, 2280818, 2275279, 2670919, 4898899, 4898899, 4898899, 2519198, 4898899, 4898899, 4898899, 2519198, 5262832, 4888841, 3469200, 3469199, 2747692, 2209776]⟩,
-⟨56174,113032213775,15895925038,0,0,0,0,[98129408, 98129408, 98129408, 98129408, 98129408, 98129408, 68356680, 68356680, 166131009, 146945235, 143597522, 80912487, 80912487, 80912487, 151946215, 80912487, 80912487, 80912487, 151946215, 75533911, 72132217, 113134153, 113134187, 140135286, 172035335],[4042675, 4042675, 4042675, 4042675, 4042675, 4042675, 5886675, 5886675, 2303850, 2623556, 2697119, 4938881, 4938881, 4938881, 2540221, 4938881, 4938881, 4938881, 2540221, 5306243, 5569147, 3477023, 3477022, 2773199, 2212690]⟩,
-⟨60565,88516318962,23258447543,0,0,0,0,[106652563, 106652563, 106652563, 106652563, 106652563, 106652563, 72045409, 72045409, 202924353, 170456466, 167143786, 89432726, 89432726, 89432726, 167143786, 89432726, 89432726, 89432726, 167143786, 89432726, 73760041, 115847806, 120763756, 140331676, 172615336],[3702533, 3702533, 3702533, 3702533, 3702533, 3702533, 5576062, 5576062, 1839373, 2231772, 2286974, 4453933, 4453933, 4453933, 2286974, 4453933, 4453933, 4453933, 2286974, 4453933, 5439481, 3387179, 3249449, 2768883, 2205680]⟩,
-⟨42118,93414768660,9037683234,0,0,0,0,[123701897, 123701897, 123701897, 123701897, 123701897, 123701897, 113739247, 113739247, 189482550, 170456466, 163741433, 92262926, 92262926, 92262926, 170456466, 92262926, 92262926, 92262926, 173261284, 86129841, 116662712, 116933316, 116933350, 145507686, 176108881],[3167131, 3167131, 3167131, 3167131, 3167131, 3167131, 3455971, 3455971, 2001827, 2231772, 2343669, 4310894, 4310894, 4310894, 2231772, 4310894, 4310894, 4310894, 2197874, 4628380, 3364348, 3356766, 3356765, 2655145, 2163458]⟩,
-⟨0,160696697851,0,0,0,0,0,[250671239, 250671239, 250671239, 250671239, 250671239, 269774007, 202924353, 202924353, 202924353, 202924353, 290313969, 163582436, 163582436, 163582436, 250671239, 163582436, 163582436, 163582436, 202924353, 152708459, 134915346, 140805027, 140805061, 147709783, 177662953],[1445925, 1445925, 1445925, 1445925, 1445925, 1347979, 1839373, 1839373, 1839373, 1839373, 1242665, 2346319, 2346319, 2346319, 1445925, 2346319, 2346319, 2346319, 1839373, 2527519, 2887902, 2758482, 2758481, 2610816, 2144676]⟩,
-⟨46734,86746856970,13839135875,0,0,0,0,[101254578, 101254578, 101254578, 101254578, 101254578, 101254578, 92424178, 92424178, 166131009, 166463434, 143597522, 80912487, 80912487, 80912487, 151946215, 80912487, 80912487, 80912487, 151946215, 75533911, 103616580, 113134153, 113134187, 143933730, 172035335],[3910480, 3910480, 3910480, 3910480, 3910480, 3910480, 4302744, 4302744, 2303850, 2298311, 2697119, 4938881, 4938881, 4938881, 2540221, 4938881, 4938881, 4938881, 2540221, 5306243, 3810567, 3477023, 3477022, 2689731, 2212690]⟩,
-⟨44896,86746856970,12668531493,0,0,0,0,[101254578, 101254578, 101254578, 101254578, 101254578, 101254578, 92424178, 92424178, 166131009, 166463434, 143597522, 80912487, 80912487, 80912487, 151946215, 80912487, 80912487, 80912487, 151946215, 75533911, 86967597, 113134153, 113134187, 141925107, 172035335],[3910480, 3910480, 3910480, 3910480, 3910480, 3910480, 4302744, 4302744, 2303850, 2298311, 2697119, 4938881, 4938881, 4938881, 2540221, 4938881, 4938881, 4938881, 2540221, 5306243, 4578522, 3477023, 3477022, 2733869, 2212690]⟩,
-⟨63666,94187256566,25304923639,0,0,0,0,[125972928, 125972928, 125972928, 125972928, 125972928, 125972928, 80404005, 80404005, 115173298, 170456466, 175505429, 93906746, 93906746, 93906746, 175505429, 93906746, 93906746, 93906746, 146945235, 93906746, 77450009, 118317960, 122884486, 140776854, 172919897],[3103504, 3103504, 3103504, 3103504, 3103504, 3103504, 4969142, 4969142, 3406077, 2231772, 2170751, 4227815, 4227815, 4227815, 2170751, 4227815, 4227815, 4227815, 2623556, 4227815, 5173613, 3317973, 3190033, 2759101, 2202000]⟩]
+quote90 12055 51512460826 7076422806 162228344 1623394 109372908 2472482 [rt2,rt2,(264419241,942585),rt465,rt325,rt308,rt6,(139435896,1911004),rt6,rt2,rt1,rt0,rt2,rt2,rt0,rt6,rt3,rt0,rt2,(92607633,2942315),rt915,rt916,(158332258,1667886),(111400088,2424148),rt248] [rt11,rt11,rt11,rt11,rt11,rt11,rt728,rt728,(210724009,1216476),(210724009,1216476),rt744,rt369,rt369,rt369,rt744,rt369,rt369,rt369,rt744,rt369,rt917,(111400300,2424143),(111400300,2424143),(111400088,2424148),rt248],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt6,rt382,rt225,rt136,rt137,rt138,rt6,rt789,rt6,rt0,rt0,rt0,rt2,rt0,rt0,rt2,rt2,rt1,rt1,rt977,rt541,rt542,(157247057,1680279),rt978,rt101] [rt11,rt11,rt11,rt11,rt11,rt11,rt403,rt403,rt0,rt745,rt405,rt171,rt171,rt171,rt405,rt171,rt171,rt171,rt405,rt171,rt543,rt979,rt979,rt978,rt101],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt6,rt1,rt225,rt136,rt137,rt138,rt6,rt789,rt6,rt0,rt0,rt0,rt3,rt0,rt1,rt6,rt3,rt1,rt1,rt977,rt541,rt542,(157247057,1680279),rt978,rt101] [rt11,rt11,rt11,rt11,rt11,rt11,rt403,rt403,rt745,rt745,rt405,rt171,rt171,rt171,rt405,rt171,rt171,rt171,rt405,rt171,rt543,rt979,rt979,rt978,rt101],
+quote90 12055 77542600340 5715895589 119208089 2256715 0 0 [rt2,rt3,rt0,rt2,rt2,rt309,rt1,(170196805,1532397),rt0,rt2,rt792,rt1,rt0,rt1,rt0,rt1,rt2,rt2,rt6,rt263,(63173310,4376235),(124202477,2160822),rt483,rt264,rt428] [rt5,rt5,rt5,rt5,rt5,rt5,rt730,rt730,rt2,rt0,rt1,rt172,rt172,rt172,rt1,rt172,rt172,rt172,rt1,rt172,(131673280,2027900),rt265,rt265,rt264,rt428],
+quote90 12055 77542600340 5920516119 96404311 2820451 0 0 [rt1,rt2,rt3,rt0,rt2,rt49,rt1,rt1,rt2,rt2,rt1,rt0,rt2,rt2,rt2,rt2,rt6,rt3,rt0,rt263,rt446,rt447,rt483,rt264,rt72] [rt5,rt5,rt5,rt5,rt5,rt5,rt145,rt145,rt3,rt0,rt3,rt47,rt47,rt47,rt182,rt47,rt47,rt47,rt182,rt47,rt448,rt265,rt265,rt264,rt72],
+quote90 12055 77542600340 5686091317 96404311 2820451 0 0 [rt0,rt1,rt0,rt1,rt1,rt49,rt2,rt1,rt3,rt2,rt792,rt0,rt2,rt2,rt1,rt0,rt0,rt0,rt0,rt263,rt446,rt447,rt483,rt264,rt72] [rt5,rt5,rt5,rt5,rt5,rt5,rt145,rt145,rt3,rt0,rt182,rt47,rt47,rt47,rt182,rt47,rt47,rt47,rt182,rt47,rt448,rt265,rt265,rt264,rt72],
+quote90 12055 77542600340 6025062481 96404311 2820451 0 0 [rt0,rt2,rt966,rt2,rt2,rt49,rt2,rt1,rt6,rt1,rt0,rt0,rt0,rt1,rt2,rt6,rt1,rt3,rt0,rt263,rt446,rt447,rt483,rt264,rt72] [rt5,rt5,rt5,rt5,rt5,rt5,rt145,rt145,rt2,rt484,rt182,rt47,rt47,rt47,rt182,rt47,rt47,rt47,rt182,rt47,rt448,rt265,rt265,rt264,rt72],
+quote90 12055 77542600340 5545853952 96404311 2820451 0 0 [rt3,rt2,rt12,rt2,rt0,rt12,rt0,rt558,rt1,rt16,rt16,rt1,rt12,rt1,rt3,rt2,rt1,rt12,rt3,rt263,rt446,rt447,rt483,rt264,rt72] [rt5,rt5,rt5,rt5,rt5,rt5,rt145,rt145,rt3,rt0,rt182,rt47,rt47,rt47,rt1,rt47,rt47,rt47,rt182,rt47,rt448,rt265,rt265,rt264,rt72],
+quote90 12055 77542600340 6087537359 102139133 2654208 0 0 [rt1,rt1,rt6,rt312,rt2,rt374,rt6,rt1,rt2,rt1,rt792,rt2,rt0,rt2,rt2,rt41,rt2,rt2,rt0,rt263,(61862343,4468527),(123689720,2170667),rt483,rt264,rt429] [rt5,rt5,rt5,rt5,rt5,rt5,rt731,rt731,rt484,rt484,rt746,rt370,rt370,rt370,rt746,rt370,rt370,rt370,rt746,rt370,(128940809,2069846),rt265,rt265,rt264,rt429],
+quote90 12055 78505773101 5413620461 136612652 1953518 0 0 [rt0,rt1,rt2,rt3,rt1,rt0,rt1,rt2,rt1,rt6,(188446211,1380435),rt2,rt0,rt2,rt41,rt3,rt12,rt0,rt3,(97198542,2797427),(67100868,4112302),(125738659,2131328),(160307961,1645324),(112790164,2391004),(124913640,2147168)] [rt747,rt747,rt747,rt747,rt747,rt747,(73716842,3730032),(73716842,3730032),rt1,rt0,(194397058,1331148),rt641,rt641,rt641,rt0,rt641,rt641,rt641,rt1,rt641,(139859560,1904624),(112790376,2390999),(112790376,2390999),(112790164,2391004),(124913640,2147168)],
+quote90 12055 100809043203 1324038350 202924386 1260521 0 0 [rt1,rt0,rt6,rt2,rt6,rt0,rt6,rt0,rt6,rt0,rt1,rt0,rt0,rt1,rt0,rt2,rt1,rt2,rt2,(121291142,2216720),(73425268,3745949),(128212316,2083833),(170676237,1527612),(115806727,2322021),(126163063,2123179)] [rt414,rt414,rt414,rt414,rt3,rt414,rt980,rt980,rt0,rt6,(222928041,1147559),rt371,rt371,rt371,(222928041,1147559),rt371,rt371,rt371,(222928041,1147559),rt371,(153041623,1728303),(120085346,2239871),(120085346,2239871),(115806727,2322021),(126163063,2123179)],
+quote90 12055 77542600340 5872977722 126274145 2121046 0 0 [rt0,rt0,rt2,rt3,rt0,rt411,rt2,(177345381,1472376),rt0,rt0,rt0,rt2,rt0,rt0,rt1,rt1,rt0,rt0,rt1,rt263,(63716012,4338029),(124414744,2156747),rt483,rt264,rt430] [rt5,rt5,rt5,rt5,rt5,rt5,rt732,rt732,rt0,rt1,rt0,rt172,rt172,rt172,rt981,rt172,rt172,rt172,rt0,rt172,(132804444,2010866),rt265,rt265,rt264,rt430],
+quote90 12055 77542600340 6087537359 96404311 2820451 0 0 [rt0,rt2,rt2,rt2,rt2,rt49,rt6,rt558,rt6,rt6,rt0,rt0,rt2,rt2,rt0,rt6,rt1,rt0,rt1,rt263,rt446,rt447,rt483,rt264,rt72] [rt5,rt5,rt5,rt5,rt5,rt5,rt145,rt145,rt2,rt484,rt182,rt47,rt47,rt47,rt182,rt47,rt47,rt47,rt182,rt47,rt448,rt265,rt265,rt264,rt72],
+quote90 12055 77542600340 6087537359 112063768 2408324 0 0 [rt52,rt16,rt1,rt1,rt3,rt3,rt3,rt16,rt2,rt1,rt3,rt0,rt12,rt2,rt0,rt0,rt0,rt0,rt0,rt263,(62624596,4414865),(123987859,2164943),rt483,rt264,(124029326,2164147)] [rt5,rt5,rt5,rt5,rt5,rt5,rt733,rt733,rt0,rt1,rt1,rt372,rt372,rt372,rt1,rt372,rt372,rt372,(175672058,1486235),rt372,(130529587,2045122),rt265,rt265,rt264,(124029326,2164147)]]
 private theorem success : checkAll pk1_18_18_18_0 lg mn introIndices startCap tickets = true := by decide +kernel
-private theorem amount : price pk1_18_18_18_0 lg mn ≤ 99528759107660760 := by decide +kernel
-theorem cert : Cert pk1_18_18_18_0 ![5000000000000,1490000000000,0,0] 99528759107660760 := approve _ lg mn tickets _ success amount
-theorem total : totalFee pk1_18_18_18_0 99528759107660760 ≤ 101874613310517314 := by decide +kernel
+private theorem amount : price pk1_18_18_18_0 lg mn ≤ 86580966489036843 := by decide +kernel
+theorem cert : Cert pk1_18_18_18_0 vx1 86580966489036843 := approve _ lg mn tickets _ success amount
+theorem total : totalFee pk1_18_18_18_0 86580966489036843 ≤ 89443589451757275 := by decide +kernel
 end pk1_18_18_18_0_v
 
 namespace pk1_18_18_2_0_v
-private def lg : Ledger := ⟨![5000000000000,1490000000000,0,0],![165474995212,0,0,445609500],fun i => ([![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![462969260545,76515754945,0,377785064],
-![0,0,0,602020907],
-![282174394026,0,10185599619,0],
-![0,0,0,0],
-![1418564980519,0,52190718,0],
-![0,94620372947,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,0,0,0],
-![0,10263830407,0,240701418],
-![0,0,0,0],
-![0,52935190694,83039775347,0],
-![6774412959825,357833711624,0,1521535883],
-![0,0,0,0],
-![39502767798654,949774880094,51010658507,0],
-![38408058643611,0,0,0]] : List Vec).getD i (fun _ => 0)⟩
+private def lg : Ledger := ⟨vx1,vx3,fun i => ([vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+![365229005750,208556574093,14751888633,932148547],
+vx0,
+![2694545461732,0,7292788120,0],
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+vx0,
+![2179936398639,219840243621,115559644364,0],
+![24674403423001,252502669450,0,1323373486],
+![10032988922557,0,0,0],
+![0,533088088392,0,4634],
+![22305426880444,224499182801,0,0]] : List Vec).getD i (fun _ => 0)⟩
 private def mn : Menu
-  | none => ![975030572881,94188042413,25306014861,487250842]
+  | none => ![834875124877,77543387789,14326504650,532028568]
   | some i => match i.val with
-    | 1 => ![379917954009,86747857984,15896977150,451680044]
-    | 3 => ![375235374560,86747857984,15896977150,457173444]
-    | 4 => ![375235374560,86747857984,15896977150,457173444]
-    | 5 => ![730001695201,90543525741,15896977150,660524520]
-    | 7 => ![1092359278544,86794078705,15984582305,610240844]
-    | 9 => ![739738195820,86747646019,18066589015,652005347]
-    | 10 => ![1149425975311,86949664130,16113974330,605739119]
-    | 12 => ![759521631578,113032994118,15896977150,634723819]
-    | 13 => ![825490854820,88517131501,23259511235,581298395]
-    | 15 => ![2564164471948,93415551126,19563169005,497240309]
-    | 16 => ![3303870801820,160697479916,42599370560,227010939]
-    | 17 => ![2035456926516,86747857984,15896977150,615454237]
-    | 18 => ![1964588299796,86747857984,15896977150,615454237]
+    | 1 => ![635935335964,51513247379,12004901818,249721244]
+    | 3 => ![585363811893,51513561860,11046669506,249721244]
+    | 4 => ![585363811893,51513561860,11046669506,249721244]
+    | 5 => ![888100506877,77543387789,14326504650,532028568]
+    | 7 => vx43
+    | 9 => vx43
+    | 10 => vx43
+    | 12 => vx43
+    | 13 => ![760936556478,77543387789,14326504650,532028568]
+    | 15 => ![1269602173879,78478058469,14875079858,521496608]
+    | 16 => ![1882540329541,100809829043,24045975274,448507063]
+    | 17 => ![940742580877,77543387789,14326504650,532028568]
+    | 18 => vx43
     | _ => fun _ => 0
 private def tickets : List Ticket := [
-⟨50956,86746856970,15895968717,127574842,3058623,88188923,4516796,[70464195, 70464195, 70464195, 70464195, 70464195, 70464195, 56383478, 56383478, 166131009, 166131009, 143597522, 80912487, 80912487, 80912487, 151481855, 80912487, 80912487, 80912487, 151481855, 75533911, 66848479, 113134153, 113134169, 145831568, 177983010],[5702015, 5702015, 5702015, 5702015, 5702015, 5702015, 7177940, 7177940, 2303850, 2303850, 2697119, 4938881, 4938881, 4938881, 2547959, 4938881, 4938881, 4938881, 2547959, 5306243, 6023660, 3477023, 3477023, 2648028, 2140808]⟩,
-⟨50956,86746856970,15895968717,126002473,3102676,87101988,4571730,[69859219, 69859219, 69859219, 69859219, 69859219, 69859219, 56121651, 56121651, 166131009, 166131009, 143597522, 80912487, 80912487, 80912487, 151220028, 80912487, 80912487, 80912487, 151220028, 75533911, 66732936, 113134153, 113134169, 145817628, 177983010],[5750205, 5750205, 5750205, 5750205, 5750205, 5750205, 7211646, 7211646, 2303850, 2303850, 2697119, 4938881, 4938881, 4938881, 2552322, 4938881, 4938881, 4938881, 2552322, 5306243, 6034154, 3477023, 3477023, 2648334, 2140808]⟩,
-⟨50956,86746856970,15895968717,126002473,3102676,87101988,4571730,[69859219, 69859219, 69859219, 69859219, 69859219, 69859219, 56121651, 56121651, 166131009, 166131009, 143597522, 80912487, 80912487, 80912487, 151220028, 80912487, 80912487, 80912487, 151220028, 75533911, 66732936, 113134153, 113134169, 145817628, 177983010],[5750205, 5750205, 5750205, 5750205, 5750205, 5750205, 7211646, 7211646, 2303850, 2303850, 2697119, 4938881, 4938881, 4938881, 2552322, 4938881, 4938881, 4938881, 2552322, 5306243, 6034154, 3477023, 3477023, 2648334, 2140808]⟩,
-⟨51339,90542745398,15895961461,0,0,0,0,[94315462, 94315462, 94315462, 94315462, 94315462, 94315462, 66706046, 66706046, 166131009, 166131009, 143597522, 80912487, 80912487, 80912487, 151946215, 80912487, 80912487, 80912487, 151946215, 75533911, 71403797, 113134153, 113134169, 146381146, 177983010],[4207158, 4207158, 4207158, 4207158, 4207158, 4207158, 6036596, 6036596, 2303850, 2303850, 2697119, 4938881, 4938881, 4938881, 2540221, 4938881, 4938881, 4938881, 2540221, 5306243, 5627170, 3477023, 3477023, 2635951, 2140808]⟩,
-⟨50434,86793243373,15983572096,0,0,0,0,[101812575, 101812575, 101812575, 101812575, 101812575, 101812575, 86967597, 86967597, 166689006, 166689006, 144078871, 81183711, 81183711, 81183711, 152455549, 81183711, 81183711, 81183711, 152455549, 75787106, 80345158, 113224936, 113224951, 147459880, 178080349],[3886876, 3886876, 3886876, 3886876, 3886876, 3886876, 4578522, 4578522, 2294552, 2294552, 2686542, 4922740, 4922740, 4922740, 2531734, 4922740, 4922740, 4922740, 2531734, 5288717, 4973216, 3473865, 3473864, 2614980, 2139632]⟩,
-⟨53259,86746856970,18065564860,0,0,0,0,[95573396, 95573396, 95573396, 95573396, 95573396, 95573396, 67250466, 67250466, 170456466, 179950195, 155518468, 86867122, 86867122, 86867122, 162348843, 86867122, 86867122, 86867122, 162348843, 81804467, 71644048, 113134153, 115382471, 146410131, 178388362],[4150794, 4150794, 4150794, 4150794, 4150794, 4150794, 5987149, 5987149, 2231772, 2117033, 2480694, 4584502, 4584502, 4584502, 2366875, 4584502, 4584502, 4584502, 2366875, 4885796, 5608033, 3477023, 3400216, 2635314, 2135909]⟩,
-⟨49792,86948881048,16112960731,0,0,0,0,[102490449, 102490449, 102490449, 102490449, 102490449, 102490449, 90158528, 90158528, 167513157, 167513157, 144789815, 81584305, 81584305, 81584305, 153207827, 81584305, 81584305, 81584305, 153207827, 76161071, 81753306, 113359021, 113359036, 147629767, 178224118],[3858202, 3858202, 3858202, 3858202, 3858202, 3858202, 4417251, 4417251, 2280818, 2280818, 2670919, 4898899, 4898899, 4898899, 2519198, 4898899, 4898899, 4898899, 2519198, 5262832, 4888841, 3469200, 3469199, 2612149, 2137894]⟩,
-⟨56174,113032213775,15895925038,0,0,0,0,[98129408, 98129408, 98129408, 98129408, 98129408, 98129408, 68356680, 68356680, 129133695, 146945235, 143597522, 80912487, 80912487, 80912487, 151946215, 80912487, 80912487, 80912487, 151946215, 75533911, 72132217, 113134153, 113134169, 146469026, 177983010],[4042675, 4042675, 4042675, 4042675, 4042675, 4042675, 5886675, 5886675, 3014949, 2623556, 2697119, 4938881, 4938881, 4938881, 2540221, 4938881, 4938881, 4938881, 2540221, 5306243, 5569147, 3477023, 3477023, 2634020, 2140808]⟩,
-⟨60565,88516318962,23258447543,0,0,0,0,[106652563, 106652563, 106652563, 106652563, 106652563, 106652563, 72045409, 72045409, 202924353, 202924353, 167143786, 89432726, 89432726, 89432726, 167143786, 89432726, 89432726, 89432726, 167143786, 89432726, 73760041, 115847806, 120763738, 146665416, 178563011],[3702533, 3702533, 3702533, 3702533, 3702533, 3702533, 5576062, 5576062, 1839373, 1839373, 2286974, 4453933, 4453933, 4453933, 2286974, 4453933, 4453933, 4453933, 2286974, 4453933, 5439481, 3387179, 3249450, 2629705, 2133798]⟩,
-⟨42118,93414768660,9037683234,0,0,0,0,[123701897, 123701897, 123701897, 123701897, 123701897, 123701897, 113739247, 113739247, 189482550, 189482550, 163741433, 92262926, 92262926, 92262926, 173261284, 92262926, 92262926, 92262926, 170456466, 86129841, 116662712, 116933316, 116933331, 151841426, 182056556],[3167131, 3167131, 3167131, 3167131, 3167131, 3167131, 3455971, 3455971, 2001827, 2001827, 2343669, 4310894, 4310894, 4310894, 2197874, 4310894, 4310894, 4310894, 2231772, 4628380, 3364348, 3356766, 3356766, 2541967, 2091576]⟩,
-⟨0,160696697851,0,0,0,0,0,[250671239, 269774007, 269774007, 269774007, 250671239, 250671239, 210626256, 202924353, 250671239, 202924353, 250671239, 163582436, 163582436, 163582436, 202924353, 163582436, 163582436, 163582436, 202924353, 152708459, 134915346, 140805027, 140805043, 154043523, 183610628],[1445925, 1347979, 1347979, 1347979, 1445925, 1445925, 1775907, 1839373, 1445925, 1839373, 1445925, 2346319, 2346319, 2346319, 1839373, 2346319, 2346319, 2346319, 1839373, 2527519, 2887902, 2758482, 2758481, 2505272, 2072794]⟩,
-⟨46734,86746856970,13839135875,0,0,0,0,[101254578, 101254578, 101254578, 101254578, 101254578, 101254578, 92424178, 92424178, 166131009, 166131009, 143597522, 80912487, 80912487, 80912487, 151946215, 80912487, 80912487, 80912487, 151946215, 75533911, 103616580, 113134153, 113134169, 150267470, 177983010],[3910480, 3910480, 3910480, 3910480, 3910480, 3910480, 4302744, 4302744, 2303850, 2303850, 2697119, 4938881, 4938881, 4938881, 2540221, 4938881, 4938881, 4938881, 2540221, 5306243, 3810567, 3477023, 3477023, 2568195, 2140808]⟩,
-⟨44896,86746856970,12668531493,0,0,0,0,[101254578, 101254578, 101254578, 101254578, 101254578, 101254578, 92424178, 92424178, 166131009, 166131009, 143597522, 80912487, 80912487, 80912487, 151946215, 80912487, 80912487, 80912487, 129133695, 75533911, 101867860, 113134153, 113134169, 150056495, 177983010],[3910480, 3910480, 3910480, 3910480, 3910480, 3910480, 4302744, 4302744, 2303850, 2303850, 2697119, 4938881, 4938881, 4938881, 2540221, 4938881, 4938881, 4938881, 3014949, 5306243, 3884538, 3477023, 3477023, 2571711, 2140808]⟩,
-⟨63666,94187256566,25304923639,0,0,0,0,[125972928, 125972928, 125972928, 125972928, 125972928, 125972928, 80404005, 80404005, 146945235, 129133695, 170456466, 93906746, 93906746, 93906746, 175505429, 93906746, 93906746, 93906746, 146945235, 93906746, 77450009, 118317960, 122884467, 147110594, 178867572],[3103504, 3103504, 3103504, 3103504, 3103504, 3103504, 4969142, 4969142, 2623556, 3014949, 2231772, 4227815, 4227815, 4227815, 2170751, 4227815, 4227815, 4227815, 2623556, 4227815, 5173613, 3317973, 3190033, 2620801, 2130117]⟩]
+quote90 12055 51512460826 7076422806 162228344 1623394 109372908 2472482 [rt0,rt0,(264419241,942585),rt465,rt325,rt308,rt0,rt3,rt6,rt3,rt0,rt0,rt0,rt1,rt3,rt2,rt2,rt0,rt2,(92607633,2942315),rt915,rt916,(170725366,1527205),rt974,rt379] [rt11,rt11,rt11,rt11,rt11,rt11,rt728,rt728,rt0,rt2,rt744,rt369,rt369,rt369,rt744,rt369,rt369,rt369,rt744,rt369,rt917,rt975,rt975,rt974,rt379],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt0,rt382,rt0,rt136,rt137,rt138,rt2,rt789,rt6,rt2,rt0,rt0,rt2,rt1,rt1,rt6,rt2,rt0,rt3,rt977,rt541,rt542,rt976,rt565,rt186] [rt11,rt11,rt11,rt11,rt11,rt11,rt403,rt403,rt0,rt745,rt405,rt171,rt171,rt171,rt405,rt171,rt171,rt171,rt405,rt171,rt543,rt566,rt566,rt565,rt186],
+quote90 12055 51512460826 7076422806 149279259 1771268 109372908 2472482 [rt2,rt2,rt2,rt136,rt137,rt138,rt2,rt789,rt2,rt0,(174656529,1494646),rt0,rt2,rt2,rt1,rt6,rt0,rt0,rt0,rt977,rt541,rt542,rt976,rt565,rt186] [rt11,rt11,rt11,rt11,rt11,rt11,rt403,rt403,rt745,rt745,rt405,rt171,rt171,rt171,rt405,rt171,rt171,rt171,rt405,rt171,rt543,rt566,rt566,rt565,rt186],
+quote90 12055 77542600340 5715895589 119208089 2256715 0 0 [rt0,rt2,rt1,rt1,rt0,rt309,rt2,rt1,rt0,rt2,rt792,rt1,rt1,rt1,rt0,rt1,rt6,rt1,rt6,rt263,(63173310,4376235),(124202477,2160822),rt485,rt266,rt656] [rt5,rt5,rt5,rt5,rt5,rt5,rt730,rt730,rt0,rt0,(178072833,1466351),rt172,rt172,rt172,(178072833,1466351),rt172,rt172,rt172,rt0,rt172,(131673280,2027900),rt267,rt267,rt266,rt656],
+quote90 12055 77542600340 5920516119 96404311 2820451 0 0 [rt1,rt1,rt2,rt1,rt1,rt49,rt0,rt558,rt0,rt1,rt1,rt2,rt0,rt2,rt0,rt0,rt6,rt0,rt0,rt263,rt446,rt447,rt485,rt266,rt139] [rt5,rt5,rt5,rt5,rt5,rt5,rt145,rt145,rt0,rt1,rt1,rt47,rt47,rt47,rt182,rt47,rt47,rt47,rt182,rt47,rt448,rt267,rt267,rt266,rt139],
+quote90 12055 77542600340 5686091317 96404311 2820451 0 0 [rt2,rt2,rt2,rt3,rt0,rt49,rt2,rt1,rt0,rt6,rt1,rt2,rt0,rt6,rt2,rt0,rt2,rt1,rt0,rt263,rt446,rt447,rt485,rt266,rt139] [rt5,rt5,rt5,rt5,rt5,rt5,rt145,rt145,rt2,rt1,rt182,rt47,rt47,rt47,rt182,rt47,rt47,rt47,rt182,rt47,rt448,rt267,rt267,rt266,rt139],
+quote90 12055 77542600340 6025062481 96404311 2820451 0 0 [rt1,rt2,rt2,rt250,rt126,rt49,rt6,rt1,rt41,rt0,rt792,rt1,rt0,rt0,rt2,rt6,rt0,rt0,rt0,rt263,rt446,rt447,rt485,rt266,rt139] [rt5,rt5,rt5,rt5,rt5,rt5,rt145,rt145,rt2,rt484,rt182,rt47,rt47,rt47,rt182,rt47,rt47,rt47,rt182,rt47,rt448,rt267,rt267,rt266,rt139],
+quote90 12055 77542600340 5545853952 96404311 2820451 0 0 [rt32,rt0,rt1,rt0,rt0,rt12,rt2,rt558,rt3,rt3,rt16,rt2,rt12,rt2,rt12,rt1,rt12,rt12,rt12,rt263,rt446,rt447,rt485,rt266,rt139] [rt5,rt5,rt5,rt5,rt5,rt5,rt145,rt145,rt3,rt2,rt1,rt47,rt47,rt47,rt182,rt47,rt47,rt47,rt182,rt47,rt448,rt267,rt267,rt266,rt139],
+quote90 12055 77542600340 6087537359 102139133 2654208 0 0 [rt0,rt0,rt0,rt2,rt2,rt374,rt2,rt1,rt6,rt2,rt0,rt1,rt2,rt0,rt2,rt6,rt1,rt1,rt2,rt263,(61862343,4468527),(123689720,2170667),rt485,rt266,rt657] [rt5,rt5,rt5,rt5,rt5,rt5,rt731,rt731,rt2,rt484,rt746,rt370,rt370,rt370,rt746,rt370,rt370,rt370,rt746,rt370,(128940809,2069846),rt267,rt267,rt266,rt657],
+quote90 12055 78477270941 5414990254 136468548 1955688 0 0 [rt0,rt1,rt1,rt0,rt0,rt1,rt1,rt2,rt2,rt6,rt1,rt6,rt0,rt0,rt6,rt1,rt1,rt0,rt2,(97157206,2798626),(67106319,4111963),(125740791,2131287),(172683280,1510989),(121497262,2212763),(129372977,2062539)] [rt748,rt748,rt748,rt748,rt748,rt748,(73740691,3728730),(73740691,3728730),rt0,rt2,rt0,rt642,rt642,rt642,rt1,rt642,rt642,rt642,rt1,rt642,(139870922,1904453),(121497454,2212759),(121497454,2212759),(121497262,2212763),(129372977,2062539)],
+quote90 12055 100809043203 1324038350 202924386 1260521 0 0 [rt1,rt2,rt0,rt12,rt6,rt0,rt2,rt1,rt1,rt3,rt2,rt2,rt0,rt0,rt0,rt2,rt0,rt2,rt0,(121291142,2216720),(73425268,3745949),(128212316,2083833),(183069346,1424968),(124526341,2154604),(130621323,2043741)] [rt414,rt414,rt414,rt414,rt414,rt414,rt980,rt980,rt1,rt0,rt0,rt371,rt371,rt371,rt0,rt371,rt371,rt371,rt2,rt371,(153041623,1728303),(128804940,2072455),(128804940,2072455),(124526341,2154604),(130621323,2043741)],
+quote90 12055 77542600340 5872977722 126274145 2121046 0 0 [rt0,rt3,rt2,rt2,rt126,rt411,rt6,(177345381,1472376),rt2,rt0,rt1,rt0,rt1,rt6,rt0,rt2,rt1,rt1,rt0,rt263,(63716012,4338029),(124414744,2156747),rt485,rt266,rt658] [rt5,rt5,rt5,rt5,rt5,rt5,rt732,rt732,rt484,rt2,rt981,rt172,rt172,rt172,rt981,rt172,rt172,rt172,rt981,rt172,(132804444,2010866),rt267,rt267,rt266,rt658],
+quote90 12055 77542600340 6087537359 96404311 2820451 0 0 [rt0,rt2,rt6,rt250,rt126,rt49,rt6,rt558,rt6,rt3,rt0,rt0,rt1,rt0,rt0,rt41,rt1,rt2,rt1,rt263,rt446,rt447,rt485,rt266,rt139] [rt5,rt5,rt5,rt5,rt5,rt5,rt145,rt145,rt484,rt484,rt182,rt47,rt47,rt47,rt182,rt47,rt47,rt47,rt182,rt47,rt448,rt267,rt267,rt266,rt139],
+quote90 12055 77542600340 6087537359 112063768 2408324 0 0 [rt3,rt12,rt16,rt0,rt32,(145957181,1812801),rt0,rt32,rt1,rt2,rt3,rt0,rt3,rt0,rt1,rt2,rt1,rt1,rt0,rt263,(62624596,4414865),(123987859,2164943),rt485,rt266,(128487586,2078548)] [rt5,rt5,rt5,rt5,rt5,rt5,rt733,rt733,rt2,rt1,rt3,rt372,rt372,rt372,rt0,rt372,rt372,rt372,(175672058,1486235),rt372,(130529587,2045122),rt267,rt267,rt266,(128487586,2078548)]]
 private theorem success : checkAll pk1_18_18_2_0 lg mn introIndices startCap tickets = true := by decide +kernel
-private theorem amount : price pk1_18_18_2_0 lg mn ≤ 101393348914890066 := by decide +kernel
-theorem cert : Cert pk1_18_18_2_0 ![5000000000000,1490000000000,0,0] 101393348914890066 := approve _ lg mn tickets _ success amount
-theorem total : totalFee pk1_18_18_2_0 101393348914890066 ≤ 103739203117746620 := by decide +kernel
+private theorem amount : price pk1_18_18_2_0 lg mn ≤ 87892205922595972 := by decide +kernel
+theorem cert : Cert pk1_18_18_2_0 vx1 87892205922595972 := approve _ lg mn tickets _ success amount
+theorem total : totalFee pk1_18_18_2_0 87892205922595972 ≤ 90754828885316404 := by decide +kernel
 end pk1_18_18_2_0_v
 end
 end Band78A1.Early80

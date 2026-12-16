@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.Layer89Effective
 import ProximityPrize.SubmissionLower.Ax86
 import ProximityPrize.SubmissionLower.Band78A1_Wide
 import ProximityPrize.SubmissionLower.Band78_Pencil
@@ -153,17 +154,37 @@ def totalFee (prof : Profile) : ℕ :=
     prof.initialCap 0 + prof.fixedLimit + contentLimit
 
 
+def tr (prof:Profile) (j:Fin 5):Fin 4:=Layer89.tier j (prof.helperShape j).U
+
+
+def usesTier (prof:Profile) (j:Fin 5):Prop:=
+  2≤j.val ∨ (j.val=1 ∧ (prof.helperShape j).B=(Layer89.deck j 0).shape.B)
+
+instance (prof:Profile) (j:Fin 5):Decidable (prof.usesTier j):=by unfold usesTier;infer_instance
+
+def selected (prof:Profile) (i:Fin 25):Prop:=
+  Layer89.boost i ∧ prof.usesTier (helperIdx i)
+
+instance (prof:Profile) (i:Fin 25):Decidable (prof.selected i):=by unfold selected;infer_instance
+
+def zstep (prof:Profile) (j:Fin 25) (k:Fin 4):Prop :=
+  prof.selected j ∧ (↑((Layer89.fresh j (prof.tr (helperIdx j))).get k):ℚ)≤prof.history j.val k
+
 def Step82 (prof : Profile) (i : ℕ) (hi : i+1<25) (k : Fin 4) : Prop :=
   let j : Fin 25 := ⟨i+1,hi⟩
   min (prof.history i k)
     (HighCore82258_3.pairedCap (freeShape j) (prof.movingShape j) (reserve j) true k) ≤ prof.history (i+1) k ∨
   (∃ u v D : ℕ, Weighted82.validRate (reserve j+1) k u v D ∧
-    Weighted82.bound (freeShape j) (prof.movingShape j) k ((u:ℚ)/D) ((v:ℚ)/D) ≤ prof.history (i+1) k)
+    Weighted82.bound (freeShape j) (prof.movingShape j) k ((u:ℚ)/D) ((v:ℚ)/D) ≤ prof.history (i+1) k) ∨ prof.zstep j k
 
 abbrev auxShape := bankwideFree25.shape
+def xLimit (prof:Profile):ℕ := Layer89.side4 (prof.tr 4)
+abbrev axisShape := (helperBank 4).shape
+abbrev axisPower := timesShape 3 axisShape
+abbrev auxEnvelope : Shape := ⟨0,5710,1255,335910⟩
 abbrev auxAxis (prof : Profile) :=
-  Weighted82.bound {auxShape with U:=31378}
-    {prof.movingShape 24 with U:= 6 * Oct86.side (prof.helperShape 4).U} 1 (487/59049) (1/59049)
+  Weighted82.bound {auxShape with U:=33784}
+    {axisPower with U:= 6 * prof.xLimit} 1 (487/59049) (1/59049)
 
 structure Valid (prof : Profile) : Prop where
   initial_small : ∀ k : Fin 4, prof.initialCap k < K1.p
@@ -173,12 +194,12 @@ structure Valid (prof : Profile) : Prop where
   history_step_le : ∀ (i : Fin 24) (k : Fin 4),
     prof.Step82 i.val (by have := i.isLt;omega) k
   rank_guard : prof.initialCap 2 + 2 < K1.p
-  seed_limit_small : prof.seedLimit < (K1.p : ℚ)
+  seed_limit_small : prof.seedLimit < 4 * (K1.p : ℚ)
   deg_bound : prof.history 24 0 < (prof.degCap + 1 : ℚ)
   aux_fee : 2 * Band.near.fixedFee auxShape.B auxShape.J ≤
     Band.near.fixedFee (prof.movingShape 24).B (prof.movingShape 24).J
-  aux_fit : (prof.helperShape 4).B = 4391 ∧ (prof.helperShape 4).J = 965
-  aux_bound : prof.auxAxis < ((2 * (prof.widCap / 2 + 1) : ℕ) : ℚ)
+  aux_fit : (prof.helperShape 4).B = 5710 ∧ (prof.helperShape 4).J = 1255
+  aux_bound : Layer89.axisLimit (prof.tr 4) ≤ prof.widCap
   wid_drop : prof.history 24 1 < prof.history 0 1
 
 end Profile
@@ -287,20 +308,20 @@ theorem pairedCap_le_witness (s t : Shape) (r : ℕ) (sq : Bool) (k : Fin 4)
 theorem height_from_critical_near (a H g0 : ℕ)
     (h1 : (1 - (a : ℚ) * (g0 : ℚ) / ((p + 1 : ℕ) : ℚ)) * Band.near.curveUnit g0 ≤ (H : ℚ))
     (h2 : (1 - (a : ℚ) * ((g0 + 1 : ℕ) : ℚ) / ((p + 1 : ℕ) : ℚ)) * Band.near.curveUnit (g0 + 1) ≤ (H : ℚ))
-    (hR : 0 ≤ (2 : ℚ) * ((a : ℚ) / ((p + 1 : ℕ) : ℚ) * (2 * (1 + 2 * Band.near.lambda))) * g0 +
-      ((a : ℚ) / ((p + 1 : ℕ) : ℚ) * (2 * (1 + 2 * Band.near.lambda))) +
-      ((a : ℚ) / ((p + 1 : ℕ) : ℚ) * (Band.near.mu - (1 + 2 * Band.near.lambda)) - 2 * (1 + 2 * Band.near.lambda)))
-    (hL : (2 : ℚ) * ((a : ℚ) / ((p + 1 : ℕ) : ℚ) * (2 * (1 + 2 * Band.near.lambda))) * g0 -
-      ((a : ℚ) / ((p + 1 : ℕ) : ℚ) * (2 * (1 + 2 * Band.near.lambda))) +
-      ((a : ℚ) / ((p + 1 : ℕ) : ℚ) * (Band.near.mu - (1 + 2 * Band.near.lambda)) - 2 * (1 + 2 * Band.near.lambda)) ≤ 0) :
+    (hR : 0 ≤ (2 : ℚ) * ((a : ℚ) / ((p + 1 : ℕ) : ℚ) * (2 * (267383 : ℚ))) * g0 +
+      ((a : ℚ) / ((p + 1 : ℕ) : ℚ) * (2 * (267383 : ℚ))) +
+      ((a : ℚ) / ((p + 1 : ℕ) : ℚ) * ((1 : ℚ) - (267383 : ℚ)) - 2 * (267383 : ℚ)))
+    (hL : (2 : ℚ) * ((a : ℚ) / ((p + 1 : ℕ) : ℚ) * (2 * (267383 : ℚ))) * g0 -
+      ((a : ℚ) / ((p + 1 : ℕ) : ℚ) * (2 * (267383 : ℚ))) +
+      ((a : ℚ) / ((p + 1 : ℕ) : ℚ) * ((1 : ℚ) - (267383 : ℚ)) - 2 * (267383 : ℚ)) ≤ 0) :
     ∀ g : ℕ, 0 < g → g ≤ 80 →
       max 0 (1 - (a : ℚ) * (g : ℚ) / ((p + 1 : ℕ) : ℚ)) * Band.near.curveUnit g ≤ (H : ℚ) := by
   intro g hg _
   have hcu : ∀ n : ℕ, Band.near.curveUnit n =
-      2 * (1 + 2 * Band.near.lambda) * (n : ℚ) + (Band.near.mu - (1 + 2 * Band.near.lambda)) := by
+      2 * (267383 : ℚ) * (n : ℚ) + ((1 : ℚ) - (267383 : ℚ)) := by
     intro n
-    have h0 : Band.near.curveUnit 0 = Band.near.mu - (1 + 2 * Band.near.lambda) := by decide +kernel
-    have h1' : Band.near.curveUnit 1 = Band.near.mu + (1 + 2 * Band.near.lambda) := by decide +kernel
+    have h0 : Band.near.curveUnit 0 = (1 : ℚ) - (267383 : ℚ) := by decide +kernel
+    have h1' : Band.near.curveUnit 1 = (1 : ℚ) + (267383 : ℚ) := by decide +kernel
     have hlin : Band.near.curveUnit n =
         (n : ℚ) * (Band.near.curveUnit 1 - Band.near.curveUnit 0) + Band.near.curveUnit 0 := by
       change Research6970.Height2313.Lower6960.Prefix6969Rates.curveUnit n =
@@ -314,12 +335,12 @@ theorem height_from_critical_near (a H g0 : ℕ)
   · rw [max_eq_left hneg, zero_mul]; exact Nat.cast_nonneg H
   · push Not at hneg
     rw [max_eq_right hneg.le]
-    set α : ℚ := (a : ℚ) / ((p + 1 : ℕ) : ℚ) * (2 * (1 + 2 * Band.near.lambda))
-    set β : ℚ := (a : ℚ) / ((p + 1 : ℕ) : ℚ) * (Band.near.mu - (1 + 2 * Band.near.lambda)) -
-      2 * (1 + 2 * Band.near.lambda)
-    set γ : ℚ := (H : ℚ) - (Band.near.mu - (1 + 2 * Band.near.lambda))
+    set α : ℚ := (a : ℚ) / ((p + 1 : ℕ) : ℚ) * (2 * (267383 : ℚ))
+    set β : ℚ := (a : ℚ) / ((p + 1 : ℕ) : ℚ) * ((1 : ℚ) - (267383 : ℚ)) -
+      2 * (267383 : ℚ)
+    set γ : ℚ := (H : ℚ) - ((1 : ℚ) - (267383 : ℚ))
     have hα : 0 ≤ α := by
-      have hU1 : (0 : ℚ) ≤ 2 * (1 + 2 * Band.near.lambda) := by decide +kernel
+      have hU1 : (0 : ℚ) ≤ 2 * (267383 : ℚ) := by decide +kernel
       have hD : (0 : ℚ) ≤ ((p + 1 : ℕ) : ℚ) := by positivity
       exact mul_nonneg (div_nonneg (Nat.cast_nonneg a) hD) hU1
     have hq : ∀ n : ℕ, (H : ℚ) - (1 - (a : ℚ) * (n : ℚ) / ((p + 1 : ℕ) : ℚ)) * Band.near.curveUnit n =
@@ -411,7 +432,7 @@ theorem HelperSlot.ofShrunk {u deleted} {M : Model u deleted} {Γ} {F : Family M
     (P : Ext → Jet) (nz : ∀ i, P i ≠ 0) (pcaps : ∀ i, RowCaps (P i) (allShape i))
     (pax : ∀ i (ax : Fin 2), (axisRowMap ax (P i)).degreeOf 0 ≤ axBox i ax)
     (k : Fin 5) (U : ℕ) (hU : U ≤ (helperBank k).shape.U) {G : Jet}
-    (lo : 2414 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2559)
+    (lo : 2402 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2619)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     (hshr : Common (KoalaRect.rectEvaluated Crt (word M) (Helper5.bankAt k U).shape
@@ -437,9 +458,26 @@ theorem HelperSlot.ofShrunk {u deleted} {M : Model u deleted} {Γ} {F : Family M
   refine ⟨⟨V, out, ?_, free_ax_of_prepared out nz pax, fun ax => by
     rw [hUeq]; exact axis_cap86 Crt (word M) out.helper_mem ax⟩, hout⟩
   intro γ hγ H hH
-  have hfit : helperCutoff k M.overhead.toNat + 2 * M.overhead.toNat * helperReserve k < s.m * 179565 := by
+  have hfit : helperCutoff k M.overhead.toNat + 2 * M.overhead.toNat * helperReserve k < s.m * 179536 := by
     rw [hm]; exact helper_cutoff_fit k lo (hi.trans (by decide))
   exact contact_at_mark F Crt noPole residues (hle hH) hfit γ hγ
+
+
+structure AxisSlot88 {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
+    (P : Ext → Jet) (ax : Fin 2) (x : ℕ) where
+  V : Submodule FX Jet
+  full : Prepared P allShape allCopies V Profile.axisShape
+  contact : ∀ γ ∈ Γ, ∀ H ∈ V,
+    Native (RingHom.ker (jetMarkHom (M.label γ) (F.scalar γ))) 81 H
+  free_ax : (axisRowMap ax (full.free (.inr ax))).degreeOf 0 ≤ axBox (.inr ax) ax
+  helper_ax : (axisRowMap ax full.helper).degreeOf 0 ≤ x
+  helper_cap : RowCaps full.helper Profile.axisShape
+
+def AxisSlot88.fixed {u del} {M : Model u del} {Γ} {F : Family M Γ}
+    {P : Ext → Jet} {ax : Fin 2} {x : ℕ} (a : AxisSlot88 F P ax x) :
+    FixedPart (a.full.helper ^ 3) Profile.axisPower :=
+  Classical.choice (K1_14_2_2_1.proof _ _ (pow_ne_zero _ a.full.helper_ne)
+    (a.full.moving_caps (.inr ax)))
 
 structure Rows (prof : Profile) {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D) where
@@ -450,9 +488,17 @@ structure Rows (prof : Profile) {u deleted} {M : Model u deleted} {Γ} (F : Fami
     Native (RingHom.ker (jetMarkHom (M.label γ) (F.scalar γ))) (reserve i + 1) ((slot (helperIdx i)).out.free i) ∧
     Native (RingHom.ker (jetMarkHom (M.label γ) (F.scalar γ))) (reserve i + 1) ((slot (helperIdx i)).out.helper ^ copies i)
   fixedFree : ∀ i, FixedPart ((slot (helperIdx i)).out.free i) (freeShape i)
+  axis : ∀ ax, AxisSlot88 F source ax prof.xLimit
   auxContact : ∀ ax γ, γ ∈ Γ → (∀ k : Fin 5, jetAt (slot k).out.exception (M.label γ) (F.scalar γ) ≠ 0) →
-    Native (RingHom.ker (jetMarkHom (M.label γ) (F.scalar γ))) 243 ((slot 4).full.free (.inr ax))
-  fixedAux : ∀ ax, FixedPart ((slot 4).full.free (.inr ax)) Profile.auxShape
+    Native (RingHom.ker (jetMarkHom (M.label γ) (F.scalar γ))) 243 ((axis ax).full.free (.inr ax))
+  fixedAux : ∀ ax, FixedPart ((axis ax).full.free (.inr ax)) Profile.auxShape
+  same89 : ∀ ax, (axis ax).full.exception = (slot 4).out.exception
+  lo89 : 2402 ≤ M.overhead.toNat
+  hi89 : M.overhead.toNat ≤ 2619
+  noPole89 : ∀ j i, (D.block j).eval (nodeL i) ≠ 0
+  res89 : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ)
+  key89 : ∀ j:Fin 5, prof.usesTier j → prof.helperShape j = (Layer89.deck j (prof.tr j)).shape ∧
+      Layer89.Key Crt (word M) j (prof.tr j) (slot j).out.exception
 
 def Rows.fixedMoving {prof : Profile} {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} (R : Rows prof F Crt) (i : Fin 25) :
@@ -466,8 +512,22 @@ def Rows.ofSlots (prof : Profile) (valid : prof.Valid)
     (P : Ext → Jet)
     (hPcontact : ∀ i γ, γ ∈ Γ →
       Native (RingHom.ker (jetMarkHom (M.label γ) (F.scalar γ))) (allReserve i + 1) (P i))
-    (slot : ∀ k : Fin 5, HelperSlot F P (prof.helperShape k) (helperReserve k)) :
+    (slot : ∀ k : Fin 5, HelperSlot F P (prof.helperShape k) (helperReserve k))
+    (axis : ∀ ax, AxisSlot88 F P ax prof.xLimit)
+    (same : ∀ ax, (axis ax).full.exception = (slot 4).out.exception)
+    (lo89 : 2402 ≤ M.overhead.toNat)
+    (hi89 : M.overhead.toNat ≤ 2619)
+    (noPole89 : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
+    (res89 : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
+    (key89 : ∀ j:Fin 5, prof.usesTier j → prof.helperShape j = (Layer89.deck j (prof.tr j)).shape ∧
+      Layer89.Key Crt (word M) j (prof.tr j) (slot j).out.exception) :
     Rows prof F Crt where
+  same89 := same
+  lo89 := lo89
+  hi89 := hi89
+  noPole89 := noPole89
+  res89 := res89
+  key89 := key89
   valid := valid
   source := P
   slot := slot
@@ -483,20 +543,22 @@ def Rows.ofSlots (prof : Profile) (valid : prof.Valid)
   fixedFree := fun i =>
     Classical.choice (K1_14_2_2_1.proof _ _ ((slot (helperIdx i)).out.free_ne i)
       ((slot (helperIdx i)).out.free_caps i))
+  axis := axis
   auxContact := by
     intro ax γ mem regular
-    refine ((slot 4).full.contacts (.inr ax) _ (RingHom.ker_isPrime _) ?_ 243 81
-      (by change 243 ≤ 3 * 81; decide) (hPcontact (.inr ax) γ mem) ((slot 4).contact γ mem)).1
+    refine ((axis ax).full.contacts (.inr ax) _ (RingHom.ker_isPrime _) ?_ 243 81
+      (by change 243 ≤ 3 * 81; decide) (hPcontact (.inr ax) γ mem) ((axis ax).contact γ mem)).1
     intro van
     apply regular 4
+    rw [same ax] at van
     simpa only [HelperSlot.out,K1_14_2.eval_toJet] using RingHom.mem_ker.mp van
   fixedAux := fun ax =>
-    Classical.choice (K1_14_2_2_1.proof _ _ ((slot 4).full.free_ne (.inr ax))
-      ((slot 4).full.free_caps (.inr ax)))
+    Classical.choice (K1_14_2_2_1.proof _ _ ((axis ax).full.free_ne (.inr ax))
+      ((axis ax).full.free_caps (.inr ax)))
 /-- Free-bank contact directly from `WideData.free_rows`. -/
 theorem free_rows_with_contact {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2414 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2559)
+    (lo : 2402 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2619)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ)) :
     ∃ P : Ext → Jet,
@@ -517,12 +579,12 @@ theorem HelperSlot.ofRawUnit {u deleted} {M : Model u deleted} {Γ} {F : Family 
     (P : Ext → Jet) (nz : ∀ i, P i ≠ 0) (pcaps : ∀ i, RowCaps (P i) (allShape i))
     (pax : ∀ i (ax : Fin 2), (axisRowMap ax (P i)).degreeOf 0 ≤ axBox i ax)
     (k : Fin 5)
-    (lo : 2414 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2559)
+    (lo : 2402 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2619)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     (hno : ∀ Q : Jet, ¬ Common (Helper5.helperSub Crt (word M) k) Q) :
     ∃ sl : HelperSlot F P (helperBank k).shape (helperReserve k), sl.out.exception = 1 := by
-  have hiAll : M.overhead.toNat ≤ 34085 := hi.trans (by decide)
+  have hiAll : M.overhead.toNat ≤ 34105 := hi.trans (by decide)
   let V := Helper5.helperSub Crt (word M) k
   have hle : V ≤ evaluated Crt (word M) (helperBank k).shape (helperCutoff k M.overhead.toNat) :=
     KoalaRect.rectEvaluated_le Crt (word M) _ _ _
@@ -544,12 +606,12 @@ theorem HelperSlot.ofRawKnown {u deleted} {M : Model u deleted} {Γ} {F : Family
     (P : Ext → Jet) (nz : ∀ i, P i ≠ 0) (pcaps : ∀ i, RowCaps (P i) (allShape i))
     (pax : ∀ i (ax : Fin 2), (axisRowMap ax (P i)).degreeOf 0 ≤ axBox i ax)
     (k : Fin 5) {G : Jet}
-    (lo : 2414 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2559)
+    (lo : 2402 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2619)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     (known : Common (Helper5.helperSub Crt (word M) k) G) :
     ∃ sl : HelperSlot F P (helperBank k).shape (helperReserve k), sl.out.exception = G := by
-  have hiAll : M.overhead.toNat ≤ 34085 := hi.trans (by decide)
+  have hiAll : M.overhead.toNat ≤ 34105 := hi.trans (by decide)
   let V := Helper5.helperSub Crt (word M) k
   have hle : V ≤ evaluated Crt (word M) (helperBank k).shape (helperCutoff k M.overhead.toNat) :=
     KoalaRect.rectEvaluated_le Crt (word M) _ _ _
@@ -586,3 +648,5 @@ theorem Rows.intro_tests {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ
 
 end
 end Koala6978.Band78A1.WideShrink
+
+

@@ -1,3 +1,5 @@
+import ProximityPrize.SubmissionLower.AxisBuild88
+import ProximityPrize.SubmissionLower.Axis88
 import ProximityPrize.SubmissionLower.Band78A1_ProfBridge
 import ProximityPrize.SubmissionLower.Band78A1_HelperForbid
 
@@ -26,7 +28,7 @@ open Koala6978.Band78A1.Helper5
    helper_rect_nonzero helper_rect_not_two helper_cutoff_fit helper_rect_common_caps)
 open Koala6978.Band78A1.WideData (freeShape copies)
 open Koala6978.Band78A1.WideShrink
-  (Profile HelperSlot Rows free_rows_with_contact native_mono)
+  (Profile AxisSlot88 HelperSlot Rows free_rows_with_contact native_mono)
 open Koala6978.Band78A1.HelperForbid
   (forbidCutoff affineCap forbid_a1_k forbid_helper naU hvyU dpU IsHeavy IsDeep shr_na shr_heavy shr_deep)
 open Koala6978.Band78A1.RescueTables
@@ -46,31 +48,31 @@ inductive HelperKind {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I �
       (prime : Prime G) (slope : G.natDegree = 1)
       (jd2 : 2 ≤ jetDegree G) (jd7 : jetDegree G ≤ 7)
       (sd1 : 1 ≤ seedDegree G) (sdLt : seedDegree G < forbidCutoff k (jetDegree G))
-      (wtConst : jetDegree G * 128512 - 1 ≤
+      (wtConst : jetDegree G * 128452 - 1 ≤
         RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw)
 
-def classifyHelper {h : ℕ} (lo81 : 2414 ≤ h) (hi : h ≤ 2559) {D : PoleData h}
+def classifyHelper {h : ℕ} (lo81 : 2402 ≤ h) (hi : h ≤ 2619) {D : PoleData h}
     (Crt : CRTLift D) (word : K1.I → L) (k : Fin 5) : HelperKind Crt word k :=
-  have lo : 2414 ≤ h := by omega
+  have lo : 2402 ≤ h := by omega
   if hex : ∃ G : Jet, Common (helperSub Crt word k) G then
     let G := Classical.choose hex
     let com : Common (helperSub Crt word k) G := Classical.choose_spec hex
-    have hiAll : h ≤ 34085 := hi.trans (by decide)
+    have hiAll : h ≤ 34105 := hi.trans (by decide)
     have hcaps := helper_rect_common_caps k Crt word lo hi com.1 com.2.2.1 com.2.1 com.2.2.2
     have hprime : Prime G := Prefix6969MiddleTransfer.prime_of_irred com.1
     let phys : HelperPhysicalModel.Model Crt G :=
       Classical.choice (HelperPhysicalModel.exists_model Crt com.1 com.2.1)
     have hraw : 0 < 131071 - h := by omega
     have hlower := HelperWeightCap.weight_lower phys com.1.ne_zero (131071 - h) hraw
-    have hwtConst : jetDegree G * 128512 - 1 ≤
+    have hwtConst : jetDegree G * 128452 - 1 ≤
         RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw := by
       rw [hcaps.1] at hlower
-      have hend : 128512 ≤ 131071 - h := by omega
+      have hend : 128452 ≤ 131071 - h := by omega
       have hm := Nat.mul_le_mul_left (jetDegree G) hend
       rw [Nat.mul_comm (jetDegree G) (131071 - h)] at hm
       omega
     if hjd1 : jetDegree G = 1 then
-      have hw1 : 128511 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw := by
+      have hw1 : 128451 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw := by
         rw [hjd1] at hwtConst; omega
       have hsdCap : seedDegree G ≤ affineCap k :=
         forbid_a1_k lo81 hi Crt word phys k com (by omega) hw1
@@ -189,13 +191,13 @@ structure SlotData {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I →
       Prime (canon k) ∧ (canon k).natDegree = 1 ∧
       2 ≤ jetDegree (canon k) ∧ jetDegree (canon k) ≤ 7 ∧
       1 ≤ seedDegree (canon k) ∧ seedDegree (canon k) < forbidCutoff k (jetDegree (canon k)) ∧
-      jetDegree (canon k) * 128512 - 1 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw
+      jetDegree (canon k) * 128452 - 1 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw
 
 private def slotOfRaw {u del} {M : Model u del} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D}
     (P : Ext → Jet) (nz : ∀ i, P i ≠ 0) (pcaps : ∀ i, RowCaps (P i) (allShape i))
     (pax : ∀ i (ax : Fin 2), (Koala6978.ShaveS2Core.axisRowMap ax (P i)).degreeOf 0 ≤ axBox i ax)
-    (lo : 2414 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2559)
+    (lo : 2402 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2619)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     (k : Fin 5) (hk : HelperKind Crt (word M) k) (ex : Jet) (hc : hk.CanonProp ex) :
@@ -234,9 +236,34 @@ private theorem prof_slot_fits (pid : ProfId) (k : Fin 5) :
     (((31 - profKillMask pid) >>> (slotSource pid k).val) &&& 1 = 1) := by
   cases pid <;> fin_cases k <;> decide
 
+
+private theorem has89 (pid:ProfId) (j:Fin 5) : (profOf pid).usesTier j →
+    slotSource pid j = j ∧
+    ((profOf pid).tr j).val = slotTier pid j ∧
+    let a:=(profOf pid).helperShape j
+    let b:=(Layer89.deck j ((profOf pid).tr j)).shape
+    a.m=b.m ∧ a.B=b.B ∧ a.J=b.J ∧ a.U=b.U := by
+  cases pid <;> fin_cases j <;> decide
+
+private theorem eq89 {s t:K1_14.Shape} (b:s.m=t.m ∧ s.B=t.B ∧ s.J=t.J ∧ s.U=t.U):s=t:=by
+  cases s
+  cases t
+  simp_all
+
+private theorem axisLimitSource (pid:ProfId) :
+    (profOf pid).xLimit =
+      if ((profDpMask pid >>> (4:ℕ)) &&& 1) == 1 then 35683
+      else if ((profHvyMask pid >>> (4:ℕ)) &&& 1) == 1 then 44435
+      else if ((profNaMask pid >>> (4:ℕ)) &&& 1) == 1 then 54908
+      else 81298 := by
+  cases pid <;> decide
+
+private theorem slotFourSource (pid:ProfId) : slotSource pid 4 = 4 := by
+  cases pid <;> decide
+
 theorem buildRows_general {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2414 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2559)
+    (lo : 2402 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2619)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     (sd : SlotData Crt (word M)) (pid : ProfId)
@@ -278,8 +305,8 @@ theorem buildRows_general {u del} {M : Model u del} {Γ : Finset K} (F : Family 
         · rw [if_pos h1]
           have hna := hNa k (beq_iff_eq.mp h1)
           obtain ⟨phys, _, _, jd2, _, sd1, _, hwt⟩ := sd.nonaffSpec k hna
-          have hw2 : 257023 ≤ RawPhysicalDegree.weight (131071 - M.overhead.toNat) (131071 - M.overhead.toNat - 1) phys.raw := by
-            have := Nat.mul_le_mul_right 128512 jd2; omega
+          have hw2 : 256903 ≤ RawPhysicalDegree.weight (131071 - M.overhead.toNat) (131071 - M.overhead.toNat - 1) phys.raw := by
+            have := Nat.mul_le_mul_right 128452 jd2; omega
           exact HelperSlot.ofShrunk P nz pcaps pax k (naU k) (by fin_cases k <;> decide) lo hi noPole residues
             (shr_na k lo hi Crt (word M) phys (hcom k hna) jd2 sd1 hw2)
         · rw [if_neg h1]
@@ -288,8 +315,69 @@ theorem buildRows_general {u del} {M : Model u del} {Γ : Finset K} (F : Family 
   let sl : ∀ k : Fin 5, HelperSlot F P ((profOf pid).helperShape k) (helperReserve k) := fun k =>
     let hfit := prof_slot_fits pid k
     widenHelperSlot (baseSl (slotSource pid k)) hfit.1 hfit.2.1 hfit.2.2.1 hfit.2.2.2.1
-  refine ⟨Rows.ofSlots (profOf pid) (profValid pid) P hPcon sl, fun k => ?_⟩
+  have mkAxis : ∀ ax:Fin 2, ∃ a : AxisSlot88 F P ax (profOf pid).xLimit, a.full.exception = sd.canon 4 := by
+    intro ax
+    rw [axisLimitSource]
+    by_cases h3 : (((profDpMask pid >>> (4:ℕ)) &&& 1) == 1) = true
+    · rw [if_pos h3]
+      obtain ⟨hna, hdp⟩ := hDp 4 (beq_iff_eq.mp h3)
+      obtain ⟨phys, _, _, _, _, sd1, _, hwt⟩ := sd.nonaffSpec 4 hna
+      exact AxisSlot88.ofKnown P nz pcaps pax ax 35683 lo hi noPole residues
+        (Axis88.shr_deep ax lo hi Crt (word M) phys (hcom 4 hna) sd1 hwt hdp)
+    · rw [if_neg h3]
+      by_cases h2 : (((profHvyMask pid >>> (4:ℕ)) &&& 1) == 1) = true
+      · rw [if_pos h2]
+        obtain ⟨hna, hhv⟩ := hHvy 4 (beq_iff_eq.mp h2)
+        obtain ⟨phys, _, _, _, _, sd1, _, hwt⟩ := sd.nonaffSpec 4 hna
+        exact AxisSlot88.ofKnown P nz pcaps pax ax 44435 lo hi noPole residues
+          (Axis88.shr_heavy ax lo hi Crt (word M) phys (hcom 4 hna) sd1 hwt hhv)
+      · rw [if_neg h2]
+        by_cases h1 : (((profNaMask pid >>> (4:ℕ)) &&& 1) == 1) = true
+        · rw [if_pos h1]
+          have hna := hNa 4 (beq_iff_eq.mp h1)
+          obtain ⟨phys, _, _, jd2, _, sd1, _, hwt⟩ := sd.nonaffSpec 4 hna
+          have hw2 : 256903 ≤ RawPhysicalDegree.weight (131071 - M.overhead.toNat) (131071 - M.overhead.toNat - 1) phys.raw := by
+            have := Nat.mul_le_mul_right 128452 jd2; omega
+          exact AxisSlot88.ofKnown P nz pcaps pax ax 54908 lo hi noPole residues
+            (Axis88.shr_na ax lo hi Crt (word M) phys (hcom 4 hna) jd2 sd1 hw2)
+        · rw [if_neg h1]
+          obtain ⟨a,ae⟩:=slotOfRaw P nz pcaps pax lo hi noPole residues 4 (sd.hk 4) (sd.canon 4) (sd.hcanon 4)
+          exact ⟨AxisSlot88.ofRaw a ax,ae⟩
+  choose axis aeq using mkAxis
+  have same (ax:Fin 2) : (axis ax).full.exception = (sl 4).out.exception := by
+    have e:(sl 4).out.exception=sd.canon (slotSource pid 4):=hbaseEx (slotSource pid 4)
+    rw [slotFourSource] at e
+    exact (aeq ax).trans e.symm
+  have key (j:Fin 5) (act:(profOf pid).usesTier j) :
+      (profOf pid).helperShape j=(Layer89.deck j ((profOf pid).tr j)).shape ∧
+      Layer89.Key Crt (word M) j ((profOf pid).tr j) (sl j).out.exception:=by
+    obtain ⟨eq,tier,shape⟩:=has89 pid j act
+    refine ⟨eq89 shape,?_⟩
+    have exc:(sl j).out.exception=sd.canon (slotSource pid j):=hbaseEx (slotSource pid j)
+    rw [exc,eq]
+    unfold slotTier at tier
+    split at tier
+    next hd =>
+      obtain ⟨hna,hdp⟩:=hDp j (beq_iff_eq.mp hd)
+      obtain ⟨_,_,s,_,_,su,_⟩:=sd.nonaffSpec j hna
+      rw [show (profOf pid).tr j=3 from Fin.ext tier]
+      exact Layer89.deep_key (hcom j hna) s su hdp
+    split at tier
+    next hh =>
+      obtain ⟨hna,hvy⟩:=hHvy j (beq_iff_eq.mp hh)
+      obtain ⟨_,_,s,_,_,su,_⟩:=sd.nonaffSpec j hna
+      rw [show (profOf pid).tr j=2 from Fin.ext tier]
+      exact Layer89.heavy_key (hcom j hna) s su hvy
+    split at tier
+    next hp =>
+      have hna:=hNa j (beq_iff_eq.mp hp)
+      obtain ⟨_,_,s,b,_,su,_⟩:=sd.nonaffSpec j hna
+      rw [show (profOf pid).tr j=1 from Fin.ext tier]
+      exact Layer89.main_key (hcom j hna) b s su
+    exact Or.inl (Fin.ext tier)
+  refine ⟨Rows.ofSlots (profOf pid) (profValid pid) P hPcon sl axis same lo hi noPole residues key, fun k => ?_⟩
   exact ⟨slotSource pid k, (prof_slot_fits pid k).2.2.2.2, hbaseEx (slotSource pid k)⟩
 
 end
 end Koala6978.Band78A1.Slots
+

@@ -5,6 +5,35 @@ import ProximityPrize.SubmissionLower.Rank87E63_17
 import ProximityPrize.SubmissionLower.Rank87E66_15
 import ProximityPrize.SubmissionLower.Rank87E62_18
 import ProximityPrize.SubmissionLower.Rank87E67_15
+import ProximityPrize.SubmissionLower.Rank87E60_19
+import ProximityPrize.SubmissionLower.Rank87E75_10
+import ProximityPrize.SubmissionLower.Rank87E59_20
+import ProximityPrize.SubmissionLower.Rank87E72_12
+import ProximityPrize.SubmissionLower.Rank87E64_17
+import ProximityPrize.SubmissionLower.Rank87E56_22
+import ProximityPrize.SubmissionLower.Rank87E73_11
+import ProximityPrize.SubmissionLower.Rank87E61_19
+import ProximityPrize.SubmissionLower.Rank87E69_14
+import ProximityPrize.SubmissionLower.Rank87E64_16
+import ProximityPrize.SubmissionLower.Rank87E61_18
+import ProximityPrize.SubmissionLower.Rank87E71_12
+import ProximityPrize.SubmissionLower.Rank87E57_21
+import ProximityPrize.SubmissionLower.Rank87E74_11
+import ProximityPrize.SubmissionLower.Rank87E58_21
+import ProximityPrize.SubmissionLower.Rank87E55_23
+import ProximityPrize.SubmissionLower.Rank87E66_16
+import ProximityPrize.SubmissionLower.Rank87E69_13
+import ProximityPrize.SubmissionLower.Rank87E58_20
+import ProximityPrize.SubmissionLower.Rank87E71_13
+import ProximityPrize.SubmissionLower.Rank87E63_18
+import ProximityPrize.SubmissionLower.Rank87E67_14
+import ProximityPrize.SubmissionLower.Rank87E62_17
+import ProximityPrize.SubmissionLower.Rank87E60_20
+import ProximityPrize.SubmissionLower.Rank87E52_25
+import ProximityPrize.SubmissionLower.Rank87E51_26
+import ProximityPrize.SubmissionLower.Rank87E68_15
+import ProximityPrize.SubmissionLower.Rank87E54_24
+import ProximityPrize.SubmissionLower.Rank87E59_19
 import ProximityPrize.SubmissionLower.ScalarCore6978
 set_option Elab.async false
 set_option maxRecDepth 24000
@@ -19,7 +48,7 @@ open Finset
 open scoped BigOperators
 
 -- 94 Hall cuts save 487 rank units in the prefix.
--- Explicit null vectors give 67 additional rank savings.
+-- Explicit null vectors give 285 additional rank savings.
 private def allowance : ℕ → ℕ → ℕ
   | 68, 14 => 184
   | 65, 16 => 198
@@ -27,7 +56,36 @@ private def allowance : ℕ → ℕ → ℕ
   | 63, 17 => 209
   | 66, 15 => 194
   | 62, 18 => 213
-  | 67, 15 => 195
+  | 67, 15 => 187
+  | 60, 19 => 224
+  | 75, 10 => 148
+  | 59, 20 => 228
+  | 72, 12 => 163
+  | 64, 17 => 201
+  | 56, 22 => 243
+  | 73, 11 => 159
+  | 61, 19 => 216
+  | 69, 14 => 176
+  | 64, 16 => 205
+  | 61, 18 => 220
+  | 71, 12 => 170
+  | 57, 21 => 239
+  | 74, 11 => 152
+  | 58, 21 => 231
+  | 55, 23 => 246
+  | 66, 16 => 190
+  | 69, 13 => 180
+  | 58, 20 => 235
+  | 71, 13 => 165
+  | 63, 18 => 204
+  | 67, 14 => 190
+  | 62, 17 => 215
+  | 60, 20 => 219
+  | 52, 25 => 261
+  | 51, 26 => 264
+  | 68, 15 => 178
+  | 54, 24 => 249
+  | 59, 19 => 230
   | 99, 1 => 13
   | 98, 1 => 15
   | 95, 2 => 30
@@ -133,6 +191,35 @@ private theorem bound (q u : ℕ) : (blockMatrix source q ((u : ℤ) - 32)).rank
   · exact (rank_le_full 66 15).trans ((block_rank_le_full 66 15).trans E66_15.upper)
   · exact (rank_le_full 62 18).trans ((block_rank_le_full 62 18).trans E62_18.upper)
   · exact (rank_le_full 67 15).trans ((block_rank_le_full 67 15).trans E67_15.upper)
+  · exact (rank_le_full 60 19).trans ((block_rank_le_full 60 19).trans E60_19.upper)
+  · exact (rank_le_full 75 10).trans ((block_rank_le_full 75 10).trans E75_10.upper)
+  · exact (rank_le_full 59 20).trans ((block_rank_le_full 59 20).trans E59_20.upper)
+  · exact (rank_le_full 72 12).trans ((block_rank_le_full 72 12).trans E72_12.upper)
+  · exact (rank_le_full 64 17).trans ((block_rank_le_full 64 17).trans E64_17.upper)
+  · exact (rank_le_full 56 22).trans ((block_rank_le_full 56 22).trans E56_22.upper)
+  · exact (rank_le_full 73 11).trans ((block_rank_le_full 73 11).trans E73_11.upper)
+  · exact (rank_le_full 61 19).trans ((block_rank_le_full 61 19).trans E61_19.upper)
+  · exact (rank_le_full 69 14).trans ((block_rank_le_full 69 14).trans E69_14.upper)
+  · exact (rank_le_full 64 16).trans ((block_rank_le_full 64 16).trans E64_16.upper)
+  · exact (rank_le_full 61 18).trans ((block_rank_le_full 61 18).trans E61_18.upper)
+  · exact (rank_le_full 71 12).trans ((block_rank_le_full 71 12).trans E71_12.upper)
+  · exact (rank_le_full 57 21).trans ((block_rank_le_full 57 21).trans E57_21.upper)
+  · exact (rank_le_full 74 11).trans ((block_rank_le_full 74 11).trans E74_11.upper)
+  · exact (rank_le_full 58 21).trans ((block_rank_le_full 58 21).trans E58_21.upper)
+  · exact (rank_le_full 55 23).trans ((block_rank_le_full 55 23).trans E55_23.upper)
+  · exact (rank_le_full 66 16).trans ((block_rank_le_full 66 16).trans E66_16.upper)
+  · exact (rank_le_full 69 13).trans ((block_rank_le_full 69 13).trans E69_13.upper)
+  · exact (rank_le_full 58 20).trans ((block_rank_le_full 58 20).trans E58_20.upper)
+  · exact (rank_le_full 71 13).trans ((block_rank_le_full 71 13).trans E71_13.upper)
+  · exact (rank_le_full 63 18).trans ((block_rank_le_full 63 18).trans E63_18.upper)
+  · exact (rank_le_full 67 14).trans ((block_rank_le_full 67 14).trans E67_14.upper)
+  · exact (rank_le_full 62 17).trans ((block_rank_le_full 62 17).trans E62_17.upper)
+  · exact (rank_le_full 60 20).trans ((block_rank_le_full 60 20).trans E60_20.upper)
+  · exact (rank_le_full 52 25).trans ((block_rank_le_full 52 25).trans E52_25.upper)
+  · exact (rank_le_full 51 26).trans ((block_rank_le_full 51 26).trans E51_26.upper)
+  · exact (rank_le_full 68 15).trans ((block_rank_le_full 68 15).trans E68_15.upper)
+  · exact (rank_le_full 54 24).trans ((block_rank_le_full 54 24).trans E54_24.upper)
+  · exact (rank_le_full 59 19).trans ((block_rank_le_full 59 19).trans E59_19.upper)
   · exact (block_rank_le_cut 99 1).trans ((rank_le_cut 99 1 5).trans (by decide +kernel))
   · exact (block_rank_le_cut 98 1).trans ((rank_le_cut 98 1 6).trans (by decide +kernel))
   · exact (block_rank_le_cut 95 2).trans ((rank_le_cut 95 2 6).trans (by decide +kernel))
@@ -229,7 +316,7 @@ private theorem bound (q u : ℕ) : (blockMatrix source q ((u : ℤ) - 32)).rank
   · exact (block_rank_le_cut 77 9).trans ((rank_le_cut 77 9 3).trans (by decide +kernel))
   · exact (block_rank_le_cut _ _).trans (rank_le_nominal_cut _ _)
 private def grade (q : ℕ) := total (allowance q) (109 - q)
-private def gradeTable : Fin 106 → ℕ := ![77, 228, 450, 740, 1095, 1512, 1988, 2520, 3105, 3740, 4422, 5148, 5915, 6720, 7560, 8370, 9150, 9901, 10622, 11255, 11802, 12267, 12653, 12963, 13200, 13367, 13467, 13503, 13478, 13395, 13257, 13067, 12828, 12543, 12258, 11973, 11688, 11403, 11118, 10833, 10548, 10263, 9978, 9693, 9408, 9123, 8839, 8556, 8275, 7996, 7720, 7447, 7175, 6906, 6641, 6381, 6125, 5870, 5621, 5378, 5138, 4902, 4661, 4436, 4227, 4002, 3794, 3599, 3393, 3209, 3015, 2842, 2667, 2498, 2334, 2178, 2025, 1880, 1738, 1604, 1475, 1352, 1235, 1123, 1018, 917, 824, 734, 652, 574, 503, 436, 376, 320, 270, 225, 180, 146, 108, 84, 54, 39, 18, 11, 0, 0]
+private def gradeTable : Fin 106 → ℕ := ![77, 228, 450, 740, 1095, 1512, 1988, 2520, 3105, 3740, 4422, 5148, 5915, 6720, 7560, 8370, 9150, 9901, 10622, 11255, 11802, 12267, 12653, 12963, 13200, 13367, 13467, 13503, 13478, 13395, 13257, 13067, 12828, 12543, 12258, 11973, 11688, 11403, 11118, 10833, 10548, 10263, 9978, 9693, 9408, 9123, 8839, 8556, 8275, 7996, 7720, 7439, 7167, 6906, 6634, 6371, 6113, 5860, 5604, 5360, 5120, 4884, 4655, 4430, 4210, 4002, 3788, 3586, 3389, 3198, 3015, 2833, 2661, 2493, 2330, 2173, 2025, 1880, 1738, 1604, 1475, 1352, 1235, 1123, 1018, 917, 824, 734, 652, 574, 503, 436, 376, 320, 270, 225, 180, 146, 108, 84, 54, 39, 18, 11, 0, 0]
 private theorem grade_0 : grade 0 = 77 := by decide +kernel
 private theorem grade_1 : grade 1 = 228 := by decide +kernel
 private theorem grade_2 : grade 2 = 450 := by decide +kernel
@@ -281,31 +368,31 @@ private theorem grade_47 : grade 47 = 8556 := by decide +kernel
 private theorem grade_48 : grade 48 = 8275 := by decide +kernel
 private theorem grade_49 : grade 49 = 7996 := by decide +kernel
 private theorem grade_50 : grade 50 = 7720 := by decide +kernel
-private theorem grade_51 : grade 51 = 7447 := by decide +kernel
-private theorem grade_52 : grade 52 = 7175 := by decide +kernel
+private theorem grade_51 : grade 51 = 7439 := by decide +kernel
+private theorem grade_52 : grade 52 = 7167 := by decide +kernel
 private theorem grade_53 : grade 53 = 6906 := by decide +kernel
-private theorem grade_54 : grade 54 = 6641 := by decide +kernel
-private theorem grade_55 : grade 55 = 6381 := by decide +kernel
-private theorem grade_56 : grade 56 = 6125 := by decide +kernel
-private theorem grade_57 : grade 57 = 5870 := by decide +kernel
-private theorem grade_58 : grade 58 = 5621 := by decide +kernel
-private theorem grade_59 : grade 59 = 5378 := by decide +kernel
-private theorem grade_60 : grade 60 = 5138 := by decide +kernel
-private theorem grade_61 : grade 61 = 4902 := by decide +kernel
-private theorem grade_62 : grade 62 = 4661 := by decide +kernel
-private theorem grade_63 : grade 63 = 4436 := by decide +kernel
-private theorem grade_64 : grade 64 = 4227 := by decide +kernel
+private theorem grade_54 : grade 54 = 6634 := by decide +kernel
+private theorem grade_55 : grade 55 = 6371 := by decide +kernel
+private theorem grade_56 : grade 56 = 6113 := by decide +kernel
+private theorem grade_57 : grade 57 = 5860 := by decide +kernel
+private theorem grade_58 : grade 58 = 5604 := by decide +kernel
+private theorem grade_59 : grade 59 = 5360 := by decide +kernel
+private theorem grade_60 : grade 60 = 5120 := by decide +kernel
+private theorem grade_61 : grade 61 = 4884 := by decide +kernel
+private theorem grade_62 : grade 62 = 4655 := by decide +kernel
+private theorem grade_63 : grade 63 = 4430 := by decide +kernel
+private theorem grade_64 : grade 64 = 4210 := by decide +kernel
 private theorem grade_65 : grade 65 = 4002 := by decide +kernel
-private theorem grade_66 : grade 66 = 3794 := by decide +kernel
-private theorem grade_67 : grade 67 = 3599 := by decide +kernel
-private theorem grade_68 : grade 68 = 3393 := by decide +kernel
-private theorem grade_69 : grade 69 = 3209 := by decide +kernel
+private theorem grade_66 : grade 66 = 3788 := by decide +kernel
+private theorem grade_67 : grade 67 = 3586 := by decide +kernel
+private theorem grade_68 : grade 68 = 3389 := by decide +kernel
+private theorem grade_69 : grade 69 = 3198 := by decide +kernel
 private theorem grade_70 : grade 70 = 3015 := by decide +kernel
-private theorem grade_71 : grade 71 = 2842 := by decide +kernel
-private theorem grade_72 : grade 72 = 2667 := by decide +kernel
-private theorem grade_73 : grade 73 = 2498 := by decide +kernel
-private theorem grade_74 : grade 74 = 2334 := by decide +kernel
-private theorem grade_75 : grade 75 = 2178 := by decide +kernel
+private theorem grade_71 : grade 71 = 2833 := by decide +kernel
+private theorem grade_72 : grade 72 = 2661 := by decide +kernel
+private theorem grade_73 : grade 73 = 2493 := by decide +kernel
+private theorem grade_74 : grade 74 = 2330 := by decide +kernel
+private theorem grade_75 : grade 75 = 2173 := by decide +kernel
 private theorem grade_76 : grade 76 = 2025 := by decide +kernel
 private theorem grade_77 : grade 77 = 1880 := by decide +kernel
 private theorem grade_78 : grade 78 = 1738 := by decide +kernel
@@ -444,7 +531,7 @@ private theorem grade_table (q : Fin 106) : grade q.val = gradeTable q := by
   · exact grade_103
   · exact grade_104
   · exact grade_105
-theorem prefix_bound : CJ0.prefixRank source 106 ≤ 580340 := by
+theorem prefix_bound : CJ0.prefixRank source 106 ≤ 580122 := by
   change (∑ q ∈ range 106, ∑ u ∈ range (109 - q),
     (CJ0.blockMatrix source q ((u : ℤ) - 32)).rank) ≤ _
   calc
@@ -454,5 +541,5 @@ theorem prefix_bound : CJ0.prefixRank source 106 ≤ 580340 := by
       rw [Fin.sum_univ_eq_sum_range]
       simp only [grade, total_eq_sum]
     _ = ∑ q : Fin 106, gradeTable q := Finset.sum_congr rfl fun q _ => grade_table q
-    _ = 580340 := by decide +kernel
+    _ = 580122 := by decide +kernel
 end Koala6978.ScalarCore

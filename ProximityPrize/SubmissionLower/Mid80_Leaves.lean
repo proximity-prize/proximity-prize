@@ -21,214 +21,184 @@ private theorem lbank_ok (m b j u N P : ℕ)
   rw [rows] at actual
   exact ⟨by change P1_7_1.nodeRows ⟨m, b, j, u⟩ = N; omega, ZPoleFast.certified_of_fast b j P jb pole, small⟩
 
-abbrev lbank_34_1 : P1_7.Bank := ⟨⟨2895, 4019, 900, 491000⟩, 746214748323840, 7353474279522⟩
-theorem lbank_34_1_ok : P3_7_1.BankOK lbank_34_1 :=
-  lbank_ok 2895 4019 900 491000 746214748323840 7353474279522 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-theorem lf_34_1 : Cover (Positive (entryOfBank lbank_34_1 34 1 14 143 128511 468249 22751)) 2559 2414 [2559] := ⟨by decide, by decide, positive [22, 30, 34] (by decide +kernel), rfl⟩
+abbrev lbank_100_5_1_50 : P1_7.Bank := ⟨⟨2891, 4014, 900, 491000⟩, 743906210217984, 7324044673252⟩
+theorem lbank_100_5_1_50_ok : P3_7_1.BankOK lbank_100_5_1_50 :=
+  lbank_ok 2891 4014 900 491000 743906210217984 7324044673252 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+theorem lf_100_5_1_50 : Cover (Positive (entryOfBank lbank_100_5_1_50 100 5 1 50 642259 475751 15249)) 2619 2402 [2619] := ⟨by decide, by decide, positive [100] (by decide +kernel), rfl⟩
 
-abbrev lbank_34_2 : P1_7.Bank := ⟨⟨2698, 3742, 856, 490000⟩, 613448394997760, 5619179720065⟩
-theorem lbank_34_2_ok : P3_7_1.BankOK lbank_34_2 :=
-  lbank_ok 2698 3742 856 490000 613448394997760 5619179720065 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-theorem lf_34_2 : Cover (Positive (entryOfBank lbank_34_2 34 2 13 181 257023 469085 20915)) 2559 2414 [2559] := ⟨by decide, by decide, positive [24, 34] (by decide +kernel), rfl⟩
+abbrev lbank_34_1_8_145 : P1_7.Bank := ⟨⟨2878, 3995, 900, 491000⟩, 736429560561664, 7212943561582⟩
+theorem lbank_34_1_8_145_ok : P3_7_1.BankOK lbank_34_1_8_145 :=
+  lbank_ok 2878 3995 900 491000 736429560561664 7212943561582 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+theorem lf_34_1_8_145 : Cover (Positive (entryOfBank lbank_34_1_8_145 34 1 8 145 128451 474150 16850)) 2619 2402 [2619] := ⟨by decide, by decide, positive [32, 34] (by decide +kernel), rfl⟩
 
-abbrev lbank_34_3 : P1_7.Bank := ⟨⟨2305, 3215, 717, 490000⟩, 376966739394560, 3003179990151⟩
-theorem lbank_34_3_ok : P3_7_1.BankOK lbank_34_3 :=
-  lbank_ok 2305 3215 717 490000 376966739394560 3003179990151 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-theorem lf_34_3 : Cover (Positive (entryOfBank lbank_34_3 34 3 12 243 385535 468857 21143)) 2559 2414 [2559] := ⟨by decide, by decide, positive [25, 34] (by decide +kernel), rfl⟩
+abbrev lbank_34_2_7_163 : P1_7.Bank := ⟨⟨2888, 4010, 900, 491000⟩, 742177286651904, 7300558810812⟩
+theorem lbank_34_2_7_163_ok : P3_7_1.BankOK lbank_34_2_7_163 :=
+  lbank_ok 2888 4010 900 491000 742177286651904 7300558810812 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+theorem lf_34_2_7_163 : Cover (Positive (entryOfBank lbank_34_2_7_163 34 2 7 163 256903 471241 19759)) 2619 2402 [2619] := ⟨by decide, by decide, positive [29, 34] (by decide +kernel), rfl⟩
 
-abbrev lbank_34_4 : P1_7.Bank := ⟨⟨2875, 3991, 896, 490000⟩, 732236922486784, 7164886072615⟩
-theorem lbank_34_4_ok : P3_7_1.BankOK lbank_34_4 :=
-  lbank_ok 2875 3991 896 490000 732236922486784 7164886072615 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-theorem lf_34_4 : Cover (Positive (entryOfBank lbank_34_4 34 4 11 309 514047 463926 26074)) 2559 2414 [2559] := ⟨by decide, by decide, positive [27, 34] (by decide +kernel), rfl⟩
+abbrev lbank_34_3_6_199 : P1_7.Bank := ⟨⟨2897, 4023, 900, 491000⟩, 747370434527232, 7377075857392⟩
+theorem lbank_34_3_6_199_ok : P3_7_1.BankOK lbank_34_3_6_199 :=
+  lbank_ok 2897 4023 900 491000 747370434527232 7377075857392 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+theorem lf_34_3_6_199 : Cover (Positive (entryOfBank lbank_34_3_6_199 34 3 6 199 385355 467001 23999)) 2619 2402 [2619] := ⟨by decide, by decide, positive [30, 34] (by decide +kernel), rfl⟩
 
-abbrev lbank_34_5 : P1_7.Bank := ⟨⟨2933, 4073, 900, 490000⟩, 768334341341184, 7676461466367⟩
-theorem lbank_34_5_ok : P3_7_1.BankOK lbank_34_5 :=
-  lbank_ok 2933 4073 900 490000 768334341341184 7676461466367 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-theorem lf_34_5 : Cover (Positive (entryOfBank lbank_34_5 34 5 10 411 642559 450247 39753)) 2559 2414 [2559] := ⟨by decide, by decide, positive [29, 34] (by decide +kernel), rfl⟩
+abbrev lbank_34_4_5_217 : P1_7.Bank := ⟨⟨2902, 4030, 900, 491000⟩, 750263783391232, 7418502630052⟩
+theorem lbank_34_4_5_217_ok : P3_7_1.BankOK lbank_34_4_5_217 :=
+  lbank_ok 2902 4030 900 491000 750263783391232 7418502630052 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+theorem lf_34_4_5_217 : Cover (Positive (entryOfBank lbank_34_4_5_217 34 4 5 217 513807 462547 28453)) 2619 2402 [2619] := ⟨by decide, by decide, positive [29, 31, 34] (by decide +kernel), rfl⟩
 
-abbrev lbank_34_6 : P1_7.Bank := ⟨⟨2882, 4007, 881, 490000⟩, 726869413724160, 7163179579726⟩
-theorem lbank_34_6_ok : P3_7_1.BankOK lbank_34_6 :=
-  lbank_ok 2882 4007 881 490000 726869413724160 7163179579726 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-theorem lf_34_6 : Cover (Positive (entryOfBank lbank_34_6 34 6 9 635 771071 443043 46957)) 2559 2414 [2559] := ⟨by decide, by decide, positive [31, 34] (by decide +kernel), rfl⟩
+abbrev lbank_34_5_4_271 : P1_7.Bank := ⟨⟨2911, 4043, 900, 491000⟩, 755486691426304, 7495857741782⟩
+theorem lbank_34_5_4_271_ok : P3_7_1.BankOK lbank_34_5_4_271 :=
+  lbank_ok 2911 4043 900 491000 755486691426304 7495857741782 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+theorem lf_34_5_4_271 : Cover (Positive (entryOfBank lbank_34_5_4_271 34 5 4 271 642259 455505 35495)) 2619 2402 [2619] := ⟨by decide, by decide, positive [30, 33, 34] (by decide +kernel), rfl⟩
 
-abbrev lbank_34_7 : P1_7.Bank := ⟨⟨2887, 4010, 885, 490000⟩, 732210648317952, 7205817141469⟩
-theorem lbank_34_7_ok : P3_7_1.BankOK lbank_34_7 :=
-  lbank_ok 2887 4010 885 490000 732210648317952 7205817141469 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-theorem lf_34_7 : Cover (Positive (entryOfBank lbank_34_7 34 7 8 1053 899583 428301 61699)) 2559 2414 [2559] := ⟨by decide, by decide, positive [33, 34] (by decide +kernel), rfl⟩
+abbrev lbank_38_1_12_127 : P1_7.Bank := ⟨⟨2883, 4002, 900, 491000⟩, 739300471209984, 7253741034396⟩
+theorem lbank_38_1_12_127_ok : P3_7_1.BankOK lbank_38_1_12_127 :=
+  lbank_ok 2883 4002 900 491000 739300471209984 7253741034396 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+theorem lf_38_1_12_127 : Cover (Positive (entryOfBank lbank_38_1_12_127 38 1 12 127 128451 473337 17663)) 2619 2402 [2619] := ⟨by decide, by decide, positive [28, 37, 38] (by decide +kernel), rfl⟩
 
-abbrev lbank_38_1 : P1_7.Bank := ⟨⟨2800, 3906, 876, 400000⟩, 678421496070144, 6568680482696⟩
-theorem lbank_38_1_ok : P3_7_1.BankOK lbank_38_1 :=
-  lbank_ok 2800 3906 876 400000 678421496070144 6568680482696 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-theorem lf_38_1 : Cover (Positive (entryOfBank lbank_38_1 38 1 15 113 128511 384000 16000)) 2559 2414 [2559] := ⟨by decide, by decide, positive [27, 38] (by decide +kernel), rfl⟩
+abbrev lbank_38_2_11_145 : P1_7.Bank := ⟨⟨2892, 4016, 900, 491000⟩, 744482990456832, 7335806873258⟩
+theorem lbank_38_2_11_145_ok : P3_7_1.BankOK lbank_38_2_11_145 :=
+  lbank_ok 2892 4016 900 491000 744482990456832 7335806873258 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+theorem lf_38_2_11_145 : Cover (Positive (entryOfBank lbank_38_2_11_145 38 2 11 145 256903 469389 21611)) 2619 2402 [2619] := ⟨by decide, by decide, positive [28, 33, 38] (by decide +kernel), rfl⟩
 
-abbrev lbank_38_2 : P1_7.Bank := ⟨⟨2590, 3613, 805, 400000⟩, 534350154956800, 4785054805915⟩
-theorem lbank_38_2_ok : P3_7_1.BankOK lbank_38_2 :=
-  lbank_ok 2590 3613 805 400000 534350154956800 4785054805915 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-theorem lf_38_2 : Cover (Positive (entryOfBank lbank_38_2 38 2 14 131 257023 384000 16000)) 2559 2414 [2559] := ⟨by decide, by decide, positive [27, 38] (by decide +kernel), rfl⟩
+abbrev lbank_38_3_10_163 : P1_7.Bank := ⟨⟨2904, 4033, 900, 491000⟩, 751422776279040, 7436305340387⟩
+theorem lbank_38_3_10_163_ok : P3_7_1.BankOK lbank_38_3_10_163 :=
+  lbank_ok 2904 4033 900 491000 751422776279040 7436305340387 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+theorem lf_38_3_10_163 : Cover (Positive (entryOfBank lbank_38_3_10_163 38 3 10 163 385355 463418 27582)) 2619 2402 [2619] := ⟨by decide, by decide, positive [29, 32, 37, 38] (by decide +kernel), rfl⟩
 
-abbrev lbank_38_3 : P1_7.Bank := ⟨⟨2751, 3819, 840, 490000⟩, 631692050038784, 5912980025295⟩
-theorem lbank_38_3_ok : P3_7_1.BankOK lbank_38_3 :=
-  lbank_ok 2751 3819 840 490000 631692050038784 5912980025295 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-theorem lf_38_3 : Cover (Positive (entryOfBank lbank_38_3 38 3 13 157 385535 468615 21385)) 2559 2414 [2559] := ⟨by decide, by decide, positive [30, 38] (by decide +kernel), rfl⟩
+abbrev lbank_38_4_9_181 : P1_7.Bank := ⟨⟨2913, 4046, 900, 491000⟩, 756649935765504, 7513786565988⟩
+theorem lbank_38_4_9_181_ok : P3_7_1.BankOK lbank_38_4_9_181 :=
+  lbank_ok 2913 4046 900 491000 756649935765504 7513786565988 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+theorem lf_38_4_9_181 : Cover (Positive (entryOfBank lbank_38_4_9_181 38 4 9 181 513807 453612 37388)) 2619 2402 [2619] := ⟨by decide, by decide, positive [30, 32, 35, 38] (by decide +kernel), rfl⟩
 
-abbrev lbank_38_4 : P1_7.Bank := ⟨⟨2368, 3280, 723, 490000⟩, 402972137226240, 3223937882217⟩
-theorem lbank_38_4_ok : P3_7_1.BankOK lbank_38_4 :=
-  lbank_ok 2368 3280 723 490000 402972137226240 3223937882217 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-theorem lf_38_4 : Cover (Positive (entryOfBank lbank_38_4 38 4 12 195 514047 471524 18476)) 2559 2414 [2559] := ⟨by decide, by decide, positive [31, 38] (by decide +kernel), rfl⟩
+abbrev lbank_38_5_8_181 : P1_7.Bank := ⟨⟨2915, 4049, 900, 491000⟩, 757814124871680, 7531744558267⟩
+theorem lbank_38_5_8_181_ok : P3_7_1.BankOK lbank_38_5_8_181 :=
+  lbank_ok 2915 4049 900 491000 757814124871680 7531744558267 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+theorem lf_38_5_8_181 : Cover (Positive (entryOfBank lbank_38_5_8_181 38 5 8 181 642259 448569 42431)) 2619 2402 [2619] := ⟨by decide, by decide, positive [30, 31, 33, 34, 35, 36, 37, 38] (by decide +kernel), rfl⟩
 
-abbrev lbank_38_5 : P1_7.Bank := ⟨⟨2697, 3747, 842, 490000⟩, 605345827520512, 5571703733461⟩
-theorem lbank_38_5_ok : P3_7_1.BankOK lbank_38_5 :=
-  lbank_ok 2697 3747 842 490000 605345827520512 5571703733461 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-theorem lf_38_5 : Cover (Positive (entryOfBank lbank_38_5 38 5 11 235 642559 462725 27275)) 2559 2414 [2559] := ⟨by decide, by decide, positive [34, 38] (by decide +kernel), rfl⟩
+abbrev lbank_42_1_15_109 : P1_7.Bank := ⟨⟨2887, 4008, 900, 491000⟩, 741601451180032, 7288835133962⟩
+theorem lbank_42_1_15_109_ok : P3_7_1.BankOK lbank_42_1_15_109 :=
+  lbank_ok 2887 4008 900 491000 741601451180032 7288835133962 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+theorem lf_42_1_15_109 : Cover (Positive (entryOfBank lbank_42_1_15_109 42 1 15 109 128451 472192 18808)) 2619 2402 [2619] := ⟨by decide, by decide, positive [28, 32, 39, 42] (by decide +kernel), rfl⟩
 
-abbrev lbank_38_6 : P1_7.Bank := ⟨⟨2851, 3962, 876, 490000⟩, 706420592345088, 6876851898136⟩
-theorem lbank_38_6_ok : P3_7_1.BankOK lbank_38_6 :=
-  lbank_ok 2851 3962 876 490000 706420592345088 6876851898136 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-theorem lf_38_6 : Cover (Positive (entryOfBank lbank_38_6 38 6 10 279 771071 457803 32197)) 2559 2414 [2559] := ⟨by decide, by decide, positive [35, 38] (by decide +kernel), rfl⟩
+abbrev lbank_42_2_14_127 : P1_7.Bank := ⟨⟨2902, 4030, 900, 491000⟩, 750263783391232, 7418502630052⟩
+theorem lbank_42_2_14_127_ok : P3_7_1.BankOK lbank_42_2_14_127 :=
+  lbank_ok 2902 4030 900 491000 750263783391232 7418502630052 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+theorem lf_42_2_14_127 : Cover (Positive (entryOfBank lbank_42_2_14_127 42 2 14 127 256903 466615 24385)) 2619 2402 [2619] := ⟨by decide, by decide, positive [30, 35, 41, 42] (by decide +kernel), rfl⟩
 
-abbrev lbank_45_1 : P1_7.Bank := ⟨⟨2870, 4004, 897, 400000⟩, 730001877237760, 7246615439504⟩
-theorem lbank_45_1_ok : P3_7_1.BankOK lbank_45_1 :=
-  lbank_ok 2870 4004 897 400000 730001877237760 7246615439504 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-theorem lf_45_1 : Cover (Positive (entryOfBank lbank_45_1 45 1 16 87 128511 384000 16000)) 2559 2414 [2559] := ⟨by decide, by decide, positive [37, 45] (by decide +kernel), rfl⟩
+abbrev lbank_42_3_13_127 : P1_7.Bank := ⟨⟨2908, 4039, 900, 491000⟩, 753743596355584, 7471997973352⟩
+theorem lbank_42_3_13_127_ok : P3_7_1.BankOK lbank_42_3_13_127 :=
+  lbank_ok 2908 4039 900 491000 753743596355584 7471997973352 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+theorem lf_42_3_13_127 : Cover (Positive (entryOfBank lbank_42_3_13_127 42 3 13 127 385355 462082 28918)) 2619 2402 [2619] := ⟨by decide, by decide, positive [30, 33, 36, 38, 40, 42] (by decide +kernel), rfl⟩
 
-abbrev lbank_45_2 : P1_7.Bank := ⟨⟨2740, 3823, 854, 400000⟩, 633946558955520, 6009687859362⟩
-theorem lbank_45_2_ok : P3_7_1.BankOK lbank_45_2 :=
-  lbank_ok 2740 3823 854 400000 633946558955520 6009687859362 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-theorem lf_45_2 : Cover (Positive (entryOfBank lbank_45_2 45 2 15 93 257023 384000 16000)) 2559 2414 [2559] := ⟨by decide, by decide, positive [37, 45] (by decide +kernel), rfl⟩
+abbrev lbank_42_4_12_127 : P1_7.Bank := ⟨⟨2866, 3980, 887, 491000⟩, 721570449326080, 7046001574713⟩
+theorem lbank_42_4_12_127_ok : P3_7_1.BankOK lbank_42_4_12_127 :=
+  lbank_ok 2866 3980 887 491000 721570449326080 7046001574713 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+theorem lf_42_4_12_127 : Cover (Positive (entryOfBank lbank_42_4_12_127 42 4 12 127 513807 461840 29160)) 2619 2402 [2619] := ⟨by decide, by decide, positive [30, 32, 34, 36, 38, 39, 40, 41, 42] (by decide +kernel), rfl⟩
 
-abbrev lbank_45_3 : P1_7.Bank := ⟨⟨2780, 3879, 866, 400000⟩, 661831384039424, 6366515074582⟩
-theorem lbank_45_3_ok : P3_7_1.BankOK lbank_45_3 :=
-  lbank_ok 2780 3879 866 400000 661831384039424 6366515074582 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-theorem lf_45_3 : Cover (Positive (entryOfBank lbank_45_3 45 3 14 99 385535 384000 16000)) 2559 2414 [2559] := ⟨by decide, by decide, positive [37, 45] (by decide +kernel), rfl⟩
+abbrev lbank_42_5_11_127 : P1_7.Bank := ⟨⟨2909, 4040, 900, 491000⟩, 754324391854080, 7477958061322⟩
+theorem lbank_42_5_11_127_ok : P3_7_1.BankOK lbank_42_5_11_127 :=
+  lbank_ok 2909 4040 900 491000 754324391854080 7477958061322 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+theorem lf_42_5_11_127 : Cover (Positive (entryOfBank lbank_42_5_11_127 42 5 11 127 642259 460386 30614)) 2619 2402 [2619] := ⟨by decide, by decide, positive [31, 32, 34, 36, 38, 39, 40, 41, 42] (by decide +kernel), rfl⟩
 
-abbrev lbank_45_4 : P1_7.Bank := ⟨⟨2570, 3585, 795, 400000⟩, 520199111966720, 4621535769631⟩
-theorem lbank_45_4_ok : P3_7_1.BankOK lbank_45_4 :=
-  lbank_ok 2570 3585 795 400000 520199111966720 4621535769631 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-theorem lf_45_4 : Cover (Positive (entryOfBank lbank_45_4 45 4 13 109 514047 384000 16000)) 2559 2414 [2559] := ⟨by decide, by decide, positive [39, 45] (by decide +kernel), rfl⟩
+abbrev lbank_45_1_17_135 : P1_7.Bank := ⟨⟨2900, 4027, 900, 491000⟩, 749105735270400, 7400728958046⟩
+theorem lbank_45_1_17_135_ok : P3_7_1.BankOK lbank_45_1_17_135 :=
+  lbank_ok 2900 4027 900 491000 749105735270400 7400728958046 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+theorem lf_45_1_17_135 : Cover (Positive (entryOfBank lbank_45_1_17_135 45 1 17 135 128451 472029 18971)) 2619 2402 [2619] := ⟨by decide, by decide, positive [43, 45] (by decide +kernel), rfl⟩
 
-abbrev lbank_45_5 : P1_7.Bank := ⟨⟨2655, 3664, 824, 490000⟩, 574938205388800, 5097571763393⟩
-theorem lbank_45_5_ok : P3_7_1.BankOK lbank_45_5 :=
-  lbank_ok 2655 3664 824 490000 574938205388800 5097571763393 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-theorem lf_45_5 : Cover (Positive (entryOfBank lbank_45_5 45 5 12 123 642559 468050 21950)) 2559 2414 [2559] := ⟨by decide, by decide, positive [42, 45] (by decide +kernel), rfl⟩
+abbrev lbank_45_2_13_118 : P1_7.Bank := ⟨⟨2902, 4030, 900, 491000⟩, 750263783391232, 7418502630052⟩
+theorem lbank_45_2_13_118_ok : P3_7_1.BankOK lbank_45_2_13_118 :=
+  lbank_ok 2902 4030 900 491000 750263783391232 7418502630052 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+theorem lf_45_2_13_118 : Cover (Positive (entryOfBank lbank_45_2_13_118 45 2 13 118 256903 470043 20957)) 2619 2402 [2619] := ⟨by decide, by decide, positive [38, 45] (by decide +kernel), rfl⟩
 
-abbrev lbank_52_1 : P1_7.Bank := ⟨⟨2860, 3990, 894, 400000⟩, 722478575124480, 7146692989483⟩
-theorem lbank_52_1_ok : P3_7_1.BankOK lbank_52_1 :=
-  lbank_ok 2860 3990 894 400000 722478575124480 7146692989483 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-theorem lf_52_1 : Cover (Positive (entryOfBank lbank_52_1 52 1 18 77 128511 384000 16000)) 2559 2414 [2559] := ⟨by decide, by decide, positive [45, 52] (by decide +kernel), rfl⟩
+abbrev lbank_45_3_9_105 : P1_7.Bank := ⟨⟨2901, 4029, 900, 491000⟩, 749684641234944, 7412574847437⟩
+theorem lbank_45_3_9_105_ok : P3_7_1.BankOK lbank_45_3_9_105 :=
+  lbank_ok 2901 4029 900 491000 749684641234944 7412574847437 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+theorem lf_45_3_9_105 : Cover (Positive (entryOfBank lbank_45_3_9_105 45 3 9 105 385355 469607 21393)) 2619 2402 [2619] := ⟨by decide, by decide, positive [38, 41, 44, 45] (by decide +kernel), rfl⟩
 
-abbrev lbank_52_2 : P1_7.Bank := ⟨⟨2790, 3892, 869, 400000⟩, 668928047841280, 6452808993948⟩
-theorem lbank_52_2_ok : P3_7_1.BankOK lbank_52_2 :=
-  lbank_ok 2790 3892 869 400000 668928047841280 6452808993948 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-theorem lf_52_2 : Cover (Positive (entryOfBank lbank_52_2 52 2 17 79 257023 384000 16000)) 2559 2414 [2559] := ⟨by decide, by decide, positive [46, 52] (by decide +kernel), rfl⟩
+abbrev lbank_45_4_5_102 : P1_7.Bank := ⟨⟨2896, 4021, 900, 491000⟩, 746792473329664, 7365268631713⟩
+theorem lbank_45_4_5_102_ok : P3_7_1.BankOK lbank_45_4_5_102 :=
+  lbank_ok 2896 4021 900 491000 746792473329664 7365268631713 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+theorem lf_45_4_5_102 : Cover (Positive (entryOfBank lbank_45_4_5_102 45 4 5 102 513807 470759 20241)) 2619 2402 [2619] := ⟨by decide, by decide, positive [40, 41, 42, 43, 44, 45] (by decide +kernel), rfl⟩
 
-abbrev lbank_52_3 : P1_7.Bank := ⟨⟨2780, 3879, 866, 400000⟩, 661831384039424, 6366515074582⟩
-theorem lbank_52_3_ok : P3_7_1.BankOK lbank_52_3 :=
-  lbank_ok 2780 3879 866 400000 661831384039424 6366515074582 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-theorem lf_52_3 : Cover (Positive (entryOfBank lbank_52_3 52 3 16 81 385535 384000 16000)) 2559 2414 [2559] := ⟨by decide, by decide, positive [46, 52] (by decide +kernel), rfl⟩
+abbrev lbank_45_5_3_105 : P1_7.Bank := ⟨⟨2897, 4022, 900, 491000⟩, 747370434527232, 7371170634916⟩
+theorem lbank_45_5_3_105_ok : P3_7_1.BankOK lbank_45_5_3_105 :=
+  lbank_ok 2897 4022 900 491000 747370434527232 7371170634916 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+theorem lf_45_5_3_105 : Cover (Positive (entryOfBank lbank_45_5_3_105 45 5 3 105 642259 470024 20976)) 2619 2402 [2619] := ⟨by decide, by decide, positive [42, 43, 44, 45] (by decide +kernel), rfl⟩
 
-abbrev lbank_52_4 : P1_7.Bank := ⟨⟨2570, 3585, 795, 400000⟩, 520199111966720, 4621535769631⟩
-theorem lbank_52_4_ok : P3_7_1.BankOK lbank_52_4 :=
-  lbank_ok 2570 3585 795 400000 520199111966720 4621535769631 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-theorem lf_52_4 : Cover (Positive (entryOfBank lbank_52_4 52 4 15 85 514047 384000 16000)) 2559 2414 [2559] := ⟨by decide, by decide, positive [47, 52] (by decide +kernel), rfl⟩
+abbrev lbank_45_6_1_105 : P1_7.Bank := ⟨⟨2902, 4030, 900, 491000⟩, 750263783391232, 7418502630052⟩
+theorem lbank_45_6_1_105_ok : P3_7_1.BankOK lbank_45_6_1_105 :=
+  lbank_ok 2902 4030 900 491000 750263783391232 7418502630052 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+theorem lf_45_6_1_105 : Cover (Positive (entryOfBank lbank_45_6_1_105 45 6 1 105 770711 466836 24164)) 2619 2402 [2619] := ⟨by decide, by decide, positive [44, 45] (by decide +kernel), rfl⟩
 
-abbrev lbank_52_5 : P1_7.Bank := ⟨⟨2370, 3306, 735, 400000⟩, 408808094433280, 3349548138198⟩
-theorem lbank_52_5_ok : P3_7_1.BankOK lbank_52_5 :=
-  lbank_ok 2370 3306 735 400000 408808094433280 3349548138198 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-theorem lf_52_5 : Cover (Positive (entryOfBank lbank_52_5 52 5 14 89 642559 384000 16000)) 2559 2414 [2559] := ⟨by decide, by decide, positive [49, 52] (by decide +kernel), rfl⟩
+abbrev lbank_51_3_9_85 : P1_7.Bank := ⟨⟨2892, 4015, 900, 491000⟩, 744482990456832, 7329924166772⟩
+theorem lbank_51_3_9_85_ok : P3_7_1.BankOK lbank_51_3_9_85 :=
+  lbank_ok 2892 4015 900 491000 744482990456832 7329924166772 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+theorem lf_51_3_9_85 : Cover (Positive (entryOfBank lbank_51_3_9_85 51 3 9 85 385355 474810 16190)) 2619 2402 [2619] := ⟨by decide, by decide, positive [44, 47, 50, 51] (by decide +kernel), rfl⟩
 
-abbrev lbank_58_1 : P1_7.Bank := ⟨⟨2860, 3990, 890, 400000⟩, 720029901127680, 7121842293604⟩
-theorem lbank_58_1_ok : P3_7_1.BankOK lbank_58_1 :=
-  lbank_ok 2860 3990 890 400000 720029901127680 7121842293604 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-theorem lf_58_1 : Cover (Positive (entryOfBank lbank_58_1 58 1 19 71 128511 384000 16000)) 2559 2414 [2559] := ⟨by decide, by decide, positive [52, 58] (by decide +kernel), rfl⟩
+abbrev lbank_51_5_3_85 : P1_7.Bank := ⟨⟨2892, 4016, 900, 491000⟩, 744482990456832, 7335806873258⟩
+theorem lbank_51_5_3_85_ok : P3_7_1.BankOK lbank_51_5_3_85 :=
+  lbank_ok 2892 4016 900 491000 744482990456832 7335806873258 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+theorem lf_51_5_3_85 : Cover (Positive (entryOfBank lbank_51_5_3_85 51 5 3 85 642259 473486 17514)) 2619 2402 [2619] := ⟨by decide, by decide, positive [48, 49, 50, 51] (by decide +kernel), rfl⟩
 
-abbrev lbank_58_2 : P1_7.Bank := ⟨⟨2820, 3934, 878, 400000⟩, 690522006224896, 6733485050560⟩
-theorem lbank_58_2_ok : P3_7_1.BankOK lbank_58_2 :=
-  lbank_ok 2820 3934 878 400000 690522006224896 6733485050560 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-theorem lf_58_2 : Cover (Positive (entryOfBank lbank_58_2 58 2 18 71 257023 384000 16000)) 2559 2414 [2559] := ⟨by decide, by decide, positive [53, 58] (by decide +kernel), rfl⟩
+abbrev lbank_58_3_9_75 : P1_7.Bank := ⟨⟨2886, 4007, 900, 491000⟩, 741025851899904, 7282978105976⟩
+theorem lbank_58_3_9_75_ok : P3_7_1.BankOK lbank_58_3_9_75 :=
+  lbank_ok 2886 4007 900 491000 741025851899904 7282978105976 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+theorem lf_58_3_9_75 : Cover (Positive (entryOfBank lbank_58_3_9_75 58 3 9 75 385355 477651 13349)) 2619 2402 [2619] := ⟨by decide, by decide, positive [52, 57, 58] (by decide +kernel), rfl⟩
 
-abbrev lbank_58_3 : P1_7.Bank := ⟨⟨2839, 3950, 895, 490000⟩, 711239705559040, 6924425284952⟩
-theorem lbank_58_3_ok : P3_7_1.BankOK lbank_58_3 :=
-  lbank_ok 2839 3950 895 490000 711239705559040 6924425284952 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-theorem lf_58_3 : Cover (Positive (entryOfBank lbank_58_3 58 3 17 67 385535 475390 14610)) 2559 2414 [2559] := ⟨by decide, by decide, positive [52, 58] (by decide +kernel), rfl⟩
+abbrev lbank_58_4_5_77 : P1_7.Bank := ⟨⟨2891, 4014, 900, 491000⟩, 743906210217984, 7324044673252⟩
+theorem lbank_58_4_5_77_ok : P3_7_1.BankOK lbank_58_4_5_77 :=
+  lbank_ok 2891 4014 900 491000 743906210217984 7324044673252 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+theorem lf_58_4_5_77 : Cover (Positive (entryOfBank lbank_58_4_5_77 58 4 5 77 513807 476688 14312)) 2619 2402 [2619] := ⟨by decide, by decide, positive [56, 58] (by decide +kernel), rfl⟩
 
-abbrev lbank_58_4 : P1_7.Bank := ⟨⟨2827, 3920, 877, 490000⟩, 693769642442752, 6650714022616⟩
-theorem lbank_58_4_ok : P3_7_1.BankOK lbank_58_4 :=
-  lbank_ok 2827 3920 877 490000 693769642442752 6650714022616 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-theorem lf_58_4 : Cover (Positive (entryOfBank lbank_58_4 58 4 16 67 514047 475807 14193)) 2559 2414 [2559] := ⟨by decide, by decide, positive [53, 58] (by decide +kernel), rfl⟩
+abbrev lbank_58_5_1_75 : P1_7.Bank := ⟨⟨2892, 4015, 900, 491000⟩, 744482990456832, 7329924166772⟩
+theorem lbank_58_5_1_75_ok : P3_7_1.BankOK lbank_58_5_1_75 :=
+  lbank_ok 2892 4015 900 491000 744482990456832 7329924166772 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+theorem lf_58_5_1_75 : Cover (Positive (entryOfBank lbank_58_5_1_75 58 5 1 75 642259 474461 16539)) 2619 2402 [2619] := ⟨by decide, by decide, positive [58] (by decide +kernel), rfl⟩
 
-abbrev lbank_58_5 : P1_7.Bank := ⟨⟨2706, 3761, 833, 490000⟩, 604934577061888, 5592149934812⟩
-theorem lbank_58_5_ok : P3_7_1.BankOK lbank_58_5 :=
-  lbank_ok 2706 3761 833 490000 604934577061888 5592149934812 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-theorem lf_58_5 : Cover (Positive (entryOfBank lbank_58_5 58 5 15 69 642559 475298 14702)) 2559 2414 [2559] := ⟨by decide, by decide, positive [55, 58] (by decide +kernel), rfl⟩
+abbrev lbank_60_4_5_72 : P1_7.Bank := ⟨⟨2886, 4007, 900, 491000⟩, 741025851899904, 7282978105976⟩
+theorem lbank_60_4_5_72_ok : P3_7_1.BankOK lbank_60_4_5_72 :=
+  lbank_ok 2886 4007 900 491000 741025851899904 7282978105976 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+theorem lf_60_4_5_72 : Cover (Positive (entryOfBank lbank_60_4_5_72 60 4 5 72 513807 477094 13906)) 2619 2402 [2619] := ⟨by decide, by decide, positive [57, 59, 60] (by decide +kernel), rfl⟩
 
-abbrev lbank_64_1 : P1_7.Bank := ⟨⟨2840, 3962, 884, 400000⟩, 705173077360640, 6925622436142⟩
-theorem lbank_64_1_ok : P3_7_1.BankOK lbank_64_1 :=
-  lbank_ok 2840 3962 884 400000 705173077360640 6925622436142 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-theorem lf_64_1 : Cover (Positive (entryOfBank lbank_64_1 64 1 20 67 128511 384000 16000)) 2559 2414 [2559] := ⟨by decide, by decide, positive [59, 64] (by decide +kernel), rfl⟩
+abbrev lbank_60_5_1_70 : P1_7.Bank := ⟨⟨2890, 4013, 900, 491000⟩, 743329666170880, 7318168391797⟩
+theorem lbank_60_5_1_70_ok : P3_7_1.BankOK lbank_60_5_1_70 :=
+  lbank_ok 2890 4013 900 491000 743329666170880 7318168391797 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+theorem lf_60_5_1_70 : Cover (Positive (entryOfBank lbank_60_5_1_70 60 5 1 70 642259 474672 16328)) 2619 2402 [2619] := ⟨by decide, by decide, positive [59, 60] (by decide +kernel), rfl⟩
 
-abbrev lbank_64_2 : P1_7.Bank := ⟨⟨2720, 3795, 848, 400000⟩, 620302734196736, 5837006450518⟩
-theorem lbank_64_2_ok : P3_7_1.BankOK lbank_64_2 :=
-  lbank_ok 2720 3795 848 400000 620302734196736 5837006450518 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-theorem lf_64_2 : Cover (Positive (entryOfBank lbank_64_2 64 2 19 67 257023 384000 16000)) 2559 2414 [2559] := ⟨by decide, by decide, positive [60, 64] (by decide +kernel), rfl⟩
+abbrev lbank_64_5_1_65 : P1_7.Bank := ⟨⟨2889, 4011, 900, 491000⟩, 742753358315520, 7306425461478⟩
+theorem lbank_64_5_1_65_ok : P3_7_1.BankOK lbank_64_5_1_65 :=
+  lbank_ok 2889 4011 900 491000 742753358315520 7306425461478 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+theorem lf_64_5_1_65 : Cover (Positive (entryOfBank lbank_64_5_1_65 64 5 1 65 642259 475000 16000)) 2619 2402 [2619] := ⟨by decide, by decide, positive [63, 64] (by decide +kernel), rfl⟩
 
-abbrev lbank_64_3 : P1_7.Bank := ⟨⟨2811, 3885, 900, 490000⟩, 698529052360704, 6592200832437⟩
-theorem lbank_64_3_ok : P3_7_1.BankOK lbank_64_3 :=
-  lbank_ok 2811 3885 900 490000 698529052360704 6592200832437 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-theorem lf_64_3 : Cover (Positive (entryOfBank lbank_64_3 64 3 18 61 385535 479303 10697)) 2559 2414 [2559] := ⟨by decide, by decide, positive [55, 64] (by decide +kernel), rfl⟩
+abbrev lbank_66_5_1_65 : P1_7.Bank := ⟨⟨2890, 4013, 900, 491000⟩, 743329666170880, 7318168391797⟩
+theorem lbank_66_5_1_65_ok : P3_7_1.BankOK lbank_66_5_1_65 :=
+  lbank_ok 2890 4013 900 491000 743329666170880 7318168391797 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+theorem lf_66_5_1_65 : Cover (Positive (entryOfBank lbank_66_5_1_65 66 5 1 65 642259 475191 15809)) 2619 2402 [2619] := ⟨by decide, by decide, positive [66] (by decide +kernel), rfl⟩
 
-abbrev lbank_64_4 : P1_7.Bank := ⟨⟨2840, 3941, 891, 490000⟩, 709395151847424, 6849875305393⟩
-theorem lbank_64_4_ok : P3_7_1.BankOK lbank_64_4 :=
-  lbank_ok 2840 3941 891 490000 709395151847424 6849875305393 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-theorem lf_64_4 : Cover (Positive (entryOfBank lbank_64_4 64 4 17 59 514047 475237 14763)) 2559 2414 [2559] := ⟨by decide, by decide, positive [60, 64] (by decide +kernel), rfl⟩
+abbrev lbank_68_3_9_65 : P1_7.Bank := ⟨⟨2881, 3999, 900, 491000⟩, 738151398375424, 7236237213692⟩
+theorem lbank_68_3_9_65_ok : P3_7_1.BankOK lbank_68_3_9_65 :=
+  lbank_ok 2881 3999 900 491000 738151398375424 7236237213692 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+theorem lf_68_3_9_65 : Cover (Positive (entryOfBank lbank_68_3_9_65 68 3 9 65 385355 479050 11950)) 2619 2402 [2619] := ⟨by decide, by decide, positive [63, 67, 68] (by decide +kernel), rfl⟩
 
-abbrev extra90 : P1_7.Bank := ⟨⟨2888, 4009, 900, 491000⟩, 742177286651904, 7294695368607⟩
-theorem extra90_ok : P3_7_1.BankOK extra90 :=
-  lbank_ok 2888 4009 900 491000 742177286651904 7294695368607 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-theorem ext90 : Cover (Positive (entryOfBank extra90 90 4 17 44 514047 478769 12231)) 2559 2414 [2559] := ⟨by decide, by decide, positive [87, 90] (by decide +kernel), rfl⟩
+abbrev lbank_70_4_4_67 : P1_7.Bank := ⟨⟨2890, 4012, 900, 491000⟩, 743329666170880, 7312295321506⟩
+theorem lbank_70_4_4_67_ok : P3_7_1.BankOK lbank_70_4_4_67 :=
+  lbank_ok 2890 4012 900 491000 743329666170880 7312295321506 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+theorem lf_70_4_4_67 : Cover (Positive (entryOfBank lbank_70_4_4_67 70 4 4 67 513807 477639 13361)) 2619 2402 [2619] := ⟨by decide, by decide, positive [70] (by decide +kernel), rfl⟩
 
-abbrev extra84 : P1_7.Bank := ⟨⟨2689, 3731, 838, 491000⟩, 599165020405760, 5475145033307⟩
-theorem extra84_ok : P3_7_1.BankOK extra84 :=
-  lbank_ok 2689 3731 838 491000 599165020405760 5475145033307 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-theorem ext84 : Cover (Positive (entryOfBank extra84 84 4 17 45 514047 477382 13618)) 2559 2414 [2559] := ⟨by decide, by decide, positive [81, 84] (by decide +kernel), rfl⟩
+abbrev lbank_71_5_1_60 : P1_7.Bank := ⟨⟨2889, 4011, 900, 491000⟩, 742753358315520, 7306425461478⟩
+theorem lbank_71_5_1_60_ok : P3_7_1.BankOK lbank_71_5_1_60 :=
+  lbank_ok 2889 4011 900 491000 742753358315520 7306425461478 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+theorem lf_71_5_1_60 : Cover (Positive (entryOfBank lbank_71_5_1_60 71 5 1 60 642259 475340 15660)) 2619 2402 [2619] := ⟨by decide, by decide, positive [70, 71] (by decide +kernel), rfl⟩
 
-abbrev extra80 : P1_7.Bank := ⟨⟨2673, 3694, 831, 491000⟩, 587461516328960, 5267733986880⟩
-theorem extra80_ok : P3_7_1.BankOK extra80 :=
-  lbank_ok 2673 3694 831 491000 587461516328960 5267733986880 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-theorem ext80 : Cover (Positive (entryOfBank extra80 80 4 17 47 514047 476861 14139)) 2559 2414 [2559] := ⟨by decide, by decide, positive [77, 80] (by decide +kernel), rfl⟩
+abbrev lbank_76_5_1_60 : P1_7.Bank := ⟨⟨2891, 4014, 900, 491000⟩, 743906210217984, 7324044673252⟩
+theorem lbank_76_5_1_60_ok : P3_7_1.BankOK lbank_76_5_1_60 :=
+  lbank_ok 2891 4014 900 491000 743906210217984 7324044673252 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+theorem lf_76_5_1_60 : Cover (Positive (entryOfBank lbank_76_5_1_60 76 5 1 60 642259 475671 15329)) 2619 2402 [2619] := ⟨by decide, by decide, positive [76] (by decide +kernel), rfl⟩
 
-abbrev extra78 : P1_7.Bank := ⟨⟨2799, 3900, 858, 491000⟩, 667294430658560, 6431597734985⟩
-theorem extra78_ok : P3_7_1.BankOK extra78 :=
-  lbank_ok 2799 3900 858 491000 667294430658560 6431597734985 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-theorem ext78 : Cover (Positive (entryOfBank extra78 78 4 17 49 514047 476314 14686)) 2559 2414 [2559] := ⟨by decide, by decide, positive [75, 78] (by decide +kernel), rfl⟩
-
-abbrev extra74 : P1_7.Bank := ⟨⟨2481, 3456, 769, 491000⟩, 468743159808000, 4002288423817⟩
-theorem extra74_ok : P3_7_1.BankOK extra74 :=
-  lbank_ok 2481 3456 769 491000 468743159808000 4002288423817 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-theorem ext74 : Cover (Positive (entryOfBank extra74 74 4 17 51 514047 478193 12807)) 2559 2414 [2559] := ⟨by decide, by decide, positive [71, 74] (by decide +kernel), rfl⟩
-
-abbrev extra72 : P1_7.Bank := ⟨⟨2640, 3659, 802, 491000⟩, 556148469268480, 4969557575545⟩
-theorem extra72_ok : P3_7_1.BankOK extra72 :=
-  lbank_ok 2640 3659 802 491000 556148469268480 4969557575545 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-theorem ext72 : Cover (Positive (entryOfBank extra72 72 4 17 53 514047 476182 14818)) 2559 2414 [2559] := ⟨by decide, by decide, positive [69, 72] (by decide +kernel), rfl⟩
-
-abbrev extra70 : P1_7.Bank := ⟨⟨2707, 3739, 839, 491000⟩, 608739314892800, 5518161013903⟩
-theorem extra70_ok : P3_7_1.BankOK extra70 :=
-  lbank_ok 2707 3739 839 491000 608739314892800 5518161013903 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-theorem ext70 : Cover (Positive (entryOfBank extra70 70 4 17 55 514047 477487 13513)) 2559 2414 [2559] := ⟨by decide, by decide, positive [67, 70] (by decide +kernel), rfl⟩
-
-abbrev extra68 : P1_7.Bank := ⟨⟨2466, 3428, 755, 491000⟩, 456020146520064, 3843510250147⟩
-theorem extra68_ok : P3_7_1.BankOK extra68 :=
-  lbank_ok 2466 3428 755 491000 456020146520064 3843510250147 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-theorem ext68 : Cover (Positive (entryOfBank extra68 68 4 17 57 514047 479091 11909)) 2559 2414 [2559] := ⟨by decide, by decide, positive [64, 68] (by decide +kernel), rfl⟩
-
-abbrev extra66 : P1_7.Bank := ⟨⟨2431, 3357, 751, 491000⟩, 439877241929728, 3578196424284⟩
-theorem extra66_ok : P3_7_1.BankOK extra66 :=
-  lbank_ok 2431 3357 751 491000 439877241929728 3578196424284 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-theorem ext66 : Cover (Positive (entryOfBank extra66 66 4 17 59 514047 479616 11384)) 2559 2414 [2559] := ⟨by decide, by decide, positive [61, 66] (by decide +kernel), rfl⟩
-
-abbrev extra64 : P1_7.Bank := ⟨⟨2704, 3752, 847, 491000⟩, 611607350607872, 5621462305656⟩
-theorem extra64_ok : P3_7_1.BankOK extra64 :=
-  lbank_ok 2704 3752 847 491000 611607350607872 5621462305656 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-theorem ext64 : Cover (Positive (entryOfBank extra64 64 4 17 61 514047 474355 16645)) 2559 2414 [2559] := ⟨by decide, by decide, positive [61, 64] (by decide +kernel), rfl⟩
+abbrev lbank_81_5_1_55 : P1_7.Bank := ⟨⟨2890, 4013, 900, 491000⟩, 743329666170880, 7318168391797⟩
+theorem lbank_81_5_1_55_ok : P3_7_1.BankOK lbank_81_5_1_55 :=
+  lbank_ok 2890 4013 900 491000 743329666170880 7318168391797 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+theorem lf_81_5_1_55 : Cover (Positive (entryOfBank lbank_81_5_1_55 81 5 1 55 642259 475702 15298)) 2619 2402 [2619] := ⟨by decide, by decide, positive [81] (by decide +kernel), rfl⟩
 
 end Koala6978.Mid80.Leaves

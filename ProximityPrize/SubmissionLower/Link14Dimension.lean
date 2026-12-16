@@ -163,7 +163,7 @@ def MinimalTail (F:Row 4) (P:Ideal Five):=
 
 theorem stable_model (hp:P.IsPrime) (hg:graph F ≤ P) (ho:openCoord F ∉ P)
     (st:Solve14.Stable (Solve14.vector F) P) (hx:Solve14.testRow F 0 ∈ P)
-    (light:K1_13.TrueWeightLE F 30113516) (minP:MinimalTail F P) :
+    (light:K1_13.TrueWeightLE F 31140849) (minP:MinimalTail F P) :
     ∃ A,Model F A ∧ Short A ∧ P.comap up = shadow A ∧ dimension P = dimension A ∧
       ∀ T:Polynomial K1_13.Geom,T.natDegree < K1_13.taylorLength →
         P.comap up ≤ Part26.nativeMark T → K1_13.atJet (separant F) T ≠ 0 →

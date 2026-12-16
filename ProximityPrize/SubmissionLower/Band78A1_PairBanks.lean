@@ -23,11 +23,11 @@ open scoped Classical
 
 theorem avoiding_either_cover (req : Request) (x y:ℕ) (xy:x≤y) (yu:y≤req.shape.U) (ends : List ℕ)
     (hr : P3_7_1.BankOK req.bank) (hsl : req.slope = 2)
-    (hJ : req.shape.J < 131071 - 2559) (hU : req.shape.U < K1.p)
-    (hw : Lower6960.HelperSource.WidthGuard req.bank 179565 2414 req.reserve)
+    (hJ : req.shape.J < 131071 - 2619) (hU : req.shape.U < K1.p)
+    (hw : Lower6960.HelperSource.WidthGuard req.bank 179536 2402 req.reserve)
     (hres : 2 * req.reserve ≤ req.shape.B)
-    (hcov : Cover (Oct86.Check req x y) 2559 2414 ends)
-    {h : ℕ} (lo : 2414 ≤ h) (hi : h ≤ 2559)
+    (hcov : Cover (Oct86.Check req x y) 2619 2402 ends)
+    {h : ℕ} (lo : 2402 ≤ h) (hi : h ≤ 2619)
     {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
     {G₁ G₂ : Jet} (M₁ : HelperPhysicalModel.Model Crt G₁) (M₂ : HelperPhysicalModel.Model Crt G₂)
     (irr₁ : Irreducible G₁) (irr₂ : Irreducible G₂) (cop : IsRelPrime G₁ G₂)
@@ -45,7 +45,7 @@ theorem avoiding_either_cover (req : Request) (x y:ℕ) (xy:x≤y) (yu:y≤req.s
   have hp : 0 < h := by omega
   have hl : h ≤ 131070 := by omega
   have hwide : req.shape.B * (131071 - h) < req.top h :=
-    Lower6960.HelperSource.width_at_height req.bank 179565 2414 h req.reserve lo (by omega) hres hw
+    Lower6960.HelperSource.width_at_height req.bank 179536 2402 h req.reserve lo (by omega) hres hw
   have hnz : 0 < req.top h := (Nat.zero_le _).trans_lt hwide
   have hpos := Oct86.positive req x y hp ha hb (hJ.trans_le (by omega)) (by omega) htri
   have dg : req.jet ≤ jetDegree (G₁ * G₂) := by rw [jetDegree_mul irr₁.ne_zero irr₂.ne_zero]; exact hdeg
@@ -63,46 +63,46 @@ theorem avoiding_either_cover (req : Request) (x y:ℕ) (xy:x≤y) (yu:y≤req.s
   · apply RectangularHelperShift.common_power hp hW Crt word req.shape _ irr₂ s₂ u₂ hU _ P hP
     exact fun Q mem => all₂ _ (KoalaRect.rectEvaluated_le Crt word _ _ _ mem)
 
-abbrev bankS_6142_8532_1890 (u : ℕ) : P1_7.Bank := ⟨⟨6142, 8532, 1890, u⟩, 7064909354893312, 147939586203785⟩
-theorem bankS_6142_8532_1890_ok (u : ℕ) : P3_7_1.BankOK (bankS_6142_8532_1890 u) := bank_ok_fast 6142 8532 1890 u 7064909354893312 147939586203785 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-def bankWDeep : P1_7.Bank := bankS_6142_8532_1890 141920
-abbrev resWDeep : ℕ := 197
+abbrev bankS_8188_11376_2515 (u : ℕ) : P1_7.Bank := ⟨⟨8188, 11376, 2515, u⟩, 16711907982966784, 466725873782229⟩
+theorem bankS_8188_11376_2515_ok (u : ℕ) : P3_7_1.BankOK (bankS_8188_11376_2515 u) := bank_ok_fast 8188 11376 2515 u 16711907982966784 466725873782229 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+def bankWDeep : P1_7.Bank := bankS_8188_11376_2515 251056
+abbrev resWDeep : ℕ := 237
 def PairEdge5 (a₁ s₁ a₂ s₂ : ℕ) : Prop :=
   (4 ≤ a₁ + a₂ ∧ 20 ≤ s₁ + s₂) ∨ (5 ≤ a₁ + a₂ ∧ 17 ≤ s₁ + s₂) ∨ (6 ≤ a₁ + a₂ ∧ 14 ≤ s₁ + s₂) ∨
   (7 ≤ a₁ + a₂ ∧ 12 ≤ s₁ + s₂) ∨ (8 ≤ a₁ + a₂ ∧ 10 ≤ s₁ + s₂) ∨ (9 ≤ a₁ + a₂ ∧ 2 ≤ s₁ + s₂)
 
-private def reqWB_4 : Request := ⟨bankWDeep, resWDeep, 4, 2, 514046, 20⟩
-private theorem covWB_4 : Cover (Oct86.Check reqWB_4 100637 100637) 2559 2414 [2414, 2417, 2427, 2461, 2559] := Oct86.cover (by decide +kernel)
-private def reqWB_5 : Request := ⟨bankWDeep, resWDeep, 5, 2, 642558, 17⟩
-private theorem covWB_5 : Cover (Oct86.Check reqWB_5 100637 100637) 2559 2414 [2461, 2559] := Oct86.cover (by decide +kernel)
-private def reqWB_6 : Request := ⟨bankWDeep, resWDeep, 6, 2, 771070, 14⟩
-private theorem covWB_6 : Cover (Oct86.Check reqWB_6 100637 100637) 2559 2414 [2513, 2559] := Oct86.cover (by decide +kernel)
-private def reqWB_7 : Request := ⟨bankWDeep, resWDeep, 7, 2, 899582, 12⟩
-private theorem covWB_7 : Cover (Oct86.Check reqWB_7 100637 100637) 2559 2414 [2559] := Oct86.cover (by decide +kernel)
-private def reqWB_8 : Request := ⟨bankWDeep, resWDeep, 8, 2, 1028094, 10⟩
-private theorem covWB_8 : Cover (Oct86.Check reqWB_8 100637 100637) 2559 2414 [2559] := Oct86.cover (by decide +kernel)
-private def reqWB_9 : Request := ⟨bankWDeep, resWDeep, 9, 2, 1156606, 2⟩
-private theorem covWB_9 : Cover (Oct86.Check reqWB_9 100637 100637) 2559 2414 [2559] := Oct86.cover (by decide +kernel)
-abbrev bankS_6142_8529_1902 (u : ℕ) : P1_7.Bank := ⟨⟨6142, 8529, 1902, u⟩, 7098925917929472, 148501343519646⟩
-theorem bankS_6142_8529_1902_ok (u : ℕ) : P3_7_1.BankOK (bankS_6142_8529_1902 u) := bank_ok_fast 6142 8529 1902 u 7098925917929472 148501343519646 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-def bankDDeep : P1_7.Bank := bankS_6142_8529_1902 105061
-abbrev resDDeep : ℕ := 228
+private def reqWB_4 : Request := ⟨bankWDeep, resWDeep, 4, 2, 513806, 20⟩
+private theorem covWB_4 : Cover (Oct86.Check reqWB_4 177901 177901) 2619 2402 [2402, 2406, 2420, 2470, 2619] := Oct86.cover (by decide +kernel)
+private def reqWB_5 : Request := ⟨bankWDeep, resWDeep, 5, 2, 642258, 17⟩
+private theorem covWB_5 : Cover (Oct86.Check reqWB_5 176781 178723) 2619 2402 [2458, 2619] := Oct86.cover (by decide +kernel)
+private def reqWB_6 : Request := ⟨bankWDeep, resWDeep, 6, 2, 770710, 14⟩
+private theorem covWB_6 : Cover (Oct86.Check reqWB_6 177657 177657) 2619 2402 [2518, 2619] := Oct86.cover (by decide +kernel)
+private def reqWB_7 : Request := ⟨bankWDeep, resWDeep, 7, 2, 899162, 12⟩
+private theorem covWB_7 : Cover (Oct86.Check reqWB_7 177607 177607) 2619 2402 [2586, 2619] := Oct86.cover (by decide +kernel)
+private def reqWB_8 : Request := ⟨bankWDeep, resWDeep, 8, 2, 1027614, 10⟩
+private theorem covWB_8 : Cover (Oct86.Check reqWB_8 177572 177572) 2619 2402 [2619] := Oct86.cover (by decide +kernel)
+private def reqWB_9 : Request := ⟨bankWDeep, resWDeep, 9, 2, 1156066, 2⟩
+private theorem covWB_9 : Cover (Oct86.Check reqWB_9 177525 177525) 2619 2402 [2619] := Oct86.cover (by decide +kernel)
+abbrev bankS_6960_9666_2156 (u : ℕ) : P1_7.Bank := ⟨⟨6960, 9666, 2156, u⟩, 10331354160431104, 244988067506151⟩
+theorem bankS_6960_9666_2156_ok (u : ℕ) : P3_7_1.BankOK (bankS_6960_9666_2156 u) := bank_ok_fast 6960 9666 2156 u 10331354160431104 244988067506151 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+def bankDDeep : P1_7.Bank := bankS_6960_9666_2156 134136
+abbrev resDDeep : ℕ := 218
 def PairEdge5D (a₁ s₁ a₂ s₂ : ℕ) : Prop :=
   (4 ≤ a₁ + a₂ ∧ 57 ≤ s₁ + s₂) ∨ (5 ≤ a₁ + a₂ ∧ 49 ≤ s₁ + s₂) ∨ (6 ≤ a₁ + a₂ ∧ 42 ≤ s₁ + s₂) ∨
   (7 ≤ a₁ + a₂ ∧ 35 ≤ s₁ + s₂) ∨ (8 ≤ a₁ + a₂ ∧ 28 ≤ s₁ + s₂) ∨ (9 ≤ a₁ + a₂ ∧ 22 ≤ s₁ + s₂)
 
-private def reqDB_4 : Request := ⟨bankDDeep, resDDeep, 4, 2, 514046, 57⟩
-private theorem covDB_4 : Cover (Oct86.Check reqDB_4 77961 79863) 2559 2414 [2416, 2426, 2459, 2559] := Oct86.cover (by decide +kernel)
-private def reqDB_5 : Request := ⟨bankDDeep, resDDeep, 5, 2, 642558, 49⟩
-private theorem covDB_5 : Cover (Oct86.Check reqDB_5 75991 77340) 2559 2414 [2414, 2417, 2427, 2461, 2559] := Oct86.cover (by decide +kernel)
-private def reqDB_6 : Request := ⟨bankDDeep, resDDeep, 6, 2, 771070, 42⟩
-private theorem covDB_6 : Cover (Oct86.Check reqDB_6 75594 75594) 2559 2414 [2424, 2460, 2559] := Oct86.cover (by decide +kernel)
-private def reqDB_7 : Request := ⟨bankDDeep, resDDeep, 7, 2, 899582, 35⟩
-private theorem covDB_7 : Cover (Oct86.Check reqDB_7 74577 75385) 2559 2414 [2439, 2526, 2559] := Oct86.cover (by decide +kernel)
-private def reqDB_8 : Request := ⟨bankDDeep, resDDeep, 8, 2, 1028094, 28⟩
-private theorem covDB_8 : Cover (Oct86.Check reqDB_8 74632 74632) 2559 2414 [2460, 2559] := Oct86.cover (by decide +kernel)
-private def reqDB_9 : Request := ⟨bankDDeep, resDDeep, 9, 2, 1156606, 22⟩
-private theorem covDB_9 : Cover (Oct86.Check reqDB_9 74454 74454) 2559 2414 [2492, 2559] := Oct86.cover (by decide +kernel)
+private def reqDB_4 : Request := ⟨bankDDeep, resDDeep, 4, 2, 513806, 57⟩
+private theorem covDB_4 : Cover (Oct86.Check reqDB_4 98957 101466) 2619 2402 [2402, 2406, 2420, 2470, 2619] := Oct86.cover (by decide +kernel)
+private def reqDB_5 : Request := ⟨bankDDeep, resDDeep, 5, 2, 642258, 49⟩
+private theorem covDB_5 : Cover (Oct86.Check reqDB_5 96702 98439) 2619 2402 [2408, 2433, 2522, 2619] := Oct86.cover (by decide +kernel)
+private def reqDB_6 : Request := ⟨bankDDeep, resDDeep, 6, 2, 770710, 42⟩
+private theorem covDB_6 : Cover (Oct86.Check reqDB_6 96336 96336) 2619 2402 [2424, 2507, 2619] := Oct86.cover (by decide +kernel)
+private def reqDB_7 : Request := ⟨bankDDeep, resDDeep, 7, 2, 899162, 35⟩
+private theorem covDB_7 : Cover (Oct86.Check reqDB_7 95118 96152) 2619 2402 [2446, 2609, 2619] := Oct86.cover (by decide +kernel)
+private def reqDB_8 : Request := ⟨bankDDeep, resDDeep, 8, 2, 1027614, 28⟩
+private theorem covDB_8 : Cover (Oct86.Check reqDB_8 95238 95238) 2619 2402 [2475, 2619] := Oct86.cover (by decide +kernel)
+private def reqDB_9 : Request := ⟨bankDDeep, resDDeep, 9, 2, 1156066, 22⟩
+private theorem covDB_9 : Cover (Oct86.Check reqDB_9 95035 95035) 2619 2402 [2515, 2619] := Oct86.cover (by decide +kernel)
 private theorem pair_wt_le_gen (C : ℕ) (hC : 1 ≤ C) {a₁ a₂ w₁ w₂ k : ℕ} (ha₁ : 1 ≤ a₁) (ha₂ : 1 ≤ a₂)
     (hw₁ : a₁ * C - 1 ≤ w₁) (hw₂ : a₂ * C - 1 ≤ w₂) (hk : k ≤ a₁ + a₂) :
     k * C - 2 ≤ w₁ + w₂ := by
@@ -112,47 +112,47 @@ private theorem pair_wt_le_gen (C : ℕ) (hC : 1 ≤ C) {a₁ a₂ w₁ w₂ k :
   omega
 
 private theorem pair_wt_le {a₁ a₂ w₁ w₂ k : ℕ} (ha₁ : 1 ≤ a₁) (ha₂ : 1 ≤ a₂)
-    (hw₁ : a₁ * 128512 - 1 ≤ w₁) (hw₂ : a₂ * 128512 - 1 ≤ w₂) (hk : k ≤ a₁ + a₂) :
-    k * 128512 - 2 ≤ w₁ + w₂ :=
-  pair_wt_le_gen 128512 (by decide) ha₁ ha₂ hw₁ hw₂ hk
+    (hw₁ : a₁ * 128452 - 1 ≤ w₁) (hw₂ : a₂ * 128452 - 1 ≤ w₂) (hk : k ≤ a₁ + a₂) :
+    k * 128452 - 2 ≤ w₁ + w₂ :=
+  pair_wt_le_gen 128452 (by decide) ha₁ ha₂ hw₁ hw₂ hk
 
-theorem avoiding_WDeep {h : ℕ} (lo : 2414 ≤ h) (hi : h ≤ 2559)
+theorem avoiding_WDeep {h : ℕ} (lo : 2402 ≤ h) (hi : h ≤ 2619)
     {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
     {G₁ G₂ : Jet} (M₁ : HelperPhysicalModel.Model Crt G₁) (M₂ : HelperPhysicalModel.Model Crt G₂)
     (irr₁ : Irreducible G₁) (irr₂ : Irreducible G₂) (cop : IsRelPrime G₁ G₂)
     (s₁ : 0 < G₁.natDegree) (s₂ : 0 < G₂.natDegree) (u₁ : UsesSeed G₁) (u₂ : UsesSeed G₂)
-    (hw₁ : jetDegree G₁ * 128512 - 1 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) M₁.raw)
-    (hw₂ : jetDegree G₂ * 128512 - 1 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) M₂.raw)
+    (hw₁ : jetDegree G₁ * 128452 - 1 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) M₁.raw)
+    (hw₂ : jetDegree G₂ * 128452 - 1 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) M₂.raw)
     (ha₁ : 1 ≤ jetDegree G₁) (ha₂ : 1 ≤ jetDegree G₂)
     (hedge : PairEdge5 (jetDegree G₁) (seedDegree G₁) (jetDegree G₂) (seedDegree G₂)) :
-    (∃ Q ∈ evaluated Crt word bankWDeep.shape (Lower6960.HelperSource.cutoffCount bankWDeep.shape 179565 h resWDeep - 1), ¬ G₁ ∣ Q) ∨
-    (∃ Q ∈ evaluated Crt word bankWDeep.shape (Lower6960.HelperSource.cutoffCount bankWDeep.shape 179565 h resWDeep - 1), ¬ G₂ ∣ Q) := by
+    (∃ Q ∈ evaluated Crt word bankWDeep.shape (Lower6960.HelperSource.cutoffCount bankWDeep.shape 179536 h resWDeep - 1), ¬ G₁ ∣ Q) ∨
+    (∃ Q ∈ evaluated Crt word bankWDeep.shape (Lower6960.HelperSource.cutoffCount bankWDeep.shape 179536 h resWDeep - 1), ¬ G₂ ∣ Q) := by
   rcases hedge with ⟨hd, hs⟩ | ⟨hd, hs⟩ | ⟨hd, hs⟩ | ⟨hd, hs⟩ | ⟨hd, hs⟩ | ⟨hd, hs⟩
-  · exact avoiding_either_cover reqWB_4 100637 100637 (by decide) (by decide) _ (bankS_6142_8532_1890_ok 141920) rfl (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) (by decide) covWB_4 lo hi Crt word M₁ M₂ irr₁ irr₂ cop s₁ s₂ u₁ u₂ hd (pair_wt_le ha₁ ha₂ hw₁ hw₂ hd) hs
-  · exact avoiding_either_cover reqWB_5 100637 100637 (by decide) (by decide) _ (bankS_6142_8532_1890_ok 141920) rfl (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) (by decide) covWB_5 lo hi Crt word M₁ M₂ irr₁ irr₂ cop s₁ s₂ u₁ u₂ hd (pair_wt_le ha₁ ha₂ hw₁ hw₂ hd) hs
-  · exact avoiding_either_cover reqWB_6 100637 100637 (by decide) (by decide) _ (bankS_6142_8532_1890_ok 141920) rfl (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) (by decide) covWB_6 lo hi Crt word M₁ M₂ irr₁ irr₂ cop s₁ s₂ u₁ u₂ hd (pair_wt_le ha₁ ha₂ hw₁ hw₂ hd) hs
-  · exact avoiding_either_cover reqWB_7 100637 100637 (by decide) (by decide) _ (bankS_6142_8532_1890_ok 141920) rfl (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) (by decide) covWB_7 lo hi Crt word M₁ M₂ irr₁ irr₂ cop s₁ s₂ u₁ u₂ hd (pair_wt_le ha₁ ha₂ hw₁ hw₂ hd) hs
-  · exact avoiding_either_cover reqWB_8 100637 100637 (by decide) (by decide) _ (bankS_6142_8532_1890_ok 141920) rfl (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) (by decide) covWB_8 lo hi Crt word M₁ M₂ irr₁ irr₂ cop s₁ s₂ u₁ u₂ hd (pair_wt_le ha₁ ha₂ hw₁ hw₂ hd) hs
-  · exact avoiding_either_cover reqWB_9 100637 100637 (by decide) (by decide) _ (bankS_6142_8532_1890_ok 141920) rfl (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) (by decide) covWB_9 lo hi Crt word M₁ M₂ irr₁ irr₂ cop s₁ s₂ u₁ u₂ hd (pair_wt_le ha₁ ha₂ hw₁ hw₂ hd) hs
+  · exact avoiding_either_cover reqWB_4 177901 177901 (by decide) (by decide) _ (bankS_8188_11376_2515_ok 251056) rfl (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) (by decide) covWB_4 lo hi Crt word M₁ M₂ irr₁ irr₂ cop s₁ s₂ u₁ u₂ hd (pair_wt_le ha₁ ha₂ hw₁ hw₂ hd) hs
+  · exact avoiding_either_cover reqWB_5 176781 178723 (by decide) (by decide) _ (bankS_8188_11376_2515_ok 251056) rfl (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) (by decide) covWB_5 lo hi Crt word M₁ M₂ irr₁ irr₂ cop s₁ s₂ u₁ u₂ hd (pair_wt_le ha₁ ha₂ hw₁ hw₂ hd) hs
+  · exact avoiding_either_cover reqWB_6 177657 177657 (by decide) (by decide) _ (bankS_8188_11376_2515_ok 251056) rfl (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) (by decide) covWB_6 lo hi Crt word M₁ M₂ irr₁ irr₂ cop s₁ s₂ u₁ u₂ hd (pair_wt_le ha₁ ha₂ hw₁ hw₂ hd) hs
+  · exact avoiding_either_cover reqWB_7 177607 177607 (by decide) (by decide) _ (bankS_8188_11376_2515_ok 251056) rfl (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) (by decide) covWB_7 lo hi Crt word M₁ M₂ irr₁ irr₂ cop s₁ s₂ u₁ u₂ hd (pair_wt_le ha₁ ha₂ hw₁ hw₂ hd) hs
+  · exact avoiding_either_cover reqWB_8 177572 177572 (by decide) (by decide) _ (bankS_8188_11376_2515_ok 251056) rfl (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) (by decide) covWB_8 lo hi Crt word M₁ M₂ irr₁ irr₂ cop s₁ s₂ u₁ u₂ hd (pair_wt_le ha₁ ha₂ hw₁ hw₂ hd) hs
+  · exact avoiding_either_cover reqWB_9 177525 177525 (by decide) (by decide) _ (bankS_8188_11376_2515_ok 251056) rfl (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) (by decide) covWB_9 lo hi Crt word M₁ M₂ irr₁ irr₂ cop s₁ s₂ u₁ u₂ hd (pair_wt_le ha₁ ha₂ hw₁ hw₂ hd) hs
 
-theorem avoiding_DDeep {h : ℕ} (lo : 2414 ≤ h) (hi : h ≤ 2559)
+theorem avoiding_DDeep {h : ℕ} (lo : 2402 ≤ h) (hi : h ≤ 2619)
     {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
     {G₁ G₂ : Jet} (M₁ : HelperPhysicalModel.Model Crt G₁) (M₂ : HelperPhysicalModel.Model Crt G₂)
     (irr₁ : Irreducible G₁) (irr₂ : Irreducible G₂) (cop : IsRelPrime G₁ G₂)
     (s₁ : 0 < G₁.natDegree) (s₂ : 0 < G₂.natDegree) (u₁ : UsesSeed G₁) (u₂ : UsesSeed G₂)
-    (hw₁ : jetDegree G₁ * 128512 - 1 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) M₁.raw)
-    (hw₂ : jetDegree G₂ * 128512 - 1 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) M₂.raw)
+    (hw₁ : jetDegree G₁ * 128452 - 1 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) M₁.raw)
+    (hw₂ : jetDegree G₂ * 128452 - 1 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) M₂.raw)
     (ha₁ : 1 ≤ jetDegree G₁) (ha₂ : 1 ≤ jetDegree G₂)
     (hedge : PairEdge5D (jetDegree G₁) (seedDegree G₁) (jetDegree G₂) (seedDegree G₂)) :
-    (∃ Q ∈ evaluated Crt word bankDDeep.shape (Lower6960.HelperSource.cutoffCount bankDDeep.shape 179565 h resDDeep - 1), ¬ G₁ ∣ Q) ∨
-    (∃ Q ∈ evaluated Crt word bankDDeep.shape (Lower6960.HelperSource.cutoffCount bankDDeep.shape 179565 h resDDeep - 1), ¬ G₂ ∣ Q) := by
+    (∃ Q ∈ evaluated Crt word bankDDeep.shape (Lower6960.HelperSource.cutoffCount bankDDeep.shape 179536 h resDDeep - 1), ¬ G₁ ∣ Q) ∨
+    (∃ Q ∈ evaluated Crt word bankDDeep.shape (Lower6960.HelperSource.cutoffCount bankDDeep.shape 179536 h resDDeep - 1), ¬ G₂ ∣ Q) := by
   rcases hedge with ⟨hd, hs⟩ | ⟨hd, hs⟩ | ⟨hd, hs⟩ | ⟨hd, hs⟩ | ⟨hd, hs⟩ | ⟨hd, hs⟩
-  · exact avoiding_either_cover reqDB_4 77961 79863 (by decide) (by decide) _ (bankS_6142_8529_1902_ok 105061) rfl (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) (by decide) covDB_4 lo hi Crt word M₁ M₂ irr₁ irr₂ cop s₁ s₂ u₁ u₂ hd (pair_wt_le ha₁ ha₂ hw₁ hw₂ hd) hs
-  · exact avoiding_either_cover reqDB_5 75991 77340 (by decide) (by decide) _ (bankS_6142_8529_1902_ok 105061) rfl (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) (by decide) covDB_5 lo hi Crt word M₁ M₂ irr₁ irr₂ cop s₁ s₂ u₁ u₂ hd (pair_wt_le ha₁ ha₂ hw₁ hw₂ hd) hs
-  · exact avoiding_either_cover reqDB_6 75594 75594 (by decide) (by decide) _ (bankS_6142_8529_1902_ok 105061) rfl (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) (by decide) covDB_6 lo hi Crt word M₁ M₂ irr₁ irr₂ cop s₁ s₂ u₁ u₂ hd (pair_wt_le ha₁ ha₂ hw₁ hw₂ hd) hs
-  · exact avoiding_either_cover reqDB_7 74577 75385 (by decide) (by decide) _ (bankS_6142_8529_1902_ok 105061) rfl (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) (by decide) covDB_7 lo hi Crt word M₁ M₂ irr₁ irr₂ cop s₁ s₂ u₁ u₂ hd (pair_wt_le ha₁ ha₂ hw₁ hw₂ hd) hs
-  · exact avoiding_either_cover reqDB_8 74632 74632 (by decide) (by decide) _ (bankS_6142_8529_1902_ok 105061) rfl (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) (by decide) covDB_8 lo hi Crt word M₁ M₂ irr₁ irr₂ cop s₁ s₂ u₁ u₂ hd (pair_wt_le ha₁ ha₂ hw₁ hw₂ hd) hs
-  · exact avoiding_either_cover reqDB_9 74454 74454 (by decide) (by decide) _ (bankS_6142_8529_1902_ok 105061) rfl (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) (by decide) covDB_9 lo hi Crt word M₁ M₂ irr₁ irr₂ cop s₁ s₂ u₁ u₂ hd (pair_wt_le ha₁ ha₂ hw₁ hw₂ hd) hs
+  · exact avoiding_either_cover reqDB_4 98957 101466 (by decide) (by decide) _ (bankS_6960_9666_2156_ok 134136) rfl (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) (by decide) covDB_4 lo hi Crt word M₁ M₂ irr₁ irr₂ cop s₁ s₂ u₁ u₂ hd (pair_wt_le ha₁ ha₂ hw₁ hw₂ hd) hs
+  · exact avoiding_either_cover reqDB_5 96702 98439 (by decide) (by decide) _ (bankS_6960_9666_2156_ok 134136) rfl (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) (by decide) covDB_5 lo hi Crt word M₁ M₂ irr₁ irr₂ cop s₁ s₂ u₁ u₂ hd (pair_wt_le ha₁ ha₂ hw₁ hw₂ hd) hs
+  · exact avoiding_either_cover reqDB_6 96336 96336 (by decide) (by decide) _ (bankS_6960_9666_2156_ok 134136) rfl (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) (by decide) covDB_6 lo hi Crt word M₁ M₂ irr₁ irr₂ cop s₁ s₂ u₁ u₂ hd (pair_wt_le ha₁ ha₂ hw₁ hw₂ hd) hs
+  · exact avoiding_either_cover reqDB_7 95118 96152 (by decide) (by decide) _ (bankS_6960_9666_2156_ok 134136) rfl (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) (by decide) covDB_7 lo hi Crt word M₁ M₂ irr₁ irr₂ cop s₁ s₂ u₁ u₂ hd (pair_wt_le ha₁ ha₂ hw₁ hw₂ hd) hs
+  · exact avoiding_either_cover reqDB_8 95238 95238 (by decide) (by decide) _ (bankS_6960_9666_2156_ok 134136) rfl (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) (by decide) covDB_8 lo hi Crt word M₁ M₂ irr₁ irr₂ cop s₁ s₂ u₁ u₂ hd (pair_wt_le ha₁ ha₂ hw₁ hw₂ hd) hs
+  · exact avoiding_either_cover reqDB_9 95035 95035 (by decide) (by decide) _ (bankS_6960_9666_2156_ok 134136) rfl (by decide) (by decide) (by unfold Lower6960.HelperSource.WidthGuard; decide +kernel) (by decide) covDB_9 lo hi Crt word M₁ M₂ irr₁ irr₂ cop s₁ s₂ u₁ u₂ hd (pair_wt_le ha₁ ha₂ hw₁ hw₂ hd) hs
 
 end
 end Koala6978.Band78A1.PairBanks

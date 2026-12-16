@@ -181,7 +181,7 @@ theorem Forced.of_dvd {f g:Jet F} {d:ℕ} (h:Forced U f d) (hd:g ∣ f) :
   fun r W hW => (pow_dvd_pow_of_dvd hd _).trans (h r W hW)
 
 /-- S captures all positive-top equations of delay at most ten, up to
-associates. A single layer-299 row suffices to make this a finite choice. -/
+associates. A single layer-290 row suffices to make this a finite choice. -/
 structure EarlySet (U:ℕ → Set (Jet F)) (S:Finset (Jet F)):Prop where
   irr: ∀ f ∈ S,Irreducible f
   top: ∀ f ∈ S,0 < (shape4 f).t ∧ (shape4 f).t < K1.p
@@ -190,9 +190,9 @@ structure EarlySet (U:ℕ → Set (Jet F)) (S:Finset (Jet F)):Prop where
   all: ∀ f:Jet F,Irreducible f → 0 < (shape4 f).t → Forced U f 14 →
     ∃ g ∈ S,Associated f g
 
-theorem early_set {Q:Jet F} (hn:Q ≠ 0) (hq:Q ∈ U 299)
+theorem early_set {Q:Jet F} (hn:Q ≠ 0) (hq:Q ∈ U 290)
     (ht: (shape4 Q).t < K1.p) :
-    ∃ S,EarlySet U S ∧ (∏ f ∈ S,f)^285 ∣ Q:=by
+    ∃ S,EarlySet U S ∧ (∏ f ∈ S,f)^276 ∣ Q:=by
   obtain ⟨T,hT⟩:=radical_exists hn
   let S:=T.filter fun f => 0 < (shape4 f).t ∧ Forced U f 14
   have sub:S ⊆ T:=filter_subset _ _
@@ -204,11 +204,11 @@ theorem early_set {Q:Jet F} (hn:Q ≠ 0) (hq:Q ∈ U 299)
     · intro f hf g hg hne
       exact (rel f hf g hg hne).pow_left.pow_right
     · exact fun f hf => (mem_filter.mp hf).2.2 r W hW
-  refine ⟨S,⟨fun f hf => hT.irr f (sub hf),?_,rel,pow,?_⟩,pow 299 Q hq⟩
+  refine ⟨S,⟨fun f hf => hT.irr f (sub hf),?_,rel,pow,?_⟩,pow 290 Q hq⟩
   · intro f hf
     exact ⟨(mem_filter.mp hf).2.1,(box_dvd hn (hT.member (sub hf))).2.2.trans_lt ht⟩
   · intro f hi hpos hd
-    have hdiv:f ∣ Q:= (dvd_pow_self f (by decide:299-14 ≠ 0)).trans (hd 299 Q hq)
+    have hdiv:f ∣ Q:= (dvd_pow_self f (by decide:290-14 ≠ 0)).trans (hd 290 Q hq)
     obtain ⟨g,hg,ha⟩:=hT.all f hi hdiv
     have hgt:=hpos.trans_le (box_dvd (hT.irr g hg).ne_zero ha.dvd).2.2
     exact ⟨g,mem_filter.mpr ⟨hg,hgt,hd.of_dvd ha.symm.dvd⟩,ha⟩
@@ -227,7 +227,7 @@ theorem EarlySet.not_forced (hs:EarlySet U S) {P:Ideal (Jet F)}
 
 theorem EarlySet.size (hs:EarlySet U S)
     (hb:Part28.DelayBudget S Part41.weight (fun _ => 14)) :
-    (∑ f ∈ S,Part41.weight f) ≤ 72 ∧ S.card ≤ 4:=by
+    (∑ f ∈ S,Part41.weight f) ≤ 74 ∧ S.card ≤ 4:=by
   have hw:=Part28.early_weight S Part41.weight (fun _ => 14) hb (fun _ _ => le_rfl)
   have hmin (f:Jet F) (hf:f ∈ S):16 ≤ Part41.weight f:=by
     have hpos:1 ≤ (shape4 f).b:=one_le_totalDegree_of_irreducible (hs.irr f hf)
@@ -245,7 +245,7 @@ theorem EarlySet.size (hs:EarlySet U S)
       omega
     unfold Part41.weight
     omega
-  have h:S.card * 16 ≤ 72:=by
+  have h:S.card * 16 ≤ 74:=by
     calc
       _ = ∑ _f ∈ S,16:=by rw [sum_const,smul_eq_mul]
       _ ≤ _:= (sum_le_sum hmin).trans hw
@@ -335,7 +335,7 @@ theorem full_assignment [CharP F K1.p] [Infinite F] {J:Part41.Columns}
     (hs: ∃ t,Part41.sourceMass - 3*Part41.supportSize ≤
       Part41.prefixMass (Part41.ranks D J) t) :
     ∃ (W G:Jet F),∃ A part,W ≠ 0 ∧ InBox (shape4 W) Part41.bank ∧
-      Part41.OnAll D 444 W ∧ Block D G ⟨144,62,19⟩ A part:=by
+      Part41.OnAll D 430 W ∧ Block D G ⟨149,64,20⟩ A part:=by
   obtain ⟨W,G,hn,hw,ho,hg,hb',hm⟩:=
     Part41.full_equation_and_block D hd hb hc hht hpc hs
   obtain ⟨A,part,hp⟩:=block_assignment D hg hb' hm
@@ -344,11 +344,11 @@ theorem full_assignment [CharP F K1.p] [Infinite F] {J:Part41.Columns}
 theorem divided_assignment [CharP F K1.p]
     (hht: ∀ i ∈ D.T,(D.P i).height = 2)
     {W E:Jet F} (hn:W ≠ 0) (hbox:InBox (shape4 W) Part41.bank)
-    (hw:Part41.OnAll D 428 W) (hshape:InBox ⟨1,3,1⟩ (shape4 E))
-    (hd:E ^ 428 ∣ W) (he: ∀ i ∈ D.T,E ∉ D.P i) :
-    ∃ (R G:Jet F),∃ A part,W = E ^ 428 * R ∧ R ≠ 0 ∧
-      InBox (shape4 R) (Part41.residual (shape4 E) 428) ∧
-      Part41.OnAll D 428 R ∧ Block D G ⟨148,59,18⟩ A part:=by
+    (hw:Part41.OnAll D 413 W) (hshape:InBox ⟨1,3,1⟩ (shape4 E))
+    (hd:E ^ 413 ∣ W) (he: ∀ i ∈ D.T,E ∉ D.P i) :
+    ∃ (R G:Jet F),∃ A part,W = E ^ 413 * R ∧ R ≠ 0 ∧
+      InBox (shape4 R) (Part41.residual (shape4 E) 413) ∧
+      Part41.OnAll D 413 R ∧ Block D G ⟨153,61,18⟩ A part:=by
   obtain ⟨R,G,hr,hrn,hrb,ho,hg,hgb,hm⟩:=
     Part41.divided_equation_and_block D hht hn hbox hw hshape hd he
   obtain ⟨A,part,hp⟩:=block_assignment D hg hgb hm
@@ -516,7 +516,7 @@ theorem direct_of_escape (hs:EarlySet U S)
     (hu: ∀ r,∀ W ∈ U r,InBox (shape4 W) Part41.bank ∧ Part41.OnAll D (r-3) W)
     {f:Jet F} (hi:Irreducible f) (ht:0 < (shape4 f).t) (hp: (shape4 f).t < K1.p)
     {u cost d:ℕ} (hd:10 ≤ d) (hes: ¬ Forced U f d)
-    (hprice:u * B_A (Part41.chart (shape4 f)) (Part41.ch (shape4 f))
+    (hprice:u * B_A (Part41.chart (shape4 f)) (shape4 f)
       (Part41.clip (Part41.residual (shape4 (∏ g ∈ S,g)) (d+1-14))) ≤ (d+1-3)*cost) :
     Part41.DirectInput D u f cost:=by
   by_cases hx: ∀ i ∈ D.T,f ∉ D.P i

@@ -69,9 +69,9 @@ theorem native_lower {b j d:ℕ} {hb:2 ≤ b} {hj:3 ≤ j} {B:ℝ}
 theorem degree_mark (hm:Messages6979 w Δ s) (ha:a ∈ Δ) :
     (extend (s a)).natDegree < 133500:=by
   rw [extend,Polynomial.natDegree_map]
-  have hd: (s a).natDegree < 133485:=Nat.lt_succ_of_le (hm.degree a ha)
+  have hd: (s a).natDegree < 133473:=Nat.lt_succ_of_le (hm.degree a ha)
   -- The cleared expansion in Link14Read still covers all degrees below 133500.
-  exact lt_trans hd (by decide: (133485:ℕ) < 133500)
+  exact lt_trans hd (by decide: (133473:ℕ) < 133500)
 
 theorem value_poly {z:CoeffVec} {x y:K}
     (h:MvPolynomial.eval z (valueCut x y) = 0): (poly z).eval (embed x) = embed y:=by
@@ -190,17 +190,16 @@ theorem site_pay (hm:Messages6979 w Δ s) (geo:Geometry F u hb hj)
   exact pay.trans (mul_le_mul_of_nonneg_left (le_mul_of_one_le_left ub.delta_nonneg hw) pos)
 
 theorem whole_graph (hm:Messages6979 w Δ s) (geo:Geometry F u hb hj)
-    (inc: ∀ a ∈ Δ,Through s F u a) (light:TrueWeightLE F 30113516)
+    (inc: ∀ a ∈ Δ,Through s F u a) (light:TrueWeightLE F 31140849)
     (hx:Solve14.testRow F 0 ∈ graph F) :
     (Δ.card:ℝ) ≤ Crit01.earlyRegularCost (deg (rowMap F)) (idx (rowMap F)):=by
   have z:=geo.graphUpper.delta_nonneg.trans geo.graphUpper.delta_le
   have r:=geo.lowerUpper.delta_nonneg.trans geo.lowerUpper.delta_le
   simp only [Crit01.earlyRegularCost,lam_eq]
-  apply le_max_of_le_right
+  apply le_max_of_le_left
   rcases Δ.eq_empty_or_nonempty with empty | ⟨a,ha⟩
   · rw [empty,card_empty,Nat.cast_zero]
-    unfold Crit02.lambda
-    rcases contactOrder87_cases with h87 | h87 <;> rw [h87] at r <;> norm_num at r <;> linarith only [z,r]
+    rcases contactOrder87_cases with h87 | h87 | h87 | h87 | h87 <;> rw [h87] at r <;> norm_num at r <;> linarith only [z,r]
   have ho:openCoord F ∉ graph F:=fun h => (inc a ha).2.1 ((inc a ha).1 h)
   have gd:=graph_dim geo
   obtain ⟨A,m,short,_,dim,marks⟩:=stable_model geo.base.prime le_rfl ho
@@ -215,12 +214,11 @@ theorem whole_graph (hm:Messages6979 w Δ s) (geo:Geometry F u hb hj)
   have pay:=Crit02.pay_integral (Join03.occupancy hm) (Subset.refl Δ) hd
     (site_pay hm geo inc m short (dim.symm.trans gd) all)
   refine pay.trans ?_
-  unfold Crit02.lambda
   norm_num [rate]
-  rcases contactOrder87_cases with h87 | h87 <;> rw [h87] at r <;> norm_num at r <;> linarith only [z,r]
+  rcases contactOrder87_cases with h87 | h87 | h87 | h87 | h87 <;> rw [h87] at r <;> norm_num at r <;> linarith only [z,r]
 
 theorem regular (hm:Messages6979 w Δ s) (geo:Geometry F u hb hj)
-    (inc: ∀ a ∈ Δ,Through s F u a) (light:TrueWeightLE F 30113516) :
+    (inc: ∀ a ∈ Δ,Through s F u a) (light:TrueWeightLE F 31140849) :
     (Δ.card:ℝ) ≤ Crit01.earlyRegularCost (deg (rowMap F)) (idx (rowMap F)):=by
   by_cases hx:Solve14.testRow F 0 ∈ graph F
   · exact whole_graph hm geo inc light hx

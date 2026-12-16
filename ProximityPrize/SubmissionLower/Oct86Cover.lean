@@ -26,7 +26,7 @@ def evalF (r:Request) (x y lo hi:ℕ) : Bool :=
     (Nat.add (Nat.add (Nat.mul s r.bank.nodeRows) (Nat.mul (Nat.mul hi (Nat.add (Nat.add x y) 2)) r.bank.poleMoment))
        (boundG (shortF u x y r.seed) r.shape.m r.shape.B r.shape.J r.reserve lo hi r.jet r.slope r.weight
          (limF r.shape.J u r.seed)))
-    (Nat.mul s (volF (Nat.sub (Nat.mul r.shape.m 179565) (Nat.mul (Nat.mul 2 hi) r.reserve))
+    (Nat.mul s (volF (Nat.sub (Nat.mul r.shape.m 179536) (Nat.mul (Nat.mul 2 hi) r.reserve))
          r.shape.B r.shape.J (Nat.sub 131071 lo)))
 
 def test (r:Request) (x y last:ℕ) : ℕ → List ℕ → Bool

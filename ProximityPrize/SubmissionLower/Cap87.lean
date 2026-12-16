@@ -203,7 +203,7 @@ theorem occupancy87 [CharP F K1.p]
     (b j lo hi : ℕ) (hb' : b ≤ (shape4 f).b) (hj' : j = (shape4 f).j)
     (ht' : lo ≤ (shape4 f).t) (ht'' : (shape4 f).t ≤ hi)
     (hbase:InBox ⟨d*b,d*j,d*hi⟩ (cut r k 0 0)) :
-    ranks D J k ≤ outer85 ⟨b,j,lo⟩ d - inner85 ⟨b,j,hi⟩ d (cut r k 2 5) +
+    ranks D J k ≤ outer85 ⟨b,j,lo⟩ d - inner85 ⟨b,j,hi⟩ d (cut r k 3 5) +
       bill r k ⟨d*b,d*j,d*hi⟩:=by
   exact occupancy_generic D hb k d _ (cut_bank _ _ _ _) _ f hf hd b j lo hi hb' hj' ht' ht''
     (fun V _ frame => frame.shell hht no hs ht hbase)

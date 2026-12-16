@@ -86,6 +86,8 @@ structure Ticket where
   failH : ℕ
   rates : List ℕ
   heights : List ℕ
+  rates2 : List ℕ
+  heights2 : List ℕ
 
 def ratedCheck (s : Shape) (cap W : Vec) (a h : ℕ) : Bool :=
   Nat.ble a 2130706432 && Nat.ble (d4 (weight s 0) cap) a && le4 (normalFee s a h) W
@@ -95,25 +97,81 @@ theorem rated_ok {s : Shape} {cap W : Vec} {a h : ℕ}
   exact ⟨r,Nat.lt_succ_of_le v.1.1,v.1.2,le4_ok v.2⟩
 instance (cap W : Vec) (a b c : ℕ) : Decidable (Tangent cap W a b c) := by unfold Tangent;infer_instance
 
+open Gate88
+def baseCheck (prof : Profile) : Bool :=
+  Nat.ble (prof.movingShape 0).B 760 && Nat.ble (prof.movingShape 0).J 167 && Nat.ble (prof.movingShape 0).U 16698
+theorem base_ok {prof:Profile} (h:baseCheck prof=true) : BaseFit88 prof := by
+  simp only [baseCheck,Bool.and_eq_true,Nat.ble_eq] at h
+  intro j
+  fin_cases j
+  · exact h.1.1
+  · exact h.1.2
+  · exact h.2
+
+def checkStage89 (prof : Profile) (i:ℕ) (cap W:Vec) (a h b n:ℕ) : Bool :=
+  if hi : i < 23 then
+    let j:Fin 25:=⟨i+1,by omega⟩
+    ratedCheck (freeShape j) cap W a h &&
+    ratedCheck (prof.helperShape (Koala6978.Band78A1.WideData.helperIdx j)) cap W b n
+  else ratedCheck (cutShapeE prof i) cap W a h
+
+def checkTier88 (prof : Profile) (i:ℕ) (cap W:Vec) (a h b n:ℕ) : Bool :=
+  if late prof i then checkStage89 prof i (clipped i cap) W a h b n &&
+    ratedCheck (lateBank i).shape cap W a h
+  else checkStage89 prof i cap W a h b n
+
+theorem stage_ok {prof:Profile} {i:ℕ} {cap W:Vec} {a h b n:ℕ} (r:Band.near.RateOK a h) (s:Band.near.RateOK b n)
+    (v:checkStage89 prof i cap W a h b n=true):stage89 prof i cap W a h b n:=by
+  unfold checkStage89 at v
+  unfold stage89
+  split
+  next he =>
+    rw [dite_eq_left he] at v
+    simp only [Bool.and_eq_true] at v
+    exact ⟨rated_ok r v.1,rated_ok s v.2⟩
+  next he =>
+    rw [dite_eq_right he] at v
+    exact rated_ok r v
+
+theorem tier_ok {prof:Profile} {i:ℕ} {cap W:Vec} {a h b n:ℕ} (r:Band.near.RateOK a h) (s:Band.near.RateOK b n)
+    (v:checkTier88 prof i cap W a h b n=true):Tier88 prof i cap W a h b n:=by
+  unfold checkTier88 at v
+  unfold Tier88
+  split
+  next he =>
+    rw [ite_eq_left he] at v
+    simp only [Bool.and_eq_true] at v
+    exact ⟨stage_ok r s v.1,rated_ok r v.2⟩
+  next he =>
+    rw [ite_eq_right he] at v
+    exact stage_ok r s v
+
 def checkPermit (prof : Profile) (L : Ledger) (pre : Bool) (cap W : Vec) (t : Ticket) : Bool :=
   (if pre then checkRateOKListNear (List.replicate 25 t.failA) (List.replicate 25 t.failH) 25 &&
     ratedCheck (freeShape 19) (least cap miniCap) W t.failA t.failH &&
     checkRateOKListNear (List.replicate 25 t.quickA) (List.replicate 25 t.quickH) 25 &&
-    ratedCheck (freeShape 14) cap W t.quickA t.quickH else true) &&
-  decide (Tangent (gateCap pre cap) W t.z t.x t.y) &&
+    ratedCheck (freeShape 14) cap W t.quickA t.quickH else
+    checkRateOKListNear (List.replicate 25 t.quickA) (List.replicate 25 t.quickH) 25 &&
+    ratedCheck test88 cap W t.quickA t.quickH) &&
+  decide (Valid90 prof (gateCap pre cap) W) &&
+  decide (Tangent (cut90 (gateCap pre cap)) W t.z t.x t.y) &&
   Nat.ble (Nat.add ((gateCap pre cap) 2) 2) 2130706432 &&
   le4 L.rc (add W (L.cum 24)) &&
-  checkRateOKListNear t.rates t.heights 25 &&
-  (List.range 25).all (fun i => ratedCheck (cutShapeE prof i)
+  checkRateOKListNear t.rates t.heights 25 && checkRateOKListNear t.rates2 t.heights2 25 &&
+  (List.range 25).all (fun i => checkTier88 prof i
     (least (parCap pre cap) (hist prof i)) (add (bonus L pre W) (L.cum i))
-    (t.rates.getD i 0) (t.heights.getD i 0))
+    (t.rates.getD i 0) (t.heights.getD i 0) (t.rates2.getD i 0) (t.heights2.getD i 0)) && baseCheck prof
 
 theorem permit_ok {prof : Profile} {L : Ledger} {pre : Bool} {cap W : Vec} (t : Ticket)
     (h : checkPermit prof L pre cap W t = true) : Permit prof L pre cap W := by
   simp only [checkPermit,Bool.and_eq_true,decide_eq_true_eq,Nat.ble_eq,Nat.add_eq] at h
-  obtain ⟨⟨⟨⟨⟨hf,hr⟩,hs⟩,hz⟩,hb⟩,ht⟩ := h
+  obtain ⟨⟨⟨⟨⟨⟨⟨⟨hf,hpol⟩,hr⟩,hs⟩,hz⟩,hb⟩,hc⟩,ht⟩,hbase⟩ := h
   have rc := le4_ok hz
-  refine ⟨?_,?_,⟨_,_,_,hr⟩,Nat.lt_succ_of_le hs,?_,rc,?_⟩
+  refine ⟨base_ok hbase,?_,?_,?_,hpol,⟨_,_,_,hr⟩,Nat.lt_succ_of_le hs,?_,rc,?_⟩
+  · intro p
+    subst pre
+    simp only [Bool.false_eq_true,ite_false,Bool.and_eq_true] at hf
+    exact ⟨_,_,rated_ok (rateOK_of_fast _ _ hf.1 0) hf.2⟩
   · intro p
     subst pre
     simp only [ite_true,Bool.and_eq_true] at hf
@@ -129,7 +187,7 @@ theorem permit_ok {prof : Profile} {L : Ledger} {pre : Bool} {cap W : Vec} (t : 
     · exact Nat.add_le_add_right (Nat.le_add_right ..) _
     · exact le_rfl
   · intro i hi
-    exact ⟨_,_,rated_ok (rateOK_of_fast _ _ hb ⟨i,hi⟩) (List.all_eq_true.mp ht i (List.mem_range.mpr hi))⟩
+    exact ⟨_,_,_,_,tier_ok (rateOK_of_fast _ _ hb ⟨i,hi⟩) (rateOK_of_fast _ _ hc ⟨i,hi⟩) (List.all_eq_true.mp ht i (List.mem_range.mpr hi))⟩
 
 def checkAll (prof : Profile) (L : Ledger) (B : Menu) :
     List (Fin 25) → Trip → List Ticket → Bool
@@ -161,3 +219,4 @@ theorem approve (prof : Profile) (L : Ledger) (B : Menu) (ts : List Ticket) (los
 
 end
 end Band78A1.Early80
+

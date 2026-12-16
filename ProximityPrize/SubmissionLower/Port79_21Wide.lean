@@ -40,8 +40,8 @@ private theorem exponent_iff (a : ℕ) (m : JetExp) (k : ℕ) :
     jetExponents24000, Set.mem_setOf_eq, wt]
 
 
-abbrev wideCut : ℕ := 197616999972
-abbrev copies : ℕ := 193307439974
+abbrev wideCut : ℕ := 191224499694
+abbrev copies : ℕ := 186915635696
 
 private theorem geom_smul (c : Geom) (P : Row 4) :
     c • P = MvPolynomial.C (Polynomial.C c) * P := by
@@ -188,7 +188,7 @@ theorem partial_mem {r : ℕ} {P : Row 4} (h : P ∈ pointLayer Γ s (r+1)) (i :
 
 /- Round the *ambient* cutoff up to a multiple of 24000 for the upper bound.
 The rows themselves retain the smaller cutoff wideCut. -/
-private abbrev Padded := Source24000 8234042 degreeCap
+private abbrev Padded := Source24000 7967688 degreeCap
 local instance paddedDegree : Fact (3 < degreeCap) := ⟨by decide⟩
 
 private theorem flatten_mem {r : ℕ} (P : pointLayer Γ s r) : toRow.symm P.val ∈ Padded := by
@@ -204,8 +204,8 @@ private theorem flatten_mem {r : ℕ} (P : pointLayer Γ s r) : toRow.symm P.val
   have hm : e.some ∈ P.val.support := MvPolynomial.mem_support_iff.mpr fun hz =>
     hc (by rw [hz, Polynomial.coeff_zero])
   have hd := Polynomial.le_natDegree_of_ne_zero hc
-  have hw : (P.val.coeff e.some).natDegree + wt e.some < 197616999973 := P.property.2.1 e.some hm
-  have h := (exponent_iff 8234042 e.some (e none)).mpr
+  have hw : (P.val.coeff e.some).natDegree + wt e.some < 191224499695 := P.property.2.1 e.some hm
+  have h := (exponent_iff 7967688 e.some (e none)).mpr
     ⟨P.property.1 e.some hm, by omega⟩
   rw [Finsupp.optionElim_some] at h
   exact h
@@ -224,9 +224,9 @@ instance pointFinite (Γ : Finset K) (s : K → Polynomial K) (r : ℕ) :
   Module.Finite.of_injective (flatten Γ s r) (flatten_injective Γ s r)
 
 theorem point_upper (Γ : Finset K) (s : K → Polynomial K) (r : ℕ) :
-    Module.finrank Geom (pointLayer Γ s r) ≤ 372855777959987114374837458 := by
-  have hd : Module.finrank Geom Padded = 372855777959987114374837458 :=
-    exact_finrank24000 8234042 133484 (by decide) (by decide) (by decide)
+    Module.finrank Geom (pointLayer Γ s r) ≤ 360637966775997166569466794 := by
+  have hd : Module.finrank Geom Padded = 360637966775997166569466794 :=
+    exact_finrank24000 7967688 133472 (by decide) (by decide) (by decide)
   exact (LinearMap.finrank_le_finrank_of_injective (f := flatten Γ s r)
     (flatten_injective Γ s r)).trans hd.le
 
@@ -234,9 +234,9 @@ theorem powers_mem (h : Good w Γ s) {r : ℕ} {P : Row 4} (hp : P ∈ bank w (l
     (j : Fin copies) : MvPolynomial.C (Polynomial.X ^ j.val) * P ∈ pointLayer Γ s r := by
   refine ⟨fun m hm => hp.1 m (support_C_mul _ _ hm), ?_, ?_⟩
   · intro m hm
-    have hb : (P.coeff m).natDegree + wt m < 4309560000 :=
+    have hb : (P.coeff m).natDegree + wt m < 4308864000 :=
       (hp.2.1 m (support_C_mul _ _ hm)).trans_le (Nat.sub_le _ _)
-    have hj : j.val < 193307439974 := j.isLt
+    have hj : j.val < 186915635696 := j.isLt
     rw [MvPolynomial.coeff_C_mul]
     refine lt_of_le_of_lt (Nat.add_le_add_right Polynomial.natDegree_mul_le _) ?_
     rw [Polynomial.natDegree_X_pow]
@@ -256,17 +256,17 @@ theorem point_lower (h : Good w Γ s) (r : ℕ) :
   simpa only [Fintype.card_prod, Fintype.card_fin] using hq.fintype_card_le_finrank
 
 theorem point_mass (h : Good w Γ s) :
-    110439787644378051963375052968 ≤
+    103298244189428070189183131632 ≤
       ∑ r ∈ Finset.Icc 1 layers, Module.finrank Geom (pointLayer Γ s r) := by
   have ht := Nat.mul_le_mul_left copies (layer_mass w)
   rw [Finset.mul_sum] at ht
   exact ht.trans (Finset.sum_le_sum fun r _ => point_lower h r)
 
 theorem point_margin (h : Good w Γ s) :
-    4 * 370 * Module.finrank Geom (pointLayer Γ s 0) <
+    4 * 358 * Module.finrank Geom (pointLayer Γ s 0) <
       5 * ∑ r ∈ Finset.Icc 1 layers, Module.finrank Geom (pointLayer Γ s r) := by
-  have margin : 4 * 370 * 372855777959987114374837458 <
-      5 * 110439787644378051963375052968 := by decide
+  have margin : 4 * 358 * 360637966775997166569466794 <
+      5 * 103298244189428070189183131632 := by decide
   exact lt_of_le_of_lt (Nat.mul_le_mul_left _ (point_upper Γ s 0))
     (margin.trans_le (Nat.mul_le_mul_left 5 (point_mass h)))
 

@@ -1,3 +1,5 @@
+import ProximityPrize.SubmissionLower.AxisCuts90
+import ProximityPrize.SubmissionLower.Jet88Charge
 import ProximityPrize.SubmissionLower.Leaf86Volume
 import ProximityPrize.SubmissionLower.Leaf86Select
 import ProximityPrize.SubmissionLower.Oct86Cover
@@ -14,7 +16,7 @@ set_option maxRecDepth 24000
 /-!
 # Shared Parametric Shave-S2 Ordinary-Claim Engine (`Band78_OrdCoreS2`)
 
-Shared across all near-band windows `[2397, 2559]` at `A = 179565`.
+Shared across all near-band windows `[2397, 2619]` at `A = 179536`.
 Parameterizes over `(env : Shape)`, `(first last : ℕ)`, `(target : ℕ)`, and `(mWidY : ℕ)`.
 Exports:
 1. `OrdinaryBoundsS2`: unified triangular + oriented-rectangular avoiding sources for any `env`.
@@ -116,16 +118,16 @@ private theorem oct_bounds {env : Shape} {row : Request} {x y first last h u : �
     (lower : row.seed ≤ seedDegree N.poly)
     (uhi : ∀ j, SeedBound (N.poly.coeff j) u)
     (geo : ∀ q ∈ S, Parent q)
-    (pass : ∀ q ∈ S, TerminalBanks.Pass Crt word 179565 env q) :
+    (pass : ∀ q ∈ S, TerminalBanks.Pass Crt word 179536 env q) :
     (row.reserve + 1) * H.natDegree ≤ row.shape.B + (G.graphDegree - 1) * row.shape.J ∧
     (row.reserve + 1) * K1_14_4.seedDegree H ≤ row.shape.U + row.shape.J * u := by
-  have hw := Lower6960.HelperSource.width_at_height row.bank 179565 first h row.reserve lo (by omega)
+  have hw := Lower6960.HelperSource.width_at_height row.bank 179536 first h row.reserve lo (by omega)
     fits.push fits.wide
   change row.shape.B * (131071 - h) < row.top h at hw
   have nz_h : 0 < row.top h := (Nat.zero_le _).trans_lt hw
-  have cut : row.top h - 1 + 2 * h * row.reserve < row.shape.m * 179565 := by
-    change 0 < row.shape.m * 179565 - 2 * h * row.reserve at nz_h
-    change row.shape.m * 179565 - 2 * h * row.reserve - 1 + 2 * h * row.reserve < row.shape.m * 179565
+  have cut : row.top h - 1 + 2 * h * row.reserve < row.shape.m * 179536 := by
+    change 0 < row.shape.m * 179536 - 2 * h * row.reserve at nz_h
+    change row.shape.m * 179536 - 2 * h * row.reserve - 1 + 2 * h * row.reserve < row.shape.m * 179536
     omega
   have nd := NativeGraphMarks.slope_degree N gp
   have aCap : row.jet ≤ K1_14_2_2_2_1.jetDegree N.poly := by
@@ -185,20 +187,20 @@ private theorem rect_bounds {env : Shape} {row : Request} {short first last h u 
     (lower : 2 * row.seed - 1 ≤ seedDegree N.poly)
     (uhi : ∀ j, SeedBound (N.poly.coeff j) u)
     (geo : ∀ q ∈ S, Parent q)
-    (pass : ∀ q ∈ S, TerminalBanks.Pass Crt word 179565 env q) :
+    (pass : ∀ q ∈ S, TerminalBanks.Pass Crt word 179536 env q) :
     (row.reserve + 1) * H.natDegree ≤ row.shape.B + (G.graphDegree - 1) * row.shape.J ∧
     (row.reserve + 1) * K1_14_4.seedDegree H ≤ row.shape.U + row.shape.J * u := by
   obtain ⟨l, r, lh, hr, rlast, ok⟩ := PhysicalWindow.covered cert lo hi
   have narrow_r : row.shape.J < 131071 - r := fits.narrow.trans_le (Nat.sub_le_sub_left rlast _)
   have hpos := PhysicalWindow.rectangle_positive row short hp lh hr narrow_r
     (fits.slope ▸ Nat.zero_lt_one) ok
-  have hw := Lower6960.HelperSource.width_at_height row.bank 179565 first h row.reserve lo (by omega)
+  have hw := Lower6960.HelperSource.width_at_height row.bank 179536 first h row.reserve lo (by omega)
     fits.push fits.wide
   change row.shape.B * (131071 - h) < row.top h at hw
   have nz_h : 0 < row.top h := (Nat.zero_le _).trans_lt hw
-  have cut : row.top h - 1 + 2 * h * row.reserve < row.shape.m * 179565 := by
-    change 0 < row.shape.m * 179565 - 2 * h * row.reserve at nz_h
-    change row.shape.m * 179565 - 2 * h * row.reserve - 1 + 2 * h * row.reserve < row.shape.m * 179565
+  have cut : row.top h - 1 + 2 * h * row.reserve < row.shape.m * 179536 := by
+    change 0 < row.shape.m * 179536 - 2 * h * row.reserve at nz_h
+    change row.shape.m * 179536 - 2 * h * row.reserve - 1 + 2 * h * row.reserve < row.shape.m * 179536
     omega
   have half : row.seed ≤ ((2 * row.seed - 1) + 1) / 2 := by omega
   have sum_mono :
@@ -281,7 +283,7 @@ theorem sound {env : Shape} {first last : ℕ} (ts : List (Source env first last
     {high : Option ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
     (hp : 0 < h) (hl : h ≤ 131070) (earlier : first ≤ h) (later : h ≤ last)
     {S : Finset Surface} (geo : ∀ q ∈ S, Parent q)
-    (pass : ∀ q ∈ S, TerminalBanks.Pass Crt word 179565 env q)
+    (pass : ∀ q ∈ S, TerminalBanks.Pass Crt word 179536 env q)
     {G : Pade.Row SeedField} (N : Native G) (gp : G.primitive) (deg : G.graphDegree = a)
     {H : Equation} (on : NativeWitnessBank.witnessed N S H) (low : lo ≤ seedDegree N.poly)
     (up : ∀ v, high = some v → seedDegree N.poly ≤ v)
@@ -370,14 +372,14 @@ theorem prohibit_on_bank_env {env : Shape} {bk : P1_7.Bank}
     (startPos : 0 < firstHeight) (finishHi : lastHeight ≤ 131070)
     (within : long + short ≤ bk.shape.U)
     (ep : 0 < e) (many : 2 * a - 1 < e - off)
-    (hwide0 : bk.shape.B * (131071 - firstHeight) ≤ bk.shape.m * 179565)
+    (hwide0 : bk.shape.B * (131071 - firstHeight) ≤ bk.shape.m * 179536)
     (hJsmall : bk.shape.J < 131071 - lastHeight)
-    (hNsmall : bk.shape.m * 179565 < K1.p)
-    (hNpos : 0 < bk.shape.m * 179565)
+    (hNsmall : bk.shape.m * 179536 < K1.p)
+    (hNpos : 0 < bk.shape.m * 179536)
     {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : I → L)
     (lo : firstHeight ≤ h) (hi : h ≤ lastHeight) (S : Finset Surface) (has : S.Nonempty)
     (geo : ∀ q ∈ S, Parent q)
-    (pass : ∀ q ∈ S, TerminalBanks.Pass Crt word 179565 env q)
+    (pass : ∀ q ∈ S, TerminalBanks.Pass Crt word 179536 env q)
     {f : Equation} (whole : ProjectedProduct S f) (degree : e ≤ f.natDegree)
     {G : Pade.Row SeedField} (native : PadeNativeQuotient.Native G) (gp : G.primitive)
     (grade : G.graphDegree = a)
@@ -436,12 +438,16 @@ structure Row (env : Shape) (first last : ℕ) where
   method : Method
 
 def Row.off {env l h} (b : Row env l h) : ℕ := b.content - b.graph
-def Row.cap {env l h} (b : Row env l h) (m : Book) : Research6969.OrdinaryBounds.Cap :=
+def Row.rawcap {env l h} (b : Row env l h) (m : Book) : Research6969.OrdinaryBounds.Cap :=
   Koala6978.Band78.OrdinaryBoundsS2.run (env := 0) b.graph b.lowerSeed b.weight b.upperSeed b.sources
     ⟨b.upperGrade, m.seedMass⟩
+def Row.cap {env l h} (b : Row env l h) (m : Book) : Research6969.OrdinaryBounds.Cap :=
+  Research6966.AxisWitness89.limit90 env l h b.graph b.lowerSeed (b.lowerGrade-b.off) (b.rawcap m)
 def Row.width {env l h} (b : Row env l h) : ℕ := b.upperSeed.getD 0
 def Row.x {env l h} (b : Row env l h) : ℕ := FastHeight.side (131071 + h) b.width
 def Row.y {env l h} (b : Row env l h) : ℕ := FastHeight.ordinate (131071 + h) (b.graph - 1)
+def Row.ordi {env l h} (b : Row env l h) : ℕ := Jet88.ordin (131071+h) b.width
+def Row.slo {env l h} (b : Row env l h) : ℕ := Jet88.slope (131071+h) (b.graph-1) b.width
 def Row.bad {env l h} (b : Row env l h) : ℕ := (2 * b.graph - 1) * ((p + 1) * b.width)
 
 /-- Computable Shave-S2 row checker matching `Band78_ShaveS2Core` verbatim. -/
@@ -455,10 +461,10 @@ def Row.check {env l h} (target : ℕ) (b : Row env l h) (m : Book) (mWidY G : �
       dueS2_marked m mWidY G b.off b.lowerGrade c.grade c.seed c.grade (c.grade ^ 2 : ℕ) ≤ target
   | .affine => b.graph = 1 ∧ b.upperSeed.isSome = true ∧ max 1 b.width < p ∧
       dueS2_zero_seed m mWidY G b.off b.lowerGrade c.grade true
-        (Koala6978.NativeAffineShave.tightAffineFee 179565 (131071 + h) (max 1 b.width)) 0 ≤ target
-  | .surface => 2 ≤ b.graph ∧ b.upperSeed.isSome = true ∧ (2 * b.graph - 1) * b.width < p ∧
+        (Koala6978.NativeAffineShave.tightAffineFee 179536 (131071 + h) (max 1 b.width)) 0 ≤ target
+  | .surface => 2 ≤ b.graph ∧ 0 < b.width ∧ b.upperSeed.isSome = true ∧ (2 * b.graph - 1) * b.width < p ∧
       dueS2_surface_vc m mWidY G b.off b.lowerGrade c.grade c.seed
-        b.bad (b.x ^ 2 : ℕ) (2 * b.x * b.y : ℕ) ≤ target
+        b.bad b.ordi b.slo ≤ target
   | .ambient => 2 ≤ b.graph ∧ b.upperSeed.isSome = true ∧ (2 * b.graph - 1) * b.width < p ∧
       dueS2_zero_seed m mWidY G b.off b.lowerGrade c.grade true
         (b.bad + 3 * b.y * b.x ^ 2 : ℕ) 0 ≤ target
@@ -615,7 +621,7 @@ theorem proves {env : Shape} {first last target : ℕ} (b : Row env first last)
     {m : Book} {mWidY GCap : ℕ} (ok : b.check target m mWidY GCap)
     {u del} {M : Model u del} {Γ} (F : Family M Γ) {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
     (P : Packet F Crt env m.fee m.ordinateCredit m.seedCredit GCap m.seedMass mWidY)
-    (start : 0 < first) (stop : last ≤ 2559) (lo : first ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ last)
+    (start : 0 < first) (stop : last ≤ 2619) (lo : first ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ last)
     (pr : ProjectedProduct P.parents P.projected) (e : b.lowerGrade ≤ P.projected.natDegree)
     (E : P.projected.natDegree ≤ b.upperGrade)
     {G : Pade.Row SeedField} (N : Native G) (gp : G.primitive) (a : G.graphDegree = b.graph)
@@ -639,9 +645,16 @@ theorem proves {env : Shape} {first last target : ℕ} (b : Row env first last)
   have ytop : onEq.natDegree ≤ P.projected.natDegree := NearTerminal.subset_degree (filter_subset ..) seen.1 pr
   have topDiv : onEq ∣ P.projected := NativeOrdinateMass.divides_of_member seen.1 (fun q h => pr.vanishes q (mem_filter.mp h).1)
   have topSeed : K1_14_4.seedDegree onEq ≤ m.seedMass := ((JointProjection.remainder (Or.inl pr) topDiv).2).trans P.seed_cap
-  obtain ⟨gcap, vcap⟩ := Koala6978.Band78.OrdinaryBoundsS2.sound b.sources Crt (word M) age (by omega) lo hi
+  obtain ⟨gc₀, vc₀⟩ := Koala6978.Band78.OrdinaryBoundsS2.sound b.sources Crt (word M) age (by omega) lo hi
     gcop passes N gp a seen lower upper phys weight
     (⟨b.upperGrade, m.seedMass⟩ : Research6969.OrdinaryBounds.Cap) (ytop.trans E) topSeed
+  have jbound : J.natDegree ≤ b.off := by rw [a] at offBound; exact offBound
+  have ybottom : b.lowerGrade - b.off ≤ onEq.natDegree := by
+    have eq := S.degree
+    have on := natDegree_le_of_dvd S.divides seen.1.primitive.ne_zero
+    omega
+  obtain ⟨gcap,vcap⟩ := Research6966.AxisWitness89.limit90_ok lo hi Crt (word M)
+    gcop passes gp N seen a lower ybottom (b.rawcap m) gc₀ vc₀
   change onEq.natDegree ≤ c.grade at gcap
   change K1_14_4.seedDegree onEq ≤ c.seed at vcap
   have yg : S.onEq.natDegree ≤ c.grade := (natDegree_le_of_dvd S.divides seen.1.primitive.ne_zero).trans gcap
@@ -649,7 +662,7 @@ theorem proves {env : Shape} {first last target : ℕ} (b : Row env first last)
   rw [a] at offBound
   have endD : 131071 + M.overhead ≤ (d : ℤ) := by dsimp [d]; omega
   have dp : 0 < d := by dsimp [d]; omega
-  have gap : d < 179565 := by dsimp [d]; omega
+  have gap : d < 179536 := by dsimp [d]; omega
   have tame : d < p := by change 131071 + last < 2130706433; omega
   have within : S.onLabels ⊆ Γ := S.onSub.trans sdiff_subset
   have hlaws := laws P N S gp
@@ -705,31 +718,31 @@ theorem proves {env : Shape} {first last target : ℕ} (b : Row env first last)
       rw [← Finsupp.degree_eq_weight_one]; exact (MvPolynomial.le_totalDegree hv).trans (cap j i)
     have all := Koala6978.NativeAffineShave.price_floor_tight F within N gp (a.trans lin) _ bound char d endD tame gap (by decide) cover
     have hres := invoice_zero_seed P N S safe gc off offBound offSmall offChar e yg true
-      (Koala6978.NativeAffineShave.tightAffineFee 179565 d (max 1 b.width)) 0 (by
+      (Koala6978.NativeAffineShave.tightAffineFee 179536 d (max 1 b.width)) 0 (by
         have hpos : (0 : ℤ) ≤ (GCap : ℤ) ^ 2 := sq_nonneg _
-        have hallZ : (S.onLabels.card : ℤ) ≤ (Koala6978.NativeAffineShave.tightAffineFee 179565 d (max 1 b.width) : ℤ) := by
+        have hallZ : (S.onLabels.card : ℤ) ≤ (Koala6978.NativeAffineShave.tightAffineFee 179536 d (max 1 b.width) : ℤ) := by
           exact_mod_cast all
         linarith)
     exact_mod_cast hres.trans paid
   | surface =>
     rw [tag] at pay
-    obtain ⟨nl, yes, char, paid⟩ := pay
+    obtain ⟨nl, wp, yes, char, paid⟩ := pay
     have bound := (K1_14_2_2_2_1.seedDegree_le ..).mp (value yes)
     have root z (hz : z ∈ S.onLabels) : WordRates.ev F z S.onEq = 0 := by
       simpa [WordRates.ev, Research6966.NonlinearMarkRows.evaluate, NativeSurfaceCount.label, K1_14.graphEval, Polynomial.eval_map] using S.onRoots z hz
-    have all := WordRates.on_surface F N gp (nl.trans_eq a.symm) bound (a ▸ char) within endD dp gap tame S.nz hlaws root
-    rw [a, FastHeight.side_eq, FastHeight.ordinate_eq d _ gap] at all
+    have all := Jet88.on_surface F N gp (nl.trans_eq a.symm) wp bound (a ▸ char) within endD dp gap tame S.nz hlaws root
+    rw [a] at all
     have hOnFee : (S.onLabels.card : ℤ) ≤
-        (GCap : ℤ) ^ 2 + (b.bad : ℤ) + ((b.x ^ 2 : ℕ) : ℤ) * S.onEq.natDegree +
-          ((2 * b.x * b.y : ℕ) : ℤ) * K1_14_4.seedDegree S.onEq := by
+        (GCap : ℤ) ^ 2 + (b.bad : ℤ) + (b.ordi : ℤ) * S.onEq.natDegree +
+          (b.slo : ℤ) * K1_14_4.seedDegree S.onEq := by
       have hallZ : (S.onLabels.card : ℤ) ≤
-          (b.bad : ℤ) + ((b.x ^ 2 : ℕ) : ℤ) * S.onEq.natDegree +
-            ((2 * b.x * b.y : ℕ) : ℤ) * K1_14_4.seedDegree S.onEq := by
-        exact_mod_cast all.trans_eq (by dsimp [Row.bad, Row.x, Row.y, d]; ring)
+          (b.bad : ℤ) + (b.ordi : ℤ) * S.onEq.natDegree +
+            (b.slo : ℤ) * K1_14_4.seedDegree S.onEq := by
+        exact_mod_cast all.trans_eq (by dsimp [Row.bad, Row.ordi, Row.slo, d]; ring)
       have hpos : (0 : ℤ) ≤ (GCap : ℤ) ^ 2 := sq_nonneg _
       linarith
     have hres := counts_s2_surface_vc m mWidY GCap b.off b.lowerGrade c.grade c.seed
-      b.bad (b.x ^ 2 : ℕ) (2 * b.x * b.y : ℕ)
+      b.bad b.ordi b.slo
       htotal hbill offBound hground yg vz hseedCap hMass2
       (axisDegree_le_seedDegree J 1) (by omega : KoalaRect.axisDegree J 0 ≤ mWidY)
       (by omega : KoalaRect.axisDegree J 1 ≤ mWidY) hOnFee hoffAll.1 hoffAll.2.2
@@ -801,7 +814,7 @@ structure Context (env : Shape) (first last : ℕ) (m : Book) (mWidY g : ℕ) wh
   content : ℕ
   control : Pade.Controls (graph.map (algebraMap SeedField Pade.Native.Sep)) (Pade.Native.sheets packet.parents) content
   starts : 0 < first
-  stops : last ≤ 2559
+  stops : last ≤ 2619
   lowHeight : first ≤ model.overhead.toNat
   highHeight : model.overhead.toNat ≤ last
   nodes : ∀ i : I, (poleProduct poles).eval (algebraMap K L (K1.node i)) ≠ 0
@@ -927,10 +940,10 @@ theorem power_rect_bank {env first last target m mWidY g} (r : Region) (bk : P1_
       last first ends)
     (large : 0 < r.gradeLo) (many : 2 * r.graph - 1 < r.gradeLo - (r.content - r.graph))
     (fits : r.graph ≤ r.content)
-    (hwide0 : bk.shape.B * (131071 - first) ≤ bk.shape.m * 179565)
+    (hwide0 : bk.shape.B * (131071 - first) ≤ bk.shape.m * 179536)
     (hJsmall : bk.shape.J < 131071 - last)
-    (hNsmall : bk.shape.m * 179565 < K1.p)
-    (hNpos : 0 < bk.shape.m * 179565) :
+    (hNsmall : bk.shape.m * 179536 < K1.p)
+    (hNpos : 0 < bk.shape.m * 179536) :
     Done env first last target m mWidY g r := by
   intro x h
   obtain ⟨lo, _, ct, a, seed, _⟩ := h

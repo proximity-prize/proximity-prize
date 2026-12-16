@@ -68,7 +68,7 @@ private theorem linear_supply_on_interval {lo hi t : ℕ} (hlo : lo ≤ t) (hhi 
 def supplyAt (t U slots sord sdeg pm jbc peel m : ℕ) : Bool :=
   let tr := (Oct86.area3 U (U-59) (U-59))
   Nat.blt (3 * t * jbc)
-    (tr * (slots * (m * 179565) + sord - sdeg * (131071 - t)) -
+    (tr * (slots * (m * 179536) + sord - sdeg * (131071 - t)) -
       (tr * (262144 * peel) + 2 * t * (U - 59 + 1) * pm))
 
 private theorem supply_forall_of_endpoints {lo hi U slots sord sdeg pm jbc peel m : ℕ}
@@ -77,34 +77,34 @@ private theorem supply_forall_of_endpoints {lo hi U slots sord sdeg pm jbc peel 
     (hR : supplyAt hi U slots sord sdeg pm jbc peel m = true) :
     ∀ t, lo ≤ t → t ≤ hi →
       3 * t * jbc <
-        (Oct86.area3 U (U-59) (U-59)) * (slots * (m * 179565) + sord - sdeg * (131071 - t)) -
+        (Oct86.area3 U (U-59) (U-59)) * (slots * (m * 179536) + sord - sdeg * (131071 - t)) -
           ((Oct86.area3 U (U-59) (U-59)) * (262144 * peel) + 2 * t * (U - 59 + 1) * pm) := by
   intro t hlo hhi
   have hLn := Nat.blt_eq.mp hL
   have hRn := Nat.blt_eq.mp hR
   have h1 : (3 * jbc + 2 * (U - 59 + 1) * pm) * lo + 0 <
-      (Oct86.area3 U (U-59) (U-59)) * (slots * (m * 179565) + sord) - ((Oct86.area3 U (U-59) (U-59)) * sdeg) * (131071 - lo) -
+      (Oct86.area3 U (U-59) (U-59)) * (slots * (m * 179536) + sord) - ((Oct86.area3 U (U-59) (U-59)) * sdeg) * (131071 - lo) -
         (Oct86.area3 U (U-59) (U-59)) * (262144 * peel) := by
-    have hmulL : (Oct86.area3 U (U-59) (U-59)) * (slots * (m * 179565) + sord - sdeg * (131071 - lo)) =
-        (Oct86.area3 U (U-59) (U-59)) * (slots * (m * 179565) + sord) - ((Oct86.area3 U (U-59) (U-59)) * sdeg) * (131071 - lo) := by
+    have hmulL : (Oct86.area3 U (U-59) (U-59)) * (slots * (m * 179536) + sord - sdeg * (131071 - lo)) =
+        (Oct86.area3 U (U-59) (U-59)) * (slots * (m * 179536) + sord) - ((Oct86.area3 U (U-59) (U-59)) * sdeg) * (131071 - lo) := by
       rw [Nat.mul_sub, Nat.mul_assoc]
     rw [hmulL] at hLn
     have hrew : (3 * jbc + 2 * (U - 59 + 1) * pm) * lo + 0 =
         3 * lo * jbc + 2 * lo * (U - 59 + 1) * pm := by ring
     rw [hrew]; omega
   have h2 : (3 * jbc + 2 * (U - 59 + 1) * pm) * hi + 0 <
-      (Oct86.area3 U (U-59) (U-59)) * (slots * (m * 179565) + sord) - ((Oct86.area3 U (U-59) (U-59)) * sdeg) * (131071 - hi) -
+      (Oct86.area3 U (U-59) (U-59)) * (slots * (m * 179536) + sord) - ((Oct86.area3 U (U-59) (U-59)) * sdeg) * (131071 - hi) -
         (Oct86.area3 U (U-59) (U-59)) * (262144 * peel) := by
-    have hmulR : (Oct86.area3 U (U-59) (U-59)) * (slots * (m * 179565) + sord - sdeg * (131071 - hi)) =
-        (Oct86.area3 U (U-59) (U-59)) * (slots * (m * 179565) + sord) - ((Oct86.area3 U (U-59) (U-59)) * sdeg) * (131071 - hi) := by
+    have hmulR : (Oct86.area3 U (U-59) (U-59)) * (slots * (m * 179536) + sord - sdeg * (131071 - hi)) =
+        (Oct86.area3 U (U-59) (U-59)) * (slots * (m * 179536) + sord) - ((Oct86.area3 U (U-59) (U-59)) * sdeg) * (131071 - hi) := by
       rw [Nat.mul_sub, Nat.mul_assoc]
     rw [hmulR] at hRn
     have hrew : (3 * jbc + 2 * (U - 59 + 1) * pm) * hi + 0 =
         3 * hi * jbc + 2 * hi * (U - 59 + 1) * pm := by ring
     rw [hrew]; omega
   have ht := linear_supply_on_interval hlo hhi _ 0 _ _ _ h1 h2 hhiD
-  have hmulT : (Oct86.area3 U (U-59) (U-59)) * (slots * (m * 179565) + sord - sdeg * (131071 - t)) =
-      (Oct86.area3 U (U-59) (U-59)) * (slots * (m * 179565) + sord) - ((Oct86.area3 U (U-59) (U-59)) * sdeg) * (131071 - t) := by
+  have hmulT : (Oct86.area3 U (U-59) (U-59)) * (slots * (m * 179536) + sord - sdeg * (131071 - t)) =
+      (Oct86.area3 U (U-59) (U-59)) * (slots * (m * 179536) + sord) - ((Oct86.area3 U (U-59) (U-59)) * sdeg) * (131071 - t) := by
     rw [Nat.mul_sub, Nat.mul_assoc]
   rw [hmulT]
   have hrew : (3 * jbc + 2 * (U - 59 + 1) * pm) * t + 0 =
@@ -113,14 +113,14 @@ private theorem supply_forall_of_endpoints {lo hi U slots sord sdeg pm jbc peel 
   omega
 
 private theorem price_eq_hi (hi : ℕ) :
-    MarkedAdaptive.price (Fintype.card I) (131071 + hi) 179565 =
-      ((2 * 262144 * (131071 + hi) : ℕ) : ℚ) / (179565 : ℚ) := by
+    Jet88.price (Fintype.card I) (131071 + hi) 179536 =
+      ((262144 * (131072 + hi) : ℕ) : ℚ) / (179536 : ℚ) := by
   rw [show Fintype.card I = 262144 from Fintype.card_fin (2 ^ 18)]
-  unfold MarkedAdaptive.price
+  unfold Jet88.price
   push_cast; ring
 
 private theorem price_eq_133499 :
-    MarkedAdaptive.price (Fintype.card I) 133630 179565 = (70060605440 : ℚ) / (179565 : ℚ) := by
+    MarkedAdaptive.price (Fintype.card I) 133690 179536 = (70092062720 : ℚ) / (179536 : ℚ) := by
   rw [show Fintype.card I = 262144 from Fintype.card_fin (2 ^ 18)]
   unfold MarkedAdaptive.price
   norm_num
@@ -131,24 +131,29 @@ private theorem cap_nat_of_rat_lt {n cap : ℕ} {rhs : ℚ}
   have hltN : n < cap + 1 := by exact_mod_cast hlt
   omega
 
+def check88 (hi B J U : ℕ) (cap : ℕ → ℕ → ℕ) (a s : ℕ) : Bool :=
+  let d := 262144 * (131072 + hi)
+  let r := Jet88.rate (a-1) s (B+(J+J/2)*(a-1)) (U+(J+J/2)*s)
+  Nat.blt (((2*a-1)*(2130706434*s))*(179536*179536)+r*(d*d))
+    ((cap a s+1)*(179536*179536))
+
 private theorem caseA_rat_lt {hi B J U a s : ℕ} {cap : ℕ → ℕ → ℕ}
-    (hblt : checkCaseA hi B J U cap a s = true) :
+    (hblt : check88 hi B J U cap a s = true) :
     (((2 * a - 1) * ((p + 1) * s) : ℕ) : ℚ) +
-      ((((B + (J + J / 2) * (a - 1)) * s ^ 2 +
-          2 * (U + (J + J / 2) * s) * (a - 1) * s : ℕ) : ℚ)) *
-        MarkedAdaptive.price (Fintype.card I) (131071 + hi) 179565 ^ 2 <
+      (((Jet88.rate (a-1) s (B+(J+J/2)*(a-1)) (U+(J+J/2)*s) : ℕ) : ℚ)) *
+        Jet88.price (Fintype.card I) (131071 + hi) 179536 ^ 2 <
       ((cap a s + 1 : ℕ) : ℚ) := by
-  unfold checkCaseA at hblt
+  unfold check88 at hblt
   dsimp only at hblt
   have hnat := Nat.blt_eq.mp hblt
-  have hrat : ((((2 * a - 1) * (2130706434 * s)) * (179565 * 179565) +
-      ((B + (J + J / 2) * (a - 1)) * s ^ 2 + 2 * (U + (J + J / 2) * s) * (a - 1) * s) *
-        ((2 * 262144 * (131071 + hi)) * (2 * 262144 * (131071 + hi))) : ℕ) : ℚ) <
-      (((cap a s + 1) * (179565 * 179565) : ℕ) : ℚ) := by exact_mod_cast hnat
+  have hrat : ((((2 * a - 1) * (2130706434 * s)) * (179536 * 179536) +
+      (Jet88.rate (a-1) s (B+(J+J/2)*(a-1)) (U+(J+J/2)*s)) *
+        ((262144 * (131072 + hi)) * (262144 * (131072 + hi))) : ℕ) : ℚ) <
+      (((cap a s + 1) * (179536 * 179536) : ℕ) : ℚ) := by exact_mod_cast hnat
   rw [price_eq_hi]
   have hp : p + 1 = 2130706434 := by decide
   rw [hp]
-  have hd : (0 : ℚ) < (179565 : ℚ) * 179565 := by norm_num
+  have hd : (0 : ℚ) < (179536 : ℚ) * 179536 := by norm_num
   rw [← mul_lt_mul_iff_left₀ hd]
   push_cast at hrat ⊢
   linarith
@@ -157,23 +162,23 @@ private theorem caseB_rat_lt {a s : ℕ} {cap : ℕ → ℕ → ℕ}
     (hblt : checkCaseB2428 cap a s = true) :
     (((2 * a - 1) * ((p + 1) * s) + (2 * a - 1) * s + 2 * (2 * a * s) ^ 2 + 2 * a ^ 2 : ℕ) : ℚ) +
       ((((2 * a * s) ^ 2 + a ^ 2 : ℕ) : ℚ)) *
-        MarkedAdaptive.price (Fintype.card I) 133630 179565 +
+        MarkedAdaptive.price (Fintype.card I) 133690 179536 +
       (((((a - 1) * (3 * a + 6) + a) * s ^ 2 + 2 * (a - 1) * s + a ^ 3 : ℕ) : ℚ)) *
-        MarkedAdaptive.price (Fintype.card I) 133630 179565 ^ 2 <
+        MarkedAdaptive.price (Fintype.card I) 133690 179536 ^ 2 <
       ((cap a s + 1 : ℕ) : ℚ) := by
   unfold checkCaseB2428 at hblt
   dsimp only at hblt
   have hnat := Nat.blt_eq.mp hblt
   have hrat : ((((2 * a - 1) * (2130706434 * s) + (2 * a - 1) * s + 2 * (2 * a * s) ^ 2 + 2 * a ^ 2) *
-        (179565 * 179565) +
-      ((2 * a * s) ^ 2 + a ^ 2) * (70060605440 * 179565) +
+        (179536 * 179536) +
+      ((2 * a * s) ^ 2 + a ^ 2) * (70092062720 * 179536) +
       (((a - 1) * (3 * a + 6) + a) * s ^ 2 + 2 * (a - 1) * s + a ^ 3) *
-        (70060605440 * 70060605440) : ℕ) : ℚ) <
-      (((cap a s + 1) * (179565 * 179565) : ℕ) : ℚ) := by exact_mod_cast hnat
+        (70092062720 * 70092062720) : ℕ) : ℚ) <
+      (((cap a s + 1) * (179536 * 179536) : ℕ) : ℚ) := by exact_mod_cast hnat
   rw [price_eq_133499]
   have hp : p + 1 = 2130706434 := by decide
   rw [hp]
-  have hd : (0 : ℚ) < (179565 : ℚ) * 179565 := by norm_num
+  have hd : (0 : ℚ) < (179536 : ℚ) * 179536 := by norm_num
   rw [← mul_lt_mul_iff_left₀ hd]
   push_cast at hrat ⊢
   linarith
@@ -193,23 +198,23 @@ structure Sound (x : Source) : Prop where
   c : sumSlots2 x.b x.j = x.slots
   o : sumOrd2 x.b x.j = x.ord
   d : sumDeg2 x.b x.j = x.deg
-  pm : poleMoment2 x.b x.j = x.pm
+  pm : moment89 x.b x.j = x.pm
   peel : peelLB 2 x.m x.b x.j = x.peel
-  w : x.b * (131071-2414) < x.m * 179565
+  w : x.b * (131071-2402) < x.m * 179536
   small : x.j < p
 
 def check (x : Source) (u a l s : ℕ) (cap : ℕ → ℕ → ℕ) : Bool :=
   let bill := debit x.b x.j u a l
-  supplyAt 2414 u x.slots x.ord x.deg x.pm bill x.peel x.m &&
-  supplyAt 2559 u x.slots x.ord x.deg x.pm bill x.peel x.m &&
-  checkCaseA 2559 x.b x.j u cap a s && checkCaseB2428 cap a s
+  supplyAt 2402 u x.slots x.ord x.deg x.pm bill x.peel x.m &&
+  supplyAt 2619 u x.slots x.ord x.deg x.pm bill x.peel x.m &&
+  check88 2619 x.b x.j u cap a s && checkCaseB2428 cap a s
 
 theorem strong {x : Source} (good : Sound x) {U a l s : ℕ} {cap : ℕ → ℕ → ℕ}
     (ok : check x U a l s cap = true)
-    {u del} {M : P1.ModelAt 34085 u del} {Γ T : Finset K}
-    (F : P1.FamilyAt 179565 M Γ) (sub : T ⊆ Γ)
+    {u del} {M : P1.ModelAt 34143 u del} {Γ T : Finset K}
+    (F : P1.FamilyAt 179536 M Γ) (sub : T ⊆ Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (hlo : 2414 ≤ M.overhead.toNat) (hhi : M.overhead.toNat ≤ 2559)
+    (hlo : 2402 ≤ M.overhead.toNat) (hhi : M.overhead.toNat ≤ 2619)
     (hnoPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (hres : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (ha2 : 2 ≤ a) (ha7 : a ≤ 7) (hs1 : 1 ≤ s) (hs55 : s ≤ 55)
@@ -227,35 +232,35 @@ theorem strong {x : Source} (good : Sound x) {U a l s : ℕ} {cap : ℕ → ℕ 
       (caseB_rat_lt okB)
   let h := M.overhead.toNat
   let word := Lower6960.Far6969RescueGeometry.word M
-  have hw : rawWidthCond2 h x.b x.j (x.m * 179565 - 1) := by
+  have hw : rawWidthCond2 h x.b x.j (x.m * 179536 - 1) := by
     intro q hq r _
     have hmul := (Nat.mul_le_mul hq (Nat.sub_le_sub_left hlo 131071)).trans_lt good.w
     dsimp [h] at *;omega
   have hge := evaluated2_sum_ge_clip87 (hpos := by omega)
     (hchar := by change M.overhead.toNat < 2130706433; omega) (hhi := by omega) Crt word (m := x.m) (U := U) (Nat.sub_le U 59) hw
   have hvol := rawSlotVolume2_eq hw
-  have plus := Nat.sub_add_cancel (show 1 ≤ x.m * 179565 by have := good.w;omega)
+  have plus := Nat.sub_add_cancel (show 1 ≤ x.m * 179536 by have := good.w;omega)
   rw [good.c,good.o,good.d,plus] at hvol
-  rw [Nat.mul_comm (131071-h),Nat.mul_comm (x.m * 179565)] at hvol
+  rw [Nat.mul_comm (131071-h),Nat.mul_comm (x.m * 179536)] at hvol
   have vol := Nat.eq_sub_of_add_eq hvol
   dsimp only [h] at vol
   rw [good.peel,good.pm,vol,show Fintype.card I = 262144 from Fintype.card_fin (2^18),plus] at hge
   have hlt : 3 * h * debit x.b x.j U a l <
-      ∑ k ∈ Finset.range (x.m * 179565), Module.finrank FX (evaluated2 Crt word x.m x.b x.j U k) := by
-    have hs := supply_forall_of_endpoints (by decide : 2559 ≤ 131071) lft rgt h hlo hhi
+      ∑ k ∈ Finset.range (x.m * 179536), Module.finrank FX (evaluated2 Crt word x.m x.b x.j U k) := by
+    have hs := supply_forall_of_endpoints (by decide : 2619 ≤ 131071) lft rgt h hlo hhi
     rw [Nat.mul_left_comm ((Oct86.area3 U (U-59) (U-59))) 262144 x.peel] at hs
     dsimp only [h] at *;omega
-  exact cap_nat_of_rat_lt (caseA_zero_card_le_param le_rfl F sub Crt hhi hnoPole
+  exact cap_nat_of_rat_lt (caseA_zero_card_le_88 le_rfl F sub Crt hhi hnoPole
     (fun γ m => hres γ (sub m)) ha2 ha7 hs1 hs55 hprime hslope hjet hseed
     (escape good.small Crt word hlt hprime hslope hJ hjet.ge lower) hzeros) (caseA_rat_lt okA)
 
 open Koala6980.Numbers
-def src49 : Source := ⟨49,67,19,6435,78430,245135,10804200,93995⟩
-theorem ok49 : Sound src49 := ⟨sumSlots2_67_19,sumOrd2_67_19,sumDeg2_67_19,poleMoment2_67_19,peel_49,by decide,by decide⟩
-def src44 : Source := ⟨44,60,17,4725,51420,161160,6367440,62325⟩
-theorem ok44 : Sound src44 := ⟨sumSlots2_60_17,sumOrd2_60_17,sumDeg2_60_17,poleMoment2_60_17,peel_44,by decide,by decide⟩
-def src53 : Source := ⟨53,72,21,8250,111232,338866,16022930,130679⟩
-theorem ok53 : Sound src53 := ⟨sumSlots2_72_21,sumOrd2_72_21,sumDeg2_72_21,poleMoment2_72_21,peel_53,by decide,by decide⟩
-def src41 : Source := ⟨41,56,15,3564,34188,112728,4168164,44172⟩
-theorem ok41 : Sound src41 := ⟨sumSlots2_56_15,sumOrd2_56_15,sumDeg2_56_15,poleMoment2_56_15,peel_41,by decide,by decide⟩
+def src49 : Source := ⟨49,67,19,6435,78430,245135,8596896,93995⟩
+theorem ok49 : Sound src49 := ⟨sumSlots2_67_19,sumOrd2_67_19,sumDeg2_67_19,by decide +kernel,peel_49,by decide,by decide⟩
+def src44 : Source := ⟨44,60,17,4725,51420,161160,5071956,62325⟩
+theorem ok44 : Sound src44 := ⟨sumSlots2_60_17,sumOrd2_60_17,sumDeg2_60_17,by decide +kernel,peel_44,by decide,by decide⟩
+def src53 : Source := ⟨53,72,21,8250,111232,338866,12675135,130679⟩
+theorem ok53 : Sound src53 := ⟨sumSlots2_72_21,sumOrd2_72_21,sumDeg2_72_21,by decide +kernel,peel_53,by decide,by decide⟩
+def src41 : Source := ⟨41,56,15,3564,34188,112728,3356598,44172⟩
+theorem ok41 : Sound src41 := ⟨sumSlots2_56_15,sumOrd2_56_15,sumDeg2_56_15,by decide +kernel,peel_41,by decide,by decide⟩
 end Koala6980.Filtration
