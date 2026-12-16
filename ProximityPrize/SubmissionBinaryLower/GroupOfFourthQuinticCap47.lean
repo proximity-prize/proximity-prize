@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionBinaryLower.GroupOfFourthQuinticBase47
+import ProximityPrize.SubmissionBinaryLower.FourthQuinticBase47
 set_option Elab.async false
 
 section

@@ -101,13 +101,6 @@ def dominates (s h : ℤ) : List (ℤ × ℤ) → Prop
   | [] => False
   | p :: tail => (p.1 ≤ s ∧ p.2 ≤ h) ∨ dominates s h tail
 
-theorem dominates_iff (s h : ℤ) (xs : List (ℤ × ℤ)) :
-    dominates s h xs ↔ ∃ p ∈ xs, p.1 ≤ s ∧ p.2 ≤ h := by
-  induction xs with
-  | nil => simp [dominates]
-  | cons p xs ih =>
-    simp only [dominates, List.mem_cons, ih]
-    aesop
 
 set_option maxHeartbeats 30000000 in
 theorem cover (kind : Kind) (forced : Bool) (order : Fin 12) (s h m k : ℤ)
@@ -118,10 +111,6 @@ theorem cover (kind : Kind) (forced : Bool) (order : Fin 12) (s h m k : ℤ)
       pole, forcedPole, orders, secondOrderFloor, tieMin] at input ⊢ <;>
     omega
 
-theorem column_exists (kind : Kind) (forced : Bool) (order : Fin 12) (s h m k : ℤ)
-    (input : admissible kind forced order s h m k) :
-    ∃ p ∈ columns kind forced order, p.1 ≤ s ∧ p.2 ≤ h :=
-  (dominates_iff s h _).mp (cover kind forced order s h m k input)
 
 
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.NodePole

@@ -46,12 +46,15 @@ theorem fourth47 (data : A.TerminalData B r) (input : NativeInputs A r)
   exact fun st => by rw [zero_mul,add_zero,one_mul]; exact AstraLog6430.evenAux48 (by decide) st
 
 theorem third47 (data : A.TerminalData B r) (input : NativeInputs A r)
+    (cut pole:K[X]) (cn:cut≠0) (pn:pole≠0) (moved:ChargeSupport47 data cut pole)
     (j : ℕ) (level : 4≤ j)
     (J e : K[X]) (Jn : J ≠ 0) (en : e ≠ 0) (df : (J*e).derivative ≠ 0)
     (gPow : A.secondG B = J^(2^j)) (dPow : B.den = e^(2^j))
     (f : EL) (hf : rho data = f^(2^(j-2))) (hdr : rationalDerivative f = 0) :
-    EvenRows48 (terminalCoordinates A B r)
-      ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ) := by
+    (EvenRow47 44 16 38 15 11 4 15 3 4 (terminalCoordinates A B r)
+      ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ)) ∨
+    EvenRows49 (terminalCoordinates A B r)
+      ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ) cut.natDegree pole.natDegree := by
   have fn : f ≠ 0 := by
     intro z
     exact rho_ne data (by rw [hf,z,zero_pow (by positivity)])
@@ -75,7 +78,7 @@ theorem third47 (data : A.TerminalData B r) (input : NativeInputs A r)
   dsimp only at fl
   by_cases sm : j≤6
   · have ps : ((2^j:ℕ):ℤ)=16 ∨ ((2^j:ℕ):ℤ)=32 ∨ ((2^j:ℕ):ℤ)=64 := by interval_cases j <;> decide
-    exact .low (row 44 16 38 15 11 4 15 3 4
+    exact .inl (row 44 16 38 15 11 4 15 3 4
       (by decide) (by decide) (fun st => AstraLog6430.evenSmall47 ps st))
   have mid : 7≤ j := by omega
   have ps : ((2^j:ℕ):ℤ)=128 ∨ ((2^j:ℕ):ℤ)=256 ∨ ((2^j:ℕ):ℤ)=512 ∨
@@ -85,13 +88,18 @@ theorem third47 (data : A.TerminalData B r) (input : NativeInputs A r)
     have big : 11≤ j := by omega
     have hp : (2048:ℕ) ≤ 2^j := Nat.pow_le_pow_right (by decide : 0<(2:ℕ)) big
     exact Or.inr (Or.inr (Or.inr (Or.inr (by exact_mod_cast hp))))
-  obtain ⟨m,cap,paid⟩ := even_global48 data input j (Or.inr ge) J e Jn en df gPow dPow he
+  obtain ⟨m,cap,my,paid⟩ := even_global49 data input cut pole cn pn moved j ge J e Jn en df gPow dPow he
   have dy : (B.den.natDegree:ℚ) = qDegree (terminalCoordinates A B r)-524288 := by
     unfold qDegree
     linarith only [denominator_coordinate (A:=A) (B:=B) (r:=r)]
   have yy := source_coordinate (A:=A) (B:=B) (r:=r)
   rw [←dy,←yy] at fl
-  refine ticket_rows48 ps ?_ ?_ ?_ cap paid
+  have mp : ((2^j:ℕ):ℤ)%3≠0:=by
+    intro hz
+    have d : (3:ℕ) ∣ 2^j := by exact_mod_cast Int.dvd_iff_emod_eq_zero.mpr hz
+    exact (by decide : ¬(3:ℕ) ∣ 2) (Nat.prime_three.dvd_of_dvd_pow d)
+  right
+  refine ticket_rows49 ps ?_ ?_ ?_ cap mp my paid
   · exact_mod_cast fl
   · push_cast; exact dy
   · push_cast; exact yy

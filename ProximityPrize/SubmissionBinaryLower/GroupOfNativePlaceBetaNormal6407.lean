@@ -238,12 +238,6 @@ theorem sum_pos_ord_le_num_degree (v : FractionRing F[X]) (s : Finset F) :
   unfold ord
   omega
 
-theorem sum_neg_ord_le_denom_degree (v : FractionRing F[X]) (s : Finset F) :
-    (∑ x ∈ s, (-ord x v).toNat) ≤ (ratModel v).denom.natDegree := by
-  refine (Finset.sum_le_sum ?_).trans (sum_multiplicities_le_degree _ _)
-  intro x _
-  unfold ord
-  omega
 
 private theorem reduced_orders (x : F) (v : FractionRing F[X]) :
     (ratModel v).num.rootMultiplicity x = 0 ∨ (ratModel v).denom.rootMultiplicity x = 0 := by
@@ -260,11 +254,6 @@ private theorem reduced_orders (x : F) (v : FractionRing F[X]) :
     exact Nat.pos_of_ne_zero pos.2
   exact (irreducible_X_sub_C x).not_isUnit (R.isCoprime_num_denom.isUnit_of_dvd' hn hd)
 
-theorem pos_ord_eq_num_mult (x : F) (v : FractionRing F[X]) :
-    (ord x v).toNat = (ratModel v).num.rootMultiplicity x := by
-  have h := reduced_orders x v
-  unfold ord
-  omega
 
 theorem neg_ord_eq_denom_mult (x : F) (v : FractionRing F[X]) :
     (-ord x v).toNat = (ratModel v).denom.rootMultiplicity x := by
@@ -279,22 +268,6 @@ theorem sum_neg_ord_eq_denom_degree [IsAlgClosed F] (v : FractionRing F[X]) (s :
     (∑ x ∈ s, (-ord x v).toNat) = (ratModel v).denom.natDegree := by
   simpa only [neg_ord_eq_denom_mult] using sum_multiplicities_eq_degree (ratModel v).denom s hd
 
-/-- A function with no finite pole over an algebraically closed field is polynomial. -/
-theorem exists_polynomial_of_no_poles [IsAlgClosed F] (v : FractionRing F[X])
-    (h : ∀ x, 0 ≤ ord x v) : ∃ p : F[X], algebraMap F[X] _ p = v := by
-  classical
-  let R := ratModel v
-  have e := sum_neg_ord_eq_denom_degree v R.denom.roots.toFinset Finset.Subset.rfl
-  have z : ∀ x ∈ R.denom.roots.toFinset, (-ord x v).toNat = 0 := fun x _ => by
-    have hx := h x
-    omega
-  rw [Finset.sum_eq_zero z] at e
-  have u : R.denom = 1 := R.monic_denom.natDegree_eq_zero.mp e.symm
-  refine ⟨R.num, ratModel.injective ?_⟩
-  rw [AlgEquiv.commutes]
-  have t := R.num_div_denom
-  rw [u, map_one, div_one] at t
-  exact t
 
 
 

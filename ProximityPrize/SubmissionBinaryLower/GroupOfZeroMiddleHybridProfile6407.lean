@@ -240,7 +240,7 @@ theorem coefficient_mixed_height (F : ContactPoly (Polynomial K)) (q H k j a : �
   · have h := (mixed_le_iff q H F).mp height k j a zero
     exact (Nat.le_add_right _ _).trans h
 
-private theorem exception_bound (t q : ℕ) (ht : t≤367126) :
+private theorem exception_bound (t q : ℕ) (ht : t≤370126) :
     (2*t+3)*(106*q)≤100000000*q := by
   rw [←Nat.mul_assoc]
   exact Nat.mul_le_mul_right q (by omega : (2*t+3)*106≤100000000)
@@ -248,7 +248,7 @@ private theorem exception_bound (t q : ℕ) (ht : t≤367126) :
 /-- The native degree of the logarithmic denominator is constant across the
 remaining seeds after excluding a finite set of at most one hundred million per power. -/
 theorem stable_denominator_small {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q)
-    (weightHi : f.WF≤5610000) (height : mixed q f.F<106*q) :
+    (weightHi : f.WF≤5613000) (height : mixed q f.F<106*q) :
     ∃ (den : K[X][X]) (E : Finset K), IsReduced ((f.F.coeff 1).coeff 4) den ∧
       E.card≤100000000*q ∧
       ∀ z∉E,∀ (P : K[X]) (Az : Finset I),∀ d : NativeAt f z P Az,
@@ -263,7 +263,7 @@ theorem stable_denominator_small {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ 
   obtain ⟨g,d,gn,dn,_,ad,ae,prim⟩ := exists_primitive_denominator a an
   have red : IsReduced a d := ⟨dn,prim,g,gn,ad,ae⟩
   have part := factor_shear_of_reduction f.F q wY f.slope f.invariant (f.degree 0) f.quartic d red
-  have ddeg : d.natDegree≤367126 := by
+  have ddeg : d.natDegree≤370126 := by
     have w := part.2.1
     rw [f.fw] at w
     change d.natDegree+4*1048575+(1048575-1)≤ f.WF at w
@@ -579,11 +579,6 @@ theorem exteriorTests_root6411 {L : Type*} [Field L] (e : K →+* L)
   obtain ⟨v,hv⟩ := exteriorTests_dvd6411 F rho hm b J cap u hu hh hj hl
   rw [taylor_coeff,hasseDeriv_map,hv,Polynomial.map_mul,eval_mul,hx,zero_mul]
 
-theorem exteriorTests_card6411 (b J s cap deg : ℕ) :
-    Fintype.card (ExteriorTests b J s cap deg) =
-    (∑ h : Fin b, (J+3*s+4*h.val+1))*(cap+1)*deg := by
-  simp only [ExteriorTests,Fintype.card_sigma,Fintype.card_prod,Fintype.card_fin]
-  simp only [Finset.sum_mul,Nat.mul_assoc]
 
 #print axioms exteriorTests_root6411
 end ProximityPrize.SubmissionBinaryLower.B6407MixedGradedShear
@@ -842,25 +837,6 @@ private theorem shifted_quartic (x : K) (y : K[X]) (p : BiPoly (Polynomial K))
         Polynomial.coe_evalRingHom,add_comp,mul_comp,C_comp,pow_comp,X_comp,t,map_mul,map_pow,map_add]
       ring
 
-/-- With zero middle coefficient, the shifted slope fibre at either
-positive order is a pure fourth power in the received coordinate. -/
-theorem regular_fibre_of_zero_middle {w WF : ℕ} (hw : 0< w) (x : K) (y : K[X])
-    (fc : KerDIdx w WF 1→ K[X]) (F : ContactPoly (Polynomial K))
-    (heq : F=∑ e,cC (fc e)*kerDBasisPoly e.1) (ord : twOrdGE (localized x y fc) 1)
-    (slope : F.natDegree=1) (inv : contactDeriv F=0) (deg : (F.coeff 1).natDegree≤4)
-    (zeroMiddle : (F.coeff 1).coeff 2=0) :
-    ordinateHom x y (F.coeff 1)=monomial 4 (quartic F x) := by
-  have form := quartic_shape (F.coeff 1) deg (derivative_free_shape F slope inv).1 zeroMiddle
-  have c0 : (ordinateHom x y (F.coeff 1)).coeff 0=0 := by
-    have h := biOrdGE_sf0_sf1_of_twOrdGE (k:=1) hw x y fc ord
-    rw [heq,ordinate_coeff]
-    exact h.2 0 0 (by decide)
-  have eq := shifted_quartic x y _ form
-  have h (a b : K[X]) : (C a+C b*X^4 : K[X][X]).coeff 0=a := by
-    rw [coeff_add,coeff_C_zero,coeff_C_mul_X_pow,ite_eq_right (by decide : (0:ℕ)≠4),add_zero]
-  rw [eq,h] at c0
-  rw [eq,c0,C_0,zero_add,C_mul_X_pow_eq_monomial]
-  rfl
 
 private theorem shifted_free_cubic (F : ContactPoly (Polynomial K)) (x : K) (y : K[X])
     (slope : F.natDegree=1) (inv : contactDeriv F=0)
@@ -1087,8 +1063,6 @@ noncomputable def tailDegree {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁
 noncomputable def tailPower {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) (i : I) : ℕ :=
   if f.k i=1 then 1 else 4
 
-noncomputable def spatialCap {u₀ u₁ : I→ K} {q : ℕ} (p : Plan) (f : Model u₀ u₁ q) : ℕ :=
-  2*(p.base*1481948+(∑ i,missed p f i)+(p.b+p.boost)*(three f).card)-1
 
 theorem missed_site {u₀ u₁ : I→ K} {q : ℕ} (p : Plan) (f : Model u₀ u₁ q) (i : I)
     (n : missed p f i≠0) : i∈regularSites f ∨ i∈exceptionalSites f := by
@@ -1124,14 +1098,6 @@ private theorem load {J : Type} [Fintype J] [DecidableEq J] (A B : Finset J)
       simp only [←Finset.mul_sum]
       ring
 
-theorem native_load {u₀ u₁ : I→ K} {q : ℕ} (p : Plan) {f : Model u₀ u₁ q} (pos : 0< p.base)
-    {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az) (agreement : 1481948≤ Az.card) :
-    spatialCap p f <∑ i,if i∈Az then 2*primary p f i else 2*missed p f i := by
-  have agree (i : I) : i∈three f ↔ f.k i=3 := by simp [three]
-  have root := load Az (three f) (B6407BetaMarked.all_three_fits d)
-    agreement p.base (p.b+p.boost) pos (missed p f)
-  unfold spatialCap primary
-  simpa only [agree] using root
 
 private theorem sum_ite_card {J : Type} [Fintype J] [DecidableEq J] (s : Finset J) (c : ℕ) :
     (∑ i : J, if i ∈ s then c else 0) = c * s.card := by
@@ -1217,80 +1183,10 @@ theorem order_sum_zm {u₀ u₁ : I→ K} {q : ℕ} (p : Plan)
     ← Finset.mul_sum] at h
   linarith only [h]
 
-private theorem cleaned_weight_zm_aux (W base s b reg n3 WF Wcap : ℕ)
-    (hpos : 1≤2*(base*1481948)) (hwf : WF≤5540540) (hn3 : n3≤15940)
-    (raw : W+2*b*reg≤2*(base*1481948+b*reg+b*n3)-1+s*(WF-1048574))
-    (hcap : 2*(base*1481948+b*15940)-1+s*(5540540-1048574)≤ Wcap) : W≤ Wcap := by
-  have h1 : b*n3≤ b*15940 := Nat.mul_le_mul_left b hn3
-  have h2 : s*(WF-1048574)≤ s*(5540540-1048574) := Nat.mul_le_mul_left s (Nat.sub_le_sub_right hwf _)
-  have hpos' : 1 ≤ 2*(base*1481948+b*n3) := hpos.trans (Nat.mul_le_mul_left 2 (Nat.le_add_right _ _))
-  have h3 : 2*(base*1481948+b*reg+b*n3)-1 = 2*(base*1481948+b*n3)-1 + 2*b*reg := by
-    have eq : 2*(base*1481948+b*reg+b*n3) = 2*(base*1481948+b*n3) + 2*b*reg := by ring
-    rw [eq, Nat.sub_add_comm hpos']
-  have h4 : W + 2*b*reg ≤ (2*(base*1481948+b*n3)-1 + s*(WF-1048574)) + 2*b*reg := by
-    rw [h3] at raw
-    calc W + 2*b*reg ≤ 2*(base*1481948+b*n3)-1 + 2*b*reg + s*(WF-1048574) := raw
-      _ = (2*(base*1481948+b*n3)-1 + s*(WF-1048574)) + 2*b*reg := by ring
-  have h5 : W ≤ 2*(base*1481948+b*n3)-1 + s*(WF-1048574) := Nat.le_of_add_le_add_right h4
-  have h6 : 2*(base*1481948+b*n3)-1 ≤ 2*(base*1481948+b*15940)-1 :=
-    Nat.sub_le_sub_right (Nat.mul_le_mul_left 2 (Nat.add_le_add_left h1 _)) 1
-  exact h5.trans ((Nat.add_le_add h6 h2).trans hcap)
 
-private theorem base_pos_mul (b : ℕ) (hb : 1 ≤ b) : 1 ≤ 2 * (b * 1481948) := by omega
-private theorem six_le_bound (a b c : ℕ) (h : a + 2 * b + 6 * c ≤ 81319) : c ≤ 15940 := by omega
 
-theorem cleaned_weight_zm {u₀ u₁ : I→ K} {q : ℕ} (p : Plan)
-    (hboost : p.boost=0) (hr : p.r=0) (hu : p.u=0) (hv : p.v=0) (hbase : 1≤ p.base)
-    (f : Model u₀ u₁ q) (cap : ∀ i,f.k i≤3) {W WF Wcap : ℕ}
-    (wf : WF≤5540540) (alphabet : (ex1 f).card+2*(ex2 f).card+6*(three f).card≤81319)
-    (raw : W+2*p.b*(regular f).card≤ spatialCap p f+p.s*(WF-1048574))
-    (hcap : 2*(p.base*1481948+p.b*15940)-1+p.s*(5540540-1048574)≤ Wcap) :
-    W≤ Wcap := by
-  have ms := missed_sum_r0 p hr f cap
-  unfold spatialCap at raw
-  rw [ms,hboost,hu,hv,add_zero,zero_mul,zero_mul,add_zero,add_zero] at raw
-  exact cleaned_weight_zm_aux W p.base p.s p.b (regular f).card (three f).card WF Wcap
-    (base_pos_mul p.base hbase) wf (six_le_bound _ _ _ alphabet) raw hcap
 
-private theorem cleaned_deficit_zm_aux (W base s b reg n3 WF fits Gmax : ℕ) (lineSum G charge : ℤ)
-    (hpos : 1≤2*(base*1481948)) (hwf : 1048574≤ WF)
-    (raw : W+2*b*reg≤2*(base*1481948+b*reg+b*n3)-1+s*(WF-1048574))
-    (gap : G≤(Gmax:ℤ)) (rootGap : G=(WF:ℤ)-1048574-charge)
-    (order : (2*(base:ℤ))*fits+2*(b:ℤ)*n3+(s:ℤ)*charge≤ lineSum) :
-    (W:ℤ)-lineSum+2*(base:ℤ)*(fits-1481948)≤(s*Gmax:ℕ) := by
-  have sp : 1≤2*(base*1481948+b*reg+b*n3) :=
-    hpos.trans (Nat.mul_le_mul_left 2 ((Nat.le_add_right _ _).trans (Nat.le_add_right _ _)))
-  have rawZ : (W:ℤ)+2*(b:ℤ)*reg≤2*((base:ℤ)*1481948+(b:ℤ)*reg+(b:ℤ)*n3)-1+(s:ℤ)*((WF:ℤ)-1048574) := by
-    zify [sp,hwf] at raw
-    exact raw
-  have sG : (s:ℤ)*G≤(s:ℤ)*(Gmax:ℤ) := mul_le_mul_of_nonneg_left gap (Nat.cast_nonneg s)
-  have sRoot : (s:ℤ)*G=(s:ℤ)*((WF:ℤ)-1048574)-(s:ℤ)*charge := by rw [rootGap]; ring
-  have hraw' : (W:ℤ)+2*(b:ℤ)*reg≤2*((base:ℤ)*1481948)+2*((b:ℤ)*reg)+2*((b:ℤ)*n3)-1+(s:ℤ)*((WF:ℤ)-1048574) := by
-    calc (W:ℤ)+2*(b:ℤ)*reg ≤ 2*((base:ℤ)*1481948+(b:ℤ)*reg+(b:ℤ)*n3)-1+(s:ℤ)*((WF:ℤ)-1048574) := rawZ
-    _ = 2*((base:ℤ)*1481948)+2*((b:ℤ)*reg)+2*((b:ℤ)*n3)-1+(s:ℤ)*((WF:ℤ)-1048574) := by ring
-  have hgoal : (W:ℤ)-lineSum+2*(base:ℤ)*(fits-1481948) = (W:ℤ)-lineSum+2*((base:ℤ)*fits)-2*((base:ℤ)*1481948) := by ring
-  have hord' : 2*((base:ℤ)*fits)+2*((b:ℤ)*n3)+(s:ℤ)*charge≤ lineSum := by
-    calc 2*((base:ℤ)*fits)+2*((b:ℤ)*n3)+(s:ℤ)*charge = (2*(base:ℤ))*fits+2*(b:ℤ)*n3+(s:ℤ)*charge := by ring
-    _ ≤ lineSum := order
-  have hreg : 2*((b:ℤ)*reg) = 2*(b:ℤ)*reg := by ring
-  rw [hgoal]
-  push_cast
-  linarith only [hraw',sG,sRoot,hord',hreg]
 
-theorem cleaned_deficit_zm {u₀ u₁ : I→ K} {q : ℕ} (p : Plan)
-    (hboost : p.boost=0) (hr : p.r=0) (hu : p.u=0) (hv : p.v=0) (hbase : 1≤ p.base)
-    (f : Model u₀ u₁ q) (cap : ∀ i,f.k i≤3)
-    (W WF fits Gmax : ℕ) (G lineSum charge : ℤ)
-    (raw : W+2*p.b*(regular f).card≤ spatialCap p f+p.s*(WF-1048574))
-    (wf : 1048574≤ WF)
-    (gap : G≤(Gmax:ℤ)) (rootGap : G=(WF:ℤ)-1048574-charge)
-    (order : (2*(p.base:ℤ))*fits+2*(p.b:ℤ)*(three f).card+(p.s:ℤ)*charge≤ lineSum) :
-    (W:ℤ)-lineSum+2*(p.base:ℤ)*(fits-1481948)≤(p.s*Gmax:ℕ) := by
-  have ms := missed_sum_r0 p hr f cap
-  unfold spatialCap at raw
-  rw [ms,hboost,hu,hv,add_zero,zero_mul,zero_mul,add_zero,add_zero] at raw
-  exact cleaned_deficit_zm_aux W p.base p.s p.b (regular f).card (three f).card WF fits Gmax
-    lineSum G charge (base_pos_mul p.base hbase) wf raw gap rootGap order
 
 end ProximityPrize.SubmissionBinaryLower.B6407ZeroMiddleHybrid
 end UnitOfZeroMiddleHybridProfile6407

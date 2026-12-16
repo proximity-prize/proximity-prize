@@ -39,8 +39,8 @@ theorem Twin.deriv_zero {S : KerD45Syzygy D} (f : Twin S) (small : (tags47 D).ca
     (f.HK nz) (f.KC nz) (f.WZ nz)
 
 theorem form47 (D : KerD45Data)
-    (sh : 1000*cost D+1310*(D.n0+D.n1) ≤ 300469000+1195*D.n3)
-    (plane : cost D + 2*(D.n0+D.n1)<469000) (small : 2097163+11*D.n3 ≤ 7*cost D+8*(D.n0+D.n1) → (tags47 D).card≤120000) :
+    (sh : 1000*cost D+1310*(D.n0+D.n1) ≤ 301115000+1195*D.n3)
+    (plane : cost D + 2*(D.n0+D.n1)<471100) (small : 2097163+11*D.n3 ≤ 7*cost D+8*(D.n0+D.n1) → 23500*(tags47 D).card + 925400*cost D + 1208000*(D.n0+D.n1) ≤ 278850000000+1135000*D.n3) :
     FourthForm47 D := by
   intro S
   by_cases gate : FourthGate47 S
@@ -98,11 +98,11 @@ theorem tags_tight48 {u₀ u₁ : I→ K} {q : ℕ} {f : B6402HardFactor.Model u
   omega
 
 theorem native47 {u₀ u₁ : I→ K} {q : ℕ} {f : B6402HardFactor.Model u₀ u₁ q}
-    (charge : B6407LabelAlphabet.charge f < 183618)
-    (short : 1000*(f.WF-5242874)+1310*(2*count f.k 0+count f.k 1) ≤ 300469000+1195*count f.k 3)
-    (pl : f.WF - 5242874 + 2*(count f.k 0 + count f.k 1) ≤ 468999)
+    (charge : B6407LabelAlphabet.charge f < 187257)
+    (short : 1000*(f.WF-5242874)+1310*(2*count f.k 0+count f.k 1) ≤ 301115000+1195*count f.k 3)
+    (pl : f.WF - 5242874 + 2*(count f.k 0 + count f.k 1) ≤ 471099)
     (save : 2097163+11*count f.k 3≤7*(f.WF-5242874)+8*(count f.k 0+count f.k 1) →
-      exceptionalCount f+count f.k 3≤120000)
+      23500*(exceptionalCount f + count f.k 3)+925400*(f.WF-5242874)+1208000*(count f.k 0+count f.k 1) ≤ 278850000000+1135000*count f.k 3)
     {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az)
     (cap : ∀ i,d.D.k i≤3) : FourthForm47 d.D := by
   have hc : ∀i, f.k i≤3 := fun i => d.orders ▸ cap i
@@ -113,9 +113,9 @@ theorem native47 {u₀ u₁ : I→ K} {q : ℕ} {f : B6402HardFactor.Model u₀ 
   · rw [cost,d.weight,hs.1,hs.2.1]
     norm_num [wY];omega
   · intro j
-    apply (tags_tight48 d cap).trans
-    apply save
-    rw [cost,d.weight,hs.1,hs.2.1,hs.2.2.2] at j
-    norm_num [wY] at j
+    have tg:=tags_tight48 d cap
+    rw [cost,d.weight,hs.1,hs.2.1,hs.2.2.2] at j ⊢
+    norm_num [wY] at j ⊢
+    specialize save (by omega)
     omega
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

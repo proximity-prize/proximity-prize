@@ -35,9 +35,11 @@ open LinearJet.Pencil.Reduced
 theorem close_side48 (price:Equiv.LayerPrice48) (credits:CreditLaw48) (finance:LinearJet.Pencil.Funding48)
     (hq:q=1∨q=2) (win:ResidualWindow g) (rate cap:ℕ)
     (W:Finset K) (large:10000000000000000≤ W.card)
+    (stable49:∃nn:ℕ,∀ z∈W,∀ d:NativeAt g z (P z) (Az z),
+      (B6407ScaledShearPullback.denominator (d.D.gj 2)).natDegree=nn)
     (side: ((∀z∈W, Labels47 g P Az (@GTame47) z) ∧
         rate=1700000000000000000 ∧ cap=3700000000000000000) ∨
-      ((∀z∈W, Labels47 g P Az (@AbInput47) z) ∧ rate=280000000000000000 ∧ cap=1150000000000000000)) :
+      ((∀z∈W, Labels47 g P Az (@AbInput47) z) ∧ rate=280000000000000000 ∧ cap=3700000000000000000)) :
     FamilyPayment u₀ u₁ q W P Az (cap*q) := by
   obtain ⟨A,card,clean⟩:=N47.clean47 g win.lower win.weightCap
   let T:=W \ A
@@ -51,7 +53,13 @@ theorem close_side48 (price:Equiv.LayerPrice48) (credits:CreditLaw48) (finance:L
     side.imp (fun a=>⟨fun z h=>a.1 z (t h),a.2.1⟩) (fun a=>⟨fun z h=>a.1 z (t h),a.2.1⟩)
   obtain ⟨f,hard,wide,l,w,x,al⟩:=pinnedRate47 hq win (Finset.card_pos.mp (by omega:0< T.card))
     (fun z hz=>clean z (Finset.mem_sdiff.mp hz).2) rate lab
-  have lin:=f.fullLinear47 hard wide l hq (by omega)
+  obtain ⟨nn,stable⟩:=stable49
+  have uni49 : ∃den:ℕ,∀z∈T,(B6407ScaledShearPullback.denominator (f.a z)).natDegree=den := by
+    refine ⟨nn,?_⟩
+    intro z hz
+    rw [x.a z hz]
+    exact stable z (t hz) (x.d z hz)
+  have lin:=f.fullLinear47 hard wide l hq (by omega) uni49
   obtain ⟨U,sub,k,loss,⟨j⟩⟩:=f.linearJet hq (by omega) lin
   have hd:=hard.restrict sub
   have wd:=wide.restrict sub
@@ -98,11 +106,25 @@ theorem close_side48 (price:Equiv.LayerPrice48) (credits:CreditLaw48) (finance:L
       2050000000000000000 (by decide) ?_ pool)
     have := Finset.card_sdiff_add_card_eq_card ew
     omega
-  · have bc:cap=1150000000000000000:=by rcases side with h|h <;> omega
-    rw [bc]
-    obtain ⟨D,sb,skin,pool⟩:=r.pickA48 price a hq ch ok az pa
-    exact pay sb (sb.trans ws) 550000000000000000 1150000000000000000 (by decide) (by omega) pool
+  · have bc:cap=3700000000000000000:=by rcases side with h|h <;> omega
+    rw [bc,show 3700000000000000000*q=1650000000000000000*q+2050000000000000000*q by omega]
+    by_cases sz:6≤ M.card
+    case neg =>
+      apply small_payment47
+      rcases hq with rfl|rfl <;> omega
+    obtain ⟨E,subE,pE,D,sb,skin,pool⟩:=r.pickA48 price a hq win ch ok sz az pa
+    have ew:E⊆W:=subE.trans ws
+    have df:D⊆W\E:=by
+      intro z hz
+      obtain ⟨s,t⟩:=Finset.mem_sdiff.mp (sb hz)
+      exact Finset.mem_sdiff.mpr ⟨ws s,t⟩
+    refine combine47 ew pE (pay (sb.trans Finset.sdiff_subset) df 1450000000000000000
+      2050000000000000000 (by decide) ?_ pool)
+    have := Finset.card_sdiff_add_card_eq_card ew
+    omega
+
 end
 end Family47
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
+

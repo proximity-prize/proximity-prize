@@ -14,7 +14,7 @@ noncomputable section
 open B6407MixedGradedShear B6402ExceptionalSystem B6407TotalDegree P64Caps.Weighted
 namespace Count
 def height (d k:ℕ) : ℕ :=
-  (23600000000+246400000*d-1048575*k-2090000*(15392-k))/2+1
+  (23600000000+246357000*d-1048575*k-2087200*(15392-k))/2+1
 def charge (d k:ℕ) : ℤ := (6640-free 2072 1328 k:ℕ)*(height d k:ℤ)
 def ant (a b c e:ℤ) (k:ℕ) : ℤ :=
   let n:ℤ:=k
@@ -39,17 +39,17 @@ theorem chunk (d i j:ℕ) (a b c e:ℤ) (ij:i≤ j)
 
 set_option maxHeartbeats 1300000 in
 theorem total (d:ℕ) (lo:36≤ d) :
-    ∑ k∈Finset.range 21826,charge d k≤160297712781380340+13247060288000000*(d:ℤ) := by
+    ∑ k∈Finset.range 21826,charge d k≤160751399622540340+13244748503940000*(d:ℤ) := by
   have z : ∑ k∈Finset.range 2976,charge d k=0 := by
     refine Finset.sum_eq_zero fun k hk=>?_
     rw [Finset.mem_range] at hk
     have e:6640-free 2072 1328 k=0:=by unfold free;omega
     simp [charge,e]
-  let e:ℤ:=23600000002+246400000*(d:ℤ)
-  let f:ℤ:=e-2090000*15392
-  have t1:=chunk d 2976 8288 5 (-14880) 1041425 f (by decide)
+  let e:ℤ:=23600000002+246357000*(d:ℤ)
+  let f:ℤ:=e-2087200*15392
+  have t1:=chunk d 2976 8288 5 (-14880) 1038625 f (by decide)
     (fun k hk=>by rw [Finset.mem_Ico] at hk;dsimp [free,height,e,f];omega)
-  have t2:=chunk d 8288 15392 0 26560 1041425 f (by decide)
+  have t2:=chunk d 8288 15392 0 26560 1038625 f (by decide)
     (fun k hk=>by rw [Finset.mem_Ico] at hk;dsimp [free,height,e,f];omega)
   have t3:=chunk d 15392 21826 0 26560 (-1048575) e (by decide)
     (fun k hk=>by rw [Finset.mem_Ico] at hk;dsimp [free,height,e];omega)

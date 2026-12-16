@@ -64,14 +64,6 @@ theorem mixed_first {K I : Type*} [Field K] [CharP K 2] [Fintype I]
   intro z P S hP hS fit
   exact evalContact_eq_zero_of_global_coords x y (by omega) load (decode (width 1 T) u) ord z P hP S hS fit
 
-theorem first_6407 {K I : Type*} [Field K] [CharP K 2] [Fintype I]
-    (n : Fintype.card I=2097152) (x : I ↪ K) (y : I → K[X]) (hy : ∀ i,(y i).natDegree≤1) :
-    ∃ Q : ContactPoly (Polynomial K), Q≠0 ∧ contactDeriv Q=0 ∧ Q.natDegree≤2 ∧
-      wdeg 1048575 Q≤26680841 ∧ wYZ 1 Q≤1902 ∧
-      ∀ (z : K) (P : K[X]) (S : Finset I), P.natDegree≤1048575 → 1482269≤ S.card →
-      (∀ i∈S, P.eval (x i)=(y i).eval z) → evalContact (evalZContact Q z) P=0 := by
-  exact mixed_first x y hy 1048575 26680841 9 2 1482269 1902 (by decide +kernel) (by decide +kernel)
-    (by decide +kernel) (by decide +kernel) (by rw [n]; decide +kernel)
 
 end ProximityPrize.SubmissionBinaryLower.BinaryHeadroom
 

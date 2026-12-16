@@ -10,7 +10,7 @@ structure EvenReal48 (P i b v kd r e w a G c : ℤ) : Prop
   zsrc : G=0 → i=1 → e=0
   zneg : G=0 → w<0 → -w≤ kd
   zhv : G=0 → v=1 → e=0 ∧ 2≤ r ∧ w≤0 ∧ (w<0 → 1-w≤ kd)
-  zgap : G=0 → e=1 → w< r
+  zgap : G=0 → e=1 → w≤ r
   gsrc : 0< G → i+v≤ e
 
 variable {P i b v kd r e w a G c : ℤ}

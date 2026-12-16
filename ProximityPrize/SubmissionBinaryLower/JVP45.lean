@@ -7,14 +7,7 @@ set_option maxRecDepth 8000
 noncomputable section
 variable {F : Type*} [Field F] [CharP F 2]
 
-def SimpleP45 (b ν T : ℤ) : Prop :=
-  (-9 + 2 * min 0 b ≤ T) ∧ (b=0 → -8≤ T) ∧ (b=2 → -6 ≤ T) ∧ (b=3 → -7 ≤ T) ∧
-  (b=4 → -2 ≤ T) ∧ (b=5 → -1 ≤ T) ∧ (b=6 → -6 ≤ T) ∧ (b=7 → -7 ≤ T) ∧
-  (b=0 → (1≤ν → -6 ≤ T) ∧ (2≤ν → 0 ≤ T) ∧ (3≤ν → 6 ≤ T) ∧ (4≤ν → 14 ≤ T))
 
-def TableP45 (m z b ν T : ℤ) : Prop :=
-  (m=0 → z=0 → -5*|b| ≤ T) ∧ (m=0 → 0< z → 2*min 0 b ≤ T) ∧
-  (m=1 → SimpleP45 b ν T) ∧ (2≤ m → 3*ν-3 ≤ T)
 
 /-- A fifth-degree expression in the eight coordinates of g+u. -/
 def VP45 (x0 x1 x2 x3 x4 x5 x6 x7 u : F) : F :=

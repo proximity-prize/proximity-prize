@@ -26,7 +26,7 @@ variable {D : KerD45Data} {s : KerD45Syzygy D} {p q r : K[X]} {R T : E}
 variable {A : NativeAlphaData s p q R T}
 variable {B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
 
-private theorem evenSite {kind : TerminalSiteKind} {n : TerminalPointNumbers} {b c P : ℤ}
+theorem evenSite {kind : TerminalSiteKind} {n : TerminalPointNumbers} {b c P : ℤ}
     (pr : TerminalPointRows kind n)
     (s : AstraLog6430.Site kind.lowAllowance b kind.threeCredit n.determinantRoot
       (2*n.terminalDenominator+n.finalSource) n.finalSource (n.secondNumerator-n.firstDirection))
@@ -63,12 +63,8 @@ def EvenRow47 (A0 A1 V D0 U F W AA C0 : ℤ) (x : ℕ → ℚ) (z : ℚ) : Prop 
   V*x 6 - A0*(x 4+x 5) + A1*x 5 ≤ D0*(x 10/2)+U*uDegree x-W*(qDegree x-x 14)-
     F*yDegree x + AA*(x 8-z)+C0*((qDegree x-524288)+yDegree x/4)
 
-def EvenRows47 (x : ℕ → ℚ) (z : ℚ) : Prop :=
-  (32+4*(qDegree x-524288)≤ yDegree x ∧ EvenRow47 44 16 38 15 11 4 15 3 4 x z) ∨
-    (256+4*(qDegree x-524288)≤ yDegree x ∧ EvenRow47 173 0 177 86 66 22 87 21 22 x z) ∨
-    (1024+4*(qDegree x-524288)≤ yDegree x ∧ EvenRow47 728 182 499 239 178 294 238 0 59 x z)
 
-abbrev FourthRow47 := EvenRow47 15 0 12 6 6 2 7 1 2
+abbrev FourthRow47 := EvenRow47 15 0 14 6 6 2 7 1 2
 
 theorem even_floor47 (input : NativeInputs A r) (j : ℕ) (J e : K[X])
     (gPow : A.secondG B = J^(2^j)) (dPow : B.den = e^(2^j)) :

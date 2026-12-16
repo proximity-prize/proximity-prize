@@ -336,84 +336,11 @@ local notation "E" => FractionRing F[X]
 private theorem derivative_zero_rat : rationalDerivative (0:E)=0 := by
   rw [←map_zero (algebraMap F[X] E),rationalDerivative_algebraMap,derivative_zero,map_zero]
 
-private theorem derivative_order_at_least (x : F) (n : ℤ) (f : E)
-    (b : f=0 ∨ n≤ ord x f) :
-    rationalDerivative f=0 ∨ n-1≤ ord x (rationalDerivative f) := by
-  rcases b with fz | h
-  · exact Or.inl (by rw [fz,derivative_zero_rat])
-  by_cases dz : rationalDerivative f=0
-  · exact Or.inl dz
-  have fn : f≠0 := fun e => dz (by rw [e,derivative_zero_rat])
-  have x := rational_derivative_lower_order x fn dz
-  exact Or.inr (by omega)
 
-private theorem order_at_least_add (x : F) (n : ℤ) (f g : E)
-    (b : f=0 ∨ n≤ ord x f) (c : g=0 ∨ n≤ ord x g) :
-    f+g=0 ∨ n≤ ord x (f+g) := by
-  by_cases h : f=0
-  · simpa only [h,zero_add] using c
-  by_cases h' : g=0
-  · simpa only [h',add_zero] using b
-  by_cases hn : f+g=0
-  · exact Or.inl hn
-  have q := min_le_ord_add x h h' hn
-  exact Or.inr ((le_min (b.resolve_left h) (c.resolve_left h')).trans q)
 
 private theorem add_right_twice (a b : E) : a+b+b=a := by
   rw [add_assoc,CharTwo.add_self_eq_zero,add_zero]
 
-/-- The derivative of the middle Wronskian is charged at an actual
-pole of the native polar function. Translated zeros are allowed. -/
-theorem square_polar_middle_order (x : F) {a b q py M J V lam : E}
-    (an : a≠0) (bn : b≠0) (qn : q≠0) (mn : M≠0) (jn : J≠0) (ln : lam≠0)
-    (line : q*V+py=M*J) (ab : lam*(a*b)=M*q^2)
-    (lda : rationalDerivative (J/a/lam)=0)
-    (unit : ord x lam=0) (dq : rationalDerivative q≠0)
-    (c : ℤ) (contact : rationalDerivative (b*V)=0 ∨ c≤ ord x (rationalDerivative (b*V)))
-    (pmin : ℤ) (pOrder : py=0 ∨ pmin≤ ord x py) :
-    min (c-2*ord x M-ord x J+ord x a)
-      (ord x b+pmin-ord x q-1-2*ord x M-ord x J+ord x a)≤
-      ord x (rationalDerivative q) := by
-  let w := M^2*(J/a/lam)
-  have wn : w≠0 := mul_ne_zero (pow_ne_zero _ mn) (div_ne_zero (div_ne_zero jn an) ln)
-  have dw : rationalDerivative w=0 := by
-    rw [rationalDerivative_mul,rationalDerivative_square,lda,zero_mul,mul_zero,add_zero]
-  have eq : b*V=b*py/q+w*q := by
-    have bv : b*V=b*py/q+M*b*J/q := by
-      have rel : q*V=M*J+py := by rw [←line,add_right_twice]
-      rw [←add_div,eq_div_iff qn]
-      linear_combination b*rel
-    rw [bv]
-    unfold w
-    field_simp
-    linear_combination M*J*ab
-  have ed : rationalDerivative (b*V)=rationalDerivative (b*py/q)+w*rationalDerivative q := by
-    rw [eq,rationalDerivative_add,rationalDerivative_mul,dw,zero_mul,zero_add]
-  have moved : w*rationalDerivative q=rationalDerivative (b*V)+rationalDerivative (b*py/q) := by
-    rw [ed,add_comm (rationalDerivative (b*py/q)) (w*rationalDerivative q),add_right_twice]
-  have input : b*py/q=0 ∨ ord x b+pmin-ord x q≤ ord x (b*py/q) := by
-    by_cases z : py=0
-    · exact Or.inl (by rw [z,mul_zero,zero_div])
-    rw [ord_div x (mul_ne_zero bn z) qn,ord_mul x bn z]
-    exact Or.inr (by have h := pOrder.resolve_left z; omega)
-  have d := derivative_order_at_least x _ _ input
-  have h := (order_at_least_add x (min c (ord x b+pmin-ord x q-1)) _ _
-    (contact.imp_right ((min_le_left _ _).trans ·))
-    (d.imp_right ((min_le_right _ _).trans ·))).resolve_left
-      (by rw [←moved]; exact mul_ne_zero wn dq)
-  rw [←moved,ord_mul x wn dq] at h
-  have wo : ord x w=2*ord x M+ord x J-ord x a := by
-    unfold w
-    rw [ord_mul x (pow_ne_zero _ mn) (div_ne_zero (div_ne_zero jn an) ln),
-      ord_pow x mn,ord_div x (div_ne_zero jn an) ln,ord_div x jn an,unit]
-    simp
-    <;> ring
-  rw [wo] at h
-  rcases le_total c (ord x b+pmin-ord x q-1) with h₁|h₂
-  · rw [min_eq_left h₁] at h
-    exact (min_le_left _ _).trans (by omega)
-  · rw [min_eq_right h₂] at h
-    exact (min_le_right _ _).trans (by omega)
 
 /-- For a flat middle Wronskian, the leading derivative controls any pole
 whose translate term has strictly larger order. -/
@@ -472,93 +399,6 @@ theorem polar_line_order (x : F) {q py M J V : E}
   rw [ord_mul x qn vn] at e
   exact ⟨vn,by omega⟩
 
-/-- Local pole and derivative charges at a polar pole. At high nodes the
-translated contacts of q²V and p_y supply one and two orders respectively. -/
-theorem square_polar_place_charge (x : F) {a b q py M J V v y lam : E}
-    (an : a≠0) (bn : b≠0) (qn : q≠0) (mn : M≠0)
-    (jn : J≠0) (ln : lam≠0) (line : q*V+py=M*J) (ab : lam*(a*b)=M*q^2)
-    (translate : V=v+y) (ys : y=0 ∨ ord x y=0) (unit : ord x lam=0)
-    (derJ : rationalDerivative (J/a/lam)=0)
-    (flatJ : rationalDerivative q=0 → rationalDerivative (a*J/q)=0)
-    (mdn : rationalDerivative M≠0) (mdUnit : ord x (rationalDerivative M)=0)
-    (e low : ℤ) (eDef : ord x M=e) (el : (e=0 ∧ low=0) ∨ (e=1 ∧ (low=0 ∨ low=1)))
-    (aReg : 0≤ ord x a) (qReg : 0≤ ord x q) (pole : ord x J<0)
-    (pv : py=0 ∨ e-low≤ ord x py)
-    (qv : q^2*V=0 ∨ e-low≤ ord x (q^2*V))
-    (pa : py=0 ∨ e+1-2*low≤ ord x py)
-    (cₐ : rationalDerivative (a*V)=0 ∨ 0≤ ord x (rationalDerivative (a*V)))
-    (cᵦ : rationalDerivative (b*V)=0 ∨ 2*(e-low)≤ ord x (rationalDerivative (b*V))) :
-    let σ := -ord x J
-    let θ := ord x q
-    let H := ord x b-e
-    σ≤θ+low ∧ σ≤ max 0 (-ord x v)+low ∧
-      (rationalDerivative q≠0 →
-        2*(σ+θ)≤2*ord x (rationalDerivative q)+max 0 H+4*low) ∧
-      (rationalDerivative q=0 → 2*σ≤ ord x a+3*low) := by
-  dsimp only
-  have low01 : low=0 ∨ low=1 := by rcases el with h | h <;> omega
-  have row : ord x a+(ord x b-e)=2*ord x q := by
-    have p := congrArg (ord x) ab
-    rw [ord_mul x ln (mul_ne_zero an bn),ord_mul x an bn,unit,zero_add,
-      ord_mul x mn (pow_ne_zero _ qn),ord_pow x qn,eDef] at p
-    omega
-  have costs : -ord x J≤ ord x q+low ∧ -ord x J≤ max 0 (-ord x v)+low := by
-    by_cases cheap : -ord x J≤ low
-    · exact ⟨by omega,cheap.trans (le_add_of_nonneg_left (le_max_left _ _))⟩
-    have h : py=0 ∨ ord x M+ord x J< ord x py := pv.imp_right (by rw [eDef]; omega)
-    obtain ⟨Vn,vo⟩ := polar_line_order x qn mn jn line h
-    have q2 := qv.resolve_left (mul_ne_zero (pow_ne_zero _ qn) Vn)
-    rw [ord_mul x (pow_ne_zero _ qn) Vn,ord_pow x qn,vo,eDef] at q2
-    have tV : -ord x V≤ max 0 (-ord x v) := by
-      by_cases vj : v=0
-      · have yv : V=y := by rw [translate,vj,zero_add]
-        have yn : y≠0 := yv ▸ Vn
-        rw [yv,ys.resolve_left yn,neg_zero]
-        exact le_max_left _ _
-      by_cases yz : y=0
-      · rw [translate,yz,add_zero]
-        exact le_max_right _ _
-      have o := min_le_ord_add x vj yz (translate ▸ Vn)
-      rw [←translate,ys.resolve_left yz] at o
-      have zero := le_max_left (0:ℤ) (-ord x v)
-      have deg := le_max_right (0:ℤ) (-ord x v)
-      rcases le_total (ord x v) 0 with h|h
-      · rw [min_eq_left h] at o
-        omega
-      · rw [min_eq_right h] at o
-        omega
-    rw [vo,eDef] at tV
-    constructor
-    · omega
-    · rcases el with h|⟨h,f⟩
-      · omega
-      · rcases f with h|h <;> omega
-  refine ⟨costs.1,costs.2,?_,?_⟩
-  · intro dq
-    have ineq := square_polar_middle_order x an bn qn mn jn ln line ab derJ unit dq
-      (2*(e-low)) cᵦ (e+1-2*low) pa
-    rw [eDef] at ineq
-    have hp := le_max_left (0:ℤ) (ord x b-e)
-    have hp' := le_max_right (0:ℤ) (ord x b-e)
-    rcases le_total (2*(e-low)-2*e-ord x J+ord x a)
-      (ord x b+(e+1-2*low)-ord x q-1-2*e-ord x J+ord x a) with hs|hs
-    · rw [min_eq_left hs] at ineq
-      rcases le_total (ord x b-e) 0 with hn|hn
-      · rw [max_eq_left hn]
-        omega
-      · rw [max_eq_right hn]
-        omega
-    · rw [min_eq_right hs] at ineq
-      omega
-  · intro dq
-    by_cases simple : -ord x J≤ low
-    · rcases low01 with h|h <;> omega
-    have h : py=0 ∨ ord x J< ord x py-1 := pa.imp_right (by
-      rcases el with h|⟨h,f⟩
-      · omega
-      · rcases f with h|h <;> omega)
-    have hi := square_polar_leading_order x an qn jn line (flatJ dq) mdn mdUnit cₐ h
-    rcases low01 with h|h <;> omega
 
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
@@ -699,68 +539,6 @@ theorem native_high_shifted_wronskian_orders {D : KerD45Data} (i : I) (hi : 2≤
     exact Or.inr (by omega)
   exact ⟨cost (D.gj 2) P pe,cost (D.gj 1) R re⟩
 
-theorem native_high_shifted_p_order_at_pole {D : KerD45Data} {S : KerD45Syzygy D} {p q r : K[X]}
-    (data : NativeNonzeroSquareData S p q r)
-    (qn : q≠0) (p2 : p^2=(D.gj 2*D.gj 0).derivative)
-    (q2 : q^2=(D.gj 2*D.gj 1).derivative) (r2 : r^2=(D.gj 1*D.gj 0).derivative)
-    (i : I) (hi : 2≤ D.k i) (small : D.k i≤3)
-    (pole : ord (BinaryIRSProfile.domain i) data.polar<0) :
-    let P := p+q*C (D.y i)
-    P=0 ∨ 2≤ P.rootMultiplicity (BinaryIRSProfile.domain i) := by
-  let x := BinaryIRSProfile.domain i
-  let y := C (D.y i)
-  let P := p+q*y
-  let δ := S.p.comp (X^2)
-  let U := S.R+δ*y
-  let V := planeValue S+planeMap y
-  let c := D.f1.eval y
-  change ord x data.polar<0 at pole
-  have dn : δ≠0 := fun z => S.hp ((comp_X_sq_eq_zero_iff _).mp z)
-  have v : V=planeMap U/planeMap δ := by
-    unfold V U
-    change planeMap S.R/planeMap δ+planeMap y=_
-    rw [map_add,map_mul,add_div]
-    field_simp [nz _ dn] <;> ring
-  by_cases pn : P=0
-  · exact Or.inl pn
-  have Pmin := (native_high_shifted_wronskian_orders i hi p q r p2 q2 r2).1.resolve_left pn
-  change 1≤ P.rootMultiplicity x at Pmin
-  have loc : Ndom.rootMultiplicity x=1 := by
-    obtain ⟨_,_,_,_,_,_,_,_,_,_,loc,_⟩ := Ndom_decomp
-    exact loc i
-  have mn : Ndom≠0 := fun z => by rw [z,rootMultiplicity_zero] at loc; omega
-  have jn : data.polar≠0 := fun z => by rw [z,square_polar_ord_zero] at pole; omega
-  have line : planeMap q*V+planeMap P=planeMap Ndom*data.polar := by
-    rw [←data.line]
-    unfold V P
-    simp only [map_add,map_mul]
-    linear_combination (planeMap q*planeMap y)*CharTwo.two_eq_zero (R:=E)
-  have h : planeMap P=0 ∨ ord x (planeMap Ndom)+ord x data.polar< ord x (planeMap P) := by
-    right
-    rw [ord_algebraMap,ord_algebraMap,loc]
-    omega
-  obtain ⟨vn,vo⟩ := polar_line_order x (nz _ qn) (nz _ mn) jn line h
-  have un : U≠0 := fun z => vn (by rw [v,z,map_zero,zero_div])
-  have Py : P^2=(D.gj 2*c).derivative := (native_shifted_wronskians p q r y p2 q2 r2).1
-  have cn : c≠0 := fun z => pow_ne_zero 2 pn (by rw [Py,z,mul_zero,derivative_zero])
-  have jets : (X-C x)^8∣y-C (D.y i) := by
-    unfold y
-    rw [sub_self]
-    exact dvd_zero _
-  obtain ⟨dc,_,da⟩ := native_derivative_contacts_of_flat_lift S i (by omega) y derivative_C jets
-  have cm := mixed_wronskian_contact x (D.gj 2) c U δ P (2*D.k i-4) (2*D.k i)
-    un dn pn Py da dc
-  rw [←v] at cm
-  have cmin : 2*D.k i-1≤ c.rootMultiplicity x :=
-    (le_rootMultiplicity_iff cn).mpr (native_shifted_slope_contact i)
-  rw [vo,ord_algebraMap,ord_algebraMap,loc] at cm
-  have lower : (3:ℤ)≤ min (((D.gj 2).rootMultiplicity x:ℤ)+(2*D.k i:ℕ))
-      ((c.rootMultiplicity x:ℤ)+(2*D.k i-4:ℕ)) := by
-    apply le_min <;> omega
-  have main := lower.trans cm
-  refine Or.inr ?_
-  change 2≤ P.rootMultiplicity x
-  omega
 
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

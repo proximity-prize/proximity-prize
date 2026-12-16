@@ -29,12 +29,12 @@ theorem native_wronskian_sum_cap48 {D : KerD45Data} (S : KerD45Syzygy D) {ix:ℕ
     {p q r : K[X]} (det_ne : p^2+q*r≠0)
     (p2 : p^2=(D.gj 2*D.gj 0).derivative) (q2 : q^2=(D.gj 2*D.gj 1).derivative)
     (r2 : r^2=(D.gj 1*D.gj 0).derivative) :
-    ((p^2+q*r).natDegree:ℤ)+max 0 (spatialDegree (planeValue S)-wY)≤
+    ((p^2+q*r).natDegree:ℤ)+max (2*(ix:ℤ)) (max 0 (spatialDegree (planeValue S)-wY))≤
       2*(D.W_F:ℤ)+1-6*wY-3*ix := by
-  let ε := max 0 (spatialDegree (planeValue S)-wY)
+  let ε := max (2*(ix:ℤ)) (max 0 (spatialDegree (planeValue S)-wY))
   change ((p^2+q*r).natDegree:ℤ)+ε≤_
   have eps (u : K[X]) (i j : Fin 3) (un : u≠0) (sq : u^2=(D.gj i*D.gj j).derivative) :=
-    native_wronskian_cap48 S H i j u un sq
+    native_wronskian_mx49 S H i j u un sq
   have pBound : p=0 ∨ (2*(p.natDegree:ℤ)+ε≤2*(D.W_F:ℤ)+1-6*wY-3*ix) := by
     by_cases z : p=0
     · exact Or.inl z
@@ -74,7 +74,7 @@ theorem native_wronskian_quotient_cap48 {D : KerD45Data} (S : KerD45Syzygy D) {i
     (p2 : p^2=(D.gj 2*D.gj 0).derivative) (q2 : q^2=(D.gj 2*D.gj 1).derivative)
     (r2 : r^2=(D.gj 1*D.gj 0).derivative) :
     spatialDegree (((planeMap p)^2+planeMap q*planeMap r)/(planeMap Ndom)^2)+
-      max 0 (spatialDegree (planeValue S)-wY)+3*ix+5≤2*((D.W_F:ℤ)+1-5*wY) := by
+      max (2*(ix:ℤ)) (max 0 (spatialDegree (planeValue S)-wY))+3*ix+5≤2*((D.W_F:ℤ)+1-5*wY) := by
   have eq : ((planeMap p)^2+planeMap q*planeMap r)/(planeMap Ndom)^2=
       planeMap (p^2+q*r)/(planeMap Ndom)^2 := by simp only [map_add,map_mul,map_pow]
   have det_ne : p^2+q*r≠0 := fun h => nonzero (by rw [eq,h,map_zero,zero_div])

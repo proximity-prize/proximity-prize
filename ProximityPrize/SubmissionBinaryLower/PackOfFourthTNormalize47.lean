@@ -192,10 +192,6 @@ variable {A : NativeAlphaData s p q R T}
 variable {B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
 
 
-def MoveSupport47 (data:A.TerminalData B r) (cut pole:K[X]) : Prop :=
-  ∀ (x:L) (m:ℤ) (kind:TerminalSiteKind), TerminalSiteAt D x kind →
-    TerminalPointRows kind (data.pointNumbers x m) →
-    MovePrice47 (ord x (ext (planeMap cut))) (ord x (ext (planeMap pole))) kind (data.pointNumbers x m)
 
 theorem zero_site47 {x:L} (site:TerminalSiteAt D x .zero) : orderOneCredit D x=0 := by
   cases site with

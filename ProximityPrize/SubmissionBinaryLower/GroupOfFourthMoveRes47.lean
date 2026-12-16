@@ -449,18 +449,6 @@ theorem height47 {a:K} (ha:a∈u.V) :
     (u.denom a).natDegree=(p.r u.z).natDegree+v.t.natDegree := by
   rw [denom,natDegree_mul (u.good a ha).rn v.tn,u.same a ha]
 
-theorem detdeg {a b:K} (ha:a∈u.V) (hb:b∈u.V) {D:ℕ}
-    (ht:(p.r u.z).natDegree+v.t.natDegree≤ D) (hv:v.V.natDegree≤1048575+D) :
-    (u.det47 a b).natDegree≤1048575+D := by
-  have e : (v.u a b).natDegree≤1048575+D := by
-    change ((C (a^q)+C (b^q))*v.V).natDegree≤_
-    rw [←map_add]
-    exact natDegree_mul_le.trans (by rw [natDegree_C,zero_add];exact hv)
-  unfold det47
-  apply (natDegree_add_le _ _).trans
-  refine max_le ((natDegree_add_le _ _).trans (max_le ?_ ?_)) e
-  · exact natDegree_mul_le.trans (Nat.add_le_add (w.pd _ (u.good a ha).mem) ((u.height47 hb).le.trans ht))
-  · exact natDegree_mul_le.trans (Nat.add_le_add (w.pd _ (u.good b hb).mem) ((u.height47 ha).le.trans ht))
 end LinearJet.Pencil.Reduced.Equiv
 
 end
@@ -666,13 +654,6 @@ theorem resmove (x:Pin f w g P Az) {y:K} (hy:y∈u.V) :
   unfold a c denom at R
   linear_combination R
 
-theorem movdiv (x:Pin f w g P Az) {y:K} (hy:y∈u.V)
-    (cop:IsCoprime (p.r u.z) (p.xh y)) : p.r u.z^20 ∣ (x.d u.z u.hz.mem).D.ResY := by
-  have ct : IsCoprime (p.r u.z^20) ((j.h y)^9*(p.r y)^20) :=
-    (cop.of_mul_right_left.pow).mul_right cop.of_mul_right_right.pow
-  apply ct.dvd_of_dvd_mul_left
-  rw [←u.resmove x hy]
-  exact dvd_mul_of_dvd_left (dvd_mul_left _ _) _
 end LinearJet.Pencil.Reduced.Equiv
 
 end
@@ -885,19 +866,6 @@ theorem ph_op (σ:KerD45Syzygy D) (κ:K[X]) (mh:hasseDeriv 2 Ndom=κ*Ndom.deriva
       op_mul_flat _ _ _ _ (derivative_square _) dh,op_aM _ _ _ mh,mul_zero,zero_add]
   rfl
 
-theorem op_move {D₀:KerD45Data} {σ₀:KerD45Syzygy D₀} (a:Agree w u.z σ₀)
-    {y:K} (hy:y∈u.V) {σ:KerD45Syzygy D} (b:Agree w y σ)
-    (κ:K[X]) (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative)
-    (cop:IsCoprime (p.r y) (delta σ₀*p.r u.z*v.t)) :
-    p.r y^4∣OpSite σ κ := by
-  have e:=congrArg (fun Q:K[X]=>op (D.gj 2) κ (Ndom*Q)) (u.move_ph a hy b)
-  rw [mul_left_comm Ndom,mul_left_comm Ndom ((p.r y*v.t*delta σ)^4),
-    op_mul_flat _ _ _ _ (derivative_fourth _) (hasse2_fourth _),
-    op_mul_flat _ _ _ _ (derivative_fourth _) (hasse2_fourth _),ph_op σ _ mh] at e
-  apply (show IsCoprime (p.r y^4) ((delta σ₀*p.r u.z*v.t)^4) from cop.pow).dvd_of_dvd_mul_left
-  apply (mul_dvd_mul_iff_left (pow_ne_zero 2 (delta_nonzero σ))).mp
-  refine ⟨v.t^4*delta σ^2*op (D.gj 2) κ (Ndom*(j.h y*p.form u.z σ₀.R (delta σ₀))),?_⟩
-  linear_combination e
 end Equiv
 end Reduced
 end Pencil
@@ -959,60 +927,9 @@ theorem op_power (t A κ M:K[X]) : op (t^4*A) κ M=t^8*op A κ M := by
   simp only [hasse2_mul,derivative_mul,derivative_fourth,hasse2_fourth]
   ring
 
-theorem op_t (v:p.Reduced) {σ:KerD45Syzygy D} {y:K} (hy:y∈S) (b:Agree w y σ)
-    (κ:K[X]) : v.t^8∣OpSite σ κ := by
-  obtain ⟨A,eq⟩:=v.at4
-  have e:D.gj 2=v.t^4*(j.h y*A) := by rw [←b.a,j.ea _ hy,eq];ring
-  rw [OpSite,e,op_power]
-  exact dvd_mul_right _ _
 
-theorem loc_trim (σ:KerD45Syzygy D) {t E:K[X]} (tn:t≠0) (en:E≠0)
-    (div:t^8∣loc (highPlaneSites σ)^4*E) : t^4∣E := by
-  let i:=algebraMap K (AlgebraicClosure K)
-  apply (Polynomial.map_dvd_map' i).mp
-  apply ((IsAlgClosed.splits _).dvd_iff_roots_le_roots
-    (mapN i (pow_ne_zero 4 tn)) (mapN i en)).mpr
-  rw [Multiset.le_iff_count]
-  intro y
-  rw [count_roots,count_roots]
-  have n:=loc_nonzero (highPlaneSites σ)
-  have e:=vdvd i y (mul_ne_zero (pow_ne_zero 4 n) en) div
-  rw [vmul i y (pow_ne_zero 4 n) en,vpow i y n,vpow i y tn] at e
-  have h:=vsplit i y σ
-  have m:=vnode i y
-  have a:=vnn i y (loc (low D))
-  have b:=vnn i y (loc (off σ))
-  have c:=vnn i y E
-  have r:v4 i y (t^4)≤ v4 i y E := by rw [vpow i y tn];omega
-  unfold v4 mult at r
-  omega
 
-theorem move_t {σ:KerD45Syzygy D} {y:K} (hy:y∈S) (b:Agree w y σ)
-    (v:p.Reduced) (t:Twin σ) : v.t^4∣t.E := by
-  apply loc_trim σ v.tn t.en
-  rw [←t.oe]
-  exact op_t v hy b t.κ
 
-theorem move_deg {D₀:KerD45Data} {σ₀:KerD45Syzygy D₀} (a:Agree w u.z σ₀)
-    {y:K} (hy:y∈u.V) {σ:KerD45Syzygy D} (b:Agree w y σ)
-    (t:Twin σ) (h:f.H=loc (nativeHighSites D))
-    (cop:IsCoprime (p.r y) (delta σ₀*p.r u.z*v.t)) :
-    4*((p.r u.z).natDegree+v.t.natDegree)≤ t.E.natDegree := by
-  have g:=u.good y hy
-  have c:=g.cop
-  rw [h] at c
-  have cg : IsCoprime (p.r y) (loc (highPlaneSites σ)) :=
-    c.of_isCoprime_of_dvd_right (site_dvd σ _ (fun i hi =>
-       Finset.mem_filter.mpr ⟨Finset.mem_univ _,(Finset.mem_filter.mp hi).2⟩))
-  have d:(p.r y)^4∣t.E := by
-    apply (show IsCoprime (p.r y^4) (loc (highPlaneSites σ)^4) from cg.pow).dvd_of_dvd_mul_left
-    rw [←t.oe]
-    exact u.op_move a hy b t.κ t.mh cop
-  have ct:IsCoprime ((p.r y)^4) (v.t^4):=cop.of_mul_right_right.pow
-  have eq:=natDegree_le_of_dvd (ct.mul_dvd d (move_t g.mem b v t)) t.en
-  rw [natDegree_mul (pow_ne_zero _ g.rn) (pow_ne_zero _ v.tn),natDegree_pow,natDegree_pow] at eq
-  rw [u.same y hy]
-  omega
 end Equiv
 end Reduced
 end Pencil
@@ -1073,84 +990,8 @@ theorem g_dvd (v:p.Reduced) : v.t^2∣p.g := by
   apply (show IsCoprime (v.t^2) (v.V^2) from v.cop.pow).dvd_of_dvd_mul_right
   exact ⟨j.P,v.tp.symm⟩
 
-theorem node_gain (v:p.Reduced) {σ:KerD45Syzygy D} {y:K} (hy:y∈S) (b:Agree w y σ)
-    (h:f.H=loc (nativeHighSites D)) {d:K[X]} (dt:d∣v.t) (dc:d∣loc (highPlaneSites σ))
-    (κ:K[X]) : v.t^8*d^4∣OpSite σ κ := by
-  have dh:d∣f.H := by
-    rw [h]
-    exact dc.trans (site_dvd σ _ (fun i hi =>
-       Finset.mem_filter.mpr ⟨Finset.mem_univ _,(Finset.mem_filter.mp hi).2⟩))
-  have da:d^3∣f.a y := by
-    rw [j.ea _ hy]
-    exact dvd_mul_of_dvd_right ((pow_dvd_pow _ (by decide : 3≤4)).trans
-      ((pow_dvd_pow_of_dvd dt 4).trans v.at4)) _
-  have db:d^3∣f.H*f.b y := by
-    rw [p.br _ hy,pow_succ']
-    exact mul_dvd_mul dh (dvd_mul_of_dvd_left
-      (dvd_mul_of_dvd_right ((pow_dvd_pow_of_dvd dt 2).trans (g_dvd v)) _) _)
-  have dz:d^3∣f.c y := by
-    have e:=(pow_dvd_pow_of_dvd dh 3).trans (f.fit y hy)
-    exact (dvd_add_left (dvd_mul_of_dvd_left da _)).mp
-      ((dvd_add_left (dvd_mul_of_dvd_left db _)).mp e)
-  have dn:d∣Ndom := by rw [loc_split σ];exact dvd_mul_of_dvd_right dc _
-  have c:d^4∣Ndom*(D.gj 1*σ.R^2+D.gj 0*(delta σ)^2) := by
-    rw [pow_succ',←b.b,←b.c]
-    exact mul_dvd_mul dn (dvd_add (dvd_mul_of_dvd_left db _) (dvd_mul_of_dvd_left dz _))
-  obtain ⟨B,e⟩:=c
-  obtain ⟨A,eq⟩:=v.at4
-  have e0:D.gj 2=v.t^4*(j.h y*A) := by rw [←b.a,j.ea _ hy,eq];ring
-  have opi:OpSite σ κ=op (D.gj 2) κ (Ndom*(D.gj 1*σ.R^2+D.gj 0*(delta σ)^2)) := rfl
-  rw [opi,e0,op_power,e,op_mul_flat _ _ _ _ (derivative_fourth _) (hasse2_fourth _),
-    ←mul_assoc]
-  exact dvd_mul_right _ _
 
-theorem move_t8 {σ:KerD45Syzygy D} {y:K} (hy:y∈S) (b:Agree w y σ)
-    (v:p.Reduced) (t:Twin σ) (h:f.H=loc (nativeHighSites D)) : v.t^8∣t.E := by
-  let G:=loc (highPlaneSites σ)
-  let d:=EuclideanDomain.gcd v.t G
-  have dt:d∣v.t := EuclideanDomain.gcd_dvd_left _ _
-  have dg:d∣G := EuclideanDomain.gcd_dvd_right _ _
-  have dn:d≠0 := by intro z;rw [z] at dt;exact v.tn (zero_dvd_iff.mp dt)
-  obtain ⟨l,e⟩:=dg
-  have cop:IsCoprime v.t l := by
-    apply IsRelPrime.isCoprime
-    intro x a b
-    have s:G∣f.H := by
-      rw [h]
-      exact site_dvd σ _ (fun i hi =>
-        Finset.mem_filter.mpr ⟨Finset.mem_univ _,(Finset.mem_filter.mp hi).2⟩)
-    have z:x∣G:=by rw [e];exact dvd_mul_of_dvd_right b _
-    have c:x∣d:=EuclideanDomain.dvd_gcd a z
-    apply f.hs x
-    apply dvd_trans _ s
-    rw [e]
-    exact mul_dvd_mul c b
-  have r:=node_gain v hy b h dt (show d∣loc (highPlaneSites σ) from EuclideanDomain.gcd_dvd_right _ _) t.κ
-  rw [t.oe] at r
-  change v.t^8*d^4∣G^4*t.E at r
-  rw [e,mul_pow,mul_assoc,mul_comm (v.t^8),mul_dvd_mul_iff_left (pow_ne_zero 4 dn)] at r
-  exact (show IsCoprime (v.t^8) (l^4) from cop.pow).dvd_of_dvd_mul_left r
 
-theorem move_deg8 {D₀:KerD45Data} {σ₀:KerD45Syzygy D₀} (a:Agree w u.z σ₀)
-    {y:K} (hy:y∈u.V) {σ:KerD45Syzygy D} (b:Agree w y σ)
-    (t:Twin σ) (h:f.H=loc (nativeHighSites D))
-    (cop:IsCoprime (p.r y) (delta σ₀*p.r u.z*v.t)) :
-    4*((p.r u.z).natDegree+2*v.t.natDegree)≤ t.E.natDegree := by
-  have g:=u.good y hy
-  have c:=g.cop
-  rw [h] at c
-  have cg : IsCoprime (p.r y) (loc (highPlaneSites σ)) :=
-    c.of_isCoprime_of_dvd_right (site_dvd σ _ (fun i hi =>
-       Finset.mem_filter.mpr ⟨Finset.mem_univ _,(Finset.mem_filter.mp hi).2⟩))
-  have d:(p.r y)^4∣t.E := by
-    apply (show IsCoprime (p.r y^4) (loc (highPlaneSites σ)^4) from cg.pow).dvd_of_dvd_mul_left
-    rw [←t.oe]
-    exact u.op_move a hy b t.κ t.mh cop
-  have ct:IsCoprime ((p.r y)^4) (v.t^8):=cop.of_mul_right_right.pow
-  have eq:=natDegree_le_of_dvd (ct.mul_dvd d (move_t8 g.mem b v t h)) t.en
-  rw [natDegree_mul (pow_ne_zero _ g.rn) (pow_ne_zero _ v.tn),natDegree_pow,natDegree_pow] at eq
-  rw [u.same y hy]
-  omega
 end Equiv
 end Reduced
 end Pencil
@@ -1207,73 +1048,13 @@ namespace Equiv
 variable {v} {w:f.Rich} (u:v.Equiv w)
 
 
-abbrev Agree47 (_u:v.Equiv w) (y:K) {D:KerD45Data} (σ:KerD45Syzygy D) := Agree w y σ
 
 structure Head (p:j.Pencil) (z:K) (k:ℕ) : Prop where
   mid : f.H.natDegree+p.g.natDegree+2*(p.r z).natDegree≤ j.A.natDegree+2*wY+2*k+1
   low : (j.Pz z).natDegree≤ j.A.natDegree+4*wY+2*k+1
 
-theorem head_of_cost {y:K} (hy:p.Good y) {σ:KerD45Syzygy D} (ok:Agree w y σ)
-    {k:ℕ} (a:cost D≤(D.gj 2).natDegree+2*k+1) : Head p y k := by
-  obtain ⟨_,b,c⟩:=degABC D
-  rw [←ok.a,j.ea _ hy.mem,natDegree_mul (j.hn _ hy.mem) j.an] at a
-  rw [←ok.b,p.br _ hy.mem,natDegree_mul f.hn
-    (mul_ne_zero (mul_ne_zero (j.hn _ hy.mem) p.gn) (pow_ne_zero _ hy.rn)),
-    natDegree_mul (mul_ne_zero (j.hn _ hy.mem) p.gn) (pow_ne_zero _ hy.rn),
-    natDegree_mul (j.hn _ hy.mem) p.gn,natDegree_pow] at b
-  refine ⟨by omega,?_⟩
-  by_cases z:j.Pz y=0
-  · rw [z,natDegree_zero];omega
-  rw [←ok.c,show f.c y=j.h y*j.Pz y from j.ec _ hy.mem,
-    natDegree_mul (j.hn _ hy.mem) z] at c
-  omega
 
-theorem head_u (v:p.Reduced) {z y:K} {k:ℕ} (hz:Head p z k) (hy:Head p y k)
-    (same:(p.r z).natDegree=(p.r y).natDegree) :
-    (v.u z y).natDegree≤ v.t.natDegree+(p.r z).natDegree+wY+k := by
-  by_cases n:v.u z y=0
-  · rw [n,natDegree_zero];omega
-  have d : j.A*(v.u z y)^4 =
-      p.r y^4*v.t^4*j.Pz z+p.r z^4*v.t^4*j.Pz y+
-      f.H*p.g*p.r z^2*p.r y^2*v.t^2*(v.u z y)^2 := by
-    have e := v.pol z y
-    rw [add_right_comm] at e
-    exact (eq_neg_of_add_eq_zero_right e).trans (CharTwo.neg_eq _)
-  have a := natDegree_mul_le.trans (Nat.add_le_add (natDegree_mul_le
-     (p:=p.r y^4) (q:=v.t^4)) (le_refl (j.Pz z).natDegree))
-  have b := natDegree_mul_le.trans (Nat.add_le_add (natDegree_mul_le
-     (p:=p.r z^4) (q:=v.t^4)) (le_refl (j.Pz y).natDegree))
-  have c := natDegree_mul_le.trans (Nat.add_le_add
-    (natDegree_mul_le.trans (Nat.add_le_add
-      (natDegree_mul_le.trans (Nat.add_le_add
-        (natDegree_mul_le.trans (Nat.add_le_add (natDegree_mul_le (p:=f.H) (q:=p.g))
-          (le_refl (p.r z^2).natDegree))) (le_refl (p.r y^2).natDegree)))
-          (le_refl (v.t^2).natDegree))) (le_refl (v.u z y^2).natDegree))
-  have g := (natDegree_add_le _ _).trans
-    (max_le_max ((natDegree_add_le _ _).trans (max_le_max a b)) c)
-  rw [←d,natDegree_mul j.an (pow_ne_zero _ n)] at g
-  simp only [natDegree_pow] at g
 
-  have :=hz.mid
-  have :=hz.low
-  have :=hy.low
-  omega
-
-theorem head_V (v:p.Reduced) (hq:q=1∨q=2) {z y:K} {k:ℕ} (hz:Head p z k) (hy:Head p y k)
-    (ne:z≠y) (same:(p.r z).natDegree=(p.r y).natDegree) :
-    v.V.natDegree≤ v.t.natDegree+(p.r z).natDegree+wY+k := by
-  have m:=zc47_unit hq ne
-  have qn:x q z+x q y≠0 := by
-    intro e
-    have d:=congrArg (fun p:K[X]=>p^2) e
-    rw [add_pow_char _ _ 2,zero_pow (by decide : 2≠0)] at d
-    apply m.ne_zero
-    rw [sub_eq_add_neg,CharTwo.neg_eq]
-    exact d
-  by_cases n:v.V=0
-  · rw [n,natDegree_zero];omega
-  exact (natDegree_le_of_dvd (dvd_mul_left _ (x q z+x q y)) (mul_ne_zero qn
-    n)).trans (head_u v hz hy same)
 end Equiv
 end Reduced
 end Pencil
@@ -1330,81 +1111,9 @@ namespace Equiv
 variable {v} {w:f.Rich} (u:v.Equiv w)
 
 
-theorem ab_eff {σ:KerD45Syzygy D} {n:ℕ} (a:AbInput47 σ) (en:n≤ D.n0)
-    (v:ℕ) (paid:∀t:Twin σ, v≤ t.E.natDegree) :
-    v+2*cost D+10*n≤6965+2*(D.gj 2).natDegree := by
-  obtain ⟨t,_,bad,_,s,_⟩:=a
-  have nr : ¬ FourthRow47 D := by
-    intro h
-    apply bad
-    unfold CrossObjective6430
-    right;right;right;right;right;right;right;right
-    exact h
-  have e:=paid t
-  have r:=(t.guard47 nr).2.2.2.2.1
-  have sl:=t.slack
-  have sy:=t.cap.syz
-  rw [loc_deg (low D),low_card] at sl sy
-  omega
 
-theorem ab_clean_bound {σ:KerD45Syzygy D} (ok:Agree w u.z σ) (a:AbInput47 σ)
-    (h:f.H=loc (nativeHighSites D)) :
-    (delta σ*p.r u.z*v.t).natDegree≤1000000 := by
-  obtain ⟨t,_,bad,_⟩:=a
-  have nr : ¬ FourthRow47 D := by
-    intro h
-    apply bad
-    unfold CrossObjective6430
-    right;right;right;right;right;right;right;right
-    exact h
-  have e:=natDegree_le_of_dvd (move_t8 u.hz.mem ok v t h) t.en
-  rw [natDegree_pow] at e
-  have a:=natDegree_mul_le (p:=delta σ*p.r u.z) (q:=v.t)
-  have b:=natDegree_mul_le (p:=delta σ) (q:=p.r u.z)
-  have c:=p.rr _ u.hz
-  have r:=t.guard47 nr
-  have s:=t.cap.syz
-  omega
 
-theorem ab_height_n0 (hq:q=1∨q=2) (n:ℕ)
-    (all:∀y∈S,∃D:KerD45Data,∃σ:KerD45Syzygy D,u.Agree47 y σ ∧ AbInput47 σ ∧
-      f.H=loc (nativeHighSites D) ∧ n≤ D.n0) :
-    (p.r u.z).natDegree+2*v.t.natDegree+2*n≤1741 ∧
-      v.V.natDegree+v.t.natDegree+2*n≤1048575+1741 := by
-  obtain ⟨D₀,σ₀,a,ab,h,_⟩:=all u.z u.hz.mem
-  obtain ⟨U,sub,loss,cop⟩:=p.clean hq u.V _
-    (mul_ne_zero (mul_ne_zero (delta_nonzero σ₀) u.hz.rn) v.tn)
-  have size:1< U.card := by
-    have :=u.size
-    have :=u.ab_clean_bound a ab h
-    omega
-  let d:=(p.r u.z).natDegree+2*v.t.natDegree+2*n
-  have lemma1:∀y∈U,d≤1741 ∧ Head p y (1741-d) := by
-    intro y hy
-    have gy:=u.good y (sub hy)
-    obtain ⟨D,σ,b,e,H,nn⟩:=all y gy.mem
-    have m:=ab_eff e nn _ (fun t=>u.move_deg8 a (sub hy) b t H (cop y hy))
-    have s:=(degABC D).1
-    unfold d
-    exact ⟨by omega,head_of_cost gy b (by omega)⟩
-  obtain ⟨y,hy,z,hz,ne⟩:=Finset.one_lt_card.mp size
-  have yb:=lemma1 y hy
-  have same:=(u.same y (sub hy)).symm.trans (u.same z (sub hz))
-  have g:=head_V v hq yb.2 (lemma1 z hz).2 ne same
-  rw [←u.same y (sub hy)] at g
-  have m:=yb.1
-  unfold d at m g
-  rw [show wY=1048575 from rfl] at g
-  omega
 
-theorem ab_height (hq:q=1∨q=2)
-    (all:∀y∈S,∃D:KerD45Data,∃σ:KerD45Syzygy D,u.Agree47 y σ ∧ AbInput47 σ ∧
-      f.H=loc (nativeHighSites D)) :
-    (p.r u.z).natDegree+2*v.t.natDegree≤1741 ∧ v.V.natDegree+v.t.natDegree≤1048575+1741 := by
-  have v:=u.ab_height_n0 hq 0 (fun y hy=>by
-    obtain ⟨D,σ,b,e,H⟩:=all y hy
-    exact ⟨D,σ,b,e,H,Nat.zero_le _⟩)
-  simpa only [Nat.mul_zero,Nat.add_zero] using v
 end Equiv
 end Reduced
 end Pencil

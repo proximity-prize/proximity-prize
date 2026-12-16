@@ -161,42 +161,7 @@ theorem native_wronskian_quotient_cap {D : KerD45Data} (S : KerD45Syzygy D)
   push_cast
   linarith only [cap,w]
 
-theorem native_square_determinant_size {D : KerD45Data} (S : KerD45Syzygy D)
-    {p q r : K[X]} (d : NativeNonzeroSquareData S p q r)
-    (p2 : p^2=(D.gj 2*D.gj 0).derivative) (q2 : q^2=(D.gj 2*D.gj 1).derivative)
-    (r2 : r^2=(D.gj 1*D.gj 0).derivative) :
-    d.determinant≠0 ∧
-      2*spatialDegree d.determinant+max 0 (spatialDegree (planeValue S)-wY)+5≤
-        2*((D.W_F:ℤ)+1-5*wY) := by
-  let κ := d.determinant
-  have kn : κ≠0 := by
-    have val := mapped_native_k_square S (planeMap p) (planeMap q) (planeMap r) (planeMap Ndom) (κ^2)
-      (by rw [←map_pow,p2]) (by rw [←map_pow,q2]) (by rw [←map_pow,r2]) d.determinant_sq.symm
-    intro z
-    simp only [z,zero_pow (by decide : (2:ℕ)≠0),mul_zero] at val
-    exact mul_ne_zero (pow_ne_zero 2 (nz _ (mt (comp_X_sq_eq_zero_iff _).mp S.hp)))
-      (nz _ (mt (comp_X_sq_eq_zero_iff _).mp S.Q2_ne_zero)) val.symm
-  refine ⟨kn,?_⟩
-  have eq : planeMap (p^2+q*r)=(planeMap Ndom)^2*κ^2 := by simpa only [map_add,map_pow,map_mul] using d.determinant_sq
-  have deg := congrArg spatialDegree eq
-  rw [spatialDegree_algebraMap,spatialDegree_mul (pow_ne_zero _ mn) (pow_ne_zero _ kn),
-    spatialDegree_pow mn,spatialDegree_pow kn,spatialDegree_algebraMap,locator_degree] at deg
-  have det_ne : p^2+q*r≠0 := fun z =>
-    (mul_ne_zero (pow_ne_zero _ mn) (pow_ne_zero _ kn)) (by rw [←eq,z,map_zero])
-  have sumBound := native_wronskian_sum_cap S det_ne p2 q2 r2
-  have w : (2:ℤ)*wY+2=2097152 := by decide
-  push_cast at deg
-  linarith only [sumBound,deg,w]
 
-/-- The P₀ companion has the exact signed degree of qT squared. -/
-theorem native_square_companion_value {D : KerD45Data} {S : KerD45Syzygy D} {p q r : K[X]}
-    (d : NativeNonzeroSquareData S p q r) :
-    planeMap q*((planeMap r+planeMap q*(planeValue S)^2)/(planeMap Ndom)^2)=(planeMap q*d.T)^2 := by
-  rw [add_comm (planeMap r) _, d.centre,mul_pow]
-  rw [show planeMap q*(planeMap Ndom)^2*d.T^2=
-      (planeMap q*d.T^2)*(planeMap Ndom)^2 by ring,
-    mul_div_cancel_right₀ _ (pow_ne_zero _ mn)]
-  ring
 
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

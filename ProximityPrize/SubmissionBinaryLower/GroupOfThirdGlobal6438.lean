@@ -83,7 +83,7 @@ variable {B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
 theorem native_terminal_high_degrees (data : A.TerminalData B r)
     (bn : D.gj 1≠0) (qn : q≠0) (p0 : s.P0≠0)
     (q2 : q^2=(D.gj 2*D.gj 1).derivative) (r2 : r^2=(D.gj 1*D.gj 0).derivative)
-    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<469000) :
+    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<471100) :
     TerminalHighDegrees (terminalCoordinates A B r)
       (spatialDegree (planeMap (A.secondG B))) (spatialDegree (A.terminalD B))
       (spatialDegree A.terminalK) (spatialDegree (terminalCost s p q r))
@@ -195,7 +195,7 @@ structure NativeInputs (A : NativeAlphaData s p q R T) (r : K[X]) : Prop where
   Tn : T ≠ 0
   norm : (D.f1.map planeMap).eval (planeValue s) / planeMap (D.gj 2) =
     (planeMap Ndom)^3 * R^4 + (planeMap Ndom)^4 * T^4
-  width : D.W_F + 1 - 5*wY + 2*(D.n0+D.n1) < 469000
+  width : D.W_F + 1 - 5*wY + 2*(D.n0+D.n1) < 471100
   cap : ∀ i, D.k i ≤ 3
   primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0 ∨
     D.f1.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0
@@ -606,11 +606,11 @@ theorem derivative_global (data : A.TerminalData B r) (input : NativeInputs A r)
         terminal_sum_degree g sites sg, terminal_sum_degree rv sites sr, terminal_sum_degree k sites sk,
         terminal_sum_degree d sites sd, terminal_sum_degree y sites sy, terminal_sum_degree log sites sl,
         sum_three_credit D input.cap sites sv, sum_one_credit D sites sb] at sum
-      have iSum : 124*(524288 + (B.den.natDegree:ℤ))-64*spatialDegree R-
-          60*spatialDegree (nativeDeterminantValue p q r)-
-          88*(spatialDegree A.P+spatialDegree B.next+(alphaY (C A.eta) B.num B.den).natDegree)+
-          21*(alphaY (C A.eta) B.num B.den).natDegree-408*(D.n0:ℤ)-176*(D.n1:ℤ)+192*(D.n3:ℤ)-
-          12*(B.den.natDegree:ℤ) ≤ 0 := by
+      have iSum : 88*(524288 + (B.den.natDegree:ℤ))-44*spatialDegree R-
+          46*spatialDegree (nativeDeterminantValue p q r)-
+          56*(spatialDegree A.P+spatialDegree B.next+(alphaY (C A.eta) B.num B.den).natDegree)+
+          14*(alphaY (C A.eta) B.num B.den).natDegree-292*(D.n0:ℤ)-140*(D.n1:ℤ)+140*(D.n3:ℤ)-
+          8*(B.den.natDegree:ℤ) ≤ 0 := by
         push_cast at av
         linarith only [sum, av, lh, hg, hk, hy, hr, hd, hcharge]
       have qSum := Int.cast_le (R := ℚ).mpr iSum
@@ -1437,7 +1437,7 @@ theorem native_terminal_wall1_III_global_6438
     (q2 : q ^ 2 = (D.gj 2 * D.gj 1).derivative) (r2 : r ^ 2 = (D.gj 1 * D.gj 0).derivative)
     (Tn : T ≠ 0) (norm : (D.f1.map planeMap).eval (planeValue s) / planeMap (D.gj 2) =
       (planeMap Ndom) ^ 3 * R ^ 4 + (planeMap Ndom) ^ 4 * T ^ 4)
-    (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 469000)
+    (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 471100)
     (cap : ∀ i, D.k i ≤ 3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0)

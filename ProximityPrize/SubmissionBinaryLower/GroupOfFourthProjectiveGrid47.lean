@@ -1,9 +1,53 @@
+import ProximityPrize.SubmissionBinaryLower.FourthTangentFits47
+import ProximityPrize.SubmissionBinaryLower.NativeJetProtocol6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthMoveRes47
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthMoveLoss47
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthMoveGlobal47
 import ProximityPrize.SubmissionBinaryLower.PackOfFourthCellSums47
-import ProximityPrize.SubmissionBinaryLower.NativeJetProtocol6407
+import ProximityPrize.SubmissionBinaryLower.FourthJetCell49
 set_option Elab.async false
+
+section
+namespace ProximityPrize.SubmissionBinaryLower.Tangent47
+open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+open B6401Params (wY Ndom)
+open B6407TerminalResultant (planeMap planeValue)
+open B6401ContactKerD B6401QuotInterp B6402HardFactor B6407Table4Common
+open B6407HybridP64 (A BadOn6407)
+open B6401FactorBound (G_val)
+open B6407GradedShear B6407HomogeneousShear B6407ScaledShearPullback
+open B6407LowTangent
+open scoped Classical BigOperators
+set_option autoImplicit false
+set_option maxHeartbeats 2300000
+set_option maxRecDepth 5700
+set_option Elab.async false
+local notation "K" => BinaryIRSProfile.Field
+local notation "I" => BinaryIRSProfile.Index
+
+
+open B6407NativeLabelAssembly B6407NativePlace B6407GateOrdinary B6430StrongFourthGates
+open B6402MixedDegree
+open B6407MixedTotal (regular three)
+open B6407HybridP64 (linePow)
+
+section
+def Fits1 (D:KerD45Data) (J:ℕ) : Prop :=
+  (D.n0≤680 ∧ 100000*(D.W_F-5242874)+211665*D.n0+130422*D.n1+295459*D.a0+200000*J≤30115853000+119748*D.n3) ∨
+  (680≤ D.n0 ∧ 100000*(D.W_F-5242874)+227771*D.n0+130566*D.n1+241563*D.a0+200000*J≤30117806000+119716*D.n3)
+
+
+theorem Fits1.fits47 {D:KerD45Data} {J:ℕ} (h:Fits1 D J) : Fits47 D := by
+  unfold Fits1 at h
+  unfold Fits47
+  omega
+
+theorem Fits1.mono {D:KerD45Data} {J r:ℕ} (h:Fits1 D J) (le:r≤ J) : Fits1 D r := by
+  unfold Fits1 at *
+  omega
+end
+end ProximityPrize.SubmissionBinaryLower.Tangent47
+end
 
 section
 set_option Elab.async false
@@ -29,6 +73,7 @@ variable {D : KerD45Data}
 
 
 attribute [local irreducible] Ndom
+section
 set_option maxHeartbeats 350000
 
 local notation "L₀" => AlgebraicClosure K
@@ -36,7 +81,6 @@ local notation "ι₀" => algebraMap K L₀
 
 open B6407Prefix B6430Wall1R B6401QuotInterp N47
 open Family47
-section
 namespace Projective47
 noncomputable section
 
@@ -127,85 +171,6 @@ theorem primitive_at (ct:ChartNative47 D) (x:L₀)
 end
 end Projective47
 end
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end
-
-section
-namespace ProximityPrize.SubmissionBinaryLower.Tangent47
-open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open B6401Params (wY Ndom)
-open B6407TerminalResultant (planeMap planeValue)
-open B6401ContactKerD B6401QuotInterp B6402HardFactor B6407Table4Common
-open B6407HybridP64 (A BadOn6407)
-open B6401FactorBound (G_val)
-open B6407GradedShear B6407HomogeneousShear B6407ScaledShearPullback
-open B6407LowTangent
-open scoped Classical BigOperators
-set_option autoImplicit false
-set_option maxHeartbeats 2300000
-set_option maxRecDepth 5700
-set_option Elab.async false
-local notation "K" => BinaryIRSProfile.Field
-local notation "I" => BinaryIRSProfile.Index
-
-
-open B6407NativeLabelAssembly B6407NativePlace B6407GateOrdinary B6430StrongFourthGates
-open B6402MixedDegree
-open B6407MixedTotal (regular three)
-open B6407HybridP64 (linePow)
-
-section
-def Fits1 (D:KerD45Data) (J:ℕ) : Prop :=
-  (D.n0≤680 ∧ 100000*(D.W_F-5242874)+211665*D.n0+130422*D.n1+295459*D.a0+200000*J≤30051453000+119748*D.n3) ∨
-  (680≤ D.n0 ∧ 100000*(D.W_F-5242874)+227771*D.n0+130566*D.n1+241563*D.a0+200000*J≤30053406000+119716*D.n3)
-
-
-theorem Fits1.fits47 {D:KerD45Data} {J:ℕ} (h:Fits1 D J) : Fits47 D := by
-  unfold Fits1 at h
-  unfold Fits47
-  omega
-
-theorem Fits1.mono {D:KerD45Data} {J r:ℕ} (h:Fits1 D J) (le:r≤ J) : Fits1 D r := by
-  unfold Fits1 at *
-  omega
-
-noncomputable def Joint47 {u₀ u₁:I→ K} {q:ℕ} (g:Model u₀ u₁ q) : Finset I :=
-  Finset.univ.filter fun i=>g.k i=1 ∧ ∀(z:K) (P:K[X]) (Az:Finset I), NativeAt g z P Az → i∈Az
-
-theorem joint_one47 {u₀ u₁:I→ K} {q:ℕ} {g:Model u₀ u₁ q} {i:I} (h:i∈Joint47 g) :
-    g.k i=1 := (Finset.mem_filter.mp h).2.1
-
-theorem joint_hits47 {u₀ u₁:I→ K} {q:ℕ} {g:Model u₀ u₁ q} {z:K} {P:K[X]} {Az:Finset I}
-    (d:NativeAt g z P Az) : Joint47 g⊆Az :=
-  fun i h=>(Finset.mem_filter.mp h).2.2 z P Az d
-end
-end ProximityPrize.SubmissionBinaryLower.Tangent47
-end
-
-section
-set_option Elab.async false
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
-open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
-open B6407HomogeneousShear (reduced_coprime)
-open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B6407P0Profile
-open B6407ProfileTowerMinors
-open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open scoped Classical BigOperators
-set_option autoImplicit false
-set_option maxHeartbeats 2400000
-set_option maxRecDepth 6300
-set_option Elab.async false
-local notation "K" => BinaryIRSProfile.Field
-local notation "I" => BinaryIRSProfile.Index
-local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
-local notation (priority := high) "X" => Polynomial.X
-
-variable {D : KerD45Data}
-
-
-
-attribute [local irreducible] Ndom
 section
 set_option maxHeartbeats 1550000
 
@@ -551,73 +516,6 @@ theorem take47 {a b d M r:K[X]} (dn:d≠0) (c:IsCoprime d r) (cc:IsCoprime d b)
   apply mul_left_cancel₀ (pow_ne_zero 4 dn)
   rw [e,em]
   ring
-
-
-theorem normalizeGraph47 (ct:ChartNative47 D) (tp:TInput47 D t)
-    (b:Projective47 D U P S r t u ix loss)
-    (pair:∀i∈U,∀j∈U,i≠j→ IsCoprime t (P i*S j+P j*S i)) :
-    ∃V⊆U,U.card≤ V.card+4*t.natDegree ∧
-      ∃ (A B:K→ K[X]) (g:K[X]), Graph47 D V A B r t u g ix loss := by
-  obtain ⟨n⟩:=Projective47.normal47 ct tp
-  obtain ⟨V,sub,sz,tm⟩:=n.trim U P S (fun i hi=>(b.base i hi).2.2.2.2.1) pair
-  choose! A B d pa sb cop using fun i (hi:i∈V)=>factor47 (P i) (S i) (b.base i (sub hi)).1
-  have dn (i:K) (hi:i∈V) : d i≠0 ∧ B i≠0 := by
-    have h:= (b.base i (sub hi)).1
-    rw [sb i hi] at h
-    exact ⟨left_ne_zero_of_mul h,right_ne_zero_of_mul h⟩
-  have dd (i:K) (hi:i∈V) : (d i).natDegree+(B i).natDegree=r.natDegree := by
-    rw [←natDegree_mul (dn i hi).1 (dn i hi).2,←sb i hi,(b.base i (sub hi)).2.1]
-  have dl (i:K) (hi:i∈V) : d i∣S i := ⟨_,sb i hi⟩
-  have hn (i:K) (hi:i∈V) : liftH D (P i) (S i*t)=(d i)^4*liftH D (A i) (B i*t) := by
-    rw [pa i hi,sb i hi,mul_assoc,hmul47]
-  have cr (i:K) (hi:i∈V) : IsCoprime (d i) r :=
-    (b.base i (sub hi)).2.2.2.2.2.of_isCoprime_of_dvd_left (dl i hi)
-  refine ⟨V,sub,sz,A,B,n.G,b.rn,b.tn,b.un,n.gn,b.ur,n.gt,b.rt,b.rc,b.clear,b.res,
-    n.t_resultant,?_,cop,?_,?_,?_,?_,?_,?_⟩
-  · intro i hi
-    obtain ⟨_,_,p,q,w,h⟩:=b.base i (sub hi)
-    have div:B i∣S i:=⟨d i,(sb i hi).trans (mul_comm _ _)⟩
-    exact ⟨(dn i hi).2,by have:=dd i hi;omega,p.of_isCoprime_of_dvd_left div,
-      q.of_isCoprime_of_dvd_left div,w.of_isCoprime_of_dvd_left div,h.of_isCoprime_of_dvd_left div⟩
-  · intro i hi
-    by_cases z:A i=0
-    · simp [z]
-    have h:=b.deg i (sub hi)
-    rw [pa i hi,natDegree_mul (dn i hi).1 z] at h
-    have :=dd i hi
-    omega
-  · intro i hi
-    obtain ⟨g,pn,_⟩:=b.graph i (sub hi)
-    rw [pa i hi,sb i hi,mul_assoc,scale_lift47] at g
-    rw [hn i hi] at pn
-    exact ⟨(mul_eq_zero.mp g).resolve_left (pow_ne_zero _ (dn i hi).1),right_ne_zero_of_mul pn⟩
-  · intro i hi
-    obtain ⟨_,_,M,e,mc⟩:=b.graph i (sub hi)
-    exact take47 (dn i hi).1 (cr i hi)
-      ((cr i hi).pow_right.of_isCoprime_of_dvd_right b.ur) ((hn i hi).symm.trans e) mc
-  · intro i hi
-    have cp: IsCoprime (d i) t := (b.base i (sub hi)).2.2.2.2.1.of_isCoprime_of_dvd_left (dl i hi)
-    exact take47 (dn i hi).1 cp (cp.of_isCoprime_of_dvd_right n.gt)
-      ((hn i hi).symm.trans (n.hform (P i) (S i))) (tm i hi).symm
-  · intro i hi
-    have h:=(b.base i (sub hi)).2.2.1.of_isCoprime_of_dvd_left (dl i hi)
-    apply (b.many i (sub hi)).trans
-    apply Nat.add_le_add_right
-    apply Finset.card_le_card
-    intro k hk
-    obtain ⟨mem,w,e⟩:=Finset.mem_filter.mp hk
-    refine Finset.mem_filter.mpr ⟨mem,w,?_⟩
-    rw [pa i hi,sb i hi,mul_assoc,eval_mul,eval_mul] at e
-    apply mul_left_cancel₀ (grid_unit47 h k)
-    rw [e]
-    ring
-  · intro i hi j hj ne
-    obtain ⟨nz,v⟩:=b.pair i (sub hi) j (sub hj) ne
-    have eq:P i*S j+P j*S i=d i*d j*(A i*B j+A j*B i):=by
-      rw [pa i hi,sb i hi,pa j hj,sb j hj]
-      ring
-    rw [eq] at nz v
-    exact ⟨right_ne_zero_of_mul nz,((cr i hi).mul_left (cr j hj)).symm.dvd_of_dvd_mul_left v⟩
 end
 section
 variable {U:Finset K} {P S:K→ K[X]} {r t u g:K[X]} {ix loss:ℕ}
@@ -969,17 +867,17 @@ theorem grid_hit (i:I) (j:K) (ht:t.eval (BinaryIRSProfile.domain i)≠0)
 
 theorem at_grid (ct:ChartNative47 D) (i:I) (cap:D.k i≤3) (ht:t.eval (BinaryIRSProfile.domain i)≠0) :
     ∃ (d:Slot47) (c:ℕ),
-    d.d.cost+3104700318*zero D i+1065256734*one D i ≤
+    d.d.cost+Jet49.bump (rootMultiplicity (x i) (resultant47 D)) (D.k i)+3104700318*zero D i+1214000000*one D i ≤
       9425^2*rootMultiplicity (x i) (resultant47 D)+3997485086+3426426789*three D i+200000*c ∧
     (i∈regular D → [y D i]∈d.d.keys ∧ ∀j∈U,
       (70531:ℤ)^2 ≤ d.value j [y D i]*d.value j [y D i]+4106200000*(getFit D P S t j i:ℤ)) ∧
     (∀j∈U,9425*ord (x i) (hval D P S t j)+42256*getFit D P S t j i+10619*three D i+c ≤ d.credit j ∧
-       d.cnt j j+2*getFit D P S t j i ≤ ord (x i) (hval D P S t j)+4*(zero D i+one D i+exceptional D i)) ∧
+       d.cnt j j+2*getFit D P S t j i ≤ ord (x i) (hval D P S t j)+4*(zero D i+one D i)) ∧
     (∀j∈U,∀k∈U,j≠k→ d.cnt j k≤ ord (x i) (dif P S j k)) := by
   have qn (j:K) (hj:j∈U) : (q t S j).eval (BinaryIRSProfile.domain i)≠0 := by
     rw [q,eval_mul]
     exact mul_ne_zero (grid_unit47 (a.base _ hj).2.2.1 i) ht
-  obtain ⟨d,c,b,z,un,cost,mark,earn⟩:=projective_cell47 ct i cap U P (q t S) qn a.graph
+  obtain ⟨d,c,b,z,un,cost,mark,earn⟩:=projective_cell49 ct i cap U P (q t S) qn a.graph
   let w:Slot47:=⟨d,fun _=>True,fun j=>taylor (x i) (z j)⟩
   refine ⟨w,c,cost,?_,?_,?_⟩
   · intro reg

@@ -48,21 +48,21 @@ open B6407Prefix.Sphere47 (Tloss47)
 open Tangent47 (fit_unit)
 set_option maxHeartbeats 3200000
 variable (u:v.Equiv w) (x:Pin f w g P Az)
-variable {du ix:ℕ} {B:K→ K[X]} {U V:Finset K}
-variable (led:Ledger48 (x.d u.z u.hz.mem).D v.t (p.r u.z).natDegree du ix)
+variable {U₀:K[X]} {ix:ℕ} {B:K→ K[X]} {U V:Finset K}
+variable (led:Ledger48 (x.d u.z u.hz.mem).D v.t (p.r u.z).natDegree U₀.natDegree ix (p.r u.z) U₀)
 
 include led in
-theorem escape (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5550000)
-    (size:(x.d u.z u.hz.mem).D.n0+(x.d u.z u.hz.mem).D.n1+(x.d u.z u.hz.mem).D.n3≤9500)
+theorem escape (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5551000)
+    (size:(x.d u.z u.hz.mem).D.n0+(x.d u.z u.hz.mem).D.n1+(x.d u.z u.hz.mem).D.n3≤11400)
     (small:(x.d u.z u.hz.mem).D.n0+(x.d u.z u.hz.mem).D.n1+(x.d u.z u.hz.mem).D.n3+
-      nativeExceptional (x.d u.z u.hz.mem).D≤60000)
+      nativeExceptional (x.d u.z u.hz.mem).D≤90000)
     (ok:∀y∈U,u.Admit B g y)
     (sz:100000000000≤ U.card)
     (p0:B6430StrongFourthGates.Motion48.Data g (sites g (normalize v.t)) U P (normalize v.t))
     (ed:p0.E.natDegree=(sites g (normalize v.t)).card)
     (dd:p0.D.natDegree+p0.E.natDegree≤(normalize v.t).natDegree)
     {o d:ℕ} {tax:K→ℕ} (plan:Plan u x V o d tax) (us:U⊆V)
-    (no:∀y∈U,¬Bill u x du ix y) :
+    (no:∀y∈U,¬Bill u x U₀ ix y) :
     FamilyPayment u₀ u₁ q U P Az (1650000000000000000*q) := by
   obtain ⟨y,hy,min⟩:=Finset.exists_min_image U (fun y=>4200*mass g Az y+tax y)
     (Finset.card_pos.mp (by omega))

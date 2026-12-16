@@ -33,8 +33,8 @@ variable {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q)
 
 noncomputable def high := Finset.univ.filter fun i:I=>f.k i=2
 
-theorem floor (kcap:∀i,f.k i≤3) (sm:count f.k 0+count f.k 1+count f.k 3≤9500) :
-    2087600≤(high f).card ∧ (high f).card≤2097152 := by
+theorem floor (kcap:∀i,f.k i≤3) (sm:count f.k 0+count f.k 1+count f.k 3≤11400) :
+    2085700≤(high f).card ∧ (high f).card≤2097152 := by
   refine ⟨?_,(Finset.card_le_univ _).trans BinaryLargeGap.index_card.le⟩
   have hp (i:I) : (if f.k i=0 then 1 else 0)+(if f.k i=1 then 1 else 0)+
       (if f.k i=3 then 1 else 0)+(if f.k i=2 then 1 else 0)=1 := by
@@ -56,7 +56,7 @@ theorem high_ord (U:Finset I) (i:I) (hi:i∈high f) :
 
 def Toll (dt B:ℕ) : Prop :=
   2072*(f.WF-5242874+4*count f.k 0+2*count f.k 1)+416*count f.k 0+8288*dt+B ≤
-    2072*(242883+2*count f.k 3)+138824000
+    2072*(242643+2*count f.k 3)+138824000
 
 theorem toll (wfLo:5242874≤ f.WF) (kcap:∀i,f.k i≤3) (dt B:ℕ) (tl:Toll f dt B)
     (Az:Finset I) (many:A48≤ Az.card) (forced:three f⊆Az) :

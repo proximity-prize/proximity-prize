@@ -45,11 +45,11 @@ theorem deggcd47 {F : Type*} [Field F] [CharP F 2] (a : F[X]) (an : a≠0) :
 
 include f in
 theorem guard47 (unpaid : ¬ FourthRow47 D) :
-    288106 ≤ (denominator (D.gj 2)).natDegree ∧
-    (core47 (D.gj 2)).natDegree≤11483 ∧ f.E.natDegree≤6965 ∧
-    (loc (low D)).natDegree≤5231 ∧ D.n3≤2323 ∧ cost D≤303245 ∧ 293620≤ cost D ∧
-    (core47 (D.gj 2)).natDegree+2*f.E.natDegree≤14889 ∧
-    2*(core47 (D.gj 2)).natDegree+f.E.natDegree+4*(loc (low D)).natDegree≤23228 := by
+    279586 ≤ (denominator (D.gj 2)).natDegree ∧
+    (core47 (D.gj 2)).natDegree≤20009 ∧ f.E.natDegree≤12113 ∧
+    (loc (low D)).natDegree≤9094 ∧ D.n3≤4038 ∧ cost D≤305940 ∧ 289202≤ cost D ∧
+    (core47 (D.gj 2)).natDegree+2*f.E.natDegree≤25933 ∧
+    2*(core47 (D.gj 2)).natDegree+f.E.natDegree+4*(loc (low D)).natDegree≤40473 := by
   have g := deggcd47 _ D.g2_ne_zero
   have a := (degABC D).1
   have sh := f.cap.short
@@ -109,7 +109,7 @@ structure Bands (f:Family47 S q) (cap den mid:ℕ) where
   cd : ∀z∈S,(f.c z).natDegree+r.l.natDegree≤4194300+cap
   wd : ∀z∈S,den≤(denominator (f.a z)).natDegree
   md : ∀z∈S,mid≤(f.b z).natDegree
-  ld : cap=303245 → r.l.natDegree≤5231
+  ld : cap=305940 → r.l.natDegree≤9094
 
 end Family47
 
@@ -322,14 +322,14 @@ local notation "L₀" => AlgebraicClosure K
 local notation "ι₀" => algebraMap K L₀
 
 theorem band_values47 (k den mid e g p d c l h r x w a t : ℕ)
-    (pick : (k≤303245 ∧ 288106≤ den ∧ 19*k≤5*den+4251775 ∧ mid=173000 ∧ l≤7152) ∨ (k=306000 ∧ den=282000 ∧ mid=282000 ∧ l≤7152))
+    (pick : (k≤305940 ∧ 279586≤ den ∧ 19*k≤5*den+4294390 ∧ (mid=190000 ∨ 26*k+2*l≤4*mid+3*den+6284100) ∧ l≤9150) ∨ (k=308000 ∧ den=273000 ∧ mid=273000 ∧ l≤9150))
     (hl : h+l=2097152) (ad : e+p+l≤ k) (bd : g+d≤ k) (cd : c+l≤4194300+k)
     (ps : den+p+l≤ k) (wide : den+e+p+l≤ k+t) (wide2 : den+g+d≤ k+t)
     (ub : t ≤ e) (md : mid+e+p+l≤ k+g+d) (rd : r+h+d≤ c+p ∨ r=0)
     (xd : x≤2*p+d) (aa : a+h≤ max (2*g+2*p+c) (e+p+2*r) ∨ a=0)
     (ww : w+3*h+3*p≤ max (max (6*g+2*x+c) (e+p+2*a)) (h+4*g+d+x+a)) :
     2*e+x+l+3*w<4*g ∧ e+x+l+w<2*t := by
-  rcases pick with ⟨hk,hd,hd2,rfl,ll⟩|⟨rfl,rfl,rfl,ll⟩ <;> lia
+  rcases pick with ⟨hk,hd,hd2,hm,ll⟩|⟨rfl,rfl,rfl,ll⟩ <;> lia
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end UnitOfFourthBandValues47
@@ -370,7 +370,7 @@ namespace Project
 variable {a} {l : a.Link} (b : a.Project l)
 variable {k den mid:ℕ} (p : f.Bands k den mid)
 theorem price_end (hq : q=1∨q=2) (hs : 100000000≤ S.card)
-    (pick : (k≤303245 ∧ 288106≤ den ∧ 19*k≤5*den+4251775 ∧ mid=173000) ∨ (k=306000 ∧ den=282000 ∧ mid=282000))
+    (pick : (k≤305940 ∧ 279586≤ den ∧ 19*k≤5*den+4294390 ∧ (mid=190000 ∨ 26*k+2*p.r.l.natDegree≤4*mid+3*den+6284100)) ∨ (k=308000 ∧ den=273000 ∧ mid=273000))
     (flat : ∀ i,(a.p i).derivative=0)
     {w:K[X]} (e : ∀i j,b.err i j=f.H^3*a.p j*(a.p i)^2*w) (wn : w≠0) :
     2*a.e.natDegree+a.χ.natDegree+p.r.l.natDegree+3*w.natDegree<4*a.g.natDegree ∧
@@ -391,7 +391,7 @@ end Project
 variable {k den mid:ℕ} (p : f.Bands k den mid)
 include a p in
 theorem impossible (hq : q=1∨q=2) (hs : 100000000≤ S.card) (wide : f.Wider)
-    (pick : (k≤303245 ∧ 288106≤ den ∧ 19*k≤5*den+4251775 ∧ mid=173000) ∨ (k=306000 ∧ den=282000 ∧ mid=282000)) : False := by
+    (pick : (k≤305940 ∧ 279586≤ den ∧ 19*k≤5*den+4294390 ∧ (mid=190000 ∨ 26*k+2*p.r.l.natDegree≤4*mid+3*den+6284100)) ∨ (k=308000 ∧ den=273000 ∧ mid=273000)) : False := by
   obtain ⟨l⟩ := a.link
   by_cases flat : (a.p false*a.p true).derivative=0
   · have fl := a.flat_of flat

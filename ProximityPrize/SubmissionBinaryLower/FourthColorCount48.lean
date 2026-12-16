@@ -22,7 +22,7 @@ attribute [local irreducible] Ndom
 open B6407NativePlace.Fourth47.Projective47 (zcop zmap zapply)
 variable {U:Finset K} {P S:K→ K[X]} {r t u g:K[X]} {ix loss:ℕ}
 
-theorem color_count48 (ct:ChartNative47 D) (cap:∀i,D.k i≤3) (ar:Area D)
+theorem shade_count49 (ct:ChartNative47 D) (cap:∀i,D.k i≤3) (ar:Area D)
     (p:Projective47 D U P S r t u ix loss)
     (tp:TInput47 D t) (pair:∀i∈U,∀j∈U,i≠j→ IsCoprime t (P i*S j+P j*S i))
     (small:t.natDegree+ix≤9000)
@@ -30,7 +30,7 @@ theorem color_count48 (ct:ChartNative47 D) (cap:∀i,D.k i≤3) (ar:Area D)
     (ha:(D.gj 2).natDegree+4*ix+5242874≤ D.W_F)
     (hb:(D.gj 1).natDegree+2*ix+2+5242874≤2097152+D.W_F)
     (s:ℤ) (B:ℕ) (sl:s≤516) (ts:Graph47.Ledger.tier D s B)
-    (ok:∀i∈U,∃l:ℕ,Graph47.Ledger.color D t r.natDegree t.natDegree u.natDegree ix l
+    (ok:∀i∈U,∃l:ℕ,Graph47.Ledger.shade49 D r t u ix l
       (EuclideanDomain.gcd (S i) (P i)).natDegree s ∧
       1479141≤(fitsProjective47 D (P i) (S i*t) t).card+l) :
     U.card≤ B+45000 := by
@@ -42,5 +42,6 @@ theorem color_count48 (ct:ChartNative47 D) (cap:∀i,D.k i≤3) (ar:Area D)
     obtain ⟨l,price,fit⟩:=ok i (sub hi)
     exact ⟨l,_,price,(clean i hi).1,fit.trans (Nat.add_le_add_right (clean i hi).2 _)⟩)
   omega
+
 
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47

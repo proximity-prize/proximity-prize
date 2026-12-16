@@ -30,68 +30,11 @@ local notation (priority := high) "X" => Polynomial.X
 noncomputable def spatialContent (D : KerD45Data) : K[X] :=
   EuclideanDomain.gcd (D.gj 2) (EuclideanDomain.gcd (D.gj 1) (D.gj 0))
 
-theorem content_ne (D : KerD45Data) : spatialContent D≠0 := by
-  intro z
-  exact D.g2_ne_zero (EuclideanDomain.gcd_eq_zero_iff.mp z).1
 
 theorem content_dvd_g2 (D : KerD45Data) : spatialContent D∣D.gj 2 :=
   EuclideanDomain.gcd_dvd_left _ _
 
-theorem content_degree_general (D : KerD45Data) (uniform : ∀ i,D.k i=2)
-    (regular : ∀ i,(D.gj 2).eval (BinaryIRSProfile.domain i)≠0) :
-    (spatialContent D).natDegree≤ D.W_F-5485757 := by
-  let C₀ := spatialContent D
-  have d2 : C₀∣D.gj 2 := content_dvd_g2 D
-  have d10 : C₀∣EuclideanDomain.gcd (D.gj 1) (D.gj 0) := EuclideanDomain.gcd_dvd_right _ _
-  have dj : ∀ j : Fin 3,C₀∣D.gj j := by
-    intro j
-    fin_cases j
-    · exact d10.trans (EuclideanDomain.gcd_dvd_right _ _)
-    · exact d10.trans (EuclideanDomain.gcd_dvd_left _ _)
-    · exact d2
-  have dv : C₀∣D.f1.eval D.P := by
-    rw [D.f1_eq_sum,←coe_evalRingHom,map_sum]
-    apply Finset.dvd_sum
-    intro j _
-    simp only [coe_evalRingHom,eval_mul,eval_C,eval_pow,eval_X]
-    exact dvd_mul_of_dvd_left (dj j) _
-  let ell (i : I) := (X-C (BinaryIRSProfile.domain i))^3
-  have locD : ∀ i,C₀.eval (BinaryIRSProfile.domain i)≠0 := by
-    intro i h
-    obtain ⟨p,e⟩ := d2
-    exact regular i (by rw [e,eval_mul,h,zero_mul])
-  have locCop (i : I) : IsCoprime C₀ (ell i) := by
-    have c : IsCoprime (X-C (BinaryIRSProfile.domain i)) C₀ :=
-      (irreducible_X_sub_C _).coprime_iff_not_dvd.mpr (fun h => locD i (dvd_iff_isRoot.mp h))
-    exact c.symm.pow_right
-  have prodCop (s : Finset I) : IsCoprime C₀ (∏ i∈s,ell i) := by
-    induction s using Finset.induction_on with
-    | empty => rw [Finset.prod_empty]; exact isCoprime_one_right
-    | @insert i s h ih =>
-      rw [Finset.prod_insert h]
-      exact (locCop i).mul_right ih
-  have prodD : (∏ i∈D.Az,ell i)∣D.f1.eval D.P := by
-    apply Finset.prod_dvd_of_coprime
-    · intro i _ j _ diff
-      exact (Polynomial.isCoprime_X_sub_C_of_isUnit_sub
-        (isUnit_iff_ne_zero.mpr (sub_ne_zero.mpr (fun e => diff (BinaryIRSProfile.domain.injective e))))).pow
-    · intro i hi
-      simpa only [ell,uniform i] using D.pow_dvd_f1_eval_P i hi
-  have combined := (prodCop D.Az).mul_dvd dv prodD
-  have deg := natDegree_le_of_dvd combined D.f1_eval_P_ne_zero
-  have ne : (∏ i∈D.Az,ell i)≠0 := Finset.prod_ne_zero_iff.mpr (fun _ _ =>
-    pow_ne_zero _ (X_sub_C_ne_zero _))
-  rw [natDegree_mul (content_ne D) ne,natDegree_prod _ _ (fun _ _ => pow_ne_zero _ (X_sub_C_ne_zero _))] at deg
-  simp only [ell,natDegree_pow,natDegree_X_sub_C,mul_one,Finset.sum_const,nsmul_eq_mul,Nat.cast_id] at deg
-  have w := D.natDegree_f1_eval_P_le
-  norm_num [wY] at w
-  have h : 1479061≤ D.Az.card := le_trans (by decide : 1479061 ≤ B6407HybridP64.A) D.hAz_card
-  omega
 
-theorem content_degree (D : KerD45Data) (wf : D.W_F=5510000) (uniform : ∀ i,D.k i=2)
-    (regular : ∀ i,(D.gj 2).eval (BinaryIRSProfile.domain i)≠0) :
-    (spatialContent D).natDegree≤24243 := by
-  simpa [wf] using content_degree_general D uniform regular
 
 end ProximityPrize.SubmissionBinaryLower.B6407ExteriorNative
 end UnitOfExteriorNativeContent6407
@@ -117,8 +60,6 @@ local notation (priority := high) "X" => Polynomial.X
 
 noncomputable abbrev ι : K→+*L := algebraMap K L
 
-noncomputable def exteriorOrdinate {D : KerD45Data} (S : KerD45Syzygy D) (x : L) : L :=
-  (S.R.map ι).eval x/(((S.p.comp (X^2)).map ι).eval x)
 
 theorem syzygy_derivative {D : KerD45Data} (S : KerD45Syzygy D) (j : Fin 3) :
     (D.gj j*S.R).derivative=(S.p.comp (X^2))*((D.Pj j).comp (X^2)) := by
@@ -138,14 +79,6 @@ private theorem map_op (a κ J : K[X]) :
     (op a κ J).map ι=op (a.map ι) (κ.map ι) (J.map ι) := by
   simp only [op,Polynomial.map_add,Polynomial.map_mul,Polynomial.map_pow,←derivative_map,←hasseDeriv_map]
 
-theorem syzygy_no_joint_roots {D : KerD45Data} (S : KerD45Syzygy D) :
-    ∀ z : L,¬((S.p.map ι).eval z=0 ∧ (S.b.map ι).eval z=0 ∧ (S.c.map ι).eval z=0) := by
-  intro x hz
-  have dv (p : K[X]) (e : (p.map ι).eval x=0) : minpoly K x∣p := by
-    apply minpoly.dvd K x
-    simpa only [Polynomial.aeval_def,Polynomial.eval₂_eq_eval_map] using e
-  exact (minpoly.irreducible (Algebra.IsIntegral.isIntegral x)).not_isUnit
-    (S.hcop _ (dv S.p hz.1) (dv S.c hz.2.2) (dv S.b hz.2.1))
 
 private theorem gcd_of_joint_roots (a b : K[X]) (x : L)
     (ha : (a.map ι).eval x=0) (hb : (b.map ι).eval x=0) :
@@ -162,164 +95,12 @@ theorem map_locator_at (x : L) (outside : ∀ i : I,ι (BinaryIRSProfile.domain 
   simp only [Polynomial.map_sub,Polynomial.map_X,Polynomial.map_C,eval_sub,eval_X,eval_C]
   exact sub_ne_zero.mpr (Ne.symm (outside i))
 
-noncomputable abbrev pointFibre (Q : BiPoly L) (x : L) : L[X] :=
-  Q.map (evalRingHom x)
 
-theorem slope_at_point (D : KerD45Data) (x : L) :
-    pointFibre ((mapCPoly ι D.F).coeff 1) x=
-      C (((D.gj 2).map ι).eval x)*X^4+C (((D.gj 1).map ι).eval x)*X^2+
-        C (((D.gj 0).map ι).eval x) := by
-  simp only [pointFibre,mapCPoly,coe_mapRingHom,coeff_map]
-  have e : D.f1=D.F.coeff 1 := by unfold KerD45Data.f1; rfl
-  rw [←e,D.f1_eq_sum]
-  rw [Fin.sum_univ_three]
-  simp [Polynomial.map_add,Polynomial.map_mul,Polynomial.map_pow,Polynomial.map_C,Polynomial.map_X]
-  ring
 
-theorem f0_at_point (D : KerD45Data) (x y : L) :
-    (pointFibre ((mapCPoly ι D.F).coeff 0) x).eval y=
-      ∑ j : Fin 3,((((D.Pj j).comp (X^2)).map ι).eval x+
-        (((D.gj j).map ι).derivative.eval x)*y)*y^(2*j.val) := by
-  simp only [pointFibre,mapCPoly,coe_mapRingHom,coeff_map]
-  have e : D.f0=D.F.coeff 0 := by unfold KerD45Data.f0; rfl
-  rw [←e,D.f0_eq_sum,Polynomial.map_sum,Polynomial.map_sum,←coe_evalRingHom,map_sum]
-  apply Finset.sum_congr rfl
-  intro j _
-  simp only [Polynomial.map_add,Polynomial.map_mul,Polynomial.map_pow,Polynomial.map_C,Polynomial.map_X,
-    coe_mapRingHom,coe_evalRingHom,eval_C,eval_X,eval_mul,eval_add,eval_pow,
-    derivative_map,gj_derivative,pow_succ]
-  ring
 
-theorem common_exterior_points_band {D : KerD45Data} (S : KerD45Syzygy D)
-    (wf : D.W_F≤5511799) (uniform : ∀ i,D.k i=2)
-    (regular : ∀ i,(D.gj 2).eval (BinaryIRSProfile.domain i)≠0) :
-    ∃ E : Finset L,
-      (denominator (D.gj 2)).natDegree-((D.W_F-5242874)-(denominator (D.gj 2)).natDegree)/2-(spatialContent D).natDegree≤ E.card ∧
-      (∀ x∈E, (∀ i : I,ι (BinaryIRSProfile.domain i)≠x) ∧
-        ((pointFibre ((mapCPoly ι D.F).coeff 0) x).eval (exteriorOrdinate S x)=0) ∧
-        taylor (exteriorOrdinate S x) (pointFibre ((mapCPoly ι D.F).coeff 1) x)=
-          monomial 2 (((D.gj 1).map ι).eval x) ∧ ((D.gj 1).map ι).eval x≠0 ∧
-        ((S.p.comp (X^2)).map ι).eval x≠0 ∧ ((spatialContent D).map ι).eval x≠0) := by
-  let a := (D.gj 2).map ι
-  let b := (D.gj 1).map ι
-  let c := (D.gj 0).map ι
-  let δ := (S.p.comp (X^2)).map ι
-  let B := S.R.map ι
-  let M := Ndom.map ι
-  let C₀ := (spatialContent D).map ι
-  let d := (denominator (D.gj 2)).map ι
-  have ain := D.g2_ne_zero
-  have na : a≠0 := (Polynomial.map_ne_zero_iff ι.injective).mpr ain
-  have nc : C₀≠0 := (Polynomial.map_ne_zero_iff ι.injective).mpr (content_ne D)
-  obtain ⟨g,ng,gFlat,factor⟩ := denominator_factor (D.gj 2) ain
-  have nf : g.map ι≠0 := (Polynomial.map_ne_zero_iff ι.injective).mpr ng
-  have nd : d≠0 := (Polynomial.map_ne_zero_iff ι.injective).mpr
-    (denominator_nonzero_and_relation _ ain).1
-  have cp : IsCoprime d d.derivative := by
-    rw [show d.derivative=(derivative (denominator (D.gj 2))).map ι by rw [derivative_map]]
-    exact (reduced_coprime _ ain).map (mapRingHom ι)
-  have ff : g.map ι*d=a := by
-    change g.map ι*(denominator (D.gj 2)).map ι=(D.gj 2).map ι
-    rw [←Polynomial.map_mul,factor]
-  have gZ : (g.map ι).derivative=0 := by rw [derivative_map,gFlat,Polynomial.map_zero]
-  have ad : a.natDegree≤(D.W_F-5242874) := natDegree_map_le.trans (by simpa [wY] using D.natDegree_gj_le 2)
-  have cd : C₀.natDegree≤(spatialContent D).natDegree := natDegree_map_le
-  obtain ⟨E,size,selected⟩ := simple_roots_of_factorization a C₀ (g.map ι) d na nc nf nd gZ ff cp
-    (D.W_F-5242874) (spatialContent D).natDegree ad cd (IsAlgClosed.splits _)
-  have dt : d.natDegree=(denominator (D.gj 2)).natDegree := natDegree_map_eq_of_injective ι.injective _
-  rw [dt] at size
-  obtain ⟨κ,_,Oz⟩ := native_op_zero S wf uniform
-  have Oz' : op a (κ.map ι) (M*(b*B^2+c*δ^2))=0 := by
-    have e := congrArg (Polynomial.map ι) Oz
-    simpa only [map_op,Polynomial.map_add,Polynomial.map_mul,Polynomial.map_pow,Polynomial.map_zero] using e
-  have syz (j : Fin 3) : (((D.gj j).map ι)*B).derivative=δ*((D.Pj j).comp (X^2)).map ι := by
-    have e := congrArg (Polynomial.map ι) (syzygy_derivative S j)
-    simpa only [←derivative_map,Polynomial.map_mul] using e
-  refine ⟨E,size,?_⟩
-  intro x xE
-  obtain ⟨xa,xad,xc⟩ := selected x xE
-  have apart (i : I) : ι (BinaryIRSProfile.domain i)≠x := by
-    intro eq
-    rw [←eq] at xa
-    exact regular i (ι.injective (by simpa only [a,eval_map_apply,map_zero] using xa))
-  have xm : M.eval x≠0 := map_locator_at x apart
-  have off : ¬(b.eval x=0∧c.eval x=0) := by
-    intro h
-    have e := gcd_of_joint_roots (D.gj 1) (D.gj 0) x h.1 h.2
-    exact xc (gcd_of_joint_roots (D.gj 2) _ x xa e)
-  have pp : δ.eval x=0 → B.eval x=0 → B.derivative.eval x≠0 := by
-    have eqδ : δ=(S.p.map ι).comp (X^2) := by simp [δ,Polynomial.map_comp]
-    have eqB : B=(S.b.map ι).comp (X^2)+X*(S.c.map ι).comp (X^2) := by
-      simp [B,KerD45Syzygy.R,Polynomial.map_comp,Polynomial.map_add,Polynomial.map_mul]
-    rw [eqδ,eqB]
-    exact no_joint_syzygy_zero _ _ _ (syzygy_no_joint_roots S) x
-  have δn := denominator_nonzero_at_simple_root a b c δ B _ _ _ x xa xad off pp (syz 2) (syz 1) (syz 0)
-  obtain ⟨bn,root⟩ := exterior_quadratic a b c δ B M (κ.map ι) x Oz' xa xad xm δn off
-  let y := exteriorOrdinate S x
-  have ym : y=B.eval x/δ.eval x := rfl
-  have r : b.eval x*y^2+c.eval x=0 := root
-  have slopes : (∑ j : Fin 3,((D.gj j).map ι).eval x*y^(2*j.val))=0 := by
-    rw [Fin.sum_univ_three]
-    simp only [Fin.val_zero,Fin.val_one,Fin.val_two,mul_zero,pow_zero,mul_one,one_mul]
-    change c.eval x+b.eval x*y^2+a.eval x*y^4=0
-    rw [xa,zero_mul,add_zero,add_comm]
-    exact r
-  have f0 : (pointFibre ((mapCPoly ι D.F).coeff 0) x).eval y=0 := by
-    rw [f0_at_point]
-    exact exterior_slope_free (fun j => (D.gj j).map ι) (fun j => ((D.Pj j).comp (X^2)).map ι)
-      (fun j : Fin 3 => 2*j.val) δ B x δn syz slopes
-  refine ⟨apart,f0,?_,bn,δn,xc⟩
-  rw [slope_at_point]
-  change taylor y (C (a.eval x)*X^4+C (b.eval x)*X^2+C (c.eval x))=_
-  rw [xa,C_0,zero_mul,zero_add]
-  simp only [map_add,taylor_mul,taylor_C,taylor_X_pow]
-  rw [add_pow_char _ _ 2,mul_add,←map_pow,←C_mul,add_assoc,←map_add,r,map_zero,add_zero,
-    C_mul_X_pow_eq_monomial]
 
-theorem common_exterior_points_with_content {D : KerD45Data} (S : KerD45Syzygy D)
-    (wf : D.W_F=5510000) (uniform : ∀ i,D.k i=2)
-    (regular : ∀ i,(D.gj 2).eval (BinaryIRSProfile.domain i)≠0) :
-    ∃ E : Finset L,
-      (denominator (D.gj 2)).natDegree-(267126-(denominator (D.gj 2)).natDegree)/2-(spatialContent D).natDegree≤ E.card ∧
-      (∀ x∈E, (∀ i : I,ι (BinaryIRSProfile.domain i)≠x) ∧
-        ((pointFibre ((mapCPoly ι D.F).coeff 0) x).eval (exteriorOrdinate S x)=0) ∧
-        taylor (exteriorOrdinate S x) (pointFibre ((mapCPoly ι D.F).coeff 1) x)=
-          monomial 2 (((D.gj 1).map ι).eval x) ∧ ((D.gj 1).map ι).eval x≠0 ∧
-        ((S.p.comp (X^2)).map ι).eval x≠0 ∧ ((spatialContent D).map ι).eval x≠0) := by
-  have b := common_exterior_points_band S (show D.W_F≤5511799 by omega) uniform regular
-  simpa [wf] using b
 
-theorem common_exterior_points_with_unit {D : KerD45Data} (S : KerD45Syzygy D)
-    (wf : D.W_F=5510000) (uniform : ∀ i,D.k i=2)
-    (regular : ∀ i,(D.gj 2).eval (BinaryIRSProfile.domain i)≠0) :
-    ∃ E : Finset L,
-      (denominator (D.gj 2)).natDegree-(267126-(denominator (D.gj 2)).natDegree)/2-24243≤ E.card ∧
-      (∀ x∈E, (∀ i : I,ι (BinaryIRSProfile.domain i)≠x) ∧
-        ((pointFibre ((mapCPoly ι D.F).coeff 0) x).eval (exteriorOrdinate S x)=0) ∧
-        taylor (exteriorOrdinate S x) (pointFibre ((mapCPoly ι D.F).coeff 1) x)=
-          monomial 2 (((D.gj 1).map ι).eval x) ∧ ((D.gj 1).map ι).eval x≠0 ∧
-        ((S.p.comp (X^2)).map ι).eval x≠0) := by
-  obtain ⟨E,size,selected⟩ := common_exterior_points_with_content S wf uniform regular
-  have cd := content_degree D wf uniform regular
-  refine ⟨E,(Nat.sub_le_sub_left cd _).trans size,?_⟩
-  intro x hx
-  obtain ⟨apart,froot,quad,nz,dnz,_⟩ := selected x hx
-  exact ⟨apart,froot,quad,nz,dnz⟩
 
-theorem common_exterior_points {D : KerD45Data} (S : KerD45Syzygy D)
-    (wf : D.W_F=5510000) (uniform : ∀ i,D.k i=2)
-    (regular : ∀ i,(D.gj 2).eval (BinaryIRSProfile.domain i)≠0) :
-    ∃ E : Finset L,
-      (denominator (D.gj 2)).natDegree-(267126-(denominator (D.gj 2)).natDegree)/2-24243≤ E.card ∧
-      (∀ x∈E, (∀ i : I,ι (BinaryIRSProfile.domain i)≠x) ∧
-        ((pointFibre ((mapCPoly ι D.F).coeff 0) x).eval (exteriorOrdinate S x)=0) ∧
-        taylor (exteriorOrdinate S x) (pointFibre ((mapCPoly ι D.F).coeff 1) x)=
-          monomial 2 (((D.gj 1).map ι).eval x) ∧ ((D.gj 1).map ι).eval x≠0) := by
-  obtain ⟨E,size,selected⟩ := common_exterior_points_with_unit S wf uniform regular
-  refine ⟨E,size,?_⟩
-  intro x hx
-  obtain ⟨apart,froot,quad,nz,_⟩ := selected x hx
-  exact ⟨apart,froot,quad,nz⟩
 
 end ProximityPrize.SubmissionBinaryLower.B6407ExteriorNative
 end UnitOfExteriorNativePoints6407
@@ -385,15 +166,6 @@ theorem sat {n : ℕ} (big : 2< n) (x : Fin n → ℚ) (v : ℚ) (b : Box)
   all_goals simp only [extend,dite_eq_left big,dite_eq_left hlast,dite_eq_right (lt_irrefl n),one,two,one_mul,neg_one_mul]
   all_goals linarith
 
-theorem cell_sound {n : ℕ} (big : 2< n) (x : Fin n → ℚ) (v : ℚ) (b : Box)
-    (ub eq : Array SparseRow) (hu : ∀ r∈ub.toList,B6402Table4Common.RowValid n r ∧ B6402Table4Common.RowSatLe x r)
-    (he : ∀ r∈eq.toList,B6402Table4Common.RowValid n r ∧ B6402Table4Common.RowSatEq x r)
-    (inside : Contains b (x ⟨2,big⟩) (x ⟨n-1,by omega⟩) v)
-    (order : v≤ x ⟨2,big⟩) (degree : 2097152*v≤(x ⟨n-1,by omega⟩-5)*1048575+1) :
-    ∀ r∈(cell ub eq n b).toList,lhs r (extend x v)≤ r.bound := by
-  intro r hr
-  simp only [cell,Array.toList_append,List.toList_toArray,List.mem_append] at hr
-  exact hr.elim (baseRows_sound x v ub eq hu he r) (sat big x v b inside order degree r)
 
 end ProximityPrize.SubmissionBinaryLower.B6402PriceCells
 end UnitOfPriceCells
@@ -479,95 +251,10 @@ def target (p : Plan) (d : ℕ) (h : ℚ) : Row :=
 def holds (p : Plan) (d : ℕ) (h : ℚ) (x : Fin 23 → ℚ) : Prop :=
   B6402LinearCertificate.lhs (target p d h) x < (target p d h).bound
 
-theorem target_formula (p : Plan) (d : ℕ) (h : ℚ) (x : Fin 23 → ℚ) :
-    holds p d h x ↔
-      let t := (p.cap:ℚ)-p.s*h
-      let f k := weightedCost p d k t h/((p.m:ℚ)*p.m)
-      x 0*f 0+x 1*f 1+x 2*f 2+x 3*f 3-x 22*(slope p*(t+1))< B6402EndpointBudget.rhs p h := by
-  rw [holds,row_lhs]; simp [target]; constructor <;> intro h <;> linarith only [h]
 
-theorem interpolate_height (p : Plan) (d : ℕ) (h l u : ℚ) (x : Fin 23 → ℚ)
-    (hl : l≤ h) (hu : h≤ u) (L : holds p d l x) (U : holds p d u x) : holds p d h x := by
-  rw [target_formula] at L U ⊢
-  dsimp only at L U ⊢
-  by_cases eq : l=u
-  · have e : h=l := by linarith
-    exact e ▸ L
-  let t := (h-l)/(u-l)
-  have pos : 0< u-l := sub_pos.mpr (lt_of_le_of_ne (hl.trans hu) eq)
-  have ht : 0≤ t := div_nonneg (sub_nonneg.mpr hl) pos.le
-  have ht' : t≤1 := (div_le_one pos).mpr (by linarith)
-  have e : h=(1-t)*l+t*u := by dsimp [t]; field_simp; ring
-  let gain (v : ℚ) := let j := (p.cap:ℚ)-p.s*v
-    let g i := weightedCost p d i j v/((p.m:ℚ)*p.m)
-    B6402EndpointBudget.rhs p v-(x 0*g 0+x 1*g 1+x 2*g 2+x 3*g 3-x 22*(slope p*(j+1)))
-  have aff : gain h=(1-t)*gain l+t*gain u := by
-    rw [e]; unfold gain B6402EndpointBudget.rhs weightedCost; ring
-  have al : 0< gain l := sub_pos.mpr L
-  have au : 0< gain u := sub_pos.mpr U
-  apply sub_pos.mp
-  change 0< gain h
-  rw [aff]
-  by_cases z : t=0
-  · simpa [z] using al
-  · exact add_pos_of_nonneg_of_pos (mul_nonneg (sub_nonneg.mpr ht') al.le)
-      (mul_pos (lt_of_le_of_ne ht (Ne.symm z)) au)
 
-private theorem by_count {I : Type*} [Fintype I] (k : I → ℕ) (hk : ∀ i,k i≤3) (f : ℕ → ℤ) :
-    (∑ i,f (k i))=(count k 0:ℤ)*f 0+(count k 1:ℤ)*f 1+(count k 2:ℤ)*f 2+(count k 3:ℤ)*f 3 := by
-  classical
-  have each i : f (k i)= (if min (k i) 3=0 then f 0 else 0)+(if min (k i) 3=1 then f 1 else 0)+
-      (if min (k i) 3=2 then f 2 else 0)+(if min (k i) 3=3 then f 3 else 0) := by
-    have := hk i
-    rcases (show k i=0 ∨ k i=1 ∨ k i=2 ∨ k i=3 by omega) with e|e|e|e <;> simp [e]
-  simp only [each,Finset.sum_add_distrib]
-  simp [count,←Finset.sum_filter]
 
-private theorem scale_cost (n m : ℚ) (hn : 0< n) (hm : 0< m)
-    (a b c e f g i j tilt x l v K extra : ℚ)
-    (h : a/n*(f/m)+b/n*(g/m)+c/n*(i/m)+e/n*(j/m)-x*(tilt*K)<(v-tilt*l)*K+extra/(n*m)) :
-    a*f+b*g+c*i+e*j < (v+tilt*(x-l))*(n*m)*K+extra := by
-  have hp := mul_pos (sub_pos.mpr h) (mul_pos hn hm)
-  have eq : ((v-tilt*l)*K+extra/(n*m)-(a/n*(f/m)+b/n*(g/m)+c/n*(i/m)+e/n*(j/m)-x*(tilt*K)))*(n*m)
-      =(v+tilt*(x-l))*(n*m)*K+extra-(a*f+b*g+c*i+e*j) := by field_simp; ring
-  exact sub_pos.mp (eq ▸ hp)
 
-theorem weighted_paid {I : Type*} [Fintype I] (p : Plan) (d WF H T : ℕ)
-    (k : I → ℕ) (hk : ∀ i,k i≤3) (x : Fin 23 → ℚ) (counts : ∀ j : Fin 4,x ⟨j.val,by omega⟩=(count k j:ℚ)/N)
-    (hm : 0< p.m) (cap : T+p.s*H=p.cap) (ht : H≤ T) (hw : WF≤ p.W) (hhi : WF≤ p.WFhi)
-    (lower : p.lo≤ x 22) (upper : x 22≤ p.hi) (proper : p.lo< p.hi) (coord : x 22*wY≤ WF)
-    (ok : holds p d H x) :
-    (∑ i,fee (mult p.m d (k i)) p.s p.q T H (k i)) <
-      sourceSize wY p.W p.s p.q T-sourceSize wY (p.W-WF) (p.s-1) p.q (T-H) := by
-  let f j := fee (mult p.m d j) p.s p.q T H j
-  have hsum := by_count k hk f
-  have natcost (j : ℕ) : weightedCost p d j T H=(f j:ℚ) := by
-    dsimp [weightedCost,f]; rw [fee_formula _ _ _ _ _ _ ht]; push_cast; rfl
-  have tt : (p.cap:ℚ)-p.s*H=T := by
-    have he : (T:ℚ)+p.s*H=p.cap := by exact_mod_cast cap
-    linarith only [he]
-  have nn : (0:ℚ)< N := by decide
-  have mm : (0:ℚ)< p.m := by exact_mod_cast hm
-  have c0 : x 0=(count k 0:ℚ)/N := counts 0
-  have c1 : x 1=(count k 1:ℚ)/N := counts 1
-  have c2 : x 2=(count k 2:ℚ)/N := counts 2
-  have c3 : x 3=(count k 3:ℚ)/N := counts 3
-  rw [target_formula] at ok
-  dsimp only at ok c0 c1 c2 c3
-  unfold B6402EndpointBudget.rhs at ok
-  dsimp only at ok
-  rw [tt,natcost,natcost,natcost,natcost,c0,c1,c2,c3] at ok
-  have hs := scale_cost N ((p.m:ℚ)*p.m) nn (mul_pos mm mm) _ _ _ _ _ _ _ _ _ _ _ _ _ _ (by simpa only [mul_assoc] using ok)
-  have gap := gap_from_endpoints p.W WF p.m p.s hm hw p.lo p.hi (x 22) lower upper proper coord
-  have src := source_budget wY p.W WF p.WFhi p.s p.q T H (by decide) ht hhi _ gap
-  unfold secant at src
-  dsimp only at src
-  unfold B6402EndpointBudget.slope at hs
-  change (∑ i,f (k i))<_
-  rw [hsum]
-  apply (Int.cast_lt (R:=ℚ)).mp
-  push_cast
-  nlinarith only [hs,src]
 
 end ProximityPrize.SubmissionBinaryLower.BinaryWeightedMultiplicity
 end UnitOfWeightedEndpoint
@@ -860,120 +547,8 @@ def soundTicketFor (gapHi : ℕ) (t : Ticket) (q : ℕ) : Bool :=
 
 def soundTicket := soundTicketFor 62914
 
-theorem labels_of_ticket_band (gapLo gapHi budget : ℕ) {u₀ u₁ : I → K} {q : ℕ} (hq : q=1 ∨ q=2) (f : B6402HardFactor.Model u₀ u₁ q)
-    (x : Fin 23 → ℚ) (counts : ∀ j : Fin 4,x ⟨j.val,by omega⟩=(count f.k j:ℚ)/N)
-    (cval : x 22*wY=f.WF) (H : ℕ) (height : mixed q f.F=H)
-    (lowH : 5*q≤ H) (highH : H≤1902+q) (t : Ticket) (ticket : soundTicketBand gapLo gapHi budget t q=true)
-    (low : t.plan.lo≤ x 22) (high : x 22≤ t.plan.hi)
-    (L : holds t.plan t.d (5*q) x) (U : holds t.plan t.d ((1902:ℚ)+q) x)
-    (S : Finset K) (P : K → K[X]) (Az : K → Finset I)
-    (deg : ∀ z∈S,(P z).natDegree≤ wY) (atleast : ∀ z∈S,A≤(Az z).card)
-    (agree : ∀ z∈S,∀ i,i∈Az z ↔ (P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
-    (onF : ∀ z∈S,evalContact (evalZContact f.F z) (P z)=0)
-    (bad : ∀ z∈S,BadOn6407 u₀ u₁ (Az z))
-    (lower : ∀ z∈S,(gapLo:ℤ)≤(f.WF:ℤ)-(wY-1:ℕ)-∑ i∈Az z,charge (f.k i))
-    (upper : ∀ z∈S,(f.WF:ℤ)-(wY-1:ℕ)-(∑ i∈Az z,charge (f.k i))≤ gapHi) :
-    S.card≤ budget := by
-  classical
-  simp only [soundTicketBand,Bool.and_eq_true,decide_eq_true_eq] at ticket
-  obtain ⟨⟨qe,pm,dm,ps,span,wcap,wW,cap,load,wp,Bcap,dcap⟩,native⟩ := ticket
-  let p := t.plan
-  change t.d≤ p.m at dm
-  let T := p.cap-p.s*H
-  have wf : f.WF≤ p.WFhi := by
-    have e := (mul_le_mul_of_nonneg_right high (Nat.cast_nonneg wY)).trans wcap
-    rw [cval] at e
-    exact_mod_cast e
-  have hSH := Nat.mul_le_mul_left p.s highH
-  have hwmax : q*(p.W/(wY-1))≤ q*max (p.W/(wY-1)) (p.s+2*(p.m+2*t.d)) := Nat.mul_le_mul_left _ (le_max_left _ _)
-  have hlmax := Nat.mul_le_mul_left q (le_max_right (p.W/(wY-1)) (p.s+2*(p.m+2*t.d)))
-  change p.s*(1902+q)+(1902+q)+q*max (p.W/(wY-1)) (p.s+2*(p.m+2*t.d))≤ p.cap at cap
-  have tcap : T+p.s*H=p.cap := by dsimp [T]; omega
-  have ht : H≤ T := by omega
-  have gc : q*(p.W/(wY-1))≤ T-H+1 := by omega
-  have lc i : q*(p.s+2*mult p.m t.d (f.k i))≤ T-H+1 := by
-    have e : mult p.m t.d (f.k i)≤ p.m+2*t.d := by
-      unfold mult
-      have := Nat.mul_le_mul_right t.d (show 3-min (f.k i) 3≤3 by omega)
-      omega
-    have le := Nat.mul_le_mul_left q (by omega : p.s+2*mult p.m t.d (f.k i)≤ p.s+2*(p.m+2*t.d))
-    omega
-  have hk i := BinaryOrderCap.order_le_three (by decide) _ _ f.fc f.F f.eq f.irreducible f.slope f.degree (f.ord i)
-  have actual := interpolate_height p t.d H (5*q) (1902+q) x (by exact_mod_cast lowH) (by exact_mod_cast highH) L U
-  have paid := weighted_paid p t.d f.WF H T f.k hk x counts pm tcap ht (wf.trans wW) wf low high span cval.le actual
-  have weightLoad : (p.W:ℤ)<(2*(p.m:ℤ)+3*t.d)*A-t.d*((f.WF:ℤ)-(wY-1:ℕ)-(gapLo:ℤ)) := by
-    have sub : (f.WF:ℤ)-(wY-1:ℕ)-(gapLo:ℤ)≤(p.WFhi:ℤ)-(wY-1:ℕ)-(gapLo:ℤ) := by omega
-    exact load.trans_le (sub_le_sub_left (mul_le_mul_of_nonneg_left sub (Int.natCast_nonneg t.d)) _)
-  rw [show p.q=q from qe] at paid
-  obtain ⟨G,proper,gW,gT,line,each⟩ := resultant_for_slot (by decide : 1< wY) ps ht dm
-    BinaryIRSProfile.domain (linePow u₀ u₁ q) (B6407HybridP64.linePow_natDegree_le u₀ u₁ q) f.k
-    f.fc f.F f.eq f.fw height f.slope f.invariant f.irreducible f.lifted f.ord f.exactOrd gc lc paid
-    ((f.WF:ℤ)-(wY-1:ℕ)) (gapLo:ℤ) gapHi weightLoad
-  let R := resultant f.F G 1 p.s
-  have original := weightedSupportDegree_resultant_le f.F G wY f.WF p.W 1 p.s f.fw.le gW (by simpa using f.lower)
-  have before : weightedSupportDegree R wY≤ p.W+p.s*(f.WF-(wY-1)) := by simpa [R] using original
-  have room : weightedSupportDegree R wY≤ t.WP :=
-    before.trans ((Nat.add_le_add_left (Nat.mul_le_mul_left _ (Nat.sub_le_sub_right wf _)) _).trans wp)
-  have rb : R.natDegree≤ t.B := by
-    have e := coeffWeight_le_of_ne R wY R.natDegree (by rw [coeff_natDegree]; exact leadingCoeff_ne_zero.mpr proper)
-    apply le_trans _ Bcap
-    apply (Nat.le_div_iff_mul_le (by decide : 0< wY)).mpr
-    rw [Nat.mul_comm R.natDegree]; omega
-  have seedcap j a : ((R.coeff j).coeff a).natDegree≤ p.cap := by
-    by_cases zero : (R.coeff j).coeff a=0
-    · simp [zero]
-    have ne := coeff_natDegree (p:=(R.coeff j).coeff a)
-    have hh := B6402RegularSystem.resultant_weight f.F G q H T p.s height.le gT a j ((R.coeff j).coeff a).natDegree
-      (by change ((R.coeff j).coeff a).coeff ((R.coeff j).coeff a).natDegree≠0; rw [ne]; exact leadingCoeff_ne_zero.mpr zero)
-    simp only [zero_mul,zero_add,one_mul] at hh
-    omega
-  have outputs z (hz : z∈S) := each z (P z) (Az z) (deg z hz) (atleast z hz)
-    (fun i h => by simpa only [B6407HybridP64.eval_linePow] using (agree z hz i).mp h) (onF z hz) (lower z hz) (upper z hz)
-  apply (Nat.cast_le (α:=ℚ)).mp
-  apply B6407CapSound.priced_labels u₀ u₁ (p.m-t.d) t.B p.cap t.WP t.D q budget t.witness hq native R proper
-    room rb seedcap S P Az deg (fun z hz => (outputs z hz).1) atleast agree bad
-  intro z hz
-  have hh := (outputs z hz).2
-  have be := Int.ofNat_le.mpr before
-  push_cast [Nat.cast_sub f.lower] at be
-  have hd := Int.ofNat_le.mpr dcap
-  push_cast at hd
-  change (weightedSupportDegree R wY:ℤ) - _ + _ ≤ _
-  nlinarith only [hh,be,hd]
 
-theorem labels_of_ticket_for (gapHi : ℕ) {u₀ u₁ : I → K} {q : ℕ} (hq : q=1 ∨ q=2) (f : B6402HardFactor.Model u₀ u₁ q)
-    (x : Fin 23 → ℚ) (counts : ∀ j : Fin 4,x ⟨j.val,by omega⟩=(count f.k j:ℚ)/N)
-    (cval : x 22*wY=f.WF) (H : ℕ) (height : mixed q f.F=H)
-    (lowH : 5*q≤ H) (highH : H≤1902+q) (t : Ticket) (ticket : soundTicketFor gapHi t q=true)
-    (low : t.plan.lo≤ x 22) (high : x 22≤ t.plan.hi)
-    (L : holds t.plan t.d (5*q) x) (U : holds t.plan t.d ((1902:ℚ)+q) x)
-    (S : Finset K) (P : K → K[X]) (Az : K → Finset I)
-    (deg : ∀ z∈S,(P z).natDegree≤ wY) (atleast : ∀ z∈S,A≤(Az z).card)
-    (agree : ∀ z∈S,∀ i,i∈Az z ↔ (P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
-    (onF : ∀ z∈S,evalContact (evalZContact f.F z) (P z)=0)
-    (bad : ∀ z∈S,BadOn6407 u₀ u₁ (Az z))
-    (lower : ∀ z∈S,20972≤(f.WF:ℤ)-(wY-1:ℕ)-∑ i∈Az z,charge (f.k i))
-    (upper : ∀ z∈S,(f.WF:ℤ)-(wY-1:ℕ)-(∑ i∈Az z,charge (f.k i))≤ gapHi) :
-    S.card≤ slotBudget q :=
-  labels_of_ticket_band 20972 gapHi (slotBudget q) hq f x counts cval H height lowH highH t ticket
-    low high L U S P Az deg atleast agree onF bad lower upper
 
-theorem labels_of_ticket {u₀ u₁ : I → K} {q : ℕ} (hq : q=1 ∨ q=2) (f : B6402HardFactor.Model u₀ u₁ q)
-    (x : Fin 23 → ℚ) (counts : ∀ j : Fin 4,x ⟨j.val,by omega⟩=(count f.k j:ℚ)/N)
-    (cval : x 22*wY=f.WF) (H : ℕ) (height : mixed q f.F=H)
-    (lowH : 5*q≤ H) (highH : H≤1902+q) (t : Ticket) (ticket : soundTicket t q=true)
-    (low : t.plan.lo≤ x 22) (high : x 22≤ t.plan.hi)
-    (L : holds t.plan t.d (5*q) x) (U : holds t.plan t.d ((1902:ℚ)+q) x)
-    (S : Finset K) (P : K → K[X]) (Az : K → Finset I)
-    (deg : ∀ z∈S,(P z).natDegree≤ wY) (atleast : ∀ z∈S,A≤(Az z).card)
-    (agree : ∀ z∈S,∀ i,i∈Az z ↔ (P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
-    (onF : ∀ z∈S,evalContact (evalZContact f.F z) (P z)=0)
-    (bad : ∀ z∈S,BadOn6407 u₀ u₁ (Az z))
-    (lower : ∀ z∈S,20972≤(f.WF:ℤ)-(wY-1:ℕ)-∑ i∈Az z,charge (f.k i))
-    (upper : ∀ z∈S,(f.WF:ℤ)-(wY-1:ℕ)-(∑ i∈Az z,charge (f.k i))≤62914) :
-    S.card≤ slotBudget q :=
-  labels_of_ticket_for 62914 hq f x counts cval H height lowH highH t ticket low high L U S P Az
-    deg atleast agree onF bad lower upper
 
 end ProximityPrize.SubmissionBinaryLower.BinaryWeightedMultiplicity
 end UnitOfWeightedSlot
@@ -1033,8 +608,6 @@ theorem funded_leaf (t : Ticket) (q : ℕ) (valid : soundTicket t q=true)
   have supplied := slab_valid x t.plan.lo t.plan.hi rows zero low high
   exact ⟨t,valid,low,high,sound _ _ _ true lc x nn supplied,sound _ _ _ true uc x nn supplied⟩
 
-theorem checked_as (src : Array Row) (ws : Weights) {actual literal : Row} (eq : actual=literal)
-    (proof : certifies 23 src ws literal true=true) : certifies 23 src ws actual true=true := eq ▸ proof
 
 end ProximityPrize.SubmissionBinaryLower.BinaryRowFive
 
@@ -1056,25 +629,14 @@ def profileBase : Array Row := #[
   ⟨[(5,-1),(6,1),(7,3),(8,5),(22,-1048575/2097152)],-1069546/2097152⟩,
   ⟨[(0,1),(1,1),(2,1),(3,1)],1⟩, ⟨[(0,-1),(1,-1),(2,-1),(3,-1)],-1⟩]
 
-def profileBase2 : Array Row := #[
-  ⟨[(0,-1),(5,1)],0⟩, ⟨[(1,-1),(6,1)],0⟩, ⟨[(2,-1),(7,1)],0⟩, ⟨[(3,-1),(8,1)],0⟩,
-  ⟨[(5,-1),(6,-1),(7,-1),(8,-1)],-1482269/2097152⟩,
-  ⟨[(5,-1),(6,1),(7,3),(8,5),(22,-1048575/2097152)],-1075574/2097152⟩,
-  ⟨[(0,1),(1,1),(2,1),(3,1)],1⟩, ⟨[(0,-1),(1,-1),(2,-1),(3,-1)],-1⟩]
 
 def slab (lo hi : ℚ) : Array Row :=
   profileBase ++ #[⟨[(22,-1)],-lo⟩, ⟨[(22,1)],hi⟩]
 
-def slab1b (lo hi : ℚ) : Array Row :=
-  profileBase ++ #[⟨[(22,-1)],-lo⟩, ⟨[(22,1)],hi⟩, ⟨[(0,-1),(1,-1)],-2/5⟩]
 
-def slab2 (lo hi : ℚ) : Array Row :=
-  profileBase2 ++ #[⟨[(22,-1)],-lo⟩, ⟨[(22,1)],hi⟩]
 
 def maxGap (p : Plan) : ℕ := p.WFhi - 1048574 + 2097152
 
-def band1Budget (q : ℕ) : ℕ := q * 1000000000000000000
-def band2Budget (q : ℕ) : ℕ := q * 1100000000000000000
 
 def Funded (q : ℕ) (x : Fin 23 → ℚ) := ∃ t : Ticket, soundTicketFor (maxGap t.plan) t q=true ∧
   t.plan.lo≤ x 22 ∧ x 22≤ t.plan.hi ∧ holds t.plan t.d (5*q) x ∧ holds t.plan t.d ((1902:ℚ)+q) x
@@ -1104,86 +666,16 @@ theorem funded_leaf (t : Ticket) (q : ℕ) (valid : soundTicketFor (maxGap t.pla
       rcases h with rfl | rfl <;> rw [row_lhs] <;> norm_num <;> linarith
   exact ⟨t,valid,low,high,sound _ _ _ true lc x nn supplied,sound _ _ _ true uc x nn supplied⟩
 
-def Funded1 (q : ℕ) (x : Fin 23 → ℚ) := ∃ t : Ticket, soundTicketBand 20972 26999 (band1Budget q) t q=true ∧
-  t.plan.lo≤ x 22 ∧ x 22≤ t.plan.hi ∧ holds t.plan t.d (5*q) x ∧ holds t.plan t.d ((1902:ℚ)+q) x
 
-def Covers1a (q : ℕ) (l u : ℚ) : Prop := ∀ (x : Fin 23 → ℚ), (∀ i,0≤ x i) →
-  (∀ r∈profileBase.toList,lhs r x≤ r.bound) → l≤ x 22 → x 22≤ u → Funded1 q x
 
-theorem join1a {q : ℕ} {l pivot u : ℚ} (left : Covers1a q l pivot) (right : Covers1a q pivot u) :
-    Covers1a q l u := by
-  intro x nn rows low high
-  rcases le_total (x 22) pivot with middle | middle
-  · exact left x nn rows low middle
-  · exact right x nn rows middle high
 
-theorem funded_leaf1a (t : Ticket) (q : ℕ) (valid : soundTicketBand 20972 26999 (band1Budget q) t q=true)
-    (lw uw : Weights)
-    (lc : certifies 23 (slab t.plan.lo t.plan.hi) lw (target t.plan t.d (5*q)) true=true)
-    (uc : certifies 23 (slab t.plan.lo t.plan.hi) uw (target t.plan t.d ((1902:ℚ)+q)) true=true) :
-    Covers1a q t.plan.lo t.plan.hi := by
-  intro x nn rows low high
-  have supplied (r : Row) (hr : r ∈ (slab t.plan.lo t.plan.hi).toList) : lhs r x≤ r.bound := by
-    simp only [slab,Array.toList_append,List.mem_append] at hr
-    rcases hr with h | h
-    · exact rows r h
-    · change r∈[_,_] at h
-      simp only [List.mem_cons,List.mem_nil_iff,or_false] at h
-      rcases h with rfl | rfl <;> rw [row_lhs] <;> norm_num <;> linarith
-  exact ⟨t,valid,low,high,sound _ _ _ true lc x nn supplied,sound _ _ _ true uc x nn supplied⟩
 
-def Covers1b (q : ℕ) (l u : ℚ) : Prop := ∀ (x : Fin 23 → ℚ), (∀ i,0≤ x i) →
-  (∀ r∈profileBase.toList,lhs r x≤ r.bound) → 2/5≤ x 0+x 1 → l≤ x 22 → x 22≤ u → Funded1 q x
 
-theorem join1b {q : ℕ} {l pivot u : ℚ} (left : Covers1b q l pivot) (right : Covers1b q pivot u) :
-    Covers1b q l u := by
-  intro x nn rows dense low high
-  rcases le_total (x 22) pivot with middle | middle
-  · exact left x nn rows dense low middle
-  · exact right x nn rows dense middle high
 
-theorem funded_leaf1b (t : Ticket) (q : ℕ) (valid : soundTicketBand 20972 26999 (band1Budget q) t q=true)
-    (lw uw : Weights)
-    (lc : certifies 23 (slab1b t.plan.lo t.plan.hi) lw (target t.plan t.d (5*q)) true=true)
-    (uc : certifies 23 (slab1b t.plan.lo t.plan.hi) uw (target t.plan t.d ((1902:ℚ)+q)) true=true) :
-    Covers1b q t.plan.lo t.plan.hi := by
-  intro x nn rows dense low high
-  have supplied (r : Row) (hr : r ∈ (slab1b t.plan.lo t.plan.hi).toList) : lhs r x≤ r.bound := by
-    simp only [slab1b,Array.toList_append,List.mem_append] at hr
-    rcases hr with h | h
-    · exact rows r h
-    · change r∈[_,_,_] at h
-      simp only [List.mem_cons,List.mem_nil_iff,or_false] at h
-      rcases h with rfl | rfl | rfl <;> rw [row_lhs] <;> norm_num <;> linarith
-  exact ⟨t,valid,low,high,sound _ _ _ true lc x nn supplied,sound _ _ _ true uc x nn supplied⟩
 
-def Funded2 (q : ℕ) (x : Fin 23 → ℚ) := ∃ t : Ticket, soundTicketBand 27000 (maxGap t.plan) (band2Budget q) t q=true ∧
-  t.plan.lo≤ x 22 ∧ x 22≤ t.plan.hi ∧ holds t.plan t.d (5*q) x ∧ holds t.plan t.d ((1902:ℚ)+q) x
 
-def Covers2 (q : ℕ) (l u : ℚ) : Prop := ∀ (x : Fin 23 → ℚ), (∀ i,0≤ x i) →
-  (∀ r∈profileBase2.toList,lhs r x≤ r.bound) → l≤ x 22 → x 22≤ u → Funded2 q x
 
-theorem join2 {q : ℕ} {l pivot u : ℚ} (left : Covers2 q l pivot) (right : Covers2 q pivot u) :
-    Covers2 q l u := by
-  intro x nn rows low high
-  rcases le_total (x 22) pivot with middle | middle
-  · exact left x nn rows low middle
-  · exact right x nn rows middle high
 
-theorem funded_leaf2 (t : Ticket) (q : ℕ) (valid : soundTicketBand 27000 (maxGap t.plan) (band2Budget q) t q=true)
-    (lw uw : Weights)
-    (lc : certifies 23 (slab2 t.plan.lo t.plan.hi) lw (target t.plan t.d (5*q)) true=true)
-    (uc : certifies 23 (slab2 t.plan.lo t.plan.hi) uw (target t.plan t.d ((1902:ℚ)+q)) true=true) :
-    Covers2 q t.plan.lo t.plan.hi := by
-  intro x nn rows low high
-  have supplied (r : Row) (hr : r ∈ (slab2 t.plan.lo t.plan.hi).toList) : lhs r x≤ r.bound := by
-    simp only [slab2,Array.toList_append,List.mem_append] at hr
-    rcases hr with h | h
-    · exact rows r h
-    · change r∈[_,_] at h
-      simp only [List.mem_cons,List.mem_nil_iff,or_false] at h
-      rcases h with rfl | rfl <;> rw [row_lhs] <;> norm_num <;> linarith
-  exact ⟨t,valid,low,high,sound _ _ _ true lc x nn supplied,sound _ _ _ true uc x nn supplied⟩
 
 end ProximityPrize.SubmissionBinaryLower.BinaryLargeGap
 
@@ -1242,14 +734,6 @@ def profileOf (sites fitted : ℕ → ℕ) (W : ℕ) (j : Fin 23) : ℚ :=
 noncomputable def profile (k : I → ℕ) (S : Finset I) (W : ℕ) : Fin 23 → ℚ :=
   profileOf (count k) (fittedCount k S) W
 
-theorem worst_gap (k : I → ℕ) (S : Finset I) (W : ℕ) (lo : wY-1≤ W) :
-    (W:ℤ)-(wY-1:ℕ)-∑ i∈S,charge (k i) ≤ (W-(wY-1)+N:ℕ) := by
-  have each (i : I) (_ : i∈S) : (-1:ℤ)≤ charge (k i) := by unfold charge; omega
-  have sum := Finset.sum_le_sum each
-  have card : S.card≤ N := index_card ▸ Finset.card_le_univ S
-  simp only [Finset.sum_const,nsmul_eq_mul,mul_neg,mul_one] at sum
-  push_cast [Nat.cast_sub lo]
-  omega
 
 
 end ProximityPrize.SubmissionBinaryLower.BinaryLargeGap
@@ -1277,8 +761,6 @@ local notation "I" => BinaryIRSProfile.Index
 noncomputable def density (k : I → ℕ) (U : Finset I) : ℤ :=
   (fittedCount k U 1:ℤ)+2*fittedCount k U 2+4*fittedCount k U 3+count k 2+2*count k 3
 
-def Mild (k : I → ℕ) (U : Finset I) (WF : ℕ) : Prop :=
-  density k U ≤ 2*(WF:ℤ)-6*wY+2
 
 /-- The four rows actually used by the four endpoint duals. -/
 def source : Array Row := #[
@@ -1287,39 +769,7 @@ def source : Array Row := #[
   ⟨[(5,1),(6,-1),(7,-3),(8,-5),(22,1048575/2097152)],1069545/2097152⟩,
   ⟨[(6,1),(7,2),(8,4),(2,1),(3,2),(22,-2097150/2097152)],-6291448/2097152⟩]
 
-private theorem row_sound (s a : ℕ → ℕ) (W : ℕ)
-    (mass : (2097152:ℚ)=(s 0:ℚ)+s 1+s 2+s 3)
-    (bound : (W:ℚ)/1048575≤28/5)
-    (gap : (W:ℚ)-1048574-(-(a 0:ℚ)+a 1+3*a 2+5*a 3)≤20971)
-    (small : (a 1:ℚ)+2*a 2+4*a 3+s 2+2*s 3≤2*(W:ℚ)-6291448) :
-    ∀ r∈source.toList,lhs r (profileOf s a W)≤ r.bound := by
-  intro r hr
-  change r∈[_,_,_,_] at hr
-  simp only [List.mem_cons,List.mem_nil_iff,or_false] at hr
-  rcases hr with rfl | rfl | rfl | rfl <;>
-    rw [row_lhs] <;> norm_num [profileOf,N,wY] <;> linarith only [mass,bound,gap,small]
 
-theorem valid_rows (k : I → ℕ) (U : Finset I) (W : ℕ)
-    (bound : (W:ℚ)/wY≤28/5) (mild : Mild k U W)
-    (gap : (W:ℤ)-(wY-1:ℕ)-∑ i∈U,charge (k i)≤20971) :
-    ∀ r∈source.toList,lhs r (profile k U W)≤ r.bound := by
-  have mass : (N:ℤ)=(count k 0:ℤ)+count k 1+count k 2+count k 3 := by
-    have e := weighted_partition k Finset.univ (fun _ => 1)
-    simp only [Finset.sum_const,Finset.card_univ,index_card,nsmul_eq_mul,mul_one] at e
-    exact e
-  have sum : (∑ i∈U,charge (k i))=-(fittedCount k U 0:ℤ)+fittedCount k U 1+
-      3*fittedCount k U 2+5*fittedCount k U 3 := by
-    simpa [charge,mul_comm] using weighted_partition k U (fun j => 2*(j:ℤ)-1)
-  rw [sum] at gap
-  apply row_sound (count k) (fittedCount k U) W
-  · change (2097152:ℤ)=_ at mass
-    exact_mod_cast mass
-  · exact bound
-  · change _-1048574-_≤_ at gap
-    exact_mod_cast gap
-  · unfold Mild density at mild
-    rw [show 2*(W:ℤ)-6*wY+2=2*(W:ℤ)-6291448 by norm_num [wY] <;> ring] at mild
-    exact_mod_cast mild
 
 structure Suitable (q : ℕ) (t : Ticket) : Prop where
   sound : soundTicketFor 20971 t q=true

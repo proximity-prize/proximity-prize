@@ -42,50 +42,8 @@ theorem slope_resultant_translation {R : Type*} [CommRing R] (f g : R[X]) (a : R
 
 variable {K : Type*} [Field K] [CharP K 2]
 
-private noncomputable abbrev spatialMap : K[X]→+*RatFunc K := algebraMap K[X] (RatFunc K)
 
-noncomputable def shearOffset (a : K[X]) : (RatFunc K)[X] :=
-  C (spatialMap a.derivative / spatialMap a)*X
 
-/-- The top cancellation in the slope-free coefficient of the transformed
-factor. The quotient is taken in the spatial fraction field. -/
-theorem slope_free_cap (f h : BiPoly K)
-    (fdeg : f.natDegree≤5) (hdeg : h.natDegree=4)
-    (lead : f.coeff 5=(h.coeff 4).derivative) :
-    (f.map spatialMap + shearOffset (h.coeff 4)*h.map spatialMap).natDegree≤4 := by
-  let a := h.coeff 4
-  let B : RatFunc K := spatialMap a.derivative / spatialMap a
-  let g := h.map (spatialMap (K:=K))
-  have hn : h≠0 := by intro z; simp [z] at hdeg
-  have an : a≠0 := by
-    dsimp only [a]
-    rw [←hdeg,coeff_natDegree]
-    exact leadingCoeff_ne_zero.mpr hn
-  have ae : spatialMap a≠0 := by
-    intro z
-    exact an ((IsFractionRing.injective K[X] (RatFunc K)) (z.trans (map_zero _).symm))
-  have capg : g.natDegree≤4 := natDegree_map_le.trans hdeg.le
-  have shape : shearOffset a*g=(C B*g)*X := by unfold shearOffset; dsimp only [B]; ring
-  have deg : (f.map spatialMap + shearOffset a*g).natDegree≤5 := by
-    rw [shape]
-    apply (natDegree_add_le _ _).trans
-    apply max_le (natDegree_map_le.trans fdeg)
-    apply natDegree_mul_le.trans
-    have e : (C B*g).natDegree≤4 := natDegree_C_mul_le _ _ |>.trans capg
-    have x : (X : (RatFunc K)[X]).natDegree≤1 := natDegree_X_le
-    omega
-  change (f.map spatialMap + shearOffset a*g).natDegree≤4
-  apply natDegree_le_iff_coeff_eq_zero.mpr
-  intro j hj
-  rcases eq_or_ne j 5 with rfl|ne
-  · rw [shape,coeff_add,coeff_map,show (5:ℕ)=4+1 by decide,coeff_mul_X,coeff_C_mul]
-    change spatialMap (f.coeff 5) + B*(g.coeff 4)=0
-    have cg : g.coeff 4=spatialMap a := coeff_map _ _
-    rw [cg,lead]
-    have cancel : B*spatialMap a=spatialMap a.derivative := div_mul_cancel₀ _ ae
-    rw [cancel]
-    exact CharTwo.add_self_eq_zero _
-  · exact coeff_eq_zero_of_natDegree_lt (deg.trans_lt (by omega))
 
 
 end ProximityPrize.SubmissionBinaryLower.B6407ShearOrdinate
@@ -105,35 +63,9 @@ set_option maxHeartbeats 1200000
 local notation (priority := high) "X" => Polynomial.X
 variable {K : Type*} [Field K]
 
-/-- The integral pullback obtained by substituting (Y\mapsto aY)
-and (R\mapsto aR+a'Y). -/
-noncomputable def pullback (a : K[X]) : ContactPoly K →+* ContactPoly K :=
-  (compRingHom (C (C a)*X+C (C a.derivative*X))).comp
-    (mapRingHom (compRingHom (C a*X)))
 
-private theorem comp_inj {R : Type*} [CommRing R] [IsDomain R] (p : R[X])
-    (hn : p.coeff 1≠0) : Function.Injective (compRingHom p) := by
-  apply (injective_iff_map_eq_zero (compRingHom p)).mpr
-  intro f zero
-  change f.comp p=0 at zero
-  rcases comp_eq_zero_iff.mp zero with z | ⟨_,e⟩
-  · exact z
-  · exact False.elim (hn (by rw [e,coeff_C_of_ne_zero (by decide)]))
 
-private theorem affine_inj {R : Type*} [CommRing R] [IsDomain R] (a b : R)
-    (an : a≠0) : Function.Injective (compRingHom (C a*X+C b)) :=
-  comp_inj _ (by simp [coeff_add,coeff_C_mul,coeff_X,coeff_C_of_ne_zero (by decide : (1:ℕ)≠0),an])
 
-theorem injective_pullback (a : K[X]) (an : a≠0) : Function.Injective (pullback a) := by
-  have sy : Function.Injective (compRingHom (C a*X)) := by
-    simpa only [map_zero,add_zero] using affine_inj a 0 an
-  have sr := affine_inj (C a : BiPoly K) (C a.derivative*X : BiPoly K) (C_ne_zero.mpr an)
-  intro f g eq
-  have eq' :
-      (f.map (compRingHom (C a*X))).comp (C (C a)*X+C (C a.derivative*X)) =
-      (g.map (compRingHom (C a*X))).comp (C (C a)*X+C (C a.derivative*X)) := eq
-  have same : f.map (compRingHom (C a*X)) = g.map (compRingHom (C a*X)) := sr eq'
-  exact Polynomial.map_injective _ sy same
 
 
 
@@ -153,25 +85,7 @@ set_option maxHeartbeats 900000
 local notation (priority := high) "X" => Polynomial.X
 variable {K : Type*} [Field K]
 
-theorem add_weight (w B : ℕ) (F G : ContactPoly K)
-    (hf : wdeg w F≤ B) (hg : wdeg w G≤ B) : wdeg w (F+G)≤ B := by
-  rw [wdeg_le_iff] at hf hg ⊢
-  intro k j i ne
-  simp only [coeff_add] at ne
-  by_cases z : ((F.coeff k).coeff j).coeff i=0
-  · rw [z,zero_add] at ne
-    exact hg k j i ne
-  · exact hf k j i z
 
-theorem sum_weight {I : Type*} (w B : ℕ) (S : Finset I) (F : I→ ContactPoly K)
-    (h : ∀ i∈S,wdeg w (F i)≤ B) : wdeg w (∑ i∈S,F i)≤ B := by
-  classical
-  induction S using Finset.induction_on with
-  | empty => simp [wdeg]
-  | insert i S hi ih =>
-    rw [Finset.sum_insert hi]
-    exact add_weight w B _ _ (h i (Finset.mem_insert_self _ _))
-      (ih fun j hj => h j (Finset.mem_insert_of_mem hj))
 
 theorem mul_weight (w : ℕ) (F G : ContactPoly K) :
     wdeg w (F*G)≤ wdeg w F+wdeg w G := by
@@ -189,74 +103,12 @@ theorem pow_weight (w : ℕ) (F : ContactPoly K) (n : ℕ) :
     rw [pow_succ,Nat.succ_mul]
     exact (mul_weight _ _ _).trans (Nat.add_le_add_right ih _)
 
-theorem const_weight (w : ℕ) (p : K[X]) : wdeg w (C (C p) : ContactPoly K)≤ p.natDegree := by
-  rw [wdeg_le_iff]
-  intro k j i ne
-  by_cases hk : k=0
-  · subst k
-    by_cases hj : j=0
-    · subst j
-      simp only [coeff_C_zero] at ne
-      simpa using le_natDegree_of_ne_zero ne
-    · exact False.elim (ne (by simp [coeff_C_of_ne_zero hj]))
-  · exact False.elim (ne (by simp [coeff_C_of_ne_zero hk]))
 
-theorem pb_spatial (a p : K[X]) : pullback a (C (C p))=C (C p) := by
-  simp [pullback]
 
-theorem pb_y (a : K[X]) : pullback a cY=C (C a)*cY := by
-  simp [pullback,cY,Polynomial.map_mul,Polynomial.map_C]
 
-theorem pb_r (a : K[X]) : pullback a cR=C (C a)*cR+C (C a.derivative)*cY := by
-  simp [pullback,cY,cR,map_mul]
 
-theorem y_weight (w : ℕ) : wdeg w (cY : ContactPoly K)≤ w := by
-  simp [wdeg,cY,coeff_one]
 
-theorem r_weight (w : ℕ) : wdeg w (cR : ContactPoly K)≤ w-1 := by
-  simp [wdeg,cR,coeff_one]
 
-theorem weight_pullback (w : ℕ) (hw : 1≤ w) (a : K[X]) (G : ContactPoly K) :
-    wdeg w (pullback a G)≤ wdeg (w+a.natDegree) G := by
-  let t := a.natDegree
-  let B := wdeg (w+t) G
-  have hy : wdeg w (pullback a cY)≤ w+t := by
-    rw [pb_y]
-    exact (mul_weight _ _ _).trans (by have c := const_weight w a; have y := y_weight (K:=K) w; omega)
-  have hr : wdeg w (pullback a cR)≤ w+t-1 := by
-    rw [pb_r]
-    apply add_weight
-    · exact (mul_weight _ _ _).trans (by have c := const_weight w a; have y := r_weight (K:=K) w; omega)
-    · by_cases hd : a.derivative=0
-      · simp [hd,wdeg]
-      · have pos : t≠0 := fun e => hd (derivative_of_natDegree_zero e)
-        exact (mul_weight _ _ _).trans (by
-          have c := const_weight w a.derivative
-          have y := y_weight (K:=K) w
-          have d := natDegree_derivative_le a
-          change a.derivative.natDegree≤ t-1 at d
-          omega)
-  have base := (wdeg_le_iff (w+t) B G).mp le_rfl
-  change wdeg w (pullback a G)≤ B
-  rw [G.as_sum_support_C_mul_X_pow,map_sum]
-  apply sum_weight
-  intro k hk
-  have ex : C (G.coeff k)=∑ j∈(G.coeff k).support,
-      (C (C ((G.coeff k).coeff j)) : ContactPoly K)*cY^j := by
-    nth_rw 1 [(G.coeff k).as_sum_support_C_mul_X_pow]
-    simp only [map_sum,map_mul,map_pow,cY]
-  rw [ex,Finset.sum_mul,map_sum]
-  apply sum_weight
-  intro j hj
-  let p := (G.coeff k).coeff j
-  have pn : p≠0 := mem_support_iff.mp hj
-  have bound : p.natDegree+j*(w+t)+k*(w+t-1)≤ B :=
-    base k j _ (leadingCoeff_ne_zero.mpr pn)
-  simp only [map_mul,map_pow,pb_spatial]
-  have hp := const_weight w p
-  have y := (pow_weight w (pullback a cY) j).trans (Nat.mul_le_mul_left j hy)
-  have r := (pow_weight w (pullback a cR) k).trans (Nat.mul_le_mul_left k hr)
-  exact (mul_weight _ _ _).trans ((Nat.add_le_add ((mul_weight _ _ _).trans (Nat.add_le_add hp y)) r).trans bound)
 
 end ProximityPrize.SubmissionBinaryLower.B6407ScaledShearPullback
 
@@ -273,56 +125,7 @@ set_option maxHeartbeats 900000
 local notation (priority := high) "X" => Polynomial.X
 variable {K : Type*} [Field K] [CharP K 2]
 
-theorem contact_spatial (p : K[X]) :
-    contactDeriv (C (C p) : ContactPoly K)=C (C p.derivative) := by
-  apply Polynomial.ext
-  intro k
-  apply Polynomial.ext
-  intro j
-  rcases k with _|(_|k) <;> rcases j with _|j <;>
-    simp [coeff_contactDeriv, coeff_dXBi, coeff_C, Finsupp.single_apply]
 
-theorem commutes_contact (a : K[X]) (squareDerivative : a.derivative.derivative=0)
-    (G : ContactPoly K) : contactDeriv (pullback a G)=pullback a (contactDeriv G) := by
-  let P (g : ContactPoly K) : Prop := contactDeriv (pullback a g)=pullback a (contactDeriv g)
-  have add (g h : ContactPoly K) (hg : P g) (hh : P h) : P (g+h) := by
-    dsimp only [P] at *
-    rw [map_add,contactDeriv_add,hg,hh,contactDeriv_add,map_add]
-  have mul (g h : ContactPoly K) (hg : P g) (hh : P h) : P (g*h) := by
-    dsimp only [P] at *
-    rw [map_mul,contactDeriv_mul,hg,hh,contactDeriv_mul,map_add,map_mul,map_mul]
-  have base (p : K[X]) : P (C (C p)) := by
-    dsimp only [P]
-    rw [pb_spatial,contact_spatial,pb_spatial]
-  have pow (g : ContactPoly K) (hg : P g) (n : ℕ) : P (g^n) := by
-    induction n with
-    | zero =>
-      rw [pow_zero]
-      have h := base 1
-      simpa only [map_one] using h
-    | succ n ih => rw [pow_succ]; exact mul _ _ ih hg
-  have hy : P cY := by
-    dsimp only [P]
-    rw [pb_y,contactDeriv_mul,contact_spatial,contactDeriv_cY,pb_r]
-    exact add_comm _ _
-  have hr : P cR := by
-    dsimp only [P]
-    rw [pb_r,contactDeriv_add,contactDeriv_mul,contactDeriv_mul,
-      contact_spatial,contact_spatial,squareDerivative,contactDeriv_cY,contactDeriv_cR]
-    simpa only [map_zero,mul_zero,zero_mul,add_zero,zero_add] using
-      (CharTwo.add_self_eq_zero (C (C a.derivative)*cR : ContactPoly K))
-  have inner (p : BiPoly K) : P (C p) := by
-    induction p using Polynomial.induction_on' with
-    | add x y hx hy => rw [map_add]; exact add _ _ hx hy
-    | monomial j p =>
-      rw [←C_mul_X_pow_eq_monomial, map_mul, map_pow]
-      exact mul _ _ (base p) (pow _ hy _)
-  change P G
-  induction G using Polynomial.induction_on' with
-  | add x y hx hy => exact add _ _ hx hy
-  | monomial k p =>
-    rw [←C_mul_X_pow_eq_monomial]
-    exact mul _ _ (inner p) (pow _ hr _)
 
 end ProximityPrize.SubmissionBinaryLower.B6407ScaledShearPullback
 
@@ -528,18 +331,7 @@ set_option maxHeartbeats 800000
 local notation (priority := high) "X" => Polynomial.X
 variable {K : Type*} [Field K] [CharP K 2]
 
-noncomputable def shearLine (a b : K[X]) : K[X][X] := C a*X+C b
 
-theorem shearLine_primitive {a b : K[X]} (hab : IsCoprime a b) :
-    (shearLine a b).IsPrimitive := by
-  rw [isPrimitive_iff_isUnit_of_C_dvd]
-  intro q hq
-  obtain ⟨r,e⟩ := hq
-  have div (n : ℕ) : q∣(shearLine a b).coeff n := ⟨r.coeff n,by rw [e,coeff_C_mul]⟩
-  have hb : q∣b := by simpa [shearLine,coeff_mul_X] using div 0
-  have ha : q∣a := by simpa [shearLine,coeff_mul_X] using div 1
-  obtain ⟨x,y,e⟩ := hab
-  exact isUnit_of_dvd_one (e ▸ dvd_add (dvd_mul_of_dvd_right ha x) (dvd_mul_of_dvd_right hb y))
 
 theorem reduced_coprime (a : K[X]) (an : a≠0) :
     IsCoprime (denominator a) (denominator a).derivative := by
@@ -568,33 +360,6 @@ theorem reduced_coprime (a : K[X]) (an : a≠0) :
 
 private noncomputable abbrev loc : K[X]→+*RatFunc K := algebraMap K[X] (RatFunc K)
 
-/-- Translation of the homogeneous dehomogenization isolates the primitive linear
-factor. The power divisibility descends integrally through Gauss's lemma. -/
-theorem shearLine_pow_dvd_iff {a b : K[X]} (an : a≠0) (hab : IsCoprime a b)
-    (P : K[X][X]) (ell : ℕ) :
-    shearLine a b ^ ell ∣ P ↔
-      (X : (RatFunc K)[X])^ell ∣ taylor (loc b / loc a) (P.map loc) := by
-  have ae : loc a≠0 := fun h => an ((IsFractionRing.injective K[X] (RatFunc K))
-    (h.trans (map_zero _).symm))
-  have prim : (shearLine a b ^ ell).IsPrimitive := by
-    induction ell with
-    | zero => simpa only [pow_zero] using (isPrimitive_one : (1 : K[X][X]).IsPrimitive)
-    | succ n ih => rw [pow_succ]; exact ih.mul (shearLine_primitive hab)
-  rw [prim.dvd_iff_fraction_map_dvd_fraction_map (RatFunc K),Polynomial.map_pow]
-  let e : (RatFunc K)[X] ≃ₐ[RatFunc K] (RatFunc K)[X] := taylorEquiv (loc b / loc a)
-  have moved : e ((shearLine a b).map loc)=C (loc a)*X := by
-    change taylor (loc b / loc a) ((shearLine a b).map loc)=_
-    simp only [shearLine,Polynomial.map_add,Polynomial.map_mul,Polynomial.map_C,Polynomial.map_X,
-      LinearMap.map_add,taylor_mul,taylor_C,taylor_X]
-    rw [mul_add,←C_mul,mul_div_cancel₀ (loc b) ae,add_assoc,←map_add,CharTwo.add_self_eq_zero,
-      map_zero,add_zero]
-  change _ ↔ X^ell ∣ e (P.map loc)
-  have ee := map_dvd_iff (a:=((shearLine a b).map loc)^ell) (b:=P.map loc) e
-  rw [←ee, map_pow]
-  change e ((shearLine a b).map loc)^ell ∣ _ ↔ _
-  rw [moved,mul_pow]
-  rw [mul_comm]
-  exact ((isUnit_C.mpr (isUnit_iff_ne_zero.mpr ae)).pow ell).mul_right_dvd
 
 end ProximityPrize.SubmissionBinaryLower.B6407HomogeneousShear
 

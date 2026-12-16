@@ -34,65 +34,10 @@ noncomputable def targets (D:KerD45Data) := (regular D).image (target D)
 theorem target_inj (D:KerD45Data) : Function.Injective (target D) :=
     fun i j h=>stamp_inj (congrArg Sigma.fst h)
 
-theorem targets_sub (S:Finset L[X]) (b:Bundle D) :
-    targets D ⊆ active (pool D S) b.d := by
-  intro k hk
-  obtain ⟨i,hi,rfl⟩:=Finset.mem_image.mp hk
-  exact Finset.mem_sigma.mpr ⟨stamp_mem D S i,((b.cell i).mark hi).1⟩
 
-theorem target_value (b:Bundle D) (P:L[X]) (i:I) (hi:i∈regular D) :
-    (70531:ℤ)^2 ≤ value b.d P (target D i)*value b.d P (target D i)+4106200000*(hit D P i:ℤ) := by
-  have wh:=((b.cell i).mark hi).2
-  have eq : earned P (target D i) ↔ P.eval (x i)=y D i := by
-    change keyMatches [y D i] (taylor (x i) P) ↔ _
-    simp [keyMatches,coeff_zero_eq_eval_zero,taylor_apply]
-  have val : value b.d P (target D i) =
-      (if P.eval (x i)=y D i then 100000 else 0)-70531 := by
-    change (if earned P (target D i) then (100000:ℤ) else 0)-
-      ((b.d (stamp i)).wt [y D i]:ℤ) = _
-    rw [eq,wh]
-    rfl
-  rw [val]
-  unfold hit flag
-  split_ifs <;> decide
 
-theorem variation47 (b:Bundle D) (ar:Area D) (P:L[X]) (lim:(fits D P).card≤1483000) :
-    4000000000000000≤ gram (targets D) (value b.d) P P := by
-  have sz := (reg_card ar).1
-  have g:=Finset.sum_le_sum (s:=regular D) (target_value b P)
-  have hits : (∑i∈regular D,hit D P i) ≤ (fits D P).card := by
-    rw [←sumsH]
-    exact Finset.sum_le_sum_of_subset (Finset.subset_univ _)
-  have hits' : (∑i∈regular D,(hit D P i:ℤ))≤1483000 := by
-    exact_mod_cast hits.trans lim
-  rw [Finset.sum_const,nsmul_eq_mul,Finset.sum_add_distrib,←Finset.mul_sum] at g
-  unfold gram targets
-  rw [Finset.sum_image (target_inj D).injOn]
-  omega
 
-theorem bank_bound47 (b:Bundle D) (ar:Area D) (ct:ChartNative47 D)
-    (S:Finset L[X]) (P:L[X]) (m:Member D P) (hp:P∈S) (many:1479061≤(fits D P).card) :
-    bank (pool D S) b.d+10000000000*1048575≤200000*gain (pool D S) b.d P+2250000000000 ∧
-    hits (pool D S) b.d P≤1848350 := by
-  have c:=b.spend S ct
-  obtain ⟨g,k⟩:=b.earn S ct P m hp
-  obtain ⟨l,r,e,d,ok,_⟩:=ar
-  have w:=D.hWF_lo
-  norm_num [wY] at w
-  unfold R at c
-  unfold H at c g k d
-  omega
 
-theorem low_list47 (ct:ChartNative47 D) (exc:ExceptionReady47 D) (cap:∀i,D.k i≤3) (ar:Area D)
-    (S:Finset L[X]) (valid:∀P∈S,Member D P)
-    (many:∀P∈S,1479061≤(fits D P).card) (lim:∀P∈S,(fits D P).card≤1483000) :
-    S.card≤90000000000 := by
-  obtain ⟨b⟩:=bundle47 ct exc cap
-  have c (P:L[X]) (hp:P∈S):=bank_bound47 b ar ct S P (valid P hp) hp (many P hp)
-  exact scalar_deck47 (pool D S) b.d S (fun P hp=>(valid P hp).1)
-    (fun P hp=>(c P hp).1) (fun P hp=>(c P hp).2)
-    (targets D) (targets_sub S b) (Finset.card_image_le.trans (reg_card ar).2)
-    (fun P hp=>variation47 b ar P (lim P hp))
 
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
 end UnitOfFourthVariation47
@@ -127,13 +72,13 @@ set_option maxHeartbeats 42000000
 theorem g_billed48 (unpaid : GInput47 s)
     (tail : 1000000*((D.W_F:ℤ)-5242874)+2417031*(D.n0:ℤ)+1208394*(D.n1:ℤ)-
      1109437*(D.n3:ℤ)-74473*((denominator (D.gj 2)).natDegree:ℤ)+
-     23848*(B6407H16Total.nativeExceptional D:ℤ) < 278192000000) :
-    D.n0+D.n1≤5000 ∧ D.n3≤4500 ∧ D.n0+D.n1+D.n3+B6407H16Total.nativeExceptional D≤57222 ∧
-    3*(325223020740072-1085524375*((D.W_F:ℤ)-5242874)-3104700318*(D.n0:ℤ)-1065256734*(D.n1:ℤ)+
-      1302626789*(D.n3:ℤ)+7000000*((B6407H16Total.nativeExceptional D:ℤ)+(D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+8451200000*80)+8451200000*(D.n0:ℤ)≤3*3970000000000 ∧
-    8*(325223020740072-1085524375*((D.W_F:ℤ)-5242874)-3104700318*(D.n0:ℤ)-1065256734*(D.n1:ℤ)+
-      1302626789*(D.n3:ℤ)+7000000*((B6407H16Total.nativeExceptional D:ℤ)+(D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+8451200000*80)+8451200000*(D.n0:ℤ)≤8*2250000000000 ∧
-    ((D.W_F:ℤ)-5242874+4*(B6407H16Total.nativeExceptional D:ℤ)+6*((D.n0:ℤ)+D.n1)≤522700) := by
+     23848*(B6407H16Total.nativeExceptional D:ℤ) < 278836000000) :
+    D.n0+D.n1≤6100 ∧ D.n3≤5200 ∧ D.n0+D.n1+D.n3≤15000 ∧
+    3*(325223020740072-1085524375*((D.W_F:ℤ)-5242874)-3104700318*(D.n0:ℤ)-1214000000*(D.n1:ℤ)+
+      1302626789*(D.n3:ℤ)+7000000*((D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+8451200000*160)+8451200000*(D.n0:ℤ)≤3*4270000000000 ∧
+    8*(325223020740072-1085524375*((D.W_F:ℤ)-5242874)-3104700318*(D.n0:ℤ)-1214000000*(D.n1:ℤ)+
+      1302626789*(D.n3:ℤ)+7000000*((D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+8451200000*160)+8451200000*(D.n0:ℤ)≤8*2560000000000 ∧
+    ((D.W_F:ℤ)-5242874+6*((D.n0:ℤ)+D.n1)≤522700) := by
   obtain ⟨p,q,r,R,T,A,B,input,On,gate,short39,tight42,bad⟩:=unpaid
   by_cases zero : A.secondPhi B = 0
   swap
@@ -167,19 +112,12 @@ theorem g_billed48 (unpaid : GInput47 s)
       linarith only [h₃]
 
   obtain ⟨core,ar⟩:=core_leading48 input zero short39 tight42 no
-  have ta:Core48.tail (terminalCoordinates A B r)
-      ((denominator (D.gj 2)).natDegree:ℚ) (B6407H16Total.nativeExceptional D):=by
-    refine ⟨by positivity,?_⟩
-    have c := Int.cast_lt (R:=ℚ).mpr tail
-    simp only [terminalCoordinates]
-    push_cast at c ⊢
-    exact c
   have lo:=core.Low ar
   have hi:=core.High ar
-  have de:=core.Area ar ta
-  have db:=core.Dense ar ta
-  have l3:=core.Layer3 ar ta
-  have l8:=core.Layer8 ar ta
+  have de:=core.Area ar
+  have db:=core.Dense ar
+  have l3:=core.Layer3 ar
+  have l8:=core.Layer8 ar
   simp only [terminalCoordinates] at lo hi de l3 l8 db
   refine ⟨by exact_mod_cast lo,by exact_mod_cast hi,by exact_mod_cast de,?_,?_,?_⟩
   · apply (Int.cast_le (R:=ℚ)).mp
@@ -196,23 +134,23 @@ theorem g_billed48 (unpaid : GInput47 s)
 theorem g_layers_cap48 (unpaid : GInput47 s)
     (tail : 1000000*((D.W_F:ℤ)-5242874)+2417031*(D.n0:ℤ)+1208394*(D.n1:ℤ)-
      1109437*(D.n3:ℤ)-74473*((denominator (D.gj 2)).natDegree:ℤ)+
-     23848*(B6407H16Total.nativeExceptional D:ℤ) < 278192000000) :
-    D.n0+D.n1≤5000 ∧ D.n3≤4500 ∧ D.n0+D.n1+D.n3+B6407H16Total.nativeExceptional D≤57222 ∧
-    3*(325223020740072-1085524375*((D.W_F:ℤ)-5242874)-3104700318*(D.n0:ℤ)-1065256734*(D.n1:ℤ)+
-      1302626789*(D.n3:ℤ)+7000000*((B6407H16Total.nativeExceptional D:ℤ)+(D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+8451200000*80)+8451200000*(D.n0:ℤ)≤3*3970000000000 ∧
-    8*(325223020740072-1085524375*((D.W_F:ℤ)-5242874)-3104700318*(D.n0:ℤ)-1065256734*(D.n1:ℤ)+
-      1302626789*(D.n3:ℤ)+7000000*((B6407H16Total.nativeExceptional D:ℤ)+(D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+8451200000*80)+8451200000*(D.n0:ℤ)≤8*2250000000000 := by
+     23848*(B6407H16Total.nativeExceptional D:ℤ) < 278836000000) :
+    D.n0+D.n1≤6100 ∧ D.n3≤5200 ∧ D.n0+D.n1+D.n3≤15000 ∧
+    3*(325223020740072-1085524375*((D.W_F:ℤ)-5242874)-3104700318*(D.n0:ℤ)-1214000000*(D.n1:ℤ)+
+      1302626789*(D.n3:ℤ)+7000000*((D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+8451200000*160)+8451200000*(D.n0:ℤ)≤3*4270000000000 ∧
+    8*(325223020740072-1085524375*((D.W_F:ℤ)-5242874)-3104700318*(D.n0:ℤ)-1214000000*(D.n1:ℤ)+
+      1302626789*(D.n3:ℤ)+7000000*((D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+8451200000*160)+8451200000*(D.n0:ℤ)≤8*2560000000000 := by
   obtain ⟨l,h,d,aa,b,_⟩:=g_billed48 unpaid tail
   exact ⟨l,h,d,aa,b⟩
 
 theorem g_area_cap47 (unpaid : GInput47 s)
     (tail : 1000000*((D.W_F:ℤ)-5242874)+2417031*(D.n0:ℤ)+1208394*(D.n1:ℤ)-
      1109437*(D.n3:ℤ)-74473*((denominator (D.gj 2)).natDegree:ℤ)+
-     23848*(B6407H16Total.nativeExceptional D:ℤ) < 278192000000) :
-    D.n0+D.n1+D.n3+B6407H16Total.nativeExceptional D≤57222 ∧
-    325223020740072-1085524375*((D.W_F:ℤ)-5242874)-3104700318*(D.n0:ℤ)-1065256734*(D.n1:ℤ)+
-      1302626789*(D.n3:ℤ)+7000000*((B6407H16Total.nativeExceptional D:ℤ)+(D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+8451200000*80≤2250000000000 ∧
-    ((D.W_F:ℤ)-5242874+4*(B6407H16Total.nativeExceptional D:ℤ)+6*((D.n0:ℤ)+D.n1)≤522700) := by
+     23848*(B6407H16Total.nativeExceptional D:ℤ) < 278836000000) :
+    D.n0+D.n1+D.n3≤15000 ∧
+    325223020740072-1085524375*((D.W_F:ℤ)-5242874)-3104700318*(D.n0:ℤ)-1214000000*(D.n1:ℤ)+
+      1302626789*(D.n3:ℤ)+7000000*((D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+8451200000*160≤2560000000000 ∧
+    ((D.W_F:ℤ)-5242874+6*((D.n0:ℤ)+D.n1)≤522700) := by
   obtain ⟨_,_,cap,_,l8,db⟩:=g_billed48 unpaid tail
   exact ⟨cap,by omega,db⟩
 
@@ -262,29 +200,26 @@ theorem err_le (D:KerD45Data) : err D ≤ (tags47 D).card := by
 theorem Area.g47 {s:KerD45Syzygy D} (unpaid:GInput47 s)
     (tail : 1000000*((D.W_F:ℤ)-5242874)+2417031*(D.n0:ℤ)+1208394*(D.n1:ℤ)-
      1109437*(D.n3:ℤ)-74473*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+
-     23848*(B6407H16Total.nativeExceptional D:ℤ) < 278192000000) : Area D := by
+     23848*(B6407H16Total.nativeExceptional D:ℤ) < 278836000000) : Area D := by
   obtain ⟨u,l,r,_⟩:=unpaid.bound
   obtain ⟨en,ee,db⟩:=AlphaTerminalLog6430.g_area_cap47 unpaid tail
-  rw [←err_eq] at en ee db
-  exact ⟨l,r,en,by unfold H;omega,ee,by unfold H;omega⟩
+  exact ⟨by omega,by omega,en,by unfold H;omega,ee,by unfold H;omega⟩
 
-private theorem ab_bound (t n m r e:ℤ)
-    (pn:0≤ n) (pm:0≤ m) (pr:0≤ r) (pe:e≤35600)
-    (big:2097163+11*r≤7*t+8*(n+m)) (cnt:n+m≤5231) :
-    325223020740072-1085524375*t-3104700318*n-1065256734*m+
-      1302626789*r+7000000*(e+n+m+r)+8451200000*80 ≤ 2250000000000 := by
+private theorem ab_bound (t n m r:ℤ)
+    (pn:0≤ n) (pm:0≤ m) (pr:0≤ r) 
+    (big:2097163+11*r≤7*t+8*(n+m)) (cnt:n+m≤9300) :
+    325223020740072-1085524375*t-3104700318*n-1214000000*m+
+      1302626789*r+7000000*(n+m+r)+8451200000*160 ≤ 2560000000000 := by
   linarith
 
 theorem Area.ab47 {s:KerD45Syzygy D} (unpaid:AbInput47 s) : Area D := by
   obtain ⟨u,l,r,_⟩:=unpaid.narrow
-  have price := unpaid.tag_cap
   obtain ⟨_,_,_,high,_,_,small⟩:=unpaid
-  have en := err_le D
   have lo := D.hWF_lo
   unfold cost at high
   norm_num [wY] at high lo
   refine ⟨by omega,by omega,by omega,by unfold H;omega,?_,by unfold H;omega⟩
-  apply ab_bound _ _ _ _ _ (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
+  apply ab_bound _ _ _ _ (by omega) (by omega) (by omega) (by omega) (by omega)
 
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
 end UnitOfFourthArea47
@@ -307,59 +242,7 @@ local notation (priority := high) "X" => Polynomial.X
 
 variable {D:KerD45Data}
 
-theorem scalarReady47 (ct:ChartNative47 D) (exc:ExceptionReady47 D) (kcap:∀i,D.k i≤3) (ar:Area D)
-    (S:Finset (L[X])) (deg:∀P∈S,P.natDegree≤1048575)
-    (graph:∀P∈S,(f D).eval P=(h D).eval P*P.derivative)
-    (hn:∀P∈S,(h D).eval P≠0)
-    (many:∀P∈S,1479061≤(Finset.univ.filter fun i=>P.eval (x i)=y D i).card) :
-    S.card≤90000010000 := by
-  let T:=S.filter fun P=>(fits D P).card≤1483000
-  have sm : T.card≤90000000000 := by
-    have ts : T⊆S:=Finset.filter_subset _ _
-    exact low_list47 ct exc kcap ar T
-      (fun P hp=>⟨deg _ (ts hp),hn _ (ts hp),graph _ (ts hp)⟩)
-      (fun P hp=>many _ (ts hp)) (fun _ hp=>(Finset.mem_filter.mp hp).2)
-  have hi : (S \ T).card≤3402 := by
-    apply high_list47 D
-    · exact fun P hp=>deg P (Finset.mem_sdiff.mp hp).1
-    intro P hp
-    obtain ⟨ps,pt⟩:=Finset.mem_sdiff.mp hp
-    exact (lt_of_not_ge (fun h=>pt (Finset.mem_filter.mpr ⟨ps,h⟩))).le
-  have cnt:S.card≤(S \ T).card+T.card:=Finset.card_le_card_sdiff_add_card
-  omega
 
-theorem scalarKReady47 (ct:ChartNative47 D) (exc:ExceptionReady47 D) (kcap:∀i,D.k i≤3) (ar:Area D)
-    (S:Finset (K[X])) (deg:∀P∈S,P.natDegree≤1048575)
-    (graph:∀P∈S,D.f0.eval P=D.f1.eval P*P.derivative)
-    (hn:∀P∈S,D.f1.eval P≠0)
-    (many:∀P∈S,1479061≤(Finset.univ.filter fun i=>P.eval (BinaryIRSProfile.domain i)=D.y i).card) :
-    S.card≤90000010000 := by
-  let j := mapRingHom ι
-  have J : Function.Injective j := Polynomial.map_injective ι ι.injective
-  rw [←Finset.card_image_of_injective S J]
-  apply scalarReady47 ct exc kcap ar
-  · intro P hp
-    obtain ⟨p,hs,rfl⟩:=Finset.mem_image.mp hp
-    exact natDegree_map_le.trans (deg p hs)
-  · intro P hp
-    obtain ⟨p,hs,rfl⟩:=Finset.mem_image.mp hp
-    change (D.f0.map j).eval (j p)=(D.f1.map j).eval (j p)*(p.map ι).derivative
-    rw [eval_map_apply,eval_map_apply,graph p hs,map_mul,derivative_map]
-    rfl
-  · intro P hp
-    obtain ⟨p,hs,rfl⟩:=Finset.mem_image.mp hp
-    change (D.f1.map j).eval (j p)≠0
-    rw [eval_map_apply]
-    exact (map_ne_zero_iff j J).mpr (hn p hs)
-  · intro P hp
-    obtain ⟨p,hs,rfl⟩:=Finset.mem_image.mp hp
-    apply (many p hs).trans
-    apply Finset.card_le_card
-    intro i hi
-    obtain ⟨ui,e⟩:=Finset.mem_filter.mp hi
-    refine Finset.mem_filter.mpr ⟨ui,?_⟩
-    change (p.map ι).eval (ι (BinaryIRSProfile.domain i))=ι (D.y i)
-    rw [eval_map_apply,e]
 
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
 end UnitOfFourthScalarReady47
@@ -1153,12 +1036,13 @@ theorem boost_ok₂ : 9000≤32831 := by norm_num
 
 def Goal (B:ℕ) (f h:BiPoly L) : Prop :=
   ∃d:Deck L,d.cost+2*9425^2≤9425^2*ord (resultant f h 5 4)+42256^2+6*42256*9425 ∧
+  [0]∈d.keys ∧ d.wt [0]=70531 ∧
   ∀P:L[X],Sol B f h P→9425*ord (h.eval P)+(if P.eval 0=0 then 42256 else 0)≤ d.reward P ∧
-    d.count P ≤ ord (h.eval P)+2
+    d.count P+(if P.eval 0=0 then 2 else 0)≤ ord (h.eval P)
 
 def Off (B:ℕ) (f h:BiPoly L) (d:Deck L) : Prop :=
   (∀k∈d.keys,∀r,k≠0::r) ∧
-  ∀P:L[X],Sol B f h P→ P.eval 0≠0→9425*ord (h.eval P)≤ d.reward P ∧ d.count P≤ ord (h.eval P)+2
+  ∀P:L[X],Sol B f h P→ P.eval 0≠0→9425*ord (h.eval P)≤ d.reward P ∧ d.count P≤ ord (h.eval P)
 
 theorem Off.zero {B:ℕ} {f h:BiPoly L} {e:Deck L} (o:Off B f h e)
     (P:L[X]) (hit:P.eval 0=0) : e.count P=0 := by
@@ -1200,11 +1084,11 @@ theorem bare (U:Finset L) (nz:0∉U) :
 namespace Trunk
 variable {B m n:ℕ} {p q:BiPoly L} (t:Trunk B p q m n)
 theorem boost {f h:BiPoly L} {N:ℕ} {e:Deck L} (o:Off N f h e) (w:ℕ) (hw:9000≤ w)
-    (fit:∀P:L[X],Sol N f h P→ P.eval 0=0→
-      9425*ord (h.eval P)+42256≤9425*t.tree.reward P+w ∧ t.tree.reward P≤ ord (h.eval P)+1)
+    (head:9425*m+w=70531)
+    (fit:∀P:L[X],Sol N f h P→ P.eval 0=0→ t.tree.reward P+3=m+ord (h.eval P))
     (cost:9425^2*t.tree.squareMass+w^2+2*(9425*m*w)+e.cost+2*9425^2≤
       9425^2*ord (resultant f h 5 4)+42256^2+6*42256*9425) : Goal N f h := by
-  obtain ⟨d,c,r,key,_,top,val⟩:=t.raw
+  obtain ⟨d,c,r,key,wt,top,val⟩:=t.raw
   let b:Deck L:=⟨{[0]},fun _=>w,by simp,fun _ _=>hw⟩
   have sm (P:L[X]) (v:ℕ) :
       (∑k∈b.keys,if keyMatches k P then v else 0)=(if P.eval 0=0 then v else 0) := by
@@ -1220,25 +1104,46 @@ theorem boost {f h:BiPoly L} {N:ℕ} {e:Deck L} (o:Off N f h e) (w:ℕ) (hw:9000
     · obtain ⟨a,ha⟩:=key _ u
       exact o.1 _ hk _ ha
     exact o.1 _ hk _ (Finset.mem_singleton.mp u)
-  refine ⟨(d.overlay b).overlay e,?_,?_⟩
+  have no : [0]∉e.keys:=fun h=>o.1 _ h [] rfl
+  have yes : [0]∈(d.overlay b).keys:=Finset.mem_union.mpr (Or.inl top)
+  refine ⟨(d.overlay b).overlay e,?_,Finset.mem_union.mpr (Or.inl yes),?_,?_⟩
   · rw [Deck.overlay_cost,mix,Deck.overlay_cost,bc,c,mul_zero,add_zero]
     simpa only [b,Finset.sum_singleton,if_pos top,val] using cost
+  · simp [Deck.overlay,top,no,b,val,head]
   intro P sol
-  have le:=(Deck.overlay_count (d.overlay b) e P).trans
-    (Nat.add_le_add_right ((Deck.overlay_count d b P).trans (Nat.add_le_add_right (r P).2 _)) _)
+  have same:(d.overlay b).count P=d.count P := by
+    have q:(d.overlay b).keys=d.keys:=Finset.union_eq_left.mpr
+      (show b.keys⊆d.keys from Finset.singleton_subset_iff.mpr top)
+    unfold Deck.count;rw [q]
+  have le:=Deck.overlay_count (d.overlay b) e P
+  rw [same] at le
   have br:b.reward P=if P.eval 0=0 then w else 0 := sm P w
   have bc:b.count P=if P.eval 0=0 then 1 else 0 := sm P 1
-  rw [bc] at le
   rw [Deck.overlay_reward,Deck.overlay_reward,(r P).1,br]
   by_cases hit:P.eval 0=0
-  · obtain ⟨l,u⟩:=fit P sol hit
-    rw [if_pos hit] at le
-    rw [if_pos hit,if_pos hit]
+  · have l:=fit P sol hit
+    rw [if_pos hit,if_pos hit,if_pos hit]
     rw [o.zero P hit] at le
+    have exactHead:keyMatches [0] P:=(matches_cons _ _ _).mpr ⟨hit.symm,fun i=>Fin.elim0 i⟩
+    have dc:9425*d.count P+9425*m≤ d.reward P+9425:=by
+      have z:=(Finset.sum_le_sum (s:=d.keys)
+          (f:=fun k=>9425*(if keyMatches k P then 1 else 0)+(if [0]=k then 9425*m else 0))
+          (g:=fun k=>(if keyMatches k P then d.wt k else 0)+(if [0]=k then 9425 else 0)) (by
+        intro k hk
+        by_cases no:[0]=k
+        · subst k;rw [if_pos exactHead,if_pos exactHead,if_pos rfl,if_pos rfl,val];omega
+        obtain ⟨v,hv,vw⟩:=wt k hk
+        have vpos:0< v:=t.tree.entries_pos t.adm _ hv
+        rw [if_neg no,if_neg no,vw]
+        split_ifs <;> omega))
+      simp only [Finset.sum_add_distrib,←Finset.mul_sum,Finset.sum_ite_eq,if_pos top] at z
+      exact z
+    have rr:=(r P).1
     omega
   obtain ⟨l,u⟩:=o.2 P sol hit
-  rw [if_neg hit,t.absent P hit] at le
-  rw [if_neg hit,if_neg hit]
+  have obs:=(r P).2
+  rw [t.absent P hit] at obs
+  rw [if_neg hit,if_neg hit,if_neg hit]
   omega
 
 theorem cover {f h:BiPoly L} {N:ℕ} {e:Deck L} (o:Off N f h e) (mm:m=3∨m=4)
@@ -1246,12 +1151,10 @@ theorem cover {f h:BiPoly L} {N:ℕ} {e:Deck L} (o:Off N f h e) (mm:m=3∨m=4)
     (cost:9425^2*(t.tree.squareMass+2)+e.cost≤
       9425^2*(ord (resultant f h 5 4)+(if m=3 then 0 else 7))) : Goal N f h := by
   rcases mm with rfl|rfl
-  · refine t.boost o 42256 boost_ok₁ (fun P sol hit=>?_) ?_
-    · have :=fit _ sol hit;omega
+  · refine t.boost o 42256 boost_ok₁ (by decide) fit ?_
     rw [if_pos rfl] at cost
     omega
-  refine t.boost o 32831 boost_ok₂ (fun P sol hit=>?_) ?_
-  · have :=fit _ sol hit;omega
+  refine t.boost o 32831 boost_ok₂ (by decide) fit ?_
   rw [if_neg (show (4:ℕ)≠3 by decide)] at cost
   omega
 end Trunk

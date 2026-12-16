@@ -48,17 +48,17 @@ open B6407Prefix.Sphere47 (Tloss47)
 open Tangent47 (fit_unit)
 set_option maxHeartbeats 3200000
 variable (u:v.Equiv w) (x:Pin f w g P Az)
-variable {du ix:ℕ} {B:K→ K[X]} {U V:Finset K}
-variable (led:Ledger48 (x.d u.z u.hz.mem).D v.t (p.r u.z).natDegree du ix)
+variable {U₀:K[X]} {ix:ℕ} {B:K→ K[X]} {U V:Finset K}
+variable (led:Ledger48 (x.d u.z u.hz.mem).D v.t (p.r u.z).natDegree U₀.natDegree ix (p.r u.z) U₀)
 
 include led in
-theorem slice (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5550000)
-    (size:(x.d u.z u.hz.mem).D.n0+(x.d u.z u.hz.mem).D.n1+(x.d u.z u.hz.mem).D.n3≤9500)
+theorem slice (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5551000)
+    (size:(x.d u.z u.hz.mem).D.n0+(x.d u.z u.hz.mem).D.n1+(x.d u.z u.hz.mem).D.n3≤11400)
     (small:(x.d u.z u.hz.mem).D.n0+(x.d u.z u.hz.mem).D.n1+(x.d u.z u.hz.mem).D.n3+
-      nativeExceptional (x.d u.z u.hz.mem).D≤60000)
+      nativeExceptional (x.d u.z u.hz.mem).D≤90000)
     (ok:∀y∈U,u.Admit B g y)
     : ∃E⊆U,∃V⊆U\E,U.card≤ V.card+E.card+31000000 ∧
-        FamilyPayment u₀ u₁ q E P Az (1650000000000000000*q) ∧ ∀y∈V,Bill u x du ix y := by
+        FamilyPayment u₀ u₁ q E P Az (1650000000000000000*q) ∧ ∀y∈V,Bill u x U₀ ix y := by
   by_cases large:110000000000≤ U.card
   case neg =>
     exact ⟨U,Finset.Subset.refl U,∅,Finset.empty_subset _,by simp,
@@ -67,7 +67,7 @@ theorem slice (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5550000)
   have td:v.t.natDegree≤2000:=(Nat.le_add_left _ _).trans led.small
   obtain ⟨ys,sy,ay,good⟩:=batch u x hq win (V:=V) (fun y hy=>(ok _ (sv hy)).mem)
     (fun y hy=>(ok _ (sv hy)).st) td (by omega)
-  let H:=ys.filter (Bill u x du ix)
+  let H:=ys.filter (Bill u x U₀ ix)
   let E:=ys\H
   have es:E⊆ys:=Finset.sdiff_subset
   have hs:H⊆ys:=Finset.filter_subset _ _

@@ -94,7 +94,7 @@ variable {D : KerD45Data} {s : KerD45Syzygy D} {p q : K[X]} {R T : E}
 
 theorem locator_height_le_6422 (A : NativeAlphaData s p q R T)
     (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
-    (bn : D.gj 1≠0) (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<469000)
+    (bn : D.gj 1≠0) (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<471100)
     (j : ℕ) (a e : K[X]) (gd : A.secondG B = a ^ (2 ^ j)) (ed : B.den = e ^ (2 ^ j)) :
     j ≤ 19 := by
   have dg := (A.second_G_degree B bn width).2
@@ -153,30 +153,6 @@ attribute [local irreducible] Ndom
 
 variable {D : KerD45Data} {s : KerD45Syzygy D} {p q : K[X]} {R T : E}
 
-theorem terminal_locator_height_6422 (A : NativeAlphaData s p q R T)
-    (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
-    (r : K[X]) (bn : D.gj 1 ≠ 0)
-    (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 469000)
-    (j : ℕ) (a e : K[X]) (gd : A.secondG B = a ^ (2 ^ j)) (ed : B.den = e ^ (2 ^ j)) :
-    2 * terminalCoordinates A B r 18 + 2 * (2:ℚ)^j ≤ terminalCoordinates A B r 15 := by
-  have hj := A.locator_height_le_6422 B bn width j a e gd ed
-  obtain ⟨low, high, ld, _, split⟩ := native_locator_exact_split j hj
-  have deg := A.locator_degree_exact_6422 B j a e gd ed low high ld split
-  have lb : 2 * 2^j + 4 * B.den.natDegree ≤ (alphaY (C A.eta) B.num B.den).natDegree := by
-    rw [deg]
-    exact le_max_left _ _
-  have odd := congrArg spatialDegree B.odd_eq
-  have dn : planeMap B.den ≠ 0 :=
-    (_root_.map_ne_zero_iff _ (IsFractionRing.injective K[X] E)).mpr B.den_ne
-  rw [spatialDegree_mul B.next_ne (pow_ne_zero _ dn), spatialDegree_pow dn, spatialDegree_algebraMap] at odd
-  have o := congrArg (fun n : ℤ => (n : ℚ)) odd
-  have y := congrArg (fun n : ℤ => (n : ℚ)) (A.second_layer_degree_eq B)
-  have lower : 2 * (2:ℚ)^j + 4 * (B.den.natDegree : ℚ) ≤
-      ((alphaY (C A.eta) B.num B.den).natDegree : ℚ) := by exact_mod_cast lb
-  change 2 * (spatialDegree (rationalOdd A.layer.next) : ℚ) + 2 * (2:ℚ)^j ≤
-    (spatialDegree A.layer.next : ℚ)
-  push_cast at o y
-  linarith only [lower, o, y]
 
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 end UnitOfTerminalLocator6422
@@ -222,41 +198,6 @@ theorem extended_constant_zero_6436 (x : L) (P : K[X]) (d : P.natDegree=0) :
   rw [Finset.sum_singleton,d] at h
   omega
 
-theorem joint_sites_6436 (J Y₂ : K[X]) (j : ℕ) (Jn : J ≠ 0) (Ys : Y₂.Separable)
-    (cut : ∃ c : K, J - C c * Y₂ ≠ 0 ∧ (J - C c * Y₂).natDegree ≤ 512)
-    (sites : Finset L) :
-    (∑ x ∈ sites, if 0 < ord x (ext (planeMap (J ^ (2^j)))) then
-      ord x (ext (planeMap Y₂)) else 0) ≤ (512:ℤ) := by
-  obtain ⟨c,hn,hd⟩ := cut
-  let U := (J - C c * Y₂).map jK
-  have um : U ≠ 0 := (Polynomial.map_ne_zero_iff (jK).injective).mpr hn
-  apply le_trans (b := ∑ x ∈ sites, ((U.rootMultiplicity x):ℤ))
-  · apply Finset.sum_le_sum
-    intro x _
-    rw [extended_polynomial_order,extended_polynomial_order]
-    split
-    · next pos =>
-        have pos' : 0 < ((J ^ (2^j)).map jK).rootMultiplicity x := by omega
-        have hr : (((J ^ (2^j)).map jK).eval x) = 0 :=
-          (rootMultiplicity_pos ((Polynomial.map_ne_zero_iff (jK).injective).mpr
-            (pow_ne_zero _ Jn))).mp pos'
-        rw [Polynomial.map_pow,eval_pow] at hr
-        have jz : (J.map jK).eval x = 0 := by
-          by_contra ne
-          exact (pow_ne_zero _ ne) hr
-        by_cases hy : 0 < (Y₂.map jK).rootMultiplicity x
-        · have yz : (Y₂.map jK).eval x = 0 :=
-            (rootMultiplicity_pos (Ys.map (f:=jK)).ne_zero).mp hy
-          have uz : U.eval x = 0 := by
-            simp only [U,Polynomial.map_sub,Polynomial.map_mul,eval_sub,eval_mul,jz,yz,
-              mul_zero,sub_zero]
-          have up := (rootMultiplicity_pos um).mpr (show U.IsRoot x from uz)
-          have yp := rootMultiplicity_le_one_of_separable (Ys.map (f:=jK)) x
-          omega
-        omega
-    · omega
-  · exact_mod_cast (sum_rootMultiplicity_le_natDegree (W := U) sites).trans
-      (natDegree_map_le.trans hd)
 
 end GlobalBridge
 

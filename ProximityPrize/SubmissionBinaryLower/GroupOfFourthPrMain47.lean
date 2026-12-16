@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.FourthDisjoint49
 import ProximityPrize.SubmissionBinaryLower.FourthJointFinal48
 import ProximityPrize.SubmissionBinaryLower.G48Entry
 set_option Elab.async false
@@ -41,14 +42,18 @@ theorem live_finance48 : LinearJet.Pencil.Funding48 := by
   exact sp.ledger48 b h.1 g flat c tp cp hu cv du _ H H.1 H.2.1 h.2
 
 theorem close_main47 : Close47 := by
-  intro u₀ u₁ q hq g win S P Az _ _ W _ large cap side
+  constructor
+  · intro u₀ u₁ q hq g win P Az V n gs
+    exact Equiv.split_ab49 hq win n gs
+  intro u₀ u₁ q hq g win S P Az _ _ ⟨nn,stable⟩ W sub large cap side
   rcases side with ⟨gl,rfl⟩|⟨ab,rfl⟩
   · exact close_side48 @layer47 live_credits48 live_finance48 hq win
-      1700000000000000000 3700000000000000000 W large (Or.inl ⟨gl,rfl,rfl⟩)
+      1700000000000000000 3700000000000000000 W large ⟨nn,fun z hz => stable z (sub hz)⟩ (Or.inl ⟨gl,rfl,rfl⟩)
   · exact close_side48 @layer47 live_credits48 live_finance48 hq win
-      280000000000000000 1150000000000000000 W large (Or.inr ⟨ab,rfl,rfl⟩)
+      280000000000000000 3700000000000000000 W large ⟨nn,fun z hz => stable z (sub hz)⟩ (Or.inr ⟨ab,rfl,rfl⟩)
 
 end
 end Family47
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
+

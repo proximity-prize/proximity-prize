@@ -60,18 +60,6 @@ theorem Window.lower {D : KerD45Data} : (5242874 : ℚ) / 1048575 ≤ (D.W_F : �
   apply div_le_div_of_nonneg_right _ (by norm_num)
   exact_mod_cast (show 5242874 ≤ D.W_F by change 5242875 ≤ D.W_F + 1 at lo; omega)
 
-theorem coordinatesA {D : KerD45Data} (S : KerD45Syzygy D) :
-    let x := pointA S
-    x 0 = D.n0 / (N : ℚ) ∧ x 1 = D.n1 / (N : ℚ) ∧
-    x 2 = D.n2 / (N : ℚ) ∧ x 3 = D.n3 / (N : ℚ) ∧ x 4 = D.nt / (N : ℚ) ∧
-    x 5 = D.a0 / (N : ℚ) ∧ x 6 = D.a1 / (N : ℚ) ∧
-    x 7 = D.a2 / (N : ℚ) ∧ x 8 = D.a3 / (N : ℚ) ∧
-    x 9 = 2 * S.p.natDegree / (N : ℚ) ∧ x 10 = S.R.natDegree / (N : ℚ) ∧
-    x 11 = S.UP.natDegree / (N : ℚ) ∧ x 12 = S.M21.natDegree / (N : ℚ) ∧
-    x 13 = S.M20.natDegree / (N : ℚ) ∧ x 14 = S.M10.natDegree / (N : ℚ) ∧
-    x 15 = S.n1U / (N : ℚ) ∧ x 16 = S.n2U / (N : ℚ) ∧ x 17 = S.n3U / (N : ℚ) ∧
-    x 22 = D.W_F / (wY : ℚ) :=
-  ⟨rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl⟩
 
 
 

@@ -1,3 +1,5 @@
+-- Check the largest proofs in sequence.
+import ProximityPrize.SubmissionBinaryLower.G48MRoom
 import ProximityPrize.SubmissionBinaryLower.G48Move
 
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
@@ -7,12 +9,12 @@ set_option autoImplicit false
 set_option maxHeartbeats 42000000
 set_option maxRecDepth 6300
 
-theorem Move48.Small {x:ℕ→ℚ} {z ee db dt du ix sl:ℚ} (m:Move48 x z ee db dt du ix sl) :
+theorem Move48.Small {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ} (m:Move48 x z ee db dt du ix sl back) :
     db+dt≤2000 := by
-  obtain ⟨base,⟨en,tail⟩,roof,dn,tn,un,sn,si,ht,ha,hb,hm,ar⟩:=m
+  obtain ⟨base,⟨en,tail⟩,roof,dn,tn,un,sn,si,ht,ha,hb,hm,bn,ar⟩:=m
   have disj:=roof.cut base.row
-  obtain ⟨ixn,r0,r1,r2,_,_,_⟩:=roof
-  obtain ⟨row,hz,short39,tight42,ri,cor,le,op1,op2,op3⟩:=base
+  obtain ⟨ixn,r0,r1,r2,r3,_,_,r4,r5⟩:=roof
+  obtain ⟨row,hz,short39,tight42,cor,op1,op2,op3⟩:=base
   unfold evenObjective47 at op1
   unfold leadingObjective at op2
   unfold directObjective at op3
@@ -31,13 +33,25 @@ theorem Move48.Small {x:ℕ→ℚ} {z ee db dt du ix sl:ℚ} (m:Move48 x z ee db
   unfold terminalSmall.Predicate16 at p16
   unfold terminalSmall.Predicate17 at p17
   unfold sRow qDegree at s
-  unfold wall1RowI qDegree uDegree yDegree at ri
   unfold wall1Correction qDegree uDegree yDegree at cor
-  unfold lossE at le
+  rcases ar with ⟨ri,le,ar⟩|⟨ri,le,ar⟩
+  · unfold wall1RowI qDegree uDegree yDegree at ri
+    unfold lossE at le
+    rcases disj with cc | ⟨c, p, bb⟩
+    · cases ar
+      case pe hh => cases hh <;> linarith
+      all_goals linarith
+    · unfold terminalSmall.Predicate33 at c
+      unfold terminalSmall.Predicate35 at p
+      cases ar
+      case pe hh => cases hh <;> linarith
+      all_goals linarith
+  unfold wall1RowIII qDegree uDegree yDegree at ri
+  unfold lossEven72 qDegree uDegree yDegree at le
   rcases disj with cc | ⟨c, p, bb⟩
-  · cases ar <;> linarith
+  · cases ar <;> simp only [EvenRow49,qDegree,uDegree,yDegree] at * <;> linarith
   · unfold terminalSmall.Predicate33 at c
     unfold terminalSmall.Predicate35 at p
-    cases ar <;> linarith
+    cases ar <;> simp only [EvenRow49,qDegree,uDegree,yDegree] at * <;> linarith
 
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430

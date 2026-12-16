@@ -35,7 +35,7 @@ theorem mass48 (ct:ChartNative47 D) (ar:Area D)
     (span:3*(r.natDegree+t.natDegree+ix)+2*loss≤ min 20000 (12000+2*(D.n0+D.n1)))
     (s:ℤ) (B:ℕ) (sl:s≤516) (ts:tier D s B)
     (ok:∀j∈U,∃l c:ℕ,
-    color D t r.natDegree t.natDegree u.natDegree ix l c s ∧
+    shade49 D r t u ix l c s ∧
     c+(S j).natDegree≤ r.natDegree ∧ 1479141≤ good D P S t j+l) :
     U.card≤ B+7251 := by
   let V:=U.filter fun j=>good D P S t j≤1480000
@@ -53,16 +53,15 @@ theorem mass48 (ct:ChartNative47 D) (ar:Area D)
   have lo:V.card≤ B:=by
     have regular:=(reg_card ar).2
     have bound:(targets D).card≤2097152:=Finset.card_image_le.trans regular
-    have small:(bad D:ℤ)≤57222:=by exact_mod_cast bad_cap ar
+    have small:(bad D:ℤ)≤57222:=by exact_mod_cast (show bad D≤57222 from le_trans (bad_cap ar) (by decide))
     have lower (j:K) (hj:j∈V) :=b.diag j (Finset.mem_filter.mp hj).1 (Finset.mem_filter.mp hj).2
     have upper (j:K) (hj:j∈V):=up j (Finset.mem_filter.mp hj).1
     have pair (i:K) (hi:i∈V) (j:K) (hj:j∈V) (ne:i≠j):=
       (edge i (Finset.mem_filter.mp hi).1 j (Finset.mem_filter.mp hj).1 ne).1
     rcases ts with ⟨eq,bb⟩|t|⟨low,t⟩
-    · refine le_trans (cardinal V (b.sites M) b.row (targets D) (b.sub w) bound ?_ ?_ ?_) bb
-      · intro j hj; have :=lower j hj; lia
-      · intro j hj; exact (upper j hj).1.trans (by decide)
-      · intro i hi j hj ne; have :=pair i hi j hj ne;lia
+    · subst s
+      exact le_trans (Cubic49.cardinal V _ b.row _ (b.sub w) bound (bad D) (by lia) (by lia) lower
+        (fun i hi=>(upper i hi).1.trans (by decide)) pair) bb
     · exact Quintic47.cardinal V _ b.row _ (b.sub w) bound s B t (bad D) (by lia) small lower
         (fun i hi=>(upper i hi).1) pair
     · exact Light47.cardinal V _ b.row _ (b.sub w) bound s B t (bad D) (by lia) small lower

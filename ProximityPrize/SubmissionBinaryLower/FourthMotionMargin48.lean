@@ -37,7 +37,7 @@ def slot (q H n₀ M dt:ℕ) : ℤ :=
   ((dt:ℤ)*1036^2+(M:ℤ)*(10797^2-1036^2))*((T:ℤ)+23897*H+1)
 
 def graphBill (q o d:ℕ) : ℤ :=
-  (q:ℤ)*(320595425562760680*o+26494120576000000*d)
+  (q:ℤ)*(321502799245080680*o+26489497007880000*d)
 
 def gate2ExactMargin (q : ℕ) (W WF : ℤ) (H n₀ n₁ n₃ nᵣ nₑ M dt o d : ℕ) : ℤ :=
   let T := 246247809 * q
@@ -50,7 +50,7 @@ def gate2ExactMargin (q : ℕ) (W WF : ℤ) (H n₀ n₁ n₃ nᵣ nₑ M dt o d
     slot q H n₀ M dt)-graphBill q o d
 
 def Pressure (t n₀ n₁ n₃ L M dt B o d:ℕ) : Prop :=
-  30048330000000+120220000*n₃+5029000000*o+415600000*d <
+  30112930000000+120220000*n₃+5050000000*o+415600000*d <
   100000000*t+193080000*n₀+130230000*n₁+354000000*L+212460000*M+124180000*dt+84298*B
 
 theorem gate2_endpoint_positive (q : ℕ) (W WF : ℤ) (H n₀ n₁ n₃ nᵣ nₑ M dt o d : ℕ)

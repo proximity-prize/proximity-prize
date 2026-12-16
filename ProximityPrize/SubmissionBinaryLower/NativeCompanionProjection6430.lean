@@ -37,28 +37,32 @@ theorem native_companion_bound6430 {D : KerD45Data}
     (A : NativeAlphaData s p q R T)
     (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
     (Φn : A.secondPhi B≠0)
-    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<469000)
+    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<471100)
     (gateI : 3*((D.W_F:ℤ)-5242874)+4*((D.n0+D.n1:ℕ):ℤ)<1048576+(D.n3:ℤ))
-    (short46 : 1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+(D.n1:ℤ)) ≤ 300469000+1195*(D.n3:ℤ))
+    (short46 : 1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+(D.n1:ℤ)) ≤ 301115000+1195*(D.n3:ℤ))
     (cap : ∀ i,D.k i≤3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) :
-  285354*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2501795*(D.n0:ℤ)+1250811*(D.n1:ℤ)-
+  286057*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2501795*(D.n0:ℤ)+1250811*(D.n1:ℤ)-
       1061750*(D.n3:ℤ)-56231*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ) ∨
-  282027*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2486881*(D.n0:ℤ)+1243338*(D.n1:ℤ)-
+  282679*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2486881*(D.n0:ℤ)+1243338*(D.n1:ℤ)-
       1104114*(D.n3:ℤ)-63521*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ) ∨
-  267007*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2156902*(D.n0:ℤ)+1078262*(D.n1:ℤ)-
+  267457*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2156902*(D.n0:ℤ)+1078262*(D.n1:ℤ)-
       1072722*(D.n3:ℤ)-131563*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+60*(B6407H16Total.nativeExceptional D:ℤ) ∨
-  276680*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2418971*(D.n0:ℤ)+1209370*(D.n1:ℤ)-
+  277321*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2418971*(D.n0:ℤ)+1209370*(D.n1:ℤ)-
       1148532*(D.n3:ℤ)-81618*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+124*(B6407H16Total.nativeExceptional D:ℤ) ∨
-  285651*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2557810*(D.n0:ℤ)+1278825*(D.n1:ℤ)-
+  286424*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2557810*(D.n0:ℤ)+1278825*(D.n1:ℤ)-
       1148120*(D.n3:ℤ)-59318*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+147*(B6407H16Total.nativeExceptional D:ℤ) ∨
-  279692*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2468949*(D.n0:ℤ)+1234373*(D.n1:ℤ)-
+  280374*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2468949*(D.n0:ℤ)+1234373*(D.n1:ℤ)-
       1135797*(D.n3:ℤ)-71136*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+141*(B6407H16Total.nativeExceptional D:ℤ) ∨
-  285367*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2548253*(D.n0:ℤ)+1274035*(D.n1:ℤ)-
+  286155*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2548253*(D.n0:ℤ)+1274035*(D.n1:ℤ)-
       1122040*(D.n3:ℤ)-57958*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+167*(B6407H16Total.nativeExceptional D:ℤ) ∨
-  285827*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2557551*(D.n0:ℤ)+1278677*(D.n1:ℤ)-
-      1131422*(D.n3:ℤ)-58328*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+34683*(B6407H16Total.nativeExceptional D:ℤ) := by
+  286530*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2557551*(D.n0:ℤ)+1278677*(D.n1:ℤ)-
+      1131422*(D.n3:ℤ)-58328*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+34683*(B6407H16Total.nativeExceptional D:ℤ) ∨
+  287092*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2559488*(D.n0:ℤ)+1279636*(D.n1:ℤ)-
+      1152883*(D.n3:ℤ)-56308*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+54093*(B6407H16Total.nativeExceptional D:ℤ) ∨
+  274199*1000000 ≤ 1000000*((D.W_F:ℤ)-5242874)+2355499*(D.n0:ℤ)+1177617*(D.n1:ℤ)-
+      1136653*(D.n3:ℤ)-94010*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+107*(B6407H16Total.nativeExceptional D:ℤ) := by
   let t : ℤ := (D.W_F:ℤ)-5242874
   let l : ℤ := (D.n0+D.n1:ℕ)
   let a : ℤ := (D.gj 2).natDegree
@@ -242,8 +246,8 @@ theorem native_companion_bound6430 {D : KerD45Data}
           unfold ρ
           clear * - ts
           omega
-        change 0 ≤ 9*(k-4*(D.n3:ℤ))-4*pole+3*a+2*d₂-z+34*l-6*(D.n1:ℤ)+
-          8*(((NativeAlphaData.bound4 D s-2097152)/2+2*spatialDegree T)/4) at aux40
+        change 0 ≤ 18*(k-4*(D.n3:ℤ))-(-spatialDegree (nativeShiftedQuotient s q r))-6*pole+5*a+4*d₂-d₁-z+68*l-12*(D.n1:ℤ)+
+          16*(((NativeAlphaData.bound4 D s-2097152)/2+2*spatialDegree T)/4) at aux40
         change 0 ≤ 9*(k-4*(D.n3:ℤ))-4*pole+4*a-2*z+32*l-4*(D.n1:ℤ)+
           8*(((NativeAlphaData.bound4 D s-2097152)/2+2*spatialDegree T)/4)+4*((B6407H16Total.nativeExceptional D:ℤ)+D.n3) at row
         change 0 ≤ 21*(k-4*(D.n3:ℤ))-20*pole+6*a+4*d₂+68*l-4*(D.n1:ℤ)+

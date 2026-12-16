@@ -202,20 +202,6 @@ theorem NativeFlatBetaData.k2_deep47 (B : NativeFlatBetaData S p q r) (i : I)
   · rw [ord_algebraMap]; omega
   · rw [ord_algebraMap,rootMultiplicity_eq_zero ev,Nat.cast_zero]
 
-theorem NativeFlatBetaData.k2_deep43 (B : NativeFlatBetaData S p q r) (i : I)
-    (liftY : K[X]) (bn : D.gj 1≠0)
-    (row : BetaNodeOrders (D.k i) ((D.gj 2).rootMultiplicity (BinaryIRSProfile.domain i))
-        (ord (BinaryIRSProfile.domain i) (planeMap (D.gj 1)/planeMap Ndom))
-        (ord (BinaryIRSProfile.domain i) B.R) (B.d.rootMultiplicity (BinaryIRSProfile.domain i))
-        (B.source.rootMultiplicity (BinaryIRSProfile.domain i)) (q.rootMultiplicity (BinaryIRSProfile.domain i))
-        (ord (BinaryIRSProfile.domain i) B.rootK) (-ord (BinaryIRSProfile.domain i) (planeValue S+planeMap liftY))) :
-    let x := BinaryIRSProfile.domain i
-    D.k i=2 → ((D.gj 2).rootMultiplicity x:ℤ)=3 → ord x B.R=2 →
-    (B.d.rootMultiplicity x:ℤ)=8 → ∂ B.logBase41=0 →
-      8≤ ord x (planeMap (D.gj 1)/planeMap Ndom) := by
-  intro x two ha hr ht dl
-  exact B.k2_deep47 i liftY bn row two (by dsimp only [x] at hr; omega)
-    (by dsimp only [x] at ha hr ht; omega) dl |>.trans' (by dsimp only [x] at ha; omega)
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 

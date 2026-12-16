@@ -39,7 +39,7 @@ private theorem mix_dvd {D L A B : K[X]} (a : D∣A*L) (b : D∣B*L) :
   rw [EuclideanDomain.gcd_eq_gcd_ab,add_mul,mul_right_comm A,mul_right_comm B]
   exact dvd_add (dvd_mul_of_dvd_left a _) (dvd_mul_of_dvd_left b _)
 theorem charge (i : Fin 2) (n : s.T i≠0) (L : K[X]) (h : s.D∣f.H*L)
-    (d : s.D∣s.D.derivative^2*L) (bound : L.natDegree+239000≤ s.D.natDegree) : L=0 := by
+    (d : s.D∣s.D.derivative^2*L) (bound : L.natDegree+221706≤ s.D.natDegree) : L=0 := by
   let G := EuclideanDomain.gcd f.H (EuclideanDomain.gcd s.D (s.D.derivative^2))
   have g : s.D∣G*L := mix_dvd h (mix_dvd (dvd_mul_right _ _) d)
   have gs : Squarefree G := f.hs.squarefree_of_dvd (EuclideanDomain.gcd_dvd_left _ _)
@@ -332,14 +332,14 @@ theorem wz_pair (z y : K) : s.wz z*(s.tz y)^2=s.wz y*(s.tz z)^2 := by
   linear_combination ((zc47 q y)^2-(zc47 q z)^2)*s.W_pair 0 1
 
 theorem tz_degree (i : Fin 2) (n : s.T i≠0) (z : K) :
-    (s.tz z).natDegree+851000≤ s.D.natDegree := by
+    (s.tz z).natDegree+837706≤ s.D.natDegree := by
   have t := s.T_deg i n
-  have d (k : Fin 2) : (s.T k).natDegree≤ s.D.natDegree-851000 := by
+  have d (k : Fin 2) : (s.T k).natDegree≤ s.D.natDegree-837706 := by
     by_cases h : s.T k=0
     · simp [h]
     have := s.T_deg k h
     omega
-  have h : (s.tz z).natDegree≤ s.D.natDegree-851000 := part_deg d (z^q) 2
+  have h : (s.tz z).natDegree≤ s.D.natDegree-837706 := part_deg d (z^q) 2
   omega
 
 theorem pair_linear (i : Fin 2) (n : s.T i≠0)
@@ -354,9 +354,9 @@ theorem pair_linear (i : Fin 2) (n : s.T i≠0)
     exact s.wz_pair z y
   have p := raw_pair (s.tz_eq z) (s.tz_eq y) (s.vz_dvd z hz) (s.vz_dvd y hy)
     (show s.tz z*R=s.tz y*r by rw [tr,tR];ring) wt cr cR
-  have cap : (f.b z*f.a y*s.tz y+f.b y*f.a z*s.tz z).natDegree+239000≤ s.D.natDegree := by
+  have cap : (f.b z*f.a y*s.tz y+f.b y*f.a z*s.tz z).natDegree+221706≤ s.D.natDegree := by
     have d (a b : K) (ha : a∈S) (hb : b∈S) :
-        (f.b a*f.a b*s.tz b).natDegree+239000≤ s.D.natDegree := by
+        (f.b a*f.a b*s.tz b).natDegree+221706≤ s.D.natDegree := by
       have m := natDegree_mul_le.trans (Nat.add_le_add
           (natDegree_mul_le.trans (Nat.add_le_add (f.bd _ ha) (f.ad _ hb)))
           (le_refl (s.tz b).natDegree))
@@ -414,9 +414,9 @@ def restrict {U : Finset K} (sub : U⊆S) : Family47 U q :=
 
 namespace Span47
 variable {f} (s : f.Span47)
-theorem linear_restrict (hq : q=1∨q=2) (hs : 1224004≤ S.card)
+theorem linear_restrict (hq : q=1∨q=2) (hs : 1232004≤ S.card)
     (i : Fin 2) (n : s.T i≠0) :
-    ∃ U : Finset K, ∃ sub : U⊆S, S.card≤ U.card+1224000 ∧ (f.restrict sub).Linear := by
+    ∃ U : Finset K, ∃ sub : U⊆S, S.card≤ U.card+1232000 ∧ (f.restrict sub).Linear := by
   have someT : s.T 0≠0 ∨ s.T 1≠0 := by
     fin_cases i
     · exact Or.inl n
@@ -488,11 +488,11 @@ noncomputable def msg (z : K) := f.Y0+C (z^q)*f.Y1
 structure Rich where
   l : K[X]
   hl : f.H*l=Ndom
-  ld : l.natDegree≤7152
+  ld : l.natDegree≤9150
   P : K → K[X]
   J : K → K[X]
   pd : ∀ z∈S, (P z).natDegree≤1048575
-  jd : ∀ z∈S, 1471909≤(J z).natDegree
+  jd : ∀ z∈S, f.H.natDegree≤(J z).natDegree+618171
   jh : ∀ z∈S, J z∣f.H
   jy : ∀ z∈S, J z∣P z+f.msg z
   fp : ∀ z∈S, J z^3∣f.a z*(P z)^4+f.H*f.b z*(P z)^2+f.c z
@@ -500,9 +500,9 @@ structure Rich where
   M0 : K → K[X]
   M1 : K → K[X]
   M2 : K → K[X]
-  md0 : ∀ z∈S, (M0 z).natDegree≤5548874
-  md1 : ∀ z∈S, (M1 z).natDegree≤3451724
-  md2 : ∀ z∈S, (M2 z).natDegree≤1354574
+  md0 : ∀ z∈S, (M0 z).natDegree≤5550874
+  md1 : ∀ z∈S, (M1 z).natDegree≤3453724
+  md2 : ∀ z∈S, (M2 z).natDegree≤1356574
   flat0 : ∀ z∈S, (M0 z).derivative=0
   flat1 : ∀ z∈S, (M1 z).derivative=0
   flat2 : ∀ z∈S, (M2 z).derivative=0
@@ -747,7 +747,7 @@ namespace Family47
 open Matrix
 variable {S : Finset K} {q : ℕ} (f : Family47 S q)
 
-def Wider : Prop := ∀z∈S,282000≤(denominator (f.a z)).natDegree
+def Wider : Prop := ∀z∈S,273000≤(denominator (f.a z)).natDegree
 theorem Wider.restrict {f : Family47 S q} (w : f.Wider) {U : Finset K} (sub : U⊆S) :
     (f.restrict sub).Wider := fun z hz => w z (sub hz)
 
@@ -758,7 +758,7 @@ def Seed47 : Prop :=
 def Hard : Prop := f.Wide ∧ f.Seed47 ∧ ∃ r : f.Rich, ∀z∈S, f.b z≠0 ∧
   ∃ D : KerD45Data, ∃ _s : KerD45Syzygy D,
     f.a z=D.gj 2 ∧ f.H*f.b z=D.gj 1 ∧ f.c z=D.gj 0 ∧ f.H=loc (nativeHighSites D) ∧
-    cost D+(D.n0+D.n1)≤306000 ∧ D.n0+D.n1≤7152 ∧
+    (cost D+(D.n0+D.n1)≤308000 ∧ 100*cost D+161*(D.n0+D.n1)≤30953600) ∧ D.n0+D.n1≤9150 ∧
     r.M0 z=Mi D 0 ∧ r.M1 z=Mi D 1 ∧ r.M2 z=Mi D 2
 
 theorem Hard.restrict {f : Family47 S q} (h : f.Hard) {U : Finset K} (sub : U⊆S) :
@@ -938,8 +938,8 @@ structure Duo47 (f : Family47 S q) where
   gf : t.U=g*d false
   gt : t.W=g*d true
   vt : t.V=0
-  pe : e.natDegree + ht p ≤ 306000
-  dg : g.natDegree + ht d ≤ 306000
+  pe : e.natDegree + ht p ≤ 308000
+  dg : g.natDegree + ht d ≤ 308000
   nz : det (V47.sq p) d≠0
   jet : ∀i j,f.H^3∣CM47 t i j+e*p j*(msg47 f i)^4 + f.H*(g*d i)*(msg47 f j)^2
 
@@ -1001,7 +1001,7 @@ theorem Pack47.duo (t : Pack47 f False) (hq:q=1∨q=2) (hs:4≤ S.card) :
 namespace Duo47
 variable (a : Duo47 f)
 noncomputable def M : Mat := CM47 a.t
-theorem cd (i j:Bool) : (a.M i j).natDegree ≤ 4501000 := by
+theorem cd (i j:Bool) : (a.M i j).natDegree ≤ 4502300 := by
   cases i <;> cases j
   · exact a.t.c0d
   · exact a.t.c1d
@@ -1080,7 +1080,7 @@ theorem oh (i : Bool) : f.H^3∣a.O i+f.H*a.g*a.d i*a.B := by
   linear_combination a.p true*h + a.p false*k -
     a.e*a.p false*a.p true*(msg47 f i)^4*CharTwo.two_eq_zero (R:=K[X])
 
-theorem od : ht a.O ≤ ht a.p+4501000 := by
+theorem od : ht a.O ≤ ht a.p+4502300 := by
   apply le_ht
   intro i
   exact (det_deg a.p (a.M i)).trans (Nat.add_le_add_left (le_ht (a.cd i)) _)
@@ -1108,7 +1108,7 @@ structure Link where
   err : K[X]
   rel : ∀ i,a.O i=f.H*a.d i*L
   low : L=a.g*a.B+f.H^2*err
-  ld : L.natDegree+ht a.d+f.H.natDegree≤4501000+ht a.p
+  ld : L.natDegree+ht a.d+f.H.natDegree≤4502300+ht a.p
 
 theorem link : Nonempty a.Link := by
   obtain ⟨r,rr⟩ := a.dd.factor a.dz
@@ -1235,7 +1235,7 @@ theorem linearDeg (p : Vec) {n : ℕ} (hq : q=1∨q=2) {J : Finset K}
 
 theorem psmall (flat : ∀i,(a.p i).derivative=0) (wide : f.Wider)
     (hq : q=1∨q=2) (hs : 100000000≤ S.card) :
-    ht a.p ≤ 24000 := by
+    ht a.p ≤ 35000 := by
   have := a.t.card
   apply linearDeg _ hq (by omega : 4≤ a.t.I₀.card)
   intro z hz

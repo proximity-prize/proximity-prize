@@ -10,14 +10,6 @@ set_option maxRecDepth 4000
 
 variable {F : Type*} [Field F] [CharP F 2]
 
-/-- The coefficient of (R^4) in the contact derivative is the (Y)-derivative
-of the cubic leading coefficient. -/
-theorem derivative_coeff_three {G : ContactPoly F} (hd : G.natDegree ≤ 3)
-    (hD : contactDeriv G = 0) : (G.coeff 3).derivative = 0 := by
-  have h := congrArg (fun p : ContactPoly F => p.coeff 4) hD
-  rw [coeff_contactDeriv, coeff_zero, coeff_eq_zero_of_natDegree_lt (p := G) (by omega)] at h
-  have hz : dXBi (0 : BiPoly F) = 0 := by ext j i; simp [coeff_dXBi]
-  simpa [hz] using h
 
 theorem even_natDegree_of_derivative_zero {R : Type*} [CommRing R] [CharP R 2]
     {p : Polynomial R} (hp : p ≠ 0) (hd : p.derivative = 0) : Even p.natDegree := by
@@ -497,20 +489,6 @@ theorem leadingCoeff_pow_dvd {w W k b : ℕ} (hw : 0 < w) (x y : F)
       simp only [if_neg hz]
       omega
 
-theorem killer_theorem_A {w W k b : ℕ} (hw : 0 < w) (x y : F)
-    (c : KerDIdx w W 3 → F)
-    (hv : twOrdGE (∑ e : KerDIdx w W 3, locC (c e) * kerDLocalPoly x y e.1) k)
-    {f : BiPoly F} (hf : f = (∑ e : KerDIdx w W 3, cC (c e) * kerDBasisPoly e.1).coeff 3)
-    (hd : f.natDegree = 2*b) (hb : b < k) :
-    X - C x ∣ f.leadingCoeff := by
-  have hm : 1 ≤ leadingMultiplicity b k := by
-    unfold leadingMultiplicity
-    apply le_min
-    · rw [if_pos hb]
-      exact (by decide : 1 ≤ 2).trans (by simpa using Nat.mul_le_mul_left 2 (le_max_left 1 (k-1-b)))
-    · omega
-  exact (show X - C x ∣ (X - C x)^leadingMultiplicity b k by simpa only [pow_one] using pow_dvd_pow (X - C x) hm).trans
-    (leadingCoeff_pow_dvd hw x y c hv hf hd)
 
 end ProximityPrize.SubmissionBinaryLower.B6410KerD3Orders
 end UnitOfKerD3Orders6410

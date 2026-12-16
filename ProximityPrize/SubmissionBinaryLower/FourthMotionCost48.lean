@@ -32,7 +32,7 @@ attribute [local irreducible] rankKerD localMoment
 open Tangent47
 namespace Motion48
 
-def A48 : ℕ := 1479061
+def A48 : ℕ := 1478981
 
 noncomputable def gate2Weight {u₀ u₁ : I → K} {q : ℕ} (f : Model u₀ u₁ q) (U:Finset I) (L:ℕ) : ℕ :=
   9176 * A48 + 312 * (regular f).card + 4200 * L + 2556 * (three f).card + 10346 * (U).card - 1

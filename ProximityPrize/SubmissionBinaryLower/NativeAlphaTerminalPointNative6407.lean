@@ -42,24 +42,8 @@ def TerminalSiteKind.threeCredit : TerminalSiteKind → ℤ
   | .three => 1
   | _ => 0
 
-def TerminalSiteKind.smallBonus : TerminalSiteKind → ℤ
-  | .three => -208
-  | .one => 144
-  | .zero => 184
-  | _ => 0
 
-def TerminalSiteKind.logBonus : TerminalSiteKind → ℤ
-  | .exception => 1
-  | .three => 7
-  | .one | .zero => -7
-  | _ => 0
 
-def TerminalSiteKind.lossBonus : TerminalSiteKind → ℤ
-  | .exception => 4
-  | .three => -168
-  | .one => 116
-  | .zero => 168
-  | _ => 0
 
 inductive TerminalSiteAt (D : KerD45Data) (x : L) : TerminalSiteKind → Prop
   | exterior (away : ¬∃ i : I, x=jK (BinaryIRSProfile.domain i)) : TerminalSiteAt D x .exterior
@@ -167,37 +151,19 @@ def middlePayment (n : TerminalPointNumbers) (allowance : ℤ) : ℤ :=
 
 def signedCost (n : TerminalPointNumbers) : ℤ := n.shiftedLoss-n.determinant
 
-def poleV (n : TerminalPointNumbers) : ℤ := max 0 (-n.terminalVOrder)
 
-def positiveExcess (n : TerminalPointNumbers) : ℤ := max 0 (n.secondNumerator-3*n.terminalDenominator)
 
-def quarticLimit (n : TerminalPointNumbers) (k : TerminalSiteKind) : ℤ :=
-  max (n.leading+3*k.lowAllowance) (max (4*n.effectivePole+4*k.lowAllowance-k.isNode)
-    (2*n.effectivePole+n.leading+2*k.lowAllowance-n.middle))
 
 end TerminalPointNumbers
 
 namespace TerminalPointNumbers
 
-def logTarget (n : TerminalPointNumbers) (k : TerminalSiteKind) : ℤ :=
-  n.secondNumerator+k.logBonus-3*n.terminalDenominator-(n.determinantRoot-n.signedCost)
 
-def logSigma (n : TerminalPointNumbers) : ℤ :=
-  3*n.determinantRoot-2*n.terminalDenominator-n.resultantDirection-n.finalSource
 
-def logFirst (n : TerminalPointNumbers) : ℤ :=
-  n.secondDenominator+n.leading+n.resultantDirection+
-    2*(n.secondNumerator-3*n.terminalDenominator)-2*n.terminalVOrder-n.finalSource
 
 def logSecond (n : TerminalPointNumbers) : ℤ := n.secondNumerator+n.firstDenominator-n.crossPolynomial
 
-def fourthFirst (n : TerminalPointNumbers) : ℤ :=
-  4*n.poleV+n.secondDenominator+n.leading+
-    2*(n.secondNumerator-3*n.terminalDenominator)+2*n.resultantDirection-n.terminalVOrder
 
-def fourthSecond (n : TerminalPointNumbers) : ℤ :=
-  4*n.poleV+n.secondNumerator-n.terminalDenominator+n.resultantDirection+
-    n.finalSource+n.firstDenominator+n.secondCoefficient+n.terminalVOrder
 
 end TerminalPointNumbers
 
@@ -340,7 +306,7 @@ theorem NativeAlphaData.TerminalData.point_rows {D : KerD45Data} {s : KerD45Syzy
     (q2 : q^2=(D.gj 2*D.gj 1).derivative) (r2 : r^2=(D.gj 1*D.gj 0).derivative)
     (Tn : T≠0) (norm : (D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<469000)
+    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<471100)
     (cap : ∀ i,D.k i≤3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x : L)

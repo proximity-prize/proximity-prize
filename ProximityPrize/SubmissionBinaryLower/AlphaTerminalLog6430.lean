@@ -39,7 +39,7 @@ private theorem wall1_complement (data : A.TerminalData B r) (input : NativeInpu
     (gPow : A.secondG B = J^(2^j)) (dPow : B.den = e^(2^j))
     (f : EL) (hf : rho data = f^(2^(j-2))) :
     let x := terminalCoordinates A B r
-    (wall1RowI x ∧ wall1Correction x ∧ lossE x ∧ WallRows_x45 (B6407LowTangent.nativeDegreeOne D) x) ∨ wall1RowII48 x ∨ (wall1RowIII x ∧ lossEven72 x ∧ wall1Correction x ∧ EvenRows48 x ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree : ℚ)) := by
+    (wall1RowI x ∧ wall1Correction x ∧ lossE x ∧ WallRows_x45 (B6407LowTangent.nativeDegreeOne D) x) ∨ wall1RowII48 x ∨ (wall1RowIII x ∧ lossEven72 x ∧ wall1Correction x ∧ (EvenRow47 44 16 38 15 11 4 15 3 4 x ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree : ℚ) ∨ EvenRows49 x ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree : ℚ) 0 0)) := by
   obtain ⟨C₄, cp, rp⟩ := rho_power_normalized data j j4 e dPow f hf
   obtain ⟨p0, bn, qn, p2, q2, r2, Tn, norm, width, cap, primitive⟩ := input
   have hw := native_terminal_wall1_complete_global_6436 data p0 bn qn p2 q2 r2 Tn norm width
@@ -52,7 +52,7 @@ private theorem wall1_complement (data : A.TerminalData B r) (input : NativeInpu
     u_coordinate (A := A) (B := B) (r := r)] at hw
   change (Wall1RowI_x34 x ∧ WallRows_x45 (B6407LowTangent.nativeDegreeOne D) x) ∨ Wall1RowII_x34 x ∨ (Wall1RowIII_x38 x ∧ Wall1RowLossEven72_x x ∧ Wall1RowMass_x35 x ∧ rationalDerivative f = 0) at hw
   have qeq : qDegree x-524288 = (x 18-x 19)/2 := by unfold qDegree; ring
-  change (wall1RowI x ∧ wall1Correction x ∧ lossE x ∧ WallRows_x45 (B6407LowTangent.nativeDegreeOne D) x) ∨ wall1RowII48 x ∨ (wall1RowIII x ∧ lossEven72 x ∧ wall1Correction x ∧ EvenRows48 x ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree : ℚ))
+  change (wall1RowI x ∧ wall1Correction x ∧ lossE x ∧ WallRows_x45 (B6407LowTangent.nativeDegreeOne D) x) ∨ wall1RowII48 x ∨ (wall1RowIII x ∧ lossEven72 x ∧ wall1Correction x ∧ (EvenRow47 44 16 38 15 11 4 15 3 4 x ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree : ℚ) ∨ EvenRows49 x ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree : ℚ) 0 0))
   rcases hw with ⟨hI, ar⟩ | hII | ⟨hIII, h72, mass, hdr⟩
   · left
     unfold Wall1RowI_x34 Wall1RowI6434 at hI
@@ -80,29 +80,31 @@ private theorem wall1_complement (data : A.TerminalData B r) (input : NativeInpu
     rw [qeq]
     have n1 : 0 ≤ x 5 := by simp [x, terminalCoordinates]
     have n3 : 0 ≤ x 6 := by simp [x, terminalCoordinates]
-    exact ⟨by linarith only [hIII,n1,n3], by linarith only [h72], mass,
-      third47 data ⟨p0,bn,qn,p2,q2,r2,Tn,norm,width,cap,primitive⟩ j j4 J e Jn en df gPow dPow f hf hdr⟩
+    refine ⟨by linarith only [hIII,n1,n3], by linarith only [h72], mass,?_⟩
+    simpa only [natDegree_one,Nat.cast_zero] using
+      third47 data ⟨p0,bn,qn,p2,q2,r2,Tn,norm,width,cap,primitive⟩ 1 1 one_ne_zero one_ne_zero (freeSupport48 data) j j4 J e Jn en df gPow dPow f hf hdr
 
 /-- The native terminal case yields one of the 64.47 leading objectives or the nonflat Hasse case at the exact maximal level. -/
 theorem terminal_leading_reduction47 (input : NativeInputs A r) (zero : A.secondPhi B = 0)
-    (short39 : 1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+(D.n1:ℤ)) ≤ 300469000+1195*(D.n3:ℤ))
-    (tight42 : 1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ)) ≤ 301644000+1142*(D.n3:ℤ)) :
+    (short39 : 1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+(D.n1:ℤ)) ≤ 301115000+1195*(D.n3:ℤ))
+    (tight42 : 1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ)) ≤ 302325000+1142*(D.n3:ℤ)) :
     terminalPrices (terminalCoordinates A B r)
       ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree : ℚ) ∨
       (let x := terminalCoordinates A B r
-       wall1RowI x ∧ wall1Correction x ∧ lossE x ∧ Grows45 (x 14) ((x 18 - x 19) / 2) (x 10) (x 17 + x 15 - x 19) (x 15 - 2 * x 19) (x 4+x 5) (x 5) (x 6)) := by
+       wall1Correction x ∧ ((wall1RowI x ∧ lossE x ∧ Grows45 (x 14) ((x 18 - x 19) / 2) (x 10) (x 17 + x 15 - x 19) (x 15 - 2 * x 19) (x 4+x 5) (x 5) (x 6)) ∨
+         (wall1RowIII x ∧ lossEven72 x ∧ EvenRows49 x ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree : ℚ) 0 0))) := by
   obtain ⟨data⟩ := A.native_terminal_data B input.p0 input.bn r input.p2 input.q2 input.r2
     input.Tn zero input.norm input.width
   have rows := native_degree_rows data input
   have hz := reduced_leading_coordinate (A := A) (B := B) (r := r)
   have hshort : let x := terminalCoordinates A B r
-                1000*x 1+1310*(2*x 4+x 5) ≤ 300469000+1195*x 6 := by
+                1000*x 1+1310*(2*x 4+x 5) ≤ 301115000+1195*x 6 := by
     have c := Int.cast_le (R:=ℚ).mpr short39
     simp only [terminalCoordinates]
     push_cast at c ⊢
     exact c
   have htight : let x := terminalCoordinates A B r
-                1000*x 1+1317*(x 4+x 5) ≤ 301644000+1142*x 6 := by
+                1000*x 1+1317*(x 4+x 5) ≤ 302325000+1142*x 6 := by
     have c := Int.cast_le (R:=ℚ).mpr tight42
     simp only [terminalCoordinates]
     push_cast at c ⊢
@@ -149,11 +151,13 @@ theorem terminal_leading_reduction47 (input : NativeInputs A r) (zero : A.second
     · obtain ⟨ri,cor,le,ar⟩ := h
       unfold WallRows_x45 WallRows45 at ar
       rcases ar with g|p|e
-      · exact Or.inr ⟨ri,cor,le,g⟩
+      · exact Or.inr ⟨cor,Or.inl ⟨ri,le,g⟩⟩
       · exact False.elim (pc_enough47 rows hz hshort htight ri cor le p)
       · exact False.elim (ec_enough47 rows hz hshort htight ri cor le e)
     · exact Or.inl (finish (Or.inr h))
-    · exact Or.inl (even (Or.inl h))
+    · rcases h with ⟨ri,le,cor,h|h⟩
+      · exact Or.inl (even (Or.inl ⟨ri,le,cor,h⟩))
+      exact Or.inr ⟨cor,Or.inr ⟨ri,le,h⟩⟩
   · left
     exact derivative_cut rows hz hshort htight (derivative_global data input j l j3 hl J e Jn en gPow dPow df f fd hf)
 

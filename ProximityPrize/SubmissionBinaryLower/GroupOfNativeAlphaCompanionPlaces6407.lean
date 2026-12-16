@@ -104,7 +104,7 @@ theorem second_phi_cross_zero_infinity (A : NativeAlphaData s p q R T)
     (r : K[X]) (p2 : p^2=(D.gj 2*D.gj 0).derivative)
     (q2 : q^2=(D.gj 2*D.gj 1).derivative)
     (r2 : r^2=(D.gj 1*D.gj 0).derivative)
-    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<469000)
+    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<471100)
     (normal : (D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4) :
     -2*spatialDegree (A.secondPhi B)=
@@ -208,7 +208,7 @@ theorem native_alpha_companion_order_rows40 {D : KerD45Data} {s : KerD45Syzygy D
     (Rn : R≠0) (Tn : T≠0) (Φn : A.secondPhi B≠0)
     (norm : (D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<469000)
+    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<471100)
     (cap : ∀ i,D.k i ≤ 3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x : L) :
@@ -463,7 +463,7 @@ theorem native_alpha_companion_order_rows {D : KerD45Data} {s : KerD45Syzygy D}
     (Rn : R≠0) (Tn : T≠0) (Φn : A.secondPhi B≠0)
     (norm : (D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<469000)
+    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<471100)
     (cap : ∀ i,D.k i ≤ 3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x : L) :
@@ -538,7 +538,7 @@ theorem native_alpha_nonzero_phi_places6430 {D : KerD45Data} {s : KerD45Syzygy D
     (Rn : R≠0) (Tn : T≠0) (Φn : A.secondPhi B≠0)
     (norm : (D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<469000)
+    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<471100)
     (cap : ∀ i,D.k i ≤ 3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x : L) :
@@ -612,34 +612,6 @@ theorem native_alpha_nonzero_phi_places6430 {D : KerD45Data} {s : KerD45Syzygy D
     try dsimp only
     linarith only [h]
 
-theorem native_alpha_nonzero_phi_places {D : KerD45Data} {s : KerD45Syzygy D}
-    {p q : K[X]} {R T : E} (A : NativeAlphaData s p q R T)
-    (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
-    (p0 : s.P0≠0) (bn : D.gj 1≠0) (qn : q≠0) (r : K[X])
-    (p2 : p^2=(D.gj 2*D.gj 0).derivative)
-    (q2 : q^2=(D.gj 2*D.gj 1).derivative) (r2 : r^2=(D.gj 1*D.gj 0).derivative)
-    (Rn : R≠0) (Tn : T≠0) (Φn : A.secondPhi B≠0)
-    (norm : (D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
-      (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<469000)
-    (cap : ∀ i,D.k i ≤ 3)
-    (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
-      D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x : L) :
-    let k := ord x (ext (nativeDeterminantValue p q r))
-    let u := ord x (ext (nativeShiftedQuotient s q r))
-    let pole := max 0 (-ord x (ext (A.secondPhi B)))
-    let i := squarePolarAllowance D x
-    let c := alphaThreeCredit D x
-    (A.P≠0 → -2*u+2*pole ≤ 4*k+ord x (ext A.P)+ord x (ext B.next)+14*i-16*c) ∧
-    (A.P=0 → -3*u+18*pole ≤ 18*k+4*ord x (ext (planeMap (D.gj 2)))+6*ord x (ext B.next)+60*i-72*c) := by
-  have h := native_alpha_nonzero_phi_places6430 A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive x
-  refine ⟨h.1,?_⟩
-  intro hz
-  have row := h.2.2 hz
-  have b := (one_allowance6430 D x).1
-  dsimp only at row
-  exact le_trans (le_add_of_nonneg_right ((mul_nonneg (by decide : (0:ℤ) ≤ 4) b).trans
-    (le_max_left _ _))) row
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 end UnitOfNativeAlphaCompanionPlaces6407

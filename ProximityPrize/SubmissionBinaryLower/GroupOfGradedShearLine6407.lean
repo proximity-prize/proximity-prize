@@ -299,10 +299,6 @@ theorem homogeneous_localize {p : ContactPoly K} {d : ℕ} (h : Homogeneous d p)
   intro k j ne
   simp only [localize,coe_mapRingHom,coeff_map,h k j ne,map_zero]
 
-theorem dehom_localize (p : ContactPoly K) :
-    dehom (localize p)=(dehom p).map (algebraMap K[X] (RatFunc K)) := by
-  ext k
-  simp [dehom,localize,coeff_map,eval_map,eval_map_apply]
 
 theorem homogeneous_univariate_cap {R : Type*} [CommRing R] {p : PP R} {d J : ℕ}
     (h : Homogeneous d p) :
@@ -342,60 +338,10 @@ set_option maxHeartbeats 1200000
 local notation (priority := high) "X" => Polynomial.X
 variable {K : Type*} [Field K] [CharP K 2]
 
-noncomputable def nativeLine (a b : K[X]) : ContactPoly K :=
-  C (C a)*X+C (C b*X)
 
-theorem nativeLine_homogeneous (a b : K[X]) : Homogeneous 1 (nativeLine a b) := by
-  have e : nativeLine a b=monomial 1 (monomial 0 a)+monomial 0 (monomial 1 b) := by
-    simp [nativeLine,←C_mul_X_pow_eq_monomial,monomial_zero_left]
-  rw [e]
-  intro k j h
-  rw [coeff_add,coeff_add,homogeneous_monomial a 1 0 k j (by omega),
-    homogeneous_monomial b 0 1 k j (by omega),add_zero]
 
-theorem dehom_nativeLine (a b : K[X]) : dehom (nativeLine a b)=shearLine a b := by
-  simp [nativeLine,dehom,shearLine]
 
-theorem shearLine_slope {a b : K[X]} (an : a≠0) : (shearLine a b).natDegree=1 := by
-  apply Nat.le_antisymm
-  · exact (natDegree_add_le _ _).trans (max_le (natDegree_mul_le.trans (by simp)) (by simp [shearLine]))
-  · apply le_natDegree_of_ne_zero
-    simpa [shearLine,coeff_mul_X]
 
-/-- Every homogeneous polynomial meeting the sheared ordinate cap has a bounded
-degree native cofactor after removing precisely the required power of the line. -/
-theorem homogeneous_sheared_factor {a b : K[X]} (an : a≠0) (ab : IsCoprime a b)
-    {P : ContactPoly K} (d J : ℕ) (H : Homogeneous d P)
-    (cap : ∀ k,((shift (algebraMap K[X] (RatFunc K) b / algebraMap K[X] (RatFunc K) a)
-      (localize P)).coeff k).natDegree≤ J) :
-    ∃ Q : ContactPoly K, Homogeneous (d-(d-J)) Q ∧
-      P=nativeLine a b^(d-J)*Q := by
-  let ell := d-J
-  let r := algebraMap K[X] (RatFunc K) b / algebraMap K[X] (RatFunc K) a
-  have dv := (homogeneous_univariate_cap (homogeneous_shift (homogeneous_localize H) r)).mp cap
-  rw [dehom_shift,dehom_localize] at dv
-  obtain ⟨q,e⟩ := (shearLine_pow_dvd_iff an ab (dehom P) ell).mpr dv
-  have qd : q.natDegree≤ d-ell := by
-    by_cases qn : q=0
-    · rw [qn,natDegree_zero]
-      exact Nat.zero_le _
-    have ne : shearLine a b≠0 := by
-      intro z
-      have h := shearLine_slope (b:=b) an
-      rw [z,natDegree_zero] at h
-      contradiction
-    have bnd := dehom_degree H
-    rw [e,natDegree_mul (pow_ne_zero _ ne) qn,natDegree_pow,shearLine_slope an,mul_one] at bnd
-    omega
-  let Q := homogenize (d-ell) q
-  have hQ : Homogeneous (d-ell) Q := homogeneous_homogenize _ _
-  refine ⟨Q,hQ,?_⟩
-  apply dehom_inj_on H
-  · have hN := homogeneous_mul (homogeneous_pow (nativeLine_homogeneous a b) ell) hQ
-    simpa only [Nat.mul_one,Nat.add_sub_of_le (show ell≤ d from Nat.sub_le d J)] using hN
-  · rw [map_mul,map_pow,dehom_nativeLine]
-    change dehom P=shearLine a b^ell*dehom (homogenize (d-ell) q)
-    rw [dehom_homogenize _ _ qd,e]
 
 end ProximityPrize.SubmissionBinaryLower.B6407HomogeneousShear
 
@@ -894,62 +840,6 @@ theorem zero_of_root_orders (x : I↪K) (Q : K[X]) (n : I→ℕ)
   simp only [natDegree_pow,natDegree_X_sub_C,mul_one] at d
   omega
 
-/-- Mixed regular-fibre capture with independently specified primary and
-miss orders at every site. Spatial nodes are indexed in one ambient field.
-Only the nominated seed value is used. -/
-theorem mixed_capture {w W WF s J : ℕ}
-    (hw : 1< w) (hs : 1≤ s)
-    (x : I↪K) (y : I→ K[X]) (m k b rho : I→ℕ) (kpos : ∀ i,1≤ k i)
-    (fc : KerDIdx w WF 1→ K[X]) (F : ContactPoly (Polynomial K))
-    (heq : F=∑ e,cC (fc e)*kerDBasisPoly e.1)
-    (Fne : F≠0) (lin : F.natDegree=1) (inv : contactDeriv F=0)
-    (ordF : ∀ i,twOrdGE (localized (x i) (y i) fc) (k i))
-    (z : K) (c : I→ K[X])
-    (shape : ∀ i,ordinateHom (x i) (y i) (F.coeff 1)=monomial (rho i) (c i))
-    (retained : ∀ i,(c i).eval z≠0)
-    (u : Global K w W s 0 0) (v : Aux K m k s 1 0 0 0)
-    (qcap : (resultant F (source 0 0 u) 1 s).natDegree≤ J+4*s)
-    (prim : ∀ i,twOrdGE (localized (x i) (y i) (decode (width 0 0) u)-
-      localized (x i) (y i) fc*multiplier (decode (localWidth 0 0) (v i))) (m i))
-    (tests : ∀ i,∀ l< b i,∀ j,ord (m i) (k i) s≤2*l+j → j≤ J+4*s →
-      ((phi F (x i) (y i) u).coeff j).coeff (2*l)=0)
-    (P : K[X]) (pd : P.natDegree≤ w) (onF : evalContact (evalZContact F z) P=0)
-    (load : W<∑ i,if P.eval (x i)=(y i).eval z then 2*m i else 2*b i) :
-    triEval (resultant F (source 0 0 u) 1 s) z P=0 := by
-  let G := source 0 0 u
-  have hw0 : 0< w := by omega
-  obtain ⟨Gi,Gs,Gw,_⟩ := source_bounds hw0 u
-  have Ftop : F.coeff 1≠0 := by rw [←lin,coeff_natDegree]; exact leadingCoeff_ne_zero.mpr Fne
-  have ordR (i : I) : OrdGE (resultant F G 1 s) (x i) (y i) (ord (m i) (k i) s) := by
-    rw [heq]
-    have o := ordGE_resultant_deg1_ge hw0 hs (x i) (y i) fc (decode (width 0 0) u)
-      (decode (localWidth 0 0) (v i)) (heq ▸ Ftop) (ordF i) (prim i)
-    simpa only [G,source,ord,show k i≠0 by have := kpos i; omega,if_false] using o
-  have loc (i : I) : C ((X : (Polynomial K)[X])-C (C (x i)))^(2*b i)∣resultant F G 1 s := by
-    apply B6402RegularLocator.locator_of_tests F G (x i) (y i) (b i) s J (ord (m i) (k i) s)
-      lin.le Gs inv Gi _ qcap (ordR i) (tests i)
-    rintro ⟨a,e⟩
-    have zero : evalXAt (F.coeff 1) (x i)=0 := by simp [evalXAt,e]
-    have mon : monomial (rho i) (c i)=0 := by
-      rw [←shape i]
-      change taylor (y i) (evalXAt (F.coeff 1) (x i))=0
-      simp [zero]
-    apply retained i
-    have hc := congrArg (fun p : (Polynomial K)[X] => p.coeff (rho i)) mon
-    simpa using congrArg (fun p : K[X] => p.eval z) hc
-  let n (i : I) := if P.eval (x i)=(y i).eval z then 2*m i else 2*b i
-  have pow (i : I) : (X-C (x i))^(n i)∣evalContact (evalZContact G z) P := by
-    by_cases fit : P.eval (x i)=(y i).eval z
-    · rw [show n i=2*m i by simp [n,fit]]
-      exact B6402WitnessRootLoad.fitted (x i) (y i) z P fc (decode (width 0 0) u)
-        (multiplier (decode (localWidth 0 0) (v i))) (m i) (prim i) (heq ▸ onF) fit
-    · rw [show n i=2*b i by simp [n,fit]]
-      exact B6402RegularWitness.miss_of_monomial F G (x i) (y i) z P s (b i) lin.le Gs onF
-        (rho i) (c i) (shape i) (retained i) fit (loc i)
-  have dG := natDegree_evalContact_le w W hw.le (evalZContact G z) P pd
-    (B6402WitnessRootLoad.specialize_degree w W G Gw z)
-  have gone := zero_of_root_orders x (evalContact (evalZContact G z) P) n pow (dG.trans_lt load)
-  exact triEval_resultant_eq_zero F G 1 s lin.le Gs (by omega) z P onF gone
 
 end ProximityPrize.SubmissionBinaryLower.B6407MixedRegular
 end UnitOfMixedRegularCapture6407

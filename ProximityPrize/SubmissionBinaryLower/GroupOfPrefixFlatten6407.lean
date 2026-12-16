@@ -234,12 +234,6 @@ theorem JetTree.entries_nonempty_key {h : ℕ} (t : JetTree K[X] h) :
       obtain ⟨v,_,rfl⟩ := List.mem_map.mp hc
       simp
 
-/-- Two sections matching a common key agree through its last coefficient. -/
-theorem common_key_dvd (c : List K) (p q : K[X]) (mp : keyMatches c p) (mq : keyMatches c q) :
-    Polynomial.X^c.length∣p-q := by
-  apply Polynomial.X_pow_dvd_iff.mpr
-  intro i hi
-  rw [coeff_sub,mp ⟨i,hi⟩,mq ⟨i,hi⟩,sub_self]
 
 theorem JetTree.entries_head {h : ℕ} (t : JetTree K[X] h) (e : Event K)
     (he : e∈t.entries) : ∃ rest,e.1=t.center.eval 0::rest := by
@@ -331,11 +325,6 @@ theorem forest_entries_distinct {h : ℕ} (L : List (JetTree K[X] h))
   · exact fun t ht => t.entries_distinct (good t ht)
   · exact List.Pairwise.imp (fun {t u} d => different_heads t u d) distinct
 
-theorem matched_keys_same_depth (c d : List K) (s : K[X]) (mc : keyMatches c s) (md : keyMatches d s)
-    (len : c.length=d.length) : c=d := by
-  apply List.ext_getElem len
-  intro i hi hj
-  exact (mc ⟨i,hi⟩).symm.trans (md ⟨i,hj⟩)
 
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
 end UnitOfPrefixFlatten6407

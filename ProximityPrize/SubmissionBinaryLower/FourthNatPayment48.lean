@@ -49,11 +49,11 @@ open Tangent47 (fit_unit)
 set_option maxHeartbeats 3500000
 
 theorem payment (u:v.Equiv w) (x:Pin f w g P Az)
-    (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5550000)
-    (size:(x.d u.z u.hz.mem).D.n0+(x.d u.z u.hz.mem).D.n1+(x.d u.z u.hz.mem).D.n3≤9500)
+    (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5551000)
+    (size:(x.d u.z u.hz.mem).D.n0+(x.d u.z u.hz.mem).D.n1+(x.d u.z u.hz.mem).D.n3≤11400)
     (small:(x.d u.z u.hz.mem).D.n0+(x.d u.z u.hz.mem).D.n1+(x.d u.z u.hz.mem).D.n3+
-      nativeExceptional (x.d u.z u.hz.mem).D≤60000)
-    {du ix:ℕ} (led:Ledger48 (x.d u.z u.hz.mem).D v.t (p.r u.z).natDegree du ix)
+      nativeExceptional (x.d u.z u.hz.mem).D≤90000)
+    {U₀:K[X]} {ix:ℕ} (led:Ledger48 (x.d u.z u.hz.mem).D v.t (p.r u.z).natDegree U₀.natDegree ix (p.r u.z) U₀)
     {W:Finset K} (sub:W⊆S) (sz:100000000000≤ W.card)
     (p0:B6430StrongFourthGates.Motion48.Data g (sites g (normalize v.t)) W P (normalize v.t))
     (ed:p0.E.natDegree=(sites g (normalize v.t)).card)
@@ -63,7 +63,7 @@ theorem payment (u:v.Equiv w) (x:Pin f w g P Az)
     (cost:B≤4200*(x.d u.z u.hz.mem).D.n0+6640*(p.r u.z).natDegree)
     (low:∀ z∈W,B≤4200*mass g Az z+tax z)
     (mode:(o=0 ∧ d=0 ∧ tax=0) ∨ (o=1 ∧ 36≤ d ∧ d≤2000 ∧
-       ∃a:Pole48.Graph K q d,a.S=W ∧ ∃A:K[X],A≠0 ∧ A.natDegree≤306000 ∧
+       ∃a:Pole48.Graph K q d,a.S=W ∧ ∃A:K[X],A≠0 ∧ A.natDegree≤309000 ∧
          a.Passage A g.F BinaryIRSProfile.domain P (normalize v.t) 1328 tax)) :
     FamilyPayment u₀ u₁ q W P Az (1650000000000000000*q) := by
   let a:=x.d u.z u.hz.mem

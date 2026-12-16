@@ -73,9 +73,6 @@ theorem op_aM (a κ M : K[X]) (h : hasseDeriv 2 M=κ*M.derivative) :
   linear_combination htwo*(a^2*hasseDeriv 2 a*M+a^2*a.derivative*M.derivative+
     κ*a^2*a.derivative*M+a*a.derivative^2*M+κ*a^3*M.derivative)
 
-theorem op_eval_at_root (a κ J : K[X]) (x : K) (hx : a.eval x=0) :
-    (op a κ J).eval x=(a.derivative.eval x)^2*J.eval x := by
-  simp [op,hx]
 
 theorem op_degree (a κ J : K[X]) (T D : ℕ)
     (ha : a.natDegree≤ T) (hk : κ.natDegree≤0) (hJ : J.natDegree≤ D) :
@@ -197,40 +194,6 @@ theorem op_local_dvd (a b c δ B M κ : K[X]) (hκ : hasseDeriv 2 M=κ*M.derivat
     rw [op_plane a b c δ B M κ hκ δflat] at dd
     exact (show IsCoprime (ℓ^4) (δ^2) from cop.pow).dvd_of_dvd_mul_left dd
 
-/-- The elementary global closure through the uniform weight band. All supplied
-plane sites contribute four spatial roots, including zeros of the syzygy
-denominator. The degree budget comes from the native syzygy estimates. -/
-theorem op_zero_band (a b c δ B M κ : K[X]) (hκ : hasseDeriv 2 M=κ*M.derivative)
-    (δflat : δ.derivative=0) (good : Finset K) (y : K→ K) (l e : ℕ)
-    (count : good.card+l=2097152) (low : e+2*l≤537845)
-    (aDeg : a.natDegree≤268925) (bDeg : b.natDegree≤2366075) (cDeg : c.natDegree≤4463225)
-    (δDeg : δ.natDegree≤ e) (BDeg : B.natDegree≤1048575+e)
-    (MDeg : M.natDegree≤2097152) (kDeg : κ.natDegree≤0)
-    (dom : ∀ x∈good,M.eval x=0)
-    (plane : ∀ x∈good,B.eval x=δ.eval x*y x)
-    (xb : ∀ x∈good,b.eval x=0)
-    (cube : ∀ x∈good,(X-C x)^3∣a*(C (y x))^4+b*(C (y x))^2+c) :
-    op a κ (M*(b*B^2+c*δ^2))=0 := by
-  let P := op a κ (M*(b*B^2+c*δ^2))
-  have dB := natDegree_pow_le_of_le 2 BDeg
-  have dδ := natDegree_pow_le_of_le 2 δDeg
-  have bB : (b*B^2).natDegree≤4463225+2*e := natDegree_mul_le.trans (by omega)
-  have cδ : (c*δ^2).natDegree≤4463225+2*e := natDegree_mul_le.trans (by omega)
-  have H : (b*B^2+c*δ^2).natDegree≤4463225+2*e := (natDegree_add_le _ _).trans (max_le bB cδ)
-  have MH : (M*(b*B^2+c*δ^2)).natDegree≤6560377+2*e := natDegree_mul_le.trans (by omega)
-  have budget : P.natDegree≤2*268925+(6560377+2*e) := op_degree a κ _ _ _ aDeg kDeg MH
-  have prod : (∏ x∈good,(X-C x)^4)∣P := by
-    apply Finset.prod_dvd_of_coprime
-    · intro x _ z _ diff
-      exact (Polynomial.isCoprime_X_sub_C_of_isUnit_sub (isUnit_iff_ne_zero.mpr (sub_ne_zero.mpr diff))).pow
-    · intro x hx
-      exact op_local_dvd a b c δ B M κ hκ δflat x (y x) (dom x hx) (plane x hx) (xb x hx) (cube x hx)
-  by_contra ne
-  have d := natDegree_le_of_dvd prod ne
-  rw [natDegree_prod _ _ (fun _ _ => pow_ne_zero _ (X_sub_C_ne_zero _))] at d
-  simp only [natDegree_pow,natDegree_X_sub_C,mul_one,Finset.sum_const,nsmul_eq_mul] at d
-  norm_num at d
-  omega
 
 end ProximityPrize.SubmissionBinaryLower.B6407ExteriorHasse
 
@@ -257,69 +220,9 @@ theorem syzygy_numerator_derivative (b c : K[X]) :
   rw [derivative_add,derivative_mul,derivative_comp_square,derivative_comp_square,
     derivative_X,one_mul,mul_zero,add_zero,zero_add]
 
-theorem no_joint_syzygy_zero (p b c : K[X])
-    (primitive : ∀ z : K,¬(p.eval z=0 ∧ b.eval z=0 ∧ c.eval z=0)) :
-    let δ := p.comp (X^2)
-    let B := b.comp (X^2)+X*c.comp (X^2)
-    ∀ x,δ.eval x=0 → B.eval x=0 → B.derivative.eval x≠0 := by
-  intro δ B x d hb hb'
-  have hC : (c.comp (X^2)).eval x=0 := by rwa [syzygy_numerator_derivative] at hb'
-  have hB : (b.comp (X^2)).eval x=0 := by simpa [B,hC] using hb
-  exact primitive (x^2) ⟨by simpa [δ,eval_comp] using d,by simpa [eval_comp] using hB,
-    by simpa [eval_comp] using hC⟩
 
-theorem denominator_nonzero_at_simple_root (a b c δ B p₀ p₁ p₂ : K[X])
-    (x : K) (a0 : a.eval x=0) (ad : a.derivative.eval x≠0)
-    (offContent : ¬(b.eval x=0 ∧ c.eval x=0))
-    (prim : δ.eval x=0 → B.eval x=0 → B.derivative.eval x≠0)
-    (sa : (a*B).derivative=δ*p₀) (sb : (b*B).derivative=δ*p₁) (sc : (c*B).derivative=δ*p₂) :
-    δ.eval x≠0 := by
-  intro dz
-  have va := congrArg (fun q : K[X] => q.eval x) sa
-  have bz : B.eval x=0 := by
-    simp only [derivative_mul,eval_add,eval_mul,a0,zero_mul,add_zero,dz] at va
-    exact (mul_eq_zero.mp va).resolve_left ad
-  have vanishes (g pg : K[X]) (s : (g*B).derivative=δ*pg) : g.eval x=0 := by
-    have e := congrArg (fun q : K[X] => q.eval x) s
-    simp only [derivative_mul,eval_add,eval_mul,bz,dz,mul_zero,zero_mul,zero_add] at e
-    exact (mul_eq_zero.mp e).resolve_right (prim dz bz)
-  exact offContent ⟨vanishes b p₁ sb,vanishes c p₂ sc⟩
 
-theorem exterior_quadratic (a b c δ B M κ : K[X]) (x : K)
-    (opZero : op a κ (M*(b*B^2+c*δ^2))=0)
-    (a0 : a.eval x=0) (ad : a.derivative.eval x≠0)
-    (outside : M.eval x≠0) (denom : δ.eval x≠0)
-    (offContent : ¬(b.eval x=0 ∧ c.eval x=0)) :
-    b.eval x≠0 ∧ b.eval x*(B.eval x/δ.eval x)^2+c.eval x=0 := by
-  have e := op_eval_at_root a κ (M*(b*B^2+c*δ^2)) x a0
-  rw [opZero,eval_zero,eval_mul] at e
-  have h := (mul_eq_zero.mp e.symm).resolve_left (pow_ne_zero _ ad)
-  have h' := (mul_eq_zero.mp h).resolve_left outside
-  simp only [eval_add,eval_mul,eval_pow] at h'
-  have eq : b.eval x*(B.eval x/δ.eval x)^2+c.eval x=0 := by
-    field_simp
-    linear_combination h'
-  refine ⟨?_,eq⟩
-  intro z
-  exact offContent ⟨z,by simpa [z] using eq⟩
 
-/-- The slope-free value at the chosen exterior ordinate follows from the
-same syzygy whenever the slope fibre vanishes there. -/
-theorem exterior_slope_free {ι : Type*} [Fintype ι]
-    (h p : ι→ K[X]) (ex : ι→ℕ) (δ B : K[X]) (x : K) (denom : δ.eval x≠0)
-    (syzygy : ∀ i,(h i*B).derivative=δ*p i)
-    (slope : (∑ i,(h i).eval x*(B.eval x/δ.eval x)^(ex i))=0) :
-    (∑ i,((p i).eval x+(h i).derivative.eval x*(B.eval x/δ.eval x))*
-      (B.eval x/δ.eval x)^(ex i))=0 := by
-  have rel (i : ι) :
-      (p i).eval x+(h i).derivative.eval x*(B.eval x/δ.eval x)=
-        (B.derivative.eval x/δ.eval x)*(h i).eval x := by
-    have e := congrArg (fun q : K[X] => q.eval x) (syzygy i)
-    simp only [derivative_mul,eval_add,eval_mul] at e
-    field_simp
-    have htwo : (2:K)=0 := CharP.cast_eq_zero _ 2
-    linear_combination -e+htwo*((h i).derivative.eval x*B.eval x)
-  simp_rw [rel,mul_assoc,←Finset.mul_sum,slope,mul_zero]
 
 end ProximityPrize.SubmissionBinaryLower.B6407ExteriorHasse
 
@@ -339,19 +242,6 @@ set_option maxHeartbeats 1600000
 local notation (priority := high) "X" => Polynomial.X
 variable {K : Type*} [Field K] [CharP K 2]
 
-theorem flat_roots_card (g : K[X]) (gn : g≠0) (flat : g.derivative=0) :
-    g.roots.toFinset.card≤ g.natDegree/2 := by
-  have prod : (∏ x∈g.roots.toFinset,(X-C x)^2)∣g := by
-    apply Finset.prod_dvd_of_coprime
-    · intro x _ z _ ne
-      exact (Polynomial.isCoprime_X_sub_C_of_isUnit_sub (isUnit_iff_ne_zero.mpr (sub_ne_zero.mpr ne))).pow
-    · intro x hx
-      have root := (mem_roots gn).mp (Multiset.mem_toFinset.mp hx)
-      exact square_dvd_of_root_derivative_zero g x root flat
-  have deg := natDegree_le_of_dvd prod gn
-  rw [natDegree_prod _ _ (fun _ _ => pow_ne_zero _ (X_sub_C_ne_zero _))] at deg
-  simp only [natDegree_pow,natDegree_X_sub_C,mul_one,Finset.sum_const,nsmul_eq_mul,Nat.cast_id] at deg
-  omega
 
 theorem denominator_factor (a : K[X]) (an : a≠0) :
     ∃ g : K[X],g≠0 ∧ g.derivative=0 ∧ g*denominator a=a := by
@@ -371,53 +261,6 @@ theorem denominator_factor (a : K[X]) (an : a≠0) :
     exact ((mul_eq_zero.mp ((mul_eq_zero.mp zero).resolve_right dn)).resolve_right dn)
   exact ⟨g,gn,flat,fact⟩
 
-theorem simple_roots_of_factorization (a D g d : K[X]) (an : a≠0) (Dn : D≠0)
-    (gn : g≠0) (dn : d≠0) (flat : g.derivative=0) (fact : g*d=a) (cop : IsCoprime d d.derivative)
-    (T H : ℕ) (aDeg : a.natDegree≤ T) (DDeg : D.natDegree≤ H)
-    (split : d.Splits) :
-    ∃ S : Finset K,d.natDegree-(T-d.natDegree)/2-H≤ S.card ∧
-      ∀ x∈S,a.eval x=0 ∧ a.derivative.eval x≠0 ∧ D.eval x≠0 := by
-  have gt : g.natDegree≤ T-d.natDegree := by
-    have e := congrArg natDegree fact
-    rw [natDegree_mul gn (show d≠0 from dn)] at e
-    omega
-  have dsep : d.Separable := cop
-  have dcard : d.roots.toFinset.card=d.natDegree := by
-    rw [Multiset.toFinset_card_of_nodup (Polynomial.nodup_roots dsep)]
-    exact split.natDegree_eq_card_roots.symm
-  let bad := g.roots.toFinset∪D.roots.toFinset
-  let S := d.roots.toFinset \ bad
-  have badg := (flat_roots_card _ gn flat).trans (Nat.div_le_div_right gt)
-  have badD := (Multiset.toFinset_card_le D.roots).trans ((card_roots' _).trans DDeg)
-  have boundBad : bad.card≤(T-d.natDegree)/2+H :=
-    (Finset.card_union_le _ _).trans (Nat.add_le_add badg badD)
-  have covering : d.roots.toFinset⊆S∪bad := by
-    intro x hx
-    by_cases hb : x∈bad
-    · exact Finset.mem_union_right _ hb
-    · exact Finset.mem_union_left _ (Finset.mem_sdiff.mpr ⟨hx,hb⟩)
-  have count := (Finset.card_le_card covering).trans (Finset.card_union_le _ _)
-  rw [dcard] at count
-  refine ⟨S,?_,?_⟩
-  · change d.natDegree-(T-d.natDegree)/2-H≤ S.card
-    omega
-  intro x hx
-  obtain ⟨dr,notBad⟩ := Finset.mem_sdiff.mp hx
-  have dx : d.eval x=0 := (mem_roots dn).mp (Multiset.mem_toFinset.mp dr)
-  have gx : g.eval x≠0 := fun h => notBad (Finset.mem_union_left _
-    (Multiset.mem_toFinset.mpr ((mem_roots gn).mpr h)))
-  have Dnz : D.eval x≠0 := fun h => notBad (Finset.mem_union_right _
-    (Multiset.mem_toFinset.mpr ((mem_roots Dn).mpr h)))
-  have dp : d.derivative.eval x≠0 := by
-    intro z
-    obtain ⟨P,Q,e⟩ := cop
-    have ev := congrArg (fun u : K[X] => u.eval x) e
-    change (P*d+Q*d.derivative).eval x=(1:K[X]).eval x at ev
-    simpa [dx,z] using ev
-  refine ⟨?_,?_,Dnz⟩
-  · rw [←fact,eval_mul,dx,mul_zero]
-  · rw [←fact,derivative_mul,flat,zero_mul,zero_add,eval_mul]
-    exact mul_ne_zero gx dp
 
 
 end ProximityPrize.SubmissionBinaryLower.B6407ExteriorHasse

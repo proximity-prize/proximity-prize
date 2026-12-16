@@ -1,17 +1,19 @@
-import ProximityPrize.SubmissionBinaryLower.GroupOfGBook45
+import ProximityPrize.SubmissionBinaryLower.G49Book
+import ProximityPrize.SubmissionBinaryLower.FourthJetTCharge49
+import ProximityPrize.SubmissionBinaryLower.FourthJetChargeValue49
 import ProximityPrize.SubmissionBinaryLower.PackOfFourthMoveCharge47
 import ProximityPrize.SubmissionBinaryLower.GroupOfHasseCap41
 import ProximityPrize.SubmissionBinaryLower.GroupOfJMass46
 import ProximityPrize.SubmissionBinaryLower.GroupOfTerminalJetNative44
 import ProximityPrize.SubmissionBinaryLower.GroupOfGGlobal45
 import ProximityPrize.SubmissionBinaryLower.GroupOfAlphaWallRows6436
-import ProximityPrize.SubmissionBinaryLower.GroupOfFourthTNormalize47
+import ProximityPrize.SubmissionBinaryLower.PackOfFourthTVal47
 
 -- Source unit FourthMoveEnvelope47.lean
 section UnitOfFourthMoveEnvelope47
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 set_option autoImplicit false
-abbrev GrowsMove47 := GrowsMove48
+abbrev GrowsMove47 := GrowsMove49
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 end UnitOfFourthMoveEnvelope47
 
@@ -19,7 +21,7 @@ end UnitOfFourthMoveEnvelope47
 section UnitOfFourthMoveBook47
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 set_option autoImplicit false
-abbrev move47_of_scores := rowMove48_of_scores
+abbrev move47_of_scores := rowMove49_of_scores
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 end UnitOfFourthMoveBook47
 
@@ -57,13 +59,14 @@ variable {D : KerD45Data} {s : KerD45Syzygy D} {p q r : K[X]} {R T : E}
 variable {A : NativeAlphaData s p q R T}
 variable {B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
 
+attribute [local irreducible] refund49 rebate49 Ndom
 theorem native_terminal_window_move47
     (data : A.TerminalData B r) (cut pole:K[X]) (cn:cut≠0) (pn:pole≠0) (moved:ChargeSupport47 data cut pole) (p0 : s.P0 ≠ 0) (bn : D.gj 1 ≠ 0) (qn : q ≠ 0)
     (p2 : p ^ 2 = (D.gj 2 * D.gj 0).derivative)
     (q2 : q ^ 2 = (D.gj 2 * D.gj 1).derivative) (r2 : r ^ 2 = (D.gj 1 * D.gj 0).derivative)
     (Tn : T ≠ 0) (norm : (D.f1.map planeMap).eval (planeValue s) / planeMap (D.gj 2) =
       (planeMap Ndom) ^ 3 * R ^ 4 + (planeMap Ndom) ^ 4 * T ^ 4)
-    (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 469000)
+    (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 471100)
     (cap : ∀ i, D.k i ≤ 3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0)
@@ -85,7 +88,7 @@ theorem native_terminal_window_move47
     let nLow : ℚ := ((D.n0 + D.n1 : ℕ) : ℤ)
     let nOne : ℚ := (D.n1 : ℤ)
     let nThree : ℚ := (D.n3 : ℤ)
-    GrowsMove47 (cut.natDegree:ℚ) (pole.natDegree:ℚ) degR zDen degK degU degY nLow nOne nThree := by
+    GrowsMove47 (cut.natDegree:ℚ) (pole.natDegree:ℚ) (rebate49 D cut pole:ℚ) degR zDen degK degU degY nLow nOne nThree := by
   let H : ℤ := ((2 ^ j : ℕ) : ℤ)
   let JL := J.map jK
   let eL := e.map jK
@@ -215,12 +218,12 @@ theorem native_terminal_window_move47
           422*(ord x gV)-299*(ord x yV)+169*(terminalDerivativeCharge j J x)+60*(H * ord x log)+
           21*(H * (ord x Rexpr - |ord x root|))-1171*(alphaThreeCredit D x)+
           2597*(squarePolarAllowance D x)-1298*(orderOneCredit D x)) ∧
-      (∀ (t' : ℤ) (P' : Point39.Weight), Point39.Range43 t' H → (t'= -512 → (B.den.natDegree:ℤ)=0) →
-        P'.V=0 → 0≤ P'.A ∧ 0≤ P'.B ∧ P'.C≤ P'.B → Point39.Valid45 t' Point39.gSpec45 P' →
+      (∀ (t' : ℤ) (P' : Point39.Weight) (Q':ℤ), 0≤ Q' → Point39.Range43 t' H → (t'= -512 → (B.den.natDegree:ℤ)=0) →
+        P'.V=0 → 0≤ P'.A ∧ 0≤ P'.B ∧ P'.C+4*Q'≤ P'.B → Point39.Valid49 t' Point39.gSpec45 P' Q' →
       0 ≤ P'.score (ord x kV-2*ord x dc-ord x dp) (2 * ord x dV + ord x yV-ord x dc-ord x dp) (ord x gV - ord x rV+ord x dc)
         (ord x gV) (ord x yV) (terminalDerivativeCharge j J x) (H * ord x log)
         (H * (ord x Rexpr - |ord x root|)) (H * ord x jet) (ord x zV) (alphaThreeCredit D x)
-        (squarePolarAllowance D x) (orderOneCredit D x) (if 0< ord x gV then ord x yV else 0) (H*ord x Wg)) ∧
+        (squarePolarAllowance D x) (orderOneCredit D x) (if 0< ord x gV then ord x yV else 0) (H*ord x Wg)+Q'*(refund49 D cut pole x:ℤ)) ∧
       (t≠.h16 → mode≠.z → sel=.skip →
       0 ≤ Point39.twoWeight.score (ord x kV) (2 * ord x dV + ord x yV) (ord x gV - ord x rV)
         (ord x gV) (ord x yV) (terminalDerivativeCharge j J x) (H * ord x log)
@@ -299,7 +302,7 @@ theorem native_terminal_window_move47
         (ord x root) (ord x (root+1)) ((H*ord x log)/H) (ord x jet) := by
       rw [hJmult,Int.mul_ediv_cancel_left _ hHpos.ne',Int.mul_ediv_cancel_left _ hHpos.ne']
       exact (jetLocal x).1
-    have pole : 0 < (data.pointNumbers x m).secondDenominator → 0 ≤ ord x jet := by
+    have poleJ : 0 < (data.pointNumbers x m).secondDenominator → 0 ≤ ord x jet := by
       intro hx
       apply (jetLocal x).2
       have he : (data.pointNumbers x m).secondDenominator = H * (eL.rootMultiplicity x : ℤ) := by
@@ -421,7 +424,7 @@ theorem native_terminal_window_move47
         (ord x Rexpr - |ord x root|) (terminalDerivativeCharge j J x) t (orderOneCredit D x) mode (ord x jet)
         (Point39.selected43 t) sel (ord x W) (Point39.ready43 t mode sel retained)
         range one0 one hs zd hGdiv hzdiv hc_eq hb_eq hΛ_lo hΛ_ev hh_lo hh_unit hh_4 hh_mod1 hh_pole
-        jloc.forget pole wloc.forget strongPole hnear
+        jloc.forget poleJ wloc.forget strongPole hnear
     constructor
     · intro isZ
       subst mode
@@ -433,14 +436,14 @@ theorem native_terminal_window_move47
       obtain ⟨hb0,ν,hν,boundν,hlν,hhν,hnν,vν,_⟩ := hnear h1 h2 h3
       exact ⟨hb0,ν,hν,boundν,hlν,hhν,hnν,vν⟩
     constructor
-    · intro t' P' rg sp vz plus val
+    · intro t' P' Q' qp rg sp vz plus val
       have zv : t'= -512 → (data.pointNumbers x m).secondDenominator = 0 := by
         intro h
         exact extended_constant_zero_6436 x B.den (by exact_mod_cast sp h)
-      refine (moved x m kind atSite pr).charge pr j level (ord x root) (H * ord x log)
+      refine (moved x m kind atSite pr).charge49 pr j level (ord x root) (H * ord x log)
         (ord x Rexpr - |ord x root|) (terminalDerivativeCharge j J x) t' (orderOneCredit D x)
-        (ord x jet) (ord x Wg) P' vz val plus rg one0 one (fun eq => zero_site47 (eq ▸ atSite)) hs zv hGdiv hzdiv hc_eq hb_eq hΛ_lo hΛ_ev
-        hh_lo hh_unit hh_4 hh_mod1 (Point39.condense45 gloc lowg) ?_
+        (ord x jet) (ord x Wg) P' vz Q' qp val plus rg one0 one (fun eq => zero_site47 (eq ▸ atSite)) hs zv hGdiv hzdiv hc_eq hb_eq hΛ_lo hΛ_ev
+        hh_lo hh_unit hh_4 hh_mod1 (Point39.condense45 gloc lowg) ?_ (refund49 D cut pole x:ℤ) (Int.natCast_nonneg _) (data.paypoint49 p2 q2 r2 cut pole x atSite pr)
       intro h1 h2 h3
       obtain ⟨w,z,wt,jt,yt,xt,uv,_,_,fresh,_⟩ := hnearAll h1 h2 h3
       exact ⟨w,z,wt,jt,yt,xt,uv,fresh⟩
@@ -514,7 +517,7 @@ theorem native_terminal_window_move47
     unfold H
     rw [add_comm]
     exact_mod_cast minY43
-  have paid := Point39.move47_of_scores t mode sel (cut.natDegree:ℤ) (pole.natDegree:ℤ) H (spatialDegree R) (B.den.natDegree:ℤ)
+  have paid := Point39.move47_of_scores t mode sel (cut.natDegree:ℤ) (pole.natDegree:ℤ) (rebate49 D cut pole:ℤ) H (spatialDegree R) (B.den.natDegree:ℤ)
       (spatialDegree (nativeDeterminantValue p q r)) U ((alphaY (C A.eta) B.num B.den).natDegree:ℤ)
       ((D.n0+D.n1:ℕ):ℤ) (D.n1:ℤ) (D.n3:ℤ) _ _ _ _ _ _ _ _ _ hdK hc_cap hlog_le0 hsum_R_mul jetCap hlow_sum
       (by positivity) capG (fun ret => by
@@ -548,8 +551,8 @@ theorem native_terminal_window_move47
           hone_sum,hth_sum] at sum43
         rw [hdG,hdY,hdR,hdD] at sum43
         exact sum43)
-      (fun t' P' rg sp vz plus val => by
-        have sum43 := Finset.sum_le_sum (fun x hx => (hpoint x hx).2.2.1 t' P' rg sp vz plus val)
+      (fun t' P' Q' qp rg sp vz plus val => by
+        have sum43 := Finset.sum_le_sum (fun x hx => (hpoint x hx).2.2.1 t' P' Q' qp rg sp vz plus val)
         simp only [Point39.Weight.score,Finset.sum_const_zero,Finset.sum_sub_distrib,
           Finset.sum_add_distrib,← Finset.mul_sum,
           terminal_sum_degree zV sites hsub_z,terminal_sum_degree gV sites hsub_g,terminal_sum_degree rV sites hsub_r,
@@ -557,7 +560,9 @@ theorem native_terminal_window_move47
           terminal_sum_degree jet sites hsub_jet,terminal_sum_degree log sites hsub_log,terminal_sum_degree Wg sites hsub_Wg,terminal_sum_degree dc sites hsub_dc,hdC,terminal_sum_degree dp sites hsub_dp,hdP,
           hone_sum,hth_sum,hdZ] at sum43
         rw [hdG,hdY,hdR,hdD] at sum43
-        exact sum43)
+        have rec49:(∑x∈sites,(refund49 D cut pole x:ℤ)) ≤ (rebate49 D cut pole:ℤ) := by
+          exact_mod_cast refund49_sum D cut pole sites
+        exact sum43.trans (add_le_add_right (mul_le_mul_of_nonneg_left rec49 qp) _))
   dsimp only
   unfold U at paid
   push_cast at paid ⊢

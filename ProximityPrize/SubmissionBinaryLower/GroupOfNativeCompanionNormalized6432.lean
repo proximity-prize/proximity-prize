@@ -464,12 +464,12 @@ theorem remove_escapes {u₀ u₁ : I→ K} {q : ℕ} (hq : q=1 ∨ q=2)
 /-- The actual fit set and low signed gap make the first-component test
 automatic. The order-three count may include larger orders. -/
 theorem fit_load_of_low_gap (D : KerD45Data) (upper : D.W_F<5872020)
-    (gap : B6401FactorBound.G_val D.W_F D.k D.Az<62401) :
+    (gap : B6401FactorBound.G_val D.W_F D.k D.Az<63401) :
     2*D.W_F-6*wY+2<∑ i∈D.Az,2*D.k i := by
   have g := B6401FactorBound.sum_2k_sub_1_le_G_val D.W_F D.k D.Az
   have h := D.hWF_lo
   have many := D.hAz_card
-  change 1479061≤ D.Az.card at many
+  change 1478981≤ D.Az.card at many
   rw [Finset.sum_sub_distrib,Finset.sum_const] at g
   simp only [nsmul_eq_mul,Nat.cast_id,mul_one] at g
   have cast : ((∑ i∈D.Az,2*D.k i : ℕ):ℤ)=∑ i∈D.Az,2*(D.k i:ℤ) := by
@@ -484,7 +484,7 @@ theorem remove_escapes_of_low_gap {u₀ u₁ : I→ K} {q : ℕ} (hq : q=1 ∨ q
     (S : Finset K) (P : K→ K[X]) (Az : K→ Finset I)
     (d : ∀ z∈S,NativeAt f z (P z) (Az z))
     (detLoad : 3*f.WF-8*wY+1<2*(∑ i : I,KerD45Data.detOrd (f.k i)))
-    (gap : ∀ z∈S,B6401FactorBound.G_val f.WF f.k (Az z)<62401)
+    (gap : ∀ z∈S,B6401FactorBound.G_val f.WF f.k (Az z)<63401)
     (pd : ∀ z∈S,(P z).natDegree≤ wY)
     (agree : ∀ z∈S,∀ i∈Az z,(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
     (bad : ∀ z∈S,BadOn6407 u₀ u₁ (Az z)) :
@@ -1165,12 +1165,6 @@ theorem beta_level_derivative_cap (j : ℕ) (M low high d e Mn : F[X])
   rw [←eq] at sum
   omega
 
-theorem beta_level_zero_derivative_cap (M low high d e Mn : F[X])
-    (small : 0< low.natDegree ∧ low.natDegree<8) (en : e≠0)
-    (linear : high.derivative.natDegree≤0) (split : M=low+high^8)
-    (source : Mn=M*e^8+d^8) :
-    (d*e).derivative.natDegree≤ e.natDegree+Mn.natDegree/8 :=
-  beta_level_derivative_cap 3 M low high d e Mn small en linear split source
 
 section Native
 
@@ -1281,11 +1275,6 @@ theorem native_locator_power_split (j : ℕ) (jp : 0< j) : ∃ low high : K[X],
   rw [subDomPoly_21] at linearized lc
   exact linearized_power_split j jp Ndom linearized lc
 
-theorem native_beta_level_zero_derivative_cap (d e Mn : K[X]) (en : e≠0)
-    (source : Mn=Ndom*e^8+d^8) :
-    (d*e).derivative.natDegree≤ e.natDegree+Mn.natDegree/8 := by
-  obtain ⟨low,high,lo,hi,hd,m⟩ := native_locator_eighth_split
-  exact beta_level_zero_derivative_cap Ndom low high d e Mn ⟨lo,hi⟩ en hd m source
 
 
 

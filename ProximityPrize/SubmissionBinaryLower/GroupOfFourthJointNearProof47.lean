@@ -32,46 +32,12 @@ private theorem seedW {P:BiPoly (Polynomial K)} {q h:ℕ} (x:K) (y:K[X])
 
 open B6407Prefix
 
-theorem lift_order [Fintype K] (F G:ContactPoly (Polynomial K)) (x:K) (y:K[X])
-    {s d q H T:ℕ} (hy:y.natDegree≤ q) (hf:mixed q F≤ H) (hg:mixed q G≤ T)
-    (room:T+s*H+H < Fintype.card K)
-    (ordinary:∀z:K, (fibre F x y 1).eval z ≠ 0 →
-      OrdinaryOrder ((lineShiftHom x y (resultant F G 1 s)).map (mapRingHom (evalRingHom z))) d)
-    (hn:fibre F x y 1≠0) : OrdGE (resultant F G 1 s) x y d := by
-  intro i j ij
-  let Q:=lineShiftHom x y (resultant F G 1 s)
-  let a:=(Q.coeff j).coeff i
-  suffices h : a*fibre F x y 1=0 from (mul_eq_zero.mp h).resolve_right hn
-  apply eq_zero_of_natDegree_lt_card_of_eval_eq_zero _ Function.injective_id
-  · intro z
-    rw [id_eq,eval_mul]
-    by_cases hz:(fibre F x y 1).eval z=0
-    · rw [hz,mul_zero]
-    have o:=ordinary z hz i j ij
-    simp only [coeff_map,coe_mapRingHom,coe_evalRingHom] at o
-    exact mul_eq_zero_of_left o _
-  · exact natDegree_mul_le.trans_lt ((Nat.add_le_add (seedW x y hy
-      (resultant_weight F G q H T s hf hg) i j) (fibre_cap x y hy hf 1)).trans_lt room)
 
 end
 end
 section
 noncomputable section
 
-theorem power_law [Fintype K] (F G:ContactPoly (Polynomial K)) (x:K) (y:K[X])
-    {s d q H T:ℕ} (hy:y.natDegree≤ q) (hf:mixed q F≤ H) (hg:mixed q G≤ T)
-    (room:T+s*H+H < Fintype.card K)
-    (lin:F.natDegree=1) (gdeg:G.natDegree≤ s) (ev:s%2=0)
-    (inv:contactDeriv F=0) (ginv:contactDeriv G=0)
-    (tests:TangentTests F G x y s d) : PowerLaw F G x y s d := by
-  constructor
-  · apply lift_order F G x y hy hf hg room
-    intro z hn
-    exact ordinary47 F G x y s d lin gdeg ev inv ginv z hn
-      (fun a b ab => powerShear_eval _ _ _ _ _ z hn (tests a b ab))
-  · intro z P onF fit hn
-    exact fitted47 F G x y s d lin gdeg ev inv ginv z P onF fit hn
-      (fun a b ab => powerShear_eval _ _ _ _ _ z hn (tests a b ab))
 
 end
 end

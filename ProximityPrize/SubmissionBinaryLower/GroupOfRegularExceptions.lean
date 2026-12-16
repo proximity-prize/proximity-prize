@@ -82,19 +82,6 @@ lemma wdegBiDom_le_of_wdeg_coeff {A : Type*} [CommRing A] [IsDomain A] {wY W : �
   rw [wdegBiDom_le_iff]; intro j i hnz
   have := (wdeg_le_iff wY W Fpoly).mp hW k j i hnz; omega
 
-lemma checkCapWitness_d2_no_p64 {m s cHiNum cHiDen δNum δDen hiGNum hiGDen q₀ : ℕ} {w : CapWitness}
-    (h : checkCapWitness 2 m s cHiNum cHiDen δNum δDen hiGNum hiGDen q₀ w = true) :
-    w.useP64 = false := by
-  cases hu : w.useP64
-  · rfl
-  · exfalso
-    unfold checkCapWitness at h
-    by_cases hbad : (m == 0 || s < 2 || cHiDen == 0 || δNum == 0 || δDen == 0 || hiGDen == 0) = true
-    · simp only [hbad, ↓reduceIte] at h; cases h
-    · simp only [hbad, hu, Bool.not_true, Bool.false_eq_true, ↓reduceIte, Bool.and_eq_true] at h
-      have hs := h.1
-      unfold checkSideP64 at hs
-      simp at hs
 
 lemma evalContact_contactDeriv {F : Type*} [Field F] [CharP F 2]
     (Q : ContactPoly F) (P : Polynomial F) :
@@ -190,25 +177,7 @@ def G_val (W_F : ℕ) (k : Idx → ℕ) (Az : Finset Idx) : ℤ :=
       5 * (Az.filter fun i => 3 ≤ k i).card : ℕ) : ℤ) +
     ((Az.filter fun i => k i = 0).card : ℤ)
 
-lemma G_val_eq_D (D : KerD45Data) :
-    G_val D.W_F D.k D.Az = (D.W_F : ℤ) - ((wY - 1 : ℕ) : ℤ) -
-      ((D.a1 + 3 * D.a2 + 5 * D.a3 : ℕ) : ℤ) + (D.a0 : ℤ) := by
-  have hfc : ∀ {P : Idx → Prop} (i1 i2 : DecidablePred P),
-      (@Finset.filter Idx P i1 D.Az).card = (@Finset.filter Idx P i2 D.Az).card :=
-    fun _ _ => congrArg Finset.card (by ext i; simp only [Finset.mem_filter])
-  have ha0 : (D.Az.filter fun i => D.k i = 0).card = D.a0 := by unfold KerD45Data.a0; exact hfc _ _
-  have ha1 : (D.Az.filter fun i => D.k i = 1).card = D.a1 := by unfold KerD45Data.a1; exact hfc _ _
-  have ha2 : (D.Az.filter fun i => D.k i = 2).card = D.a2 := by unfold KerD45Data.a2; exact hfc _ _
-  have ha3 : (D.Az.filter fun i => 3 ≤ D.k i).card = D.a3 := by unfold KerD45Data.a3; exact hfc _ _
-  unfold G_val
-  rw [ha0, ha1, ha2, ha3]
 
-lemma G_val_nonneg (D : KerD45Data) : 0 ≤ G_val D.W_F D.k D.Az := by
-  rw [G_val_eq_D]
-  have h1 := D.a1_3a2_5a3_le
-  have h2 := D.hWF_lo
-  have hw : 1 ≤ wY := by norm_num [wY]
-  omega
 
 lemma sum_2k_sub_1_le_G_val (W_F : ℕ) (k : Idx → ℕ) (Az : Finset Idx) :
     (W_F : ℤ) - ((wY - 1 : ℕ) : ℤ) - ∑ i ∈ Az, (2 * (k i : ℤ) - 1) ≤ G_val W_F k Az := by
@@ -773,34 +742,6 @@ set_option autoImplicit false
 set_option maxHeartbeats 1800000
 variable {K I : Type*} [Field K] [Fintype I] [DecidableEq I]
 
-theorem quartic_sites (w WF : ℕ) (hw : 0< w) (x : I ↪ K) (F : ContactPoly (Polynomial K))
-    (hF : wdeg w F≤ WF) (h4 : (F.coeff 1).natDegree=4)
-    (bad : Finset I) (zero : ∀ i∈bad,evalXAt (F.coeff 1) (x i)=0) :
-    bad.card+5*w≤ WF+1 := by
-  classical
-  let P := (F.coeff 1).coeff 4
-  have hf1 : F.coeff 1≠0 := by intro h; simp [h] at h4
-  have hp : P≠0 := by
-    change (F.coeff 1).coeff 4≠0
-    rw [←h4,coeff_natDegree]
-    exact leadingCoeff_ne_zero.mpr hf1
-  let xx : I ↪ K[X] := ⟨fun i => C (x i),fun i j h => x.injective (C_injective h)⟩
-  have hroot : bad.map xx ⊆ P.roots.toFinset := by
-    intro a ha
-    obtain ⟨i,hi,rfl⟩ := Finset.mem_map.mp ha
-    rw [Multiset.mem_toFinset,mem_roots hp]
-    have he := congrArg (fun p : Polynomial (Polynomial K) => p.coeff 4) (zero i hi)
-    change P.eval (C (x i))=0
-    simpa only [P,evalXAt,coeff_map,coe_evalRingHom,coeff_zero] using he
-  have hc : bad.card≤ P.natDegree := calc
-    _ = (bad.map xx).card := (Finset.card_map _).symm
-    _ ≤ P.roots.toFinset.card := Finset.card_le_card hroot
-    _ ≤ P.roots.card := Multiset.toFinset_card_le _
-    _ ≤ _ := card_roots' P
-  have upper := wdegBiDom_coeff_le_of_wdeg hF 1 hf1
-  have hh : P.natDegree+4*w≤ wdegBiDom w (F.coeff 1) :=
-    Finset.le_sup (f:=fun j => ((F.coeff 1).coeff j).natDegree+j*w) (mem_support_iff.mpr hp)
-  omega
 
 theorem normalized {N w WF n2 nb : ℕ} (hN : N≠0) (hw : w≠0) (sub : nb≤ n2)
     (roots : nb+5*w≤ WF+1) :
@@ -1003,24 +944,6 @@ theorem regular_miss (F G : ContactPoly (Polynomial K)) (x : K) (y : K[X]) (z : 
   change Polynomial.resultant (F.map φ) (G.map φ) 1 s=_
   exact (Polynomial.resultant_map_map F G 1 s φ).trans he
 
-theorem miss_of_monomial (F G : ContactPoly (Polynomial K)) (x : K) (y : K[X]) (z : K) (P : K[X]) (s b : ℕ)
-    (hF : F.natDegree≤1) (hG : G.natDegree≤ s) (onF : evalContact (evalZContact F z) P=0)
-    (r : ℕ) (c : K[X])
-    (quart : ordinateHom x y (F.coeff 1)=monomial r c)
-    (retained : c.eval z≠0) (miss : P.eval x≠y.eval z)
-    (hd : C ((Polynomial.X : (Polynomial K)[X])-C (C x))^(2*b) ∣ resultant F G 1 s) :
-    (Polynomial.X-C x)^(2*b) ∣ evalContact (evalZContact G z) P := by
-  let φ := Polynomial.mapRingHom (Polynomial.mapRingHom (evalRingHom z))
-  apply missed_roots_of_resultant (evalZContact F z) (evalZContact G z) P x s b
-    (natDegree_map_le.trans hF) (natDegree_map_le.trans hG) onF (unit_at_miss_of_monomial F x y z P r c quart retained miss)
-  obtain ⟨p,hp⟩ := hd
-  refine ⟨φ p,?_⟩
-  have he := congrArg φ hp
-  rw [map_mul,map_pow] at he
-  have hj : φ (C ((Polynomial.X : (Polynomial K)[X])-C (C x))) = C (Polynomial.X-C x) := by simp [φ]
-  rw [hj] at he
-  change Polynomial.resultant (F.map φ) (G.map φ) 1 s=_
-  exact (Polynomial.resultant_map_map F G 1 s φ).trans he
 
 end ProximityPrize.SubmissionBinaryLower.B6402RegularWitness
 

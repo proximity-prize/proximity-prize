@@ -5,11 +5,11 @@ import ProximityPrize.SubmissionBinaryLower.PDCPole48
 import ProximityPrize.SubmissionBinaryLower.PDCFar47
 import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralDegree6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfEBook45
-import ProximityPrize.SubmissionBinaryLower.AlphaApplyZ48
+import ProximityPrize.SubmissionBinaryLower.AlphaApplyZ49
 import ProximityPrize.SubmissionBinaryLower.GroupOfJMass46
 import ProximityPrize.SubmissionBinaryLower.GroupOfHasseCap41
 import ProximityPrize.SubmissionBinaryLower.GroupOfTerminalJetNative44
-import ProximityPrize.SubmissionBinaryLower.GroupOfGGlobal45
+import ProximityPrize.SubmissionBinaryLower.AlphaSkipApply49
 import ProximityPrize.SubmissionBinaryLower.GroupOfTerminalJetNative44
 import ProximityPrize.SubmissionBinaryLower.GroupOfAlphaWallRows6436
 import ProximityPrize.SubmissionBinaryLower.GroupOfAlphaWallRows6436
@@ -53,7 +53,7 @@ theorem native_terminal_wall1_window_global_E45
     (q2 : q ^ 2 = (D.gj 2 * D.gj 1).derivative) (r2 : r ^ 2 = (D.gj 1 * D.gj 0).derivative)
     (Tn : T ≠ 0) (norm : (D.f1.map planeMap).eval (planeValue s) / planeMap (D.gj 2) =
       (planeMap Ndom) ^ 3 * R ^ 4 + (planeMap Ndom) ^ 4 * T ^ 4)
-    (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 469000)
+    (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 471100)
     (cap : ∀ i, D.k i ≤ 3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0)
@@ -76,7 +76,7 @@ theorem native_terminal_wall1_window_global_E45
     let nOne : ℚ := (D.n1 : ℤ)
     let nThree : ℚ := (D.n3 : ℤ)
     Erows45 degR zDen degK degU degY nLow nOne nThree ∨
-    GrowsMove48 (cut.natDegree:ℚ) (pole.natDegree:ℚ) degR zDen degK degU degY nLow nOne nThree := by
+    PERows49 (cut.natDegree:ℚ) (pole.natDegree:ℚ) degR zDen degK degU degY nLow nOne nThree := by
   let H : ℤ := ((2 ^ j : ℕ) : ℤ)
   let JL := J.map jK
   let eL := e.map jK
@@ -227,10 +227,10 @@ theorem native_terminal_wall1_window_global_E45
         (H * (ord x Rexpr - |ord x root|)) (H * ord x jet) (ord x zV) (alphaThreeCredit D x)
         (squarePolarAllowance D x) (orderOneCredit D x) (if 0< ord x gV then ord x yV else 0) (H*ord x W)) ∧
       (mode=.z →
-        0 ≤ 411*(ord x kV)+578*(2 * ord x dV + ord x yV)-145*(ord x gV - ord x rV)-
-          422*(ord x gV)-299*(ord x yV)+169*(terminalDerivativeCharge j J x)+60*(H * ord x log)+
-          21*(H * (ord x Rexpr - |ord x root|))-1184*(alphaThreeCredit D x)+
-          2591*(squarePolarAllowance D x)-1296*(orderOneCredit D x)) ∧
+        0 ≤ 10800*(ord x kV)+13902*(2 * ord x dV + ord x yV)-2624*(ord x gV - ord x rV)-
+          11649*(ord x gV)-7624*(ord x yV)+4815*(terminalDerivativeCharge j J x)+1689*(H * ord x log)+
+          505*(H * (ord x Rexpr - |ord x root|))-29516*(alphaThreeCredit D x)+
+          64715*(squarePolarAllowance D x)-32356*(orderOneCredit D x)) ∧
       (∀ (t' : ℤ) (P' : Point39.Weight), Point39.Range43 t' H → (t'= -512 → (B.den.natDegree:ℤ)=0) →
         P'.V=0 → Point39.Valid43 t' (Point39.specE45 sel) P' → 0≤ P'.A ∧ 0≤ P'.B ∧ P'.C≤ P'.B →
       0 ≤ P'.score (ord x kV-2*ord x dc-ord x dp) (2 * ord x dV + ord x yV-ord x dc-ord x dp) (ord x gV - ord x rV+ord x dc)
@@ -244,8 +244,8 @@ theorem native_terminal_wall1_window_global_E45
         (H * (ord x Rexpr - |ord x root|)) (H * ord x jet) (ord x zV) (alphaThreeCredit D x)
         (squarePolarAllowance D x) (orderOneCredit D x) (if 0< ord x gV then ord x yV else 0)
           (H*((14-a0)*ord x W+a0*ord x Wd))) ∧
-      (t≠.h16 → mode≠.z → sel=.skip →
-      0 ≤ Point39.twoWeight.score (ord x kV) (2 * ord x dV + ord x yV) (ord x gV - ord x rV)
+      (mode≠.z → sel=.skip →
+      0 ≤ Point39.two49.score (ord x kV) (2 * ord x dV + ord x yV) (ord x gV - ord x rV)
         (ord x gV) (ord x yV) (terminalDerivativeCharge j J x) (H * ord x log)
         (H * (ord x Rexpr - |ord x root|)) (H * ord x jet) (ord x zV) (alphaThreeCredit D x)
         (squarePolarAllowance D x) (orderOneCredit D x) (if 0< ord x gV then ord x yV else 0) (H*ord x R2)) := by
@@ -437,7 +437,7 @@ theorem native_terminal_wall1_window_global_E45
     constructor
     · intro isZ
       subst mode
-      refine local_z48 pr j level (ord x root) (H * ord x log)
+      refine local_z49 pr j level (ord x root) (H * ord x log)
         (ord x Rexpr - |ord x root|) (terminalDerivativeCharge j J x) (orderOneCredit D x)
         (ord x jet) one0 one hs hGdiv hzdiv hc_eq hb_eq hΛ_lo hΛ_ev hh_lo hh_unit hh_4 hh_mod1 hh_pole
         jloc.forget ?_
@@ -493,14 +493,10 @@ theorem native_terminal_wall1_window_global_E45
       intro a b c
       obtain ⟨w,z,wt,jt,yt,xt,uv,_,jj⟩ := hnear a b c
       exact ⟨w,z,wt,jt,yt,xt,uv,blend z jj⟩
-    intro n16 md ks
-    have high : ∀ Hh, t.bound Hh → 32≤ Hh := by
-      intro Hh bound
-      clear * - n16 bound
-      cases t <;> simp only [Point39.Window.bound] at bound <;> first | omega | contradiction
-    refine Point39.apply41 pr j level (ord x root) (H * ord x log)
+    intro md ks
+    refine Point39.applyTwo49 pr j level (ord x root) (H * ord x log)
       (ord x Rexpr - |ord x root|) (terminalDerivativeCharge j J x) t (orderOneCredit D x)
-      (ord x jet) (ord x R2) high range one0 one hs zd hGdiv hzdiv hc_eq hb_eq hΛ_lo hΛ_ev hh_lo hh_unit
+      (ord x jet) (ord x R2) range one0 one hs zd hGdiv hzdiv hc_eq hb_eq hΛ_lo hΛ_ev hh_lo hh_unit
       hh_4 hh_mod1 hh_pole ?_ ?_ ?_
     · rw [ks] at wloc
       exact wloc.1.2
@@ -584,8 +580,8 @@ theorem native_terminal_wall1_window_global_E45
           terminal_sum_degree jet sites hsub_jet,terminal_sum_degree log sites hsub_log,terminal_sum_degree W sites hsub_W,
           hone_sum,hth_sum,hdZ] at hsum
         rw [hdG,hdY,hdR,hdD] at hsum
-        exact hsum) (fun n16 md ks => by
-        have sum41 := Finset.sum_le_sum (fun x hx => (hpoint x hx).2.2.2.2 n16 md ks)
+        exact hsum) (fun md ks => by
+        have sum41 := Finset.sum_le_sum (fun x hx => (hpoint x hx).2.2.2.2 md ks)
         simp only [Point39.Weight.score,Finset.sum_const_zero,Finset.sum_sub_distrib,
           Finset.sum_add_distrib,← Finset.mul_sum,
           terminal_sum_degree zV sites hsub_z,terminal_sum_degree gV sites hsub_g,terminal_sum_degree rV sites hsub_r,
@@ -593,9 +589,10 @@ theorem native_terminal_wall1_window_global_E45
           terminal_sum_degree jet sites hsub_jet,terminal_sum_degree log sites hsub_log,terminal_sum_degree R2 sites hsub_2,
           hone_sum,hth_sum,hdZ] at sum41
         rw [hdG,hdY,hdR,hdD] at sum41
-        simp only [Point39.twoWeight] at sum41
+        simp only [Point39.two49] at sum41
         unfold U
-        linarith only [sum41,hdK,hc_cap,hlow_sum,cap2])
+        have hw : 16≤ H:= (H_properties j level).1
+        linarith only [sum41,hdK,hc_cap,hlow_sum,cap2,hlog_le0,hsum_R_mul,hw])
       range hrange min43 caps44 a0 (H*spatialDegree Wd) pair hcDiv (fun hh yy zz => by
         have hYe : YE=Y41-512 := by
           unfold YE Y41

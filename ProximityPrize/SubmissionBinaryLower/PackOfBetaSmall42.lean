@@ -470,66 +470,6 @@ structure ExteriorRootAssignment {D : KerD45Data} {S : KerD45Syzygy D} {p q r : 
     0≤ a ∧ 0≤ H ∧ 0≤ m x ∧ 0≤ a+2*r ∧ m x≤2*(a+2*r) ∧ 5*m x≤ a+H+8*t ∧
       exteriorRootClass (tag x) a H r t (m x)
 
-noncomputable def exteriorRootAssignment {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[X]}
-    (data : NativeFlatBetaData S p q r) (G : PlaceInputs D p q r) (sites : Finset L)
-    (outside : ∀ x∈sites, Outside x) (positive : ∀ x∈sites, 0< tauOrder data x) :
-    ExteriorRootAssignment data sites := by
-  have choose (x : L) (hx : x∈sites) : ∃ c : Fin 3, ∃ m : ℤ,
-      let a := leadingOrder D x
-      let H := middleExteriorOrder D x
-      let r := ROrder data x
-      let t := tauOrder data x
-      0≤ a ∧ 0≤ H ∧ 0≤ m ∧ 0≤ a+2*r ∧ m≤2*(a+2*r) ∧ 5*m≤ a+H+8*t ∧
-        exteriorRootClass c a H r t m := by
-    obtain ⟨liftY,_,order⟩ := native_beta_exterior_orders data G.middle G.qNonzero
-      G.pSquare G.qSquare G.rSquare x (outside x hx)
-    let m := -ord x (extend emb (planeValue S)+algebraMap L[X] (FractionRing L[X]) liftY)
-    have γ := order.determinant_order
-    have H := order.wronskian_order
-    have y := order.source_unit_at_denominator_root (positive x hx)
-    rw [y] at H
-    have p := order.plane_pole
-    have mc := order.middle_wronskian_contact
-    have basic : let a := leadingOrder D x; let h := middleExteriorOrder D x; let ρ := ROrder data x
-      0≤ a ∧ 0≤ h ∧ 0≤ m ∧ 0≤ a+2*ρ ∧ m≤2*(a+2*ρ) ∧ 5*m≤ a+h+8*tauOrder data x := by
-      dsimp only
-      refine ⟨order.leading_nonnegative,order.middle_nonnegative,order.pole_nonnegative,?_,?_,?_⟩
-      · simp only [leadingOrder,ROrder]
-        rw [← γ]
-        exact order.determinant_regular
-      · simp only [leadingOrder,ROrder]
-        rw [← γ]
-        exact p
-      · have lin : 2*(((q.map emb).rootMultiplicity x : ℤ)) =
-          leadingOrder D x+middleExteriorOrder D x+8*tauOrder data x := by
-          simpa [leadingOrder,middleExteriorOrder,tauOrder] using H
-        rw [← lin]
-        exact mc
-    rcases basic with ⟨a,h,p,g,b,c⟩
-    have alternatives := order.minimum_alternative
-    rw [y] at alternatives
-    rcases alternatives with first | second | third
-    · refine ⟨0,m,a,h,p,g,b,c,?_⟩
-      change 2*tauOrder data x≤ m+ROrder data x
-      change 2*tauOrder data x-ROrder data x≤ m at first
-      omega
-    · refine ⟨1,m,a,h,p,g,b,c,?_⟩
-      change 8*tauOrder data x+middleExteriorOrder D x≤2*m+4*ROrder data x+leadingOrder D x
-      change 8*tauOrder data x+middleExteriorOrder D x-leadingOrder D x-0-4*ROrder data x≤2*m at second
-      omega
-    · refine ⟨2,m,a,h,p,g,b,c,?_⟩
-      change 8*tauOrder data x≤4*ROrder data x+leadingOrder D x
-      change 8*tauOrder data x≤ leadingOrder D x+0+4*ROrder data x at third
-      omega
-  let assign (x : L) : Fin 3 × ℤ :=
-    if hx : x∈sites then
-      ⟨Classical.choose (choose x hx),Classical.choose (Classical.choose_spec (choose x hx))⟩
-    else (0,0)
-  refine ⟨fun x => (assign x).1,fun x => (assign x).2,positive,?_⟩
-  intro x hx
-  dsimp only [assign]
-  rw [dite_eq_left hx]
-  exact Classical.choose_spec (Classical.choose_spec (choose x hx))
 
 structure ExteriorRootTotals where
   tau : ℤ
@@ -606,70 +546,7 @@ local notation "L" => AlgebraicClosure K
 local notation "I" => BinaryIRSProfile.Index
 local notation "jK" => (algebraMap K L)
 
-noncomputable def betaLevelZeroPlaceAllowance (D : KerD45Data) (x : L) : ℤ :=
-  if h : ∃ i : I, jK (BinaryIRSProfile.domain i)=x then betaLevelZeroNodeAllowance (D.k (Classical.choose h))
-  else 0
 
-/-- Native level-zero derivative budget summed over the actual geometric
-roots of the reduced numerator. -/
-theorem native_beta_level_zero_gamma_budget {D : KerD45Data} {S : KerD45Syzygy D}
-    {p q r : K[X]} (data : NativeFlatBetaData S p q r) (bn : D.gj 1≠0) (qn : q≠0)
-    (p2 : p^2=(D.gj 2*D.gj 0).derivative) (q2 : q^2=(D.gj 2*D.gj 1).derivative)
-    (r2 : r^2=(D.gj 1*D.gj 0).derivative) (small : ∀ i, D.k i≤4)
-    (diff : (data.d*data.e).derivative≠0) :
-    let roots := (data.d.map jK).roots.toFinset
-    2*(data.d.natDegree : ℤ) - (∑ x∈roots, ord x (extend jK data.rootK)) -
-      (∑ x∈roots, betaLevelZeroPlaceAllowance D x) ≤
-        8*(data.e.natDegree : ℤ)+((data.source.natDegree-8*data.e.natDegree)/2 : ℕ) := by
-  dsimp only
-  let d := data.d.map jK
-  let e := data.e.map jK
-  let roots := d.roots.toFinset
-  have nz (P : K[X]) (Pn : P≠0) : P.map jK≠0 := (Polynomial.map_ne_zero_iff (jK).injective).mpr Pn
-  have dn : d≠0 := nz _ data.d_ne
-  have en : e≠0 := nz _ data.e_ne
-  have dp : (d*e).derivative≠0 := by
-    unfold d e
-    rw [←Polynomial.map_mul,derivative_map]
-    exact nz _ diff
-  have rootBudget := beta_level_zero_excess_root_budget d e dn en dp
-  have deg_d : d.natDegree=data.d.natDegree := natDegree_map_eq_of_injective (jK).injective _
-  have deg_de : (d*e).derivative.natDegree=(data.d*data.e).derivative.natDegree := by
-    unfold d e
-    rw [←Polynomial.map_mul,derivative_map,natDegree_map_eq_of_injective (jK).injective]
-  rw [deg_d,deg_de] at rootBudget
-  have degree := native_beta_level_zero_derivative_cap data.d data.e data.source data.e_ne data.source_form
-  have item (x : L) (hx : x∈roots) :
-      2*(d.rootMultiplicity x : ℤ)-ord x (extend jK data.rootK)-betaLevelZeroPlaceAllowance D x≤
-        4*((d.rootMultiplicity x : ℤ)-1) := by
-    have root := (mem_roots dn).mp (Multiset.mem_toFinset.mp hx)
-    have positive := (rootMultiplicity_pos dn).mpr root
-    unfold betaLevelZeroPlaceAllowance
-    split_ifs with node
-    · let i := Classical.choose node
-      have hx : jK (BinaryIRSProfile.domain i)=x := Classical.choose_spec node
-      have eqOrd : ord x (extend jK data.rootK)=ord (BinaryIRSProfile.domain i) data.rootK := by
-        rw [←hx,ord_extend jK _ _ data.rootK_ne]
-      have eqTau : d.rootMultiplicity x=data.d.rootMultiplicity (BinaryIRSProfile.domain i) := by
-        unfold d
-        rw [←hx,←eq_rootMultiplicity_map (jK).injective]
-      rw [eqOrd,eqTau]
-      rw [eqTau] at positive
-      obtain ⟨liftY,flat,jets,non,row⟩ := native_beta_node_orders data i (small i) bn qn p2 q2 r2
-      exact row.level_zero_root_charge (by exact_mod_cast positive)
-    · have ext (i : I) : jK (BinaryIRSProfile.domain i)≠x := fun h => node ⟨i,h⟩
-      obtain ⟨liftY,flat,row⟩ := native_beta_exterior_orders data bn qn p2 q2 r2 x ext
-      have e := row.level_zero_root_charge (by exact_mod_cast positive)
-      simpa only [sub_zero] using e
-  have s := Finset.sum_le_sum item
-  have exactDegree := sum_multiplicities_eq_degree d roots Finset.Subset.rfl
-  simp only [Finset.sum_sub_distrib,←Finset.mul_sum,←Nat.cast_sum,exactDegree,deg_d,
-    Finset.sum_const,nsmul_eq_mul,mul_one] at s
-  change data.d.natDegree≤ roots.card+(data.d*data.e).derivative.natDegree at rootBudget
-  have lower := data.degree_source
-  change 2*(data.d.natDegree : ℤ)-(∑ x∈roots,ord x (extend jK data.rootK))-
-    (∑ x∈roots,betaLevelZeroPlaceAllowance D x)≤_
-  omega
 
 
 
@@ -700,19 +577,13 @@ local notation "j" => algebraMap Fld L
 
 variable {D : KerD45Data} {S : KerD45Syzygy D} {p q r : Fld[X]}
 
-noncomputable def nodeRoots (data : NativeFlatBetaData S p q r) : Finset I :=
-  Finset.univ.filter fun i => 0< nodeTau data i
 
 noncomputable def betaRoots (data : NativeFlatBetaData S p q r) : Finset L :=
   (data.d.map j).roots.toFinset
 
-noncomputable def exteriorRoots (data : NativeFlatBetaData S p q r) : Finset L :=
-  betaRoots data \ Finset.univ.map nativeDomainEmbedding
 
 
 
-noncomputable def offRootZeros (data : NativeFlatBetaData S p q r) : Finset L :=
-  (ratModel (extend j data.R)).num.roots.toFinset \ betaRoots data
 
 theorem mem_betaRoots (data : NativeFlatBetaData S p q r) (x : L) :
     x∈betaRoots data ↔ 0< tauOrder data x := by
@@ -731,29 +602,7 @@ theorem node_rOrder_mapped (data : NativeFlatBetaData S p q r) (i : I) :
     ROrder data (nativeDomainEmbedding i)=nodeROrder data i := by
   exact ord_extend j _ _ data.R_ne
 
-theorem betaRoots_partition (data : NativeFlatBetaData S p q r) :
-    betaRoots data=exteriorRoots data ∪ (nodeRoots data).map nativeDomainEmbedding := by
-  ext x
-  simp only [exteriorRoots,Finset.mem_union,Finset.mem_sdiff,Finset.mem_map]
-  constructor
-  · intro root
-    by_cases orig : ∃ i : I, i∈Finset.univ ∧ nativeDomainEmbedding i=x
-    · obtain ⟨i,_,rfl⟩ := orig
-      refine Or.inr ⟨i,?_,rfl⟩
-      have ht := (mem_betaRoots data _).mp root
-      rw [node_tau_mapped] at ht
-      exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,ht⟩
-    · exact Or.inl ⟨root,orig⟩
-  · rintro (h | ⟨i,hi,rfl⟩)
-    · exact h.1
-    · apply (mem_betaRoots data _).mpr
-      rw [node_tau_mapped]
-      exact (Finset.mem_filter.mp hi).2
 
-theorem exteriorRoots_outside (data : NativeFlatBetaData S p q r) (x : L)
-    (hx : x∈exteriorRoots data) : Outside x := by
-  intro i eq
-  exact (Finset.mem_sdiff.mp hx).2 (Finset.mem_map.mpr ⟨i,Finset.mem_univ _,eq⟩)
 
 
 
@@ -839,52 +688,7 @@ theorem tau_exact_degree (data : NativeFlatBetaData S p q r) :
   have h := (native_beta_source_root_partition data).2.2.2
   simp only [tauOrder,←Nat.cast_sum,betaRoots,h]
 
-/-- The source and middle contributions at numerator roots are bounded by
-the signed degree of the rational first coefficient. -/
-theorem beta_level_zero_first_budget (data : NativeFlatBetaData S p q r)
-    (G : PlaceInputs D p q r) (cap : ∀ i,D.k i≤4) :
-    (∑ x∈betaRoots data,(leadingOrder D x+middleOrder D x-sourceOrder data x))≤2*betaFirstDegree data := by
-  have eq (x : L) : 2*(((q.map j).rootMultiplicity x):ℤ)=
-      leadingOrder D x+middleOrder D x-sourceOrder data x+8*tauOrder data x := by
-    rcases native_beta_geometric_rows data G.middle G.qNonzero G.pSquare G.qSquare G.rSquare cap x with
-      ⟨i,hi,m,mnon,row,shape⟩ | ⟨out,m,row,poles⟩
-    · exact row.wronskian_order
-    · exact row.wronskian_order
-  have sum := Finset.sum_congr (rfl : betaRoots data=betaRoots data) (fun x _ => eq x)
-  rw [Finset.sum_add_distrib,←Finset.mul_sum,←Finset.mul_sum,tau_exact_degree] at sum
-  have deg := sum_multiplicities_le_degree (q.map j) (betaRoots data)
-  rw [natDegree_map_eq_of_injective (j).injective] at deg
-  have bound : (∑ x∈betaRoots data, (((q.map j).rootMultiplicity x):ℤ))≤ q.natDegree := by exact_mod_cast deg
-  have wr : (q.natDegree:ℤ)=1048576+betaFirstDegree data+4*data.e.natDegree := data.degree_wronskian
-  have hd : (data.d.natDegree:ℤ)=262144+data.e.natDegree := by exact_mod_cast data.degree_d
-  linarith only [sum,bound,wr,hd]
 
-/-- The derivative bound rephrased as the exact rational row of the j0
-certificate, with the count allowance summed only over numerator roots. -/
-theorem beta_level_zero_theta_budget (data : NativeFlatBetaData S p q r)
-    (G : PlaceInputs D p q r) (cap : ∀ i,D.k i≤4) (diff : (data.d*data.e).derivative≠0) :
-    2*(data.d.natDegree:ℚ) ≤
-      8*(data.e.natDegree:ℚ)+((data.source.natDegree:ℚ)-8*data.e.natDegree)/2+
-        (∑ x∈betaRoots data,(ord x (extend j data.rootK):ℚ))+
-        (∑ x∈betaRoots data,(betaLevelZeroPlaceAllowance D x:ℚ)) := by
-  let H : ℕ := data.source.natDegree-8*data.e.natDegree
-  have lower : 8*data.e.natDegree≤ data.source.natDegree := by have e := data.degree_source; omega
-  have hb : 2*(data.d.natDegree:ℤ) - (∑ x∈betaRoots data,ord x (extend j data.rootK)) -
-      (∑ x∈betaRoots data,betaLevelZeroPlaceAllowance D x)≤8*(data.e.natDegree:ℤ)+(H/2:ℕ) :=
-    native_beta_level_zero_gamma_budget data G.middle G.qNonzero G.pSquare G.qSquare G.rSquare cap diff
-  have hq : 2*(data.d.natDegree:ℚ) - (∑ x∈betaRoots data,(ord x (extend j data.rootK):ℚ)) -
-      (∑ x∈betaRoots data,(betaLevelZeroPlaceAllowance D x:ℚ))≤8*(data.e.natDegree:ℚ)+(H/2:ℕ) := by
-    have e := (Int.cast_le (R := ℚ)).2 hb
-    push_cast at e
-    exact e
-  have frac : (H/2:ℕ) ≤ (H:ℚ)/2 := by
-    apply (le_div_iff₀ (by norm_num : (0:ℚ)<2)).2
-    exact_mod_cast Nat.div_mul_le_self H 2
-  have eq : (H:ℚ)=(data.source.natDegree:ℚ)-8*data.e.natDegree := by
-    dsimp only [H]
-    push_cast [Nat.cast_sub lower]
-    rfl
-  linarith only [hq,frac,eq]
 
 
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.NativeTypes
@@ -938,15 +742,6 @@ theorem ExteriorRootAssignment.sum_groups {data : NativeFlatBetaData S p q r} {s
     (∑ k, ∑ x∈a.group k, f k x)=∑ x∈s, f (a.tag x) x :=
   sum_palette a.tag f
 
-theorem sum_beta_roots_split (data : NativeFlatBetaData S p q r) (f : L → ℤ) :
-    (∑ x∈betaRoots data,f x) =
-      (∑ x∈exteriorRoots data,f x)+(∑ i∈nodeRoots data,f (nativeDomainEmbedding i)) := by
-  have disj : Disjoint (exteriorRoots data) ((nodeRoots data).map nativeDomainEmbedding) := by
-    apply Finset.disjoint_left.mpr
-    intro x hx h
-    obtain ⟨i,_,ei⟩ := Finset.mem_map.mp h
-    exact exteriorRoots_outside data x hx i ei
-  rw [betaRoots_partition,Finset.sum_union disj,Finset.sum_map]
 
 theorem node_leading_mapped (D : KerD45Data) (i : I) :
     leadingOrder D (nativeDomainEmbedding i)=nodeLeading D i := by
@@ -974,144 +769,14 @@ theorem exterior_middle_eq (D : KerD45Data) (bn : D.gj 1≠0) (x : L) (out : Out
   unfold middleOrder middleExteriorOrder
   rw [ord_fraction _ bn' mn,rootMultiplicity_eq_zero unit,Nat.cast_zero,sub_zero]
 
-theorem original_root_source_order (data : NativeFlatBetaData S p q r)
-    (G : PlaceInputs D p q r) (cap : ∀ i,D.k i≤4) (i : I) (hi : i∈nodeRoots data) :
-    sourceOrder data (nativeDomainEmbedding i)=1 := by
-  obtain ⟨_,_,_,_,row⟩ := native_beta_node_orders data i (cap i) G.middle G.qNonzero
-    G.pSquare G.qSquare G.rSquare
-  have pos := (Finset.mem_filter.mp hi).2
-  unfold sourceOrder
-  change ((data.source.map jK).rootMultiplicity (jK (BinaryIRSProfile.domain i)):ℤ)=1
-  rw [←eq_rootMultiplicity_map (jK).injective]
-  have h := row.source_order
-  change 0<(data.d.rootMultiplicity (BinaryIRSProfile.domain i):ℤ) at pos
-  rw [if_pos pos] at h
-  exact h
 
-theorem exterior_root_source_order (data : NativeFlatBetaData S p q r)
-    (G : PlaceInputs D p q r) (x : L) (hx : x∈exteriorRoots data) : sourceOrder data x=0 := by
-  obtain ⟨_,_,row⟩ := native_beta_exterior_orders data G.middle G.qNonzero
-    G.pSquare G.qSquare G.rSquare x (exteriorRoots_outside data x hx)
-  exact row.source_unit_at_denominator_root ((mem_betaRoots data x).mp (Finset.mem_sdiff.mp hx).1)
 
-theorem root_determinant_order (data : NativeFlatBetaData S p q r)
-    (G : PlaceInputs D p q r) (cap : ∀ i,D.k i≤4) (x : L) :
-    ord x (extend jK data.rootK)=leadingOrder D x+2*ROrder data x := by
-  rcases native_beta_geometric_rows data G.middle G.qNonzero G.pSquare G.qSquare G.rSquare cap x with
-    ⟨i,hi,m,hm,row,shape⟩ | ⟨out,m,row,poles⟩
-  · exact row.determinant_order
-  · exact row.determinant_order
 
-theorem level_zero_allowance_outside (D : KerD45Data) (x : L) (out : Outside x) :
-    betaLevelZeroPlaceAllowance D x=0 := by
-  unfold betaLevelZeroPlaceAllowance
-  rw [dif_neg (fun ⟨i,h⟩ => out i h)]
 
-theorem level_zero_allowance_node (D : KerD45Data) (i : I) :
-    betaLevelZeroPlaceAllowance D (nativeDomainEmbedding i)=betaLevelZeroNodeAllowance (D.k i) := by
-  unfold betaLevelZeroPlaceAllowance
-  have e : ∃ k : I,jK (BinaryIRSProfile.domain k)=nativeDomainEmbedding i := ⟨i,rfl⟩
-  rw [dif_pos e]
-  have ei : Classical.choose e=i := nativeDomainEmbedding.injective (Classical.choose_spec e)
-  rw [ei]
 
-theorem node_allowance_kind (k : ℕ) :
-    betaLevelZeroNodeAllowance k=(nodeKindIndex k : ℕ)+1 := by
-  unfold betaLevelZeroNodeAllowance nodeKindIndex
-  split_ifs <;> decide
 
-/-- The complete numerator multiplicity and signed R-order are unchanged
-when passing from native places to the exterior and original groups. -/
-theorem root_totals_exact (data : NativeFlatBetaData S p q r)
-    (ext : ExteriorRootAssignment data (exteriorRoots data))
-    (node : NodeRootAssignment data (nodeRoots data)) :
-    (∑ j, (ext.totals j).tau)+(∑ k,∑ c,(node.totals k c).tau)=data.d.natDegree ∧
-    (∑ j, (ext.totals j).ROrder)+(∑ k,∑ c,(node.totals k c).ROrder)=
-      ∑ x∈betaRoots data,ROrder data x := by
-  constructor
-  · simp only [ExteriorRootAssignment.totals,NodeRootAssignment.totals]
-    rw [ext.sum_groups (fun _ => tauOrder data),node.sum_groups (fun _ _ => nodeTau data)]
-    rw [←tau_exact_degree data,sum_beta_roots_split]
-    simp only [node_tau_mapped]
-  · simp only [ExteriorRootAssignment.totals,NodeRootAssignment.totals]
-    rw [ext.sum_groups (fun _ => ROrder data),node.sum_groups (fun _ _ => nodeROrder data),
-      sum_beta_roots_split]
-    simp only [node_rOrder_mapped]
 
-theorem root_phi_sums (data : NativeFlatBetaData S p q r) (G : PlaceInputs D p q r)
-    (cap : ∀ i,D.k i≤4)
-    (ext : ExteriorRootAssignment data (exteriorRoots data))
-    (node : NodeRootAssignment data (nodeRoots data)) :
-    (∑ j, ((ext.totals j).leading+(ext.totals j).middle))+
-      (∑ k,∑ c,((node.totals k c).leading+(node.totals k c).middle-
-        (nodeShift k+1)*(node.totals k c).count)) ≤ 2*betaFirstDegree data := by
-  have exactExt (x : L) (hx : x∈exteriorRoots data) :
-      leadingOrder D x+middleOrder D x-sourceOrder data x=leadingOrder D x+middleExteriorOrder D x := by
-    rw [exterior_middle_eq D G.middle x (exteriorRoots_outside data x hx),
-      exterior_root_source_order data G x hx,sub_zero]
-  have exactNode (i : I) (hi : i∈nodeRoots data) :
-      leadingOrder D (nativeDomainEmbedding i)+middleOrder D (nativeDomainEmbedding i)-
-      sourceOrder data (nativeDomainEmbedding i)=nodeLeading D i+nodeMiddle D i-1 := by
-    rw [node_leading_mapped,node_middle_mapped D G.middle,
-      original_root_source_order data G cap i hi]
-  have extTerm (b : Fin 3) : (ext.totals b).leading+(ext.totals b).middle =
-      ∑ x∈ext.group b,(leadingOrder D x+middleExteriorOrder D x) := by
-    simp only [ExteriorRootAssignment.totals,Finset.sum_add_distrib]
-  have nodeTerm (k : Fin 3) (c : Fin 7) : (node.totals k c).leading+(node.totals k c).middle-
-      (nodeShift k+1)*(node.totals k c).count =
-      ∑ i∈node.group k c,(nodeLeading D i+nodeMiddle D i-1) := by
-    simp only [NodeRootAssignment.totals,Finset.sum_add_distrib,Finset.sum_sub_distrib,
-      Finset.sum_const,nsmul_eq_mul]
-    ring
-  simp only [extTerm,nodeTerm]
-  rw [ext.sum_groups (fun _ x => leadingOrder D x+middleExteriorOrder D x),
-    node.sum_groups (fun _ _ i => nodeLeading D i+nodeMiddle D i-1)]
-  have h := beta_level_zero_first_budget data G cap
-  rw [sum_beta_roots_split] at h
-  rw [Finset.sum_congr rfl exactExt,Finset.sum_congr rfl exactNode] at h
-  exact h
 
-theorem root_theta_sums (data : NativeFlatBetaData S p q r) (G : PlaceInputs D p q r)
-    (cap : ∀ i,D.k i≤4) (diff : (data.d*data.e).derivative≠0)
-    (ext : ExteriorRootAssignment data (exteriorRoots data))
-    (node : NodeRootAssignment data (nodeRoots data)) :
-    2*(data.d.natDegree:ℚ) ≤ 8*(data.e.natDegree:ℚ)+
-      ((data.source.natDegree:ℚ)-8*data.e.natDegree)/2+
-      ((∑ j,((ext.totals j).leading+2*(ext.totals j).ROrder)):ℤ)+
-      ((∑ k,∑ c,((node.totals k c).leading+2*(node.totals k c).ROrder+
-        ((k.val:ℤ)+1)*(node.totals k c).count)):ℤ) := by
-  have extTerm (b : Fin 3) : (ext.totals b).leading+2*(ext.totals b).ROrder =
-      ∑ x∈ext.group b,(leadingOrder D x+2*ROrder data x) := by
-    simp only [ExteriorRootAssignment.totals,Finset.sum_add_distrib,Finset.mul_sum]
-  have nodeTerm (k : Fin 3) (c : Fin 7) :
-      (node.totals k c).leading+2*(node.totals k c).ROrder+
-      ((k.val:ℤ)+1)*(node.totals k c).count =
-      ∑ i∈node.group k c,(nodeLeading D i+2*nodeROrder data i+((k.val:ℤ)+1)) := by
-    simp only [NodeRootAssignment.totals,Finset.sum_add_distrib,Finset.mul_sum,
-      Finset.sum_const,nsmul_eq_mul]
-    ring
-  have ex : (∑ x∈betaRoots data,
-       (ord x (extend jK data.rootK)+betaLevelZeroPlaceAllowance D x)) =
-       (∑ b,((ext.totals b).leading+2*(ext.totals b).ROrder))+
-       (∑ k,∑ c,((node.totals k c).leading+2*(node.totals k c).ROrder+
-         ((k.val:ℤ)+1)*(node.totals k c).count)) := by
-    simp only [extTerm,nodeTerm]
-    rw [ext.sum_groups (fun _ x => leadingOrder D x+2*ROrder data x),
-      node.sum_groups (fun k _ i => nodeLeading D i+2*nodeROrder data i+((k.val:ℤ)+1)),
-      sum_beta_roots_split]
-    apply congrArg₂ (· + ·)
-    · apply Finset.sum_congr rfl
-      intro x hx
-      rw [root_determinant_order data G cap,level_zero_allowance_outside D x (exteriorRoots_outside data x hx),add_zero]
-    · apply Finset.sum_congr rfl
-      intro i _
-      rw [root_determinant_order data G cap, node_leading_mapped,node_rOrder_mapped,
-        level_zero_allowance_node,node_allowance_kind]
-  have h := beta_level_zero_theta_budget data G cap diff
-  rw [Finset.sum_add_distrib] at ex
-  have eq := congrArg (fun z : ℤ => (z:ℚ)) ex
-  push_cast at eq ⊢
-  linarith only [h,eq]
 
 
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.NativeTypes
@@ -1303,27 +968,11 @@ def order : ℕ := 2^F.j
 
 theorem order_pos : 0< F.order := by unfold order; positivity
 
-/-- The last model handles every higher power through divisibility by 16. -/
-def modeledOrder : ℕ := 2^min F.j 4
-
-theorem modeled_order_pos : 0< F.modeledOrder := by unfold modeledOrder; positivity
-
-theorem modeled_order_divides : F.modeledOrder ∣ F.order := by
-  unfold modeledOrder order
-  exact pow_dvd_pow 2 (Nat.min_le_left _ _)
-
-theorem modeled_order_exact (small : F.j≤4) : F.modeledOrder=F.order := by
-  unfold modeledOrder order
-  rw [min_eq_left small]
 
 
-theorem positive_of_flat (flat : (data.d*data.e).derivative=0) : 0< F.j := by
-  by_contra! low
-  have zero : F.j=0 := by omega
-  have d := F.numerator
-  have e := F.denominator
-  rw [zero,pow_zero,pow_one] at d e
-  exact F.derivative_nonzero (by rwa [←d,←e])
+
+
+
 
 theorem root_order (x : L) :
     tauOrder data x=(F.order:ℤ)*((F.d0.map jK).rootMultiplicity x:ℤ) := by
@@ -1334,9 +983,6 @@ theorem root_order (x : L) :
 theorem order_divides (x : L) : (F.order:ℤ) ∣ tauOrder data x :=
   ⟨(F.d0.map jK).rootMultiplicity x,F.root_order x⟩
 
-theorem modeled_root_divides (x : L) : (F.modeledOrder:ℤ) ∣ tauOrder data x := by
-  have h : (F.modeledOrder:ℤ) ∣ (F.order:ℤ) := by exact_mod_cast F.modeled_order_divides
-  exact h.trans (F.order_divides x)
 
 
 theorem root_sum_excess :
@@ -1420,114 +1066,8 @@ def betaD (a ρ τ : ℤ) : ℤ := 8 * a + 20 * ρ - 8 * τ
 
 def betaNodeL (k : ℕ) (a ρ τ : ℤ) : ℤ := betaD a ρ τ + betaNodeIndicator k
 
-/-- Count a logarithmic derivative on positive numerator roots, with a separate
-flat alternative that excludes the expensive exterior parity. -/
-def jointIndicator41 (k : ℕ) : ℤ :=
-  if k = 0 then 1900 else if k = 1 then 1076 else if k = 3 then -1088 else 0
 
-theorem joint_node41 {k : ℕ} {a H ρ τ y θ γ m bonus : ℤ}
-    (B : BetaNodeOrders k a H ρ τ y θ γ m) (hk : k ≤ 3) (hd : 8 ∣ τ)
-    (hL : 0 ≤ betaNodeL k a ρ τ)
-    (h0 : k = 0 → 1 ≤ betaNodeL k a ρ τ)
-    (h3 : k = 3 → 6 ≤ betaNodeL k a ρ τ)
-    (ho : τ = 0 → a % 2 = 1 → 1 ≤ betaNodeL k a ρ τ)
-    (more : bonus=betaD a ρ τ+8*τ ∨ ∃ φ : ℤ, bonus=8*H+3*φ ∧ -((a+y+ρ)%2)≤φ ∧
-       (y=1→ a≤5→0≤ρ→2*ρ≤τ→8≤τ→ m≤2*τ-ρ-1→4*τ-2*ρ-a-6≤4*φ)) :
-    179*(a%2) ≤ 135*betaD a ρ τ + 135*y + bonus + jointIndicator41 k := by
-  have ha := B.leading_nonnegative
-  have ht := B.numerator_order
-  have hy := B.source_order
-  have hh := B.middle_lower
-  have hhigh := B.middle_high
-  have hp := B.off_numerator_pole
-  have hwr := B.wronskian_order
-  have hc := B.middle_wronskian_contact
-  have hγ := B.determinant_order
-  have pole := B.plane_pole
-  have hmin : betaContactConstant k ≤ a+3+y+4*ρ-8*τ ∨
-      a-4*m ≤ a+3+y+4*ρ-8*τ ∨ 1+H-2*m ≤ a+3+y+4*ρ-8*τ := by
-    by_contra! h
-    have := (B.unique_minimum_contact _ (Or.inr (Or.inr ⟨rfl,h.2.1,h.2.2⟩))).1
-    omega
-  clear B
-  unfold betaNodeL at hL h0 h3 ho
-  unfold betaD at hL h0 h3 ho more ⊢
-  have low : 0 ≤ y := by split_ifs at hy <;> omega
-  have cost : 8*a+20*ρ-8*τ+8*τ≤ bonus ∨ 8*H-3≤ bonus := by
-    rcases more with eq|⟨φ,eq,lo,_⟩ <;> omega
-  interval_cases k <;>
-    norm_num [betaNodeIndicator, jointIndicator41, betaContactConstant, betaWronskianConstant,
-      betaNodePoleAllowance] at hL h0 h3 ho hhigh hp hmin hc pole ⊢
-  · clear * - h0 cost ht hh low; omega
-  · by_cases hard : 8*a+20*ρ-8*τ = -8
-    · by_cases ht0 : τ = 0
-      · have : ρ < 0 := by omega
-        have cap := hp ht0 this
-        omega
-      rw [ite_eq_left (by omega : 0<τ)] at hy
-      have b : a-1 ≤ H := by rcases hmin with h|h|h <;> omega
-      clear * - hard hy ha ht ht0 hd b more hγ pole
-      rcases more with eq|⟨φ,eq,lo,extra⟩
-      · omega
-      by_cases sm : a≤5
-      · have hi := extra hy sm (by omega) (by omega) (by omega) (by omega)
-        clear * - hi hard b ht ht0 hd ha sm eq hy
-        rw [hard,hy,eq]
-        interval_cases a <;> norm_num at * <;> omega
-      have even : ρ%2=0 := by omega
-      clear * - even hard b lo sm eq hy
-      by_cases odd : a%2=1
-      · have : 0≤φ := by omega
-        omega
-      omega
-    · clear * - hard hL cost ht hh low; omega
-  · by_cases hard : 8*a+20*ρ-8*τ = 0
-    · rcases more with eq|⟨φ,eq,lo,extra⟩
-      · by_cases ht0 : τ=0 <;> omega
-      have even : ρ%2=0 := by omega
-      by_cases ht0 : τ=0
-      · omega
-      rw [ite_eq_left (by omega : 0<τ)] at hy
-      have b : a+1 ≤ H := by rcases hmin with h|h|h <;> omega
-      clear * - hard hy ha ht ht0 hd b hγ pole eq lo extra
-      by_cases sm : a≤3
-      · have hi := extra hy (by omega) (by omega) (by omega) (by omega) (by omega)
-        clear * - hi hard b ht ht0 hd ha sm eq hy
-        rw [hard,hy,eq]
-        interval_cases a <;> norm_num at * <;> omega
-      omega
-    · clear * - hard hL cost ht hh low; omega
-  · clear * - h3 cost ht hh low; omega
 
-theorem joint_ext41 {a H ρ τ y θ γ m bonus : ℤ}
-    (B : BetaExteriorOrders a H ρ τ y θ γ m) (hd : 8 ∣ τ)
-    (hD : 0 ≤ betaD a ρ τ)
-    (ho : τ = 0 → a % 2 = 1 → 1 ≤ betaD a ρ τ)
-    (more : (bonus=betaD a ρ τ+8*τ ∧ (a+y+ρ)%2=0) ∨
-      8*H-3*((a+y+ρ)%2)≤ bonus) :
-    179*(a%2) ≤ 135*betaD a ρ τ + 135*y + bonus := by
-  have ha := B.leading_nonnegative
-  have ht := B.numerator_nonnegative
-  have hy := B.source_order
-  have hh := B.middle_nonnegative
-  unfold betaD at hD ho more ⊢
-  by_cases hard : 8*a+20*ρ-8*τ=0
-  · have even : ρ%2=0 := by omega
-    by_cases odd : a%2=1
-    · have hpos : 0 < τ := by omega
-      have src := B.source_unit_at_denominator_root hpos
-      have hwr := B.wronskian_order
-      have hc := B.middle_wronskian_contact
-      have det := B.determinant_order
-      have pole := B.plane_pole
-      have hm : 2*τ - ρ ≤ m := by rcases B.minimum_alternative with h|h|h <;> omega
-      have ha' : m+1 ≤ a := by
-        by_contra! bad
-        have par := B.leading_parity (by omega)
-        omega
-      by_cases h8 : τ = 8 <;> omega
-    · omega
-  · omega
 
 end ProximityPrize.SubmissionBinaryLower.BetaDirect6430
 end UnitOfBetaLogArithmetic41
@@ -1557,14 +1097,14 @@ local notation "E" => FractionRing Fld[X]
 local notation "jK" => algebraMap Fld L
 
 def jointIndicator42 (k : ℕ) : ℤ :=
-  if k = 0 then 7662000 else if k = 1 then 3826800 else if k = 3 then -4000000 else 0
+  if k = 0 then 7583600 else if k = 1 then 3785800 else if k = 3 then -3800800 else 0
 
-def penalty47 (k : ℕ) (a : ℤ) := if k=2 ∧ 1≤ a then (6200:ℤ) else 0
+def penalty47 (k : ℕ) (a : ℤ) := if k=2 ∧ 1≤ a then (9700:ℤ) else 0
 
-def smallFour47 (h a H ρ τ y : ℤ) := 447100*betaD a ρ τ+471200*H-48000*a+
-   359500*y-410700*τ+516500*max 0 (τ-h)
-def smallTwo47 (h a H ρ τ y : ℤ) := 434000*betaD a ρ τ+528000*H+
-   332000*y-515500*τ+645000*max 0 (τ-h)
+def smallFour47 (h a H ρ τ y : ℤ) := 447100*betaD a ρ τ+531200*H-108000*a+
+   346500*y-410700*τ+516500*max 0 (τ-h)
+def smallTwo47 (h a H ρ τ y : ℤ) := 426000*betaD a ρ τ+592000*H+
+   310000*y-579500*τ+728000*max 0 (τ-h)
 def small42 (h a H ρ τ y : ℤ) := if h=4 then smallFour47 h a H ρ τ y else smallTwo47 h a H ρ τ y
 def legacy8 (a H ρ τ y : ℤ) := 480650*betaD a ρ τ+154800*H+452550*y-137000*τ+180900*max 0 (τ-8)
 def active8 (a H ρ τ y φ : ℤ) := 494000*betaD a ρ τ+48000*H+487000*y-35500*τ+44500*max 0 (τ-8)+43000*φ
@@ -1572,8 +1112,8 @@ def legacy16 (a H ρ τ y : ℤ) := 499550*betaD a ρ τ+3600*H+497750*y+14200*�
 def active16 (a H ρ τ y φ : ℤ) := 498000*betaD a ρ τ+16000*H+497000*y-3500*τ+5000*max 0 (τ-16)+23000*φ
 def active32 (a H ρ τ y φ : ℤ) := 498975*betaD a ρ τ+8200*H+498300*y+4300*τ+16000*φ
 
-def constant8 (a H ρ τ y : ℤ) := 481875*betaD a ρ τ+265000*H-120000*a+418000*y-133000*τ+178000*max 0 (τ-8)
-def constant16 (a H ρ τ y : ℤ) := 500000*betaD a ρ τ+120000*(H-a)+460000*y+12500*τ
+def constant8 (a H ρ τ y : ℤ) := 481875*betaD a ρ τ+295000*H-150000*a+408000*y-133000*τ+178000*max 0 (τ-8)
+def constant16 (a H ρ τ y : ℤ) := 500000*betaD a ρ τ+150000*(H-a)+449000*y+12500*τ
 
 theorem node_polar48 {k : ℕ} {a H ρ τ y θ γ m : ℤ}
     (B : BetaNodeOrders k a H ρ τ y θ γ m) :
@@ -1690,6 +1230,20 @@ private theorem k2_mid47 {a H ρ τ y θ γ m : ℤ} (B : BetaNodeOrders 2 a H �
     interval_cases ρ <;> omega
   rcases hm with h|h|h <;> omega
 
+theorem first_contact49 {a H ρ τ y θ γ m : ℤ}
+    (B : BetaNodeOrders 1 a H ρ τ y θ γ m) (hard : betaD a ρ τ = -4) :
+    (τ=0 → a=7 → 0≤ H) ∧ (τ=4 → a=1 → 1≤ H) := by
+  have wr := B.wronskian_order
+  have hc := B.middle_wronskian_contact
+  have hm := B.third_term_alternative
+  have hy := B.source_order
+  have hh := B.middle_lower
+  have lp := B.leading_parity
+  have mp := B.middle_parity
+  norm_num [betaContactConstant,betaWronskianConstant] at hc hm
+  unfold betaD at hard
+  constructor <;> intro t a0 <;> split_ifs at hy <;> omega
+
 theorem small_node_four47 {k : ℕ} {a H ρ τ y θ γ m h : ℤ}
     (B : BetaNodeOrders k a H ρ τ y θ γ m) (hk : k≤3)
     (level : h=1 ∨ h=2 ∨ h=4) (hd : h ∣ τ) (spec : h=4)
@@ -1697,8 +1251,8 @@ theorem small_node_four47 {k : ℕ} {a H ρ τ y θ γ m h : ℤ}
     (h0 : k = 0 → 1 ≤ betaNodeL k a ρ τ)
     (h3 : k = 3 → 6 ≤ betaNodeL k a ρ τ)
     (ho : τ = 0 → a % 2 = 1 → 1 ≤ betaNodeL k a ρ τ)
-    (one : k=1 → betaD a ρ τ= -8 → a+1≤ H) :
-    700400*(a%2)+penalty47 k a≤ smallFour47 h a H ρ τ y+jointIndicator42 k := by
+    (simple : k=3 → a=1) (one : k=1 → betaD a ρ τ= -8 → a+1≤ H) :
+    709500*(a%2)+penalty47 k a≤ smallFour47 h a H ρ τ y+jointIndicator42 k := by
   have ha := B.leading_nonnegative
   have ht := B.numerator_order
   have hy := B.source_order
@@ -1732,7 +1286,8 @@ theorem small_node_four47 {k : ℕ} {a H ρ τ y θ γ m h : ℤ}
       by_cases sm : a≤8
       · interval_cases a <;> rcases level with h|h|h <;> subst h <;> omega
       omega
-    · clear * - pol hard hL hh hh4 hy ht hd level ba lg; unfold betaD at *
+    · have imp := first_contact49 B
+      clear * - pol hard hL hh hh4 hy ht hd level ba lg imp; unfold betaD at *
       by_cases odd : a%2=1
       · by_cases pos : 0<τ
         · have bl := ba odd pos
@@ -1757,16 +1312,27 @@ theorem small_node_four47 {k : ℕ} {a H ρ τ y θ γ m h : ℤ}
         rw [ite_eq_left (by omega)] at hy
         unfold betaD at *
         split_ifs <;> omega
-      clear * - pol hard hL hi hh4 hy mid ht hd level; unfold betaD at *
-      rcases level with h|h|h <;> subst h <;> split_ifs at hy ⊢ <;> omega
+      have wr := B.wronskian_order
+      clear * - pol hard hL hi hh4 hy mid ht hd level wr ha spec
+      unfold betaD at *
+      subst h
+      by_cases short : τ ≤ 8
+      · have cases : τ=0 ∨ τ=4 ∨ τ=8 := by omega
+        have near8 : τ=8 → 8*a+20*ρ-8*τ=4 → H=0 → a=1 := by
+          intro te de he
+          have a4 : a≤4 := by omega
+          interval_cases a <;> omega
+        rcases cases with ht'|ht'|ht' <;> subst τ <;> split_ifs at hy ⊢ <;> omega
+      split_ifs at hy ⊢ <;> omega
   · have high := B.middle_high (by decide)
-    clear * - pol h3 high hh4 hy; unfold betaD at *; split_ifs at hy <;> omega
+    have at3 := simple rfl
+    clear * - pol h3 high hh4 hy at3; unfold betaD at *; split_ifs at hy ⊢ <;> omega
 
 theorem small_ext_four47 {a H ρ τ y θ γ m h : ℤ}
     (B : BetaExteriorOrders a H ρ τ y θ γ m) (level : h=1 ∨ h=2 ∨ h=4) (hd : h ∣ τ)
     (hD : 0 ≤ betaD a ρ τ) (ho : τ = 0 → a % 2 = 1 → 1 ≤ betaD a ρ τ)
     (he : 0<τ→ betaD a ρ τ=0→ a%2=1→ρ≤-2) :
-    700400*(a%2)≤ smallFour47 h a H ρ τ y := by
+    709500*(a%2)≤ smallFour47 h a H ρ τ y := by
   have ha := B.leading_nonnegative
   have ht := B.numerator_nonnegative
   have hy := B.source_order
@@ -1795,8 +1361,15 @@ theorem small_ext_four47 {a H ρ τ y θ γ m h : ℤ}
   by_cases odd : a%2=1
   · by_cases pos : 0<τ
     · have low := bo odd pos
+      have sy := B.source_unit_at_denominator_root pos
+      have hw := B.wronskian_order
+      have hc := B.middle_wronskian_contact
+      have alt := B.minimum_alternative
       rcases level with h|h|h <;> subst h <;> omega
     omega
+  have hw := B.wronskian_order
+  have hc := B.middle_wronskian_contact
+  have alt := B.minimum_alternative
   by_cases near : τ=4 ∧ 8*a+20*ρ-8*τ=4
   · have sy := B.source_unit_at_denominator_root (by omega)
     by_cases small : a≤4
@@ -1812,7 +1385,7 @@ theorem small_node_two47 {k : ℕ} {a H ρ τ y θ γ m h : ℤ}
     (h3 : k = 3 → 6 ≤ betaNodeL k a ρ τ)
     (ho : τ = 0 → a % 2 = 1 → 1 ≤ betaNodeL k a ρ τ)
     (one : k=1 → betaD a ρ τ= -8 → a+1≤ H) :
-    700400*(a%2)+penalty47 k a≤ smallTwo47 h a H ρ τ y+jointIndicator42 k := by
+    709500*(a%2)+penalty47 k a≤ smallTwo47 h a H ρ τ y+jointIndicator42 k := by
   have ha := B.leading_nonnegative
   have ht := B.numerator_order
   have hy := B.source_order
@@ -1878,7 +1451,7 @@ theorem small_ext_two47 {a H ρ τ y θ γ m h : ℤ}
     (B : BetaExteriorOrders a H ρ τ y θ γ m) (level : h=1 ∨ h=2 ∨ h=4) (hd : h ∣ τ) (spec : h≠4)
     (hD : 0 ≤ betaD a ρ τ) (ho : τ = 0 → a % 2 = 1 → 1 ≤ betaD a ρ τ)
     (he : 0<τ→ betaD a ρ τ=0→ a%2=1→ρ≤-2) :
-    700400*(a%2)≤ smallTwo47 h a H ρ τ y := by
+    709500*(a%2)≤ smallTwo47 h a H ρ τ y := by
   have ha := B.leading_nonnegative
   have ht := B.numerator_nonnegative
   have hy := B.source_order
@@ -1918,18 +1491,18 @@ theorem small_node42 {k : ℕ} {a H ρ τ y θ γ m h : ℤ}
     (h0 : k = 0 → 1 ≤ betaNodeL k a ρ τ)
     (h3 : k = 3 → 6 ≤ betaNodeL k a ρ τ)
     (ho : τ = 0 → a % 2 = 1 → 1 ≤ betaNodeL k a ρ τ)
-    (one : k=1 → betaD a ρ τ= -8 → a+1≤ H) :
-    700400*(a%2)+penalty47 k a≤ small42 h a H ρ τ y+jointIndicator42 k := by
+    (simple : k=3 → a=1) (one : k=1 → betaD a ρ τ= -8 → a+1≤ H) :
+    709500*(a%2)+penalty47 k a≤ small42 h a H ρ τ y+jointIndicator42 k := by
   unfold small42
   split
-  · exact small_node_four47 B hk level hd (by assumption) hL h0 h3 ho one
+  · exact small_node_four47 B hk level hd (by assumption) hL h0 h3 ho simple one
   · exact small_node_two47 B hk level hd (by assumption) hL h0 h3 ho one
 
 theorem small_ext42 {a H ρ τ y θ γ m h : ℤ}
     (B : BetaExteriorOrders a H ρ τ y θ γ m) (level : h=1 ∨ h=2 ∨ h=4) (hd : h ∣ τ)
     (hD : 0 ≤ betaD a ρ τ) (ho : τ = 0 → a % 2 = 1 → 1 ≤ betaD a ρ τ)
     (he : 0<τ→ betaD a ρ τ=0→ a%2=1→ρ≤-2) :
-    700400*(a%2)≤ small42 h a H ρ τ y := by
+    709500*(a%2)≤ small42 h a H ρ τ y := by
   unfold small42
   split
   · exact small_ext_four47 B level hd hD ho he
