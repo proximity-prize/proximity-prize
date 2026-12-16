@@ -310,7 +310,7 @@ theorem simplex_rank (V:Submodule F (Jets F)) {x y z:ℕ}
   exact hfin
 
 abbrev sourceSize:ℕ:=1911342284634230
-abbrev mass:ℕ:=578608095443489788
+abbrev mass:ℕ:=571316798045808732
 abbrev totalCap:ℕ:=32160
 abbrev indexCap:ℕ:=13920
 abbrev lastCap:ℕ:=4320
@@ -585,9 +585,9 @@ section Deletions
 
 variable {ι α:Type*}
 
-abbrev delBudget:ℕ:=18861108854781581
-abbrev combinedBudget:ℕ:=255890000000000000
-abbrev groupBudget:ℕ:=11116026
+abbrev delBudget:ℕ:=19586548209366390
+abbrev combinedBudget:ℕ:=254800000000000000
+abbrev groupBudget:ℕ:=11247422
 
 /-- The two price comparisons use different weights. A large actual
 delay needs no surcharge even if its numerical lower bound is small. -/
@@ -597,13 +597,13 @@ structure DeletionData (I:Finset ι) where
   delay:ι → ℕ
   base:ι → ℕ
   extra:ι → ℕ
-  bsum: (∑ i ∈ I,b i) ≤ 342
-  jsum: (∑ i ∈ I,j i) ≤ 148
+  bsum: (∑ i ∈ I,b i) ≤ 346
+  jsum: (∑ i ∈ I,j i) ≤ 150
   massBound: (10 * 131^3) * (∑ i ∈ I,(b i + 5*j i)*(mass-delay i*sourceSize))
     ≤ 81 * 101794^5
-  baseRate: ∀ i ∈ I,121 * base i ≤ 2032400000000000 * (b i + 5*j i)
+  baseRate: ∀ i ∈ I,121 * base i ≤ 2090100000000000 * (b i + 5*j i)
   extraRate: ∀ i ∈ I,delay i ≤ 89 →
-    63 * extra i ≤ 450900000000000 * (b i + 5*j i)
+    63 * extra i ≤ 420900000000000 * (b i + 5*j i)
 
 namespace DeletionData
 
@@ -613,7 +613,7 @@ def slow:=I.filter fun i => D.delay i ≤ 89
 
 def fee (i:ι):=D.base i + if D.delay i ≤ 89 then D.extra i else 0
 
-theorem slow_budget: (∑ i ∈ D.slow,(D.b i + 5*D.j i)) ≤ 96:=by
+theorem slow_budget: (∑ i ∈ D.slow,(D.b i + 5*D.j i)) ≤ 98:=by
   have h: (mass-89*sourceSize) * (∑ i ∈ D.slow,(D.b i + 5*D.j i)) ≤
       ∑ i ∈ I,(D.b i + 5*D.j i)*(mass-D.delay i*sourceSize):=by
     rw [mul_sum]
@@ -624,17 +624,17 @@ theorem slow_budget: (∑ i ∈ D.slow,(D.b i + 5*D.j i)) ≤ 96:=by
     exact Nat.mul_le_mul_left _ (Nat.sub_le_sub_left (Nat.mul_le_mul_right _ he) _)
   have h' := (Nat.mul_le_mul_left _ h).trans D.massBound
   rw [← Nat.mul_assoc] at h'
-  change 9183420983611474838059380 * _ ≤ 885311122558477394081754144 at h'
+  change 9019505983030972809418420 * _ ≤ 885311122558477394081754144 at h'
   omega
 
 theorem price_sum: (∑ i ∈ I,D.fee i) ≤ delBudget:=by
-  have base:121 * (∑ i ∈ I,D.base i) ≤ 2032400000000000 * 1082:=by
+  have base:121 * (∑ i ∈ I,D.base i) ≤ 2090100000000000 * 1096:=by
     have h:=sum_le_sum D.baseRate
     rw [← mul_sum,← mul_sum,sum_add_distrib,← mul_sum] at h
     have hb:=D.bsum
     have hj:=D.jsum
     omega
-  have extra:63 * (∑ i ∈ D.slow,D.extra i) ≤ 450900000000000 * 96:=by
+  have extra:63 * (∑ i ∈ D.slow,D.extra i) ≤ 420900000000000 * 98:=by
     refine le_trans ?_ (Nat.mul_le_mul_left _ D.slow_budget)
     rw [mul_sum,mul_sum]
     exact sum_le_sum fun i hi =>
@@ -650,7 +650,7 @@ theorem price_sum: (∑ i ∈ I,D.fee i) ≤ delBudget:=by
 theorem group_sum :
     (∑ i ∈ I,D.b i * (totalCap + D.b i + 1)) ≤ groupBudget:=by
   have h: (∑ i ∈ I,D.b i * (totalCap + D.b i + 1)) ≤
-      ∑ i ∈ I,D.b i * (totalCap + 342 + 1):=by
+      ∑ i ∈ I,D.b i * (totalCap + 346 + 1):=by
     apply sum_le_sum
     intro i hi
     have hb:= (single_le_sum (f:=D.b) (fun _ _ => Nat.zero_le _) hi).trans D.bsum
@@ -1204,7 +1204,7 @@ theorem low_settlement {I:Finset ι} (D:DeletionData I)
       (∀ P ∈ keep,2 ≤ (bin P).card ∧ ∀ a ∈ bin P,a ∈ survivors ∧ R a P) ∧
       (∀ P Q,P ≠ Q → Disjoint (bin P) (bin Q)) ∧
       ((∑ P ∈ keep,(bin P).card) ≤ cap →
-        Γ.card ≤ 274751108865957207 ∧ Γ.card ≤ 274751108865957207):=by
+        Γ.card ≤ 274386548220733012 ∧ Γ.card ≤ 274386548220733012):=by
   classical
   obtain ⟨keep,bin,sub,hs,assigned,hd⟩:=retained_assignment survivors groups R witness
   refine ⟨keep,bin,sub,assigned,hd,fun finalBound => ?_⟩

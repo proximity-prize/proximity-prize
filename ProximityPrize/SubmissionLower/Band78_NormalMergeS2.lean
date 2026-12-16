@@ -41,12 +41,11 @@ theorem merge_packet_s2 {u del} {M : Model u del} {Γ T : Finset K} (F : Family 
     (hbill : paidMain.card + oC * mass JMain 0 + sC * mass JMain 1 ≤ prefixCap)
     (hactMain : ∀ J ∈ JMain, Active J)
     (hm0Main : mass JMain 0 ≤ degCap)
-    (hm1Main : mass JMain 1 ≤ widCap)
     (haxMain : ∀ ax : Fin 2,
       (∀ J ∈ JMain, Module.Finite SeedField (AxisQuotient ax J)) ∧
       ∑ J ∈ JMain, axisLength ax J ≤ widCap / 2)
     (hgeoMain : ∀ q ∈ SMain, Parent q)
-    (htermMain : ∀ q ∈ SMain, TerminalBanks.Pass Crt (word M) 179574 env q)
+    (htermMain : ∀ q ∈ SMain, TerminalBanks.Pass Crt (word M) 179565 env q)
     (horgMain : ∀ q ∈ SMain, ∃ J ∈ JMain, q.asIdeal = J.comap toJet)
     (hcovMain : ∀ z ∈ Γ, z ∉ T → z ∈ paidMain ∨ ∃ q ∈ SMain, OnSurface F q z)
     (P : NormalPiece F Crt env T fP eP vP) :
@@ -84,9 +83,48 @@ theorem merge_packet_s2 {u del} {M : Model u del} {Γ T : Finset K} (F : Family 
         | zero => simp [Polynomial.coeff_one_zero]
         | succ i => simp [Polynomial.coeff_one]
       omega
+  have hseed_cap : K1_14_4.seedDegree projected ≤ widCap + vP := by
+    obtain ⟨A, ga⟩ := JointProjection.exists_product SMain hgeoMain
+    obtain ⟨B, gb⟩ := JointProjection.exists_product P.surfaces P.geo
+    have capB := (JointProjection.measures gb P.src P.active P.origin).2.trans P.mass1
+    have capA : K1_14_4.seedDegree A ≤ widCap := by
+      rcases ga with ga | ⟨_,rfl⟩
+      · have hb (ax : Fin 2) : KoalaRect.axisDegree A ax ≤ widCap / 2 :=
+          (Koala6978.ShaveS2Core.projected_axisDegree_le ax ga JMain (haxMain ax).1 horgMain).trans
+            (haxMain ax).2
+        have := Band78.PacketS2.seedDegree_le_sum_axisDegree A
+        have := hb 0
+        have := hb 1
+        omega
+      · simp [K1_14_4.seedDegree]
+    rcases proj with pr | ⟨_,rfl⟩
+    · have hdiv : projected ∣ A * B := by
+        apply Research6966.NativeOrdinateMass.divides_of_member pr
+        intro q hq
+        rw [Polynomial.C_mul]
+        rcases mem_union.mp hq with hq | hq
+        · apply q.asIdeal.mul_mem_right
+          rcases ga with ga | ⟨rfl,_⟩
+          · exact ga.vanishes q hq
+          · simp at hq
+        · apply q.asIdeal.mul_mem_left
+          rcases gb with gb | ⟨e,_⟩
+          · exact gb.vanishes q hq
+          · simp [e] at hq
+      have an : A ≠ 0 := ga.elim (fun h => h.primitive.ne_zero) (by rintro ⟨_,rfl⟩;exact one_ne_zero)
+      have bn : B ≠ 0 := gb.elim (fun h => h.primitive.ne_zero) (by rintro ⟨_,rfl⟩;exact one_ne_zero)
+      have bound : K1_14_4.seedDegree projected ≤ K1_14_4.seedDegree (A * B) := by
+        obtain ⟨C, eq⟩ := hdiv
+        have nz := mul_ne_zero an bn
+        rw [eq] at nz ⊢
+        rw [K1_14_4.seedDegree_mul (left_ne_zero_of_mul nz) (right_ne_zero_of_mul nz)]
+        exact Nat.le_add_right _ _
+      rw [K1_14_4.seedDegree_mul an bn] at bound
+      exact bound.trans (Nat.add_le_add capA capB)
+    · simp [K1_14_4.seedDegree]
   refine ⟨⟨paidMain ∪ P.paid, parents, projected, proj, hgeo, ?_,
     hdeg_le.trans (Nat.add_le_add_right hm0Main eP),
-    hseed_le.trans (Nat.add_le_add_right hm1Main vP), hax, ?_, ?_⟩⟩
+    hseed_cap, hax, ?_, ?_⟩⟩
   · intro q hq
     exact (mem_union.mp hq).elim (htermMain q) (P.terminal q)
   · have hmul0 : oC * projected.natDegree ≤ oC * mass JMain 0 + oC * eP := by

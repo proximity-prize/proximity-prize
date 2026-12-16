@@ -10,6 +10,8 @@ set_option maxHeartbeats 2200000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 
+variable [regime87 : ContactRegime87]
+
 namespace Koala6979.Link14
 noncomputable section
 open Finset
@@ -29,7 +31,7 @@ def pair (banks:LowerBanks Γ seed s r h):Solve14.Pair Γ seed s:=
     banks.commonIndex,by
       have ho:=banks.order
       unfold Crit01.OrderAt at ho
-      generalize (12673:ℕ) = n at ho ⊢
+      generalize (contactOrder87:ℕ) = n at ho ⊢
       exact ho⟩
 
 theorem earlyCounts (hm:Messages6979 w Γ s) (banks:LowerBanks Γ seed s r h)

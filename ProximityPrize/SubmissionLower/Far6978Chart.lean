@@ -22,11 +22,11 @@ abbrev Model (u : P1.Words) (deleted : Finset I) := P1.ModelAt 34067 u deleted
 abbrev Family {u deleted} (M : Model u deleted) (Γ : Finset K) := P1.FamilyAt 179574 M Γ
 
 private def AdjacentChart {h A : ℕ} {u del} (M : P1.ModelAt h u del) {Γ} (F : P1.FamilyAt A M Γ)
-    (H : Polynomial L) : Prop :=
+    (poleHeight : ℕ) (H : Polynomial L) : Prop :=
   let σ := frobenius L p
   let H' := H.map σ
-  H.Monic ∧ H.natDegree = M.overhead.toNat ∧ H ∣ liftPoly M.E ∧
-  H'.Monic ∧ H'.natDegree = M.overhead.toNat ∧ H' ∣ liftPoly (M.E.map twist) ∧
+  H.Monic ∧ H.natDegree = poleHeight ∧ H ∣ liftPoly M.E ∧
+  H'.Monic ∧ H'.natDegree = poleHeight ∧ H' ∣ liftPoly (M.E.map twist) ∧
   IsCoprime H H' ∧
   (∀ i, H.eval (algebraMap K L (node i)) ≠ 0 ∧ H'.eval (algebraMap K L (node i)) ≠ 0) ∧
   IsCoprime (liftPoly (M.Q * M.factor * M.A₀)) H ∧
@@ -40,13 +40,13 @@ private def AdjacentChart {h A : ℕ} {u del} (M : P1.ModelAt h u del) {Γ} (F :
     H' ∣ D.map σ * S + C (z ^ p) * (liftPoly M.Q).map σ
 
 private theorem adjacent_chart {h A : ℕ} {u del} (M : P1.ModelAt h u del)
-    {Γ} (F : P1.FamilyAt A M Γ) : ∃ H, AdjacentChart M F H := by
+    {Γ} (F : P1.FamilyAt A M Γ) {poleHeight : ℕ} (fit : poleHeight ≤ M.E.natDegree) :
+    ∃ H, AdjacentChart M F poleHeight H := by
   let φ := algebraMap K L
   let σ := frobenius L p
-  have hsmall : M.overhead.toNat ≤ (liftPoly M.E).natDegree := by
+  have hsmall : poleHeight ≤ (liftPoly M.E).natDegree := by
     rw [liftPoly, natDegree_map]
-    unfold P1.ModelAt.overhead
-    omega
+    exact fit
   obtain ⟨H, hm, hdeg, hd⟩ := K1_14.trim _ _ hsmall
   have hd' : H.map σ ∣ liftPoly (M.E.map twist) := by
     change H.map σ ∣ liftPoly (M.E.map K1.twist)
@@ -93,8 +93,8 @@ private theorem adjacent_chart {h A : ℕ} {u del} (M : P1.ModelAt h u del)
       σ, frobenius_def] using (Polynomial.map_dvd σ hres)
 
 private theorem chart_poles {h A : ℕ} {u del} (M : P1.ModelAt h u del)
-    {Γ} (F : P1.FamilyAt A M Γ) (H : Polynomial L) (hH : AdjacentChart M F H) :
-    ∃ D : PoleData M.overhead.toNat,
+    {Γ} (F : P1.FamilyAt A M Γ) {poleHeight : ℕ} (H : Polynomial L) (hH : AdjacentChart M F poleHeight H) :
+    ∃ D : PoleData poleHeight,
       K1_14_1.poleProduct D = H * H.map (frobenius L p) ∧
       (∀ i k, (D.block i).eval (nodeL k) ≠ 0) ∧
       ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ) := by
@@ -107,7 +107,7 @@ private theorem chart_poles {h A : ℕ} {u del} (M : P1.ModelAt h u del)
     simpa [Q, A₀, liftPoly, mul_assoc] using hdet
   have hdet1 : IsCoprime (Q.map σ * A₀.map σ) (H.map σ) := by
     simpa [Q, A₀, liftPoly, mul_assoc, σ, Polynomial.map_mul] using hdet'
-  let D : PoleData M.overhead.toNat :=
+  let D : PoleData poleHeight :=
     ⟨![H, H.map σ], ![Q, Q.map σ], ![A₀, A₀.map σ], ![B₀, B₀.map σ],
       Fin.forall_fin_two.mpr ⟨hm, hm'⟩,
       Fin.forall_fin_two.mpr ⟨hd, hd'⟩,
@@ -139,15 +139,25 @@ private theorem chart_poles {h A : ℕ} {u del} (M : P1.ModelAt h u del)
 
 /-- Any anchored model/family supplies coprime pole blocks and all residues
 for the CRT lift used by the transition and far interpolation banks. -/
-theorem of_family {h A : ℕ} {u del} (M : P1.ModelAt h u del) {Γ} (F : P1.FamilyAt A M Γ) :
-    ∃ D : PoleData M.overhead.toNat, Nonempty (CRTLift D) ∧
+theorem of_family_at {h A : ℕ} {u del} (M : P1.ModelAt h u del) {Γ}
+    (F : P1.FamilyAt A M Γ) {poleHeight : ℕ} (fit : poleHeight ≤ M.E.natDegree) :
+    ∃ D : PoleData poleHeight, Nonempty (CRTLift D) ∧
       (∀ j i, (D.block j).eval (nodeL i) ≠ 0) ∧
       ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ) := by
-  obtain ⟨H, chart⟩ := adjacent_chart M F
+  obtain ⟨H, chart⟩ := adjacent_chart M F fit
   obtain ⟨D, _, regular, residues⟩ := chart_poles M F H chart
   exact ⟨D, P0_10_1.crt_lift D, regular, residues⟩
 
-#print axioms of_family
+theorem of_family {h A : ℕ} {u del} (M : P1.ModelAt h u del) {Γ}
+    (F : P1.FamilyAt A M Γ) :
+    ∃ D : PoleData M.overhead.toNat, Nonempty (CRTLift D) ∧
+      (∀ j i, (D.block j).eval (nodeL i) ≠ 0) ∧
+      ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ) := by
+  apply of_family_at M F
+  unfold P1.ModelAt.overhead
+  omega
+
+#print axioms of_family_at
 
 end
 end Lower6960.Far6978PoleChart

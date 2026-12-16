@@ -748,7 +748,7 @@ theorem profValid : ∀ pid : ProfId, (profOf pid).Valid
   | .pk2_8_8_8_0 => WideProfiles.pk2_8_8_8_0_valid
 theorem split_cert (pid : ProfId) {u del} {M : Model u del} {Γ : Finset K}
     {F : Family M Γ} {D : PoleData M.overhead.toNat} {Crt : CRTLift D}
-    (R : Rows (profOf pid) F Crt) (hi : M.overhead.toNat ≤ 2539)
+    (R : Rows (profOf pid) F Crt) (hi : M.overhead.toNat ≤ 2559)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {feeP eP vP : ℕ}

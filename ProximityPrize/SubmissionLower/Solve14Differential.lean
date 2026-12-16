@@ -14,6 +14,8 @@ set_option maxHeartbeats 1700000
 set_option maxRecDepth 12000
 set_option backward.isDefEq.respectTransparency false
 
+variable [regime87 : ContactRegime87]
+
 namespace Koala6979.Solve14
 noncomputable section
 open Finset
@@ -194,10 +196,10 @@ theorem through_span {r p d:ℕ} (h:common (A.system r) P) (hp:p+d ≤ r) :
   exact A.through (i:=i) h (by omega:i+d ≤ r)
 
 theorem face_length (hp: (face F (A.row 0)).IsMinimalPrime P)
-    (hc:common (A.system 3800) P) (bad: ¬ Stable A.D P) :
-    3801 ≤ cycleWeight (face F (A.row 0)) P:=by
-  suffices ∀ n:ℕ,n < K1.p → n ≤ 3800 → n+1 ≤ cycleWeight (face F (A.row 0)) P from
-    this 3800 (by decide) le_rfl
+    (hc:common (A.system 5250) P) (bad: ¬ Stable A.D P) :
+    5251 ≤ cycleWeight (face F (A.row 0)) P:=by
+  suffices ∀ n:ℕ,n < K1.p → n ≤ 5250 → n+1 ≤ cycleWeight (face F (A.row 0)) P from
+    this 5250 (by decide) le_rfl
   intro n hn hi
   have h:face F (A.row 0) ≤ along A.D A.rule P n:=
     sup_le (stable_le A.rule A.tangent (le_sup_left.trans hp.le) _)
@@ -206,19 +208,19 @@ theorem face_length (hp: (face F (A.row 0)).IsMinimalPrime P)
   exact fun y hy => ⟨1,hp.isPrime.one_notMem,by rw [one_mul]; exact h hy⟩
 
 theorem curve_length {T:Labels} {a:K} {z:Five} (ha:a ∈ T) (hP:P ≤ point s a)
-    (hz:z ∈ A.system 3800)
+    (hz:z ∈ A.system 5250)
     (hp: (restricted s T F (A.row 0) z).IsMinimalPrime P)
     (openAt:openCoord F ∉ P)
-    (hc:common (A.system 8400) P) (bad: ¬ Stable A.D P) :
-    4601 ≤ cycleWeight (restricted s T F (A.row 0) z) P:=by
+    (hc:common (A.system 11625) P) (bad: ¬ Stable A.D P) :
+    6376 ≤ cycleWeight (restricted s T F (A.row 0) z) P:=by
   have hr:raw F (A.row 0) ≤ P:=
     le_sup_left.trans ((le_atMarks T (pts s) (pairCut F (A.row 0) z)).trans hp.le)
   have hg:graph F ≤ P:=le_sup_left.trans (face_le hp.isPrime openAt hr)
-  suffices ∀ n:ℕ,n < K1.p → 3800+n ≤ 8400 →
+  suffices ∀ n:ℕ,n < K1.p → 5250+n ≤ 11625 →
       n+1 ≤ cycleWeight (restricted s T F (A.row 0) z) P from
-    this 4600 (by decide) (by decide)
+    this 6375 (by decide) (by decide)
   intro n hn hi
-  have both:=A.through_span (p:=3800) (d:=n) hc hi
+  have both:=A.through_span (p:=5250) (d:=n) hc hi
   have h:pairCut F (A.row 0) z ≤ along A.D A.rule P n:=
     sup_le ((raw_le _ _).trans (sup_le (stable_le A.rule A.tangent hg _)
       ((Ideal.span_singleton_le_iff_mem _).mpr (both _ (A.entry (Nat.zero_le _))))))

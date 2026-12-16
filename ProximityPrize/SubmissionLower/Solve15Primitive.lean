@@ -40,7 +40,7 @@ theorem primitive_point (hp:Join03.Point Γ s R) (hi:Irreducible f)
     (hd:f ∣ Part21.generic R) (hf:Proof05.Represents f F) :
     F ∣ R ∧ K1_13.TrueWeightLE F (K1.p-1) ∧
     (∀ m ∈ F.support,(F.coeff m).natDegree < K1.p) ∧
-    K1_13.InBox (shape F) ⟨342,148,45⟩ ∧
+    K1_13.InBox (shape F) ⟨346,150,46⟩ ∧
     ∀ a,f ∈ mark s a ↔ atJet F (extend (s a)) = 0:=by
   have hdiv:=primitive_dvd hi hf hd
   have hw:=Koala6978.Jet4.Subcase2bAncAux.trueWeight_of_dvd_row4 hp.1 hdiv hp.2.2.1

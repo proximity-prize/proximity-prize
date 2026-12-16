@@ -1,6 +1,6 @@
 import ProximityPrize.SubmissionLower.Link09Rank24
 /-!
-Four-jet contact filtration for agreement 179574. The weight cutoff on a
+Four-jet contact filtration for agreement 179565. The weight cutoff on a
 bank is exclusive, so the zero bank really is zero. Layer numbers start at
 one. The same spaces are used for the dimension and order estimates.
 -/
@@ -22,14 +22,14 @@ open K1_13_6 (GenericField)
 open Koala6978.Jet4.Row4Bank24000
 open scoped BigOperators
 
-abbrev agreement : ℕ := 179574
-abbrev degreeCap : ℕ := 133486
-abbrev width : ℕ := 46091
-abbrev cutoff : ℕ := 4309775999
-abbrev layers : ℕ := 93506
-abbrev mass : ℕ := 578608095443489788
+abbrev agreement : ℕ := 179565
+abbrev degreeCap : ℕ := 133484
+abbrev width : ℕ := 46084
+abbrev cutoff : ℕ := 4309559999
+abbrev layers : ℕ := 93516
+abbrev mass : ℕ := 571316798045808732
 abbrev slots : ℕ := 1911342284634230
-abbrev sourceNeed : ℕ := 26668625727085887817262
+abbrev sourceNeed : ℕ := 26328563321143049588818
 abbrev Jets := MvPolynomial (Fin 4) GenericField
 abbrev coeffMap := algebraMap (Polynomial Geom) GenericField
 def generic : Row 4 →+* Jets := MvPolynomial.map coeffMap
@@ -194,8 +194,8 @@ theorem dim_le (w : I → K) (r : ℕ) : Module.finrank GenericField (U w r) ≤
 
 theorem exhausted (w : I → K) {r : ℕ} (h : layers < r) : U w r = ⊥ := by
   have hz : limit r = 0 := by
-    change 93506 < r at h
-    change 4309775999 + 1 - (r - 1) * 46091 = 0
+    change 93516 < r at h
+    change 4309559999 + 1 - (r - 1) * 46084 = 0
     omega
   unfold U
   rw [hz]

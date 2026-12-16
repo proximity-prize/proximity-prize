@@ -3,7 +3,7 @@ import ProximityPrize.SubmissionLower.Merge03Price
 import ProximityPrize.SubmissionLower.Port79_01
 
 /-!
-One contact estimate covers all positive overheads through 2415.
+Two contact estimates cover all positive overheads through 2413.
 The pair and the message bound use the same family of scalar polynomials.
 -/
 set_option autoImplicit false
@@ -19,41 +19,18 @@ open scoped Classical Polynomial
 
 variable {u : Words} {D : Finset I} {Γ : Finset K}
 
-theorem to_pair {s : K → K[X]} {r : ℕ} (high : 12673 ≤ r)
-    (data : Contact Γ s r) :
-    ∃ E ⊆ Γ, E.card ≤ 59600 ∧ Nonempty (Solve14.Pair Γ E s) := by
-  obtain ⟨E,H,F,G,J,sub,hc,hn,ht,hi,_,orders⟩ := data
-  let R := Low6969Fat.seedResultant27 (K1_13_4.pad F J.a) (K1_13_4.pad G J.b)
-  have hj : idx R ≤ 65780000 := (K1_13_4_5.lowerIndex_eq_weighted R).symm.le.trans J.index
-  refine ⟨E,sub,hc,⟨⟨R,H,J.nonzero,hn,J.total,hj,ht.trans (by decide),hi.trans (by decide),?_⟩⟩⟩
-  intro a ha hH
-  generalize (12673 : ℕ) = n at high ⊢
-  rw [Solve14.mark3_eq] at hH ⊢
-  obtain ⟨hg,hne⟩ := mem_sdiff.mp ha
-  refine Ideal.pow_le_pow_right high ?_
-  exact lower_order_mem ((orders a hg hne).resolve_left (fun hz => hH (RingHom.mem_ker.mpr hz)))
-
-/-- The pair price includes the extra early cost. Only the labels in the
-intersection with the seed book remain to be paid. -/
-theorem price_contact {s : K → K[X]} {w : I → K} {r : ℕ} (high : 12673 ≤ r)
-    (hm : Part19.Messages6979 w Γ s) (data : Contact Γ s r) :
-    Γ.card ≤ 274751108865957207 := by
-  obtain ⟨E,_,size,⟨A⟩⟩ := to_pair high data
-  obtain ⟨H,full⟩ := Join03.full_head w
-  have price := Merge03.price_pair hm A size H full
-  have used : (Γ ∩ E).card ≤ 59600 := (Finset.card_le_card Finset.inter_subset_right).trans size
+theorem priced (M : P1.ModelAt 34085 u D) (F : P1.FamilyAt 179565 M Γ)
+    (lo : 1 ≤ M.overhead) (hi : M.overhead ≤ 2413) :
+    Γ.card ≤ 274386548220733012 := by
+  obtain ⟨E,size,A⟩ := supply87 (Koala6980.Height2415.family_contact2415 M F lo hi)
+    (Koala6980.Height2415.family_contact87 M F lo hi)
+  have hm := Part19.messages_of_family M F hi
+  obtain ⟨H,full⟩ := Join03.full_head M.word
+  have price := Merge03.price_pair hm A H full
+  have used : (Γ ∩ E).card ≤ 119200 := (Finset.card_le_card Finset.inter_subset_right).trans size
   omega
 
-theorem family_contact (M : P1.ModelAt 34067 u D) (F : P1.FamilyAt 179574 M Γ)
-    (lo : 1 ≤ M.overhead) (hi : M.overhead ≤ 2415) : Contact Γ F.scalar 12673 :=
-  Koala6980.Height2415.family_contact2415 M F lo hi
-
-theorem priced (M : P1.ModelAt 34067 u D) (F : P1.FamilyAt 179574 M Γ)
-    (lo : 1 ≤ M.overhead) (hi : M.overhead ≤ 2415) :
-    Γ.card ≤ 274751108865957207 :=
-  price_contact (le_refl 12673) (Part19.messages_of_family M F hi) (family_contact M F lo hi)
-
-theorem through2415 : Part01.WindowBound 1 2415 274751108865957207 :=
+theorem through2415 : Part01.WindowBound 1 2413 274386548220733012 :=
   fun _ _ M _ F lo hi => priced M F lo hi
 
 end

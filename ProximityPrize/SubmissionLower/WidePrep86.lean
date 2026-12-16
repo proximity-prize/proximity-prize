@@ -162,7 +162,7 @@ def Step82 (prof : Profile) (i : ℕ) (hi : i+1<25) (k : Fin 4) : Prop :=
 
 abbrev auxShape := bankwideFree25.shape
 abbrev auxAxis (prof : Profile) :=
-  Weighted82.bound {auxShape with U:=33100}
+  Weighted82.bound {auxShape with U:=31378}
     {prof.movingShape 24 with U:= 6 * Oct86.side (prof.helperShape 4).U} 1 (487/59049) (1/59049)
 
 structure Valid (prof : Profile) : Prop where
@@ -175,10 +175,9 @@ structure Valid (prof : Profile) : Prop where
   rank_guard : prof.initialCap 2 + 2 < K1.p
   seed_limit_small : prof.seedLimit < (K1.p : ℚ)
   deg_bound : prof.history 24 0 < (prof.degCap + 1 : ℚ)
-  wid_bound : prof.history 24 1 < (prof.widCap + 1 : ℚ)
   aux_fee : 2 * Band.near.fixedFee auxShape.B auxShape.J ≤
     Band.near.fixedFee (prof.movingShape 24).B (prof.movingShape 24).J
-  aux_fit : (prof.helperShape 4).B = 4095 ∧ (prof.helperShape 4).J = 900
+  aux_fit : (prof.helperShape 4).B = 4391 ∧ (prof.helperShape 4).J = 965
   aux_bound : prof.auxAxis < ((2 * (prof.widCap / 2 + 1) : ℕ) : ℚ)
   wid_drop : prof.history 24 1 < prof.history 0 1
 
@@ -412,7 +411,7 @@ theorem HelperSlot.ofShrunk {u deleted} {M : Model u deleted} {Γ} {F : Family M
     (P : Ext → Jet) (nz : ∀ i, P i ≠ 0) (pcaps : ∀ i, RowCaps (P i) (allShape i))
     (pax : ∀ i (ax : Fin 2), (axisRowMap ax (P i)).degreeOf 0 ≤ axBox i ax)
     (k : Fin 5) (U : ℕ) (hU : U ≤ (helperBank k).shape.U) {G : Jet}
-    (lo : 2416 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2539)
+    (lo : 2414 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2559)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     (hshr : Common (KoalaRect.rectEvaluated Crt (word M) (Helper5.bankAt k U).shape
@@ -438,7 +437,7 @@ theorem HelperSlot.ofShrunk {u deleted} {M : Model u deleted} {Γ} {F : Family M
   refine ⟨⟨V, out, ?_, free_ax_of_prepared out nz pax, fun ax => by
     rw [hUeq]; exact axis_cap86 Crt (word M) out.helper_mem ax⟩, hout⟩
   intro γ hγ H hH
-  have hfit : helperCutoff k M.overhead.toNat + 2 * M.overhead.toNat * helperReserve k < s.m * 179574 := by
+  have hfit : helperCutoff k M.overhead.toNat + 2 * M.overhead.toNat * helperReserve k < s.m * 179565 := by
     rw [hm]; exact helper_cutoff_fit k lo (hi.trans (by decide))
   exact contact_at_mark F Crt noPole residues (hle hH) hfit γ hγ
 
@@ -497,7 +496,7 @@ def Rows.ofSlots (prof : Profile) (valid : prof.Valid)
 /-- Free-bank contact directly from `WideData.free_rows`. -/
 theorem free_rows_with_contact {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2416 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2539)
+    (lo : 2414 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2559)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ)) :
     ∃ P : Ext → Jet,
@@ -518,12 +517,12 @@ theorem HelperSlot.ofRawUnit {u deleted} {M : Model u deleted} {Γ} {F : Family 
     (P : Ext → Jet) (nz : ∀ i, P i ≠ 0) (pcaps : ∀ i, RowCaps (P i) (allShape i))
     (pax : ∀ i (ax : Fin 2), (axisRowMap ax (P i)).degreeOf 0 ≤ axBox i ax)
     (k : Fin 5)
-    (lo : 2416 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2539)
+    (lo : 2414 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2559)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     (hno : ∀ Q : Jet, ¬ Common (Helper5.helperSub Crt (word M) k) Q) :
     ∃ sl : HelperSlot F P (helperBank k).shape (helperReserve k), sl.out.exception = 1 := by
-  have hiAll : M.overhead.toNat ≤ 34067 := hi.trans (by decide)
+  have hiAll : M.overhead.toNat ≤ 34085 := hi.trans (by decide)
   let V := Helper5.helperSub Crt (word M) k
   have hle : V ≤ evaluated Crt (word M) (helperBank k).shape (helperCutoff k M.overhead.toNat) :=
     KoalaRect.rectEvaluated_le Crt (word M) _ _ _
@@ -545,12 +544,12 @@ theorem HelperSlot.ofRawKnown {u deleted} {M : Model u deleted} {Γ} {F : Family
     (P : Ext → Jet) (nz : ∀ i, P i ≠ 0) (pcaps : ∀ i, RowCaps (P i) (allShape i))
     (pax : ∀ i (ax : Fin 2), (axisRowMap ax (P i)).degreeOf 0 ≤ axBox i ax)
     (k : Fin 5) {G : Jet}
-    (lo : 2416 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2539)
+    (lo : 2414 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2559)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     (known : Common (Helper5.helperSub Crt (word M) k) G) :
     ∃ sl : HelperSlot F P (helperBank k).shape (helperReserve k), sl.out.exception = G := by
-  have hiAll : M.overhead.toNat ≤ 34067 := hi.trans (by decide)
+  have hiAll : M.overhead.toNat ≤ 34085 := hi.trans (by decide)
   let V := Helper5.helperSub Crt (word M) k
   have hle : V ≤ evaluated Crt (word M) (helperBank k).shape (helperCutoff k M.overhead.toNat) :=
     KoalaRect.rectEvaluated_le Crt (word M) _ _ _

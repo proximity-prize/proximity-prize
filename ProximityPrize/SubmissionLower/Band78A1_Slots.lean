@@ -46,31 +46,31 @@ inductive HelperKind {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I �
       (prime : Prime G) (slope : G.natDegree = 1)
       (jd2 : 2 ≤ jetDegree G) (jd7 : jetDegree G ≤ 7)
       (sd1 : 1 ≤ seedDegree G) (sdLt : seedDegree G < forbidCutoff k (jetDegree G))
-      (wtConst : jetDegree G * 128532 - 1 ≤
+      (wtConst : jetDegree G * 128512 - 1 ≤
         RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw)
 
-def classifyHelper {h : ℕ} (lo81 : 2416 ≤ h) (hi : h ≤ 2539) {D : PoleData h}
+def classifyHelper {h : ℕ} (lo81 : 2414 ≤ h) (hi : h ≤ 2559) {D : PoleData h}
     (Crt : CRTLift D) (word : K1.I → L) (k : Fin 5) : HelperKind Crt word k :=
-  have lo : 2416 ≤ h := by omega
+  have lo : 2414 ≤ h := by omega
   if hex : ∃ G : Jet, Common (helperSub Crt word k) G then
     let G := Classical.choose hex
     let com : Common (helperSub Crt word k) G := Classical.choose_spec hex
-    have hiAll : h ≤ 34067 := hi.trans (by decide)
+    have hiAll : h ≤ 34085 := hi.trans (by decide)
     have hcaps := helper_rect_common_caps k Crt word lo hi com.1 com.2.2.1 com.2.1 com.2.2.2
     have hprime : Prime G := Prefix6969MiddleTransfer.prime_of_irred com.1
     let phys : HelperPhysicalModel.Model Crt G :=
       Classical.choice (HelperPhysicalModel.exists_model Crt com.1 com.2.1)
     have hraw : 0 < 131071 - h := by omega
     have hlower := HelperWeightCap.weight_lower phys com.1.ne_zero (131071 - h) hraw
-    have hwtConst : jetDegree G * 128532 - 1 ≤
+    have hwtConst : jetDegree G * 128512 - 1 ≤
         RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw := by
       rw [hcaps.1] at hlower
-      have hend : 128532 ≤ 131071 - h := by omega
+      have hend : 128512 ≤ 131071 - h := by omega
       have hm := Nat.mul_le_mul_left (jetDegree G) hend
       rw [Nat.mul_comm (jetDegree G) (131071 - h)] at hm
       omega
     if hjd1 : jetDegree G = 1 then
-      have hw1 : 128531 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw := by
+      have hw1 : 128511 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw := by
         rw [hjd1] at hwtConst; omega
       have hsdCap : seedDegree G ≤ affineCap k :=
         forbid_a1_k lo81 hi Crt word phys k com (by omega) hw1
@@ -189,13 +189,13 @@ structure SlotData {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I →
       Prime (canon k) ∧ (canon k).natDegree = 1 ∧
       2 ≤ jetDegree (canon k) ∧ jetDegree (canon k) ≤ 7 ∧
       1 ≤ seedDegree (canon k) ∧ seedDegree (canon k) < forbidCutoff k (jetDegree (canon k)) ∧
-      jetDegree (canon k) * 128532 - 1 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw
+      jetDegree (canon k) * 128512 - 1 ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw
 
 private def slotOfRaw {u del} {M : Model u del} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D}
     (P : Ext → Jet) (nz : ∀ i, P i ≠ 0) (pcaps : ∀ i, RowCaps (P i) (allShape i))
     (pax : ∀ i (ax : Fin 2), (Koala6978.ShaveS2Core.axisRowMap ax (P i)).degreeOf 0 ≤ axBox i ax)
-    (lo : 2416 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2539)
+    (lo : 2414 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2559)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     (k : Fin 5) (hk : HelperKind Crt (word M) k) (ex : Jet) (hc : hk.CanonProp ex) :
@@ -236,7 +236,7 @@ private theorem prof_slot_fits (pid : ProfId) (k : Fin 5) :
 
 theorem buildRows_general {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2416 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2539)
+    (lo : 2414 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2559)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     (sd : SlotData Crt (word M)) (pid : ProfId)
@@ -278,8 +278,8 @@ theorem buildRows_general {u del} {M : Model u del} {Γ : Finset K} (F : Family 
         · rw [if_pos h1]
           have hna := hNa k (beq_iff_eq.mp h1)
           obtain ⟨phys, _, _, jd2, _, sd1, _, hwt⟩ := sd.nonaffSpec k hna
-          have hw2 : 257063 ≤ RawPhysicalDegree.weight (131071 - M.overhead.toNat) (131071 - M.overhead.toNat - 1) phys.raw := by
-            have := Nat.mul_le_mul_right 128532 jd2; omega
+          have hw2 : 257023 ≤ RawPhysicalDegree.weight (131071 - M.overhead.toNat) (131071 - M.overhead.toNat - 1) phys.raw := by
+            have := Nat.mul_le_mul_right 128512 jd2; omega
           exact HelperSlot.ofShrunk P nz pcaps pax k (naU k) (by fin_cases k <;> decide) lo hi noPole residues
             (shr_na k lo hi Crt (word M) phys (hcom k hna) jd2 sd1 hw2)
         · rw [if_neg h1]

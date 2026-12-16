@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.Point87
 import ProximityPrize.SubmissionLower.Price80
 namespace Band78A1.Early80
 set_option autoImplicit true
@@ -136,7 +137,7 @@ theorem rank_pay {I} (m : I ∈ Xr.ini.rankExit) {cap W : Vec} {z a h}
   simp only [dot,Fin.sum_univ_four]
   omega
 
-def gateCap (pre : Bool) (cap : Vec) := if pre then least cap ptCap else cap
+def gateCap (pre : Bool) (cap : Vec) := if pre then least cap ptCap87 else cap
 def parCap (pre : Bool) (cap : Vec) := if pre then least cap dualCap else cap
 def bonus (L : Ledger) (pre : Bool) (W : Vec) := if pre then add W L.agg else W
 
@@ -172,7 +173,7 @@ theorem permit_pay (ctx : Context M F D) {L : Ledger} {pre : Bool} {cap W : Vec}
       apply rank_pay Xr rank ok _ valid.small ctx.hi
       cases pre
       · exact fit
-      · exact lower fit (point_bound Xr (b rfl))
+      · exact lower fit (point_bound87 Xr (b rfl) (Xr.ini.rank_geom I rank).2)
     have d : pre = true → I ∈ dualBatch Xr := fun p =>
       mem_filter.mpr ⟨b p,(Xr.ini.parent_geom _ parent).2.1⟩
     have price (n : ℕ) (hn : n < 25) (live : I ∈ Xr.ini.live n) :

@@ -12,6 +12,8 @@ set_option maxHeartbeats 1700000
 set_option maxRecDepth 100000
 set_option backward.isDefEq.respectTransparency false
 
+variable [regime87 : ContactRegime87]
+
 namespace Koala6979.Solve14
 noncomputable section
 open P1 (K I)
@@ -60,9 +62,9 @@ structure Pair (Γ E:Labels) (s:Scalar) where
   nh:h ≠ 0
   rb:r.totalDegree ≤ 194503300
   rj:idx r ≤ 65780000
-  hb:h.totalDegree ≤ 342
-  hj:idx h ≤ 103
-  contact: ∀ a ∈ Γ \ E,h ∉ mark3 (extend (s a)) → r ∈ mark3 (extend (s a)) ^ 12673
+  hb:h.totalDegree ≤ 346
+  hj:idx h ≤ 104
+  contact: ∀ a ∈ Γ \ E,h ∉ mark3 (extend (s a)) → r ∈ mark3 (extend (s a)) ^ contactOrder87
 
 def Pair.u (A:Pair Γ E s):=Proof04.lowerProduct A.r A.h
 
@@ -70,18 +72,18 @@ theorem Pair.sharp_index (A:Pair Γ E s):idx A.u ≤ 141162598:=by
   unfold Pair.u Proof04.lowerProduct idx
   exact (MvPolynomial.weightedTotalDegree_mul_le Fin.val _ _).trans
     ((Nat.add_le_add A.rj
-      ((MvPolynomial.weightedTotalDegree_pow_le Fin.val A.h 12673).trans
-        (Nat.mul_le_mul_left 12673 A.hj))).trans (by decide))
+      ((MvPolynomial.weightedTotalDegree_pow_le Fin.val A.h contactOrder87).trans
+        (Nat.mul_le_mul_left contactOrder87 A.hj))).trans (by rcases contactOrder87_cases with h87 | h87 <;> rw [h87] <;> decide))
 
 theorem Pair.sizes (A:Pair Γ E s) :
-    A.u ≠ 0 ∧ A.u.totalDegree ≤ 198837466 ∧ idx A.u ≤ 67085320:=
+    A.u ≠ 0 ∧ A.u.totalDegree ≤ 199154924 ∧ idx A.u ≤ 67178178:=
   Proof04.lower_product_bounds A.nr A.nh A.rb A.rj A.hb A.hj
 
 theorem Pair.order (A:Pair Γ E s) {a:K} (ha:a ∈ Γ \ E) :
-    A.u ∈ mark3 (extend (s a)) ^ 12673:=by
+    A.u ∈ mark3 (extend (s a)) ^ contactOrder87:=by
   unfold Pair.u Proof04.lowerProduct
   have hc:=A.contact a ha
-  generalize (12673:ℕ) = n at hc ⊢
+  generalize (contactOrder87:ℕ) = n at hc ⊢
   exact Proof04.lower_product_order hc
 
 def lifted (F:Row 4):=rowMap (liftRow F)
@@ -103,7 +105,7 @@ The mark order concerns the lower product and remains separate from
 the cycle weight of the displayed minimal prime. -/
 def Through (s:Scalar) (F:Row 4) (u:Three) (a:K):Prop:=
   graph F ≤ point s a ∧ openCoord F ∉ point s a ∧
-    up (up u) ∈ point s a ^ 12673 ∧
+    up (up u) ∈ point s a ^ contactOrder87 ∧
     ∃ P ∈ (sectionOf F u).minimalPrimesFinset,P ≤ point s a
 
 theorem Pair.through_iff (A:Pair Γ E s) {F:Row 4} {a:K} (ha:a ∈ Γ \ E) :
@@ -121,8 +123,8 @@ theorem Pair.through_iff (A:Pair Γ E s) {F:Row 4} {a:K} (ha:a ∈ Γ \ E) :
   ·
     unfold point sectionOf openCoord lifted derived
     have ho:=A.order ha
-    have hn:1 ≤ (12673:ℕ):=by decide
-    generalize (12673:ℕ) = n at ho hn ⊢
+    have hn:1 ≤ (contactOrder87:ℕ):=by rcases contactOrder87_cases with h87 | h87 <;> omega
+    generalize (contactOrder87:ℕ) = n at ho hn ⊢
     exact Proof04.marked_section hn hf hs ho
   rw [pairIdeal,sup_le_iff,Ideal.span_singleton_le_iff_mem,Ideal.span_singleton_le_iff_mem]
   refine ⟨(lifted_mem _ _ _).mpr hf,?_⟩
@@ -134,7 +136,7 @@ before passing to the sums of local lengths. -/
 structure Geometry (F:Row 4) (u:Three) {b j:ℕ} (hb:2 ≤ b) (hj:3 ≤ j):Prop where
   sizes:Proof04.MixedSizes (lifted F) (derived F) (openCoord F) (up (up u)) hb hj
   graphUpper:Upper (chartSlices GenericField hb hj) (graph F) 3 (Proof04.Z b j)
-  lowerUpper:Upper (chartSlices GenericField hb hj) (sectionOf F u) 2 (12673 * Proof04.R₀ b j)
+  lowerUpper:Upper (chartSlices GenericField hb hj) (sectionOf F u) 2 (contactOrder87 * Proof04.R₀ b j)
 
 theorem Pair.geometry (A:Pair Γ E s) {F:Row 4} {q:Four}
     (hf:Irreducible F) (ht:0 < F.degreeOf 3)
@@ -165,7 +167,7 @@ theorem Pair.geometry (A:Pair Γ E s) {F:Row 4} {q:Four}
   · unfold sectionOf openCoord lifted derived
     rw [Proof04.rowMap_lift,Proof04.rowMap_lift,Proof04.flow_eq]
     intro a ha
-    exact (h a ha).trans_eq (by unfold Proof04.R₀; ring)
+    exact (h a ha).trans_eq (by unfold Proof04.R₀; rcases contactOrder87_cases with h87 | h87 <;> rw [h87] <;> norm_num <;> ring)
 
 end
 end Koala6979.Solve14

@@ -1,35 +1,42 @@
 import ProximityPrize.SubmissionLower.Finish14Window
 import ProximityPrize.SubmissionLower.Band78A1_Count
-import ProximityPrize.SubmissionLower.MasterBridge6978
 import ProximityPrize.SubmissionLower.Link08Window
-import ProximityPrize.SubmissionLower.Far6978Geometry
+import ProximityPrize.SubmissionLower.Joint6987Closing
+
+/-!
+The low and middle interval proofs are from gunjoh001's Apache-2.0
+69.87 validation 5f282a0b-5551-473b-87a5-6b7df15cfcbe (30f6cea9).
+The parent history also credits the 69.86 submission
+a8a6ea55-1fa8-4b32-9d1a-2dc4e66ec68a (d64add32).
+The independently developed amplitude-aware anchor reserve and
+available-divisor terminal count come from commit 34355799.
+-/
 
 set_option autoImplicit false
-set_option Elab.async false
+
 namespace ProximityPrize.Benchmark
 open Koala6978.Closing
 
-/-- At agreement 179574 the low interval uses the joint degree and jet-index
-bound. The next interval has its own ledger, followed by two-cut pricing
-and the high terminal rectangles. -/
-theorem candidate : ProtocolClaim 6986 246 781 := by
-  apply protocol_of_positive_cover
-  intro u D M Γ F lo hi
-  by_cases h : M.overhead ≤ 2415
-  · exact ⟨1, lo, (Koala6979.Finish14.through2415 u D M Γ F lo h).trans (by
-      unfold windowBudget anchorReserve
-      decide)⟩
-  have hM : M.overhead = P1.ModelAt.overhead M := rfl
-  by_cases h' : M.overhead ≤ 2539
-  · exact ⟨2416, by omega, (Koala6978.Band78A1.count_window M Γ F (by omega) h').trans (by
-      unfold windowBudget anchorReserve
-      decide)⟩
-  by_cases h'' : M.overhead ≤ 2911
-  · exact ⟨2540, by omega, (Koala6980.Link08.continuation u D M Γ F (by omega) h'').trans (by
-      unfold windowBudget anchorReserve
-      decide)⟩
-  exact ⟨2912, by omega, (Research6978.Far6978TerminalCount.count M F (by omega) hi).trans (by
-    unfold windowBudget anchorReserve
-    decide)⟩
+theorem candidate : ProtocolClaim 6987 751 2384 := by
+  apply protocol_of_small_pole
+  intro u deleted M Γ F lo small
+  by_cases low : M.overhead ≤ 2413
+  · have price := Koala6979.Finish14.through2415 u deleted M Γ F lo low
+    exact price.trans ((by decide :
+      274386548220733012 ≤ smallPoleBudget 1).trans (smallPoleBudget_mono (by omega)))
+  by_cases middle : M.overhead ≤ 2559
+  · have lowerMiddle : 2414 ≤ M.overhead := by omega
+    have price := Koala6978.Band78A1.count_window M Γ F lowerMiddle middle
+    exact price.trans ((by decide :
+      274776400000000000 ≤ smallPoleBudget 2414).trans (smallPoleBudget_mono (by omega)))
+  have overhead : M.overhead = (M.E.natDegree : ℤ) - M.factor.natDegree -
+      Koala6978Front.amplitudeDegree M.A₀ M.A₁ := rfl
+  have lowerLast : 2560 ≤ M.overhead := by omega
+  have upperLast : M.overhead ≤ 2934 := by omega
+  have price := Koala6980.Link08.continuation u deleted M Γ F lowerLast upperLast
+  exact price.trans ((by decide :
+    274775000000000000 ≤ smallPoleBudget 2560).trans (smallPoleBudget_mono (by omega)))
 
 end ProximityPrize.Benchmark
+
+#print axioms ProximityPrize.Benchmark.candidate

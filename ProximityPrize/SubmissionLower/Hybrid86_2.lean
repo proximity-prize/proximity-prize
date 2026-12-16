@@ -7,75 +7,173 @@ noncomputable section
 open K1_13 (Shape InBox)
 open Proof07 (dot Packing PairCheck)
 variable {a:Shape}
-def vZ2:Shape:= ⟨309447976663521792000,3210552023336478208000,24378667490592921600⟩
-def rootZ2:Shape:= ⟨106,37,12⟩
-def tZ2a:Shape:= ⟨4298234788440473600,57650787817738675200,179781841388793139200⟩
-theorem fZ2a:Front rootZ2 vZ2 tZ2a 90 2 35:=
-  (Front.join 18
+def vZ2:Shape:= ⟨645546951002450534400,3244517691332367052800,43076423840921395200⟩
+def rootZ2:Shape:= ⟨120,55,17⟩
+def tZ2al:Shape:= ⟨6446967820480750934,65453378853177173334,203180944891742668800⟩
+theorem fZ2al:Front rootZ2 vZ2 tZ2al 90 2 27:=
+  (Front.join 14
+    (Front.join 8
     (front (by unfold Three; decide +kernel))
-    (Front.join 27
+    (front (by unfold Three; decide +kernel)))
+    (Front.join 21
     (front (by unfold Three; decide +kernel))
     (front (by unfold Three; decide +kernel))))
-theorem gZ2a:Back rootZ2 tZ2a 105 2 18:=
-  (Back.join 10
-    (Back.join 6
-    (Back.join 4
-    (back (by unfold Three; decide +kernel))
+theorem gZ2al:Back rootZ2 tZ2al 119 2 27:=
+  (Back.join 14
+    (Back.join 8
     (Back.join 5
     (back (by unfold Three; decide +kernel))
-    (back (by unfold Three; decide +kernel))))
-    (Back.join 8
-    (back (by unfold Three; decide +kernel))
-    (back (by unfold Three; decide +kernel))))
-    (Back.join 14
-    (Back.join 12
+    (back (by unfold Three; decide +kernel)))
     (Back.join 11
     (back (by unfold Three; decide +kernel))
-    (back (by unfold Three; decide +kernel)))
-    (back (by unfold Three; decide +kernel)))
+    (back (by unfold Three; decide +kernel))))
+    (Back.join 21
+    (Back.join 18
     (Back.join 16
     (back (by unfold Three; decide +kernel))
     (Back.join 17
     (back (by unfold Three; decide +kernel))
+    (back (by unfold Three; decide +kernel))))
+    (Back.join 20
+    (back (by unfold Three; decide +kernel))
+    (back (by unfold Three; decide +kernel))))
+    (Back.join 24
+    (Back.join 23
+    (back (by unfold Three; decide +kernel))
+    (back (by unfold Three; decide +kernel)))
+    (Back.join 26
+    (back (by unfold Three; decide +kernel))
     (back (by unfold Three; decide +kernel))))))
-def tZ2b:Shape:= ⟨4298234788440473600,15809513379558604800,47919333320295654400⟩
-theorem fZ2b:Front rootZ2 vZ2 tZ2b 105 2 35:=
-  (Front.join 18
+def tZ2ahl:Shape:= ⟨6446967820480750934,65453378853177173334,203180944891742668800⟩
+theorem fZ2ahl:Front rootZ2 vZ2 tZ2ahl 90 28 40:=
+  (Front.join 34
     (front (by unfold Three; decide +kernel))
-    (Front.join 27
+    (front (by unfold Three; decide +kernel)))
+theorem gZ2ahl:Back rootZ2 tZ2ahl 119 2 27:=
+  (Back.join 14
+    (Back.join 8
+    (Back.join 5
+    (back (by unfold Three; decide +kernel))
+    (back (by unfold Three; decide +kernel)))
+    (Back.join 11
+    (back (by unfold Three; decide +kernel))
+    (back (by unfold Three; decide +kernel))))
+    (Back.join 21
+    (Back.join 18
+    (Back.join 16
+    (back (by unfold Three; decide +kernel))
+    (Back.join 17
+    (back (by unfold Three; decide +kernel))
+    (back (by unfold Three; decide +kernel))))
+    (Back.join 20
+    (back (by unfold Three; decide +kernel))
+    (back (by unfold Three; decide +kernel))))
+    (Back.join 24
+    (Back.join 23
+    (back (by unfold Three; decide +kernel))
+    (back (by unfold Three; decide +kernel)))
+    (Back.join 26
+    (back (by unfold Three; decide +kernel))
+    (back (by unfold Three; decide +kernel))))))
+def tZ2ahh:Shape:= ⟨2865873228782361600,65200747030541798400,203180944891742668800⟩
+theorem fZ2ahh:Front rootZ2 vZ2 tZ2ahh 90 41 53:=
+  (Front.join 47
+    (front (by unfold Three; decide +kernel))
+    (front (by unfold Three; decide +kernel)))
+theorem gZ2ahh:Back rootZ2 tZ2ahh 119 2 14:=
+  (Back.join 8
+    (Back.join 5
+    (back (by unfold Three; decide +kernel))
+    (back (by unfold Three; decide +kernel)))
+    (Back.join 11
+    (back (by unfold Three; decide +kernel))
+    (back (by unfold Three; decide +kernel))))
+def tZ2bl:Shape:= ⟨6446967820480750934,23322760271330969600,70339386975478340267⟩
+theorem fZ2bl:Front rootZ2 vZ2 tZ2bl 119 2 27:=
+  (front (by unfold Three; decide +kernel))
+theorem gZ2bl:Back rootZ2 tZ2bl 29 2 27:=
+  (Back.join 14
+    (Back.join 8
+    (Back.join 5
+    (back (by unfold Three; decide +kernel))
+    (back (by unfold Three; decide +kernel)))
+    (back (by unfold Three; decide +kernel)))
+    (Back.join 21
+    (Back.join 18
+    (Back.join 16
+    (back (by unfold Three; decide +kernel))
+    (back (by unfold Three; decide +kernel)))
+    (back (by unfold Three; decide +kernel)))
+    (Back.join 24
+    (Back.join 23
+    (back (by unfold Three; decide +kernel))
+    (back (by unfold Three; decide +kernel)))
+    (Back.join 26
+    (back (by unfold Three; decide +kernel))
+    (back (by unfold Three; decide +kernel))))))
+def tZ2bhl:Shape:= ⟨6446967820480750934,23322760271330969600,70339386975478340267⟩
+theorem fZ2bhl:Front rootZ2 vZ2 tZ2bhl 119 28 40:=
+  (front (by unfold Three; decide +kernel))
+theorem gZ2bhl:Back rootZ2 tZ2bhl 29 2 27:=
+  (Back.join 14
+    (Back.join 8
+    (Back.join 5
+    (back (by unfold Three; decide +kernel))
+    (back (by unfold Three; decide +kernel)))
+    (back (by unfold Three; decide +kernel)))
+    (Back.join 21
+    (Back.join 18
+    (Back.join 16
+    (back (by unfold Three; decide +kernel))
+    (back (by unfold Three; decide +kernel)))
+    (back (by unfold Three; decide +kernel)))
+    (Back.join 24
+    (Back.join 23
+    (back (by unfold Three; decide +kernel))
+    (back (by unfold Three; decide +kernel)))
+    (Back.join 26
+    (back (by unfold Three; decide +kernel))
+    (back (by unfold Three; decide +kernel))))))
+def tZ2bhh:Shape:= ⟨2865873228782361600,17230561711767552000,52758136658495692800⟩
+theorem fZ2bhh:Front rootZ2 vZ2 tZ2bhh 119 41 53:=
+  (Front.join 47
+    (front (by unfold Three; decide +kernel))
+    (Front.join 50
     (front (by unfold Three; decide +kernel))
     (front (by unfold Three; decide +kernel))))
-theorem gZ2b:Back rootZ2 tZ2b 15 2 18:=
-  (Back.join 10
-    (Back.join 6
-    (Back.join 4
+theorem gZ2bhh:Back rootZ2 tZ2bhh 29 2 14:=
+  (Back.join 8
+    (Back.join 5
     (back (by unfold Three; decide +kernel))
     (back (by unfold Three; decide +kernel)))
-    (back (by unfold Three; decide +kernel)))
-    (Back.join 14
+    (Back.join 11
     (back (by unfold Three; decide +kernel))
-    (Back.join 16
-    (back (by unfold Three; decide +kernel))
-    (Back.join 17
-    (back (by unfold Three; decide +kernel))
-    (back (by unfold Three; decide +kernel))))))
+    (back (by unfold Three; decide +kernel))))
 theorem checkZ2 (ha:Ray a):PairCheck rootZ2 vZ2 a:=by
   intro x hx
   constructor
-  · have test:Three (fun z => bound rootZ2 106 37 z ≤ dot vZ2 z):=by
+  · have test:Three (fun z => bound rootZ2 120 55 z ≤ dot vZ2 z):=by
       unfold Three
       decide +kernel
     exact (below hx hx.1.1 hx.1.2.1 ha).trans (test.atRay ha)
   intro y hy hb hj hle
-  change x.b + y.b ≤ 106 at hb
-  change x.j + y.j ≤ 37 at hj
+  change x.b + y.b ≤ 120 at hb
+  change x.j + y.j ≤ 55 at hj
   have hx1:=hx.2.1
   have hx2:=hx.2.2.1
   have hy1:=hy.2.1
   have hy2:=hy.2.2.1
   by_cases h:x.b ≤ 90
-  · exact pair fZ2a gZ2a hx hy ha (by omega) (by omega) (by omega) (by omega) (by omega)
-  · exact pair fZ2b gZ2b hx hy ha (by omega) (by omega) (by omega) (by omega) (by omega)
+  · by_cases hZ2a :x.j ≤ 27
+    · exact pair fZ2al gZ2al hx hy ha (by omega) (by omega) (by omega) (by omega) (by omega)
+    · by_cases hZ2ah :x.j ≤ 40
+      · exact pair fZ2ahl gZ2ahl hx hy ha (by omega) (by omega) (by omega) (by omega) (by omega)
+      · exact pair fZ2ahh gZ2ahh hx hy ha (by omega) (by omega) (by omega) (by omega) (by omega)
+  · by_cases hZ2b :x.j ≤ 27
+    · exact pair fZ2bl gZ2bl hx hy ha (by omega) (by omega) (by omega) (by omega) (by omega)
+    · by_cases hZ2bh :x.j ≤ 40
+      · exact pair fZ2bhl gZ2bhl hx hy ha (by omega) (by omega) (by omega) (by omega) (by omega)
+      · exact pair fZ2bhh gZ2bhh hx hy ha (by omega) (by omega) (by omega) (by omega) (by omega)
 
 theorem packZ2:Packing rootZ2 vZ2:=
   ⟨checkZ2 (Or.inl rfl),checkZ2 (Or.inr (Or.inl rfl)),checkZ2 (Or.inr (Or.inr rfl))⟩

@@ -13,6 +13,8 @@ set_option maxHeartbeats 2000000
 set_option maxRecDepth 12000
 set_option backward.isDefEq.respectTransparency false
 
+variable [regime87 : ContactRegime87]
+
 namespace Koala6979.Solve14
 noncomputable section
 open Finset

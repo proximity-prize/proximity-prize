@@ -1,15 +1,16 @@
+import ProximityPrize.SubmissionLower.Supply87
 import ProximityPrize.SubmissionLower.Link14
 import ProximityPrize.SubmissionLower.Link24Boundary
 import ProximityPrize.SubmissionLower.Solve12
 import ProximityPrize.SubmissionLower.Solve12Head
 
 /-!
-Price only the labels left after each restriction. The early partition uses one
-pole pair. On its complement we can choose a fresh point equation. A label
+Price only the labels left after each restriction. The early partition chooses a
+pole pair separately on the incident labels of each irreducible factor. On its complement we can choose a fresh point equation. A label
 with any retained witness in the union of the candidate lists is kept, even
 when it fails the test for its own first factor.
 
-The correction for contact order 12673 is additive in the head index.
+The head tariff uses order 12110 through degree six and 13444 thereafter.
 The point factors not dividing the head share one delay inequality with the head itself.
 This pays the linear part without changing the retained-group charge.
 -/
@@ -35,8 +36,9 @@ variable {w:Word} {s:Messages} {Γ Δ E:Finset K} {H:Head w}
 
 /-- Transfer the open, singular and missed-boundary prices to the
 integer tariff, at the actual factor shape. -/
-theorem early_fibre (hm:Messages6979 w Γ s) (A:Solve14.Pair Γ E s)
-    (he:E.card ≤ 59600) {f:Jets} (hf:f ∈ H.factors) :
+theorem early_fibre [regime87 : ContactRegime87] (hm:Messages6979 w Γ s) (A:Solve14.Pair Γ E s)
+    (he:E.card ≤ 59600) {f:Jets} (hf:f ∈ H.factors)
+    (which : regime87.strong = decide (7 ≤ (shape4 f).b)) :
     (incident Γ E s f).card ≤
       Solve12.price (shape4 f).b (shape4 f).j + Solve12.Vol.surcharge (shape4 f).j:=by
   have state:=Solve12.factor_state (H:=H) hf
@@ -49,7 +51,7 @@ theorem early_fibre (hm:Messages6979 w Γ s) (A:Solve14.Pair Γ E s)
     ⟨he,A.nr,A.nh,A.rb,A.rj,A.hb,A.hj,by
       have ho:=A.contact
       unfold Crit01.OrderAt
-      generalize (12673:ℕ) = n at ho ⊢
+      generalize (contactOrder87:ℕ) = n at ho ⊢
       exact ho⟩
   have bill:=Link14.early_bound (H:=H) hm bank hf big
   have eq:Crit01.lam = Solve12.Vol.lam:=by
@@ -59,15 +61,17 @@ theorem early_fibre (hm:Messages6979 w Γ s) (A:Solve14.Pair Γ E s)
         + 1:=by
     unfold Crit01.earlyCost Crit01.earlyRegularCost Crit01.topBoundary Crit01.ordinary
     rw [eq]
-    have vol:= (Solve12.Vol.bound state big).1
+    have vol:= (Solve12.Vol.bound state big which).1
     push_cast at vol ⊢
     exact vol
   exact Nat.le_of_lt_succ (by exact_mod_cast bill.trans_lt lt)
 
+local instance (priority := low) mergeBase87 : ContactRegime87 := ⟨false⟩
+
 /-- Only the assigned fibres enter the sum, so overlap on the early
 divisor cannot spend the same label twice. -/
-theorem early_sum (hm:Messages6979 w Γ s) (A:Solve14.Pair Γ E s)
-    (he:E.card ≤ 59600) (D:Proof05.First Γ E s H) :
+theorem early_sum (hm:Messages6979 w Γ s) (A:Finish14.Supply87 Γ E s)
+    (D:Proof05.First Γ E s H) :
     (∑ f ∈ H.factors,(D.early f).card) ≤
       Solve12.charge H + Solve12.Vol.surcharge (shape4 H.product).j:=by
   unfold Solve12.charge
@@ -77,10 +81,28 @@ theorem early_sum (hm:Messages6979 w Γ s) (A:Solve14.Pair Γ E s)
     (fun b j => Solve12.price b j + Solve12.Vol.surcharge j)
     (fun T sub => ⟨H.feasible T sub,T,sub,rfl,rfl⟩) ?_ ?_
   · intro f hf
-    refine le_trans (card_le_card ?_) (early_fibre (H:=H) hm A he hf)
+    letI c : ContactRegime87 := ⟨decide (7 ≤ (shape4 f).b)⟩
+    have sub : D.early f ⊆ Γ \ E := fun a ha =>
+      (mem_filter.mp (D.fibres.inside f hf ha)).1
+    have hb : (shape4 f).b ≤ 52 ∧ (shape4 f).j ≤ 12 := by
+      rcases Solve12.factor_state (H:=H) hf with h | ⟨hj,hj',_,hw⟩
+      · omega
+      refine ⟨hw.trans ?_,hj'⟩
+      generalize (shape4 f).j = j at hj hj' ⊢
+      interval_cases j <;> decide
+    have onP (a:K) (ha:a ∈ D.early f) :
+        MvPolynomial.eval (Part26.nativePoint (K1_13.extend (s a))) f = 0 := by
+      apply RingHom.mem_ker.mp
+      have mark := D.fibres.on f hf a ha
+      change f ∈ Join03.mark s a at mark
+      rw [Crit01.mark_eq] at mark
+      exact mark
+    obtain ⟨B⟩ := A f (H.irr f hf) hb.1 hb.2 (H.top f hf).1 (D.early f) sub onP
+    have cost := early_fibre (H:=H) (hm.mono (sub.trans sdiff_subset)) B
+      (by simp) hf rfl
+    refine le_trans (card_le_card ?_) cost
     intro a ha
-    exact mem_filter.mpr ⟨(mem_filter.mp (D.fibres.inside f hf ha)).1,
-      D.fibres.on f hf a ha⟩
+    exact mem_filter.mpr ⟨mem_sdiff.mpr ⟨ha,notMem_empty _⟩,D.fibres.on f hf a ha⟩
   · intro x y u v hx hu ht
     rw [add_add_add_comm]
     apply Nat.add_le_add (Solve12.merge H x y u v hx hu ht)
@@ -94,7 +116,7 @@ intersection bound use exactly the resulting non-singleton bins. -/
 theorem grouped (hm:Messages6979 w Γ s) (full:H.Full)
     (sub:Δ ⊆ Γ) (off: ∀ a ∈ Δ,H.product ∉ mark s a)
     (T:Finset Surface) (keep: ∀ a ∈ Δ,∃ P ∈ T,Crit02.Kept w s a P) :
-    Solve12.charge H + Δ.card ≤ 255890000000000000 + T.card:=by
+    Solve12.charge H + Δ.card ≤ 254800000000000000 + T.card:=by
   obtain ⟨U,B,_,total,grp,disj⟩:=
     Part27.retained_assignment Δ T (Crit02.Kept w s) keep
   have groups (P:Surface) (hP:P ∈ U) :
@@ -130,12 +152,12 @@ theorem lists (hm:Messages6979 w Γ s) (full:H.Full)
 The extra tariff depends on the true delay of the irreducible factor. -/
 theorem point_bill (w:Word) (hp:Point Γ s R)
     (hs:RadicalFactors (Part21.generic R) S) :
-    (∑ f ∈ S,Crit02.limit f) ≤ 11116026 ∧
-    (∑ f ∈ S,Crit02.rate w f) ≤ 18861108854781581:=by
+    (∑ f ∈ S,Crit02.limit f) ≤ 11247422 ∧
+    (∑ f ∈ S,Crit02.rate w f) ≤ 19586548209366390:=by
   refine ⟨?_,Proof05.deletion_budget w hp hs⟩
   have total:= (Proof05.factor_caps hp hs).1
   have cmp: (∑ f ∈ S,Crit02.limit f) ≤
-      ∑ f ∈ S,(shape4 f).b * (32160+342+1):=by
+      ∑ f ∈ S,(shape4 f).b * (32160+346+1):=by
     apply sum_le_sum
     intro f hf
     unfold Crit02.limit
@@ -148,7 +170,7 @@ theorem point_bill (w:Word) (hp:Point Γ s R)
 
 theorem outside_price (hm:Messages6979 w Γ s) (full:H.Full)
     (off: ∀ a ∈ Γ,H.product ∉ mark s a) :
-    Solve12.charge H + Γ.card ≤ 274751108865897607:=by
+    Solve12.charge H + Γ.card ≤ 274386548220613812:=by
   obtain ⟨Q,hp⟩:=Join03.point_of_good (Crit02.good hm)
   obtain ⟨S,hs,cov⟩:=Join03.point_factors hp
   obtain ⟨L,hL⟩:=lists hm full hp hs
@@ -161,7 +183,7 @@ theorem outside_price (hm:Messages6979 w Γ s) (full:H.Full)
   have grp:=grouped hm full (show Γ \ bad ⊆ Γ from sdiff_subset)
     (fun a ha => off a (mem_sdiff.mp ha).1) T ok
   have sizes:=point_bill w hp hs
-  have nt:T.card ≤ 11116026:=
+  have nt:T.card ≤ 11247422:=
     card_biUnion_le.trans ((sum_le_sum fun f hf => (hL f hf).1).trans sizes.1)
   let U:= S.filter (fun f => ¬ f ∣ H.product)
   have subU : U ⊆ S := filter_subset _ _
@@ -185,12 +207,12 @@ theorem outside_price (hm:Messages6979 w Γ s) (full:H.Full)
 
 /-- Keep the actual intersection size, even when the given pole book
 has labels outside the family. -/
-theorem price_pair (hm:Messages6979 w Γ s) (A:Solve14.Pair Γ E s)
-    (he:E.card ≤ 59600) (H:Head w) (full:H.Full) :
-    Γ.card ≤ 274751108865897607 + (Γ ∩ E).card:=by
+theorem price_pair (hm:Messages6979 w Γ s) (A:Finish14.Supply87 Γ E s)
+    (H:Head w) (full:H.Full) :
+    Γ.card ≤ 274386548220613812 + (Γ ∩ E).card:=by
   obtain ⟨D⟩:=Proof05.first_partition Γ E s H
   have sub:D.rest ⊆ Γ:=fun a ha => (mem_sdiff.mp ((D.off a).mp ha).1).1
-  have early:=early_sum hm A he D
+  have early:=early_sum hm A D
   have hj: (shape4 H.product).j ≤ 12:=by
     rcases Solve12.head_state H with ⟨_,hz⟩ | ⟨_,hi,_,_⟩
     · exact hz.le.trans (Nat.zero_le _)

@@ -17,25 +17,28 @@ open ProximityPrize.Benchmark
 noncomputable section
 
 abbrev countBudget : ℕ := 274980728111395087
-abbrev listCap : ℕ := 97932786624262
-abbrev mcaCap : ℕ := 274882795324770825
-abbrev rankFee : ℕ := 72586776101513
-abbrev fullAnchorFee : ℕ := 72586776383291
+abbrev listCap : ℕ := 98100417138824
+abbrev mcaCap : ℕ := 274882627694256263
+abbrev rankFee : ℕ := 72625128817298
+abbrev fullAnchorFee : ℕ := 72625129099121
 abbrev farStart : ℕ := 2776
 
 
 def anchorReserve (w : ℕ) : ℕ :=
-  2130706433 * ((34067 - w) / 2) + 34067 + 262144 + 1
+  2130706433 * ((34085 - w) / 2) + 34085 + 262144 + 1
 
 
 def windowBudget (w : ℕ) : ℕ :=
   mcaCap - rankFee - anchorReserve w
 
-abbrev lowBudget78 : ℕ := 274773916225699811
-abbrev band2388Budget78 : ℕ := 274776460289180813
-abbrev band2429Budget78 : ℕ := 274776502903309473
-abbrev band2581Budget78 : ℕ := 274776664836998381
-abbrev farBudget78 : ℕ := 274776873646228815
+def modelAnchorReserve {u D} (M : AnchorModel u D) : ℕ :=
+  2130706433 * amplitudeDegree M.A₀ M.A₁ + 34085 + 262144 + 1
+
+abbrev lowBudget78 : ℕ := 274773691066111549
+abbrev band2388Budget78 : ℕ := 274776235129592551
+abbrev band2429Budget78 : ℕ := 274776277743721211
+abbrev band2581Budget78 : ℕ := 274776439677410119
+abbrev farBudget78 : ℕ := 274776648486640553
 
 
 def RankDirectionStep : Prop :=
@@ -61,14 +64,14 @@ def Band2388Window : Prop := WindowBound 2388 2428 band2388Budget78
 def Band2429Window : Prop := WindowBound 2429 2580 band2429Budget78
 
 
-def Band2581Window : Prop := WindowBound 2581 34067 band2581Budget78
+def Band2581Window : Prop := WindowBound 2581 34085 band2581Budget78
 
 
-def FarWindow33911 : Prop := WindowBound 2776 34067 farBudget78
+def FarWindow33911 : Prop := WindowBound 2776 34085 farBudget78
 
 private theorem anchorReserve_le (w : ℕ) : anchorReserve w ≤ anchorReserve 0 := by
   unfold anchorReserve
-  have hsub : (34067 - w) / 2 ≤ (34067 - 0) / 2 := Nat.div_le_div_right (Nat.sub_le _ _)
+  have hsub : (34085 - w) / 2 ≤ (34085 - 0) / 2 := Nat.div_le_div_right (Nat.sub_le _ _)
   have hmul := Nat.mul_le_mul_left 2130706433 hsub
   omega
 
@@ -113,15 +116,15 @@ theorem windowBudget_2734_eq : windowBudget 2776 = farBudget78 := by
 theorem rank_direction_step : RankDirectionStep :=
   Koala6978.RankStep.rank_direction_step
 
-theorem mark_bound_of_positive_cover
+theorem mark_bound_of_model_cover
     (hPos : ∀ (u : Words) (D : Finset I) (M : AnchorModel u D) (Γ : Finset K),
-      AnchoredFamily M Γ → 1 ≤ M.overhead → M.overhead ≤ 34067 →
-      ∃ w : ℕ, (w : ℤ) ≤ M.overhead ∧ Γ.card ≤ windowBudget w) :
+      AnchoredFamily M Γ → 1 ≤ M.overhead → M.overhead ≤ 34085 →
+      Γ.card + modelAnchorReserve M + rankFee ≤ mcaCap) :
     MarkBound mcaCap := by
   intro u Γ hΓ
   rcases rank_direction_step u Γ hΓ with hDone | ⟨D, F, N, _, hNcard, hNavoid⟩
   · exact hDone
-  · rcases from_direction F N hNavoid with hSmall | ⟨book, hbookSub, hbookFull, M, ⟨hFam⟩, hbookOver⟩
+  · rcases from_direction F N hNavoid with hSmall | ⟨book, hbookSub, hbookFull, M, ⟨hFam⟩, hBook⟩
     · exact (hNcard.trans (Nat.add_le_add_right hSmall rankFee)).trans cheap_anchor_budget
     · have hpart : (N \ book).card + book.card = N.card :=
         Finset.card_sdiff_add_card_eq_card hbookSub
@@ -133,19 +136,43 @@ theorem mark_bound_of_positive_cover
         omega
       by_cases hw0 : M.overhead ≤ 0
       · have hList : (N \ book).card ≤ listCap :=
-          P1.anchored_list_count Koala6978.ProfileList.scalar_list M (N \ book) hFam hw0
+          (P1.anchored_list_count Koala6978.ProfileList.scalar_list M (N \ book) hFam hw0).trans
+            (by decide : Koala6978.Profile.listCap ≤ listCap)
         exact (htotal.trans (Nat.add_le_add_right (Nat.add_le_add hList hbookFull) rankFee)).trans
           nonpos_reserve_budget
-      · obtain ⟨w, hw, hCard⟩ := hPos u D M (N \ book) hFam (by omega) hwmax
-        have hBook : book.card ≤ anchorReserve w := hbookOver w hw
-        exact (htotal.trans (Nat.add_le_add_right (Nat.add_le_add hCard hBook) rankFee)).trans
-          (windowBudget_add_le w)
+      · have hPrice := hPos u D M (N \ book) hFam (by omega) hwmax
+        exact (htotal.trans (Nat.add_le_add_right (Nat.add_le_add le_rfl hBook) rankFee)).trans hPrice
+
+theorem mark_bound_of_positive_cover
+    (hPos : ∀ (u : Words) (D : Finset I) (M : AnchorModel u D) (Γ : Finset K),
+      AnchoredFamily M Γ → 1 ≤ M.overhead → M.overhead ≤ 34085 →
+      ∃ w : ℕ, (w : ℤ) ≤ M.overhead ∧ Γ.card ≤ windowBudget w) :
+    MarkBound mcaCap := by
+  apply mark_bound_of_model_cover
+  intro u D M Γ F lo hi
+  obtain ⟨w, hw, hCard⟩ := hPos u D M Γ F lo hi
+  have hReserve : modelAnchorReserve M ≤ anchorReserve w := by
+    have hAmp := KoalaAnchor6978.twice_amplitude_le M hw
+    change 2 * amplitudeDegree M.A₀ M.A₁ + w ≤ 34085 at hAmp
+    have hHalf : amplitudeDegree M.A₀ M.A₁ ≤ (34085-w)/2 := by omega
+    unfold modelAnchorReserve anchorReserve
+    exact Nat.add_le_add_right (Nat.add_le_add_right
+      (Nat.add_le_add_right (Nat.mul_le_mul_left _ hHalf) _) _) _
+  exact (Nat.add_le_add_right (Nat.add_le_add hCard hReserve) rankFee).trans
+    (windowBudget_add_le w)
+
+/-- The inherited public scalar list gives a slightly larger allowance
+for the marked families than the independent closing budget uses. -/
+theorem claim_of_closing_marks (h : MarkBound mcaCap) : ProtocolClaim 6987 751 2384 :=
+  claim_of_marks fun u Γ marks => (h u Γ marks).trans
+    (by decide : mcaCap ≤ Koala6978.Protocol.mcaCap)
+
 theorem protocol_of_positive_cover
     (hPos : ∀ (u : Words) (D : Finset I) (M : AnchorModel u D) (Γ : Finset K),
-      AnchoredFamily M Γ → 1 ≤ M.overhead → M.overhead ≤ 34067 →
+      AnchoredFamily M Γ → 1 ≤ M.overhead → M.overhead ≤ 34085 →
       ∃ w : ℕ, (w : ℤ) ≤ M.overhead ∧ Γ.card ≤ windowBudget w) :
-    ProtocolClaim 6986 246 781 :=
-  claim_of_marks (mark_bound_of_positive_cover hPos)
+    ProtocolClaim 6987 751 2384 :=
+  claim_of_closing_marks (mark_bound_of_positive_cover hPos)
 #print axioms protocol_of_positive_cover
 end
 end Koala6978.Closing
