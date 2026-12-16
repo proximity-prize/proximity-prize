@@ -27,12 +27,14 @@ open Koala6978.Mid80
 open scoped Classical
 
 structure Catalogue (m : Book) (mWidY g : ℕ) : Prop where
-  grp34 : ∀ a : ℕ, 0 < a → a ≤ 7 → Tail env 2414 2559 target m mWidY g 34 37 15 a 0
-  grp38 : ∀ a : ℕ, 0 < a → a ≤ 6 → Tail env 2414 2559 target m mWidY g 38 44 16 a 0
-  grp45 : ∀ a : ℕ, 0 < a → a ≤ 5 → Tail env 2414 2559 target m mWidY g 45 51 17 a 0
-  grp52 : ∀ a : ℕ, 0 < a → a ≤ 5 → Tail env 2414 2559 target m mWidY g 52 57 19 a 0
-  grp58 : ∀ a : ℕ, 0 < a → a ≤ 5 → Tail env 2414 2559 target m mWidY g 58 63 20 a 0
-  grp64 : ∀ a : ℕ, 0 < a → a ≤ 4 → Tail env 2414 2559 target m mWidY g 64 g 21 a 0
+  grp34 : ∀ a : ℕ, 0 < a → a ≤ 7 → Tail env 2404 2599 target m mWidY g 34 37 15 a 0
+  grp38 : ∀ a : ℕ, 0 < a → a ≤ 6 → Tail env 2404 2599 target m mWidY g 38 44 16 a 0
+  grp45 : ∀ a : ℕ, 0 < a → a ≤ 5 → Tail env 2404 2599 target m mWidY g 45 51 16 a 0
+  grp52 : ∀ a : ℕ, 0 < a → a ≤ 5 → Tail env 2404 2599 target m mWidY g 52 57 19 a 0
+  grp58 : ∀ a : ℕ, 0 < a → a ≤ 5 → Tail env 2404 2599 target m mWidY g 58 63 20 a 0
+  grpSix : Tail env 2404 2599 target m mWidY g 45 49 6 6 0
+  grpTall : Tail env 2404 2599 target m mWidY g 64 100 5 5 0
+  grp64 : ∀ a : ℕ, 0 < a → a ≤ 4 → Tail env 2404 2599 target m mWidY g 64 g 20 a 0
 
 end
 end Koala6978.Mid80.Books

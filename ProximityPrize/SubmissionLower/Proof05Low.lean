@@ -32,10 +32,10 @@ def generators (w:Word) (r:ℕ):Set NativeJets:=
   {Q | ∃ W ∈ Part21.bank w (Part21.limit r),Q = Part21.generic W}
 
 theorem extract_head (w:Word) :
-    ∃ H:Head w,H.Full ∧ (∑ f ∈ H.factors,Join03.ν f) ≤ 72 ∧ H.factors.card ≤ 4:=by
+    ∃ H:Head w,H.Full ∧ (∑ f ∈ H.factors,Join03.ν f) ≤ 73 ∧ H.factors.card ≤ 4:=by
   obtain ⟨H,full⟩:=Join03.full_head w
   refine ⟨H,full,H.weight_le,?_⟩
-  have hw:(∑ _f ∈ H.factors,16) ≤ 72:=by
+  have hw:(∑ _f ∈ H.factors,16) ≤ 73:=by
     refine le_trans (sum_le_sum ?_) H.weight_le
     intro f hf
     have ht:= (H.top f hf).1
@@ -64,7 +64,7 @@ theorem first_partition (Γ seed:Labels) (s:Scalar) (H:Head w) :
   exact ⟨⟨A,L,ha,hl,hc,hd,hn⟩⟩
 
 theorem First.physical (D:First Γ seed s H) (f:NativeJets) (hf:f ∈ H.factors) :
-    ∃ g:Row 4,Represents f g ∧ (shape g).b ≤ 112 ∧ TrueWeightLE g (K1.p-1) ∧
+    ∃ g:Row 4,Represents f g ∧ (shape g).b ≤ 115 ∧ TrueWeightLE g (K1.p-1) ∧
       (∀ a ∈ D.early f,atJet g (extend (s a)) = 0) ∧
       Pair g (separant g) ∧ (candidates g (separant g)).card ≤ (shape g).b * ((shape g).b-1) ∧
       (∀ P ∈ candidates g (separant g),SmoothBranch P) ∧
@@ -73,10 +73,10 @@ theorem First.physical (D:First Γ seed s H) (f:NativeJets) (hf:f ∈ H.factors)
           (candidates g (separant g)) (fun a P => Assigned P (extend (s a))) A:=by
   obtain ⟨g,hg⟩:=representative (H.irr f hf)
   obtain ⟨W,hn,hw,_⟩:=Part21.deep_generator w
-  have hd:f^285 ∣ nativeRow W:=
-    (pow_dvd_pow_of_dvd (dvd_prod_of_mem (fun x => x) hf) 285).trans (H.early 299 W hw)
+  have hd:f^279 ∣ nativeRow W:=
+    (pow_dvd_pow_of_dvd (dvd_prod_of_mem (fun x => x) hf) 279).trans (H.early 293 W hw)
   obtain ⟨_,hb,_,hwt⟩:=hg.early_weight (H.top f hf).1 hn hd
-    (Part21.generator_weight (r:=299) hw) (Part21.generator_shape hw).1
+    (Part21.generator_weight (r:=293) hw) (Part21.generator_shape hw).1
   have hm (a) (ha:a ∈ D.early f):atJet g (extend (s a)) = 0:=
     row_mem.mp (hg.mem (D.fibres.on f hf a ha))
   have ht:0 < (shape g).t ∧ (shape g).t < K1.p:=by rw [hg.shape_eq]; exact H.top f hf
@@ -108,7 +108,7 @@ theorem lists_exist (good:Part21.Good w Γ s) (hp:Point Γ s R)
   rcases A.eq_empty_or_nonempty with h | ⟨a,ha⟩
   · exact ⟨∅,by simp,by simp,Or.inl h⟩
   obtain ⟨g,hg⟩:=representative hi
-  have hbox:InBox (shape4 f) ⟨346,150,46⟩:=
+  have hbox:InBox (shape4 f) ⟨354,153,47⟩:=
     box_trans (box_dvd (row_nonzero hp.1) hd) hp.2.1
   have hb:FitsPoint g:=by unfold FitsPoint; rw [hg.shape_eq]; exact hbox
   have hm (b) (h:b ∈ A):atJet g (extend (s b)) = 0:=row_mem.mp (hg.mem (onf b h))
@@ -165,10 +165,10 @@ theorem allocate (good:Part21.Good w Γ s) (hp:Point Γ s R)
   exact ⟨⟨D,A,hA,fun f => Classical.choose (ex f),fun f => Classical.choose_spec (ex f)⟩⟩
 
 theorem family_allocation {u:P1.Words} {del:Finset P1.I}
-    {M:P1.ModelAt 34085 u del} (F:P1.FamilyAt 179565 M Γ) (hi:M.overhead ≤ 2413)
+    {M:P1.ModelAt 34125 u del} (F:P1.FamilyAt 179545 M Γ) (hi:M.overhead ≤ 2403)
     (seed:Labels) :
     ∃ R:Row 4,Point Γ F.scalar R ∧
-    ∃ H:Head M.word,H.Full ∧ (∑ f ∈ H.factors,Join03.ν f) ≤ 72 ∧ H.factors.card ≤ 4 ∧
+    ∃ H:Head M.word,H.Full ∧ (∑ f ∈ H.factors,Join03.ν f) ≤ 73 ∧ H.factors.card ≤ 4 ∧
     ∃ S,RadicalFactors (Part21.generic R) S ∧ Nonempty (Allocation Γ seed F.scalar H S):=by
   have good:=Part21.good_of_family F hi
   obtain ⟨R,hp⟩:=Join03.point_of_good good

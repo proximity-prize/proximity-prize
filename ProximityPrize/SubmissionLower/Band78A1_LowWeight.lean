@@ -39,22 +39,22 @@ def lwFee (i : Fin 4) : ℕ :=
   | 2 => 6682045392678219
   | _ => 7853774850055585
 
-private def lowVotes (i : Fin 4) : ℕ := 179565 - (lwThresh i - 1 - 128511)
+private def lowVotes (i : Fin 4) : ℕ := 179545 - (lwThresh i - 1 - 128471)
 private def lowBad (i : Fin 4) : ℕ := 3 * (lwSeed i + p * lwSeed i)
 private def lowUpper (i : Fin 4) : ℕ :=
-  ((262144 - 179565) * ((2 * 133630 - 1) * lwSeed i) + (179565 - 133630)) ^ 2 / (179565 - 133630) ^ 2
+  ((262144 - 179545) * ((2 * 133670 - 1) * lwSeed i) + (179545 - 133670)) ^ 2 / (179545 - 133670) ^ 2
 
 private theorem lowReceipt (i : Fin 4) :
     0 < lowVotes i ∧ lowBad i ≤ lwFee i ∧ 262144 * lowUpper i ≤ (lwFee i - lowBad i) * lowVotes i := by
   fin_cases i <;> decide +kernel
 
-private theorem lowPerNode {d : ℕ} (hd : d ≤ 133630) (i : Fin 4) :
-    ((262144 - 179565) * ((2 * d - 1) * lwSeed i) + (179565 - d)) ^ 2 / (179565 - d) ^ 2 ≤ lowUpper i := by
+private theorem lowPerNode {d : ℕ} (hd : d ≤ 133670) (i : Fin 4) :
+    ((262144 - 179545) * ((2 * d - 1) * lwSeed i) + (179545 - d)) ^ 2 / (179545 - d) ^ 2 ≤ lowUpper i := by
   unfold lowUpper
-  set x1 := (262144 - 179565) * ((2 * d - 1) * lwSeed i)
-  set x2 := (262144 - 179565) * ((2 * 133630 - 1) * lwSeed i)
-  set y1 := 179565 - d
-  set y2 := 179565 - 133630
+  set x1 := (262144 - 179545) * ((2 * d - 1) * lwSeed i)
+  set x2 := (262144 - 179545) * ((2 * 133670 - 1) * lwSeed i)
+  set y1 := 179545 - d
+  set y2 := 179545 - 133670
   have hx : x1 ≤ x2 := Nat.mul_le_mul_left _ (Nat.mul_le_mul_right _ (by omega))
   have hy : y2 ≤ y1 := by omega
   have hy1p : 0 < y1 := by omega
@@ -76,7 +76,7 @@ private theorem lowPerNode {d : ℕ} (hd : d ≤ 133630) (i : Fin 4) :
 theorem low_count {u del} {M : Model u del} {Γ T : Finset K}
     (F : Family M Γ) (sub : T ⊆ Γ)
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D}
-    (lo : 2414 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2559)
+    (lo : 2404 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2599)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ T, MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G) (prime : Prime G)
@@ -89,10 +89,10 @@ theorem low_count {u del} {M : Model u del} {Γ T : Finset K}
   let h := M.overhead.toNat
   let d : ℕ := 131071 + h
   let W := RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw
-  let v := 179565 - (W - (131071 - h - 1))
+  let v := 179545 - (W - (131071 - h - 1))
   have hp : 0 < h := by omega
   have hs : h ≤ 131070 := by omega
-  have hd : d ≤ 133630 := by dsimp [d, h]; omega
+  have hd : d ≤ 133670 := by dsimp [d, h]; omega
   have hsw : 3 * lwSeed i < 2130706433 := by fin_cases i <;> decide
   have nodes (j : I) : (poleProduct D).eval (algebraMap K L (K1.node j)) ≠ 0 := by
     rw [poleProduct, eval_mul]; exact mul_ne_zero (noPole 0 j) (noPole 1 j)
@@ -102,10 +102,10 @@ theorem low_count {u del} {M : Model u del} {Γ T : Finset K}
     height le_rfl (hd.trans_lt (by decide)) (hd.trans_lt (by decide)) nodes residues root
   rw [show Fintype.card I = 262144 from Fintype.card_fin (2 ^ 18)] at cnt
   change T.card * v ≤ lowBad i * v + 262144 *
-    (((262144 - 179565) * ((2 * d - 1) * lwSeed i) + (179565 - d)) ^ 2 / (179565 - d) ^ 2) at cnt
+    (((262144 - 179545) * ((2 * d - 1) * lwSeed i) + (179545 - d)) ^ 2 / (179545 - d) ^ 2) at cnt
   have vv : lowVotes i ≤ v := by unfold lowVotes v W; dsimp [h]; omega
   obtain ⟨pos, feeFit, paid⟩ := lowReceipt i
-  have bill : 262144 * (((262144 - 179565) * ((2 * d - 1) * lwSeed i) + (179565 - d)) ^ 2 / (179565 - d) ^ 2)
+  have bill : 262144 * (((262144 - 179545) * ((2 * d - 1) * lwSeed i) + (179545 - d)) ^ 2 / (179545 - d) ^ 2)
       ≤ (lwFee i - lowBad i) * v :=
     (Nat.mul_le_mul_left _ (lowPerNode hd i)).trans (paid.trans (Nat.mul_le_mul_left _ vv))
   apply Nat.le_of_mul_le_mul_right _ (pos.trans_le vv)

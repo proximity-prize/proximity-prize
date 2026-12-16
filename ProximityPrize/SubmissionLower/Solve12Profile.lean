@@ -20,16 +20,16 @@ open scoped Classical BigOperators
 
 /-- Low cap on the total for each attainable positive index. -/
 def lastB:ℕ → ℕ
-  | 3 => 41
-  | 4 => 39
-  | 5 => 37
-  | 6 => 35
-  | 7 => 33
-  | 8 => 30
-  | 9 => 26
-  | 10 => 21
-  | 11 => 15
-  | 12 => 8
+  | 3 => 42
+  | 4 => 41
+  | 5 => 38
+  | 6 => 36
+  | 7 => 34
+  | 8 => 31
+  | 9 => 28
+  | 10 => 23
+  | 11 => 17
+  | 12 => 10
   | _ => 0
 
 def State (b j:ℕ):Prop:=
@@ -77,37 +77,37 @@ theorem allowed (h:Needed b j) (hj:3 ≤ j) (hi:j ≤ 3*b):State b j:=by
   refine Or.inr ⟨hj,hj',hi,?_⟩
   by_contra! bad
   interval_cases j
+  · have hb:43 ≤ b:=bad
+    exact reject (p:=456) (q:=525) (r:=747) (e:=14) h rfl hb (le_refl 3)
+      (by unfold RowCheck; decide) (by intros; omega) (by intros; omega)
   · have hb:42 ≤ b:=bad
-    exact reject (p:=467) (q:=538) (r:=765) (e:=14) h rfl hb (le_refl 3)
+    exact reject (p:=480) (q:=549) (r:=765) (e:=14) h rfl hb (le_refl 4)
       (by unfold RowCheck; decide) (by intros; omega) (by intros; omega)
-  · have hb:40 ≤ b:=bad
-    exact reject (p:=506) (q:=579) (r:=804) (e:=14) h rfl hb (le_refl 4)
+  · have hb:39 ≤ b:=bad
+    exact reject (p:=536) (q:=608) (r:=824) (e:=14) h rfl hb (le_refl 5)
       (by unfold RowCheck; decide) (by intros; omega) (by intros; omega)
-  · have hb:38 ≤ b:=bad
-    exact reject (p:=552) (q:=626) (r:=846) (e:=14) h rfl hb (le_refl 5)
+  · have hb:37 ≤ b:=bad
+    exact reject (p:=588) (q:=660) (r:=869) (e:=14) h rfl hb (le_refl 6)
       (by unfold RowCheck; decide) (by intros; omega) (by intros; omega)
-  · have hb:36 ≤ b:=bad
-    exact reject (p:=608) (q:=681) (r:=893) (e:=14) h rfl hb (le_refl 6)
+  · have hb:35 ≤ b:=bad
+    exact reject (p:=651) (q:=722) (r:=918) (e:=14) h rfl hb (le_refl 7)
       (by unfold RowCheck; decide) (by intros; omega) (by intros; omega)
-  · have hb:34 ≤ b:=bad
-    exact reject (p:=675) (q:=747) (r:=945) (e:=14) h rfl hb (le_refl 7)
+  · have hb:32 ≤ b:=bad
+    exact reject (p:=760) (q:=828) (r:=1005) (e:=14) h rfl hb (le_refl 8)
       (by unfold RowCheck; decide) (by intros; omega) (by intros; omega)
-  · have hb:31 ≤ b:=bad
-    exact reject (p:=793) (q:=861) (r:=1037) (e:=14) h rfl hb (le_refl 8)
+  · have hb:29 ≤ b:=bad
+    exact reject (p:=912) (q:=970) (r:=1108) (e:=15) h rfl hb (le_refl 9)
       (by unfold RowCheck; decide) (by intros; omega) (by intros; omega)
-  · have hb:27 ≤ b:=bad
-    exact reject (p:=1013) (q:=1067) (r:=1191) (e:=14) h rfl hb (le_refl 9)
+  · have hb:24 ≤ b:=bad
+    exact reject (p:=1302) (q:=1315) (r:=1340) (e:=15) h rfl hb (le_refl 10)
       (by unfold RowCheck; decide) (by intros; omega) (by intros; omega)
-  · have hb:22 ≤ b:=bad
-    exact reject (p:=1392) (q:=1392) (r:=1392) (e:=14) h rfl hb (le_refl 10)
-      (by unfold RowCheck; decide) (by intros; omega) (by intros; omega)
-  · have hb:16 ≤ b:=bad
+  · have hb:18 ≤ b:=bad
     exact reject (p:=1265) (q:=1265) (r:=1265) (e:=14) h rfl hb (le_refl 11)
       (by unfold RowCheck; decide) (by intros; omega) (by intros; omega)
-  · have hb:9 ≤ b:=bad
+  · have hb:11 ≤ b:=bad
     exact reject (p:=1160) (q:=1160) (r:=1160) (e:=15) h rfl hb (le_refl 12)
       (by unfold RowCheck; decide) (by intros; omega) (by intros; omega)
-/-- A subproduct of total index below twelve cannot contain a factor
+/-- A subproduct of total index below nine cannot contain a factor
 of index twelve. This saves one layer on every factor at once. -/
 theorem subproduct (h:H.state b j):State b j:=by
   obtain ⟨_,S,hS,rfl,rfl⟩:=h
@@ -131,6 +131,16 @@ theorem subproduct (h:H.state b j):State b j:=by
     have hj:(shape4 g).j ≤ (shape4 G).j:=by
       rw [hshape.2.1]
       exact single_le_sum (f:=fun a => (shape4 a).j) (fun _ _=>Nat.zero_le _) hg
+    have jump : (shape4 g).j=(shape4 G).j ∨ (shape4 g).j+3≤(shape4 G).j:=by
+      rw [hshape.2.1,←sum_erase_add _ _ hg]
+      rcases (S.erase g).eq_empty_or_nonempty with hempty|⟨a,ha⟩
+      · simp [hempty]
+      have ht:=(H.top a (hS (mem_of_mem_erase ha))).1
+      obtain ⟨hb,hj⟩:=Proof07.index_range a
+      have hh:=(single_le_sum (f:=fun a => (shape4 a).j) (fun _ _=>Nat.zero_le _) ha)
+      right
+      rw [Nat.add_comm (shape4 g).j]
+      exact Nat.add_le_add_right ((show 3≤(shape4 a).j by omega).trans hh) _
     refine (pow_dvd_pow g ?_).trans (H.selected g (hS hg) k W hW)
     unfold Proof08.floor85
     split_ifs <;> omega
@@ -147,7 +157,7 @@ theorem head_state (H:Head w):State (shape4 H.product).b (shape4 H.product).j:=b
   exact H.feasible _ le_rfl
 
 theorem head_weight (H:Head w) :
-    (shape4 H.product).b + 5*(shape4 H.product).j ≤ 72:=by
+    (shape4 H.product).b + 5*(shape4 H.product).j ≤ 73:=by
   rw [H.shape.1,H.shape.2.1,mul_sum,← sum_add_distrib]
   exact H.weight_le
 

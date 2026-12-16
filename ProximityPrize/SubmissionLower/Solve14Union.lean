@@ -43,7 +43,7 @@ variable {Γ Δ E:Labels} {w:I → K} {s:Scalar}
 
 def genericUnion (w:I → K) (Γ E:Labels) (s:Scalar):Labels:=
   (Γ \ E).filter fun a =>
-    ∃ f:Four,Irreducible f ∧ 0 < (shape4 f).t ∧ delay w f ≤ (if 12 ≤ (shape4 f).j then 14 else 13) ∧ f ∈ mark s a
+    ∃ f:Four,Irreducible f ∧ 0 < (shape4 f).t ∧ delay w f ≤ (if 9 ≤ (shape4 f).j ∧ (shape4 f).j≠11 then 14 else 13) ∧ f ∈ mark s a
 
 private theorem product_mem_iff (S:Finset Four) (P:Ideal Four) (hp:P.IsPrime) :
     (∏ f ∈ S,f) ∈ P ↔ ∃ f ∈ S,f ∈ P:=by
@@ -232,28 +232,28 @@ theorem Pair.early_geometry (A:Pair Γ E s) (hf:f ∈ H.factors)
     Geometry F A.u hb hj:=by
   obtain ⟨W,hn,hW,_⟩:=Part21.deep_generator w
   have hd:f ∣ H.product:=dvd_prod_of_mem (fun g:Four => g) hf
-  have hp:f^285 ∣ Part21.generic W:=
-    (pow_dvd_pow_of_dvd hd 285).trans (H.early 299 W hW)
+  have hp:f^279 ∣ Part21.generic W:=
+    (pow_dvd_pow_of_dvd hd 279).trans (H.early 293 W hW)
   have ht:0 < F.degreeOf 3:=by
     change 0 < (shape F).t
     rw [h.shape_eq]
     exact (H.top f hf).1
   have dv:rowMap F ∣ Part21.generic W:=
-    h.dvd.trans ((dvd_pow_self f (by decide:285 ≠ 0)).trans hp)
+    h.dvd.trans ((dvd_pow_self f (by decide:279 ≠ 0)).trans hp)
   have hbox:=Join03.columns_fits
-    (Part21.support_spanAt (w:=w) (t:=Part21.limit 299) (Part21.generator_mem hW))
+    (Part21.support_spanAt (w:=w) (t:=Part21.limit 293) (Part21.generator_mem hW))
   have hgeo:=A.geometry h.irr ht (Proof05.row_nonzero hn) dv hbox
     (by rw [row_deg h]; exact hb) (by rw [row_idx h]; exact hj)
   exact hgeo.reindex (row_deg h) (row_idx h) hb hj
 
 theorem physical (hf:f ∈ H.factors) (h:Represents f F) :
-    (shape4 f).b ≤ 112 ∧ TrueWeightLE F 30113516 ∧ TrueWeightLE F (K1.p-1):=by
+    (shape4 f).b ≤ 115 ∧ TrueWeightLE F 30839604 ∧ TrueWeightLE F (K1.p-1):=by
   obtain ⟨W,hn,hW,_⟩:=Part21.deep_generator w
-  have hd:f ^ 285 ∣ Part21.generic W:=
-    (pow_dvd_pow_of_dvd (dvd_prod_of_mem (fun g:Four => g) hf) 285).trans
-      (H.early 299 W hW)
+  have hd:f ^ 279 ∣ Part21.generic W:=
+    (pow_dvd_pow_of_dvd (dvd_prod_of_mem (fun g:Four => g) hf) 279).trans
+      (H.early 293 W hW)
   obtain ⟨_,hb,hl,hp⟩:=h.early_weight (H.top f hf).1 hn hd
-    (Part21.generator_weight (r:=299) hW) (Part21.generator_shape hW).1
+    (Part21.generator_weight (r:=293) hW) (Part21.generator_shape hW).1
   rw [h.shape_eq] at hb
   exact ⟨hb,hl,hp⟩
 

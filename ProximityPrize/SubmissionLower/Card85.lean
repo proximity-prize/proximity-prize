@@ -601,7 +601,7 @@ private theorem tail_sum (a:Shape) (T q z:ℕ) (hT:a.j ≤ 2*a.t) :
           simp [weight,exponent,Koala6984.Shift.count,v]; omega]
       rfl
     simp_rw [r]
-    refine (saving v q a.j n (by unfold v n;omega) (min_le_left ..)).trans ?_
+    refine (saving v q a.j n (by unfold v n;omega)).trans ?_
     unfold Slot
     rw [Fintype.sum_sigma]
     unfold n
@@ -610,8 +610,6 @@ private theorem tail_sum (a:Shape) (T q z:ℕ) (hT:a.j ≤ 2*a.t) :
       unfold Koala6985.Mean.slice
       rw [Fin.sum_univ_eq_sum_range
         (fun j => ∑ s ∈ range (v-2*m.val-j),excess v q a.j m.val j s)]
-      refine le_trans (sum_le_sum (g:=fun j => ∑ s ∈ range (v-2*m.val-j),
-        excess v q a.j m.val j s) (fun j _ => sum_le_sum_of_subset (range_mono (by omega)))) ?_
       apply sum_le_sum_of_subset
       apply range_mono
       unfold v

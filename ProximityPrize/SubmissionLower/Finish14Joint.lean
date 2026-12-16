@@ -21,8 +21,8 @@ open scoped BigOperators
 degrees, and the two alternatives at every retained label. -/
 def Contact (Γ : Finset K) (s : K → Polynomial K) (r : ℕ) : Prop :=
     ∃ (book : Finset K) (Q : Lower) (F G : GenericRow) (J : PaddedPair27 F G),
-      book ⊆ Γ ∧ book.card ≤ 59600 ∧ Q ≠ 0 ∧ Q.totalDegree ≤ 342 ∧
-      MvPolynomial.weightedTotalDegree Fin.val Q ≤ 104 ∧ IsRelPrime F G ∧
+      book ⊆ Γ ∧ book.card ≤ 59600 ∧ Q ≠ 0 ∧ Q.totalDegree ≤ 586 ∧
+      MvPolynomial.weightedTotalDegree Fin.val Q ≤ 186 ∧ IsRelPrime F G ∧
       ∀ γ ∈ Γ, γ ∉ book → MvPolynomial.eval (trajectory (extend (s γ))) Q = 0 ∨
         LowerOrder (seedResultant27 (pad F J.a) (pad G J.b))
           (trajectory (extend (s γ))) r
@@ -30,18 +30,18 @@ def Contact (Γ : Finset K) (s : K → Polynomial K) (r : ℕ) : Prop :=
 
 /-- One seed book works simultaneously for every large irreducible head factor.
 The exceptional lower equation may depend on the head factor. -/
-def Strong87 (Γ : Finset K) (s : K → Polynomial K) : Prop :=
+def Strong87 (Γ : Finset K) (s : K → Polynomial K) (lo k : ℕ) : Prop :=
   ∃ E ⊆ Γ, E.card ≤ 59600 ∧
   ∀ g : MvPolynomial (Fin 4) GenericX, Irreducible g →
-    7 ≤ g.totalDegree → g.totalDegree ≤ 52 →
+    lo ≤ g.totalDegree → g.totalDegree ≤ 52 →
     MvPolynomial.weightedTotalDegree Fin.val g ≤ 12 → 0 < g.degreeOf 3 →
     ∃ Q R : Lower, Q ≠ 0 ∧ R ≠ 0 ∧
-      Q.totalDegree ≤ 342 ∧ MvPolynomial.weightedTotalDegree Fin.val Q ≤ 104 ∧
-      R.totalDegree ≤ 194503300 ∧ MvPolynomial.weightedTotalDegree Fin.val R ≤ 65780000 ∧
+      Q.totalDegree ≤ 586 ∧ MvPolynomial.weightedTotalDegree Fin.val Q ≤ 186 ∧
+      R.totalDegree ≤ 163928000 ∧ MvPolynomial.weightedTotalDegree Fin.val R ≤ 55430000 ∧
       ∀ a ∈ Γ, a ∉ E →
         MvPolynomial.eval (fun i => inclX (jet (extend (s a)) i)) g = 0 →
           MvPolynomial.eval (trajectory (extend (s a))) Q = 0 ∨
-            LowerOrder R (trajectory (extend (s a))) 13444
+            LowerOrder R (trajectory (extend (s a))) k
 
 section Translation
 open MvPolynomial

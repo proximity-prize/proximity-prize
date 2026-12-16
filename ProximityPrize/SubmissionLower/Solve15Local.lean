@@ -8,7 +8,7 @@ set_option maxHeartbeats 2200000
 set_option backward.isDefEq.respectTransparency false
 
 /-- This part of the proof does not use higher contact. -/
-local instance (priority := low) contactSolve15Local87 : ContactRegime87 := ⟨false⟩
+local instance (priority := low) contactSolve15Local87 : ContactRegime87 := ⟨0⟩
 
 namespace Koala6979.Solve15
 noncomputable section
@@ -68,7 +68,7 @@ theorem order_height (hf:Irreducible f) (P:Surface)
   omega
 
 theorem counts_of_cover (hm:Part19.Messages6979 w Γ s) (hf:Irreducible f)
-    (box:InBox (shape4 f) ⟨346,150,46⟩)
+    (box:InBox (shape4 f) ⟨354,153,47⟩)
     (lower: (shape4 f).t = 0 → ∀ F,Proof05.Represents f F →
       ((Crit01.lowerBoundary Γ s F).card:ℝ) ≤ Crit01.lowBoundary (shape4 f).b)
     (missed:0 < (shape4 f).t → 2 ≤ (shape4 f).b →
@@ -77,7 +77,7 @@ theorem counts_of_cover (hm:Part19.Messages6979 w Γ s) (hf:Irreducible f)
   Crit01.PointCounts.of_order hm hf box lower missed (order_height hf) cov
 
 theorem regular_site (hm:Part19.Messages6979 w Γ s) (hf:Irreducible f)
-    (box:InBox (shape4 f) ⟨346,150,46⟩) (ht:0 < (shape4 f).t)
+    (box:InBox (shape4 f) ⟨354,153,47⟩) (ht:0 < (shape4 f).t)
     (hq:Proof06.RegularPair f q Γ s (delay w f))
     (hv:Positive (shape4 f).b ((shape4 f).j+1))
     (h: (Ideal.span {f,q}).IsMinimalPrime P) (fin:FiniteSize hv P) :
@@ -108,7 +108,7 @@ def Secondary (hv:Positive b j) (w:Word) (s:Messages) (P:Surface)
     (Δ.card:ℝ) ≤ l * 8 * Crit01.size hv P
 
 theorem pointCounts (hm:Part19.Messages6979 w Γ s) (hf:Irreducible f)
-    (box:InBox (shape4 f) ⟨346,150,46⟩)
+    (box:InBox (shape4 f) ⟨354,153,47⟩)
     (lower: (shape4 f).t = 0 → ∀ F,Proof05.Represents f F →
       ((Crit01.lowerBoundary Γ s F).card:ℝ) ≤ Crit01.lowBoundary (shape4 f).b)
     (missed:0 < (shape4 f).t → 2 ≤ (shape4 f).b →

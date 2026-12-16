@@ -884,11 +884,11 @@ theorem low_bad_prime {P:Ideal R} (hp:P.IsPrime)
     (hst:s ∈ P → t ∈ P → y₁ ∉ P)
     (hty:t ∈ P → y₁ ∈ P → y₂ ∉ P)
     (hsy:s ∈ P → y₀ ∈ P → t ∉ P ∧ y₁ ∉ P ∧ w ∉ P)
-    (hconst:s^199154924 * t^67178178 ∈ P)
-    (hcorner:y₀^131976746 * y₁^67178178 ∈ P)
-    (h₁:s^131976746 * y₁^67178178 ∈ P)
+    (hconst:s^171422940 * t^57808942 ∈ P)
+    (hcorner:y₀^113613998 * y₁^57808942 ∈ P)
+    (h₁:s^113613998 * y₁^57808942 ∈ P)
     (h₂:s^346440884 * y₂^70589840 ∈ P)
-    (h₀:y₀^199154924 * t^67178178 ∈ P)
+    (h₀:y₀^171422940 * t^57808942 ∈ P)
     (hg:b ≤ j + 1 → y₁^b * t^(j+1-b) * w ∈ P) :
     s ∈ P ∧ y₀ ∈ P ∧ j + 1 < b:=by
   have splitPow {x y:R} {m n:ℕ} (h:x^m * y^n ∈ P):x ∈ P ∨ y ∈ P:=

@@ -95,16 +95,16 @@ variable {wt:Surface → ℕ}
 
 
 theorem Prices.bound86 {H:Head w} {hb: ∀ P ∈ T,Branch w P} {r cap:ℕ}
-    {W:Jets} (hp:Prices H hb wt 306 321 r cap W) (ha: ∀ P ∈ T,H.product ∉ P)
-    (size:44 ≤ Part41.weight H.product) (maximal:Part41.weight H.product ≤ 72)
+    {W:Jets} (hp:Prices H hb wt 300 306 r cap W) (ha: ∀ P ∈ T,H.product ∉ P)
+    (size:41 ≤ Part41.weight H.product) (maximal:Part41.weight H.product ≤ 73)
     (mixed:Part41.MixedPairs (data wt hb))
     (hn:W ≠ 0) (hbox:InBox (shape4 W) Part41.bank)
     (ho:Part41.OnAll (data wt hb) r W): (∑ P ∈ T,wt P) ≤ cap:=by
   obtain ⟨A,part,c,big,B,f,cost,hc,hdis,hchart,eq,hbig,hsmall,hprice⟩:=hp
   rw [eq] at hn hbox ho
   have:Infinite GenericField:=Infinite.of_injective _ (IsFractionRing.injective (Polynomial Geom) GenericField)
-  have large (g:Jets) (hg:Irreducible g) (hd:g∣big):306 ≤ Part41.weight g:=
-    (hbig g hg hd).resolve_right (fun h => (by decide:(306:ℕ)≠350) h.1)
+  have large (g:Jets) (hg:Irreducible g) (hd:g∣big):300 ≤ Part41.weight g:=
+    (hbig g hg hd).resolve_right (fun h => (by decide:(300:ℕ)≠350) h.1)
   have h:=Part41.retained_price86 (data wt hb) mixed (additive wt hb)
     columns_box (escape87 wt hb H size maximal) A part c hc hdis hchart big B f cost hn hbox ho large
     (fun z hz => (hsmall z hz).input hb ha)

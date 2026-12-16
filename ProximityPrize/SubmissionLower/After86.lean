@@ -30,13 +30,13 @@ open scoped Classical
 
 theorem count_of_fitsAnyBookS2 {u del} {M : Model u del} {Γ : Finset K} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 2414 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2559)
+    (lo : 2404 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2599)
     (noPole : ∀ i : I, (poleProduct D).eval (algebraMap K L (K1.node i)) ≠ 0)
     (res : ∀ z ∈ Γ, MarkResidues D (M.label z) (F.scalar z))
     {pc dc wc oC sC fP eP vP : ℕ}
     (hP : Nonempty (Packet F Crt terminalShape (pc + fP + oC * eP + sC * vP) oC sC (dc + eP) (wc + vP) (wc / 2 + vP)))
     (hfit : fitsAnyBookS2 booksS2 pc dc wc oC sC fP eP vP = true) :
-    Γ.card ≤ 274776400000000000 := by
+    Γ.card ≤ 274767500000000000 := by
   obtain ⟨P⟩ := hP
   unfold fitsAnyBookS2 booksS2 at hfit
   rw [List.any_eq_true] at hfit
@@ -119,7 +119,7 @@ open scoped Classical
 
 theorem count_of_fitsAnyBookS2_pid (pid : ProfId) {u del} {M : Model u del} {Γ : Finset K}
     {F : Family M Γ} {D : PoleData M.overhead.toNat} {Crt : CRTLift D}
-    (R : Rows (profOf pid) F Crt) (lo : 2414 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2559)
+    (R : Rows (profOf pid) F Crt) (lo : 2404 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2599)
     (noPoleBlock : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (noPoleProd : ∀ i : I, (poleProduct D).eval (algebraMap K L (K1.node i)) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
@@ -129,8 +129,8 @@ theorem count_of_fitsAnyBookS2_pid (pid : ProfId) {u del} {M : Model u del} {Γ 
         jetAt (R.slot k).out.exception (M.label γ) (F.scalar γ) = 0)) feeP eP vP)
     (hfit : let (pc, dc, wc, oC, sC) := profParams pid
       fitsAnyBookS2 booksS2 pc dc wc oC sC feeP eP vP = true) :
-    Γ.card ≤ 274776400000000000 :=
-  count_of_fitsAnyBookS2 F Crt lo hi noPoleProd residues (split_cert pid R hi noPoleBlock residues P) hfit
+    Γ.card ≤ 274767500000000000 :=
+  count_of_fitsAnyBookS2 F Crt lo hi noPoleProd residues (split_cert pid R lo hi noPoleBlock residues P) hfit
 
 end
 end Koala6978.Band78A1.ProfBridge

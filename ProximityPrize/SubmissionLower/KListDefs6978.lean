@@ -5,12 +5,12 @@ set_option linter.constructorNameAsVariable false
 set_option maxRecDepth 24000
 set_option Elab.async false
 
-/-! Scalar list definitions and chart-geometry helpers at agreement 179,565
+/-! Scalar list definitions and chart-geometry helpers at agreement 179,545
 using the Hall-cut order-two source `small6978 = (77, 105, 32, 14)`. -/
 
 namespace Koala6978.Profile
-abbrev agreement : ℕ := 179565
-abbrev listCap : ℕ := 97961638465601
+abbrev agreement : ℕ := 179545
+abbrev listCap : ℕ := 106706379285669
 end Koala6978.Profile
 
 section Z6978KListDefs
@@ -25,7 +25,7 @@ open P5_8 (Jn Equation bo8 Moments donorCaps donor_shape ke chartOpen tW)
 open scoped BigOperators
 
 abbrev A := Profile.agreement
-abbrev donorMargin : ℕ := 21771001470093340
+abbrev donorMargin : ℕ := 21304664873493340
 abbrev small : Source := Koala6978.ScalarSource.small6978
 abbrev small_shape : Rz small := Koala6978.ScalarSource.small6978_shape
 def smallCaps : Jn := ⟨105, 32, 14⟩
