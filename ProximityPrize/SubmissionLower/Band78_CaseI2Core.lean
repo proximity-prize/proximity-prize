@@ -49,6 +49,7 @@ deriving DecidableEq, Repr
 structure FastIvl where
   a : Nat
   slo : Nat
+  shi : Nat
   b00 : BoxPair
   b10 : BoxPair
   b01 : BoxPair

@@ -293,6 +293,7 @@ theorem seed_single {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
 /-- `Band.near.curve_count` for the cover of ONE lost parent, at the rate of its class. -/
 theorem parent_count {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} {R : Rows prof F Crt} (iC : InitialC R)
+    (seedBound : prof.seedLimit < (K1.p : ℚ))
     (P : CutParts iC.ini) (t : Tier) {i1 : Fin 25} {is : List (Fin 25)} (tv : TierValid prof t i1 is)
     (hiM : M.overhead.toNat ≤ Band.near.last) {i : ℕ} (hi : i < 25)
     {J : Ideal Ambient} (mem : J ∈ iC.ini.lost i) :
@@ -312,7 +313,7 @@ theorem parent_count {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
   have global : ((P.part i J).cost 0 : ℚ) ≤ prof.seedLimit :=
     ((costJ 0).trans (dotQ_mono_mass wnn secle)).trans (seed_single ini hi)
   have prime : (P.part i J).cost 0 < p := by
-    exact_mod_cast global.trans_lt R.valid.seed_limit_small
+    exact_mod_cast global.trans_lt seedBound
   have live : J ∈ ini.live i := (mem_sdiff.mp mem).1
   have par : J ∈ ini.parents := by
     have h := live
@@ -353,6 +354,7 @@ theorem parent_count {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
 /-- Tiered replacement of `CutBooks.curve_bin_count`. -/
 theorem curve_bin_tier {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} {R : Rows prof F Crt} (iC : InitialC R)
+    (seedBound : prof.seedLimit < (K1.p : ℚ))
     (P : CutParts iC.ini) (t : Tier) {i1 : Fin 25} {is : List (Fin 25)} (tv : TierValid prof t i1 is)
     (hiM : M.overhead.toNat ≤ Band.near.last) {i : ℕ} (hi : i < 25) :
     ((curveMarks R.family (P.books.cover i)).card : ℚ) ≤
@@ -367,7 +369,7 @@ theorem curve_bin_tier {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
       ∑ J ∈ iC.ini.lost i, ((curveMarks R.family (P.part i J)).card : ℚ) := by
     rw [e]
     exact_mod_cast card_biUnion_le
-  refine card.trans ((sum_le_sum fun J mem => parent_count iC P t tv hiM hi mem).trans_eq ?_)
+  refine card.trans ((sum_le_sum fun J mem => parent_count iC seedBound P t tv hiM hi mem).trans_eq ?_)
   have split : ∀ J : Ideal Ambient,
       (((t.aB i : ℕ) : ℚ) + (if J ∈ headClass iC.cs then ((t.aA i - t.aB i : ℕ) : ℚ) else 0)) *
         dotQ (prof.cutWeight 0 i) (fun k => ((sectionDegree J k : ℕ) : ℚ)) +
@@ -442,6 +444,7 @@ theorem retained_base (prof : Profile) (t : Tier) (k : Fin 4) :
 /-- **Theorem D.** -/
 theorem loss_count_degree {prof : Profile} {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} {R : Rows prof F Crt} (iC : InitialC R)
+    (seedBound : prof.seedLimit < (K1.p : ℚ))
     (P : CutParts iC.ini) (t : Tier) {i1 : Fin 25} {is : List (Fin 25)} (tv : TierValid prof t i1 is)
     (hi : M.overhead.toNat ≤ Band.near.last)
     {newLoss : ℕ} (cell : DegreePointwise prof t i1 newLoss) :
@@ -462,7 +465,7 @@ theorem loss_count_degree {prof : Profile} {u deleted} {M : Model u deleted} {Γ
         dotQ (surcharge prof t i) (massQ (ini.lost i ∩ headClass iC.cs)) +
         dotQ (prof.cutWeight 0 i) (massQ (ini.lost i))) :=
     sum_le_sum (fun i mem => by
-      have raw := curve_bin_tier iC P t tv hi (mem_range.mp mem)
+      have raw := curve_bin_tier iC seedBound P t tv hi (mem_range.mp mem)
       have mono : dotQ ((t.base prof).lossWeight i) (massQ (ini.lost i)) ≤
           dotQ ((t.base prof).chargedWeight i) (massQ (ini.lost i)) := by
         apply dotQ_mono_weight (P1_7_4.massQ_nonneg _)
@@ -504,6 +507,7 @@ theorem loss_count_degree {prof : Profile} {u deleted} {M : Model u deleted} {Γ
 
 theorem paid_count_degree {prof : Profile} {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} {R : Rows prof F Crt} (iC : InitialC R)
+    (seedBound : prof.seedLimit < (K1.p : ℚ))
     (P : CutParts iC.ini) (t : Tier) {i1 : Fin 25} {is : List (Fin 25)} (tv : TierValid prof t i1 is)
     (hi : M.overhead.toNat ≤ Band.near.last)
     {newLoss newPrefix : ℕ} (cell : DegreePointwise prof t i1 newLoss)
@@ -516,7 +520,7 @@ theorem paid_count_degree {prof : Profile} {u deleted} {M : Model u deleted} {Γ
   have cuts := card_union_le P.books.lossMarks P.books.pointMarks
   have low := card_union_le iC.ini.seedMarks iC.ini.ordinateMarks
   have fixed := card_union_le R.fixedMarks iC.ini.contentMarks
-  have loss := loss_count_degree iC P t tv hi cell
+  have loss := loss_count_degree iC seedBound P t tv hi cell
   have points := card_round P.books.point_bill
   have seeds : iC.ini.seedMarks.card ≤ prof.initialSeedLimit := iC.ini.seed_count
   have ordinates : iC.ini.ordinateMarks.card ≤ prof.initialCap 0 := iC.ini.ordinary_count
@@ -529,6 +533,7 @@ theorem paid_count_degree {prof : Profile} {u deleted} {M : Model u deleted} {Γ
 /-- `Rows.main_prefix` with the degree-split loss cell. -/
 theorem main_prefix_degree {prof : Profile} {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} (R : Rows prof F Crt)
+    (seedBound : prof.seedLimit < (K1.p : ℚ))
     (t : Tier) {i1 : Fin 25} {is : List (Fin 25)} (tv : TierValid prof t i1 is)
     (hi : M.overhead.toNat ≤ Band.near.last) (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
@@ -545,7 +550,7 @@ theorem main_prefix_degree {prof : Profile} {u deleted} {M : Model u deleted} {�
   obtain ⟨P⟩ := cutParts ini noPole residues
   let C := P.books
   obtain ⟨S, geom, origin, surface⟩ := ini.terminal_surfaces_with_origins
-  refine ⟨ini, C, S, paid_count_degree iC P t tv hi cell fee, ?_, geom, origin, ?_⟩
+  refine ⟨ini, C, S, paid_count_degree iC seedBound P t tv hi cell fee, ?_, geom, origin, ?_⟩
   · intro k
     exact (massQ_mono (filter_subset _ _) k).trans (ini.cap_kept (by decide) k)
   · intro γ hγ

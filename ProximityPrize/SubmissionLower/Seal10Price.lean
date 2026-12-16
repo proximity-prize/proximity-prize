@@ -45,9 +45,9 @@ open Part37 (jetAt_iff_graph_law)
 
 /-- Round once, after removing all singular incidences. There is no
 assumption on the value of a graph denominator at an incident mark. -/
-theorem projected_at {d:ℕ} {u del} {M:P1.ModelAt 34085 u del} {Γ T:Finset K}
-    (F:P1.FamilyAt 179565 M Γ) (sub:T ⊆ Γ)
-    (physical:131071 + M.overhead.toNat ≤ d) (gap:d < 179565)
+theorem projected_at {d:ℕ} {u del} {M:P1.ModelAt 34125 u del} {Γ T:Finset K}
+    (F:P1.FamilyAt 179545 M Γ) (sub:T ⊆ Γ)
+    (physical:131071 + M.overhead.toNat ≤ d) (gap:d < 179545)
     {a s g v:ℕ} (ha:2 ≤ a) (hs:0 < s) (small: (2 * a - 1) * s < p)
     {G:Jet} (prime:Prime G) (slope:G.natDegree = 1)
     (grade:jetDegree G = a) (seed:seedDegree G ≤ s)
@@ -57,7 +57,7 @@ theorem projected_at {d:ℕ} {u del} {M:P1.ModelAt 34085 u del} {Γ T:Finset K}
     (onMark: ∀ γ ∈ T,
       evaluate (NativeSurfaceCount.label (M.label γ)) (atX (F.scalar γ)) H = 0) :
     T.card ≤ (2 * a - 1) * ((p + 1) * s) +
-      (g * s ^ 2 + 2 * v * (a - 1) * s) * (2 * 262144 * d) ^ 2 / 179565 ^ 2:=by
+      (g * s ^ 2 + 2 * v * (a - 1) * s) * (2 * 262144 * d) ^ 2 / 179545 ^ 2:=by
   obtain ⟨row,N,gp,poly,degree⟩:=HelperGraph.of_prime prime slope
   have gd:row.graphDegree = a:=degree.trans grade
   have caps: ∀ j i,((N.poly.coeff j).coeff i).totalDegree ≤ s:=by
@@ -72,7 +72,7 @@ theorem projected_at {d:ℕ} {u del} {M:P1.ModelAt 34085 u del} {Γ T:Finset K}
     unfold Research6966.NativeGraphExceptional.den Research6966.NativeGraphExceptional.rhs
     rw [poly]
     exact (jetAt_iff_graph_law slope _ _).mp (roots γ hγ)
-  have possible:179565 ≤ Fintype.card I:=by
+  have possible:179545 ≤ Fintype.card I:=by
     rw [show Fintype.card I = 262144 from Fintype.card_fin (2 ^ 18)]
     decide
   have price:=NativeSurfaceCount.price_equation (d:=d) (U:=s) (V:=v) F sub hn N gp
@@ -80,7 +80,7 @@ theorem projected_at {d:ℕ} {u del} {M:P1.ModelAt 34085 u del} {Γ T:Finset K}
     (by omega) (by omega) gap possible (gap.trans (by decide)) law onMark
   rw [gd,show Fintype.card I = 262144 from Fintype.card_fin (2 ^ 18)] at price
   apply Part38.price_floor (m:=T.card) (b:= (2*a-1)*((p+1)*s))
-    (c:=g * s^2 + 2 * v * (a-1) * s) (n:=262144) (d:=d) (A:=179565) (by decide)
+    (c:=g * s^2 + 2 * v * (a-1) * s) (n:=262144) (d:=d) (A:=179545) (by decide)
   refine price.trans (add_le_add le_rfl (mul_le_mul_of_nonneg_right ?_ (sq_nonneg _)))
   exact_mod_cast (Nat.add_le_add_right (Nat.mul_le_mul_right (s ^ 2) hd)
     (2 * v * (a - 1) * s))
@@ -96,8 +96,8 @@ open Research6969
 
 /-- Price any nonzero auxiliary equation on a slope-one prime at the
 middle-window physical degree. No separability of the equation is used. -/
-theorem projected_card_le {u del} {M:P1.ModelAt 34085 u del} {Γ T:Finset K}
-    (F:P1.FamilyAt 179565 M Γ) (sub:T ⊆ Γ) (hi:M.overhead.toNat ≤ 2934)
+theorem projected_card_le {u del} {M:P1.ModelAt 34125 u del} {Γ T:Finset K}
+    (F:P1.FamilyAt 179545 M Γ) (sub:T ⊆ Γ) (hi:M.overhead.toNat ≤ 2983)
     {a s g v:ℕ} (ha:2 ≤ a) (hs:0 < s) (small: (2 * a - 1) * s < p)
     {G:Jet} (prime:Prime G) (slope:G.natDegree = 1)
     (grade:jetDegree G = a) (seed:seedDegree G ≤ s)
@@ -107,15 +107,15 @@ theorem projected_card_le {u del} {M:P1.ModelAt 34085 u del} {Γ T:Finset K}
     (onMark: ∀ γ ∈ T,
       evaluate (NativeSurfaceCount.label (M.label γ)) (atX (F.scalar γ)) H = 0) :
     T.card ≤ (2 * a - 1) * ((p + 1) * s) +
-      (g * s ^ 2 + 2 * v * (a - 1) * s) * (2 * 262144 * 134005) ^ 2 / 179565 ^ 2:=by
-  exact Seal10.projected_at (d:=134005) F sub (by omega) (by decide) ha hs small
+      (g * s ^ 2 + 2 * v * (a - 1) * s) * (2 * 262144 * 134054) ^ 2 / 179545 ^ 2:=by
+  exact Seal10.projected_at (d:=134054) F sub (by omega) (by decide) ha hs small
     prime slope grade seed roots hn hd hv onMark
 
 /-- Exact middle-window fee, rounding down only the regular count. -/
 def o2Price (a s:ℕ):ℕ:=
   (2 * a - 1) * ((p + 1) * s) +
-    ((82 + 34 * (a - 1)) * s ^ 2 + 2 * (1411 + 34 * s) * (a - 1) * s) *
-      (2 * 262144 * 134005) ^ 2 / 179565 ^ 2
+    ((82 + 34 * (a - 1)) * s ^ 2 + 2 * (1489 + 34 * s) * (a - 1) * s) *
+      (2 * 262144 * 134054) ^ 2 / 179545 ^ 2
 
 end Koala6980.Part37
 
@@ -126,9 +126,9 @@ open K1_14 (Jet jetAt)
 open K1_14_2_2_2_1 (jetDegree seedDegree)
 open Koala6971.Order2.Seal83 (jacDet)
 /-- Allocation 01, §13, nonzero-Jacobian case for any assigned subset. -/
-theorem card_le_o2 {u del} {M:P1.ModelAt 34085 u del} {Γ T:Finset K}
-    (F:P1.FamilyAt 179565 M Γ) (sub:T ⊆ Γ)
-    (lo:2560 ≤ M.overhead.toNat) (hi:M.overhead.toNat ≤ 2934)
+theorem card_le_o2 {u del} {M:P1.ModelAt 34125 u del} {Γ T:Finset K}
+    (F:P1.FamilyAt 179545 M Γ) (sub:T ⊆ Γ)
+    (lo:2600 ≤ M.overhead.toNat) (hi:M.overhead.toNat ≤ 2983)
     {G:Jet} {a s:ℕ} (ha:2 ≤ a) (ha' :a ≤ 7) (hs:1 ≤ s) (hs' :s ≤ 55)
     (prime:Prime G) (slope:G.natDegree = 1)
     (grade:jetDegree G = a) (seed:seedDegree G ≤ s) (hJ:jacDet G ≠ 0)
@@ -158,7 +158,7 @@ open Research6966 Research6969
 open Koala6978.NativeAffineShave (tightAffineFee price_floor_tight)
 open scoped Polynomial Classical BigOperators Differential
 
-variable {u:P1.Words} {del:Finset I} {M:P1.ModelAt 34085 u del}
+variable {u:P1.Words} {del:Finset I} {M:P1.ModelAt 34125 u del}
   {Γ T:Finset K} {G:Jet}
 
 section OrderTwo
@@ -199,8 +199,8 @@ theorem clear_jacobian (slope:G.natDegree = 1) (zero:jacDet G = 0) :
     change ι (G.coeff 1) ^ 3 * (2 * (ι (P2 G) / (2 * ι (G.coeff 1) ^ 3))) = _
     rw [← mul_assoc,mul_comm (_ ^ 3),mul_comm,div_mul_cancel₀ _ (mul_ne_zero two_ne_zero_K0 (pow_ne_zero _ den))]
 
-theorem small_graph (F:P1.FamilyAt 179565 M Γ) (sub:T ⊆ Γ)
-    (lo:2560 ≤ M.overhead.toNat) (hi:M.overhead.toNat ≤ 2934)
+theorem small_graph (F:P1.FamilyAt 179545 M Γ) (sub:T ⊆ Γ)
+    (lo:2600 ≤ M.overhead.toNat) (hi:M.overhead.toNat ≤ 2983)
     {a s:ℕ} (ha:2 ≤ a) (ha' :a ≤ 7) (hs:1 ≤ s) (hs' :s ≤ 55)
     (prime:Prime G) (slope:G.natDegree = 1)
     (grade:jetDegree G = a) (seed:seedDegree G ≤ s)
@@ -210,25 +210,25 @@ theorem small_graph (F:P1.FamilyAt 179565 M Γ) (sub:T ⊆ Γ)
   · have bound:=Part36.zero_jacobian F sub (by omega) ha ha' hs hs' prime slope
       ((jetDegree_le G a).mp grade.le) ((seedDegree_le G s).mp seed)
       (clear_jacobian slope zero) roots
-    have eq: (2 * (Fintype.card I:ℚ) * 134005 / 179565) =
-        MarkedAdaptive.price 262144 134005 179565:=by
+    have eq: (2 * (Fintype.card I:ℚ) * 134054 / 179545) =
+        MarkedAdaptive.price 262144 134054 179545:=by
       rw [show Fintype.card I = 262144 from Fintype.card_fin (2 ^ 18)]
       norm_num [MarkedAdaptive.price]
     rw [eq] at bound
     exact Part38.price_floor (m:=T.card) (b:= (2*a-1)*((p+1)*s))
-      (c:=Part36.orderTwoCoeff (a-1) s) (n:=262144) (d:=134005)
-      (A:=179565) (by decide) bound
+      (c:=Part36.orderTwoCoeff (a-1) s) (n:=262144) (d:=134054)
+      (A:=179545) (by decide) bound
   · exact Part37.card_le_o2 F sub lo hi ha ha' hs hs' prime slope grade seed zero roots
 
 end OrderTwo
 
 /-- The kernel of evaluation itself is a valid owner for the affine tariff. -/
-theorem affine_graph (F:P1.FamilyAt 179565 M Γ) (sub:T ⊆ Γ)
-    (hi:M.overhead.toNat ≤ 2934) {s:ℕ} (small:s < p)
+theorem affine_graph (F:P1.FamilyAt 179545 M Γ) (sub:T ⊆ Γ)
+    (hi:M.overhead.toNat ≤ 2983) {s:ℕ} (small:s < p)
     (prime:Prime G) (slope:G.natDegree = 1)
     (grade:jetDegree G = 1) (seed:seedDegree G ≤ s)
     (roots: ∀ x ∈ T,jetAt G (M.label x) (F.scalar x) = 0) :
-    T.card ≤ tightAffineFee 179565 134005 s:=by
+    T.card ≤ tightAffineFee 179545 134054 s:=by
   obtain ⟨R,N,gp,eq,deg⟩:=HelperGraph.of_prime prime slope
   let ev (x:K):=eval₂RingHom (eval₂RingHom (graphEval (M.label x)) (atX (F.scalar x)))
     (atX (F.scalar x).derivative)
@@ -238,7 +238,7 @@ theorem affine_graph (F:P1.FamilyAt 179565 M Γ) (sub:T ⊆ Γ)
     refine ⟨q z,mem_image.mpr ⟨z,hz,rfl⟩,?_,fun _ h => h⟩
     rw [eq]
     exact roots z hz
-  refine price_floor_tight F sub N gp (deg.trans grade) s ?_ small 134005 (by omega)
+  refine price_floor_tight F sub N gp (deg.trans grade) s ?_ small 134054 (by omega)
     (by decide) (by decide) (by decide) own
   intro j i
   rw [eq]

@@ -95,7 +95,7 @@ theorem due_card (Xr : Root R) (L : Ledger) :
     rw [eq, ← sum_dot]
     exact sum_le_sum fun I m => by rw [due,if_pos m]
 
-theorem main (R : Rows prof F Crt) (hi : M.overhead.toNat ≤ Band.near.last)
+theorem main (R : Rows prof F Crt) (lo : 2404 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ Band.near.last)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {rc : Vec} {loss fee : ℕ} (cell : Cert prof rc loss)
@@ -112,7 +112,7 @@ theorem main (R : Rows prof F Crt) (hi : M.overhead.toNat ≤ Band.near.last)
   obtain ⟨S,geom,org,surface⟩ := ini.terminal_surfaces_with_origins
   refine ⟨ini,paid ini,S,?_,?_,geom,org,?_⟩
   · have lossBound : (other ini).card + chargeE L.rc ini.final ≤ loss :=
-      (due_card Xr L).trans ((due_bound Xr ⟨hi,noPole,residues⟩ L B ok).trans cost)
+      (due_card Xr L).trans ((due_bound Xr ⟨lo,hi,noPole,residues⟩ L B ok).trans cost)
     have combined := card_union_le (other ini ∪ (ini.seedMarks ∪ ini.ordinateMarks)) (R.fixedMarks ∪ ini.contentMarks)
     have left := card_union_le (other ini) (ini.seedMarks ∪ ini.ordinateMarks)
     have low := card_union_le ini.seedMarks ini.ordinateMarks

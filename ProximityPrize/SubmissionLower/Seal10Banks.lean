@@ -292,9 +292,9 @@ open Lower6960.DifferentialContact (Native)
 open Lower6960.HelperSource (cutoffCount)
 open scoped BigOperators Classical
 
-abbrev Model (u : P1.Words) (del : Finset I) := P1.ModelAt 34085 u del
+abbrev Model (u : P1.Words) (del : Finset I) := P1.ModelAt 34125 u del
 abbrev Family {u : P1.Words} {del : Finset I} (M : Model u del) (Γ : Finset K) :=
-  P1.FamilyAt 179565 M Γ
+  P1.FamilyAt 179545 M Γ
 
 variable {u : P1.Words} {del : Finset I} {M : Model u del} {Γ T : Finset K}
 
@@ -311,7 +311,7 @@ theorem scalar_degree (F : Family M Γ) (γ : K) (hγ : γ ∈ Γ) :
     omega
 
 theorem subset_word (F : Family M Γ) (sub : T ⊆ Γ) {A d : ℕ}
-    (ha : A ≤ 179565) (hd : 131071 + M.overhead.toNat ≤ d) :
+    (ha : A ≤ 179545) (hd : 131071 + M.overhead.toNat ≤ d) :
     RetainedShortening.Word A d M.word F.scalar T where
   distinct := F.distinct.mono sub
   degree γ hγ := (scalar_degree F γ (sub hγ)).trans hd
@@ -344,7 +344,7 @@ theorem chart_exists (F : Family M Γ) : Nonempty (Chart F) := by
 variable {F : Family M Γ}
 
 theorem Chart.native (c : Chart F) {A W r : ℕ} {s : Shape} {P : Jet}
-    (ha : A ≤ 179565) (inside : P ∈ evaluated c.crt (word M) s W)
+    (ha : A ≤ 179545) (inside : P ∈ evaluated c.crt (word M) s W)
     (width : W + 2 * M.overhead.toNat * r < s.m * A) (γ : K) (hγ : γ ∈ Γ) :
     Native (RingHom.ker (jetMarkHom (M.label γ) (F.scalar γ))) (r+1) P :=
   Lower6960.PrefixRows.contact_of_crt c.crt (word M) s P inside width c.regular
@@ -389,7 +389,7 @@ theorem triangle_rank {h «Z» : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I 
 /-- A positive margin gives a nonzero row and the reserved order on every
 mark, including marks outside any subset subsequently selected. -/
 theorem Chart.free_row (c : Chart F) (b : Bank) (ok : BankOK b) {A r : ℕ}
-    (ha : A ≤ 179565) (hp : 0 < M.overhead.toNat) (fit : b.shape.J ≤ b.shape.B)
+    (ha : A ≤ 179545) (hp : 0 < M.overhead.toNat) (fit : b.shape.J ≤ b.shape.B)
     (narrow : b.shape.J < 131071-M.overhead.toNat)
     (wide : Lower6960.HelperSource.WidthGuard b A M.overhead.toNat r)
     (positive : debit M.overhead.toNat b <
@@ -568,7 +568,7 @@ theorem avoiding_row {h «Z» a d v : ℕ} {D : PoleData h} (Crt : CRTLift D) (w
     (common_power Crt w b.shape hp small irr (hd.trans_le sd) seeded common)
 
 theorem Chart.avoiding_contact (c : Chart F) (b : Bank) (ok : BankOK b) {A r a d v : ℕ}
-    (ha : A ≤ 179565) (hp : 0 < M.overhead.toNat) (fit : b.shape.J ≤ b.shape.B)
+    (ha : A ≤ 179545) (hp : 0 < M.overhead.toNat) (fit : b.shape.J ≤ b.shape.B)
     (narrow : b.shape.J < 131071-M.overhead.toNat)
     (wide : Lower6960.HelperSource.WidthGuard b A M.overhead.toNat r)
     (small : b.shape.U < p) (hd : 0 < d)
@@ -716,53 +716,53 @@ theorem TailTest.exclude {h A U a v r e : ℕ} {b : Bank} {D : PoleData h}
   rw [deg] at lim
   exact (Nat.not_lt_of_ge ((Nat.mul_le_mul_left (r+1) many).trans lim)) bound
 
-theorem middle_tail_1 {h : ℕ} (lo : 2560 ≤ h) (hi : h ≤ 2934) :
-    TailTest middle h 179565 45000 1 160 116 25 := by
+theorem middle_tail_1 {h : ℕ} (lo : 2600 ≤ h) (hi : h ≤ 2983) :
+    TailTest middle h 179545 45000 1 160 116 25 := by
   have loss := computed_loss (withSeeds middle 45000).shape 1 160 139219670286847878 (by decide +kernel)
   refine ⟨⟨by decide, by decide, by decide, by decide⟩, by decide, ?_, ?_,
     by decide, by decide, by decide, ?_, by decide⟩
   · change 644 < 131071-h
     omega
-  · change 2921*(131071-h) < 2103*179565-2*h*116
+  · change 2921*(131071-h) < 2103*179545-2*h*116
     omega
   · unfold Surplus
     rw [loss]
     norm_num [debit, fullVolume, cutoffCount, triangle, withSeeds, middle] <;> omega
 
-theorem middle_tail_2 {h : ℕ} (lo : 2560 ≤ h) (hi : h ≤ 2934) :
-    TailTest middle h 179565 45000 2 161 127 28 := by
+theorem middle_tail_2 {h : ℕ} (lo : 2600 ≤ h) (hi : h ≤ 2983) :
+    TailTest middle h 179545 45000 2 161 127 28 := by
   have loss := computed_loss (withSeeds middle 45000).shape 2 161 134950494258421398 (by decide +kernel)
   refine ⟨⟨by decide, by decide, by decide, by decide⟩, by decide, ?_, ?_,
     by decide, by decide, by decide, ?_, by decide⟩
   · change 644 < 131071-h
     omega
-  · change 2921*(131071-h) < 2103*179565-2*h*127
+  · change 2921*(131071-h) < 2103*179545-2*h*127
     omega
   · unfold Surplus
     rw [loss]
     norm_num [debit, fullVolume, cutoffCount, triangle, withSeeds, middle] <;> omega
 
-theorem middle_tail_3 {h : ℕ} (lo : 2560 ≤ h) (hi : h ≤ 2934) :
-    TailTest middle h 179565 45000 3 176 135 31 := by
+theorem middle_tail_3 {h : ℕ} (lo : 2600 ≤ h) (hi : h ≤ 2983) :
+    TailTest middle h 179545 45000 3 176 135 31 := by
   have loss := computed_loss (withSeeds middle 45000).shape 3 176 122051478886021080 (by decide +kernel)
   refine ⟨⟨by decide, by decide, by decide, by decide⟩, by decide, ?_, ?_,
     by decide, by decide, by decide, ?_, by decide⟩
   · change 644 < 131071-h
     omega
-  · change 2921*(131071-h) < 2103*179565-2*h*135
+  · change 2921*(131071-h) < 2103*179545-2*h*135
     omega
   · unfold Surplus
     rw [loss]
     norm_num [debit, fullVolume, cutoffCount, triangle, withSeeds, middle] <;> omega
 
-theorem middle_tail_4 {h : ℕ} (lo : 2560 ≤ h) (hi : h ≤ 2934) :
-    TailTest middle h 179565 45000 4 211 147 33 := by
+theorem middle_tail_4 {h : ℕ} (lo : 2600 ≤ h) (hi : h ≤ 2983) :
+    TailTest middle h 179545 45000 4 211 147 33 := by
   have loss := computed_loss (withSeeds middle 45000).shape 4 211 102374819577856818 (by decide +kernel)
   refine ⟨⟨by decide, by decide, by decide, by decide⟩, by decide, ?_, ?_,
     by decide, by decide, by decide, ?_, by decide⟩
   · change 644 < 131071-h
     omega
-  · change 2921*(131071-h) < 2103*179565-2*h*147
+  · change 2921*(131071-h) < 2103*179545-2*h*147
     omega
   · unfold Surplus
     rw [loss]

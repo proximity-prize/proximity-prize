@@ -14,9 +14,9 @@ open Elim (sd res jetWeight)
 def iv (i:SeedVar) := i.elim 3 Fin.val
 def tv : SeedVar → ℕ := Pi.single none 1
 
-theorem curve (f:GenericRow) (hf:Irreducible f) (hn:0 < f.degreeOf (some 2))
-    (hb:jetTotal f = 1) (hj:jetIndex f ≤ 2) (hu:0 < seedDegree f) (hu':seedDegree f ≤ 3) :
-    ∃ q:GenericRow, q ≠ 0 ∧ q.totalDegree ≤ 6 ∧ q.weightedTotalDegree iv ≤ 15 ∧ sd q ≤ 3 ∧
+theorem curve {n:ℕ} (f:GenericRow) (hf:Irreducible f) (hn:0 < f.degreeOf (some 2))
+    (hb:jetTotal f * seedDegree f ≤ n) (hj:jetIndex f ≤ 2) (hu:0 < seedDegree f) (hu':seedDegree f ≤ 8) :
+    ∃ q:GenericRow, q ≠ 0 ∧ q.totalDegree ≤ 2*n ∧ q.weightedTotalDegree iv ≤ 40 ∧ sd q ≤ 8 ∧
       ∀ (z:Geom) (S:Polynomial Geom), eval (atPoint (inclConst z) (trajectory S)) f = 0 →
         eval (v3 S) q = 0 := by
   obtain ⟨d,P,hd,hs,hP⟩ := clear_denominators f
@@ -30,9 +30,15 @@ theorem curve (f:GenericRow) (hf:Irreducible f) (hn:0 < f.degreeOf (some 2))
     intro hz
     exact hm (by rw [hz,map_zero,map_zero])
   have ha : inclX d ≠ 0 := (map_ne_zero_iff inclX inclX_injective).mpr hd
-  have hl : f.degreeOf (some 2) ≤ 1 :=
-    (degreeOf_le_weightedTotalDegree (fun i:SeedVar => i.elim 0 (fun _ => 1))
-      (some 2) Nat.one_pos f).trans_eq hb
+  have hl : f.degreeOf (some 2) ≤ 1 := by
+    obtain ⟨m,hm,he⟩ := Finset.exists_mem_eq_sup
+      f.support (MvPolynomial.support_nonempty.mpr hf.ne_zero) (fun u => u (some 2))
+    have cap : m (some 1) + 2 * m (some 2) ≤ jetIndex f := by
+      simpa [jetIndex,Finsupp.weight_apply,Finsupp.sum_fintype,Fintype.sum_option,
+        Fin.sum_univ_succ,Nat.nsmul_eq_mul,Nat.mul_comm] using
+          (le_weightedTotalDegree (fun i:SeedVar => i.elim 0 Fin.val) hm)
+    rw [MvPolynomial.degreeOf_eq_sup,he]
+    omega
   let F := up f
   let G := diff r A
   have hrel : IsRelPrime F G := by
@@ -40,7 +46,7 @@ theorem curve (f:GenericRow) (hf:Irreducible f) (hn:0 < f.degreeOf (some 2))
     rw [show A = C (inclX d)*f from hP]
     exact diff_prim hf hn hl _ ha
   have sdF : sd F = seedDegree f := up_deg f none
-  have sF : sd F ≤ 3 := sdF.trans_le hu'
+  have sF : sd F ≤ seedDegree f := sdF.le
   have move (w:V → ℕ) (d0:ℕ)
       (h0:w (ρ (some 1)) ≤ w (ρ (some 0)) + d0)
       (h1:w (ρ (some 2)) ≤ w (ρ (some 1)) + d0)
@@ -51,33 +57,36 @@ theorem curve (f:GenericRow) (hf:Irreducible f) (hn:0 < f.degreeOf (some 2))
     unfold F
     rw [weightedTotalDegree_rename_of_injective inj]
     exact H.trans_eq (by rw [weightedTotalDegree,hA]; rfl)
-  have sG : sd G ≤ 3 := by
+  have sG : sd G ≤ seedDegree f := by
     have h := move (Pi.single none 1) 0 (by decide) (by decide) (by decide)
     rw [weightedTotalDegree_piSingle,weightedTotalDegree_piSingle,add_zero] at h
     exact h.trans sF
   have charge (w:SeedVar → ℕ) (b c:ℕ)
       (left:F.weightedTotalDegree (jetWeight w) ≤ b)
       (right:G.weightedTotalDegree (jetWeight w) ≤ c) :
-      (res F G).weightedTotalDegree w ≤ 3*b + 3*c :=
+      (res F G).weightedTotalDegree w ≤ seedDegree f*b + seedDegree f*c :=
     (Elim.weighted_resultant_le w F G (sd F) (sd G)).trans
       (Nat.add_le_add (Nat.mul_le_mul sG left) (Nat.mul_le_mul sF right))
   have pos : 0 < sd F := hu.trans_eq sdF.symm
   refine ⟨res F G,Elim.actual_resultant_ne_zero (up_irr f hf) pos hrel,?_,?_,?_,?_⟩
-  · have l : F.weightedTotalDegree (jetWeight 1) ≤ 1 := by
+  · have l : F.weightedTotalDegree (jetWeight 1) ≤ jetTotal f := by
       unfold F
       rw [weightedTotalDegree_rename_of_injective inj]
       have h : jetWeight (1:SeedVar → ℕ) ∘ ρ = fun i:SeedVar => i.elim 0 (fun _ => 1) := by
         funext i; cases i <;> rfl
-      rw [h]; exact hb.le
+      rw [h]; exact le_rfl
     rw [← weightedTotalDegree_one]
-    exact charge 1 1 1 l ((move _ 0 (by decide) (by decide) (by decide)).trans l)
+    refine (charge 1 _ _ l ((move _ 0 (by decide) (by decide) (by decide)).trans l)).trans ?_
+    rw [Nat.mul_comm (seedDegree f)]
+    omega
   · have l : F.weightedTotalDegree (jetWeight iv) ≤ 2 := by
       unfold F
       rw [weightedTotalDegree_rename_of_injective inj]
       have h : jetWeight iv ∘ ρ = fun i:SeedVar => i.elim 0 Fin.val := by
         funext i; cases i <;> rfl
       rw [h]; exact hj
-    exact charge iv 2 3 l ((move _ 1 (by decide) (by decide) (by decide)).trans (Nat.add_le_add_right l _))
+    refine (charge iv 2 3 l ((move _ 1 (by decide) (by decide) (by decide)).trans (Nat.add_le_add_right l _))).trans ?_
+    omega
   · have l : F.weightedTotalDegree (jetWeight tv) ≤ 0 := by
       unfold F
       rw [weightedTotalDegree_rename_of_injective inj]
@@ -85,7 +94,8 @@ theorem curve (f:GenericRow) (hf:Irreducible f) (hn:0 < f.degreeOf (some 2))
         funext i; cases i <;> simp [jetWeight,tv,ρ]
       rw [h]; simp [weightedTotalDegree,Finsupp.weight_apply]
     rw [sd,← weightedTotalDegree_piSingle]
-    exact charge tv 0 1 l ((move _ 1 (by decide) (by decide) (by decide)).trans (Nat.add_le_add_right l _))
+    refine (charge tv 0 1 l ((move _ 1 (by decide) (by decide) (by decide)).trans (Nat.add_le_add_right l _))).trans ?_
+    omega
   · intro z S hz
     refine Elim.actual_resultant_vanishes (z:=inclConst z) pos ?_ ?_
     · exact (eval_up _ _ _).trans hz

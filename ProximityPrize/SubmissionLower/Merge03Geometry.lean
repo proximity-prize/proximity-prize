@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.Mix89
 import ProximityPrize.SubmissionLower.Merge03Base
 
 /-! Selected geometry from Jet4_Subcase2bGeom. -/
@@ -1519,6 +1520,93 @@ theorem bentCaps3_budget {g₀ p q : Shape}
   rw [← Finset.sum_div, ← mul_div_assoc, mul_div_cancel_left₀ _ (by norm_num : (60 : ℚ) ≠ 0),
     hnorm, hbase]
   exact_mod_cast (show signedZ ≤ (signedZ.toNat : ℤ) by omega)
+theorem bentCaps3_exact {g₀ p q : Shape}
+    (h : ∀ i, Contact83Low48BentLattice.Chamber (bentCaps3 g₀ p q i)) :
+    (60 * 32 : ℚ) * Contact83Low48BentCycle.mixedDegree (Contact83Low48BentCycle.capFamily (bentCaps3 g₀ p q)) ⊥ Finset.univ =
+      (B_A g₀ p q : ℚ) := by
+  let integr (a : Contact83Low48BentLattice.Cap) : ℚ := Contact83Low48BentCycle.integral a
+  let signedZ : ℤ :=
+    ∑ J ∈ (Finset.univ : Finset (Fin 5)).powerset, (-1 : ℤ) ^ (5 - J.card) *
+      Contact83Low48BentCycle.integral (Contact83Low48BentLattice.Sum J (bentCaps3 g₀ p q))
+  have hbase : B_A g₀ p q = signedZ.toNat := by
+    change Contact83Low48Price.ambientMix (Contact83Low48BentCycle.slots.map (bentCaps3 g₀ p q)) = _
+    exact Contact83Low48BentCycle.ambient_list (bentCaps3 g₀ p q)
+  have hnorm :
+      (∑ J ∈ (Finset.univ : Finset (Fin 5)).powerset, (-1 : ℚ) ^ (5 - J.card) *
+          integr (Contact83Low48BentCycle.capSum (bentCaps3 g₀ p q) (K1_13_6_2_4_1.positiveDiagonal J))) =
+        (signedZ : ℚ) := by
+    have H := Contact83Low48BentPolarization.remove_baseline (bentCaps3 g₀ p q)
+    change _ = _ at H
+    rw [show (∑ J ∈ (Finset.univ : Finset (Fin 5)).powerset, (-1 : ℚ) ^ (5 - J.card) *
+        integr (Contact83Low48BentCycle.capSum (bentCaps3 g₀ p q) (K1_13_6_2_4_1.positiveDiagonal J))) =
+        ∑ J ∈ (Finset.univ : Finset (Fin 5)).powerset, (-1 : ℚ) ^ (5 - J.card) *
+          integr (Contact83Low48BentLattice.Sum J (bentCaps3 g₀ p q)) from H]
+    dsimp only [signedZ, integr]; push_cast; rfl
+  have hcoeff (a : Contact83Low48BentLattice.Cap) (ha : Contact83Low48BentLattice.Chamber a) :
+      (MvPolynomial.affineHilbertPolynomial (Ideal.comap
+        (MvPolynomial.monomialMap GeoField (Contact83Low48BentLattice.latticePoints a)).toRingHom ⊥)).coeff 5 =
+        integr a / 60 := by
+    rw [Contact83Low48BentVolume.ambient_coeff a ha]
+    dsimp only [integr, Contact83Low48BentCycle.integral]
+    rw [Contact83Low48BentVolume.cast_price_integral a]
+  have heq : (60 * 32 : ℚ) * Contact83Low48BentCycle.mixedDegree
+      (Contact83Low48BentCycle.capFamily (bentCaps3 g₀ p q)) ⊥ Finset.univ = (signedZ:ℚ) := by
+    rw [mul_assoc, Contact83Low48BentCycle.ambient_cap (bentCaps3 g₀ p q) h (fun a => integr a / 60) hcoeff]
+    simp_rw [← mul_div_assoc]
+    rw [← Finset.sum_div, ← mul_div_assoc, mul_div_cancel_left₀ _ (by norm_num : (60 : ℚ) ≠ 0), hnorm]
+  have hpos := Contact83Low48BentCycle.mixedDegree_nonneg
+    (Contact83Low48BentCycle.capFamily (bentCaps3 g₀ p q))
+    (fun _=>Contact83Low48BentLattice.zero_mem _) ⊥ Finset.univ
+    (by simpa using K1_13_6_2_4.ambient_dim)
+  have hz : (0:ℚ) ≤ (signedZ:ℚ) := by rw [←heq]; positivity
+  have hn : (0:ℤ) ≤ signedZ := by exact_mod_cast hz
+  rw [heq,hbase]
+  exact_mod_cast (show signedZ = (signedZ.toNat:ℤ) by omega)
+
+theorem bentCaps3_budget89 {g₀ p q : Shape}
+    (hg_b : g₀.j ≤ g₀.b) (hg_t : 1 ≤ g₀.t) (hg_j : 3 * g₀.t + 3 ≤ g₀.j)
+    (hpj : p.j ≤ 2*p.b+p.t) (hpt : 3*p.t ≤ p.j)
+    (hqj : q.j ≤ q.b) (hqt : 3*q.t ≤ q.j) :
+    (60*32:ℚ) * Contact83Low48BentCycle.mixedDegree
+      (Contact83Low48BentCycle.capFamily (bentCaps3 g₀ p q)) ⊥ Finset.univ ≤ (B_A g₀ p q:ℚ) := by
+  let c:=bentCaps3 g₀ q q
+  have hq:Contact83Low48BentLattice.Chamber (q,0):=⟨hqj,hqt,Nat.zero_le _⟩
+  have hs : (c 3).1.j < (c 3).1.b := by
+    change 4 + (taylorLen77 - 4)*(g₀.j-2) < 1+(taylorLen77-4)*(g₀.b-1)
+    have hv:=Nat.mul_le_mul_left (taylorLen77-4) (show (g₀.j-2)+1 ≤ g₀.b-1 by omega)
+    rw [mul_add,mul_one] at hv
+    have hu:4 < taylorLen77-4:=by decide
+    omega
+  have hc:Koala6989.Strict c := ⟨fun i _=>bentCaps3_chamber hg_b hg_t hg_j hq hq i,hs⟩
+  have he (z:Shape): Koala6989.first c z = bentCaps3 g₀ z q := by
+    funext i
+    fin_cases i <;> rfl
+  have hx (z:Shape) :Koala6989.mix c z =
+      Contact83Low48BentCycle.mixedDegree (Contact83Low48BentCycle.capFamily (bentCaps3 g₀ z q)) ⊥ Finset.univ :=
+    congrArg (fun C:Koala6989.Caps=>Contact83Low48BentCycle.mixedDegree
+      (Contact83Low48BentCycle.capFamily C) ⊥ Finset.univ) (he z)
+  let d:=p.j
+  have hh:=Koala6989.continuous_first hc p d (by unfold d;omega) hpj hpt
+  have hP (r:ℕ) (hr:d≤r):
+      (60*32:ℚ)*Koala6989.mix c (Koala6989.widen p r) =
+        (B_A g₀ (Koala6989.widen p r) q:ℚ):=by
+    rw [hx]
+    exact bentCaps3_exact (bentCaps3_chamber hg_b hg_t hg_j
+      ⟨by change p.j≤p.b+r;unfold d at hr;omega,hpt,Nat.zero_le _⟩ hq)
+  have ht:=hP (2*d) (by omega)
+  have ho:=hP d le_rfl
+  have hp: B_A g₀ p q + B_A g₀ (Koala6989.widen p (2*d)) q = 2*B_A g₀ (Koala6989.widen p d) q := by
+    rw [two_mul (B_A g₀ (Koala6989.widen p d) q),←Subcase2bCore.B_A_add_left hg_b hg_t hg_j ⟨hqj,hqt⟩,
+      ←Subcase2bCore.B_A_add_left hg_b hg_t hg_j ⟨hqj,hqt⟩]
+    apply congrArg (fun z=>B_A g₀ z q)
+    simp [Koala6989.widen,Shape.plus]
+    <;> omega
+  have hpr:=congrArg (Nat.cast (R:=ℚ)) hp
+  push_cast at hpr
+  rw [← hx p]
+  change (60*32:ℚ)*Koala6989.mix c p ≤ _
+  linarith only [hh,ht,ho,hpr]
+
 theorem latticePoints_scale {a : Contact83Low48BentLattice.Cap} (ha : Contact83Low48BentLattice.Chamber a) :
     ∀ n : ℕ, n • Contact83Low48BentLattice.latticePoints a = Contact83Low48BentLattice.latticePoints (Contact83Low48BentLattice.Scale n a) := by
   intro n
@@ -2704,7 +2792,7 @@ private theorem isMinimalPrime_span_pair_of_height_two {a b : GeoJets} {ZP : Ide
   have hpb : p ∣ b := Ideal.mem_span_singleton.mp (hp_eq_Q ▸ hbQ)
   exact hp.not_isUnit (hrel hpa hpb)
 set_option linter.constructorNameAsVariable false in
-theorem bent_mixed_weighted_79 {w : I → K} {Γ : Finset K} {s : K → Polynomial K}
+theorem bent_mixed_weighted_raw89 {w : I → K} {Γ : Finset K} {s : K → Polynomial K}
     (hm : Koala6979.Part19.Messages6979 w Γ s)
     (T : Finset (Ideal GeoJets)) (Γ_of : Ideal GeoJets → Finset K)
     (hgood : ∀ ZP ∈ T, GoodSurface79 hm ZP (Γ_of ZP))
@@ -2712,10 +2800,14 @@ theorem bent_mixed_weighted_79 {w : I → K} {Γ : Finset K} {s : K → Polynomi
     (hg0_irred : Irreducible g0) (hg0_t1 : 1 ≤ (shape4 g0).t) (hg0_tp : (shape4 g0).t < K1.p)
     (hg0_mem : ∀ ZP ∈ T, g0 ∈ ZP.comap genToGeo) (hg0_box : InBox (shape4 g0) g0_box)
     (hg_b : g0_box.j ≤ g0_box.b) (hg_t : 1 ≤ g0_box.t) (hg_j : 3 * g0_box.t + 3 ≤ g0_box.j)
-    (f₁ f₂ : GenJets) (hf₁ : f₁ ≠ 0) (hf₂ : f₂ ≠ 0) (hrel : IsRelPrime f₁ f₂) :
+    (f₁ f₂ : GenJets) (hf₁ : f₁ ≠ 0) (hf₂ : f₂ ≠ 0) (hrel : IsRelPrime f₁ f₂)
+    (p₁ p₂:Shape) (hbox₁: InBox (shape4 f₁) p₁) (hbox₂: InBox (shape4 f₂) p₂)
+    (hbudget:(60*32:ℚ)*Contact83Low48BentCycle.mixedDegree
+      (Contact83Low48BentCycle.capFamily (bentCaps3 g0_box p₁ p₂)) ⊥ Finset.univ ≤
+      (B_A g0_box p₁ p₂:ℚ)) :
     1920 * (∑ ZP ∈ T,
       orderAtPrimeGen0 (ZP.comap genToGeo) f₁ * orderAtPrimeGen0 (ZP.comap genToGeo) f₂ * (Γ_of ZP).card) ≤
-      B_A g0_box (chShape (shape4 f₁)) (chShape (shape4 f₂)) := by
+      B_A g0_box p₁ p₂ := by
   classical
 
   obtain ⟨G0, u0, hG0_irred, hu0, htoGen_G0, _, hsh_G0⟩ := clearDenom_irred_genToRow4 hg0_irred
@@ -2747,22 +2839,13 @@ theorem bent_mixed_weighted_79 {w : I → K} {Γ : Finset K} {s : K → Polynomi
       (hc1_unit.dvd_mul_left.mp hd1) (hc2_unit.dvd_mul_left.mp hd2)
   have hF₁_geo_ne : toGeneric F₁ ≠ 0 := K1_13_6_3_6.toGeneric_ne_zero hF₁_ne
 
-  let p₁ : Shape := chShape (shape4 f₁)
-  let p₂ : Shape := chShape (shape4 f₂)
   let R := Contact83Low48BentCycle.rawFamily (bentCaps3 g0_box p₁ p₂)
   let B := Contact83Low48BentCycle.capFamily (bentCaps3 g0_box p₁ p₂)
   have hDB : Low6969ActiveCycle.Doubled R B := bentCaps3_doubled g0_box p₁ p₂
-  have hp₁_ch : Contact83Low48BentLattice.Chamber (p₁, 0) :=
-    ⟨le_max_right _ _, shape4_three_t_le_j f₁, Nat.zero_le _⟩
-  have hp₂_ch : Contact83Low48BentLattice.Chamber (p₂, 0) :=
-    ⟨le_max_right _ _, shape4_three_t_le_j f₂, Nat.zero_le _⟩
-  have hCh : ∀ i, Contact83Low48BentLattice.Chamber (bentCaps3 g0_box p₁ p₂ i) :=
-    bentCaps3_chamber hg_b hg_t hg_j hp₁_ch hp₂_ch
-  have hbudget := bentCaps3_budget hCh
-  have hF₁_inbox : InBox (shape F₁) p₁ := by
-    rw [hsh_F₁]; exact ⟨le_max_left _ _, le_rfl, le_rfl⟩
-  have hF₂_inbox : InBox (shape F₂) p₂ := by
-    rw [hsh_F₂]; exact ⟨le_max_left _ _, le_rfl, le_rfl⟩
+  have hpair : Contact83Low48BentLattice.Chamber (g0_box,0) := ⟨hg_b,by simp;omega,Nat.zero_le _⟩
+  have hCh := bentCaps3_chamber hg_b hg_t hg_j hpair hpair
+  have hF₁_inbox : InBox (shape F₁) p₁ := by rw [hsh_F₁];exact hbox₁
+  have hF₂_inbox : InBox (shape F₂) p₂ := by rw [hsh_F₂];exact hbox₂
   have hF₁_sec : Low6969ActiveCycle.Section R 0 (K1_13_6_2_4.oldEmbedding (toGeneric F₁)) :=
     Contact83Low48BentCycle.old_section hF₁_inbox
   have hF₂_sec : Low6969ActiveCycle.Section R 1 (K1_13_6_2_4.oldEmbedding (toGeneric F₂)) :=
@@ -2925,7 +3008,7 @@ theorem bent_mixed_weighted_79 {w : I → K} {Γ : Finset K} {s : K → Polynomi
       simpa only [Γ_reg, Γ_sing, not_not] using this.symm
     let point (γ : K) := K1_13_6_2.actualPoint (extend (s γ))
     have hdegΓ (γ : K) (hγ : γ ∈ Γ) : (s γ).natDegree < taylorLen77 :=
-      (hm.degree γ hγ).trans_lt (by decide : 133484 < taylorLen77)
+      (hm.degree γ hγ).trans_lt (by decide : 133474 < taylorLen77)
     have hinj_g : Function.Injective K1_13_6.genericCoeffs :=
       (algebraMap GenericField GeoField).injective.comp (IsFractionRing.injective (Polynomial Geom) GenericField)
     have hev_actual (U : Row 4) (γ : K) :
@@ -3593,6 +3676,41 @@ theorem bent_mixed_weighted_79 {w : I → K} {Γ : Finset K} {s : K → Polynomi
   have h1920 : (60 : ℚ) * 32 = 1920 := by norm_num
   rw [h1920] at hcount
   simpa only [Finset.mul_sum, Nat.cast_mul] using hcount
+theorem bent_mixed_weighted_79 {w : I → K} {Γ : Finset K} {s : K → Polynomial K}
+    (hm : Koala6979.Part19.Messages6979 w Γ s)
+    (T : Finset (Ideal GeoJets)) (Γ_of : Ideal GeoJets → Finset K)
+    (hgood : ∀ ZP ∈ T, GoodSurface79 hm ZP (Γ_of ZP))
+    (g0_box : Shape) (g0 : GenJets)
+    (hg0_irred : Irreducible g0) (hg0_t1 : 1 ≤ (shape4 g0).t) (hg0_tp : (shape4 g0).t < K1.p)
+    (hg0_mem : ∀ ZP ∈ T, g0 ∈ ZP.comap genToGeo) (hg0_box : InBox (shape4 g0) g0_box)
+    (hg_b : g0_box.j ≤ g0_box.b) (hg_t : 1 ≤ g0_box.t) (hg_j : 3 * g0_box.t + 3 ≤ g0_box.j)
+    (f₁ f₂ : GenJets) (hf₁ : f₁ ≠ 0) (hf₂ : f₂ ≠ 0) (hrel : IsRelPrime f₁ f₂) :
+    1920 * (∑ ZP ∈ T,
+      orderAtPrimeGen0 (ZP.comap genToGeo) f₁ * orderAtPrimeGen0 (ZP.comap genToGeo) f₂ * (Γ_of ZP).card) ≤
+      B_A g0_box (chShape (shape4 f₁)) (chShape (shape4 f₂)) := by
+  refine bent_mixed_weighted_raw89 hm T Γ_of hgood g0_box g0 hg0_irred hg0_t1 hg0_tp
+    hg0_mem hg0_box hg_b hg_t hg_j f₁ f₂ hf₁ hf₂ hrel _ _
+    ⟨le_max_left _ _,le_rfl,le_rfl⟩ ⟨le_max_left _ _,le_rfl,le_rfl⟩ ?_
+  exact bentCaps3_budget (bentCaps3_chamber hg_b hg_t hg_j
+    ⟨le_max_right _ _, shape4_three_t_le_j f₁, Nat.zero_le _⟩
+    ⟨le_max_right _ _, shape4_three_t_le_j f₂, Nat.zero_le _⟩)
+theorem bent_mixed_weighted_89 {w : I → K} {Γ : Finset K} {s : K → Polynomial K}
+    (hm : Koala6979.Part19.Messages6979 w Γ s)
+    (T : Finset (Ideal GeoJets)) (Γ_of : Ideal GeoJets → Finset K)
+    (hgood : ∀ ZP ∈ T, GoodSurface79 hm ZP (Γ_of ZP))
+    (g0_box : Shape) (g0 : GenJets)
+    (hg0_irred : Irreducible g0) (hg0_t1 : 1 ≤ (shape4 g0).t) (hg0_tp : (shape4 g0).t < K1.p)
+    (hg0_mem : ∀ ZP ∈ T, g0 ∈ ZP.comap genToGeo) (hg0_box : InBox (shape4 g0) g0_box)
+    (hg_b : g0_box.j ≤ g0_box.b) (hg_t : 1 ≤ g0_box.t) (hg_j : 3 * g0_box.t + 3 ≤ g0_box.j)
+    (f₁ f₂ : GenJets) (hf₁ : f₁ ≠ 0) (hf₂ : f₂ ≠ 0) (hrel : IsRelPrime f₁ f₂)
+    (q:Shape) (hbox₂:InBox (shape4 f₂) q) (hqj:q.j ≤ q.b) (hqt:3*q.t ≤ q.j) :
+    1920 * (∑ ZP ∈ T,
+      orderAtPrimeGen0 (ZP.comap genToGeo) f₁ * orderAtPrimeGen0 (ZP.comap genToGeo) f₂ * (Γ_of ZP).card) ≤
+      B_A g0_box (shape4 f₁) q := by
+  exact bent_mixed_weighted_raw89 hm T Γ_of hgood g0_box g0 hg0_irred hg0_t1 hg0_tp
+    hg0_mem hg0_box hg_b hg_t hg_j f₁ f₂ hf₁ hf₂ hrel (shape4 f₁) q
+    ⟨le_rfl,le_rfl,le_rfl⟩ hbox₂ (bentCaps3_budget89 hg_b hg_t hg_j
+      (shape4_j_le_two_b_add_t f₁) (shape4_three_t_le_j f₁) hqj hqt)
 theorem row3_lift_79 {w : I → K} {Γ : Finset K} {s : K → Polynomial K}
     (hm : Koala6979.Part19.Messages6979 w Γ s)
     (T : Finset (Ideal GeoJets)) (Γ_of : Ideal GeoJets → Finset K)

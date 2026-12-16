@@ -86,11 +86,11 @@ theorem trace_mono {later : Fin 25 → Jet} {D E : Finset Jet} (sub : D ⊆ E) :
 
 theorem traced_cover {P Q : Jet} (hp : ProperPair P Q) {s t : Shape}
     (hs : s.J ≤ s.B) (ht : t.J ≤ t.B) (hP : RowCaps P s) (hQ : RowCaps Q t) :
-    ∃ S : Finset (Ideal Ambient), SectionGeometry S ∧ (∀ I ∈ S, toJet P ∈ I) ∧ Fits S (residualBudget s t) ∧
+    ∃ S : Finset (Ideal Ambient), SectionGeometry S ∧ (∀ I ∈ S, toJet P ∈ I ∧ toJet Q ∈ I) ∧ Fits S (residualBudget s t) ∧
       ∀ z R, jetAt P z R = 0 → jetAt Q z R = 0 → ∃ I ∈ S, OnJet I z R := by
   obtain ⟨S, hS, hcover⟩ := K1_14_2_2_2_3.proof _ _ hp
   obtain ⟨hfinite, hfits⟩ := section_bound _ _ hp s t hs ht hP hQ S hS
-  refine ⟨S, ?_, fun I m => (hS I m).2.2.1, hfits, hcover⟩
+  refine ⟨S, ?_, fun I m => (hS I m).2.2, hfits, hcover⟩
   intro I hI
   obtain ⟨hprime, hdim, hrow, hcut⟩ := hS I hI
   exact ⟨hprime, hdim, component_height hp hprime hdim hrow hcut, hfinite I hI⟩
@@ -119,14 +119,82 @@ theorem trace_collect (W : Ideal Ambient → Prop) {α : Type*} (D : Finset α)
   · intro d hd z R hr
     obtain ⟨I, hI, hone⟩ := (hC d hd).2.2.2 z R hr
     exact ⟨I, Finset.mem_biUnion.mpr ⟨d, hd, hI⟩, hone⟩
+
+open K1_14 (Equation atMark)
+open K1_14_2_2_2_1 (divisor_caps jetDegree_C seedDegree_C)
+open K1_14_3_2_1 (ordinary_factor)
+open P1_7_4_1 (factorDegree_dvd ordinary_component_cover caps_iff)
+open K1_14_3_2 (ordinarySeedDegree)
+
+/-- An actual pair of defining equations survives on every introduced component.
+Ordinary components at the terminal class instead use the last retention cap. -/
+def Lift88 (prof : Profile) (I : Ideal Ambient) : Prop :=
+  (∃ P Q : Jet, ProperPair P Q ∧ toJet P ∈ I ∧ toJet Q ∈ I ∧
+   RowCaps P (freeShape 0) ∧
+   (RowCaps Q (prof.movingShape 0) ∨ ∃ i∈introIndices, RowCaps Q (freeShape i))) ∨
+  (∀ k, sectionDegree I k ≤ ordinaryBudget (retainCap 18 2) (retainCap 18 0) k)
+
+theorem trace_terminal88 (prof:Profile) {P Q : Jet} {t : Shape} {D : Finset Jet}
+    (hD : IntroFactors P D) (hnc : NoMovingCommon P Q)
+    (hQc : RowCaps Q t) (hJB : t.J ≤ t.B) (hB : t.B < p) (hQ : Q ≠ 0)
+    (pn:P ≠ 0) (pc:RowCaps P (freeShape 0)) (tm:t = prof.movingShape 0)
+    (last:∀ j, factorMass D j ≤ retainCap 18 j)
+    (f : Jet) (hf : f ∈ D) :
+    ∃ S : Finset (Ideal Ambient), SectionGeometry S ∧
+      Fits S (fun k => factorTariff t k f + ordinaryBudget (factorDegree f 2) (factorDegree f 0) k) ∧
+      (∀ I ∈ S, Lift88 prof I) ∧
+      ∀ z R, (jetAt f z R = 0 ∧ jetAt Q z R = 0) → ∃ I ∈ S, OnJet I z R := by
+  obtain ⟨hi, hPf, _, hs, hfix⟩ := hD.factors f hf
+  by_cases hd : f ∣ Q
+  · have hv : f.natDegree = 0 := by
+      by_contra h
+      exact hfix (hnc f hi hPf hd (Nat.pos_of_ne_zero h))
+    obtain ⟨hc, hirr, hpos⟩ := ordinary_factor hi hv hs
+    have hdegrees : factorDegree f 0 = (f.coeff 0).natDegree ∧
+        factorDegree f 2 = ordinarySeedDegree (f.coeff 0) :=
+      ⟨(congrArg K1_14_2_2_2_1.jetDegree hc).symm.trans (jetDegree_C _),
+       (congrArg K1_14_2_2_2_1.seedDegree hc).symm.trans (seedDegree_C _)⟩
+    have hsmall : (f.coeff 0).natDegree < p := by
+      rw [← hdegrees.1]
+      exact ((factorDegree_dvd hQ hd 0).trans ((caps_iff _ _).mp hQc 0)).trans_lt hB
+    obtain ⟨S, hG, hF, hC⟩ := ordinary_component_cover _ hirr hpos hsmall
+    refine ⟨S, hG, fun k => (hF k).trans ?_, ?_, fun z R h => hC z R ?_⟩
+    · rw [hdegrees.1, hdegrees.2]
+      exact Nat.le_add_left _ _
+    · intro I m
+      right
+      rw [← hdegrees.1, ← hdegrees.2] at hF
+      have b (j:Fin 3) : factorDegree f j ≤ retainCap 18 j :=
+        (Finset.single_le_sum (f:=fun f=>factorDegree f j) (fun _ _=>Nat.zero_le _) hf).trans (last j)
+      intro k
+      refine (length_le_mass m k).trans ((hF k).trans ?_)
+      fin_cases k
+      · exact b 0
+      · exact b 2
+      · exact Nat.mul_le_mul (Nat.mul_le_mul_left 2 (b 2)) (b 0)
+      · exact Nat.mul_le_mul (b 2) (b 2)
+    · have hz := h.1
+      rw [← hc] at hz
+      simpa [jetAt, atMark] using hz
+  · obtain ⟨S, hG, thru, hF, hC⟩ :=
+      traced_cover (irreducible_cut hi hd) (own_J_le_B hi.ne_zero) hJB (own_caps f) hQc
+    refine ⟨S, hG, fun k => (hF k).trans ?_, fun I m => Or.inl
+      ⟨f,Q,irreducible_cut hi hd,(thru I m).1,(thru I m).2,divisor_caps pn pc hPf,
+        Or.inl (tm ▸ hQc)⟩, fun z R h => hC z R h.1 h.2⟩
+    rw [residual_tariff f t hJB]
+    exact Nat.le_add_right _ _
+
 theorem intro_traced (prof : Profile)
     (hmov0 : ODEGuard (prof.movingShape 0).B (prof.movingShape 0).J)
     {P Q : Jet} (hQ : Q ≠ 0) (hnc : NoMovingCommon P Q)
     (hQc : RowCaps Q (prof.movingShape 0)) (later : Fin 25 → Jet)
-    (rows : ∀ i, later i ≠ 0 ∧ RowCaps (later i) (freeShape i)) :
-    ∀ (is : List (Fin 25)),
+    (rows : ∀ i, later i ≠ 0 ∧ RowCaps (later i) (freeShape i))
+    (pn:P ≠ 0) (pc:RowCaps P (freeShape 0)) :
+    ∀ (is : List (Fin 25)), (∀ i∈is, i∈introIndices) →
     ∀ (D : Finset Jet) (cap : Fin 3 → ℕ), IntroFactors P D → (∀ j, factorMass D j ≤ cap j) →
+    (18 ∈ is ∨ ∀ j, cap j ≤ retainCap 18 j) →
     ∃ cs : List ClassCover, Split (prof.movingShape 0) is (fun j => factorMass D j) cs ∧ Traces later D is cs ∧
+      (∀ I ∈ unionAll cs, Lift88 prof I) ∧
       (∀ k old, mass (unionAll cs) k ≤ prof.introAccount k is cap old + weightedDegree old D) ∧
       ∀ z R, (∀ i ∈ is, ∀ j a, a ≤ reserve i →
         jetAt (seedHasse j a (later i)) z R = 0) →
@@ -135,15 +203,15 @@ theorem intro_traced (prof : Profile)
   intro is
   induction is with
   | nil =>
-    intro D cap hD hcap
+    intro incl D cap hD hcap last
     let t := prof.movingShape 0
     have gt := hmov0
-    obtain ⟨S, hG, hS, hC⟩ := collect D
+    obtain ⟨S, hG, hS, lift, hC⟩ := trace_collect (Lift88 prof) D
       (fun f k => factorTariff t k f + ordinaryBudget (factorDegree f 2) (factorDegree f 0) k)
       (fun f z R => jetAt f z R = 0 ∧ jetAt Q z R = 0)
-      (terminal_piece hD hnc hQc gt.jb gt.small hQ)
+      (trace_terminal88 prof hD hnc hQc gt.jb gt.small hQ pn pc rfl (fun j => (hcap j).trans ((last.resolve_left (by simp)) j)))
     have hU : unionAll [(S, fun j => factorMass D j)] = S := by simp [unionAll]
-    refine ⟨[(S, fun j => factorMass D j)], Split.nil _ S hG ?_, trivial, ?_, ?_⟩
+    refine ⟨[(S, fun j => factorMass D j)], Split.nil _ S hG ?_, trivial, by rw [hU]; exact lift, ?_, ?_⟩
     · intro k
       calc
         _ ≤ ∑ f ∈ D, (factorTariff t k f +
@@ -173,7 +241,7 @@ theorem intro_traced (prof : Profile)
       rw [hU]
       exact hC f hf z R ⟨hz, hq⟩
   | cons i is ih =>
-    intro D cap hD hcap
+    intro incl D cap hD hcap last
     let s := freeShape i
     let r := reserve i
     let T := D.filter fun f => ∀ j a, a ≤ r → f ∣ seedHasse j a (later i)
@@ -186,10 +254,16 @@ theorem intro_traced (prof : Profile)
     have hTcap (j : Fin 3) :
         factorMass T j ≤ min (cap j) (degreeVector s j / (r+1)) :=
       le_min ((factorMass_mono hT j).trans (hcap j)) (hTret j)
-    obtain ⟨cs, hSplit, trace, hLaterCap, hLater⟩ :=
-      ih T _ (hD.mono hT) hTcap
+    have limit : 18 ∈ is ∨ ∀ j, min (cap j) (degreeVector s j / (r+1)) ≤ retainCap 18 j := by
+      rcases last with h|h
+      · rcases List.mem_cons.mp h with e|h
+        · subst i; exact Or.inr fun j => min_le_right _ _
+        · exact Or.inl h
+      · exact Or.inr fun j => (min_le_left _ _).trans (h j)
+    obtain ⟨cs, hSplit, trace, lift, hLaterCap, hLater⟩ :=
+      ih (fun i h => incl i (List.mem_cons_of_mem _ h)) T _ (hD.mono hT) hTcap limit
     obtain ⟨discard, hDiscardGeom, hDiscardCap, hTrace, hDiscard⟩ :=
-      trace_collect (Through later D i) (D \ T) (fun f k => factorTariff s k f)
+      trace_collect (fun I=>Through later D i I ∧ Lift88 prof I) (D \ T) (fun f k => factorTariff s k f)
         (fun f z R => jetAt f z R = 0 ∧
           ∀ j a, a ≤ r → jetAt (seedHasse j a (later i)) z R = 0) (by
         intro f hf
@@ -201,19 +275,23 @@ theorem intro_traced (prof : Profile)
         have hirr := (hD.factors f hfD).1
         obtain ⟨S, hG, thru, hF, hC⟩ := traced_cover (irreducible_cut hirr hd)
           (own_J_le_B hirr.ne_zero) gt.jb (own_caps f) (P1_7_4_1_2.proof s (later i) hc j a)
-        let W := S.filter (Through later D i)
+        let W := S.filter (fun I=>Through later D i I ∧ Lift88 prof I)
         refine ⟨W, fun I h => hG I (mem_filter.mp h).1, fun k =>
           (mass_mono (filter_subset _ S) k).trans ((hF k).trans_eq (residual_tariff f s gt.jb k)), fun I hi => (mem_filter.mp hi).2, ?_⟩
         intro z R hr
         obtain ⟨I,hI,hon⟩ := hC z R hr.1 (hr.2 j a ha)
-        exact ⟨I,mem_filter.mpr ⟨hI,f,hfD,thru I hI,j,a,ha,hd⟩,hon⟩)
+        exact ⟨I,mem_filter.mpr ⟨hI,⟨f,hfD,(thru I hI).1,j,a,ha,hd⟩,
+          Or.inl ⟨_,_,irreducible_cut hirr hd,(thru I hI).1,(thru I hI).2,
+          divisor_caps pn pc (hD.factors f hfD).2.1,Or.inr ⟨i,incl i (List.mem_cons_self ..),P1_7_4_1_2.proof s (later i) hc j a⟩⟩⟩,hon⟩)
     refine ⟨(discard, fun j => factorMass (D \ T) j) :: cs,
       Split.cons i is _ _ (fun j => factorMass T j) discard cs ?_ hTret hDiscardGeom ?_ hSplit,
-      ⟨hTrace,trace_mono hT _ _ trace⟩, ?_, ?_⟩
+      ⟨fun I h => (hTrace I h).1,trace_mono hT _ _ trace⟩, ?_, ?_, ?_⟩
     · intro j
       exact Finset.sum_sdiff hT
     · intro k
       exact (hDiscardCap k).trans (tariff_sum s k (D \ T)).le
+    · intro I h
+      exact (mem_union.mp h).elim (fun hi => (hTrace I hi).2) (fun hi => lift I hi)
     · intro k old
       let w := fun j => max (old j) (introWeight s k j)
       let newCap := fun j => min (cap j) (degreeVector s j / (r+1))
@@ -246,6 +324,7 @@ theorem sections_traced {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     ∃ (A : Finset Jet) (total : Fin 3 → ℕ) (cs : List ClassCover),
       IntroFactors ((R.slot (helperIdx 0)).out.free 0) A ∧
       Traces (fun i => (R.slot (helperIdx i)).out.free i) A introIndices cs ∧
+      (∀ I ∈ unionAll cs, Lift88 prof I) ∧
       (∀ j, total j ≤ degreeVector (freeShape 0) j) ∧
       Split (prof.movingShape 0) introIndices total cs ∧ Fits (unionAll cs) prof.initialCap ∧
       ∃ content : Seeds, content≠0 ∧ content.totalDegree≤(freeShape 0).U ∧
@@ -253,10 +332,12 @@ theorem sections_traced {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
         ∃ J∈unionAll cs,OnMark R.family J γ := by
   obtain ⟨a⟩ := strip (((R.slot (helperIdx 0)).out).free_ne 0) (((R.slot (helperIdx 0)).out).free_caps 0) (R.fixedFree 0)
   obtain ⟨A,hA,hcap,hroot⟩ := initial_factors a
-  obtain ⟨cs,split,trace,fit,cover⟩ := intro_traced prof (R.valid.moving_ode_guard 0) (pow_ne_zero _ ((R.slot (helperIdx 0)).out).helper_ne)
+  obtain ⟨cs,split,trace,lift,fit,cover⟩ := intro_traced prof (R.valid.moving_ode_guard 0) (pow_ne_zero _ ((R.slot (helperIdx 0)).out).helper_ne)
     (((R.slot (helperIdx 0)).out).no_moving 0) (((R.slot (helperIdx 0)).out).moving_caps 0) (fun i => ((R.slot (helperIdx i)).out).free i)
-    (fun i=>⟨((R.slot (helperIdx i)).out).free_ne i,((R.slot (helperIdx i)).out).free_caps i⟩) introIndices A _ hA hcap
-  refine ⟨A,_,cs,hA,trace,hcap,split,?_,a.content,a.content_ne,a.content_le,?_⟩
+    (fun i=>⟨((R.slot (helperIdx i)).out).free_ne i,((R.slot (helperIdx i)).out).free_caps i⟩)
+    (((R.slot (helperIdx 0)).out).free_ne 0) (((R.slot (helperIdx 0)).out).free_caps 0)
+    introIndices (fun _ m=>m) A _ hA hcap (Or.inl (by decide))
+  refine ⟨A,_,cs,hA,trace,lift,hcap,split,?_,a.content,a.content_ne,a.content_le,?_⟩
   · intro k
     simpa only [Profile.initialCap,weightedDegree,zero_mul,Finset.sum_const_zero,Nat.add_zero] using fit k (fun _=>0)
   · intro γ hγ

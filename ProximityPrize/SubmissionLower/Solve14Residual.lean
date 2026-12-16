@@ -198,7 +198,7 @@ theorem pay_residual {hb:2 ≤ b} {hj:3 ≤ j}
   generalize he: (contactOrder87:ℕ) = m at hh
   have h:=bound m hh
   rw [← he] at h
-  rcases contactOrder87_cases with h87 | h87 <;> rw [h87] at h <;> norm_num only [Nat.cast_ofNat] at h <;> linarith only [h]
+  rcases contactOrder87_cases with h87 | h87 | h87 | h87 | h87 <;> rw [h87] at h <;> norm_num only [Nat.cast_ofNat] at h <;> linarith only [h]
 
 end
 end Koala6979.Solve14
