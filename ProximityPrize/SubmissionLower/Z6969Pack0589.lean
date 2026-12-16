@@ -350,7 +350,7 @@ open scoped Classical Differential
 set_option maxRecDepth 9000
 set_option maxHeartbeats 1600000
 
-theorem bounded {u del} {M:P1.ModelAt 34105 u del} {Γ:Finset K} (F:P1.FamilyAt 179555 M Γ)
+theorem bounded {u del} {M:P1.ModelAt 34163 u del} {Γ:Finset K} (F:P1.FamilyAt 179526 M Γ)
     (hi:M.overhead.toNat≤2823) (paid:Finset K) (A B:Finset Surface) (mainGeo:∀q∈A,Parent q) (rescueGeo:∀q∈B,Parent q)
     (mainSources rescueSources:Finset (Ideal Ambient)) (ma:∀Q∈mainSources,Active Q) (ra:∀Q∈rescueSources,Active Q)
     (mo:∀q∈A,∃Q∈mainSources,q.asIdeal=Q.comap toJet) (ro:∀q∈B,∃Q∈rescueSources,q.asIdeal=Q.comap toJet)
@@ -360,7 +360,7 @@ theorem bounded {u del} {M:P1.ModelAt 34105 u del} {Γ:Finset K} (F:P1.FamilyAt 
     (sizeM:mass mainSources 1≤m.seedMass) (sizeR:mass rescueSources 1≤r.seedMass)
     {G:Pade.Row SeedField} (N:Native G) (gp:G.primitive) (nonlinear:2≤G.graphDegree)
     {degree U limit:ℕ} (pos:0<U) (dp:0<degree) (phys:131071+M.overhead≤(degree:ℤ))
-    (gap:degree<179555) (tame:degree<p) (width:∀ j i,((N.poly.coeff j).coeff i).totalDegree≤U)
+    (gap:degree<179526) (tame:degree<p) (width:∀ j i,((N.poly.coeff j).coeff i).totalDegree≤U)
     (cover:∀ z∈Γ,z∈paid ∨ (∃q∈A,∀P∈q.asIdeal,jetAt P (M.label z) (F.scalar z)=0) ∨
       ((evaluate (label (M.label z)) (atX (F.scalar z)) (den N)*atX (F.scalar z).derivative=
         evaluate (label (M.label z)) (atX (F.scalar z)) (rhs N)) ∧
@@ -402,7 +402,7 @@ theorem bounded {u del} {M:P1.ModelAt 34105 u del} {Γ:Finset K} (F:P1.FamilyAt 
     (surviving:=S.card) card_le_card_sdiff_add_card _ count mainSeed (wcap.trans rescueSeed) fair
   omega
 
-theorem small {u del} {M:P1.ModelAt 34105 u del} {Γ:Finset K} (F:P1.FamilyAt 179555 M Γ)
+theorem small {u del} {M:P1.ModelAt 34163 u del} {Γ:Finset K} (F:P1.FamilyAt 179526 M Γ)
     (hi:M.overhead.toNat≤2823) (paid:Finset K) (A B:Finset Surface) (mainGeo:∀q∈A,Parent q) (rescueGeo:∀q∈B,Parent q)
     (mainSources rescueSources:Finset (Ideal Ambient)) (ma:∀Q∈mainSources,Active Q) (ra:∀Q∈rescueSources,Active Q)
     (mo:∀q∈A,∃Q∈mainSources,q.asIdeal=Q.comap toJet) (ro:∀q∈B,∃Q∈rescueSources,q.asIdeal=Q.comap toJet)
@@ -412,7 +412,7 @@ theorem small {u del} {M:P1.ModelAt 34105 u del} {Γ:Finset K} (F:P1.FamilyAt 17
     (sizeM:mass mainSources 1≤m.seedMass) (sizeR:mass rescueSources 1≤r.seedMass)
     {G:Pade.Row SeedField} (N:Native G) (gp:G.primitive) (nonlinear:2≤G.graphDegree)
     {degree U limit:ℕ} (pos:0<U) (dp:0<degree) (phys:131071+M.overhead≤(degree:ℤ))
-    (gap:degree<179555) (tame:degree<p) (width:∀ j i,((N.poly.coeff j).coeff i).totalDegree≤U)
+    (gap:degree<179526) (tame:degree<p) (width:∀ j i,((N.poly.coeff j).coeff i).totalDegree≤U)
     (cover:∀ z∈Γ,z∈paid ∨ (∃q∈A,∀P∈q.asIdeal,jetAt P (M.label z) (F.scalar z)=0) ∨
       ((evaluate (label (M.label z)) (atX (F.scalar z)) (den N)*atX (F.scalar z).derivative=
         evaluate (label (M.label z)) (atX (F.scalar z)) (rhs N)) ∧
@@ -463,7 +463,7 @@ theorem compensate (w c n v : ℕ) (cap : n ≤ v) :
 theorem graph_exit {u del} {M : Model u del} {Γ T : Finset K}
     (F : Family M Γ) (sub : T⊆Γ) {G : Jet} (prime : Prime G) (slope : G.natDegree=1)
     {a U d : ℕ} (low : 2≤K1_14_2_2_2_1.jetDegree G) (hp : 0<U) (caps : RowCaps G (graphShape a U))
-    (physical : 131071+M.overhead≤(d:ℤ)) (dp : 0<d) (gap : d<179555) (tame : d<p)
+    (physical : 131071+M.overhead≤(d:ℤ)) (dp : 0<d) (gap : d<179526) (tame : d<p)
     {S : Finset Surface} (geo : ∀q∈S,Parent q)
     (src : Finset (Ideal Ambient)) (active : ∀J∈src,Active J)
     (origin : ∀q∈S,∃J∈src,q.asIdeal=J.comap toJet)
@@ -485,7 +485,7 @@ theorem graph_exit {u del} {M : Model u del} {Γ T : Finset K}
     by_cases hz : (G.coeff j).coeff i = 0
     · simp [hz]
     · exact (caps j i hz).2.2
-  have fit : 179555≤Fintype.card I := by
+  have fit : 179526≤Fintype.card I := by
     rw [show Fintype.card I=262144 from Fintype.card_fin (2^18)]
     decide
   have counted := NativeSurfaceCount.regular_equation F sub proj.primitive.ne_zero
@@ -500,7 +500,7 @@ theorem graph_exit {u del} {M : Model u del} {Γ T : Finset K}
       NativeLostCurve.seed,NativeSurfaceCount.label] using reg γ mem)
   have rounded := NativeSurfaceCount.round_price (bad:=0) (marks:=T.card) (g:=f.natDegree)
     (v:=K1_14_4.seedDegree f) (r:=H.graphDegree-1) (u:=U) (n:=Fintype.card I)
-    (a:=179555) (d:=d) (by simpa using counted)
+    (a:=179526) (d:=d) (by simpa using counted)
   simp only [Nat.zero_add] at rounded
   change T.card≤f.natDegree*JointRouted.seedWeight d U^2+
     2*K1_14_4.seedDegree f*JointRouted.seedWeight d U*JointRouted.ordWeight d (H.graphDegree-1) at rounded
@@ -653,7 +653,7 @@ structure Packet {u del} {M : Model u del} {Γ} (F : Family M Γ)
   projected : Equation
   project : JointProjection.Product parents projected
   geo : ∀ q∈parents,Parent q
-  terminal : ∀ q∈parents,TerminalBanks.Pass Crt (word M) 179555 Research6969.SpreadCatalogue.shape q
+  terminal : ∀ q∈parents,TerminalBanks.Pass Crt (word M) 179526 Research6969.SpreadCatalogue.shape q
   degree_cap : projected.natDegree ≤ e
   seed_cap : K1_14_4.seedDegree projected ≤ v
   bill : paid.card+ord*projected.natDegree+seed*K1_14_4.seedDegree projected≤fee
@@ -702,7 +702,7 @@ theorem settle {u del} {M : Model u del} {Γ} (F : Family M Γ)
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G) (prime : Prime G)
     (slope : G.natDegree = 1) (seeded : UsesSeed G) (caps : RowCaps G rescue.primeShape)
     (known : PrefixRows.Common (evaluated Crt (word M) outer.shape
-      (HelperSource.cutoffCount outer.shape 179555 M.overhead.toNat 10-1)) G)
+      (HelperSource.cutoffCount outer.shape 179526 M.overhead.toNat 10-1)) G)
     (nonlinear : 2 ≤ jetDegree G)
     (mainDegree : a ≤ jetDegree G) (mainSeed : low ≤ seedDegree G)
     (mainFloor : floor ≤ RawPhysicalDegree.weight (131071-M.overhead.toNat)

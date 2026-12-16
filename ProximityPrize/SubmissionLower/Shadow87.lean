@@ -21,32 +21,30 @@ private theorem coarse (f:GenericRow) :
   simp only [Finsupp.weight_apply,Finsupp.sum]
   exact Finset.sum_le_sum fun i _ => by cases i <;> simp [jetWeight]
 
-private theorem join (f q:GenericRow) (hf:Irreducible f) (hn:q≠0)
-    (hl:7 ≤ f.totalDegree) (hb:f.totalDegree ≤ 52) (hj:f.weightedTotalDegree iv ≤ 12)
-    (ht:0 < sd f) (qh:q.totalDegree ≤ 6) (qj:q.weightedTotalDegree iv ≤ 15) (qt:sd q ≤ 3) :
-    res f q ≠ 0 ∧ (res f q).totalDegree ≤ 180 ∧
-    (res f q).weightedTotalDegree Fin.val ≤ 60 := by
-  have hrel : IsRelPrime f q := by
-    refine hf.isRelPrime_iff_not_dvd.mpr fun hd => ?_
-    have h := weightedTotalDegree_le_of_dvd 1 hd hn
-    rw [weightedTotalDegree_one,weightedTotalDegree_one] at h
-    omega
-  have hz : sd f ≤ 4 := by have := iv_top f;omega
-  refine ⟨Elim.actual_resultant_ne_zero hf ht hrel,?_,index_bound hj qj qt⟩
-  rw [← weightedTotalDegree_one]
-  exact (Elim.weighted_resultant_le 1 f q (sd f) (sd q)).trans
-    (Nat.add_le_add (Nat.mul_le_mul qt ((coarse f).trans hb)) (Nat.mul_le_mul hz ((coarse q).trans qh)))
+private theorem join (f q:GenericRow) (hf:Irreducible f)
+    (cap:8*f.totalDegree+20*sd f≤364) (hj:f.weightedTotalDegree iv ≤ 12)
+    (ht:0 < sd f) (qh:q.totalDegree ≤ 20) (qj:q.weightedTotalDegree iv ≤ 40) (qt:sd q ≤ 8)
+    (hp:¬f∣q) (tiny : f.weightedTotalDegree iv ≤11 ∨ q.weightedTotalDegree iv ≤25 ∧ sd q≤5):
+    res f q ≠ 0 ∧ (res f q).totalDegree ≤ 364 ∧
+    (res f q).weightedTotalDegree Fin.val ≤ 136 := by
+  refine ⟨Elim.actual_resultant_ne_zero hf ht (hf.isRelPrime_iff_not_dvd.mpr hp),?_,index_bound hj qj qt tiny⟩
+  rw [←weightedTotalDegree_one]
+  refine (Elim.weighted_resultant_le 1 f q (sd f) (sd q)).trans ?_
+  refine (Nat.add_le_add (Nat.mul_le_mul qt (coarse f)) (Nat.mul_le_mul_left _ ((coarse q).trans qh))).trans ?_
+  omega
 
 /-- For each large irreducible head, the moving graph forces a separate
 equation in just the lower three coordinates. -/
-theorem shadow (g:Four) (hg:Irreducible g) (gl:7 ≤ g.totalDegree) (gb:g.totalDegree ≤ 52)
+theorem shadow {n:ℕ} (lim:n≤10) (g:Four) (hg:Irreducible g) (gl:2*n+1 ≤ g.totalDegree) (gb:8*g.totalDegree+20*g.degreeOf 3≤364)
+    (tiny:g.weightedTotalDegree Fin.val≤11 ∨ g.totalDegree≤12) (big:4<g.totalDegree)
     (gj:g.weightedTotalDegree Fin.val ≤ 12) (gt:0 < g.degreeOf 3)
     (f:GenericRow) (hf:Irreducible f) (hn:0 < f.degreeOf (some 2))
-    (hb:jetTotal f = 1) (hj:jetIndex f ≤ 2) (hu:0 < seedDegree f) (hu':seedDegree f ≤ 3) :
-    ∃ Q:Lower, Q ≠ 0 ∧ Q.totalDegree ≤ 180 ∧ Q.weightedTotalDegree Fin.val ≤ 60 ∧
+    (hb:jetTotal f * seedDegree f ≤ n ∨ (jetTotal f≤2 ∧ seedDegree f=5))
+    (fs:n≤5 → seedDegree f≤5) (hj:jetIndex f ≤ 2) (hu:0 < seedDegree f) (hu':seedDegree f ≤ 8) :
+    ∃ Q:Lower, Q ≠ 0 ∧ Q.totalDegree ≤ 364 ∧ Q.weightedTotalDegree Fin.val ≤ 136 ∧
       ∀ (z:Geom) (S:Polynomial Geom), Read g S →
         eval (atPoint (inclConst z) (trajectory S)) f = 0 → eval (trajectory S) Q = 0 := by
-  obtain ⟨q,hq,qb,qj,qt,hh⟩ := curve f hf hn hb hj hu hu'
+  obtain ⟨q,_,qb,qj,qt,qs,avoid,hh⟩ := curve f hf hn hb lim fs hj hu hu'
   let e : Fin 4 ≃ SeedVar := finSuccEquivLast
   let G := rename e g
   have Gi : Irreducible G := (MulEquiv.irreducible_iff (renameEquiv GenericX e)).mpr hg
@@ -58,15 +56,19 @@ theorem shadow (g:Four) (hg:Irreducible g) (gl:7 ≤ g.totalDegree) (gb:g.totalD
     rw [weightedTotalDegree_rename_of_injective e.injective]
     congr 1
     funext i; fin_cases i <;> rfl
-  have Gt : 0 < sd G := by
-    have H := degreeOf_rename_of_injective (p:=g) e.injective 3
-    rw [show e 3 = none by rfl] at H
-    exact gt.trans_eq H.symm
-  obtain ⟨ne,b,j⟩ := join G q Gi hq (gl.trans_eq Ge.symm) (Ge.trans_le gb)
-    (Gj.trans_le gj) Gt qb qj qt
+  have Gt : sd G = g.degreeOf 3 := degreeOf_rename_of_injective (p:=g) e.injective 3
+  have hz:=iv_top G
+  have Gp:0<sd G:=gt.trans_eq Gt.symm
+  have hm:sd G≤4:=by omega
+  have hp:=avoid G Gi Gp hm (by omega) (by omega)
+  have st : G.weightedTotalDegree iv ≤ 11 ∨ q.weightedTotalDegree iv ≤ 25 ∧ sd q ≤ 5:=by
+    rcases tiny with h|h
+    · exact Or.inl (by omega)
+    · exact Or.inr (qs (by omega))
+  obtain ⟨ne,b,j⟩ := join G q Gi (by omega) (Gj.trans_le gj) Gp qb qj qt hp st
   refine ⟨res G q,ne,b,j,?_⟩
   intro z S hS H
-  refine Elim.actual_resultant_vanishes (z:=inclX (Polynomial.hasseDeriv 3 S)) Gt ?_ (hh z S H)
+  refine Elim.actual_resultant_vanishes (z:=inclX (Polynomial.hasseDeriv 3 S)) Gp ?_ (hh z S H)
   unfold G
   rw [eval_rename]
   have eq : v3 S ∘ e = fun i => inclX (jet S i) := by

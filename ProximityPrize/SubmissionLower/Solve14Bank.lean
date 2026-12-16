@@ -60,10 +60,10 @@ structure Pair (Γ E:Labels) (s:Scalar) where
   h:Three
   nr:r ≠ 0
   nh:h ≠ 0
-  rb:r.totalDegree ≤ 194503300
-  rj:idx r ≤ 65780000
-  hb:h.totalDegree ≤ 346
-  hj:idx h ≤ 104
+  rb:r.totalDegree ≤ 168211177
+  rj:idx r ≤ 56879000
+  hb:h.totalDegree ≤ 452
+  hj:idx h ≤ 160
   contact: ∀ a ∈ Γ \ E,h ∉ mark3 (extend (s a)) → r ∈ mark3 (extend (s a)) ^ contactOrder87
 
 def Pair.u (A:Pair Γ E s):=Proof04.lowerProduct A.r A.h
@@ -73,10 +73,10 @@ theorem Pair.sharp_index (A:Pair Γ E s):idx A.u ≤ 141162598:=by
   exact (MvPolynomial.weightedTotalDegree_mul_le Fin.val _ _).trans
     ((Nat.add_le_add A.rj
       ((MvPolynomial.weightedTotalDegree_pow_le Fin.val A.h contactOrder87).trans
-        (Nat.mul_le_mul_left contactOrder87 A.hj))).trans (by rcases contactOrder87_cases with h87 | h87 <;> rw [h87] <;> decide))
+        (Nat.mul_le_mul_left contactOrder87 A.hj))).trans (by rcases contactOrder87_cases with h87 | h87 | h87 | h87 | h87 <;> rw [h87] <;> decide))
 
 theorem Pair.sizes (A:Pair Γ E s) :
-    A.u ≠ 0 ∧ A.u.totalDegree ≤ 199154924 ∧ idx A.u ≤ 67178178:=
+    A.u ≠ 0 ∧ A.u.totalDegree ≤ 173906377 ∧ idx A.u ≤ 58895002:=
   Proof04.lower_product_bounds A.nr A.nh A.rb A.rj A.hb A.hj
 
 theorem Pair.order (A:Pair Γ E s) {a:K} (ha:a ∈ Γ \ E) :
@@ -90,8 +90,16 @@ def lifted (F:Row 4):=rowMap (liftRow F)
 def derived (F:Row 4):=rowMap (totalDeriv F)
 def openCoord (F:Row 4):=lifted (slope F)
 def graph (F:Row 4):=locus (lifted F) (derived F) (openCoord F)
-def sectionOf (F:Row 4) (u:Three):=
-  sectionIdeal (lifted F) (derived F) (openCoord F) (up (up u))
+/-- Both forms use the same graph and the same open set. The cost is
+    certified by the degree bounds in the geometry argument. -/
+structure SectionData where
+  eqn : Five
+  cost : ℕ → ℕ → ℝ
+
+def original (u : Three) : SectionData := ⟨up (up u), Proof04.R₀⟩
+
+def sectionOf (F:Row 4) (u:Solve14.SectionData):=
+  sectionIdeal (lifted F) (derived F) (openCoord F) (u.eqn)
 def point (s:Scalar) (a:K):=mark5 (extend (s a))
 
 theorem lifted_mem (F:Row 4) (s:Scalar) (a:K) :
@@ -103,13 +111,13 @@ theorem lifted_mem (F:Row 4) (s:Scalar) (a:K) :
 /-- Both the mark and the chosen prime lie on the separant open.
 The mark order concerns the lower product and remains separate from
 the cycle weight of the displayed minimal prime. -/
-def Through (s:Scalar) (F:Row 4) (u:Three) (a:K):Prop:=
+def Through (s:Scalar) (F:Row 4) (u:Solve14.SectionData) (a:K):Prop:=
   graph F ≤ point s a ∧ openCoord F ∉ point s a ∧
-    up (up u) ∈ point s a ^ contactOrder87 ∧
+    u.eqn ∈ point s a ^ contactOrder87 ∧
     ∃ P ∈ (sectionOf F u).minimalPrimesFinset,P ≤ point s a
 
 theorem Pair.through_iff (A:Pair Γ E s) {F:Row 4} {a:K} (ha:a ∈ Γ \ E) :
-    Through s F A.u a ↔
+    Through s F (Solve14.original A.u) a ↔
       atJet F (extend (s a)) = 0 ∧ atJet (slope F) (extend (s a)) ≠ 0:=by
   constructor
   · rintro ⟨hg,hd,_⟩
@@ -123,7 +131,7 @@ theorem Pair.through_iff (A:Pair Γ E s) {F:Row 4} {a:K} (ha:a ∈ Γ \ E) :
   ·
     unfold point sectionOf openCoord lifted derived
     have ho:=A.order ha
-    have hn:1 ≤ (contactOrder87:ℕ):=by rcases contactOrder87_cases with h87 | h87 <;> omega
+    have hn:1 ≤ (contactOrder87:ℕ):=by rcases contactOrder87_cases with h87 | h87 | h87 | h87 | h87 <;> omega
     generalize (contactOrder87:ℕ) = n at ho hn ⊢
     exact Proof04.marked_section hn hf hs ho
   rw [pairIdeal,sup_le_iff,Ideal.span_singleton_le_iff_mem,Ideal.span_singleton_le_iff_mem]
@@ -133,16 +141,21 @@ theorem Pair.through_iff (A:Pair Γ E s) {F:Row 4} {a:K} (ha:a ∈ Γ \ E) :
 
 /-- The filtration bounds include the full graph and lower divisor
 before passing to the sums of local lengths. -/
-structure Geometry (F:Row 4) (u:Three) {b j:ℕ} (hb:2 ≤ b) (hj:3 ≤ j):Prop where
-  sizes:Proof04.MixedSizes (lifted F) (derived F) (openCoord F) (up (up u)) hb hj
+structure SectionFacts (F : Row 4) (u : SectionData) : Prop where
+  prime : (graph F).IsPrime
+  graphHeight : (graph F).height = 2
+  sectionPrimes : ∀ P ∈ (sectionOf F u).minimalPrimesFinset, P.height = 3
+
+structure Geometry (F:Row 4) (u:Solve14.SectionData) {b j:ℕ} (hb:2 ≤ b) (hj:3 ≤ j):Prop where
+  sizes:SectionFacts F u
   graphUpper:Upper (chartSlices GenericField hb hj) (graph F) 3 (Proof04.Z b j)
-  lowerUpper:Upper (chartSlices GenericField hb hj) (sectionOf F u) 2 (contactOrder87 * Proof04.R₀ b j)
+  lowerUpper:Upper (chartSlices GenericField hb hj) (sectionOf F u) 2 (contactOrder87 * u.cost b j)
 
 theorem Pair.geometry (A:Pair Γ E s) {F:Row 4} {q:Four}
     (hf:Irreducible F) (ht:0 < F.degreeOf 3)
     (hq:q ≠ 0) (hdvd:rowMap F ∣ q) (hbox:Part27.Fits 32160 13920 4320 q)
     (hb:2 ≤ deg (rowMap F)) (hj:3 ≤ idx (rowMap F)) :
-    Geometry F A.u hb hj:=by
+    Geometry F (Solve14.original A.u) hb hj:=by
   have ht' :0 < (rowMap F).degreeOf 3:=by rw [Proof04.rowMap_deg]; exact ht
   obtain ⟨_,hj',hcap,_,hp⟩:=Proof04.factor_range ht' hq hdvd hbox
   rw [Proof04.rowMap_deg] at hp
@@ -160,14 +173,15 @@ theorem Pair.geometry (A:Pair Γ E s) {F:Row 4} {q:Four}
     exact ht'.not_ge h
   have h:=Proof04.graph_triple_upper hb hj hj' (by omega) prime slope' proper
     (five.mem_box.mpr (Proof04.deg_five _).le) flow (Proof04.lower_box hb' hi)
-  refine ⟨Proof04.physical_sizes hf ht hb hq hdvd hbox hn hb' hi,?_,?_⟩
+  have old := Proof04.physical_sizes hf ht hb hq hdvd hbox hn hb' hi
+  refine ⟨⟨old.prime,old.graphHeight,fun P hP => (old.sectionPrimes P hP).1⟩,?_,?_⟩
   · unfold graph openCoord lifted derived
     rw [Proof04.rowMap_lift,Proof04.rowMap_lift,Proof04.flow_eq]
     exact (Proof04.graph_pair prime slope' hb hj flow).2
   · unfold sectionOf openCoord lifted derived
     rw [Proof04.rowMap_lift,Proof04.rowMap_lift,Proof04.flow_eq]
     intro a ha
-    exact (h a ha).trans_eq (by unfold Proof04.R₀; rcases contactOrder87_cases with h87 | h87 <;> rw [h87] <;> norm_num <;> ring)
+    exact (h a ha).trans_eq (by simp only [original,Proof04.R₀]; rcases contactOrder87_cases with h87 | h87 | h87 | h87 | h87 <;> rw [h87] <;> norm_num <;> ring)
 
 end
 end Koala6979.Solve14

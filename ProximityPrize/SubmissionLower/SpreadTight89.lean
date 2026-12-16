@@ -13,13 +13,13 @@ open scoped Classical
 noncomputable section
 
 
-theorem tighten89 {e a c:ℕ} (parents:Finset Surface)
+theorem tighten90 {e a c k:ℕ} (minK:a≤k) (parents:Finset Surface)
     (nonempty:parents.Nonempty) (geo:∀ q∈parents,Parent q)
     {f:Equation} (prod:ProjectedProduct parents f) (deg:e≤f.natDegree) (gap:c≤e)
-    (cases:∀ z:ℕ,a<z → z≤c → Blocked parents e a z)
+    (cases:∀ z:ℕ,k<z → z≤c → Blocked parents e a z)
     (G:Pade.Row SeedField) (gp:G.primitive) (grade:G.graphDegree=a)
     (coarse:Pade.Controls (G.map (algebraMap SeedField Pade.Native.Sep)) (Pade.Native.sheets parents) c) :
-    Pade.Controls (G.map (algebraMap SeedField Pade.Native.Sep)) (Pade.Native.sheets parents) a := by
+    Pade.Controls (G.map (algebraMap SeedField Pade.Native.Sep)) (Pade.Native.sheets parents) k := by
   classical
   intro B w bad
   have bsize := coarse B w bad

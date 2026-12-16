@@ -45,7 +45,7 @@ theorem merge_packet_s2 {u del} {M : Model u del} {Γ T : Finset K} (F : Family 
       (∀ J ∈ JMain, Module.Finite SeedField (AxisQuotient ax J)) ∧
       ∑ J ∈ JMain, axisLength ax J ≤ widCap / 2)
     (hgeoMain : ∀ q ∈ SMain, Parent q)
-    (htermMain : ∀ q ∈ SMain, TerminalBanks.Pass Crt (word M) 179555 env q)
+    (htermMain : ∀ q ∈ SMain, TerminalBanks.Pass Crt (word M) 179526 env q)
     (horgMain : ∀ q ∈ SMain, ∃ J ∈ JMain, q.asIdeal = J.comap toJet)
     (hcovMain : ∀ z ∈ Γ, z ∉ T → z ∈ paidMain ∨ ∃ q ∈ SMain, OnSurface F q z)
     (P : NormalPiece F Crt env T fP eP vP) :

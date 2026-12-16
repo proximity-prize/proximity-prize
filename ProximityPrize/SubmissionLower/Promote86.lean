@@ -13,9 +13,14 @@ open Koala6984 Koala6984.Shift
 open scoped Polynomial BigOperators
 noncomputable section
 
-def credit (J a : ℕ) := a+3*min J a/4-J
-def gain (v q J s:ℕ) := credit J (q+v-(J+s))
-def delta (J T q:ℕ) := 3*min J q/4+min J (T-q)-J
+def offset90 (q:ℕ) : ℕ := if q≤1300 then 0 else if q≤1840 then 200 else 400
+theorem offset90_mono : Monotone offset90 := by
+  intro i j h
+  unfold offset90
+  split_ifs <;> omega
+def credit (_J q a:ℕ) := a-offset90 q
+def gain (v q J s:ℕ) := credit J q (q+v-(J+s))
+def delta (J T q:ℕ) := min J (T-q)-offset90 q
 def surplus {a:Shape} (T:ℕ) {q:ℕ} (x:JetCoeff a q) :=
   x.1.val - (weight (exponent a q x.2)+count a T q)
 def initial (a:Shape) (_T q:ℕ) (x:JetCoeff a q) :=
@@ -28,19 +33,17 @@ abbrev More (a:Shape) (T q z:ℕ) := Σ x:JetCoeff a q, Fin (Req a T q z x)
 
 def Entitled (a:Shape) (T q z l:ℕ) (x:JetCoeff a q) : Prop :=
   l ≤ q ∧ (l = 0 ∨ (z = 0 ∧
-    l ≤ credit a.j (T+weight (exponent a q x.2)-(a.j+x.1.val))))
+    l ≤ credit a.j q (T+weight (exponent a q x.2)-(a.j+x.1.val))))
 
 private theorem expense {l T q J w ix f j:ℕ}
     (ht:w+(T-q-J) ≤ ix) (hf:f+j≤J)
-    (hg:l≤credit J (T+w-(J+ix))) :
+    (hg:l≤credit J q (T+w-(J+ix))) :
     l≤q-f-j+(delta J T q-(ix-(w+(T-q-J)))-(J-(f+j))) := by
   let a:=T+w-(J+ix)
   have ha:a ≤ q := by unfold a;omega
-  have hh : min J a ≤ min J q := min_le_min le_rfl ha
-  change l ≤ credit J a at hg
+  change l ≤ credit J q a at hg
   unfold credit at hg
   unfold delta
-  have hm : 3*min J a/4 ≤ 3*min J q/4 := Nat.div_le_div_right (Nat.mul_le_mul_left 3 hh)
   unfold a at *
   omega
 
@@ -124,7 +127,11 @@ theorem residual {a : Shape} {α : Geom} {N D : Polynomial Geom} {T C z l : ℕ}
           unfold d
           omega
         have hprev:=ih q' (show q'.val < q.val from by simp [q'];omega) (ix,s')
-          (by simp only [hw']; exact hg)
+          (by
+            simp only [hw']
+            unfold credit at hg ⊢
+            have := offset90_mono (show q'.val≤q.val by simp only [q'];omega)
+            omega)
         rw [Shift.as_eqn,hk'] at hprev
         rw [show C+(a.b-s.1.val-s.2.val)+d=C+a.b by unfold d;omega]
         exact Koala6986.Lift.lower hD1 (min_le_left ..) (by omega) hprev

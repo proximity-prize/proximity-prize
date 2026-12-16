@@ -69,34 +69,34 @@ theorem shrunk (i : Fin 2) (bank : P1_7.Bank) (reserve deg wt sd otherWt lo0 hi0
     (ends : List ℕ) {x y : ℕ} (xy : x ≤ y) (yu : y ≤ bank.shape.U) (hc : y ≤ side bank.shape.U)
     (hr : P3_7_1.BankOK bank) (hJ : bank.shape.J < 131071 - hi0) (hU : bank.shape.U < p)
     (hloPos : 0 < lo0) (hhiMax : hi0 ≤ 131070) (hres : 2 * reserve ≤ bank.shape.B)
-    (hw : WidthGuard bank 179555 lo0 reserve)
+    (hw : WidthGuard bank 179526 lo0 reserve)
     (hcov : Cover (Check ⟨bank, reserve, deg + 1, 2, wt + otherWt, sd + 1⟩ x y) hi0 lo0 ends)
     {h : ℕ} (lo : lo0 ≤ h) (hi : h ≤ hi0)
     {D : PoleData h} (Crt : CRTLift D) (word : I → L)
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G)
-    (rawcom : Common (KoalaRect.rectEvaluated Crt word bank.shape (cutoffCount bank.shape 179555 h reserve - 1)
+    (rawcom : Common (KoalaRect.rectEvaluated Crt word bank.shape (cutoffCount bank.shape 179526 h reserve - 1)
         (auxBox bank.shape.U)) G)
     (jd : deg ≤ jetDegree G)
     (wd : wt ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw)
     (ud : sd ≤ seedDegree G) (other : otherWt ≤ 131071 - h - 1) :
-    Common (KoalaRect.rectEvaluated Crt word bank.shape (cutoffCount bank.shape 179555 h reserve - 1)
+    Common (KoalaRect.rectEvaluated Crt word bank.shape (cutoffCount bank.shape 179526 h reserve - 1)
         (byAxis i x y)) G ∧
-    (∃ H ∈ KoalaRect.rectEvaluated Crt word bank.shape (cutoffCount bank.shape 179555 h reserve - 1)
+    (∃ H ∈ KoalaRect.rectEvaluated Crt word bank.shape (cutoffCount bank.shape 179526 h reserve - 1)
         (byAxis i x y), H ≠ 0) ∧
     (∀ Q₁ Q₂,
-      Common (KoalaRect.rectEvaluated Crt word bank.shape (cutoffCount bank.shape 179555 h reserve - 1)
+      Common (KoalaRect.rectEvaluated Crt word bank.shape (cutoffCount bank.shape 179526 h reserve - 1)
           (byAxis i x y)) Q₁ →
-      Common (KoalaRect.rectEvaluated Crt word bank.shape (cutoffCount bank.shape 179555 h reserve - 1)
+      Common (KoalaRect.rectEvaluated Crt word bank.shape (cutoffCount bank.shape 179526 h reserve - 1)
           (byAxis i x y)) Q₂ →
       IsRelPrime Q₁ Q₂ → False) := by
   obtain ⟨a, b, ha, hb, _, htri⟩ := covered hcov lo hi
   have hp : 0 < h := by omega
   have hl : h ≤ 131070 := by omega
-  have hwide := HelperSource.width_at_height bank 179555 lo0 h reserve lo (by omega) hres hw
-  have hnz : 0 < cutoffCount bank.shape 179555 h reserve := (Nat.zero_le _).trans_lt hwide
+  have hwide := HelperSource.width_at_height bank 179526 lo0 h reserve lo (by omega) hres hw
+  have hnz : 0 < cutoffCount bank.shape 179526 h reserve := (Nat.zero_le _).trans_lt hwide
   let req : Request := ⟨bank, reserve, deg+1, 2, wt+otherWt, sd+1⟩
   have hm := positive req x y hp ha hb (hJ.trans_le (by omega)) (by decide : 0 < (2:ℕ)) htri
-  have hcom : Common (KoalaRect.rectEvaluated Crt word bank.shape (cutoffCount bank.shape 179555 h reserve - 1)
+  have hcom : Common (KoalaRect.rectEvaluated Crt word bank.shape (cutoffCount bank.shape 179526 h reserve - 1)
         (byAxis i x y)) G :=
     ⟨rawcom.1,rawcom.2.1,rawcom.2.2.1,fun Q hQ => rawcom.2.2.2 Q (sub_axis Crt word i xy hc hQ)⟩
   refine ⟨hcom, ?_, ?_⟩

@@ -18,8 +18,8 @@ open K1_14 (L liftPoly)
 open K1_14_1 (PoleData CRTLift MarkResidues nodeL)
 open scoped Polynomial
 
-abbrev Model (u : P1.Words) (deleted : Finset I) := P1.ModelAt 34105 u deleted
-abbrev Family {u deleted} (M : Model u deleted) (Γ : Finset K) := P1.FamilyAt 179555 M Γ
+abbrev Model (u : P1.Words) (deleted : Finset I) := P1.ModelAt 34163 u deleted
+abbrev Family {u deleted} (M : Model u deleted) (Γ : Finset K) := P1.FamilyAt 179526 M Γ
 
 private def AdjacentChart {h A : ℕ} {u del} (M : P1.ModelAt h u del) {Γ} (F : P1.FamilyAt A M Γ)
     (H : Polynomial L) : Prop :=

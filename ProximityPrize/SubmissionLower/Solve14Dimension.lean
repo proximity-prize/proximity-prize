@@ -1,5 +1,4 @@
 import ProximityPrize.SubmissionLower.Solve14Middle
-
 /-!
 # Strict inclusion at the intermediate cuts
 
@@ -23,7 +22,7 @@ open P1 (K)
 open K1_13 (Row)
 open K1_13_6 (GenericField)
 open Part23 (RegularMod)
-variable {s:Scalar} {Δ:Labels} {F:Row 4} {u:Three}
+variable {s:Scalar} {Δ:Labels} {F:Row 4} {u:Solve14.SectionData}
   {b j:ℕ} {hb:2 ≤ b} {hj:3 ≤ j} {x y z:Five}
   {J P Q:Ideal Five} {a:K}
 

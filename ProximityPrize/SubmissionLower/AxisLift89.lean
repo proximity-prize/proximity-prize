@@ -65,7 +65,7 @@ theorem slope_one (an:A≠0) (B:Equation) : (slopePoly A B).natDegree=1 := by
 
 theorem checked_slope (geo:Parent q) (whole:ProjectedProduct {q} H)
     (N:Native G) (gp:G.primitive) (owner:N.poly∈q.asIdeal)
-    (hz:3400≤axisDegree H 1) :
+    (hz:2100≤axisDegree H 1) :
     ∃ A B:Equation,A≠0 ∧ slopePoly A B ∈ q.asIdeal ∧
        axis (slopePoly A B) 1 ≤ axisDegree H 1/2 := by
   let W:=H.natDegree + axisDegree H 0 + axisDegree H 1 +

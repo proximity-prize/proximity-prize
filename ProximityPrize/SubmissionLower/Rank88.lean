@@ -82,7 +82,7 @@ set_option maxSynthPendingDepth 10
 
 private theorem rankFallback (ctx:Context M F D) (nc:¬Cut88 R I test88)
     (act:Active I) (sys:System {I} base88)
-    (big:59238 < sectionDegree I 1 ∨ 264650 < sectionDegree I 2)
+    (big:66069 < sectionDegree I 1 ∨ 298181 < sectionDegree I 2)
     (ir:Irreducible f) (dvd:f∣free R 14) (us:UsesSeed f) (onf:toJet f∈I) :
     ∀ k,sectionDegree I k≤pairCap (ownShape f) rankBank.shape k := by
   apply single (by decide) act ir onf (own_J_le_B ir.ne_zero) (own_caps f)
@@ -95,7 +95,7 @@ private theorem rankFallback (ctx:Context M F D) (nc:¬Cut88 R I test88)
       intro j
       fin_cases j
       · exact low 0
-      · change 1≤77; decide
+      · change 1≤74; decide
       · exact (low 2).trans (by decide)
     exact ⟨Q,enlarge le ct,m,d⟩
   have b:=sys.single (by decide) (mem_singleton_self I) act ir onf (own_J_le_B ir.ne_zero) (own_caps f)
@@ -171,19 +171,19 @@ private theorem score {t:Shape} (act:Active I) (nd:¬dual I)
 
 theorem rank_bound (ctx:Context M F D) (fit:BaseFit88 prof) (nc:¬Cut88 R I test88)
     (act:Active I) (clean:R.Clean I) (nd:¬dual I) (lift:Lift88 prof I) :
-    sectionDegree I 1 ≤ 59238 ∧ sectionDegree I 2 ≤ 264650 := by
+    sectionDegree I 1 ≤ 68145 ∧ sectionDegree I 2 ≤ 306656 := by
   rcases lift.system fit with sys|low
-  · have step (big:59238 < sectionDegree I 1 ∨ 264650 < sectionDegree I 2) :=
+  · have step (big:68145 < sectionDegree I 1 ∨ 306656 < sectionDegree I 2) :=
       score (t:=rankBank.shape) act nd (free_nz R 14) (free_cap R 14) (free_seed_small 14)
         (R.fixedFree 14) (clean.1 14).1 (Cut88.freedom nc).1
-        (fun ir dvd us onf=>rankFallback ctx nc act sys big ir dvd us onf)
+        (fun ir dvd us onf=>rankFallback ctx nc act sys (big.imp (fun h => lt_trans (by decide : 66069 < 68145) h) (fun h => lt_trans (by decide : 298181 < 306656) h)) ir dvd us onf)
     constructor
     · by_contra! h
-      have h' : 9*sectionDegree I 1 ≤ 2*77*3462 :=
+      have h' : 9*sectionDegree I 1 ≤ 2*74*4144 :=
         step (Or.inl h) 1 1 (Or.inl ⟨rfl,rfl⟩) (by decide) (by decide) (by decide) (by decide)
       omega
     · by_contra! h
-      have h' : 9*sectionDegree I 2 ≤ 2*344*3462 :=
+      have h' : 9*sectionDegree I 2 ≤ 2*333*4144 :=
         step (Or.inr h) 2 0 (Or.inr ⟨rfl,rfl⟩) (by decide) (by decide) (by decide) (by decide)
       omega
   · exact ⟨(low 1).trans (by decide),(low 2).trans (by decide)⟩

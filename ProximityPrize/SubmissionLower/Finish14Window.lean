@@ -1,9 +1,10 @@
-import ProximityPrize.SubmissionLower.Height2415
+import ProximityPrize.SubmissionLower.Meter88
+import ProximityPrize.SubmissionLower.CompactCertified
 import ProximityPrize.SubmissionLower.Merge03Price
 import ProximityPrize.SubmissionLower.Port79_01
 
 /-!
-Two contact estimates cover all positive overheads through 2400.
+Five contact estimates cover all positive overheads through 2406.
 The pair and the message bound use the same family of scalar polynomials.
 -/
 set_option autoImplicit false
@@ -19,18 +20,17 @@ open scoped Classical Polynomial
 
 variable {u : Words} {D : Finset I} {Γ : Finset K}
 
-theorem priced (M : P1.ModelAt 34105 u D) (F : P1.FamilyAt 179555 M Γ)
-    (lo : 1 ≤ M.overhead) (hi : M.overhead ≤ 2400) :
-    Γ.card ≤ 274386548220733012 := by
-  obtain ⟨E,size,A⟩ := supply87 (Koala6980.Height2415.family_contact2415 M F lo hi)
-    (Koala6980.Height2415.family_contact87 M F lo hi)
+theorem priced (M : P1.ModelAt 34163 u D) (F : P1.FamilyAt 179526 M Γ)
+    (lo : 1 ≤ M.overhead) (hi : M.overhead ≤ 2406) :
+    Γ.card ≤ 274647642672309735 := by
+  obtain ⟨E,size,A⟩ := Koala6980.Height2415.supply2421 M F lo (by omega)
   have hm := Part19.messages_of_family M F hi
   obtain ⟨H,full⟩ := Join03.full_head M.word
-  have price := Merge03.price_pair hm A H full
-  have used : (Γ ∩ E).card ≤ 119200 := (Finset.card_le_card Finset.inter_subset_right).trans size
+  have price := Merge03.price_pair Proof07.Retained.all_orders88 hm A H full
+  have used : (Γ ∩ E).card ≤ 298000 := (Finset.card_le_card Finset.inter_subset_right).trans size
   omega
 
-theorem through2415 : Part01.WindowBound 1 2400 274386548220733012 :=
+theorem through2415 : Part01.WindowBound 1 2406 274647642672309735 :=
   fun _ _ M _ F lo hi => priced M F lo hi
 
 end

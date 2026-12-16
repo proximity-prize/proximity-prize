@@ -18,7 +18,7 @@ open scoped Polynomial Classical
   exact UniqueFactorizationMonoid.toNormalizedGCDMonoid Seeds
 
 theorem split89 (n : ℕ) {f : Equation} (pr : f.IsPrimitive)
-    (lo : 34 ≤ f.natDegree) (hi : f.natDegree ≤ 44) (le : f.natDegree ≤ n) :
+    (lo : 34 ≤ f.natDegree) (hi : f.natDegree ≤ 46) (le : f.natDegree ≤ n) :
     ∃ H R : Equation, f=H*R ∧ R.natDegree ≤ 33 ∧
       (H.natDegree ≤ 33 ∨ (34 ≤ H.natDegree ∧ Irreducible H)) := by
   induction n generalizing f with
